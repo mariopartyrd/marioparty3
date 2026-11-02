@@ -1178,6 +1178,25 @@ MBDCameraSpeedSet = 0x800E88E4; //rom:0xD06B4 segment:name_81
 MBDCameraSpeedGet = 0x800E88F0; //rom:0xD06C0 segment:name_81
 MBDCameraBackOffsetSet = 0x800E8A1C; //rom:0xD07EC segment:name_81
 
+MBDVecDirGet = 0x800eb708; //segment:name_81
+MBDVecAngleGet = 0x800d76d0; //segment:name_81
+MBDVecNormalize = 0x800d7828; //segment:name_81
+MBDVecRotateX = 0x800d7898; //segment:name_81
+MBDVecRotateY = 0x800d7934; //segment:name_81
+MBDVecRotateZ = 0x800d79d0; //segment:name_81
+MBDModelTempAllocFree = 0x800d8944; //segment:name_81
+MBDModelAttrSetDispOn = 0x800d8e34; //segment:name_81
+MBDModelDispOn = 0x800d8e88; //segment:name_81
+MBDModelAttrSetDispOff = 0x800d8eb8; //segment:name_81
+MBDModelDispOff = 0x800d8f0c; //segment:name_81
+MBDModelKill = 0x800d8f3c; //segment:name_81
+MBDMotionKill = 0x800d7e14; //segment:name_81
+MBDMotionSet = 0x800d90d0; //segment:name_81
+MBDMotionShiftSet = 0x800d918c; //segment:name_81
+MBDMotionCheck = 0x800d9234; //segment:name_81
+MBDModelFileCreate = 0x800d8314; //segment:name_81
+MBDMotionLock = 0x800d7da0; //segment:name_81
+
 D_800D1708_main = 0x800D1708; //type:u16
 D_800D4080_main = 0x800D4080; //type:s16
 kakusiMasuItemHisIdx = 0x800D1F7A; //type:s16

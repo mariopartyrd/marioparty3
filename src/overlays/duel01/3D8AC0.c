@@ -63,13 +63,13 @@ void func_80105B9C_duel01(void) {
     omOvlReturnEx(1);
 }
 
-void func_80105C64_duel01(s32 arg0, s32 arg1, unkStruct01 *arg2) {
+void func_80105C64_duel01(Vec* arg0, Vec* arg1, Vec *arg2) {
     f32 temp_f20;
 
-    func_800EB708_name_81(arg0, arg1, arg2);
-    temp_f20 = func_800D76D0_name_81(arg2) + 15.0f;
-    arg2->unk_00 = sindf(temp_f20);
-    arg2->unk_08 = cosdf(temp_f20);
+    MBDVecDirGet(arg0, arg1, arg2);
+    temp_f20 = MBDVecAngleGet(arg2) + 15.0f;
+    arg2->x = sindf(temp_f20);
+    arg2->z = cosdf(temp_f20);
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80105CC0_duel01);
@@ -97,22 +97,20 @@ void func_80106240_duel01(void) {
     func_800FC8C4_name_81(&D_80105540_name_81);
 }
 
-// TODO: arg0 is a pointer
-void func_80106260_duel01(s32 arg0, unkStruct05 *arg1, s32 arg2, f32 arg3) {
+void func_80106260_duel01(ObjectDuel *arg0, GW_PLAYER *arg1, s32 arg2, f32 arg3) {
     arg3 = arg3 + 0.5f;
     if (arg2 & 9) {
-        func_800EC1E4_name_81(&D_80105540_name_81, arg0 + 0xC, &D_80105540_name_81, arg3);
+        func_800EC1E4_name_81(&D_80105540_name_81, &arg0->coords, &D_80105540_name_81, arg3);
     } else {
-        func_800EC1E4_name_81(&D_80105540_name_81, arg1->unk_24 + 0xC, &D_80105540_name_81, arg3);
+        func_800EC1E4_name_81(&D_80105540_name_81, &arg1->player_obj->coords, &D_80105540_name_81, arg3);
     }
 }
 
-// TODO: arg0 is a pointer
-void func_801062C0_duel01(s32 arg0, unkStruct05 *arg1, s32 arg2, f32 arg3) {
+void func_801062C0_duel01(ObjectDuel *arg0, GW_PLAYER *arg1, s32 arg2, s32 arg3) {
     if (arg2 & 9) {
-        func_800EBF2C_name_81(&D_80105540_name_81, arg0 + 0xC, &D_80105540_name_81);
+        func_800EBF2C_name_81(&D_80105540_name_81, &arg0->coords, &D_80105540_name_81, arg3);
     } else {
-        func_800EBF2C_name_81(&D_80105540_name_81, arg1->unk_24 + 0xC, &D_80105540_name_81);
+        func_800EBF2C_name_81(&D_80105540_name_81, &arg1->player_obj->coords, &D_80105540_name_81, arg3);
     }
 }
 
@@ -133,20 +131,20 @@ Process *func_8010645C_duel01(s32 arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_801064C8_duel01);
 
 void *func_80106740_duel01(s32 arg0) {
-    Object *obj;
+    ObjectDuel *obj;
 
     obj = func_800D8010_name_81(arg0 & 0xFF, 0);
     func_8001C258_main(obj->omObj1->model[0], 0x180, 0);
     func_8001C8E4_main(obj->omObj1->model[0], 0x1800);
     func_8001C448_main(obj->omObj1->model[0]);
-    func_800D8944_name_81(obj);
-    func_800D8F0C_name_81(obj);
+    MBDModelTempAllocFree(obj);
+    MBDModelDispOff(obj);
     func_8001C814_main(obj->omObj1->model[0], 2, 1);
     return obj;
 }
 
-void func_801067D4_duel01(Object *arg0, Vec *arg1) {
-    func_800D8E88_name_81();
+void func_801067D4_duel01(ObjectDuel *arg0, Vec *arg1) {
+    MBDModelDispOn(arg0);
     func_8001C814_main(arg0->omObj1->model[0], 3, 0);
     HuVecCopy3F(&arg0->coords, arg1);
 }
