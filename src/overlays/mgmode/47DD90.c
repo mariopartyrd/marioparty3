@@ -20,12 +20,13 @@ typedef struct {
     /* 0x22 */ char unk22[2];
 } D_800CD1DC_main_Struct; // Size 0x24
 
-extern D_800CD1DC_main_Struct* D_800CD1DC_main;
+extern D_800CD1DC_main_Struct *D_800CD1DC_main;
 extern s16 D_8011B650_mgmode;
 extern s16 D_8011B652_mgmode;
-extern u16* D_8011B654_mgmode[3];
-extern void* D_8011B660_mgmode;
+extern u16 *D_8011B654_mgmode[3];
+extern void *D_8011B660_mgmode;
 extern s16 D_8011A3E0_mgmode;
+extern s16 D_8011B668_mgmode;
 
 s16 func_80116B20_mgmode(void) {
     s16 sprGrp;
@@ -90,36 +91,36 @@ typedef struct CamData {
 
 extern f32 D_8011B6A4_mgmode;
 extern Vec D_8011B898_mgmode;
-extern CamData* D_8011B954_mgmode;
+extern CamData *D_8011B954_mgmode;
 extern s8 D_8011B958_mgmode;
 
 void func_80116E24_mgmode(s16 arg0) {
     CRot = D_8011B954_mgmode[arg0].rot;
     D_8011B898_mgmode = CRot;
-    
+
     Center = D_8011B954_mgmode[arg0].center;
     CZoom = D_8011B954_mgmode[arg0].zoom;
-    
+
     D_8011B6A4_mgmode = D_8011B954_mgmode[arg0].unk_1C;
     D_8011B958_mgmode = arg0;
 }
 
 #ifdef NON_MATCHING
-void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*callback)(s16*)) {
-    Vec rotDelta;                       /* sp10 */
-    Vec centerDelta;                    /* sp20 */
-    Vec rotStart;                       /* sp30 */
-    Vec centerStart;                    /* sp40 */
-    Vec rot;                            /* sp50 */
-    Vec center;                         /* sp60 */
-    s16 cbArg[24];                      /* sp70..sp9F (0x30 bytes) */
-    Vec eye;                            /* spA0 */
-    void (*cb)(s16*);                   /* s8 */
-    f32 zoom;                           /* f22 */
-    f32 zoomDelta;                      /* f24 */
-    f32 zoomStart;                      /* f22_2 */
-    f32 unkDelta;                       /* f28 */
-    f32 unkStart;                       /* f26 */
+void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*callback)(s16 *)) {
+    Vec rotDelta;      /* sp10 */
+    Vec centerDelta;   /* sp20 */
+    Vec rotStart;      /* sp30 */
+    Vec centerStart;   /* sp40 */
+    Vec rot;           /* sp50 */
+    Vec center;        /* sp60 */
+    s16 cbArg[24];     /* sp70..sp9F (0x30 bytes) */
+    Vec eye;           /* spA0 */
+    void (*cb)(s16 *); /* s8 */
+    f32 zoom;          /* f22 */
+    f32 zoomDelta;     /* f24 */
+    f32 zoomStart;     /* f22_2 */
+    f32 unkDelta;      /* f28 */
+    f32 unkStart;      /* f26 */
     f64 mag;
     f64 diff;
     f64 rate;
@@ -175,7 +176,7 @@ void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*call
             Center.z = rate * centerDelta.z + centerStart.z;
             CZoom = rate * zoomDelta + zoomStart;
             D_8011B6A4_mgmode = rate * unkDelta + unkStart;
-            if (callback != (void (*)(s16*))-1) {
+            if (callback != (void (*)(s16 *))-1) {
                 cbArg[0] = i;
                 cb(cbArg);
             }
@@ -191,7 +192,7 @@ void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*call
             Center.y = rate * centerDelta.y + centerStart.y;
             Center.z = rate * centerDelta.z + centerStart.z;
             CZoom = rate * zoomDelta + zoomStart;
-            if (callback != (void (*)(s16*))-1) {
+            if (callback != (void (*)(s16 *))-1) {
                 cbArg[0] = i;
                 cb(cbArg);
             }
@@ -206,7 +207,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80116ED4_mgmode);
 
 #ifdef NON_MATCHING
 f32 atan2df(f32, f32);
-void func_801177BC_mgmode(Vec* arg0, Vec* arg1) {
+void func_801177BC_mgmode(Vec *arg0, Vec *arg1) {
     f32 temp_f0;
     f32 temp_f22;
     f32 temp_f24;
@@ -238,7 +239,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801181F4_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_8011822C_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_8011829C_mgmode);
+void func_8011829C_mgmode(s16 arg0) {
+    D_8011B668_mgmode = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182A8_mgmode);
 
