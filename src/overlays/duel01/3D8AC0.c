@@ -185,7 +185,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010B480_duel01);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010B4C0_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010B528_duel01);
+void func_8010B528_duel01(void) {
+    D_8011948C_duel01->work[0] = 1;
+}
 
 void func_8010B53C_duel01(void) {
     D_8011948C_duel01->work[0] = 0;
