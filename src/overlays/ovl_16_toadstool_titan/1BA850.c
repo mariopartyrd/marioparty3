@@ -33,7 +33,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_8010AD8C_toadstool_titan);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_8010B4D4_toadstool_titan);
+void func_8010B4D4_toadstool_titan(s16 arg0, s16 arg1) {
+    func_8001C6A8_main((s32)arg0, (f32)arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_8010B510_toadstool_titan);
 
