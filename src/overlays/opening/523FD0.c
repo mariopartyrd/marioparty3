@@ -12,6 +12,7 @@ extern Vec D_80114BC4_opening;
 extern RectF D_80114BD0_opening;
 extern s32 D_80117338_opening;
 extern s32 D_80114EA4_opening;
+extern s16 D_801155B0_opening[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
@@ -53,7 +54,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801061F0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_8010621C_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opAnimIdGet);
+s16 opAnimIdGet(s32 arg0) {
+    return D_801155B0_opening[arg0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEspIdGet);
 
