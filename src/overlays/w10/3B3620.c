@@ -41,7 +41,13 @@ void func_80105F64_w10(void) {
     HuPrcChildWait();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105FA0_w10);
+void func_80105FA0_w10(void) {
+    Process *temp_s0;
+
+    temp_s0 = HuPrcCurrentGet();
+    HuPrcChildLink(temp_s0, func_800F29EC_shared_board());
+    HuPrcChildWait();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105FDC_w10);
 
