@@ -214,7 +214,11 @@ s16 func_80107810_filesel(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010782C_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80107880_filesel);
+void func_80107880_filesel(s32 arg0) {
+    do {
+        HuPrcVSleep();
+    } while (!(arg0 & *D_800D5558_main));
+}
 
 void func_801078BC_filesel(s32 arg0, s16 arg1) {
     func_8005BE30_main(D_80114158_filesel[arg0].unk_00, (s32)arg1);
