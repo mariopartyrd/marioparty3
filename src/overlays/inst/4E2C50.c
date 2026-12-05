@@ -2,6 +2,7 @@
 
 extern s8 D_8010D550_inst;
 extern s8 D_8010D551_inst;
+extern u8 D_8010D5B0_inst;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109A90_inst);
 
@@ -109,7 +110,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C890_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C8B4_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C8D0_inst);
+void func_8010C8D0_inst(void) {
+    D_8010D5B0_inst = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C8E0_inst);
 
