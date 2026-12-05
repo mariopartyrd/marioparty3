@@ -3,6 +3,7 @@
 extern s32 D_80110C10_modesel;
 extern s16 D_8010FE10_modesel[];
 extern u8 D_8010F2A0_modesel[];
+extern u8 D_8010F2B0_modesel[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
@@ -371,4 +372,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010F214_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010F234_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010F258_modesel);
+u8 func_8010F258_modesel(s32 arg0) {
+    return D_8010F2B0_modesel[arg0];
+}
