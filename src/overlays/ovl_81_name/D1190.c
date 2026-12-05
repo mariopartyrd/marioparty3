@@ -74,7 +74,9 @@ void func_800EA698_name_81(s8 arg0) {
     GwSystem.current_space_index = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA6A4_name_81);
+s32 func_800EA6A4_name_81(void) {
+    return GwSystem.current_space_index;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA6B0_name_81);
 
