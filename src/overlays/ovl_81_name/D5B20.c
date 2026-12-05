@@ -102,7 +102,11 @@ void func_800EFA8C_name_81(Object *arg0, s16 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFABC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFB00_name_81);
+void func_800EFB00_name_81(s32 arg0) {
+    do {
+        HuPrcVSleep();
+    } while (!(func_800D92A8_name_81(arg0) & 1));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFB3C_name_81);
 
