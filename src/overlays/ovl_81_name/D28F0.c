@@ -2,6 +2,7 @@
 #include "ovl_81.h"
 
 extern s16 D_801011D2_name_81;
+extern s16 D_80105712_name_81;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EAB20_name_81);
 
@@ -13,7 +14,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EAD08_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EADBC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EAF70_name_81);
+void func_800EAF70_name_81(s32 arg0) {
+    func_800EAB6C_name_81((s32)D_80105712_name_81, arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EAF94_name_81);
 
