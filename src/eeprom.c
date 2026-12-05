@@ -150,7 +150,9 @@ INCLUDE_ASM("asm/nonmatchings/eeprom", ReadEepromCommonBuf);
 
 INCLUDE_ASM("asm/nonmatchings/eeprom", func_8000C9C8_main);
 
-INCLUDE_ASM("asm/nonmatchings/eeprom", ClearBoxBuf);
+void ClearBoxBuf(void) {
+    memset(D_800D0E50_main, 0, 0x2A0U);
+}
 
 INCLUDE_ASM("asm/nonmatchings/eeprom", ClearCommonBuf);
 
