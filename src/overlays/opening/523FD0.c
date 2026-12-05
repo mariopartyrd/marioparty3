@@ -67,7 +67,9 @@ s16 opAnimIdGet(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEspIdGet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opAnimCreate);
+void opAnimCreate(s32 arg0, s32 arg1) {
+    D_801155B0_opening[arg0] = func_8000B838_main(arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opAnimKill);
 
