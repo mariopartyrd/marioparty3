@@ -1,5 +1,9 @@
 #include "common.h"
 
+extern s32 D_80113518_pump_pump_away;
+extern s32 D_8011351C_pump_pump_away;
+extern s32 D_80113520_pump_pump_away;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801059A0_pump_pump_away);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801059BC_pump_pump_away);
@@ -283,7 +287,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8011078C_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801107C4_pump_pump_away);
+void func_801107C4_pump_pump_away(void) {
+    D_80113518_pump_pump_away = -1;
+    D_8011351C_pump_pump_away = -1;
+    D_80113520_pump_pump_away = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801107E4_pump_pump_away);
 
