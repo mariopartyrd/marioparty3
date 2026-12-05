@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s32 D_8011B94C_mstory2;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801059A0_mstory2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801059BC_mstory2);
@@ -58,7 +60,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80106470_mstory2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801064AC_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80106D44_mstory2);
+s32 func_80106D44_mstory2(void) {
+    return D_8011B94C_mstory2;
+}
 
 void func_80106D50_mstory2(void) {
 }
