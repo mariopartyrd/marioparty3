@@ -35,6 +35,7 @@ extern f32 D_800EB77C_minigame;
 extern s16 D_800EB784_minigame[][14];
 extern u8 D_800EB734_minigame;
 extern s32 D_800EB730_minigame;
+extern s32 D_800EBE24_minigame;
 
 void func_800E1160_minigame(omObjData *, s32, s32, s32, s32, f32);
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
@@ -155,7 +156,9 @@ void func_800E1830_minigame(void) {
     D_800EB730_minigame = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1840_minigame);
+void func_800E1840_minigame(void) {
+    D_800EBE24_minigame = D_800EB730_minigame;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1854_minigame);
 
