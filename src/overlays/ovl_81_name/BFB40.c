@@ -3,6 +3,7 @@
 
 extern f32 D_80100E10_name_81;
 extern f32 D_80100E14_name_81;
+extern Object *D_801029C0_name_81;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7D70_name_81);
 
@@ -16,7 +17,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7E68_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7EB8_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7F0C_name_81);
+void func_800D7F0C_name_81(void) {
+    if (D_801029C0_name_81 != NULL) {
+        do {
+            func_800D8F3C_name_81(D_801029C0_name_81);
+        } while (D_801029C0_name_81 != NULL);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7F4C_name_81);
 
