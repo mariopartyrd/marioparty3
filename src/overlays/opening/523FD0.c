@@ -13,6 +13,7 @@ extern RectF D_80114BD0_opening;
 extern s32 D_80117338_opening;
 extern s32 D_80114EA4_opening;
 extern s16 D_801155B0_opening[];
+extern s32 D_80114BE0_opening;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
@@ -273,7 +274,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111984_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111B34_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111C08_opening);
+void func_80111C08_opening(void) {
+    D_80114BE0_opening = func_80111B34_opening(D_80114BE0_opening);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111C30_opening);
 
