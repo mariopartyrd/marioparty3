@@ -8,6 +8,7 @@ extern s16 D_801135DC_pump_pump_away;
 extern s32 D_801135E0_pump_pump_away;
 extern s32 D_801116F4_pump_pump_away;
 extern s32 D_801116F8_pump_pump_away;
+extern s32 fontcolor;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801059A0_pump_pump_away);
 
@@ -29,7 +30,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105EE4_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80106260_pump_pump_away);
+void func_80106260_pump_pump_away(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
+    fontcolor = arg3 & 0xFFFF;
+    print8(arg0 & 0xFFFF, arg1 & 0xFFFF, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010628C_pump_pump_away);
 
