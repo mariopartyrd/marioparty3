@@ -10,11 +10,11 @@
 #include "../ovl_80_shared_board/10C230.h"
 
 void func_80105DB0_w03(void);
-void func_801061A0_w03(UnkMBGuideData*);
+void func_801061A0_w03(UnkMBGuideData *);
 extern s16 D_8011C150_w03[];
-extern Object* D_8011EAC8_w03[];
-extern Process* D_8011EB08_w03;
-extern Object* D_8011EB0C_w03;
+extern Object *D_8011EAC8_w03[];
+extern Process *D_8011EB08_w03;
+extern Object *D_8011EB0C_w03;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801059D0_w03);
 
@@ -38,7 +38,7 @@ void func_8010622C_w03(void) {
     SpaceData *second;
     SpaceData *temp;
     s32 mesNum;
-    GW_SYSTEM* system = &GwSystem;
+    GW_SYSTEM *system = &GwSystem;
 
     D_800A12D4_main = 0;
     guide = MBGuideCreate(0, 0);
@@ -64,14 +64,13 @@ void func_8010622C_w03(void) {
         first = second;
         second = temp;
     }
-    
+
     if ((system->current_star_spawn == 0) && (GWBoardFlagCheck(4) == 0)) {
         mesNum = 0x5E09;
     } else {
         mesNum = 0x5E0A;
     }
 
-    
     func_8005B43C_main(guide->amount, mesNum, -1, -1);
     func_80060C14_main(guide->amount, 1);
     HuAudFXPlay(0x2A7);
@@ -139,7 +138,6 @@ void func_8010622C_w03(void) {
     omOvlKill();
     HuPrcVSleep();
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801066CC_w03);
 
@@ -231,7 +229,9 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/w03/34E840", D_8011E910_w03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801089AC_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80108AB8_w03);
+void func_80108AB8_w03(void) {
+    MBMoveNextMasuSet(-1, 1, 7);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80108ADC_w03);
 
