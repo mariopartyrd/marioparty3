@@ -1,10 +1,14 @@
 #include "common.h"
 
+extern s32 D_800EB924_minigame;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E5EA0_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6248_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E625C_minigame);
+void func_800E625C_minigame(s32 arg0) {
+    D_800EB924_minigame = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6268_minigame);
 
