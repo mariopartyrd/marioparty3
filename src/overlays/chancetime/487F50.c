@@ -1,6 +1,7 @@
 #include "common.h"
 
 extern s8 D_8010FB81_chancetime;
+extern s32 D_8010FC14_chancetime;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010BF80_chancetime);
 
@@ -67,7 +68,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E1E0_chancet
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E210_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E258_chancetime);
+s32 func_8010E258_chancetime(void) {
+    return D_8010FC14_chancetime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E264_chancetime);
 
