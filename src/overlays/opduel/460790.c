@@ -1,6 +1,8 @@
 #include "common.h"
 #include "../ovl_81_name/ovl_81.h"
 
+extern Process *D_80109204_opduel;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801059A0_opduel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80105B3C_opduel);
@@ -38,7 +40,13 @@ void func_801090F8_opduel(void) {
     func_800F3F4C_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_8010911C_opduel);
+void func_8010911C_opduel(void) {
+    func_800F4030_name_81();
+    func_800D7F0C_name_81();
+    if (D_80109204_opduel != NULL) {
+        omDelPrcObj(D_80109204_opduel);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/opduel/460790", D_80109508_opduel);
 
