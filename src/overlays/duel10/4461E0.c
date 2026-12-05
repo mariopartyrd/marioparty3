@@ -95,7 +95,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010D9C8_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010DA60_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010DAE8_duel10);
+void func_8010DAE8_duel10(void) {
+    Process *temp_s0;
+
+    temp_s0 = HuPrcCurrentGet();
+    HuPrcChildLink(temp_s0, func_800F41DC_name_81());
+    HuPrcChildWait();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010DB24_duel10);
 
