@@ -34,6 +34,7 @@ extern UnkFileSelect2 D_80114158_filesel[];
 extern s16 D_801135D0_filesel[];
 extern s32 D_801129A0_filesel;
 extern s32 D_801146D4_filesel;
+extern Process *D_80114504_filesel;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
@@ -642,7 +643,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010E740_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010E864_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010F10C_filesel);
+void func_8010F10C_filesel(void) {
+    omDelPrcObj(D_80114504_filesel);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010F12C_filesel);
 
