@@ -2,6 +2,9 @@
 #include "include_asm.h"
 
 extern u8 D_800CCF84_main;
+extern u8 D_800CDA74_main;
+extern u8 D_800D0598_main;
+extern u8 D_800D212E_main;
 
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeInit);
 
@@ -15,7 +18,11 @@ s32 WipeStatGet(void) {
     return D_800CCF84_main;
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", WipeColorSet);
+void WipeColorSet(u8 arg0, u8 arg1, u8 arg2) {
+    D_800CDA74_main = arg0;
+    D_800D0598_main = arg1;
+    D_800D212E_main = arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeMalloc);
 
