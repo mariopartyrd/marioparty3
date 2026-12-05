@@ -27,7 +27,9 @@ s16 func_80105D10_modesel(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105D24_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105D40_modesel);
+void func_80105D40_modesel(s32 arg0, s32 arg1) {
+    D_8010FE10_modesel[arg0] = func_8000B838_main(arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105D78_modesel);
 
