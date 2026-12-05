@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern u8 D_8010AA6E_slapdown;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801059A0_slapdown);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801059BC_slapdown);
@@ -14,7 +16,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80105BB4_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80105CBC_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80106290_slapdown);
+void func_80106290_slapdown(u8 arg0) {
+    D_8010AA6E_slapdown = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010629C_slapdown);
 
