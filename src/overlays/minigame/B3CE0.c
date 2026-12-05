@@ -151,7 +151,9 @@ void func_800E1820_minigame(void) {
     D_800EB730_minigame = 3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1830_minigame);
+void func_800E1830_minigame(void) {
+    D_800EB730_minigame = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1840_minigame);
 
