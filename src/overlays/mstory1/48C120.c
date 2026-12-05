@@ -1,6 +1,7 @@
 #include "common.h"
 
 extern s32 D_80114AB0_mstory1;
+extern s32 D_80114A80_mstory1;
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48C120", D_80114C50_mstory1);
 
@@ -16,7 +17,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105EF4_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105F28_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105FA8_mstory1);
+void func_80105FA8_mstory1(void) {
+    D_80114A80_mstory1 = 3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105FB8_mstory1);
 
