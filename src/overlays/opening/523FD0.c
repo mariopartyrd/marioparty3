@@ -355,7 +355,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeWhiteOutCreate);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801149A4_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSleep);
+void opSleep(s32 arg0) {
+    HuPrcSleep(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opContErrorCreate);
 
