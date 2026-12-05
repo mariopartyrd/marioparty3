@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern omObjData *D_80102BA4_name_81;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DD9A0_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DD9EC_name_81);
@@ -26,7 +28,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DFBF4_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E02B4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E0300_name_81);
+void func_800E0300_name_81(void) {
+    D_80102BA4_name_81->work[0] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E0310_name_81);
 
