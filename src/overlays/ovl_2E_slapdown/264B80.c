@@ -1,6 +1,8 @@
 #include "common.h"
 
 extern u8 D_8010AA6E_slapdown;
+extern s16 D_8010AA52_slapdown;
+extern void *D_8010AA9C_slapdown;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801059A0_slapdown);
 
@@ -49,7 +51,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80107FDC_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108064_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801080D0_slapdown);
+void func_801080D0_slapdown(void) {
+    DataClose(D_8010AA9C_slapdown);
+    func_80033354_main(D_8010AA52_slapdown);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", D_8010A984_slapdown);
 
