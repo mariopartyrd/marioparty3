@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s32 D_8010CCC0_storm_chasers;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801059A0_storm_chasers);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801059BC_storm_chasers);
@@ -152,7 +154,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C3EC_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C428_storm_chasers);
+void func_8010C428_storm_chasers(void) {
+    D_8010CCC0_storm_chasers = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C438_storm_chasers);
 
