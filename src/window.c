@@ -374,7 +374,9 @@ void func_8006022C_main(u32 str, s16 index) {
 
 INCLUDE_ASM("asm/nonmatchings/window", func_80060290_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8006034C_main);
+void func_8006034C_main(s16 arg0, s16 arg1, s8 arg2) {
+    D_800CC69C_main[arg0].unk_B2[arg1] = arg2;
+}
 
 void func_80060388_main(s8 arg0) {
     D_800D5540_main = arg0;
