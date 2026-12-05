@@ -218,7 +218,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801078F4_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80107AA8_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80107C50_filesel);
+void func_80107C50_filesel(void) {
+    if (*D_800D5558_main & 0x4000) {
+        func_8001F38C_main(0xFF, 0, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80107C84_filesel);
 
