@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern u8 D_80110D90_river_raiders;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801059A0_river_raiders);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801059BC_river_raiders);
@@ -8,7 +10,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105B04_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105B7C_river_raiders);
+void func_80105B7C_river_raiders(u8 arg0) {
+    D_80110D90_river_raiders = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105B88_river_raiders);
 
