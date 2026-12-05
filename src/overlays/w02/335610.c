@@ -435,7 +435,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119244_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119360_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801193C0_w02);
+void func_801193C0_w02(void) {
+    D_8011D958_w02 = 1;
+}
 
 void func_801193D0_w02(void) {
     D_8011D958_w02 = 0;
