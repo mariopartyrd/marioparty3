@@ -221,7 +221,9 @@ GW_PLAYER *MBDGetPlayerStruct(s32 player) {
     return &GwPlayer[player];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F379C_name_81);
+s32 func_800F379C_name_81(s16 arg0) {
+    return arg0 == GwSystem.current_player_index;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F37B8_name_81);
 
