@@ -1,6 +1,8 @@
 #include "game/wipe.h"
 #include "include_asm.h"
 
+extern u8 D_800CCF84_main;
+
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeInit);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeExecAlways);
@@ -9,7 +11,9 @@ INCLUDE_ASM("asm/nonmatchings/wipe", WipeCreateIn);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeCreateOut);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", WipeStatGet);
+s32 WipeStatGet(void) {
+    return D_800CCF84_main;
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeColorSet);
 
