@@ -16,7 +16,9 @@ extern Object *D_8011EC1C_w02;
 extern s16 D_8011C6A0_w02[]; // mb2ev_StarGuideMasu
 extern s32 D_8011D958_w02;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801059D0_w02);
+s16 func_801059D0_w02(void) {
+    return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801059F8_w02);
 
