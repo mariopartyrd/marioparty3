@@ -4,6 +4,7 @@ extern s32 D_8010CCC0_storm_chasers;
 extern s32 D_8010CF20_storm_chasers;
 extern s32 D_8010CCA0_storm_chasers;
 extern s32 D_8010CCA4_storm_chasers;
+extern s32 fontcolor;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801059A0_storm_chasers);
 
@@ -19,7 +20,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80105C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80105D64_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801060E0_storm_chasers);
+void func_801060E0_storm_chasers(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
+    fontcolor = arg3 & 0xFFFF;
+    print8(arg0 & 0xFFFF, arg1 & 0xFFFF, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010610C_storm_chasers);
 
