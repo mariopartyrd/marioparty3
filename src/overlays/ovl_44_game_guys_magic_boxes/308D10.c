@@ -11,7 +11,9 @@ void func_80105AC0_game_guys_magic_boxes(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80105AC8_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80105B44_game_guys_magic_boxes);
+void func_80105B44_game_guys_magic_boxes(void) {
+    func_8005A6B0_main();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80105B60_game_guys_magic_boxes);
 
