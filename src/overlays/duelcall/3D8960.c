@@ -10,4 +10,8 @@ void func_80105A6C_duelcall(void) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelcall/3D8960", func_80105A98_duelcall);
+void func_80105A98_duelcall(void) {
+    omInitObjMan(0xA, 0xA);
+    func_8004A208_main();
+    omAddPrcObj(func_80105A6C_duelcall, 0x1005U, 0, 0);
+}
