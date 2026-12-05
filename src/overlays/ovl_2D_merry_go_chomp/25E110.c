@@ -4,7 +4,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801059BC_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105A3C_merry_go_chomp);
+s32 func_80105A3C_merry_go_chomp(s32 arg0) {
+    return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105A74_merry_go_chomp);
 
