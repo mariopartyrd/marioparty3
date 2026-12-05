@@ -9,7 +9,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105AAC_last5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105B04_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105C9C_last5);
+void func_80105C9C_last5(s16 arg0) {
+    func_80061A5C_main(arg0, 0);
+    func_8005F364_main(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105CD4_last5);
 
