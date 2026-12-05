@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s32 D_801168C8_marios_puzzle_party[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_8010F570_marios_puzzle_party);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_8010F678_marios_puzzle_party);
@@ -16,4 +18,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_80110040_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_8011006C_marios_puzzle_party);
+void func_8011006C_marios_puzzle_party(s32 arg0, s32 arg1) {
+    D_801168C8_marios_puzzle_party[arg0] = arg1;
+}
