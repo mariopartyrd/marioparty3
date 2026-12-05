@@ -31,7 +31,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801087B4_opd
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80108810_opdueltutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80108854_opdueltutorial);
+void func_80108854_opdueltutorial(void) {
+    func_800D7EB8_name_81();
+    func_800F3F4C_name_81();
+    func_800F4300_name_81();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80108880_opdueltutorial);
 
