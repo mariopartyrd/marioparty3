@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s32 D_80111AF4_mstory4;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -28,7 +30,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801060F8_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80106134_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80106B20_mstory4);
+s32 func_80106B20_mstory4(void) {
+    return D_80111AF4_mstory4;
+}
 
 void func_80106B2C_mstory4(void) {
 }
@@ -336,10 +340,11 @@ void func_8000BB94_main(u16);           /* extern */
 void func_8000BD94_main(u16, s32, s32); /* extern */
 void func_8000BDDC_main(u16, s32);      /* extern */
 void func_8000C184_main(u16);
-void func_80017954_main(s16, s16, s16, s16);;
-void Hu3DModelRotSet(s16, f32, f32, f32);                           /* extern */
-void func_800E4F50_name_81(Addr *);                           /* extern */
-void MBDBackCreate(s32, s32);                                       /* extern */
+void func_80017954_main(s16, s16, s16, s16);
+;
+void Hu3DModelRotSet(s16, f32, f32, f32);                    /* extern */
+void func_800E4F50_name_81(Addr *);                          /* extern */
+void MBDBackCreate(s32, s32);                                /* extern */
 void func_80106C78_mstory4(void);                            /* extern */
 void func_80106CA8_mstory4(void);                            /* extern */
 void func_80106CCC_mstory4(s32);                             /* extern */
