@@ -1,6 +1,7 @@
 #include "common.h"
 
 extern s32 D_800EB924_minigame;
+extern s16 D_800EB91A_minigame;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E5EA0_minigame);
 
@@ -38,7 +39,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6F0C_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6F1C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6F34_minigame);
+void func_800E6F34_minigame(s32 arg0) {
+    D_800EB91A_minigame = arg0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/minigame/B8A20", D_800EBCF4_minigame);
 
