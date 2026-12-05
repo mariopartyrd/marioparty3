@@ -1,5 +1,8 @@
 #include "common.h"
 
+extern s16 D_8010C846_etch_n_catch;
+extern s32 D_8010C84C_etch_n_catch;
+
 // Heap-allocated (0x20 bytes) work block; unk_0C is the head of a linked list
 // of nodes (func_80108B64 inserts, func_80108BCC removes, func_80108C08 walks).
 typedef struct EtchNCatchWork {
@@ -42,7 +45,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80108D8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80108DD0_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801090E0_etch_n_catch);
+s32 func_801090E0_etch_n_catch(s16 arg0, s16 arg1) {
+    return (D_8010C846_etch_n_catch * arg1) + D_8010C84C_etch_n_catch + arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80109114_etch_n_catch);
 
