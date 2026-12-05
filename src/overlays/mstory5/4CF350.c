@@ -27,7 +27,10 @@ void func_80105EF4_mstory5(void) {
     func_8000BB94_main(D_801151B8_mstory5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80105F28_mstory5);
+void func_80105F28_mstory5(void) {
+    func_8001C258_main(D_801151B2_mstory5, 4, 0);
+    func_8000BB54_main(D_801151B8_mstory5);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80105F5C_mstory5);
 
