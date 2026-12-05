@@ -1,5 +1,11 @@
 #include "common.h"
 
+extern s16 D_8010D772_game_guys_lucky_7;
+extern s16 D_8010D774_game_guys_lucky_7;
+extern s16 D_8010D776_game_guys_lucky_7;
+extern s16 D_8010D778_game_guys_lucky_7;
+extern s16 D_8010D77A_game_guys_lucky_7;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_801059A0_game_guys_lucky_7);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_801059BC_game_guys_lucky_7);
@@ -69,7 +75,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80107F44_game_guys_lucky_7);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80107F6C_game_guys_lucky_7);
+void func_80107F6C_game_guys_lucky_7(void) {
+    D_8010D772_game_guys_lucky_7 = 0;
+    D_8010D774_game_guys_lucky_7 = 0;
+    D_8010D776_game_guys_lucky_7 = 0;
+    D_8010D778_game_guys_lucky_7 = 0;
+    D_8010D77A_game_guys_lucky_7 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80107F98_game_guys_lucky_7);
 
