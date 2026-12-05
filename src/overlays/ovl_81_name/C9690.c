@@ -2,8 +2,12 @@
 #include "ovl_81.h"
 
 extern s16 D_80102BF0_name_81;
+extern s16 D_80102BF2_name_81;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9690", func_800E18C0_name_81);
+void func_800E18C0_name_81(void) {
+    D_80102BF0_name_81 = -1;
+    D_80102BF2_name_81 = -1;
+}
 
 s32 func_800E18D8_name_81(s16 arg0, s16 arg1) {
     return arg0 != arg1;
