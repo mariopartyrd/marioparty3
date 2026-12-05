@@ -1,7 +1,8 @@
 #include "common.h"
+#include "PR/viint.h"
 
-extern s32 D_800A4100_main;
+extern __OSViContext *D_800A4100_main;
 
-s32 __osViGetCurrentContext(void) {
+__OSViContext *__osViGetCurrentContext(void) {
     return D_800A4100_main;
 }
