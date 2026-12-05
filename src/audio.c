@@ -77,7 +77,9 @@ void HuAudSeqFadeOut(s16 speed) {
     D_800A1906_main |= 8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004A9DC_main);
+void func_8004A9DC_main(s8 arg0) {
+    func_800036E8_main(D_800CDBC8_main, (s32)arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/audio", func_8004AA04_main);
 
