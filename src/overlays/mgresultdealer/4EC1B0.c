@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s8 D_801098E2_mgresultdealer;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801059A0_mgresultdealer);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80105C88_mgresultdealer);
@@ -25,7 +27,9 @@ void func_80106D94_mgresultdealer(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80106D9C_mgresultdealer);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80106EA0_mgresultdealer);
+s8 func_80106EA0_mgresultdealer(void) {
+    return D_801098E2_mgresultdealer;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80106EAC_mgresultdealer);
 
