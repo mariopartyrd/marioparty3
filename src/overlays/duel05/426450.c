@@ -266,4 +266,5 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80115468_duel05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80115550_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8011566C_duel05);
+void func_8011566C_duel05(void) {
+}
