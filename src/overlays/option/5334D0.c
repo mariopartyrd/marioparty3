@@ -2,6 +2,8 @@
 
 extern s32 D_801147E0_option;
 extern s16 D_80114EF0_option[];
+extern s16 D_80115A70_option;
+extern u16 D_80115A72_option;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
@@ -333,7 +335,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110F58_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110FC8_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011102C_option);
+void func_8011102C_option(void) {
+    func_8000C184_main(D_80115A72_option);
+    HuSprKill(D_80115A70_option);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111058_option);
 
