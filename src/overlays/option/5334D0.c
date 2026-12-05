@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s32 D_801147E0_option;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -212,7 +214,9 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_8011421C_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FC40_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FDF4_option);
+void func_8010FDF4_option(void) {
+    D_801147E0_option = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE00_option);
 
