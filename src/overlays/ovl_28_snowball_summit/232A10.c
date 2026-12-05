@@ -2,6 +2,7 @@
 
 extern s32 D_8010F880_snowball_summit;
 extern s32 D_8010F884_snowball_summit;
+extern s32 fontcolor;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801059A0_snowball_summit);
 
@@ -17,7 +18,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105D64_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801060E0_snowball_summit);
+void func_801060E0_snowball_summit(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
+    fontcolor = arg3 & 0xFFFF;
+    print8(arg0 & 0xFFFF, arg1 & 0xFFFF, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010610C_snowball_summit);
 
