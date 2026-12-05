@@ -11,7 +11,9 @@ void func_80105AC0_game_guys_lucky_7(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80105AC8_game_guys_lucky_7);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80105C08_game_guys_lucky_7);
+void func_80105C08_game_guys_lucky_7(void) {
+    func_8005A6B0_main();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80105C24_game_guys_lucky_7);
 
