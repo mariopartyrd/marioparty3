@@ -6,6 +6,7 @@ void func_80019C00_main(void *data);
 void func_80022660_main(HmfData *);
 extern s16 D_800CDD6A_main;
 extern u16 D_800D5204_main;
+extern f32 D_800D2120_main;
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_800222B0_main);
 
@@ -219,4 +220,6 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002FDCC_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002FE08_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_80030030_main);
+void func_80030030_main(f32 arg0) {
+    D_800D2120_main = arg0;
+}
