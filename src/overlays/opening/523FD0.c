@@ -24,7 +24,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80105C2C_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoObjectSetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEventInit);
+void opEventInit(void) {
+    opDemoEndReset();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleCreate);
 
