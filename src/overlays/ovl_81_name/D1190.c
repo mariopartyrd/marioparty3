@@ -4,6 +4,7 @@
 extern SpaceData *D_801050A4_name_81;
 extern LinkData *D_801050A8_name_81;
 extern s32 D_80105148_name_81;
+extern s32 D_80105124_name_81;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
 
@@ -65,7 +66,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA46C_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA4D4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA68C_name_81);
+void func_800EA68C_name_81(s32 arg0) {
+    D_80105124_name_81 = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA698_name_81);
 
