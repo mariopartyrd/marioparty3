@@ -191,7 +191,11 @@ void func_80107CA4_w03() {
 }
 
 // entrypoint 3
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80107D28_w03);
+void func_80107D28_w03(void) {
+    Hu3DCamInit(1U);
+    func_80107A04_w03();
+    MBStart(1U);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80107D54_w03);
 
