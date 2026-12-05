@@ -79,7 +79,12 @@ void func_800ECDE8_name_81(void) {
     temp_v0->rev |= 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECE10_name_81);
+void func_800ECE10_name_81(void) {
+    GW_PLAYER *temp_v0;
+
+    temp_v0 = MBDGetPlayerStruct(-1);
+    temp_v0->rev &= 0xFE;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECE38_name_81);
 
