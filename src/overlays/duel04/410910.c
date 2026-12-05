@@ -8,7 +8,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105A58_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105B10_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105B64_duel04);
+void func_80105B64_duel04(void) {
+    GwSystem.current_board_index = 3;
+    omInitObjMan(0xA, 0);
+    omOvlGotoEx(0x5A, 0, 0x4190U);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105BA0_duel04);
 
