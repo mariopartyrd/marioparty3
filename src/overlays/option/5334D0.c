@@ -219,7 +219,9 @@ void func_8010FDF4_option(void) {
     D_801147E0_option = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE00_option);
+s32 func_8010FE00_option(void) {
+    return D_801147E0_option != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE10_option);
 
