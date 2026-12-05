@@ -9,6 +9,7 @@ extern s16 D_8010A914_storyresult;
 extern Vec D_8010AB9C_storyresult[];
 extern s16 D_8010AC28_storyresult;
 extern s16 D_8010AC2A_storyresult;
+extern s32 D_8010A920_storyresult;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801059A0_storyresult);
 
@@ -22,7 +23,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105EA0_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105F7C_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106050_storyresult);
+void func_80106050_storyresult(void) {
+    D_8010A920_storyresult = func_80105F7C_storyresult(D_8010A920_storyresult);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106078_storyresult);
 
