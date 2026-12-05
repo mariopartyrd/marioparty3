@@ -1,8 +1,9 @@
 #include "common.h"
 #include "ovl_81.h"
 
-extern SpaceData* D_801050A4_name_81;
-extern LinkData* D_801050A8_name_81;
+extern SpaceData *D_801050A4_name_81;
+extern LinkData *D_801050A8_name_81;
+extern s32 D_80105148_name_81;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
 
@@ -10,7 +11,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9468_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E94D0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9524_name_81);
+void func_800E9524_name_81(void) {
+    D_80105148_name_81 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9530_name_81);
 
@@ -28,7 +31,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9B10_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9D9C_name_81);
 
-SpaceData* MBDMasuGet(s16 spaceIdx) {
+SpaceData *MBDMasuGet(s16 spaceIdx) {
     return &D_801050A4_name_81[spaceIdx];
 }
 
