@@ -33,7 +33,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80109050_opduel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801090AC_opduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801090F8_opduel);
+void func_801090F8_opduel(void) {
+    func_800D7EB8_name_81();
+    func_800F3F4C_name_81();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_8010911C_opduel);
 
