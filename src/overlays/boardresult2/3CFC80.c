@@ -60,7 +60,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80109714_board
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80109740_boardresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_8010976C_boardresult2);
+void func_8010976C_boardresult2(void) {
+    Hu3DCamInit(2U);
+    HmfLightColorSet(1, 0xFFU, 0xFFU, 0xFFU);
+}
 
 void func_8010979C_boardresult2(void) {
 }
