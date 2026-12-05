@@ -1,6 +1,7 @@
 #include "common.h"
 
 extern s8 D_8010D550_inst;
+extern s8 D_8010D551_inst;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109A90_inst);
 
@@ -63,7 +64,9 @@ s8 func_8010B10C_inst(void) {
     return D_8010D550_inst;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010B118_inst);
+s8 func_8010B118_inst(void) {
+    return D_8010D551_inst;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010B124_inst);
 
