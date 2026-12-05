@@ -33,7 +33,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105E10_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105F20_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105F64_w10);
+void func_80105F64_w10(void) {
+    Process *temp_s0;
+
+    temp_s0 = HuPrcCurrentGet();
+    HuPrcChildLink(temp_s0, func_800F292C_shared_board());
+    HuPrcChildWait();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105FA0_w10);
 
