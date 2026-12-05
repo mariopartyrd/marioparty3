@@ -198,7 +198,12 @@ void func_80108FC4_modesel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108FD0_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109154_modesel);
+void func_80109154_modesel(void) {
+    if (D_80110C10_modesel != 0) {
+        omDelObj((omObjData *)D_80110C10_modesel);
+    }
+    D_80110C10_modesel = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109188_modesel);
 
