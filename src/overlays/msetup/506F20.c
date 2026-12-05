@@ -30,6 +30,7 @@ extern s32 D_80119EE0_msetup[];
 extern s16 D_8011A938_msetup;
 extern s16 D_8011A948_msetup;
 extern u8 D_8011AA45_msetup; // board index chosen
+extern s16 D_8011A890_msetup;
 typedef struct UnkStarLift {
     char unk_00[0x04];
     s16 unk4;
@@ -62,7 +63,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B8E0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B968_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B998_msetup);
+void func_8010B998_msetup(void) {
+    func_8005D294_main(D_8011A890_msetup);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B9B8_msetup);
 
