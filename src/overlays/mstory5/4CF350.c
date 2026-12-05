@@ -2,6 +2,7 @@
 
 extern s32 D_80114760_mstory5;
 extern s32 D_80114730_mstory5;
+extern s16 D_801151B0_mstory5;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
@@ -49,7 +50,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801069B8_mstory5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80106A20_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80106A50_mstory5);
+void func_80106A50_mstory5(void) {
+    func_80060EA8_main(D_801151B0_mstory5, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80106A74_mstory5);
 
