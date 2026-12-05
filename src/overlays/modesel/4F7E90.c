@@ -1,6 +1,7 @@
 #include "common.h"
 
 extern s32 D_80110C10_modesel;
+extern s16 D_8010FE10_modesel[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
@@ -16,7 +17,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105C50_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105C7C_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105D10_modesel);
+s16 func_80105D10_modesel(s32 arg0) {
+    return D_8010FE10_modesel[arg0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105D24_modesel);
 
