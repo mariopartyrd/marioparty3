@@ -37,7 +37,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105F2C_mstory3);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105F54_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010603C_mstory3);
+void func_8010603C_mstory3(void) {
+    func_8005D294_main(D_80115B92_mstory3);
+    func_80060C14_main(D_80115B92_mstory3, 1);
+}
 
 void func_8010606C_mstory3(void) {
     func_80060EA8_main(D_80115B92_mstory3, 1);
