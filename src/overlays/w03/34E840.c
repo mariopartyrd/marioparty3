@@ -168,7 +168,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801078F4_w03);
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80107914_w03);
 
 // entrypoint 0
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80107934_w03);
+void func_80107934_w03(void) {
+    GwSystem.current_board_index = 2;
+    omInitObjMan(0xA, 0);
+    omOvlGotoEx(0x47, 0, 0x192U);
+}
 
 // entrypoint 1
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80107970_w03);
