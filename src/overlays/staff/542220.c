@@ -40,6 +40,7 @@ extern Vec D_80111534_staff;
 extern Vec D_80111540_staff;
 extern f32 D_80111560_staff;
 extern f32 D_80111564_staff;
+extern s32 D_8011053C_staff;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
@@ -53,7 +54,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105E6C_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105F48_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010601C_staff);
+void func_8010601C_staff(void) {
+    D_8011053C_staff = func_80105F48_staff(D_8011053C_staff);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80106044_staff);
 
