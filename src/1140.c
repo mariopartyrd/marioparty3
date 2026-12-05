@@ -74,7 +74,9 @@ s32 func_800025B4_main(void) {
     return D_800A97B8_main;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800025C0_main);
+void func_800025C0_main(void) {
+    D_800A97B8_main = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800025CC_main);
 
