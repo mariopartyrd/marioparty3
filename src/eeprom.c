@@ -154,7 +154,9 @@ void ClearBoxBuf(void) {
     memset(D_800D0E50_main, 0, 0x2A0U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/eeprom", ClearCommonBuf);
+void ClearCommonBuf(void) {
+    memset(D_800D0450_main, 0, 0x18U);
+}
 
 INCLUDE_ASM("asm/nonmatchings/eeprom", _DestroyEeprom);
 
