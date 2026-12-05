@@ -101,7 +101,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010BAD8_boardr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010BBF0_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010BC3C_boardresult);
+void func_8010BC3C_boardresult(void) {
+    func_800D7EB8_name_81();
+    func_800F3F4C_name_81();
+    func_800EF840_name_81();
+    func_800F4300_name_81();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010BC70_boardresult);
 
