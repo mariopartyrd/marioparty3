@@ -6,7 +6,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801059BC_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80105A3C_three_door_monty);
+s32 func_80105A3C_three_door_monty(s32 arg0) {
+    return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80105A74_three_door_monty);
 
