@@ -1,6 +1,7 @@
 #include "common.h"
 
 extern s32 D_80115288_mstory3;
+extern s16 D_80115286_mstory3;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_801059A0_mstory3);
 
@@ -18,7 +19,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105C1C_mstory3);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105D98_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105E8C_mstory3);
+void func_80105E8C_mstory3(void) {
+    D_80115286_mstory3 = 3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105E9C_mstory3);
 
