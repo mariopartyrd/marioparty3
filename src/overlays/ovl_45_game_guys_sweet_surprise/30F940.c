@@ -140,7 +140,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010B004_game_guys_sweet_surprise);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010B1B4_game_guys_sweet_surprise);
+void func_8010B1B4_game_guys_sweet_surprise(s16 arg0) {
+    func_8005D294_main(arg0);
+    func_80060EA8_main(arg0, 1);
+    func_800610E0_main(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010B1F4_game_guys_sweet_surprise);
 
