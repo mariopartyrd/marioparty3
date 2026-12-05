@@ -238,7 +238,9 @@ s32 func_800F37B8_name_81(s16 playerIndex) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F37E0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3850_name_81);
+s32 func_800F3850_name_81(s32 arg0, s32 arg1) {
+    return (MBDGetPlayerStruct(arg0)->coin < arg1) ^ 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3880_name_81);
 
