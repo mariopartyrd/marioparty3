@@ -104,7 +104,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B148_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B308_baby_bowser_bonkers);
+f32 func_8010B308_baby_bowser_bonkers(f32 arg0, f32 arg1, f32 arg2) {
+    return arg1 + (arg0 * (arg2 - arg1));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B320_baby_bowser_bonkers);
 
