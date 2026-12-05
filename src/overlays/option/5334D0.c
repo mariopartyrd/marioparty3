@@ -1,6 +1,7 @@
 #include "common.h"
 
 extern s32 D_801147E0_option;
+extern s16 D_80114EF0_option[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
@@ -236,7 +237,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110170_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011019C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110230_option);
+s16 func_80110230_option(s32 arg0) {
+    return D_80114EF0_option[arg0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110244_option);
 
