@@ -52,7 +52,9 @@ INCLUDE_ASM("asm/nonmatchings/32160", func_80033354_main);
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_800333B0_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80033430_main);
+void func_80033430_main(s16 arg0) {
+    func_80033354_main(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80033450_main);
 
