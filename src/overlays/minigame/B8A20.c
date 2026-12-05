@@ -2,10 +2,15 @@
 
 extern s32 D_800EB924_minigame;
 extern s16 D_800EB91A_minigame;
+extern s32 D_800EB91C_minigame;
+extern s32 D_800EB920_minigame;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E5EA0_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6248_minigame);
+void func_800E6248_minigame(s32 arg0, s32 arg1) {
+    D_800EB91C_minigame = arg0;
+    D_800EB920_minigame = arg1;
+}
 
 void func_800E625C_minigame(s32 arg0) {
     D_800EB924_minigame = arg0;
