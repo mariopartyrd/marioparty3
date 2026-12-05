@@ -582,7 +582,11 @@ f32 func_8001F358_main(s16 arg0) {
     return D_800CCF58_main[arg0].unk02;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F38C_main);
+void func_8001F38C_main(s32 arg0, s32 arg1, s32 arg2) {
+    D_800A0540_main = (u8)arg0;
+    D_800A0541_main = (u8)arg1;
+    D_800A0542_main = (u8)arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F3A8_main);
 
