@@ -192,7 +192,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108A94_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108AE0_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108F8C_modesel);
+void func_80108F8C_modesel(Vec *arg0, Vec *arg1, Vec *arg2) {
+    Hu3DCamSetPositionOrientation(0, arg0, arg1, arg2);
+    Hu3DCamUpdateMtx(0);
+}
 
 void func_80108FC4_modesel(void) {
     D_80110C10_modesel = 0;
