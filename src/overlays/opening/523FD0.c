@@ -17,6 +17,7 @@ extern s32 D_80114BE0_opening;
 extern s16 D_801171B0_opening;
 extern u16 D_801171B2_opening;
 extern u16 D_80117752_opening;
+extern omObjData *D_80117374_opening;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
@@ -254,7 +255,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110F48_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110FB0_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111028_opening);
+void func_80111028_opening(void) {
+    if (D_80117374_opening != NULL) {
+        omDelObj(D_80117374_opening);
+    }
+    D_80117374_opening = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_8011105C_opening);
 
