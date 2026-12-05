@@ -27,7 +27,9 @@ void func_80105EA4_mstory2(void) {
     D_8011B946_mstory2 = 3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80105EB4_mstory2);
+void func_80105EB4_mstory2(void) {
+    D_8011B946_mstory2 = 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80105EC4_mstory2);
 
