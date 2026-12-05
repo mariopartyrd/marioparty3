@@ -32,6 +32,8 @@ extern u16 D_800D1244_main;
 extern UnkFileSelect D_801142DC_filesel[3];
 extern UnkFileSelect2 D_80114158_filesel[];
 extern s16 D_801135D0_filesel[];
+extern s32 D_801129A0_filesel;
+extern s32 D_801146D4_filesel;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
@@ -716,7 +718,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80111790_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80111944_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801119F4_filesel);
+void func_801119F4_filesel(void) {
+    D_801129A0_filesel = 0;
+    D_801146D4_filesel = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80111A08_filesel);
 
