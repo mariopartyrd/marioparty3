@@ -1,6 +1,8 @@
 #include "common.h"
 
 extern s16 D_8010B8FC_w10;
+extern s16 D_8010BA4C_w10;
+extern s16 D_8010BA4E_w10;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801059D0_w10);
 
@@ -39,7 +41,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106230_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106314_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010649C_w10);
+void func_8010649C_w10(void) {
+    HuSprKill(D_8010BA4E_w10);
+    HuSprGrpKill(D_8010BA4C_w10);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801064C8_w10);
 
