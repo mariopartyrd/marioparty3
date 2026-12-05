@@ -16,7 +16,9 @@ extern Object *D_8011EAC8_w03[];
 extern Process *D_8011EB08_w03;
 extern Object *D_8011EB0C_w03;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801059D0_w03);
+s16 func_801059D0_w03(void) {
+    return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801059F8_w03);
 
