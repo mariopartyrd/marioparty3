@@ -421,7 +421,9 @@ u16 func_80113204_option(s32 arg0) {
     return D_800D0590_main[arg0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113218_option);
+s16 func_80113218_option(void) {
+    return func_801109AC_option();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011323C_option);
 
