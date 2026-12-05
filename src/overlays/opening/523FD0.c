@@ -10,6 +10,7 @@ void opContErrorCreate(void);
 extern Vec D_80114BB8_opening;
 extern Vec D_80114BC4_opening;
 extern RectF D_80114BD0_opening;
+extern s32 D_80117338_opening;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
@@ -214,7 +215,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEvent);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEventKill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110B90_opening);
+void func_80110B90_opening(void) {
+    D_80117338_opening = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110B9C_opening);
 
