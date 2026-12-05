@@ -3,6 +3,7 @@
 extern s32 D_8011B94C_mstory2;
 extern s16 D_8011B946_mstory2;
 extern u16 D_8011C646_mstory2;
+extern s16 D_8011C644_mstory2;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801059A0_mstory2);
 
@@ -44,7 +45,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80105FBC_mstory2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801060A4_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801060D4_mstory2);
+void func_801060D4_mstory2(void) {
+    func_80060EA8_main(D_8011C644_mstory2, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801060F8_mstory2);
 
