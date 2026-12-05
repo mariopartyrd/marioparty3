@@ -41,10 +41,10 @@ typedef struct TelopData {
 // void func_8003B128_main(char*);
 // void func_8005FBA4_main(u8 *, s32);
 // s32 func_80060880_main(s32 arg0, s32 arg1, s32 arg2);
-// extern void func_8008EBD0_main(f32, f32*, f32*);
+// extern void sincosdf(f32, f32*, f32*);
 // void func_800610E0_main(s16);
 // void func_800FC938_shared_board(void);
-// f32 HuMathSin(f32);
+// f32 sindf(f32);
 // void MBStatusItemScaleSet(s32, s32, f32, f32);
 // void func_800DC06C_shared_board(void);
 // void func_800DC0E0_shared_board(s32 playerNo);
@@ -327,52 +327,52 @@ s32 MBItemKinokoExec(void) {
 }
 
 s32 MBItemKeymanExec(void) {
-    MBItemSubFunctions[17]();
+    MBItemSubFunctions[IFUNC_17]();
     return 1;
 }
 
 s32 MBItemNKinokoExec(void) {
-    MBItemSubFunctions[8]();
+    MBItemSubFunctions[IFUNC_8]();
     GwPlayer[GwSystem.current_player_index].itemNo[D_80100F90_shared_board] = ITEM_NONE;
     MBItemRemoveEmpty(GwSystem.current_player_index);
-    MBItemSubFunctions[10]();
+    MBItemSubFunctions[IFUNC_10]();
     return 1;
 }
 
 s32 MBItemRKinokoExec(void) {
     void *temp_s0;
 
-    MBItemSubFunctions[8]();
+    MBItemSubFunctions[IFUNC_8]();
     GwPlayer[GwSystem.current_player_index].itemNo[D_80100F90_shared_board] = ITEM_NONE;
     MBItemRemoveEmpty(GwSystem.current_player_index);
-    MBItemSubFunctions[11]();
+    MBItemSubFunctions[IFUNC_11]();
     return 1;
 }
 
 s32 MBItemShopPhoneExec(void) {
-    MBItemSubFunctions[14]();
+    MBItemSubFunctions[IFUNC_14]();
     return 1;
 }
 
 s32 MBItemKoopaPhoneExec(void) {
-    MBItemSubFunctions[15]();
+    MBItemSubFunctions[IFUNC_15]();
     return 1;
 }
 
 s32 MBItemStarYokeExec(void) {
-    MBItemSubFunctions[16]();
+    MBItemSubFunctions[IFUNC_16]();
     return 1;
 }
 
 s32 MBItemRobBoxExec(void) {
-    MBItemSubFunctions[3]();
+    MBItemSubFunctions[IFUNC_PLUNDER_CHEST]();
     return 1;
 }
 
 s32 MBItemKettouExec(void) {
     s32 temp_v0;
 
-    MBItemSubFunctions[7]();
+    MBItemSubFunctions[IFUNC_7]();
     GwPlayer[GwSystem.current_player_index].itemNo[D_80100F90_shared_board] = ITEM_NONE;
     MBItemRemoveEmpty(GwSystem.current_player_index);
     MBStatusShrink(-1);
@@ -387,7 +387,7 @@ s32 MBItemKettouExec(void) {
 
     GwSystem.unk_58 = ~(1 << MBPlayerTurnGet());
     GwSystem.playerIndexVisitingBowser = ((1 << MBPlayerTurnGet()) | 0x8000);
-    temp_v0 = MBKettouExec(MBPlayerGet(CUR_PLAYER)); //intentionally implicit; required (this is supposed to have 2 args)
+    temp_v0 = MBKettouExec(MBPlayerGet(CUR_PLAYER)); // The original call omits the second argument.
 
     if (temp_v0 != 0) {
         if (temp_v0 == 1) {
@@ -425,7 +425,7 @@ s32 MBItemWarpBlockExec(void) {
     }
 
     func_800FC938_shared_board();
-    MBItemSubFunctions[2]();
+    MBItemSubFunctions[IFUNC_WARP_BLOCK]();
     return 1;
 }
 
@@ -449,7 +449,7 @@ s32 MBItemSKinokoExec(void) {
     }
 
     func_800DCA64_shared_board(GwSystem.current_player_index);
-    MBItemSubFunctions[6]();
+    MBItemSubFunctions[IFUNC_MUSHROOM]();
     GwPlayer[GwSystem.current_player_index].itemNo[D_80100F90_shared_board] = ITEM_NONE;
     MBItemRemoveEmpty(GwSystem.current_player_index);
     func_800DE9AC_shared_board(GwSystem.current_player_index, 3);
@@ -463,12 +463,12 @@ s32 MBItemTereBellExec(void) {
     GW_PLAYER *temp_s0;
 
     temp_s0 = MBPlayerGet(CUR_PLAYER);
-    MBItemSubFunctions[7]();
+    MBItemSubFunctions[IFUNC_7]();
     MBMasuCurSet(MBMasuLinkMasuIdGet(temp_s0->clink, temp_s0->cidx));
     MBStatusShrink(-1);
     MBStatusItemDispSetAll(0);
     MBStatusGrow(-1);
-    MBItemSubFunctions[0]();
+    MBItemSubFunctions[IFUNC_BOO]();
     GwPlayer[GwSystem.current_player_index].itemNo[D_80100F90_shared_board] = ITEM_NONE;
     MBItemRemoveEmpty(GwSystem.current_player_index);
     MBStatusItemIconSprReinit(-1);
@@ -476,11 +476,11 @@ s32 MBItemTereBellExec(void) {
 }
 
 s32 MBItemTereYokeSprayExec(void) {
-    MBItemSubFunctions[8]();
+    MBItemSubFunctions[IFUNC_8]();
     GwPlayer[GwSystem.current_player_index].itemNo[D_80100F90_shared_board] = ITEM_NONE;
     MBItemRemoveEmpty(GwSystem.current_player_index);
     MBDlgWinExec(-1, 0x3A1C);
-    MBItemSubFunctions[18]();
+    MBItemSubFunctions[IFUNC_KOOPA_KARD]();
     return 1;
 }
 
@@ -505,7 +505,7 @@ s32 MBItemMajinLampExec(void) {
         if (temp_s0->rev & 0x80) {
             temp_s0->rev &= ~0x80;
             MBDlgWinExec(-1, 0x3A1B);
-            MBItemSubFunctions[1]();
+            MBItemSubFunctions[IFUNC_MAGIC_LAMP]();
             return 1;
         }
     }
@@ -518,13 +518,13 @@ s32 MBItemMajinLampExec(void) {
         MBDlgWinExec(-1, 0x3A1A);
     }        
     
-    MBItemSubFunctions[1]();
+    MBItemSubFunctions[IFUNC_MAGIC_LAMP]();
     return 1;
 }
 
 
 s32 MBItemKoopaCardExec(void) {
-    MBItemSubFunctions[8]();
+    MBItemSubFunctions[IFUNC_8]();
     GwPlayer[GwSystem.current_player_index].itemNo[D_80100F90_shared_board] = ITEM_NONE;
     MBItemRemoveEmpty(GwSystem.current_player_index);
     MBDlgWinExec(-1, 0x3A22);
@@ -538,21 +538,21 @@ s32 MBItemExchangeBoxExec(void) {
 }
 
 s32 MBItemGambleCoinExec(void) {
-    MBItemSubFunctions[0x14]();
+    MBItemSubFunctions[IFUNC_20]();
     return 1;
 }
 
 s32 MBItemAfter5Exec(void) {
-    MBItemSubFunctions[0x15]();
+    MBItemSubFunctions[IFUNC_21]();
     return 1;
 }
 
 void MBItemKoopaNKinokoExec(void) {
-    MBItemSubFunctions[12]();
+    MBItemSubFunctions[IFUNC_12]();
 }
 
 void MBItemKoopaRKinokoExec(void) {
-    MBItemSubFunctions[13]();
+    MBItemSubFunctions[IFUNC_13]();
 }
 
 //file split starting here? functions kind of change the general idea of what they accomplish at this point
@@ -603,7 +603,7 @@ static void MBItemScaleEff(void) {
         if (var_f20 > 360.0f) {
             var_f20 -= 360.0f;
         }
-        temp_f0 = (HuMathSin(var_f20) * 0.2f) + 1.0f;
+        temp_f0 = (sindf(var_f20) * 0.2f) + 1.0f;
         MBStatusItemScaleSet(GwSystem.current_player_index, *temp_s0, temp_f0, temp_f0);
         HuPrcVSleep();
         var_f20 += 13.0f;
@@ -1022,7 +1022,7 @@ void MBItemKSuitEnd(void) {
 }
 
 void MBItemMajinLampStarExec(void) {
-    MBItemSubFunctions[9]();
+    MBItemSubFunctions[IFUNC_9]();
 }
 
 s32 MBItemFind(s32 playerNo, s32 itemID) {
@@ -1145,7 +1145,7 @@ static void MBTelopLast5Main(omObjData *obj) {
     switch (obj->work[0]) {
     case 0:
         obj->rot.x += 30.0f;
-        scale = HuMathSin(obj->rot.x) * 0.5f + 1.0f;
+        scale = sindf(obj->rot.x) * 0.5f + 1.0f;
         obj->scale.x = scale;
         HuSprScaleSet(D_80102D48_shared_board[0], 0, scale, scale);
         if (obj->rot.x >= 360.0f) {
@@ -1246,7 +1246,7 @@ static void MBTelopMgTypeMain(omObjData *obj) {
 
     if (obj->work[3] != 0) {
         obj->work[3]--;
-        if (obj->work[3] < 2 && (u32)(obj->work[0] - 4) < 2) {
+        if (obj->work[3] < 2 && (obj->work[0] - 4) < 2) {
             HuAudFXPlay(0x206);
         }
     } else {
@@ -1275,7 +1275,7 @@ static void MBTelopMgTypeMain(omObjData *obj) {
     func_80054904_main(D_80102CE0_shared_board[D_80102D34_shared_board],
         0,
         (obj->rot.x + 80.0f),
-        (D_80102D58_shared_board + 2.0f * HuMathSin(obj->rot.z)));
+        (D_80102D58_shared_board + 2.0f * sindf(obj->rot.z)));
 
     for (i = 1; D_8010118C_shared_board[obj->work[0]] >= i; i++) {
         func_80055458_main(D_80102CE0_shared_board[D_80102D34_shared_board], i, (obj->scale.x * 256.0f));
@@ -1383,7 +1383,7 @@ void MBTelopMgTypeCreate(s32 arg0, u32 arg1) {
     s32 var_a0;
     s32 var_s1;
 
-    if (!((u8) D_80102D36_shared_board & 4) && ((var_s1 = func_800F52C4_shared_board(), (((~var_s1 == 0) | (arg0 != 0)) == 0)) || (var_s1 = arg0 + 2, (arg0 != 0)))) {
+    if (!(D_80102D36_shared_board & 4) && ((var_s1 = func_800F52C4_shared_board(), (((~var_s1 == 0) | (arg0 != 0)) == 0)) || (var_s1 = arg0 + 2, (arg0 != 0)))) {
         modelObj = MBModelFileCreate(0x130204, -1, 1.8f, 0, 0);
         D_80102D54_shared_board = modelObj;
         func_8001C258_main(modelObj->omObj1->model[0], 0x180, 0);
@@ -1519,7 +1519,7 @@ UnkMBGuideData* MBGuideCreate(u32* arg0, s32 arg1) {
         func_8001C8A8_main(temp_v0->obj->omObj1->model[0], 2);
 
         temp_a2 = &HmfModelData[temp_v0->obj->omObj1->model[0]];
-        func_8008EBD0_main(15.0f, &temp_a2->mtx[6], &temp_a2->mtx[5]);
+        sincosdf(15.0f, &temp_a2->mtx[6], &temp_a2->mtx[5]);
 
         HmfModelData[temp_v0->obj->omObj1->model[0]].mtx[9] = -HmfModelData[temp_v0->obj->omObj1->model[0]].mtx[6];
 
