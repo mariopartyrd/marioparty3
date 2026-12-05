@@ -2,6 +2,7 @@
 #include "ovl_81.h"
 
 extern s32 D_801014E0_name_81;
+extern s32 D_801014E4_name_81;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4710_name_81);
 
@@ -85,7 +86,9 @@ void func_800F79D0_name_81(s32 arg0) {
     D_801014E0_name_81 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F79DC_name_81);
+void func_800F79DC_name_81(s32 arg0) {
+    D_801014E4_name_81 = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F79E8_name_81);
 
