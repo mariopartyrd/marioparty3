@@ -27,6 +27,9 @@ extern Vec D_8010D45C_inst;
 extern Vec D_8010D48C_inst;
 void func_80107BF8_inst(void);
 extern void (*D_8010DDDC_inst)(void);
+extern void *D_8010DC10_inst;
+extern void *D_8010DC14_inst;
+extern void *D_8010DC18_inst;
 
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
@@ -285,7 +288,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107E20_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107E98_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107EE0_inst);
+void func_80107EE0_inst(void) {
+    DataClose(D_8010DC18_inst);
+    DataClose(D_8010DC10_inst);
+    DataClose(D_8010DC14_inst);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107F18_inst);
 
