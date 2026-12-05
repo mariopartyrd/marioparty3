@@ -54,7 +54,9 @@ s16 func_80105CB0_filesel(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80105CC4_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80105CE0_filesel);
+void func_80105CE0_filesel(s32 arg0, s32 arg1) {
+    D_801135D0_filesel[arg0] = func_8000B838_main(arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80105D18_filesel);
 
