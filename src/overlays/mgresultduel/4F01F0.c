@@ -11,6 +11,7 @@ extern UnkOmData D_80109338_mgresultduel;
 extern s8 D_80108E78_mgresultduel;
 void func_80106278_mgresultduel(void);
 extern void (*D_8010933C_mgresultduel)(void);
+void func_80106574_mgresultduel(void);
 void func_80106054_mgresultduel(void);
 void func_80106544_mgresultduel(omObjData *);
 void func_80106270_mgresultduel(omObjData *);
@@ -87,7 +88,9 @@ void func_8010654C_mgresultduel(void) {
     D_8010933C_mgresultduel = func_80106278_mgresultduel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106560_mgresultduel);
+void func_80106560_mgresultduel(void) {
+    D_8010933C_mgresultduel = func_80106574_mgresultduel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106574_mgresultduel);
 
