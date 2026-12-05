@@ -7,7 +7,9 @@ extern s16 D_8011C644_mstory2;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801059A0_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801059BC_mstory2);
+void func_801059BC_mstory2(void) {
+    HmfLightColorSet(1, 0xFFU, 0xFFU, 0xFFU);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801059E4_mstory2);
 
