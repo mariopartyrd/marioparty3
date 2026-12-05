@@ -390,7 +390,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111D90_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111DAC_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111E00_option);
+void func_80111E00_option(s32 arg0) {
+    do {
+        HuPrcVSleep();
+    } while (!(arg0 & *D_800D5558_main));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111E3C_option);
 
