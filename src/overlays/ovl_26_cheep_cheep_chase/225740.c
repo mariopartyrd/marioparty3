@@ -103,7 +103,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010A938_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010ACD8_cheep_cheep_chase);
+void func_8010ACD8_cheep_cheep_chase(s32 arg0) {
+    s32 temp_a0;
+
+    temp_a0 = arg0 & 0xFF;
+    D_800CBB6E_main[temp_a0] = 0;
+    D_800D20A1_main[temp_a0] = 0;
+    D_800CDA7C_main[temp_a0] = 0;
+    D_800D5558_main[temp_a0] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010AD14_cheep_cheep_chase);
 
