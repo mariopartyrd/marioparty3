@@ -48,7 +48,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80107704_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80107724_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80107744_w04);
+void func_80107744_w04(void) {
+    GwSystem.current_board_index = 3;
+    omInitObjMan(0xA, 0);
+    omOvlGotoEx(0x47, 0, 0x192U);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80107780_w04);
 
