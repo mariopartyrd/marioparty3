@@ -4,6 +4,8 @@ extern s32 D_80110C10_modesel;
 extern s16 D_8010FE10_modesel[];
 extern u8 D_8010F2A0_modesel[];
 extern u8 D_8010F2B0_modesel[];
+extern s16 D_80110990_modesel;
+extern u16 D_80110992_modesel;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
@@ -113,7 +115,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106A38_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106AA8_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106B0C_modesel);
+void func_80106B0C_modesel(void) {
+    func_8000C184_main(D_80110992_modesel);
+    HuSprKill(D_80110990_modesel);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106B38_modesel);
 
