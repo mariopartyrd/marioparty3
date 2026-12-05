@@ -20,6 +20,7 @@ void func_80007DD8_main(s16);
 extern u8 D_800D09A8_main;
 extern str800D5298 D_800D5298_main;
 extern s32 D_800D52C0_main;
+extern s16 D_800D037E_main;
 
 u16 D_800A1900_main = 1;
 u16 D_800A1902_main = 1;
@@ -61,7 +62,11 @@ INCLUDE_ASM("asm/nonmatchings/audio", func_8004A7C4_main);
 
 INCLUDE_ASM("asm/nonmatchings/audio", func_8004A880_main);
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004A918_main);
+void func_8004A918_main(s32 arg0) {
+    func_8004A5C4_main((s32)(s16)arg0);
+    func_800036E8_main(D_800D037E_main, 0x7F);
+    func_8004A7C4_main(0);
+}
 
 // HuAudSeqStop?
 void func_8004A950_main(void) {
