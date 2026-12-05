@@ -72,7 +72,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECD0C_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECD88_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECDE8_name_81);
+void func_800ECDE8_name_81(void) {
+    GW_PLAYER *temp_v0;
+
+    temp_v0 = MBDGetPlayerStruct(-1);
+    temp_v0->rev |= 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECE10_name_81);
 
