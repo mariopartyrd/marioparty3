@@ -55,7 +55,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B588_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B5D0_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B82C_msetup);
+void func_8010B82C_msetup(s32 arg0) {
+    func_8005B43C_main(D_8011A890_msetup, arg0, -1, -1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B858_msetup);
 
