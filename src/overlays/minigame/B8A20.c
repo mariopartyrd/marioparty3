@@ -4,6 +4,7 @@ extern s32 D_800EB924_minigame;
 extern s16 D_800EB91A_minigame;
 extern s32 D_800EB91C_minigame;
 extern s32 D_800EB920_minigame;
+extern u8 *D_800EBDE0_minigame;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E5EA0_minigame);
 
@@ -36,7 +37,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E6C_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E7C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E8C_minigame);
+u8 func_800E6E8C_minigame(void) {
+    return *D_800EBDE0_minigame;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E9C_minigame);
 
