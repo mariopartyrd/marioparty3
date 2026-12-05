@@ -15,6 +15,8 @@ extern Process *D_8011EC18_w02;
 extern Object *D_8011EC1C_w02;
 extern s16 D_8011C6A0_w02[]; // mb2ev_StarGuideMasu
 extern s32 D_8011D958_w02;
+extern s16 D_8011ED00_w02;
+extern omObjData *D_8011ED04_w02;
 
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
@@ -445,7 +447,10 @@ void func_801193D0_w02(void) {
     D_8011D958_w02 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801193DC_w02);
+void func_801193DC_w02(void) {
+    func_8001ACDC_main(D_8011ED00_w02);
+    omDelObj(D_8011ED04_w02);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119408_w02);
 
