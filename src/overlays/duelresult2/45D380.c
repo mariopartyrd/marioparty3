@@ -48,7 +48,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80108BA0_duelre
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80108BCC_duelresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80108BF8_duelresult2);
+void func_80108BF8_duelresult2(void) {
+    Hu3DCamInit(2U);
+    HmfLightColorSet(1, 0xFFU, 0xFFU, 0xFFU);
+}
 
 void func_80108C28_duelresult2(void) {
 }
