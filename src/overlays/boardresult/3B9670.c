@@ -108,7 +108,12 @@ void func_8010BC3C_boardresult(void) {
     func_800F4300_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010BC70_boardresult);
+void func_8010BC70_boardresult(void) {
+    func_800F4314_name_81();
+    func_800EF880_name_81();
+    func_800F4030_name_81();
+    func_800D7F0C_name_81();
+}
 
 void func_8010BCA4_boardresult(void) {
     Hu3DCamInit(1);
