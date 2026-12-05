@@ -113,6 +113,9 @@ void func_8010BCA4_boardresult(void) {
     func_800E8180_name_81(1000.0f, 10000.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010BD04_boardresult);
+void func_8010BD04_boardresult(void) {
+    MBDBackKill();
+    MBDBackClose();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult/3B9670", D_8010EADC_boardresult);
