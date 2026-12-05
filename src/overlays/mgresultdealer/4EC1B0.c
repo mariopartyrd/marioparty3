@@ -2,6 +2,7 @@
 
 extern s8 D_801098E2_mgresultdealer;
 extern s8 D_80109911_mgresultdealer;
+extern s8 D_80109931_mgresultdealer;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801059A0_mgresultdealer);
 
@@ -72,7 +73,9 @@ void func_80108258_mgresultdealer(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80108260_mgresultdealer);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_8010829C_mgresultdealer);
+s8 func_8010829C_mgresultdealer(void) {
+    return D_80109931_mgresultdealer;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801082A8_mgresultdealer);
 
