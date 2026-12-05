@@ -452,7 +452,9 @@ INCLUDE_ASM("asm/nonmatchings/window", func_80060EA8_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8006105C_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_800610E0_main);
+void func_800610E0_main(s16 arg0) {
+    func_8005F364_main(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_80061100_main);
 
