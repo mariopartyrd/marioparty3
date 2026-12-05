@@ -5,6 +5,11 @@ extern u8 D_800CCF84_main;
 extern u8 D_800CDA74_main;
 extern u8 D_800D0598_main;
 extern u8 D_800D212E_main;
+extern s32 D_800A26D4_main;
+extern s32 D_800BDA70_main;
+extern s32 D_800BDA74_main;
+extern s8 D_800D5304_main;
+extern s32 D_800D5550_main;
 
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeInit);
 
@@ -80,6 +85,10 @@ INCLUDE_ASM("asm/nonmatchings/wipe", func_8006619C_main);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_800661D4_main);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_800661F8_main);
+void func_800661F8_main(void) {
+    D_800BDA70_main = D_800A26D4_main;
+    D_800BDA74_main = D_800D5550_main;
+    D_800D5304_main = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_80066228_main);
