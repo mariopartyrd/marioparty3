@@ -4,7 +4,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_801059A0_ey
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_801059BC_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80105A3C_eye_sore);
+s32 func_80105A3C_eye_sore(s32 arg0) {
+    return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80105A74_eye_sore);
 
