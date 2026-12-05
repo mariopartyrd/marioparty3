@@ -16,6 +16,7 @@ extern s16 D_801155B0_opening[];
 extern s32 D_80114BE0_opening;
 extern s16 D_801171B0_opening;
 extern u16 D_801171B2_opening;
+extern u16 D_80117752_opening;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
@@ -371,6 +372,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opContErrorCreate);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opContErrorDispOn);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opContErrorDispOff);
+void opContErrorDispOff(void) {
+    if (GWContErrorGet() == 0) {
+        func_8000BB94_main(D_80117752_opening);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opContErrorKill);
