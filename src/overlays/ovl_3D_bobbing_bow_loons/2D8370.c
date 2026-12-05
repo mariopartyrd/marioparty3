@@ -18,7 +18,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801068B0_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80106A00_bobbing_bow_loons);
+void func_80106A00_bobbing_bow_loons(void) {
+    if (WipeStatGet() == 0) {
+        func_8005F524_main();
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801097D0_bobbing_bow_loons);
 
