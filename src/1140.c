@@ -197,7 +197,9 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80006E30_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80006FC4_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_8000704C_main);
+s32 func_8000704C_main(void) {
+    return D_800A97BC_main;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80007058_main);
 
