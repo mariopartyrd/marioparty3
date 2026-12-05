@@ -3,6 +3,9 @@
 extern s32 D_80113518_pump_pump_away;
 extern s32 D_8011351C_pump_pump_away;
 extern s32 D_80113520_pump_pump_away;
+extern s32 D_801135D8_pump_pump_away;
+extern s16 D_801135DC_pump_pump_away;
+extern s32 D_801135E0_pump_pump_away;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801059A0_pump_pump_away);
 
@@ -297,7 +300,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110824_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110868_pump_pump_away);
+void func_80110868_pump_pump_away(void) {
+    D_801135D8_pump_pump_away = -1;
+    D_801135DC_pump_pump_away = 0;
+    D_801135E0_pump_pump_away = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110888_pump_pump_away);
 
