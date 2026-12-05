@@ -11,6 +11,7 @@ extern Vec D_80114BB8_opening;
 extern Vec D_80114BC4_opening;
 extern RectF D_80114BD0_opening;
 extern s32 D_80117338_opening;
+extern s32 D_80114EA4_opening;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
@@ -38,7 +39,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleMain);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opBtnStartCheck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEndReset);
+void opDemoEndReset(void) {
+    D_80114EA4_opening = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEndSet);
 
