@@ -13,6 +13,8 @@ void func_80106278_mgresultduel(void);
 extern void (*D_8010933C_mgresultduel)(void);
 void func_80108318_mgresultduel(void);
 extern void (*D_80109320_mgresultduel)(void);
+void func_80108820_mgresultduel(void);
+extern void (*D_80109328_mgresultduel)(void);
 void func_80106744_mgresultduel(void);
 void func_80106574_mgresultduel(void);
 void func_80106054_mgresultduel(void);
@@ -183,7 +185,9 @@ void func_80108D28_mgresultduel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80108D30_mgresultduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80108E04_mgresultduel);
+void func_80108E04_mgresultduel(void) {
+    D_80109328_mgresultduel = func_80108820_mgresultduel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80108E18_mgresultduel);
 
