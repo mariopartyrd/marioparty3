@@ -3,6 +3,8 @@
 extern s32 D_80114AB0_mstory1;
 extern s32 D_80114A80_mstory1;
 extern s16 D_801158B0_mstory1;
+extern s16 D_801158B2_mstory1;
+extern u16 D_801158B8_mstory1;
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48C120", D_80114C50_mstory1);
 
@@ -12,7 +14,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105D80_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105E00_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105EC0_mstory1);
+void func_80105EC0_mstory1(void) {
+    func_8001C258_main(D_801158B2_mstory1, 4, 4);
+    func_8000BB94_main(D_801158B8_mstory1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105EF4_mstory1);
 
