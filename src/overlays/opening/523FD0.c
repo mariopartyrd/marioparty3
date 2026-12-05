@@ -43,7 +43,9 @@ void opDemoEndReset(void) {
     D_80114EA4_opening = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEndSet);
+void opDemoEndSet(s32 arg0) {
+    D_80114EA4_opening = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEndGet);
 
