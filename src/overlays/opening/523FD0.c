@@ -370,7 +370,11 @@ void opSleep(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opContErrorCreate);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opContErrorDispOn);
+void opContErrorDispOn(void) {
+    if (GWContErrorGet() == 0) {
+        func_8000BB54_main(D_80117752_opening);
+    }
+}
 
 void opContErrorDispOff(void) {
     if (GWContErrorGet() == 0) {
