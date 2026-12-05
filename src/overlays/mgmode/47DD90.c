@@ -28,6 +28,7 @@ extern void *D_8011B660_mgmode;
 extern s16 D_8011A3E0_mgmode;
 extern s16 D_8011B668_mgmode;
 extern s16 D_8011B66A_mgmode;
+extern s16 D_8011B66E_mgmode;
 
 s16 func_80116B20_mgmode(void) {
     s16 sprGrp;
@@ -248,7 +249,9 @@ void func_801182A8_mgmode(s16 arg0) {
     D_8011B66A_mgmode = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182B4_mgmode);
+void func_801182B4_mgmode(s16 arg0) {
+    D_8011B66E_mgmode = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182C0_mgmode);
 
