@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern u8 D_8010F6F4_stacked_deck;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801059A0_stacked_deck);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801059BC_stacked_deck);
@@ -14,7 +16,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80105BB
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80105CBC_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80106290_stacked_deck);
+void func_80106290_stacked_deck(u8 arg0) {
+    D_8010F6F4_stacked_deck = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010629C_stacked_deck);
 
