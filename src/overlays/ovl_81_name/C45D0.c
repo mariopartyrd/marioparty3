@@ -2,6 +2,8 @@
 #include "ovl_81.h"
 
 extern s32 D_80100E40_name_81;
+extern s16 D_80102B50_name_81;
+extern omObjData *D_80102B54_name_81;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DC800_name_81);
 
@@ -43,7 +45,10 @@ void func_800DD564_name_81(void) {
     D_80100E40_name_81 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD570_name_81);
+void func_800DD570_name_81(void) {
+    func_8001ACDC_main(D_80102B50_name_81);
+    omDelObj(D_80102B54_name_81);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD59C_name_81);
 
