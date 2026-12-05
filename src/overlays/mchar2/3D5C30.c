@@ -28,4 +28,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mchar2/3D5C30", func_80106CA8_mchar2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mchar2/3D5C30", func_80106D24_mchar2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar2/3D5C30", func_80106D80_mchar2);
+void func_80106D80_mchar2(void) {
+    if (WipeStatGet() == 0) {
+        omOvlReturnEx(1);
+    }
+}
