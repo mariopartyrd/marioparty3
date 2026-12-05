@@ -16,7 +16,9 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80000DF0_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80000E9C_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000EA8_main);
+void func_80000EA8_main(str800D5298 *arg0) {
+    bcopy(func_80000E9C_main(), arg0, 0x6C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80000EDC_main);
 
