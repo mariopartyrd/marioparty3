@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s16 D_8010B8FC_w10;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801059D0_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105A0C_w10);
@@ -79,7 +81,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010714C_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107228_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107344_w10);
+void func_80107344_w10(s16 arg0) {
+    D_8010B8FC_w10 = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107350_w10);
 
