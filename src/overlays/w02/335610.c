@@ -7,13 +7,14 @@
 #include "../ovl_80_shared_board/10C230.h"
 
 void func_80105CA4_w02(void);
-void func_80106094_w02(void*);
+void func_80106094_w02(void *);
 extern s32 D_8011C6B0_w02[];
 extern s32 D_8011C6CC_w02[];
-extern Object* D_8011EBD8_w02[];
-extern Process* D_8011EC18_w02;
-extern Object* D_8011EC1C_w02;
-extern s16 D_8011C6A0_w02[]; //mb2ev_StarGuideMasu
+extern Object *D_8011EBD8_w02[];
+extern Process *D_8011EC18_w02;
+extern Object *D_8011EC1C_w02;
+extern s16 D_8011C6A0_w02[]; // mb2ev_StarGuideMasu
+extern s32 D_8011D958_w02;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801059D0_w02);
 
@@ -30,14 +31,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80105CA4_w02);
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80106094_w02);
 
 #define GET_STAR_MODEL() D_8011EBD8_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]]
-//MB3Ev_StarMapView
+// MB3Ev_StarMapView
 void func_80106120_w02(void) {
     UnkMBGuideData *guide;
     Process *proc;
     SpaceData *space;
     s32 face;
     s32 mesNum;
-    GW_SYSTEM* system = &GwSystem;
+    GW_SYSTEM *system = &GwSystem;
 
     D_800A12D4_main = 0;
     guide = MBGuideCreate(0, 0);
@@ -120,7 +121,6 @@ void func_80106120_w02(void) {
     omOvlKill();
     HuPrcVSleep();
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801064DC_w02);
 
@@ -437,7 +437,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119360_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801193C0_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801193D0_w02);
+void func_801193D0_w02(void) {
+    D_8011D958_w02 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801193DC_w02);
 
