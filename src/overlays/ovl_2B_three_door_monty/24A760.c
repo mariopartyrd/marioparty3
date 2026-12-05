@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern u8 D_8010EC30_three_door_monty;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801059A0_three_door_monty);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801059BC_three_door_monty);
@@ -14,7 +16,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80105CBC_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801062E8_three_door_monty);
+void func_801062E8_three_door_monty(u8 arg0) {
+    D_8010EC30_three_door_monty = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801062F4_three_door_monty);
 
