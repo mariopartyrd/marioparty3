@@ -43,7 +43,9 @@ u8 func_800E6E8C_minigame(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E9C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6F0C_minigame);
+void func_800E6F0C_minigame(s8 arg0) {
+    *D_800EBDE0_minigame = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6F1C_minigame);
 
