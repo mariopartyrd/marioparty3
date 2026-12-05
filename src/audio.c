@@ -85,7 +85,9 @@ INCLUDE_ASM("asm/nonmatchings/audio", func_8004AA04_main);
 
 INCLUDE_ASM("asm/nonmatchings/audio", func_8004AA38_main);
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004AA60_main);
+s16 func_8004AA60_main(void) {
+    return func_800038EC_main(D_800CDBC8_main);
+}
 
 s16 HuAudFXPlay(s16 seId) {
     if (D_800A1902_main == 0) {
