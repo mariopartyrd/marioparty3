@@ -14,7 +14,13 @@ void func_80105B7C_river_raiders(u8 arg0) {
     D_80110D90_river_raiders = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105B88_river_raiders);
+f32 func_80105B88_river_raiders(f32 arg0, f32 *arg1, f32 arg2) {
+    f32 temp_f0;
+
+    temp_f0 = *arg1;
+    *arg1 = temp_f0 - arg2;
+    return arg0 + temp_f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105BA4_river_raiders);
 
