@@ -25,6 +25,8 @@ extern s8 D_8010D40B_inst;
 extern s8 D_8010D411_inst;
 extern Vec D_8010D45C_inst;
 extern Vec D_8010D48C_inst;
+void func_80107BF8_inst(void);
+extern void (*D_8010DDDC_inst)(void);
 
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
@@ -171,7 +173,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801079CC_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107A24_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107BE4_inst);
+void func_80107BE4_inst(void) {
+    D_8010DDDC_inst = func_80107BF8_inst;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D770_inst);
 
