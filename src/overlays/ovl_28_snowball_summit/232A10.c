@@ -1,5 +1,8 @@
 #include "common.h"
 
+extern s32 D_8010F880_snowball_summit;
+extern s32 D_8010F884_snowball_summit;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801059A0_snowball_summit);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801059BC_snowball_summit);
@@ -177,7 +180,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CA18_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CA70_snowball_summit);
+void func_8010CA70_snowball_summit(void) {
+    D_8010F880_snowball_summit += D_8010F884_snowball_summit;
+    D_8010F884_snowball_summit = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CA98_snowball_summit);
 
