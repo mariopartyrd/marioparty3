@@ -1,14 +1,14 @@
 #include "common.h"
 #include "game/hmfman.h"
 
-extern void func_8000D06C_DC6C(omObjData *);
+extern void func_8000D06C_main(omObjData *);
 
-extern s16 func_8000CC98_D898(s32 arg0, s32 arg1);
-extern void func_80013390_13F90(
+extern s16 func_8000CC98_main(s32 arg0, s32 arg1);
+extern void func_80013390_main(
     s16 arg0, s32 arg1, s32 arg2, void (*arg3)(void));
-extern void func_8000D268_DE68(s16);
+extern void func_8000D268_main(s16);
 
-s16 func_8000CBA0_D7A0(s32 arg0, s32 arg1) {
+s16 func_8000CBA0_main(s32 arg0, s32 arg1) {
     s16 modelId;
     s16 i;
     f32 zero;
@@ -17,8 +17,8 @@ s16 func_8000CBA0_D7A0(s32 arg0, s32 arg1) {
     u8 *hmfData;
     u8 *entry;
 
-    modelId = func_8000CC98_D898(arg0, arg1 & ~0x60);
-    func_80013390_13F90(modelId, -1, 0, func_8000D268_DE68);
+    modelId = func_8000CC98_main(arg0, arg1 & ~0x60);
+    func_80013390_main(modelId, -1, 0, func_8000D268_main);
 
     hmfData = (u8 *)HmfModelData[modelId].hmf;
     modelSetup = (u8 *)HmfModelData[modelId].unkBC;
@@ -47,20 +47,20 @@ s16 func_8000CBA0_D7A0(s32 arg0, s32 arg1) {
     return modelId;
 }
 
-s16 func_8000CC98_D898(s32 arg0, s32 arg1) {
+s16 func_8000CC98_main(s32 arg0, s32 arg1) {
     s16 modelId;
 
-    modelId = func_8000B108_BD08(arg0, arg1);
+    modelId = func_8000B108_main(arg0, arg1);
     Hu3DModelPosSet(modelId, 0.0f, 0.0f, 0.0f);
-    func_8001C2FC_1CEFC(modelId, 0x20000, 0x20000);
-    func_8001C448_1D048(modelId);
-    func_8001C954_1D554(modelId);
-    func_8001C514_1D114(modelId);
+    func_8001C2FC_main(modelId, 0x20000, 0x20000);
+    func_8001C448_main(modelId);
+    func_8001C954_main(modelId);
+    func_8001C514_main(modelId);
 
     return modelId;
 }
 
-void func_8000CD00_D900(s16 modelId, f32 x, f32 y, f32 z) {
+void func_8000CD00_main(s16 modelId, f32 x, f32 y, f32 z) {
     s16 i;
     u8 *hmfData;
     u8 *modelSetup;
@@ -83,7 +83,7 @@ void func_8000CD00_D900(s16 modelId, f32 x, f32 y, f32 z) {
     }
 }
 
-s32 func_8000CD74_D974(s16 modelId, f32 x, f32 y, f32 z) {
+s32 func_8000CD74_main(s16 modelId, f32 x, f32 y, f32 z) {
     s16 i;
     u8 *hmfData;
     u8 *modelSetup;
@@ -124,15 +124,15 @@ s32 func_8000CD74_D974(s16 modelId, f32 x, f32 y, f32 z) {
     return 0;
 }
 
-s16 func_8000CED8_DAD8(s32 arg0, s32 arg1) {
+s16 func_8000CED8_main(s32 arg0, s32 arg1) {
     omObjData *obj;
     s16 modelId;
     HmfModelData_UnkBC_Struct *setup;
     f32 zero;
 
-    obj = omAddObj(1000, 0, 0, -1, func_8000D06C_DC6C);
+    obj = omAddObj(1000, 0, 0, -1, func_8000D06C_main);
 
-    modelId = func_8000CBA0_D7A0(arg0, arg1);
+    modelId = func_8000CBA0_main(arg0, arg1);
     obj->work[0] = modelId;
 
     setup = HmfModelData[modelId].unkBC;
@@ -150,7 +150,7 @@ s16 func_8000CED8_DAD8(s32 arg0, s32 arg1) {
     return modelId;
 }
 
-void func_8000CFA4_DBA4(s16 modelId, f32 x, f32 y, f32 z) {
+void func_8000CFA4_main(s16 modelId, f32 x, f32 y, f32 z) {
     HmfModelData_UnkBC_Struct *setup;
 
     setup = HmfModelData[modelId].unkBC;
@@ -160,27 +160,27 @@ void func_8000CFA4_DBA4(s16 modelId, f32 x, f32 y, f32 z) {
     *(f32 *)((u8 *)setup + 0x24) = z;
 }
 
-void func_8000CFD8_DBD8(s16 modelId, s16 timer) {
+void func_8000CFD8_main(s16 modelId, s16 timer) {
     HmfModelData_UnkBC_Struct *setup;
 
     setup = HmfModelData[modelId].unkBC;
     *(f32 *)((u8 *)setup + 0x14) = (f32)timer;
 }
 
-void func_8000D018_DC18(s16 modelId, f32 value) {
+void func_8000D018_main(s16 modelId, f32 value) {
     HmfModelData_UnkBC_Struct *setup;
 
     setup = HmfModelData[modelId].unkBC;
     *(f32 *)((u8 *)setup + 0x10) = value;
 }
 
-extern void func_800138EC_144EC(s16 arg0, s32 arg1, s32 arg2);
+extern void func_800138EC_main(s16 arg0, s32 arg1, s32 arg2);
 
-void func_8000D044_DC44(s16 modelId) {
-    func_800138EC_144EC(modelId, 5, 4);
+void func_8000D044_main(s16 modelId) {
+    func_800138EC_main(modelId, 5, 4);
 }
 
-void func_8000D06C_DC6C(omObjData *obj) {
+void func_8000D06C_main(omObjData *obj) {
     s16 modelId;
     s16 i;
     HmfData *hmfData;
@@ -225,7 +225,7 @@ void func_8000D06C_DC6C(omObjData *obj) {
     scan_done:
         __asm__ __volatile__("sll %0,%1,16\n\tsra %0,%0,16" : "=r"(exitIndex) : "r"(i));
         if (exitIndex == *(s16 *)((u8 *)hmfData + 0x1A)) {
-            func_8001ACDC_1B8DC(modelId);
+            func_8001ACDC_main(modelId);
             omDelObj(obj);
             return;
         }
@@ -251,7 +251,7 @@ void func_8000D06C_DC6C(omObjData *obj) {
         z = z / 256.0f -
             *(f32 *)((u8 *)setup + 0x10) / 2.0f;
 
-        func_8000CD74_D974(
+        func_8000CD74_main(
             modelId,
             x + *(f32 *)((u8 *)setup + 0x1C),
             *(f32 *)((u8 *)setup + 0x20),
@@ -259,9 +259,9 @@ void func_8000D06C_DC6C(omObjData *obj) {
     }
 }
 
-extern u8 D_80097720_98320[];
+extern u8 D_80097720_main[];
 
-void func_8000D268_DE68(s16 modelId) {
+void func_8000D268_main(s16 modelId) {
     s16 i;
     s16 count;
     u8 *hmfData;
@@ -306,7 +306,7 @@ void func_8000D268_DE68(s16 modelId) {
                 }
 
                 *(f32 *)(entry + 0x08) =
-                    ((f32)D_80097720_98320[(*(s16 *)(modelSetup + 0x02) + i) & 3] * factor + one) *
+                    ((f32)D_80097720_main[(*(s16 *)(modelSetup + 0x02) + i) & 3] * factor + one) *
                     *(f32 *)(entry + 0x04);
             }
 
@@ -318,13 +318,13 @@ void func_8000D268_DE68(s16 modelId) {
     (*(u16 *)(modelSetup + 0x02))++;
 }
 
-extern void *D_800D6A00_D7600[8];
+extern void *D_800D6A00_main[8];
 
-void func_8000D3AC_DFAC(void) {
+void func_8000D3AC_main(void) {
     s16 i;
     void **entry;
 
-    entry = D_800D6A00_D7600;
+    entry = D_800D6A00_main;
     i = 0;
 
     do {
@@ -336,7 +336,7 @@ void func_8000D3AC_DFAC(void) {
 
 extern void *HuMemAllocTag(s32 size, s16 tag);
 
-s16 func_8000D3E0_DFE0(
+s16 func_8000D3E0_main(
     s32 allocSize,
     s32 modelArg,
     s16 count,
@@ -349,7 +349,7 @@ s16 func_8000D3E0_DFE0(
     u8 *entries;
     f32 zero;
 
-    poolSlot = D_800D6A00_D7600;
+    poolSlot = D_800D6A00_main;
 
     for (slot = 0; slot < 8; slot++, poolSlot++) {
         if (*poolSlot == 0) {
@@ -375,15 +375,15 @@ s16 func_8000D3E0_DFE0(
         zero = 0.0f;
 
         do {
-            modelId = func_8000CC98_D898(
+            modelId = func_8000CC98_main(
                 allocSize, modelArg | 4);
 
             *(s16 *)(entries + 0x02) = modelId;
 
-            func_80013390_13F90(
+            func_80013390_main(
                 modelId, -1, 0, callback);
 
-            func_800138EC_144EC(modelId, 6, 6);
+            func_800138EC_main(modelId, 6, 6);
 
             *(f32 *)(entries + 0x0C) = zero;
             *(f32 *)(entries + 0x08) = zero;
@@ -398,16 +398,16 @@ s16 func_8000D3E0_DFE0(
     return slot;
 }
 
-extern s32 func_80013928_14528(s16 modelId);
-extern void func_80013954_14554(s16 modelId, s32 value);
+extern s32 func_80013928_main(s16 modelId);
+extern void func_80013954_main(s16 modelId, s32 value);
 
-s16 func_8000D550_E150(s16 poolIndex, f32 x, f32 y, f32 z) {
+s16 func_8000D550_main(s16 poolIndex, f32 x, f32 y, f32 z) {
     u8 *pool;
     u8 *entry;
     s16 i;
     s16 modelId;
 
-    pool = (u8 *)D_800D6A00_D7600[poolIndex];
+    pool = (u8 *)D_800D6A00_main[poolIndex];
     entry = *(u8 **)(pool + 0x04);
 
     i = 0;
@@ -415,7 +415,7 @@ s16 func_8000D550_E150(s16 poolIndex, f32 x, f32 y, f32 z) {
         do {
             modelId = *(s16 *)(entry + 0x02);
 
-            if (func_80013928_14528(modelId) & 4) {
+            if (func_80013928_main(modelId) & 4) {
                 break;
             }
 
@@ -431,23 +431,23 @@ s16 func_8000D550_E150(s16 poolIndex, f32 x, f32 y, f32 z) {
     modelId = *(s16 *)(entry + 0x02);
 
     Hu3DModelPosSet(modelId, x, y, z);
-    func_80013954_14554(modelId, 0);
-    func_800138EC_144EC(modelId, 6, 0);
-    func_8001C258_1CE58(modelId, 4, 0);
+    func_80013954_main(modelId, 0);
+    func_800138EC_main(modelId, 6, 0);
+    func_8001C258_main(modelId, 4, 0);
 
     return modelId;
 }
 
-extern s16 func_8000D3E0_DFE0(
+extern s16 func_8000D3E0_main(
     s32 arg0, s32 arg1, s16 arg2, void (*arg3)(void));
-extern void func_8000D694_E294(s16);
+extern void func_8000D694_main(s16);
 
-s16 func_8000D658_E258(s32 arg0, s16 arg1) {
-    return func_8000D3E0_DFE0(
-        0x85, arg0, arg1, func_8000D694_E294);
+s16 func_8000D658_main(s32 arg0, s16 arg1) {
+    return func_8000D3E0_main(
+        0x85, arg0, arg1, func_8000D694_main);
 }
 
-void func_8000D694_E294(s16 modelId) {
+void func_8000D694_main(s16 modelId) {
     u8 *hmfData;
     u8 *modelSetup;
     u8 *entry;
@@ -483,12 +483,12 @@ void func_8000D694_E294(s16 modelId) {
 
                 angle = (f32)((fullTurn / (s16)count) * i);
 
-                *(f32 *)(entry + 0x18) = HuMathSin(angle);
+                *(f32 *)(entry + 0x18) = sindf(angle);
 
                 *(f32 *)(entry + 0x1C) =
                     (f32)(five - (rand8() & 0xF));
 
-                *(f32 *)(entry + 0x20) = HuMathCos(angle);
+                *(f32 *)(entry + 0x20) = cosdf(angle);
                 *(f32 *)(entry + 0x04) = 15.0f;
             }
         }
@@ -500,7 +500,7 @@ void func_8000D694_E294(s16 modelId) {
         entry = *(u8 **)(modelSetup + 0x58);
 
         frame = *(s16 *)(modelSetup + 0x02);
-        size = HuMathCos((f32)frame * 11.25f) * 5.0f;
+        size = cosdf((f32)frame * 11.25f) * 5.0f;
 
         i = 0;
 
@@ -529,7 +529,7 @@ void func_8000D694_E294(s16 modelId) {
 
         if (frame >= 8) {
             *(u16 *)(modelSetup + 0x04) |= 4;
-            func_8001C258_1CE58(modelId, 4, 4);
+            func_8001C258_main(modelId, 4, 4);
         }
     }
 }
