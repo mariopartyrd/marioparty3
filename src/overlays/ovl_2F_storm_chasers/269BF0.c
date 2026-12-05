@@ -2,6 +2,8 @@
 
 extern s32 D_8010CCC0_storm_chasers;
 extern s32 D_8010CF20_storm_chasers;
+extern s32 D_8010CCA0_storm_chasers;
+extern s32 D_8010CCA4_storm_chasers;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801059A0_storm_chasers);
 
@@ -150,7 +152,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C29C_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C2F4_storm_chasers);
+void func_8010C2F4_storm_chasers(void) {
+    D_8010CCA0_storm_chasers += D_8010CCA4_storm_chasers;
+    D_8010CCA4_storm_chasers = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C31C_storm_chasers);
 
