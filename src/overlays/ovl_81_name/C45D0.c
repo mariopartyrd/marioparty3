@@ -33,7 +33,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD41C_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD518_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD554_name_81);
+void func_800DD554_name_81(void) {
+    D_80100E40_name_81 = 1;
+}
 
 void func_800DD564_name_81(void) {
     D_80100E40_name_81 = 0;
