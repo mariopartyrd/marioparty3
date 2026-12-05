@@ -67,7 +67,9 @@ u8 func_800DC384_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC390_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC3A0_name_81);
+void func_800DC3A0_name_81(void) {
+    D_8010562C_name_81 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC3AC_name_81);
 
