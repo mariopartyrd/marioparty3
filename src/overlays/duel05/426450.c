@@ -89,6 +89,8 @@ void func_800FADB4_name_81(void);
 
 Process *func_800EC1E4_name_81(Vec *, Vec *, Vec *, f32);
 
+void func_800EBF2C_name_81(Vec *, Vec *, Vec *);
+
 void func_801059D0_duel05(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -169,7 +171,13 @@ void func_80106270_duel05(Object *obj, GW_PLAYER *player, s32 flags, f32 speed) 
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_801062D0_duel05);
+void func_801062D0_duel05(Object *obj, GW_PLAYER *player, s32 flags) {
+    if (flags & 9) {
+        func_800EBF2C_name_81(&D_80105540_name_81, &obj->coords, &D_80105540_name_81);
+    } else {
+        func_800EBF2C_name_81(&D_80105540_name_81, &player->player_obj->coords, &D_80105540_name_81);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80106318_duel05);
 
