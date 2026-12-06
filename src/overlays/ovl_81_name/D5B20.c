@@ -22,6 +22,8 @@ void func_800EF3F8_name_81(s32, s32);
 
 extern s8 D_80105555_name_81;
 
+void func_800F3C98_name_81(s32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -331,7 +333,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3D50_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3D74_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3DC0_name_81);
+void func_800F3DC0_name_81(s16 arg0) {
+    MBDGetPlayerStruct((s32)arg0);
+    func_800F3C98_name_81(arg0, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3DFC_name_81);
 
