@@ -98,7 +98,20 @@ s16 func_800E9ECC_name_81(s16 arg0, s16 arg1) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9F4C_name_81);
+void func_800E9F4C_name_81(s16 arg0, s8 *chainOut, s8 *linkOut) {
+    s32 chain;
+    s32 link;
+
+    for (chain = 0; chain < D_801050A2_name_81; chain++) {
+        for (link = 0; link < MBDMasuLinkNumGet(chain); link++) {
+            if (MBDMasuLinkMasuIdGet(chain, link) == arg0) {
+                *chainOut = chain;
+                *linkOut = link;
+                return;
+            }
+        }
+    }
+}
 
 s32 func_800EA010_name_81(s16 arg0, s8 *arg1, s8 *arg2) {
     s16 link;
