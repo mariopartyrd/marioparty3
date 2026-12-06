@@ -1,5 +1,14 @@
 #include "common.h"
 
+extern f32 D_801097B4_dizzy_dinghies;
+extern f32 D_801097B8_dizzy_dinghies;
+extern f32 D_801097BC_dizzy_dinghies;
+extern f32 D_801097C0_dizzy_dinghies;
+extern f32 D_801097C4_dizzy_dinghies;
+extern f32 D_801097C8_dizzy_dinghies;
+extern f32 D_801097CC_dizzy_dinghies;
+extern f32 D_801097D0_dizzy_dinghies;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801059A0_dizzy_dinghies);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105CAC_dizzy_dinghies);
@@ -10,7 +19,16 @@ void func_80105D64_dizzy_dinghies(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105D90_dizzy_dinghies);
+f32 func_80105D90_dizzy_dinghies(f32 arg0, f32 arg1) {
+    f32 temp_f20;
+    f32 temp_f22;
+    f32 temp_f24;
+
+    temp_f24 = sindf((f32)((f64)((D_801097B4_dizzy_dinghies / D_801097B8_dizzy_dinghies) - (HuSqrtf((arg0 * arg0) + (arg1 * arg1)) / D_801097BC_dizzy_dinghies)) * 6.283185307179586)) * D_801097C0_dizzy_dinghies;
+    temp_f22 = arg0 + 8000.0f;
+    temp_f20 = arg1 + 5000.0f;
+    return (temp_f24 + (sindf((f32)((f64)((D_801097C4_dizzy_dinghies / D_801097C8_dizzy_dinghies) - (HuSqrtf((temp_f22 * temp_f22) + (temp_f20 * temp_f20)) / D_801097CC_dizzy_dinghies)) * 6.283185307179586)) * D_801097D0_dizzy_dinghies)) / 2.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105EB4_dizzy_dinghies);
 
