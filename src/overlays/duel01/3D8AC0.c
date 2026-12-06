@@ -9,6 +9,9 @@ extern s16 D_80118748_duel01;
 extern s16 D_8011874A_duel01;
 extern Object *D_801194A0_duel01;
 
+void func_800FF640_name_81(s32);
+void func_8010D9F4_duel01(void);
+
 void func_801059D0_duel01(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -213,7 +216,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010D9F4_duel01);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010DA84_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010DB00_duel01);
+void func_8010DB00_duel01(void) {
+    Hu3DCamInit(1U);
+    func_8010D9F4_duel01();
+    func_800FF640_name_81(1);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_80118E98_duel01);
 
