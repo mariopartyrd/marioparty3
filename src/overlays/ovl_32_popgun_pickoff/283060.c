@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern u32 D_8010C5F4_popgun_pickoff;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801059A0_popgun_pickoff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80105AFC_popgun_pickoff);
@@ -50,7 +52,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108CF0_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108E1C_popgun_pickoff);
+u32 func_80108E1C_popgun_pickoff(void) {
+    u32 temp_v0;
+
+    D_8010C5F4_popgun_pickoff = (D_8010C5F4_popgun_pickoff * 0x41C64E6D) + 0x3039;
+    temp_v0 = (rand8() & 0xFF) + D_8010C5F4_popgun_pickoff;
+    D_8010C5F4_popgun_pickoff = temp_v0;
+    return temp_v0 >> 0x10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108E74_popgun_pickoff);
 
