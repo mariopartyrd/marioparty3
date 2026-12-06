@@ -376,7 +376,10 @@ INCLUDE_ASM("asm/nonmatchings/window", func_8005F364_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005F524_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005F698_main);
+void func_8005F698_main(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
+    func_8005F784_main(-(arg0 == -1), -(arg1 == -1), -(arg2 == -1), -(arg3 == -1), arg4);
+    func_8005F784_main(arg0, arg1, arg2, arg3, 1);
+}
 
 void func_8005F744_main(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     func_8005F784_main(arg0, arg1, arg2, arg3, 1);
