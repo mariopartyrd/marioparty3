@@ -71,7 +71,15 @@ void func_800D7828_name_81(Vec *vec) {
     HuVecNormalize3F(vec);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7898_name_81);
+void func_800D7898_name_81(Vec *arg0, f32 arg1) {
+    Vec sp10;
+
+    sp10.y = arg0->y;
+    sp10.z = arg0->z;
+
+    arg0->y = ((cosdf(arg1) * sp10.y) - (sindf(arg1) * sp10.z));
+    arg0->z = ((cosdf(arg1) * sp10.z) + (sindf(arg1) * sp10.y));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7934_name_81);
 
