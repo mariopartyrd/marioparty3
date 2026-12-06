@@ -33,6 +33,7 @@ extern u8 D_800AC7F0_main;
 extern u8 D_800AC7F1_main;
 extern u8 D_800D0E50_main[];
 extern u8 D_80097711_main;
+s32 _ReadEeprom(EepData *arg0);
 s32 _DestroyEeprom(void);
 
 void ClearCommonBuf(void);
@@ -167,7 +168,21 @@ s32 WriteEepromCommonBuf(void *src) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/eeprom", ReadEepromCommonBuf);
+s32 ReadEepromCommonBuf(void *dst) {
+    unkMesg sp10;
+    EepData sp20;
+    s32 ret;
+
+    sp20.eepFileOffset = 8;
+    sp20.eepromBuffer = D_800D0450_main;
+    sp20.size = 0x18;
+    ret = RequestSIFunction(&sp10, &_ReadEeprom, &sp20, 1);
+    if (ret != 0) {
+        return ret;
+    }
+    bcopy(D_800D0450_main, dst, 0x18);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/eeprom", func_8000C9C8_main);
 
