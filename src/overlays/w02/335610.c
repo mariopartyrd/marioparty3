@@ -87,6 +87,8 @@ void func_80112124_w02(void);
 
 extern Object *D_8011EC48_w02[10];
 
+extern RectF D_8011DADC_w02;
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1387,7 +1389,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B038_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B8A0_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B934_w02);
+void func_8011B934_w02() {
+    Hu3DCamInit(2);
+    CameraScissorSet(1, &D_8011DADC_w02);
+    func_80107830_w02();
+    MBStart(2);
+    omAddPrcObj(func_80106120_w02, 0x1005, 0x1000, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B988_w02);
 
