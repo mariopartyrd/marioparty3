@@ -49,7 +49,10 @@ void func_80116A78_mgmode(MgmodeSprEntry *entries, s16 index, s16 arg2) {
     func_8000BBFC_main(entries[index].unk_02, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116AA8_mgmode);
+void func_80116AA8_mgmode(MgmodeSprEntry *entries, s16 index, s16 arg2) {
+    func_8000BD50_main(entries[index].unk_02, arg2);
+    func_8000BDDC_main(entries[index].unk_02, 0);
+}
 
 void func_80116AEC_mgmode(UnkMgMode4 *arg0, s16 arg1, u16 arg2) {
     func_8000BCC8_main(arg0[arg1].unk_02, arg2);
