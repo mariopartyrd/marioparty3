@@ -125,7 +125,12 @@ s16 func_8005B5EC_main(u8 *str) {
     return len;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005B614_main);
+s16 func_8005B614_main(s32 arg0) {
+    s16 sp10[4];
+
+    func_80060394_main(1, sp10, arg0);
+    return sp10[0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005B63C_main);
 
