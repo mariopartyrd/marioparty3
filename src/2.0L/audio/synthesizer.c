@@ -174,7 +174,11 @@ void func_800782F4_main(ALSynth *drvr, PVoice *pvoice) {
     alLink((ALLink *)pvoice, &drvr->pLameList);
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_80078334_main);
+s32 func_80078334_main(ALSynth *synth, s32 micros) {
+    f32 tmp = ((f32)micros) * synth->outputRate / 1000000.0 + 0.5;
+
+    return (s32)tmp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_8007837C_main);
 
