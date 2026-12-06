@@ -171,7 +171,9 @@ void func_801078F4_w03(s32 arg0) {
     func_80107628_w03(arg0, 0, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80107914_w03);
+void func_80107914_w03(s32 arg0) {
+    func_80107628_w03(arg0, 1, 0);
+}
 
 // entrypoint 0
 void func_80107934_w03(void) {
