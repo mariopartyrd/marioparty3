@@ -125,6 +125,13 @@ void func_80108A94_modesel(s32);
 
 void func_80108AE0_modesel(Vec *, Vec *, Vec *);
 
+typedef struct ModeselObj18 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk_04[0x14];
+} ModeselObj18; // sizeof 0x18
+
+extern ModeselObj18 D_80110C70_modesel[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -636,7 +643,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109B74_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109BC0_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109C8C_modesel);
+void func_80109C8C_modesel(s32 index) {
+    ModeselObj18 *slot;
+
+    index -= 7;
+    if (D_80110C70_modesel[index].obj != NULL) {
+        omDelObj(D_80110C70_modesel[index].obj);
+    }
+    D_80110C70_modesel[index].obj = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109CEC_modesel);
 
