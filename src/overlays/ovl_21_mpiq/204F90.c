@@ -6,13 +6,17 @@ extern s32 fontcolor;
 extern u8 D_800D6A90_main;
 extern s16 D_8010CA00_mpiq;
 
+void func_80105E14_mpiq(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105D60_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105DA4_mpiq);
+void func_80105DA4_mpiq(s32 arg0) {
+    func_80105E14_mpiq(arg0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105DC0_mpiq);
 
