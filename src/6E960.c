@@ -13,7 +13,25 @@ void func_8006DD60_main(ALEventQueue *evtq, ALEventListItem *items, s32 itemCoun
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/6E960", func_8006DDDC_main);
+ALMicroTime func_8006DDDC_main(ALEventQueue *evtq, ALEvent *evt) {
+    ALEventListItem *item;
+    ALMicroTime delta;
+    OSIntMask mask;
+
+    mask = osSetIntMask(OS_IM_NONE);
+    item = (ALEventListItem *)evtq->allocList.next;
+    if (item) {
+        alUnlink((ALLink *)item);
+        bcopy(&item->evt, evt, sizeof(*evt));
+        alLink((ALLink *)item, &evtq->freeList);
+        delta = item->delta;
+    } else {
+        evt->type = -1;
+        delta = 0;
+    }
+    osSetIntMask(mask);
+    return delta;
+}
 
 INCLUDE_ASM("asm/nonmatchings/6E960", alEvtqPostEvent);
 
