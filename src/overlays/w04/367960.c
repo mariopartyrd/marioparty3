@@ -178,6 +178,8 @@ s16 MBMasuLinkMasuIdGet(u16 linkIdx, u16 spaceIdx);
 
 void MBMoveNextMasuSet(s16 playerNo, s16 arg1, s16 arg2);
 
+void MBMoveBackMasuSet(s16 playerNo, s16 arg1, s16 arg2);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -792,7 +794,13 @@ void func_801095D0_w04(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80109630_w04);
+void func_80109630_w04(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x66) {
+        MBMoveBackMasuSet(-1, 1, 0x14);
+    }
+}
 
 s32 func_80109690_w04(s32 arg0) {
     s32 var_s2 = 0;
