@@ -44,7 +44,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80105D20_w03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80105DB0_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801061A0_w03);
+void func_801061A0_w03(UnkMBGuideData *arg0) {
+    Object *obj;
+
+    obj = arg0->obj;
+    obj->velocity.y = 4.0f;
+    obj->velocity.z = -0.6f;
+
+    HuPrcSleep(3);
+    while (obj->velocity.z != 0.0f) {
+        HuPrcVSleep();
+    }
+}
 
 // Star tour.
 void func_8010622C_w03(void) {
