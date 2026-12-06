@@ -1,6 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/nnsched", InitSchedulerEvent);
+extern OSMesgQueue D_800BBAC8_main;
+extern OSMesg D_800BBAE0_main[];
+
+void InitSchedulerEvent(void) {
+    osCreateMesgQueue(&D_800BBAC8_main, D_800BBAE0_main, 8);
+    osSetEventMesg(OS_EVENT_PRENMI, &D_800BBAC8_main, (OSMesg)0x29D);
+}
 
 INCLUDE_ASM("asm/nonmatchings/nnsched", InitScheduler);
 
