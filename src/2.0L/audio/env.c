@@ -68,7 +68,25 @@ s32 func_80075000_main(void *filter, s32 paramID, void *param) {
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/env", func_800750D4_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/env", func_800753A8_main);
+f64 func_800753A8_main(f64 value, s32 *eptr) {
+    f64 absvalue;
+
+    *eptr = 0;
+    if (value == 0.0) {
+        return value;
+    }
+
+    absvalue = (value > 0.0) ? value : -value;
+
+    for (; absvalue >= 1.0; absvalue *= 0.5) {
+        ++*eptr;
+    }
+    for (; absvalue < 0.5; absvalue += absvalue) {
+        --*eptr;
+    }
+
+    return (value > 0.0) ? absvalue : -absvalue;
+}
 
 f64 func_80075488_main(f64 in, s32 ex) {
     if (ex != 0) {
