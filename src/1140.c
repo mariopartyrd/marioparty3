@@ -181,7 +181,14 @@ s8 func_80003598_main(void) {
     return seq->unk18;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800035C0_main);
+s8 func_800035C0_main(void) {
+    UnkSeq *seq = func_800025B4_main();
+
+    if (seq == NULL) {
+        return 0;
+    }
+    return seq->unk19;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800035E8_main);
 
