@@ -99,7 +99,13 @@ INCLUDE_ASM("asm/nonmatchings/wipe", func_80062168_main);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_80062244_main);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_8006231C_main);
+void func_8006231C_main(Gfx **dl, u8 alpha) {
+    gSPDisplayList((*dl)++, D_800A26D8_main);
+    gDPSetRenderMode((*dl)++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+    gDPSetCombineMode((*dl)++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+    gDPSetPrimColor((*dl)++, 0, 0, D_800CDA74_main, D_800D0598_main, D_800D212E_main, alpha);
+    gDPFillRectangle((*dl)++, 0, 0, 320, 240);
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_800623F0_main);
 
