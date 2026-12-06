@@ -38,7 +38,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801060D4_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80106160_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80106244_duel04);
+void func_80106244_duel04(void) {
+    func_800FC8C4_name_81(&D_80105540_name_81);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80106264_duel04);
 
