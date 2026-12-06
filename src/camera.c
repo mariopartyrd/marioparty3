@@ -5,8 +5,8 @@
 #include "types.h"
 
 typedef struct Vec2f {
-/* 0x00 */ f32 x;
-/* 0x04 */ f32 y;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
 } Vec2f;
 
 // EXTERN
@@ -221,6 +221,8 @@ INCLUDE_ASM("asm/nonmatchings/camera", func_80012D0C_main);
 
 INCLUDE_ASM("asm/nonmatchings/camera", func_80012E54_main);
 
-INCLUDE_ASM("asm/nonmatchings/camera", func_80013320_main);
+void func_80013320_main(s16 arg0, s16 arg1) {
+    gCameraList[arg1].unk4 = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/camera", func_80013350_main);
