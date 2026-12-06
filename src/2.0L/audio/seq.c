@@ -102,7 +102,9 @@ f32 func_80076E68_main(ALSeq *seq, s32 ticks, u32 tempo) {
     return ((f32)(((f32)(ticks) * (f32)(tempo)) / ((f32)(seq->division) * 1000000.0)));
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80076ED0_main);
+u32 func_80076ED0_main(ALSeq *seq, f32 sec, u32 tempo) {
+    return (u32)(((sec * 1000000.0) * seq->division) / tempo);
+}
 
 void func_80076F60_main(ALSeq *seq, ALSeqMarker *m, u32 ticks) {
     ALEvent evt;
