@@ -61,7 +61,14 @@ void func_801072B0_last5(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801072FC_last5);
+void func_801072FC_last5(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeColorSet(255, 255, 255);
+        WipeCreateOut(2, 20);
+        HuAudSeqFadeOut(60);
+        obj->func = (void *)func_801072B0_last5;
+    }
+}
 
 void func_80107358_last5(void) {
     MBModelInit();
