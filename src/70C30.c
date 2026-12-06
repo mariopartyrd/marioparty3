@@ -18,7 +18,42 @@ INCLUDE_ASM("asm/nonmatchings/70C30", func_8007110C_main);
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_800711BC_main);
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_800711F0_main);
+typedef struct UnkNode_70C30 {
+    /* 0x00 */ struct UnkNode_70C30 *next;
+    /* 0x04 */ char unk04[0x10];
+    /* 0x14 */ struct UnkNode_70C30 *unk14;
+    /* 0x18 */ char unk18[0x19];
+    /* 0x31 */ u8 unk31;
+    /* 0x32 */ u8 unk32;
+    /* 0x33 */ u8 unk33;
+} UnkNode_70C30;
+
+typedef struct UnkList_70C30 {
+    /* 0x00 */ char unk00[0x64];
+    /* 0x64 */ UnkNode_70C30 *head;
+    /* 0x68 */ UnkNode_70C30 *tail;
+    /* 0x6C */ UnkNode_70C30 *freeList;
+} UnkList_70C30;
+
+UnkNode_70C30 *func_800711F0_main(UnkList_70C30 *list, s32 arg1, s32 arg2, s32 arg3) {
+    UnkNode_70C30 *node = list->freeList;
+
+    if (node != NULL) {
+        list->freeList = node->next;
+        node->next = NULL;
+        if (list->head == NULL) {
+            list->head = node;
+        } else {
+            list->tail->next = node;
+        }
+        list->tail = node;
+        node->unk31 = arg3;
+        node->unk32 = arg1;
+        node->unk33 = arg2;
+        node->unk14 = node;
+    }
+    return node;
+}
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_80071240_main);
 
