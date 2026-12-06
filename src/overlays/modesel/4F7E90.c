@@ -123,6 +123,8 @@ extern f32 D_8010F2C0_modesel;
 extern f32 D_8010F2C4_modesel;
 void func_80108A94_modesel(s32);
 
+void func_80108AE0_modesel(Vec *, Vec *, Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -549,7 +551,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801089DC_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108A34_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108A94_modesel);
+void func_80108A94_modesel(s32 arg0) {
+    Vec pos;
+    Vec target;
+    Vec up;
+
+    func_80108AE0_modesel(&pos, &target, &up);
+    func_80108F8C_modesel(&pos, &target, &up);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108AE0_modesel);
 
