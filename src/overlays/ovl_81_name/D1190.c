@@ -11,6 +11,11 @@ void func_800E9468_name_81(void);
 
 void func_800E93C0_name_81(s32);
 
+extern void *D_80101060_name_81;
+extern u16 D_801050FE_name_81;
+extern u16 D_801050A2_name_81;
+extern u8 (*D_80101064_name_81)[SPACES_MAX];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9468_name_81);
@@ -42,7 +47,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9B00_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9B10_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9D9C_name_81);
+void func_800E9D9C_name_81(void) {
+    LinkData *var_s1;
+    s32 i;
+
+    if (D_80101060_name_81 != NULL) {
+        D_80101060_name_81 = NULL;
+        D_801050FE_name_81 = 0;
+        HuMemMemoryFreeTemp(D_801050A4_name_81);
+
+        var_s1 = D_801050A8_name_81;
+        for (i = 0; i < D_801050A2_name_81; i++, var_s1++) {
+            HuMemMemoryFreeTemp(var_s1->spaces);
+        }
+
+        HuMemMemoryFreeTemp(D_801050A8_name_81);
+        func_8001F95C_main(1, NULL);
+    }
+    if (D_80101064_name_81 != NULL) {
+        HuMemMemoryFreeTemp(D_80101064_name_81);
+        D_80101064_name_81 = NULL;
+    }
+}
 
 SpaceData *MBDMasuGet(s16 spaceIdx) {
     return &D_801050A4_name_81[spaceIdx];
