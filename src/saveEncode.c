@@ -10,6 +10,7 @@ extern u8 D_800A1D9C_main[];
 extern u8 D_800A1DC8_main[];
 extern u8 D_800A1D70_main[];
 extern u8 D_800A1E58_main[];
+void func_8004FA4C_main(u8 *, u8 *, u8 *);
 s32 SaveFileEncode(u8 *sourceData, u8 *encodingScheme);
 // extern char D_800A7B40_main[];
 
@@ -102,7 +103,10 @@ void func_8004F83C_main(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F8BC_main);
+void func_8004F8BC_main(u8 *encoded, u8 *decoded) {
+    memset(decoded, 0, 0x62);
+    func_8004FA4C_main(encoded, decoded, D_800A1D9C_main);
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F90C_main);
 
