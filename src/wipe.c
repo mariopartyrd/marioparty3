@@ -22,6 +22,7 @@ extern u8 D_800A26D0_main;
 extern f32 D_800D0A3C_main;
 extern f32 D_800D51F4_main;
 extern void *D_800D1F80_main[8];
+void func_8006265C_main(Gfx **dl, s32 arg1);
 void func_800635F4_main(s32 arg0);
 void func_800636D8_main(s32 arg0, f32 arg1, f32 arg2);
 void func_800651F0_main(Gfx **dl, f32 progress);
@@ -409,7 +410,20 @@ INCLUDE_ASM("asm/nonmatchings/wipe", func_80065D80_main);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_80065E88_main);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_80065F8C_main);
+void func_8006619C_main(Gfx **gfx);
+
+void func_80065F8C_main(void) {
+    Gfx *gfx;
+
+    D_800BDA70_main = (s32)HuMemAlloc(0x25840);
+    gfx = D_800BDA7C_main = HuMemAlloc(0x1900);
+    D_800BDA74_main = (D_800BDA70_main + 0x3F) & ~0x3F;
+    D_800BDA80_main = func_8001AC8C_main(0, (void (*)(Gfx **, s32, s32))func_8006619C_main, 6);
+    gSPDisplayList(gfx++, D_800A26D8_main);
+    func_8006265C_main(&gfx, D_800BDA74_main);
+    gSPEndDisplayList(gfx);
+    D_800BDA78_main = 0;
+}
 
 s32 func_80066048_main(void) {
     if (D_800BDA78_main < 3) {
