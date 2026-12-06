@@ -1301,7 +1301,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801137E0_w03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801139BC_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80114668_w03);
+void func_80114668_w03(void) {
+    ModelAnimWork *data = HuPrcCurrentGet()->user_data;
+    Object *obj1 = data->obj1;
+    Object *obj2 = data->obj2;
+
+    MBMotionSet(obj1, -1, data->state);
+    HuVecCopy3F(&obj1->coords, &obj2->coords);
+    obj1->coords.y += obj2->velocity.x - 10.0f;
+    func_800D9A40_shared_board(obj1);
+    while (MBMotionCheck(obj1) == 0 && data->flag == 0) {
+        HuPrcVSleep();
+    }
+    MBModelKill(obj1);
+    omDelPrcObj(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80114728_w03);
 
