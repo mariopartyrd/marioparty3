@@ -23,7 +23,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DADA0_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB148_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB38C_name_81);
+void func_800DB38C_name_81(s32 arg0) {
+    UnkDiceRelated *temp_s0;
+    omObjData *temp_a0;
+    temp_s0 = &D_800CDBD0_main[arg0];
+    temp_a0 = temp_s0->omObj;
+    if (temp_a0 != NULL) {
+        omDelObj(temp_a0);
+        temp_s0->omObj = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB3E0_name_81);
 
