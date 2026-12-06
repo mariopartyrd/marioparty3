@@ -17,7 +17,20 @@ void func_800DC660_name_81(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C4430", func_800DC700_name_81);
+void func_800DC700_name_81(void) {
+    f32 var_f20 = 127.0f;
+
+    func_8004A9DC_main(0x7F);
+    while (var_f20 > 96.0f) {
+        HuPrcVSleep();
+        var_f20 -= 1.9375f;
+        if (var_f20 <= 96.0f) {
+            var_f20 = 96.0f;
+        }
+        func_8004A9DC_main(var_f20);
+    }
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C4430", func_800DC7A0_name_81);
 
