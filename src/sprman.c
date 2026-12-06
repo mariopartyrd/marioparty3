@@ -78,6 +78,9 @@ extern HuSprGrp *HuSprGrpLast;
 extern HuSprGrp *HuSprGrpFirst;
 HuSprGrp *HuSprGrpData[HUSPR_GRP_MAX] BSS;
 extern u16 HuSprGrpNum;
+f64 fmod(f64, f64);
+void func_8007DFE0_main(f32 mf[4][4], f32, f32, f32);
+void func_8007E040_main(f32 a[4][4], f32 b[4][4], f32 c[4][4]);
 
 void func_80052330_main(void) {
     s16 i;
@@ -1187,7 +1190,15 @@ void func_80056BAC_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprman", func_80056C28_main);
+void func_80056C28_main(void) {
+    f32 sp10[4][4];
+    f32 sp50[4][4];
+    f32 sp90[4][4];
+
+    fmod(0.0, 0.0);
+    func_8007DFE0_main(sp10, 0.0f, 0.0f, 0.0f);
+    func_8007E040_main(sp50, sp90, sp50);
+}
 
 u16 func_80056C74_main(u8 **arg0) {
     u8 *p = *arg0;
