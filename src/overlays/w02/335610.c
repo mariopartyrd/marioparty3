@@ -42,6 +42,10 @@ void func_801059F8_w02(void);
 
 extern s32 D_8011EC34_w02;
 
+void func_80107170_w02(void);
+extern s32 D_8011EC34_w02;
+extern s32 D_8011EC38_w02;
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -243,7 +247,54 @@ void func_80107170_w02(void) {
     D_8011EC34_w02 = 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801072A0_w02);
+void func_801072A0_w02(void) {
+    s32 sp10[MB_MAX_PLAYERS];
+    s32 current;
+    s32 target;
+    s32 rank;
+    s32 i;
+
+    current = GwSystem.current_player_index;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        sp10[i] = -1;
+    }
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        rank = MBPlayerStealRankGet(i);
+        while (1) {
+            if (sp10[rank] == -1) {
+                break;
+            }
+            rank++;
+        }
+        sp10[rank] = i;
+    }
+
+    func_80107170_w02();
+
+    if (D_8011EC34_w02 == 1) {
+        for (i = 0; i < MB_MAX_PLAYERS; i++) {
+            target = sp10[i];
+            if ((target != current) && (GwPlayer[target].star != 0)) {
+                D_8011EC38_w02 = target;
+                break;
+            }
+        }
+    } else if (D_8011EC34_w02 == 0) {
+        for (i = 0; i < MB_MAX_PLAYERS; i++) {
+            target = sp10[i];
+            if ((target != current) && (GwPlayer[target].coin >= 5)) {
+                D_8011EC38_w02 = target;
+                break;
+            }
+        }
+    }
+
+    if (i == MB_MAX_PLAYERS) {
+        D_8011EC34_w02 = 2;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107438_w02);
 
