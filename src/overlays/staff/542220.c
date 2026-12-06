@@ -49,6 +49,8 @@ typedef struct UnkBufferHeader {
     /* 0x0C */ void *unk_0C;
 } UnkBufferHeader;
 
+static void func_8010615C_staff(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
@@ -77,7 +79,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010609C_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010615C_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80106720_staff);
+void func_80106720_staff(void) {
+    while (1) {
+        func_8010615C_staff();
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010674C_staff);
 
