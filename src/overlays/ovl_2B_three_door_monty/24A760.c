@@ -52,6 +52,8 @@ void func_801071FC_three_door_monty(omObjData *);
 
 void func_80109594_three_door_monty(omObjData *);
 
+void func_8010742C_three_door_monty(omObjData *);
+
 void func_801059A0_three_door_monty(void) {
     func_8010CBBC_three_door_monty();
 }
@@ -169,7 +171,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010742C_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801074B4_three_door_monty);
+void func_801074B4_three_door_monty(void) {
+    omObjData *obj = omAddObj(270, 1, 0, -1, func_8010742C_three_door_monty);
+
+    obj->work[0] = 0;
+    D_8010D260_three_door_monty[12].obj = obj;
+    omSetStatBit(obj, 0xA0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80107500_three_door_monty);
 
