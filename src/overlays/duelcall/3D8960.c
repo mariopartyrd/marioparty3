@@ -1,8 +1,13 @@
 #include "common.h"
 
+void func_800FC030_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelcall/3D8960", func_801059D0_duelcall);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelcall/3D8960", func_80105A44_duelcall);
+void func_80105A44_duelcall(void) {
+    omInitObjMan(10, 0);
+    func_800FC030_name_81();
+}
 
 void func_80105A6C_duelcall(void) {
     omOvlReturnEx(1);
