@@ -126,6 +126,15 @@ extern s16 D_80119CD8_duel04;
 extern s16 D_80119CDA_duel04;
 SpaceData *MBDMasuGet(s16);
 
+typedef struct BellMotion {
+    char unk_00[0x14];
+    f32 unk_14;
+} BellMotion;
+void func_8002FD8C_main(s16, s32, char *, s32, s32);
+BellMotion *func_8001D33C_main(s16, char *);
+extern Object *D_8011B500_duel04;
+extern char D_8011AF88_duel04[];
+
 void func_801059D0_duel04(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -350,7 +359,10 @@ void func_8010DB10_duel04(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010DB3C_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010DC14_duel04);
+void func_8010DC14_duel04(void) {
+    func_8002FD8C_main(D_8011B500_duel04->omObj1->model[0], HmfModelData[D_8011B500_duel04->omObj1->model[0]].unk02, D_8011AF88_duel04, 0x4C, 0x46);
+    func_8001D33C_main(D_8011B500_duel04->omObj1->model[0], D_8011AF88_duel04)->unk_14 = (GwSystem.bank_coins - 5) * 60;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010DCB8_duel04);
 
