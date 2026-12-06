@@ -11,6 +11,8 @@ extern s16 D_80105422_name_81;
 
 void func_800F7228_name_81(s32, s32, s32);
 
+void func_800F37E0_name_81(s32 playerNo, s32 amount);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4710_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4E90_name_81);
@@ -76,7 +78,45 @@ void func_800F6F84_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6FE8_name_81);
+void func_800F6FE8_name_81(omObjData *obj) {
+    s32 var_s1 = 0;
+
+    while (obj->scale.y <= 0.0f) {
+        if (obj->trans.x > 0.0f) {
+            func_800F37E0_name_81(obj->work[0], 1);
+            if (((obj->work[3] != 0) & (var_s1 == 0)) && (obj->scale.z >= 3.0f)) {
+                HuAudFXPlay(0x106);
+                var_s1 = 1;
+                obj->scale.z -= 3.0f;
+            }
+            obj->trans.x -= 1.0f;
+
+        } else {
+            func_800F37E0_name_81(obj->work[0], -1);
+            obj->trans.x += 1.0f;
+            if (obj->work[3] != 0) {
+                if ((var_s1 == 0) && (obj->scale.z >= 3.0f)) {
+                    HuAudFXPlay(0x109);
+                    var_s1 = 1;
+                    obj->scale.z -= 3.0f;
+                }
+                if ((obj->trans.x == 0.0f) || (GwPlayer[obj->work[0]].coin == 0)) {
+                    HuAudFXPlay(0x10A);
+                }
+            }
+        }
+
+        if ((obj->trans.x == 0.0f) || (GwPlayer[obj->work[0]].coin == 0)) {
+            D_80105444_name_81[obj->work[0]] = NULL;
+            omDelObj(obj);
+            return;
+        }
+        obj->scale.y += obj->scale.x;
+    }
+
+    obj->scale.y -= 1.0f;
+    obj->scale.z += 2.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F7228_name_81);
 
