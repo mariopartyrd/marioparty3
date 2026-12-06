@@ -45,11 +45,17 @@ void opSprDispOn(s32);
 void opDemoCreate(void);
 void opObjectInit(void);
 
+void opObjectInit(void);
+void opTitleCreate(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleObjectSetup);
+void opTitleObjectSetup(void) {
+    opObjectInit();
+    opTitleCreate();
+}
 
 void func_80105C2C_opening(void) {
     opObjectInit();
