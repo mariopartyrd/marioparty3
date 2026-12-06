@@ -49,6 +49,11 @@ extern Object *D_8011B510_duel04;
 void func_8001C814_main(s16, s16, s16);
 void func_8001C92C_main(s16, f32);
 
+void func_800E18C0_name_81(void);
+void func_800E1960_name_81(void);
+void func_800E1F38_name_81(void);
+void func_800ED214_name_81(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801059D0_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105A58_duel04);
@@ -273,7 +278,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80111EB8_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801124B0_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801125A0_duel04);
+void func_801125A0_duel04(void) {
+    func_800E18C0_name_81();
+    func_800E1960_name_81();
+    func_800E1F38_name_81();
+    func_800ED214_name_81(0);
+    func_800ED214_name_81(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801125DC_duel04);
 
