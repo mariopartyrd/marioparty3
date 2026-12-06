@@ -17,6 +17,13 @@ typedef struct {
     /* 0x30 */ char unk30[4];
 } UnkSeqEntry; // size: 0x34
 
+typedef struct UnkSeqMsg {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ char unk02[2];
+    /* 0x04 */ s32 unk04;
+} UnkSeqMsg; // size: 0x8
+
 typedef struct UnkSeqBank {
     /* 0x00 */ char unk0[8];
     /* 0x08 */ s32 unk8;
@@ -34,6 +41,8 @@ typedef struct {
     /* 0x1A */ s8 unk1A;
     /* 0x1B */ s8 unk1B;
     /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s16 unk1E;
+    /* 0x20 */ UnkSeqMsg unk20[64];
 } UnkSeq;
 
 extern UnkSeq *D_800A97B8_main;
@@ -254,7 +263,32 @@ s32 func_800012C4_main(UnkStruct_800012C4 *arg0) {
     return D_800A97B8_main->unk1B * arg0->unk2F * arg0->unk2E * arg0->unk2C / 2048383 * D_800A97B8_main->unk1A / 127;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80001348_main);
+typedef struct UnkStruct_80001348 {
+    /* 0x00 */ ALSeqPlayer *seqp;
+    /* 0x04 */ char unk04[0x10];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ s8 unk2C;
+} UnkStruct_80001348;
+
+void func_80001348_main(UnkStruct_80001348 *arg0, s32 arg1) {
+    s32 flags = arg0->unk14;
+
+    if (!(flags & 0x40)) {
+        arg0->unk14 = flags & ~8;
+        if (!(flags & 1)) {
+            if (arg1 != 0 && arg0->unk28 <= 0) {
+                arg0->unk28 = (arg1 > 0) ? -arg1 : -1;
+                arg0->unk24 = 0x7F000000 / -arg0->unk28;
+                arg0->unk2C = 0;
+                alSeqpSetVol(arg0->seqp, 0);
+            }
+            arg0->unk14 |= 0x10;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80001408_main);
 
