@@ -570,7 +570,15 @@ void func_800610E0_main(s16 arg0) {
     func_8005F364_main(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_80061100_main);
+void func_80061100_main(s16 arg0, s32 arg1) {
+    TextWindow *window = &D_800CC69C_main[arg0];
+
+    func_8005BE30_main(arg0, (s16)arg1);
+    HuSprPriSet(window->unk_6C, window->unk274, arg1 + 1);
+    if (window->unk276 != 0) {
+        HuSprPriSet(window->unk_6C, window->unk276, arg1 + 2);
+    }
+}
 
 // Obtains a window handle
 s32 func_80061188_main(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5) {
