@@ -2,7 +2,11 @@
 
 extern u8 D_8010EC30_three_door_monty;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801059A0_three_door_monty);
+void func_8010CBBC_three_door_monty(void);
+
+void func_801059A0_three_door_monty(void) {
+    func_8010CBBC_three_door_monty();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801059BC_three_door_monty);
 
