@@ -225,4 +225,6 @@ void func_80013320_main(s16 arg0, s16 arg1) {
     gCameraList[arg1].unk4 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/camera", func_80013350_main);
+void func_80013350_main(s16 arg0) {
+    gCameraList[arg0].unk4 = -1;
+}
