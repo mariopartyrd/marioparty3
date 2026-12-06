@@ -452,9 +452,18 @@ void func_8010EB98_duel02(s32 index) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010EBC8_duel02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010ECB8_duel02);
+s16 func_8010ECB8_duel02(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s16 table[] = {
+        40, 90, 30, 50, 90, 10,
+        80, 15, 60, 80, 70, 90
+    };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel02/3EC590", D_80117140_duel02);
+    if (player->stats.partners.frontID == -1) {
+        return 0;
+    }
+    return table[player->stats.partners.frontID];
+}
 
 s16 func_8010ED60_duel02(s32 index) {
     s16 table[] = {
