@@ -6,6 +6,8 @@ void MBModelInit(void);
 void func_800F26E8_shared_board(void);
 void func_80107DD8_majinlamp(omObjData *);
 
+void func_80107E64_majinlamp(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801059A0_majinlamp);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105A20_majinlamp);
@@ -34,7 +36,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_8010771C_majinlam
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107D98_majinlamp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107DD8_majinlamp);
+void func_80107DD8_majinlamp(omObjData *arg0) {
+    if (WipeStatGet() == 0) {
+        func_801080C4_majinlamp();
+        func_80107E64_majinlamp();
+        func_8005F524_main();
+        omOvlReturnEx(1);
+    }
+}
 
 void func_80107E1C_majinlamp(omObjData *arg0) {
     if (D_800D530C_main != 0) {
