@@ -22,6 +22,14 @@ typedef struct {
 } RGBA;
 extern u8 D_800D2008_main;
 
+typedef struct StardustUnk2 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ char unk_08[0xC];
+} StardustUnk2; // sizeof 0x14
+extern StardustUnk2 *D_80114B44_stardust_battle;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80105D18_stardust_battle);
@@ -244,7 +252,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010F400_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010F580_stardust_battle);
+void func_8010F580_stardust_battle(s16 index) {
+    D_80114B44_stardust_battle[index].unk_04 = 1;
+    D_80114B44_stardust_battle[index].unk_06 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010F5B0_stardust_battle);
 
