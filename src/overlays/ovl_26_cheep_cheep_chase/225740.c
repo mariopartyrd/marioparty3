@@ -18,6 +18,14 @@ void func_80105E50_cheep_cheep_chase(void);
 
 void func_80105E18_cheep_cheep_chase(omObjData *obj);
 
+typedef struct CheepCheepChaseSprite {
+    /* 0x00 */ s8 active;
+    /* 0x01 */ u8 sprite;
+    /* 0x02 */ char unk_02[4];
+} CheepCheepChaseSprite; // sizeof 0x6
+
+extern CheepCheepChaseSprite *D_8010E390_cheep_cheep_chase;
+
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
 }
@@ -211,7 +219,14 @@ s32 func_8010DA74_cheep_cheep_chase(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DA84_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DB24_cheep_cheep_chase);
+void func_8010DB24_cheep_cheep_chase(s16 id) {
+    CheepCheepChaseSprite *entry = &D_8010E390_cheep_cheep_chase[id];
+
+    if (entry->active != 0) {
+        HuSprAttrSet(entry->sprite, 0, 0x8000);
+        entry->active = 1;
+    }
+}
 
 void func_8010DB80_cheep_cheep_chase(void) {
     s32 sp0[4];
