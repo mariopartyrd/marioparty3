@@ -186,7 +186,9 @@ s16 opModelIdGet(s32 arg0) {
     return D_80115630_opening[arg0].unk_00;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionIdGet);
+s16 opMotionIdGet(s32 arg0) {
+    return D_80115630_opening[arg0].unk_02;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelRotSet);
 
