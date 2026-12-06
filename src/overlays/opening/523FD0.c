@@ -558,7 +558,11 @@ s16 func_80107E10_opening(s32 arg0) {
     return D_801171B8_opening[arg0].unk_00;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107E2C_opening);
+void func_80107E2C_opening(s32 index) {
+    while (func_8005E0C0_main(D_801171B8_opening[index].unk_00) != 0) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80107E80_opening(s32 arg0) {
     do {
