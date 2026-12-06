@@ -117,7 +117,24 @@ void func_8004A72C_main(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/audio", func_8004A7C4_main);
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004A880_main);
+void func_8004A880_main(s16 arg0) {
+    UnkStruct_800D6A40_5C *p;
+
+    if (D_800D6A40_main != NULL) {
+        p = D_800D6A40_main->unk5C;
+        if (arg0 == 0) {
+            p->unk30 = p->unk28;
+            func_800036E8_main(D_800D037E_main, p->unk28);
+        } else {
+            if (arg0 < 0) {
+                p->unk20 = -p->unk20;
+            } else {
+                p->unk20 = p->unk28 / arg0;
+            }
+            p->unk16 = 1;
+        }
+    }
+}
 
 void func_8004A918_main(s32 arg0) {
     func_8004A5C4_main((s32)(s16)arg0);
