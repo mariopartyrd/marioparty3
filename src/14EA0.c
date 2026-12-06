@@ -28,7 +28,14 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001476C_main);
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80014794_main);
 
 typedef struct UnkStruct_800CBB60 {
-    /* 0x00 */ char unk00[0x13];
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[2];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[4];
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ char unk0C[4];
+    /* 0x10 */ u16 unk10;
+    /* 0x12 */ char unk12[1];
     /* 0x13 */ u8 unk13;
     /* 0x14 */ u8 unk14;
     /* 0x15 */ u8 unk15;
@@ -45,7 +52,14 @@ void func_800147FC_main(s16 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80014850_main);
+void func_80014850_main(s16 arg0) {
+    UnkStruct_800CBB60 *p = &D_800CBB60_main[arg0];
+
+    p->unk0A = 0;
+    p->unk04 = 0;
+    p->unk10 &= 0xFF7F;
+    func_8001C258_main(p->unk00, 4, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800148A8_main);
 
