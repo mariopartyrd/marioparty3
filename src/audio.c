@@ -44,6 +44,16 @@ typedef struct {
 } UnkStruct_800D6A40;
 
 extern UnkStruct_800D6A40 *D_800D6A40_main;
+extern s8 D_800D6A4C_main[];
+extern s8 D_800D123C_main[];
+extern s16 D_800CCF7C_main[];
+extern s16 D_800CDD5C_main[];
+extern s16 D_800CB9A4_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[4];
+extern s16 D_800D1244_main[];
 s32 func_8000793C_main(s16);
 void func_80007B28_main(s16, s8);
 void func_80003848_main(s16, s16);
@@ -275,7 +285,17 @@ INCLUDE_ASM("asm/nonmatchings/audio", func_8004AFBC_main);
 
 INCLUDE_ASM("asm/nonmatchings/audio", func_8004B0D4_main);
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004B1AC_main);
+void func_8004B1AC_main(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        D_800D6A4C_main[i] = D_800CBB6E_main[i];
+        D_800D123C_main[i] = D_800D20A1_main[i];
+        D_800CCF7C_main[i] = D_800CDA7C_main[i];
+        D_800CDD5C_main[i] = D_800D5558_main[i];
+        D_800CB9A4_main[i] = D_800D1244_main[i];
+    }
+}
 
 // Doesn't seem to be audio related? Maybe part of the next file.
 void omVibrate(s16 player, s16 duration, s16 off, s16 on) {
