@@ -27,6 +27,7 @@ extern u16 D_800BDA6C_main;
 extern u16 D_800BDA6E_main;
 extern u8 D_800D5206_main[5];
 extern s8 D_800D5540_main;
+void func_8005F784_main(s16, s16, s16, s16, s32);
 void func_8005DD54_main(TextWindow *);
 void func_8005CD84_main(TextWindow *);
 
@@ -326,7 +327,9 @@ INCLUDE_ASM("asm/nonmatchings/window", func_8005F524_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005F698_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005F744_main);
+void func_8005F744_main(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+    func_8005F784_main(arg0, arg1, arg2, arg3, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005F784_main);
 
