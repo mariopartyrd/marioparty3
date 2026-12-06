@@ -41,13 +41,23 @@ void func_8010930C_dorrie_dip(void);
 
 void func_80109738_dorrie_dip(void);
 
+void func_800557A0_main(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105B44_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105C7C_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105FD0_dorrie_dip);
+void func_80105FD0_dorrie_dip(void) {
+    func_8004AB0C_main(30);
+    if (WipeStatGet() == 0) {
+        func_8005F524_main();
+        GMesClose();
+        func_800557A0_main();
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010601C_dorrie_dip);
 
