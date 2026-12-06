@@ -76,6 +76,26 @@ extern s16 D_8011E510_w05[3][3];
 extern s32 D_8011E524_w05[];
 extern void *D_8011D8D8_w05[];
 
+typedef struct UnkStar {
+    /* 0x00 */ char unk_00[8];
+    /* 0x08 */ Vec pos;
+} UnkStar; // sizeof?
+
+typedef struct UnkStarWork {
+    /* 0x00 */ char pad00[0xC];
+    /* 0x0C */ Vec unk_0C;
+} UnkStarWork; /* size >= 0x18 */
+
+typedef struct UnkChillyWaters {
+    Vec coords;
+    f32 unk_0C;
+    f32 unk_10;
+    f32 unk_14;
+    Object *unk_18;
+    u16 unk_1C;
+    char unk_1E[2];
+} UnkChillyWaters; // sizeof 0x20
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -627,7 +647,30 @@ void func_8010E618_w05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010E634_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010E790_w05);
+void func_8010E790_w05(omObjData *arg0) {
+    Object *obj;
+    UnkChillyWaters *temp_s0;
+    f32 temp_f0;
+
+    temp_s0 = arg0->data;
+    obj = temp_s0->unk_18;
+    HuVecAdd(&obj->coords, &obj->coords, &temp_s0->coords);
+    temp_f0 = obj->scale.z + temp_s0->unk_10;
+    obj->scale.z = temp_f0;
+    obj->scale.y = temp_f0;
+    obj->scale.x = temp_f0;
+    temp_s0->unk_0C = temp_s0->unk_0C - temp_s0->unk_14;
+    if (temp_s0->unk_0C < 0.0f) {
+        temp_s0->unk_0C = 0.0f;
+        if (temp_s0->unk_1C != 0) {
+            MBModelKill(temp_s0->unk_18);
+            omDelObj(arg0);
+            return;
+        }
+        omSetStatBit(arg0, 8);
+    }
+    func_8001F9E4_main(obj->omObj1->model[0], temp_s0->unk_0C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010E8A8_w05);
 
