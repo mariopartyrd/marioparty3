@@ -276,7 +276,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801110AC_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801110F0_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111164_opening);
+f32 func_80111164_opening(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    return -(atan2df(arg3 - arg1, arg2 - arg0) - 90.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801111AC_opening);
 
