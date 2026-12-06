@@ -38,6 +38,9 @@ typedef struct DuelPrcArgs {
 
 void func_80105F24_duel04(void);
 
+void func_800D8E88_name_81(void);
+void func_8001C814_main(s16, s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801059D0_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105A58_duel04);
@@ -106,7 +109,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801064CC_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80106744_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801067D8_duel04);
+void func_801067D8_duel04(Object *arg0, Vec *arg1) {
+    func_800D8E88_name_81();
+    func_8001C814_main(arg0->omObj1->model[0], 3, 0);
+    HuVecCopy3F(&arg0->coords, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010682C_duel04);
 
