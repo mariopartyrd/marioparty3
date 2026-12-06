@@ -1146,7 +1146,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80112584_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801125E8_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80112630_filesel);
+void func_80112630_filesel(omObjData *obj) {
+    s32 *counter;
+    s32 next;
+
+    if (D_801146D8_filesel == 0) {
+        RepeatVibrator(0, 5, 0, 5);
+    }
+    counter = &D_801146D8_filesel;
+    if (*counter < 11) {
+        next = *counter + 1;
+    } else {
+        next = 0;
+    }
+    *counter = next;
+}
 
 void func_80112684_filesel(void) {
     D_801146D8_filesel = 0;
