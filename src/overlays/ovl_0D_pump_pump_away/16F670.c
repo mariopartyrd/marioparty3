@@ -160,6 +160,8 @@ typedef struct PumpPumpAwaySlot14 {
 extern PumpPumpAwaySlot14 D_80111920_pump_pump_away[4];
 extern s16 D_801116EC_pump_pump_away;
 
+void func_801102E4_pump_pump_away(omObjData *);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -529,7 +531,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801102E4_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8011038C_pump_pump_away);
+void func_8011038C_pump_pump_away(omObjData *obj) {
+    GMesCreate(0x1A, 0xA, 0xA0, 0x1C);
+    D_801116FC_pump_pump_away = 0x12D;
+    obj->func = func_801102E4_pump_pump_away;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801103D8_pump_pump_away);
 
