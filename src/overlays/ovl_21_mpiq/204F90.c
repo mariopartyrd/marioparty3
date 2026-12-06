@@ -3,6 +3,8 @@
 extern s16 D_8010C9C2_mpiq;
 extern s32 D_8010C9D8_mpiq;
 extern s32 fontcolor;
+extern u8 D_800D6A90_main;
+extern s16 D_8010CA00_mpiq;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
@@ -161,7 +163,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C504_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C558_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C5B8_mpiq);
+void func_8010C5B8_mpiq(void) {
+    if (((func_80049F98_main() & 0xFFFF) + D_800D6A90_main) != 0) {
+        if (D_8010CA00_mpiq != -1) {
+            func_8005FE90_main(D_8010CA00_mpiq);
+        }
+    } else if (D_8010CA00_mpiq != -1) {
+        func_8005FFA8_main(D_8010CA00_mpiq);
+    }
+}
 
 void func_8010C624_mpiq(void) {
     fontcolor = 0xF;
