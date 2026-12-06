@@ -35,6 +35,17 @@ typedef struct PuddlePaddleSprite {
 
 extern PuddlePaddleSprite *D_80111664_puddle_paddle;
 
+typedef struct PuddlePaddleBuf {
+    /* 0x00 */ char unk_00[4];
+    /* 0x04 */ void *buf;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk_0A[6];
+    /* 0x10 */ u8 dirty;
+    /* 0x11 */ char unk_11[3];
+} PuddlePaddleBuf; // sizeof 0x14
+
+extern PuddlePaddleBuf *D_8011166C_puddle_paddle;
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -152,7 +163,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BA
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BB00_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BBB4_puddle_paddle);
+void func_8010BBB4_puddle_paddle(s8 id) {
+    PuddlePaddleBuf *entry = &D_8011166C_puddle_paddle[id];
+
+    memset(entry->buf, 0, entry->count * 0x44);
+    entry->dirty = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BC14_puddle_paddle);
 
