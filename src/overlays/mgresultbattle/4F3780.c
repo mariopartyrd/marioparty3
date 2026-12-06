@@ -5,6 +5,7 @@
 #include "../ovl_80_shared_board/FA250.h"
 
 void func_80105E0C_mgresultbattle(void);
+void func_80105F78_mgresultbattle(Gfx **, s32, s32);
 void func_80105EF4_mgresultbattle(void);
 void func_801060A4_mgresultbattle(void);
 void func_80106660_mgresultbattle(void);
@@ -127,7 +128,9 @@ void func_80105EF4_mgresultbattle(void) {
     func_80105F50_mgresultbattle();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80105F50_mgresultbattle);
+void func_80105F50_mgresultbattle(void) {
+    func_8001AC8C_main(0, func_80105F78_mgresultbattle, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80105F78_mgresultbattle);
 
