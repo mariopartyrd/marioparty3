@@ -1004,7 +1004,12 @@ INCLUDE_ASM("asm/nonmatchings/objmain", func_80048EE8_main);
 
 INCLUDE_ASM("asm/nonmatchings/objmain", func_800499B0_main);
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80049F98_main);
+u16 func_80049F98_main(void) {
+    if (D_800D2118_main == NULL) {
+        return 0;
+    }
+    return D_800D2118_main->work[0] & 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/objmain", func_80049FB8_main);
 
