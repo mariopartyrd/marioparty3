@@ -22,6 +22,12 @@ void func_80106054_mgresultduel(void);
 void func_80106544_mgresultduel(omObjData *);
 void func_80106270_mgresultduel(omObjData *);
 
+extern void (*D_80109344_mgresultduel)();
+extern void (*D_80109330_mgresultduel)();
+
+void func_80106D0C_mgresultduel();
+void func_801072A8_mgresultduel();
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801059A0_mgresultduel);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F01F0", D_80108EA0_mgresultduel);
@@ -142,7 +148,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801072A8_mgres
 void func_801074B0_mgresultduel(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801074B8_mgresultduel);
+void func_801074B8_mgresultduel(void) {
+    D_80109344_mgresultduel = func_80106D0C_mgresultduel;
+    D_80109330_mgresultduel = func_801072A8_mgresultduel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801074DC_mgresultduel);
 
