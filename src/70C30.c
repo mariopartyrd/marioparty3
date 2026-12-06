@@ -164,6 +164,35 @@ void func_800715C8_main(N_ALSeqPlayer *seqp, ALInstrument *inst, s32 chan) {
     seqp->chanState[chan].bendRange = inst->bendRange;
 }
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_8007161C_main);
+void func_8007161C_main(N_ALSeqPlayer *seqp, N_ALVoiceState *vs) {
+    N_ALEventListItem *thisNode;
+    N_ALEventListItem *nextNode;
+    s16 evtType;
+
+    thisNode = (N_ALEventListItem *)seqp->evtq.allocList.next;
+    while (thisNode) {
+        nextNode = (N_ALEventListItem *)thisNode->node.next;
+        evtType = thisNode->evt.type;
+        if (evtType == AL_TREM_OSC_EVT || evtType == AL_VIB_OSC_EVT) {
+            if (thisNode->evt.msg.osc.vs == vs) {
+                (*seqp->stopOsc)(thisNode->evt.msg.osc.oscState);
+                alUnlink((ALLink *)thisNode);
+                if (nextNode) {
+                    nextNode->delta += thisNode->delta;
+                }
+                alLink((ALLink *)thisNode, &seqp->evtq.freeList);
+                if (evtType == AL_TREM_OSC_EVT) {
+                    vs->flags = vs->flags & 0xFE;
+                } else {
+                    vs->flags = vs->flags & 0xFD;
+                }
+                if (!vs->flags) {
+                    return;
+                }
+            }
+        }
+        thisNode = nextNode;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_8007170C_main);
