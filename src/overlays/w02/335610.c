@@ -940,7 +940,30 @@ omObjData *func_8010EBF0_w02(Vec *arg0, f32 arg1, f32 arg2, s16 arg3, Vec *arg4,
     return temp_s4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010ED4C_w02);
+void func_8010ED4C_w02(omObjData *arg0) {
+    ModelFadeWork *data = arg0->data;
+    Object *model = data->model;
+    f32 scale;
+    f32 alpha;
+
+    HuVecAdd(&model->coords, &model->coords, &data->unk00);
+    scale = model->scale.z + data->unk10;
+    model->scale.z = scale;
+    model->scale.y = scale;
+    model->scale.x = scale;
+    alpha = data->unk0C - data->unk14;
+    data->unk0C = alpha;
+    if (alpha < 0.0f) {
+        data->unk0C = 0.0f;
+        if (data->unk1C != 0) {
+            MBModelKill(data->model);
+            omDelObj(arg0);
+            return;
+        }
+        omSetStatBit(arg0, 8);
+    }
+    func_8001F9E4_main(model->omObj1->model[0], (u8)data->unk0C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010EE64_w02);
 
