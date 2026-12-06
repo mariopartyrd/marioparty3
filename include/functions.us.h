@@ -33,7 +33,7 @@ void func_80036380_main(u32 stringsRomPtr);
 void pfInit(void);
 void func_8004F290_main(void);
 s32  func_8004FDC0_main(void);
-void func_80050800_main(void);
+s32 func_80050800_main(void);
 void SLCurBoxNoSet(u32 arg0);
 void* memset(void *dest, int ch, unsigned int n);
 void func_80050974_main(void);

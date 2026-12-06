@@ -1,9 +1,12 @@
 #include "common.h"
+#include "game/gamework_data.h"
 
 extern u8 D_800A1E81_main;
 extern u8 D_800D09A8_main;
 extern u8 D_800D0E50_main[];
 extern u16 D_800CE2C0_main;
+extern u8 D_800BBAB0_main;
+void func_8004F9AC_main(u8 *encoded, u8 *decoded);
 s32 ReadEepromBox(s8, u16, void *, s32);
 u16 CalcChecksumEeprom(u8 *data, u16 startIndex, u16 size);
 void func_8000C6C0_main(s8, u16, u16 *, s32);
@@ -35,7 +38,16 @@ INCLUDE_ASM("asm/nonmatchings/saveload", func_8005035C_main);
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_80050614_main);
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_80050800_main);
+s32 func_80050800_main(void) {
+    if (D_800BBAB0_main == 0) {
+        return 0;
+    }
+    if (ReadEepromBox(D_800A1E81_main | 0x80, 0, NULL, 0x2A0) != 0) {
+        return 1;
+    }
+    func_8004F9AC_main(D_800D0E50_main, (u8 *)&GwCommon);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_8005086C_main);
 
