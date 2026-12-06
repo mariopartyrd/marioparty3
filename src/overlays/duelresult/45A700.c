@@ -1,5 +1,14 @@
 #include "common.h"
 
+typedef struct ResultFadeWork {
+    char unk_00[0x18];
+    s32 unk_18;
+    f32 unk_1C;
+    s32 unk_20;
+    char unk_24[0x28];
+} ResultFadeWork;
+void func_8010C8E0_duelresult(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010ABE0_duelresult);
 
 // Work area allocated by func_8010ABE0 and stored at the process's user_data
@@ -58,6 +67,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010C21C_duelres
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010C72C_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010C880_duelresult);
+void func_8010C880_duelresult(void) {
+    Process *process = omAddPrcObj(func_8010C8E0_duelresult, 0x3F00, 0x2000, 0);
+    ResultFadeWork *work = HuMemAllocTag(sizeof(ResultFadeWork), 0x7918);
+
+    process->user_data = work;
+    work->unk_18 = 0;
+    work->unk_1C = 100.0f;
+    work->unk_20 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010C8E0_duelresult);
