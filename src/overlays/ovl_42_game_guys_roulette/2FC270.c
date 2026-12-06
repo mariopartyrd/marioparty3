@@ -47,7 +47,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106428_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801068E8_game_guys_roulette);
+void func_801068E8_game_guys_roulette(omObjData *arg0) {
+    *arg0->model = func_8000B108_main(0xA0063, 0x2B9);
+    omSetTra(arg0, 0.0f, 193.0f, -117.0f);
+    omSetRot(arg0, 0.0f, 0.0f, 0.0f);
+    omSetSca(arg0, 1.0f, 1.0f, 1.0f);
+    func_8000B460_main(arg0, 0U, 0xA0063);
+    func_8000B460_main(arg0, 1U, 0xA0066);
+    func_8000B460_main(arg0, 2U, 0xA0067);
+    func_8001C624_main(*arg0->model, (s16)HmfModelData[*arg0->motion].unk02, 0, 0x1E, (s16)2);
+    arg0->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801069DC_game_guys_roulette);
 
