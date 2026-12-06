@@ -124,7 +124,13 @@ void func_800EF7C8_name_81(Object *arg0, f32 arg1, f32 arg2) {
     arg0->velocity.z = arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF7D4_name_81);
+s32 func_800EF7D4_name_81(Object *arg0) {
+    if (arg0->velocity.z == 0.0f) {
+        return 0;
+    } else {
+        return 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF800_name_81);
 
