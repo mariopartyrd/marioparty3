@@ -27,6 +27,8 @@ void opSprKillAll(void);
 
 void opSprDispOff(s32);
 
+void opSprDispOn(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -97,7 +99,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprDispOn);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprDispOff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprBGDispOn);
+void opSprBGDispOn(s32 arg0) {
+    opSprDispOn(arg0);
+}
 
 void opSprBGDispOff(s32 arg0) {
     opSprDispOff(arg0);
