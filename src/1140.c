@@ -433,7 +433,22 @@ typedef struct {
 
 extern UnkAudio *D_800A97BC_main;
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80006830_main);
+void func_80006830_main(void) {
+    switch (D_800A97BC_main->unk32) {
+        case 0x7e:
+            D_800A97BC_main->unk32 = 0x40;
+            break;
+        case 0x40:
+            D_800A97BC_main->unk32 = 10;
+            break;
+        case 10:
+            D_800A97BC_main->unk32 = 0;
+            break;
+        case 0:
+            D_800A97BC_main->unk32 = -1;
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800068B8_main);
 
