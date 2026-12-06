@@ -3,11 +3,12 @@
 #include "game/gamework_data.h"
 
 extern u8 D_800A1E81_main;
-extern u8 D_800D09A8_main;
+extern u8 D_800D09A8_main[];
 extern u8 D_800D0E50_main[];
 extern u16 D_800CE2C0_main;
 extern u8 D_800BBAB0_main;
 extern u8 gEncodedSaveBuffer[220];
+extern u16 D_800D04B0_main;
 s32 func_8004F564_main(u8 *sourceData);
 void func_80050D38_main(void);
 void WriteEepromBox(s8 saveFileIndex);
@@ -17,7 +18,30 @@ u16 CalcChecksumEeprom(u8 *data, u16 startIndex, u16 size);
 void func_8000C6C0_main(s8, u16, void *, u16);
 s32 ReadEepromCommonBuf(u8 *buf);
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_8004FCF0_main);
+s32 func_80050064_main(s32 arg0);
+void ClearBoxBuf(s8 saveFileIndex);
+
+void func_8004FCF0_main(void) {
+    GWInit();
+    func_8000E978_main();
+    GwCommon.languageIndex = 2;
+    GwCommon.unk9F = 3;
+    GwCommon.unkA2 = 3;
+    GwCommon.unk9E = 3;
+    GwCommon.unkA0 = 3;
+    GwCommon.unkA1 = 3;
+    D_800D09A8_main[0] &= ~1;
+    D_800D09A8_main[1] = 0;
+    if (D_800BBAB0_main != 0) {
+        ClearBoxBuf(D_800A1E81_main);
+        _SetFlag(0x2E);
+        _SetFlag(0x2F);
+        func_80050064_main(0);
+        memset(D_800D0E50_main + D_800D04B0_main, 0, 0x2A0 - D_800D04B0_main);
+        func_80050D38_main();
+        WriteEepromBox(D_800A1E81_main);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_8004FDC0_main);
 
