@@ -3,8 +3,21 @@
 
 #include "PR/libaudio.h"
 
+#ifndef K0_TO_PHYS
 #define K0_TO_PHYS(x) ((u32)(x) & 0x1FFFFFFF)
+#endif
 #define ADPCMFBYTES 9
+
+enum {
+    AL_ADPCM,
+    AL_RESAMPLE,
+    AL_BUFFER,
+    AL_SAVE,
+    AL_ENVMIX,
+    AL_FX,
+    AL_AUXBUS,
+    AL_MAINBUS
+};
 
 enum {
     AL_FILTER_FREE_VOICE,

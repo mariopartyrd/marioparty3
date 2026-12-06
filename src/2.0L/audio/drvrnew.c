@@ -1,4 +1,5 @@
 #include "common.h"
+#include "PR/synthInternals.h"
 
 typedef struct {
     /* 0x00 */ char filter[0x14];
@@ -63,7 +64,7 @@ typedef struct {
 Acmd *func_80076AE0_main(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 s32 func_80076B88_main(void *filter, s32 paramID, void *param);
 
-void func_800733E0_main(ALLowPass *lp) {
+inline void func_800733E0_main(ALLowPass *lp) {
     s32 i, temp;
     s16 fc;
     f64 ffc, fcoef;
@@ -86,7 +87,134 @@ void func_800733E0_main(ALLowPass *lp) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/drvrnew", func_80073484_main);
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ void *state;
+    /* 0x18 */ f32 ratio;
+    /* 0x1C */ s32 upitch;
+    /* 0x20 */ f32 delta;
+    /* 0x24 */ s32 first;
+    /* 0x28 */ void *ctrlList;
+    /* 0x2C */ void *ctrlTail;
+    /* 0x30 */ s32 motion;
+} ALFxResampler;
+
+typedef struct {
+    /* 0x00 */ u32 input;
+    /* 0x04 */ u32 output;
+    /* 0x08 */ s16 ffcoef;
+    /* 0x0A */ s16 fbcoef;
+    /* 0x0C */ s16 gain;
+    /* 0x10 */ f32 rsinc;
+    /* 0x14 */ f32 rsval;
+    /* 0x18 */ f32 rsdelta;
+    /* 0x1C */ f32 rsgain;
+    /* 0x20 */ ALLowPass *lp;
+    /* 0x24 */ ALFxResampler *rs;
+} ALDelay;
+
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ s16 *base;
+    /* 0x18 */ s16 *input;
+    /* 0x1C */ u32 length;
+    /* 0x20 */ ALDelay *delay;
+    /* 0x24 */ u8 section_count;
+    /* 0x28 */ void *paramHdl;
+} ALFx;
+
+extern s32 D_800A2A90_main[];
+extern s32 D_800A2AF8_main[];
+extern s32 D_800A2B80_main[];
+extern s32 D_800A2BA8_main[];
+extern s32 D_800A2BD0_main[];
+extern s32 D_800A2BF8_main[];
+
+Acmd *func_80075F40_main(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+s32 func_800762B4_main(void *filter, s32 paramID, void *param);
+s32 func_800762C8_main(void *filter, s32 paramID, void *param);
+
+void func_80073484_main(ALFx *r, ALSynConfig *c, ALHeap *hp) {
+    u16 i, j, k;
+    s32 *param = 0;
+    ALFilter *f = (ALFilter *)r;
+    ALDelay *d;
+
+    func_80075B00_main(r, 0, func_800762B4_main, AL_FX);
+    f->handler = func_80075F40_main;
+    r->paramHdl = func_800762C8_main;
+
+    switch (c->fxType) {
+        case AL_FX_SMALLROOM:
+            param = D_800A2A90_main;
+            break;
+        case AL_FX_BIGROOM:
+            param = D_800A2AF8_main;
+            break;
+        case AL_FX_ECHO:
+            param = D_800A2B80_main;
+            break;
+        case AL_FX_CHORUS:
+            param = D_800A2BA8_main;
+            break;
+        case AL_FX_FLANGE:
+            param = D_800A2BD0_main;
+            break;
+        case AL_FX_CUSTOM:
+            param = c->params;
+            break;
+        default:
+            param = D_800A2BF8_main;
+            break;
+    }
+
+    j = 0;
+
+    r->section_count = param[j++];
+    r->length = param[j++];
+
+    r->delay = func_80077290_main(0, 0, hp, r->section_count, sizeof(ALDelay));
+    r->base = func_80077290_main(0, 0, hp, r->length, sizeof(s16));
+    r->input = r->base;
+
+    for (k = 0; k < r->length; k++) {
+        r->base[k] = 0;
+    }
+
+    for (i = 0; i < r->section_count; i++) {
+        d = &r->delay[i];
+        d->input = param[j++];
+        d->output = param[j++];
+        d->fbcoef = param[j++];
+        d->ffcoef = param[j++];
+        d->gain = param[j++];
+
+        if (param[j]) {
+            d->rsinc = ((((f32)param[j++]) / 1000) * 2.0) / c->outputRate;
+            d->rsgain = (((f32)param[j++]) / 173123.404906676) * (d->output - d->input);
+            d->rsval = 1.0;
+            d->rsdelta = 0.0;
+            d->rs = func_80077290_main(0, 0, hp, 1, sizeof(ALFxResampler));
+            d->rs->state = func_80077290_main(0, 0, hp, 1, sizeof(RESAMPLE_STATE));
+            d->rs->delta = 0.0;
+            d->rs->first = 1;
+        } else {
+            d->rs = 0;
+            j++;
+            j++;
+        }
+
+        if (param[j]) {
+            d->lp = func_80077290_main(0, 0, hp, 1, sizeof(ALLowPass));
+            d->lp->fstate = func_80077290_main(0, 0, hp, 1, sizeof(POLEF_STATE));
+            d->lp->fc = param[j++];
+            func_800733E0_main(d->lp);
+        } else {
+            d->lp = 0;
+            j++;
+        }
+    }
+}
 
 void func_8007391C_main(ALEnvMixer *e, ALHeap *hp) {
     func_80075B00_main(e, func_80074B00_main, func_80075000_main, 4);
