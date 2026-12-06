@@ -86,6 +86,9 @@ Process *func_800EC1E4_name_81(Vec *, Vec *, Vec *, f32);
 
 void func_800EBF2C_name_81(Vec *, Vec *, Vec *);
 
+void func_800E14D8_name_81(s32, s32);
+void func_800F7378_name_81(s32, s32);
+
 void func_801059D0_duel03(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -422,7 +425,13 @@ void func_8011230C_duel03(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80112348_duel03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_801123C4_duel03);
+void func_801123C4_duel03(void) {
+    GW_SYSTEM *sys = &GwSystem;
+
+    func_800E14D8_name_81(sys->current_player_index, 10);
+    func_800F7378_name_81(sys->current_player_index, 10);
+    HuPrcSleep(30);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80112400_duel03);
 
