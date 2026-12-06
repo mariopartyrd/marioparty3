@@ -638,7 +638,23 @@ INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F9E4_main);
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001FA68_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001FB34_main);
+void func_8001FB34_main(s16 arg0, u8 arg1) {
+    HmfModel *temp_s0;
+    HmfModel *temp_v0;
+
+    temp_s0 = &HmfModelData[arg0];
+    if (temp_s0->unkB4 == NULL) {
+        temp_v0 = HuMemAllocTag(0x38, D_800CDD6A_main);
+        temp_s0->unkB4 = temp_v0;
+        temp_v0->unk03 = arg1;
+        temp_v0->unk02 = 0x40;
+        temp_v0->unk01 = 0x40;
+        temp_v0->unk00 = (s8)0x40U;
+        temp_v0->unk06 = 0x64;
+        temp_v0->unk05 = 0x64;
+        temp_v0->unk04 = 0x64;
+    }
+}
 
 void func_8001FBBC_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3) {
     HmfModel *other;
