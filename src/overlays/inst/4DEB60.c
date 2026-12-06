@@ -33,6 +33,8 @@ extern void *D_8010DC18_inst;
 extern f32 D_8010D414_inst;
 extern s8 D_8010D4A8_inst;
 
+extern omObjData *D_8010DDD8_inst;
+
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
     s16 var_a1 = 0;
@@ -315,7 +317,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107F18_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107F98_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801080A8_inst);
+s32 func_801080A8_inst(void) {
+    if (HmfModelData[D_8010DDD8_inst->model[0]].unk40 == 0.0f) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801080FC_inst);
 
