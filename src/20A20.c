@@ -3,7 +3,23 @@
 extern s16 D_800B19E0_main;
 extern s16 D_800B19E2_main;
 
-INCLUDE_ASM("asm/nonmatchings/20A20", Hu3DAnimInit);
+void *HuMemAllocTag(s32 size, s16 tag);
+extern void *D_800D1104_main;
+extern s16 *D_800B19E8_main;
+extern s16 D_800B19E4_main;
+
+void Hu3DAnimInit(s16 count) {
+    s32 i;
+
+    D_800B19E2_main = 0;
+    D_800D1104_main = HuMemAllocTag(count * 36, 0x55F0);
+    D_800B19E0_main = count;
+    D_800B19E8_main = HuMemAllocTag(count * 2, 0x55F0);
+    for (i = 0; i < count; i++) {
+        D_800B19E8_main[i] = i + 1;
+    }
+    D_800B19E4_main = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_8001FED0_main);
 
