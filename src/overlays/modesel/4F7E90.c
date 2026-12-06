@@ -153,7 +153,13 @@ void func_80105F20_modesel(s32 arg0) {
     func_80105D78_modesel(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105F4C_modesel);
+void func_80105F4C_modesel(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        func_80105F20_modesel(i);
+    }
+}
 
 void func_80105F84_modesel(s32 arg0) {
     func_8000BB54_main(D_8010F710_modesel[arg0].unk_00);
