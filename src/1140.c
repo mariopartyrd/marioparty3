@@ -49,7 +49,12 @@ s32 func_80001134_main(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_8000113C_main);
+s16 func_8000113C_main(s32 arg0) {
+    if (arg0 <= 0) {
+        return 0;
+    }
+    return (arg0 << 8) | 0xFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80001160_main);
 
