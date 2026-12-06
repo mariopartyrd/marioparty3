@@ -33,7 +33,17 @@ void func_800D9E50_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1BA0", func_800D9EFC_name_81);
+void func_800D9EFC_name_81(u16 *arg0) {
+    Process *process;
+    UnkData *temp_v0_2;
+
+    process = omAddPrcObj(func_800D9E50_name_81, 0xEFFF, 0, 0x40);
+    temp_v0_2 = HuMemMemoryAlloc(process->heap, sizeof(UnkData));
+    process->user_data = temp_v0_2;
+    temp_v0_2->unk_04 = arg0;
+    temp_v0_2->unk_08 = 0;
+    temp_v0_2->unk_00 = process;
+}
 
 void func_800D9F5C_name_81(Process **arg0) {
     omDelPrcObj(*arg0);
