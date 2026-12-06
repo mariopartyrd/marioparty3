@@ -207,7 +207,12 @@ f32 func_8010C384_slot_synch(f32 arg0, f32 arg1, f32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C39C_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C3FC_slot_synch);
+void func_8010C3FC_slot_synch(omObjData *arg0, u32 color) {
+    arg0->work[0] = color >> 24;
+    arg0->work[1] = (color >> 16) & 0xFF;
+    arg0->work[2] = (color >> 8) & 0xFF;
+    arg0->work[3] = color & 0xFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C428_slot_synch);
 
