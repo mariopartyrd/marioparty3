@@ -14,6 +14,9 @@ extern s8 D_80109930_mgresultdealer;
 extern s32 D_80109934_mgresultdealer;
 extern s8 D_801098D0_mgresultdealer;
 
+void func_80106EEC_mgresultdealer(void);
+void func_80106A50_mgresultdealer(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801059A0_mgresultdealer);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80105C88_mgresultdealer);
@@ -61,7 +64,10 @@ void func_80106EAC_mgresultdealer(void) {
     D_8010A254_mgresultdealer = func_80106EC0_mgresultdealer;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80106EC0_mgresultdealer);
+void func_80106EC0_mgresultdealer(void) {
+    func_80106EEC_mgresultdealer();
+    D_8010A254_mgresultdealer = func_80106A50_mgresultdealer;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", D_801099A8_mgresultdealer);
 
