@@ -8,9 +8,17 @@ void func_80107DD8_majinlamp(omObjData *);
 
 void func_80107E64_majinlamp(void);
 
+extern s32 D_80108350_majinlamp[32];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801059A0_majinlamp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105A20_majinlamp);
+void func_80105A20_majinlamp(void) {
+    s32 i;
+
+    for (i = 0; i < 32; i++) {
+        D_80108350_majinlamp[i] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105A50_majinlamp);
 
