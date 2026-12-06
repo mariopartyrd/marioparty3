@@ -153,7 +153,12 @@ void func_80105CE0_filesel(s32 arg0, s32 arg1) {
     D_801135D0_filesel[arg0] = func_8000B838_main(arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80105D18_filesel);
+void func_80105D18_filesel(s32 index) {
+    if (D_801135D0_filesel[index] != -1) {
+        HuSprKill(D_801135D0_filesel[index]);
+    }
+    D_801135D0_filesel[index] = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80105D70_filesel);
 
