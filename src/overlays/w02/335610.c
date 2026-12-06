@@ -50,6 +50,11 @@ extern Object *D_8011EC70_w02;
 extern Object *D_8011EC74_w02[];
 void func_80108280_w02(s16 arg0);
 
+extern Object *D_8011EC74_w02[];
+extern s32 D_8011C844_w02[];
+extern s32 D_8011C868_w02[];
+void func_8010844C_w02(void);
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -358,7 +363,18 @@ void func_801083EC_w02(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010844C_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801084A8_w02);
+void func_801084A8_w02(s32 arg0, s32 arg1) {
+    MBMotionSet(D_8011EC74_w02[arg0], (arg1 - 1), 0);
+    func_8001C814_main(D_8011EC74_w02[arg0]->omObj1->model[0], 5, 0);
+
+    if (D_8011C844_w02[GwSystem.current_board_index] != -1) {
+        HuAudFXPlay(D_8011C844_w02[GwSystem.current_board_index]);
+    }
+
+    if (D_8011C868_w02[GwSystem.current_board_index] != -1) {
+        omAddPrcObj(func_8010844C_w02, 0x1000U, 0, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108570_w02);
 
