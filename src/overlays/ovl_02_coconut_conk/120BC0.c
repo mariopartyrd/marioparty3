@@ -66,6 +66,8 @@ extern CoconutConkWork D_8010B1F0_coconut_conk[50];
 
 void func_80105C60_coconut_conk(omObjData *);
 
+void func_801060C8_coconut_conk(omObjData *);
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -160,7 +162,12 @@ void func_801060C0_coconut_conk(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801060C8_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801061AC_coconut_conk);
+void func_801061AC_coconut_conk(void) {
+    omObjData *obj = omAddObj(900, 1, 10, -1, func_801060C8_coconut_conk);
+
+    obj->work[0] = 0;
+    D_8010B1F0_coconut_conk[1].obj = obj;
+}
 
 void func_801061EC_coconut_conk(void) {
 }
