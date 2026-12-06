@@ -162,6 +162,8 @@ typedef struct UnkChillyWaters {
 } UnkChillyWaters; // sizeof 0x20
 void func_8010ED4C_w02(omObjData *);
 
+GW_PLAYER *MBPlayerGet(s32 playerIndex);
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -736,7 +738,11 @@ void func_80108C4C_w02(void) {
     func_80115FEC_w02(D_8011D190_w02, D_8011D1A4_w02, D_8011CDD8_w02);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108C7C_w02);
+void func_80108C7C_w02(void) {
+    if ((MBPlayerGet(-1)->rev & 0x80) && mbWalkNum != 0) {
+        func_80108C4C_w02();
+    }
+}
 
 void func_80108CC0_w02(void) {
     func_80115FEC_w02(D_8011D1D8_w02, D_8011D1EC_w02, D_8011CE68_w02);
