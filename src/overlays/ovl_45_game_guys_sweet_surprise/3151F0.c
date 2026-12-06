@@ -10,7 +10,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010C244_game_guys_sweet_surprise);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010C2C8_game_guys_sweet_surprise);
+s16 func_8010C2C8_game_guys_sweet_surprise(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s16 temp_s1;
+    s16 temp_v0;
+
+    temp_s1 = func_8000B838_main(arg0);
+    temp_v0 = HuSprGrpCreate(1U, 0U);
+    func_80055024_main(temp_v0, 0, temp_s1, 0U);
+    HuSprAttrReset(temp_v0, 0, 0xFFFF);
+    HuSprAttrSet(temp_v0, 0, arg1 | 0x1000);
+    HuSprPriSet(temp_v0, 0, arg2 & 0xFFFF);
+    func_80054904_main(temp_v0, 0, 0xA0, 0x78);
+    func_80055458_main(temp_v0, 0, arg3 & 0xFFFF);
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010C39C_game_guys_sweet_surprise);
 
