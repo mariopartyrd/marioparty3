@@ -135,6 +135,15 @@ void opTitleSprMain(void);
 
 void opDemoEvent(void);
 
+typedef struct OpDemoObj {
+    /* 0x00 */ s32 active;
+    /* 0x04 */ char unk_04[0xC];
+    /* 0x10 */ s16 model;
+    /* 0x12 */ char unk_12[0x2A];
+} OpDemoObj; // sizeof 0x3C
+
+extern OpDemoObj D_80117388_opening[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -783,7 +792,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeInMain);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeOutMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeKill);
+void opWipeKill(s32 index) {
+    if (D_80117388_opening[index].active != 0) {
+        func_8001ACDC_main(D_80117388_opening[index].model);
+        opDemoObjKill(index);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeInCreate);
 
