@@ -1,5 +1,6 @@
 #include "game/gamemes.h"
 #include "game/audio.h"
+#include "game/gamework_data.h"
 #include "game/sprite.h"
 #include "stdarg.h"
 #include "include_asm.h"
@@ -90,7 +91,9 @@ extern s16 D_800B1B70_main[];
 extern GAMEMES gMesData[];
 extern s32 omovl;
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_80036610_main);
+s8 func_80036610_main(void) {
+    return GwSystem.minigame_index;
+}
 
 void func_8003661C_main(void) {
     s16 i;
