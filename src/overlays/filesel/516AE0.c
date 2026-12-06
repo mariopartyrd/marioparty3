@@ -148,7 +148,13 @@ void func_80105EC0_filesel(s32 arg0) {
     func_80105D18_filesel(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80105EEC_filesel);
+void func_80105EEC_filesel(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        func_80105EC0_filesel(i);
+    }
+}
 
 void func_80105F24_filesel(s32 arg0) {
     func_8000BB54_main(D_80112ED0_filesel[arg0].unk_00);
