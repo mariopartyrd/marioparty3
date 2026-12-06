@@ -41,6 +41,7 @@ extern s32 D_800A9730_main;
 extern OSMesgQueue D_800A9718_main;
 extern OSMesg D_800A9650_main[];
 extern u8 D_800CB8AC_main;
+void func_8006D370_main(void);
 s32 func_8006D3A0_main(void);
 void func_8000086C_main(str800D5298 *);
 void *func_80077290_main(s32, s32, void *, s32, s32);
@@ -395,12 +396,6 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_800062A8_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_8000658C_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80006830_main);
-
-INCLUDE_ASM("asm/nonmatchings/1140", func_800068B8_main);
-
-INCLUDE_ASM("asm/nonmatchings/1140", func_80006A8C_main);
-
 typedef struct {
     /* 0x00 */ s8 cmdType;   // cmdType
     /* 0x01 */ s8 voiceSlot; // voiceSlot
@@ -410,14 +405,17 @@ typedef struct {
 typedef struct {
     /* 0x00 */ char unk00[4];
     /* 0x04 */ s32 unk04;
-    /* 0x08 */ char unk08[0xF4];
+    /* 0x08 */ char unk08[4];
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ char unk0E[0xEE];
 } UnkAudioEntry; // size: 0xFC
 
 typedef struct {
     /* 0x00 */ char unk00[8];
     /* 0x08 */ UnkAudioEntry *unk08;
     /* 0x0C */ u8 **unk0C;
-    /* 0x10 */ char unk10[8];
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s32 unk14;
     /* 0x18 */ s32 unk18;
     /* 0x1C */ char unk1C[8];
     /* 0x24 */ s32 unk24;
@@ -434,6 +432,12 @@ typedef struct {
 } UnkAudio;
 
 extern UnkAudio *D_800A97BC_main;
+
+INCLUDE_ASM("asm/nonmatchings/1140", func_80006830_main);
+
+INCLUDE_ASM("asm/nonmatchings/1140", func_800068B8_main);
+
+INCLUDE_ASM("asm/nonmatchings/1140", func_80006A8C_main);
 
 void func_80006CD4_main(s32 voiceSlot, s32 cmdType, s32 cmdArg) {
     u32 temp_s3;
@@ -456,7 +460,21 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80006D80_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80006E30_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80006FC4_main);
+void func_80006FC4_main(void) {
+    UnkAudioEntry *entry;
+    s32 i;
+
+    if (D_800A97BC_main != NULL) {
+        for (i = 0; i < D_800A97BC_main->unk14; i++) {
+            entry = &D_800A97BC_main->unk08[i];
+            if (entry->unk0C >= 0) {
+                func_8006DD40_main(entry->unk0C);
+                func_8006DCE0_main();
+            }
+        }
+        func_8006D370_main();
+    }
+}
 
 UnkAudio *func_8000704C_main(void) {
     return D_800A97BC_main;
