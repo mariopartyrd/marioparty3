@@ -241,7 +241,26 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80003EE4_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80003FB4_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800048D0_main);
+typedef struct UnkStruct_800048D0 {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ char unk8[4];
+    /* 0x0C */ s16 unkC;
+} UnkStruct_800048D0;
+
+void func_8006DD40_main(s16 id);
+void func_8006DCE0_main(void);
+
+void func_800048D0_main(UnkStruct_800048D0 *arg0) {
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    if (arg0->unkC >= 0) {
+        func_8006DD40_main(arg0->unkC);
+        func_8006DCE0_main();
+        arg0->unk4 = 1;
+        arg0->unk0 |= 0x800;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80004928_main);
 
