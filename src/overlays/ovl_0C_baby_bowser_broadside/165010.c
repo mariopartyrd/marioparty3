@@ -19,6 +19,8 @@ void func_8010F250_baby_bowser_broadside(s32);
 
 void func_80105E64_baby_bowser_broadside(void);
 
+void func_80105E2C_baby_bowser_broadside(omObjData *obj);
+
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
 }
@@ -27,7 +29,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80105B94_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80105DE4_baby_bowser_broadside);
+void func_80105DE4_baby_bowser_broadside(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_80105E2C_baby_bowser_broadside;
+    }
+}
 
 void func_80105E2C_baby_bowser_broadside(omObjData *obj) {
     if (WipeStatGet() == 0) {
