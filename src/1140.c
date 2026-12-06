@@ -104,7 +104,31 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80001348_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80001408_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80001ADC_main);
+typedef struct UnkStruct_80001ADC {
+    /* 0x00 */ ALCSPlayer *seqp;
+    /* 0x04 */ char unk04[0x18];
+    /* 0x1C */ s32 state;
+    /* 0x20 */ s32 unk20;
+} UnkStruct_80001ADC;
+
+void func_80001ADC_main(UnkStruct_80001ADC *arg0) {
+    s32 state = alCSPGetState(arg0->seqp);
+
+    arg0->state = state;
+    switch (state) {
+        case 1:
+            if (arg0->unk20 != 1) {
+                arg0->unk20 = 4;
+            }
+            break;
+        case 2:
+            arg0->unk20 = 1;
+            break;
+        default:
+            arg0->unk20 = 0;
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80001B44_main);
 
