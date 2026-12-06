@@ -3,6 +3,11 @@
 
 extern u32 D_8010E8C8_fowl_play;
 
+extern s32 D_8010F350_fowl_play;
+extern void *D_8010F330_fowl_play[6];
+extern void *D_8010F32C_fowl_play;
+void func_8010D2F0_fowl_play(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80105BEC_fowl_play);
@@ -174,4 +179,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010DE4C_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010E544_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010E704_fowl_play);
+void func_8010E704_fowl_play(void) {
+    s32 i;
+
+    for (i = 0; i < D_8010F350_fowl_play; i++) {
+        func_8010D2F0_fowl_play(i);
+    }
+    for (i = 0; i < 6; i++) {
+        if (D_8010F330_fowl_play[i] != NULL) {
+            HuMemFree(D_8010F330_fowl_play[i]);
+        }
+    }
+    HuMemFree(D_8010F32C_fowl_play);
+}
