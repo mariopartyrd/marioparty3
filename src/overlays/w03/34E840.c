@@ -988,7 +988,33 @@ s32 func_8011B5E0_w03() {
     return (phi_v1 < temp_s0) ? 0 : 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011B634_w03);
+s32 func_8011B634_w03(s32 arg0, s32 arg1) {
+    s32 ret;
+    s32 i;
+    s32 j;
+
+    ret = 1;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (i != GwSystem.current_player_index) {
+            for (j = 0; j < ARRAY_COUNT(GwPlayer->itemNo); j++) {
+                if ((GwPlayer[i].itemNo[j] == ITEM_PLUNDER_CHEST) ||
+                    (GwPlayer[i].itemNo[j] == ITEM_BARTER_BOX)) {
+                    break;
+                }
+            }
+            if (j < 3) {
+                break;
+            }
+        }
+    }
+
+    if ((i < MB_MAX_PLAYERS) && MBRandCheck100(arg0 + (arg1 * GwPlayer[i].cpu_difficulty)) != 0) {
+        ret = 0;
+    }
+
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011B71C_w03);
 
