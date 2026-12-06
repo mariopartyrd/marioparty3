@@ -55,6 +55,8 @@ void func_8010B828_spotlight_swim(omObjData *);
 
 void func_80106150_spotlight_swim(omObjData *);
 
+void func_8010C25C_spotlight_swim(omObjData *);
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -241,7 +243,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010C25C_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010C444_spotlight_swim);
+void func_8010C444_spotlight_swim(void) {
+    omObjData *obj = omAddObj(1100, 1, 0, -1, func_8010C25C_spotlight_swim);
+
+    obj->work[0] = 0;
+    D_8010D480_spotlight_swim[12].obj = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010C484_spotlight_swim);
 
