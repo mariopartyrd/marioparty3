@@ -635,7 +635,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801141F0_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80114720_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011502C_w04);
+void func_8011502C_w04(s32 arg0, s32 arg1, f32 *arg2) {
+    f32 curX;
+    f32 curY;
+    f32 stepX;
+    f32 stepY;
+
+    MBStatusSprPosGet((s16)arg0, 0, &curX, &curY);
+    stepX = (arg2[0] - curX) / arg1;
+    stepY = (arg2[1] - curY) / arg1;
+    while (arg1 != 0) {
+        curX += stepX;
+        curY += stepY;
+        func_80054904_main(arg0, 0, curX, curY);
+        HuPrcVSleep();
+        arg1--;
+    }
+    func_80054904_main(arg0, 0, arg2[0], arg2[1]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80115164_w04);
 
