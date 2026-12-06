@@ -2,6 +2,7 @@
 
 extern OSMesgQueue D_800BBAC8_main;
 extern OSMesg D_800BBAE0_main[];
+extern s32 D_800CCF2C_main;
 
 void InitSchedulerEvent(void) {
     osCreateMesgQueue(&D_800BBAC8_main, D_800BBAE0_main, 8);
@@ -10,8 +11,6 @@ void InitSchedulerEvent(void) {
 
 INCLUDE_ASM("asm/nonmatchings/nnsched", InitScheduler);
 
-INCLUDE_ASM("asm/nonmatchings/nnsched", AddSchedulerClient);
-
 typedef struct SchedClient {
     /* 0x00 */ struct SchedClient *next;
     /* 0x04 */ OSMesgQueue *mq;
@@ -19,6 +18,21 @@ typedef struct SchedClient {
 } SchedClient;
 
 extern SchedClient *D_800BBAC0_main;
+
+void AddSchedulerClient(SchedClient *c, OSMesgQueue *mq, s32 mask) {
+    OSIntMask prevMask = osSetIntMask(1);
+
+    c->next = D_800BBAC0_main;
+    c->mq = mq;
+    c->mask = mask;
+    D_800BBAC0_main = c;
+    osSetIntMask(prevMask);
+    if (mask & 2) {
+        if (D_800CCF2C_main) {
+            osSendMesg(mq, (OSMesg)2, OS_MESG_NOBLOCK);
+        }
+    }
+}
 
 void RemoveSchedulerClient(SchedClient *c) {
     SchedClient *client;
