@@ -116,7 +116,14 @@ INCLUDE_ASM("asm/nonmatchings/window", func_8005B238_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005B43C_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005B5EC_main);
+s16 func_8005B5EC_main(u8 *str) {
+    s32 len;
+
+    for (len = 0; *str != 0; len++) {
+        str++;
+    }
+    return len;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005B614_main);
 
