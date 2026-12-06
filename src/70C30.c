@@ -11,7 +11,27 @@ INCLUDE_ASM("asm/nonmatchings/70C30", func_8007071C_main);
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_80070F20_main);
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_80070F8C_main);
+void func_80070F8C_main(N_ALSeqPlayer *seqp, N_ALVoice *voice) {
+    N_ALVoiceState *prev = NULL;
+    N_ALVoiceState *vs;
+
+    for (vs = seqp->vAllocHead; vs != NULL; vs = vs->next) {
+        if (&vs->voice == voice) {
+            if (prev != NULL) {
+                prev->next = vs->next;
+            } else {
+                seqp->vAllocHead = vs->next;
+            }
+            if (vs == seqp->vAllocTail) {
+                seqp->vAllocTail = prev;
+            }
+            vs->next = seqp->vFreeList;
+            seqp->vFreeList = vs;
+            return;
+        }
+        prev = vs;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_80070FF0_main);
 
