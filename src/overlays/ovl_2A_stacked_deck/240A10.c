@@ -11,6 +11,8 @@ extern s8 D_800D20A1_main[];
 
 void func_8010E6FC_stacked_deck(omObjData *obj);
 
+void func_8010E650_stacked_deck(omObjData *obj);
+
 void func_801059A0_stacked_deck(void) {
     func_8010F134_stacked_deck();
 }
@@ -124,7 +126,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E59
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E650_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E6FC_stacked_deck);
+void func_8010E6FC_stacked_deck(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010E650_stacked_deck;
+    }
+}
 
 void func_8010E734_stacked_deck(omObjData *obj) {
     if (D_800D530C_main == 1) {
