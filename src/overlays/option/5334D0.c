@@ -530,7 +530,12 @@ void func_80110A5C_option(s32 arg0, f32 x, f32 y, f32 z) {
     Hu3DModelPosSet(D_80114F70_option[arg0].unk_00, x, y, z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110AD0_option);
+void func_80110AD0_option(s32 arg0, f32 x, f32 y, f32 z) {
+    D_80114F70_option[arg0].scale.x = x;
+    D_80114F70_option[arg0].scale.y = y;
+    D_80114F70_option[arg0].scale.z = z;
+    Hu3DModelScaleSet(D_80114F70_option[arg0].unk_00, x, y, z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110B38_option);
 
