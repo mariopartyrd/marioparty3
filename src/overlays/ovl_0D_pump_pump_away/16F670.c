@@ -12,6 +12,11 @@ extern s32 fontcolor;
 
 void func_80110D28_pump_pump_away(void);
 
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -28,7 +33,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105C54_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105D1C_pump_pump_away);
+void func_80105D1C_pump_pump_away(s32 arg0) {
+    D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
+    D_800D5558_main[GwPlayer[arg0].pad] = 0;
+    D_800CBB6E_main[GwPlayer[arg0].pad] = 0;
+    D_800D20A1_main[GwPlayer[arg0].pad] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105D94_pump_pump_away);
 
