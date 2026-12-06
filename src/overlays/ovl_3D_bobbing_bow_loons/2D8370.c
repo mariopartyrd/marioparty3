@@ -2,6 +2,8 @@
 
 extern s16 D_80109B18_bobbing_bow_loons;
 
+void func_80107C74_bobbing_bow_loons(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -91,7 +93,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107A7C_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107C48_bobbing_bow_loons);
+void func_80107C48_bobbing_bow_loons(void) {
+    omAddPrcObj(func_80107C74_bobbing_bow_loons, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107C74_bobbing_bow_loons);
 
