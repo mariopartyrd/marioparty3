@@ -4,6 +4,8 @@ extern omObjData *D_80102BA4_name_81;
 extern u32 D_800D2094_main;
 extern u32 D_80100F38_name_81;
 
+void func_800E02B4_name_81(s32);
+
 void func_800DD9A0_name_81(void) {
     if ((u32)D_800D2094_main >= (u32)(D_80100F38_name_81 + 4)) {
         HuAudFXPlay(0x104);
@@ -45,7 +47,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E03F0_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E0888_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E08D8_name_81);
+void func_800E08D8_name_81(void) {
+    func_800E02B4_name_81(1);
+    HuPrcVSleep();
+    func_800E0300_name_81();
+    do {
+        HuPrcVSleep();
+    } while (D_80102BA4_name_81 != NULL);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E0924_name_81);
 
