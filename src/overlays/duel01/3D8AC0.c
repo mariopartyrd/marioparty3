@@ -12,6 +12,8 @@ extern Object *D_801194A0_duel01;
 void func_800FF640_name_81(s32);
 void func_8010D9F4_duel01(void);
 
+void func_8010E1B4_duel01(void);
+
 void func_801059D0_duel01(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -264,7 +266,9 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_80118F18_duel01);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010E1B4_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010E2CC_duel01);
+void func_8010E2CC_duel01(void) {
+    omAddPrcObj(func_8010E1B4_duel01, 10, 0, 0);
+}
 
 void func_8010E2F8_duel01(void) {
     func_8001C814_main(*D_80119498_duel01->omObj1->model, 1, 4);
