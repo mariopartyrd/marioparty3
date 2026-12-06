@@ -48,4 +48,17 @@ s32 func_800770F8_main(ALSeq *seq) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80077148_main);
+u32 func_80077148_main(ALSeq *seq) {
+    u32 value;
+    u32 c;
+
+    value = (u32)*seq->curPtr++;
+    if (value & 0x80) {
+        value = value & 0x7F;
+        do {
+            c = (u32)*seq->curPtr++;
+            value = (value << 7) + (c & 0x7F);
+        } while (c & 0x80);
+    }
+    return value;
+}
