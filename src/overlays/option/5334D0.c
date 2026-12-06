@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern Vec D_80114718_option;
+
 extern s32 D_801147E0_option;
 extern s16 D_80114EF0_option[];
 extern s16 D_80115A70_option;
@@ -26,7 +28,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105CEC_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105D10_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105D5C_option);
+void func_80105D5C_option(f32 x, f32 y, f32 z) {
+    D_80114718_option.x = x;
+    D_80114718_option.y = y;
+    D_80114718_option.z = z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105D74_option);
 
