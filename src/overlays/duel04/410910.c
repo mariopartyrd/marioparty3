@@ -383,7 +383,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010EAF0_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010EC0C_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010ECFC_duel04);
+s32 func_8010ECFC_duel04(void) {
+    return (5 - GwPlayer[GwSystem.current_player_index].star) * 10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010ED34_duel04);
 
