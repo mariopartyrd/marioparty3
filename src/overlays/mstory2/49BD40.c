@@ -122,7 +122,12 @@ void func_801060D4_mstory2(void) {
     func_80060EA8_main(D_8011C644_mstory2, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801060F8_mstory2);
+void func_801060F8_mstory2(s32 mesNo) {
+    func_8005B43C_main(D_8011C644_mstory2, mesNo, -1, -1);
+    while (func_8005E0C0_main(D_8011C644_mstory2) != 0) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8010614C_mstory2);
 
