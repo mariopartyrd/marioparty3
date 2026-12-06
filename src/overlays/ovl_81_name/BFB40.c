@@ -126,7 +126,25 @@ u16 func_800D92A8_name_81(Object *arg0) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D92F8_name_81);
+void func_800D92F8_name_81(omObjData *arg0) {
+    Object *temp_s1;
+
+    temp_s1 = arg0->data;
+
+    if (--arg0->work[1] == 0) {
+        temp_s1->rot.x = arg0->rot.x;
+        temp_s1->rot.y = arg0->rot.y;
+        temp_s1->rot.z = arg0->rot.z;
+        arg0->data = NULL;
+        omDelObj(arg0);
+        return;
+    }
+
+    arg0->scale.y += arg0->scale.x;
+    temp_s1->rot.x = sindf(arg0->scale.y);
+    temp_s1->rot.y = 0.0f;
+    temp_s1->rot.z = cosdf(arg0->scale.y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D9384_name_81);
 
