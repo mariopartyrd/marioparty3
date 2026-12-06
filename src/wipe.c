@@ -360,4 +360,9 @@ void func_800661F8_main(void) {
     D_800D5304_main = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_80066228_main);
+void func_80066228_main(void) {
+    func_80019C00_main(D_800BDA7C_main);
+    HuMemMemoryFreePerm(D_800BDA70_main);
+    func_8001ACDC_main(D_800BDA82_main);
+    D_800D5304_main = 0;
+}
