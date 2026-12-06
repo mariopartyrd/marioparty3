@@ -47,6 +47,7 @@ extern UnkStruct_800D1FCC *D_800D1FCC_main;
 
 extern HmfData_Unk84_Entry2 D_800A1190_main;
 extern u8 D_800CCF85_main;
+s32 func_80011460_main(char *arg0);
 void func_8003235C_main(void);
 s32 func_80011334_main(char *arg0, char *arg1, s16 arg2);
 void func_80032950_main(void);
@@ -78,7 +79,21 @@ void func_80031A44_main(s32 arg0, char *name) {
     func_80031A60_main(arg0, name);
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80031A60_main);
+UnkStruct_800D1FCC *func_80031A60_main(s32 arg0, char *name) {
+    u16 id;
+    u16 i;
+
+    id = func_80011460_main(name);
+    for (i = 0; i < 128; i++) {
+        if ((u16)D_800D1FCC_main[i].unk22 != 0 && (u16)D_800D1FCC_main[i].unk22 == id && strcmp(D_800D1FCC_main[i].unk00, name) == 0) {
+            break;
+        }
+    }
+    if (i == 128) {
+        return NULL;
+    }
+    return &D_800D1FCC_main[i];
+}
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80031B30_main);
 
