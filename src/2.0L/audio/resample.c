@@ -13,7 +13,46 @@ typedef struct {
     /* 0x30 */ s32 motion;
 } ALResampler;
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/resample", func_80075C90_main);
+Acmd *func_80075C90_main(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p) {
+    ALResampler *f = (ALResampler *)filter;
+    Acmd *ptr = p;
+    s16 inp;
+    s32 inCount;
+    ALFilter *source = f->filter.source;
+    s32 incr;
+    f32 finCount;
+
+    inp = 0x140;
+
+    if (!outCount) {
+        return ptr;
+    }
+
+    if (f->upitch) {
+        ptr = (*source->handler)(source, &inp, outCount, sampleOffset, p);
+        aDMEMMove(ptr++, inp, *outp, outCount << 1);
+    } else {
+        if (f->ratio > 1.99996) {
+            f->ratio = 1.99996;
+        }
+
+        f->ratio = (s32)(f->ratio * 0x8000);
+        f->ratio = f->ratio / 0x8000;
+
+        finCount = f->delta + (f->ratio * (f32)outCount);
+        inCount = (s32)finCount;
+        f->delta = finCount - (f32)inCount;
+
+        ptr = (*source->handler)(source, &inp, inCount, sampleOffset, p);
+
+        incr = (s32)(f->ratio * 0x8000);
+        aSetBuffer(ptr++, 0, inp, *outp, outCount << 1);
+        aResample(ptr++, f->first, incr, osVirtualToPhysical(f->state));
+        f->first = 0;
+    }
+
+    return ptr;
+}
 
 s32 func_80075E7C_main(void *filter, s32 paramID, void *param) {
     ALFilter *f = (ALFilter *)filter;
