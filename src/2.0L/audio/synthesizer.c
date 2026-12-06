@@ -4,7 +4,39 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", alSynNew);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_800780AC_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_8007825C_main);
+typedef struct ALParam_s {
+    /* 0x00 */ struct ALParam_s *next;
+    /* 0x04 */ s32 delta;
+    /* 0x08 */ s16 type;
+    /* 0x0C */ union {
+        f32 f;
+        s32 i;
+    } data;
+    /* 0x10 */ union {
+        f32 f;
+        s32 i;
+    } moredata;
+    /* 0x14 */ union {
+        f32 f;
+        s32 i;
+    } stillmoredata;
+    /* 0x18 */ union {
+        f32 f;
+        s32 i;
+    } yetstillmoredata;
+} ALParam;
+
+ALParam *func_8007825C_main(void) {
+    ALParam *update = NULL;
+    ALSynth *drvr = &alGlobals->drvr;
+
+    if (drvr->paramList != NULL) {
+        update = drvr->paramList;
+        drvr->paramList = drvr->paramList->next;
+        update->next = NULL;
+    }
+    return update;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_80078288_main);
 
