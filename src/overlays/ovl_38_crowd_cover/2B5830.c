@@ -274,7 +274,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B408
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B4D8_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B610_crowd_cover);
+void func_8010B610_crowd_cover(s16 id, s32 value) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_14 = value;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B64C_crowd_cover);
 
