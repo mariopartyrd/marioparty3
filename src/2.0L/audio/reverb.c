@@ -1,6 +1,17 @@
 #include "common.h"
 
 typedef struct {
+    /* 0x00 */ s16 fc;
+    /* 0x02 */ s16 fgain;
+    /* 0x08 */ union {
+        s16 fccoef[16];
+        s64 force_aligned;
+    } fcvec;
+    /* 0x28 */ void *fstate;
+    /* 0x2C */ s32 first;
+} ALLowPass;
+
+typedef struct {
     /* 0x00 */ u32 input;
     /* 0x04 */ u32 output;
     /* 0x08 */ s16 ffcoef;
@@ -29,7 +40,16 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/audio/reverb", func_800766D0_main);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/reverb", func_80076840_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/reverb", func_800769B0_main);
+Acmd *func_800769B0_main(ALLowPass *lp, s32 buff, s32 count, Acmd *cmdptr) {
+    Acmd *ptr = cmdptr;
+
+    aSetBuffer(ptr++, 0, buff, buff, count << 1);
+    aLoadADPCM(ptr++, 32, osVirtualToPhysical(lp->fcvec.fccoef));
+    aPoleFilter(ptr++, lp->first, lp->fgain, osVirtualToPhysical(lp->fstate));
+    lp->first = 0;
+
+    return ptr;
+}
 
 f32 func_80076A4C_main(ALDelay *d, s32 count) {
     f32 val;
