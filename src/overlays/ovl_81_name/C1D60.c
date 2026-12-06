@@ -159,6 +159,19 @@ void func_800DC4C0_name_81(s32 arg0, s8 arg1) {
     D_800CDBD0_main[arg0].rollValueIdx = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC4E4_name_81);
+void func_800DC4E4_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    UnkDiceRelated *entry;
+
+    entry = &D_800CDBD0_main[arg0];
+
+    if (entry->rollValue[arg1] >= 10) {
+        HuSprAttrReset(entry->sprites[arg1], 1, 0x8000);
+        func_80054904_main(entry->sprites[arg1], 0, arg2 + 10, arg3);
+        func_80054904_main(entry->sprites[arg1], 1, -0x1C, 0);
+    } else {
+        HuSprAttrSet(entry->sprites[arg1], 1, 0x8000);
+        func_80054904_main(entry->sprites[arg1], 0, arg2, arg3);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC5CC_name_81);
