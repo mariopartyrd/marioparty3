@@ -138,7 +138,16 @@ INCLUDE_ASM("asm/nonmatchings/32160", func_800339D0_main);
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80033D0C_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80033F8C_main);
+s16 func_80033F8C_main(void) {
+    s16 i;
+
+    for (i = 0; i < 0x80; i++) {
+        if (D_800D1714_main[i].unk0 == -1) {
+            return i;
+        }
+    }
+    return -1;
+}
 
 s16 func_80033FEC_main(void) {
     s16 i;
