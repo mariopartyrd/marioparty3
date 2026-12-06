@@ -214,7 +214,12 @@ void opAnimCreate(s32 arg0, s32 arg1) {
     D_801155B0_opening[arg0] = func_8000B838_main(arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opAnimKill);
+void opAnimKill(s32 index) {
+    if (D_801155B0_opening[index] != -1) {
+        HuSprKill(D_801155B0_opening[index]);
+    }
+    D_801155B0_opening[index] = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEspCreate);
 
