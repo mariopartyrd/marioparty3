@@ -4,7 +4,16 @@ void func_80107DA4_selmenu2(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_801059A0_selmenu2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80105F74_selmenu2);
+void func_80105F74_selmenu2(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
+    func_8000B5F0_main(1U);
+    CZoom = arg0;
+    CRot.x = arg1;
+    CRot.y = arg2;
+    CRot.z = arg3;
+    Center.x = arg4;
+    Center.y = arg5;
+    Center.z = arg6;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_8010600C_selmenu2);
 
