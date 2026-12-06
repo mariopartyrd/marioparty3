@@ -4,6 +4,8 @@
 extern Process *D_80108934_opdueltutorial;
 extern s32 D_80108930_opdueltutorial;
 
+s32 func_800329B4_main(void *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801059A0_opdueltutorial);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80105B54_opdueltutorial);
@@ -16,7 +18,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80106000_opd
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_8010610C_opdueltutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801061DC_opdueltutorial);
+s16 func_801061DC_opdueltutorial(s32 dirAndFile) {
+    void *data = DataRead(dirAndFile);
+    s16 result = func_800329B4_main(data);
+
+    DataClose(data);
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80106224_opdueltutorial);
 
