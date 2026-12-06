@@ -34,6 +34,10 @@ typedef struct UnkBufferHeader {
     /* 0x0C */ void *unk_0C;
 } UnkBufferHeader;
 
+extern Vec D_8011C000_mstory2;
+extern void (*D_8011C6C0_mstory2)(void);
+void func_8010889C_mstory2(void);
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -312,7 +316,12 @@ void func_8010C328_mstory2(s32 arg0) {
     func_801076DC_mstory2(arg0, D_8011C694_mstory2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8010C348_mstory2);
+void func_8010C348_mstory2(omObjData *arg0) {
+    Vec pos = D_8011C000_mstory2;
+
+    func_801070D8_mstory2(arg0, &pos, 10);
+    D_8011C6C0_mstory2 = func_8010889C_mstory2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8010C398_mstory2);
 
