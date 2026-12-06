@@ -30,6 +30,7 @@ typedef struct UnkStruct_800CBB60 {
 
 extern UnkStruct_800CBB60 *D_800CBB60_main;
 extern u8 D_800A0620_main;
+extern u16 D_800CDD4E_main;
 void func_800146DC_main(s16, s32, s32);
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800142A0_main);
 
@@ -97,7 +98,19 @@ void func_80016638_main(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_800166D0_main);
+void func_800166D0_main(void) {
+    s16 i;
+
+    if (D_800A0620_main != 0) {
+        for (i = 0; i < D_800CDD4E_main; i++) {
+            if (D_800CBB60_main[i].unk00 != -1) {
+                func_800333B0_main(D_800CBB60_main[i].unk02);
+            }
+        }
+        func_80019C68_main(30000);
+        D_800A0620_main = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80016784_main);
 
