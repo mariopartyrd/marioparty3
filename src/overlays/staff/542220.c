@@ -61,7 +61,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105DB8_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105E6C_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105F48_staff);
+s32 func_80105F48_staff(u32 seed) {
+    u32 hi;
+    u32 lo;
+
+    if (seed == 0) {
+        seed = rand8();
+        seed ^= osGetCount();
+        seed ^= 0xD826BC89;
+    }
+    hi = seed / 127773;
+    lo = seed % 127773;
+    seed = hi * 2836;
+    return seed - lo * 16807;
+}
 
 void func_8010601C_staff(void) {
     D_8011053C_staff = func_80105F48_staff(D_8011053C_staff);
