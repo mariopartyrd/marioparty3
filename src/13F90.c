@@ -4,7 +4,9 @@ INCLUDE_ASM("asm/nonmatchings/13F90", func_80013390_main);
 
 INCLUDE_ASM("asm/nonmatchings/13F90", func_800138EC_main);
 
-INCLUDE_ASM("asm/nonmatchings/13F90", func_80013928_main);
+s16 func_80013928_main(s16 model) {
+    return HmfModelData[model].unkBC->unk04;
+}
 
 INCLUDE_ASM("asm/nonmatchings/13F90", func_80013954_main);
 
