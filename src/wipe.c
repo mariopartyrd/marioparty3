@@ -178,7 +178,19 @@ INCLUDE_ASM("asm/nonmatchings/wipe", func_800635F4_main);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_800636D8_main);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_800640EC_main);
+s32 func_800640EC_main(s32 arg0) {
+    if (D_800D0A3C_main == 0.0f) {
+        return 0;
+    }
+    if (D_800D51F4_main == 0.0f && D_800D1F60_main == 0) {
+        func_800635F4_main(23);
+    }
+    func_800641C8_main(arg0, 1.0f - 1.0f / D_800D0A3C_main * D_800D51F4_main);
+    if (D_800D51F4_main >= D_800D0A3C_main) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_800641C8_main);
 
