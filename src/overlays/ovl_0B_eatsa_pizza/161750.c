@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern u32 D_80109148_eatsa_pizza;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801059A0_eatsa_pizza);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105AF4_eatsa_pizza);
@@ -44,7 +46,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108D1C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108E48_eatsa_pizza);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108F4C_eatsa_pizza);
+u32 func_80108F4C_eatsa_pizza(void) {
+    u32 temp_v0;
+
+    D_80109148_eatsa_pizza = (D_80109148_eatsa_pizza * 0x41C64E6D) + 0x3039;
+    temp_v0 = (rand8() & 0xFF) + D_80109148_eatsa_pizza;
+    D_80109148_eatsa_pizza = temp_v0;
+    return temp_v0 >> 0x10;
+}
 
 s16 func_80108FA4_eatsa_pizza(s32 arg0) {
     s16 temp_s0;
