@@ -68,7 +68,7 @@ s32 func_80075000_main(void *filter, s32 paramID, void *param) {
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/env", func_800750D4_main);
 
-f64 func_800753A8_main(f64 value, s32 *eptr) {
+inline f64 func_800753A8_main(f64 value, s32 *eptr) {
     f64 absvalue;
 
     *eptr = 0;
@@ -95,9 +95,56 @@ f64 func_80075488_main(f64 in, s32 ex) {
     return in;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/2.0L/audio/env", D_800A8360_main);
+s16 func_800754AC_main(f64 vol, f64 tgt, s32 count, u16 *ratel) {
+    s16 s;
+    f64 invn = 1.0 / count, eps, a, fs, mant;
+    s32 i_invn, ex, indx;
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/env", func_800754AC_main);
+    if (count == 0) {
+        if (tgt >= vol) {
+            *ratel = 0xFFFF;
+            return 0x7FFF;
+        } else {
+            *ratel = 0;
+            return 0;
+        }
+    }
+
+    if (tgt < 1.0) {
+        tgt = 1.0;
+    }
+    if (vol <= 0) {
+        vol = 1;
+    }
+
+    {
+        f64 logtab[8] = { -0.912537, -0.752072, -0.607683, -0.476438, -0.356144, -0.245112, -0.142019, -0.045804 };
+
+        a = tgt / vol;
+        i_invn = (s32)(0x40000000 * invn);
+        mant = func_800753A8_main(a, &ex);
+        indx = (s32)(mant * 16);
+        eps = (logtab[indx - 8] + ex) * 0.693147180559945286 / 0x40000000 + 1.0;
+        fs = 1.0;
+
+        while (i_invn) {
+            if (i_invn & 1) {
+                fs *= eps;
+            }
+            eps *= eps;
+            i_invn >>= 1;
+        }
+    }
+
+    fs *= fs;
+    fs *= fs;
+    fs *= fs;
+
+    s = (s16)fs;
+    *ratel = (s32)(0xFFFF * (fs - (f32)s));
+
+    return s;
+}
 
 f32 func_8007572C_main(f32 ivol, s32 samples, s16 ratem, u16 ratel) {
     f32 r;
