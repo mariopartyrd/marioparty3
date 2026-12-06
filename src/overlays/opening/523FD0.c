@@ -80,6 +80,8 @@ void func_8000BC88_main(u16, u16);
 
 void func_8000BCC8_main(u16, s32);
 
+void func_8001C814_main(s16, s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -243,7 +245,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelDispOff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelDispOn);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionFlagSet);
+void opMotionFlagSet(s32 arg0, s16 arg1) {
+    func_8001C814_main(D_80115630_opening[arg0].unk_00, -1, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionShiftSet);
 
