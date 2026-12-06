@@ -119,6 +119,8 @@ void opDemoObjKill(s32);
 
 void opModelKill(s32);
 
+void opSprKill(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -201,7 +203,13 @@ void opSprKill(s32 arg0) {
     opAnimKill(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprKillAll);
+void opSprKillAll(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        opSprKill(i);
+    }
+}
 
 void opSprDispOn(s32 arg0) {
     func_8000BB54_main(D_80114EB0_opening[arg0].unk_00);
