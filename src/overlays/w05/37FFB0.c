@@ -41,6 +41,9 @@ extern s32 D_80120828_w05;
 
 extern Object *D_80120844_w05;
 
+extern omObjData *D_80120880_w05[];
+extern Object *D_80120870_w05[];
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -629,7 +632,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011512C_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80115A30_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80115C28_w05);
+void func_80115C28_w05(s32 arg0) {
+    if (D_80120880_w05[arg0] != NULL) {
+        omDelObj(D_80120880_w05[arg0]);
+        D_80120880_w05[arg0] = NULL;
+    }
+    if (D_80120870_w05[arg0] != NULL) {
+        MBModelKill(D_80120870_w05[arg0]);
+        D_80120870_w05[arg0] = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80115CA0_w05);
 
