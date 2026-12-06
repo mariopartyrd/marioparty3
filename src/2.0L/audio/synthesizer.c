@@ -38,7 +38,12 @@ ALParam *func_8007825C_main(void) {
     return update;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_80078288_main);
+void func_80078288_main(ALParam *param) {
+    ALSynth *drvr = &alGlobals->drvr;
+
+    param->next = drvr->paramList;
+    drvr->paramList = param;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_800782A0_main);
 
