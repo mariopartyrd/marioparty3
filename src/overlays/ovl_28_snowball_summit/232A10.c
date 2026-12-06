@@ -205,7 +205,11 @@ void func_8010C9B4_snowball_summit(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C9E0_snowball_summit);
+void func_8010C9E0_snowball_summit(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010C9B4_snowball_summit;
+    }
+}
 
 void func_8010CA18_snowball_summit(omObjData *obj) {
     if (D_800D530C_main == 1) {
