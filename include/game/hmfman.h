@@ -85,7 +85,9 @@ typedef struct {
     /* 0x14 */ s16 unk14;
     /* 0x16 */ char unk16[0xA];
     /* 0x20 */ s16 unk20;
-    /* 0x22 */ char unk22[0x16];
+    /* 0x22 */ char unk22[8];
+    /* 0x2A */ s16 unk2A;
+    /* 0x2C */ char unk2C[0xC];
     /* 0x38 */ s32 unk38;
     /* 0x3C */ HmfModelData_Unk64_Unk3C_Struct* unk3C;
     /* 0x40 */ void* unk40;
@@ -110,7 +112,7 @@ typedef struct {
     /* 0xB8 */ char unkB8[8];
     /* 0xC0 */ void* unkC0; // light data only?
     /* 0xC4 */ char unkC4[4];
-    /* 0xC8 */ s32 unkC8;
+    /* 0xC8 */ u8 *unkC8;
     /* 0xCC */ char unkCC[4];
     /* 0xD0 */ s32 unkD0;
     /* 0xD4 */ char unkD4[8];

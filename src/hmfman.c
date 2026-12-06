@@ -77,6 +77,8 @@ extern s8 D_800D2008_main;
 extern s8 HmfPauseF;
 extern s16 D_800D20EE_main;
 extern u16 D_800D5204_main;
+void func_80032FC0_main(s16, u8, u8);
+void func_80034048_main(s16, s16);
 
 const char D_800A6BB8_main[] = "%x\n";
 const char D_800A6BBC_main[] = "Model Entry Over!\n";
@@ -617,7 +619,16 @@ INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001EFEC_main);
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F038_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F154_main);
+void func_8001F154_main(HmfModel *model) {
+    HmfData *hmf = model->hmf;
+    s16 frame = model->unk40;
+    s16 i;
+
+    for (i = 0; i < hmf->unk2A; i++) {
+        func_80032FC0_main(hmf->unkC8[i], 1, 1);
+        func_80034048_main(hmf->unkC8[i], frame);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F1FC_main);
 
