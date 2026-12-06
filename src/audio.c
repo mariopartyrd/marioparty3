@@ -27,7 +27,8 @@ extern s16 D_800CE218_main[];
 typedef struct {
     /* 0x00 */ f32 *unk00;
     /* 0x04 */ f32 *unk04;
-    /* 0x08 */ char unk08[8];
+    /* 0x08 */ f32 *unk08;
+    /* 0x0C */ f32 *unk0C;
     /* 0x10 */ u8 *unk10;
     /* 0x14 */ s16 unk14;
     /* 0x16 */ s16 unk16;
