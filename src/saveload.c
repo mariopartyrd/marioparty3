@@ -1,15 +1,20 @@
 #include "common.h"
 #include "game/gamework_data.h"
+#include "game/gamework_data.h"
 
 extern u8 D_800A1E81_main;
 extern u8 D_800D09A8_main;
 extern u8 D_800D0E50_main[];
 extern u16 D_800CE2C0_main;
 extern u8 D_800BBAB0_main;
+extern u8 gEncodedSaveBuffer[220];
+s32 func_8004F564_main(u8 *sourceData);
+void func_80050D38_main(void);
+void WriteEepromBox(s8 saveFileIndex);
 void func_8004F9AC_main(u8 *encoded, u8 *decoded);
 s32 ReadEepromBox(s8, u16, void *, s32);
 u16 CalcChecksumEeprom(u8 *data, u16 startIndex, u16 size);
-void func_8000C6C0_main(s8, u16, u16 *, s32);
+void func_8000C6C0_main(s8, u16, void *, u16);
 s32 ReadEepromCommonBuf(u8 *buf);
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_8004FCF0_main);
@@ -28,7 +33,18 @@ void func_80050054_main(void) {
 void func_8005005C_main(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_80050064_main);
+s32 func_80050064_main(s32 arg0) {
+    if (D_800BBAB0_main == 0) {
+        return 0;
+    }
+    func_8000C6C0_main(D_800A1E81_main, 0, gEncodedSaveBuffer, func_8004F564_main((u8 *)&GwCommon));
+    if (arg0 != 0) {
+        func_80050D38_main();
+        WriteEepromBox(D_800A1E81_main);
+    } else {
+        return 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_800500E0_main);
 
