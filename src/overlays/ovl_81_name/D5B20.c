@@ -360,7 +360,24 @@ void func_800F13C0_name_81(Process *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F140C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F14A8_name_81);
+s16 func_800F14A8_name_81(void) {
+    s16 var_t0;
+    s16 var_a1;
+
+    var_t0 = 0;
+    var_a1 = D_800CC69C_main->unk64;
+    while (D_800CC69C_main[var_a1].unk64 != -1) {
+        if (D_800CC69C_main[var_a1].unk_38 & 0x40) {
+            var_t0 |= (u8)D_800CC69C_main[var_a1].unk20; // TODO: why required cast?
+        }
+        var_a1 = D_800CC69C_main[var_a1].unk64;
+    }
+
+    if (GwSystem.playMode & 4) {
+        var_t0 = 1;
+    }
+    return var_t0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F159C_name_81);
 
