@@ -14,6 +14,8 @@ void func_800138EC_main(s32, s32, s32);
 
 extern u16 D_80112368_mstory4[];
 
+void func_801072D8_mstory4(omObjData *, Vec *, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
