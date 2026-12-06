@@ -76,7 +76,19 @@ void WipeColorSet(u8 arg0, u8 arg1, u8 arg2) {
     D_800D212E_main = arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", WipeMalloc);
+void *WipeMalloc(u32 size) {
+    s16 i;
+
+    for (i = 0; i < 8; i++) {
+        if (D_800D1F80_main[i] == NULL) {
+            break;
+        }
+    }
+    if (i == 8) {
+        return NULL;
+    }
+    return D_800D1F80_main[i] = HuMemMemoryAllocPerm(size);
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_80062168_main);
 
