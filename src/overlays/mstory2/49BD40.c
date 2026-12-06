@@ -8,6 +8,8 @@ extern s16 D_8011C648_mstory2;
 
 void func_80105C1C_mstory2(void);
 
+void func_80106E48_mstory2(s32, s32, s32, s32);
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -106,7 +108,9 @@ void func_80106D50_mstory2(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80106D58_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80106E2C_mstory2);
+void func_80106E2C_mstory2(s32 arg0, s32 arg1, s32 arg2) {
+    func_80106E48_mstory2(arg0, arg1, arg2, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80106E48_mstory2);
 
