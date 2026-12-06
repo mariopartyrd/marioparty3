@@ -1,5 +1,7 @@
 #include "common.h"
 
+u8 func_8006E738_main(ALCSeq *seq, u32 track);
+
 void func_8006E230_main(ALCSeq *seq, u32 track, ALEvent *event);
 u32 func_8006E7F0_main(ALCSeq *seq, u32 track);
 
@@ -76,4 +78,17 @@ u8 func_8006E738_main(ALCSeq *seq, u32 track) {
     return theByte;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/cseq", func_8006E7F0_main);
+u32 func_8006E7F0_main(ALCSeq *seq, u32 track) {
+    u32 value;
+    u32 c;
+
+    value = (u32)func_8006E738_main(seq, track);
+    if (value & 0x00000080) {
+        value &= 0x7F;
+        do {
+            c = (u32)func_8006E738_main(seq, track);
+            value = (value << 7) + (c & 0x7F);
+        } while (c & 0x80);
+    }
+    return value;
+}
