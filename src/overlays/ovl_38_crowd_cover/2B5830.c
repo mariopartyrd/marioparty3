@@ -255,7 +255,16 @@ void func_8010AE5C_crowd_cover(s16 id, f32 x, f32 y, f32 z) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AEAC_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AF14_crowd_cover);
+void func_8010AF14_crowd_cover(s16 id, f32 x, f32 y, f32 z) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_4C.x = x;
+        work->unk_4C.y = y;
+        work->unk_4C.z = z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AF64_crowd_cover);
 
