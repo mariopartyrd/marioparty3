@@ -9,6 +9,9 @@ extern s16 D_801029C8_name_81[128];
 
 void func_800D96F4_name_81(void);
 
+void func_800EB708_name_81(Vec *arg0, Vec *arg1, Vec *arg2);
+f32 func_800D76D0_name_81(Vec *arg0);
+
 void func_800D7D70_name_81(void) {
     s32 i;
 
@@ -151,7 +154,32 @@ void func_800D92F8_name_81(omObjData *arg0) {
     temp_s1->rot.z = cosdf(arg0->scale.y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D9384_name_81);
+omObjData *func_800D9384_name_81(Object *arg0, Vec *arg1, s32 arg2) {
+    Vec sp18;
+    f32 var_f20;
+    f32 var_f4;
+    omObjData *temp_v0;
+
+    func_800EB708_name_81(&arg0->coords, arg1, &sp18);
+    temp_v0 = omAddObj(0x1000, 0, 0, -1, func_800D92F8_name_81);
+    temp_v0->work[1] = arg2;
+    temp_v0->rot.x = sp18.x;
+    temp_v0->rot.y = sp18.y;
+    temp_v0->rot.z = sp18.z;
+    var_f20 = func_800D76D0_name_81(&arg0->rot);
+    var_f4 = func_800D76D0_name_81(&sp18);
+    if ((var_f4 < var_f20)) {
+        if ((var_f20 - var_f4) >= 180.0f) {
+            var_f4 += 360.0f;
+        }
+    } else if ((var_f4 - var_f20) >= 180.0f) {
+        var_f20 += 360.0f;
+    }
+    temp_v0->scale.y = var_f20;
+    temp_v0->scale.x = (var_f4 - var_f20) / (f32)arg2;
+    temp_v0->data = arg0;
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D94C4_name_81);
 
