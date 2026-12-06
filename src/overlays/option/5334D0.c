@@ -240,7 +240,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010737C_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010744C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107758_option);
+omObjData *func_80107758_option(void) {
+    omObjData *obj = func_80106F88_option();
+
+    obj->func = func_8010744C_option;
+    D_80114764_option = 1;
+    return obj;
+}
 
 void func_8010778C_option(void) {
     func_80106F88_option()->func = func_8010744C_option;
