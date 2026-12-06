@@ -56,13 +56,23 @@ extern s16 D_80115A26_mstory1;
 
 void func_8001C624_main(s16, s16, s16, s16, s16);
 
+void func_8000BC48_main(u16, u16);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48C120", D_80114C50_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105C90_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105D80_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105E00_mstory1);
+void func_80105E00_mstory1(void) {
+    D_801158B8_mstory1 = InitEspriteSlot(func_8000B838_main(0x1D0012), 0, 0);
+    func_8000BBD4_main(D_801158B8_mstory1, 160, 120);
+    func_8000BC48_main(D_801158B8_mstory1, 0x4000);
+    D_801158B2_mstory1 = func_8000B108_main(0x1D0014, 0x2B9);
+    Hu3DModelPosSet(D_801158B2_mstory1, 591.7f, -81.0f, -1305.7f);
+    func_8001C814_main(D_801158B2_mstory1, 2, 0);
+    func_8001C814_main(D_801158B2_mstory1, 1, 1);
+}
 
 void func_80105EC0_mstory1(void) {
     func_8001C258_main(D_801158B2_mstory1, 4, 4);
