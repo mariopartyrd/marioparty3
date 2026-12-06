@@ -79,6 +79,8 @@ void func_801120C0_mstory2(omObjData *);
 extern StoryObjState D_8011C984_mstory2;
 void func_80116D80_mstory2(omObjData *);
 
+void func_8000BC48_main(u16, u16);
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -176,7 +178,15 @@ void func_80106290_mstory2(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801062F4_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801063B0_mstory2);
+void func_801063B0_mstory2(void) {
+    D_8011C646_mstory2 = InitEspriteSlot(func_8000B838_main(0x1D0012), 0, 0);
+    func_8000BBD4_main(D_8011C646_mstory2, 160, 120);
+    func_8000BC48_main(D_8011C646_mstory2, 0x4000);
+    D_8011C648_mstory2 = func_8000B108_main(0x1D0014, 0x2B9);
+    Hu3DModelPosSet(D_8011C648_mstory2, 591.7f, -81.0f, -1305.7f);
+    func_8001C814_main(D_8011C648_mstory2, 2, 0);
+    func_8001C814_main(D_8011C648_mstory2, 1, 1);
+}
 
 void func_80106470_mstory2(s32 arg0) {
     D_8011C674_mstory2 = arg0;
