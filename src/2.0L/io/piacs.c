@@ -12,4 +12,6 @@ void __osPiCrateAccessQueue(void) {
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/io/piacs", __osPiGetAccess);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/piacs", __osPiRelAccess);
+void __osPiRelAccess(void) {
+    osSendMesg(&D_800D0550_main, NULL, OS_MESG_NOBLOCK);
+}
