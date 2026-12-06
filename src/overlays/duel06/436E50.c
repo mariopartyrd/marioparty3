@@ -445,7 +445,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80112F68_duel06);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_801137A0_duel06);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80113A98_duel06);
+void func_80113A98_duel06(void) {
+    GW_SYSTEM *sys = &GwSystem;
+
+    func_800E14D8_name_81(sys->current_player_index, 20);
+    func_800F7378_name_81(sys->current_player_index, 20);
+    HuPrcSleep(30);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80113AD4_duel06);
 
