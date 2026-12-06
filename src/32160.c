@@ -124,7 +124,15 @@ void func_80033910_main(UnkStruct_80033910 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80033970_main);
+void func_80033970_main(UnkStruct_80033910 *arg0) {
+    s16 i;
+
+    for (i = 0; i < arg0->unk12; i++) {
+        if (arg0->unk84[i].unk3 != -1) {
+            arg0->unk84[i].unk9 &= 0x7F;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_800339D0_main);
 
