@@ -5,6 +5,18 @@ extern u8 D_8010562C_name_81;
 extern u8 D_80105554_name_81;
 extern f32 D_80105708_name_81;
 
+typedef struct UnkDice2 {
+    s32 unk0;
+    s32 unk4;
+} UnkDice2;
+
+typedef struct UnkSharedBoard {
+    s32 playerNo;
+    s32 unk_04;
+    char unk_08[8];
+} UnkSharedBoard; // sizeof 0x10
+static void func_800DC0EC_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800D9F90_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DA00C_name_81);
@@ -125,7 +137,15 @@ s32 func_800DC0B4_name_81(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC0EC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC324_name_81);
+Process *func_800DC324_name_81(s32 playerNo) {
+    Process *proc = omAddPrcObj(func_800DC0EC_name_81, 0, 0, 0x40);
+    UnkSharedBoard *temp_v0_2 = HuMemMemoryAlloc(proc->heap, sizeof(UnkSharedBoard));
+
+    proc->user_data = temp_v0_2;
+    temp_v0_2->playerNo = playerNo;
+    temp_v0_2->unk_04 = 0;
+    return proc;
+}
 
 u8 func_800DC384_name_81(void) {
     return D_8010562C_name_81;
