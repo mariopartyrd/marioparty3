@@ -227,7 +227,9 @@ s16 func_8002FD70_main(HmfData *arg0) {
     return arg0->unkA0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002FD8C_main);
+void func_8002FD8C_main(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4) {
+    func_8002FE08_main(arg0, arg1, arg2, arg3, arg4, -0x8000);
+}
 
 void func_8002FDCC_main(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4) {
     func_8002FE08_main(arg0, arg1, arg2, arg3, arg4, 0);
