@@ -104,7 +104,19 @@ void func_801059D0_duel05(void) {
     mbItemBtnF = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80105A58_duel05);
+void func_80105A58_duel05(void) {
+    while (func_800E88FC_name_81() != 0) {
+        HuPrcVSleep();
+    }
+    HuPrcVSleep();
+    D_801163A0_duel05 = func_800E1824_name_81(0, 0xA0, 1);
+    D_801163A4_duel05 = func_800E1824_name_81(0xD, 0xAE, 1);
+    D_801163A8_duel05 = func_800E1824_name_81(1, 0xBC, 1);
+    D_801163AC_duel05 = func_800E1824_name_81(3, 0xCA, 1);
+    HuPrcSleep(3);
+    mbCameraBtnF = 1;
+    D_800D51F8_main = 1;
+}
 
 void func_80105B10_duel05(void) {
     mbCameraBtnF = 0;
