@@ -1,8 +1,12 @@
 #include "common.h"
 
+void func_80107858_awful_tower(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_801059A0_awful_tower);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_8010600C_awful_tower);
+void func_8010600C_awful_tower(void) {
+    func_80107858_awful_tower();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106028_awful_tower);
 
