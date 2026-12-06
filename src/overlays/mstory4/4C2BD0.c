@@ -543,7 +543,12 @@ void func_8010F0E0_mstory4(void) {
     func_8001C258_main(obj->model[2], 4, 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010F12C_mstory4);
+void func_8010F12C_mstory4(void) {
+    omObjData *obj = D_801122A0_mstory4.obj;
+
+    func_8001C258_main(obj->model[1], 4, 0);
+    func_8001C258_main(obj->model[2], 4, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010F178_mstory4);
 
