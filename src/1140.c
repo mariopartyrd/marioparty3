@@ -78,7 +78,20 @@ typedef struct {
 } UnkAudioConfig;
 extern s32 D_800A975C_main;
 typedef struct {
-    /* 0x00 */ char unk00[0x28];
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+} UnkAudioGroupEntry;
+
+typedef struct {
+    /* 0x00 */ s8 count;
+    /* 0x01 */ char unk01[0xB];
+    /* 0x0C */ UnkAudioGroupEntry entries[1];
+} UnkAudioGroup;
+typedef struct {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
     /* 0x28 */ s32 unk28;
     /* 0x2C */ s32 unk2C;
     /* 0x30 */ s32 unk30;
@@ -715,7 +728,27 @@ void func_80003BF4_main(s32 arg0, s32 chan, UnkChlInfo *info) {
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80003CB8_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80003DF4_main);
+s32 func_80003DF4_main(u8 *base, UnkAudioTblHeader *hdr) {
+    UnkAudioGroup *grp;
+    s32 i;
+    s32 j;
+    u8 *src;
+
+    if ((D_800A97BC_main->unk0C = func_800010B8_main(hdr->unk24)) == NULL) {
+        return 1;
+    }
+    src = base + hdr->unk20;
+    func_80000FE4_main((s32)D_800A97BC_main->unk0C, (s32)src, hdr->unk24, 0);
+    for (i = 0; i < hdr->unk1C; i++) {
+        if (D_800A97BC_main->unk0C[i] != NULL) {
+            grp = (UnkAudioGroup *)(D_800A97BC_main->unk0C[i] += (s32)D_800A97BC_main->unk0C);
+            for (j = 0; j < grp->count; j++) {
+                grp->entries[j].unk00 += (s32)D_800A97BC_main->unk0C;
+            }
+        }
+    }
+    return 0;
+}
 
 s32 func_80003EE4_main(u8 *base, UnkAudioTblHeader *hdr) {
     s32 i;
