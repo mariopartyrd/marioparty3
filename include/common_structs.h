@@ -171,7 +171,8 @@ typedef struct Unk3 {
 } Unk3; //sizeof 0x10
 
 typedef struct {
-    /* 0x00 */ char unk00[2];
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ char unk01[1];
     /* 0x02 */ s16 unk02;
     /* 0x04 */ char unk04[0x14];
 } D_800CCF58_main_Struct; // Size 0x18

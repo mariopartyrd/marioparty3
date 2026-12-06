@@ -9,6 +9,9 @@ extern u16 D_800D5204_main;
 extern f32 D_800D2120_main;
 extern s16 D_800A1160_main;
 extern s16 D_800A0A78_main;
+extern s16 D_800CE2B4_main;
+s32 func_8002D5B0_main(D_800CCF58_main_Struct *, s32);
+s32 func_8002DF2C_main(D_800CCF58_main_Struct *, void *);
 typedef struct {
     /* 0x00 */ u8 n;
     /* 0x01 */ char unk01[3];
@@ -335,7 +338,21 @@ s32 func_8002D3AC_main(void *arg0) {
     return (s16)func_8002D2D8_main(arg0, NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D3D0_main);
+s32 func_8002D3D0_main(s32 arg0, u8 *data, s16 slot) {
+    s32 size;
+    void *buf;
+
+    D_800CE2B4_main = slot + 0x2874;
+    D_800CCF58_main[slot].unk00 = 0;
+    if (arg0 != 0) {
+        return func_8002D5B0_main(&D_800CCF58_main[slot], arg0) != 0;
+    }
+    size = ((s32 *)data)[1] + 8;
+    buf = HuMemAllocTag(size, D_800CE2B4_main);
+    bcopy(data, buf, size);
+    func_8002DF2C_main(&D_800CCF58_main[slot], buf);
+    return 1;
+}
 
 void func_8002D4B8_main(s16 arg0) {
     if (arg0 != 0xFF) {
