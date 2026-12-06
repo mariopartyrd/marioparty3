@@ -181,6 +181,11 @@ extern s16 mbItemBtnF;
 
 s32 MBRand(f32);
 
+s16 MBComTreeExec(void *);
+extern s32 D_801204B8_w05;
+extern s32 D_8011EB38_w05;
+extern void *D_8012060C_w05[];
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1369,4 +1374,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011C648_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011CC50_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011CFB4_w05);
+s32 func_8011CFB4_w05(void) {
+    if (D_801204B8_w05 != 0) {
+        D_801204B8_w05 = 0;
+        return 2;
+    }
+    return MBComTreeExec(D_8012060C_w05[D_8011EB38_w05]) + 1;
+}
