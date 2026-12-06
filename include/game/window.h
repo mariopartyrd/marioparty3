@@ -23,7 +23,7 @@ typedef struct TextWindow {
     /* 0x021 */ char pad21[1];
     /* 0x022 */ s8 unk22;
     /* 0x023 */ s8 unk23;
-    /* 0x024 */ char pad24[1];
+    /* 0x024 */ u8 unk24;
     /* 0x025 */ s8 unk25;
     /* 0x026 */ s8 unk26;
     /* 0x027 */ char pad27[2];
