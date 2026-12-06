@@ -18,7 +18,9 @@ void func_80106720_cosmic_coaster(s32 arg0) {
     func_80106758_cosmic_coaster(arg0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010673C_cosmic_coaster);
+void func_8010673C_cosmic_coaster(s32 arg0) {
+    func_80106758_cosmic_coaster(arg0, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80106758_cosmic_coaster);
 
