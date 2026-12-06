@@ -12,6 +12,9 @@ void func_8010E1B8_duel02(void);
 
 void func_8010E7C4_duel02(void);
 
+GW_PLAYER *MBDGetPlayerStruct(s32);
+void func_800E9F4C_name_81(s32, s8 *, s8 *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_801059D0_duel02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80105A58_duel02);
@@ -278,7 +281,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8011628C_duel02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_801162F8_duel02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80116344_duel02);
+void func_80116344_duel02(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+
+    func_800E9F4C_name_81(0x13, &player->nnlink, &player->nnidx);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80116370_duel02);
 
