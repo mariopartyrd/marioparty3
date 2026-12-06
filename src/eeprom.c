@@ -32,6 +32,7 @@ extern u8 D_800D0450_main[];
 extern u8 D_800AC7F0_main;
 extern u8 D_800AC7F1_main;
 extern u8 D_800D0E50_main[];
+s32 _DestroyEeprom(void);
 
 void ClearCommonBuf(void);
 s32 _WriteEeprom(EepData *arg0);
@@ -160,7 +161,11 @@ void ClearCommonBuf(void) {
 
 INCLUDE_ASM("asm/nonmatchings/eeprom", _DestroyEeprom);
 
-INCLUDE_ASM("asm/nonmatchings/eeprom", DestroyEeprom);
+s32 DestroyEeprom(void) {
+    unkMesg sp10;
+
+    return RequestSIFunction(&sp10, &_DestroyEeprom, NULL, 1);
+}
 
 u16 CalcChecksumEeprom(u8 *data, u16 startIndex, u16 size) {
     u16 checksum = 0;
