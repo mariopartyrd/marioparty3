@@ -18,6 +18,8 @@ void func_8010C9E0_snowball_summit(omObjData *obj);
 
 void func_801061DC_snowball_summit(omObjData *);
 
+void func_80106760_snowball_summit(omObjData *);
+
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
@@ -63,7 +65,9 @@ void func_80106758_snowball_summit(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80106760_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801067FC_snowball_summit);
+void func_801067FC_snowball_summit(void) {
+    omAddObj(160, 1, 0, -1, func_80106760_snowball_summit)->work[0] = 0;
+}
 
 void func_80106834_snowball_summit(void) {
 }
