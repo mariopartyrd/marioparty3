@@ -91,6 +91,8 @@ Process *func_800EC1E4_name_81(Vec *, Vec *, Vec *, f32);
 void func_800E14D8_name_81(s32, s32);
 void func_800F7378_name_81(s32, s32);
 
+extern Object *D_80117638_duel02[];
+
 void func_801059D0_duel02(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -377,7 +379,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010EA68_duel02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010EB40_duel02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010EB98_duel02);
+void func_8010EB98_duel02(s32 index) {
+    func_800D90D0_name_81(D_80117638_duel02[index], 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010EBC8_duel02);
 
