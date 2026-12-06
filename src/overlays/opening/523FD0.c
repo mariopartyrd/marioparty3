@@ -125,6 +125,10 @@ extern Process *D_80114EA0_opening;
 void opEventInit(void);
 void opDemoMain(void);
 
+extern Process *D_80114EA0_opening;
+void opEventInit(void);
+void opTitleMain(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -145,7 +149,10 @@ void opEventInit(void) {
     opDemoEndReset();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleCreate);
+void opTitleCreate(void) {
+    opEventInit();
+    D_80114EA0_opening = omAddPrcObj(opTitleMain, 0x5000, 0x800, 0);
+}
 
 void opDemoCreate(void) {
     opEventInit();
