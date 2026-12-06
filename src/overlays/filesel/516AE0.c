@@ -238,7 +238,11 @@ void func_80106550_filesel(s32 arg0, f32 x, f32 y, f32 z) {
     Hu3DModelScaleSet(D_80113650_filesel[arg0].unk_00, x, y, z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801065B8_filesel);
+void func_801065B8_filesel(s32 arg0, f32 *x, f32 *y, f32 *z) {
+    *x = D_80113650_filesel[arg0].pos[0];
+    *y = D_80113650_filesel[arg0].pos[1];
+    *z = D_80113650_filesel[arg0].pos[2];
+}
 
 void func_8010660C_filesel(s32 arg0, f32 *x, f32 *y, f32 *z) {
     *x = D_80113650_filesel[arg0].rot.x;
