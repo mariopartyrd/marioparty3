@@ -110,7 +110,14 @@ void func_800EF3EC_name_81(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF3F8_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF754_name_81);
+void func_800EF754_name_81(s32 arg0) {
+    func_8005FE54_main(arg0, 0xF);
+    func_8005F744_main(-1, -1, -1, -1);
+    while ((func_8005E0C0_main(arg0)) != 0) {
+        HuPrcVSleep();
+    }
+    func_8005F904_main();
+}
 
 void func_800EF7C8_name_81(Object *arg0, f32 arg1, f32 arg2) {
     arg0->velocity.y = arg1;
