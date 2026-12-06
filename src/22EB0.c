@@ -283,7 +283,16 @@ void func_8002D4B8_main(s16 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D514_main);
+void func_8002D514_main(void) {
+    s16 i;
+
+    for (i = 0; i < 128; i++) {
+        if (D_800CCF58_main[i].unk02 != -1) {
+            HuMemFreeAllWithTag(i + 10356);
+            D_800CCF58_main[i].unk02 = -1;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D5B0_main);
 
