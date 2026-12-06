@@ -17,7 +17,11 @@ void func_800D7D70_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7DA0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7DC8_name_81);
+s16 func_800D7DC8_name_81(s32 arg0) {
+    s16 res = func_8001F1FC_main(DataRead(arg0), 8);
+    D_801029C8_name_81[res]++;
+    return res;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7E14_name_81);
 
