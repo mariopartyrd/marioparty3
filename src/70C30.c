@@ -81,7 +81,16 @@ N_ALVoiceState *func_80071240_main(N_ALSeqPlayer *seqp, u8 key, u8 channel) {
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_80071294_main);
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_80071368_main);
+s16 func_80071368_main(N_ALVoiceState *vs, N_ALSeqPlayer *seqp) {
+    s32 t1;
+    s32 t2;
+
+    t1 = (vs->tremelo * vs->velocity * vs->envGain) >> 6;
+    t2 = (vs->sound->sampleVolume * seqp->vol * seqp->chanState[vs->channel].vol) >> 14;
+    t1 *= t2;
+    t1 >>= 15;
+    return (s16)t1;
+}
 
 typedef struct UnkStruct_800713D8 {
     /* 0x00 */ char unk00[0x24];
