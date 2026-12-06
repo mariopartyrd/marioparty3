@@ -93,6 +93,8 @@ void func_8005FE90_main(s16);
 
 void func_8000BBD4_main(u16, s16, s16);
 
+void func_8000BE5C_main(u16, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -201,7 +203,11 @@ void opSprPosGet(s32 arg0, s32 *x, s32 *y) {
     *y = D_80114EB0_opening[arg0].y;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprScaleSet);
+void opSprScaleSet(s32 arg0, f32 x, f32 y) {
+    D_80114EB0_opening[arg0].scaleX = x;
+    D_80114EB0_opening[arg0].scaleY = y;
+    func_8000BE5C_main(D_80114EB0_opening[arg0].unk_00, x, y);
+}
 
 void opSprAlphaSet(s32 arg0, s16 arg1) {
     func_8000BBFC_main(D_80114EB0_opening[arg0].unk_00, arg1);
