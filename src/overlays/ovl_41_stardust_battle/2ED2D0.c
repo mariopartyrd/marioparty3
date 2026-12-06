@@ -1,5 +1,13 @@
 #include "common.h"
 
+typedef struct {
+    /* 0x00 */ char unk00[0x4C];
+    /* 0x4C */ s32 unk4C;
+    /* 0x50 */ s32 unk50;
+} D_80114B58_stardust_battle_Struct;
+
+extern D_80114B58_stardust_battle_Struct *D_80114B58_stardust_battle;
+
 extern f32 D_800EB744_minigame;
 extern f32 D_800EB748_minigame;
 extern f32 D_800EB774_minigame;
@@ -250,7 +258,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8011
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80110780_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801107C4_stardust_battle);
+void func_801107C4_stardust_battle(void) {
+    if (D_80114B58_stardust_battle != NULL) {
+        D_80114B58_stardust_battle->unk4C = 1;
+        D_80114B58_stardust_battle->unk50 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801107E4_stardust_battle);
 
