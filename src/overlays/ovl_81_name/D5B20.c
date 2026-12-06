@@ -33,6 +33,9 @@ static void func_800EF8EC_name_81(omObjData *func);
 
 extern u16 D_800D5558_main[];
 
+extern u8 D_80101254_name_81[][3];
+extern s32 D_80101250_name_81;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -297,7 +300,32 @@ s32 func_800F0700_name_81(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0708_name_81);
+void func_800F0708_name_81(UnkBoard8 *arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
+    u8 temp_s0;
+    void *temp_s5;
+    s32 i;
+
+    temp_s5 = DataRead(0x13008A);
+    sprintf(D_800D5218_main, "%2d", arg2);
+
+    for (i = 0; i < 2; i++) {
+        temp_s0 = D_800D5218_main[i];
+        arg0->model[arg1] = func_80055810_main(temp_s5);
+        if (temp_s0 != 0x20) {
+            func_80055024_main(arg0->spriteGroup, arg1, arg0->model[arg1], temp_s0 - 0x30);
+        } else {
+            func_80055024_main(arg0->spriteGroup, arg1, arg0->model[arg1], 0xA);
+        }
+
+        HuSprPriSet(arg0->spriteGroup, arg1, 7);
+        HuSprAttrSet(arg0->spriteGroup, arg1, 0x01001000);
+        func_80054904_main(arg0->spriteGroup, arg1, arg3, arg4);
+        func_80055420_main(arg0->spriteGroup, arg1, D_80101254_name_81[D_80101250_name_81][0], D_80101254_name_81[D_80101250_name_81][1], D_80101254_name_81[D_80101250_name_81][2]);
+        arg1 += 1;
+        arg3 += 0xE;
+    }
+    DataClose(temp_s5);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F08BC_name_81);
 
