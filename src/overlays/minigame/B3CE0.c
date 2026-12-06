@@ -4,6 +4,7 @@
 #include "game/util.h"
 #include "mallocblock.h"
 #include "include_asm.h"
+#include "macros.h"
 
 // EXTERN
 
@@ -383,7 +384,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E341C_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E34D8_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E3568_minigame);
+void func_800E3568_minigame(func_800E1BA8_minigame_ObjData *arg0, s32 arg1, s32 arg2) {
+    if (arg1 < ARRAY_COUNT(arg0->unk104)) {
+        arg0->unk104[arg1] = arg2;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E3584_minigame);
 
