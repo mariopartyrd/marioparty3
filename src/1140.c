@@ -97,7 +97,19 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80002A28_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800032B4_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800032CC_main);
+f32 func_800032CC_main(u8 arg0) {
+    f32 base = 1.0309929847717285f;
+    f32 result = 1.0f;
+
+    while (arg0 != 0) {
+        if (arg0 & 1) {
+            result *= base;
+        }
+        arg0 >>= 1;
+        base *= base;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80003310_main);
 
