@@ -10,6 +10,8 @@ void func_80106B64_mstory5(s32, s32, s32, s32);
 
 void func_80106DB4_mstory5(s32, s32, s32, s32);
 
+void func_8010CFE4_mstory5(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -292,7 +294,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010CBE8_mstory5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010CFE4_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010D214_mstory5);
+void func_8010D214_mstory5(void) {
+    func_8010CFE4_mstory5();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010D230_mstory5);
 
