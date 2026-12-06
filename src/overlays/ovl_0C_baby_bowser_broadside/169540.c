@@ -122,7 +122,37 @@ f32 func_8010F0D8_baby_bowser_broadside(f32 t, f32 p0, f32 p1, f32 p2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F144_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F250_baby_bowser_broadside);
+void func_8010F250_baby_bowser_broadside(omObjData *object) {
+    HmfModel *model = &HmfModelData[object->model[0]];
+
+    object->scale.x = model->scale.x;
+    object->scale.y = model->scale.y;
+    object->scale.z = model->scale.z;
+    object->trans.x = model->pos.x;
+    object->trans.y = model->pos.y;
+    object->trans.z = model->pos.z;
+    if (model->rot.x >= 360.0f) {
+        model->rot.x -= 360.0f;
+    }
+    if (model->rot.x < 0.0f) {
+        model->rot.x += 360.0f;
+    }
+    if (model->rot.y >= 360.0f) {
+        model->rot.y -= 360.0f;
+    }
+    if (model->rot.y < 0.0f) {
+        model->rot.y += 360.0f;
+    }
+    if (model->rot.z >= 360.0f) {
+        model->rot.z -= 360.0f;
+    }
+    if (model->rot.z < 0.0f) {
+        model->rot.z += 360.0f;
+    }
+    object->rot.x = model->rot.x;
+    object->rot.y = model->rot.y;
+    object->rot.z = model->rot.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F3C4_baby_bowser_broadside);
 
