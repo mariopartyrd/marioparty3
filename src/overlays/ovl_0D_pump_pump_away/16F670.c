@@ -27,7 +27,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105B6C_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105B9C_pump_pump_away);
+f32 func_80105B9C_pump_pump_away(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
 
 s32 func_80105C1C_pump_pump_away(s32 arg0) {
     return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
