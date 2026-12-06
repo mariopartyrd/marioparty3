@@ -1,6 +1,8 @@
 #include "common.h"
 
 extern s16 D_8010C9C2_mpiq;
+extern s32 D_8010C9D8_mpiq;
+extern s32 fontcolor;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
@@ -161,4 +163,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C558_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C5B8_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C624_mpiq);
+void func_8010C624_mpiq(void) {
+    fontcolor = 0xF;
+    sprintf(D_800D5218_main, "MOTION ERROR! WINNER=%d\n", D_8010C9D8_mpiq);
+    print8(0x20U, 0xB0U, D_800D5218_main);
+}
