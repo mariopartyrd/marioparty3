@@ -788,7 +788,13 @@ void func_80109268_w03(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801092C8_w03);
+void func_801092C8_w03(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x43) {
+        MBMoveNextMasuSet(-1, 1, 0xd);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80109328_w03);
 
