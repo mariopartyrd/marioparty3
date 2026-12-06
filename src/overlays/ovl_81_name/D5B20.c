@@ -471,7 +471,27 @@ s32 func_800F21CC_name_81(s16 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F2238_name_81);
+void func_800F2238_name_81(GW_PLAYER *arg0, s16 arg1) {
+    GW_PLAYER *player;
+    s32 i;
+    u8 pad;
+
+    pad = arg0->pad;
+    if (arg1 < 4) {
+        for (i = 0; i < MB_MAX_PLAYERS; i++) {
+            player = MBDGetPlayerStruct(i);
+            if (player->pad != arg1) {
+                continue;
+            }
+            player->pad = pad;
+            arg0->pad = arg1;
+            arg0->stat &= ~1;
+            return;
+        }
+    } else {
+        arg0->stat |= 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F22E8_name_81);
 
