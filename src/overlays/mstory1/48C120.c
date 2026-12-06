@@ -191,7 +191,31 @@ void func_8010701C_mstory1(omObjData *obj, f32 x, f32 y, f32 z, s32 arg4, s32 ar
     func_80106D80_mstory1(obj, &pos, arg4, arg5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_8010704C_mstory1);
+void func_8010704C_mstory1(omObjData *obj, Vec *rot, s32 frames) {
+    s16 model = obj->model[1];
+    Vec start;
+    Vec diff;
+    Vec cur;
+    f32 t;
+    f32 angle;
+
+    start.x = HmfModelData[model].rot.x;
+    start.y = HmfModelData[model].rot.y;
+    start.z = HmfModelData[model].rot.z;
+    diff.x = rot->x - start.x;
+    diff.y = rot->y - start.y;
+    diff.z = rot->z - start.z;
+    for (t = 0.0f; t < frames; t += 1.0f) {
+        angle = 90.0f / frames * t;
+        cur.x = sindf(angle) * diff.x + start.x;
+        cur.y = sindf(angle) * diff.y + start.y;
+        cur.z = sindf(angle) * diff.z + start.z;
+        Hu3DModelRotSet(model, cur.x, cur.y, cur.z);
+        HuPrcVSleep();
+    }
+    Hu3DModelRotSet(model, rot->x, rot->y, rot->z);
+    HuPrcVSleep();
+}
 
 void func_801071F4_mstory1(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
     Vec pos;
