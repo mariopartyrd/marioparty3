@@ -355,7 +355,7 @@ void    alSynNew(ALSynth *s, ALSynConfig *config);
 void    alSynDelete(ALSynth *s);
 
 void    alSynAddPlayer(ALSynth *s, ALPlayer *client);
-void    alSynRemovePlayer(ALSynth *s);
+void    alSynRemovePlayer(ALPlayer *client);
 // void    alSynRemovePlayer(ALSynth *s, ALPlayer *client);
 
 s32     alSynAllocVoice(ALSynth *s, ALVoice *v, ALVoiceConfig *vc);
