@@ -1,5 +1,22 @@
 #include "common.h"
 
+typedef struct {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s32 unk14;
+} func_80108128_dorrie_dip_ObjData;
+
+extern omObjData *D_8010A234_dorrie_dip;
+
+typedef struct UnkBabyBowserBonkers {
+    /* 0x00 */ char unk_00[0xE];
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ char unk_10[2];
+} UnkBabyBowserBonkers; // sizeof 0x12
+
+extern UnkBabyBowserBonkers *D_8010BCAC_baby_bowser_bonkers;
+
 extern s32 D_8010A250_dorrie_dip;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
@@ -46,7 +63,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107D58_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107EE0_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108128_dorrie_dip);
+void func_80108128_dorrie_dip(void) {
+    func_80108128_dorrie_dip_ObjData *temp_data = D_8010A234_dorrie_dip->data;
+
+    temp_data->unk14 |= 1;
+    temp_data->unk0C = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108148_dorrie_dip);
 
