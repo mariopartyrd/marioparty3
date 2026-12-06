@@ -46,6 +46,9 @@ typedef struct DuelObjWork {
     /* 0x1A0 */ s16 unk_1A0[16];
 } DuelObjWork;
 
+void func_80016638_main(s16);
+void func_800166D0_main(void);
+
 void func_801059D0_duel01(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -259,7 +262,16 @@ s32 func_8010B480_duel01(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010B4C0_duel01);
+void func_8010B4C0_duel01(void) {
+    DuelObjWork *work = D_8011948C_duel01->data;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        func_80016638_main(work->unk_1A0[i]);
+    }
+    omDelObj(D_8011948C_duel01);
+    func_800166D0_main();
+}
 
 void func_8010B528_duel01(void) {
     D_8011948C_duel01->work[0] = 1;
