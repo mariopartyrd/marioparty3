@@ -72,6 +72,13 @@ typedef struct DuelObjWork {
 void func_80016638_main(s16);
 void func_800166D0_main(void);
 
+void func_800FAD04_name_81(s32);
+void func_800FAE18_name_81(Object *, s32, s32);
+void func_800EFABC_name_81(void *);
+void func_800D90D0_name_81(Object *, s16, u16);
+void func_800ED214_name_81(s32);
+void func_800FADB4_name_81(void);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -187,7 +194,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80107A24_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80107F28_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80108510_duel10);
+void func_80108510_duel10(s32 arg0, s32 arg1, Object *arg2, s32 arg3, s32 arg4, s32 arg5) {
+    func_800FAD04_name_81(5);
+    if (arg5 == 2) {
+        HuAudFXPlay(0x25D);
+        func_800FAE18_name_81(arg2, 0, 0);
+        func_800EFABC_name_81(arg2);
+    }
+    HuAudFXPlay(0x25D);
+    func_800FAE18_name_81(arg2, 0, 0);
+    func_800EFABC_name_81(arg2);
+    func_800D90D0_name_81(arg2, -1, 2);
+    func_800ED214_name_81(arg0);
+    func_800FADB4_name_81();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_801085BC_duel10);
 
