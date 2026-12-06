@@ -19,6 +19,9 @@ extern Object *D_8010BA74_w10;
 
 GW_PLAYER *MBPlayerGet(s32 playerIndex);
 
+GW_PLAYER *MBPlayerGet(s32 playerIndex);
+void MBStatusColorSet(s32, s32);
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -99,7 +102,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010669C_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801066E8_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106730_w10);
+void func_80106730_w10(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        MBStatusColorSet(i, MBPlayerGet(i)->color);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106774_w10);
 
