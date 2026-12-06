@@ -174,6 +174,13 @@ void func_8010C224_option(void);
 
 extern Vec D_801146F4_option[3];
 
+typedef struct OptionObjSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk_04[0x28];
+} OptionObjSlot; // sizeof 0x2C
+
+extern OptionObjSlot D_801147B0_option[2];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -443,7 +450,13 @@ f32 func_8010F914_option(f32 arg0, f32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010F94C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FA28_option);
+void func_8010FA28_option(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        omDelObj(D_801147B0_option[i].obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FA7C_option);
 
