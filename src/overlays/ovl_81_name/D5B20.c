@@ -31,6 +31,8 @@ extern UnkBoard D_80105560_name_81[16];
 extern UnkBoard D_80105560_name_81[16];
 static void func_800EF8EC_name_81(omObjData *func);
 
+extern u16 D_800D5558_main[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -209,7 +211,36 @@ s32 func_800EFBE8_name_81(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFC28_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFD24_name_81);
+void func_800EFD24_name_81(void) {
+    s32 i;
+
+    HuPrcSleep(2);
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (!(GwPlayer[i].stat & 1)) {
+            break;
+        }
+    }
+
+    if (i == MB_MAX_PLAYERS) {
+        HuPrcSleep(30);
+        return;
+    }
+
+    while (1) {
+        for (i = 0; i < MB_MAX_PLAYERS; i++) {
+            if (!(GwPlayer[i].stat & 1) &&
+                (D_800D5558_main[GwPlayer[i].pad] & (A_BUTTON | B_BUTTON))) {
+                break;
+            }
+        }
+
+        if (i == MB_MAX_PLAYERS) {
+            HuPrcVSleep();
+        } else {
+            break;
+        }
+    }
+}
 
 s32 func_800EFE20_name_81(f32 arg0) { // 800EEF80 in party mode
     // rand8 returns an unsigned byte
