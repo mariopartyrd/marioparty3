@@ -7,6 +7,7 @@ extern s32 D_800BBAA0_main;
 extern s32 D_800BBAA4_main;
 extern u8 D_800A1DF8_main[];
 extern u8 D_800A1D9C_main[];
+extern u8 D_800A1DC8_main[];
 s32 SaveFileEncode(u8 *sourceData, u8 *encodingScheme);
 // extern char D_800A7B40_main[];
 
@@ -16,7 +17,9 @@ s32 func_8004F504_main(u8 *sourceData) {
     return SaveFileEncode(sourceData, D_800A1D9C_main);
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F524_main);
+s32 func_8004F524_main(u8 *sourceData) {
+    return SaveFileEncode(sourceData, D_800A1DC8_main);
+}
 
 s32 SavePlayerStruct(u8 *sourceData) {
     return SaveFileEncode(sourceData, D_800A1DF8_main);
