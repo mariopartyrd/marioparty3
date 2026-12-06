@@ -50,7 +50,26 @@ INCLUDE_ASM("asm/nonmatchings/32160", func_80031DF4_main);
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80032038_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80032104_main);
+typedef struct {
+    /* 0x00 */ char unk00[0x20];
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ char unk22[2];
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ char unk28[4];
+} UnkStruct_800CD2F8;
+
+extern UnkStruct_800CD2F8 *D_800CD2F8_main;
+void func_80032194_main(UnkStruct_800CD2F8 *);
+
+void func_80032104_main(s32 arg0) {
+    s16 i;
+
+    for (i = 0; i < 128; i++) {
+        if (D_800CD2F8_main[i].unk20 != 0 && D_800CD2F8_main[i].unk24 == arg0) {
+            func_80032194_main(&D_800CD2F8_main[i]);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80032194_main);
 
