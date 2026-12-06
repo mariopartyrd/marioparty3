@@ -219,7 +219,12 @@ void func_8005BDA8_main(s16 winId, f32 arg1) {
     func_800552DC_main(window->unk_6C, 0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005BDFC_main);
+void func_8005BDFC_main(s16 arg0, s32 arg1) {
+    TextWindow *window = &D_800CC69C_main[arg0];
+
+    window->unk25 = arg1;
+    window->unk26 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005BE30_main);
 
