@@ -3,7 +3,11 @@
 #include "game/hmfman.h"
 #include "include_asm.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4A80_minigame);
+s32 func_800E4A80_minigame(omObjData *arg0) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    return temp_data->unkDA & 0x3FFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4A90_minigame);
 

@@ -52,7 +52,9 @@ typedef struct {
     /* 0x0C5 */ char unkC5[7];
     /* 0x0CC */ f32 unkCC;
     /* 0x0D0 */ u16 unkD0;
-    /* 0x0D2 */ char unkD2[0x16];
+    /* 0x0D2 */ char unkD2[8];
+    /* 0x0DA */ u16 unkDA;
+    /* 0x0DC */ char unkDC[0xC];
     /* 0x0E8 */ func_800E1BA8_minigame_UnkE8_ObjData *unkE8;
     /* 0x0EC */ char unkEC[0x18];
     /* 0x104 */ s32 unk104[21];
