@@ -243,7 +243,11 @@ void func_801065B0_modesel(s32 arg0, f32 x, f32 y, f32 z) {
     Hu3DModelScaleSet(D_8010FE90_modesel[arg0].unk_00, x, y, z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106618_modesel);
+void func_80106618_modesel(s32 arg0, f32 *x, f32 *y, f32 *z) {
+    *x = D_8010FE90_modesel[arg0].pos[0];
+    *y = D_8010FE90_modesel[arg0].pos[1];
+    *z = D_8010FE90_modesel[arg0].pos[2];
+}
 
 void func_8010666C_modesel(s32 arg0, f32 *x, f32 *y, f32 *z) {
     *x = D_8010FE90_modesel[arg0].rot.x;
