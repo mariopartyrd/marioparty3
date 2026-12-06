@@ -46,6 +46,8 @@ typedef struct SnowballSummitSlot18 {
 
 extern SnowballSummitSlot18 D_80110200_snowball_summit[3];
 
+extern SnowballSummitSlot18 D_80110048_snowball_summit[16];
+
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
@@ -333,7 +335,15 @@ void func_8010EFE4_snowball_summit(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F020_snowball_summit);
+void func_8010F020_snowball_summit(void) {
+    SnowballSummitSlot18 *slot;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        slot = &D_80110048_snowball_summit[i];
+        slot->unk_00 = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F05C_snowball_summit);
 
