@@ -69,6 +69,8 @@ typedef struct StormChasersSlot14 {
 
 extern StormChasersSlot14 D_8010CEE0_storm_chasers[2];
 
+void func_8010BE8C_storm_chasers();
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -227,7 +229,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010BD
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010BE8C_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010BF3C_storm_chasers);
+void func_8010BF3C_storm_chasers(omObjData *obj) {
+    GMesCreate(0x12);
+    HuAudSeqFadeOut(120);
+    D_8010CCAC_storm_chasers = 75;
+    obj->func = func_8010BE8C_storm_chasers;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010BF84_storm_chasers);
 
