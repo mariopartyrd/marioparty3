@@ -6,6 +6,8 @@ extern s16 D_80102BF2_name_81;
 
 void func_800EE74C_name_81(s32);
 
+static void func_800E1A24_name_81(void);
+
 void func_800E18C0_name_81(void) {
     D_80102BF0_name_81 = -1;
     D_80102BF2_name_81 = -1;
@@ -29,7 +31,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9690", func_800E1960_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9690", func_800E1A24_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9690", func_800E1F38_name_81);
+void func_800E1F38_name_81(void) {
+    Process *proc;
+
+    proc = HuPrcCurrentGet();
+    HuPrcChildLink(proc, omAddPrcObj(func_800E1A24_name_81, 0x1003, 0, 0));
+    HuPrcChildWait();
+}
 
 s16 func_800E1F88_name_81(void) {
     return D_80102BF0_name_81;
