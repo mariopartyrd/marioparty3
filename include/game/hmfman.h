@@ -125,7 +125,7 @@ typedef struct {
     /* 0xA4 */ f32 unkA4;
     /* 0xA8 */ f32 unkA8;
     /* 0xAC */ f32 unkAC;
-    /* 0xB0 */ char unkB0[4];
+    /* 0xB0 */ void *unkB0;
     /* 0xB4 */ s32 unkB4;
     /* 0xB8 */ char unkB8[8];
     /* 0xC0 */ void* unkC0; // light data only?

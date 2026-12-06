@@ -8,6 +8,14 @@ extern s16 D_800CDD6A_main;
 extern u16 D_800D5204_main;
 extern f32 D_800D2120_main;
 extern s16 D_800A1160_main;
+typedef struct {
+    /* 0x00 */ u8 n;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ s16 idx[4];
+    /* 0x0C */ f32 x;
+    /* 0x10 */ f32 y;
+    /* 0x14 */ f32 z;
+} HmfFace;
 s32 func_80011460_main(const char *arg0);
 void func_80030030_main(f32 arg0);
 void func_80089980_main(Mtx *, Mtx *);
@@ -51,7 +59,35 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_80022660_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_80022F08_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_80022FF4_main);
+void func_80022FF4_main(HmfData *hmf) {
+    HmfFace *face;
+    s16 *idx;
+    Vtx *v;
+    s16 i;
+    s16 j;
+    u16 n;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    if (hmf->unkB0 != NULL) {
+        face = hmf->unkB0;
+        for (i = 0; i < (s16)hmf->unk1A; i++, face++) {
+            idx = face->idx;
+            n = face->n;
+            x = y = z = 0.0f;
+            for (j = 0; j < n; j++, idx++) {
+                v = &((Vtx *)hmf->unk40)[*idx];
+                x += v->v.ob[0];
+                y += v->v.ob[1];
+                z += v->v.ob[2];
+            }
+            face->x = x / n;
+            face->y = y / n;
+            face->z = z / n;
+        }
+    }
+}
 
 void func_800230F8_main(HmfData *arg0) {
     s16 textureIndex;
