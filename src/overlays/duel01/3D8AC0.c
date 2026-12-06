@@ -2,6 +2,9 @@
 #include "duel01.h"
 
 extern omObjData *D_8011948C_duel01;
+extern s16 D_80118740_duel01;
+extern s16 D_80118742_duel01;
+extern Object *D_80119498_duel01;
 
 void func_801059D0_duel01(void) {
     mbCameraBtnF = 1;
@@ -223,7 +226,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010DC04_duel01);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010DCA8_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010DD3C_duel01);
+void func_8010DD3C_duel01(void) {
+    Object *temp_v0;
+    Vec *temp_s0_2;
+    s32 temp_s0;
+    s32 temp_s2;
+
+    temp_v0 = func_800D8010_name_81(0x32, 0);
+    func_800D8944_name_81(temp_v0);
+    D_80119498_duel01 = temp_v0;
+    temp_v0->flags |= 2;
+    func_8001C814_main(*temp_v0->omObj1->model, 2, 1);
+    temp_s0 = MBDMasuGet(D_80118740_duel01);
+    temp_s2 = MBDMasuGet(D_80118742_duel01);
+    temp_s0_2 = temp_s0 + 8;
+    HuVecCopy3F(&temp_v0->coords, temp_s0_2);
+    func_800EB708_name_81((s32)temp_s0_2, temp_s2 + 8, (unkStruct01 *)&temp_v0->rot);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010DDEC_duel01);
 
