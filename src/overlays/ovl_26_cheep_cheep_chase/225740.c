@@ -11,6 +11,9 @@ void func_801059BC_cheep_cheep_chase(void);
 
 void func_8010D8FC_cheep_cheep_chase(s32);
 
+void func_80105E74_cheep_cheep_chase(void);
+void func_8010DDF4_cheep_cheep_chase(void);
+
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
 }
@@ -32,7 +35,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105F50_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010619C_cheep_cheep_chase);
+void func_8010619C_cheep_cheep_chase(void) {
+    func_8010D8FC_cheep_cheep_chase(1);
+    func_8010DDF4_cheep_cheep_chase();
+    func_80105E74_cheep_cheep_chase();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801061C8_cheep_cheep_chase);
 
