@@ -25,7 +25,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105DEC_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105EA0_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105F7C_storyresult);
+s32 func_80105F7C_storyresult(u32 seed) {
+    u32 hi;
+    u32 lo;
+
+    if (seed == 0) {
+        seed = rand8();
+        seed ^= osGetCount();
+        seed ^= 0xD826BC89;
+    }
+    hi = seed / 127773;
+    lo = seed % 127773;
+    seed = hi * 2836;
+    return seed - lo * 16807;
+}
 
 void func_80106050_storyresult(void) {
     D_8010A920_storyresult = func_80105F7C_storyresult(D_8010A920_storyresult);
