@@ -1,5 +1,7 @@
 #include "common.h"
 
+u8 func_800770B4_main(ALSeq *seq);
+
 void func_80076C98_main(ALSeq *seq, ALEvent *event);
 
 s16 func_800770C8_main(ALSeq *seq);
@@ -36,7 +38,54 @@ void func_80076BB0_main(ALSeq *seq, u8 *ptr, s32 len) {
     seq->trackStart = seq->curPtr;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80076C98_main);
+void func_80076C98_main(ALSeq *seq, ALEvent *event) {
+    u8 status;
+    u8 type;
+    s32 deltaTicks;
+
+    deltaTicks = func_80077148_main(seq);
+    seq->lastTicks += deltaTicks;
+    status = func_800770B4_main(seq);
+
+    if (status == AL_MIDI_Meta) {
+        type = func_800770B4_main(seq);
+
+        if (type == AL_MIDI_META_TEMPO) {
+            event->type = AL_TEMPO_EVT;
+            event->msg.tempo.ticks = deltaTicks;
+            event->msg.tempo.status = status;
+            event->msg.tempo.type = type;
+            event->msg.tempo.len = func_800770B4_main(seq);
+            event->msg.tempo.byte1 = func_800770B4_main(seq);
+            event->msg.tempo.byte2 = func_800770B4_main(seq);
+            event->msg.tempo.byte3 = func_800770B4_main(seq);
+        } else if (type == AL_MIDI_META_EOT) {
+            event->type = AL_SEQ_END_EVT;
+            event->msg.end.ticks = deltaTicks;
+            event->msg.end.status = status;
+            event->msg.end.type = type;
+            event->msg.end.len = func_800770B4_main(seq);
+        }
+        seq->lastStatus = 0;
+    } else {
+        event->type = AL_SEQ_MIDI_EVT;
+        event->msg.midi.ticks = deltaTicks;
+        if (status & 0x80) {
+            event->msg.midi.status = status;
+            event->msg.midi.byte1 = func_800770B4_main(seq);
+            seq->lastStatus = status;
+        } else {
+            event->msg.midi.status = seq->lastStatus;
+            event->msg.midi.byte1 = status;
+        }
+
+        if (((event->msg.midi.status & 0xF0) != AL_MIDI_ProgramChange) && ((event->msg.midi.status & 0xF0) != AL_MIDI_ChannelPressure)) {
+            event->msg.midi.byte2 = func_800770B4_main(seq);
+        } else {
+            event->msg.midi.byte2 = 0;
+        }
+    }
+}
 
 s32 func_80076E00_main(ALSeq *seq, s32 *pDeltaTicks) {
     u8 *savedPtr = seq->curPtr;
