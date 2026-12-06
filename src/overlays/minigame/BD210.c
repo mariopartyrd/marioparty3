@@ -4,7 +4,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EA690_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EA6C4_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EA7D0_minigame);
+void func_800EA7D0_minigame(omObjData *arg0, f32 x, f32 y, f32 z) {
+    arg0->trans.x = x;
+    arg0->trans.y = y;
+    arg0->trans.z = z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EA7E0_minigame);
 
