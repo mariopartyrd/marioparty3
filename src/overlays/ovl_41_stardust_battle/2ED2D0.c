@@ -210,7 +210,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010ED7C_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010EE38_stardust_battle);
+s32 func_8010EE38_stardust_battle(s32 arg0) {
+    s16 temp_s1;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s1 = func_80055810_main(temp_v0);
+    DataClose(temp_v0);
+    return temp_s1 & 0xFFFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010EE7C_stardust_battle);
 
