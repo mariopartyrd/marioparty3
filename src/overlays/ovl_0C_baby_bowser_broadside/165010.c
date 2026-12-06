@@ -1,7 +1,10 @@
 #include "common.h"
 
 typedef struct unk_80109EBC {
-    /* 0x00 */ char unk_00[0xC];
+    /* 0x00 */ char unk_00[8];
+    /* 0x08 */ u8 unk_08;
+    /* 0x09 */ char unk_09[1];
+    /* 0x0A */ s16 unk_0A;
     /* 0x0C */ s16 unk_0C;
 } unk_80109EBC;
 
@@ -86,7 +89,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80109D94_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80109EB0_baby_bowser_broadside);
+void func_80109EB0_baby_bowser_broadside(unk_80109EBC *arg0, s16 arg1, u8 arg2) {
+    arg0->unk_08 = arg2;
+    arg0->unk_0A = arg1;
+}
 
 void func_80109EBC_baby_bowser_broadside(unk_80109EBC *arg0, s16 arg1) {
     arg0->unk_0C = arg1;
