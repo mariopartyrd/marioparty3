@@ -117,6 +117,13 @@ typedef struct PumpPumpAwaySlot38 {
 
 extern PumpPumpAwaySlot38 D_80113438_pump_pump_away[4];
 
+typedef struct PumpPumpAwaySlot10 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ char unk_04[0xC];
+} PumpPumpAwaySlot10; // sizeof 0x10
+
+extern PumpPumpAwaySlot10 D_80113570_pump_pump_away[2];
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -537,7 +544,15 @@ void func_801105D8_pump_pump_away(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110638_pump_pump_away);
+void func_80110638_pump_pump_away(void) {
+    PumpPumpAwaySlot10 *slot;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        slot = &D_80113570_pump_pump_away[i];
+        slot->unk_00 = -1;
+    }
+}
 
 void func_8011066C_pump_pump_away(void) {
     PumpPumpAwaySlot *slot;
