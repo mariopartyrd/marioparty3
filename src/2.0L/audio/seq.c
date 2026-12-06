@@ -39,6 +39,13 @@ s16 func_800770C8_main(ALSeq *seq) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_800770F8_main);
+s32 func_800770F8_main(ALSeq *seq) {
+    s32 ret = *seq->curPtr++ << 24;
+
+    ret |= *seq->curPtr++ << 16;
+    ret |= *seq->curPtr++ << 8;
+    ret |= *seq->curPtr++;
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80077148_main);
