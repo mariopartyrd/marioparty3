@@ -9,6 +9,8 @@ void MBModelClose(void);
 void func_800EE740_shared_board(void);
 void func_800F27C4_shared_board(void);
 
+void func_800F4730_shared_board(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801059A0_last5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105A68_last5);
@@ -38,7 +40,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80106768_last5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80107178_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801072B0_last5);
+void func_801072B0_last5(void) {
+    if (WipeStatGet() == 0) {
+        func_80107450_last5();
+        func_80107384_last5();
+        func_800F4730_shared_board();
+        func_8005F524_main();
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801072FC_last5);
 
