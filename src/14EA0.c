@@ -25,7 +25,23 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001476C_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80014794_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_800147FC_main);
+typedef struct UnkStruct_800CBB60 {
+    /* 0x00 */ char unk00[0x13];
+    /* 0x13 */ u8 unk13;
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ char unk16[0xE];
+} UnkStruct_800CBB60; // size: 0x24
+
+extern UnkStruct_800CBB60 *D_800CBB60_main;
+
+void func_800147FC_main(s16 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg0 != -1) {
+        D_800CBB60_main[arg0].unk13 = arg1;
+        D_800CBB60_main[arg0].unk14 = arg2;
+        D_800CBB60_main[arg0].unk15 = arg3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80014850_main);
 
