@@ -89,6 +89,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010A8F0_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010AAE0_bounce_n_trounce);
+f32 func_8010AAE0_bounce_n_trounce(f32 x1, f32 z1, f32 x2, f32 z2) {
+    return HuSqrtf((x1 - x2) * (x1 - x2) + (z1 - z2) * (z1 - z2));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010AB1C_bounce_n_trounce);
