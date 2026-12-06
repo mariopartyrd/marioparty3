@@ -1,6 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_801059A0_eye_sore);
+void func_8010AAF8_eye_sore(void);
+
+void func_801059A0_eye_sore(void) {
+    func_8010AAF8_eye_sore();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_801059BC_eye_sore);
 
