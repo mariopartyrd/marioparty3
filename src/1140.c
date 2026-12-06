@@ -268,7 +268,27 @@ typedef struct {
 } AudioCmd;                  // size: 0x8
 
 typedef struct {
-    /* 0x00 */ char unk00[0x38];
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ char unk08[0xF4];
+} UnkAudioEntry; // size: 0xFC
+
+typedef struct {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ UnkAudioEntry *unk08;
+    /* 0x0C */ u8 **unk0C;
+    /* 0x10 */ char unk10[8];
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ char unk1C[8];
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ s16 unk28;
+    /* 0x2A */ s16 unk2A;
+    /* 0x2C */ s8 unk2C;
+    /* 0x2D */ s8 unk2D;
+    /* 0x2E */ s8 unk2E;
+    /* 0x2F */ char unk2F[3];
+    /* 0x32 */ s8 unk32;
+    /* 0x33 */ char unk33[5];
     /* 0x38 */ s32 unk38;           // write index (wraps at 0x80)
     /* 0x3C */ AudioCmd cmds[0x80]; // ring buffer of commands
 } UnkAudio;
@@ -298,12 +318,12 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80006E30_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80006FC4_main);
 
-s32 func_8000704C_main(void) {
+UnkAudio *func_8000704C_main(void) {
     return D_800A97BC_main;
 }
 
 void func_80007058_main(void) {
-    D_800A97BC_main = 0;
+    D_800A97BC_main = NULL;
 }
 
 s32 func_80007064_main(s32 arg0) {
@@ -316,7 +336,14 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_800072A4_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800076B8_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800078A4_main);
+s16 func_800078A4_main(void) {
+    UnkAudio *audio = func_8000704C_main();
+
+    if (audio == NULL) {
+        return 0;
+    }
+    return audio->unk28;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800078CC_main);
 
@@ -331,7 +358,7 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80007A10_main);
 INCLUDE_ASM("asm/nonmatchings/1140", func_80007A60_main);
 
 void func_80007AF0_main(s32 arg0) {
-    if (func_8000704C_main() != 0) {
+    if (func_8000704C_main() != NULL) {
         func_80006CD4_main(0, 3, arg0);
     }
 }
@@ -347,7 +374,7 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80007D2C_main);
 INCLUDE_ASM("asm/nonmatchings/1140", func_80007DD8_main);
 
 void func_80007EC0_main(s32 arg0) {
-    if (func_8000704C_main() != 0) {
+    if (func_8000704C_main() != NULL) {
         func_80006CD4_main(0, 0xD, arg0);
     }
 }
