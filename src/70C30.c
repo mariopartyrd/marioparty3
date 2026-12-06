@@ -97,7 +97,14 @@ s32 func_800713D8_main(UnkStruct_800713D8 *arg0, s32 arg1) {
     return 1000;
 }
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_800713F4_main);
+ALPan func_800713F4_main(N_ALVoiceState *vs, N_ALSeqPlayer *seqp) {
+    s32 tmp;
+
+    tmp = seqp->chanState[vs->channel].pan - AL_PAN_CENTER + vs->sound->samplePan;
+    tmp = MAX(tmp, AL_PAN_LEFT);
+    tmp = MIN(tmp, AL_PAN_RIGHT);
+    return (ALPan)tmp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_80071438_main);
 
