@@ -27,6 +27,9 @@ typedef struct W10SprWork {
     /* 0x02 */ s16 sprId[3];
 } W10SprWork;
 
+s32 MBCameraStopCheck(void);
+void MBCameraSpeedSet(f32);
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -109,7 +112,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106574_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106670_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010669C_w10);
+void func_8010669C_w10(void) {
+    HuPrcSleep(3);
+    while (MBCameraStopCheck() != 0) {
+        HuPrcVSleep();
+    }
+    MBCameraSpeedSet(-1.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801066E8_w10);
 
