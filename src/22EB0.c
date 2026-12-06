@@ -8,6 +8,7 @@ extern s16 D_800CDD6A_main;
 extern u16 D_800D5204_main;
 extern f32 D_800D2120_main;
 extern s16 D_800A1160_main;
+extern s16 D_800A0A78_main;
 typedef struct {
     /* 0x00 */ u8 n;
     /* 0x01 */ char unk01[3];
@@ -407,7 +408,29 @@ void func_8002FC14_main(HmfData *arg0, f32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002FC7C_main);
+f32 func_8002FC7C_main(HmfModelData_Unk64_Unk8C_Struct *arg0, u16 flags, f32 cur, f32 start, f32 speed) {
+    speed *= D_800A0A78_main * D_800D2120_main;
+    if (!(flags & 9)) {
+        if (!(flags & 4)) {
+            cur += speed;
+            if (arg0->unk02 <= cur) {
+                if (flags & 2) {
+                    return start;
+                }
+                return arg0->unk02;
+            }
+        } else {
+            cur -= speed;
+            if (cur < start) {
+                if (flags & 2) {
+                    return arg0->unk02 - speed;
+                }
+                return start;
+            }
+        }
+    }
+    return cur;
+}
 
 void func_8002FD48_main(HmfData *arg0) {
     arg0->unkA0 = 0;
