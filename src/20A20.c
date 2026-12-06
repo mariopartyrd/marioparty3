@@ -160,7 +160,12 @@ INCLUDE_ASM("asm/nonmatchings/20A20", func_80021E64_main);
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80021F98_main);
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_80022198_main);
+void *func_80022198_main(UnkList_800221CC *arg0) {
+    if (arg0->unk06 == arg0->unk04) {
+        return NULL;
+    }
+    return arg0->unk00[arg0->unk06++];
+}
 
 void func_800221CC_main(UnkList_800221CC *arg0, s32 arg1, u16 arg2) {
     s32 pos;
