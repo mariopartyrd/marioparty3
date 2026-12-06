@@ -12,6 +12,8 @@ extern s32 *D_8010E88C_boardresult[];
 extern s32 *D_8010E8AC_boardresult[];
 extern u8 D_8010EAF0_boardresult;
 
+s32 func_800329B4_main(void *);
+
 void func_801059A0_boardresult(void) {
     s32 i;
     u32 j;
@@ -49,7 +51,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010685C_boardr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80106968_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80106A38_boardresult);
+s16 func_80106A38_boardresult(s32 dirAndFile) {
+    void *data = DataRead(dirAndFile);
+    s16 result = func_800329B4_main(data);
+
+    DataClose(data);
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80106A80_boardresult);
 
