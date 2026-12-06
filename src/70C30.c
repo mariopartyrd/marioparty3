@@ -79,7 +79,26 @@ N_ALVoiceState *func_80071240_main(N_ALSeqPlayer *seqp, u8 key, u8 channel) {
     return NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_80071294_main);
+ALSound *func_80071294_main(N_ALSeqPlayer *seqp, u8 key, u8 vel, u8 chan) {
+    ALInstrument *inst = seqp->chanState[chan].instrument;
+    s32 l = 1;
+    s32 r = inst->soundCount;
+    s32 i;
+    ALKeyMap *keymap;
+
+    while (r >= l) {
+        i = (l + r) / 2;
+        keymap = inst->soundArray[i - 1]->keyMap;
+        if ((key >= keymap->keyMin) && (key <= keymap->keyMax) && (vel >= keymap->velocityMin) && (vel <= keymap->velocityMax)) {
+            return inst->soundArray[i - 1];
+        } else if ((key < keymap->keyMin) || ((vel < keymap->velocityMin) && (key <= keymap->keyMax))) {
+            r = i - 1;
+        } else {
+            l = i + 1;
+        }
+    }
+    return 0;
+}
 
 s16 func_80071368_main(N_ALVoiceState *vs, N_ALSeqPlayer *seqp) {
     s32 t1;
