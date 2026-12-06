@@ -6,6 +6,9 @@ void func_80107438_w05(s32, s32, s32);
 
 void func_80108830_w05(s32, s32, s32);
 
+void func_80108830_w05(s32, s32, s32);
+void func_8011BB74_w05(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801059D0_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801059F8_w05);
@@ -182,7 +185,10 @@ void func_80108FF8_w05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010901C_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80109078_w05);
+void func_80109078_w05(void) {
+    func_80108830_w05(0x54, 0x10, 0x11);
+    func_8011BB74_w05();
+}
 
 void func_801090A4_w05(void) {
     func_80108830_w05(0x56, 0x10, 4);
