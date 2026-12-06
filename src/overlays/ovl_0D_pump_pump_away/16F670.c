@@ -54,6 +54,9 @@ typedef struct CoconutConkWork {
 } CoconutConkWork; // sizeof 0x84
 extern CoconutConkWork D_80111A30_pump_pump_away[50];
 
+extern s32 D_80113530_pump_pump_away;
+void func_8010FEB4_pump_pump_away(omObjData *);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -351,7 +354,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FEB4_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FEF8_pump_pump_away);
+void func_8010FEF8_pump_pump_away(omObjData *obj) {
+    if (D_80113530_pump_pump_away == -1) {
+        D_801116F8_pump_pump_away = 1;
+        obj->func = func_8010FEB4_pump_pump_away;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FF28_pump_pump_away);
 
