@@ -21,6 +21,9 @@ extern u16 D_800D530C_main;
 
 void func_80107DE4_game_guys_lucky_7(omObjData *);
 
+void func_800557A0_main(void);
+void func_8010C824_game_guys_lucky_7(void);
+
 void func_801059A0_game_guys_lucky_7(void) {
     func_80105A28_game_guys_lucky_7();
 }
@@ -106,7 +109,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80107DE4_game_guys_lucky_7);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80107EEC_game_guys_lucky_7);
+void func_80107EEC_game_guys_lucky_7(void) {
+    if (WipeStatGet() != 1) {
+        osViBlack(0);
+        func_8010C824_game_guys_lucky_7();
+        GMesClose();
+        func_8005F524_main();
+        func_800557A0_main();
+        omOvlReturnEx(1);
+    }
+}
 
 void func_80107F44_game_guys_lucky_7(omObjData *arg0) {
     if (D_800D530C_main == 1) {
