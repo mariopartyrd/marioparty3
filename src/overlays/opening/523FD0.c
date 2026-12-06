@@ -52,6 +52,12 @@ void func_8010621C_opening(void);
 void func_801067D4_opening(void);
 void func_80107A4C_opening(void);
 
+void func_80107B74_opening(void);
+void func_80110B9C_opening(void);
+void opContErrorKill(void);
+void opDemoObjKillAll(void);
+void opWipeKill(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -382,7 +388,16 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/opening/523FD0", D_80114DA8_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEvent);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEventKill);
+void opDemoEventKill(void) {
+    func_80107B74_opening();
+    opContErrorKill();
+    func_80110B9C_opening();
+    opWipeKill(0xF);
+    opDemoObjKillAll();
+    opDemoModelKill();
+    opDemoSprKill();
+    MBBackKill();
+}
 
 void func_80110B90_opening(void) {
     D_80117338_opening = 0;
