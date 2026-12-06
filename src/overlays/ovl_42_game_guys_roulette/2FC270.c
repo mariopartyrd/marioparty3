@@ -7,7 +7,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801059BC_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105A28_game_guys_roulette);
+void func_80105A28_game_guys_roulette(void) {
+    HmfLightColorSet(0, 0xFFU, 0xFFU, 0xFFU);
+    HmfLightColorSet(1, 0xFFU, 0xFFU, 0xFFU);
+    HmfLightDirSet(1, 0.0f, 0.0f, 95.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105A78_game_guys_roulette);
 
