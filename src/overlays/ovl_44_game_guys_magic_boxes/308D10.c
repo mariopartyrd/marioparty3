@@ -1,5 +1,10 @@
 #include "common.h"
 
+extern u8 D_8010C1FA_game_guys_magic_boxes;
+extern s8 D_8010C1FB_game_guys_magic_boxes;
+extern s8 D_8010C9E8_game_guys_magic_boxes;
+extern s16 D_8010CA0C_game_guys_magic_boxes;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_801059A0_game_guys_magic_boxes);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_801059BC_game_guys_magic_boxes);
@@ -43,7 +48,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80107A3C_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80107AE0_game_guys_magic_boxes);
+void func_80107AE0_game_guys_magic_boxes(void) {
+    if (D_8010C1FA_game_guys_magic_boxes == 0) {
+        GMesClose();
+        D_8010CA0C_game_guys_magic_boxes = GMesCreate(9);
+        D_8010C1FA_game_guys_magic_boxes = 1;
+        return;
+    }
+    if ((D_8010C1FA_game_guys_magic_boxes == 1) && (GMesStatGet() == 0)) {
+        D_8010C9E8_game_guys_magic_boxes = 8;
+        D_8010C1FA_game_guys_magic_boxes = 0;
+        D_8010C1FB_game_guys_magic_boxes = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80107B64_game_guys_magic_boxes);
 
