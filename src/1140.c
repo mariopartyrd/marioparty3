@@ -2,6 +2,7 @@
 
 extern s32 D_800A97B8_main;
 extern str800D5298 D_800A9740_main;
+void func_80002300_main(s32, s32, s32);
 
 s32 func_80007080_main(s32, s32);
 
@@ -118,7 +119,11 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_800036E8_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800037C4_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80003810_main);
+void func_80003810_main(s32 arg0) {
+    if (func_800025B4_main() != 0) {
+        func_80002300_main(0, 4, arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80003848_main);
 
