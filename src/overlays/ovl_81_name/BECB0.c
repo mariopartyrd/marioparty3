@@ -11,6 +11,8 @@ static void func_800D6EE0_name_81(void);
 static void func_800D7280_name_81(void);
 GW_PLAYER *MBDGetPlayerStruct(s32 playerNo);
 
+void func_800EB708_name_81(Vec *arg0, Vec *arg1, Vec *arg2);
+
 void func_800D6EE0_name_81(void) {
     s32 mesg;
     s32 ret;
@@ -213,7 +215,14 @@ s32 func_800D7518_name_81(UnkEA790Struct *arg0) {
     return arg0->unk_0C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7568_name_81);
+void func_800D7568_name_81(UnkBoard2 *arg0, Vec *arg1, Vec *arg2, f32 arg3) {
+    Vec sp10;
+
+    func_800EB708_name_81(arg1, arg2, &sp10);
+    HuVecCopy3F(&arg0->obj->rot, &sp10);
+    HuVecMulScalar(&sp10, arg3, &sp10);
+    HuVecAdd(&arg0->obj->coords, &sp10, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D75E8_name_81);
 
