@@ -13,7 +13,16 @@ void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801059BC_crazy_cogs);
+f32 func_801059BC_crazy_cogs(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80105A3C_crazy_cogs);
 
