@@ -8,6 +8,11 @@ void func_80106AF8_river_raiders(s32);
 
 void func_80108F40_river_raiders(s32);
 
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+
 void func_801059A0_river_raiders(void) {
     func_8010D268_river_raiders();
 }
@@ -16,7 +21,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801059
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105A3C_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105B04_river_raiders);
+void func_80105B04_river_raiders(s32 arg0) {
+    D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
+    D_800D5558_main[GwPlayer[arg0].pad] = 0;
+    D_800CBB6E_main[GwPlayer[arg0].pad] = 0;
+    D_800D20A1_main[GwPlayer[arg0].pad] = 0;
+}
 
 void func_80105B7C_river_raiders(u8 arg0) {
     D_80110D90_river_raiders = arg0;
