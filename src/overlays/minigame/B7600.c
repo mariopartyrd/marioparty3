@@ -29,7 +29,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5638_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5664_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E567C_minigame);
+s32 func_800E567C_minigame(func_800E1BA8_minigame_ObjData *arg0, u16 arg1) {
+    return arg0->unkDA == arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5690_minigame);
 
