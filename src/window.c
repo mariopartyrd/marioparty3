@@ -135,7 +135,14 @@ s16 func_8005B614_main(s32 arg0) {
     return sp10[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005B63C_main);
+void func_8005B63C_main(s16 id, s32 mask, s32 flags) {
+    TextWindow *window = &D_800CC69C_main[id];
+
+    window->unk_38 = flags | (window->unk_38 & ~mask);
+    if (flags & 0x20) {
+        window->unkAA = 0;
+    }
+}
 
 s32 func_8005B68C_main(s16 arg0) {
     return (s32)D_800CC69C_main[arg0].unk_38;
