@@ -20,6 +20,9 @@ void func_80033910_main(HmfData *);
 void func_80033970_main(HmfData *);
 extern MotionLinkWork *D_800D1714_main;
 
+extern s16 D_80108C44_opdueltutorial;
+void func_80032FC0_main(s16, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801059A0_opdueltutorial);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80105B54_opdueltutorial);
@@ -28,7 +31,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80105CD4_opd
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80105E38_opdueltutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80106000_opdueltutorial);
+s16 func_80106000_opdueltutorial(s16 model, s32 dataNum, char *name) {
+    void *data = DataRead(dataNum);
+    s32 anim;
+    s16 motion;
+
+    anim = HmfAnimCreate(HmfModelData[model].hmf, data, 0, name);
+    D_80108C44_opdueltutorial = anim;
+    func_80032FC0_main(anim, 1, 1);
+    DataClose(data);
+    motion = D_800D1714_main[(s16)anim].unk_00;
+    D_80108C46_opdueltutorial = func_80032694_main(HmfModelData[model].hmf, anim, 0, name);
+    func_8001C448_main(model);
+    return motion;
+}
 
 void func_8010610C_opdueltutorial(s16 model, s16 motion) {
     MotionLinkWork *work;
