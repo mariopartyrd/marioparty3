@@ -2,6 +2,7 @@
 #include "../ovl_81_name/ovl_81.h"
 
 extern Process *D_80108934_opdueltutorial;
+extern s32 D_80108930_opdueltutorial;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801059A0_opdueltutorial);
 
@@ -29,7 +30,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80106BF0_opd
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80108774_opdueltutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801087B4_opdueltutorial);
+void func_801087B4_opdueltutorial(void) {
+    if (WipeStatGet() == 0) {
+        func_80108908_opdueltutorial();
+        func_80108880_opdueltutorial();
+        func_8005F524_main();
+        if (D_80108930_opdueltutorial != 0) {
+            func_800F64FC_name_81();
+        }
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80108810_opdueltutorial);
 
