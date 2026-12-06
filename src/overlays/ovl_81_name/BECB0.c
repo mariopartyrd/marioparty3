@@ -63,7 +63,13 @@ f32 func_800D76D0_name_81(Vec *arg0) {
     return -1.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7828_name_81);
+void func_800D7828_name_81(Vec *vec) {
+    if ((vec->x == 0.0f) && (vec->y == 0.0f) && (vec->z == 0.0f)) {
+        vec->z = 1.0f;
+    }
+
+    HuVecNormalize3F(vec);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7898_name_81);
 
