@@ -1,6 +1,18 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/contpfs", __osSumcalc);
+u16 __osSumcalc(u8 *ptr, int length) {
+    int i;
+    u32 sum;
+    u8 *tmp;
+
+    sum = 0;
+    tmp = ptr;
+    for (i = 0; i < length; i++) {
+        sum += *tmp;
+        tmp++;
+    }
+    return sum & 0xFFFF;
+}
 
 s32 __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum) {
     u16 data = 0;
