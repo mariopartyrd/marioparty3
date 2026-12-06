@@ -26,6 +26,8 @@ void func_800F3C98_name_81(s32, s32, s32);
 
 s32 func_800EF7D4_name_81(Object *arg0);
 
+extern UnkBoard D_80105560_name_81[16];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -142,7 +144,18 @@ void func_800EF800_name_81(Object *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF840_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF880_name_81);
+void func_800EF880_name_81(void) {
+    UnkBoard *temp_s1;
+    s32 i;
+
+    for (i = 0; i < ARRAY_COUNT(D_80105560_name_81); i++) {
+        temp_s1 = &D_80105560_name_81[i];
+        if (temp_s1->unk_08 != NULL) {
+            omDelObj(temp_s1->unk_08);
+            temp_s1->unk_08 = NULL;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF8EC_name_81);
 
