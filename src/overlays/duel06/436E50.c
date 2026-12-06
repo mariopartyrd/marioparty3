@@ -39,6 +39,10 @@ extern Object *D_80114D58_duel06;
 void func_8001C814_main(s16, s16, s16);
 void func_8001C92C_main(s16, f32);
 
+extern Object *D_80114D60_duel06;
+void func_8001C814_main(s16, s16, s16);
+void func_8001C92C_main(s16, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_801059D0_duel06);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80105A58_duel06);
@@ -222,7 +226,10 @@ void func_8010E8E0_duel06(void) {
     omAddPrcObj(func_8010E7C8_duel06, 10, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010E90C_duel06);
+void func_8010E90C_duel06(void) {
+    func_8001C814_main(D_80114D60_duel06->omObj1->model[0], 1, 4);
+    func_8001C92C_main(D_80114D60_duel06->omObj1->model[0], 1.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010E95C_duel06);
 
