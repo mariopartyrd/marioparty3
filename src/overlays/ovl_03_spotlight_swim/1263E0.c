@@ -47,6 +47,9 @@ extern CoconutConkWork D_8010D480_spotlight_swim[50];
 extern omObjData *D_8010D504_spotlight_swim;
 void func_80106350_spotlight_swim(omObjData *);
 
+extern omObjData *D_8010DCC0_spotlight_swim;
+void func_801065C4_spotlight_swim(omObjData *);
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -143,7 +146,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_801065C4_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106754_spotlight_swim);
+void func_80106754_spotlight_swim(void) {
+    D_8010DCC0_spotlight_swim = omAddObj(1200, 5, 3, -1, func_801065C4_spotlight_swim);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106790_spotlight_swim);
 
