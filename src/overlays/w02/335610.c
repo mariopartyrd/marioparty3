@@ -18,6 +18,7 @@ extern s32 D_8011D958_w02;
 extern s16 D_8011ED00_w02;
 extern omObjData *D_8011ED04_w02;
 extern Object *D_8011C8E0_w02;
+extern Object *D_8011C8DC_w02;
 
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
@@ -199,7 +200,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010865C_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801086DC_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108754_w02);
+void func_80108754_w02(void) {
+    Object *temp_v0;
+    SpaceData *temp_s1;
+
+    temp_s1 = MBMasuGet(0x81);
+    temp_v0 = MBModelFileCreate(0x13016D, -1, 0.8f, 0.0f, NULL);
+    MBModelTempAllocFree(temp_v0);
+    D_8011C8DC_w02 = temp_v0;
+    temp_v0->flags |= 2;
+    temp_v0->rot.x = sindf(-138.0f);
+    temp_v0->rot.z = cosdf(-138.0f);
+    HuVecCopy3F(&temp_v0->coords, &temp_s1->coords);
+}
 
 void func_801087F8_w02(void) {
     Object *temp_v0;
