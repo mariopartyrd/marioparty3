@@ -8,6 +8,7 @@ extern s8 D_8010FEC8_chancetime;
 extern s8 D_8010FEC9_chancetime;
 extern s32 D_8010FEC4_chancetime;
 extern void (*D_80110084_chancetime)();
+extern s32 D_8010FC1C_chancetime;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010BF80_chancetime);
 
@@ -79,7 +80,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DFA4_chancet
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E1E0_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E210_chancetime);
+void func_8010E210_chancetime(void) {
+    s32 temp_v0;
+
+    temp_v0 = D_8010FC1C_chancetime + 1;
+    D_8010FC1C_chancetime = temp_v0;
+    if (temp_v0 >= 0xA) {
+        D_8010FC14_chancetime = 1;
+        D_8010FC1C_chancetime = 0;
+        D_80110084_chancetime = func_8010DF70_chancetime;
+    }
+}
 
 s32 func_8010E258_chancetime(void) {
     return D_8010FC14_chancetime;
