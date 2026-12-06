@@ -2,6 +2,8 @@
 
 extern u32 D_8010C800_crowd_cover;
 
+void func_80107E40_crowd_cover(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105B58_crowd_cover);
@@ -58,7 +60,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107C5C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107CE0_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107E0C_crowd_cover);
+void func_80107E0C_crowd_cover(void) {
+    omAddObj(3, 11, 50, -1, func_80107E40_crowd_cover);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CC70_crowd_cover);
 
