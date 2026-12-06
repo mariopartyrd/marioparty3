@@ -16,7 +16,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80105BDC_mstory5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80105CCC_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80105D4C_mstory5);
+void func_80105D4C_mstory5(void) {
+    func_8001C814_main(D_801151B2_mstory5, 4, 0);
+    func_8001C814_main(D_801151B2_mstory5, 1, 0);
+    func_8001C6A8_main((s32)D_801151B2_mstory5, 0.0f);
+    HuAudFXPlay(0x216);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80105DA0_mstory5);
 
