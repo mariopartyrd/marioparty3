@@ -1,5 +1,13 @@
 #include "common.h"
 
+typedef struct {
+    /* 0x00 */ char unk00[0x2C];
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ char unk30[0xC];
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ f32 unk40;
+} func_80108454_bounce_n_trounce_ObjData;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801059A0_bounce_n_trounce);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80105C84_bounce_n_trounce);
@@ -35,7 +43,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108398_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108454_bounce_n_trounce);
+void func_80108454_bounce_n_trounce(omObjData *arg0, s32 arg1) {
+    func_80108454_bounce_n_trounce_ObjData *temp_data = arg0->data;
+
+    temp_data->unk2C = arg1;
+    temp_data->unk3C = 0;
+    temp_data->unk40 = arg0->trans.y;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010846C_bounce_n_trounce);
 
