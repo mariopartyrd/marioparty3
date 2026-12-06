@@ -74,7 +74,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80109044
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801090CC_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801091FC_crowd_cover);
+s16 func_801091FC_crowd_cover(s32 arg0) {
+    s16 temp_s0;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s0 = func_80055810_main(temp_v0);
+    DataClose(temp_v0);
+    return temp_s0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80109244_crowd_cover);
 
