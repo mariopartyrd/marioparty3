@@ -22,6 +22,9 @@ void func_80032FC0_main(s16, s32, s32);
 
 extern s32 D_8010D680_duelresult[6];
 
+void func_8010A978_duelresult();
+void func_80007EC0_main(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_801059A0_duelresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80105B60_duelresult);
@@ -118,7 +121,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010A938_duelres
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010A978_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010AA9C_duelresult);
+void func_8010AA9C_duelresult(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeCreateOut(2, 20);
+        func_80007EC0_main(40);
+        obj->func = func_8010A978_duelresult;
+    }
+}
 
 void func_8010AAE8_duelresult() {
     func_800D7EB8_name_81();
