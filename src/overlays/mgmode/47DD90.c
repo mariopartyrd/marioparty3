@@ -2,6 +2,9 @@
 #include "malloc.h"
 #include "mallocblock.h"
 
+extern u8 D_80105630_name_81;
+extern s32 D_80105444_name_81[];
+
 typedef struct {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
@@ -29,6 +32,8 @@ extern s16 D_8011A3E0_mgmode;
 extern s16 D_8011B668_mgmode;
 extern s16 D_8011B66A_mgmode;
 extern s16 D_8011B66E_mgmode;
+extern s16 D_8011A3F8_mgmode[];
+extern u8 D_8011B630_mgmode[];
 
 s16 func_80116B20_mgmode(void) {
     s16 sprGrp;
@@ -263,7 +268,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118678_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118888_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801188A4_mgmode);
+void func_801188A4_mgmode(s16 arg0) {
+    D_8011A3F8_mgmode[arg0] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801188BC_mgmode);
 
