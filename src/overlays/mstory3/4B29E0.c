@@ -8,6 +8,8 @@ extern s16 D_80115B96_mstory3;
 
 void func_80105C1C_mstory3(void);
 
+void func_80106DE0_mstory3(s32, s32, s32, s32);
+
 void func_801059A0_mstory3(void) {
     func_80105C1C_mstory3();
 }
@@ -97,7 +99,9 @@ void func_80106CE8_mstory3(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80106CF0_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80106DC4_mstory3);
+void func_80106DC4_mstory3(s32 arg0, s32 arg1, s32 arg2) {
+    func_80106DE0_mstory3(arg0, arg1, arg2, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80106DE0_mstory3);
 
