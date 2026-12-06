@@ -76,6 +76,8 @@ void func_8000BBFC_main(u16, s16);
 
 void func_8000BC48_main(u16, u16);
 
+void func_8000BC88_main(u16, u16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -187,7 +189,9 @@ void opSprAttrSet(s32 arg0, u16 arg1) {
     func_8000BC48_main(D_80114EB0_opening[arg0].unk_00, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprAttrReset);
+void opSprAttrReset(s32 arg0, u16 arg1) {
+    func_8000BC88_main(D_80114EB0_opening[arg0].unk_00, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80106734_opening);
 
