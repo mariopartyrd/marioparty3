@@ -28,11 +28,12 @@ extern UnkStruct_800D1714 *D_800D1714_main;
 extern UnkStruct_800D408C *D_800D408C_main;
 
 typedef struct {
-    /* 0x00 */ char unk00[0x20];
+    /* 0x00 */ char unk00[0x1E];
+    /* 0x1E */ s16 unk1E;
     /* 0x20 */ s16 unk20;
     /* 0x22 */ char unk22[2];
     /* 0x24 */ s32 unk24;
-    /* 0x28 */ char unk28[4];
+    /* 0x28 */ u16 *unk28;
 } UnkStruct_800CD2F8;
 
 extern UnkStruct_800CD2F8 *D_800CD2F8_main;
@@ -130,7 +131,21 @@ void func_80032104_main(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80032194_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_800321B8_main);
+void func_800321B8_main(u8 *p, s32 arg1, UnkStruct_800CD2F8 *out) {
+    s16 count;
+    u16 *pal;
+    s16 i;
+
+    p += 0xA;
+    count = (p[0] << 8) + p[1];
+    out->unk28 = HuMemAllocTag(count * 2, 0x3A98);
+    out->unk1E = count;
+    p += 2;
+    pal = out->unk28;
+    for (i = 0; i < count; i++) {
+        pal[i] = ((p[i * 4] & 0xF8) << 8) + ((p[i * 4 + 1] & 0xF8) << 3) + ((p[i * 4 + 2] & 0xF8) >> 2) + (p[i * 4 + 3] >= 0x80 ? 1 : 0);
+    }
+}
 
 void func_800322AC_main(HmfData_Unk84_Entry2 *arg0) {
     HmfData *hmf;
