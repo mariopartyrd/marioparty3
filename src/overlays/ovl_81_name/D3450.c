@@ -5,6 +5,9 @@ void func_800EB680_name_81(s16 playerNo, s16 spaceIdx, Vec *out);
 
 GW_PLAYER *MBDGetPlayerStruct(s32 playerNo);
 
+f32 func_800D7CEC_name_81(Vec *vec_1, Vec *vec_2);
+f32 func_800D76D0_name_81(Vec *arg0);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB680_name_81);
 
 void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
@@ -37,7 +40,17 @@ void func_800EB7D8_name_81(s16 playerNo) {
     func_800EB7BC_name_81(&MBDGetPlayerStruct(playerNo)->player_obj->rot);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB804_name_81);
+void func_800EB804_name_81(Object *obj) {
+    Vec sp10;
+    Vec sp20;
+
+    HuVecSubtract(&sp10, &gCameraList->pos, &obj->coords);
+    HuVecCopyXYZ(&sp20, sp10.x, 0.0f, sp10.z);
+    obj->omObj1->rot.x = -func_800D7CEC_name_81(&sp10, &sp20);
+    func_800EB708_name_81(&obj->coords, &gCameraList->pos, &sp10);
+    obj->omObj1->rot.y = func_800D76D0_name_81(&sp10);
+    obj->omObj1->rot.z = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB8B0_name_81);
 
