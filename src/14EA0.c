@@ -64,7 +64,11 @@ void func_80014714_main(s16 arg0, s16 arg1) {
     D_800CBB60_main[arg0].unk04 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001473C_main);
+void func_8001473C_main(s16 arg0, s16 arg1) {
+    D_800CBB60_main[arg0].unk06 = arg1;
+    D_800CBB60_main[arg0].unk04 = 0;
+    D_800CBB60_main[arg0].unk08 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001476C_main);
 
