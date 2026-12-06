@@ -90,4 +90,6 @@ s16 func_80109FAC_locked_out(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109FF4_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_8010A0BC_locked_out);
+HuSprite_Unk84_Unk00_Struct *func_8010A0BC_locked_out(s16 sprite, s16 index) {
+    return &func_80055194_main(sprite)->unk00[index];
+}
