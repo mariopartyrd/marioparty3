@@ -25,7 +25,10 @@ typedef struct UnkModeSel3 {
 typedef struct UnkModeSel4 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
-    /* 0x04 */ char unk_04[0x28];
+    /* 0x04 */ char unk_04[0xC];
+    /* 0x10 */ Vec scale;
+    /* 0x1C */ Vec rot;
+    /* 0x28 */ char unk_28[4];
 } UnkModeSel4; // sizeof 0x2C
 
 extern UnkModeSel1 D_8010F710_modesel[];
@@ -54,6 +57,8 @@ void func_80106194_modesel(s32, s32);
 
 void func_80105E38_modesel(void);
 void func_80105D78_modesel(s32);
+
+void func_8000BB54_main(u16);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
@@ -111,7 +116,9 @@ void func_80105F20_modesel(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105F4C_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105F84_modesel);
+void func_80105F84_modesel(s32 arg0) {
+    func_8000BB54_main(D_8010F710_modesel[arg0].unk_00);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105FB4_modesel);
 
