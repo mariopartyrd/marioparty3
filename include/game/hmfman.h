@@ -21,7 +21,8 @@ typedef struct {
     char unk00[0x20];
     s16 unk20;
     s16 unk22;
-    char unk24[4];
+    char unk24[2];
+    s16 unk26;
     s16 unk28;
     s16 unk2A;
     char unk2C[0x24];

@@ -8,6 +8,7 @@ extern s16 D_800CDD6A_main;
 extern u16 D_800D5204_main;
 extern f32 D_800D2120_main;
 extern s16 D_800A1160_main;
+s32 func_80011460_main(const char *arg0);
 void func_80030030_main(f32 arg0);
 void func_80089980_main(Mtx *, Mtx *);
 void func_80024DF0_main(s32, s16, Mtx *, Mtx *);
@@ -234,7 +235,21 @@ void func_8002C520_main(UnkStruct_8002CAE4 *arg0, s16 arg1, f32 (*arg2)[4]) {
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002C5B8_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002C834_main);
+s16 func_8002C834_main(HmfData *hmf, const char *name) {
+    s16 id = func_80011460_main(name);
+    s16 i;
+
+    for (i = 0; i < hmf->unk10; i++) {
+        if (hmf->unk60[i].unk26 == id && strcmp(hmf->unk60[i].unk00, name) == 0) {
+            break;
+        }
+    }
+    if (i == hmf->unk10) {
+        osSyncPrintf("Can't find ObjName %s\n", name);
+        return -1;
+    }
+    return i;
+}
 
 void func_8002C914_main(HmfData *hmf, const char *name, s32 arg2) {
     s16 index = func_8002C834_main(hmf, name);
