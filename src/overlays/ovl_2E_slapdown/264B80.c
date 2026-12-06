@@ -54,6 +54,8 @@ extern CoconutConkWork D_8010AAB0_slapdown[50];
 
 void func_80106608_slapdown(omObjData *);
 
+void func_8010820C_slapdown(omObjData *);
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -172,7 +174,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801080FC_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010820C_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108340_slapdown);
+void func_80108340_slapdown(void) {
+    omObjData *obj = omAddObj(150, 1, 0, -1, func_8010820C_slapdown);
+
+    obj->work[0] = 0;
+    D_8010AAB0_slapdown[1].obj = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108380_slapdown);
 
