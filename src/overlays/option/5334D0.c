@@ -455,7 +455,13 @@ void func_80110440_option(s32 arg0) {
     func_80110298_option(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011046C_option);
+void func_8011046C_option(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        func_80110440_option(i);
+    }
+}
 
 void func_801104A4_option(s32 arg0) {
     func_8000BB54_main(D_801147F0_option[arg0].unk_00);
