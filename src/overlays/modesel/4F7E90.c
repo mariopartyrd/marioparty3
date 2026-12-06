@@ -222,7 +222,12 @@ s16 func_801064B0_modesel(s32 arg0) {
     return D_8010FE90_modesel[arg0].unk_02;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801064D4_modesel);
+void func_801064D4_modesel(s32 arg0, f32 x, f32 y, f32 z) {
+    D_8010FE90_modesel[arg0].rot.x = x;
+    D_8010FE90_modesel[arg0].rot.y = y;
+    D_8010FE90_modesel[arg0].rot.z = z;
+    Hu3DModelRotSet(D_8010FE90_modesel[arg0].unk_00, x, y, z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010653C_modesel);
 
