@@ -300,6 +300,33 @@ void func_800D79D0_name_81(Vec *arg0, f32 arg1) {
     arg0->y = ((cosdf(arg1) * sp10.y) + (sindf(arg1) * sp10.x));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7A6C_name_81);
+void func_800D7A6C_name_81(Vec *arg0, Vec *arg1, f32 arg2) {
+    Vec origPos;
+    f32 temp_f2; // should be fs4
+    f32 temp_f3; // should be fs1
+    f32 temp_f4; // should be fs2
+    f32 temp_f5; // should be fs3
+    f32 temp_f0;
+
+    // Store original vector
+    origPos.x = arg0->x;
+    origPos.y = arg0->y;
+    origPos.z = arg0->z;
+
+    // Normalize the rotation axis
+    func_800D7828_name_81(arg1);
+
+    arg0->x = ((arg1->x * arg1->x + (1.0f - arg1->x * arg1->x) * cosdf(arg2)) * origPos.x) +
+              ((arg1->x * arg1->y * (1.0f - cosdf(arg2)) - sindf(arg2) * arg1->z) * origPos.y) +
+              ((arg1->x * arg1->z * (1.0f - cosdf(arg2)) + sindf(arg2) * arg1->y) * origPos.z);
+
+    arg0->y = ((arg1->x * arg1->y * (1.0f - cosdf(arg2)) + sindf(arg2) * arg1->z) * origPos.x) +
+              ((arg1->y * arg1->y + (1.0f - arg1->y * arg1->y) * cosdf(arg2)) * origPos.y) +
+              ((arg1->y * arg1->z * (1.0f - cosdf(arg2)) - sindf(arg2) * arg1->x) * origPos.z);
+
+    arg0->z = ((arg1->x * arg1->z * (1.0f - cosdf(arg2)) - sindf(arg2) * arg1->y) * origPos.x) +
+              ((arg1->y * arg1->z * (1.0f - cosdf(arg2)) + sindf(arg2) * arg1->x) * origPos.y) +
+              ((arg1->z * arg1->z + (1.0f - arg1->z * arg1->z) * cosdf(arg2)) * origPos.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7CEC_name_81);
