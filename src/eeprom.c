@@ -142,7 +142,12 @@ void WriteEepromBox(s8 saveFileIndex) {
 
 INCLUDE_ASM("asm/nonmatchings/eeprom", func_8000C6C0_main);
 
-INCLUDE_ASM("asm/nonmatchings/eeprom", _ReadEeprom);
+s32 _ReadEeprom(EepData *arg0) {
+    if (osEepromLongRead(&D_800CE1A0_main, arg0->eepFileOffset >> 3, arg0->eepromBuffer, (u16)((arg0->size + (arg0->eepFileOffset & 7) + 7) & ~7)) != 0) {
+        return 2;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/eeprom", ReadEepromBox);
 
