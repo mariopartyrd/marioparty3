@@ -8,6 +8,11 @@ void func_800F26E8_shared_board(void);
 void func_800EE700_shared_board(void);
 void func_800F2A20_shared_board(void);
 
+void func_800F2A34_shared_board(void);
+void func_800EE740_shared_board(void);
+void func_800F27C4_shared_board(void);
+void MBModelClose(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801059A0_opboardtutorial);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80105AFC_opboardtutorial);
@@ -59,7 +64,12 @@ void func_801074E8_opboardtutorial(void) {
     func_800F2A20_shared_board();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_8010751C_opboardtutorial);
+void func_8010751C_opboardtutorial(void) {
+    func_800F2A34_shared_board();
+    func_800EE740_shared_board();
+    func_800F27C4_shared_board();
+    MBModelClose();
+}
 
 void func_80107550_opboardtutorial(void) {
     Hu3DCamInit(1);
