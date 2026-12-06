@@ -111,6 +111,13 @@ void func_800F3880_name_81(s32, s16, s32);
 void func_8004ACE0_main(s32, s16);
 void func_800EFABC_name_81(void *);
 
+Process *func_800EE40C_name_81(s32);
+Process *func_800E4A74_name_81(s32);
+void func_800D8F3C_name_81(Object *);
+Object *MBDGetPlayerPartnerRef(s32, s32);
+void Duel_PowerUpPartners(s32);
+void Duel_PowerDownPartners(s32);
+
 void func_801059D0_duel02(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -510,7 +517,49 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8011260C_duel02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8011268C_duel02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80112A08_duel02);
+void func_80112A08_duel02(void) {
+    GW_SYSTEM *system = &GwSystem;
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    void *window;
+    Object *partners[2];
+
+    func_800EDD50_name_81(&player->player_obj->coords);
+    func_800EE0F4_name_81(1);
+    func_800EDF48_name_81();
+    HuAudFXPlay(0x1F6);
+    window = func_800FFC2C_name_81(-1, 0, 5);
+    func_800EE74C_name_81(0);
+    func_800FFCCC_name_81(window);
+    func_800EDF78_name_81();
+    HuPrcChildLink(HuPrcCurrentGet(), func_800EE40C_name_81(2));
+    partners[0] = NULL;
+    partners[1] = NULL;
+    if (player->stats.partners.frontID != -1) {
+        partners[0] = func_800D8010_name_81(0x38, 0);
+        func_800D8944_name_81(partners[0]);
+        HuVecCopy3F(&partners[0]->coords, &MBDGetPlayerPartnerRef(system->current_player_index, 0)->coords);
+        func_8001C814_main(partners[0]->omObj1->model[0], 2, 0);
+    }
+    if (player->stats.partners.backID != -1) {
+        partners[1] = func_800D8010_name_81(0x38, 0);
+        func_800D8944_name_81(partners[1]);
+        HuVecCopy3F(&partners[1]->coords, &MBDGetPlayerPartnerRef(system->current_player_index, 1)->coords);
+        func_8001C814_main(partners[1]->omObj1->model[0], 2, 0);
+    }
+    HuAudFXPlay(0x1FA);
+    if (partners[0] != NULL) {
+        func_800EFABC_name_81(partners[0]);
+        func_800D8F3C_name_81(partners[0]);
+    }
+    if (partners[1] != NULL) {
+        func_800EFABC_name_81(partners[1]);
+        func_800D8F3C_name_81(partners[1]);
+    }
+    Duel_PowerUpPartners(system->current_player_index);
+    HuPrcChildLink(HuPrcCurrentGet(), func_800E4A74_name_81(0));
+    HuPrcChildWait();
+    func_800EDDBC_name_81();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80112BF4_duel02);
 
