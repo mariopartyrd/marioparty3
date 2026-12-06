@@ -47,6 +47,8 @@ extern s16 D_8010124A_name_81;
 
 void func_800E4EAC_name_81(UnkMBGuideData *arg0, s16 arg1, s16 arg2);
 
+static s32 func_800F21CC_name_81(s16 arg0);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -493,7 +495,45 @@ void func_800F2238_name_81(GW_PLAYER *arg0, s16 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F22E8_name_81);
+s32 func_800F22E8_name_81(GW_PLAYER *arg0, s16 arg1) {
+    s32 count;
+    s32 port;
+    u32 i;
+
+    if (func_800F37B8_name_81(arg0->turn) != 0) {
+        count = 4;
+        if (arg1 > 0) {
+            port = 0;
+        } else {
+            port = 3;
+        }
+        for (; count != 0; count--) {
+            if ((func_800F21CC_name_81(port) == 0) &&
+                (CheckControllerRead(port) != 0)) {
+                return port;
+            }
+            port += arg1;
+        }
+        return 4;
+    }
+
+    // TODO: reg alloc hack
+    port = (arg1 - 1) >= 0;
+    if (port) {
+        i = arg0->pad + 1;
+    } else {
+        i = arg0->pad - 1;
+    }
+
+    for (; i < 4; i += arg1) {
+        if ((func_800F21CC_name_81(i) == 0)) {
+            if (CheckControllerRead(i) != 0) {
+                return i;
+            }
+        }
+    }
+    return 4;
+}
 
 void func_800F23FC_name_81(s16 arg0) {
     D_801053F4_name_81 = arg0;
