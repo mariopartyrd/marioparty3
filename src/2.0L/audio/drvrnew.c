@@ -30,6 +30,11 @@ void func_80073B10_main(UnkAudioBus *m, void *sources, s32 maxSources) {
     m->sources = sources;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/drvrnew", func_80073B6C_main);
+void func_80073B6C_main(UnkAudioBus *m, void *sources, s32 maxSources) {
+    func_80075B00_main(m, func_80075B20_main, func_80075C60_main, 7);
+    m->sourceCount = 0;
+    m->maxSources = maxSources;
+    m->sources = sources;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/drvrnew", func_80073BC8_main);
