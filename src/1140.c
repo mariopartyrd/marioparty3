@@ -583,7 +583,21 @@ void func_80006CD4_main(s32 voiceSlot, s32 cmdType, s32 cmdArg) {
     osSetIntMask(temp_s3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80006D80_main);
+void func_80006D80_main(s32 voiceSlot, s32 cmdType, f32 cmdArg) {
+    u32 mask;
+    AudioCmd *cmd;
+
+    mask = osSetIntMask(1);
+    cmd = &D_800A97BC_main->cmds[D_800A97BC_main->unk38];
+    cmd->cmdType = cmdType;
+    cmd->voiceSlot = voiceSlot;
+    cmd->cmdArg.f = cmdArg;
+    if (++D_800A97BC_main->unk38 >= 128) {
+        func_80001134_main(0, 0x200);
+        D_800A97BC_main->unk38 = 0;
+    }
+    osSetIntMask(mask);
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80006E30_main);
 
