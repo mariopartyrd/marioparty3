@@ -6,6 +6,10 @@ void func_80108B38_duelresult2(omObjData *);
 
 void func_80108BCC_duelresult2(void);
 
+void func_800D7EB8_name_81(void);
+void func_800F3F4C_name_81(void);
+void func_800F4300_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801059A0_duelresult2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80105A8C_duelresult2);
@@ -61,7 +65,11 @@ void func_80108B7C_duelresult2(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80108BA0_duelresult2);
+void func_80108BA0_duelresult2(void) {
+    func_800D7EB8_name_81();
+    func_800F3F4C_name_81();
+    func_800F4300_name_81();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80108BCC_duelresult2);
 
