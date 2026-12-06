@@ -31,6 +31,9 @@ void func_80033970_main(HmfData *);
 extern s16 D_8010EB74_boardresult;
 void func_80032FC0_main(s16, s32, s32);
 
+void func_80105BD8_boardresult(void);
+void func_80109754_boardresult(void);
+
 void func_801059A0_boardresult(void) {
     s32 i;
     u32 j;
@@ -149,7 +152,14 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult/3B9670", D_8010EAB0_boardr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80109754_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010BA98_boardresult);
+void func_8010BA98_boardresult(void) {
+    func_80105BD8_boardresult();
+    func_80109754_boardresult();
+    D_800D530C_main = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010BAD8_boardresult);
 
