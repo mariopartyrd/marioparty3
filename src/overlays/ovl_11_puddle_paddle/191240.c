@@ -235,7 +235,12 @@ u8 func_80110524_puddle_paddle(f32 *out, u8 *timer, f32 start, f32 end, f32 dura
     return FALSE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8011059C_puddle_paddle);
+f32 func_8011059C_puddle_paddle(f32 t, f32 p0, f32 p1, f32 p2) {
+    if (t > 1.0f) {
+        t = 1.0f;
+    }
+    return (1.0f - t) * (1.0f - t) * p0 + 2.0f * (1.0f - t) * t * p1 + t * t * p2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110608_puddle_paddle);
 
