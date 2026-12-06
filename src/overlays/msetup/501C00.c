@@ -104,7 +104,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107E48_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107ECC_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107F88_msetup);
+void func_80107F88_msetup(s32 arg0, s32 arg1, s16 arg2) {
+    if (arg2 == 0x31) {
+        HuAudSeqPlay(9);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107FB4_msetup);
 
