@@ -334,7 +334,13 @@ f32 func_80111DF8_stardust_battle(f32 arg0, f32 arg1, f32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80111E10_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80111E70_stardust_battle);
+void func_80111E70_stardust_battle(f32 *from, f32 *to, f32 *out, f32 t) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        out[i] = from[i] + t * (to[i] - from[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80111EB8_stardust_battle);
 
