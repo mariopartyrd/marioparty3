@@ -1,12 +1,24 @@
 #include "common.h"
 
+extern s16 D_8010A286_water_whirled;
+extern s32 D_8010A288_water_whirled;
+extern s8 D_8010A28B_water_whirled;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80105D64_water_whirled);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80105EA0_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010616C_water_whirled);
+void func_8010616C_water_whirled(void) {
+    if (D_8010A288_water_whirled != 0) {
+        D_8010A288_water_whirled = (s32)((f32)D_8010A288_water_whirled * 0.75f);
+        func_8004AAD0_main(D_8010A286_water_whirled, D_8010A28B_water_whirled);
+    }
+    if (WipeStatGet() == 0) {
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801061E4_water_whirled);
 
