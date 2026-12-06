@@ -95,6 +95,9 @@ extern Object *D_80117638_duel02[];
 
 void func_8010E958_duel02(s16);
 
+void func_800F38DC_name_81(s32, s32, s32);
+void func_801100A8_duel02(s32);
+
 void func_801059D0_duel02(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -408,7 +411,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010F9DC_duel02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_801100A8_duel02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80110BBC_duel02);
+void func_80110BBC_duel02(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+
+    if ((s16)MBDGetCurrentPlayerIndex() == 0 && !(player->rev & 4)) {
+        func_800F38DC_name_81(-1, -1, 2);
+        func_801100A8_duel02(0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80110C18_duel02);
 
