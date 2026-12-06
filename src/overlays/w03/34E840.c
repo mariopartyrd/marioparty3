@@ -162,6 +162,11 @@ typedef struct UnkChillyWaters {
 } UnkChillyWaters; // sizeof 0x20
 void func_8010F2BC_w03(omObjData *);
 
+s16 MBComTreeExec(void *);
+extern s32 D_8011E7A8_w03;
+extern s32 D_8011D0D0_w03;
+extern void *D_8011E8FC_w03[];
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1671,4 +1676,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011B71C_w03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011BD24_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011C088_w03);
+s32 func_8011C088_w03(void) {
+    if (D_8011E7A8_w03 != 0) {
+        D_8011E7A8_w03 = 0;
+        return 2;
+    }
+    return MBComTreeExec(D_8011E8FC_w03[D_8011D0D0_w03]) + 1;
+}
