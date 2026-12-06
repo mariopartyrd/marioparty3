@@ -29,7 +29,9 @@ void func_800DD2BC_name_81(s16 arg0) {
     func_8001ACDC_main(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD2DC_name_81);
+void func_800DD2DC_name_81(s16 model, Vec *pos) {
+    Hu3DModelPosSet(model, pos->x, pos->y, pos->z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD30C_name_81);
 
