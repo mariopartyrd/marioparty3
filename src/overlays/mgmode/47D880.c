@@ -21,7 +21,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116794_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_801168E0_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116968_mgmode);
+void func_80116968_mgmode(MgmodeSprEntry *entries, s16 index, s16 x, s16 y) {
+    func_8000BBD4_main(entries[index].unk_02, x, y);
+}
 
 void func_801169A0_mgmode(UnkMgMode4 *arg0, s16 arg1) {
     func_8000BB54_main(arg0[arg1].unk_02);
