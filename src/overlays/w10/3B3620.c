@@ -14,6 +14,9 @@ void func_800FF840_shared_board(Vec *);
 extern Object *D_8010BA68_w10;
 extern Object *D_8010BA6C_w10;
 
+extern Object *D_8010BA70_w10;
+extern Object *D_8010BA74_w10;
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -136,7 +139,11 @@ void func_80107350_w10(omObjData *arg0) {
     arg0->rot.x += 3.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801073C8_w10);
+void func_801073C8_w10(omObjData *arg0) {
+    D_8010BA70_w10->coords.y = sindf(arg0->rot.x) * 3.0f;
+    D_8010BA74_w10->coords.y = sindf(arg0->rot.x) * 3.0f;
+    arg0->rot.x += 10.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107444_w10);
 
