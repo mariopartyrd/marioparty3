@@ -1,6 +1,8 @@
 #include "common.h"
 
 extern omObjData *D_8011B4FC_duel04;
+extern void *D_80119CE0_duel04;
+extern s16 D_80119CE4_duel04;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801059D0_duel04);
 
@@ -136,7 +138,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010E964_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010EA74_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010EA94_duel04);
+void func_8010EA94_duel04(void) {
+    if (D_80119CE0_duel04 != NULL) {
+        DataClose(D_80119CE0_duel04);
+        D_80119CE0_duel04 = NULL;
+    }
+    if (D_80119CE4_duel04 != -1) {
+        func_80033430_main(D_80119CE4_duel04);
+        D_80119CE4_duel04 = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010EAF0_duel04);
 
