@@ -44,6 +44,8 @@ typedef struct SnowmanMoveWork {
 } SnowmanMoveWork;
 void func_800EC11C_name_81(void);
 
+void func_800EC298_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB680_name_81);
 
 void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
@@ -157,7 +159,19 @@ Process *func_800EC1E4_name_81(Vec *arg0, Vec *arg1, Vec *out, f32 speed) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC298_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC36C_name_81);
+Process *func_800EC36C_name_81(Vec *arg0, Vec *arg1, Vec *out, f32 speed) {
+    Process *temp_v0;
+    SnowmanMoveWork *temp_v0_2;
+
+    temp_v0 = omAddPrcObj(func_800EC298_name_81, 0x4002, 0, 0x50);
+    temp_v0_2 = HuMemMemoryAlloc(temp_v0->heap, sizeof(SnowmanMoveWork));
+    temp_v0->user_data = temp_v0_2;
+    temp_v0_2->pos = *arg0;
+    temp_v0_2->dest = *arg1;
+    temp_v0_2->out = out;
+    temp_v0_2->speed = speed;
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC420_name_81);
 
