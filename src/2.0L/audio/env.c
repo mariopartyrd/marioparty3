@@ -1,9 +1,70 @@
 #include "common.h"
 #include "PR/synthInternals.h"
 
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ void *state;
+    /* 0x18 */ s16 pan;
+    /* 0x1A */ s16 volume;
+    /* 0x1C */ s16 cvolL;
+    /* 0x1E */ s16 cvolR;
+    /* 0x20 */ s16 dryamt;
+    /* 0x22 */ s16 wetamt;
+    /* 0x24 */ u16 lratl;
+    /* 0x26 */ s16 lratm;
+    /* 0x28 */ s16 ltgt;
+    /* 0x2A */ u16 rratl;
+    /* 0x2C */ s16 rratm;
+    /* 0x2E */ s16 rtgt;
+    /* 0x30 */ s32 delta;
+    /* 0x34 */ s32 segEnd;
+    /* 0x38 */ s32 first;
+    /* 0x3C */ ALParam *ctrlList;
+    /* 0x40 */ ALParam *ctrlTail;
+    /* 0x44 */ ALFilter **sources;
+    /* 0x48 */ s32 motion;
+} ALEnvMixer;
+
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/env", func_80074B00_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/env", func_80075000_main);
+s32 func_80075000_main(void *filter, s32 paramID, void *param) {
+    ALFilter *f = (ALFilter *)filter;
+    ALEnvMixer *e = (ALEnvMixer *)filter;
+
+    switch (paramID) {
+        case AL_FILTER_ADD_UPDATE:
+            if (e->ctrlTail) {
+                e->ctrlTail->next = (ALParam *)param;
+            } else {
+                e->ctrlList = (ALParam *)param;
+            }
+            e->ctrlTail = (ALParam *)param;
+            break;
+        case AL_FILTER_RESET:
+            e->first = 1;
+            e->motion = AL_STOPPED;
+            e->volume = 1;
+            if (f->source) {
+                (*f->source->setParam)(f->source, AL_FILTER_RESET, param);
+            }
+            break;
+        case AL_FILTER_START:
+            e->motion = AL_PLAYING;
+            if (f->source) {
+                (*f->source->setParam)(f->source, AL_FILTER_START, param);
+            }
+            break;
+        case AL_FILTER_SET_SOURCE:
+            f->source = (ALFilter *)param;
+            break;
+        default:
+            if (f->source) {
+                (*f->source->setParam)(f->source, paramID, param);
+            }
+            break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/env", func_800750D4_main);
 
