@@ -460,7 +460,11 @@ void func_80060848_main() {
     D_800CD2A4_main = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_80060858_main);
+void func_80060858_main(s32 arg0, s16 arg1) {
+    TextWindow *window = &D_800CC69C_main[arg0];
+
+    window->unkA6 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_80060880_main);
 
