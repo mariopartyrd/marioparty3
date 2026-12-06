@@ -169,6 +169,10 @@ extern s32 D_8011E914_w02;
 extern s32 D_8011D594_w02;
 extern void *D_8011EA68_w02[];
 
+extern s32 D_8011EC3C_w02;
+extern s32 D_8011EC40_w02[1];
+void func_80107E34_w02(s16);
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -577,7 +581,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107D88_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107E34_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107F54_w02);
+void func_80107F54_w02(void) {
+    s32 i;
+
+    D_8011EC3C_w02 = 0;
+    for (i = 0; i < 1; i++) {
+        D_8011EC40_w02[i] = 0;
+        func_80107E34_w02(i);
+    }
+}
 
 void func_80107FB0_w02(void) {
     s32 count;
