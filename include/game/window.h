@@ -9,16 +9,7 @@
 #define MAKE_MESSID_PTR(ptr) ((u32)(ptr))
 
 typedef struct TextWindow {
-    /* 0x000 */ u8 unk_00;
-    /* 0x001 */ char pad1[3];                       /* maybe part of unk_00[4]? */
-    /* 0x004 */ s8 unk_04;
-    /* 0x005 */ u8 unk_05;
-    /* 0x006 */ char pad6[0xA];                     /* maybe part of unk_05[0xB]? */
-    /* 0x010 */ u8 unk_10;
-    /* 0x011 */ char pad11[7];                      /* maybe part of unk_10[8]? */
-    /* 0x018 */ s16 unk_18;
-    /* 0x01A */ s16 unk_1A;
-    /* 0x01C */ char pad1C[4];                      /* maybe part of unk_1A[3]? */
+    /* 0x000 */ u16 unk_00[16]; /* palette */
     /* 0x020 */ u8 unk20;
     /* 0x021 */ char pad21[1];
     /* 0x022 */ s8 unk22;
@@ -86,7 +77,7 @@ void func_8005BDFC_main(s16, s32);
 void func_8005BE30_main(s16, s32);
 void func_8005BEE0_main(s16, s16);
 void func_8005C02C_main(s16, s32);
-void func_8005C060_main(s16, s32, s32, s32, s32);
+void func_8005C060_main(s16, u8, u8, u8, u8);
 void func_8005D294_main(s16);
 void func_8005E1A8_main(s16, s16);
 void func_8005F364_main(s16);

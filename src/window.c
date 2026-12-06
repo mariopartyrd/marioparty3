@@ -299,7 +299,17 @@ void func_8005C02C_main(s16 arg0, s32 arg1) {
     window->unk23 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005C060_main);
+void func_8005C060_main(s16 id, u8 idx, u8 r, u8 g, u8 b) {
+    TextWindow *win = &D_800CC69C_main[id];
+    HuSprite *sprite = HuSprGet(win->unk_6C, 1);
+    void *buf;
+
+    win->unk_00[idx + 1] = ((r << 8) & 0xF800) | ((g << 3) & 0x7C0) | ((b >> 2) & 0x3E) | 1;
+    buf = HuMemAlloc(0x20);
+    bcopy(win->unk_00, buf, 0x20);
+    func_80019C00_main(sprite->unk_84->unk0C);
+    sprite->unk_84->unk0C = buf;
+}
 
 void func_8005C154_main(s16 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8005C060_main(arg0, 0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF);
