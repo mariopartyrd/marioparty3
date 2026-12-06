@@ -111,6 +111,8 @@ void func_8000BD94_main(u16, s32, s32);
 
 void func_80107140_opening(s32, s32, s32, s32, s32, s32, s32);
 
+void opEspCreate(s32, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -181,7 +183,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEspCreate);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEspKill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprCreate);
+void opSprCreate(s32 arg0, s32 arg1) {
+    opAnimCreate(arg0, arg1);
+    opEspCreate(arg0, arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprBGCreate);
 
