@@ -27,7 +27,13 @@ void func_80106050_storyresult(void) {
     D_8010A920_storyresult = func_80105F7C_storyresult(D_8010A920_storyresult);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106078_storyresult);
+u32 func_80106078_storyresult(u32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_80105F7C_storyresult(D_8010A920_storyresult);
+    D_8010A920_storyresult = temp_v0;
+    return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801060D0_storyresult);
 
