@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern u32 D_8010AAFC_tidal_toss;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801059A0_tidal_toss);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80105B04_tidal_toss);
@@ -44,7 +46,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A490_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A7E4_tidal_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A7F8_tidal_toss);
+u32 func_8010A7F8_tidal_toss(void) {
+    u32 temp_v0;
+
+    D_8010AAFC_tidal_toss = (D_8010AAFC_tidal_toss * 0x41C64E6D) + 0x3039;
+    temp_v0 = (rand8() & 0xFF) + D_8010AAFC_tidal_toss;
+    D_8010AAFC_tidal_toss = temp_v0;
+    return temp_v0 >> 0x10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A850_tidal_toss);
 
