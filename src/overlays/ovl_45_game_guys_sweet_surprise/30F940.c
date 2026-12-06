@@ -197,7 +197,16 @@ void func_8010B1B4_game_guys_sweet_surprise(s16 arg0) {
     func_800610E0_main(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010B1F4_game_guys_sweet_surprise);
+Vec2f func_8010B1F4_game_guys_sweet_surprise(f32 x, f32 y, f32 z) {
+    Vec pos;
+    Vec2f screen;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+    Hu3DCam3DToScreen(0, &pos, &screen);
+    return screen;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CDEC_game_guys_sweet_surprise);
 
