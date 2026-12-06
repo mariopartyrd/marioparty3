@@ -523,7 +523,12 @@ s16 func_801109D0_option(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801109F4_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110A5C_option);
+void func_80110A5C_option(s32 arg0, f32 x, f32 y, f32 z) {
+    D_80114F70_option[arg0].pos[0] = x;
+    D_80114F70_option[arg0].pos[1] = y;
+    D_80114F70_option[arg0].pos[2] = z;
+    Hu3DModelPosSet(D_80114F70_option[arg0].unk_00, x, y, z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110AD0_option);
 
