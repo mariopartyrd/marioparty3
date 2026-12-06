@@ -32,7 +32,9 @@ void func_80106454_fridged_bridges(s32 arg0) {
     func_8010648C_fridged_bridges(arg0, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80106470_fridged_bridges);
+void func_80106470_fridged_bridges(s32 arg0) {
+    func_8010648C_fridged_bridges(arg0, 3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010648C_fridged_bridges);
 
