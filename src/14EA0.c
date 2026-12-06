@@ -58,7 +58,11 @@ u16 func_80014618_main(s16 arg0, u16 arg1) {
     return id;
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_800146DC_main);
+void func_800146DC_main(s16 arg0, s32 arg1, s32 arg2) {
+    UnkStruct_800CBB60 *p = &D_800CBB60_main[arg0];
+
+    p->unk10 = arg2 | (p->unk10 & ~arg1);
+}
 
 void func_80014714_main(s16 arg0, s16 arg1) {
     D_800CBB60_main[arg0].unk04 = arg1;
