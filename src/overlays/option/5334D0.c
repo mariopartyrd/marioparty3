@@ -10,7 +10,9 @@ extern omObjData *D_80114728_option;
 
 typedef struct UnkOption0C {
     /* 0x00 */ s16 unk_00;
-    /* 0x02 */ char unk_02[0xA];
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ char unk_08[4];
 } UnkOption0C; // sizeof 0xC
 
 typedef struct UnkOption1C {
@@ -794,7 +796,14 @@ s16 func_80111900_option(s32 arg0, s16 arg1, s16 arg2) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801119CC_option);
+void func_801119CC_option(void) {
+    s32 i;
+
+    for (i = 0; i < 32; i++) {
+        D_80115A78_option[i].unk_00 = -1;
+        D_80115A78_option[i].unk_04 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111A10_option);
 
