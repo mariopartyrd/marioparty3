@@ -11,6 +11,9 @@ extern s8 D_800D20A1_main[];
 
 void func_8010FD60_messy_memory(omObjData *obj);
 
+extern omObjData *D_80113A94_messy_memory;
+void func_8010F04C_messy_memory();
+
 void func_801059A0_messy_memory(void) {
     func_80110EC4_messy_memory();
 }
@@ -117,7 +120,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010EF1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F04C_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F15C_messy_memory);
+void func_8010F15C_messy_memory(void) {
+    omObjData *obj = omAddObj(250, 1, 10, -1, func_8010F04C_messy_memory);
+
+    obj->work[0] = 0;
+    D_80113A94_messy_memory = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F19C_messy_memory);
 
