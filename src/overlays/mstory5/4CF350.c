@@ -82,7 +82,9 @@ void func_80106AC8_mstory5(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80106AF4_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80106B30_mstory5);
+s32 func_80106B30_mstory5(s32 arg0) {
+    return -(arg0 == GwStory.unk1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80106B48_mstory5);
 
