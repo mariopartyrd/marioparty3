@@ -62,6 +62,10 @@ void func_80033910_main(HmfData *);
 void func_80033970_main(HmfData *);
 extern MotionLinkWork *D_800D1714_main;
 
+extern u8 D_801092F8_mgresultduel;
+void func_80107B04_mgresultduel(s32);
+void func_80107CA4_mgresultduel(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801059A0_mgresultduel);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F01F0", D_80108EA0_mgresultduel);
@@ -205,7 +209,11 @@ void func_80107AFC_mgresultduel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80107B04_mgresultduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80107C74_mgresultduel);
+void func_80107C74_mgresultduel(s32 arg0, u8 arg1) {
+    D_801092F8_mgresultduel = arg1;
+    func_80107B04_mgresultduel(arg0);
+    D_80109320_mgresultduel = func_80107CA4_mgresultduel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80107CA4_mgresultduel);
 
