@@ -1,6 +1,8 @@
 #include "common.h"
 #include "../ovl_80_shared_board/FA250.h"
 
+s32 func_800329B4_main(void *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801059A0_opboardtutorial);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80105AFC_opboardtutorial);
@@ -13,7 +15,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80105FA8_op
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801060B4_opboardtutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80106184_opboardtutorial);
+s16 func_80106184_opboardtutorial(s32 dirAndFile) {
+    void *data = DataRead(dirAndFile);
+    s16 result = func_800329B4_main(data);
+
+    DataClose(data);
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801061CC_opboardtutorial);
 
