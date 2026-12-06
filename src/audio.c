@@ -72,7 +72,7 @@ s16 D_800A1908_main = 0;
 s16 D_800A190A_main = 0;
 s16 D_800A190C_main = 1;
 s16 D_800A190E_main = 1;
-s16 D_800A1910_main[8] = { 0x0040 }; // single s16 + padding?
+s16 D_800A1910_main = 0x40;
 
 s16 HuAudSeqPlay(s16 musId) {
     if (D_800A1900_main == 0) {
@@ -246,7 +246,7 @@ void func_8004AB0C_main(s16 arg0) {
     s32 i;
 
     if (D_800D6A40_main != 0) {
-        for (i = 0; i < D_800A1910_main[0]; i++) {
+        for (i = 0; i < D_800A1910_main; i++) {
             func_8004AEF0_main(i, arg0);
         }
     }
@@ -334,7 +334,24 @@ void func_8004AEF0_main(s16 arg0, s16 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004AFBC_main);
+void func_8004AFBC_main(s16 arg0) {
+    UnkStruct_800D6A40_5C *p;
+    s32 i;
+
+    if (D_800D6A40_main != NULL) {
+        p = D_800D6A40_main->unk5C;
+        for (i = 0; i < D_800A1910_main; i++) {
+            p->unk10[i] |= 6;
+            if (p->unk10[i] & 1) {
+                p->unk08[i] = p->unk00[i];
+                p->unk0C[i] = p->unk00[i] / arg0;
+            } else {
+                p->unk08[i] = D_800CE218_main[i];
+                p->unk0C[i] = D_800CE218_main[i] / (f32)arg0;
+            }
+        }
+    }
+}
 
 void func_8004B0D4_main(void) {
     UnkStruct_800D6A40_5C *p;
@@ -343,7 +360,7 @@ void func_8004B0D4_main(void) {
 
     if (D_800D6A40_main != NULL) {
         p = D_800D6A40_main->unk5C;
-        for (i = 0; i < D_800A1910_main[0]; i++) {
+        for (i = 0; i < D_800A1910_main; i++) {
             p->unk10[i] &= ~6;
             if (p->unk10[i] & 1) {
                 vol = p->unk00[i];
