@@ -27,4 +27,20 @@ void _bnkfPatchSound(ALSound *s, s32 offset, s32 table) {
     _bnkfPatchWaveTable(s->wavetable, offset, table);
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/bnkf", _bnkfPatchWaveTable);
+void _bnkfPatchWaveTable(ALWaveTable *w, s32 offset, s32 table) {
+    if (w->flags) {
+        return;
+    }
+    w->flags = 1;
+    w->base += table;
+    if (w->type == AL_ADPCM_WAVE) {
+        w->waveInfo.adpcmWave.book = (ALADPCMBook *)((u8 *)w->waveInfo.adpcmWave.book + offset);
+        if (w->waveInfo.adpcmWave.loop) {
+            w->waveInfo.adpcmWave.loop = (ALADPCMloop *)((u8 *)w->waveInfo.adpcmWave.loop + offset);
+        }
+    } else if (w->type == AL_RAW16_WAVE) {
+        if (w->waveInfo.rawWave.loop) {
+            w->waveInfo.rawWave.loop = (ALRawLoop *)((u8 *)w->waveInfo.rawWave.loop + offset);
+        }
+    }
+}
