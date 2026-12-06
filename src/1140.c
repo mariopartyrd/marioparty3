@@ -354,7 +354,14 @@ s32 func_800078CC_main(void) {
     return audio->unk18;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800078F8_main);
+s32 func_800078F8_main(s32 arg0) {
+    UnkAudio *audio = func_8000704C_main();
+
+    if (audio == NULL) {
+        return 0;
+    }
+    return audio->unk08[arg0].unk04;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_8000793C_main);
 
