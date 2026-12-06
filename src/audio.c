@@ -24,6 +24,7 @@ extern s16 D_800D037E_main;
 void func_80003810_main(s8);
 extern u16 D_800A1906_main;
 extern s16 D_800CE218_main[];
+s32 func_8000793C_main(s16);
 void func_80007B28_main(s16, s8);
 void func_80003848_main(s16, s16);
 
@@ -165,7 +166,14 @@ void func_8004AD70_main() {
     func_80007DD8_main(-1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004AD8C_main);
+s16 func_8004AD8C_main(s16 arg0) {
+    s16 ret = func_8000793C_main(arg0);
+
+    if (ret != -1) {
+        func_80007DD8_main(ret);
+    }
+    return ret;
+}
 
 void func_8004ADDC_main(s16 arg0) {
     func_80007C80_main(-1, arg0);
