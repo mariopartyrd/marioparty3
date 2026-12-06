@@ -475,7 +475,14 @@ void func_80110BBC_duel02(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80110C18_duel02);
+void func_80110C18_duel02(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+
+    if ((s16)MBDGetCurrentPlayerIndex() == 1 && !(player->rev & 4)) {
+        func_800F38DC_name_81(-1, -1, 2);
+        func_801100A8_duel02(1);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel02/3EC590", D_80117140_duel02);
 
