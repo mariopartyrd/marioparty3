@@ -31,6 +31,7 @@ extern void *D_8010DC10_inst;
 extern void *D_8010DC14_inst;
 extern void *D_8010DC18_inst;
 extern f32 D_8010D414_inst;
+extern s8 D_8010D4A8_inst;
 
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
@@ -135,7 +136,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80105D9C_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801061EC_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80106310_inst);
+void func_80106310_inst(omObjData *arg0) {
+    if (D_800D530C_main == 1) {
+        if (D_8010D4A8_inst == 0) {
+            WipeCreateOut(0, 0x14);
+            D_8010D4A8_inst = 1;
+            return;
+        }
+        if (WipeStatGet() == 0) {
+            HuAudSeqFadeOut(0x1E);
+            func_801063F4_inst();
+            omOvlReturnEx(1);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80106388_inst);
 
