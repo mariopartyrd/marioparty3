@@ -98,7 +98,36 @@ INCLUDE_ASM("asm/nonmatchings/20A20", func_80021F98_main);
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80022198_main);
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_800221CC_main);
+typedef struct UnkList_800221CC {
+    /* 0x00 */ void **unk00;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ u16 unk06;
+} UnkList_800221CC;
+
+void func_800221CC_main(UnkList_800221CC *arg0, s32 arg1, u16 arg2) {
+    s32 pos;
+
+    switch (arg2) {
+        case 0:
+            if (arg1 >= 0 && arg1 + arg0->unk06 < arg0->unk04) {
+                arg0->unk06 = arg1;
+            }
+            break;
+        case 1:
+            pos = arg1 + arg0->unk06;
+            if (pos >= 0 && pos < arg0->unk04) {
+                arg0->unk06 += arg1;
+            }
+            break;
+        case 2:
+            if (arg1 <= 0 && arg1 + arg0->unk06 >= 0) {
+                s32 last = arg1 + 0xFFFF;
+
+                arg0->unk06 = arg0->unk04 + last;
+            }
+            break;
+    }
+}
 
 void func_80022288_main(void **arg0) {
     HuMemFree(*arg0);
