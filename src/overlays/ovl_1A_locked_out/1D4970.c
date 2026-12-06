@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern u32 D_8010A1E8_locked_out;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801059A0_locked_out);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80105B38_locked_out);
@@ -52,7 +54,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109858_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109CDC_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109D70_locked_out);
+u32 func_80109D70_locked_out(void) {
+    u32 temp_v0;
+
+    temp_v0 = (((rand8() & 0xFF) + D_8010A1E8_locked_out) * 0x41C64E6D) + 0x3039;
+    D_8010A1E8_locked_out = temp_v0;
+    return temp_v0 >> 0x10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109DBC_locked_out);
 
