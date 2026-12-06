@@ -114,7 +114,9 @@ typedef struct {
     /* 0x2E */ s8 unk2E;
     /* 0x2F */ char unk2F[3];
     /* 0x32 */ s8 unk32;
-    /* 0x33 */ char unk33[5];
+    /* 0x33 */ char unk33[1];
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ char unk36[2];
     /* 0x38 */ s32 unk38;           // write index (wraps at 0x80)
     /* 0x3C */ AudioCmd cmds[0x80]; // ring buffer of commands
 } UnkAudio;
@@ -813,7 +815,23 @@ s32 func_80007EF8_main(void) {
     return audio->unk24;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80007F24_main);
+void func_80007F24_main(void) {
+    UnkAudio *audio = func_8000704C_main();
+    UnkAudioEntry *entry;
+    s32 i;
+
+    if (audio != NULL && audio->unk32 >= 0x7F) {
+        func_80006CD4_main(0, 14, 0);
+        audio->unk34 = 1;
+        for (i = 0; i < D_800A97BC_main->unk14; i++) {
+            entry = &D_800A97BC_main->unk08[i];
+            if (entry->unk04 >= 2) {
+                entry->unk04 = 2;
+            }
+        }
+        audio->unk34 = 0;
+    }
+}
 
 void func_80007FD4_main(s32 arg0) {
     UnkAudio *audio = func_8000704C_main();
