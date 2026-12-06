@@ -138,7 +138,20 @@ void func_800EA1FC_name_81(s16 arg0, u8 arg1) {
     MBDMasuGet(arg0)->space_type = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA22C_name_81);
+void func_800EA22C_name_81(u16 linkNo, u16 curSpaceType, u8 newSpaceType) {
+    s32 linkSpaceCount;
+    SpaceData *space;
+    s32 i;
+
+    linkSpaceCount = MBDMasuLinkNumGet(linkNo);
+
+    for (i = 0; i < linkSpaceCount; i++) {
+        space = MBDMasuGet(MBDMasuLinkMasuIdGet(linkNo, i));
+        if (space->space_type == curSpaceType) {
+            space->space_type = newSpaceType;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA2C8_name_81);
 
