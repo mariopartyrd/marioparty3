@@ -1,6 +1,33 @@
 #include "common.h"
 
-extern s32 D_800A97B8_main;
+typedef struct UnkSeqNode {
+    /* 0x00 */ struct UnkSeqNode *next;
+} UnkSeqNode;
+
+typedef struct {
+    /* 0x00 */ char unk00[0x18];
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ char unk1A[6];
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ char unk24[4];
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ char unk2C[3];
+    /* 0x2F */ s8 unk2F;
+    /* 0x30 */ char unk30[4];
+} UnkSeqEntry; // size: 0x34
+
+typedef struct {
+    /* 0x00 */ UnkSeqEntry *unk00;
+    /* 0x04 */ char unk04[0xC];
+    /* 0x10 */ UnkSeqNode *unk10; // free list
+    /* 0x14 */ char unk14[4];
+    /* 0x18 */ s8 unk18;
+    /* 0x19 */ s8 unk19;
+    /* 0x1A */ char unk1A[2];
+    /* 0x1C */ s16 unk1C;
+} UnkSeq;
+
+extern UnkSeq *D_800A97B8_main;
 extern str800D5298 D_800A9740_main;
 void func_80002300_main(s32, s32, s32);
 
@@ -83,19 +110,22 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_800023B4_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80002528_main);
 
-s32 func_800025B4_main(void) {
+UnkSeq *func_800025B4_main(void) {
     return D_800A97B8_main;
 }
 
 void func_800025C0_main(void) {
-    D_800A97B8_main = 0;
+    D_800A97B8_main = NULL;
 }
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800025CC_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80002A28_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800032B4_main);
+void func_800032B4_main(UnkSeqNode *node) {
+    node->next = D_800A97B8_main->unk10;
+    D_800A97B8_main->unk10 = node;
+}
 
 f32 func_800032CC_main(u8 arg0) {
     f32 base = 1.0309929847717285f;
