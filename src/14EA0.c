@@ -1,6 +1,7 @@
 #include "common.h"
 
 extern u8 D_800D20B8_main[][3];
+extern s16 D_800A06FC_main[];
 void func_80032FC0_main(s16, u8, u8);
 
 void func_80018DD8_main(s32, s32, s32, s32 *);
@@ -70,7 +71,9 @@ void func_80017B20_main(s16 arg0, s16 arg1, u8 arg2, u8 arg3) {
     func_80032FC0_main(D_800D20B8_main[arg1][arg0], arg2, arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017B6C_main);
+void func_80017B6C_main(s16 arg0, s16 arg1, s16 arg2) {
+    func_80017BB8_main(arg0, D_800A06FC_main[arg2 * 3 + arg1]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017BB8_main);
 
