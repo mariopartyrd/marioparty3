@@ -171,6 +171,9 @@ typedef struct PumpPumpAwayGauge {
 extern PumpPumpAwayGauge D_80111710_pump_pump_away[6];
 extern s16 D_801116F0_pump_pump_away;
 
+extern PumpPumpAwayGauge D_801119E8_pump_pump_away[6];
+extern s16 D_801116F2_pump_pump_away;
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -737,7 +740,18 @@ void func_8011091C_pump_pump_away(void) {
     D_801116F0_pump_pump_away = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8011096C_pump_pump_away);
+void func_8011096C_pump_pump_away(void) {
+    PumpPumpAwayGauge *gauge;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        gauge = &D_801119E8_pump_pump_away[i];
+        gauge->unk_00 = -1;
+        gauge->unk_04 = 0;
+        gauge->unk_08 = 1.0f;
+    }
+    D_801116F2_pump_pump_away = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801109BC_pump_pump_away);
 
