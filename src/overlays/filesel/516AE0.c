@@ -20,6 +20,12 @@ typedef struct UnkFileSelect3 {
     /* 0x02 */ char unk_02[0x1A];
 } UnkFileSelect3; // sizeof 0x1C
 
+typedef struct UnkFileSelect4 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ char unk_04[0x28];
+} UnkFileSelect4; // sizeof 0x2C
+
 void func_801076D0_filesel(s32, u32);
 s32 func_80108834_filesel(void);
 void func_8010AB1C_filesel(s32, u32);
@@ -43,6 +49,7 @@ extern Process *D_80114504_filesel;
 extern s16 D_80114150_filesel;
 extern u16 D_80114152_filesel;
 extern UnkFileSelect3 D_80112ED0_filesel[];
+extern UnkFileSelect4 D_80113650_filesel[];
 
 void func_80105EC0_filesel(s32);
 void func_80105F24_filesel(s32);
@@ -122,7 +129,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106344_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801063F4_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010642C_filesel);
+s16 func_8010642C_filesel(s32 arg0) {
+    return D_80113650_filesel[arg0].unk_00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106450_filesel);
 
