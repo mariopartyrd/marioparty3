@@ -1,10 +1,21 @@
 #include "common.h"
 
+u32 func_80077148_main(ALSeq *seq);
+
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80076BB0_main);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80076C98_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80076E00_main);
+s32 func_80076E00_main(ALSeq *seq, s32 *pDeltaTicks) {
+    u8 *savedPtr = seq->curPtr;
+
+    if (seq->curPtr >= seq->base + seq->len) {
+        return FALSE;
+    }
+    *pDeltaTicks = func_80077148_main(seq);
+    seq->curPtr = savedPtr;
+    return TRUE;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80076E68_main);
 
