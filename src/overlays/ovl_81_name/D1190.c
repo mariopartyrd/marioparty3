@@ -25,11 +25,22 @@ static void func_800EA3CC_name_81(s16 arg0, void *arg1);
 
 extern f32 D_80105128_name_81[8];
 
+extern s32 D_80105378_name_81[19];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9468_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E94D0_name_81);
+void func_800E94D0_name_81(void) {
+    s32 i;
+
+    func_800E93C0_name_81(0);
+    D_80101060_name_81 = NULL;
+    D_80105148_name_81 = 0;
+    for (i = 0; i < 19; i++) {
+        D_80105378_name_81[i] = 0;
+    }
+}
 
 void func_800E9524_name_81(void) {
     D_80105148_name_81 = 0;
