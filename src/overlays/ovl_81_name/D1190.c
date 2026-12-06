@@ -21,6 +21,8 @@ static s16 func_800E9ECC_name_81(s16 arg0, s16 arg1);
 
 static void func_800EA2C8_name_81(void);
 
+static void func_800EA3CC_name_81(s16 arg0, void *arg1);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9468_name_81);
@@ -187,7 +189,13 @@ void func_800EA388_name_81(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA3CC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA46C_name_81);
+void func_800EA46C_name_81(event_table_entry *arg0) {
+    event_table_entry *entry;
+
+    for (entry = arg0; entry->space_index != -1; entry++) {
+        func_800EA3CC_name_81(entry->space_index, entry->event_list);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA4D4_name_81);
 
