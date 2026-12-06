@@ -3,6 +3,11 @@
 extern s16 D_8010B8FC_w10;
 extern s16 D_8010BA4C_w10;
 extern s16 D_8010BA4E_w10;
+extern s32 D_8010BA24_w10;
+extern s32 D_8010BA2C_w10;
+
+void func_80105AB8_w10(void);
+void func_80105B90_w10(void);
 
 void func_800FF840_shared_board(Vec *);
 
@@ -16,7 +21,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105A0C_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105AB8_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105B70_w10);
+void func_80105B70_w10(void) {
+    D_8010BA24_w10 = 0;
+    func_80105AB8_w10();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105B90_w10);
 
