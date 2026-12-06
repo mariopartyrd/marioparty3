@@ -543,7 +543,17 @@ void func_800F3B8C_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3B94_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3C28_name_81);
+void func_800F3C28_name_81(void) {
+    GW_PLAYER *player = HuPrcCurrentGet()->user_data;
+
+    while (1) {
+        HuPrcVSleep();
+        if (player->stat & PLAYER_UNK_04) {
+            continue;
+        }
+        HuVecCopyXYZ(&player->player_obj->scale, 1.0f, 1.0f, 1.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3C98_name_81);
 
