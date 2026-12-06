@@ -14,6 +14,8 @@ void func_801059BC_puddle_paddle(void);
 void func_8010BC14_puddle_paddle(s32);
 void func_80110714_puddle_paddle(s32);
 
+extern u8 D_800D2008_main;
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -166,7 +168,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010D5
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010E1FC_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010EDE8_puddle_paddle);
+void func_8010EDE8_puddle_paddle(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2) {
+    HmfModel *model = &HmfModelData[modelId];
+    HmfData *temp_s2 = model->hmf;
+    Gfx *temp_s0 = temp_s2->unk3C->unk00[D_800D2008_main + 1];
+
+    temp_s2->unk3C->unk00[0] = temp_s0;
+    gDPPipeSync(&temp_s0[0]);
+    gSPSegment(&temp_s0[1], 0x02, osVirtualToPhysical(arg1->unk00[arg2].unk00));
+    gSPDisplayList(&temp_s0[2], osVirtualToPhysical(temp_s2->unk3C->unk10));
+    gDPPipeSync(&temp_s0[3]);
+    gSPEndDisplayList(&temp_s0[4]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010EEB8_puddle_paddle);
 
