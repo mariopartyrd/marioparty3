@@ -15,6 +15,8 @@ extern s32 D_80115BD4_mstory3;
 
 void func_80107674_mstory3(s32, s32);
 
+void func_80050064_main(s32);
+
 void func_801059A0_mstory3(void) {
     func_80105C1C_mstory3();
 }
@@ -41,7 +43,14 @@ void func_80105E8C_mstory3(void) {
     D_80115286_mstory3 = 3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105E9C_mstory3);
+void func_80105E9C_mstory3(void) {
+    if (WipeStatGet() != 1) {
+        osViBlack(0U);
+        func_8005F524_main();
+        func_80050064_main(1);
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105EE4_mstory3);
 
