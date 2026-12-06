@@ -85,7 +85,13 @@ void func_80108BB0_opboard(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108C0C_opboard);
+void func_80108C0C_opboard(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeCreateOut(2, 20);
+        HuAudSeqFadeOut(60);
+        obj->func = (void *)func_80108BB0_opboard;
+    }
+}
 
 void func_80108C58_opboard(void) {
     MBModelInit();
