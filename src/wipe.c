@@ -15,6 +15,7 @@ extern s16 D_800D1F5C_main[];
 extern u32 D_800D1F60_main;
 extern void *D_800BDA7C_main;
 extern s16 D_800BDA82_main;
+extern u8 D_800BDA78_main;
 
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeInit);
 
@@ -340,7 +341,10 @@ void func_80066164_main(void) {
     func_8001ACDC_main(D_800BDA82_main);
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_8006619C_main);
+void func_8006619C_main(Gfx **gfx) {
+    gSPDisplayList((*gfx)++, D_800BDA7C_main);
+    D_800BDA78_main++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_800661D4_main);
 
