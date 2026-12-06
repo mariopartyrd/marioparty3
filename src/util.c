@@ -165,7 +165,7 @@ s8 func_8000B4B4_main(void) {
     return temp_v1;
 }
 
-u16 SprModelRead(s32 arg0, s32 arg1, s32 arg2) {
+u16 SprModelRead(s32 arg0, s32 arg1, u8 arg2) {
     s32 temp_s0;
     void *temp_v0;
 

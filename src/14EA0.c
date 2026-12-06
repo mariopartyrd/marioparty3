@@ -38,7 +38,24 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_800143F0_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", HmfSprModelCreate);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80014618_main);
+typedef struct UnkStruct_800D408C {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ u16 unk08;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ void *unk0C;
+    /* 0x10 */ void *unk10;
+    /* 0x14 */ char unk14[4];
+} UnkStruct_800D408C; // size: 0x18
+
+extern UnkStruct_800D408C *D_800D408C_main;
+
+u16 func_80014618_main(s16 arg0, u16 arg1) {
+    s16 id = HmfSprModelCreate((void *)-1, HmfModelData[D_800CBB60_main[arg0].unk00].unk18, arg1);
+
+    D_800CBB60_main[id].unk02 = D_800CBB60_main[arg0].unk02;
+    D_800D408C_main[(s16)D_800CBB60_main[id].unk02].unk08++;
+    return id;
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800146DC_main);
 

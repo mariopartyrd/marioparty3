@@ -16,7 +16,7 @@ void func_800F64FC_name_81(void);
 void func_80106850_mgresultduel(omObjData*, s32);
 void ovlEventCall(OvlEntrypoint*, s16);
 void HuMemMemoryFreePerm(void *ptr);
-s32 HmfSprModelCreate(void*, s32, u8);
+s32 HmfSprModelCreate(void*, s32, u16);
 s32 HmfAnimCreate(HmfData*, void*, s32, char*);
 void pfClsScr(void);
 s32 GWBoardFlagCheck(s32);
