@@ -20,7 +20,31 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_800222B0_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_800224BC_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_800225D4_main);
+typedef struct {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ char unk1[7];
+    /* 0x08 */ u8 unk8;
+    /* 0x09 */ u8 unk9;
+    /* 0x0A */ char unkA[2];
+    /* 0x0C */ f32 unkC;
+} UnkStruct_800D2070;
+
+extern s16 D_800D6AC8_main[];
+extern UnkStruct_800D2070 *D_800D2070_main[];
+extern s16 D_800D5564_main;
+
+void func_800225D4_main(void) {
+    s16 i;
+
+    for (i = 0; i < 8; i++) {
+        D_800D6AC8_main[i] = 2;
+        D_800D2070_main[i]->unk0 = 1;
+        D_800D2070_main[i]->unk9 = 0;
+        D_800D2070_main[i]->unk8 = 0;
+        D_800D2070_main[i]->unkC = 200000.0f;
+    }
+    D_800D5564_main = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_80022660_main);
 
