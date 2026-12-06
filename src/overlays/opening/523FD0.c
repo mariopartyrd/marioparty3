@@ -26,7 +26,12 @@ typedef struct UnkOpening0C {
 
 typedef struct UnkOpening1C {
     /* 0x00 */ s16 unk_00;
-    /* 0x02 */ char unk_02[0x1A];
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 x;
+    /* 0x08 */ s32 y;
+    /* 0x0C */ f32 scaleX;
+    /* 0x10 */ f32 scaleY;
+    /* 0x14 */ char unk_14[8];
 } UnkOpening1C; // sizeof 0x1C
 
 extern UnkOpening0C D_801171B8_opening[];
@@ -35,7 +40,7 @@ extern UnkOpening1C D_80114EB0_opening[];
 typedef struct UnkOpening2C {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
-    /* 0x04 */ char unk_04[0xC];
+    /* 0x04 */ s32 pos[3];
     /* 0x10 */ Vec scale;
     /* 0x1C */ Vec rot;
     /* 0x28 */ char unk_28[4];
@@ -85,6 +90,8 @@ void func_8001C814_main(s16, s16, s16);
 void func_8005FFA8_main(s16);
 
 void func_8005FE90_main(s16);
+
+void func_8000BBD4_main(u16, s16, s16);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
@@ -183,7 +190,11 @@ void opSprBGDispOff(s32 arg0) {
     opSprDispOff(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprPosSet);
+void opSprPosSet(s32 arg0, s32 x, s32 y) {
+    D_80114EB0_opening[arg0].x = x;
+    D_80114EB0_opening[arg0].y = y;
+    func_8000BBD4_main(D_80114EB0_opening[arg0].unk_00, x, y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprPosGet);
 
