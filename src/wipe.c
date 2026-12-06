@@ -471,7 +471,23 @@ void func_800651F0_main(Gfx **dl, f32 progress) {
 
 #undef WIPE_EMIT
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_80065C9C_main);
+s32 func_80065C9C_main(Gfx **dl, s32 arg1) {
+    if (D_800D0A3C_main == 0.0f) {
+        return 0;
+    }
+    if (D_800D51F4_main == 0.0f) {
+        if (arg1 != 0) {
+            func_800635F4_main(arg1);
+        } else {
+            D_800D1F60_main = 0;
+        }
+    }
+    func_800651F0_main(dl, 1.0f / D_800D0A3C_main * D_800D51F4_main);
+    if (D_800D51F4_main >= D_800D0A3C_main) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_80065D80_main);
 
