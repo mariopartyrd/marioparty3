@@ -19,6 +19,8 @@ extern s32 D_80115238_mstory5;
 
 void func_8010E3F0_mstory5(s32, s32);
 
+void func_80107080_mstory5(omObjData *, Vec *, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -135,7 +137,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80107050_mstory5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80107080_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80107228_mstory5);
+void func_80107228_mstory5(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
+    Vec pos;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+    func_80107080_mstory5(arg0, &pos, arg4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80107254_mstory5);
 
