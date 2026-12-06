@@ -890,6 +890,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80112684_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801126C0_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80112758_filesel);
+void func_80112758_filesel(void) {
+    func_80050ABC_main();
+    if ((GwStory.unk0 == 0) && (_CheckFlag(0x18) != 0)) {
+        _SetFlag(0x28);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516AE0", D_80112E68_filesel);
