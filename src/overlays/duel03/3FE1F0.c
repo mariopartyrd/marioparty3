@@ -230,7 +230,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010AFB8_duel03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010B134_duel03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010B484_duel03);
+s32 func_8010B484_duel03(void) {
+    DuelObjWork *work = D_801180DC_duel03->data;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        if (work->unk_180[i] != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_8010B4C4_duel03(void) {
     DuelObjWork *work = D_801180DC_duel03->data;
