@@ -68,6 +68,9 @@ extern Object *D_8011EBE0_w03[];
 void func_80116830_w03(omObjData *obj);
 extern omObjData *D_8011EBF0_w03[];
 
+Process *func_8010FC2C_w03(s32 spriteGroup, s16 startX, s16 startY, s16 endX, s16 endY,
+                           s16 duration);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -674,7 +677,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010FCFC_w03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010FF2C_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801100FC_w03);
+void func_801100FC_w03(void) {
+    f32 position[2];
+    s32 targetX;
+    s32 targetY;
+    Process *process;
+    s32 i;
+
+    func_80055140_main(mbItemCursorGrpId, 0, 1, 0);
+    func_800550F4_main(mbItemCursorGrpId, 0, 1);
+    HuPrcSleep(20);
+    HuAudFXPlay(0x145);
+    func_800F6848_shared_board(GwSystem.current_player_index,
+                               MBItemSelNoGet(), &position[0], &position[1]);
+    MBStatusItemPosGet(-1, MBItemSelNoGet(), &targetX, &targetY);
+    process = HuPrcCurrentGet();
+    HuPrcChildLink(process,
+                   func_8010FC2C_w03(mbItemCursorGrpId, position[0], position[1],
+                                     targetX, targetY, -1));
+    HuPrcChildWait();
+
+    for (i = 1; i < 10; i++) {
+        func_80055458_main(mbItemCursorGrpId, 0, 255 - (i * 25));
+        HuPrcVSleep();
+    }
+
+    func_80055458_main(mbItemCursorGrpId, 0, 0);
+    HuSprAttrSet(mbItemCursorGrpId, 0, 0x8000);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011026C_w03);
 
