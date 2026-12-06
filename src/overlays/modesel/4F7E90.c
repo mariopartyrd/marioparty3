@@ -101,6 +101,8 @@ void func_8000BD94_main(u16, s32, s32);
 
 void func_801063A4_modesel(s32);
 
+void func_8010E000_modesel(s32, s32 *, s32 *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -659,7 +661,13 @@ void func_8010DFB4_modesel(void) {
     func_80105F20_modesel(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010DFD0_modesel);
+void func_8010DFD0_modesel(s32 arg0) {
+    s32 x;
+    s32 y;
+
+    func_8010E000_modesel(arg0, &x, &y);
+    func_8010601C_modesel(1, x, y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E000_modesel);
 
