@@ -7,7 +7,11 @@ extern u16 D_8010A3C6_pipe_cleaners;
 extern f32 D_8010A3C8_pipe_cleaners;
 extern f32 D_8010A3CC_pipe_cleaners;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801059A0_pipe_cleaners);
+void func_80109D70_pipe_cleaners(void);
+
+void func_801059A0_pipe_cleaners(void) {
+    func_80109D70_pipe_cleaners();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801059BC_pipe_cleaners);
 
