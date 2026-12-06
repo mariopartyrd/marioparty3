@@ -811,7 +811,21 @@ f32 func_8010EC74_modesel(f32 arg0, f32 arg1) {
     return -(atan2df(arg1, arg0) - 90.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010ECAC_modesel);
+void func_8010ECAC_modesel(omObjData *obj) {
+    s32 *counter;
+    s32 next;
+
+    if (D_80110DEC_modesel == 0) {
+        RepeatVibrator(0, 5, 0, 5);
+    }
+    counter = &D_80110DEC_modesel;
+    if (*counter < 11) {
+        next = *counter + 1;
+    } else {
+        next = 0;
+    }
+    *counter = next;
+}
 
 void func_8010ED00_modesel(void) {
     D_80110DEC_modesel = 0;
