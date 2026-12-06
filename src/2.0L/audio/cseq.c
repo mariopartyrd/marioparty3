@@ -38,6 +38,42 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/audio/cseq", func_8006E230_main);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/cseq", func_8006E4A0_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/cseq", func_8006E738_main);
+u8 func_8006E738_main(ALCSeq *seq, u32 track) {
+    u8 theByte;
+
+    if (seq->curBULen[track]) {
+        theByte = *seq->curBUPtr[track];
+        seq->curBUPtr[track]++;
+        seq->curBULen[track]--;
+    } else {
+        theByte = *seq->curLoc[track];
+        seq->curLoc[track]++;
+        if (theByte == AL_CMIDI_BLOCK_CODE) {
+            u8 loBackUp, hiBackUp, theLen, nextByte;
+            u32 backup;
+
+            nextByte = *seq->curLoc[track];
+            seq->curLoc[track]++;
+            if (nextByte != AL_CMIDI_BLOCK_CODE) {
+                hiBackUp = nextByte;
+                loBackUp = *seq->curLoc[track];
+                seq->curLoc[track]++;
+                theLen = *seq->curLoc[track];
+                seq->curLoc[track]++;
+                backup = (u32)hiBackUp;
+                backup = backup << 8;
+                backup += loBackUp;
+                seq->curBUPtr[track] = seq->curLoc[track] - (backup + 4);
+                seq->curBULen[track] = (u32)theLen;
+
+                theByte = *seq->curBUPtr[track];
+                seq->curBUPtr[track]++;
+                seq->curBULen[track]--;
+            }
+        }
+    }
+
+    return theByte;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/cseq", func_8006E7F0_main);
