@@ -7,6 +7,10 @@ extern s16 D_8010DCA8_inst;
 extern s8 D_8010D408_inst;
 extern s32 D_8010D440_inst;
 
+extern void (*D_8010DC94_inst)(void);
+
+void func_8010AC30_inst(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109A90_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109E94_inst);
@@ -23,7 +27,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010A1D0_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010A750_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010AC04_inst);
+void func_8010AC04_inst(void) {
+    if (D_8010D550_inst == 1) {
+        D_8010DC94_inst = func_8010AC30_inst;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010AC30_inst);
 
