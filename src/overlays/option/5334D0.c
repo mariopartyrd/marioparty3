@@ -56,7 +56,7 @@ void func_80110C5C_option(s32);
 
 void func_80110C1C_option(s32);
 
-void func_80110B38_option(s32, s32, s32, s32);
+void func_80110B38_option(s32, f32 *, f32 *, f32 *);
 
 void func_801109F4_option(s32, f32, f32, f32);
 
@@ -557,7 +557,11 @@ void func_80110AD0_option(s32 arg0, f32 x, f32 y, f32 z) {
     Hu3DModelScaleSet(D_80114F70_option[arg0].unk_00, x, y, z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110B38_option);
+void func_80110B38_option(s32 arg0, f32 *x, f32 *y, f32 *z) {
+    *x = D_80114F70_option[arg0].pos[0];
+    *y = D_80114F70_option[arg0].pos[1];
+    *z = D_80114F70_option[arg0].pos[2];
+}
 
 void func_80110B8C_option(s32 arg0, f32 *x, f32 *y, f32 *z) {
     *x = D_80114F70_option[arg0].rot.x;
@@ -836,7 +840,7 @@ void func_80113258_option(s32 arg0) {
     func_80110C1C_option(arg0);
 }
 
-void func_80113274_option(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_80113274_option(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     func_80110B38_option(arg0, arg1, arg2, arg3);
 }
 
