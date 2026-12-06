@@ -154,7 +154,17 @@ void func_800EBE60_name_81(omObjData *obj) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBF2C_name_81);
+Process *func_800EBF2C_name_81(Vec *arg0, Vec *arg1, Vec *outVec, s32 interpolationTime) {
+    Process *interpolationProcess = omAddPrcObj(func_800EBE60_name_81, 0x4002, 0, 0x50);
+    UnkProcess *temp_v0_2 = HuMemMemoryAlloc(interpolationProcess->heap, sizeof(UnkProcess));
+
+    interpolationProcess->user_data = temp_v0_2;
+    temp_v0_2->vec1 = *arg0;
+    temp_v0_2->vec2 = *arg1;
+    temp_v0_2->outVec = outVec;
+    temp_v0_2->interpolationTime = interpolationTime;
+    return interpolationProcess;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBFE0_name_81);
 
