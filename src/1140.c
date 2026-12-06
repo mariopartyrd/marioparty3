@@ -89,7 +89,63 @@ s32 func_80000F08_main(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80000F10_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000F30_main);
+typedef struct {
+    /* 0x00 */ s8 cmdType;   // cmdType
+    /* 0x01 */ s8 voiceSlot; // voiceSlot
+    /* 0x04 */ s32 cmdArg;   // cmdArg
+} AudioCmd;                  // size: 0x8
+
+typedef struct {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ char unk08[4];
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ char unk10[0xE];
+    /* 0x1E */ s8 unk1E;
+    /* 0x1F */ char unk1F[0xDD];
+} UnkAudioEntry; // size: 0xFC
+
+typedef struct {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ UnkAudioEntry *unk08;
+    /* 0x0C */ u8 **unk0C;
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ char unk1C[8];
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ s16 unk28;
+    /* 0x2A */ s16 unk2A;
+    /* 0x2C */ s8 unk2C;
+    /* 0x2D */ s8 unk2D;
+    /* 0x2E */ s8 unk2E;
+    /* 0x2F */ char unk2F[3];
+    /* 0x32 */ s8 unk32;
+    /* 0x33 */ char unk33[5];
+    /* 0x38 */ s32 unk38;           // write index (wraps at 0x80)
+    /* 0x3C */ AudioCmd cmds[0x80]; // ring buffer of commands
+} UnkAudio;
+
+extern UnkAudio *D_800A97BC_main;
+UnkAudio *func_8000704C_main(void);
+
+void func_80000F30_main(u32 arg0) {
+    UnkAudio *audio;
+    s32 i;
+
+    D_800CB8AC_main = arg0 & 1;
+    audio = func_8000704C_main();
+    if (audio != NULL) {
+        for (i = 0; i < audio->unk14; i++) {
+            if (audio->unk08[i].unk00 & 3) {
+                audio->unk08[i].unk00 |= 0x20;
+            } else {
+                audio->unk08[i].unk00 |= 0x8000;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80000FC4_main);
 
@@ -408,46 +464,6 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80006148_main);
 INCLUDE_ASM("asm/nonmatchings/1140", func_800062A8_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_8000658C_main);
-
-typedef struct {
-    /* 0x00 */ s8 cmdType;   // cmdType
-    /* 0x01 */ s8 voiceSlot; // voiceSlot
-    /* 0x04 */ s32 cmdArg;   // cmdArg
-} AudioCmd;                  // size: 0x8
-
-typedef struct {
-    /* 0x00 */ char unk00[4];
-    /* 0x04 */ s32 unk04;
-    /* 0x08 */ char unk08[4];
-    /* 0x0C */ s16 unk0C;
-    /* 0x0E */ s16 unk0E;
-    /* 0x10 */ char unk10[0xE];
-    /* 0x1E */ s8 unk1E;
-    /* 0x1F */ char unk1F[0xDD];
-} UnkAudioEntry; // size: 0xFC
-
-typedef struct {
-    /* 0x00 */ char unk00[8];
-    /* 0x08 */ UnkAudioEntry *unk08;
-    /* 0x0C */ u8 **unk0C;
-    /* 0x10 */ char unk10[4];
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ s32 unk18;
-    /* 0x1C */ char unk1C[8];
-    /* 0x24 */ s32 unk24;
-    /* 0x28 */ s16 unk28;
-    /* 0x2A */ s16 unk2A;
-    /* 0x2C */ s8 unk2C;
-    /* 0x2D */ s8 unk2D;
-    /* 0x2E */ s8 unk2E;
-    /* 0x2F */ char unk2F[3];
-    /* 0x32 */ s8 unk32;
-    /* 0x33 */ char unk33[5];
-    /* 0x38 */ s32 unk38;           // write index (wraps at 0x80)
-    /* 0x3C */ AudioCmd cmds[0x80]; // ring buffer of commands
-} UnkAudio;
-
-extern UnkAudio *D_800A97BC_main;
 
 void func_80006830_main(void) {
     switch (D_800A97BC_main->unk32) {
