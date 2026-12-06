@@ -1,6 +1,9 @@
 #include "common.h"
 #include "PR/n_libaudio.h"
 
+void func_800711BC_main(N_ALSeqPlayer *seqp, f32 tempo);
+void func_80071548_main(N_ALSeqPlayer *seqp, s32 chan);
+
 INCLUDE_ASM("asm/nonmatchings/70C30", func_80070030_main);
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_800701AC_main);
@@ -37,7 +40,13 @@ INCLUDE_ASM("asm/nonmatchings/70C30", func_80070FF0_main);
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_8007110C_main);
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_800711BC_main);
+void func_800711BC_main(N_ALSeqPlayer *seqp, f32 tempo) {
+    if (seqp->target) {
+        seqp->uspt = (s32)((f32)tempo * seqp->target->qnpt);
+    } else {
+        seqp->uspt = 488;
+    }
+}
 
 N_ALVoiceState *func_800711F0_main(N_ALSeqPlayer *seqp, u8 key, u8 vel, u8 channel) {
     N_ALVoiceState *vs = seqp->vFreeList;
