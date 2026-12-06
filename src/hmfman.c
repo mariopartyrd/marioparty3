@@ -471,7 +471,12 @@ void func_8001C624_main(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001C6A8_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001C718_main);
+f32 func_8001C718_main(s16 model) {
+    if (HmfModelData[model].unk58 < 0.0f) {
+        return 0.0f;
+    }
+    return HmfModelData[model].unk58;
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001C760_main);
 
