@@ -103,7 +103,13 @@ void func_800DBFF8_name_81(void) {
     D_80105708_name_81 = 250.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC018_name_81);
+s32 func_800DC018_name_81(s32 arg0) {
+    if (~D_800CDBD0_main[arg0].unk_16) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC044_name_81);
 
