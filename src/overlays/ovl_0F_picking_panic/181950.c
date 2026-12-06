@@ -4,6 +4,8 @@ void func_8010B908_picking_panic(s32, s32);
 
 void func_8010B220_picking_panic(omObjData *, s32);
 
+void func_8010B8D0_picking_panic(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_801059A0_picking_panic);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_80105D3C_picking_panic);
@@ -32,7 +34,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_80109C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_8010B11C_picking_panic);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_8010B160_picking_panic);
+void func_8010B160_picking_panic(omObjData *obj) {
+    func_8010B220_picking_panic(obj, 0);
+    obj->func = (void *)func_8010B8D0_picking_panic;
+}
 
 void func_8010B194_picking_panic(omObjData *arg0) {
     func_8010B220_picking_panic(arg0, 1);
