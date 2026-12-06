@@ -29,6 +29,9 @@ typedef struct {
 
 extern UnkSeq *D_800A97B8_main;
 extern str800D5298 D_800A9740_main;
+extern s32 D_800A9730_main;
+void *func_80077290_main(s32, s32, void *, s32, s32);
+s32 func_80001134_main(s32 arg0, s32 arg1);
 void func_80002300_main(s32, s32, s32);
 
 s32 func_80007080_main(s32, s32);
@@ -69,7 +72,14 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80000FC4_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80000FE4_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800010B8_main);
+void *func_800010B8_main(s32 arg0) {
+    void *p = func_80077290_main(0, 0, &D_800A9730_main, 1, arg0);
+
+    if (p == NULL) {
+        func_80001134_main(0, 1);
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_8000110C_main);
 
