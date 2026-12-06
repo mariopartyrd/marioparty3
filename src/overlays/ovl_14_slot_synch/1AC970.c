@@ -1,5 +1,20 @@
 #include "common.h"
 
+typedef struct UnkSlotSynch20 {
+    /* 0x00 */ char unk_00[0x12];
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ char unk_14[0xC];
+} UnkSlotSynch20; // sizeof 0x20
+
+typedef struct UnkSlotSynch10 {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ char unk_0E[2];
+} UnkSlotSynch10; // sizeof 0x10
+
+extern UnkSlotSynch20 *D_8010DF5C_slot_synch;
+extern UnkSlotSynch10 *D_8010DF90_slot_synch;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80105B98_slot_synch);
@@ -21,7 +36,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106878_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106CCC_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106CF0_slot_synch);
+s16 func_80106CF0_slot_synch(s16 arg0) {
+    UnkSlotSynch20 *temp = &D_8010DF5C_slot_synch[arg0];
+
+    return temp->unk_12;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106D0C_slot_synch);
 
