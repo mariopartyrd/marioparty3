@@ -196,7 +196,10 @@ void opSprPosSet(s32 arg0, s32 x, s32 y) {
     func_8000BBD4_main(D_80114EB0_opening[arg0].unk_00, x, y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprPosGet);
+void opSprPosGet(s32 arg0, s32 *x, s32 *y) {
+    *x = D_80114EB0_opening[arg0].x;
+    *y = D_80114EB0_opening[arg0].y;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprScaleSet);
 
