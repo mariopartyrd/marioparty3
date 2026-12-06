@@ -7,6 +7,22 @@ extern u8 D_8010F2B0_modesel[];
 extern s16 D_80110990_modesel;
 extern u16 D_80110992_modesel;
 
+typedef struct UnkModeSel1 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[0x1A];
+} UnkModeSel1; // sizeof 0x1C
+
+typedef struct UnkModeSel2 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[0xA];
+} UnkModeSel2; // sizeof 0xC
+
+extern UnkModeSel1 D_8010F710_modesel[];
+extern UnkModeSel2 D_80110998_modesel[];
+
+void func_80105F84_modesel(s32);
+void func_80105FB4_modesel(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -25,7 +41,9 @@ s16 func_80105D10_modesel(s32 arg0) {
     return D_8010FE10_modesel[arg0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105D24_modesel);
+s16 func_80105D24_modesel(s32 arg0) {
+    return D_8010F710_modesel[arg0].unk_00;
+}
 
 void func_80105D40_modesel(s32 arg0, s32 arg1) {
     D_8010FE10_modesel[arg0] = func_8000B838_main(arg1);
