@@ -1,4 +1,5 @@
 #include "common.h"
+#include "overlays/minigame.h"
 
 extern u32 D_8010E8C8_fowl_play;
 
@@ -48,7 +49,12 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", D_8010EE68_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80108B08_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80109410_fowl_play);
+void func_80109410_fowl_play(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, s32 *arg2) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    *arg1 = temp_data;
+    *arg2 = temp_data->unk158;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80109424_fowl_play);
 
