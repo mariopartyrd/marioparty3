@@ -9,6 +9,11 @@ extern f32 D_8010A3CC_pipe_cleaners;
 
 void func_80109D70_pipe_cleaners(void);
 
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -21,7 +26,12 @@ s32 func_80105A3C_pipe_cleaners(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105A74_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105B3C_pipe_cleaners);
+void func_80105B3C_pipe_cleaners(s32 arg0) {
+    D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
+    D_800D5558_main[GwPlayer[arg0].pad] = 0;
+    D_800CBB6E_main[GwPlayer[arg0].pad] = 0;
+    D_800D20A1_main[GwPlayer[arg0].pad] = 0;
+}
 
 void func_80105BB4_pipe_cleaners(void) {
     func_8000BBD4_main(D_8010A342_pipe_cleaners, (s16)(s32)D_8010A344_pipe_cleaners, (s16)(s32)D_8010A348_pipe_cleaners);
