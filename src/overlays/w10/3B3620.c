@@ -17,6 +17,8 @@ extern Object *D_8010BA6C_w10;
 extern Object *D_8010BA70_w10;
 extern Object *D_8010BA74_w10;
 
+GW_PLAYER *MBPlayerGet(s32 playerIndex);
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -50,7 +52,13 @@ void func_80105E08_w10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105E10_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105F20_w10);
+void func_80105F20_w10(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        MBPlayerGet(i)->stat |= 1;
+    }
+}
 
 void func_80105F64_w10(void) {
     Process *temp_s0;
