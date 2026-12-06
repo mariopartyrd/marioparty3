@@ -10,12 +10,12 @@ INCLUDE_ASM("asm/nonmatchings/34DD0", func_800341D0_main);
 
 INCLUDE_ASM("asm/nonmatchings/34DD0", func_800343FC_main);
 
-//isn't this just gDPLoadTextureBlock?
+// isn't this just gDPLoadTextureBlock?
 void func_8003465C_main(Gfx **gdl, void *timg, s32 fmt, s32 siz,
-                         s32 width, s32 height,
-                         s32 uls, s32 ult, s32 lrs, s32 lrt,
-                         s32 pal, s32 cms, s32 cmt,
-                         s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
+                        s32 width, s32 height,
+                        s32 uls, s32 ult, s32 lrs, s32 lrt,
+                        s32 pal, s32 cms, s32 cmt,
+                        s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
     Gfx *gfx = *gdl;
     timg = (u8 *)timg + ((width * ult) << (siz - 1));
 
@@ -41,6 +41,17 @@ INCLUDE_ASM("asm/nonmatchings/34DD0", func_80034C08_main);
 
 INCLUDE_ASM("asm/nonmatchings/34DD0", func_80034F70_main);
 
-INCLUDE_ASM("asm/nonmatchings/34DD0", func_8003521C_main);
+void func_8003521C_main(f32 (*m)[4], f64 x, f64 y, f64 angle) {
+    f32 rad;
+
+    angle -= (s32)(angle / 360.0) * 360;
+    rad = angle * 3.14159 / 180.0;
+    m[0][0] = cosf(rad);
+    m[0][1] = sinf(rad);
+    m[1][0] = -sinf(rad);
+    m[1][1] = cosf(rad);
+    m[3][0] = x;
+    m[3][1] = y;
+}
 
 INCLUDE_ASM("asm/nonmatchings/34DD0", func_80035300_main);
