@@ -60,7 +60,14 @@ INCLUDE_ASM("asm/nonmatchings/32160", HmfAnimCreate);
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80032694_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80032950_main);
+void func_80032950_main(void) {
+    s16 i;
+
+    D_800D408C_main = HuMemAlloc(0x300);
+    for (i = 0; i < 0x20; i++) {
+        D_800D408C_main[i].unk0C = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_800329B4_main);
 
