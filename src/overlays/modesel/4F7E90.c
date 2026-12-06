@@ -559,7 +559,15 @@ void func_801088F8_modesel(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010893C_modesel);
+void func_8010893C_modesel(Process *process) {
+    Vec pos;
+    Vec target;
+    Vec up;
+
+    func_80108AE0_modesel(&pos, &target, &up);
+    func_80108F8C_modesel(&pos, &target, &up);
+    omDelPrcObj(process);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010899C_modesel);
 
