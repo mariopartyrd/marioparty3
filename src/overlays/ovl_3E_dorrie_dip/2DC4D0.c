@@ -19,6 +19,8 @@ extern UnkBabyBowserBonkers *D_8010BCAC_baby_bowser_bonkers;
 
 extern s32 D_8010A250_dorrie_dip;
 
+void func_80107D08_dorrie_dip(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105B44_dorrie_dip);
@@ -72,7 +74,12 @@ void func_80108128_dorrie_dip(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108148_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108174_dorrie_dip);
+void func_80108174_dorrie_dip(void) {
+    func_80107D08_dorrie_dip();
+    HuPrcSleep(0x1E);
+    func_80108128_dorrie_dip();
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801081A8_dorrie_dip);
 
