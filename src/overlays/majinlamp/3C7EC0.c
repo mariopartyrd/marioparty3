@@ -10,6 +10,9 @@ void func_80107E64_majinlamp(void);
 
 extern s32 D_80108350_majinlamp[32];
 
+extern s16 D_80108338_majinlamp;
+extern s16 D_8010833A_majinlamp;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801059A0_majinlamp);
 
 void func_80105A20_majinlamp(void) {
@@ -64,7 +67,12 @@ void func_80107E40_majinlamp(void) {
     func_800F26E8_shared_board();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107E64_majinlamp);
+void func_80107E64_majinlamp(void) {
+    HuSprKill(D_8010833A_majinlamp);
+    HuSprGrpKill(D_80108338_majinlamp);
+    func_800F27C4_shared_board();
+    MBModelClose();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107EA0_majinlamp);
 
