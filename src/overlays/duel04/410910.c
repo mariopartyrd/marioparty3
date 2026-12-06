@@ -135,6 +135,11 @@ BellMotion *func_8001D33C_main(s16, char *);
 extern Object *D_8011B500_duel04;
 extern char D_8011AF88_duel04[];
 
+u16 MBDCameraPos2DSet(Vec2f *);
+void MBDCameraPos2DGet(Vec2f *);
+s32 func_800EFE20_name_81(f32);
+void func_800FC888_name_81(s32);
+
 void func_801059D0_duel04(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -235,7 +240,29 @@ void func_801062C4_duel04(Object *obj, GW_PLAYER *player, s32 flags) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010630C_duel04);
+void func_8010630C_duel04(void) {
+    s32 *args = HuPrcCurrentGet()->user_data;
+    s32 strength = args[0];
+    s32 decay = args[1];
+    Vec2f base;
+    Vec2f pos;
+
+    MBDCameraPos2DGet(&base);
+    func_800FC888_name_81(0);
+    while (strength >= 0) {
+        pos.x = func_800EFE20_name_81(strength) + base.x - strength / 2;
+        pos.y = func_800EFE20_name_81(strength) + base.y - strength / 2;
+        MBDCameraPos2DSet(&pos);
+        HuPrcVSleep();
+        pos.x = func_800EFE20_name_81(strength) + base.x - strength / 2;
+        pos.y = func_800EFE20_name_81(strength) + base.y - strength / 2;
+        MBDCameraPos2DSet(&pos);
+        HuPrcVSleep();
+        strength -= decay;
+    }
+    func_800FC888_name_81(4);
+    omDelPrcObj(NULL);
+}
 
 Process *func_80106460_duel04(s32 arg0, s32 arg1) {
     Process *process = omAddPrcObj(func_8010630C_duel04, 10, 0, 0x40);
