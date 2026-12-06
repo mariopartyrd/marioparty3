@@ -1,5 +1,8 @@
 #include "common.h"
 
+void func_80018DD8_main(s32, s32, s32, s32 *);
+void func_80018D68_main(s32 *);
+
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800142A0_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800143F0_main);
@@ -90,7 +93,12 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018D68_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018DD8_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018E50_main);
+void func_80018E50_main(s32 arg0, s32 arg1, s32 arg2) {
+    s32 sp10[10];
+
+    func_80018DD8_main(arg0, arg1, arg2, sp10);
+    func_80018D68_main(sp10);
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018E74_main);
 
