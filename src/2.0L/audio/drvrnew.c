@@ -3,6 +3,21 @@
 typedef struct {
     /* 0x00 */ char filter[0x14];
     /* 0x14 */ void *state;
+    /* 0x18 */ void *lstate;
+    /* 0x1C */ char unk1C[0x14];
+    /* 0x30 */ ALDMAproc dma;
+    /* 0x34 */ void *dmaState;
+    /* 0x38 */ s32 sample;
+    /* 0x3C */ s32 lastsam;
+    /* 0x40 */ s32 first;
+    /* 0x44 */ s32 memin;
+} ALLoadFilter;
+void func_80073C10_main(void);
+void func_800743F0_main(void);
+
+typedef struct {
+    /* 0x00 */ char filter[0x14];
+    /* 0x14 */ void *state;
     /* 0x18 */ s16 pan;
     /* 0x1A */ s16 volume;
     /* 0x1C */ s16 cvolL;
@@ -98,7 +113,16 @@ void func_8007391C_main(ALEnvMixer *e, ALHeap *hp) {
     e->sources = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/drvrnew", func_800739D4_main);
+void func_800739D4_main(ALLoadFilter *f, ALDMANew dmaNew, ALHeap *hp) {
+    func_80075B00_main(f, func_80073C10_main, func_800743F0_main, 0);
+
+    f->state = func_80077290_main(0, 0, hp, 1, 32);
+    f->lstate = func_80077290_main(0, 0, hp, 1, 32);
+    f->dma = dmaNew(&f->dmaState);
+    f->lastsam = 0;
+    f->first = 1;
+    f->memin = 0;
+}
 
 typedef struct {
     /* 0x00 */ char filter[0x14];
