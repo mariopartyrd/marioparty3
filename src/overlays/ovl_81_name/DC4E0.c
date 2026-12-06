@@ -13,6 +13,13 @@ void func_800F7228_name_81(s32, s32, s32);
 
 void func_800F37E0_name_81(s32 playerNo, s32 amount);
 
+typedef struct Name81Point {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+} Name81Point;
+extern Name81Point D_801014E8_name_81[];
+void func_800F6550_name_81(s32, s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4710_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4E90_name_81);
@@ -57,7 +64,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6600_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F664C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6688_name_81);
+void func_800F6688_name_81(s32 arg0, s32 index) {
+    func_800F6550_name_81(arg0, D_801014E8_name_81[index].x, D_801014E8_name_81[index].y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F66BC_name_81);
 
