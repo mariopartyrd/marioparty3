@@ -14,7 +14,13 @@ void func_800EAB20_name_81(s16 arg0) {
     func_800EED68_name_81(arg0, (s32)GwSystem.current_player_index);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EAB6C_name_81);
+void func_800EAB6C_name_81(s32 arg0, s32 arg1) {
+    if (GwSystem.current_player_index == 4 || D_801011D2_name_81 != 0) {
+        func_800EF3D0_name_81((s16)arg0);
+    } else {
+        func_800EED84_name_81((s16)arg0, arg1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EABBC_name_81);
 
