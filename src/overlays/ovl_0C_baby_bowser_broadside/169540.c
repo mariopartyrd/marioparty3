@@ -101,7 +101,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F004_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F060_baby_bowser_broadside);
+u8 func_8010F060_baby_bowser_broadside(f32 *out, u8 *timer, f32 start, f32 end, f32 duration) {
+    f32 t = *timer / duration;
+
+    *out = start + (end - start) * t;
+    if (++(*timer) > duration) {
+        *timer = 0;
+        *out = end;
+        return TRUE;
+    }
+    return FALSE;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F0D8_baby_bowser_broadside);
 
