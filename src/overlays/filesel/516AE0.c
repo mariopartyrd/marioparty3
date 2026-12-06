@@ -783,7 +783,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010A680_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010A7D8_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010A978_filesel);
+void func_8010A978_filesel(s32 index) {
+    if (index >= 6) {
+        index = 5;
+    }
+    func_80105FBC_filesel(0x13, index * 10 + 0x68, 0x3D);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516AE0", D_80112AF0_filesel);
 
