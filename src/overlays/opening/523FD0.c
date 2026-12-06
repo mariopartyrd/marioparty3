@@ -117,6 +117,8 @@ extern Vec D_80117350_opening[3];
 
 void opDemoObjKill(s32);
 
+void opModelKill(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -270,7 +272,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionCreate);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelKill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelKillAll);
+void opModelKillAll(void) {
+    s32 i;
+
+    for (i = 0; i < 160; i++) {
+        opModelKill(i);
+    }
+}
 
 s16 opModelIdGet(s32 arg0) {
     return D_80115630_opening[arg0].unk_00;
