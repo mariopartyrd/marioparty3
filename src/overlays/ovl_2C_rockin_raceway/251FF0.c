@@ -20,6 +20,12 @@ extern void *D_80111C50_rockin_raceway;
 extern s32 D_80111C54_rockin_raceway;
 extern s32 D_80111C58_rockin_raceway;
 
+extern s16 D_80111C28_rockin_raceway;
+extern s16 D_80111C2A_rockin_raceway;
+extern s16 D_80111C2C_rockin_raceway;
+void func_8010C5E0_rockin_raceway(s32);
+void func_8010C0D8_rockin_raceway(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80105C24_rockin_raceway);
@@ -148,7 +154,14 @@ void func_8010C9BC_rockin_raceway(void) {
     D_80111BD8_rockin_raceway->func = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010C9CC_rockin_raceway);
+void func_8010C9CC_rockin_raceway(void) {
+    func_8010C5E0_rockin_raceway(0);
+    func_8010C5E0_rockin_raceway(1);
+    D_80111C2C_rockin_raceway = 0;
+    D_80111C2A_rockin_raceway = 0;
+    D_80111C28_rockin_raceway = 0;
+    D_80111BD8_rockin_raceway->func = func_8010C0D8_rockin_raceway;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CA1C_rockin_raceway);
 
