@@ -39,6 +39,10 @@ void func_80108268_w04(s16 arg0);
 extern Object *D_8011E094_w04[];
 extern s32 D_8011B990_w04[];
 
+extern Object *D_8011E090_w04;
+extern s16 D_8011B9B4_w04[];
+extern s16 D_8011B80C_w04[][2];
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -267,7 +271,14 @@ void func_80108608_w04(s32 arg0) {
     process->user_data = (void *)arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80108644_w04);
+void func_80108644_w04(void) {
+    s32 i;
+
+    D_8011E090_w04 = NULL;
+    for (i = 0; i < 2; i++) {
+        func_800D7790_shared_board(8, &MBMasuGet(D_8011B9B4_w04[i])->coords, D_8011B80C_w04[i][0], D_8011B80C_w04[i][1]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801086C4_w04);
 
