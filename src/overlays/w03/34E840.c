@@ -1271,7 +1271,37 @@ void func_80116ADC_w03(u32 arg0) {
     D_8011EBF0_w03[arg0]->trans.x = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80116B78_w03);
+void func_80116B78_w03(void) {
+    s32 var_s1;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8011EBF0_w03[i] = 0;
+        D_8011EBE0_w03[i] = 0;
+
+        if (MBPlayerGet(i)->rev & 2) {
+            var_s1 = 0;
+        } else {
+            var_s1 = -1;
+        }
+
+        if (MBPlayerGet(i)->rev & 4) {
+            var_s1 = 1;
+        }
+        if (MBPlayerGet(i)->rev & 0x20) {
+            var_s1 = 2;
+        }
+        if (MBPlayerGet(i)->rev & 0x40) {
+            var_s1 = 3;
+        }
+        if (var_s1 != -1) {
+            func_801169DC_w03(i, var_s1);
+            func_80116ADC_w03(i);
+        }
+    }
+
+    func_800F8D54_shared_board(&func_801167CC_w03);
+}
 
 void func_80116C78_w03(void) {
     GW_SYSTEM *loc = &GwSystem;
