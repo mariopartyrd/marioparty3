@@ -179,7 +179,7 @@ void func_8001C448_main(s16);
 s32 func_8001C514_main(s16);
 void func_8001C5B4_main(s16, s16);
 void func_8001C624_main(s16, s16, s16, s16, s16);
-void func_8001C6A8_main(s32, f32);
+void func_8001C6A8_main(s16, f32);
 f32 func_8001C7D0_main(s16 arg0);
 void func_8001C814_main(s16, s16, s16);
 void func_8001C8A8_main(s16, s16);
