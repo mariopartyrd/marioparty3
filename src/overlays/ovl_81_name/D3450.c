@@ -3,6 +3,8 @@
 
 void func_800EB680_name_81(s16 playerNo, s16 spaceIdx, Vec *out);
 
+GW_PLAYER *MBDGetPlayerStruct(s32 playerNo);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB680_name_81);
 
 void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
@@ -14,7 +16,12 @@ void func_800EB708_name_81(Vec *arg0, Vec *arg1, Vec *arg2) {
     func_800D7828_name_81(arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB740_name_81);
+void func_800EB740_name_81(s16 playerIdx, Vec *arg1) {
+    Object *playerObj;
+
+    playerObj = MBDGetPlayerStruct(playerIdx)->player_obj;
+    func_800EB708_name_81(&playerObj->coords, arg1, &playerObj->rot);
+}
 
 void func_800EB780_name_81(s32 arg0, s16 arg1) {
     func_800EB708_name_81(arg0 + 0xC, MBDMasuGet(arg1) + 8, arg0 + 0x18);
