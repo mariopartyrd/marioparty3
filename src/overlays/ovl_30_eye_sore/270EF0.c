@@ -10,7 +10,7 @@ extern s8 D_800D20A1_main[];
 void func_8010A54C_eye_sore(omObjData *obj);
 
 typedef struct CoconutConkWork {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
@@ -44,6 +44,8 @@ typedef struct CoconutConkWork {
 } CoconutConkWork; // sizeof 0x84
 extern CoconutConkWork D_8010AF70_eye_sore[50];
 
+void func_8010605C_eye_sore(omObjData *);
+
 void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
@@ -68,7 +70,7 @@ void func_80105A74_eye_sore(void) {
     u32 i;
 
     for (i = 0, work = D_8010AF70_eye_sore; i < 50; i++, work++) {
-        work->unk_00 = 0;
+        work->obj = NULL;
         work->unk_04 = 0;
         work->unk_06 = 0;
         work->unk_08 = 0;
@@ -128,7 +130,12 @@ void func_80106054_eye_sore(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010605C_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80106210_eye_sore);
+void func_80106210_eye_sore(void) {
+    omObjData *obj = omAddObj(500, 3, 3, -1, func_8010605C_eye_sore);
+
+    obj->work[0] = 0;
+    D_8010AF70_eye_sore[0].obj = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80106250_eye_sore);
 
