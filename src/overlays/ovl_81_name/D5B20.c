@@ -45,6 +45,8 @@ extern s32 D_801012E4_name_81;
 extern s32 D_801012E0_name_81;
 extern s16 D_8010124A_name_81;
 
+void func_800E4EAC_name_81(UnkMBGuideData *arg0, s16 arg1, s16 arg2);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -344,7 +346,24 @@ void func_800F0C30_name_81(UnkBoard4 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0C4C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0D1C_name_81);
+void func_800F0D1C_name_81(UnkMBGuideData *arg0, s16 arg1) {
+    s32 i;
+    Object *obj;
+    s16 temp_s2;
+    s16 temp = arg0->spriteGroup;
+
+    obj = arg0->obj;
+    obj->velocity.y = 4.0f;
+    obj->velocity.z = -0.5f;
+    temp_s2 = (arg1 - temp) / 14;
+
+    for (i = 0; i < 14; i++) {
+        temp = arg0->spriteGroup;
+        func_800E4EAC_name_81(arg0, (temp + temp_s2), 8);
+        HuPrcVSleep();
+    }
+    func_800E4EAC_name_81(arg0, arg1, 8);
+}
 
 void func_800F0DF8_name_81(s16 arg0, s32 arg1) {
     func_8005D294_main(arg0);
