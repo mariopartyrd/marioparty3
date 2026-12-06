@@ -126,7 +126,11 @@ void func_80109E14_slapdown(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109E58_slapdown);
+void func_80109E58_slapdown(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_80109E14_slapdown;
+    }
+}
 
 void func_80109E90_slapdown(omObjData *obj) {
     if (D_800D530C_main == 1) {
