@@ -33,7 +33,9 @@ void Hu3DAnimInit(s16 count) {
     D_800B19E4_main = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_8001FED0_main);
+s32 func_8001FED0_main(s16 arg0) {
+    return D_800D1104_main[arg0].unk00 == D_800D1104_main[arg0].unk04;
+}
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_8001FF04_main);
 
