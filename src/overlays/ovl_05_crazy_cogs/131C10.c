@@ -1,6 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801059A0_crazy_cogs);
+void func_8010B6E0_crazy_cogs(void);
+
+void func_801059A0_crazy_cogs(void) {
+    func_8010B6E0_crazy_cogs();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801059BC_crazy_cogs);
 
