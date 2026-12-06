@@ -10,7 +10,11 @@ extern s32 D_801116F4_pump_pump_away;
 extern s32 D_801116F8_pump_pump_away;
 extern s32 fontcolor;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801059A0_pump_pump_away);
+void func_80110D28_pump_pump_away(void);
+
+void func_801059A0_pump_pump_away(void) {
+    func_80110D28_pump_pump_away();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801059BC_pump_pump_away);
 
