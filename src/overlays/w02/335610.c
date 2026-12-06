@@ -75,6 +75,9 @@ extern Object *D_8011ECB0_w02;
 extern omObjData *D_8011ECE8_w02[];
 extern Object *D_8011ECD8_w02[];
 
+void func_801162C0_w02(omObjData *obj);
+extern omObjData *D_8011ECE8_w02[];
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -902,7 +905,16 @@ void func_8011646C_w02(s32 playerNo, s32 type) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011656C_w02);
+void func_8011656C_w02(u32 arg0) {
+    omObjData *temp_v0 = omAddObj(0x3FFF, 0, 0, -1, func_801162C0_w02);
+
+    D_8011ECE8_w02[arg0] = temp_v0;
+    temp_v0->work[0] = arg0;
+    D_8011ECE8_w02[arg0]->work[1] = 0;
+    D_8011ECE8_w02[arg0]->work[2] = 0;
+    D_8011ECE8_w02[arg0]->rot.x = MBRand(360.0f);
+    D_8011ECE8_w02[arg0]->trans.x = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80116608_w02);
 
