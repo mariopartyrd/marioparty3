@@ -28,6 +28,9 @@ s32 func_800EF7D4_name_81(Object *arg0);
 
 extern UnkBoard D_80105560_name_81[16];
 
+extern UnkBoard D_80105560_name_81[16];
+static void func_800EF8EC_name_81(omObjData *func);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -159,7 +162,32 @@ void func_800EF880_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF8EC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF9C4_name_81);
+u32 func_800EF9C4_name_81(Object *arg0, s16 arg1, s16 arg2) {
+    omObjData *obj;
+    UnkBoard *temp_s1;
+    s32 i;
+    s32 ret;
+
+    for (i = 0; i < ARRAY_COUNT(D_80105560_name_81); i++) {
+        temp_s1 = &D_80105560_name_81[i];
+        if (temp_s1->unk_08 == NULL) {
+            break;
+        }
+    }
+
+    if (i != ARRAY_COUNT(D_80105560_name_81)) {
+        obj = omAddObj(0x2000, 0, 0, -1, func_800EF8EC_name_81);
+        temp_s1->unk_08 = obj;
+        obj->work[0] = i;
+        temp_s1->unk_04 = arg0;
+        temp_s1->unk_00 = arg1;
+        temp_s1->unk_02 = arg2;
+        ret = i;
+    } else {
+        ret = -1;
+    }
+    return ret;
+}
 
 void func_800EFA8C_name_81(Object *arg0, s16 arg1, s32 arg2) {
     func_800D918C_name_81(arg0, arg1, 0, 0xA, arg2 & 0xFFFF);
