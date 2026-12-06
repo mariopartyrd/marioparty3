@@ -287,7 +287,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80115198_duel05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_801151E4_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80115230_duel05);
+void func_80115230_duel05(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+
+    func_800E9F4C_name_81(0xa, &player->nnlink, &player->nnidx);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8011525C_duel05);
 
