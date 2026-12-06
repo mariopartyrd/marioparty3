@@ -287,7 +287,9 @@ void func_8010DF04_staff(UnkStaff_2 *arg0, s16 arg1) {
     arg0->unk_0A = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DF0C_staff);
+void func_8010DF0C_staff(UnkStaff_2 *arg0, s32 mask, s32 value) {
+    arg0->unk_04 = value | (arg0->unk_04 & ~mask);
+}
 
 s16 func_8010DF24_staff(UnkStaff_2 *arg0) {
     return arg0->unk_04;
