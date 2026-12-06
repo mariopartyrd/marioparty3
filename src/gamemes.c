@@ -91,6 +91,7 @@ extern s16 D_800B1B70_main[];
 extern GAMEMES gMesData[];
 extern s32 omovl;
 extern u16 D_800D530C_main;
+s16 func_8003A37C_main(GAMEMES *gMes, const char *arg1, u8 arg2, s16 arg3, s16 arg4);
 s32 func_8003B4D8_main(GAMEMES *gMes, s32, s32);
 
 s8 func_80036610_main(void) {
@@ -513,7 +514,15 @@ s32 func_8003A2EC_main(GAMEMES *gMes, Gfx **arg1) {
     return func_80039E80_main(gMes, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A308_main);
+s16 func_8003A308_main(GAMEMES *gMes, const char *arg1, u8 arg2, s16 arg3, s16 arg4) {
+    s16 i;
+
+    for (i = 0; i < 16; i++) {
+        gMes->strGId[i] = -1;
+        gMes->strSprId[i] = -1;
+    }
+    return func_8003A37C_main(gMes, arg1, arg2, arg3, arg4);
+}
 
 s16 func_8003A3C4_main(GAMEMES *gMes, const char *, u8, s16, s16, f32, f32);
 s16 func_8003A37C_main(GAMEMES *gMes, const char *arg1, u8 arg2, s16 arg3, s16 arg4) {
