@@ -4,6 +4,23 @@ extern u32 D_8010C800_crowd_cover;
 
 void func_80107E40_crowd_cover(omObjData *);
 
+typedef struct MgEntityWork {
+    /* 0x00 */ char unk_00[0x14];
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ char unk_18[2];
+    /* 0x1A */ u8 unk_1A;
+    /* 0x1B */ char unk_1B[9];
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ char unk_26[2];
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ f32 unk_30;
+    /* 0x34 */ char unk_34[8];
+    /* 0x3C */ f32 unk_3C;
+    /* 0x40 */ char unk_40[0x28];
+} MgEntityWork; // sizeof 0x68
+extern MgEntityWork *D_8010D8EC_crowd_cover;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105B58_crowd_cover);
@@ -207,7 +224,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B040
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B080_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B0BC_crowd_cover);
+MgEntityWork *func_8010B0BC_crowd_cover(s16 id) {
+    if (id == -1) {
+        return NULL;
+    }
+    return &D_8010D8EC_crowd_cover[id];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B0FC_crowd_cover);
 
