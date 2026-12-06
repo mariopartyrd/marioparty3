@@ -159,7 +159,11 @@ void func_8010C52C_spotlight_swim(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010C550_spotlight_swim);
+void func_8010C550_spotlight_swim(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010C52C_spotlight_swim;
+    }
+}
 
 void func_8010C588_spotlight_swim(omObjData *obj) {
     if (D_800D530C_main == 1) {
