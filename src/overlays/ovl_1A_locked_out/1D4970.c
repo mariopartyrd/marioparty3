@@ -88,7 +88,22 @@ s16 func_80109FAC_locked_out(s32 arg0) {
     return temp_s0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109FF4_locked_out);
+s16 func_80109FF4_locked_out(s16 sprite, s16 count) {
+    s16 group;
+    s32 i;
+
+    if (sprite == -1) {
+        return -1;
+    }
+    group = HuSprGrpCreate(count, 0);
+    if (group == -1) {
+        return -1;
+    }
+    for (i = 0; i < count; i++) {
+        func_80055024_main(group, i, sprite, 0);
+    }
+    return group;
+}
 
 HuSprite_Unk84_Unk00_Struct *func_8010A0BC_locked_out(s16 sprite, s16 index) {
     return &func_80055194_main(sprite)->unk00[index];
