@@ -7,6 +7,10 @@ extern u16 D_8010A65C_game_guys_roulette;
 
 void func_80105C40_game_guys_roulette(void);
 
+extern u16 D_800D530C_main;
+
+void func_801088B0_game_guys_roulette(omObjData *);
+
 void func_801059A0_game_guys_roulette(void) {
     func_80105C40_game_guys_roulette();
 }
@@ -155,7 +159,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108998_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801089EC_game_guys_roulette);
+void func_801089EC_game_guys_roulette(omObjData *arg0) {
+    if (D_800D530C_main == 1) {
+        arg0->func = func_801088B0_game_guys_roulette;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A14_game_guys_roulette);
 
