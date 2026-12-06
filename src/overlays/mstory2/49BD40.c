@@ -193,7 +193,17 @@ void func_80107280_mstory2(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801072AC_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801072F8_mstory2);
+s32 func_801072F8_mstory2(s16 model) {
+    f32 frame = func_8001C7D0_main(model);
+    s32 ret = 0;
+
+    if (frame == -1.0f) {
+        if (D_800CCF58_main[HmfModelData[model].unk02].unk02 <= HmfModelData[model].unk40) {
+            ret = -1;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801073A4_mstory2);
 
