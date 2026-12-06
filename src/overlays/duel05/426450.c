@@ -524,7 +524,9 @@ void func_80115370_duel05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80115378_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_801153E8_duel05);
+void func_801153E8_duel05(void) {
+    GwSystem.boardData.halfWordBytes[(s16)MBDGetCurrentPlayerIndex()] = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8011541C_duel05);
 
