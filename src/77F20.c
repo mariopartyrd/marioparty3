@@ -31,7 +31,9 @@ char func_80077520_main(ALCSeq *seq, s32 *pDeltaTicks) {
 
 INCLUDE_ASM("asm/nonmatchings/77F20", func_800775A0_main);
 
-INCLUDE_ASM("asm/nonmatchings/77F20", func_80077810_main);
+f32 func_80077810_main(ALCSeq *seq, s32 ticks, u32 tempo) {
+    return (f32)(((f32)ticks * (f32)tempo) / ((f32)seq->base->division * 1000000.0));
+}
 
 INCLUDE_ASM("asm/nonmatchings/77F20", func_8007788C_main);
 
