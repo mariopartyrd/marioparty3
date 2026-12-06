@@ -677,7 +677,9 @@ void func_80111E00_option(s32 arg0) {
     } while (!(arg0 & *D_800D5558_main));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111E3C_option);
+void func_80111E3C_option(s32 arg0, s16 arg1) {
+    func_8005BE30_main(D_80115A78_option[arg0].unk_00, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111E74_option);
 
