@@ -67,6 +67,8 @@ void func_800D898C_name_81(Object *, u8);
 
 void func_800EE114_name_81(void);
 
+void func_800F8CD8_name_81(s32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -682,7 +684,10 @@ void func_800F397C_name_81(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3A04_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3AF4_name_81);
+void func_800F3AF4_name_81(s32 playerIndex, f32 arg1) {
+    func_8001C92C_main(MBDGetPlayerStruct(playerIndex)->player_obj->omObj1->model[0], arg1);
+    func_800F8CD8_name_81(playerIndex, arg1);
+}
 
 void func_800F3B54_name_81(s32 player, u8 difficulty) {
     MBDGetPlayerStruct(player)->cpu_difficulty = D_80101370_name_81[difficulty];
