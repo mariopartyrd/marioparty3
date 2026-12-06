@@ -4,7 +4,7 @@
 #include "ultra64.h"
 
 void WipeInit(void);
-void WipeCreateIn(s32, s32);
+void WipeCreateIn(s16, s16);
 s32 WipeCreateOut(s32, s32);
 s32 WipeStatGet(void);
 void WipeColorSet(u8, u8, u8);
