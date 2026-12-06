@@ -3,6 +3,11 @@
 extern omObjData *D_80111BD8_rockin_raceway;
 extern omObjData *D_80111C30_rockin_raceway;
 
+extern omObjData *D_80111C30_rockin_raceway;
+extern s16 D_80111C34_rockin_raceway;
+
+void func_8010CE90_rockin_raceway(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80105C24_rockin_raceway);
@@ -147,7 +152,10 @@ void func_8010D104_rockin_raceway(void) {
     D_80111C30_rockin_raceway->func = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D114_rockin_raceway);
+void func_8010D114_rockin_raceway(void) {
+    D_80111C34_rockin_raceway = 0;
+    D_80111C30_rockin_raceway->func = func_8010CE90_rockin_raceway;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D134_rockin_raceway);
 
