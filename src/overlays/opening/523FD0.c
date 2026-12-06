@@ -483,7 +483,9 @@ void func_80107D9C_opening(s32 arg0, s8 arg1, s32 arg2) {
     func_800601BC_main(D_801171B8_opening[arg0].unk_00, arg2, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107DD8_opening);
+void func_80107DD8_opening(s32 arg0, s16 arg1, s32 arg2) {
+    func_8005E1D8_main(D_801171B8_opening[arg0].unk_00, arg1, arg2);
+}
 
 s16 func_80107E10_opening(s32 arg0) {
     return D_801171B8_opening[arg0].unk_00;
