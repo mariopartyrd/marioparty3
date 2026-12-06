@@ -9,7 +9,11 @@ typedef struct UnkPuddlePaddle {
     /* 0x0E */ s16 unk_0E;
 } UnkPuddlePaddle; // size >= 0x10
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801059A0_puddle_paddle);
+void func_801059BC_puddle_paddle(void);
+
+void func_801059A0_puddle_paddle(void) {
+    func_801059BC_puddle_paddle();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801059BC_puddle_paddle);
 
