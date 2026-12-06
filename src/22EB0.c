@@ -176,7 +176,12 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D3AC_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D3D0_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D4B8_main);
+void func_8002D4B8_main(s16 arg0) {
+    if (arg0 != 0xFF) {
+        HuMemFreeAllWithTag((s16)(arg0 + 0x2874));
+        D_800CCF58_main[arg0].unk02 = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D514_main);
 
