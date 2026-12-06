@@ -139,7 +139,15 @@ void func_800DC3A0_name_81(void) {
     D_8010562C_name_81 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC3AC_name_81);
+void func_800DC3AC_name_81(s32 arg0) {
+    UnkDiceRelated *temp_s0 = &D_800CDBD0_main[arg0];
+
+    if (temp_s0->unk28 != -1) {
+        HuAudFXStop(temp_s0->unk28);
+        temp_s0->unk28 = -1;
+    }
+    temp_s0->unk2A = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC410_name_81);
 
