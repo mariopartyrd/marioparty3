@@ -32,6 +32,8 @@ void func_80110C9C_option(s32, s32);
 
 void func_80110D50_option(s32, s32);
 
+void func_80110DCC_option(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -606,7 +608,9 @@ void func_801132C8_option(s32 arg0, s32 arg1) {
     func_80110D50_option(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801132E4_option);
+void func_801132E4_option(s32 arg0, s32 arg1) {
+    func_80110DCC_option(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113300_option);
 
