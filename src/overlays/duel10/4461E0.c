@@ -5,6 +5,8 @@ extern s8 D_80100E20_name_81;
 
 void func_800FFA28_name_81(Vec *);
 
+void func_8010E4B4_duel10(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_801059D0_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80105A58_duel10);
@@ -152,7 +154,9 @@ void func_8010E494_duel10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E4B4_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E8D4_duel10);
+void func_8010E8D4_duel10(void) {
+    func_8010E4B4_duel10(-1, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E8F4_duel10);
 
