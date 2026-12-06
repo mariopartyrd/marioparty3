@@ -7,9 +7,17 @@ void func_800F4208_name_81(void);
 
 extern f32 D_801014D8_name_81;
 
+extern RectF D_801014D0_name_81;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DBE50", func_800F4080_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DBE50", func_800F40E4_name_81);
+void func_800F40E4_name_81(void) {
+    D_801014D0_name_81.x1 = 16.0f;
+    D_801014D0_name_81.y1 = 12.0f;
+    D_801014D0_name_81.x2 = 16.0f;
+    D_801014D0_name_81.y2 = 228.0f;
+    CameraScissorSet(0, &D_801014D0_name_81);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DBE50", func_800F413C_name_81);
 
