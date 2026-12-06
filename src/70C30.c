@@ -1,6 +1,9 @@
 #include "common.h"
 #include "PR/n_libaudio.h"
 
+char func_80076E00_main(ALSeq *seq, s32 *pDeltaTicks);
+void func_8007707C_main(ALSeq *seq, ALSeqMarker *m);
+
 void func_800711BC_main(N_ALSeqPlayer *seqp, f32 tempo);
 void func_80071548_main(N_ALSeqPlayer *seqp, s32 chan);
 
@@ -195,4 +198,25 @@ void func_8007161C_main(N_ALSeqPlayer *seqp, N_ALVoiceState *vs) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_8007170C_main);
+void func_8007170C_main(N_ALSeqPlayer *seqp) {
+    N_ALEvent evt;
+    s32 deltaTicks;
+    ALSeq *seq = seqp->target;
+
+    if ((seqp->state != AL_PLAYING) || (seq == NULL)) {
+        return;
+    }
+    if (!func_80076E00_main(seq, &deltaTicks)) {
+        return;
+    }
+    if (seqp->loopCount) {
+        if (alSeqGetTicks(seq) + deltaTicks >= seqp->loopEnd->curTicks) {
+            func_8007707C_main(seq, seqp->loopStart);
+            if (seqp->loopCount != -1) {
+                seqp->loopCount--;
+            }
+        }
+    }
+    evt.type = AL_SEQ_REF_EVT;
+    alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, deltaTicks * seqp->uspt);
+}
