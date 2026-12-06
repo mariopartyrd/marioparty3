@@ -51,7 +51,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010840C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80108444_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010847C_bowser_toss);
+void func_8010847C_bowser_toss(omObjData *obj, s16 a, s16 b) {
+    HmfModel *first = &HmfModelData[obj->model[a]];
+    HmfModel *second = &HmfModelData[obj->model[b]];
+    HmfData *hmf = first->hmf;
+
+    first->hmf = second->hmf;
+    second->hmf = hmf;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801084DC_bowser_toss);
 
