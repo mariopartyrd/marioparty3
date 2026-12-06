@@ -90,6 +90,7 @@ extern s16 D_800B1B50_main[];
 extern s16 D_800B1B70_main[];
 extern GAMEMES gMesData[];
 extern s32 omovl;
+extern u16 D_800D530C_main;
 s32 func_8003B4D8_main(GAMEMES *gMes, s32, s32);
 
 s8 func_80036610_main(void) {
@@ -405,7 +406,23 @@ void GMesClose(void) {
     D_800B1A52_main = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_800371DC_main);
+s32 func_800371DC_main(void) {
+    s32 stat;
+
+    if (HmfPauseF != 0) {
+        return 1;
+    }
+    if (D_800D530C_main != 0) {
+        return 1;
+    }
+    stat = GMesStatGet();
+    if (stat == 0 || (stat & 2)) {
+        if (--D_800B1A54_main < 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 void func_8003724C_main(s16 arg0) {
     D_800B1A54_main = arg0;
