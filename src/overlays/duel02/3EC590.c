@@ -1,6 +1,9 @@
 #include "common.h"
 
 extern omObjData *D_8011761C_duel02;
+extern Vec D_80105540_name_81;
+
+void func_800FC8C4_name_81(Vec *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_801059D0_duel02);
 
@@ -28,7 +31,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_801060D4_duel02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80106160_duel02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80106244_duel02);
+void func_80106244_duel02(void) {
+    func_800FC8C4_name_81(&D_80105540_name_81);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80106264_duel02);
 
