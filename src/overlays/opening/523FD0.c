@@ -121,6 +121,10 @@ void opModelKill(s32);
 
 void opSprKill(s32);
 
+extern Process *D_80114EA0_opening;
+void opEventInit(void);
+void opDemoMain(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -143,7 +147,10 @@ void opEventInit(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleCreate);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoCreate);
+void opDemoCreate(void) {
+    opEventInit();
+    D_80114EA0_opening = omAddPrcObj(opDemoMain, 0x5000, 0x800, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEventCreate);
 
