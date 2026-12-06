@@ -217,7 +217,10 @@ void opSprCreate(s32 arg0, s32 arg1) {
     opEspCreate(arg0, arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprBGCreate);
+void opSprBGCreate(s32 index, s32 arg1) {
+    opSprCreate(index, arg1);
+    func_8000BC48_main(D_80114EB0_opening[index].unk_00, 0x4000);
+}
 
 void opSprKill(s32 arg0) {
     opEspKill();
