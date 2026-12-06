@@ -60,6 +60,8 @@ extern s8 D_8011CF98_w03[2][5][7];
 extern s32 D_8011EB94_w03;
 extern s32 D_8011EB98_w03;
 
+extern Object *D_8011EBB4_w03;
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -706,7 +708,41 @@ void func_80112EB4_w03(void *arg0) {
     process->user_data = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80112EF0_w03);
+void func_80112EF0_w03(void) {
+    s32 *done = HuPrcCurrentGet()->user_data;
+    f32 angle = 0.0f;
+    f32 scale = 1.0f;
+    GW_SYSTEM *system = &GwSystem;
+
+    while (1) {
+        D_8011EBB4_w03->rot.x = -sindf(angle);
+        D_8011EBB4_w03->rot.z = cosdf(angle);
+        angle += 30.0f;
+        if (angle > 360.0f) {
+            angle -= 360.0f;
+        }
+
+        if (*done != 0) {
+            D_8011EBB4_w03->scale.x =
+                D_8011EBB4_w03->scale.y =
+                    D_8011EBB4_w03->scale.z = scale;
+            scale -= 0.1f;
+            if (scale <= 0.0f) {
+                break;
+            }
+        }
+        HuPrcVSleep();
+    }
+
+    D_8011EBB4_w03->scale.x =
+        D_8011EBB4_w03->scale.y =
+            D_8011EBB4_w03->scale.z = 0.0f;
+    GwPlayer[system->current_player_index].itemNo[MBItemFind(CUR_PLAYER, ITEM_KOOPA_KARD)] = ITEM_NONE;
+    MBItemRemoveEmpty(system->current_player_index);
+    MBStatusItemIconSprReinit(system->current_player_index);
+    MBModelKill(D_8011EBB4_w03);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80113080_w03);
 
