@@ -8,6 +8,9 @@ void func_800ECD88_name_81(s32, s32, s32);
 
 void func_8010E96C_duel05(void);
 
+void func_800FF640_name_81(s32);
+void func_8010DA04_duel05(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_801059D0_duel05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80105A58_duel05);
@@ -104,7 +107,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010DA04_duel05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010DA94_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010DB10_duel05);
+void func_8010DB10_duel05(void) {
+    Hu3DCamInit(1U);
+    func_8010DA04_duel05();
+    func_800FF640_name_81(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010DB3C_duel05);
 
