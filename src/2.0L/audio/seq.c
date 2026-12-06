@@ -98,7 +98,9 @@ s32 func_80076E00_main(ALSeq *seq, s32 *pDeltaTicks) {
     return TRUE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80076E68_main);
+f32 func_80076E68_main(ALSeq *seq, s32 ticks, u32 tempo) {
+    return ((f32)(((f32)(ticks) * (f32)(tempo)) / ((f32)(seq->division) * 1000000.0)));
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80076ED0_main);
 
