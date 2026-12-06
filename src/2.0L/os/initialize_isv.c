@@ -11,6 +11,11 @@ typedef struct ISVDbg {
 
 extern ISVDbg *D_800CCF90_main;
 extern OSPiHandle *D_800C4CF0_main;
+extern char *(*__printfunc)(char *dst, const char *src, unsigned int count);
+extern u32 D_800D5568_main;
+extern u16 D_800D6A24_main;
+s32 __checkHardware_isv(void);
+void func_80081A20_main(void);
 
 void isPrintfInit(void) {
     D_800C4CF0_main = osCartRomInit();
@@ -69,4 +74,38 @@ s32 is_proutSyncPrintf(void *arg, const u8 *str, s32 count) {
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/os/initialize_isv", __checkHardware_isv);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/os/initialize_isv", __osInitialize_isv);
+typedef struct __osExceptionVector {
+    /* 0x00 */ u32 inst1;
+    /* 0x04 */ u32 inst2;
+    /* 0x08 */ u32 inst3;
+    /* 0x0C */ u32 inst4;
+} __osExceptionVector;
+
+extern __osExceptionVector D_800CD1A0_main;
+extern __osExceptionVector __isExpJP;
+
+void __osInitialize_isv(void) {
+    void (*fn)(void);
+    OSPiHandle *hnd;
+
+    if (D_800D5568_main == 0x49533634 || __checkHardware_isv()) {
+        if (D_800CCF90_main != NULL) {
+            __printfunc = (char *(*)(char *, const char *, unsigned int))is_proutSyncPrintf;
+            isPrintfInit();
+        }
+        if (D_800D6A24_main & 2) {
+            hnd = osCartRomInit();
+            D_800CD1A0_main = *(__osExceptionVector *)0x80000180;
+            *(__osExceptionVector *)0x80000180 = __isExpJP;
+            osWritebackDCache(&D_800CD1A0_main, 0x10);
+            osInvalICache(&D_800CD1A0_main, 0x10);
+            osWritebackDCache((void *)0x80000000, 0x190);
+            osInvalICache((void *)0x80000000, 0x190);
+            osEPiReadIo(hnd, 0xBFF00010, (u32 *)&fn);
+            fn();
+        }
+        if (D_800D6A24_main & 2) {
+            func_80081A20_main();
+        }
+    }
+}
