@@ -193,5 +193,3 @@ s32 func_800783C8_main(ALSynth *drvr, ALPlayer **client) {
 
     return (*client)->samplesLeft;
 }
-
-INCLUDE_RODATA("asm/nonmatchings/2.0L/audio/synthesizer", D_800A8518_main);

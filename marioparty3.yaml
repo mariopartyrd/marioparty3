@@ -515,7 +515,7 @@ segments:
       - [0xA9070, .rodata, 2.0L/audio/seq]
       - [0xA90A0, .rodata, 77F20]
       - [0xA9100, .rodata, 2.0L/audio/synthesizer]
-      - [0xA9128, .rodata, 2.0L/gu/cosf]
+      - [0xA9120, .rodata, 2.0L/gu/cosf]
       - [0xA9180, .rodata, 2.0L/gu/lookat]
       - [0xA91A0, .rodata, 2.0L/gu/lookathil]
       - [0xA91D0, .rodata, 2.0L/gu/lookatref]
