@@ -22,6 +22,7 @@ extern u8 D_800A26D0_main;
 extern f32 D_800D0A3C_main;
 extern f32 D_800D51F4_main;
 extern void *D_800D1F80_main[8];
+extern Gfx D_800A2728_main[];
 void func_800641C8_main(s32 arg0, f32 arg1);
 void func_8006265C_main(Gfx **dl, s32 arg1);
 void func_800635F4_main(s32 arg0);
@@ -97,9 +98,20 @@ void *WipeMalloc(u32 size) {
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_80062168_main);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_80062244_main);
+void func_8006231C_main(Gfx **dl, u8 alpha, Gfx *arg2);
 
-void func_8006231C_main(Gfx **dl, u8 alpha) {
+s32 func_80062244_main(Gfx **dl) {
+    if (D_800D0A3C_main == 0.0f) {
+        return 0;
+    }
+    func_8006231C_main(dl, D_800D51F4_main / D_800D0A3C_main * 255.0f, D_800A2728_main);
+    if (D_800D51F4_main >= D_800D0A3C_main) {
+        return 0;
+    }
+    return 1;
+}
+
+void func_8006231C_main(Gfx **dl, u8 alpha, Gfx *arg2) {
     gSPDisplayList((*dl)++, D_800A26D8_main);
     gDPSetRenderMode((*dl)++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
     gDPSetCombineMode((*dl)++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
