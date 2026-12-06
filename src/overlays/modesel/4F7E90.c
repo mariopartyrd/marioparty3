@@ -274,7 +274,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801077FC_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107838_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107870_modesel);
+s16 func_80107870_modesel(s32 arg0) {
+    return D_80110998_modesel[arg0].unk_00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010788C_modesel);
 
