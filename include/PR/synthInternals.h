@@ -35,6 +35,21 @@ typedef struct ALFilter_s {
     /* 0x10 */ s32 type;
 } ALFilter;
 
+typedef struct ALMainBus_s {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ s32 sourceCount;
+    /* 0x18 */ s32 maxSources;
+    /* 0x1C */ ALFilter **sources;
+} ALMainBus;
+
+typedef struct ALAuxBus_s {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ s32 sourceCount;
+    /* 0x18 */ s32 maxSources;
+    /* 0x1C */ ALFilter **sources;
+    /* 0x20 */ char fx[0x2C];
+} ALAuxBus;
+
 typedef struct ALParam_s {
     /* 0x00 */ struct ALParam_s *next;
     /* 0x04 */ s32 delta;
