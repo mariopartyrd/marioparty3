@@ -292,7 +292,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010E7C0_duel01);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010E8D8_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010E904_duel01);
+void func_8010E904_duel01(void) {
+    func_8001C814_main(*D_801194A0_duel01->omObj1->model, 1, 4);
+    func_8001C92C_main(*D_801194A0_duel01->omObj1->model, 1.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010E954_duel01);
 
