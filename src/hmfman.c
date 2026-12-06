@@ -695,7 +695,14 @@ void func_8001F974_main(s16 arg0, s16 arg1) {
     HmfModelData[arg0].unk08 = HmfModelData[arg1].unk08;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F9E4_main);
+void func_8001F9E4_main(s16 arg0, u8 arg1) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    s16 i;
+
+    for (i = 0; i < hmf->unk10; i++) {
+        hmf->unk60[i].unk20 = arg1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001FA68_main);
 
