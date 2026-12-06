@@ -49,6 +49,8 @@ extern MotionLinkWork *D_800D1714_main;
 
 extern omObjData *D_801100D4_chancetime;
 
+s32 func_8010B6F4_chancetime(s16 model);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107300_chancetime);
 
 void func_80107A80_chancetime(void) {
@@ -162,7 +164,12 @@ s32 func_8010B6F4_chancetime(s16 model) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010B7A0_chancetime);
+void func_8010B7A0_chancetime(s16 model) {
+    HuPrcSleep(15);
+    while (func_8010B6F4_chancetime(model) == 0) {
+        HuPrcVSleep();
+    }
+}
 
 void func_8010B7EC_chancetime(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
     Vec pos;
