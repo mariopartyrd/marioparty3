@@ -158,7 +158,14 @@ void func_80106FC8_mstory5(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
     func_80106B48_mstory5(arg0, &pos, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80106FF4_mstory5);
+void func_80106FF4_mstory5(omObjData *obj, f32 x, f32 y, f32 z, s32 arg4, s32 arg5) {
+    Vec pos;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+    func_80106B64_mstory5(obj, &pos, arg4, arg5);
+}
 
 void func_80107024_mstory5(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
     Vec pos;
