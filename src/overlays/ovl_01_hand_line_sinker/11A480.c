@@ -29,7 +29,10 @@ void func_801060A0_hand_line_sinker(omObjData *obj) {
     func_80106100_hand_line_sinker(obj, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801060D0_hand_line_sinker);
+void func_801060D0_hand_line_sinker(omObjData *obj) {
+    obj->trans.z = 5000.0f;
+    func_80106100_hand_line_sinker(obj, 3);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", D_8010BFF0_hand_line_sinker);
 
