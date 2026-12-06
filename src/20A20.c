@@ -16,6 +16,7 @@ typedef struct Hu3DAnim {
 extern Hu3DAnim *D_800D1104_main;
 extern s16 *D_800B19E8_main;
 extern s16 D_800B19E4_main;
+void func_8002038C_main(s16 *a, s16 *b, s16 *c, Vec *out);
 
 void Hu3DAnimInit(s16 count) {
     s32 i;
@@ -87,7 +88,23 @@ f32 func_8002048C_main(f32 x, f32 z, UnkVec3s_8002048C *a, UnkVec3s_8002048C *b)
     return -(dz1 * dx2 - dx1 * dz2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_800204F4_main);
+f32 func_800204F4_main(f32 x, f32 y, f32 z, s16 verts[][3], s16 *face) {
+    Vec n;
+    Vec p;
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    s16 *v = verts[face[1]];
+
+    p.x = v[0];
+    p.y = v[1];
+    p.z = v[2];
+    func_8002038C_main(verts[face[1]], verts[face[2]], verts[face[3]], &n);
+    nx = n.x;
+    ny = n.y;
+    nz = n.z;
+    return y + (nx * (p.x - x) + ny * (p.y - y) + nz * (p.z - z)) / ny;
+}
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80020604_main);
 
