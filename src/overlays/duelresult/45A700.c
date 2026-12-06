@@ -11,14 +11,20 @@ typedef struct DuelResultWork {
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ char unk_0C[0x40];
+    /* 0x0C */ Vec unk_0C;
+    /* 0x18 */ Vec unk_18;
+    /* 0x24 */ char unk_24[0x28];
 } DuelResultWork; // sizeof 0x4C
 
 void func_8010AC6C_duelresult(DuelResultWork *arg0, u32 arg1) {
     arg0->unk_00 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010AC74_duelresult);
+void func_8010AC74_duelresult(DuelResultWork *arg0, f32 x, f32 y, f32 z) {
+    arg0->unk_0C.x = x;
+    arg0->unk_0C.y = y;
+    arg0->unk_0C.z = z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010AC84_duelresult);
 
