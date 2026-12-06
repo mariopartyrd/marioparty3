@@ -22,7 +22,8 @@ typedef struct MgEntityWork {
     /* 0x28 */ s32 unk_28;
     /* 0x2C */ s32 unk_2C;
     /* 0x30 */ f32 unk_30;
-    /* 0x34 */ char unk_34[8];
+    /* 0x34 */ f32 unk_34;
+    /* 0x38 */ f32 unk_38;
     /* 0x3C */ f32 unk_3C;
     /* 0x40 */ Vec unk_40;
     /* 0x4C */ Vec unk_4C;
@@ -231,7 +232,17 @@ void func_8010AD7C_crowd_cover(s16 id, f32 value) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010ADBC_crowd_cover);
+void func_8010ADBC_crowd_cover(s16 id, f32 x, f32 y, f32 z) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_28 |= 0x4000000;
+        work->unk_34 = x;
+        work->unk_38 = y;
+        work->unk_3C = z;
+    }
+}
 
 void func_8010AE1C_crowd_cover(s16 id, f32 value) {
     MgEntityWork *work;
