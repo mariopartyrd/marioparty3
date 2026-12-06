@@ -88,6 +88,11 @@ void func_800F82EC_name_81(s32);
 void func_800F57B0_name_81(s32);
 void func_800F5E2C_name_81(s32);
 
+typedef struct Duel10SprWork {
+    /* 0x00 */ s16 grpId;
+    /* 0x02 */ s16 sprId[3];
+} Duel10SprWork;
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -320,7 +325,13 @@ void func_8010DB24_duel10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010DB60_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010DD5C_duel10);
+void func_8010DD5C_duel10(Duel10SprWork *work) {
+    HuSprKill(work->sprId[0]);
+    HuSprKill(work->sprId[1]);
+    HuSprKill(work->sprId[2]);
+    HuSprGrpKill(work->grpId);
+    HuMemMemoryFreePerm(work);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010DDA4_duel10);
 
