@@ -20,6 +20,8 @@ void func_80109130_winners_wheel(void);
 
 void func_80109C1C_winners_wheel(void);
 
+void func_80109FAC_winners_wheel(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
@@ -162,7 +164,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109E90_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109F80_winners_wheel);
+void func_80109F80_winners_wheel(void) {
+    omAddPrcObj(func_80109FAC_winners_wheel, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109FAC_winners_wheel);
 
