@@ -19,7 +19,9 @@ typedef struct ALSoundState_s {
  * object; the sound player lives at offset 0x0C.
  */
 typedef struct AudioManager_s {
-    /* 0x00 */ char unk_00[0x0C];
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
     /* 0x0C */ ALSndPlayer *sndp;
 } AudioManager;
 
