@@ -134,6 +134,11 @@ void func_8000BBD4_main(u16, s16, s16);
 
 void func_8000BE5C_main(u16, f32, f32);
 
+u16 func_8000B108_main(s32, s32);
+void Hu3DModelPosSet(s16, f32, f32, f32);
+void Hu3DModelRotSet(s16, f32, f32, f32);
+void Hu3DModelScaleSet(s16, f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -493,7 +498,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801106E8_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110754_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801107A0_option);
+void func_801107A0_option(s32 arg0, s32 arg1, s32 arg2) {
+    s16 model = func_8000B108_main(arg1, arg2);
+
+    D_80114F70_option[arg0].unk_00 = model;
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(model, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(model, 1.0f, 1.0f, 1.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011083C_option);
 
