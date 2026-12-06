@@ -4,9 +4,21 @@ void func_8010648C_fridged_bridges(s32, s32);
 
 void func_80109D6C_fridged_bridges(s32, s32, s32);
 
+extern s32 D_8010D360_fridged_bridges;
+extern s32 D_8010D35C_fridged_bridges;
+extern s16 D_8010DA68_fridged_bridges;
+extern s16 D_8010DA60_fridged_bridges;
+void func_80105F34_fridged_bridges(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80105F00_fridged_bridges);
+void func_80105F00_fridged_bridges(omObjData *obj) {
+    D_8010D360_fridged_bridges = 0;
+    D_8010D35C_fridged_bridges = 0;
+    D_8010DA68_fridged_bridges = 0;
+    D_8010DA60_fridged_bridges = -1;
+    obj->func = func_80105F34_fridged_bridges;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80105F34_fridged_bridges);
 
