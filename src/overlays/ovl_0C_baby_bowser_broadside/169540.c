@@ -9,6 +9,14 @@ typedef struct {
     u8 a;
 } RGBA;
 
+typedef struct BabyBowserBroadsideSprite {
+    /* 0x00 */ s8 active;
+    /* 0x01 */ u8 sprite;
+    /* 0x02 */ char unk_02[6];
+} BabyBowserBroadsideSprite; // sizeof 0x8
+
+extern BabyBowserBroadsideSprite *D_80110018_baby_bowser_broadside;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109ED0_baby_bowser_broadside);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109F64_baby_bowser_broadside);
@@ -29,7 +37,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A738_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A7CC_baby_bowser_broadside);
+void func_8010A7CC_baby_bowser_broadside(s16 id) {
+    BabyBowserBroadsideSprite *entry = &D_80110018_baby_bowser_broadside[id];
+
+    if (entry->active != 0) {
+        HuSprAttrSet(entry->sprite, 0, 0x8000);
+        entry->active = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A81C_baby_bowser_broadside);
 
