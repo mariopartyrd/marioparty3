@@ -183,7 +183,11 @@ void func_8010C240_storm_chasers(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C264_storm_chasers);
+void func_8010C264_storm_chasers(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010C240_storm_chasers;
+    }
+}
 
 void func_8010C29C_storm_chasers(omObjData *obj) {
     if (D_800D530C_main == 1) {
