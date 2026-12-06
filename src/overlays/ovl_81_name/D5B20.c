@@ -275,7 +275,14 @@ void func_800F3880_name_81(s32 arg0, s16 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F38DC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F397C_name_81);
+void func_800F397C_name_81(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
+    GW_PLAYER *temp_s0;
+
+    temp_s0 = MBDGetPlayerStruct(arg0);
+    if (temp_s0 == MBDGetPlayerStruct(-1)) {
+        func_800D918C_name_81(temp_s0->player_obj, arg1, arg2, arg3, arg4 & 0xFFFF);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3A04_name_81);
 
