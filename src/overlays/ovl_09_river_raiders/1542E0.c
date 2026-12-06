@@ -15,6 +15,9 @@ extern s8 D_800D20A1_main[];
 
 void func_8010CA4C_river_raiders(omObjData *obj);
 
+extern omObjData *D_8010EE90_river_raiders;
+void func_80106300_river_raiders(omObjData *);
+
 void func_801059A0_river_raiders(void) {
     func_8010D268_river_raiders();
 }
@@ -67,7 +70,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801062
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80106300_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801063FC_river_raiders);
+void func_801063FC_river_raiders(void) {
+    omObjData *obj = omAddObj(950, 1, 10, -1, func_80106300_river_raiders);
+
+    obj->work[0] = 0;
+    D_8010EE90_river_raiders = obj;
+    omSetStatBit(obj, 0xA0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80106448_river_raiders);
 
