@@ -63,7 +63,22 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017790_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017954_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017A84_main);
+typedef struct UnkStruct_800D1714 {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ char unk8[4];
+} UnkStruct_800D1714; // size: 0xC
+
+extern UnkStruct_800D1714 *D_800D1714_main;
+
+void func_80017A84_main(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+    UnkStruct_800D1714 *p = &D_800D1714_main[D_800D20B8_main[arg2][arg1]];
+
+    p->unk2 = arg3;
+    p->unk6 = arg4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017AD8_main);
 
