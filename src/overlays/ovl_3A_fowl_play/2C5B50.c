@@ -212,7 +212,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D4D0_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D5A0_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D6D8_fowl_play);
+void func_8010D6D8_fowl_play(s16 id, s32 value) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010F32C_fowl_play[id];
+        work->unk_14 = value;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D714_fowl_play);
 
