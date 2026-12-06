@@ -91,7 +91,15 @@ void func_800D7934_name_81(Vec *arg0, f32 arg1) {
     arg0->z = ((cosdf(arg1) * sp10.z) - (sindf(arg1) * sp10.x));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D79D0_name_81);
+void func_800D79D0_name_81(Vec *arg0, f32 arg1) {
+    Vec sp10;
+
+    sp10.x = arg0->x;
+    sp10.y = arg0->y;
+
+    arg0->x = ((cosdf(arg1) * sp10.x) - (sindf(arg1) * sp10.y));
+    arg0->y = ((cosdf(arg1) * sp10.y) + (sindf(arg1) * sp10.x));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7A6C_name_81);
 
