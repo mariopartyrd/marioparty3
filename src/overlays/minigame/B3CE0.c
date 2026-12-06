@@ -162,7 +162,11 @@ void func_800E17E4_minigame(omObjData *arg0, f32 x, f32 y, f32 z) {
     arg0->rot.z = z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E17F4_minigame);
+void func_800E17F4_minigame(omObjData *arg0, f32 x, f32 y, f32 z) {
+    arg0->scale.x = x;
+    arg0->scale.y = y;
+    arg0->scale.z = z;
+}
 
 void func_800E1804_minigame(void) {
     D_800EB730_minigame = 0;
