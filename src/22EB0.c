@@ -61,7 +61,25 @@ void func_800225D4_main(void) {
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_80022660_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_80022F08_main);
+void func_80022F08_main(HmfData *hmf) {
+    s16 flag;
+    s16 i;
+    u16 total;
+
+    flag = 0;
+    i = 0;
+    total = 0;
+
+    for (; i < hmf->unk10; i++) {
+        if (hmf->unk60[i].unk50 & 0x20000) {
+            flag = 1;
+        }
+        total += (u16)hmf->unk60[i].unk22;
+    }
+    if (flag && hmf->unkB0 == NULL) {
+        hmf->unkB0 = HuMemAllocTag(total * 0x18, D_800CDD6A_main);
+    }
+}
 
 void func_80022FF4_main(HmfData *hmf) {
     HmfFace *face;
