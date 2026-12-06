@@ -59,6 +59,8 @@ extern s8 D_800D20A1_main[];
 extern s16 D_800CDA7C_main[];
 extern u16 D_800D5558_main[4];
 extern s16 D_800D1244_main[];
+extern s16 D_800B23D0_main[];
+s32 func_800034D8_main(s16);
 s32 func_800078F8_main(s16 arg0);
 s32 func_8000793C_main(s16);
 void func_80007B28_main(s32, s16);
@@ -321,7 +323,33 @@ void func_8004AE00_main(s16 arg0, s16 arg1) {
     func_80007C80_main(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004AE28_main);
+void func_8004AE28_main(void) {
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        D_800B23D0_main[i] = -1;
+    }
+    switch (func_800034D8_main(D_800CDBC8_main)) {
+        case 0:
+            D_800A1906_main |= 1;
+            D_800A1906_main &= ~2;
+            break;
+        case 1:
+            break;
+        case 2:
+            break;
+    }
+    switch (func_800034D8_main(D_800D037E_main)) {
+        case 0:
+            D_800A1906_main |= 0x10;
+            D_800A1906_main &= ~(0x20 | 0x80);
+            break;
+        case 1:
+            break;
+        case 2:
+            break;
+    }
+}
 
 void func_8004AEF0_main(s16 arg0, s16 arg1) {
     UnkStruct_800D6A40_5C *p;
