@@ -81,6 +81,10 @@ extern omObjData *D_8011ECE8_w02[];
 Process *func_8010F6BC_w02(s32 spriteGroup, s16 startX, s16 startY, s16 endX, s16 endY,
                            s16 duration);
 
+extern s32 D_8011ECA8_w02;
+extern s32 D_8011ECA4_w02;
+void func_80112124_w02(void);
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -743,7 +747,125 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80111BDC_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80112124_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80112340_w02);
+void func_80112340_w02(void) {
+    Process *proc;
+    void *file;
+    s32 grpId;
+    s32 charmSpr;
+    s32 booSpr;
+    s32 sfx;
+    s32 x;
+    s32 startX;
+    s32 playerNo;
+    s32 y;
+    s32 i;
+    s32 j;
+    s32 alpha;
+
+    playerNo = (s32)HuPrcCurrentGet()->user_data;
+
+    file = DataRead(0x21002C);
+    booSpr = func_80055810_main(file);
+    DataClose(file);
+    file = DataRead(0x1301BA);
+    charmSpr = func_80055810_main(file);
+    DataClose(file);
+    file = DataRead(0x1301B9);
+    D_8011ECA8_w02 = func_80055810_main(file);
+    DataClose(file);
+
+    grpId = HuSprGrpCreate(2, 2);
+    func_800550F4_main(grpId, 0, 1);
+    func_80055024_main(grpId, 0, booSpr, 0xC);
+    HuSprPriSet(grpId, 0, 9);
+    HuSprAttrSet(grpId, 0, 0x1000);
+    func_800554C4_main(grpId, 0, -1);
+    func_80055024_main(grpId, 1, charmSpr, 0);
+    HuSprPriSet(grpId, 1, 9);
+    HuSprAttrSet(grpId, 1, 0x9000);
+    func_80055420_main(grpId, 1, 0xFF, 0xFF, 0xFF);
+    func_80055458_main(grpId, 1, 0xFF);
+    HuSprScaleSet(grpId, 1, 2.0f, 2.0f);
+    func_800554C4_main(grpId, 1, 0);
+
+    if (playerNo & 1) {
+        x = 0xC8;
+        HuSprAttrSet(grpId, 0, 1);
+        HuSprAttrSet(grpId, 1, 1);
+        func_80054904_main(grpId, 1, 0x14, -5);
+    } else {
+        x = 0x78;
+        func_80054904_main(grpId, 1, -0x14, -5);
+    }
+
+    if (playerNo < 2) {
+        y = -0x20;
+    } else {
+        y = 0x110;
+    }
+
+    HuPrcSleep(0x14);
+    GwPlayer[playerNo].itemNo[MBItemFind(playerNo, ITEM_BOO_REPELLENT)] = ITEM_NONE;
+    MBItemRemoveEmpty(playerNo);
+    MBStatusItemIconSprReinit(playerNo);
+
+    // TODO: this sure is some cod...
+    while (1) {
+        if (playerNo < 2) {
+            y += 5;
+            if (y > 50) {
+                break;
+            }
+        } else {
+            y -= 5;
+            if (y < 210) {
+                break;
+            }
+        }
+    loop:
+        func_80054904_main(grpId, 0, x, y);
+        HuPrcVSleep();
+
+        if (playerNo < 2) {
+            y += 5;
+            if (y < 51) {
+                goto loop;
+            }
+            break;
+        }
+    }
+
+    HuPrcSleep(0xA);
+    HuSprAttrReset(grpId, 1, 0x8000);
+    sfx = HuAudFXPlay(0x14C);
+    D_8011ECA4_w02 = playerNo;
+
+    for (j = 0; j < 4; j++) {
+        for (i = 0; i < 6; i++) {
+            proc = omAddPrcObj(func_80112124_w02, 0x4002, 0, 0);
+            proc->user_data = (void *)i;
+            HuPrcSleep(2);
+        }
+        HuPrcSleep(5);
+    }
+
+    HuPrcChildLink(HuPrcCurrentGet(), proc);
+    HuPrcChildWait();
+    HuAudFXStop(sfx);
+    func_80055458_main(grpId, 1, 0);
+
+    for (alpha = 0xFF; alpha >= 0; alpha -= 30) {
+        func_80055458_main(grpId, 0, alpha);
+        HuPrcVSleep();
+    }
+
+    func_80055458_main(grpId, 0, 0);
+    HuSprGrpKill(grpId);
+    HuSprKill(D_8011ECA8_w02);
+    HuSprKill(charmSpr);
+    HuSprKill(booSpr);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80112734_w02);
 
