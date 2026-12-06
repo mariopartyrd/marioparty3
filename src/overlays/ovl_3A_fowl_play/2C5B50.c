@@ -148,7 +148,14 @@ void func_8010CE04_fowl_play(s16 id, s32 value) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010CE44_fowl_play);
+void func_8010CE44_fowl_play(s16 id, f32 value) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010F32C_fowl_play[id];
+        work->unk_30 = value;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010CE84_fowl_play);
 
