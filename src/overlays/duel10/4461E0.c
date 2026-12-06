@@ -129,7 +129,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E268_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E31C_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E338_duel10);
+void func_8010E338_duel10(void) {
+    Process *temp_s0;
+
+    temp_s0 = HuPrcCurrentGet();
+    HuPrcChildLink(temp_s0, func_800E39AC_name_81(GwSystem.current_player_index));
+    HuPrcChildWait();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E37C_duel10);
 
