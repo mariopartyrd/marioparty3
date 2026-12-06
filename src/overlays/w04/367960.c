@@ -32,6 +32,10 @@ extern s32 D_8011E058_w04;
 
 void func_80107828_w04(void);
 
+extern Object *D_8011E090_w04;
+extern Object *D_8011E094_w04[];
+void func_80108268_w04(s16 arg0);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -214,7 +218,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80108200_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80108268_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801083D4_w04);
+void func_801083D4_w04(void) {
+    s32 i;
+
+    D_8011E090_w04 = NULL;
+    for (i = 0; i < 2; i++) {
+        D_8011E094_w04[i] = 0;
+        func_80108268_w04(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80108434_w04);
 
