@@ -257,7 +257,12 @@ s16 opMotionIdGet(s32 arg0) {
     return D_80115630_opening[arg0].unk_02;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelRotSet);
+void opModelRotSet(s32 arg0, f32 x, f32 y, f32 z) {
+    D_80115630_opening[arg0].rot.x = x;
+    D_80115630_opening[arg0].rot.y = y;
+    D_80115630_opening[arg0].rot.z = z;
+    Hu3DModelRotSet(D_80115630_opening[arg0].unk_00, x, y, z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelPosSet);
 
