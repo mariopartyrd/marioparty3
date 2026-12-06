@@ -1,8 +1,38 @@
 #include "common.h"
 
+s16 func_800770C8_main(ALSeq *seq);
+s32 func_800770F8_main(ALSeq *seq);
+
 u32 func_80077148_main(ALSeq *seq);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80076BB0_main);
+void func_80076BB0_main(ALSeq *seq, u8 *ptr, s32 len) {
+    seq->base = ptr;
+    seq->len = len;
+    seq->lastStatus = 0;
+    seq->lastTicks = 0;
+    seq->curPtr = ptr;
+
+    if (func_800770F8_main(seq) != 0x4D546864) {
+        return;
+    }
+    func_800770F8_main(seq);
+    if (func_800770C8_main(seq) != 0) {
+        return;
+    }
+    if (func_800770C8_main(seq) != 1) {
+        return;
+    }
+    seq->division = func_800770C8_main(seq);
+    if (seq->division & 0x8000) {
+        return;
+    }
+    seq->qnpt = 1.0 / (f32)seq->division;
+    if (func_800770F8_main(seq) != 0x4D54726B) {
+        return;
+    }
+    func_800770F8_main(seq);
+    seq->trackStart = seq->curPtr;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80076C98_main);
 
