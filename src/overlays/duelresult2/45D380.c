@@ -4,6 +4,8 @@ extern u16 D_800D530C_main;
 
 void func_80108B38_duelresult2(omObjData *);
 
+void func_80108BCC_duelresult2(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801059A0_duelresult2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80105A8C_duelresult2);
@@ -44,7 +46,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801083FC_duelre
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801084F4_duelresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80108B38_duelresult2);
+void func_80108B38_duelresult2(omObjData *arg0) {
+    if (WipeStatGet() == 0) {
+        func_80108C28_duelresult2();
+        func_80108BCC_duelresult2();
+        func_8005F524_main();
+        omOvlReturnEx(1);
+    }
+}
 
 void func_80108B7C_duelresult2(omObjData *arg0) {
     if (D_800D530C_main != 0) {
