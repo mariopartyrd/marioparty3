@@ -110,7 +110,11 @@ s16 func_8004A5C4_main(s16 musId) {
     return D_800D037E_main;
 }
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004A650_main);
+void func_8004A650_main(s32 arg0) {
+    if (D_800D6A40_main != NULL) {
+        D_800D6A40_main->unk5C->unk34 = arg0;
+    }
+}
 
 void func_8004A670_main(s16 arg0) {
     UnkStruct_800D6A40_5C *p;
