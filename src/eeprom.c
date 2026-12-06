@@ -128,7 +128,31 @@ s32 _WriteEeprom(EepData *arg0) {
     return (WriteEeprom(&D_800CE1A0_main, alignedOffset, alignedEepBuffer, alignedSize) != 0) * 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/eeprom", WriteEepromBox2);
+s32 WriteEepromBox2(s8 box, u16 offset, u8 *src, u16 size) {
+    unkMesg sp10;
+    EepData sp20;
+    s16 i;
+    s32 ret;
+
+    D_800AC7F0_main = 0;
+    if (offset < 8) {
+        return 2;
+    }
+    for (i = 0; i < size; i++) {
+        if (offset + i >= 0x800) {
+            break;
+        }
+        D_800D0E50_main[offset + i] = src[i];
+    }
+    sp20.eepFileOffset = (box * SAVE_FILE_SIZE) + offset + SAVE_FILE_HEADER_SIZE;
+    sp20.eepromBuffer = D_800D0E50_main + offset;
+    sp20.size = size;
+    ret = RequestSIFunction(&sp10, &_WriteEeprom, &sp20, 1);
+    if (ret == 0) {
+        D_800AC7F1_main = box;
+    }
+    return ret;
+}
 
 void WriteEepromBox(s8 saveFileIndex) {
     unkMesg sp10;
