@@ -6,6 +6,8 @@ extern s16 D_80112120_mstory4;
 extern s16 D_80112122_mstory4;
 extern u16 D_80112128_mstory4;
 
+void func_80106DBC_mstory4(s32, s32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -86,7 +88,9 @@ s32 func_80106D88_mstory4(s32 arg0) {
     return -(arg0 == GwStory.unk1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80106DA0_mstory4);
+void func_80106DA0_mstory4(s32 arg0, s32 arg1, s32 arg2) {
+    func_80106DBC_mstory4(arg0, arg1, arg2, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80106DBC_mstory4);
 
