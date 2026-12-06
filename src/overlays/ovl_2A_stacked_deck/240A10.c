@@ -14,7 +14,7 @@ void func_8010E6FC_stacked_deck(omObjData *obj);
 void func_8010E650_stacked_deck(omObjData *obj);
 
 typedef struct CoconutConkWork {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
@@ -52,6 +52,8 @@ void func_8010DAE4_stacked_deck(omObjData *);
 
 void func_8010DDAC_stacked_deck(omObjData *);
 
+void func_8010655C_stacked_deck(omObjData *);
+
 void func_801059A0_stacked_deck(void) {
     func_8010F134_stacked_deck();
 }
@@ -76,7 +78,7 @@ void func_80105A74_stacked_deck(void) {
     u32 i;
 
     for (i = 0, work = D_8010F730_stacked_deck; i < 50; i++, work++) {
-        work->unk_00 = 0;
+        work->obj = NULL;
         work->unk_04 = 0;
         work->unk_06 = 0;
         work->unk_08 = 0;
@@ -144,7 +146,12 @@ void func_80106554_stacked_deck(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010655C_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80106654_stacked_deck);
+void func_80106654_stacked_deck(void) {
+    omObjData *obj = omAddObj(998, 1, 1, -1, func_8010655C_stacked_deck);
+
+    obj->work[0] = 0;
+    D_8010F730_stacked_deck[0].obj = obj;
+}
 
 void func_80106694_stacked_deck(void) {
 }
