@@ -1,5 +1,7 @@
 #include "common.h"
 
+void func_80106758_cosmic_coaster(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801059A0_cosmic_coaster);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80105D80_cosmic_coaster);
@@ -12,7 +14,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80106530_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80106720_cosmic_coaster);
+void func_80106720_cosmic_coaster(s32 arg0) {
+    func_80106758_cosmic_coaster(arg0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010673C_cosmic_coaster);
 
