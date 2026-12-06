@@ -7,7 +7,11 @@ extern u16 D_801101F2_snowball_summit;
 extern f32 D_801101F4_snowball_summit;
 extern f32 D_801101F8_snowball_summit;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801059A0_snowball_summit);
+void func_8010F42C_snowball_summit(void);
+
+void func_801059A0_snowball_summit(void) {
+    func_8010F42C_snowball_summit();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801059BC_snowball_summit);
 
