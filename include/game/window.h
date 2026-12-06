@@ -50,10 +50,11 @@ typedef struct TextWindow {
     /* 0x054 */ s16 unk54;
     /* 0x056 */ char pad56[8];                      /* maybe part of unk54[5]? */
     /* 0x05E */ s16 unk5E;
-    /* 0x060 */ char pad60[2];
+    /* 0x060 */ s16 unk60;
     /* 0x062 */ s16 unk62;
     /* 0x064 */ s16 unk64;
-    /* 0x066 */ char pad66[6];                      /* maybe part of unk64[4]? */
+    /* 0x066 */ char pad66[4];
+    /* 0x06A */ s16 unk6A;
     /* 0x06C */ s16 unk_6C;
     /* 0x06E */ s16 unk_6E[0xC];
     /* 0x086 */ char pad86[0x20];                   /* maybe part of unk_6E[2]? */

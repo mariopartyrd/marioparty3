@@ -252,7 +252,18 @@ void func_8005BDFC_main(s16 arg0, s32 arg1) {
     window->unk26 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005BE30_main);
+void func_8005BE30_main(s16 arg0, s32 arg1) {
+    TextWindow *window = &D_800CC69C_main[arg0];
+    s16 i;
+
+    window->unk60 = arg1;
+    for (i = 0; i < 22; i++) {
+        HuSprPriSet(window->unk_6C, i, arg1);
+    }
+    if (window->unk6A != -1) {
+        HuSprPriSet(window->unk_6C, 2, arg1 - 1);
+    }
+}
 
 void func_8005BEE0_main(s16 winId, s16 arg1) {
     TextWindow *window;
