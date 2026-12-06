@@ -7,7 +7,11 @@ typedef struct UnkCheepCheepChase {
     /* 0x12 */ s16 unk_12;
 } UnkCheepCheepChase;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801059A0_cheep_cheep_chase);
+void func_801059BC_cheep_cheep_chase(void);
+
+void func_801059A0_cheep_cheep_chase(void) {
+    func_801059BC_cheep_cheep_chase();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801059BC_cheep_cheep_chase);
 
