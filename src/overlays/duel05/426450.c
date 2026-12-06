@@ -65,6 +65,13 @@ extern s32 D_801163AC_duel05;
 
 void func_80106318_duel05(void);
 
+Object *func_800D8010_name_81(s32, s32);
+void func_8001C258_main(s16, s32, s32);
+void func_8001C8E4_main(s16, u32);
+void func_8001C448_main(s16);
+void func_800D8944_name_81(Object *);
+void func_800D8F0C_name_81(Object *);
+
 void func_801059D0_duel05(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -154,7 +161,17 @@ Process *func_8010646C_duel05(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_801064D8_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80106750_duel05);
+Object *func_80106750_duel05(s32 arg0) {
+    Object *obj = func_800D8010_name_81(arg0 & 0xFF, 0);
+
+    func_8001C258_main(obj->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(obj->omObj1->model[0], 0x1800);
+    func_8001C448_main(obj->omObj1->model[0]);
+    func_800D8944_name_81(obj);
+    func_800D8F0C_name_81(obj);
+    func_8001C814_main(obj->omObj1->model[0], 2, 1);
+    return obj;
+}
 
 void func_801067E4_duel05(Object *arg0, Vec *arg1) {
     func_800D8E88_name_81();
