@@ -1,6 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801059A0_merry_go_chomp);
+void func_8010C030_merry_go_chomp(void);
+
+void func_801059A0_merry_go_chomp(void) {
+    func_8010C030_merry_go_chomp();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801059BC_merry_go_chomp);
 
