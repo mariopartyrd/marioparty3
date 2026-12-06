@@ -108,6 +108,8 @@ void func_8010E558_modesel(s32);
 extern s32 D_80110DEC_modesel;
 void func_8010ECAC_modesel(omObjData *);
 
+extern Vec D_80110BE8_modesel[3];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -503,7 +505,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107CEC_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801088AC_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801088F8_modesel);
+void func_801088F8_modesel(void) {
+    while (TRUE) {
+        func_80108F8C_modesel(&D_80110BE8_modesel[0], &D_80110BE8_modesel[1], &D_80110BE8_modesel[2]);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010893C_modesel);
 
