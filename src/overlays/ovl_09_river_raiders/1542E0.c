@@ -2,7 +2,11 @@
 
 extern u8 D_80110D90_river_raiders;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801059A0_river_raiders);
+void func_8010D268_river_raiders(void);
+
+void func_801059A0_river_raiders(void) {
+    func_8010D268_river_raiders();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801059BC_river_raiders);
 
