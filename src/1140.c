@@ -77,6 +77,12 @@ typedef struct {
     /* 0x26 */ s16 unk26;
 } UnkAudioConfig;
 extern s32 D_800A975C_main;
+typedef struct {
+    /* 0x00 */ char unk00[0x28];
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ s32 unk30;
+} UnkAudioTblHeader;
 void func_80006FC4_main(void);
 void func_80002528_main(void);
 void func_8000870C_main(str800D5298 *);
@@ -173,7 +179,7 @@ typedef struct {
     /* 0x00 */ char unk00[8];
     /* 0x08 */ UnkAudioEntry *unk08;
     /* 0x0C */ u8 **unk0C;
-    /* 0x10 */ char unk10[4];
+    /* 0x10 */ s32 *unk10;
     /* 0x14 */ s32 unk14;
     /* 0x18 */ s32 unk18;
     /* 0x1C */ char unk1C[8];
@@ -711,7 +717,26 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80003CB8_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80003DF4_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80003EE4_main);
+s32 func_80003EE4_main(u8 *base, UnkAudioTblHeader *hdr) {
+    s32 i;
+    u8 *src;
+
+    if (hdr->unk28 == 0) {
+        D_800A97BC_main->unk10 = NULL;
+        return 0;
+    }
+    if ((D_800A97BC_main->unk10 = func_800010B8_main(hdr->unk30)) == NULL) {
+        return 1;
+    }
+    src = base + hdr->unk2C;
+    func_80000FE4_main((s32)D_800A97BC_main->unk10, (s32)src, hdr->unk30, 0);
+    for (i = 0; i < hdr->unk28; i++) {
+        if (D_800A97BC_main->unk10[i] != 0) {
+            D_800A97BC_main->unk10[i] += (s32)D_800A97BC_main->unk10;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80003FB4_main);
 
