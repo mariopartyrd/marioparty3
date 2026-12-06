@@ -197,7 +197,13 @@ void func_8010BC10_chancetime(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
     func_8010BA68_chancetime(arg0, &pos, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010BC3C_chancetime);
+f32 func_8010BC3C_chancetime(Vec *from, Vec *to) {
+    Vec diff;
+
+    diff.x = to->x - from->x;
+    diff.z = to->z - from->z;
+    return -(atan2df(diff.z, diff.x) - 90.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010BC88_chancetime);
 
