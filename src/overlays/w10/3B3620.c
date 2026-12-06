@@ -30,6 +30,9 @@ typedef struct W10SprWork {
 s32 MBCameraStopCheck(void);
 void MBCameraSpeedSet(f32);
 
+extern s32 D_8010BA38_w10[2];
+void func_80105C48_w10(s16);
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -54,7 +57,14 @@ void func_80105C28_w10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105C48_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105D6C_w10);
+void func_80105D6C_w10(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        D_8010BA38_w10[i] = 0;
+        func_80105C48_w10(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105DC4_w10);
 
