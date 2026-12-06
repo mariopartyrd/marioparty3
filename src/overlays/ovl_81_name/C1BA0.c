@@ -39,4 +39,10 @@ void func_800D9F5C_name_81(Process **arg0) {
     omDelPrcObj(*arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1BA0", func_800D9F78_name_81);
+s32 func_800D9F78_name_81(UnkData *arg0) {
+    if (~arg0->unk_08) {
+        return 0;
+    } else {
+        return 1;
+    }
+}
