@@ -21,7 +21,9 @@ extern omObjData *D_80117374_opening;
 
 typedef struct UnkOpening0C {
     /* 0x00 */ s16 unk_00;
-    /* 0x02 */ char unk_02[0xA];
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ char unk_08[4];
 } UnkOpening0C; // sizeof 0xC
 
 typedef struct UnkOpening1C {
@@ -503,7 +505,14 @@ s16 func_80107980_opening(s32 arg0, s16 arg1, s16 arg2) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107A4C_opening);
+void func_80107A4C_opening(void) {
+    s32 i;
+
+    for (i = 0; i < 32; i++) {
+        D_801171B8_opening[i].unk_00 = -1;
+        D_801171B8_opening[i].unk_04 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107A90_opening);
 
