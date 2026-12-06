@@ -19,6 +19,8 @@ extern u8 (*D_80101064_name_81)[SPACES_MAX];
 extern u16 D_801050A2_name_81;
 static s16 func_800E9ECC_name_81(s16 arg0, s16 arg1);
 
+static void func_800EA2C8_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9468_name_81);
@@ -118,7 +120,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA22C_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA2C8_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA388_name_81);
+void func_800EA388_name_81(s16 arg0) {
+    omAddPrcObj(func_800EA2C8_name_81, 0xEF00, 0, 0)->user_data = (void *)(s32)arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA3CC_name_81);
 
