@@ -33,7 +33,9 @@ void func_800EB7BC_name_81(Vec *out) {
     out->z = 1.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB7D8_name_81);
+void func_800EB7D8_name_81(s16 playerNo) {
+    func_800EB7BC_name_81(&MBDGetPlayerStruct(playerNo)->player_obj->rot);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB804_name_81);
 
