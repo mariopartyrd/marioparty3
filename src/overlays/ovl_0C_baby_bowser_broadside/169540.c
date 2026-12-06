@@ -17,6 +17,17 @@ typedef struct BabyBowserBroadsideSprite {
 
 extern BabyBowserBroadsideSprite *D_80110018_baby_bowser_broadside;
 
+typedef struct BabyBowserBroadsideBuf {
+    /* 0x00 */ char unk_00[4];
+    /* 0x04 */ void *buf;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk_0A[6];
+    /* 0x10 */ u8 dirty;
+    /* 0x11 */ char unk_11[3];
+} BabyBowserBroadsideBuf; // sizeof 0x14
+
+extern BabyBowserBroadsideBuf *D_80110014_baby_bowser_broadside;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109ED0_baby_bowser_broadside);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109F64_baby_bowser_broadside);
@@ -27,7 +38,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A1B0_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A264_baby_bowser_broadside);
+void func_8010A264_baby_bowser_broadside(s8 id) {
+    BabyBowserBroadsideBuf *entry = &D_80110014_baby_bowser_broadside[id];
+
+    memset(entry->buf, 0, entry->count * 0x44);
+    entry->dirty = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A2C4_baby_bowser_broadside);
 
