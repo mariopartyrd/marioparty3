@@ -19,6 +19,8 @@ extern u16 D_801171B2_opening;
 extern u16 D_80117752_opening;
 extern omObjData *D_80117374_opening;
 
+void func_8011105C_opening(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -364,7 +366,9 @@ void func_80111028_opening(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_8011105C_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111090_opening);
+void func_80111090_opening(void) {
+    func_8011105C_opening();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801110AC_opening);
 
