@@ -610,7 +610,15 @@ void func_8001F6BC_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4) {
     temp_v0->unk02[3] = (s8)arg4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F6F8_main);
+void func_8001F6F8_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4) {
+    HmfData *temp_v0;
+
+    temp_v0 = HmfModelData[arg0].hmf;
+    temp_v0->unk02[4] = arg1;
+    temp_v0->unk02[5] = arg2;
+    temp_v0->unk02[6] = arg3;
+    temp_v0->unk02[7] = (s8)arg4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F734_main);
 
