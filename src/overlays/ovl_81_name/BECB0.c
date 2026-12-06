@@ -3,7 +3,12 @@
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D6EE0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7250_name_81);
+s32 func_800D7250_name_81(UnkEA790Struct *arg0, s32 arg1) {
+    if (arg0->proc != NULL) {
+        return osSendMesg(&arg0->unk10, (void *)arg1, 0);
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7280_name_81);
 
