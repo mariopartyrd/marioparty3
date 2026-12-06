@@ -7,6 +7,7 @@ void func_80022660_main(HmfData *);
 extern s16 D_800CDD6A_main;
 extern u16 D_800D5204_main;
 extern f32 D_800D2120_main;
+extern s16 D_800A1160_main;
 void func_80089980_main(Mtx *, Mtx *);
 void func_80024DF0_main(s32, s16, Mtx *, Mtx *);
 s16 func_8002C834_main(HmfData *, const char *);
@@ -226,7 +227,16 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002FB08_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002FB98_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002FC14_main);
+void func_8002FC14_main(HmfData *arg0, f32 arg1) {
+    arg0->unkA0 -= arg1 * D_800D2120_main;
+    if (arg0->unkA0 < 0.0f) {
+        if (D_800A1160_main != 0) {
+            arg0->unkA0 = arg0->unk8C->unk02;
+        } else {
+            arg0->unkA0 = 0.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002FC7C_main);
 
