@@ -63,6 +63,8 @@ GW_PLAYER *MBDGetPlayerStruct(s32);
 
 extern u8 D_80101370_name_81[];
 
+void func_800D898C_name_81(Object *, u8);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -715,7 +717,9 @@ u8 func_800F3E58_name_81(s16 player) {
     return D_801014BC_name_81[MBDGetPlayerStruct(player)->chr];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3E88_name_81);
+void func_800F3E88_name_81(s16 player, u8 arg1) {
+    func_800D898C_name_81(MBDGetPlayerStruct(player)->player_obj, arg1);
+}
 
 void func_800F3EC0_name_81(s16 arg0) {
     GW_PLAYER *temp_v0;
