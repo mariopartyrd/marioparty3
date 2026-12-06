@@ -73,7 +73,9 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultboard/4E9120", D_8010AD58_mgre
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A000_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A334_mgresultboard);
+void func_8010A334_mgresultboard(omObjData *arg0) {
+    func_8010A4A0_mgresultboard(arg0);
+}
 
 void func_8010A350_mgresultboard(void) {
 }
