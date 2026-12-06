@@ -302,7 +302,9 @@ void opModelDispOff(s32 arg0) {
     func_8001C258_main(D_80115630_opening[arg0].unk_00, 4, 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelDispOn);
+void opModelDispOn(s32 arg0) {
+    func_8001C258_main(D_80115630_opening[arg0].unk_00, 4, 0);
+}
 
 void opMotionFlagSet(s32 arg0, s16 arg1) {
     func_8001C814_main(D_80115630_opening[arg0].unk_00, -1, arg1);
