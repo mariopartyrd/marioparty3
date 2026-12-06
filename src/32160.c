@@ -129,7 +129,11 @@ void func_80032104_main(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80032194_main);
+void func_80032194_main(UnkStruct_800CD2F8 *arg0) {
+    arg0->unk20 = 0;
+    arg0->unk24 = 0;
+    func_80019C00_main(arg0->unk28);
+}
 
 void func_800321B8_main(u8 *p, s32 arg1, UnkStruct_800CD2F8 *out) {
     s16 count;
