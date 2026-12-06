@@ -478,7 +478,20 @@ s32 func_80066048_main(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_8006608C_main);
+void func_800661D4_main(Gfx **gfx);
+
+void func_8006608C_main(void) {
+    Gfx *gfx;
+
+    gfx = D_800BDA7C_main = HuMemAlloc(0x1900);
+    D_800BDA82_main = func_8001AC8C_main(0, (void (*)(Gfx **, s32, s32))func_800661D4_main, 0);
+    gSPDisplayList(gfx++, D_800A26D8_main);
+    gDPSetCombineMode(gfx++, G_CC_MODULATEI_PRIM, G_CC_MODULATEI_PRIM);
+    gDPSetRenderMode(gfx++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+    gDPSetPrimColor(gfx++, 0, 0, 255, 255, 255, 128);
+    func_80062884_main(&gfx, D_800BDA74_main);
+    gSPEndDisplayList(gfx);
+}
 
 void func_80066164_main(void) {
     func_80019C00_main(D_800BDA7C_main);
