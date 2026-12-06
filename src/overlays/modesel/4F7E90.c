@@ -118,6 +118,11 @@ void func_8010A420_modesel(omObjData *);
 
 s32 func_800465D0_main(void);
 
+extern f32 D_8010F2BC_modesel;
+extern f32 D_8010F2C0_modesel;
+extern f32 D_8010F2C4_modesel;
+void func_80108A94_modesel(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -521,7 +526,13 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7E90", D_8010F454_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107CEC_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801088AC_modesel);
+void func_801088AC_modesel(void) {
+    Hu3DCamSetPerspective(0, D_8010F2BC_modesel, D_8010F2C0_modesel, D_8010F2C4_modesel);
+    while (TRUE) {
+        func_80108A94_modesel(0);
+        HuPrcVSleep();
+    }
+}
 
 void func_801088F8_modesel(void) {
     while (TRUE) {
