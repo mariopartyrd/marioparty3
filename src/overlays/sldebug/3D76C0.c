@@ -8,6 +8,9 @@ extern Vec D_80106C10_sldebug;
 extern f32 D_80106C1C_sldebug;
 extern Vec D_80106C2C_sldebug;
 
+extern u16 D_80106960_sldebug;
+void func_80106930_sldebug(void);
+
 void func_801059A0_sldebug(void) {
     Hu3DCamInit(1);
     Hu3DAnimInit(1);
@@ -99,7 +102,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/sldebug/3D76C0", func_80106254_sldebug);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/sldebug/3D76C0", func_80106850_sldebug);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/sldebug/3D76C0", func_801068D4_sldebug);
+void func_801068D4_sldebug(omObjData *obj) {
+    if (D_80106960_sldebug != 0 || D_800D530C_main != 0) {
+        WipeCreateOut(0, 8);
+        obj->func = (void *)func_80106930_sldebug;
+        HuAudSeqFadeOut(60);
+    }
+}
 
 void func_80106930_sldebug(void) {
     if (WipeStatGet() == 0) {
