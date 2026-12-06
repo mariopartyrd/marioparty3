@@ -44,4 +44,6 @@ INCLUDE_ASM("asm/nonmatchings/20A20", func_80022198_main);
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_800221CC_main);
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_80022288_main);
+void func_80022288_main(void **arg0) {
+    HuMemFree(*arg0);
+}
