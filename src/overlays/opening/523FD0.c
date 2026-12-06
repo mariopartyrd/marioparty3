@@ -706,7 +706,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801117D4_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111984_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111B34_opening);
+s32 func_80111B34_opening(u32 seed) {
+    u32 hi;
+    u32 lo;
+
+    if (seed == 0) {
+        seed = rand8();
+        seed ^= osGetCount();
+        seed ^= 0xD826BC89;
+    }
+    hi = seed / 127773;
+    lo = seed % 127773;
+    seed = hi * 2836;
+    return seed - lo * 16807;
+}
 
 void func_80111C08_opening(void) {
     D_80114BE0_opening = func_80111B34_opening(D_80114BE0_opening);
