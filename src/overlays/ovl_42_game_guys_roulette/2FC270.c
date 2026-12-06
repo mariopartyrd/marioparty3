@@ -15,7 +15,25 @@ void func_80105A28_game_guys_roulette(void) {
     HmfLightDirSet(1, 0.0f, 0.0f, 95.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105A78_game_guys_roulette);
+void func_80105A78_game_guys_roulette(void) {
+    s16 temp_v0;
+    u8 temp_s1;
+
+    omSetStatBit(omAddObj(0x7FDA, 0U, 0U, -1, omOutView), 0xA0U);
+    func_8000B5F0_main(1U);
+    temp_v0 = func_8000B638_main();
+    temp_s1 = temp_v0 & 0xFF;
+    ScissorSet(temp_s1, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(temp_s1, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(temp_v0, 19.03f, 80.0f, 8000.0f);
+    CZoom = 1498.69f;
+    CRot.x = 334.75f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 10.82f;
+    Center.z = -505.55f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105BD8_game_guys_roulette);
 
