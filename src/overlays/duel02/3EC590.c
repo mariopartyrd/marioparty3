@@ -86,6 +86,8 @@ void func_800166D0_main(void);
 
 void func_800EBF2C_name_81(Vec *, Vec *, Vec *);
 
+Process *func_800EC1E4_name_81(Vec *, Vec *, Vec *, f32);
+
 void func_801059D0_duel02(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -157,7 +159,14 @@ void func_80106244_duel02(void) {
     func_800FC8C4_name_81(&D_80105540_name_81);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80106264_duel02);
+void func_80106264_duel02(Object *obj, GW_PLAYER *player, s32 flags, f32 speed) {
+    speed += 0.5f;
+    if (flags & 9) {
+        func_800EC1E4_name_81(&D_80105540_name_81, &obj->coords, &D_80105540_name_81, speed);
+    } else {
+        func_800EC1E4_name_81(&D_80105540_name_81, &player->player_obj->coords, &D_80105540_name_81, speed);
+    }
+}
 
 void func_801062C4_duel02(Object *obj, GW_PLAYER *player, s32 flags) {
     if (flags & 9) {
