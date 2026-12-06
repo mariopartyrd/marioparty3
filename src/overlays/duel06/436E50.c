@@ -436,7 +436,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010ED04_duel06);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010EE40_duel06);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010EEE8_duel06);
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel06/436E50", D_80114870_duel06);
+
+s16 func_8010EEE8_duel06(s32 index) {
+    s16 table[] = {
+        70, 10, 50, 20, 30, 90,
+        10, 10, 20, 80, 60, 30
+    };
+
+    return table[index];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010EF68_duel06);
 
@@ -465,10 +474,6 @@ void func_80110DA0_duel06(void) {
         func_80110230_duel06(1);
     }
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel06/436E50", D_80114870_duel06);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel06/436E50", D_80114888_duel06);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel06/436E50", D_801148A0_duel06);
 
