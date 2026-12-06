@@ -141,7 +141,16 @@ void func_800ECD0C_name_81(s16 playerNo, s16 link, s16 idx) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECD88_name_81);
+void func_800ECD88_name_81(s16 playerNo, s16 arg1, s16 arg2) {
+    GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
+
+    if (arg1 > -1) {
+        player->nlink = arg1;
+    }
+    if (arg2 > -1) {
+        player->nidx = arg2;
+    }
+}
 
 void func_800ECDE8_name_81(void) {
     GW_PLAYER *temp_v0;
