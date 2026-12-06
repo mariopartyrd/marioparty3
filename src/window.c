@@ -324,7 +324,21 @@ void func_8005DD14_main(s16 arg0) {
     func_8005DD54_main(&D_800CC69C_main[arg0]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005DD54_main);
+void func_8005DD54_main(TextWindow *window) {
+    u8 prev;
+
+    if (window->unk24 != 0) {
+        prev = window->unk24 - 1;
+    } else {
+        prev = 2;
+    }
+    if (!(window->unk_38 & 0x100)) {
+        window->unk_38 |= 0x100;
+        if (window->unkE0[0] != NULL) {
+            bcopy(window->unkE0[prev], window->unkE0[window->unk24], window->unk44 * window->unk46 / 2);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005DDDC_main);
 
