@@ -6,6 +6,10 @@ extern void *D_8010AA9C_slapdown;
 
 void func_8010A550_slapdown(void);
 
+void func_801066E4_slapdown(void);
+void func_80108064_slapdown(void);
+void func_80108420_slapdown(void);
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -92,7 +96,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801099C0_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109D54_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109E14_slapdown);
+void func_80109E14_slapdown(void) {
+    func_80108064_slapdown();
+    func_80108420_slapdown();
+    func_801066E4_slapdown();
+    HuAudFXStop(-1);
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109E58_slapdown);
 
