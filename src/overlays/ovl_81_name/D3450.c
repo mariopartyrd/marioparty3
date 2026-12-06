@@ -42,7 +42,21 @@ s16 func_800EBA1C_name_81(void) {
     return system->total_turns - system->current_turn + 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBA50_name_81);
+s32 func_800EBA50_name_81(s16 arg0, f32 arg1) {
+    Vec sp10;
+    s32 var_v0;
+
+    sp10.x = D_800CBB6E_main[arg0];
+    sp10.y = 0.0f;
+    sp10.z = D_800D20A1_main[arg0];
+
+    if (!(arg1 <= HuVecGetLength3F(&sp10))) {
+        var_v0 = 0;
+    } else {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBAD4_name_81);
 
