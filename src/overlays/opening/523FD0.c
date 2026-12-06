@@ -19,6 +19,19 @@ extern u16 D_801171B2_opening;
 extern u16 D_80117752_opening;
 extern omObjData *D_80117374_opening;
 
+typedef struct UnkOpening0C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[0xA];
+} UnkOpening0C; // sizeof 0xC
+
+typedef struct UnkOpening1C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[0x1A];
+} UnkOpening1C; // sizeof 0x1C
+
+extern UnkOpening0C D_801171B8_opening[];
+extern UnkOpening1C D_80114EB0_opening[];
+
 void func_8011105C_opening(void);
 
 void opModelKillAll(void);
@@ -306,7 +319,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107D9C_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107DD8_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107E10_opening);
+s16 func_80107E10_opening(s32 arg0) {
+    return D_801171B8_opening[arg0].unk_00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107E2C_opening);
 
