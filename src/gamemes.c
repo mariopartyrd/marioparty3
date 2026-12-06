@@ -488,7 +488,9 @@ INCLUDE_ASM("asm/nonmatchings/gamemes", func_80039A6C_main);
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_80039E80_main);
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A2EC_main);
+s32 func_8003A2EC_main(GAMEMES *gMes, Gfx **arg1) {
+    return func_80039E80_main(gMes, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A308_main);
 
