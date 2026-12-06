@@ -26,6 +26,8 @@ void func_801082C0_mgresultbattle(void);
 extern void (*D_80108F88_mgresultbattle)(void);
 extern s8 D_801088D8_mgresultbattle;
 
+extern s32 D_801088E0_mgresultbattle[4];
+
 void func_801059A0_mgresultbattle(void) {
     s16 var_a0_2;
     s16 var_a1;
@@ -153,7 +155,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80106BA0_mgr
 void func_80106E98_mgresultbattle(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80106EA0_mgresultbattle);
+void func_80106EA0_mgresultbattle(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        D_801088E0_mgresultbattle[i] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80106ED0_mgresultbattle);
 
