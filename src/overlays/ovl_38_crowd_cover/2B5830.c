@@ -122,7 +122,9 @@ s16 func_801091FC_crowd_cover(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80109244_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010930C_crowd_cover);
+HuSprite_Unk84_Unk00_Struct *func_8010930C_crowd_cover(s16 sprite, s16 index) {
+    return &func_80055194_main(sprite)->unk00[index];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80109354_crowd_cover);
 
