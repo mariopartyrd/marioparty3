@@ -61,6 +61,8 @@ Process *func_800EDEC4_name_81(s32, f32, f32);
 extern u8 D_801014BC_name_81[];
 GW_PLAYER *MBDGetPlayerStruct(s32);
 
+extern u8 D_80101370_name_81[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -669,7 +671,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3A04_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3AF4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3B54_name_81);
+void func_800F3B54_name_81(s32 player, u8 difficulty) {
+    MBDGetPlayerStruct(player)->cpu_difficulty = D_80101370_name_81[difficulty];
+}
 
 void func_800F3B8C_name_81(void) {
 }
