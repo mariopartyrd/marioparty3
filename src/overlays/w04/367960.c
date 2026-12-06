@@ -56,6 +56,9 @@ Process *func_8010F6F4_w04(s32 spriteGroup, s16 startX, s16 startY, s16 endX, s1
 
 extern Object *D_8011E0C8_w04;
 
+extern omObjData *D_8011E100_w04[];
+extern Object *D_8011E0F0_w04[];
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -664,7 +667,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80115720_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80116024_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011621C_w04);
+void func_8011621C_w04(s32 arg0) {
+    if (D_8011E100_w04[arg0] != NULL) {
+        omDelObj(D_8011E100_w04[arg0]);
+        D_8011E100_w04[arg0] = NULL;
+    }
+    if (D_8011E0F0_w04[arg0] != NULL) {
+        MBModelKill(D_8011E0F0_w04[arg0]);
+        D_8011E0F0_w04[arg0] = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80116294_w04);
 
