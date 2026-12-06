@@ -1,6 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_801059A0_hey_batter_batter);
+void func_801059BC_hey_batter_batter(void);
+
+void func_801059A0_hey_batter_batter(void) {
+    func_801059BC_hey_batter_batter();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_801059BC_hey_batter_batter);
 
