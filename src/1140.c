@@ -42,6 +42,12 @@ extern s32 D_800A9730_main;
 extern OSMesgQueue D_800A9718_main;
 extern OSMesg D_800A9650_main[];
 extern u8 D_800CB8AC_main;
+void func_80006FC4_main(void);
+void func_80002528_main(void);
+void func_8000870C_main(str800D5298 *);
+str800D5298 *func_80000E9C_main(void);
+void func_800025C0_main(void);
+void func_80007058_main(void);
 void func_8006CFD0_main(ALSeqPlayer *);
 void func_8006D370_main(void);
 s32 func_8006D3A0_main(void);
@@ -67,33 +73,14 @@ void func_800007FC_main(str800D5298 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_8000086C_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000DF0_main);
-
-str800D5298 *func_80000E9C_main(void) {
-    return &D_800A9740_main;
-}
-
-void func_80000EA8_main(str800D5298 *arg0) {
-    bcopy(func_80000E9C_main(), arg0, 0x6C);
-}
-
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000EDC_main);
-
-s32 func_80000EFC_main(void) {
-    return 0x660104;
-}
-
-s32 func_80000F08_main(s32 arg0) {
-    return 0;
-}
-
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000F10_main);
-
 typedef struct {
     /* 0x00 */ s8 cmdType;   // cmdType
     /* 0x01 */ s8 voiceSlot; // voiceSlot
-    /* 0x04 */ s32 cmdArg;   // cmdArg
-} AudioCmd;                  // size: 0x8
+    /* 0x04 */ union {
+        s32 i;
+        f32 f;
+    } cmdArg;
+} AudioCmd; // size: 0x8
 
 typedef struct {
     /* 0x00 */ s32 unk00;
@@ -134,6 +121,54 @@ typedef struct {
 
 extern UnkAudio *D_800A97BC_main;
 UnkAudio *func_8000704C_main(void);
+UnkSeq *func_800025B4_main(void);
+
+s32 func_80000DF0_main(void) {
+    UnkSeq *seq = func_800025B4_main();
+    UnkAudio *audio;
+
+    if (seq != NULL && seq->unk19 != 0) {
+        return 1;
+    }
+    audio = func_8000704C_main();
+    if (audio != NULL) {
+        if (audio->unk18 != 0) {
+            return 1;
+        }
+        func_80006FC4_main();
+    }
+    if (seq != NULL) {
+        func_80002528_main();
+    }
+    func_8000870C_main(func_80000E9C_main());
+    if (seq != NULL) {
+        func_800025C0_main();
+    }
+    if (audio != NULL) {
+        func_80007058_main();
+    }
+    return 0;
+}
+
+str800D5298 *func_80000E9C_main(void) {
+    return &D_800A9740_main;
+}
+
+void func_80000EA8_main(str800D5298 *arg0) {
+    bcopy(func_80000E9C_main(), arg0, 0x6C);
+}
+
+INCLUDE_ASM("asm/nonmatchings/1140", func_80000EDC_main);
+
+s32 func_80000EFC_main(void) {
+    return 0x660104;
+}
+
+s32 func_80000F08_main(s32 arg0) {
+    return 0;
+}
+
+INCLUDE_ASM("asm/nonmatchings/1140", func_80000F10_main);
 
 void func_80000F30_main(u32 arg0) {
     UnkAudio *audio;
@@ -540,7 +575,7 @@ void func_80006CD4_main(s32 voiceSlot, s32 cmdType, s32 cmdArg) {
     cmd = &D_800A97BC_main->cmds[D_800A97BC_main->unk38];
     cmd->cmdType = cmdType;
     cmd->voiceSlot = voiceSlot;
-    cmd->cmdArg = cmdArg;
+    cmd->cmdArg.i = cmdArg;
     if (++D_800A97BC_main->unk38 >= 128) {
         func_80001134_main(0, 0x200);
         D_800A97BC_main->unk38 = 0;
