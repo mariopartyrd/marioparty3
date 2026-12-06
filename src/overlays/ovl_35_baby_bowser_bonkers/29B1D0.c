@@ -79,7 +79,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109704_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010984C_baby_bowser_bonkers);
+s32 func_8010984C_baby_bowser_bonkers(s32 arg0) {
+    s16 temp_s1;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s1 = func_80055810_main(temp_v0);
+    DataClose(temp_v0);
+    return temp_s1 & 0xFFFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109890_baby_bowser_bonkers);
 
