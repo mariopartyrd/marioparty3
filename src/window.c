@@ -514,7 +514,28 @@ void func_8006022C_main(u32 str, s16 index) {
     D_800D5206_main[index] = D_800BDA6D_main;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_80060290_main);
+void func_80060290_main(u8 *arg0, s16 arg1) {
+    u8 *str;
+    u8 allocated;
+
+    D_800BDA6A_main = 1;
+    D_800BDA6E_main = 0;
+    D_800BDA6C_main = 0;
+    if ((u32)arg0 > 0x80000000) {
+        allocated = FALSE;
+        str = arg0;
+    } else {
+        allocated = TRUE;
+        str = func_800364DC_main(arg0);
+    }
+    func_80060174_main(str, str);
+    func_800605A4_main((u32)str);
+    D_800CD2A4_main = 0;
+    if (allocated) {
+        func_800365E8_main(str);
+    }
+    D_800D5206_main[arg1] = D_800BDA6D_main;
+}
 
 void func_8006034C_main(s16 arg0, s16 arg1, s8 arg2) {
     D_800CC69C_main[arg0].unk_B2[arg1] = arg2;
