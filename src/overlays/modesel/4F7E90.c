@@ -244,7 +244,14 @@ void func_801061C8_modesel(s32 arg0, u16 arg1, u16 arg2) {
     func_8000BD94_main(D_8010F710_modesel[arg0].unk_00, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106234_modesel);
+void func_80106234_modesel(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        D_8010FE90_modesel[i].unk_00 = -1;
+        D_8010FE90_modesel[i].unk_02 = -1;
+    }
+}
 
 void func_80106280_modesel(s32 arg0, s32 arg1, s32 arg2) {
     s16 model = func_8000B108_main(arg1, arg2);
