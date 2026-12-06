@@ -6,6 +6,8 @@ extern u16 D_800D530C_main;
 
 void func_801066BC_swing_n_swipe(omObjData *);
 
+s32 func_8000B13C_main(void);
+
 void func_801059A0_swing_n_swipe(void) {
     func_801059BC_swing_n_swipe();
 }
@@ -83,7 +85,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B840_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B8EC_swing_n_swipe);
+s16 func_8010B8EC_swing_n_swipe(void) {
+    s32 ret = func_8000B13C_main();
+
+    if ((s16)ret < 0) {
+        ret = -1;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B920_swing_n_swipe);
 
