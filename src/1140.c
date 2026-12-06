@@ -355,7 +355,19 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80001D20_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80001E10_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80002300_main);
+void func_80002300_main(s32 arg0, s32 arg1, s32 arg2) {
+    s32 mask = osSetIntMask(1);
+    UnkSeqMsg *msg = &D_800A97B8_main->unk20[D_800A97B8_main->unk1E];
+
+    msg->unk00 = arg1;
+    msg->unk01 = arg0;
+    msg->unk04 = arg2;
+    if (++D_800A97B8_main->unk1E >= 64) {
+        func_80001134_main(0, 0x100);
+        D_800A97B8_main->unk1E = 0;
+    }
+    osSetIntMask(mask);
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800023B4_main);
 
