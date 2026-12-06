@@ -36,7 +36,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107D98_majinlam
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107DD8_majinlamp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107E1C_majinlamp);
+void func_80107E1C_majinlamp(omObjData *arg0) {
+    if (D_800D530C_main != 0) {
+        arg0->func = func_80107DD8_majinlamp;
+    }
+}
 
 void func_80107E40_majinlamp(void) {
     MBModelInit();
