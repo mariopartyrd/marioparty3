@@ -35,11 +35,15 @@ typedef struct StardustUnk {
     /* 0x02 */ s16 unk_02;
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ s16 unk_06;
+    /* 0x08 */ char unk_08[0x1C];
+    /* 0x24 */ void *unk_24;
 } StardustUnk;
 extern void *D_80114B18_stardust_battle;
 StardustUnk *func_80111FEC_stardust_battle(void *);
 
 void func_8010C1F8_stardust_battle(s32, s32, s32, s32);
+
+void func_8010A5A4_stardust_battle(void *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
@@ -143,7 +147,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80109B18_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80109F94_stardust_battle);
+void func_80109F94_stardust_battle(void *arg0) {
+    StardustUnk *work = func_80111FEC_stardust_battle(arg0);
+
+    if (work->unk_24 != NULL) {
+        HuMemFree(work->unk_24);
+    }
+    work->unk_24 = NULL;
+    func_8010A5A4_stardust_battle(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80109FE4_stardust_battle);
 
