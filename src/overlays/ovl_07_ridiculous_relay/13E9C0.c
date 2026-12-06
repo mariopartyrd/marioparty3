@@ -6,6 +6,8 @@ void func_8010AF04_ridiculous_relay(omObjData *, s32);
 
 void func_8010B4A8_ridiculous_relay(omObjData *);
 
+void func_80012B14_main(s32, Vec *, f32 *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_801059A0_ridiculous_relay);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_80105D40_ridiculous_relay);
@@ -71,7 +73,16 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_8010AF04_ridiculous_relay);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_8010B474_ridiculous_relay);
+f32 func_8010B474_ridiculous_relay(f32 x) {
+    Vec in;
+    f32 out[2];
+
+    in.x = x;
+    in.y = 0.0f;
+    in.z = 0.0f;
+    func_80012B14_main(1, &in, out);
+    return out[0];
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_8011108C_ridiculous_relay);
 
