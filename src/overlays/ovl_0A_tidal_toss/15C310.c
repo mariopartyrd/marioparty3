@@ -81,4 +81,6 @@ s16 func_8010A90C_tidal_toss(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A954_tidal_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010AA1C_tidal_toss);
+HuSprite_Unk84_Unk00_Struct *func_8010AA1C_tidal_toss(s16 sprite, s16 index) {
+    return &func_80055194_main(sprite)->unk00[index];
+}
