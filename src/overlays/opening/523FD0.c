@@ -32,6 +32,14 @@ typedef struct UnkOpening1C {
 extern UnkOpening0C D_801171B8_opening[];
 extern UnkOpening1C D_80114EB0_opening[];
 
+typedef struct UnkOpening2C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ char unk_04[0x28];
+} UnkOpening2C; // sizeof 0x2C
+
+extern UnkOpening2C D_80115630_opening[];
+
 void func_8011105C_opening(void);
 
 void opModelKillAll(void);
@@ -174,7 +182,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelKill);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelKillAll);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelIdGet);
+s16 opModelIdGet(s32 arg0) {
+    return D_80115630_opening[arg0].unk_00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionIdGet);
 
