@@ -18,6 +18,8 @@ void func_8010AE04_coconut_conk(void);
 
 void func_801069BC_coconut_conk(s32);
 
+void func_80106F18_coconut_conk(s32);
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -95,7 +97,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80106E8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80106F18_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80107674_coconut_conk);
+void func_80107674_coconut_conk(s32 arg0) {
+    func_80106F18_coconut_conk(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80107690_coconut_conk);
 
