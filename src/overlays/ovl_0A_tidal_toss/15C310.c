@@ -1,4 +1,5 @@
 #include "common.h"
+#include "overlays/minigame.h"
 
 extern u32 D_8010AAFC_tidal_toss;
 
@@ -44,7 +45,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A11C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A490_tidal_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A7E4_tidal_toss);
+void func_8010A7E4_tidal_toss(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, s32 *arg2) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    *arg1 = temp_data;
+    *arg2 = temp_data->unk158;
+}
 
 u32 func_8010A7F8_tidal_toss(void) {
     u32 temp_v0;

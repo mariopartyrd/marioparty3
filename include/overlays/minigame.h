@@ -59,7 +59,7 @@ typedef struct {
     /* 0x0E8 */ func_800E1BA8_minigame_UnkE8_ObjData *unkE8;
     /* 0x0EC */ char unkEC[0x18];
     /* 0x104 */ s32 unk104[21];
-    /* 0x158 */ char unk158[4];
+    /* 0x158 */ s32 unk158;
 } func_800E1BA8_minigame_ObjData; // Size 0x15C
 
 typedef struct {
