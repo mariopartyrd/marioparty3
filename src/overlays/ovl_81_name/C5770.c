@@ -14,6 +14,8 @@ extern s32 D_80102BB8_name_81;
 void func_800DFBF4_name_81(void);
 void func_800DF594_name_81(void);
 
+void func_800E03F0_name_81(void);
+
 void func_800DD9A0_name_81(void) {
     if ((u32)D_800D2094_main >= (u32)(D_80100F38_name_81 + 4)) {
         HuAudFXPlay(0x104);
@@ -79,7 +81,16 @@ void func_800E0310_name_81(u8 *output, s32 count) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E03F0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E0888_name_81);
+Process *func_800E0888_name_81(void) {
+    Process *process;
+    s32 *work;
+
+    process = omAddPrcObj(func_800E03F0_name_81, 0, 0x2000, 0x40);
+    work = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = work;
+    *work = 0;
+    return process;
+}
 
 void func_800E08D8_name_81(void) {
     func_800E02B4_name_81(1);
