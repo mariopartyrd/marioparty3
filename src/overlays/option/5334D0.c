@@ -529,7 +529,12 @@ void func_80110260_option(s32 arg0, s32 arg1) {
     D_80114EF0_option[arg0] = func_8000B838_main(arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110298_option);
+void func_80110298_option(s32 index) {
+    if (D_80114EF0_option[index] != -1) {
+        HuSprKill(D_80114EF0_option[index]);
+    }
+    D_80114EF0_option[index] = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801102F0_option);
 
