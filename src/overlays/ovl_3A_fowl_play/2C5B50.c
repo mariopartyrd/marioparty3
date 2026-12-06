@@ -5,7 +5,22 @@ extern u32 D_8010E8C8_fowl_play;
 
 extern s32 D_8010F350_fowl_play;
 extern void *D_8010F330_fowl_play[6];
-extern void *D_8010F32C_fowl_play;
+typedef struct MgEntityWork {
+    /* 0x00 */ char unk_00[0x14];
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ char unk_18[2];
+    /* 0x1A */ u8 unk_1A;
+    /* 0x1B */ char unk_1B[9];
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ char unk_26[2];
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ f32 unk_30;
+    /* 0x34 */ char unk_34[8];
+    /* 0x3C */ f32 unk_3C;
+    /* 0x40 */ char unk_40[0x28];
+} MgEntityWork; // sizeof 0x68
+extern MgEntityWork *D_8010F32C_fowl_play;
 void func_8010D2F0_fowl_play(s16);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
@@ -147,7 +162,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D108_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D148_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D184_fowl_play);
+MgEntityWork *func_8010D184_fowl_play(s16 id) {
+    if (id == -1) {
+        return NULL;
+    }
+    return &D_8010F32C_fowl_play[id];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D1C4_fowl_play);
 
