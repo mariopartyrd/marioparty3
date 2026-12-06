@@ -22,6 +22,7 @@ extern u8 D_800A26D0_main;
 extern f32 D_800D0A3C_main;
 extern f32 D_800D51F4_main;
 extern void *D_800D1F80_main[8];
+void func_800641C8_main(s32 arg0, f32 arg1);
 void func_8006265C_main(Gfx **dl, s32 arg1);
 void func_800635F4_main(s32 arg0);
 void func_800636D8_main(s32 arg0, f32 arg1, f32 arg2);
@@ -139,7 +140,19 @@ INCLUDE_ASM("asm/nonmatchings/wipe", func_800640EC_main);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_800641C8_main);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_80065094_main);
+s32 func_80065094_main(s32 arg0) {
+    if (D_800D0A3C_main == 0.0f) {
+        return 0;
+    }
+    if (D_800D51F4_main == 0.0f) {
+        func_800635F4_main(23);
+    }
+    func_800641C8_main(arg0, 1.0f / D_800D0A3C_main * D_800D51F4_main);
+    if (D_800D51F4_main >= D_800D0A3C_main) {
+        return 0;
+    }
+    return 1;
+}
 
 s32 func_8006515C_main(Gfx **dl) {
     if (D_800D0A3C_main == 0.0f) {
