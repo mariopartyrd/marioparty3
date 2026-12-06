@@ -784,7 +784,19 @@ void func_8001FBBC_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001FBFC_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001FD08_main);
+void func_8001FD08_main(s16 arg0) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    HmfModelData_Unk64_Unk60_Struct *obj;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < hmf->unk10; i++) {
+        obj = &hmf->unk60[i];
+        for (j = 0; j < obj->unk22; j++) {
+            obj->unk54[j].unk00 |= 0x80;
+        }
+    }
+}
 
 void func_8001FDE8_main(s16 arg0) {
     HmfModelData[arg0].unk02 = 0xFF;
