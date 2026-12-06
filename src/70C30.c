@@ -137,7 +137,13 @@ void func_80071548_main(N_ALSeqPlayer *seqp, s32 chan) {
     seqp->chanState[chan].pitchBend = 1.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_800715C8_main);
+void func_800715C8_main(N_ALSeqPlayer *seqp, ALInstrument *inst, s32 chan) {
+    seqp->chanState[chan].instrument = inst;
+    seqp->chanState[chan].pan = inst->pan;
+    seqp->chanState[chan].vol = inst->volume;
+    seqp->chanState[chan].priority = inst->priority;
+    seqp->chanState[chan].bendRange = inst->bendRange;
+}
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_8007161C_main);
 
