@@ -39,6 +39,8 @@ void func_801090F0_dorrie_dip(void);
 
 void func_8010930C_dorrie_dip(void);
 
+void func_80109738_dorrie_dip(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105B44_dorrie_dip);
@@ -175,7 +177,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109520_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801095FC_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801096F0_dorrie_dip);
+void func_801096F0_dorrie_dip(void) {
+    omAddPrcObj(func_80109738_dorrie_dip, 80, 0, 0);
+}
 
 void func_8010971C_dorrie_dip(void) {
     D_8010A250_dorrie_dip &= ~2;
