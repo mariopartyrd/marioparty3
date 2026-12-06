@@ -1,7 +1,9 @@
 #include "common.h"
 
 typedef struct {
-    /* 0x00 */ char unk00[0x4C];
+    /* 0x00 */ char unk00[0x18];
+    /* 0x18 */ Vec unk18;
+    /* 0x24 */ char unk24[0x28];
     /* 0x4C */ s32 unk4C;
     /* 0x50 */ s32 unk50;
 } D_80114B58_stardust_battle_Struct;
@@ -254,7 +256,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80110364_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80110758_stardust_battle);
+void func_80110758_stardust_battle(f32 x, f32 y, f32 z) {
+    if (D_80114B58_stardust_battle != NULL) {
+        D_80114B58_stardust_battle->unk18.x = x;
+        D_80114B58_stardust_battle->unk18.y = y;
+        D_80114B58_stardust_battle->unk18.z = z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80110780_stardust_battle);
 
