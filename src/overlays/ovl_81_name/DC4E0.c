@@ -20,6 +20,10 @@ typedef struct Name81Point {
 extern Name81Point D_801014E8_name_81[];
 void func_800F6550_name_81(s32, s16, s16);
 
+void func_800F6408_name_81(s32);
+void func_800F6220_name_81(void);
+extern Process *D_80105410_name_81;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4710_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4E90_name_81);
@@ -56,7 +60,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6390_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6408_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F64FC_name_81);
+void func_800F64FC_name_81(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        func_800F6408_name_81(i);
+    }
+    func_800F6220_name_81();
+    HuPrcKill(D_80105410_name_81);
+    func_800F6F84_name_81();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6550_name_81);
 
