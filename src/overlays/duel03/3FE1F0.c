@@ -6,6 +6,9 @@ extern Vec D_80105540_name_81;
 
 void func_800FC8C4_name_81(Vec *);
 
+void func_800FF640_name_81(s32);
+void func_8010D9F8_duel03(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_801059D0_duel03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80105A58_duel03);
@@ -104,7 +107,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010D9F8_duel03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010DA88_duel03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010DB04_duel03);
+void func_8010DB04_duel03(void) {
+    Hu3DCamInit(1U);
+    func_8010D9F8_duel03();
+    func_800FF640_name_81(1);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117B58_duel03);
 
