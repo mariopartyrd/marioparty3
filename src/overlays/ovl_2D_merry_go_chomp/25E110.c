@@ -123,7 +123,11 @@ void func_8010BB7C_merry_go_chomp(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010BBA0_merry_go_chomp);
+void func_8010BBA0_merry_go_chomp(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010BB7C_merry_go_chomp;
+    }
+}
 
 void func_8010BBD8_merry_go_chomp(omObjData *obj) {
     if (D_800D530C_main == 1) {
