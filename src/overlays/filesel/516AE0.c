@@ -1080,7 +1080,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80111144_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8011132C_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8011139C_filesel);
+void func_8011139C_filesel(s32 index) {
+    omDelObj(D_80114598_filesel[index].obj);
+    D_80114598_filesel[index].obj = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801113E8_filesel);
 
