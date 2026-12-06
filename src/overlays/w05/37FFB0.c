@@ -1,5 +1,7 @@
 #include "common.h"
 
+void func_80108664_w05(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801059D0_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801059F8_w05);
@@ -221,7 +223,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010D3EC_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010D428_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010E5FC_w05);
+void func_8010E5FC_w05(void) {
+    func_80108664_w05(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010E618_w05);
 
