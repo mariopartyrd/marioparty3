@@ -12,6 +12,8 @@ extern f32 D_8010A264_water_whirled;
 extern f32 D_8010A268_water_whirled;
 extern f32 D_8010A26C_water_whirled;
 
+void func_8010750C_water_whirled(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80105D64_water_whirled);
@@ -53,7 +55,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801071
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010750C_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80107880_water_whirled);
+void func_80107880_water_whirled(s32 arg0) {
+    func_8010750C_water_whirled(arg0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010789C_water_whirled);
 
