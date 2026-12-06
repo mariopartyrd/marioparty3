@@ -16,6 +16,15 @@ void func_8010E1B4_duel01(void);
 
 void func_8010E7C0_duel01(void);
 
+typedef struct DuelPrcArgs {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+} DuelPrcArgs; // sizeof 0x10
+
+void func_80105F20_duel01(void);
+
 void func_801059D0_duel01(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -104,7 +113,17 @@ void *func_80105EB0_duel01(unkStruct04 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80105F20_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_801060D0_duel01);
+Process *func_801060D0_duel01(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Process *process = omAddPrcObj(func_80105F20_duel01, 10, 0, 0x40);
+    DuelPrcArgs *work = HuMemMemoryAlloc(process->heap, sizeof(DuelPrcArgs));
+
+    process->user_data = work;
+    work->unk_00 = arg0;
+    work->unk_04 = arg1;
+    work->unk_08 = arg2;
+    work->unk_0C = arg3;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010615C_duel01);
 
