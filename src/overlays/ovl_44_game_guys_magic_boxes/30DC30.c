@@ -10,7 +10,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010B8B4_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010B938_game_guys_magic_boxes);
+s16 func_8010B938_game_guys_magic_boxes(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s16 temp_s1;
+    s16 temp_v0;
+
+    temp_s1 = func_8000B838_main(arg0);
+    temp_v0 = HuSprGrpCreate(1U, 0U);
+    func_80055024_main(temp_v0, 0, temp_s1, 0U);
+    HuSprAttrReset(temp_v0, 0, 0xFFFF);
+    HuSprAttrSet(temp_v0, 0, arg1 | 0x1000);
+    HuSprPriSet(temp_v0, 0, arg2 & 0xFFFF);
+    func_80054904_main(temp_v0, 0, 0xA0, 0x78);
+    func_80055458_main(temp_v0, 0, arg3 & 0xFFFF);
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010BA0C_game_guys_magic_boxes);
 
