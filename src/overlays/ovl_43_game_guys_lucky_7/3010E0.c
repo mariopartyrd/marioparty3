@@ -11,7 +11,11 @@ extern f32 D_8010D764_game_guys_lucky_7;
 extern u16 D_8010D76C_game_guys_lucky_7;
 extern u16 D_8010D770_game_guys_lucky_7;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_801059A0_game_guys_lucky_7);
+void func_80105A28_game_guys_lucky_7(void);
+
+void func_801059A0_game_guys_lucky_7(void) {
+    func_80105A28_game_guys_lucky_7();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_801059BC_game_guys_lucky_7);
 
