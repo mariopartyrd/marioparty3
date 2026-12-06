@@ -11,6 +11,17 @@ extern u16 D_800D530C_main;
 
 void func_801088B0_game_guys_roulette(omObjData *);
 
+typedef struct RouletteParams {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ f32 unk_1C;
+} RouletteParams;
+
 void func_801059A0_game_guys_roulette(void) {
     func_80105C40_game_guys_roulette();
 }
@@ -167,7 +178,15 @@ void func_801089EC_game_guys_roulette(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A14_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A6C_game_guys_roulette);
+void func_80108A6C_game_guys_roulette(RouletteParams *params, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7) {
+    params->unk_04 = arg1;
+    params->unk_08 = arg2;
+    params->unk_0C = arg3;
+    params->unk_10 = arg4;
+    params->unk_14 = arg5;
+    params->unk_18 = arg6;
+    params->unk_1C = arg7;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A9C_game_guys_roulette);
 
