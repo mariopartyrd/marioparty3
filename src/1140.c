@@ -365,7 +365,14 @@ s32 func_800078F8_main(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_8000793C_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800079CC_main);
+u8 func_800079CC_main(s32 arg0) {
+    UnkAudio *audio = func_8000704C_main();
+
+    if (audio == NULL) {
+        return 0;
+    }
+    return audio->unk0C[arg0][3];
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80007A10_main);
 
