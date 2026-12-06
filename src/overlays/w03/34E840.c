@@ -45,6 +45,9 @@ extern s32 D_8011C2C0_w03[];
 extern s32 D_8011C2E4_w03[];
 void func_80108610_w03(void);
 
+extern Object *D_8011EB8C_w03[];
+extern s32 D_8011C32C_w03[];
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -392,7 +395,31 @@ void func_8010866C_w03(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80108734_w03);
+void func_80108734_w03(void) {
+    GW_SYSTEM *system = &GwSystem;
+    s32 temp_s0 = (s32)HuPrcCurrentGet()->user_data;
+    s32 sleepTime;
+
+    switch (system->walk_speed) {
+        case 0:
+            HuPrcSleep(5);
+            break;
+        case 1:
+            HuPrcSleep(10);
+            break;
+        default:
+            HuPrcSleep(15);
+            break;
+    }
+
+    func_8001C814_main(D_8011EB8C_w03[temp_s0]->omObj1->model[0], 1, 4);
+
+    if (D_8011C32C_w03[GwSystem.current_board_index] != -1) {
+        HuAudFXPlay(D_8011C32C_w03[GwSystem.current_board_index]);
+    }
+
+    omDelPrcObj(NULL);
+}
 
 void func_801087E4_w03(s32 arg0) {
     Process *process = omAddPrcObj(func_80108734_w03, 0x1000, 0, 0);
