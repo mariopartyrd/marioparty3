@@ -34,6 +34,8 @@ void func_80032FC0_main(s16, s32, s32);
 void func_80105BD8_boardresult(void);
 void func_80109754_boardresult(void);
 
+extern s32 D_8010E910_boardresult[6];
+
 void func_801059A0_boardresult(void) {
     s32 i;
     u32 j;
@@ -134,7 +136,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80108378_boardr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80109128_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80109320_boardresult);
+s32 func_80109320_boardresult(void) {
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        if (D_8010E910_boardresult[i] == 0) {
+            break;
+        }
+    }
+    return i == 6;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010935C_boardresult);
 
