@@ -10,7 +10,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80105A3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80105B04_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80105B7C_curtain_call);
+s32 func_80105B7C_curtain_call(s32 arg0) {
+    return (s32)(rand8() & 0xFF) % arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80105BD0_curtain_call);
 
