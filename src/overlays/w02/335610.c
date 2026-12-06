@@ -22,6 +22,8 @@ extern Object *D_8011C8DC_w02;
 
 void func_80108620_w02(s32);
 
+void func_80107438_w02(s32, s32, s32);
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -152,7 +154,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801072A0_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107438_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107704_w02);
+void func_80107704_w02(s32 arg0) {
+    func_80107438_w02(arg0, 0, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107724_w02);
 
