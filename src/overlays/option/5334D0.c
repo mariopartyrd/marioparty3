@@ -158,6 +158,9 @@ void func_801077BC_option(omObjData *);
 
 void func_801110C0_option(s32, s32, s32, s32, s32, s32, s32);
 
+extern s32 D_801147E8_option;
+void func_8010FF88_option(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -441,7 +444,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FF0C_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FF88_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FFDC_option);
+void func_8010FFDC_option(void) {
+    D_801147E8_option = 0;
+    omAddObj(6, 0, 0, -1, func_8010FF88_option);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110018_option);
 
