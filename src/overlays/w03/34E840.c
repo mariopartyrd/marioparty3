@@ -547,7 +547,12 @@ void func_8010A1C8_w03(s16 arg0, s32 arg1, s16 arg2, s32 arg3) {
     func_8005F364_main(temp_v0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010A284_w03);
+void func_8010A284_w03(void) {
+    while (TRUE) {
+        MBStatusItemAttrSet(GwSystem.current_player_index, MBItemSelNoGet(), 0x8000);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010A2C4_w03);
 
