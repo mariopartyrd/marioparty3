@@ -49,6 +49,11 @@ void func_800E4EAC_name_81(UnkMBGuideData *arg0, s16 arg1, s16 arg2);
 
 static s32 func_800F21CC_name_81(s16 arg0);
 
+static s16 func_800F0C4C_name_81(s32 arg0);
+static s32 func_800F2618_name_81(s32 arg0);
+static s32 func_800F1784_name_81(s32 arg0);
+static s32 func_800F2090_name_81(s32 arg0);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -573,7 +578,20 @@ void func_800F24DC_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F2618_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F32CC_name_81);
+s16 func_800F32CC_name_81(s16 arg0, s32 arg1) {
+    switch (arg0) {
+        case 1:
+            return func_800F0C4C_name_81(arg1);
+        case 2:
+            return func_800F2618_name_81(arg1);
+        case 4:
+            return func_800F1784_name_81(arg1);
+        case 9:
+            return func_800F2090_name_81(arg1);
+        default:
+            return 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F336C_name_81);
 
