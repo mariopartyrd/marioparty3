@@ -96,7 +96,18 @@ void *WipeMalloc(u32 size) {
     return D_800D1F80_main[i] = HuMemMemoryAllocPerm(size);
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_80062168_main);
+void func_8006231C_main(Gfx **dl, u8 alpha, Gfx *arg2);
+
+s32 func_80062168_main(Gfx **dl) {
+    if (D_800D0A3C_main == 0.0f) {
+        return 0;
+    }
+    func_8006231C_main(dl, 255.0f - D_800D51F4_main / D_800D0A3C_main * 255.0f, D_800A2728_main);
+    if (D_800D51F4_main >= D_800D0A3C_main) {
+        return 0;
+    }
+    return 1;
+}
 
 void func_8006231C_main(Gfx **dl, u8 alpha, Gfx *arg2);
 
