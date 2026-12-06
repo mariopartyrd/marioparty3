@@ -234,14 +234,24 @@ void func_80018DD8_main(f32 (*m)[4], s32 row, s32 col, f32 (*dst)[3]) {
     }
 }
 
-void func_80018E50_main(f32 (*arg0)[4], s32 arg1, s32 arg2) {
+f32 func_80018E50_main(f32 (*arg0)[4], s32 arg1, s32 arg2) {
     f32 sp10[3][3];
 
     func_80018DD8_main(arg0, arg1, arg2, sp10);
-    func_80018D68_main((f32 *)sp10);
+    return func_80018D68_main((f32 *)sp10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018E74_main);
+f32 func_80018E74_main(f32 (*arg0)[4]) {
+    f32 sum = 0.0f;
+    s32 sign;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        sign = (i - i / 2 * 2) ? -1 : 1;
+        sum += func_80018E50_main(arg0, 0, i) * arg0[0][i] * sign;
+    }
+    return sum;
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018F18_main);
 
