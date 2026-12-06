@@ -643,7 +643,16 @@ void func_80115C28_w05(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80115CA0_w05);
+void func_80115CA0_w05(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (D_80120880_w05[i] != NULL) {
+            omDelObj(D_80120880_w05[i]);
+            D_80120880_w05[i] = NULL;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80115D04_w05);
 
