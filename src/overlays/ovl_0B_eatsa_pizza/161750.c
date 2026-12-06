@@ -77,4 +77,9 @@ s16 func_80108FA4_eatsa_pizza(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108FEC_eatsa_pizza);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801090B4_eatsa_pizza);
+void *func_801090B4_eatsa_pizza(s16 sprite, s16 index) {
+    HuSprite_Unk84_Unk00_Struct *entry;
+
+    entry = &func_80055194_main(sprite)->unk00[index];
+    return entry->unk00;
+}
