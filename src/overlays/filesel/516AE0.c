@@ -229,7 +229,14 @@ void func_80106168_filesel(s32 arg0, u16 arg1, u16 arg2) {
     func_8000BD94_main(D_80112ED0_filesel[arg0].unk_00, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801061D4_filesel);
+void func_801061D4_filesel(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        D_80113650_filesel[i].unk_00 = -1;
+        D_80113650_filesel[i].unk_02 = -1;
+    }
+}
 
 void func_80106220_filesel(s32 arg0, s32 arg1, s32 arg2) {
     s16 model = func_8000B108_main(arg1, arg2);
