@@ -11,6 +11,25 @@ void func_80032FC0_main(s16, u8, u8);
 void func_80018DD8_main(s32, s32, s32, s32 *);
 void func_80018D68_main(s32 *);
 
+typedef struct UnkStruct_800CBB60 {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[2];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[4];
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ u16 unk10;
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 unk13;
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ char unk16[0xA];
+    /* 0x20 */ s32 unk20;
+} UnkStruct_800CBB60; // size: 0x24
+
+extern UnkStruct_800CBB60 *D_800CBB60_main;
+void func_800146DC_main(s16, s32, s32);
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800142A0_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800143F0_main);
@@ -28,23 +47,6 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001473C_main);
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001476C_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80014794_main);
-
-typedef struct UnkStruct_800CBB60 {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ char unk02[2];
-    /* 0x04 */ s16 unk04;
-    /* 0x06 */ char unk06[4];
-    /* 0x0A */ s16 unk0A;
-    /* 0x0C */ char unk0C[4];
-    /* 0x10 */ u16 unk10;
-    /* 0x12 */ char unk12[1];
-    /* 0x13 */ u8 unk13;
-    /* 0x14 */ u8 unk14;
-    /* 0x15 */ u8 unk15;
-    /* 0x16 */ char unk16[0xE];
-} UnkStruct_800CBB60; // size: 0x24
-
-extern UnkStruct_800CBB60 *D_800CBB60_main;
 
 void func_800147FC_main(s16 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 != -1) {
@@ -65,7 +67,14 @@ void func_80014850_main(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800148A8_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_800149D0_main);
+void func_800149D0_main(s16 arg0, s32 arg1) {
+    if (arg0 != -1) {
+        func_800146DC_main(arg0, 0x40, 0x40);
+        D_800CBB60_main[arg0].unk20 = arg1;
+        D_800CBB60_main[arg0].unk0E = 0;
+        D_800CBB60_main[arg0].unk0C = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80014A3C_main);
 
