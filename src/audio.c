@@ -23,6 +23,8 @@ extern s32 D_800D52C0_main;
 extern s16 D_800D037E_main;
 void func_80003810_main(s8);
 extern u16 D_800A1906_main;
+extern s16 D_800CE218_main[];
+void func_80007B28_main(s16, s8);
 void func_80003848_main(s16, s16);
 
 u16 D_800A1900_main = 1;
@@ -112,7 +114,10 @@ s16 HuAudFXPlay(s16 seId) {
     return func_80007064_main(seId);
 }
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004AAD0_main);
+void func_8004AAD0_main(s16 arg0, s8 arg1) {
+    D_800CE218_main[arg0] = arg1;
+    func_80007B28_main(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/audio", func_8004AB0C_main);
 
