@@ -745,7 +745,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeInCreate);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeOutCreate);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeWhiteInCreate);
+void opWipeWhiteInCreate(s32 arg0) {
+    opWipeInCreate(arg0);
+    opWipeColorSet(arg0, 255, 255, 255, 255);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeWhiteOutCreate);
 
