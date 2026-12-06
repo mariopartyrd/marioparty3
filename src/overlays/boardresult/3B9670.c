@@ -28,6 +28,9 @@ extern s16 D_8010EB76_boardresult;
 void func_80033910_main(HmfData *);
 void func_80033970_main(HmfData *);
 
+extern s16 D_8010EB74_boardresult;
+void func_80032FC0_main(s16, s32, s32);
+
 void func_801059A0_boardresult(void) {
     s32 i;
     u32 j;
@@ -61,7 +64,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80105B68_boardr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80105BD8_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010685C_boardresult);
+s16 func_8010685C_boardresult(s16 model, s32 dataNum, char *name) {
+    void *data = DataRead(dataNum);
+    s32 anim;
+    s16 motion;
+
+    anim = HmfAnimCreate(HmfModelData[model].hmf, data, 0, name);
+    D_8010EB74_boardresult = anim;
+    func_80032FC0_main(anim, 1, 1);
+    DataClose(data);
+    motion = D_800D1714_main[(s16)anim].unk_00;
+    D_8010EB76_boardresult = func_80032694_main(HmfModelData[model].hmf, anim, 0, name);
+    func_8001C448_main(model);
+    return motion;
+}
 
 void func_80106968_boardresult(s16 model, s16 motion) {
     MotionLinkWork *work;
