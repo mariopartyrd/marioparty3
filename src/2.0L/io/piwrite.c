@@ -1,3 +1,14 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/piwrite", osPiWriteIo);
+void __osPiGetAccess(void);
+void __osPiRelAccess(void);
+s32 __osPiRawWriteIo(u32, u32);
+
+s32 osPiWriteIo(u32 devAddr, u32 data) {
+    register s32 ret;
+
+    __osPiGetAccess();
+    ret = __osPiRawWriteIo(devAddr, data);
+    __osPiRelAccess();
+    return ret;
+}
