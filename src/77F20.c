@@ -75,4 +75,17 @@ void func_80077C40_main(ALCSeq *seq, ALCSeqMarker *m) {
 
 INCLUDE_ASM("asm/nonmatchings/77F20", func_80077CB4_main);
 
-INCLUDE_ASM("asm/nonmatchings/77F20", func_80077D6C_main);
+u32 func_80077D6C_main(ALCSeq *seq, u32 track) {
+    u32 value;
+    u32 c;
+
+    value = (u32)func_80077CB4_main(seq, track);
+    if (value & 0x00000080) {
+        value &= 0x7F;
+        do {
+            c = (u32)func_80077CB4_main(seq, track);
+            value = (value << 7) + (c & 0x7F);
+        } while (c & 0x80);
+    }
+    return value;
+}
