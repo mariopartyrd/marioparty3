@@ -6,6 +6,8 @@ extern u32 D_80100F38_name_81;
 
 void func_800E02B4_name_81(s32);
 
+s32 func_800EFE20_name_81(f32 arg0);
+
 void func_800DD9A0_name_81(void) {
     if ((u32)D_800D2094_main >= (u32)(D_80100F38_name_81 + 4)) {
         HuAudFXPlay(0x104);
@@ -41,7 +43,26 @@ void func_800E0300_name_81(void) {
     D_80102BA4_name_81->work[0] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E0310_name_81);
+void func_800E0310_name_81(u8 *output, s32 count) {
+    s8 pool[256];
+    s32 i;
+    s32 j;
+    s32 randIndex;
+
+    for (i = 0; i <= count; i++) {
+        pool[i] = i;
+    }
+
+    for (i = 0; i <= count; i++) {
+        randIndex = func_800EFE20_name_81((f32)(count - i + 1));
+        output[i] = pool[randIndex];
+
+        /* Remove picked element by shifting the rest down */
+        for (j = randIndex; j < count; j++) {
+            pool[j] = pool[j + 1];
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E03F0_name_81);
 
