@@ -16,6 +16,10 @@ typedef struct {
 } RGBA;
 extern u8 D_800D2008_main;
 
+extern void *D_80111C50_rockin_raceway;
+extern s32 D_80111C54_rockin_raceway;
+extern s32 D_80111C58_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80105C24_rockin_raceway);
@@ -169,7 +173,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D288_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D5B8_rockin_raceway);
+void func_8010D5B8_rockin_raceway(void) {
+    D_80111C50_rockin_raceway = HuMemAllocTag(0xBBF8, 0x7918);
+    memset(D_80111C50_rockin_raceway, 0, 0xBBF8);
+    D_80111C54_rockin_raceway = 0;
+    D_80111C58_rockin_raceway = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D600_rockin_raceway);
 
