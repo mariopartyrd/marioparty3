@@ -25,6 +25,8 @@ typedef struct {
 
 void func_80105CBC_puddle_paddle(void);
 
+void func_80105C84_puddle_paddle(omObjData *obj);
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -33,7 +35,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801059
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105B94_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105C3C_puddle_paddle);
+void func_80105C3C_puddle_paddle(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_80105C84_puddle_paddle;
+    }
+}
 
 void func_80105C84_puddle_paddle(omObjData *obj) {
     if (WipeStatGet() == 0) {
