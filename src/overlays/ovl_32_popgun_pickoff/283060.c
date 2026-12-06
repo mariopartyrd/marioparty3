@@ -22,7 +22,10 @@ typedef struct MgEntityWork {
     /* 0x30 */ f32 unk_30;
     /* 0x34 */ char unk_34[8];
     /* 0x3C */ f32 unk_3C;
-    /* 0x40 */ char unk_40[0x28];
+    /* 0x40 */ Vec unk_40;
+    /* 0x4C */ Vec unk_4C;
+    /* 0x58 */ Vec unk_58;
+    /* 0x64 */ char unk_64[4];
 } MgEntityWork; // sizeof 0x68
 extern MgEntityWork *D_8010DDD8_popgun_pickoff;
 
@@ -155,7 +158,16 @@ void func_8010AD14_popgun_pickoff(s16 id, f32 value) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010AD54_popgun_pickoff);
+void func_8010AD54_popgun_pickoff(s16 id, f32 x, f32 y, f32 z) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010DDD8_popgun_pickoff[id];
+        work->unk_40.x = x;
+        work->unk_40.y = y;
+        work->unk_40.z = z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010ADA4_popgun_pickoff);
 
