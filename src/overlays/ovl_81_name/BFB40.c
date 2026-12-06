@@ -84,7 +84,12 @@ void func_800D8E34_name_81(Object *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8E88_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8EB8_name_81);
+void func_800D8EB8_name_81(Object *arg0) {
+    func_8001C258_main(arg0->omObj1->model[0], 4, 4);
+    if (arg0->omObj2 != NULL) {
+        func_8001C258_main(arg0->omObj2->model[0], 4, 4);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8F0C_name_81);
 
