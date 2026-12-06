@@ -20,6 +20,8 @@ void func_80109784_pipe_cleaners(omObjData *obj);
 
 void func_80105C50_pipe_cleaners(omObjData *);
 
+void func_80105DF0_pipe_cleaners(omObjData *);
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -64,7 +66,9 @@ void func_80105DE8_pipe_cleaners(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105DF0_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105E60_pipe_cleaners);
+void func_80105E60_pipe_cleaners(void) {
+    omAddObj(110, 2, 0, -1, func_80105DF0_pipe_cleaners);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105E94_pipe_cleaners);
 
