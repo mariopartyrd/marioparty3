@@ -32,6 +32,7 @@ extern u8 D_800D0450_main[];
 extern u8 D_800AC7F0_main;
 extern u8 D_800AC7F1_main;
 extern u8 D_800D0E50_main[];
+extern u8 D_80097711_main;
 s32 _DestroyEeprom(void);
 
 void ClearCommonBuf(void);
@@ -159,7 +160,12 @@ void ClearCommonBuf(void) {
     memset(D_800D0450_main, 0, 0x18U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/eeprom", _DestroyEeprom);
+s32 _DestroyEeprom(void) {
+    if (osEepromWrite(&D_800CE1A0_main, 0, &D_80097711_main) != 0) {
+        return 2;
+    }
+    return 0;
+}
 
 s32 DestroyEeprom(void) {
     unkMesg sp10;
