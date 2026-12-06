@@ -164,6 +164,11 @@ void func_8010ED4C_w02(omObjData *);
 
 GW_PLAYER *MBPlayerGet(s32 playerIndex);
 
+s16 MBComTreeExec(void *);
+extern s32 D_8011E914_w02;
+extern s32 D_8011D594_w02;
+extern void *D_8011EA68_w02[];
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1701,4 +1706,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011BC6C_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011C274_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011C5D8_w02);
+s32 func_8011C5D8_w02(void) {
+    if (D_8011E914_w02 != 0) {
+        D_8011E914_w02 = 0;
+        return 2;
+    }
+    return MBComTreeExec(D_8011EA68_w02[D_8011D594_w02]) + 1;
+}
