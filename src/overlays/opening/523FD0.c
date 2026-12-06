@@ -750,7 +750,10 @@ void opWipeWhiteInCreate(s32 arg0) {
     opWipeColorSet(arg0, 255, 255, 255, 255);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeWhiteOutCreate);
+void opWipeWhiteOutCreate(s32 arg0) {
+    opWipeOutCreate(arg0);
+    opWipeColorSet(arg0, 255, 255, 255, 255);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801149A4_opening);
 
