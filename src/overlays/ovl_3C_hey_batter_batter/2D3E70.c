@@ -2,6 +2,10 @@
 
 void func_801059BC_hey_batter_batter(void);
 
+extern u16 D_800D530C_main;
+
+void func_80106C24_hey_batter_batter(omObjData *);
+
 void func_801059A0_hey_batter_batter(void) {
     func_801059BC_hey_batter_batter();
 }
@@ -38,7 +42,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106C6C_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106CBC_hey_batter_batter);
+void func_80106CBC_hey_batter_batter(omObjData *arg0) {
+    if (D_800D530C_main == 1) {
+        arg0->func = func_80106C24_hey_batter_batter;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106CE4_hey_batter_batter);
 
