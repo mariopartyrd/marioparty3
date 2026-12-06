@@ -432,9 +432,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010EAFC_duel05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010EB58_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010EC48_duel05);
+s16 func_8010EC48_duel05(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s16 table[] = {
+        40, 90, 30, 50, 90, 10,
+        80, 15, 60, 80, 70, 90
+    };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel05/426450", D_80115EA0_duel05);
+    if (player->stats.partners.frontID == -1) {
+        return 0;
+    }
+    return table[player->stats.partners.frontID];
+}
 
 s16 func_8010ECF0_duel05(s32 index) {
     s16 table[] = {
