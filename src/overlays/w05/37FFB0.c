@@ -39,6 +39,8 @@ extern s8 D_8011EA00_w05[2][5][7];
 extern s32 D_80120824_w05;
 extern s32 D_80120828_w05;
 
+extern Object *D_80120844_w05;
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -546,7 +548,41 @@ void func_80112388_w05(void *arg0) {
     process->user_data = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801123C4_w05);
+void func_801123C4_w05(void) {
+    s32 *done = HuPrcCurrentGet()->user_data;
+    f32 angle = 0.0f;
+    f32 scale = 1.0f;
+    GW_SYSTEM *system = &GwSystem;
+
+    while (1) {
+        D_80120844_w05->rot.x = -sindf(angle);
+        D_80120844_w05->rot.z = cosdf(angle);
+        angle += 30.0f;
+        if (angle > 360.0f) {
+            angle -= 360.0f;
+        }
+
+        if (*done != 0) {
+            D_80120844_w05->scale.x =
+                D_80120844_w05->scale.y =
+                    D_80120844_w05->scale.z = scale;
+            scale -= 0.1f;
+            if (scale <= 0.0f) {
+                break;
+            }
+        }
+        HuPrcVSleep();
+    }
+
+    D_80120844_w05->scale.x =
+        D_80120844_w05->scale.y =
+            D_80120844_w05->scale.z = 0.0f;
+    GwPlayer[system->current_player_index].itemNo[MBItemFind(CUR_PLAYER, ITEM_KOOPA_KARD)] = ITEM_NONE;
+    MBItemRemoveEmpty(system->current_player_index);
+    MBStatusItemIconSprReinit(system->current_player_index);
+    MBModelKill(D_80120844_w05);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80112554_w05);
 
