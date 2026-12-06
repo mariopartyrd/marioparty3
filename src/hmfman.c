@@ -598,7 +598,13 @@ void func_8001EF60_main(void) {
     D_800CE1C6_main = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001EF6C_main);
+void func_8001EF6C_main(s16 arg0, s16 arg1, const char *name) {
+    HmfData *hmf = HmfModelData[arg1].hmf;
+    s16 index = func_8002C834_main(hmf, name);
+
+    HmfModelData[arg0].unk68 = hmf;
+    HmfModelData[arg0].unk0A = index;
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001EFEC_main);
 

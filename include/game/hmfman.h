@@ -153,7 +153,7 @@ typedef struct HmfModel {
     /* 0x5C */ f32 unk5C;
     /* 0x60 */ f32 unk60;
     /* 0x64 */ HmfData* hmf;
-    /* 0x68 */ char unk68[4];
+    /* 0x68 */ HmfData* unk68;
     /* 0x6C */ HmfData* unk6C;
     /* 0x70 */ void (*unk70)(Gfx**, s32, s32);
     /* 0x74 */ f32 mtx[16];
