@@ -1116,7 +1116,38 @@ void func_80116FE4_w03() {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80117034_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801175AC_w03);
+void func_801175AC_w03(void) {
+    GW_SYSTEM *loc = &GwSystem;
+    GW_PLAYER *player = MBPlayerGet(-1);
+    f32 scale;
+
+    if (player->rev & 0x80) {
+        if ((player->rev & 0x40) || ((player->rev & 0x10) && !(player->rev & 4))) {
+            MBDlgWinExec(-1, 0x421C);
+        } else {
+            MBDlgWinExec(-1, 0x3A03);
+        }
+        if (player->rev & 4) {
+            if (D_8011EBE0_w03[loc->current_player_index] != NULL) {
+                for (scale = 1.0f; scale >= 0.0f; scale -= 0.08f) {
+                    HuVecCopyXYZ(&D_8011EBE0_w03[loc->current_player_index]->scale, scale, scale, scale);
+                    HuPrcVSleep();
+                }
+            }
+            func_80116754_w03(loc->current_player_index);
+        }
+        if (player->rev & 0x10) {
+            if (D_8011EBE0_w03[loc->current_player_index] != NULL) {
+                for (scale = 1.0f; scale >= 0.0f; scale -= 0.08f) {
+                    HuVecCopyXYZ(&D_8011EBE0_w03[loc->current_player_index]->scale, scale, scale, scale);
+                    HuPrcVSleep();
+                }
+            }
+            func_80116754_w03(loc->current_player_index);
+        }
+        player->rev &= 0xAB;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011777C_w03);
 
