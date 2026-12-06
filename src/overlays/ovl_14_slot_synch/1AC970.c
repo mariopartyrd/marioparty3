@@ -98,7 +98,18 @@ s32 func_8010A2C4_slot_synch(s32 arg0) {
     return temp_s1 & 0xFFFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A308_slot_synch);
+void func_8010A308_slot_synch(s16 arg0, s16 arg1, f32 arg2, f32 arg3) {
+    HuSprGrp *temp_s0;
+    HuSprite *temp_v0;
+
+    temp_s0 = HuSprGrpData[arg0];
+    temp_v0 = HuSprGet(arg0, arg1);
+    if ((temp_v0->unk_48 != arg2) || (temp_v0->unk_4C != arg3)) {
+        temp_s0->unk_0C = 1;
+        temp_v0->unk_48 = arg2;
+        temp_v0->unk_4C = arg3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A39C_slot_synch);
 
