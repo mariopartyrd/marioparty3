@@ -65,6 +65,8 @@ extern s16 D_80112242_mstory4;
 extern s16 D_80112248_mstory4;
 extern s16 D_80112246_mstory4;
 
+void func_8000BC48_main(u16, u16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -88,7 +90,15 @@ void func_80105EAC_mstory4(void) {
     func_8001C6A8_main((s32)D_80112122_mstory4, (f32)D_800CCF58_main[HmfModelData[D_80112122_mstory4].unk02].unk02);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80105F40_mstory4);
+void func_80105F40_mstory4(void) {
+    D_80112128_mstory4 = InitEspriteSlot(func_8000B838_main(0x1D0012), 0, 0);
+    func_8000BBD4_main(D_80112128_mstory4, 160, 120);
+    func_8000BC48_main(D_80112128_mstory4, 0x4000);
+    D_80112122_mstory4 = func_8000B108_main(0x1D0014, 0x2B9);
+    Hu3DModelPosSet(D_80112122_mstory4, 591.7f, -81.0f, -1305.7f);
+    func_8001C814_main(D_80112122_mstory4, 2, 0);
+    func_8001C814_main(D_80112122_mstory4, 1, 1);
+}
 
 void func_80106000_mstory4(void) {
     func_8001C258_main(D_80112122_mstory4, 4, 4);
