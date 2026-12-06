@@ -54,6 +54,8 @@ void func_80106500_curtain_call(omObjData *);
 
 void func_801062EC_curtain_call(void);
 
+extern s8 D_8010CEC1_curtain_call;
+
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
 }
@@ -155,7 +157,16 @@ void func_80106494_curtain_call(void) {
     D_800D6A58_main = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801064A0_curtain_call);
+void func_801064A0_curtain_call(omObjData *obj) {
+    switch (D_8010CEC1_curtain_call) {
+        case 3:
+            func_8001C258_main(obj->model[2], 4, 4);
+            break;
+        case 5:
+            func_8001C258_main(obj->model[2], 4, 0);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80106500_curtain_call);
 
