@@ -58,7 +58,19 @@ s32 func_800202FC_main(Vec *v) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_8002038C_main);
+void func_8002038C_main(s16 *a, s16 *b, s16 *c, Vec *out) {
+    f32 d1x = (f32)b[0] - (f32)a[0];
+    f32 d1y = (f32)b[1] - (f32)a[1];
+    f32 d1z = (f32)b[2] - (f32)a[2];
+    f32 d2x = (f32)c[0] - (f32)a[0];
+    f32 d2y = (f32)c[1] - (f32)a[1];
+    f32 d2z = (f32)c[2] - (f32)a[2];
+
+    out->x = d1y * d2z - d1z * d2y;
+    out->y = d1z * d2x - d1x * d2z;
+    out->z = d1x * d2y - d1y * d2x;
+    func_800202FC_main(out);
+}
 
 typedef struct UnkVec3s_8002048C {
     /* 0x00 */ s16 x;
