@@ -1,5 +1,9 @@
 #include "common.h"
 
+extern s32 D_8010DE5C_aces_high;
+extern u16 D_8010DE88_aces_high;
+extern s16 D_8010DE96_aces_high;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80105E44_aces_high);
@@ -90,7 +94,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010C9DC_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CA6C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CD88_aces_high);
+void func_8010CD88_aces_high(omObjData *arg0) {
+    switch (D_8010DE88_aces_high) { /* irregular */
+        case 0:
+            WipeCreateIn(0xFF, 0x10);
+            D_8010DE88_aces_high = 1;
+            return;
+        case 1:
+            if (WipeStatGet() == 0) {
+                D_8010DE88_aces_high = 2;
+                D_8010DE96_aces_high = HuAudFXPlay(0x3AC);
+                HuAudFXPlay(0x3B3);
+                return;
+            }
+            return;
+        case 2:
+            if ((func_800E6E8C_minigame() & 0xFF) == 1) {
+                omDelObj(arg0);
+                D_8010DE5C_aces_high = 0;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CE5C_aces_high);
 
