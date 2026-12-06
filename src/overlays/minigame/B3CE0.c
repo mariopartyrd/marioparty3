@@ -68,7 +68,11 @@ void func_800E1304_minigame(omObjData *arg0, s32 arg1) {
     temp_data->unk08 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1310_minigame);
+void func_800E1310_minigame(omObjData *arg0, s32 arg1) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    temp_data->unk0C = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E131C_minigame);
 
