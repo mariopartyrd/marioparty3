@@ -6,13 +6,17 @@ typedef struct UnkSeqNode {
 
 typedef struct {
     /* 0x00 */ ALSeqPlayer *unk00;
-    /* 0x04 */ char unk04[0x14];
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ u8 *unk08;
+    /* 0x0C */ char unk0C[0xC];
     /* 0x18 */ s16 unk18;
     /* 0x1A */ char unk1A[6];
     /* 0x20 */ s32 unk20;
     /* 0x24 */ char unk24[4];
     /* 0x28 */ s32 unk28;
-    /* 0x2C */ char unk2C[3];
+    /* 0x2C */ char unk2C[1];
+    /* 0x2D */ s8 unk2D;
+    /* 0x2E */ char unk2E[1];
     /* 0x2F */ s8 unk2F;
     /* 0x30 */ char unk30[4];
 } UnkSeqEntry; // size: 0x34
@@ -24,6 +28,13 @@ typedef struct UnkSeqMsg {
     /* 0x04 */ s32 unk04;
 } UnkSeqMsg; // size: 0x8
 
+typedef struct UnkSeqBankInfo {
+    /* 0x00 */ s32 romAddr;
+    /* 0x04 */ s32 size;
+    /* 0x08 */ u8 *table;
+    /* 0x0C */ char unk0C[4];
+} UnkSeqBankInfo; // size: 0x10
+
 typedef struct UnkSeqBank {
     /* 0x00 */ char unk0[8];
     /* 0x08 */ s32 unk8;
@@ -33,7 +44,8 @@ typedef struct UnkSeqBank {
 typedef struct {
     /* 0x00 */ UnkSeqEntry *unk00;
     /* 0x04 */ UnkSeqBank *unk04;
-    /* 0x08 */ char unk08[8];
+    /* 0x08 */ UnkSeqBankInfo *unk08;
+    /* 0x0C */ char unk0C[4];
     /* 0x10 */ UnkSeqNode *unk10; // free list
     /* 0x14 */ char unk14[4];
     /* 0x18 */ s8 unk18;
@@ -224,7 +236,26 @@ s16 func_8000113C_main(s32 arg0) {
     return (arg0 << 8) | 0xFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80001160_main);
+void func_80001160_main(UnkSeqEntry *arg0, s8 bank, s32 arg2) {
+    UnkSeqBankInfo *info;
+    UnkSeqEntry *entry;
+    s32 i;
+
+    if (arg0->unk2D != bank) {
+        info = &D_800A97B8_main->unk08[bank];
+        for (i = 0; i < D_800A97B8_main->unk18; i++) {
+            entry = &D_800A97B8_main->unk00[i];
+            if (entry->unk2D == bank) {
+                bcopy(entry->unk08, arg0->unk08, info->size);
+                arg0->unk2D = bank;
+                return;
+            }
+        }
+        func_80000FE4_main((s32)arg0->unk08, info->romAddr, info->size, arg2);
+        alBnkfNew((ALBankFile *)arg0->unk08, info->table);
+        arg0->unk2D = bank;
+    }
+}
 
 typedef struct UnkStruct_8000124C {
     /* 0x00 */ ALSeqPlayer *seqp;
