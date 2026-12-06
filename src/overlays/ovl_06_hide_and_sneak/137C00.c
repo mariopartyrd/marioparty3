@@ -2,7 +2,11 @@
 
 extern s16 D_8010CE58_hide_and_sneak;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801059A0_hide_and_sneak);
+void func_8010C220_hide_and_sneak(void);
+
+void func_801059A0_hide_and_sneak(void) {
+    func_8010C220_hide_and_sneak();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801059BC_hide_and_sneak);
 
