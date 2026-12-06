@@ -20,7 +20,9 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_8007707C_main);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_80077098_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_800770B4_main);
+u8 func_800770B4_main(ALSeq *seq) {
+    return *seq->curPtr++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/seq", func_800770C8_main);
 
