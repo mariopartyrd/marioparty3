@@ -133,6 +133,11 @@ f32 func_8010B308_baby_bowser_bonkers(f32 arg0, f32 arg1, f32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B320_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B380_baby_bowser_bonkers);
+void func_8010B380_baby_bowser_bonkers(omObjData *arg0, u32 color) {
+    arg0->work[0] = color >> 24;
+    arg0->work[1] = (color >> 16) & 0xFF;
+    arg0->work[2] = (color >> 8) & 0xFF;
+    arg0->work[3] = color & 0xFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B3AC_baby_bowser_bonkers);
