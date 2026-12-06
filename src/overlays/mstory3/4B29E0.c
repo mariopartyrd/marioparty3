@@ -26,6 +26,11 @@ void func_80107070_mstory3(omObjData *, Vec *, s32);
 extern s32 D_80115BBC_mstory3;
 void func_8010643C_mstory3(void);
 
+typedef struct UnkBufferHeader {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ void *unk_0C;
+} UnkBufferHeader;
+
 void func_801059A0_mstory3(void) {
     func_80105C1C_mstory3();
 }
@@ -176,7 +181,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80107D80_mstory3);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80108084_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010892C_mstory3);
+void func_8010892C_mstory3(UnkBufferHeader *arg0) {
+    HuMemFree(arg0->unk_0C);
+    HuMemFree(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010895C_mstory3);
 
