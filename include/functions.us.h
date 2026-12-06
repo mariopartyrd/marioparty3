@@ -8,7 +8,7 @@ void func_80049FB8_main(void);
 void func_8004A0E0_main(void);
 void func_8004A9DC_main(s8);
 void func_8005F904_main(void);
-void func_800036E8_main(s16, s32);
+void func_800036E8_main(s32, s32);
 void func_80003A70_main(s16);
 void func_80003B70_main(s32, s32);
 s16 func_8004A5C4_main(s16);
