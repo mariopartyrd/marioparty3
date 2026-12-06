@@ -45,7 +45,14 @@ void func_80078288_main(ALParam *param) {
     drvr->paramList = param;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_800782A0_main);
+void func_800782A0_main(ALSynth *drvr) {
+    ALLink *dl;
+
+    while ((dl = drvr->pLameList.next) != NULL) {
+        alUnlink(dl);
+        alLink(dl, &drvr->pFreeList);
+    }
+}
 
 void func_800782F4_main(s32 arg0, ALLink *arg1) {
     alUnlink(arg1);
