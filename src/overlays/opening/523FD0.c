@@ -298,7 +298,13 @@ void func_80111C08_opening(void) {
     D_80114BE0_opening = func_80111B34_opening(D_80114BE0_opening);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111C30_opening);
+u32 func_80111C30_opening(u32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_80111B34_opening(D_80114BE0_opening);
+    D_80114BE0_opening = temp_v0;
+    return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111C88_opening);
 
