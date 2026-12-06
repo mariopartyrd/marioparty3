@@ -53,7 +53,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80105C30_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80105CA4_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106094_w05);
+void func_80106094_w05(omObjData **arg) {
+    omObjData *s0 = *arg;
+
+    s0->scale.y = 4.0f;
+    s0->scale.z = -0.6f;
+    HuPrcSleep(3);
+    while (s0->scale.z != 0.0f) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106120_w05);
 
