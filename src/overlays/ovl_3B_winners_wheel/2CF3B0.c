@@ -2,6 +2,9 @@
 
 extern s32 D_8010A460_winners_wheel;
 extern s16 D_8010A462_winners_wheel;
+extern omObjData *D_8010A498_winners_wheel;
+extern omObjData *D_8010A49C_winners_wheel;
+extern omObjData *D_8010A4A8_winners_wheel;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
@@ -17,7 +20,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105F60_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105F94_winners_wheel);
+void func_80105F94_winners_wheel(void) {
+    s32 *flags = D_8010A498_winners_wheel->data;
+
+    *flags |= 8;
+}
 
 void func_80105FB0_winners_wheel(void) {
     if (WipeStatGet() == 0) {
