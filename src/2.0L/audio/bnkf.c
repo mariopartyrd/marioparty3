@@ -1,5 +1,7 @@
 #include "common.h"
 
+void _bnkfPatchSound(ALSound *s, s32 offset, s32 table);
+
 void _bnkfPatchWaveTable(ALWaveTable *w, s32 offset, s32 table);
 
 void alSeqFileNew(ALSeqFile *file, u8 *base) {
@@ -14,7 +16,18 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/audio/bnkf", alBnkfNew);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/bnkf", _bnkfPatchBank);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/bnkf", _bnkfPatchInst);
+void _bnkfPatchInst(ALInstrument *inst, s32 offset, s32 table) {
+    s32 i;
+
+    if (inst->flags) {
+        return;
+    }
+    inst->flags = 1;
+    for (i = 0; i < inst->soundCount; i++) {
+        inst->soundArray[i] = (ALSound *)((u8 *)inst->soundArray[i] + offset);
+        _bnkfPatchSound(inst->soundArray[i], offset, table);
+    }
+}
 
 void _bnkfPatchSound(ALSound *s, s32 offset, s32 table) {
     if (s->flags) {
