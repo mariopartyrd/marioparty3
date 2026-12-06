@@ -1,6 +1,9 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonWriteWordTo);
+void __rmonWriteWordTo(u32 *addr, u32 val) {
+    while (__osSpRawWriteIo((u32)addr, val) != 0) {
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonReadWordAt);
 
