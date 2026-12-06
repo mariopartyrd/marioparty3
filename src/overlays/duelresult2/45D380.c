@@ -10,6 +10,10 @@ void func_800D7EB8_name_81(void);
 void func_800F3F4C_name_81(void);
 void func_800F4300_name_81(void);
 
+void func_800F4030_name_81(void);
+void func_800D7F0C_name_81(void);
+void func_800F4314_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801059A0_duelresult2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80105A8C_duelresult2);
@@ -71,7 +75,11 @@ void func_80108BA0_duelresult2(void) {
     func_800F4300_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80108BCC_duelresult2);
+void func_80108BCC_duelresult2(void) {
+    func_800F4030_name_81();
+    func_800D7F0C_name_81();
+    func_800F4314_name_81();
+}
 
 void func_80108BF8_duelresult2(void) {
     Hu3DCamInit(2U);
