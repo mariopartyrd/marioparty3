@@ -15,7 +15,25 @@ void func_800757B0_main(ALEventQueue *evtq, ALEventListItem *items, s32 itemCoun
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/event", func_8007582C_main);
+ALMicroTime func_8007582C_main(ALEventQueue *evtq, ALEvent *evt) {
+    ALEventListItem *item;
+    ALMicroTime delta;
+    OSIntMask mask;
+
+    mask = osSetIntMask(OS_IM_NONE);
+    item = (ALEventListItem *)evtq->allocList.next;
+    if (item) {
+        alUnlink((ALLink *)item);
+        func_800772E0_main(&item->evt, evt, sizeof(*evt));
+        alLink((ALLink *)item, &evtq->freeList);
+        delta = item->delta;
+    } else {
+        evt->type = -1;
+        delta = 0;
+    }
+    osSetIntMask(mask);
+    return delta;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/event", func_800758C4_main);
 
