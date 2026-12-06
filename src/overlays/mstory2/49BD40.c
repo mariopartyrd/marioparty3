@@ -536,7 +536,9 @@ void func_80115AC0_mstory2(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80115AC8_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80115C0C_mstory2);
+void func_80115C0C_mstory2(s32 arg0) {
+    func_801076DC_mstory2(arg0, D_8011C854_mstory2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80115C2C_mstory2);
 
