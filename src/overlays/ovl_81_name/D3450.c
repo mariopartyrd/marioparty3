@@ -99,7 +99,15 @@ void func_800EB804_name_81(Object *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB8B0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB984_name_81);
+s16 func_800EB984_name_81(void) {
+    s32 total = 0;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        total += MBDGetPlayerStruct(i)->star;
+    }
+    return total;
+}
 
 s16 func_800EB9D4_name_81(s8 arg0) {
     u8 randByte = rand8();
