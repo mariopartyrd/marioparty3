@@ -151,7 +151,21 @@ s32 _ReadEeprom(EepData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/eeprom", ReadEepromBox);
 
-INCLUDE_ASM("asm/nonmatchings/eeprom", WriteEepromCommonBuf);
+s32 WriteEepromCommonBuf(void *src) {
+    unkMesg sp10;
+    EepData sp20;
+    s32 ret;
+
+    bcopy(src, D_800D0450_main, 0x18);
+    sp20.eepFileOffset = 8;
+    sp20.eepromBuffer = D_800D0450_main;
+    sp20.size = 0x18;
+    ret = RequestSIFunction(&sp10, &_WriteEeprom, &sp20, 1);
+    if (ret != 0) {
+        return ret;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/eeprom", ReadEepromCommonBuf);
 
