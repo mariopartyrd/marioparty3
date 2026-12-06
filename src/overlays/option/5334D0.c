@@ -591,7 +591,9 @@ void func_80110CE0_option(s32 arg0, s32 motion, s16 arg2, s16 arg3, s16 arg4) {
     func_8001C624_main(D_80114F70_option[arg0].unk_00, D_80114F70_option[motion].unk_02, arg2, arg3, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110D50_option);
+void func_80110D50_option(s32 arg0, s32 arg1) {
+    func_8001C814_main(D_80114F70_option[arg0].unk_00, arg1, 0);
+}
 
 void func_80110D94_option(s32 arg0, f32 speed) {
     func_8001C92C_main(D_80114F70_option[arg0].unk_00, speed);
