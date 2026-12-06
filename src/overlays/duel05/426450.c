@@ -553,7 +553,14 @@ void func_80115230_duel05(void) {
     func_800E9F4C_name_81(0xa, &player->nnlink, &player->nnidx);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8011525C_duel05);
+void func_8011525C_duel05(void) {
+    GW_PLAYER *player;
+
+    player = MBDGetPlayerStruct(-1);
+    if ((player->rev & 1) && (mbWalkNum != 0)) {
+        func_800E9F4C_name_81(0x28, &player->nnlink, &player->nnidx);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_801152A8_duel05);
 
