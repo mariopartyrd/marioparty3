@@ -4,6 +4,8 @@ extern s16 D_8010B8FC_w10;
 extern s16 D_8010BA4C_w10;
 extern s16 D_8010BA4E_w10;
 
+void func_800FF840_shared_board(Vec *);
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -76,7 +78,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106730_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106774_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010681C_w10);
+void func_8010681C_w10(Vec *arg0) {
+    func_800FF840_shared_board(arg0);
+}
 
 void func_80106838_w10(void) {
     Process *temp_s0;
