@@ -120,7 +120,11 @@ void func_80106D20_mstory4(s32 arg0) {
     func_8005B43C_main(D_80112120_mstory4, arg0, -1, -1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80106D4C_mstory4);
+void func_80106D4C_mstory4(void) {
+    while ((s16)func_8005E0C0_main(D_80112120_mstory4) != 0) {
+        HuPrcVSleep();
+    }
+}
 
 s32 func_80106D88_mstory4(s32 arg0) {
     return -(arg0 == GwStory.unk1);
