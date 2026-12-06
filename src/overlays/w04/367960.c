@@ -12,7 +12,11 @@ void func_80107438_w04(s32, s32, s32);
 
 void func_800EC3E4_shared_board(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801059D0_w04);
+extern s16 D_8011B780_w04[];
+
+s16 func_801059D0_w04(void) {
+    return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801059F8_w04);
 
