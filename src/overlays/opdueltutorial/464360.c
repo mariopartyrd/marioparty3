@@ -6,6 +6,20 @@ extern s32 D_80108930_opdueltutorial;
 
 s32 func_800329B4_main(void *);
 
+typedef struct MotionLinkWork {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ char unk_08[2];
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ char unk_0B;
+} MotionLinkWork; // sizeof 0xC
+extern s16 D_80108C46_opdueltutorial;
+void func_80033910_main(HmfData *);
+void func_80033970_main(HmfData *);
+extern MotionLinkWork *D_800D1714_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801059A0_opdueltutorial);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80105B54_opdueltutorial);
@@ -16,7 +30,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80105E38_opd
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80106000_opdueltutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_8010610C_opdueltutorial);
+void func_8010610C_opdueltutorial(s16 model, s16 motion) {
+    MotionLinkWork *work;
+
+    if (D_80108C46_opdueltutorial != 0xFF) {
+        if (motion == -1) {
+            func_80033910_main(HmfModelData[model].hmf);
+        } else {
+            func_80033970_main(HmfModelData[model].hmf);
+            work = &D_800D1714_main[D_80108C46_opdueltutorial];
+            work->unk_00 = motion;
+            work->unk_04 = 0;
+            work->unk_0A = 0;
+            work->unk_06 = 0;
+            work->unk_02 = 0;
+        }
+    }
+}
 
 s16 func_801061DC_opdueltutorial(s32 dirAndFile) {
     void *data = DataRead(dirAndFile);
