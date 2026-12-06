@@ -140,6 +140,14 @@ typedef struct {
     /* 0x36 */ char unk36[2];
     /* 0x38 */ s32 unk38;           // write index (wraps at 0x80)
     /* 0x3C */ AudioCmd cmds[0x80]; // ring buffer of commands
+    /* 0x43C */ f32 unk43C;
+    /* 0x440 */ f32 unk440;
+    /* 0x444 */ f32 unk444;
+    /* 0x448 */ f32 unk448;
+    /* 0x44C */ s16 unk44C;
+    /* 0x44E */ s16 unk44E;
+    /* 0x450 */ f32 unk450;
+    /* 0x454 */ f32 unk454;
 } UnkAudio;
 
 extern UnkAudio *D_800A97BC_main;
@@ -298,7 +306,8 @@ typedef struct UnkStruct_80001348 {
     /* 0x00 */ ALSeqPlayer *seqp;
     /* 0x04 */ char unk04[0x10];
     /* 0x14 */ s32 unk14;
-    /* 0x18 */ char unk18[0xC];
+    /* 0x18 */ char unk18[8];
+    /* 0x20 */ s32 unk20;
     /* 0x24 */ s32 unk24;
     /* 0x28 */ s32 unk28;
     /* 0x2C */ s8 unk2C;
@@ -999,6 +1008,49 @@ void func_80007FD4_main(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_8000801C_main);
+typedef struct UnkAudioParams {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ char unk04[2];
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ char unk20[2];
+    /* 0x22 */ s16 unk22;
+} UnkAudioParams;
+
+void func_8000801C_main(UnkAudioParams *params) {
+    UnkAudio *audio = func_8000704C_main();
+
+    if (audio != NULL) {
+        if (params->flags & 1) {
+            audio->unk44C = params->unk06;
+        }
+        if (params->flags & 2) {
+            audio->unk43C = params->unk08;
+        }
+        if (params->flags & 4) {
+            audio->unk440 = params->unk0C;
+        }
+        if (params->flags & 8) {
+            audio->unk444 = params->unk10;
+        }
+        if (params->flags & 0x10) {
+            audio->unk448 = params->unk14;
+        }
+        if (params->flags & 0x20) {
+            audio->unk450 = params->unk18;
+        }
+        if (params->flags & 0x40) {
+            audio->unk454 = params->unk1C;
+        }
+        if (params->flags & 0x80) {
+            audio->unk44E = params->unk22;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_8000810C_main);
