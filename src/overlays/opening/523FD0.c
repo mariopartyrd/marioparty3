@@ -271,7 +271,12 @@ void opModelPosSet(s32 arg0, f32 x, f32 y, f32 z) {
     Hu3DModelPosSet(D_80115630_opening[arg0].unk_00, x, y, z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelScaleSet);
+void opModelScaleSet(s32 arg0, f32 x, f32 y, f32 z) {
+    D_80115630_opening[arg0].scale.x = x;
+    D_80115630_opening[arg0].scale.y = y;
+    D_80115630_opening[arg0].scale.z = z;
+    Hu3DModelScaleSet(D_80115630_opening[arg0].unk_00, x, y, z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelPosGet);
 
