@@ -1,5 +1,12 @@
 #include "common.h"
 
+typedef struct UnkCheepCheepChase {
+    /* 0x00 */ char unk_00[0x10];
+    /* 0x10 */ u8 unk_10;
+    /* 0x11 */ char unk_11[1];
+    /* 0x12 */ s16 unk_12;
+} UnkCheepCheepChase;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801059A0_cheep_cheep_chase);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801059BC_cheep_cheep_chase);
@@ -123,7 +130,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010B52C_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010B63C_cheep_cheep_chase);
+void func_8010B63C_cheep_cheep_chase(UnkCheepCheepChase *arg0, s16 arg1, u8 arg2) {
+    arg0->unk_10 = arg2;
+    arg0->unk_12 = arg1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E258_cheep_cheep_chase);
 
