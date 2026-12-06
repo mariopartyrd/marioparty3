@@ -118,7 +118,8 @@ typedef struct str800D5298 {
     s32 unks1C24[3];
     s32 unk28;
     s32 unk2C;
-    s32 unks3040[5];
+    s32 unks3040[4];
+    s32 unk40;
     s32 unk44;
     s32 unks4858[5];
     s32 unk5C;

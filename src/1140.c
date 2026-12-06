@@ -30,6 +30,10 @@ typedef struct {
 extern UnkSeq *D_800A97B8_main;
 extern str800D5298 D_800A9740_main;
 extern s32 D_800A9730_main;
+extern OSMesgQueue D_800A9718_main;
+extern OSMesg D_800A9650_main[];
+extern u8 D_800CB8AC_main;
+void func_8000086C_main(str800D5298 *);
 void *func_80077290_main(s32, s32, void *, s32, s32);
 s32 func_80001134_main(s32 arg0, s32 arg1);
 void func_80002300_main(s32, s32, s32);
@@ -40,7 +44,14 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80000540_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80000650_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800007FC_main);
+void func_800007FC_main(str800D5298 *arg0) {
+    osCreateMesgQueue(&D_800A9718_main, D_800A9650_main, 0x32);
+    bzero(&D_800A9740_main, sizeof(str800D5298));
+    D_800A9740_main.unk40 = 1;
+    D_800A9740_main.unk44 = 60;
+    D_800CB8AC_main = 0;
+    func_8000086C_main(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_8000086C_main);
 
