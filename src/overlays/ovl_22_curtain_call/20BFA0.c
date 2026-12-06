@@ -47,6 +47,9 @@ extern CoconutConkWork D_8010B4B0_curtain_call[50];
 extern omObjData *D_8010BA5C_curtain_call;
 void func_80108F28_curtain_call(omObjData *);
 
+extern omObjData *D_8010BB64_curtain_call;
+void func_801092F0_curtain_call(omObjData *);
+
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
 }
@@ -200,7 +203,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010913
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801092F0_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801093C4_curtain_call);
+void func_801093C4_curtain_call(void) {
+    D_8010BB64_curtain_call = omAddObj(900, 1, 1, -1, func_801092F0_curtain_call);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80109400_curtain_call);
 
