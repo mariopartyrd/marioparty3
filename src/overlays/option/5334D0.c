@@ -255,7 +255,13 @@ void func_8010778C_option(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801077BC_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107AD4_option);
+omObjData *func_80107AD4_option(void) {
+    omObjData *obj = func_80106F88_option();
+
+    obj->func = func_801077BC_option;
+    D_80114764_option = 1;
+    return obj;
+}
 
 void func_80107B08_option(void) {
     func_80106F88_option()->func = func_801077BC_option;
