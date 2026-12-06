@@ -128,7 +128,44 @@ void func_80077C40_main(ALCSeq *seq, ALCSeqMarker *m) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/77F20", func_80077CB4_main);
+u8 func_80077CB4_main(ALCSeq *seq, u32 track) {
+    u8 theByte;
+
+    if (seq->curBULen[track]) {
+        theByte = *seq->curBUPtr[track];
+        seq->curBUPtr[track]++;
+        seq->curBULen[track]--;
+    } else {
+        theByte = *seq->curLoc[track];
+        seq->curLoc[track]++;
+        if (theByte == 0xFE) {
+            u8 loBackUp;
+            u8 hiBackUp;
+            u8 theLen;
+            u8 nextByte;
+            u32 backup;
+
+            nextByte = *seq->curLoc[track];
+            seq->curLoc[track]++;
+            if (nextByte != 0xFE) {
+                hiBackUp = nextByte;
+                loBackUp = *seq->curLoc[track];
+                seq->curLoc[track]++;
+                theLen = *seq->curLoc[track];
+                seq->curLoc[track]++;
+                backup = (u32)hiBackUp;
+                backup = backup << 8;
+                backup += loBackUp;
+                seq->curBUPtr[track] = seq->curLoc[track] - (backup + 4);
+                seq->curBULen[track] = (u32)theLen;
+                theByte = *seq->curBUPtr[track];
+                seq->curBUPtr[track]++;
+                seq->curBULen[track]--;
+            }
+        }
+    }
+    return theByte;
+}
 
 u32 func_80077D6C_main(ALCSeq *seq, u32 track) {
     u32 value;
