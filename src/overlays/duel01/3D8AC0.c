@@ -553,7 +553,13 @@ void func_80117E7C_duel01(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80117ED8_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80117FFC_duel01);
+void func_80117FFC_duel01(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+
+    if (MBDMasuLinkMasuIdGet(player->nlink, player->nidx) == 0x21) {
+        func_8010EAD4_duel01(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80118058_duel01);
 
