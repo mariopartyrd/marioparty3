@@ -190,7 +190,11 @@ void func_8010B040_crazy_cogs(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010B064_crazy_cogs);
+void func_8010B064_crazy_cogs(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010B040_crazy_cogs;
+    }
+}
 
 void func_8010B09C_crazy_cogs(omObjData *obj) {
     if (D_800D530C_main == 1) {
