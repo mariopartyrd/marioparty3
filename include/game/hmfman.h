@@ -137,7 +137,8 @@ typedef struct HmfModel {
     /* 0x0C */ s16 unk0C;
     /* 0x0E */ s16 unk0E;
     /* 0x10 */ s16 unk10;
-    /* 0x12 */ char unk12[6];
+    /* 0x12 */ char unk12[2];
+    /* 0x14 */ s32 unk14;
     /* 0x18 */ s32 unk18;
     /* 0x1C */ Vec pos;
     /* 0x28 */ Vec rot;
@@ -152,7 +153,8 @@ typedef struct HmfModel {
     /* 0x5C */ f32 unk5C;
     /* 0x60 */ f32 unk60;
     /* 0x64 */ HmfData* hmf;
-    /* 0x68 */ char unk68[8]; // 68 => 60 has size 0x68
+    /* 0x68 */ char unk68[4];
+    /* 0x6C */ HmfData* unk6C;
     /* 0x70 */ void (*unk70)(Gfx**, s32, s32);
     /* 0x74 */ f32 mtx[16];
     /* 0xB4 */ struct HmfModel* unkB4;
