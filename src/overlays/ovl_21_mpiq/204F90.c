@@ -18,7 +18,9 @@ void func_80105DA4_mpiq(s32 arg0) {
     func_80105E14_mpiq(arg0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105DC0_mpiq);
+void func_80105DC0_mpiq(s32 arg0) {
+    func_80105E14_mpiq(arg0, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105DDC_mpiq);
 
