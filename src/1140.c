@@ -589,7 +589,32 @@ void func_80007A10_main(s32 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80007A60_main);
+typedef struct {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ s32 unk10;
+} UnkStruct_80007A60;
+
+void func_80007A60_main(UnkStruct_80007A60 *arg0) {
+    UnkAudio *audio = func_8000704C_main();
+
+    if (audio != NULL) {
+        if (arg0->flags & 1) {
+            audio->unk2C = arg0->unk4;
+        }
+        if (arg0->flags & 4) {
+            audio->unk2A = arg0->unk8;
+        }
+        if (arg0->flags & 2) {
+            audio->unk2D = arg0->unkC;
+        }
+        if (arg0->flags & 8) {
+            audio->unk2E = arg0->unk10;
+        }
+    }
+}
 
 void func_80007AF0_main(s32 arg0) {
     if (func_8000704C_main() != NULL) {
