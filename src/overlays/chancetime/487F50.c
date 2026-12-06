@@ -16,7 +16,9 @@ void func_8010F1F8_chancetime();
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010BF80_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010C5F4_chancetime);
+void func_8010C5F4_chancetime(s32 arg0) {
+    func_8010D320_chancetime(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010C610_chancetime);
 
