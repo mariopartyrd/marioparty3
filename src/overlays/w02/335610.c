@@ -825,7 +825,47 @@ void func_8011625C_w02(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801162C0_w02);
+void func_801162C0_w02(omObjData *obj) {
+    GW_PLAYER *player;
+    Object *model;
+    s32 playerNo;
+
+    playerNo = obj->work[0];
+
+    if ((GwSystem.current_player_index == 4) && (obj->work[2] == 0)) {
+        if (obj->work[1] == 0) {
+            obj->work[1] = 0x28;
+            return;
+        }
+        obj->work[1]--;
+        if (obj->work[1] != 0) {
+            return;
+        }
+        obj->work[2] = 1;
+    }
+
+    player = MBPlayerGet(playerNo);
+    model = D_8011ECD8_w02[playerNo];
+    HuVecCopy3F(&model->coords, &player->player_obj->coords);
+    model->velocity.x = player->player_obj->velocity.x + 20.0f;
+    HuVecCopy3F(&model->rot, &player->player_obj->rot);
+    model->coords.x += sindf(obj->rot.x) * obj->trans.x;
+    model->coords.z += cosdf(obj->rot.x) * obj->trans.x;
+
+    obj->rot.x += 5.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+    if (obj->trans.x <= 5.0f) {
+        obj->trans.x += 0.25f;
+    }
+
+    if (player->player_obj->flags & 8) {
+        func_800D9A40_shared_board(model);
+    } else {
+        MBModelDispOff(model);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011646C_w02);
 
