@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern Process *D_8010CF34_curtain_call;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801059A0_curtain_call);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801059BC_curtain_call);
@@ -22,7 +24,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801062E
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80106408_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010644C_curtain_call);
+void func_8010644C_curtain_call(void) {
+    if (D_8010CF34_curtain_call != NULL) {
+        func_8005F524_main();
+        do {
+
+        } while (omDelPrcObj(D_8010CF34_curtain_call) != 0);
+        D_8010CF34_curtain_call = NULL;
+    }
+}
 
 void func_80106494_curtain_call(void) {
     D_800D6A58_main = 0;
