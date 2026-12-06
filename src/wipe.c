@@ -346,7 +346,9 @@ void func_8006619C_main(Gfx **gfx) {
     D_800BDA78_main++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_800661D4_main);
+void func_800661D4_main(Gfx **gfx) {
+    gSPDisplayList((*gfx)++, D_800BDA7C_main);
+}
 
 void func_800661F8_main(void) {
     D_800BDA70_main = D_800A26D4_main;
