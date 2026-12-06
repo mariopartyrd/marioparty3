@@ -43,6 +43,8 @@ s32 func_80113ED4_msetup(UnkStarLift *arg0);
 
 void func_8010BA6C_msetup(s32, s32);
 
+void func_8010BC18_msetup(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -89,7 +91,9 @@ void func_8010BBF4_msetup(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BC18_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BE8C_msetup);
+void func_8010BE8C_msetup(s16 arg0) {
+    func_8010BC18_msetup(0, arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BEB0_msetup);
 
