@@ -36,6 +36,15 @@ extern u16 D_800D5558_main[];
 extern u8 D_80101254_name_81[][3];
 extern s32 D_80101250_name_81;
 
+extern s32 D_801012AC_name_81[];
+extern s32 D_801012B4_name_81[];
+extern s32 D_801012BC_name_81[];
+extern s32 D_801012C8_name_81[];
+extern s32 D_801012D4_name_81[];
+extern s32 D_801012E4_name_81;
+extern s32 D_801012E0_name_81;
+extern s16 D_8010124A_name_81;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -379,7 +388,50 @@ s16 func_800F14A8_name_81(void) {
     return var_t0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F159C_name_81);
+void func_800F159C_name_81(UnkBoard8 *arg0, s32 arg1) {
+    void *data;
+    s32 dataNum;
+    GW_SYSTEM *system = &GwSystem;
+
+    switch (arg1) {
+        case 1:
+            dataNum = D_801012AC_name_81[system->show_minigame_explanations];
+            break;
+        case 2:
+            dataNum = D_801012B4_name_81[system->show_com_minigames];
+            break;
+        case 5:
+            dataNum = D_801012BC_name_81[system->message_speed];
+            break;
+        case 4:
+            dataNum = D_801012C8_name_81[system->walk_speed];
+            break;
+        case 6:
+            dataNum = D_801012D4_name_81[system->save_mode];
+            break;
+        case 3:
+            if (_CheckFlag(0x20) != 0) {
+                dataNum = D_801012E4_name_81;
+            } else {
+                dataNum = D_801012E0_name_81;
+            }
+            break;
+        default:
+            return;
+    }
+
+    data = DataRead(dataNum);
+    HuSprKill(arg0->model[arg1]);
+    arg0->model[arg1] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(arg0->spriteGroup, arg1, arg0->model[arg1], 0);
+    HuSprPriSet(arg0->spriteGroup, arg1, 8);
+    HuSprAttrSet(arg0->spriteGroup, arg1, 0x1000);
+    func_80054904_main(arg0->spriteGroup, arg1,
+                       ((arg1 % 4) << 6) + 0x46,
+                       ((arg1 / 4) * 0x3C) + 0x3C);
+    D_8010124A_name_81 = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F1784_name_81);
 
