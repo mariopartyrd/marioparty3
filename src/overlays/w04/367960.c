@@ -52,7 +52,9 @@ void func_80107704_w04(s32 arg0) {
     func_80107438_w04(arg0, 0, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80107724_w04);
+void func_80107724_w04(s32 arg0) {
+    func_80107438_w04(arg0, 1, 0);
+}
 
 void func_80107744_w04(void) {
     GwSystem.current_board_index = 3;
