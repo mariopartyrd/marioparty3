@@ -1,5 +1,8 @@
 #include "common.h"
 
+extern s32 D_8010A460_winners_wheel;
+extern s16 D_8010A462_winners_wheel;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
@@ -116,7 +119,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109FAC_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_8010A190_winners_wheel);
+void func_8010A190_winners_wheel(void) {
+    func_8000B5F0_main(1U);
+    D_8010A460_winners_wheel = func_8000B638_main();
+    Hu3DCamSetPerspective(D_8010A462_winners_wheel, 11.1f, 80.0f, 8000.0f);
+    CZoom = 2887.1f;
+    CRot.x = -4.4f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = -0.9f;
+    Center.y = -21.9f;
+    Center.z = -253.6f;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A2E8_winners_wheel);
 
