@@ -1,5 +1,27 @@
 #include "common.h"
 
+typedef struct {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[0x24];
+    /* 0x3C */ s32 unk3C;
+} func_80107B5C_parasol_plummet_ObjData;
+
+typedef struct UnkSlotSynch20 {
+    /* 0x00 */ char unk_00[0x12];
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ char unk_14[0xC];
+} UnkSlotSynch20; // sizeof 0x20
+
+typedef struct UnkSlotSynch10 {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ char unk_0E[2];
+} UnkSlotSynch10; // sizeof 0x10
+
+extern UnkSlotSynch20 *D_8010DF5C_slot_synch;
+extern UnkSlotSynch10 *D_8010DF90_slot_synch;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -40,7 +62,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107A44_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107B5C_parasol_plummet);
+void func_80107B5C_parasol_plummet(omObjData *arg0) {
+    func_80107B5C_parasol_plummet_ObjData *temp_data = arg0->data;
+
+    temp_data->unk14 |= 0x100;
+    temp_data->unk3C = 45;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107B78_parasol_plummet);
 
