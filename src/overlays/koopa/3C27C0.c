@@ -144,6 +144,11 @@ s16 D_80109464_koopa[][2] = {
 //.text
 void func_801092A0_koopa(void);
 
+void func_800F2A34_shared_board(void);
+void func_800EE740_shared_board(void);
+void func_800F27C4_shared_board(void);
+void MBModelClose(void);
+
 void func_801059A0_koopa(void) {
     s32 i;
 
@@ -529,7 +534,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80109220_koopa);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_8010926C_koopa);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801092A0_koopa);
+void func_801092A0_koopa(void) {
+    func_800F2A34_shared_board();
+    func_800EE740_shared_board();
+    func_800F27C4_shared_board();
+    MBModelClose();
+}
 
 void func_801092D4_koopa(void) {
     Hu3DCamInit(1);
