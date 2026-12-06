@@ -89,6 +89,9 @@ void func_800EBF2C_name_81(Vec *, Vec *, Vec *);
 void func_800E14D8_name_81(s32, s32);
 void func_800F7378_name_81(s32, s32);
 
+void func_800F38DC_name_81(s32, s32, s32);
+void func_80110230_duel06(s32);
+
 void func_801059D0_duel06(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -389,7 +392,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010FB64_duel06);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80110230_duel06);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80110D44_duel06);
+void func_80110D44_duel06(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+
+    if ((s16)MBDGetCurrentPlayerIndex() == 0 && !(player->rev & 4)) {
+        func_800F38DC_name_81(-1, -1, 2);
+        func_80110230_duel06(0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80110DA0_duel06);
 
