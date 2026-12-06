@@ -177,6 +177,8 @@ extern s32 D_801207E0_w05;
 extern s32 D_801207E4_w05[1];
 void func_80107E78_w05(s16);
 
+extern s16 mbItemBtnF;
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -297,7 +299,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106A3C_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106AB0_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106B38_w05);
+void func_80106B38_w05(void) {
+    mbItemBtnF = 0;
+    omPrcSetStatBit(HuPrcCurrentGet(), 0x80);
+    MBMapScrollExec(GwPlayer[GwSystem.current_player_index].pad);
+    mbItemBtnF = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106B94_w05);
 
