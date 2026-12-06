@@ -443,7 +443,24 @@ void func_80003848_main(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800038EC_main);
+s32 func_800038EC_main(s32 arg0) {
+    UnkSeq *seq = func_800025B4_main();
+    UnkSeqEntry *entry;
+    s32 tempo;
+
+    if (seq == NULL) {
+        return 0;
+    }
+    entry = &seq->unk00[arg0];
+    if (entry->unk20 != 4) {
+        return 0;
+    }
+    tempo = alCSPGetTempo((ALCSPlayer *)entry->unk00);
+    if (tempo != 0) {
+        tempo = 60.0f / (tempo / 1000000.0f);
+    }
+    return tempo;
+}
 
 void func_800039A4_main(s32 arg0, s32 arg1) {
     UnkSeq *seq = func_800025B4_main();
