@@ -66,6 +66,9 @@ extern u8 D_801092F8_mgresultduel;
 void func_80107B04_mgresultduel(s32);
 void func_80107CA4_mgresultduel(void);
 
+void func_80106CA0_mgresultduel();
+void func_80107244_mgresultduel();
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801059A0_mgresultduel);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F01F0", D_80108EA0_mgresultduel);
@@ -195,7 +198,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801074DC_mgres
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_8010751C_mgresultduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80107618_mgresultduel);
+void func_80107618_mgresultduel(void) {
+    HuPrcSleep(2);
+    D_80109344_mgresultduel = func_80106CA0_mgresultduel;
+    D_80109330_mgresultduel = func_80107244_mgresultduel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80107654_mgresultduel);
 
