@@ -18,6 +18,9 @@ void func_8010E7D0_duel05(void);
 GW_PLAYER *MBDGetPlayerStruct(s32);
 void func_800E9F4C_name_81(s32, s8 *, s8 *);
 
+void func_800EB708_name_81(s32, s32, Vec *);
+f32 func_800D76D0_name_81(Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_801059D0_duel05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80105A58_duel05);
@@ -32,7 +35,14 @@ void func_80105B64_duel05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80105BA0_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80105C74_duel05);
+void func_80105C74_duel05(s32 arg0, s32 arg1, Vec *arg2) {
+    f32 angle;
+
+    func_800EB708_name_81(arg0, arg1, arg2);
+    angle = func_800D76D0_name_81(arg2) + 15.0f;
+    arg2->x = sindf(angle);
+    arg2->z = cosdf(angle);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80105CD0_duel05);
 
