@@ -75,7 +75,12 @@ INCLUDE_ASM("asm/nonmatchings/32160", func_80031630_main);
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_8003186C_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80031A08_main);
+void func_80031A08_main(s32 arg0, s16 arg1) {
+    char name[0x20];
+
+    func_80011334_main((char *)arg0, name, arg1);
+    func_80031A60_main(arg0, name);
+}
 
 void func_80031A44_main(s32 arg0, char *name) {
     func_80031A60_main(arg0, name);
