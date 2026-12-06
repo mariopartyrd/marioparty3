@@ -8,7 +8,11 @@ typedef struct unk_80109EBC {
     /* 0x0C */ s16 unk_0C;
 } unk_80109EBC;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801059A0_baby_bowser_broadside);
+void func_801059BC_baby_bowser_broadside(void);
+
+void func_801059A0_baby_bowser_broadside(void) {
+    func_801059BC_baby_bowser_broadside();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801059BC_baby_bowser_broadside);
 
