@@ -79,7 +79,11 @@ void func_8010622C_mstory2(void) {
     func_8001C92C_main(D_8011C648_mstory2, 2.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80106290_mstory2);
+void func_80106290_mstory2(void) {
+    func_8001C814_main(D_8011C648_mstory2, 4, 4);
+    func_8001C814_main(D_8011C648_mstory2, 1, 0);
+    func_8001C6A8_main((s32)D_8011C648_mstory2, HmfModelData[D_8011C648_mstory2].unk40);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801062F4_mstory2);
 
