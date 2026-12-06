@@ -436,11 +436,20 @@ s32 func_8010EA74_duel03(void) {
     return (5 - GwPlayer[GwSystem.current_player_index].star) * 10;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010EAAC_duel03);
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117BF0_duel03);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117C00_duel03);
+s16 func_8010EAAC_duel03(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s16 table[] = {
+        40, 90, 30, 50, 90, 10,
+        80, 15, 60, 80, 70, 90
+    };
+
+    if (player->stats.partners.frontID == -1) {
+        return 0;
+    }
+    return table[player->stats.partners.frontID];
+}
 
 s16 func_8010EB54_duel03(s32 index) {
     s16 table[] = {
