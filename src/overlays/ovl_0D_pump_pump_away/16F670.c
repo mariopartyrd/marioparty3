@@ -162,6 +162,15 @@ extern s16 D_801116EC_pump_pump_away;
 
 void func_801102E4_pump_pump_away(omObjData *);
 
+typedef struct PumpPumpAwayGauge {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ f32 unk_08;
+} PumpPumpAwayGauge; // sizeof 0xC
+
+extern PumpPumpAwayGauge D_80111710_pump_pump_away[6];
+extern s16 D_801116F0_pump_pump_away;
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -715,7 +724,18 @@ void func_801108D8_pump_pump_away(void) {
     D_801116EE_pump_pump_away = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8011091C_pump_pump_away);
+void func_8011091C_pump_pump_away(void) {
+    PumpPumpAwayGauge *gauge;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        gauge = &D_80111710_pump_pump_away[i];
+        gauge->unk_00 = -1;
+        gauge->unk_04 = 0;
+        gauge->unk_08 = 1.0f;
+    }
+    D_801116F0_pump_pump_away = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8011096C_pump_pump_away);
 
