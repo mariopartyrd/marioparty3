@@ -54,6 +54,8 @@ extern void (*D_8011C6AC_mstory2)(void);
 
 extern void (*D_8011C78C_mstory2)(void);
 
+extern void (*D_8011C86C_mstory2)(void);
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -635,7 +637,19 @@ void func_801155C8_mstory2(s32 arg0) {
     func_801076DC_mstory2(arg0, D_8011C854_mstory2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801155E8_mstory2);
+void func_801155E8_mstory2(omObjData *arg0) {
+    while (TRUE) {
+        s16 model = arg0->model[1];
+
+        if (!(HmfModelData[model].pos.y > 100.0f)) {
+            break;
+        }
+        HmfModelData[model].pos.y -= 2.0f;
+        HuPrcVSleep();
+    }
+    HmfModelData[arg0->model[1]].pos.y = 100.0f;
+    D_8011C86C_mstory2 = func_80111EAC_mstory2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801156A8_mstory2);
 
