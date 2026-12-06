@@ -493,7 +493,12 @@ void func_8010FE2C_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FE6C_pump_pump_away);
+void func_8010FE6C_pump_pump_away(omObjData *obj) {
+    GMesCreate(0x10);
+    D_801116FC_pump_pump_away = 75;
+    HuAudSeqFadeOut(120);
+    obj->func = func_8010FE2C_pump_pump_away;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FEB4_pump_pump_away);
 
