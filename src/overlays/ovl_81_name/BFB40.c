@@ -93,7 +93,10 @@ void func_800D8EB8_name_81(Object *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8F0C_name_81);
+void func_800D8F0C_name_81(Object *arg0) {
+    func_800D8EB8_name_81(arg0);
+    arg0->flags &= ~8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8F3C_name_81);
 
