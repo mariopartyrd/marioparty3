@@ -78,7 +78,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106774_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010681C_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106838_w10);
+void func_80106838_w10(void) {
+    Process *temp_s0;
+
+    temp_s0 = HuPrcCurrentGet();
+    HuPrcChildLink(temp_s0, MBTelopCreate(GwSystem.current_player_index));
+    HuPrcChildWait();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010687C_w10);
 
