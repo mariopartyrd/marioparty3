@@ -2,6 +2,8 @@
 
 void func_8010648C_fridged_bridges(s32, s32);
 
+void func_80109D6C_fridged_bridges(s32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80105F00_fridged_bridges);
@@ -87,7 +89,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109988_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109D4C_fridged_bridges);
+void func_80109D4C_fridged_bridges(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_80109D6C_fridged_bridges(arg3, arg1 - 2, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109D6C_fridged_bridges);
 
