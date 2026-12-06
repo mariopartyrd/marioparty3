@@ -563,7 +563,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010893C_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010899C_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801089DC_modesel);
+void func_801089DC_modesel(Vec *pos, Vec *target, Vec *up) {
+    HuVecCopy3F(pos, &D_80110BE8_modesel[0]);
+    HuVecCopy3F(target, &D_80110BE8_modesel[1]);
+    HuVecCopy3F(up, &D_80110BE8_modesel[2]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108A34_modesel);
 
