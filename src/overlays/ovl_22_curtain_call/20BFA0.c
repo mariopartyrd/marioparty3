@@ -13,7 +13,16 @@ void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801059BC_curtain_call);
+f32 func_801059BC_curtain_call(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80105A3C_curtain_call);
 
