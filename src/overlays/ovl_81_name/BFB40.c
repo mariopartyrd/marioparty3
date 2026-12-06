@@ -5,7 +5,15 @@ extern f32 D_80100E10_name_81;
 extern f32 D_80100E14_name_81;
 extern Object *D_801029C0_name_81;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7D70_name_81);
+extern s16 D_801029C8_name_81[128];
+
+void func_800D7D70_name_81(void) {
+    s32 i;
+
+    for (i = 0; i < ARRAY_COUNT(D_801029C8_name_81); i++) {
+        D_801029C8_name_81[i] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7DA0_name_81);
 
