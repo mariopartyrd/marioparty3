@@ -59,7 +59,13 @@ void func_801061E0_msetup(void) {
     D_8011941C_msetup = func_8010610C_msetup(D_8011941C_msetup);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106208_msetup);
+u32 func_80106208_msetup(u32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_8010610C_msetup(D_8011941C_msetup);
+    D_8011941C_msetup = temp_v0;
+    return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106260_msetup);
 
