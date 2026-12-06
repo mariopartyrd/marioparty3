@@ -9,7 +9,11 @@ extern u16 D_8010CF0A_storm_chasers;
 extern f32 D_8010CF0C_storm_chasers;
 extern f32 D_8010CF10_storm_chasers;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801059A0_storm_chasers);
+void func_8010C780_storm_chasers(void);
+
+void func_801059A0_storm_chasers(void) {
+    func_8010C780_storm_chasers();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801059BC_storm_chasers);
 
