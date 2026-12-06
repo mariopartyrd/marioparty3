@@ -271,7 +271,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801101
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110284_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801104C8_puddle_paddle);
+f32 func_801104C8_puddle_paddle(Object *obj, Vec *a, Vec *b) {
+    Vec origin;
+    Vec da;
+    Vec db;
+
+    origin.x = obj->coords.x;
+    origin.z = obj->coords.z;
+    da.x = a->x - origin.x;
+    da.z = a->z - origin.z;
+    db.x = b->x - origin.x;
+    db.z = b->z - origin.z;
+    return da.z * db.x - da.x * db.z;
+}
 
 u8 func_80110524_puddle_paddle(f32 *out, u8 *timer, f32 start, f32 end, f32 duration) {
     f32 t = *timer / duration;
