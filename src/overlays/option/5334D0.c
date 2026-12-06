@@ -148,6 +148,8 @@ void func_8001C92C_main(s16, f32);
 void func_8000BDDC_main(u16, s32);
 void func_8000BD94_main(u16, s32, s32);
 
+void func_801108C4_option(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -532,7 +534,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011083C_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801108C4_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110974_option);
+void func_80110974_option(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        func_801108C4_option(i);
+    }
+}
 
 s16 func_801109AC_option(s32 arg0) {
     return D_80114F70_option[arg0].unk_00;
