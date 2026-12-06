@@ -120,7 +120,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801091D8_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801092B8_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801094E0_slot_synch);
+void func_801094E0_slot_synch(s16 arg0, s32 arg1, s32 arg2) {
+    UnkSlotSynch20b *temp = &D_8010DF80_slot_synch[arg0];
+
+    temp->unk_04 = 1;
+    temp->unk_08 = arg1;
+    temp->unk_14 = arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80109508_slot_synch);
 
