@@ -85,6 +85,11 @@ void func_8000BBD4_main(u16, s16, s16);
 
 void func_8000BE5C_main(u16, f32, f32);
 
+u16 func_8000B108_main(s32, s32);
+void Hu3DModelPosSet(s16, f32, f32, f32);
+void Hu3DModelRotSet(s16, f32, f32, f32);
+void Hu3DModelScaleSet(s16, f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -194,7 +199,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801061C8_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106234_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106280_modesel);
+void func_80106280_modesel(s32 arg0, s32 arg1, s32 arg2) {
+    s16 model = func_8000B108_main(arg1, arg2);
+
+    D_8010FE90_modesel[arg0].unk_00 = model;
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(model, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(model, 1.0f, 1.0f, 1.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010631C_modesel);
 
