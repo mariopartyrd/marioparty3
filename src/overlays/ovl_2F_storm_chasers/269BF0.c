@@ -55,6 +55,13 @@ typedef struct StormChasersSlot28 {
 
 extern StormChasersSlot28 D_8010CCE0_storm_chasers[4];
 
+typedef struct StormChasersSlotC {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ char unk_04[0x8];
+} StormChasersSlotC; // sizeof 0xC
+
+extern StormChasersSlotC D_8010CF38_storm_chasers[4];
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -284,7 +291,15 @@ void func_8010C438_storm_chasers(void) {
     D_8010CF20_storm_chasers = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C448_storm_chasers);
+void func_8010C448_storm_chasers(void) {
+    StormChasersSlotC *slot;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010CF38_storm_chasers[i];
+        slot->unk_00 = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C484_storm_chasers);
 
