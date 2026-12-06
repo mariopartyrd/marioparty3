@@ -150,7 +150,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1610_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1718_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E17D4_minigame);
+void func_800E17D4_minigame(omObjData *arg0, f32 x, f32 y, f32 z) {
+    arg0->trans.x = x;
+    arg0->trans.y = y;
+    arg0->trans.z = z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E17E4_minigame);
 
