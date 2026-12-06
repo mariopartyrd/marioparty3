@@ -58,6 +58,8 @@ extern void (*D_8011C86C_mstory2)(void);
 
 extern void (*D_8011C94C_mstory2)(void);
 
+void func_80105EC4_mstory2();
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -94,7 +96,12 @@ void func_80105EB4_mstory2(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80105EC4_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80105F4C_mstory2);
+void func_80105F4C_mstory2(omObjData *obj) {
+    WipeCreateOut(2, 20);
+    HuAudSeqFadeOut(30);
+    func_8004AB0C_main(30);
+    obj->func = func_80105EC4_mstory2;
+}
 
 void func_80105F94_mstory2(omObjData *arg0) {
     if (D_800D530C_main == 1) {
