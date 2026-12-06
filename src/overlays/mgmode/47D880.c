@@ -5,6 +5,12 @@ typedef struct UnkMgMode4 {
     /* 0x02 */ u16 unk_02;
 } UnkMgMode4;
 
+typedef struct MgmodeSprEntry {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ u16 unk_02;
+} MgmodeSprEntry;
+void func_8000BE5C_main(u16, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116610_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_8011667C_mgmode);
@@ -31,7 +37,9 @@ void func_80116A1C_mgmode(UnkMgMode4 *arg0, s16 arg1, u16 arg2) {
     func_8000BC88_main(arg0[arg1].unk_02, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116A48_mgmode);
+void func_80116A48_mgmode(MgmodeSprEntry *entries, s16 index, f32 x, f32 y) {
+    func_8000BE5C_main(entries[index].unk_02, x, y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116A78_mgmode);
 
