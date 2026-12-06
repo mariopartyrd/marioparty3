@@ -85,6 +85,20 @@ BellMotion *func_8001D33C_main(s16, char *);
 extern Object *D_80119490_duel01;
 extern char D_80118F18_duel01[];
 
+typedef void (*PartnerFunc)(s16, s32, Object *, Object *, s32, s32);
+void func_800FAC94_name_81(PartnerFunc *, PartnerFunc *);
+void func_80106828_duel01(s16, s32, Object *, Object *, s32, s32);
+void func_80107188_duel01(s16, s32, Object *, Object *, s32, s32);
+void func_801079B8_duel01(s16, s32, Object *, Object *, s32, s32);
+void func_80107EBC_duel01(s16, s32, Object *, Object *, s32, s32);
+void func_80108550_duel01(s16, s32, Object *, Object *, s32, s32);
+void func_80109888_duel01(s16, s32, Object *, Object *, s32, s32);
+void func_8010A210_duel01(s16, s32, Object *, Object *, s32, s32);
+void func_8010B54C_duel01(s16, s32, Object *, Object *, s32, s32);
+void func_8010BCD4_duel01(s16, s32, Object *, Object *, s32, s32);
+void func_8010CE68_duel01(s16, s32, Object *, Object *, s32, s32);
+void func_8010D424_duel01(s16, s32, Object *, Object *, s32, s32);
+
 void func_801059D0_duel01(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -325,7 +339,42 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010CE68_duel01);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010D424_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010D95C_duel01);
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_80118E98_duel01);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_80118EA4_duel01);
+
+void func_8010D95C_duel01(void) {
+    PartnerFunc funcs[] = {
+        func_80106828_duel01,
+        func_80107188_duel01,
+        func_801079B8_duel01,
+        func_80107EBC_duel01,
+        func_80109888_duel01,
+        func_801084A4_duel01,
+        func_8010CE68_duel01,
+        func_8010D424_duel01,
+        func_8010BCD4_duel01,
+        func_80108550_duel01,
+        func_8010A210_duel01,
+        func_8010B54C_duel01
+    };
+    PartnerFunc altFuncs[] = {
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        func_80109888_duel01,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL
+    };
+
+    func_800FAC94_name_81(funcs, altFuncs);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010D9F4_duel01);
 
@@ -336,14 +385,6 @@ void func_8010DB00_duel01(void) {
     func_8010D9F4_duel01();
     func_800FF640_name_81(1);
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_80118E98_duel01);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_80118EA4_duel01);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_80118EB0_duel01);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_80118EE0_duel01);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010DB2C_duel01);
 
