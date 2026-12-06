@@ -109,7 +109,7 @@ void func_8004A650_main(s32);
 void func_8004A670_main(s32);
 void func_8004A880_main(s32);
 void func_8004A918_main(s32);
-void func_8001AC34_main(s16, s32);
+void func_8001AC34_main(s16, u8);
 void func_80017954_main(s16, s16, s16, s16);
 void func_800333B0_main(s16);
 s32 func_8005B68C_main(s16);
