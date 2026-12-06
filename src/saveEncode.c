@@ -5,6 +5,8 @@ void func_8004F83C_main(s32);
 extern u8 gEncodedSaveBuffer[220];
 extern s32 D_800BBAA0_main;
 extern s32 D_800BBAA4_main;
+extern u8 D_800A1DF8_main[];
+s32 SaveFileEncode(u8 *sourceData, u8 *encodingScheme);
 // extern char D_800A7B40_main[];
 
 INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F290_main);
@@ -13,7 +15,9 @@ INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F504_main);
 
 INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F524_main);
 
-INCLUDE_ASM("asm/nonmatchings/saveEncode", SavePlayerStruct);
+s32 SavePlayerStruct(u8 *sourceData) {
+    return SaveFileEncode(sourceData, D_800A1DF8_main);
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F564_main);
 
