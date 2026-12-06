@@ -12,7 +12,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80105CBC_opduel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80105E20_opduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80105FE8_opduel);
+void func_80105FE8_opduel(s32 arg0, s32 arg1) {
+    GW_PLAYER *temp_s1;
+    GW_PLAYER *temp_s2;
+    void *temp_v0;
+
+    temp_s1 = MBDGetPlayerStruct(arg0);
+    temp_s2 = MBDGetPlayerStruct(arg1);
+    temp_v0 = HuMemMemoryAllocPerm(0x38U);
+    bcopy(temp_s1, temp_v0, 0x38);
+    bcopy(temp_s2, temp_s1, 0x38);
+    bcopy(temp_v0, temp_s2, 0x38);
+    HuMemMemoryFreePerm(temp_v0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106070_opduel);
 
