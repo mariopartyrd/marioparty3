@@ -2,6 +2,8 @@
 
 void func_800DA540_minigame(s32, s32, s32);
 
+extern Vec D_800EBDD0_minigame;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8640_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8778_minigame);
@@ -54,7 +56,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DD530_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DDB60_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DDD70_minigame);
+void func_800DDD70_minigame(omObjData *arg0) {
+    D_800EBDD0_minigame.x = arg0->trans.x;
+    D_800EBDD0_minigame.y = arg0->trans.y;
+    D_800EBDD0_minigame.z = arg0->trans.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DDD94_minigame);
 
