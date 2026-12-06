@@ -164,4 +164,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA97C_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EAA7C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EAAF8_name_81);
+u8 func_800EAAF8_name_81(s32 arg0, s32 arg1) {
+    return D_80101064_name_81[arg0][arg1];
+}
