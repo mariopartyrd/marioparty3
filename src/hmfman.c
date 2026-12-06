@@ -629,7 +629,10 @@ INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F734_main);
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F95C_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F974_main);
+void func_8001F974_main(s16 arg0, s16 arg1) {
+    func_8001C5B4_main(arg0, arg1);
+    HmfModelData[arg0].unk08 = HmfModelData[arg1].unk08;
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F9E4_main);
 
