@@ -32,7 +32,32 @@ void func_80077320_main(ALCSeq *seq, u8 *ptr) {
     seq->qnpt = 1.0 / (f32)seq->base->division;
 }
 
-INCLUDE_ASM("asm/nonmatchings/77F20", func_8007742C_main);
+void func_8007742C_main(ALCSeq *seq, ALEvent *evt) {
+    u32 i;
+    u32 firstTime = 0xFFFFFFFF;
+    u32 firstTrack;
+    u32 lastTicks = seq->lastDeltaTicks;
+
+    for (i = 0; i < 16; i++) {
+        if ((seq->validTracks >> i) & 1) {
+            if (seq->deltaFlag) {
+                seq->evtDeltaTicks[i] -= lastTicks;
+            }
+            if (seq->evtDeltaTicks[i] < firstTime) {
+                firstTime = seq->evtDeltaTicks[i];
+                firstTrack = i;
+            }
+        }
+    }
+    func_800775A0_main(seq, firstTrack, evt);
+    evt->msg.midi.ticks = firstTime;
+    seq->lastTicks += firstTime;
+    seq->lastDeltaTicks = firstTime;
+    if (evt->type != AL_TRACK_END) {
+        seq->evtDeltaTicks[firstTrack] += func_80077D6C_main(seq, firstTrack);
+    }
+    seq->deltaFlag = 1;
+}
 
 char func_80077520_main(ALCSeq *seq, s32 *pDeltaTicks) {
     u32 i;
