@@ -48,6 +48,10 @@ void opObjectInit(void);
 void opObjectInit(void);
 void opTitleCreate(void);
 
+void func_8010621C_opening(void);
+void func_801067D4_opening(void);
+void func_80107A4C_opening(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -92,7 +96,11 @@ void opDemoEndSet(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEndGet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801061F0_opening);
+void func_801061F0_opening(void) {
+    func_8010621C_opening();
+    func_801067D4_opening();
+    func_80107A4C_opening();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_8010621C_opening);
 
