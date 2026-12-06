@@ -14,6 +14,8 @@ typedef struct {
 
 void func_80105E14_mpiq(s32, s32);
 
+void func_80107168_mpiq(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -52,7 +54,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106B5C_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106E98_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107114_mpiq);
+void func_80107114_mpiq(void) {
+    omObjData *obj;
+    s32 *work;
+
+    obj = omAddObj(5, 0, 0, -1, func_80107168_mpiq);
+    work = HuMemAllocTag(4, 0x7918);
+    obj->data = work;
+    *work = 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C718_mpiq);
 
