@@ -995,7 +995,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B988_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011BA58_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011BB30_w02);
+s32 func_8011BB30_w02() {
+    s32 temp_s0;
+    s32 phi_v1;
+    GW_SYSTEM *loc;
+    loc = &GwSystem;
+
+    temp_s0 = loc->total_turns - loc->current_turn + 1;
+
+    phi_v1 = MBItemFindEmpty(-1);
+    if (phi_v1 == -1) {
+        phi_v1 = 3;
+    }
+
+    return (phi_v1 < temp_s0) ? 0 : 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011BB84_w02);
 
