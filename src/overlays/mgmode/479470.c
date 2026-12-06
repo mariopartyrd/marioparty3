@@ -57,7 +57,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115BE8_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115C5C_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115CAC_mgmode);
+void func_80115CAC_mgmode(s16 arg0) {
+    func_80115CDC_mgmode(D_801195D0_mgmode, 2, arg0, 4);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/479470", D_8011A688_mgmode);
 
