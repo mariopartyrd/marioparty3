@@ -15,7 +15,8 @@ typedef struct UnkStruct_800CBB60 {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ u16 unk02;
     /* 0x04 */ s16 unk04;
-    /* 0x06 */ char unk06[4];
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 unk08;
     /* 0x0A */ s16 unk0A;
     /* 0x0C */ s16 unk0C;
     /* 0x0E */ s16 unk0E;

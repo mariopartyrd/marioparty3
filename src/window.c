@@ -436,7 +436,9 @@ s16 func_8005E0C0_main(s16 id) {
     return flags;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005E1A8_main);
+void func_8005E1A8_main(s16 arg0, s16 arg1) {
+    D_800CC69C_main[arg0].unk_35 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005E1D8_main);
 

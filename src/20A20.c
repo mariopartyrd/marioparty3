@@ -5,7 +5,9 @@ extern s16 D_800B19E2_main;
 
 void *HuMemAllocTag(s32 size, s16 tag);
 typedef struct Hu3DAnim {
-    /* 0x00 */ char unk00[0x10];
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ char unk08[8];
     /* 0x10 */ void *unk10;
     /* 0x14 */ void *unk14;
     /* 0x18 */ void *unk18;
@@ -140,6 +142,12 @@ void func_80021B20_main(s16 arg0) {
     }
 }
 
+typedef struct UnkList_800221CC {
+    /* 0x00 */ void **unk00;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ u16 unk06;
+} UnkList_800221CC;
+
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80021BE0_main);
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80021C14_main);
@@ -149,12 +157,6 @@ INCLUDE_ASM("asm/nonmatchings/20A20", func_80021E64_main);
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80021F98_main);
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80022198_main);
-
-typedef struct UnkList_800221CC {
-    /* 0x00 */ void **unk00;
-    /* 0x04 */ u16 unk04;
-    /* 0x06 */ u16 unk06;
-} UnkList_800221CC;
 
 void func_800221CC_main(UnkList_800221CC *arg0, s32 arg1, u16 arg2) {
     s32 pos;

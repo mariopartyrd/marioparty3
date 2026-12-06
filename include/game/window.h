@@ -18,7 +18,7 @@ typedef struct TextWindow {
     /* 0x025 */ s8 unk25;
     /* 0x026 */ s8 unk26;
     /* 0x027 */ char pad27[2];
-    /* 0x029 */ s8 unk_29;
+    /* 0x029 */ u8 unk_29;
     /* 0x02A */ s8 unk_2A;
     /* 0x02B */ char pad2B[1];
     /* 0x02C */ s16 unk_2C;
@@ -26,7 +26,8 @@ typedef struct TextWindow {
     /* 0x030 */ s8 unk_30;                      /* maybe part of unk_2E[3]? */
     /* 0x031 */ s8 unk_31;
     /* 0x032 */ s16 unk_32;
-    /* 0x034 */ s16 unk_34;
+    /* 0x034 */ u8 unk_34;
+    /* 0x035 */ u8 unk_35;
     /* 0x036 */ char pad36[2];                      /* maybe part of unk_34[4]? */
     /* 0x038 */ u32 unk_38;
     /* 0x03C */ u16 unk3C;
