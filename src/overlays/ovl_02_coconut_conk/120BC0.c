@@ -2,7 +2,23 @@
 
 extern u8 D_8010B1C8_coconut_conk;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801059A0_coconut_conk);
+void func_80110504_option(void);
+
+void func_80110520_option(void);
+
+void func_80111A10_option(s32);
+
+void func_80111C50_option(s32);
+
+void func_80111BF0_option(s32);
+
+void func_80111C20_option(s32);
+
+void func_8010AE04_coconut_conk(void);
+
+void func_801059A0_coconut_conk(void) {
+    func_8010AE04_coconut_conk();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801059BC_coconut_conk);
 
