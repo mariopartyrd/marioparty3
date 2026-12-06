@@ -65,6 +65,8 @@ extern u8 D_80101370_name_81[];
 
 void func_800D898C_name_81(Object *, u8);
 
+void func_800EE114_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -98,7 +100,16 @@ void func_800EE0F4_name_81(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EE114_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EE40C_name_81);
+Process *func_800EE40C_name_81(s32 arg0) {
+    Process *process;
+    s32 *work;
+
+    process = omAddPrcObj(func_800EE114_name_81, 0xA, 0, 0x40);
+    work = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = work;
+    *work = arg0;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EE468_name_81);
 
