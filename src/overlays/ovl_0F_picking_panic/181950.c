@@ -44,7 +44,9 @@ void func_8010B8D0_picking_panic(s32 arg0) {
     func_8010B908_picking_panic(arg0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_8010B8EC_picking_panic);
+void func_8010B8EC_picking_panic(s32 arg0) {
+    func_8010B908_picking_panic(arg0, 1);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E9E0_picking_panic);
 
