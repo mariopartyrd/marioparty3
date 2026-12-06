@@ -8,8 +8,8 @@ s16 func_800183A0_main(s32, f32 (*)[4]);
 void func_8007DE20_main(f32 (*)[4], s32, f32 (*)[4]);
 void func_80032FC0_main(s16, u8, u8);
 
-void func_80018DD8_main(s32, s32, s32, s32 *);
-void func_80018D68_main(s32 *);
+void func_80018DD8_main(s32, s32, s32, f32 *);
+f32 func_80018D68_main(f32 *);
 
 typedef struct UnkStruct_800CBB60 {
     /* 0x00 */ s16 unk00;
@@ -191,12 +191,21 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018978_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018ACC_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018D68_main);
+f32 func_80018D68_main(f32 *m) {
+    f32 m3 = m[3];
+    f32 m4 = m[4];
+    f32 m5 = m[5];
+    f32 m6 = m[6];
+    f32 m7 = m[7];
+    f32 m8 = m[8];
+
+    return (m4 * m8 - m5 * m7) * m[0] + (m5 * m6 - m3 * m8) * m[1] + (m3 * m7 - m4 * m6) * m[2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018DD8_main);
 
 void func_80018E50_main(s32 arg0, s32 arg1, s32 arg2) {
-    s32 sp10[10];
+    f32 sp10[10];
 
     func_80018DD8_main(arg0, arg1, arg2, sp10);
     func_80018D68_main(sp10);
