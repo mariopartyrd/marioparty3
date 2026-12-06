@@ -15,6 +15,8 @@ typedef struct TelopData {
 } TelopData;
 static void func_800E38B0_name_81(void);
 
+void func_800E4914_name_81(void);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102450_name_81);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102458_name_81);
@@ -95,7 +97,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E47B8_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E4914_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E4A74_name_81);
+Process *func_800E4A74_name_81(s32 arg0) {
+    Process *process;
+    s32 *work;
+
+    process = omAddPrcObj(func_800E4914_name_81, 0, 0, 0x40);
+    work = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = work;
+    *work = arg0;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E4AD0_name_81);
 
