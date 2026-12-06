@@ -109,7 +109,9 @@ typedef struct PVoice_s {
     /* 0x00 */ ALLink node;
     /* 0x08 */ struct ALVoice_s *vvoice;
     /* 0x0C */ ALFilter *channelKnob;
-    /* 0x10 */ char unk10[0xC8];
+    /* 0x10 */ char decoder[0x48];
+    /* 0x58 */ char resampler[0x34];
+    /* 0x8C */ char envmixer[0x4C];
     /* 0xD8 */ s32 offset;
 } PVoice;
 
