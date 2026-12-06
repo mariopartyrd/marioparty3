@@ -81,7 +81,15 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/492250", D_801151DC_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010CEF8_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010D90C_mstory1);
+void func_8010D90C_mstory1(omObjData *obj) {
+    s16 model = obj->model[1];
+
+    func_8001C624_main(model, HmfModelData[obj->motion[9]].unk02, 0, 10, 0);
+    func_80107220_mstory1(model);
+    HuPrcSleep(80);
+    func_8001C624_main(model, HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    D_80115A34_mstory1 = func_8010CAD8_mstory1;
+}
 
 void func_8010D9D0_mstory1(omObjData *arg0) {
     func_8010704C_mstory1(arg0, &D_80115250_mstory1, 10);
