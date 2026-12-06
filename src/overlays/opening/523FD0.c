@@ -133,6 +133,8 @@ void opTitleMain(void);
 
 void opTitleSprMain(void);
 
+void opDemoEvent(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -163,7 +165,13 @@ void opDemoCreate(void) {
     D_80114EA0_opening = omAddPrcObj(opDemoMain, 0x5000, 0x800, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEventCreate);
+Process *opDemoEventCreate(void) {
+    Process *parent = HuPrcCurrentGet();
+    Process *process = omAddPrcObj(opDemoEvent, 0x5000, 0x2000, 0);
+
+    HuPrcChildLink(parent, process);
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoMain);
 
