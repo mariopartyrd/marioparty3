@@ -72,6 +72,8 @@ void opWipeKill(s32);
 void opEspKill(void);
 void opAnimKill(s32);
 
+void func_8000BBFC_main(u16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -175,7 +177,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprPosGet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprScaleSet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprAlphaSet);
+void opSprAlphaSet(s32 arg0, s16 arg1) {
+    func_8000BBFC_main(D_80114EB0_opening[arg0].unk_00, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprAttrSet);
 
