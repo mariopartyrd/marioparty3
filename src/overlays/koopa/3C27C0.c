@@ -530,7 +530,13 @@ void func_801091C4_koopa(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80109220_koopa);
+void func_80109220_koopa(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeCreateOut(3, 20);
+        HuAudSeqFadeOut(60);
+        obj->func = (void *)func_801091C4_koopa;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_8010926C_koopa);
 
