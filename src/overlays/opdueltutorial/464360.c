@@ -1,6 +1,8 @@
 #include "common.h"
 #include "../ovl_81_name/ovl_81.h"
 
+extern Process *D_80108934_opdueltutorial;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801059A0_opdueltutorial);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80105B54_opdueltutorial);
@@ -37,7 +39,14 @@ void func_80108854_opdueltutorial(void) {
     func_800F4300_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80108880_opdueltutorial);
+void func_80108880_opdueltutorial(void) {
+    func_800F4030_name_81();
+    func_800D7F0C_name_81();
+    func_800F4314_name_81();
+    if (D_80108934_opdueltutorial != NULL) {
+        omDelPrcObj(D_80108934_opdueltutorial);
+    }
+}
 
 void func_801088C4_opdueltutorial(void) {
     Hu3DCamInit(1);
