@@ -1,6 +1,7 @@
 #include "common.h"
 
 extern s32 D_800A97B8_main;
+extern str800D5298 D_800A9740_main;
 
 s32 func_80007080_main(s32, s32);
 
@@ -14,7 +15,9 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_8000086C_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80000DF0_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000E9C_main);
+str800D5298 *func_80000E9C_main(void) {
+    return &D_800A9740_main;
+}
 
 void func_80000EA8_main(str800D5298 *arg0) {
     bcopy(func_80000E9C_main(), arg0, 0x6C);
