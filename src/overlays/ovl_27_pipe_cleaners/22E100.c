@@ -16,6 +16,8 @@ extern s8 D_800D20A1_main[];
 
 void func_8010984C_pipe_cleaners(omObjData *obj);
 
+void func_80109784_pipe_cleaners(omObjData *obj);
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -167,7 +169,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801096
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80109784_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_8010984C_pipe_cleaners);
+void func_8010984C_pipe_cleaners(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_80109784_pipe_cleaners;
+    }
+}
 
 void func_80109884_pipe_cleaners(omObjData *obj) {
     if (D_800D530C_main == 1) {
