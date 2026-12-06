@@ -577,7 +577,11 @@ void func_801089DC_modesel(Vec *pos, Vec *target, Vec *up) {
     HuVecCopy3F(up, &D_80110BE8_modesel[2]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108A34_modesel);
+void func_80108A34_modesel(Vec *pos, Vec *target, Vec *up) {
+    HuVecCopy3F(&D_80110BE8_modesel[0], pos);
+    HuVecCopy3F(&D_80110BE8_modesel[1], target);
+    HuVecCopy3F(&D_80110BE8_modesel[2], up);
+}
 
 void func_80108A94_modesel(s32 arg0) {
     Vec pos;
