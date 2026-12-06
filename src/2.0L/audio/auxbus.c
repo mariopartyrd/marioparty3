@@ -35,4 +35,12 @@ Acmd *n_alAuxBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Ac
     return ptr;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/auxbus", n_alAuxBusParam);
+s32 n_alAuxBusParam(void *filter, s32 paramID, void *param) {
+    ALAuxBus *m = (ALAuxBus *)filter;
+    ALFilter **sources = m->sources;
+
+    if (paramID == 2) {
+        sources[m->sourceCount++] = (ALFilter *)param;
+    }
+    return 0;
+}
