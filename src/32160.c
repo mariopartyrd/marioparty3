@@ -1,5 +1,29 @@
 #include "common.h"
 
+typedef struct UnkStruct_800D1714 {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ char unk8[4];
+} UnkStruct_800D1714; // size: 0xC
+
+typedef struct UnkStruct_800D408C_Entry {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ char unk2[6];
+} UnkStruct_800D408C_Entry; // size: 0x8
+
+typedef struct UnkStruct_800D408C {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ void *unk0C;
+    /* 0x10 */ UnkStruct_800D408C_Entry *unk10;
+    /* 0x14 */ char unk14[4];
+} UnkStruct_800D408C; // size: 0x18
+
+extern UnkStruct_800D1714 *D_800D1714_main;
+extern UnkStruct_800D408C *D_800D408C_main;
+
 void func_80031A60_main(void);
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80031560_main);
@@ -52,7 +76,14 @@ INCLUDE_ASM("asm/nonmatchings/32160", func_80033128_main);
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_800332D4_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80033354_main);
+void func_80033354_main(s16 arg0) {
+    UnkStruct_800D1714 *p = &D_800D1714_main[arg0];
+
+    if (p->unk0 != -1) {
+        func_800333B0_main(p->unk0);
+        p->unk0 = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_800333B0_main);
 
