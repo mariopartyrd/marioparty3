@@ -6,7 +6,7 @@ extern s16 D_801158B0_mstory1;
 extern s16 D_801158B2_mstory1;
 extern u16 D_801158B8_mstory1;
 
-void func_80106B30_mstory1(s32, s32, s32, s32);
+void func_80106B30_mstory1(omObjData *, Vec *, s32, s32);
 
 void func_80106D80_mstory1(s32, s32, s32, s32);
 
@@ -73,7 +73,7 @@ s32 func_80106AFC_mstory1(s32 arg0) {
     return -(arg0 == GwStory.unk1);
 }
 
-void func_80106B14_mstory1(s32 arg0, s32 arg1, s32 arg2) {
+void func_80106B14_mstory1(omObjData *arg0, Vec *arg1, s32 arg2) {
     func_80106B30_mstory1(arg0, arg1, arg2, 1);
 }
 
@@ -85,7 +85,14 @@ void func_80106D64_mstory1(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80106D80_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80106F94_mstory1);
+void func_80106F94_mstory1(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
+    Vec pos;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+    func_80106B14_mstory1(arg0, &pos, arg4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80106FC0_mstory1);
 
