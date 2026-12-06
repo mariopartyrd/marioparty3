@@ -101,7 +101,12 @@ typedef struct {
     /* 0x08 */ char unk08[4];
     /* 0x0C */ s16 unk0C;
     /* 0x0E */ s16 unk0E;
-    /* 0x10 */ char unk10[0xE];
+    /* 0x10 */ char unk10[8];
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s8 unk1A;
+    /* 0x1B */ s8 unk1B;
+    /* 0x1C */ s8 unk1C;
+    /* 0x1D */ char unk1D[1];
     /* 0x1E */ s8 unk1E;
     /* 0x1F */ char unk1F[0xDD];
 } UnkAudioEntry; // size: 0xFC
@@ -678,7 +683,21 @@ void func_80007AF0_main(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80007B28_main);
+void func_80007B28_main(s32 arg0, s32 arg1) {
+    UnkAudio *audio = func_8000704C_main();
+
+    if (audio != NULL) {
+        if (arg0 < 0) {
+            for (arg0 = 0; arg0 < audio->unk14; arg0++) {
+                audio->unk08[arg0].unk1A = arg1;
+            }
+            func_80006CD4_main(0, 4, arg1);
+        } else {
+            audio->unk08[arg0].unk1A = arg1;
+            func_80006CD4_main(arg0, 2, arg1);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80007BD4_main);
 
