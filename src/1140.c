@@ -242,7 +242,36 @@ void func_80001ADC_main(UnkStruct_80001ADC *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80001B44_main);
+typedef struct {
+    /* 0x00 */ ALSeqPlayer *seqp;
+    /* 0x04 */ char unk04[0x10];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+} UnkStruct_80001B44;
+
+void func_80001B44_main(UnkStruct_80001B44 *arg0) {
+    if (arg0->unk1C < 3) {
+        if (arg0->unk1C > 0) {
+            if (arg0->unk14 & 0x10) {
+                arg0->unk20 = 4;
+            }
+            if (arg0->unk14 & 8) {
+                arg0->unk20 = 2;
+            }
+            return;
+        }
+    }
+    if (arg0->unk14 & 8) {
+        arg0->unk20 = 2;
+    }
+    if (arg0->unk14 & 0x10) {
+        alSeqpPlay(arg0->seqp);
+        arg0->unk14 &= ~0x10;
+        arg0->unk20 = 4;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80001BEC_main);
 
