@@ -2,7 +2,11 @@
 
 extern u8 D_8010F6F4_stacked_deck;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801059A0_stacked_deck);
+void func_8010F134_stacked_deck(void);
+
+void func_801059A0_stacked_deck(void) {
+    func_8010F134_stacked_deck();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801059BC_stacked_deck);
 
