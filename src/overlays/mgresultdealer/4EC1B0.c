@@ -25,6 +25,8 @@ extern omObjData *D_8010A250_mgresultdealer;
 extern s8 D_8010A266_mgresultdealer;
 extern s16 D_80109A68_mgresultdealer;
 
+void func_8000BC48_main(u16, u16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801059A0_mgresultdealer);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80105C88_mgresultdealer);
@@ -47,7 +49,12 @@ void func_80106234_mgresultdealer(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801062B4_mgresultdealer);
+void func_801062B4_mgresultdealer(void) {
+    u16 sprite = InitEspriteSlot(func_8000B838_main(0x190000), 0, 0);
+
+    func_8000BBD4_main(sprite, 0xA0, 0x78);
+    func_8000BC48_main(sprite, 0x4000);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_8010630C_mgresultdealer);
 
