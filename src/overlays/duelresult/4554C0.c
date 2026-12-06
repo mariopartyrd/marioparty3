@@ -1,6 +1,8 @@
 #include "common.h"
 #include "../ovl_81_name/ovl_81.h"
 
+s32 func_800329B4_main(void *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_801059A0_duelresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80105B60_duelresult);
@@ -11,7 +13,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80106800_duelres
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010690C_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_801069DC_duelresult);
+s16 func_801069DC_duelresult(s32 dirAndFile) {
+    void *data = DataRead(dirAndFile);
+    s16 result = func_800329B4_main(data);
+
+    DataClose(data);
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80106A24_duelresult);
 
