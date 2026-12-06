@@ -222,7 +222,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109408_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109444_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801094A8_modesel);
+f32 func_801094A8_modesel(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    return -(atan2df(arg3 - arg1, arg2 - arg0) - 90.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801094F0_modesel);
 
