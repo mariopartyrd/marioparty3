@@ -173,7 +173,14 @@ s32 func_80017BB8_main(s16 arg0, s16 arg1) {
     return D_800A0728_main[arg0] | arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017C10_main);
+void func_80017C10_main(Mtx *mtx, f32 x, f32 y, f32 z) {
+    f32(*m)[4] = (f32(*)[4])mtx;
+
+    m[3][0] = x * m[0][0] + y * m[1][0] + z * m[2][0] + m[3][0];
+    m[3][1] = x * m[0][1] + y * m[1][1] + z * m[2][1] + m[3][1];
+    m[3][2] = x * m[0][2] + y * m[1][2] + z * m[2][2] + m[3][2];
+    m[3][3] = x * m[0][3] + y * m[1][3] + z * m[2][3] + m[3][3];
+}
 
 void func_80017CD0_main(f32 mf[4][4], f32 x, f32 y, f32 z) {
     s32 i;
