@@ -218,7 +218,9 @@ void func_801091CC_w05(void) {
     func_80108830_w05(0x5C, 9, 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801091F0_w05);
+void func_801091F0_w05(void) {
+    func_80108830_w05(0x87, 0xB, 6);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80109214_w05);
 
