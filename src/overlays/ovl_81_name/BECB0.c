@@ -3,6 +3,10 @@
 
 UnkBoard2 *func_800D6EC8_name_81(UnkEA790Struct *arg0, s16 arg1);
 
+s16 func_800EBA50_name_81(s16 arg0, f32 arg1);
+UnkBoard2 *func_800D6EC8_name_81(UnkEA790Struct *arg0, s16 arg1);
+f32 func_800D7CEC_name_81(Vec *vec_1, Vec *vec_2);
+
 void func_800D6EE0_name_81(void) {
     s32 mesg;
     s32 ret;
@@ -126,7 +130,52 @@ s32 func_800D7250_name_81(UnkEA790Struct *arg0, s32 arg1) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7280_name_81);
+void func_800D7280_name_81(void) {
+    Vec stick;
+    Vec diff;
+    UnkEA790Struct *work;
+    GW_PLAYER *player;
+    s32 sel;
+    s32 i;
+    s16 run;
+
+    run = 1;
+    work = HuPrcCurrentGet()->user_data;
+    player = work->player;
+    sel = work->unk_0C;
+
+    while (run) {
+        HuPrcVSleep();
+
+        stick.x = D_800CBB6E_main[work->unkE];
+        stick.z = D_800D20A1_main[work->unkE];
+        stick.z = -stick.z;
+        stick.y = 0.0f;
+
+        if (func_800EBA50_name_81(work->unkE, 40.0f) != 0) {
+            for (i = 0; i < work->unk_02; i++) {
+                HuVecSubtract(&diff,
+                              &func_800D6EC8_name_81(work, i)->obj->coords,
+                              &player->player_obj->coords);
+                diff.y = 0.0f;
+                if (func_800D7CEC_name_81(&stick, &diff) <= 38.0f) {
+                    if (sel != i) {
+                        sel = i;
+                        func_800D7250_name_81(work, sel);
+                    }
+                    break;
+                }
+            }
+        }
+
+        if ((D_800C9520_main[work->unkE] & 0x8000) && (sel >= 0)) {
+            sel = -4;
+            func_800D7250_name_81(work, sel);
+            run = 0;
+        }
+    }
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D742C_name_81);
 
