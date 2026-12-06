@@ -4,7 +4,16 @@ extern s16 D_800B19E0_main;
 extern s16 D_800B19E2_main;
 
 void *HuMemAllocTag(s32 size, s16 tag);
-extern void *D_800D1104_main;
+typedef struct Hu3DAnim {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ void *unk10;
+    /* 0x14 */ void *unk14;
+    /* 0x18 */ void *unk18;
+    /* 0x1C */ void *unk1C;
+    /* 0x20 */ void *unk20;
+} Hu3DAnim; // size: 0x24
+
+extern Hu3DAnim *D_800D1104_main;
 extern s16 *D_800B19E8_main;
 extern s16 D_800B19E4_main;
 
@@ -86,7 +95,21 @@ void func_80021AF4_main(void) {
     D_800B19E2_main = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_80021B20_main);
+void func_80021B20_main(s16 arg0) {
+    Hu3DAnim *anim;
+
+    if (D_800B19E2_main != 0) {
+        anim = &D_800D1104_main[arg0];
+        HuMemFree(anim->unk20);
+        HuMemFree(anim->unk14);
+        HuMemFree(anim->unk18);
+        HuMemFree(anim->unk1C);
+        HuMemFree(anim->unk10);
+        D_800B19E2_main--;
+        D_800B19E8_main[arg0] = D_800B19E4_main;
+        D_800B19E4_main = arg0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80021BE0_main);
 
