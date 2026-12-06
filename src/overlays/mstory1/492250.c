@@ -1,10 +1,18 @@
 #include "common.h"
 
+typedef struct UnkBufferHeader {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ void *unk_0C;
+} UnkBufferHeader;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010BDC0_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C0C4_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C96C_mstory1);
+void func_8010C96C_mstory1(UnkBufferHeader *arg0) {
+    HuMemFree(arg0->unk_0C);
+    HuMemFree(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C99C_mstory1);
 
