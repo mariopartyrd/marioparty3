@@ -11,7 +11,7 @@ void func_8005F904_main(void);
 void func_800036E8_main(s16, s32);
 void func_80003A70_main(s16);
 void func_80003B70_main(s32, s32);
-s16 func_8004A5C4_main(s32);
+s16 func_8004A5C4_main(s16);
 void func_800F64FC_name_81(void);
 void func_80106850_mgresultduel(omObjData*, s32);
 void ovlEventCall(OvlEntrypoint*, s16);

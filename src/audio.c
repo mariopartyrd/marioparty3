@@ -24,7 +24,17 @@ extern s16 D_800D037E_main;
 void func_80003810_main(s8);
 extern u16 D_800A1906_main;
 extern s16 D_800CE218_main[];
-extern s32 D_800D6A40_main;
+typedef struct {
+    /* 0x00 */ char unk00[0x34];
+    /* 0x34 */ s16 unk34;
+} UnkStruct_800D6A40_5C;
+
+typedef struct {
+    /* 0x00 */ char unk00[0x5C];
+    /* 0x5C */ UnkStruct_800D6A40_5C *unk5C;
+} UnkStruct_800D6A40;
+
+extern UnkStruct_800D6A40 *D_800D6A40_main;
 s32 func_8000793C_main(s16);
 void func_80007B28_main(s16, s8);
 void func_80003848_main(s16, s16);
@@ -57,7 +67,21 @@ s16 HuAudSeqPlay(s16 musId) {
     return D_800CDBC8_main;
 }
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004A5C4_main);
+s16 func_8004A5C4_main(s16 musId) {
+    if (musId == 0) {
+        return -1;
+    }
+    if (D_800A1900_main == 0) {
+        return 0;
+    }
+    D_800A1906_main |= 0x20;
+    D_800A1906_main &= ~(0x10 | 0x80);
+    D_800D037E_main = func_80003310_main(musId);
+    if (D_800D6A40_main != NULL) {
+        D_800D6A40_main->unk5C->unk34 = -1;
+    }
+    return D_800D037E_main;
+}
 
 INCLUDE_ASM("asm/nonmatchings/audio", func_8004A650_main);
 
