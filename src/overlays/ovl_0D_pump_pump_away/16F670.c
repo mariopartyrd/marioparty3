@@ -17,6 +17,8 @@ extern u16 D_800D5558_main[];
 extern s8 D_800CBB6E_main[];
 extern s8 D_800D20A1_main[];
 
+void func_801104BC_pump_pump_away(omObjData *obj);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -306,7 +308,14 @@ void func_80110498_pump_pump_away(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801104BC_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801104F4_pump_pump_away);
+void func_801104F4_pump_pump_away(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_801104BC_pump_pump_away;
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+    }
+}
 
 void func_8011054C_pump_pump_away(void) {
     D_801116F4_pump_pump_away += D_801116F8_pump_pump_away;
