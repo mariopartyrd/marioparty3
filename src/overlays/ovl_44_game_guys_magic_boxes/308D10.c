@@ -114,7 +114,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_801099E4_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109A0C_game_guys_magic_boxes);
+void func_80109A0C_game_guys_magic_boxes(void) {
+    u8 temp_s0;
+
+    omSetStatBit(omAddObj(0x7FDA, 0U, 0U, -1, omOutView), 0xA0U);
+    func_8000B5F0_main(1U);
+    temp_s0 = func_8000B638_main() & 0xFF;
+    ScissorSet(temp_s0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(temp_s0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109AD8_game_guys_magic_boxes);
 
