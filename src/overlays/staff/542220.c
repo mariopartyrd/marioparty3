@@ -26,6 +26,8 @@ typedef struct UnkStaff_2 {
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ Vec unk_0C;
+    /* 0x18 */ Vec unk_18;
 } UnkStaff_2;
 
 void func_80105E6C_staff(void *, s16 *, s32);
@@ -269,7 +271,11 @@ void func_8010DEDC_staff(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DEE4_staff);
+void func_8010DEE4_staff(UnkStaff_2 *arg0, f32 x, f32 y, f32 z) {
+    arg0->unk_0C.x = x;
+    arg0->unk_0C.y = y;
+    arg0->unk_0C.z = z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DEF4_staff);
 
