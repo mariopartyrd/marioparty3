@@ -57,6 +57,9 @@ extern CoconutConkWork D_80111A30_pump_pump_away[50];
 extern s32 D_80113530_pump_pump_away;
 void func_8010FEB4_pump_pump_away(omObjData *);
 
+extern s32 D_801116FC_pump_pump_away;
+void func_80110034_pump_pump_away(omObjData *);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -369,7 +372,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801100F0_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110260_pump_pump_away);
+void func_80110260_pump_pump_away(omObjData *obj) {
+    if (D_801116FC_pump_pump_away != 0) {
+        D_801116FC_pump_pump_away--;
+    } else {
+        obj->func = func_80110034_pump_pump_away;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110290_pump_pump_away);
 
