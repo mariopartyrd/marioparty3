@@ -9,6 +9,8 @@ void func_80108830_w05(s32, s32, s32);
 void func_80108830_w05(s32, s32, s32);
 void func_8011BB74_w05(void);
 
+void func_800EC3E4_shared_board(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801059D0_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801059F8_w05);
@@ -268,7 +270,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010BF60_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010C000_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010C448_w05);
+void func_8010C448_w05(void) {
+    func_800EC3E4_shared_board();
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010C46C_w05);
 
