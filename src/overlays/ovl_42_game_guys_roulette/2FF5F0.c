@@ -1,5 +1,7 @@
 #include "common.h"
 
+void func_8010A1FC_game_guys_roulette(s32, s32, s32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_80108D20_game_guys_roulette);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_80108FEC_game_guys_roulette);
@@ -31,7 +33,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_8010A060_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_8010A1BC_game_guys_roulette);
+void func_8010A1BC_game_guys_roulette(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+    func_8010A1FC_game_guys_roulette(arg0, arg1, arg2, 0x2D, (s32)arg3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_8010A1FC_game_guys_roulette);
 
