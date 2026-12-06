@@ -47,6 +47,8 @@ void func_80033910_main(HmfData *);
 void func_80033970_main(HmfData *);
 extern MotionLinkWork *D_800D1714_main;
 
+extern omObjData *D_801100D4_chancetime;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107300_chancetime);
 
 void func_80107A80_chancetime(void) {
@@ -198,7 +200,11 @@ s32 func_8010BF3C_chancetime(void) {
     return D_8010FB60_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010BF48_chancetime);
+void func_8010BF48_chancetime(void) {
+    omObjData *obj = D_801100D4_chancetime;
+
+    func_8010BC10_chancetime(obj, 0.0f, 45.0f, 0.0f, 10);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/4832D0", D_8010FC80_chancetime);
 
