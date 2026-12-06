@@ -46,6 +46,13 @@ void func_800EC11C_name_81(void);
 
 void func_800EC298_name_81(void);
 
+typedef struct UnkProcess {
+    /* 0x00 */ Vec vec1;
+    /* 0x0C */ Vec vec2;
+    /* 0x18 */ Vec *outVec;
+    /* 0x1C */ s32 interpolationTime;
+} UnkProcess;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB680_name_81);
 
 void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
@@ -132,7 +139,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBD1C_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBDDC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBE60_name_81);
+void func_800EBE60_name_81(omObjData *obj) {
+    UnkProcess *temp_s0 = HuPrcCurrentGet()->user_data;
+    s32 interpolationTime = temp_s0->interpolationTime;
+
+    while (temp_s0->interpolationTime) {
+        HuVecSubtract(temp_s0->outVec, &temp_s0->vec2, &temp_s0->vec1);
+        HuVecMulScalar(temp_s0->outVec, 1.0f - ((1.0f / (f32)interpolationTime) * (f32)(temp_s0->interpolationTime - 1)), temp_s0->outVec);
+        HuVecAdd(temp_s0->outVec, temp_s0->outVec, &temp_s0->vec1);
+        temp_s0->interpolationTime--;
+        HuPrcVSleep();
+    }
+
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBF2C_name_81);
 
