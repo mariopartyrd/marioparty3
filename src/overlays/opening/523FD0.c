@@ -153,7 +153,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80105F68_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opBtnStartCheck);
+s32 opBtnStartCheck(void) {
+    if (GWContErrorGet() == 1) {
+        return (D_800D5558_main[0] >> 12) & 1;
+    }
+    return 0;
+}
 
 void opDemoEndReset(void) {
     D_80114EA4_opening = 0;
