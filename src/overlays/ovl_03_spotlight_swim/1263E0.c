@@ -1,6 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_801059A0_spotlight_swim);
+void func_8010CB78_spotlight_swim(void);
+
+void func_801059A0_spotlight_swim(void) {
+    func_8010CB78_spotlight_swim();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_801059BC_spotlight_swim);
 
