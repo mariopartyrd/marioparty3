@@ -58,6 +58,9 @@ extern u32 *D_80101494_name_81[];
 
 Process *func_800EDEC4_name_81(s32, f32, f32);
 
+extern u8 D_801014BC_name_81[];
+GW_PLAYER *MBDGetPlayerStruct(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -704,7 +707,9 @@ void func_800F3DC0_name_81(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3DFC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3E58_name_81);
+u8 func_800F3E58_name_81(s16 player) {
+    return D_801014BC_name_81[MBDGetPlayerStruct(player)->chr];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3E88_name_81);
 
