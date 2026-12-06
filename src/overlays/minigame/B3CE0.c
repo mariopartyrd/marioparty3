@@ -174,7 +174,13 @@ void func_800E149C_minigame(omObjData *arg0, u8 arg1, s8 arg2) {
     temp_data->unk00[arg1] = arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E14B0_minigame);
+void func_800E14B0_minigame(omObjData *obj, u8 index, u8 loop) {
+    if (loop == 0) {
+        func_8001C258_main(obj->model[index], 4, 4);
+    } else {
+        func_8001C258_main(obj->model[index], 4, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1510_minigame);
 
