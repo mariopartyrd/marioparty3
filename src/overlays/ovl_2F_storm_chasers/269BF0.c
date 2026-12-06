@@ -28,6 +28,8 @@ extern s8 D_800D20A1_main[];
 
 void func_8010C264_storm_chasers(omObjData *obj);
 
+void func_80106218_storm_chasers(omObjData *);
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -64,7 +66,9 @@ void func_801061C0_storm_chasers(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80106218_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010637C_storm_chasers);
+void func_8010637C_storm_chasers(void) {
+    omAddObj(150, 1, 0, -1, func_80106218_storm_chasers);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801063B0_storm_chasers);
 
