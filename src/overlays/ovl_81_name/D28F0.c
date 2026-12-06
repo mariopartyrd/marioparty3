@@ -4,7 +4,13 @@
 extern s16 D_801011D2_name_81;
 extern s16 D_80105712_name_81;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EAB20_name_81);
+void func_800EAB20_name_81(s16 arg0) {
+    if (D_801011D2_name_81 != 0) {
+        func_800EF3B4_name_81(arg0);
+        return;
+    }
+    func_800EED68_name_81(arg0, (s32)GwSystem.current_player_index);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EAB6C_name_81);
 
