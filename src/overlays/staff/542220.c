@@ -44,6 +44,11 @@ extern f32 D_80111560_staff;
 extern f32 D_80111564_staff;
 extern s32 D_8011053C_staff;
 
+typedef struct UnkBufferHeader {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ void *unk_0C;
+} UnkBufferHeader;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
@@ -100,7 +105,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801085F0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801088F4_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010919C_staff);
+void func_8010919C_staff(UnkBufferHeader *arg0) {
+    HuMemFree(arg0->unk_0C);
+    HuMemFree(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801091CC_staff);
 
