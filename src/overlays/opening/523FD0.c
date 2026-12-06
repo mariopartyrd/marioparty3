@@ -316,7 +316,9 @@ void opMotionShiftSet(s32 arg0, s32 motion, s16 arg2, s16 arg3, s16 arg4) {
     func_8001C624_main(D_80115630_opening[arg0].unk_00, D_80115630_opening[motion].unk_02, arg2, arg3, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80106DD0_opening);
+void func_80106DD0_opening(s32 arg0, s16 arg1) {
+    func_8001C814_main(D_80115630_opening[arg0].unk_00, arg1, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionSpeedSet);
 
