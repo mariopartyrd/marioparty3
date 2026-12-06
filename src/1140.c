@@ -5,7 +5,8 @@ typedef struct UnkSeqNode {
 } UnkSeqNode;
 
 typedef struct {
-    /* 0x00 */ char unk00[0x18];
+    /* 0x00 */ ALSeqPlayer *unk00;
+    /* 0x04 */ char unk04[0x14];
     /* 0x18 */ s16 unk18;
     /* 0x1A */ char unk1A[6];
     /* 0x20 */ s32 unk20;
@@ -41,6 +42,7 @@ extern s32 D_800A9730_main;
 extern OSMesgQueue D_800A9718_main;
 extern OSMesg D_800A9650_main[];
 extern u8 D_800CB8AC_main;
+void func_8006CFD0_main(ALSeqPlayer *);
 void func_8006D370_main(void);
 s32 func_8006D3A0_main(void);
 void func_8000086C_main(str800D5298 *);
@@ -196,7 +198,18 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80002300_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800023B4_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80002528_main);
+void func_80002528_main(void) {
+    UnkSeqEntry *entry;
+    s32 i;
+
+    if (D_800A97B8_main != NULL) {
+        for (i = 0; i < D_800A97B8_main->unk18; i++) {
+            entry = &D_800A97B8_main->unk00[i];
+            alSeqpStop(entry->unk00);
+            func_8006CFD0_main(entry->unk00);
+        }
+    }
+}
 
 UnkSeq *func_800025B4_main(void) {
     return D_800A97B8_main;
@@ -407,7 +420,10 @@ typedef struct {
     /* 0x04 */ s32 unk04;
     /* 0x08 */ char unk08[4];
     /* 0x0C */ s16 unk0C;
-    /* 0x0E */ char unk0E[0xEE];
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ char unk10[0xE];
+    /* 0x1E */ s8 unk1E;
+    /* 0x1F */ char unk1F[0xDD];
 } UnkAudioEntry; // size: 0xFC
 
 typedef struct {
