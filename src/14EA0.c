@@ -79,7 +79,15 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017BB8_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017C10_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017CD0_main);
+void func_80017CD0_main(f32 mf[4][4], f32 x, f32 y, f32 z) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        mf[0][i] = x * mf[0][i];
+        mf[1][i] = y * mf[1][i];
+        mf[2][i] = z * mf[2][i];
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017D24_main);
 
