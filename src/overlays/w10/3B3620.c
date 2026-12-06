@@ -22,6 +22,11 @@ GW_PLAYER *MBPlayerGet(s32 playerIndex);
 GW_PLAYER *MBPlayerGet(s32 playerIndex);
 void MBStatusColorSet(s32, s32);
 
+typedef struct W10SprWork {
+    /* 0x00 */ s16 grpId;
+    /* 0x02 */ s16 sprId[3];
+} W10SprWork;
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -81,7 +86,13 @@ void func_80105FA0_w10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105FDC_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801061E8_w10);
+void func_801061E8_w10(W10SprWork *work) {
+    HuSprKill(work->sprId[0]);
+    HuSprKill(work->sprId[1]);
+    HuSprKill(work->sprId[2]);
+    HuSprGrpKill(work->grpId);
+    HuMemMemoryFreeTemp(work);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106230_w10);
 
