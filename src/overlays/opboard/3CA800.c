@@ -18,6 +18,10 @@ void MBModelClose(void);
 
 GW_PLAYER *MBPlayerGet(s32 playerIndex);
 
+void func_80108C8C_opboard(void);
+extern s32 D_80108D70_opboard;
+void func_800F4730_shared_board(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801059A0_opboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80105AE0_opboard);
@@ -69,7 +73,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80107E58_opboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108B3C_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108BB0_opboard);
+void func_80108BB0_opboard(void) {
+    if (WipeStatGet() == 0) {
+        func_80108D44_opboard();
+        func_80108C8C_opboard();
+        func_8005F524_main();
+        if (D_80108D70_opboard != 0) {
+            func_800F4730_shared_board();
+        }
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108C0C_opboard);
 
