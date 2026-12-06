@@ -85,4 +85,28 @@ s32 func_80078520_main(ALSynth *drvr, ALVoice *voice, ALVoiceConfig *vc) {
     return pvoice != NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synallocvoice", func_80078648_main);
+s32 func_80078648_main(ALSynth *drvr, PVoice **pvoice, s16 priority) {
+    ALLink *dl;
+    PVoice *pv;
+    s32 stolen = 0;
+
+    if ((dl = drvr->pLameList.next) != NULL) {
+        *pvoice = (PVoice *)dl;
+        alUnlink(dl);
+        alLink(dl, &drvr->pAllocList);
+    } else if ((dl = drvr->pFreeList.next) != NULL) {
+        *pvoice = (PVoice *)dl;
+        alUnlink(dl);
+        alLink(dl, &drvr->pAllocList);
+    } else {
+        for (dl = drvr->pAllocList.next; dl != NULL; dl = dl->next) {
+            pv = (PVoice *)dl;
+            if ((pv->vvoice->priority <= priority) && (pv->offset == 0)) {
+                *pvoice = pv;
+                priority = pv->vvoice->priority;
+                stolen = 1;
+            }
+        }
+    }
+    return stolen;
+}
