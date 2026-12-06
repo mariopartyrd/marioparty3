@@ -77,6 +77,7 @@ extern s8 D_800D2008_main;
 extern s8 HmfPauseF;
 extern s16 D_800D20EE_main;
 extern u16 D_800D5204_main;
+void func_8001CF1C_main(HmfData *arg0, HmfData *arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5);
 void func_8001D874_main(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4);
 void func_8001DACC_main(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4);
 void func_8001DDB8_main(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4);
@@ -570,7 +571,17 @@ INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001C954_main);
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001CAA4_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001CD34_main);
+void func_8001CD34_main(s16 arg0, s16 arg1, f32 arg2, const char *name, s32 arg4) {
+    HmfData *hmf0 = HmfModelData[arg0].hmf;
+    HmfData *hmf1 = HmfModelData[arg1].hmf;
+    s16 idx0 = func_8002C834_main(hmf0, name);
+    s16 idx1 = func_8002C834_main(hmf1, name);
+
+    if (idx0 == -1 || idx1 == -1) {
+        return;
+    }
+    func_8001CF1C_main(hmf0, hmf1, arg2, idx0, idx1, arg4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001CE28_main);
 
