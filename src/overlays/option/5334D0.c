@@ -547,7 +547,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111D1C_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111D58_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111D90_option);
+s16 func_80111D90_option(s32 arg0) {
+    return D_80115A78_option[arg0].unk_00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111DAC_option);
 
