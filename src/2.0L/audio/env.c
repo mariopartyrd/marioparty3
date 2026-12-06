@@ -1,6 +1,9 @@
 #include "common.h"
 #include "PR/synthInternals.h"
 
+extern s16 D_800A2C20_main[];
+s16 func_800754AC_main(f64 vol, f64 tgt, s32 count, u16 *ratel);
+
 typedef struct {
     /* 0x00 */ ALFilter filter;
     /* 0x14 */ void *state;
@@ -66,7 +69,43 @@ s32 func_80075000_main(void *filter, s32 paramID, void *param) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/env", func_800750D4_main);
+Acmd *func_800750D4_main(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p) {
+    Acmd *ptr = p;
+    ALEnvMixer *e = (ALEnvMixer *)filter;
+    ALFilter *source = e->filter.source;
+
+    if (e->motion != AL_PLAYING || !outCount) {
+        return ptr;
+    }
+
+    ptr = (*source->handler)(source, inp, outCount, sampleOffset, p);
+
+    aSetBuffer(ptr++, A_MAIN, *inp, 0x440 + *outp, outCount << 1);
+    aSetBuffer(ptr++, A_AUX, 0x580 + *outp, 0x6C0 + *outp, 0x800 + *outp);
+
+    if (e->first) {
+        e->first = 0;
+
+        e->ltgt = (e->volume * D_800A2C20_main[e->pan]) >> 15;
+        e->lratm = func_800754AC_main((f64)e->cvolL, (f64)e->ltgt, e->segEnd, &(e->lratl));
+        e->rtgt = (e->volume * D_800A2C20_main[128 - e->pan - 1]) >> 15;
+        e->rratm = func_800754AC_main((f64)e->cvolR, (f64)e->rtgt, e->segEnd, &(e->rratl));
+
+        aSetVolume(ptr++, A_VOL | A_LEFT, e->cvolL, 0, 0);
+        aSetVolume(ptr++, A_VOL | A_RIGHT, e->cvolR, 0, 0);
+        aSetVolume(ptr++, A_RATE | A_LEFT, e->ltgt, e->lratm, e->lratl);
+        aSetVolume(ptr++, A_RATE | A_RIGHT, e->rtgt, e->rratm, e->rratl);
+        aSetVolume(ptr++, A_AUX, e->dryamt, 0, e->wetamt);
+        aEnvMixer(ptr++, A_INIT | A_AUX, osVirtualToPhysical(e->state));
+    } else {
+        aEnvMixer(ptr++, A_CONTINUE | A_AUX, osVirtualToPhysical(e->state));
+    }
+
+    *inp += (outCount << 1);
+    e->delta += outCount;
+
+    return ptr;
+}
 
 inline f64 func_800753A8_main(f64 value, s32 *eptr) {
     f64 absvalue;
