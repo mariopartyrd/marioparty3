@@ -233,7 +233,11 @@ void opModelRotGet(s32 arg0, f32 *x, f32 *y, f32 *z) {
     *z = D_80115630_opening[arg0].rot.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelScaleGet);
+void opModelScaleGet(s32 arg0, f32 *x, f32 *y, f32 *z) {
+    *x = D_80115630_opening[arg0].scale.x;
+    *y = D_80115630_opening[arg0].scale.y;
+    *z = D_80115630_opening[arg0].scale.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelDispOff);
 
