@@ -316,7 +316,21 @@ s32 func_80003A24_main(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80003A70_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80003B70_main);
+void func_80003B70_main(s32 arg0, s32 arg1) {
+    UnkSeq *seq = func_800025B4_main();
+    UnkSeqEntry *e;
+
+    if (seq != NULL) {
+        if (arg0 < 0) {
+            func_80002300_main(0, 13, arg1);
+        } else {
+            e = &seq->unk00[arg0];
+            if (e->unk20 == 2) {
+                func_80002300_main(arg0, 12, arg1);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80003BF4_main);
 
