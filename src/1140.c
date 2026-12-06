@@ -30,7 +30,8 @@ typedef struct {
     /* 0x14 */ char unk14[4];
     /* 0x18 */ s8 unk18;
     /* 0x19 */ s8 unk19;
-    /* 0x1A */ char unk1A[2];
+    /* 0x1A */ s8 unk1A;
+    /* 0x1B */ s8 unk1B;
     /* 0x1C */ s16 unk1C;
 } UnkSeq;
 
@@ -140,7 +141,17 @@ void func_8000124C_main(UnkStruct_8000124C *arg0) {
     alSeqpSetSeq(arg0->seqp, arg0->seq);
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800012C4_main);
+typedef struct {
+    /* 0x00 */ char unk00[0x2C];
+    /* 0x2C */ s8 unk2C;
+    /* 0x2D */ s8 unk2D;
+    /* 0x2E */ s8 unk2E;
+    /* 0x2F */ s8 unk2F;
+} UnkStruct_800012C4;
+
+s32 func_800012C4_main(UnkStruct_800012C4 *arg0) {
+    return D_800A97B8_main->unk1B * arg0->unk2F * arg0->unk2E * arg0->unk2C / 2048383 * D_800A97B8_main->unk1A / 127;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80001348_main);
 
