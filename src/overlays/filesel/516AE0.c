@@ -79,6 +79,8 @@ void func_8000BC88_main(u16, u16);
 
 void func_8000BCC8_main(u16, s32);
 
+void func_8001C814_main(s16, s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -207,7 +209,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010669C_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801066DC_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010671C_filesel);
+void func_8010671C_filesel(s32 arg0, s16 arg1) {
+    func_8001C814_main(D_80113650_filesel[arg0].unk_00, -1, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106760_filesel);
 
