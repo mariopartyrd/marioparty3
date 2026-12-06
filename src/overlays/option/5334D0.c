@@ -503,7 +503,10 @@ void func_801103C8_option(s32 arg0, s32 arg1) {
     func_801102F0_option(arg0, (s16)arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801103FC_option);
+void func_801103FC_option(s32 index, s32 arg1) {
+    func_801103C8_option(index, arg1);
+    func_8000BC48_main(D_801147F0_option[index].unk_00, 0x4000);
+}
 
 void func_80110440_option(s32 arg0) {
     func_80110358_option();
