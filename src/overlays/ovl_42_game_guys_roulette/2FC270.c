@@ -3,6 +3,7 @@
 extern u8 D_8010A646_game_guys_roulette;
 extern s8 D_8010AB50_game_guys_roulette;
 extern u16 D_8010A678_game_guys_roulette;
+extern u16 D_8010A65C_game_guys_roulette;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801059A0_game_guys_roulette);
 
@@ -55,7 +56,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80107A00_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80107AA8_game_guys_roulette);
+void func_80107AA8_game_guys_roulette(void) {
+    u16 temp_v0;
+
+    temp_v0 = D_8010A65C_game_guys_roulette + 1;
+    D_8010A65C_game_guys_roulette = temp_v0;
+    if ((s16)temp_v0 == 1) {
+        GMesCreate(9);
+        return;
+    }
+    if (GMesStatGet() == 0) {
+        HuAudSeqFadeOut(0x1E);
+        D_8010AB50_game_guys_roulette = 9;
+        D_8010A65C_game_guys_roulette = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80107B20_game_guys_roulette);
 
