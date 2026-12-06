@@ -19,6 +19,9 @@ void func_8010E1C4_duel04(void);
 
 void func_8010E7D0_duel04(void);
 
+void func_800EB708_name_81(s32, s32, Vec *);
+f32 func_800D76D0_name_81(Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801059D0_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105A58_duel04);
@@ -33,7 +36,14 @@ void func_80105B64_duel04(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105BA0_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105C68_duel04);
+void func_80105C68_duel04(s32 arg0, s32 arg1, Vec *arg2) {
+    f32 angle;
+
+    func_800EB708_name_81(arg0, arg1, arg2);
+    angle = func_800D76D0_name_81(arg2) + 15.0f;
+    arg2->x = sindf(angle);
+    arg2->z = cosdf(angle);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105CC4_duel04);
 
