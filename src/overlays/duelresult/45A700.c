@@ -36,7 +36,9 @@ void func_8010AC94_duelresult(DuelResultWork *arg0, s16 arg1) {
     arg0->unk_0A = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010AC9C_duelresult);
+void func_8010AC9C_duelresult(DuelResultWork *arg0, s32 mask, s32 value) {
+    arg0->unk_04 = value | (arg0->unk_04 & ~mask);
+}
 
 s16 func_8010ACB4_duelresult(DuelResultWork *arg0) {
     return arg0->unk_04;
