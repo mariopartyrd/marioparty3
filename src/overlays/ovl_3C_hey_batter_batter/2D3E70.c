@@ -6,6 +6,8 @@ extern u16 D_800D530C_main;
 
 void func_80106C24_hey_batter_batter(omObjData *);
 
+s32 func_8000B13C_main(void);
+
 void func_801059A0_hey_batter_batter(void) {
     func_801059BC_hey_batter_batter();
 }
@@ -74,4 +76,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80109A78_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80109B24_hey_batter_batter);
+s16 func_80109B24_hey_batter_batter(void) {
+    s32 ret = func_8000B13C_main();
+
+    if ((s16)ret < 0) {
+        ret = -1;
+    }
+    return ret;
+}
