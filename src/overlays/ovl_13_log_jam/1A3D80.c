@@ -1,5 +1,13 @@
 #include "common.h"
 
+typedef struct UnkLogJam0C {
+    /* 0x00 */ char unk_00[8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ char unk_0A[2];
+} UnkLogJam0C; // sizeof 0xC
+
+extern UnkLogJam0C *D_8010E5D0_log_jam;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
@@ -89,7 +97,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010A344_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010A4C0_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010A6FC_log_jam);
+void func_8010A6FC_log_jam(s16 arg0, s16 arg1) {
+    UnkLogJam0C *temp = &D_8010E5D0_log_jam[arg0];
+
+    temp->unk_08 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010A724_log_jam);
 
