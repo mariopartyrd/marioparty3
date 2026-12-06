@@ -20,7 +20,136 @@ typedef struct {
     /* 0x44 */ s32 memin;
 } ALLoadFilter;
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/load", func_80073C10_main);
+Acmd *func_8007459C_main(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+
+Acmd *func_80073C10_main(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p) {
+    Acmd *ptr = p;
+    s16 inp;
+    s32 nbytes;
+    s32 nframes;
+    s32 op;
+    s32 tsam;
+    s32 nLeft;
+    s32 bEnd;
+    s32 nSam;
+    s32 nOver;
+    s32 overFlow;
+    s32 startZero;
+    s32 decoded = 0;
+    s32 looped = 0;
+    ALLoadFilter *f = (ALLoadFilter *)filter;
+
+    if (outCount == 0) {
+        return ptr;
+    }
+
+    inp = 0;
+    aLoadADPCM(ptr++, f->bookSize, K0_TO_PHYS(f->table->waveInfo.adpcmWave.book->book));
+
+    looped = (outCount + f->sample > f->loop.end) && (f->loop.count != 0);
+    if (looped) {
+        nSam = f->loop.end - f->sample;
+    } else {
+        nSam = outCount;
+    }
+
+    if (f->lastsam) {
+        nLeft = ADPCMFSIZE - f->lastsam;
+    } else {
+        nLeft = 0;
+    }
+    tsam = nSam - nLeft;
+    if (tsam < 0) {
+        tsam = 0;
+    }
+
+    nframes = (tsam + ADPCMFSIZE - 1) >> 4;
+    nbytes = nframes * ADPCMFBYTES;
+
+    if (looped) {
+        ptr = func_8007459C_main(ptr, f, tsam, nbytes, *outp, inp, f->first);
+
+        if (f->lastsam) {
+            *outp += (f->lastsam << 1);
+        } else {
+            *outp += (ADPCMFSIZE << 1);
+        }
+
+        f->lastsam = f->loop.start & 0xF;
+        f->memin = (s32)f->table->base + ADPCMFBYTES * ((s32)(f->loop.start >> 4) + 1);
+        f->sample = f->loop.start;
+
+        bEnd = *outp;
+        while (outCount > nSam) {
+            outCount -= nSam;
+            op = (bEnd + ((nframes + 1) << 5)) & ~0x1F;
+            bEnd += (nSam << 1);
+
+            if ((f->loop.count != -1) && (f->loop.count != 0)) {
+                f->loop.count--;
+            }
+
+            nSam = MIN(outCount, f->loop.end - f->loop.start);
+            tsam = nSam - ADPCMFSIZE + f->lastsam;
+            if (tsam < 0) {
+                tsam = 0;
+            }
+            nframes = (tsam + ADPCMFSIZE - 1) >> 4;
+            nbytes = nframes * ADPCMFBYTES;
+            ptr = func_8007459C_main(ptr, f, tsam, nbytes, op, inp, f->first | A_LOOP);
+
+            aDMEMMove(ptr++, op + (f->lastsam << 1), bEnd, nSam << 1);
+        }
+
+        f->lastsam = (outCount + f->lastsam) & 0xF;
+        f->sample += outCount;
+        f->memin += ADPCMFBYTES * nframes;
+        return ptr;
+    }
+
+    nSam = nframes << 4;
+
+    overFlow = f->memin + nbytes - ((s32)f->table->base + f->table->len);
+    if (overFlow < 0) {
+        overFlow = 0;
+    }
+    nOver = (overFlow / ADPCMFBYTES) << 4;
+    if (nOver > nSam + nLeft) {
+        nOver = nSam + nLeft;
+    }
+
+    nbytes -= overFlow;
+
+    if ((nOver - (nOver & 0xF)) < outCount) {
+        decoded = 1;
+        ptr = func_8007459C_main(ptr, f, nSam - nOver, nbytes, *outp, inp, f->first);
+
+        if (f->lastsam) {
+            *outp += (f->lastsam << 1);
+        } else {
+            *outp += (ADPCMFSIZE << 1);
+        }
+
+        f->lastsam = (outCount + f->lastsam) & 0xF;
+        f->sample += outCount;
+        f->memin += ADPCMFBYTES * nframes;
+    } else {
+        f->lastsam = 0;
+        f->memin += ADPCMFBYTES * nframes;
+    }
+
+    if (nOver) {
+        f->lastsam = 0;
+        if (decoded) {
+            startZero = (nLeft + nSam - nOver) << 1;
+        } else {
+            startZero = 0;
+        }
+        aClearBuffer(ptr++, startZero + *outp, nOver << 1);
+    }
+
+    return ptr;
+}
 
 Acmd *func_80074054_main(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p) {
     Acmd *ptr = p;
