@@ -745,7 +745,24 @@ INCLUDE_ASM("asm/nonmatchings/gamemes", func_800440D4_main);
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_800448C0_main);
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_80045010_main);
+void func_8003A81C_main(u8 *, u8);
+s32 func_80045208_main(u8 *dst, u8 *src);
+
+void func_80045010_main(const s16 *str, s32 arg1) {
+    u8 *buf = HuMemMemoryAllocPerm(0x200);
+    u8 *p = buf;
+
+    func_80045208_main(buf, (u8 *)str);
+    while (*p != 0) {
+        func_8003A81C_main(p, arg1);
+        if (p[1] >= 0x80 && p[1] <= 0x81) {
+            p++;
+        }
+        p++;
+    }
+    D_800B1A52_main = 1;
+    HuMemMemoryFreePerm(buf);
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_800450B8_main);
 
