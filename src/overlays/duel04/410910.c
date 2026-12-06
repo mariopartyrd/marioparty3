@@ -343,7 +343,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80118D14_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80119840_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801198EC_duel04);
+void func_801198EC_duel04(void) {
+    func_80118D14_duel04();
+    func_80118850_duel04();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80119910_duel04);
 
