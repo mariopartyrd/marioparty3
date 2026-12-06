@@ -1,10 +1,15 @@
 #include "common.h"
 
+void func_80105EB0_hyper_hydrants(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801059A0_hyper_hydrants);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80105CB4_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80105D44_hyper_hydrants);
+void func_80105D44_hyper_hydrants(void) {
+    func_80105EB0_hyper_hydrants(0);
+    func_80105EB0_hyper_hydrants(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80105D68_hyper_hydrants);
 
