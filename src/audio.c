@@ -25,7 +25,16 @@ void func_80003810_main(s8);
 extern u16 D_800A1906_main;
 extern s16 D_800CE218_main[];
 typedef struct {
-    /* 0x00 */ char unk00[0x34];
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ f32 unk30;
     /* 0x34 */ s16 unk34;
 } UnkStruct_800D6A40_5C;
 
@@ -87,7 +96,24 @@ INCLUDE_ASM("asm/nonmatchings/audio", func_8004A650_main);
 
 INCLUDE_ASM("asm/nonmatchings/audio", func_8004A670_main);
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004A72C_main);
+void func_8004A72C_main(s16 arg0) {
+    UnkStruct_800D6A40_5C *p;
+
+    if (D_800D6A40_main != NULL) {
+        p = D_800D6A40_main->unk5C;
+        if (arg0 == 0) {
+            p->unk2C = p->unk24;
+            func_800036E8_main(D_800CDBC8_main, p->unk24);
+        } else {
+            if (arg0 < 0) {
+                p->unk1C = -p->unk1C;
+            } else {
+                p->unk1C = p->unk24 / arg0;
+            }
+            p->unk14 = 1;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/audio", func_8004A7C4_main);
 
