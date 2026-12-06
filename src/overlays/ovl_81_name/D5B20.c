@@ -616,7 +616,21 @@ s32 func_800F37B8_name_81(s16 playerIndex) {
     return MBDGetPlayerStruct((s32)playerIndex)->stat & 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F37E0_name_81);
+void func_800F37E0_name_81(s32 playerNo, s32 amount) {
+    GW_PLAYER *player;
+
+    player = MBDGetPlayerStruct(playerNo);
+    player->coin = player->coin + amount;
+    if (player->coin > 999) {
+        player->coin = 999;
+    }
+    if (player->coin < 0) {
+        player->coin = 0;
+    }
+    if (player->coinPrize <= player->coin) {
+        player->coinPrize = player->coin;
+    }
+}
 
 s32 func_800F3850_name_81(s32 arg0, s32 arg1) {
     return (MBDGetPlayerStruct(arg0)->coin < arg1) ^ 1;
