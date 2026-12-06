@@ -20,8 +20,9 @@ extern s16 D_800BDA80_main;
 extern u8 D_800CC0BA_main;
 extern u8 D_800A26D0_main;
 extern f32 D_800D0A3C_main;
-extern s32 D_800D51F4_main;
+extern f32 D_800D51F4_main;
 extern void *D_800D1F80_main[8];
+void func_800651F0_main(Gfx **dl, f32 progress);
 void func_8003661C_main(void);
 void func_80062884_main(Gfx **, s32);
 
@@ -125,7 +126,16 @@ INCLUDE_ASM("asm/nonmatchings/wipe", func_800641C8_main);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_80065094_main);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_8006515C_main);
+s32 func_8006515C_main(Gfx **dl) {
+    if (D_800D0A3C_main == 0.0f) {
+        return 0;
+    }
+    func_800651F0_main(dl, 1.0f - 1.0f / D_800D0A3C_main * D_800D51F4_main);
+    if (D_800D51F4_main >= D_800D0A3C_main) {
+        return 0;
+    }
+    return 1;
+}
 
 #define WIPE_EMIT(cmd0, cmd1)            \
     do {                                 \
