@@ -93,6 +93,10 @@ typedef struct Duel10SprWork {
     /* 0x02 */ s16 sprId[3];
 } Duel10SprWork;
 
+extern s32 D_80114A68_duel10;
+extern s32 D_80114CD0_duel10;
+void func_8010ECA0_duel10(s32, s32);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -456,7 +460,12 @@ void func_8010FD70_duel10(void) {
     func_8001C92C_main(D_80114CE4_duel10->omObj1->model[0], 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010FDC0_duel10);
+void func_8010FDC0_duel10(void) {
+    if (D_80114A68_duel10 == 1) {
+        func_8010ECA0_duel10(D_80114CD0_duel10, 0x2524);
+    }
+    D_80114A68_duel10++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010FE0C_duel10);
 
