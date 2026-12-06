@@ -460,7 +460,15 @@ void func_8001C448_main(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001C514_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001C5B4_main);
+void func_8001C5B4_main(s16 arg0, s16 arg1) {
+    HmfModel *model = &HmfModelData[arg0];
+
+    model->unk02 = HmfModelData[arg1].unk02;
+    model->unk03 = 0;
+    model->unk48 = model->unk40 = 0.0f;
+    model->unk44 = 1.0f;
+    model->unk04 = 0xFF;
+}
 
 void func_8001C624_main(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     HmfModel *temp_a0;
