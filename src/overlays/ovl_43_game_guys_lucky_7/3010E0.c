@@ -137,7 +137,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010AA8C_game_guys_lucky_7);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010AD44_game_guys_lucky_7);
+s16 func_8010AD44_game_guys_lucky_7(s16 arg0, s16 arg1, s16 arg2) {
+    s16 temp_v0;
+
+    temp_v0 = func_80060880_main((s32)arg0, (s32)arg1, (s32)arg2);
+    func_8005B63C_main(temp_v0, 2, 2);
+    func_80061100_main(temp_v0, 1);
+    func_8005BDFC_main(temp_v0, 0);
+    func_8005D294_main(temp_v0);
+    return temp_v0;
+}
 
 void func_8010ADB8_game_guys_lucky_7(s16 arg0) {
     func_8005D294_main(arg0);
