@@ -180,7 +180,11 @@ s32 func_80078334_main(ALSynth *synth, s32 micros) {
     return (s32)tmp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_8007837C_main);
+s32 func_8007837C_main(ALSynth *synth, s32 micros) {
+    f32 tmp = ((f32)micros) * synth->outputRate / 1000000.0 + 0.5;
+
+    return (s32)tmp & ~0xF;
+}
 
 s32 func_800783C8_main(ALSynth *drvr, ALPlayer **client) {
     ALMicroTime delta = 0x7FFFFFFF;
