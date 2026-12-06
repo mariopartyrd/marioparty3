@@ -153,7 +153,33 @@ void func_800EA22C_name_81(u16 linkNo, u16 curSpaceType, u8 newSpaceType) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA2C8_name_81);
+void func_800EA2C8_name_81(void) {
+    SpaceData *temp_v0;
+    f32 temp_f22;
+    f32 var_f20;
+    Process *proc = HuPrcCurrentGet();
+
+    temp_v0 = MBDMasuGet((s16)(s32)proc->user_data);
+    temp_f22 = temp_v0->rot.x;
+    var_f20 = temp_f22 + 0.03f;
+    if (D_80101060_name_81 != 0) {
+        while (1) {
+            HuPrcVSleep();
+
+            var_f20 -= 0.005f;
+            if (var_f20 <= temp_f22) {
+                var_f20 = temp_f22;
+            }
+
+            temp_v0->rot.x = var_f20;
+            temp_v0->rot.z = var_f20;
+            if ((var_f20 <= temp_f22) || (D_80101060_name_81 == 0)) {
+                break;
+            }
+        }
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_800EA388_name_81(s16 arg0) {
     omAddPrcObj(func_800EA2C8_name_81, 0xEF00, 0, 0)->user_data = (void *)(s32)arg0;
