@@ -5,6 +5,12 @@ extern s32 D_8010C9D8_mpiq;
 extern s32 fontcolor;
 extern u8 D_800D6A90_main;
 extern s16 D_8010CA00_mpiq;
+extern omObjData *D_8010CAC0_mpiq[];
+
+typedef struct {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ s32 unk10;
+} func_80107C50_mpiq_ObjData;
 
 void func_80105E14_mpiq(s32, s32);
 
@@ -88,7 +94,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107774_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107C18_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107C50_mpiq);
+void func_80107C50_mpiq(s32 arg0) {
+    func_80107C50_mpiq_ObjData *temp_data = D_8010CAC0_mpiq[arg0]->data;
+
+    temp_data->unk10 |= 8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107C74_mpiq);
 
