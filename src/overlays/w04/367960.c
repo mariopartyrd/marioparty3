@@ -426,7 +426,17 @@ s32 func_8010AF34_w04(s32 arg0) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010AFBC_w04);
+s32 func_8010AFBC_w04(void) {
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        if (D_8011C550_w04[D_8011E0A8_w04]
+                          [D_8011E0AC_w04][i] == -1) {
+            break;
+        }
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010B024_w04);
 
