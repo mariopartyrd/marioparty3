@@ -113,6 +113,8 @@ void func_80107140_opening(s32, s32, s32, s32, s32, s32, s32);
 
 void opEspCreate(s32, s16);
 
+extern Vec D_80117350_opening[3];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -585,7 +587,10 @@ void func_80111028_opening(void) {
     D_80117374_opening = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_8011105C_opening);
+void func_8011105C_opening(void) {
+    Hu3DCamSetPositionOrientation(0, &D_80117350_opening[0], &D_80117350_opening[1], &D_80117350_opening[2]);
+    Hu3DCamUpdateMtx(0);
+}
 
 void func_80111090_opening(void) {
     func_8011105C_opening();
