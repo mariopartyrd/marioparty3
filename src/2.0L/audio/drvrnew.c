@@ -8,7 +8,33 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/audio/drvrnew", func_8007391C_main);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/drvrnew", func_800739D4_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/drvrnew", func_80073A84_main);
+typedef struct {
+    /* 0x00 */ char filter[0x14];
+    /* 0x14 */ void *state;
+    /* 0x18 */ f32 ratio;
+    /* 0x1C */ s32 upitch;
+    /* 0x20 */ f32 delta;
+    /* 0x24 */ s32 first;
+    /* 0x28 */ void *ctrlList;
+    /* 0x2C */ void *ctrlTail;
+    /* 0x30 */ s32 motion;
+} UnkResampler;
+
+void func_80075C90_main(void);
+void func_80075E7C_main(void);
+void *func_80077290_main(s32, s32, void *, s32, s32);
+
+void func_80073A84_main(UnkResampler *r, void *hp) {
+    func_80075B00_main(r, func_80075C90_main, func_80075E7C_main, 1);
+    r->state = func_80077290_main(0, 0, hp, 1, 32);
+    r->delta = 0.0f;
+    r->first = 1;
+    r->motion = 0;
+    r->ratio = 1.0f;
+    r->upitch = 0;
+    r->ctrlList = NULL;
+    r->ctrlTail = NULL;
+}
 
 typedef struct UnkAudioBus {
     /* 0x00 */ char filter[0x14]; // ALFilter
