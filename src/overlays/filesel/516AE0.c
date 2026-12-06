@@ -120,6 +120,13 @@ void func_8010E864_filesel(void);
 extern s32 D_801146D8_filesel;
 void func_80112630_filesel(omObjData *);
 
+typedef struct FileselObjSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk_04[0x58];
+} FileselObjSlot; // sizeof 0x5C
+
+extern FileselObjSlot D_80114598_filesel[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -1052,7 +1059,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80110B7C_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80110C84_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80110CC0_filesel);
+void func_80110CC0_filesel(s32 index) {
+    omDelObj(D_80114598_filesel[index].obj);
+    D_80114598_filesel[index].obj = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80110D0C_filesel);
 
