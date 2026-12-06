@@ -53,6 +53,13 @@ void func_800ED214_name_81(s32);
 
 void func_80100CEC_name_81(u8);
 
+extern s16 D_800D51F8_main;
+extern s32 D_80117600_duel02;
+void func_800E1854_minigame(s32);
+extern s32 D_80117604_duel02;
+extern s32 D_80117608_duel02;
+extern s32 D_8011760C_duel02;
+
 void func_801059D0_duel02(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -65,7 +72,14 @@ void func_801059D0_duel02(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80105A58_duel02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80105B10_duel02);
+void func_80105B10_duel02(void) {
+    mbCameraBtnF = 0;
+    D_800D51F8_main = 0;
+    func_800E1854_minigame(D_80117600_duel02);
+    func_800E1854_minigame(D_80117604_duel02);
+    func_800E1854_minigame(D_80117608_duel02);
+    func_800E1854_minigame(D_8011760C_duel02);
+}
 
 void func_80105B64_duel02(void) {
     GwSystem.current_board_index = 1;
