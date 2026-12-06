@@ -50,6 +50,9 @@ void func_801064E8_merry_go_chomp(omObjData *);
 extern omObjData *D_8010D1E4_merry_go_chomp;
 void func_80106920_merry_go_chomp(omObjData *);
 
+extern omObjData *D_8010CA28_merry_go_chomp;
+void func_8010A9D0_merry_go_chomp(omObjData *);
+
 void func_801059A0_merry_go_chomp(void) {
     func_8010C030_merry_go_chomp();
 }
@@ -187,7 +190,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010A9D0_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010ADE8_merry_go_chomp);
+void func_8010ADE8_merry_go_chomp(void) {
+    D_8010CA28_merry_go_chomp = omAddObj(900, 15, 4, -1, func_8010A9D0_merry_go_chomp);
+}
 
 void func_8010AE24_merry_go_chomp(void) {
 }
