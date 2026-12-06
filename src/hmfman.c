@@ -458,7 +458,14 @@ void func_8001C448_main(s16 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001C514_main);
+s32 func_8001C514_main(s16 arg0) {
+    if (HmfModelData[arg0].hmf->unk0A != 0) {
+        func_80019C68_main(HmfModelData[arg0].hmf->unk0E);
+    } else {
+        HuMemFreeAllWithTag(HmfModelData[arg0].hmf->unk0E);
+    }
+    func_8001C258_main(arg0, 16, 16);
+}
 
 void func_8001C5B4_main(s16 arg0, s16 arg1) {
     HmfModel *model = &HmfModelData[arg0];
