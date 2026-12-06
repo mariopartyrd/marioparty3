@@ -758,7 +758,11 @@ void func_80108D34_w02(void) {
     func_80115FEC_w02(D_8011D220_w02, D_8011D234_w02, D_8011CEEC_w02);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108D64_w02);
+void func_80108D64_w02(void) {
+    if ((MBPlayerGet(-1)->rev & 0x80) && mbWalkNum != 0) {
+        func_80108D34_w02();
+    }
+}
 
 void func_80108DA8_w02(void) {
     func_80115FEC_w02(D_8011D268_w02, D_8011D27C_w02, D_8011CF58_w02);
