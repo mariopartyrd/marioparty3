@@ -24,6 +24,8 @@ extern u16 D_800D530C_main;
 
 void func_80105F4C_mstory2(omObjData *);
 
+void func_801070D8_mstory2(omObjData *, Vec *, s32);
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -145,7 +147,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801070A8_mstory2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801070D8_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80107280_mstory2);
+void func_80107280_mstory2(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
+    Vec pos;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+    func_801070D8_mstory2(arg0, &pos, arg4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801072AC_mstory2);
 
