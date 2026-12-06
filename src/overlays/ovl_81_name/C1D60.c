@@ -54,7 +54,45 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB648_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DBAB0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DBD88_name_81);
+void func_800DBD88_name_81(s32 arg0) {
+    UnkDiceRelated *entry = &D_800CDBD0_main[arg0];
+    s16 id;
+    s32 i;
+
+    if (entry->unk_16 != -1) {
+        func_8001ACDC_main(entry->unk_16);
+        for (i = 0; i < 6; i++) {
+            if (entry->unk_1A[i] != -1) {
+                func_80033430_main(entry->unk_1A[i]);
+            }
+        }
+        if (entry->unk_2C != NULL) {
+            DataClose(entry->unk_2C);
+        }
+        omDelObj(entry->dice);
+        entry->dice = NULL;
+        entry->unk_16 = -1;
+    }
+
+    if (entry->unk_18 != -1) {
+        func_8001ACDC_main(entry->unk_18);
+        entry->unk_18 = -1;
+        if (entry->unk_38 != NULL) {
+            omDelObj(entry->unk_38);
+            entry->unk_38 = NULL;
+        }
+    }
+
+    if (entry->unk_26 != -1) {
+        func_80033430_main(entry->unk_26);
+        entry->unk_26 = -1;
+    }
+
+    if (entry->unk_30 != NULL) {
+        DataClose(entry->unk_30);
+        entry->unk_30 = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DBEB0_name_81);
 
