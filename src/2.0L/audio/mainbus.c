@@ -40,4 +40,12 @@ Acmd *func_80075B20_main(void *filter, s16 *outp, s32 outCount, s32 sampleOffset
     return ptr;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/mainbus", func_80075C60_main);
+s32 func_80075C60_main(void *filter, s32 paramID, void *param) {
+    ALMainBus *m = (ALMainBus *)filter;
+    ALFilter **sources = m->sources;
+
+    if (paramID == 2) {
+        sources[m->sourceCount++] = (ALFilter *)param;
+    }
+    return 0;
+}
