@@ -13,7 +13,15 @@ s32 func_800E18D8_name_81(s16 arg0, s16 arg1) {
     return arg0 != arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9690", func_800E18E8_name_81);
+void func_800E18E8_name_81(s16 arg0, s16 arg1) {
+    if (arg1 == MBDGetCurrentPlayerIndex()) {
+        D_80102BF0_name_81 = arg1;
+        D_80102BF2_name_81 = arg0;
+        return;
+    }
+    D_80102BF0_name_81 = arg0;
+    D_80102BF2_name_81 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9690", func_800E1960_name_81);
 
