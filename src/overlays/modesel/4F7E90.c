@@ -530,7 +530,12 @@ void func_8010EBC4_modesel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010EBF8_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010EC40_modesel);
+void func_8010EC40_modesel(void) {
+    func_80106000_modesel(6);
+    func_80106000_modesel(7);
+    func_80106000_modesel(8);
+    func_80106000_modesel(9);
+}
 
 f32 func_8010EC74_modesel(f32 arg0, f32 arg1) {
     return -(atan2df(arg1, arg0) - 90.0f);
