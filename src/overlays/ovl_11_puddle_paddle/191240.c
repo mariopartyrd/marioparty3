@@ -80,7 +80,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801094
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80109718_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80109804_puddle_paddle);
+void func_80109804_puddle_paddle(UnkPuddlePaddle *arg0, s16 arg1, u8 arg2) {
+    arg0->unk_08 = arg2;
+    arg0->unk_0C = arg1;
+    arg0->unk_0A = arg1;
+}
 
 void func_80109814_puddle_paddle(UnkPuddlePaddle *arg0, s16 arg1) {
     arg0->unk_0E = arg1;
