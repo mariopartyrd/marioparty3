@@ -58,7 +58,20 @@ void func_80077BCC_main(ALCSeq *seq, ALCSeqMarker *m) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/77F20", func_80077C40_main);
+void func_80077C40_main(ALCSeq *seq, ALCSeqMarker *m) {
+    s32 i;
+
+    m->validTracks = seq->validTracks;
+    m->lastTicks = seq->lastTicks;
+    m->lastDeltaTicks = seq->lastDeltaTicks;
+    for (i = 0; i < 16; i++) {
+        m->curLoc[i] = seq->curLoc[i];
+        m->curBUPtr[i] = seq->curBUPtr[i];
+        m->curBULen[i] = seq->curBULen[i];
+        m->lastStatus[i] = seq->lastStatus[i];
+        m->evtDeltaTicks[i] = seq->evtDeltaTicks[i];
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/77F20", func_80077CB4_main);
 
