@@ -11,13 +11,18 @@ typedef struct UnkTemp { // is this just a copy of PlayerResult ?
 
 extern UnkTemp D_8010AFB0_mgresultboard[];
 
+void func_80108330_mgresultboard(omObjData *);
+void func_8010A4A0_mgresultboard(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80107D00_mgresultboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801080C4_mgresultboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108150_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801081CC_mgresultboard);
+void func_801081CC_mgresultboard(omObjData *arg0) {
+    func_80108330_mgresultboard(arg0);
+}
 
 void func_801081E8_mgresultboard(void) {
 }
