@@ -129,7 +129,7 @@ void func_80017C10_main(Mtx*, f32, f32, f32);
 void func_800185A4_main(Mtx*, f32);
 void func_800898F0_main(Mtx*, Mtx*);
 void func_8003465C_main(Gfx**, void*, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_8001F95C_main(s32, void* func);
+void func_8001F95C_main(s16, void* func);
 void func_8004D6E8_main(s16 sampleIdx);
 void func_8003B128_main(char*);
 void func_800610E0_main(s16);

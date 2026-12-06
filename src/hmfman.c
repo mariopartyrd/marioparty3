@@ -627,7 +627,9 @@ void func_8001F6F8_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4) {
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F734_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F95C_main);
+void func_8001F95C_main(s16 arg0, void *func) {
+    D_800CC3D8_main[arg0] = (s32)func;
+}
 
 void func_8001F974_main(s16 arg0, s16 arg1) {
     func_8001C5B4_main(arg0, arg1);
