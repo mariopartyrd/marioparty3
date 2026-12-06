@@ -9,6 +9,10 @@ extern u16 D_800CE2C0_main;
 extern u8 D_800BBAB0_main;
 extern u8 gEncodedSaveBuffer[220];
 extern u16 D_800D04B0_main;
+extern u16 D_800CBB64_main;
+extern u16 D_800CCF54_main;
+void func_8004F8BC_main(u8 *encoded, u8 *decoded);
+void func_8004F95C_main(u8 *encoded, u8 *decoded);
 s32 func_8004F564_main(u8 *sourceData);
 void func_80050D38_main(void);
 void WriteEepromBox(s8 saveFileIndex);
@@ -89,7 +93,23 @@ s32 func_80050800_main(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_8005086C_main);
+s32 func_8005086C_main(void) {
+    s16 offset;
+    s16 i;
+
+    if (D_800BBAB0_main != 0) {
+        if (ReadEepromBox(D_800A1E81_main | 0x80, 0, NULL, 0x2A0) != 0) {
+            return 1;
+        }
+        func_8004F8BC_main(D_800D0E50_main + D_800D04B0_main, (u8 *)&GwSystem);
+        offset = D_800D04B0_main + D_800CBB64_main;
+        for (i = 0; i < 4; i++) {
+            func_8004F95C_main(D_800D0E50_main + offset, (u8 *)&GwPlayer[i]);
+            offset += D_800CCF54_main;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_80050974_main);
 
