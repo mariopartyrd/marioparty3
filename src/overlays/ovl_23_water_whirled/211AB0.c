@@ -63,7 +63,9 @@ void func_8010789C_water_whirled(s32 arg0) {
     func_8010750C_water_whirled(arg0, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801078B8_water_whirled);
+void func_801078B8_water_whirled(s32 arg0) {
+    func_8010750C_water_whirled(arg0, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801078D4_water_whirled);
 
