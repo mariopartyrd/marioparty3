@@ -355,7 +355,9 @@ void func_8010F128_w03(void) {
     func_801087E4_w03(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010F144_w03);
+void func_8010F144_w03(void) {
+    func_801087E4_w03(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010F160_w03);
 
