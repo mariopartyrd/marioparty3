@@ -1,5 +1,12 @@
 #include "common.h"
 
+extern u16 D_8010A342_pipe_cleaners;
+extern f32 D_8010A344_pipe_cleaners;
+extern f32 D_8010A348_pipe_cleaners;
+extern u16 D_8010A3C6_pipe_cleaners;
+extern f32 D_8010A3C8_pipe_cleaners;
+extern f32 D_8010A3CC_pipe_cleaners;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801059A0_pipe_cleaners);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801059BC_pipe_cleaners);
@@ -12,7 +19,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105B3C_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105BB4_pipe_cleaners);
+void func_80105BB4_pipe_cleaners(void) {
+    func_8000BBD4_main(D_8010A342_pipe_cleaners, (s16)(s32)D_8010A344_pipe_cleaners, (s16)(s32)D_8010A348_pipe_cleaners);
+    func_8000BBD4_main(D_8010A3C6_pipe_cleaners, (s16)(s32)D_8010A3C8_pipe_cleaners, (s16)(s32)D_8010A3CC_pipe_cleaners);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105C50_pipe_cleaners);
 
