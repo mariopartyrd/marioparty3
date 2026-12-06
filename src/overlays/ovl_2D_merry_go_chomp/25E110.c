@@ -44,6 +44,9 @@ typedef struct CoconutConkWork {
 } CoconutConkWork; // sizeof 0x84
 extern CoconutConkWork D_8010C500_merry_go_chomp[50];
 
+extern omObjData *D_8010CCBC_merry_go_chomp;
+void func_801064E8_merry_go_chomp(omObjData *);
+
 void func_801059A0_merry_go_chomp(void) {
     func_8010C030_merry_go_chomp();
 }
@@ -137,7 +140,9 @@ void func_801064E0_merry_go_chomp(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801064E8_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010662C_merry_go_chomp);
+void func_8010662C_merry_go_chomp(void) {
+    D_8010CCBC_merry_go_chomp = omAddObj(700, 4, 1, -1, func_801064E8_merry_go_chomp);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106668_merry_go_chomp);
 
