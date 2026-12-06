@@ -49,7 +49,9 @@ void func_800E6E6C_minigame(s16 arg0) {
     D_800EBDE0_minigame->unk24 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E7C_minigame);
+void func_800E6E7C_minigame(s8 arg0) {
+    D_800EBDE0_minigame->unk01 = arg0;
+}
 
 u8 func_800E6E8C_minigame(void) {
     return D_800EBDE0_minigame->unk00;
