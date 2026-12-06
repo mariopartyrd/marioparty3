@@ -1,5 +1,6 @@
 #include "game/sprite.h"
 #include "game/hmfman.h"
+#include "game/camera.h"
 #include "mallocblock.h"
 #include "include_asm.h"
 #include "macros.h"
@@ -78,6 +79,9 @@ extern HuSprGrp *HuSprGrpLast;
 extern HuSprGrp *HuSprGrpFirst;
 HuSprGrp *HuSprGrpData[HUSPR_GRP_MAX] BSS;
 extern u16 HuSprGrpNum;
+extern f32 D_800BD808_main;
+extern s16 D_800D418E_main;
+void func_80054B1C_main(s16, s16, s16, s32, f32, f32);
 f64 fmod(f64, f64);
 void func_8007DFE0_main(f32 mf[4][4], f32, f32, f32);
 void func_8007E040_main(f32 a[4][4], f32 b[4][4], f32 c[4][4]);
@@ -607,7 +611,16 @@ INCLUDE_ASM("asm/nonmatchings/sprman", func_800549F4_main);
 
 INCLUDE_ASM("asm/nonmatchings/sprman", func_80054B1C_main);
 
-INCLUDE_ASM("asm/nonmatchings/sprman", func_80054EE0_main);
+void func_80054EE0_main(s16 group, s16 member, s16 cam, s32 arg3, f32 arg4, f32 arg5) {
+    HuSprite *sprite = HuSprGrpData[group]->members[member];
+    HuCamera *camera = &gCameraList[cam];
+
+    func_80054B1C_main(group, member, cam, arg3, arg4, arg5);
+    if (D_800BD808_main != 0.0) {
+        sprite->unk_60 = camera->viewports[D_800D418E_main].vp.vscale[0] / 4.0 / D_800BD808_main / 1.33333337306976318;
+        sprite->unk_64 = camera->viewports[D_800D418E_main].vp.vscale[1] / 4.0 / D_800BD808_main;
+    }
+}
 
 void func_80054FF8_main(s16 group, s16 member, s32 arg2) {
     HuSprGrpData[group]->members[member]->unk_90 = arg2;
