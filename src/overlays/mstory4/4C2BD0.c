@@ -132,7 +132,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801072A8_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801072D8_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80107480_mstory4);
+void func_80107480_mstory4(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
+    Vec pos;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+    func_801072D8_mstory4(arg0, &pos, arg4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801074AC_mstory4);
 
@@ -411,7 +418,7 @@ void func_80106C78_mstory4(void);                            /* extern */
 void func_80106CA8_mstory4(void);                            /* extern */
 void func_80106CCC_mstory4(s32);                             /* extern */
 void func_8010724C_mstory4(void *, f32, f32, f32, s32, s32); /* extern */
-void func_80107480_mstory4(void *, f32, f32, f32, s32);      /* extern */
+void func_80107480_mstory4(omObjData *, f32, f32, f32, s32);
 void func_801074AC_mstory4(s16);                             /* extern */
 void func_8010E5C4_mstory4(void *, f32, f32, f32, s32, s32); /* extern */
 void func_8010EF28_mstory4(s32);                             /* extern */
