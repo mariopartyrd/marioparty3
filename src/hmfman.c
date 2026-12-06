@@ -583,7 +583,17 @@ void func_8001CD34_main(s16 arg0, s16 arg1, f32 arg2, const char *name, s32 arg4
     func_8001CF1C_main(hmf0, hmf1, arg2, idx0, idx1, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001CE28_main);
+void func_8001CE28_main(s16 arg0, s16 arg1, f32 arg2, const char *name0, const char *name1, s32 arg5) {
+    HmfData *hmf0 = HmfModelData[arg0].hmf;
+    HmfData *hmf1 = HmfModelData[arg1].hmf;
+    s16 idx0 = func_8002C834_main(hmf0, name0);
+    s16 idx1 = func_8002C834_main(hmf1, name1);
+
+    if (idx0 == -1 || idx1 == -1) {
+        return;
+    }
+    func_8001CF1C_main(hmf0, hmf1, arg2, idx0, idx1, arg5);
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001CF1C_main);
 
