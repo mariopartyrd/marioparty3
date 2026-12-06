@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern u32 D_8010E8C8_fowl_play;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80105BEC_fowl_play);
@@ -56,7 +58,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80109844_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010A738_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010A9A0_fowl_play);
+u32 func_8010A9A0_fowl_play(void) {
+    u32 temp_v0;
+
+    temp_v0 = (((rand8() & 0xFF) + D_8010E8C8_fowl_play) * 0x41C64E6D) + 0x3039;
+    D_8010E8C8_fowl_play = temp_v0;
+    return temp_v0 >> 0x10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010A9EC_fowl_play);
 
