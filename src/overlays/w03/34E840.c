@@ -141,6 +141,27 @@ typedef struct {
 extern const u8 D_8011E910_w03[];
 s32 func_8011BD24_w03(void);
 
+typedef struct UnkStar {
+    /* 0x00 */ char unk_00[8];
+    /* 0x08 */ Vec pos;
+} UnkStar; // sizeof?
+
+typedef struct UnkStarWork {
+    /* 0x00 */ char pad00[0xC];
+    /* 0x0C */ Vec unk_0C;
+} UnkStarWork; /* size >= 0x18 */
+
+typedef struct UnkChillyWaters {
+    Vec coords;
+    f32 unk_0C;
+    f32 unk_10;
+    f32 unk_14;
+    Object *unk_18;
+    u16 unk_1C;
+    char unk_1E[2];
+} UnkChillyWaters; // sizeof 0x20
+void func_8010F2BC_w03(omObjData *);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -896,7 +917,35 @@ void func_8010F144_w03(void) {
     func_801087E4_w03(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010F160_w03);
+omObjData *func_8010F160_w03(Vec *arg0, f32 arg1, f32 arg2, s16 arg3, Vec *arg4, s32 arg5) {
+    Object *temp_v0_2;
+    UnkChillyWaters *temp_v0;
+    omObjData *temp_s4;
+    s32 var_a0;
+
+    temp_s4 = omAddObj(0x1F4, 0, 0, -1, func_8010F2BC_w03);
+    temp_v0 = temp_s4->data = HuMemAllocTag(sizeof(UnkChillyWaters), 0x7918);
+    temp_v0->unk_0C = 255.0f;
+    temp_v0->unk_10 = arg1;
+    temp_v0->unk_14 = arg2;
+
+    HuVecCopy3F(&temp_v0->coords, arg4);
+    if (arg5 != 0) {
+        temp_v0_2 = MBModelFileCreate(0x1301F8, 0, 1.0f, 0.0f, 0);
+    } else {
+        temp_v0_2 = MBModelFileCreate(0x1301F7, 0, 1.0f, 0.0f, 0);
+    }
+
+    Hu3DModelScaleSet(temp_v0_2->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    temp_v0_2->coords.x = arg0->x;
+    temp_v0_2->coords.y = arg0->y;
+    temp_v0_2->coords.z = arg0->z;
+    func_8001FA68_main(temp_v0_2->omObj1->model[0]);
+    func_8001F9E4_main(temp_v0_2->omObj1->model[0], 0xFF);
+    temp_v0->unk_18 = temp_v0_2;
+    temp_v0->unk_1C = arg3;
+    return temp_s4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010F2BC_w03);
 
