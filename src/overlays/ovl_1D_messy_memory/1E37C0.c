@@ -2,7 +2,11 @@
 
 extern u8 D_80115D8C_messy_memory;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801059A0_messy_memory);
+void func_80110EC4_messy_memory(void);
+
+void func_801059A0_messy_memory(void) {
+    func_80110EC4_messy_memory();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801059BC_messy_memory);
 
