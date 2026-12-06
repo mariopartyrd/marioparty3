@@ -114,6 +114,9 @@ extern FileselObjEntry D_80114508_filesel[];
 
 extern u8 D_80114490_filesel[0x20];
 
+void func_8010E740_filesel(s32);
+void func_8010E864_filesel(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -964,7 +967,10 @@ void func_8010F10C_filesel(void) {
     omDelPrcObj(D_80114504_filesel);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010F12C_filesel);
+void func_8010F12C_filesel(void) {
+    func_8010E740_filesel(-1);
+    D_80114504_filesel = omAddPrcObj(func_8010E864_filesel, 1, 0x2000, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010F168_filesel);
 
