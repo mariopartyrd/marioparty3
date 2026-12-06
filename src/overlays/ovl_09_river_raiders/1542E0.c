@@ -127,7 +127,11 @@ void func_8010CA20_river_raiders(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010CA4C_river_raiders);
+void func_8010CA4C_river_raiders(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010CA20_river_raiders;
+    }
+}
 
 void func_8010CA84_river_raiders(omObjData *obj) {
     if (D_800D530C_main == 1) {
