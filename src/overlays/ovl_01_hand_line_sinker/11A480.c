@@ -1,5 +1,7 @@
 #include "common.h"
 
+void func_80106100_hand_line_sinker(omObjData *, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801059A0_hand_line_sinker);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80105CF0_hand_line_sinker);
@@ -12,7 +14,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80105FA4_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80106040_hand_line_sinker);
+void func_80106040_hand_line_sinker(omObjData *obj) {
+    obj->trans.z = 5000.0f;
+    func_80106100_hand_line_sinker(obj, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80106070_hand_line_sinker);
 
