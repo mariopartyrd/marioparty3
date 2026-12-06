@@ -136,7 +136,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D6D0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010DAC4_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010DDD8_msetup);
+void func_8010DDD8_msetup(void *arg0) {
+    omObjData *obj = arg0;
+
+    func_8000C184_main(obj->model[0]);
+    func_8000C184_main(obj->model[1]);
+    HuSprKill(obj->model[2]);
+    HuSprKill(obj->model[3]);
+    HuMemFree(obj->data);
+    omDelObj(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010DE38_msetup);
 
