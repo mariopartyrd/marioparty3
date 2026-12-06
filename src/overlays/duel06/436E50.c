@@ -67,6 +67,15 @@ void func_8001C448_main(s16);
 void func_800D8944_name_81(Object *);
 void func_800D8F0C_name_81(Object *);
 
+typedef struct DuelObjWork {
+    /* 0x000 */ char unk_00[0x180];
+    /* 0x180 */ s16 unk_180[16];
+    /* 0x1A0 */ s16 unk_1A0[16];
+} DuelObjWork;
+
+void func_80016638_main(s16);
+void func_800166D0_main(void);
+
 void func_801059D0_duel06(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -204,7 +213,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010B138_duel06);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010B488_duel06);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010B4C8_duel06);
+void func_8010B4C8_duel06(void) {
+    DuelObjWork *work = D_80114D4C_duel06->data;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        func_80016638_main(work->unk_1A0[i]);
+    }
+    omDelObj(D_80114D4C_duel06);
+    func_800166D0_main();
+}
 
 void func_8010B530_duel06(void) {
     D_80114D4C_duel06->work[0] = 1;
