@@ -2,7 +2,11 @@
 
 extern Process *D_8010CF34_curtain_call;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801059A0_curtain_call);
+void func_8010AF78_curtain_call(void);
+
+void func_801059A0_curtain_call(void) {
+    func_8010AF78_curtain_call();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801059BC_curtain_call);
 
