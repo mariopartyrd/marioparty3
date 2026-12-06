@@ -1,4 +1,5 @@
 #include "common.h"
+#include "overlays/minigame.h"
 
 extern u32 D_8010A1E8_locked_out;
 
@@ -40,7 +41,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801089F8_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80108A90_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801090FC_locked_out);
+void func_801090FC_locked_out(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, s32 *arg2) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    *arg1 = temp_data;
+    *arg2 = temp_data->unk158;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109110_locked_out);
 
