@@ -61,6 +61,20 @@ typedef struct {
 } HmfData_Unk84_Entry;
 
 typedef struct {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ u8 unk02;
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ u8 unk05;
+    /* 0x06 */ u8 unk06;
+    /* 0x07 */ u8 unk07;
+    /* 0x08 */ u8 unk08;
+    /* 0x09 */ u8 unk09;
+    /* 0x0A */ u8 unk0A;
+} HmfData_Unk88_Entry; // size: 0xB
+
+typedef struct {
     /* 0x00 */ s8 unk00; // UnkLightData_unk02?
     /* 0x01 */ s8 unk01;
     /* 0x02 */ s8 unk02;
@@ -83,7 +97,8 @@ typedef struct {
     /* 0x10 */ s16 unk10;
     /* 0x12 */ s16 unk12;  // Changed from char[2] since it's used as s16
     /* 0x14 */ s16 unk14;
-    /* 0x16 */ char unk16[0xA];
+    /* 0x16 */ char unk16[8];
+    /* 0x1E */ s16 unk1E;
     /* 0x20 */ s16 unk20;
     /* 0x22 */ char unk22[8];
     /* 0x2A */ s16 unk2A;
@@ -97,7 +112,7 @@ typedef struct {
     /* 0x60 */ HmfModelData_Unk64_Unk60_Struct* unk60;
     /* 0x64 */ char unk64[0x20];
     /* 0x84 */ HmfData_Unk84_Entry* unk84;  // Array of entries
-    /* 0x88 */ char unk88[4];
+    /* 0x88 */ HmfData_Unk88_Entry* unk88;
     /* 0x8C */ HmfModelData_Unk64_Unk8C_Struct* unk8C;
     /* 0x90 */ HmfModelData_Unk64_Unk8C_Struct* unk90;
     /* 0x94 */ HmfModelData_Unk64_Unk8C_Struct* unk94;

@@ -722,7 +722,17 @@ void func_8001F9E4_main(s16 arg0, u8 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001FA68_main);
+void func_8001FA68_main(s16 arg0) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    s16 i;
+
+    func_8001C2FC_main(arg0, 0x110000, 0x110000);
+    for (i = 0; i < hmf->unk1E; i++) {
+        hmf->unk88[i].unk0A = 0xFF;
+        hmf->unk88[i].unk09 |= 5;
+    }
+    func_8001C448_main(arg0);
+}
 
 void func_8001FB34_main(s16 arg0, u8 arg1) {
     HmfModel *temp_s0;
