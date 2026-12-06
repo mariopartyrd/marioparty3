@@ -1,13 +1,6 @@
 #include "common.h"
 
 typedef struct {
-    /* 0x00 */ char filter[0x14];
-    /* 0x14 */ s16 *base;
-    /* 0x18 */ s16 *input;
-    /* 0x1C */ s32 length;
-} ALFx;
-
-typedef struct {
     /* 0x00 */ s16 fc;
     /* 0x02 */ s16 fgain;
     /* 0x08 */ union {
@@ -19,6 +12,15 @@ typedef struct {
 } ALLowPass;
 
 typedef struct {
+    /* 0x00 */ char filter[0x14];
+    /* 0x14 */ void *state;
+    /* 0x18 */ f32 ratio;
+    /* 0x1C */ s32 upitch;
+    /* 0x20 */ f32 delta;
+    /* 0x24 */ s32 first;
+} ALResampler;
+
+typedef struct {
     /* 0x00 */ u32 input;
     /* 0x04 */ u32 output;
     /* 0x08 */ s16 ffcoef;
@@ -28,7 +30,21 @@ typedef struct {
     /* 0x14 */ f32 rsval;
     /* 0x18 */ s32 rsdelta;
     /* 0x1C */ f32 rsgain;
+    /* 0x20 */ ALLowPass *lp;
+    /* 0x24 */ ALResampler *rs;
 } ALDelay;
+
+typedef struct {
+    /* 0x00 */ char filter[0x14];
+    /* 0x14 */ s16 *base;
+    /* 0x18 */ s16 *input;
+    /* 0x1C */ s32 length;
+    /* 0x20 */ ALDelay *delay;
+} ALFx;
+
+void func_800733E0_main(ALLowPass *lp);
+Acmd *func_800766D0_main(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *cmdptr);
+f32 func_80076A4C_main(ALDelay *d, s32 count);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/reverb", func_80075F40_main);
 
@@ -39,7 +55,43 @@ s32 func_800762B4_main(s32 *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/reverb", func_800762C8_main);
+s32 func_800762C8_main(void *filter, s32 paramID, void *param) {
+    ALFx *f = (ALFx *)filter;
+    s32 p = (paramID - 2) % 8;
+    s32 s = (paramID - 2) / 8;
+    s32 val = *(s32 *)param;
+
+    switch (p) {
+        case 0:
+            f->delay[s].input = (u32)val & 0xFFFFFFF8;
+            break;
+        case 1:
+            f->delay[s].output = (u32)val & 0xFFFFFFF8;
+            break;
+        case 3:
+            f->delay[s].ffcoef = (s16)val;
+            break;
+        case 2:
+            f->delay[s].fbcoef = (s16)val;
+            break;
+        case 4:
+            f->delay[s].gain = (s16)val;
+            break;
+        case 5:
+            f->delay[s].rsinc = ((((f32)val) / 1000) * 2.0) / alGlobals->drvr.outputRate;
+            break;
+        case 6:
+            f->delay[s].rsgain = (((f32)val) / 173123.404906676) * (f->delay[s].output - f->delay[s].input);
+            break;
+        case 7:
+            if (f->delay[s].lp) {
+                f->delay[s].lp->fc = (s16)val;
+                func_800733E0_main(f->delay[s].lp);
+            }
+            break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/reverb", func_800764B8_main);
 
