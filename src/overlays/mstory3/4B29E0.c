@@ -49,6 +49,8 @@ typedef struct StoryObjState {
 extern StoryObjState D_80115C24_mstory3;
 void func_80108CA8_mstory3(omObjData *);
 
+void func_8000BC48_main(u16, u16);
+
 void func_801059A0_mstory3(void) {
     func_80105C1C_mstory3();
 }
@@ -144,7 +146,15 @@ void func_80106220_mstory3(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80106284_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80106340_mstory3);
+void func_80106340_mstory3(void) {
+    D_80115B94_mstory3 = InitEspriteSlot(func_8000B838_main(0x1D0012), 0, 0);
+    func_8000BBD4_main(D_80115B94_mstory3, 160, 120);
+    func_8000BC48_main(D_80115B94_mstory3, 0x4000);
+    D_80115B96_mstory3 = func_8000B108_main(0x1D0014, 0x2B9);
+    Hu3DModelPosSet(D_80115B96_mstory3, 591.7f, -81.0f, -1305.7f);
+    func_8001C814_main(D_80115B96_mstory3, 2, 0);
+    func_8001C814_main(D_80115B96_mstory3, 1, 1);
+}
 
 void func_80106400_mstory3(s32 arg0) {
     D_80115BBC_mstory3 = arg0;
