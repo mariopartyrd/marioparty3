@@ -14,7 +14,7 @@ extern s16 D_800BDA68_main;
 extern s8 D_800CD2A4_main;
 extern void *D_800CE2C4_main;
 extern Process *D_800D040C_main;
-extern s8 D_800D1F34_main;
+extern u8 D_800D1F34_main;
 extern void *D_800D1FE4_main;
 extern void *D_800D4084_main;
 extern u8 D_800D5206_main[5];
@@ -28,7 +28,7 @@ extern u16 D_800BDA6E_main;
 extern u8 D_800D5206_main[5];
 extern s8 D_800D5540_main;
 void func_80060174_main(u8 *src, u8 *dst);
-void func_8005F784_main(s16, s16, s16, s16, s32);
+void func_8005F784_main(s16, s16, s16, s16, s16);
 void func_8005DD54_main(TextWindow *);
 void func_8005CD84_main(TextWindow *);
 
@@ -339,7 +339,24 @@ void func_8005F744_main(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     func_8005F784_main(arg0, arg1, arg2, arg3, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005F784_main);
+typedef struct UnkStruct_800CDA88 {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ s16 unk8;
+} UnkStruct_800CDA88; // size: 0xA
+
+extern UnkStruct_800CDA88 D_800CDA88_main[];
+
+void func_8005F784_main(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+    D_800CDA88_main[D_800D1F34_main].unk0 = arg0;
+    D_800CDA88_main[D_800D1F34_main].unk2 = arg1;
+    D_800CDA88_main[D_800D1F34_main].unk4 = arg2;
+    D_800CDA88_main[D_800D1F34_main].unk6 = arg3;
+    D_800CDA88_main[D_800D1F34_main].unk8 = arg4;
+    D_800D1F34_main = (D_800D1F34_main + 1) & 0x1F;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005F7F4_main);
 
