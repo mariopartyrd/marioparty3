@@ -545,7 +545,18 @@ void func_80112518_duel02(void) {
     func_800ED214_name_81(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80112554_duel02);
+void func_80112554_duel02(void) {
+    GW_SYSTEM *system = &GwSystem;
+    s32 coins = GwPlayer[system->current_player_index].coin;
+
+    if (coins > 10) {
+        coins = 10;
+    }
+    coins = -coins;
+    func_800E14D8_name_81(system->current_player_index, coins);
+    func_800F7378_name_81(system->current_player_index, coins);
+    HuPrcSleep(30);
+}
 
 void func_801125D0_duel02(void) {
     GW_SYSTEM *sys = &GwSystem;
