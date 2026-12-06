@@ -23,7 +23,9 @@ void func_801169C8_mgmode(UnkMgMode4 *arg0, s16 arg1) {
     func_8000BB94_main(arg0[arg1].unk_02);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_801169F0_mgmode);
+void func_801169F0_mgmode(UnkMgMode4 *arg0, s16 arg1, u16 arg2) {
+    func_8000BC48_main(arg0[arg1].unk_02, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116A1C_mgmode);
 
