@@ -33,7 +33,11 @@ void func_800EA8F0_minigame(omObjData *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EA8FC_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EA910_minigame);
+void func_800EA910_minigame(omObjData *arg0, s32 arg1) {
+    func_800EA8F0_minigame_ObjData *temp_data = arg0->data;
+
+    temp_data->unk20 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EA91C_minigame);
 
