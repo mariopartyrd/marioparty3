@@ -4,6 +4,8 @@ extern u8 D_800D20B8_main[][3];
 extern s16 D_800A06FC_main[];
 extern s32 D_800A0728_main[];
 extern u16 D_800A0748_main[];
+s16 func_800183A0_main(s32, f32 (*)[4]);
+void func_8007DE20_main(f32 (*)[4], s32, f32 (*)[4]);
 void func_80032FC0_main(s16, u8, u8);
 
 void func_80018DD8_main(s32, s32, s32, s32 *);
@@ -150,7 +152,19 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018044_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800183A0_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018544_main);
+s32 func_80018544_main(s32 arg0, f32 arg1[4][4]) {
+    f32 mtx[4][4];
+    s32 ret;
+
+    if (func_800183A0_main(arg0, mtx)) {
+        func_8007DE20_main(mtx, arg0, arg1);
+        ret = 1;
+    } else {
+        guMtxIdentF(arg1);
+        ret = 0;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800185A4_main);
 
