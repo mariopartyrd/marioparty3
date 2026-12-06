@@ -1,10 +1,33 @@
 #include "common.h"
 
+u8 func_80077CB4_main(ALCSeq *seq, u32 track);
+
 INCLUDE_ASM("asm/nonmatchings/77F20", func_80077320_main);
 
 INCLUDE_ASM("asm/nonmatchings/77F20", func_8007742C_main);
 
-INCLUDE_ASM("asm/nonmatchings/77F20", func_80077520_main);
+char func_80077520_main(ALCSeq *seq, s32 *pDeltaTicks) {
+    u32 i;
+    u32 firstTime = 0xFFFFFFFF;
+    u32 lastTicks = seq->lastDeltaTicks;
+
+    if (!seq->validTracks) {
+        return 0;
+    }
+    for (i = 0; i < 16; i++) {
+        if ((seq->validTracks >> i) & 1) {
+            if (seq->deltaFlag) {
+                seq->evtDeltaTicks[i] -= lastTicks;
+            }
+            if (seq->evtDeltaTicks[i] < firstTime) {
+                firstTime = seq->evtDeltaTicks[i];
+            }
+        }
+    }
+    seq->deltaFlag = 0;
+    *pDeltaTicks = firstTime;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/77F20", func_800775A0_main);
 
