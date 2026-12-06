@@ -154,6 +154,8 @@ omObjData *func_80106F88_option(void);
 void func_8010744C_option(omObjData *);
 extern s32 D_80114764_option;
 
+void func_801077BC_option(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -247,7 +249,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801077BC_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107AD4_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107B08_option);
+void func_80107B08_option(void) {
+    func_80106F88_option()->func = func_801077BC_option;
+    D_80114764_option = 0;
+}
 
 f32 func_80107B38_option(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     return -(atan2df(arg3 - arg1, arg2 - arg0) - 90.0f);
