@@ -7,7 +7,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801059A0_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80105B38_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80105C34_locked_out);
+void func_80105C34_locked_out(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
+    out->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0];
+    out->y = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1];
+    out->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80105CB4_locked_out);
 
