@@ -74,4 +74,27 @@ void alEvtqPostEvent(ALEventQueue *evtq, ALEvent *evt, ALMicroTime delta) {
     osSetIntMask(mask);
 }
 
-INCLUDE_ASM("asm/nonmatchings/6E960", func_8006DF80_main);
+void func_8006DF80_main(ALEventQueue *evtq, s16 type) {
+    ALLink *thisNode;
+    ALLink *nextNode;
+    ALEventListItem *thisItem;
+    ALEventListItem *nextItem;
+    OSIntMask mask;
+
+    mask = osSetIntMask(OS_IM_NONE);
+    thisNode = evtq->allocList.next;
+    while (thisNode != 0) {
+        nextNode = thisNode->next;
+        thisItem = (ALEventListItem *)thisNode;
+        nextItem = (ALEventListItem *)nextNode;
+        if (thisItem->evt.type == type) {
+            if (nextItem) {
+                nextItem->delta += thisItem->delta;
+            }
+            alUnlink(thisNode);
+            alLink(thisNode, &evtq->freeList);
+        }
+        thisNode = nextNode;
+    }
+    osSetIntMask(mask);
+}
