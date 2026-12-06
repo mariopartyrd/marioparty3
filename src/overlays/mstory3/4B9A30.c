@@ -29,6 +29,8 @@ extern void (*D_80115D18_mstory3)(s32);
 void func_80107070_mstory3(omObjData *, Vec *, s32);
 void func_80112FB0_mstory3(s32);
 
+void func_8010733C_mstory3(omObjData *, f32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010C9F0_mstory3);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010CCF4_mstory3);
@@ -192,7 +194,11 @@ void func_80111F3C_mstory3(s32 arg0) {
     func_80107674_mstory3(arg0, D_80115CD8_mstory3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80111F5C_mstory3);
+void func_80111F5C_mstory3(omObjData *obj) {
+    HuPrcSleep(10);
+    func_8010733C_mstory3(obj, 20.0f, 60);
+    D_80115CF0_mstory3 = (void *)func_8010D774_mstory3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80111FA4_mstory3);
 
