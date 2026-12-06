@@ -1,6 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_801059A0_game_guys_sweet_surprise);
+void func_80105A28_game_guys_sweet_surprise(void);
+
+void func_801059A0_game_guys_sweet_surprise(void) {
+    func_80105A28_game_guys_sweet_surprise();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_801059BC_game_guys_sweet_surprise);
 
