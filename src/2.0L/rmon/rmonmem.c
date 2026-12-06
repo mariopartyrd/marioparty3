@@ -21,7 +21,11 @@ void __rmonMemcpy(u8 *dest, u8 *srce, u32 count) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonCopyWords);
+void __rmonCopyWords(u32 *dest, u32 *srce, u32 count) {
+    while (count--) {
+        *dest++ = *srce++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonReadMem);
 
