@@ -3,6 +3,14 @@
 extern s16 D_8010A286_water_whirled;
 extern s32 D_8010A288_water_whirled;
 extern s8 D_8010A28B_water_whirled;
+extern f32 D_8010A250_water_whirled;
+extern f32 D_8010A254_water_whirled;
+extern f32 D_8010A258_water_whirled;
+extern f32 D_8010A25C_water_whirled;
+extern f32 D_8010A260_water_whirled;
+extern f32 D_8010A264_water_whirled;
+extern f32 D_8010A268_water_whirled;
+extern f32 D_8010A26C_water_whirled;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
 
@@ -20,7 +28,16 @@ void func_8010616C_water_whirled(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801061E4_water_whirled);
+f32 func_801061E4_water_whirled(f32 arg0, f32 arg1) {
+    f32 temp_f20;
+    f32 temp_f22;
+    f32 temp_f24;
+
+    temp_f24 = sindf((f32)((f64)((D_8010A250_water_whirled / D_8010A254_water_whirled) - (HuSqrtf((arg0 * arg0) + (arg1 * arg1)) / D_8010A258_water_whirled)) * 6.283185307179586)) * D_8010A25C_water_whirled;
+    temp_f22 = arg0 + 8000.0f;
+    temp_f20 = arg1 + 5000.0f;
+    return (temp_f24 + (sindf((f32)((f64)((D_8010A260_water_whirled / D_8010A264_water_whirled) - (HuSqrtf((temp_f22 * temp_f22) + (temp_f20 * temp_f20)) / D_8010A268_water_whirled)) * 6.283185307179586)) * D_8010A26C_water_whirled)) / 2.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80106308_water_whirled);
 
