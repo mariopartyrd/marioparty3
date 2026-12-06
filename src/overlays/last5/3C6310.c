@@ -11,6 +11,8 @@ void func_800F27C4_shared_board(void);
 
 void func_800F4730_shared_board(void);
 
+void func_80105F9C_last5(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801059A0_last5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105A68_last5);
@@ -30,7 +32,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105DEC_last5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105F9C_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801060A4_last5);
+Process *func_801060A4_last5(s32 arg0) {
+    Process *process;
+    s32 *work;
+
+    process = omAddPrcObj(func_80105F9C_last5, 0xA, 0, 0x40);
+    work = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = work;
+    *work = arg0;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80106100_last5);
 
