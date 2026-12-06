@@ -27,6 +27,7 @@ typedef struct UnkStruct_800D408C {
 extern UnkStruct_800D1714 *D_800D1714_main;
 extern UnkStruct_800D408C *D_800D408C_main;
 extern HmfData_Unk84_Entry2 D_800A1190_main;
+s32 func_80011334_main(char *arg0, char *arg1, s16 arg2);
 void func_80032950_main(void);
 
 void func_80031A60_main(void);
@@ -49,8 +50,6 @@ INCLUDE_ASM("asm/nonmatchings/32160", func_80031B30_main);
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80031DF4_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80032038_main);
-
 typedef struct {
     /* 0x00 */ char unk00[0x20];
     /* 0x20 */ s16 unk20;
@@ -60,6 +59,24 @@ typedef struct {
 } UnkStruct_800CD2F8;
 
 extern UnkStruct_800CD2F8 *D_800CD2F8_main;
+
+UnkStruct_800CD2F8 *func_80032038_main(char *arg0, s16 arg1) {
+    char name[0x20];
+    u16 id;
+    u16 i;
+
+    id = func_80011334_main(arg0, name, arg1);
+    for (i = 0; i < 128; i++) {
+        if ((u16)D_800CD2F8_main[i].unk20 != 0 && (u16)D_800CD2F8_main[i].unk20 == id && strcmp(D_800CD2F8_main[i].unk00, name) == 0) {
+            break;
+        }
+    }
+    if (i == 128) {
+        return NULL;
+    }
+    return &D_800CD2F8_main[i];
+}
+
 void func_80032194_main(UnkStruct_800CD2F8 *);
 
 void func_80032104_main(s32 arg0) {
