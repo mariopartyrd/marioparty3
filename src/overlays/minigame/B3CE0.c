@@ -224,7 +224,11 @@ void func_800E1840_minigame(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1854_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E18B4_minigame);
+void func_800E18B4_minigame(void) {
+    u8 sp10;
+
+    memset(&sp10, 0, sizeof(sp10));
+}
 
 void func_800E18D8_minigame(void) {
     D_800EB73C_minigame = 15.0f;
