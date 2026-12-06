@@ -77,6 +77,11 @@ void func_80112694_w03(void);
 
 extern Object *D_8011EB60_w03[10];
 
+extern s16 D_8011CCD0_w03[3][3];
+extern s32 D_8011CCE4_w03[];
+extern void *D_8011C864_w03[];
+void func_8011655C_w03(s16 (*)[3], s32 *, void **);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
