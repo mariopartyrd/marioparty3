@@ -486,7 +486,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE84_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FF0C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FF88_option);
+void func_8010FF88_option(omObjData *obj) {
+    s32 *counter;
+    s32 next;
+
+    if (D_801147E8_option == 0) {
+        RepeatVibrator(0, 5, 0, 5);
+    }
+    counter = &D_801147E8_option;
+    if (*counter < 11) {
+        next = *counter + 1;
+    } else {
+        next = 0;
+    }
+    *counter = next;
+}
 
 void func_8010FFDC_option(void) {
     D_801147E8_option = 0;
