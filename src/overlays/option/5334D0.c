@@ -636,7 +636,9 @@ void func_80113384_option(s32 arg0) {
     func_80110504_option(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801133A0_option);
+void func_801133A0_option(s32 arg0) {
+    func_80110520_option(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801133BC_option);
 
