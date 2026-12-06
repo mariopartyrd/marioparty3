@@ -125,7 +125,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECBB4_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECC34_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECD0C_name_81);
+void func_800ECD0C_name_81(s16 playerNo, s16 link, s16 idx) {
+    GW_PLAYER *player;
+
+    player = MBDGetPlayerStruct(playerNo);
+    if (link > -1) {
+        player->clink = link;
+        player->nlink = link;
+        player->blink = link;
+    }
+    if (idx > -1) {
+        player->cidx = idx;
+        player->nidx = idx + 1;
+        player->bidx = idx - 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECD88_name_81);
 
