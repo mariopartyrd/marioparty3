@@ -13,6 +13,8 @@ extern s32 D_8010A920_storyresult;
 
 static void func_80106190_storyresult(void);
 
+extern u8 D_8010AB90_storyresult[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801059A0_storyresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105C30_storyresult);
@@ -126,6 +128,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A5C4_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A738_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A7B0_storyresult);
+s32 func_8010A7B0_storyresult(s16 player) {
+    s16 index = GwPlayer[player].bonusCoin;
+    s32 ret = 0;
+
+    if (index >= 0) {
+        ret = D_8010AB90_storyresult[index];
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A7EC_storyresult);
