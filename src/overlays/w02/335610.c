@@ -705,7 +705,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801089C0_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108A20_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108A58_w02);
+void func_80108A58_w02(void) {
+    MBMoveNextMasuSet(-1, 0, 0xF);
+    MBMoveBackMasuSet(-1, 0, 0xF);
+}
 
 void func_80108A8C_w02(void) {
     func_80115FEC_w02(D_8011D070_w02, D_8011D084_w02, D_8011C994_w02);
