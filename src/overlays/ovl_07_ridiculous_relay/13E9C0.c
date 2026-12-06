@@ -48,7 +48,10 @@ void func_8010AE80_ridiculous_relay(omObjData *arg0) {
     arg0->func = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_8010AEAC_ridiculous_relay);
+void func_8010AEAC_ridiculous_relay(omObjData *arg0) {
+    func_8010AF04_ridiculous_relay(arg0, 2);
+    arg0->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_8010AED8_ridiculous_relay);
 
