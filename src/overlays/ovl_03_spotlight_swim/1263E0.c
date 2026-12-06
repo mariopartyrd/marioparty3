@@ -137,7 +137,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105
 void func_80106148_spotlight_swim(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106150_spotlight_swim);
+void func_80106150_spotlight_swim(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x240000, 0x299);
+    func_8001C8A8_main(obj->model[0], 1);
+    obj->func = func_80106148_spotlight_swim;
+}
 
 void func_801061A0_spotlight_swim(void) {
     D_8010D480_spotlight_swim[0].obj = omAddObj(500, 1, 0, -1, func_80106150_spotlight_swim);
