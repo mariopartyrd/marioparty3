@@ -87,7 +87,16 @@ s16 MBDMasuLinkNumGet(u16 linkIdx) {
     return D_801050A8_name_81[linkIdx].chainIndicies;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9ECC_name_81);
+s16 func_800E9ECC_name_81(s16 arg0, s16 arg1) {
+    s32 i;
+
+    for (i = 0; i < MBDMasuLinkNumGet(arg1); i++) {
+        if (MBDMasuLinkMasuIdGet(arg1, i) == arg0) {
+            return i;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9F4C_name_81);
 
