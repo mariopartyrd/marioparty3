@@ -13,7 +13,16 @@ void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801059BC_hide_and_sneak);
+f32 func_801059BC_hide_and_sneak(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
 
 s32 func_80105A3C_hide_and_sneak(s32 arg0) {
     return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
