@@ -23,7 +23,11 @@ void func_80105E58_mstory4(void) {
     HuAudFXPlay(0x217);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80105EAC_mstory4);
+void func_80105EAC_mstory4(void) {
+    func_8001C814_main(D_80112122_mstory4, 4, 4);
+    func_8001C814_main(D_80112122_mstory4, 1, 0);
+    func_8001C6A8_main((s32)D_80112122_mstory4, (f32)D_800CCF58_main[HmfModelData[D_80112122_mstory4].unk02].unk02);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80105F40_mstory4);
 
