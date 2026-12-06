@@ -854,7 +854,11 @@ s16 func_80111D90_option(s32 arg0) {
     return D_80115A78_option[arg0].unk_00;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111DAC_option);
+void func_80111DAC_option(s32 index) {
+    while (func_8005E0C0_main(D_80115A78_option[index].unk_00) != 0) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80111E00_option(s32 arg0) {
     do {
