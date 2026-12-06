@@ -1,5 +1,11 @@
 #include "common.h"
 
+extern u16 D_800D530C_main;
+
+void MBModelInit(void);
+void func_800F26E8_shared_board(void);
+void func_80107DD8_majinlamp(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801059A0_majinlamp);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105A20_majinlamp);
@@ -32,7 +38,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107DD8_majinlam
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107E1C_majinlamp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107E40_majinlamp);
+void func_80107E40_majinlamp(void) {
+    MBModelInit();
+    func_800F26E8_shared_board();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107E64_majinlamp);
 
