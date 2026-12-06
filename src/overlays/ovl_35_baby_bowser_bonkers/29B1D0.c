@@ -37,7 +37,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80107648_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80107678_baby_bowser_bonkers);
+void func_80107678_baby_bowser_bonkers(omObjData *obj, s16 a, s16 b) {
+    HmfModel *first = &HmfModelData[obj->model[a]];
+    HmfModel *second = &HmfModelData[obj->model[b]];
+    HmfData *hmf = first->hmf;
+
+    first->hmf = second->hmf;
+    second->hmf = hmf;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801076D8_baby_bowser_bonkers);
 
