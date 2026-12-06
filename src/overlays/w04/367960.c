@@ -54,6 +54,8 @@ extern s32 D_8011E0AC_w04;
 Process *func_8010F6F4_w04(s32 spriteGroup, s16 startX, s16 startY, s16 endX, s16 endY,
                            s16 duration);
 
+extern Object *D_8011E0C8_w04;
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -581,7 +583,41 @@ void func_8011297C_w04(void *arg0) {
     process->user_data = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801129B8_w04);
+void func_801129B8_w04(void) {
+    s32 *done = HuPrcCurrentGet()->user_data;
+    f32 angle = 0.0f;
+    f32 scale = 1.0f;
+    GW_SYSTEM *system = &GwSystem;
+
+    while (1) {
+        D_8011E0C8_w04->rot.x = -sindf(angle);
+        D_8011E0C8_w04->rot.z = cosdf(angle);
+        angle += 30.0f;
+        if (angle > 360.0f) {
+            angle -= 360.0f;
+        }
+
+        if (*done != 0) {
+            D_8011E0C8_w04->scale.x =
+                D_8011E0C8_w04->scale.y =
+                    D_8011E0C8_w04->scale.z = scale;
+            scale -= 0.1f;
+            if (scale <= 0.0f) {
+                break;
+            }
+        }
+        HuPrcVSleep();
+    }
+
+    D_8011E0C8_w04->scale.x =
+        D_8011E0C8_w04->scale.y =
+            D_8011E0C8_w04->scale.z = 0.0f;
+    GwPlayer[system->current_player_index].itemNo[MBItemFind(CUR_PLAYER, ITEM_KOOPA_KARD)] = ITEM_NONE;
+    MBItemRemoveEmpty(system->current_player_index);
+    MBStatusItemIconSprReinit(system->current_player_index);
+    MBModelKill(D_8011E0C8_w04);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80112B48_w04);
 
