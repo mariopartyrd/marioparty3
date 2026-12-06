@@ -170,7 +170,11 @@ s32 func_8010F42C_puddle_paddle(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F43C_puddle_paddle);
+s32 func_8010F43C_puddle_paddle(void) {
+    s32 sp0[6];
+
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F44C_puddle_paddle);
 
