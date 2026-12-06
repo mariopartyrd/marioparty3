@@ -1,8 +1,38 @@
 #include "common.h"
 
+void func_8006E230_main(ALCSeq *seq, u32 track, ALEvent *event);
+u32 func_8006E7F0_main(ALCSeq *seq, u32 track);
+
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/cseq", func_8006E030_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/cseq", func_8006E13C_main);
+void func_8006E13C_main(ALCSeq *seq, ALEvent *evt) {
+    u32 i;
+    u32 firstTime = 0xFFFFFFFF;
+    u32 firstTrack;
+    u32 lastTicks = seq->lastDeltaTicks;
+
+    for (i = 0; i < 16; i++) {
+        if ((seq->validTracks >> i) & 1) {
+            if (seq->deltaFlag) {
+                seq->evtDeltaTicks[i] -= lastTicks;
+            }
+            if (seq->evtDeltaTicks[i] < firstTime) {
+                firstTime = seq->evtDeltaTicks[i];
+                firstTrack = i;
+            }
+        }
+    }
+
+    func_8006E230_main(seq, firstTrack, evt);
+
+    evt->msg.midi.ticks = firstTime;
+    seq->lastTicks += firstTime;
+    seq->lastDeltaTicks = firstTime;
+    if (evt->type != AL_TRACK_END) {
+        seq->evtDeltaTicks[firstTrack] += func_8006E7F0_main(seq, firstTrack);
+    }
+    seq->deltaFlag = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/cseq", func_8006E230_main);
 
