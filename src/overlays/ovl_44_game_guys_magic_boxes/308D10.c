@@ -7,6 +7,10 @@ extern s16 D_8010CA0C_game_guys_magic_boxes;
 
 void func_80105A28_game_guys_magic_boxes(void);
 
+extern u16 D_800D530C_main;
+
+void func_80109884_game_guys_magic_boxes(omObjData *);
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -116,7 +120,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109984_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_801099E4_game_guys_magic_boxes);
+void func_801099E4_game_guys_magic_boxes(omObjData *arg0) {
+    if (D_800D530C_main == 1) {
+        arg0->func = func_80109884_game_guys_magic_boxes;
+    }
+}
 
 void func_80109A0C_game_guys_magic_boxes(void) {
     u8 temp_s0;
