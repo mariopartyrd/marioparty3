@@ -26,7 +26,11 @@ void func_8010AC74_duelresult(DuelResultWork *arg0, f32 x, f32 y, f32 z) {
     arg0->unk_0C.z = z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010AC84_duelresult);
+void func_8010AC84_duelresult(DuelResultWork *arg0, f32 x, f32 y, f32 z) {
+    arg0->unk_18.x = x;
+    arg0->unk_18.y = y;
+    arg0->unk_18.z = z;
+}
 
 void func_8010AC94_duelresult(DuelResultWork *arg0, s16 arg1) {
     arg0->unk_0A = arg1;
