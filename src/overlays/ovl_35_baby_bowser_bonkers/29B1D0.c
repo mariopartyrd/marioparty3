@@ -1,5 +1,13 @@
 #include "common.h"
 
+typedef struct UnkBabyBowserBonkers {
+    /* 0x00 */ char unk_00[0xE];
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ char unk_10[2];
+} UnkBabyBowserBonkers; // sizeof 0x12
+
+extern UnkBabyBowserBonkers *D_8010BCAC_baby_bowser_bonkers;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801059A0_baby_bowser_bonkers);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80105BB0_baby_bowser_bonkers);
@@ -95,7 +103,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109BFC_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109E98_baby_bowser_bonkers);
+void func_80109E98_baby_bowser_bonkers(s32 arg0, s16 arg1) {
+    UnkBabyBowserBonkers *temp = &D_8010BCAC_baby_bowser_bonkers[arg0];
+
+    temp->unk_0E = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109EB8_baby_bowser_bonkers);
 
