@@ -16,9 +16,16 @@ typedef struct {
     /* 0x30 */ char unk30[4];
 } UnkSeqEntry; // size: 0x34
 
+typedef struct UnkSeqBank {
+    /* 0x00 */ char unk0[8];
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ s32 unkC;
+} UnkSeqBank; // size: 0x10
+
 typedef struct {
     /* 0x00 */ UnkSeqEntry *unk00;
-    /* 0x04 */ char unk04[0xC];
+    /* 0x04 */ UnkSeqBank *unk04;
+    /* 0x08 */ char unk08[8];
     /* 0x10 */ UnkSeqNode *unk10; // free list
     /* 0x14 */ char unk14[4];
     /* 0x18 */ s8 unk18;
@@ -108,7 +115,30 @@ s16 func_8000113C_main(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80001160_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_8000124C_main);
+typedef struct UnkStruct_8000124C {
+    /* 0x00 */ ALSeqPlayer *seqp;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ char unk8[4];
+    /* 0x0C */ ALSeq *seq;
+    /* 0x10 */ char unk10[8];
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s16 unk1A;
+} UnkStruct_8000124C;
+
+void func_80000FE4_main(s32, s32, s32, s32);
+void func_8006E030_main(ALSeq *, s32);
+
+void func_8000124C_main(UnkStruct_8000124C *arg0) {
+    UnkSeqBank *bank;
+
+    if (arg0->unk18 != arg0->unk1A) {
+        arg0->unk18 = arg0->unk1A;
+        bank = &D_800A97B8_main->unk04[arg0->unk1A];
+        func_80000FE4_main(arg0->unk4, bank->unk8, bank->unkC, 0x4000);
+    }
+    func_8006E030_main(arg0->seq, arg0->unk4);
+    alSeqpSetSeq(arg0->seqp, arg0->seq);
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800012C4_main);
 
