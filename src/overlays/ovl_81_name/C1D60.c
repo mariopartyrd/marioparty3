@@ -111,7 +111,9 @@ s32 func_800DC018_name_81(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC044_name_81);
+void func_800DC044_name_81(s32 arg0, s32 arg1) {
+    D_800CDBD0_main[arg0].rollValue[D_800CDBD0_main[arg0].rollValueIdx] = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC07C_name_81);
 
