@@ -3,6 +3,8 @@
 extern omObjData *D_80114CCC_duel10;
 extern s8 D_80100E20_name_81;
 
+void func_800FFA28_name_81(Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_801059D0_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80105A58_duel10);
@@ -127,7 +129,9 @@ void func_8010E260_duel10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E268_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E31C_duel10);
+void func_8010E31C_duel10(Vec *arg0) {
+    func_800FFA28_name_81(arg0);
+}
 
 void func_8010E338_duel10(void) {
     Process *temp_s0;
