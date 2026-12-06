@@ -92,4 +92,27 @@ void func_800759D0_main(ALEventQueue *evtq) {
     osSetIntMask(mask);
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/event", func_80075A48_main);
+void func_80075A48_main(ALEventQueue *evtq, s16 type) {
+    ALLink *thisNode;
+    ALLink *nextNode;
+    ALEventListItem *thisItem;
+    ALEventListItem *nextItem;
+    OSIntMask mask;
+
+    mask = osSetIntMask(OS_IM_NONE);
+    thisNode = evtq->allocList.next;
+    while (thisNode != 0) {
+        nextNode = thisNode->next;
+        thisItem = (ALEventListItem *)thisNode;
+        nextItem = (ALEventListItem *)nextNode;
+        if (thisItem->evt.type == type) {
+            if (nextItem) {
+                nextItem->delta += thisItem->delta;
+            }
+            alUnlink(thisNode);
+            alLink(thisNode, &evtq->freeList);
+        }
+        thisNode = nextNode;
+    }
+    osSetIntMask(mask);
+}
