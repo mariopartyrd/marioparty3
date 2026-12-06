@@ -171,7 +171,16 @@ void func_8010AD54_popgun_pickoff(s16 id, f32 x, f32 y, f32 z) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010ADA4_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010AE0C_popgun_pickoff);
+void func_8010AE0C_popgun_pickoff(s16 id, f32 x, f32 y, f32 z) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010DDD8_popgun_pickoff[id];
+        work->unk_4C.x = x;
+        work->unk_4C.y = y;
+        work->unk_4C.z = z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010AE5C_popgun_pickoff);
 
