@@ -88,7 +88,9 @@ f32 func_80077810_main(ALCSeq *seq, s32 ticks, u32 tempo) {
     return (f32)(((f32)ticks * (f32)tempo) / ((f32)seq->base->division * 1000000.0));
 }
 
-INCLUDE_ASM("asm/nonmatchings/77F20", func_8007788C_main);
+u32 func_8007788C_main(ALCSeq *seq, f32 sec, u32 tempo) {
+    return (u32)(((sec * 1000000.0) * seq->base->division) / tempo);
+}
 
 s32 alCSeqGetTicks(ALCSeq *seq) {
     return seq->lastTicks;
