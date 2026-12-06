@@ -5,7 +5,15 @@ void __rmonWriteWordTo(u32 *addr, u32 val) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonReadWordAt);
+u32 __rmonReadWordAt(u32 *addr) {
+    u32 data;
+
+    if ((u32)addr >= 0x04000000 && (u32)addr < 0x05000000) {
+        __osSpRawReadIo((u32)addr, &data);
+        return data;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonMemcpy);
 
