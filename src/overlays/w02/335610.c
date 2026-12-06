@@ -26,6 +26,8 @@ void func_80107438_w02(s32, s32, s32);
 
 void func_80107830_w02(void);
 
+void func_800EC3E4_shared_board(void);
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -351,7 +353,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010C51C_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010C5BC_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010CA04_w02);
+void func_8010CA04_w02(void) {
+    func_800EC3E4_shared_board();
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010CA28_w02);
 
