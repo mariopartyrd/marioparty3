@@ -9,6 +9,7 @@ extern f32 D_8010D75C_game_guys_lucky_7;
 extern f32 D_8010D760_game_guys_lucky_7;
 extern f32 D_8010D764_game_guys_lucky_7;
 extern u16 D_8010D76C_game_guys_lucky_7;
+extern u16 D_8010D770_game_guys_lucky_7;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_801059A0_game_guys_lucky_7);
 
@@ -137,7 +138,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010A278_game_guys_lucky_7);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010A328_game_guys_lucky_7);
+void func_8010A328_game_guys_lucky_7(omObjData *arg0) {
+    if (D_8010D770_game_guys_lucky_7 == 1) {
+        func_8001C5B4_main(*arg0->model, *arg0->motion);
+        D_8010D770_game_guys_lucky_7 = 0;
+    }
+    omSetTra(arg0, D_8010D75C_game_guys_lucky_7, D_8010D760_game_guys_lucky_7 - 50.0f, D_8010D764_game_guys_lucky_7 + 120.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010A3B8_game_guys_lucky_7);
 
