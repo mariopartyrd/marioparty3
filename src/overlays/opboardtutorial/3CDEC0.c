@@ -83,7 +83,12 @@ void func_80107448_opboardtutorial(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801074A4_opboardtutorial);
+void func_801074A4_opboardtutorial(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeCreateOut(2, 20);
+        obj->func = (void *)func_80107448_opboardtutorial;
+    }
+}
 
 void func_801074E8_opboardtutorial(void) {
     MBModelInit();
