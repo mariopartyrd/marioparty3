@@ -125,7 +125,17 @@ void func_8010C274_bowser_toss(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010C2A4_bowser_toss);
+s32 func_8010C2A4_bowser_toss(void) {
+    s32 i;
+    BowserTossUnk *p;
+
+    for (i = 0, p = D_8010FBA0_bowser_toss; i < 2; i++, p++) {
+        if (p->unk_04 < 64) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010C2DC_bowser_toss);
 
