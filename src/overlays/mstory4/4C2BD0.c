@@ -528,7 +528,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801108FC_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801109EC_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110B4C_mstory4);
+s16 func_80110B4C_mstory4(s32 arg0, s32 arg1) {
+    s16 temp_v0;
+
+    temp_v0 = func_8000B108_main(arg0, arg1);
+    Hu3DModelPosSet(temp_v0, 0.0f, 0.0f, 0.0f);
+    func_8001C2FC_main(temp_v0, 0x20000, 0x20000);
+    func_8001C448_main(temp_v0);
+    func_8001C954_main(temp_v0);
+    func_8001C514_main(temp_v0);
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110BB4_mstory4);
 
