@@ -12,7 +12,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105C04_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105C8C_spotlight_swim);
+s32 func_80105C8C_spotlight_swim(s32 arg0) {
+    return (s32)(rand8() & 0xFF) % arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105CE0_spotlight_swim);
 
