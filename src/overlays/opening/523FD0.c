@@ -35,7 +35,10 @@ extern UnkOpening1C D_80114EB0_opening[];
 typedef struct UnkOpening2C {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
-    /* 0x04 */ char unk_04[0x28];
+    /* 0x04 */ char unk_04[0xC];
+    /* 0x10 */ Vec scale;
+    /* 0x1C */ Vec rot;
+    /* 0x28 */ char unk_28[4];
 } UnkOpening2C; // sizeof 0x2C
 
 extern UnkOpening2C D_80115630_opening[];
@@ -150,7 +153,9 @@ void opSprKill(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprKillAll);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprDispOn);
+void opSprDispOn(s32 arg0) {
+    func_8000BB54_main(D_80114EB0_opening[arg0].unk_00);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprDispOff);
 
