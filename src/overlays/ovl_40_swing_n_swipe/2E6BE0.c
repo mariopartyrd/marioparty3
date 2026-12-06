@@ -1,6 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801059A0_swing_n_swipe);
+void func_801059BC_swing_n_swipe(void);
+
+void func_801059A0_swing_n_swipe(void) {
+    func_801059BC_swing_n_swipe();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801059BC_swing_n_swipe);
 
