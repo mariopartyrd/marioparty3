@@ -8,6 +8,42 @@ GW_PLAYER *MBDGetPlayerStruct(s32 playerNo);
 f32 func_800D7CEC_name_81(Vec *vec_1, Vec *vec_2);
 f32 func_800D76D0_name_81(Vec *arg0);
 
+typedef struct UnkStar {
+    /* 0x00 */ char unk_00[8];
+    /* 0x08 */ Vec pos;
+} UnkStar; // sizeof?
+
+typedef struct UnkStarWork {
+    /* 0x00 */ char pad00[0xC];
+    /* 0x0C */ Vec unk_0C;
+} UnkStarWork; /* size >= 0x18 */
+
+typedef struct UnkChillyWaters {
+    Vec coords;
+    f32 unk_0C;
+    f32 unk_10;
+    f32 unk_14;
+    Object *unk_18;
+    u16 unk_1C;
+    char unk_1E[2];
+} UnkChillyWaters; // sizeof 0x20
+
+typedef struct UnkThing {
+    Object *unk_00;
+    Object *unk_04;
+    s32 unk_08;
+    s32 unk_0C;
+    char unk_10[0x10];
+} UnkThing;
+
+typedef struct SnowmanMoveWork {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec dest;
+    /* 0x18 */ Vec *out;
+    /* 0x1C */ f32 speed;
+} SnowmanMoveWork;
+void func_800EC11C_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB680_name_81);
 
 void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
@@ -105,7 +141,19 @@ void func_800EC114_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC11C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC1E4_name_81);
+Process *func_800EC1E4_name_81(Vec *arg0, Vec *arg1, Vec *out, f32 speed) {
+    Process *temp_v0;
+    SnowmanMoveWork *temp_v0_2;
+
+    temp_v0 = omAddPrcObj(func_800EC11C_name_81, 0x4002, 0, 0x50);
+    temp_v0_2 = HuMemMemoryAlloc(temp_v0->heap, sizeof(SnowmanMoveWork));
+    temp_v0->user_data = temp_v0_2;
+    temp_v0_2->pos = *arg0;
+    temp_v0_2->dest = *arg1;
+    temp_v0_2->out = out;
+    temp_v0_2->speed = speed;
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC298_name_81);
 
