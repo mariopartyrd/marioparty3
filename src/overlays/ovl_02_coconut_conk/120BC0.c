@@ -30,7 +30,7 @@ extern s8 D_800D20A1_main[];
 void func_8010A55C_coconut_conk(omObjData *obj);
 
 typedef struct CoconutConkWork {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
@@ -64,6 +64,8 @@ typedef struct CoconutConkWork {
 } CoconutConkWork; // sizeof 0x84
 extern CoconutConkWork D_8010B1F0_coconut_conk[50];
 
+void func_80105C60_coconut_conk(omObjData *);
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -84,7 +86,7 @@ void func_80105A3C_coconut_conk(void) {
     u32 i;
 
     for (i = 0, work = D_8010B1F0_coconut_conk; i < 50; i++, work++) {
-        work->unk_00 = 0;
+        work->obj = NULL;
         work->unk_04 = 0;
         work->unk_06 = 0;
         work->unk_08 = 0;
@@ -144,7 +146,12 @@ void func_80105C58_coconut_conk(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80105C60_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80105D58_coconut_conk);
+void func_80105D58_coconut_conk(void) {
+    omObjData *obj = omAddObj(1000, 1, 10, -1, func_80105C60_coconut_conk);
+
+    obj->work[0] = 0;
+    D_8010B1F0_coconut_conk[0].obj = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80105D98_coconut_conk);
 
