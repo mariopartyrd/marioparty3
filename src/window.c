@@ -165,7 +165,7 @@ void func_8005B6BC_main(s16 win_id, u32 arg1, s8 arg2) {
         textWindow->unk_B8[arg2] = (char *)arg1;
     } else {
         textWindow->usingStringIDBool[arg2] = 1;
-        textWindow->unk_B8[arg2] = func_800364DC_main((void *)arg1);
+        textWindow->unk_B8[arg2] = func_800364DC_main(arg1);
     }
     textWindow->unk_B2[arg2] = -1;
 }
@@ -623,7 +623,7 @@ void func_80060290_main(u8 *arg0, s16 arg1) {
         str = arg0;
     } else {
         allocated = TRUE;
-        str = func_800364DC_main(arg0);
+        str = func_800364DC_main((s32)arg0);
     }
     func_80060174_main(str, str);
     func_800605A4_main((u32)str);

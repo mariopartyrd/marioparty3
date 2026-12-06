@@ -89,7 +89,7 @@ void func_8006022C_main(u32 mesg, s16);
 void func_80060394_main(s32, s16*, s32);
 void func_80061388_main(s16);
 void func_80060144_main(s16 obj);
-void *func_800364DC_main(void *arg0);
+void *func_800364DC_main(s32 arg0);
 void func_800365E8_main(void *ptr);
 s16 func_8005B7B8_main(s16 win_id, u32 spriteMainFsPair, s16 arg2, s16 arg3, u16 arg4);
 void func_8005BA90_main(s16, s16, s16);
