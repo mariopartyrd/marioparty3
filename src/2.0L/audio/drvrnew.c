@@ -1,5 +1,13 @@
 #include "common.h"
 
+typedef struct {
+    /* 0x00 */ char filter[0x14];
+    /* 0x14 */ s32 dramout;
+    /* 0x18 */ s32 first;
+} ALSave;
+Acmd *func_80076AE0_main(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+s32 func_80076B88_main(void *filter, s32 paramID, void *param);
+
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/drvrnew", func_800733E0_main);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/drvrnew", func_80073484_main);
@@ -63,4 +71,8 @@ void func_80073B6C_main(UnkAudioBus *m, void *sources, s32 maxSources) {
     m->sources = sources;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/drvrnew", func_80073BC8_main);
+void func_80073BC8_main(ALSave *f) {
+    func_80075B00_main(f, func_80076AE0_main, func_80076B88_main, 3);
+    f->dramout = 0;
+    f->first = 1;
+}
