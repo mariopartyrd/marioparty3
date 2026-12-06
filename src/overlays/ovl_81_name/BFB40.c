@@ -95,7 +95,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8F0C_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8F3C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D9098_name_81);
+s32 func_800D9098_name_81(Object *arg0) {
+    Object *var_v0;
+
+    var_v0 = D_801029C0_name_81;
+
+    while (var_v0 != NULL) {
+        if (var_v0 == arg0) {
+            return 1;
+        }
+        var_v0 = var_v0->prev;
+    }
+
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D90D0_name_81);
 
