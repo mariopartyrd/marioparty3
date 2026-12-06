@@ -1,9 +1,13 @@
 #include "common.h"
 #include "ovl_81.h"
 
+void func_800EB680_name_81(s16 playerNo, s16 spaceIdx, Vec *out);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB680_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB6C4_name_81);
+void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
+    func_800EB680_name_81(playerNo, spaceIdx, &GwPlayer[playerNo].player_obj->coords);
+}
 
 void func_800EB708_name_81(Vec *arg0, Vec *arg1, Vec *arg2) {
     HuVecSubtract(arg2, arg1, arg0);
