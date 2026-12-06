@@ -104,6 +104,8 @@ void func_8001C258_main(s16, s32, s32);
 
 void func_8001C624_main(s16, s16, s16, s16, s16);
 
+void func_8001C92C_main(s16, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -320,7 +322,9 @@ void func_80106DD0_opening(s32 arg0, s16 arg1) {
     func_8001C814_main(D_80115630_opening[arg0].unk_00, arg1, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionSpeedSet);
+void opMotionSpeedSet(s32 arg0, f32 speed) {
+    func_8001C92C_main(D_80115630_opening[arg0].unk_00, speed);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionTimeSet);
 
