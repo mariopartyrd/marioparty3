@@ -77,7 +77,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107CD4_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107D14_parasol_plummet);
+void func_80107D14_parasol_plummet(omObjData *arg0) {
+    func_80107B5C_parasol_plummet_ObjData *temp_data = arg0->data;
+
+    temp_data->unk14 = (temp_data->unk14 & ~0x200) | 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107D30_parasol_plummet);
 
