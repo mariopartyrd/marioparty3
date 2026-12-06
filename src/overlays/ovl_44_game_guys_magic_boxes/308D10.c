@@ -5,7 +5,11 @@ extern s8 D_8010C1FB_game_guys_magic_boxes;
 extern s8 D_8010C9E8_game_guys_magic_boxes;
 extern s16 D_8010CA0C_game_guys_magic_boxes;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_801059A0_game_guys_magic_boxes);
+void func_80105A28_game_guys_magic_boxes(void);
+
+void func_801059A0_game_guys_magic_boxes(void) {
+    func_80105A28_game_guys_magic_boxes();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_801059BC_game_guys_magic_boxes);
 
