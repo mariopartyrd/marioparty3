@@ -229,7 +229,24 @@ s32 func_80018544_main(s32 arg0, f32 arg1[4][4]) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_800185A4_main);
+void func_800185A4_main(Mtx *mtx, f32 angle) {
+    f32(*m)[4];
+    f32 tmp[3];
+    f32 s;
+    f32 c;
+    s32 i;
+
+    s = sindf(angle);
+    c = cosdf(angle);
+    m = (f32(*)[4])mtx;
+    for (i = 0; i < 3; i++) {
+        tmp[i] = m[0][i];
+    }
+    for (i = 0; i < 3; i++) {
+        m[0][i] = c * tmp[i] - s * m[2][i];
+        m[2][i] = s * tmp[i] + c * m[2][i];
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001866C_main);
 
