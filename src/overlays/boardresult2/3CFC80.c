@@ -1,5 +1,9 @@
 #include "common.h"
 
+extern u16 D_800D530C_main;
+
+void func_801096AC_boardresult2(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801059A0_boardresult2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80105A8C_boardresult2);
@@ -54,7 +58,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108E1C_board
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801096AC_boardresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801096F0_boardresult2);
+void func_801096F0_boardresult2(omObjData *arg0) {
+    if (D_800D530C_main != 0) {
+        arg0->func = func_801096AC_boardresult2;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80109714_boardresult2);
 
