@@ -9,6 +9,7 @@ extern f32 D_800D4198_main[];
 extern f32 D_800D5210_main;
 extern omObjData *D_800CE194_main;
 extern s32 D_800D6AB8_main;
+extern Gfx *gMainGfxPos;
 
 void func_8004CF00_main(omObjData *);
 
@@ -98,7 +99,15 @@ void func_8004B904_main(u8 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg
 
 INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004B984_main);
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004BC00_main);
+void func_8004BC00_main(void) {
+    gDPPipeSync(gMainGfxPos++);
+    gDPSetCycleType(gMainGfxPos++, G_CYC_1CYCLE);
+    gDPSetCombineLERP(gMainGfxPos++, TEXEL0, 0, TEXEL0_ALPHA, 0, TEXEL0, 0, PRIM_LOD_FRAC, 0, TEXEL0, 0, TEXEL0_ALPHA, 0, TEXEL0, 0, PRIM_LOD_FRAC, 0);
+    gDPSetRenderMode(gMainGfxPos++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
+    gDPSetAlphaCompare(gMainGfxPos++, G_AC_THRESHOLD);
+    gDPSetTextureFilter(gMainGfxPos++, G_TF_BILERP);
+    gDPSetTexturePersp(gMainGfxPos++, G_TP_NONE);
+}
 
 INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004BCE4_main);
 
