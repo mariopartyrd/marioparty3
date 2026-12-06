@@ -23,6 +23,7 @@ void func_80107610_mgresultbattle(void);
 extern void (*D_80108F94_mgresultbattle)(void);
 void func_801082C0_mgresultbattle(void);
 extern void (*D_80108F88_mgresultbattle)(void);
+extern s8 D_801088D8_mgresultbattle;
 
 void func_801059A0_mgresultbattle(void) {
     s16 var_a0_2;
@@ -95,7 +96,23 @@ void func_80105E0C_mgresultbattle(void) {
     Center.z = -460.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80105E64_mgresultbattle);
+void func_80105E64_mgresultbattle(omObjData *arg0) {
+    if (D_800D530C_main == 1) {
+        if (D_801088D8_mgresultbattle == 0) {
+            WipeCreateOut(0, 0x14);
+            D_801088D8_mgresultbattle = 1;
+            return;
+        }
+        if (WipeStatGet() == 0) {
+            HuAudSeqFadeOut(0x1E);
+            func_8004AB0C_main(0x1E);
+            func_80037258_main();
+            MBBackKill();
+            MBBackClose();
+            omOvlReturnEx(1);
+        }
+    }
+}
 
 void func_80105EF4_mgresultbattle(void) {
     GW_SYSTEM *system = &GwSystem;
