@@ -1,5 +1,7 @@
 #include "common.h"
 
+void func_8010648C_fridged_bridges(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80105F00_fridged_bridges);
@@ -18,7 +20,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801062F8_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010641C_fridged_bridges);
+void func_8010641C_fridged_bridges(s32 arg0) {
+    func_8010648C_fridged_bridges(arg0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80106438_fridged_bridges);
 
