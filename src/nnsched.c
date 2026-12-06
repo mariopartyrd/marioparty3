@@ -12,8 +12,6 @@ INCLUDE_ASM("asm/nonmatchings/nnsched", InitScheduler);
 
 INCLUDE_ASM("asm/nonmatchings/nnsched", AddSchedulerClient);
 
-INCLUDE_ASM("asm/nonmatchings/nnsched", RemoveSchedulerClient);
-
 typedef struct SchedClient {
     /* 0x00 */ struct SchedClient *next;
     /* 0x04 */ OSMesgQueue *mq;
@@ -21,6 +19,28 @@ typedef struct SchedClient {
 } SchedClient;
 
 extern SchedClient *D_800BBAC0_main;
+
+void RemoveSchedulerClient(SchedClient *c) {
+    SchedClient *client;
+    SchedClient *prev;
+    s32 mask = osSetIntMask(1);
+
+    client = D_800BBAC0_main;
+    prev = NULL;
+    while (client != NULL) {
+        if (client == c) {
+            if (prev != NULL) {
+                prev->next = c->next;
+            } else {
+                D_800BBAC0_main = c->next;
+            }
+            break;
+        }
+        prev = client;
+        client = client->next;
+    }
+    osSetIntMask(mask);
+}
 
 void EventBroadcast(s32 event) {
     SchedClient *client;
