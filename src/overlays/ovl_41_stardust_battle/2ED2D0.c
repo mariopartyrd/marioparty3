@@ -272,7 +272,10 @@ void func_8010F580_stardust_battle(s16 index) {
     D_80114B44_stardust_battle[index].unk_06 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010F5B0_stardust_battle);
+void func_8010F5B0_stardust_battle(s16 index) {
+    D_80114B44_stardust_battle[index].unk_04 = 2;
+    D_80114B44_stardust_battle[index].unk_06 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010F5E0_stardust_battle);
 
