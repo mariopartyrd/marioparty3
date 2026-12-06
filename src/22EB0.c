@@ -204,7 +204,33 @@ s32 func_8002C4C0_main(HmfData *arg0, s16 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002C520_main);
+typedef struct {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ char unk18[0x4C];
+    /* 0x64 */ s16 unk64;
+    /* 0x66 */ char unk66[0x1A];
+    /* 0x80 */ s32 unk80;
+} UnkStruct_8002CAE4;
+
+extern s16 D_800D5214_main;
+extern s16 D_800D138A_main;
+extern f32 D_800D5A00_main[][4][4];
+void func_8008A070_main(f32 (*)[4]);
+void func_8002CB6C_main(UnkStruct_8002CAE4 *, s32);
+void func_8002CDF4_main(UnkStruct_8002CAE4 *, s32);
+
+void func_8002C5B8_main(UnkStruct_8002CAE4 *, s32, s16);
+
+void func_8002C520_main(UnkStruct_8002CAE4 *arg0, s16 arg1, f32 (*arg2)[4]) {
+    D_800D138A_main = 0;
+    guMtxIdentF(D_800D5A00_main[0]);
+    if (arg0->unk80 == -1 && arg0->unk64 != 0) {
+        func_8002C5B8_main(arg0, 0, arg1);
+        func_8002367C_main(arg2, D_800D5A00_main[D_800D138A_main]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002C5B8_main);
 
@@ -220,28 +246,11 @@ void func_8002C914_main(HmfData *hmf, const char *name, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002C960_main);
 
-typedef struct {
-    /* 0x00 */ char unk00[0x14];
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ s16 unk16;
-    /* 0x18 */ char unk18[0x4C];
-    /* 0x64 */ s16 unk64;
-    /* 0x66 */ char unk66[0x1A];
-    /* 0x80 */ s32 unk80;
-} UnkStruct_8002CAE4;
-
-extern s16 D_800D5214_main;
-extern s16 D_800D138A_main;
-extern f32 D_800D5A00_main[4][4];
-void func_8008A070_main(f32 (*)[4]);
-void func_8002CB6C_main(UnkStruct_8002CAE4 *, s32);
-void func_8002CDF4_main(UnkStruct_8002CAE4 *, s32);
-
 void func_8002CAE4_main(UnkStruct_8002CAE4 *arg0) {
     if (arg0->unk14 != 0) {
         D_800D5214_main = 0;
         D_800D138A_main = 0;
-        func_8008A070_main(D_800D5A00_main);
+        func_8008A070_main(D_800D5A00_main[0]);
         if (arg0->unk80 == -1) {
             if (arg0->unk64 != 0) {
                 func_8002CB6C_main(arg0, 0);
