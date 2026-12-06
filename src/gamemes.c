@@ -90,6 +90,7 @@ extern s16 D_800B1B50_main[];
 extern s16 D_800B1B70_main[];
 extern GAMEMES gMesData[];
 extern s32 omovl;
+s32 func_8003B4D8_main(GAMEMES *gMes, s32, s32);
 
 s8 func_80036610_main(void) {
     return GwSystem.minigame_index;
@@ -517,7 +518,9 @@ void func_8003B128_main(GAMEMES *gMes) {
     func_80037258_main();
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003B14C_main);
+s32 func_8003B14C_main(GAMEMES *gMes, Gfx **arg1) {
+    return func_8003B4D8_main(gMes, 0xC0090, 0x253);
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003B170_main);
 
