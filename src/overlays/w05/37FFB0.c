@@ -1287,7 +1287,19 @@ void func_8011C2A8_w05(void) {
     func_8011BC40_w05(type, MBMasuGet(space));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011C2F8_w05);
+void func_8011C2F8_w05(void) {
+    s32 type;
+    s32 space;
+
+    if (GwSystem.boardData.halfWordBytes[4] == 0) {
+        type = 2;
+        space = 0x10;
+    } else {
+        type = 3;
+        space = 0x40;
+    }
+    func_8011BC40_w05(type, MBMasuGet(space));
+}
 
 void func_8011C348_w05() {
     Hu3DCamInit(2);
