@@ -196,7 +196,29 @@ s16 func_80106ED8_filesel(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80107040_filesel);
+s16 func_80107040_filesel(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+    s16 temp_v0;
+
+    temp_v0 = func_8005A968_main(arg1, arg2, arg3, arg4, 0, (s16)8);
+    func_8005B63C_main(temp_v0, -1, 0x11);
+    func_8005BDFC_main(temp_v0, 0);
+    func_80060144_main(temp_v0);
+    func_8005BE30_main(temp_v0, 1);
+    func_8005FE54_main(temp_v0, 1);
+    func_8005C060_main(temp_v0, 5, 0, 0xB0, 0xC0);
+    func_8005C060_main(temp_v0, 7, 0xFF, 0xFF, 0xFF);
+    func_8005C060_main(temp_v0, 0, 0, 0, 0);
+    func_8005C060_main(temp_v0, 3, 0, 0, 0);
+    func_8005C060_main(temp_v0, 2, 0xFF, 0x40, 0x40);
+    func_8005C060_main(temp_v0, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(temp_v0, 6, 0xFF, 0xFF, 0x40);
+    func_8005C154_main(temp_v0, 0xC0, 0xC0, 0);
+    func_8005FBF8_main(temp_v0, 0xFF, 0xFF, 0xFF);
+    func_8005C02C_main(temp_v0, 6);
+    func_8005D294_main(temp_v0);
+    func_8005B43C_main(temp_v0, arg0, -1, -1);
+    return temp_v0;
+}
 
 s16 func_801071E8_filesel(s32 arg0, s16 arg1, s16 arg2) {
     s16 temp_v0;
