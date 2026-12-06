@@ -156,7 +156,10 @@ void func_80105FBC_filesel(s32 arg0, s32 x, s32 y) {
     func_8000BBD4_main(D_80112ED0_filesel[arg0].unk_00, x, y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106014_filesel);
+void func_80106014_filesel(s32 arg0, s32 *x, s32 *y) {
+    *x = D_80112ED0_filesel[arg0].x;
+    *y = D_80112ED0_filesel[arg0].y;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106044_filesel);
 
