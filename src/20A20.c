@@ -150,7 +150,9 @@ typedef struct UnkList_800221CC {
     /* 0x06 */ u16 unk06;
 } UnkList_800221CC;
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_80021BE0_main);
+void func_80021BE0_main(UnkList_800221CC *arg0, u16 arg1) {
+    arg0->unk00 = HuMemAllocTag(arg1 * 4, 0x55F0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80021C14_main);
 
