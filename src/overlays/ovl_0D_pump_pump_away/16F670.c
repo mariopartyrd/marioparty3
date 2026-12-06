@@ -29,7 +29,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105B9C_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105C1C_pump_pump_away);
+s32 func_80105C1C_pump_pump_away(s32 arg0) {
+    return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105C54_pump_pump_away);
 
