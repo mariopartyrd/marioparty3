@@ -7,6 +7,8 @@ extern u16 D_800D5558_main[];
 extern s8 D_800CBB6E_main[];
 extern s8 D_800D20A1_main[];
 
+void func_8010A54C_eye_sore(omObjData *obj);
+
 void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
@@ -121,7 +123,14 @@ void func_8010A528_eye_sore(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010A54C_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010A62C_eye_sore);
+void func_8010A62C_eye_sore(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_8010A54C_eye_sore;
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010A684_eye_sore);
 
