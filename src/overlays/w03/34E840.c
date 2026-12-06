@@ -911,7 +911,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80116C78_w03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80116E84_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80116FE4_w03);
+void func_80116FE4_w03() {
+    void *data;
+    s32 i;
+
+    i = 0x3C;
+    data = HuPrcCurrentGet()->user_data;
+
+    while (i != 0) {
+        HuPrcVSleep();
+        i--;
+    }
+
+    MBPlayerVibrateObjKill(data);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80117034_w03);
 
