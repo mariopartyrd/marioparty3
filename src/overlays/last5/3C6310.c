@@ -5,6 +5,10 @@ void MBModelInit(void);
 void func_800F26E8_shared_board(void);
 void func_800EE700_shared_board(void);
 
+void MBModelClose(void);
+void func_800EE740_shared_board(void);
+void func_800F27C4_shared_board(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801059A0_last5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105A68_last5);
@@ -44,7 +48,11 @@ void func_80107358_last5(void) {
     func_800EE700_shared_board();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80107384_last5);
+void func_80107384_last5(void) {
+    func_800EE740_shared_board();
+    func_800F27C4_shared_board();
+    MBModelClose();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/last5/3C6310", D_80107510_last5);
 
