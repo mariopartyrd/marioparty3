@@ -23,6 +23,8 @@ void func_8011105C_opening(void);
 
 void opModelKillAll(void);
 
+void opSprKillAll(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -355,7 +357,9 @@ void opDemoModelKill(void) {
     opModelKillAll();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoSprKill);
+void opDemoSprKill(void) {
+    opSprKillAll();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110F48_opening);
 
