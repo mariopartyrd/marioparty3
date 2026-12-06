@@ -203,7 +203,9 @@ void func_800EFB00_name_81(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFB3C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFBE8_name_81);
+s32 func_800EFBE8_name_81(s32 arg0) {
+    return GwPlayer[arg0].star * 1000 + GwPlayer[arg0].coin;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFC28_name_81);
 
