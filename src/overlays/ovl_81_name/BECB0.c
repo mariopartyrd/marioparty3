@@ -29,7 +29,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D75E8_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D76A0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D76D0_name_81);
+f32 func_800D76D0_name_81(Vec *arg0) {
+    f32 temp_f16;
+
+    if (arg0->x != 0.0f || arg0->z != 0.0f) {
+        if (arg0->x == 0.0f) {
+            if (0.0f < arg0->z) {
+                return 0.0f;
+            }
+            return 180.0f;
+        }
+
+        if (arg0->z == 0.0f) {
+            if (0.0f < arg0->x) {
+                return 90.0f;
+            }
+            return 270.0f;
+        }
+
+        temp_f16 = atan2df(arg0->z, arg0->x);
+
+        if (arg0->z < 0.0f) {
+            temp_f16 = 90.0f - temp_f16;
+        } else {
+            temp_f16 = 90.0f - temp_f16;
+            if (temp_f16 < 0.0f) {
+                temp_f16 += 360.0f;
+            }
+        }
+        return temp_f16;
+    }
+
+    return -1.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7828_name_81);
 
