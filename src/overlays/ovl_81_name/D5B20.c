@@ -449,7 +449,35 @@ void func_800F23FC_name_81(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F2408_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F24DC_name_81);
+void func_800F24DC_name_81(void) {
+    f32 var_f20;
+    s32 var_v0;
+    UnkBoard8 *temp_s1;
+
+    temp_s1 = HuPrcCurrentGet()->user_data;
+    var_f20 = 0.0f;
+    while (1) {
+        HuPrcVSleep();
+        if (D_801053F4_name_81 != 0) {
+            var_v0 = (s16)(sindf(var_f20) * 255.0f); // TODO: s16 cast
+            if (var_v0 < 0) {
+                var_v0 = -var_v0;
+            }
+            var_f20 += 6.0f;
+            if (var_f20 > 360.0f) {
+                var_f20 -= 360.0f;
+            }
+            func_80055420_main(temp_s1->spriteGroup, 1, 0xFFU, var_v0, 0U);
+            func_80055420_main(temp_s1->spriteGroup, 2, 0xFFU, var_v0, 0U);
+            HuSprAttrReset(temp_s1->spriteGroup, 1, 0x8000);
+            HuSprAttrReset(temp_s1->spriteGroup, 2, 0x8000);
+        } else {
+            var_f20 = 0.0f;
+            HuSprAttrSet(temp_s1->spriteGroup, 1, 0x8000);
+            HuSprAttrSet(temp_s1->spriteGroup, 2, 0x8000);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F2618_name_81);
 
