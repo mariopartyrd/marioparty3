@@ -109,7 +109,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108830_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801088B8_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108924_w05);
+void func_80108924_w05(void) {
+    MBMoveNextMasuSet(-1, 1, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108948_w05);
 
