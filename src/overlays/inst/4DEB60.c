@@ -30,6 +30,7 @@ extern void (*D_8010DDDC_inst)(void);
 extern void *D_8010DC10_inst;
 extern void *D_8010DC14_inst;
 extern void *D_8010DC18_inst;
+extern f32 D_8010D414_inst;
 
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
@@ -151,7 +152,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_8010674C_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801067CC_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80106850_inst);
+void func_80106850_inst(Vec *arg0, Vec *arg1) {
+    D_8010D414_inst = 90.0f - atan2df(arg0->y - arg1->y, arg0->z - arg1->z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80106898_inst);
 
