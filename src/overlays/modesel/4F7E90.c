@@ -513,7 +513,11 @@ s16 func_80107870_modesel(s32 arg0) {
     return D_80110998_modesel[arg0].unk_00;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010788C_modesel);
+void func_8010788C_modesel(s32 index) {
+    while (func_8005E0C0_main(D_80110998_modesel[index].unk_00) != 0) {
+        HuPrcVSleep();
+    }
+}
 
 void func_801078E0_modesel(s32 arg0) {
     do {
