@@ -83,6 +83,28 @@ typedef struct {
     /* 0x0C */ struct PVoice_s *pvoice;
 } ALFreeParam;
 
+typedef struct {
+    /* 0x00 */ struct ALParam_s *next;
+    /* 0x04 */ s32 delta;
+    /* 0x08 */ s16 type;
+    /* 0x0A */ s16 unity;
+    /* 0x0C */ ALWaveTable *wave;
+} ALStartParam;
+
+typedef struct {
+    /* 0x00 */ struct ALParam_s *next;
+    /* 0x04 */ s32 delta;
+    /* 0x08 */ s16 type;
+    /* 0x0A */ s16 unity;
+    /* 0x0C */ f32 pitch;
+    /* 0x10 */ s16 volume;
+    /* 0x12 */ u8 pan;
+    /* 0x13 */ u8 fxMix;
+    /* 0x14 */ s32 samples;
+    /* 0x18 */ ALWaveTable *wave;
+} ALStartParamAlt;
+
+
 typedef struct PVoice_s {
     /* 0x00 */ ALLink node;
     /* 0x08 */ struct ALVoice_s *vvoice;
