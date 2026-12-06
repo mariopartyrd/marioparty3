@@ -367,7 +367,16 @@ u8 func_8005FA90_main(u8 *arg0) {
     return 16;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005FBA4_main);
+void func_8005FBA4_main(u8 *dst, s32 arg1) {
+    u8 *src = (u8 *)arg1;
+
+    while (*src != 0) {
+        *dst = func_8005FA90_main(src);
+        src += 2;
+        dst++;
+    }
+    *dst = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005FBF8_main);
 
