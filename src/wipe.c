@@ -21,9 +21,24 @@ extern u8 D_800CC0BA_main;
 extern u8 D_800A26D0_main;
 extern f32 D_800D0A3C_main;
 extern s32 D_800D51F4_main;
+extern void *D_800D1F80_main[8];
+void func_8003661C_main(void);
 void func_80062884_main(Gfx **, s32);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", WipeInit);
+void WipeInit(void) {
+    s16 i;
+
+    D_800CCF84_main = 0;
+    D_800CC0BA_main = 0;
+    D_800D212E_main = 0;
+    D_800D0598_main = 0;
+    D_800CDA74_main = 0;
+    D_800D5304_main = 0;
+    for (i = 0; i < 8; i++) {
+        D_800D1F80_main[i] = NULL;
+    }
+    func_8003661C_main();
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeExecAlways);
 
