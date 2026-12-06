@@ -27,6 +27,7 @@ extern u16 D_800BDA6C_main;
 extern u16 D_800BDA6E_main;
 extern u8 D_800D5206_main[5];
 extern s8 D_800D5540_main;
+void func_80060174_main(u8 *src, u8 *dst);
 void func_8005F784_main(s16, s16, s16, s16, s32);
 void func_8005DD54_main(TextWindow *);
 void func_8005CD84_main(TextWindow *);
@@ -421,7 +422,12 @@ void func_80060174_main(u8 *src, u8 *dst) {
     *dst = *src;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_800601BC_main);
+void func_800601BC_main(s16 arg0, u32 arg1, s8 arg2) {
+    TextWindow *window = &D_800CC69C_main[arg0];
+
+    func_8005B6BC_main(arg0, arg1, arg2);
+    func_80060174_main(window->unk_B8[arg2], window->unk_B8[arg2]);
+}
 
 // Called to indicate that `str` should be the replacement at a
 // "replacement index" location in the main string.
