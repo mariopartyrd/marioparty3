@@ -26,7 +26,11 @@ s16 func_800E8FE4_minigame(Process *arg0, s16 arg1) {
     return arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E8FF8_minigame);
+s16 func_800E8FF8_minigame(Process *arg0) {
+    func_800E8FE4_minigame_Work *work = arg0->user_data;
+
+    return work->unk04;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E9004_minigame);
 
