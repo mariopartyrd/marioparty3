@@ -121,7 +121,20 @@ void func_8006231C_main(Gfx **dl, u8 alpha, Gfx *arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_800623F0_main);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_80062584_main);
+s32 func_80062584_main(Gfx **dl) {
+    gSPDisplayList((*dl)++, D_800A26D8_main);
+    if (D_800D51F4_main == 0.0f) {
+        D_800A26D4_main = (s32)HuMemMemoryAllocPerm(0x25840);
+        D_800D5550_main = (D_800A26D4_main + 0x3F) & ~0x3F;
+        func_8006265C_main(dl, D_800D5550_main);
+        return 1;
+    }
+    func_80062884_main(dl, D_800D5550_main);
+    if (D_800D51F4_main > 1.0f) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_8006265C_main);
 
