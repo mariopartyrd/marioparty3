@@ -4,6 +4,11 @@ extern u8 D_80115D8C_messy_memory;
 
 void func_80110EC4_messy_memory(void);
 
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+
 void func_801059A0_messy_memory(void) {
     func_80110EC4_messy_memory();
 }
@@ -12,7 +17,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801059B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80105A3C_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80105B04_messy_memory);
+void func_80105B04_messy_memory(s32 arg0) {
+    D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
+    D_800D5558_main[GwPlayer[arg0].pad] = 0;
+    D_800CBB6E_main[GwPlayer[arg0].pad] = 0;
+    D_800D20A1_main[GwPlayer[arg0].pad] = 0;
+}
 
 void func_80105B7C_messy_memory(u8 arg0) {
     D_80115D8C_messy_memory = arg0;
