@@ -13,6 +13,8 @@ void func_8010DA04_duel05(void);
 
 void func_8010E1C4_duel05(void);
 
+void func_8010E7D0_duel05(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_801059D0_duel05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80105A58_duel05);
@@ -149,7 +151,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010E624_duel05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010E7D0_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010E8E8_duel05);
+void func_8010E8E8_duel05(void) {
+    omAddPrcObj(func_8010E7D0_duel05, 10, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010E914_duel05);
 
