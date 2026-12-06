@@ -498,8 +498,10 @@ s32 func_8003A2EC_main(GAMEMES *gMes, Gfx **arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A308_main);
 
-void func_8003A37C_main(GAMEMES *gMes, const char *, s32, s32, s32);
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A37C_main);
+s16 func_8003A3C4_main(GAMEMES *gMes, const char *, u8, s16, s16, f32, f32);
+s16 func_8003A37C_main(GAMEMES *gMes, const char *arg1, u8 arg2, s16 arg3, s16 arg4) {
+    return func_8003A3C4_main(gMes, arg1, arg2, arg3, arg4, 1.0f, 1.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A3C4_main);
 
