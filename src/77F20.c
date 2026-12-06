@@ -1,8 +1,36 @@
 #include "common.h"
 
+u32 func_80077D6C_main(ALCSeq *seq, u32 track);
+void func_800775A0_main(ALCSeq *seq, u32 track, ALEvent *event);
+
 u8 func_80077CB4_main(ALCSeq *seq, u32 track);
 
-INCLUDE_ASM("asm/nonmatchings/77F20", func_80077320_main);
+void func_80077320_main(ALCSeq *seq, u8 *ptr) {
+    u32 i;
+    u32 tmpOff;
+    u32 flagTmp;
+
+    seq->base = (ALCMidiHdr *)ptr;
+    seq->validTracks = 0;
+    seq->lastDeltaTicks = 0;
+    seq->lastTicks = 0;
+    seq->deltaFlag = 1;
+    for (i = 0; i < 16; i++) {
+        seq->lastStatus[i] = 0;
+        seq->curBUPtr[i] = 0;
+        seq->curBULen[i] = 0;
+        tmpOff = seq->base->trackOffset[i];
+        if (tmpOff) {
+            flagTmp = 1 << i;
+            seq->validTracks |= flagTmp;
+            seq->curLoc[i] = ptr + tmpOff;
+            seq->evtDeltaTicks[i] = func_80077D6C_main(seq, i);
+        } else {
+            seq->curLoc[i] = 0;
+        }
+    }
+    seq->qnpt = 1.0 / (f32)seq->base->division;
+}
 
 INCLUDE_ASM("asm/nonmatchings/77F20", func_8007742C_main);
 
