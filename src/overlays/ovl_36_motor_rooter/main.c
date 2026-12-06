@@ -53,6 +53,13 @@ typedef struct {
     /* 0x1E */ char unk1E[0x6E];
 } D_801137C8_motor_rooter_Struct; // Size 0x8C
 
+typedef struct {
+    /* 0x00 */ char unk00[0x32];
+    /* 0x32 */ u8 unk32;
+    /* 0x33 */ char unk33[1];
+    /* 0x34 */ s16 unk34;
+} func_8010BDE4_motor_rooter_Struct;
+
 void m254_InitEnvironment(void);
 void m254_CreateMinigame(void);
 void m254_CheckExitRequest(omObjData *object);
@@ -337,7 +344,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010BB78_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010BCD0_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010BDE4_motor_rooter);
+void func_8010BDE4_motor_rooter(func_8010BDE4_motor_rooter_Struct *arg0, s16 arg1, u8 arg2) {
+    arg0->unk32 = arg2;
+    arg0->unk34 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010BDF0_motor_rooter);
 
