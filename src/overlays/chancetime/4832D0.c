@@ -186,7 +186,31 @@ void func_8010B818_chancetime(omObjData *arg0, Vec *arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010B834_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010BA68_chancetime);
+void func_8010BA68_chancetime(omObjData *obj, Vec *rot, s32 frames) {
+    s16 model = obj->model[1];
+    Vec start;
+    Vec diff;
+    Vec cur;
+    f32 t;
+    f32 angle;
+
+    start.x = HmfModelData[model].rot.x;
+    start.y = HmfModelData[model].rot.y;
+    start.z = HmfModelData[model].rot.z;
+    diff.x = rot->x - start.x;
+    diff.y = rot->y - start.y;
+    diff.z = rot->z - start.z;
+    for (t = 0.0f; t < frames; t += 1.0f) {
+        angle = 90.0f / frames * t;
+        cur.x = sindf(angle) * diff.x + start.x;
+        cur.y = sindf(angle) * diff.y + start.y;
+        cur.z = sindf(angle) * diff.z + start.z;
+        Hu3DModelRotSet(model, cur.x, cur.y, cur.z);
+        HuPrcVSleep();
+    }
+    Hu3DModelRotSet(model, rot->x, rot->y, rot->z);
+    HuPrcVSleep();
+}
 
 void func_8010BC10_chancetime(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
     Vec pos;
