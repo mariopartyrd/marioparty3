@@ -41,7 +41,10 @@ void func_8010B194_picking_panic(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_8010B1C0_picking_panic);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_8010B1F4_picking_panic);
+void func_8010B1F4_picking_panic(omObjData *arg0) {
+    func_8010B220_picking_panic(arg0, 3);
+    arg0->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_8010B220_picking_panic);
 
