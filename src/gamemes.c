@@ -511,7 +511,13 @@ INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A9C8_main);
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003AC9C_main);
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003AE44_main);
+s16 func_8003AE44_main(s16 arg0) {
+    void *data = DataReadTemp(arg0 | 0xC0000);
+    s16 ret = func_80055810_main(data);
+
+    DataCloseTemp(data);
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003AE9C_main);
 
