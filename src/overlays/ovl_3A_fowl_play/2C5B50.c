@@ -6,7 +6,9 @@ extern u32 D_8010E8C8_fowl_play;
 extern s32 D_8010F350_fowl_play;
 extern void *D_8010F330_fowl_play[6];
 typedef struct MgEntityWork {
-    /* 0x00 */ char unk_00[0x14];
+    /* 0x00 */ char unk_00[4];
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ char unk_08[0xC];
     /* 0x14 */ s32 unk_14;
     /* 0x18 */ char unk_18[2];
     /* 0x1A */ u8 unk_1A;
@@ -205,7 +207,15 @@ MgEntityWork *func_8010D184_fowl_play(s16 id) {
     return &D_8010F32C_fowl_play[id];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D1C4_fowl_play);
+void *func_8010D1C4_fowl_play(s16 id) {
+    MgEntityWork *work;
+
+    if (id == -1) {
+        return NULL;
+    }
+    work = &D_8010F32C_fowl_play[id];
+    return work->unk_04;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D208_fowl_play);
 
