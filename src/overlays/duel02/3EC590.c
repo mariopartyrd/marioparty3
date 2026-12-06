@@ -287,7 +287,11 @@ void func_80116344_duel02(void) {
     func_800E9F4C_name_81(0x13, &player->nnlink, &player->nnidx);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80116370_duel02);
+void func_80116370_duel02(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+
+    func_800E9F4C_name_81(0xe, &player->nnlink, &player->nnidx);
+}
 
 void func_8011639C_duel02(void) {
 }
