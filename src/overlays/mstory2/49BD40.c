@@ -62,6 +62,14 @@ void func_80105EC4_mstory2();
 
 s32 func_801072F8_mstory2(s16 model);
 
+typedef struct StoryObjState {
+    omObjData *obj;
+    void (*func)(omObjData *);
+    s32 unk_08;
+} StoryObjState;
+extern StoryObjState D_8011C6E4_mstory2;
+void func_80108AB0_mstory2(omObjData *);
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -280,7 +288,17 @@ void func_8010889C_mstory2(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801088A4_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80108A3C_mstory2);
+void func_80108A3C_mstory2(void) {
+    omObjData *obj = omAddObj(20, 0, 0, -1, NULL);
+
+    D_8011C6E4_mstory2.obj = obj;
+    D_8011C6E4_mstory2.unk_08 = 0;
+    D_8011C6E4_mstory2.func = func_80108AB0_mstory2;
+    while (TRUE) {
+        D_8011C6E4_mstory2.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80108AB0_mstory2);
 
