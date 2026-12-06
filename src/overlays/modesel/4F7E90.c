@@ -161,7 +161,12 @@ void func_80105D40_modesel(s32 arg0, s32 arg1) {
     D_8010FE10_modesel[arg0] = func_8000B838_main(arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105D78_modesel);
+void func_80105D78_modesel(s32 index) {
+    if (D_8010FE10_modesel[index] != -1) {
+        HuSprKill(D_8010FE10_modesel[index]);
+    }
+    D_8010FE10_modesel[index] = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105DD0_modesel);
 
