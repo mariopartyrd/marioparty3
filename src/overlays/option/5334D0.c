@@ -8,6 +8,8 @@ extern s16 D_80115A70_option;
 extern u16 D_80115A72_option;
 extern omObjData *D_80114728_option;
 
+void func_801104A4_option(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -285,7 +287,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801104A4_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801104D4_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110504_option);
+void func_80110504_option(s32 arg0) {
+    func_801104A4_option(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110520_option);
 
