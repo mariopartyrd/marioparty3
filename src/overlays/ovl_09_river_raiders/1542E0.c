@@ -6,6 +6,8 @@ void func_8010D268_river_raiders(void);
 
 void func_80106AF8_river_raiders(s32);
 
+void func_80108F40_river_raiders(s32);
+
 void func_801059A0_river_raiders(void) {
     func_8010D268_river_raiders();
 }
@@ -74,7 +76,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108F40_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801093F0_river_raiders);
+void func_801093F0_river_raiders(s32 arg0) {
+    func_80108F40_river_raiders(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010940C_river_raiders);
 
