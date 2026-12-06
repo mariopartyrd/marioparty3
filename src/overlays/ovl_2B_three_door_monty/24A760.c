@@ -11,6 +11,8 @@ extern s8 D_800D20A1_main[];
 
 void func_8010C358_three_door_monty(omObjData *obj);
 
+void func_8010C2DC_three_door_monty(omObjData *obj);
+
 void func_801059A0_three_door_monty(void) {
     func_8010CBBC_three_door_monty();
 }
@@ -134,7 +136,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010C2DC_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010C358_three_door_monty);
+void func_8010C358_three_door_monty(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010C2DC_three_door_monty;
+    }
+}
 
 void func_8010C390_three_door_monty(omObjData *obj) {
     if (D_800D530C_main == 1) {
