@@ -623,7 +623,18 @@ void func_8010C47C_w02(Object *arg0) {
     func_8001F9E4_main(arg0->omObj2->model[0], 0xFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010C51C_w02);
+void func_8010C51C_w02(Object *arg0) {
+    s32 i;
+
+    for (i = 255; i >= 0; i -= 12, HuPrcVSleep()) {
+        func_8001F9E4_main(arg0->omObj1->model[0], i);
+        func_8001F9E4_main(arg0->omObj2->model[0], i);
+    }
+
+    func_8001F9E4_main(arg0->omObj1->model[0], 0);
+    func_8001F9E4_main(arg0->omObj2->model[0], 0);
+    MBModelDispOff(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010C5BC_w02);
 
