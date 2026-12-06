@@ -157,7 +157,9 @@ void opSprDispOn(s32 arg0) {
     func_8000BB54_main(D_80114EB0_opening[arg0].unk_00);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprDispOff);
+void opSprDispOff(s32 arg0) {
+    func_8000BB94_main(D_80114EB0_opening[arg0].unk_00);
+}
 
 void opSprBGDispOn(s32 arg0) {
     opSprDispOn(arg0);
