@@ -17,13 +17,29 @@ void func_80033910_main(HmfData *);
 void func_80033970_main(HmfData *);
 extern MotionLinkWork *D_800D1714_main;
 
+extern s16 D_8010D8E4_duelresult;
+void func_80032FC0_main(s16, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_801059A0_duelresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80105B60_duelresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80105BD0_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80106800_duelresult);
+s16 func_80106800_duelresult(s16 model, s32 dataNum, char *name) {
+    void *data = DataRead(dataNum);
+    s32 anim;
+    s16 motion;
+
+    anim = HmfAnimCreate(HmfModelData[model].hmf, data, 0, name);
+    D_8010D8E4_duelresult = anim;
+    func_80032FC0_main(anim, 1, 1);
+    DataClose(data);
+    motion = D_800D1714_main[(s16)anim].unk_00;
+    D_8010D8E6_duelresult = func_80032694_main(HmfModelData[model].hmf, anim, 0, name);
+    func_8001C448_main(model);
+    return motion;
+}
 
 void func_8010690C_duelresult(s16 model, s16 motion) {
     MotionLinkWork *work;
