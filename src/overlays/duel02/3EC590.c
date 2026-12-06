@@ -60,6 +60,8 @@ extern s32 D_80117604_duel02;
 extern s32 D_80117608_duel02;
 extern s32 D_8011760C_duel02;
 
+void func_8010630C_duel02(void);
+
 void func_801059D0_duel02(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -137,7 +139,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_801062C4_duel02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010630C_duel02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80106460_duel02);
+Process *func_80106460_duel02(s32 arg0, s32 arg1) {
+    Process *process = omAddPrcObj(func_8010630C_duel02, 10, 0, 0x40);
+    DuelPrcArgs *work = HuMemMemoryAlloc(process->heap, sizeof(DuelPrcArgs));
+
+    process->user_data = work;
+    work->unk_00 = arg0;
+    work->unk_04 = arg1;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_801064CC_duel02);
 
