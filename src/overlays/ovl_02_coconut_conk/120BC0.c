@@ -72,6 +72,8 @@ void func_801061F4_coconut_conk(omObjData *);
 
 void func_8010659C_coconut_conk(omObjData *);
 
+void func_80106394_coconut_conk(omObjData *);
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -189,7 +191,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801062D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80106394_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010641C_coconut_conk);
+void func_8010641C_coconut_conk(void) {
+    omObjData *obj = omAddObj(860, 1, 0, -1, func_80106394_coconut_conk);
+
+    obj->work[0] = 0;
+    D_8010B1F0_coconut_conk[4].obj = obj;
+    omSetStatBit(obj, 0xA0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80106468_coconut_conk);
 
