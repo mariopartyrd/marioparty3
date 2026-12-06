@@ -2,6 +2,23 @@
 
 extern u32 D_8010C5F4_popgun_pickoff;
 
+typedef struct MgEntityWork {
+    /* 0x00 */ char unk_00[0x14];
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ char unk_18[2];
+    /* 0x1A */ u8 unk_1A;
+    /* 0x1B */ char unk_1B[9];
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ char unk_26[2];
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ f32 unk_30;
+    /* 0x34 */ char unk_34[8];
+    /* 0x3C */ f32 unk_3C;
+    /* 0x40 */ char unk_40[0x28];
+} MgEntityWork; // sizeof 0x68
+extern MgEntityWork *D_8010DDD8_popgun_pickoff;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801059A0_popgun_pickoff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80105AFC_popgun_pickoff);
@@ -123,7 +140,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010AF78_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010AFB4_popgun_pickoff);
+MgEntityWork *func_8010AFB4_popgun_pickoff(s16 id) {
+    if (id == -1) {
+        return NULL;
+    }
+    return &D_8010DDD8_popgun_pickoff[id];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010AFF4_popgun_pickoff);
 
