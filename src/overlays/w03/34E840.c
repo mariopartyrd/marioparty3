@@ -533,7 +533,19 @@ void func_80109F3C_w03(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80109F44_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010A1C8_w03);
+void func_8010A1C8_w03(s16 arg0, s32 arg1, s16 arg2, s32 arg3) {
+    s16 sp10[2];
+    s16 temp_v0;
+
+    func_80060394_main(1, sp10, arg1);
+    temp_v0 = MBWinCreate(arg0, sp10, arg2);
+    mbDlgWinId = temp_v0;
+    func_8005B43C_main(temp_v0, arg1, -1, -1);
+    func_80061388_main(temp_v0);
+    func_800EBF98_shared_board(temp_v0, arg3);
+    func_80061A5C_main(temp_v0, 0);
+    func_8005F364_main(temp_v0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010A284_w03);
 
