@@ -1,8 +1,24 @@
 #include "common.h"
 
+extern s16 D_80109B18_bobbing_bow_loons;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80105AE8_bobbing_bow_loons);
+void func_80105AE8_bobbing_bow_loons(void) {
+    s16 temp_v0;
+
+    func_8000B5F0_main(1U);
+    temp_v0 = func_8000B638_main();
+    D_80109B18_bobbing_bow_loons = temp_v0;
+    Hu3DCamSetPerspective(temp_v0, 30.0f, 80.0f, 8000.0f);
+    CZoom = 500.0f;
+    CRot.x = 0.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 0.0f;
+    Center.z = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80105B64_bobbing_bow_loons);
 
