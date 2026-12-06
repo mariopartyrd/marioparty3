@@ -11,7 +11,7 @@ typedef struct UnkStruct_800D59F8 {
 } UnkStruct_800D59F8; // size: 0x14
 
 extern UnkStruct_800D59F8 *D_800D59F8_main;
-void func_80030178_main(s16);
+void func_80030178_main(s32);
 void *HuMemAlloc(s32 size);
 
 void func_80030040_main(void) {
@@ -45,7 +45,9 @@ s32 func_800300A4_main(void *arg0, u8 *data) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/30C40", func_80030178_main);
+void func_80030178_main(s32 arg0) {
+    D_800D59F8_main[arg0].unk08 = 0;
+}
 
 void func_80030198_main(void) {
     s16 i;
