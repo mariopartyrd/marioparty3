@@ -521,7 +521,14 @@ u8 func_8010F204_modesel(s32 arg0) {
     return D_8010F2A0_modesel[arg0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010F214_modesel);
+s32 func_8010F214_modesel(s32 arg0) {
+    s32 var_v1 = D_8010F2A0_modesel[arg0];
+
+    if (var_v1 >= 6) {
+        var_v1 -= 6;
+    }
+    return var_v1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010F234_modesel);
 
