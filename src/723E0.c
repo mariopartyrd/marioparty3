@@ -4,7 +4,9 @@ INCLUDE_ASM("asm/nonmatchings/723E0", func_800717E0_main);
 
 INCLUDE_ASM("asm/nonmatchings/723E0", func_80071948_main);
 
-INCLUDE_ASM("asm/nonmatchings/723E0", func_80071A5C_main);
+u8 func_80071A5C_main(ALSeq *seq) {
+    return *seq->curPtr++;
+}
 
 u32 func_80071A70_main(ALSeq *seq) {
     u32 value;

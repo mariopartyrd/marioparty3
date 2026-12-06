@@ -1,4 +1,5 @@
 #include "common.h"
+#include "PR/sndp.h"
 
 INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006B7C0_main);
 
