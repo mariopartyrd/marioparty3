@@ -46,7 +46,15 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001473C_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001476C_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80014794_main);
+void func_80014794_main(s16 arg0, u8 arg1) {
+    s32 flag;
+
+    if (arg0 != -1) {
+        D_800CBB60_main[arg0].unk12 = arg1;
+        flag = (arg1 != 0xFF) ? 0x10000 : 0;
+        func_8001C2FC_main(D_800CBB60_main[arg0].unk00, 0x10000, flag);
+    }
+}
 
 void func_800147FC_main(s16 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 != -1) {
