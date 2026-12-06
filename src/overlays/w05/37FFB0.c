@@ -173,6 +173,10 @@ extern void *D_8011DE90_w05[];
 SpaceData *MBMasuGet(s16);
 void func_8011BC40_w05(s32, SpaceData *);
 
+extern s32 D_801207E0_w05;
+extern s32 D_801207E4_w05[1];
+void func_80107E78_w05(s16);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -390,7 +394,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107DCC_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107E78_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107F98_w05);
+void func_80107F98_w05(void) {
+    s32 i;
+
+    D_801207E0_w05 = 0;
+    for (i = 0; i < 1; i++) {
+        D_801207E4_w05[i] = 0;
+        func_80107E78_w05(i);
+    }
+}
 
 void func_80107FF4_w05(void) {
     s32 count;
