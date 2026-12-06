@@ -19,7 +19,16 @@ void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801059BC_slapdown);
+f32 func_801059BC_slapdown(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
 
 s32 func_80105A3C_slapdown(s32 arg0) {
     return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
