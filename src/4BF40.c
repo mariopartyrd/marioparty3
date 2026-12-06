@@ -64,7 +64,21 @@ void omOutViewMulti(omObjData *object) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004B760_main);
+typedef struct {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ s32 unk8;
+} UnkStruct_800D6A78;
+
+extern UnkStruct_800D6A78 D_800D6A78_main;
+void func_8004B7B0_main(s32, s16, s32, s32, s32, s32);
+
+void func_8004B760_main(s32 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    D_800D6A78_main.unk0 = 0;
+    D_800D6A78_main.unk4 = 1.0f;
+    D_800D6A78_main.unk8 = 0;
+    func_8004B7B0_main(arg0, arg1, arg2, arg3, arg4, arg5);
+}
 
 INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004B7B0_main);
 
