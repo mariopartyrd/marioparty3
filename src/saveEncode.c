@@ -6,12 +6,15 @@ extern u8 gEncodedSaveBuffer[220];
 extern s32 D_800BBAA0_main;
 extern s32 D_800BBAA4_main;
 extern u8 D_800A1DF8_main[];
+extern u8 D_800A1D9C_main[];
 s32 SaveFileEncode(u8 *sourceData, u8 *encodingScheme);
 // extern char D_800A7B40_main[];
 
 INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F290_main);
 
-INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F504_main);
+s32 func_8004F504_main(u8 *sourceData) {
+    return SaveFileEncode(sourceData, D_800A1D9C_main);
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F524_main);
 
