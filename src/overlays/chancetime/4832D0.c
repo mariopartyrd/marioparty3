@@ -13,6 +13,40 @@ void func_80107E40_chancetime(void);
 
 void func_8010BA68_chancetime(omObjData *, Vec *, s32);
 
+typedef struct UnkBufferHeader {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ void *unk_0C;
+} UnkBufferHeader;
+
+extern Vec D_80114E40_mstory1;
+extern void (*D_801158F4_mstory1)(void);
+void func_801081D8_mstory1(void);
+
+extern Vec D_80114E4C_mstory1;
+extern void (*D_801158F4_mstory1)(void);
+void func_801081D8_mstory1(void);
+
+extern Vec D_80115050_mstory1;
+extern void (*D_80115984_mstory1)(void);
+void func_801081D8_mstory1(void);
+
+extern Vec D_80114F00_mstory1;
+extern Vec D_80114F0C_mstory1;
+extern void (*D_8011590C_mstory1)(void);
+
+typedef struct MotionLinkWork {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ char unk_08[2];
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ char unk_0B;
+} MotionLinkWork; // sizeof 0xC
+void func_80033910_main(HmfData *);
+void func_80033970_main(HmfData *);
+extern MotionLinkWork *D_800D1714_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107300_chancetime);
 
 void func_80107A80_chancetime(void) {
@@ -68,7 +102,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108A88_chancet
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108B50_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108C08_chancetime);
+void func_80108C08_chancetime(s16 model, s16 index, s16 motion) {
+    MotionLinkWork *work;
+
+    if (index >= 0) {
+        if (motion == -1) {
+            func_80033910_main(HmfModelData[model].hmf);
+        } else {
+            func_80033970_main(HmfModelData[model].hmf);
+            work = &D_800D1714_main[index];
+            work->unk_00 = motion;
+            work->unk_04 = 0;
+            work->unk_0A = 0;
+            work->unk_06 = 0;
+            work->unk_02 = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108CDC_chancetime);
 
