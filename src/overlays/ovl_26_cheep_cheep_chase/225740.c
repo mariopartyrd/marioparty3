@@ -16,6 +16,8 @@ void func_8010DDF4_cheep_cheep_chase(void);
 
 void func_80105E50_cheep_cheep_chase(void);
 
+void func_80105E18_cheep_cheep_chase(omObjData *obj);
+
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
 }
@@ -24,7 +26,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105BBC_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105DD0_cheep_cheep_chase);
+void func_80105DD0_cheep_cheep_chase(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_80105E18_cheep_cheep_chase;
+    }
+}
 
 void func_80105E18_cheep_cheep_chase(omObjData *obj) {
     if (WipeStatGet() == 0) {
