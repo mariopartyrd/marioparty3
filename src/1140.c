@@ -33,6 +33,7 @@ extern s32 D_800A9730_main;
 extern OSMesgQueue D_800A9718_main;
 extern OSMesg D_800A9650_main[];
 extern u8 D_800CB8AC_main;
+s32 func_8006D3A0_main(void);
 void func_8000086C_main(str800D5298 *);
 void *func_80077290_main(s32, s32, void *, s32, s32);
 s32 func_80001134_main(s32 arg0, s32 arg1);
@@ -279,7 +280,7 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80003FB4_main);
 typedef struct UnkStruct_800048D0 {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 unk4;
-    /* 0x08 */ char unk8[4];
+    /* 0x08 */ s32 unk8;
     /* 0x0C */ s16 unkC;
 } UnkStruct_800048D0;
 
@@ -297,7 +298,17 @@ void func_800048D0_main(UnkStruct_800048D0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80004928_main);
+void func_80004928_main(UnkStruct_800048D0 *arg0) {
+    if (arg0->unkC >= 0) {
+        func_8006DD40_main(arg0->unkC);
+        arg0->unk8 = func_8006D3A0_main();
+        if (arg0->unk8 == 0 && (arg0->unk0 & 0x800)) {
+            alSndpDeallocate(arg0->unkC);
+            arg0->unkC = -1;
+            arg0->unk0 &= ~0x800;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_8000499C_main);
 
