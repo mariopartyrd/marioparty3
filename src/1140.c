@@ -359,7 +359,18 @@ void func_80003810_main(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80003848_main);
+void func_80003848_main(s32 arg0, s32 arg1) {
+    UnkSeq *seq = func_800025B4_main();
+    f32 tempo;
+
+    if (seq != NULL) {
+        if (arg1 <= 0) {
+            arg1 = 1;
+        }
+        tempo = 60.0f / arg1 * 1000.0f * 1000.0f;
+        alSeqpSetTempo(seq->unk00[arg0].unk00, tempo);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800038EC_main);
 
