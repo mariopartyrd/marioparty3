@@ -84,6 +84,8 @@ typedef struct DuelObjWork {
 void func_80016638_main(s16);
 void func_800166D0_main(void);
 
+void func_800EBF2C_name_81(Vec *, Vec *, Vec *);
+
 void func_801059D0_duel02(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -157,7 +159,13 @@ void func_80106244_duel02(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80106264_duel02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_801062C4_duel02);
+void func_801062C4_duel02(Object *obj, GW_PLAYER *player, s32 flags) {
+    if (flags & 9) {
+        func_800EBF2C_name_81(&D_80105540_name_81, &obj->coords, &D_80105540_name_81);
+    } else {
+        func_800EBF2C_name_81(&D_80105540_name_81, &player->player_obj->coords, &D_80105540_name_81);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010630C_duel02);
 
