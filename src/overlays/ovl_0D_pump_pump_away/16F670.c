@@ -99,6 +99,24 @@ extern s16 D_801116EA_pump_pump_away;
 extern PumpPumpAwaySlot D_801135E8_pump_pump_away[4];
 extern s16 D_801116EE_pump_pump_away;
 
+typedef struct PumpPumpAwaySlot38 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ char unk_18[0x4];
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ char unk_28[0x8];
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ char unk_34[0x4];
+} PumpPumpAwaySlot38; // sizeof 0x38
+
+extern PumpPumpAwaySlot38 D_80113438_pump_pump_away[4];
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -500,7 +518,24 @@ void func_8011054C_pump_pump_away(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110574_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801105D8_pump_pump_away);
+void func_801105D8_pump_pump_away(void) {
+    PumpPumpAwaySlot38 *slot;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_80113438_pump_pump_away[i];
+        slot->unk_00 = -1;
+        slot->unk_04 = 0;
+        slot->unk_08 = 0;
+        slot->unk_0C = 0;
+        slot->unk_10 = 0;
+        slot->unk_14 = 0;
+        slot->unk_1C = 0;
+        slot->unk_20 = 0;
+        slot->unk_24 = 0;
+        slot->unk_30 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110638_pump_pump_away);
 
