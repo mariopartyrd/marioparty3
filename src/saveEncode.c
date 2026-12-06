@@ -118,7 +118,10 @@ void func_8004F95C_main(u8 *encoded, u8 *decoded) {
     func_8004FA4C_main(encoded, decoded, D_800A1DF8_main);
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F9AC_main);
+void func_8004F9AC_main(u8 *encoded, u8 *decoded) {
+    memset(decoded, 0, 0xA4);
+    func_8004FA4C_main(encoded, decoded, D_800A1D70_main);
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F9FC_main);
 
