@@ -35,6 +35,8 @@ extern s8 D_8010D4A8_inst;
 
 extern omObjData *D_8010DDD8_inst;
 
+void func_80107A24_inst(void);
+
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
     s16 var_a1 = 0;
@@ -194,7 +196,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107470_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107938_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801079CC_inst);
+void func_801079CC_inst(omObjData *obj) {
+    func_8001C814_main(obj->model[3], 1, 0);
+    func_8001C258_main(obj->model[3], 4, 0);
+    D_8010DDDC_inst = func_80107A24_inst;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107A24_inst);
 
