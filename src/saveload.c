@@ -4,6 +4,7 @@ extern u8 D_800A1E81_main;
 extern u8 D_800D09A8_main;
 extern u8 D_800D0E50_main[];
 extern u16 D_800CE2C0_main;
+s32 ReadEepromBox(s8, u16, void *, s32);
 u16 CalcChecksumEeprom(u8 *data, u16 startIndex, u16 size);
 void func_8000C6C0_main(s8, u16, u16 *, s32);
 s32 ReadEepromCommonBuf(u8 *buf);
@@ -54,7 +55,12 @@ void func_80050D38_main(void) {
     func_8000C6C0_main(D_800A1E81_main, D_800CE2C0_main, &sp10, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_80050D84_main);
+s32 func_80050D84_main(void) {
+    u16 sp10;
+
+    ReadEepromBox(D_800A1E81_main, D_800CE2C0_main, &sp10, 2);
+    return sp10 == CalcChecksumEeprom(D_800D0E50_main, 0, D_800CE2C0_main);
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_80050DDC_main);
 
