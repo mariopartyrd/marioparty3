@@ -22,6 +22,13 @@ void func_8010E7D0_duel04(void);
 void func_800EB708_name_81(s32, s32, Vec *);
 f32 func_800D76D0_name_81(Vec *);
 
+typedef struct DuelPrcVec {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ char unk_0C[4];
+} DuelPrcVec; // sizeof 0x10
+
+void func_80105CC4_duel04(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801059D0_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105A58_duel04);
@@ -47,7 +54,16 @@ void func_80105C68_duel04(s32 arg0, s32 arg1, Vec *arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105CC4_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105EB4_duel04);
+Process *func_80105EB4_duel04(Object *arg0) {
+    Process *process = omAddPrcObj(func_80105CC4_duel04, 10, 0, 0x40);
+    DuelPrcVec *work = HuMemMemoryAlloc(process->heap, sizeof(DuelPrcVec));
+
+    process->user_data = work;
+    work->pos.x = arg0->coords.x;
+    work->pos.y = arg0->coords.y;
+    work->pos.z = arg0->coords.z;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105F24_duel04);
 
