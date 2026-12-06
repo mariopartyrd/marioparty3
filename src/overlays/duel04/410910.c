@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/board.h"
 
 extern omObjData *D_8011B4FC_duel04;
 extern void *D_80119CE0_duel04;
@@ -54,7 +55,17 @@ void func_800E1960_name_81(void);
 void func_800E1F38_name_81(void);
 void func_800ED214_name_81(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801059D0_duel04);
+void func_80100CEC_name_81(u8);
+
+void func_801059D0_duel04(void) {
+    mbCameraBtnF = 1;
+    mbItemBtnF = 0;
+    omPrcSetStatBit(HuPrcCurrentGet(), 0x80);
+    func_80100CEC_name_81(GwPlayer[GwSystem.current_player_index].pad);
+    omPrcResetStatBit(HuPrcCurrentGet(), 0x80);
+    mbCameraBtnF = 0;
+    mbItemBtnF = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105A58_duel04);
 
