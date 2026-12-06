@@ -49,6 +49,8 @@ extern MotionLinkWork *D_800D1714_main;
 void func_80033910_main(HmfData *);
 void func_80033970_main(HmfData *);
 
+s32 func_8010726C_mstory1(s16 model);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48C120", D_80114C50_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105C90_mstory1);
@@ -195,7 +197,12 @@ void func_801071F4_mstory1(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4) {
     func_8010704C_mstory1(arg0, &pos, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80107220_mstory1);
+void func_80107220_mstory1(s16 model) {
+    HuPrcSleep(10);
+    while (func_8010726C_mstory1(model) == 0) {
+        HuPrcVSleep();
+    }
+}
 
 s32 func_8010726C_mstory1(s16 model) {
     f32 frame = func_8001C7D0_main(model);
