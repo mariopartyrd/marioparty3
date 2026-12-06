@@ -7,6 +7,8 @@ extern Object *D_801029C0_name_81;
 
 extern s16 D_801029C8_name_81[128];
 
+void func_800D96F4_name_81(void);
+
 void func_800D7D70_name_81(void) {
     s32 i;
 
@@ -154,7 +156,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D9668_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D96F4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D974C_name_81);
+void func_800D974C_name_81(Object *arg) {
+    Process *temp = omAddPrcObj(func_800D96F4_name_81, 0, 0, 0x40);
+    s32 *data = HuMemMemoryAlloc(temp->heap, 0x10);
+
+    temp->user_data = data;
+    *data = (s32)arg;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/BFB40", D_80101C48_name_81);
 
