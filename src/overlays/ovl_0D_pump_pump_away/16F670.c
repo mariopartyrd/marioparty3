@@ -306,7 +306,11 @@ void func_80110498_pump_pump_away(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801104BC_pump_pump_away);
+void func_801104BC_pump_pump_away(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_80110498_pump_pump_away;
+    }
+}
 
 void func_801104F4_pump_pump_away(omObjData *obj) {
     if (D_800D530C_main == 1) {
