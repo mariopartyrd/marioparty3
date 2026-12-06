@@ -8,6 +8,13 @@ static void func_800E4AD0_name_81(void);
 
 void func_800D8F3C_name_81(Object *arg0);
 
+typedef struct TelopData {
+    s32 unk_00;
+    s32 playerNo;
+    char unk_08[8];
+} TelopData;
+static void func_800E38B0_name_81(void);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102450_name_81);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102458_name_81);
@@ -64,7 +71,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E3868_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E38B0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E39AC_name_81);
+Process *func_800E39AC_name_81(s32 playerNo) {
+    Process *proc;
+    TelopData *telopData;
+
+    proc = omAddPrcObj(func_800E38B0_name_81, 0, 0, 0x40);
+    telopData = HuMemMemoryAlloc(proc->heap, sizeof(TelopData));
+    proc->user_data = telopData;
+    telopData->unk_00 = 0;
+    telopData->playerNo = playerNo;
+    return proc;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E3A0C_name_81);
 
