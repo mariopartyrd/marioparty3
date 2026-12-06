@@ -18,13 +18,21 @@ void func_800F4030_name_81(void);
 void func_800D7F0C_name_81(void);
 void func_800F4314_name_81(void);
 
+s32 func_800329B4_main(void *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801059A0_boardresult2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80105A8C_boardresult2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80105B98_boardresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80105C68_boardresult2);
+s16 func_80105C68_boardresult2(s32 dirAndFile) {
+    void *data = DataRead(dirAndFile);
+    s16 result = func_800329B4_main(data);
+
+    DataClose(data);
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80105CB0_boardresult2);
 
