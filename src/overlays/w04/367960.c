@@ -58,7 +58,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80105C30_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80105CA4_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80106094_w04);
+void func_80106094_w04(UnkMBGuideData *arg0) {
+    Object *obj;
+
+    obj = arg0->obj;
+    obj->velocity.y = 4.0f;
+    obj->velocity.z = -0.6f;
+
+    HuPrcSleep(3);
+    while (obj->velocity.z != 0.0f) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80106120_w04);
 
