@@ -514,7 +514,30 @@ s32 func_80065D80_main(s32 arg0) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_80065E88_main);
+s32 func_80065E88_main(s32 arg0) {
+    f32 half;
+    f32 scale;
+    f32 alpha;
+
+    if (D_800D0A3C_main == 0.0f) {
+        return 0;
+    }
+    if (D_800D51F4_main == 0.0f) {
+        func_800635F4_main(0x18);
+    }
+    scale = (1.0f - D_800D51F4_main / D_800D0A3C_main) * 2;
+    half = D_800D0A3C_main * 0.5f;
+    if (D_800D51F4_main < half) {
+        alpha = D_800D51F4_main / half;
+    } else {
+        alpha = 1.0f;
+    }
+    func_800636D8_main(arg0, scale, alpha);
+    if (D_800D51F4_main >= D_800D0A3C_main) {
+        return 0;
+    }
+    return 1;
+}
 
 void func_8006619C_main(Gfx **gfx);
 
