@@ -21,6 +21,8 @@ extern omObjData *D_80117374_opening;
 
 void func_8011105C_opening(void);
 
+void opModelKillAll(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -349,7 +351,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoCharCreate);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoShadowCreate);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoModelKill);
+void opDemoModelKill(void) {
+    opModelKillAll();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoSprKill);
 
