@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern u32 D_8010C800_crowd_cover;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105B58_crowd_cover);
@@ -64,7 +66,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107E40
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80108238_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80108F1C_crowd_cover);
+u32 func_80108F1C_crowd_cover(void) {
+    u32 temp_v0;
+
+    D_8010C800_crowd_cover = (D_8010C800_crowd_cover * 0x41C64E6D) + 0x3039;
+    temp_v0 = (rand8() & 0xFF) + D_8010C800_crowd_cover;
+    D_8010C800_crowd_cover = temp_v0;
+    return temp_v0 >> 0x10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80108F74_crowd_cover);
 
