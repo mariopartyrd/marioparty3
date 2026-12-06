@@ -5,7 +5,11 @@ extern s8 D_8010AB50_game_guys_roulette;
 extern u16 D_8010A678_game_guys_roulette;
 extern u16 D_8010A65C_game_guys_roulette;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801059A0_game_guys_roulette);
+void func_80105C40_game_guys_roulette(void);
+
+void func_801059A0_game_guys_roulette(void) {
+    func_80105C40_game_guys_roulette();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801059BC_game_guys_roulette);
 
