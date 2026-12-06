@@ -16,7 +16,11 @@ void func_800EB780_name_81(s32 arg0, s16 arg1) {
     func_800EB708_name_81(arg0 + 0xC, MBDMasuGet(arg1) + 8, arg0 + 0x18);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB7BC_name_81);
+void func_800EB7BC_name_81(Vec *out) {
+    out->x = 0.0f;
+    out->y = 0.0f;
+    out->z = 1.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB7D8_name_81);
 
