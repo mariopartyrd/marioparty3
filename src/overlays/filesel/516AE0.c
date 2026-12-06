@@ -112,6 +112,8 @@ typedef struct FileselObjEntry {
 } FileselObjEntry; // sizeof 0x24
 extern FileselObjEntry D_80114508_filesel[];
 
+extern u8 D_80114490_filesel[0x20];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -811,7 +813,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010B528_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010B554_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010B598_filesel);
+void func_8010B598_filesel(void *dst) {
+    bzero(dst, 0x20);
+    bcopy(D_80114490_filesel, dst, 0x20);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010B5D4_filesel);
 
