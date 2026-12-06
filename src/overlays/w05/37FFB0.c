@@ -96,6 +96,51 @@ typedef struct UnkChillyWaters {
     char unk_1E[2];
 } UnkChillyWaters; // sizeof 0x20
 
+typedef struct {
+    /* 0x00 */ Object *obj1;
+    /* 0x04 */ Object *obj2;
+    /* 0x08 */ s32 state;
+    /* 0x0C */ s32 flag;
+} ModelAnimWork;
+
+typedef struct {
+    /* 0x00 */ Vec unk00;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ Object *model;
+    /* 0x1C */ u16 unk1C;
+} ModelFadeWork;
+
+typedef struct {
+    u8 unk[4];
+} Unk4Bytes;
+
+typedef struct ChanceTable {
+    /* 0x00 */ s32 entries[4];
+} ChanceTable; // size 0x10
+
+typedef struct StarChaseWork {
+    /* 0x00 */ Vec dir;
+    /* 0x0C */ char pad0C[4];
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ char pad1C[4];
+    /* 0x20 */ ChanceTable chaseChanceA;
+    /* 0x30 */ ChanceTable chaseChanceB;
+    /* 0x40 */ ChanceTable eventTableA;
+    /* 0x50 */ ChanceTable eventTableB;
+} StarChaseWork; // size 0x60
+
+typedef struct WarpBlockSwapWork {
+    /* 0x00 */ s16 startX;
+    /* 0x02 */ s16 startY;
+    /* 0x04 */ s16 endX;
+    /* 0x06 */ s16 endY;
+    /* 0x08 */ s16 duration;
+    /* 0x0A */ s16 spriteGroup;
+} WarpBlockSwapWork;
+void func_8010EE9C_w05(void);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -680,7 +725,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010ECDC_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010EE9C_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010F100_w05);
+Process *func_8010F100_w05(s32 spriteGroup, s16 startX, s16 startY, s16 endX, s16 endY,
+                           s16 duration) {
+    Process *process;
+    WarpBlockSwapWork *work;
+
+    process = omAddPrcObj(func_8010EE9C_w05, 0x4002, 0, 0x40);
+    work = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = work;
+    work->startX = startX;
+    work->startY = startY;
+    work->endX = endX;
+    work->endY = endY;
+    if (duration == -1) {
+        duration = 25;
+    }
+    work->duration = duration;
+    work->spriteGroup = spriteGroup;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010F1D0_w05);
 
