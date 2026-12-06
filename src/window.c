@@ -394,7 +394,16 @@ s16 func_8006014C_main(s32 winId) {
     return D_800CC69C_main[winId].unk_31;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_80060174_main);
+void func_80060174_main(u8 *src, u8 *dst) {
+    while (*src != 0) {
+        if (*src == '\n') {
+            src++;
+        } else {
+            *dst++ = *src++;
+        }
+    }
+    *dst = *src;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_800601BC_main);
 
