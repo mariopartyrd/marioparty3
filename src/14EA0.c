@@ -152,7 +152,17 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_80016FB4_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017128_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017320_main);
+typedef struct UnkStruct_80017320 {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+} UnkStruct_80017320;
+
+void func_80017320_main(UnkStruct_80017320 *arg0) {
+    HuMemMemoryFreePerm(arg0->unk08);
+    HuMemMemoryFreePerm(arg0->unk04);
+    HuMemMemoryFreePerm(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017358_main);
 

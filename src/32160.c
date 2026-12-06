@@ -5,7 +5,8 @@ typedef struct UnkStruct_800D1714 {
     /* 0x02 */ s16 unk2;
     /* 0x04 */ s16 unk4;
     /* 0x06 */ s16 unk6;
-    /* 0x08 */ char unk8[3];
+    /* 0x08 */ char unk8[2];
+    /* 0x0A */ u8 unkA;
     /* 0x0B */ u8 unkB;
 } UnkStruct_800D1714; // size: 0xC
 
