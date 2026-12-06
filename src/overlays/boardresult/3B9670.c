@@ -36,6 +36,9 @@ void func_80109754_boardresult(void);
 
 extern s32 D_8010E910_boardresult[6];
 
+void func_8010BAD8_boardresult();
+void func_80007EC0_main(s32);
+
 void func_801059A0_boardresult(void) {
     s32 i;
     u32 j;
@@ -174,7 +177,13 @@ void func_8010BA98_boardresult(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010BAD8_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010BBF0_boardresult);
+void func_8010BBF0_boardresult(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeCreateOut(2, 20);
+        func_80007EC0_main(40);
+        obj->func = func_8010BAD8_boardresult;
+    }
+}
 
 void func_8010BC3C_boardresult(void) {
     func_800D7EB8_name_81();
