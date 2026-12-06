@@ -19,7 +19,7 @@ typedef struct TextWindow {
     /* 0x018 */ s16 unk_18;
     /* 0x01A */ s16 unk_1A;
     /* 0x01C */ char pad1C[4];                      /* maybe part of unk_1A[3]? */
-    /* 0x020 */ s8 unk20;                           /* inferred */
+    /* 0x020 */ u8 unk20;
     /* 0x021 */ char pad21[1];
     /* 0x022 */ s8 unk22;
     /* 0x023 */ s8 unk23;

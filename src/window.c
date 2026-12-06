@@ -373,7 +373,20 @@ void func_8005DD54_main(TextWindow *window) {
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005DDDC_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005E0C0_main);
+s16 func_8005E0C0_main(s16 id) {
+    s16 cur;
+    s16 flags = 0;
+
+    if (id != -1) {
+        return D_800CC69C_main[id].unk20;
+    }
+    cur = D_800CC69C_main[0].unk64;
+    while (D_800CC69C_main[cur].unk64 != -1) {
+        flags |= D_800CC69C_main[cur].unk20;
+        cur = D_800CC69C_main[cur].unk64;
+    }
+    return flags;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005E1A8_main);
 
