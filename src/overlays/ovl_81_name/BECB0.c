@@ -7,6 +7,10 @@ s16 func_800EBA50_name_81(s16 arg0, f32 arg1);
 UnkBoard2 *func_800D6EC8_name_81(UnkEA790Struct *arg0, s16 arg1);
 f32 func_800D7CEC_name_81(Vec *vec_1, Vec *vec_2);
 
+static void func_800D6EE0_name_81(void);
+static void func_800D7280_name_81(void);
+GW_PLAYER *MBDGetPlayerStruct(s32 playerNo);
+
 void func_800D6EE0_name_81(void) {
     s32 mesg;
     s32 ret;
@@ -177,7 +181,28 @@ void func_800D7280_name_81(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D742C_name_81);
+s32 func_800D742C_name_81(UnkEA790Struct *arg0, s16 playerNo, s32 arg2) {
+    GW_PLAYER *player;
+    Process *proc;
+
+    if (arg0->proc == NULL) {
+        proc = omAddPrcObj(func_800D6EE0_name_81, 0xEFFF, 0x1000, 0);
+        arg0->proc = proc;
+        proc->user_data = arg0;
+        osCreateMesgQueue(&arg0->unk10, &arg0->unk28, 0x10);
+        arg0->unk_00 = arg2 | arg0->unk_00;
+        player = MBDGetPlayerStruct(playerNo);
+        if (player->stat & 1) {
+            arg0->unk_00 |= 1;
+            func_800D7250_name_81(arg0, -1);
+        } else {
+            arg0->unkE = player->pad;
+            omAddPrcObj(func_800D7280_name_81, 0xEFFF, 0x1000, 0)->user_data = arg0;
+        }
+        return player->stat & 1;
+    }
+    return -1;
+}
 
 s32 func_800D7518_name_81(UnkEA790Struct *arg0) {
     if (arg0->proc != NULL) {
