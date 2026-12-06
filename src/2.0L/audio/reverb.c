@@ -93,7 +93,40 @@ s32 func_800762C8_main(void *filter, s32 paramID, void *param) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/reverb", func_800764B8_main);
+Acmd *func_800764B8_main(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *cmdptr) {
+    Acmd *ptr = cmdptr;
+    s32 ratio, count, rbuff = 0x280;
+    s16 *out_ptr;
+    f32 fincount, fratio, delta;
+    s32 ramalign = 0, length;
+
+    if (d->rs) {
+        length = d->output - d->input;
+        delta = func_80076A4C_main(d, incount);
+        delta /= length;
+        delta = (s32)(delta * 32768.0f);
+        delta = delta / 32768.0f;
+        fratio = 1.0 - delta;
+        fincount = d->rs->delta + (fratio * (f32)incount);
+        count = (s32)fincount;
+        d->rs->delta = fincount - (f32)count;
+
+        out_ptr = r->input + (d->rsdelta - d->output);
+        ramalign = ((s32)out_ptr & 0x7) >> 1;
+        ptr = func_800766D0_main(r, out_ptr - ramalign, rbuff, count + ramalign, ptr);
+
+        aSetBuffer(ptr++, 0, rbuff + (ramalign << 1), buff, incount << 1);
+        ratio = (s32)(fratio * 32768.0f);
+        aResample(ptr++, d->rs->first, ratio, osVirtualToPhysical(d->rs->state));
+        d->rs->first = 0;
+        d->rsdelta += count - incount;
+    } else {
+        out_ptr = r->input - d->output;
+        ptr = func_800766D0_main(r, out_ptr, buff, incount, ptr);
+    }
+
+    return ptr;
+}
 
 Acmd *func_800766D0_main(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *cmdptr) {
     Acmd *ptr = cmdptr;
