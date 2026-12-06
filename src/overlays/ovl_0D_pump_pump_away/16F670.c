@@ -91,6 +91,8 @@ typedef struct PumpPumpAwaySlot {
 
 extern PumpPumpAwaySlot D_801117C0_pump_pump_away[2];
 
+extern PumpPumpAwaySlot D_801117E0_pump_pump_away[20];
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -521,7 +523,18 @@ void func_801107C4_pump_pump_away(void) {
     D_80113520_pump_pump_away = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801107E4_pump_pump_away);
+void func_801107E4_pump_pump_away(void) {
+    PumpPumpAwaySlot *slot;
+    s32 i;
+
+    for (i = 0; i < 20; i++) {
+        slot = &D_801117E0_pump_pump_away[i];
+        slot->unk_00 = -1;
+        slot->unk_04 = 0;
+        slot->unk_08 = 0;
+        slot->unk_0C = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110824_pump_pump_away);
 
