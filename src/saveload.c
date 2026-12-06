@@ -1,6 +1,8 @@
 #include "common.h"
 
 extern u8 D_800A1E81_main;
+extern u8 D_800D09A8_main;
+s32 ReadEepromCommonBuf(u8 *buf);
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_8004FCF0_main);
 
@@ -36,7 +38,9 @@ INCLUDE_ASM("asm/nonmatchings/saveload", func_80050974_main);
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_80050ABC_main);
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_80050CDC_main);
+void func_80050CDC_main(void) {
+    ReadEepromCommonBuf(&D_800D09A8_main);
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_80050CFC_main);
 
