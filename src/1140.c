@@ -77,6 +77,7 @@ typedef struct {
     /* 0x26 */ s16 unk26;
 } UnkAudioConfig;
 extern s32 D_800A975C_main;
+s32 func_8000332C_main(s32, s32);
 typedef struct {
     /* 0x00 */ s32 unk00;
     /* 0x04 */ s32 unk04;
@@ -552,7 +553,9 @@ f32 func_800032CC_main(u8 arg0) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80003310_main);
+s32 func_80003310_main(s32 arg0) {
+    return func_8000332C_main(arg0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_8000332C_main);
 
