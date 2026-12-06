@@ -421,7 +421,17 @@ s32 func_8010A944_w05(s32 arg0) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010A9CC_w05);
+s32 func_8010A9CC_w05(void) {
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        if (D_8011EA00_w05[D_80120824_w05]
+                          [D_80120828_w05][i] == -1) {
+            break;
+        }
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010AA34_w05);
 
