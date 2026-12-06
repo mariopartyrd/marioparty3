@@ -24,7 +24,10 @@ extern UnkOption1C D_801147F0_option[];
 typedef struct UnkOption2C {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
-    /* 0x04 */ char unk_04[0x28];
+    /* 0x04 */ char unk_04[0xC];
+    /* 0x10 */ Vec scale;
+    /* 0x1C */ Vec rot;
+    /* 0x28 */ char unk_28[4];
 } UnkOption2C; // sizeof 0x2C
 
 extern UnkOption2C D_80114F70_option[];
@@ -105,6 +108,8 @@ void func_801106B4_option(s32, s32);
 
 void func_80110358_option(void);
 void func_80110298_option(s32);
+
+void func_8000BB54_main(u16);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
@@ -415,7 +420,9 @@ void func_80110440_option(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011046C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801104A4_option);
+void func_801104A4_option(s32 arg0) {
+    func_8000BB54_main(D_801147F0_option[arg0].unk_00);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801104D4_option);
 
