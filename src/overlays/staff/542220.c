@@ -58,7 +58,13 @@ void func_8010601C_staff(void) {
     D_8011053C_staff = func_80105F48_staff(D_8011053C_staff);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80106044_staff);
+u32 func_80106044_staff(u32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_80105F48_staff(D_8011053C_staff);
+    D_8011053C_staff = temp_v0;
+    return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010609C_staff);
 
