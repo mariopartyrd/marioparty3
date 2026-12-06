@@ -44,6 +44,9 @@ typedef struct CoconutConkWork {
 } CoconutConkWork; // sizeof 0x84
 extern CoconutConkWork D_8010B4B0_curtain_call[50];
 
+extern omObjData *D_8010BA5C_curtain_call;
+void func_80108F28_curtain_call(omObjData *);
+
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
 }
@@ -189,7 +192,9 @@ void func_80108EF8_curtain_call(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80108F28_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801090FC_curtain_call);
+void func_801090FC_curtain_call(void) {
+    D_8010BA5C_curtain_call = omAddObj(600, 3, 2, -1, func_80108F28_curtain_call);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80109138_curtain_call);
 
