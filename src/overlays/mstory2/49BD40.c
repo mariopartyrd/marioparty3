@@ -4,6 +4,7 @@ extern s32 D_8011B94C_mstory2;
 extern s16 D_8011B946_mstory2;
 extern u16 D_8011C646_mstory2;
 extern s16 D_8011C644_mstory2;
+extern s16 D_8011C648_mstory2;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801059A0_mstory2);
 
@@ -70,7 +71,13 @@ void func_8010620C_mstory2(void) {
     func_8000BB94_main(D_8011C646_mstory2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8010622C_mstory2);
+void func_8010622C_mstory2(void) {
+    HuAudFXPlay(0x216);
+    func_8001C814_main(D_8011C648_mstory2, 4, 0);
+    func_8001C814_main(D_8011C648_mstory2, 1, 0);
+    func_8001C6A8_main((s32)D_8011C648_mstory2, 0.0f);
+    func_8001C92C_main(D_8011C648_mstory2, 2.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80106290_mstory2);
 
