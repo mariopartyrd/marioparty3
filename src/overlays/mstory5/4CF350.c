@@ -49,6 +49,10 @@ extern Vec D_80114EC4_mstory5;
 extern void (*D_801153A4_mstory5)(void);
 void func_80110200_mstory5(void);
 
+extern Vec D_80115134_mstory5;
+extern void (*D_80115434_mstory5)(void);
+void func_80110200_mstory5(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -655,7 +659,10 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801150BC_mstory5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80113B6C_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80113CF8_mstory5);
+void func_80113CF8_mstory5(omObjData *arg0) {
+    func_80107080_mstory5(arg0, &D_80115134_mstory5, 20);
+    D_80115434_mstory5 = func_80110200_mstory5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80113D2C_mstory5);
 
