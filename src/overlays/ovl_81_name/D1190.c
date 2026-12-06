@@ -16,6 +16,9 @@ extern u16 D_801050FE_name_81;
 extern u16 D_801050A2_name_81;
 extern u8 (*D_80101064_name_81)[SPACES_MAX];
 
+extern u16 D_801050A2_name_81;
+static s16 func_800E9ECC_name_81(s16 arg0, s16 arg1);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9468_name_81);
@@ -86,7 +89,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9ECC_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9F4C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA010_name_81);
+s32 func_800EA010_name_81(s16 arg0, s8 *arg1, s8 *arg2) {
+    s16 link;
+    s32 i;
+
+    for (i = 0; i < D_801050A2_name_81; i++) {
+        if (*arg1 == i) {
+            continue;
+        }
+
+        link = func_800E9ECC_name_81(arg0, i);
+        if (link != -1) {
+            *arg1 = i;
+            *arg2 = link;
+            return 0;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA0C0_name_81);
 
