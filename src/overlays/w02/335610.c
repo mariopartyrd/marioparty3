@@ -703,7 +703,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801088EC_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801089C0_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108A20_w02);
+s32 func_80108A20_w02(void) {
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        count += (GwSystem.boardData.halfWordBytes[0] >> i) & 1;
+    }
+    return count >= 3;
+}
 
 void func_80108A58_w02(void) {
     MBMoveNextMasuSet(-1, 0, 0xF);
