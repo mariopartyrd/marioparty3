@@ -234,7 +234,19 @@ void func_8005BB18_main(s16 arg0, f32 x, f32 y) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005BBC0_main);
+void func_8005BBC0_main(s16 id, f32 x, f32 y) {
+    TextWindow *window = &D_800CC69C_main[id];
+    s16 i;
+
+    window->unkEC = x;
+    window->unkF0 = y;
+    for (i = 0; i < 4; i++) {
+        HuSprScaleSet(window->unk_6C, i, x, y);
+    }
+    for (i = 12; i < 22; i++) {
+        HuSprScaleSet(window->unk_6C, i, x, y);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005BCA4_main);
 
