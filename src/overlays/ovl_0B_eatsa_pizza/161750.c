@@ -7,7 +7,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801059A0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105AF4_eatsa_pizza);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105BE4_eatsa_pizza);
+void func_80105BE4_eatsa_pizza(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
+    out->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0];
+    out->y = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1];
+    out->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105C64_eatsa_pizza);
 
