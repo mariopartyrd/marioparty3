@@ -26,6 +26,8 @@ void func_8010DDC4_w03(void);
 
 void func_80112D60_w03(void);
 
+void func_80108734_w03(void);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -241,7 +243,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010866C_w03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80108734_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801087E4_w03);
+void func_801087E4_w03(s32 arg0) {
+    Process *process = omAddPrcObj(func_80108734_w03, 0x1000, 0, 0);
+
+    process->user_data = (void *)arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80108820_w03);
 
