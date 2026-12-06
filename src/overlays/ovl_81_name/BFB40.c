@@ -12,6 +12,9 @@ void func_800D96F4_name_81(void);
 void func_800EB708_name_81(Vec *arg0, Vec *arg1, Vec *arg2);
 f32 func_800D76D0_name_81(Vec *arg0);
 
+extern s16 D_801029C4_name_81;
+extern s16 D_80105624_name_81;
+
 void func_800D7D70_name_81(void) {
     s32 i;
 
@@ -38,7 +41,14 @@ s16 func_800D7E68_name_81(s16 arg0) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7EB8_name_81);
+void func_800D7EB8_name_81(void) {
+    D_801029C0_name_81 = NULL;
+    D_801029C4_name_81 = 0;
+    D_80105624_name_81 = 1;
+    func_800D7D70_name_81();
+    func_800D87DC_name_81(100.0f);
+    func_800D85A8_name_81(1.0f);
+}
 
 void func_800D7F0C_name_81(void) {
     if (D_801029C0_name_81 != NULL) {
