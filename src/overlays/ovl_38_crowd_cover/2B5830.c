@@ -5,7 +5,9 @@ extern u32 D_8010C800_crowd_cover;
 void func_80107E40_crowd_cover(omObjData *);
 
 typedef struct MgEntityWork {
-    /* 0x00 */ char unk_00[0x14];
+    /* 0x00 */ char unk_00[4];
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ char unk_08[0xC];
     /* 0x14 */ s32 unk_14;
     /* 0x18 */ char unk_18[2];
     /* 0x1A */ u8 unk_1A;
@@ -267,7 +269,15 @@ MgEntityWork *func_8010B0BC_crowd_cover(s16 id) {
     return &D_8010D8EC_crowd_cover[id];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B0FC_crowd_cover);
+void *func_8010B0FC_crowd_cover(s16 id) {
+    MgEntityWork *work;
+
+    if (id == -1) {
+        return NULL;
+    }
+    work = &D_8010D8EC_crowd_cover[id];
+    return work->unk_04;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B140_crowd_cover);
 
