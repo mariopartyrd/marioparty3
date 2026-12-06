@@ -122,6 +122,10 @@ extern s16 D_80119CD0_duel04;
 extern s16 D_80119CD2_duel04;
 SpaceData *MBDMasuGet(s16);
 
+extern s16 D_80119CD8_duel04;
+extern s16 D_80119CDA_duel04;
+SpaceData *MBDMasuGet(s16);
+
 void func_801059D0_duel04(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -383,7 +387,21 @@ void func_8010E308_duel04(void) {
     func_8001C92C_main(D_8011B508_duel04->omObj1->model[0], 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010E358_duel04);
+void func_8010E358_duel04(void) {
+    Object *obj;
+    SpaceData *start;
+    SpaceData *end;
+
+    obj = func_800D8010_name_81(0x33, 0);
+    func_800D8944_name_81(obj);
+    D_8011B510_duel04 = obj;
+    obj->flags |= 2;
+    func_8001C814_main(obj->omObj1->model[0], 2, 1);
+    start = MBDMasuGet(D_80119CD8_duel04);
+    end = MBDMasuGet(D_80119CDA_duel04);
+    HuVecCopy3F(&obj->coords, &start->coords);
+    func_800EB708_name_81((s32)&start->coords, (s32)&end->coords, &obj->rot);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010E408_duel04);
 
