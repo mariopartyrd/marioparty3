@@ -1,5 +1,7 @@
 #include "common.h"
 
+void _bnkfPatchBank(ALBank *bank, s32 offset, s32 table);
+
 void _bnkfPatchInst(ALInstrument *inst, s32 offset, s32 table);
 
 void _bnkfPatchSound(ALSound *s, s32 offset, s32 table);
@@ -14,7 +16,22 @@ void alSeqFileNew(ALSeqFile *file, u8 *base) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/bnkf", alBnkfNew);
+void alBnkfNew(ALBankFile *file, u8 *table) {
+    s32 offset = (s32)file;
+    s32 woffset = (s32)table;
+    s32 i;
+
+    if (file->revision != AL_BANK_VERSION) {
+        return;
+    }
+
+    for (i = 0; i < file->bankCount; i++) {
+        file->bankArray[i] = (ALBank *)((u8 *)file->bankArray[i] + offset);
+        if (file->bankArray[i]) {
+            _bnkfPatchBank(file->bankArray[i], offset, woffset);
+        }
+    }
+}
 
 void _bnkfPatchBank(ALBank *bank, s32 offset, s32 table) {
     s32 i;
