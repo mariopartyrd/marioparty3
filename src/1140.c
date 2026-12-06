@@ -547,7 +547,28 @@ void func_80003B70_main(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80003BF4_main);
+typedef struct UnkChlInfo {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 program;
+    /* 0x08 */ s32 vol;
+    /* 0x0C */ s32 pan;
+    /* 0x10 */ s32 fxMix;
+} UnkChlInfo;
+
+void func_80003BF4_main(s32 arg0, s32 chan, UnkChlInfo *info) {
+    UnkSeq *seq = func_800025B4_main();
+    UnkSeqEntry *entry;
+
+    if (seq != NULL) {
+        entry = &seq->unk00[arg0];
+        if (entry->unk20 == 4) {
+            info->program = alCSPGetChlProgram((ALCSPlayer *)entry->unk00, chan);
+            info->vol = alCSPGetChlVol((ALCSPlayer *)entry->unk00, chan);
+            info->pan = alCSPGetChlPan((ALCSPlayer *)entry->unk00, chan);
+            info->fxMix = alCSPGetChlFXMix((ALCSPlayer *)entry->unk00, chan);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80003CB8_main);
 
