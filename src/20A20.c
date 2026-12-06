@@ -18,7 +18,20 @@ f32 func_800202A8_main(f32 angle) {
     return angle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_800202FC_main);
+s32 func_800202FC_main(Vec *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+    f32 len = HuSqrtf(x * x + y * y + z * z);
+
+    if (len == 0.0f) {
+        return 0;
+    }
+    v->x /= len;
+    v->y /= len;
+    v->z /= len;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_8002038C_main);
 
