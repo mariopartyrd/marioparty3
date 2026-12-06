@@ -11,6 +11,11 @@ void func_800F26E8_shared_board(void);
 void func_800EE700_shared_board(void);
 void func_800F2A20_shared_board(void);
 
+void func_800F2A34_shared_board(void);
+void func_800EE740_shared_board(void);
+void func_800F27C4_shared_board(void);
+void MBModelClose(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801059A0_opboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80105AE0_opboard);
@@ -61,7 +66,12 @@ void func_80108C58_opboard(void) {
     func_800F2A20_shared_board();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108C8C_opboard);
+void func_80108C8C_opboard(void) {
+    func_800F2A34_shared_board();
+    func_800EE740_shared_board();
+    func_800F27C4_shared_board();
+    MBModelClose();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/opboard/3CA800", D_80108F80_opboard);
 
