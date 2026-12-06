@@ -577,7 +577,14 @@ void func_801106E8_option(s32 arg0, u16 arg1, u16 arg2) {
     func_8000BD94_main(D_801147F0_option[arg0].unk_00, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110754_option);
+void func_80110754_option(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        D_80114F70_option[i].unk_00 = -1;
+        D_80114F70_option[i].unk_02 = -1;
+    }
+}
 
 void func_801107A0_option(s32 arg0, s32 arg1, s32 arg2) {
     s16 model = func_8000B108_main(arg1, arg2);
