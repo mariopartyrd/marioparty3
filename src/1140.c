@@ -391,7 +391,35 @@ void func_80001B44_main(UnkStruct_80001B44 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80001BEC_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80001D20_main);
+void func_80001D20_main(UnkStruct_80001348 *arg0) {
+    s32 vol;
+
+    if (arg0->unk28 > 0) {
+        arg0->unk28--;
+        if (arg0->unk28 != 0) {
+            vol = (arg0->unk24 * arg0->unk28) >> 24;
+            if (vol != arg0->unk2C) {
+                arg0->unk2C = vol;
+                alSeqpSetVol(arg0->seqp, func_8000113C_main(func_800012C4_main((UnkStruct_800012C4 *)arg0)));
+            }
+        } else {
+            alSeqpStop(arg0->seqp);
+            arg0->unk20 = 1;
+        }
+    }
+    if (arg0->unk28 < 0) {
+        arg0->unk28++;
+        if (arg0->unk28 != 0) {
+            vol = 0x7F - ((-arg0->unk28 * arg0->unk24) >> 24);
+        } else {
+            vol = 0x7F;
+        }
+        if (vol != arg0->unk2C) {
+            arg0->unk2C = vol;
+            alSeqpSetVol(arg0->seqp, func_8000113C_main(func_800012C4_main((UnkStruct_800012C4 *)arg0)));
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80001E10_main);
 
