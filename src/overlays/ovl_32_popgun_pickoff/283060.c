@@ -3,7 +3,9 @@
 extern u32 D_8010C5F4_popgun_pickoff;
 
 typedef struct MgEntityWork {
-    /* 0x00 */ char unk_00[0x14];
+    /* 0x00 */ char unk_00[4];
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ char unk_08[0xC];
     /* 0x14 */ s32 unk_14;
     /* 0x18 */ char unk_18[2];
     /* 0x1A */ u8 unk_1A;
@@ -183,7 +185,15 @@ MgEntityWork *func_8010AFB4_popgun_pickoff(s16 id) {
     return &D_8010DDD8_popgun_pickoff[id];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010AFF4_popgun_pickoff);
+void *func_8010AFF4_popgun_pickoff(s16 id) {
+    MgEntityWork *work;
+
+    if (id == -1) {
+        return NULL;
+    }
+    work = &D_8010DDD8_popgun_pickoff[id];
+    return work->unk_04;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B038_popgun_pickoff);
 
