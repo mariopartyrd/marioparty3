@@ -63,6 +63,20 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_80078334_main);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_8007837C_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_800783C8_main);
+s32 func_800783C8_main(ALSynth *drvr, ALPlayer **client) {
+    ALMicroTime delta = 0x7FFFFFFF;
+    ALPlayer *cl;
+
+    *client = NULL;
+
+    for (cl = drvr->head; cl != NULL; cl = cl->next) {
+        if ((cl->samplesLeft - drvr->curSamples) < delta) {
+            *client = cl;
+            delta = cl->samplesLeft - drvr->curSamples;
+        }
+    }
+
+    return (*client)->samplesLeft;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/2.0L/audio/synthesizer", D_800A8518_main);
