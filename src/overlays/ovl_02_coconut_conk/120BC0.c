@@ -31,7 +31,16 @@ void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801059BC_coconut_conk);
+f32 func_801059BC_coconut_conk(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80105A3C_coconut_conk);
 
