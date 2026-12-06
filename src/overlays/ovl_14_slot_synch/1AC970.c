@@ -3,7 +3,9 @@
 typedef struct UnkSlotSynch20 {
     /* 0x00 */ char unk_00[0x12];
     /* 0x12 */ s16 unk_12;
-    /* 0x14 */ char unk_14[0xC];
+    /* 0x14 */ char unk_14[2];
+    /* 0x16 */ u16 unk_16;
+    /* 0x18 */ char unk_18[8];
 } UnkSlotSynch20; // sizeof 0x20
 
 typedef struct UnkSlotSynch10 {
@@ -34,7 +36,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106560_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106878_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106CCC_slot_synch);
+void func_80106CCC_slot_synch(s16 arg0, s32 arg1) {
+    UnkSlotSynch20 *temp = &D_8010DF5C_slot_synch[arg0];
+
+    temp->unk_16 += arg1;
+}
 
 s16 func_80106CF0_slot_synch(s16 arg0) {
     UnkSlotSynch20 *temp = &D_8010DF5C_slot_synch[arg0];
