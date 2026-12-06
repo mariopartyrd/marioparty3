@@ -56,7 +56,13 @@ void func_80109050_opduel(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801090AC_opduel);
+void func_801090AC_opduel(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeCreateOut(2, 20);
+        HuAudSeqFadeOut(60);
+        obj->func = (void *)func_80109050_opduel;
+    }
+}
 
 void func_801090F8_opduel(void) {
     func_800D7EB8_name_81();
