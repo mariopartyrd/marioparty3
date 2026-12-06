@@ -82,7 +82,19 @@ void func_8004B760_main(s32 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 
 INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004B7B0_main);
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004B904_main);
+extern UnkStruct_800D6A78 D_800CD2A8_main[4];
+void func_8004B984_main(u8, s32, s32, s32, f32, s32, s32);
+
+void func_8004B904_main(u8 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, s32 arg6) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        D_800CD2A8_main[i].unk0 = 0;
+        D_800CD2A8_main[i].unk4 = 1.0f;
+        D_800CD2A8_main[i].unk8 = 0;
+    }
+    func_8004B984_main(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+}
 
 INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004B984_main);
 
