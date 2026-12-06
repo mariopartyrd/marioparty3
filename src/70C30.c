@@ -119,7 +119,16 @@ INCLUDE_ASM("asm/nonmatchings/70C30", func_80071438_main);
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_800714E4_main);
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_80071548_main);
+void func_80071548_main(N_ALSeqPlayer *seqp, s32 chan) {
+    seqp->chanState[chan].fxId = AL_FX_NONE;
+    seqp->chanState[chan].fxmix = AL_DEFAULT_FXMIX;
+    seqp->chanState[chan].pan = AL_PAN_CENTER;
+    seqp->chanState[chan].vol = AL_VOL_FULL;
+    seqp->chanState[chan].priority = AL_DEFAULT_PRIORITY;
+    seqp->chanState[chan].sustain = 0;
+    seqp->chanState[chan].bendRange = 200;
+    seqp->chanState[chan].pitchBend = 1.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_800715C8_main);
 
