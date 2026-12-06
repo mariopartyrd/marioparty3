@@ -250,7 +250,12 @@ void func_8010C2EC_snowball_summit(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C328_snowball_summit);
+void func_8010C328_snowball_summit(omObjData *obj) {
+    if (GMesStatGet() & 2) {
+        D_8010F88C_snowball_summit = 20;
+        obj->func = func_8010C2EC_snowball_summit;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C36C_snowball_summit);
 
