@@ -10,6 +10,13 @@ typedef struct unk_80109EBC {
 
 void func_801059BC_baby_bowser_broadside(void);
 
+void func_80107140_opening(s32, s32, s32, s32, s32);
+
+void func_801110C0_option(s32, s32, s32, s32, s32);
+
+void func_8010A2C4_baby_bowser_broadside(s32);
+void func_8010F250_baby_bowser_broadside(s32);
+
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
 }
@@ -35,7 +42,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801062C4_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80106E40_baby_bowser_broadside);
+void func_80106E40_baby_bowser_broadside(s32 arg0) {
+    func_8010A2C4_baby_bowser_broadside(2);
+    func_8010F250_baby_bowser_broadside(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80106E70_baby_bowser_broadside);
 
