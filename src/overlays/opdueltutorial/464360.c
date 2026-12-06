@@ -96,7 +96,12 @@ void func_801087B4_opdueltutorial(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80108810_opdueltutorial);
+void func_80108810_opdueltutorial(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeCreateOut(2, 20);
+        obj->func = (void *)func_801087B4_opdueltutorial;
+    }
+}
 
 void func_80108854_opdueltutorial(void) {
     func_800D7EB8_name_81();
