@@ -4,7 +4,11 @@ extern u8 D_8010AA6E_slapdown;
 extern s16 D_8010AA52_slapdown;
 extern void *D_8010AA9C_slapdown;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801059A0_slapdown);
+void func_8010A550_slapdown(void);
+
+void func_801059A0_slapdown(void) {
+    func_8010A550_slapdown();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801059BC_slapdown);
 
