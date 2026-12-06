@@ -172,7 +172,18 @@ s16 func_801071E8_filesel(s32 arg0, s16 arg1, s16 arg2) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801072B4_filesel);
+s16 func_801072B4_filesel(s32 arg0, s16 arg1, s16 arg2) {
+    s16 temp_v0;
+
+    temp_v0 = func_80060880_main((s32)arg1, (s32)arg2, 0x14);
+    func_8005C060_main(temp_v0, 2, 0xFF, 0x40, 0x40);
+    func_8005C060_main(temp_v0, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(temp_v0, 6, 0xFF, 0xFF, 0x40);
+    func_80060C14_main(temp_v0, 0);
+    func_8005FE54_main(temp_v0, 1);
+    func_8005B43C_main(temp_v0, arg0, -1, -1);
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80107380_filesel);
 
