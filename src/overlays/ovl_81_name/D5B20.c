@@ -56,6 +56,8 @@ static s32 func_800F2090_name_81(s32 arg0);
 
 extern u32 *D_80101494_name_81[];
 
+Process *func_800EDEC4_name_81(s32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -64,7 +66,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDE1C_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDEC4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDF48_name_81);
+void func_800EDF48_name_81(void) {
+    D_801011F4_name_81 = func_800EDEC4_name_81(D_801011F0_name_81, 5.0f, 2.0f);
+}
 
 void func_800EDF78_name_81(void) {
     if (D_801011F4_name_81 != NULL) {
