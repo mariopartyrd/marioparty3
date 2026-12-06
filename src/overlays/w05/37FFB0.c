@@ -25,6 +25,8 @@ void func_80107170_w05(void);
 extern s32 D_801207A4_w05;
 extern s32 D_801207A8_w05;
 
+void func_8010782C_w05(void);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -159,7 +161,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010782C_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107B90_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107C14_w05);
+void func_80107C14_w05(void) {
+    Hu3DCamInit(1U);
+    func_8010782C_w05();
+    MBStart(1U);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107C40_w05);
 
