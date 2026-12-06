@@ -117,7 +117,14 @@ ALPan func_800713F4_main(N_ALVoiceState *vs, N_ALSeqPlayer *seqp) {
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_80071438_main);
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_800714E4_main);
+void func_800714E4_main(N_ALSeqPlayer *seqp) {
+    int i;
+
+    for (i = 0; i < seqp->maxChannels; i++) {
+        seqp->chanState[i].instrument = 0;
+        func_80071548_main(seqp, i);
+    }
+}
 
 void func_80071548_main(N_ALSeqPlayer *seqp, s32 chan) {
     seqp->chanState[chan].fxId = AL_FX_NONE;
