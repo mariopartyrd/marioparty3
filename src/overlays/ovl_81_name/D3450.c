@@ -30,7 +30,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB8B0_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB984_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB9D4_name_81);
+s16 func_800EB9D4_name_81(s8 arg0) {
+    u8 randByte = rand8();
+    s32 chance = arg0;
+    return (randByte * 99 >> 8) < chance;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBA1C_name_81);
 
