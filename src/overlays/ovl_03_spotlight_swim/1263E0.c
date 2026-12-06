@@ -44,6 +44,9 @@ typedef struct CoconutConkWork {
 } CoconutConkWork; // sizeof 0x84
 extern CoconutConkWork D_8010D480_spotlight_swim[50];
 
+extern omObjData *D_8010D504_spotlight_swim;
+void func_80106350_spotlight_swim(omObjData *);
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -132,7 +135,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106350_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_801063E4_spotlight_swim);
+void func_801063E4_spotlight_swim(void) {
+    D_8010D504_spotlight_swim = omAddObj(600, 1, 0, -1, func_80106350_spotlight_swim);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106420_spotlight_swim);
 
