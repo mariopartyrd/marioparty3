@@ -277,7 +277,11 @@ void func_8010DEE4_staff(UnkStaff_2 *arg0, f32 x, f32 y, f32 z) {
     arg0->unk_0C.z = z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DEF4_staff);
+void func_8010DEF4_staff(UnkStaff_2 *arg0, f32 x, f32 y, f32 z) {
+    arg0->unk_18.x = x;
+    arg0->unk_18.y = y;
+    arg0->unk_18.z = z;
+}
 
 void func_8010DF04_staff(UnkStaff_2 *arg0, s16 arg1) {
     arg0->unk_0A = arg1;
