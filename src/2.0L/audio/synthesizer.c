@@ -1,30 +1,55 @@
 #include "common.h"
+#include "PR/synthInternals.h"
+
+s32 func_800783C8_main(ALSynth *drvr, ALPlayer **client);
+void func_800782A0_main(ALSynth *drvr);
+s32 func_80078334_main(ALSynth *synth, s32 micros);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", alSynNew);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_800780AC_main);
+Acmd *func_800780AC_main(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen) {
+    ALPlayer *client;
+    ALFilter *output;
+    ALSynth *drvr = &alGlobals->drvr;
+    s16 tmp = 0;
+    Acmd *cmdlEnd = cmdList;
+    Acmd *cmdPtr;
+    s32 nOut;
+    s16 *lOutBuf = outBuf;
 
-typedef struct ALParam_s {
-    /* 0x00 */ struct ALParam_s *next;
-    /* 0x04 */ s32 delta;
-    /* 0x08 */ s16 type;
-    /* 0x0C */ union {
-        f32 f;
-        s32 i;
-    } data;
-    /* 0x10 */ union {
-        f32 f;
-        s32 i;
-    } moredata;
-    /* 0x14 */ union {
-        f32 f;
-        s32 i;
-    } stillmoredata;
-    /* 0x18 */ union {
-        f32 f;
-        s32 i;
-    } yetstillmoredata;
-} ALParam;
+    if (drvr->head == NULL) {
+        *cmdLen = 0;
+        return cmdList;
+    }
+
+    for (drvr->paramSamples = func_800783C8_main(drvr, &client); drvr->paramSamples - drvr->curSamples < outLen;
+         drvr->paramSamples = func_800783C8_main(drvr, &client)) {
+        drvr->paramSamples &= ~0xF;
+        client->samplesLeft += func_80078334_main(drvr, (*client->handler)(client));
+    }
+
+    drvr->paramSamples &= ~0xF;
+
+    while (outLen > 0) {
+        nOut = MIN(drvr->maxOutSamples, outLen);
+
+        cmdPtr = cmdlEnd;
+        aSegment(cmdPtr++, 0, 0);
+        output = drvr->outputFilter;
+        (*output->setParam)(output, AL_FILTER_SET_DRAM, lOutBuf);
+        cmdlEnd = (*output->handler)(output, &tmp, nOut, drvr->curSamples, cmdPtr);
+
+        outLen -= nOut;
+        lOutBuf += nOut << 1;
+        drvr->curSamples += nOut;
+    }
+
+    *cmdLen = (s32)(cmdlEnd - cmdList);
+
+    func_800782A0_main(drvr);
+
+    return cmdlEnd;
+}
 
 ALParam *func_8007825C_main(void) {
     ALParam *update = NULL;
@@ -54,9 +79,9 @@ void func_800782A0_main(ALSynth *drvr) {
     }
 }
 
-void func_800782F4_main(s32 arg0, ALLink *arg1) {
-    alUnlink(arg1);
-    alLink(arg1, arg0 + 0x14);
+void func_800782F4_main(ALSynth *drvr, PVoice *pvoice) {
+    alUnlink((ALLink *)pvoice);
+    alLink((ALLink *)pvoice, &drvr->pLameList);
 }
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_80078334_main);
