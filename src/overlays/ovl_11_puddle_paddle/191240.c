@@ -11,6 +11,9 @@ typedef struct UnkPuddlePaddle {
 
 void func_801059BC_puddle_paddle(void);
 
+void func_8010BC14_puddle_paddle(s32);
+void func_80110714_puddle_paddle(s32);
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -36,7 +39,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801060
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106064_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106958_puddle_paddle);
+void func_80106958_puddle_paddle(s32 arg0) {
+    func_8010BC14_puddle_paddle(2);
+    func_80110714_puddle_paddle(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106988_puddle_paddle);
 
