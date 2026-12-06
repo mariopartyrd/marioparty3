@@ -26,6 +26,7 @@ typedef struct UnkStruct_800D408C {
 
 extern UnkStruct_800D1714 *D_800D1714_main;
 extern UnkStruct_800D408C *D_800D408C_main;
+extern HmfData_Unk84_Entry2 D_800A1190_main;
 void func_80032950_main(void);
 
 void func_80031A60_main(void);
@@ -75,7 +76,22 @@ INCLUDE_ASM("asm/nonmatchings/32160", func_80032194_main);
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_800321B8_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_800322AC_main);
+void func_800322AC_main(HmfData_Unk84_Entry2 *arg0) {
+    HmfData *hmf;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 128; i++) {
+        if (HmfModelData[i].hmf != NULL) {
+            hmf = HmfModelData[i].hmf;
+            for (j = 0; j < hmf->unk12; j++) {
+                if (hmf->unk84[j].unkC == arg0) {
+                    hmf->unk84[j].unkC = &D_800A1190_main;
+                }
+            }
+        }
+    }
+}
 
 void func_8003235C_main(void) {
     s16 i;
