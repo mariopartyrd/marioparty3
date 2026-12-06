@@ -34,7 +34,7 @@ extern u8 D_800AC7F1_main;
 extern u8 D_800D0E50_main[];
 extern u8 D_80097711_main;
 extern u8 D_800A1E81_main;
-s32 ReadEepromBox(s8, u16, void *, s32);
+s32 ReadEepromBox(s8, u16, void *, u16);
 s32 _ReadEeprom(EepData *arg0);
 s32 _DestroyEeprom(void);
 
@@ -165,7 +165,27 @@ s32 _ReadEeprom(EepData *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/eeprom", ReadEepromBox);
+s32 ReadEepromBox(s8 box, u16 offset, void *dst, u16 size) {
+    unkMesg sp10;
+    EepData sp20;
+    s32 ret;
+
+    if (box != D_800AC7F1_main || D_800AC7F0_main == 0) {
+        sp20.eepFileOffset = ((box & 0x7F) * SAVE_FILE_SIZE) + SAVE_FILE_HEADER_SIZE;
+        sp20.eepromBuffer = D_800D0E50_main;
+        sp20.size = SAVE_FILE_SIZE;
+        ret = RequestSIFunction(&sp10, &_ReadEeprom, &sp20, 1);
+        if (ret != 0) {
+            return ret;
+        }
+        D_800AC7F0_main = 1;
+        D_800AC7F1_main = box;
+    }
+    if (!(box & 0x80)) {
+        bcopy(&D_800D0E50_main[offset], dst, size);
+    }
+    return 0;
+}
 
 s32 WriteEepromCommonBuf(void *src) {
     unkMesg sp10;
