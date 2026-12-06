@@ -70,7 +70,9 @@ void func_8001473C_main(s16 arg0, s16 arg1) {
     D_800CBB60_main[arg0].unk08 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001476C_main);
+u16 func_8001476C_main(s16 arg0) {
+    return D_800CBB60_main[arg0].unk04;
+}
 
 void func_80014794_main(s16 arg0, u8 arg1) {
     s32 flag;
