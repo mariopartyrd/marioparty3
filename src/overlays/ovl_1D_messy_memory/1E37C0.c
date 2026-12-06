@@ -138,7 +138,11 @@ void func_8010FD3C_messy_memory(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FD60_messy_memory);
+void func_8010FD60_messy_memory(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010FD3C_messy_memory;
+    }
+}
 
 void func_8010FD98_messy_memory(omObjData *obj) {
     if (D_800D530C_main == 1) {
