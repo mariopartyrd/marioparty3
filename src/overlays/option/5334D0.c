@@ -73,7 +73,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107AD4_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107B08_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107B38_option);
+f32 func_80107B38_option(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    return -(atan2df(arg3 - arg1, arg2 - arg0) - 90.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107B80_option);
 
