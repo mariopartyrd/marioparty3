@@ -5,7 +5,16 @@ INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006B7C0_main);
 
 INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BA3C_main);
 
-INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BBBC_main);
+ALLink *func_8006BBBC_main(void) {
+    ALLink *p = NULL;
+
+    if (D_800A2884_main->unk_38 != NULL) {
+        p = D_800A2884_main->unk_38;
+        D_800A2884_main->unk_38 = p->next;
+        p->next = NULL;
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BBE8_main);
 
