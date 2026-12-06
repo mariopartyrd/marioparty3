@@ -28,7 +28,10 @@ void func_80105B70_w10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105B90_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105C28_w10);
+void func_80105C28_w10(void) {
+    D_8010BA2C_w10 = 0;
+    func_80105B90_w10();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105C48_w10);
 
