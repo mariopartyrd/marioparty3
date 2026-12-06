@@ -17,8 +17,14 @@ typedef struct UnkModeSel2 {
     /* 0x02 */ char unk_02[0xA];
 } UnkModeSel2; // sizeof 0xC
 
+typedef struct UnkModeSel3 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ char unk_04[0x18];
+} UnkModeSel3; // sizeof 0x1C
+
 extern UnkModeSel1 D_8010F710_modesel[];
 extern UnkModeSel2 D_80110998_modesel[];
+extern UnkModeSel3 D_80110B30_modesel[];
 
 void func_80105F84_modesel(s32);
 void func_80105FB4_modesel(s32);
@@ -424,7 +430,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B75C_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B790_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B804_modesel);
+void func_8010B804_modesel(s32 arg0, s32 arg1) {
+    D_80110B30_modesel[arg0 - 7].unk_00 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B824_modesel);
 
