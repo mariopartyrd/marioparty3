@@ -172,6 +172,8 @@ void func_8010A66C_option(void);
 extern Process *D_80114770_option;
 void func_8010C224_option(void);
 
+extern Vec D_801146F4_option[3];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -225,7 +227,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105DA0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105E40_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105EB8_option);
+void func_80105EB8_option(void) {
+    while (TRUE) {
+        Hu3DCamSetPositionOrientation(0, &D_801146F4_option[0], &D_801146F4_option[1], &D_801146F4_option[2]);
+        Hu3DCamUpdateMtx(0);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105F08_option);
 
