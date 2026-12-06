@@ -577,7 +577,17 @@ s32 func_8010B46C_w03(s32 arg0) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010B4F4_w03);
+s32 func_8010B4F4_w03(void) {
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        if (D_8011CF98_w03[D_8011EB94_w03]
+                          [D_8011EB98_w03][i] == -1) {
+            break;
+        }
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010B55C_w03);
 
