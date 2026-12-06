@@ -36,7 +36,9 @@ void func_8010BDE4_boardresult(BoardResultWork *arg0, s16 arg1) {
     arg0->unk_0A = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010BDEC_boardresult);
+void func_8010BDEC_boardresult(BoardResultWork *arg0, s32 mask, s32 value) {
+    arg0->unk_04 = value | (arg0->unk_04 & ~mask);
+}
 
 s16 func_8010BE04_boardresult(BoardResultWork *arg0) {
     return arg0->unk_04;
