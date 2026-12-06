@@ -1,5 +1,9 @@
 #include "common.h"
 
+extern s32 D_8011B3EC_mgmode;
+extern s16 D_8011B3E4_mgmode;
+void func_801168E0_mgmode(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_801059A0_mgmode);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A400_mgmode);
@@ -58,7 +62,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80109DBC_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010A148_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010A5F0_mgmode);
+void func_8010A5F0_mgmode(void) {
+    func_801168E0_mgmode(D_8011B3EC_mgmode);
+    func_80061A5C_main(D_8011B3E4_mgmode, 0);
+    func_8005F364_main(D_8011B3E4_mgmode);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010A62C_mgmode);
 
