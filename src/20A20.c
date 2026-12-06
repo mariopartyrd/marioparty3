@@ -22,7 +22,20 @@ INCLUDE_ASM("asm/nonmatchings/20A20", func_800202FC_main);
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_8002038C_main);
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_8002048C_main);
+typedef struct UnkVec3s_8002048C {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ s16 z;
+} UnkVec3s_8002048C;
+
+f32 func_8002048C_main(f32 x, f32 z, UnkVec3s_8002048C *a, UnkVec3s_8002048C *b) {
+    f32 dx1 = a->x - x;
+    f32 dz1 = a->z - z;
+    f32 dx2 = b->x - x;
+    f32 dz2 = b->z - z;
+
+    return -(dz1 * dx2 - dx1 * dz2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_800204F4_main);
 
