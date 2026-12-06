@@ -1,5 +1,10 @@
 #include "common.h"
 
+typedef struct UnkMgMode4 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ u16 unk_02;
+} UnkMgMode4;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116610_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_8011667C_mgmode);
@@ -10,7 +15,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_801168E0_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116968_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_801169A0_mgmode);
+void func_801169A0_mgmode(UnkMgMode4 *arg0, s16 arg1) {
+    func_8000BB54_main(arg0[arg1].unk_02);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_801169C8_mgmode);
 
