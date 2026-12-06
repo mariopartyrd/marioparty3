@@ -97,7 +97,9 @@ void func_800DC4B4_name_81(u8 arg0) {
     D_80105554_name_81 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC4C0_name_81);
+void func_800DC4C0_name_81(s32 arg0, s8 arg1) {
+    D_800CDBD0_main[arg0].rollValueIdx = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC4E4_name_81);
 
