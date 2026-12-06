@@ -11,7 +11,16 @@ void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_801059BC_eye_sore);
+f32 func_801059BC_eye_sore(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
 
 s32 func_80105A3C_eye_sore(s32 arg0) {
     return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
