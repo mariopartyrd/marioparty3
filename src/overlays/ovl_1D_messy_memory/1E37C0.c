@@ -44,7 +44,16 @@ void func_80105B7C_messy_memory(u8 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80105B88_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801060E0_messy_memory);
+void func_801060E0_messy_memory(omObjData *obj) {
+    switch (D_80115D8C_messy_memory) {
+        case 8:
+            func_8001C258_main(obj->model[0], 4, 0);
+            break;
+        case 12:
+            func_8001C258_main(obj->model[0], 4, 4);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106140_messy_memory);
 
