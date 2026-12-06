@@ -46,7 +46,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108E48
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108F4C_eatsa_pizza);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108FA4_eatsa_pizza);
+s16 func_80108FA4_eatsa_pizza(s32 arg0) {
+    s16 temp_s0;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s0 = func_80055810_main(temp_v0);
+    DataClose(temp_v0);
+    return temp_s0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108FEC_eatsa_pizza);
 
