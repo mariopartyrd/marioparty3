@@ -75,7 +75,22 @@ s16 func_80108FA4_eatsa_pizza(s32 arg0) {
     return temp_s0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108FEC_eatsa_pizza);
+s16 func_80108FEC_eatsa_pizza(s16 sprite, s16 count) {
+    s16 group;
+    s32 i;
+
+    if (sprite == -1) {
+        return -1;
+    }
+    group = HuSprGrpCreate(count, 0);
+    if (group == -1) {
+        return -1;
+    }
+    for (i = 0; i < count; i++) {
+        func_80055024_main(group, i, sprite, 0);
+    }
+    return group;
+}
 
 void *func_801090B4_eatsa_pizza(s16 sprite, s16 index) {
     HuSprite_Unk84_Unk00_Struct *entry;
