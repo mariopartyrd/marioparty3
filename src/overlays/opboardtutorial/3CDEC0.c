@@ -13,6 +13,8 @@ void func_800EE740_shared_board(void);
 void func_800F27C4_shared_board(void);
 void MBModelClose(void);
 
+GW_PLAYER *MBPlayerGet(s32 playerIndex);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801059A0_opboardtutorial);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80105AFC_opboardtutorial);
@@ -33,7 +35,19 @@ s16 func_80106184_opboardtutorial(s32 dirAndFile) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801061CC_opboardtutorial);
+void func_801061CC_opboardtutorial(s32 arg0, s32 arg1) {
+    GW_PLAYER *temp_s1;
+    GW_PLAYER *temp_s2;
+    void *temp_v0;
+
+    temp_s1 = MBPlayerGet(arg0);
+    temp_s2 = MBPlayerGet(arg1);
+    temp_v0 = HuMemMemoryAllocPerm(0x38U);
+    bcopy(temp_s1, temp_v0, 0x38);
+    bcopy(temp_s2, temp_s1, 0x38);
+    bcopy(temp_v0, temp_s2, 0x38);
+    HuMemMemoryFreePerm(temp_v0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80106254_opboardtutorial);
 
