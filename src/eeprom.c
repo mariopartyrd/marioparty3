@@ -184,7 +184,12 @@ s32 ReadEepromCommonBuf(void *dst) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/eeprom", func_8000C9C8_main);
+s32 func_8000C9C8_main(s8 arg0) {
+    u8 sp10[8];
+
+    memset(sp10, 0, 8);
+    return (WriteEeprom(&D_800CE1A0_main, (arg0 * SAVE_FILE_SIZE + SAVE_FILE_HEADER_SIZE) >> 3, sp10, 8) != 0) * 2;
+}
 
 void ClearBoxBuf(void) {
     memset(D_800D0E50_main, 0, 0x2A0U);
