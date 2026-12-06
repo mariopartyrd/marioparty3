@@ -132,6 +132,8 @@ void func_8000BBFC_main(u16, s16);
 
 void func_8000BBD4_main(u16, s16, s16);
 
+void func_8000BE5C_main(u16, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -465,7 +467,11 @@ void func_8011053C_option(s32 arg0, s32 x, s32 y) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110594_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801105C4_option);
+void func_801105C4_option(s32 arg0, f32 x, f32 y) {
+    D_801147F0_option[arg0].scaleX = x;
+    D_801147F0_option[arg0].scaleY = y;
+    func_8000BE5C_main(D_801147F0_option[arg0].unk_00, x, y);
+}
 
 void func_80110614_option(s32 arg0, u16 arg1) {
     func_8000BBFC_main(D_801147F0_option[arg0].unk_00, (s16)arg1);
