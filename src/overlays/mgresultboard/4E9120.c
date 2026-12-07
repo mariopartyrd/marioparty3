@@ -86,7 +86,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109A90_mgre
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109CB0_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109D44_mgresultboard);
+s32 func_80109D44_mgresultboard(omObjData *obj, s8 row) {
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8010AEA8_mgresultboard[row][i + 2].active = 1;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109DAC_mgresultboard);
 
