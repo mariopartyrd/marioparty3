@@ -19,6 +19,11 @@ void func_800E1304_minigame(omObjData *, f32);
 void func_800E1310_minigame(omObjData *, f32);
 void func_800E1404_minigame(omObjData *, f32, f32);
 
+void func_800E18D8_minigame(void);
+extern u16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+void func_80108638_tidal_toss(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801059A0_tidal_toss);
 
 void func_80105B04_tidal_toss(omObjData *obj) {
@@ -77,7 +82,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106D24_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80108460_tidal_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801085A4_tidal_toss);
+void func_801085A4_tidal_toss(void) {
+    s32 i;
+
+    func_800E18D8_minigame();
+    D_800EC280_minigame = 0;
+    for (i = 0; i < 4; i++) {
+        D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(2, 15, 50, -1, func_80108638_tidal_toss);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80108638_tidal_toss);
 
