@@ -43,6 +43,22 @@ void func_80109738_dorrie_dip(void);
 
 void func_800557A0_main(void);
 
+typedef struct DorrieDipFishData {
+    /* 0x00 */ f32 x[6];
+    /* 0x18 */ f32 y[6];
+    /* 0x30 */ f32 z[6];
+    /* 0x48 */ char unk48[0x18];
+    /* 0x60 */ s32 flags[6];
+} DorrieDipFishData;
+
+typedef struct DorrieDipAngleData {
+    /* 0x00 */ char unk00[0x18];
+    /* 0x18 */ f32 angle[6];
+} DorrieDipAngleData;
+extern omObjData *D_8010A260_dorrie_dip;
+extern omObjData *D_8010A230_dorrie_dip;
+extern f32 D_8010A22C_dorrie_dip;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105B44_dorrie_dip);
@@ -203,6 +219,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109B28_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109C14_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109E1C_dorrie_dip);
+void func_80109E1C_dorrie_dip(s32 index) {
+    DorrieDipFishData *fish = D_8010A260_dorrie_dip->data;
+    DorrieDipAngleData *angles = D_8010A230_dorrie_dip->data;
+
+    fish->flags[index] |= 1;
+    fish->x[index] = sindf(angles->angle[index]) * 450.0f;
+    fish->y[index] = D_8010A22C_dorrie_dip;
+    fish->z[index] = cosdf(angles->angle[index]) * 450.0f;
+    func_8001C258_main(D_8010A260_dorrie_dip->model[index], 4, 0);
+    func_8001C814_main(D_8010A260_dorrie_dip->model[index], 2, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109F00_dorrie_dip);
