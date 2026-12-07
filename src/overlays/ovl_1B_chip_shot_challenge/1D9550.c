@@ -7,6 +7,8 @@ typedef struct ChipShotWork53 {
 ChipShotWork53 *func_80108274_chip_shot_challenge(omObjData *, s32);
 extern s32 D_8010A928_chip_shot_challenge;
 
+extern s32 D_8010A92C_chip_shot_challenge;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801059A0_chip_shot_challenge);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80105DE0_chip_shot_challenge);
@@ -56,7 +58,14 @@ void func_801085C0_chip_shot_challenge(omObjData *obj) {
     work->unk53 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80108638_chip_shot_challenge);
+void func_80108638_chip_shot_challenge(omObjData *obj) {
+    ChipShotWork53 *work = func_80108274_chip_shot_challenge(obj, D_8010A92C_chip_shot_challenge);
+
+    obj->trans.x = -600.0f;
+    obj->trans.z = 20.0f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    work->unk53 = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801086B4_chip_shot_challenge);
 
