@@ -57,6 +57,12 @@ void func_801062E0_opdueltutorial(void);
 void func_80106BF0_opdueltutorial(void);
 extern u16 D_800D530C_main;
 
+typedef struct OpDuelFollower {
+    /* 0x00 */ char unk00[0x30];
+    /* 0x30 */ f32 height;
+} OpDuelFollower;
+extern OpDuelFollower *D_80108C1C_opdueltutorial;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801059A0_opdueltutorial);
 
 s16 func_80105B54_opdueltutorial(s32 arg0, s32 arg1) {
@@ -174,7 +180,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80106224_opd
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801062E0_opdueltutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80106808_opdueltutorial);
+void func_80106808_opdueltutorial(omObjData *obj) {
+    D_80108C1C_opdueltutorial->height = obj->trans.y - sindf(obj->rot.y) * 10.0f;
+    obj->rot.y += 5.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_8010686C_opdueltutorial);
 
