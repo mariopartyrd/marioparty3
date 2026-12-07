@@ -110,7 +110,35 @@ f32 func_800204F4_main(f32 x, f32 y, f32 z, s16 verts[][3], s16 *face) {
     return y + (nx * (p.x - x) + ny * (p.y - y) + nz * (p.z - z)) / ny;
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_80020604_main);
+s32 func_80020604_main(f32 x, f32 z, s16 *face, UnkVec3s_8002048C *verts) {
+    Vec n;
+    s32 count;
+    s32 i;
+    s32 j;
+
+    func_8002038C_main((s16 *)&verts[face[1]], (s16 *)&verts[face[2]], (s16 *)&verts[face[3]], &n);
+    if (n.y == 0.0f) {
+        return 0;
+    }
+    count = ((u16)face[0] >> 14) + 2;
+    face++;
+    if (func_8002048C_main(x, z, &verts[face[0]], &verts[face[1]]) > 0.0f) {
+        for (i = 1; i < count; i++) {
+            j = (i + 1) % count;
+            if (func_8002048C_main(x, z, &verts[face[i]], &verts[face[j]]) < 0.0f) {
+                return 0;
+            }
+        }
+    } else {
+        for (i = 1; i < count; i++) {
+            j = (i + 1) % count;
+            if (func_8002048C_main(x, z, &verts[face[i]], &verts[face[j]]) > 0.0f) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_8002087C_main);
 
