@@ -17,6 +17,14 @@ typedef struct MinigameCb128Work {
 } MinigameCb128Work;
 void func_800DFE44_minigame(omObjData *);
 
+typedef struct MinigameActorWork {
+    /* 0x000 */ char unk000[0x50];
+    /* 0x050 */ u16 flags;
+    /* 0x052 */ char unk052[0xCE];
+    /* 0x120 */ s32 (*callback)(omObjData *, s32);
+} MinigameActorWork;
+void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3820_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E38A4_minigame);
@@ -29,7 +37,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3AB8_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3B98_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3CA0_minigame);
+void func_800E3CA0_minigame(omObjData *obj, MinigameActorWork *work, s32 arg2, f32 x, f32 y, f32 z) {
+    if (work->callback == NULL || work->callback(obj, arg2) != 1) {
+        func_800E5690_minigame(obj, 0x12);
+        func_800E4C88_minigame(obj, 8, x, y, z, 0, 0);
+        work->flags &= ~0x80;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3D3C_minigame);
 
