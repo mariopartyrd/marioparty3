@@ -41,6 +41,8 @@ void func_80109B8C_log_jam(omObjData *);
 extern u16 D_800EBE28_minigame;
 extern omObjData *D_800EC1C0_minigame[];
 
+extern s16 *D_8010E5C8_log_jam;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
@@ -126,7 +128,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801094E4_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109A00_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109A7C_log_jam);
+s16 func_80109A7C_log_jam(s16 row, s16 col) {
+    if (D_8010E5C8_log_jam == NULL) {
+        return -1;
+    }
+    return Hu3DModelLink(D_8010E5C8_log_jam[row * 3 + col]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109AD8_log_jam);
 
