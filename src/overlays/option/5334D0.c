@@ -433,7 +433,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109A0C_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109B7C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109CB0_option);
+void func_80109CB0_option(s32 mode, s32 *x, s32 *y) {
+    s32 posX = 160;
+    s32 posY = 120;
+
+    switch (mode) {
+        case 0:
+            posX = 160;
+            posY = 80;
+            break;
+        case 1:
+        case 2:
+            posX = 160;
+            posY = 130;
+            break;
+        case 3:
+        case 4:
+            posX = 160;
+            posY = 110;
+            break;
+        case 5:
+            break;
+    }
+    *x = posX;
+    *y = posY;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113B90_option);
 
