@@ -116,7 +116,9 @@ u32 func_80108E1C_popgun_pickoff(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108E74_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108EF4_popgun_pickoff);
+f32 func_80108EF4_popgun_pickoff(Vec *a, Vec *b) {
+    return sqrtf((a->x - b->x) * (a->x - b->x) + (a->y - b->y) * (a->y - b->y) + (a->z - b->z) * (a->z - b->z));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108F5C_popgun_pickoff);
 
