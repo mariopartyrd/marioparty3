@@ -183,6 +183,12 @@ extern OptionObjSlot D_801147B0_option[2];
 
 void func_80012E54_main(s32);
 
+typedef struct OptionPair {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+} OptionPair;
+extern OptionPair D_80114778_option;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -379,7 +385,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80108B58_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109504_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801096B8_option);
+void func_801096B8_option(s32 arg0, s32 arg1, s32 arg2) {
+    D_80114778_option.unk00 = arg1;
+    D_80114778_option.unk04 = arg2;
+    func_80112028_option(arg0, 0xA0, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801096E4_option);
 
