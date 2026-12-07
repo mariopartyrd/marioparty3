@@ -882,7 +882,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108798_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108830_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801088B8_w05);
+void func_801088B8_w05(s16 (*spaces)[3], s32 *count, void **list) {
+    if ((MBPlayerGet(-1)->rev & 0x80) && mbWalkNum != 0) {
+        func_80115A30_w05(spaces, count, list);
+    }
+}
 
 void func_80108924_w05(void) {
     MBMoveNextMasuSet(-1, 1, 2);
