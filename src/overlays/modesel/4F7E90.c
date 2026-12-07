@@ -426,7 +426,14 @@ void func_801068AC_modesel(s32 index, u32 frame) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106910_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801069B0_modesel);
+s32 func_801069B0_modesel(s32 index) {
+    s16 model = D_8010FE90_modesel[index].unk_00;
+
+    if (HmfModelData[model].unk40 == D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+        return 1;
+    }
+    return 0;
+}
 
 void func_80106A38_modesel(s32 index, s32 motion, s16 attr) {
     s16 model = func_8010648C_modesel(index);
