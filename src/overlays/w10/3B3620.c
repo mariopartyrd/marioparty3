@@ -190,7 +190,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106ED8_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106F40_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106F7C_w10);
+void func_80106F7C_w10(W10WindowArgs *args, s32 mesNo) {
+    func_8005B43C_main(args->window, mesNo, -1, -1);
+    func_80060C14_main(args->window, 1);
+    while (func_8005E0C0_main(args->window) != 0) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80106FE0_w10(W10WindowArgs *args) {
     func_800EE614_shared_board(args->window);
