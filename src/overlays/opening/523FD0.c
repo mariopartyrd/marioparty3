@@ -803,7 +803,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleSprMain);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleKill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80112944_opening);
+void func_80112944_opening(void) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        D_80117388_opening[i].active = 0;
+    }
+}
 
 void opDemoObjKillAll(void) {
     s32 i;
