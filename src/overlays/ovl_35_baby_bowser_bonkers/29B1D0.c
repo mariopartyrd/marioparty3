@@ -112,7 +112,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80107E54_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801080D0_baby_bowser_bonkers);
+s32 func_801080D0_baby_bowser_bonkers(f32 x, f32 z) {
+    if (__builtin_fabs(x) < 200.0 && __builtin_fabs(z) < 200.0) {
+        return 0;
+    }
+    if (x > 0.0f) {
+        if (z > 0.0f) {
+            return 1;
+        }
+        return 2;
+    }
+    if (z > 0.0f) {
+        return 3;
+    }
+    return 4;
+}
 
 void func_80108160_baby_bowser_bonkers(void) {
     BonkersEntry *entries = HuMemAllocTag(0x2A0, 31000);
