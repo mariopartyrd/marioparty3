@@ -151,7 +151,16 @@ void func_801060E0_snowball_summit(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
     print8(arg0 & 0xFFFF, arg1 & 0xFFFF, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010610C_snowball_summit);
+f32 func_8010610C_snowball_summit(f32 x, f32 z) {
+    f32 angle = atan2df(x, z);
+
+    if (angle > 360.0) {
+        angle -= 360.0;
+    } else if (angle < 0.0) {
+        angle += 360.0;
+    }
+    return angle;
+}
 
 void func_80106184_snowball_summit(void) {
     func_8000BBD4_main(D_801101F2_snowball_summit, (s16)(s32)D_801101F4_snowball_summit, (s16)(s32)D_801101F8_snowball_summit);
