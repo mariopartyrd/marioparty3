@@ -161,7 +161,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B1E0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B430_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B4B4_staff);
+void func_8010B4B4_staff(s16 group, s16 member, s16 value) {
+    f32 fvalue = value;
+    HuSprGrp *grp = HuSprGrpData[group];
+    HuSprite *sprite = grp->members[member];
+
+    if (sprite->unk_4C != fvalue) {
+        grp->unk_0C = 1;
+        sprite->unk_4C = fvalue;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B514_staff);
 
