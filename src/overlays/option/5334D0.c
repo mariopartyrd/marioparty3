@@ -524,7 +524,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010C3E4_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010D5B0_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010E77C_option);
+void func_8010E77C_option(s32 x, s32 arg1, s32 angle) {
+    func_80112028_option(1, (s32)(x + sindf(angle * 18) * 4.0f) - 2, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010E7FC_option);
 
