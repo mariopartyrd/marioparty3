@@ -25,7 +25,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DA460_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DA85C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DAAB0_name_81);
+void func_800DAAB0_name_81(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 5; i++) {
+        for (j = 0; j < 3; j++) {
+            D_800CDBD0_main[i].rollValue[j] = 0;
+            D_800CDBD0_main[i].predecidedRollValue[j] = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DAB1C_name_81);
 
