@@ -48,6 +48,16 @@ extern u8 D_800D2008_main;
 
 void func_8010C1C4_slot_synch(f32, f32, f32);
 
+typedef union SlotSynchColor {
+    struct {
+        u32 r : 8;
+        u32 g : 8;
+        u32 b : 8;
+        u32 a : 8;
+    } c;
+    u32 rgba;
+} SlotSynchColor;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80105B98_slot_synch);
@@ -273,7 +283,15 @@ void func_8010C3FC_slot_synch(omObjData *arg0, u32 color) {
     arg0->work[3] = color & 0xFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C428_slot_synch);
+u32 func_8010C428_slot_synch(omObjData *obj) {
+    SlotSynchColor color;
+
+    color.c.r = obj->work[0];
+    color.c.g = obj->work[1];
+    color.c.b = obj->work[2];
+    color.c.a = obj->work[3];
+    return color.rgba;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C47C_slot_synch);
 
