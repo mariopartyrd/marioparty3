@@ -178,7 +178,20 @@ void func_80062844_main(Gfx **dl) {
     func_80062884_main(dl, D_800D5550_main);
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_80062884_main);
+void func_800341D0_main(Gfx **dl, s32 img, s32 arg2, s32 arg3, s32 width, s32 height, s32 uls, s32 ult,
+                        s32 lrs, s32 lrt, s32 pal, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
+
+void func_80062884_main(Gfx **dl, s32 img) {
+    s16 y;
+    s16 x;
+
+    for (y = 0; y < 240; y += 16) {
+        for (x = 0; x < 320; x += 64) {
+            func_800341D0_main(dl, img + (x + y * 320) * 2, 0, 2, 320, 240, 0, 0, 64, 16, 0, 2, 2, 0, 0, 0, 0);
+            gSPTextureRectangle((*dl)++, x << 2, y << 2, (x + 64) << 2, (y + 16) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_80062A30_main);
 
