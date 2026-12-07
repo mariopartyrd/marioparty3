@@ -157,7 +157,13 @@ void func_80106090_mstory3(s32 mesNo) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_801060E4_mstory3);
+void func_801060E4_mstory3(s32 mess) {
+    func_8005B43C_main(D_80115B92_mstory3, mess, -1, -1);
+    func_8005B6BC_main(D_80115B92_mstory3, GwStory.unk1 + 0x1C00, 0);
+    while (func_8005E0C0_main(D_80115B92_mstory3) != 0) {
+        HuPrcVSleep();
+    }
+}
 
 s16 func_80106154_mstory3(void) {
     return func_8005E1D8_main(D_80115B92_mstory3, 0, 1);
