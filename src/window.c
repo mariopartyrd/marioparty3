@@ -507,7 +507,38 @@ void func_8005D2FC_main(void) {
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005D30C_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005D83C_main);
+void func_8005D83C_main(s16 id, s16 x, s16 y, s16 w, s16 h) {
+    TextWindow *window = &D_800CC69C_main[id];
+    u8 *p;
+    s16 i, j;
+
+    func_8005DD14_main(id);
+    if (y < 0) {
+        y = 0;
+    }
+    if (x < 0) {
+        x = 0;
+    }
+    if (window->unkE0[0] != NULL) {
+        p = (u8 *)func_8005DAA4_main(id) + (x + y * window->unk44) / 2;
+        if (x & 1) {
+            for (i = 0; i < h; i++) {
+                for (j = 0; j < w / 2; j++) {
+                    p[j] &= 0xF0;
+                    p[j + 1] &= 0xF;
+                }
+                p += window->unk44 / 2;
+            }
+        } else {
+            for (i = 0; i < h; i++) {
+                for (j = 0; j < w / 2; j++) {
+                    p[j] = 0;
+                }
+                p += window->unk44 / 2;
+            }
+        }
+    }
+}
 
 void *func_8005DAA4_main(s16 win_id) {
     TextWindow *window = &D_800CC69C_main[win_id];
