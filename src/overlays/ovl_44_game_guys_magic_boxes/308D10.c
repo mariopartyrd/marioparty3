@@ -15,6 +15,17 @@ void func_800557A0_main(void);
 void func_8010B8B4_game_guys_magic_boxes(void);
 void func_8010A4CC_game_guys_magic_boxes(void);
 
+typedef struct MagicBoxesParams {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+} MagicBoxesParams;
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -160,7 +171,16 @@ void func_80109A0C_game_guys_magic_boxes(void) {
     ViewportSet(temp_s0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109AD8_game_guys_magic_boxes);
+void func_80109AD8_game_guys_magic_boxes(MagicBoxesParams *params, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8) {
+    params->unk00 = arg1;
+    params->unk04 = arg2;
+    params->unk08 = arg3;
+    params->unk0C = arg4;
+    params->unk10 = arg5;
+    params->unk14 = arg6;
+    params->unk18 = arg7;
+    params->unk1C = arg8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109B10_game_guys_magic_boxes);
 
