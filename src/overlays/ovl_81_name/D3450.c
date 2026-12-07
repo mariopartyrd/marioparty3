@@ -80,6 +80,8 @@ void func_800ED31C_name_81(void);
 
 Process *func_800ED70C_name_81(s32, s32);
 
+Process *func_800EDC6C_name_81(s32, s32);
+
 void func_800EB680_name_81(s16 playerNo, s16 spaceIdx, Vec *out) {
     SpaceData *space = MBDMasuGet(spaceIdx);
 
@@ -487,4 +489,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EDBEC_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EDC6C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EDCE8_name_81);
+void func_800EDCE8_name_81(s32 arg0) {
+    Process *process;
+
+    if (GwSystem.current_board_index == 3) {
+        process = func_800EDC6C_name_81(arg0, 1);
+    } else {
+        process = func_800EDC6C_name_81(arg0, 0);
+    }
+    if (process != NULL) {
+        HuPrcChildLink(HuPrcCurrentGet(), process);
+        HuPrcChildWait();
+    }
+}
