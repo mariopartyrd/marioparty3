@@ -13,7 +13,11 @@ void func_8010B148_baby_bowser_bonkers(f32, f32, f32);
 typedef struct BonkersEntry {
     /* 0x00 */ char unk00[6];
     /* 0x06 */ s16 unk06;
-    /* 0x08 */ char unk08[0x28];
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ char unk0C[2];
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ char unk10[0x20];
 } BonkersEntry;
 extern BonkersEntry *D_8010BC60_baby_bowser_bonkers;
 
@@ -129,7 +133,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109388_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801093D4_baby_bowser_bonkers);
+s32 func_801093D4_baby_bowser_bonkers(s32 index) {
+    BonkersEntry *entry = &D_8010BC60_baby_bowser_bonkers[index];
+
+    if (entry->unk08 != 0) {
+        switch (entry->unk06) {
+            case 1:
+                return entry->unk0E;
+            case 2:
+                return entry->unk0E - entry->unk0A;
+        }
+        return 0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010943C_baby_bowser_bonkers);
 
