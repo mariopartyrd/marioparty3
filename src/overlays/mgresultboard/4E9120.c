@@ -23,6 +23,8 @@ typedef struct MgResultBoardSlot {
 } MgResultBoardSlot; // sizeof 0xC
 extern MgResultBoardSlot D_8010AFE8_mgresultboard[];
 
+extern MgResultBoardSlot D_8010AEA8_mgresultboard[][5];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80107D00_mgresultboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801080C4_mgresultboard);
@@ -67,7 +69,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109498_mgre
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109650_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801096E0_mgresultboard);
+s32 func_801096E0_mgresultboard(omObjData *obj, s8 row) {
+    s8 i;
+
+    for (i = 0; i < 2; i++) {
+        D_8010AEA8_mgresultboard[row][i].active = 1;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109744_mgresultboard);
 
