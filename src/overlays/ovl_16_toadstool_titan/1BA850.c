@@ -8,6 +8,15 @@ extern Vec D_8010F5C0_toadstool_titan;
 extern f32 D_8010F624_toadstool_titan;
 extern Vec D_8010F628_toadstool_titan;
 
+typedef struct ToadstoolTitanWork {
+    /* 0x00 */ char unk00[0x24];
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ char unk28[4];
+    /* 0x2C */ f32 unk2C;
+} ToadstoolTitanWork;
+extern omObjData *D_800D6A40_main;
+extern f32 D_8010F600_toadstool_titan;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_801059A0_toadstool_titan);
 
 void func_80105E48_toadstool_titan(void) {
@@ -21,7 +30,14 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_801060AC_toadstool_titan);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_80106984_toadstool_titan);
+void func_80106984_toadstool_titan(void) {
+    ToadstoolTitanWork *work;
+
+    if (D_800D6A40_main != NULL) {
+        work = D_800D6A40_main->data;
+        D_8010F600_toadstool_titan = work->unk24 = work->unk2C = func_800037C4_main(D_800CDBC8_main);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EF10_toadstool_titan);
 
