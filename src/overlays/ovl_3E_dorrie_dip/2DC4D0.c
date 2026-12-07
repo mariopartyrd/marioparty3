@@ -1,10 +1,12 @@
 #include "common.h"
 
 typedef struct {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ Vec pos;
     /* 0x0C */ s32 unk0C;
-    /* 0x10 */ char unk10[4];
+    /* 0x10 */ s32 unk10;
     /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ f32 unk1C;
 } func_80108128_dorrie_dip_ObjData;
 
 extern omObjData *D_8010A234_dorrie_dip;
@@ -59,6 +61,9 @@ extern omObjData *D_8010A260_dorrie_dip;
 extern omObjData *D_8010A230_dorrie_dip;
 extern f32 D_8010A22C_dorrie_dip;
 
+extern s32 D_8010A200_dorrie_dip;
+void func_80107EE0_dorrie_dip(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105B44_dorrie_dip);
@@ -111,7 +116,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801079D4_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107D08_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107D58_dorrie_dip);
+void func_80107D58_dorrie_dip(void) {
+    omObjData *obj = omAddObj(0xFE, 2, 3, -1, func_80107EE0_dorrie_dip);
+    func_80108128_dorrie_dip_ObjData *work;
+    DorrieDipAngleData *angles;
+
+    obj->data = HuMemAllocTag(sizeof(func_80108128_dorrie_dip_ObjData), 0x7918);
+    D_8010A234_dorrie_dip = obj;
+    work = obj->data;
+    angles = D_8010A230_dorrie_dip->data;
+    obj->model[0] = func_8000B108_main(0xA00EE, 0x4B9);
+    obj->model[1] = func_8000B108_main(9, 0x4A9);
+    func_8000B460_main(obj, 0, 0xA00EF);
+    func_8000B460_main(obj, 1, 0xA00F6);
+    func_8000B460_main(obj, 2, 0xA00F1);
+    func_8001C814_main(obj->model[0], 2, 2);
+    work->pos.x = sindf(angles->angle[D_8010A200_dorrie_dip]) * 450.0f;
+    work->pos.y = 1500.0f;
+    work->pos.z = cosdf(angles->angle[D_8010A200_dorrie_dip]) * 450.0f;
+    work->unk1C = 30.0f;
+    work->unk10 = 0;
+    work->unk14 = 0;
+    omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107EE0_dorrie_dip);
 
