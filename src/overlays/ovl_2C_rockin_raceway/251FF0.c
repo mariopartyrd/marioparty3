@@ -34,6 +34,16 @@ typedef struct RaceTrackEntry {
 } RaceTrackEntry;
 extern RaceTrackEntry *D_80111B40_rockin_raceway;
 
+typedef union RockinRacewayColor {
+    struct {
+        u32 r : 8;
+        u32 g : 8;
+        u32 b : 8;
+        u32 a : 8;
+    } c;
+    u32 rgba;
+} RockinRacewayColor;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80105C24_rockin_raceway);
@@ -291,7 +301,15 @@ void func_8010EC0C_rockin_raceway(omObjData *arg0, u32 color) {
     arg0->work[3] = color & 0xFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010EC38_rockin_raceway);
+u32 func_8010EC38_rockin_raceway(omObjData *obj) {
+    RockinRacewayColor color;
+
+    color.c.r = obj->work[0];
+    color.c.g = obj->work[1];
+    color.c.b = obj->work[2];
+    color.c.a = obj->work[3];
+    return color.rgba;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010EC8C_rockin_raceway);
 
