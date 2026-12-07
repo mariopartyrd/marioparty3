@@ -44,6 +44,15 @@ typedef union RockinRacewayColor {
     u32 rgba;
 } RockinRacewayColor;
 
+extern omObjData *D_800EC1C0_minigame[];
+typedef struct RockinRacewaySprites {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 unk08;
+} RockinRacewaySprites;
+extern RockinRacewaySprites *D_80111B68_rockin_raceway;
+void func_80110C38_rockin_raceway(s16 *, void *, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80105C24_rockin_raceway);
@@ -122,7 +131,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109
 void func_80109CF8_rockin_raceway(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109D00_rockin_raceway);
+void func_80109D00_rockin_raceway(s32 arg0) {
+    omObjData *obj = D_800EC1C0_minigame[0];
+
+    func_80110C38_rockin_raceway(&obj->model[3], func_80055194_main(D_80111B68_rockin_raceway->unk06), arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109D54_rockin_raceway);
 
