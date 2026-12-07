@@ -158,7 +158,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010D080
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010D250_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010D43C_bowser_toss);
+void func_8010D43C_bowser_toss(s32 camIndex) {
+    HuCamera *camera = &gCameraList[camIndex];
+    f32 rx = CRotM[camIndex].x;
+    f32 ry = CRotM[camIndex].y;
+
+    camera->pos.x = sindf(ry) * cosdf(rx) * CZoomM[camIndex] + CenterM[camIndex].x;
+    camera->pos.y = -sindf(rx) * CZoomM[camIndex] + CenterM[camIndex].y;
+    camera->pos.z = cosdf(ry) * cosdf(rx) * CZoomM[camIndex] + CenterM[camIndex].z;
+    camera->at.x = CenterM[camIndex].x;
+    camera->at.y = CenterM[camIndex].y;
+    camera->at.z = CenterM[camIndex].z;
+    camera->up.x = sindf(ry) * sindf(rx);
+    camera->up.y = cosdf(rx);
+    camera->up.z = cosdf(ry) * sindf(rx);
+}
 
 f32 func_8010D5DC_bowser_toss(f32 a, f32 b) {
     f32 diff;
