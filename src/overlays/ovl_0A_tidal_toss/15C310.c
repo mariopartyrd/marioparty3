@@ -24,6 +24,8 @@ extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
 void func_80108638_tidal_toss(omObjData *);
 
+void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801059A0_tidal_toss);
 
 void func_80105B04_tidal_toss(omObjData *obj) {
@@ -110,7 +112,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80108F08_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80109180_tidal_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80109584_tidal_toss);
+void func_80109584_tidal_toss(omObjData *obj, f32 x, f32 y, f32 z) {
+    s32 i;
+
+    for (i = 9; i < 12; i++) {
+        if (HmfModelData[obj->model[i]].unk18 & 4) {
+            func_800E4C88_minigame(obj, i, x, y, z, 0, 0);
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010961C_tidal_toss);
 
