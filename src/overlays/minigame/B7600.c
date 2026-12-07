@@ -22,7 +22,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4A90_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4BA4_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4C2C_minigame);
+void func_800E4C2C_minigame(omObjData *obj) {
+    s32 i;
+
+    for (i = 3; i < 9; i++) {
+        if (i >= obj->mdlcnt) {
+            break;
+        }
+        func_800E4BA4_minigame((u8)obj->model[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E4C88_minigame);
 
