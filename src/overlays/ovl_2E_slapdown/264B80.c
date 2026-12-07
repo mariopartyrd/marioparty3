@@ -67,6 +67,10 @@ extern f32 D_8010AAF4_slapdown;
 extern f32 D_8010AAF8_slapdown;
 void func_8000BC48_main(u16, s32);
 
+extern void *D_8010AA20_slapdown[];
+extern s16 D_8010AA90_slapdown[];
+void func_80033354_main(s16);
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -179,7 +183,16 @@ void func_801066A4_slapdown(void) {
     D_8010AAB0_slapdown[0].obj = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801066E4_slapdown);
+void func_801066E4_slapdown(void) {
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        DataClose(D_8010AA20_slapdown[i]);
+    }
+    for (i = 0; i < 4; i++) {
+        func_80033354_main(D_8010AA90_slapdown[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80106780_slapdown);
 
