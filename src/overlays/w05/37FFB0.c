@@ -281,6 +281,10 @@ void MBStatusItemPosGet(s32 playerIndex, s32 itemIndex, s32 *xPos, s32 *yPos);
 void MBStatusItemPosGet(s32 playerIndex, s32 itemIndex, s32 *xPos, s32 *yPos);
 void MBStatusItemScaleSet(s32 playerNo, s32 arg1, f32 arg2, f32 arg3);
 
+u16 MBMotionCheck(Object *arg0);
+void MBMotionSet(Object *arg0, s16 arg1, u16 arg2);
+void func_800D9A40_shared_board(Object *arg0);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1507,7 +1511,21 @@ void func_80112CB4_w05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80112E90_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80113B3C_w05);
+void func_80113B3C_w05(void) {
+    ModelAnimWork *data = HuPrcCurrentGet()->user_data;
+    Object *obj1 = data->obj1;
+    Object *obj2 = data->obj2;
+
+    MBMotionSet(obj1, -1, data->state);
+    HuVecCopy3F(&obj1->coords, &obj2->coords);
+    obj1->coords.y += obj2->velocity.x - 10.0f;
+    func_800D9A40_shared_board(obj1);
+    while (MBMotionCheck(obj1) == 0 && data->flag == 0) {
+        HuPrcVSleep();
+    }
+    MBModelKill(obj1);
+    omDelPrcObj(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80113BFC_w05);
 
