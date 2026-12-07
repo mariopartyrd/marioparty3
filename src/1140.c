@@ -209,14 +209,16 @@ typedef struct {
     /* 0x10 */ s32 *unk10;
     /* 0x14 */ s32 unk14;
     /* 0x18 */ s32 unk18;
-    /* 0x1C */ char unk1C[8];
-    /* 0x24 */ s32 unk24;
+    /* 0x1C */ char unk1C[4];
+    /* 0x20 */ s32 unk20; // fade step
+    /* 0x24 */ s32 unk24; // fade frames (>0 out, <0 in)
     /* 0x28 */ s16 unk28;
     /* 0x2A */ s16 unk2A;
     /* 0x2C */ s8 unk2C;
     /* 0x2D */ s8 unk2D;
     /* 0x2E */ s8 unk2E;
-    /* 0x2F */ char unk2F[3];
+    /* 0x2F */ char unk2F[2];
+    /* 0x31 */ s8 unk31; // fade volume
     /* 0x32 */ s8 unk32;
     /* 0x33 */ char unk33[1];
     /* 0x34 */ s16 unk34;
@@ -1075,7 +1077,46 @@ void func_80006830_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800068B8_main);
+void func_800068B8_main(void) {
+    s32 i;
+    UnkAudioEntry *entry;
+
+    if (D_800A97BC_main->unk24 > 0) {
+        if (--D_800A97BC_main->unk24 != 0) {
+            i = (D_800A97BC_main->unk20 * D_800A97BC_main->unk24) >> 24;
+            if (i != D_800A97BC_main->unk31) {
+                D_800A97BC_main->unk31 = i;
+                for (i = 0; i < D_800A97BC_main->unk14; i++) {
+                    entry = &D_800A97BC_main->unk08[i];
+                    if (entry->unk04 == 4) {
+                        entry->unk00 |= 0x4000;
+                    }
+                }
+            }
+        } else {
+            for (i = 0; i < D_800A97BC_main->unk14; i++) {
+                func_800048D0_main((UnkStruct_800048D0 *)&D_800A97BC_main->unk08[i]);
+            }
+            D_800A97BC_main->unk31 = 0x7F;
+        }
+    }
+    if (D_800A97BC_main->unk24 < 0) {
+        if (++D_800A97BC_main->unk24 != 0) {
+            i = 0x7F - ((-D_800A97BC_main->unk24 * D_800A97BC_main->unk20) >> 24);
+        } else {
+            i = 0x7F;
+        }
+        if (i != D_800A97BC_main->unk31) {
+            D_800A97BC_main->unk31 = i;
+            for (i = 0; i < D_800A97BC_main->unk14; i++) {
+                entry = &D_800A97BC_main->unk08[i];
+                if (entry->unk04 == 4) {
+                    entry->unk00 |= 0x4000;
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80006A8C_main);
 
