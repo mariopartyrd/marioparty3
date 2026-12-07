@@ -383,7 +383,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801069B0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106A38_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106AA8_modesel);
+void func_80106AA8_modesel(s32 fileId) {
+    D_80110990_modesel = func_8000B838_main(fileId);
+    D_80110992_modesel = InitEspriteSlot(D_80110990_modesel, 0, 0);
+    func_8000BC48_main(D_80110992_modesel, 0x4000);
+    func_8000BBD4_main(D_80110992_modesel, 160, 120);
+}
 
 void func_80106B0C_modesel(void) {
     func_8000C184_main(D_80110992_modesel);
