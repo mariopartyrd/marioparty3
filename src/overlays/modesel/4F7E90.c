@@ -690,7 +690,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109DB8_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109E90_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109FCC_modesel);
+void func_80109FCC_modesel(omObjData *obj) {
+    s32 index = obj->work[0];
+    s32 time = obj->work[1];
+
+    if (time == 200) {
+        func_8010677C_modesel(index, 0);
+    } else if (time == 0) {
+        func_8010677C_modesel(index, 1);
+    }
+    time += 4;
+    obj->work[1] = time;
+}
 
 void func_8010A020_modesel(s32 arg0) {
     omObjData *obj = omAddObj(6, 0, 0, -1, func_80109FCC_modesel);
