@@ -890,7 +890,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110270_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110394_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110460_mstory4);
+void func_80110460_mstory4(s16 model, s32 a, s32 b, s32 c) {
+    MStory4ModelWork *work = (MStory4ModelWork *)HmfModelData[model].unkBC;
+
+    work->unk1C = a;
+    work->unk20 = b;
+    work->unk24 = c;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110494_mstory4);
 
