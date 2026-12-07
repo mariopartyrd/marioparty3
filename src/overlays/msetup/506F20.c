@@ -95,6 +95,13 @@ extern s32 D_80119E64_msetup[];
 s16 func_801138F8_msetup(s32, s32, s32 *, s32);
 extern s32 D_80119E70_msetup[];
 
+typedef struct MsetupEntry14 {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ char unk04[0x10];
+} MsetupEntry14; // sizeof 0x14
+extern MsetupEntry14 D_8011A9F0_msetup[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -151,7 +158,14 @@ void func_8010BE8C_msetup(s16 arg0) {
     func_8010BC18_msetup(0, arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BEB0_msetup);
+s16 func_8010BEB0_msetup(s16 index, s16 value) {
+    s16 old = D_8011A9F0_msetup[index].unk02;
+
+    if (value >= 0) {
+        D_8011A9F0_msetup[index].unk02 = value;
+    }
+    return old;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BEF8_msetup);
 
