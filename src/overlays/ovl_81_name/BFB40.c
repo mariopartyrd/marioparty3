@@ -15,6 +15,10 @@ f32 func_800D76D0_name_81(Vec *arg0);
 extern s16 D_801029C4_name_81;
 extern s16 D_80105624_name_81;
 
+typedef struct NamePrcData {
+    /* 0x00 */ Object *obj;
+} NamePrcData;
+
 void func_800D7D70_name_81(void) {
     s32 i;
 
@@ -198,7 +202,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D94C4_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D9668_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D96F4_name_81);
+void func_800D96F4_name_81(void) {
+    Object *obj = ((NamePrcData *)HuPrcCurrentGet()->user_data)->obj;
+
+    func_8001C814_main(obj->omObj1->model[0], 3, 0);
+    func_800EFABC_name_81(obj);
+    func_800D8F3C_name_81(obj);
+    omDelPrcObj(NULL);
+}
 
 void func_800D974C_name_81(Object *arg) {
     Process *temp = omAddPrcObj(func_800D96F4_name_81, 0, 0, 0x40);
