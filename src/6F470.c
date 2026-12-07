@@ -68,6 +68,13 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ s16 fc;
+    /* 0x02 */ s16 fgain;
+    /* 0x08 */ union {
+        s16 fccoef[16];
+        s64 force_aligned;
+    } fcvec;
+    /* 0x28 */ void *fstate;
+    /* 0x2C */ s32 first;
 } UnkLowPass6F470;
 
 typedef struct UnkDelay6F470_s {
@@ -349,4 +356,27 @@ Acmd *func_8006F668_main(UnkReverb6F470 *r, s16 *curr_ptr, s32 buff, Acmd *p) {
     return ptr;
 }
 
-INCLUDE_ASM("asm/nonmatchings/6F470", func_8006F780_main);
+#define aLoadADPCMN(pkt, c, d)                                          \
+    {                                                                   \
+        Acmd *_a = (Acmd *)pkt;                                         \
+        _a->words.w0 = _SHIFTL(A_LOADADPCM, 24, 8) | _SHIFTL(c, 0, 24); \
+        _a->words.w1 = (unsigned int)d;                                 \
+    }
+
+#define aPoleFilterN(pkt, f, g, t, s)                                         \
+    {                                                                         \
+        Acmd *_a = (Acmd *)pkt;                                               \
+        _a->words.w0 = (_SHIFTL(A_POLEF, 24, 8) | _SHIFTL(f, 16, 8) |         \
+                        _SHIFTL(g, 0, 16));                                   \
+        _a->words.w1 = _SHIFTL(t, 24, 8) | _SHIFTL((unsigned int)(s), 0, 24); \
+    }
+
+Acmd *func_8006F780_main(UnkLowPass6F470 *lp, s32 buff, Acmd *p) {
+    Acmd *ptr = p;
+    s32 t = buff >> 8;
+
+    aLoadADPCMN(ptr++, 32, osVirtualToPhysical(lp->fcvec.fccoef));
+    aPoleFilterN(ptr++, lp->first, lp->fgain, t, osVirtualToPhysical(lp->fstate));
+    lp->first = 0;
+    return ptr;
+}
