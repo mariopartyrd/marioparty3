@@ -80,7 +80,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A598_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A738_baby_bowser_broadside);
+void func_8010A738_baby_bowser_broadside(s16 id, s32 x, s32 y) {
+    BabyBowserBroadsideSprite *entry = &D_80110018_baby_bowser_broadside[id];
+
+    if (entry->active != 0) {
+        func_80054FF8_main(entry->sprite, 0, 0);
+        HuSprAttrReset(entry->sprite, 0, 0x8000);
+        func_80054904_main(entry->sprite, 0, x, y);
+        entry->active = 2;
+    }
+}
 
 void func_8010A7CC_baby_bowser_broadside(s16 id) {
     BabyBowserBroadsideSprite *entry = &D_80110018_baby_bowser_broadside[id];
