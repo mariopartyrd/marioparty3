@@ -525,7 +525,20 @@ s32 func_801085E4_koopa(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80108664_koopa);
+s32 func_80108664_koopa(void) {
+    MBWinOpen(0x421A);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    func_80108360_koopa(0xB0037);
+    MBWinOpen(0x421B);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    MBWinOpen(0x420F);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    func_800E4B18_shared_board();
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801086E4_koopa);
 
