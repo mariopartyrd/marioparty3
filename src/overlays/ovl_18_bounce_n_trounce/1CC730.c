@@ -37,6 +37,14 @@ extern s8 D_8010ABDC_bounce_n_trounce[];
 extern u16 D_8010ABE0_bounce_n_trounce[];
 void func_80107114_bounce_n_trounce(omObjData *, s8, s8, u16);
 
+typedef struct BounceTrounceWork48 {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 state;
+    /* 0x04 */ char unk04[0x40];
+    /* 0x44 */ s32 unk44;
+    /* 0x48 */ s32 unk48;
+} BounceTrounceWork48;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801059A0_bounce_n_trounce);
 
 void func_80105C84_bounce_n_trounce(omObjData *obj) {
@@ -87,7 +95,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80107EDC_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108350_bounce_n_trounce);
+void func_80108350_bounce_n_trounce(omObjData *obj) {
+    BounceTrounceWork48 *work = obj->data;
+
+    if (work->state != 2 && work->state != 3) {
+        work->state = 0;
+    }
+    work->unk44 = 0;
+    work->unk48 = 0;
+    func_8001C258_main(obj->model[3], 4, 4);
+}
 
 void func_80108398_bounce_n_trounce(omObjData *attacker, omObjData *target) {
     BounceSpeedData *attackerData = attacker->data;
