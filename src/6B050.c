@@ -55,4 +55,10 @@ INCLUDE_ASM("asm/nonmatchings/6B050", func_8006AA6C_main);
 
 INCLUDE_ASM("asm/nonmatchings/6B050", func_8006AC8C_main);
 
-INCLUDE_ASM("asm/nonmatchings/6B050", func_8006ADCC_main);
+s16 func_8006ADCC_main(s16 ivol, s32 samples, s16 ratem, u16 ratel) {
+    samples >>= 3;
+    if (samples == 0) {
+        return ivol;
+    }
+    return ivol + (((ratel * samples) >> 16) + ratem * samples);
+}
