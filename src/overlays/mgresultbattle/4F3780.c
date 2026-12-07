@@ -191,7 +191,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107610_mgr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107B5C_mgresultbattle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107BDC_mgresultbattle);
+void func_80107BDC_mgresultbattle(f32 rotZ) {
+    omObjData *obj = D_80108F90_mgresultbattle;
+
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, rotZ);
+    Hu3DModelRotSet(obj->model[3], 0.0f, 0.0f, rotZ);
+}
 
 void func_80107C44_mgresultbattle(void) {
     omObjData *obj = D_80108F90_mgresultbattle;
