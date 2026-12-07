@@ -44,6 +44,8 @@ typedef struct {
 } RGBA;
 extern u8 D_800D2008_main;
 
+void func_8010C1C4_slot_synch(f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80105B98_slot_synch);
@@ -247,7 +249,9 @@ f32 func_8010C384_slot_synch(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C39C_slot_synch);
+void func_8010C39C_slot_synch(f32 a, f32 b, f32 c) {
+    func_8010C1C4_slot_synch(c, b, __builtin_fabsf(func_8010C0C0_slot_synch(c, b) * a));
+}
 
 void func_8010C3FC_slot_synch(omObjData *arg0, u32 color) {
     arg0->work[0] = color >> 24;
