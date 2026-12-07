@@ -2,7 +2,8 @@
 
 typedef struct UnkTemp { // is this just a copy of PlayerResult ?
     /* 0x00 */ u8 unk_00;
-    /* 0x01 */ char unk_01[3];
+    /* 0x01 */ char unk_01;
+    /* 0x02 */ s16 unk_02;
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ char unk_06[2];
     /* 0x08 */ s16 unk_08;
@@ -114,7 +115,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A358_mgre
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A3E4_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A454_mgresultboard);
+s32 func_8010A454_mgresultboard(s32 unused, s8 index, s8 value) {
+    D_8010AFB0_mgresultboard[index].unk_02 = value;
+    D_8010AFB0_mgresultboard[index].unk_04 = -1;
+    D_8010AFB0_mgresultboard[index].unk_00 = 0;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A4A0_mgresultboard);
 
