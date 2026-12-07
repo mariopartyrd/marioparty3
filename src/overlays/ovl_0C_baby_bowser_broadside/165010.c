@@ -28,6 +28,19 @@ void func_8010A81C_baby_bowser_broadside(void);
 void func_8010ACF8_baby_bowser_broadside(void);
 void func_8010B3B4_baby_bowser_broadside(void);
 
+typedef struct BroadsideCannon {
+    /* 0x00 */ char unk00[0x18];
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ char unk1A[0xE];
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ char unk2C[0x26];
+    /* 0x52 */ u8 unk52;
+    /* 0x53 */ char unk53[5];
+    /* 0x58 */ f32 dirX;
+    /* 0x5C */ f32 dirZ;
+} BroadsideCannon;
+extern BroadsideCannon *D_80110008_baby_bowser_broadside;
+
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
 }
@@ -115,7 +128,13 @@ void func_801087CC_baby_bowser_broadside(s16 model) {
     HmfModelData[model].unk40 = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108804_baby_bowser_broadside);
+void func_80108804_baby_bowser_broadside(f32 angle) {
+    D_80110008_baby_bowser_broadside->dirX = cosdf(angle);
+    D_80110008_baby_bowser_broadside->dirZ = sindf(angle);
+    D_80110008_baby_bowser_broadside->unk52 = 1;
+    D_80110008_baby_bowser_broadside->unk18 = 0;
+    D_80110008_baby_bowser_broadside->unk28 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108860_baby_bowser_broadside);
 
