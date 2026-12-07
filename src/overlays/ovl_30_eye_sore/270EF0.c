@@ -46,6 +46,18 @@ extern CoconutConkWork D_8010AF70_eye_sore[50];
 
 void func_8010605C_eye_sore(omObjData *);
 
+extern s8 D_8010AF20_eye_sore;
+extern s16 D_8010CBB0_eye_sore;
+extern s8 D_8010CA5A_eye_sore;
+extern s8 D_8010CC11_eye_sore;
+extern s8 D_8010AF6C_eye_sore;
+extern s8 D_8010CC10_eye_sore;
+void func_8010A464_eye_sore(void);
+void func_80108AAC_eye_sore(void);
+void func_80109854_eye_sore(void);
+void func_8010A3C0_eye_sore(void);
+void func_8010A684_eye_sore(omObjData *);
+
 void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
@@ -218,7 +230,21 @@ void func_8010A62C_eye_sore(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010A684_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010A8EC_eye_sore);
+void func_8010A8EC_eye_sore(omObjData *obj) {
+    D_8010AF20_eye_sore = 0;
+    D_8010CBB0_eye_sore = 1800;
+    D_8010CA5A_eye_sore = 0;
+    D_8010CC11_eye_sore = 0;
+    D_8010AF6C_eye_sore = 0;
+    D_8010CC10_eye_sore = 0;
+    func_8010A464_eye_sore();
+    func_80106210_eye_sore();
+    func_80108AAC_eye_sore();
+    func_80109854_eye_sore();
+    func_8010A3C0_eye_sore();
+    WipeCreateIn(0xFF, 16);
+    obj->func = func_8010A684_eye_sore;
+}
 
 void func_8010A97C_eye_sore(void) {
 }
