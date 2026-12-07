@@ -121,7 +121,40 @@ void func_8005A6B0_main(void) {
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005A968_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005B040_main);
+extern u8 D_800A2324_main[];
+
+void func_8005B040_main(u8 *buf, s16 w, s16 h) {
+    s16 stride = w / 2;
+    s16 i;
+    s16 j;
+    s16 x;
+    u8 a;
+    u8 b;
+
+    for (x = 0; x < stride; x++) {
+        *(buf + x) = 0x44;
+        *(buf + stride + x) = 0x77;
+        *(buf + (h - 2) * stride + x) = 0x77;
+        *(buf + (h - 1) * stride + x) = 0x44;
+    }
+    for (i = 0; i < h; i++) {
+        *(buf + stride * i) = 0x47;
+        *(buf + stride * i + stride - 1) = 0x74;
+    }
+    for (i = 0; i < 4; i++) {
+        j = i * 2;
+        buf[i * stride] = D_800A2324_main[j];
+        buf[i * stride + 1] = D_800A2324_main[j + 1];
+        buf[(h - i - 1) * stride] = D_800A2324_main[j];
+        buf[(h - i - 1) * stride + 1] = D_800A2324_main[j + 1];
+        a = (D_800A2324_main[j] >> 4) | (D_800A2324_main[j] << 4);
+        b = (D_800A2324_main[j + 1] >> 4) | (D_800A2324_main[j + 1] << 4);
+        buf[i * stride + stride - 2] = b;
+        buf[i * stride + stride - 1] = a;
+        buf[(h - i - 1) * stride + stride - 2] = b;
+        buf[(h - i - 1) * stride + stride - 1] = a;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005B238_main);
 
