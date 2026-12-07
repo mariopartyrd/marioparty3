@@ -155,7 +155,7 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80000650_main);
 
 void func_800007FC_main(str800D5298 *arg0) {
     osCreateMesgQueue(&D_800A9718_main, D_800A9650_main, 0x32);
-    bzero(&D_800A9740_main, sizeof(str800D5298));
+    bzero(&D_800A9740_main, 0x6C);
     D_800A9740_main.unk40 = 1;
     D_800A9740_main.unk44 = 60;
     D_800CB8AC_main = 0;
@@ -259,7 +259,9 @@ void func_80000EA8_main(str800D5298 *arg0) {
     bcopy(func_80000E9C_main(), arg0, 0x6C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000EDC_main);
+s16 func_80000EDC_main(void) {
+    return func_80000E9C_main()->unk70;
+}
 
 s32 func_80000EFC_main(void) {
     return 0x660104;

@@ -126,6 +126,10 @@ typedef struct str800D5298 {
     s32 unk60;
     s32 unk64;
     s32 unk68;
+    s32 unk6C;
+    s16 unk70;
+    s16 unk72;
+    s16 unk74;
 } str800D5298;
 
 typedef struct HeapNode {
