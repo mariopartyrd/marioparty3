@@ -327,6 +327,12 @@ typedef struct W02ModelWork {
 extern s32 D_8011D95C_w02;
 void func_8011946C_w02(s16);
 
+extern event_table_entry D_8011D688_w02[];
+extern event_table_entry D_8011D9CC_w02[];
+extern event_table_entry D_8011D700_w02[];
+extern event_table_entry D_8011D894_w02[];
+void func_8011B8A0_w02(void);
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -803,7 +809,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107780_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107830_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107B4C_w02);
+void func_80107B4C_w02(void) {
+    HuAudSeqPlay(0x19);
+    D_800CE198_main = 0x19;
+    func_800F8D6C_shared_board(0x19);
+    Hu3DCamInit(2);
+    func_80107830_w02();
+    MBMasuEventTblAdd(D_8011D688_w02);
+    MBMasuEventTblAdd(D_8011D9CC_w02);
+    MBHatenaFuncSet(func_8011B8A0_w02);
+    MBMasuEventTblAdd(D_8011D700_w02);
+    MBMasuEventTblAdd(D_8011D894_w02);
+    MBStart(0);
+}
 
 void func_80107BD0_w02(void) {
     Hu3DCamInit(1U);
