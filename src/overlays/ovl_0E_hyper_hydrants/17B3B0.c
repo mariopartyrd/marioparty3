@@ -26,6 +26,8 @@ extern omObjData *D_8010BFE0_hyper_hydrants;
 extern s32 D_8010BF9C_hyper_hydrants;
 void func_8010B38C_hyper_hydrants(void);
 
+void func_8004AE00_main(s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801059A0_hyper_hydrants);
 
 void func_80105CB4_hyper_hydrants(MinigameSetupInfo *info) {
@@ -122,7 +124,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010B8B0_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010BC80_hyper_hydrants);
+s16 func_8010BC80_hyper_hydrants(s16 fx, s16 right, s8 positional, s16 player) {
+    s16 id;
+
+    if (positional) {
+        id = func_8004AC98_main(fx, player);
+    } else {
+        id = HuAudFXPlay(fx);
+    }
+    if (right == 0) {
+        func_8004AE00_main(id, 0x20);
+    } else {
+        func_8004AE00_main(id, 0x60);
+    }
+    return id;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010BD14_hyper_hydrants);
 
