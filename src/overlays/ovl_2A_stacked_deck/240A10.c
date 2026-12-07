@@ -129,7 +129,12 @@ void func_80106290_stacked_deck(u8 arg0) {
     D_8010F6F4_stacked_deck = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010629C_stacked_deck);
+void func_8010629C_stacked_deck(omObjData *obj, s16 motion, s16 start, s16 end, s16 attr, s16 *current) {
+    if (*current != motion) {
+        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[motion]].unk02, start, end, attr);
+        *current = motion;
+    }
+}
 
 f32 func_80106338_stacked_deck(f32 arg0, f32 *arg1, f32 arg2) {
     f32 temp_f0;
