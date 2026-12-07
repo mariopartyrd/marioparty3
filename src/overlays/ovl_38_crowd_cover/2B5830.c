@@ -32,9 +32,30 @@ typedef struct MgEntityWork {
 } MgEntityWork; // sizeof 0x68
 extern MgEntityWork *D_8010D8EC_crowd_cover;
 
+extern f32 D_8010D8E8_crowd_cover;
+extern f32 D_8010D868_crowd_cover[4][4];
+extern f32 D_8010D8A8_crowd_cover[4][4];
+void func_80105CD4_crowd_cover(f32 (*)[4], f32 (*)[4]);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105B58_crowd_cover);
+void func_80105B58_crowd_cover(omObjData *obj) {
+    HuCamera *camera;
+
+    CZoom = 400.0f;
+    CRot.x = -45.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 200.0f;
+    Center.z = 0.0f;
+    omOutView(obj);
+    camera = gCameraList;
+    D_8010D8E8_crowd_cover = sindf(camera->fov[0] / 2.0) / cosdf(camera->fov[0] / 2.0);
+    guMtxL2F(D_8010D868_crowd_cover, &camera->mtxs[0].lookAtMtx);
+    guMtxL2F(D_8010D8A8_crowd_cover, &camera->mtxs[0].lookAtMtx);
+    func_80105CD4_crowd_cover(D_8010D8A8_crowd_cover, D_8010D8A8_crowd_cover);
+}
 
 void func_80105C54_crowd_cover(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
     out->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0];
