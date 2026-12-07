@@ -371,7 +371,13 @@ void func_80110DC4_puddle_paddle(omObjData *obj, f32 x, f32 y, f32 z) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110E1C_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110E84_puddle_paddle);
+void func_80110E84_puddle_paddle(HuMtx4F mtx, f32 angle) {
+    func_80110D3C_puddle_paddle(mtx);
+    mtx[0][0] = cosdf(angle);
+    mtx[0][2] = -sindf(angle);
+    mtx[2][0] = sindf(angle);
+    mtx[2][2] = cosdf(angle);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110EEC_puddle_paddle);
 
