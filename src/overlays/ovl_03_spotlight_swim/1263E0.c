@@ -62,6 +62,9 @@ extern u32 *D_8010D2F8_spotlight_swim[];
 extern u32 D_8010D47C_spotlight_swim;
 extern u32 D_8010D448_spotlight_swim;
 
+extern s8 D_8010D343_spotlight_swim;
+void func_80105C04_spotlight_swim(s32, s16);
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -173,7 +176,12 @@ void func_80106754_spotlight_swim(void) {
     D_8010DCC0_spotlight_swim = omAddObj(1200, 5, 3, -1, func_801065C4_spotlight_swim);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106790_spotlight_swim);
+void func_80106790_spotlight_swim(omObjData *obj) {
+    if (obj->work[2] == 0 && D_8010D343_spotlight_swim == 1) {
+        func_80105C04_spotlight_swim(3, (s16)obj->work[0]);
+    }
+    obj->work[2] = (obj->work[2] + 1) % 10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106808_spotlight_swim);
 
