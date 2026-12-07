@@ -67,7 +67,14 @@ s8 func_8010DAA4_chancetime(void) {
     return D_8010FB81_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DAB0_chancetime);
+void func_8010DAB0_chancetime(void) {
+    omObjData *obj = D_801100C8_chancetime;
+    s8 i;
+
+    for (i = 0; i < 3; i++) {
+        func_8001C258_main(obj->model[i + 1], 4, 4);
+    }
+}
 
 void func_8010DB1C_chancetime(s8 index) {
     omObjData *obj = D_801100C8_chancetime;
