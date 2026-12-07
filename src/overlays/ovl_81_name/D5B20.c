@@ -805,7 +805,17 @@ void func_800F3B54_name_81(s32 player, u8 difficulty) {
 void func_800F3B8C_name_81(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3B94_name_81);
+void func_800F3B94_name_81(s32 player, Vec *pos) {
+    GW_PLAYER *playerData = MBDGetPlayerStruct(player);
+
+    HuVecCopy3F(&playerData->player_obj->scale, pos);
+    if (playerData->stats.partners.frontID != -1) {
+        HuVecCopy3F(&MBDGetPlayerPartnerRef(player, 0)->scale, pos);
+    }
+    if (playerData->stats.partners.backID != -1) {
+        HuVecCopy3F(&MBDGetPlayerPartnerRef(player, 1)->scale, pos);
+    }
+}
 
 void func_800F3C28_name_81(void) {
     GW_PLAYER *player = HuPrcCurrentGet()->user_data;
