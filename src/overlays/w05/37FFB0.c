@@ -320,6 +320,10 @@ extern GW_PLAYER GwPlayer[5]; // 5 players due to remnants of mp2's bowser bomb
 extern GW_SYSTEM GwSystem;
 extern s16 mbDlgWinId;
 
+s16 MBWinCreate(s16 arg0, s16 *arg1, s16 arg2);
+void func_800EBF98_shared_board(s16 arg0, s32 arg1);
+extern s16 mbDlgWinId;
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1065,7 +1069,19 @@ s32 func_801096DC_w05(s32 arg0, s32 arg1) {
     return func_8005E1D8_main(mbDlgWinId, 0, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80109960_w05);
+void func_80109960_w05(s16 arg0, s32 arg1, s16 arg2, s32 arg3) {
+    s16 sp10[2];
+    s16 winId;
+
+    func_80060394_main(1, sp10, arg1);
+    winId = MBWinCreate(arg0, sp10, arg2);
+    mbDlgWinId = winId;
+    func_8005B43C_main(winId, arg1, -1, -1);
+    func_80061388_main(winId);
+    func_800EBF98_shared_board(winId, arg3);
+    func_80061A5C_main(winId, 0);
+    func_8005F364_main(winId);
+}
 
 void func_80109A1C_w05(void) {
     while (TRUE) {
