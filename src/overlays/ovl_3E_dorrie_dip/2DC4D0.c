@@ -64,6 +64,16 @@ extern f32 D_8010A22C_dorrie_dip;
 extern s32 D_8010A200_dorrie_dip;
 void func_80107EE0_dorrie_dip(omObjData *);
 
+typedef struct DorrieDipFishWork {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ f32 dist[5];
+    /* 0x28 */ char unk28[0x14];
+    /* 0x3C */ s32 timer[5];
+    /* 0x50 */ char unk50[0x50];
+    /* 0xA0 */ u32 flags[5];
+} DorrieDipFishWork;
+extern omObjData *D_8010A23C_dorrie_dip;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105B44_dorrie_dip);
@@ -121,7 +131,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107690_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801079D4_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107D08_dorrie_dip);
+void func_80107D08_dorrie_dip(void) {
+    DorrieDipFishWork *work = D_8010A23C_dorrie_dip->data;
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        work->flags[i] |= 2;
+        work->timer[i] = 0;
+        work->dist[i] = 1500.0f;
+    }
+}
 
 void func_80107D58_dorrie_dip(void) {
     omObjData *obj = omAddObj(0xFE, 2, 3, -1, func_80107EE0_dorrie_dip);
