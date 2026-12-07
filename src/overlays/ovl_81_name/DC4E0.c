@@ -39,6 +39,10 @@ void func_800F7458_name_81(s32, f32, f32);
 
 extern s16 D_80105414_name_81[];
 
+void func_800F6110_name_81(void);
+void func_800F628C_name_81(s32);
+void func_800F4F20_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4710_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4E90_name_81);
@@ -81,7 +85,17 @@ void func_800F6220_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F628C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6390_name_81);
+void func_800F6390_name_81(void) {
+    s32 i;
+
+    func_800F6110_name_81();
+    for (i = 0; i < 2; i++) {
+        func_800F628C_name_81(i);
+    }
+    D_80105410_name_81 = omAddPrcObj(func_800F4F20_name_81, 0, 0x2000, 0);
+    omPrcSetStatBit(D_80105410_name_81, 0x80);
+    D_80105420_name_81 = D_80105422_name_81 = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6408_name_81);
 
