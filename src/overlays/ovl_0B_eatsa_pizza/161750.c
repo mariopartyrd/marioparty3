@@ -3,9 +3,30 @@
 
 extern u32 D_80109148_eatsa_pizza;
 
+extern f32 D_801093D8_eatsa_pizza;
+extern f32 D_80109358_eatsa_pizza[4][4];
+extern f32 D_80109398_eatsa_pizza[4][4];
+void func_80105C64_eatsa_pizza(f32 (*)[4], f32 (*)[4]);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801059A0_eatsa_pizza);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105AF4_eatsa_pizza);
+void func_80105AF4_eatsa_pizza(omObjData *obj) {
+    HuCamera *camera;
+
+    CZoom = 2000.0f;
+    CRot.x = 0.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 0.0f;
+    Center.z = -100.0f;
+    omOutView(obj);
+    camera = gCameraList;
+    D_801093D8_eatsa_pizza = sindf(camera->fov[0] / 2.0) / cosdf(camera->fov[0] / 2.0);
+    guMtxL2F(D_80109358_eatsa_pizza, &camera->mtxs[0].lookAtMtx);
+    guMtxL2F(D_80109398_eatsa_pizza, &camera->mtxs[0].lookAtMtx);
+    func_80105C64_eatsa_pizza(D_80109398_eatsa_pizza, D_80109398_eatsa_pizza);
+}
 
 void func_80105BE4_eatsa_pizza(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
     out->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0];
