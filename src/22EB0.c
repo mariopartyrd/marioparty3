@@ -3,12 +3,7 @@
 
 extern Gfx *gMainGfxPos;
 extern u8 D_800CC0A8_main;
-typedef struct ClipRatioPair {
-    /* 0x00 */ s32 neg;
-    /* 0x04 */ s32 pos;
-} ClipRatioPair;
-
-extern ClipRatioPair D_800A0AE8_main[];
+extern s32 D_800A0AE8_main[];
 
 void func_80018544_main(s32, s32);
 void func_80019C00_main(void *data);
@@ -254,7 +249,12 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002A358_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002AC5C_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002AF40_main);
+void func_8002AF40_main(void) {
+    gMoveWd(gMainGfxPos++, G_MW_CLIP, G_MWO_CLIP_RNX, D_800A0AE8_main[D_800CC0A8_main * 2]);
+    gMoveWd(gMainGfxPos++, G_MW_CLIP, G_MWO_CLIP_RNY, D_800A0AE8_main[D_800CC0A8_main * 2]);
+    gMoveWd(gMainGfxPos++, G_MW_CLIP, G_MWO_CLIP_RPX, D_800A0AE8_main[D_800CC0A8_main * 2 + 1]);
+    gMoveWd(gMainGfxPos++, G_MW_CLIP, G_MWO_CLIP_RPY, D_800A0AE8_main[D_800CC0A8_main * 2 + 1]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002AFEC_main);
 
