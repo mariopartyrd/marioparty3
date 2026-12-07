@@ -307,7 +307,81 @@ s32 func_80023264_main(HmfData *arg0) {
     return var_s2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_80023404_main);
+extern u8 D_800CD6A6_main;
+extern f32 D_800D41F0_main[4][4];
+extern s16 D_800D5214_main;
+extern s16 D_800D138A_main;
+extern f32 D_800D5A00_main[][4][4];
+void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+void func_80023700_main(HmfData *, s32);
+void func_80023AF8_main(HmfData *, s32);
+void func_8002404C_main(HmfData *, s32);
+void func_80024354_main(HmfData *, s32);
+void func_8002DFF8_main(HmfData *, f32, HmfModelData_Unk64_Unk8C_Struct *, s32);
+void func_8002EAC0_main(HmfData *, f32, f32);
+s32 func_8002C4C0_main(HmfData *arg0, s16 arg1, s32 arg2, s32 arg3);
+
+void func_80023404_main(HmfData *hmf, f32 (*arg1)[4], f32 (*arg2)[4]) {
+    f32 mtx[4][4];
+
+    if (hmf->unk14 == 0) {
+        return;
+    }
+    func_8002367C_main(D_800D5A00_main[0], arg1);
+    D_800D138A_main = 1;
+    guMtxIdentF(D_800D5A00_main[1]);
+    D_800D5214_main = 0;
+    func_8002367C_main(D_800D41F0_main, arg2);
+    if (hmf->unk01 & 4) {
+        if (hmf->unk60->unk50 & 0x70000000) {
+            func_8002C4C0_main(hmf, 0, (s32)arg1, (s32)mtx);
+            func_80018044_main(arg2, mtx, arg1);
+        }
+        func_800898F0_main((Mtx *)arg1, (Mtx *)MTXBuf + MTXBufNum);
+        func_80024DF0_main((s32)hmf, 0, (Mtx *)MTXBuf + MTXBufNum++, (Mtx *)arg1);
+        return;
+    }
+    if (hmf->unk80 == (HmfData_Unk80_Entry *)-1) {
+        if (hmf->unk8C != NULL) {
+            func_8002DFF8_main(hmf, hmf->unkA0, hmf->unk8C, 1);
+            if (hmf->unk90 != NULL) {
+                func_8002EAC0_main(hmf, hmf->unkA4, hmf->unkA8);
+            }
+            if (hmf->unk94 != NULL) {
+                func_8002DFF8_main(hmf, hmf->unkAC, hmf->unk94, 0);
+            }
+        }
+        if (hmf->unk64 == 0) {
+            return;
+        }
+        func_80023700_main(hmf, 0);
+    } else {
+        if (hmf->unk16 == 0) {
+            return;
+        }
+        if (D_800CD6A6_main != 0 && (u8)hmf->unk0B == 1 && (u8)hmf->unk0C != 0) {
+            func_8002404C_main(hmf, 0);
+        } else {
+            if (hmf->unk8C != NULL) {
+                func_8002DFF8_main(hmf, hmf->unkA0, hmf->unk8C, 1);
+                if (hmf->unk90 != NULL) {
+                    func_8002EAC0_main(hmf, hmf->unkA4, hmf->unkA8);
+                }
+                if (hmf->unk94 != NULL) {
+                    func_8002DFF8_main(hmf, hmf->unkAC, hmf->unk94, 0);
+                }
+            }
+            if (hmf->unk16 == 1) {
+                func_80024354_main(hmf, 0);
+            } else {
+                func_80023AF8_main(hmf, 0);
+            }
+        }
+    }
+    if (D_800C9528_main <= MTXBufNum) {
+        osSyncPrintf("Mtx Over\n");
+    }
+}
 
 void func_8002367C_main(f32 (*dst)[4], f32 (*src)[4]) {
     dst[0][0] = src[0][0];
