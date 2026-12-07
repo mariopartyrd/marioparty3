@@ -2,7 +2,8 @@
 
 typedef struct EndOfTheLineSeWork {
     /* 0x00 */ char unk00[4];
-    /* 0x04 */ u16 seNo[1];
+    /* 0x04 */ u16 seNo[2];
+    /* 0x08 */ u16 loopSeNo[1];
 } EndOfTheLineSeWork;
 typedef struct EndOfTheLineSeArgs {
     /* 0x00 */ u16 index;
@@ -66,7 +67,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010ABD4_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AC34_end_of_the_line);
+void func_8010AC34_end_of_the_line(EndOfTheLineSeArgs *args) {
+    EndOfTheLineSeWork *work = D_8010C738_end_of_the_line->data;
+
+    func_8000BB94_main(work->loopSeNo[args->index]);
+    omDelObj(args->obj);
+    args->obj = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AC80_end_of_the_line);
 
