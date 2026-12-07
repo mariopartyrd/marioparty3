@@ -99,7 +99,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108614_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801087CC_baby_bowser_broadside);
+void func_801087CC_baby_bowser_broadside(s16 model) {
+    HmfModelData[model].unk44 = 1.0f;
+    HmfModelData[model].unk40 = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108804_baby_bowser_broadside);
 
