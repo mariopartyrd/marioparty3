@@ -292,7 +292,9 @@ void func_80000F30_main(u32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000FC4_main);
+s16 func_80000FC4_main(void) {
+    return func_80000E9C_main()->unk74;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80000FE4_main);
 
