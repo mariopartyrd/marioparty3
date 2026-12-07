@@ -27,9 +27,13 @@ typedef struct CheepCheepChaseSprite {
 extern CheepCheepChaseSprite *D_8010E390_cheep_cheep_chase;
 
 typedef struct CheepChaseWork40 {
-    /* 0x00 */ char unk00[0xB];
+    /* 0x00 */ char unk00;
+    /* 0x01 */ s8 unk01;
+    /* 0x02 */ char unk02[9];
     /* 0x0B */ u8 unk0B;
-    /* 0x0C */ char unk0C[0x34];
+    /* 0x0C */ char unk0C[0x10];
+    /* 0x1C */ s16 timer;
+    /* 0x1E */ char unk1E[0x22];
 } CheepChaseWork40; // sizeof 0x40
 typedef struct CheepChaseSlot10 {
     /* 0x00 */ char unk00[5];
@@ -37,6 +41,9 @@ typedef struct CheepChaseSlot10 {
     /* 0x06 */ char unk06[0xA];
 } CheepChaseSlot10; // sizeof 0x10
 extern CheepChaseSlot10 *D_8010E398_cheep_cheep_chase;
+
+extern s16 D_8010E380_cheep_cheep_chase;
+void func_8010D7F4_cheep_cheep_chase(s8, CheepChaseWork40 *);
 
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
@@ -126,7 +133,17 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801085FC_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801088F8_cheep_cheep_chase);
+void func_801088F8_cheep_cheep_chase(CheepChaseWork40 *work) {
+    if (work->unk01 == 0) {
+        work->timer = 0;
+        work->unk01 = 1;
+    }
+    if (++work->timer >= 16) {
+        work->timer = 15;
+        func_8004AEF0_main(D_8010E380_cheep_cheep_chase, 15);
+        func_8010D7F4_cheep_cheep_chase(1, work);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010896C_cheep_cheep_chase);
 
