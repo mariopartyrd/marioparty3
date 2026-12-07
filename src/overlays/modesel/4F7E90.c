@@ -152,6 +152,8 @@ void func_8010ACA8_modesel(omObjData *);
 
 void func_801074F0_modesel(s32);
 
+s32 func_800452A0_main(void *, void *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -400,7 +402,19 @@ void func_80106B0C_modesel(void) {
     HuSprKill(D_80110990_modesel);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106B38_modesel);
+void *func_80106B38_modesel(void *data) {
+    u8 buf[0x100];
+    s32 size;
+    void *copy;
+
+    if ((u32)data > 0x80000000) {
+        size = func_800452A0_main(buf, data);
+        copy = HuMemAlloc(size);
+        bcopy(buf, copy, size);
+        return copy;
+    }
+    return data;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106BA0_modesel);
 
