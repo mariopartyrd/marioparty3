@@ -29,6 +29,10 @@ void func_801080E8_game_guys_lucky_7(void);
 void func_8010826C_game_guys_lucky_7(void);
 void func_80108374_game_guys_lucky_7(void);
 
+extern s16 D_8010D804_game_guys_lucky_7;
+extern s16 D_8010D798_game_guys_lucky_7[];
+void func_8010B528_game_guys_lucky_7(s16);
+
 void func_801059A0_game_guys_lucky_7(void) {
     func_80105A28_game_guys_lucky_7();
 }
@@ -255,7 +259,16 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010B334_game_guys_lucky_7);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010B498_game_guys_lucky_7);
+void func_8010B498_game_guys_lucky_7(void) {
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        if (((D_8010D804_game_guys_lucky_7 + i) & 7) == 0) {
+            func_8010B528_game_guys_lucky_7(D_8010D798_game_guys_lucky_7[i]);
+        }
+    }
+    D_8010D804_game_guys_lucky_7++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010B528_game_guys_lucky_7);
 
