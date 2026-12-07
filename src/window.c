@@ -476,7 +476,36 @@ INCLUDE_ASM("asm/nonmatchings/window", func_8005D30C_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005D83C_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005DAA4_main);
+void *func_8005DAA4_main(s16 win_id) {
+    TextWindow *window = &D_800CC69C_main[win_id];
+    s16 sprId = window->unk_6C;
+    HuSprite *spr;
+    s16 w;
+    s16 h;
+    s16 i;
+
+    if (window->unkE0[0] != NULL) {
+        return HuSprGet(sprId, 1)->unk_84->unk00[window->unk24].unk00;
+    } else {
+        w = window->unk44;
+        h = window->unk46;
+        spr = HuSprGet(sprId, 1);
+        for (i = 0; i < 3; i++) {
+            HuMemFree(spr->unk_84->unk00[i].unk00);
+            spr->unk_84->unk00[i].unk04 = w;
+            spr->unk_84->unk00[i].unk06 = window->unk42;
+            spr->unk_84->unk00[i].unk00 = window->unkE0[i] = HuMemAlloc(w * h / 2);
+            memset(window->unkE0[i], 0, w * h / 2);
+        }
+        HuMemFree(spr->unk_84->unk0C);
+        spr->unk_84->unk0C = HuMemAlloc(0x20);
+        bcopy(window, spr->unk_84->unk0C, 0x20);
+        if (!(window->unk_38 & 8)) {
+            HuSprAttrReset(sprId, 1, 0x8000);
+        }
+    }
+    return spr->unk_84->unk00[window->unk24].unk00;
+}
 
 void func_8005DC94_main(s16 id) {
     TextWindow *window = &D_800CC69C_main[id];
