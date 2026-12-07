@@ -503,7 +503,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010D594_mstory5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010D7D8_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010DADC_mstory5);
+void func_8010DADC_mstory5(omObjData *obj) {
+    HuPrcSleep(60);
+    func_80107228_mstory5(obj, 0.0f, 30.0f, 0.0f, 50);
+    D_8011529C_mstory5 = func_801085D8_mstory5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010DB30_mstory5);
 
