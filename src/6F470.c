@@ -44,9 +44,36 @@ typedef struct {
 typedef struct {
     /* 0x00 */ char unk00[0x14];
     /* 0x14 */ s16 *base;
-    /* 0x18 */ char unk18[4];
+    /* 0x18 */ s16 *input;
     /* 0x1C */ s32 length;
 } UnkReverb6F470;
+
+typedef struct {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ void *state;
+    /* 0x18 */ char unk18[8];
+    /* 0x20 */ f32 delta;
+    /* 0x24 */ s32 first;
+} UnkResampler6F470;
+
+typedef struct {
+    /* 0x00 */ u32 input;
+    /* 0x04 */ u32 output;
+    /* 0x08 */ char unk08[0x10];
+    /* 0x18 */ s32 rsdelta;
+    /* 0x1C */ char unk1C[8];
+    /* 0x24 */ UnkResampler6F470 *rs;
+} UnkDelay6F470;
+
+f32 func_80076A4C_main(UnkDelay6F470 *d, s32 count);
+Acmd *func_8006F540_main(UnkReverb6F470 *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+
+#define aResampleN(pkt, s, f, p, i, o)                                                                \
+    {                                                                                                 \
+        Acmd *_a = (Acmd *)pkt;                                                                       \
+        _a->words.w0 = _SHIFTL(A_RESAMPLE, 24, 8) | _SHIFTL(s, 0, 24);                                \
+        _a->words.w1 = _SHIFTL(f, 30, 2) | _SHIFTL(p, 14, 16) | _SHIFTL(i, 2, 12) | _SHIFTL(o, 0, 2); \
+    }
 
 #define aLoadBufferCount(pkt, d, c, s)                                                      \
     {                                                                                       \
@@ -114,7 +141,41 @@ INCLUDE_ASM("asm/nonmatchings/6F470", func_8006EE30_main);
 
 INCLUDE_ASM("asm/nonmatchings/6F470", func_8006F140_main);
 
-INCLUDE_ASM("asm/nonmatchings/6F470", func_8006F330_main);
+Acmd *func_8006F330_main(UnkReverb6F470 *r, UnkDelay6F470 *d, s32 buff, Acmd *p) {
+    Acmd *ptr = p;
+    s32 ratio, count;
+    s32 rbuff = 0x2E0;
+    s16 *out_ptr;
+    f32 fincount, fratio, delta;
+    s32 ramalign = 0;
+    s32 length;
+    s32 incount = 0xB8;
+    s32 o;
+
+    if (d->rs != NULL) {
+        length = d->output - d->input;
+        delta = func_80076A4C_main(d, incount);
+        delta /= length;
+        delta = (s32)(delta * 32768.0f);
+        delta = delta / 32768.0f;
+        fratio = 1.0 - delta;
+        fincount = d->rs->delta + (fratio * (f32)incount);
+        count = (s32)fincount;
+        d->rs->delta = fincount - (f32)count;
+        out_ptr = &r->input[-(d->output - d->rsdelta)];
+        ramalign = ((s32)out_ptr & 0x7) >> 1;
+        ptr = func_8006F540_main(r, out_ptr - ramalign, rbuff, count + ramalign, ptr);
+        ratio = (s32)(fratio * 32768.0f);
+        o = buff >> 8;
+        aResampleN(ptr++, osVirtualToPhysical(d->rs->state), d->rs->first, ratio, rbuff + (ramalign << 1), o);
+        d->rs->first = 0;
+        d->rsdelta += count - incount;
+    } else {
+        out_ptr = &r->input[-d->output];
+        ptr = func_8006F540_main(r, out_ptr, buff, incount, ptr);
+    }
+    return ptr;
+}
 
 Acmd *func_8006F540_main(UnkReverb6F470 *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p) {
     Acmd *ptr = p;
