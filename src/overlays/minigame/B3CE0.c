@@ -87,6 +87,8 @@ typedef struct MinigameE23E0Work {
 
 void func_8001F450_main(s16, s16, f32);
 
+void func_800E341C_minigame(void *, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
 void func_800E123C_minigame(omObjData *obj, u16 index, s32 dataNum, s32 attr, f32 speed) {
@@ -522,7 +524,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E317C_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E341C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E34D8_minigame);
+void func_800E34D8_minigame(omObjData *a, omObjData *b) {
+    void *bData = b->data;
+
+    func_800E341C_minigame(a->data, a->trans.x - b->trans.x, a->trans.z - b->trans.z);
+    func_800E341C_minigame(bData, b->trans.x - a->trans.x, b->trans.z - a->trans.z);
+}
 
 void func_800E3568_minigame(func_800E1BA8_minigame_ObjData *arg0, s32 arg1, s32 arg2) {
     if (arg1 < ARRAY_COUNT(arg0->unk104)) {
