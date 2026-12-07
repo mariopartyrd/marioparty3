@@ -528,7 +528,15 @@ void func_800F13C0_name_81(Process *arg0) {
     omDelPrcObj(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F140C_name_81);
+s16 func_800F140C_name_81(s32 mess, s16 y) {
+    s16 size[2];
+    s16 window;
+
+    func_80060394_main(1, size, mess);
+    window = func_8005A968_main(160 - size[0] / 2, y, size[0], size[1], 0, 0);
+    func_8005B43C_main(window, mess, -1, -1);
+    return window;
+}
 
 s16 func_800F14A8_name_81(void) {
     s16 var_t0;
