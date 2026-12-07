@@ -45,6 +45,13 @@ typedef struct ParasolPlummetFlags {
     /* 0x14 */ u32 flags;
 } ParasolPlummetFlags;
 
+typedef struct ParasolPlummetState {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ u32 flags;
+    /* 0x18 */ char unk18[0x2C];
+    /* 0x44 */ s32 timer;
+} ParasolPlummetState;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -111,7 +118,21 @@ void func_80107C30_parasol_plummet(omObjData *obj) {
     work->flags &= ~0x100;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107C94_parasol_plummet);
+void func_80107C94_parasol_plummet(omObjData *obj) {
+    ParasolPlummetState *work = obj->data;
+    u32 flags = work->flags;
+
+    if (flags & 2) {
+        return;
+    }
+    if (flags & 0x200) {
+        return;
+    }
+    if (flags & 1) {
+        work->flags = (flags | 0x200) & ~1;
+        work->timer = 10;
+    }
+}
 
 void func_80107CD4_parasol_plummet(omObjData *obj) {
     func_80107B5C_parasol_plummet_ObjData *data = obj->data;
