@@ -1179,7 +1179,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80112508_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80112584_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801125E8_filesel);
+s32 func_801125E8_filesel(u8 *name) {
+    s32 i;
+    s32 count;
+    u8 *c;
+
+    for (i = 0, count = 0; i < 10; i += 2, count++) {
+        s32 high;
+
+        c = name + i;
+        high = c[0] << 8;
+        if ((c[1] | high) == 0) {
+            break;
+        }
+    }
+    c = name + i;
+    c[1] = 0;
+    c[0] = 0;
+    return count;
+}
 
 void func_80112630_filesel(omObjData *obj) {
     s32 *counter;
