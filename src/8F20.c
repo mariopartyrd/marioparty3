@@ -198,7 +198,13 @@ s32 func_80008320_main(MP3AudioInitConfig *config, ALHeap *heap) {
 
 void func_80008750_main(void *arg);
 
-INCLUDE_ASM("asm/nonmatchings/8F20", func_80008678_main);
+void func_80008678_main(str800D5298 *arg0) {
+    osCreateMesgQueue((OSMesgQueue *)D_800AB9D8_main, (OSMesg *)(D_800AB9D8_main + 0x18), 8);
+    osCreateMesgQueue(&D_800ABDA0_main, D_800ABDB8_main, 0x20);
+    func_80008CC0_main((void *)arg0->unk64, 0);
+    osCreateThread(&D_800AB7F0_main, arg0->unk60, func_80008750_main, NULL, &D_800AB7D0_main, arg0->unk5C);
+    osStartThread(&D_800AB7F0_main);
+}
 
 void func_8000870C_main(str800D5298 *arg0) {
     osDestroyThread(&D_800AB7F0_main);
