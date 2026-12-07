@@ -1534,7 +1534,16 @@ void func_80112378_w04(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011276C_w04);
+void func_8011276C_w04(void) {
+    s32 i;
+
+    HuPrcSleep(10);
+    for (i = 1; i < 64; i++) {
+        MBStatusItemTPLvlSet(GwSystem.current_player_index, MBItemSelNoGet(), 255.0f - (i * 3.984f));
+        HuPrcVSleep();
+    }
+    MBStatusItemTPLvlSet(GwSystem.current_player_index, MBItemSelNoGet(), 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80112828_w04);
 
