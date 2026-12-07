@@ -130,7 +130,17 @@ u32 func_80109D70_locked_out(void) {
     return temp_v0 >> 0x10;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109DBC_locked_out);
+f32 func_80109DBC_locked_out(f32 y, f32 x) {
+    f32 range = 360.0f;
+    f32 angle = atan2df(y, x);
+
+    if (angle < -180.0f) {
+        angle += range;
+    } else if (angle >= 180.0) {
+        angle -= range;
+    }
+    return angle;
+}
 
 f32 func_80109E34_locked_out(Vec *a, Vec *b) {
     return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
