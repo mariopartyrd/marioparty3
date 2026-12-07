@@ -685,7 +685,34 @@ INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001E888_main);
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001EBC0_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001ED54_main);
+void func_8001ED54_main(s16 arg0) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    HmfModelData_Unk64_Unk60_Struct *obj;
+    HmfModelData_Unk64_Unk60_Unk54_Struct *entry;
+    s16 i, j, k;
+    s16 n;
+    u16 tmp16;
+    f32 tmpf;
+
+    for (i = 0; i < hmf->unk10; i++) {
+        obj = &hmf->unk60[i];
+        for (j = 0; j < obj->unk22; j++) {
+            entry = &obj->unk54[j];
+            n = entry->unk00 & 0x7F;
+            for (k = 0; k < n / 2; k++) {
+                tmp16 = entry->unk04[k];
+                entry->unk04[k] = entry->unk04[n - k - 1];
+                entry->unk04[n - k - 1] = tmp16;
+                tmpf = entry->unk0C[k];
+                entry->unk0C[k] = entry->unk0C[n - k - 1];
+                entry->unk0C[n - k - 1] = tmpf;
+                tmpf = entry->unk1C[k];
+                entry->unk1C[k] = entry->unk1C[n - k - 1];
+                entry->unk1C[n - k - 1] = tmpf;
+            }
+        }
+    }
+}
 
 void func_8001EED8_main(s16 arg0, u8 arg1, s8 arg2) {
     HmfModel *model = &HmfModelData[arg0];
