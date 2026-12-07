@@ -171,6 +171,8 @@ s32 func_80114034_duel06(void);
 
 GW_PLAYER *MBDGetPlayerStruct(s32);
 
+void func_8011402C_duel06(s8 *, s8 *);
+
 void func_801059D0_duel06(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -733,7 +735,22 @@ void func_80112758_duel06(void) {
     HuPrcSleep(30);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80112794_duel06);
+void func_80112794_duel06(void) {
+    s8 link;
+    s8 idx;
+    s8 nextLink = -1;
+    s8 nextIdx = -1;
+
+    if ((s16)MBDGetCurrentPlayerIndex() == 0) {
+        func_800E9F4C_name_81(0x15, &link, &idx);
+    } else {
+        func_800E9F4C_name_81(0x16, &link, &idx);
+    }
+    func_8011402C_duel06(&nextLink, &nextIdx);
+    func_800E24AC_name_81(link, idx, nextLink, nextIdx);
+    func_800ED214_name_81(GwSystem.current_player_index);
+    func_80110230_duel06((s16)MBDGetCurrentPlayerIndex());
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80112814_duel06);
 
@@ -919,7 +936,7 @@ void func_80113FF0_duel06(void) {
     }
 }
 
-void func_8011402C_duel06(void) {
+void func_8011402C_duel06(s8 *link, s8 *idx) {
 }
 
 s32 func_80114034_duel06(void) {
