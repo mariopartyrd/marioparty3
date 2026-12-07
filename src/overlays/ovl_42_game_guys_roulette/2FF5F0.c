@@ -2,9 +2,31 @@
 
 void func_8010A1FC_game_guys_roulette(s32, s32, s32, s32, s32);
 
+typedef struct GameGuysRouletteSprite {
+    /* 0x00 */ s32 values[3];
+    /* 0x0C */ s16 sprite;
+    /* 0x0E */ s16 unk_0E;
+} GameGuysRouletteSprite;
+typedef struct GameGuysRouletteWindow {
+    /* 0x00 */ char unk_00[0x84];
+    /* 0x84 */ s32 **unk_84;
+} GameGuysRouletteWindow;
+extern s16 D_8010AC34_game_guys_roulette;
+extern GameGuysRouletteSprite D_8010AC3C_game_guys_roulette;
+extern GameGuysRouletteWindow *D_8010AC38_game_guys_roulette;
+void func_80109FD0_game_guys_roulette(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_80108D20_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_80108FEC_game_guys_roulette);
+void func_80108FEC_game_guys_roulette(void) {
+    func_80109FD0_game_guys_roulette();
+    D_8010AC34_game_guys_roulette = 0;
+    D_8010AC3C_game_guys_roulette.unk_0E = 0;
+    func_80055458_main(D_8010AC3C_game_guys_roulette.sprite, 0, 0);
+    HuSprAttrReset(D_8010AC3C_game_guys_roulette.sprite, 0, 0xFFFF);
+    HuSprAttrSet(D_8010AC3C_game_guys_roulette.sprite, 0, 0x1000);
+    *D_8010AC38_game_guys_roulette->unk_84[0] = D_8010AC3C_game_guys_roulette.values[D_8010AC34_game_guys_roulette];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_80109078_game_guys_roulette);
 
