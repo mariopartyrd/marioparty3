@@ -583,7 +583,79 @@ INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003B7E8_main);
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003BB84_main);
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003C058_main);
+typedef struct UnkGMesFx {
+    /* 0x00 */ f32 unk00;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ char unk08[0x10];
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ u8 unk30;
+    /* 0x34 */ s32 unk34;
+    /* 0x38 */ s32 unk38;
+} UnkGMesFx; // size 0x3C
+
+extern UnkGMesFx D_800B1BC0_main[];
+extern u16 D_800D1100_main;
+extern s8 D_800D6A58_main;
+
+s32 func_8003C058_main(GAMEMES *gMes) {
+    UnkGMesFx *fx;
+    s32 i;
+    s32 ret;
+    s32 n = 6;
+
+    if (gMesCloseF || gMes->stat == 4) {
+        gMes->unk08 = 6;
+    }
+    ret = 1;
+    switch (gMes->unk08) {
+        case 1:
+            break;
+        case 2:
+            break;
+        case 3:
+            break;
+        case 4:
+            break;
+        case 5:
+            break;
+        case 0:
+            D_800D6A58_main = 1;
+            D_800D1100_main = 0;
+            for (i = 0; i < 32; i++) {
+                fx = &D_800B1BC0_main[i];
+                fx->unk00 = fx->unk04 = fx->unk18 = fx->unk1C = fx->unk28 = fx->unk2C = 0.0f;
+                fx->unk20 = fx->unk24 = 1.0f;
+                fx->unk30 = 0xFF;
+                fx->unk34 = 0;
+                fx->unk38 = 0;
+            }
+            gMes->unk06 = gMes->unk04 = gMes->unk0A = gMes->unk0C = gMes->unk0E = 0;
+            gMes->unk60 = gMes->unk64 = 0.0f;
+            gMes->unk68 = gMes->unk6C = 1.0f;
+            gMes->unk70 = 0.0f;
+            gMes->unk1C = 0;
+            func_8003A37C_main(gMes, "FINISH", 1, -1, -1);
+            func_80054904_main(gMes->strGId[0], 0, 0xA0, 0x78);
+            for (i = 0; i < n; i++) {
+                HuSprScaleSet(gMes->strGId[0], i + 1, 1.0f, 0.0f);
+                func_80055458_main(gMes->strGId[0], i + 1, 0);
+            }
+            break;
+        case 6:
+            GMesSprKill(gMes);
+            ret = 0;
+            break;
+    }
+    if (gMes->unk04 == 0) {
+        HuAudFXPlay(0x253);
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003C248_main);
 
