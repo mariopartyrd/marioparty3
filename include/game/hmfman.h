@@ -30,7 +30,9 @@ typedef struct {
     s16 unk26;
     s16 unk28;
     s16 unk2A;
-    char unk2C[0x24];
+    u16 unk2C;
+    u16 unk2E;
+    char unk30[0x20];
     s32 unk50;
     HmfModelData_Unk64_Unk60_Unk54_Struct* unk54;
     char unk58[0x10];
@@ -168,11 +170,28 @@ typedef struct {
 } HmfData;
 
 typedef struct {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ char unk24[0xC];
+} HmfModelData_UnkBC_Unk58_Struct; // size: 0x30
+
+typedef struct {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
     /* 0x04 */ u16 unk04;
-    /* 0x08 */ char unk08[0x10];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ char unk10[8];
     /* 0x18 */ void (*unk18)(s16);
+    /* 0x1C */ char unk1C[0x3C];
+    /* 0x58 */ HmfModelData_UnkBC_Unk58_Struct *unk58;
 } HmfModelData_UnkBC_Struct; // Size unknown
 
 typedef struct HmfModel {
