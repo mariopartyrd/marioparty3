@@ -12,6 +12,13 @@ typedef struct MinigameTimerC {
     /* 0x0C */ f32 unk0C;
 } MinigameTimerC;
 
+typedef struct MinigameE5848Work {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ u16 flags;
+} MinigameE5848Work;
+s32 func_800E5798_minigame(omObjData *, u16);
+void func_800E58F8_minigame(omObjData *, s32, u16);
+
 s32 func_800E4A80_minigame(omObjData *arg0) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
 
@@ -70,7 +77,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5690_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5798_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5848_minigame);
+s32 func_800E5848_minigame(omObjData *obj, u16 motion, u16 attr) {
+    MinigameE5848Work *work = obj->data;
+
+    if (func_800E5798_minigame(obj, motion) == 1) {
+        func_800E58F8_minigame(obj, 0x16, attr);
+        work->flags |= 0x100;
+        return 1;
+    }
+    return 0;
+}
 
 void func_800E58B4_minigame(omObjData *arg0, s32 arg1, s32 arg2) {
     arg0->motion[arg2] = arg0->motion[arg1];
