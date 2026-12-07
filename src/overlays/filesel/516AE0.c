@@ -129,6 +129,8 @@ extern FileselObjSlot D_80114598_filesel[];
 
 extern u8 (*D_801127FC_filesel[])[2];
 
+extern u8 (*D_80112844_filesel[])[2];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -852,7 +854,11 @@ s32 func_8010B4D0_filesel(s32 table, s32 index) {
     return D_801127FC_filesel[table][index][1] | high;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010B4FC_filesel);
+s32 func_8010B4FC_filesel(s32 table, s32 index) {
+    s32 high = D_80112844_filesel[table][index][0] << 8;
+
+    return D_80112844_filesel[table][index][1] | high;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010B528_filesel);
 
