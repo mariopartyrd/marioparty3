@@ -287,6 +287,9 @@ void func_800D9A40_shared_board(Object *arg0);
 
 extern s32 D_80120858_w05[4];
 
+extern RGB D_8011EE18_w05[];
+extern s32 D_80120858_w05[4];
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1583,7 +1586,34 @@ void func_80114B70_w05(void) {
     omDelPrcObj(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80114CE0_w05);
+void func_80114CE0_w05(omObjData *obj) {
+    RGB2 sp18;
+    RGB2 sp28;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i <= 0; i++) {
+        sp18.r = D_8011EE18_w05[i].r;
+        sp18.g = D_8011EE18_w05[i].g;
+        sp18.b = D_8011EE18_w05[i].b;
+
+        sp28.r = (D_8011EE18_w05[i + 1].r - sp18.r) / 30;
+        sp28.g = (D_8011EE18_w05[i + 1].g - sp18.g) / 30;
+        sp28.b = (D_8011EE18_w05[i + 1].b - sp18.b) / 30;
+
+        for (j = 0; j < 30; j++) {
+            func_80055420_main(D_80120858_w05[3], 0, sp18.r, sp18.g, sp18.b);
+            sp18.r += sp28.r;
+            sp18.g += sp28.g;
+            sp18.b += sp28.b;
+            HuPrcVSleep();
+        }
+        func_80055420_main(D_80120858_w05[3], 0, D_8011EE18_w05[i + 1].r, D_8011EE18_w05[i + 1].g, D_8011EE18_w05[i + 1].b);
+        HuPrcSleep(0xA);
+    }
+
+    omDelPrcObj(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80114EA8_w05);
 
