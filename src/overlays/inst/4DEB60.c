@@ -44,6 +44,10 @@ extern Vec D_8010D418_inst;
 extern Vec D_8010D424_inst;
 extern Vec D_8010D430_inst;
 
+extern s32 D_8010D520_inst;
+void func_80108870_inst(omObjData *);
+extern void (*D_8010DDE4_inst)(omObjData *);
+
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
     s16 var_a1 = 0;
@@ -363,7 +367,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80108350_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_8010872C_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80108808_inst);
+void func_80108808_inst(omObjData *obj) {
+    if (++D_8010D520_inst >= 100) {
+        func_8001C258_main(obj->model[0], 4, 0);
+        HuAudFXPlay(0x135);
+        D_8010DDE4_inst = func_80108870_inst;
+        D_8010D520_inst = 0;
+        func_8010C8D0_inst();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80108870_inst);
 
