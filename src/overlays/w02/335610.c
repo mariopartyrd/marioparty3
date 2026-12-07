@@ -7,7 +7,7 @@
 #include "../ovl_80_shared_board/10C230.h"
 
 void func_80105CA4_w02(void);
-void func_80106094_w02(void *);
+void func_80106094_w02(omObjData **arg);
 extern s32 D_8011C6B0_w02[];
 extern s32 D_8011C6CC_w02[];
 extern Object *D_8011EBD8_w02[];
@@ -433,7 +433,16 @@ void func_80105CA4_w02(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80106094_w02);
+void func_80106094_w02(omObjData **arg) {
+    omObjData *s0 = *arg;
+
+    s0->scale.y = 4.0f;
+    s0->scale.z = -0.6f;
+    HuPrcSleep(3);
+    while (s0->scale.z != 0.0f) {
+        HuPrcVSleep();
+    }
+}
 
 #define GET_STAR_MODEL() D_8011EBD8_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]]
 // MB3Ev_StarMapView
