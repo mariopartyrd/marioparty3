@@ -51,7 +51,48 @@ s32 func_8002D3D0_main(s32 arg0, u8 *data, s16 slot);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_800222B0_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_800224BC_main);
+typedef struct {
+    /* 0x00 */ char unk00[0x60];
+} UnkStruct_800D1408; // size 0x60
+
+extern u16 D_800D20EE_main;
+extern u8 D_800D2008_main;
+extern void *D_800D6A98_main[];
+extern void *D_800D5308_main;
+extern void *D_800CD1B8_main[];
+extern void *MTXBuf;
+extern Gfx *D_800D1F38_main[];
+extern Gfx *D_800D1FF8_main;
+extern UnkStruct_800D1408 D_800D1408_main[];
+extern UnkStruct_800D1408 *D_800CE20C_main;
+extern s16 D_800CE1CE_main;
+extern s16 MTXBufNum;
+extern s16 D_800D1FD8_main;
+extern s16 D_800D6A92_main;
+extern u8 D_800CE19A_main;
+void func_800123F4_main(void);
+void HmfLightClose(void);
+
+void func_800224BC_main(void) {
+    HuMemCleanUp();
+    if (D_800D20EE_main != 0) {
+        D_800D5308_main = D_800D6A98_main[D_800D2008_main];
+        MTXBuf = D_800CD1B8_main[D_800D2008_main];
+        D_800D1FF8_main = gMainGfxPos = D_800D1F38_main[D_800D2008_main];
+        D_800CE20C_main = &D_800D1408_main[D_800D2008_main];
+        if (++D_800D2008_main >= D_800D1FF0_main) {
+            D_800D2008_main = 0;
+        }
+        HmfLightClose();
+        D_800CE1CE_main = 0;
+        MTXBufNum = 0;
+        D_800D1FD8_main = 0;
+        D_800D6A92_main = 0;
+        D_800CE19A_main = 0;
+        func_800123F4_main();
+        D_800D20AC_main++;
+    }
+}
 
 typedef struct {
     /* 0x00 */ u8 unk0;
