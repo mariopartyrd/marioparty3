@@ -57,7 +57,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108A80_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108CE0_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108D1C_log_jam);
+s16 func_80108D1C_log_jam(f32 speed, f32 decel) {
+    f32 dist = 0.0f;
+    s32 count = 0;
+
+    do {
+        dist += speed;
+        speed -= decel;
+        count++;
+    } while (dist > 0.0f);
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108D50_log_jam);
 
