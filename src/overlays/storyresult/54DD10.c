@@ -15,6 +15,8 @@ static void func_80106190_storyresult(void);
 
 extern u8 D_8010AB90_storyresult[];
 
+s16 func_80108AC0_storyresult(s32, s32, u8 *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801059A0_storyresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105C30_storyresult);
@@ -133,7 +135,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80108884_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80108AC0_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80108CB8_storyresult);
+s16 func_80108CB8_storyresult(s32 arg0) {
+    return func_80108AC0_storyresult(arg0, GwStory.unk58[GwStory.unk1], GwStory.unk10[GwStory.unk1]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80108D04_storyresult);
 
