@@ -34,7 +34,9 @@ void func_8010C4F4_snowball_summit();
 
 typedef struct SnowballSummitSlot9C {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ char unk_04[0x98];
+    /* 0x04 */ char unk_04[0x74];
+    /* 0x78 */ omObjData *obj;
+    /* 0x7C */ char unk_7C[0x20];
 } SnowballSummitSlot9C; // sizeof 0x9C
 
 extern SnowballSummitSlot9C D_8010F9B8_snowball_summit[4];
@@ -426,7 +428,13 @@ void func_8010C328_snowball_summit(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C36C_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C3E4_snowball_summit);
+void func_8010C3E4_snowball_summit(s32 index) {
+    SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[index];
+
+    GwPlayer[slot->obj->work[0]].bonusCoin = 10;
+    GMesCreate(0x16, GwPlayer[slot->obj->work[0]].chr);
+    HuAudSeqPlay(0x65);
+}
 
 void func_8010C46C_snowball_summit(omObjData *obj) {
     s32 index;
