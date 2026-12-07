@@ -15,7 +15,11 @@ void func_8010CFE4_mstory5(void);
 void func_8010D230_mstory5(void);
 
 extern omObjData *D_801151F0_mstory5;
-extern s32 D_80115238_mstory5;
+typedef struct MStory5ObjSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(void);
+} MStory5ObjSlot;
+extern MStory5ObjSlot D_80115238_mstory5;
 
 void func_8010E3F0_mstory5(omObjData *arg0, omObjData *arg1);
 
@@ -589,7 +593,7 @@ void func_8010E3F0_mstory5(omObjData *arg0, omObjData *arg1) {
 }
 
 void func_8010E538_mstory5(s32 arg0) {
-    func_8010E3F0_mstory5(arg0, D_80115238_mstory5);
+    func_8010E3F0_mstory5(arg0, D_80115238_mstory5.obj);
 }
 
 void func_8010E558_mstory5(void) {
@@ -670,7 +674,13 @@ void func_8010F02C_mstory5(void) {
     D_801152E4_mstory5 = func_801085D8_mstory5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010F0B8_mstory5);
+void func_8010F0B8_mstory5(void) {
+    omObjData *obj = D_80115238_mstory5.obj;
+
+    func_80107228_mstory5(obj, 0.0f, 0.0f, 0.0f, 10);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[13]].unk02, 0, 10, 0);
+    D_80115238_mstory5.func = func_801085D8_mstory5;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_80114C44_mstory5);
 
