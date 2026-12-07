@@ -20,7 +20,9 @@ extern UnkSlotSynch10 *D_8010DF90_slot_synch;
 typedef struct UnkSlotSynch3C {
     /* 0x00 */ char unk_00[8];
     /* 0x08 */ s16 unk_08;
-    /* 0x0A */ char unk_0A[0x32];
+    /* 0x0A */ char unk_0A[2];
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ char unk_0E[0x2E];
 } UnkSlotSynch3C; // sizeof 0x3C
 
 typedef struct UnkSlotSynch20b {
@@ -108,7 +110,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108848_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801089F8_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108A7C_slot_synch);
+s32 func_80108A7C_slot_synch(s16 index) {
+    UnkSlotSynch3C *slot = &D_8010DF7C_slot_synch[index];
+
+    return slot->unk_0C == 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108AA8_slot_synch);
 
