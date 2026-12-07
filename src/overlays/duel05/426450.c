@@ -162,7 +162,7 @@ void func_800FC59C_name_81(void (*)(void));
 extern event_table_entry D_801158B0_duel05[];
 extern event_table_entry D_80115D00_duel05[];
 void func_801138DC_duel05(void);
-void func_80115378_duel05(void);
+s32 func_80115378_duel05(void);
 
 void func_801059D0_duel05(void) {
     mbCameraBtnF = 1;
@@ -984,7 +984,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_801152F4_duel05);
 void func_80115370_duel05(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80115378_duel05);
+s32 func_80115378_duel05(void) {
+    s32 current = GwSystem.current_player_index;
+    s32 other = (current + 1) & 1;
+    GW_PLAYER *player = MBDGetPlayerStruct(current);
+    GW_PLAYER *opponent = MBDGetPlayerStruct(other);
+
+    if (player->nlink == opponent->clink && player->nidx == opponent->cidx) {
+        return player->rev & 1;
+    }
+    return -1;
+}
 
 void func_801153E8_duel05(void) {
     GwSystem.boardData.halfWordBytes[(s16)MBDGetCurrentPlayerIndex()] = 1;
