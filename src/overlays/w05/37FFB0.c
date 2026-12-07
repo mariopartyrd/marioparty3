@@ -332,6 +332,12 @@ extern GW_PLAYER GwPlayer[5]; // 5 players due to remnants of mp2's bowser bomb
 extern GW_SYSTEM GwSystem;
 extern s16 mbDlgWinId;
 
+#include "game/board.h"
+extern DecisionTreeNonLeafNode D_8011FCC0_w05;
+s32 BoardPlayerRankCalc(s32 player);
+s16 MBPlayerTurnGet(void);
+void func_800DA778_shared_board(s32 arg0);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2221,7 +2227,23 @@ void func_8011C348_w05() {
     omAddPrcObj(func_80106120_w05, 0x1005, 0x1000, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011C39C_w05);
+s32 func_8011C39C_w05(void) {
+    s32 best;
+    s32 bestRank;
+    s32 i;
+
+    for (i = 0, bestRank = 99, best = MBPlayerTurnGet(); i < 4; i++) {
+        if (i != MBPlayerTurnGet()) {
+            func_800DA778_shared_board(i);
+            if ((MBComTreeExec(&D_8011FCC0_w05) == 0) &&
+                (BoardPlayerRankCalc(i) < bestRank)) {
+                bestRank = BoardPlayerRankCalc(i);
+                best = i;
+            }
+        }
+    }
+    return best;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011C448_w05);
 
