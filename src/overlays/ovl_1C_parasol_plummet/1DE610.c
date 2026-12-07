@@ -27,7 +27,7 @@ extern UnkSlotSynch10 *D_8010DF90_slot_synch;
 typedef struct ParasolCameraData {
     /* 0x00 */ Vec pos;
     /* 0x0C */ f32 angle;
-    /* 0x10 */ s32 active;
+    /* 0x10 */ s32 flags;
 } ParasolCameraData; // size 0x14
 extern omObjData *D_8010ABCC_parasol_plummet;
 void func_80107E6C_parasol_plummet(omObjData *);
@@ -174,10 +174,35 @@ void func_80107D30_parasol_plummet(void) {
     camera->pos.x = sindf(camera->angle) * 3000.0f + 3000.0f;
     camera->pos.y = cosdf(camera->angle) * 2000.0f;
     camera->pos.z = cosdf(camera->angle) * 3000.0f;
-    camera->active = 1;
+    camera->flags = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107E6C_parasol_plummet);
+void func_80107E6C_parasol_plummet(omObjData *obj) {
+    ParasolCameraData *camera = obj->data;
+
+    omSetTra(obj, camera->pos.x, camera->pos.y, camera->pos.z);
+    omSetRot(obj, 0.0f, 0.0f, 0.0f);
+    if (camera->flags & 1) {
+        camera->pos.x = sindf(camera->angle) * 3000.0f + 3000.0f;
+        camera->pos.y = cosdf(camera->angle) * 1000.0f - 500.0f;
+        camera->pos.z = cosdf(camera->angle) * 3000.0f;
+        camera->angle += 2.5f;
+        if (camera->angle >= 360.0f) {
+            camera->angle -= 360.0f;
+        }
+    }
+    if (camera->flags & 2) {
+        camera->pos.y = sindf(camera->angle) * 1000.0f + -300.0f;
+        camera->pos.z += 8.0f;
+    }
+    if (camera->flags & 4) {
+        camera->pos.y = sindf(camera->angle) * 100.0f + -300.0f;
+        camera->angle += 3.0f;
+        if (camera->angle >= 360.0f) {
+            camera->angle -= 360.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010803C_parasol_plummet);
 
