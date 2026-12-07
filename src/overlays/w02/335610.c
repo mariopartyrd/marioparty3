@@ -275,6 +275,9 @@ void MBStatusItemScaleSet(s32 playerNo, s32 arg1, f32 arg2, f32 arg3);
 
 extern s32 D_8011ECC0_w02[4];
 
+extern RGB D_8011D874_w02[];
+extern s32 D_8011ECC0_w02[4];
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1933,7 +1936,34 @@ void func_8011512C_w02(void) {
     omDelPrcObj(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011529C_w02);
+void func_8011529C_w02(omObjData *obj) {
+    RGB2 sp18;
+    RGB2 sp28;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i <= 0; i++) {
+        sp18.r = D_8011D874_w02[i].r;
+        sp18.g = D_8011D874_w02[i].g;
+        sp18.b = D_8011D874_w02[i].b;
+
+        sp28.r = (D_8011D874_w02[i + 1].r - sp18.r) / 30;
+        sp28.g = (D_8011D874_w02[i + 1].g - sp18.g) / 30;
+        sp28.b = (D_8011D874_w02[i + 1].b - sp18.b) / 30;
+
+        for (j = 0; j < 30; j++) {
+            func_80055420_main(D_8011ECC0_w02[3], 0, sp18.r, sp18.g, sp18.b);
+            sp18.r += sp28.r;
+            sp18.g += sp28.g;
+            sp18.b += sp28.b;
+            HuPrcVSleep();
+        }
+        func_80055420_main(D_8011ECC0_w02[3], 0, D_8011D874_w02[i + 1].r, D_8011D874_w02[i + 1].g, D_8011D874_w02[i + 1].b);
+        HuPrcSleep(0xA);
+    }
+
+    omDelPrcObj(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80115464_w02);
 
