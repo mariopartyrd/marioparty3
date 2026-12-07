@@ -95,6 +95,8 @@ void func_800E6F0C_minigame(s8);
 void func_8010C31C_storm_chasers(omObjData *);
 void func_8010C120_storm_chasers(omObjData *);
 
+void func_8010BF3C_storm_chasers(omObjData *);
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -320,7 +322,15 @@ void func_8010BF3C_storm_chasers(omObjData *obj) {
     obj->func = func_8010BE8C_storm_chasers;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010BF84_storm_chasers);
+void func_8010BF84_storm_chasers(omObjData *obj) {
+    if (D_8010CCAC_storm_chasers != 0) {
+        func_8003F578_main((D_8010CCAC_storm_chasers-- + 28) / 30);
+    } else {
+        func_8003F5C0_main();
+        obj->func = func_8010BF3C_storm_chasers;
+        D_8010CCA4_storm_chasers = 1;
+    }
+}
 
 void func_8010C014_storm_chasers(omObjData *obj) {
     GMesCreate(0x1A, 30, 160, 28);
