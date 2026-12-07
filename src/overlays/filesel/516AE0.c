@@ -1193,7 +1193,25 @@ void func_8010DEEC_filesel(void) {
     func_80105FA0_filesel(0x1E);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010DF58_filesel);
+void func_8010DF58_filesel(void) {
+    func_80105EC0_filesel(31);
+    func_80105EC0_filesel(40);
+    func_80105EC0_filesel(32);
+    func_80105EC0_filesel(33);
+    func_80105EC0_filesel(34);
+    func_80105EC0_filesel(39);
+    func_80105EC0_filesel(38);
+    func_80105EC0_filesel(37);
+    func_80105EC0_filesel(36);
+    func_80105EC0_filesel(35);
+    func_80105EC0_filesel(41);
+    func_80105EC0_filesel(42);
+    func_80105EC0_filesel(47);
+    func_80105EC0_filesel(46);
+    func_80105EC0_filesel(45);
+    func_80105EC0_filesel(44);
+    func_80105EC0_filesel(43);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010DFF4_filesel);
 
