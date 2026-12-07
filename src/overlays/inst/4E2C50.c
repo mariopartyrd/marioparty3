@@ -11,6 +11,13 @@ extern void (*D_8010DC94_inst)(void);
 
 void func_8010AC30_inst(void);
 
+typedef struct InstSpriteTable {
+    /* 0x00 */ s16 index;
+    /* 0x02 */ char unk02[0x16];
+    /* 0x18 */ s16 groups[1];
+} InstSpriteTable;
+extern InstSpriteTable D_8010DCE0_inst;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109A90_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109E94_inst);
@@ -145,7 +152,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CC14_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CDE4_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CED0_inst);
+void func_8010CED0_inst(s16 x, s16 y) {
+    func_80054904_main(D_8010DCE0_inst.groups[D_8010DCE0_inst.index], 0, x, y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CF14_inst);
 
