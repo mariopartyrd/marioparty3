@@ -24,6 +24,8 @@ void func_800F6408_name_81(s32);
 void func_800F6220_name_81(void);
 extern Process *D_80105410_name_81;
 
+void func_800F7458_name_81(s32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4710_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4E90_name_81);
@@ -172,7 +174,43 @@ void func_800F79DC_name_81(s32 arg0) {
     D_801014E4_name_81 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F79E8_name_81);
+void func_800F79E8_name_81(s32 player) {
+    s32 mask;
+    s32 i;
+    f32 scale;
+    f32 angle;
+
+    if (player == -1) {
+        mask = 3;
+    } else {
+        mask = 1 << player;
+    }
+    for (i = 0; i < 2; i++) {
+        if (mask & (1 << i)) {
+            func_800F7458_name_81(i, 0.0f, 0.0f);
+        }
+    }
+    HuPrcVSleep();
+    scale = 1.0f;
+    for (angle = 0.0f; angle < 720.0f; angle += 60.0f) {
+        for (i = 0; i < 2; i++) {
+            if (mask & (1 << i)) {
+                func_800F7458_name_81(i, 1.0f - cosdf(angle) * scale, 1.0f - cosdf(angle) * scale);
+            }
+        }
+        scale -= 0.083333336f;
+        if (scale < 0.0f) {
+            scale = 0.0f;
+        }
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 2; i++) {
+        if (mask & (1 << i)) {
+            func_800F7458_name_81(i, 1.0f, 1.0f);
+        }
+    }
+    HuPrcVSleep();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F7BB4_name_81);
 
