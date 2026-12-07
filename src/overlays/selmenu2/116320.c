@@ -11,6 +11,8 @@ extern Selmenu2Se D_801092F0_selmenu2[];
 
 extern GW_PLAYER D_80109B20_selmenu2[];
 
+extern s32 fontcolor;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_801059A0_selmenu2);
 
 void func_80105F74_selmenu2(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
@@ -48,7 +50,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80108764_selmenu2)
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_801087E0_selmenu2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80108910_selmenu2);
+void func_80108910_selmenu2(u16 x, u16 y, char *str, u16 color, u16 shadow) {
+    fontcolor = shadow;
+    print8(x + 1, y + 1, str);
+    fontcolor = color;
+    print8(x, y, str);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80108990_selmenu2);
 
