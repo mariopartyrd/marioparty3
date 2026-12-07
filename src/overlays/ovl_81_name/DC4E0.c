@@ -1,7 +1,12 @@
 #include "common.h"
 #include "ovl_81.h"
 
-extern u8 D_80105630_name_81;
+typedef struct Name81Panel {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 group;
+    /* 0x06 */ char unk06[0x66];
+} Name81Panel; // sizeof 0x6C
+extern Name81Panel D_80105630_name_81[];
 extern s32 D_80105444_name_81[];
 
 extern s32 D_801014E0_name_81;
@@ -158,7 +163,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F73C0_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F740C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F7458_name_81);
+void func_800F7458_name_81(s32 index, f32 x, f32 y) {
+    Name81Panel *panel = &D_80105630_name_81[index];
+    s32 i;
+
+    for (i = 0; i < 29; i++) {
+        HuSprScaleSet(panel->group, i, x, y);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F74E4_name_81);
 
