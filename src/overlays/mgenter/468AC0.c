@@ -16,7 +16,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80106294_mgenter);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80106568_mgenter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80106710_mgenter);
+void func_80106710_mgenter(u8 *str) {
+    u8 *src = str;
+
+    while (*src != 0) {
+        *str = *src;
+        if (*src >= 0x20 || *src == 0x10 || *src == 0x20 || *src == 0x11) {
+            str++;
+        }
+        src++;
+    }
+    *str = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_8010677C_mgenter);
 
