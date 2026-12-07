@@ -89,6 +89,8 @@ typedef struct MStory4SeSlot {
 } MStory4SeSlot; // sizeof 0x18
 extern MStory4SeSlot D_801122AC_mstory4[];
 
+extern s32 D_80112124_mstory4;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -167,7 +169,11 @@ void func_80106B34_mstory4(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80106B3C_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80106C10_mstory4);
+void func_80106C10_mstory4(void) {
+    D_80112120_mstory4 = func_80060880_main(160, 194, 20);
+    func_8005FE54_main(D_80112120_mstory4, 1 << D_80112124_mstory4);
+    func_8005B6BC_main(D_80112120_mstory4, GwStory.unk1 + 0x1C00, 0);
+}
 
 void func_80106C78_mstory4(void) {
     func_8005D294_main(D_80112120_mstory4);
