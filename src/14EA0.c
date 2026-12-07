@@ -305,7 +305,38 @@ void func_80016FB4_main(s16 arg0, UnkStruct_80016784 *arg1, s16 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017128_main);
+typedef struct UnkMtxAnim {
+    /* 0x00 */ s16 count;
+    /* 0x02 */ s16 step;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ f32 (*mtx)[4][4];
+} UnkMtxAnim;
+
+void func_8008A070_main(Mtx *);
+void func_80017D24_main(Mtx *, f32, f32, f32);
+void func_80017CD0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
+
+void func_80017128_main(s16 model, UnkMtxAnim *anim, Mtx *mtx, s16 frame) {
+    HmfModel *m = &HmfModelData[model];
+
+    if (frame >= anim->count) {
+        frame = anim->count - 1;
+    }
+    if (frame < 0) {
+        frame = 0;
+    }
+    func_8008A070_main(mtx);
+    if (m->pos.x != 0.0f || m->pos.y != 0.0f || m->pos.z != 0.0f) {
+        func_80017C10_main(mtx, m->pos.x, m->pos.y, m->pos.z);
+    }
+    if (m->rot.x != 0.0f || m->rot.y != 0.0f || m->rot.z != 0.0f) {
+        func_80017D24_main(mtx, m->rot.x, m->rot.y, m->rot.z);
+    }
+    if (m->scale.x != 1.0f || m->scale.y != 1.0f || m->scale.z != 1.0f) {
+        func_80017CD0_main((f32(*)[4])mtx, m->scale.x, m->scale.y, m->scale.z);
+    }
+    func_8007DE20_main(anim->mtx[frame / anim->step], (s32)mtx, (f32(*)[4])mtx);
+}
 
 typedef struct UnkStruct_80017320 {
     /* 0x00 */ s32 unk00;
