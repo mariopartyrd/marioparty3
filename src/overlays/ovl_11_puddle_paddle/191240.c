@@ -119,7 +119,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106CE4_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801073AC_puddle_paddle);
+void func_801073AC_puddle_paddle(omObjData *obj) {
+    func_8010BC14_puddle_paddle((s8)obj->work[1]);
+    func_800E4E30_minigame(obj);
+    func_80110714_puddle_paddle((s32)obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801073E4_puddle_paddle);
 
