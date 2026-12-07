@@ -135,6 +135,15 @@ extern u8 (*D_8011288C_filesel[])[2];
 
 void func_8010A9B4_filesel(s32, u32, s32 *, s32 *);
 
+typedef struct FileselCursor {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+} FileselCursor;
+extern FileselCursor D_8011447C_filesel;
+void func_8010B5D4_filesel(s32, s32, s32, s16 *, s16 *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -978,7 +987,14 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516AE0", D_80112D38_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010B998_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010BDC4_filesel);
+void func_8010BDC4_filesel(void) {
+    s16 x;
+    s16 y;
+
+    func_8010B5D4_filesel(D_8011447C_filesel.unk00, D_8011447C_filesel.unk08, D_8011447C_filesel.unk0C, &x, &y);
+    func_80105FBC_filesel(0x11, x, y);
+    func_80105F24_filesel(0x11);
+}
 
 void func_8010BE14_filesel(void) {
     func_80105F54_filesel(0x11);
