@@ -178,4 +178,14 @@ f32 func_8010AAE0_bounce_n_trounce(f32 x1, f32 z1, f32 x2, f32 z2) {
     return HuSqrtf((x1 - x2) * (x1 - x2) + (z1 - z2) * (z1 - z2));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010AB1C_bounce_n_trounce);
+s16 func_8010AB1C_bounce_n_trounce(f32 x, f32 z) {
+    s16 index;
+
+    x += 450.0f;
+    z += 450.0f;
+    index = (s32)(x / 300.0f) + (s32)(z / 300.0f) * 3;
+    if ((u16)index >= 9) {
+        return -1;
+    }
+    return index;
+}
