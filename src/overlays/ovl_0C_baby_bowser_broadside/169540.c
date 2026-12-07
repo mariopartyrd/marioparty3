@@ -258,7 +258,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F6F8_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F878_baby_bowser_broadside);
+void func_8010F878_baby_bowser_broadside(HuMtx4F mtx) {
+    f32 *elems = (f32 *)mtx;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            elems[i * 4 + j] = 0.0f;
+        }
+        elems[i * 5] = 1.0f;
+    }
+}
 
 void func_8010F900_baby_bowser_broadside(HuMtx4F mtx, f32 x, f32 y, f32 z) {
     func_8010F878_baby_bowser_broadside(mtx);
