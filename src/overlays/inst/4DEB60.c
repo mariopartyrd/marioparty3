@@ -48,6 +48,9 @@ extern s32 D_8010D520_inst;
 void func_80108870_inst(omObjData *);
 extern void (*D_8010DDE4_inst)(omObjData *);
 
+extern s32 D_8010D658_inst[];
+void func_8000BC48_main(u16, u16);
+
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
     s16 var_a1 = 0;
@@ -166,7 +169,12 @@ void func_80106310_inst(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80106388_inst);
+void func_80106388_inst(void) {
+    u16 sprite = InitEspriteSlot((s16)func_8000B838_main(D_8010D658_inst[D_8010D40A_inst]), 0, 0);
+
+    func_8000BBD4_main(sprite, 0xA0, 0x78);
+    func_8000BC48_main(sprite, 0x4000);
+}
 
 void func_801063F4_inst(void) {
     func_80037258_main();
