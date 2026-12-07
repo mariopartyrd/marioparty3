@@ -14,7 +14,9 @@ typedef struct BowserTossUnk {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
     /* 0x04 */ s16 unk_04;
-    /* 0x06 */ char unk_06[0xA];
+    /* 0x06 */ char unk_06[2];
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
 } BowserTossUnk; // sizeof 0x10
 extern BowserTossUnk *D_8010FBA0_bowser_toss;
 
@@ -67,6 +69,8 @@ double fmod(double, double);
 void func_8008A070_main(Mtx *);
 void func_80017D24_main(Mtx *, f32, f32, f32);
 void func_80017CD0_main(Mtx *, f32, f32, f32);
+
+extern s16 D_8010FB70_bowser_toss;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
@@ -211,7 +215,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010B41C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010B7AC_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010C1A0_bowser_toss);
+void func_8010C1A0_bowser_toss(s16 id, s32 value) {
+    BowserTossUnk *entry = &D_8010FBA0_bowser_toss[id];
+
+    if (value == 0) {
+        entry->unk_04 = 1;
+    } else if (id < 2) {
+        entry->unk_04 = 3;
+        entry->unk_02 = 0;
+        entry->unk_08 = value;
+        entry->unk_0C = 0;
+        if (D_8010FB70_bowser_toss == -1) {
+            D_8010FB70_bowser_toss = HuAudFXPlay(0x4AB);
+        }
+    } else {
+        entry->unk_04 = 18;
+        entry->unk_02 = 0;
+        entry->unk_08 = entry->unk_0C = value;
+    }
+}
 
 s32 func_8010C23C_bowser_toss(void) {
     s32 i;
