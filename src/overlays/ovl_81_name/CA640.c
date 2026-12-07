@@ -17,6 +17,12 @@ static void func_800E38B0_name_81(void);
 
 void func_800E4914_name_81(void);
 
+extern Vec D_80102CE0_name_81;
+extern Vec D_80102CEC_name_81;
+extern Vec D_80102CF8_name_81;
+extern Vec D_80102D04_name_81;
+extern Vec D_80102D10_name_81;
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102450_name_81);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102458_name_81);
@@ -108,7 +114,12 @@ Process *func_800E4A74_name_81(s32 arg0) {
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E4AD0_name_81);
+static void func_800E4AD0_name_81(void) {
+    Hu3DCamSetPerspective(1, 40.0f, 80.0f, 8000.0f);
+    Hu3DCamSetPositionOrientation(1, &D_80102CE0_name_81, &D_80102CEC_name_81, &D_80102CF8_name_81);
+    Hu3DCamUpdateMtx(1);
+    CameraViewportSet(1, &D_80102D04_name_81, &D_80102D10_name_81);
+}
 
 void func_800E4B38_name_81(void) {
     while (1) {
