@@ -26,6 +26,18 @@ typedef struct CheepCheepChaseSprite {
 
 extern CheepCheepChaseSprite *D_8010E390_cheep_cheep_chase;
 
+typedef struct CheepChaseWork40 {
+    /* 0x00 */ char unk00[0xB];
+    /* 0x0B */ u8 unk0B;
+    /* 0x0C */ char unk0C[0x34];
+} CheepChaseWork40; // sizeof 0x40
+typedef struct CheepChaseSlot10 {
+    /* 0x00 */ char unk00[5];
+    /* 0x05 */ u8 active;
+    /* 0x06 */ char unk06[0xA];
+} CheepChaseSlot10; // sizeof 0x10
+extern CheepChaseSlot10 *D_8010E398_cheep_cheep_chase;
+
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
 }
@@ -203,7 +215,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D6F4_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D7F4_cheep_cheep_chase);
+void func_8010D7F4_cheep_cheep_chase(s8 index, CheepChaseWork40 *work) {
+    u8 saved = work->unk0B;
+
+    memset(work, 0, sizeof(CheepChaseWork40));
+    work->unk0B = saved;
+    D_8010E398_cheep_cheep_chase[index].active = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D85C_cheep_cheep_chase);
 
