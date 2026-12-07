@@ -136,7 +136,41 @@ void func_8004B904_main(u8 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg
     func_8004B984_main(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004B984_main);
+void func_8004C76C_main(omObjData *);
+
+void func_8004B984_main(u8 count, s32 arg1, s32 arg2, s32 arg3, f32 fov, s32 arg5, s32 arg6) {
+    omObjData *obj;
+    UnkStruct_8004B7B0 *w;
+    HuCamera *cam;
+    s32 i;
+    Mtx unused;
+    f32 near;
+    f32 far;
+
+    obj = omAddObj((s16)arg1, 0, 0, -1, func_8004C76C_main);
+    omSetStatBit(obj, 0xA0);
+    w = obj->data = HuMemAllocTag(count * sizeof(UnkStruct_8004B7B0), 0x7918);
+    func_8004CD04_main((Vec *)arg5, (Vec *)arg6, &CZoom, &CRot, &Center);
+    near = 80.0f;
+    far = 8000.0f;
+    obj->work[0] = count;
+    for (i = 0; i < count; i++, w++) {
+        Hu3DCamSetPerspective(i, fov, near, far);
+        w->unk2C = arg3;
+        w->unk00 = ((s16 *)arg2)[i];
+        CZoomM[i] = CZoom;
+        CRotM[i] = CRot;
+        CenterM[i] = Center;
+        cam = &gCameraList[i];
+        func_8004CB44_main(&w->unk20, &D_800CD2A8_main[i]);
+        w->unk14 = CZoom;
+        w->unk0C = cam->screenScale.x / 640.0f;
+        w->unk10 = cam->screenScale.y / 480.0f;
+        w->unk04 = w->unk0C;
+        w->unk08 = w->unk10;
+        w->unk30 = cam;
+    }
+}
 
 void func_8004BC00_main(void) {
     gDPPipeSync(gMainGfxPos++);
