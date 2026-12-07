@@ -38,6 +38,8 @@ void func_80105C34_game_guys_sweet_surprise(void);
 void func_80105DCC_game_guys_sweet_surprise(omObjData *);
 void func_801073F0_game_guys_sweet_surprise(omObjData *);
 
+extern s16 D_8010CFEA_game_guys_sweet_surprise;
+
 void func_801059A0_game_guys_sweet_surprise(void) {
     func_80105A28_game_guys_sweet_surprise();
 }
@@ -245,7 +247,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010ABD8_game_guys_sweet_surprise);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010AC74_game_guys_sweet_surprise);
+void func_8010AC74_game_guys_sweet_surprise(omObjData *obj) {
+    if (D_8010CFEA_game_guys_sweet_surprise == 1) {
+        if (func_801059BC_game_guys_sweet_surprise(3.0f) == 0) {
+            obj->scale.x = obj->scale.y = obj->scale.z = 1.5f;
+        } else {
+            obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+        }
+        func_8001C5B4_main(obj->model[0], obj->motion[0]);
+        D_8010CFEA_game_guys_sweet_surprise = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010AD04_game_guys_sweet_surprise);
 
