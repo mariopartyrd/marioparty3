@@ -42,7 +42,7 @@ typedef struct BroadsideTask {
 extern void *D_80110020_baby_bowser_broadside;
 void func_8010DE70_baby_bowser_broadside(void);
 
-void func_8010F878_baby_bowser_broadside(omObjData *);
+void func_8010F878_baby_bowser_broadside(HuMtx4F);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109ED0_baby_bowser_broadside);
 
@@ -260,14 +260,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F878_baby_bowser_broadside);
 
-void func_8010F900_baby_bowser_broadside(omObjData *obj, f32 x, f32 y, f32 z) {
-    func_8010F878_baby_bowser_broadside(obj);
-    obj->scale.x = x;
-    obj->scale.y = y;
-    obj->scale.z = z;
+void func_8010F900_baby_bowser_broadside(HuMtx4F mtx, f32 x, f32 y, f32 z) {
+    func_8010F878_baby_bowser_broadside(mtx);
+    mtx[3][0] = x;
+    mtx[3][1] = y;
+    mtx[3][2] = z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F958_baby_bowser_broadside);
+void func_8010F958_baby_bowser_broadside(HuMtx4F mtx, f32 angle) {
+    func_8010F878_baby_bowser_broadside(mtx);
+    mtx[1][1] = cosdf(angle);
+    mtx[1][2] = sindf(angle);
+    mtx[2][1] = -sindf(angle);
+    mtx[2][2] = cosdf(angle);
+}
 
 void func_8010F9C0_baby_bowser_broadside(HuMtx4F mtx, f32 angle) {
     func_8010F878_baby_bowser_broadside(mtx);
