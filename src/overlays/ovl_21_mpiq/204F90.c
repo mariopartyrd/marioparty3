@@ -47,6 +47,11 @@ typedef struct MpiqPlayerWork {
 } MpiqPlayerWork;
 extern omObjData *D_8010CAD8_mpiq[];
 
+typedef struct MpiqHostWork {
+    /* 0x00 */ u32 flags;
+} MpiqHostWork;
+extern omObjData *D_8010CAD0_mpiq;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -163,7 +168,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107D70_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107DE0_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107E90_mpiq);
+void func_80107E90_mpiq(f32 x, f32 y, f32 z) {
+    ((MpiqHostWork *)D_8010CAD0_mpiq->data)->flags |= 1;
+    func_8001C258_main(D_8010CAD0_mpiq->model[0], 4, 0);
+    func_8001C6A8_main(D_8010CAD0_mpiq->model[0], 0.0f);
+    omSetTra(D_8010CAD0_mpiq, x, y, z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107F28_mpiq);
 
