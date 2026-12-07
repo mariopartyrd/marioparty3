@@ -30,9 +30,30 @@ typedef struct MgEntityWork {
 } MgEntityWork; // sizeof 0x68
 extern MgEntityWork *D_8010DDD8_popgun_pickoff;
 
+extern f32 D_8010DDD0_popgun_pickoff;
+extern f32 D_8010DD50_popgun_pickoff[4][4];
+extern f32 D_8010DD90_popgun_pickoff[4][4];
+void func_80105C78_popgun_pickoff(f32 (*)[4], f32 (*)[4]);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801059A0_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80105AFC_popgun_pickoff);
+void func_80105AFC_popgun_pickoff(omObjData *obj) {
+    HuCamera *camera;
+
+    CZoom = 500.0f;
+    CRot.x = 5.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 250.0f;
+    Center.z = 0.0f;
+    omOutView(obj);
+    camera = gCameraList;
+    D_8010DDD0_popgun_pickoff = sindf(camera->fov[0] / 2.0) / cosdf(camera->fov[0] / 2.0);
+    guMtxL2F(D_8010DD50_popgun_pickoff, &camera->mtxs[0].lookAtMtx);
+    guMtxL2F(D_8010DD90_popgun_pickoff, &camera->mtxs[0].lookAtMtx);
+    func_80105C78_popgun_pickoff(D_8010DD90_popgun_pickoff, D_8010DD90_popgun_pickoff);
+}
 
 void func_80105BF8_popgun_pickoff(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
     out->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0];
