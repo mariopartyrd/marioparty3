@@ -138,7 +138,10 @@ s32 func_801064F4_hide_and_sneak(s32 arg0) {
     return (s32)(rand8() & 0xFF) % arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80106548_hide_and_sneak);
+void func_80106548_hide_and_sneak(omObjData *obj, u16 motion, s16 attr) {
+    func_8001C5B4_main(obj->model[0], obj->motion[motion]);
+    func_8001C814_main(obj->model[0], attr, attr);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801065B0_hide_and_sneak);
 
