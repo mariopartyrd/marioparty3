@@ -333,6 +333,9 @@ extern event_table_entry D_8011D700_w02[];
 extern event_table_entry D_8011D894_w02[];
 void func_8011B8A0_w02(void);
 
+void func_80119DB0_w02(void);
+void func_8011B038_w02(s16);
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2635,7 +2638,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119DB0_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B038_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B8A0_w02);
+void func_8011B8A0_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+    s16 masu = MBMasuLinkMasuIdGet(player->clink, player->cidx);
+
+    HuPrcSleep(8);
+    if (masu < 0x56) {
+        if (masu >= 0x50) {
+            func_80119DB0_w02();
+        } else {
+            func_8011B038_w02(masu);
+        }
+    } else {
+        func_8011B038_w02(masu);
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_8011B934_w02() {
     Hu3DCamInit(2);
