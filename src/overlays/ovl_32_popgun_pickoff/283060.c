@@ -47,6 +47,10 @@ void func_801060E8_popgun_pickoff(omObjData *);
 
 extern void *D_800C9530_main[];
 
+extern s32 D_8010DDF0_popgun_pickoff;
+extern void *D_8010DDDC_popgun_pickoff[];
+void func_8010B120_popgun_pickoff(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801059A0_popgun_pickoff);
 
 void func_80105AFC_popgun_pickoff(omObjData *obj) {
@@ -393,4 +397,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010C32C_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010C4EC_popgun_pickoff);
+void func_8010C4EC_popgun_pickoff(void) {
+    s32 i;
+
+    for (i = 0; i < D_8010DDF0_popgun_pickoff; i++) {
+        func_8010B120_popgun_pickoff(i);
+    }
+    for (i = 0; i < 3; i++) {
+        if (D_8010DDDC_popgun_pickoff[i] != NULL) {
+            HuMemFree(D_8010DDDC_popgun_pickoff[i]);
+        }
+    }
+    HuMemFree(D_8010DDD8_popgun_pickoff);
+}
