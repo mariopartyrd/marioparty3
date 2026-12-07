@@ -186,6 +186,8 @@ typedef struct ModeselModelSlot {
 void func_8010AAC0_modesel(omObjData *);
 extern Vec D_80110CBC_modesel;
 
+void func_8010A84C_modesel(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -825,7 +827,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A674_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A84C_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A9B8_modesel);
+omObjData *func_8010A9B8_modesel(s32 index) {
+    omObjData *obj = omAddObj(6, 0, 0, -1, func_8010A84C_modesel);
+
+    obj->work[0] = index;
+    obj->work[1] = 0;
+    func_80106618_modesel(index, &D_80110CB0_modesel.x, &D_80110CB0_modesel.y, &D_80110CB0_modesel.z);
+    HuVecCopyXYZ(&D_80110CBC_modesel, 0.0f, 25.0f, 300.0f);
+    D_80110CD4_modesel = 0;
+    return obj;
+}
 
 omObjData *func_8010AA48_modesel(s32 index) {
     omObjData *obj = omAddObj(6, 0, 0, -1, func_8010A674_modesel);
