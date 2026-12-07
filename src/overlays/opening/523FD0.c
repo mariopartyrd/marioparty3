@@ -714,7 +714,14 @@ void func_80111090_opening(void) {
     func_8011105C_opening();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801110AC_opening);
+void func_801110AC_opening(f32 *posX, f32 *posY, f32 *posZ, f32 *targetX, f32 *targetY, f32 *targetZ) {
+    *posX = D_80117350_opening[0].x;
+    *posY = D_80117350_opening[0].y;
+    *posZ = D_80117350_opening[0].z;
+    *targetX = D_80117350_opening[1].x;
+    *targetY = D_80117350_opening[1].y;
+    *targetZ = D_80117350_opening[1].z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801110F0_opening);
 
