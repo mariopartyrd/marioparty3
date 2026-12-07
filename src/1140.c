@@ -959,7 +959,67 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80005850_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80005BAC_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80005FE4_main);
+typedef struct UnkSndModEntry {
+    /* 0x00 */ s16 value;
+    /* 0x02 */ s16 type;
+} UnkSndModEntry;
+
+typedef struct UnkSndVoice {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ char unk04[0x4C];
+    /* 0x50 */ u8 unk50;
+    /* 0x51 */ u8 unk51;
+    /* 0x52 */ u8 unk52;
+    /* 0x53 */ u8 unk53;
+    /* 0x54 */ char unk54[0x64];
+    /* 0xB8 */ s32 unkB8;
+    /* 0xBC */ s8 unkBC;
+    /* 0xBD */ s8 unkBD;
+    /* 0xBE */ u8 unkBE;
+    /* 0xBF */ u8 unkBF;
+    /* 0xC0 */ s8 unkC0;
+    /* 0xC1 */ s8 unkC1;
+    /* 0xC2 */ u8 unkC2;
+    /* 0xC3 */ u8 unkC3;
+    /* 0xC4 */ char unkC4[8];
+    /* 0xCC */ s32 unkCC;
+    /* 0xD0 */ UnkSndModEntry unkD0[3];
+} UnkSndVoice;
+
+s32 func_8007B1E0_main(void);
+
+void func_80005FE4_main(UnkSndVoice *v) {
+    s32 sum = 0;
+    s32 found = 0;
+    s32 i;
+    s32 n;
+
+    if (v->flags & 0x1000) {
+        v->unk53 = 0;
+    }
+    if (v->unkB8 & 2) {
+        v->unkC3--;
+        if ((v->flags & 0x1000) || (v->unkC3 == 0 && v->unkC2 != 0)) {
+            v->unkC3 = v->unkC2;
+            n = v->unkC0 - v->unkC1 + 1;
+            v->unk52 = v->unkC1 + func_8007B1E0_main() % n;
+            v->flags |= 0x8000;
+        }
+    }
+    if (v->unkCC != 0) {
+        for (i = 0; i < 3; i++) {
+            n = 1 << i;
+            if ((n & v->unkCC) && v->unkD0[i].type == 2) {
+                sum += v->unkD0[i].value;
+                found = 1;
+            }
+        }
+    }
+    if (found) {
+        v->unk53 = sum;
+        v->flags |= 0x8000;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80006148_main);
 
