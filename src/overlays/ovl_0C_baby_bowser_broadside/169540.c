@@ -42,6 +42,8 @@ typedef struct BroadsideTask {
 extern void *D_80110020_baby_bowser_broadside;
 void func_8010DE70_baby_bowser_broadside(void);
 
+void func_8010F878_baby_bowser_broadside(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109ED0_baby_bowser_broadside);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109F64_baby_bowser_broadside);
@@ -258,7 +260,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F878_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F900_baby_bowser_broadside);
+void func_8010F900_baby_bowser_broadside(omObjData *obj, f32 x, f32 y, f32 z) {
+    func_8010F878_baby_bowser_broadside(obj);
+    obj->scale.x = x;
+    obj->scale.y = y;
+    obj->scale.z = z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F958_baby_bowser_broadside);
 
