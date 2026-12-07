@@ -141,7 +141,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80107884_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80107AB8_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80107CA8_crazy_cogs);
+void func_80107CA8_crazy_cogs(f32 *x, f32 *z, f32 delta) {
+    f32 dist = sqrtf(*x * *x + *z * *z);
+    f32 angle = func_801059BC_crazy_cogs(atan2df(*x, *z), delta);
+
+    *x = dist * sindf(angle);
+    *z = dist * cosdf(angle);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80107D58_crazy_cogs);
 
