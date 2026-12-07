@@ -59,6 +59,8 @@ void func_8010820C_slapdown(omObjData *);
 extern void *D_8010AA58_slapdown[5];
 extern s16 D_8010AA12_slapdown;
 
+extern char D_8010A984_slapdown[];
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -162,7 +164,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80107858_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80107DCC_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80107FDC_slapdown);
+void func_80107FDC_slapdown(omObjData *obj, s16 index) {
+    func_80033354_main(D_8010AA12_slapdown);
+    D_8010AA12_slapdown = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010AA58_slapdown[index], 0, D_8010A984_slapdown);
+}
 
 void func_80108064_slapdown(void) {
     s16 i;
