@@ -20,9 +20,21 @@ typedef struct BounceKnockData {
     /* 0x6C */ f32 friction;
 } BounceKnockData;
 
+extern s16 D_8010AEBC_bounce_n_trounce;
+extern s32 D_8010AEC0_bounce_n_trounce;
+extern s32 D_8010AEC4_bounce_n_trounce;
+extern s16 D_8010AECC_bounce_n_trounce;
+void func_80105CBC_bounce_n_trounce(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801059A0_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80105C84_bounce_n_trounce);
+void func_80105C84_bounce_n_trounce(omObjData *obj) {
+    D_8010AEBC_bounce_n_trounce = 4;
+    D_8010AEC4_bounce_n_trounce = 0;
+    D_8010AEC0_bounce_n_trounce = 0;
+    D_8010AECC_bounce_n_trounce = 1;
+    obj->func = func_80105CBC_bounce_n_trounce;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80105CBC_bounce_n_trounce);
 
