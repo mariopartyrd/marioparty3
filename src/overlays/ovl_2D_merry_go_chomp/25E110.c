@@ -137,7 +137,10 @@ s32 func_80105CE4_merry_go_chomp(s32 arg0) {
     return (s32)(rand8() & 0xFF) % arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105D38_merry_go_chomp);
+void func_80105D38_merry_go_chomp(omObjData *obj, u16 motion, s16 attr) {
+    func_8001C5B4_main(obj->model[0], obj->motion[motion]);
+    func_8001C814_main(obj->model[0], attr, attr);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105DA0_merry_go_chomp);
 
