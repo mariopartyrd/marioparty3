@@ -58,7 +58,7 @@ void func_8010C16C_puddle_paddle(void);
 void func_8010C664_puddle_paddle(void);
 void func_8010CCF0_puddle_paddle(void);
 
-void func_80110D3C_puddle_paddle(omObjData *);
+void func_80110D3C_puddle_paddle(HuMtx4F);
 
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
@@ -362,14 +362,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110D3C_puddle_paddle);
 
-void func_80110DC4_puddle_paddle(omObjData *obj, f32 x, f32 y, f32 z) {
-    func_80110D3C_puddle_paddle(obj);
-    obj->scale.x = x;
-    obj->scale.y = y;
-    obj->scale.z = z;
+void func_80110DC4_puddle_paddle(HuMtx4F mtx, f32 x, f32 y, f32 z) {
+    func_80110D3C_puddle_paddle(mtx);
+    mtx[3][0] = x;
+    mtx[3][1] = y;
+    mtx[3][2] = z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110E1C_puddle_paddle);
+void func_80110E1C_puddle_paddle(HuMtx4F mtx, f32 angle) {
+    func_80110D3C_puddle_paddle(mtx);
+    mtx[1][1] = cosdf(angle);
+    mtx[1][2] = sindf(angle);
+    mtx[2][1] = -sindf(angle);
+    mtx[2][2] = cosdf(angle);
+}
 
 void func_80110E84_puddle_paddle(HuMtx4F mtx, f32 angle) {
     func_80110D3C_puddle_paddle(mtx);
