@@ -169,7 +169,13 @@ void func_80108CA8_bounce_n_trounce(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108D28_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108EFC_bounce_n_trounce);
+void func_80108EFC_bounce_n_trounce(omObjData *obj) {
+    func_8001C258_main(obj->model[4], 4, 0);
+    Hu3DModelPosSet(obj->model[4], obj->trans.x, obj->trans.y + 200.0f, obj->trans.z);
+    Hu3DModelRotSet(obj->model[4], 0.0f, CRot.y, 0.0f);
+    func_8001C814_main(obj->model[4], 3, 0);
+    func_8001C6A8_main(obj->model[4], 0.0f);
+}
 
 void func_80108F98_bounce_n_trounce(omObjData *obj) {
     func_8001C258_main(obj->model[6], 4, 0);
