@@ -127,6 +127,9 @@ void func_800EF800_name_81(Object *);
 
 GW_PLAYER *MBDGetPlayerStruct(s32);
 
+void func_800F8418_name_81(s32, s32, s32);
+void func_800F821C_name_81(s32, s32);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -631,7 +634,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_801127A8_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80112E74_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80113644_duel10);
+void func_80113644_duel10(s32 player, s32 space, s32 arg2) {
+    func_800F8418_name_81(player, arg2, space);
+    func_800F821C_name_81(player, space);
+    func_800F89D0_name_81(player, space, -1, 2);
+    func_800ED214_name_81(player);
+    func_800F5BB4_name_81(player);
+    func_800F5EB0_name_81(player);
+}
 
 void func_801136B4_duel10(s32 arg0) {
     func_800F85A4_name_81(arg0);
