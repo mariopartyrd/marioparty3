@@ -71,7 +71,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106FA8_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_801070D8_hey_batter_batter);
+void func_801070D8_hey_batter_batter(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x5D0001, 0x2A9);
+    obj->model[1] = func_8000B108_main(0x5D0002, 0x2A9);
+    Hu3DModelPosSet(obj->model[1], 0.0f, 0.0f, -1000.0f);
+    obj->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80107144_hey_batter_batter);
 
