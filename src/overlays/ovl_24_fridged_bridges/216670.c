@@ -10,6 +10,15 @@ extern s16 D_8010DA68_fridged_bridges;
 extern s16 D_8010DA60_fridged_bridges;
 void func_80105F34_fridged_bridges(omObjData *);
 
+typedef struct FridgedPlayerData {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 player;
+    /* 0x04 */ char unk04[0x52];
+    /* 0x56 */ u16 bumped;
+    /* 0x58 */ s16 bumpTimer;
+} FridgedPlayerData;
+extern omObjData *D_8010DA78_fridged_bridges[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 void func_80105F00_fridged_bridges(omObjData *obj) {
@@ -125,7 +134,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010B3EC_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010B7CC_fridged_bridges);
+void func_8010B7CC_fridged_bridges(omObjData *obj) {
+    FridgedPlayerData *data = obj->data;
+    omObjData *other = D_8010DA78_fridged_bridges[data->player];
+    f32 dx = obj->trans.x - other->trans.x;
+    f32 dz;
+    f32 dist;
+    f32 minDist;
+
+    dx = dx * dx;
+    dz = obj->trans.z - other->trans.z;
+    dz = dz * dz;
+    dist = HuSqrtf(dx + dz);
+    minDist = HuSqrtf(12100.0f);
+    if (minDist < dist) {
+        return;
+    }
+    dist = minDist - dist;
+    obj->trans.x = sindf(other->rot.y) * dist + obj->trans.x;
+    obj->trans.z = cosdf(other->rot.y) * dist + obj->trans.z;
+    if (data->bumped == 0) {
+        data->bumped = 1;
+        data->bumpTimer = 20;
+        omVibrate(data->player, 20, 0, 20);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010B8CC_fridged_bridges);
 
