@@ -29,6 +29,10 @@ void func_8010AA10_crazy_cogs(omObjData *);
 extern omObjData *D_8010C650_crazy_cogs;
 void func_8010AE08_crazy_cogs(omObjData *);
 
+extern s8 D_8010B9A6_crazy_cogs;
+extern s8 D_8010DE60_crazy_cogs;
+extern s8 D_8010DEB4_crazy_cogs;
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -118,7 +122,11 @@ void func_80106AB0_crazy_cogs(void) {
     D_8010BB7C_crazy_cogs = omAddObj(1200, 2, 0, -1, func_801069DC_crazy_cogs);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80106AEC_crazy_cogs);
+void func_80106AEC_crazy_cogs(s8 arg0) {
+    D_8010DE60_crazy_cogs = arg0;
+    D_8010B9A6_crazy_cogs = 0;
+    D_8010DEB4_crazy_cogs = func_80105B7C_crazy_cogs(5) + 10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80106B24_crazy_cogs);
 
