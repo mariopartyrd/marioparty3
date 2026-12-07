@@ -23,6 +23,14 @@ void func_8002D4B8_main(s16);
 
 extern D_800CCF58_main_Struct *D_800CCF58_main;
 
+typedef struct NameMovePrcData {
+    /* 0x00 */ Object *obj;
+    /* 0x04 */ f32 unk_04;
+    /* 0x08 */ f32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+} NameMovePrcData;
+void func_800D94C4_name_81(void);
+
 void func_800D7D70_name_81(void) {
     s32 i;
 
@@ -218,7 +226,17 @@ omObjData *func_800D9384_name_81(Object *arg0, Vec *arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D94C4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D9668_name_81);
+Process *func_800D9668_name_81(Object *obj, f32 arg1, f32 arg2, s32 arg3) {
+    Process *process = omAddPrcObj(func_800D94C4_name_81, 0, 0, 0x40);
+    NameMovePrcData *data = HuMemMemoryAlloc(process->heap, sizeof(NameMovePrcData));
+
+    process->user_data = data;
+    data->obj = obj;
+    data->unk_04 = arg1;
+    data->unk_08 = arg2;
+    data->unk_0C = arg3;
+    return process;
+}
 
 void func_800D96F4_name_81(void) {
     Object *obj = ((NamePrcData *)HuPrcCurrentGet()->user_data)->obj;
