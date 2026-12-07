@@ -101,6 +101,14 @@ typedef struct MStory4ModelWork {
     /* 0x24 */ s32 unk24;
 } MStory4ModelWork;
 
+typedef struct MStory4Sound {
+    /* 0x00 */ s32 active;
+    /* 0x04 */ char unk04[6];
+    /* 0x0A */ s16 seNo;
+    /* 0x0C */ char unk0C[0xC];
+} MStory4Sound; // sizeof 0x18
+extern MStory4Sound D_801121CC_mstory4[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -550,7 +558,17 @@ void func_8010AA88_mstory4(omObjData *arg0, omObjData *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010ABD0_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010AC84_mstory4);
+void func_8010AC84_mstory4(s32 index) {
+    if (D_801121CC_mstory4[index].active == 1) {
+        D_801121CC_mstory4[index].active = 0;
+        switch (index) {
+            case 0:
+            case 2:
+                HuAudFXStop(D_801121CC_mstory4[index].seNo);
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010ACF4_mstory4);
 
