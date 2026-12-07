@@ -15,13 +15,25 @@ extern FridgedCamState D_8010DA90_fridged_bridges[];
 extern f32 D_800CCF98_main[];
 extern f32 D_800D4198_main[];
 
+typedef struct FridgedCenterWork {
+    /* 0x00 */ u16 index;
+    /* 0x04 */ omObjData *target;
+} FridgedCenterWork;
+
 void func_8010BDF0_fridged_bridges(void) {
     omOvlReturnEx(1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010BE0C_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010BE88_fridged_bridges);
+void func_8010BE88_fridged_bridges(omObjData *obj) {
+    FridgedCenterWork *work = obj->data;
+
+    if (obj->work[0] != 0) {
+        CenterM[work->index].x = work->target->trans.x;
+        CenterM[work->index].z = work->target->trans.z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010BEE8_fridged_bridges);
 
