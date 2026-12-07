@@ -120,6 +120,13 @@ void func_8010D1A0_mstory4(omObjData *);
 
 extern omObjData *D_801122B8_mstory4;
 
+typedef struct MStory4PosWork {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ Vec pos;
+} MStory4PosWork;
+void func_80110E3C_mstory4(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -994,7 +1001,17 @@ void func_80110D5C_mstory4(omObjData *obj) {
     D_801122BC_mstory4 = func_8010BAF0_mstory4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110DB0_mstory4);
+void func_80110DB0_mstory4(f32 x, f32 y, f32 z, s16 arg3) {
+    Process *process = omAddPrcObj(func_80110E3C_mstory4, 0x3F00, 0x2000, 0);
+    MStory4PosWork *work = HuMemAllocTag(sizeof(MStory4PosWork), 0x7918);
+
+    process->user_data = work;
+    work->pos.x = x;
+    work->pos.y = y;
+    work->pos.z = z;
+    work->unk_02 = arg3;
+    work->unk_00 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110E3C_mstory4);
 
