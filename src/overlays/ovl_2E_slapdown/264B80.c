@@ -61,6 +61,12 @@ extern s16 D_8010AA12_slapdown;
 
 extern char D_8010A984_slapdown[];
 
+extern s16 D_8010AAF0_slapdown;
+extern u16 D_8010AAF2_slapdown;
+extern f32 D_8010AAF4_slapdown;
+extern f32 D_8010AAF8_slapdown;
+void func_8000BC48_main(u16, s32);
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -156,7 +162,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80106534_sl
 void func_80106600_slapdown(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80106608_slapdown);
+void func_80106608_slapdown(omObjData *obj) {
+    D_8010AAF0_slapdown = func_8000B838_main(0x4F0000);
+    D_8010AAF2_slapdown = InitEspriteSlot(D_8010AAF0_slapdown, 0, 0);
+    func_8000BC48_main(D_8010AAF2_slapdown, 0x4000);
+    D_8010AAF4_slapdown = 160.0f;
+    D_8010AAF8_slapdown = 120.0f;
+    func_8000BBD4_main(D_8010AAF2_slapdown, 160, 120);
+    obj->func = func_80106600_slapdown;
+}
 
 void func_801066A4_slapdown(void) {
     omObjData *obj = omAddObj(50, 1, 0, -1, func_80106608_slapdown);
