@@ -13,7 +13,7 @@ void Hu3DModelScaleSet(s16, f32, f32, f32);
 void func_8001C258_main(s16, s32, s32);
 void HuSprKill(s16);
 void func_8010B82C_msetup(s32);
-void func_8010B858_msetup();
+s32 func_8010B858_msetup();
 void func_8010B998_msetup();
 s32 func_8010D684_msetup(s16, s16 *);
 void func_8010DDD8_msetup(void *);
@@ -118,6 +118,8 @@ typedef struct MSetupE00CWork {
     /* 0x3A */ s16 value;
 } MSetupE00CWork;
 
+extern TextWindow *D_800CC69C_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -142,7 +144,15 @@ void func_8010B82C_msetup(s32 arg0) {
     func_8005B43C_main(D_8011A890_msetup, arg0, -1, -1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B858_msetup);
+s32 func_8010B858_msetup(void) {
+    while (func_8005E0C0_main(D_8011A890_msetup) != 0) {
+        HuPrcVSleep();
+    }
+    if (D_800CC69C_main[D_8011A890_msetup].unk_30 != 0) {
+        return func_8005E1D8_main(D_8011A890_msetup, 0, 0);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B8E0_msetup);
 
