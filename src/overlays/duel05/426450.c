@@ -168,6 +168,15 @@ void func_80115370_duel05(s8 *, s8 *);
 
 void func_800EAFC4_name_81(s32);
 
+void func_800FC260_name_81(s32, s16, s32);
+void func_800EA7D4_name_81(void);
+void func_800EA97C_name_81(void);
+void func_8010DCB8_duel05(void);
+void func_8010DD4C_duel05(void);
+void func_8010E358_duel05(void);
+void func_8010EAFC_duel05(void);
+void func_8010D96C_duel05(void);
+
 void func_801059D0_duel05(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -419,7 +428,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010D434_duel05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010D96C_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010DA04_duel05);
+void func_8010DA04_duel05(void) {
+    omInitObjMan(160, 80);
+    HmfLightColorSet(1, 255, 255, 255);
+    HmfLightColorSet(2, 200, 200, 200);
+    func_800FC260_name_81(0x1C, 0x245, 0);
+    func_800EA7D4_name_81();
+    func_800EA97C_name_81();
+    func_8010DCB8_duel05();
+    func_8010DD4C_duel05();
+    func_8010E358_duel05();
+    func_8010EAFC_duel05();
+    func_8010D96C_duel05();
+}
 
 void func_8010DA94_duel05(void) {
     if (GwSystem.playMode & 4) {
