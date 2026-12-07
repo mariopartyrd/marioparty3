@@ -3,9 +3,30 @@
 
 extern u32 D_8010AAFC_tidal_toss;
 
+extern f32 D_8010B0D8_tidal_toss;
+extern f32 D_8010B058_tidal_toss[4][4];
+extern f32 D_8010B098_tidal_toss[4][4];
+void func_80105C80_tidal_toss(f32 (*)[4], f32 (*)[4]);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801059A0_tidal_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80105B04_tidal_toss);
+void func_80105B04_tidal_toss(omObjData *obj) {
+    HuCamera *camera;
+
+    CZoom = 1600.0f;
+    CRot.x = -30.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 110.0f;
+    Center.z = 0.0f;
+    omOutView(obj);
+    camera = gCameraList;
+    D_8010B0D8_tidal_toss = sindf(camera->fov[0] / 2.0) / cosdf(camera->fov[0] / 2.0);
+    guMtxL2F(D_8010B058_tidal_toss, &camera->mtxs[0].lookAtMtx);
+    guMtxL2F(D_8010B098_tidal_toss, &camera->mtxs[0].lookAtMtx);
+    func_80105C80_tidal_toss(D_8010B098_tidal_toss, D_8010B098_tidal_toss);
+}
 
 void func_80105C00_tidal_toss(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
     out->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0];
