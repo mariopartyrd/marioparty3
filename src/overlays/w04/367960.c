@@ -326,6 +326,10 @@ typedef struct WarpBlockSwapWork {
 } WarpBlockSwapWork;
 void func_800F6848_shared_board(s32 playerNo, s32 arg1, f32 *arg2, f32 *arg3);
 
+extern s32 D_8011E09C_w04[];
+void func_801087CC_w04(s32);
+void func_8010873C_w04(void);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -884,7 +888,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010873C_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801087CC_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010886C_w04);
+void func_8010886C_w04(void) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        D_8011E09C_w04[i] = 0;
+        func_801087CC_w04(i);
+    }
+    func_8010873C_w04();
+}
 
 void func_801088C8_w04(void) {
     MBMoveNextMasuSet(-1, 1, 0x15);
