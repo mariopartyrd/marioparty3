@@ -330,7 +330,11 @@ void func_800EFE8C_name_81(s32 arg0, s32 arg1, s32 arg2) {
     func_800EFEC8_name_81(arg0, arg1, arg2, arg0 + 0x18);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFEAC_name_81);
+void func_800EFEAC_name_81(s32 arg0, s32 arg1, s32 arg2) {
+    s32 buf[4];
+
+    func_800EFEC8_name_81(arg0, arg1, arg2, (s32)buf);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFEC8_name_81);
 
