@@ -53,9 +53,31 @@ void func_8010A500_bowser_toss(omObjData *);
 extern u16 D_800EBE28_minigame;
 extern omObjData *D_800EC1C0_minigame[];
 
+void func_80105CEC_bowser_toss(omObjData *);
+void func_8010AD98_bowser_toss(void);
+void func_8010B41C_bowser_toss(void);
+void func_8010A028_bowser_toss(void);
+void func_8010A4A8_bowser_toss(void);
+void func_801084DC_bowser_toss(void);
+void func_80106568_bowser_toss(void);
+void func_8010C2DC_bowser_toss(void);
+extern s32 D_8010FB54_bowser_toss;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80105C80_bowser_toss);
+void func_80105C80_bowser_toss(omObjData *obj) {
+    obj->func = func_80105CEC_bowser_toss;
+    func_8010AD98_bowser_toss();
+    func_8010B41C_bowser_toss();
+    func_8010A028_bowser_toss();
+    func_8010A4A8_bowser_toss();
+    func_801084DC_bowser_toss();
+    func_80106568_bowser_toss();
+    func_8010C2DC_bowser_toss();
+    if (_CheckFlag(10)) {
+        D_8010FB54_bowser_toss = 1;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", D_8010F530_bowser_toss);
 
