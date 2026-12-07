@@ -192,6 +192,18 @@ extern OptionPair D_80114778_option;
 void func_8010A8DC_option(s32, s32 *, s32 *);
 void func_801096E4_option(s32);
 
+typedef struct OptionCameraState {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ char unk04[0x24];
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ f32 unk30;
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ char unk36[2];
+    /* 0x38 */ s32 unk38;
+} OptionCameraState;
+extern OptionCameraState D_801146F0_option;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -231,7 +243,14 @@ void func_80105CEC_option(void) {
     func_80108AF0_option();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105D10_option);
+void func_80105D10_option(void) {
+    D_801146F0_option.unk00 = 0;
+    D_801146F0_option.unk38 = 0;
+    D_801146F0_option.unk34 = -1;
+    D_801146F0_option.unk28 = 50.0f;
+    D_801146F0_option.unk2C = 80.0f;
+    D_801146F0_option.unk30 = 4000.0f;
+}
 
 void func_80105D5C_option(f32 x, f32 y, f32 z) {
     D_80114718_option.x = x;
