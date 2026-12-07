@@ -16,15 +16,16 @@ typedef struct TextWindowUnkF4 {
 typedef struct TextWindow {
     /* 0x000 */ u16 unk_00[16]; /* palette */
     /* 0x020 */ u8 unk20;
-    /* 0x021 */ char pad21[1];
+    /* 0x021 */ u8 unk21;
     /* 0x022 */ s8 unk22;
     /* 0x023 */ s8 unk23;
     /* 0x024 */ u8 unk24;
     /* 0x025 */ s8 unk25;
     /* 0x026 */ s8 unk26;
-    /* 0x027 */ char pad27[2];
+    /* 0x027 */ char pad27[1];
+    /* 0x028 */ u8 unk28;
     /* 0x029 */ u8 unk_29;
-    /* 0x02A */ s8 unk_2A;
+    /* 0x02A */ u8 unk_2A;
     /* 0x02B */ char pad2B[1];
     /* 0x02C */ s16 unk_2C;
     /* 0x02E */ s16 unk_2E;
@@ -43,9 +44,11 @@ typedef struct TextWindow {
     /* 0x048 */ u16 unk48;
     /* 0x04A */ u16 unk4A;
     /* 0x04C */ s16 unk4C;
-    /* 0x04E */ char pad4E[6];                      /* maybe part of unk4C[4]? */
+    /* 0x04E */ s16 unk4E;
+    /* 0x050 */ s16 unk50;
+    /* 0x052 */ s16 unk52;
     /* 0x054 */ s16 unk54;
-    /* 0x056 */ char pad56[2];
+    /* 0x056 */ s16 unk56;
     /* 0x058 */ s16 unk58;
     /* 0x05A */ s16 unk5A;
     /* 0x05C */ char pad5C[2];
