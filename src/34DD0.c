@@ -27,7 +27,27 @@ void func_800341D0_main(Gfx **gdl, void *timg, s32 fmt, s32 siz,
     *gdl = gfx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/34DD0", func_800343FC_main);
+void func_800343FC_main(Gfx **gdl, void *timg, s32 fmt, s32 siz,
+                        s32 width, s32 height,
+                        s32 uls, s32 ult, s32 lrs, s32 lrt,
+                        s32 pal, s32 cms, s32 cmt,
+                        s32 masks, s32 maskt, s32 shifts, s32 shiftt,
+                        s32 rtile, s32 tmem) {
+    Gfx *gfx = *gdl;
+
+    gDPSetTextureImage(gfx++, fmt, siz, width, timg);
+    gDPSetTile(gfx++, fmt, siz, (((lrs - uls + 1) * D_800A1200_main[siz]) + 7) >> 3, tmem,
+               G_TX_LOADTILE, 0, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPLoadSync(gfx++);
+    gDPLoadTile(gfx++, G_TX_LOADTILE, uls << G_TEXTURE_IMAGE_FRAC, ult << G_TEXTURE_IMAGE_FRAC,
+                lrs << G_TEXTURE_IMAGE_FRAC, lrt << G_TEXTURE_IMAGE_FRAC);
+    gDPPipeSync(gfx++);
+    gDPSetTile(gfx++, fmt, siz, (((lrs - uls + 1) * D_800A1200_main[siz]) + 7) >> 3, tmem,
+               rtile, pal, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPSetTileSize(gfx++, rtile, uls << G_TEXTURE_IMAGE_FRAC, ult << G_TEXTURE_IMAGE_FRAC,
+                   lrs << G_TEXTURE_IMAGE_FRAC, lrt << G_TEXTURE_IMAGE_FRAC);
+    *gdl = gfx;
+}
 
 // isn't this just gDPLoadTextureBlock?
 void func_8003465C_main(Gfx **gdl, void *timg, s32 fmt, s32 siz,
