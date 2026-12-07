@@ -162,7 +162,21 @@ void func_80107AB4_boardresult(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80107B50_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80107EE8_boardresult);
+void func_80107EE8_boardresult(void) {
+    s32 i = 0;
+    omObjData **objs = D_8010E8EC_boardresult;
+    BoardResultSprSlot *slots = D_8010EB88_boardresult;
+
+    for (; i < 4; i++) {
+        if (objs[i] != NULL) {
+            omDelObj(objs[i]);
+            objs[i] = NULL;
+        }
+        HuSprGrpKill(slots[i].group);
+    }
+    HuSprKill(D_8010EB9A_boardresult);
+    HuPrcVSleep();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80107F84_boardresult);
 
