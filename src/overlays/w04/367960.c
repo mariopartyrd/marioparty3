@@ -282,6 +282,8 @@ u16 MBMotionCheck(Object *arg0);
 void MBMotionSet(Object *arg0, s16 arg1, u16 arg2);
 void func_800D9A40_shared_board(Object *arg0);
 
+extern s32 D_8011E0D8_w04[4];
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1852,7 +1854,36 @@ void func_8011502C_w04(s32 arg0, s32 arg1, f32 *arg2) {
     func_80054904_main(arg0, 0, arg2[0], arg2[1]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80115164_w04);
+void func_80115164_w04(void) {
+    s32 idx;
+    s32 divisor;
+    s32 i;
+
+    idx = (s32)HuPrcCurrentGet()->user_data;
+    divisor = 10;
+
+    switch (idx) {
+        case 0:
+            func_80054904_main(D_8011E0D8_w04[idx], 0, 0xB1, 0x2C);
+            break;
+        case 1:
+            func_80054904_main(D_8011E0D8_w04[idx], 0, 0x7A, 0x39);
+            break;
+        default:
+            func_80054904_main(D_8011E0D8_w04[idx], 0, 0xA0, 0x98);
+            divisor = 30;
+            break;
+    }
+
+    HuSprAttrReset(D_8011E0D8_w04[idx], 0, 0x8000U);
+    for (i = 0; i < 255; i += 255 / divisor) {
+        func_80055458_main(D_8011E0D8_w04[idx], 0, i & 0xFFFF);
+        HuPrcVSleep();
+    }
+
+    func_80055458_main(D_8011E0D8_w04[idx], 0, 0xFF);
+    omDelPrcObj(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801152D4_w04);
 
