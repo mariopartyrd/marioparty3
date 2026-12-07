@@ -112,7 +112,11 @@ void func_801080B0_stardust_battle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801080EC_stardust_battle);
+void func_801080EC_stardust_battle(void) {
+    if (D_800EC280_minigame != 0) {
+        func_80111FEC_stardust_battle(D_800EC598_minigame[0])->unk_6C = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108120_stardust_battle);
 
