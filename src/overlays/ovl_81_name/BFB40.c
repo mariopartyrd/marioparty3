@@ -21,6 +21,8 @@ typedef struct NamePrcData {
 
 void func_8002D4B8_main(s16);
 
+extern D_800CCF58_main_Struct *D_800CCF58_main;
+
 void func_800D7D70_name_81(void) {
     s32 i;
 
@@ -147,7 +149,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D90D0_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D918C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D9234_name_81);
+u16 func_800D9234_name_81(Object *obj) {
+    s16 model = obj->omObj1->model[0];
+    u16 done = 0;
+
+    if (HmfModelData[model].unk40 == D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+        done = 1;
+    }
+    return done;
+}
 
 u16 func_800D92A8_name_81(Object *arg0) {
     u16 ret;
