@@ -74,7 +74,24 @@ void func_8003465C_main(Gfx **gdl, void *timg, s32 fmt, s32 siz,
     *gdl = gfx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/34DD0", func_80034998_main);
+void func_80034998_main(Gfx **gdl, u8 *timg, s32 fmt, u32 width, u32 height,
+                        s32 uls, s32 ult, s32 lrs, s32 lrt,
+                        s32 pal, s32 cms, s32 cmt,
+                        s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
+    Gfx *gfx = *gdl;
+    timg += (width * ult) >> 1;
+
+    gDPSetTextureImage(gfx++, fmt, G_IM_SIZ_16b, 1, timg);
+    gDPSetTile(gfx++, fmt, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE,
+               0, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPLoadSync(gfx++);
+    gDPLoadBlock(gfx++, G_TX_LOADTILE, 0, 0, (((width * height) + 3) >> 2) - 1, CALC_DXT_4b(width));
+    gDPPipeSync(gfx++);
+    gDPSetTile(gfx++, fmt, G_IM_SIZ_4b, (((width >> 1) + 7) >> 3), 0,
+               G_TX_RENDERTILE, pal, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPSetTileSize(gfx++, G_TX_RENDERTILE, uls << 2, ult << 2, lrs << 2, lrt << 2);
+    *gdl = gfx;
+}
 
 INCLUDE_ASM("asm/nonmatchings/34DD0", func_80034C08_main);
 
