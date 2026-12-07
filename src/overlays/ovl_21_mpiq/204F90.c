@@ -8,8 +8,12 @@ extern s16 D_8010CA00_mpiq;
 extern omObjData *D_8010CAC0_mpiq[];
 
 typedef struct {
-    /* 0x00 */ char unk00[0x10];
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ char unk0C[4];
     /* 0x10 */ s32 unk10;
+    /* 0x14 */ char unk14[4];
+    /* 0x18 */ s32 unk18;
 } func_80107C50_mpiq_ObjData;
 
 void func_80105E14_mpiq(s32, s32);
@@ -108,7 +112,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107584_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107774_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107C18_mpiq);
+void func_80107C18_mpiq(s32 index) {
+    func_80107C50_mpiq_ObjData *data = D_8010CAC0_mpiq[index]->data;
+
+    data->unk10 |= 1;
+    data->unk08 = 4.0f;
+    data->unk18 = index;
+}
 
 void func_80107C50_mpiq(s32 arg0) {
     func_80107C50_mpiq_ObjData *temp_data = D_8010CAC0_mpiq[arg0]->data;
