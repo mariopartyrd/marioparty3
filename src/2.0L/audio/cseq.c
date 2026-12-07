@@ -5,7 +5,32 @@ u8 func_8006E738_main(ALCSeq *seq, u32 track);
 char func_8006E230_main(ALCSeq *seq, u32 track, ALEvent *event);
 u32 func_8006E7F0_main(ALCSeq *seq, u32 track);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/cseq", func_8006E030_main);
+void func_8006E030_main(ALCSeq *seq, u8 *ptr) {
+    u32 i;
+    u32 tmpOff;
+    u32 flagTmp;
+
+    seq->base = (ALCMidiHdr *)ptr;
+    seq->validTracks = 0;
+    seq->lastDeltaTicks = 0;
+    seq->lastTicks = 0;
+    seq->deltaFlag = 1;
+    for (i = 0; i < 16; i++) {
+        seq->lastStatus[i] = 0;
+        seq->curBUPtr[i] = 0;
+        seq->curBULen[i] = 0;
+        tmpOff = seq->base->trackOffset[i];
+        if (tmpOff) {
+            flagTmp = 1 << i;
+            seq->validTracks |= flagTmp;
+            seq->curLoc[i] = ptr + tmpOff;
+            seq->evtDeltaTicks[i] = func_8006E7F0_main(seq, i);
+        } else {
+            seq->curLoc[i] = 0;
+        }
+    }
+    seq->qnpt = 1.0 / (f32)seq->base->division;
+}
 
 void func_8006E13C_main(ALCSeq *seq, ALEvent *evt) {
     u32 i;
