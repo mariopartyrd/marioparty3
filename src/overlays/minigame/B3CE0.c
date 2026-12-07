@@ -80,6 +80,11 @@ extern omObjData *D_800EC598_minigame[];
 void func_800202FC_main(Vec *);
 f32 HuVecDot3F(Vec *, Vec *);
 
+typedef struct MinigameE23E0Work {
+    /* 0x00 */ char unk00[0x74];
+    /* 0x74 */ s32 unk74[6];
+} MinigameE23E0Work;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E123C_minigame);
@@ -430,7 +435,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2250_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2308_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E23E0_minigame);
+void func_800E23E0_minigame(omObjData *obj) {
+    MinigameE23E0Work *work = obj->data;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        work->unk74[i] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E240C_minigame);
 
