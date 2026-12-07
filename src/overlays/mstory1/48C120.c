@@ -70,11 +70,26 @@ extern Vec D_80114AA4_mstory1;
 
 extern s32 D_801158B4_mstory1;
 
+extern s8 D_80114A88_mstory1;
+void func_80050064_main(s32);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48C120", D_80114C50_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105C90_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105D80_mstory1);
+void func_80105D80_mstory1(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        if (D_80114A88_mstory1 == 0) {
+            WipeCreateOut(2, 20);
+            HuAudSeqFadeOut(30);
+            D_80114A88_mstory1 = 1;
+        } else if (WipeStatGet() == 0) {
+            func_8005F524_main();
+            func_80050064_main(1);
+            omOvlReturnEx(1);
+        }
+    }
+}
 
 void func_80105E00_mstory1(void) {
     D_801158B8_mstory1 = InitEspriteSlot(func_8000B838_main(0x1D0012), 0, 0);
