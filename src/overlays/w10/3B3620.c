@@ -68,7 +68,13 @@ void func_80105D6C_w10(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105DC4_w10);
+void func_80105DC4_w10(void) {
+    while (MBCameraStopCheck() != 0) {
+        HuPrcVSleep();
+    }
+    HuPrcVSleep();
+    HuPrcSleep(3);
+}
 
 void func_80105E08_w10(void) {
 }
