@@ -20,6 +20,10 @@ typedef struct EtchNode {
 } EtchNode;
 extern EtchNode *D_801113D8_etch_n_catch[];
 
+typedef struct EtchList {
+    /* 0x00 */ EtchNode *head;
+} EtchList;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801059A0_etch_n_catch);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80105CD0_etch_n_catch);
@@ -54,7 +58,28 @@ EtchNode *func_80108B28_etch_n_catch(s8 pool) {
     return node;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80108B64_etch_n_catch);
+void func_80108B64_etch_n_catch(EtchList *list, EtchNode *node) {
+    EtchNode *tail = list->head;
+
+    if (tail != NULL) {
+        while (tail->next != NULL) {
+            tail = tail->next;
+        }
+        node->next = tail->next;
+        node->prev = tail;
+        tail->next = node;
+        if (node->next != NULL) {
+            node->next->prev = node;
+        }
+    } else {
+        node->next = list->head;
+        node->prev = NULL;
+        list->head = node;
+        if (tail != NULL) {
+            tail->prev = node;
+        }
+    }
+}
 
 void func_80108BCC_etch_n_catch(EtchNode **head, EtchNode *node) {
     if (node->next != NULL) {
