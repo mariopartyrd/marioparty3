@@ -68,6 +68,13 @@ void func_8000BC48_main(u16, u16);
 extern s32 D_80114824_mstory5;
 extern omObjData *D_80115430_mstory5;
 
+extern f32 D_800CE17C_main[];
+extern f32 D_800D5210_main;
+extern f32 D_800CB890_main;
+extern Vec D_8011473C_mstory5;
+extern Vec D_80114748_mstory5;
+extern Vec D_80114754_mstory5;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -111,7 +118,16 @@ void func_80105F28_mstory5(void) {
     func_8000BB54_main(D_801151B8_mstory5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80105F5C_mstory5);
+void func_80105F5C_mstory5(void) {
+    D_800CE17C_main[0] = D_8011473C_mstory5.x;
+    D_800CE17C_main[1] = D_8011473C_mstory5.z;
+    D_800CE17C_main[-1] = 0.0f;
+    D_800CE17C_main[2] = 35.0f;
+    D_800CE17C_main[3] = D_800D5210_main;
+    D_800CE17C_main[4] = D_800CB890_main;
+    Hu3DCamSetPositionOrientation(0, &D_8011473C_mstory5, &D_80114748_mstory5, &D_80114754_mstory5);
+    Hu3DCamUpdateMtx(0);
+}
 
 void func_80105FDC_mstory5(void) {
     D_80114730_mstory5 = 3;
