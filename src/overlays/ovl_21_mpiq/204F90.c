@@ -186,7 +186,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801087F8_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801089A4_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801089D0_mpiq);
+s32 func_801089D0_mpiq(omObjData *a, omObjData *b) {
+    s32 close = 0;
+    f32 ax = a->trans.x;
+    f32 ay = a->trans.y;
+    f32 bx = b->trans.x;
+    f32 by = b->trans.y;
+
+    if (HuSqrtf((bx - ax) * (bx - ax) + (by - ay) * (by - ay)) < 150.0f) {
+        close = 1;
+    }
+    return close;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108A3C_mpiq);
 
