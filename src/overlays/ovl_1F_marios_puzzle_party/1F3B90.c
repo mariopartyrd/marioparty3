@@ -13,6 +13,12 @@ typedef struct MarioPuzzlePiece {
 extern s32 D_801163E8_marios_puzzle_party;
 extern MarioPuzzlePiece D_801163F0_marios_puzzle_party[];
 
+typedef struct MarioPuzzleCell {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ s32 state;
+} MarioPuzzleCell; // sizeof 0x14
+extern MarioPuzzleCell D_801102E0_marios_puzzle_party[][6][40];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801059A0_marios_puzzle_party);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80105C98_marios_puzzle_party);
@@ -37,7 +43,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107000_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107070_marios_puzzle_party);
+s32 func_80107070_marios_puzzle_party(s32 board, s32 row) {
+    s32 i;
+    s32 count;
+    MarioPuzzleCell *cell;
+
+    for (i = 1, count = 0; i < 40; i++) {
+        cell = &D_801102E0_marios_puzzle_party[board][row][i];
+        if (cell->state == 0) {
+            break;
+        }
+        if (cell->state == 1) {
+            i++;
+            count++;
+        }
+        if (cell->state == 3) {
+            count++;
+        }
+    }
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107108_marios_puzzle_party);
 
