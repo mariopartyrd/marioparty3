@@ -876,7 +876,10 @@ s32 func_8010B528_filesel(s32 index, s32 table) {
     return D_8011288C_filesel[table][index][1] | high;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010B554_filesel);
+void func_8010B554_filesel(u8 *src) {
+    bzero(D_80114490_filesel, 0x20);
+    bcopy(src, D_80114490_filesel, 0x20);
+}
 
 void func_8010B598_filesel(void *dst) {
     bzero(dst, 0x20);
