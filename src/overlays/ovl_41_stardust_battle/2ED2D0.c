@@ -45,6 +45,8 @@ void func_8010C1F8_stardust_battle(s32, s32, s32, s32);
 
 void func_8010A5A4_stardust_battle(void *);
 
+void func_80111C2C_stardust_battle(f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80105D18_stardust_battle);
@@ -434,7 +436,9 @@ f32 func_80111DF8_stardust_battle(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80111E10_stardust_battle);
+void func_80111E10_stardust_battle(f32 a, f32 b, f32 c) {
+    func_80111C2C_stardust_battle(c, b, __builtin_fabsf(func_80111B28_stardust_battle(c, b) * a));
+}
 
 void func_80111E70_stardust_battle(f32 *from, f32 *to, f32 *out, f32 t) {
     s32 i;
