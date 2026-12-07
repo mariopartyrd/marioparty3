@@ -198,7 +198,23 @@ void func_800169E0_main(s16 arg0, s16 arg1, UnkStruct_80016784 *arg2, s16 arg3) 
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80016B00_main);
+void func_80016B00_main(s16 arg0, s16 arg1, s32 arg2, void *arg3) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    s32 idx = func_8002C834_main(hmf, arg2);
+    D_800CCF58_main_Struct *s = &D_800CCF58_main[HmfModelData[arg0].unk02];
+    s16 buf[4];
+
+    D_800D1358_main = arg3;
+    D_800D04B4_main = buf;
+    D_800CD1B0_main = 0;
+    guMtxIdentF(D_800D5A00_main[0]);
+    func_8002DFF8_main(hmf, arg1, s, 1);
+    D_800D138A_main = 0;
+    func_80016C2C_main(hmf, 0, idx);
+    if (D_800CD1B0_main >= 2) {
+        osSyncPrintf("Mtx Made Over\n");
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80016C2C_main);
 
