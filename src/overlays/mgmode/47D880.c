@@ -19,6 +19,8 @@ typedef struct MgmodeModelPose {
     /* 0x18 */ Vec rot;
 } MgmodeModelPose; // sizeof 0x24
 
+void func_8000C184_main(u16);
+
 void func_80116610_mgmode(MgmodeModelPose *poses, s16 index, s16 model) {
     MgmodeModelPose *pose = &poses[index];
 
@@ -30,7 +32,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_8011667C_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116794_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_801168E0_mgmode);
+void func_801168E0_mgmode(MgmodeSprEntry *entries) {
+    MgmodeSprEntry *entry = entries;
+    s16 i;
+
+    for (i = 0; i < 64; i++) {
+        if (entry->unk_00 == -1) {
+            break;
+        }
+        func_8000C184_main(entry->unk_02);
+        HuSprKill(entry->unk_00);
+        entry++;
+    }
+    HuMemFree(entries);
+}
 
 void func_80116968_mgmode(MgmodeSprEntry *entries, s16 index, s16 x, s16 y) {
     func_8000BBD4_main(entries[index].unk_02, x, y);
