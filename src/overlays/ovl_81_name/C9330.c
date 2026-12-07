@@ -15,7 +15,10 @@ void func_800E1560_name_81(NameScrollWork *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9330", func_800E1560_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9330", func_800E1694_name_81);
+void func_800E1694_name_81(NameScrollWork *work) {
+    func_8005F364_main(work->offset);
+    work->offset = -1;
+}
 
 void func_800E16C4_name_81(omObjData *obj) {
     NameScrollWork *work = obj->data;
