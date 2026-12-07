@@ -4,12 +4,56 @@
 
 Acmd *func_8006A450_main(ALFilter *source, s32 arg1, Acmd *ptr);
 
+void *func_80077290_main(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
+
+typedef struct {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ void *unk0C;
+    /* 0x10 */ void *unk10;
+    /* 0x14 */ char unk14[0x14];
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ char unk2C[8];
+    /* 0x34 */ s32 unk34;
+    /* 0x38 */ s32 unk38;
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ void *unk40;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ s32 unk48;
+    /* 0x4C */ s32 unk4C;
+    /* 0x50 */ s32 unk50;
+    /* 0x54 */ void *unk54;
+    /* 0x58 */ s16 unk58;
+    /* 0x5A */ s16 unk5A;
+    /* 0x5C */ s16 unk5C;
+    /* 0x5E */ s16 unk5E;
+    /* 0x60 */ s16 unk60;
+    /* 0x62 */ s16 unk62;
+    /* 0x64 */ s16 unk64;
+    /* 0x66 */ s16 unk66;
+    /* 0x68 */ s16 unk68;
+    /* 0x6A */ char unk6A[4];
+    /* 0x6E */ s16 unk6E;
+    /* 0x70 */ s32 unk70;
+    /* 0x74 */ s32 unk74;
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ s32 unk7C;
+    /* 0x80 */ s32 unk80;
+    /* 0x84 */ s32 unk84;
+} UnkVoice6F470;
+
 typedef struct {
     /* 0x00 */ char unk00[0x14];
     /* 0x14 */ s16 *base;
     /* 0x18 */ char unk18[4];
     /* 0x1C */ s32 length;
 } UnkReverb6F470;
+
+#define aLoadBufferCount(pkt, d, c, s)                                                      \
+    {                                                                                       \
+        Acmd *_a = (Acmd *)pkt;                                                             \
+        _a->words.w0 = _SHIFTL(A_LOADBUFF, 24, 8) | _SHIFTL(c, 12, 12) | _SHIFTL(d, 0, 12); \
+        _a->words.w1 = (unsigned int)(s);                                                   \
+    }
 
 #define aSaveBufferCount(pkt, d, c, s)                                                      \
     {                                                                                       \
@@ -41,7 +85,26 @@ INCLUDE_ASM("asm/nonmatchings/6F470", func_8006F140_main);
 
 INCLUDE_ASM("asm/nonmatchings/6F470", func_8006F330_main);
 
-INCLUDE_ASM("asm/nonmatchings/6F470", func_8006F540_main);
+Acmd *func_8006F540_main(UnkReverb6F470 *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p) {
+    Acmd *ptr = p;
+    s32 after_end, before_end;
+    s16 *updated_ptr, *delay_end;
+
+    delay_end = &r->base[r->length];
+    if (curr_ptr < r->base) {
+        curr_ptr += r->length;
+    }
+    updated_ptr = curr_ptr + count;
+    if (updated_ptr > delay_end) {
+        after_end = updated_ptr - delay_end;
+        before_end = delay_end - curr_ptr;
+        aLoadBufferCount(ptr++, buff, before_end << 1, osVirtualToPhysical(curr_ptr));
+        aLoadBufferCount(ptr++, buff + (before_end << 1), after_end << 1, osVirtualToPhysical(r->base));
+    } else {
+        aLoadBufferCount(ptr++, buff, count << 1, osVirtualToPhysical(curr_ptr));
+    }
+    return ptr;
+}
 
 Acmd *func_8006F668_main(UnkReverb6F470 *r, s16 *curr_ptr, s32 buff, Acmd *p) {
     Acmd *ptr = p;
