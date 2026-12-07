@@ -7,7 +7,14 @@ typedef struct UnkData {
     s16 unk_08;
 } UnkData;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1BA0", func_800D9DD0_name_81);
+extern s32 fontcolor;
+
+void func_800D9DD0_name_81(u16 x, u16 y, char *str, u8 color, u8 shadow) {
+    fontcolor = shadow;
+    print8(x + 1, y + 1, str);
+    fontcolor = color;
+    print8(x, y, str);
+}
 
 void func_800D9E50_name_81(void) {
     s16 temp_v0;
