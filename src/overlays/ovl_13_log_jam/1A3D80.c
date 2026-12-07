@@ -62,6 +62,8 @@ extern LogJamEntry78 *D_8010E5C4_log_jam;
 
 void func_8010C5DC_log_jam(omObjData *, s16, s32);
 
+extern s32 D_8010E030_log_jam[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
@@ -168,7 +170,14 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E2CC_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801094E4_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109A00_log_jam);
+void func_80109A00_log_jam(void) {
+    s32 i;
+
+    D_8010E5C8_log_jam = HuMemAllocTag(9 * sizeof(s16), 31000);
+    for (i = 0; i < 9; i++) {
+        D_8010E5C8_log_jam[i] = func_8000B108_main(D_8010E030_log_jam[i], 0xBD);
+    }
+}
 
 s16 func_80109A7C_log_jam(s16 row, s16 col) {
     if (D_8010E5C8_log_jam == NULL) {
