@@ -1021,7 +1021,38 @@ void func_80005FE4_main(UnkSndVoice *v) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80006148_main);
+void func_80006148_main(UnkSndVoice *v) {
+    s32 sum = 0;
+    s32 found = 0;
+    s32 i;
+    s32 n;
+
+    if (v->flags & 0x1000) {
+        v->unk51 = 0;
+    }
+    if (v->unkB8 & 1) {
+        v->unkBF--;
+        if ((v->flags & 0x1000) || (v->unkBF == 0 && v->unkBE != 0)) {
+            v->unkBF = v->unkBE;
+            n = v->unkBC - v->unkBD + 1;
+            v->unk50 = v->unkBD + func_8007B1E0_main() % n;
+            v->flags |= 0x4000;
+        }
+    }
+    if (v->unkCC != 0) {
+        for (i = 0; i < 3; i++) {
+            n = 1 << i;
+            if ((n & v->unkCC) && v->unkD0[i].type == 1) {
+                sum += v->unkD0[i].value;
+                found = 1;
+            }
+        }
+    }
+    if (found) {
+        v->unk51 = sum;
+        v->flags |= 0x4000;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800062A8_main);
 
