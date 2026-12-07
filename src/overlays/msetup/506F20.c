@@ -120,6 +120,8 @@ typedef struct MSetupE00CWork {
 
 extern TextWindow *D_800CC69C_main;
 
+extern s8 D_800CBB6E_main[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -260,7 +262,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D234_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D4DC_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D5EC_msetup);
+s16 func_8010D5EC_msetup(s16 pad) {
+    u16 buttons = D_800CDA7C_main[pad];
+    s8 stickY = D_800D20A1_main[pad];
+    s8 stickX = D_800CBB6E_main[pad];
+
+    if (stickX > 30) {
+        buttons |= 0x100;
+    } else if (stickX < -30) {
+        buttons |= 0x200;
+    }
+    if (stickY > 30) {
+        buttons |= 0x800;
+    } else if (stickY < -30) {
+        buttons |= 0x400;
+    }
+    return buttons;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D684_msetup);
 
