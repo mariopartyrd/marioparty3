@@ -1013,7 +1013,27 @@ u16 func_80049F98_main(void) {
 
 INCLUDE_ASM("asm/nonmatchings/objmain", func_80049FB8_main);
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_8004A0E0_main);
+void func_8004A0E0_main(void) {
+    s32 i;
+
+    D_800D6A90_main = 0;
+    for (i = 0; i < ommaxobjs; i++) {
+        if (!(omobjall[i].stat & 0x81)) {
+            omResetStatBit(&omobjall[i], 0x40);
+        }
+    }
+    for (i = 0; i < D_800A1774_main; i++) {
+        if (!(D_800A177C_main[i].stat & 0x81)) {
+            omPrcResetStatBit(D_800A177C_main[i].processInstance, 0x40);
+            if (!(D_800A177C_main[i].stat & 0x10)) {
+                D_800A177C_main[i].processInstance->stat &= ~1;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        ResetVibrator(i);
+    }
+}
 
 void func_8004A208_main(void) {
     func_80045350_main();

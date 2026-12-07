@@ -25,7 +25,9 @@ typedef struct AudioManager_s {
     /* 0x0C */ ALSndPlayer *sndp;
     /* 0x10 */ char unk_10[0x10];
     /* 0x20 */ ALLink unk_20;
-    /* 0x28 */ char unk_28[0x10];
+    /* 0x28 */ s32 paramSamples;
+    /* 0x2C */ s32 curSamples;
+    /* 0x30 */ char unk_30[8];
     /* 0x38 */ ALLink *unk_38;
     /* 0x3C */ char unk_3C[4];
     /* 0x40 */ struct ALMainBus_s *mainBus;
