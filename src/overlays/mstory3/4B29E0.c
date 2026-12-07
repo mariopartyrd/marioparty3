@@ -74,6 +74,14 @@ typedef struct MotionLinkWork {
 } MotionLinkWork; // sizeof 0xC
 extern MotionLinkWork *D_800D1714_main;
 
+typedef struct MStory3Actor {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x14];
+    /* 0x18 */ void (*func)(void);
+} MStory3Actor;
+extern Vec D_80115728_mstory3;
+extern MStory3Actor D_80115BE8_mstory3;
+
 void func_801059A0_mstory3(void) {
     func_80105C1C_mstory3();
 }
@@ -442,7 +450,12 @@ void func_8010C7C0_mstory3(omObjData *arg0) {
     D_80115C00_mstory3 = func_80108A94_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010C810_mstory3);
+void func_8010C810_mstory3(void) {
+    Vec pos = D_80115728_mstory3;
+
+    func_80107070_mstory3(D_80115BE8_mstory3.obj, &pos, 10);
+    D_80115BE8_mstory3.func = func_80108A94_mstory3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010C870_mstory3);
 
