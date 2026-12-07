@@ -70,6 +70,13 @@ typedef struct MinigameE2E98Work {
     /* 0x50 */ u16 flags;
 } MinigameE2E98Work;
 
+typedef struct MinigameE1B3CWork {
+    /* 0x00 */ char unk00[0xC5];
+    /* 0xC5 */ s8 seNo;
+} MinigameE1B3CWork;
+extern u16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E123C_minigame);
@@ -320,7 +327,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E19FC_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1A9C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1B3C_minigame);
+void func_800E1B3C_minigame(void) {
+    s32 i;
+
+    for (i = 0; i < D_800EC280_minigame; i++) {
+        MinigameE1B3CWork *work = D_800EC598_minigame[i]->data;
+
+        HuAudFXStop(work->seNo);
+    }
+}
 
 void func_800E1BA8_minigame(omObjData *arg0, u32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5) {
     func_800E1BA8_minigame_ObjData *temp_s0;
