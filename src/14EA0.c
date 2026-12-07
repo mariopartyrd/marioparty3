@@ -4,7 +4,7 @@ extern u8 D_800D20B8_main[][3];
 extern s16 D_800A06FC_main[];
 extern s32 D_800A0728_main[];
 extern u16 D_800A0748_main[];
-s16 func_800183A0_main(s32, f32 (*)[4]);
+s16 func_800183A0_main(f32 (*)[4], f32 (*)[4]);
 void func_8007DE20_main(f32 (*)[4], s32, f32 (*)[4]);
 void func_80032FC0_main(s16, u8, u8);
 
@@ -374,7 +374,31 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017D24_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018044_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_800183A0_main);
+s16 func_800183A0_main(f32 (*src)[4], f32 (*dst)[4]) {
+    f32 c00, c10, c20;
+    f32 det;
+
+    c00 = src[1][1] * src[2][2] - src[1][2] * src[2][1];
+    c10 = src[1][2] * src[2][0] - src[1][0] * src[2][2];
+    c20 = src[1][0] * src[2][1] - src[1][1] * src[2][0];
+    det = c00 * src[0][0] + c10 * src[0][1] + c20 * src[0][2];
+    if (det == 0.0f) {
+        return 0;
+    }
+    det = 1.0f / det;
+    dst[0][0] = c00 * det;
+    dst[1][0] = c10 * det;
+    dst[2][0] = c20 * det;
+    dst[0][1] = (src[0][2] * src[2][1] - src[0][1] * src[2][2]) * det;
+    dst[0][2] = (src[0][1] * src[1][2] - src[0][2] * src[1][1]) * det;
+    dst[1][1] = (src[0][0] * src[2][2] - src[0][2] * src[2][0]) * det;
+    dst[1][2] = (src[0][2] * src[1][0] - src[0][0] * src[1][2]) * det;
+    dst[2][1] = (src[0][1] * src[2][0] - src[0][0] * src[2][1]) * det;
+    dst[2][2] = (src[0][0] * src[1][1] - src[0][1] * src[1][0]) * det;
+    dst[0][3] = dst[1][3] = dst[2][3] = dst[3][0] = dst[3][1] = dst[3][2] = 0.0f;
+    dst[3][3] = 1.0f;
+    return 1;
+}
 
 s32 func_80018544_main(s32 arg0, f32 arg1[4][4]) {
     f32 mtx[4][4];
