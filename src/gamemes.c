@@ -391,7 +391,9 @@ s32 GMesStatGet(void) {
     return stat;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_800370A4_main);
+u8 func_800370A4_main(s16 arg0) {
+    return gMesData[arg0].stat;
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_800370D0_main);
 
