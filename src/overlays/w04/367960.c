@@ -180,6 +180,9 @@ void MBMoveNextMasuSet(s16 playerNo, s16 arg1, s16 arg2);
 
 void MBMoveBackMasuSet(s16 playerNo, s16 arg1, s16 arg2);
 
+extern s16 D_8011E0BA_w04;
+extern s32 D_8011C8F0_w04[];
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1067,7 +1070,38 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801104DC_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80110768_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801109A8_w04);
+void func_801109A8_w04(void) {
+    s32 item = (s32)HuPrcCurrentGet()->user_data;
+    void *vibrate = MBPlayerVibrateObjCreate(-1, 1, 5);
+    s32 group = (s16)HuSprGrpCreate(1, 0);
+    s32 alpha;
+    f32 angle;
+    f32 x;
+    f32 y;
+
+    func_80055024_main(group, 0, D_8011E0BA_w04, 0);
+    HuSprPriSet(group, 0, 0x4780);
+    HuSprAttrSet(group, 0, 0x1000);
+    func_800F6848_shared_board(GwSystem.current_player_index, MBItemSelNoGet(), &x, &y);
+    x += 20.0f;
+    y -= 20.0f;
+    func_80054904_main(group, 0, x, y);
+    func_80055420_main(group, 0, 0xFF, 0xFF, 0);
+    alpha = 255;
+    angle = D_8011C8F0_w04[item];
+    do {
+        x += cosdf(angle) * 5.0f;
+        y -= sindf(angle) * 5.0f;
+        func_80054904_main(group, 0, x, y);
+        func_80055458_main(group, 0, alpha);
+        HuPrcVSleep();
+        alpha -= 20;
+    } while (alpha >= 0);
+    func_80055458_main(group, 0, 0);
+    MBPlayerVibrateObjKill(vibrate);
+    HuSprGrpKill(group);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80110BB8_w04);
 
