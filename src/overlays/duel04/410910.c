@@ -951,7 +951,18 @@ void func_801183B4_duel04(void) {
     func_800E9F4C_name_81(event, &player->nnlink, &player->nnidx);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80118410_duel04);
+void func_80118410_duel04(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 mesNo;
+
+    if (!(player->rev & 1)) {
+        func_800E9F4C_name_81(32, &player->nlink, &player->nidx);
+        mesNo = 25;
+    } else {
+        mesNo = 37;
+    }
+    func_800E9F4C_name_81(mesNo, &player->nnlink, &player->nnidx);
+}
 
 void func_80118468_duel04(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);
