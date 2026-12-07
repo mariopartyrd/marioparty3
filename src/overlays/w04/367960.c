@@ -2260,7 +2260,14 @@ void func_801164A4_w04(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801165A4_w04);
+void func_801165A4_w04(u32 index) {
+    D_8011E100_w04[index] = omAddObj(0x3FFF, 0, 0, -1, func_801162F8_w04);
+    D_8011E100_w04[index]->work[0] = index;
+    D_8011E100_w04[index]->work[1] = 0;
+    D_8011E100_w04[index]->work[2] = 0;
+    D_8011E100_w04[index]->rot.x = MBRand(360.0f);
+    D_8011E100_w04[index]->trans.x = 0.0f;
+}
 
 void func_80116640_w04(void) {
     s32 var_s1;
