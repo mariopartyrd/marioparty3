@@ -768,7 +768,16 @@ void func_8010EF80_mstory4(void) {
     HuPrcSleep(3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010F010_mstory4);
+void func_8010F010_mstory4(void) {
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        func_8000BB94_main(D_80112368_mstory4[i]);
+        func_8000C184_main(D_80112368_mstory4[i]);
+        HuSprKill(D_80112358_mstory4[i]);
+        HuPrcSleep(3);
+    }
+}
 
 void func_8010F0A0_mstory4(void) {
     u16 *sprId = &D_80112376_mstory4;
