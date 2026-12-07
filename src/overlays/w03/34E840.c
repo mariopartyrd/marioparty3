@@ -246,6 +246,10 @@ extern Vec2f D_8011D0E4_w03[];
 extern Vec2f D_8011D358_w03[];
 void MBStatusItemPosGet(s32 playerIndex, s32 itemIndex, s32 *xPos, s32 *yPos);
 
+extern s32 D_8011EBB8_w03;
+extern s32 D_8011EBBC_w03;
+s32 func_800EDC40_shared_board(void);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1716,7 +1720,63 @@ void func_80113080_w03(void) {
     MBPlayerMotionSet(-1, -1, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011343C_w03);
+s32 func_8011343C_w03(u8 *arg0, s32 arg1) {
+    s32 delay = 0;
+    s16 inputs[MB_MAX_PLAYERS];
+    u8 buttons[MB_MAX_PLAYERS];
+    s32 i;
+    s32 j;
+
+    *(Unk4Bytes *)buttons = *(Unk4Bytes *)D_8011E910_w03;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (i == GwSystem.current_player_index) {
+            if (GwPlayer[i].stat & 1) {
+                delay = 1; // Required for matching register allocation.
+                if (arg1 != 0) {
+                    delay = D_8011EBB8_w03 + 1;
+                } else {
+                    delay = D_8011EBBC_w03 + 1;
+                }
+                inputs[GwPlayer[i].pad] = 0x400;
+            } else {
+                func_8005FE54_main(mbDlgWinId, buttons[GwPlayer[i].pad]);
+                inputs[GwPlayer[i].pad] = -1;
+            }
+        } else {
+            inputs[GwPlayer[i].pad] = 0;
+        }
+    }
+
+    if (delay != 0) {
+        func_8005B63C_main(mbDlgWinId, 2, 2);
+        for (j = 0; delay != 0; j++) {
+            if (--delay == 0) {
+                inputs[GwPlayer[GwSystem.current_player_index].pad] = 0x8000;
+            }
+            if (j == 0) {
+                func_8005F698_main(inputs[0], inputs[1], inputs[2], inputs[3],
+                                   func_800EDC40_shared_board());
+            } else {
+                func_8005F698_main(inputs[0], inputs[1], inputs[2], inputs[3], 5);
+            }
+        }
+    } else {
+        func_8005F744_main(inputs[0], inputs[1], inputs[2], inputs[3]);
+    }
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (arg0[i] == 0) {
+            func_8006010C_main(mbDlgWinId, i);
+        }
+    }
+
+    i = 0;
+    do {
+        i = func_8005E1D8_main(mbDlgWinId, i, 1);
+    } while (arg0[i] == 0);
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801136D4_w03);
 
