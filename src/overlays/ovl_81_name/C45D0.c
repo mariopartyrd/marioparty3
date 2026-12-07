@@ -11,6 +11,12 @@ void func_800DCC8C_name_81(s32, s32, s32, s32, s32, f32);
 
 extern D_800CCF58_main_Struct *D_800CCF58_main;
 
+typedef struct NameModelWork {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+} NameModelWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DC800_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCA64_name_81);
@@ -72,7 +78,12 @@ void func_800DD570_name_81(void) {
     omDelObj(D_80102B54_name_81);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD59C_name_81);
+void func_800DD59C_name_81(s16 model, s32 a, s32 b) {
+    NameModelWork *work = (NameModelWork *)HmfModelData[model].unkBC;
+
+    work->unk08 = a;
+    work->unk0C = b;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD5CC_name_81);
 
