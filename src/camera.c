@@ -217,7 +217,33 @@ void func_80012B14_main(s16 camIndex, Vec *worldPos, Vec *outPos) {
     outPos->y = ((projectedY * (f4 / y)) + f4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/camera", func_80012D0C_main);
+void func_80012D0C_main(s16 camIndex, f32 dist, Vec2f *screen, Vec2f *out) {
+    HuCamera *camera;
+    HuMtx4F viewMtx;
+    f32 x;
+    f32 y;
+    f32 sx;
+    f32 sy;
+
+    camera = &gCameraList[camIndex];
+    guLookAtF(
+        viewMtx,
+        camera->pos.x,
+        camera->pos.y,
+        camera->pos.z,
+        camera->at.x,
+        camera->at.y,
+        camera->at.z,
+        camera->up.x,
+        camera->up.y,
+        camera->up.z);
+    y = sindf(camera->fov[0] / 2.0f) / cosdf(camera->fov[0] / 2.0f) * dist;
+    x = y * ASPECT_RATIO;
+    sx = screen->x / 320.0f;
+    sy = (240.0f - screen->y) / 240.0f;
+    out->x = (x + x) * sx - x;
+    out->y = (y + y) * sy - y;
+}
 
 INCLUDE_ASM("asm/nonmatchings/camera", func_80012E54_main);
 
