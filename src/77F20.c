@@ -1,7 +1,7 @@
 #include "common.h"
 
 u32 func_80077D6C_main(ALCSeq *seq, u32 track);
-void func_800775A0_main(ALCSeq *seq, u32 track, ALEvent *event);
+u32 func_800775A0_main(ALCSeq *seq, u32 track, ALEvent *event);
 
 u8 func_80077CB4_main(ALCSeq *seq, u32 track);
 
@@ -82,7 +82,82 @@ char func_80077520_main(ALCSeq *seq, s32 *pDeltaTicks) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/77F20", func_800775A0_main);
+u32 func_800775A0_main(ALCSeq *seq, u32 track, ALEvent *event) {
+    u32 offset;
+    u8 status, loopCt, curLpCt, *tmpPtr;
+
+    status = func_80077CB4_main(seq, track);
+    if (status == AL_MIDI_Meta) {
+        u8 type = func_80077CB4_main(seq, track);
+
+        if (type == AL_MIDI_META_TEMPO) {
+            event->type = AL_TEMPO_EVT;
+            event->msg.tempo.status = status;
+            event->msg.tempo.type = type;
+            event->msg.tempo.byte1 = func_80077CB4_main(seq, track);
+            event->msg.tempo.byte2 = func_80077CB4_main(seq, track);
+            event->msg.tempo.byte3 = func_80077CB4_main(seq, track);
+            seq->lastStatus[track] = 0;
+        } else if (type == AL_MIDI_META_EOT) {
+            u32 flagMask;
+
+            flagMask = 0x01 << track;
+            seq->validTracks = seq->validTracks ^ flagMask;
+
+            if (seq->validTracks) {
+                event->type = AL_TRACK_END;
+            } else {
+                event->type = AL_SEQ_END_EVT;
+            }
+        } else if (type == AL_CMIDI_LOOPSTART_CODE) {
+            status = func_80077CB4_main(seq, track);
+            status = func_80077CB4_main(seq, track);
+            seq->lastStatus[track] = 0;
+            event->type = AL_CSP_LOOPSTART;
+        } else if (type == AL_CMIDI_LOOPEND_CODE) {
+            tmpPtr = seq->curLoc[track];
+            loopCt = *tmpPtr++;
+            curLpCt = *tmpPtr;
+            if (curLpCt == 0) {
+                *tmpPtr = loopCt;
+                seq->curLoc[track] = tmpPtr + 5;
+            } else {
+                if (curLpCt != 0xFF) {
+                    *tmpPtr = curLpCt - 1;
+                }
+                tmpPtr++;
+                offset = (*tmpPtr++) << 24;
+                offset += (*tmpPtr++) << 16;
+                offset += (*tmpPtr++) << 8;
+                offset += *tmpPtr++;
+                seq->curLoc[track] = tmpPtr - offset;
+            }
+            seq->lastStatus[track] = 0;
+            event->type = AL_CSP_LOOPEND;
+        }
+    } else {
+        event->type = AL_SEQ_MIDI_EVT;
+        if (status & 0x80) {
+            event->msg.midi.status = status;
+            event->msg.midi.byte1 = func_80077CB4_main(seq, track);
+            seq->lastStatus[track] = status;
+        } else {
+            event->msg.midi.status = seq->lastStatus[track];
+            event->msg.midi.byte1 = status;
+        }
+
+        if (((event->msg.midi.status & 0xf0) != AL_MIDI_ProgramChange) &&
+            ((event->msg.midi.status & 0xf0) != AL_MIDI_ChannelPressure)) {
+            event->msg.midi.byte2 = func_80077CB4_main(seq, track);
+            if ((event->msg.midi.status & 0xf0) == AL_MIDI_NoteOn) {
+                event->msg.midi.duration = func_80077D6C_main(seq, track);
+            }
+        } else {
+            event->msg.midi.byte2 = 0;
+        }
+    }
+    return TRUE;
+}
 
 f32 func_80077810_main(ALCSeq *seq, s32 ticks, u32 tempo) {
     return (f32)(((f32)ticks * (f32)tempo) / ((f32)seq->base->division * 1000000.0));
