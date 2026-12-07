@@ -106,7 +106,15 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_8010B4A8_ridiculous_relay);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_80110BF4_ridiculous_relay);
+s16 func_80110BF4_ridiculous_relay(s16 seNo) {
+    if (D_800A1902_main == 0) {
+        return 0;
+    }
+    if (seNo == 0) {
+        return 0;
+    }
+    return func_8004AC5C_main(seNo, 0);
+}
 
 s16 func_80110C3C_ridiculous_relay(s16 seNo, s16 player) {
     if (D_800A1902_main == 0) {
