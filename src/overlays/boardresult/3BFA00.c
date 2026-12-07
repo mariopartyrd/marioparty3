@@ -9,7 +9,34 @@ typedef struct ResultFadeWork {
 } ResultFadeWork;
 void func_8010DA30_boardresult(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010BD30_boardresult);
+typedef struct BoardResultFadeWork {
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ Vec unk_0C;
+    /* 0x18 */ Vec unk_18;
+    /* 0x24 */ char unk_24[0x28];
+} BoardResultFadeWork; // sizeof 0x4C
+void func_8010BE14_boardresult(void);
+
+void func_8010BD30_boardresult(s32 arg0) {
+    Process *process = omAddPrcObj(func_8010BE14_boardresult, 0x3F00, 0x2000, 0);
+    BoardResultFadeWork *work = HuMemAllocTag(sizeof(BoardResultFadeWork), 0x7918);
+
+    process->user_data = work;
+    work->unk_06 = 60;
+    work->unk_0A = 60;
+    work->unk_0C.x = 0.0f;
+    work->unk_0C.y = 500.0f;
+    work->unk_0C.z = 0.0f;
+    work->unk_18.x = 0.0f;
+    work->unk_18.y = 0.0f;
+    work->unk_18.z = 0.0f;
+    work->unk_00 = arg0;
+    work->unk_04 = 0;
+}
 
 // Work area allocated by func_8010BD30 (HuMemAllocTag 0x4C bytes) and stored at
 // the process object's user_data (offset 0x8C). Total size is 0x4C; fields are
