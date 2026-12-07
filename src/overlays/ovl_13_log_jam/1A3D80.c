@@ -271,7 +271,15 @@ void func_8010C4B4_log_jam(f32 a, f32 b, f32 c) {
     func_8010C2DC_log_jam(c, b, __builtin_fabsf(func_8010C1D8_log_jam(c, b) * a));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C514_log_jam);
+f32 func_8010C514_log_jam(f32 current, f32 target, f32 step) {
+    if (__builtin_fabs(current - target) < step) {
+        return current;
+    }
+    if (current < target) {
+        step = -step;
+    }
+    return target + step;
+}
 
 void func_8010C55C_log_jam(omObjData *arg0, u32 color) {
     arg0->work[0] = color >> 24;
