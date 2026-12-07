@@ -46,6 +46,9 @@ void func_8010A7EC_msetup(s32);
 extern s32 D_80119510_msetup;
 void func_8010A35C_msetup(s32 *);
 
+extern s16 D_8011A882_msetup;
+extern s16 D_8011A886_msetup;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801059A0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105C4C_msetup);
@@ -99,7 +102,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801070FC_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107428_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801077E0_msetup);
+s16 func_801077E0_msetup(s32 cursor) {
+    D_8011A882_msetup = 1;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A882_msetup != 0);
+    if (D_8011A886_msetup < 0) {
+        cursor--;
+    } else {
+        cursor++;
+    }
+    return cursor;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107840_msetup);
 
