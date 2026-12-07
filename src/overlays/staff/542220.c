@@ -69,6 +69,18 @@ typedef struct StaffSprEntry {
     /* 0x10 */ char unk10[4];
 } StaffSprEntry; // sizeof 0x14
 
+typedef struct StaffResultWork {
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ Vec unk_0C;
+    /* 0x18 */ Vec unk_18;
+    /* 0x24 */ char unk_24[0x28];
+} StaffResultWork; // sizeof 0x4C
+void func_8010DF34_staff(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
@@ -341,7 +353,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010D580_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010D998_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DE50_staff);
+void func_8010DE50_staff(s32 arg0) {
+    Process *process = omAddPrcObj(func_8010DF34_staff, 0x3F00, 0x2000, 0);
+    StaffResultWork *work = HuMemAllocTag(sizeof(StaffResultWork), 0x7918);
+
+    process->user_data = work;
+    work->unk_06 = 60;
+    work->unk_0A = 60;
+    work->unk_0C.x = 0.0f;
+    work->unk_0C.y = 500.0f;
+    work->unk_0C.z = 0.0f;
+    work->unk_18.x = 0.0f;
+    work->unk_18.y = 0.0f;
+    work->unk_18.z = 0.0f;
+    work->unk_00 = arg0;
+    work->unk_04 = 0;
+}
 
 void func_8010DEDC_staff(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
