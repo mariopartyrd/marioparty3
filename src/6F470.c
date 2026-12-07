@@ -77,7 +77,38 @@ Acmd *func_8006E870_main(s32 arg0, Acmd *cmdList) {
 
 INCLUDE_ASM("asm/nonmatchings/6F470", func_8006E910_main);
 
-INCLUDE_ASM("asm/nonmatchings/6F470", func_8006ECFC_main);
+void func_8006ECFC_main(UnkVoice6F470 *e, s32 (*initFunc)(void *), ALHeap *hp) {
+    e->unk0C = func_80077290_main(0, 0, hp, 1, 0x20);
+    e->unk10 = func_80077290_main(0, 0, hp, 1, 0x20);
+    e->unk28 = initFunc(e->unk2C);
+    e->unk34 = 0;
+    e->unk38 = 1;
+    e->unk3C = 0;
+    e->unk40 = func_80077290_main(0, 0, hp, 1, 0x20);
+    e->unk4C = 0;
+    e->unk50 = 1;
+    e->unk48 = 0;
+    e->unk44 = 1.0f;
+    e->unk54 = func_80077290_main(0, 0, hp, 1, 0x50);
+    e->unk78 = 1;
+    e->unk84 = 0;
+    e->unk5A = 1;
+    e->unk68 = 1;
+    e->unk6E = 1;
+    e->unk5C = 1;
+    e->unk5E = 1;
+    e->unk60 = 0;
+    e->unk62 = 0;
+    e->unk66 = 1;
+    e->unk64 = 0;
+    e->unk66 = 1;
+    e->unk64 = 0;
+    e->unk70 = 0;
+    e->unk74 = 0;
+    e->unk58 = 0;
+    e->unk7C = 0;
+    e->unk80 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/6F470", func_8006EE30_main);
 
