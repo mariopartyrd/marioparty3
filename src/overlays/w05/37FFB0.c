@@ -306,6 +306,14 @@ s32 MBCameraStopCheck(void);
 Unk3 *func_800E210C_shared_board(s16 arg0, s16 arg1, u8 arg2);
 extern s16 mbCameraBtnF;
 
+extern Unk3 *D_80120790_w05;
+extern Unk3 *D_80120794_w05;
+extern Unk3 *D_801207A0_w05;
+extern Unk3 *D_80120798_w05;
+extern Unk3 *D_8012079C_w05;
+void MBHelpWinKill(Unk3 *arg0);
+extern s16 mbCameraBtnF;
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -505,7 +513,15 @@ void func_80106B94_w05(void) {
     D_800D51F8_main = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106C64_w05);
+void func_80106C64_w05(void) {
+    mbCameraBtnF = 0;
+    D_800D51F8_main = 0;
+    MBHelpWinKill(D_80120790_w05);
+    MBHelpWinKill(D_80120794_w05);
+    MBHelpWinKill(D_801207A0_w05);
+    MBHelpWinKill(D_80120798_w05);
+    MBHelpWinKill(D_8012079C_w05);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106CC4_w05);
 
