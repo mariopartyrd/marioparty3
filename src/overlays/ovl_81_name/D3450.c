@@ -454,7 +454,15 @@ void func_800ED520_name_81(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ED68C_name_81);
+Process *func_800ED68C_name_81(s16 value, f32 speed) {
+    Process *process = omAddPrcObj(func_800ED520_name_81, 0x4003, 0, 0x40);
+    NamePrcFloatArgs *args = HuMemMemoryAlloc(process->heap, sizeof(NamePrcFloatArgs));
+
+    process->user_data = args;
+    args->value = value;
+    args->speed = speed;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ED70C_name_81);
 
