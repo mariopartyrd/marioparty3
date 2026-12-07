@@ -8,6 +8,8 @@ void func_801066BC_swing_n_swipe(omObjData *);
 
 s32 func_8000B13C_main(void);
 
+void func_80106704_swing_n_swipe(void);
+
 void func_801059A0_swing_n_swipe(void) {
     func_801059BC_swing_n_swipe();
 }
@@ -26,7 +28,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801062
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801064A4_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801066BC_swing_n_swipe);
+void func_801066BC_swing_n_swipe(omObjData *obj) {
+    WipeCreateOut(0, 16);
+    HuAudSeqFadeOut(30);
+    func_8004AB0C_main(30);
+    obj->func = (void *)func_80106704_swing_n_swipe;
+}
 
 void func_80106704_swing_n_swipe(void) {
     if (WipeStatGet() != 1) {
