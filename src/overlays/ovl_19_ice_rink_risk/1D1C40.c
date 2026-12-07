@@ -15,6 +15,10 @@ extern s32 D_800A178C_main[][6];
 void func_80106710_ice_rink_risk(omObjData *, s32, s32, s32);
 extern Vec D_80108568_ice_rink_risk;
 
+extern s32 D_800A178C_main[][6];
+void func_80106710_ice_rink_risk(omObjData *, s32, s32, s32);
+extern Vec D_80108574_ice_rink_risk;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801059A0_ice_rink_risk);
 
 void func_80105E34_ice_rink_risk(void) {
@@ -68,7 +72,12 @@ void func_80107678_ice_rink_risk(omObjData *obj) {
     obj->trans.z = D_80108568_ice_rink_risk.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801076EC_ice_rink_risk);
+void func_801076EC_ice_rink_risk(omObjData *obj) {
+    func_80106710_ice_rink_risk(obj, D_800A178C_main[GwPlayer[3].chr][0], D_800A178C_main[GwPlayer[3].chr][2], 3);
+    obj->trans.x = D_80108574_ice_rink_risk.x;
+    obj->trans.y = D_80108574_ice_rink_risk.y;
+    obj->trans.z = D_80108574_ice_rink_risk.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107760_ice_rink_risk);
 
