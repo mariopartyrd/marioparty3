@@ -40,6 +40,13 @@ void func_80105CD4_crowd_cover(f32 (*)[4], f32 (*)[4]);
 
 void func_8010980C_crowd_cover(MgEntityWork *);
 
+extern s16 D_800EBE28_minigame;
+extern omObjData *D_800EC1C0_minigame[];
+extern u8 D_800CE20A_main;
+extern s16 D_8010D860_crowd_cover;
+extern s16 D_8010CFD8_crowd_cover;
+void func_80106144_crowd_cover(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
 
 void func_80105B58_crowd_cover(omObjData *obj) {
@@ -72,7 +79,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105EC4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105FD0_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801060C4_crowd_cover);
+void func_801060C4_crowd_cover(void) {
+    D_800EBE28_minigame = 0;
+    func_800E1490_minigame(0);
+    D_8010D860_crowd_cover = D_800CE20A_main;
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 1, 0, -1, func_80106144_crowd_cover);
+    D_8010CFD8_crowd_cover = 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CAF0_crowd_cover);
 
