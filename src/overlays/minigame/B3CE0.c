@@ -89,6 +89,16 @@ void func_8001F450_main(s16, s16, f32);
 
 void func_800E341C_minigame(void *, f32, f32);
 
+typedef struct MinigameArea {
+    /* 0x00 */ char unk00[0x42];
+    /* 0x42 */ s16 minX;
+    /* 0x44 */ char unk44[2];
+    /* 0x46 */ s16 minZ;
+    /* 0x48 */ s16 maxX;
+    /* 0x4A */ char unk4A[2];
+    /* 0x4C */ s16 maxZ;
+} MinigameArea;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
 void func_800E123C_minigame(omObjData *obj, u16 index, s32 dataNum, s32 attr, f32 speed) {
@@ -522,7 +532,17 @@ f32 func_800E2ED4_minigame(f32 ax, f32 az, f32 bx, f32 bz) {
     return HuVecDot3F(&b, &a);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2F40_minigame);
+s32 func_800E2F40_minigame(MinigameArea *area, Vec *pos) {
+    f32 minX = area->minX;
+    f32 minZ = area->minZ;
+    f32 maxX = area->maxX;
+    f32 maxZ = area->maxZ;
+
+    if (minX <= pos->x && minZ <= pos->z && pos->x <= maxX && pos->z <= maxZ) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2FD8_minigame);
 
