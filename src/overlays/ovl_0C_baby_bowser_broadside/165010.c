@@ -23,6 +23,11 @@ void func_80105E2C_baby_bowser_broadside(omObjData *obj);
 
 void func_80106EC4_baby_bowser_broadside(omObjData *);
 
+void func_80105E88_baby_bowser_broadside(void);
+void func_8010A81C_baby_bowser_broadside(void);
+void func_8010ACF8_baby_bowser_broadside(void);
+void func_8010B3B4_baby_bowser_broadside(void);
+
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
 }
@@ -53,7 +58,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80105F64_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80106288_baby_bowser_broadside);
+void func_80106288_baby_bowser_broadside(omObjData *obj) {
+    func_8010A2C4_baby_bowser_broadside((s8)obj->work[1]);
+    func_80105E88_baby_bowser_broadside();
+    func_8010A81C_baby_bowser_broadside();
+    func_8010ACF8_baby_bowser_broadside();
+    func_8010B3B4_baby_bowser_broadside();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801062C4_baby_bowser_broadside);
 
