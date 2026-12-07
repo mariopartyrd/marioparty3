@@ -291,6 +291,10 @@ extern DecisionTreeNonLeafNode *D_8011D65C_w04[];
 extern DecisionTreeNonLeafNode D_8011D530_w04[];
 void func_800DA778_shared_board(s32 arg0);
 
+extern DecisionTreeNonLeafNode *D_8011DAC0_w04[];
+extern DecisionTreeNonLeafNode *D_8011DAE0_w04[];
+void func_800DA778_shared_board(s32 arg0);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2448,7 +2452,28 @@ s32 func_8011AA64_w04(void) {
     MBRand(4.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011AB34_w04);
+s32 func_8011AB34_w04(void) {
+    s32 i;
+    DecisionTreeNonLeafNode *data1;
+    DecisionTreeNonLeafNode *data2;
+    GW_SYSTEM *loc = &GwSystem;
+
+    data1 = D_8011DAC0_w04[loc->star_spawn_indices[loc->current_star_spawn]];
+    data2 = D_8011DAE0_w04[loc->star_spawn_indices[loc->current_star_spawn]];
+    func_800DA778_shared_board(loc->current_player_index);
+    if (MBComTreeExec(data1) == 0) {
+        return loc->current_player_index;
+    }
+    for (i = 0; i < 4; i++) {
+        if (i != loc->current_player_index) {
+            func_800DA778_shared_board(i);
+            if (MBComTreeExec(data2) == 0) {
+                return i;
+            }
+        }
+    }
+    MBRand(4.0f);
+}
 
 s32 func_8011AC0C_w04() {
     s32 temp_s0;
