@@ -6,6 +6,8 @@ void func_8007707C_main(ALSeq *seq, ALSeqMarker *m);
 
 void func_800711BC_main(N_ALSeqPlayer *seqp, f32 tempo);
 void func_80071548_main(N_ALSeqPlayer *seqp, s32 chan);
+void func_80071B40_main(N_ALVoice *voice, s16 priority);
+void func_8006FE70_main(N_ALVoice *voice, s16 vol, ALMicroTime t);
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_80070030_main);
 
@@ -39,7 +41,38 @@ void func_80070F8C_main(N_ALSeqPlayer *seqp, N_ALVoice *voice) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_80070FF0_main);
+void func_80070FF0_main(N_ALSeqPlayer *seqp, N_ALVoice *voice, ALMicroTime deltaTime) {
+    N_ALEvent evt;
+    N_ALEventListItem *thisNode;
+    N_ALEventListItem *nextNode;
+    N_ALVoiceState *vs = (N_ALVoiceState *)voice->clientPrivate;
+
+    if (vs->envPhase == AL_PHASE_ATTACK) {
+        thisNode = (N_ALEventListItem *)seqp->evtq.allocList.next;
+        while (thisNode) {
+            nextNode = (N_ALEventListItem *)thisNode->node.next;
+            if (thisNode->evt.type == AL_SEQP_ENV_EVT) {
+                if (thisNode->evt.msg.vol.voice == voice) {
+                    if (nextNode) {
+                        nextNode->delta += thisNode->delta;
+                    }
+                    alUnlink((ALLink *)thisNode);
+                    alLink((ALLink *)thisNode, &seqp->evtq.freeList);
+                }
+            }
+            thisNode = nextNode;
+        }
+    }
+    vs->velocity = 0;
+    vs->envPhase = AL_PHASE_RELEASE;
+    vs->envGain = 0;
+    vs->envEndTime = seqp->curTime + deltaTime;
+    func_80071B40_main(voice, 0);
+    func_8006FE70_main(voice, 0, deltaTime);
+    evt.type = AL_NOTE_END_EVT;
+    evt.msg.vol.voice = voice;
+    alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, deltaTime);
+}
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_8007110C_main);
 
