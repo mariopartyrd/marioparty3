@@ -82,6 +82,7 @@ extern s16 D_800CC0B6_main;
 extern u8 D_800D0599_main;
 extern u8 D_800D41C4_main;
 extern u8 D_800CDA84_main;
+void *func_80031A44_main(HmfData *, char *);
 void func_8001CF1C_main(HmfData *arg0, HmfData *arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5);
 void func_8001D874_main(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4);
 void func_8001DACC_main(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4);
@@ -667,7 +668,11 @@ void func_8001EF6C_main(s16 arg0, s16 arg1, const char *name) {
     HmfModelData[arg0].unk0A = index;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001EFEC_main);
+void func_8001EFEC_main(s16 arg0, char *name) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+
+    hmf->unk9C = func_80031A44_main(hmf, name);
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F038_main);
 
