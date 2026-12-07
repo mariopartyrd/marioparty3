@@ -807,7 +807,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110ED0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110F58_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110FC8_option);
+void func_80110FC8_option(s32 fileId) {
+    D_80115A70_option = func_8000B838_main(fileId);
+    D_80115A72_option = InitEspriteSlot(D_80115A70_option, 0, 0);
+    func_8000BC48_main(D_80115A72_option, 0x4000);
+    func_8000BBD4_main(D_80115A72_option, 160, 120);
+}
 
 void func_8011102C_option(void) {
     func_8000C184_main(D_80115A72_option);
