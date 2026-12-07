@@ -94,7 +94,8 @@ extern s32 D_80112124_mstory4;
 typedef struct MStory4ModelWork {
     /* 0x00 */ char unk00[0x10];
     /* 0x10 */ s32 unk10;
-    /* 0x14 */ char unk14[8];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[4];
     /* 0x1C */ s32 unk1C;
     /* 0x20 */ s32 unk20;
     /* 0x24 */ s32 unk24;
@@ -898,7 +899,11 @@ void func_80110460_mstory4(s16 model, s32 a, s32 b, s32 c) {
     work->unk24 = c;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110494_mstory4);
+void func_80110494_mstory4(s16 model, s16 value) {
+    MStory4ModelWork *work = (MStory4ModelWork *)HmfModelData[model].unkBC;
+
+    work->unk14 = value;
+}
 
 void func_801104D4_mstory4(s16 model, s32 value) {
     MStory4ModelWork *work = (MStory4ModelWork *)HmfModelData[model].unkBC;
