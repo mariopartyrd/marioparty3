@@ -65,6 +65,9 @@ extern u32 D_8010D448_spotlight_swim;
 extern s8 D_8010D343_spotlight_swim;
 void func_80105C04_spotlight_swim(s32, s16);
 
+extern s16 D_8010D3B0_spotlight_swim[];
+extern s16 D_8010CCF4_spotlight_swim[];
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -126,7 +129,12 @@ void func_80105B04_spotlight_swim(s32 arg0) {
     D_800D20A1_main[GwPlayer[arg0].pad] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105B7C_spotlight_swim);
+void func_80105B7C_spotlight_swim(s32 sound, s16 channel) {
+    if (D_8010D3B0_spotlight_swim[channel] != -1) {
+        HuAudFXStop(D_8010D3B0_spotlight_swim[channel]);
+    }
+    D_8010D3B0_spotlight_swim[channel] = func_8004AC98_main(D_8010CCF4_spotlight_swim[(s16)sound], channel);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105C04_spotlight_swim);
 
