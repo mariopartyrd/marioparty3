@@ -401,7 +401,9 @@ void func_800F06A8_name_81(Object *obj) {
     func_80017B20_main((s16)obj->omObj1->work[1], (s16)obj->omObj1->work[2], 1, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F06D4_name_81);
+void func_800F06D4_name_81(Object *obj) {
+    func_80017B20_main((s16)obj->omObj1->work[1], (s16)obj->omObj1->work[2], 1, 0);
+}
 
 s32 func_800F0700_name_81(s32 arg0) {
     return arg0;
