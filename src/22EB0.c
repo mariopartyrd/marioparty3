@@ -1,6 +1,15 @@
 #include "common.h"
 #include "mallocblock.h"
 
+extern Gfx *gMainGfxPos;
+extern u8 D_800CC0A8_main;
+typedef struct ClipRatioPair {
+    /* 0x00 */ s32 neg;
+    /* 0x04 */ s32 pos;
+} ClipRatioPair;
+
+extern ClipRatioPair D_800A0AE8_main[];
+
 void func_80018544_main(s32, s32);
 void func_80019C00_main(void *data);
 void func_80022660_main(HmfData *);

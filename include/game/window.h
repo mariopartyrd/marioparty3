@@ -10,7 +10,12 @@
 
 typedef struct TextWindowUnkF4 {
     /* 0x00 */ u8 unk00;
-    /* 0x01 */ char unk01[0xF];
+    /* 0x01 */ char unk01[1];
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ char unk0A[6];
 } TextWindowUnkF4; // size: 0x10
 
 typedef struct TextWindow {
@@ -99,7 +104,7 @@ void func_80061388_main(s16);
 void func_80060144_main(s16 obj);
 void *func_800364DC_main(s32 arg0);
 void func_800365E8_main(void *ptr);
-s16 func_8005B7B8_main(s16 win_id, u32 spriteMainFsPair, s16 arg2, s16 arg3, u16 arg4);
+s16 func_8005B7B8_main(s16 win_id, u32 spriteMainFsPair, s16 arg2, s16 arg3, s16 arg4);
 void func_8005BA90_main(s16, s16, s16);
 void func_8005BCA4_main(s16, s16, s16);
 void func_8005DDDC_main(void);
