@@ -36,7 +36,7 @@ s32  func_8004FDC0_main(void);
 s32 func_80050800_main(void);
 void SLCurBoxNoSet(u32 arg0);
 void* memset(void *dest, int ch, unsigned int n);
-void func_80050974_main(void);
+s32 func_80050974_main(void);
 s32 print8(u16 x, u16 y, char* src);
 void func_8005035C_main(s32);
 void func_80050ABC_main(void);
