@@ -1,16 +1,5 @@
 #include "common.h"
 
-typedef struct ResultFadeWork {
-    char unk_00[0x18];
-    s32 unk_18;
-    f32 unk_1C;
-    s32 unk_20;
-    char unk_24[0x28];
-} ResultFadeWork;
-void func_8010C8E0_duelresult(void);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010ABE0_duelresult);
-
 // Work area allocated by func_8010ABE0 and stored at the process's user_data
 // (see Process.user_data). Total size is 0x4C; fields are added as functions
 // are decompiled.
@@ -24,6 +13,34 @@ typedef struct DuelResultWork {
     /* 0x18 */ Vec unk_18;
     /* 0x24 */ char unk_24[0x28];
 } DuelResultWork; // sizeof 0x4C
+
+typedef struct ResultFadeWork {
+    char unk_00[0x18];
+    s32 unk_18;
+    f32 unk_1C;
+    s32 unk_20;
+    char unk_24[0x28];
+} ResultFadeWork;
+void func_8010C8E0_duelresult(void);
+
+void func_8010ACC4_duelresult(void);
+
+void func_8010ABE0_duelresult(s32 arg0) {
+    Process *process = omAddPrcObj(func_8010ACC4_duelresult, 0x3F00, 0x2000, 0);
+    DuelResultWork *work = HuMemAllocTag(sizeof(DuelResultWork), 0x7918);
+
+    process->user_data = work;
+    work->unk_06 = 60;
+    work->unk_0A = 60;
+    work->unk_0C.x = 0.0f;
+    work->unk_0C.y = 500.0f;
+    work->unk_0C.z = 0.0f;
+    work->unk_18.x = 0.0f;
+    work->unk_18.y = 0.0f;
+    work->unk_18.z = 0.0f;
+    work->unk_00 = arg0;
+    work->unk_04 = 0;
+}
 
 void func_8010AC6C_duelresult(DuelResultWork *arg0, u32 arg1) {
     arg0->unk_00 = arg1;
