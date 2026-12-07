@@ -26,7 +26,17 @@ void func_801059A0_game_guys_roulette(void) {
     func_80105C40_game_guys_roulette();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801059BC_game_guys_roulette);
+s32 func_801059BC_game_guys_roulette(f32 arg0) { // 800EEF80 in party mode
+    // rand8 returns an unsigned byte
+    u8 randomByte1 = rand8();
+    u8 randomByte2 = rand8();
+    s32 shiftedByte1 = (randomByte1 << 8);
+
+    // Normalize the 16-bit number to the range [0, 1), then multiply by arg0
+    s32 scaledRandom = ((randomByte2 | shiftedByte1) / 65536.0f) * arg0;
+
+    return scaledRandom;
+}
 
 void func_80105A28_game_guys_roulette(void) {
     HmfLightColorSet(0, 0xFFU, 0xFFU, 0xFFU);
