@@ -271,7 +271,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E08C_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E2E4_rockin_raceway);
+void func_8010E2E4_rockin_raceway(void) {
+    RockinRacewayEntry *entry;
+    s32 i;
+
+    D_80111BD0_rockin_raceway = HuMemAllocTag(16 * sizeof(RockinRacewayEntry), 31000);
+    entry = D_80111BD0_rockin_raceway;
+    memset(entry, 0, 16 * sizeof(RockinRacewayEntry));
+    for (i = 0; i < 16; i++, entry++) {
+        entry->unk00 = -1;
+    }
+}
 
 s32 func_8010E344_rockin_raceway(s32 a, s32 b, s32 c, s32 d) {
     RockinRacewayEntry *entry = D_80111BD0_rockin_raceway;
