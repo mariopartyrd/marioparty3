@@ -172,7 +172,16 @@ void func_8010919C_staff(UnkBufferHeader *arg0) {
     HuMemFree(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801091CC_staff);
+void func_801091CC_staff(Vec *out, Vec *center, f32 angle) {
+    f32 x = cosdf(angle) * 1235.0f;
+    f32 y = sindf(angle) * 880.0f;
+
+    x += center->x;
+    y += center->y;
+    out->x = x;
+    out->y = y;
+    out->z = center->z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80109264_staff);
 
