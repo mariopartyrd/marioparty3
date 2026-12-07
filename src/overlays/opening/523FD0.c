@@ -176,6 +176,14 @@ void func_80107A90_opening(s32);
 
 s32 func_800452A0_main(void *, void *);
 
+typedef struct OpeningSprSlot {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ u8 id;
+} OpeningSprSlot;
+extern OpeningSprSlot D_800D20B8_main[];
+extern OpeningSprSlot D_800D5570_main[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -936,7 +944,13 @@ void opWipeWhiteOutCreate(s32 arg0) {
     opWipeColorSet(arg0, 255, 255, 255, 255);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801149A4_opening);
+void func_801149A4_opening(s32 index) {
+    if (D_800D20B8_main[index].id != 0xFF) {
+        func_80033354_main(D_800D20B8_main[index].id);
+        func_80033354_main(D_800D5570_main[index].id);
+        D_800D20B8_main[index].id = 0xFF;
+    }
+}
 
 void opSleep(s32 arg0) {
     HuPrcSleep(arg0);
