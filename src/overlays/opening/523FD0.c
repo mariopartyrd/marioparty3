@@ -184,6 +184,9 @@ typedef struct OpeningSprSlot {
 extern OpeningSprSlot D_800D20B8_main[];
 extern OpeningSprSlot D_800D5570_main[];
 
+void func_80111028_opening(void);
+void func_80111090_opening(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -736,7 +739,12 @@ void opDemoSprKill(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110F48_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110FB0_opening);
+void func_80110FB0_opening(Vec *pos, Vec *target) {
+    func_80111028_opening();
+    HuVecCopy3F(&D_80117350_opening[0], pos);
+    HuVecCopy3F(&D_80117350_opening[1], target);
+    D_80117374_opening = omAddObj(6, 0, 0, -1, func_80111090_opening);
+}
 
 void func_80111028_opening(void) {
     if (D_80117374_opening != NULL) {
