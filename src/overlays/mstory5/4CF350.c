@@ -87,6 +87,8 @@ typedef struct MStory5Actor {
 } MStory5Actor;
 extern MStory5Actor D_801152C8_mstory5;
 
+extern MStory5Actor D_801152E0_mstory5;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -575,7 +577,18 @@ void func_8010E558_mstory5(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010E5D0_mstory5);
+void func_8010E5D0_mstory5(void) {
+    omObjData *obj = omAddObj(20, 0, 0, -1, NULL);
+
+    D_801152E0_mstory5.obj = obj;
+    D_801152E0_mstory5.unk08 = 0;
+    D_801152E0_mstory5.unk0C = 0;
+    D_801152E0_mstory5.func = (void *)func_801085D8_mstory5;
+    for (;;) {
+        D_801152E0_mstory5.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010E648_mstory5);
 
