@@ -28,7 +28,9 @@ extern UnkStruct_800D1714 *D_800D1714_main;
 extern UnkStruct_800D408C *D_800D408C_main;
 
 typedef struct {
-    /* 0x00 */ char unk00[0x1E];
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ u8 unk1C;
+    /* 0x1D */ char unk1D;
     /* 0x1E */ s16 unk1E;
     /* 0x20 */ s16 unk20;
     /* 0x22 */ char unk22[2];
@@ -146,7 +148,61 @@ UnkStruct_800D1FCC *func_80031A60_main(s32 arg0, char *name) {
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80031B30_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80031DF4_main);
+typedef struct {
+    /* 0x00 */ char unk00[0x30];
+    /* 0x30 */ u8 *unk30;
+    /* 0x34 */ u8 *unk34;
+} UnkPalLoad32160;
+
+u8 *func_80010A38_main(s32, void *, void *);
+u8 *func_80010AC8_main(void *);
+void func_800321B8_main(u8 *p, s32 arg1, UnkStruct_800CD2F8 *out);
+void func_80019C00_main(void *data);
+
+void func_80031DF4_main(UnkPalLoad32160 *load) {
+    char name[32];
+    u8 *chunk;
+    s16 id;
+    s16 i;
+    UnkStruct_800CD2F8 *entry;
+
+    for (chunk = load->unk34; chunk < load->unk30; chunk = func_80010AC8_main(chunk + 4)) {
+        chunk = func_80010A38_main(0x50414C31, chunk, load->unk30);
+        if (chunk == NULL) {
+            break;
+        }
+        id = func_80011334_main((char *)load, name, (chunk[8] << 8) + chunk[9]);
+        for (i = 0; i < 128; i++) {
+            if (D_800CD2F8_main[i].unk20 == id && strcmp(D_800CD2F8_main[i].unk00, name) == 0) {
+                break;
+            }
+        }
+        if (i == 128) {
+            for (i = 0; i < 128; i++) {
+                if (D_800CD2F8_main[i].unk20 == 0) {
+                    break;
+                }
+            }
+            if (i == 128) {
+                return;
+            }
+            entry = &D_800CD2F8_main[i];
+            entry->unk20 = id;
+            strcpy(entry->unk00, name);
+            entry->unk24 = (s32)load;
+            entry->unk1C = 1;
+            func_800321B8_main(chunk, (s32)load, entry);
+        } else {
+            entry = &D_800CD2F8_main[i];
+            if (D_800CCF85_main & 2) {
+                func_80019C00_main(entry->unk28);
+                entry->unk24 = (s32)load;
+                func_800321B8_main(chunk, (s32)load, entry);
+            }
+            entry->unk1C++;
+        }
+    }
+}
 
 UnkStruct_800CD2F8 *func_80032038_main(char *arg0, s16 arg1) {
     char name[0x20];
