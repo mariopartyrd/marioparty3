@@ -118,6 +118,8 @@ typedef struct MStory4ObjCtl {
 extern MStory4ObjCtl D_801122E8_mstory4;
 void func_8010D1A0_mstory4(omObjData *);
 
+extern omObjData *D_801122B8_mstory4;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -772,7 +774,16 @@ void func_8010F12C_mstory4(void) {
     func_8001C258_main(obj->model[2], 4, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010F178_mstory4);
+void func_8010F178_mstory4(void) {
+    omObjData *obj = D_801122B8_mstory4;
+
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    func_8001ACDC_main(obj->model[1]);
+    func_8001ACDC_main(obj->model[3]);
+    func_8001ACDC_main(obj->model[4]);
+    func_8001ACDC_main(obj->model[5]);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111FF8_mstory4);
 
