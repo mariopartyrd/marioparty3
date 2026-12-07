@@ -141,7 +141,13 @@ void func_8010629C_slapdown(omObjData *obj, s16 motion, s16 start, s16 end, s16 
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80106338_slapdown);
+void func_80106338_slapdown(omObjData *obj, s16 motion, s16 attr, s16 flag, s16 *current) {
+    if (*current != motion) {
+        func_8001C5B4_main(obj->model[0], obj->motion[motion]);
+        func_8001C814_main(obj->model[0], attr, flag);
+        *current = motion;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801063D4_slapdown);
 
