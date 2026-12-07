@@ -9,6 +9,8 @@ typedef struct SelmenuSe {
 } SelmenuSe;
 extern SelmenuSe D_80109740_selmenu[];
 
+extern GW_PLAYER D_8010A098_selmenu[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_801059A0_selmenu);
 
 void func_80105F30_selmenu(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
@@ -50,7 +52,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_801089C0_selmenu);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108A40_selmenu);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108AB4_selmenu);
+void func_80108AB4_selmenu(void) {
+    GW_PLAYER *src;
+    GW_PLAYER *dst;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        src = &D_8010A098_selmenu[i];
+        dst = &GwPlayer[i];
+        dst->stat = src->stat;
+        dst->group = src->group;
+        dst->pad = src->pad;
+        dst->cpu_difficulty = src->cpu_difficulty;
+        dst->coin = src->coin;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108B1C_selmenu);
 
