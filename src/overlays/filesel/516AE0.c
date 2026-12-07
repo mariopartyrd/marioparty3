@@ -152,6 +152,8 @@ extern FileselSlot5C D_801145E8_filesel[];
 void func_80110E70_filesel(s32, void (*)(void));
 void func_80111004_filesel(void);
 
+void func_8010FC58_filesel(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -1093,7 +1095,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010FBE0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010FC58_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010FF48_filesel);
+void func_8010FF48_filesel(s32 arg0, s32 arg1) {
+    omObjData *obj = omAddObj(6, 0, 0, -1, func_8010FC58_filesel);
+
+    obj->work[0] = arg0;
+    obj->work[1] = arg1;
+    obj->work[2] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010FFA0_filesel);
 
