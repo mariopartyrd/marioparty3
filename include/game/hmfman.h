@@ -120,7 +120,7 @@ typedef struct {
     /* 0x90 */ HmfModelData_Unk64_Unk8C_Struct* unk90;
     /* 0x94 */ HmfModelData_Unk64_Unk8C_Struct* unk94;
     /* 0x98 */ HmfModelData_Unk64_Unk98_Struct* unk98;
-    /* 0x9C */ char unk9C[4];
+    /* 0x9C */ void *unk9C;
     /* 0xA0 */ f32 unkA0;
     /* 0xA4 */ f32 unkA4;
     /* 0xA8 */ f32 unkA8;

@@ -345,7 +345,11 @@ s32 func_8005CCF0_main(TextWindow *window) {
     return window->unk56 + window->unk28 <= window->unk4E + window->unk52;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005CD38_main);
+s32 func_8005CD38_main(TextWindow *window) {
+    window->unk54 = window->unk4C;
+    window->unk56 += (window->unk28 >> 2) + window->unk_2A;
+    return window->unk56 + window->unk28 <= window->unk4E + window->unk52;
+}
 
 void func_8005CD84_main(TextWindow *window) {
     void *buf;
