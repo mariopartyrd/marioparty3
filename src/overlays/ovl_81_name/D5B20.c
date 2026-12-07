@@ -797,7 +797,14 @@ void func_800F3DC0_name_81(s16 arg0) {
     func_800F3C98_name_81(arg0, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3DFC_name_81);
+void func_800F3DFC_name_81(s32 arg0) {
+    s16 playerNo = arg0;
+    GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
+
+    func_800F3C98_name_81(playerNo, D_80101494_name_81[player->chr], 0);
+    func_800F8108_name_81(playerNo);
+    func_800ED214_name_81(playerNo);
+}
 
 u8 func_800F3E58_name_81(s16 player) {
     return D_801014BC_name_81[MBDGetPlayerStruct(player)->chr];
