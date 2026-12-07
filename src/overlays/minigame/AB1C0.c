@@ -8,6 +8,11 @@ extern s16 D_800EB736_minigame;
 extern Vec D_800EC298_minigame[];
 void func_800202FC_main(Vec *);
 
+typedef struct MinigameD9F10Work {
+    /* 0x00 */ u8 flags[0x53];
+    /* 0x53 */ u8 index;
+} MinigameD9F10Work;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8640_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8778_minigame);
@@ -20,7 +25,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D9028_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D972C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D9F10_minigame);
+f32 func_800D9F10_minigame(omObjData *obj, f32 value) {
+    MinigameD9F10Work *work = obj->data;
+    f32 result = obj->trans.y;
+
+    if (work->flags[work->index] & 2) {
+        result = value;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D9F3C_minigame);
 
