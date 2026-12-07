@@ -38,6 +38,14 @@ extern s16 D_8010A830_pipe_cleaners[];
 extern PipeCleanersModel24 *D_800CBB60_main;
 void func_800146DC_main(s16, s32, s32);
 
+typedef struct PipeCleanersActor {
+    /* 0x00 */ s32 state;
+    /* 0x04 */ omObjData *obj;
+} PipeCleanersActor;
+void func_80106A70_pipe_cleaners(omObjData *, s32);
+void func_8010698C_pipe_cleaners(omObjData *, s32);
+void func_8001C6A8_main(s32, f32);
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -154,7 +162,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106CF4_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106DA4_pipe_cleaners);
+void func_80106DA4_pipe_cleaners(PipeCleanersActor *actor) {
+    func_80106A70_pipe_cleaners(actor->obj, 6);
+    func_8001C814_main(actor->obj->model[0], 2, 2);
+    func_8001C6A8_main(actor->obj->model[0], 0.0f);
+    actor->state = 6;
+    func_8010698C_pipe_cleaners(actor->obj, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106E10_pipe_cleaners);
 
