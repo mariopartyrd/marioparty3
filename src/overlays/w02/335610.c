@@ -324,6 +324,9 @@ typedef struct W02ModelWork {
     /* 0x24 */ s32 unk24;
 } W02ModelWork;
 
+extern s32 D_8011D95C_w02;
+void func_8011946C_w02(s16);
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2475,7 +2478,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80118480_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119244_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119360_w02);
+void func_80119360_w02(void) {
+    s32 i;
+
+    if (D_8011D958_w02 != 0) {
+        for (i = 0; i < D_8011D95C_w02; i++) {
+            func_8011946C_w02(D_8011ED00_w02);
+        }
+    }
+}
 
 void func_801193C0_w02(void) {
     D_8011D958_w02 = 1;
