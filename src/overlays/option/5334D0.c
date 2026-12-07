@@ -186,6 +186,8 @@ void func_80012E54_main(s32);
 typedef struct OptionPair {
     /* 0x00 */ s32 unk00;
     /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 counter;
 } OptionPair;
 extern OptionPair D_80114778_option;
 
@@ -413,7 +415,13 @@ void func_801096B8_option(s32 arg0, s32 arg1, s32 arg2) {
     func_80112028_option(arg0, 0xA0, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801096E4_option);
+void func_801096E4_option(s32 arg0) {
+    if (++D_80114778_option.counter >= 21) {
+        D_80114778_option.counter = 0;
+    }
+    D_80114778_option.unk08 = 0;
+    func_80112028_option(arg0, D_80114778_option.unk00, D_80114778_option.unk04);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109730_option);
 
