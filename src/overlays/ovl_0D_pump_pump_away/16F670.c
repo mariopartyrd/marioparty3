@@ -212,6 +212,10 @@ typedef struct PumpPumpAwayMeter {
 } PumpPumpAwayMeter; // sizeof 0x34
 extern PumpPumpAwayMeter D_80111758_pump_pump_away[2];
 
+void func_80110A78_pump_pump_away(void);
+void func_8010F900_pump_pump_away(omObjData *);
+void func_80110574_pump_pump_away(omObjData *);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -915,7 +919,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110A78_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110B34_pump_pump_away);
+void func_80110B34_pump_pump_away(omObjData *obj) {
+    func_80110A78_pump_pump_away();
+    WipeCreateIn(0xFF, 16);
+    obj->func = func_80110574_pump_pump_away;
+    omAddObj(0x32, 0, 0, -1, func_8010F900_pump_pump_away);
+    omAddObj(800, 0, 0, -1, func_80110458_pump_pump_away);
+}
 
 void func_80110BB0_pump_pump_away(void) {
 }
