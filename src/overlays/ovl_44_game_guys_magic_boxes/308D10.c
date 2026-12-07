@@ -44,6 +44,8 @@ extern Vec D_8010C9B0_game_guys_magic_boxes;
 
 extern Vec D_8010C9BC_game_guys_magic_boxes;
 
+void func_8000BC48_main(u16, u16);
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -208,7 +210,10 @@ void func_80109AD8_game_guys_magic_boxes(MagicBoxesParams *params, s32 arg1, s32
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109B10_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109C98_game_guys_magic_boxes);
+void func_80109C98_game_guys_magic_boxes(u16 *sprite, s32 fileId, u16 prio, u16 attr) {
+    *sprite = InitEspriteSlot(func_8000B838_main(fileId), 0, prio);
+    func_8000BC48_main(*sprite, attr);
+}
 
 void func_80109CFC_game_guys_magic_boxes(MagicBoxesShape *shape, s16 arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, u16 arg6, f32 arg7, f32 arg8, f32 arg9) {
     shape->unk02 = arg1;
