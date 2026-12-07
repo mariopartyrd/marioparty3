@@ -3,13 +3,14 @@
 extern u32 D_8010C5F4_popgun_pickoff;
 
 typedef struct MgEntityWork {
-    /* 0x00 */ char unk_00[4];
+    /* 0x00 */ void *unk_00;
     /* 0x04 */ void *unk_04;
     /* 0x08 */ char unk_08[0xC];
     /* 0x14 */ s32 unk_14;
     /* 0x18 */ char unk_18[2];
     /* 0x1A */ u8 unk_1A;
-    /* 0x1B */ char unk_1B[2];
+    /* 0x1B */ u8 unk_1B;
+    /* 0x1C */ u8 unk_1C;
     /* 0x1D */ u8 unk_1D;
     /* 0x1E */ u8 unk_1E;
     /* 0x1F */ u8 unk_1F;
@@ -34,6 +35,8 @@ extern f32 D_8010DDD0_popgun_pickoff;
 extern f32 D_8010DD50_popgun_pickoff[4][4];
 extern f32 D_8010DD90_popgun_pickoff[4][4];
 void func_80105C78_popgun_pickoff(f32 (*)[4], f32 (*)[4]);
+
+void func_80109718_popgun_pickoff(MgEntityWork *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801059A0_popgun_pickoff);
 
@@ -328,7 +331,18 @@ void func_8010B508_popgun_pickoff(s16 id, s32 value) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B544_popgun_pickoff);
+void func_8010B544_popgun_pickoff(s16 id, u8 a, u8 b, s32 flags) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010DDD8_popgun_pickoff[id];
+        work->unk_1B = a;
+        work->unk_1C = b;
+        work->unk_28 |= flags;
+        HuMemFree(work->unk_00);
+        func_80109718_popgun_pickoff(work);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B5B4_popgun_pickoff);
 
