@@ -37,6 +37,14 @@ extern u8 D_8011B630_mgmode[];
 
 void func_80050064_main(s32);
 
+typedef struct MgmodePair {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 unk02;
+} MgmodePair;
+extern MgmodePair *D_8011B670_mgmode;
+extern u16 D_8011B664_mgmode;
+extern u16 D_8011B666_mgmode;
+
 s16 func_80116B20_mgmode(void) {
     s16 sprGrp;
     s16 i;
@@ -244,7 +252,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80117DD0_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801180A4_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801181F4_mgmode);
+void func_801181F4_mgmode(s16 index) {
+    D_8011B664_mgmode = D_8011B670_mgmode[index].unk00;
+    D_8011B666_mgmode = D_8011B670_mgmode[index].unk02;
+    D_8011B66A_mgmode = index;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_8011822C_mgmode);
 
