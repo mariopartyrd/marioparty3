@@ -123,6 +123,8 @@ typedef struct SnowballSummitBall {
 } SnowballSummitBall;
 f32 func_8010610C_snowball_summit(f32, f32);
 
+void func_80105D64_snowball_summit(s32 *, Vec *, s32);
+
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
@@ -238,7 +240,18 @@ void func_801078D4_snowball_summit(void) {
     omAddObj(990, 1, 0, -1, func_80107860_snowball_summit);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107908_snowball_summit);
+void func_80107908_snowball_summit(f32 x, f32 z, s32 arg2, s32 arg3, s32 arg4) {
+    s32 ivec[3];
+    Vec fvec;
+
+    fvec.x = x;
+    fvec.y = 0.0f;
+    fvec.z = z;
+    ivec[0] = arg2;
+    ivec[1] = 0;
+    ivec[2] = arg3;
+    func_80105D64_snowball_summit(ivec, &fvec, arg4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107944_snowball_summit);
 
