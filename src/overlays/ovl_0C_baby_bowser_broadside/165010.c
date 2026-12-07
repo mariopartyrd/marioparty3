@@ -46,6 +46,11 @@ typedef struct BroadsideSlot30 {
     /* 0x02 */ char unk02[0x2E];
 } BroadsideSlot30;
 
+typedef struct BroadsideExitWork {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s8 state;
+} BroadsideExitWork;
+
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
 }
@@ -120,7 +125,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80107FE0_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801081A4_baby_bowser_broadside);
+void func_801081A4_baby_bowser_broadside(omObjData *obj, BroadsideExitWork *work) {
+    switch (work->state) {
+        case 0:
+            WipeCreateOut(0, 20);
+            work->state = 1;
+            break;
+        case 1:
+            if (WipeStatGet() == 0) {
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108210_baby_bowser_broadside);
 
