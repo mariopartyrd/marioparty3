@@ -580,7 +580,45 @@ void func_8005F904_main(void) {
     D_800D6A26_main = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005F918_main);
+void func_8005F7F4_main(u16 *buf);
+
+s16 func_8005F918_main(TextWindow *window) {
+    u16 buf[4];
+    s16 btns = 0;
+
+    if (window->unk_38 & 2) {
+        func_8005F7F4_main(buf);
+    }
+    if (window->unk21 & 1) {
+        if (window->unk_38 & 2) {
+            btns |= buf[0];
+        } else {
+            btns |= (D_800D0590_main[0] & 0x3FFF) | (D_800C9520_main[0] & 0xC000);
+        }
+    }
+    if (window->unk21 & 2) {
+        if (window->unk_38 & 2) {
+            btns |= buf[1];
+        } else {
+            btns |= (D_800D0590_main[1] & 0x3FFF) | (D_800C9520_main[1] & 0xC000);
+        }
+    }
+    if (window->unk21 & 4) {
+        if (window->unk_38 & 2) {
+            btns |= buf[2];
+        } else {
+            btns |= (D_800D0590_main[2] & 0x3FFF) | (D_800C9520_main[2] & 0xC000);
+        }
+    }
+    if (window->unk21 & 8) {
+        if (window->unk_38 & 2) {
+            btns |= buf[3];
+        } else {
+            btns |= (D_800D0590_main[3] & 0x3FFF) | (D_800C9520_main[3] & 0xC000);
+        }
+    }
+    return btns;
+}
 
 u8 func_8005FA90_main(u8 *arg0) {
     s16 i, j;
