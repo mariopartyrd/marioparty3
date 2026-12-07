@@ -13,6 +13,13 @@ typedef struct EndOfTheLineSeArgs {
 extern omObjData *D_8010C738_end_of_the_line;
 void func_8000BB94_main(u16);
 
+typedef struct EotlSpriteData {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u16 sprA[2];
+    /* 0x08 */ u16 sprB[2];
+} EotlSpriteData;
+void func_8000BBFC_main(u16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80105E0C_end_of_the_line);
@@ -57,7 +64,16 @@ void func_8010A8B4_end_of_the_line(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010A91C_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AA1C_end_of_the_line);
+void func_8010AA1C_end_of_the_line(omObjData *obj) {
+    EotlSpriteData *data = D_8010C738_end_of_the_line->data;
+
+    obj->work[2] += obj->work[3];
+    if (obj->work[2] >= 256) {
+        obj->work[2] = 255;
+        obj->work[1] = 0;
+    }
+    func_8000BBFC_main(data->sprA[obj->work[0]], (s16)obj->work[2]);
+}
 
 void func_8010AA7C_end_of_the_line(EndOfTheLineSeArgs *args) {
     EndOfTheLineSeWork *work = D_8010C738_end_of_the_line->data;
