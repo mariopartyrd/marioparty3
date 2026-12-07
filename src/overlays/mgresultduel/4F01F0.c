@@ -72,6 +72,9 @@ void func_80107244_mgresultduel();
 void func_80106B70_mgresultduel();
 void func_80107178_mgresultduel();
 
+void func_80107654_mgresultduel(void);
+void func_8001C624_main(s16, s16, s16, s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801059A0_mgresultduel);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F01F0", D_80108EA0_mgresultduel);
@@ -165,7 +168,10 @@ void func_80106B68_mgresultduel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106B70_mgresultduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106BD8_mgresultduel);
+void func_80106BD8_mgresultduel(omObjData *obj) {
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 30, 0);
+    D_80109344_mgresultduel = func_80107654_mgresultduel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106C3C_mgresultduel);
 
