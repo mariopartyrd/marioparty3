@@ -25,6 +25,11 @@ void func_8010BE78_inst(void);
 
 extern InstSpriteTable D_8010DD58_inst;
 
+u16 func_8010C8E0_inst(s32);
+void func_8010D044_inst(void);
+void func_8010C124_inst(void);
+extern s8 D_8010D409_inst;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109A90_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109E94_inst);
@@ -132,7 +137,17 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DB30_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C124_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C55C_inst);
+s32 func_8010C55C_inst(void) {
+    s32 result = 0;
+
+    if (func_8010C8E0_inst(0x10) != 0 && D_8010D409_inst != 1) {
+        func_8010D044_inst();
+        result = 1;
+        D_8010DCA4_inst = func_8010C124_inst;
+    }
+    HuPrcVSleep();
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C5C4_inst);
 
