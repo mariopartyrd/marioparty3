@@ -69,11 +69,34 @@ void func_800EE114_name_81(void);
 
 void func_800F8CD8_name_81(s32, f32);
 
+typedef struct ObjBobArgs {
+    /* 0x00 */ Object *obj;
+    /* 0x04 */ f32 speed;
+    /* 0x08 */ f32 amplitude;
+    /* 0x0C */ f32 base;
+} ObjBobArgs;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDE1C_name_81);
+void func_800EDE1C_name_81(void) {
+    ObjBobArgs *args = HuPrcCurrentGet()->user_data;
+    Object *obj = args->obj;
+    f32 speed = args->speed;
+    f32 amplitude = args->amplitude;
+    f32 base = args->base;
+    f32 angle = 0.0f;
+
+    while (TRUE) {
+        obj->velocity.x = base - sindf(angle) * amplitude;
+        angle += speed;
+        if (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDEC4_name_81);
 
