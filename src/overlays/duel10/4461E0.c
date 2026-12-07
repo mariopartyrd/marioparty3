@@ -114,6 +114,12 @@ typedef struct Duel10WindowArgs {
 } Duel10WindowArgs;
 void func_800EF754_name_81(s32);
 
+Process *func_800E0924_name_81(void);
+extern void *D_80114CEC_duel10;
+void func_800F4584_name_81(void *);
+void func_800F75EC_name_81(s32);
+extern s32 D_80114A30_duel10;
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -632,7 +638,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80114140_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8011450C_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_801148D8_duel10);
+void func_801148D8_duel10(void) {
+    HuPrcChildLink(HuPrcCurrentGet(), func_800E0924_name_81());
+    HuPrcChildWait();
+    func_800F4584_name_81(D_80114CEC_duel10);
+    func_800F75EC_name_81(-1);
+    D_80114A30_duel10 = 1;
+    mbItemBtnF = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80114940_duel10);
 
