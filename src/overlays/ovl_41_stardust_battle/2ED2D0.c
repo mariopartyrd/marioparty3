@@ -110,6 +110,15 @@ typedef struct StardustParticle {
     /* 0x02 */ char unk02[0x3A];
 } StardustParticle; // sizeof 0x3C
 
+typedef struct StardustBuffer {
+    /* 0x00 */ s16 count;
+    /* 0x02 */ s16 capacity;
+    /* 0x04 */ s16 unk04;
+    /* 0x08 */ void *data;
+} StardustBuffer; // sizeof 0xC
+extern StardustBuffer *D_80114B20_stardust_battle;
+void func_8010C5A8_stardust_battle(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80105D18_stardust_battle);
@@ -386,7 +395,17 @@ s32 func_8010C508_stardust_battle(void) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C538_stardust_battle);
+void func_8010C538_stardust_battle(void) {
+    StardustBuffer *buffer = HuMemAllocTag(sizeof(StardustBuffer), 31000);
+
+    D_80114B20_stardust_battle = buffer;
+    buffer->data = HuMemAllocTag(0x200, 31000);
+    memset(buffer->data, 0, 0x200);
+    buffer->count = 0;
+    buffer->capacity = 32;
+    buffer->unk04 = 0;
+    func_8010C5A8_stardust_battle(32, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C5A8_stardust_battle);
 
