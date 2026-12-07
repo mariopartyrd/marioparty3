@@ -407,7 +407,11 @@ void func_80037114_main(s16 arg0, f32 arg1, f32 arg2) {
     gMesData[arg0].unk64 = arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003714C_main);
+void func_8003714C_main(s16 arg0) {
+    if (gMesData[arg0].stat != 0) {
+        gMesData[arg0].stat = 4;
+    }
+}
 
 void GMesClose(void) {
     gMesTimerId = -1;
