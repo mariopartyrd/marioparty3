@@ -39,7 +39,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80106854_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801068F4_bounce_n_trounce);
+void func_801068F4_bounce_n_trounce(omObjData *obj) {
+    f32 angle = obj->work[0] / 10.0f;
+
+    obj->work[0] += obj->work[1];
+    if (obj->work[0] >= 3600) {
+        obj->work[0] -= 3600;
+    }
+    omSetSca(obj, 1.5f - sindf(angle) * 0.5f, 1.5f - sindf(angle) * 0.5f, 1.5f - sindf(angle) * 0.5f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801069F0_bounce_n_trounce);
 
