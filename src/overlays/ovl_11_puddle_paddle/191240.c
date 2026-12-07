@@ -134,7 +134,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801073
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107588_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801075B8_puddle_paddle);
+void func_801075B8_puddle_paddle(void) {
+    Center.x = 0.0f;
+    Center.y = 280.0f;
+    Center.z = 102.0f;
+    CRot.x = 321.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    CZoom = 2970.0f;
+    func_8010BAA8_puddle_paddle(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107638_puddle_paddle);
 
