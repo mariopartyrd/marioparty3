@@ -43,6 +43,13 @@ extern omObjData *D_800EC1C0_minigame[];
 
 extern s16 *D_8010E5C8_log_jam;
 
+typedef struct LogJamWorkC {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ u16 timer;
+} LogJamWorkC;
+u32 func_8010C588_log_jam(omObjData *);
+void func_8010C7F8_log_jam(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
@@ -66,7 +73,14 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E218_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80106968_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80106F48_log_jam);
+void func_80106F48_log_jam(omObjData *obj) {
+    LogJamWorkC *work = (LogJamWorkC *)func_8010C588_log_jam(obj);
+
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    work->timer++;
+    func_8010C7F8_log_jam(obj);
+    func_8010C8B0_log_jam(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80106FAC_log_jam);
 
