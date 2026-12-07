@@ -12,9 +12,22 @@ extern Vec D_8010DEA8_aces_high;
 extern Vec D_8010DEB4_aces_high;
 extern Vec D_8010DEC0_aces_high;
 
+extern s32 D_8010DE60_aces_high;
+extern s16 D_8010DE8C_aces_high;
+extern s16 D_8010DE8E_aces_high;
+extern s16 D_8010DE90_aces_high;
+void func_80105E84_aces_high(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80105E44_aces_high);
+void func_80105E44_aces_high(omObjData *obj) {
+    D_8010DE60_aces_high = 0;
+    D_8010DE5C_aces_high = 0;
+    D_8010DE8C_aces_high = 4;
+    D_8010DE8E_aces_high = -1;
+    D_8010DE90_aces_high = 0;
+    obj->func = func_80105E84_aces_high;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80105E84_aces_high);
 
