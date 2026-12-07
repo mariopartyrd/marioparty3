@@ -33,6 +33,8 @@ extern s16 D_8010534E_name_81;
 extern s16 D_80105350_name_81[];
 extern s16 D_80105370_name_81;
 
+extern u16 D_801050A0_name_81;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9468_name_81);
@@ -318,7 +320,17 @@ s32 func_800EA940_name_81(s32 value) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA97C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EAA7C_name_81);
+s32 func_800EAA7C_name_81(s32 type) {
+    s32 i;
+    s32 count = 0;
+
+    for (i = 0; i < D_801050A0_name_81; i++) {
+        if (MBDMasuGet(i)->space_type == type) {
+            count++;
+        }
+    }
+    return count;
+}
 
 u8 func_800EAAF8_name_81(s32 arg0, s32 arg1) {
     return D_80101064_name_81[arg0][arg1];
