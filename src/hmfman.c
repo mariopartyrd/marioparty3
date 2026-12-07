@@ -77,6 +77,7 @@ extern s8 D_800D2008_main;
 extern s8 HmfPauseF;
 extern s16 D_800D20EE_main;
 extern u16 D_800D5204_main;
+extern HmfData D_800CB8C0_main;
 extern s16 D_800D6B64_main;
 extern s16 D_800CC0B6_main;
 extern u8 D_800D0599_main;

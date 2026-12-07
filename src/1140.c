@@ -47,7 +47,8 @@ typedef struct {
     /* 0x08 */ UnkSeqBankInfo *unk08;
     /* 0x0C */ char unk0C[4];
     /* 0x10 */ UnkSeqNode *unk10; // free list
-    /* 0x14 */ char unk14[4];
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ char unk16[2];
     /* 0x18 */ s8 unk18;
     /* 0x19 */ s8 unk19;
     /* 0x1A */ s8 unk1A;

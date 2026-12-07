@@ -4,6 +4,11 @@
 extern Gfx *gMainGfxPos;
 extern u8 D_800CC0A8_main;
 extern s32 D_800A0AE8_main[];
+extern u32 D_800D1F74_main;
+extern Gfx D_800A0A80_main[];
+extern u8 D_800CE1C6_main;
+void func_8002C0EC_main(s32 arg0, s16 arg1);
+void func_8002B104_main(s32 arg0, s16 arg1);
 
 void func_80018544_main(s32, s32);
 void func_80019C00_main(void *data);
@@ -256,7 +261,24 @@ void func_8002AF40_main(void) {
     gMoveWd(gMainGfxPos++, G_MW_CLIP, G_MWO_CLIP_RPY, D_800A0AE8_main[D_800CC0A8_main * 2 + 1]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002AFEC_main);
+void func_8002AFEC_main(s32 arg0, u32 flags, s16 arg2) {
+    if (D_800D1F74_main != flags || (flags & 0x0E000000)) {
+        D_800D1F74_main = flags;
+        gSPDisplayList(gMainGfxPos++, D_800A0A80_main);
+        if (flags & 0x2000) {
+            gSPSetGeometryMode(gMainGfxPos++, G_CULL_BACK);
+        }
+        if (D_800CE1C6_main) {
+            gDPSetCycleType(gMainGfxPos++, G_CYC_2CYCLE);
+            gSPSetGeometryMode(gMainGfxPos++, G_FOG);
+        }
+        if (flags & 0x06000000) {
+            func_8002C0EC_main(arg0, arg2);
+        } else if (flags & 0x08000000) {
+            func_8002B104_main(arg0, arg2);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002B104_main);
 
