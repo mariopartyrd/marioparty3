@@ -46,6 +46,11 @@ typedef struct PuddlePaddleBuf {
 
 extern PuddlePaddleBuf *D_8011166C_puddle_paddle;
 
+typedef struct PuddleEntry24 {
+    /* 0x00 */ char unk00[0x24];
+} PuddleEntry24;
+extern PuddleEntry24 *D_80111668_puddle_paddle;
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -207,7 +212,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CA
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CAD4_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CC64_puddle_paddle);
+PuddleEntry24 *func_8010CC64_puddle_paddle(s16 index) {
+    if (index >= 16) {
+        return NULL;
+    }
+    return &D_80111668_puddle_paddle[index];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CC9C_puddle_paddle);
 
