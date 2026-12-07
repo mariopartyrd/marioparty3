@@ -175,6 +175,9 @@ void func_8010FFA0_filesel(omObjData *);
 
 void func_801103A0_filesel(omObjData *);
 
+void func_80106168_filesel(s32, u16, u16);
+void func_801060CC_filesel(s32, u16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -661,7 +664,18 @@ void func_80107C84_filesel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80107CF8_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801083AC_filesel);
+void func_801083AC_filesel(void) {
+    func_80105E48_filesel(1, 0x1F000D);
+    func_80105F54_filesel(1);
+    func_80105E48_filesel(2, 0x1F000E);
+    func_80106168_filesel(2, 0, 0);
+    func_801060CC_filesel(2, 0x800);
+    func_80105F54_filesel(2);
+    func_80105E48_filesel(3, 0x1F000F);
+    func_80106168_filesel(3, 0, 0);
+    func_801060CC_filesel(3, 0x800);
+    func_80105F54_filesel(3);
+}
 
 void func_80108440_filesel(void) {
     func_80105EC0_filesel(1);
