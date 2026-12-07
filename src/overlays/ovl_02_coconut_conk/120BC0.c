@@ -74,6 +74,9 @@ void func_8010659C_coconut_conk(omObjData *);
 
 void func_80106394_coconut_conk(omObjData *);
 
+extern void *D_8010B1D0_coconut_conk[3];
+extern s16 D_8010B1DC_coconut_conk;
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -265,7 +268,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010A34
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010A4AC_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010A55C_coconut_conk);
+void func_8010A55C_coconut_conk(omObjData *obj) {
+    u8 i;
+
+    for (i = 0; i < 3; i++) {
+        DataClose(D_8010B1D0_coconut_conk[i]);
+    }
+    func_80033354_main(D_8010B1DC_coconut_conk);
+    osViBlack(0);
+    HuAudFXStop(-1);
+    omOvlReturnEx(1);
+}
 
 void func_8010A5D8_coconut_conk(omObjData *obj) {
     if (WipeStatGet() == 0) {
