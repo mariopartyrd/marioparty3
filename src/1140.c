@@ -61,6 +61,7 @@ extern UnkSeq *D_800A97B8_main;
 extern str800D5298 D_800A9740_main;
 extern s32 D_800A9730_main;
 extern OSMesgQueue D_800A9718_main;
+extern OSPiHandle *D_800A97A8_main;
 extern OSMesg D_800A9650_main[];
 extern u8 D_800CB8AC_main;
 typedef struct {

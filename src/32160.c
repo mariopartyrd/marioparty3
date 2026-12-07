@@ -41,7 +41,9 @@ extern UnkStruct_800CD2F8 *D_800CD2F8_main;
 typedef struct {
     /* 0x00 */ char unk00[0x22];
     /* 0x22 */ s16 unk22;
-    /* 0x24 */ char unk24[0x10];
+    /* 0x24 */ u16 unk24;
+    /* 0x26 */ u16 unk26;
+    /* 0x28 */ char unk28[0xC];
 } UnkStruct_800D1FCC;
 
 extern UnkStruct_800D1FCC *D_800D1FCC_main;
