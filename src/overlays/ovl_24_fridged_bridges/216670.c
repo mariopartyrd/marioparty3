@@ -45,6 +45,11 @@ typedef struct FridgedCamPos {
 extern u16 D_8010DA20_fridged_bridges;
 extern FridgedCamPos D_8010D820_fridged_bridges[4][12];
 
+typedef struct FridgedBobWork {
+    /* 0x00 */ char unk00[0x40];
+    /* 0x40 */ f32 angle;
+} FridgedBobWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 void func_80105F00_fridged_bridges(omObjData *obj) {
@@ -93,7 +98,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010733C_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80107510_fridged_bridges);
+void func_80107510_fridged_bridges(omObjData *obj) {
+    FridgedBobWork *work = obj->data;
+
+    obj->trans.y += sindf(work->angle);
+    Hu3DModelPosSet(obj->model[3], obj->trans.x, obj->trans.y, obj->trans.z);
+    work->angle += 5.0f;
+    if (work->angle >= 360.0f) {
+        work->angle -= 360.0f;
+    }
+}
 
 void func_801075A4_fridged_bridges(void) {
 }
