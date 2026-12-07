@@ -77,6 +77,8 @@ extern Vec D_80114754_mstory5;
 
 extern HmfModel *HmfModelData;
 
+extern s32 D_801151B4_mstory5;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -155,7 +157,11 @@ void func_801068DC_mstory5(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801068E4_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801069B8_mstory5);
+void func_801069B8_mstory5(void) {
+    D_801151B0_mstory5 = func_80060880_main(160, 194, 20);
+    func_8005FE54_main(D_801151B0_mstory5, 1 << D_801151B4_mstory5);
+    func_8005B6BC_main(D_801151B0_mstory5, GwStory.unk1 + 0x1C00, 0);
+}
 
 void func_80106A20_mstory5(void) {
     func_8005D294_main(D_801151B0_mstory5);
