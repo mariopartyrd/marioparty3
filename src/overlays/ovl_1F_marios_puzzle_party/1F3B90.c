@@ -5,6 +5,14 @@ extern s32 D_80116100_marios_puzzle_party;
 extern s32 D_80116168_marios_puzzle_party[];
 extern Process *D_801163D8_marios_puzzle_party[];
 
+typedef struct MarioPuzzlePiece {
+    /* 0x00 */ s32 x;
+    /* 0x04 */ s32 y;
+    /* 0x08 */ s32 type;
+} MarioPuzzlePiece;
+extern s32 D_801163E8_marios_puzzle_party;
+extern MarioPuzzlePiece D_801163F0_marios_puzzle_party[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801059A0_marios_puzzle_party);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80105C98_marios_puzzle_party);
@@ -33,7 +41,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107108_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010718C_marios_puzzle_party);
+s32 func_8010718C_marios_puzzle_party(s32 x, s32 y) {
+    s32 i;
+    MarioPuzzlePiece *piece;
+
+    for (i = 0; i < D_801163E8_marios_puzzle_party; i++) {
+        piece = &D_801163F0_marios_puzzle_party[i];
+        if (x == piece->x && y == piece->y) {
+            return 1;
+        }
+        if (piece->type == 1 && x == piece->x && y == piece->y + 1) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107224_marios_puzzle_party);
 
