@@ -2,9 +2,31 @@
 
 void func_8010BD9C_game_guys_magic_boxes(s32, s32, s32, s32, s32);
 
+typedef struct GameGuysMagicBoxesSprite {
+    /* 0x00 */ s32 values[3];
+    /* 0x0C */ s16 sprite;
+    /* 0x0E */ s16 unk_0E;
+} GameGuysMagicBoxesSprite;
+typedef struct GameGuysMagicBoxesWindow {
+    /* 0x00 */ char unk_00[0x84];
+    /* 0x84 */ s32 **unk_84;
+} GameGuysMagicBoxesWindow;
+extern s16 D_8010CB0C_game_guys_magic_boxes;
+extern GameGuysMagicBoxesSprite D_8010CAFC_game_guys_magic_boxes;
+extern GameGuysMagicBoxesWindow *D_8010CAF8_game_guys_magic_boxes;
+void func_8010BB70_game_guys_magic_boxes(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010A8C0_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010AB8C_game_guys_magic_boxes);
+void func_8010AB8C_game_guys_magic_boxes(void) {
+    func_8010BB70_game_guys_magic_boxes();
+    D_8010CB0C_game_guys_magic_boxes = 0;
+    D_8010CAFC_game_guys_magic_boxes.unk_0E = 0;
+    func_80055458_main(D_8010CAFC_game_guys_magic_boxes.sprite, 0, 0);
+    HuSprAttrReset(D_8010CAFC_game_guys_magic_boxes.sprite, 0, 0xFFFF);
+    HuSprAttrSet(D_8010CAFC_game_guys_magic_boxes.sprite, 0, 0x1000);
+    *D_8010CAF8_game_guys_magic_boxes->unk_84[0] = D_8010CAFC_game_guys_magic_boxes.values[D_8010CB0C_game_guys_magic_boxes];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010AC18_game_guys_magic_boxes);
 
