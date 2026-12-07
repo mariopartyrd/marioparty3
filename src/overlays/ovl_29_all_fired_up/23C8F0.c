@@ -1,5 +1,14 @@
 #include "common.h"
 
+typedef struct AllFiredUpData {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 angle;
+} AllFiredUpData;
+u16 func_800E6E9C_minigame(void);
+void func_800E5690_minigame(omObjData *, u16);
+void func_800E4E30_minigame(omObjData *);
+void func_80088910_main(f32 *, f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801059A0_all_fired_up);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80105C54_all_fired_up);
@@ -57,7 +66,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80107DA
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801080C8_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801085A4_all_fired_up);
+void func_801085A4_all_fired_up(omObjData *obj) {
+    AllFiredUpData *data = obj->data;
+
+    if (func_800E6E9C_minigame() == 20) {
+        data->angle = atan2df(obj->trans.x, obj->trans.z);
+    } else if (func_800E6E9C_minigame() > 20) {
+        if (HuSqrtf(obj->trans.x * obj->trans.x + obj->trans.z * obj->trans.z) < 500.0f) {
+            obj->trans.x = sindf(data->angle) * 10.0f + obj->trans.x;
+            obj->trans.z = cosdf(data->angle) * 10.0f + obj->trans.z;
+            func_800E5690_minigame(obj, 2);
+        } else {
+            data->angle = atan2df(-obj->trans.x, -obj->trans.z);
+            func_800E5690_minigame(obj, 0);
+        }
+        func_800E4E30_minigame(obj);
+    }
+    func_80088910_main(HmfModelData[obj->model[0]].mtx, 0.0f, data->angle, 0.0f);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80108710_all_fired_up);
 
