@@ -408,7 +408,14 @@ void func_8010684C_filesel(s32 index, u32 frame) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801068B0_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106950_filesel);
+s32 func_80106950_filesel(s32 index) {
+    s16 model = D_80113650_filesel[index].unk_00;
+
+    if (HmfModelData[model].unk40 == D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+        return 1;
+    }
+    return 0;
+}
 
 void func_801069D8_filesel(s32 index, s32 motion, s16 attr) {
     s16 model = func_8010642C_filesel(index);
