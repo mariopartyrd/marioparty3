@@ -13,6 +13,13 @@ typedef struct MinigameD9F10Work {
     /* 0x53 */ u8 index;
 } MinigameD9F10Work;
 
+typedef struct MinigameE048CEntry {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ s32 value;
+} MinigameE048CEntry;
+extern MinigameE048CEntry D_800EBEB8_minigame[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8640_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8778_minigame);
@@ -98,6 +105,10 @@ void func_800E0430_minigame(f32 x, f32 y, f32 z) {
     func_800202FC_main(&D_800EC298_minigame[D_800EB736_minigame]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800E048C_minigame);
+void func_800E048C_minigame(f32 x, f32 y, s32 value) {
+    D_800EBEB8_minigame[D_800EB736_minigame].x = x;
+    D_800EBEB8_minigame[D_800EB736_minigame].y = y;
+    D_800EBEB8_minigame[D_800EB736_minigame].value = value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800E04C8_minigame);
