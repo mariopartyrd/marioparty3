@@ -46,11 +46,21 @@ typedef struct MinigameE1370Work {
     /* 0x14 */ f32 value;
 } MinigameE1370Work;
 
+typedef struct MinigameE12B0Work {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 value;
+} MinigameE12B0Work;
+f32 func_800202A8_main(f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E123C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E12B0_minigame);
+void func_800E12B0_minigame(omObjData *obj, f32 value) {
+    MinigameE12B0Work *work = obj->data;
+
+    work->value = func_800202A8_main(value);
+}
 
 void func_800E12E0_minigame(omObjData *arg0, s32 arg1) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
