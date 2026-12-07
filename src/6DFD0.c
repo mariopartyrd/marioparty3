@@ -12,11 +12,28 @@ ALMicroTime func_8006DDDC_main(ALEventQueue *evtq, ALEvent *evt);
 
 INCLUDE_ASM("asm/nonmatchings/6DFD0", func_8006D3D0_main);
 
-INCLUDE_ASM("asm/nonmatchings/6DFD0", func_8006D4E8_main);
+ALMicroTime func_8006D4E8_main(ALSndPlayer *sndp) {
+    UnkSndpEvent6DFD0 evt;
+
+    do {
+        switch (sndp->nextEvent.type) {
+            case 5:
+                evt.type = 5;
+                evt.state = (void *)-1;
+                alEvtqPostEvent(&sndp->evtq, (ALEvent *)&evt, sndp->frameTime);
+                break;
+            default:
+                func_8006D578_main(&sndp->nextEvent);
+                break;
+        }
+        sndp->nextDelta = func_8006DDDC_main(&sndp->evtq, &sndp->nextEvent);
+    } while (sndp->nextDelta == 0);
+    sndp->curTime += sndp->nextDelta;
+    return sndp->nextDelta;
+}
 
 INCLUDE_ASM("asm/nonmatchings/6DFD0", func_8006D578_main);
 
 INCLUDE_ASM("asm/nonmatchings/6DFD0", func_8006D9B0_main);
 
 INCLUDE_ASM("asm/nonmatchings/6DFD0", func_8006DA58_main);
-
