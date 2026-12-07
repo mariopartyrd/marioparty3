@@ -1,5 +1,8 @@
 #include "common.h"
 
+extern s32 D_801085EC_ice_rink_risk[];
+extern s32 D_801085F8_ice_rink_risk;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801059A0_ice_rink_risk);
 
 void func_80105E34_ice_rink_risk(void) {
@@ -8,7 +11,11 @@ void func_80105E34_ice_rink_risk(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80105E60_ice_rink_risk);
+void func_80105E60_ice_rink_risk(void) {
+    D_801085EC_ice_rink_risk[D_801085F8_ice_rink_risk] = 1;
+    D_801085F8_ice_rink_risk++;
+    HuAudFXPlay(0x3D3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80105EA4_ice_rink_risk);
 
