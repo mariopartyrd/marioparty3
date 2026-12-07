@@ -241,6 +241,11 @@ extern s16 D_8011C140_w03[];
 s32 MBMasuEventCall(s16 arg0, s16 arg1);
 s16 func_800FF834_shared_board(void);
 
+extern Vec2f D_8011D104_w03[];
+extern Vec2f D_8011D0E4_w03[];
+extern Vec2f D_8011D358_w03[];
+void MBStatusItemPosGet(s32 playerIndex, s32 itemIndex, s32 *xPos, s32 *yPos);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1407,7 +1412,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80111750_w03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011214C_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80112694_w03);
+void func_80112694_w03(void) {
+    s32 playerIndex;
+    s32 group;
+    s16 setupGroup;
+    s32 xPos;
+    s16 fadeGroup;
+    s32 yPos;
+    f32 scale;
+    s32 alpha;
+
+    playerIndex = (s32)HuPrcCurrentGet()->user_data;
+    group = HuSprGrpCreate(1, 0);
+    setupGroup = group;
+    func_80055024_main(setupGroup, 0, D_8011EBAC_w03, 0);
+    HuSprPriSet(setupGroup, 0, 9);
+    HuSprAttrSet(setupGroup, 0, 0x1000);
+    MBStatusItemPosGet(D_8011EBA8_w03, 0, &xPos, &yPos);
+
+    xPos = (s32)((D_8011D104_w03[D_8011EBA8_w03].x * 16.0f) +
+                 D_8011D0E4_w03[D_8011EBA8_w03].x);
+    yPos = (s32)((D_8011D104_w03[D_8011EBA8_w03].y * 16.0f) +
+                 D_8011D0E4_w03[D_8011EBA8_w03].y);
+    func_80054904_main(
+        setupGroup, 0, (f32)xPos + D_8011D358_w03[playerIndex].x,
+        (f32)yPos + D_8011D358_w03[playerIndex].y);
+    func_80055420_main(group, 0, 0xFF, 0xFF, 0xFF);
+    func_80055458_main(group, 0, 0xFF);
+
+    scale = 0.0f;
+    alpha = 0xFF;
+    while (alpha >= 0) {
+        HuSprScaleSet(group, 0, scale, scale);
+        func_80055458_main(group, 0, alpha);
+        HuPrcVSleep();
+        alpha -= 10;
+        scale += 0.1f;
+    }
+
+    func_80055458_main(group, 0, 0);
+    HuSprGrpKill(group);
+    omDelPrcObj(NULL);
+}
 
 void func_801128B0_w03(void) {
     Process *proc;
