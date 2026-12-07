@@ -20,7 +20,7 @@ s32 HmfSprModelCreate(void*, s32, u16);
 s32 HmfAnimCreate(HmfData*, void*, s32, char*);
 void pfClsScr(void);
 s32 GWBoardFlagCheck(s32);
-s16 func_80017790_main(s16 model, s32 arg1, s16 arg2, s32 arg3);
+s16 func_80017790_main(s16 model, s16 arg1, s16 arg2, s32 arg3);
 void func_800007FC_main(str800D5298* arg0);
 void func_80000EA8_main(str800D5298* arg0);
 void func_80000F30_main(u32 arg0);

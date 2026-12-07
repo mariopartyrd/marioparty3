@@ -340,7 +340,28 @@ void func_8001766C_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017790_main);
+extern u8 D_800D5570_main[][3];
+extern char *D_800A063C_main[];
+
+s16 func_80017790_main(s16 model, s16 motion, s16 chr, s32 dataNum) {
+    void *data;
+    s32 anim;
+    u16 frame;
+
+    if (D_800D20B8_main[chr][motion] != 0xFF) {
+        func_80033354_main(D_800D20B8_main[chr][motion]);
+        func_80033354_main(D_800D5570_main[chr][motion]);
+    }
+    data = DataRead(dataNum);
+    anim = HmfAnimCreate(HmfModelData[model].hmf, data, 0, D_800A063C_main[chr + motion * 16]);
+    D_800D5570_main[chr][motion] = anim;
+    func_80032FC0_main((s16)anim, 1, 1);
+    DataClose(data);
+    frame = D_800D1714_main[(s16)anim].unk0;
+    D_800D20B8_main[chr][motion] = func_80032694_main(HmfModelData[model].hmf, anim, 0, D_800A063C_main[chr + motion * 16]);
+    func_8001C448_main(model);
+    return frame;
+}
 
 void func_80017954_main(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     UnkStruct_800D1714 *p;
