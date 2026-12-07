@@ -15,7 +15,7 @@ void func_8004F8BC_main(u8 *encoded, u8 *decoded);
 void func_8004F95C_main(u8 *encoded, u8 *decoded);
 s32 func_8004F564_main(u8 *sourceData);
 void func_80050D38_main(void);
-void WriteEepromBox(s8 saveFileIndex);
+s32 WriteEepromBox(s8 saveFileIndex);
 void func_8004F9AC_main(u8 *encoded, u8 *decoded);
 s32 ReadEepromBox(s8, u16, void *, u16);
 u16 CalcChecksumEeprom(u8 *data, u16 startIndex, u16 size);

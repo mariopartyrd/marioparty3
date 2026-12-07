@@ -61,6 +61,7 @@ extern u32 D_800ABA78_main;
 extern u32 D_800ABA7C_main;
 extern u32 D_800ABA84_main;
 extern OSMesgQueue D_800ABDA0_main;
+extern OSMesg D_800ABDB8_main[];
 extern MP3SchedulerMessages D_800AB9A0_main;
 extern unkSchedStruct D_800A97C0_main;
 extern void *D_800AB7D0_main;
@@ -194,6 +195,8 @@ s32 func_80008320_main(MP3AudioInitConfig *config, ALHeap *heap) {
 
     return 0;
 }
+
+void func_80008750_main(void *arg);
 
 INCLUDE_ASM("asm/nonmatchings/8F20", func_80008678_main);
 

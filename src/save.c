@@ -96,7 +96,19 @@ u8 GWPlayNumGet(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/save", GWPlayNumInc);
 
-INCLUDE_ASM("asm/nonmatchings/save", GWCharPlayNumInc);
+void GWCharPlayNumInc(s16 board, s16 character) {
+    u8 *record = GWBoardRecordGet(board);
+
+    if (board < 0) {
+        board = GwSystem.current_board_index;
+    }
+    if (board < 8) {
+        record += character;
+        if (record[1] < 99U) {
+            record[1]++;
+        }
+    }
+}
 
 s32 func_80035E3C_main(s16 arg0) {
     // 0x18 of stack is reserved but unused in the original; the array keeps the frame.
