@@ -24,6 +24,10 @@ void func_8010E210_chancetime(void);
 extern omObjData *D_801100C8_chancetime;
 extern u16 D_8010FE94_chancetime[];
 
+extern s8 D_8010FB80_chancetime;
+extern void (*D_801100CC_chancetime)(void);
+void func_8010C610_chancetime(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010BF80_chancetime);
 
 void func_8010C5F4_chancetime(s32 arg0) {
@@ -61,7 +65,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010D6A4_chancet
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010D92C_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DA24_chancetime);
+void func_8010DA24_chancetime(void) {
+    s32 i;
+
+    D_8010FB80_chancetime = 1;
+    D_8010FB81_chancetime = 0;
+    for (i = 0; i < 3; i++) {
+        func_8000BB54_main(D_8010FE94_chancetime[i]);
+    }
+    func_8000BB54_main(D_8010FE94_chancetime[3]);
+    D_801100CC_chancetime = func_8010C610_chancetime;
+}
 
 s8 func_8010DAA4_chancetime(void) {
     return D_8010FB81_chancetime;
