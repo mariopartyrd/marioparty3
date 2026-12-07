@@ -35,6 +35,12 @@ void func_80105C48_w10(s16);
 
 extern s16 D_8010BA54_w10;
 
+typedef struct W10WindowArgs {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 window;
+} W10WindowArgs;
+void func_800EE614_shared_board(s32);
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -186,7 +192,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106F40_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106F7C_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106FE0_w10);
+void func_80106FE0_w10(W10WindowArgs *args) {
+    func_800EE614_shared_board(args->window);
+    func_80060EA8_main(args->window, 1);
+    func_8005D294_main(args->window);
+    HuPrcVSleep();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107028_w10);
 
