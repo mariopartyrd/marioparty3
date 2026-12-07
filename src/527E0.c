@@ -1,7 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/527E0", func_80051BE0_main);
-
 typedef struct {
     /* 0x00 */ s16 type;
     /* 0x02 */ char unk02[2];
@@ -10,10 +8,25 @@ typedef struct {
 } UnkSndpEvent;
 
 typedef struct {
-    /* 0x00 */ char unk00[0x14];
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ void *sound;
+    /* 0x20 */ char unk20[0x10];
+} UnkSndState; // size 0x30
+
+typedef struct {
+    /* 0x00 */ s32 maxSounds;
+    /* 0x04 */ s32 maxEvents;
+    /* 0x08 */ ALHeap *heap;
+} UnkSndpConfig;
+
+typedef struct {
+    /* 0x00 */ ALPlayer node;
     /* 0x14 */ ALEventQueue evtq;
     /* 0x28 */ UnkSndpEvent nextEvent;
-    /* 0x38 */ char unk38[0x10];
+    /* 0x38 */ ALSynth *drvr;
+    /* 0x3C */ s32 target;
+    /* 0x40 */ UnkSndState *sndState;
+    /* 0x44 */ s32 maxSounds;
     /* 0x48 */ s32 frameTime;
     /* 0x4C */ s32 nextDelta;
     /* 0x50 */ s32 curTime;
@@ -28,6 +41,38 @@ typedef struct {
 void func_800758C4_main(ALEventQueue *, void *, s32);
 s32 func_8007582C_main(ALEventQueue *, void *);
 void func_80051DB4_main(UnkSndPlayer *, UnkSndpEvent *);
+
+s32 func_80051D20_main(UnkSndPlayer *sndp);
+void *func_80077290_main(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
+void func_800757B0_main(ALEventQueue *evtq, UnkSndpEventListItem *items, s32 itemCount);
+
+void func_80051BE0_main(UnkSndPlayer *sndp, UnkSndpConfig *c) {
+    u8 *ptr;
+    UnkSndpEvent evt;
+    u32 i;
+
+    sndp->maxSounds = c->maxSounds;
+    sndp->target = -1;
+    sndp->frameTime = 16000;
+    ptr = func_80077290_main(0, 0, c->heap, 1, c->maxSounds * sizeof(UnkSndState));
+    sndp->sndState = (UnkSndState *)ptr;
+    for (i = 0; i < c->maxSounds; i++) {
+        ((UnkSndState *)ptr)[i].sound = 0;
+    }
+
+    ptr = func_80077290_main(0, 0, c->heap, 1, c->maxEvents * sizeof(UnkSndpEventListItem));
+    func_800757B0_main(&sndp->evtq, (UnkSndpEventListItem *)ptr, c->maxEvents);
+
+    sndp->drvr = &alGlobals->drvr;
+    sndp->node.next = NULL;
+    sndp->node.handler = (ALVoiceHandler)func_80051D20_main;
+    sndp->node.clientData = sndp;
+    alSynAddPlayer(sndp->drvr, &sndp->node);
+
+    evt.type = 5;
+    func_800758C4_main(&sndp->evtq, &evt, sndp->frameTime);
+    sndp->nextDelta = func_8007582C_main(&sndp->evtq, &sndp->nextEvent);
+}
 
 s32 func_80051D20_main(UnkSndPlayer *sndp) {
     UnkSndpEvent evt;
