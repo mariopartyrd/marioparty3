@@ -9,6 +9,8 @@ void func_800DD5CC_name_81(s32);
 
 void func_800DCC8C_name_81(s32, s32, s32, s32, s32, f32);
 
+extern D_800CCF58_main_Struct *D_800CCF58_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DC800_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCA64_name_81);
@@ -41,7 +43,12 @@ void func_800DD2DC_name_81(s16 model, Vec *pos) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD30C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD3B4_name_81);
+s32 func_800DD3B4_name_81(s32 model) {
+    if (D_800CCF58_main[HmfModelData[model].unk02].unk02 <= HmfModelData[model].unk40) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD41C_name_81);
 
