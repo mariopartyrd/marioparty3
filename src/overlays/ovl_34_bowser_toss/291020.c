@@ -33,6 +33,12 @@ typedef struct BowserTossBuffers {
     /* 0x08 */ void *unk08;
 } BowserTossBuffers;
 
+typedef struct BowserTossPlayer {
+    /* 0x00 */ char unk00[0xA];
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ char unk0C[0x58];
+} BowserTossPlayer; // sizeof 0x64
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80105C80_bowser_toss);
@@ -109,7 +115,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80109DB8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80109E4C_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80109F20_bowser_toss);
+s32 func_80109F20_bowser_toss(void) {
+    BowserTossPlayer *player;
+    s32 i;
+
+    for (i = 0, player = (BowserTossPlayer *)D_8010FB8C_bowser_toss; i < 2; i++, player++) {
+        if (player->unk0A == 0 || player->unk0A == 9) {
+            continue;
+        }
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80109F68_bowser_toss);
 
