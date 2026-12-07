@@ -30,6 +30,14 @@ void func_80106204_pipe_cleaners(omObjData *);
 
 void func_80108194_pipe_cleaners(omObjData *);
 
+typedef struct PipeCleanersModel24 {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ char unk02[0x22];
+} PipeCleanersModel24;
+extern s16 D_8010A830_pipe_cleaners[];
+extern PipeCleanersModel24 *D_800CBB60_main;
+void func_800146DC_main(s16, s32, s32);
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -78,7 +86,12 @@ void func_80105E60_pipe_cleaners(void) {
     omAddObj(110, 2, 0, -1, func_80105DF0_pipe_cleaners);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105E94_pipe_cleaners);
+void func_80105E94_pipe_cleaners(s32 index) {
+    s16 id = D_8010A830_pipe_cleaners[index];
+
+    func_8001C258_main(D_800CBB60_main[id].model, 4, 0);
+    func_800146DC_main(id, 1, 0);
+}
 
 void func_80105EF8_pipe_cleaners(void) {
 }
