@@ -2,9 +2,15 @@
 #include "ovl_81.h"
 
 typedef struct Name81Panel {
-    /* 0x00 */ char unk00[4];
+    /* 0x00 */ u8 flags;
+    /* 0x01 */ char unk01[3];
     /* 0x04 */ s16 group;
-    /* 0x06 */ char unk06[0x66];
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ s16 state;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ f32 x;
+    /* 0x10 */ f32 y;
+    /* 0x14 */ char unk14[0x58];
 } Name81Panel; // sizeof 0x6C
 extern Name81Panel D_80105630_name_81[];
 extern s32 D_80105444_name_81[];
@@ -80,7 +86,12 @@ void func_800F64FC_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6550_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6600_name_81);
+void func_800F6600_name_81(s32 index, s16 *x, s16 *y) {
+    Name81Panel *panel = &D_80105630_name_81[index];
+
+    *x = panel->x;
+    *y = panel->y;
+}
 
 void func_800F664C_name_81(s32 arg0, s32 row) {
     func_800F6550_name_81(arg0, D_801014E8_name_81[row * 2 + arg0].x, D_801014E8_name_81[row * 2 + arg0].y);
