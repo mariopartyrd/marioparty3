@@ -26,6 +26,12 @@ extern s32 D_8010AEC4_bounce_n_trounce;
 extern s16 D_8010AECC_bounce_n_trounce;
 void func_80105CBC_bounce_n_trounce(omObjData *);
 
+typedef struct BounceNTrounceWork {
+    /* 0x00 */ char unk00[0xE];
+    /* 0x0E */ s16 unk0E[4];
+} BounceNTrounceWork;
+extern omObjData **D_8010AEDC_bounce_n_trounce;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801059A0_bounce_n_trounce);
 
 void func_80105C84_bounce_n_trounce(omObjData *obj) {
@@ -96,7 +102,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801085EC_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108940_bounce_n_trounce);
+void func_80108940_bounce_n_trounce(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        BounceNTrounceWork *work = D_8010AEDC_bounce_n_trounce[i]->data;
+
+        for (j = 0; j < 4; j++) {
+            work->unk0E[j] = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108994_bounce_n_trounce);
 
