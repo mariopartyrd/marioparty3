@@ -390,7 +390,27 @@ void func_800185A4_main(Mtx *mtx, f32 angle) {
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001866C_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018978_main);
+void func_80018978_main(f32 mtx[4][4], f32 x, f32 y, f32 z) {
+    f32 sx, cx;
+    f32 sy, cy;
+    f32 sz, cz;
+
+    sincosdf(x, &sx, &cx);
+    sincosdf(y, &sy, &cy);
+    sincosdf(z, &sz, &cz);
+    mtx[0][0] = cy * cz + sx * sy * sz;
+    mtx[1][0] = -cx * sz;
+    mtx[2][0] = cz * sy + cy * sx * sz;
+    mtx[0][1] = cz * sx * sy + cy * sz;
+    mtx[1][1] = cx * cz;
+    mtx[2][1] = -cy * cz * sx + sy * sz;
+    mtx[0][2] = -cx * sy;
+    mtx[1][2] = sx;
+    mtx[2][2] = cx * cy;
+    mtx[0][3] = mtx[1][3] = mtx[2][3] = 0.0f;
+    mtx[3][0] = mtx[3][1] = mtx[3][2] = 0.0f;
+    mtx[3][3] = 1.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018ACC_main);
 
