@@ -18,6 +18,8 @@ extern u8 D_800D2008_main;
 
 void func_800E4BA4_minigame(u8);
 
+void func_8010C2DC_log_jam(f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
@@ -181,7 +183,9 @@ f32 func_8010C49C_log_jam(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C4B4_log_jam);
+void func_8010C4B4_log_jam(f32 a, f32 b, f32 c) {
+    func_8010C2DC_log_jam(c, b, __builtin_fabsf(func_8010C1D8_log_jam(c, b) * a));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C514_log_jam);
 
