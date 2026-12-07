@@ -679,7 +679,46 @@ void func_8001E500_main(s16 arg0, char *arg1, char *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001E65C_main);
+void func_8001E65C_main(s16 arg0, f32 du, f32 dv, s32 w, s32 h) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    Vtx_t *src;
+    Vtx_t *dst;
+    u16 u;
+    u16 v;
+    u16 ws;
+    u16 hs;
+    s16 i;
+    s16 n;
+
+    if (hmf == NULL) {
+        return;
+    }
+    src = hmf->unk40;
+    dst = &hmf->unk44[D_800D2008_main]->v;
+    n = (u16)hmf->unk18;
+    ws = w << 5;
+    hs = h << 5;
+    u = du * 32.0f;
+    v = dv * 32.0f;
+    if (du < 0.0f) {
+        du = -du;
+    }
+    if (dv < 0.0f) {
+        dv = -dv;
+    }
+    if (du * 32.0f > ws) {
+        u %= ws;
+    }
+    if (dv * 32.0f > hs) {
+        v %= hs;
+    }
+    for (i = 0; i < n; i++) {
+        dst->tc[0] = u + src->tc[0];
+        dst->tc[1] = v + src->tc[1];
+        src++;
+        dst++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001E888_main);
 
