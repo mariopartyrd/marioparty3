@@ -1,7 +1,14 @@
 #include "common.h"
 #include "PR/sndp.h"
 
-INCLUDE_ASM("asm/nonmatchings/70470", func_8006F870_main);
+void func_8006F870_main(ALPlayer *client) {
+    OSIntMask mask = osSetIntMask(OS_IM_NONE);
+
+    client->samplesLeft = D_800A2884_main->curSamples;
+    client->next = D_800A2884_main->head;
+    D_800A2884_main->head = client;
+    osSetIntMask(mask);
+}
 
 INCLUDE_ASM("asm/nonmatchings/70470", func_8006F8BC_main);
 
