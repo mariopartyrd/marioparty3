@@ -801,7 +801,9 @@ void func_80110D94_option(s32 arg0, f32 speed) {
     func_8001C92C_main(D_80114F70_option[arg0].unk_00, speed);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110DCC_option);
+void func_80110DCC_option(s32 index, s32 frame) {
+    func_8001C6A8_main(D_80114F70_option[index].unk_00, (u32)frame);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110E30_option);
 
