@@ -38,7 +38,7 @@ typedef struct StardustUnk {
     /* 0x08 */ char unk_08[0x1C];
     /* 0x24 */ void *unk_24;
 } StardustUnk;
-extern void *D_80114B18_stardust_battle;
+extern omObjData *D_80114B18_stardust_battle;
 StardustUnk *func_80111FEC_stardust_battle(void *);
 
 void func_8010C1F8_stardust_battle(s32, s32, s32, s32);
@@ -183,7 +183,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C1F8_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C2CC_stardust_battle);
+void func_8010C2CC_stardust_battle(f32 value) {
+    omObjData *obj = D_80114B18_stardust_battle;
+    HmfModel *model;
+
+    if (obj != NULL) {
+        func_80111FEC_stardust_battle(obj);
+        model = &HmfModelData[obj->model[0]];
+        model->unk44 = value;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C32C_stardust_battle);
 
