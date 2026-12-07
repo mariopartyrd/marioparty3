@@ -2,11 +2,6 @@
 
 void func_80089980_main(Mtx *, Mtx *);
 
-typedef struct {
-    /* 0x00 */ u16 intPart[4][4];
-    /* 0x20 */ u16 fracPart[4][4];
-} MtxHalves8D8C0;
-
 void func_8008CCC0_main(f32 a[4][4], f32 b[4][4], f32 res[4][4]) {
     s32 i, j;
     f32 temp[4][4];
@@ -124,6 +119,28 @@ void func_8008D070_main(Mtx *m, Mtx *n, Mtx *res) {
     func_800898F0_main((Mtx *)m1, res);
 }
 
-INCLUDE_ASM("asm/nonmatchings/8D8C0", func_8008D130_main);
+void func_8008D130_main(f32 a[4][4], f32 b[4][4], f32 res[4][4]) {
+    s32 i, j;
+    f32 temp[4][4];
+    f32 w;
+    f32 *t;
+    f32 *row;
+
+    for (i = 0; i < 4; i++) {
+        j = 0;
+        t = temp[i];
+        row = a[i];
+        w = row[3];
+        for (; j < 3; j++) {
+            t[j] = row[j] + w * b[3][j];
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            res[i][j] = temp[i][j];
+        }
+        res[i][3] = a[i][3];
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/8D8C0", func_8008D1F0_main);
