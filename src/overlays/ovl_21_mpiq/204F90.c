@@ -39,6 +39,14 @@ void func_8001C258_main(s16, s32, s32);
 
 s32 print8(u16 x, u16 y, char *src);
 
+typedef struct MpiqPlayerWork {
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ s32 unk38;
+    /* 0x3C */ u32 flags;
+    /* 0x40 */ s32 unk40;
+} MpiqPlayerWork;
+extern omObjData *D_8010CAD8_mpiq[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -178,7 +186,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108178_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108494_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801085F4_mpiq);
+void func_801085F4_mpiq(s32 player) {
+    MpiqPlayerWork *work = D_8010CAD8_mpiq[player]->data;
+
+    work->flags |= 1;
+    work->unk40 = player;
+    func_8001C258_main(D_8010CAD8_mpiq[player]->model[work->unk38 + 1], 4, 0);
+    func_8004AC5C_main(0x410, player);
+    omVibrate(player, 10, 0, 10);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108688_mpiq);
 
