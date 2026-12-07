@@ -200,6 +200,7 @@ build/src/overlays/ovl_80_shared_board/ECA50.c.o: CFLAGS = -G0 -mips3 -mgp32 -mf
 #
 # by stripping the blank newline, this will cause functions with nop issues to match
 NOP_OBJECTS := \
+	build/src/overlays/ovl_21_mpiq/204F90.c.o \
 	build/src/overlays/ovl_10_cosmic_coaster/18ABD0.c.o \
 	build/src/overlays/minigame/B7600.c.o \
 	build/src/overlays/minigame/BC7A0.c.o \

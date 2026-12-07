@@ -16,6 +16,9 @@ void func_80105E14_mpiq(s32, s32);
 
 void func_80107168_mpiq(omObjData *);
 
+extern s32 D_8010CA90_mpiq[];
+extern s32 D_8010CAA0_mpiq[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -96,7 +99,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010720C_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010747C_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107558_mpiq);
+void func_80107558_mpiq(s32 index, s32 value) {
+    D_8010CAA0_mpiq[index] = value;
+    D_8010CA90_mpiq[index] |= 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107584_mpiq);
 
