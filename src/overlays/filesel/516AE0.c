@@ -384,7 +384,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801068B0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106950_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801069D8_filesel);
+void func_801069D8_filesel(s32 index, s32 motion, s16 attr) {
+    s16 model = func_8010642C_filesel(index);
+    s16 motionId = func_80106450_filesel(motion);
+
+    func_8001F304_main(model, motionId);
+    func_8001C814_main(model, -1, attr);
+}
 
 void func_80106A48_filesel(s32 fileId) {
     D_80114150_filesel = func_8000B838_main(fileId);
