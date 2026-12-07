@@ -125,7 +125,47 @@ INCLUDE_ASM("asm/nonmatchings/window", func_8005B040_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005B238_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005B43C_main);
+s16 func_8005B614_main(s32 arg0);
+void func_8005CF94_main(s16 win);
+
+void func_8005B43C_main(s16 win, s32 mess, s16 x, s16 y) {
+    TextWindow *window = &D_800CC69C_main[win];
+    s16 width;
+
+    if (window->unkD0 != NULL && window->unkD4 != 0) {
+        func_800365E8_main(window->unkD0);
+    }
+    if (window->unk20 == 2) {
+        func_8005CF94_main(win);
+    }
+    window->unk5C = 1;
+    if ((u32)mess > 0x80000000) {
+        window->unkD4 = 0;
+        window->unkCC = (u8 *)mess;
+    } else {
+        window->unkD4 = 1;
+        window->unkCC = window->unkD0 = func_800364DC_main(mess);
+    }
+    if (x >= 0) {
+        window->unk54 = x;
+    } else if (x == -2) {
+        if (window->unk_38 & 0x40000) {
+            func_80060848_main();
+        }
+        width = func_8005B614_main((s32)window->unkCC);
+        D_800CD2A4_main = 0;
+        window->unk54 = (window->unk40 - width) / 2;
+        window->unk_38 |= 0x800;
+    }
+    if (y >= 0) {
+        window->unk56 = y;
+    } else if (y == -2) {
+        window->unk56 = (window->unk42 - 0xC) / 2;
+        window->unk_38 |= 0x1000;
+    }
+    window->unk20 = 1;
+    window->unk_30 = 0;
+}
 
 s16 func_8005B5EC_main(u8 *str) {
     s32 len;
