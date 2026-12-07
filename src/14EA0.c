@@ -166,7 +166,36 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_80016784_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800168A8_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_800169E0_main);
+typedef struct UnkStruct_80016784 {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+} UnkStruct_80016784; // size: 0xC
+
+extern void *D_800D1358_main;
+extern void *D_800D04B4_main;
+extern s16 D_800CD1B0_main;
+extern f32 D_800D5A00_main[][4][4];
+extern s16 D_800D138A_main;
+void func_8002DFF8_main(HmfData *, f32, D_800CCF58_main_Struct *, s32);
+void func_80016C2C_main(HmfData *, s32, s16);
+
+void func_800169E0_main(s16 arg0, s16 arg1, UnkStruct_80016784 *arg2, s16 arg3) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    D_800CCF58_main_Struct *s = &D_800CCF58_main[HmfModelData[arg0].unk02];
+    s16 i;
+
+    D_800D1358_main = arg2->unk08;
+    D_800D04B4_main = arg2->unk04;
+    D_800CD1B0_main = 0;
+    guMtxIdentF(D_800D5A00_main[0]);
+    for (i = 0; i < s->unk02; i += arg1) {
+        func_8002DFF8_main(hmf, i, s, 1);
+        D_800D138A_main = 0;
+        func_80016C2C_main(hmf, 0, arg3);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80016B00_main);
 

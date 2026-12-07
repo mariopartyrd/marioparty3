@@ -98,7 +98,8 @@ typedef struct {
     /* 0x10 */ s16 unk10;
     /* 0x12 */ s16 unk12;  // Changed from char[2] since it's used as s16
     /* 0x14 */ s16 unk14;
-    /* 0x16 */ char unk16[4];
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ char unk18[2];
     /* 0x1A */ u16 unk1A;
     /* 0x1C */ char unk1C[2];
     /* 0x1E */ s16 unk1E;
