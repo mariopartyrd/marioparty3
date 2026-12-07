@@ -56,6 +56,9 @@ extern void (*D_8010DDEC_inst)(void);
 void func_801098D8_inst(void);
 void func_8010C8D0_inst(void);
 
+extern Vec D_8010D450_inst;
+extern Vec D_8010D480_inst;
+
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
     s16 var_a1 = 0;
@@ -201,7 +204,17 @@ void func_8010674C_inst(omObjData *obj) {
     Hu3DCamUpdateMtx(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801067CC_inst);
+void func_801067CC_inst(void) {
+    D_8010D418_inst.x = D_8010D450_inst.x;
+    D_8010D418_inst.y = D_8010D450_inst.y;
+    D_8010D418_inst.z = D_8010D450_inst.z;
+    D_8010D424_inst.x = D_8010D480_inst.x;
+    D_8010D424_inst.y = D_8010D480_inst.y;
+    D_8010D424_inst.z = D_8010D480_inst.z;
+    D_8010D430_inst.x = 0.0f;
+    D_8010D430_inst.y = 1.0f;
+    D_8010D430_inst.z = -1e-6f;
+}
 
 void func_80106850_inst(Vec *arg0, Vec *arg1) {
     D_8010D414_inst = 90.0f - atan2df(arg0->y - arg1->y, arg0->z - arg1->z);
