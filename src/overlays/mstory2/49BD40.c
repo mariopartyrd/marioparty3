@@ -147,6 +147,11 @@ extern MStory2ObjCtl D_8011CA38_mstory2;
 void func_8011AC10_mstory2(omObjData *);
 void func_8011AC08_mstory2(void);
 
+extern s16 D_8011B948_mstory2;
+extern s16 D_8011C640_mstory2;
+void func_800E989C_minigame(void);
+void func_80050064_main(s32);
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -190,7 +195,20 @@ void func_80105EB4_mstory2(void) {
     D_8011B946_mstory2 = 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80105EC4_mstory2);
+void func_80105EC4_mstory2(void) {
+    if (WipeStatGet() != 1) {
+        osViBlack(0);
+        func_8005F524_main();
+        if (D_8011B948_mstory2 == 0) {
+            if (D_8011C640_mstory2 != 0) {
+                func_80050064_main(1);
+            }
+            omOvlReturnEx(1);
+        } else if (D_8011B948_mstory2 == 1) {
+            func_800E989C_minigame();
+        }
+    }
+}
 
 void func_80105F4C_mstory2(omObjData *obj) {
     WipeCreateOut(2, 20);
