@@ -314,6 +314,12 @@ extern Unk3 *D_8012079C_w05;
 void MBHelpWinKill(Unk3 *arg0);
 extern s16 mbCameraBtnF;
 
+extern const u8 D_80120620_w05[];
+s32 func_800EDC40_shared_board(void);
+extern GW_PLAYER GwPlayer[5]; // 5 players due to remnants of mp2's bowser bomb
+extern GW_SYSTEM GwSystem;
+extern s16 mbDlgWinId;
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1004,7 +1010,60 @@ void func_801096CC_w05(void) {
 void func_801096D4_w05(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801096DC_w05);
+s32 func_801096DC_w05(s32 arg0, s32 arg1) {
+    s32 var_s2 = 0;
+    s16 sp18[MB_MAX_PLAYERS];
+    u8 sp20[MB_MAX_PLAYERS];
+    s32 i;
+    s32 j;
+
+    *(Unk4Bytes *)sp20 = *(Unk4Bytes *)D_80120620_w05;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (i == GwSystem.current_player_index) {
+            if (GwPlayer[i].stat & 1) {
+                switch (arg0) {
+                    case 0:
+                        var_s2 = func_800EF0D8_shared_board(0) + 1;
+                        break;
+                    case 1:
+                        var_s2 = func_800EF0D8_shared_board(1) + 1;
+                        break;
+                    case 2:
+                        var_s2 = arg1 + 1;
+                        break;
+                    default:
+                        var_s2 = MBComTreeExec((void *)arg0) + 1;
+                        break;
+                }
+                sp18[GwPlayer[i].pad] = 0x400;
+            } else {
+                func_8005FE54_main(mbDlgWinId, sp20[GwPlayer[i].pad]);
+                sp18[GwPlayer[i].pad] = -1;
+            }
+        } else {
+            sp18[GwPlayer[i].pad] = 0;
+        }
+    }
+
+    if (var_s2 != 0) {
+        func_8005B63C_main(mbDlgWinId, 2, 2);
+        for (j = 0; var_s2 != 0; j++) {
+            if (--var_s2 == 0) {
+                sp18[GwPlayer[GwSystem.current_player_index].pad] = -0x8000;
+            }
+            if (j == 0) {
+                func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], func_800EDC40_shared_board());
+            } else {
+                func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], 5);
+            }
+        }
+    } else {
+        func_8005F744_main(sp18[0], sp18[1], sp18[2], sp18[3]);
+    }
+
+    return func_8005E1D8_main(mbDlgWinId, 0, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80109960_w05);
 
