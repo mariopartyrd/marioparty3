@@ -24,6 +24,9 @@ extern s16 D_80115CA8_mstory1;
 extern s16 D_80115CA6_mstory1;
 extern void (*D_80115B8C_mstory1)(void);
 
+extern s32 D_80114BC0_mstory1;
+extern omObjData *D_80115C00_mstory1;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_80110500_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_80110804_mstory1);
@@ -241,7 +244,26 @@ void func_80114050_mstory1(omObjData *arg0) {
     D_80115C04_mstory1 = func_80111218_mstory1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_80114084_mstory1);
+void func_80114084_mstory1(void) {
+    f32 angle = 0.0f;
+    s16 model;
+    Vec pos;
+    f32 y;
+
+    if (D_80114BC0_mstory1 != 0) {
+        model = D_80115C00_mstory1->model[1];
+        pos.y = HmfModelData[model].pos.y;
+        while (TRUE) {
+            pos.x = HmfModelData[model].pos.x;
+            pos.z = HmfModelData[model].pos.z;
+            y = sindf(angle) * 25.0f + 25.0f;
+            angle += 2.0f;
+            angle = (angle >= 360.0f) ? angle - 360.0f : angle;
+            Hu3DModelPosSet(model, pos.x, y + pos.y, pos.z);
+            HuPrcVSleep();
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_801141B0_mstory1);
 
