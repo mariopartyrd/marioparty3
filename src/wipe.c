@@ -171,7 +171,19 @@ s32 func_80062584_main(Gfx **dl) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_8006265C_main);
+void func_8006265C_main(Gfx **dl, s32 img) {
+    s16 y;
+    s16 x;
+
+    gDPSetColorImage((*dl)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 320, img);
+    for (y = 0; y < 240; y += 16) {
+        for (x = 0; x < 320; x += 64) {
+            func_800341D0_main(dl, (x + y * 320) * 2 + 0x02000000, 0, 2, 320, 240, 0, 0, 64, 16, 0, 2, 2, 0, 0, 0, 0);
+            gSPTextureRectangle((*dl)++, x << 2, y << 2, (x + 64) << 2, (y + 16) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+        }
+    }
+    gDPSetColorImage((*dl)++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 320, 0x02000000);
+}
 
 void func_80062844_main(Gfx **dl) {
     gSPDisplayList((*dl)++, D_800A26D8_main);
