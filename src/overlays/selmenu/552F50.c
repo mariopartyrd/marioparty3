@@ -2,6 +2,13 @@
 
 void func_80107DFC_selmenu(omObjData *);
 
+typedef struct SelmenuSe {
+    /* 0x00 */ s16 seNo;
+    /* 0x02 */ s8 unk02;
+    /* 0x03 */ s8 pitch;
+} SelmenuSe;
+extern SelmenuSe D_80109740_selmenu[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_801059A0_selmenu);
 
 void func_80105F30_selmenu(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
@@ -31,7 +38,9 @@ void func_80107DEC_selmenu(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80107DFC_selmenu);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_801087C8_selmenu);
+void func_801087C8_selmenu(u16 index) {
+    func_8004AAD0_main(HuAudFXPlay(D_80109740_selmenu[index].seNo), D_80109740_selmenu[index].pitch);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108814_selmenu);
 
