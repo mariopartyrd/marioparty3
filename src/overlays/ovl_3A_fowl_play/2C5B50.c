@@ -109,7 +109,9 @@ u32 func_8010A9A0_fowl_play(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010A9EC_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AA64_fowl_play);
+f32 func_8010AA64_fowl_play(Vec *a, Vec *b) {
+    return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AAB8_fowl_play);
 
