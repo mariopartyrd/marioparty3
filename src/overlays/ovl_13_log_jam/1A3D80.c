@@ -135,7 +135,15 @@ s16 func_80109A7C_log_jam(s16 row, s16 col) {
     return Hu3DModelLink(D_8010E5C8_log_jam[row * 3 + col]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109AD8_log_jam);
+void func_80109AD8_log_jam(void) {
+    s32 i;
+
+    for (i = 0; i < 9; i++) {
+        func_8001ACDC_main(D_8010E5C8_log_jam[i]);
+    }
+    HuMemFree(D_8010E5C8_log_jam);
+    D_8010E5C8_log_jam = NULL;
+}
 
 void func_80109B34_log_jam(void) {
     omObjData *obj = omAddObj(1, 16, 0, -1, func_80109B8C_log_jam);
