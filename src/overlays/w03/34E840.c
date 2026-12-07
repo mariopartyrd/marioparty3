@@ -299,6 +299,9 @@ extern Process *D_8011EAE8_w03[8];
 
 extern s16 D_8011C358_w03[];
 
+extern Object *D_8011EB34_w03;
+extern Object *D_8011EB38_w03;
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2441,7 +2444,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80118E3C_w03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80118F64_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011908C_w03);
+void func_8011908C_w03(void) {
+    Object *obj;
+
+    obj = MBModelCreate(0x4A, NULL);
+    D_8011EB34_w03 = obj;
+    MBModelTempAllocFree(obj);
+    HuVecCopy3F(&obj->coords, &MBMasuGet(0x85)->coords);
+    obj = MBModelCreate(0x4B, NULL);
+    D_8011EB38_w03 = obj;
+    MBModelTempAllocFree(obj);
+    HuVecCopy3F(&obj->coords, &MBMasuGet(0x87)->coords);
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80119120_w03);
 
