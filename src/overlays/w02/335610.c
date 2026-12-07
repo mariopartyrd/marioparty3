@@ -807,7 +807,16 @@ void func_80107BFC_w02(s16 arg0) {
     func_800D771C_shared_board(0xB, obj, D_8011C704_w02[arg0][0], D_8011C704_w02[arg0][1]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107D24_w02);
+void func_80107D24_w02(void) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (D_8011EBF8_w02[i] != NULL) {
+            omDelPrcObj(D_8011EBF8_w02[i]);
+            D_8011EBF8_w02[i] = NULL;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107D88_w02);
 
