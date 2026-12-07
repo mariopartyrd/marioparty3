@@ -2,6 +2,19 @@
 
 extern s8 D_8010C4E9_the_beat_goes_on;
 
+typedef struct BeatGoesOnWork {
+    /* 0x00 */ char unk00[0x16];
+    /* 0x16 */ u8 unk16;
+    /* 0x17 */ u8 unk17;
+    /* 0x18 */ u8 unk18;
+    /* 0x19 */ u8 unk19;
+    /* 0x1A */ u8 unk1A[16];
+    /* 0x2A */ u8 unk2A[16];
+    /* 0x3A */ u8 unk3A[16];
+    /* 0x4A */ u8 unk4A[16];
+} BeatGoesOnWork;
+extern omObjData *D_8010C4E4_the_beat_goes_on;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801059A0_the_beat_goes_on);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80105C68_the_beat_goes_on);
@@ -85,6 +98,19 @@ void func_8010C0F4_the_beat_goes_on(s16 *pos) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010C14C_the_beat_goes_on);
+void func_8010C14C_the_beat_goes_on(void) {
+    BeatGoesOnWork *work = D_8010C4E4_the_beat_goes_on->data;
+    s32 i;
+
+    work->unk16 = work->unk17 = work->unk18 = work->unk19 = 0;
+    for (i = 0; i < 16; i++) {
+        if (i < 15) {
+            work->unk1A[i] = 0;
+        }
+        work->unk2A[i] = 0;
+        work->unk3A[i] = 0;
+        work->unk4A[i] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010C1A4_the_beat_goes_on);
