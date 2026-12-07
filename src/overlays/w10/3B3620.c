@@ -220,7 +220,15 @@ void func_80106FE0_w10(W10WindowArgs *args) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107028_w10);
+void func_80107028_w10(W10WindowArgs *args, s32 mesNo) {
+    func_8005FE54_main(args->window, 15);
+    func_8005F744_main(-1, -1, -1, -1);
+    func_8005B43C_main(args->window, mesNo, -1, -1);
+    while (func_8005E0C0_main(args->window) != 0) {
+        HuPrcVSleep();
+    }
+    func_8005F904_main();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801070B8_w10);
 
