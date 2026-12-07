@@ -8,6 +8,18 @@ extern f32 D_8010A680_locked_out[4][4];
 extern f32 D_8010A6C0_locked_out[4][4];
 void func_80105CB4_locked_out(f32 (*)[4], f32 (*)[4]);
 
+typedef struct LockedOutBlock {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ u8 active;
+    /* 0x0D */ u8 unk0D;
+    /* 0x0E */ u8 model;
+    /* 0x0F */ char unk0F[5];
+} LockedOutBlock; // sizeof 0x14
+extern LockedOutBlock D_8010A638_locked_out[];
+extern D_800CCF58_main_Struct *D_800CCF58_main;
+f32 func_80109DBC_locked_out(f32, f32);
+f32 func_80109E34_locked_out(Vec *, Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801059A0_locked_out);
 
 void func_80105B38_locked_out(omObjData *obj) {
@@ -48,7 +60,32 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106424_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801064E0_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106FBC_locked_out);
+void func_80106FBC_locked_out(omObjData *obj) {
+    Vec pos;
+    LockedOutBlock *block;
+    f32 radius;
+    f32 angle;
+    f32 size;
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        block = &D_8010A638_locked_out[i];
+        if (!block->active) {
+            continue;
+        }
+        size = D_800CCF58_main[HmfModelData[block->model].unk02].unk02;
+        radius = HmfModelData[block->model].unk40 * 175.0 / size + 50.0;
+        pos.x = block->pos.x - 86.5;
+        pos.y = block->pos.y;
+        pos.z = block->pos.z;
+        if (radius < func_80109E34_locked_out(&pos, &obj->trans)) {
+            continue;
+        }
+        angle = func_80109DBC_locked_out(pos.x - obj->trans.x, pos.z - obj->trans.z);
+        obj->trans.x = pos.x - radius * sindf(angle);
+        obj->trans.z = pos.z - radius * cosdf(angle);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_8010713C_locked_out);
 
