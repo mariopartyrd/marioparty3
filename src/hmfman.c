@@ -649,7 +649,53 @@ void func_8001D558_main(s16 arg0, f32 arg1, f32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001D638_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001D874_main);
+typedef struct {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ s16 unk04[4];
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+} UnkHmfVtxGroup; // size: 0x18
+
+void func_8001D874_main(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4) {
+    UnkHmfVtxGroup *grp = (UnkHmfVtxGroup *)hmf->unkB0 + (u16)arg3;
+    Vtx_t *src;
+    Vtx_t *dst;
+    f32 scale = 1.0f - arg1;
+    s16 cx;
+    s16 cy;
+    s16 cz;
+    s16 ox;
+    s16 oy;
+    s16 oz;
+    s16 n;
+    s16 idx;
+    s16 *p;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < arg4; i++) {
+        cx = grp->unk0C;
+        cy = grp->unk10;
+        cz = grp->unk14;
+        ox = cx * arg2;
+        oy = cy * arg2;
+        oz = cz * arg2;
+        n = grp->unk00 & 0x7F;
+        p = grp->unk04;
+        for (j = 0; j < n; j++) {
+            idx = *p;
+            src = (Vtx_t *)hmf->unk40 + idx;
+            dst = &hmf->unk44[D_800D2008_main][idx].v;
+            dst->ob[0] = (src->ob[0] - cx) * scale + ox;
+            dst->ob[1] = (src->ob[1] - cy) * scale + oy;
+            dst->ob[2] = (src->ob[2] - cz) * scale + oz;
+            p++;
+        }
+        grp++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001DACC_main);
 
