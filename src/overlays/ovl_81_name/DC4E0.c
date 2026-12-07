@@ -37,6 +37,8 @@ extern Process *D_80105410_name_81;
 
 void func_800F7458_name_81(s32, f32, f32);
 
+extern s16 D_80105414_name_81[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4710_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4E90_name_81);
@@ -65,7 +67,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F5EB0_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6110_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6220_name_81);
+void func_800F6220_name_81(void) {
+    s16 *sprites = D_80105414_name_81;
+    s32 i;
+
+    HuSprKill(sprites[0]);
+    for (i = 0; i < 2; i++) {
+        HuSprKill(sprites[i + 1]);
+    }
+    HuSprKill(sprites[3]);
+    HuSprKill(sprites[5]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F628C_name_81);
 
