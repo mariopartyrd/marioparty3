@@ -62,6 +62,12 @@ void func_801082C4_stardust_battle(void);
 
 void func_80108120_stardust_battle(void);
 
+typedef struct StardustLight {
+    /* 0x00 */ s16 on;
+    /* 0x02 */ char unk02[0x26];
+} StardustLight;
+extern StardustLight *D_80114B5C_stardust_battle;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80105D18_stardust_battle);
@@ -415,7 +421,20 @@ void func_80110758_stardust_battle(f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80110780_stardust_battle);
+void func_80110780_stardust_battle(s16 count) {
+    StardustLight *light = D_80114B5C_stardust_battle;
+    s32 i;
+
+    if (light != NULL) {
+        for (i = 0; i < 16; i++, light++) {
+            if (i < count) {
+                light->on = 1;
+            } else {
+                light->on = 0;
+            }
+        }
+    }
+}
 
 void func_801107C4_stardust_battle(void) {
     if (D_80114B58_stardust_battle != NULL) {
