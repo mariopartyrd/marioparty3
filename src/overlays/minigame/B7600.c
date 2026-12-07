@@ -19,6 +19,8 @@ typedef struct MinigameE5848Work {
 s32 func_800E5798_minigame(omObjData *, u16);
 void func_800E58F8_minigame(omObjData *, s32, s32);
 
+s16 func_8000B13C_main(s32);
+
 s32 func_800E4A80_minigame(omObjData *arg0) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
 
@@ -125,7 +127,19 @@ void func_800E58F8_minigame(omObjData *obj, s32 a, s32 b) {
     entryB->unk04 = unk04;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5978_minigame);
+void func_800E5978_minigame(omObjData *obj, u16 index, s32 dataNum, s16 attr, u16 arg4) {
+    s16 motion = func_8000B13C_main(dataNum);
+    func_800E1BA8_minigame_ObjData *data;
+    func_800E1BA8_minigame_UnkE8_ObjData *entry;
+
+    if (motion >= 0) {
+        data = obj->data;
+        obj->motion[index] = motion;
+        entry = &data->unkE8[index];
+        entry->unk00 = attr;
+        entry->unk02 = arg4;
+    }
+}
 
 void func_800E5A00_minigame(omObjData *arg0, u16 arg1, s32 arg2, s32 arg3, u16 arg4) {
     func_800E1BA8_minigame_ObjData *temp_a1;
