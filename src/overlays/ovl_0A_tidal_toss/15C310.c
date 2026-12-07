@@ -74,7 +74,19 @@ void func_80106480_tidal_toss(omObjData *obj) {
     obj->func = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106514_tidal_toss);
+void func_80106514_tidal_toss(omObjData *obj) {
+    TidalTossWork *work = HuMemAllocTag(sizeof(TidalTossWork), 0x7918);
+
+    obj->data = work;
+    memset(work, 0, sizeof(TidalTossWork));
+    work->unk03 = 1;
+    work->unk04 = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.05f);
+    func_800E1310_minigame(obj, 20.0f);
+    func_800E1404_minigame(obj, -800.0f, 1380.0f);
+    obj->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801065AC_tidal_toss);
 
