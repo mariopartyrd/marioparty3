@@ -44,7 +44,7 @@ typedef struct StardustUnk {
     /* 0x6C */ void (*unk_6C)(void);
 } StardustUnk;
 extern omObjData *D_80114B18_stardust_battle;
-StardustUnk *func_80111FEC_stardust_battle(void *);
+StardustUnk *func_80111FEC_stardust_battle(omObjData *);
 
 void func_8010C1F8_stardust_battle(s32, s32, s32, s32);
 
@@ -67,6 +67,16 @@ typedef struct StardustLight {
     /* 0x02 */ char unk02[0x26];
 } StardustLight;
 extern StardustLight *D_80114B5C_stardust_battle;
+
+typedef union StardustWorkPtr {
+    struct {
+        u32 b0 : 8;
+        u32 b1 : 8;
+        u32 b2 : 8;
+        u32 b3 : 8;
+    } bytes;
+    StardustUnk *ptr;
+} StardustWorkPtr;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
@@ -522,7 +532,15 @@ void func_80111FC0_stardust_battle(omObjData *arg0, u32 color) {
     arg0->work[3] = color & 0xFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80111FEC_stardust_battle);
+StardustUnk *func_80111FEC_stardust_battle(omObjData *obj) {
+    StardustWorkPtr work;
+
+    work.bytes.b0 = obj->work[0];
+    work.bytes.b1 = obj->work[1];
+    work.bytes.b2 = obj->work[2];
+    work.bytes.b3 = obj->work[3];
+    return work.ptr;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80112040_stardust_battle);
 
