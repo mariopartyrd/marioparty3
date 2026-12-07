@@ -8,6 +8,8 @@ void func_8010B4A8_ridiculous_relay(omObjData *);
 
 void func_80012B14_main(s32, Vec *, f32 *);
 
+extern u16 D_800A1902_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_801059A0_ridiculous_relay);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_80105D40_ridiculous_relay);
@@ -106,4 +108,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_80110BF4_ridiculous_relay);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_80110C3C_ridiculous_relay);
+s16 func_80110C3C_ridiculous_relay(s16 seNo, s16 player) {
+    if (D_800A1902_main == 0) {
+        return 0;
+    }
+    if (seNo == 0) {
+        return 0;
+    }
+    return func_8004AC5C_main(seNo + GwPlayer[player].chr + 1, 0);
+}
