@@ -17,7 +17,7 @@ void func_8010D230_mstory5(void);
 extern s32 D_801151F0_mstory5;
 extern s32 D_80115238_mstory5;
 
-void func_8010E3F0_mstory5(s32, s32);
+void func_8010E3F0_mstory5(omObjData *arg0, omObjData *arg1);
 
 void func_80107080_mstory5(omObjData *, Vec *, s32);
 
@@ -74,6 +74,8 @@ extern f32 D_800CB890_main;
 extern Vec D_8011473C_mstory5;
 extern Vec D_80114748_mstory5;
 extern Vec D_80114754_mstory5;
+
+extern HmfModel *HmfModelData;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
@@ -514,7 +516,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010DE84_mstory5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010E1A0_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010E3F0_mstory5);
+void func_8010E3F0_mstory5(omObjData *arg0, omObjData *arg1) {
+    s16 models[2];
+    Vec pos[2];
+    Vec rot;
+    Vec diff;
+    s32 i;
+
+    models[0] = arg0->model[1];
+    models[1] = arg1->model[1];
+    for (i = 0; i < 2; i++) {
+        pos[i].x = HmfModelData[models[i]].pos.x;
+        pos[i].y = HmfModelData[models[i]].pos.y;
+        pos[i].z = HmfModelData[models[i]].pos.z;
+    }
+    rot.x = HmfModelData[models[0]].rot.x;
+    rot.y = HmfModelData[models[0]].rot.y;
+    rot.z = HmfModelData[models[0]].rot.z;
+    diff.x = pos[1].x - pos[0].x;
+    diff.y = pos[1].y - pos[0].y;
+    diff.z = pos[1].z - pos[0].z;
+    rot.y = -(atan2df(diff.z, diff.x) - 90.0f);
+    Hu3DModelRotSet(models[0], rot.x, rot.y, rot.z);
+}
 
 void func_8010E538_mstory5(s32 arg0) {
     func_8010E3F0_mstory5(arg0, D_80115238_mstory5);
