@@ -44,7 +44,17 @@ void func_8010DE70_baby_bowser_broadside(void);
 
 void func_8010F878_baby_bowser_broadside(HuMtx4F);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109ED0_baby_bowser_broadside);
+extern void *D_8011001C_baby_bowser_broadside;
+
+void func_80109ED0_baby_bowser_broadside(void) {
+    D_80110018_baby_bowser_broadside = HuMemAllocTag(14 * sizeof(BabyBowserBroadsideSprite), 0x7918);
+    memset(D_80110018_baby_bowser_broadside, 0, 14 * sizeof(BabyBowserBroadsideSprite));
+    D_8011001C_baby_bowser_broadside = HuMemAllocTag(0x1C0, 0x7918);
+    memset(D_8011001C_baby_bowser_broadside, 0, 0x1C0);
+    D_80110010_baby_bowser_broadside = HuMemAllocTag(8 * sizeof(BroadsideEntry24), 0x7918);
+    memset(D_80110010_baby_bowser_broadside, 0, 8 * sizeof(BroadsideEntry24));
+    D_80110014_baby_bowser_broadside = HuMemAllocTag(7 * sizeof(BabyBowserBroadsideBuf), 0x7918);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109F64_baby_bowser_broadside);
 
