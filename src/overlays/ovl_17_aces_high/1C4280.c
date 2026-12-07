@@ -24,6 +24,10 @@ typedef struct AcesHighSprWork {
 } AcesHighSprWork;
 extern omObjData **D_8010DE68_aces_high;
 
+extern omObjData *D_8010DE80_aces_high;
+extern u16 D_8010DF20_aces_high;
+void func_8010CA6C_aces_high(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
 void func_80105E44_aces_high(omObjData *obj) {
@@ -146,7 +150,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010BF3C_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010C288_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010C9DC_aces_high);
+void func_8010C9DC_aces_high(void) {
+    omObjData *obj = omAddObj(30, 0, 0, -1, func_8010CA6C_aces_high);
+
+    D_8010DE80_aces_high = obj;
+    obj->work[0] = 1;
+    D_8010DF20_aces_high = InitEspriteSlot(func_8000B838_main(0x38001C), 0, 0);
+    func_8000BBD4_main(D_8010DF20_aces_high, 160, 120);
+    func_8000BCC8_main(D_8010DF20_aces_high, 0x8064);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CA6C_aces_high);
 
