@@ -44,7 +44,7 @@ void func_80030030_main(f32 arg0);
 void func_80089980_main(Mtx *, Mtx *);
 void func_80024DF0_main(s32, s16, Mtx *, Mtx *);
 s16 func_8002C834_main(HmfData *, const char *);
-void func_8002C960_main(HmfData *, s16, s32);
+void func_8002C960_main(HmfData *, s16, HmfData *);
 void func_8002FE08_main(s16, s16, s32, s16, s32, s32);
 s32 func_8002D2D8_main(void *, HmfData *);
 s32 func_8002D3D0_main(s32 arg0, u8 *data, s16 slot);
@@ -392,7 +392,7 @@ s16 func_8002C834_main(HmfData *hmf, const char *name) {
     return i;
 }
 
-void func_8002C914_main(HmfData *hmf, const char *name, s32 arg2) {
+void func_8002C914_main(HmfData *hmf, const char *name, HmfData *arg2) {
     s16 index = func_8002C834_main(hmf, name);
 
     if (index != -1) {
@@ -400,7 +400,27 @@ void func_8002C914_main(HmfData *hmf, const char *name, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002C960_main);
+void func_8002C960_main(HmfData *hmf, s16 index, HmfData *other) {
+    s16 key = hmf->unk60[index].unk26;
+    s16 i;
+    s16 j;
+    HmfData_Unk68_Entry *entry;
+
+    for (i = 0; i < other->unk10; i++) {
+        if (other->unk60[i].unk26 == key && strcmp(other->unk60[i].unk00, hmf->unk60[index].unk00) == 0) {
+            break;
+        }
+    }
+    if (i != other->unk10) {
+        for (j = 0; j < hmf->unk64; j++) {
+            entry = &hmf->unk68[j];
+            if (entry->unk00 == index) {
+                entry->unk48 = other;
+                entry->unk00 = i;
+            }
+        }
+    }
+}
 
 void func_8002CAE4_main(UnkStruct_8002CAE4 *arg0) {
     if (arg0->unk14 != 0) {

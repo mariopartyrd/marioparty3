@@ -60,6 +60,13 @@ typedef struct {
     /* 0x58 */ f32 unk58[4][4];
 } HmfData_Unk80_Entry; // size: 0x98
 
+typedef struct {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[0x46];
+    /* 0x48 */ void *unk48;
+    /* 0x4C */ char unk4C[0x40];
+} HmfData_Unk68_Entry; // size: 0x8C
+
 // New struct for the array at unk84 (0x10 bytes per entry)
 typedef struct {
     u8 unk0[3];
@@ -124,7 +131,10 @@ typedef struct {
     /* 0x50 */ void* unk50;
     /* 0x54 */ char unk54[0xC];
     /* 0x60 */ HmfModelData_Unk64_Unk60_Struct* unk60;
-    /* 0x64 */ char unk64[0x1C];
+    /* 0x64 */ s16 unk64;
+    /* 0x66 */ char unk66[2];
+    /* 0x68 */ HmfData_Unk68_Entry* unk68;
+    /* 0x6C */ char unk6C[0x14];
     /* 0x80 */ HmfData_Unk80_Entry* unk80;
     /* 0x84 */ HmfData_Unk84_Entry* unk84;  // Array of entries
     /* 0x88 */ HmfData_Unk88_Entry* unk88;
