@@ -456,7 +456,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionEndCheck);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionSet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107048_opening);
+void func_80107048_opening(s32 fileId) {
+    D_801171B0_opening = func_8000B838_main(fileId);
+    D_801171B2_opening = InitEspriteSlot(D_801171B0_opening, 0, 0);
+    func_8000BC48_main(D_801171B2_opening, 0x4000);
+    func_8000BBD4_main(D_801171B2_opening, 160, 120);
+}
 
 void func_801070AC_opening(void) {
     func_8000C184_main(D_801171B2_opening);
