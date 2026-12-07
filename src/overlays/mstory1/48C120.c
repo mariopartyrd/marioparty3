@@ -68,6 +68,8 @@ extern Vec D_80114A8C_mstory1;
 extern Vec D_80114A98_mstory1;
 extern Vec D_80114AA4_mstory1;
 
+extern s32 D_801158B4_mstory1;
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48C120", D_80114C50_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105C90_mstory1);
@@ -145,7 +147,11 @@ void func_801068B0_mstory1(s16 model, s16 index, s16 motion) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80106984_mstory1);
+void func_80106984_mstory1(void) {
+    D_801158B0_mstory1 = func_80060880_main(160, 194, 20);
+    func_8005FE54_main(D_801158B0_mstory1, 1 << D_801158B4_mstory1);
+    func_8005B6BC_main(D_801158B0_mstory1, GwStory.unk1 + 0x1C00, 0);
+}
 
 void func_801069EC_mstory1(void) {
     func_8005D294_main(D_801158B0_mstory1);
