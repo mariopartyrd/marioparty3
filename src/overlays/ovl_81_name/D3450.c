@@ -71,7 +71,13 @@ void func_800EBB00_name_81(void);
 extern s32 D_801011E0_name_81[];
 void func_800EED30_name_81(s32 arg0);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB680_name_81);
+void func_800EB680_name_81(s16 playerNo, s16 spaceIdx, Vec *out) {
+    SpaceData *space = MBDMasuGet(spaceIdx);
+
+    out->x = space->coords.x;
+    out->y = space->coords.y;
+    out->z = space->coords.z;
+}
 
 void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
     func_800EB680_name_81(playerNo, spaceIdx, &GwPlayer[playerNo].player_obj->coords);
