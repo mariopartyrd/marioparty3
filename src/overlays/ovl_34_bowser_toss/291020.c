@@ -39,6 +39,16 @@ typedef struct BowserTossPlayer {
     /* 0x0C */ char unk0C[0x58];
 } BowserTossPlayer; // sizeof 0x64
 
+typedef union BowserTossColor {
+    struct {
+        u32 r : 8;
+        u32 g : 8;
+        u32 b : 8;
+        u32 a : 8;
+    } c;
+    u32 rgba;
+} BowserTossColor;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80105C80_bowser_toss);
@@ -271,7 +281,15 @@ void func_8010D960_bowser_toss(omObjData *arg0, u32 color) {
     arg0->work[3] = color & 0xFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010D98C_bowser_toss);
+u32 func_8010D98C_bowser_toss(omObjData *obj) {
+    BowserTossColor color;
+
+    color.c.r = obj->work[0];
+    color.c.g = obj->work[1];
+    color.c.b = obj->work[2];
+    color.c.a = obj->work[3];
+    return color.rgba;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010D9E0_bowser_toss);
 
