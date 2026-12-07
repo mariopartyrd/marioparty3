@@ -901,7 +901,11 @@ s16 func_80110B4C_mstory4(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110BB4_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110D5C_mstory4);
+void func_80110D5C_mstory4(omObjData *obj) {
+    HuPrcSleep(30);
+    func_80107480_mstory4(obj, -30.0f, -45.0f, 0.0f, 30);
+    D_801122BC_mstory4 = func_8010BAF0_mstory4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110DB0_mstory4);
 
