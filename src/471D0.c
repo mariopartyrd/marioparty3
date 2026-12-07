@@ -10,6 +10,7 @@ extern s16 D_800A1674_main[];
 extern s16 D_800A1680_main[];
 extern s16 D_800A168C_main[];
 extern s16 D_800A1698_main[];
+void func_8004DEC8_main(s16);
 void func_80046728_main(omObjData *);
 s16 func_8004DE24_main(s32, s32, s32, s32, s32);
 
@@ -41,6 +42,17 @@ void func_80046600_main(void) {
     D_800A1669_main = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/471D0", func_800466D8_main);
+void func_800466D8_main(void) {
+    omObjData *obj = D_800A1660_main;
+
+    if (obj != NULL) {
+        s16 *work = OM_GET_WORK_PTR(obj, s16);
+
+        func_8004DEC8_main(work[0]);
+        func_8004DEC8_main(work[4]);
+        omDelObj(D_800A1660_main);
+        D_800A1660_main = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/471D0", func_80046728_main);
