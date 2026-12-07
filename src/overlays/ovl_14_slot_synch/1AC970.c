@@ -67,6 +67,14 @@ void func_8010614C_slot_synch(void);
 void func_8010AF38_slot_synch(void);
 extern s32 D_8010DF44_slot_synch;
 
+typedef struct SlotSynchBuffer {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[2];
+    /* 0x06 */ s16 count;
+    /* 0x08 */ void *data;
+} SlotSynchBuffer; // sizeof 0xC
+extern SlotSynchBuffer D_8010DF70_slot_synch;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
 void func_80105B98_slot_synch(omObjData *obj) {
@@ -123,7 +131,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80107794_
 void func_80107A80_slot_synch(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80107A88_slot_synch);
+void func_80107A88_slot_synch(void) {
+    memset(&D_8010DF70_slot_synch, 0, sizeof(SlotSynchBuffer));
+    D_8010DF70_slot_synch.count = 0;
+    D_8010DF70_slot_synch.data = HuMemAllocTag(0x420, 31000);
+    memset(D_8010DF70_slot_synch.data, 0, 0x420);
+    D_8010DF70_slot_synch.obj = omAddObj(0x1C, 0, 0, -1, NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80107B00_slot_synch);
 
