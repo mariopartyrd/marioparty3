@@ -979,7 +979,17 @@ void func_801152A8_duel05(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_801152F4_duel05);
+void func_801152F4_duel05(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+
+    if ((player->rev & 1) && mbWalkNum != 0) {
+        if (GwSystem.boardData.halfWordBytes[(s16)MBDGetCurrentPlayerIndex()] == 0) {
+            func_800E9F4C_name_81(0x15, &player->nnlink, &player->nnidx);
+        } else {
+            func_800E9F4C_name_81(3, &player->nnlink, &player->nnidx);
+        }
+    }
+}
 
 void func_80115370_duel05(void) {
 }
