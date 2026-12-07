@@ -200,6 +200,8 @@ void func_801100F0_pump_pump_away(void);
 
 void func_80106724_pump_pump_away(omObjData *);
 
+void func_801068C8_pump_pump_away(omObjData *);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -303,7 +305,12 @@ void func_80106894_pump_pump_away(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801068C8_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801069D0_pump_pump_away);
+void func_801069D0_pump_pump_away(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x2E0004, 0x289);
+    obj->trans.x = obj->trans.y = 0.0f;
+    obj->trans.z = -1290.0f;
+    obj->func = func_801068C8_pump_pump_away;
+}
 
 void func_80106A38_pump_pump_away(void) {
     omAddObj(260, 1, 0, -1, func_801069D0_pump_pump_away);
