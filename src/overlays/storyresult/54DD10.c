@@ -17,6 +17,11 @@ extern u8 D_8010AB90_storyresult[];
 
 s16 func_80108AC0_storyresult(s32, s32, u8 *);
 
+typedef struct StoryResultPrcData {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 state;
+} StoryResultPrcData;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801059A0_storyresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105C30_storyresult);
@@ -149,7 +154,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A370_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A4A4_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A558_storyresult);
+s32 func_8010A558_storyresult(Process *process) {
+    StoryResultPrcData *data;
+    s32 result;
+
+    if (process == NULL) {
+        return 0;
+    }
+    data = process->user_data;
+    data->state = 0xFF;
+    while (data->state != 0) {
+        HuPrcVSleep();
+    }
+    result = omDelPrcObj(process);
+    HuMemFree(data);
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A5C4_storyresult);
 
