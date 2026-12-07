@@ -132,7 +132,17 @@ u32 func_80108F1C_crowd_cover(void) {
     return temp_v0 >> 0x10;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80108F74_crowd_cover);
+f32 func_80108F74_crowd_cover(f32 x, f32 z) {
+    f32 full = 360.0f;
+    f32 angle = atan2df(x, z);
+
+    if (angle < 0.0f) {
+        angle += full;
+    } else if (angle >= full) {
+        angle -= full;
+    }
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80108FDC_crowd_cover);
 
