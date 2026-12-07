@@ -71,6 +71,13 @@ void func_800EBB00_name_81(void);
 extern s32 D_801011E0_name_81[];
 void func_800EED30_name_81(s32 arg0);
 
+typedef struct NameEventArgs {
+    /* 0x00 */ s32 id;
+    /* 0x04 */ s32 arg;
+    /* 0x08 */ char unk08[8];
+} NameEventArgs;
+void func_800ED31C_name_81(void);
+
 void func_800EB680_name_81(s16 playerNo, s16 spaceIdx, Vec *out) {
     SpaceData *space = MBDMasuGet(spaceIdx);
 
@@ -382,7 +389,15 @@ void func_800ED31C_name_81(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ED4AC_name_81);
+Process *func_800ED4AC_name_81(s16 id, s32 arg) {
+    Process *process = omAddPrcObj(func_800ED31C_name_81, 0x4003, 0, 0x40);
+    NameEventArgs *args = HuMemMemoryAlloc(process->heap, sizeof(NameEventArgs));
+
+    process->user_data = args;
+    args->id = id;
+    args->arg = arg;
+    return process;
+}
 
 void func_800ED520_name_81(void) {
     Vec start;
