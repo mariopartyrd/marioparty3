@@ -125,6 +125,8 @@ typedef struct Duel10Actor {
 } Duel10Actor;
 void func_800EF800_name_81(Object *);
 
+GW_PLAYER *MBDGetPlayerStruct(s32);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -659,7 +661,17 @@ void func_801148D8_duel10(void) {
     mbItemBtnF = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80114940_duel10);
+s32 func_80114940_duel10(void) {
+    s32 current = GwSystem.current_player_index;
+    s32 other = (current + 1) & 1;
+    GW_PLAYER *player = MBDGetPlayerStruct(current);
+    GW_PLAYER *opponent = MBDGetPlayerStruct(other);
+
+    if (player->nlink == opponent->clink && player->nidx == opponent->cidx) {
+        return 0;
+    }
+    return -1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114BD8_duel10);
 
