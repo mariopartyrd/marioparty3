@@ -67,6 +67,14 @@ extern CurtainCallObjSlot D_8010CECC_curtain_call[];
 extern omObjData *D_8010B744_curtain_call;
 void func_801089FC_curtain_call(omObjData *);
 
+extern u8 D_8010CF32_curtain_call;
+extern s16 D_8010CE88_curtain_call;
+extern u8 D_8010CEFE_curtain_call;
+extern u8 D_8010CF00_curtain_call;
+void func_8010A734_curtain_call(void);
+void func_801084A0_curtain_call(void);
+void func_8010A948_curtain_call(omObjData *);
+
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
 }
@@ -296,7 +304,22 @@ void func_8010A8E8_curtain_call(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010A948_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010AD68_curtain_call);
+void func_8010AD68_curtain_call(omObjData *obj) {
+    D_8010CF32_curtain_call = 0;
+    D_8010CEC1_curtain_call = 20;
+    D_8010CE88_curtain_call = 0;
+    D_8010CEFE_curtain_call = 0;
+    D_8010CF34_curtain_call = NULL;
+    D_8010CF00_curtain_call = 0;
+    func_8010A734_curtain_call();
+    func_80106688_curtain_call();
+    func_801093C4_curtain_call();
+    func_801090FC_curtain_call();
+    func_801084A0_curtain_call();
+    func_80108E64_curtain_call();
+    WipeCreateIn(255, 16);
+    obj->func = func_8010A948_curtain_call;
+}
 
 void func_8010AE00_curtain_call(void) {
 }
