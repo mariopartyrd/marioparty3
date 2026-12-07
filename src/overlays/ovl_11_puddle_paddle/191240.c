@@ -66,6 +66,11 @@ typedef struct PuddlePaddleF410Arg {
 } PuddlePaddleF410Arg;
 void func_8010BAA8_puddle_paddle(s8);
 
+typedef struct PuddleExitWork {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s8 state;
+} PuddleExitWork;
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -139,7 +144,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801079
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107B2C_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107DB0_puddle_paddle);
+void func_80107DB0_puddle_paddle(omObjData *obj, PuddleExitWork *work) {
+    switch (work->state) {
+        case 0:
+            WipeCreateOut(0, 20);
+            work->state = 1;
+            break;
+        case 1:
+            if (WipeStatGet() == 0) {
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107E1C_puddle_paddle);
 
