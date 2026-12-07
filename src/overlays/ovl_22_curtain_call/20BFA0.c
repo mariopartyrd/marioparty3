@@ -56,6 +56,9 @@ void func_801062EC_curtain_call(void);
 
 extern s8 D_8010CEC1_curtain_call;
 
+extern u16 D_800D530C_main;
+void func_8010A7FC_curtain_call(omObjData *);
+
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
 }
@@ -253,7 +256,15 @@ void func_8010A7D8_curtain_call(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010A7FC_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010A8E8_curtain_call);
+void func_8010A8E8_curtain_call(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        func_8010644C_curtain_call();
+        WipeCreateOut(0, 20);
+        obj->func = func_8010A7FC_curtain_call;
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010A948_curtain_call);
 
