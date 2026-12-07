@@ -52,6 +52,18 @@ typedef struct MinigameE12B0Work {
 } MinigameE12B0Work;
 f32 func_800202A8_main(f32);
 
+typedef struct MinigameE13CCWork {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ char unk08[0xC];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[0x80];
+    /* 0x98 */ s32 unk98;
+    /* 0x9C */ char unk9C[4];
+    /* 0xA0 */ s32 unkA0;
+    /* 0xA4 */ Vec unkA4;
+} MinigameE13CCWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E123C_minigame);
@@ -145,7 +157,17 @@ void func_800E1370_minigame(omObjData *obj, u8 flags, f32 value) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E139C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E13CC_minigame);
+void func_800E13CC_minigame(omObjData *obj, s32 a, s32 b, s32 c, f32 x, f32 y, f32 z) {
+    MinigameE13CCWork *work = obj->data;
+
+    work->flags |= 0x10;
+    work->unk14 = a;
+    work->unk98 = b;
+    work->unkA0 = c;
+    work->unkA4.x = x;
+    work->unkA4.y = y;
+    work->unkA4.z = z;
+}
 
 void func_800E1404_minigame(omObjData *arg0, s32 arg1, f32 arg2) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
