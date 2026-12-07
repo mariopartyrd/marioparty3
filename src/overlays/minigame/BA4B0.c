@@ -10,6 +10,11 @@ typedef struct MinigamePrcWork {
     /* 0x04 */ s16 state;
 } MinigamePrcWork;
 
+typedef struct MinigameE8F78Data {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 state;
+} MinigameE8F78Data;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7930_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7A2C_minigame);
@@ -22,7 +27,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7F60_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E8EC4_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E8F78_minigame);
+s32 func_800E8F78_minigame(Process *process) {
+    MinigameE8F78Data *data;
+    s32 result;
+
+    if (process == NULL) {
+        return 0;
+    }
+    data = process->user_data;
+    data->state = 0xFF;
+    while (data->state != 0) {
+        HuPrcVSleep();
+    }
+    result = omDelPrcObj(process);
+    HuMemFree(data);
+    return result;
+}
 
 s16 func_800E8FE4_minigame(Process *arg0, s16 arg1) {
     func_800E8FE4_minigame_Work *work = arg0->user_data;
