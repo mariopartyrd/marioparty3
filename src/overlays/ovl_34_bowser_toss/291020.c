@@ -27,6 +27,12 @@ typedef struct BowserTossEntry {
 } BowserTossEntry;
 extern BowserTossEntry *D_8010FB74_bowser_toss;
 
+typedef struct BowserTossBuffers {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+} BowserTossBuffers;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80105C80_bowser_toss);
@@ -254,7 +260,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010D9E0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010DB9C_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010DDC4_bowser_toss);
+void func_8010DDC4_bowser_toss(BowserTossBuffers *buffers) {
+    HuMemFree(buffers->unk08);
+    HuMemFree(buffers->unk04);
+    HuMemFree(buffers);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010DDFC_bowser_toss);
 
