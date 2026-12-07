@@ -194,7 +194,13 @@ void func_8010731C_pipe_cleaners(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801073A4_pipe_cleaners);
+void func_801073A4_pipe_cleaners(omObjData *obj) {
+    s16 model = obj->model[0];
+
+    if (HmfModelData[model].unk40 == D_800CCF58_main[HmfModelData[model].unk02].unk02 - 2) {
+        func_8001C814_main(model, 1, 1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_8010742C_pipe_cleaners);
 
