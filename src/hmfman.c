@@ -70,7 +70,7 @@ extern s8 D_800CE1C6_main;
 extern u8 D_800CD280_main;
 extern s32 D_800D0444_main;
 extern u16 D_800D05A0_main[][128];
-extern s32 D_800D10F4_main;
+extern HuCamera *D_800D10F4_main;
 extern s32 D_800D1F70_main;
 extern s32 D_800D1FE8_main;
 extern u8 D_800D2008_main;
@@ -349,7 +349,7 @@ Gfx *func_8001BD24_main(Gfx *arg0, s16 arg1, u16 arg2) {
             arg0 = gMainGfxPos;
         }
         if (temp_s0->unk70 != NULL) {
-            temp_s0->unk70(&gMainGfxPos, D_800D0444_main, D_800D10F4_main);
+            temp_s0->unk70(&gMainGfxPos, D_800D0444_main, (s32)D_800D10F4_main);
         } else if (temp_s0->hmf->unk3C != NULL) {
             gSPDisplayList(gMainGfxPos++, temp_s0->hmf->unk3C);
         }
@@ -856,7 +856,7 @@ void func_8001F3A8_main(s16 arg0, s16 flags, s32 mask, s16 value) {
     }
 }
 
-void func_8001F450_main(s16 arg0, s16 arg1, s32 arg2) {
+void func_8001F450_main(s16 arg0, s16 arg1, f32 arg2) {
     HmfModel *model = &HmfModelData[arg0];
 
     model->unk09 = arg1;
@@ -869,7 +869,34 @@ void func_8001F450_main(s16 arg0, s16 arg1, s32 arg2) {
     model->unk18 |= 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F4BC_main);
+void func_8001F4BC_main(s16 arg0) {
+    HmfModel *model = &HmfModelData[arg0];
+    HmfData *hmf;
+    s16 i;
+    f32 dx, dy, dz;
+
+    dx = D_800D10F4_main->pos.x - model->pos.x;
+    dy = D_800D10F4_main->pos.y - model->pos.y;
+    dz = D_800D10F4_main->pos.z - model->pos.z;
+    if (model->unk14 < HuSqrtf(dx * dx + dy * dy + dz * dz)) {
+        hmf = model->unk6C;
+    } else {
+        hmf = HmfModelData[model->unk09].hmf;
+    }
+    if (hmf != model->hmf) {
+        model->hmf = hmf;
+        for (i = 0; i < 128; i++) {
+            if (HmfModelData[i].hmf == NULL && !(HmfModelData[i].unk18 & 4)) {
+                if (HmfModelData[i].unk18 & 0x4000) {
+                    if (model->hmf == HmfModelData[i].unk68 || HmfModelData[model->unk09].hmf == HmfModelData[i].unk68) {
+                        HmfModelData[i].unk68 = hmf;
+                    }
+                }
+            }
+        }
+    }
+    HmfModelData[model->unk09].unk18 |= 4;
+}
 
 s32 func_8001F668_main(s16 arg0) {
     HmfModel *temp_v0;

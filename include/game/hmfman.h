@@ -186,7 +186,7 @@ typedef struct HmfModel {
     /* 0x0E */ s16 unk0E;
     /* 0x10 */ s16 unk10;
     /* 0x12 */ char unk12[2];
-    /* 0x14 */ s32 unk14;
+    /* 0x14 */ f32 unk14;
     /* 0x18 */ s32 unk18;
     /* 0x1C */ Vec pos;
     /* 0x28 */ Vec rot;
