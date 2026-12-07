@@ -33,6 +33,13 @@ typedef struct BroadsideEntry24 {
 } BroadsideEntry24;
 extern BroadsideEntry24 *D_80110010_baby_bowser_broadside;
 
+typedef struct BroadsideTask {
+    /* 0x00 */ char unk00[0x40];
+    /* 0x40 */ void (*func)(void);
+} BroadsideTask;
+extern void *D_80110020_baby_bowser_broadside;
+void func_8010DE70_baby_bowser_broadside(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109ED0_baby_bowser_broadside);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109F64_baby_bowser_broadside);
@@ -136,7 +143,11 @@ void func_8010D590_baby_bowser_broadside(u16 modelId, HuSprite_Unk84_Struct *arg
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010D6C4_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DAE8_baby_bowser_broadside);
+void func_8010DAE8_baby_bowser_broadside(s32 arg0, BroadsideTask *task) {
+    D_80110020_baby_bowser_broadside = HuMemAllocTag(0xAB0, 31000);
+    memset(D_80110020_baby_bowser_broadside, 0, 0xAB0);
+    task->func = func_8010DE70_baby_bowser_broadside;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DB38_baby_bowser_broadside);
 
