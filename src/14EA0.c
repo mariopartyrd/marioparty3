@@ -56,6 +56,8 @@ extern f32 D_800D5A00_main[][4][4];
 extern s16 D_800D138A_main;
 void func_8002DFF8_main(HmfData *, f32, D_800CCF58_main_Struct *, s32);
 void func_80016C2C_main(HmfData *, s32, s16);
+void func_800169E0_main(s16, s16, UnkStruct_80016784 *, s16);
+s32 func_8002C834_main(HmfData *, s32);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800142A0_main);
 
@@ -180,7 +182,19 @@ void func_800166D0_main(void) {
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80016784_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_800168A8_main);
+UnkStruct_80016784 *func_800168A8_main(s16 arg0, s16 arg1, s32 arg2) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    D_800CCF58_main_Struct *s = &D_800CCF58_main[HmfModelData[arg0].unk02];
+    s32 idx = func_8002C834_main(hmf, arg2);
+    UnkStruct_80016784 *p = HuMemMemoryAllocPerm(sizeof(UnkStruct_80016784));
+
+    p->unk08 = HuMemMemoryAllocPerm((s->unk02 + arg1) / arg1 * sizeof(Mtx));
+    p->unk04 = HuMemMemoryAllocPerm(hmf->unk16 * sizeof(s16));
+    p->unk00 = s->unk02;
+    p->unk02 = arg1;
+    func_800169E0_main(arg0, arg1, p, idx);
+    return p;
+}
 
 void func_800169E0_main(s16 arg0, s16 arg1, UnkStruct_80016784 *arg2, s16 arg3) {
     HmfData *hmf = HmfModelData[arg0].hmf;
