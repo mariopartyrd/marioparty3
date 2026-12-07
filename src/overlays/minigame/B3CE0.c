@@ -77,6 +77,9 @@ typedef struct MinigameE1B3CWork {
 extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
 
+void func_800202FC_main(Vec *);
+f32 HuVecDot3F(Vec *, Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E123C_minigame);
@@ -458,7 +461,20 @@ void func_800E2E98_minigame(omObjData *obj) {
     work->flags &= ~0x100;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2ED4_minigame);
+f32 func_800E2ED4_minigame(f32 ax, f32 az, f32 bx, f32 bz) {
+    Vec a;
+    Vec b;
+
+    a.x = ax;
+    a.y = 0.0f;
+    a.z = az;
+    func_800202FC_main(&a);
+    b.x = bx;
+    b.y = 0.0f;
+    b.z = bz;
+    func_800202FC_main(&b);
+    return HuVecDot3F(&b, &a);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2F40_minigame);
 
