@@ -682,7 +682,17 @@ void func_8001EFEC_main(s16 arg0, char *name) {
     hmf->unk9C = func_80031A44_main(hmf, name);
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F038_main);
+f32 func_8002FC7C_main(HmfModelData_Unk64_Unk8C_Struct *arg0, u16 flags, f32 cur, f32 start, f32 speed);
+
+void func_8001F038_main(HmfModel *model, u16 speed) {
+    model->unk40 = func_8002FC7C_main((HmfModelData_Unk64_Unk8C_Struct *)&D_800CCF58_main[model->unk02], model->unk03, model->unk40, model->unk48, speed * model->unk44);
+    if (model->unk04 != 0xFF) {
+        model->unk4C = func_8002FC7C_main((HmfModelData_Unk64_Unk8C_Struct *)&D_800CCF58_main[model->unk04], model->unk05, model->unk4C, model->unk54, speed * model->unk50);
+    }
+    if (model->unk06 != 0xFF) {
+        model->unk58 = func_8002FC7C_main((HmfModelData_Unk64_Unk8C_Struct *)&D_800CCF58_main[model->unk06], (u8)model->unk07, model->unk58, model->unk60, (f32)speed * model->unk5C);
+    }
+}
 
 void func_8001F154_main(HmfModel *model) {
     HmfData *hmf = model->hmf;
