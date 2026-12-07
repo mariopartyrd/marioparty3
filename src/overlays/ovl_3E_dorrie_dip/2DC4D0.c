@@ -77,6 +77,11 @@ extern omObjData *D_8010A23C_dorrie_dip;
 extern s32 D_8010A1FC_dorrie_dip;
 void func_80106E14_dorrie_dip(s32, s32);
 
+extern omObjData *D_8010A238_dorrie_dip;
+typedef struct DorrieDipFlags {
+    /* 0x00 */ u32 flags;
+} DorrieDipFlags;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105B44_dorrie_dip);
@@ -116,7 +121,12 @@ void func_80106BC0_dorrie_dip(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106BEC_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106D50_dorrie_dip);
+void func_80106D50_dorrie_dip(void) {
+    omObjData *obj = D_8010A238_dorrie_dip;
+
+    ((DorrieDipFlags *)obj->data)->flags |= 4;
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[2]].unk02, 0, 10, 0);
+}
 
 void func_80106DB8_dorrie_dip(s32 arg0) {
     s32 i;
