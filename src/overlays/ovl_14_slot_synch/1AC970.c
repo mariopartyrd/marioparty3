@@ -58,9 +58,30 @@ typedef union SlotSynchColor {
     u32 rgba;
 } SlotSynchColor;
 
+void func_80105C08_slot_synch(omObjData *);
+void func_8010A39C_slot_synch(void);
+void func_80109508_slot_synch(void);
+void func_801075D4_slot_synch(void);
+void func_8010AAB8_slot_synch(void);
+void func_8010614C_slot_synch(void);
+void func_8010AF38_slot_synch(void);
+extern s32 D_8010DF44_slot_synch;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80105B98_slot_synch);
+void func_80105B98_slot_synch(omObjData *obj) {
+    obj->func = func_80105C08_slot_synch;
+    func_8010A39C_slot_synch();
+    func_80109508_slot_synch();
+    func_801075D4_slot_synch();
+    func_8010AAB8_slot_synch();
+    func_8010614C_slot_synch();
+    func_8010AF38_slot_synch();
+    if (_CheckFlag(10)) {
+        D_8010DF44_slot_synch = 1;
+    }
+    WipeCreateIn(0xFF, 16);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80105C08_slot_synch);
 
