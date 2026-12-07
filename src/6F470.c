@@ -141,7 +141,85 @@ Acmd *func_8006E870_main(s32 arg0, Acmd *cmdList) {
     return ptr;
 }
 
-INCLUDE_ASM("asm/nonmatchings/6F470", func_8006E910_main);
+void func_8006E910_main(UnkReverb6F470 **fx_ar, ALSynConfig *c, ALHeap *hp) {
+    u16 i, j, k;
+    s32 *param = 0;
+    UnkDelay6F470 *d;
+    UnkReverb6F470 *r;
+
+    *fx_ar = r = func_80077290_main(0, 0, hp, 1, sizeof(UnkReverb6F470));
+
+    switch (c->fxType) {
+        case AL_FX_SMALLROOM:
+            param = D_800A2890_main;
+            break;
+        case AL_FX_BIGROOM:
+            param = D_800A28F8_main;
+            break;
+        case AL_FX_ECHO:
+            param = D_800A2980_main;
+            break;
+        case AL_FX_CHORUS:
+            param = D_800A29A8_main;
+            break;
+        case AL_FX_FLANGE:
+            param = D_800A29D0_main;
+            break;
+        case AL_FX_CUSTOM:
+            param = c->params;
+            break;
+        default:
+            param = D_800A29F8_main;
+            break;
+    }
+
+    j = 0;
+
+    r->section_count = param[j++];
+    r->length = param[j++];
+
+    r->delay = func_80077290_main(0, 0, hp, r->section_count, sizeof(UnkDelay6F470));
+    r->base = func_80077290_main(0, 0, hp, r->length, sizeof(s16));
+    r->input = r->base;
+
+    for (k = 0; k < r->length; k++) {
+        r->base[k] = 0;
+    }
+
+    for (i = 0; i < r->section_count; i++) {
+        d = &r->delay[i];
+        d->input = param[j++];
+        d->output = param[j++];
+        d->fbcoef = param[j++];
+        d->ffcoef = param[j++];
+        d->gain = param[j++];
+
+        if (param[j]) {
+            d->rsinc = ((((f32)param[j++]) / 1000) * 2.0) / c->outputRate;
+            d->rsgain = (((f32)param[j++]) / 173123.404906676) * (d->output - d->input);
+            d->rsval = 1.0;
+            d->rsdelta = 0.0;
+            d->rs = func_80077290_main(0, 0, hp, 1, 0x34);
+            d->rs->state = func_80077290_main(0, 0, hp, 1, 0x20);
+            d->rs->delta = 0.0;
+            d->rs->first = 1;
+        } else {
+            d->rs = 0;
+            j++;
+            j++;
+        }
+
+        if (param[j]) {
+            d->lp = func_80077290_main(0, 0, hp, 1, sizeof(UnkLowPass6F470));
+            d->lp->fstate = func_80077290_main(0, 0, hp, 1, 8);
+            d->lp->fc = param[j++];
+            func_800733E0_main(d->lp);
+        } else {
+            d->lp = 0;
+            j++;
+        }
+    }
+}
 
 void func_8006ECFC_main(UnkVoice6F470 *e, s32 (*initFunc)(void *), ALHeap *hp) {
     e->unk0C = func_80077290_main(0, 0, hp, 1, 0x20);

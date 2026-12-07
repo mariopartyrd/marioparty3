@@ -41,6 +41,22 @@ extern UnkStruct_800CBB60 *D_800CBB60_main;
 extern u8 D_800A0620_main;
 extern u16 D_800CDD4E_main;
 void func_800146DC_main(s16, s32, s32);
+
+typedef struct UnkStruct_80016784 {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+} UnkStruct_80016784; // size: 0xC
+
+extern void *D_800D1358_main;
+extern void *D_800D04B4_main;
+extern s16 D_800CD1B0_main;
+extern f32 D_800D5A00_main[][4][4];
+extern s16 D_800D138A_main;
+void func_8002DFF8_main(HmfData *, f32, D_800CCF58_main_Struct *, s32);
+void func_80016C2C_main(HmfData *, s32, s16);
+
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800142A0_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800143F0_main);
@@ -165,21 +181,6 @@ void func_800166D0_main(void) {
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80016784_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800168A8_main);
-
-typedef struct UnkStruct_80016784 {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ void *unk04;
-    /* 0x08 */ void *unk08;
-} UnkStruct_80016784; // size: 0xC
-
-extern void *D_800D1358_main;
-extern void *D_800D04B4_main;
-extern s16 D_800CD1B0_main;
-extern f32 D_800D5A00_main[][4][4];
-extern s16 D_800D138A_main;
-void func_8002DFF8_main(HmfData *, f32, D_800CCF58_main_Struct *, s32);
-void func_80016C2C_main(HmfData *, s32, s16);
 
 void func_800169E0_main(s16 arg0, s16 arg1, UnkStruct_80016784 *arg2, s16 arg3) {
     HmfData *hmf = HmfModelData[arg0].hmf;
