@@ -89,6 +89,9 @@ extern MStory5Actor D_801152C8_mstory5;
 
 extern MStory5Actor D_801152E0_mstory5;
 
+extern s32 D_80115258_mstory5[];
+extern void (*D_801152CC_mstory5)(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -590,7 +593,18 @@ void func_8010E5D0_mstory5(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010E648_mstory5);
+void func_8010E648_mstory5(void) {
+    func_80106A20_mstory5();
+    if (func_80106B30_mstory5(0) == 0) {
+        func_80106AC8_mstory5(0x5A56);
+    } else {
+        func_80106AC8_mstory5(0x5B4A);
+    }
+    func_80106AF4_mstory5();
+    func_80106A50_mstory5();
+    D_80115258_mstory5[0] |= 0x10;
+    D_801152CC_mstory5 = func_801085D8_mstory5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010E6B4_mstory5);
 
