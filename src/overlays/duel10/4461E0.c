@@ -108,6 +108,12 @@ SpaceData *MBDMasuGet(s16);
 void func_800FC888_name_81(s32);
 s32 func_800EFE20_name_81(f32);
 
+typedef struct Duel10WindowArgs {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 window;
+} Duel10WindowArgs;
+void func_800EF754_name_81(s32);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -456,7 +462,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ECA0_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ED14_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ED50_duel10);
+void func_8010ED50_duel10(Duel10WindowArgs *args) {
+    func_800EF754_name_81(args->window);
+    func_80060EA8_main(args->window, 1);
+    func_8005D294_main(args->window);
+    HuPrcVSleep();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ED98_duel10);
 
