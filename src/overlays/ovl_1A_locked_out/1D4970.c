@@ -20,6 +20,9 @@ extern D_800CCF58_main_Struct *D_800CCF58_main;
 f32 func_80109DBC_locked_out(f32, f32);
 f32 func_80109E34_locked_out(Vec *, Vec *);
 
+extern omObjData *D_8010A610_locked_out[];
+extern s16 D_8010A676_locked_out;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801059A0_locked_out);
 
 void func_80105B38_locked_out(omObjData *obj) {
@@ -120,7 +123,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109444_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109858_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109CDC_locked_out);
+void func_80109CDC_locked_out(void) {
+    s32 i;
+    omObjData *obj;
+
+    for (i = 0; i < D_8010A676_locked_out; i++) {
+        obj = D_8010A610_locked_out[i];
+        func_8001ACDC_main(obj->model[0]);
+        func_8001ACDC_main(obj->model[1]);
+        HuMemFree(obj->data);
+        obj->data = NULL;
+        omDelObj(obj);
+    }
+}
 
 u32 func_80109D70_locked_out(void) {
     u32 temp_v0;
