@@ -174,6 +174,8 @@ typedef struct OpSwirlWork {
 
 void func_80107A90_opening(s32);
 
+s32 func_800452A0_main(void *, void *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -470,7 +472,19 @@ void func_801070AC_opening(void) {
     HuSprKill(D_801171B0_opening);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801070D8_opening);
+void *func_801070D8_opening(void *data) {
+    u8 buf[0x100];
+    s32 size;
+    void *copy;
+
+    if ((u32)data > 0x80000000) {
+        size = func_800452A0_main(buf, data);
+        copy = HuMemAlloc(size);
+        bcopy(buf, copy, size);
+        return copy;
+    }
+    return data;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107140_opening);
 
