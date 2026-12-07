@@ -227,6 +227,8 @@ extern s16 D_8011D060_w05[];
 extern s16 D_8011D070_w05[];
 void MBMasuTypeSet(s16 spaceIdx, s32 newSpaceType);
 
+void func_801064DC_w05(void);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -383,7 +385,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106120_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801064DC_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106A3C_w05);
+void func_80106A3C_w05(Object *arg) {
+    Process *prc;
+
+    mbItemBtnF = 0;
+    prc = omAddPrcObj(func_801064DC_w05, 0x4800, 0, 0);
+    prc->user_data = arg;
+    HuPrcChildLink(HuPrcCurrentGet(), prc);
+    HuPrcChildWait();
+    mbItemBtnF = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106AB0_w05);
 
