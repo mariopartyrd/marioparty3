@@ -481,7 +481,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010E00C_duel03);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117BD8_duel03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010E1B8_duel03);
+void func_8010E1B8_duel03(void) {
+    s32 i;
+    f32 amp;
+    f32 y;
+
+    func_8001C814_main(D_801180E8_duel03->omObj1->model[0], 5, 0);
+    func_8001C92C_main(D_801180E8_duel03->omObj1->model[0], 1.5f);
+    func_800EFABC_name_81(D_801180E8_duel03);
+    amp = 0.5f;
+    i = 0;
+    do {
+        y = 1.0f - cosdf(i) * amp;
+        i += 60;
+        amp -= 0.013888888888888888;
+        HuVecCopyXYZ(&D_801180E8_duel03->scale, 1.0f, y, 1.0f);
+        HuPrcVSleep();
+    } while (i < 2160);
+    HuVecCopyXYZ(&D_801180E8_duel03->scale, 1.0f, 1.0f, 1.0f);
+    omDelPrcObj(NULL);
+}
 
 void func_8010E2D0_duel03(void) {
     omAddPrcObj(func_8010E1B8_duel03, 10, 0, 0);
