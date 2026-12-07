@@ -4,7 +4,7 @@ extern s16 D_8010B8FC_w10;
 extern s16 D_8010BA4C_w10;
 extern s16 D_8010BA4E_w10;
 extern s32 D_8010BA24_w10;
-extern s32 D_8010BA2C_w10;
+extern Object *D_8010BA2C_w10;
 
 void func_80105AB8_w10(void);
 void func_80105B90_w10(void);
@@ -46,6 +46,10 @@ typedef struct W10Window {
     /* 0x08 */ s16 window;
 } W10Window;
 
+Object *MBModelCreate(u8, u32 *);
+SpaceData *MBMasuGet(s16);
+void MBModelDispOff(Object *);
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -61,7 +65,20 @@ void func_80105B70_w10(void) {
     func_80105AB8_w10();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105B90_w10);
+void func_80105B90_w10(void) {
+    Object *obj;
+
+    if (D_8010BA2C_w10 == NULL) {
+        obj = MBModelCreate(10, NULL);
+        func_8001FA68_main(obj->omObj1->model[0]);
+        func_8001FA68_main(obj->omObj2->model[0]);
+        D_8010BA2C_w10 = obj;
+        obj->flags |= 2;
+        obj->velocity.x = 15.0f;
+        HuVecCopy3F(&obj->coords, &MBMasuGet(0x24)->coords);
+        MBModelDispOff(obj);
+    }
+}
 
 void func_80105C28_w10(void) {
     D_8010BA2C_w10 = 0;
