@@ -78,6 +78,9 @@ typedef union StardustWorkPtr {
     StardustUnk *ptr;
 } StardustWorkPtr;
 
+extern u16 D_800EBE28_minigame;
+extern omObjData *D_800EC1C0_minigame[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80105D18_stardust_battle);
@@ -192,7 +195,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80109128_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010929C_stardust_battle);
+s16 func_8010929C_stardust_battle(void) {
+    if (D_800EBE28_minigame == 0) {
+        return 0;
+    }
+    if (D_800EC280_minigame == 0) {
+        return 0;
+    }
+    return func_80111FEC_stardust_battle(D_800EC1C0_minigame[D_800EBE28_minigame - 1])->unk_00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801092F0_stardust_battle);
 
