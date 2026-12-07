@@ -46,6 +46,17 @@ void func_8010F878_baby_bowser_broadside(HuMtx4F);
 
 extern void *D_8011001C_baby_bowser_broadside;
 
+typedef struct BroadsideTrail {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 *buf;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec rot;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ s16 unk28;
+} BroadsideTrail;
+
 void func_80109ED0_baby_bowser_broadside(void) {
     D_80110018_baby_bowser_broadside = HuMemAllocTag(14 * sizeof(BabyBowserBroadsideSprite), 0x7918);
     memset(D_80110018_baby_bowser_broadside, 0, 14 * sizeof(BabyBowserBroadsideSprite));
@@ -188,7 +199,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DE70_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010E018_baby_bowser_broadside);
+void func_8010E018_baby_bowser_broadside(BroadsideTrail *trail, s32 length, f32 arg2, s16 arg3) {
+    if (trail != NULL) {
+        trail->count = length + 1;
+        trail->buf = HuMemAllocTag(trail->count * sizeof(s16), 0x7918);
+        memset(trail->buf, -1, trail->count * sizeof(s16));
+        trail->pos.x = trail->pos.y = trail->pos.z = 0.0f;
+        trail->rot.x = trail->rot.y = trail->rot.z = 0.0f;
+        trail->unk24 = arg2;
+        trail->unk28 = arg3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010E0B0_baby_bowser_broadside);
 
