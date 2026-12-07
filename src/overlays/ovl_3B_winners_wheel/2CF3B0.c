@@ -38,7 +38,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105E78_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105F18_winners_wheel);
+void func_80105F18_winners_wheel(void) {
+    WinnersWheelWork *work = D_8010A498_winners_wheel->data;
+
+    func_8001C814_main(D_8010A498_winners_wheel->model[0], 4, 4);
+    work->flags |= 2;
+}
 
 void func_80105F60_winners_wheel(void) {
     WinnersWheelWork *work = D_8010A498_winners_wheel->data;
