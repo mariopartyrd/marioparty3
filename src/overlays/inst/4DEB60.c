@@ -349,7 +349,13 @@ s32 func_801080A8_inst(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801080FC_inst);
+void func_801080FC_inst(void) {
+    omObjData *obj = D_8010DDD8_inst;
+
+    func_8001C814_main(obj->model[0], 1, 0);
+    func_8001C258_main(obj->model[0], 4, 0);
+    func_8001C814_main(obj->model[0], 4, 4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_8010815C_inst);
 
