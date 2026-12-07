@@ -41,6 +41,11 @@ typedef struct BroadsideCannon {
 } BroadsideCannon;
 extern BroadsideCannon *D_80110008_baby_bowser_broadside;
 
+typedef struct BroadsideSlot30 {
+    /* 0x00 */ s16 used;
+    /* 0x02 */ char unk02[0x2E];
+} BroadsideSlot30;
+
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
 }
@@ -148,7 +153,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801098F8_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80109970_baby_bowser_broadside);
+s32 func_80109970_baby_bowser_broadside(omObjData *obj) {
+    s16 i;
+    BroadsideSlot30 *slots;
+
+    for (i = 0, slots = (BroadsideSlot30 *)obj->work[2]; i < 3; i++) {
+        if (slots[i].used == 0) {
+            break;
+        }
+    }
+    if (i == 3) {
+        return -1;
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801099D4_baby_bowser_broadside);
 
