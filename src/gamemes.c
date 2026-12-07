@@ -778,7 +778,32 @@ void func_80045010_main(const s16 *str, s32 arg1) {
     HuMemMemoryFreePerm(buf);
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_800450B8_main);
+u8 func_8005FA90_main(u8 *arg0);
+extern u8 D_800A14AC_main[];
+extern u8 D_800A1500_main[];
+extern u8 D_800A1554_main[];
+extern u8 D_800A156C_main[];
+
+u16 func_800450B8_main(u16 arg0) {
+    u16 c;
+    s32 i;
+
+    for (i = 0; D_800A14AC_main[i] != 0; i += 2) {
+        c = (D_800A14AC_main[i] << 8) | D_800A14AC_main[i + 1];
+        if (c == arg0) {
+            c = (D_800A1500_main[i] << 8) | D_800A1500_main[i + 1];
+            return (func_8005FA90_main((u8 *)&c) << 8) | 0x80;
+        }
+    }
+    for (i = 0; D_800A1554_main[i] != 0; i += 2) {
+        c = (D_800A1554_main[i] << 8) | D_800A1554_main[i + 1];
+        if (c == arg0) {
+            c = (D_800A156C_main[i] << 8) | D_800A156C_main[i + 1];
+            return (func_8005FA90_main((u8 *)&c) << 8) | 0x81;
+        }
+    }
+    return func_8005FA90_main((u8 *)&arg0) << 8;
+}
 
 s32 func_80045208_main(u8 *dst, u8 *src);
 s32 func_80045208_main(u8 *dst, u8 *src) {
