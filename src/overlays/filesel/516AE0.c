@@ -162,6 +162,11 @@ s32 func_800452A0_main(void *, void *);
 
 void func_80111144_filesel(void);
 
+extern Process *D_80114468_filesel;
+extern omObjData *D_8011446C_filesel;
+void func_80111C30_filesel(void);
+void func_80107CF8_filesel(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -622,7 +627,13 @@ void func_80107C50_filesel(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80107C84_filesel);
+void func_80107C84_filesel(void) {
+    func_80105BF0_filesel();
+    func_801119F4_filesel();
+    func_80111C30_filesel();
+    D_80114468_filesel = omAddPrcObj(func_80107CF8_filesel, 0x5000, 0x2000, 0);
+    D_8011446C_filesel = omAddObj(6, 0, 0, -1, func_80107C50_filesel);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80107CF8_filesel);
 
