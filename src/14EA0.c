@@ -77,8 +77,6 @@ INCLUDE_ASM("asm/nonmatchings/14EA0", func_800142A0_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800143F0_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", HmfSprModelCreate);
-
 typedef struct UnkStruct_800D408C {
     /* 0x00 */ char unk00[8];
     /* 0x08 */ u16 unk08;
@@ -89,6 +87,44 @@ typedef struct UnkStruct_800D408C {
 } UnkStruct_800D408C; // size: 0x18
 
 extern UnkStruct_800D408C *D_800D408C_main;
+
+s16 func_800329B4_main(void *);
+
+s32 HmfSprModelCreate(void *data, s32 model, u16 attr) {
+    s16 i;
+    s16 id;
+
+    for (i = 0; i < D_800CDD4E_main; i++) {
+        if (D_800CBB60_main[i].unk00 == -1) {
+            break;
+        }
+    }
+    if (i == D_800CDD4E_main) {
+        return 0xFFFF;
+    }
+    id = func_8001A894_main(model, NULL, 4);
+    if (id == -1) {
+        return 0xFFFF;
+    }
+    D_800CBB60_main[i].unk00 = id;
+    if (data != (void *)-1) {
+        id = func_800329B4_main(data);
+        D_800D408C_main[id].unk08 = 1;
+        if (id == -1) {
+            func_8001ACDC_main(D_800CBB60_main[i].unk00);
+            D_800CBB60_main[i].unk00 = -1;
+        }
+    } else {
+        id = -1;
+    }
+    D_800CBB60_main[i].unk02 = id;
+    D_800CBB60_main[i].unk10 = attr;
+    D_800CBB60_main[i].unk12 = D_800CBB60_main[i].unk13 = D_800CBB60_main[i].unk14 = D_800CBB60_main[i].unk15 = 0xFF;
+    D_800CBB60_main[i].unk08 = D_800CBB60_main[i].unk0A = 0;
+    D_800CBB60_main[i].unk06 = D_800CBB60_main[i].unk04 = 0;
+    D_800CBB60_main[i].unk20 = 0;
+    return (u16)i;
+}
 
 u16 func_80014618_main(s16 arg0, u16 arg1) {
     s16 id = HmfSprModelCreate((void *)-1, HmfModelData[D_800CBB60_main[arg0].unk00].unk18, arg1);
