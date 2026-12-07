@@ -9,6 +9,13 @@ typedef struct {
 
 extern s16 D_800EBE00_minigame[4];
 
+typedef struct MgObjCallbacks {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ void (*init)(omObjData *);
+    /* 0x08 */ void (*update)(omObjData *);
+    /* 0x0C */ void (*draw)(omObjData *);
+} MgObjCallbacks;
+
 void func_800EA690_minigame(void) {
     s32 i;
 
@@ -63,7 +70,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EA928_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EAA58_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EAE14_minigame);
+void func_800EAE14_minigame(omObjData *obj) {
+    MgObjCallbacks *callbacks = obj->data;
+
+    if (callbacks->init != NULL) {
+        callbacks->init(obj);
+    }
+    if (callbacks->update != NULL) {
+        callbacks->update(obj);
+    }
+    if (callbacks->draw != NULL) {
+        callbacks->draw(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EAE7C_minigame);
 
