@@ -219,6 +219,10 @@ void func_80110574_pump_pump_away(omObjData *);
 extern s32 D_80111118_pump_pump_away;
 void func_8011038C_pump_pump_away(omObjData *);
 
+void func_8010A390_pump_pump_away(void);
+void func_8010AD24_pump_pump_away(void);
+void func_8010ADA0_pump_pump_away(void);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -468,7 +472,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010ADA0_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010AE40_pump_pump_away);
+void func_8010AE40_pump_pump_away(omObjData *obj) {
+    switch (D_80111978_pump_pump_away[obj->work[0]].unk_00) {
+        case 0:
+            func_8010A390_pump_pump_away();
+            break;
+        case 1:
+            func_8010AD24_pump_pump_away();
+            break;
+        case 99:
+            func_8010ADA0_pump_pump_away();
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010AED4_pump_pump_away);
 
