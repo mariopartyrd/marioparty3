@@ -85,7 +85,16 @@ void func_8010AA7C_end_of_the_line(EndOfTheLineSeArgs *args) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AAC8_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010ABD4_end_of_the_line);
+void func_8010ABD4_end_of_the_line(omObjData *obj) {
+    EotlSpriteData *data = D_8010C738_end_of_the_line->data;
+
+    obj->work[2] += obj->work[3];
+    if (obj->work[2] >= 256) {
+        obj->work[2] = 255;
+        obj->work[1] = 0;
+    }
+    func_8000BBFC_main(data->sprB[obj->work[0]], (s16)obj->work[2]);
+}
 
 void func_8010AC34_end_of_the_line(EndOfTheLineSeArgs *args) {
     EndOfTheLineSeWork *work = D_8010C738_end_of_the_line->data;
