@@ -20,6 +20,8 @@ typedef struct EotlSpriteData {
 } EotlSpriteData;
 void func_8000BBFC_main(u16, s16);
 
+extern omObjData *D_8010C74C_end_of_the_line[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80105E0C_end_of_the_line);
@@ -132,7 +134,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010C110_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010C3F4_end_of_the_line);
+void func_8010C3F4_end_of_the_line(void) {
+    omObjData *obj;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        obj = omAddObj(0x28, 1, 0, -1, NULL);
+        D_8010C74C_end_of_the_line[i] = obj;
+        obj->model[0] = func_8000B108_main(0x540012, 0xA8D);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010C47C_end_of_the_line);
 
