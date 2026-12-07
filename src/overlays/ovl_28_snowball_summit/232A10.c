@@ -34,7 +34,8 @@ void func_8010C4F4_snowball_summit();
 
 typedef struct SnowballSummitSlot9C {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ char unk_04[0x74];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ char unk_08[0x70];
     /* 0x78 */ omObjData *obj;
     /* 0x7C */ char unk_7C[0x20];
 } SnowballSummitSlot9C; // sizeof 0x9C
@@ -321,7 +322,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107B58_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107CA4_snowball_summit);
+void func_80107CA4_snowball_summit(omObjData *obj, s32 motion) {
+    SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+
+    func_8001C5B4_main(obj->model[0], obj->motion[motion]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    slot->unk_04 = motion;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107D30_snowball_summit);
 
