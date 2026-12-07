@@ -819,7 +819,15 @@ typedef struct UnkVarLenReader {
     /* 0x00 */ u8 *cur;
 } UnkVarLenReader;
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80005804_main);
+s32 func_80005804_main(UnkVarLenReader *reader) {
+    s32 value = 0;
+    s32 c;
+
+    for (c = *reader->cur++; c & 0x80; c = *reader->cur++) {
+        value = ((c & 0x7F) | value) << 7;
+    }
+    return value + c;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80005850_main);
 
