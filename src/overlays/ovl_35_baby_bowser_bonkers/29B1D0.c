@@ -87,7 +87,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109080_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010919C_baby_bowser_bonkers);
+BonkersEntry *func_8010919C_baby_bowser_bonkers(s32 index) {
+    if (index >= 14) {
+        return NULL;
+    }
+    if (index < 0) {
+        return NULL;
+    }
+    return &D_8010BC60_baby_bowser_bonkers[index];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801091D4_baby_bowser_bonkers);
 
