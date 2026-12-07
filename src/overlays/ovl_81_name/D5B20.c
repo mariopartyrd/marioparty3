@@ -56,7 +56,7 @@ static s32 func_800F2090_name_81(s32 arg0);
 
 extern u32 *D_80101494_name_81[];
 
-Process *func_800EDEC4_name_81(s32, f32, f32);
+Process *func_800EDEC4_name_81(omObjData *, f32, f32);
 
 extern u8 D_801014BC_name_81[];
 GW_PLAYER *MBDGetPlayerStruct(s32);
@@ -105,6 +105,13 @@ typedef struct NameF1340Args {
 } NameF1340Args;
 void func_800F0FE8_name_81(void);
 
+typedef struct NameScaleArgs {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ f32 target;
+    /* 0x08 */ f32 speed;
+    /* 0x0C */ f32 start;
+} NameScaleArgs;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -127,7 +134,17 @@ void func_800EDE1C_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDEC4_name_81);
+Process *func_800EDEC4_name_81(omObjData *obj, f32 target, f32 speed) {
+    Process *process = omAddPrcObj(func_800EDE1C_name_81, 10, 0, 0x40);
+    NameScaleArgs *args = HuMemMemoryAlloc(process->heap, sizeof(NameScaleArgs));
+
+    process->user_data = args;
+    args->obj = obj;
+    args->target = target;
+    args->speed = speed;
+    args->start = obj->scale.x;
+    return process;
+}
 
 void func_800EDF48_name_81(void) {
     D_801011F4_name_81 = func_800EDEC4_name_81(D_801011F0_name_81, 5.0f, 2.0f);
