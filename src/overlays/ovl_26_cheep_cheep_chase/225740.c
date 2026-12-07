@@ -53,6 +53,8 @@ typedef struct CheepChaseList {
     /* 0x06 */ s8 heads[10];
 } CheepChaseList;
 
+void func_8001CF1C_main(HmfData *, HmfData *, f32, s16, s16, s32);
+
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
 }
@@ -222,7 +224,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010C440_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010C8EC_cheep_cheep_chase);
+void func_8010C8EC_cheep_cheep_chase(s16 dst, s16 src, f32 rate, s32 start, s32 end, s32 flags) {
+    HmfData *dstHmf = HmfModelData[dst].hmf;
+    HmfData *srcHmf = HmfModelData[src].hmf;
+
+    if (start == -1 || end == -1) {
+        return;
+    }
+    func_8001CF1C_main(dstHmf, srcHmf, rate, start, end, flags);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010C988_cheep_cheep_chase);
 
