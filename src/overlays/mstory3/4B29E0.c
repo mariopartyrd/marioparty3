@@ -63,6 +63,17 @@ extern Vec D_80115278_mstory3;
 
 extern HmfModel *HmfModelData;
 
+typedef struct MotionLinkWork {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ char unk_08[2];
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ char unk_0B;
+} MotionLinkWork; // sizeof 0xC
+extern MotionLinkWork *D_800D1714_main;
+
 void func_801059A0_mstory3(void) {
     func_80105C1C_mstory3();
 }
@@ -192,7 +203,23 @@ s32 func_80106CDC_mstory3(void) {
 void func_80106CE8_mstory3(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80106CF0_mstory3);
+void func_80106CF0_mstory3(s16 model, s16 index, s16 motion) {
+    MotionLinkWork *work;
+
+    if (index >= 0) {
+        if (motion == -1) {
+            func_80033910_main(HmfModelData[model].hmf);
+        } else {
+            func_80033970_main(HmfModelData[model].hmf);
+            work = &D_800D1714_main[index];
+            work->unk_00 = motion;
+            work->unk_04 = 0;
+            work->unk_0A = 0;
+            work->unk_06 = 0;
+            work->unk_02 = 0;
+        }
+    }
+}
 
 void func_80106DC4_mstory3(omObjData *arg0, Vec *arg1, s32 arg2) {
     func_80106DE0_mstory3(arg0, arg1, arg2, 1);
