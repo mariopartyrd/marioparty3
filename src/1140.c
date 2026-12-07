@@ -815,6 +815,10 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_800049E8_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80004D4C_main);
 
+typedef struct UnkVarLenReader {
+    /* 0x00 */ u8 *cur;
+} UnkVarLenReader;
+
 INCLUDE_ASM("asm/nonmatchings/1140", func_80005804_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80005850_main);

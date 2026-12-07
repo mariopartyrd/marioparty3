@@ -258,7 +258,14 @@ void func_8004AB0C_main(s16 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/audio", func_8004AB7C_main);
+void func_8004AB7C_main(s8 arg0) {
+    s32 i;
+
+    for (i = 0; i < D_800A1910_main; i++) {
+        D_800CE218_main[i] = arg0;
+    }
+    func_80007AF0_main(arg0);
+}
 
 void HuAudFXPitchSet(s32 seNo, s32 pitch) {
     func_80007BD4_main(seNo, pitch);
