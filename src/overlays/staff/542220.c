@@ -60,6 +60,15 @@ typedef struct ResultFadeWork {
 } ResultFadeWork;
 void func_8010FB88_staff(void);
 
+typedef struct StaffSprEntry {
+    /* 0x00 */ void *unk00;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+    /* 0x0C */ s16 group;
+    /* 0x0E */ s16 sprite;
+    /* 0x10 */ char unk10[4];
+} StaffSprEntry; // sizeof 0x14
+
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
@@ -120,7 +129,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107508_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107740_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107A9C_staff);
+void func_80107A9C_staff(StaffSprEntry *entries) {
+    StaffSprEntry *entry;
+    s32 i;
+
+    for (i = 0, entry = entries; i < 4; i++, entry++) {
+        HuSprGrpKill(entry->group);
+        HuSprKill(entry->sprite);
+        HuMemFree(entry->unk00);
+        HuMemFree(entry->unk04);
+        HuMemFree(entry->unk08);
+    }
+    HuMemFree(entries);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107B1C_staff);
 
