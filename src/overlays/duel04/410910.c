@@ -217,7 +217,24 @@ Process *func_801060D4_duel04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80106160_duel04);
+void func_80106160_duel04(Object *obj, Object *target, GW_PLAYER *player, Vec *pos, Vec *prev, f32 dist) {
+    Vec offset;
+    f32 angle;
+    f32 s;
+
+    HuVecCopy3F(prev, &obj->coords);
+    if (target != NULL) {
+        HuVecCopy3F(pos, &target->coords);
+    } else {
+        HuVecCopy3F(pos, &player->player_obj->coords);
+    }
+    func_800EB708_name_81((s32)&obj->coords, (s32)pos, &obj->rot);
+    angle = func_800D76D0_name_81(&obj->rot) + 180.0f;
+    offset.x = sindf(angle) * dist;
+    offset.y = 0.0f;
+    offset.z = cosdf(angle) * dist;
+    HuVecAdd(pos, pos, &offset);
+}
 
 void func_80106244_duel04(void) {
     func_800FC8C4_name_81(&D_80105540_name_81);
