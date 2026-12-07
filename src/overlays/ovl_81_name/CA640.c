@@ -23,6 +23,8 @@ extern Vec D_80102CF8_name_81;
 extern Vec D_80102D04_name_81;
 extern Vec D_80102D10_name_81;
 
+void func_800E3C6C_name_81(void);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102450_name_81);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102458_name_81);
@@ -95,7 +97,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E3A0C_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E3C6C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E415C_name_81);
+Process *func_800E415C_name_81(void) {
+    return omAddPrcObj(func_800E3C6C_name_81, 0, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E4188_name_81);
 
