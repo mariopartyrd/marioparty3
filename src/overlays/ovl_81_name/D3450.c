@@ -53,6 +53,8 @@ typedef struct UnkProcess {
     /* 0x1C */ s32 interpolationTime;
 } UnkProcess;
 
+void func_800EC548_name_81(s16, Vec *, Vec *, Vec *, Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB680_name_81);
 
 void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
@@ -302,7 +304,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ED31C_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ED4AC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ED520_name_81);
+void func_800ED520_name_81(void) {
+    Vec start;
+    Vec mid;
+    Vec end;
+    Vec from;
+    Vec to;
+    Vec dir;
+    f32 *args = HuPrcCurrentGet()->user_data;
+    s16 player = args[0];
+    f32 speed = args[1];
+    Process *proc;
+    Object *partner;
+    f32 angle;
+
+    func_800EC548_name_81(player, &start, &mid, &end, &dir);
+    proc = HuPrcCurrentGet();
+    partner = MBDGetPlayerPartnerRef(player, 0);
+    func_800EB708_name_81(&start, &mid, &dir);
+    angle = func_800D76D0_name_81(&dir) + 0.0f;
+    to.x = sindf(angle) * 12.0f + start.x;
+    to.z = cosdf(angle) * 12.0f + start.z;
+    to.y = start.y;
+    HuVecCopy3F(&from, &partner->coords);
+    HuVecCopy3F(&partner->rot, &dir);
+    HuPrcChildLink(proc, func_800EC1E4_name_81(&from, &to, &partner->coords, speed));
+    HuPrcChildWait();
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ED68C_name_81);
 
