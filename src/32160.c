@@ -10,18 +10,41 @@ typedef struct UnkStruct_800D1714 {
     /* 0x0B */ u8 unkB;
 } UnkStruct_800D1714; // size: 0xC
 
+typedef struct UnkStruct_800D408C_Frame {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ u8 unk4;
+    /* 0x05 */ u8 unk5;
+    /* 0x06 */ u8 unk6;
+    /* 0x07 */ char unk7;
+} UnkStruct_800D408C_Frame; // size: 0x8
+
 typedef struct UnkStruct_800D408C_Entry {
     /* 0x00 */ s16 unk0;
-    /* 0x02 */ char unk2[6];
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ UnkStruct_800D408C_Frame *unk4;
 } UnkStruct_800D408C_Entry; // size: 0x8
 
+typedef struct UnkStruct_800D408C_Tex {
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ u16 unk8;
+    /* 0x0C */ void *unkC;
+    /* 0x10 */ void *unk10;
+} UnkStruct_800D408C_Tex; // size: 0x14
+
 typedef struct UnkStruct_800D408C {
-    /* 0x00 */ char unk00[8];
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ s16 unk06;
     /* 0x08 */ u16 unk08;
     /* 0x0A */ char unk0A[2];
-    /* 0x0C */ void *unk0C;
+    /* 0x0C */ UnkStruct_800D408C_Tex *unk0C;
     /* 0x10 */ UnkStruct_800D408C_Entry *unk10;
-    /* 0x14 */ char unk14[4];
+    /* 0x14 */ void *unk14;
 } UnkStruct_800D408C; // size: 0x18
 
 extern UnkStruct_800D1714 *D_800D1714_main;
@@ -41,13 +64,15 @@ typedef struct {
 extern UnkStruct_800CD2F8 *D_800CD2F8_main;
 
 typedef struct {
-    /* 0x00 */ char unk00[0x22];
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ u8 unk1C;
+    /* 0x1D */ char unk1D[5];
     /* 0x22 */ s16 unk22;
     /* 0x24 */ u16 unk24;
     /* 0x26 */ u16 unk26;
     /* 0x28 */ void *unk28;
     /* 0x2C */ void *unk2C;
-    /* 0x30 */ char unk30[4];
+    /* 0x30 */ UnkStruct_800CD2F8 *unk30;
 } UnkStruct_800D1FCC;
 
 extern UnkStruct_800D1FCC *D_800D1FCC_main;
@@ -176,11 +201,13 @@ void func_8003186C_main(HmfData *hmf) {
     }
 }
 
-void func_80031A08_main(s32 arg0, s16 arg1) {
+UnkStruct_800D1FCC *func_80031A60_main(s32 arg0, char *name);
+
+UnkStruct_800D1FCC *func_80031A08_main(s32 arg0, s16 arg1) {
     char name[0x20];
 
     func_80011334_main((char *)arg0, name, arg1);
-    func_80031A60_main(arg0, name);
+    return func_80031A60_main(arg0, name);
 }
 
 void func_80031A44_main(s32 arg0, char *name) {
@@ -473,7 +500,65 @@ void func_80033970_main(UnkStruct_80033910 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_800339D0_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80033D0C_main);
+s16 func_80033FEC_main(void);
+
+s16 func_80033D0C_main(s32 arg0, u8 *data) {
+    UnkStruct_800D408C *b;
+    UnkStruct_800D408C_Frame *f = NULL;
+    UnkStruct_800D408C_Tex *t;
+    UnkStruct_800D1FCC *src;
+    u8 *p;
+    s16 id;
+    s16 count;
+    s16 tag;
+    s16 i;
+    s16 total;
+
+    id = func_80033FEC_main();
+    if (id == -1) {
+        return -1;
+    }
+    b = &D_800D408C_main[id];
+    b->unk00 = count = (data[4] << 8) + data[5];
+    b->unk0C = HuMemAllocTag(count * sizeof(UnkStruct_800D408C_Tex), tag = id + 20000);
+    p = data + 6;
+    b->unk06 = (data[0x18] << 8) + data[0x19];
+    b->unk02 = 1;
+    b->unk10 = HuMemAllocTag(sizeof(UnkStruct_800D408C_Entry), tag);
+    b->unk10->unk0 = count + 1;
+    b->unk10->unk4 = HuMemAllocTag((count + 1) * sizeof(UnkStruct_800D408C_Frame), tag);
+    total = 0;
+    for (i = 0; i < count; i++, p += 4) {
+        t = &b->unk0C[i];
+        f = &b->unk10->unk4[i];
+        src = func_80031A08_main(arg0, (p[0] << 8) + p[1]);
+        t->unk0 = src->unk24;
+        t->unk2 = src->unk26;
+        t->unk6 = 0;
+        t->unk4 = 0;
+        t->unk10 = src->unk28;
+        f->unk0 = i;
+        f->unk2 = (p[2] << 8) + p[3];
+        if (f->unk2 == 0) {
+            f->unk2 = 1;
+        }
+        if (f->unk2 > 0) {
+            total += f->unk2;
+        }
+        f->unk4 = f->unk5 = f->unk6 = 0;
+        if (src->unk1C == 2) {
+            t->unk8 = src->unk30->unk1E;
+            t->unkC = src->unk30->unk28;
+        }
+    }
+    f++;
+    f->unk0 = 0;
+    f->unk2 = -1;
+    b->unk10->unk2 = total;
+    b->unk04 = b->unk0C->unk8;
+    b->unk14 = b->unk0C->unkC;
+    return id;
+}
 
 s16 func_80033F8C_main(void) {
     s16 i;
