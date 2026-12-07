@@ -351,6 +351,12 @@ extern void *D_8011DEC0_w05[];
 
 void func_800ED20C_shared_board(s32, s32, s32);
 
+extern event_table_entry D_8011EC2C_w05[];
+extern event_table_entry D_8011EFA8_w05[];
+extern event_table_entry D_8011ECA4_w05[];
+extern event_table_entry D_8011EE38_w05[];
+void func_80118364_w05(void);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -678,7 +684,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107780_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010782C_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107B90_w05);
+void func_80107B90_w05(void) {
+    HuAudSeqPlay(0x1c);
+    D_800CE198_main = 0x1c;
+    func_800F8D6C_shared_board(0x1c);
+    Hu3DCamInit(2);
+    func_8010782C_w05();
+    MBMasuEventTblAdd(D_8011EC2C_w05);
+    MBMasuEventTblAdd(D_8011EFA8_w05);
+    MBHatenaFuncSet(func_80118364_w05);
+    MBMasuEventTblAdd(D_8011ECA4_w05);
+    MBMasuEventTblAdd(D_8011EE38_w05);
+    MBStart(0);
+}
 
 void func_80107C14_w05(void) {
     Hu3DCamInit(1U);
