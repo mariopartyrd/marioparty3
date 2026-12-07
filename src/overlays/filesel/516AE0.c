@@ -153,7 +153,7 @@ typedef struct FileselSlot5C {
     /* 0x0C */ char unk0C[0x50];
 } FileselSlot5C; // sizeof 0x5C
 extern FileselSlot5C D_801145E8_filesel[];
-void func_80110E70_filesel(s32, void (*)(void));
+void func_80110E70_filesel(s32, omObjFunc);
 void func_80111004_filesel(void);
 
 void func_8010FC58_filesel(omObjData *);
@@ -1327,7 +1327,16 @@ void func_80110CC0_filesel(s32 index) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80110D0C_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80110E70_filesel);
+void func_80110E70_filesel(s32 index, omObjFunc func) {
+    omObjData *obj;
+
+    if (D_80114598_filesel[index].obj != NULL) {
+        omDelObj(D_80114598_filesel[index].obj);
+    }
+    obj = omAddObj(6, 0, 0, -1, func);
+    obj->work[0] = index;
+    D_80114598_filesel[index].obj = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80110F04_filesel);
 
