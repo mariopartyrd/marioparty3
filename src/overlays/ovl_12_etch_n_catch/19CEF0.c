@@ -45,6 +45,10 @@ typedef struct MinigameSetupInfo {
 } MinigameSetupInfo;
 extern s16 D_800EB932_minigame;
 
+extern void *D_8010C878_etch_n_catch;
+extern void *D_8010C87C_etch_n_catch[];
+extern void *D_8010C868_etch_n_catch[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801059A0_etch_n_catch);
 
 void func_80105CD0_etch_n_catch(MinigameSetupInfo *info) {
@@ -188,7 +192,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010BD9
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010BE84_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010C2F4_etch_n_catch);
+void func_8010C2F4_etch_n_catch(void) {
+    s32 i;
+    void *buf;
+
+    HuMemFree(D_8010C878_etch_n_catch);
+    HuMemFree(D_8010C87C_etch_n_catch[0]);
+    HuMemFree(D_8010C87C_etch_n_catch[1]);
+    for (i = 0; i < 4; i++) {
+        buf = D_8010C868_etch_n_catch[i];
+        HuMemFree(D_801113D8_etch_n_catch[i]);
+        HuMemFree(buf);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010C390_etch_n_catch);
 
