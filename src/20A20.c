@@ -191,7 +191,13 @@ typedef struct UnkStruct_80021E64 {
     /* 0x0C */ f32 radius;
 } UnkStruct_80021E64;
 
-f32 func_80021F98_main(void *arg0, s16 arg1, s16 arg2, s16 arg3, f32 *outX, f32 *outZ);
+typedef struct UnkVtx20A20 {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ s16 z;
+} UnkVtx20A20;
+
+f32 func_80021F98_main(UnkVtx20A20 *v, s16 a, s16 b, s16 c, f32 *outX, f32 *outZ);
 
 s32 func_80021E64_main(u16 arg0, s16 *arg1, void *arg2, UnkStruct_80021E64 *arg3) {
     f32 x;
@@ -212,7 +218,30 @@ s32 func_80021E64_main(u16 arg0, s16 *arg1, void *arg2, UnkStruct_80021E64 *arg3
     return x * x + z * z < r * r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_80021F98_main);
+f32 func_80021F98_main(UnkVtx20A20 *v, s16 a, s16 b, s16 c, f32 *outX, f32 *outZ) {
+    f32 dx;
+    f32 dz;
+    f32 dx2;
+    f32 dz2;
+
+    *outX = (v[a].x + v[b].x + v[c].x) / 3;
+    *outZ = (v[a].z + v[b].z + v[c].z) / 3;
+    dx = v[a].x - *outX;
+    dz = v[a].z - *outZ;
+    dx2 = v[b].x - *outX;
+    dz2 = v[b].z - *outZ;
+    if (dx * dx + dz * dz < dx2 * dx2 + dz2 * dz2) {
+        dx = dx2;
+        dz = dz2;
+    }
+    dx2 = v[c].x - *outX;
+    dz2 = v[c].z - *outZ;
+    if (dx * dx + dz * dz < dx2 * dx2 + dz2 * dz2) {
+        dx = dx2;
+        dz = dz2;
+    }
+    return HuSqrtf(dx * dx + dz * dz);
+}
 
 void *func_80022198_main(UnkList_800221CC *arg0) {
     if (arg0->unk06 == arg0->unk04) {
