@@ -17,6 +17,16 @@ typedef struct BonkersEntry {
 } BonkersEntry;
 extern BonkersEntry *D_8010BC60_baby_bowser_bonkers;
 
+typedef union BonkersColor {
+    struct {
+        u32 r : 8;
+        u32 g : 8;
+        u32 b : 8;
+        u32 a : 8;
+    } c;
+    u32 rgba;
+} BonkersColor;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801059A0_baby_bowser_bonkers);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80105BB0_baby_bowser_bonkers);
@@ -210,4 +220,12 @@ void func_8010B380_baby_bowser_bonkers(omObjData *arg0, u32 color) {
     arg0->work[3] = color & 0xFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B3AC_baby_bowser_bonkers);
+u32 func_8010B3AC_baby_bowser_bonkers(omObjData *obj) {
+    BonkersColor color;
+
+    color.c.r = obj->work[0];
+    color.c.g = obj->work[1];
+    color.c.b = obj->work[2];
+    color.c.a = obj->work[3];
+    return color.rgba;
+}
