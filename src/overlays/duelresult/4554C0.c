@@ -25,6 +25,10 @@ extern s32 D_8010D680_duelresult[6];
 void func_8010A978_duelresult();
 void func_80007EC0_main(s32);
 
+void func_80105BD0_duelresult(void);
+void func_8010856C_duelresult(void);
+extern u16 D_800D530C_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_801059A0_duelresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80105B60_duelresult);
@@ -117,7 +121,14 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult/4554C0", D_8010D810_duelres
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010856C_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010A938_duelresult);
+void func_8010A938_duelresult(void) {
+    func_80105BD0_duelresult();
+    func_8010856C_duelresult();
+    D_800D530C_main = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010A978_duelresult);
 
