@@ -13,6 +13,14 @@ extern s32 D_8010A930_chip_shot_challenge;
 
 extern s32 D_8010A934_chip_shot_challenge;
 
+typedef struct ChipShotSlot {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+} ChipShotSlot;
+extern s16 D_8010AAE8_chip_shot_challenge;
+extern ChipShotSlot D_8010AAD8_chip_shot_challenge[];
+void func_80107238_chip_shot_challenge(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801059A0_chip_shot_challenge);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80105DE0_chip_shot_challenge);
@@ -33,7 +41,17 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", D_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107048_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801071A8_chip_shot_challenge);
+void func_801071A8_chip_shot_challenge(void) {
+    s16 i = 0;
+    ChipShotSlot *slots = D_8010AAD8_chip_shot_challenge;
+
+    for (; i < 4; i++) {
+        if (((D_8010AAE8_chip_shot_challenge + i) & 3) == 0) {
+            func_80107238_chip_shot_challenge(slots[i].unk_02);
+        }
+    }
+    D_8010AAE8_chip_shot_challenge++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107238_chip_shot_challenge);
 
