@@ -190,7 +190,13 @@ void func_800F73C0_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F740C_name_81);
+void func_800F740C_name_81(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        D_80105630_name_81[i].flags &= ~1;
+    }
+}
 
 void func_800F7458_name_81(s32 index, f32 x, f32 y) {
     Name81Panel *panel = &D_80105630_name_81[index];
