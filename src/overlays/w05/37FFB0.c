@@ -345,6 +345,10 @@ s32 BoardPlayerRankCalc(s32 player);
 s16 MBPlayerTurnGet(void);
 void func_800DA778_shared_board(s32 arg0);
 
+extern s16 D_8011E810_w05[][3];
+extern s32 D_8011E824_w05;
+extern void *D_8011DEC0_w05[];
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -968,7 +972,13 @@ void func_80108E90_w05(void) {
     func_80108830_w05(0x1F, 3, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108EB4_w05);
+void func_80108EB4_w05(void) {
+    if ((MBPlayerGet(-1)->rev & 0x80) && mbWalkNum != 0) {
+        func_80115A30_w05(D_8011E810_w05, &D_8011E824_w05, D_8011DEC0_w05);
+    } else {
+        func_80108830_w05(0x58, 1, 9);
+    }
+}
 
 void func_80108F20_w05(void) {
     func_80108830_w05(0x23, 3, 4);
