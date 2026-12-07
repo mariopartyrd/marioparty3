@@ -37,6 +37,8 @@ typedef struct WinnersWheelSpinWork {
 extern omObjData *D_8010A4C0_winners_wheel;
 extern s16 D_8010A48A_winners_wheel;
 
+extern u8 D_8010A464_winners_wheel;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
@@ -162,7 +164,18 @@ void func_80109050_winners_wheel(void) {
     omAddPrcObj(func_8010907C_winners_wheel, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_8010907C_winners_wheel);
+void func_8010907C_winners_wheel(void) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        func_8001C258_main(D_8010A4C0_winners_wheel->model[0], 4, 0);
+        HuPrcSleep(10);
+        func_8001C258_main(D_8010A4C0_winners_wheel->model[0], 4, 4);
+        HuPrcSleep(10);
+    }
+    D_8010A464_winners_wheel = 4;
+    omDelPrcObj(NULL);
+}
 
 void func_80109104_winners_wheel(void) {
     omAddPrcObj(func_80109130_winners_wheel, 80, 0, 0);
