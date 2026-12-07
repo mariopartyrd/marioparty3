@@ -154,6 +154,17 @@ extern void (*D_80119E6C_duel04[])(void);
 
 void func_800E9F4C_name_81(s32, s8 *, s8 *);
 
+#include "game/board.h"
+void func_800EA46C_name_81(event_table_entry *);
+void func_800FC5A8_name_81(void (*)(void));
+void func_800FC59C_name_81(void (*)(void));
+extern event_table_entry D_80119E9C_duel04[];
+extern event_table_entry D_8011ADE8_duel04[];
+void func_801139D4_duel04(void);
+void func_801187B8_duel04(void);
+void func_800FC590_name_81(void (*)(void));
+void func_801198EC_duel04(void);
+
 void func_801059D0_duel04(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -407,7 +418,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010D960_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010D9F8_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010DA88_duel04);
+void func_8010DA88_duel04(void) {
+    if (GwSystem.playMode & 4) {
+        HuAudSeqPlay(0x1F);
+    } else {
+        HuAudSeqPlay(0x1E);
+    }
+    Hu3DCamInit(2);
+    func_8010D9F8_duel04();
+    func_800EA46C_name_81(D_80119E9C_duel04);
+    func_800EA46C_name_81(D_8011ADE8_duel04);
+    func_800FC5A8_name_81(func_801139D4_duel04);
+    func_800FC59C_name_81(func_801187B8_duel04);
+    func_800FC590_name_81(func_801198EC_duel04);
+    func_800FF640_name_81(0);
+}
 
 void func_8010DB10_duel04(void) {
     Hu3DCamInit(1U);
