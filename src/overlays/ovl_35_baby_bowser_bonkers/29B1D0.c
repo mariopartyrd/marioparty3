@@ -143,7 +143,20 @@ BonkersEntry *func_8010919C_baby_bowser_bonkers(s32 index) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801091D4_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109388_baby_bowser_bonkers);
+s32 func_80109388_baby_bowser_bonkers(BonkersEntry *entry, s32 time) {
+    if (entry->unk08 != 0) {
+        switch (entry->unk06) {
+            case 1:
+                return 1;
+            case 2:
+                if (entry->unk0A > entry->unk0E - time) {
+                    return 1;
+                }
+                break;
+        }
+    }
+    return 0;
+}
 
 s32 func_801093D4_baby_bowser_bonkers(s32 index) {
     BonkersEntry *entry = &D_8010BC60_baby_bowser_bonkers[index];
