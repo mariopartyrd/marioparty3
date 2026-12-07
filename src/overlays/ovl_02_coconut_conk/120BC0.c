@@ -90,6 +90,9 @@ typedef struct CoconutConkObjSlot {
 extern CoconutConkObjSlot D_8010B508_coconut_conk[];
 void func_801067E0_coconut_conk(omObjData *);
 
+extern CoconutConkObjSlot D_8010B820_coconut_conk[];
+void func_80106D5C_coconut_conk(omObjData *);
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -261,7 +264,18 @@ void func_80106D40_coconut_conk(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80106D5C_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80106E80_coconut_conk);
+void func_80106E80_coconut_conk(void) {
+    u8 i;
+    CoconutConkObjSlot *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 9; i++) {
+        slot = &D_8010B820_coconut_conk[i];
+        obj = omAddObj(800, 5, 10, -1, func_80106D5C_coconut_conk);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80106F18_coconut_conk);
 
