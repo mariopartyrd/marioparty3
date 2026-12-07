@@ -11,6 +11,8 @@ s32 func_80116794_mgmode(void *);
 extern u8 D_8011A270_mgmode[];
 void func_80115CAC_mgmode(s16);
 
+extern void *D_8011B610_mgmode[3];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80112200_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80112CF4_mgmode);
@@ -89,6 +91,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801160A0_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_8011611C_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80116260_mgmode);
+void func_80116260_mgmode(void) {
+    memset(D_8011B610_mgmode[0], 0xFF, 0x4B00);
+    memset(D_8011B610_mgmode[1], 0xFF, 0x4B00);
+    memset(D_8011B610_mgmode[2], 0xFF, 0x4B00);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801162B4_mgmode);
