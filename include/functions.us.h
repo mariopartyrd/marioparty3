@@ -139,7 +139,7 @@ void func_800555E8_main(s16 group, s16 member, u16 arg2, u16 arg3, u16 arg4, u16
 void func_8004A950_main(void);
 void ResetVibrator(s16);
 void func_800035E8_main(s32);
-void func_800500E0_main(s32);
+s32 func_800500E0_main(s32);
 void func_800600C0_main(s16 winId, s32 arg1);
 void func_8004A880_main(s16);
 void func_8004A918_main(s32);

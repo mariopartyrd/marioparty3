@@ -23,6 +23,8 @@ void func_8000C6C0_main(s8, u16, void *, u16);
 s32 ReadEepromCommonBuf(u8 *buf);
 
 s32 func_80050064_main(s32 arg0);
+s32 func_8004F504_main(u8 *sourceData);
+s32 SavePlayerStruct(u8 *sourceData);
 void ClearBoxBuf(s8 saveFileIndex);
 
 void func_8004FCF0_main(void) {
@@ -74,7 +76,28 @@ s32 func_80050064_main(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_800500E0_main);
+s32 func_800500E0_main(s32 arg0) {
+    s16 i;
+    u16 offset;
+
+    if (D_800BBAB0_main != 0) {
+        func_80050064_main(0);
+        func_8000C6C0_main(D_800A1E81_main, D_800D04B0_main, gEncodedSaveBuffer, func_8004F504_main((u8 *)&GwSystem));
+        offset = D_800D04B0_main + D_800CBB64_main;
+        for (i = 0; i < 4; i++) {
+            func_8000C6C0_main(D_800A1E81_main, offset, gEncodedSaveBuffer, SavePlayerStruct((u8 *)&GwPlayer[i]));
+            offset += D_800CCF54_main;
+        }
+        if (arg0 != 0) {
+            func_80050D38_main();
+            WriteEepromBox(D_800A1E81_main);
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_80050200_main);
 
