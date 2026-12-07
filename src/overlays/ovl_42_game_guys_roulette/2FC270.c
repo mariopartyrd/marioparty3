@@ -26,6 +26,12 @@ void func_80109D14_game_guys_roulette(void);
 
 void func_8000BC48_main(u16, u16);
 
+void func_80105A28_game_guys_roulette(void);
+void func_80105A78_game_guys_roulette(void);
+void func_80105BD8_game_guys_roulette(void);
+void func_80105CD0_game_guys_roulette(omObjData *);
+void func_801089EC_game_guys_roulette(omObjData *);
+
 void func_801059A0_game_guys_roulette(void) {
     func_80105C40_game_guys_roulette();
 }
@@ -70,7 +76,17 @@ void func_80105A78_game_guys_roulette(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105BD8_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105C40_game_guys_roulette);
+void func_80105C40_game_guys_roulette(void) {
+    Hu3DAnimInit(32);
+    func_800142A0_main(32);
+    omInitObjMan(32, 32);
+    func_8004A208_main();
+    func_80105A28_game_guys_roulette();
+    func_80105A78_game_guys_roulette();
+    func_80105BD8_game_guys_roulette();
+    omAddObj(1000, 0, 0, -1, func_80105CD0_game_guys_roulette);
+    omAddObj(2000, 0, 0, -1, func_801089EC_game_guys_roulette);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105CD0_game_guys_roulette);
 
