@@ -68,7 +68,17 @@ s32 func_8010840C_bowser_toss(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80108444_bowser_toss);
+s32 func_80108444_bowser_toss(void) {
+    s32 i;
+    BowserTossEntry *entry;
+
+    for (i = 0, entry = D_8010FB74_bowser_toss; i < 2; i++, entry++) {
+        if (entry->unk0C != 10) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 void func_8010847C_bowser_toss(omObjData *obj, s16 a, s16 b) {
     HmfModel *first = &HmfModelData[obj->model[a]];
