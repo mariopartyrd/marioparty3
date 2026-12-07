@@ -4,6 +4,9 @@ extern s32 D_8011B3EC_mgmode;
 extern s16 D_8011B3E4_mgmode;
 void func_801168E0_mgmode(s32);
 
+extern s16 D_8011B8B6_mgmode[];
+extern Vec D_8011AA80_mgmode[][25];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_801059A0_mgmode);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A400_mgmode);
@@ -56,7 +59,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80108DDC_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_801090C4_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80109C10_mgmode);
+void func_80109C10_mgmode(s16 mode, s16 slot) {
+    s16 model;
+    f32 x;
+    f32 z;
+    f32 len;
+
+    if (mode == 6 && slot == 0) {
+        model = D_8011B8B6_mgmode[7];
+    } else {
+        model = D_8011B8B6_mgmode[mode];
+    }
+    func_8001C258_main(model, 4, 0);
+    Hu3DModelRotSet(model, 15.0f, CRot.y, 0.0f);
+    x = sindf(CRot.y) * cosdf(CRot.x);
+    z = cosdf(CRot.y) * cosdf(CRot.x);
+    len = HuSqrtf(x * x + z * z);
+    x = x / len * 20.0f;
+    z = z / len * 20.0f;
+    Hu3DModelPosSet(model, x + D_8011AA80_mgmode[mode][slot].x, D_8011AA80_mgmode[mode][slot].y - 3.0f,
+                    z + D_8011AA80_mgmode[mode][slot].z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80109DBC_mgmode);
 
