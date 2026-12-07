@@ -755,7 +755,10 @@ void func_801110AC_opening(f32 *posX, f32 *posY, f32 *posZ, f32 *targetX, f32 *t
     *targetZ = D_80117350_opening[1].z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801110F0_opening);
+void func_801110F0_opening(f32 posX, f32 posY, f32 posZ, f32 targetX, f32 targetY, f32 targetZ) {
+    HuVecCopyXYZ(&D_80117350_opening[0], posX, posY, posZ);
+    HuVecCopyXYZ(&D_80117350_opening[1], targetX, targetY, targetZ);
+}
 
 f32 func_80111164_opening(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     return -(atan2df(arg3 - arg1, arg2 - arg0) - 90.0f);
