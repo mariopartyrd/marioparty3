@@ -59,6 +59,15 @@ void func_800EF7C8_name_81(Object *, f32, f32);
 
 s16 MBDMasuLinkMasuIdGet(u16, u16);
 
+typedef struct UnkVecStruct {
+    Vec unk_00;
+    Vec coords; //?
+    Vec *unk_18;
+    s32 unk_1C;
+    s32 unk_20;
+} UnkVecStruct; // sizeof 0x24
+void func_800EBB00_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB680_name_81);
 
 void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
@@ -147,7 +156,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBAD4_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBB00_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBC60_name_81);
+Process *func_800EBC60_name_81(Vec *arg0, Vec *arg1, Vec *arg2, s32 arg3) {
+    Process *temp_v0 = omAddPrcObj(func_800EBB00_name_81, 0x4002U, 0, 0x80);
+    UnkVecStruct *temp_v0_2 = HuMemMemoryAlloc(temp_v0->heap, sizeof(UnkVecStruct));
+
+    temp_v0->user_data = temp_v0_2;
+    HuVecCopyXYZ(&temp_v0_2->unk_00, arg0->x, 0.0f, arg0->z);
+    HuVecCopyXYZ(&temp_v0_2->coords, arg1->x, 0.0f, arg1->z);
+    temp_v0_2->unk_18 = arg2;
+    temp_v0_2->unk_1C = arg3;
+    temp_v0_2->unk_20 = 0;
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBD1C_name_81);
 
