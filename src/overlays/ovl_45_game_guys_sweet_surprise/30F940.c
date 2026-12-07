@@ -42,6 +42,9 @@ extern s16 D_8010CFEA_game_guys_sweet_surprise;
 
 extern s16 D_8010CFE8_game_guys_sweet_surprise;
 
+extern u16 D_8010CF78_game_guys_sweet_surprise[];
+void func_8000BB94_main(u16);
+
 void func_801059A0_game_guys_sweet_surprise(void) {
     func_80105A28_game_guys_sweet_surprise();
 }
@@ -168,7 +171,13 @@ void func_80107418_game_guys_sweet_surprise(omObjData *obj) {
     obj->func = func_80107B50_game_guys_sweet_surprise;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_80107478_game_guys_sweet_surprise);
+void func_80107478_game_guys_sweet_surprise(void) {
+    D_8010CF78_game_guys_sweet_surprise[0] = func_8010AD94_game_guys_sweet_surprise(0x660000, 0x4000, 1000, 160, 120);
+    D_8010CF78_game_guys_sweet_surprise[1] = func_8010AD94_game_guys_sweet_surprise(0x660001, 0x4000, 1000, 160, 120);
+    D_8010CF78_game_guys_sweet_surprise[2] = func_8010AD94_game_guys_sweet_surprise(0x660002, 0x4000, 1000, 160, 120);
+    func_8000BB94_main(D_8010CF78_game_guys_sweet_surprise[1]);
+    func_8000BB94_main(D_8010CF78_game_guys_sweet_surprise[2]);
+}
 
 void func_80107514_game_guys_sweet_surprise(void) {
     D_8010CF82_game_guys_sweet_surprise = func_8010AD94_game_guys_sweet_surprise(0x660003, 0, 900, 269, 44);
