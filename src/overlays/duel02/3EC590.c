@@ -173,6 +173,8 @@ typedef struct DuelCameraPoints {
 void func_800ECD0C_name_81(s32, s32, s32);
 void func_800E27D4_name_81(s32, Vec *, Vec *, Vec *);
 
+void func_8010EA68_duel02(void);
+
 void func_801059D0_duel02(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -599,7 +601,13 @@ void func_8010EA10_duel02(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010EA68_duel02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010EB40_duel02);
+void func_8010EB40_duel02(s32 arg0) {
+    Process *process = omAddPrcObj(func_8010EA68_duel02, 0x1000, 0, 0x40);
+    DuelPrcArgs *work = HuMemMemoryAlloc(process->heap, sizeof(DuelPrcArgs));
+
+    process->user_data = work;
+    work->unk_00 = arg0;
+}
 
 void func_8010EB98_duel02(s32 index) {
     func_800D90D0_name_81(D_80117638_duel02[index], 0, 0);
