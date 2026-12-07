@@ -48,6 +48,9 @@ void func_800E1490_minigame(u8);
 extern u16 D_800EBE28_minigame;
 extern omObjData *D_800EC1C0_minigame[];
 
+void func_801081C0_baby_bowser_bonkers(omObjData *);
+void func_80109704_baby_bowser_bonkers(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801059A0_baby_bowser_bonkers);
 
 void func_80105BB0_baby_bowser_bonkers(omObjData *obj) {
@@ -111,7 +114,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801080D0_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108160_baby_bowser_bonkers);
+void func_80108160_baby_bowser_bonkers(void) {
+    BonkersEntry *entries = HuMemAllocTag(0x2A0, 31000);
+
+    D_8010BC60_baby_bowser_bonkers = entries;
+    memset(entries, 0, 0x2A0);
+    omAddObj(2, 8, 0, -1, func_801081C0_baby_bowser_bonkers);
+    func_80109704_baby_bowser_bonkers();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801081C0_baby_bowser_bonkers);
 
