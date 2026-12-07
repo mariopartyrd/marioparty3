@@ -61,4 +61,15 @@ void func_8006D9B0_main(ALEventQueue *evtq, void *state) {
     osSetIntMask(mask);
 }
 
-INCLUDE_ASM("asm/nonmatchings/6DFD0", func_8006DA58_main);
+s32 func_8006DA58_main(s32 i, f32 f) {
+    f64 rd;
+    int ri;
+
+    rd = i / f;
+    if (rd > 2147483647) {
+        ri = 2147483647;
+    } else {
+        ri = rd;
+    }
+    return ri;
+}
