@@ -92,6 +92,9 @@ extern MStory5Actor D_801152E0_mstory5;
 extern s32 D_80115258_mstory5[];
 extern void (*D_801152CC_mstory5)(void);
 
+extern s8 D_80114738_mstory5;
+void func_80050064_main(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -100,7 +103,19 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A8_mstory5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80105BDC_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80105CCC_mstory5);
+void func_80105CCC_mstory5(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        if (D_80114738_mstory5 == 0) {
+            WipeCreateOut(2, 20);
+            HuAudSeqFadeOut(30);
+            D_80114738_mstory5 = 1;
+        } else if (WipeStatGet() == 0) {
+            func_8005F524_main();
+            func_80050064_main(1);
+            omOvlReturnEx(1);
+        }
+    }
+}
 
 void func_80105D4C_mstory5(void) {
     func_8001C814_main(D_801151B2_mstory5, 4, 0);
