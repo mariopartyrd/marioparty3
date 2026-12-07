@@ -651,7 +651,9 @@ INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001D638_main);
 
 typedef struct {
     /* 0x00 */ u8 unk00;
-    /* 0x01 */ char unk01[3];
+    /* 0x01 */ s8 unk01;
+    /* 0x02 */ s8 unk02;
+    /* 0x03 */ s8 unk03;
     /* 0x04 */ s16 unk04[4];
     /* 0x0C */ f32 unk0C;
     /* 0x10 */ f32 unk10;
@@ -743,7 +745,113 @@ void func_8001DACC_main(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001DDB8_main);
+extern f32 D_800A0A7C_main;
+
+void func_8001DDB8_main(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4) {
+    f32 sn[4];
+    f32 cs[4];
+    UnkHmfJitterTbl tbl;
+    UnkHmfVtxGroup *grp;
+    Vtx_t *src;
+    Vtx_t *dst;
+    f32 scale;
+    f32 s;
+    f32 c;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s16 cx;
+    s16 cy;
+    s16 cz;
+    s16 ox;
+    s16 oy;
+    s16 oz;
+    s16 ax;
+    s16 ay;
+    s16 az;
+    s16 n;
+    s16 idx;
+    s16 *p;
+    s16 i;
+    s16 j;
+
+    tbl = D_800A6C04_main;
+    grp = (UnkHmfVtxGroup *)hmf->unkB0 + (u16)arg3;
+    scale = 1.0f - arg1;
+    sn[0] = sindf(D_800A0A7C_main);
+    cs[0] = cosdf(D_800A0A7C_main);
+    sn[1] = sindf(-D_800A0A7C_main / 2.0f);
+    cs[1] = cosdf(-D_800A0A7C_main / 2.0f);
+    sn[2] = sindf(D_800A0A7C_main / 2.0f);
+    cs[2] = cosdf(D_800A0A7C_main / 2.0f);
+    sn[3] = sindf(-D_800A0A7C_main);
+    cs[3] = cosdf(-D_800A0A7C_main);
+    for (i = 0; i < arg4; i++) {
+        s = sn[i & 3];
+        c = cs[i & 3];
+        cx = grp->unk0C;
+        cy = grp->unk10;
+        cz = grp->unk14;
+        ox = cx * arg2 + cx * (1.0f - arg2) * tbl.v[i & 7];
+        oy = cy * arg2 + cy * (1.0f - arg2) * tbl.v[i & 7];
+        oz = cz * arg2 + cz * (1.0f - arg2) * tbl.v[i & 7];
+        n = grp->unk00 & 0x7F;
+        p = grp->unk04;
+        ax = grp->unk01;
+        if (ax < 0) {
+            ax = -ax;
+        }
+        ay = grp->unk02;
+        if (ay < 0) {
+            ay = -ay;
+        }
+        az = grp->unk03;
+        if (az < 0) {
+            az = -az;
+        }
+        if (ax > ay && ax > az) {
+            for (j = 0; j < n; j++) {
+                idx = *p;
+                src = (Vtx_t *)hmf->unk40 + idx;
+                dst = &hmf->unk44[D_800D2008_main][idx].v;
+                dx = src->ob[0] - cx;
+                dy = src->ob[1] - cy;
+                dz = src->ob[2] - cz;
+                dst->ob[0] = (dx * c + dy * s) * scale + ox;
+                dst->ob[1] = (-dx * s + dy * c) * scale + oy;
+                dst->ob[2] = dz * scale + oz;
+                p++;
+            }
+        } else if (ay > az) {
+            for (j = 0; j < n; j++) {
+                idx = *p;
+                src = (Vtx_t *)hmf->unk40 + idx;
+                dst = &hmf->unk44[D_800D2008_main][idx].v;
+                dx = src->ob[0] - cx;
+                dy = src->ob[1] - cy;
+                dz = src->ob[2] - cz;
+                dst->ob[0] = dx * scale + ox;
+                dst->ob[1] = (dy * c + dz * s) * scale + oy;
+                dst->ob[2] = (-dy * s + dz * c) * scale + oz;
+                p++;
+            }
+        } else {
+            for (j = 0; j < n; j++) {
+                idx = *p;
+                src = (Vtx_t *)hmf->unk40 + idx;
+                dst = &hmf->unk44[D_800D2008_main][idx].v;
+                dx = src->ob[0] - cx;
+                dy = src->ob[1] - cy;
+                dz = src->ob[2] - cz;
+                dst->ob[0] = (dx * c - dz * s) * scale + ox;
+                dst->ob[1] = dy * scale + oy;
+                dst->ob[2] = (dx * s + dz * c) * scale + oz;
+                p++;
+            }
+        }
+        grp++;
+    }
+}
 
 extern HmfData_Unk84_Entry2 *D_800D1FCC_main;
 u16 func_80011460_main(char *name);
