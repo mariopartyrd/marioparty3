@@ -71,6 +71,8 @@ typedef struct PuddleExitWork {
     /* 0x04 */ s8 state;
 } PuddleExitWork;
 
+extern void *D_80111660_puddle_paddle;
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -209,7 +211,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010AB
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010B574_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010B820_puddle_paddle);
+void func_8010B820_puddle_paddle(void) {
+    D_80111664_puddle_paddle = HuMemAllocTag(20 * sizeof(PuddlePaddleSprite), 0x7918);
+    memset(D_80111664_puddle_paddle, 0, 20 * sizeof(PuddlePaddleSprite));
+    D_80111660_puddle_paddle = HuMemAllocTag(0x280, 0x7918);
+    memset(D_80111660_puddle_paddle, 0, 0x280);
+    D_80111668_puddle_paddle = HuMemAllocTag(0x240, 0x7918);
+    memset(D_80111668_puddle_paddle, 0, 0x240);
+    D_8011166C_puddle_paddle = HuMemAllocTag(0xA0, 0x7918);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010B8B4_puddle_paddle);
 
