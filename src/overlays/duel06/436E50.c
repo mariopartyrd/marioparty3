@@ -182,6 +182,10 @@ void func_8010E350_duel06(void);
 void func_8010EAD0_duel06(void);
 void func_8010D964_duel06(void);
 
+extern s32 D_801144D0_duel06[];
+extern Process *D_80114D54_duel06;
+void func_8010DB34_duel06(void);
+
 void func_801059D0_duel06(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -512,7 +516,17 @@ void func_8010DC0C_duel06(void) {
     func_8001D33C_main(D_80114D50_duel06->omObj1->model[0], D_80114858_duel06)->unk_14 = (GwSystem.bank_coins - 5) * 60;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010DCB0_duel06);
+void func_8010DCB0_duel06(void) {
+    Object *obj = func_800D8010_name_81(0x34, (s32)D_801144D0_duel06);
+
+    func_800D8944_name_81(obj);
+    D_80114D50_duel06 = obj;
+    obj->flags |= 2;
+    HuVecCopy3F(&obj->coords, &MBDMasuGet(0x1C)->coords);
+    func_8010DC0C_duel06();
+    D_80114D54_duel06 = omAddPrcObj(func_8010DB34_duel06, 10, 0, 0);
+    omPrcSetStatBit(D_80114D54_duel06, 0xA0);
+}
 
 void func_8010DD44_duel06(void) {
     Object *obj;
