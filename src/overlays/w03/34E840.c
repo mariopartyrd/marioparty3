@@ -202,6 +202,14 @@ void func_800E2260_shared_board(s32 arg0, char *arg1);
 void func_800EC3C0_shared_board(s32 arg0);
 s32 func_800EF0D8_shared_board(s32 arg0);
 
+extern Unk3 *D_8011EB10_w03;
+extern Unk3 *D_8011EB14_w03;
+extern Unk3 *D_8011EB20_w03;
+extern Unk3 *D_8011EB18_w03;
+extern Unk3 *D_8011EB1C_w03;
+s32 MBCameraStopCheck(void);
+Unk3 *func_800E210C_shared_board(s16 arg0, s16 arg1, u8 arg2);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -437,7 +445,20 @@ void func_80106D28_w03(void) {
     mbItemBtnF = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80106D84_w03);
+void func_80106D84_w03(void) {
+    while (MBCameraStopCheck() != 0) {
+        HuPrcVSleep();
+    }
+    HuPrcVSleep();
+    D_8011EB10_w03 = func_800E210C_shared_board(0, 0x92, 1);
+    D_8011EB14_w03 = func_800E210C_shared_board(1, 0xA0, 1);
+    D_8011EB20_w03 = func_800E210C_shared_board(0xD, 0xAE, 1);
+    D_8011EB18_w03 = func_800E210C_shared_board(3, 0xBC, 1);
+    D_8011EB1C_w03 = func_800E210C_shared_board(0xB, 0xCA, 1);
+    HuPrcSleep(3);
+    mbCameraBtnF = 1;
+    D_800D51F8_main = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80106E54_w03);
 
