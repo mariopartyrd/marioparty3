@@ -2,10 +2,14 @@
 #include "game/audio.h"
 #include "game/gamework_data.h"
 #include "game/sprite.h"
+#include "game/data.h"
+#include "gcc/string.h"
 #include "stdarg.h"
 #include "include_asm.h"
 
 f32 sindf(f32);
+void *HuMemMemoryAllocPerm(u32 size);
+void HuMemMemoryFreePerm(void *ptr);
 
 extern Gfx *gMainGfxPos;
 extern s8 HmfPauseF;
