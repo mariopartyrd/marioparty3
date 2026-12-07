@@ -2021,7 +2021,14 @@ void func_80115EB0_w05(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80115FB0_w05);
+void func_80115FB0_w05(s32 index) {
+    D_80120880_w05[index] = omAddObj(0x3FFF, 0, 0, -1, func_80115D04_w05);
+    D_80120880_w05[index]->work[0] = index;
+    D_80120880_w05[index]->work[1] = 0;
+    D_80120880_w05[index]->work[2] = 0;
+    D_80120880_w05[index]->rot.x = MBRand(360.0f);
+    D_80120880_w05[index]->trans.x = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011604C_w05);
 
