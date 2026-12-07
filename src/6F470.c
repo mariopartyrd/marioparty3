@@ -47,7 +47,16 @@ typedef struct {
     /* 0x18 */ s16 *input;
     /* 0x1C */ s32 length;
     /* 0x20 */ struct UnkDelay6F470_s *delay;
+    /* 0x24 */ u8 section_count;
 } UnkReverb6F470;
+
+typedef struct {
+    /* 0x00 */ ALFilter filter;
+    /* 0x14 */ s32 sourceCount;
+    /* 0x18 */ s32 maxSources;
+    /* 0x1C */ ALFilter **sources;
+    /* 0x20 */ UnkReverb6F470 *fx;
+} UnkAuxBus6F470;
 
 typedef struct {
     /* 0x00 */ char unk00[0x14];
@@ -76,6 +85,9 @@ typedef struct UnkDelay6F470_s {
 } UnkDelay6F470; // size 0x28
 
 void func_800733E0_main(UnkLowPass6F470 *lp);
+Acmd *func_8006F330_main(UnkReverb6F470 *r, struct UnkDelay6F470_s *d, s32 buff, Acmd *p);
+Acmd *func_8006F668_main(UnkReverb6F470 *r, s16 *curr_ptr, s32 buff, Acmd *p);
+Acmd *func_8006F780_main(UnkLowPass6F470 *lp, s32 buff, Acmd *p);
 
 f32 func_80076A4C_main(UnkDelay6F470 *d, s32 count);
 Acmd *func_8006F540_main(UnkReverb6F470 *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
@@ -149,7 +161,77 @@ void func_8006ECFC_main(UnkVoice6F470 *e, s32 (*initFunc)(void *), ALHeap *hp) {
     e->unk80 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/6F470", func_8006EE30_main);
+Acmd *func_8006EE30_main(s32 sampleOffset, Acmd *p) {
+    Acmd *ptr = p;
+    UnkReverb6F470 *r = ((UnkAuxBus6F470 *)D_800A2884_main->mainBus)->fx;
+    s16 i, buff1, buff2, input, output;
+    s16 *in_ptr, *out_ptr, *prev_out_ptr = 0;
+    UnkDelay6F470 *d;
+
+    ptr = func_8006E870_main(sampleOffset, p);
+
+    input = 0x7C0;
+    output = 0x930;
+    buff1 = 0;
+    buff2 = 0x170;
+
+    aMix(ptr++, 0, 0xDA83, 0x7C0, input);
+    aMix(ptr++, 0, 0x5A82, 0x930, input);
+
+    ptr = func_8006F668_main(r, r->input, input, ptr);
+
+    aClearBuffer(ptr++, output, 0xB8 << 1);
+
+    for (i = 0; i < r->section_count; i++) {
+        d = &r->delay[i];
+        in_ptr = &r->input[-d->input];
+        out_ptr = &r->input[-d->output];
+
+        if (in_ptr == prev_out_ptr) {
+            s16 tmp = buff2;
+            buff2 = buff1;
+            buff1 = tmp;
+        } else {
+            ptr = func_8006F540_main(r, in_ptr, buff1, 0xB8, ptr);
+        }
+        ptr = func_8006F330_main(r, d, buff2, ptr);
+
+        if (d->ffcoef) {
+            aMix(ptr++, 0, (u16)d->ffcoef, buff1, buff2);
+            if (!d->rs && !d->lp) {
+                ptr = func_8006F668_main(r, out_ptr, buff2, ptr);
+            }
+        }
+
+        if (d->fbcoef) {
+            aMix(ptr++, 0, (u16)d->fbcoef, buff2, buff1);
+            ptr = func_8006F668_main(r, in_ptr, buff1, ptr);
+        }
+
+        if (d->lp) {
+            ptr = func_8006F780_main(d->lp, buff2, ptr);
+        }
+
+        if (!d->rs) {
+            ptr = func_8006F668_main(r, out_ptr, buff2, ptr);
+        }
+
+        if (d->gain) {
+            aMix(ptr++, 0, (u16)d->gain, buff2, output);
+        }
+
+        prev_out_ptr = &r->input[d->output];
+    }
+
+    r->input += 0xB8;
+    if (r->input > &r->base[r->length]) {
+        r->input -= r->length;
+    }
+
+    aDMEMMove(ptr++, output, 0x7C0, 0xB8 << 1);
+
+    return ptr;
+}
 
 s32 func_8006F140_main(void *filter, s32 paramID, void *param) {
     UnkReverb6F470 *f = (UnkReverb6F470 *)filter;
