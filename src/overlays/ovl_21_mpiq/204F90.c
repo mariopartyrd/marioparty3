@@ -23,11 +23,20 @@ void func_80107168_mpiq(omObjData *);
 extern s32 D_8010CA90_mpiq[];
 extern s32 D_8010CAA0_mpiq[];
 
+void func_800557A0_main(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105D60_mpiq);
+void func_80105D60_mpiq(void) {
+    if (WipeStatGet() == 0) {
+        func_8005F524_main();
+        GMesClose();
+        func_800557A0_main();
+        omOvlReturnEx(1);
+    }
+}
 
 void func_80105DA4_mpiq(s32 arg0) {
     func_80105E14_mpiq(arg0, 0);
