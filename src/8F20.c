@@ -52,7 +52,6 @@ typedef struct MP3DmaHeads08320 {
     MP3DmaNode *free;
 } MP3DmaHeads08320;
 
-
 extern OSIoMesg D_800ABAA0_main[];
 
 extern MP3DmaNode *D_800ABA70_main;
@@ -80,13 +79,14 @@ extern void *D_800ABE38_main;
 extern void *D_800AB7D8_main[2];
 extern MP3AudioCommandEntry *D_800AB7E0_main[3];
 extern u32 D_800ABA80_main;
+extern OSThread D_800AB7F0_main;
+void func_8006B764_main(ALGlobals *);
 
 void *func_800010B8_main(s32 size);
 void func_8006B720_main(ALGlobals *globals, ALSynConfig *config);
 
 void *func_80008B94_main(void **arg0);
 void RemoveSchedulerClient(unkSchedStruct *client);
-
 
 s32 func_80008320_main(MP3AudioInitConfig *config, ALHeap *heap) {
     ALSynConfig synthConfig;
@@ -133,8 +133,7 @@ s32 func_80008320_main(MP3AudioInitConfig *config, ALHeap *heap) {
     D_800ABA84_main = config->bufferLifetime;
 
     dmaNodes = func_800010B8_main(
-        config->numDmaBuffers * sizeof(MP3DmaNode)
-    );
+        config->numDmaBuffers * sizeof(MP3DmaNode));
     if (dmaNodes == NULL) {
         return 1;
     }
@@ -176,8 +175,7 @@ s32 func_80008320_main(MP3AudioInitConfig *config, ALHeap *heap) {
 
     for (i = 0; i < 3; i++) {
         D_800AB7E0_main[i] = func_800010B8_main(
-            sizeof(MP3AudioCommandEntry)
-        );
+            sizeof(MP3AudioCommandEntry));
 
         if (D_800AB7E0_main[i] == NULL) {
             return 3;
@@ -197,10 +195,13 @@ s32 func_80008320_main(MP3AudioInitConfig *config, ALHeap *heap) {
     return 0;
 }
 
-
 INCLUDE_ASM("asm/nonmatchings/8F20", func_80008678_main);
 
-INCLUDE_ASM("asm/nonmatchings/8F20", func_8000870C_main);
+void func_8000870C_main(str800D5298 *arg0) {
+    osDestroyThread(&D_800AB7F0_main);
+    func_8006B764_main(&D_800ABA10_main);
+    func_80008CC0_main((void *)arg0->unk64, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/8F20", func_80008750_main);
 
@@ -208,7 +209,6 @@ INCLUDE_ASM("asm/nonmatchings/8F20", func_8000889C_main);
 
 void func_800089D8_main(void) {
 }
-
 
 u32 func_800089E0_main(u32 inputRomAddress, u32 requestSize) {
     register MP3DmaNode *node __asm__("$17");
@@ -223,7 +223,6 @@ u32 func_800089E0_main(u32 inputRomAddress, u32 requestSize) {
     register u32 ramAddress __asm__("$19");
     u32 alignment;
     s32 messageIndex;
-
 
     node = D_800ABA70_main;
 
@@ -245,18 +244,18 @@ u32 func_800089E0_main(u32 inputRomAddress, u32 requestSize) {
                 continue;
             }
 
-                node->lastUsedFrame = D_800ABA78_main;
+            node->lastUsedFrame = D_800ABA78_main;
 
-                {
-                    register u32 address __asm__("$4") =
-                        romAddress + node->ramAddress;
-                    return osVirtualToPhysical(
-                        (void *)(address - node->romAddress));
-                }
+            {
+                register u32 address __asm__("$4") =
+                    romAddress + node->ramAddress;
+                return osVirtualToPhysical(
+                    (void *)(address - node->romAddress));
+            }
         }
     }
     freeHead = &D_800ABA74_main;
-    __asm__ volatile ("" : "=r"(freeHead) : "0"(freeHead));
+    __asm__ volatile("" : "=r"(freeHead) : "0"(freeHead));
     node = *freeHead;
 
     if (node == NULL) {
@@ -271,7 +270,7 @@ u32 func_800089E0_main(u32 inputRomAddress, u32 requestSize) {
         alLink(&node->link, &previous->link);
     } else {
         activeHead = &D_800ABA70_main;
-        __asm__ volatile ("" : "=r"(activeHead) : "0"(activeHead));
+        __asm__ volatile("" : "=r"(activeHead) : "0"(activeHead));
         active = *activeHead;
 
         if (active != NULL) {
@@ -286,7 +285,6 @@ u32 func_800089E0_main(u32 inputRomAddress, u32 requestSize) {
             node->link.prev = NULL;
         }
     }
-
 
     ramAddress = node->ramAddress;
 
@@ -308,13 +306,10 @@ u32 func_800089E0_main(u32 inputRomAddress, u32 requestSize) {
     osEPiStartDma(
         (OSPiHandle *)D_800ABE38_main,
         message,
-        OS_READ
-    );
+        OS_READ);
 
-    return osVirtualToPhysical((void *)ramAddress)
-        + alignment;
+    return osVirtualToPhysical((void *)ramAddress) + alignment;
 }
-
 
 /* MP3_8B94_TARGET_TEST: candidate based on six original MIPS instructions */
 /* Audio DMA callback defined above. */
@@ -323,7 +318,6 @@ void *func_80008B94_main(void **arg0) {
     *arg0 = &D_800ABA70_main;
     return (void *)func_800089E0_main;
 }
-
 
 void func_80008BAC_main(void) {
     s32 i;
@@ -343,8 +337,7 @@ void func_80008BAC_main(void) {
 
             next = (MP3DmaNode *)node->link.next;
 
-            if ((u32)(node->lastUsedFrame + D_800ABA84_main)
-                < D_800ABA78_main) {
+            if ((u32)(node->lastUsedFrame + D_800ABA84_main) < D_800ABA78_main) {
 
                 if (*head == node) {
                     *head = next;
@@ -363,13 +356,11 @@ void func_80008BAC_main(void) {
 
             node = next;
         } while (node != NULL);
-
     }
 
     D_800ABA7C_main = 0;
     D_800ABA78_main++;
 }
-
 
 void func_80008CC0_main(void *unused, s32 removeClient) {
     if (removeClient != 0) {
@@ -381,12 +372,10 @@ void func_80008CC0_main(void *unused, s32 removeClient) {
     }
 }
 
-
 void func_80008D28_main(
     MP3AudioTask *audioTask,
     OSMesg message,
-    u32 commandEnd
-) {
+    u32 commandEnd) {
     u32 *commandStarts;
     u32 *currentStart;
     u32 index;
