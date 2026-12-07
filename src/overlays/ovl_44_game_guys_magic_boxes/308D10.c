@@ -26,6 +26,20 @@ typedef struct MagicBoxesParams {
     /* 0x1C */ f32 unk1C;
 } MagicBoxesParams;
 
+typedef struct MagicBoxesShape {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ u16 unk08;
+    /* 0x0A */ u16 unk0A;
+    /* 0x0C */ u16 unk0C;
+    /* 0x0E */ char unk0E[2];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+} MagicBoxesShape;
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -186,7 +200,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109C98_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109CFC_game_guys_magic_boxes);
+void func_80109CFC_game_guys_magic_boxes(MagicBoxesShape *shape, s16 arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, u16 arg6, f32 arg7, f32 arg8, f32 arg9) {
+    shape->unk02 = arg1;
+    shape->unk04 = arg2;
+    shape->unk06 = arg3;
+    shape->unk08 = arg4;
+    shape->unk0A = arg5;
+    shape->unk0C = arg6;
+    shape->unk10 = arg7;
+    shape->unk14 = arg8;
+    shape->unk18 = arg9;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109D3C_game_guys_magic_boxes);
 
