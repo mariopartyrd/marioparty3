@@ -196,7 +196,7 @@ extern s16 D_80120836_w05;
 extern s32 D_8011EDA0_w05[];
 
 void func_8010F400_w05(void);
-s32 func_80112910_w05(u8 *, s32);
+s32 func_80112910_w05(u8 *arg0, s32 arg1);
 void func_8010F5D0_w05(void);
 extern Vec2f D_8011ED14_w05[];
 extern Vec2f D_8011ECF4_w05[];
@@ -322,6 +322,14 @@ extern s16 mbDlgWinId;
 
 s16 MBWinCreate(s16 arg0, s16 *arg1, s16 arg2);
 void func_800EBF98_shared_board(s16 arg0, s32 arg1);
+extern s16 mbDlgWinId;
+
+extern const u8 D_80120620_w05[];
+extern s32 D_80120848_w05;
+extern s32 D_8012084C_w05;
+s32 func_800EDC40_shared_board(void);
+extern GW_PLAYER GwPlayer[5]; // 5 players due to remnants of mp2's bowser bomb
+extern GW_SYSTEM GwSystem;
 extern s16 mbDlgWinId;
 
 s16 func_801059D0_w05(void) {
@@ -1573,7 +1581,63 @@ void func_801123C4_w05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80112554_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80112910_w05);
+s32 func_80112910_w05(u8 *arg0, s32 arg1) {
+    s32 delay = 0;
+    s16 inputs[MB_MAX_PLAYERS];
+    u8 buttons[MB_MAX_PLAYERS];
+    s32 i;
+    s32 j;
+
+    *(Unk4Bytes *)buttons = *(Unk4Bytes *)D_80120620_w05;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (i == GwSystem.current_player_index) {
+            if (GwPlayer[i].stat & 1) {
+                delay = 1; // Required for matching register allocation.
+                if (arg1 != 0) {
+                    delay = D_80120848_w05 + 1;
+                } else {
+                    delay = D_8012084C_w05 + 1;
+                }
+                inputs[GwPlayer[i].pad] = 0x400;
+            } else {
+                func_8005FE54_main(mbDlgWinId, buttons[GwPlayer[i].pad]);
+                inputs[GwPlayer[i].pad] = -1;
+            }
+        } else {
+            inputs[GwPlayer[i].pad] = 0;
+        }
+    }
+
+    if (delay != 0) {
+        func_8005B63C_main(mbDlgWinId, 2, 2);
+        for (j = 0; delay != 0; j++) {
+            if (--delay == 0) {
+                inputs[GwPlayer[GwSystem.current_player_index].pad] = 0x8000;
+            }
+            if (j == 0) {
+                func_8005F698_main(inputs[0], inputs[1], inputs[2], inputs[3],
+                                   func_800EDC40_shared_board());
+            } else {
+                func_8005F698_main(inputs[0], inputs[1], inputs[2], inputs[3], 5);
+            }
+        }
+    } else {
+        func_8005F744_main(inputs[0], inputs[1], inputs[2], inputs[3]);
+    }
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (arg0[i] == 0) {
+            func_8006010C_main(mbDlgWinId, i);
+        }
+    }
+
+    i = 0;
+    do {
+        i = func_8005E1D8_main(mbDlgWinId, i, 1);
+    } while (arg0[i] == 0);
+    return i;
+}
 
 void func_80112BA8_w05(void) {
     Process *prc = HuPrcCurrentGet();
