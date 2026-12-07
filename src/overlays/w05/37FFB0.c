@@ -338,6 +338,13 @@ s32 BoardPlayerRankCalc(s32 player);
 s16 MBPlayerTurnGet(void);
 void func_800DA778_shared_board(s32 arg0);
 
+#include "game/board.h"
+extern DecisionTreeNonLeafNode D_8011FFA8_w05;
+extern DecisionTreeNonLeafNode D_80120344_w05;
+s32 BoardPlayerRankCalc(s32 player);
+s16 MBPlayerTurnGet(void);
+void func_800DA778_shared_board(s32 arg0);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2245,7 +2252,26 @@ s32 func_8011C39C_w05(void) {
     return best;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011C448_w05);
+s32 func_8011C448_w05(void) {
+    s32 best;
+    s32 bestRank;
+    s32 i;
+
+    best = MBPlayerTurnGet();
+    if (MBComTreeExec(&D_8011FFA8_w05) != 0) {
+        for (i = 0, bestRank = 99; i < 4; i++) {
+            if (i != MBPlayerTurnGet()) {
+                func_800DA778_shared_board(i);
+                if ((MBComTreeExec(&D_80120344_w05) == 0) &&
+                    (BoardPlayerRankCalc(i) < bestRank)) {
+                    bestRank = BoardPlayerRankCalc(i);
+                    best = i;
+                }
+            }
+        }
+    }
+    return best;
+}
 
 s32 func_8011C50C_w05() {
     s32 temp_s0;
