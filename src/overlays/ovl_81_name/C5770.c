@@ -105,7 +105,9 @@ void func_800E08D8_name_81(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E0924_name_81);
+Process *func_800E0924_name_81(void) {
+    return omAddPrcObj(func_800E08D8_name_81, 0, 0x2000, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E0950_name_81);
 
