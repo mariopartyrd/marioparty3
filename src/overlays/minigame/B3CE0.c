@@ -2,6 +2,7 @@
 #include "gcc/memory.h"
 #include "game/gamework_data.h"
 #include "game/util.h"
+#include "game/hmfman.h"
 #include "mallocblock.h"
 #include "include_asm.h"
 #include "macros.h"
@@ -63,6 +64,11 @@ typedef struct MinigameE13CCWork {
     /* 0xA0 */ s32 unkA0;
     /* 0xA4 */ Vec unkA4;
 } MinigameE13CCWork;
+
+typedef struct MinigameE2E98Work {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ u16 flags;
+} MinigameE2E98Work;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
@@ -424,7 +430,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2CA4_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2DA4_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2E98_minigame);
+void func_800E2E98_minigame(omObjData *obj) {
+    MinigameE2E98Work *work = obj->data;
+
+    HmfModelData[obj->model[0]].unk06 = 0xFF;
+    work->flags &= ~0x100;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2ED4_minigame);
 
