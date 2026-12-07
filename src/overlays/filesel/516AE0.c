@@ -156,6 +156,8 @@ void func_8010FC58_filesel(omObjData *);
 
 void func_80107490_filesel(s32);
 
+s32 func_800452A0_main(void *, void *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -394,7 +396,19 @@ void func_80106AAC_filesel(void) {
     HuSprKill(D_80114150_filesel);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106AD8_filesel);
+u32 func_80106AD8_filesel(u32 data) {
+    u8 buf[0x100];
+    s32 size;
+    void *copy;
+
+    if (data > 0x80000000) {
+        size = func_800452A0_main(buf, (void *)data);
+        copy = HuMemAlloc(size);
+        bcopy(buf, copy, size);
+        return (u32)copy;
+    }
+    return data;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106B40_filesel);
 
