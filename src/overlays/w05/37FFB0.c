@@ -904,7 +904,13 @@ void func_80108720_w05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108798_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108830_w05);
+void func_80108830_w05(s32 masu, s32 nextLink, s32 nextIdx) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == masu) {
+        MBMoveNextMasuSet(-1, (s16)nextLink, (s16)nextIdx);
+    }
+}
 
 void func_801088B8_w05(s16 (*spaces)[3], s32 *count, void **list) {
     if ((MBPlayerGet(-1)->rev & 0x80) && mbWalkNum != 0) {
