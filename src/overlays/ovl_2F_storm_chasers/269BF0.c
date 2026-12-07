@@ -50,7 +50,9 @@ extern StormChasersSlot58 D_8010CD80_storm_chasers[4];
 
 typedef struct StormChasersSlot28 {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ char unk_04[0x24];
+    /* 0x04 */ char unk_04[4];
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ char unk_0C[0x1C];
 } StormChasersSlot28; // sizeof 0x28
 
 extern StormChasersSlot28 D_8010CCE0_storm_chasers[4];
@@ -283,7 +285,21 @@ void func_8010B944_storm_chasers(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010B980_storm_chasers);
+void func_8010B980_storm_chasers(omObjData *obj) {
+    s32 i = 0;
+    StormChasersSlot28 *slots = D_8010CCE0_storm_chasers;
+
+    for (; i < 4; i++) {
+        if (slots[i].unk_00 != -1 && slots[i].unk_08 != 2) {
+            break;
+        }
+    }
+    if (i >= 4) {
+        D_8010CCA4_storm_chasers = 1;
+        D_8010CCAC_storm_chasers = 10;
+        obj->func = func_8010B944_storm_chasers;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010BA00_storm_chasers);
 
