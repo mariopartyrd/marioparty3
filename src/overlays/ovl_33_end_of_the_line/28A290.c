@@ -22,6 +22,12 @@ void func_8000BBFC_main(u16, s16);
 
 extern omObjData *D_8010C74C_end_of_the_line[];
 
+typedef struct EndOfTheLineWork {
+    /* 0x00 */ u16 index;
+} EndOfTheLineWork;
+extern Vec D_8010C7A0_end_of_the_line[];
+extern Vec D_8010C788_end_of_the_line[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80105E0C_end_of_the_line);
@@ -120,7 +126,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B420_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B4EC_end_of_the_line);
+void func_8010B4EC_end_of_the_line(omObjData *obj) {
+    omObjData *parent = (omObjData *)obj->work[0];
+    EndOfTheLineWork *work = parent->data;
+    s32 index = work->index;
+
+    if (obj->work[1] == 1) {
+        D_8010C7A0_end_of_the_line[index].x = parent->trans.x;
+        D_8010C7A0_end_of_the_line[index].y = 0.0f;
+        D_8010C7A0_end_of_the_line[index].z = parent->trans.z;
+        D_8010C788_end_of_the_line[index].x = parent->trans.x;
+        D_8010C788_end_of_the_line[index].y = 0.0f;
+        D_8010C788_end_of_the_line[index].z = D_8010C7A0_end_of_the_line[index].z + 10.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B588_end_of_the_line);
 
