@@ -251,6 +251,9 @@ void MBModelDispOff(Object *arg0);
 Object *MBModelLinkCreate(Object *src);
 void MBModelTempAllocFree(Object *arg0);
 
+extern s32 D_8011D270_w05[];
+extern s32 D_8011D24C_w05[];
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -654,7 +657,11 @@ void func_80108430_w05(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108490_w05);
+void func_80108490_w05(void) {
+    HuPrcSleep(D_8011D270_w05[GwSystem.current_board_index]);
+    HuAudFXPlay((s16)D_8011D24C_w05[GwSystem.current_board_index]);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801084EC_w05);
 
