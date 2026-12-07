@@ -253,7 +253,18 @@ void func_80107908_snowball_summit(f32 x, f32 z, s32 arg2, s32 arg3, s32 arg4) {
     func_80105D64_snowball_summit(ivec, &fvec, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107944_snowball_summit);
+void func_80107944_snowball_summit(f32 x, f32 y, f32 z, f32 rotX, f32 rotY, f32 rotZ, s32 arg6) {
+    Vec rot;
+    Vec pos;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+    rot.x = rotX;
+    rot.y = rotY;
+    rot.z = rotZ;
+    func_80105D64_snowball_summit((s32 *)&rot, &pos, arg6);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107988_snowball_summit);
 
