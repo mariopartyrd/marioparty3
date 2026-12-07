@@ -58,7 +58,14 @@ void func_800DB38C_name_81(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB3E0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB4DC_name_81);
+void func_800DB4DC_name_81(s32 player) {
+    UnkDiceRelated *dice = &D_800CDBD0_main[player];
+
+    dice->rollValue[dice->rollValueIdx]--;
+    if (dice->rollValue[dice->rollValueIdx] <= 0) {
+        func_800DB3E0_name_81(player);
+    }
+}
 
 void func_800DB544_name_81(s32 player) {
     if (D_800CDBD0_main[player].unk_16 != -1) {
