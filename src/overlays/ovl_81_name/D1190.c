@@ -246,7 +246,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA7D4_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA848_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA898_name_81);
+void func_800EA898_name_81(s32 from, s32 to) {
+    s32 i;
+
+    for (i = 0; i < 19; i++) {
+        if (GwSystem.unk_17[i + 0x13] - 1 == from) {
+            GwSystem.unk_17[i + 0x13] = to + 1;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA8DC_name_81);
 
