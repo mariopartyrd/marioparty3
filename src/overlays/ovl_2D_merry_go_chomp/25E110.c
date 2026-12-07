@@ -58,6 +58,14 @@ void func_8010AE2C_merry_go_chomp(omObjData *);
 
 void func_80106384_merry_go_chomp(omObjData *);
 
+typedef struct MerryGoChompPathPoint {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 z;
+    /* 0x08 */ f32 rotY;
+    /* 0x0C */ char unk0C[0x18];
+} MerryGoChompPathPoint; // sizeof 0x24
+extern MerryGoChompPathPoint D_8010C420_merry_go_chomp[];
+
 void func_801059A0_merry_go_chomp(void) {
     func_8010C030_merry_go_chomp();
 }
@@ -176,7 +184,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80107664_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801077D0_merry_go_chomp);
+void func_801077D0_merry_go_chomp(omObjData *obj) {
+    MerryGoChompPathPoint *point = &D_8010C420_merry_go_chomp[obj->work[0]];
+
+    obj->trans.x += point->x;
+    obj->trans.z += point->z;
+    obj->rot.y = point->rotY;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80107818_merry_go_chomp);
 
