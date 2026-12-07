@@ -121,6 +121,9 @@ typedef struct MStory2Actor {
 extern Vec D_8011C228_mstory2;
 extern MStory2Actor D_8011C788_mstory2;
 
+extern Vec D_8011C414_mstory2;
+extern MStory2Actor D_8011C868_mstory2;
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -931,7 +934,12 @@ void func_80115C2C_mstory2(omObjData *arg0) {
     D_8011C880_mstory2 = func_80111EAC_mstory2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80115C7C_mstory2);
+void func_80115C7C_mstory2(void) {
+    Vec pos = D_8011C414_mstory2;
+
+    func_801070D8_mstory2(D_8011C868_mstory2.obj, &pos, 10);
+    D_8011C868_mstory2.func = func_80111EAC_mstory2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80115CDC_mstory2);
 
