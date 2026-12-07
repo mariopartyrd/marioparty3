@@ -24,6 +24,11 @@ void func_80107DE4_game_guys_lucky_7(omObjData *);
 void func_800557A0_main(void);
 void func_8010C824_game_guys_lucky_7(void);
 
+void func_80107FD8_game_guys_lucky_7(void);
+void func_801080E8_game_guys_lucky_7(void);
+void func_8010826C_game_guys_lucky_7(void);
+void func_80108374_game_guys_lucky_7(void);
+
 void func_801059A0_game_guys_lucky_7(void) {
     func_80105A28_game_guys_lucky_7();
 }
@@ -144,7 +149,12 @@ void func_80107F6C_game_guys_lucky_7(void) {
     D_8010D77A_game_guys_lucky_7 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80107F98_game_guys_lucky_7);
+void func_80107F98_game_guys_lucky_7(omObjData *obj) {
+    func_80107FD8_game_guys_lucky_7();
+    func_801080E8_game_guys_lucky_7();
+    func_8010826C_game_guys_lucky_7();
+    obj->func = (omObjFunc)func_80108374_game_guys_lucky_7;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80107FD8_game_guys_lucky_7);
 
