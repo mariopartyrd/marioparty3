@@ -242,7 +242,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BD
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BEE8_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C088_puddle_paddle);
+void func_8010C088_puddle_paddle(s16 id, s32 x, s32 y) {
+    PuddlePaddleSprite *entry = &D_80111664_puddle_paddle[id];
+
+    if (entry->active != 0) {
+        func_80054FF8_main(entry->sprite, 0, 0);
+        HuSprAttrReset(entry->sprite, 0, 0x8000);
+        func_80054904_main(entry->sprite, 0, x, y);
+        entry->active = 2;
+    }
+}
 
 void func_8010C11C_puddle_paddle(s16 id) {
     PuddlePaddleSprite *entry = &D_80111664_puddle_paddle[id];
