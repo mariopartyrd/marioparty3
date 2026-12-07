@@ -68,6 +68,8 @@ void func_80105C04_spotlight_swim(s32, s16);
 extern s16 D_8010D3B0_spotlight_swim[];
 extern s16 D_8010CCF4_spotlight_swim[];
 
+void func_801061DC_spotlight_swim(omObjData *);
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -174,7 +176,15 @@ void func_801061A0_spotlight_swim(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_801061DC_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106350_spotlight_swim);
+void func_80106350_spotlight_swim(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x240001, 0xA9);
+    obj->trans.x = 250.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = -50.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C8A8_main(obj->model[0], 1);
+    obj->func = func_801061DC_spotlight_swim;
+}
 
 void func_801063E4_spotlight_swim(void) {
     D_8010D504_spotlight_swim = omAddObj(600, 1, 0, -1, func_80106350_spotlight_swim);
