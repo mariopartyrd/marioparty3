@@ -33,6 +33,8 @@ void MBCameraSpeedSet(f32);
 extern s32 D_8010BA38_w10[2];
 void func_80105C48_w10(s16);
 
+extern s16 D_8010BA54_w10;
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -120,7 +122,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801064C8_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106574_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106670_w10);
+void func_80106670_w10(s16 arg0) {
+    D_8010BA54_w10 = arg0;
+    MBCameraSpeedSet(4.0f);
+}
 
 void func_8010669C_w10(void) {
     HuPrcSleep(3);
