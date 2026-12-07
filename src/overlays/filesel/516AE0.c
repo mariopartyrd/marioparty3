@@ -187,7 +187,10 @@ void func_80105D18_filesel(s32 index) {
     D_801135D0_filesel[index] = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80105D70_filesel);
+void func_80105D70_filesel(s32 index, s32 sprite) {
+    D_80112ED0_filesel[index].unk_00 = InitEspriteSlot(D_801135D0_filesel[(s16)sprite], 0, 0);
+    func_80105FBC_filesel(index, 160, 120);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80105DD8_filesel);
 
