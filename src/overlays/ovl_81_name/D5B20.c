@@ -76,6 +76,8 @@ typedef struct ObjBobArgs {
     /* 0x0C */ f32 base;
 } ObjBobArgs;
 
+void func_800EFEC8_name_81(s32, s32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -324,7 +326,9 @@ s32 func_800EFE20_name_81(f32 arg0) { // 800EEF80 in party mode
     return scaledRandom;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFE8C_name_81);
+void func_800EFE8C_name_81(s32 arg0, s32 arg1, s32 arg2) {
+    func_800EFEC8_name_81(arg0, arg1, arg2, arg0 + 0x18);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFEAC_name_81);
 
