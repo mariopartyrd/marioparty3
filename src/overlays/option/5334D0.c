@@ -1091,7 +1091,13 @@ void func_80112EB8_option(s32 index, s32 dataNum, f32 x, f32 y, f32 z) {
     func_80110C9C_option(index, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112F48_option);
+void func_80112F48_option(s32 index, s32 dataNum, f32 x, f32 y, f32 z) {
+    func_801107A0_option(index, dataNum, 0x6A9);
+    func_80110A5C_option(index, x, y, z);
+    func_80110AD0_option(index, 1.0f, 1.0f, 1.0f);
+    func_80110DCC_option(index, 0);
+    func_80110C9C_option(index, 1);
+}
 
 void func_80112FD8_option(s32 arg0, s32 arg1, s32 arg2) {
     func_8011083C_option(arg0, arg1, arg2);
