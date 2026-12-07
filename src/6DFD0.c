@@ -34,6 +34,31 @@ ALMicroTime func_8006D4E8_main(ALSndPlayer *sndp) {
 
 INCLUDE_ASM("asm/nonmatchings/6DFD0", func_8006D578_main);
 
-INCLUDE_ASM("asm/nonmatchings/6DFD0", func_8006D9B0_main);
+void func_8006D9B0_main(ALEventQueue *evtq, void *state) {
+    ALLink *thisNode;
+    ALLink *nextNode;
+    ALEventListItem *thisItem;
+    ALEventListItem *nextItem;
+    UnkSndpEvent6DFD0 *thisEvent;
+    OSIntMask mask;
+
+    mask = osSetIntMask(OS_IM_NONE);
+    thisNode = evtq->allocList.next;
+    while (thisNode != 0) {
+        nextNode = thisNode->next;
+        thisItem = (ALEventListItem *)thisNode;
+        nextItem = (ALEventListItem *)nextNode;
+        thisEvent = (UnkSndpEvent6DFD0 *)&thisItem->evt;
+        if (thisEvent->state == state) {
+            if (nextItem) {
+                nextItem->delta += thisItem->delta;
+            }
+            alUnlink(thisNode);
+            alLink(thisNode, &evtq->freeList);
+        }
+        thisNode = nextNode;
+    }
+    osSetIntMask(mask);
+}
 
 INCLUDE_ASM("asm/nonmatchings/6DFD0", func_8006DA58_main);
