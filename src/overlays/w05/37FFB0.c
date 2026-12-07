@@ -292,6 +292,11 @@ extern s32 D_80120858_w05[4];
 
 s16 MBRandCheck100(s8 arg0);
 
+void MBMapScrollExec(s32 arg0);
+extern GW_PLAYER GwPlayer[5]; // 5 players due to remnants of mp2's bowser bomb
+extern GW_SYSTEM GwSystem;
+extern s16 mbCameraBtnF;
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -459,7 +464,15 @@ void func_80106A3C_w05(Object *arg) {
     mbItemBtnF = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106AB0_w05);
+void func_80106AB0_w05(void) {
+    mbCameraBtnF = 1;
+    mbItemBtnF = 0;
+    omPrcSetStatBit(HuPrcCurrentGet(), 0x80);
+    MBMapScrollExec(GwPlayer[GwSystem.current_player_index].pad);
+    omPrcResetStatBit(HuPrcCurrentGet(), 0x80);
+    mbCameraBtnF = 0;
+    mbItemBtnF = 1;
+}
 
 void func_80106B38_w05(void) {
     mbItemBtnF = 0;
