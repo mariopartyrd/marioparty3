@@ -51,6 +51,15 @@ typedef struct UnkBufferHeader {
 
 static void func_8010615C_staff(void);
 
+typedef struct ResultFadeWork {
+    char unk_00[0x18];
+    s32 unk_18;
+    f32 unk_1C;
+    s32 unk_20;
+    char unk_24[0x28];
+} ResultFadeWork;
+void func_8010FB88_staff(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
@@ -337,7 +346,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F4C4_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F9D4_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010FB28_staff);
+void func_8010FB28_staff(void) {
+    Process *process = omAddPrcObj(func_8010FB88_staff, 0x3F00, 0x2000, 0);
+    ResultFadeWork *work = HuMemAllocTag(sizeof(ResultFadeWork), 0x7918);
+
+    process->user_data = work;
+    work->unk_18 = 0;
+    work->unk_1C = 100.0f;
+    work->unk_20 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010FB88_staff);
 
