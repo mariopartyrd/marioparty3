@@ -53,6 +53,10 @@ extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
 void func_801081FC_stardust_battle(void);
 
+extern u16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+void func_801082C4_stardust_battle(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80105D18_stardust_battle);
@@ -102,7 +106,11 @@ void func_80108074_stardust_battle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801080B0_stardust_battle);
+void func_801080B0_stardust_battle(void) {
+    if (D_800EC280_minigame != 0) {
+        func_80111FEC_stardust_battle(D_800EC598_minigame[0])->unk_6C = func_801082C4_stardust_battle;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801080EC_stardust_battle);
 
