@@ -5,7 +5,8 @@ extern u32 D_8010C5F4_popgun_pickoff;
 typedef struct MgEntityWork {
     /* 0x00 */ void *unk_00;
     /* 0x04 */ void *unk_04;
-    /* 0x08 */ char unk_08[0xC];
+    /* 0x08 */ void *unk_08;
+    /* 0x0C */ char unk_0C[8];
     /* 0x14 */ s32 unk_14;
     /* 0x18 */ char unk_18[2];
     /* 0x1A */ u8 unk_1A;
@@ -43,6 +44,8 @@ extern omObjData *D_800EC1C0_minigame[];
 extern s16 D_8010CC20_popgun_pickoff;
 extern s16 D_8010CC22_popgun_pickoff[3];
 void func_801060E8_popgun_pickoff(omObjData *);
+
+extern void *D_800C9530_main[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801059A0_popgun_pickoff);
 
@@ -190,7 +193,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010A62C_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010ABB4_popgun_pickoff);
+void func_8010ABB4_popgun_pickoff(s16 id, s16 index) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010DDD8_popgun_pickoff[id];
+        work->unk_08 = D_800C9530_main[index];
+        work->unk_1D = work->unk_1E = work->unk_1F = 0xFF;
+        work->unk_20 = 0xFF;
+        work->unk_2C = 0;
+        work->unk_24 = 0;
+        work->unk_30 = 1.0f;
+    }
+}
 
 void func_8010AC34_popgun_pickoff(s16 id, s32 value) {
     MgEntityWork *work;
