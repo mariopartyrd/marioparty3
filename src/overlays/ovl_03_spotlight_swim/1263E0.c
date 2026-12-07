@@ -57,6 +57,11 @@ void func_80106150_spotlight_swim(omObjData *);
 
 void func_8010C25C_spotlight_swim(omObjData *);
 
+extern s32 D_8010D2F0_spotlight_swim;
+extern u32 *D_8010D2F8_spotlight_swim[];
+extern u32 D_8010D47C_spotlight_swim;
+extern u32 D_8010D448_spotlight_swim;
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -235,7 +240,14 @@ void func_8010BA30_spotlight_swim(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010BA6C_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010BD10_spotlight_swim);
+void func_8010BD10_spotlight_swim(void) {
+    u32 *dst = D_8010D2F8_spotlight_swim[D_8010D2F0_spotlight_swim];
+    u32 i;
+
+    for (i = 0; i < 0x35C0; i++) {
+        *dst++ = D_8010D47C_spotlight_swim | D_8010D448_spotlight_swim;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010BD5C_spotlight_swim);
 
