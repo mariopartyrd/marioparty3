@@ -66,9 +66,9 @@ void omOutViewMulti(omObjData *object) {
 }
 
 typedef struct {
-    /* 0x00 */ s32 unk0;
+    /* 0x00 */ f32 unk0;
     /* 0x04 */ f32 unk4;
-    /* 0x08 */ s32 unk8;
+    /* 0x08 */ f32 unk8;
 } UnkStruct_800D6A78;
 
 extern UnkStruct_800D6A78 D_800D6A78_main;
@@ -154,7 +154,29 @@ INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004C4C4_main);
 
 INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004C76C_main);
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004CB44_main);
+void func_8004CB44_main(UnkStruct_800D6A78 *out, UnkStruct_800D6A78 *normal) {
+    Vec eye;
+    f32 rotX;
+    f32 rotY;
+    f32 dx, dy, dz;
+    f32 dist;
+    f32 t;
+
+    rotX = CRot.x;
+    rotY = CRot.y;
+    eye.x = Center.x + sindf(rotY) * cosdf(rotX) * CZoom;
+    eye.y = -sindf(rotX) * CZoom + Center.y;
+    eye.z = cosdf(rotY) * cosdf(rotX) * CZoom + Center.z;
+    dist = HuSqrtf((Center.x - eye.x) * (Center.x - eye.x) + (Center.y - eye.y) * (Center.y - eye.y) + (Center.z - eye.z) * (Center.z - eye.z));
+    dx = (eye.x - Center.x) / dist;
+    dy = (eye.y - Center.y) / dist;
+    dz = (eye.z - Center.z) / dist;
+    dist = dx * normal->unk0 + dy * normal->unk4 + dz * normal->unk8;
+    t = (-eye.x * normal->unk0 + -eye.y * normal->unk4 + -eye.z * normal->unk8) / dist;
+    out->unk0 = dx * t + eye.x;
+    out->unk4 = dy * t + eye.y;
+    out->unk8 = dz * t + eye.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004CD04_main);
 
