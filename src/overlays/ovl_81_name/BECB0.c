@@ -13,6 +13,8 @@ GW_PLAYER *MBDGetPlayerStruct(s32 playerNo);
 
 void func_800EB708_name_81(Vec *arg0, Vec *arg1, Vec *arg2);
 
+f32 HuVecDot3F(Vec *, Vec *);
+
 void func_800D6EE0_name_81(void) {
     s32 mesg;
     s32 ret;
@@ -329,4 +331,12 @@ void func_800D7A6C_name_81(Vec *arg0, Vec *arg1, f32 arg2) {
               ((arg1->z * arg1->z + (1.0f - arg1->z * arg1->z) * cosdf(arg2)) * origPos.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D7CEC_name_81);
+f32 func_800D7CEC_name_81(Vec *a, Vec *b) {
+    f32 dot = HuVecDot3F(a, b);
+    f32 lengths = HuVecGetLength3F(a) * HuVecGetLength3F(b);
+
+    if (lengths == 0.0f) {
+        return 0.0f;
+    }
+    return acosdf(dot / lengths);
+}
