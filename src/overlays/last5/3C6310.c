@@ -17,9 +17,16 @@ extern s32 D_801074F0_last5[];
 extern s32 D_80107568_last5[];
 void MBStatusPosSet(s32, s16, s16);
 
+typedef struct Last5Size {
+    /* 0x00 */ s16 w;
+    /* 0x02 */ s16 h;
+} Last5Size;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801059A0_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105A68_last5);
+s16 func_80105A68_last5(Last5Size *size, s16 x, s16 y) {
+    return func_80061188_main(-1, x, y, size->w, size->h, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105AAC_last5);
 
