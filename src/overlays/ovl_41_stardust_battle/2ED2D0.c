@@ -37,6 +37,8 @@ typedef struct StardustUnk {
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ char unk_08[0x1C];
     /* 0x24 */ void *unk_24;
+    /* 0x28 */ char unk_28[0x44];
+    /* 0x6C */ void (*unk_6C)(void);
 } StardustUnk;
 extern omObjData *D_80114B18_stardust_battle;
 StardustUnk *func_80111FEC_stardust_battle(void *);
@@ -46,6 +48,10 @@ void func_8010C1F8_stardust_battle(s32, s32, s32, s32);
 void func_8010A5A4_stardust_battle(void *);
 
 void func_80111C2C_stardust_battle(f32, f32, f32);
+
+extern u16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+void func_801081FC_stardust_battle(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
@@ -90,7 +96,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80107FE8_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108074_stardust_battle);
+void func_80108074_stardust_battle(void) {
+    if (D_800EC280_minigame != 0) {
+        func_80111FEC_stardust_battle(D_800EC598_minigame[0])->unk_6C = func_801081FC_stardust_battle;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801080B0_stardust_battle);
 
