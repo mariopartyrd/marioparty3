@@ -21,6 +21,11 @@ typedef struct MinigameSetupInfo {
 } MinigameSetupInfo;
 extern s16 D_800EB932_minigame;
 
+u8 func_800E6E8C_minigame(void);
+extern omObjData *D_8010BFE0_hyper_hydrants;
+extern s32 D_8010BF9C_hyper_hydrants;
+void func_8010B38C_hyper_hydrants(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801059A0_hyper_hydrants);
 
 void func_80105CB4_hyper_hydrants(MinigameSetupInfo *info) {
@@ -98,7 +103,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010AE08_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010B2FC_hyper_hydrants);
+void func_8010B2FC_hyper_hydrants(void) {
+    if (func_800E6E8C_minigame() == 0) {
+        if (D_8010BFE0_hyper_hydrants->trans.y > 0.0f) {
+            func_8010B38C_hyper_hydrants();
+        } else if (D_8010BF9C_hyper_hydrants < 240) {
+            D_8010BF9C_hyper_hydrants += 3;
+            func_8010B38C_hyper_hydrants();
+        } else {
+            D_8010BF9C_hyper_hydrants = 240;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010B38C_hyper_hydrants);
 
