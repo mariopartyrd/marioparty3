@@ -9,7 +9,8 @@ typedef struct MppPieceEntry {
     /* 0x04 */ s32 unk04;
     /* 0x08 */ s32 unk08;
     /* 0x0C */ s32 unk0C;
-    /* 0x10 */ char unk10[4];
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ char unk12[2];
 } MppPieceEntry; // sizeof 0x14
 typedef struct MppPieceGroup {
     /* 0x00 */ MppPieceEntry *entries;
@@ -41,7 +42,12 @@ void func_8010FFBC_marios_puzzle_party(s32 id, s32 arg1, s32 arg2) {
     entry->unk0C = arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_80110000_marios_puzzle_party);
+void func_80110000_marios_puzzle_party(s32 id) {
+    MppPieceEntry *entries = D_801168B0_marios_puzzle_party[(s16)id >> 10].entries;
+    MppPieceEntry *entry = &entries[id & 0x3FF];
+
+    entry->unk10 = 0;
+}
 
 void func_80110040_marios_puzzle_party(void) {
     func_8001ACDC_main(D_801168B6_marios_puzzle_party);
