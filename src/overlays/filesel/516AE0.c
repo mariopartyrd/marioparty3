@@ -173,6 +173,8 @@ void func_8010F8A4_filesel(omObjData *);
 
 void func_8010FFA0_filesel(omObjData *);
 
+void func_801103A0_filesel(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -1244,7 +1246,14 @@ void func_801106FC_filesel(s32 index) {
     omDelObj(D_80114508_filesel[index].obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8011072C_filesel);
+void func_8011072C_filesel(s32 index, s32 arg1) {
+    omObjData *obj = omAddObj(6, 0, 0, -1, func_801103A0_filesel);
+
+    obj->work[0] = index;
+    D_80114508_filesel[index].obj = obj;
+    D_80114508_filesel[index].unk_04 = 0;
+    D_80114508_filesel[index].unk_08 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801107AC_filesel);
 
