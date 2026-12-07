@@ -270,7 +270,10 @@ void opAnimKill(s32 index) {
     D_801155B0_opening[index] = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEspCreate);
+void opEspCreate(s32 index, s16 sprite) {
+    D_80114EB0_opening[index].unk_00 = InitEspriteSlot(D_801155B0_opening[sprite], 0, 0);
+    opSprPosSet(index, 160, 120);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEspKill);
 
