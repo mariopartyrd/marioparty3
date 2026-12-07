@@ -26,6 +26,9 @@ extern MgResultBoardSlot D_8010AFE8_mgresultboard[];
 
 extern MgResultBoardSlot D_8010AEA8_mgresultboard[][5];
 
+extern UnkTemp D_8010B048_mgresultboard[4];
+s32 func_8010A454_mgresultboard(s32, s8, s8);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80107D00_mgresultboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801080C4_mgresultboard);
@@ -113,7 +116,13 @@ void func_8010A350_mgresultboard(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A358_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A3E4_mgresultboard);
+void func_8010A3E4_mgresultboard(s32 arg0) {
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        func_8010A454_mgresultboard(arg0, i, D_8010B048_mgresultboard[i].unk_01);
+    }
+}
 
 s32 func_8010A454_mgresultboard(s32 unused, s8 index, s8 value) {
     D_8010AFB0_mgresultboard[index].unk_02 = value;
