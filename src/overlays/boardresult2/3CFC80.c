@@ -37,6 +37,12 @@ extern MotionLinkWork *D_800D1714_main;
 extern s16 D_80109A4C_boardresult2;
 void func_80032FC0_main(s16, s32, s32);
 
+typedef struct BoardResultSprites {
+    /* 0x00 */ char unk00[0xA];
+    /* 0x0A */ s16 group;
+} BoardResultSprites;
+extern BoardResultSprites *D_801099C0_boardresult2;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801059A0_boardresult2);
 
 s16 func_80105A8C_boardresult2(s16 model, s32 dataNum, char *name) {
@@ -120,7 +126,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108958_board
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108A48_boardresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108C70_boardresult2);
+void func_80108C70_boardresult2(void) {
+    f32 angle;
+    f32 amp;
+
+    for (angle = 90.0f; angle < 180.0f; angle += 10.0f) {
+        func_80054904_main(D_801099C0_boardresult2->group, 0, 160, sindf(angle) * -73.0f + 33.0f);
+        HuPrcVSleep();
+    }
+    amp = -4.0f;
+    HuAudFXPlay(0x179);
+    for (angle = 0.0f; angle <= 720.0f; angle += 50.0f) {
+        func_80054904_main(D_801099C0_boardresult2->group, 0, 160, sindf(angle) * amp + 33.0f);
+        amp += 0.2777778f;
+        if (0.0f < amp) {
+            amp = 0.0f;
+        }
+        HuPrcVSleep();
+    }
+    func_80054904_main(D_801099C0_boardresult2->group, 0, 160, 33);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108E1C_boardresult2);
 
