@@ -107,7 +107,16 @@ void func_801060E0_storm_chasers(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
     print8(arg0 & 0xFFFF, arg1 & 0xFFFF, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010610C_storm_chasers);
+f32 func_8010610C_storm_chasers(f32 x, f32 z) {
+    f32 angle = atan2df(x, z);
+
+    if (angle > 360.0) {
+        angle -= 360.0;
+    } else if (angle < 0.0) {
+        angle += 360.0;
+    }
+    return angle;
+}
 
 void func_80106184_storm_chasers(f32 x, f32 z, s32 arg2, s32 arg3, s32 arg4) {
     s32 ivec[3];
