@@ -99,7 +99,7 @@ typedef struct {
     /* 0x12 */ s16 unk12;  // Changed from char[2] since it's used as s16
     /* 0x14 */ s16 unk14;
     /* 0x16 */ s16 unk16;
-    /* 0x18 */ char unk18[2];
+    /* 0x18 */ s16 unk18;
     /* 0x1A */ u16 unk1A;
     /* 0x1C */ char unk1C[2];
     /* 0x1E */ s16 unk1E;
@@ -208,7 +208,7 @@ void func_8001C814_main(s16, s16, s16);
 void func_8001C8A8_main(s16, s16);
 void func_8001C8E4_main(s16, u32);
 void func_8001C92C_main(s16, f32);
-s32 func_8001C954_main(s16);
+void func_8001C954_main(s16);
 void func_8001EF24_main(s32, s32, s32, s32, u8);
 s32 func_8001F1FC_main(void*, s32);
 void func_8001F304_main(s16, s16);

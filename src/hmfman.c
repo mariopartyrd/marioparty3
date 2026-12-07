@@ -574,7 +574,26 @@ void func_8001C92C_main(s16 model, f32 arg1) {
 }
 
 // officially named "DynamicFree"
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001C954_main);
+void func_8001C954_main(s16 arg0) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    Vtx_t *src;
+    Vtx_t *dst;
+    s16 count;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < D_800D1FF0_main; i++) {
+        src = hmf->unk40;
+        if ((Vtx_t *)hmf->unk44[i] == src) {
+            count = hmf->unk18;
+            hmf->unk44[i] = HuMemAllocTag(count * sizeof(Vtx_t), hmf->unk0E + 1);
+            dst = (Vtx_t *)hmf->unk44[i];
+            for (j = 0; j < count; j++) {
+                *dst++ = *src++;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001CAA4_main);
 
