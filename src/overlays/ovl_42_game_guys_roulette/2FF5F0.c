@@ -3,18 +3,20 @@
 void func_8010A1FC_game_guys_roulette(s32, s32, s32, s32, s32);
 
 typedef struct GameGuysRouletteSprite {
-    /* 0x00 */ s32 values[3];
+    /* 0x00 */ u8 *values[3];
     /* 0x0C */ s16 sprite;
     /* 0x0E */ s16 unk_0E;
 } GameGuysRouletteSprite;
 typedef struct GameGuysRouletteWindow {
     /* 0x00 */ char unk_00[0x84];
-    /* 0x84 */ s32 **unk_84;
+    /* 0x84 */ u8 ***unk_84;
 } GameGuysRouletteWindow;
 extern s16 D_8010AC34_game_guys_roulette;
 extern GameGuysRouletteSprite D_8010AC3C_game_guys_roulette;
 extern GameGuysRouletteWindow *D_8010AC38_game_guys_roulette;
 void func_80109FD0_game_guys_roulette(void);
+
+extern u8 *D_8010AC24_game_guys_roulette[3];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_80108D20_game_guys_roulette);
 
@@ -51,7 +53,24 @@ s16 func_80109D98_game_guys_roulette(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_80109E6C_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_80109FD0_game_guys_roulette);
+void func_80109FD0_game_guys_roulette(void) {
+    s32 i;
+    s32 j;
+    u8 *buf;
+
+    for (i = 0; i < 3; i++) {
+        buf = D_8010AC3C_game_guys_roulette.values[i];
+        for (j = 0; j < 0x9600; j++) {
+            *buf++ = 0;
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        buf = D_8010AC24_game_guys_roulette[i];
+        for (j = 0; j < 0x9600; j++) {
+            *buf++ = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_8010A060_game_guys_roulette);
 
