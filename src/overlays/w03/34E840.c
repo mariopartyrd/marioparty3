@@ -297,6 +297,8 @@ void func_800DA778_shared_board(s32 arg0);
 
 extern Process *D_8011EAE8_w03[8];
 
+extern s16 D_8011C358_w03[];
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -937,7 +939,21 @@ void func_801088A0_w03(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80108918_w03);
+s32 func_80108918_w03(s16 *list) {
+    s32 i = 0;
+    s32 found = 0;
+
+    for (; i < 8; i++, list++) {
+        if (*list == GwSystem.boardData.halfWordBytes[0]) {
+            found = 1;
+            break;
+        }
+        if (GWBoardFlagCheck(D_8011C358_w03[*list]) == 0) {
+            break;
+        }
+    }
+    return found;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/w03/34E840", D_8011E910_w03);
 
