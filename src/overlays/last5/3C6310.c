@@ -25,6 +25,8 @@ typedef struct Last5Size {
 #include "game/window.h"
 void func_800EE2C0_shared_board(s16);
 
+extern omObjData *D_8010757C_last5;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801059A0_last5);
 
 s16 func_80105A68_last5(Last5Size *size, s16 x, s16 y) {
@@ -74,7 +76,13 @@ Process *func_801060A4_last5(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80106100_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801066E0_last5);
+void func_801066E0_last5(omObjData *obj) {
+    D_8010757C_last5->scale.x = sindf(obj->rot.x) * 20.0f + obj->rot.y;
+    obj->rot.x += 5.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80106768_last5);
 
