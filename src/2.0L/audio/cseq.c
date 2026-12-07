@@ -5,7 +5,7 @@ u8 func_8006E738_main(ALCSeq *seq, u32 track);
 char func_8006E230_main(ALCSeq *seq, u32 track, ALEvent *event);
 u32 func_8006E7F0_main(ALCSeq *seq, u32 track);
 
-void func_8006E030_main(ALCSeq *seq, u8 *ptr) {
+inline void func_8006E030_main(ALCSeq *seq, u8 *ptr) {
     u32 i;
     u32 tmpOff;
     u32 flagTmp;
@@ -32,7 +32,7 @@ void func_8006E030_main(ALCSeq *seq, u8 *ptr) {
     seq->qnpt = 1.0 / (f32)seq->base->division;
 }
 
-void func_8006E13C_main(ALCSeq *seq, ALEvent *evt) {
+inline void func_8006E13C_main(ALCSeq *seq, ALEvent *evt) {
     u32 i;
     u32 firstTime = 0xFFFFFFFF;
     u32 firstTrack;
@@ -138,7 +138,29 @@ char func_8006E230_main(ALCSeq *seq, u32 track, ALEvent *event) {
     return TRUE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/cseq", func_8006E4A0_main);
+void func_8006E4A0_main(ALCSeq *seq, ALCSeqMarker *m, u32 ticks) {
+    ALEvent evt;
+    ALCSeq tempSeq;
+    s32 i;
+
+    func_8006E030_main(&tempSeq, (u8 *)seq->base);
+    do {
+        m->validTracks = tempSeq.validTracks;
+        m->lastTicks = tempSeq.lastTicks;
+        m->lastDeltaTicks = tempSeq.lastDeltaTicks;
+        for (i = 0; i < 16; i++) {
+            m->curLoc[i] = tempSeq.curLoc[i];
+            m->curBUPtr[i] = tempSeq.curBUPtr[i];
+            m->curBULen[i] = tempSeq.curBULen[i];
+            m->lastStatus[i] = tempSeq.lastStatus[i];
+            m->evtDeltaTicks[i] = tempSeq.evtDeltaTicks[i];
+        }
+        func_8006E13C_main(&tempSeq, &evt);
+        if (evt.type == AL_SEQ_END_EVT) {
+            break;
+        }
+    } while (tempSeq.lastTicks < ticks);
+}
 
 u8 func_8006E738_main(ALCSeq *seq, u32 track) {
     u8 theByte;
