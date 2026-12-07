@@ -151,6 +151,10 @@ void func_800F75EC_name_81(s32);
 Process *func_800E0924_name_81(void);
 extern void (*D_80115880_duel05[])(void);
 
+void func_8010EA00_duel05(omObjData *);
+extern omObjData *D_801163D8_duel05;
+void func_800FC5B4_name_81(void (*)(void));
+
 void func_801059D0_duel05(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -534,7 +538,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010E96C_duel05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010EA00_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010EAFC_duel05);
+void func_8010EAFC_duel05(void) {
+    D_801163D8_duel05 = omAddObj(0x1000, 0, 0, -1, func_8010EA00_duel05);
+    omSetStatBit(D_801163D8_duel05, 0xA0);
+    func_8010E96C_duel05();
+    func_800FC5B4_name_81(func_8010E964_duel05);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010EB58_duel05);
 
