@@ -102,6 +102,9 @@ typedef struct MsetupEntry14 {
 } MsetupEntry14; // sizeof 0x14
 extern MsetupEntry14 D_8011A9F0_msetup[];
 
+extern s32 D_80119E7C_msetup[];
+extern s32 D_80119E88_msetup[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -362,7 +365,14 @@ s16 func_80113E54_msetup(s32 arg0) {
     return func_801138F8_msetup(arg0, 0x140021, D_80119E70_msetup, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80113E88_msetup);
+s16 func_80113E88_msetup(s32 arg0) {
+    s32 *table = D_80119E88_msetup;
+
+    if (D_8011A938_msetup == 1) {
+        table = D_80119E7C_msetup;
+    }
+    return func_801138F8_msetup(arg0, 0x140050, table, 0);
+}
 
 s32 func_80113ED4_msetup(UnkStarLift *arg0) {
 #define MODE_PARTY 0
