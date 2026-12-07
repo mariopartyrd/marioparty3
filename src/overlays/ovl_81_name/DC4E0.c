@@ -192,7 +192,25 @@ void func_800F74E4_name_81(s32 player) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F75EC_name_81);
+void func_800F75EC_name_81(s32 player) {
+    f32 angle;
+    s32 i;
+
+    for (angle = 90.0f; angle >= 0.0f; angle -= 15.0f) {
+        for (i = 0; i < 2; i++) {
+            if (player == -1 || player == i) {
+                func_800F7458_name_81(i, cosdf(angle), 1.0f);
+            }
+        }
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 2; i++) {
+        if (player == -1 || player == i) {
+            func_800F7458_name_81(i, 1.0f, 1.0f);
+        }
+    }
+    HuPrcVSleep();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F76F8_name_81);
 
