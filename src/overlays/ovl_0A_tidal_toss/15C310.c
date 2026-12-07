@@ -90,7 +90,17 @@ f32 func_8010A850_tidal_toss(Vec *a, Vec *b) {
     return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A8A4_tidal_toss);
+f32 func_8010A8A4_tidal_toss(f32 x, f32 z) {
+    f32 full = 360.0f;
+    f32 angle = atan2df(x, z);
+
+    if (angle < 0.0f) {
+        angle += full;
+    } else if (angle >= full) {
+        angle -= full;
+    }
+    return angle;
+}
 
 s16 func_8010A90C_tidal_toss(s32 arg0) {
     s16 temp_s0;
