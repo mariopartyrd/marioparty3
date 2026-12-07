@@ -55,6 +55,9 @@ void func_80110C38_rockin_raceway(s16 *, void *, s32);
 
 void func_80110D90_rockin_raceway(s16 *, void *, s32);
 
+void func_80109A04_rockin_raceway(omObjData *);
+extern u16 D_800EBE28_minigame;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80105C24_rockin_raceway);
@@ -126,7 +129,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801098D8_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801099AC_rockin_raceway);
+void func_801099AC_rockin_raceway(void) {
+    omObjData *obj = omAddObj(1, 24, 0, -1, func_80109A04_rockin_raceway);
+
+    D_800EC1C0_minigame[D_800EBE28_minigame++] = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109A04_rockin_raceway);
 
