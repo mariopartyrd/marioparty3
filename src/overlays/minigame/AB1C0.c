@@ -20,6 +20,9 @@ typedef struct MinigameE048CEntry {
 } MinigameE048CEntry;
 extern MinigameE048CEntry D_800EBEB8_minigame[];
 
+extern f32 D_800EBE2C_minigame;
+extern f32 D_800EC5D8_minigame;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8640_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8778_minigame);
@@ -88,7 +91,16 @@ void func_800DDD70_minigame(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DDD94_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFCDC_minigame);
+void func_800DFCDC_minigame(f32 x, f32 z, f32 speed) {
+    Vec dir;
+
+    dir.x = x;
+    dir.y = 0.0f;
+    dir.z = z;
+    func_800202FC_main(&dir);
+    D_800EBE2C_minigame += speed * dir.x;
+    D_800EC5D8_minigame += speed * dir.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFD48_minigame);
 
