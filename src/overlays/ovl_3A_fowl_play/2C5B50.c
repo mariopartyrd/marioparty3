@@ -37,6 +37,10 @@ void func_8010D2F0_fowl_play(s16);
 
 void func_8010B8D4_fowl_play(MgEntityWork *);
 
+void func_80106960_fowl_play(omObjData *);
+void func_800E1490_minigame(u8);
+extern s16 D_8010F29C_fowl_play;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80105BEC_fowl_play);
@@ -55,7 +59,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80106718_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80106824_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801068F0_fowl_play);
+void func_801068F0_fowl_play(void) {
+    D_800EBE28_minigame = 0;
+    func_800E1490_minigame(0);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 1, 0, -1, func_80106960_fowl_play);
+    D_8010F29C_fowl_play = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80106960_fowl_play);
 
