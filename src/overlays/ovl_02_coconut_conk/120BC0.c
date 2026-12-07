@@ -77,6 +77,12 @@ void func_80106394_coconut_conk(omObjData *);
 extern void *D_8010B1D0_coconut_conk[3];
 extern s16 D_8010B1DC_coconut_conk;
 
+void func_800335BC_main(void *, void *);
+extern s32 D_8010B0E4_coconut_conk[];
+extern s16 D_8010B1E2_coconut_conk[];
+extern s32 D_8010B418_coconut_conk;
+void func_801062D4_coconut_conk(omObjData *);
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -192,7 +198,17 @@ void func_80106294_coconut_conk(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801062D4_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80106394_coconut_conk);
+void func_80106394_coconut_conk(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x230004, 0x289);
+    func_8001C954_main(obj->model[0]);
+    func_800335BC_main(D_8010B0E4_coconut_conk, D_8010B1E2_coconut_conk);
+    D_8010B418_coconut_conk = 0;
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    func_8001C8A8_main(obj->model[0], 1);
+    obj->func = func_801062D4_coconut_conk;
+}
 
 void func_8010641C_coconut_conk(void) {
     omObjData *obj = omAddObj(860, 1, 0, -1, func_80106394_coconut_conk);
