@@ -73,6 +73,17 @@ typedef struct PuddleExitWork {
 
 extern void *D_80111660_puddle_paddle;
 
+typedef struct PuddleTrail {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 *buf;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec rot;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ s16 unk28;
+} PuddleTrail;
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -358,7 +369,17 @@ void func_8010F4DC_puddle_paddle(void) {
     s32 sp0[8];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F4E8_puddle_paddle);
+void func_8010F4E8_puddle_paddle(PuddleTrail *trail, s32 length, f32 arg2, s16 arg3) {
+    if (trail != NULL) {
+        trail->count = length + 1;
+        trail->buf = HuMemAllocTag(trail->count * sizeof(s16), 0x7918);
+        memset(trail->buf, -1, trail->count * sizeof(s16));
+        trail->pos.x = trail->pos.y = trail->pos.z = 0.0f;
+        trail->rot.x = trail->rot.y = trail->rot.z = 0.0f;
+        trail->unk24 = arg2;
+        trail->unk28 = arg3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F580_puddle_paddle);
 
