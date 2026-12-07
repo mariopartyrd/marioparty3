@@ -220,7 +220,20 @@ void func_8010C38C_stardust_battle(f32 value) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C3EC_stardust_battle);
+f32 func_8010C3EC_stardust_battle(void) {
+    omObjData *obj = D_80114B18_stardust_battle;
+    HmfModel *model;
+    f32 ret;
+
+    if (obj != NULL) {
+        func_80111FEC_stardust_battle(obj);
+        model = &HmfModelData[obj->model[0]];
+        ret = model->unk40;
+    } else {
+        ret = 0.0f;
+    }
+    return ret;
+}
 
 void func_8010C44C_stardust_battle(void) {
     StardustUnk *work;
