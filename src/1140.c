@@ -271,7 +271,9 @@ s32 func_80000F08_main(s32 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000F10_main);
+s16 func_80000F10_main(void) {
+    return func_80000E9C_main()->unk72;
+}
 
 void func_80000F30_main(u32 arg0) {
     UnkAudio *audio;
