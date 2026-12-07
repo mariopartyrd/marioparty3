@@ -18,6 +18,13 @@ void func_80109594_bobbing_bow_loons(void);
 
 extern omObjData *D_80109B58_bobbing_bow_loons;
 
+typedef struct BobbingBowLoonsWork {
+    /* 0x00 */ u32 flags[5];
+    /* 0x14 */ char unk14[0x64];
+    /* 0x78 */ s32 unk78;
+} BobbingBowLoonsWork;
+extern omObjData *D_80109B2C_bobbing_bow_loons;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -91,7 +98,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80106F44_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107130_bobbing_bow_loons);
+void func_80107130_bobbing_bow_loons(void) {
+    BobbingBowLoonsWork *work = D_80109B2C_bobbing_bow_loons->data;
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        work->flags[i] = (work->flags[i] | 2) & ~1;
+    }
+    work->unk78 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107174_bobbing_bow_loons);
 
