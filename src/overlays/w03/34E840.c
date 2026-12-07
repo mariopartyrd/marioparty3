@@ -250,6 +250,9 @@ extern s32 D_8011EBB8_w03;
 extern s32 D_8011EBBC_w03;
 s32 func_800EDC40_shared_board(void);
 
+void MBStatusItemPosGet(s32 playerIndex, s32 itemIndex, s32 *xPos, s32 *yPos);
+void MBStatusItemScaleSet(s32 playerNo, s32 arg1, f32 arg2, f32 arg3);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1804,7 +1807,46 @@ void func_801136D4_w03(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801137E0_w03);
+void func_801137E0_w03(void) {
+    Process *process = HuPrcCurrentGet();
+    s32 playerIndex = (s32)process->user_data;
+    GW_SYSTEM *system = &GwSystem;
+    s32 i;
+    s32 alpha;
+    s32 itemIndex;
+    s32 xPos;
+    s16 fadeGroup;
+    s32 yPos;
+
+    for (i = 0, itemIndex = 0; i < 3; i++) {
+        if (GwPlayer[system->current_player_index].itemNo[i] != -1) {
+            MBStatusItemScaleSet(system->current_player_index, i, 1.0f, 1.0f);
+            MBStatusItemPosGet(playerIndex, itemIndex, &xPos, &yPos);
+            MBStatusItemPosSet(system->current_player_index, i, xPos, yPos);
+            itemIndex += (i != MBItemSelNoGet());
+        }
+    }
+
+    for (alpha = 0; alpha < 0x80; alpha += 0x14) {
+        for (i = 0; i < 3; i++) {
+            if (GwPlayer[system->current_player_index].itemNo[i] != -1) {
+                if (i != MBItemSelNoGet()) {
+                    MBStatusItemTPLvlSet(system->current_player_index, i, alpha);
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+
+    for (i = 0; i < 3; i++) {
+        if (GwPlayer[system->current_player_index].itemNo[i] != -1) {
+            if (i != MBItemSelNoGet()) {
+                MBStatusItemTPLvlSet(system->current_player_index, i, 0x80);
+            }
+        }
+    }
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801139BC_w03);
 
