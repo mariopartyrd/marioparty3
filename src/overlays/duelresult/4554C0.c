@@ -29,9 +29,18 @@ void func_80105BD0_duelresult(void);
 void func_8010856C_duelresult(void);
 extern u16 D_800D530C_main;
 
+extern omObjData *D_8010D864_duelresult;
+f32 sindf(f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_801059A0_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80105B60_duelresult);
+void func_80105B60_duelresult(omObjData *obj) {
+    D_8010D864_duelresult->scale.x = sindf(obj->rot.x) * obj->rot.z;
+    obj->rot.x += obj->rot.y;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80105BD0_duelresult);
 
