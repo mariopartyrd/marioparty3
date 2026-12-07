@@ -72,16 +72,55 @@ typedef struct {
 } UnkStruct_800D6A78;
 
 extern UnkStruct_800D6A78 D_800D6A78_main;
-void func_8004B7B0_main(s32, s16, s32, s32, s32, s32);
+void func_8004B7B0_main(s32, s16, s32, f32, Vec *, Vec *);
 
-void func_8004B760_main(s32 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void func_8004B760_main(s32 arg0, s16 arg1, s32 arg2, f32 arg3, Vec *arg4, Vec *arg5) {
     D_800D6A78_main.unk0 = 0;
     D_800D6A78_main.unk4 = 1.0f;
     D_800D6A78_main.unk8 = 0;
     func_8004B7B0_main(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004B7B0_main);
+typedef struct UnkStruct_8004B7B0 {
+    /* 0x00 */ s16 unk00;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[8];
+    /* 0x20 */ UnkStruct_800D6A78 unk20;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ HuCamera *unk30;
+} UnkStruct_8004B7B0; // size: 0x34
+
+void func_8004C4C4_main(omObjData *);
+void func_8004CD04_main(Vec *, Vec *, f32 *, Vec *, Vec *);
+void func_8004CB44_main(UnkStruct_800D6A78 *, UnkStruct_800D6A78 *);
+
+void func_8004B7B0_main(s32 arg0, s16 arg1, s32 arg2, f32 arg3, Vec *arg4, Vec *arg5) {
+    omObjData *obj;
+    UnkStruct_8004B7B0 *w;
+    HuCamera *cam;
+    Mtx unused;
+
+    obj = omAddObj(arg0, 0, 0, -1, func_8004C4C4_main);
+    omSetStatBit(obj, 0xA0);
+    w = HuMemAllocTag(sizeof(UnkStruct_8004B7B0), 0x7918);
+    obj->data = w;
+    w->unk2C = arg2;
+    w->unk00 = arg1;
+    func_8004CD04_main(arg4, arg5, &CZoom, &CRot, &Center);
+    Hu3DCamSetPerspective(0, arg3, 80.0f, 8000.0f);
+    cam = gCameraList;
+    func_8004CB44_main(&w->unk20, &D_800D6A78_main);
+    w->unk14 = CZoom;
+    w->unk0C = cam->screenScale.x / 640.0f;
+    w->unk10 = cam->screenScale.y / 480.0f;
+    w->unk04 = w->unk0C;
+    w->unk08 = w->unk10;
+    w->unk30 = cam;
+}
 
 extern UnkStruct_800D6A78 D_800CD2A8_main[4];
 void func_8004B984_main(u8, s32, s32, s32, f32, s32, s32);
