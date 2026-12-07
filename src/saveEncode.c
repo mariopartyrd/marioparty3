@@ -14,7 +14,71 @@ void func_8004FA4C_main(u8 *, u8 *, u8 *);
 s32 SaveFileEncode(u8 *sourceData, u8 *encodingScheme);
 // extern char D_800A7B40_main[];
 
-INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004F290_main);
+extern u16 D_800C9944_main;
+extern u16 D_800CBB64_main;
+extern u16 D_800CCF54_main;
+extern u16 D_800CD6A4_main;
+extern u16 D_800CE2C0_main;
+extern u16 D_800D04B0_main;
+
+void func_8004F290_main(void) {
+    u8 *p;
+    s16 bits;
+    s32 q;
+
+    bits = 0;
+    for (p = D_800A1D70_main; *p != 0; p += 3) {
+        bits += p[0] * p[1];
+    }
+    q = bits / 8;
+    if (bits & 7) {
+        D_800D04B0_main = q + 1;
+    } else {
+        D_800D04B0_main = q;
+    }
+    bits = 0;
+    for (p = D_800A1D9C_main; *p != 0; p += 3) {
+        bits += p[0] * p[1];
+    }
+    q = bits / 8;
+    if (bits & 7) {
+        D_800CBB64_main = q + 1;
+    } else {
+        D_800CBB64_main = q;
+    }
+    bits = 0;
+    for (p = D_800A1DC8_main; *p != 0; p += 3) {
+        bits += p[0] * p[1];
+    }
+    q = bits / 8;
+    if (bits & 7) {
+        D_800C9944_main = q + 1;
+    } else {
+        D_800C9944_main = q;
+    }
+    bits = 0;
+    for (p = D_800A1DF8_main; *p != 0; p += 3) {
+        bits += p[0] * p[1];
+    }
+    q = bits / 8;
+    if (bits & 7) {
+        D_800CCF54_main = q + 1;
+    } else {
+        D_800CCF54_main = q;
+    }
+    bits = 0;
+    for (p = D_800A1E58_main; *p != 0; p += 3) {
+        bits += p[0] * p[1];
+    }
+    q = bits / 8;
+    if (bits & 7) {
+        D_800CD6A4_main = q + 1;
+    } else {
+        D_800CD6A4_main = q;
+    }
+    D_800CE2C0_main = D_800D04B0_main + (D_800CBB64_main + D_800CCF54_main * 4) + (D_800C9944_main + D_800CCF54_main * 2) +
+                      (D_800CD6A4_main + D_800C9944_main + D_800CCF54_main * 4);
+}
 
 s32 func_8004F504_main(u8 *sourceData) {
     return SaveFileEncode(sourceData, D_800A1D9C_main);
