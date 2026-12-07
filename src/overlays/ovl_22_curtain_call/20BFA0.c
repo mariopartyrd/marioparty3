@@ -124,7 +124,12 @@ s32 func_80105B7C_curtain_call(s32 arg0) {
     return (s32)(rand8() & 0xFF) % arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80105BD0_curtain_call);
+void func_80105BD0_curtain_call(omObjData *obj, u16 motion, s16 attr) {
+    if (motion < 10) {
+        func_8001C5B4_main(obj->model[0], obj->motion[motion]);
+        func_8001C814_main(obj->model[0], attr, attr);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80105C3C_curtain_call);
 
