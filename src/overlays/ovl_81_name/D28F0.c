@@ -57,7 +57,16 @@ void func_800EB19C_name_81(s16 arg0, s32 arg1, s16 arg2) {
     D_801011D2_name_81 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EB1D8_name_81);
+void func_800EB1D8_name_81(s16 portrait, s32 mess) {
+    s16 size[4];
+    s16 window;
+
+    func_80060394_main(1, size, mess);
+    window = func_800EABBC_name_81(portrait, size, -1);
+    D_8010555C_name_81 = window;
+    func_8005B43C_main(window, mess, -1, -1);
+    func_80061388_main(window);
+}
 
 void func_800EB258_name_81(void) {
     func_80061388_main(D_8010555C_name_81);
