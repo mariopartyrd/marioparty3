@@ -395,7 +395,12 @@ u8 func_800370A4_main(s16 arg0) {
     return gMesData[arg0].stat;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_800370D0_main);
+void func_800370D0_main(s16 arg0, s16 arg1) {
+    if (arg1 == -1) {
+        arg1 = 0x7FFF;
+    }
+    gMesData[arg0].unk06 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_80037114_main);
 
