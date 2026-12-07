@@ -122,7 +122,9 @@ void func_80105D38_eye_sore(omObjData *obj, u16 motion, s16 attr) {
     func_8001C814_main(obj->model[0], attr, attr);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80105DA0_eye_sore);
+void func_80105DA0_eye_sore(omObjData *obj, u16 motion, s16 start, s16 end, s16 attr) {
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[motion]].unk02, start, end, attr);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80105E0C_eye_sore);
 
