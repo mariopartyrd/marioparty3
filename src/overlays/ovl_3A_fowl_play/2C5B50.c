@@ -8,7 +8,8 @@ extern void *D_8010F330_fowl_play[6];
 typedef struct MgEntityWork {
     /* 0x00 */ void *unk_00;
     /* 0x04 */ void *unk_04;
-    /* 0x08 */ char unk_08[0xC];
+    /* 0x08 */ void *unk_08;
+    /* 0x0C */ char unk_0C[8];
     /* 0x14 */ s32 unk_14;
     /* 0x18 */ char unk_18[2];
     /* 0x1A */ u8 unk_1A;
@@ -47,6 +48,8 @@ extern s16 D_8010F234_fowl_play;
 extern omObjData *D_8010F290_fowl_play[];
 void func_801094A4_fowl_play(omObjData *);
 s16 func_8010B2C4_fowl_play(s32);
+
+extern void *D_800C9530_main[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
 
@@ -202,7 +205,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010C1F4_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010C7FC_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010CD84_fowl_play);
+void func_8010CD84_fowl_play(s16 id, s16 index) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010F32C_fowl_play[id];
+        work->unk_08 = D_800C9530_main[index];
+        work->unk_20 = 0x100;
+        work->unk_1D = work->unk_1E = work->unk_1F = 0xFF;
+        work->unk_2C = 0;
+        work->unk_24 = 0;
+        work->unk_30 = 1.0f;
+    }
+}
 
 void func_8010CE04_fowl_play(s16 id, s32 value) {
     MgEntityWork *work;
