@@ -46,6 +46,7 @@ typedef struct {
     /* 0x14 */ s16 *base;
     /* 0x18 */ s16 *input;
     /* 0x1C */ s32 length;
+    /* 0x20 */ struct UnkDelay6F470_s *delay;
 } UnkReverb6F470;
 
 typedef struct {
@@ -57,13 +58,24 @@ typedef struct {
 } UnkResampler6F470;
 
 typedef struct {
+    /* 0x00 */ s16 fc;
+} UnkLowPass6F470;
+
+typedef struct UnkDelay6F470_s {
     /* 0x00 */ u32 input;
     /* 0x04 */ u32 output;
-    /* 0x08 */ char unk08[0x10];
+    /* 0x08 */ s16 ffcoef;
+    /* 0x0A */ s16 fbcoef;
+    /* 0x0C */ s16 gain;
+    /* 0x10 */ f32 rsinc;
+    /* 0x14 */ f32 rsval;
     /* 0x18 */ s32 rsdelta;
-    /* 0x1C */ char unk1C[8];
+    /* 0x1C */ f32 rsgain;
+    /* 0x20 */ UnkLowPass6F470 *lp;
     /* 0x24 */ UnkResampler6F470 *rs;
-} UnkDelay6F470;
+} UnkDelay6F470; // size 0x28
+
+void func_800733E0_main(UnkLowPass6F470 *lp);
 
 f32 func_80076A4C_main(UnkDelay6F470 *d, s32 count);
 Acmd *func_8006F540_main(UnkReverb6F470 *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
@@ -139,7 +151,43 @@ void func_8006ECFC_main(UnkVoice6F470 *e, s32 (*initFunc)(void *), ALHeap *hp) {
 
 INCLUDE_ASM("asm/nonmatchings/6F470", func_8006EE30_main);
 
-INCLUDE_ASM("asm/nonmatchings/6F470", func_8006F140_main);
+s32 func_8006F140_main(void *filter, s32 paramID, void *param) {
+    UnkReverb6F470 *f = (UnkReverb6F470 *)filter;
+    s32 p = (paramID - 2) % 8;
+    s32 s = (paramID - 2) / 8;
+    s32 val = *(s32 *)param;
+
+    switch (p) {
+        case 0:
+            f->delay[s].input = (u32)val & 0xFFFFFFF8;
+            break;
+        case 1:
+            f->delay[s].output = (u32)val & 0xFFFFFFF8;
+            break;
+        case 3:
+            f->delay[s].ffcoef = (s16)val;
+            break;
+        case 2:
+            f->delay[s].fbcoef = (s16)val;
+            break;
+        case 4:
+            f->delay[s].gain = (s16)val;
+            break;
+        case 5:
+            f->delay[s].rsinc = ((((f32)val) / 1000) * 2.0) / D_800A2884_main->outputRate;
+            break;
+        case 6:
+            f->delay[s].rsgain = (((f32)val) / 173123.404906676) * (f->delay[s].output - f->delay[s].input);
+            break;
+        case 7:
+            if (f->delay[s].lp) {
+                f->delay[s].lp->fc = (s16)val;
+                func_800733E0_main(f->delay[s].lp);
+            }
+            break;
+    }
+    return 0;
+}
 
 Acmd *func_8006F330_main(UnkReverb6F470 *r, UnkDelay6F470 *d, s32 buff, Acmd *p) {
     Acmd *ptr = p;
