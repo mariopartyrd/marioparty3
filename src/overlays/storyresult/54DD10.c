@@ -69,7 +69,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106C84_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106E48_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106FF0_storyresult);
+s16 func_80106FF0_storyresult(void) {
+    s16 count = (u8)GwStory.unk_64[0xF] != 0;
+    s32 i;
+
+    for (i = 0; i < 12; i++) {
+        if ((u8)GwStory.unk_64[i + 3] != 0) {
+            count++;
+        }
+    }
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80107030_storyresult);
 
