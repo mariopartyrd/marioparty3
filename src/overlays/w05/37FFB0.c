@@ -1435,7 +1435,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80112554_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80112910_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80112BA8_w05);
+void func_80112BA8_w05(void) {
+    Process *prc = HuPrcCurrentGet();
+    s32 playerIdx = (s32)prc->user_data;
+    s32 j;
+    s32 val;
+    s32 unk[2]; // unreferenced; preserves an 8-byte stack slot
+
+    MBPlayerVibrate(((s16 *)&prc->user_data)[1], 4);
+
+    for (val = 0x80; val > 0; val -= 0xA) {
+        for (j = 0; j < 3; j++) {
+            if (GwPlayer[playerIdx].itemNo[j] != -1) {
+                MBStatusItemTPLvlSet(playerIdx, j, val);
+            }
+        }
+        HuPrcVSleep();
+    }
+
+    for (j = 0; j < 3; j++) {
+        if (GwPlayer[playerIdx].itemNo[j] != -1) {
+            MBStatusItemTPLvlSet(playerIdx, j, 0);
+        }
+    }
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80112CB4_w05);
 
