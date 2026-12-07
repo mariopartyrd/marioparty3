@@ -5,6 +5,8 @@ typedef struct {
     /* 0x14 */ s32 unk14;
     /* 0x18 */ char unk18[0x24];
     /* 0x3C */ s32 unk3C;
+    /* 0x40 */ char unk40[4];
+    /* 0x44 */ s32 unk44;
 } func_80107B5C_parasol_plummet_ObjData;
 
 typedef struct UnkSlotSynch20 {
@@ -84,7 +86,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107C94_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107CD4_parasol_plummet);
+void func_80107CD4_parasol_plummet(omObjData *obj) {
+    func_80107B5C_parasol_plummet_ObjData *data = obj->data;
+
+    if (data->unk14 & 0x200) {
+        if (--data->unk44 <= 0) {
+            func_80107D14_parasol_plummet(obj);
+        }
+    }
+}
 
 void func_80107D14_parasol_plummet(omObjData *arg0) {
     func_80107B5C_parasol_plummet_ObjData *temp_data = arg0->data;
