@@ -22,6 +22,15 @@ typedef struct UnkSlotSynch10 {
 extern UnkSlotSynch20 *D_8010DF5C_slot_synch;
 extern UnkSlotSynch10 *D_8010DF90_slot_synch;
 
+typedef struct ParasolCameraData {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 angle;
+    /* 0x10 */ s32 active;
+} ParasolCameraData; // size 0x14
+extern omObjData *D_8010ABCC_parasol_plummet;
+void func_80107E6C_parasol_plummet(omObjData *);
+void func_8010803C_parasol_plummet(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -83,7 +92,25 @@ void func_80107D14_parasol_plummet(omObjData *arg0) {
     temp_data->unk14 = (temp_data->unk14 & ~0x200) | 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107D30_parasol_plummet);
+void func_80107D30_parasol_plummet(void) {
+    omObjData *obj;
+    ParasolCameraData *camera;
+
+    omAddPrcObj(func_8010803C_parasol_plummet, 0x50, 0x2000, 0);
+    obj = omAddObj(0x50, 1, 2, -1, func_80107E6C_parasol_plummet);
+    obj->data = HuMemAllocTag(sizeof(ParasolCameraData), 0x7918);
+    D_8010ABCC_parasol_plummet = obj;
+    camera = obj->data;
+    obj->model[0] = func_8000B108_main(0xA011A, 0x6D9);
+    omSetTra(obj, 0.0f, 0.0f, 0.0f);
+    omSetRot(obj, 0.0f, 0.0f, 0.0f);
+    omSetSca(obj, 1.0f, 1.0f, 1.0f);
+    camera->angle = 90.0f;
+    camera->pos.x = sindf(camera->angle) * 3000.0f + 3000.0f;
+    camera->pos.y = cosdf(camera->angle) * 2000.0f;
+    camera->pos.z = cosdf(camera->angle) * 3000.0f;
+    camera->active = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107E6C_parasol_plummet);
 
