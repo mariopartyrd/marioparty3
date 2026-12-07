@@ -41,6 +41,8 @@ void func_80106960_fowl_play(omObjData *);
 void func_800E1490_minigame(u8);
 extern s16 D_8010F29C_fowl_play;
 
+f32 func_8010A9EC_fowl_play(f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80105BEC_fowl_play);
@@ -119,7 +121,17 @@ u32 func_8010A9A0_fowl_play(void) {
     return temp_v0 >> 0x10;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010A9EC_fowl_play);
+f32 func_8010A9EC_fowl_play(f32 y, f32 x) {
+    f32 range = 360.0f;
+    f32 angle = atan2df(y, x);
+
+    if (angle < -180.0f) {
+        angle += range;
+    } else if (angle >= 180.0) {
+        angle -= range;
+    }
+    return angle;
+}
 
 f32 func_8010AA64_fowl_play(Vec *a, Vec *b) {
     return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
