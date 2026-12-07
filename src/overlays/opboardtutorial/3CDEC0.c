@@ -62,6 +62,10 @@ extern s16 D_80107786_opboardtutorial;
 extern MotionLinkWork *D_800D1714_main;
 extern HmfModel *HmfModelData;
 
+void func_801063A4_opboardtutorial(void);
+void func_80106F40_opboardtutorial(void);
+extern u16 D_800D530C_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801059A0_opboardtutorial);
 
 s16 func_80105AFC_opboardtutorial(s32 arg0, s32 arg1) {
@@ -192,7 +196,14 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", D_80107744_op
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80106F40_opboardtutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80107408_opboardtutorial);
+void func_80107408_opboardtutorial(void) {
+    func_801063A4_opboardtutorial();
+    func_80106F40_opboardtutorial();
+    D_800D530C_main = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80107448_opboardtutorial(void) {
     if (WipeStatGet() == 0) {
