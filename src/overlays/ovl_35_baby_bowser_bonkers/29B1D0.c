@@ -11,13 +11,17 @@ extern UnkBabyBowserBonkers *D_8010BCAC_baby_bowser_bonkers;
 void func_8010B148_baby_bowser_bonkers(f32, f32, f32);
 
 typedef struct BonkersEntry {
-    /* 0x00 */ char unk00[6];
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 model;
+    /* 0x04 */ s16 unk04;
     /* 0x06 */ s16 unk06;
     /* 0x08 */ s16 unk08;
     /* 0x0A */ s16 unk0A;
     /* 0x0C */ char unk0C[2];
     /* 0x0E */ s16 unk0E;
-    /* 0x10 */ char unk10[0x20];
+    /* 0x10 */ char unk10[8];
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ char unk1C[0x14];
 } BonkersEntry;
 extern BonkersEntry *D_8010BC60_baby_bowser_bonkers;
 
@@ -105,7 +109,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108454_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801089CC_baby_bowser_bonkers);
+void func_801089CC_baby_bowser_bonkers(BonkersEntry *entry) {
+    HmfModel *model = &HmfModelData[entry->model];
+
+    entry->unk06 = 0;
+    entry->unk04 = 0;
+    entry->unk08 = -1;
+    entry->unk18 = 0;
+    model->unk18 |= 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108A0C_baby_bowser_bonkers);
 
