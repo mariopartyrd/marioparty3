@@ -413,7 +413,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106CC4_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106F58_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107170_w05);
+void func_80107170_w05(void) {
+    s32 i;
+    s32 cur = GwSystem.current_player_index;
+
+    for (i = 0; i < 4; i++) {
+        if (i != cur && GwPlayer[i].star != 0) {
+            break;
+        }
+    }
+    if (i != 4) {
+        if (GwPlayer[cur].coin >= 50) {
+            if (MBRand(100.0f) < GwPlayer[cur].coin + 10) {
+                D_801207A4_w05 = 1;
+                if (GwPlayer[cur].star < 99) {
+                    return;
+                }
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (i != cur && GwPlayer[i].coin >= 5) {
+            break;
+        }
+    }
+    if (i != 4) {
+        D_801207A4_w05 = 0;
+    } else {
+        D_801207A4_w05 = 2;
+    }
+}
 
 void func_801072A0_w05(void) {
     s32 sp10[MB_MAX_PLAYERS];
