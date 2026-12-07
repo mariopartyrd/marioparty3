@@ -1,5 +1,17 @@
 #include "common.h"
 
+typedef struct EndOfTheLineSeWork {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u16 seNo[1];
+} EndOfTheLineSeWork;
+typedef struct EndOfTheLineSeArgs {
+    /* 0x00 */ u16 index;
+    /* 0x02 */ char unk02[0x1E];
+    /* 0x20 */ omObjData *obj;
+} EndOfTheLineSeArgs;
+extern omObjData *D_8010C738_end_of_the_line;
+void func_8000BB94_main(u16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80105E0C_end_of_the_line);
@@ -42,7 +54,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AA1C_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AA7C_end_of_the_line);
+void func_8010AA7C_end_of_the_line(EndOfTheLineSeArgs *args) {
+    EndOfTheLineSeWork *work = D_8010C738_end_of_the_line->data;
+
+    func_8000BB94_main(work->seNo[args->index]);
+    omDelObj(args->obj);
+    args->obj = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AAC8_end_of_the_line);
 
