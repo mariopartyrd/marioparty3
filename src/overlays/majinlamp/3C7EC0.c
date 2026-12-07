@@ -13,6 +13,9 @@ extern s32 D_80108350_majinlamp[32];
 extern s16 D_80108338_majinlamp;
 extern s16 D_8010833A_majinlamp;
 
+void func_80106E74_majinlamp(void);
+void func_8010771C_majinlamp(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801059A0_majinlamp);
 
 void func_80105A20_majinlamp(void) {
@@ -45,7 +48,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80106E74_majinlam
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_8010771C_majinlamp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107D98_majinlamp);
+void func_80107D98_majinlamp(void) {
+    func_80106E74_majinlamp();
+    func_8010771C_majinlamp();
+    D_800D530C_main = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80107DD8_majinlamp(omObjData *arg0) {
     if (WipeStatGet() == 0) {
