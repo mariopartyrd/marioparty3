@@ -50,6 +50,36 @@ s32 func_800329B4_main(void *);
 extern s32 D_8011A8B0_msetup[];
 void func_8010EB94_msetup(void);
 
+typedef struct OpSwirlParticle {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 riseAngle;
+    /* 0x08 */ f32 height;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ f32 angle;
+    /* 0x1C */ f32 radiusSpeed;
+    /* 0x20 */ f32 radius;
+    /* 0x24 */ f32 angleSpeed;
+    /* 0x28 */ f32 yScale;
+    /* 0x2C */ f32 xzScale;
+} OpSwirlParticle; // size 0x30
+
+typedef struct OpSwirlWork {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 frame;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ f32 duration;
+    /* 0x0C */ f32 totalAngle;
+    /* 0x10 */ f32 maxRadius;
+    /* 0x14 */ f32 riseSpeed;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ Vec center;
+    /* 0x28 */ char unk28[0x30];
+    /* 0x58 */ OpSwirlParticle *particles;
+} OpSwirlWork;
+
+void func_80013390_main(s16, s32, s32, void (*)(s16));
+void func_8010CE8C_msetup(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -110,7 +140,42 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BEB0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BEF8_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010CAF0_msetup);
+s16 func_8010CAF0_msetup(s32 arg0, s32 arg1) {
+    s16 model = func_8000B108_main(arg0, arg1);
+    HmfData *hmf;
+    OpSwirlWork *work;
+    OpSwirlParticle *particle;
+    f32 radius;
+    f32 radiusSpeed;
+    f32 angleSpeed;
+    s16 i;
+
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_80013390_main(model, -1, 0, func_8010CE8C_msetup);
+    hmf = HmfModelData[model].hmf;
+    work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    particle = work->particles;
+    work->duration = 30.0f;
+    work->totalAngle = 720.0f;
+    work->maxRadius = 80.0f;
+    work->riseSpeed = 5.0f;
+    radius = work->maxRadius / 10.0f;
+    radiusSpeed = (work->maxRadius - radius) / work->duration;
+    angleSpeed = work->totalAngle / work->duration;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        particle->angle = particle->pos.x = particle->pos.y = particle->pos.z = 0.0f;
+        particle->radius = radius;
+        particle->radiusSpeed = radiusSpeed;
+        particle->angleSpeed = angleSpeed;
+        particle->height = particle->xzScale = particle->yScale = 0.0f;
+        particle->riseAngle = 180.0f;
+    }
+    return model;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010CC70_msetup);
 
