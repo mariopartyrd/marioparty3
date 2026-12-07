@@ -162,6 +162,9 @@ void func_800F75EC_name_81(s32);
 Process *func_800E0924_name_81(void);
 extern void (*D_801175FC_duel03[])(void);
 
+extern s32 D_801180F8_duel03[];
+void func_8010E958_duel03(s16);
+
 void func_801059D0_duel03(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -577,7 +580,14 @@ void func_8010E908_duel03(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010E958_duel03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010EA1C_duel03);
+void func_8010EA1C_duel03(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        D_801180F8_duel03[i] = 0;
+        func_8010E958_duel03(i);
+    }
+}
 
 s32 func_8010EA74_duel03(void) {
     return (5 - GwPlayer[GwSystem.current_player_index].star) * 10;
