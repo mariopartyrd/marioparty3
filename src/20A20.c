@@ -118,7 +118,37 @@ INCLUDE_ASM("asm/nonmatchings/20A20", func_80020B48_main);
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80020E94_main);
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_80021550_main);
+s32 func_80021550_main(f32 x, f32 z, UnkVec3s_8002048C *tri) {
+    s32 i;
+    s32 j;
+    f32 r;
+
+    if (func_8002048C_main(x, z, &tri[0], &tri[1]) > 0.0f) {
+        for (i = 1; i < 3; i++) {
+            j = (i + 1) % 3;
+            r = func_8002048C_main(x, z, &tri[i], &tri[j]);
+            if (r == 0.0f) {
+                return 1;
+            }
+            if (r < 0.0f) {
+                return 0;
+            }
+        }
+        return 1;
+    } else {
+        for (i = 1; i < 3; i++) {
+            j = (i + 1) % 3;
+            r = func_8002048C_main(x, z, &tri[i], &tri[j]);
+            if (r == 0.0f) {
+                return 1;
+            }
+            if (r > 0.0f) {
+                return 0;
+            }
+        }
+        return 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_800216F8_main);
 
