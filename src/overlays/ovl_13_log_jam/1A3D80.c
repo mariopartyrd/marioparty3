@@ -60,6 +60,8 @@ typedef struct LogJamEntry78 {
 } LogJamEntry78; // sizeof 0x78
 extern LogJamEntry78 *D_8010E5C4_log_jam;
 
+void func_8010C5DC_log_jam(omObjData *, s16, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
@@ -316,7 +318,12 @@ u32 func_8010C588_log_jam(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C5DC_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C6A4_log_jam);
+void func_8010C6A4_log_jam(omObjData *obj, s16 motion, s16 value) {
+    HmfModel *model = &HmfModelData[obj->model[0]];
+
+    func_8010C5DC_log_jam(obj, motion, 5);
+    model->unk4C = value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C714_log_jam);
 
