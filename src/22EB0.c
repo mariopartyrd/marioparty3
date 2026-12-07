@@ -45,7 +45,7 @@ void func_80089980_main(Mtx *, Mtx *);
 void func_80024DF0_main(s32, s16, Mtx *, Mtx *);
 s16 func_8002C834_main(HmfData *, const char *);
 void func_8002C960_main(HmfData *, s16, HmfData *);
-void func_8002FE08_main(s16, s16, s32, s16, s32, s32);
+void func_8002FE08_main(s16, s16, s32, s16, s16, s16);
 s32 func_8002D2D8_main(void *, HmfData *);
 s32 func_8002D3D0_main(s32 arg0, u8 *data, s16 slot);
 
@@ -700,7 +700,44 @@ void func_8002FDCC_main(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4) {
     func_8002FE08_main(arg0, arg1, arg2, arg3, arg4, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002FE08_main);
+typedef struct UnkEspAnim {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ char unk02[2];
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ u16 unk08;
+} UnkEspAnim;
+
+void func_8002FE08_main(s16 arg0, s16 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5) {
+    D_800CCF58_main_Struct *esp;
+    HmfData *hmf;
+    UnkEspAnim *e;
+    s16 id;
+    s16 i;
+    s16 j;
+
+    esp = &D_800CCF58_main[arg1];
+    hmf = HmfModelData[arg0].hmf;
+    id = func_8002C834_main(hmf, (const char *)arg2);
+    for (i = 0; i < hmf->unk16; i++) {
+        for (j = 0; j < hmf->unk80[i].unk00; j++) {
+            if (hmf->unk80[i].unk50[j] == id) {
+                break;
+            }
+        }
+        if (j != hmf->unk80[i].unk00) {
+            break;
+        }
+    }
+    for (j = 0; j < esp->unk00; j++) {
+        e = esp->unk08[j];
+        if ((e->unk08 & 0x7FFF) == i && e->unk00 == arg3 && e->unk01 == arg4) {
+            e->unk04 = arg5 | (e->unk04 & 0x7FFF);
+            return;
+        }
+    }
+}
 
 void func_80030030_main(f32 arg0) {
     D_800D2120_main = arg0;

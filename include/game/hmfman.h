@@ -62,7 +62,10 @@ typedef struct {
 } HmfData_Unk84_Entry2; // size: 0x34
 
 typedef struct {
-    /* 0x00 */ char unk00[0x58];
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[0x4E];
+    /* 0x50 */ s16 *unk50;
+    /* 0x54 */ char unk54[4];
     /* 0x58 */ f32 unk58[4][4];
 } HmfData_Unk80_Entry; // size: 0x98
 
