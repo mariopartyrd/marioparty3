@@ -326,7 +326,7 @@ typedef struct WarpBlockSwapWork {
 } WarpBlockSwapWork;
 void func_800F6848_shared_board(s32 playerNo, s32 arg1, f32 *arg2, f32 *arg3);
 
-extern s32 D_8011E09C_w04[];
+extern omObjData *D_8011E09C_w04[];
 void func_801087CC_w04(s32);
 void func_8010873C_w04(void);
 
@@ -347,6 +347,8 @@ extern event_table_entry D_8011C9C0_w04[];
 extern event_table_entry D_8011C7F4_w04[];
 extern event_table_entry D_8011C988_w04[];
 void func_8011A858_w04(void);
+
+extern s16 D_8011B9C4_w04[];
 
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
@@ -946,7 +948,19 @@ void func_801086C4_w04(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010873C_w04);
+void func_8010873C_w04(void) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        if (GwSystem.boardData.halfWordBytes[D_8011B9C4_w04[i]] == 0) {
+            D_8011E09C_w04[i]->trans.x = 0.0f;
+            D_8011E09C_w04[i]->trans.z = -1.0f;
+        } else {
+            D_8011E09C_w04[i]->trans.x = 0.0f;
+            D_8011E09C_w04[i]->trans.z = 1.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801087CC_w04);
 
