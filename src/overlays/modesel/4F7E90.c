@@ -397,7 +397,9 @@ void func_80106874_modesel(s32 arg0, f32 speed) {
     func_8001C92C_main(D_8010FE90_modesel[arg0].unk_00, speed);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801068AC_modesel);
+void func_801068AC_modesel(s32 index, u32 frame) {
+    func_8001C6A8_main(D_8010FE90_modesel[index].unk_00, frame);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106910_modesel);
 
