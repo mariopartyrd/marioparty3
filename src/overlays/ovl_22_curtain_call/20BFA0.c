@@ -131,7 +131,11 @@ void func_80105BD0_curtain_call(omObjData *obj, u16 motion, s16 attr) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80105C3C_curtain_call);
+void func_80105C3C_curtain_call(omObjData *obj, u16 motion, s16 start, s16 end, s16 attr) {
+    if (motion < 10) {
+        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[motion]].unk02, start, end, attr);
+    }
+}
 
 s32 func_80105CB8_curtain_call(omObjData *obj, f32 target) {
     if (obj->rot.y != target) {
