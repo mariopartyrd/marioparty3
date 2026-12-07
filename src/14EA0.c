@@ -285,7 +285,23 @@ void func_8001766C_main(void) {
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017790_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017954_main);
+void func_80017954_main(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+    UnkStruct_800D1714 *p;
+
+    if (D_800D20B8_main[arg2][arg1] != 0xFF) {
+        if (arg3 == -1) {
+            func_80033910_main(HmfModelData[arg0].hmf);
+        } else {
+            func_80033970_main(HmfModelData[arg0].hmf);
+            p = &D_800D1714_main[D_800D20B8_main[arg2][arg1]];
+            p->unk0 = arg3;
+            p->unk4 = 0;
+            p->unkA = 0;
+            p->unk6 = 0;
+            p->unk2 = 0;
+        }
+    }
+}
 
 void func_80017A84_main(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     UnkStruct_800D1714 *p = &D_800D1714_main[D_800D20B8_main[arg2][arg1]];
