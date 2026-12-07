@@ -87,6 +87,21 @@ void func_800E131C_minigame(omObjData *, f32);
 void func_800E1304_minigame(omObjData *, f32);
 void func_800E1310_minigame(omObjData *, f32);
 
+typedef struct StardustEffect {
+    /* 0x00 */ s16 active;
+    /* 0x02 */ char unk02[0x26];
+    /* 0x28 */ Vec pos;
+    /* 0x34 */ Vec vel;
+    /* 0x40 */ char unk40[0x3C];
+} StardustEffect; // sizeof 0x7C
+typedef struct StardustEffectList {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ StardustEffect *entries;
+} StardustEffectList;
+extern StardustEffectList *D_80114B2C_stardust_battle;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80105D18_stardust_battle);
@@ -395,7 +410,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E35C_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E46C_stardust_battle);
+void func_8010E46C_stardust_battle(s16 index, f32 x, f32 y, f32 z) {
+    StardustEffect *effect;
+
+    if (index < D_80114B2C_stardust_battle->count) {
+        effect = &D_80114B2C_stardust_battle->entries[index];
+        if (effect->active != 0) {
+            effect->pos.x = x;
+            effect->pos.y = y;
+            effect->pos.z = z;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E4C8_stardust_battle);
 
