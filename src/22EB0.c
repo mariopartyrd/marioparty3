@@ -529,12 +529,30 @@ typedef struct UnkHmfObjXform {
     /* 0x4C */ f32 unk4C[4][4];
 } UnkHmfObjXform; // size: 0x8C
 
+typedef struct UnkHmfObjXform2 {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[2];
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ char unk28[0x28];
+    /* 0x50 */ s16 *unk50;
+    /* 0x54 */ char unk54[4];
+    /* 0x58 */ f32 unk58[4][4];
+} UnkHmfObjXform2; // size: 0x98
+
 extern s16 D_800D5214_main;
 extern s16 D_800D138A_main;
 extern f32 D_800D5A00_main[][4][4];
 void func_8008A070_main(f32 (*)[4]);
 void func_8002CB6C_main(UnkStruct_8002CAE4 *, s16);
-void func_8002CDF4_main(UnkStruct_8002CAE4 *, s32);
+void func_8002CDF4_main(UnkStruct_8002CAE4 *, s16);
 
 s32 func_8002C5B8_main(UnkStruct_8002CAE4 *, s16, s16);
 
@@ -688,7 +706,48 @@ void func_8002CB6C_main(UnkStruct_8002CAE4 *arg0, s16 idx) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002CDF4_main);
+void func_8002CDF4_main(UnkStruct_8002CAE4 *arg0, s16 idx) {
+    f32 mtx[4][4];
+    UnkHmfObjXform2 *obj = &((UnkHmfObjXform2 *)arg0->unk80)[idx];
+    s8 scaled = 0;
+    s8 pushed = 0;
+    s16 i;
+    s16 child;
+
+    func_8008A070_main(mtx);
+    if (obj->unk04 != 0.0f || obj->unk08 != 0.0f || obj->unk0C != 0.0f) {
+        func_80017C10_main((Mtx *)mtx, obj->unk04, obj->unk08, obj->unk0C);
+        pushed = 1;
+    }
+    if (obj->unk10 != 0.0f || obj->unk14 != 0.0f || obj->unk18 != 0.0f) {
+        arg0->unkD4(mtx, obj->unk10, obj->unk14, obj->unk18);
+        pushed = 1;
+    }
+    if (obj->unk1C != 1.0f || obj->unk20 != 1.0f || obj->unk24 != 1.0f) {
+        func_80017CD0_main(mtx, obj->unk1C, obj->unk20, obj->unk24);
+        scaled = 1;
+        pushed = 1;
+    }
+    if (pushed) {
+        D_800D138A_main++;
+        func_80018044_main(mtx, D_800D5A00_main[D_800D138A_main - 1], D_800D5A00_main[D_800D138A_main]);
+    }
+    func_8002367C_main(obj->unk58, D_800D5A00_main[D_800D138A_main]);
+    for (i = 0; i < obj->unk00; i++) {
+        child = obj->unk50[i];
+        if (child & 0x8000) {
+            if (child != -1) {
+                func_8002CDF4_main(arg0, child & 0x7FFF);
+            }
+        }
+    }
+    if (pushed) {
+        D_800D138A_main--;
+    }
+    if (scaled) {
+        D_800D5214_main--;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D094_main);
 
