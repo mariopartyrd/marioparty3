@@ -11,6 +11,15 @@ typedef struct EtchNCatchWork {
     /* 0x10 */ char unk_10[0x10];
 } EtchNCatchWork; // sizeof 0x20
 
+typedef struct EtchNode {
+    /* 0x00 */ u8 active;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ struct EtchNode *prev;
+    /* 0x08 */ struct EtchNode *next;
+    /* 0x0C */ char unk0C[0x2C];
+} EtchNode;
+extern EtchNode *D_801113D8_etch_n_catch[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801059A0_etch_n_catch);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80105CD0_etch_n_catch);
@@ -33,7 +42,17 @@ void func_80108B20_etch_n_catch(EtchNCatchWork *arg0) {
     arg0->unk_0C = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80108B28_etch_n_catch);
+EtchNode *func_80108B28_etch_n_catch(s8 pool) {
+    s32 i;
+    EtchNode *node = D_801113D8_etch_n_catch[pool];
+
+    for (i = 0; i < 256; i++, node++) {
+        if (node->active == 0) {
+            break;
+        }
+    }
+    return node;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80108B64_etch_n_catch);
 
