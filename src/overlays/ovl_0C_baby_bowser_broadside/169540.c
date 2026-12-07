@@ -29,7 +29,9 @@ typedef struct BabyBowserBroadsideBuf {
 extern BabyBowserBroadsideBuf *D_80110014_baby_bowser_broadside;
 
 typedef struct BroadsideEntry24 {
-    /* 0x00 */ char unk00[0x24];
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s16 model;
+    /* 0x0E */ char unk0E[0x16];
 } BroadsideEntry24;
 extern BroadsideEntry24 *D_80110010_baby_bowser_broadside;
 
@@ -101,7 +103,12 @@ BroadsideEntry24 *func_8010B328_baby_bowser_broadside(s16 index) {
     return &D_80110010_baby_bowser_broadside[index];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B360_baby_bowser_broadside);
+HmfModel *func_8010B360_baby_bowser_broadside(s16 index) {
+    if (index >= 8) {
+        return NULL;
+    }
+    return &HmfModelData[D_80110010_baby_bowser_broadside[index].model];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B3B4_baby_bowser_broadside);
 
