@@ -635,7 +635,14 @@ void func_800036E8_main(s32 arg0, s32 vol) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800037C4_main);
+s32 func_800037C4_main(s32 arg0) {
+    UnkSeq *seq = func_800025B4_main();
+
+    if (seq == NULL) {
+        return 0;
+    }
+    return seq->unk00[arg0].unk2F;
+}
 
 void func_80003810_main(s32 arg0) {
     if (func_800025B4_main() != 0) {
