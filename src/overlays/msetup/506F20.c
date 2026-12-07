@@ -89,6 +89,9 @@ typedef struct MsetupSlotWork {
 s16 func_801138F8_msetup(s32, s32, s32 *, s32);
 extern s32 D_80119E58_msetup[];
 
+s16 func_801138F8_msetup(s32, s32, s32 *, s32);
+extern s32 D_80119E64_msetup[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -334,7 +337,9 @@ s16 func_80113DEC_msetup(s32 arg0) {
     return func_801138F8_msetup(arg0, 0x140021, D_80119E58_msetup, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80113E20_msetup);
+s16 func_80113E20_msetup(s32 arg0) {
+    return func_801138F8_msetup(arg0, 0x140022, D_80119E64_msetup, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80113E54_msetup);
 
