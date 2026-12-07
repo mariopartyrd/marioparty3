@@ -109,6 +109,15 @@ typedef struct MStory4Sound {
 } MStory4Sound; // sizeof 0x18
 extern MStory4Sound D_801121CC_mstory4[];
 
+typedef struct MStory4ObjCtl {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(omObjData *);
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+} MStory4ObjCtl;
+extern MStory4ObjCtl D_801122E8_mstory4;
+void func_8010D1A0_mstory4(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -690,7 +699,18 @@ void func_8010CFE0_mstory4(omObjData *arg0, omObjData *arg1) {
     Hu3DModelRotSet(models[0], rot.x, rot.y, rot.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010D128_mstory4);
+void func_8010D128_mstory4(void) {
+    omObjData *obj = omAddObj(0x14, 0, 0, -1, NULL);
+
+    D_801122E8_mstory4.obj = obj;
+    D_801122E8_mstory4.unk08 = 0;
+    D_801122E8_mstory4.unk0C = 0;
+    D_801122E8_mstory4.func = func_8010D1A0_mstory4;
+    while (TRUE) {
+        D_801122E8_mstory4.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111F98_mstory4);
 
