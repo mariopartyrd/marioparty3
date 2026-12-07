@@ -33,6 +33,19 @@ typedef struct BobbingBowLoonsTarget {
 extern omObjData *D_80109B30_bobbing_bow_loons;
 extern omObjData *D_80109B1C_bobbing_bow_loons;
 
+typedef struct BobbingBowLoonsPlayerWork {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ Vec pos;
+} BobbingBowLoonsPlayerWork;
+typedef struct BobbingBowLoonsCamWork {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ char unk04[0x10];
+    /* 0x14 */ f32 y;
+    /* 0x18 */ char unk18[0x10];
+    /* 0x28 */ f32 z;
+} BobbingBowLoonsCamWork;
+extern omObjData *D_80109B60_bobbing_bow_loons;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -205,7 +218,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801091FC_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_8010934C_bobbing_bow_loons);
+void func_8010934C_bobbing_bow_loons(void) {
+    BobbingBowLoonsCamWork *cam = D_80109B60_bobbing_bow_loons->data;
+    BobbingBowLoonsPlayerWork *player = D_80109B1C_bobbing_bow_loons->data;
+
+    cam->x = player->pos.x;
+    cam->y = player->pos.y + 50.0f;
+    cam->z = player->pos.z + 2.0f;
+    func_8001C258_main(D_80109B60_bobbing_bow_loons->model[0], 4, 0);
+    func_8001C6A8_main(D_80109B60_bobbing_bow_loons->model[0], 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801093DC_bobbing_bow_loons);
 
