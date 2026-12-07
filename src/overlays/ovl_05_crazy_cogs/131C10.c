@@ -72,7 +72,11 @@ void func_80106034_crazy_cogs(omObjData *obj, u16 motion, s16 attr) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801060A0_crazy_cogs);
+void func_801060A0_crazy_cogs(omObjData *obj, u16 motion, s16 start, s16 end, s16 attr) {
+    if (motion < 10) {
+        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[motion]].unk02, start, end, attr);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010611C_crazy_cogs);
 
