@@ -1084,7 +1084,13 @@ void func_80110B4C_filesel(s32 index) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80110B7C_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80110C84_filesel);
+void func_80110C84_filesel(void) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        D_80114598_filesel[i].obj = NULL;
+    }
+}
 
 void func_80110CC0_filesel(s32 index) {
     omDelObj(D_80114598_filesel[index].obj);
