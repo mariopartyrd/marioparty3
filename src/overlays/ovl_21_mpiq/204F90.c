@@ -37,6 +37,8 @@ typedef struct MpiqTimerWork {
 extern omObjData *D_8010CAD4_mpiq;
 void func_8001C258_main(s16, s32, s32);
 
+s32 print8(u16 x, u16 y, char *src);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -249,7 +251,15 @@ void func_8010C504_mpiq(void) {
     *work = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C558_mpiq);
+void func_8010C558_mpiq(omObjData *obj) {
+    s32 *timer = obj->data;
+
+    if (++*timer & 0x10) {
+        fontcolor = 15;
+        sprintf(D_800D5218_main, "ENDLESS");
+        print8(232, 16, D_800D5218_main);
+    }
+}
 
 void func_8010C5B8_mpiq(void) {
     if (((func_80049F98_main() & 0xFFFF) + D_800D6A90_main) != 0) {
