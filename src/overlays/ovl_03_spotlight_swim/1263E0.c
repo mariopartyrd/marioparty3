@@ -266,7 +266,23 @@ void func_8010BD10_spotlight_swim(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010BD5C_spotlight_swim);
+s32 func_8010BD5C_spotlight_swim(void) {
+    u32 *dst = D_8010D2F8_spotlight_swim[D_8010D2F0_spotlight_swim];
+    u32 i;
+    s32 result;
+
+    for (i = 0; i < 0x4B00; i++) {
+        *dst++ = D_8010D47C_spotlight_swim | D_8010D448_spotlight_swim;
+    }
+    if (D_8010D47C_spotlight_swim < 8) {
+        D_8010D47C_spotlight_swim = 0;
+        result = 1;
+    } else {
+        D_8010D47C_spotlight_swim -= 8;
+        result = 0;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010BDE0_spotlight_swim);
 
