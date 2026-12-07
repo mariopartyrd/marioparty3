@@ -95,7 +95,13 @@ typedef struct {
     /* 0x0C */ UnkAudioGroupEntry entries[1];
 } UnkAudioGroup;
 typedef struct {
-    /* 0x00 */ char unk00[0x1C];
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[4];
     /* 0x1C */ s32 unk1C;
     /* 0x20 */ s32 unk20;
     /* 0x24 */ s32 unk24;
@@ -196,7 +202,8 @@ typedef struct {
 } UnkAudioEntry; // size: 0xFC
 
 typedef struct {
-    /* 0x00 */ char unk00[8];
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u8 *unk04;
     /* 0x08 */ UnkAudioEntry *unk08;
     /* 0x0C */ u8 **unk0C;
     /* 0x10 */ s32 *unk10;
@@ -802,7 +809,53 @@ void func_80003BF4_main(s32 arg0, s32 chan, UnkChlInfo *info) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80003CB8_main);
+typedef struct UnkAudioWave {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ char unk04[5];
+    /* 0x09 */ u8 unk09;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+} UnkAudioWave;
+
+typedef struct UnkAudioSnd {
+    /* 0x00 */ u8 *unk00;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ u8 *unk08;
+    /* 0x0C */ char unk0C[2];
+    /* 0x0E */ u8 unk0E;
+    /* 0x0F */ char unk0F[1];
+} UnkAudioSnd; // size: 0x10
+
+s32 func_80003CB8_main(s32 base, UnkAudioTblHeader *hdr) {
+    UnkAudioSnd *snd;
+    UnkAudioWave *wave;
+    s32 i;
+
+    if ((D_800A97BC_main->unk04 = func_800010B8_main(hdr->unk0C)) == NULL) {
+        return 1;
+    }
+    hdr->unk08 += base;
+    func_80000FE4_main((s32)D_800A97BC_main->unk04, hdr->unk08, hdr->unk0C, 0);
+    hdr->unk14 += base;
+    for (i = 0; i < hdr->unk04; i++) {
+        snd = &((UnkAudioSnd *)D_800A97BC_main->unk04)[i];
+        if (snd->unk0E == 0) {
+            snd->unk0E = 1;
+            snd->unk00 += (s32)D_800A97BC_main->unk04;
+            wave = (UnkAudioWave *)(snd->unk08 += (s32)D_800A97BC_main->unk04);
+            if (wave->unk09 == 0) {
+                wave->unk09 = 1;
+                wave->unk00 += hdr->unk14;
+                wave->unk10 += (s32)D_800A97BC_main->unk04;
+                if (wave->unk0C != 0) {
+                    wave->unk0C += (s32)D_800A97BC_main->unk04;
+                }
+            }
+        }
+    }
+    return 0;
+}
 
 s32 func_80003DF4_main(u8 *base, UnkAudioTblHeader *hdr) {
     UnkAudioGroup *grp;
