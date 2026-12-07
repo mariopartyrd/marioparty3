@@ -59,6 +59,8 @@ void func_8010C8D0_inst(void);
 extern Vec D_8010D450_inst;
 extern Vec D_8010D480_inst;
 
+void func_8010986C_inst(omObjData *);
+
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
     s16 var_a1 = 0;
@@ -416,7 +418,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80108AF0_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801094B0_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801097DC_inst);
+void func_801097DC_inst(omObjData *obj) {
+    obj->trans.x = -91.0f;
+    obj->trans.y = -171.0f;
+    obj->trans.z = 210.0f;
+    obj->rot.x = -20.0f;
+    obj->rot.y = 15.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    D_8010DDEC_inst = (void *)func_8010986C_inst;
+}
 
 void func_8010986C_inst(omObjData *obj) {
     if (++D_8010D530_inst >= 100) {
