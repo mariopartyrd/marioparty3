@@ -2,7 +2,7 @@
 
 extern s32 D_8010FB04_chancetime;
 extern s32 D_8010FB60_chancetime;
-void func_80107A98_chancetime(void);
+void func_80107A98_chancetime(omObjData *);
 extern void (*D_801100D8_chancetime)(void);
 extern s32 D_8010FB00_chancetime;
 
@@ -51,6 +51,8 @@ extern omObjData *D_801100D4_chancetime;
 
 s32 func_8010B6F4_chancetime(s16 model);
 
+void func_80107B18_chancetime(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107300_chancetime);
 
 void func_80107A80_chancetime(void) {
@@ -62,7 +64,13 @@ void func_80107A88_chancetime(void) {
 void func_80107A90_chancetime(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107A98_chancetime);
+void func_80107A98_chancetime(omObjData *obj) {
+    func_8001C5B4_main(obj->model[1], obj->motion[2]);
+    func_8001C814_main(obj->model[1], 2, 0);
+    func_8001C5B4_main(obj->model[3], obj->motion[2]);
+    func_8001C814_main(obj->model[3], 2, 0);
+    D_801100D8_chancetime = func_80107B18_chancetime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107B18_chancetime);
 
