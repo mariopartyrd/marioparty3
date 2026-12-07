@@ -30,6 +30,11 @@ typedef struct FridgedChildWork {
 void func_80108648_fridged_bridges(omObjData *);
 void func_80108C60_fridged_bridges(omObjData *);
 
+typedef struct FridgedBridgesStateWork {
+    /* 0x00 */ u16 state;
+} FridgedBridgesStateWork;
+extern omObjData **D_8010DA64_fridged_bridges;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 void func_80105F00_fridged_bridges(omObjData *obj) {
@@ -157,7 +162,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010A360_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010ADC0_fridged_bridges);
+s32 func_8010ADC0_fridged_bridges(void) {
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        FridgedBridgesStateWork *work = D_8010DA64_fridged_bridges[i]->data;
+
+        if (work->state != 2) {
+            count++;
+        }
+    }
+    return count == 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010AE0C_fridged_bridges);
 
