@@ -60,6 +60,12 @@ void func_8010CCF0_puddle_paddle(void);
 
 void func_80110D3C_puddle_paddle(HuMtx4F);
 
+typedef struct PuddlePaddleF410Arg {
+    /* 0x00 */ char unk00[5];
+    /* 0x05 */ s8 index;
+} PuddlePaddleF410Arg;
+void func_8010BAA8_puddle_paddle(s8);
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -281,7 +287,9 @@ void func_8010EEB8_puddle_paddle(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010EFEC_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F410_puddle_paddle);
+void func_8010F410_puddle_paddle(s32 unused, PuddlePaddleF410Arg *arg) {
+    func_8010BAA8_puddle_paddle(arg->index);
+}
 
 s32 func_8010F42C_puddle_paddle(void) {
     s32 sp0[6];
