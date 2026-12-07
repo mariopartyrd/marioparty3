@@ -8,6 +8,8 @@ extern f32 D_80109358_eatsa_pizza[4][4];
 extern f32 D_80109398_eatsa_pizza[4][4];
 void func_80105C64_eatsa_pizza(f32 (*)[4], f32 (*)[4]);
 
+void func_80106084_eatsa_pizza(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801059A0_eatsa_pizza);
 
 void func_80105AF4_eatsa_pizza(omObjData *obj) {
@@ -40,7 +42,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105E54
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105F24_eatsa_pizza);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105FF0_eatsa_pizza);
+void func_80105FF0_eatsa_pizza(void) {
+    s32 i;
+
+    func_800E18D8_minigame();
+    D_800EC280_minigame = 0;
+    for (i = 0; i < 4; i++) {
+        D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(2, 11, 50, -1, func_80106084_eatsa_pizza);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80106084_eatsa_pizza);
 
