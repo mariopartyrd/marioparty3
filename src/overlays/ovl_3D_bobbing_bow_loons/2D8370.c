@@ -200,7 +200,13 @@ void func_80109568_bobbing_bow_loons(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80109594_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80109680_bobbing_bow_loons);
+void func_80109680_bobbing_bow_loons(void) {
+    omObjData *obj = omAddObj(255, 1, 0, -1, NULL);
+
+    D_80109B58_bobbing_bow_loons = obj;
+    obj->data = HuMemAllocTag(8, 31000);
+    obj->model[0] = func_8000B108_main(0xB0003, 0x6DD);
+}
 
 void func_801096E8_bobbing_bow_loons(void) {
     func_8001C258_main(D_80109B58_bobbing_bow_loons->model[0], 4, 0);
