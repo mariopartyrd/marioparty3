@@ -21,7 +21,67 @@ void __osTimerServicesInit(void) {
     D_800A2DD0_main->msg = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/os/timerintr", __osTimerInterrupt);
+extern OSThread *D_800A2DB8_main;   // __osRunningThread
+extern OSMesgQueue D_800D41A8_main; // __osProfTimerQ
+extern OSProf *D_800CCF24_main;     // __osProfileList
+extern OSProf *D_800D4190_main;     // __osProfileListEnd
+extern u32 D_800CC0B0_main;         // __osProfileOverflowBin
+void __osSetTimerIntr(OSTime tim);
+OSTime __osInsertTimer(OSTimer *t);
+
+void __osTimerInterrupt(void) {
+    OSTimer *t;
+    u32 count;
+    u32 elapsed_cycles;
+    u32 pc;
+    s32 offset;
+    OSProf *prof;
+
+    if (D_800A2DD0_main->next == D_800A2DD0_main) {
+        return;
+    }
+    while (1) {
+        t = D_800A2DD0_main->next;
+        if (t == D_800A2DD0_main) {
+            __osSetCompare(0);
+            D_800D2000_main = 0;
+            break;
+        }
+        count = osGetCount();
+        elapsed_cycles = count - D_800D2000_main;
+        D_800D2000_main = count;
+        if (elapsed_cycles < t->value) {
+            t->value -= elapsed_cycles;
+            __osSetTimerIntr(t->value);
+            return;
+        } else {
+            t->prev->next = t->next;
+            t->next->prev = t->prev;
+            t->next = NULL;
+            t->prev = NULL;
+            if (t->mq != NULL) {
+                if (t->mq != &D_800D41A8_main) {
+                    osSendMesg(t->mq, t->msg, OS_MESG_NOBLOCK);
+                } else {
+                    pc = D_800A2DB8_main->context.pc;
+                    for (prof = D_800CCF24_main; prof < D_800D4190_main; prof++) {
+                        offset = pc - (u32)prof->text_start;
+                        if (offset >= 0 && (s32)((u32)prof->text_end - pc) > 0) {
+                            prof->histo_base[offset >> 2]++;
+                            goto done;
+                        }
+                    }
+                    D_800CC0B0_main++;
+                }
+            }
+        done:
+            if (t->interval != 0) {
+                t->value = t->interval;
+                __osInsertTimer(t);
+            }
+        }
+    }
+}
 
 void __osSetTimerIntr(OSTime tim) {
     OSTime NewTime;
