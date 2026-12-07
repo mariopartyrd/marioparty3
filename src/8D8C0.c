@@ -107,7 +107,22 @@ void func_8008CFA0_main(f32 a[4][4], f32 b[4][4], f32 res[4][4]) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/8D8C0", func_8008D070_main);
+void func_8008D070_main(Mtx *m, Mtx *n, Mtx *res) {
+    f32 m1[4][4];
+    f32 m2[4][4];
+    u16(*src)[4];
+    s32 i, j;
+
+    func_80089980_main((Mtx *)m1, m);
+    src = (u16(*)[4])n;
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            m2[i][j] = (s32)((src[i][j] << 16) | src[i + 4][j]) * (1.0f / 65536.0f);
+        }
+    }
+    func_8008CFA0_main(m1, m2, m1);
+    func_800898F0_main((Mtx *)m1, res);
+}
 
 INCLUDE_ASM("asm/nonmatchings/8D8C0", func_8008D130_main);
 
