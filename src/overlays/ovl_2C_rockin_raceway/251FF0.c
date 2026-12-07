@@ -26,6 +26,8 @@ extern s16 D_80111C2C_rockin_raceway;
 void func_8010C5E0_rockin_raceway(s32);
 void func_8010C0D8_rockin_raceway(omObjData *);
 
+void func_8010E608_rockin_raceway(f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80105C24_rockin_raceway);
@@ -249,7 +251,9 @@ f32 func_8010E7C8_rockin_raceway(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E7E0_rockin_raceway);
+void func_8010E7E0_rockin_raceway(f32 a, f32 b, f32 c) {
+    func_8010E608_rockin_raceway(c, b, __builtin_fabsf(func_8010E504_rockin_raceway(c, b) * a));
+}
 
 f32 func_8010E840_rockin_raceway(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 temp_f2;
