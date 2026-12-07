@@ -20,11 +20,30 @@ typedef struct FridgedCenterWork {
     /* 0x04 */ omObjData *target;
 } FridgedCenterWork;
 
+typedef struct FridgedOwnerWork {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 index;
+    /* 0x04 */ char unk04[0x28];
+    /* 0x2C */ omObjData *center;
+} FridgedOwnerWork;
+void func_8010BE88_fridged_bridges(omObjData *);
+
 void func_8010BDF0_fridged_bridges(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010BE0C_fridged_bridges);
+void func_8010BE0C_fridged_bridges(omObjData *obj) {
+    FridgedOwnerWork *owner = obj->data;
+    omObjData *center = omAddObj(0x32, 0, 0, -1, func_8010BE88_fridged_bridges);
+    FridgedCenterWork *work;
+
+    owner->center = center;
+    work = HuMemAllocTag(sizeof(FridgedCenterWork), 31000);
+    center->data = work;
+    work->index = owner->index;
+    work->target = obj;
+    center->work[0] = 0;
+}
 
 void func_8010BE88_fridged_bridges(omObjData *obj) {
     FridgedCenterWork *work = obj->data;
