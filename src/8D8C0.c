@@ -14,7 +14,30 @@ void func_8008CD90_main(Mtx *m, Mtx *n, Mtx *res) {
     func_800898F0_main((Mtx *)m1, res);
 }
 
-INCLUDE_ASM("asm/nonmatchings/8D8C0", func_8008CE00_main);
+void func_8008CE00_main(f32 a[4][4], f32 b[4][4], f32 res[4][4]) {
+    s32 i, j;
+    f32 temp[4][4];
+    f32 x, y, z, w;
+    f32 *t;
+
+    for (i = 0; i < 4; i++) {
+        j = 0;
+        t = temp[i];
+        x = a[i][0];
+        y = a[i][1];
+        z = a[i][2];
+        w = a[i][3];
+        for (; j < 3; j++) {
+            t[j] = x * b[0][j] + y * b[1][j] + z * b[2][j] + w * b[3][j];
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            res[i][j] = temp[i][j];
+        }
+        res[i][3] = a[i][3];
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/8D8C0", func_8008CEE0_main);
 

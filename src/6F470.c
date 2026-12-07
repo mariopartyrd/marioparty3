@@ -45,10 +45,11 @@ typedef struct {
     /* 0x00 */ char unk00[0x14];
     /* 0x14 */ s16 *base;
     /* 0x18 */ s16 *input;
-    /* 0x1C */ s32 length;
+    /* 0x1C */ u32 length;
     /* 0x20 */ struct UnkDelay6F470_s *delay;
     /* 0x24 */ u8 section_count;
-} UnkReverb6F470;
+    /* 0x28 */ char unk28[4];
+} UnkReverb6F470; // size 0x2C
 
 typedef struct {
     /* 0x00 */ ALFilter filter;
@@ -92,6 +93,13 @@ typedef struct UnkDelay6F470_s {
 } UnkDelay6F470; // size 0x28
 
 void func_800733E0_main(UnkLowPass6F470 *lp);
+
+extern s32 D_800A2890_main[];
+extern s32 D_800A28F8_main[];
+extern s32 D_800A2980_main[];
+extern s32 D_800A29A8_main[];
+extern s32 D_800A29D0_main[];
+extern s32 D_800A29F8_main[];
 Acmd *func_8006F330_main(UnkReverb6F470 *r, struct UnkDelay6F470_s *d, s32 buff, Acmd *p);
 Acmd *func_8006F668_main(UnkReverb6F470 *r, s16 *curr_ptr, s32 buff, Acmd *p);
 Acmd *func_8006F780_main(UnkLowPass6F470 *lp, s32 buff, Acmd *p);
