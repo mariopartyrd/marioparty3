@@ -855,7 +855,12 @@ void func_80114EBC_duel05(void) {
     GwSystem.boardData.halfWordBytes[(s16)MBDGetCurrentPlayerIndex()] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80114F10_duel05);
+void func_80114F10_duel05(void) {
+    if (!(MBDGetPlayerStruct(-1)->rev & 1)) {
+        func_800ECD88_name_81(-1, 6, 0);
+    }
+    GwSystem.boardData.halfWordBytes[(s16)MBDGetCurrentPlayerIndex()] = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80114F68_duel05);
 
