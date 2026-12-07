@@ -20,7 +20,9 @@ typedef struct MgResultBoardSlot {
     /* 0x01 */ char unk01;
     /* 0x02 */ s16 value;
     /* 0x04 */ s16 timer;
-    /* 0x06 */ char unk06[6];
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
 } MgResultBoardSlot; // sizeof 0xC
 extern MgResultBoardSlot D_8010AFE8_mgresultboard[];
 
@@ -31,7 +33,18 @@ s32 func_8010A454_mgresultboard(s32, s8, s8);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80107D00_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801080C4_mgresultboard);
+void func_801080C4_mgresultboard(void) {
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8010AFE8_mgresultboard[i].active = 0;
+        D_8010AFE8_mgresultboard[i].value = 0;
+        D_8010AFE8_mgresultboard[i].timer = -1;
+        D_8010AFE8_mgresultboard[i].unk06 = i;
+        D_8010AFE8_mgresultboard[i].unk08 = i + 4;
+        D_8010AFE8_mgresultboard[i].unk0A = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108150_mgresultboard);
 
