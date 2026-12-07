@@ -58,6 +58,8 @@ void func_8010C16C_puddle_paddle(void);
 void func_8010C664_puddle_paddle(void);
 void func_8010CCF0_puddle_paddle(void);
 
+void func_80110D3C_puddle_paddle(omObjData *);
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -360,7 +362,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110D3C_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110DC4_puddle_paddle);
+void func_80110DC4_puddle_paddle(omObjData *obj, f32 x, f32 y, f32 z) {
+    func_80110D3C_puddle_paddle(obj);
+    obj->scale.x = x;
+    obj->scale.y = y;
+    obj->scale.z = z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110E1C_puddle_paddle);
 
