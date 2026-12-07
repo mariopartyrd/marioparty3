@@ -599,7 +599,34 @@ s32 func_8003DC88_main(GAMEMES *gMes, Gfx **arg1) {
     return func_8003D890_main(gMes, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003DCA4_main);
+void func_8003DCA4_main(GAMEMES *gMes, s32 dataNum) {
+    void *data;
+    s16 spr0;
+    s16 spr1;
+    s16 group;
+
+    data = DataReadTemp(dataNum);
+    gMes->strSprId[0] = spr0 = func_80055810_main(data);
+    DataCloseTemp(data);
+    data = DataReadTemp(dataNum + 1);
+    gMes->strSprId[1] = spr1 = func_80055810_main(data);
+    DataCloseTemp(data);
+    gMes->strGId[0] = group = HuSprGrpCreate(2, 5);
+    func_80055024_main(group, 0, spr0, 0);
+    func_80055458_main(group, 0, 0xFF);
+    HuSprPriSet(group, 0, 5);
+    HuSprAttrReset(group, 0, 0xFFFF);
+    HuSprAttrSet(group, 0, 0x1008);
+    func_80054904_main(group, 0, 0xA0, gMes->unk64);
+    func_800554C4_main(group, 0, -1);
+    func_80055024_main(group, 1, spr1, 0);
+    func_80055458_main(group, 1, 0xFF);
+    HuSprPriSet(group, 1, 6);
+    HuSprAttrReset(group, 1, 0xFFFF);
+    HuSprAttrSet(group, 1, 0x1008);
+    func_80055420_main(group, 1, 0x45, 2, 0x85);
+    func_800554C4_main(group, 1, 0);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A76F8_main);
 
