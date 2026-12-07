@@ -219,7 +219,16 @@ void func_8010CF24_fowl_play(s16 id, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010CF74_fowl_play);
+void func_8010CF74_fowl_play(s16 id, f32 x, f32 y, f32 z) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010F32C_fowl_play[id];
+        work->unk_40.x += x;
+        work->unk_40.y += y;
+        work->unk_40.z += z;
+    }
+}
 
 void func_8010CFDC_fowl_play(s16 id, f32 x, f32 y, f32 z) {
     MgEntityWork *work;
