@@ -357,6 +357,10 @@ extern event_table_entry D_8011ECA4_w05[];
 extern event_table_entry D_8011EE38_w05[];
 void func_80118364_w05(void);
 
+extern s16 D_8011E438_w05[][3];
+extern s32 D_8011E44C_w05[];
+extern void *D_8011D74C_w05[];
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -937,7 +941,16 @@ void func_80108A58_w05(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108A90_w05);
+void func_80108A90_w05(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) != 0x8d) {
+        func_801184C0_w05();
+    } else {
+        func_80115A30_w05(D_8011E438_w05, D_8011E44C_w05, D_8011D74C_w05);
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_80108B18_w05(void) {
     func_80115A30_w05(D_8011E480_w05, D_8011E494_w05, D_8011D7A0_w05);
