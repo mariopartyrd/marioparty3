@@ -21,7 +21,35 @@ void func_8006B268_main(void *filter, s32 paramID, void *param);
 
 INCLUDE_ASM("asm/nonmatchings/6B050", func_8006A450_main);
 
-INCLUDE_ASM("asm/nonmatchings/6B050", func_8006A9C8_main);
+s32 func_8006A9C8_main(UnkEnvMixer *e, s32 paramID, void *param) {
+    switch (paramID) {
+        case 3:
+            if (e->ctrlTail != NULL) {
+                e->ctrlTail->next = param;
+            } else {
+                e->ctrlList = param;
+            }
+            e->ctrlTail = param;
+            break;
+        case 4:
+            e->first = 1;
+            e->motion = 0;
+            e->volume = 1;
+            e->unk74 = 0;
+            e->unk4C = 0;
+            e->unk50 = 1;
+            e->unk48 = 0;
+            func_8006B268_main(e, paramID, param);
+            break;
+        case 9:
+            e->motion = 1;
+            break;
+        default:
+            func_8006B268_main(e, paramID, param);
+            break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/6B050", func_8006AA6C_main);
 
