@@ -130,6 +130,12 @@ GW_PLAYER *MBDGetPlayerStruct(s32);
 void func_800F8418_name_81(s32, s32, s32);
 void func_800F821C_name_81(s32, s32);
 
+void func_800FC260_name_81(s32, s16, s32);
+void func_800EA7D4_name_81(void);
+void func_800EA97C_name_81(void);
+void func_8010F114_duel10(void);
+void func_8010D9C8_duel10(void);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -381,7 +387,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010D490_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010D9C8_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010DA60_duel10);
+void func_8010DA60_duel10(void) {
+    omInitObjMan(160, 80);
+    HmfLightColorSet(1, 255, 255, 255);
+    HmfLightColorSet(2, 200, 200, 200);
+    func_800FC260_name_81(30, 0x247, 0);
+    func_800EA7D4_name_81();
+    func_800EA97C_name_81();
+    func_8010F114_duel10();
+    func_8010F1A8_duel10();
+    func_8010F7B4_duel10();
+    func_8010D9C8_duel10();
+}
 
 void func_8010DAE8_duel10(void) {
     Process *temp_s0;
