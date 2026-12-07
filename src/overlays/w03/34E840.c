@@ -237,6 +237,10 @@ extern s32 D_8011C308_w03[];
 
 s32 func_800EDC40_shared_board(void);
 
+extern s16 D_8011C140_w03[];
+s32 MBMasuEventCall(s16 arg0, s16 arg1);
+s16 func_800FF834_shared_board(void);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1297,7 +1301,17 @@ void func_8010F2BC_w03(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010F3D4_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010F79C_w03);
+void func_8010F79C_w03(void) {
+    s16 ret;
+
+    D_800A12D0_main = 1;
+    MBMasuEventCall(D_8011C140_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]], 1);
+    D_800A12D0_main = 0;
+    ret = func_800FF834_shared_board();
+    if (ret >= 0) {
+        HuPrcSleep(-1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010F808_w03);
 
