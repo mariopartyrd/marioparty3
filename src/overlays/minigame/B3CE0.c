@@ -478,7 +478,15 @@ void func_800E2B58_minigame(f32 mtx[4][4], Vec *vec) {
     vec->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2BD4_minigame);
+void func_800E2BD4_minigame(f32 mtx[4][4], Vec *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+
+    v->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0] + mtx[3][0];
+    v->y = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1] + mtx[3][1];
+    v->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2] + mtx[3][2];
+}
 
 void func_800E2C68_minigame(f32 mtx[4][4], Vec *vec) {
     f32 x = vec->x;
