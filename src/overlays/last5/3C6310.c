@@ -22,13 +22,20 @@ typedef struct Last5Size {
     /* 0x02 */ s16 h;
 } Last5Size;
 
+#include "game/window.h"
+void func_800EE2C0_shared_board(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801059A0_last5);
 
 s16 func_80105A68_last5(Last5Size *size, s16 x, s16 y) {
     return func_80061188_main(-1, x, y, size->w, size->h, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105AAC_last5);
+void func_80105AAC_last5(s16 window) {
+    D_800CC69C_main[window].unk20 = 1;
+    HuPrcVSleep();
+    func_800EE2C0_shared_board(window);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105B04_last5);
 
