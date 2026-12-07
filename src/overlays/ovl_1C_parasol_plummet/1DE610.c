@@ -52,6 +52,13 @@ typedef struct ParasolPlummetState {
     /* 0x44 */ s32 timer;
 } ParasolPlummetState;
 
+extern u8 D_8010AC75_parasol_plummet[];
+extern f32 D_8010AC94_parasol_plummet;
+extern f32 D_8010AC98_parasol_plummet;
+extern s32 D_8010AC9C_parasol_plummet;
+void func_801092B0_parasol_plummet(s32);
+void func_80108FFC_parasol_plummet(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -192,7 +199,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80108DD0_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80108F6C_parasol_plummet);
+void func_80108F6C_parasol_plummet(void) {
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        D_8010AC75_parasol_plummet[i] = 0;
+        func_801092B0_parasol_plummet(i);
+    }
+    D_8010AC94_parasol_plummet = 341.0f;
+    D_8010AC98_parasol_plummet = 6.0f;
+    omAddPrcObj(func_80108FFC_parasol_plummet, 0x50, 0x2000, 0);
+    D_8010AC9C_parasol_plummet = rand8() & 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80108FFC_parasol_plummet);
 
