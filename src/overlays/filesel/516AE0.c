@@ -960,7 +960,20 @@ void func_8010B598_filesel(void *dst) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010B5D4_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010B684_filesel);
+void func_8010B684_filesel(s32 selected) {
+    if (selected != -1) {
+        func_80105F24_filesel(selected);
+    }
+    if (selected != 4) {
+        func_80105F54_filesel(4);
+    }
+    if (selected != 5) {
+        func_80105F54_filesel(5);
+    }
+    if (selected != 6) {
+        func_80105F54_filesel(6);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010B6F4_filesel);
 
