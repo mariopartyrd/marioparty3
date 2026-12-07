@@ -418,7 +418,13 @@ void func_8010C7A4_snowball_summit(omObjData *obj) {
     obj->func = func_8010C6A8_snowball_summit;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C7F0_snowball_summit);
+void func_8010C7F0_snowball_summit(omObjData *obj) {
+    if (GMesStatGet() == 0 || (GMesStatGet() & 2)) {
+        obj->func = func_8010C7A4_snowball_summit;
+        D_8010F884_snowball_summit = 1;
+        HuAudSeqPlay(0x30);
+    }
+}
 
 void func_8010C850_snowball_summit(omObjData *obj) {
     GMesCreate(3);
