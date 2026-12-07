@@ -139,7 +139,18 @@ void func_80107F88_msetup(s32 arg0, s32 arg1, s16 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107FB4_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80108464_msetup);
+s16 func_80108464_msetup(s32 cursor) {
+    D_8011A882_msetup = 9;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A882_msetup != 0);
+    if (D_8011A886_msetup < 0) {
+        cursor--;
+    } else {
+        cursor++;
+    }
+    return cursor;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801084C4_msetup);
 
