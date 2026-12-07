@@ -2,9 +2,31 @@
 
 void func_8010C72C_game_guys_sweet_surprise(s32, s32, s32, s32, s32);
 
+typedef struct GameGuysSweetSurpriseSprite {
+    /* 0x00 */ s32 values[3];
+    /* 0x0C */ s16 sprite;
+    /* 0x0E */ s16 unk_0E;
+} GameGuysSweetSurpriseSprite;
+typedef struct GameGuysSweetSurpriseWindow {
+    /* 0x00 */ char unk_00[0x84];
+    /* 0x84 */ s32 **unk_84;
+} GameGuysSweetSurpriseWindow;
+extern s16 D_8010D0FC_game_guys_sweet_surprise;
+extern GameGuysSweetSurpriseSprite D_8010D0EC_game_guys_sweet_surprise;
+extern GameGuysSweetSurpriseWindow *D_8010D0E8_game_guys_sweet_surprise;
+void func_8010C500_game_guys_sweet_surprise(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010B250_game_guys_sweet_surprise);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010B51C_game_guys_sweet_surprise);
+void func_8010B51C_game_guys_sweet_surprise(void) {
+    func_8010C500_game_guys_sweet_surprise();
+    D_8010D0FC_game_guys_sweet_surprise = 0;
+    D_8010D0EC_game_guys_sweet_surprise.unk_0E = 0;
+    func_80055458_main(D_8010D0EC_game_guys_sweet_surprise.sprite, 0, 0);
+    HuSprAttrReset(D_8010D0EC_game_guys_sweet_surprise.sprite, 0, 0xFFFF);
+    HuSprAttrSet(D_8010D0EC_game_guys_sweet_surprise.sprite, 0, 0x1000);
+    *D_8010D0E8_game_guys_sweet_surprise->unk_84[0] = D_8010D0EC_game_guys_sweet_surprise.values[D_8010D0FC_game_guys_sweet_surprise];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010B5A8_game_guys_sweet_surprise);
 
