@@ -2,9 +2,19 @@
 
 void func_80106758_cosmic_coaster(s32, s32);
 
+extern s32 D_8010C050_cosmic_coaster;
+extern s32 D_8010C054_cosmic_coaster;
+extern s16 D_8010C3BC_cosmic_coaster;
+void func_80105DAC_cosmic_coaster(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801059A0_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80105D80_cosmic_coaster);
+void func_80105D80_cosmic_coaster(omObjData *obj) {
+    D_8010C054_cosmic_coaster = 0;
+    D_8010C050_cosmic_coaster = 0;
+    D_8010C3BC_cosmic_coaster = -1;
+    obj->func = func_80105DAC_cosmic_coaster;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80105DAC_cosmic_coaster);
 
