@@ -498,7 +498,27 @@ INCLUDE_ASM("asm/nonmatchings/window", func_8005EEE4_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005F364_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005F524_main);
+void func_8005F524_main(void) {
+    s16 i;
+
+    if (D_800A2150_main != 0) {
+        for (i = D_800CC69C_main[0].unk64; D_800CC69C_main[i].unk64 != -1; i = D_800CC69C_main[i].unk64) {
+            func_8005F364_main(i);
+        }
+        DataCloseTemp(D_800D1FE4_main);
+        DataCloseTemp(D_800D4084_main);
+        DataCloseTemp(D_800CE2C4_main);
+        HuMemMemoryFreeTemp(D_800CC69C_main);
+        omDelPrcObj(D_800D040C_main);
+        D_800A2150_main = 0;
+        for (i = 0; i < 12; i++) {
+            if (D_800BDA50_main[i] != -1) {
+                HuSprKill(D_800BDA50_main[i]);
+            }
+        }
+        HuSprKill(D_800BDA68_main);
+    }
+}
 
 void func_8005F698_main(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
     func_8005F784_main(-(arg0 == -1), -(arg1 == -1), -(arg2 == -1), -(arg3 == -1), arg4);
