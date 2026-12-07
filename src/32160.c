@@ -205,7 +205,13 @@ void func_80032FC0_main(s16 arg0, s32 arg1, s32 arg2) {
     p->unkA = arg2 | (p->unkA & ~arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80032FF8_main);
+void func_80032FF8_main(s32 arg0, u8 arg1) {
+    UnkStruct_800D1714 *p = &D_800D1714_main[(s16)arg0];
+
+    p->unk4 = arg1;
+    p->unk2 = 0;
+    p->unk6 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_8003302C_main);
 
