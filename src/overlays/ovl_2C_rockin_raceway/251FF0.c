@@ -58,6 +58,14 @@ void func_80110D90_rockin_raceway(s16 *, void *, s32);
 void func_80109A04_rockin_raceway(omObjData *);
 extern u16 D_800EBE28_minigame;
 
+typedef struct RockinRacewayEntry {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+} RockinRacewayEntry;
+extern RockinRacewayEntry *D_80111BD0_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80105C24_rockin_raceway);
@@ -265,7 +273,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E2E4_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E344_rockin_raceway);
+s32 func_8010E344_rockin_raceway(s32 a, s32 b, s32 c, s32 d) {
+    RockinRacewayEntry *entry = D_80111BD0_rockin_raceway;
+    s32 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->unk00 == -1) {
+            break;
+        }
+    }
+    if (i >= 16) {
+        return -1;
+    }
+    entry->unk00 = a;
+    entry->unk02 = b;
+    entry->unk04 = c;
+    entry->unk06 = d;
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E39C_rockin_raceway);
 
