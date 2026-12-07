@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s8 D_8010C4E9_the_beat_goes_on;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801059A0_the_beat_goes_on);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80105C68_the_beat_goes_on);
@@ -73,7 +75,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010B6DC_the_beat_goes_on);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010C0F4_the_beat_goes_on);
+void func_8010C0F4_the_beat_goes_on(s16 *pos) {
+    if (D_8010C4E9_the_beat_goes_on < 8) {
+        pos[0] = D_8010C4E9_the_beat_goes_on * 30 + 55;
+        pos[1] = 30;
+    } else {
+        pos[0] = (D_8010C4E9_the_beat_goes_on - 8) * 30 + 55;
+        pos[1] = 50;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010C14C_the_beat_goes_on);
 
