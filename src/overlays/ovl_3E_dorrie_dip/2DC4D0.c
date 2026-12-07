@@ -74,6 +74,9 @@ typedef struct DorrieDipFishWork {
 } DorrieDipFishWork;
 extern omObjData *D_8010A23C_dorrie_dip;
 
+extern s32 D_8010A1FC_dorrie_dip;
+void func_80106E14_dorrie_dip(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105B44_dorrie_dip);
@@ -115,7 +118,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106BEC_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106D50_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106DB8_dorrie_dip);
+void func_80106DB8_dorrie_dip(s32 arg0) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            D_8010A1FC_dorrie_dip = i;
+            break;
+        }
+    }
+    func_80106E14_dorrie_dip(arg0, D_8010A1FC_dorrie_dip);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106E14_dorrie_dip);
 
