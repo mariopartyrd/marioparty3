@@ -56,6 +56,12 @@ void func_8010655C_stacked_deck(omObjData *);
 
 void func_8010669C_stacked_deck(omObjData *);
 
+extern s16 D_8010F7F4_stacked_deck;
+extern u16 D_8010F7F6_stacked_deck;
+extern f32 D_8010F7F8_stacked_deck;
+extern f32 D_8010F7FC_stacked_deck;
+void func_8000BC48_main(u16, s32);
+
 void func_801059A0_stacked_deck(void) {
     func_8010F134_stacked_deck();
 }
@@ -163,7 +169,15 @@ void func_80106654_stacked_deck(void) {
 void func_80106694_stacked_deck(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010669C_stacked_deck);
+void func_8010669C_stacked_deck(omObjData *obj) {
+    D_8010F7F4_stacked_deck = func_8000B838_main(0x4B0000);
+    D_8010F7F6_stacked_deck = InitEspriteSlot(D_8010F7F4_stacked_deck, 0, 0);
+    func_8000BC48_main(D_8010F7F6_stacked_deck, 0x4000);
+    D_8010F7F8_stacked_deck = 160.0f;
+    D_8010F7FC_stacked_deck = 120.0f;
+    func_8000BBD4_main(D_8010F7F6_stacked_deck, 160, 120);
+    obj->func = func_80106694_stacked_deck;
+}
 
 void func_80106738_stacked_deck(void) {
     omObjData *obj = omAddObj(999, 1, 1, -1, func_8010669C_stacked_deck);
