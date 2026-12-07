@@ -34,6 +34,12 @@ typedef struct OpSwirlWork {
 void func_80013390_main(s16, s32, s32, void (*)(s16));
 void func_80105E20_opduel(s16);
 
+typedef struct OpDuelFollower {
+    /* 0x00 */ char unk00[0x30];
+    /* 0x30 */ f32 height;
+} OpDuelFollower;
+extern OpDuelFollower *D_80109208_opduel;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801059A0_opduel);
 
 s16 func_80105B3C_opduel(s32 arg0, s32 arg1) {
@@ -130,7 +136,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106350_opduel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801066B8_opduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106CB4_opduel);
+void func_80106CB4_opduel(omObjData *obj) {
+    D_80109208_opduel->height = obj->trans.y - sindf(obj->rot.y) * 10.0f;
+    obj->rot.y += 5.0f;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/opduel/460790", D_801094F0_opduel);
 
