@@ -45,7 +45,9 @@ typedef struct {
     /* 0x22 */ s16 unk22;
     /* 0x24 */ u16 unk24;
     /* 0x26 */ u16 unk26;
-    /* 0x28 */ char unk28[0xC];
+    /* 0x28 */ void *unk28;
+    /* 0x2C */ void *unk2C;
+    /* 0x30 */ char unk30[4];
 } UnkStruct_800D1FCC;
 
 extern UnkStruct_800D1FCC *D_800D1FCC_main;
@@ -74,7 +76,62 @@ void func_80031560_main(void) {
     func_8003235C_main();
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80031630_main);
+typedef struct {
+    /* 0x00 */ char unk00[0x30];
+    /* 0x30 */ u8 *unk30;
+    /* 0x34 */ u8 *unk34;
+} UnkTexLoad32160;
+
+u8 *func_80010A38_main(s32, void *, void *);
+u8 *func_80010AC8_main(void *);
+void func_80031B30_main(u8 *chunk, UnkTexLoad32160 *load, UnkStruct_800D1FCC *entry);
+void func_80031DF4_main(UnkTexLoad32160 *load);
+void func_80019C00_main(void *data);
+
+void func_80031630_main(UnkTexLoad32160 *load) {
+    char name[32];
+    u8 *chunk;
+    s16 id;
+    s16 i;
+    UnkStruct_800D1FCC *entry;
+
+    func_80031DF4_main(load);
+    for (chunk = load->unk34; chunk < load->unk30; chunk = func_80010AC8_main(chunk + 4)) {
+        chunk = func_80010A38_main(0x424D5031, chunk, load->unk30);
+        if (chunk == NULL) {
+            break;
+        }
+        id = func_80011334_main((char *)load, name, (chunk[8] << 8) + chunk[9]);
+        for (i = 0; i < 128; i++) {
+            if ((u16)D_800D1FCC_main[i].unk22 == id && strcmp(D_800D1FCC_main[i].unk00, name) == 0) {
+                break;
+            }
+        }
+        if (i == 128) {
+            for (i = 0; i < 128; i++) {
+                if ((u16)D_800D1FCC_main[i].unk22 == 0) {
+                    break;
+                }
+            }
+            if (i == 128) {
+                osSyncPrintf("TEXTURE OVER!\n");
+                return;
+            }
+            entry = &D_800D1FCC_main[i];
+            entry->unk22 = id;
+            strcpy(entry->unk00, name);
+            entry->unk2C = load;
+            func_80031B30_main(chunk, load, entry);
+        } else {
+            entry = &D_800D1FCC_main[i];
+            if (D_800CCF85_main & 2) {
+                func_80019C00_main(entry->unk28);
+                entry->unk2C = load;
+                func_80031B30_main(chunk, load, entry);
+            }
+        }
+    }
+}
 
 void func_8003186C_main(HmfData *hmf) {
     HmfData_Unk84_Entry2 *tex;
@@ -148,18 +205,12 @@ UnkStruct_800D1FCC *func_80031A60_main(s32 arg0, char *name) {
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80031B30_main);
 
-typedef struct {
-    /* 0x00 */ char unk00[0x30];
-    /* 0x30 */ u8 *unk30;
-    /* 0x34 */ u8 *unk34;
-} UnkPalLoad32160;
-
 u8 *func_80010A38_main(s32, void *, void *);
 u8 *func_80010AC8_main(void *);
 void func_800321B8_main(u8 *p, s32 arg1, UnkStruct_800CD2F8 *out);
 void func_80019C00_main(void *data);
 
-void func_80031DF4_main(UnkPalLoad32160 *load) {
+void func_80031DF4_main(UnkTexLoad32160 *load) {
     char name[32];
     u8 *chunk;
     s16 id;
