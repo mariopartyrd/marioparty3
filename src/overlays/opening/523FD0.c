@@ -172,6 +172,8 @@ typedef struct OpSwirlWork {
     /* 0x58 */ OpSwirlParticle *particles;
 } OpSwirlWork;
 
+void func_80107A90_opening(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -589,7 +591,15 @@ void func_80107A4C_opening(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107A90_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107B74_opening);
+void func_80107B74_opening(void) {
+    s32 i;
+
+    for (i = 0; i < 32; i++) {
+        if (D_801171B8_opening[i].unk_00 != -1) {
+            func_80107A90_opening(i);
+        }
+    }
+}
 
 void func_80107BD8_opening(s32 arg0, f32 arg1, f32 arg2) {
     func_8005BB18_main(D_801171B8_opening[arg0].unk_00, arg1, arg2);
