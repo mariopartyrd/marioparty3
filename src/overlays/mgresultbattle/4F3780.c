@@ -33,6 +33,8 @@ extern omObjData *D_80108F90_mgresultbattle;
 extern u16 D_80108F30_mgresultbattle[];
 extern u16 D_80108F38_mgresultbattle[][3];
 
+extern omObjData *D_80108F7C_mgresultbattle;
+
 void func_801059A0_mgresultbattle(void) {
     s16 var_a0_2;
     s16 var_a1;
@@ -235,7 +237,16 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108A10_mgr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107F9C_mgresultbattle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_801080A0_mgresultbattle);
+void func_801080A0_mgresultbattle(void) {
+    omObjData *obj = D_80108F7C_mgresultbattle;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        func_8001C258_main(obj->model[i + 1], 4, 0);
+        func_8001C814_main(obj->model[i + 1], 1, 0);
+        func_8001C6A8_main(obj->model[i + 1], 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80108130_mgresultbattle);
 
