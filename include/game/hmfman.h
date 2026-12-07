@@ -46,7 +46,9 @@ typedef struct {
 } HmfModelData_Unk64_Unk98_Struct;
 
 typedef struct {
-    char unk_00[0x30];
+    char unk_00[0x22];
+    u16 unk_22;
+    char unk_24[0xC];
     s32 unk_30;
 } HmfData_Unk84_Entry2;
 

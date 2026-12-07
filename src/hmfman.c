@@ -655,7 +655,29 @@ INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001DACC_main);
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001DDB8_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001E500_main);
+extern HmfData_Unk84_Entry2 *D_800D1FCC_main;
+u16 func_80011460_main(char *name);
+
+void func_8001E500_main(s16 arg0, char *arg1, char *arg2) {
+    HmfData_Unk84_Entry2 *found = NULL;
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    u16 hash;
+    s16 i;
+
+    hash = func_80011460_main(arg2);
+    for (i = 0; i < 128; i++) {
+        if (D_800D1FCC_main[i].unk_22 != 0 && D_800D1FCC_main[i].unk_22 == hash && strcmp(D_800D1FCC_main[i].unk_00, arg2) == 0) {
+            found = &D_800D1FCC_main[i];
+            break;
+        }
+    }
+    hash = func_80011460_main(arg1);
+    for (i = 0; i < hmf->unk12; i++) {
+        if (hmf->unk84[i].unkC->unk_22 == hash) {
+            hmf->unk84[i].unkC = found;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001E65C_main);
 
