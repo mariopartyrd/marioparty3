@@ -307,7 +307,9 @@ void *func_800010B8_main(s32 arg0) {
     return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_8000110C_main);
+void func_8000110C_main(s16 arg0) {
+    func_80000E9C_main()->unk72 = arg0;
+}
 
 s32 func_80001134_main(s32 arg0, s32 arg1) {
     return 0;
