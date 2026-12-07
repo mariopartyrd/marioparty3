@@ -32,8 +32,10 @@ typedef struct TextWindow {
     /* 0x029 */ u8 unk_29;
     /* 0x02A */ u8 unk_2A;
     /* 0x02B */ char pad2B[1];
-    /* 0x02C */ s16 unk_2C;
-    /* 0x02E */ s16 unk_2E;
+    /* 0x02C */ u8 unk_2C;
+    /* 0x02D */ u8 unk2D;
+    /* 0x02E */ u8 unk2E;
+    /* 0x02F */ u8 unk2F;
     /* 0x030 */ s8 unk_30;                      /* maybe part of unk_2E[3]? */
     /* 0x031 */ s8 unk_31;
     /* 0x032 */ s16 unk_32;
@@ -100,7 +102,7 @@ void func_8005D294_main(s16);
 void func_8005E1A8_main(s16, s16);
 void func_8005F364_main(s16);
 void func_8005F524_main(void);
-void func_8005FBF8_main(s16, s32, s32, s32);
+void func_8005FBF8_main(s16, u8, u8, u8);
 void func_8005FE90_main(s16);
 void func_8005FFA8_main(s16);
 void func_8006022C_main(u32 mesg, s16);

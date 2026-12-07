@@ -778,7 +778,44 @@ void func_8005FBA4_main(u8 *dst, s32 arg1) {
     *dst = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005FBF8_main);
+extern u16 D_800A2186_main[];
+
+void func_8005FBF8_main(s16 id, u8 r, u8 g, u8 b) {
+    TextWindow *win = &D_800CC69C_main[id];
+    HuSprite *sprite;
+    void *buf;
+    s16 i;
+    s16 cr;
+    s16 cg;
+    s16 cb;
+    u16 c;
+
+    win->unk2D = r;
+    win->unk2E = g;
+    win->unk2F = b;
+    func_80055420_main(win->unk_6C, 0, r, g, b);
+    sprite = HuSprGet(win->unk_6C, 1);
+    for (i = 0; i < 7; i++) {
+        c = D_800A2186_main[i];
+        cr = ((c >> 8) & 0xF8) * 0.3f + r * 0.7f;
+        if (cr >= 256) {
+            cr = 255;
+        }
+        cg = ((c >> 3) & 0xF8) * 0.3f + g * 0.7f;
+        if (cg >= 256) {
+            cg = 255;
+        }
+        cb = ((c << 2) & 0xF8) * 0.3f + b * 0.7f;
+        if (cb >= 256) {
+            cb = 255;
+        }
+        win->unk_00[i + 9] = ((cr << 8) & ~0x7FF) | ((cg << 3) & 0x7C0) | ((cb >> 2) & 0x3E) | 1;
+    }
+    buf = HuMemAlloc(0x20);
+    bcopy(win->unk_00, buf, 0x20);
+    func_80019C00_main(sprite->unk_84->unk0C);
+    sprite->unk_84->unk0C = buf;
+}
 
 void func_8005FE54_main(s16 arg0, s16 arg1) {
     TextWindow *window = &D_800CC69C_main[arg0];
