@@ -27,9 +27,27 @@ typedef union BonkersColor {
     u32 rgba;
 } BonkersColor;
 
+void func_80105C0C_baby_bowser_bonkers(omObjData *);
+void func_80107CD8_baby_bowser_bonkers(void);
+void func_80108160_baby_bowser_bonkers(void);
+void func_801063B4_baby_bowser_bonkers(void);
+void func_80109890_baby_bowser_bonkers(void);
+void func_80109EB8_baby_bowser_bonkers(void);
+extern s32 D_8010BC3C_baby_bowser_bonkers;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801059A0_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80105BB0_baby_bowser_bonkers);
+void func_80105BB0_baby_bowser_bonkers(omObjData *obj) {
+    obj->func = func_80105C0C_baby_bowser_bonkers;
+    func_80107CD8_baby_bowser_bonkers();
+    func_80108160_baby_bowser_bonkers();
+    func_801063B4_baby_bowser_bonkers();
+    func_80109890_baby_bowser_bonkers();
+    func_80109EB8_baby_bowser_bonkers();
+    if (_CheckFlag(10)) {
+        D_8010BC3C_baby_bowser_bonkers = 1;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", D_8010B950_baby_bowser_bonkers);
 
