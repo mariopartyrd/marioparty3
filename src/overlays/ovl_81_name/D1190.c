@@ -260,7 +260,17 @@ void func_800EA760_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA788_name_81);
+void func_800EA788_name_81(s32 id, s32 value) {
+    s32 i;
+
+    for (i = 0; i < 19; i++) {
+        if (GwSystem.unk_17[i + 0x13] == 0) {
+            GwSystem.unk_17[i] = id;
+            GwSystem.unk_17[i + 0x13] = value + 1;
+            return;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA7D4_name_81);
 
