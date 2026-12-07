@@ -349,6 +349,8 @@ extern s16 D_8011E810_w05[][3];
 extern s32 D_8011E824_w05;
 extern void *D_8011DEC0_w05[];
 
+void func_800ED20C_shared_board(s32, s32, s32);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2226,7 +2228,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119A4C_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119BC4_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119F04_w05);
+void func_80119F04_w05(void) {
+    s32 type = (s32)HuPrcCurrentGet()->user_data;
+    s32 mess;
+
+    HuPrcSleep(10);
+    switch (type) {
+        case 0:
+            mess = 0x91;
+            break;
+        case 1:
+            mess = 0x92;
+            break;
+        case 2:
+            mess = 0x8F;
+            break;
+        default:
+            mess = 0x90;
+            break;
+    }
+    func_800ED20C_shared_board(-1, 8, mess);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119F7C_w05);
 
