@@ -39,6 +39,9 @@ extern s16 D_8010A48A_winners_wheel;
 
 extern u8 D_8010A464_winners_wheel;
 
+extern omObjData *D_8010A4B8_winners_wheel;
+extern omObjData *D_8010A4BC_winners_wheel;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
@@ -129,7 +132,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80107B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80107BE0_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80107CB4_winners_wheel);
+void func_80107CB4_winners_wheel(void) {
+    func_8001C624_main(D_8010A4B8_winners_wheel->model[0], HmfModelData[D_8010A4B8_winners_wheel->motion[3]].unk02, 0, 10, 0);
+    func_8001C624_main(D_8010A4BC_winners_wheel->model[0], HmfModelData[D_8010A4BC_winners_wheel->motion[3]].unk02, 0, 10, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80107D50_winners_wheel);
 
