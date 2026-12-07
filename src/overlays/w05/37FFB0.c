@@ -259,6 +259,10 @@ extern s32 D_8011D24C_w05[];
 void func_80108490_w05(void);
 void MBMotionSet(Object *arg0, s16 arg1, u16 arg2);
 
+extern s16 D_8011D2B8_w05[];
+extern s16 D_8011D110_w05[][2];
+void func_800D7790_shared_board(s8 arg0, Vec *arg1, s16 arg2, s16 arg3);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -712,7 +716,15 @@ void func_80108664_w05(s32 arg0) {
     process->user_data = (void *)arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801086A0_w05);
+void func_801086A0_w05(void) {
+    s32 i;
+
+    D_80120818_w05 = 0;
+    for (i = 0; i < 2; i++) {
+        func_800D7790_shared_board(8, &MBMasuGet(D_8011D2B8_w05[i])->coords,
+                                   D_8011D110_w05[i][0], D_8011D110_w05[i][1]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108720_w05);
 
