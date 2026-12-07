@@ -26,6 +26,11 @@ typedef struct SharksModelPose {
     /* 0x18 */ Vec rot;
 } SharksModelPose; // sizeof 0x24
 
+extern Vec D_8010BBA8_swinging_with_sharks;
+extern Vec D_8010BB90_swinging_with_sharks;
+extern f32 D_8010BB9C_swinging_with_sharks;
+extern Vec D_8010BB78_swinging_with_sharks;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801059A0_swinging_with_sharks);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B770_swinging_with_sharks);
@@ -93,7 +98,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80109020_swinging_with_sharks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801096AC_swinging_with_sharks);
+void func_801096AC_swinging_with_sharks(void) {
+    CRot = D_8010BBA8_swinging_with_sharks;
+    D_8010BB90_swinging_with_sharks = CRot;
+    CZoom = D_8010BB9C_swinging_with_sharks;
+    Center = D_8010BB78_swinging_with_sharks;
+}
 
 void func_80109730_swinging_with_sharks(SharksModelPose *poses, s16 index, s16 model) {
     SharksModelPose *pose = &poses[index];
