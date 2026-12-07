@@ -24,6 +24,8 @@ typedef struct RouletteParams {
 
 void func_80109D14_game_guys_roulette(void);
 
+void func_8000BC48_main(u16, u16);
+
 void func_801059A0_game_guys_roulette(void) {
     func_80105C40_game_guys_roulette();
 }
@@ -197,7 +199,10 @@ void func_801089EC_game_guys_roulette(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A14_game_guys_roulette);
+void func_80108A14_game_guys_roulette(u8 *sprite, s32 fileId, u16 attr) {
+    *sprite = InitEspriteSlot((s16)func_8000B838_main(fileId), 0, 1);
+    func_8000BC48_main(*sprite, attr);
+}
 
 void func_80108A6C_game_guys_roulette(RouletteParams *params, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7) {
     params->unk_04 = arg1;
