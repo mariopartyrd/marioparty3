@@ -45,6 +45,8 @@ typedef struct BounceTrounceWork48 {
     /* 0x48 */ s32 unk48;
 } BounceTrounceWork48;
 
+void func_80108D28_bounce_n_trounce(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801059A0_bounce_n_trounce);
 
 void func_80105C84_bounce_n_trounce(omObjData *obj) {
@@ -146,7 +148,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108C18_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108CA8_bounce_n_trounce);
+void func_80108CA8_bounce_n_trounce(omObjData *obj) {
+    if (obj->work[0] != 0) {
+        obj->work[0]--;
+    } else {
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 6, 2);
+        obj->func = func_80108D28_bounce_n_trounce;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108D28_bounce_n_trounce);
 
