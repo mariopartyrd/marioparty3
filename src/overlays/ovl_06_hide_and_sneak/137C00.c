@@ -143,7 +143,9 @@ void func_80106548_hide_and_sneak(omObjData *obj, u16 motion, s16 attr) {
     func_8001C814_main(obj->model[0], attr, attr);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801065B0_hide_and_sneak);
+void func_801065B0_hide_and_sneak(omObjData *obj, u16 motion, s16 start, s16 end, s16 attr) {
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[motion]].unk02, start, end, attr);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010661C_hide_and_sneak);
 
