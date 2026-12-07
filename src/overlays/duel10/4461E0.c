@@ -460,7 +460,10 @@ void func_8010EC60_duel10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ECA0_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ED14_duel10);
+void func_8010ED14_duel10(Duel10WindowArgs *args, s32 mesNo) {
+    func_8005B43C_main(args->window, mesNo, -1, -1);
+    func_80060C14_main(args->window, 1);
+}
 
 void func_8010ED50_duel10(Duel10WindowArgs *args) {
     func_800EF754_name_81(args->window);
