@@ -594,7 +594,10 @@ void func_8010893C_modesel(Process *process) {
     omDelPrcObj(process);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010899C_modesel);
+void func_8010899C_modesel(void) {
+    func_80108AE0_modesel(&D_80110BE8_modesel[0], &D_80110BE8_modesel[1], &D_80110BE8_modesel[2]);
+    omAddPrcObj(func_801088F8_modesel, 0x5000, 0x1800, 0);
+}
 
 void func_801089DC_modesel(Vec *pos, Vec *target, Vec *up) {
     HuVecCopy3F(pos, &D_80110BE8_modesel[0]);
