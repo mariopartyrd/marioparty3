@@ -310,7 +310,16 @@ void func_80106220_filesel(s32 arg0, s32 arg1, s32 arg2) {
     Hu3DModelScaleSet(model, 1.0f, 1.0f, 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801062BC_filesel);
+void func_801062BC_filesel(s32 index, s32 dataNum, s32 motion) {
+    void *data;
+
+    if (motion == -1) {
+        motion = 0x6AD;
+    }
+    data = DataRead(dataNum);
+    D_80113650_filesel[index].unk_02 = func_8001F1FC_main(data, (s16)motion);
+    DataClose(data);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106344_filesel);
 
