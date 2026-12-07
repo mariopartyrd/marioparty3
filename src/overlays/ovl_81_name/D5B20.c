@@ -85,6 +85,8 @@ typedef struct Name81Slot {
 } Name81Slot;
 extern Name81Slot D_80105564_name_81[];
 
+s32 func_800D9234_name_81(void *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -281,7 +283,11 @@ void func_800EFA8C_name_81(Object *arg0, s16 arg1, s32 arg2) {
     func_800D918C_name_81(arg0, arg1, 0, 0xA, arg2 & 0xFFFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFABC_name_81);
+void func_800EFABC_name_81(void *arg0) {
+    while (!(func_800D9234_name_81(arg0) & 1)) {
+        HuPrcVSleep();
+    }
+}
 
 void func_800EFB00_name_81(s32 arg0) {
     do {
