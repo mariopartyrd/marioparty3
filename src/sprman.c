@@ -1248,7 +1248,68 @@ void func_80056CD0_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprman", func_80056D18_main);
+typedef struct UnkSprAnmKey {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 unk02;
+} UnkSprAnmKey;
+
+typedef struct UnkSprAnmSub {
+    /* 0x00 */ u16 unk00;
+    /* 0x04 */ UnkSprAnmKey *unk04;
+} UnkSprAnmSub;
+
+s16 func_80056D18_main(u8 *data) {
+    u8 *base = data;
+    u8 *p;
+    HuSprAnmDesc *desc;
+    HuSprAnmEntry *grp;
+    UnkSprAnmSub *sub;
+    UnkSprAnmKey *key;
+    s32 slot;
+    s32 i, j, k;
+
+    for (k = 0; k < 0x100; k++) {
+        if (D_800D0A50_main[k] == NULL) {
+            break;
+        }
+    }
+    if (k == 0x100) {
+        return -1;
+    }
+    slot = k;
+    desc = HuMemAlloc(sizeof(HuSprAnmDesc));
+    desc->unk00 = func_80056C74_main(&data);
+    desc->unk02 = func_80056C74_main(&data);
+    desc->unk04 = HuMemAlloc(desc->unk02 * 4);
+    for (i = 0; i < desc->unk02; i++) {
+        desc->unk04[i] = grp = HuMemAlloc(sizeof(HuSprAnmEntry));
+        p = base + func_80056C98_main(&data);
+        grp->unk00 = func_80056C74_main(&p);
+        if (grp->unk00 != 0) {
+            grp->unk02 = func_80056C74_main(&p);
+            grp->unk04 = HuMemAlloc(grp->unk02 * 4);
+            for (j = 0; j < grp->unk02; j++) {
+                sub = HuMemAlloc(sizeof(UnkSprAnmSub));
+                grp->unk04[j] = (HuSprAnmEntry *)sub;
+                sub->unk00 = func_80056C74_main(&p);
+                key = HuMemAlloc(grp->unk00 * 4);
+                sub->unk04 = key;
+                for (k = 0; k < grp->unk00; k++, key++) {
+                    key->unk00 = func_80056C74_main(&p);
+                    key->unk02 = func_80056C74_main(&p);
+                }
+            }
+        }
+    }
+    desc->unk08 = func_80056C74_main(&data);
+    desc->unk0C = HuMemAlloc(desc->unk08 * 2);
+    for (k = 0; k < desc->unk08; k++) {
+        ((u16 *)desc->unk0C)[k] = func_80056C74_main(&data);
+    }
+    D_800D0A50_main[slot] = desc;
+    D_800D554E_main++;
+    return slot;
+}
 
 void func_80056F80_main(s16 arg0) {
     HuSprAnmDesc *desc = D_800D0A50_main[arg0];
