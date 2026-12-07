@@ -189,6 +189,9 @@ typedef struct OptionPair {
 } OptionPair;
 extern OptionPair D_80114778_option;
 
+void func_8010A8DC_option(s32, s32 *, s32 *);
+void func_801096E4_option(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -437,7 +440,14 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113CD0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010AF54_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010B654_option);
+void func_8010B654_option(s32 arg0) {
+    s32 x;
+    s32 y;
+
+    func_8010A8DC_option(arg0, &x, &y);
+    func_801096B8_option(0, x, y);
+    func_801096E4_option(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010B68C_option);
 
