@@ -18,6 +18,12 @@ extern s16 D_8010DE8E_aces_high;
 extern s16 D_8010DE90_aces_high;
 void func_80105E84_aces_high(omObjData *);
 
+typedef struct AcesHighSprWork {
+    /* 0x00 */ char unk00[0x28];
+    /* 0x28 */ u16 sprites[2];
+} AcesHighSprWork;
+extern omObjData **D_8010DE68_aces_high;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
 void func_80105E44_aces_high(omObjData *obj) {
@@ -57,7 +63,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801081A8_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010843C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801085B0_aces_high);
+void func_801085B0_aces_high(void) {
+    AcesHighSprWork *work;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        work = D_8010DE68_aces_high[i]->data;
+        for (j = 0; j < 2; j++) {
+            func_8000BB94_main(work->sprites[j]);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010862C_aces_high);
 
