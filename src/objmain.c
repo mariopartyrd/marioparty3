@@ -1011,7 +1011,26 @@ u16 func_80049F98_main(void) {
     return D_800D2118_main->work[0] & 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_80049FB8_main);
+s32 func_80049FB8_main(void) {
+    s32 i;
+
+    if (WipeStatGet() == 1 || D_800A176C_main == 1) {
+        return 0;
+    }
+    D_800D6A90_main = 1;
+    for (i = 0; i < ommaxobjs; i++) {
+        if (!(omobjall[i].stat & 0x81)) {
+            omSetStatBit(&omobjall[i], 0x40);
+        }
+    }
+    for (i = 0; i < D_800A1774_main; i++) {
+        if (!(D_800A177C_main[i].stat & 0x81)) {
+            omPrcSetStatBit(D_800A177C_main[i].processInstance, 0x40);
+            D_800A177C_main[i].processInstance->stat |= 1;
+        }
+    }
+    return 1;
+}
 
 void func_8004A0E0_main(void) {
     s32 i;
