@@ -32,6 +32,14 @@ extern u16 D_800D530C_main;
 extern omObjData *D_8010D864_duelresult;
 f32 sindf(f32);
 
+typedef struct DuelResultSprSlot {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 group;
+} DuelResultSprSlot;
+extern omObjData *D_8010D668_duelresult[];
+extern DuelResultSprSlot D_8010D900_duelresult[];
+extern s16 D_8010D912_duelresult;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_801059A0_duelresult);
 
 void func_80105B60_duelresult(omObjData *obj) {
@@ -99,7 +107,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010753C_duelres
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107644_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107A58_duelresult);
+void func_80107A58_duelresult(void) {
+    s32 i = 0;
+    omObjData **objs = D_8010D668_duelresult;
+    DuelResultSprSlot *slots = D_8010D900_duelresult;
+
+    for (; i < 2; i++) {
+        if (objs[i] != NULL) {
+            omDelObj(objs[i]);
+            objs[i] = NULL;
+        }
+        HuSprGrpKill(slots[i].group);
+    }
+    HuSprKill(D_8010D912_duelresult);
+    HuPrcVSleep();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107AF4_duelresult);
 
