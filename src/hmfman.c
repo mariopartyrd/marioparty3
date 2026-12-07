@@ -909,7 +909,7 @@ void func_8001F6B0_main(s8 arg0) {
     D_800CC0A8_main = arg0;
 }
 
-void func_8001F6BC_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4) {
+void func_8001F6BC_main(s16 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     HmfData *temp_v0;
 
     temp_v0 = HmfModelData[arg0].hmf;
@@ -919,7 +919,7 @@ void func_8001F6BC_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4) {
     temp_v0->unk02[3] = (s8)arg4;
 }
 
-void func_8001F6F8_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4) {
+void func_8001F6F8_main(s16 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     HmfData *temp_v0;
 
     temp_v0 = HmfModelData[arg0].hmf;
@@ -929,7 +929,10 @@ void func_8001F6F8_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4) {
     temp_v0->unk02[7] = (s8)arg4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F734_main);
+void func_8001F734_main(s16 arg0, u8 r, u8 g, u8 b, u8 a) {
+    func_8001F6BC_main(arg0, r, g, b, a);
+    func_8001F6F8_main(arg0, (u8)(r * 0.5f), (u8)(g * 0.5f), (u8)(b * 0.5f), (u8)(a * 0.5f));
+}
 
 void func_8001F95C_main(s16 arg0, void *func) {
     D_800CC3D8_main[arg0] = (s32)func;
