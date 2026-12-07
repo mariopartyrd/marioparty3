@@ -2,6 +2,19 @@
 
 extern s16 D_8010DA48_fridged_bridges[];
 
+typedef struct FridgedCamState {
+    /* 0x00 */ f32 rotY;
+    /* 0x04 */ f32 x;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ f32 fov;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[0xC00];
+} FridgedCamState; // sizeof 0xC18
+extern FridgedCamState D_8010DA90_fridged_bridges[];
+extern f32 D_800CCF98_main[];
+extern f32 D_800D4198_main[];
+
 void func_8010BDF0_fridged_bridges(void) {
     omOvlReturnEx(1);
 }
@@ -22,7 +35,36 @@ void func_8010C178_fridged_bridges(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010C1D8_fridged_bridges);
+void func_8010C1D8_fridged_bridges(omObjData *obj) {
+    Vec pos;
+    Vec at;
+    Vec up;
+    f32 rx;
+    f32 ry;
+    u8 i;
+
+    for (i = 0; i < obj->work[0]; i++) {
+        rx = CRotM[i].x;
+        ry = CRotM[i].y;
+        pos.x = sindf(ry) * cosdf(rx) * CZoomM[i] + CenterM[i].x;
+        pos.y = -sindf(rx) * CZoomM[i] + CenterM[i].y;
+        pos.z = cosdf(ry) * cosdf(rx) * CZoomM[i] + CenterM[i].z;
+        at.x = CenterM[i].x;
+        at.y = CenterM[i].y;
+        at.z = CenterM[i].z;
+        up.x = sindf(ry) * sindf(rx);
+        up.y = cosdf(rx);
+        up.z = cosdf(ry) * sindf(rx);
+        D_8010DA90_fridged_bridges[i].x = pos.x;
+        D_8010DA90_fridged_bridges[i].z = pos.z;
+        D_8010DA90_fridged_bridges[i].rotY = CRotM[i].y;
+        D_8010DA90_fridged_bridges[i].fov = gCameraList[i].fov[0];
+        D_8010DA90_fridged_bridges[i].unk10 = D_800CCF98_main[i];
+        D_8010DA90_fridged_bridges[i].unk14 = D_800D4198_main[i];
+        Hu3DCamSetPositionOrientation(i, &pos, &at, &up);
+        Hu3DCamUpdateMtx(i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010C46C_fridged_bridges);
 
