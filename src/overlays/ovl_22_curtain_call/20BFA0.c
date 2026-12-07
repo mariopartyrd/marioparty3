@@ -59,6 +59,14 @@ extern s8 D_8010CEC1_curtain_call;
 extern u16 D_800D530C_main;
 void func_8010A7FC_curtain_call(omObjData *);
 
+typedef struct CurtainCallObjSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[4];
+} CurtainCallObjSlot; // sizeof 0x8
+extern CurtainCallObjSlot D_8010CECC_curtain_call[];
+extern omObjData *D_8010B744_curtain_call;
+void func_801089FC_curtain_call(omObjData *);
+
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
 }
@@ -226,7 +234,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010867
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801089FC_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80108E64_curtain_call);
+void func_80108E64_curtain_call(void) {
+    s16 i;
+    omObjData *obj;
+
+    for (i = 0; i < 6; i++) {
+        obj = omAddObj(800, 3, 4, -1, func_801089FC_curtain_call);
+        D_8010CECC_curtain_call[i].obj = obj;
+        obj->work[0] = i;
+        D_8010B744_curtain_call = obj;
+        omSetStatBit(obj, 0xA0);
+    }
+}
 
 void func_80108EF8_curtain_call(omObjData *obj) {
     Hu3DModelPosSet(obj->model[1], obj->trans.x, 127.0f, obj->trans.z);
