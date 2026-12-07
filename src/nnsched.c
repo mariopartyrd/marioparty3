@@ -68,6 +68,65 @@ void EventBroadcast(s32 event) {
 
 INCLUDE_ASM("asm/nonmatchings/nnsched", EventHandler);
 
-INCLUDE_ASM("asm/nonmatchings/nnsched", ScExecuteAudio);
+typedef struct ScTask {
+    /* 0x00 */ OSTask list;
+    /* 0x40 */ OSMesgQueue *msgQ;
+    /* 0x44 */ OSMesg msg;
+} ScTask;
+
+extern OSMesgQueue D_800BBB00_main;
+extern ScTask *D_800BCC80_main;
+extern ScTask *D_800BCC84_main;
+extern s32 D_800BCC88_main;
+extern s32 D_800BCCB0_main;
+extern OSMesgQueue D_800BCCB8_main;
+extern OSMesgQueue D_800CC3A0_main;
+
+void ScExecuteAudio(void) {
+    SchedClient client;
+    OSMesgQueue mq;
+    OSMesg msgbuf[1];
+    ScTask *task = NULL;
+    ScTask *gfxTask;
+    s32 yieldFlag;
+
+    osCreateMesgQueue(&mq, msgbuf, 1);
+    AddSchedulerClient(&client, &mq, 1);
+    while (TRUE) {
+        osRecvMesg(&mq, NULL, OS_MESG_BLOCK);
+        if (osRecvMesg(&D_800CC3A0_main, (OSMesg *)&task, OS_MESG_NOBLOCK) != 0) {
+            continue;
+        }
+        osWritebackDCacheAll();
+        yieldFlag = 0;
+        gfxTask = D_800BCC84_main;
+        if (gfxTask != NULL && D_800BCC88_main == 0) {
+            osSpTaskYield();
+            yieldFlag = 2;
+            osRecvMesg(&D_800BBB00_main, NULL, OS_MESG_BLOCK);
+            if (osSpTaskYielded(&gfxTask->list)) {
+                yieldFlag = 1;
+            }
+        }
+        D_800BCC80_main = task;
+        osSpTaskLoad(&task->list);
+        osSpTaskStartGo(&task->list);
+        osRecvMesg(&D_800BBB00_main, NULL, OS_MESG_BLOCK);
+        D_800BCC80_main = NULL;
+        if (D_800BCCB0_main) {
+            osSendMesg(&D_800BCCB8_main, NULL, OS_MESG_BLOCK);
+        }
+        switch (yieldFlag) {
+            case 1:
+                osSpTaskLoad(&gfxTask->list);
+                osSpTaskStartGo(&gfxTask->list);
+                break;
+            case 2:
+                osSendMesg(&D_800BBB00_main, (OSMesg)0x29B, OS_MESG_BLOCK);
+                break;
+        }
+        osSendMesg(task->msgQ, task->msg, OS_MESG_BLOCK);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/nnsched", ScExecuteGraphics);
