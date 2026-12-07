@@ -89,6 +89,9 @@ s32 func_800D9234_name_81(void *);
 
 void func_800F7FDC_name_81(void);
 
+void func_8001EF6C_main(s16, s16, s32);
+void func_8001C258_main(s16, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -370,7 +373,10 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/D5B20", D_80102580_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0208_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0378_name_81);
+void func_800F0378_name_81(Object *obj, s32 arg1, s16 model) {
+    func_8001EF6C_main(model, obj->omObj1->model[0], arg1);
+    func_8001C258_main(model, 0x4000, 0x4000);
+}
 
 void func_800F03C8_name_81(s16 arg0) {
     func_8001C258_main(arg0, 0x4000, 0);
