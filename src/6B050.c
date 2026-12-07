@@ -53,7 +53,39 @@ s32 func_8006A9C8_main(UnkEnvMixer *e, s32 paramID, void *param) {
 
 INCLUDE_ASM("asm/nonmatchings/6B050", func_8006AA6C_main);
 
-INCLUDE_ASM("asm/nonmatchings/6B050", func_8006AC8C_main);
+s16 func_8006AC8C_main(f64 vol, f64 tgt, s32 count, u16 *ratel) {
+    s16 s;
+    s16 s2;
+    f64 invn;
+    f64 a;
+
+    if (count == 0) {
+        if (tgt >= vol) {
+            *ratel = 0xFFFF;
+            return 0x7FFF;
+        } else {
+            *ratel = 0;
+            return -0x8000;
+        }
+    }
+    invn = 1.0 / count;
+    if (tgt < 1.0) {
+        tgt = 1.0;
+    }
+    if (vol <= 0) {
+        vol = 1.0;
+    }
+    a = (tgt - vol) * invn * 8.0;
+    s = a;
+    a -= s;
+    a += 1.0;
+    s2 = a;
+    a -= s2;
+    s--;
+    s += s2;
+    *ratel = 65535.0 * a;
+    return s;
+}
 
 s16 func_8006ADCC_main(s16 ivol, s32 samples, s16 ratem, u16 ratel) {
     samples >>= 3;
