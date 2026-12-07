@@ -193,7 +193,10 @@ void func_80105D78_modesel(s32 index) {
     D_8010FE10_modesel[index] = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105DD0_modesel);
+void func_80105DD0_modesel(s32 index, s32 sprite) {
+    D_8010F710_modesel[index].unk_00 = InitEspriteSlot(D_8010FE10_modesel[(s16)sprite], 0, 0);
+    func_8010601C_modesel(index, 160, 120);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105E38_modesel);
 
