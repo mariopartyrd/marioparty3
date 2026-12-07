@@ -183,6 +183,30 @@ void MBMoveBackMasuSet(s16 playerNo, s16 arg1, s16 arg2);
 extern s16 D_8011E0BA_w04;
 extern s32 D_8011C8F0_w04[];
 
+s32 func_80112F04_w04(u8 *, s32);
+extern Vec2f D_8011C864_w04[];
+extern Vec2f D_8011C844_w04[];
+extern u32 *D_80101734_shared_board[];
+void MBDlgWinClose(void);
+void MBDlgWinInsertCreate(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void MBDlgWinKill(void);
+s32 MBItemFindEmpty(s32 arg0);
+void MBItemRemoveEmpty(s32 arg0);
+s32 MBItemSelNoGet(void);
+Object *MBModelCreate(u8 arg0, u32 *arg1);
+void MBModelKill(Object *arg0);
+void MBPlayerMotionLoad(s32 arg0, s32 arg1, s32 arg2);
+void MBPlayerVibrate(s16 playerIndex, s16 vibrationStrength);
+s32 MBRand(f32 arg0);
+void MBStatusItemPosSet(s32 playerNo, s32 arg1, s16 arg2, s16 arg3);
+void MBStatusItemPriSet(s32 playerNo, s32 arg1, u16 arg2);
+void MBStatusItemSprKill(s32 playerIndex);
+void MBStatusItemTPLvlSet(s32 playerNo, s32 arg1, s16 arg2);
+void MBWinInsertOpen(s32 arg0, char *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5);
+void func_800E2260_shared_board(s32 arg0, char *arg1);
+void func_800EC3C0_shared_board(s32 arg0);
+s32 func_800EF0D8_shared_board(s32 arg0);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1633,7 +1657,125 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80117244_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011737C_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80117800_w04);
+void func_80117800_w04(void) {
+    char playerNames[4][16];
+    u8 choices[16];
+    Object *chest;
+    Process *process;
+    GW_SYSTEM *system = &GwSystem;
+    s32 targetPlayer = 0;
+    s32 itemSlot;
+    s32 i;
+    f32 angle;
+    u32 *motion;
+
+    func_8010F9F4_w04();
+    chest = MBModelCreate(0x21, NULL);
+    Hu3DModelScaleSet(chest->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    HuVecCopy3F(&chest->coords, &MBPlayerGet(-1)->player_obj->coords);
+    func_8001C814_main(chest->omObj1->model[0], 2, 1);
+    chest->velocity.x = 100.0f;
+    HuAudFXPlay(0x142);
+    while (chest->velocity.x > 30.0f) {
+        chest->velocity.x -= 1.0f;
+        HuPrcVSleep();
+    }
+
+    if (targetPlayer != 0) {
+        for (i = 0; i < 1081; i += 30) {
+            angle = sindf((f32)i) / 2.0f + 1.0f;
+            HuVecCopyXYZ(&chest->scale, angle, sindf((f32)i) / 2.0f + 1.0f,
+                         sindf((f32)i) / 2.0f + 1.0f);
+            HuPrcVSleep();
+        }
+    }
+
+    HuAudFXPlay(0x149);
+    func_8001C814_main(chest->omObj1->model[0], 1, 0);
+    HuPrcSleep(20);
+
+    for (i = 0; i < 4; i++) {
+        if (GwSystem.current_player_index == i) {
+            playerNames[i][0] = 1;
+            choices[i] = 0;
+        } else {
+            playerNames[i][0] = 8;
+            choices[i] = 1;
+        }
+        func_800E2260_shared_board(i, &playerNames[i][1]);
+    }
+    choices[4] = 1;
+    choices[5] = 1;
+    MBDlgWinInsertCreate(-1, 0x5C01, (s32)playerNames[0], (s32)playerNames[1], (s32)playerNames[2],
+                         (s32)playerNames[3], 0);
+    targetPlayer = func_80112F04_w04(choices, 0);
+    MBDlgWinClose();
+    MBDlgWinKill();
+    if (targetPlayer == 4) {
+        targetPlayer = func_800EF0D8_shared_board(1);
+    }
+
+    if (GwPlayer[targetPlayer].itemNo[0] == -1) {
+        MBPlayerMotionSet(-1, 3, 0);
+        func_8004ACE0_main(0x286, system->current_player_index);
+        HuPrcSleep(60);
+        func_800E2260_shared_board(targetPlayer, playerNames[0]);
+        MBWinInsertOpen(0x3A0F, playerNames[0], 0, 0, 0, 0);
+        func_800EC3C0_shared_board(system->current_player_index);
+        func_800EC3E4_shared_board();
+        func_800F2388_shared_board(-1, -1, 0, 10, 2);
+        MBModelKill(chest);
+        GwPlayer[system->current_player_index].itemNo[MBItemSelNoGet()] = -1;
+        MBItemRemoveEmpty(system->current_player_index);
+        return;
+    }
+
+    itemSlot = MBItemFindEmpty(targetPlayer);
+    if (itemSlot == -1) {
+        itemSlot = 3;
+    }
+    itemSlot = MBRand((f32)itemSlot);
+    GwPlayer[system->current_player_index].itemNo[MBItemSelNoGet()] =
+        GwPlayer[targetPlayer].itemNo[itemSlot];
+    GwPlayer[targetPlayer].itemNo[itemSlot] = -1;
+    MBItemRemoveEmpty(targetPlayer);
+    MBPlayerVibrate((s16)targetPlayer, 3);
+    if (MBItemSelNoGet() == itemSlot) {
+        MBStatusItemTPLvlSet(targetPlayer, MBItemSelNoGet(), 0);
+    }
+    MBStatusItemSprKill(-1);
+    MBStatusItemPosSet(system->current_player_index, MBItemSelNoGet(),
+                       D_8011C864_w04[system->current_player_index].x,
+                       D_8011C864_w04[system->current_player_index].y);
+    MBStatusItemTPLvlSet(system->current_player_index, MBItemSelNoGet(), 0x100);
+    MBStatusItemTPLvlSet(targetPlayer, itemSlot, 0);
+    MBStatusItemPriSet(system->current_player_index, MBItemSelNoGet(), 0x4786);
+    process = HuPrcCurrentGet();
+    HuPrcChildLink(process,
+                   func_8010F6F4_w04(-1,
+                                     D_8011C864_w04[system->current_player_index].x,
+                                     D_8011C864_w04[system->current_player_index].y,
+                                     D_8011C844_w04[system->current_player_index].x,
+                                     D_8011C844_w04[system->current_player_index].y, 5));
+    HuPrcChildWait();
+    func_8004ACE0_main(0x274, system->current_player_index);
+    MBPlayerMotionLoad(system->current_player_index, 5, 0x31);
+    MBPlayerMotionSet(-1, 5, 0);
+    HuPrcSleep(50);
+    func_800F2388_shared_board(system->current_player_index, -1, 0, 10, 2);
+    HuPrcSleep(11);
+    motion = D_80101734_shared_board[0];
+    for (i = 6; i != 0; i--) {
+        motion++;
+    }
+    MBPlayerMotionLoad(system->current_player_index, 5, ((u16 *)motion)[1]);
+    MBModelKill(chest);
+    MBDlgWinInsertCreate(-1, 0x3A0D, GwPlayer[targetPlayer].chr + 0x1C00,
+                         GwPlayer[system->current_player_index].chr + 0x1C00, 0, 0, 0);
+    MBDlgWinClose();
+    MBDlgWinKill();
+    func_8010FBC4_w04();
+}
 
 void func_80117EA8_w04(void) {
     void *data;
