@@ -177,6 +177,12 @@ void func_8010ADC8_modesel(omObjData *);
 extern Vec D_80110CD8_modesel;
 extern Vec D_80110CE4_modesel;
 
+typedef struct ModeselModelSlot {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ char unk_04[0x28];
+} ModeselModelSlot; // sizeof 0x2C
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -322,7 +328,16 @@ void func_80106280_modesel(s32 arg0, s32 arg1, s32 arg2) {
     Hu3DModelScaleSet(model, 1.0f, 1.0f, 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010631C_modesel);
+void func_8010631C_modesel(s32 index, s32 dataNum, s32 motion) {
+    void *data;
+
+    if (motion == -1) {
+        motion = 0x6AD;
+    }
+    data = DataRead(dataNum);
+    D_8010FE90_modesel[index].unk_02 = func_8001F1FC_main(data, (s16)motion);
+    DataClose(data);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801063A4_modesel);
 
