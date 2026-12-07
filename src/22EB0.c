@@ -501,9 +501,30 @@ typedef struct {
     /* 0x16 */ s16 unk16;
     /* 0x18 */ char unk18[0x4C];
     /* 0x64 */ s16 unk64;
-    /* 0x66 */ char unk66[0x1A];
+    /* 0x66 */ char unk66[2];
+    /* 0x68 */ struct UnkHmfObjXform *unk68;
+    /* 0x6C */ char unk6C[0x14];
     /* 0x80 */ s32 unk80;
+    /* 0x84 */ char unk84[0x50];
+    /* 0xD4 */ void (*unkD4)(f32 (*)[4], f32, f32, f32);
 } UnkStruct_8002CAE4;
+
+typedef struct UnkHmfObjXform {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ char unk2C[0x60];
+} UnkHmfObjXform; // size: 0x8C
 
 extern s16 D_800D5214_main;
 extern s16 D_800D138A_main;
@@ -512,7 +533,7 @@ void func_8008A070_main(f32 (*)[4]);
 void func_8002CB6C_main(UnkStruct_8002CAE4 *, s32);
 void func_8002CDF4_main(UnkStruct_8002CAE4 *, s32);
 
-void func_8002C5B8_main(UnkStruct_8002CAE4 *, s32, s16);
+s32 func_8002C5B8_main(UnkStruct_8002CAE4 *, s16, s16);
 
 void func_8002C520_main(UnkStruct_8002CAE4 *arg0, s16 arg1, f32 (*arg2)[4]) {
     D_800D138A_main = 0;
@@ -523,7 +544,44 @@ void func_8002C520_main(UnkStruct_8002CAE4 *arg0, s16 arg1, f32 (*arg2)[4]) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002C5B8_main);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+
+s32 func_8002C5B8_main(UnkStruct_8002CAE4 *arg0, s16 idx, s16 target) {
+    f32 mtx[4][4];
+    UnkHmfObjXform *obj = &arg0->unk68[idx];
+    s8 pushed = 0;
+
+    guMtxIdentF(mtx);
+    if (obj->unk08 != 0.0f || obj->unk0C != 0.0f || obj->unk10 != 0.0f) {
+        func_80017C10_main((Mtx *)mtx, obj->unk08, obj->unk0C, obj->unk10);
+        pushed = 1;
+    }
+    if (obj->unk14 != 0.0f || obj->unk18 != 0.0f || obj->unk1C != 0.0f) {
+        arg0->unkD4(mtx, obj->unk14, obj->unk18, obj->unk1C);
+        pushed = 1;
+    }
+    if (obj->unk20 != 1.0f || obj->unk24 != 1.0f || obj->unk28 != 1.0f) {
+        func_80017CD0_main(mtx, obj->unk20, obj->unk24, obj->unk28);
+        pushed = 1;
+    }
+    if (pushed) {
+        D_800D138A_main++;
+        func_80018044_main(mtx, D_800D5A00_main[D_800D138A_main - 1], D_800D5A00_main[D_800D138A_main]);
+    }
+    if (target == idx) {
+        return 0;
+    }
+    if (obj->unk04 != 0 && func_8002C5B8_main(arg0, idx + obj->unk04, target) == 0) {
+        return 0;
+    }
+    if (pushed) {
+        D_800D138A_main--;
+    }
+    if (obj->unk02 != 0 && func_8002C5B8_main(arg0, idx + obj->unk02, target) == 0) {
+        return 0;
+    }
+    return 1;
+}
 
 s16 func_8002C834_main(HmfData *hmf, const char *name) {
     s16 id = func_80011460_main(name);
