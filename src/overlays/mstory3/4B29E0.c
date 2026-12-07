@@ -54,6 +54,13 @@ void func_8000BC48_main(u16, u16);
 extern omObjData *D_80115BFC_mstory3;
 extern s16 D_80115C88_mstory3;
 
+extern f32 D_800CE17C_main[];
+extern f32 D_800D5210_main;
+extern f32 D_800CB890_main;
+extern Vec D_80115260_mstory3;
+extern Vec D_8011526C_mstory3;
+extern Vec D_80115278_mstory3;
+
 void func_801059A0_mstory3(void) {
     func_80105C1C_mstory3();
 }
@@ -62,7 +69,16 @@ void func_801059BC_mstory3(void) {
     HmfLightColorSet(1, 0xFFU, 0xFFU, 0xFFU);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_801059E4_mstory3);
+void func_801059E4_mstory3(void) {
+    D_800CE17C_main[0] = D_80115260_mstory3.x;
+    D_800CE17C_main[1] = D_80115260_mstory3.z;
+    D_800CE17C_main[-1] = 0.0f;
+    D_800CE17C_main[2] = 35.0f;
+    D_800CE17C_main[3] = D_800D5210_main;
+    D_800CE17C_main[4] = D_800CB890_main;
+    Hu3DCamSetPositionOrientation(0, &D_80115260_mstory3, &D_8011526C_mstory3, &D_80115278_mstory3);
+    Hu3DCamUpdateMtx(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105A64_mstory3);
 
