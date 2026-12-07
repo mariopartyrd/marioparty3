@@ -12,11 +12,27 @@ void func_800557A0_main(void);
 
 void func_80106C6C_hey_batter_batter(void);
 
+void func_80105A4C_hey_batter_batter(void);
+void func_80105AB8_hey_batter_batter(void);
+void func_80105C44_hey_batter_batter(void);
+void func_80105CE8_hey_batter_batter(omObjData *);
+void func_80106CBC_hey_batter_batter(omObjData *);
+
 void func_801059A0_hey_batter_batter(void) {
     func_801059BC_hey_batter_batter();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_801059BC_hey_batter_batter);
+void func_801059BC_hey_batter_batter(void) {
+    Hu3DAnimInit(32);
+    func_800142A0_main(32);
+    omInitObjMan(32, 32);
+    func_8004A208_main();
+    func_80105A4C_hey_batter_batter();
+    func_80105AB8_hey_batter_batter();
+    func_80105C44_hey_batter_batter();
+    omAddObj(1000, 0, 0, -1, func_80105CE8_hey_batter_batter);
+    omAddObj(2000, 0, 0, -1, func_80106CBC_hey_batter_batter);
+}
 
 void func_80105A4C_hey_batter_batter(void) {
     HmfLightMaxSet(3);
