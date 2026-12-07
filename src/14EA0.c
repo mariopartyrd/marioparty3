@@ -42,6 +42,20 @@ extern u8 D_800A0620_main;
 extern u16 D_800CDD4E_main;
 void func_800146DC_main(s16, s32, s32);
 
+typedef struct UnkStruct_800D1714 {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ char unk8[2];
+    /* 0x0A */ u8 unkA;
+    /* 0x0B */ u8 unkB;
+} UnkStruct_800D1714; // size: 0xC
+
+extern UnkStruct_800D1714 *D_800D1714_main;
+void func_80033910_main(HmfData *);
+void func_80033970_main(HmfData *);
+
 typedef struct UnkStruct_80016784 {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
@@ -250,21 +264,28 @@ void func_80017320_main(UnkStruct_80017320 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017358_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001766C_main);
+extern u8 D_800D6A50_main[];
+extern s16 D_800D4090_main[][3][7];
+
+void func_8001766C_main(void) {
+    s16 i, j, k;
+
+    for (i = 0; i < 6; i++) {
+        D_800D6A50_main[i] = 0;
+        for (j = 0; j < 3; j++) {
+            for (k = 0; k < 7; k++) {
+                D_800D4090_main[i][j][k] = -1;
+            }
+        }
+    }
+    for (k = 0; k < 16; k++) {
+        D_800D20B8_main[k][0] = D_800D20B8_main[k][1] = D_800D20B8_main[k][2] = 0xFF;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017790_main);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017954_main);
-
-typedef struct UnkStruct_800D1714 {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 unk2;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ char unk8[4];
-} UnkStruct_800D1714; // size: 0xC
-
-extern UnkStruct_800D1714 *D_800D1714_main;
 
 void func_80017A84_main(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     UnkStruct_800D1714 *p = &D_800D1714_main[D_800D20B8_main[arg2][arg1]];
