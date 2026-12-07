@@ -87,6 +87,8 @@ extern Name81Slot D_80105564_name_81[];
 
 s32 func_800D9234_name_81(void *);
 
+void func_800F7FDC_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -810,4 +812,11 @@ void func_800F3F18_name_81(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3F4C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F4030_name_81);
+void func_800F4030_name_81(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        func_800F3EC0_name_81(i);
+    }
+    func_800F7FDC_name_81();
+}
