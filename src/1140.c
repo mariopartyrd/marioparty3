@@ -8,7 +8,9 @@ typedef struct {
     /* 0x00 */ ALSeqPlayer *unk00;
     /* 0x04 */ char unk04[4];
     /* 0x08 */ u8 *unk08;
-    /* 0x0C */ char unk0C[0xC];
+    /* 0x0C */ char unk0C[4];
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ char unk14[4];
     /* 0x18 */ s16 unk18;
     /* 0x1A */ char unk1A[6];
     /* 0x20 */ s32 unk20;
@@ -83,7 +85,14 @@ typedef struct {
     /* 0x26 */ s16 unk26;
 } UnkAudioConfig;
 extern s32 D_800A975C_main;
-s32 func_8000332C_main(s32, s32);
+typedef struct UnkSeqPlayParams {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ s32 slot;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+} UnkSeqPlayParams;
+s32 func_8000332C_main(s32, UnkSeqPlayParams *);
 typedef struct {
     /* 0x00 */ s32 unk00;
     /* 0x04 */ s32 unk04;
@@ -637,7 +646,50 @@ s32 func_80003310_main(s32 arg0) {
     return func_8000332C_main(arg0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_8000332C_main);
+s32 func_8000332C_main(s32 id, UnkSeqPlayParams *params) {
+    UnkSeq *seq = func_800025B4_main();
+    UnkSeqEntry *entry;
+    s32 slot;
+    s32 type;
+
+    if (seq == NULL) {
+        return 0;
+    }
+    if (id >= seq->unk1C) {
+        return -1;
+    }
+    slot = seq->unk04[id].unk0 & 0xF;
+    type = (seq->unk04[id].unk0 & 0xF0) ? 0xF : 1;
+    entry = &seq->unk00[slot];
+    if (params != NULL) {
+        if (params->flags & 1) {
+            slot = params->slot;
+            if (slot >= seq->unk18) {
+                return -1;
+            }
+            entry = &seq->unk00[slot];
+        }
+        if (params->flags & 2) {
+            type = params->unk08 ? 0xF : 1;
+        }
+        func_80002300_main(slot, 0, 0);
+        if (params->flags & 4) {
+            entry->unk2F = params->unk0C;
+            func_80002300_main(slot, 2, params->unk0C);
+        }
+        if (params->flags & 8) {
+            func_80002300_main(slot, 0xE, params->unk10);
+        }
+    }
+    if (seq->unk04[id].unkC > entry->unk10) {
+        return -1;
+    }
+    seq->unk14 = 1;
+    func_80002300_main(slot, type, id);
+    entry->unk20 = 3;
+    seq->unk14 = 0;
+    return slot;
+}
 
 s32 func_800034D8_main(s32 arg0) {
     UnkSeq *seq = func_800025B4_main();
