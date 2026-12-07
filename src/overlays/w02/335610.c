@@ -914,7 +914,16 @@ void func_801080AC_w02(s16 arg0) {
     MBModelDispOff(obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108218_w02);
+void func_80108218_w02(void) {
+    s32 i;
+
+    D_8011EC44_w02 = NULL;
+    for (i = 0; i < 10; i++) {
+        D_8011EC48_w02[i] = NULL;
+        func_801080AC_w02(i);
+    }
+    func_80107FB0_w02();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108280_w02);
 
