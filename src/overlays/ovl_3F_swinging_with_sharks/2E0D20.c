@@ -20,6 +20,12 @@ extern u8 D_8010ACE1_swinging_with_sharks;
 extern u16 D_800D530C_main;
 void func_80109924_swinging_with_sharks(void);
 
+typedef struct SharksModelPose {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec rot;
+} SharksModelPose; // sizeof 0x24
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801059A0_swinging_with_sharks);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B770_swinging_with_sharks);
@@ -89,7 +95,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801096AC_swinging_with_sharks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80109730_swinging_with_sharks);
+void func_80109730_swinging_with_sharks(SharksModelPose *poses, s16 index, s16 model) {
+    SharksModelPose *pose = &poses[index];
+
+    Hu3DModelPosSet(model, pose->pos.x, pose->pos.y, pose->pos.z);
+    Hu3DModelRotSet(model, pose->rot.x, pose->rot.y, pose->rot.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_8010979C_swinging_with_sharks);
 
