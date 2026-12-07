@@ -4,6 +4,10 @@ void func_800DA540_minigame(s32, s32, s32);
 
 extern Vec D_800EBDD0_minigame;
 
+extern s16 D_800EB736_minigame;
+extern Vec D_800EC298_minigame[];
+void func_800202FC_main(Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8640_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8778_minigame);
@@ -74,7 +78,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFE44_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFF3C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800E0430_minigame);
+void func_800E0430_minigame(f32 x, f32 y, f32 z) {
+    D_800EC298_minigame[D_800EB736_minigame].x = x;
+    D_800EC298_minigame[D_800EB736_minigame].y = y;
+    D_800EC298_minigame[D_800EB736_minigame].z = z;
+    func_800202FC_main(&D_800EC298_minigame[D_800EB736_minigame]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800E048C_minigame);
 
