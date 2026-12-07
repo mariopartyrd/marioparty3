@@ -16,7 +16,21 @@ extern s16 D_8010833A_majinlamp;
 void func_80106E74_majinlamp(void);
 void func_8010771C_majinlamp(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801059A0_majinlamp);
+extern s32 D_8010833C_majinlamp;
+void func_80107F54_majinlamp(void);
+void func_80107E40_majinlamp(void);
+void func_80107D98_majinlamp(void);
+void func_80107E1C_majinlamp(omObjData *);
+
+void func_801059A0_majinlamp(void) {
+    D_8010833C_majinlamp = GwSystem.current_player_index;
+    omInitObjMan(0x50, 0x50);
+    func_80107F54_majinlamp();
+    func_80107E40_majinlamp();
+    func_8005A6B0_main();
+    omAddPrcObj(func_80107D98_majinlamp, 0x300, 0x4000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_80107E1C_majinlamp);
+}
 
 void func_80105A20_majinlamp(void) {
     s32 i;
