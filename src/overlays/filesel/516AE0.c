@@ -133,6 +133,8 @@ extern u8 (*D_80112844_filesel[])[2];
 
 extern u8 (*D_8011288C_filesel[])[2];
 
+void func_8010A9B4_filesel(s32, u32, s32 *, s32 *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -841,7 +843,13 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516AE0", D_80112AF0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010A9B4_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_8010AB1C_filesel);
+void func_8010AB1C_filesel(s32 arg0, u32 arg1) {
+    s32 x;
+    s32 y;
+
+    func_8010A9B4_filesel(arg0, arg1, &x, &y);
+    func_80105FBC_filesel(arg0, x, y);
+}
 
 void func_8010AB58_filesel(s32 arg0, u32 arg1) {
 }
