@@ -156,7 +156,31 @@ void func_80021BE0_main(UnkList_800221CC *arg0, u16 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80021C14_main);
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_80021E64_main);
+typedef struct UnkStruct_80021E64 {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 radius;
+} UnkStruct_80021E64;
+
+f32 func_80021F98_main(void *arg0, s16 arg1, s16 arg2, s16 arg3, f32 *outX, f32 *outZ);
+
+s32 func_80021E64_main(u16 arg0, s16 *arg1, void *arg2, UnkStruct_80021E64 *arg3) {
+    f32 x;
+    f32 z;
+    f32 r;
+
+    if (arg0 == 4) {
+        r = func_80021F98_main(arg2, arg1[0], arg1[2], arg1[3], &x, &z) + arg3->radius;
+        x -= arg3->pos.x;
+        z -= arg3->pos.z;
+        if (x * x + z * z < r * r) {
+            return 1;
+        }
+    }
+    r = func_80021F98_main(arg2, arg1[0], arg1[1], arg1[2], &x, &z) + arg3->radius;
+    x -= arg3->pos.x;
+    z -= arg3->pos.z;
+    return x * x + z * z < r * r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80021F98_main);
 
