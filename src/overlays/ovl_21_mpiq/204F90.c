@@ -28,6 +28,8 @@ void func_800557A0_main(void);
 extern omObjData *D_800EC598_minigame[];
 extern omObjData *D_8010CA80_mpiq[];
 
+void func_8010C558_mpiq(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -224,7 +226,13 @@ s32 func_8010C4C0_mpiq(s32 index) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C504_mpiq);
+void func_8010C504_mpiq(void) {
+    omObjData *obj = omAddObj(10, 0, 0, -1, func_8010C558_mpiq);
+    s32 *work = HuMemAllocTag(sizeof(s32), 31000);
+
+    obj->data = work;
+    *work = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C558_mpiq);
 
