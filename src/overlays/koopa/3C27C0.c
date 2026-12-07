@@ -31,7 +31,7 @@ typedef struct UnkBowser2 {
 void func_8005A6B0_main(void);
 void func_80108D2C_koopa(void);
 void func_80109220_koopa(omObjData *);
-s32 func_8010926C_koopa(void);
+void func_8010926C_koopa(void);
 void func_801092D4_koopa(void);
 void func_80107724_koopa(void);
 s32 func_80107A9C_koopa(void);
@@ -148,6 +148,10 @@ void func_800F2A34_shared_board(void);
 void func_800EE740_shared_board(void);
 void func_800F27C4_shared_board(void);
 void MBModelClose(void);
+
+void MBModelInit(void);
+void func_800F26E8_shared_board(void);
+void func_800F2A20_shared_board(void);
 
 void func_801059A0_koopa(void) {
     s32 i;
@@ -538,7 +542,12 @@ void func_80109220_koopa(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_8010926C_koopa);
+void func_8010926C_koopa(void) {
+    MBModelInit();
+    func_800F26E8_shared_board();
+    func_800EE700_shared_board();
+    func_800F2A20_shared_board();
+}
 
 void func_801092A0_koopa(void) {
     func_800F2A34_shared_board();
