@@ -137,7 +137,8 @@ void opDemoEvent(void);
 
 typedef struct OpDemoObj {
     /* 0x00 */ s32 active;
-    /* 0x04 */ char unk_04[0xC];
+    /* 0x04 */ char unk_04[8];
+    /* 0x0C */ u8 color[4];
     /* 0x10 */ s16 model;
     /* 0x12 */ char unk_12[0x2A];
 } OpDemoObj; // sizeof 0x3C
@@ -861,7 +862,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80114250_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeDraw);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeColorSet);
+void opWipeColorSet(s32 index, u8 r, u8 g, u8 b, u8 a) {
+    D_80117388_opening[index].color[0] = r;
+    D_80117388_opening[index].color[2] = b;
+    D_80117388_opening[index].color[1] = g;
+    D_80117388_opening[index].color[3] = a;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeInMain);
 
