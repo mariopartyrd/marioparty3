@@ -28,6 +28,12 @@ void func_8010C0D8_rockin_raceway(omObjData *);
 
 void func_8010E608_rockin_raceway(f32, f32, f32);
 
+typedef struct RaceTrackEntry {
+    /* 0x00 */ char unk00[0x20];
+    /* 0x20 */ u16 *unk20;
+} RaceTrackEntry;
+extern RaceTrackEntry *D_80111B40_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80105C24_rockin_raceway);
@@ -114,7 +120,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A258_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A48C_rockin_raceway);
+u16 func_8010A48C_rockin_raceway(u16 track, u16 index) {
+    RaceTrackEntry *entry = &D_80111B40_rockin_raceway[track];
+
+    return entry->unk20[index];
+}
 
 s32 func_8010A4C0_rockin_raceway(s32 arg0) {
     s16 temp_s1;
