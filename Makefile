@@ -215,7 +215,8 @@ NOP_OBJECTS := \
 	build/src/overlays/w06/39AD50.c.o \
 	build/src/overlays/ovl_13_log_jam/1A3D80.c.o \
 	build/src/overlays/ovl_14_slot_synch/1AC970.c.o \
-	build/src/overlays/ovl_2C_rockin_raceway/251FF0.c.o
+	build/src/overlays/ovl_2C_rockin_raceway/251FF0.c.o \
+	build/src/overlays/ovl_35_baby_bowser_bonkers/29B1D0.c.o
 
 NOP_ASM := $(NOP_OBJECTS:.o=.s)
 

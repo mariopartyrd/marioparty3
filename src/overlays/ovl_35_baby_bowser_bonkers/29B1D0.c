@@ -128,7 +128,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010AD00_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010AEF0_baby_bowser_bonkers);
+void func_8010AEF0_baby_bowser_bonkers(s32 camIndex) {
+    HuCamera *camera = &gCameraList[camIndex];
+    f32 rx = CRot.x;
+    f32 ry = CRot.y;
+
+    camera->pos.x = Center.x + sindf(ry) * cosdf(rx) * CZoom;
+    camera->pos.y = Center.y + -sindf(rx) * CZoom;
+    camera->pos.z = Center.z + cosdf(ry) * cosdf(rx) * CZoom;
+    camera->at.x = Center.x;
+    camera->at.y = Center.y;
+    camera->at.z = Center.z;
+    camera->up.x = sindf(ry) * sindf(rx);
+    camera->up.y = cosdf(rx);
+    camera->up.z = cosdf(ry) * sindf(rx);
+}
 
 f32 func_8010B044_baby_bowser_bonkers(f32 a, f32 b) {
     f32 diff;
