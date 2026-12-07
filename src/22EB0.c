@@ -49,19 +49,82 @@ void func_8002FE08_main(s16, s16, s32, s16, s32, s32);
 s32 func_8002D2D8_main(void *, HmfData *);
 s32 func_8002D3D0_main(s32 arg0, u8 *data, s16 slot);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_800222B0_main);
+typedef struct {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ char unk1[7];
+    /* 0x08 */ u8 unk8;
+    /* 0x09 */ u8 unk9;
+    /* 0x0A */ char unkA[2];
+    /* 0x0C */ f32 unkC;
+} UnkStruct_800D2070;
+
+extern UnkStruct_800D2070 *D_800D2070_main[];
+extern u8 D_800D2008_main;
+extern void *D_800D6A98_main[];
+extern void *D_800CD1B8_main[];
+extern Gfx *D_800D1F38_main[];
+
+extern u16 D_800D1FEE_main;
+extern u16 D_800C9528_main;
+extern u16 D_800D5306_main;
+extern u8 D_800A0AD0_main[];
+extern void *D_800CC0BC_main;
+extern s32 D_800CE1D4_main;
+extern u8 D_800CB8B0_main;
+extern u8 D_800D10F0_main;
+extern f32 D_800D5410_main;
+extern f32 D_800D51FC_main;
+extern u8 D_800CDA84_main;
+extern u8 D_800D41C4_main;
+extern u8 D_800D0599_main;
+extern s16 D_800D6B64_main;
+extern s16 D_800CC0B6_main;
+void HmfLightInit(void);
+void func_80031560_main(void);
+void func_80030040_main(void);
+
+void func_800222B0_main(HuAllocFunc malloc, HuFreeFunc free, u16 arg2, u16 arg3, u16 arg4, u8 arg5) {
+    s16 i;
+
+    D_800D1FF0_main = arg5;
+    D_800D2008_main = 0;
+    HuMemInit(malloc, free);
+    D_800D1FEE_main = arg2;
+    D_800C9528_main = arg4;
+    D_800D5306_main = arg3;
+    for (i = 0; i < arg5; i++) {
+        D_800D6A98_main[i] = HuMemAlloc(arg2 * 16);
+        D_800CD1B8_main[i] = HuMemAlloc(arg4 * 64);
+        D_800D1F38_main[i] = HuMemAlloc(arg3 * 8);
+    }
+    for (i = 0; i < 8; i++) {
+        D_800D2070_main[i] = HuMemAlloc(D_800A0AD0_main[i] * 8);
+    }
+    D_800CC0BC_main = HuMemAlloc(0x8400);
+    D_800CE1D4_main = 0;
+    HmfLightInit();
+    func_80031560_main();
+    func_80030040_main();
+    D_800CB8B0_main = 1;
+    D_800D10F0_main = 2;
+    D_800D5410_main = 1.0f;
+    D_800D51FC_main = 1.0f;
+    D_800CE1C6_main = 0;
+    D_800CDA84_main = 0xFF;
+    D_800D41C4_main = 0xFF;
+    D_800D0599_main = 0xFF;
+    D_800D6B64_main = 950;
+    D_800CC0B6_main = 1000;
+    D_800CC0A8_main = 1;
+}
 
 typedef struct {
     /* 0x00 */ char unk00[0x60];
 } UnkStruct_800D1408; // size 0x60
 
 extern u16 D_800D20EE_main;
-extern u8 D_800D2008_main;
-extern void *D_800D6A98_main[];
 extern void *D_800D5308_main;
-extern void *D_800CD1B8_main[];
 extern void *MTXBuf;
-extern Gfx *D_800D1F38_main[];
 extern Gfx *D_800D1FF8_main;
 extern UnkStruct_800D1408 D_800D1408_main[];
 extern UnkStruct_800D1408 *D_800CE20C_main;
@@ -94,17 +157,7 @@ void func_800224BC_main(void) {
     }
 }
 
-typedef struct {
-    /* 0x00 */ u8 unk0;
-    /* 0x01 */ char unk1[7];
-    /* 0x08 */ u8 unk8;
-    /* 0x09 */ u8 unk9;
-    /* 0x0A */ char unkA[2];
-    /* 0x0C */ f32 unkC;
-} UnkStruct_800D2070;
-
 extern s16 D_800D6AC8_main[];
-extern UnkStruct_800D2070 *D_800D2070_main[];
 extern s16 D_800D5564_main;
 
 void func_800225D4_main(void) {
