@@ -17,7 +17,7 @@ typedef struct MinigameE5848Work {
     /* 0x50 */ u16 flags;
 } MinigameE5848Work;
 s32 func_800E5798_minigame(omObjData *, u16);
-void func_800E58F8_minigame(omObjData *, s32, u16);
+void func_800E58F8_minigame(omObjData *, s32, s32);
 
 s32 func_800E4A80_minigame(omObjData *arg0) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
@@ -100,7 +100,30 @@ void func_800E58D4_minigame(omObjData *arg0, s32 arg1, s16 arg2, s16 arg3) {
     temp->unk02 = arg3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E58F8_minigame);
+void func_800E58F8_minigame(omObjData *obj, s32 a, s32 b) {
+    func_800E1BA8_minigame_ObjData *data = obj->data;
+    func_800E1BA8_minigame_UnkE8_ObjData *entryA;
+    func_800E1BA8_minigame_UnkE8_ObjData *entryB;
+    s32 motion;
+    s16 unk00;
+    s16 unk02;
+    s16 unk04;
+
+    motion = obj->motion[a];
+    obj->motion[a] = obj->motion[b];
+    obj->motion[b] = motion;
+    entryA = &data->unkE8[a];
+    entryB = &data->unkE8[b];
+    unk02 = entryA->unk02;
+    unk00 = entryA->unk00;
+    unk04 = entryA->unk04;
+    entryA->unk02 = entryB->unk02;
+    entryA->unk00 = entryB->unk00;
+    entryA->unk04 = entryB->unk04;
+    entryB->unk02 = unk02;
+    entryB->unk00 = unk00;
+    entryB->unk04 = unk04;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5978_minigame);
 
