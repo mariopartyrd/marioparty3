@@ -128,6 +128,53 @@ void func_8004F9FC_main(u8 *encoded, u8 *decoded) {
     func_8004FA4C_main(encoded, decoded, D_800A1E58_main);
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004FA4C_main);
+s32 func_8004FC84_main(void);
+
+void func_8004FA4C_main(u8 *encoded, u8 *decoded, u8 *encodingScheme) {
+    u8 *currentDataPtr;
+    s16 fieldIndex, byteIndex, bitIndex, schemeIndex;
+    s16 n;
+    u8 val;
+
+    for (schemeIndex = 0; schemeIndex < ARRAY_COUNT(gEncodedSaveBuffer); schemeIndex++) {
+        gEncodedSaveBuffer[schemeIndex] = *encoded++;
+    }
+
+    D_800BBAA4_main = 0;
+    D_800BBAA0_main = 0;
+
+    while (*encodingScheme != 0) {
+        currentDataPtr = (decoded + encodingScheme[2]);
+        for (fieldIndex = 0; fieldIndex < encodingScheme[1]; fieldIndex++) {
+            if (encodingScheme[0] > 16) {
+                for (byteIndex = 0; byteIndex < (encodingScheme[0] >> 3); byteIndex++, currentDataPtr++) {
+                    val = 0;
+                    for (bitIndex = 0; bitIndex < 8; bitIndex++) {
+                        val = val * 2 | (func_8004FC84_main() ? 1 : 0);
+                    }
+                    *currentDataPtr = val;
+                }
+                continue;
+            }
+            val = 0;
+            if (encodingScheme[0] > 8) {
+                n = encodingScheme[0] - 8;
+                for (bitIndex = 0; bitIndex < n; bitIndex++) {
+                    val = val * 2 | (func_8004FC84_main() ? 1 : 0);
+                }
+                *currentDataPtr++ = val;
+                n = 8;
+            } else {
+                n = encodingScheme[0];
+            }
+            val = 0;
+            for (bitIndex = 0; bitIndex < n; bitIndex++) {
+                val = val * 2 | (func_8004FC84_main() ? 1 : 0);
+            }
+            *currentDataPtr++ = val;
+        }
+        encodingScheme += 3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004FC84_main);
