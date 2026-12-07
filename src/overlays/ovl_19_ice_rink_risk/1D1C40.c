@@ -19,6 +19,16 @@ extern s32 D_800A178C_main[][6];
 void func_80106710_ice_rink_risk(omObjData *, s32, s32, s32);
 extern Vec D_80108574_ice_rink_risk;
 
+typedef struct IceRinkF24Work {
+    /* 0x00 */ char unk00[0x53];
+    /* 0x53 */ u8 unk53;
+} IceRinkF24Work;
+typedef struct IceRinkF24Player {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ f32 unk14;
+} IceRinkF24Player;
+extern omObjData *D_800EC1C0_minigame[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801059A0_ice_rink_risk);
 
 void func_80105E34_ice_rink_risk(void) {
@@ -89,7 +99,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107DEC_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107F24_ice_rink_risk);
+f32 func_80107F24_ice_rink_risk(omObjData *obj, s32 unused, Vec *dir) {
+    IceRinkF24Work *work = obj->data;
+    IceRinkF24Player *player;
+    f32 value;
+
+    work->unk53 = 0;
+    player = D_800EC1C0_minigame[0]->data;
+    value = player->unk14;
+    dir->x = 0.0f;
+    dir->y = 1.0f;
+    dir->z = 0.0f;
+    return value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107F58_ice_rink_risk);
 
