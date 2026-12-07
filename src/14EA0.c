@@ -246,7 +246,28 @@ void func_80016B00_main(s16 arg0, s16 arg1, s32 arg2, void *arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80016C2C_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80016FB4_main);
+void func_8002367C_main(f32 (*dst)[4], f32 (*src)[4]);
+
+void func_80016FB4_main(s16 arg0, UnkStruct_80016784 *arg1, s16 arg2) {
+    HmfData *hmf;
+    s16 i;
+    s16 idx;
+
+    if (arg2 >= arg1->unk00) {
+        arg2 = arg1->unk00 - 1;
+    }
+    if (arg2 < 0) {
+        arg2 = 0;
+    }
+    hmf = HmfModelData[arg0].hmf;
+    HmfModelData[arg0].unk02 = 0xFF;
+    idx = hmf->unk16 * (arg2 / arg1->unk02);
+    D_800CD1B0_main = 0;
+    D_800D1358_main = (Mtx *)arg1->unk08 + idx;
+    for (i = 0; i < hmf->unk16; i++) {
+        func_8002367C_main(hmf->unk80[i].unk58, (f32(*)[4])((Mtx *)D_800D1358_main + ((s16 *)arg1->unk04)[i]));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017128_main);
 
