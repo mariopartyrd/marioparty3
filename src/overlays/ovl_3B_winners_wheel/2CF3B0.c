@@ -28,6 +28,15 @@ typedef struct WinnersWheelWork {
 
 extern s16 D_8010A488_winners_wheel;
 
+typedef struct WinnersWheelSpinWork {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ f32 rotY;
+    /* 0x08 */ char unk08[0x44];
+    /* 0x4C */ f32 unk4C;
+} WinnersWheelSpinWork;
+extern omObjData *D_8010A4C0_winners_wheel;
+extern s16 D_8010A48A_winners_wheel;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
@@ -136,7 +145,16 @@ void func_801089C8_winners_wheel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801089F4_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80108E80_winners_wheel);
+void func_80108E80_winners_wheel(void) {
+    omObjData *obj = D_8010A4C0_winners_wheel;
+    WinnersWheelSpinWork *work = obj->data;
+
+    work->flags |= 3;
+    work->unk4C = work->rotY = 340.0f;
+    func_8001C258_main(obj->model[0], 4, 0);
+    omSetRot(D_8010A4C0_winners_wheel, 0.0f, 0.0f, work->rotY);
+    D_8010A48A_winners_wheel = HuAudFXPlay(0x4C7);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80108F04_winners_wheel);
 
