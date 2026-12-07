@@ -51,7 +51,12 @@ u32 func_8010C588_log_jam(omObjData *);
 void func_8010C7F8_log_jam(omObjData *);
 
 typedef struct LogJamEntry78 {
-    /* 0x00 */ char unk00[0x78];
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 active;
+    /* 0x0A */ char unk0A[6];
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec scale;
+    /* 0x28 */ char unk28[0x50];
 } LogJamEntry78; // sizeof 0x78
 extern LogJamEntry78 *D_8010E5C4_log_jam;
 
@@ -136,7 +141,18 @@ LogJamEntry78 *func_8010910C_log_jam(s16 index) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109140_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109190_log_jam);
+void func_80109190_log_jam(s16 index, f32 xz, f32 y) {
+    LogJamEntry78 *entry;
+
+    if (D_8010E5C4_log_jam != NULL) {
+        entry = &D_8010E5C4_log_jam[index];
+        if (entry->active != 0) {
+            entry->scale.x = xz;
+            entry->scale.y = y;
+            entry->scale.z = xz;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801091DC_log_jam);
 
