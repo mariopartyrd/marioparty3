@@ -20,6 +20,13 @@ extern HuSprite_Unk84_Struct *D_80111654_messy_memory;
 extern HuSprite_Unk84_Struct *D_801116D8_messy_memory;
 extern omObjData *D_80111A9C_messy_memory;
 
+typedef struct MessyMemoryObjSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} MessyMemoryObjSlot; // sizeof 0x84
+extern MessyMemoryObjSlot D_80111910_messy_memory[];
+void func_801063FC_messy_memory(omObjData *);
+
 void func_801059A0_messy_memory(void) {
     func_80110EC4_messy_memory();
 }
@@ -98,7 +105,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010622
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801063FC_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106588_messy_memory);
+void func_80106588_messy_memory(void) {
+    u8 i;
+    MessyMemoryObjSlot *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 2; i++) {
+        slot = &D_80111910_messy_memory[i];
+        obj = omAddObj(950, 0, 0, -1, func_801063FC_messy_memory);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106620_messy_memory);
 
