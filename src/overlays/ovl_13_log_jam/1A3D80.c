@@ -64,6 +64,9 @@ void func_8010C5DC_log_jam(omObjData *, s16, s32);
 
 extern s32 D_8010E030_log_jam[];
 
+extern omObjData *D_8010E5C0_log_jam;
+void func_8010925C_log_jam(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
@@ -158,7 +161,21 @@ void func_80109190_log_jam(s16 index, f32 xz, f32 y) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801091DC_log_jam);
+void func_801091DC_log_jam(void) {
+    LogJamEntry78 *entry;
+    s32 i;
+
+    if (D_8010E5C4_log_jam != NULL) {
+        for (i = 0, entry = D_8010E5C4_log_jam; i < 32; i++, entry++) {
+            if (entry->active != 0) {
+                func_8010925C_log_jam(i);
+            }
+        }
+        HuMemFree(D_8010E5C4_log_jam);
+        D_8010E5C4_log_jam = NULL;
+        D_8010E5C0_log_jam->func = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010925C_log_jam);
 
