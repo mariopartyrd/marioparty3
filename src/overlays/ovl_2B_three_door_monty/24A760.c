@@ -139,7 +139,13 @@ void func_801062F4_three_door_monty(omObjData *obj, s16 motion, s16 start, s16 e
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80106390_three_door_monty);
+void func_80106390_three_door_monty(omObjData *obj, s16 motion, s16 attr, s16 flag, s16 *current) {
+    if (*current != motion) {
+        func_8001C5B4_main(obj->model[0], obj->motion[motion]);
+        func_8001C814_main(obj->model[0], attr, flag);
+        *current = motion;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010642C_three_door_monty);
 
