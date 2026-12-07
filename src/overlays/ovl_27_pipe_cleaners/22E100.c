@@ -46,6 +46,11 @@ void func_80106A70_pipe_cleaners(omObjData *, s32);
 void func_8010698C_pipe_cleaners(omObjData *, s32);
 void func_8001C6A8_main(s32, f32);
 
+extern s32 D_8010A2F0_pipe_cleaners;
+void func_80107A48_pipe_cleaners(void);
+void func_80108484_pipe_cleaners(void);
+void func_801098DC_pipe_cleaners(omObjData *);
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -254,7 +259,19 @@ void func_80109884_pipe_cleaners(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801098DC_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80109B74_pipe_cleaners);
+void func_80109B74_pipe_cleaners(omObjData *obj) {
+    WipeCreateIn(0xFF, 16);
+    func_80105DB4_pipe_cleaners();
+    func_80105E60_pipe_cleaners();
+    func_80108428_pipe_cleaners();
+    func_8010638C_pipe_cleaners();
+    func_80107A48_pipe_cleaners();
+    func_80108484_pipe_cleaners();
+    func_801091E4_pipe_cleaners();
+    func_80106078_pipe_cleaners();
+    D_8010A2F0_pipe_cleaners = 0;
+    obj->func = func_801098DC_pipe_cleaners;
+}
 
 void func_80109BF4_pipe_cleaners(void) {
 }
