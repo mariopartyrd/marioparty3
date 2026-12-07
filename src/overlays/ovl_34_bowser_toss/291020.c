@@ -63,6 +63,11 @@ void func_80106568_bowser_toss(void);
 void func_8010C2DC_bowser_toss(void);
 extern s32 D_8010FB54_bowser_toss;
 
+double fmod(double, double);
+void func_8008A070_main(Mtx *);
+void func_80017D24_main(Mtx *, f32, f32, f32);
+void func_80017CD0_main(Mtx *, f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
 void func_80105C80_bowser_toss(omObjData *obj) {
@@ -147,7 +152,13 @@ s32 func_80108800_bowser_toss(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010882C_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80109DB8_bowser_toss);
+void func_80109DB8_bowser_toss(omObjData *obj, f32 rotY, Mtx *mtx) {
+    fmod(rotY + obj->rot.y, 360.0);
+    func_8008A070_main(mtx);
+    func_80017C10_main(mtx, obj->trans.x, obj->trans.y, obj->trans.z);
+    func_80017D24_main(mtx, obj->rot.x, rotY, obj->rot.z);
+    func_80017CD0_main(mtx, obj->scale.x, obj->scale.y, obj->scale.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80109E4C_bowser_toss);
 
