@@ -5,9 +5,9 @@ typedef struct UnkTemp { // is this just a copy of PlayerResult ?
     /* 0x01 */ char unk_01;
     /* 0x02 */ s16 unk_02;
     /* 0x04 */ s16 unk_04;
-    /* 0x06 */ char unk_06[2];
+    /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
-    /* 0x0A */ char unk_0A[2];
+    /* 0x0A */ s16 unk_0A;
 } UnkTemp; // sizeof 0xC
 
 extern UnkTemp D_8010AFB0_mgresultboard[];
@@ -127,7 +127,18 @@ void func_8010A334_mgresultboard(omObjData *arg0) {
 void func_8010A350_mgresultboard(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A358_mgresultboard);
+void func_8010A358_mgresultboard(void) {
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8010AFB0_mgresultboard[i].unk_00 = 0;
+        D_8010AFB0_mgresultboard[i].unk_02 = 0;
+        D_8010AFB0_mgresultboard[i].unk_04 = -1;
+        D_8010AFB0_mgresultboard[i].unk_06 = i;
+        D_8010AFB0_mgresultboard[i].unk_08 = i + 4;
+        D_8010AFB0_mgresultboard[i].unk_0A = 0;
+    }
+}
 
 void func_8010A3E4_mgresultboard(s32 arg0) {
     s8 i;
