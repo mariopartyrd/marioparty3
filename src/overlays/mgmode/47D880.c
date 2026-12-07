@@ -13,7 +13,18 @@ void func_8000BE5C_main(u16, f32, f32);
 
 void func_8000BBFC_main(u16, s16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116610_mgmode);
+typedef struct MgmodeModelPose {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec rot;
+} MgmodeModelPose; // sizeof 0x24
+
+void func_80116610_mgmode(MgmodeModelPose *poses, s16 index, s16 model) {
+    MgmodeModelPose *pose = &poses[index];
+
+    Hu3DModelPosSet(model, pose->pos.x, pose->pos.y, pose->pos.z);
+    Hu3DModelRotSet(model, pose->rot.x, pose->rot.y, pose->rot.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_8011667C_mgmode);
 
