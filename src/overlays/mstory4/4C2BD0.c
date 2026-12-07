@@ -127,6 +127,8 @@ typedef struct MStory4PosWork {
 } MStory4PosWork;
 void func_80110E3C_mstory4(void);
 
+extern s16 D_80112358_mstory4[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -755,7 +757,16 @@ void func_8010EF50_mstory4(s32 index, s16 arg1) {
     func_8000BBFC_main(D_80112368_mstory4[index], arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010EF80_mstory4);
+void func_8010EF80_mstory4(void) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        func_8000BB94_main(D_80112368_mstory4[i]);
+        func_8000C184_main(D_80112368_mstory4[i]);
+        HuSprKill(D_80112358_mstory4[i]);
+    }
+    HuPrcSleep(3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010F010_mstory4);
 
