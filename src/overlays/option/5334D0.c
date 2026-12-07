@@ -2,7 +2,12 @@
 
 extern Vec D_80114718_option;
 
-extern s32 D_801147E0_option;
+typedef struct OptionObjCtl {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s32 arg;
+} OptionObjCtl;
+
+extern OptionObjCtl D_801147E0_option;
 extern s16 D_80114EF0_option[];
 extern s16 D_80115A70_option;
 extern u16 D_80115A72_option;
@@ -207,6 +212,9 @@ typedef struct OptionCameraState {
 extern OptionCameraState D_801146F0_option;
 
 s32 func_800452A0_main(void *, void *);
+
+void func_800078F8_main(s32);
+void func_8010FE84_option(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
@@ -553,18 +561,26 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_8011421C_option);
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FC40_option);
 
 void func_8010FDF4_option(void) {
-    D_801147E0_option = 0;
+    D_801147E0_option.obj = NULL;
 }
 
 s32 func_8010FE00_option(void) {
-    return D_801147E0_option != 0;
+    return D_801147E0_option.obj != NULL;
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE10_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE84_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FF0C_option);
+omObjData *func_8010FF0C_option(s32 arg) {
+    if (D_801147E0_option.obj != NULL) {
+        omDelObj(D_801147E0_option.obj);
+    }
+    D_801147E0_option.obj = omAddObj(6, 0, 0, -1, func_8010FE84_option);
+    D_801147E0_option.arg = arg;
+    func_800078F8_main(arg);
+    return D_801147E0_option.obj;
+}
 
 void func_8010FF88_option(omObjData *obj) {
     s32 *counter;
