@@ -289,6 +289,12 @@ s32 BoardPlayerRankCalc(s32 player);
 s16 MBPlayerTurnGet(void);
 void func_800DA778_shared_board(s32 arg0);
 
+extern DecisionTreeNonLeafNode D_8011E3A0_w03;
+extern DecisionTreeNonLeafNode D_8011E64C_w03;
+s32 BoardPlayerRankCalc(s32 player);
+s16 MBPlayerTurnGet(void);
+void func_800DA778_shared_board(s32 arg0);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2428,7 +2434,26 @@ s32 func_8011B470_w03(void) {
     return best;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011B51C_w03);
+s32 func_8011B51C_w03(void) {
+    s32 best;
+    s32 bestRank;
+    s32 i;
+
+    best = MBPlayerTurnGet();
+    if (MBComTreeExec(&D_8011E3A0_w03) != 0) {
+        for (i = 0, bestRank = 99; i < 4; i++) {
+            if (i != MBPlayerTurnGet()) {
+                func_800DA778_shared_board(i);
+                if ((MBComTreeExec(&D_8011E64C_w03) == 0) &&
+                    (BoardPlayerRankCalc(i) < bestRank)) {
+                    bestRank = BoardPlayerRankCalc(i);
+                    best = i;
+                }
+            }
+        }
+    }
+    return best;
+}
 
 s32 func_8011B5E0_w03() {
     s32 temp_s0;
