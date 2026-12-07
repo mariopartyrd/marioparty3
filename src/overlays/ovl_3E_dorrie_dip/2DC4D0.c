@@ -54,7 +54,7 @@ typedef struct DorrieDipFishData {
 } DorrieDipFishData;
 
 typedef struct DorrieDipAngleData {
-    /* 0x00 */ char unk00[0x18];
+    /* 0x00 */ u32 flags[6];
     /* 0x18 */ f32 angle[6];
 } DorrieDipAngleData;
 extern omObjData *D_8010A260_dorrie_dip;
@@ -84,7 +84,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010601C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106210_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801064FC_dorrie_dip);
+void func_801064FC_dorrie_dip(void) {
+    DorrieDipAngleData *angles = D_8010A230_dorrie_dip->data;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        angles->flags[i] |= 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106538_dorrie_dip);
 
