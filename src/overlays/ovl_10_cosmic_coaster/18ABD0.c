@@ -7,6 +7,11 @@ extern s32 D_8010C054_cosmic_coaster;
 extern s16 D_8010C3BC_cosmic_coaster;
 void func_80105DAC_cosmic_coaster(omObjData *);
 
+typedef struct CosmicCoasterSlots {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ u16 used[6];
+} CosmicCoasterSlots;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801059A0_cosmic_coaster);
 
 void func_80105D80_cosmic_coaster(omObjData *obj) {
@@ -55,7 +60,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80108
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801090C0_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010923C_cosmic_coaster);
+s16 func_8010923C_cosmic_coaster(CosmicCoasterSlots *slots) {
+    s16 i;
+
+    for (i = 0; i < 6; i++) {
+        if (slots->used[i] == 0) {
+            slots->used[i] = 1;
+            return i;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80109290_cosmic_coaster);
 
