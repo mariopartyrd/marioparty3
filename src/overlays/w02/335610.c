@@ -317,6 +317,13 @@ typedef struct WarpBlockSwapWork {
 } WarpBlockSwapWork;
 void func_800F6848_shared_board(s32 playerNo, s32 arg1, f32 *arg2, f32 *arg3);
 
+typedef struct W02ModelWork {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+} W02ModelWork;
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2476,7 +2483,13 @@ void func_801193DC_w02(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119408_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119438_w02);
+void func_80119438_w02(s16 model, s32 a, s32 b, s32 c) {
+    W02ModelWork *work = (W02ModelWork *)HmfModelData[model].unkBC;
+
+    work->unk1C = a;
+    work->unk20 = b;
+    work->unk24 = c;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011946C_w02);
 
