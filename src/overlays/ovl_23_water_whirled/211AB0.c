@@ -23,7 +23,24 @@ void func_800202FC_main(Vec *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80105D64_water_whirled);
+void func_80105D64_water_whirled(void) {
+    Vec pos;
+    Vec at;
+    Vec up;
+    f32 rx = CRot.x;
+    f32 ry = CRot.y;
+
+    pos.x = Center.x + sindf(ry) * cosdf(rx) * CZoom;
+    pos.y = Center.y + -sindf(rx) * CZoom;
+    pos.z = Center.z + cosdf(ry) * cosdf(rx) * CZoom;
+    at.x = Center.x;
+    at.y = Center.y;
+    at.z = Center.z;
+    up.x = sindf(ry) * sindf(rx);
+    up.y = cosdf(rx);
+    up.z = cosdf(ry) * sindf(rx);
+    Hu3DCamSetPositionOrientation(0, &pos, &at, &up);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80105EA0_water_whirled);
 
