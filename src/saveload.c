@@ -99,7 +99,31 @@ s32 func_800500E0_main(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_80050200_main);
+extern u16 D_800C9944_main;
+s32 func_8004F524_main(u8 *sourceData);
+
+s32 func_80050200_main(s32 arg0) {
+    s16 i;
+    u16 offset;
+
+    if (D_800BBAB0_main != 0) {
+        func_80050064_main(0);
+        func_8000C6C0_main(D_800A1E81_main, D_800D04B0_main + (D_800CBB64_main + D_800CCF54_main * 4), gEncodedSaveBuffer, func_8004F524_main((u8 *)&GwSystem));
+        offset = D_800C9944_main + (D_800D04B0_main + (D_800CBB64_main + D_800CCF54_main * 4));
+        for (i = 0; i < 2; i++) {
+            func_8000C6C0_main(D_800A1E81_main, offset, gEncodedSaveBuffer, SavePlayerStruct((u8 *)&GwPlayer[i]));
+            offset += D_800CCF54_main;
+        }
+        if (arg0 != 0) {
+            func_80050D38_main();
+            WriteEepromBox(D_800A1E81_main);
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_8005035C_main);
 
