@@ -596,7 +596,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_801157B8_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80115A9C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80115E78_msetup);
+void func_80115E78_msetup(s16 index, f32 x, f32 y, f32 z) {
+    if (index >= 0 && HmfModelData[index].hmf != NULL) {
+        HmfModelData[index].pos.x += x;
+        HmfModelData[index].pos.y += y;
+        HmfModelData[index].pos.z += z;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/506F20", D_8011A7D8_msetup);
 
