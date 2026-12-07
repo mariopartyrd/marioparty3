@@ -131,7 +131,7 @@ typedef struct PumpPumpAwaySlot34 {
     /* 0x0C */ s32 unk_0C;
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
+    /* 0x18 */ f32 unk_18;
     /* 0x1C */ s32 unk_1C;
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ s32 unk_24;
@@ -222,6 +222,8 @@ void func_8011038C_pump_pump_away(omObjData *);
 void func_8010A390_pump_pump_away(void);
 void func_8010AD24_pump_pump_away(void);
 void func_8010ADA0_pump_pump_away(void);
+
+void func_8010FB70_pump_pump_away(omObjData *);
 
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
@@ -633,7 +635,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FB70_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FC64_pump_pump_away);
+void func_8010FC64_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot34 *first = &D_80111978_pump_pump_away[0];
+    PumpPumpAwaySlot34 *second = &D_80111978_pump_pump_away[1];
+
+    if (D_801116FC_pump_pump_away > 0) {
+        D_801116FC_pump_pump_away--;
+    } else {
+        if (first->unk_18 == second->unk_18) {
+            GMesCreate(0x20);
+            HuAudSeqPlay(0x6C);
+            D_801116FC_pump_pump_away = 0x90;
+        } else {
+            func_8010FB70_pump_pump_away(obj);
+        }
+        obj->func = func_8010FA64_pump_pump_away;
+    }
+}
 
 void func_8010FCF8_pump_pump_away(omObjData *obj) {
     if (D_801116FC_pump_pump_away > 0) {
