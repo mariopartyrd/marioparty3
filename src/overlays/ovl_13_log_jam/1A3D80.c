@@ -27,6 +27,16 @@ typedef struct LogJamSlot {
 } LogJamSlot;
 extern LogJamSlot *D_8010E5B8_log_jam;
 
+typedef union LogJamColor {
+    struct {
+        u32 r : 8;
+        u32 g : 8;
+        u32 b : 8;
+        u32 a : 8;
+    } c;
+    u32 rgba;
+} LogJamColor;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
@@ -223,7 +233,15 @@ void func_8010C55C_log_jam(omObjData *arg0, u32 color) {
     arg0->work[3] = color & 0xFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C588_log_jam);
+u32 func_8010C588_log_jam(omObjData *obj) {
+    LogJamColor color;
+
+    color.c.r = obj->work[0];
+    color.c.g = obj->work[1];
+    color.c.b = obj->work[2];
+    color.c.a = obj->work[3];
+    return color.rgba;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C5DC_log_jam);
 
