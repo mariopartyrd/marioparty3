@@ -74,7 +74,48 @@ void func_80031560_main(void) {
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80031630_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_8003186C_main);
+void func_8003186C_main(HmfData *hmf) {
+    HmfData_Unk84_Entry2 *tex;
+    HmfData *other;
+    s16 i;
+    s16 j;
+    s16 k;
+
+    if (hmf->unk84 == NULL) {
+        return;
+    }
+    for (i = 0; i < hmf->unk12; i++) {
+        tex = hmf->unk84[i].unkC;
+        if (tex->unk_22 == 0) {
+            continue;
+        }
+        for (j = 0; j < 128; j++) {
+            other = HmfModelData[j].hmf;
+            if (other == NULL || (u8)HmfModelData[j].unk00 != 0 || hmf == other) {
+                continue;
+            }
+            if (other->unk84 == NULL) {
+                continue;
+            }
+            for (k = 0; k < other->unk12; k++) {
+                if (other->unk84[k].unkC == tex) {
+                    break;
+                }
+            }
+            if (k != other->unk12) {
+                break;
+            }
+        }
+        if (j == 128) {
+            tex->unk_22 = 0;
+            tex->unk_2C = 0;
+            if (tex->unk_1C == 2) {
+                func_80032194_main((UnkStruct_800CD2F8 *)tex->unk_30);
+            }
+            func_80019C00_main(tex->unk_28);
+        }
+    }
+}
 
 void func_80031A08_main(s32 arg0, s16 arg1) {
     char name[0x20];
