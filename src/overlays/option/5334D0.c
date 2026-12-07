@@ -206,6 +206,8 @@ typedef struct OptionCameraState {
 } OptionCameraState;
 extern OptionCameraState D_801146F0_option;
 
+s32 func_800452A0_main(void *, void *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -819,7 +821,19 @@ void func_8011102C_option(void) {
     HuSprKill(D_80115A70_option);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111058_option);
+void *func_80111058_option(void *data) {
+    u8 buf[0x100];
+    s32 size;
+    void *copy;
+
+    if ((u32)data > 0x80000000) {
+        size = func_800452A0_main(buf, data);
+        copy = HuMemAlloc(size);
+        bcopy(buf, copy, size);
+        return copy;
+    }
+    return data;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801110C0_option);
 
