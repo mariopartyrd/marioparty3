@@ -129,6 +129,9 @@ void func_80110E3C_mstory4(void);
 
 extern s16 D_80112358_mstory4[];
 
+extern u16 D_8011234A_mstory4[2][2];
+extern s16 D_80112352_mstory4;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -741,7 +744,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010EA34_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010EC38_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010EDA0_mstory4);
+void func_8010EDA0_mstory4(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            func_8000BB94_main(D_8011234A_mstory4[i][j]);
+            func_8000C184_main(D_8011234A_mstory4[i][j]);
+        }
+    }
+    HuSprKill(D_80112352_mstory4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010EE3C_mstory4);
 
