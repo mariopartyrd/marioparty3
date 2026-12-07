@@ -46,6 +46,14 @@ extern Vec D_80115B54_mstory3;
 extern void (*D_80115D2C_mstory3)(void);
 void func_8010D774_mstory3(void);
 
+typedef struct MStory3ObjCtl {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(omObjData *);
+    /* 0x08 */ s32 unk08;
+} MStory3ObjCtl;
+extern MStory3ObjCtl D_80115D78_mstory3;
+void func_8010DA00_mstory3(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010C9F0_mstory3);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010CCF4_mstory3);
@@ -65,7 +73,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010D77C_mstory3);
 void func_8010D974_mstory3(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010D97C_mstory3);
+void func_8010D97C_mstory3(void) {
+    omObjData *obj = omAddObj(10, 0, 0, -1, NULL);
+
+    D_80115D78_mstory3.obj = obj;
+    D_80115D78_mstory3.unk08 = 0;
+    D_80115D78_mstory3.func = func_8010DA00_mstory3;
+    omPrcSetDestructor(0, func_8010D974_mstory3);
+    while (TRUE) {
+        D_80115D78_mstory3.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010DA00_mstory3);
 
