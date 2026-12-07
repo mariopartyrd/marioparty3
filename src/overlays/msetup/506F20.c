@@ -21,7 +21,7 @@ omObjData *func_8010DE38_msetup(s32, s32, s32);
 void func_8010E4BC_msetup(Array2D *, s32, s32);
 void func_8010E4D8_msetup(Array2D *, s32);
 void func_8010E8C8_msetup(Array2D *, s32, s32, f32, f32, f32, f32, s32);
-void func_8010F320_msetup(s32, s32, s16, s16);
+void func_8010F320_msetup(Process *, s32, s16, s16);
 extern s32 D_80119420_msetup;
 extern s32 D_80119E94_msetup[];
 extern s32 D_80119EAC_msetup[];
@@ -79,6 +79,12 @@ typedef struct OpSwirlWork {
 
 void func_80013390_main(s16, s32, s32, void (*)(s16));
 void func_8010CE8C_msetup(s16);
+
+typedef struct MsetupSlotWork {
+    /* 0x00 */ s16 unk00[2];
+    /* 0x04 */ s16 unk04[8];
+    /* 0x14 */ s16 unk14[8];
+} MsetupSlotWork;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
@@ -244,7 +250,12 @@ void func_8010F2BC_msetup(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010F2F4_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010F320_msetup);
+void func_8010F320_msetup(Process *process, s32 slot, s16 arg2, s16 arg3) {
+    MsetupSlotWork *work = process->user_data;
+
+    work->unk04[(s16)slot] = arg2;
+    work->unk14[(s16)slot] = arg3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010F33C_msetup);
 
