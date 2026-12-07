@@ -12,6 +12,13 @@ typedef struct CosmicCoasterSlots {
     /* 0x1C */ u16 used[6];
 } CosmicCoasterSlots;
 
+typedef struct CosmicCoasterWork {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+} CosmicCoasterWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801059A0_cosmic_coaster);
 
 void func_80105D80_cosmic_coaster(omObjData *obj) {
@@ -104,7 +111,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010B04C_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010B1DC_cosmic_coaster);
+void func_8010B1DC_cosmic_coaster(omObjData *obj) {
+    CosmicCoasterWork *work = HuMemAllocTag(sizeof(CosmicCoasterWork), 31000);
+
+    obj->data = work;
+    work->unk00 = 0;
+    work->unk04 = -5.0f;
+    work->unk08 = 400.0f;
+    work->unk0C = -5.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010B234_cosmic_coaster);
 
