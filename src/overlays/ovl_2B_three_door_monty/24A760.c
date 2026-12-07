@@ -132,7 +132,12 @@ void func_801062E8_three_door_monty(u8 arg0) {
     D_8010EC30_three_door_monty = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801062F4_three_door_monty);
+void func_801062F4_three_door_monty(omObjData *obj, s16 motion, s16 start, s16 end, s16 attr, s16 *current) {
+    if (*current != motion) {
+        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[motion]].unk02, start, end, attr);
+        *current = motion;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80106390_three_door_monty);
 
