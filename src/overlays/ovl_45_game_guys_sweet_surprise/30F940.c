@@ -45,6 +45,8 @@ extern s16 D_8010CFE8_game_guys_sweet_surprise;
 extern u16 D_8010CF78_game_guys_sweet_surprise[];
 void func_8000BB94_main(u16);
 
+void func_8010AA94_game_guys_sweet_surprise(omObjData *);
+
 void func_801059A0_game_guys_sweet_surprise(void) {
     func_80105A28_game_guys_sweet_surprise();
 }
@@ -237,7 +239,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010A604_game_guys_sweet_surprise);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010A784_game_guys_sweet_surprise);
+void func_8010A784_game_guys_sweet_surprise(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0xB0006, 0x2A9);
+    omSetTra(obj, 125.0f, 125.0f, -400.0f);
+    omSetRot(obj, 0.0f, 0.0f, 0.0f);
+    omSetSca(obj, 2.0f, 2.0f, 2.0f);
+    func_8000B460_main(obj, 0, 0xB0006);
+    obj->func = func_8010AA94_game_guys_sweet_surprise;
+    D_8010CFFC_game_guys_sweet_surprise = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010A820_game_guys_sweet_surprise);
 
