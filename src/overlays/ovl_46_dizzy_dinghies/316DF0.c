@@ -18,6 +18,9 @@ typedef struct BoatTiltData {
 void func_80108E30_dizzy_dinghies(Vec *, Vec *, Vec *, Vec *);
 void func_800202FC_main(Vec *);
 
+extern s32 D_80109E34_dizzy_dinghies;
+extern s16 D_80109E08_dizzy_dinghies[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801059A0_dizzy_dinghies);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105CAC_dizzy_dinghies);
@@ -61,7 +64,20 @@ void func_80107DE8_dizzy_dinghies(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107E04_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108488_dizzy_dinghies);
+s32 func_80108488_dizzy_dinghies(s32 unused, s16 value) {
+    s32 sum = 0;
+    u8 i;
+
+    D_80109E08_dizzy_dinghies[D_80109E34_dizzy_dinghies] = value;
+    D_80109E34_dizzy_dinghies++;
+    if (D_80109E34_dizzy_dinghies >= 20) {
+        D_80109E34_dizzy_dinghies = 0;
+    }
+    for (i = 0; i < 20; i++) {
+        sum += D_80109E08_dizzy_dinghies[i];
+    }
+    return sum / 20;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108514_dizzy_dinghies);
 
