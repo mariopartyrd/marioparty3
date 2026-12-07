@@ -82,7 +82,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6550_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6600_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F664C_name_81);
+void func_800F664C_name_81(s32 arg0, s32 row) {
+    func_800F6550_name_81(arg0, D_801014E8_name_81[row * 2 + arg0].x, D_801014E8_name_81[row * 2 + arg0].y);
+}
 
 void func_800F6688_name_81(s32 arg0, s32 index) {
     func_800F6550_name_81(arg0, D_801014E8_name_81[index].x, D_801014E8_name_81[index].y);
