@@ -1,4 +1,5 @@
 #include "common.h"
+#include "PR/sndp.h"
 
 typedef struct UnkSndpEvent6DFD0 {
     /* 0x00 */ s16 type;
@@ -10,7 +11,35 @@ typedef struct UnkSndpEvent6DFD0 {
 void func_8006D578_main(ALEvent *event);
 ALMicroTime func_8006DDDC_main(ALEventQueue *evtq, ALEvent *evt);
 
-INCLUDE_ASM("asm/nonmatchings/6DFD0", func_8006D3D0_main);
+void func_8006DD60_main(ALEventQueue *evtq, ALEventListItem *items, s32 itemCount);
+void func_8006F8BC_main(ALPlayer *client);
+void *func_80077290_main(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
+ALMicroTime func_8006D4E8_main(ALSndPlayer *sndp);
+
+void func_8006D3D0_main(ALSndPlayer *sndp, ALSndpConfig *c) {
+    u8 *ptr;
+    ALEvent evt;
+    u32 i;
+    ALSoundState *sState;
+
+    sndp->maxSounds = c->maxSounds;
+    sndp->target = -1;
+    sndp->frameTime = AL_USEC_PER_FRAME;
+    ptr = func_80077290_main(0, 0, c->heap, 1, c->maxSounds * sizeof(ALSoundState));
+    sndp->sndState = ptr;
+    sState = (ALSoundState *)ptr;
+    for (i = 0; i < c->maxSounds; i++) {
+        sState[i].sound = 0;
+    }
+    func_8006DD60_main(&sndp->evtq, func_80077290_main(0, 0, c->heap, 1, c->maxEvents * sizeof(ALEventListItem)), c->maxEvents);
+    sndp->node.next = NULL;
+    sndp->node.handler = (ALVoiceHandler)func_8006D4E8_main;
+    sndp->node.clientData = sndp;
+    func_8006F8BC_main(&sndp->node);
+    evt.type = 5;
+    alEvtqPostEvent(&sndp->evtq, &evt, sndp->frameTime);
+    sndp->nextDelta = func_8006DDDC_main(&sndp->evtq, &sndp->nextEvent);
+}
 
 ALMicroTime func_8006D4E8_main(ALSndPlayer *sndp) {
     UnkSndpEvent6DFD0 evt;
