@@ -607,7 +607,17 @@ void func_800549C0_main(s16 group, s16 member, s16 arg2) {
     sprite->unk_44 = arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprman", func_800549F4_main);
+void func_80089980_main(Mtx *, Mtx *);
+
+void func_800549F4_main(Mtx *m, f32 x, f32 y, f32 z, s32 unused, f32 *ox, f32 *oy, f32 *oz, f32 *ow) {
+    f32 mf[4][4];
+
+    func_80089980_main((Mtx *)mf, m);
+    *ox = x * mf[0][0] + y * mf[1][0] + z * mf[2][0] + mf[3][0];
+    *oy = x * mf[0][1] + y * mf[1][1] + z * mf[2][1] + mf[3][1];
+    *oz = x * mf[0][2] + y * mf[1][2] + z * mf[2][2] + mf[3][2];
+    *ow = x * mf[0][3] + y * mf[1][3] + z * mf[2][3] + mf[3][3];
+}
 
 INCLUDE_ASM("asm/nonmatchings/sprman", func_80054B1C_main);
 
