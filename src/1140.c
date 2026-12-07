@@ -191,14 +191,19 @@ typedef struct {
     /* 0x08 */ char unk08[4];
     /* 0x0C */ s16 unk0C;
     /* 0x0E */ s16 unk0E;
-    /* 0x10 */ char unk10[8];
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ char unk14[4];
     /* 0x18 */ s16 unk18;
     /* 0x1A */ s8 unk1A;
     /* 0x1B */ s8 unk1B;
     /* 0x1C */ s8 unk1C;
-    /* 0x1D */ char unk1D[1];
+    /* 0x1D */ s8 unk1D;
     /* 0x1E */ s8 unk1E;
-    /* 0x1F */ char unk1F[0xDD];
+    /* 0x1F */ s8 unk1F;
+    /* 0x20 */ char unk20[0x84];
+    /* 0xA4 */ f32 unkA4;
+    /* 0xA8 */ f32 unkA8;
+    /* 0xAC */ char unkAC[0x50];
 } UnkAudioEntry; // size: 0xFC
 
 typedef struct {
@@ -209,7 +214,7 @@ typedef struct {
     /* 0x10 */ s32 *unk10;
     /* 0x14 */ s32 unk14;
     /* 0x18 */ s32 unk18;
-    /* 0x1C */ char unk1C[4];
+    /* 0x1C */ s32 unk1C;
     /* 0x20 */ s32 unk20; // fade step
     /* 0x24 */ s32 unk24; // fade frames (>0 out, <0 in)
     /* 0x28 */ s16 unk28;
@@ -1187,7 +1192,82 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80007080_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800072A4_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800076B8_main);
+typedef struct {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ char unk04[8];
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+} UnkAudioPlayParams;
+
+typedef struct {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+} UnkAudioFxParams;
+
+void func_8000810C_main(s32, UnkAudioFxParams *);
+
+void func_800076B8_main(s32 arg0, s32 slot, s8 arg2, UnkAudioPlayParams *params) {
+    UnkAudioFxParams fx;
+    UnkAudio *audio;
+    UnkAudioEntry *entry;
+
+    audio = func_8000704C_main();
+    func_80006CD4_main(slot, 0, 0);
+    entry = &audio->unk08[slot];
+    entry->unk04 = 3;
+    entry->unk10 = audio->unk1C++;
+    entry->unk1D = arg2;
+    entry->unk1F = 0;
+    entry->unkA4 = entry->unkA8 = 0.0f;
+    entry->unk0E = arg0;
+    if (params != NULL) {
+        if (params->flags & 1) {
+            entry->unk1A = params->unk0C;
+            func_80006CD4_main(slot, 2, params->unk0C);
+        }
+        if (params->flags & 2) {
+            entry->unk1B = params->unk14;
+            func_80006CD4_main(slot, 7, params->unk14);
+        }
+        if (params->flags & 4) {
+            entry->unk18 = params->unk10;
+            func_80006CD4_main(slot, 5, params->unk10);
+        }
+        if (params->flags & 8) {
+            entry->unk1C = params->unk18;
+            func_80006CD4_main(slot, 9, params->unk18);
+        }
+        fx.flags = 0;
+        if (params->flags & 0x20) {
+            fx.flags = 2;
+            fx.unk08 = params->unk20;
+        }
+        if (params->flags & 0x10) {
+            fx.flags |= 1;
+            fx.unk04 = params->unk1C;
+        }
+        if (params->flags & 0x40) {
+            fx.flags |= 0x10;
+            fx.unk0C = params->unk24;
+        }
+        if (params->flags & 0x80) {
+            fx.flags |= 0x20;
+            fx.unk10 = params->unk28;
+        }
+        if (fx.flags & 0x33) {
+            func_8000810C_main(slot, &fx);
+        }
+    }
+}
 
 s16 func_800078A4_main(void) {
     UnkAudio *audio = func_8000704C_main();
