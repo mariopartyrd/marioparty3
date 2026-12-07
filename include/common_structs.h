@@ -178,7 +178,11 @@ typedef struct {
     /* 0x00 */ u8 unk00;
     /* 0x01 */ char unk01[1];
     /* 0x02 */ s16 unk02;
-    /* 0x04 */ char unk04[0x14];
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ void **unk08;
+    /* 0x0C */ void *unk0C;
+    /* 0x10 */ void *unk10;
+    /* 0x14 */ void *unk14;
 } D_800CCF58_main_Struct; // Size 0x18
 
 #endif

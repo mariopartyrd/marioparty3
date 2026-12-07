@@ -2,6 +2,7 @@
 #include "game/sprite.h"
 #include "common.h"
 #include "malloc.h"
+#include "stdarg.h"
 
 extern TextWindow *D_800CC69C_main;
 extern u8 D_800A2150_main;
@@ -697,7 +698,25 @@ void func_80060388_main(s8 arg0) {
     D_800D5540_main = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_80060394_main);
+void func_80060394_main(s16 count, s16 *out, ...) {
+    va_list ap;
+    s16 i;
+
+    D_800BDA6A_main = 0;
+    va_start(ap, out);
+    D_800BDA6E_main = 0;
+    D_800BDA6C_main = 0;
+    for (i = 0; i < count; i++) {
+        func_800605A4_main(va_arg(ap, u32));
+    }
+    for (i = 0; i < 5; i++) {
+        D_800D5206_main[i] = 0;
+    }
+    D_800D5540_main = 0xC;
+    out[0] = D_800BDA6C_main + 10;
+    out[1] = D_800BDA6E_main + 6;
+    va_end(ap);
+}
 
 void func_800604A8_main(s16 *arg0, s16 arg1, s16 arg2) {
     u32 i;

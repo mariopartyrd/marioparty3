@@ -21,6 +21,16 @@ extern s16 D_800A0A78_main;
 extern s16 D_800CE2B4_main;
 s32 func_8002D5B0_main(D_800CCF58_main_Struct *, s32);
 s32 func_8002DF2C_main(D_800CCF58_main_Struct *, void *);
+
+typedef struct {
+    /* 0x00 */ char unk00[9];
+    /* 0x09 */ u8 unk09;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s32 unk18[1];
+} UnkSprFileHeader;
 typedef struct {
     /* 0x00 */ u8 n;
     /* 0x01 */ char unk01[3];
@@ -37,6 +47,7 @@ s16 func_8002C834_main(HmfData *, const char *);
 void func_8002C960_main(HmfData *, s16, s32);
 void func_8002FE08_main(s16, s16, s32, s16, s32, s32);
 s32 func_8002D2D8_main(void *, HmfData *);
+s32 func_8002D3D0_main(s32 arg0, u8 *data, s16 slot);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_800222B0_main);
 
