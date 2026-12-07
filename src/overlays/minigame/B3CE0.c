@@ -39,6 +39,13 @@ extern s32 D_800EB730_minigame;
 extern s32 D_800EBE24_minigame;
 
 void func_800E1160_minigame(omObjData *, s32, s32, s32, s32, f32);
+typedef struct MinigameE1370Work {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ char unk08[0xC];
+    /* 0x14 */ f32 value;
+} MinigameE1370Work;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E123C_minigame);
@@ -117,7 +124,14 @@ void func_800E1364_minigame(omObjData *arg0, f32 arg1) {
     temp_data->unk70 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1370_minigame);
+void func_800E1370_minigame(omObjData *obj, u8 flags, f32 value) {
+    MinigameE1370Work *work = obj->data;
+
+    work->flags |= flags;
+    if (flags & 2) {
+        work->value = value;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E139C_minigame);
 
