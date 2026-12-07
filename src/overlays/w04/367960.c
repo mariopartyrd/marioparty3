@@ -238,6 +238,13 @@ SpaceData *MBMasuGet(s16 arg0);
 s32 func_800D771C_shared_board(s8 arg0, Object *arg1, s16 arg2, s16 arg3);
 Process *func_800EDB98_shared_board(Object *arg0, f32 arg1, f32 arg2);
 
+extern s16 D_8011B84C_w04[];
+extern s16 D_8011B804_w04[][2];
+SpaceData *MBMasuGet(s16 arg0);
+void MBModelDispOff(Object *arg0);
+Object *MBModelLinkCreate(Object *src);
+s32 func_800D771C_shared_board(s8 arg0, Object *arg1, s16 arg2, s16 arg3);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -638,7 +645,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80107D0C_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80107D70_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80107E1C_w04);
+void func_80107E1C_w04(s16 arg0) {
+    Object *obj;
+
+    if (D_8011E060_w04[arg0] != NULL) {
+        return;
+    }
+    if (D_8011E05C_w04 == NULL) {
+        obj = MBModelCreate(0xA, NULL);
+        func_8001FA68_main(obj->omObj1->model[0]);
+        func_8001FA68_main(obj->omObj2->model[0]);
+        D_8011E05C_w04 = obj;
+    } else {
+        obj = MBModelLinkCreate(D_8011E05C_w04);
+    }
+    MBModelDispOff(obj);
+    D_8011E060_w04[arg0] = obj;
+    obj->flags |= 2;
+    obj->velocity.x = 15.0f;
+    HuVecCopy3F(&obj->coords, &MBMasuGet(D_8011B84C_w04[arg0])->coords);
+    func_800D771C_shared_board(0xA, obj, D_8011B804_w04[arg0][0], D_8011B804_w04[arg0][1]);
+}
 
 void func_80107F3C_w04(void) {
     s32 i;
