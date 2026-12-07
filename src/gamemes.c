@@ -402,7 +402,10 @@ void func_800370D0_main(s16 arg0, s16 arg1) {
     gMesData[arg0].unk06 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_80037114_main);
+void func_80037114_main(s16 arg0, f32 arg1, f32 arg2) {
+    gMesData[arg0].unk60 = arg1;
+    gMesData[arg0].unk64 = arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003714C_main);
 
