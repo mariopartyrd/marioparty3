@@ -93,7 +93,29 @@ void func_80034998_main(Gfx **gdl, u8 *timg, s32 fmt, u32 width, u32 height,
     *gdl = gfx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/34DD0", func_80034C08_main);
+void func_80034C08_main(Gfx **gdl, void *timg, s32 fmt, s32 siz,
+                        s32 width, s32 height,
+                        s32 uls, s32 ult, s32 lrs, s32 lrt,
+                        s32 pal, s32 cms, s32 cmt,
+                        s32 masks, s32 maskt, s32 shifts, s32 shiftt,
+                        s32 rtile, s32 tmem) {
+    Gfx *gfx = *gdl;
+    timg = (u8 *)timg + ((width * ult) << (siz - 1));
+
+    gDPSetTextureImage(gfx++, fmt, D_800A1210_main[siz], 1, timg);
+    gDPSetTile(gfx++, fmt, D_800A1210_main[siz], 0, tmem, G_TX_LOADTILE,
+               0, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPLoadSync(gfx++);
+    gDPLoadBlock(gfx++, G_TX_LOADTILE, 0, 0,
+                 (((width * height) + D_800A1220_main[siz]) >> D_800A1230_main[siz]) - 1,
+                 CALC_DXT(width, D_800A11F0_main[siz]));
+    gDPPipeSync(gfx++);
+    gDPSetTile(gfx++, fmt, siz, ((width * D_800A1200_main[siz]) + 7) >> 3, tmem,
+               rtile, pal, cmt, maskt, shiftt, cms, masks, shifts);
+    gDPSetTileSize(gfx++, rtile, uls << 2, ult << 2, lrs << 2, lrt << 2);
+
+    *gdl = gfx;
+}
 
 INCLUDE_ASM("asm/nonmatchings/34DD0", func_80034F70_main);
 
