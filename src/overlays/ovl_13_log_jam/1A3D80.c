@@ -20,6 +20,13 @@ void func_800E4BA4_minigame(u8);
 
 void func_8010C2DC_log_jam(f32, f32, f32);
 
+typedef struct LogJamSlot {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ char unk0A[0x2E];
+} LogJamSlot;
+extern LogJamSlot *D_8010E5B8_log_jam;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
@@ -55,7 +62,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108840_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108A80_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108CE0_log_jam);
+s32 func_80108CE0_log_jam(s16 value) {
+    s32 i;
+    LogJamSlot *slot;
+
+    for (i = 0, slot = D_8010E5B8_log_jam; i < 4; i++, slot++) {
+        if (slot->unk08 != value) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 s16 func_80108D1C_log_jam(f32 speed, f32 decel) {
     f32 dist = 0.0f;
