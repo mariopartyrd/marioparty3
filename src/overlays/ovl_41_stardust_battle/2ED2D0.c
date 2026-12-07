@@ -102,6 +102,12 @@ typedef struct StardustEffectList {
 } StardustEffectList;
 extern StardustEffectList *D_80114B2C_stardust_battle;
 
+typedef struct StardustParticle {
+    /* 0x00 */ u8 active;
+    /* 0x01 */ u8 index;
+    /* 0x02 */ char unk02[0x3A];
+} StardustParticle; // sizeof 0x3C
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80105D18_stardust_battle);
@@ -251,7 +257,20 @@ void func_80109F94_stardust_battle(void *arg0) {
     func_8010A5A4_stardust_battle(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80109FE4_stardust_battle);
+void func_80109FE4_stardust_battle(omObjData *obj) {
+    StardustUnk *work = func_80111FEC_stardust_battle(obj);
+    StardustParticle *particle;
+    s32 i;
+
+    if (work->unk_28 == NULL) {
+        work->unk_28 = HuMemAllocTag(64 * sizeof(StardustParticle), 31000);
+        particle = work->unk_28;
+        memset(particle, 0, 64 * sizeof(StardustParticle));
+        for (i = 0; i < 64; i++, particle++) {
+            particle->index = i;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010A04C_stardust_battle);
 
