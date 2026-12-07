@@ -55,6 +55,10 @@ extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
 void func_80106D4C_crowd_cover(omObjData *);
 
+extern s32 D_8010D904_crowd_cover;
+extern void *D_8010D8F0_crowd_cover[];
+void func_8010B228_crowd_cover(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
 
 void func_80105B58_crowd_cover(omObjData *obj) {
@@ -491,4 +495,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010BD74
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010C45C_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010C61C_crowd_cover);
+void func_8010C61C_crowd_cover(void) {
+    s32 i;
+
+    for (i = 0; i < D_8010D904_crowd_cover; i++) {
+        func_8010B228_crowd_cover(i);
+    }
+    for (i = 0; i < 3; i++) {
+        if (D_8010D8F0_crowd_cover[i] != NULL) {
+            HuMemFree(D_8010D8F0_crowd_cover[i]);
+        }
+    }
+    HuMemFree(D_8010D8EC_crowd_cover);
+}
