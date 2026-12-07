@@ -26,9 +26,48 @@ typedef struct EtchList {
 
 f32 func_8010C4F8_etch_n_catch(f32);
 
+typedef struct MinigameSetupInfo {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ u8 unk_04;
+    /* 0x05 */ u8 unk_05;
+    /* 0x06 */ u8 unk_06;
+    /* 0x07 */ char unk_07;
+    /* 0x08 */ s32 unk_08[4];
+    /* 0x18 */ u8 unk_18[4];
+    /* 0x1C */ s16 unk_1C;
+    /* 0x1E */ s16 unk_1E;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ s16 unk_22;
+    /* 0x24 */ s16 unk_24;
+} MinigameSetupInfo;
+extern s16 D_800EB932_minigame;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801059A0_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80105CD0_etch_n_catch);
+void func_80105CD0_etch_n_catch(MinigameSetupInfo *info) {
+    s32 i;
+
+    D_800EB932_minigame = 60;
+    info->unk_00 = 0;
+    info->unk_01 = 1;
+    info->unk_02 = 1;
+    info->unk_03 = 2;
+    info->unk_04 = 0;
+    info->unk_05 = 0;
+    info->unk_06 = 0;
+    info->unk_1C = 90;
+    info->unk_1E = 900;
+    info->unk_20 = -1;
+    info->unk_22 = 75;
+    info->unk_24 = 150;
+    for (i = 0; i < 4; i++) {
+        info->unk_08[i] = 0;
+        info->unk_18[i] = 0xFF;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80105D5C_etch_n_catch);
 
