@@ -638,7 +638,16 @@ void func_80111E70_stardust_battle(f32 *from, f32 *to, f32 *out, f32 t) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80111EB8_stardust_battle);
+f32 func_80111EB8_stardust_battle(f32 x, f32 y) {
+    f32 angle = atan2df(y, x);
+
+    if (angle < 0.0) {
+        angle += 360.0;
+    } else if (angle >= 360.0) {
+        angle -= 360.0;
+    }
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80111F38_stardust_battle);
 
