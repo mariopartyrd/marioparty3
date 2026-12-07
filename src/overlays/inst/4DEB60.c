@@ -37,6 +37,13 @@ extern omObjData *D_8010DDD8_inst;
 
 void func_80107A24_inst(void);
 
+extern f32 D_800CE17C_main[];
+extern f32 D_800D5210_main;
+extern f32 D_800CB890_main;
+extern Vec D_8010D418_inst;
+extern Vec D_8010D424_inst;
+extern Vec D_8010D430_inst;
+
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
     s16 var_a1 = 0;
@@ -166,7 +173,16 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D658_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80106418_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_8010674C_inst);
+void func_8010674C_inst(omObjData *obj) {
+    D_800CE17C_main[0] = D_8010D418_inst.x;
+    D_800CE17C_main[1] = D_8010D418_inst.z;
+    D_800CE17C_main[-1] = 0.0f;
+    D_800CE17C_main[2] = gCameraList->fov[0];
+    D_800CE17C_main[3] = D_800D5210_main;
+    D_800CE17C_main[4] = D_800CB890_main;
+    Hu3DCamSetPositionOrientation(0, &D_8010D418_inst, &D_8010D424_inst, &D_8010D430_inst);
+    Hu3DCamUpdateMtx(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801067CC_inst);
 
