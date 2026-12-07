@@ -14,7 +14,7 @@ u16 __osSumcalc(u8 *ptr, int length) {
     return sum & 0xFFFF;
 }
 
-s32 __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum) {
+inline s32 __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum) {
     u16 data = 0;
     u32 j;
 
@@ -32,7 +32,85 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/io/contpfs", __osRepairPackId);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/io/contpfs", __osCheckPackId);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/contpfs", __osGetId);
+typedef struct {
+    /* 0x00 */ u32 repaired;
+    /* 0x04 */ u32 random;
+    /* 0x08 */ u64 serial_mid;
+    /* 0x10 */ u64 serial_low;
+    /* 0x18 */ u16 deviceid;
+    /* 0x1A */ u8 banks;
+    /* 0x1B */ u8 version;
+    /* 0x1C */ u16 checksum;
+    /* 0x1E */ u16 inverted_checksum;
+} __OSPackId; // size: 0x20
+
+#define PFS_ID_0AREA 1
+#define PFS_LABEL_AREA 7
+#define DEF_DIR_PAGES 2
+#define PFS_ONE_PAGE 8
+#define BLOCKSIZE 32
+
+s32 __osPfsSelectBank(OSPfs *pfs, u8 bank);
+s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
+s32 __osCheckPackId(OSPfs *pfs, __OSPackId *check);
+s32 __osRepairPackId(OSPfs *pfs, __OSPackId *badid, __OSPackId *newid);
+void bcopy(const void *src, void *dst, int n);
+
+s32 __osGetId(OSPfs *pfs) {
+    u16 sum, isum;
+    u8 temp[32];
+    __OSPackId newid;
+    s32 ret;
+    __OSPackId *id;
+
+    if (pfs->activebank != 0) {
+        ret = __osPfsSelectBank(pfs, 0);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    ret = __osContRamRead(pfs->queue, pfs->channel, PFS_ID_0AREA, temp);
+    if (ret != 0) {
+        return ret;
+    }
+    __osIdCheckSum((u16 *)temp, &sum, &isum);
+    id = (__OSPackId *)temp;
+    if (id->checksum != sum || id->inverted_checksum != isum) {
+        ret = __osCheckPackId(pfs, id);
+        if (ret == PFS_ERR_ID_FATAL) {
+            ret = __osRepairPackId(pfs, id, &newid);
+            if (ret != 0) {
+                return ret;
+            }
+            id = &newid;
+        } else if (ret != 0) {
+            return ret;
+        }
+    }
+    if ((id->deviceid & 0x01) == 0) {
+        ret = __osRepairPackId(pfs, id, &newid);
+        if (ret != 0) {
+            return ret;
+        }
+        id = &newid;
+        if ((id->deviceid & 0x01) == 0) {
+            return PFS_ERR_DEVICE;
+        }
+    }
+    bcopy(id, pfs->id, BLOCKSIZE);
+    pfs->version = id->version;
+    pfs->banks = id->banks;
+    pfs->inode_start_page = 1 + DEF_DIR_PAGES + (2 * pfs->banks);
+    pfs->dir_size = DEF_DIR_PAGES * PFS_ONE_PAGE;
+    pfs->inode_table = 1 * PFS_ONE_PAGE;
+    pfs->minode_table = (1 + pfs->banks) * PFS_ONE_PAGE;
+    pfs->dir_table = pfs->minode_table + (pfs->banks * PFS_ONE_PAGE);
+    ret = __osContRamRead(pfs->queue, pfs->channel, PFS_LABEL_AREA, pfs->label);
+    if (ret != 0) {
+        return ret;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/io/contpfs", __osCheckId);
 
