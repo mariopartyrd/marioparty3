@@ -243,6 +243,14 @@ void MBModelDispOff(Object *arg0);
 Object *MBModelLinkCreate(Object *src);
 s32 func_800D771C_shared_board(s8 arg0, Object *arg1, s16 arg2, s16 arg3);
 
+extern Object *D_801207E8_w05;
+extern s16 D_8011D154_w05[];
+extern Vec D_8011D158_w05[];
+extern Vec D_8011D194_w05[];
+void MBModelDispOff(Object *arg0);
+Object *MBModelLinkCreate(Object *src);
+void MBModelTempAllocFree(Object *arg0);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -610,7 +618,27 @@ void func_80107FF4_w05(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801080F0_w05);
+void func_801080F0_w05(s16 arg0) {
+    Object *obj;
+
+    if (D_801207F0_w05[arg0] != NULL) {
+        return;
+    }
+    if (D_801207E8_w05 == NULL) {
+        obj = MBModelCreate(0x1E, NULL);
+        MBModelTempAllocFree(obj);
+        D_801207E8_w05 = obj;
+    } else {
+        obj = MBModelLinkCreate(D_801207E8_w05);
+    }
+    D_801207F0_w05[arg0] = obj;
+    obj->flags |= 2;
+    HuVecCopy3F(&obj->coords, &MBMasuGet(D_8011D154_w05[arg0 / 5])->coords);
+    HuVecAdd(&obj->coords, &D_8011D158_w05[arg0 % 5], &obj->coords);
+    obj->omObj1->rot.x = D_8011D194_w05[arg0 % 5].x;
+    obj->omObj1->rot.z = D_8011D194_w05[arg0 % 5].z;
+    MBModelDispOff(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010825C_w05);
 
