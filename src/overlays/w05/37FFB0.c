@@ -290,6 +290,8 @@ extern s32 D_80120858_w05[4];
 extern RGB D_8011EE18_w05[];
 extern s32 D_80120858_w05[4];
 
+s16 MBRandCheck100(s8 arg0);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2049,7 +2051,30 @@ s32 func_8011C50C_w05() {
     return (phi_v1 < temp_s0) ? 0 : 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011C560_w05);
+s32 func_8011C560_w05(s32 arg0, s32 arg1) {
+    s32 result = 1;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        s32 j;
+
+        if (i == GwSystem.current_player_index) {
+            continue;
+        }
+        for (j = 0; j < 3; j++) {
+            if (GwPlayer[i].itemNo[j] == ITEM_PLUNDER_CHEST || GwPlayer[i].itemNo[j] == ITEM_BARTER_BOX) {
+                break;
+            }
+        }
+        if (j < 3) {
+            break;
+        }
+    }
+    if (i < 4) {
+        result &= -!MBRandCheck100((s8)(arg0 + arg1 * GwPlayer[i].cpu_difficulty));
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011C648_w05);
 
