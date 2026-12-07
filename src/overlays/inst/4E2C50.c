@@ -172,7 +172,11 @@ void func_8010CED0_inst(s16 x, s16 y) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CF14_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CF98_inst);
+void func_8010CF98_inst(void) {
+    D_8010DD58_inst.x = 216.0f;
+    D_8010DD58_inst.y = 90.0f;
+    func_80054904_main(D_8010DD58_inst.groups[D_8010DD58_inst.index], 0, 216, 90);
+}
 
 void func_8010CFF4_inst(void) {
     D_8010DD58_inst.x = 512.0f;
