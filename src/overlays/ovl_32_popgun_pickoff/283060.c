@@ -129,7 +129,17 @@ u32 func_80108E1C_popgun_pickoff(void) {
     return temp_v0 >> 0x10;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108E74_popgun_pickoff);
+f32 func_80108E74_popgun_pickoff(f32 x, f32 y) {
+    f32 range = 360.0f;
+    f32 angle = atan2df(y, x) * 57.29577951308232;
+
+    if (angle < 0.0f) {
+        angle += range;
+    } else if (angle >= range) {
+        angle -= range;
+    }
+    return angle;
+}
 
 f32 func_80108EF4_popgun_pickoff(Vec *a, Vec *b) {
     return sqrtf((a->x - b->x) * (a->x - b->x) + (a->y - b->y) * (a->y - b->y) + (a->z - b->z) * (a->z - b->z));
