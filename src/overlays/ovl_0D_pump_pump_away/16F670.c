@@ -196,6 +196,8 @@ void func_8010F688_pump_pump_away(omObjData *);
 
 void func_80107338_pump_pump_away(omObjData *);
 
+void func_801100F0_pump_pump_away(void);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -623,7 +625,15 @@ void func_80110260_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110290_pump_pump_away);
+void func_80110290_pump_pump_away(omObjData *obj) {
+    if (D_801116FC_pump_pump_away != 0) {
+        D_801116FC_pump_pump_away--;
+    } else {
+        D_801116FC_pump_pump_away = 0;
+        func_801100F0_pump_pump_away();
+        obj->func = func_80110260_pump_pump_away;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801102E4_pump_pump_away);
 
