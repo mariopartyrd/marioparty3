@@ -483,7 +483,42 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002DF2C_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002DFF8_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002E78C_main);
+typedef struct UnkAnimKeys {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ s16 *times;
+    /* 0x14 */ f32 *values;
+} UnkAnimKeys;
+
+typedef struct UnkAnimTrack {
+    /* 0x00 */ char unk00[0xA];
+    /* 0x0A */ s16 timeIdx;
+    /* 0x0C */ s16 valueIdx;
+    /* 0x0E */ s16 count;
+} UnkAnimTrack;
+
+f32 func_8002E78C_main(UnkAnimKeys *keys, UnkAnimTrack *track, f32 time) {
+    f32 *values = &keys->values[track->valueIdx];
+    s16 *times;
+    s16 i;
+    s16 j;
+    s16 dt;
+
+    if (time == 0.0f || track->count == 1) {
+        return values[0];
+    }
+    times = &keys->times[track->timeIdx];
+    for (i = 0; i < track->count; i++) {
+        if (time < times[i]) {
+            break;
+        }
+    }
+    if (i == track->count) {
+        return values[track->count - 1];
+    }
+    j = i - 1;
+    dt = times[i] - times[j];
+    return (values[i] - values[j]) / dt * (time - times[j]) + values[j];
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002E8E8_main);
 
