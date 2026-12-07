@@ -191,7 +191,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106908_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106DEC_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106ED8_w10);
+void func_80106ED8_w10(W10Window *win, s32 mesNo) {
+    func_8005B43C_main(win->window, mesNo, -1, -1);
+    func_80060C14_main(win->window, 1);
+    func_800EE614_shared_board(win->window);
+    func_80060EA8_main(win->window, 1);
+    func_8005D294_main(win->window);
+    HuPrcVSleep();
+}
 
 void func_80106F40_w10(W10Window *win, s32 mesNo) {
     func_8005B43C_main(win->window, mesNo, -1, -1);
