@@ -1,5 +1,10 @@
 #include "common.h"
 
+typedef struct MinigameE4510Work {
+    /* 0x000 */ char unk000[0x144];
+    /* 0x144 */ s32 (*callback)(void);
+} MinigameE4510Work;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3820_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E38A4_minigame);
@@ -26,7 +31,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3FD8_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E4248_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E4510_minigame);
+s32 func_800E4510_minigame(omObjData *obj) {
+    MinigameE4510Work *work = obj->data;
+
+    if (work->callback != NULL && work->callback() == 1) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E454C_minigame);
 
