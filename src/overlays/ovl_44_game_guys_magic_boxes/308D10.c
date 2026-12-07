@@ -42,6 +42,8 @@ typedef struct MagicBoxesShape {
 
 extern Vec D_8010C9B0_game_guys_magic_boxes;
 
+extern Vec D_8010C9BC_game_guys_magic_boxes;
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -158,7 +160,10 @@ void func_80109600_game_guys_magic_boxes(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109658_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_8010982C_game_guys_magic_boxes);
+void func_8010982C_game_guys_magic_boxes(omObjData *obj) {
+    omSetTra(obj, D_8010C9BC_game_guys_magic_boxes.x, D_8010C9BC_game_guys_magic_boxes.y, D_8010C9BC_game_guys_magic_boxes.z);
+    Hu3DModelPosSet(obj->model[1], D_8010C9BC_game_guys_magic_boxes.x, D_8010C9BC_game_guys_magic_boxes.y, D_8010C9BC_game_guys_magic_boxes.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109884_game_guys_magic_boxes);
 
