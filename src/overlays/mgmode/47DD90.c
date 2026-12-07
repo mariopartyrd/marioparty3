@@ -258,7 +258,14 @@ void func_801181F4_mgmode(s16 index) {
     D_8011B66A_mgmode = index;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_8011822C_mgmode);
+void func_8011822C_mgmode(MgmodePair *pairs) {
+    s16 i;
+
+    D_8011B670_mgmode = pairs;
+    for (i = 0; (s16)pairs[i].unk00 != -1 || (s16)pairs[i].unk02 != -1; i++) {
+        D_8011B630_mgmode[i] = 0;
+    }
+}
 
 void func_8011829C_mgmode(s16 arg0) {
     D_8011B668_mgmode = arg0;
