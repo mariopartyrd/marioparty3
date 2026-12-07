@@ -19,6 +19,12 @@ typedef struct {
     /* 0x50 */ s32 curTime;
 } UnkSndPlayer;
 
+typedef struct {
+    /* 0x00 */ ALLink node;
+    /* 0x08 */ s32 delta;
+    /* 0x0C */ UnkSndpEvent evt;
+} UnkSndpEventListItem;
+
 void func_800758C4_main(ALEventQueue *, void *, s32);
 s32 func_8007582C_main(ALEventQueue *, void *);
 void func_80051DB4_main(UnkSndPlayer *, UnkSndpEvent *);
@@ -45,6 +51,29 @@ s32 func_80051D20_main(UnkSndPlayer *sndp) {
 
 INCLUDE_ASM("asm/nonmatchings/527E0", func_80051DB4_main);
 
-INCLUDE_ASM("asm/nonmatchings/527E0", func_8005222C_main);
+void func_8005222C_main(ALEventQueue *evtq, void *state) {
+    ALLink *thisNode;
+    ALLink *nextNode;
+    UnkSndpEventListItem *thisItem;
+    UnkSndpEventListItem *nextItem;
+    OSIntMask mask;
+
+    mask = osSetIntMask(OS_IM_NONE);
+    thisNode = evtq->allocList.next;
+    while (thisNode != NULL) {
+        nextNode = thisNode->next;
+        thisItem = (UnkSndpEventListItem *)thisNode;
+        nextItem = (UnkSndpEventListItem *)nextNode;
+        if (thisItem->evt.state == state) {
+            if (nextItem != NULL) {
+                nextItem->delta += thisItem->delta;
+            }
+            alUnlink(thisNode);
+            alLink(thisNode, &evtq->freeList);
+        }
+        thisNode = nextNode;
+    }
+    osSetIntMask(mask);
+}
 
 INCLUDE_ASM("asm/nonmatchings/527E0", func_800522D4_main);

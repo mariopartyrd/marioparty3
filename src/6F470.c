@@ -1,4 +1,8 @@
 #include "common.h"
+#include "PR/sndp.h"
+#include "PR/synthInternals.h"
+
+Acmd *func_8006A450_main(ALFilter *source, s32 arg1, Acmd *ptr);
 
 INCLUDE_ASM("asm/nonmatchings/6F470", func_8006E870_main);
 

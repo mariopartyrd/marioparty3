@@ -11,8 +11,7 @@ typedef struct UnkStruct_800D1714 {
 } UnkStruct_800D1714; // size: 0xC
 
 typedef struct UnkStruct_800D408C_Entry {
-    /* 0x00 */ u8 unk0;
-    /* 0x01 */ u8 unk1;
+    /* 0x00 */ s16 unk0;
     /* 0x02 */ char unk2[6];
 } UnkStruct_800D408C_Entry; // size: 0x8
 

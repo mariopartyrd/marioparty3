@@ -27,6 +27,8 @@ typedef struct AudioManager_s {
     /* 0x20 */ ALLink unk_20;
     /* 0x28 */ char unk_28[0x10];
     /* 0x38 */ ALLink *unk_38;
+    /* 0x3C */ char unk_3C[4];
+    /* 0x40 */ struct ALMainBus_s *mainBus;
 } AudioManager;
 
 extern AudioManager *D_800A2884_main;
