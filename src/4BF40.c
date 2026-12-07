@@ -175,6 +175,56 @@ void func_8004CF00_main(omObjData *arg0) {
     *temp_v1 -= 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004CF30_main);
+typedef struct UnkStruct_8004CF30 {
+    /* 0x00 */ void *unk00;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+    /* 0x0C */ void *unk0C;
+    /* 0x10 */ u8 *unk10;
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s16 unk1A;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ char unk2C[8];
+    /* 0x34 */ s16 unk34;
+} UnkStruct_8004CF30; // size: 0x38
+
+extern omObjData *D_800D6A40_main;
+extern str800D5298 D_800D1398_main;
+extern s16 D_800A1910_main;
+void func_8004D094_main(omObjData *);
+
+void func_8004CF30_main(void) {
+    UnkStruct_8004CF30 *w;
+    s32 i;
+
+    D_800D6A40_main = omAddObj(0x7FD8, 0, 0, -1, func_8004D094_main);
+    D_800D6A40_main->data = HuMemAllocTag(sizeof(UnkStruct_8004CF30), 0x7918);
+    w = D_800D6A40_main->data;
+    func_80000EA8_main(&D_800D1398_main);
+    D_800A1910_main = D_800D1398_main.unk56;
+    w->unk00 = HuMemAllocTag(D_800A1910_main * 4, 0x7918);
+    w->unk04 = HuMemAllocTag(D_800A1910_main * 4, 0x7918);
+    w->unk08 = HuMemAllocTag(D_800A1910_main * 4, 0x7918);
+    w->unk0C = HuMemAllocTag(D_800A1910_main * 4, 0x7918);
+    w->unk10 = HuMemAllocTag(D_800A1910_main, 0x7918);
+    omSetStatBit(D_800D6A40_main, 0xA0);
+    for (i = 0; i < D_800A1910_main; i++) {
+        w->unk10[i] = 0;
+    }
+    w->unk14 = 0;
+    w->unk24 = -1.0f;
+    w->unk1C = 0;
+    w->unk18 = 0;
+    w->unk16 = 0;
+    w->unk28 = -1.0f;
+    w->unk20 = 0;
+    w->unk1A = 0;
+    w->unk34 = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004D094_main);
