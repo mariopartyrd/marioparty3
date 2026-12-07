@@ -380,7 +380,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106950_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801069D8_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80106A48_filesel);
+void func_80106A48_filesel(s32 fileId) {
+    D_80114150_filesel = func_8000B838_main(fileId);
+    D_80114152_filesel = InitEspriteSlot(D_80114150_filesel, 0, 0);
+    func_8000BC48_main(D_80114152_filesel, 0x4000);
+    func_8000BBD4_main(D_80114152_filesel, 160, 120);
+}
 
 void func_80106AAC_filesel(void) {
     func_8000C184_main(D_80114152_filesel);
