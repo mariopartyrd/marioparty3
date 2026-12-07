@@ -21,7 +21,9 @@ typedef struct {
 } HmfModelData_Unk64_Unk60_Unk54_Struct; // size: 0x34
 
 typedef struct {
-    char unk00[0x20];
+    char unk00[0x1C];
+    u8 unk1C;
+    char unk1D[3];
     s16 unk20;
     s16 unk22;
     char unk24[2];

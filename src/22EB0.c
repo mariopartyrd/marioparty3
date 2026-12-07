@@ -8,7 +8,7 @@ extern u32 D_800D1F74_main;
 extern Gfx D_800A0A80_main[];
 extern u8 D_800CE1C6_main;
 void func_8002C0EC_main(s32 arg0, s16 arg1);
-void func_8002B104_main(s32 arg0, s16 arg1);
+void func_8002B104_main(HmfData *, s16);
 
 void func_80018544_main(s32, s32);
 void func_80019C00_main(void *data);
@@ -327,12 +327,34 @@ void func_8002AFEC_main(s32 arg0, u32 flags, s16 arg2) {
         if (flags & 0x06000000) {
             func_8002C0EC_main(arg0, arg2);
         } else if (flags & 0x08000000) {
-            func_8002B104_main(arg0, arg2);
+            func_8002B104_main((HmfData *)arg0, arg2);
         }
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002B104_main);
+extern HuCamera *D_800D10F4_main;
+void func_8002B2AC_main(void *, s32, s32);
+void func_8007AB68_main(Mtx *m, LookAt *l, f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt, f32 zAt, f32 xUp, f32 yUp, f32 zUp);
+
+void func_8002B104_main(HmfData *hmf, s16 index) {
+    Mtx mtx;
+
+    if (hmf->unk60[index].unk1C != 0xFF) {
+        gDPPipeSync(gMainGfxPos++);
+        func_8007AB68_main(&mtx, (LookAt *)&D_800CE20C_main->unk00[0x40],
+                           D_800D10F4_main->pos.x, D_800D10F4_main->pos.y, D_800D10F4_main->pos.z,
+                           D_800D10F4_main->at.x, D_800D10F4_main->at.y, D_800D10F4_main->at.z,
+                           D_800D10F4_main->up.x, D_800D10F4_main->up.y, D_800D10F4_main->up.z);
+        gSPLookAt(gMainGfxPos++, &D_800CE20C_main->unk00[0x40]);
+        gSPTexture(gMainGfxPos++, 0x07C0, 0x07C0, 0, G_TX_RENDERTILE, G_ON);
+        if (hmf->unk9C == NULL) {
+            func_8002B2AC_main(hmf->unk84[hmf->unk60[index].unk1C].unkC, 0, 0);
+        } else {
+            func_8002B2AC_main(hmf->unk9C, 0, 0);
+        }
+        gSPSetGeometryMode(gMainGfxPos++, G_LIGHTING | G_TEXTURE_GEN);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002B2AC_main);
 
