@@ -22,6 +22,10 @@ typedef struct StoryResultPrcData {
     /* 0x04 */ s16 state;
 } StoryResultPrcData;
 
+s16 func_800E905C_minigame(s16);
+void func_800E9170_minigame(void);
+extern s16 D_800EBAF0_minigame;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801059A0_storyresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105C30_storyresult);
@@ -128,7 +132,19 @@ void func_8010822C_storyresult(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010832C_storyresult);
+Process *func_8010832C_storyresult(s16 *handle, s16 id) {
+    Process *process;
+
+    if (func_800E905C_minigame(id) < 0) {
+        *handle = -1;
+        return NULL;
+    }
+    *handle = id;
+    D_800EBAF0_minigame = 0;
+    process = omAddPrcObj(func_800E9170_minigame, 0x4000, 0x800, 0);
+    process->user_data = handle;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801083A4_storyresult);
 
