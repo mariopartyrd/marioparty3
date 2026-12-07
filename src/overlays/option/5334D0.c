@@ -181,6 +181,8 @@ typedef struct OptionObjSlot {
 
 extern OptionObjSlot D_801147B0_option[2];
 
+void func_80012E54_main(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -228,7 +230,12 @@ void func_80105D5C_option(f32 x, f32 y, f32 z) {
     D_80114718_option.z = z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105D74_option);
+void func_80105D74_option(void) {
+    while (TRUE) {
+        func_80012E54_main(0);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105DA0_option);
 
