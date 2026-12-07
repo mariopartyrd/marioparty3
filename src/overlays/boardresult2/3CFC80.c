@@ -43,6 +43,12 @@ typedef struct BoardResultSprites {
 } BoardResultSprites;
 extern BoardResultSprites *D_801099C0_boardresult2;
 
+void func_800F4584_name_81(void *);
+extern BoardResultSprites *D_801099A4_boardresult2;
+extern BoardResultSprites *D_801099A8_boardresult2;
+extern BoardResultSprites *D_801099B0_boardresult2[4];
+extern BoardResultSprites *D_801099C4_boardresult2;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801059A0_boardresult2);
 
 s16 func_80105A8C_boardresult2(s16 model, s32 dataNum, char *name) {
@@ -88,7 +94,17 @@ s16 func_80105C68_boardresult2(s32 dirAndFile) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80105CB0_boardresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80106924_boardresult2);
+void func_80106924_boardresult2(void) {
+    s32 i;
+
+    func_800F4584_name_81(D_801099A4_boardresult2);
+    func_800F4584_name_81(D_801099A8_boardresult2);
+    for (i = 0; i < 4; i++) {
+        func_800F4584_name_81(D_801099B0_boardresult2[i]);
+    }
+    func_800F4584_name_81(D_801099C0_boardresult2);
+    func_800F4584_name_81(D_801099C4_boardresult2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801069A4_boardresult2);
 
