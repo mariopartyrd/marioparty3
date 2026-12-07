@@ -92,6 +92,37 @@ void func_8010C000_snowball_summit(omObjData *);
 
 void func_8010C170_snowball_summit(omObjData *);
 
+typedef struct SnowballSummitTarget {
+    /* 0x00 */ char unk00[0x18];
+    /* 0x18 */ f32 x;
+    /* 0x1C */ char unk1C[4];
+    /* 0x20 */ f32 z;
+    /* 0x24 */ char unk24[0x2A];
+    /* 0x4E */ s16 sound;
+} SnowballSummitTarget;
+
+typedef struct SnowballSummitBall {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 offsetX;
+    /* 0x24 */ char unk24[4];
+    /* 0x28 */ f32 offsetZ;
+    /* 0x2C */ char unk2C[4];
+    /* 0x30 */ f32 posX;
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 posZ;
+    /* 0x3C */ s32 state;
+    /* 0x40 */ char unk40[0xC];
+    /* 0x4C */ s32 hit;
+    /* 0x50 */ char unk50[0x24];
+    /* 0x74 */ s32 unk74;
+    /* 0x78 */ SnowballSummitTarget *target;
+} SnowballSummitBall;
+f32 func_8010610C_snowball_summit(f32, f32);
+
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
@@ -392,7 +423,35 @@ void func_8010CA70_snowball_summit(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CA98_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CC00_snowball_summit);
+s32 func_8010CC00_snowball_summit(SnowballSummitBall *ball) {
+    SnowballSummitTarget *target = ball->target;
+    f32 dx = target->x + ball->offsetX;
+    f32 dz = target->z + ball->offsetZ;
+    f32 angle;
+    s32 state;
+
+    if (476100.0f < dx * dx + dz * dz) {
+        if (ball->state == 0 || ball->unk74 >= 2) {
+            ball->unk34 = 20.0f;
+            angle = func_8010610C_snowball_summit(ball->posX, ball->posZ);
+            ball->posX = sindf(angle) * 30.0f + ball->posX;
+            ball->posZ = cosdf(angle) * 30.0f + ball->posZ;
+            state = 3;
+        } else {
+            state = 2;
+        }
+        ball->state = state;
+        func_8004ACE0_main(0x286, ball->target->sound);
+        HuAudFXPlay(0x43B);
+        ball->hit = 1;
+        ball->unk1C = 306.38437f;
+        ball->unk14 = 7.0f;
+        ball->unk10 = 2.0f;
+    } else {
+        ball->hit = 0;
+    }
+    return ball->hit;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CD58_snowball_summit);
 
