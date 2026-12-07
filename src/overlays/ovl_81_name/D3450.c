@@ -68,6 +68,9 @@ typedef struct UnkVecStruct {
 } UnkVecStruct; // sizeof 0x24
 void func_800EBB00_name_81(void);
 
+extern s32 D_801011E0_name_81[];
+void func_800EED30_name_81(s32 arg0);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB680_name_81);
 
 void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
@@ -152,7 +155,9 @@ s32 func_800EBA50_name_81(s16 arg0, f32 arg1) {
     return var_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBAD4_name_81);
+void func_800EBAD4_name_81(s32 index) {
+    func_800EED30_name_81(D_801011E0_name_81[(s16)index]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBB00_name_81);
 
