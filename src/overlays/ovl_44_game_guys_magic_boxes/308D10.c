@@ -46,6 +46,13 @@ extern Vec D_8010C9BC_game_guys_magic_boxes;
 
 void func_8000BC48_main(u16, u16);
 
+void func_80105AC0_game_guys_magic_boxes(void);
+void func_80105AC8_game_guys_magic_boxes(void);
+void func_80109E1C_game_guys_magic_boxes(void);
+void func_80105B44_game_guys_magic_boxes(void);
+void func_80105B60_game_guys_magic_boxes(omObjData *);
+void func_801099E4_game_guys_magic_boxes(omObjData *);
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -62,7 +69,18 @@ s32 func_801059BC_game_guys_magic_boxes(f32 arg0) { // 800EEF80 in party mode
     return scaledRandom;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80105A28_game_guys_magic_boxes);
+void func_80105A28_game_guys_magic_boxes(void) {
+    Hu3DAnimInit(32);
+    func_800142A0_main(32);
+    omInitObjMan(32, 32);
+    func_8004A208_main();
+    func_80105AC0_game_guys_magic_boxes();
+    func_80105AC8_game_guys_magic_boxes();
+    func_80109E1C_game_guys_magic_boxes();
+    func_80105B44_game_guys_magic_boxes();
+    omAddObj(1000, 0, 0, -1, func_80105B60_game_guys_magic_boxes);
+    omAddObj(10000, 0, 0, -1, func_801099E4_game_guys_magic_boxes);
+}
 
 void func_80105AC0_game_guys_magic_boxes(void) {
 }
