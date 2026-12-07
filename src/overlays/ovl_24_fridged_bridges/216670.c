@@ -38,6 +38,13 @@ extern omObjData **D_8010DA64_fridged_bridges;
 s32 *func_80047DBC_main(s32);
 void func_80108FBC_fridged_bridges(omObjData *);
 
+typedef struct FridgedCamPos {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 z;
+} FridgedCamPos;
+extern u16 D_8010DA20_fridged_bridges;
+extern FridgedCamPos D_8010D820_fridged_bridges[4][12];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 void func_80105F00_fridged_bridges(omObjData *obj) {
@@ -191,7 +198,16 @@ s32 func_8010ADC0_fridged_bridges(void) {
     return count == 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010AE0C_fridged_bridges);
+void func_8010AE0C_fridged_bridges(void) {
+    s32 i;
+
+    D_8010DA20_fridged_bridges = 10;
+    for (i = 0; i < 4; i++) {
+        CenterM[i].x = D_8010D820_fridged_bridges[i][D_8010DA20_fridged_bridges].x;
+        CenterM[i].y = 100.0f;
+        CenterM[i].z = D_8010D820_fridged_bridges[i][D_8010DA20_fridged_bridges].z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010AE98_fridged_bridges);
 
