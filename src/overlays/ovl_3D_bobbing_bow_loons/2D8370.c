@@ -25,6 +25,14 @@ typedef struct BobbingBowLoonsWork {
 } BobbingBowLoonsWork;
 extern omObjData *D_80109B2C_bobbing_bow_loons;
 
+typedef struct BobbingBowLoonsTarget {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ f32 x;
+    /* 0x08 */ f32 y;
+} BobbingBowLoonsTarget;
+extern omObjData *D_80109B30_bobbing_bow_loons;
+extern omObjData *D_80109B1C_bobbing_bow_loons;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -152,7 +160,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_8010817C_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_8010829C_bobbing_bow_loons);
+void func_8010829C_bobbing_bow_loons(void) {
+    BobbingBowLoonsTarget *target = D_80109B30_bobbing_bow_loons->data;
+
+    target->x = D_80109B1C_bobbing_bow_loons->trans.x;
+    target->y = D_80109B1C_bobbing_bow_loons->trans.y + 100.0f;
+    target->flags |= 1;
+    func_8001C258_main(D_80109B30_bobbing_bow_loons->model[0], 4, 0);
+    func_8001C258_main(D_80109B30_bobbing_bow_loons->model[0], 0x4000, 0);
+    HuAudFXPlay(0x4DB);
+}
 
 void func_80108328_bobbing_bow_loons(void) {
     omAddPrcObj(func_80108354_bobbing_bow_loons, 80, 0, 0);
