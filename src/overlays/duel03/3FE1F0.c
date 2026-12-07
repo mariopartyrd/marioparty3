@@ -150,6 +150,18 @@ void MBDCameraPos2DGet(Vec2f *);
 s32 func_800EFE20_name_81(f32);
 void func_800FC888_name_81(s32);
 
+typedef struct DuelItemWindow {
+    /* 0x00 */ char unk00[0xA];
+    /* 0x0A */ s16 group;
+    /* 0x0C */ s16 *sprites;
+} DuelItemWindow;
+DuelItemWindow *func_800F4528_name_81(s16, s16);
+void func_800F4584_name_81(DuelItemWindow *);
+void func_800F74E4_name_81(s32);
+void func_800F75EC_name_81(s32);
+Process *func_800E0924_name_81(void);
+extern void (*D_801175FC_duel03[])(void);
+
 void func_801059D0_duel03(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -805,7 +817,67 @@ void func_80113704_duel03(void) {
     HuPrcSleep(30);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80113740_duel03);
+void func_80113740_duel03(void) {
+    DuelItemWindow *window;
+    void *data;
+    s32 angle;
+    s32 offset;
+    s32 i;
+
+    mbItemBtnF = 0;
+    func_800F74E4_name_81(-1);
+    HuAudFXPlay(0x204);
+    window = func_800F4528_name_81(2, 2);
+    data = DataRead(0x130103);
+    window->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(window->group, 0, window->sprites[0], 0);
+    HuSprPriSet(window->group, 0, 1);
+    HuSprAttrSet(window->group, 0, 0x1000);
+    func_80054904_main(window->group, 0, 160, -32);
+    func_800555E8_main(window->group, 0, 16, 12, 304, 228);
+    data = DataRead(0x130104);
+    window->sprites[1] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(window->group, 1, window->sprites[1], 0);
+    HuSprPriSet(window->group, 1, 2);
+    HuSprAttrSet(window->group, 1, 0x1000);
+    func_80054904_main(window->group, 1, 0, 0);
+    func_800555E8_main(window->group, 0, 16, 12, 304, 228);
+    func_80055420_main(window->group, 1, 0xFB, 0xCB, 0);
+    angle = 90;
+    do {
+        func_80054904_main(window->group, 0, 160, sindf(angle) * -152.0f + 120.0f);
+        angle += 10;
+        HuPrcVSleep();
+    } while (angle < 180);
+    angle = 0;
+    do {
+        func_80054904_main(window->group, 0, 160, sindf(angle) * -60.0f + 120.0f);
+        angle += 15;
+        HuPrcVSleep();
+    } while (angle < 180);
+    angle = 0;
+    do {
+        func_80054904_main(window->group, 0, 160, sindf(angle) * -30.0f + 120.0f);
+        angle += 20;
+        HuPrcVSleep();
+    } while (angle < 180);
+    func_80054904_main(window->group, 0, 160, 120);
+    offset = 0;
+    for (i = 0; i < 9; i++) {
+        offset += i * 2;
+        func_80054904_main(window->group, 0, 160, 120 - offset);
+        HuPrcVSleep();
+    }
+    HuPrcChildLink(HuPrcCurrentGet(), func_800E0924_name_81());
+    HuPrcChildWait();
+    func_800F4584_name_81(window);
+    func_800F75EC_name_81(-1);
+    D_801175FC_duel03[GwSystem.minigame_index]();
+    mbItemBtnF = 1;
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80113AE0_duel03);
 
