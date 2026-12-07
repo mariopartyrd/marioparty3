@@ -144,6 +144,33 @@ typedef struct OpDemoObj {
 
 extern OpDemoObj D_80117388_opening[];
 
+typedef struct OpSwirlParticle {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 riseAngle;
+    /* 0x08 */ f32 height;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ f32 angle;
+    /* 0x1C */ f32 radiusSpeed;
+    /* 0x20 */ f32 radius;
+    /* 0x24 */ f32 angleSpeed;
+    /* 0x28 */ f32 yScale;
+    /* 0x2C */ f32 xzScale;
+} OpSwirlParticle; // size 0x30
+
+typedef struct OpSwirlWork {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 frame;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ f32 duration;
+    /* 0x0C */ f32 totalAngle;
+    /* 0x10 */ f32 maxRadius;
+    /* 0x14 */ f32 riseSpeed;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ Vec center;
+    /* 0x28 */ char unk28[0x30];
+    /* 0x58 */ OpSwirlParticle *particles;
+} OpSwirlWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
@@ -737,7 +764,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111C88_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111DDC_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111F58_opening);
+void func_80111F58_opening(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    OpSwirlWork *work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    OpSwirlParticle *particle = work->particles;
+    s16 i = 0;
+    s16 count = hmf->unk1A;
+    f32 r;
+
+    for (; i < count; i++, particle++) {
+        if (particle->riseAngle < 180.0f) {
+            particle->angle += particle->angleSpeed;
+            if (particle->angle < 0.0f) {
+                particle->angle += 360.0f;
+            } else if (particle->angle >= 360.0f) {
+                particle->angle -= 360.0f;
+            }
+            particle->radius += particle->radiusSpeed;
+            r = particle->radius * particle->xzScale;
+            particle->pos.x = r * sindf(particle->angle) + work->center.x;
+            particle->pos.z = r * cosdf(particle->angle) + work->center.z;
+            particle->pos.y = particle->radius * particle->yScale + work->center.y;
+            particle->riseAngle += work->riseSpeed;
+            if (particle->riseAngle > 180.0f) {
+                particle->riseAngle = 180.0f;
+            }
+            particle->height = sindf(particle->riseAngle) * work->riseSpeed;
+        }
+    }
+    work->frame++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80112120_opening);
 
