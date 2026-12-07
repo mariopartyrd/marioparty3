@@ -269,7 +269,22 @@ void func_80033510_main(void) {
     func_80019C68_main(15000);
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_800335BC_main);
+void func_800335BC_main(char *name, u16 *out) {
+    u16 id = func_80011460_main(name);
+    u16 i;
+    UnkStruct_800D1FCC *entry;
+
+    for (i = 0; i < 128; i++) {
+        if ((u16)D_800D1FCC_main[i].unk22 == id && strcmp(D_800D1FCC_main[i].unk00, name) == 0) {
+            break;
+        }
+    }
+    if (i != 128) {
+        entry = D_800D1FCC_main;
+        out[0] = entry[i].unk24;
+        out[1] = entry[i].unk26;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80033694_main);
 
