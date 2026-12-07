@@ -316,7 +316,20 @@ void func_80107944_snowball_summit(f32 x, f32 y, f32 z, f32 rotX, f32 rotY, f32 
     func_80105D64_snowball_summit((s32 *)&rot, &pos, arg6);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107988_snowball_summit);
+s32 func_80107988_snowball_summit(f32 from, f32 to, f32 range) {
+    f32 diff = to - from;
+
+    if (diff < 0.0f) {
+        diff += 360.0f;
+    }
+    if (diff < range || 360.0f - range < diff) {
+        return 0;
+    }
+    if (diff >= 180.0f) {
+        return -1;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107A18_snowball_summit);
 
