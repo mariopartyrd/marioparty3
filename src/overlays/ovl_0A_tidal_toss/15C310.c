@@ -86,7 +86,9 @@ u32 func_8010A7F8_tidal_toss(void) {
     return temp_v0 >> 0x10;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A850_tidal_toss);
+f32 func_8010A850_tidal_toss(Vec *a, Vec *b) {
+    return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A8A4_tidal_toss);
 
