@@ -22,7 +22,9 @@ typedef struct CosmicCoasterWork {
 extern s32 D_8010BB8C_cosmic_coaster;
 
 typedef struct CosmicCoasterLapWork {
-    /* 0x00 */ char unk00[0x3C];
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ char unk14[0x28];
     /* 0x3C */ f32 unk3C[2];
     /* 0x44 */ s32 unk44[2];
     /* 0x4C */ s16 unk4C[2];
@@ -60,7 +62,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80107888_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010803C_cosmic_coaster);
+void func_8010803C_cosmic_coaster(void) {
+    CosmicCoasterLapWork *work = D_8010C3B0_cosmic_coaster[D_8010C3BC_cosmic_coaster]->data;
+
+    if (CenterM[D_8010C3BC_cosmic_coaster].x > work->unk10) {
+        CenterM[D_8010C3BC_cosmic_coaster].x -= 20.0f;
+        if (CenterM[D_8010C3BC_cosmic_coaster].x < work->unk10) {
+            CenterM[D_8010C3BC_cosmic_coaster].x = work->unk10;
+        }
+    }
+}
 
 void func_801080C8_cosmic_coaster(omObjData *obj) {
     if (D_8010BB8C_cosmic_coaster != 0) {
