@@ -19,6 +19,8 @@ typedef struct NamePrcData {
     /* 0x00 */ Object *obj;
 } NamePrcData;
 
+void func_8002D4B8_main(s16);
+
 void func_800D7D70_name_81(void) {
     s32 i;
 
@@ -35,7 +37,13 @@ s16 func_800D7DC8_name_81(s32 arg0) {
     return res;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7E14_name_81);
+void func_800D7E14_name_81(s16 index) {
+    if (D_801029C8_name_81[index] != 0) {
+        if (--D_801029C8_name_81[index] == 0) {
+            func_8002D4B8_main(index);
+        }
+    }
+}
 
 s16 func_800D7E68_name_81(s16 arg0) {
     if (D_801029C8_name_81[arg0] != 0) {
