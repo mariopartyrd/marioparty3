@@ -39,6 +39,9 @@ extern s32 D_8010E910_boardresult[6];
 void func_8010BAD8_boardresult();
 void func_80007EC0_main(s32);
 
+extern omObjData *D_8010EAF4_boardresult;
+f32 sindf(f32);
+
 void func_801059A0_boardresult(void) {
     s32 i;
     u32 j;
@@ -68,7 +71,13 @@ void func_801059A0_boardresult(void) {
     func_800EF3EC_name_81(4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80105B68_boardresult);
+void func_80105B68_boardresult(omObjData *obj) {
+    D_8010EAF4_boardresult->scale.x = sindf(obj->rot.x) * obj->rot.z;
+    obj->rot.x += obj->rot.y;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80105BD8_boardresult);
 
