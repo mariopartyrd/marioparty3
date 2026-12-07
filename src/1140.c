@@ -36,7 +36,11 @@ typedef struct UnkSeqBankInfo {
 } UnkSeqBankInfo; // size: 0x10
 
 typedef struct UnkSeqBank {
-    /* 0x00 */ char unk0[8];
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ s8 unk3;
+    /* 0x04 */ char unk4[4];
     /* 0x08 */ s32 unk8;
     /* 0x0C */ s32 unkC;
 } UnkSeqBank; // size: 0x10
@@ -469,7 +473,59 @@ void func_80001B44_main(UnkStruct_80001B44 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80001BEC_main);
+typedef struct UnkStruct_80001BEC {
+    /* 0x00 */ ALSeqPlayer *seqp;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ ALBankFile *bankFile;
+    /* 0x0C */ char unk0C[8];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[2];
+    /* 0x1A */ s16 unk1A;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ char unk24[4];
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ s8 unk2C;
+    /* 0x2D */ char unk2D[1];
+    /* 0x2E */ s8 unk2E;
+    /* 0x2F */ s8 unk2F;
+} UnkStruct_80001BEC;
+
+void func_80001BEC_main(UnkStruct_80001BEC *arg0) {
+    UnkSeqBank *bank;
+    s32 vol;
+    s32 flags;
+
+    if (arg0->unk14 & 1) {
+        arg0->unk20 = 3;
+        if (arg0->unk1C == 1) {
+            alSeqpStop(arg0->seqp);
+        } else if (arg0->unk1C != 2) {
+            bank = &D_800A97B8_main->unk04[arg0->unk1A];
+            func_80001160_main((UnkSeqEntry *)arg0, bank->unk3, 0x4000);
+            alSeqpSetBank(arg0->seqp, arg0->bankFile->bankArray[bank->unk2]);
+            func_8000124C_main((UnkStruct_8000124C *)arg0);
+            arg0->unk2E = bank->unk1;
+            if (!(arg0->unk14 & 4)) {
+                arg0->unk2F = 0x7F;
+            }
+            if (!(arg0->unk14 & 0x20)) {
+                arg0->unk2C = 0x7F;
+                arg0->unk28 = 0;
+                vol = func_800012C4_main((UnkStruct_800012C4 *)arg0);
+            } else {
+                vol = 0;
+            }
+            alSeqpSetVol(arg0->seqp, func_8000113C_main(vol));
+            flags = arg0->unk14;
+            arg0->unk14 = flags & ~0x67;
+            if (!(flags & 8)) {
+                alSeqpPlay(arg0->seqp);
+                arg0->unk20 = 4;
+            }
+        }
+    }
+}
 
 void func_80001D20_main(UnkStruct_80001348 *arg0) {
     s32 vol;
