@@ -131,7 +131,12 @@ s32 func_80105C8C_spotlight_swim(s32 arg0) {
     return (s32)(rand8() & 0xFF) % arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105CE0_spotlight_swim);
+void func_80105CE0_spotlight_swim(omObjData *obj, u16 motion, s16 attr) {
+    if (motion < 10) {
+        func_8001C5B4_main(obj->model[0], obj->motion[motion]);
+        func_8001C814_main(obj->model[0], attr, attr);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105D4C_spotlight_swim);
 
