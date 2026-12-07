@@ -8,6 +8,8 @@ typedef struct UnkBabyBowserBonkers {
 
 extern UnkBabyBowserBonkers *D_8010BCAC_baby_bowser_bonkers;
 
+void func_8010B148_baby_bowser_bonkers(f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801059A0_baby_bowser_bonkers);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80105BB0_baby_bowser_bonkers);
@@ -172,7 +174,9 @@ f32 func_8010B308_baby_bowser_bonkers(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B320_baby_bowser_bonkers);
+void func_8010B320_baby_bowser_bonkers(f32 a, f32 b, f32 c) {
+    func_8010B148_baby_bowser_bonkers(c, b, __builtin_fabsf(func_8010B044_baby_bowser_bonkers(c, b) * a));
+}
 
 void func_8010B380_baby_bowser_bonkers(omObjData *arg0, u32 color) {
     arg0->work[0] = color >> 24;
