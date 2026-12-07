@@ -16,6 +16,10 @@ void func_8010F04C_messy_memory();
 
 void func_80105B88_messy_memory(void);
 
+extern HuSprite_Unk84_Struct *D_80111654_messy_memory;
+extern HuSprite_Unk84_Struct *D_801116D8_messy_memory;
+extern omObjData *D_80111A9C_messy_memory;
+
 void func_801059A0_messy_memory(void) {
     func_80110EC4_messy_memory();
 }
@@ -64,7 +68,15 @@ void func_80106140_messy_memory(omObjData *obj) {
     obj->func = func_801060E0_messy_memory;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801061AC_messy_memory);
+void func_801061AC_messy_memory(void) {
+    omObjData *obj;
+
+    D_80111654_messy_memory = func_80055194_main(func_8000B838_main(0x3E0002));
+    D_801116D8_messy_memory = func_80055194_main(func_8000B838_main(0x3E0004));
+    obj = omAddObj(200, 1, 0, -1, func_80106140_messy_memory);
+    obj->work[0] = 0;
+    D_80111A9C_messy_memory = obj;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_801113F0_messy_memory);
 
