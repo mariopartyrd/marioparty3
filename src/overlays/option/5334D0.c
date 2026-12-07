@@ -834,7 +834,14 @@ void func_80110DCC_option(s32 index, s32 frame) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110E30_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110ED0_option);
+s32 func_80110ED0_option(s32 index) {
+    s16 model = D_80114F70_option[index].unk_00;
+
+    if (HmfModelData[model].unk40 == D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110F58_option);
 
