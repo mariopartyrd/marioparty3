@@ -31,7 +31,7 @@ typedef struct {
     /* 0x64 */ f32 unk64;
     /* 0x68 */ f32 unk68;
     /* 0x6C */ f32 unk6C;
-    /* 0x70 */ s32 unk70;
+    /* 0x70 */ f32 unk70;
 } GAMEMES; // Size 0x74
 
 s32 func_80037574_main(GAMEMES *gMes, Gfx **);
@@ -654,7 +654,32 @@ INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003E4A4_main);
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003EBC8_main);
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003EE98_main);
+s32 func_80045208_main(u8 *dst, u8 *src);
+
+s32 func_8003EE98_main(GAMEMES *gMes, Gfx **arg1) {
+    u8 *buf;
+    f32 i;
+
+    if (gMes->unk04 == 0) {
+        buf = HuMemMemoryAllocPerm(0x100);
+        func_80045208_main(buf, (u8 *)gMes->unk1C);
+        func_8003A37C_main(gMes, buf, gMes->unk02, -1, -1);
+        gMes->unk08 = strlen(buf);
+        HuMemMemoryFreePerm(buf);
+    }
+    if (gMes->unk04 > gMes->unk06 || gMesCloseF != 0 || gMes->stat == 4) {
+        GMesSprKill(gMes);
+        return 0;
+    }
+    func_80054904_main(gMes->strGId[0], 0, gMes->unk60, gMes->unk64);
+    func_800552DC_main(gMes->strGId[0], 0, gMes->unk70);
+    for (i = 0.0f; i < gMes->unk08;) {
+        i += 1.0f;
+        HuSprScaleSet(gMes->strGId[0], i, gMes->unk68, gMes->unk6C);
+        func_80055458_main(gMes->strGId[0], i, gMes->unk03);
+    }
+    return 1;
+}
 
 s32 GMesTimerExec(GAMEMES *gMes, Gfx **arg1) {
     f32 temp_f22;
