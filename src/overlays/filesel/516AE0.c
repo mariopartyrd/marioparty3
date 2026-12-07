@@ -180,6 +180,12 @@ void func_801060CC_filesel(s32, u16);
 
 void func_8010F65C_filesel(void);
 
+typedef struct FileselColorPair {
+    /* 0x00 */ u8 a;
+    /* 0x01 */ u8 b;
+} FileselColorPair;
+extern FileselColorPair D_801129A4_filesel[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
@@ -1456,7 +1462,19 @@ void func_80112684_filesel(void) {
     omAddObj(6, 0, 0, -1, func_80112630_filesel);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801126C0_filesel);
+void func_801126C0_filesel(s32 index, u8 *outA, u8 *outB) {
+    *outA = D_801129A4_filesel[0].a;
+    *outB = D_801129A4_filesel[0].b;
+    if (_CheckFlag(0x18)) {
+        if (_CheckFlag(0x28)) {
+            *outA = D_801129A4_filesel[index].a;
+            *outB = D_801129A4_filesel[index].b;
+        } else {
+            *outA = D_801129A4_filesel[index - 1].a;
+            *outB = D_801129A4_filesel[index - 1].b;
+        }
+    }
+}
 
 void func_80112758_filesel(void) {
     func_80050ABC_main();
