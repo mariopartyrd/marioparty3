@@ -30,6 +30,13 @@ extern omObjData *D_8010CA80_mpiq[];
 
 void func_8010C558_mpiq(omObjData *);
 
+typedef struct MpiqTimerWork {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ s32 timer;
+} MpiqTimerWork;
+extern omObjData *D_8010CAD4_mpiq;
+void func_8001C258_main(s16, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -155,7 +162,15 @@ void func_80107FC4_mpiq(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107FCC_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010811C_mpiq);
+void func_8010811C_mpiq(void) {
+    omObjData *obj = D_8010CAD4_mpiq;
+    MpiqTimerWork *work = obj->data;
+
+    if (--work->timer == 0) {
+        func_8001C258_main(obj->model[0], 4, 4);
+        work->flags &= ~1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108178_mpiq);
 
