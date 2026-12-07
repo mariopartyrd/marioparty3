@@ -36,7 +36,17 @@ void func_8006F914_main(ALPlayer *client) {
     osSetIntMask(mask);
 }
 
-INCLUDE_ASM("asm/nonmatchings/70470", func_8006F980_main);
+typedef struct UnkFxBus70470 {
+    /* 0x00 */ char unk00[0x24];
+    /* 0x24 */ void *fx[1];
+} UnkFxBus70470;
+
+void func_8006E910_main(void **fx_ar, ALSynConfig *c, ALHeap *hp);
+
+void *func_8006F980_main(s16 bus, ALSynConfig *c, ALHeap *hp) {
+    func_8006E910_main(&((UnkFxBus70470 *)D_800A2884_main->mainBus)->fx[bus], c, hp);
+    return ((UnkFxBus70470 *)D_800A2884_main->mainBus)->fx[bus];
+}
 
 INCLUDE_ASM("asm/nonmatchings/70470", func_8006F9D0_main);
 
