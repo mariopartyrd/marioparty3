@@ -286,6 +286,8 @@ extern DecisionTreeNonLeafNode *D_8011E73C_w02[];
 extern DecisionTreeNonLeafNode *D_8011E75C_w02[];
 void func_800DA778_shared_board(s32 arg0);
 
+s16 MBRandCheck100(s8 arg0);
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2506,7 +2508,30 @@ s32 func_8011BB30_w02() {
     return (phi_v1 < temp_s0) ? 0 : 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011BB84_w02);
+s32 func_8011BB84_w02(s32 arg0, s32 arg1) {
+    s32 result = 1;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        s32 j;
+
+        if (i == GwSystem.current_player_index) {
+            continue;
+        }
+        for (j = 0; j < 3; j++) {
+            if (GwPlayer[i].itemNo[j] == ITEM_PLUNDER_CHEST || GwPlayer[i].itemNo[j] == ITEM_BARTER_BOX) {
+                break;
+            }
+        }
+        if (j < 3) {
+            break;
+        }
+    }
+    if (i < 4) {
+        result &= -!MBRandCheck100((s8)(arg0 + arg1 * GwPlayer[i].cpu_difficulty));
+    }
+    return result;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EB68_w02);
 
