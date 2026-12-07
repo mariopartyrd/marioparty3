@@ -105,6 +105,12 @@ extern MsetupEntry14 D_8011A9F0_msetup[];
 extern s32 D_80119E7C_msetup[];
 extern s32 D_80119E88_msetup[];
 
+typedef struct MsetupPosWork {
+    /* 0x00 */ Vec pos[4];
+    /* 0x30 */ s16 value[5];
+    /* 0x3A */ s16 count;
+} MsetupPosWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -248,7 +254,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010DE38_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010E00C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010E044_msetup);
+void func_8010E044_msetup(omObjData *obj, s16 index, s16 value, f32 x, f32 y, f32 z) {
+    MsetupPosWork *work;
+
+    if (obj != NULL) {
+        work = obj->data;
+        if (index < work->count) {
+            work->pos[index].x = x;
+            work->pos[index].y = y;
+            work->pos[index].z = z;
+            work->value[index] = value;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010E09C_msetup);
 
