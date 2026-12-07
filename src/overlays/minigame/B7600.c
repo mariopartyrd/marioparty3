@@ -3,6 +3,15 @@
 #include "game/hmfman.h"
 #include "include_asm.h"
 
+typedef struct MinigameTimerC {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ u16 unk06;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ f32 unk0C;
+} MinigameTimerC;
+
 s32 func_800E4A80_minigame(omObjData *arg0) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
 
@@ -30,7 +39,13 @@ void func_800E561C_minigame(omObjData *arg0, u8 arg1) {
     temp_data->unkA8 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B7600", func_800E5638_minigame);
+void func_800E5638_minigame(MinigameTimerC *arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4) {
+    arg0->unk00 = arg1;
+    arg0->unk02 = arg2;
+    arg0->unk08 = 0;
+    arg0->unk0C = arg3;
+    arg0->unk06 = arg4;
+}
 
 s32 func_800E5664_minigame(omObjData *arg0, u16 arg1) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
