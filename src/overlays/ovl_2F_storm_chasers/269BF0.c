@@ -86,6 +86,9 @@ extern s32 D_8010CF18_storm_chasers;
 
 void func_80108C64_storm_chasers(omObjData *);
 
+extern s32 D_8010CAB0_storm_chasers;
+void func_8010C014_storm_chasers(omObjData *);
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -305,7 +308,15 @@ void func_8010C014_storm_chasers(omObjData *obj) {
     obj->func = func_8010BF84_storm_chasers;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C060_storm_chasers);
+void func_8010C060_storm_chasers(omObjData *obj) {
+    if (++D_8010CAB0_storm_chasers == 63) {
+        HuAudSeqPlay(0x38);
+    }
+    if (GMesStatGet() == 0 || (GMesStatGet() & 2)) {
+        obj->func = func_8010C014_storm_chasers;
+        D_8010CCA4_storm_chasers = 1;
+    }
+}
 
 void func_8010C0E0_storm_chasers(omObjData *obj) {
     GMesCreate(7);
