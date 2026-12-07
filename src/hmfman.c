@@ -718,7 +718,19 @@ void func_8001F38C_main(s32 arg0, s32 arg1, s32 arg2) {
     D_800A0542_main = (u8)arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F3A8_main);
+void func_8001F3A8_main(s16 arg0, s16 flags, s32 mask, s16 value) {
+    HmfModel *model = &HmfModelData[arg0];
+
+    if ((flags & 1) && model->unk02 != 0xFF) {
+        model->unk03 = (model->unk03 & ~mask) | value;
+        if ((flags & 2) && model->unk04 != 0xFF) {
+            model->unk05 = (model->unk05 & ~mask) | value;
+        }
+        if ((flags & 4) && model->unk06 != 0xFF) {
+            model->unk07 = value | (model->unk07 & ~mask);
+        }
+    }
+}
 
 void func_8001F450_main(s16 arg0, s16 arg1, s32 arg2) {
     HmfModel *model = &HmfModelData[arg0];
