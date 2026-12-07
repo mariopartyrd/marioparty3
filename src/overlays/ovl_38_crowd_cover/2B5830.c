@@ -6,11 +6,12 @@ void func_80107E40_crowd_cover(omObjData *);
 
 typedef struct MgEntityWork {
     /* 0x00 */ void *unk_00;
-    /* 0x04 */ void *unk_04;
+    /* 0x04 */ Vtx *unk_04;
     /* 0x08 */ void *unk_08;
     /* 0x0C */ char unk_0C[8];
     /* 0x14 */ s32 unk_14;
-    /* 0x18 */ char unk_18[2];
+    /* 0x18 */ u8 unk_18;
+    /* 0x19 */ char unk_19;
     /* 0x1A */ u8 unk_1A;
     /* 0x1B */ u8 unk_1B;
     /* 0x1C */ u8 unk_1C;
@@ -483,7 +484,26 @@ void func_8010B64C_crowd_cover(s16 id, u8 a, u8 b, s32 flags) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B6BC_crowd_cover);
+void func_8010B6BC_crowd_cover(s16 id, s32 shade) {
+    MgEntityWork *entity;
+    s32 i;
+    s32 blue;
+
+    if (id != -1) {
+        entity = &D_8010D8EC_crowd_cover[id];
+        if (shade) {
+            shade = 0;
+            blue = 0x70;
+        } else {
+            shade = -1;
+            blue = -1;
+        }
+        for (i = 0; i < entity->unk_18; i++) {
+            entity->unk_04[i].v.cn[0] = entity->unk_04[i].v.cn[1] = entity->unk_04[i].v.cn[3] = shade;
+            entity->unk_04[i].v.cn[2] = blue;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B754_crowd_cover);
 
