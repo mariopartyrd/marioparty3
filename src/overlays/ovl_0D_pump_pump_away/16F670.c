@@ -216,6 +216,9 @@ void func_80110A78_pump_pump_away(void);
 void func_8010F900_pump_pump_away(omObjData *);
 void func_80110574_pump_pump_away(omObjData *);
 
+extern s32 D_80111118_pump_pump_away;
+void func_8011038C_pump_pump_away(omObjData *);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -695,7 +698,15 @@ void func_8011038C_pump_pump_away(omObjData *obj) {
     obj->func = func_801102E4_pump_pump_away;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801103D8_pump_pump_away);
+void func_801103D8_pump_pump_away(omObjData *obj) {
+    if (++D_80111118_pump_pump_away == 33) {
+        HuAudSeqPlay(0x2E);
+    }
+    if (GMesStatGet() == 0 || (GMesStatGet() & 2)) {
+        obj->func = func_8011038C_pump_pump_away;
+        D_801116F8_pump_pump_away = 1;
+    }
+}
 
 void func_80110458_pump_pump_away(omObjData *obj) {
     GMesCreate(5);
