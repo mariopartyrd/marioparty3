@@ -11,13 +11,24 @@ extern s16 D_8010DA60_fridged_bridges;
 void func_80105F34_fridged_bridges(omObjData *);
 
 typedef struct FridgedPlayerData {
-    /* 0x00 */ char unk00[2];
+    /* 0x00 */ s16 state;
     /* 0x02 */ s16 player;
-    /* 0x04 */ char unk04[0x52];
+    /* 0x04 */ char unk04[0x24];
+    /* 0x28 */ s16 unk28;
+    /* 0x2A */ char unk2A[0x2C];
     /* 0x56 */ u16 bumped;
     /* 0x58 */ s16 bumpTimer;
 } FridgedPlayerData;
 extern omObjData *D_8010DA78_fridged_bridges[];
+
+extern omObjData *D_8010DA70_fridged_bridges;
+typedef struct FridgedChildWork {
+    /* 0x00 */ omObjData *parent;
+    /* 0x04 */ s32 timer;
+    /* 0x08 */ f32 speed;
+} FridgedChildWork;
+void func_80108648_fridged_bridges(omObjData *);
+void func_80108C60_fridged_bridges(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
@@ -86,7 +97,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801082D0_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801084E0_fridged_bridges);
+void func_801084E0_fridged_bridges(omObjData *obj) {
+    FridgedPlayerData *data = obj->data;
+    s16 player = data->player;
+    omObjData *child;
+    FridgedChildWork *work;
+
+    data->unk28 = 0;
+    func_8001C258_main(D_8010DA70_fridged_bridges->model[player * 5], 0x4000, 0);
+    func_80108648_fridged_bridges(obj);
+    data->state = 0;
+    child = omAddObj(10, 0, 0, -1, func_80108C60_fridged_bridges);
+    work = OM_GET_WORK_PTR(child, FridgedChildWork);
+    work->parent = obj;
+    work->timer = 0;
+    work->speed = 3.0f;
+    child->trans.x = sindf(obj->rot.y) * 80.0f + obj->trans.x;
+    child->trans.z = cosdf(obj->rot.y) * 80.0f + obj->trans.z;
+    child->trans.y = obj->trans.y + 80.0f;
+    child->rot.y = obj->rot.y;
+    child->rot.x = child->rot.z = 0.0f;
+    Hu3DModelPosSet(D_8010DA70_fridged_bridges->model[player * 5], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(D_8010DA70_fridged_bridges->model[player * 5], obj->rot.x, obj->rot.y, obj->rot.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108648_fridged_bridges);
 
