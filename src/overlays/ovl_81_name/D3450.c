@@ -554,7 +554,18 @@ Process *func_800EDBEC_name_81(s16 value, f32 speed) {
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EDC6C_name_81);
+Process *func_800EDC6C_name_81(s32 player, s32 instant) {
+    Process *process = NULL;
+
+    if (MBDGetPlayerStruct(player)->stats.partners.backID != -1) {
+        if (instant) {
+            process = func_800ED9C4_name_81(player, 15);
+        } else {
+            process = func_800EDBEC_name_81(player, 3.0f);
+        }
+    }
+    return process;
+}
 
 void func_800EDCE8_name_81(s32 arg0) {
     Process *process;
