@@ -147,6 +147,9 @@ extern Process *D_80110BDC_modesel;
 
 extern omObjData *D_80110C38_modesel;
 
+void func_8010AC3C_modesel(omObjData *);
+void func_8010ACA8_modesel(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -727,7 +730,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010AC3C_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010ACA8_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010AD74_modesel);
+void func_8010AD74_modesel(omObjData *obj) {
+    s32 frame = obj->work[0];
+
+    func_8010AC3C_modesel(obj);
+    frame++;
+    if (frame >= 31) {
+        obj->func = func_8010ACA8_modesel;
+        frame = 0;
+    }
+    obj->work[0] = frame;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010ADC8_modesel);
 
