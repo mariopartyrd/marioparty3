@@ -8,7 +8,7 @@ extern u8 D_800D212E_main;
 extern s32 D_800A26D4_main;
 extern s32 D_800BDA70_main;
 extern s32 D_800BDA74_main;
-extern s8 D_800D5304_main;
+extern u8 D_800D5304_main;
 extern s32 D_800D5550_main;
 extern Gfx D_800A26D8_main[];
 extern s16 D_800D1F5C_main[];
@@ -130,7 +130,31 @@ void func_8006231C_main(Gfx **dl, u8 alpha, Gfx *arg2) {
     gDPFillRectangle((*dl)++, 0, 0, 320, 240);
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_800623F0_main);
+s32 func_800623F0_main(Gfx **dl) {
+    u8 alpha;
+
+    if (D_800A26D4_main == 0) {
+        return 0;
+    }
+    if (D_800D0A3C_main == 0.0f) {
+        goto end;
+    }
+    alpha = 255.0f - D_800D51F4_main / D_800D0A3C_main * 255.0f;
+    gSPDisplayList((*dl)++, D_800A26D8_main);
+    gDPSetCombineMode((*dl)++, G_CC_MODULATEI_PRIM, G_CC_MODULATEI_PRIM);
+    gDPSetRenderMode((*dl)++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+    gDPSetPrimColor((*dl)++, 0, 0, 255, 255, 255, alpha);
+    func_80062884_main(dl, D_800D5550_main);
+    if (D_800D51F4_main >= D_800D0A3C_main) {
+    end:
+        if (D_800D5304_main == 0) {
+            HuMemMemoryFreePerm((void *)D_800A26D4_main);
+        }
+        D_800A26D4_main = 0;
+        return 0;
+    }
+    return 1;
+}
 
 s32 func_80062584_main(Gfx **dl) {
     gSPDisplayList((*dl)++, D_800A26D8_main);
