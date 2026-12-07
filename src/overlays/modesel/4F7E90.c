@@ -139,6 +139,9 @@ typedef struct ModeselObjC {
 
 extern ModeselObjC D_80110CF8_modesel[];
 
+void func_8010B790_modesel(s32, s32, s32, s32, f32);
+void func_8010B824_modesel(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
@@ -730,7 +733,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010AF90_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B6B0_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B75C_modesel);
+void func_8010B75C_modesel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
+    func_8010B790_modesel(arg0, arg1, arg2, arg3, arg4);
+    func_8010B824_modesel(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B790_modesel);
 
