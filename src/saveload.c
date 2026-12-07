@@ -49,7 +49,86 @@ void func_8004FCF0_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_8004FDC0_main);
+s32 func_80050CDC_main(void);
+s32 func_80050D84_main(void);
+void func_80050CFC_main(void);
+void SLCurBoxNoSet(u32 arg0);
+s32 InitEeprom(u8 *type);
+s32 func_8000C9C8_main(s8);
+extern s8 D_800A1E80_main;
+extern s16 D_800A1E82_main;
+extern u8 D_800D20EC_main;
+extern u16 D_800D09BE_main;
+extern u8 D_800D0450_main[];
+
+s32 func_8004FDC0_main(void) {
+    u8 type;
+    s32 i;
+    s32 ret;
+
+    for (i = 0; i < 4; i++) {
+        if (CheckControllerRead(i) == 1) {
+            break;
+        }
+    }
+    if (i == 4) {
+        D_800A1E80_main = 1;
+    }
+    if (D_800A1E82_main == 0) {
+        D_800A1E82_main = 1;
+        if (InitEeprom(&type) != 0) {
+            D_800BBAB0_main = 0;
+        } else {
+            D_800BBAB0_main = 1;
+        }
+    }
+    if (D_800BBAB0_main != 0) {
+        if (type == 1) {
+            D_800D20EC_main = 0x1F;
+        } else {
+            D_800D20EC_main = 0;
+        }
+        ret = func_80050CDC_main();
+        if (D_800D09BE_main != CalcChecksumEeprom(D_800D0450_main, 0, 0x16)) {
+            ret = 1;
+        }
+        if (ret != 0) {
+            memset(D_800D09A8_main, 0, 0x18);
+            D_800D09A8_main[1] = 0xFF;
+            D_800D09A8_main[0] &= ~1;
+            func_80050CFC_main();
+            D_800D20EC_main |= 8;
+        }
+        for (i = 0; i < 3; i++) {
+            SLCurBoxNoSet(i);
+            ret = func_80050800_main();
+            if (ret == 0 && func_80050D84_main() == 0) {
+                ret = 1;
+            }
+            if (GwCommon.unk_00 == 0) {
+                if (D_800D09A8_main[1] == i) {
+                    D_800D09A8_main[1] = 0xFF;
+                    func_80050CFC_main();
+                }
+            }
+            if (GwCommon.unk_00 != 0 && ((GwCommon.unk_00 != 0x91) | (ret != 0))) {
+                func_8000C9C8_main(i);
+                D_800D20EC_main |= 1 << i;
+            }
+        }
+        if (D_800D09A8_main[0] & 1) {
+            func_80000F30_main(1);
+        } else {
+            func_80000F30_main(0);
+        }
+    } else {
+        func_8004FCF0_main();
+        func_80000F30_main(0);
+        D_800D20EC_main = 0xFF;
+    }
+    GwSystem.minigame_index = 0;
+    return D_800D20EC_main;
+}
 
 void func_80050044_main(void) {
 }
@@ -232,8 +311,8 @@ s32 func_80050ABC_main(void) {
     return 0;
 }
 
-void func_80050CDC_main(void) {
-    ReadEepromCommonBuf(&D_800D09A8_main);
+s32 func_80050CDC_main(void) {
+    return ReadEepromCommonBuf(D_800D09A8_main);
 }
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_80050CFC_main);
