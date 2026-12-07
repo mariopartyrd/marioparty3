@@ -225,4 +225,12 @@ void func_800DC4E4_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC5CC_name_81);
+void func_800DC5CC_name_81(s32 player) {
+    UnkDiceRelated *dice = &D_800CDBD0_main[player];
+
+    if (dice->dice != NULL) {
+        dice->dice->trans.x = GwPlayer[player].player_obj->coords.x;
+        dice->dice->trans.y = GwPlayer[player].player_obj->coords.y + D_80105708_name_81;
+        dice->dice->trans.z = GwPlayer[player].player_obj->coords.z;
+    }
+}
