@@ -141,7 +141,16 @@ void func_8010669C_w10(void) {
     MBCameraSpeedSet(-1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801066E8_w10);
+void func_801066E8_w10(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        GW_PLAYER *player = MBPlayerGet(i);
+
+        player->color = 0;
+        player->stat &= ~2;
+    }
+}
 
 void func_80106730_w10(void) {
     s32 i;
