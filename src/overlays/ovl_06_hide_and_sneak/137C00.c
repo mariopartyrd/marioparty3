@@ -48,6 +48,9 @@ extern CoconutConkWork D_8010C7A0_hide_and_sneak[50];
 
 void func_80106738_hide_and_sneak(omObjData *);
 
+void func_8010AFA0_hide_and_sneak(omObjData *);
+extern omObjData *D_8010CE54_hide_and_sneak;
+
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
@@ -231,7 +234,10 @@ void func_8010AF98_hide_and_sneak(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010AFA0_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B0D0_hide_and_sneak);
+void func_8010B0D0_hide_and_sneak(void) {
+    D_8010CE54_hide_and_sneak = omAddObj(1000, 2, 1, -1, func_8010AFA0_hide_and_sneak);
+    omSetStatBit(D_8010CE54_hide_and_sneak, 0xA0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B118_hide_and_sneak);
 
