@@ -120,6 +120,11 @@ void func_800F4584_name_81(void *);
 void func_800F75EC_name_81(s32);
 extern s32 D_80114A30_duel10;
 
+typedef struct Duel10Actor {
+    /* 0x00 */ Object *obj;
+} Duel10Actor;
+void func_800EF800_name_81(Object *);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -478,7 +483,14 @@ void func_8010ED50_duel10(Duel10WindowArgs *args) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ED98_duel10);
+void func_8010ED98_duel10(Duel10Actor *actor) {
+    Object *obj = actor->obj;
+
+    obj->velocity.y = 4.0f;
+    obj->velocity.z = -0.6f;
+    func_800EF800_name_81(actor->obj);
+    func_800D90D0_name_81(actor->obj, -1, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EDF8_duel10);
 
