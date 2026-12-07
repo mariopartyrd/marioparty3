@@ -49,6 +49,10 @@ typedef union BowserTossColor {
     u32 rgba;
 } BowserTossColor;
 
+void func_8010A500_bowser_toss(omObjData *);
+extern u16 D_800EBE28_minigame;
+extern omObjData *D_800EC1C0_minigame[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80105C80_bowser_toss);
@@ -146,7 +150,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A17C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A2D4_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A4A8_bowser_toss);
+void func_8010A4A8_bowser_toss(void) {
+    omObjData *obj = omAddObj(32, 28, 0, -1, func_8010A500_bowser_toss);
+
+    D_800EC1C0_minigame[D_800EBE28_minigame++] = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A500_bowser_toss);
 
