@@ -173,7 +173,10 @@ void func_80106BD8_mgresultduel(omObjData *obj) {
     D_80109344_mgresultduel = func_80107654_mgresultduel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106C3C_mgresultduel);
+void func_80106C3C_mgresultduel(omObjData *obj) {
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[3]].unk02, 0, 30, 0);
+    D_80109344_mgresultduel = func_80106B68_mgresultduel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106CA0_mgresultduel);
 
