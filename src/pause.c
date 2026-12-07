@@ -277,7 +277,45 @@ s16 func_80045C64_main(u32 arg0, D_800B2350_main_Struct *arg1) {
 
 // https://decomp.me/scratch/TTLIZ
 void func_80045D38_main(omObjData *);
-INCLUDE_ASM("asm/nonmatchings/pause", func_80045D38_main);
+void func_8004AE00_main(s16 arg0, s16 arg1);
+
+void func_80045D38_main(omObjData *obj) {
+    s32 i;
+    s16 id;
+    u8 type;
+    s32 sfx;
+
+    for (i = 0; i < 8; i++) {
+        if (D_800B2350_main[i].unk00 < 0) {
+            continue;
+        }
+        if (D_800B2350_main[i].unk07 != 0) {
+            D_800B2350_main[i].unk07--;
+            continue;
+        }
+        type = D_800B2350_main[i].unk05;
+        if (type < 4) {
+            sfx = D_800B2350_main[i].unk00 + D_800B2350_main[i].unk06 + 1;
+            id = func_8004AC98_main(sfx, (s8)type);
+        } else {
+            sfx = D_800B2350_main[i].unk00 + D_800B2350_main[i].unk06 + 1;
+            id = func_8004AC5C_main(sfx, obj->work[0]);
+            obj->work[0]++;
+            if (obj->work[0] >= 4) {
+                obj->work[0] = 0;
+            }
+        }
+        if (id >= 0) {
+            if (D_800B2350_main[i].unk02 >= 0) {
+                func_8004AE00_main(id, D_800B2350_main[i].unk02);
+            }
+            if (D_800B2350_main[i].unk04 >= 0) {
+                func_8004AAD0_main(id, D_800B2350_main[i].unk04);
+            }
+        }
+        D_800B2350_main[i].unk00 = -1;
+    }
+}
 
 omObjData *func_80045ED0_main(u32 arg0) {
     return func_80045F48_main(arg0, -1, -1, -1);
