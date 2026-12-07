@@ -14,6 +14,13 @@ extern f32 D_8010A26C_water_whirled;
 
 void func_8010750C_water_whirled(s32, s32);
 
+typedef struct BoatTiltData {
+    /* 0x00 */ char unk00[0x90];
+    /* 0x90 */ Vec tilt;
+} BoatTiltData;
+void func_8010860C_water_whirled(Vec *, Vec *, Vec *, Vec *);
+void func_800202FC_main(Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80105D64_water_whirled);
@@ -81,7 +88,41 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80107F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010860C_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801086A0_water_whirled);
+void func_801086A0_water_whirled(omObjData *obj, f32 x, f32 z) {
+    Vec center;
+    Vec front;
+    Vec side;
+    Vec normal;
+    BoatTiltData *data;
+
+    center.x = x;
+    center.y = func_801061E4_water_whirled(x, z);
+    center.z = z;
+    front.x = x + sindf(0.0f) * 10.0f;
+    front.z = z + cosdf(0.0f) * 10.0f;
+    front.y = func_801061E4_water_whirled(front.x, front.z);
+    side.x = x + sindf(90.0f) * 10.0f;
+    side.z = z + cosdf(90.0f) * 10.0f;
+    side.y = func_801061E4_water_whirled(side.x, side.z);
+    func_8010860C_water_whirled(&center, &front, &side, &normal);
+    normal.y = 0.0f;
+    func_800202FC_main(&normal);
+    data = obj->data;
+    normal.x *= 5.0f;
+    normal.z *= 20.0f;
+    if (data->tilt.x < normal.x) {
+        data->tilt.x += 1.0f;
+    } else if (normal.x < data->tilt.x) {
+        data->tilt.x -= 1.0f;
+    }
+    if (data->tilt.z < normal.z) {
+        data->tilt.z += 1.0f;
+    } else if (normal.z < data->tilt.z) {
+        data->tilt.z -= 1.0f;
+    }
+    obj->rot.x = data->tilt.x;
+    obj->rot.z = data->tilt.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80108898_water_whirled);
 
