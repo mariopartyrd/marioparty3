@@ -405,7 +405,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106910_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801069B0_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106A38_modesel);
+void func_80106A38_modesel(s32 index, s32 motion, s16 attr) {
+    s16 model = func_8010648C_modesel(index);
+    s16 motionId = func_801064B0_modesel(motion);
+
+    func_8001F304_main(model, motionId);
+    func_8001C814_main(model, -1, attr);
+}
 
 void func_80106AA8_modesel(s32 fileId) {
     D_80110990_modesel = func_8000B838_main(fileId);
