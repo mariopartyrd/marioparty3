@@ -22,6 +22,8 @@ typedef struct RouletteParams {
     /* 0x1C */ f32 unk_1C;
 } RouletteParams;
 
+void func_80109D14_game_guys_roulette(void);
+
 void func_801059A0_game_guys_roulette(void) {
     func_80105C40_game_guys_roulette();
 }
@@ -178,7 +180,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801088B0_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108998_game_guys_roulette);
+void func_80108998_game_guys_roulette(void) {
+    if (WipeStatGet() == 0) {
+        osViBlack(0);
+        func_80109D14_game_guys_roulette();
+        GMesClose();
+        func_8005F524_main();
+        func_800557A0_main();
+        omOvlReturnEx(1);
+    }
+}
 
 void func_801089EC_game_guys_roulette(omObjData *arg0) {
     if (D_800D530C_main == 1) {
