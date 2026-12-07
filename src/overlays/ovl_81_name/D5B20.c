@@ -78,6 +78,13 @@ typedef struct ObjBobArgs {
 
 void func_800EFEC8_name_81(s32, s32, s32, s32);
 
+typedef struct Name81Slot {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+} Name81Slot;
+extern Name81Slot D_80105564_name_81[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -219,7 +226,14 @@ void func_800EF800_name_81(Object *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF840_name_81);
+void func_800EF840_name_81(void) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        D_80105564_name_81[i].unk00 = 0;
+        D_80105564_name_81[i].unk04 = 0;
+    }
+}
 
 void func_800EF880_name_81(void) {
     UnkBoard *temp_s1;
