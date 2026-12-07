@@ -51,6 +51,8 @@ typedef struct BroadsideExitWork {
     /* 0x04 */ s8 state;
 } BroadsideExitWork;
 
+void func_8010A158_baby_bowser_broadside(s32);
+
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
 }
@@ -111,7 +113,16 @@ void func_80107600_baby_bowser_broadside(omObjData *obj) {
     func_800E4E30_minigame(obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80107630_baby_bowser_broadside);
+void func_80107630_baby_bowser_broadside(void) {
+    Center.x = 0.0f;
+    Center.y = 215.0f;
+    Center.z = -144.0f;
+    CRot.x = 322.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    CZoom = 2410.0f;
+    func_8010A158_baby_bowser_broadside(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801076AC_baby_bowser_broadside);
 
