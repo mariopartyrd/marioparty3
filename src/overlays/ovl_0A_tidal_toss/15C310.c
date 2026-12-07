@@ -8,6 +8,17 @@ extern f32 D_8010B058_tidal_toss[4][4];
 extern f32 D_8010B098_tidal_toss[4][4];
 void func_80105C80_tidal_toss(f32 (*)[4], f32 (*)[4]);
 
+typedef struct TidalTossWork {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05[0xAF];
+} TidalTossWork; // sizeof 0xB4
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E1404_minigame(omObjData *, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801059A0_tidal_toss);
 
 void func_80105B04_tidal_toss(omObjData *obj) {
@@ -44,7 +55,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010600C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106104_tidal_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106480_tidal_toss);
+void func_80106480_tidal_toss(omObjData *obj) {
+    TidalTossWork *work = HuMemAllocTag(sizeof(TidalTossWork), 0x7918);
+
+    obj->data = work;
+    memset(work, 0, sizeof(TidalTossWork));
+    work->unk03 = 1;
+    work->unk04 = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 5.0f);
+    func_800E1310_minigame(obj, 10.0f);
+    func_800E1404_minigame(obj, 20.0f, 345.0f);
+    obj->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106514_tidal_toss);
 
