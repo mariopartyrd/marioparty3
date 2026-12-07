@@ -111,6 +111,8 @@ typedef struct MsetupPosWork {
     /* 0x3A */ s16 count;
 } MsetupPosWork;
 
+s32 func_8005B68C_main(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -147,7 +149,11 @@ void func_8010B998_msetup(void) {
     func_8005D294_main(D_8011A890_msetup);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B9B8_msetup);
+void func_8010B9B8_msetup(s32 mask, s32 value) {
+    while ((~func_8005B68C_main(D_8011A890_msetup) & mask) == value) {
+        HuPrcVSleep();
+    }
+}
 
 void func_8010BA10_msetup(s32 arg0, s32 arg1) {
     func_8005B63C_main(D_8011A890_msetup, arg0, arg1);
