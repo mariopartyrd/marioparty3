@@ -222,6 +222,13 @@ extern Unk3 *D_8011E04C_w04;
 s32 MBCameraStopCheck(void);
 Unk3 *func_800E210C_shared_board(s16 arg0, s16 arg1, u8 arg2);
 
+extern Unk3 *D_8011E040_w04;
+extern Unk3 *D_8011E044_w04;
+extern Unk3 *D_8011E050_w04;
+extern Unk3 *D_8011E048_w04;
+extern Unk3 *D_8011E04C_w04;
+void MBHelpWinKill(Unk3 *arg0);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -423,7 +430,15 @@ void func_80106B94_w04(void) {
     D_800D51F8_main = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80106C64_w04);
+void func_80106C64_w04(void) {
+    mbCameraBtnF = 0;
+    D_800D51F8_main = 0;
+    MBHelpWinKill(D_8011E040_w04);
+    MBHelpWinKill(D_8011E044_w04);
+    MBHelpWinKill(D_8011E050_w04);
+    MBHelpWinKill(D_8011E048_w04);
+    MBHelpWinKill(D_8011E04C_w04);
+}
 
 s32 func_80106CC4_w04(u8 *arg0) {
     s32 var_s2 = 0;
