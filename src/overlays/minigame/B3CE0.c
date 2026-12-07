@@ -176,7 +176,16 @@ void func_800E1370_minigame(omObjData *obj, u8 flags, f32 value) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E139C_minigame);
+void func_800E139C_minigame(omObjData *obj, s32 a, s32 b, f32 x, f32 y, f32 z) {
+    MinigameE13CCWork *work = obj->data;
+
+    work->flags |= 8;
+    work->unk14 = a;
+    work->unkA0 = b;
+    work->unkA4.x = x;
+    work->unkA4.y = y;
+    work->unkA4.z = z;
+}
 
 void func_800E13CC_minigame(omObjData *obj, s32 a, s32 b, s32 c, f32 x, f32 y, f32 z) {
     MinigameE13CCWork *work = obj->data;
