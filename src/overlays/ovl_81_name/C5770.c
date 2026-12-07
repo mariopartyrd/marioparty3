@@ -19,6 +19,16 @@ void func_800E03F0_name_81(void);
 extern s8 D_80102BD4_name_81;
 void func_800E0E70_name_81(s32, s32, s32, s32);
 
+typedef struct NameDF1B0Entry {
+    /* 0x00 */ s16 id;
+    /* 0x02 */ char unk02[8];
+} NameDF1B0Entry; // sizeof 0xA
+extern NameDF1B0Entry D_80102B70_name_81[5];
+extern s16 D_80102BB0_name_81;
+extern s16 D_80102BB2_name_81;
+extern s16 D_80102BB4_name_81;
+extern s16 D_80102BB6_name_81;
+
 void func_800DD9A0_name_81(void) {
     if ((u32)D_800D2094_main >= (u32)(D_80100F38_name_81 + 4)) {
         HuAudFXPlay(0x104);
@@ -32,7 +42,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DE4D0_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DF154_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DF1B0_name_81);
+void func_800DF1B0_name_81(void) {
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        D_80102B70_name_81[i].id = -1;
+    }
+    D_80102BA4_name_81 = 0;
+    D_80102BB2_name_81 = -1;
+    D_80102BB0_name_81 = -1;
+    D_80102BB6_name_81 = -1;
+    D_80102BB4_name_81 = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DF210_name_81);
 
