@@ -53,6 +53,10 @@ typedef struct OpSwirlWork {
 void func_80013390_main(s16, s32, s32, void (*)(s16));
 void func_80105E38_opdueltutorial(s16);
 
+void func_801062E0_opdueltutorial(void);
+void func_80106BF0_opdueltutorial(void);
+extern u16 D_800D530C_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801059A0_opdueltutorial);
 
 s16 func_80105B54_opdueltutorial(s32 arg0, s32 arg1) {
@@ -176,7 +180,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_8010686C_opd
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80106BF0_opdueltutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80108774_opdueltutorial);
+void func_80108774_opdueltutorial(void) {
+    func_801062E0_opdueltutorial();
+    func_80106BF0_opdueltutorial();
+    D_800D530C_main = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_801087B4_opdueltutorial(void) {
     if (WipeStatGet() == 0) {
