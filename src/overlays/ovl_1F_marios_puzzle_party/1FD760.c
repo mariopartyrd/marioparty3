@@ -33,7 +33,13 @@ void func_8010FF78_marios_puzzle_party(s32 id, s32 arg1, s32 arg2) {
     entry->unk04 = arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_8010FFBC_marios_puzzle_party);
+void func_8010FFBC_marios_puzzle_party(s32 id, s32 arg1, s32 arg2) {
+    MppPieceEntry *entries = D_801168B0_marios_puzzle_party[(s16)id >> 10].entries;
+    MppPieceEntry *entry = &entries[id & 0x3FF];
+
+    entry->unk08 = arg1;
+    entry->unk0C = arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_80110000_marios_puzzle_party);
 
