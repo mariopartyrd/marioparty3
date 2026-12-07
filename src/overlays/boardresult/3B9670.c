@@ -42,6 +42,14 @@ void func_80007EC0_main(s32);
 extern omObjData *D_8010EAF4_boardresult;
 f32 sindf(f32);
 
+typedef struct BoardResultSprSlot {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 group;
+} BoardResultSprSlot;
+extern omObjData *D_8010E8EC_boardresult[];
+extern BoardResultSprSlot D_8010EB88_boardresult[];
+extern s16 D_8010EB9A_boardresult;
+
 void func_801059A0_boardresult(void) {
     s32 i;
     u32 j;
@@ -136,7 +144,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80107598_boardr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_801076A0_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80107AB4_boardresult);
+void func_80107AB4_boardresult(void) {
+    s32 i = 0;
+    omObjData **objs = D_8010E8EC_boardresult;
+    BoardResultSprSlot *slots = D_8010EB88_boardresult;
+
+    for (; i < 4; i++) {
+        if (objs[i] != NULL) {
+            omDelObj(objs[i]);
+            objs[i] = NULL;
+        }
+        HuSprGrpKill(slots[i].group);
+    }
+    HuSprKill(D_8010EB9A_boardresult);
+    HuPrcVSleep();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80107B50_boardresult);
 
