@@ -641,7 +641,20 @@ s32 func_80108834_filesel(void) {
     return total;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80108878_filesel);
+void func_80108878_filesel(void) {
+    s32 result = func_80108834_filesel();
+
+    if (result == 1 || result == 2) {
+        func_80106168_filesel(2, 1, 0);
+    } else {
+        func_80106168_filesel(2, 0, 0);
+    }
+    if (result != 0) {
+        func_80106168_filesel(3, 1, 0);
+    } else {
+        func_80106168_filesel(3, 0, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801088DC_filesel);
 
