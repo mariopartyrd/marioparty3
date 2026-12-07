@@ -297,6 +297,15 @@ extern GW_PLAYER GwPlayer[5]; // 5 players due to remnants of mp2's bowser bomb
 extern GW_SYSTEM GwSystem;
 extern s16 mbCameraBtnF;
 
+extern Unk3 *D_80120790_w05;
+extern Unk3 *D_80120794_w05;
+extern Unk3 *D_801207A0_w05;
+extern Unk3 *D_80120798_w05;
+extern Unk3 *D_8012079C_w05;
+s32 MBCameraStopCheck(void);
+Unk3 *func_800E210C_shared_board(s16 arg0, s16 arg1, u8 arg2);
+extern s16 mbCameraBtnF;
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -481,7 +490,20 @@ void func_80106B38_w05(void) {
     mbItemBtnF = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106B94_w05);
+void func_80106B94_w05(void) {
+    while (MBCameraStopCheck() != 0) {
+        HuPrcVSleep();
+    }
+    HuPrcVSleep();
+    D_80120790_w05 = func_800E210C_shared_board(0, 0x92, 1);
+    D_80120794_w05 = func_800E210C_shared_board(1, 0xA0, 1);
+    D_801207A0_w05 = func_800E210C_shared_board(0xD, 0xAE, 1);
+    D_80120798_w05 = func_800E210C_shared_board(3, 0xBC, 1);
+    D_8012079C_w05 = func_800E210C_shared_board(0xB, 0xCA, 1);
+    HuPrcSleep(3);
+    mbCameraBtnF = 1;
+    D_800D51F8_main = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106C64_w05);
 
