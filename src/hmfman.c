@@ -695,7 +695,25 @@ void func_8001F154_main(HmfModel *model) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F1FC_main);
+s32 func_8001F1FC_main(void *data, s32 flags) {
+    s16 ret;
+
+    if (((u8 *)data)[0] != 'M' || ((u8 *)data)[1] != 'T' || ((u8 *)data)[2] != 'N' || ((u8 *)data)[3] != 'X') {
+        D_800D5204_main = 0x2810;
+        D_800CDD6A_main = 0x2811;
+        D_800CB8C0_main.unk0E = 0x2810;
+        Hmfload(&D_800CB8C0_main, data, (s16)flags);
+        ret = func_8002D2D8_main(data, &D_800CB8C0_main);
+        HuMemFreeAllWithTag(D_800D5204_main);
+        HuMemFreeAllWithTag(D_800CDD6A_main);
+    } else {
+        ret = func_8002D3AC_main(data);
+    }
+    if (flags & 8) {
+        gFreeFunc(data);
+    }
+    return ret;
+}
 
 void func_8001F304_main(s16 arg0, s16 arg1) {
     HmfModel *temp_v0;
