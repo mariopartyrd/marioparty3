@@ -614,7 +614,10 @@ void func_80110298_option(s32 index) {
     D_80114EF0_option[index] = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801102F0_option);
+void func_801102F0_option(s32 index, s32 sprite) {
+    D_801147F0_option[index].unk_00 = InitEspriteSlot(D_80114EF0_option[(s16)sprite], 0, 0);
+    func_8011053C_option(index, 160, 120);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110358_option);
 
