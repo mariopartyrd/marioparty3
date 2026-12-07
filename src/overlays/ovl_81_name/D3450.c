@@ -57,6 +57,8 @@ void func_800EC548_name_81(s16, Vec *, Vec *, Vec *, Vec *);
 
 void func_800EF7C8_name_81(Object *, f32, f32);
 
+s16 MBDMasuLinkMasuIdGet(u16, u16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB680_name_81);
 
 void func_800EB6C4_name_81(s16 playerNo, s16 spaceIdx) {
@@ -373,7 +375,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ED7EC_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ED9C4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EDA38_name_81);
+void func_800EDA38_name_81(void) {
+    Vec start;
+    Vec mid;
+    Vec end;
+    Vec from;
+    Vec to;
+    Vec dir;
+    f32 *args = HuPrcCurrentGet()->user_data;
+    s16 player = args[0];
+    f32 speed = args[1];
+    GW_PLAYER *gwPlayer = MBDGetPlayerStruct(player);
+    Process *proc;
+    Object *partner;
+    f32 angle;
+
+    func_800EC548_name_81(player, &start, &mid, &end, &dir);
+    func_800EB680_name_81(player, MBDMasuLinkMasuIdGet(gwPlayer->blink, gwPlayer->bidx), &end);
+    proc = HuPrcCurrentGet();
+    partner = MBDGetPlayerPartnerRef(player, 1);
+    func_800EB708_name_81(&end, &start, &dir);
+    angle = func_800D76D0_name_81(&dir) + 180.0f;
+    to.x = sindf(angle) * 12.0f + start.x;
+    to.z = cosdf(angle) * 12.0f + start.z;
+    to.y = start.y;
+    HuVecCopy3F(&from, &partner->coords);
+    HuVecCopy3F(&partner->rot, &dir);
+    HuPrcChildLink(proc, func_800EC1E4_name_81(&from, &to, &partner->coords, speed));
+    HuPrcChildWait();
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EDBEC_name_81);
 
