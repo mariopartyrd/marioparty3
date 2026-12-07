@@ -113,6 +113,11 @@ typedef struct MsetupPosWork {
 
 s32 func_8005B68C_main(s16);
 
+typedef struct MSetupE00CWork {
+    /* 0x00 */ char unk00[0x3A];
+    /* 0x3A */ s16 value;
+} MSetupE00CWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -258,7 +263,19 @@ void func_8010DDD8_msetup(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010DE38_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010E00C_msetup);
+s16 func_8010E00C_msetup(omObjData *obj, s16 value) {
+    MSetupE00CWork *work;
+
+    if (obj == NULL) {
+        return 0;
+    }
+    work = obj->data;
+    if (value >= 5) {
+        value = 4;
+    }
+    work->value = value;
+    return value;
+}
 
 void func_8010E044_msetup(omObjData *obj, s16 index, s16 value, f32 x, f32 y, f32 z) {
     MsetupPosWork *work;
