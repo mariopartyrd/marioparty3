@@ -99,6 +99,12 @@ extern s32 D_80101260_name_81[];
 u8 func_80017AD8_main(s32);
 void func_80017954_main(s16, s16, s16, s16);
 
+typedef struct NameF1340Args {
+    /* 0x00 */ s32 arg0;
+    /* 0x04 */ s16 arg2;
+} NameF1340Args;
+void func_800F0FE8_name_81(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -486,7 +492,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0EA8_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0FE8_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F1340_name_81);
+Process *func_800F1340_name_81(s32 arg0, s32 arg1, s32 arg2) {
+    Process *process = omAddPrcObj(func_800F0FE8_name_81, 0x1005, 0, 0x40);
+    NameF1340Args *args = HuMemMemoryAlloc(process->heap, sizeof(NameF1340Args));
+
+    process->user_data = args;
+    args->arg0 = arg0;
+    args->arg2 = arg2;
+    D_8010124C_name_81 = arg1;
+    return process;
+}
 
 void func_800F13C0_name_81(Process *arg0) {
     if (D_8010124C_name_81 != 0) {
