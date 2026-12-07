@@ -54,6 +54,11 @@ extern void *D_800C9530_main[];
 
 void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, s32, s32);
 
+void func_800E18D8_minigame(void);
+extern u16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+void func_80107A4C_fowl_play(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80105BEC_fowl_play);
@@ -91,7 +96,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010724C_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801075B0_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801079B0_fowl_play);
+void func_801079B0_fowl_play(void) {
+    s32 i;
+
+    func_800E18D8_minigame();
+    func_800E19F0_minigame(1);
+    D_800EC280_minigame = 0;
+    for (i = 0; i < 2; i++) {
+        D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(2, 15, 50, -1, func_80107A4C_fowl_play);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", D_8010ED88_fowl_play);
 
