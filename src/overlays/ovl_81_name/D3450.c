@@ -276,7 +276,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECE38_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECF1C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ED118_name_81);
+void func_800ED118_name_81(s32 playerIndex, Vec *frontDir, Vec *backDir) {
+    Vec start;
+    Vec mid;
+    Vec end;
+    Vec dir;
+    GW_PLAYER *player = MBDGetPlayerStruct(playerIndex);
+    s16 playerNo = playerIndex;
+
+    func_800EC548_name_81(playerNo, &start, &mid, &end, &dir);
+    func_800EB680_name_81(playerNo, MBDMasuLinkMasuIdGet(player->blink, player->bidx), &end);
+    if (!(player->rev & 4)) {
+        func_800EB708_name_81(&start, &mid, frontDir);
+        func_800EB708_name_81(&end, &start, backDir);
+    } else {
+        func_800EB708_name_81(&start, &end, frontDir);
+        func_800EB708_name_81(&mid, &start, backDir);
+    }
+}
 
 void func_800ED214_name_81(s32 playerIndex) {
     Vec sp10;
