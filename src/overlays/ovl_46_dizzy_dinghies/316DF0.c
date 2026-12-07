@@ -83,7 +83,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801085F4_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108E30_dizzy_dinghies);
+void func_80108E30_dizzy_dinghies(Vec *a, Vec *b, Vec *c, Vec *out) {
+    f32 abx = b->x - a->x;
+    f32 aby = b->y - a->y;
+    f32 abz = b->z - a->z;
+    f32 acx = c->x - a->x;
+    f32 acy = c->y - a->y;
+    f32 acz = c->z - a->z;
+
+    out->x = aby * acz - abz * acy;
+    out->y = abz * acx - abx * acz;
+    out->z = abx * acy - aby * acx;
+    func_800202FC_main(out);
+}
 
 void func_80108EC4_dizzy_dinghies(omObjData *obj, f32 x, f32 z) {
     Vec center;
