@@ -33,6 +33,9 @@ extern MotionLinkWork *D_800D1714_main;
 extern s16 D_80108E3C_duelresult2;
 void func_80032FC0_main(s16, s32, s32);
 
+extern void *D_80108DB4_duelresult2[3];
+extern void *D_80108C30_duelresult2;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801059A0_duelresult2);
 
 s16 func_80105A8C_duelresult2(s16 model, s32 dataNum, char *name) {
@@ -78,7 +81,17 @@ s16 func_80105C68_duelresult2(s32 dirAndFile) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80105CB0_duelresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80106848_duelresult2);
+void func_80106848_duelresult2(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        func_800F4584_name_81(D_80108DB4_duelresult2[i]);
+    }
+    func_800F4584_name_81(D_80108DB4_duelresult2[2]);
+    if (D_80108C30_duelresult2 != NULL) {
+        func_800F4584_name_81(D_80108C30_duelresult2);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801068BC_duelresult2);
 
