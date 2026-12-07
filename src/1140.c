@@ -237,7 +237,7 @@ typedef struct {
 } UnkAudioEntry; // size: 0xFC
 
 typedef struct {
-    /* 0x00 */ char unk00[4];
+    /* 0x00 */ void *unk00;
     /* 0x04 */ u8 *unk04;
     /* 0x08 */ UnkAudioEntry *unk08;
     /* 0x0C */ u8 **unk0C;
@@ -1196,7 +1196,75 @@ void func_800068B8_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80006A8C_main);
+typedef struct {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ char unk10[0x44];
+    /* 0x54 */ s32 unk54;
+    /* 0x58 */ s32 unk58;
+    /* 0x5C */ char unk5C[0x10];
+    /* 0x6C */ UnkAudioTblHeader *unk6C;
+} UnkAudioInit;
+
+typedef struct {
+    /* 0x00 */ s32 maxSounds;
+    /* 0x04 */ s32 maxEvents;
+    /* 0x08 */ void *heap;
+} UnkAudioSndpConfig;
+
+void func_8006D3D0_main(void *sndp, UnkAudioSndpConfig *c);
+
+s32 func_80006A8C_main(void *arg0, void *heap, s32 count, s8 arg3) {
+    UnkAudioInit *init = arg0;
+    UnkAudioTblHeader *hdr = init->unk6C;
+    UnkAudioSndpConfig c;
+    s32 size;
+
+    if (count == 0) {
+        D_800A97BC_main = NULL;
+        return 0;
+    }
+    if ((D_800A97BC_main = func_800010B8_main(0x458)) == NULL) {
+        return 1;
+    }
+    bzero(D_800A97BC_main, 0x458);
+    func_80000FE4_main((s32)hdr, init->unk0C + 0x40, 0x34, 0);
+    if (func_80003CB8_main(init->unk0C, hdr) != 0) {
+        return 2;
+    }
+    if (func_80003DF4_main((u8 *)init->unk0C, hdr) != 0) {
+        return 3;
+    }
+    if (func_80003EE4_main((u8 *)init->unk0C, hdr) != 0) {
+        return 4;
+    }
+    size = init->unk54 * sizeof(UnkAudioEntry);
+    if ((D_800A97BC_main->unk08 = func_800010B8_main(size)) == NULL) {
+        return 5;
+    }
+    bzero(D_800A97BC_main->unk08, size);
+    c.maxSounds = init->unk54;
+    c.maxEvents = init->unk58;
+    c.heap = heap;
+    if ((D_800A97BC_main->unk00 = func_800010B8_main(0x54)) == NULL) {
+        return 6;
+    }
+    func_8006D3D0_main(D_800A97BC_main->unk00, &c);
+    D_800A97BC_main->unk14 = init->unk54;
+    D_800A97BC_main->unk28 = count;
+    D_800A97BC_main->unk2F[1] = arg3;
+    D_800A97BC_main->unk2D = 0x40;
+    D_800A97BC_main->unk2F[0] = D_800A97BC_main->unk31 = D_800A97BC_main->unk32 = D_800A97BC_main->unk2C = 0x7F;
+    D_800A97BC_main->unk43C = 50.0f;
+    D_800A97BC_main->unk440 = 500.0f;
+    D_800A97BC_main->unk44E = 10;
+    D_800A97BC_main->unk450 = 1224.0f;
+    D_800A97BC_main->unk454 = 1.0f;
+    for (size = 0; size < D_800A97BC_main->unk14; size++) {
+        D_800A97BC_main->unk08[size].unk0C = -1;
+    }
+    return 0;
+}
 
 void func_80006CD4_main(s32 voiceSlot, s32 cmdType, s32 cmdArg) {
     u32 temp_s3;
