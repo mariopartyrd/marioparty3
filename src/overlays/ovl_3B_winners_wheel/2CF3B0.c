@@ -26,6 +26,8 @@ typedef struct WinnersWheelWork {
     /* 0x00 */ u32 flags;
 } WinnersWheelWork;
 
+extern s16 D_8010A488_winners_wheel;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
@@ -161,7 +163,13 @@ void func_80109B90_winners_wheel(void) {
     *flags |= 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109BAC_winners_wheel);
+void func_80109BAC_winners_wheel(void) {
+    s32 *flags;
+
+    D_8010A488_winners_wheel = func_8000CED8_main(0xB0004, 0x6A9);
+    flags = D_8010A4A8_winners_wheel->data;
+    *flags |= 2;
+}
 
 void func_80109BF0_winners_wheel(void) {
     omAddPrcObj(func_80109C1C_winners_wheel, 80, 0, 0);
