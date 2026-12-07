@@ -184,6 +184,7 @@ build/src/2.0L/io/siacs.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/piacs.c.o: OPTFLAGS = -O2
 build/src/6E840.c.o: OPTFLAGS = -O2
 build/src/6F470.c.o: OPTFLAGS = -O2
+build/src/6FA30.c.o: OPTFLAGS = -O2
 build/src/6B050.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/contpfs.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonmem.c.o: OPTFLAGS = -O2
