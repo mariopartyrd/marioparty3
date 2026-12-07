@@ -1,6 +1,10 @@
 #include "common.h"
 #include "mallocblock.h"
 
+extern s32 D_80116100_marios_puzzle_party;
+extern s32 D_80116168_marios_puzzle_party[];
+extern Process *D_801163D8_marios_puzzle_party[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801059A0_marios_puzzle_party);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80105C98_marios_puzzle_party);
@@ -101,7 +105,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010ECD8_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010EEB0_marios_puzzle_party);
+void func_8010EEB0_marios_puzzle_party(void) {
+    s32 i;
+
+    for (i = 0; i < D_80116100_marios_puzzle_party; i++) {
+        if (D_80116168_marios_puzzle_party[i] == 0) {
+            omDelPrcObj(D_801163D8_marios_puzzle_party[i]);
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", D_801102B4_marios_puzzle_party);
 
