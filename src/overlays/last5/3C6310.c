@@ -13,6 +13,10 @@ void func_800F4730_shared_board(void);
 
 void func_80105F9C_last5(void);
 
+extern s32 D_801074F0_last5[];
+extern s32 D_80107568_last5[];
+void MBStatusPosSet(s32, s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801059A0_last5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105A68_last5);
@@ -30,7 +34,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105CD4_last5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105DEC_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105F9C_last5);
+void func_80105F9C_last5(void) {
+    s32 angle = 0;
+    s32 player = *(s32 *)HuPrcCurrentGet()->user_data;
+
+    do {
+        MBStatusPosSet(D_80107568_last5[player], 30, sindf(angle) * 250.0f - (241 - D_801074F0_last5[player]));
+        angle += 5;
+        HuPrcVSleep();
+    } while (angle < 110);
+    MBStatusPosSet(D_80107568_last5[player], 30, D_801074F0_last5[player]);
+    omDelPrcObj(NULL);
+}
 
 Process *func_801060A4_last5(s32 arg0) {
     Process *process;
