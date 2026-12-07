@@ -61,6 +61,9 @@ extern Vec D_8010D480_inst;
 
 void func_8010986C_inst(omObjData *);
 
+s8 func_8010B10C_inst(void);
+void func_801079CC_inst(omObjData *);
+
 void func_801059A0_inst(void) {
     void (*procFunc)(void) = NULL;
     s16 var_a1 = 0;
@@ -242,7 +245,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107308_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107470_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107938_inst);
+void func_80107938_inst(omObjData *obj) {
+    if (func_8010B10C_inst() == 1) {
+        func_8001C814_main(obj->model[1], 1, 0);
+        func_8001C814_main(obj->model[2], 1, 0);
+        func_8001C258_main(obj->model[1], 4, 0);
+        func_8001C258_main(obj->model[2], 4, 0);
+        D_8010DDDC_inst = (void *)func_801079CC_inst;
+    }
+}
 
 void func_801079CC_inst(omObjData *obj) {
     func_8001C814_main(obj->model[3], 1, 0);
