@@ -73,7 +73,7 @@ extern u16 D_800D05A0_main[][128];
 extern s32 D_800D10F4_main;
 extern s32 D_800D1F70_main;
 extern s32 D_800D1FE8_main;
-extern s8 D_800D2008_main;
+extern u8 D_800D2008_main;
 extern s8 HmfPauseF;
 extern s16 D_800D20EE_main;
 extern u16 D_800D5204_main;
@@ -683,7 +683,34 @@ INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001E65C_main);
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001E888_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001EBC0_main);
+void func_8001EBC0_main(s16 arg0, s32 arg1, u8 r, u8 g, u8 b, u8 reset) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    Vtx_t *src;
+    Vtx_t *dst;
+    s16 i;
+    s16 n;
+
+    if (hmf == NULL) {
+        return;
+    }
+    if (reset) {
+        src = hmf->unk40;
+        dst = &hmf->unk44[D_800D2008_main]->v;
+        n = (u16)hmf->unk18;
+        for (i = 0; i < n; i++) {
+            *dst++ = *src++;
+        }
+    }
+    i = func_8002C834_main(hmf, arg1);
+    n = (u16)hmf->unk60[i].unk2A;
+    src = &hmf->unk44[D_800D2008_main][hmf->unk60[i].unk28].v;
+    for (i = 0; i < n; i++) {
+        src->cn[0] = r;
+        src->cn[1] = g;
+        src->cn[2] = b;
+        src++;
+    }
+}
 
 void func_8001ED54_main(s16 arg0) {
     HmfData *hmf = HmfModelData[arg0].hmf;
