@@ -85,9 +85,16 @@ typedef struct MinigameE23E0Work {
     /* 0x74 */ s32 unk74[6];
 } MinigameE23E0Work;
 
+void func_8001F450_main(s16, s16, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E123C_minigame);
+void func_800E123C_minigame(omObjData *obj, u16 index, s32 dataNum, s32 attr, f32 speed) {
+    s16 model = func_8000B108_main(dataNum, attr);
+
+    obj->model[index] = model;
+    func_8001F450_main(obj->model[0], model, speed);
+}
 
 void func_800E12B0_minigame(omObjData *obj, f32 value) {
     MinigameE12B0Work *work = obj->data;
