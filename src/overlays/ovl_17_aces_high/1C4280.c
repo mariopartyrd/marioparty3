@@ -4,6 +4,14 @@ extern s32 D_8010DE5C_aces_high;
 extern u16 D_8010DE88_aces_high;
 extern s16 D_8010DE96_aces_high;
 
+typedef struct AcesHighPlaneData {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 camera;
+} AcesHighPlaneData;
+extern Vec D_8010DEA8_aces_high;
+extern Vec D_8010DEB4_aces_high;
+extern Vec D_8010DEC0_aces_high;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80105E44_aces_high);
@@ -74,7 +82,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B224_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B26C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B4BC_aces_high);
+void func_8010B4BC_aces_high(omObjData *obj) {
+    omObjData *plane = (omObjData *)obj->work[1];
+    AcesHighPlaneData *data = plane->data;
+    f32 rx;
+    f32 ry;
+
+    D_8010DEB4_aces_high.x = sindf(plane->rot.y) * 30.0f + plane->trans.x;
+    D_8010DEB4_aces_high.z = cosdf(plane->rot.y) * 30.0f + plane->trans.z;
+    D_8010DEB4_aces_high.y = plane->trans.y + 100.0f;
+    CRotM[data->camera].y = atan2df(plane->trans.x - D_8010DEA8_aces_high.x, plane->trans.z - D_8010DEA8_aces_high.z);
+    rx = CRotM[data->camera].x;
+    ry = CRotM[data->camera].y;
+    D_8010DEC0_aces_high.x = sindf(ry) * sindf(rx);
+    D_8010DEC0_aces_high.y = cosdf(rx);
+    D_8010DEC0_aces_high.z = cosdf(ry) * sindf(rx);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B618_aces_high);
 
