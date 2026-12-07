@@ -27,6 +27,9 @@ extern f32 D_80105128_name_81[8];
 
 extern s32 D_80105378_name_81[19];
 
+extern s16 D_80105150_name_81[];
+extern s16 D_8010534E_name_81;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9468_name_81);
@@ -228,7 +231,14 @@ s32 func_800EA6A4_name_81(void) {
     return GwSystem.current_space_index;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA6B0_name_81);
+void func_800EA6B0_name_81(s16 *list) {
+    s32 count;
+
+    for (count = 0; *list != -1; list++, count++) {
+        D_80105150_name_81[count] = *list;
+    }
+    D_8010534E_name_81 = count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA708_name_81);
 
