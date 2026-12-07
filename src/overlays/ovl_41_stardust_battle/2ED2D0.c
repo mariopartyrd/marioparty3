@@ -423,7 +423,18 @@ void func_8010E46C_stardust_battle(s16 index, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E4C8_stardust_battle);
+void func_8010E4C8_stardust_battle(s16 index, f32 x, f32 y, f32 z) {
+    StardustEffect *effect;
+
+    if (index < D_80114B2C_stardust_battle->count) {
+        effect = &D_80114B2C_stardust_battle->entries[index];
+        if (effect->active != 0) {
+            effect->vel.x = x;
+            effect->vel.y = y;
+            effect->vel.z = z;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E524_stardust_battle);
 
