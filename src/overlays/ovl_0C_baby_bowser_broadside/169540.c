@@ -28,6 +28,11 @@ typedef struct BabyBowserBroadsideBuf {
 
 extern BabyBowserBroadsideBuf *D_80110014_baby_bowser_broadside;
 
+typedef struct BroadsideEntry24 {
+    /* 0x00 */ char unk00[0x24];
+} BroadsideEntry24;
+extern BroadsideEntry24 *D_80110010_baby_bowser_broadside;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109ED0_baby_bowser_broadside);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109F64_baby_bowser_broadside);
@@ -82,7 +87,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B198_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B328_baby_bowser_broadside);
+BroadsideEntry24 *func_8010B328_baby_bowser_broadside(s16 index) {
+    if (index >= 8) {
+        return NULL;
+    }
+    return &D_80110010_baby_bowser_broadside[index];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B360_baby_bowser_broadside);
 
