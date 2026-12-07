@@ -434,7 +434,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E03C_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E300_stardust_battle);
+StardustEffect *func_8010E300_stardust_battle(s16 index) {
+    StardustEffectList *list = D_80114B2C_stardust_battle;
+    StardustEffect *effect;
+
+    if (index >= list->count) {
+        return NULL;
+    }
+    effect = &list->entries[index];
+    return effect->active ? effect : NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E35C_stardust_battle);
 
