@@ -39,7 +39,7 @@ void* memset(void *dest, int ch, unsigned int n);
 s32 func_80050974_main(void);
 s32 print8(u16 x, u16 y, char* src);
 void func_8005035C_main(s32);
-void func_80050ABC_main(void);
+s32 func_80050ABC_main(void);
 void GWBoardFlagClear(s32 flag);
 void GWBoardFlagSet(s32 flag);
 void func_8000B690_main(s32);

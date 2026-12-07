@@ -204,7 +204,33 @@ s32 func_80050974_main(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_80050ABC_main);
+void func_8004F9FC_main(u8 *encoded, u8 *decoded);
+
+s32 func_80050ABC_main(void) {
+    s16 i;
+    s16 offset;
+
+    if (D_800BBAB0_main != 0) {
+        if (ReadEepromBox(D_800A1E81_main | 0x80, 0, NULL, 0x2A0) != 0) {
+            return 1;
+        }
+        func_8004F90C_main(D_800D0E50_main + (D_800D04B0_main + (D_800CBB64_main + D_800CCF54_main * 4) + (D_800C9944_main + D_800CCF54_main * 2)), (u8 *)&GwSystem);
+        func_8004F9FC_main(D_800D0E50_main + (D_800D04B0_main + (D_800CBB64_main + D_800CCF54_main * 4) + (D_800C9944_main + D_800CCF54_main * 2) + D_800C9944_main), (u8 *)&GwStory);
+        GwStory.unk0 = GwStory.unk_64[0];
+        GwStory.unk1 = GwStory.unk_64[1];
+        GwStory.unk2 = GwStory.unk_64[2];
+        GwStory.unkF = GwStory.unk_64[0xF];
+        for (i = 0; i < 12; i++) {
+            GwStory.unk3[i] = GwStory.unk_64[i + 3];
+        }
+        offset = D_800CD6A4_main + (D_800D04B0_main + (D_800CBB64_main + D_800CCF54_main * 4) + (D_800C9944_main + D_800CCF54_main * 2) + D_800C9944_main);
+        for (i = 0; i < 4; i++) {
+            func_8004F95C_main(D_800D0E50_main + offset, (u8 *)&GwPlayer[i]);
+            offset += D_800CCF54_main;
+        }
+    }
+    return 0;
+}
 
 void func_80050CDC_main(void) {
     ReadEepromCommonBuf(&D_800D09A8_main);
