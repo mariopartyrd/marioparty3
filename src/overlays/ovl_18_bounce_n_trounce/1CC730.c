@@ -8,6 +8,18 @@ typedef struct {
     /* 0x40 */ f32 unk40;
 } func_80108454_bounce_n_trounce_ObjData;
 
+typedef struct BounceSpeedData {
+    /* 0x00 */ char unk00[0x44];
+    /* 0x44 */ f32 power;
+} BounceSpeedData;
+
+typedef struct BounceKnockData {
+    /* 0x00 */ char unk00[0x64];
+    /* 0x64 */ f32 velX;
+    /* 0x68 */ f32 velZ;
+    /* 0x6C */ f32 friction;
+} BounceKnockData;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801059A0_bounce_n_trounce);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80105C84_bounce_n_trounce);
@@ -41,7 +53,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108350_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108398_bounce_n_trounce);
+void func_80108398_bounce_n_trounce(omObjData *attacker, omObjData *target) {
+    BounceSpeedData *attackerData = attacker->data;
+    BounceKnockData *targetData = target->data;
+    f32 speed = attackerData->power / 160.0f * 22.0f + 20.0f;
+    f32 angle = atan2df(target->trans.x - attacker->trans.x, target->trans.z - attacker->trans.z);
+
+    targetData->velX = sindf(angle) * speed;
+    targetData->velZ = cosdf(angle) * speed;
+    targetData->friction = 0.8f;
+}
 
 void func_80108454_bounce_n_trounce(omObjData *arg0, s32 arg1) {
     func_80108454_bounce_n_trounce_ObjData *temp_data = arg0->data;
