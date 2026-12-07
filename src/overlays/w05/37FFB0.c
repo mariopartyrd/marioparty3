@@ -413,7 +413,21 @@ void func_80105B8C_w05(void) {
     GWBoardFlagClear(D_8011D060_w05[loc->star_spawn_indices[loc->current_star_spawn]]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80105C30_w05);
+s32 func_80105C30_w05(s16 space) {
+    GW_SYSTEM *sys = &GwSystem;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (space == D_8011D070_w05[i]) {
+            if (i == sys->star_spawn_indices[sys->current_star_spawn]) {
+                sys->unk_0E = D_8011D060_w05[i];
+                return 1;
+            }
+            break;
+        }
+    }
+    return 0;
+}
 
 void func_80105CA4_w05(void) {
     SpaceData *space = HuPrcCurrentGet()->user_data;
