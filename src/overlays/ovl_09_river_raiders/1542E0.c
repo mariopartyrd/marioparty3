@@ -1,4 +1,24 @@
 #include "common.h"
+typedef struct RRBoat {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ char pad0C[0x78];
+} RRBoat; /* size 0x84 */
+typedef struct RRBoatData {
+    /* 0x000 */ RRBoat a[4];
+    /* 0x210 */ RRBoat b[30];
+} RRBoatData;
+extern RRBoatData D_8010DD08_river_raiders;
+extern u8 D_80110D84_river_raiders;
+extern s16 D_80110D86_river_raiders;
+extern u8 D_80110DBD_river_raiders;
+extern s16 D_8010D3B0_river_raiders;
+extern s16 D_8010D3B2_river_raiders;
+extern s16 D_8010D3B4_river_raiders;
+s16 func_8000D550_main();
 
 extern u8 D_80110D90_river_raiders;
 
@@ -120,7 +140,298 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010A6
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010ABA0_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010ACD8_river_raiders);
+void func_8010ACD8_river_raiders(omObjData *obj) {
+    RRBoat *bp[4];
+    omObjData *bo[4];
+    RRBoat *self;
+    RRBoat *rock;
+    omObjData *rockObj;
+    RRBoat *b;
+    omObjData *o;
+    s16 i;
+    s16 m;
+    f32 z;
+    f32 speed;
+
+    self = &D_8010DD08_river_raiders.b[obj->work[0]];
+    rock = &D_8010DD08_river_raiders.a[3];
+    rockObj = D_8010DD08_river_raiders.a[3].obj;
+    for (i = 0; i < 3; i++) {
+        bp[i] = &D_8010DD08_river_raiders.a[i];
+        bo[i] = bp[i]->obj;
+    }
+    switch (obj->work[1]) {
+        case 0:
+            z = obj->trans.z + 7.0f;
+            speed = 7.0f;
+            for (i = 0; i < 30; i++) {
+                if (obj->work[0] != i) {
+                    b = &D_8010DD08_river_raiders.b[i];
+                    o = b->obj;
+                    self->unkA = 0;
+                    if (i < 20 && b->unk4 == 1 && o->trans.x + 50.0f >= obj->trans.x - 50.0f && o->trans.x - 50.0f <= obj->trans.x + 50.0f && o->trans.z + 50.0f >= z - 50.0f && o->trans.z - 50.0f <= z + 50.0f) {
+                        self->unkA = 1;
+                        if (self->unk6 == 0) {
+                            if (o->trans.x >= obj->trans.x) {
+                                self->unk8 = 1;
+                            } else {
+                                self->unk8 = 2;
+                            }
+                            self->unk6 = 1;
+                        }
+                        switch (self->unk8) {
+                            case 1:
+                                obj->trans.x -= 5.0f;
+                                if (obj->trans.x - 50.0f <= -580.0f) {
+                                    obj->trans.x += 5.0f;
+                                    self->unk8 = 2;
+                                }
+                                break;
+                            case 2:
+                                obj->trans.x += 5.0f;
+                                if (obj->trans.x + 50.0f >= 580.0f) {
+                                    obj->trans.x -= 5.0f;
+                                    self->unk8 = 1;
+                                }
+                                break;
+                        }
+                    }
+                    if (i >= 20 && i < 24 && b->unk4 == 1 && o->trans.x + 40.0f >= obj->trans.x - 50.0f && o->trans.x - 40.0f <= obj->trans.x + 50.0f && o->trans.z + 40.0f >= z - 50.0f && o->trans.z - 40.0f <= z + 50.0f) {
+                        self->unkA = 1;
+                        if (self->unk6 == 0) {
+                            if (o->trans.x >= obj->trans.x) {
+                                self->unk8 = 1;
+                            } else {
+                                self->unk8 = 2;
+                            }
+                            self->unk6 = 1;
+                        }
+                        switch (self->unk8) {
+                            case 1:
+                                obj->trans.x -= 5.0f;
+                                if (obj->trans.x - 50.0f <= -580.0f) {
+                                    obj->trans.x += 5.0f;
+                                    self->unk8 = 2;
+                                }
+                                break;
+                            case 2:
+                                obj->trans.x += 5.0f;
+                                if (obj->trans.x + 50.0f >= 580.0f) {
+                                    obj->trans.x -= 5.0f;
+                                    self->unk8 = 1;
+                                }
+                                break;
+                        }
+                        speed = 10.0f;
+                    }
+                    if (i >= 24 && b->unk4 == 1 && o->trans.x + 150.0f >= obj->trans.x - 50.0f && o->trans.x - 150.0f <= obj->trans.x + 50.0f && o->trans.z + 60.0f >= z - 50.0f && o->trans.z - 60.0f <= z + 50.0f) {
+                        self->unkA = 1;
+                        if (self->unk6 == 0) {
+                            if (o->trans.x >= obj->trans.x) {
+                                self->unk8 = 1;
+                            } else {
+                                self->unk8 = 2;
+                            }
+                            self->unk6 = 1;
+                        }
+                        switch (self->unk8) {
+                            case 1:
+                                obj->trans.x -= 5.0f;
+                                if (obj->trans.x - 50.0f <= -580.0f) {
+                                    obj->trans.x += 5.0f;
+                                    self->unk8 = 2;
+                                }
+                                break;
+                            case 2:
+                                obj->trans.x += 5.0f;
+                                if (obj->trans.x + 50.0f >= 580.0f) {
+                                    obj->trans.x -= 5.0f;
+                                    self->unk8 = 1;
+                                }
+                                break;
+                        }
+                        speed = 13.0f;
+                    }
+                }
+            }
+            if (self->unkA == 0) {
+                self->unk6 = 0;
+            }
+            obj->trans.z = speed + obj->trans.z;
+            if (D_80110D90_river_raiders == 2) {
+                if (rock->unk6 == 0) {
+                    if (rockObj->trans.x + 60.0f >= obj->trans.x - 50.0f && rockObj->trans.x - 60.0f <= obj->trans.x + 50.0f && rockObj->trans.z + 60.0f >= obj->trans.z - 50.0f && rockObj->trans.z - 60.0f <= obj->trans.z + 50.0f) {
+                        if (self->unk4 == 1) {
+                            D_80110D84_river_raiders += 1;
+                            m = func_8000D550_main(D_80110D86_river_raiders, 0, 0, 0);
+                            func_8004AC98_main(D_8010D3B0_river_raiders, rockObj->work[0]);
+                            Hu3DModelPosSet(m, obj->trans.x, obj->trans.y, obj->trans.z);
+                            Hu3DModelScaleSet(m, 3.0f, 3.0f, 3.0f);
+                        }
+                        self->unk4 = 0;
+                        func_8001C258_main(*obj->model, 4, 4);
+                    }
+                }
+                for (i = 0; i < 3; i++) {
+                    if (bp[i]->unk6 == 0) {
+                        if (bo[i]->trans.x + 65.0f >= obj->trans.x - 50.0f && bo[i]->trans.x - 65.0f <= obj->trans.x + 50.0f && bo[i]->trans.z + 55.0f >= obj->trans.z - 50.0f && bo[i]->trans.z - 55.0f <= obj->trans.z + 50.0f) {
+                            if (self->unk4 == 1) {
+                                D_80110DBD_river_raiders += 1;
+                                m = func_8000D550_main(D_80110D86_river_raiders, 0, 0, 0);
+                                func_8004AC98_main(D_8010D3B0_river_raiders, bo[i]->work[0]);
+                                Hu3DModelPosSet(m, obj->trans.x, obj->trans.y, obj->trans.z);
+                                Hu3DModelScaleSet(m, 3.0f, 3.0f, 3.0f);
+                            }
+                            self->unk4 = 0;
+                            func_8001C258_main(*obj->model, 4, 4);
+                        }
+                    }
+                }
+            }
+            break;
+        case 1:
+            z = obj->trans.z + 10.0f;
+            speed = 10.0f;
+            for (i = 0; i < 30; i++) {
+                if (obj->work[0] != i) {
+                    b = &D_8010DD08_river_raiders.b[i];
+                    o = b->obj;
+                    self->unkA = 0;
+                    if (i >= 20 && i < 24 && b->unk4 == 1 && o->trans.x + 40.0f >= obj->trans.x - 40.0f && o->trans.x - 40.0f <= obj->trans.x + 40.0f && o->trans.z + 40.0f >= z - 40.0f && o->trans.z - 40.0f <= z + 40.0f) {
+                        self->unkA = 1;
+                        if (self->unk6 == 0) {
+                            if (o->trans.x >= obj->trans.x) {
+                                self->unk8 = 1;
+                            } else {
+                                self->unk8 = 2;
+                            }
+                            self->unk6 = 1;
+                        }
+                        switch (self->unk8) {
+                            case 1:
+                                obj->trans.x -= 5.0f;
+                                if (obj->trans.x - 40.0f <= -580.0f) {
+                                    obj->trans.x += 5.0f;
+                                    self->unk8 = 2;
+                                }
+                                break;
+                            case 2:
+                                obj->trans.x += 5.0f;
+                                if (obj->trans.x + 40.0f >= 580.0f) {
+                                    obj->trans.x -= 5.0f;
+                                    self->unk8 = 1;
+                                }
+                                break;
+                        }
+                    }
+                    if (i >= 24 && b->unk4 == 1 && o->trans.x + 150.0f >= obj->trans.x - 40.0f && o->trans.x - 150.0f <= obj->trans.x + 40.0f && o->trans.z + 60.0f >= z - 40.0f && o->trans.z - 60.0f <= z + 40.0f) {
+                        self->unkA = 1;
+                        if (self->unk6 == 0) {
+                            if (o->trans.x >= obj->trans.x) {
+                                self->unk8 = 1;
+                            } else {
+                                self->unk8 = 2;
+                            }
+                            self->unk6 = 1;
+                        }
+                        switch (self->unk8) {
+                            case 1:
+                                obj->trans.x -= 5.0f;
+                                if (obj->trans.x - 40.0f <= -580.0f) {
+                                    obj->trans.x += 5.0f;
+                                    self->unk8 = 2;
+                                }
+                                break;
+                            case 2:
+                                obj->trans.x += 5.0f;
+                                if (obj->trans.x + 40.0f >= 580.0f) {
+                                    obj->trans.x -= 5.0f;
+                                    self->unk8 = 1;
+                                }
+                                break;
+                        }
+                        speed = 13.0f;
+                    }
+                }
+            }
+            if (self->unkA == 0) {
+                self->unk6 = 0;
+            }
+            obj->trans.z = speed + obj->trans.z;
+            if (D_80110D90_river_raiders == 2) {
+                if (rock->unk6 == 0) {
+                    if (rockObj->trans.x + 60.0f >= obj->trans.x - 40.0f && rockObj->trans.x - 60.0f <= obj->trans.x + 40.0f && rockObj->trans.z + 60.0f >= obj->trans.z - 40.0f && rockObj->trans.z - 60.0f <= obj->trans.z + 40.0f) {
+                        if (self->unk4 == 1) {
+                            D_80110D84_river_raiders += 5;
+                            m = func_8000D550_main(D_80110D86_river_raiders, 0, 0, 0);
+                            func_8004AC98_main(D_8010D3B2_river_raiders, rockObj->work[0]);
+                            Hu3DModelPosSet(m, obj->trans.x, obj->trans.y, obj->trans.z);
+                            Hu3DModelScaleSet(m, 3.0f, 3.0f, 3.0f);
+                            if (!(GwPlayer[rockObj->work[0]].stat & 1)) {
+                                omVibrate(rockObj->work[0], 2, 3, 10);
+                            }
+                        }
+                        self->unk4 = 0;
+                        func_8001C258_main(*obj->model, 4, 4);
+                    }
+                }
+                for (i = 0; i < 3; i++) {
+                    if (bp[i]->unk6 == 0) {
+                        if (bo[i]->trans.x + 65.0f >= obj->trans.x - 40.0f && bo[i]->trans.x - 65.0f <= obj->trans.x + 40.0f && bo[i]->trans.z + 55.0f >= obj->trans.z - 40.0f && bo[i]->trans.z - 55.0f <= obj->trans.z + 40.0f) {
+                            if (self->unk4 == 1) {
+                                D_80110DBD_river_raiders += 5;
+                                m = func_8000D550_main(D_80110D86_river_raiders, 0, 0, 0);
+                                func_8004AC98_main(D_8010D3B2_river_raiders, bo[i]->work[0]);
+                                Hu3DModelPosSet(m, obj->trans.x, obj->trans.y, obj->trans.z);
+                                Hu3DModelScaleSet(m, 3.0f, 3.0f, 3.0f);
+                                if (!(GwPlayer[bo[i]->work[0]].stat & 1)) {
+                                    omVibrate(bo[i]->work[0], 2, 3, 10);
+                                }
+                            }
+                            self->unk4 = 0;
+                            func_8001C258_main(*obj->model, 4, 4);
+                        }
+                    }
+                }
+            }
+            break;
+        case 2:
+            obj->trans.z += 13.0f;
+            if (D_80110D90_river_raiders == 2) {
+                i = 0;
+                if (rock->unk6 == 0 && self->unk4 == 1) {
+                    if (rockObj->trans.x + 60.0f >= obj->trans.x - 150.0f && rockObj->trans.x - 60.0f <= obj->trans.x + 150.0f && rockObj->trans.z + 60.0f >= obj->trans.z - 60.0f && rockObj->trans.z - 60.0f <= obj->trans.z + 60.0f) {
+                        rock->unk6 = 60;
+                        func_8004AC98_main(D_8010D3B4_river_raiders, rockObj->work[0]);
+                        func_8004ACE0_main(0x286, rockObj->work[0]);
+                        self->unk4 = 2;
+                        if (!(GwPlayer[rockObj->work[0]].stat & 1)) {
+                            omVibrate(rockObj->work[0], 20, 0, 20);
+                        }
+                    }
+                }
+                for (i = 0; i < 3; i++) {
+                    if (bp[i]->unk6 == 0) {
+                        if (self->unk4 == 1 || self->unk4 == 2) {
+                            if (bo[i]->trans.x + 65.0f >= obj->trans.x - 150.0f && bo[i]->trans.x - 65.0f <= obj->trans.x + 150.0f && bo[i]->trans.z + 55.0f >= obj->trans.z - 60.0f && bo[i]->trans.z - 55.0f <= obj->trans.z + 60.0f) {
+                                bp[i]->unk6 = 30;
+                                func_8004AC98_main(D_8010D3B4_river_raiders, bo[i]->work[0]);
+                                func_8004ACE0_main(0x286, bo[i]->work[0]);
+                                self->unk4 = 2;
+                                if (!(GwPlayer[bo[i]->work[0]].stat & 1)) {
+                                    omVibrate(bo[i]->work[0], 20, 0, 20);
+                                }
+                            }
+                        }
+                    }
+                }
+                if (self->unk4 == 2) {
+                    self->unk4 = 3;
+                }
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010BE88_river_raiders);
 
