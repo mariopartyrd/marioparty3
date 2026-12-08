@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../ovl_80_shared_board/FA250.h"
+extern s16 D_80107784_opboardtutorial;
 
 s32 func_800329B4_main(void *);
 
@@ -138,7 +139,20 @@ void func_80105DE0_opboardtutorial(s16 model) {
     work->frame++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80105FA8_opboardtutorial);
+s16 func_80105FA8_opboardtutorial(s16 model, s32 dataNum, char *name) {
+    void *data = DataRead(dataNum);
+    s32 anim;
+    s16 motion;
+
+    anim = HmfAnimCreate(HmfModelData[model].hmf, data, 0, name);
+    D_80107784_opboardtutorial = anim;
+    func_80032FC0_main((s16)anim, 1, 1);
+    DataClose(data);
+    motion = D_800D1714_main[(s16)anim].unk_00;
+    D_80107786_opboardtutorial = func_80032694_main(HmfModelData[model].hmf, (u16)anim, 0, name);
+    func_8001C448_main(model);
+    return motion;
+}
 
 void func_801060B4_opboardtutorial(s16 model, s16 motion) {
     MotionLinkWork *work;
