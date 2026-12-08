@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 extern u32 D_80101374_name_81[];
 void Duel_ClearPartnerObjects(void);
 
@@ -633,7 +634,11 @@ void func_800F03C8_name_81(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F03F0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0480_name_81);
+void func_800F0480_name_81(Object *arg0, s16 arg1, s16 arg2, s32 arg3) {
+    arg0->omObj1->work[0] = (u8)func_80017790_main(arg0->omObj1->model[0], arg1, arg2, arg3);
+    arg0->omObj1->work[1] = (u8)arg1;
+    arg0->omObj1->work[2] = (u8)arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F04FC_name_81);
 
