@@ -61,7 +61,161 @@ void func_80070030_main(N_ALSeqPlayer *seqp, ALSeqpConfig *c) {
     func_8006F914_main(&seqp->node);
 }
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_800701AC_main);
+void func_80070660_main(N_ALSeqPlayer *seqp);
+void func_8007071C_main(N_ALSeqPlayer *seqp, N_ALEvent *event);
+void func_80070F20_main(N_ALSeqPlayer *seqp, N_ALEvent *event);
+void func_8007170C_main(N_ALSeqPlayer *seqp);
+void func_80070F8C_main(N_ALSeqPlayer *seqp, N_ALVoice *voice);
+void func_80070FF0_main(N_ALSeqPlayer *seqp, N_ALVoice *voice, ALMicroTime deltaTime);
+char func_8007110C_main(N_ALSeqPlayer *seqp, N_ALVoice *voice, ALMicroTime killTime);
+s16 func_80071368_main(N_ALVoiceState *vs, N_ALSeqPlayer *seqp);
+s32 func_800713D8_main(N_ALVoiceState *vs, ALMicroTime t);
+void func_8007161C_main(N_ALSeqPlayer *seqp, N_ALVoiceState *vs);
+void func_80071438_main(N_ALSeqPlayer *seqp, ALBank *b);
+void func_8006FFB0_main(N_ALVoice *voice);
+void func_8006FBB0_main(N_ALVoice *voice);
+void func_8006FDE0_main(N_ALVoice *voice, f32 pitch);
+void func_8006DF80_main(ALEventQueue *evtq, s16 type);
+ALMicroTime func_8006DDDC_main(ALEventQueue *evtq, N_ALEvent *evt);
+
+ALMicroTime func_800701AC_main(void *node) {
+    N_ALSeqPlayer *seqp = (N_ALSeqPlayer *)node;
+    N_ALEvent evt;
+    N_ALVoice *voice;
+    ALMicroTime delta;
+    N_ALVoiceState *vs;
+    void *oscState;
+    f32 oscValue;
+    u8 chan;
+
+    do {
+        switch (seqp->nextEvent.type) {
+            case AL_SEQ_REF_EVT:
+                func_80070660_main(seqp);
+                break;
+            case AL_SEQP_API_EVT:
+                evt.type = AL_SEQP_API_EVT;
+                alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, seqp->frameTime);
+                break;
+            case AL_NOTE_END_EVT:
+                voice = seqp->nextEvent.msg.note.voice;
+                func_8006FFB0_main(voice);
+                func_8006FBB0_main(voice);
+                vs = (N_ALVoiceState *)voice->clientPrivate;
+                if (vs->flags) {
+                    func_8007161C_main(seqp, vs);
+                }
+                func_80070F8C_main(seqp, voice);
+                break;
+            case AL_SEQP_ENV_EVT:
+                voice = seqp->nextEvent.msg.vol.voice;
+                vs = (N_ALVoiceState *)voice->clientPrivate;
+                if (vs->envPhase == AL_PHASE_ATTACK) {
+                    vs->envPhase = AL_PHASE_DECAY;
+                }
+                delta = seqp->nextEvent.msg.vol.delta;
+                vs->envGain = seqp->nextEvent.msg.vol.vol;
+                vs->envEndTime = seqp->curTime + delta;
+                func_8006FE70_main(voice, func_80071368_main(vs, seqp), delta);
+                break;
+            case AL_TREM_OSC_EVT:
+                vs = seqp->nextEvent.msg.osc.vs;
+                oscState = seqp->nextEvent.msg.osc.oscState;
+                delta = (*seqp->updateOsc)(oscState, &oscValue);
+                vs->tremelo = (u8)oscValue;
+                func_8006FE70_main(&vs->voice, func_80071368_main(vs, seqp), func_800713D8_main(vs, seqp->curTime));
+                evt.type = AL_TREM_OSC_EVT;
+                evt.msg.osc.vs = vs;
+                evt.msg.osc.oscState = oscState;
+                alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, delta);
+                break;
+            case AL_VIB_OSC_EVT:
+                vs = seqp->nextEvent.msg.osc.vs;
+                oscState = seqp->nextEvent.msg.osc.oscState;
+                chan = seqp->nextEvent.msg.osc.chan;
+                delta = (*seqp->updateOsc)(oscState, &oscValue);
+                vs->vibrato = oscValue;
+                func_8006FDE0_main(&vs->voice, vs->pitch * vs->vibrato * seqp->chanState[chan].pitchBend);
+                evt.type = AL_VIB_OSC_EVT;
+                evt.msg.osc.vs = vs;
+                evt.msg.osc.oscState = oscState;
+                evt.msg.osc.chan = chan;
+                alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, delta);
+                break;
+            case AL_SEQP_MIDI_EVT:
+                func_8007071C_main(seqp, &seqp->nextEvent);
+                break;
+            case AL_SEQP_META_EVT:
+                func_80070F20_main(seqp, &seqp->nextEvent);
+                break;
+            case AL_SEQP_PLAY_EVT:
+                if (seqp->state != AL_PLAYING) {
+                    seqp->state = AL_PLAYING;
+                    func_8007170C_main(seqp);
+                }
+                break;
+            case AL_SEQP_STOP_EVT:
+                if (seqp->state == AL_STOPPING) {
+                    for (vs = seqp->vAllocHead; vs != NULL; vs = seqp->vAllocHead) {
+                        func_8006FFB0_main(&vs->voice);
+                        func_8006FBB0_main(&vs->voice);
+                        if (vs->flags) {
+                            func_8007161C_main(seqp, vs);
+                        }
+                        func_80070F8C_main(seqp, &vs->voice);
+                    }
+                    seqp->curTime = 0;
+                    seqp->state = AL_STOPPED;
+                }
+                break;
+            case AL_SEQP_STOPPING_EVT:
+                if (seqp->state == AL_PLAYING) {
+                    func_8006DF80_main(&seqp->evtq, AL_SEQ_REF_EVT);
+                    func_8006DF80_main(&seqp->evtq, AL_SEQP_MIDI_EVT);
+                    for (vs = seqp->vAllocHead; vs != NULL; vs = vs->next) {
+                        if (func_8007110C_main(seqp, &vs->voice, 50000)) {
+                            func_80070FF0_main(seqp, &vs->voice, 50000);
+                        }
+                    }
+                    seqp->state = AL_STOPPING;
+                    evt.type = AL_SEQP_STOP_EVT;
+                    alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, AL_EVTQ_END);
+                }
+                break;
+            case AL_SEQP_VOL_EVT:
+                seqp->vol = seqp->nextEvent.msg.spvol.vol;
+                for (vs = seqp->vAllocHead; vs != NULL; vs = vs->next) {
+                    func_8006FE70_main(&vs->voice, func_80071368_main(vs, seqp), func_800713D8_main(vs, seqp->curTime));
+                }
+                break;
+            case AL_SEQP_LOOP_EVT:
+                seqp->loopStart = seqp->nextEvent.msg.loop.start;
+                seqp->loopEnd = seqp->nextEvent.msg.loop.end;
+                seqp->loopCount = seqp->nextEvent.msg.loop.count;
+                break;
+            case AL_SEQP_PRIORITY_EVT:
+                chan = seqp->nextEvent.msg.sppriority.chan;
+                seqp->chanState[chan].priority = seqp->nextEvent.msg.sppriority.priority;
+                break;
+            case AL_SEQP_SEQ_EVT:
+                seqp->target = seqp->nextEvent.msg.spseq.seq;
+                func_800711BC_main(seqp, 500000.0f);
+                if (seqp->bank) {
+                    func_80071438_main(seqp, seqp->bank);
+                }
+                break;
+            case AL_SEQP_BANK_EVT:
+                seqp->bank = seqp->nextEvent.msg.spbank.bank;
+                func_80071438_main(seqp, seqp->bank);
+                break;
+            default:
+                break;
+        }
+        seqp->nextDelta = func_8006DDDC_main(&seqp->evtq, &seqp->nextEvent);
+    } while (seqp->nextDelta == 0);
+    seqp->curTime += seqp->nextDelta;
+    return seqp->nextDelta;
+}
 
 void func_800717E0_main(ALSeq *seq, N_ALEvent *event);
 void func_8007071C_main(N_ALSeqPlayer *seqp, N_ALEvent *event);
@@ -162,12 +316,12 @@ void func_80070FF0_main(N_ALSeqPlayer *seqp, N_ALVoice *voice, ALMicroTime delta
     alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, deltaTime);
 }
 
-s32 func_8007110C_main(N_ALSeqPlayer *seqp, N_ALVoice *voice, ALMicroTime killTime) {
+char func_8007110C_main(N_ALSeqPlayer *seqp, N_ALVoice *voice, ALMicroTime killTime) {
     ALLink *thisNode;
     ALLink *nextNode;
     N_ALEventListItem *thisItem;
     ALMicroTime itemTime = 0;
-    s32 needsNoteKill = TRUE;
+    char needsNoteKill = TRUE;
 
     thisNode = seqp->evtq.allocList.next;
     while (thisNode) {
@@ -265,13 +419,8 @@ s16 func_80071368_main(N_ALVoiceState *vs, N_ALSeqPlayer *seqp) {
     return (s16)t1;
 }
 
-typedef struct UnkStruct_800713D8 {
-    /* 0x00 */ char unk00[0x24];
-    /* 0x24 */ s32 unk24;
-} UnkStruct_800713D8;
-
-s32 func_800713D8_main(UnkStruct_800713D8 *arg0, s32 arg1) {
-    s32 temp = arg0->unk24 - arg1;
+s32 func_800713D8_main(N_ALVoiceState *vs, ALMicroTime t) {
+    s32 temp = vs->envEndTime - t;
 
     if (temp >= 0) {
         return temp;
