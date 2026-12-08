@@ -388,12 +388,68 @@ void func_80021BE0_main(UnkList_800221CC *arg0, u16 arg1) {
     arg0->unk00 = HuMemAllocTag(arg1 * 4, 0x55F0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_80021C14_main);
-
 typedef struct UnkStruct_80021E64 {
     /* 0x00 */ Vec pos;
     /* 0x0C */ f32 radius;
 } UnkStruct_80021E64;
+
+typedef struct Hu3DAnimCell {
+    /* 0x00 */ s32 offset;
+    /* 0x04 */ s16 count;
+} Hu3DAnimCell;
+
+typedef s32 (*Hu3DAnimHitFunc)();
+
+void func_80021C14_main(s16 model, UnkList_800221CC *list, Hu3DAnimHitFunc func, UnkStruct_80021E64 *arg3) {
+    s32 x0;
+    s32 x1;
+    s32 z0;
+    s32 z1;
+    s32 x;
+    s32 z;
+    s32 i;
+    HmfData *hmf;
+    Hu3DAnim *anim;
+    Hu3DAnimCell *cell;
+    u16 *p;
+    void **out;
+
+    list->unk06 = 0;
+    list->unk04 = 0;
+    hmf = HmfModelData[model].hmf;
+    anim = &D_800D1104_main[HmfModelData[model].unk10];
+    x = (anim->unk00 * anim->unk08 / 2.0f + arg3->pos.x) / anim->unk08;
+    z = (anim->unk04 * anim->unk0C / 2.0f + arg3->pos.z) / anim->unk0C;
+    x0 = x - 1;
+    x1 = x + 2;
+    z0 = z - 1;
+    z1 = z + 2;
+    x0 = (x0 < 0) ? 0 : x0;
+    z0 = (z0 < 0) ? 0 : z0;
+    if (anim->unk00 < x1) {
+        x1 = anim->unk00;
+    }
+    if (anim->unk04 < z1) {
+        z1 = anim->unk04;
+    }
+    out = list->unk00;
+    for (z = z0; z < z1; z++) {
+        for (x = x0; x < x1; x++) {
+            cell = &((Hu3DAnimCell *)anim->unk20)[z * anim->unk00 + x];
+            if (cell->count == 0) {
+                continue;
+            }
+            p = (u16 *)anim->unk10 + cell->offset;
+            for (i = 0; i < cell->count; i++) {
+                if (func((*p >> 14) + 2, (s16 *)(p + 1), hmf->unk50, arg3)) {
+                    *out++ = p;
+                    list->unk04++;
+                }
+                p += (*p >> 14) + 3;
+            }
+        }
+    }
+}
 
 typedef struct UnkVtx20A20 {
     /* 0x00 */ s16 x;
