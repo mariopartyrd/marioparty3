@@ -74,6 +74,7 @@ typedef struct OSThread_s {
 	u16			flags;		/* flags for rmon */
 	OSId			id;		/* id for debugging */
 	int			fp;		/* thread has used fp unit */
+	void			*thprof;	/* __OSThreadprofile_s, set by osCreateThread */
 	__OSThreadContext	context;	/* register/interrupt mask */
 } OSThread;
 
