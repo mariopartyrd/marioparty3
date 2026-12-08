@@ -10,15 +10,13 @@ typedef struct UnkStaff {
 } UnkStaff;
 
 typedef struct UnkStaff_1 {
-    /* 0x00 */ char unk_00[0x18];
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ s16 unk_1C;
-    /* 0x1E */ s16 unk_1E;
-    /* 0x20 */ char unk_20[8];
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ Vec unk_18;
+    /* 0x24 */ f32 unk_24;
     /* 0x28 */ s16 unk_28;
-    /* 0x2A */ char unk_2A[2];
-} UnkStaff_1;
+    /* 0x2A */ s16 unk_2A;
+} UnkStaff_1; // sizeof 0x2C
 
 typedef struct UnkStaff_2 {
     /* 0x00 */ s32 unk_00;
@@ -80,6 +78,8 @@ typedef struct StaffResultWork {
     /* 0x24 */ char unk_24[0x28];
 } StaffResultWork; // sizeof 0x4C
 void func_8010DF34_staff(void);
+
+extern Vec D_80110FA0_staff[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
@@ -273,7 +273,50 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010C680_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010C8F4_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010CD74_staff);
+void func_8010CD74_staff(UnkStaff_1 *actors) {
+    s16 base = -1;
+    UnkStaff_1 *actor;
+    s32 i;
+    s16 model;
+
+    for (actor = actors, i = 0; i < 3; i++, actor++) {
+        if (base < 0) {
+            model = Hu3DModelCreate(DataReadTemp(0xA015E), 0x2B9);
+            base = model;
+        } else {
+            model = Hu3DModelLink(base);
+        }
+        actor->unk_28 = model;
+        func_8001C814_main(model, -1, 2);
+        actor->pos = D_80110FA0_staff[i];
+        Hu3DModelPosSet(model, actor->pos.x, actor->pos.y, actor->pos.z);
+        actor->rot.x = actor->rot.y = actor->rot.z = 0.0f;
+        actor->unk_24 = 30.0f;
+        switch (i) {
+            case 0:
+                Hu3DModelScaleSet(model, 0.8f, 0.8f, 0.8f);
+                actor->rot.y = -90.0f;
+                Hu3DModelRotSet(model, 0.0f, -90.0f, 0.0f);
+                actor->unk_18.z = 0.0f;
+                actor->unk_18.x = 0.0f;
+                actor->unk_18.y = 0.0f;
+                break;
+            case 1:
+                Hu3DModelScaleSet(model, 0.4f, 0.4f, 0.4f);
+                actor->unk_18.z = 60.0f;
+                actor->unk_18.x = 0.0f;
+                actor->unk_18.y = 50.0f;
+                break;
+            case 2:
+                Hu3DModelScaleSet(model, 0.4f, 0.4f, 0.4f);
+                actor->unk_18.z = 120.0f;
+                actor->unk_18.x = 180.0f;
+                actor->unk_18.y = 80.0f;
+                break;
+        }
+        actor->unk_2A = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010CFD4_staff);
 
