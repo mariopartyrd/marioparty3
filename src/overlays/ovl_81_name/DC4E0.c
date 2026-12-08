@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+extern struct Name81Point *D_801015BC_name_81[];
 
 extern s16 D_80105440_name_81;
 extern f32 D_80105424_name_81;
@@ -84,7 +85,19 @@ void func_800F55FC_name_81(s32 playerNo) {
     func_80054904_main(group, 0, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F56C0_name_81);
+void func_800F56C0_name_81(s32 playerNo) {
+    s16 group;
+
+    group = D_80105630_name_81[playerNo].group;
+    func_80055024_main(group, 6, D_80105414_name_81[5], 0);
+    func_800550F4_main(group, 6, 0);
+    HuSprPriSet(group, 6, ((playerNo * 5) + 0x478E));
+    HuSprAttrSet(group, 6, 0);
+    func_80054904_main(group, 6, D_801015BC_name_81[playerNo][6].x, D_801015BC_name_81[playerNo][6].y);
+    if (!(GwPlayer[playerNo].stat & 1)) {
+        HuSprAttrSet(group, 6, 0x8000);
+    }
+}
 
 void func_800F57B0_name_81(s32 player) {
     Name81Panel *panel;
