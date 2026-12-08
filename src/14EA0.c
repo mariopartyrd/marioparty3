@@ -73,7 +73,26 @@ void func_80016C2C_main(HmfData *, s16, s16);
 void func_800169E0_main(s16, s16, UnkStruct_80016784 *, s16);
 s32 func_8002C834_main(HmfData *, s32);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_800142A0_main);
+extern u8 D_800D1FF0_main;
+extern void *D_800CC080_main[];
+void func_800143F0_main(void);
+
+void func_800142A0_main(s32 arg0) {
+    s16 count = arg0;
+    s16 i;
+
+    D_800CDD4E_main = count;
+    for (i = 0; i < D_800D1FF0_main; i++) {
+        D_800CC080_main[i] = HuMemAllocTag(count * 128, 30000);
+        ((void **)&D_800D1360)[i] = HuMemAllocTag(count * 256, 30000);
+    }
+    D_800CBB60_main = HuMemAllocTag(count * sizeof(UnkStruct_800CBB60), 30000);
+    for (i = 0; i < count; i++) {
+        D_800CBB60_main[i].unk00 = -1;
+    }
+    D_800A0620_main = 1;
+    func_800143F0_main();
+}
 
 extern u8 D_800D2008_main;
 extern void *D_800CC080_main[];
