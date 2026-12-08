@@ -74,7 +74,73 @@ s32 func_80057400_main(HuSprite *sprite) {
     return func_800575D8_main(D_800BD810_main);
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprput", func_800575D8_main);
+s32 func_800575D8_main(f32 *quad) {
+    s32 i;
+    s32 j;
+    f32 dx;
+    f32 dy;
+    f32 t;
+    f32 v;
+    f32 cx;
+    f32 cy;
+
+    for (i = 0; i < 4; i++) {
+        if (quad[i * 2] >= 0.0f && quad[i * 2] < 320.0f && quad[i * 2 + 1] >= 0.0f && quad[i * 2 + 1] < 240.0f) {
+            return 1;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        j = i + 1;
+        if (j >= 4) {
+            j = 0;
+        }
+        dx = quad[j * 2] - quad[i * 2];
+        dy = quad[j * 2 + 1] - quad[i * 2 + 1];
+        if (dy != 0.0f) {
+            t = (0.0f - quad[i * 2 + 1]) / dy;
+            if ((t >= 0.0f) & (t < 1.0f)) {
+                v = quad[i * 2] + t * dx;
+                if ((v >= 0.0f) & (v < 320.0f)) {
+                    return 1;
+                }
+            }
+            t = (240.0f - quad[i * 2 + 1]) / dy;
+            if ((t >= 0.0f) & (t < 1.0f)) {
+                v = quad[i * 2] + t * dx;
+                if ((v >= 0.0f) & (v < 320.0f)) {
+                    return 1;
+                }
+            }
+        }
+        if (dx != 0.0f) {
+            t = (0.0f - quad[i * 2]) / dx;
+            if ((t >= 0.0f) & (t < 1.0f)) {
+                v = quad[i * 2 + 1] + t * dy;
+                if ((v >= 0.0f) & (v < 240.0f)) {
+                    return 1;
+                }
+            }
+            t = (320.0f - quad[i * 2]) / dx;
+            if ((t >= 0.0f) & (t < 1.0f)) {
+                v = quad[i * 2 + 1] + t * dy;
+                if ((v >= 0.0f) & (v < 240.0f)) {
+                    return 1;
+                }
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        j = (i + 1 < 4) ? i + 1 : 0;
+        dx = quad[j * 2] - quad[i * 2];
+        dy = quad[j * 2 + 1] - quad[i * 2 + 1];
+        cx = 160.0f - quad[j * 2];
+        cy = 120.0f - quad[j * 2 + 1];
+        if (dx * cy - dy * cx < 0.0f) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 void func_800579E4_main(Gfx **dl, HuSprite *sprite, s32 arg2) {
     Gfx *gfx;
