@@ -67,6 +67,19 @@ typedef struct HideSneakEntry84 {
 extern HideSneakEntry84 D_8010CA34_hide_and_sneak[];
 extern s8 D_8010E182_hide_and_sneak[];
 
+typedef struct HideSneakPlayerState {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ u8 unk3;
+    /* 0x04 */ u8 unk4;
+    /* 0x05 */ u8 unk5;
+} HideSneakPlayerState;
+extern HideSneakPlayerState D_8010C788_hide_and_sneak[];
+extern s32 D_800A178C_main[][6];
+void func_80088800_main(f32 *mtx, f32 x, f32 y, f32 z);
+void func_80109D88_hide_and_sneak(omObjData *obj);
+
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
@@ -235,7 +248,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80109D88_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A1CC_hide_and_sneak);
+void func_8010A1CC_hide_and_sneak(omObjData *obj) {
+    HideSneakPlayerState *state = &D_8010C788_hide_and_sneak[obj->work[1]];
+    u16 chr = GwPlayer[obj->work[0]].chr;
+
+    obj->model[0] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][3], 0x2B9);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 2));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0x79));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x30));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x70));
+    obj->model[1] = func_8000B0A0_main(0, 0xC9);
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80088800_main(HmfModelData[obj->model[1]].mtx, 0.0f, 0.0f, 0.0f);
+    switch (obj->work[1]) {
+        case 0:
+            obj->trans.x = -220.0f;
+            break;
+        case 1:
+            obj->trans.x = 0.0f;
+            break;
+        case 2:
+            obj->trans.x = 220.0f;
+            break;
+    }
+    obj->trans.y = 125.0f;
+    obj->trans.z = -300.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_80106548_hide_and_sneak(obj, 0, 2);
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    state->unk0 = 0;
+    state->unk1 = 0;
+    state->unk2 = func_801064F4_hide_and_sneak(2);
+    state->unk3 = 0;
+    state->unk4 = 0;
+    state->unk5 = 0;
+    obj->work[3] = GwPlayer[obj->work[0]].pad;
+    obj->func = func_80109D88_hide_and_sneak;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A48C_hide_and_sneak);
 
