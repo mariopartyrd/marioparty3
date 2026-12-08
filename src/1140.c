@@ -1036,7 +1036,111 @@ s32 func_80005804_main(UnkVarLenReader *reader) {
     return value + c;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80005850_main);
+typedef struct UnkSndLfo {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ char unk04[0x6C];
+    /* 0x70 */ f32 rand;
+    /* 0x74 */ s8 phase;
+    /* 0x75 */ u8 type;
+    /* 0x76 */ u8 rate;
+    /* 0x77 */ char unk77[3];
+    /* 0x7A */ s16 time;
+    /* 0x7C */ s16 period;
+    /* 0x7E */ s16 delay;
+    /* 0x80 */ s16 delayInit;
+    /* 0x82 */ s8 active;
+} UnkSndLfo;
+
+s32 func_8007B1E0_main(void);
+
+f32 func_80005850_main(UnkSndLfo *lfo) {
+    f32 v;
+    f32 half;
+
+    if (lfo->type == 0) {
+        return 0.0f;
+    }
+    if (lfo->flags & 0x1000) {
+        switch (lfo->type) {
+            case 4:
+                lfo->phase = 1;
+                lfo->period = 0x105 - lfo->rate;
+                break;
+            case 2:
+                lfo->phase = 0;
+            case 1:
+            case 3:
+                lfo->period = 0x105 - lfo->rate;
+                break;
+            case 5:
+                lfo->period = (0x105 - lfo->rate) / 2;
+                lfo->rand = 0.0f;
+                break;
+        }
+        lfo->time = 0;
+        lfo->delayInit = lfo->delay;
+        lfo->active = 1;
+    }
+    if (lfo->active == 0) {
+        return 0.0f;
+    }
+    if (lfo->delay != 0) {
+        lfo->delay--;
+        return 0.0f;
+    }
+    switch (lfo->type) {
+        case 1:
+            if (lfo->time >= lfo->period) {
+                lfo->time = 0;
+            }
+            v = (f32)lfo->time / (f32)lfo->period;
+            v = sinf(v * 6.2831855f);
+            break;
+        case 2:
+            if (lfo->time >= lfo->period / 4) {
+                lfo->phase++;
+                if (lfo->phase >= 4) {
+                    lfo->phase = 0;
+                }
+                lfo->time = 0;
+            }
+            v = (f32)lfo->time / (f32)(lfo->period / 4);
+            switch (lfo->phase) {
+                case 1:
+                    v = 1.0f - v;
+                    break;
+                case 3:
+                    v = 1.0f - v;
+                case 2:
+                    v = -v;
+                    break;
+            }
+            break;
+        case 3:
+            if (lfo->time > lfo->period) {
+                lfo->time = 0;
+            }
+            half = (f32)lfo->period / 2.0f;
+            v = ((f32)lfo->time - half) / half;
+            break;
+        case 4:
+            if (lfo->time >= lfo->period) {
+                lfo->time = 0;
+                lfo->phase *= -1;
+            }
+            v = lfo->phase;
+            break;
+        case 5:
+            if (lfo->time >= lfo->period) {
+                lfo->time = 0;
+                lfo->rand = (100 - func_8007B1E0_main() % 201) / 100.0f;
+            }
+            v = lfo->rand;
+            break;
+    }
+    lfo->time += 2;
+    return v;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80005BAC_main);
 
