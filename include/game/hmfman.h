@@ -121,7 +121,7 @@ typedef struct {
     /* 0x01 */ s8 unk01;
     /* 0x02 */ char unk02[8];
     /* 0x0A */ u8 unk0A;
-    /* 0x0B */ s8 unk0B;
+    /* 0x0B */ u8 unk0B;
     /* 0x0C */ s8 unk0C;
     /* 0x0E */ s16 unk0E;
     /* 0x10 */ s16 unk10;
@@ -161,7 +161,8 @@ typedef struct {
     /* 0xAC */ f32 unkAC;
     /* 0xB0 */ void *unkB0;
     /* 0xB4 */ s32 unkB4;
-    /* 0xB8 */ char unkB8[8];
+    /* 0xB8 */ char unkB8[4];
+    /* 0xBC */ void *unkBC;
     /* 0xC0 */ void* unkC0; // light data only?
     /* 0xC4 */ char unkC4[4];
     /* 0xC8 */ u8 *unkC8;

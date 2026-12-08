@@ -307,7 +307,64 @@ s16 func_8001AC8C_main(s32 arg0, void (*arg1)(Gfx **, s32, s32), u8 arg2) {
     return idx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001ACDC_main);
+void func_80021B20_main(s16 arg0);
+void func_80030178_main(s32 arg0);
+void func_8003186C_main(HmfData *hmf);
+
+void func_8001ACDC_main(s16 id) {
+    HmfData *hmf;
+    s16 i;
+
+    if (HmfModelData[id].hmf == NULL) {
+        return;
+    }
+    D_800D1FE8_main--;
+    if (HmfModelData[id].unk09 != 0xFF && HmfModelData[id].unk14 != 0.0f) {
+        hmf = HmfModelData[id].unk6C;
+    } else {
+        hmf = HmfModelData[id].hmf;
+    }
+    HmfModelData[id].hmf = NULL;
+    if (HmfModelData[id].unk00 & 1) {
+        if (--hmf->unk0B == 0) {
+            func_80019C68_main(hmf->unk0E);
+            func_80019C68_main(hmf->unk0E + 1);
+        }
+        return;
+    }
+    if ((u8)HmfModelData[id].unk00 != 0) {
+        return;
+    }
+    if (--hmf->unk0B != 0) {
+        return;
+    }
+    if (hmf->unkBC != NULL) {
+        for (i = 0; i < 6; i++) {
+            if (gCameraList[i].unk4 == id) {
+                gCameraList[i].unk4 = -1;
+                break;
+            }
+        }
+    }
+    func_80019C68_main(hmf->unk0E);
+    func_80019C68_main(hmf->unk0E + 1);
+    func_8003186C_main(hmf);
+    if (hmf->unk38 != 0) {
+        func_80021B20_main(HmfModelData[id].unk10);
+    }
+    if (HmfModelData[id].unk08 != 0xFF) {
+        func_80030178_main(HmfModelData[id].unk08);
+    }
+    if (hmf->unkC8 != NULL) {
+        for (i = 0; i < hmf->unk2A; i++) {
+            func_80033354_main(hmf->unkC8[i]);
+        }
+    }
+    func_80019C00_main(hmf);
+    if (HmfModelData[id].unk02 != 0xFF) {
+        func_8002D4B8_main(HmfModelData[id].unk02);
+    }
+}
 
 void func_8001AFE4_main(void) {
     s16 i;
