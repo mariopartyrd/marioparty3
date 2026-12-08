@@ -1046,7 +1046,132 @@ s32 func_80039A6C_main(GAMEMES *gMes, Gfx **arg1) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_80039E80_main);
+s32 func_80039E80_main(GAMEMES *gMes, Gfx **arg1) {
+    s32 i;
+    s32 ret;
+    s32 n;
+    f32 scale;
+    f32 x0 = 0.0f;
+    f32 y0 = 0.0f;
+    f32 x1 = 0.0f;
+    f32 y1 = 0.0f;
+    f32 rate;
+    f32 x;
+    f32 y;
+    f32 left;
+    f32 right;
+    f32 top;
+    f32 bottom;
+    UnkGMesFx *fx;
+
+    ret = func_80038208_main(gMes);
+    rate = 1.0f;
+    left = 55.0f;
+    right = 265.0f;
+    top = 12.0f;
+    bottom = 228.0f;
+    n = 5;
+    switch (gMes->unk08) {
+        case 0:
+            for (i = 0; i < n; i++) {
+                HuSprScaleSet(gMes->strGId[0], i + 1, 1.0f, 1.0f);
+                func_80055458_main(gMes->strGId[0], i + 1, 0x80);
+            }
+            func_80054904_main(gMes->strGId[0], 0, 0, 0);
+            gMes->unk08 = 1;
+            gMes->unk0A = 0;
+            gMes->unk0C = 0;
+            break;
+        case 1:
+            if (gMes->unk0A < 4) {
+                if (gMes->unk0A == 0) {
+                    x0 = left;
+                    y0 = top;
+                    x1 = right;
+                    y1 = (bottom - top) * 0.5f;
+                    if (gMes->unk0C < 5) {
+                        rate = gMes->unk0C * 0.2f;
+                        gMes->unk0C++;
+                    } else {
+                        gMes->unk0A = 1;
+                        gMes->unk0C = 0;
+                    }
+                } else if (gMes->unk0A == 1) {
+                    x0 = right;
+                    y0 = (bottom - top) * 0.5f;
+                    x1 = (right - left) * 0.5f;
+                    y1 = bottom;
+                    if (gMes->unk0C < 7) {
+                        rate = gMes->unk0C * (1.0f / 7.0f);
+                        gMes->unk0C++;
+                    } else {
+                        gMes->unk0A = 2;
+                        gMes->unk0C = 0;
+                    }
+                } else if (gMes->unk0A == 2) {
+                    x0 = (right - left) * 0.5f;
+                    y0 = bottom;
+                    x1 = left;
+                    y1 = 120.0f;
+                    if (gMes->unk0C < 8) {
+                        rate = gMes->unk0C * 0.125f;
+                        gMes->unk0C++;
+                    } else {
+                        gMes->unk0A = 3;
+                        gMes->unk0C = 0;
+                    }
+                } else if (gMes->unk0A == 3) {
+                    x0 = left;
+                    y0 = 120.0f;
+                    x1 = 160.0f;
+                    y1 = 120.0f;
+                    if (gMes->unk0C < 10) {
+                        rate = gMes->unk0C * 0.1f;
+                        gMes->unk0C++;
+                    } else {
+                        gMes->unk0A = 4;
+                        gMes->unk0C = 0;
+                    }
+                }
+                x = (x1 - x0) * rate + x0;
+                y = (y1 - y0) * rate + y0;
+            } else {
+                x = 160.0f;
+                y = 120.0f;
+                gMes->unk08 = 2;
+                gMes->unk0C = 0;
+                for (i = 0; i < n; i++) {
+                    fx = &D_800B1BC0_main[i];
+                    fx->unk30 = 0xFF;
+                    func_80055458_main(gMes->strGId[0], i + 1, 0xFF);
+                }
+            }
+            func_80054904_main(gMes->strGId[0], 0, x, y);
+            break;
+        case 2:
+            if (gMes->unk04 >= 90) {
+                gMes->unk08 = 5;
+                gMes->unk0A = 0;
+            }
+            break;
+        case 5:
+            if (gMes->unk0A < 6) {
+                scale = cosdf(gMes->unk0A * 15.0f);
+                gMes->unk0A++;
+            } else {
+                scale = 0.0f;
+                gMes->unk08 = 6;
+            }
+            for (i = 0; i < n; i++) {
+                HuSprScaleSet(gMes->strGId[0], i + 1, scale, scale);
+            }
+            gMes->stat = 2;
+            break;
+        case 7:
+            break;
+    }
+    return ret;
+}
 
 s32 func_8003A2EC_main(GAMEMES *gMes, Gfx **arg1) {
     return func_80039E80_main(gMes, arg1);
