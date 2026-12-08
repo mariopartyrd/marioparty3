@@ -2730,7 +2730,112 @@ void func_8003F5C0_main(void) {
     gMesData[gMesTimerId].unk0C = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003F604_main);
+s32 func_8003F604_main(GAMEMES *gMes, Gfx **arg1) {
+    s32 i;
+    s32 ret;
+    s32 n1;
+    s32 n2;
+    f32 x;
+    char *str1 = "NEW";
+    char *str2 = "RECORD";
+
+    if (gMesCloseF || gMes->stat == 4) {
+        gMes->unk08 = 4;
+    }
+    ret = 1;
+    n1 = strlen(str1);
+    n2 = strlen(str2);
+    switch (gMes->unk08) {
+        case 0:
+            func_8003A37C_main(gMes, str1, 1, -1, -1);
+            func_8003A37C_main(gMes, str2, 1, -1, -1);
+            gMes->unk68 = gMes->unk6C = 0.5f;
+            x = 160.0f - ((n1 + n2 + 1) * 11 * gMes->unk68 - n1 * 11 * gMes->unk6C);
+            func_80054904_main(gMes->strGId[0], 0, gMes->unk60 - 160.0f + x, gMes->unk64);
+            gMes->unk03 = 0;
+            for (i = 0; i < n1; i++) {
+                HuSprScaleSet(gMes->strGId[0], i + 1, gMes->unk68, gMes->unk68);
+                func_80055458_main(gMes->strGId[0], i + 1, gMes->unk03);
+            }
+            x = (n1 + n2 + 1) * 11 * gMes->unk68 - n2 * 11 * gMes->unk6C + 160.0f;
+            gMes->unk70 = 0.0f;
+            func_80054904_main(gMes->strGId[1], 0, gMes->unk60 - 160.0f + x, gMes->unk64);
+            func_800552DC_main(gMes->strGId[1], 0, gMes->unk70);
+            for (i = 0; i < n2; i++) {
+                HuSprScaleSet(gMes->strGId[1], i + 1, gMes->unk6C, gMes->unk6C);
+                func_80055458_main(gMes->strGId[1], i + 1, gMes->unk03);
+            }
+            D_800D6A58_main = 1;
+            D_800D1100_main = 0;
+            gMes->unk08 = 1;
+            gMes->unk10 = 90.0f;
+            break;
+        case 1:
+            gMes->unk10 += 21.0f;
+            gMes->unk68 += 0.016666668f;
+            gMes->unk6C = 1.0f - sindf(gMes->unk10) * 0.5f;
+            x = 160.0f - ((n1 + n2 + 1) * 11 * gMes->unk68 - n1 * 11 * gMes->unk68);
+            gMes->unk70 += 12.0f;
+            gMes->unk03 += 8;
+            func_80054904_main(gMes->strGId[0], 0, gMes->unk60 - 160.0f + x, gMes->unk64);
+            func_800552DC_main(gMes->strGId[0], 0, gMes->unk70);
+            for (i = 0; i < n1; i++) {
+                HuSprScaleSet(gMes->strGId[0], i + 1, gMes->unk68, gMes->unk68);
+                func_80055458_main(gMes->strGId[0], i + 1, gMes->unk03);
+            }
+            x = (n1 + n2 + 1) * 11 * gMes->unk68 - n2 * 11 * gMes->unk68 + 160.0f;
+            func_80054904_main(gMes->strGId[1], 0, gMes->unk60 - 160.0f + x, gMes->unk64);
+            for (i = 0; i < n2; i++) {
+                HuSprScaleSet(gMes->strGId[1], i + 1, gMes->unk6C, gMes->unk6C);
+                func_80055458_main(gMes->strGId[1], i + 1, gMes->unk03);
+            }
+            if (gMes->unk04 >= 30) {
+                gMes->stat = 2;
+                func_800552DC_main(gMes->strGId[0], 0, 0.0f);
+                for (i = 0; i < n1; i++) {
+                    func_80055458_main(gMes->strGId[0], i + 1, 0xFF);
+                }
+                for (i = 0; i < n2; i++) {
+                    func_80055458_main(gMes->strGId[1], i + 1, 0xFF);
+                }
+                gMes->unk0A = 30;
+                gMes->unk08 = 2;
+            }
+            break;
+        case 2:
+            if (--gMes->unk0A == -1) {
+                gMes->unk0A = 0xFF;
+                gMes->unk08 = 3;
+            }
+            break;
+        case 3:
+            if ((gMes->unk0A -= 16) <= 0) {
+                gMes->unk0A = 0;
+                gMes->unk08 = 4;
+            }
+            for (i = 0; i < n1; i++) {
+                func_80055458_main(gMes->strGId[0], i + 1, gMes->unk0A);
+            }
+            for (i = 0; i < n2; i++) {
+                func_80055458_main(gMes->strGId[1], i + 1, gMes->unk0A);
+            }
+            if (gMes->unk04 >= 61) {
+                gMes->unk08 = 4;
+            }
+            break;
+        case 4:
+            GMesSprKill(gMes);
+            ret = 0;
+            break;
+    }
+    if (gMes->unk04 == 10) {
+        HuAudFXPlay(0x252);
+    }
+    if (gMes->unk04 >= 56) {
+        gMes->stat = 2;
+    }
+    return ret;
+}
 
 s32 func_8003FD34_main(GAMEMES *gMes, Gfx **arg1) {
     s32 ret;
