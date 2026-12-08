@@ -117,7 +117,7 @@ u16 MBDCameraPos2DSet(Vec2f *);
 void MBDCameraPos2DGet(Vec2f *);
 f32 MBDCameraSpeedGet(void);
 void func_80100124_name_81(UnkBoard4 *, s32);
-Object *func_800D8314_name_81(s32, s32, f32, f32, s32);
+Object *func_800D8314_name_81(s32, s32, f32, f32, u32 *);
 void func_800FCF50_name_81(s32, s32);
 void func_800D8E88_name_81(Object *);
 void func_800D8F3C_name_81(Object *);

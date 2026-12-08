@@ -1,5 +1,15 @@
 #include "common.h"
 #include "ovl_81.h"
+typedef struct NameModelWork {
+    /* 0x00 */ Object *unk_00;
+    /* 0x04 */ f32 unk_04;
+} NameModelWork;
+
+Object *func_800D7F4C_name_81(void);
+void func_800D85B4_name_81(omObjData *);
+void func_800D87E8_name_81(omObjData *);
+s16 func_800D7DA0_name_81(s16);
+
 /* name_81's board objects are 0x4C bytes: the two s16 fields sit 2 bytes later than in Object */
 typedef struct NameObjectTail {
     /* 0x00 */ s32 head[0x44 / 4];
@@ -114,7 +124,70 @@ Object *func_800D7F4C_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8010_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8314_name_81);
+Object *func_800D8314_name_81(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u32 *arg4) {
+    Object *object;
+    omObjData *objData;
+    NameModelWork *work;
+    HmfModel *model;
+    u32 *dataPtr;
+    s16 mdlIdx;
+    s16 motionCnt;
+    s16 i;
+    u8 temp;
+
+    dataPtr = arg4;
+    motionCnt = 0;
+
+    object = func_800D7F4C_name_81();
+    if (object != NULL) {
+        object->unk8 = 0xFF;
+
+        if (dataPtr != NULL) {
+            motionCnt = dataPtr[0];
+            dataPtr++;
+        }
+
+        objData = object->omObj1 = omAddObj(0x4000, 1, motionCnt, -1, func_800D85B4_name_81);
+
+        mdlIdx = func_8000B108_main(arg0, 0x6A9);
+        omSetStatBit(objData, 0x80);
+        objData->model[0] = mdlIdx;
+        omSetRot(objData, 0.0f, 0.0f, 0.0f);
+        func_8001C814_main(mdlIdx, 2, 2);
+        func_8001C8A8_main(mdlIdx, 1);
+        Hu3DModelScaleSet(mdlIdx, 0.0f, 0.0f, 0.0f);
+        if (HmfModelData[mdlIdx].unk02 != 0xFF) {
+            object->unk46 = func_800D7DA0_name_81(HmfModelData[mdlIdx].unk02);
+        }
+
+        work = HuMemMemoryAllocTemp(sizeof(NameModelWork));
+        objData->data = work;
+        work->unk_00 = object;
+        work->unk_04 = arg2;
+
+        for (i = 0; i < motionCnt; i++) {
+            objData->motion[i] = func_800D7DC8_name_81(*dataPtr++);
+        }
+
+        if ((arg1 >= 0) && (arg3 > 0.0f)) {
+            objData = object->omObj2 = omAddObj(0x4000, 1, 0, -1, func_800D87E8_name_81);
+            mdlIdx = func_8000B108_main(arg1, 0x229);
+            omSetStatBit(objData, 0x80);
+            objData->model[0] = mdlIdx;
+            omSetRot(objData, 0.0f, 0.0f, 0.0f);
+            func_8001C8A8_main(mdlIdx, 1);
+            Hu3DModelScaleSet(mdlIdx, 0.0f, 0.0f, 0.0f);
+
+            work = HuMemMemoryAllocTemp(sizeof(NameModelWork));
+            objData->data = work;
+            work->unk_00 = object;
+            work->unk_04 = arg3;
+        } else {
+            object->omObj2 = NULL;
+        }
+    }
+    return object;
+}
 
 void func_800D85A8_name_81(f32 arg0) {
     D_80100E10_name_81 = arg0;
