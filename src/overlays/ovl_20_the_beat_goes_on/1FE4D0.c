@@ -33,6 +33,42 @@ typedef struct BeatGoesOnPlayer {
     /* 0x24 */ s16 unk24;
 } BeatGoesOnPlayer;
 
+typedef struct BeatSprFrame {
+    /* 0x00 */ s16 index;
+    /* 0x02 */ char unk02[6];
+} BeatSprFrame; // sizeof 0x8
+
+typedef struct BeatSprCel {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ BeatSprFrame *frames;
+} BeatSprCel; // sizeof 0x8
+
+typedef struct BeatSprBank {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ BeatSprCel *cels;
+    /* 0x14 */ char unk14[4];
+} BeatSprBank; // sizeof 0x18
+extern BeatSprBank *D_800D408C_main;
+
+typedef struct BeatSprInfo {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ u16 bank;
+    /* 0x04 */ s16 frame;
+    /* 0x06 */ s16 cel;
+} BeatSprInfo;
+
+typedef struct BeatSprOffset {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+} BeatSprOffset;
+extern BeatSprOffset D_8010C2F0_the_beat_goes_on[];
+
+typedef struct BeatIconWork {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ char unk0C[0xC];
+    /* 0x18 */ BeatSprInfo *info;
+} BeatIconWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801059A0_the_beat_goes_on);
 
 void func_80105C68_the_beat_goes_on(BeatGoesOnPlayer *player) {
@@ -89,7 +125,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80106708_the_beat_goes_on);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80106BE0_the_beat_goes_on);
+void func_80106BE0_the_beat_goes_on(omObjData *obj) {
+    BeatIconWork *work = obj->data;
+    BeatSprInfo *info = work->info;
+    u16 model = info->model;
+    BeatSprCel *cel;
+    s16 index;
+    f32 vx;
+    f32 vy;
+    f32 vz;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    obj->rot.x = CRot.x;
+    obj->rot.y = CRot.y;
+    obj->rot.z = CRot.z;
+    Hu3DModelRotSet(model, obj->rot.x, obj->rot.y, obj->rot.z);
+    cel = &D_800D408C_main[info->bank].cels[info->cel];
+    index = cel->frames[info->frame].index;
+    vx = D_8010C2F0_the_beat_goes_on[index].x - 16;
+    vy = 16 - D_8010C2F0_the_beat_goes_on[index].y;
+    vz = 0.0f;
+    x = vx * cosdf(CRot.y) + sindf(CRot.y) * vz;
+    y = vy * cosdf(CRot.x) - sindf(CRot.x) * vz;
+    z = vy * sindf(CRot.x) + sindf(CRot.x) * vz - vx * sindf(CRot.y) + cosdf(CRot.y) * vz;
+    x *= obj->scale.x;
+    y *= obj->scale.y;
+    z *= obj->scale.z;
+    x += obj->trans.x;
+    y += obj->trans.y;
+    z += obj->trans.z;
+    Hu3DModelPosSet(obj->model[3], x, y, z);
+    work->pos.x = x;
+    work->pos.y = y;
+    work->pos.z = z;
+    Hu3DModelRotSet(obj->model[3], CRot.x, CRot.y, CRot.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80106E40_the_beat_goes_on);
 
