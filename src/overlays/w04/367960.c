@@ -355,6 +355,8 @@ extern s32 D_8011C884_w04[];
 void func_80110080_w04(void);
 void func_8010B1FC_w04(void);
 
+void func_80112378_w04(void);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1440,7 +1442,75 @@ void func_8010C554_w04(Object *arg0) {
     MBModelDispOff(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010C5F4_w04);
+s32 func_8010C5F4_w04(s32 playerIndex) {
+    s32 hasRareItem = 0;
+    s16 grp;
+    void *data;
+    s16 spriteId;
+    s32 i;
+    s32 duration;
+    Process *process;
+
+    grp = HuSprGrpCreate(1, 5);
+    data = DataRead(0x13020E);
+    spriteId = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(grp, 0, spriteId, 0);
+    HuSprPriSet(grp, 0, 0xA);
+    func_800550F4_main(grp, 0, 0);
+    HuSprAttrSet(grp, 0, 0x1000);
+    func_80054904_main(grp, 0, D_8011C69C_w04[playerIndex].x,
+                       D_8011C69C_w04[playerIndex].y);
+    func_80055458_main(grp, 0, 0);
+    HuAudFXPlay(0x134);
+
+    for (i = 0; i < 0x11; i++) {
+        func_80054904_main(grp, 0,
+                           (i * D_8011C6BC_w04[playerIndex].x) +
+                               D_8011C69C_w04[playerIndex].x,
+                           (i * D_8011C6BC_w04[playerIndex].y) +
+                               D_8011C69C_w04[playerIndex].y);
+        func_80055458_main(grp, 0, i << 4);
+        HuPrcVSleep();
+    }
+    func_80055458_main(grp, 0, 0xFF);
+
+    if (MBItemFind(playerIndex, 0xC) != -1) {
+        hasRareItem = 1;
+        process = omAddPrcObj(func_80112378_w04, 0x4002, 0, 0);
+        process->user_data = (void *)playerIndex;
+    }
+
+    if (!hasRareItem) {
+        GwPlayer[playerIndex].star--;
+    }
+    MBPlayerVibrate(playerIndex, 5);
+    HuAudFXPlay(0x257);
+
+    duration = hasRareItem ? 0x78 : 0x1E;
+    for (i = 0; i < duration; i++) {
+        func_80054904_main(grp, 0,
+                           (D_8011C6BC_w04[playerIndex].x * 16.0f) +
+                               D_8011C69C_w04[playerIndex].x,
+                           (D_8011C6BC_w04[playerIndex].y * 16.0f) +
+                               D_8011C69C_w04[playerIndex].y +
+                               (sindf(i * 90) * 4.0f));
+        HuPrcVSleep();
+    }
+
+    for (i = 0x10; i >= 0; i--) {
+        func_80054904_main(grp, 0,
+                           (i * D_8011C6BC_w04[playerIndex].x) +
+                               D_8011C69C_w04[playerIndex].x,
+                           (i * D_8011C6BC_w04[playerIndex].y) +
+                               D_8011C69C_w04[playerIndex].y);
+        func_80055458_main(grp, 0, i << 4);
+        HuPrcVSleep();
+    }
+    HuSprGrpKill(grp);
+    HuSprKill(spriteId);
+    return !hasRareItem;
+}
 
 void func_8010CA3C_w04(void) {
     func_800EC3E4_shared_board();
