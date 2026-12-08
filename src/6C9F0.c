@@ -22,7 +22,28 @@ INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006C4C8_main);
 
 INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006CD00_main);
 
-INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006CE90_main);
+void func_8006CE90_main(ALEventQueue *evtq, ALEventListItem *item) {
+    OSIntMask mask;
+    ALLink *node;
+    ALEventListItem *nextItem;
+
+    mask = osSetIntMask(OS_IM_NONE);
+    for (node = &evtq->allocList; node != 0; node = node->next) {
+        if (!node->next) {
+            alLink((ALLink *)item, node);
+            break;
+        } else {
+            nextItem = (ALEventListItem *)node->next;
+            if (item->delta < nextItem->delta) {
+                nextItem->delta -= item->delta;
+                alLink((ALLink *)item, node);
+                break;
+            }
+            item->delta -= nextItem->delta;
+        }
+    }
+    osSetIntMask(mask);
+}
 
 #include "PR/n_libaudio.h"
 
