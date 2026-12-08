@@ -663,7 +663,14 @@ s16 func_8010ED34_duel04(void) {
     return table[player->stats.partners.frontID];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010EDDC_duel04);
+s16 func_8010EDDC_duel04(s32 index) {
+    s16 table[] = {
+        70, 10, 50, 20, 30, 90,
+        10, 10, 20, 80, 60, 30
+    };
+
+    return table[index];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010EE5C_duel04);
 
@@ -692,8 +699,6 @@ void func_80110C94_duel04(void) {
         func_80110124_duel04(1);
     }
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AFC4_duel04);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AFDC_duel04);
 
