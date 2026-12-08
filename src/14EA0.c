@@ -419,7 +419,13 @@ void func_80017A84_main(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     p->unk6 = arg4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017AD8_main);
+s16 func_80017AD8_main(s32 id) {
+    void *data = DataRead(id);
+    s16 ret = func_800329B4_main(data);
+
+    DataClose(data);
+    return ret;
+}
 
 void func_80017B20_main(s16 arg0, s16 arg1, u8 arg2, u8 arg3) {
     func_80032FC0_main(D_800D20B8_main[arg1][arg0], arg2, arg3);
