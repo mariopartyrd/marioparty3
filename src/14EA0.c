@@ -324,7 +324,7 @@ typedef struct UnkMtxAnim {
 } UnkMtxAnim;
 
 void func_8008A070_main(Mtx *);
-void func_80017D24_main(Mtx *, f32, f32, f32);
+void func_80017D24_main(f32 mf[4][4], f32 x, f32 y, f32 z);
 void func_80017CD0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
 
 void func_80017128_main(s16 model, UnkMtxAnim *anim, Mtx *mtx, s16 frame) {
@@ -341,7 +341,7 @@ void func_80017128_main(s16 model, UnkMtxAnim *anim, Mtx *mtx, s16 frame) {
         func_80017C10_main(mtx, m->pos.x, m->pos.y, m->pos.z);
     }
     if (m->rot.x != 0.0f || m->rot.y != 0.0f || m->rot.z != 0.0f) {
-        func_80017D24_main(mtx, m->rot.x, m->rot.y, m->rot.z);
+        func_80017D24_main((f32(*)[4])mtx, m->rot.x, m->rot.y, m->rot.z);
     }
     if (m->scale.x != 1.0f || m->scale.y != 1.0f || m->scale.z != 1.0f) {
         func_80017CD0_main((f32(*)[4])mtx, m->scale.x, m->scale.y, m->scale.z);
@@ -475,7 +475,54 @@ void func_80017CD0_main(f32 mf[4][4], f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017D24_main);
+void func_80017D24_main(f32 m[4][4], f32 x, f32 y, f32 z) {
+    f32 rot[3][3];
+    f32 sx, cx;
+    f32 sy, cy;
+    f32 sz, cz;
+    f32 n00, n01, n02, n10, n11, n12;
+
+    sincosdf(x, &sx, &cx);
+    if (x == y) {
+        sy = sx;
+        cy = cx;
+    } else {
+        sincosdf(y, &sy, &cy);
+    }
+    if (x == z) {
+        sz = sx;
+        cz = cx;
+    } else if (y == z) {
+        sz = sy;
+        cz = cy;
+    } else {
+        sincosdf(z, &sz, &cz);
+    }
+    rot[0][0] = cy * cz;
+    rot[0][1] = cy * sz;
+    rot[0][2] = -sy;
+    rot[1][0] = sx * sy * cz - cx * sz;
+    rot[1][1] = sx * sy * sz + cx * cz;
+    rot[1][2] = sx * cy;
+    rot[2][0] = cx * sy * cz + sx * sz;
+    rot[2][1] = cx * sy * sz - sx * cz;
+    rot[2][2] = cx * cy;
+    n00 = rot[0][0] * m[0][0] + rot[0][1] * m[1][0] + rot[0][2] * m[2][0];
+    n01 = rot[0][0] * m[0][1] + rot[0][1] * m[1][1] + rot[0][2] * m[2][1];
+    n02 = rot[0][0] * m[0][2] + rot[0][1] * m[1][2] + rot[0][2] * m[2][2];
+    n10 = rot[1][0] * m[0][0] + rot[1][1] * m[1][0] + rot[1][2] * m[2][0];
+    n11 = rot[1][0] * m[0][1] + rot[1][1] * m[1][1] + rot[1][2] * m[2][1];
+    n12 = rot[1][0] * m[0][2] + rot[1][1] * m[1][2] + rot[1][2] * m[2][2];
+    m[2][0] = rot[2][0] * m[0][0] + rot[2][1] * m[1][0] + rot[2][2] * m[2][0];
+    m[2][1] = rot[2][0] * m[0][1] + rot[2][1] * m[1][1] + rot[2][2] * m[2][1];
+    m[2][2] = rot[2][0] * m[0][2] + rot[2][1] * m[1][2] + rot[2][2] * m[2][2];
+    m[0][0] = n00;
+    m[0][1] = n01;
+    m[0][2] = n02;
+    m[1][0] = n10;
+    m[1][1] = n11;
+    m[1][2] = n12;
+}
 
 void func_80018044_main(const f32 a[4][4], const f32 b[4][4], f32 dst[4][4]) {
     s32 i;
