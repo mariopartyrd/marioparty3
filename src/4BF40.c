@@ -229,7 +229,54 @@ void func_8004C4C4_main(omObjData *object) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004C76C_main);
+void func_8004C76C_main(omObjData *object) {
+    UnkStruct_8004B7B0 *w = object->data;
+    u32 i;
+
+    func_8004BC00_main();
+    for (i = 0; i < object->work[0]; i++, w++) {
+        Vec pos, at, up;
+        UnkStruct_800D6A78 hit;
+        f32 a[2];
+        f32 b[2];
+        f32 dist;
+        f32 rot_x = CRotM[i].x;
+        f32 rot_y = CRotM[i].y;
+
+        pos.x = CenterM[i].x + sindf(rot_y) * cosdf(rot_x) * CZoomM[i];
+        pos.y = CenterM[i].y + -sindf(rot_x) * CZoomM[i];
+        pos.z = CenterM[i].z + CZoomM[i] * (cosdf(rot_y) * cosdf(rot_x));
+        at.x = CenterM[i].x;
+        at.y = CenterM[i].y;
+        at.z = CenterM[i].z;
+        up.x = sindf(rot_y) * sindf(rot_x);
+        up.y = cosdf(rot_x);
+        up.z = cosdf(rot_y) * sindf(rot_x);
+        D_800D04B8_main[i][1] = pos.x;
+        D_800D04B8_main[i][2] = pos.z;
+        D_800D04B8_main[i][0] = CRotM[i].y;
+        D_800D04B8_main[i][3] = gCameraList[i].fov[0];
+        D_800D04B8_main[i][4] = D_800CCF98_main[i];
+        D_800D04B8_main[i][5] = D_800D4198_main[i];
+        Hu3DCamSetPositionOrientation(i, &pos, &at, &up);
+        Hu3DCamUpdateMtx(i);
+        dist = HuSqrtf((CenterM[i].x - pos.x) * (CenterM[i].x - pos.x) + (CenterM[i].y - pos.y) * (CenterM[i].y - pos.y) + (CenterM[i].z - pos.z) * (CenterM[i].z - pos.z));
+        w->unk04 = w->unk14 / dist * w->unk0C;
+        w->unk08 = w->unk14 / dist * w->unk10;
+        func_8004CB44_main(&hit, &D_800CD2A8_main[i]);
+        func_80012B14_main(0, &hit, a);
+        func_80012B14_main(0, &w->unk20, b);
+        w->unk18 = (a[0] - b[0]) * w->unk0C;
+        w->unk1C = (a[1] - b[1]) * w->unk10;
+        if (w->unk2C != 0) {
+            ((void (*)(UnkStruct_8004B7B0 *))w->unk2C)(w);
+            if (i != object->work[0] - 1) {
+                gDPPipeSync(gMainGfxPos++);
+            }
+        }
+    }
+    gSPEndDisplayList(gMainGfxPos++);
+}
 
 void func_8004CB44_main(UnkStruct_800D6A78 *out, UnkStruct_800D6A78 *normal) {
     Vec eye;
