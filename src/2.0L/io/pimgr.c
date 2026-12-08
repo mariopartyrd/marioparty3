@@ -23,7 +23,7 @@ extern void __osDevMgrMain(void *);
 extern void __osPiCrateAccessQueue(void);
 extern s32 __osEPiRawStartDma(OSPiHandle *, s32, u32, void *, u32);
 
-void ramromMain(void *arg);
+static void ramromMain(void *arg);
 
 void osCreatePiManager(OSPri pri, OSMesgQueue *cmdQ, OSMesg *cmdBuf, s32 cmdMsgCnt) {
     u32 savedMask;
@@ -64,4 +64,22 @@ void osCreatePiManager(OSPri pri, OSMesgQueue *cmdQ, OSMesg *cmdBuf, s32 cmdMsgC
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/pimgr", ramromMain);
+static void ramromMain(void *arg) {
+    u32 sent;
+    u8 tmp;
+
+    osCreateMesgQueue(&D_800C38E0_main, D_800C38F8_main, 1);
+    osCreateMesgQueue(&D_800C3900_main, D_800C3918_main, 1);
+    osSetEventMesg(OS_EVENT_RDB_REQ_RAMROM, &D_800C38E0_main, NULL);
+    osSetEventMesg(OS_EVENT_RDB_FREE_RAMROM, &D_800C3900_main, NULL);
+    while (TRUE) {
+        osRecvMesg(&D_800C38E0_main, NULL, OS_MESG_BLOCK);
+        __osPiGetAccess();
+        sent = 0;
+        while (sent == 0) {
+            sent += __osRdbSend(&tmp, 1, RDB_TYPE_GtoH_RAMROM);
+        }
+        osRecvMesg(&D_800C3900_main, NULL, OS_MESG_BLOCK);
+        __osPiRelAccess();
+    }
+}
