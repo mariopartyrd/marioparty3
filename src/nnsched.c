@@ -66,7 +66,40 @@ void EventBroadcast(s32 event) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/nnsched", EventHandler);
+extern s32 D_800D2094_main;
+extern u32 D_800CE210_main;
+extern u32 D_800CE2C8_main;
+extern void HuProfRecordAwaitRsp(void);
+extern void func_8007EC00_main(void);
+extern void PRENMICallbackVibrator();
+
+void EventHandler(void) {
+    OSMesg msg;
+
+    while (1) {
+        osRecvMesg(&D_800BBAC8_main, &msg, OS_MESG_BLOCK);
+        switch ((s32)msg) {
+            case 0x29A:
+                D_800D2094_main++;
+                HuProfRecordAwaitRsp();
+                EventBroadcast(1);
+                if (D_800CCF2C_main != 0) {
+                    D_800CE210_main++;
+                    if (D_800CE210_main >= 10 / D_800CE2C8_main) {
+                        func_8007EC00_main();
+                    }
+                }
+                break;
+            case 0x29D:
+                osViSetYScale(1.0f);
+                osViBlack(1);
+                EventBroadcast(2);
+                PRENMICallbackVibrator();
+                D_800CCF2C_main = 1;
+                break;
+        }
+    }
+}
 
 typedef struct ScTask {
     /* 0x00 */ OSTask list;
