@@ -111,7 +111,44 @@ INCLUDE_ASM("asm/nonmatchings/sprput", func_800579E4_main);
 
 INCLUDE_ASM("asm/nonmatchings/sprput", func_800589F4_main);
 
-INCLUDE_ASM("asm/nonmatchings/sprput", func_8005988C_main);
+extern s32 D_800BD830_main;
+extern s32 D_800BD834_main;
+extern s32 D_800BD838_main;
+void func_800341D0_main(Gfx **gdl, void *timg, s32 fmt, s32 siz, s32 width, s32 height, s32 uls, s32 ult, s32 lrs,
+                        s32 lrt, s32 pal, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
+void func_80034998_main(Gfx **gdl, u8 *timg, s32 fmt, u32 width, u32 height, s32 uls, s32 ult, s32 lrs, s32 lrt,
+                        s32 pal, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
+void func_80059CDC_main(Gfx **gdl, HuSprite *sprite, u16 height, u16 uls, u16 ult, u16 lrs, u16 lrt, u16 cms,
+                        u16 cmt, u16 masks, u16 maskt);
+
+void func_8005988C_main(Gfx **gdl, HuSprite *sprite, u16 height, u16 uls, u16 ult, u16 lrs, u16 lrt, u16 cms,
+                        u16 cmt, u16 masks, u16 maskt) {
+    HuSprite_Unk84_Unk00_Struct *tex = &sprite->unk_84->unk00[sprite->unk_90];
+    Gfx *gfx = *gdl;
+
+    switch (D_800BD838_main) {
+        case 0:
+            gDPLoadTextureTile_4b(gfx++, 0x02000000, D_800BD830_main, tex->unk04, height, uls, ult, lrs, lrt, 0, cms,
+                                  cmt, masks, maskt, 0, 0);
+            break;
+        case 1:
+            func_80034998_main(&gfx, (u8 *)0x02000000, D_800BD830_main, tex->unk04, height, uls, ult, lrs, lrt, 0,
+                               cms, cmt, masks, maskt, 0, 0);
+            break;
+        case 2:
+            func_800341D0_main(&gfx, (void *)0x02000000, D_800BD830_main, D_800BD834_main, tex->unk04, tex->unk06, uls,
+                               ult, lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0);
+            break;
+        case 3:
+            func_8003465C_main(&gfx, (void *)0x02000000, D_800BD830_main, D_800BD834_main, tex->unk04, height, uls,
+                               ult, lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0);
+            break;
+    }
+    if (sprite->unk_24 & 0x2000) {
+        func_80059CDC_main(&gfx, sprite, height, uls, ult, lrs, lrt, cms, cmt, masks, maskt);
+    }
+    *gdl = gfx;
+}
 
 extern s32 D_800A1EB0_main;
 extern s32 D_800BD830_main;
