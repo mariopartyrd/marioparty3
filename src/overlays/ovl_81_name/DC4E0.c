@@ -73,7 +73,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F53C4_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F54A4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F55FC_name_81);
+void func_800F55FC_name_81(s32 playerNo) {
+    Name81Panel *panel = &D_80105630_name_81[playerNo];
+    s16 group = HuSprGrpCreate(0x1D, 2);
+
+    panel->group = group;
+    func_80055024_main(group, 0, D_80105414_name_81[0], 0);
+    HuSprPriSet(group, 0, ((playerNo * 5) + 0x4790));
+    HuSprAttrSet(group, 0, 0);
+    func_80054904_main(group, 0, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F56C0_name_81);
 
