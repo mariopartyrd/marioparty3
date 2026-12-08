@@ -436,7 +436,23 @@ void func_8005CC18_main(TextWindow *arg0) {
     func_8005CC3C_main(arg0, arg0->unk_34 + arg0->unk_29);
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005CC3C_main);
+s32 func_8005CC3C_main(TextWindow *window, s32 arg1) {
+    s32 w;
+
+    D_800D209C_main = (s16)arg1;
+    window->unk54 = arg1 + window->unk54;
+    if (gLanguageIndex == LANGUAGE_JAPANESE) {
+        w = window->unk27;
+    } else if (window->unk_38 & 0x80000) {
+        w = 10;
+    } else {
+        w = D_800A2194_main[*window->unkCC];
+    }
+    if (w + window->unk54 > window->unk4C + window->unk50 && *window->unkCC >= 0x20) {
+        return func_8005CCF0_main(window);
+    }
+    return 1;
+}
 
 s32 func_8005CCF0_main(TextWindow *window) {
     window->unk54 = window->unk4C;
