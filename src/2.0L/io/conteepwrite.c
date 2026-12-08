@@ -33,7 +33,56 @@ s32 __osSiRawStartDma(s32 direction, void *dramAddr);
 s32 __osEepStatus(OSMesgQueue *mq, OSContStatus *data);
 void __osPackEepWriteData(u8 address, u8 *buffer);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/conteepwrite", osEepromWrite);
+s32 osEepromWrite(OSMesgQueue *mq, u8 address, u8 *buffer) {
+    s32 ret = 0;
+    u16 type;
+    u8 *ptr = (u8 *)&D_800D0470_main.ramarray;
+    __OSContEepromFormat eepromformat;
+    OSContStatus sdata;
+    u8 temp[8];
+
+    __osSiGetAccess();
+    ret = __osEepStatus(mq, &sdata);
+    type = sdata.type & (0x8000 | 0x4000);
+    if (ret == 0) {
+        switch (type) {
+            case 0x8000:
+                if (address >= 64) {
+                    ret = -1;
+                }
+                break;
+            case 0x8000 | 0x4000:
+                if (D_800D2004_main) {
+                    D_800D2004_main = 0;
+                    __osSiRelAccess();
+                    osEepromRead(mq, (address ^ 1), temp);
+                    __osSiGetAccess();
+                }
+                break;
+            default:
+                ret = 8;
+                break;
+        }
+    }
+    if (ret != 0) {
+        __osSiRelAccess();
+        return ret;
+    }
+    while (sdata.status & 0x80) {
+        __osEepStatus(mq, &sdata);
+    }
+    __osPackEepWriteData(address, buffer);
+    ret = __osSiRawStartDma(OS_WRITE, &D_800D0470_main);
+    osRecvMesg(mq, NULL, OS_MESG_BLOCK);
+    ret = __osSiRawStartDma(OS_READ, &D_800D0470_main);
+    D_800D1F58_main = 5;
+    osRecvMesg(mq, NULL, OS_MESG_BLOCK);
+    ptr += 4;
+    eepromformat = *(__OSContEepromFormat *)ptr;
+    ret = (eepromformat.rxsize & 0xC0) >> 4;
+    __osSiRelAccess();
+    return ret;
+}
 
 void __osPackEepWriteData(u8 address, u8 *buffer) {
     u8 *ptr = (u8 *)&D_800D0470_main.ramarray;
