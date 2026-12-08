@@ -1,5 +1,7 @@
 #include "common.h"
 #include "ovl_81.h"
+extern s16 D_801053F0_name_81[];
+
 extern s32 D_801012EC_name_81;
 
 extern s8 D_800A176D_main;
@@ -672,12 +674,35 @@ void func_800F0DF8_name_81(s16 arg0, s32 arg1) {
     func_8005B43C_main(arg0, func_800F0700_name_81(arg1), -1, -1);
 }
 
-void func_800F0E4C_name_81(s16 window, s16 index) {
+void func_800F0E4C_name_81(s32 window, s16 index) {
     func_8005D294_main(window);
     func_8005B43C_main(window, D_80101260_name_81[index], -2, -2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0EA8_name_81);
+s32 func_800F0EA8_name_81(s16 arg0, s16 arg1, s16 arg2) {
+    s16 sp18[2];
+    s16 sp20[2];
+    s32 win;
+
+    func_80060394_main(1, sp18, D_80101260_name_81[0]);
+    func_80060394_main(1, sp20, D_80101260_name_81[1]);
+
+    if (sp20[0] > sp18[0]) {
+        D_801053F0_name_81[0] = sp20[0];
+    } else {
+        D_801053F0_name_81[0] = sp18[0];
+    }
+    D_801053F0_name_81[1] = sp18[1];
+    arg1 += 0xA0;
+    win = func_8005A968_main(arg1 - (D_801053F0_name_81[0] / 2), arg2,
+                             D_801053F0_name_81[0], D_801053F0_name_81[1], 0, 4);
+    func_8005BE30_main(win, 9);
+    func_8005BEE0_main(win, 0);
+    func_8005BDFC_main(win, 0);
+    func_8005B63C_main(win, 0, 0x20000);
+    func_800F0E4C_name_81(win, arg0);
+    return win;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0FE8_name_81);
 
