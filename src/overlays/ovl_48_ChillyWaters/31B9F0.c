@@ -6967,7 +6967,232 @@ Process *func_80119C54_ChillyWaters(Vec *arg0, Vec *arg1, Vec *out, f32 speed) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_48_ChillyWaters/31B9F0", MB1Ev_ActionTimeSpr);
+void MB1Ev_ActionTimeSpr(void) {
+    s32 spr[3][4];
+    s32 base;
+    s32 num;
+    s32 grp;
+    Process *proc;
+    Unk3 *help;
+    void *data;
+    s32 cgrp;
+    f32 f;
+    f32 angle;
+    f32 step;
+    s32 i;
+    s32 j;
+    s32 count;
+    s32 flag;
+    s32 done;
+    s32 alpha;
+
+    i = 0;
+    proc = HuPrcCurrentGet();
+    data = DataRead(0x1300F7);
+    base = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x1300F8);
+    spr[0][0] = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x1300FB);
+    spr[0][1] = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x1300F9);
+    spr[0][2] = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x1300FA);
+    spr[0][3] = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x1300FC);
+    num = func_80055810_main(data);
+    DataClose(data);
+    do {
+        data = DataRead((GwPlayer[i].chr + 8) | 0x210000);
+        spr[1][i] = func_80055810_main(data);
+        DataClose(data);
+        i++;
+    } while (i < 4);
+
+    grp = HuSprGrpCreate(1, 5);
+    func_80055024_main(grp, 0, base, 0);
+    HuSprAttrReset(grp, 0, 0xFFFF);
+    HuSprAttrSet(grp, 0, 0x1008);
+    HuSprPriSet(grp, 0, 0x1000);
+    func_80054904_main(grp, 0, 0xA0, 0x5A);
+
+    f = 0.0f;
+    step = 30.0f;
+    count = 0;
+    flag = 0;
+    while (TRUE) {
+        if (f >= 90.0f && flag == 0) {
+            flag = 1;
+            count++;
+        }
+        if (f >= 360.0f) {
+            flag = 0;
+            f -= 360.0f;
+        }
+        if (f >= 180.0f && f <= 360.0f) {
+            HuSprAttrSet(grp, 0, 2);
+        } else {
+            HuSprAttrReset(grp, 0, 2);
+        }
+        angle = f;
+        if (f >= 180.0f) {
+            angle = f - 180.0f;
+        }
+        HuSprScaleSet(grp, 0, 1.0f, sindf(angle));
+        if (count >= 2) {
+            break;
+        }
+        HuPrcVSleep();
+        f += step;
+    }
+    HuSprAttrReset(grp, 0, 2);
+    HuSprScaleSet(grp, 0, 1.0f, 1.0f);
+
+    help = func_800E210C_shared_board(0x14, 0xA0, 1);
+    for (i = 0; i < 4; i++) {
+        cgrp = spr[2][i] = HuSprGrpCreate(6, 5);
+        func_80055024_main(cgrp, 0, num, 0);
+        func_800550F4_main(cgrp, 0, 0);
+        HuSprAttrReset(cgrp, 0, 0xFFFF);
+        if (D_8011FAF8_ChillyWaters[i] != 0) {
+            HuSprAttrSet(cgrp, 0, 8);
+        } else {
+            HuSprAttrSet(cgrp, 0, 0x8000);
+        }
+        HuSprPriSet(cgrp, 0, 0x1000);
+        func_800554C4_main(cgrp, 0, -1);
+        func_80055024_main(cgrp, 1, spr[1][i], 0);
+        func_800550F4_main(cgrp, 1, 0);
+        HuSprAttrReset(cgrp, 1, 0xFFFF);
+        if (D_8011FAF8_ChillyWaters[i] != 0) {
+            HuSprAttrSet(cgrp, 1, 8);
+        } else {
+            HuSprAttrSet(cgrp, 1, 0x8000);
+        }
+        HuSprPriSet(cgrp, 1, 0x1000);
+        func_80054904_main(cgrp, 1, 0, -9);
+        func_800554C4_main(cgrp, 1, 0);
+        for (j = 0; j < 4; j++) {
+            func_80055024_main(cgrp, j + 2, spr[0][j], 0);
+            func_800550F4_main(cgrp, j + 2, 1);
+            HuSprAttrReset(cgrp, j + 2, 0xFFFF);
+            if (D_8011FAF8_ChillyWaters[i] == j + 1) {
+                HuSprAttrSet(cgrp, j + 2, 8);
+            } else {
+                HuSprAttrSet(cgrp, j + 2, 0x8000);
+            }
+            HuSprPriSet(cgrp, j + 2, 0x1000);
+            func_80054904_main(cgrp, j + 2, 0, 9);
+            func_800554C4_main(cgrp, j + 2, 0);
+        }
+        func_80054904_main(cgrp, 0, i * 70 + 55, 200);
+    }
+    HuPrcSleep(20);
+
+    f = 90.0f;
+    count = 0;
+    done = 0;
+    flag = 0;
+    alpha = 255;
+    while (TRUE) {
+        if (f >= 360.0f && flag == 0) {
+            flag = 1;
+            count++;
+        }
+        if (f >= 360.0f) {
+            flag = 0;
+            f -= 360.0f;
+        }
+        if (done == 0 && count != 0) {
+            if (f >= 90.0f && f < 180.0f) {
+                done = 1;
+            }
+        }
+        if (done != 0) {
+            alpha -= 21;
+            if (alpha <= 0) {
+                alpha = 0;
+            }
+        }
+        func_80055458_main(grp, 0, alpha);
+        if (count >= 2) {
+            break;
+        }
+        HuPrcVSleep();
+        f += step;
+    }
+    HuSprScaleSet(grp, 0, 1.0f, 0.0f);
+    HuSprGrpKill(grp);
+    HuSprKill(base);
+    proc->user_data = (void *)1;
+
+    i = 0;
+    while (TRUE) {
+        switch (D_8011FAF8_ChillyWaters[i]) {
+            case 0:
+                for (j = 0; j < 6; j++) {
+                    HuSprAttrSet(spr[2][i], j, 0x8000);
+                }
+                break;
+            case 1:
+                for (j = 0; j < 6; j++) {
+                    HuSprAttrReset(spr[2][i], j, 0x8000);
+                }
+                for (j = 0; j < 4; j++) {
+                    HuSprAttrSet(spr[2][i], j + 2, 0x8000);
+                }
+                HuSprAttrReset(spr[2][i], 2, 0x8000);
+                break;
+            case 2:
+                for (j = 0; j < 6; j++) {
+                    HuSprAttrReset(spr[2][i], j, 0x8000);
+                }
+                for (j = 0; j < 4; j++) {
+                    HuSprAttrSet(spr[2][i], j + 2, 0x8000);
+                }
+                HuSprAttrReset(spr[2][i], 3, 0x8000);
+                break;
+            case 3:
+                for (j = 0; j < 6; j++) {
+                    HuSprAttrReset(spr[2][i], j, 0x8000);
+                }
+                for (j = 0; j < 4; j++) {
+                    HuSprAttrSet(spr[2][i], j + 2, 0x8000);
+                }
+                HuSprAttrReset(spr[2][i], 4, 0x8000);
+                break;
+            case 4:
+                for (j = 0; j < 6; j++) {
+                    HuSprAttrReset(spr[2][i], j, 0x8000);
+                }
+                for (j = 0; j < 4; j++) {
+                    HuSprAttrSet(spr[2][i], j + 2, 0x8000);
+                }
+                HuSprAttrReset(spr[2][i], 5, 0x8000);
+                break;
+            default:
+                goto end;
+        }
+        i++;
+        if (i >= 4) {
+            i = 0;
+            HuPrcVSleep();
+        }
+    }
+end:
+    MBHelpWinKill(help);
+    HuSprKill(num);
+    for (i = 0; i < 4; i++) {
+        HuSprKill(spr[0][i]);
+        HuSprKill(spr[1][i]);
+        HuSprGrpKill(spr[2][i]);
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_8011A764_ChillyWaters() {
     Object *temp_v0;
