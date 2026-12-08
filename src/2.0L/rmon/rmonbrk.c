@@ -45,6 +45,14 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonbrk", __rmonHitBreak);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonbrk", __rmonHitSpBreak);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonbrk", __rmonHitCpuFault);
+void __rmonMaskIdleThreadInts(void);
+void __rmonStopUserThreads(s32 whichThread);
+void rmonFindFaultedThreads(void);
+
+void __rmonHitCpuFault(void) {
+    __rmonMaskIdleThreadInts();
+    __rmonStopUserThreads(0);
+    rmonFindFaultedThreads();
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonbrk", rmonFindFaultedThreads);
