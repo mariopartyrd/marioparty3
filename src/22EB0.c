@@ -42,7 +42,7 @@ typedef struct {
 s32 func_80011460_main(const char *arg0);
 void func_80030030_main(f32 arg0);
 void func_80089980_main(Mtx *, Mtx *);
-void func_80024DF0_main(s32, s16, Mtx *, Mtx *);
+void func_80024DF0_main(HmfData *, s16, Mtx *, Mtx *);
 s16 func_8002C834_main(HmfData *, const char *);
 void func_8002C960_main(HmfData *, s16, HmfData *);
 void func_8002FE08_main(s16, s16, s32, s16, s16, s16);
@@ -338,7 +338,7 @@ void func_80023404_main(HmfData *hmf, f32 (*arg1)[4], f32 (*arg2)[4]) {
             func_80018044_main(arg2, mtx, arg1);
         }
         func_800898F0_main((Mtx *)arg1, (Mtx *)MTXBuf + MTXBufNum);
-        func_80024DF0_main((s32)hmf, 0, (Mtx *)MTXBuf + MTXBufNum++, (Mtx *)arg1);
+        func_80024DF0_main(hmf, 0, (Mtx *)MTXBuf + MTXBufNum++, (Mtx *)arg1);
         return;
     }
     if (hmf->unk80 == (HmfData_Unk80_Entry *)-1) {
@@ -416,10 +416,90 @@ void func_80024D94_main(s32 arg0, s16 arg1, Mtx *arg2) {
     Mtx sp10;
 
     func_80089980_main(&sp10, arg2);
-    func_80024DF0_main(arg0, arg1, arg2, &sp10);
+    func_80024DF0_main((HmfData *)arg0, arg1, arg2, &sp10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_80024DF0_main);
+typedef struct {
+    /* 0x00 */ u8 next;
+    /* 0x01 */ u8 prev;
+    /* 0x02 */ s16 idx;
+    /* 0x04 */ f32 dist;
+} HmfSortNode;
+
+typedef struct {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[0x42];
+    /* 0x44 */ Mtx *unk44;
+    /* 0x48 */ HmfData *unk48;
+    /* 0x4C */ s32 unk4C;
+    /* 0x50 */ s32 unk50;
+    /* 0x54 */ s32 unk54;
+} HmfSortEntry;
+
+extern s32 D_800C9940_main;
+
+void func_80024DF0_main(HmfData *hmf, s16 arg1, Mtx *arg2, Mtx *arg3) {
+    f32(*mf)[4] = (f32(*)[4])arg3;
+    HmfSortNode *nodes;
+    HmfSortNode *node;
+    HmfSortEntry *entry;
+    s16 kind;
+    s16 count;
+    s16 i;
+    s32 flags;
+    f32 dist;
+    f32 x, y, z;
+
+    kind = hmf->unk00;
+    count = D_800D6AC8_main[kind];
+    if (count >= D_800A0AD0_main[kind]) {
+        osSyncPrintf("Model Object Entry Over!! UCODE%d\n", kind);
+        return;
+    }
+    nodes = (HmfSortNode *)D_800D2070_main[kind];
+    if (hmf->unk60[arg1].unk50 & 0x81210000) {
+        x = mf[3][0];
+        y = mf[3][1];
+        z = mf[3][2];
+        dist = x * x + y * y + z * z;
+        if (dist != 0.0f) {
+            dist = HuSqrtf(dist);
+        } else {
+            dist = 0.0f;
+        }
+        flags = hmf->unk60[arg1].unk50;
+        if (flags & 0x80210000) {
+            dist = 100000.0f - dist;
+        } else if (flags & 0x01000000) {
+            dist = -dist;
+        }
+        for (i = nodes[0].next; nodes[i].next != 0; i = nodes[i].next) {
+            if (dist < nodes[i].dist) {
+                break;
+            }
+        }
+    } else {
+        i = nodes[0].next;
+        dist = 0.0f;
+    }
+    hmf->unk60[arg1].unk1D = count;
+    i = nodes[i].prev;
+    node = &nodes[count];
+    node->prev = i;
+    node->next = nodes[i].next;
+    nodes[i].next = count;
+    nodes[node->next].prev = count;
+    D_800D6AC8_main[kind]++;
+    node->dist = dist;
+    entry = &((HmfSortEntry *)D_800CC0BC_main)[D_800D5564_main];
+    node->idx = D_800D5564_main++;
+    entry->unk44 = arg2;
+    entry->unk48 = hmf;
+    entry->unk00 = arg1;
+    entry->unk50 = D_800C9940_main;
+    entry->unk4C = hmf->unk60[arg1].unk50;
+    entry->unk54 = hmf->unkD0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_800250D4_main);
 

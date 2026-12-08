@@ -23,7 +23,8 @@ typedef struct {
 typedef struct {
     char unk00[0x1C];
     u8 unk1C;
-    char unk1D[3];
+    u8 unk1D;
+    char unk1E[2];
     s16 unk20;
     s16 unk22;
     char unk24[2];
