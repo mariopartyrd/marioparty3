@@ -25,7 +25,7 @@ extern void *D_800D1F80_main[8];
 extern Gfx D_800A2728_main[];
 void func_800641C8_main(s32 arg0, f32 arg1);
 void func_8006265C_main(Gfx **dl, s32 arg1);
-void func_800635F4_main(s32 arg0);
+void *func_800635F4_main(s32 arg0);
 void func_800636D8_main(s32 arg0, f32 arg1, f32 arg2);
 void func_800651F0_main(Gfx **dl, f32 progress);
 void func_8003661C_main(void);
@@ -223,7 +223,18 @@ s32 func_80063454_main(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_80063510_main);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_800635F4_main);
+void *func_800635F4_main(s32 arg0) {
+    u8 *data = DataRead(arg0);
+    u8 *p = data + (data[2] << 8) + data[3];
+
+    D_800D1F5C_main[0] = (p[4] << 8) + p[5];
+    D_800D1F5C_main[1] = (p[6] << 8) + p[7];
+    p = data + (p[2] << 8) + p[3];
+    ((void **)D_800D1F5C_main)[1] = WipeMalloc(D_800D1F5C_main[0] * D_800D1F5C_main[1]);
+    bcopy(p, ((void **)D_800D1F5C_main)[1], D_800D1F5C_main[0] * D_800D1F5C_main[1]);
+    DataClose(data);
+    return data;
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_800636D8_main);
 
