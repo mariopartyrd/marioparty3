@@ -600,7 +600,25 @@ f32 func_80018E74_main(f32 (*arg0)[4]) {
     return sum;
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80018F18_main);
+s32 func_80018F18_main(f32 (*src)[4], f32 (*dst)[4]) {
+    f32 det;
+    s32 sign;
+    s32 i;
+    s32 j;
+
+    det = func_80018E74_main(src);
+    if (det == 0.0f) {
+        return 0;
+    }
+    det = 1.0f / det;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            sign = ((i + j) - (i + j) / 2 * 2) ? -1 : 1;
+            dst[j][i] = func_80018E50_main(src, i, j) * det * sign;
+        }
+    }
+    return 1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6A98_main);
 
