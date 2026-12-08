@@ -1,5 +1,11 @@
 #include "common.h"
 #include "ovl_81.h"
+typedef struct UnkVecStruct2 {
+    Vec unk_00;
+    Vec coords; //?
+    Vec *unk_18;
+    f32 unk_1C;
+} UnkVecStruct2; // sizeof 0x20
 
 void func_800EB680_name_81(s16 playerNo, s16 spaceIdx, Vec *out);
 
@@ -277,7 +283,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBFE0_name_81
 void func_800EC114_name_81(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC11C_name_81);
+void func_800EC11C_name_81(void) {
+    UnkVecStruct2 *temp_s0 = HuPrcCurrentGet()->user_data;
+    f32 temp_f20 = temp_s0->unk_1C;
+    Vec *temp_s1 = &temp_s0->coords;
+
+    while (!(HuVecDistance(&temp_s0->unk_00, temp_s1) < temp_f20)) {
+        HuVecSubtract(temp_s0->unk_18, temp_s1, &temp_s0->unk_00);
+        func_800D7828_name_81(temp_s0->unk_18);
+        HuVecMulScalar(temp_s0->unk_18, temp_f20, temp_s0->unk_18);
+        HuVecAdd(temp_s0->unk_18, temp_s0->unk_18, &temp_s0->unk_00);
+        HuVecCopy3F(&temp_s0->unk_00, temp_s0->unk_18);
+        HuPrcVSleep();
+    }
+
+    HuVecCopy3F(temp_s0->unk_18, &temp_s0->coords);
+    omDelPrcObj(NULL);
+}
 
 Process *func_800EC1E4_name_81(Vec *arg0, Vec *arg1, Vec *out, f32 speed) {
     Process *temp_v0;
