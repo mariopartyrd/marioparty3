@@ -420,7 +420,61 @@ s32 HmfAnimCreate(HmfData *hmf, void *data, s32 arg2, char *name) {
     return j;
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80032694_main);
+s16 func_80033F8C_main(void);
+
+s16 func_80032694_main(HmfData *hmf, u16 arg1, s16 arg2, char *name) {
+    s16 i;
+    s16 j;
+    s16 id;
+    s16 idx;
+    UnkStruct_800D1FCC *entry;
+    UnkStruct_800D1714 *p;
+
+    id = func_80011460_main(name);
+    for (i = 0; i < 128; i++) {
+        if ((u16)D_800D1FCC_main[i].unk22 == id && strcmp(D_800D1FCC_main[i].unk00, name) == 0) {
+            break;
+        }
+    }
+    if (i == 128) {
+        osSyncPrintf("Can't Find TextureName! LinkAnimMAn\n");
+        return -1;
+    }
+    idx = func_80033F8C_main();
+    if (idx == -1) {
+        return -1;
+    }
+    p = &D_800D1714_main[idx];
+    p->unk0 = D_800D1714_main[arg1].unk0;
+    p->unk4 = arg2;
+    p->unkA = 0;
+    p->unk6 = 0;
+    p->unk2 = 0;
+    p->unkB = 16;
+    D_800D408C_main[p->unk0].unk08++;
+    entry = &D_800D1FCC_main[i];
+    if (hmf != (HmfData *)-1) {
+        for (i = 0; i < hmf->unk12; i++) {
+            if (hmf->unk84[i].unkC == (HmfData_Unk84_Entry2 *)entry) {
+                hmf->unk84[i].unk9 = idx;
+            }
+        }
+    } else {
+        for (j = 0; j < 128; j++) {
+            if (HmfModelData[j].hmf != NULL && (u8)HmfModelData[j].unk00 == 0) {
+                hmf = HmfModelData[j].hmf;
+                for (i = 0; i < hmf->unk12; i++) {
+                    if (hmf->unk84[i].unkC == (HmfData_Unk84_Entry2 *)entry) {
+                        hmf->unk84[i].unk9 = idx;
+                    }
+                }
+            }
+        }
+    }
+    return idx;
+}
+
+const s32 D_800A6D40_main = 1;
 
 void func_80032950_main(void) {
     s16 i;

@@ -102,7 +102,7 @@ s16 func_8006014C_main(s32);
 void func_80046558_main(s16);
 void func_80032FF8_main(s32, u8);
 void func_8003302C_main(s32, u8);
-s16 func_80032694_main(HmfData*, u16, s32, char*);
+s16 func_80032694_main(HmfData*, u16, s16, char*);
 void func_80033430_main(s16);
 void func_8001D558_main(s16, f32, f32, s32);
 void func_8004A650_main(s32);
