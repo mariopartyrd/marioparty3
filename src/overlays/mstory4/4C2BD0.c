@@ -1,4 +1,7 @@
 #include "common.h"
+void func_80110528_mstory4(omObjData *obj);
+s16 func_801108FC_mstory4(s32 arg0, s32 arg1);
+
 s16 func_80110B4C_mstory4(s32 arg0, s32 arg1);
 void func_801109EC_mstory4(s16);
 
@@ -1016,7 +1019,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010FC98_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110270_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110394_mstory4);
+s16 func_80110394_mstory4(s32 arg0, s32 arg1) {
+    omObjData *obj;
+    s16 modelId;
+    HmfModelData_UnkBC_Struct *setup;
+    f32 zero;
+
+    obj = omAddObj(1000, 0, 0, -1, func_80110528_mstory4);
+
+    modelId = func_801108FC_mstory4(arg0, arg1);
+    obj->work[0] = modelId;
+
+    setup = HmfModelData[modelId].unkBC;
+
+    zero = 0.0f;
+    *(f32 *)((u8 *)setup + 0x24) = zero;
+    *(f32 *)((u8 *)setup + 0x20) = zero;
+    *(f32 *)((u8 *)setup + 0x1C) = zero;
+
+    setup->unk04 |= 1;
+
+    *(f32 *)((u8 *)setup + 0x10) = 100.0f;
+    *(f32 *)((u8 *)setup + 0x14) = -1.0f;
+
+    return modelId;
+}
 
 void func_80110460_mstory4(s16 model, s32 a, s32 b, s32 c) {
     MStory4ModelWork *work = (MStory4ModelWork *)HmfModelData[model].unkBC;
