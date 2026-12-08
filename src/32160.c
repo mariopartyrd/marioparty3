@@ -1,4 +1,5 @@
 #include "common.h"
+#include "mallocblock.h"
 
 typedef struct UnkStruct_800D1714 {
     /* 0x00 */ s16 unk0;
@@ -697,7 +698,100 @@ void func_80033970_main(UnkStruct_80033910 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_800339D0_main);
+typedef struct UnkMtnTexRef {
+    /* 0x00 */ char unk0[9];
+    /* 0x09 */ u8 unk9;
+    /* 0x0A */ char unkA[2];
+    /* 0x0C */ UnkStruct_800D1FCC *unkC;
+} UnkMtnTexRef; // size: 0x10
+
+typedef struct UnkMtnHmf {
+    /* 0x00 */ char unk00[0xE];
+    /* 0x0E */ u16 unk0E;
+    /* 0x10 */ char unk10[2];
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ char unk14[0x16];
+    /* 0x2A */ s16 unk2A;
+    /* 0x2C */ char unk2C[4];
+    /* 0x30 */ u8 *unk30;
+    /* 0x34 */ u8 *unk34;
+    /* 0x38 */ char unk38[0x4C];
+    /* 0x84 */ UnkMtnTexRef *unk84;
+    /* 0x88 */ char unk88[0x40];
+    /* 0xC8 */ u8 *unkC8;
+} UnkMtnHmf;
+
+s16 func_80033D0C_main(s32 arg0, u8 *data);
+
+s32 func_800339D0_main(UnkMtnHmf *hmf) {
+    u8 buf[32];
+    u8 *chunk;
+    u8 *p;
+    u8 *q;
+    s16 count;
+    s16 i;
+    s16 n;
+    s16 idx;
+    s16 id;
+    s16 k;
+    UnkMtnTexRef *ref;
+    UnkStruct_800D1FCC *tex;
+
+    count = 0;
+    chunk = hmf->unk34;
+    while (1) {
+        chunk = func_80010A38_main(0x4D544E31, chunk, hmf->unk30);
+        if (chunk == NULL) {
+            break;
+        }
+        p = chunk + 13;
+        n = chunk[10];
+        for (i = 0; i < n; i++) {
+            q = p;
+            p += (p[0] << 8) + p[1] + 2;
+            if (q[2] == 'V' && q[3] == 'X') {
+                q += 4;
+                idx = func_80033F8C_main();
+                if (idx == -1) {
+                    break;
+                }
+                buf[count] = idx;
+                D_800D1714_main[idx].unk0 = func_80033D0C_main((s32)hmf, q);
+                D_800D1714_main[idx].unk4 = 0;
+                D_800D1714_main[idx].unk2 = 0;
+                D_800D1714_main[idx].unk6 = 0;
+                D_800D1714_main[idx].unkB = 0x10;
+                D_800D1714_main[idx].unkA = 4;
+                D_800D408C_main[D_800D1714_main[idx].unk0].unk08 = 1;
+                ref = &hmf->unk84[(q[2] << 8) + q[3]];
+                id = ref->unkC->unk22;
+                for (k = 0; k < 128; k++) {
+                    if ((u16)D_800D1FCC_main[k].unk22 == id && strcmp(D_800D1FCC_main[k].unk00, ref->unkC->unk00) == 0) {
+                        break;
+                    }
+                }
+                tex = &D_800D1FCC_main[k];
+                for (k = 0; k < hmf->unk12; k++) {
+                    if (hmf->unk84[k].unkC == tex) {
+                        hmf->unk84[k].unk9 = idx;
+                    }
+                }
+                count++;
+            }
+        }
+        chunk = func_80010AC8_main(chunk + 4);
+    }
+    if (count == 0) {
+        hmf->unkC8 = NULL;
+        return 0;
+    }
+    hmf->unkC8 = HuMemAllocTag(count, hmf->unk0E + 1);
+    for (k = 0; k < count; k++) {
+        hmf->unkC8[k] = buf[k];
+    }
+    hmf->unk2A = count;
+    return 1;
+}
 
 s16 func_80033FEC_main(void);
 
