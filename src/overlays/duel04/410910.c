@@ -377,6 +377,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010682C_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010718C_duel04);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AED0_duel04);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801079BC_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80107EC0_duel04);
@@ -489,6 +491,14 @@ void func_8010DB10_duel04(void) {
     func_800FF640_name_81(1);
 }
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AF08_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AF14_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AF20_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AF50_duel04);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010DB3C_duel04);
 
 void func_8010DC14_duel04(void) {
@@ -529,6 +539,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010DDFC_duel04);
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010DF78_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010E018_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AF88_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010E1C4_duel04);
 
@@ -631,6 +643,34 @@ void func_80110C94_duel04(void) {
         func_80110124_duel04(1);
     }
 }
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AFAC_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AFC4_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AFDC_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AFE8_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011B000_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011B030_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011B060_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011B064_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011B06C_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011B08C_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011B090_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011B178_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011B260_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011B348_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80110CF8_duel04);
 
