@@ -9,7 +9,57 @@ void func_80071548_main(N_ALSeqPlayer *seqp, s32 chan);
 void func_80071B40_main(N_ALVoice *voice, s16 priority);
 void func_8006FE70_main(N_ALVoice *voice, s16 vol, ALMicroTime t);
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_80070030_main);
+extern N_ALSynth *D_800A2884_main;
+void *func_80077290_main(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
+void func_8006DD60_main(ALEventQueue *evtq, ALEventListItem *items, s32 itemCount);
+ALMicroTime func_800701AC_main(void *node);
+void func_8006F914_main(ALPlayer *client);
+void func_800714E4_main(N_ALSeqPlayer *seqp);
+
+void func_80070030_main(N_ALSeqPlayer *seqp, ALSeqpConfig *c) {
+    s32 i;
+    N_ALEventListItem *items;
+    N_ALVoiceState *vs;
+    N_ALVoiceState *voices;
+    ALHeap *hp = c->heap;
+
+    seqp->bank = 0;
+    seqp->target = NULL;
+    seqp->drvr = D_800A2884_main;
+    seqp->chanMask = 0xFF;
+    seqp->uspt = 488;
+    seqp->nextDelta = 0;
+    seqp->state = AL_STOPPED;
+    seqp->vol = 0x7FFF;
+    seqp->debugFlags = c->debugFlags;
+    seqp->frameTime = AL_USEC_PER_FRAME;
+    seqp->curTime = 0;
+    seqp->initOsc = c->initOsc;
+    seqp->updateOsc = c->updateOsc;
+    seqp->stopOsc = c->stopOsc;
+    seqp->loopStart = 0;
+    seqp->loopEnd = 0;
+    seqp->loopCount = 0;
+    seqp->nextEvent.type = AL_SEQP_API_EVT;
+    seqp->maxChannels = c->maxChannels;
+    seqp->chanState = func_80077290_main(0, 0, hp, c->maxChannels, sizeof(ALChanState));
+    func_800714E4_main(seqp);
+    voices = func_80077290_main(0, 0, hp, c->maxVoices, sizeof(N_ALVoiceState));
+    seqp->vFreeList = 0;
+    for (i = 0; i < c->maxVoices; i++) {
+        vs = &voices[i];
+        vs->next = seqp->vFreeList;
+        seqp->vFreeList = vs;
+    }
+    seqp->vAllocHead = 0;
+    seqp->vAllocTail = 0;
+    items = func_80077290_main(0, 0, hp, c->maxEvents, sizeof(N_ALEventListItem));
+    func_8006DD60_main(&seqp->evtq, (ALEventListItem *)items, c->maxEvents);
+    seqp->node.next = NULL;
+    seqp->node.handler = func_800701AC_main;
+    seqp->node.clientData = seqp;
+    func_8006F914_main(&seqp->node);
+}
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_800701AC_main);
 
