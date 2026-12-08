@@ -485,19 +485,119 @@ void func_80023700_main(HmfData *hmf, s16 idx) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_80023AF8_main);
-
 typedef struct UnkHmfNode {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ char unk02[0x1A];
     /* 0x1C */ f32 unk1C;
     /* 0x20 */ f32 unk20;
     /* 0x24 */ f32 unk24;
-    /* 0x28 */ char unk28[0x28];
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ f32 unk30;
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char unk4C[4];
     /* 0x50 */ s16 *unk50;
     /* 0x54 */ HmfData *unk54;
     /* 0x58 */ f32 unk58[4][4];
 } UnkHmfNode; // size: 0x98
+
+extern s16 D_800C9932_main;
+void func_80088700_main(f32 (*)[4], f32, f32, f32);
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+
+void func_80023AF8_main(HmfData *hmf, s32 idx) {
+    f32 mtx[4][4];
+    f32 tmp[4][4];
+    UnkHmfNode *node;
+    s16 *children;
+    s32 scaled;
+    s32 pushed;
+    s32 i;
+    s32 child;
+    s32 mtxIdx;
+    s32 count;
+    HmfModelData_Unk64_Unk60_Struct *model;
+
+    node = &((UnkHmfNode *)hmf->unk80)[idx & 0x7FFF];
+    scaled = 0;
+    pushed = 0;
+    if (hmf->unk8C == NULL) {
+        func_80018044_main(node->unk58, D_800D5A00_main[0], mtx);
+        if (node->unk1C != 1.0f || node->unk20 != 1.0f || node->unk24 != 1.0f) {
+            func_80088700_main(tmp, node->unk1C, node->unk20, node->unk24);
+            D_800D5214_main++;
+            func_80018044_main(tmp, D_800D41F0_main[D_800D5214_main - 1], D_800D41F0_main[D_800D5214_main]);
+            scaled = 1;
+        }
+    } else {
+        if (node->unk28 != 0.0f || node->unk2C != 0.0f || node->unk30 != 0.0f) {
+            func_80088800_main(mtx, node->unk28, node->unk2C, node->unk30);
+            pushed = 1;
+        }
+        if (node->unk34 != 0.0f || node->unk38 != 0.0f || node->unk3C != 0.0f) {
+            (!pushed ? hmf->unkD8 : hmf->unkD4)(mtx, node->unk34, node->unk38, node->unk3C);
+            pushed = 1;
+        }
+        if (node->unk40 != 1.0f || node->unk44 != 1.0f || node->unk48 != 1.0f) {
+            if (pushed) {
+                func_80017CD0_main(mtx, node->unk40, node->unk44, node->unk48);
+            } else {
+                func_80088700_main(mtx, node->unk40, node->unk44, node->unk48);
+            }
+            func_80088700_main(tmp, node->unk40, node->unk44, node->unk48);
+            D_800D5214_main++;
+            func_80018044_main(tmp, D_800D41F0_main[D_800D5214_main - 1], D_800D41F0_main[D_800D5214_main]);
+            scaled = 1;
+            pushed = 1;
+        }
+        if (pushed) {
+            D_800D138A_main++;
+            func_80018044_main(mtx, D_800D5A00_main[D_800D138A_main - 1], D_800D5A00_main[D_800D138A_main]);
+        }
+        if (D_800C9932_main != 1 && (u8)hmf->unk0B == 1) {
+            func_8002367C_main(node->unk58, D_800D5A00_main[D_800D138A_main]);
+        }
+        func_80018044_main(D_800D5A00_main[D_800D138A_main], D_800D5A00_main[0], mtx);
+    }
+    func_800898F0_main((Mtx *)mtx, (Mtx *)MTXBuf + MTXBufNum);
+    mtxIdx = MTXBufNum++;
+    count = node->unk00;
+    children = node->unk50;
+    for (i = 0; i < count; i++) {
+        child = *children++;
+        if (child & 0x8000) {
+            if (child != -1) {
+                func_80023AF8_main(hmf, child & 0x7FFF);
+            }
+        } else {
+            model = &node->unk54->unk60[child];
+            if (model->unk24 == 1) {
+                break;
+            }
+            if (model->unk50 & 0x70000000) {
+                func_8002C4C0_main(node->unk54, child, (s32)mtx, (s32)tmp);
+                func_80018044_main(D_800D41F0_main[D_800D5214_main], tmp, mtx);
+                func_800898F0_main((Mtx *)mtx, (Mtx *)MTXBuf + MTXBufNum);
+                mtxIdx = MTXBufNum++;
+            }
+            func_80024DF0_main(node->unk54, child, (Mtx *)MTXBuf + mtxIdx, (Mtx *)mtx);
+            if (hmf->unk60[child].unk58 != NULL && hmf == node->unk54) {
+                func_80023AF8_main(hmf->unk60[child].unk58, 0);
+            }
+        }
+    }
+    if (pushed) {
+        D_800D138A_main--;
+    }
+    if (scaled) {
+        D_800D5214_main--;
+    }
+}
 
 void func_80088700_main(f32 (*)[4], f32, f32, f32);
 
