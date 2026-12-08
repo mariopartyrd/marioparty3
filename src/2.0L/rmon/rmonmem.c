@@ -31,7 +31,43 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonReadMem);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonWriteMem);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonListProcesses);
+typedef struct {
+    s32 length;
+    u8 code;
+    u8 type;
+    s16 error;
+    u8 rev;
+    s8 method;
+    s16 pad;
+} KKHdrLP_;
+
+typedef struct {
+    KKHdrLP_ header;
+    s32 object;
+    s16 number;
+    s16 pad;
+    s32 objects[1];
+} KKObjsEvent_;
+
+typedef struct {
+    KKHdrLP_ header;
+    s32 object;
+} KKObjectRequest_;
+
+void __rmonSendReply(void *reply, u32 replyLen, u32 replyType);
+
+int __rmonListProcesses(KKHdrLP_ *req) {
+    KKObjectRequest_ *request = (KKObjectRequest_ *)req;
+    KKObjsEvent_ reply;
+
+    reply.object = 0;
+    reply.number = 1;
+    reply.objects[0] = (req->method == 1) ? 1001 : 1002;
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    return 0;
+}
 
 s32 __rmonLoadProgram(void *arg) {
     return -1;
