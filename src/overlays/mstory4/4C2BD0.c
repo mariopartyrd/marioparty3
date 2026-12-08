@@ -1,4 +1,6 @@
 #include "common.h"
+s16 func_80110B4C_mstory4(s32 arg0, s32 arg1);
+void func_801109EC_mstory4(s16);
 
 typedef struct MotionLinkWork {
     /* 0x00 */ s16 unk_00;
@@ -1085,7 +1087,44 @@ s32 func_80110724_mstory4(s16 modelId, f32 x, f32 y, f32 z) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110888_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801108FC_mstory4);
+s16 func_801108FC_mstory4(s32 arg0, s32 arg1) {
+    s16 modelId;
+    s16 i;
+    f32 zero;
+    f32 negTen;
+    u8 *modelSetup;
+    u8 *hmfData;
+    u8 *entry;
+
+    modelId = func_80110B4C_mstory4(arg0, arg1);
+    func_80013390_main(modelId, -1, 0, func_801109EC_mstory4);
+
+    hmfData = (u8 *)HmfModelData[modelId].hmf;
+    modelSetup = (u8 *)HmfModelData[modelId].unkBC;
+    entry = *(u8 **)(modelSetup + 0x58);
+
+    *(f32 *)(modelSetup + 0x08) = 5.0f;
+    *(f32 *)(modelSetup + 0x0C) = 20.0f;
+    i = 0;
+    if (*(s16 *)(hmfData + 0x1A) > 0) {
+        zero = 0.0f;
+        negTen = -10.0f;
+        do {
+            *(f32 *)(entry + 0x14) = zero;
+            *(f32 *)(entry + 0x10) = zero;
+            *(f32 *)(entry + 0x0C) = zero;
+            *(f32 *)(entry + 0x20) = zero;
+            *(f32 *)(entry + 0x18) = zero;
+            *(f32 *)(entry + 0x1C) = negTen;
+            *(f32 *)(entry + 0x08) = zero;
+            *(f32 *)(entry + 0x04) = zero;
+            i++;
+            entry += 0x30;
+        } while (i < *(s16 *)(hmfData + 0x1A));
+    }
+
+    return modelId;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801109EC_mstory4);
 
