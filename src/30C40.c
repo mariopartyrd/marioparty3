@@ -148,7 +148,8 @@ typedef struct UnkStruct_80031324 {
     /* 0x26 */ char unk26[0x1A];
     /* 0x40 */ Vtx_t *vtx;
     /* 0x44 */ Vtx_t *vtxBuf[3];
-    /* 0x50 */ char unk50[0xC];
+    /* 0x50 */ char unk50[8];
+    /* 0x58 */ UnkStruct_80030208_Unk58 *work;
     /* 0x5C */ s16 *vtxIdx;
     /* 0x60 */ char unk60[0x54];
     /* 0xB4 */ UnkStruct_80031324_Shape *shape;
@@ -162,7 +163,7 @@ typedef struct UnkStruct_800303C8 {
     /* 0x64 */ UnkStruct_80031324 *hmf;
 } UnkStruct_800303C8;
 
-void func_80030414_main(UnkStruct_80031324 *, u8, f32);
+void func_80030414_main(UnkStruct_80031324 *, s16, f32);
 void func_80031324_main(UnkStruct_80031324 *hmf, f32 frame);
 
 void func_800303C8_main(UnkStruct_800303C8 *arg0, f32 frame) {
@@ -173,7 +174,83 @@ void func_800303C8_main(UnkStruct_800303C8 *arg0, f32 frame) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/30C40", func_80030414_main);
+extern u8 D_800D2008_main;
+void func_800308C0_main(UnkStruct_800D59F8 *entry, UnkStruct_80031324 *hmf, UnkStruct_80030208_Unk58 *work, s16 frame);
+
+void func_80030414_main(UnkStruct_80031324 *hmf, s16 id, f32 frame) {
+    UnkStruct_800D59F8 *entry;
+    UnkStruct_80030208_Unk58 *work;
+    s16 k0;
+    s16 k1;
+    s16 j;
+    s16 t;
+    u16 count;
+    f32 f;
+    f32 g;
+    s16 *p0;
+    s16 *p1;
+    s8 *c0;
+    s8 *c1;
+    Vtx_t *vtx;
+
+    entry = &D_800D59F8_main[id];
+    work = hmf->work;
+    k0 = frame / entry->unk10;
+    if (k0 >= entry->unk0E - 1) {
+        k0 = entry->unk0E - 1;
+    }
+    f = (frame - k0 * entry->unk10) / entry->unk10;
+    k1 = k0 + 1;
+    if (k1 >= entry->unk0E) {
+        if ((entry->unk0C - 1) % entry->unk10 != 0) {
+            k1 = entry->unk0E;
+            f = 1.0f - (entry->unk0C - frame) / (entry->unk0C - (entry->unk0E - 1) * entry->unk10);
+        } else {
+            k1 = entry->unk0E - 1;
+        }
+    }
+    if (work->unk02 != k0 && work->unk04 != k0) {
+        t = (&work->unk02)[work->unk06];
+        if (t < 0) {
+            t = 0;
+        }
+        j = (t > k0) ? 0 : t;
+        for (; j <= k0; j++) {
+            func_800308C0_main(entry, hmf, work, j);
+        }
+        j = work->unk06;
+    } else if (work->unk02 == k0) {
+        j = work->unk06 = 0;
+    } else {
+        j = work->unk06 = 1;
+    }
+    if (work->unk02 != k1 && work->unk04 != k1) {
+        func_800308C0_main(entry, hmf, work, k1);
+    }
+    if (k0 == k1) {
+        f = 0.0f;
+    }
+    p0 = (&work->pos)[j];
+    c0 = (s8 *)(&work->color)[j];
+    p1 = (&work->pos)[(j + 1) & 1];
+    c1 = (s8 *)(&work->color)[(j + 1) & 1];
+    vtx = hmf->vtxBuf[D_800D2008_main];
+    count = hmf->vtxNum;
+    for (j = 0; j < (s16)count; j++) {
+        g = 1.0f - f;
+        vtx->ob[0] = p0[0] * g + p1[0] * f;
+        vtx->ob[1] = p0[1] * g + p1[1] * f;
+        vtx->ob[2] = p0[2] * g + p1[2] * f;
+        vtx->cn[0] = (s8)(c0[0] * g + c1[0] * f);
+        vtx->cn[1] = (s8)(c0[1] * g + c1[1] * f);
+        vtx->cn[2] = (s8)(c0[2] * g + c1[2] * f);
+        vtx++;
+        p0 += 3;
+        c0 += 3;
+        p1 += 3;
+        c1 += 3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/30C40", func_800308C0_main);
 
