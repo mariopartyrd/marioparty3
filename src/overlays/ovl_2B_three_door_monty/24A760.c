@@ -1,4 +1,8 @@
 #include "common.h"
+extern s16 D_8010D234_three_door_monty[];
+extern s32 D_8010D8A8_three_door_monty;
+void func_80107384_three_door_monty(omObjData *obj);
+
 extern s16 D_8010D230_three_door_monty;
 extern s16 D_8010D244_three_door_monty[];
 extern u16 D_8010D254_three_door_monty;
@@ -233,7 +237,17 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", D_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80107384_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010742C_three_door_monty);
+void func_8010742C_three_door_monty(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x4C000D, 0x2A9);
+    func_8001C954_main(obj->model[0]);
+    func_800335BC_main("243_water_DEF", D_8010D234_three_door_monty);
+    D_8010D8A8_three_door_monty = 0;
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    func_8001C8A8_main(obj->model[0], 1);
+    obj->func = func_80107384_three_door_monty;
+}
 
 void func_801074B4_three_door_monty(void) {
     omObjData *obj = omAddObj(270, 1, 0, -1, func_8010742C_three_door_monty);
