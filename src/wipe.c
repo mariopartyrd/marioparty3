@@ -221,7 +221,22 @@ s32 func_80063454_main(s32 arg0) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_80063510_main);
+s32 func_80063510_main(s32 arg0) {
+    f32 t;
+
+    if (D_800D0A3C_main == 0.0f) {
+        return 0;
+    }
+    if (D_800D51F4_main == 0.0f) {
+        func_800635F4_main(13);
+    }
+    t = (1.0f - D_800D51F4_main / D_800D0A3C_main) * 1.1f;
+    func_800636D8_main(arg0, t, 1.0f);
+    if (D_800D51F4_main >= D_800D0A3C_main) {
+        return 0;
+    }
+    return 1;
+}
 
 void *func_800635F4_main(s32 arg0) {
     u8 *data = DataRead(arg0);
