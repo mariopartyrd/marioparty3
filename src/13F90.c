@@ -18,7 +18,113 @@ s16 func_80013980_main(s16 model) {
     return HmfModelData[model].unkBC->unk02;
 }
 
-INCLUDE_ASM("asm/nonmatchings/13F90", func_800139AC_main);
+typedef struct UnkEnvBC {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x22];
+    /* 0x28 */ Vec dirs[4];
+    /* 0x58 */ HmfModelData_UnkBC_Unk58_Struct *lights;
+} UnkEnvBC;
+
+typedef struct UnkEnvGroup {
+    /* 0x00 */ u8 count;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ s16 idx[10];
+} UnkEnvGroup; // size: 0x18
+
+extern u8 D_800CD6A6_main;
+extern u8 D_800D2008_main;
+s32 func_80018F18_main(f32 (*src)[4], f32 (*dst)[4]);
+
+void func_800139AC_main(s16 model, s16 obj) {
+    f32 look[4][4];
+    f32 rot[4][4];
+    Vec out[4];
+    HmfData *hmf;
+    HmfModel *m;
+    UnkEnvBC *bc;
+    HuCamera *cam;
+    UnkEnvGroup *grp;
+    HmfModelData_UnkBC_Unk58_Struct *light;
+    Vtx *vtx;
+    Vtx *v;
+    Vtx *w;
+    Vec *o;
+    s16 *idx;
+    s32 start;
+    s32 count;
+    s32 n;
+    s32 i;
+    s32 j;
+    f32 scale;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    m = &HmfModelData[model];
+    hmf = m->hmf;
+    bc = (UnkEnvBC *)m->unkBC;
+    cam = &gCameraList[D_800CD6A6_main];
+    guLookAtF(look, cam->pos.x, cam->pos.y, cam->pos.z, cam->at.x, cam->at.y, cam->at.z, cam->up.x, cam->up.y, cam->up.z);
+    func_80018F18_main(look, rot);
+    if (obj != -1) {
+        start = (s16)hmf->unk60[obj].unk2C;
+        count = (s16)hmf->unk60[obj].unk2E;
+    } else {
+        start = 0;
+        count = (s16)hmf->unk1A;
+    }
+    grp = &((UnkEnvGroup *)hmf->unkB0)[start];
+    o = out;
+    for (i = 0; i < grp->count; i++) {
+        x = bc->dirs[i].x;
+        y = bc->dirs[i].y;
+        z = bc->dirs[i].z;
+        o->x = x * rot[0][0] + y * rot[1][0] + z * rot[2][0];
+        o->y = x * rot[0][1] + y * rot[1][1] + z * rot[2][1];
+        o->z = x * rot[0][2] + y * rot[1][2] + z * rot[2][2];
+        o++;
+    }
+    light = bc->lights;
+    vtx = hmf->unk44[D_800D2008_main];
+    if (bc->flags & 8) {
+        for (j = 0; j < count; j++) {
+            n = grp->count & 0x7F;
+            idx = grp->idx;
+            o = out;
+            scale = light->unk08;
+            for (i = 0; i < n; i++) {
+                v = &vtx[*idx];
+                v->v.ob[0] = o->x * scale + light->unk0C;
+                v->v.ob[1] = o->y * scale + light->unk10;
+                v->v.ob[2] = o->z * scale + light->unk14;
+                w = &vtx[*idx++];
+                w->v.cn[0] = light->unk00[0];
+                w->v.cn[1] = light->unk00[1];
+                w->v.cn[2] = light->unk00[2];
+                o++;
+            }
+            grp++;
+            light++;
+        }
+    } else {
+        for (j = 0; j < count; j++) {
+            n = grp->count & 0x7F;
+            idx = grp->idx;
+            o = out;
+            scale = light->unk08;
+            for (i = 0; i < n; i++) {
+                v = &vtx[*idx++];
+                v->v.ob[0] = o->x * scale + light->unk0C;
+                v->v.ob[1] = o->y * scale + light->unk10;
+                v->v.ob[2] = o->z * scale + light->unk14;
+                o++;
+            }
+            grp++;
+            light++;
+        }
+    }
+}
 
 void func_80013D44_main(void) {
 }
