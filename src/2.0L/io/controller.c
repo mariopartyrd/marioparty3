@@ -40,4 +40,27 @@ void __osContGetInitData(u8 *pattern, OSContStatus *data) {
     *pattern = bits;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/controller", __osPackRequestData);
+void __osPackRequestData(u8 cmd) {
+    u8 *ptr;
+    __OSContRequesFormat requestformat;
+    int i;
+
+    for (i = 0; i < 15; i++) {
+        D_800CC3F0_main.ramarray[i] = 0;
+    }
+    D_800CC3F0_main.pifstatus = 1;
+    ptr = (u8 *)D_800CC3F0_main.ramarray;
+    requestformat.dummy = 0xFF;
+    requestformat.txsize = 1;
+    requestformat.rxsize = 3;
+    requestformat.cmd = cmd;
+    requestformat.typeh = 0xFF;
+    requestformat.typel = 0xFF;
+    requestformat.status = 0xFF;
+    requestformat.dummy1 = 0xFF;
+    for (i = 0; i < D_800CE204; i++) {
+        *(__OSContRequesFormat *)ptr = requestformat;
+        ptr += sizeof(requestformat);
+    }
+    *ptr = 0xFE;
+}
