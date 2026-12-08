@@ -354,7 +354,76 @@ s32 func_80021550_main(f32 x, f32 z, UnkVec3s_8002048C *tri) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_800216F8_main);
+typedef struct UnkSphere20A20 {
+    /* 0x00 */ f32 unk00;
+    /* 0x04 */ f32 x;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ f32 r;
+} UnkSphere20A20;
+
+void func_800216F8_main(UnkSphere20A20 *s, HmfModel *model) {
+    f32 mf[4][4];
+    f32 ident[4][4];
+    f32 *r;
+    s16 id;
+    s32 x;
+    s32 z;
+    s32 x0;
+    s32 x1;
+    s32 z0;
+    s32 z1;
+    s32 idx;
+    s32 n;
+    f32 dz;
+    f32 dx;
+
+    r = &s->r;
+    model->hmf->unkD0 = (s32)model->unkB4;
+    if (model->unkB4 != NULL) {
+        func_80019668_main(model->unkB4);
+    }
+    id = model->unk10;
+    func_8002087C_main(model, mf);
+    guMtxIdentF(ident);
+    x0 = (s->x - *r + D_800D1104_main[id].unk00 * D_800D1104_main[id].unk08 / 2.0f) / D_800D1104_main[id].unk08;
+    x1 = (s->x + *r + D_800D1104_main[id].unk00 * D_800D1104_main[id].unk08 / 2.0f) / D_800D1104_main[id].unk08;
+    z0 = (s->z - *r + D_800D1104_main[id].unk04 * D_800D1104_main[id].unk0C / 2.0f) / D_800D1104_main[id].unk0C;
+    z1 = (s->z + *r + D_800D1104_main[id].unk04 * D_800D1104_main[id].unk0C / 2.0f) / D_800D1104_main[id].unk0C;
+    if (x0 < 0) {
+        x0 = 0;
+    }
+    if (z0 < 0) {
+        z0 = 0;
+    }
+    if (D_800D1104_main[id].unk00 < x1) {
+        x1 = D_800D1104_main[id].unk00;
+    }
+    if (D_800D1104_main[id].unk04 < z1) {
+        z1 = D_800D1104_main[id].unk04;
+    }
+    for (z = z0; z < z1; z++) {
+        dz = z * D_800D1104_main[id].unk0C + model->pos.z + D_800D1104_main[id].unk0C / 2.0f - (D_800D1104_main[id].unk04 * D_800D1104_main[id].unk0C / 2.0f + s->z);
+        for (x = x0; x < x1; x++) {
+            dx = x * D_800D1104_main[id].unk08 + model->pos.x + D_800D1104_main[id].unk08 / 2.0f - (D_800D1104_main[id].unk00 * D_800D1104_main[id].unk08 / 2.0f + s->x);
+            if (HuSqrtf(dx * dx + dz * dz) < *r) {
+                idx = z * D_800D1104_main[id].unk00 + x;
+                n = D_800D1104_main[id].unk14[idx];
+                if (n != -1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+                }
+                n = D_800D1104_main[id].unk18[idx];
+                if (n != -1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+                }
+                n = D_800D1104_main[id].unk1C[idx];
+                if (n != -1) {
+                    func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+                }
+            }
+        }
+    }
+    MTXBufNum++;
+}
 
 void func_80021AF4_main(void) {
     HuMemFreeAllWithTag(0x55F0);
