@@ -14,7 +14,14 @@ void __rmonSendFault(u8 *thread) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonsio", __rmonIOflush);
+void __rmonIOflush(void) {
+    int sent = 0;
+    char tstr[2];
+
+    while (sent <= 0) {
+        sent += __osRdbSend((u8 *)tstr, 1, 10);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonsio", __rmonIOputw);
 
