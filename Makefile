@@ -221,14 +221,22 @@ build/src/2.0L/os/sendmesg.c.o: OPTFLAGS = -O2
 build/src/88CF0.c.o: OPTFLAGS = -O2
 build/src/723E0.c.o: OPTFLAGS = -O2
 build/src/6BA20.c.o: OPTFLAGS = -O2
-build/src/67000.c.o: OPTFLAGS = -O0
-build/src/66E70.c.o: OPTFLAGS = -O0
+build/src/67000.c.o: OPTFLAGS = -O0 -g
+build/src/66E70.c.o: OPTFLAGS = -O0 -g
 build/src/70BB0.c.o: OPTFLAGS = -O2
 build/src/707B0.c.o: OPTFLAGS = -O2
 build/src/70940.c.o: OPTFLAGS = -O2
 build/src/709E0.c.o: OPTFLAGS = -O2
 build/src/70A70.c.o: OPTFLAGS = -O2
 build/src/70B20.c.o: OPTFLAGS = -O2
+build/src/6C3C0.c.o: OPTFLAGS = -O2
+build/src/70420.c.o: OPTFLAGS = -O2
+build/src/6C9F0.c.o: OPTFLAGS = -O2
+build/src/6DF70.c.o: OPTFLAGS = -O2
+build/src/89120.c.o: OPTFLAGS = -O2
+build/src/8D790.c.o: OPTFLAGS = -O2
+build/src/8D860.c.o: OPTFLAGS = -O2
+build/src/890B0.c.o: OPTFLAGS = -O2
 build/src/88CF0.c.o: CFLAGS = -G0 -mips3 -mgp32 -mfp32 -D_LANGUAGE_C -Wa,--force-n64align
 
 # Files that have scommon
