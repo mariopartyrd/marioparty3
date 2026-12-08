@@ -654,7 +654,75 @@ void func_8002404C_main(HmfData *hmf, s32 idx) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_80024354_main);
+void func_80024354_main(HmfData *hmf, s32 idx) {
+    f32 mtx[4][4];
+    f32 tmp[4][4];
+    UnkHmfNode *node;
+    s32 child;
+    HmfModelData_Unk64_Unk60_Struct *model;
+    s32 hasHook;
+    s32 pushed;
+    s32 mtxIdx;
+
+    node = &((UnkHmfNode *)hmf->unk80)[idx & 0x7FFF];
+    child = *node->unk50;
+    model = &node->unk54->unk60[child];
+    if (model->unk24 == 1) {
+        return;
+    }
+    hasHook = model->unk50 & 0x70000000;
+    pushed = 0;
+    if (hmf->unk8C == NULL) {
+        func_80018044_main(node->unk58, D_800D5A00_main[0], mtx);
+        if (hasHook && (node->unk1C != 1.0f || node->unk20 != 1.0f || node->unk24 != 1.0f)) {
+            func_80088700_main(tmp, node->unk1C, node->unk20, node->unk24);
+            D_800D5214_main++;
+            func_80018044_main(tmp, D_800D41F0_main[D_800D5214_main - 1], D_800D41F0_main[D_800D5214_main]);
+        }
+    } else {
+        if (node->unk28 != 0.0f || node->unk2C != 0.0f || node->unk30 != 0.0f) {
+            func_80088800_main(mtx, node->unk28, node->unk2C, node->unk30);
+            pushed = 1;
+        }
+        if (node->unk34 != 0.0f || node->unk38 != 0.0f || node->unk3C != 0.0f) {
+            (!pushed ? hmf->unkD8 : hmf->unkD4)(mtx, node->unk34, node->unk38, node->unk3C);
+            pushed = 1;
+        }
+        if (node->unk40 != 1.0f || node->unk44 != 1.0f || node->unk48 != 1.0f) {
+            if (pushed) {
+                func_80017CD0_main(mtx, node->unk40, node->unk44, node->unk48);
+            } else {
+                func_80088700_main(mtx, node->unk40, node->unk44, node->unk48);
+            }
+            if (hasHook) {
+                func_80088700_main(tmp, node->unk40, node->unk44, node->unk48);
+                D_800D5214_main++;
+                func_80018044_main(tmp, D_800D41F0_main[D_800D5214_main - 1], D_800D41F0_main[D_800D5214_main]);
+            }
+            pushed = 1;
+        }
+        if (pushed) {
+            D_800D138A_main++;
+            func_80018044_main(mtx, D_800D5A00_main[D_800D138A_main - 1], D_800D5A00_main[D_800D138A_main]);
+        }
+        if (D_800C9932_main != 1 && (u8)hmf->unk0B == 1) {
+            func_8002367C_main(node->unk58, D_800D5A00_main[D_800D138A_main]);
+        }
+        func_80018044_main(D_800D5A00_main[D_800D138A_main], D_800D5A00_main[0], mtx);
+    }
+    func_800898F0_main((Mtx *)mtx, (Mtx *)MTXBuf + MTXBufNum);
+    mtxIdx = MTXBufNum++;
+    if (model->unk50 & 0x70000000) {
+        func_8002C4C0_main(node->unk54, child, (s32)mtx, (s32)tmp);
+        func_80018044_main(D_800D41F0_main[D_800D5214_main], tmp, mtx);
+        func_800898F0_main((Mtx *)mtx, (Mtx *)MTXBuf + MTXBufNum);
+        mtxIdx = MTXBufNum++;
+    }
+    func_80024DF0_main(node->unk54, child, (Mtx *)MTXBuf + mtxIdx, (Mtx *)mtx);
+    if (hmf->unk60[child].unk58 != NULL && hmf == node->unk54) {
+        func_80023AF8_main(hmf->unk60[child].unk58, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_80024814_main);
 
