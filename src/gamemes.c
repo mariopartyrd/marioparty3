@@ -517,7 +517,7 @@ typedef struct UnkGMesFx {
     /* 0x2C */ f32 unk2C;
     /* 0x30 */ u8 unk30;
     /* 0x34 */ s32 unk34;
-    /* 0x38 */ s32 unk38;
+    /* 0x38 */ u32 unk38;
 } UnkGMesFx; // size 0x3C
 
 extern UnkGMesFx D_800B1BC0_main[];
@@ -1091,7 +1091,81 @@ s32 func_8003CE20_main(GAMEMES *gMes, Gfx **arg1) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003D134_main);
+s32 func_8003D134_main(GAMEMES *gMes, Gfx **arg1) {
+    UnkGMesFx *fx;
+    s32 i;
+    s32 ret;
+    s32 n;
+    f32 t;
+    f32 step;
+
+    ret = func_8003C058_main(gMes);
+    n = 6;
+    switch (gMes->unk08) {
+        case 0:
+            func_80054904_main(gMes->strGId[0], 0, 0xA0, 0x78);
+            for (i = 0; i < n; i++) {
+                fx = &D_800B1BC0_main[i];
+                fx->unk00 = i * 22 - (n - 1) * 11;
+                fx->unk04 = 0.0f;
+                HuSprScaleSet(gMes->strGId[0], i + 1, fx->unk20, fx->unk24);
+                func_80055458_main(gMes->strGId[0], i + 1, fx->unk30);
+                func_80054904_main(gMes->strGId[0], i + 1, fx->unk00, fx->unk04);
+            }
+            gMes->unk08 = 1;
+            break;
+        case 1:
+            gMes->unk08 = 2;
+            break;
+        case 2:
+            if (gMes->unk04 >= 30) {
+                gMes->unk08 = 5;
+                gMes->unk0C = 0;
+                gMes->unk0A = 0;
+            }
+            func_80054904_main(gMes->strGId[0], 0, 0xA0, 0x78);
+            break;
+        case 3:
+            break;
+        case 4:
+            break;
+        case 5:
+            gMes->stat = 2;
+            if (gMes->unk04 >= 61) {
+                for (i = 0; i < n; i++) {
+                    HuSprAttrSet(gMes->strGId[0], i + 1, 0x8000);
+                }
+                gMes->unk0C = 0;
+                gMes->unk08 = 6;
+            } else {
+                t = 0.0f;
+                for (i = 0; i < n; i++) {
+                    step = 10.0f / n;
+                    fx = &D_800B1BC0_main[i];
+                    if (gMes->unk04 > step * i + 30.0f) {
+                        if (fx->unk38 >= 26) {
+                            t = 1.0f;
+                        } else {
+                            t = fx->unk38 * 0.04f;
+                            fx->unk38++;
+                        }
+                        if (t > 1.0f) {
+                            t = 1.0f;
+                        }
+                    }
+                    fx->unk04 = -t * t * 180.0f;
+                    func_80054904_main(gMes->strGId[0], i + 1, fx->unk00, fx->unk04);
+                }
+            }
+            func_80054904_main(gMes->strGId[0], 0, 0xA0, 0x78);
+            break;
+        case 6:
+            break;
+        case 7:
+            break;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003D4DC_main);
 
