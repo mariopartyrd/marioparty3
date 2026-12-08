@@ -66,7 +66,10 @@ extern UnkStruct_800CD2F8 *D_800CD2F8_main;
 typedef struct {
     /* 0x00 */ char unk00[0x1C];
     /* 0x1C */ u8 unk1C;
-    /* 0x1D */ char unk1D[5];
+    /* 0x1D */ u8 unk1D;
+    /* 0x1E */ char unk1E;
+    /* 0x1F */ u8 unk1F;
+    /* 0x20 */ s16 unk20;
     /* 0x22 */ s16 unk22;
     /* 0x24 */ u16 unk24;
     /* 0x26 */ u16 unk26;
@@ -360,7 +363,62 @@ void func_8003235C_main(void) {
     func_80032950_main();
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", HmfAnimCreate);
+s16 func_800329B4_main(void *);
+
+s32 HmfAnimCreate(HmfData *hmf, void *data, s32 arg2, char *name) {
+    s16 a2 = arg2;
+
+    s16 id;
+    s16 i;
+    s16 j;
+    s16 k;
+    UnkStruct_800D1FCC *tex;
+
+    id = func_80011460_main(name);
+    for (i = 0; i < 128; i++) {
+        if ((u16)D_800D1FCC_main[i].unk22 == id && strcmp(D_800D1FCC_main[i].unk00, name) == 0) {
+            break;
+        }
+    }
+    if (i == 128) {
+        osSyncPrintf("Can't Find TextureName! EntryAnimMAn\n");
+        return -1;
+    }
+    for (j = 0; j < 128; j++) {
+        if (D_800D1714_main[j].unk0 == -1) {
+            break;
+        }
+    }
+    if (j == 128) {
+        return -1;
+    }
+    D_800D1714_main[j].unk0 = func_800329B4_main(data);
+    D_800D1714_main[j].unk4 = a2;
+    D_800D1714_main[j].unk2 = 0;
+    D_800D1714_main[j].unk6 = 0;
+    D_800D1714_main[j].unkB = 0x10;
+    D_800D1714_main[j].unkA = 0;
+    tex = &D_800D1FCC_main[i];
+    if (hmf != (HmfData *)-1) {
+        for (i = 0; i < hmf->unk12; i++) {
+            if ((void *)hmf->unk84[i].unkC == tex) {
+                hmf->unk84[i].unk9 = j;
+            }
+        }
+    } else {
+        for (k = 0; k < 128; k++) {
+            if (HmfModelData[k].hmf != NULL && (u8)HmfModelData[k].unk00 == 0) {
+                hmf = HmfModelData[k].hmf;
+                for (i = 0; i < hmf->unk12; i++) {
+                    if ((void *)hmf->unk84[i].unkC == tex) {
+                        hmf->unk84[i].unk9 = j;
+                    }
+                }
+            }
+        }
+    }
+    return j;
+}
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_80032694_main);
 
