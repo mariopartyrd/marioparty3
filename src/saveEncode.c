@@ -241,4 +241,14 @@ void func_8004FA4C_main(u8 *encoded, u8 *decoded, u8 *encodingScheme) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveEncode", func_8004FC84_main);
+s32 func_8004FC84_main(void) {
+    s32 bit = gEncodedSaveBuffer[D_800BBAA0_main] & 0x80;
+
+    gEncodedSaveBuffer[D_800BBAA0_main] <<= 1;
+    D_800BBAA4_main++;
+    if (D_800BBAA4_main >= 8) {
+        D_800BBAA0_main++;
+        D_800BBAA4_main = 0;
+    }
+    return bit;
+}
