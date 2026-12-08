@@ -212,11 +212,51 @@ void func_8000870C_main(str800D5298 *arg0) {
     func_80008CC0_main((void *)arg0->unk64, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/8F20", func_80008750_main);
+s32 func_8000889C_main(MP3AudioCommandEntry *entry, s32 frame);
+void func_800023B4_main(void);
+void func_80002528_main(void);
+void func_80006E30_main(void);
+void func_80006FC4_main(void);
+
+typedef struct MP3AudioFrameMsg {
+    s32 unk0;
+    s32 frame;
+} MP3AudioFrameMsg;
+
+void func_80008750_main(void *arg) {
+    OSMesg msg;
+    MP3AudioFrameMsg *frameMsg;
+    s32 done = 0;
+    s32 frame = 0;
+
+    while (!done) {
+        osRecvMesg(&D_800AB9A0_main.queue, &msg, OS_MESG_BLOCK);
+        switch ((u32)msg) {
+            case 1:
+                if (func_8000889C_main(D_800AB7E0_main[D_800ABA78_main % 3], frame)) {
+                    osRecvMesg((OSMesgQueue *)((u8 *)D_800AB7E0_main + 0x1F8), (OSMesg *)&frameMsg, OS_MESG_BLOCK);
+                    func_800089D8_main(frameMsg->frame);
+                    frame = frameMsg->frame;
+                    func_800023B4_main();
+                    func_80006E30_main();
+                }
+                break;
+            case 2:
+                func_80002528_main();
+                done = 1;
+                func_80006FC4_main();
+                break;
+            case 10:
+                done = 1;
+                break;
+        }
+    }
+    func_8006B764_main(&D_800ABA10_main);
+}
 
 INCLUDE_ASM("asm/nonmatchings/8F20", func_8000889C_main);
 
-void func_800089D8_main(void) {
+void func_800089D8_main(s32 frame) {
 }
 
 u32 func_800089E0_main(u32 inputRomAddress, u32 requestSize) {
