@@ -1394,7 +1394,41 @@ s32 func_80060880_main(s32 x, s32 y, s32 type) {
     return id;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_80060C14_main);
+f32 sindf(f32 angle);
+
+void func_80060C14_main(s32 arg0, s32 playSe) {
+    TextWindow *window = &D_800CC69C_main[arg0];
+    s16 i;
+    f32 scale;
+
+    if (!(window->unk_38 & 0x4000)) {
+        func_800600C0_main(arg0, 1);
+        if (playSe) {
+            if (window->unk_38 & 0x20) {
+                HuAudFXPlay(0);
+            } else {
+                HuAudFXPlay(0x11D);
+            }
+        }
+        for (i = 0; i < 10; i++) {
+            scale = sindf(i * 10.0f) * ((f32)(window->unk40 + 4) / window->unk40);
+            HuSprScaleSet(window->unk_6C, window->unk274, scale, scale);
+            func_8005BB18_main(arg0, scale, scale);
+            if (window->unk276 != 0) {
+                HuSprScaleSet(window->unk_6C, window->unk276, scale, scale);
+            }
+            HuPrcVSleep();
+        }
+        HuSprScaleSet(window->unk_6C, window->unk274, 1.0f, 1.0f);
+        if (window->unk276 != 0) {
+            HuSprScaleSet(window->unk_6C, window->unk276, 1.0f, 1.0f);
+        }
+        func_8005BB18_main(arg0, 1.0f, 1.0f);
+        func_800600C0_main(arg0, 0);
+        func_8005B63C_main(arg0, 0x4000, 0x4000);
+        HuPrcVSleep();
+    }
+}
 
 void func_80060DEC_main(s32 arg0) {
     TextWindow *window = &D_800CC69C_main[arg0];
