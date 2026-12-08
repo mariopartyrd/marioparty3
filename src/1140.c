@@ -2189,4 +2189,60 @@ void func_8000801C_main(UnkAudioParams *params) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_8000810C_main);
+void func_8000810C_main(s32 slot, UnkAudioFxParams *params) {
+    UnkAudio *audio = func_8000704C_main();
+    f32 dist;
+    f32 range;
+    s32 val;
+
+    if (audio == NULL) {
+        return;
+    }
+    if (params->flags & 2) {
+        dist = params->unk08;
+        if (dist < 0.0f) {
+            dist = -dist;
+        }
+        dist -= audio->unk43C;
+        if (dist < 0.0f) {
+            dist = 0.0f;
+        }
+        range = audio->unk440 - audio->unk43C;
+        val = 0;
+        if (dist <= range) {
+            val = (range - dist) * 128.0f / range;
+            if (val >= 0x80) {
+                val = 0x7F;
+            }
+        }
+        func_80006CD4_main(slot, 0x10, val);
+    }
+    if (params->flags & 1) {
+        val = audio->unk44C + params->unk04;
+        if (val >= 360) {
+            val -= 360;
+        }
+        if (val >= 181) {
+            val = 360 - val;
+        }
+        val = (val * 128) / 180;
+        if (val >= 0x80) {
+            val = 0x7F;
+        }
+        range = audio->unk448;
+        if (range != 0.0f) {
+            dist = params->unk08;
+            if (dist < 0.0f) {
+                dist = -dist;
+            }
+            dist -= audio->unk444;
+            if (dist < 0.0f) {
+                dist = 0.0f;
+            }
+            if (dist < range) {
+                val = 64.0f - (64 - val) * (dist / range);
+            }
+        }
+        func_80006CD4_main(slot, 0x11, val);
+    }
+}
