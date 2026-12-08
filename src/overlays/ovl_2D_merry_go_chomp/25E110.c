@@ -1,4 +1,6 @@
 #include "common.h"
+extern s8 D_8010DECC_merry_go_chomp[];
+
 extern s16 D_8010C410_merry_go_chomp;
 extern s8 D_8010C418_merry_go_chomp;
 extern f32 D_8010C4B4_merry_go_chomp[2];
@@ -232,7 +234,125 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106B9C_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106CC4_merry_go_chomp);
+s32 func_80106CC4_merry_go_chomp(omObjData *obj) {
+    CoconutConkWork *w;
+    CoconutConkWork *p;
+    s8 sel;
+    f32 rot;
+
+    w = &D_8010C500_merry_go_chomp[obj->work[0] + 5];
+    sel = 99;
+    p = &D_8010C500_merry_go_chomp[25];
+    rot = func_801059BC_merry_go_chomp(p->obj->rot.y, -120.0f);
+    if (!(GwPlayer[obj->work[0]].stat & 1)) {
+        switch (D_8010C4CE_merry_go_chomp) {
+            case 0:
+                if ((rot >= 324.0f) | (rot < 36.0f)) {
+                    sel = 0;
+                }
+                if ((rot >= 36.0f) & (rot < 108.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 108.0f) & (rot < 180.0f)) {
+                    sel = 2;
+                }
+                if ((rot >= 180.0f) & (rot < 252.0f)) {
+                    sel = 3;
+                }
+                if ((rot >= 252.0f) & (rot < 324.0f)) {
+                    sel = 4;
+                }
+                break;
+            case 1:
+                if ((rot >= 315.0f) | (rot < 45.0f)) {
+                    sel = 0;
+                }
+                if ((rot >= 45.0f) & (rot < 135.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 135.0f) & (rot < 225.0f)) {
+                    sel = 2;
+                }
+                if ((rot >= 225.0f) & (rot < 315.0f)) {
+                    sel = 3;
+                }
+                break;
+            case 2:
+                if ((rot >= 300.0f) | (rot < 60.0f)) {
+                    sel = 0;
+                }
+                if ((rot >= 60.0f) & (rot < 180.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 180.0f) & (rot < 300.0f)) {
+                    sel = 2;
+                }
+                break;
+        }
+    } else {
+        switch (D_8010C4CE_merry_go_chomp) {
+            case 0:
+                if ((rot >= 324.0f) | (rot < 36.0f)) {
+                    sel = 0;
+                }
+                if ((rot >= 36.0f) & (rot < 108.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 108.0f) & (rot < 180.0f)) {
+                    sel = 2;
+                }
+                if ((rot >= 180.0f) & (rot < 252.0f)) {
+                    sel = 3;
+                }
+                if ((rot >= 252.0f) & (rot < 324.0f)) {
+                    sel = 4;
+                }
+                break;
+            case 1:
+                if (rot >= 315.0f) {
+                    sel = 0;
+                }
+                if ((rot >= 45.0f) & (rot < 90.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 135.0f) & (rot < 180.0f)) {
+                    sel = 2;
+                }
+                if ((rot >= 225.0f) & (rot < 270.0f)) {
+                    sel = 3;
+                }
+                break;
+            case 2:
+                if (rot >= 300.0f) {
+                    sel = 0;
+                }
+                if ((rot >= 60.0f) & (rot < 120.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 180.0f) & (rot < 240.0f)) {
+                    sel = 2;
+                }
+                break;
+        }
+        if (sel == 99) {
+            return 0;
+        }
+    }
+    if (!(GwPlayer[obj->work[0]].stat & 1) || D_8010C4B2_merry_go_chomp <= 0) {
+        if (D_8010C4BE_merry_go_chomp[sel] != 0) {
+            w->unk_0A = sel;
+            D_8010DECC_merry_go_chomp[w->unk_0A] = obj->work[0];
+            D_8010C4BE_merry_go_chomp[sel] = 0;
+            return 1;
+        }
+    } else if (w->unk_0C == sel) {
+        w->unk_0A = sel;
+        D_8010DECC_merry_go_chomp[w->unk_0A] = obj->work[0];
+        D_8010C4BE_merry_go_chomp[sel] = 0;
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80107664_merry_go_chomp);
 
