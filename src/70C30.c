@@ -246,7 +246,242 @@ void func_80070660_main(N_ALSeqPlayer *seqp) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_8007071C_main);
+N_ALVoiceState *func_800711F0_main(N_ALSeqPlayer *seqp, u8 key, u8 vel, u8 channel);
+N_ALVoiceState *func_80071240_main(N_ALSeqPlayer *seqp, u8 key, u8 channel);
+ALSound *func_80071294_main(N_ALSeqPlayer *seqp, u8 key, u8 vel, u8 chan);
+ALPan func_800713F4_main(N_ALVoiceState *vs, N_ALSeqPlayer *seqp);
+void func_800715C8_main(N_ALSeqPlayer *seqp, ALInstrument *inst, s32 chan);
+s32 func_8006F9D0_main(N_ALVoice *voice, ALVoiceConfig *vc);
+void func_80066270_main(N_ALVoice *voice, ALWaveTable *w, f32 pitch, s16 vol, ALPan pan, u8 fxmix, ALMicroTime t);
+void func_80066400_main(N_ALVoice *voice, u8 pan);
+void func_8006FD40_main(N_ALVoice *voice, u8 fxmix);
+
+void func_8007071C_main(N_ALSeqPlayer *seqp, N_ALEvent *event) {
+    N_ALVoice *voice;
+    N_ALVoiceState *vs;
+    s32 status;
+    u8 chan;
+    u8 key;
+    u8 vel;
+    u8 byte1;
+    u8 byte2;
+    ALMIDIEvent *midi = &event->msg.midi;
+    s16 vol;
+    N_ALEvent evt;
+    ALMicroTime deltaTime;
+    N_ALVoiceState *vstate;
+    ALPan pan;
+
+    status = midi->status & AL_MIDI_StatusMask;
+    chan = midi->status & AL_MIDI_ChannelMask;
+    byte1 = key = midi->byte1;
+    byte2 = vel = midi->byte2;
+
+    switch (status) {
+        case AL_MIDI_NoteOn:
+            if (vel != 0) {
+                ALVoiceConfig config;
+                ALSound *sound;
+                s16 cents;
+                f32 pitch;
+                f32 oscValue;
+                u8 fxmix;
+                void *oscState;
+                ALInstrument *inst;
+
+                if (seqp->state != AL_PLAYING) {
+                    break;
+                }
+                sound = func_80071294_main(seqp, key, vel, chan);
+                if (!sound) {
+                    break;
+                }
+                config.priority = seqp->chanState[chan].priority;
+                config.fxBus = 0;
+                config.unityPitch = 0;
+                vstate = func_800711F0_main(seqp, key, vel, chan);
+                if (!vstate) {
+                    break;
+                }
+                voice = &vstate->voice;
+                func_8006F9D0_main(voice, &config);
+                vstate->sound = sound;
+                vstate->envPhase = AL_PHASE_ATTACK;
+                if (seqp->chanState[chan].sustain > AL_SUSTAIN) {
+                    vstate->phase = AL_PHASE_SUSTAIN;
+                } else {
+                    vstate->phase = AL_PHASE_NOTEON;
+                }
+                cents = (key - sound->keyMap->keyBase) * 100 + sound->keyMap->detune;
+                vstate->pitch = alCents2Ratio(cents);
+                vstate->envGain = sound->envelope->attackVolume;
+                vstate->envEndTime = seqp->curTime + sound->envelope->attackTime;
+                vstate->flags = 0;
+
+                inst = seqp->chanState[chan].instrument;
+                oscValue = (f32)AL_VOL_FULL;
+                if (inst->tremType) {
+                    if (seqp->initOsc) {
+                        deltaTime = (*seqp->initOsc)(&oscState, &oscValue, inst->tremType, inst->tremRate, inst->tremDepth, inst->tremDelay);
+                        if (deltaTime) {
+                            evt.type = AL_TREM_OSC_EVT;
+                            evt.msg.osc.vs = vstate;
+                            evt.msg.osc.oscState = oscState;
+                            alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, deltaTime);
+                            vstate->flags |= 0x01;
+                        }
+                    }
+                }
+                vstate->tremelo = (u8)oscValue;
+
+                oscValue = 1.0f;
+                if (inst->vibType) {
+                    if (seqp->initOsc) {
+                        deltaTime = (*seqp->initOsc)(&oscState, &oscValue, inst->vibType, inst->vibRate, inst->vibDepth, inst->vibDelay);
+                        if (deltaTime) {
+                            evt.type = AL_VIB_OSC_EVT;
+                            evt.msg.osc.vs = vstate;
+                            evt.msg.osc.oscState = oscState;
+                            evt.msg.osc.chan = chan;
+                            alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, deltaTime);
+                            vstate->flags |= 0x02;
+                        }
+                    }
+                }
+                vstate->vibrato = oscValue;
+
+                pitch = vstate->pitch * seqp->chanState[chan].pitchBend * vstate->vibrato;
+                fxmix = seqp->chanState[chan].fxmix;
+                pan = func_800713F4_main(vstate, seqp);
+                vol = func_80071368_main(vstate, seqp);
+                deltaTime = sound->envelope->attackTime;
+                func_80066270_main(voice, sound->wavetable, pitch, vol, pan, fxmix, deltaTime);
+
+                evt.type = AL_SEQP_ENV_EVT;
+                evt.msg.vol.voice = voice;
+                evt.msg.vol.vol = sound->envelope->decayVolume;
+                evt.msg.vol.delta = sound->envelope->decayTime;
+                alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, sound->envelope->attackTime);
+                break;
+            }
+        case AL_MIDI_NoteOff:
+            vstate = func_80071240_main(seqp, key, chan);
+            if (!vstate) {
+                break;
+            }
+            if (vstate->phase == AL_PHASE_SUSTAIN) {
+                vstate->phase = AL_PHASE_SUSTREL;
+            } else {
+                vstate->phase = AL_PHASE_RELEASE;
+                func_80070FF0_main(seqp, &vstate->voice, vstate->sound->envelope->releaseTime);
+            }
+            break;
+        case AL_MIDI_PolyKeyPressure:
+            vstate = func_80071240_main(seqp, key, chan);
+            if (!vstate) {
+                break;
+            }
+            vstate->velocity = byte2;
+            func_8006FE70_main(&vstate->voice, func_80071368_main(vstate, seqp), func_800713D8_main(vstate, seqp->curTime));
+            break;
+        case AL_MIDI_ChannelPressure:
+            for (vs = seqp->vAllocHead; vs != NULL; vs = vs->next) {
+                if (vs->channel == chan) {
+                    vs->velocity = byte1;
+                    func_8006FE70_main(&vs->voice, func_80071368_main(vs, seqp), func_800713D8_main(vs, seqp->curTime));
+                }
+            }
+            break;
+        case AL_MIDI_ControlChange:
+            switch (byte1) {
+                case AL_MIDI_PAN_CTRL:
+                    seqp->chanState[chan].pan = byte2;
+                    for (vs = seqp->vAllocHead; vs != NULL; vs = vs->next) {
+                        if (vs->channel == chan) {
+                            pan = func_800713F4_main(vs, seqp);
+                            func_80066400_main(&vs->voice, pan);
+                        }
+                    }
+                    break;
+                case AL_MIDI_VOLUME_CTRL:
+                    seqp->chanState[chan].vol = byte2;
+                    for (vs = seqp->vAllocHead; vs != NULL; vs = vs->next) {
+                        if ((vs->channel == chan) && (vs->envPhase != AL_PHASE_RELEASE)) {
+                            vol = func_80071368_main(vs, seqp);
+                            func_8006FE70_main(&vs->voice, vol, func_800713D8_main(vs, seqp->curTime));
+                        }
+                    }
+                    break;
+                case AL_MIDI_PRIORITY_CTRL:
+                    seqp->chanState[chan].priority = byte2;
+                    break;
+                case AL_MIDI_SUSTAIN_CTRL:
+                    seqp->chanState[chan].sustain = byte2;
+                    for (vs = seqp->vAllocHead; vs != NULL; vs = vs->next) {
+                        if ((vs->channel == chan) && (vs->phase != AL_PHASE_RELEASE)) {
+                            if (byte2 > AL_SUSTAIN) {
+                                if (vs->phase == AL_PHASE_NOTEON) {
+                                    vs->phase = AL_PHASE_SUSTAIN;
+                                }
+                            } else {
+                                if (vs->phase == AL_PHASE_SUSTAIN) {
+                                    vs->phase = AL_PHASE_NOTEON;
+                                } else if (vs->phase == AL_PHASE_SUSTREL) {
+                                    vs->phase = AL_PHASE_RELEASE;
+                                    func_80070FF0_main(seqp, &vs->voice, vs->sound->envelope->releaseTime);
+                                }
+                            }
+                        }
+                    }
+                    break;
+                case AL_MIDI_FX1_CTRL:
+                    seqp->chanState[chan].fxmix = byte2;
+                    for (vs = seqp->vAllocHead; vs != NULL; vs = vs->next) {
+                        if (vs->channel == chan) {
+                            func_8006FD40_main(&vs->voice, byte2);
+                        }
+                    }
+                    break;
+                case AL_MIDI_FX3_CTRL:
+                case AL_MIDI_FX_CTRL_0:
+                case AL_MIDI_FX_CTRL_1:
+                case AL_MIDI_FX_CTRL_2:
+                case AL_MIDI_FX_CTRL_3:
+                case AL_MIDI_FX_CTRL_4:
+                case AL_MIDI_FX_CTRL_5:
+                case AL_MIDI_FX_CTRL_6:
+                case AL_MIDI_FX_CTRL_7:
+                    break;
+                default:
+                    break;
+            }
+            break;
+        case AL_MIDI_ProgramChange:
+            if (key < seqp->bank->instCount) {
+                ALInstrument *inst = seqp->bank->instArray[key];
+
+                func_800715C8_main(seqp, inst, chan);
+            }
+            break;
+        case AL_MIDI_PitchBendChange: {
+            s32 bendVal;
+            f32 bendRatio;
+            s32 cents;
+
+            bendVal = ((byte2 << 7) + byte1) - 8192;
+            cents = (seqp->chanState[chan].bendRange * bendVal) / 8192;
+            bendRatio = alCents2Ratio(cents);
+            seqp->chanState[chan].pitchBend = bendRatio;
+            for (vs = seqp->vAllocHead; vs != NULL; vs = vs->next) {
+                if (vs->channel == chan) {
+                    func_8006FDE0_main(&vs->voice, vs->pitch * bendRatio * vs->vibrato);
+                }
+            }
+        } break;
+        default:
+            break;
+    }
+}
 
 void func_80070F20_main(N_ALSeqPlayer *seqp, N_ALEvent *event) {
     ALTempoEvent *tevt = &event->msg.tempo;
