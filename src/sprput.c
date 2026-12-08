@@ -1,5 +1,14 @@
 #include "common.h"
 #include "mallocblock.h"
+void func_80034F70_main(Gfx **gdl, u8 *timg, s32 fmt, u32 width, u32 height, s32 uls, s32 ult, s32 lrs, s32 lrt, s32 pal,
+                        s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt, s32 rtile, s32 tmem);
+void func_800343FC_main(Gfx **gdl, void *timg, s32 fmt, s32 siz, s32 width, s32 height, s32 uls, s32 ult, s32 lrs,
+                        s32 lrt, s32 pal, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt, s32 rtile,
+                        s32 tmem);
+void func_80034C08_main(Gfx **gdl, void *timg, s32 fmt, s32 siz, s32 width, s32 height, s32 uls, s32 ult, s32 lrs,
+                        s32 lrt, s32 pal, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt, s32 rtile,
+                        s32 tmem);
+
 void func_80034998_main(Gfx **gdl, u8 *timg, s32 fmt, u32 width, u32 height, s32 uls, s32 ult, s32 lrs, s32 lrt, s32 pal,
                         s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
 void func_800341D0_main(Gfx **gdl, void *timg, s32 fmt, s32 siz, s32 width, s32 height, s32 uls, s32 ult, s32 lrs,
@@ -577,4 +586,37 @@ void func_8005988C_main(Gfx **gfx, HuSprite *sprite, u16 height, u16 uls, u16 ul
     *gfx = g;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprput", func_80059CDC_main);
+void func_80059CDC_main(Gfx **gfx, HuSprite *sprite, u16 height, u16 uls, u16 ult, u16 lrs, u16 lrt, u16 cms, u16 cmt,
+                        u16 masks, u16 maskt) {
+    HuSprite_Unk84_Unk00_Struct *cel;
+    Gfx *g;
+
+    cel = &sprite->unk_84->unk00[sprite->unk_90];
+    g = *gfx;
+    switch (D_800BD838_main) {
+        case 0:
+            gDPSetTextureImage(g++, D_800BD830_main, G_IM_SIZ_8b, cel->unk04 >> 1, 0x02000000);
+            gDPSetTile(g++, D_800BD830_main, G_IM_SIZ_8b, ((((lrs - uls + 1) >> 1) + 7) >> 3), D_800A1EB0_main, G_TX_LOADTILE, 0,
+                       cmt, maskt, 0, cms, masks, 0);
+            gDPLoadSync(g++);
+            gDPLoadTile(g++, G_TX_LOADTILE, uls << 1, ult << 2, lrs << 1, lrt << 2);
+            gDPPipeSync(g++);
+            gDPSetTile(g++, D_800BD830_main, G_IM_SIZ_4b, ((((lrs - uls + 1) >> 1) + 7) >> 3), D_800A1EB0_main, 1, 0,
+                       cmt, maskt, 0, cms, masks, 0);
+            gDPSetTileSize(g++, 1, uls << 2, ult << 2, lrs << 2, lrt << 2);
+            break;
+        case 1:
+            func_80034F70_main(&g, (u8 *)0x02000000, D_800BD830_main, cel->unk04, height, uls, ult, lrs, lrt, 0, cms,
+                               cmt, masks, maskt, 0, 0, 1, D_800A1EB0_main);
+            break;
+        case 2:
+            func_800343FC_main(&g, (void *)0x02000000, D_800BD830_main, D_800BD834_main, cel->unk04, cel->unk06, uls,
+                               ult, lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0, 1, D_800A1EB0_main);
+            break;
+        case 3:
+            func_80034C08_main(&g, (void *)0x02000000, D_800BD830_main, D_800BD834_main, cel->unk04, height, uls, ult,
+                               lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0, 1, D_800A1EB0_main);
+            break;
+    }
+    *gfx = g;
+}
