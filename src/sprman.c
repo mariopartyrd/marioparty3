@@ -585,7 +585,84 @@ void func_80054170_main(void) {
     D_800D59F4_main = D_800CE1B8_main[D_800D2008_main];
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprman", func_80054218_main);
+extern Gfx *D_800BD800_main;
+extern Vp D_800A1E90_main;
+extern void *D_800CCF30_main;
+void func_80053558_main(void);
+void func_800579E4_main(Gfx **, HuSprite *, s32);
+void HuMemFree(void *);
+s16 func_8004D6AC_main(u8, u8, u8);
+void func_8004D6E8_main(s16 sampleIdx);
+
+void func_80054218_main(Gfx **gfx, s32 arg1, s32 arg2) {
+    HuSprite *sprite;
+    s8 flag;
+    Gfx *dlA;
+    Gfx *dlB;
+    s16 prev;
+
+    flag = 0;
+    dlA = NULL;
+    dlB = NULL;
+    D_800D1FDC_main = NULL;
+    prev = func_8004D6AC_main(0, 200, 0);
+    func_80053558_main();
+    func_8004D6E8_main(prev);
+    sprite = func_800530AC_main();
+    func_80054170_main();
+    D_800CCF30_main = HuMemAlloc(0x4000);
+    prev = func_8004D6AC_main(0, 0, 200);
+    gSPViewport((*gfx)++, &D_800A1E90_main);
+    gSPPerspNormalize((*gfx)++, 0x8000);
+    gSPMatrix((*gfx)++, osVirtualToPhysical(&D_800BD7C0_main), G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gDPSetScissor((*gfx)++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
+    gDPPipeSync((*gfx)++);
+    gDPSetTexturePersp((*gfx)++, G_TP_NONE);
+    gSPTexture((*gfx)++, 0xFFFF, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gSPClearGeometryMode((*gfx)++, G_CULL_BOTH);
+    gSPSetGeometryMode((*gfx)++, G_ZBUFFER | G_TEXTURE_GEN_LINEAR);
+    gDPSetBlendColor((*gfx)++, 0, 0, 0, 1);
+    gDPSetAlphaCompare((*gfx)++, G_AC_THRESHOLD);
+    D_800BD800_main = NULL;
+    for (; sprite != NULL; sprite = sprite->unk_118) {
+        if (sprite->unk_24 & 0x4000) {
+            if (flag) {
+                if (dlA != NULL) {
+                    gSPBranchList(dlA, *gfx + 1);
+                }
+                dlB = (*gfx)++;
+            }
+            flag = 0;
+        } else {
+            if (!flag) {
+                if (dlB != NULL) {
+                    gSPBranchList(dlB, *gfx + 1);
+                }
+                dlA = (*gfx)++;
+                if (D_800BD800_main == NULL) {
+                    D_800BD800_main = *gfx;
+                }
+            }
+            flag = 1;
+        }
+        func_800579E4_main(gfx, sprite, arg2);
+    }
+    if (flag) {
+        gSPEndDisplayList((*gfx)++);
+        if (dlA != NULL) {
+            gSPBranchList(dlA, *gfx);
+        }
+    } else if (D_800BD800_main != NULL) {
+        gSPEndDisplayList(dlB);
+    }
+    gDPSetTextureLUT((*gfx)++, G_TT_NONE);
+    HuMemFree(D_800CCF30_main);
+    gSPMatrix((*gfx)++, (Mtx *)arg1, G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPMatrix((*gfx)++, (Mtx *)arg1 + 1, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gDPSetScissor((*gfx)++, G_SC_NON_INTERLACE, ((HuCamera *)arg2)->screenLeft, ((HuCamera *)arg2)->screenTop,
+                  ((HuCamera *)arg2)->screenRight, ((HuCamera *)arg2)->screenBottom);
+    func_8004D6E8_main(prev);
+}
 
 extern Gfx *D_800BD800_main;
 extern Vp D_800A1E90_main;
