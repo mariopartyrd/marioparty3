@@ -252,7 +252,8 @@ typedef struct {
     /* 0x2C */ s8 unk2C;
     /* 0x2D */ s8 unk2D;
     /* 0x2E */ s8 unk2E;
-    /* 0x2F */ char unk2F[2];
+    /* 0x2F */ s8 unk2F;
+    /* 0x30 */ s8 unk30;
     /* 0x31 */ s8 unk31; // fade volume
     /* 0x32 */ s8 unk32;
     /* 0x33 */ char unk33[1];
@@ -1046,12 +1047,27 @@ typedef struct UnkSndModEntry {
 
 typedef struct UnkSndVoice {
     /* 0x00 */ s32 flags;
-    /* 0x04 */ char unk04[0x4C];
-    /* 0x50 */ u8 unk50;
-    /* 0x51 */ u8 unk51;
-    /* 0x52 */ u8 unk52;
-    /* 0x53 */ u8 unk53;
-    /* 0x54 */ char unk54[0x64];
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ char unk0E[6];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s8 unk1A;
+    /* 0x1B */ s8 unk1B;
+    /* 0x1C */ s8 unk1C;
+    /* 0x1D */ char unk1D[0x2F];
+    /* 0x4C */ s16 unk4C;
+    /* 0x4E */ s16 unk4E;
+    /* 0x50 */ s8 unk50;
+    /* 0x51 */ s8 unk51;
+    /* 0x52 */ s8 unk52;
+    /* 0x53 */ s8 unk53;
+    /* 0x54 */ s8 unk54;
+    /* 0x55 */ char unk55[0x5D];
+    /* 0xB2 */ s8 unkB2;
+    /* 0xB3 */ s8 unkB3;
+    /* 0xB4 */ f32 unkB4;
     /* 0xB8 */ s32 unkB8;
     /* 0xBC */ s8 unkBC;
     /* 0xBD */ s8 unkBD;
@@ -1064,6 +1080,8 @@ typedef struct UnkSndVoice {
     /* 0xC4 */ char unkC4[8];
     /* 0xCC */ s32 unkCC;
     /* 0xD0 */ UnkSndModEntry unkD0[3];
+    /* 0xDC */ char unkDC[0xD];
+    /* 0xE9 */ u8 unkE9;
 } UnkSndVoice;
 
 s32 func_8007B1E0_main(void);
@@ -1136,7 +1154,75 @@ void func_80006148_main(UnkSndVoice *v) {
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800062A8_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_8000658C_main);
+void func_8006DC80_main(s16);
+void func_8006DB80_main(u8);
+void func_8006DBE0_main(f32);
+void func_8006DB20_main(u8);
+void func_8006DAB0_main(void);
+
+void func_8000658C_main(UnkSndVoice *v, s32 force) {
+    s32 val;
+    s32 tmp;
+    s32 tmp2;
+    s32 tmp3;
+
+    if (v->unk0C >= 0) {
+        func_8006DD40_main(v->unk0C);
+        if ((v->flags & 0x4000) || force) {
+            val = v->unk51 + v->unk50;
+            if (val >= 0x80) {
+                val = 0x7F;
+            }
+            if (val < 0) {
+                val = 0;
+            }
+            val = val * D_800A97BC_main->unk31 * v->unk1A * v->unkE9 / 2048383;
+            val = val * D_800A97BC_main->unk2F * D_800A97BC_main->unk30 * v->unkB2 / 2048383;
+            if (!(v->flags & 4)) {
+                val = val * D_800A97BC_main->unk32 / 127;
+            }
+            func_8006DC80_main(func_8000113C_main(val));
+        }
+        if ((v->flags & 0x8000) || force) {
+            val = 0x40;
+            if (!(D_800CB8AC_main & 1)) {
+                val = v->unk53 + v->unk52;
+                tmp = v->unkB3;
+                tmp2 = v->unk1B - 0x40;
+                tmp += tmp2;
+                tmp3 = val - 0x40;
+                val = tmp + tmp3;
+                if (val < 0) {
+                    val = 0;
+                }
+                if (val >= 0x80) {
+                    val = 0x7F;
+                }
+            }
+            func_8006DB80_main(val);
+        }
+        if ((v->flags & 0x20000) || force) {
+            val = v->unk18 + v->unk4E;
+            func_8006DBE0_main(alCents2Ratio(val + v->unk4C) * v->unk14 * v->unkB4);
+        }
+        if ((v->flags & 0x10000) || force) {
+            if (v->unk54 != 0) {
+                val = v->unk54;
+            } else {
+                val = v->unk1C;
+            }
+            func_8006DB20_main(val);
+        }
+        if (force && v->unk08 == 0) {
+            func_8006DAB0_main();
+        }
+        if (v->flags & 0x2000) {
+            func_8006DCE0_main();
+            v->flags |= 0x800;
+        }
+        v->flags &= ~0x3E000;
+    }
+}
 
 void func_80006830_main(void) {
     switch (D_800A97BC_main->unk32) {
@@ -1252,9 +1338,9 @@ s32 func_80006A8C_main(void *arg0, void *heap, s32 count, s8 arg3) {
     func_8006D3D0_main(D_800A97BC_main->unk00, &c);
     D_800A97BC_main->unk14 = init->unk54;
     D_800A97BC_main->unk28 = count;
-    D_800A97BC_main->unk2F[1] = arg3;
+    D_800A97BC_main->unk30 = arg3;
     D_800A97BC_main->unk2D = 0x40;
-    D_800A97BC_main->unk2F[0] = D_800A97BC_main->unk31 = D_800A97BC_main->unk32 = D_800A97BC_main->unk2C = 0x7F;
+    D_800A97BC_main->unk2F = D_800A97BC_main->unk31 = D_800A97BC_main->unk32 = D_800A97BC_main->unk2C = 0x7F;
     D_800A97BC_main->unk43C = 50.0f;
     D_800A97BC_main->unk440 = 500.0f;
     D_800A97BC_main->unk44E = 10;
