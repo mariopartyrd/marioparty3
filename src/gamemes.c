@@ -2506,7 +2506,69 @@ s32 func_8003DE60_main(GAMEMES *gMes, Gfx **arg1) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003E4A4_main);
+s32 func_8003E4A4_main(GAMEMES *gMes, Gfx **arg1) {
+    char buf[] = "LOST";
+    f32 len1;
+    f32 len2;
+    f32 x;
+    f32 t;
+    s16 i;
+
+    len1 = strlen(D_800A1410_main[gMes->unk08]);
+    len2 = strlen(buf);
+    if (gMes->unk04 == 0) {
+        func_8003A37C_main(gMes, D_800A1410_main[gMes->unk08], 1, -1, -1);
+        func_8003A37C_main(gMes, buf, 1, -1, -1);
+        x = (320.0f - (len1 + len2 + 1.0f) * 24.0f) / 2.0f;
+        func_80054904_main(gMes->strGId[0], 0, x + len1 * 24.0f / 2.0f, gMes->unk64 + 40.0f);
+        func_80054904_main(gMes->strGId[1], 0, 320.0f - x - len2 * 24.0f / 2.0f, gMes->unk64 + 40.0f);
+        for (i = 0; i < len1; i++) {
+            HuSprAttrSet(gMes->strGId[0], i + 1, 0x8000);
+        }
+        for (i = 0; i < len2; i++) {
+            HuSprAttrSet(gMes->strGId[1], i + 1, 0x8000);
+        }
+        gMes->unk0A = 0;
+    }
+    if (gMesCloseF || gMes->stat == 4) {
+        GMesSprKill(gMes);
+        return 0;
+    }
+    if (gMes->unk04 >= 81) {
+        gMes->stat = 2;
+    }
+    if (gMes->unk04 >= 51) {
+        if (!(++gMes->unk0A & 0x40)) {
+            return 1;
+        }
+        {
+            t = gMes->unk0A & 0x1F;
+            t = cosdf(t * (360.0f / 31.0f)) * 55.0f + 200.0f;
+            for (i = 0; i < len1; i++) {
+                func_80055458_main(gMes->strGId[0], i + 1, t);
+            }
+            for (i = 0; i < len2; i++) {
+                func_80055458_main(gMes->strGId[1], i + 1, t);
+            }
+        }
+    } else {
+        t = gMes->unk04;
+        if (t <= 30.0f) {
+            for (i = 0; i < len1; i++) {
+                HuSprAttrReset(gMes->strGId[0], i + 1, 0x8000);
+                func_80055458_main(gMes->strGId[0], i + 1, t * 8.5f);
+            }
+        }
+        t = gMes->unk04 - 20;
+        if (t <= 30.0f && t > 0.0f) {
+            for (i = 0; i < len2; i++) {
+                HuSprAttrReset(gMes->strGId[1], i + 1, 0x8000);
+                func_80055458_main(gMes->strGId[1], i + 1, t * 8.5f);
+            }
+        }
+    }
+    return 1;
+}
 
 s32 func_80045208_main(u8 *dst, u8 *src);
 
