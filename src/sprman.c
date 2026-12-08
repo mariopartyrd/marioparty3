@@ -81,7 +81,7 @@ HuSprGrp *HuSprGrpData[HUSPR_GRP_MAX] BSS;
 extern u16 HuSprGrpNum;
 extern f32 D_800BD808_main;
 extern s16 D_800D418E_main;
-void func_80054B1C_main(s16, s16, s16, s32, f32, f32);
+f32 func_80054B1C_main(s16, s16, s16, f32, f32, f32);
 f64 fmod(f64, f64);
 void func_8007DFE0_main(f32 mf[4][4], f32, f32, f32);
 void func_8007E040_main(f32 a[4][4], f32 b[4][4], f32 c[4][4]);
@@ -631,7 +631,7 @@ void func_800549C0_main(s16 group, s16 member, s16 arg2) {
 
 void func_80089980_main(Mtx *, Mtx *);
 
-void func_800549F4_main(Mtx *m, f32 x, f32 y, f32 z, s32 unused, f32 *ox, f32 *oy, f32 *oz, f32 *ow) {
+void func_800549F4_main(Mtx *m, f32 x, f32 y, f32 z, f32 w, f32 *ox, f32 *oy, f32 *oz, f32 *ow) {
     f32 mf[4][4];
 
     func_80089980_main((Mtx *)mf, m);
@@ -641,9 +641,44 @@ void func_800549F4_main(Mtx *m, f32 x, f32 y, f32 z, s32 unused, f32 *ox, f32 *o
     *ow = x * mf[0][3] + y * mf[1][3] + z * mf[2][3] + mf[3][3];
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprman", func_80054B1C_main);
+f32 func_80054B1C_main(s16 group, s16 member, s16 cam, f32 x, f32 y, f32 z) {
+    HuSprGrp *grp = HuSprGrpData[group];
+    HuSprite *sprite = grp->members[member];
+    HuCamera *c = &gCameraList[cam];
+    Mtx persp;
+    Mtx lookat;
+    u16 perspNorm;
+    f32 x1, y1, z1, w1;
+    f32 x2, y2, z2, w2;
+    s32 depth;
+    f32 s;
 
-void func_80054EE0_main(s16 group, s16 member, s16 cam, s32 arg3, f32 arg4, f32 arg5) {
+    guPerspective(&persp, &perspNorm, c->fov[0], 4.0f / 3.0f, c->fov[1], c->fov[2], 1.0f);
+    guLookAt(&lookat, c->pos.x, c->pos.y, c->pos.z, c->at.x, c->at.y, c->at.z, c->up.x, c->up.y, c->up.z);
+    func_800549F4_main(&lookat, x, y, z, 1.0f, &x1, &y1, &z1, &w1);
+    func_800549F4_main(&persp, x1, y1, z1, w1, &x2, &y2, &z2, &w2);
+    if (w2 != 0.0f) {
+        depth = (c->viewports[D_800D418E_main].vp.vscale[2] << 5) * z2 / w2 + (c->viewports[D_800D418E_main].vp.vtrans[2] << 5);
+    } else {
+        depth = c->viewports[D_800D418E_main].vp.vtrans[2] << 5;
+    }
+    if (depth < 0) {
+        depth = 0;
+    } else if (depth > 0x7FC0) {
+        depth = 0x7FC0;
+    }
+    s = sindf(gCameraList[cam].fov[0] * 0.5) * z1 / cosdf(gCameraList[cam].fov[0] * 0.5);
+    D_800BD808_main = (f32)__builtin_fabs(s);
+    if (D_800BD808_main != 0.0) {
+        sprite->unk_48 = c->viewports[D_800D418E_main].vp.vscale[0] / 4.0 * x1 / D_800BD808_main / 1.33333337306976318 + c->viewports[D_800D418E_main].vp.vtrans[0] / 4.0;
+        sprite->unk_4C = c->viewports[D_800D418E_main].vp.vscale[1] / 4.0 * -y1 / D_800BD808_main + c->viewports[D_800D418E_main].vp.vtrans[1] / 4.0;
+    }
+    sprite->unk_44 = depth;
+    grp->unk_0C = 1;
+    return D_800BD808_main;
+}
+
+void func_80054EE0_main(s16 group, s16 member, s16 cam, f32 arg3, f32 arg4, f32 arg5) {
     HuSprite *sprite = HuSprGrpData[group]->members[member];
     HuCamera *camera = &gCameraList[cam];
 
