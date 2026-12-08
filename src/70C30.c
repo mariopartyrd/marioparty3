@@ -17,7 +17,18 @@ INCLUDE_ASM("asm/nonmatchings/70C30", func_80070660_main);
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_8007071C_main);
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_80070F20_main);
+void func_80070F20_main(N_ALSeqPlayer *seqp, N_ALEvent *event) {
+    ALTempoEvent *tevt = &event->msg.tempo;
+    N_ALEvent evt;
+    s32 tempo;
+
+    if (event->msg.tempo.status == AL_MIDI_Meta) {
+        if (event->msg.tempo.type == AL_MIDI_META_TEMPO) {
+            tempo = (tevt->byte1 << 16) | (tevt->byte2 << 8) | (tevt->byte3 << 0);
+            func_800711BC_main(seqp, tempo);
+        }
+    }
+}
 
 void func_80070F8C_main(N_ALSeqPlayer *seqp, N_ALVoice *voice) {
     N_ALVoiceState *prev = NULL;
