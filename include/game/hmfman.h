@@ -27,7 +27,7 @@ typedef struct {
     char unk1E[2];
     s16 unk20;
     s16 unk22;
-    char unk24[2];
+    s16 unk24;
     s16 unk26;
     s16 unk28;
     s16 unk2A;
@@ -43,7 +43,7 @@ typedef struct {
     char unk4E[2];
     s32 unk50;
     HmfModelData_Unk64_Unk60_Unk54_Struct* unk54;
-    char unk58[4];
+    void *unk58;
     s32 unk5C;
     s32 unk60;
     char unk64[4];
