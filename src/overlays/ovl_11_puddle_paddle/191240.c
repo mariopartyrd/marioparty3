@@ -84,6 +84,11 @@ typedef struct PuddleTrail {
     /* 0x28 */ s16 unk28;
 } PuddleTrail;
 
+s16 func_8010EFEC_puddle_paddle(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
+extern Gfx D_80111330_puddle_paddle[];
+extern Gfx D_801135A0_motor_rooter[];
+s16 func_80110A00_motor_rooter(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -309,7 +314,75 @@ HmfModel *func_8010CC9C_puddle_paddle(s16 index) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CCF0_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CE74_puddle_paddle);
+s16 func_8010CE74_puddle_paddle(HuSprite_Unk84_Struct *arg0, f32 arg1) {
+    HmfData *temp_s6;
+    Gfx *temp_v0_0;
+    Gfx *temp_v0;
+    u32 temp_s5;
+    s32 temp_s0;
+    s32 var_s7;
+    s16 temp_v0_2;
+    s16 var_s4;
+
+    temp_v0_0 = temp_v0 = HuMemAlloc(0x10000);
+    temp_v0_2 = func_8001A894_main(0x4C1, temp_v0_0, 4);
+    temp_s6 = HmfModelData[temp_v0_2].hmf;
+    temp_s6->unk60->unk50 |= 0x01010000;
+    temp_s5 = func_8010EFEC_puddle_paddle(arg0, temp_s6, 1.0f, 0, 0x64);
+    gSPDisplayList(temp_v0++, osVirtualToPhysical(D_80111330_puddle_paddle));
+    gDPPipeSync(temp_v0++);
+    gDPSetCycleType(temp_v0++, G_CYC_1CYCLE);
+    gDPPipeSync(temp_v0++);
+    gSPClearGeometryMode(temp_v0++, G_CULL_BOTH | G_LIGHTING);
+    gSPSetGeometryMode(temp_v0++, G_ZBUFFER | G_SHADE | G_CULL_FRONT | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH);
+    gDPSetColorDither(temp_v0++, G_CD_NOISE);
+    gDPSetTexturePersp(temp_v0++, G_TP_NONE);
+    gDPSetTextureFilter(temp_v0++, G_TF_BILERP);
+    gDPSetTextureConvert(temp_v0++, G_TC_FILT);
+    gDPSetAlphaDither(temp_v0++, G_AD_PATTERN);
+    gDPSetAlphaCompare(temp_v0++, G_AC_NONE);
+    gDPSetBlendColor(temp_v0++, 0x01, 0x01, 0x01, 0x01);
+    gDPPipeSync(temp_v0++);
+    gDPSetRenderMode(temp_v0++, G_RM_ZB_XLU_SURF, G_RM_NOOP2);
+    gDPSetCombineLERP(temp_v0++, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0);
+    gDPSetPrimColor(temp_v0++, 0, 0, 0xFF, 0xFF, 0xFF, arg1 * 255.0f);
+    gDPPipeSync(temp_v0++);
+    gSPTexture(temp_v0++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gDPSetTexturePersp(temp_v0++, G_TP_PERSP);
+    if (arg0->unk1A >= 2) {
+        gDPSetTextureLUT(temp_v0++, G_TT_RGBA16);
+        var_s7 = 0x800;
+        if (arg0->unk18 == 4) {
+            gDPLoadTLUT_pal16(temp_v0++, 0, arg0->unk0C);
+        } else {
+            gDPLoadTLUT_pal256(temp_v0++, arg0->unk0C);
+        }
+    } else {
+        gDPSetTextureLUT(temp_v0++, G_TT_NONE);
+        var_s7 = 0x1000;
+    }
+    gDPPipeSync(temp_v0++);
+    for (var_s4 = 0; var_s4 < temp_s5; var_s4++) {
+        gSPSegment(temp_v0++, 0x02, osVirtualToPhysical(arg0->unk08 + var_s7 * var_s4));
+        gDPLoadTextureBlock(temp_v0++, 0x02000000, G_IM_FMT_CI, G_IM_SIZ_8b,
+                            arg0->unk00->unk04, arg0->unk00->unk06 / temp_s5, 0,
+                            G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                            G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPPipeSync(temp_v0++);
+        gSPSegment(temp_v0++, 0x01, osVirtualToPhysical(&temp_s6->unk44[0][var_s4 * 4]));
+        gSPVertex(temp_v0++, 0x01000000, 4, 0);
+        gSP2Triangles(temp_v0++, 0, 1, 2, 0, 1, 3, 2, 0);
+    }
+    gSPClearGeometryMode(temp_v0++, G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0x0040F9FA);
+    gSPSetGeometryMode(temp_v0++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_TEXTURE_GEN_LINEAR);
+    gDPPipeSync(temp_v0++);
+    gSPEndDisplayList(temp_v0++);
+    temp_s0 = (u32)temp_v0 - (u32)temp_v0_0;
+    temp_s6->unk3C->unk00[0] = HuMemAllocTag(temp_s0, temp_s6->unk0E);
+    bcopy(temp_v0_0, temp_s6->unk3C->unk00[0], temp_s0);
+    HuMemFree(temp_v0_0);
+    return temp_v0_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010D5E4_puddle_paddle);
 
