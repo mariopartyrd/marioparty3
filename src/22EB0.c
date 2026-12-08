@@ -1035,7 +1035,46 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D5B0_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002DA98_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002DD4C_main);
+typedef struct {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ u16 *unk8;
+    /* 0x0C */ u8 (*unkC)[4];
+} UnkHmfAnimEntry; // size: 0x10
+
+typedef struct {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ UnkHmfAnimEntry entries[1];
+} UnkHmfAnimBlock;
+
+s32 func_8002DD4C_main(HmfData *hmf, s16 idx, u8 *data) {
+    UnkHmfAnimEntry *ent = &((UnkHmfAnimBlock *)hmf->unk98)->entries[idx];
+    s16 count;
+    s16 i;
+    u16 total;
+
+    ent->unk4 = (data[0] << 8) + data[1];
+    ent->unk0 = (data[2] << 8) + data[3];
+    hmf->unk88[ent->unk0].unk09 |= 5;
+    count = ent->unk2 = (data[6] << 8) + data[7];
+    ent->unk8 = HuMemAllocTag(count * 2, hmf->unk0E + 1);
+    ent->unkC = HuMemAllocTag(count * 4, hmf->unk0E + 1);
+    data += 8;
+    for (i = 0, total = 0; i < count; i++) {
+        ent->unkC[i][0] = data[0];
+        ent->unkC[i][1] = data[1];
+        ent->unkC[i][2] = data[2];
+        ent->unkC[i][3] = data[3];
+        ent->unk8[i] = (data[4] << 8) + data[5];
+        total += ent->unk8[i];
+        data += 6;
+    }
+    ent->unk8[i - 1]++;
+    ent->unk6 = total + 1;
+    return 1;
+}
 
 s32 func_8002DF2C_main(D_800CCF58_main_Struct *esp, void *data) {
     u8 *buf = data;
