@@ -1,5 +1,9 @@
 #include "common.h"
 #include "ovl_81.h"
+SpaceData *MBDMasuGet(s16 spaceIdx);
+UnkBoard2 *func_800D6B70_name_81(s32 arg0);
+UnkEA790Struct *func_800D6C6C_name_81(void);
+void func_800D6D2C_name_81(UnkEA790Struct *arg0, UnkBoard2 *arg1, u16 arg2);
 
 UnkBoard2 *func_800D6EC8_name_81(UnkEA790Struct *arg0, s16 arg1);
 
@@ -226,7 +230,22 @@ void func_800D7568_name_81(UnkBoard2 *arg0, Vec *arg1, Vec *arg2, f32 arg3) {
     HuVecAdd(&arg0->obj->coords, &sp10, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D75E8_name_81);
+UnkEA790Struct *func_800D75E8_name_81(s16 arg0, s16 *arg1, s32 arg2) {
+    GW_PLAYER *player;
+    UnkBoard2 *temp_s0;
+    UnkEA790Struct *temp_v0;
+
+    player = MBDGetPlayerStruct(arg0);
+    temp_v0 = func_800D6C6C_name_81();
+    temp_v0->player = player;
+    for (; *arg1 >= 0; arg1++) {
+        temp_s0 = func_800D6B70_name_81(arg2);
+        func_800D7568_name_81(temp_s0, &player->player_obj->coords, &MBDMasuGet(*arg1)->coords, 12.0f);
+        func_800D6D2C_name_81(temp_v0, temp_s0, 0);
+    }
+
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BECB0", func_800D76A0_name_81);
 
