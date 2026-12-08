@@ -19,6 +19,8 @@ typedef struct MinigameSetupInfo {
 } MinigameSetupInfo;
 extern s16 D_800EB932_minigame;
 
+void func_8000B710_main(u8);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_801059A0_picture_imperfect);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80105BA8_picture_imperfect);
@@ -45,7 +47,28 @@ void func_80105E68_picture_imperfect(MinigameSetupInfo *info) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80105EF4_picture_imperfect);
+void func_80105EF4_picture_imperfect(void) {
+    s32 i;
+
+    func_8000B710_main(4);
+    func_8000B5F0_main(4);
+    for (i = 0; i < 4; i++) {
+        CenterM[i].x = -200.0f;
+        CenterM[i].y = 100.0f;
+        CenterM[i].z = 0.0f;
+        CRotM[i].x = CRotM[i].y = CRotM[i].z = 0.0f;
+        CZoomM[i] = 2100.0f;
+        Hu3DCamSetPerspective(i, 30.0f, 80.0f, 8000.0f);
+    }
+    ScissorSet(0, 0.0f, 0.0f, 160.0f, 120.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 320.0f, 240.0f, 511.0f);
+    ScissorSet(1, 160.0f, 0.0f, 320.0f, 120.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 960.0f, 240.0f, 511.0f);
+    ScissorSet(2, 0.0f, 120.0f, 160.0f, 240.0f);
+    ViewportSet(2, 640.0f, 480.0f, 511.0f, 320.0f, 720.0f, 511.0f);
+    ScissorSet(3, 160.0f, 120.0f, 320.0f, 240.0f);
+    ViewportSet(3, 640.0f, 480.0f, 511.0f, 960.0f, 720.0f, 511.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80106154_picture_imperfect);
 
