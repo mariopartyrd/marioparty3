@@ -13,7 +13,34 @@ INCLUDE_ASM("asm/nonmatchings/70C30", func_80070030_main);
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_800701AC_main);
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_80070660_main);
+void func_800717E0_main(ALSeq *seq, N_ALEvent *event);
+void func_8007071C_main(N_ALSeqPlayer *seqp, N_ALEvent *event);
+void func_80070F20_main(N_ALSeqPlayer *seqp, N_ALEvent *event);
+void func_8007170C_main(N_ALSeqPlayer *seqp);
+
+void func_80070660_main(N_ALSeqPlayer *seqp) {
+    N_ALEvent evt;
+
+    if (seqp->target == NULL) {
+        return;
+    }
+    func_800717E0_main(seqp->target, &evt);
+    switch (evt.type) {
+        case AL_SEQ_MIDI_EVT:
+            func_8007071C_main(seqp, &evt);
+            func_8007170C_main(seqp);
+            break;
+        case AL_TEMPO_EVT:
+            func_80070F20_main(seqp, &evt);
+            func_8007170C_main(seqp);
+            break;
+        case AL_SEQ_END_EVT:
+            seqp->state = AL_STOPPING;
+            evt.type = AL_SEQP_STOP_EVT;
+            alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, AL_EVTQ_END);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/70C30", func_8007071C_main);
 
