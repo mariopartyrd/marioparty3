@@ -791,7 +791,42 @@ s32 func_8003B14C_main(GAMEMES *gMes, Gfx **arg1) {
     return func_8003B4D8_main(gMes, 0xC0090, 0x253);
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003B170_main);
+s32 func_8003B170_main(GAMEMES *gMes, char *str, s32 seNo) {
+    f32 len;
+    f32 i;
+    f32 t;
+
+    len = strlen(str);
+    if (gMes->unk04 == 0) {
+        func_8003A37C_main(gMes, str, 1, -1, -1);
+        func_80054904_main(gMes->strGId[0], 0, 160, gMes->unk64);
+        gMes->unk08 = -1000;
+        gMes->unk0A = 300;
+        HuAudFXPlay(seNo);
+        D_800D6A58_main = 1;
+        D_800D1100_main = 0;
+    }
+    if (gMes->unk04 > gMes->unk06 || gMesCloseF || gMes->stat == 4) {
+        GMesSprKill(gMes);
+        return 0;
+    }
+    if (gMes->unk04 > gMes->unk06 - 10) {
+        gMes->stat = 2;
+        t = gMes->unk04 - (gMes->unk06 - 10);
+        for (i = 0.0f; i < len; i++) {
+            HuSprScaleSet(gMes->strGId[0], i + 1.0f, 1.8f - t / 6.0f, 1.8f - t / 6.0f);
+            func_80055458_main(gMes->strGId[0], i + 1.0f, 255.0f - t * 25.5f);
+        }
+        gMes->unk08 += gMes->unk0A;
+        gMes->unk64 += gMes->unk08 / 100.0f;
+        func_80054904_main(gMes->strGId[0], 0, 160, gMes->unk64);
+    } else {
+        for (i = 0.0f; i < len; i++) {
+            HuSprScaleSet(gMes->strGId[0], i + 1.0f, 1.8f, 1.8f);
+        }
+    }
+    return 1;
+}
 
 s32 func_8003B4D8_main(GAMEMES *gMes, s32 dataNum, s32 seNo) {
     s32 i;
