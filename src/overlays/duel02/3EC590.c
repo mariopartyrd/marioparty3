@@ -176,6 +176,7 @@ void func_800E27D4_name_81(s32, Vec *, Vec *, Vec *);
 void func_8010EA68_duel02(void);
 
 #include "game/board.h"
+
 void func_800EA46C_name_81(event_table_entry *);
 void func_800FC5A8_name_81(void (*)(void));
 void func_800FC59C_name_81(void (*)(void));
@@ -238,7 +239,28 @@ void func_80105B64_duel02(void) {
     omOvlGotoEx(0x5A, 0, 0x4190U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80105BA0_duel02);
+void func_80105BA0_duel02(void) {
+    s8 sp10;
+    s8 sp11;
+
+    omInitObjMan(0xA, 0);
+    func_800E94D0_name_81();
+    func_800E9B10_name_81(0x13, 0x242);
+    func_800E9F4C_name_81(0x1E, &sp10, &sp11);
+    func_800ECD0C_name_81(0, sp10, sp11);
+    func_800E9F4C_name_81(0x1D, &sp10, &sp11);
+    func_800ECD0C_name_81(1, sp10, sp11);
+    GwPlayer[0].nnlink = -1;
+    GwPlayer[0].nnidx = -1;
+    GwPlayer[1].nnlink = -1;
+    GwPlayer[1].nnidx = -1;
+    func_800E9D9C_name_81();
+    func_800E9564_name_81();
+    GwSystem.bank_coins = 5;
+    GwSystem.playerIndexVisitingBowser = 0;
+    func_800EA760_name_81();
+    omOvlReturnEx(1);
+}
 
 void func_80105C68_duel02(s32 arg0, s32 arg1, Vec *arg2) {
     f32 angle;
