@@ -801,7 +801,42 @@ void func_8001D558_main(s16 arg0, f32 arg1, f32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001D638_main);
+void func_8001D638_main(s16 arg0, f32 arg1, f32 arg2, s32 name, s32 flags) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    Vtx_t *src;
+    Vtx_t *dst;
+    s16 idx;
+    s16 i;
+    s16 n;
+    u8 mode = flags;
+
+    if (hmf == NULL) {
+        return;
+    }
+    idx = func_8002C834_main(hmf, name);
+    if (idx == -1) {
+        return;
+    }
+    if (flags & 0x80) {
+        src = hmf->unk40;
+        dst = &hmf->unk44[D_800D2008_main]->v;
+        n = (u16)hmf->unk18;
+        for (i = 0; i < n; i++) {
+            *dst++ = *src++;
+        }
+    }
+    switch (mode & 0xF) {
+        case 0:
+            func_8001D874_main(hmf, arg1, arg2, hmf->unk60[idx].unk2C, hmf->unk60[idx].unk2E);
+            break;
+        case 1:
+            func_8001DACC_main(hmf, arg1, arg2, hmf->unk60[idx].unk2C, hmf->unk60[idx].unk2E);
+            break;
+        case 2:
+            func_8001DDB8_main(hmf, arg1, arg2, hmf->unk60[idx].unk2C, hmf->unk60[idx].unk2E);
+            break;
+    }
+}
 
 typedef struct {
     /* 0x00 */ u8 unk00;
