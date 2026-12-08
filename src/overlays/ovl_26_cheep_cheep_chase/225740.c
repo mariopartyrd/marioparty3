@@ -349,7 +349,16 @@ s32 func_8010DA74_cheep_cheep_chase(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DA84_cheep_cheep_chase);
+void func_8010DA84_cheep_cheep_chase(s16 id, s32 posX, s32 posY) {
+    CheepCheepChaseSprite *entry = &D_8010E390_cheep_cheep_chase[id];
+
+    if (entry->active != 0) {
+        func_80054FF8_main(entry->sprite, 0, 0);
+        HuSprAttrReset(entry->sprite, 0, 0x8000);
+        func_80054904_main(entry->sprite, 0, posX, posY);
+        entry->active = 2;
+    }
+}
 
 void func_8010DB24_cheep_cheep_chase(s16 id) {
     CheepCheepChaseSprite *entry = &D_8010E390_cheep_cheep_chase[id];
