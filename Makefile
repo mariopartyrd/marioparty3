@@ -274,6 +274,8 @@ build/src/2.0L/os/createthread.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/vi.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/aisetfreq.c.o: OPTFLAGS = -O2
 build/src/2.0L/libc/ldiv.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/controller.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/conteepwrite.c.o: OPTFLAGS = -O2
 build/src/88CF0.c.o: CFLAGS = -G0 -mips3 -mgp32 -mfp32 -D_LANGUAGE_C -Wa,--force-n64align
 
 # Files that have scommon
