@@ -462,7 +462,18 @@ void func_800EF880_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EF8EC_name_81);
+void func_800EF8EC_name_81(omObjData *func) {
+    UnkBoard *temp_s0;
+
+    temp_s0 = &D_80105560_name_81[func->work[0]];
+    if (HmfModelData[temp_s0->unk_04->omObj1->model[0]].unk40 ==
+        D_800CCF58_main[HmfModelData[temp_s0->unk_04->omObj1->model[0]].unk02].unk02) {
+        func_800D918C_name_81(temp_s0->unk_04, temp_s0->unk_00, 0, 0xA, (u16)temp_s0->unk_02);
+        temp_s0->unk_04 = NULL;
+        temp_s0->unk_08 = NULL;
+        omDelObj(func);
+    }
+}
 
 u32 func_800EF9C4_name_81(Object *arg0, s16 arg1, s16 arg2) {
     omObjData *obj;
