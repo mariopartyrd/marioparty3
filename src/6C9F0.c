@@ -24,6 +24,14 @@ INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006CD00_main);
 
 INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006CE90_main);
 
-INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006CF20_main);
+#include "PR/n_libaudio.h"
+
+void func_8006CF20_main(N_ALCSPlayer *seqp, f32 tempo) {
+    if (seqp->target) {
+        seqp->uspt = (s32)((f32)tempo * seqp->target->qnpt);
+    } else {
+        seqp->uspt = 488;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006CF54_main);
