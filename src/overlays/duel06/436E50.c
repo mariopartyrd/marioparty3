@@ -102,7 +102,7 @@ void func_800EDF78_name_81(void);
 void func_800EE468_name_81(s32);
 void func_800EDDBC_name_81(void);
 void func_800F3880_name_81(s32, s16, s32);
-void func_8004ACE0_main(s32, s16);
+s16 func_8004ACE0_main(s32, s16);
 void func_800EFABC_name_81(void *);
 
 Process *func_800EE40C_name_81(s32);
