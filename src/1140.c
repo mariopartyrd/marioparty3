@@ -10,7 +10,7 @@ typedef struct {
     /* 0x08 */ u8 *unk08;
     /* 0x0C */ char unk0C[4];
     /* 0x10 */ s32 unk10;
-    /* 0x14 */ char unk14[4];
+    /* 0x14 */ s32 unk14;
     /* 0x18 */ s16 unk18;
     /* 0x1A */ char unk1A[6];
     /* 0x20 */ s32 unk20;
@@ -20,7 +20,9 @@ typedef struct {
     /* 0x2D */ s8 unk2D;
     /* 0x2E */ char unk2E[1];
     /* 0x2F */ s8 unk2F;
-    /* 0x30 */ char unk30[4];
+    /* 0x30 */ s8 unk30;
+    /* 0x31 */ u8 unk31;
+    /* 0x32 */ char unk32[2];
 } UnkSeqEntry; // size: 0x34
 
 typedef struct UnkSeqMsg {
@@ -53,8 +55,13 @@ typedef struct {
     /* 0x08 */ UnkSeqBankInfo *unk08;
     /* 0x0C */ char unk0C[4];
     /* 0x10 */ UnkSeqNode *unk10; // free list
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ char unk16[2];
+    /* 0x14 */ union {
+        s32 word;
+        struct {
+            s16 unk14;
+            s16 unk16;
+        } half;
+    } unk14;
     /* 0x18 */ s8 unk18;
     /* 0x19 */ s8 unk19;
     /* 0x1A */ s8 unk1A;
@@ -618,7 +625,35 @@ void func_80002300_main(s32 arg0, s32 arg1, s32 arg2) {
     osSetIntMask(mask);
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800023B4_main);
+void func_80001408_main(void);
+
+void func_800023B4_main(void) {
+    UnkSeqEntry *e;
+    s32 i;
+
+    if (D_800A97B8_main != NULL && D_800A97B8_main->unk14.word == 0) {
+        D_800A97B8_main->unk14.half.unk16 = 1;
+        func_80001408_main();
+        D_800A97B8_main->unk19 = 0;
+        for (i = 0; i < D_800A97B8_main->unk18; i++) {
+            e = &D_800A97B8_main->unk00[i];
+            func_80001ADC_main((UnkStruct_80001ADC *)e);
+            func_80001BEC_main((UnkStruct_80001BEC *)e);
+            func_80001B44_main((UnkStruct_80001B44 *)e);
+            if ((e->unk14 & 0x40) && D_800A97B8_main->unk00[e->unk30].unk20 < 2) {
+                e->unk14 &= ~0x40;
+                func_80001348_main((UnkStruct_80001348 *)e, e->unk31 * 10);
+            }
+            if (e->unk20 >= 2) {
+                D_800A97B8_main->unk19++;
+            }
+            if (e->unk20 >= 3) {
+                func_80001D20_main((UnkStruct_80001348 *)e);
+            }
+        }
+        D_800A97B8_main->unk14.half.unk16 = 0;
+    }
+}
 
 void func_80002528_main(void) {
     UnkSeqEntry *entry;
@@ -706,10 +741,10 @@ s32 func_8000332C_main(s32 id, UnkSeqPlayParams *params) {
     if (seq->unk04[id].unkC > entry->unk10) {
         return -1;
     }
-    seq->unk14 = 1;
+    seq->unk14.half.unk14 = 1;
     func_80002300_main(slot, type, id);
     entry->unk20 = 3;
-    seq->unk14 = 0;
+    seq->unk14.half.unk14 = 0;
     return slot;
 }
 
