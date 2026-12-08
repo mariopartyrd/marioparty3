@@ -1,5 +1,7 @@
 #include "common.h"
 #include "ovl_81.h"
+void func_800ECD0C_name_81(s16 playerNo, s16 link, s16 idx);
+
 void func_800E95C4_name_81(Gfx **arg0, Mtx *arg1, s32 arg2);
 u16 *func_800E9B00_name_81(u16 *base, s32 offset);
 extern void *D_80105114_name_81;
@@ -226,7 +228,34 @@ s32 func_800EA010_name_81(s16 arg0, s8 *arg1, s8 *arg2) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA0C0_name_81);
+void func_800EA0C0_name_81(void) {
+    LinkData *chain;
+    s16 *space;
+    s16 i;
+    s16 j;
+    s16 k;
+
+    chain = D_801050A8_name_81;
+
+    for (i = 0; i < D_801050A2_name_81; i++) {
+        space = chain->spaces;
+
+        for (j = 0; j < chain->chainIndicies; j++) {
+            if (MBDMasuGet(*space)->space_type == 9) {
+                for (k = 0; k < 2; k++) {
+                    func_800ECD0C_name_81(k, i, j);
+                }
+                return;
+            }
+            space++;
+        }
+        chain++;
+    }
+
+    for (k = 0; k < 2; k++) {
+        func_800ECD0C_name_81(k, 0, 0);
+    }
+}
 
 void func_800EA1FC_name_81(s16 arg0, u8 arg1) {
     MBDMasuGet(arg0)->space_type = arg1;
