@@ -204,7 +204,38 @@ s32 func_80050200_main(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_8005035C_main);
+extern u16 D_800CD6A4_main;
+s32 func_8004F584_main(GW_STORY *);
+
+s32 func_8005035C_main(s32 arg0) {
+    s16 i;
+    u16 offset;
+
+    if (D_800BBAB0_main != 0) {
+        GwStory.unk_64[0] = GwStory.unk0;
+        GwStory.unk_64[1] = GwStory.unk1;
+        GwStory.unk_64[2] = GwStory.unk2;
+        GwStory.unk_64[15] = GwStory.unkF;
+        for (i = 0; i < 12; i++) {
+            GwStory.unk_64[3 + i] = GwStory.unk3[i];
+        }
+        func_8000C6C0_main(D_800A1E81_main, D_800D04B0_main + (D_800CBB64_main + D_800CCF54_main * 4) + (D_800C9944_main + D_800CCF54_main * 2) + D_800C9944_main, gEncodedSaveBuffer, func_8004F584_main(&GwStory));
+        func_80050064_main(0);
+        func_8000C6C0_main(D_800A1E81_main, D_800D04B0_main + (D_800CBB64_main + D_800CCF54_main * 4) + (D_800C9944_main + D_800CCF54_main * 2), gEncodedSaveBuffer, func_8004F524_main((u8 *)&GwSystem));
+        func_8000C6C0_main(D_800A1E81_main, D_800D04B0_main + (D_800CBB64_main + D_800CCF54_main * 4) + (D_800C9944_main + D_800CCF54_main * 2) + D_800C9944_main, gEncodedSaveBuffer, func_8004F584_main(&GwStory));
+        offset = D_800CD6A4_main + (D_800D04B0_main + (D_800CBB64_main + D_800CCF54_main * 4) + (D_800C9944_main + D_800CCF54_main * 2) + D_800C9944_main);
+        for (i = 0; i < 4; i++) {
+            func_8000C6C0_main(D_800A1E81_main, offset, gEncodedSaveBuffer, SavePlayerStruct((u8 *)&GwPlayer[i]));
+            offset += D_800CCF54_main;
+        }
+        if (arg0 != 0) {
+            func_80050D38_main();
+            return WriteEepromBox(D_800A1E81_main);
+        }
+        return 0;
+    }
+    return 0;
+}
 
 extern u16 D_800CD6A4_main;
 s32 func_8004F584_main(GW_STORY *);
