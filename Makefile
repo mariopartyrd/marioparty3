@@ -250,6 +250,14 @@ build/src/8A4F0.c.o: OPTFLAGS = -O2
 build/src/8A580.c.o: OPTFLAGS = -O2
 build/src/8D730.c.o: OPTFLAGS = -O2
 build/src/8D7F0.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/pirawread.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/visetmode.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/visetevent.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/viblack.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/sptaskyielded.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/epiread.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/epiwrite.c.o: OPTFLAGS = -O2
+build/src/2.0L/os/resetglobalintmask.c.o: OPTFLAGS = -O2
 build/src/88CF0.c.o: CFLAGS = -G0 -mips3 -mgp32 -mfp32 -D_LANGUAGE_C -Wa,--force-n64align
 
 # Files that have scommon
