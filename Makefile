@@ -243,6 +243,9 @@ build/src/6E780.c.o: OPTFLAGS = -O2
 build/src/6E7E0.c.o: OPTFLAGS = -O2
 build/src/6E880.c.o: OPTFLAGS = -O2
 build/src/6E8E0.c.o: OPTFLAGS = -O2
+build/src/8AD20.c.o: OPTFLAGS = -O2
+build/src/8AEA0.c.o: OPTFLAGS = -O2
+build/src/8B030.c.o: OPTFLAGS = -O2
 build/src/88CF0.c.o: CFLAGS = -G0 -mips3 -mgp32 -mfp32 -D_LANGUAGE_C -Wa,--force-n64align
 
 # Files that have scommon
