@@ -55,4 +55,18 @@ void func_8006CF20_main(N_ALCSPlayer *seqp, f32 tempo) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006CF54_main);
+char func_80077520_main(void *seq, s32 *deltaTicks);
+
+void func_8006CF54_main(N_ALCSPlayer *seqp) {
+    N_ALEvent evt;
+    s32 deltaTicks;
+
+    if (seqp->state != AL_PLAYING || seqp->target == NULL) {
+        return;
+    }
+    if (!func_80077520_main(seqp->target, &deltaTicks)) {
+        return;
+    }
+    evt.type = AL_SEQ_REF_EVT;
+    alEvtqPostEvent((ALEventQueue *)&seqp->evtq, (ALEvent *)&evt, deltaTicks * seqp->uspt);
+}
