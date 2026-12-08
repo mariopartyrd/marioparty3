@@ -593,7 +593,39 @@ INCLUDE_ASM("asm/nonmatchings/32160", func_8003302C_main);
 
 INCLUDE_ASM("asm/nonmatchings/32160", func_800330D4_main);
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80033128_main);
+void func_80033128_main(u16 arg0) {
+    s16 i;
+    s16 j;
+    UnkStruct_800D1714 *p;
+    UnkStruct_800D1714 *q;
+    UnkStruct_800D408C_Entry *e;
+
+    for (i = 0; i < 0x80; i++) {
+        if (D_800D1714_main[i].unk0 == -1 || (D_800D1714_main[i].unkA & 4)) {
+            continue;
+        }
+        p = &D_800D1714_main[i];
+        if (p->unkA & 1) {
+            continue;
+        }
+        e = &D_800D408C_main[p->unk0].unk10[p->unk4];
+        for (j = 0; j < arg0; j++) {
+            p->unk6 += p->unkB;
+            while (p->unk6 >= e->unk4[p->unk2].unk2 * 16) {
+                p->unk6 -= e->unk4[p->unk2].unk2 * 16;
+                p->unk2++;
+                if (e->unk0 <= p->unk2) {
+                    if ((p->unkA & 2) || e->unk4[p->unk2 - 1].unk2 != -1) {
+                        p->unk2--;
+                    } else {
+                        p->unk2 = 0;
+                        p->unk6 = 0;
+                    }
+                }
+            }
+        }
+    }
+}
 
 void func_800332D4_main(s16 arg0, f32 arg1) {
     D_800D1714_main[arg0].unkB = arg1 * 16.0f;
