@@ -75,7 +75,17 @@ s32 func_8002C834_main(HmfData *, s32);
 
 INCLUDE_ASM("asm/nonmatchings/14EA0", func_800142A0_main);
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_800143F0_main);
+extern u8 D_800D2008_main;
+extern void *D_800CC080_main[];
+extern void *D_800CDD54_main;
+extern void *D_800D1F30_main;
+
+void func_800143F0_main(void) {
+    if (D_800A0620_main != 0) {
+        D_800CDD54_main = D_800CC080_main[D_800D2008_main];
+        D_800D1F30_main = ((void **)&D_800D1360)[D_800D2008_main];
+    }
+}
 
 typedef struct UnkStruct_800D408C {
     /* 0x00 */ char unk00[8];
