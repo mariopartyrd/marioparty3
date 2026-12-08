@@ -20,7 +20,14 @@ double __fint(double x) {
     return u.d;
 }
 
-INCLUDE_ASM("asm/nonmatchings/libkmc/fmod", fmod);
+double __fint(double x);
+
+double fmod(double x, double y) {
+    if (y == 0.0) {
+        return 0.0;
+    }
+    return x - __fint(x / y) * y;
+}
 
 INCLUDE_ASM("asm/nonmatchings/libkmc/fmod", ceil);
 
