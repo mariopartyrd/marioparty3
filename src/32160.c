@@ -233,7 +233,94 @@ UnkStruct_800D1FCC *func_80031A60_main(s32 arg0, char *name) {
     return &D_800D1FCC_main[i];
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80031B30_main);
+UnkStruct_800CD2F8 *func_80032038_main(char *arg0, s16 arg1);
+
+void func_80031B30_main(u8 *chunk, UnkTexLoad32160 *load, UnkStruct_800D1FCC *entry) {
+    u8 *dst;
+    s32 size;
+    u16 bpp;
+    u16 i;
+    u16 c;
+    u8 r;
+
+    chunk += 11;
+    entry->unk24 = (chunk[2] << 8) + chunk[3];
+    entry->unk26 = (chunk[4] << 8) + chunk[5];
+    if (chunk[0] == 0x28) {
+        entry->unk1C = 2;
+        entry->unk30 = func_80032038_main((char *)load, (chunk[6] << 8) + chunk[7]);
+        entry->unk20 = (chunk[8] << 8) + chunk[9];
+        entry->unk1D = 1;
+        if (entry->unk30->unk1E <= 16) {
+            bpp = 1;
+        } else {
+            bpp = 2;
+        }
+        chunk += 4;
+    } else {
+        switch (chunk[1]) {
+            case 8:
+                entry->unk1D = 1;
+                bpp = 2;
+                break;
+            case 16:
+                entry->unk1D = 2;
+                bpp = 4;
+                break;
+            case 4:
+                entry->unk1D = 0;
+                bpp = 1;
+                break;
+            case 32:
+                entry->unk1D = 3;
+                bpp = 8;
+                break;
+            default:
+                entry->unk1D = 2;
+                bpp = 6;
+                break;
+        }
+        switch (chunk[0]) {
+            case 0x26:
+                entry->unk1C = 0;
+                break;
+            case 0x27:
+                entry->unk1C = 0;
+                break;
+            case 0x25:
+                entry->unk1C = 3;
+                break;
+            default:
+                entry->unk1C = 4;
+                break;
+        }
+    }
+    size = entry->unk24 * entry->unk26 * bpp / 2;
+    entry->unk1F = 0;
+    if (bpp != 6) {
+        if ((entry->unk1C == 2 && size > 0x800) || size > 0x1000) {
+            entry->unk1F |= 1;
+        }
+        entry->unk28 = HuMemAllocTag(size, 15000);
+        bcopy(chunk + 10, entry->unk28, size);
+    } else {
+        size = size / 3 * 2;
+        if (size > 0x1000) {
+            entry->unk1F |= 1;
+        }
+        dst = entry->unk28 = HuMemAllocTag(size, 15000);
+        chunk += 10;
+        for (i = 0; i < size; i += 2) {
+            r = chunk[0] & 0xF8;
+            c = (r << 8) + (r << 3) + (r >> 2) + 1;
+            chunk++;
+            chunk++;
+            chunk++;
+            *dst++ = c >> 8;
+            *dst++ = c;
+        }
+    }
+}
 
 u8 *func_80010A38_main(s32, void *, void *);
 u8 *func_80010AC8_main(void *);
