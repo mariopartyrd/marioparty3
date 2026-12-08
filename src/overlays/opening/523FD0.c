@@ -470,7 +470,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionTimeSet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionEndWait);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionEndCheck);
+s32 opMotionEndCheck(s32 index) {
+    s16 model = D_80115630_opening[index].unk_00;
+
+    if (HmfModelData[model].unk40 == D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionSet);
 
