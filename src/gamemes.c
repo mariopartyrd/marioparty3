@@ -1108,7 +1108,84 @@ s32 func_8003A9C8_main(u8 *str, s32 flag, s32 *out) {
     return 3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003AC9C_main);
+s32 func_8003AC9C_main(u8 *str, s32 arg1, u16 flags, s32 *width) {
+    u16 c = str[0];
+    u8 c1 = str[1];
+    s32 w;
+
+    w = 15;
+    if (flags & 1) {
+        w = 22;
+    }
+    *width = w;
+    if (c >= 'A' && c <= 'Z') {
+        *width = w;
+        return 0;
+    }
+    if (c >= 'a' && c <= 'z') {
+        *width = 10;
+        return 1;
+    }
+    if (c >= '0' && c <= '9') {
+        *width = w;
+        return 2;
+    }
+    if (arg1 == 0) {
+        if (c >= 0x86 && c <= 0xBD) {
+            if (c1 == 0x80 || c1 == 0x81) {
+                *width = w;
+                return 5;
+            }
+            *width = w;
+            return 4;
+        }
+        if (c >= 0xC6 && c <= 0xFD) {
+            if (c1 == 0x80 || c1 == 0x81) {
+                *width = w;
+                return 7;
+            }
+            *width = w;
+            return 6;
+        }
+    } else {
+        if ((c >= 0x90 && c <= 0xAF) || (c >= 0xD0 && c <= 0xEF)) {
+            *width = w;
+            return 8;
+        }
+    }
+    switch (c) {
+        case 0x10:
+        case 0x20:
+            if (flags & 1) {
+                *width = 8;
+            } else {
+                *width = 11;
+            }
+            break;
+        case 0x5C:
+            if (str[0] != 0x5C) {
+                return 3;
+            }
+            if (flags & 1) {
+                *width = 4;
+            } else {
+                *width = 8;
+            }
+            break;
+        case 0x3D:
+        case 0x7D:
+        case 0x80:
+        case 0x84:
+        case 0x90:
+        case 0xA0:
+        case 0xB0:
+        case 0xC0:
+        case 0xD0:
+        case 0xFF:
+            break;
+    }
+    return 3;
+}
 
 s16 func_8003AE44_main(s16 arg0) {
     void *data = DataReadTemp(arg0 | 0xC0000);
