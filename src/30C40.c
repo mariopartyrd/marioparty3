@@ -125,12 +125,6 @@ void func_80030208_main(UnkStruct_80030208 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/30C40", func_800303C8_main);
-
-INCLUDE_ASM("asm/nonmatchings/30C40", func_80030414_main);
-
-INCLUDE_ASM("asm/nonmatchings/30C40", func_800308C0_main);
-
 typedef struct UnkStruct_80031324_Shape {
     /* 0x00 */ char unk00[0x1C];
     /* 0x1C */ u16 count;
@@ -160,6 +154,28 @@ typedef struct UnkStruct_80031324 {
     /* 0xB4 */ UnkStruct_80031324_Shape *shape;
     /* 0xB8 */ UnkStruct_80031324_Key *key;
 } UnkStruct_80031324;
+
+typedef struct UnkStruct_800303C8 {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ u8 unk08;
+    /* 0x09 */ char unk09[0x5B];
+    /* 0x64 */ UnkStruct_80031324 *hmf;
+} UnkStruct_800303C8;
+
+void func_80030414_main(UnkStruct_80031324 *, u8, f32);
+void func_80031324_main(UnkStruct_80031324 *hmf, f32 frame);
+
+void func_800303C8_main(UnkStruct_800303C8 *arg0, f32 frame) {
+    if (arg0->hmf->shape != NULL) {
+        func_80031324_main(arg0->hmf, frame);
+    } else {
+        func_80030414_main(arg0->hmf, arg0->unk08, frame);
+    }
+}
+
+INCLUDE_ASM("asm/nonmatchings/30C40", func_80030414_main);
+
+INCLUDE_ASM("asm/nonmatchings/30C40", func_800308C0_main);
 
 extern u8 D_800D2008_main;
 
