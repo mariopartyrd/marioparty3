@@ -1018,7 +1018,173 @@ void func_80004928_main(UnkStruct_800048D0 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_8000499C_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800049E8_main);
+typedef struct UnkSeqVoice {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ s32 state;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ char unk14[4];
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s8 unk1A;
+    /* 0x1B */ s8 unk1B;
+    /* 0x1C */ s8 unk1C;
+    /* 0x1D */ char unk1D[1];
+    /* 0x1E */ s8 unk1E;
+    /* 0x1F */ s8 unk1F;
+    /* 0x20 */ UnkAudioLink links[4];
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ char unk44[6];
+    /* 0x4A */ s16 unk4A;
+    /* 0x4C */ char unk4C[4];
+    /* 0x50 */ s8 unk50;
+    /* 0x51 */ char unk51[1];
+    /* 0x52 */ s8 unk52;
+    /* 0x53 */ char unk53[1];
+    /* 0x54 */ s8 unk54;
+    /* 0x55 */ char unk55[9];
+    /* 0x5E */ s8 unk5E;
+    /* 0x5F */ char unk5F[2];
+    /* 0x61 */ s8 unk61;
+    /* 0x62 */ char unk62[10];
+    /* 0x6C */ s8 unk6C;
+    /* 0x6D */ char unk6D[8];
+    /* 0x75 */ u8 unk75;
+    /* 0x76 */ char unk76[2];
+    /* 0x78 */ s16 unk78;
+    /* 0x7A */ char unk7A[10];
+    /* 0x84 */ s8 unk84;
+    /* 0x85 */ s8 unk85;
+    /* 0x86 */ char unk86[6];
+    /* 0x8C */ s32 unk8C;
+    /* 0x90 */ char unk90[4];
+    /* 0x94 */ f32 unk94;
+    /* 0x98 */ char unk98[0x14];
+    /* 0xAC */ f32 unkAC;
+    /* 0xB0 */ char unkB0[2];
+    /* 0xB2 */ s8 unkB2;
+    /* 0xB3 */ s8 unkB3;
+    /* 0xB4 */ f32 unkB4;
+    /* 0xB8 */ s32 unkB8;
+    /* 0xBC */ char unkBC[0x10];
+    /* 0xCC */ s32 unkCC;
+    /* 0xD0 */ char unkD0[0x24];
+    /* 0xF4 */ s32 unkF4;
+    /* 0xF8 */ char unkF8[4];
+} UnkSeqVoice; // size: 0xFC
+
+typedef struct UnkSeqHdr {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u8 flags;
+    /* 0x03 */ char unk03[9];
+    /* 0x0C */ UnkAudioLink tracks[1];
+} UnkSeqHdr;
+
+void func_800049E8_main(UnkSeqVoice *v) {
+    UnkSeqHdr *hdr;
+    UnkAudioLink *links;
+    UnkSeqVoice *e;
+    s32 i;
+    s32 n;
+    s32 flags;
+
+    if (!(v->flags & 1)) {
+        return;
+    }
+    hdr = (UnkSeqHdr *)D_800A97BC_main->unk0C[v->unk0E];
+    if (D_800A97BC_main->unk32 < 0x7F && !(hdr->flags & 1)) {
+        return;
+    }
+    v->state = 3;
+    if (v->unk08 == 1) {
+        v->unkF4 = 184000000 / func_80000E9C_main()->unks1C24[0];
+        func_8006DCE0_main();
+        v->flags |= 0x800;
+        return;
+    }
+    if (v->unk08 == 2) {
+        return;
+    }
+    if (v->unk0C >= 0) {
+        alSndpDeallocate(v->unk0C);
+        v->unk0C = -1;
+    }
+    if (v->unk1E > 0) {
+        if (((UnkSeqVoice *)D_800A97BC_main->unk08)[v->links[0].unk0].unk10 != v->links[0].unk4) {
+            v->state = 0;
+            v->flags = 0;
+        }
+        return;
+    }
+    n = v->unk1F;
+    links = v->links;
+    if (n != 0) {
+        for (i = 0; i < n; i++) {
+            e = &((UnkSeqVoice *)D_800A97BC_main->unk08)[links[i].unk0];
+            if (e->unk10 == links[i].unk4 && e->unk0C >= 0) {
+                return;
+            }
+        }
+    }
+    i = 0;
+    flags = 0;
+    if (hdr->flags & 1) {
+        flags |= 4;
+    }
+    if (hdr->flags & 2) {
+        flags |= 8;
+    }
+    do {
+        v->unk40 = hdr->tracks[v->unk1E].unk0;
+        v->unk4A = 0;
+        v->unk50 = 0x7F;
+        v->unk52 = 0x40;
+        v->unk54 = 0;
+        v->unk75 = 0;
+        v->unk78 = 0;
+        v->unk8C = 0;
+        v->unk94 = 1.0f;
+        v->unk84 = 0;
+        v->unk85 = 0;
+        v->unk61 = 0;
+        v->unk5E = 0;
+        v->unk6C = 0;
+        v->unkB8 = 0;
+        v->unkCC = 0;
+        if (!(v->flags & 0x10)) {
+            v->unk1A = D_800A97BC_main->unk2C;
+        }
+        if (!(v->flags & 0x20)) {
+            v->unk1B = D_800A97BC_main->unk2D;
+        }
+        if (!(v->flags & 0x40)) {
+            v->unk18 = D_800A97BC_main->unk2A;
+        }
+        if (!(v->flags & 0x80)) {
+            v->unk1C = D_800A97BC_main->unk2E;
+        }
+        if (!(v->flags & 0x100)) {
+            v->unkB2 = 0x7F;
+        }
+        if (!(v->flags & 0x200)) {
+            v->unkB3 = 0x40;
+        }
+        if (!(v->flags & 0x400)) {
+            v->unkB4 = 1.0f;
+        }
+        v->unkAC = -1.0f;
+        v->flags = flags;
+        v->state = 4;
+        for (; i < n; i++) {
+            v = &((UnkSeqVoice *)D_800A97BC_main->unk08)[links[i].unk0];
+            if (v->unk10 == links[i].unk4) {
+                break;
+            }
+        }
+        i++;
+    } while (i <= n);
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80004D4C_main);
 
