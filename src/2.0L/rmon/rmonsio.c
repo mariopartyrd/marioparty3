@@ -23,6 +23,13 @@ void __rmonIOflush(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonsio", __rmonIOputw);
+void __rmonIOputw(u32 word) {
+    int sent = 0;
+    char *cPtr = (char *)&word;
+
+    while (sent < 4) {
+        sent += __osRdbSend((u8 *)cPtr + sent, sizeof(word) - sent, 8);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonsio", __rmonIOhandler);
