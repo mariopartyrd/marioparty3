@@ -121,4 +121,14 @@ void func_8005222C_main(ALEventQueue *evtq, void *state) {
     osSetIntMask(mask);
 }
 
-INCLUDE_ASM("asm/nonmatchings/527E0", func_800522D4_main);
+s32 func_800522D4_main(s32 a, f32 b) {
+    f64 d = (f32)a / b;
+    s32 r;
+
+    if (d > 2147483647.0) {
+        r = 0x7FFFFFFF;
+    } else {
+        r = d;
+    }
+    return r;
+}
