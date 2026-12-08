@@ -1850,7 +1850,124 @@ s32 func_80007080_main(s32 arg0, UnkAudioPlayParams *params) {
     return ids[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800072A4_main);
+typedef struct {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ u16 unk2;
+    /* 0x04 */ char unk4[4];
+} UnkAudioVoiceRec; // size: 0x8
+
+typedef struct {
+    /* 0x00 */ s8 unk0;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ char unk2[6];
+    /* 0x08 */ UnkAudioVoiceRec recs[1];
+} UnkAudioVoiceInfo;
+
+typedef struct {
+    /* 0x00 */ s32 n;
+    /* 0x04 */ s8 ids[20];
+} UnkVoiceList; // size: 0x18
+
+s32 func_800072A4_main(s32 arg0, s32 arg1, s32 id, s32 mode) {
+    UnkAudio *audio = func_8000704C_main();
+    UnkAudioVoiceInfo *info = (UnkAudioVoiceInfo *)audio->unk0C[arg0];
+    u32 mask = info->recs[arg1].unk2;
+    UnkVoiceList freeList;
+    UnkVoiceList sameList;
+    UnkVoiceList otherList;
+    UnkAudioEntry *e;
+    s32 count;
+    s32 i;
+    s32 j;
+    u32 best;
+
+    if (id >= 0) {
+        if (id < audio->unk14) {
+            e = &audio->unk08[id];
+            if (e->unk04 >= 2 && info->unk1 < (u8)e->unk1D) {
+                return -1;
+            }
+            return id;
+        }
+        return -1;
+    }
+    if (mode != 0) {
+        j = (mode - 1) * (info->recs[arg1].unk1 & 0xF);
+        mask <<= j;
+    }
+    freeList.n = sameList.n = otherList.n = 0;
+    i = ((mask & 0x1F) == 0) ? 5 : 0;
+    count = 0;
+    for (; i < audio->unk14 && mask != 0; i++) {
+        j = 1 << i;
+        if (mask & j) {
+            e = &audio->unk08[i];
+            if (e->unk04 >= 2) {
+                if (e->unk0E == arg0) {
+                    sameList.ids[sameList.n++] = i;
+                } else {
+                    otherList.ids[otherList.n++] = i;
+                }
+            } else {
+                freeList.ids[freeList.n++] = i;
+            }
+            count++;
+            mask &= ~j;
+        }
+    }
+    if (count >= 2) {
+        for (j = 0; j < sameList.n; j++) {
+            e = &audio->unk08[sameList.ids[j]];
+            if (e->unk04 == 3 && e->unk0E == arg0) {
+                return -1;
+            }
+        }
+    }
+    if (freeList.n != 0) {
+        return freeList.ids[0];
+    }
+    if (otherList.n != 0) {
+        if (otherList.n == 1) {
+            i = otherList.ids[0];
+            if (info->unk1 >= (u8)audio->unk08[i].unk1D) {
+                return i;
+            }
+        } else {
+            for (i = 0; i < otherList.n - 1; i++) {
+                best = audio->unk08[otherList.ids[i]].unk10;
+                for (j = i + 1; j < otherList.n; j++) {
+                    e = &audio->unk08[otherList.ids[j]];
+                    if (e->unk10 < best) {
+                        best = e->unk10;
+                        mask = otherList.ids[i];
+                        otherList.ids[i] = otherList.ids[j];
+                        otherList.ids[j] = mask;
+                    }
+                }
+            }
+            for (j = 0; j < otherList.n; j++) {
+                i = otherList.ids[j];
+                if (info->unk1 >= (u8)audio->unk08[i].unk1D) {
+                    return i;
+                }
+            }
+        }
+    }
+    if (sameList.n != 0) {
+        best = audio->unk08[sameList.ids[0]].unk10;
+        i = 0;
+        for (j = 1; j < sameList.n; j++) {
+            e = &audio->unk08[sameList.ids[j]];
+            if (e->unk10 < best) {
+                best = e->unk10;
+                i = j;
+            }
+        }
+        return sameList.ids[i];
+    }
+    return -1;
+}
 
 typedef struct {
     /* 0x00 */ s32 flags;
