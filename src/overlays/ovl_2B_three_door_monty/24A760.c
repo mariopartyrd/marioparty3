@@ -1,4 +1,14 @@
 #include "common.h"
+extern s16 D_8010D250_three_door_monty;
+extern s16 D_8010D252_three_door_monty;
+extern s16 D_8010EC32_three_door_monty;
+extern s16 D_8010EC3A_three_door_monty;
+extern s16 D_8010EC3C_three_door_monty;
+extern s8 D_8010EC42_three_door_monty;
+extern s16 D_8010EC46_three_door_monty;
+extern s16 D_8010EC48_three_door_monty;
+extern s16 D_8010EC4A_three_door_monty[3];
+extern f32 D_8010CD10_three_door_monty[];
 
 extern u8 D_8010EC30_three_door_monty;
 
@@ -200,7 +210,253 @@ void func_801074B4_three_door_monty(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80107500_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80108034_three_door_monty);
+typedef struct ThreeDoorMontyWork {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 motion;
+    /* 0x06 */ s16 state;
+    /* 0x08 */ s16 target;
+    /* 0x0A */ char unk0A[0xE];
+    /* 0x18 */ f32 vel;
+    /* 0x1C */ char unk1C[4];
+    /* 0x20 */ f32 shadow;
+    /* 0x24 */ f32 floor;
+    /* 0x28 */ char unk28[0x5C];
+} ThreeDoorMontyWork; // sizeof 0x84
+#define TDM_WORK(i) ((ThreeDoorMontyWork *)&D_8010D260_three_door_monty[i])
+void func_80107500_three_door_monty(omObjData *);
+
+void func_80108034_three_door_monty(omObjData *arg0) {
+    ThreeDoorMontyWork *work;
+    ThreeDoorMontyWork *ptrs[3];
+    ThreeDoorMontyWork *w;
+    omObjData *obj;
+    s16 i;
+    s16 flag;
+
+    work = TDM_WORK(arg0->work[0] + 5);
+    for (i = 0; i < 3; i++) {
+        ptrs[i] = TDM_WORK(i + 9);
+    }
+    switch (D_8010EC30_three_door_monty) {
+        case 1:
+            flag = 0;
+            if (D_8010EC32_three_door_monty >= 15) {
+                for (i = 0; i < 3; i++) {
+                    if (ptrs[i]->motion != 5 && ptrs[i]->motion != 6) {
+                        ptrs[i]->motion = 5;
+                    }
+                }
+            }
+            for (i = 0; i < 3; i++) {
+                if (ptrs[i]->state != 1) {
+                    flag = 1;
+                }
+            }
+            if (flag == 0) {
+                if (arg0->trans.z < -450.0f) {
+                    func_801062F4_three_door_monty(arg0, 1, 0, 3, 2, &work->motion);
+                    arg0->trans.z += D_8010CD10_three_door_monty[arg0->work[0]];
+                }
+                for (i = 0; i < 3; i++) {
+                    w = TDM_WORK(i + 5);
+                    obj = w->obj;
+                    if (obj->trans.z < -450.0f) {
+                        flag = 1;
+                    } else {
+                        func_801062F4_three_door_monty(obj, 0, 0, 3, 2, &w->motion);
+                    }
+                }
+                if (flag == 0) {
+                    D_8010EC42_three_door_monty = 1;
+                }
+            }
+            break;
+        case 3:
+            func_80107500_three_door_monty(arg0);
+            func_801062F4_three_door_monty(arg0, 1, 0, 3, 2, &work->motion);
+            flag = 0;
+            if (arg0->work[0] == 2) {
+                if (arg0->trans.z < -350.0f) {
+                    D_8010D252_three_door_monty = 2;
+                }
+                switch (D_8010D252_three_door_monty) {
+                    case 0:
+                        if ((u8)(rand8() % 10) == 0) {
+                            D_8010D252_three_door_monty = 1;
+                        }
+                        break;
+                    case 1:
+                        D_8010EC46_three_door_monty -= 10;
+                        if (D_8010EC46_three_door_monty <= 0) {
+                            D_8010EC46_three_door_monty = 0;
+                            if ((u8)(rand8() % 50) == 0) {
+                                D_8010D252_three_door_monty = 2;
+                            }
+                        }
+                        break;
+                    case 2:
+                        D_8010EC46_three_door_monty += 10;
+                        if (D_8010EC46_three_door_monty >= 255) {
+                            D_8010D252_three_door_monty = 0;
+                            D_8010EC46_three_door_monty = 255;
+                        }
+                        break;
+                }
+                flag = 0;
+                func_8001F9E4_main(arg0->model[0], D_8010EC46_three_door_monty);
+                func_8001F9E4_main(arg0->model[1], D_8010EC46_three_door_monty);
+            }
+            for (i = 0; i < 3; i++) {
+                w = TDM_WORK(i + 5);
+                if (w->state != 5) {
+                    flag = 1;
+                }
+            }
+            if (flag == 0) {
+                D_8010EC46_three_door_monty = 255;
+                func_8001F9E4_main(arg0->model[0], D_8010EC46_three_door_monty);
+                func_8001F9E4_main(arg0->model[1], D_8010EC46_three_door_monty);
+                for (i = 0; i < 3; i++) {
+                    if ((u16)ptrs[i]->motion >= 2) {
+                        ptrs[i]->motion = 0;
+                    }
+                    D_8010EC42_three_door_monty = 3;
+                }
+            }
+            break;
+        case 4:
+            work->state = 0;
+            break;
+        case 7:
+            D_8010EC3A_three_door_monty = 0;
+            break;
+        case 8:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            for (i = 0; i < 3; i++) {
+                D_8010EC4A_three_door_monty[i] = -1;
+            }
+            for (i = 0; i < 3; i++) {
+                if (ptrs[i]->motion != 5 && ptrs[i]->motion != 6) {
+                    ptrs[i]->motion = 5;
+                }
+            }
+            arg0->rot.y = 0.0f;
+            if (arg0->work[0] == D_8010D250_three_door_monty) {
+                switch (work->state) {
+                    case 0:
+                        if (ptrs[work->target]->state == 1) {
+                            if (arg0->trans.z > -600.0f && D_8010EC3C_three_door_monty == 0) {
+                                D_8010EC3C_three_door_monty = 1;
+                            }
+                            if (arg0->trans.z < -450.0f) {
+                                func_801062F4_three_door_monty(arg0, 1, 0, 3, 2, &work->motion);
+                                arg0->trans.z += D_8010CD10_three_door_monty[arg0->work[0]];
+                            } else {
+                                func_8001C92C_main(arg0->model[0], 0.5f);
+                                work->vel = 20.0f;
+                                work->state = 1;
+                            }
+                        }
+                        break;
+                    case 1:
+                        arg0->trans.y = func_801067C4_three_door_monty(arg0->trans.y, &work->vel, 2.0f);
+                        if (arg0->trans.y < work->floor) {
+                            arg0->trans.y = work->floor;
+                        }
+                        if (arg0->trans.y <= work->floor) {
+                            func_8001C92C_main(arg0->model[0], 1.0f);
+                            func_801062F4_three_door_monty(arg0, 0, 0, 3, 2, &work->motion);
+                            work->state = 2;
+                        }
+                        break;
+                    case 2:
+                        D_8010EC3A_three_door_monty = 1;
+                        if ((D_8010EC30_three_door_monty == 10 || D_8010EC30_three_door_monty == 11 || D_8010EC30_three_door_monty == 12 || D_8010EC30_three_door_monty == 13) && D_8010EC48_three_door_monty == 1) {
+                            if (arg0->trans.y <= work->floor) {
+                                func_801062F4_three_door_monty(arg0, 1, 0, 3, 2, &work->motion);
+                                func_8001C92C_main(arg0->model[0], 0.5f);
+                                work->vel = 20.0f;
+                            }
+                            arg0->trans.y = func_801067C4_three_door_monty(arg0->trans.y, &work->vel, 2.0f);
+                            if (arg0->trans.y < work->floor) {
+                                arg0->trans.y = work->floor;
+                            }
+                        }
+                        break;
+                }
+            } else if (TDM_WORK(D_8010D250_three_door_monty + 5)->state == 2) {
+                switch (work->state) {
+                    case 0:
+                        if (ptrs[work->target]->state == 1) {
+                            if (arg0->trans.z < -450.0f) {
+                                func_801062F4_three_door_monty(arg0, 1, 0, 3, 2, &work->motion);
+                                arg0->trans.z += D_8010CD10_three_door_monty[arg0->work[0]];
+                            } else {
+                                func_801062F4_three_door_monty(arg0, 0, 0, 3, 2, &work->motion);
+                                work->state = 1;
+                            }
+                        }
+                        break;
+                    case 1:
+                        work->state = 2;
+                        break;
+                    case 2:
+                        if (D_8010EC30_three_door_monty == 10 || D_8010EC30_three_door_monty == 11 || D_8010EC30_three_door_monty == 12 || D_8010EC30_three_door_monty == 13) {
+                            if (arg0->trans.y <= work->floor) {
+                                func_801062F4_three_door_monty(arg0, 1, 0, 3, 2, &work->motion);
+                                func_8001C92C_main(arg0->model[0], 0.5f);
+                                work->vel = 20.0f;
+                            }
+                            arg0->trans.y = func_801067C4_three_door_monty(arg0->trans.y, &work->vel, 2.0f);
+                            if (arg0->trans.y < work->floor) {
+                                arg0->trans.y = work->floor;
+                            }
+                            D_8010EC48_three_door_monty = 1;
+                        }
+                        break;
+                }
+            }
+            if (D_8010EC30_three_door_monty == 8) {
+                flag = 0;
+                if (arg0->work[0] == 2) {
+                    for (i = 0; i < 3; i++) {
+                        w = TDM_WORK(i + 5);
+                        if (w->state != 2) {
+                            flag = 1;
+                        }
+                    }
+                    if (flag == 0) {
+                        for (i = 0; i < 3; i++) {
+                            w = TDM_WORK(i + 5);
+                            w->state = 0;
+                            w->target = -1;
+                        }
+                        D_8010EC42_three_door_monty = 8;
+                    }
+                }
+            }
+            break;
+    }
+    Hu3DModelPosSet(arg0->model[0], arg0->trans.x, arg0->trans.y, arg0->trans.z);
+    Hu3DModelRotSet(arg0->model[0], arg0->rot.x, arg0->rot.y, arg0->rot.z);
+    Hu3DModelScaleSet(arg0->model[0], arg0->scale.x, arg0->scale.y, arg0->scale.z);
+    Hu3DModelPosSet(arg0->model[1], arg0->trans.x, 0.0f, arg0->trans.z);
+    Hu3DModelRotSet(arg0->model[1], arg0->rot.x, arg0->rot.y, arg0->rot.z);
+    if (work->vel > 0.0f) {
+        work->shadow -= 0.02f;
+    } else if (work->vel < 0.0f) {
+        work->shadow += 0.02f;
+    }
+    if (work->shadow < 0.1f) {
+        work->shadow = 0.1f;
+    } else if (work->shadow > 1.0f) {
+        work->shadow = 1.0f;
+    }
+    Hu3DModelScaleSet(arg0->model[1], work->shadow, arg0->scale.y, work->shadow);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80108C28_three_door_monty);
 
