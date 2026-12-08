@@ -489,7 +489,11 @@ void func_8005CEB0_main(s16 id) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005CF94_main);
+void func_8005CF94_main(s16 win) {
+    TextWindow *window = &D_800CC69C_main[win];
+
+    HuSprAttrSet(window->unk_6C, 3, 0x8000);
+}
 
 typedef struct UnkWinIconTbl {
     /* 0x00 */ u32 file;
