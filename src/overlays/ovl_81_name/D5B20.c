@@ -1,5 +1,8 @@
 #include "common.h"
 #include "ovl_81.h"
+s32 func_800F73AC_name_81(void);
+extern s16 D_801053E6_name_81;
+
 extern UnkMBGuideData *D_801053E0_name_81;
 extern s32 D_801012F4_name_81[];
 extern s32 D_80101314_name_81[];
@@ -1133,7 +1136,51 @@ s16 func_800F32CC_name_81(s16 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F336C_name_81);
+void func_800F336C_name_81(void) {
+    UnkBoard8 *temp_s1;
+    s16 var_s2;
+    s16 temp_v0;
+    s32 temp_s3;
+    void *temp_v0_2;
+
+    temp_s3 = (s32)HuPrcCurrentGet()->user_data;
+    var_s2 = 1;
+    temp_v0 = func_800F73AC_name_81();
+
+    if (temp_v0 != 0) {
+        func_800F73C0_name_81();
+    }
+
+    HuPrcVSleep();
+    HmfPauseF = 1;
+    temp_s1 = func_800F4528_name_81(1, 0);
+    temp_v0_2 = DataRead(0x13025D);
+    temp_s1->model[0] = func_80055810_main(temp_v0_2);
+    func_80055024_main(temp_s1->spriteGroup, 0, temp_s1->model[0], 0U);
+    HuSprPriSet(temp_s1->spriteGroup, 0, 9U);
+    HuSprAttrSet(temp_s1->spriteGroup, 0, 0x1000);
+    func_80054904_main(temp_s1->spriteGroup, 0, 0xA0, 0x78);
+    HuSprScaleSet(temp_s1->spriteGroup, 0, 40.0f, 30.0f);
+    func_80055484_main(temp_s1->spriteGroup, 0, 0, 0, 0, 0xC0);
+    DataClose(temp_v0_2);
+
+    do {
+        HuPrcVSleep();
+        var_s2 = func_800F32CC_name_81(var_s2, temp_s3);
+    } while (var_s2 != 0);
+
+    if (D_801053E6_name_81 == 0) {
+        HmfPauseF = 0;
+    }
+
+    func_800F4584_name_81(temp_s1);
+
+    if (temp_v0 != 0) {
+        func_800F740C_name_81();
+    }
+
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3500_name_81);
 
