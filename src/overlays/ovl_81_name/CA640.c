@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+extern f32 D_80102D14_name_81;
 
 typedef struct SomeStruct2 {
     u16 unk_00[8];
@@ -417,4 +418,19 @@ void func_800E4E64_name_81(UnkMBGuideData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E4EAC_name_81);
+void func_800E4EAC_name_81(UnkMBGuideData *arg0, s16 arg1, s16 arg2) {
+    s16 var1;
+    s16 var2;
+
+    arg0->spriteGroup = arg1;
+    D_80102D14_name_81 = (arg1 * 4.0f) + 480.0f;
+    if ((arg2) != 0) {
+        var1 = 0x5B;
+        var2 = 0x50;
+        func_8005BA90_main(arg0->amount, var1, arg0->spriteGroup + (arg2 + var2));
+    } else {
+        var1 = 0x4B;
+        var2 = 0x5A;
+        func_8005BA90_main(arg0->amount, var1, arg0->spriteGroup + (arg2 + var2));
+    }
+}
