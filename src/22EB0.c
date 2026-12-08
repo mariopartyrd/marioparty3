@@ -715,7 +715,44 @@ void func_8002B104_main(HmfData *hmf, s16 index) {
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002B2AC_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002C0EC_main);
+extern Gfx D_800A1118_main[];
+extern u8 *D_800A114C_main[];
+extern Light *D_800CB8A8_main;
+extern s16 D_800CC0B4_main;
+extern s32 D_800D0440_main;
+extern u64 D_800CE2F0_main;
+extern u64 D_800D1FD0_main;
+
+void func_8002C0EC_main(s32 arg0, s16 index) {
+    HmfData *hmf = (HmfData *)arg0;
+    Mtx mtx;
+    Light *light;
+    u8 *timg;
+    HmfModelData_Unk64_Unk60_Struct *entry;
+
+    gSPDisplayList(gMainGfxPos++, D_800A1118_main);
+    light = &D_800CB8A8_main[D_800CC0B4_main];
+    guLookAtHilite(&mtx, (LookAt *)&D_800CE20C_main->unk00[0x40], (Hilite *)D_800CE20C_main,
+                   D_800D10F4_main->pos.x, D_800D10F4_main->pos.y, D_800D10F4_main->pos.z,
+                   D_800D10F4_main->at.x, D_800D10F4_main->at.y, D_800D10F4_main->at.z,
+                   D_800D10F4_main->up.x, D_800D10F4_main->up.y, D_800D10F4_main->up.z,
+                   light->l.dir[0], light->l.dir[1], light->l.dir[2], 0.0f, 0.0f, 115.0f, 32, 32);
+    gSPLookAt(gMainGfxPos++, &D_800CE20C_main->unk00[0x40]);
+    entry = &hmf->unk60[index];
+    gDPSetPrimColor(gMainGfxPos++, 0, 0, light->l.col[0], light->l.col[1], light->l.col[2], 0xFF);
+    gDPSetEnvColor(gMainGfxPos++, 0x40, 0x40, 0x40, 0x80);
+    timg = D_800A114C_main[((u32)hmf->unk60[index].unk50 >> 25) & 3];
+    gDPLoadTextureBlock_4b(gMainGfxPos++, timg, G_IM_FMT_I, 32, 32, 0,
+                           G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
+    gDPSetHilite1Tile(gMainGfxPos++, G_TX_RENDERTILE, (Hilite *)D_800CE20C_main, 32, 32);
+    if (hmf->unk60[index].unk50 & 0x10000) {
+        gDPSetRenderMode(gMainGfxPos++, G_RM_ZB_CLD_SURF, G_RM_ZB_CLD_SURF2);
+    } else {
+        gDPSetRenderMode(gMainGfxPos++, G_RM_ZB_OVL_SURF, G_RM_ZB_OVL_SURF2);
+    }
+    D_800D0440_main = 0;
+    D_800D1FD0_main = D_800CE2F0_main = 0xFFFFFFFF;
+}
 
 s32 func_8002C4C0_main(HmfData *arg0, s16 arg1, s32 arg2, s32 arg3) {
     if (!(arg0->unk60[arg1].unk50 & 0x70000000)) {
