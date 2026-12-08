@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../ovl_80_shared_board/FA250.h"
+extern omObjData *D_80108F1C_opboard;
 
 typedef struct UnkBufferHeader {
     /* 0x00 */ char unk_00[0xC];
@@ -152,7 +153,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801066F0_opboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80106CFC_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801071F4_opboard);
+void func_801071F4_opboard(omObjData *obj) {
+    D_80108F1C_opboard->scale.x = sindf(obj->rot.x) * 20.0f + obj->rot.y;
+    obj->rot.x += 5.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_8010727C_opboard);
 
