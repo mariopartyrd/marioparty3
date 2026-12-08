@@ -4,11 +4,16 @@ typedef struct UnkSeqNode {
     /* 0x00 */ struct UnkSeqNode *next;
 } UnkSeqNode;
 
+typedef struct UnkSeqEvt {
+    /* 0x00 */ UnkSeqNode node;
+    /* 0x04 */ char unk04[0x10];
+} UnkSeqEvt; // size: 0x14
+
 typedef struct {
     /* 0x00 */ ALSeqPlayer *unk00;
-    /* 0x04 */ char unk04[4];
+    /* 0x04 */ void *unk04;
     /* 0x08 */ u8 *unk08;
-    /* 0x0C */ char unk0C[4];
+    /* 0x0C */ void *unk0C;
     /* 0x10 */ s32 unk10;
     /* 0x14 */ s32 unk14;
     /* 0x18 */ s16 unk18;
@@ -53,7 +58,7 @@ typedef struct {
     /* 0x00 */ UnkSeqEntry *unk00;
     /* 0x04 */ UnkSeqBank *unk04;
     /* 0x08 */ UnkSeqBankInfo *unk08;
-    /* 0x0C */ char unk0C[4];
+    /* 0x0C */ struct UnkSeqEvt *unk0C;
     /* 0x10 */ UnkSeqNode *unk10; // free list
     /* 0x14 */ union {
         s32 word;
@@ -609,7 +614,166 @@ void func_80001D20_main(UnkStruct_80001348 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80001E10_main);
+typedef struct UnkSeqInitCfg {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ char unk0C[0x40];
+    /* 0x4C */ s32 unk4C;
+    /* 0x50 */ s32 unk50;
+} UnkSeqInitCfg;
+
+void func_8006BDF0_main(ALSeqPlayer *seqp, ALSeqpConfig *config);
+void func_800025CC_main(void);
+void func_80002A28_main(void);
+void func_800032B4_main(UnkSeqNode *node);
+
+s32 func_80001E10_main(void *arg0, ALHeap *heap, s32 count, s32 arg3) {
+    UnkSeqInitCfg *cfg = arg0;
+    s32 rom;
+    s32 sizes[5];
+    ALSeqpConfig config;
+    UnkSeqEntry *e;
+    UnkSeqBank *b;
+    UnkSeqBankInfo *info;
+    UnkSeqNode *node;
+    u8 *buf;
+    s32 i;
+    s32 nbanks;
+    s32 nslots;
+    s32 maxSize;
+    s32 tmp;
+
+    if (count == 0) {
+        D_800A97B8_main = NULL;
+        return 0;
+    }
+    D_800A97B8_main = func_800010B8_main(sizeof(UnkSeq));
+    if (D_800A97B8_main == NULL) {
+        return 1;
+    }
+    bzero(sizes, sizeof(sizes));
+    tmp = count * sizeof(UnkSeqBank);
+    D_800A97B8_main->unk04 = func_800010B8_main(tmp);
+    if (D_800A97B8_main->unk04 == NULL) {
+        return 2;
+    }
+    rom = cfg->unk08 + 0x40;
+    func_80000FE4_main((s32)D_800A97B8_main->unk04, rom, tmp, 0);
+    nbanks = 0;
+    nslots = 0;
+    for (i = 0; i < count; i++) {
+        b = &D_800A97B8_main->unk04[i];
+        if (b->unk8 != 0 && b->unkC != 0) {
+            b->unk8 += cfg->unk08;
+            tmp = b->unk0 & 0xF;
+            if (nslots < tmp) {
+                nslots = tmp;
+            }
+            if (sizes[tmp] < b->unkC) {
+                sizes[tmp] = b->unkC;
+            }
+            if (nbanks < b->unk3) {
+                nbanks = b->unk3;
+            }
+        }
+    }
+    nbanks++;
+    nslots++;
+    tmp = nbanks * sizeof(UnkSeqBankInfo);
+    D_800A97B8_main->unk08 = func_800010B8_main(tmp);
+    if (D_800A97B8_main->unk08 == NULL) {
+        return 3;
+    }
+    rom = cfg->unk08 + 0x40 + count * sizeof(UnkSeqBank);
+    func_80000FE4_main((s32)D_800A97B8_main->unk08, rom, tmp, 0);
+    maxSize = 0;
+    for (i = 0; i < nbanks; i++) {
+        info = &D_800A97B8_main->unk08[i];
+        info->romAddr += cfg->unk08;
+        info->table += cfg->unk08;
+        if (maxSize < info->size) {
+            maxSize = info->size;
+        }
+    }
+    if (nbanks == 1) {
+        buf = func_800010B8_main(maxSize);
+        if (buf == NULL) {
+            return 4;
+        }
+        func_80000FE4_main((s32)buf, info->romAddr, info->size, 0);
+        alBnkfNew((ALBankFile *)buf, info->table);
+    } else {
+        buf = NULL;
+    }
+    config.maxVoices = cfg->unk4C;
+    config.maxEvents = cfg->unk50;
+    config.maxChannels = 16;
+    config.debugFlags = 0;
+    config.heap = heap;
+    config.initOsc = func_800025CC_main;
+    config.updateOsc = func_80002A28_main;
+    config.stopOsc = func_800032B4_main;
+    D_800A97B8_main->unk00 = func_800010B8_main(nslots * sizeof(UnkSeqEntry));
+    if (D_800A97B8_main->unk00 == NULL) {
+        return 5;
+    }
+    for (i = 0; i < nslots; i++) {
+        e = &D_800A97B8_main->unk00[i];
+        e->unk14 = 0;
+        e->unk20 = 0;
+        e->unk28 = 0;
+        e->unk18 = -1;
+        e->unk00 = func_800010B8_main(0x7C);
+        if (e->unk00 == NULL) {
+            return 6;
+        }
+        func_8006BDF0_main(e->unk00, &config);
+        e->unk0C = func_800010B8_main(0xF8);
+        if (e->unk0C == NULL) {
+            return 7;
+        }
+        if (sizes[i] & 1) {
+            sizes[i]++;
+        }
+        e->unk04 = func_800010B8_main(sizes[i]);
+        if (e->unk04 == NULL) {
+            return 8;
+        }
+        e->unk10 = sizes[i];
+        if (buf != NULL) {
+            e->unk08 = buf;
+            e->unk2D = 0;
+        } else {
+            e->unk08 = func_800010B8_main(maxSize);
+            if (e->unk08 == NULL) {
+                return 9;
+            }
+            e->unk2D = -1;
+            D_800A97B8_main->unk18 = i;
+            func_80001160_main(e, 0, 0);
+        }
+    }
+    tmp = nslots * cfg->unk4C;
+    D_800A97B8_main->unk0C = func_800010B8_main(tmp * sizeof(UnkSeqEvt));
+    if (D_800A97B8_main->unk0C == NULL) {
+        return 10;
+    }
+    node = D_800A97B8_main->unk10 = (UnkSeqNode *)D_800A97B8_main->unk0C;
+    tmp--;
+    for (i = 0; i < tmp; i++) {
+        node->next = (UnkSeqNode *)&D_800A97B8_main->unk0C[i + 1];
+        node = node->next;
+    }
+    node->next = NULL;
+    D_800A97B8_main->unk18 = nslots;
+    D_800A97B8_main->unk1C = count;
+    D_800A97B8_main->unk1B = arg3;
+    D_800A97B8_main->unk1A = 0x7F;
+    D_800A97B8_main->unk1E = 0;
+    D_800A97B8_main->unk14.half.unk14 = 0;
+    D_800A97B8_main->unk14.half.unk16 = 0;
+    return 0;
+}
 
 void func_80002300_main(s32 arg0, s32 arg1, s32 arg2) {
     s32 mask = osSetIntMask(1);
