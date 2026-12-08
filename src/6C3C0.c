@@ -35,7 +35,11 @@ void func_8006BC60_main(ALLink *pvoice) {
     alLink(pvoice, &D_800A2884_main->unk_20);
 }
 
-INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BC98_main);
+s32 func_8006BC98_main(s32 micros) {
+    f32 tmp = ((f32)micros) * D_800A2884_main->outputRate / 1000000.0 + 0.5;
+
+    return (s32)tmp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BCE8_main);
 
