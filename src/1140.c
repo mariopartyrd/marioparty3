@@ -1321,8 +1321,6 @@ f32 func_80005850_main(UnkSndLfo *lfo) {
     return v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80005BAC_main);
-
 typedef struct UnkSndModEntry {
     /* 0x00 */ s16 value;
     /* 0x02 */ s16 type;
@@ -1358,7 +1356,22 @@ typedef struct UnkSndVoice {
     /* 0x52 */ s8 unk52;
     /* 0x53 */ s8 unk53;
     /* 0x54 */ s8 unk54;
-    /* 0x55 */ char unk55[0x5D];
+    /* 0x55 */ char unk55[0x23];
+    /* 0x78 */ s16 unk78;
+    /* 0x7A */ char unk7A[0xB];
+    /* 0x85 */ s8 unk85;
+    /* 0x86 */ s16 unk86;
+    /* 0x88 */ s16 unk88;
+    /* 0x8A */ s16 unk8A;
+    /* 0x8C */ u8 *unk8C;
+    /* 0x90 */ u8 *unk90;
+    /* 0x94 */ f32 unk94;
+    /* 0x98 */ s16 unk98;
+    /* 0x9A */ s16 unk9A;
+    /* 0x9C */ s16 unk9C;
+    /* 0x9E */ s16 unk9E;
+    /* 0xA0 */ s8 unkA0;
+    /* 0xA1 */ char unkA1[0x11];
     /* 0xB2 */ s8 unkB2;
     /* 0xB3 */ s8 unkB3;
     /* 0xB4 */ f32 unkB4;
@@ -1371,7 +1384,11 @@ typedef struct UnkSndVoice {
     /* 0xC1 */ s8 unkC1;
     /* 0xC2 */ u8 unkC2;
     /* 0xC3 */ u8 unkC3;
-    /* 0xC4 */ char unkC4[8];
+    /* 0xC4 */ s16 unkC4;
+    /* 0xC6 */ s16 unkC6;
+    /* 0xC8 */ u8 unkC8;
+    /* 0xC9 */ u8 unkC9;
+    /* 0xCA */ s16 unkCA;
     /* 0xCC */ s32 unkCC;
     /* 0xD0 */ UnkSndModEntry unkD0[3];
     /* 0xDC */ UnkSndEnv *unkDC;
@@ -1381,6 +1398,102 @@ typedef struct UnkSndVoice {
     /* 0xEA */ char unkEA[2];
     /* 0xEC */ UnkSndEnv unkEC;
 } UnkSndVoice;
+
+void func_80005BAC_main(UnkSndVoice *v, f32 scale) {
+    f32 pitch = 0.0f;
+    s32 i;
+    s32 n;
+
+    if (v->flags & 0x1000) {
+        v->unk4E = 0;
+    }
+    if (v->unk78 != 0) {
+        pitch = v->unk78 * scale + 1e-05f;
+    }
+    if (v->unk85 == 1) {
+        if (v->unk88 >= v->unk8A) {
+            v->unk85 = 0;
+            v->unk4C += v->unk86;
+            pitch += 1e-05f;
+        } else {
+            pitch += (f32)v->unk88 / (f32)v->unk8A * v->unk86;
+        }
+        v->unk88++;
+    }
+    if (v->unk8C != NULL) {
+        if (v->flags & 0x1000) {
+            v->unk9A = v->unk98;
+            v->unk90 = v->unk8C;
+            v->unkA0 = 0;
+            v->unk9E = 0;
+            v->unk9C = 0;
+        }
+        if (v->unk9A >= 0) {
+            if (v->unk9A != 0) {
+                v->unk9A--;
+            } else {
+                if (v->unkA0 == 0) {
+                    if ((v->unkA0 = *v->unk90++) == 0) {
+                        v->unk90 = v->unk8C;
+                        v->unkA0 = *v->unk90++;
+                        v->unk9E = 0;
+                    }
+                    if (v->unkA0 == -0x80) {
+                        if (v->unk9C == v->unk9E) {
+                            v->unk4C += v->unk9C;
+                        } else {
+                            v->unk4C += v->unk9E;
+                        }
+                        v->unk9A = -1;
+                        v->unkA0 = 0;
+                    } else {
+                        v->unk9C = ((v->unk90[0] << 8) | v->unk90[1]) * v->unk94;
+                        v->unk90 += 2;
+                        if (v->unkA0 < 0) {
+                            v->unk9E += v->unk9C;
+                        }
+                        if (v->unkA0 > 0) {
+                            v->unk9E = v->unk9C;
+                        }
+                        if (v->unkA0 == 0) {
+                            v->unk8C = NULL;
+                        }
+                    }
+                }
+                if (v->unkA0 > 0) {
+                    v->unkA0--;
+                    pitch += v->unk9C;
+                }
+                if (v->unkA0 < 0) {
+                    v->unkA0++;
+                    pitch += v->unk9E;
+                }
+                pitch += 1e-05f;
+            }
+        }
+    }
+    if (v->unkB8 & 4) {
+        v->unkC9--;
+        if ((v->flags & 0x1000) || (v->unkC9 == 0 && v->unkC8 != 0)) {
+            v->unkC9 = v->unkC8;
+            n = v->unkC4 - v->unkC6 + 1;
+            v->unkCA = func_8007B1E0_main() % n + v->unkC6;
+        }
+        pitch += v->unkCA + 1e-05f;
+    }
+    if (v->unkCC != 0) {
+        for (i = 0; i < 3; i++) {
+            n = 1 << i;
+            if ((n & v->unkCC) && v->unkD0[i].type == 3) {
+                pitch += v->unkD0[i].value + 1e-05f;
+            }
+        }
+    }
+    if (pitch != 0.0f) {
+        v->unk4E = pitch;
+        v->flags |= 0x20000;
+    }
+}
 
 s32 func_8007B1E0_main(void);
 
