@@ -118,7 +118,24 @@ void func_800EAF94_name_81(void) {
     func_8005F364_main(D_80105712_name_81);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EAFC4_name_81);
+void func_800EAFC4_name_81(s32 arg0) {
+    s16 sp18[2];
+    s16 temp_v0;
+
+    func_80060394_main(1, sp18, arg0);
+    temp_v0 = func_80061188_main(-1, 0, 0, sp18[0], sp18[1], 2);
+    D_8010555C_name_81 = temp_v0;
+
+    if (D_800CB99C_main == 0) {
+        func_8005B63C_main(temp_v0, 0x40, 0x40);
+    }
+
+    func_8005B43C_main(temp_v0, arg0, -1, -1);
+    func_80061388_main(temp_v0);
+    func_800EAB20_name_81(temp_v0);
+    func_80061A5C_main(temp_v0, 0);
+    func_8005F364_main(temp_v0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EB094_name_81);
 
