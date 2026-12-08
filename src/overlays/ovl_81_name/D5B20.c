@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 extern s16 D_801053F0_name_81[];
 
 extern s32 D_801012EC_name_81;
@@ -648,7 +649,33 @@ void func_800F0C30_name_81(UnkBoard4 *arg0) {
     func_800F4584_name_81(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0C4C_name_81);
+s16 func_800F0C4C_name_81(s32 arg0) {
+    Unk3 *temp_s2;
+    Unk3 *temp_s3;
+    s16 var_s0;
+    UnkBoard8 *temp_s1;
+
+    temp_s3 = func_800E1824_name_81(0xA, 0xAE, 0);
+    temp_s2 = func_800E1824_name_81(5, 0xBC, 0);
+    temp_s1 = func_800F08BC_name_81();
+    HuPrcVSleep();
+
+    while (1) {
+        HuPrcVSleep();
+        if (D_800D5558_main[arg0] & 0x8000) {
+            var_s0 = 4;
+            break;
+        } else if (D_800D5558_main[arg0] & 0x1000) {
+            var_s0 = 0;
+            break;
+        }
+    }
+
+    func_800F0C30_name_81(temp_s1);
+    func_800E1854_name_81(temp_s3);
+    func_800E1854_name_81(temp_s2);
+    return var_s0;
+}
 
 void func_800F0D1C_name_81(UnkMBGuideData *arg0, s16 arg1) {
     s32 i;
