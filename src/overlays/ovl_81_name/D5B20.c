@@ -1,5 +1,7 @@
 #include "common.h"
 #include "ovl_81.h"
+extern u32 D_80101374_name_81[];
+void Duel_ClearPartnerObjects(void);
 
 extern u8 D_801014B4_name_81[];
 
@@ -1548,7 +1550,21 @@ void func_800F3F18_name_81(s16 arg0) {
     func_800F82EC_name_81((s32)arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3F4C_name_81);
+void func_800F3F4C_name_81(void) {
+    s32 i, j;
+
+    for (j = 0; j < 3; j++) {
+        MBDGetPlayerStruct(j)->player_obj = NULL;
+    }
+
+    Duel_ClearPartnerObjects();
+
+    for (i = 1; i < 8; i++) {
+        for (j = 0; j < D_80101374_name_81[0]; j++) {
+            D_80101494_name_81[i][j + 1] = func_80017BB8_main(i, D_80101374_name_81[j + 1]);
+        }
+    }
+}
 
 void func_800F4030_name_81(void) {
     s32 i;
