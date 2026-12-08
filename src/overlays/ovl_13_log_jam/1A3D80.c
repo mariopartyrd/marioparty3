@@ -67,6 +67,36 @@ extern s32 D_8010E030_log_jam[];
 extern omObjData *D_8010E5C0_log_jam;
 void func_8010925C_log_jam(s16);
 
+typedef struct LogJamCpuParams {
+    /* 0x00 */ char unk00[0x1E];
+    /* 0x1E */ s16 mode;
+} LogJamCpuParams;
+
+typedef struct LogJamCpuCtx {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ LogJamCpuParams *params;
+    /* 0x0C */ char unk0C[0xA];
+    /* 0x16 */ s16 forced;
+    /* 0x18 */ u16 forcedButton;
+} LogJamCpuCtx;
+
+typedef struct LogJamCpuWork {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 state;
+    /* 0x0A */ char unk0A[0x10];
+    /* 0x1A */ s16 pad;
+    /* 0x1C */ char unk1C[4];
+    /* 0x20 */ s16 level;
+    /* 0x22 */ char unk22[2];
+    /* 0x24 */ u16 button;
+    /* 0x26 */ char unk26[2];
+    /* 0x28 */ s16 timer;
+    /* 0x2A */ s16 interval;
+    /* 0x2C */ u16 buttons;
+    /* 0x2E */ s16 streak;
+    /* 0x30 */ s16 maxStreak;
+} LogJamCpuWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
@@ -107,7 +137,62 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80107C84_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108840_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108A80_log_jam);
+void func_80108A80_log_jam(omObjData *obj, LogJamCpuCtx *ctx) {
+    LogJamCpuWork *work = (LogJamCpuWork *)func_8010C588_log_jam(obj);
+    LogJamCpuParams *params = ctx->params;
+    s16 button;
+
+    D_800D5558_main[work->pad] = 0;
+    if (ctx->forced != -1) {
+        button = ctx->forcedButton;
+    } else {
+        button = work->button;
+    }
+    switch (work->state) {
+        case 7:
+            if (work->buttons & 0xE000) {
+                D_800D5558_main[work->pad] |= work->buttons;
+                break;
+            }
+            if ((work->timer > work->interval) & (button != -1)) {
+                if ((u8)(rand8() % 100) < work->level * 13 + 50 || work->streak >= work->maxStreak || params->mode == 0) {
+                    switch (button) {
+                        case 0:
+                            work->buttons |= 0x8000;
+                            break;
+                        case 1:
+                            work->buttons |= 0x4000;
+                            break;
+                        default:
+                            work->buttons |= 0x2000;
+                            break;
+                    }
+                    work->streak = 0;
+                } else {
+                    switch (button) {
+                        case 0:
+                            work->buttons |= 0x2000;
+                            break;
+                        case 1:
+                            work->buttons |= 0x8000;
+                            break;
+                        default:
+                            work->buttons |= 0x4000;
+                            break;
+                    }
+                    work->streak++;
+                }
+                work->timer = 0;
+                work->interval = (u8)(rand8() % 10) + 16 - work->level * 2;
+            }
+            break;
+        case 8:
+        case 9:
+            work->buttons = 0;
+            break;
+    }
+    work->timer++;
+}
 
 s32 func_80108CE0_log_jam(s16 value) {
     s32 i;
