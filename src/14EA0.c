@@ -361,7 +361,62 @@ void func_80017320_main(UnkStruct_80017320 *arg0) {
     HuMemMemoryFreePerm(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80017358_main);
+void func_80017358_main(s16 arg0, char *name1, s16 arg2, char *name2) {
+    HmfData *src;
+    HmfData *dst;
+    s16 key;
+    s16 key2;
+    s16 i;
+    s16 j;
+    s16 k;
+    s16 m;
+    HmfData_Unk68_Entry *entry;
+    HmfData_Unk80_Entry *node;
+
+    src = HmfModelData[arg0].hmf;
+    dst = HmfModelData[arg2].hmf;
+    key = func_80011460_main(name1);
+    for (i = 0; i < src->unk10; i++) {
+        if (src->unk60[i].unk26 == key && strcmp(dst->unk60[i].unk00, (char *)&name1) != 0) {
+            break;
+        }
+    }
+    if (i == src->unk10) {
+        osSyncPrintf("Can't find ObjName %s\n", name1);
+        return;
+    }
+    key2 = func_80011460_main(name2);
+    for (j = 0; j < dst->unk10; j++) {
+        if (dst->unk60[j].unk26 == key2 && strcmp(dst->unk60[j].unk00, (char *)&name2) != 0) {
+            break;
+        }
+    }
+    if (j == dst->unk10) {
+        osSyncPrintf("Can't find ObjName %s\n", name2);
+        return;
+    }
+    if (dst->unk80 == (HmfData_Unk80_Entry *)-1) {
+        for (k = 0; k < dst->unk64; k++) {
+            entry = &dst->unk68[k];
+            if (entry->unk00 == j) {
+                entry->unk48 = src;
+                entry->unk00 = i;
+                return;
+            }
+        }
+    } else {
+        for (k = 0; k < dst->unk16; k++) {
+            node = &dst->unk80[k];
+            for (m = 0; m < node->unk00; m++) {
+                if (node->unk50[m] == j) {
+                    node->unk54 = src;
+                    node->unk50[m] = i;
+                    break;
+                }
+            }
+        }
+    }
+}
 
 extern u8 D_800D6A50_main[];
 extern s16 D_800D4090_main[][3][7];
