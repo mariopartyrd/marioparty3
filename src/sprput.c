@@ -1,5 +1,8 @@
 #include "common.h"
 #include "mallocblock.h"
+extern s32 D_800BD84C_main;
+void func_8005988C_main(Gfx **gfx, HuSprite *sprite, u16 height, u16 arg3, u16 tl, u16 sh, u16 th, u16 cms, u16 cmt, u16 masks, u16 maskt);
+
 extern s32 D_800A1EB0_main;
 extern s32 D_800A1EB4_main[4];
 extern s32 D_800A1EC4_main[4];
@@ -19,7 +22,7 @@ extern u8 D_800D2008_main;
 extern void *D_800D59F4_main;
 void func_8003521C_main(f32 (*m)[4], f64 x, f64 y, f64 angle);
 void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
-Gfx *func_800589F4_main(Gfx *gfx, HuSprite *sprite, void *arg2, Mtx *mtx, s32 arg4);
+Gfx *func_800589F4_main(Gfx *gfx, HuSprite *sprite, Vtx *vtx, Mtx *mtx, s32 arg4);
 
 extern f32 D_800BD810_main[8];
 s32 func_800575D8_main(f32 *quad);
@@ -317,7 +320,217 @@ void func_800579E4_main(Gfx **dl, HuSprite *sprite, s32 arg2) {
     *dl = gfx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprput", func_800589F4_main);
+Gfx *func_800589F4_main(Gfx *gfx, HuSprite *sprite, Vtx *vtx, Mtx *mtx, s32 arg4) {
+    HuSprite_Unk84_Unk00_Struct *cel;
+    f32 texS;
+    f32 stepT;
+    f32 sx;
+    f32 sy;
+    f32 y;
+    f32 dy;
+    f32 x0;
+    f32 x1;
+    f32 y0;
+    f32 rowH;
+    f32 texT;
+    s32 flipS;
+    s32 flipT;
+    s32 remaining;
+    s32 h;
+    s32 i;
+    s32 j;
+    s32 cms;
+    s32 cmt;
+    s32 masks;
+    s32 maskt;
+    Vtx *vbase;
+
+    texT = 0.0f;
+    texS = texT;
+    stepT = texT;
+    cel = &sprite->unk_84->unk00[sprite->unk_90];
+    sx = sprite->unk_18;
+    sy = sprite->unk_1C;
+    y = 0.0f;
+    vbase = NULL;
+    dy = 0.0f;
+    if (sprite->unk_24 & 0x2000) {
+        gDPSetCycleType(gfx++, G_CYC_2CYCLE);
+        gDPPipeSync(gfx++);
+        {
+            Gfx *g = gfx++;
+            g->words.w0 = 0xFC2527FF;
+            g->words.w1 = 0x1FFC9238;
+        }
+        gSPSetOtherMode(gfx++, G_SETOTHERMODE_L, G_MDSFT_RENDERMODE, 29, 0x0C1841C8);
+        gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, sprite->unk_2C);
+        D_800BD840_main *= 2;
+        D_800BD844_main >>= 1;
+    }
+    if ((sprite->unk_24 & 0x30000) == 0x30000) {
+        sprite->unk_30.f = (f32)(sprite->unk_40 - sprite->unk_3C) / (cel->unk04 * sx);
+        sprite->unk_34.f = (f32)(sprite->unk_42 - sprite->unk_3E) / (cel->unk06 * sy);
+    }
+    if (sprite->unk_24 & 0x04000000) {
+        gDPSetDepthSource(gfx++, G_ZS_PRIM);
+        gDPSetPrimDepth(gfx++, sprite->unk_44, 0);
+    }
+    if (D_800BD848_main != 0) {
+        D_800BD84C_main = D_800BD840_main + 1;
+    } else {
+        D_800BD84C_main = D_800BD840_main;
+    }
+    if (D_800BD850_main != 0) {
+        vbase = vtx;
+        flipS = 0;
+        if (sprite->unk_24 & 1) {
+            x0 = cel->unk04 * 63.999;
+            x1 = 0.0f;
+        } else {
+            x0 = 0.0f;
+            x1 = cel->unk04 * 63.999;
+            flipS = 1;
+        }
+        if (sprite->unk_24 & 2) {
+            if (sprite->unk_24 & 0x10000) {
+                y0 = (f32)(sprite->unk_3E - sprite->unk_42) / sprite->unk_34.f;
+            } else {
+                y0 = -cel->unk06;
+            }
+            flipT = -1;
+        } else {
+            y0 = 0.0f;
+            flipT = 1;
+        }
+        texT = 0.0f;
+        remaining = cel->unk06;
+        for (i = 0; i < D_800BD840_main + 2; i++) {
+            if (remaining < D_800BD844_main) {
+                h = remaining;
+            } else {
+                h = D_800BD844_main;
+            }
+            remaining -= D_800BD844_main;
+            if (sprite->unk_24 & 0x10000) {
+                vtx[0].v.ob[0] = 0;
+                vtx[1].v.ob[0] = (f32)(sprite->unk_40 - sprite->unk_3C) / sprite->unk_30.f;
+            } else {
+                vtx[0].v.ob[0] = -cel->unk04 * (sprite->unk_30.f - 1.0f) * (flipS ^ 1);
+                vtx[1].v.ob[0] = cel->unk04;
+            }
+            vtx[0].v.ob[1] = vtx[1].v.ob[1] = y0;
+            vtx[0].v.tc[0] = x0;
+            vtx[1].v.tc[0] = x1;
+            vtx[0].v.tc[1] = vtx[1].v.tc[1] = texT * 128.0f;
+            for (j = 0; j < 2; j++) {
+                vtx[j].v.ob[2] = -1;
+                vtx[j].v.cn[0] = 0;
+                vtx[j].v.cn[1] = 0;
+                vtx[j].v.cn[2] = 0;
+                vtx[j].v.cn[3] = 0xFF;
+            }
+            if ((sprite->unk_24 & 0xC0000) && sprite->unk_38 != 0) {
+                vtx[1].v.ob[0] = vtx[1].v.ob[0] * sprite->unk_30.f;
+                vtx[0].v.tc[0] = vtx[0].v.tc[0] * sprite->unk_30.f;
+                vtx[1].v.tc[0] = vtx[1].v.tc[0] * sprite->unk_30.f;
+            }
+            if ((sprite->unk_24 & 0x300000) && sprite->unk_3A != 0) {
+                vtx[0].v.ob[1] = vtx[0].v.ob[1] * sprite->unk_34.f;
+                vtx[1].v.ob[1] = vtx[1].v.ob[1] * sprite->unk_34.f;
+                vtx[0].v.tc[1] = vtx[0].v.tc[1] * sprite->unk_34.f;
+                vtx[1].v.tc[1] = vtx[1].v.tc[1] * sprite->unk_34.f;
+            }
+            if (sprite->unk_24 & 0x10000) {
+                if (flipT < 0) {
+                    y0 += (f32)(((sprite->unk_42 - sprite->unk_3E) * h) / D_800BD844_main) / sprite->unk_34.f;
+                } else {
+                    y0 += (f32)(((sprite->unk_3E - sprite->unk_42) * h) / D_800BD844_main) / sprite->unk_34.f;
+                }
+            } else {
+                y0 += -flipT * h;
+            }
+            vtx += 2;
+            texT += h;
+        }
+    } else {
+        if (sprite->unk_24 & 0x10000) {
+            x0 = sprite->unk_3C;
+            x1 = sprite->unk_40;
+            y0 = sprite->unk_3E;
+            sx = (f32)(sprite->unk_40 - sprite->unk_3C) / cel->unk04;
+            sy = (f32)(sprite->unk_42 - sprite->unk_3E) / cel->unk06;
+            rowH = (sprite->unk_42 - sprite->unk_3E) / D_800BD840_main;
+        } else {
+            x0 = sprite->unk_04 - cel->unk08 * sx;
+            x1 = x0 + cel->unk04 * sx;
+            y0 = sprite->unk_08 - cel->unk0A * sy;
+            rowH = D_800BD844_main * sy;
+        }
+        flipS = -1;
+        if (sprite->unk_24 & 1) {
+            texS = cel->unk04 - 1;
+        } else {
+            texS = 0.0f;
+            flipS = 1;
+        }
+        flipT = -1;
+        if (sprite->unk_24 & 2) {
+            y = y0 + rowH * (D_800BD840_main - 1) + D_800BD848_main * sy;
+            dy = -rowH;
+            texT = rowH / sy - 1.0f;
+        } else {
+            y = y0;
+            dy = rowH;
+            flipT = 1;
+            texT = 0.0f;
+        }
+        stepT = rowH / sy;
+    }
+    if (sprite->unk_24 & 0xC0000) {
+        masks = sprite->unk_38;
+        cms = (u32)sprite->unk_24 >> 18;
+        cms--;
+    } else {
+        masks = 0;
+        cms = 0;
+    }
+    if (sprite->unk_24 & 0x300000) {
+        maskt = sprite->unk_3A;
+        cmt = (u32)sprite->unk_24 >> 20;
+        cmt--;
+    } else {
+        maskt = 0;
+        cmt = 0;
+    }
+    remaining = cel->unk06;
+    for (i = 0; i < D_800BD84C_main; i++) {
+        if (remaining < D_800BD844_main) {
+            h = remaining;
+        } else {
+            h = D_800BD844_main;
+        }
+        remaining -= D_800BD844_main;
+        func_8005988C_main(&gfx, sprite, h, 0, i * D_800BD844_main, cel->unk04 - 1, i * D_800BD844_main + h - 1, cms,
+                           cmt, masks, maskt);
+        if (D_800BD850_main != 0) {
+            gSPVertex(gfx++, &vbase[i * 2], 4, 0);
+            gSP2Triangles(gfx++, 0, 2, 3, 0, 0, 3, 1, 0);
+        } else {
+            gSPScisTextureRectangle(gfx++, (s16)x0 << 2, (s16)y << 2, (s16)x1 << 2, (s16)(y + h * sy) << 2,
+                                    G_TX_RENDERTILE, (s16)texS << 5, (s16)texT << 5,
+                                    (s32)((f32)D_800BD83C_main / sx * 1024.0f * flipS),
+                                    (s32)(1.0f / sy * 1024.0f * flipT));
+            if (flipT < 0 && remaining < D_800BD844_main) {
+                dy = -(f32)remaining * sy;
+                stepT = remaining / sy;
+            }
+            texT += stepT;
+            y += dy;
+        }
+    }
+    gDPPipeSync(gfx++);
+    return gfx;
+}
 
 INCLUDE_ASM("asm/nonmatchings/sprput", func_8005988C_main);
 
