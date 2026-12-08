@@ -72,6 +72,20 @@ void func_80017CD0_main(Mtx *, f32, f32, f32);
 
 extern s16 D_8010FB70_bowser_toss;
 
+typedef struct BowserTossCamKey {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 unk_1C;
+    /* 0x20 */ f32 unk_20;
+} BowserTossCamKey; // sizeof 0x24
+
+typedef struct BowserTossCamTrack {
+    /* 0x00 */ BowserTossCamKey keys[2];
+    /* 0x48 */ char unk_48[0xC];
+} BowserTossCamTrack; // sizeof 0x54
+extern BowserTossCamTrack *D_8010FBA4_bowser_toss;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
 void func_80105C80_bowser_toss(omObjData *obj) {
@@ -277,7 +291,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010C570
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010CDB8_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010D080_bowser_toss);
+void func_8010D080_bowser_toss(s32 cam, s32 index) {
+    BowserTossCamTrack *track = &D_8010FBA4_bowser_toss[cam];
+    Vec *center = &CenterM[cam];
+    Vec *rot = &CRotM[cam];
+    BowserTossCamKey *key;
+
+    if (rot->x >= 360.0) {
+        rot->x -= 360.0;
+    } else if (rot->x < 0.0) {
+        rot->x += 360.0;
+    }
+    if (rot->y >= 360.0) {
+        rot->y -= 360.0;
+    } else if (rot->y < 0.0) {
+        rot->y += 360.0;
+    }
+    if (rot->z >= 360.0) {
+        rot->z -= 360.0;
+    } else if (rot->z < 0.0) {
+        rot->z += 360.0;
+    }
+    key = &track->keys[index];
+    key->center.x = center->x;
+    key->center.y = center->y;
+    key->center.z = center->z;
+    key->rot.x = rot->x;
+    key->rot.y = rot->y;
+    key->rot.z = rot->z;
+    key->zoom = CZoomM[cam];
+    key->unk_1C = key->unk_20 = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010D250_bowser_toss);
 
