@@ -49,7 +49,48 @@ void func_800717E0_main(ALSeq *seq, ALEvent *event) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/723E0", func_80071948_main);
+void func_80071948_main(ALSeq *seq, ALSeqMarker *m, u32 ticks) {
+    ALEvent evt;
+    u8 *savePtr;
+    u8 *lastPtr;
+    s32 saveTicks;
+    s32 lastTicks;
+    s16 saveStatus;
+    s16 lastStatus;
+
+    if (ticks == 0) {
+        m->curPtr = seq->trackStart;
+        m->lastStatus = 0;
+        m->lastTicks = 0;
+        m->curTicks = 0;
+        return;
+    }
+    savePtr = seq->curPtr;
+    saveStatus = seq->lastStatus;
+    saveTicks = seq->lastTicks;
+    seq->curPtr = seq->trackStart;
+    seq->lastStatus = 0;
+    seq->lastTicks = 0;
+    do {
+        lastPtr = seq->curPtr;
+        lastStatus = seq->lastStatus;
+        lastTicks = seq->lastTicks;
+        func_800717E0_main(seq, &evt);
+        if (evt.type == AL_SEQ_END_EVT) {
+            lastPtr = seq->curPtr;
+            lastStatus = seq->lastStatus;
+            lastTicks = seq->lastTicks;
+            break;
+        }
+    } while (seq->lastTicks < ticks);
+    m->curPtr = lastPtr;
+    m->lastStatus = lastStatus;
+    m->lastTicks = lastTicks;
+    m->curTicks = seq->lastTicks;
+    seq->curPtr = savePtr;
+    seq->lastStatus = saveStatus;
+    seq->lastTicks = saveTicks;
+}
 
 u8 func_80071A5C_main(ALSeq *seq) {
     return *seq->curPtr++;
