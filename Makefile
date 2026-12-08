@@ -237,6 +237,12 @@ build/src/89120.c.o: OPTFLAGS = -O2
 build/src/8D790.c.o: OPTFLAGS = -O2
 build/src/8D860.c.o: OPTFLAGS = -O2
 build/src/890B0.c.o: OPTFLAGS = -O2
+build/src/6E6B0.c.o: OPTFLAGS = -O2
+build/src/6E720.c.o: OPTFLAGS = -O2
+build/src/6E780.c.o: OPTFLAGS = -O2
+build/src/6E7E0.c.o: OPTFLAGS = -O2
+build/src/6E880.c.o: OPTFLAGS = -O2
+build/src/6E8E0.c.o: OPTFLAGS = -O2
 build/src/88CF0.c.o: CFLAGS = -G0 -mips3 -mgp32 -mfp32 -D_LANGUAGE_C -Wa,--force-n64align
 
 # Files that have scommon
