@@ -85,7 +85,37 @@ void func_80070FF0_main(N_ALSeqPlayer *seqp, N_ALVoice *voice, ALMicroTime delta
     alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, deltaTime);
 }
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_8007110C_main);
+s32 func_8007110C_main(N_ALSeqPlayer *seqp, N_ALVoice *voice, ALMicroTime killTime) {
+    ALLink *thisNode;
+    ALLink *nextNode;
+    N_ALEventListItem *thisItem;
+    ALMicroTime itemTime = 0;
+    s32 needsNoteKill = TRUE;
+
+    thisNode = seqp->evtq.allocList.next;
+    while (thisNode) {
+        nextNode = thisNode->next;
+        thisItem = (N_ALEventListItem *)thisNode;
+        itemTime += thisItem->delta;
+
+        if (thisItem->evt.type == AL_NOTE_END_EVT) {
+            if (thisItem->evt.msg.note.voice == voice) {
+                if (itemTime > killTime) {
+                    if ((N_ALEventListItem *)nextNode) {
+                        ((N_ALEventListItem *)nextNode)->delta += thisItem->delta;
+                    }
+                    alUnlink(thisNode);
+                    alLink(thisNode, &seqp->evtq.freeList);
+                } else {
+                    needsNoteKill = FALSE;
+                }
+                break;
+            }
+        }
+        thisNode = nextNode;
+    }
+    return needsNoteKill;
+}
 
 void func_800711BC_main(N_ALSeqPlayer *seqp, f32 tempo) {
     if (seqp->target) {
