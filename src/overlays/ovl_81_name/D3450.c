@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+SpaceData *MBDMasuGet(s16 spaceIdx);
 
 typedef struct UnkVecStruct2 {
     Vec unk_00;
@@ -129,8 +130,8 @@ void func_800EB740_name_81(s16 playerIdx, Vec *arg1) {
     func_800EB708_name_81(&playerObj->coords, arg1, &playerObj->rot);
 }
 
-void func_800EB780_name_81(s32 arg0, s16 arg1) {
-    func_800EB708_name_81(arg0 + 0xC, MBDMasuGet(arg1) + 8, arg0 + 0x18);
+void func_800EB780_name_81(Object *obj, s16 spaceIdx) {
+    func_800EB708_name_81(&obj->coords, &MBDMasuGet(spaceIdx)->coords, &obj->rot);
 }
 
 void func_800EB7BC_name_81(Vec *out) {
@@ -261,7 +262,14 @@ Process *func_800EBD1C_name_81(Vec *arg0, Vec *arg1, Vec *arg2, s32 arg3) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBDDC_name_81);
+void func_800EBDDC_name_81(s16 playerNo, s32 arg1, s16 masuAbsIndex) {
+    GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
+    Vec sp10;
+
+    HuVecSubtract(&sp10, &MBDMasuGet(masuAbsIndex)->coords, &player->player_obj->coords);
+    func_800D7828_name_81(&sp10);
+    func_800EBC60_name_81(&player->player_obj->rot, &sp10, &player->player_obj->rot, arg1);
+}
 
 void func_800EBE60_name_81(omObjData *obj) {
     UnkProcess *temp_s0 = HuPrcCurrentGet()->user_data;
