@@ -41,7 +41,9 @@ typedef struct MP3AudioInitConfig {
 
 typedef struct MP3AudioCommandEntry {
     void *commandList;
-    u8 padding04[0x4C];
+    s16 samples;
+    u8 padding06[2];
+    MP3AudioTask task;
     s16 pendingCount;
     u8 padding52[2];
     struct MP3AudioCommandEntry *self;
@@ -212,7 +214,7 @@ void func_8000870C_main(str800D5298 *arg0) {
     func_80008CC0_main((void *)arg0->unk64, 1);
 }
 
-s32 func_8000889C_main(MP3AudioCommandEntry *entry, s32 frame);
+s32 func_8000889C_main(MP3AudioCommandEntry *entry, MP3AudioCommandEntry *prev);
 void func_800023B4_main(void);
 void func_80002528_main(void);
 void func_80006E30_main(void);
@@ -220,14 +222,14 @@ void func_80006FC4_main(void);
 
 typedef struct MP3AudioFrameMsg {
     s32 unk0;
-    s32 frame;
+    MP3AudioCommandEntry *frame;
 } MP3AudioFrameMsg;
 
 void func_80008750_main(void *arg) {
     OSMesg msg;
     MP3AudioFrameMsg *frameMsg;
     s32 done = 0;
-    s32 frame = 0;
+    MP3AudioCommandEntry *frame = NULL;
 
     while (!done) {
         osRecvMesg(&D_800AB9A0_main.queue, &msg, OS_MESG_BLOCK);
@@ -254,9 +256,42 @@ void func_80008750_main(void *arg) {
     func_8006B764_main(&D_800ABA10_main);
 }
 
-INCLUDE_ASM("asm/nonmatchings/8F20", func_8000889C_main);
+extern u16 D_800ABA8E_main;
+extern u16 D_800ABA96_main;
+void func_80008BAC_main(void);
+void func_80008D28_main(MP3AudioTask *audioTask, OSMesg message, u32 commandEnd);
+Acmd *func_8006BA3C_main(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);
 
-void func_800089D8_main(s32 frame) {
+s32 func_8000889C_main(MP3AudioCommandEntry *entry, MP3AudioCommandEntry *prev) {
+    s32 cmdLen;
+    s32 remaining;
+    s16 *outBuf;
+    Acmd *cmdEnd;
+
+    remaining = osAiGetLength() >> 2;
+    func_80008BAC_main();
+    outBuf = (s16 *)osVirtualToPhysical(entry->commandList);
+    if (prev != NULL) {
+        osAiSetNextBuffer(prev->commandList, prev->samples << 2);
+    }
+    if ((s32)D_800ABA98_main + 0xB8 < remaining && D_800ABE3C_main != 0) {
+        entry->samples = D_800ABA8E_main;
+        D_800ABE3C_main = 0;
+    } else {
+        entry->samples = D_800ABA96_main;
+        D_800ABE3C_main = 1;
+    }
+    cmdEnd = func_8006BA3C_main(D_800AB7D8_main[D_800ABA88_main], &cmdLen, outBuf, entry->samples);
+    if (cmdLen == 0) {
+        return 0;
+    }
+    func_80008D28_main(&entry->task, &entry->pendingCount, (u32)cmdEnd);
+    osSendMesg(D_800AB7D0_main, &entry->task, OS_MESG_BLOCK);
+    D_800ABA88_main ^= 1;
+    return 1;
+}
+
+void func_800089D8_main(MP3AudioCommandEntry *frame) {
 }
 
 u32 func_800089E0_main(u32 inputRomAddress, u32 requestSize) {
