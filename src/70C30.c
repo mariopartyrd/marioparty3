@@ -181,7 +181,24 @@ ALPan func_800713F4_main(N_ALVoiceState *vs, N_ALSeqPlayer *seqp) {
     return (ALPan)tmp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/70C30", func_80071438_main);
+void func_800715C8_main(N_ALSeqPlayer *seqp, ALInstrument *inst, s32 chan);
+
+void func_80071438_main(N_ALSeqPlayer *seqp, ALBank *b) {
+    s32 i;
+    ALInstrument *inst = 0;
+
+    for (i = 0; !inst; i++) {
+        inst = b->instArray[i];
+    }
+    for (i = 0; i < seqp->maxChannels; i++) {
+        func_80071548_main(seqp, i);
+        func_800715C8_main(seqp, inst, i);
+    }
+    if (b->percussion) {
+        func_80071548_main(seqp, i);
+        func_800715C8_main(seqp, b->percussion, 9);
+    }
+}
 
 void func_800714E4_main(N_ALSeqPlayer *seqp) {
     int i;
