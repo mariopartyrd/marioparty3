@@ -7,11 +7,12 @@ void *HuMemAllocTag(s32 size, s16 tag);
 typedef struct Hu3DAnim {
     /* 0x00 */ s32 unk00;
     /* 0x04 */ s32 unk04;
-    /* 0x08 */ char unk08[8];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
     /* 0x10 */ void *unk10;
-    /* 0x14 */ void *unk14;
-    /* 0x18 */ void *unk18;
-    /* 0x1C */ void *unk1C;
+    /* 0x14 */ s16 *unk14;
+    /* 0x18 */ s16 *unk18;
+    /* 0x1C */ s16 *unk1C;
     /* 0x20 */ void *unk20;
 } Hu3DAnim; // size: 0x24
 
@@ -156,6 +157,7 @@ void func_80017D24_main(f32 (*)[4], f32, f32, f32);
 void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
 void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 void func_8007DE20_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+void func_80024DF0_main(HmfData *, s16, Mtx *, Mtx *);
 
 void func_8002087C_main(HmfModel *model, f32 (*mf)[4]) {
     f32 tmp[4][4];
@@ -188,7 +190,76 @@ void func_8002087C_main(HmfModel *model, f32 (*mf)[4]) {
     guMtxF2L(mf, &MTXBuf[MTXBufNum]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_80020B48_main);
+typedef struct UnkCam20A20 {
+    /* 0x00 */ f32 rot;
+    /* 0x04 */ f32 x;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ s32 range[2];
+} UnkCam20A20;
+
+void func_80019668_main(HmfModel *);
+
+void func_80020B48_main(UnkCam20A20 *cam, HmfModel *model) {
+    f32 mf[4][4];
+    f32 ident[4][4];
+    s32 *range;
+    s16 id;
+    s32 x;
+    s32 z;
+    s32 x0;
+    s32 x1;
+    s32 z0;
+    s32 z1;
+    s32 idx;
+    s32 n;
+
+    range = cam->range;
+    model->hmf->unkD0 = (s32)model->unkB4;
+    if (model->unkB4 != NULL) {
+        func_80019668_main(model->unkB4);
+    }
+    id = model->unk10;
+    func_8002087C_main(model, mf);
+    guMtxIdentF(ident);
+    x = (D_800D1104_main[id].unk00 * D_800D1104_main[id].unk08 / 2.0f + cam->x + model->pos.x - sindf(cam->rot) * 2.0f * D_800D1104_main[id].unk08) / D_800D1104_main[id].unk08;
+    x = abs(x);
+    z = (D_800D1104_main[id].unk04 * D_800D1104_main[id].unk0C / 2.0f + cam->z + model->pos.z - cosdf(cam->rot) * 2.0f * D_800D1104_main[id].unk0C) / D_800D1104_main[id].unk0C;
+    z = abs(z);
+    x0 = x - range[0];
+    x1 = x + range[0] + 1;
+    z0 = z - range[1];
+    z1 = z + range[1] + 1;
+    if (x0 < 0) {
+        x0 = 0;
+    }
+    if (z0 < 0) {
+        z0 = 0;
+    }
+    if (D_800D1104_main[id].unk00 < x1) {
+        x1 = D_800D1104_main[id].unk00;
+    }
+    if (D_800D1104_main[id].unk04 < z1) {
+        z1 = D_800D1104_main[id].unk04;
+    }
+    for (z = z0; z < z1; z++) {
+        for (x = x0; x < x1; x++) {
+            idx = z * D_800D1104_main[id].unk00 + x;
+            n = D_800D1104_main[id].unk14[idx];
+            if (n != -1) {
+                func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+            }
+            n = D_800D1104_main[id].unk18[idx];
+            if (n != -1) {
+                func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+            }
+            n = D_800D1104_main[id].unk1C[idx];
+            if (n != -1) {
+                func_80024DF0_main(model->hmf, n, (Mtx *)&MTXBuf[MTXBufNum], (Mtx *)mf);
+            }
+        }
+    }
+    MTXBufNum++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/20A20", func_80020E94_main);
 
