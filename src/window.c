@@ -1396,7 +1396,78 @@ void func_80061388_main(s16 winId) {
     func_800600C0_main(winId, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_800615B8_main);
+extern u8 D_800D2008_main;
+
+void func_800615B8_main(s16 winId, s32 open) {
+    u8 *bufs[3];
+    HuSprite *sprite;
+    TextWindow *win;
+    u8 *src;
+    u8 *pal;
+    u8 *dst;
+    u8 clear;
+    s16 i;
+    s16 x;
+    s16 y;
+    s16 dx;
+    s16 dy;
+    s16 steps;
+    f32 r;
+
+    win = &D_800CC69C_main[winId];
+    i = 0;
+    sprite = HuSprGet(win->unk_6C, win->unk274);
+    src = sprite->unk_84->unk00->unk00;
+    for (i = 0; i < 3; i++) {
+        bufs[i] = HuMemAllocTag(0x640, 0x7918);
+        memset(bufs[i], 0, 0x640);
+    }
+    pal = sprite->unk_84->unk0C;
+    pal++;
+    for (clear = 0; clear < sprite->unk_84->unk1A; clear++, pal += 2) {
+        if (!(*pal & 1)) {
+            break;
+        }
+    }
+    if (open) {
+        steps = 6;
+    } else {
+        steps = 3;
+    }
+    for (i = 1; i <= steps; i++) {
+        pal = src;
+        dst = bufs[D_800D2008_main];
+        r = HuSqrtf(1800.0f) * (1.0f - cosdf(90.0f / steps * i));
+        for (y = 0; y < 40; y++) {
+            for (x = 0; x < 40; x++) {
+                if (open) {
+                    dx = x - 10;
+                    dy = y - 10;
+                    if (dx * dx + dy * dy < r * r) {
+                        *dst = (pal + y * 40)[x];
+                    } else {
+                        *dst = clear;
+                    }
+                } else {
+                    dx = x - 30;
+                    dy = y - 30;
+                    if (dx * dx + dy * dy < r * r) {
+                        *dst = clear;
+                    } else {
+                        *dst = (pal + y * 40)[x];
+                    }
+                }
+                dst++;
+            }
+        }
+        sprite->unk_84->unk00->unk00 = bufs[D_800D2008_main];
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 3; i++) {
+        func_80019C00_main(bufs[i]);
+    }
+    sprite->unk_84->unk00->unk00 = src;
+}
 
 void func_80061934_main(s16 winId, s16 arg1) {
     s16 temp_v0;
