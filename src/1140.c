@@ -359,7 +359,35 @@ s16 func_80000FC4_main(void) {
     return func_80000E9C_main()->unk74;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000FE4_main);
+void func_80000FE4_main(s32 arg0, s32 arg1, s32 arg2, s32 chunk) {
+    OSIoMesg mb;
+    s32 n;
+    s32 dev = arg1;
+    s32 dram = arg0;
+    s32 size = arg2;
+
+    if (chunk == 0) {
+        chunk = size;
+    }
+    chunk += chunk & 1;
+    while (size != 0) {
+        n = size;
+        if (chunk < size) {
+            n = chunk;
+        }
+        mb.hdr.pri = OS_MESG_PRI_NORMAL;
+        mb.hdr.retQueue = &D_800A9718_main;
+        mb.dramAddr = (void *)dram;
+        mb.devAddr = dev;
+        mb.size = n;
+        osInvalDCache((void *)dram, n);
+        osEPiStartDma(D_800A97A8_main, &mb, OS_READ);
+        osRecvMesg(&D_800A9718_main, NULL, OS_MESG_BLOCK);
+        dev += n;
+        size -= n;
+        dram += n;
+    }
+}
 
 void *func_800010B8_main(s32 arg0) {
     void *p = func_80077290_main(0, 0, &D_800A9730_main, 1, arg0);
