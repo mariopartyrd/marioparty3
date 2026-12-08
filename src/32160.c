@@ -41,7 +41,7 @@ typedef struct UnkStruct_800D408C {
     /* 0x02 */ s16 unk02;
     /* 0x04 */ u16 unk04;
     /* 0x06 */ s16 unk06;
-    /* 0x08 */ u16 unk08;
+    /* 0x08 */ s16 unk08;
     /* 0x0A */ char unk0A[2];
     /* 0x0C */ UnkStruct_800D408C_Tex *unk0C;
     /* 0x10 */ UnkStruct_800D408C_Entry *unk10;
@@ -608,7 +608,15 @@ void func_80033354_main(s16 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_800333B0_main);
+void func_800333B0_main(s16 arg0) {
+    if (D_800D408C_main[arg0].unk0C != NULL) {
+        D_800D408C_main[arg0].unk08--;
+        if (D_800D408C_main[arg0].unk08 == 0) {
+            func_80019C68_main(arg0 + 20000);
+            D_800D408C_main[arg0].unk0C = NULL;
+        }
+    }
+}
 
 void func_80033430_main(s16 arg0) {
     func_80033354_main(arg0);
