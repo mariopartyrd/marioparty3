@@ -1,4 +1,25 @@
 #include "common.h"
+typedef struct HlsCamera {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+} HlsCamera; // size 0x18
+
+extern u16 D_8010C0E8_hand_line_sinker;
+extern s8 D_8010BF06_hand_line_sinker;
+extern u8 D_8010BF18_hand_line_sinker[];
+extern s32 D_8010BF28_hand_line_sinker[];
+extern HlsCamera D_8010C110_hand_line_sinker[];
+extern omObjData *D_8010C190_hand_line_sinker;
+void func_80108C5C_hand_line_sinker(omObjData *);
+void func_80108F44_hand_line_sinker(omObjData *);
+void func_80109584_hand_line_sinker(omObjData *);
+void func_8000CFD8_main(s16, s32);
+void func_8010B5EC_hand_line_sinker(void *, HlsCamera *, s32);
+
 extern omObjData *D_8010C0FC_hand_line_sinker;
 
 void func_80106100_hand_line_sinker(omObjData *, s32);
@@ -6,7 +27,7 @@ void func_80106100_hand_line_sinker(omObjData *, s32);
 extern s16 D_8010C0EC_hand_line_sinker;
 extern s16 D_8010C0F0_hand_line_sinker;
 extern s32 D_8010C0F4_hand_line_sinker;
-extern s32 D_8010C0F8_hand_line_sinker;
+extern omObjData *D_8010C0F8_hand_line_sinker;
 extern s16 D_8010C10C_hand_line_sinker;
 void func_80105D28_hand_line_sinker(omObjData *);
 
@@ -73,7 +94,7 @@ typedef struct HlsLineData {
     /* 0x1B0 */ f32 unk1B0;
     /* 0x1B4 */ f32 unk1B4;
     /* 0x1B8 */ s32 unk1B8;
-    /* 0x1BC */ s32 unk1BC;
+    /* 0x1BC */ f32 unk1BC;
     /* 0x1C0 */ s16 unk1C0;
     /* 0x1C2 */ char unk1C2[6];
     /* 0x1C8 */ s16 unk1C8;
@@ -93,7 +114,10 @@ typedef struct HlsData {
     /* 0x14 */ omObjData *line;
     /* 0x18 */ char unk18[4];
     /* 0x1C */ s32 unk1C;
-    /* 0x20 */ char unk20[0x20];
+    /* 0x20 */ char unk20[8];
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ s16 unk2C;
+    /* 0x2E */ char unk2E[0x12];
     /* 0x40 */ s32 unk40;
 } HlsData;
 
@@ -345,7 +369,194 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80109584_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80109B9C_hand_line_sinker);
+void func_80109B9C_hand_line_sinker(omObjData *obj) {
+    Vec pos;
+    f32 lo[2];
+    f32 hi[2];
+    HlsData *data;
+    omObjData *line;
+    HlsLineData *lw;
+    omObjData *o;
+    s32 i;
+    s32 n;
+    s16 id;
+    f32 f;
+    f32 a;
+
+    data = D_8010C0FC_hand_line_sinker->data;
+    line = data->line;
+    lw = NULL;
+    if (line != NULL) {
+        lw = line->data;
+    }
+    switch (obj->work[1]) {
+        case 0:
+            if (line != NULL) {
+                if (lw != NULL) {
+                    lw->unk1BC = -0.5f;
+                }
+                obj->work[1] = 1;
+            } else {
+                obj->work[1] = 2;
+            }
+            break;
+        case 1:
+            n = 0;
+            if (D_8010C0FC_hand_line_sinker->work[0] == 0) {
+                for (i = 0; i < 3; i++) {
+                    o = D_8010C100_hand_line_sinker[i];
+                    if (o->work[0] == 0 || o->work[0] == 4 || o->work[0] == 2) {
+                        n++;
+                    }
+                }
+                if (n == 3) {
+                    if ((u16)D_8010C10C_hand_line_sinker == n) {
+                        omDelObj(obj);
+                        D_8010C0F8_hand_line_sinker = omAddObj(4, 0, 0, -1, func_80109584_hand_line_sinker);
+                        D_8010C0F8_hand_line_sinker->work[1] = 0;
+                    } else {
+                        obj->work[1] = 2;
+                    }
+                }
+            }
+            break;
+        case 2:
+            D_8010C0E8_hand_line_sinker = 3;
+            for (i = 0; i < 3; i++) {
+                o = D_8010C100_hand_line_sinker[i];
+                o->work[3] = 1;
+                if (o->work[0] == 2 || o->work[0] == 4) {
+                    continue;
+                }
+                if (HuSqrtf(o->trans.x * o->trans.x + o->trans.z * o->trans.z) < 300.0f) {
+                    continue;
+                }
+                o->work[3] = 0;
+                D_8010C0E8_hand_line_sinker--;
+            }
+            if (D_8010C0E8_hand_line_sinker < 3) {
+                obj->work[1] = 3;
+                for (i = 0; i < 3; i++) {
+                    o = D_8010C100_hand_line_sinker[i];
+                    if (o->work[0] == 2 || o->work[0] == 4) {
+                    } else {
+                        o->func = func_80108F44_hand_line_sinker;
+                    }
+                }
+            } else {
+                obj->work[1] = 4;
+            }
+            break;
+        case 3:
+            n = 3;
+            for (i = 0; i < 3; i++) {
+                o = D_8010C100_hand_line_sinker[i];
+                o->work[3] = 1;
+            }
+            if (n == 3) {
+                obj->work[1] = 4;
+            }
+            break;
+        case 4:
+            func_8001C258_main(D_8010C0FC_hand_line_sinker->model[1], 0x4000, 0);
+            func_8001C258_main(D_8010C0FC_hand_line_sinker->model[3], 0x4000, 0);
+            func_8001C258_main(D_8010C0FC_hand_line_sinker->model[2], 0x4000, 0);
+            func_8001C258_main(D_8010C0FC_hand_line_sinker->model[1], 4, 4);
+            func_8001C258_main(D_8010C0FC_hand_line_sinker->model[3], 4, 4);
+            for (i = 0; i < 6; i++) {
+                f = i * 17.0f;
+                pos.y = 240.0f - f;
+                pos.x = sindf(D_8010C0FC_hand_line_sinker->rot.y - 6.0f + (u8)(rand8() % 13) - 6.0f) * (140.0f - f) +
+                        D_8010C0FC_hand_line_sinker->trans.x;
+                pos.z = cosdf(D_8010C0FC_hand_line_sinker->rot.y - 6.0f + (u8)(rand8() % 13) - 6.0f) * (140.0f - f) +
+                        D_8010C0FC_hand_line_sinker->trans.z;
+                id = func_8000CED8_main(0x85, 0x2A9);
+                func_8000CFA4_main(id, pos.x, pos.y, pos.z);
+                func_8000CFD8_main(id, 0x10);
+            }
+            obj->work[1] = 5;
+            func_8001C624_main(D_8010C0FC_hand_line_sinker->model[0],
+                               HmfModelData[D_8010C0FC_hand_line_sinker->motion[10]].unk02, 0, 6, 2);
+            break;
+        case 5:
+            a = -D_8010C0FC_hand_line_sinker->rot.y;
+            if (a < 0.0f) {
+                a += 360.0f;
+            }
+            if (a < 180.0f) {
+                if (a > 5.0f) {
+                    D_8010C0FC_hand_line_sinker->rot.y += 5.0f;
+                } else {
+                    D_8010C0FC_hand_line_sinker->rot.y += a;
+                }
+            } else {
+                if (360.0f - a > 5.0f) {
+                    D_8010C0FC_hand_line_sinker->rot.y -= 5.0f;
+                } else {
+                    D_8010C0FC_hand_line_sinker->rot.y -= 360.0f - a;
+                }
+            }
+            if (D_8010C0FC_hand_line_sinker->rot.y >= 360.0f) {
+                D_8010C0FC_hand_line_sinker->rot.y -= 360.0f;
+            }
+            if (D_8010C0FC_hand_line_sinker->rot.y < 0.0f) {
+                D_8010C0FC_hand_line_sinker->rot.y += 360.0f;
+            }
+            if (fabs(D_8010C0FC_hand_line_sinker->rot.y) < 0.0001f) {
+                HuAudFXPlay(GwPlayer[data->player].chr + 0x287);
+                func_8001C624_main(D_8010C0FC_hand_line_sinker->model[0],
+                                   HmfModelData[D_8010C0FC_hand_line_sinker->motion[13]].unk02, 0, 6, 0);
+                obj->work[1] = 6;
+            }
+            break;
+        case 6:
+            if (D_800CCF58_main[HmfModelData[D_8010C0FC_hand_line_sinker->model[0]].unk02].unk02 <= HmfModelData[D_8010C0FC_hand_line_sinker->model[0]].unk40) {
+                lo[1] = lo[0] = 10000.0f;
+                hi[1] = hi[0] = -10000.0f;
+                for (i = 0; i < 3; i++) {
+                    o = D_8010C100_hand_line_sinker[i];
+                    data = o->data;
+                    D_8010BF18_hand_line_sinker[i] = data->player;
+                    GwPlayer[data->player].bonusCoin = 10;
+                    if (o->work[0] == 2 || o->work[0] == 4) {
+                        continue;
+                    }
+                    {
+                        data->unk28 = 60.0f;
+                        data->unk2C = 0;
+                        func_8004ACE0_main(0x28F, data->player);
+                        o->func = func_80108C5C_hand_line_sinker;
+                        o->work[0] = 5;
+                        if (o->trans.x < lo[0]) {
+                            lo[0] = o->trans.x;
+                        }
+                        if (o->trans.z < lo[1]) {
+                            lo[1] = o->trans.z;
+                        }
+                        if (o->trans.x > hi[0]) {
+                            hi[0] = o->trans.x;
+                        }
+                        if (o->trans.z > hi[1]) {
+                            hi[1] = o->trans.z;
+                        }
+                    }
+                }
+                D_8010C110_hand_line_sinker[0].unk0 = (lo[0] + hi[0]) / 2.0f;
+                D_8010C110_hand_line_sinker[0].unk8 = (lo[1] + hi[1]) / 2.0f;
+                D_8010C110_hand_line_sinker[0].unkC = 318.0f;
+                if (D_8010C110_hand_line_sinker[0].unk8 > 0.0f) {
+                    D_8010C110_hand_line_sinker[0].unkC = 318.0f - D_8010C110_hand_line_sinker[0].unk8 / 730.0f * 20.0f;
+                }
+                D_8010C110_hand_line_sinker[1].unk0 = 1700.0f;
+                func_8010B5EC_hand_line_sinker(D_8010BF28_hand_line_sinker, D_8010C110_hand_line_sinker, 16);
+                D_8010C190_hand_line_sinker->work[1] = 1;
+                D_8010C190_hand_line_sinker->work[2] = 1;
+                D_8010BF06_hand_line_sinker = 2;
+                obj->work[0] = 1;
+            }
+            break;
+    }
+}
 
 omObjData *func_8010A554_hand_line_sinker(void) {
     f32 nearest = 100000.0f;
