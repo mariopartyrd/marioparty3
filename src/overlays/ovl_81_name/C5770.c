@@ -1,4 +1,25 @@
 #include "common.h"
+extern u8 D_80100E84_name_81[];
+extern u8 D_80100E88_name_81[];
+extern u8 D_80100ECC_name_81[];
+extern u8 D_80100ED0_name_81[];
+extern u8 D_80100ED4_name_81[];
+extern u8 D_80100ED8_name_81[];
+extern s8 D_80100EDC_name_81[];
+extern s32 D_80100EE4_name_81[];
+extern s32 D_80100F3C_name_81;
+extern s32 D_80100F40_name_81;
+extern u16 D_80102B74_name_81;
+extern s8 D_80102BA8_name_81[];
+extern s8 D_80102BAD_name_81;
+extern s8 D_80102BAE_name_81;
+extern s8 D_800CC3E0_main[];
+s32 func_800E1824_name_81(s32, s32, s32);
+void func_800E1854_name_81(s32);
+s32 func_800F37B8_name_81(s32);
+void func_800FFAE0_name_81(s16, s16);
+void func_800DF210_name_81(void);
+void func_800DF49C_name_81(void);
 
 extern omObjData *D_80102BA4_name_81;
 extern u32 D_800D2094_main;
@@ -21,7 +42,10 @@ void func_800E0E70_name_81(s32, s32, s32, s32);
 
 typedef struct NameDF1B0Entry {
     /* 0x00 */ s16 id;
-    /* 0x02 */ char unk02[8];
+    /* 0x02 */ s16 x;
+    /* 0x04 */ s16 y;
+    /* 0x06 */ s16 w;
+    /* 0x08 */ s16 h;
 } NameDF1B0Entry; // sizeof 0xA
 extern NameDF1B0Entry D_80102B70_name_81[5];
 extern s16 D_80102BB0_name_81;
@@ -42,7 +66,210 @@ void func_800DD9A0_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DD9EC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DE4D0_name_81);
+typedef struct NameRecentMg {
+    s16 unk_00;
+    char unk_02[6];
+    s8 recent[4][10];
+} NameRecentMg;
+extern NameRecentMg D_800CC4A0_main;
+
+void func_800DE4D0_name_81(omObjData *arg0) {
+    NameDF1B0Entry *entry;
+    s32 i;
+    s32 r;
+    s16 new_var;
+
+    switch (arg0->work[0]) {
+        case 3:
+            break;
+        case 0:
+            if (arg0->work[1] == 0) {
+                arg0->scale.y += 0.25f;
+                if (arg0->scale.y > 1.0f) {
+                    arg0->scale.y = 1.0f;
+                }
+                for (i = 0; i < D_80100E84_name_81[D_80102BAD_name_81]; i++) {
+                    new_var = 0xE0;
+                    entry = &D_80102B70_name_81[i];
+                    func_8005BA90_main(entry->id, (entry->x + (entry->w / 2)), (entry->y + ((entry->h / 2) - new_var)));
+                    func_8005BB18_main(entry->id, 0.0f, arg0->scale.y);
+                }
+                new_var = 0xE0;
+                func_80054904_main(D_80102BB0_name_81, 0, 0xA0, (D_80102B74_name_81 + (D_80100ECC_name_81[D_80102BAD_name_81] - new_var)));
+                HuSprScaleSet(D_80102BB0_name_81, 0, sindf(arg0->scale.x), arg0->scale.y);
+                if (arg0->scale.y >= 1.0f) {
+                    arg0->work[0] = 4;
+                    arg0->work[1] = 0;
+                }
+            } else {
+                arg0->work[1] -= 1;
+            }
+            break;
+        case 4:
+            if (arg0->work[1] != 0) {
+                arg0->work[1] -= 1;
+                break;
+            }
+            arg0->scale.x += 30.0f;
+            if (arg0->scale.x > 90.0f) {
+                arg0->scale.x = 90.0f;
+            }
+            for (i = 0; i < D_80100E84_name_81[D_80102BAD_name_81]; i++) {
+                new_var = 0xE0;
+                entry = &D_80102B70_name_81[i];
+                func_8005BA90_main(entry->id, (entry->x + (entry->w / 2)), (entry->y + ((entry->h / 2) - new_var)));
+                func_8005BB18_main(entry->id, sindf(arg0->scale.x), arg0->scale.y);
+            }
+            new_var = 0xE0;
+            func_80054904_main(D_80102BB0_name_81, 0, 0xA0, (D_80102B74_name_81 + (D_80100ECC_name_81[D_80102BAD_name_81] - new_var)));
+            HuSprScaleSet(D_80102BB0_name_81, 0, sindf(arg0->scale.x), arg0->scale.y);
+            if (arg0->scale.x >= 90.0f) {
+                func_800DD9A0_name_81();
+                arg0->work[0] = 1;
+                arg0->scale.x = 1.0f;
+                arg0->scale.z = -1.0f;
+                arg0->scale.y = 0.0f;
+                arg0->work[1] = 0;
+                arg0->work[2] = func_800EFE20_name_81((f32)D_80100E84_name_81[D_80102BAD_name_81]);
+                arg0->work[3] = 0;
+                func_800DF49C_name_81();
+                D_80100F40_name_81 = func_800E1824_name_81(1, 0xC0, 1);
+                D_80100F3C_name_81 = 0;
+            }
+            break;
+        case 1:
+            arg0->scale.z += arg0->scale.x;
+            if (arg0->scale.z >= 1.0f) {
+                if ((arg0->work[3] != 0) && (arg0->scale.x <= 0.08f)) {
+                    arg0->work[3]--;
+                }
+                arg0->scale.z -= 1.0f;
+                if (arg0->scale.y >= 0.0f) {
+                    arg0->work[1]++;
+                    arg0->work[1] = arg0->work[1] % D_80100E84_name_81[D_80102BAD_name_81];
+                } else {
+                    arg0->work[1]--;
+                    if (arg0->work[1] >= 0x80U) {
+                        arg0->work[1] = D_80100E84_name_81[D_80102BAD_name_81] - 1;
+                    }
+                }
+                func_800DD9A0_name_81();
+            }
+            for (i = 0; i < D_80100E84_name_81[D_80102BAD_name_81]; i++) {
+                entry = &D_80102B70_name_81[i];
+                if (i == arg0->work[1]) {
+                    func_8005FBF8_main(entry->id, 0, 0xC8, 0);
+                    func_8005BEE0_main(entry->id, 0x100);
+                    func_8005BE30_main(entry->id, 0x2328);
+                } else {
+                    func_8005FBF8_main(entry->id, 0x40, 0x40, 0x80);
+                    func_8005BEE0_main(entry->id, 0);
+                    func_8005BE30_main(entry->id, 0x2710);
+                }
+            }
+            if (D_80100F3C_name_81 == 0) {
+                if (func_800F37B8_name_81(GwSystem.current_player_index) != 0) {
+                    D_80100F3C_name_81 = 1;
+                } else if (D_800C9520_main[GwPlayer[GwSystem.current_player_index].pad] & 0x8000) {
+                    D_80100F3C_name_81 = 1;
+                }
+            } else {
+                if ((arg0->work[1] == arg0->work[2]) || (arg0->scale.x < 1.0f)) {
+                    arg0->scale.x -= 0.02;
+                }
+                if (arg0->scale.x <= 0.08f) {
+                    arg0->scale.x = 0.08f;
+                    if ((arg0->work[1] == arg0->work[2]) && (arg0->work[3] == 0) && ((arg0->scale.z + 0.08f) >= 1.0f)) {
+                        if (arg0->scale.y != 0.0f) {
+                        stop:
+                            HuAudFXPlay(0x105);
+                            switch (D_80102BA8_name_81[arg0->work[2]]) {
+                                case 1:
+                                case 6:
+                                    func_800FFAE0_name_81(-1, 4);
+                                    break;
+                                case 2:
+                                case 5:
+                                case 7:
+                                case 8:
+                                    func_800FFAE0_name_81(-1, 2);
+                                    break;
+                                case 9:
+                                    func_800FFAE0_name_81(-1, 1);
+                                    break;
+                                case 10:
+                                    func_800FFAE0_name_81(-1, 3);
+                                    break;
+                            }
+                            arg0->work[0] = 2;
+                            arg0->work[3] = 0x3C;
+                            func_8005D2D4_main(D_80102B70_name_81[arg0->work[1]].id);
+                            func_8005D294_main(D_80102B70_name_81[arg0->work[1]].id);
+                            func_8005B43C_main(D_80102B70_name_81[arg0->work[1]].id,
+                                               D_80100EE4_name_81[D_80102BAD_name_81] + D_80102BA8_name_81[arg0->work[1]] - 1, -2, 4);
+                            func_8005C02C_main(D_80102B70_name_81[arg0->work[1]].id, 1);
+                            func_8005C154_main(D_80102B70_name_81[arg0->work[1]].id, 0xA0, 0xA0, 0xA0);
+                            func_8005FBF8_main(D_80102B70_name_81[arg0->work[1]].id, 0xFE, 0xFF, 0xD0);
+                            func_8005BDFC_main(D_80102B70_name_81[arg0->work[1]].id, 0);
+                        } else {
+                            r = func_800EFE20_name_81(100.0f);
+                            if (r < 15) {
+                                goto stop;
+                            }
+                            if (r < 65) {
+                                arg0->scale.y = 1.0f;
+                                arg0->work[2]++;
+                                arg0->work[2] = arg0->work[2] % D_80100E84_name_81[D_80102BAD_name_81];
+                            } else if (r < 85) {
+                                arg0->scale.y = 1.0f;
+                                arg0->work[2] += 2;
+                                arg0->work[2] = arg0->work[2] % D_80100E84_name_81[D_80102BAD_name_81];
+                            } else {
+                                if (r < 95) {
+                                    arg0->scale.y = -1.0f;
+                                } else {
+                                    arg0->scale.y = -1.0f;
+                                    arg0->work[2]--;
+                                    if (arg0->work[2] >= 0x80U) {
+                                        arg0->work[2] = D_80100E84_name_81[D_80102BAD_name_81] - 1;
+                                    }
+                                }
+                                arg0->work[2]--;
+                                if (arg0->work[2] >= 0x80U) {
+                                    arg0->work[2] = D_80100E84_name_81[D_80102BAD_name_81] - 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        case 2:
+            if (arg0->work[3] != 0) {
+                arg0->work[3]--;
+            } else {
+                D_800CC4A0_main.recent[D_80102BAD_name_81][D_800CC3E0_main[D_80102BAD_name_81]] = D_80102BA8_name_81[arg0->work[2]];
+                D_800CC3E0_main[D_80102BAD_name_81]++;
+                D_800CC3E0_main[D_80102BAD_name_81] = D_800CC3E0_main[D_80102BAD_name_81] % (s32)D_80100E88_name_81[D_80102BAD_name_81 + D_80102BAE_name_81];
+                GWMgNoSet(D_80102BA8_name_81[arg0->work[2]]);
+                if ((GwSystem.current_board_index != 6) || (D_80102BAD_name_81 == 1)) {
+                    func_800E1854_name_81(D_80100F40_name_81);
+                    func_800DF210_name_81();
+                }
+            }
+            arg0->rot.z += 1.0f;
+            if (arg0->rot.z >= 13.0f) {
+                arg0->rot.z -= 13.0f;
+            }
+            break;
+    }
+    if (D_80102BB4_name_81 != -1) {
+        for (i = 0; !(arg0->rot.z < (f32)D_80100EDC_name_81[i * 2]); i++) {}
+        func_80054904_main(D_80102BB4_name_81, 0,
+                           (D_80100ED0_name_81[D_80102BAD_name_81] + D_80100EDC_name_81[i * 2 + 1]),
+                           (D_80100ED8_name_81[D_80102BAD_name_81] + (D_80100ED4_name_81[D_80102BAD_name_81] * arg0->work[1])));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DF154_name_81);
 
