@@ -756,7 +756,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110C04_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110D8C_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoCharCreate);
+void opDemoCharCreate(s32 index, s32 dataNum, f32 x, f32 y, f32 z) {
+    opModelCreate(index, dataNum, 0x6A9);
+    opModelPosSet(index, x, y, z);
+    opModelRotSet(index, 0.0f, 0.0f, 0.0f);
+    opModelScaleSet(index, 1.0f, 1.0f, 1.0f);
+    opMotionFlagSet(index, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoShadowCreate);
 
