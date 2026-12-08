@@ -55,7 +55,7 @@ s16 func_8005630C_main(HuSprAnm *arg0);
 void func_800563A4_main(HuSprAnm *arg0);
 void func_800571C8_main(HuSprAnmDesc **arg0);
 void func_80054218_main(Gfx **, s32, s32);
-void func_80054658_main(Gfx **, s32, s32);
+void func_80054658_main(Gfx **, Mtx *, HuCamera *);
 void func_80055628_main(void);
 void func_80056CD0_main(void);
 void func_80057158_main(void);
@@ -587,7 +587,29 @@ void func_80054170_main(void) {
 
 INCLUDE_ASM("asm/nonmatchings/sprman", func_80054218_main);
 
-INCLUDE_ASM("asm/nonmatchings/sprman", func_80054658_main);
+extern Gfx *D_800BD800_main;
+extern Vp D_800A1E90_main;
+
+void func_80054658_main(Gfx **gfx, Mtx *mtx, HuCamera *cam) {
+    if (D_800BD800_main != NULL) {
+        gSPViewport((*gfx)++, &D_800A1E90_main);
+        gSPPerspNormalize((*gfx)++, 0x8000);
+        gSPMatrix((*gfx)++, osVirtualToPhysical(&D_800BD7C0_main), G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+        gDPSetScissor((*gfx)++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
+        gDPPipeSync((*gfx)++);
+        gDPSetTexturePersp((*gfx)++, G_TP_NONE);
+        gSPTexture((*gfx)++, 0xFFFF, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+        gSPClearGeometryMode((*gfx)++, G_CULL_BOTH);
+        gSPSetGeometryMode((*gfx)++, G_ZBUFFER | G_TEXTURE_GEN_LINEAR);
+        gDPSetBlendColor((*gfx)++, 0, 0, 0, 1);
+        gDPSetAlphaCompare((*gfx)++, G_AC_THRESHOLD);
+        gSPDisplayList((*gfx)++, D_800BD800_main);
+        gDPSetTextureLUT((*gfx)++, G_TT_NONE);
+        gSPMatrix((*gfx)++, mtx, G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+        gSPMatrix((*gfx)++, mtx + 1, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+        gDPSetScissor((*gfx)++, G_SC_NON_INTERLACE, cam->screenLeft, cam->screenTop, cam->screenRight, cam->screenBottom);
+    }
+}
 
 // HuSprPosSet?
 void func_80054904_main(s16 group, s16 member, s16 arg2, s16 arg3) {
