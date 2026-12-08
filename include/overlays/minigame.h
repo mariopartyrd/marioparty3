@@ -21,7 +21,7 @@ typedef struct {
     /* 0x018 */ char unk18[0x1C];
     /* 0x034 */ f32 unk34;
     /* 0x038 */ f32 unk38;
-    /* 0x03C */ char unk3C[4];
+    /* 0x03C */ f32 unk3C;
     /* 0x040 */ s32 unk40;
     /* 0x044 */ f32 unk44;
     /* 0x048 */ f32 unk48;
@@ -87,7 +87,7 @@ void func_800E18D8_minigame(void);
 void func_800E19F0_minigame(s8);
 void func_800E1BA8_minigame(omObjData *, u32, s32, u16, s32, s32);
 void func_800E4E30_minigame(omObjData *);
-void func_800E5690_minigame(omObjData *, u16);
+s32 func_800E5690_minigame(omObjData *, u16);
 void func_800E5A00_minigame(omObjData *, u16, s32, s32, u16);
 void func_800E5EA0_minigame(D_80111B50_vine_with_me_Struct *);
 u8 func_800E6E8C_minigame(void);
