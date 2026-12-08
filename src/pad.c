@@ -157,7 +157,45 @@ s16 UpdateController(void) {
     return temp_s0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/pad", FlushController);
+extern s8 D_800CE2D0_main[][8];
+extern s8 D_800D5418_main[][8];
+extern s16 D_800D5542_main;
+
+s16 FlushController(void) {
+    u16 buttons[2][4];
+    s16 count;
+    s16 i;
+
+    count = 0;
+    if (UpdateController() > 0) {
+        for (i = 0; i < 4; i++) {
+            buttons[0][i] = D_800D5558_main[i];
+            buttons[1][i] = D_800D1244_main[i];
+            D_800D056A_main[i] = D_800CBB6E_main[i];
+            D_800D1382_main[i] = D_800D20A1_main[i];
+            D_800CE2D0_main[i][count] = D_800CBB6E_main[i];
+            D_800D5418_main[i][count] = D_800D20A1_main[i];
+        }
+        count++;
+        while (UpdateController() != 0) {
+            for (i = 0; i < 4; i++) {
+                buttons[0][i] |= D_800D5558_main[i];
+                buttons[1][i] |= D_800D1244_main[i];
+                D_800D056A_main[i] += D_800CBB6E_main[i];
+                D_800D1382_main[i] += D_800D20A1_main[i];
+                D_800CE2D0_main[i][count] = D_800CBB6E_main[i];
+                D_800D5418_main[i][count] = D_800D20A1_main[i];
+            }
+            count++;
+        }
+        for (i = 0; i < 4; i++) {
+            D_800D5558_main[i] = buttons[0][i];
+            D_800D1244_main[i] = buttons[1][i];
+        }
+    }
+    D_800D5542_main = count;
+    return count;
+}
 
 void _AutoReadController(void) {
     _ReadController(0);
