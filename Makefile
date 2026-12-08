@@ -181,6 +181,8 @@ build/src/2.0L/os/jammesg.c.o: OPTFLAGS = -O2
 build/src/2.0L/os/recvmesg.c.o: OPTFLAGS = -O2
 build/src/2.0L/os/sendmesg.c.o: OPTFLAGS = -O2
 build/src/88CF0.c.o: OPTFLAGS = -O2
+# selmenu data ends 8-aligned (0x8010A018) right before its .rodata; keep gas from padding it to 16
+build/asm/data/overlays/selmenu/552F50.data.s.o: ASFLAGS += --no-pad-sections
 build/src/88CF0.c.o: CFLAGS = -G0 -mips3 -mgp32 -mfp32 -D_LANGUAGE_C -Wa,--force-n64align
 
 # Files that have scommon
