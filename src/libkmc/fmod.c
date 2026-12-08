@@ -40,4 +40,13 @@ double ceil(double x) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/libkmc/fmod", floor);
+double __fint(double x);
+
+double floor(double x) {
+    double i = __fint(x);
+
+    if ((x < 0.0) & (i != x)) {
+        return i - 1.0;
+    }
+    return i;
+}
