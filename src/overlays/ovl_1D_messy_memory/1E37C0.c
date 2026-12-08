@@ -1,4 +1,10 @@
 #include "common.h"
+omObjData *func_80045ED0_main(u32 arg0);
+extern s16 D_80115D84_messy_memory[];
+extern s16 D_8011133C_messy_memory;
+extern s32 D_80110FC0_messy_memory[];
+f32 func_801059BC_messy_memory(f32 angle, f32 delta);
+
 extern u8 D_80111630_messy_memory[];
 extern u8 D_80111639_messy_memory;
 extern u8 D_8011163B_messy_memory;
@@ -44,6 +50,7 @@ typedef struct MessyMemoryObjSlot {
     /* 0x64 */ char unk64[0x20];
 } MessyMemoryObjSlot; // sizeof 0x84
 extern MessyMemoryObjSlot D_80111910_messy_memory[];
+extern MessyMemoryObjSlot D_80113B18_messy_memory[];
 
 int abs(int);
 typedef struct MessyMemoryPos16 {
@@ -61,6 +68,7 @@ extern MessyMemoryPos16 D_80110FF4_messy_memory[];
 extern MessyMemoryPos16 D_80111044_messy_memory[];
 extern MessyMemoryPos16 D_80111094_messy_memory[];
 extern MessyMemoryVec2 D_801110A4_messy_memory[];
+extern MessyMemoryVec2 D_80111298_messy_memory[];
 extern u8 D_80111638_messy_memory;
 extern u8 D_8011163A_messy_memory;
 extern f32 D_8011165C_messy_memory;
@@ -395,7 +403,197 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010B32
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010B4CC_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010B5C8_messy_memory);
+void func_8010B5C8_messy_memory(omObjData *obj) {
+    MessyMemoryObjSlot *slot;
+    MessyMemoryObjSlot *s;
+    HmfModel *m;
+    s16 i;
+    s16 found;
+    u16 player;
+
+    player = obj->work[0];
+    slot = &D_80113B18_messy_memory[obj->work[0]];
+    switch (D_80115D8C_messy_memory) {
+        case 5:
+            func_8001C258_main(obj->model[0], 4, 0);
+            func_8001C258_main(obj->model[1], 4, 0);
+            break;
+        case 6:
+            func_8001C258_main(obj->model[0], 4, 0);
+            switch (slot->unk04) {
+                case 0:
+                    func_8001C5B4_main(obj->model[0], obj->motion[2]);
+                    slot->unk04 = 1;
+                    break;
+                case 1:
+                    if (player == 0 || player == 2) {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, 20.0f);
+                    } else {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, -20.0f);
+                    }
+                    if ((s16)obj->rot.y == 180) {
+                        slot->unk04 = 2;
+                        obj->rot.y = 180.0f;
+                        func_8001C5B4_main(obj->model[0], obj->motion[0]);
+                    }
+                    break;
+                case 2:
+                    slot->unk08++;
+                    if (slot->unk08 >= 5) {
+                        slot->unk04 = 3;
+                        func_8001C5B4_main(obj->model[0], obj->motion[5]);
+                        func_8004ACE0_main(0x286, obj->work[0]);
+                    }
+                    break;
+                case 3:
+                    if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= HmfModelData[obj->model[0]].unk40) {
+                        slot->unk04 = 4;
+                        func_8001C5B4_main(obj->model[0], obj->motion[2]);
+                        func_8001C814_main(obj->model[0], 2, 2);
+                    }
+                    break;
+                case 4:
+                    if (player == 0 || player == 2) {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, 15.0f);
+                    } else {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, -15.0f);
+                    }
+                    if ((s16)obj->rot.y == 90 || (s16)obj->rot.y == 270) {
+                        slot->unk04 = 5;
+                    }
+                    break;
+                case 5:
+                    obj->trans.x -= D_80111298_messy_memory[player].x;
+                    if (obj->work[0] == 3) {
+                        found = 0;
+                        for (i = 0; i < 4; i++) {
+                            s = &D_80113B18_messy_memory[i];
+                            if (abs((s32)s->obj->trans.x) < 651) {
+                                found = 1;
+                            }
+                        }
+                        if (found == 0) {
+                            D_80115D9A_messy_memory = 6;
+                            for (i = 0; i < 4; i++) {
+                                s = &D_80113B18_messy_memory[i];
+                                func_8001C258_main(s->obj->model[0], 4, 4);
+                            }
+                        }
+                    }
+                    break;
+            }
+            break;
+        case 13:
+            switch (player) {
+                case 0:
+                    obj->trans.x = -650.0f;
+                    obj->trans.y = -180.0f;
+                    obj->trans.z = -1000.0f;
+                    obj->rot.y = 90.0f;
+                    break;
+                case 1:
+                    obj->trans.x = 650.0f;
+                    obj->trans.y = -180.0f;
+                    obj->trans.z = -1000.0f;
+                    obj->rot.y = 270.0f;
+                    break;
+                case 2:
+                    obj->trans.x = -650.0f;
+                    obj->trans.y = -435.0f;
+                    obj->trans.z = -610.0f;
+                    obj->rot.y = 90.0f;
+                    break;
+                case 3:
+                    obj->trans.x = 650.0f;
+                    obj->trans.y = -435.0f;
+                    obj->trans.z = -610.0f;
+                    obj->rot.y = 270.0f;
+                    break;
+            }
+            obj->rot.x = 0.0f;
+            obj->rot.z = 0.0f;
+            Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+            slot->unk04 = 0;
+            break;
+        case 14:
+            func_8001C258_main(obj->model[0], 4, 0);
+            switch (slot->unk04) {
+                case 0:
+                    obj->trans.x += D_80111298_messy_memory[player].x;
+                    if (slot->unk06 >= 8) {
+                        if (D_80115D84_messy_memory[obj->work[0]] != -1) {
+                            HuAudFXStop(D_80115D84_messy_memory[obj->work[0]]);
+                        }
+                        D_80115D84_messy_memory[obj->work[0]] = func_8004ACE0_main(D_8011133C_messy_memory, obj->work[0]);
+                        slot->unk06 = 0;
+                    } else {
+                        slot->unk06++;
+                    }
+                    if (abs((s32)obj->trans.x) <= abs((s32)D_80111298_messy_memory[player].y)) {
+                        obj->trans.x = D_80111298_messy_memory[player].y;
+                        slot->unk04 = 1;
+                        func_8001C5B4_main(obj->model[0], obj->motion[1]);
+                    }
+                    break;
+                case 1:
+                    if (obj->rot.y >= 270.0f) {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, 15.0f);
+                    } else if (obj->rot.y <= 90.0f) {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, -15.0f);
+                    }
+                    if ((s16)obj->rot.y == 0) {
+                        slot->unk04 = 2;
+                        func_8001C5B4_main(obj->model[0], obj->motion[0]);
+                        if (player == 3) {
+                            D_80115D9A_messy_memory = 14;
+                        }
+                    }
+                    break;
+            }
+            break;
+        case 16:
+            if (D_80115D8E_messy_memory >= 0 && slot->unk04 == 2) {
+                if (D_8011163B_messy_memory == 0) {
+                    if (player == D_80111630_messy_memory[0]) {
+                        func_8001C5B4_main(obj->model[0], obj->motion[3]);
+                        func_80045ED0_main((D_80110FC0_messy_memory[GwPlayer[obj->work[0]].chr] << 16) | 0x2F);
+                    } else {
+                        func_8001C5B4_main(obj->model[0], obj->motion[4]);
+                    }
+                }
+                if (D_8011163B_messy_memory == 1) {
+                    if (player == D_80111630_messy_memory[0] || player == D_80111630_messy_memory[1]) {
+                        func_8001C5B4_main(obj->model[0], obj->motion[3]);
+                        func_80045ED0_main((D_80110FC0_messy_memory[GwPlayer[obj->work[0]].chr] << 16) | 0x2F);
+                    } else {
+                        func_8001C5B4_main(obj->model[0], obj->motion[4]);
+                    }
+                }
+                if (D_8011163B_messy_memory == 2) {
+                    if (player == D_80111630_messy_memory[0] || player == D_80111630_messy_memory[1] || player == D_80111630_messy_memory[2]) {
+                        func_8001C5B4_main(obj->model[0], obj->motion[3]);
+                        func_80045ED0_main((D_80110FC0_messy_memory[GwPlayer[obj->work[0]].chr] << 16) | 0x2F);
+                    } else {
+                        func_8001C5B4_main(obj->model[0], obj->motion[4]);
+                    }
+                }
+                if (D_8011163B_messy_memory == 3) {
+                    func_8001C5B4_main(obj->model[0], obj->motion[3]);
+                    func_80045ED0_main((D_80110FC0_messy_memory[GwPlayer[obj->work[0]].chr] << 16) | 0x2F);
+                }
+                if (D_8011163B_messy_memory == 4) {
+                    func_8001C5B4_main(obj->model[0], obj->motion[4]);
+                }
+                slot->unk04 = 3;
+            }
+            break;
+    }
+    if (GwPlayer[obj->work[0]].chr != 5) {
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y - 5.0f, obj->trans.z);
+    } else {
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y - 10.0f, obj->trans.z + 30.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010C03C_messy_memory);
 
