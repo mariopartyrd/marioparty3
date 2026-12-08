@@ -1019,7 +1019,11 @@ void func_800600C0_main(s16 winId, s32 arg1) {
 }
 
 // Sets an option disabled.
-INCLUDE_ASM("asm/nonmatchings/window", func_8006010C_main);
+void func_8006010C_main(s32 winId, s16 choice) {
+    TextWindow *window = &D_800CC69C_main[winId];
+
+    window->unkF4[choice].unk00 = 2;
+}
 
 void func_80060144_main(s16 obj) {
 #ifdef DEBUG
