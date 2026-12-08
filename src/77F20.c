@@ -171,7 +171,29 @@ s32 alCSeqGetTicks(ALCSeq *seq) {
     return seq->lastTicks;
 }
 
-INCLUDE_ASM("asm/nonmatchings/77F20", func_80077934_main);
+void func_80077934_main(ALCSeq *seq, ALCSeqMarker *m, u32 ticks) {
+    ALEvent evt;
+    ALCSeq tempSeq;
+    s32 i;
+
+    func_80077320_main(&tempSeq, (u8 *)seq->base);
+    do {
+        m->validTracks = tempSeq.validTracks;
+        m->lastTicks = tempSeq.lastTicks;
+        m->lastDeltaTicks = tempSeq.lastDeltaTicks;
+        for (i = 0; i < 16; i++) {
+            m->curLoc[i] = tempSeq.curLoc[i];
+            m->curBUPtr[i] = tempSeq.curBUPtr[i];
+            m->curBULen[i] = tempSeq.curBULen[i];
+            m->lastStatus[i] = tempSeq.lastStatus[i];
+            m->evtDeltaTicks[i] = tempSeq.evtDeltaTicks[i];
+        }
+        func_8007742C_main(&tempSeq, &evt);
+        if (evt.type == AL_SEQ_END_EVT) {
+            break;
+        }
+    } while (tempSeq.lastTicks < ticks);
+}
 
 void func_80077BCC_main(ALCSeq *seq, ALCSeqMarker *m) {
     s32 i;
