@@ -1037,7 +1037,28 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002DA98_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002DD4C_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002DF2C_main);
+s32 func_8002DF2C_main(D_800CCF58_main_Struct *esp, void *data) {
+    u8 *buf = data;
+    s16 count;
+    void **tbl;
+    s32 *offs;
+    s16 i;
+
+    count = esp->unk00 = buf[9];
+    esp->unk02 = *(u16 *)(buf + 0xA);
+    esp->unk0C = buf + *(s32 *)(buf + 0xC);
+    esp->unk10 = buf + *(s32 *)(buf + 0x10);
+    esp->unk14 = buf + *(s32 *)(buf + 0x14);
+    esp->unk08 = HuMemAllocTag(count * 4, D_800CE2B4_main);
+    offs = (s32 *)(buf + 0x18);
+    tbl = esp->unk08;
+    for (i = 0; i < count; i++) {
+        *tbl = buf + *offs;
+        tbl++;
+        offs++;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002DFF8_main);
 
