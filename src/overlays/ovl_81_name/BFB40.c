@@ -1,5 +1,12 @@
 #include "common.h"
 #include "ovl_81.h"
+/* name_81's board objects are 0x4C bytes: the two s16 fields sit 2 bytes later than in Object */
+typedef struct NameObjectTail {
+    /* 0x00 */ s32 head[0x44 / 4];
+    /* 0x44 */ s16 unk44;
+    /* 0x46 */ s16 unk46;
+    /* 0x48 */ s16 unk48;
+} NameObjectTail; // sizeof 0x4C
 
 extern f32 D_80100E10_name_81;
 extern f32 D_80100E14_name_81;
@@ -80,7 +87,30 @@ void func_800D7F0C_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7F4C_name_81);
+Object *func_800D7F4C_name_81(void) {
+    Object *temp_v0;
+
+    temp_v0 = HuMemMemoryAllocTemp(sizeof(NameObjectTail));
+    if (temp_v0 != NULL) {
+        D_801029C4_name_81++;
+        temp_v0->prev = D_801029C0_name_81;
+        temp_v0->next = NULL;
+        if (D_801029C0_name_81 != NULL) {
+            D_801029C0_name_81->next = temp_v0;
+        }
+        D_801029C0_name_81 = temp_v0;
+        temp_v0->flags = 8;
+        HuVecCopyXYZ(&temp_v0->coords, 0.0f, 0.0f, 0.0f);
+        HuVecCopyXYZ(&temp_v0->rot, 0.0f, 0.0f, 1.0f);
+        HuVecCopyXYZ(&temp_v0->scale, 1.0f, 1.0f, 1.0f);
+        temp_v0->velocity.x = 0.0f;
+        temp_v0->velocity.y = 0.0f;
+        temp_v0->velocity.z = 0.0f;
+        ((NameObjectTail *)temp_v0)->unk46 = -1;
+        ((NameObjectTail *)temp_v0)->unk48 = -1;
+    }
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8010_name_81);
 
