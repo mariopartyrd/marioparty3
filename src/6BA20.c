@@ -2,7 +2,76 @@
 
 INCLUDE_ASM("asm/nonmatchings/6BA20", func_8006AE20_main);
 
-INCLUDE_ASM("asm/nonmatchings/6BA20", func_8006B268_main);
+#include "PR/synthInternals.h"
+
+typedef struct UnkLoadFilter6BA20 {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ ADPCM_STATE *lstate;
+    /* 0x14 */ ALRawLoop loop;
+    /* 0x20 */ ALWaveTable *table;
+    /* 0x24 */ s32 bookSize;
+    /* 0x28 */ char unk28[8];
+    /* 0x30 */ s32 sample;
+    /* 0x34 */ s32 lastsam;
+    /* 0x38 */ s32 first;
+    /* 0x3C */ s32 memin;
+} UnkLoadFilter6BA20;
+
+void func_8006B268_main(void *filter, s32 paramID, void *param) {
+    UnkLoadFilter6BA20 *a = (UnkLoadFilter6BA20 *)filter;
+
+    switch (paramID) {
+        case AL_FILTER_SET_WAVETABLE:
+            a->table = (ALWaveTable *)param;
+            a->memin = (s32)a->table->base;
+            a->sample = 0;
+            switch (a->table->type) {
+                case AL_ADPCM_WAVE:
+                    a->table->len = ADPCMFBYTES * ((s32)(a->table->len / ADPCMFBYTES));
+                    a->bookSize = 2 * a->table->waveInfo.adpcmWave.book->order * a->table->waveInfo.adpcmWave.book->npredictors * ADPCMVSIZE;
+                    if (a->table->waveInfo.adpcmWave.loop) {
+                        a->loop.start = a->table->waveInfo.adpcmWave.loop->start;
+                        a->loop.end = a->table->waveInfo.adpcmWave.loop->end;
+                        a->loop.count = a->table->waveInfo.adpcmWave.loop->count;
+                        bcopy(a->table->waveInfo.adpcmWave.loop->state, a->lstate, sizeof(ADPCM_STATE));
+                    } else {
+                        a->loop.start = a->loop.end = a->loop.count = 0;
+                    }
+                    break;
+                case AL_RAW16_WAVE:
+                    if (a->table->waveInfo.rawWave.loop) {
+                        a->loop.start = a->table->waveInfo.rawWave.loop->start;
+                        a->loop.end = a->table->waveInfo.rawWave.loop->end;
+                        a->loop.count = a->table->waveInfo.rawWave.loop->count;
+                    } else {
+                        a->loop.start = a->loop.end = a->loop.count = 0;
+                    }
+                    break;
+                default:
+                    break;
+            }
+            break;
+        case AL_FILTER_RESET:
+            a->lastsam = 0;
+            a->first = 1;
+            a->sample = 0;
+            if (a->table) {
+                a->memin = (s32)a->table->base;
+                if (a->table->type == AL_ADPCM_WAVE) {
+                    if (a->table->waveInfo.adpcmWave.loop) {
+                        a->loop.count = a->table->waveInfo.adpcmWave.loop->count;
+                    }
+                } else if (a->table->type == AL_RAW16_WAVE) {
+                    if (a->table->waveInfo.rawWave.loop) {
+                        a->loop.count = a->table->waveInfo.rawWave.loop->count;
+                    }
+                }
+            }
+            break;
+        default:
+            break;
+    }
+}
 
 #include "PR/synthInternals.h"
 
