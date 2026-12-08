@@ -79,6 +79,39 @@ INCLUDE_RODATA("asm/nonmatchings/2.0L/rmon/rmonmem", D_800A8900_main);
 
 INCLUDE_RODATA("asm/nonmatchings/2.0L/rmon/rmonmem", D_800A8908_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonGetRegionCount);
+typedef struct {
+    s32 length;
+    u8 code;
+    u8 type;
+    s16 error;
+    u8 rev;
+    s8 method;
+    s16 pad;
+} KKHdrRC_;
+
+typedef struct {
+    KKHdrRC_ header;
+    s32 object;
+    s32 number;
+} KKNumberEvent_;
+
+typedef struct {
+    KKHdrRC_ header;
+    s32 object;
+} KKObjectRequestRC_;
+
+void __rmonSendReply(void *reply, u32 replyLen, u32 replyType);
+
+int __rmonGetRegionCount(KKHdrRC_ *req) {
+    KKObjectRequestRC_ *request = (KKObjectRequestRC_ *)req;
+    KKNumberEvent_ reply;
+
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    reply.object = request->object;
+    reply.number = (req->method == 1) ? 2 : 5;
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonGetRegions);
