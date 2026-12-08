@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+extern u8 D_80105100_name_81[];
 
 void func_800ECD0C_name_81(s16 playerNo, s16 link, s16 idx);
 
@@ -433,7 +434,30 @@ s32 func_800EA940_name_81(s32 value) {
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA97C_name_81);
+void func_800EA97C_name_81(void) {
+    s32 var_s0;
+    s32 i, j;
+
+    if (D_80101064_name_81 != NULL) {
+        HuMemMemoryFreeTemp(D_80101064_name_81);
+    }
+
+    D_80101064_name_81 = HuMemMemoryAllocTemp(19 * SPACES_MAX);
+
+    for (i = 0; i < 19; i++) {
+        var_s0 = 0;
+
+        for (j = 0; j < D_801050A0_name_81; j++) {
+            if (MBDMasuGet(j)->space_type == i) {
+                D_80101064_name_81[i][var_s0] = j;
+                var_s0++;
+            }
+        }
+
+        D_80101064_name_81[i][var_s0] = 0xFF;
+        D_80105100_name_81[i] = var_s0;
+    }
+}
 
 s32 func_800EAA7C_name_81(s32 type) {
     s32 i;
