@@ -346,7 +346,10 @@ s32 func_80050CDC_main(void) {
     return ReadEepromCommonBuf(D_800D09A8_main);
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_80050CFC_main);
+void func_80050CFC_main(void) {
+    *(u16 *)&D_800D09A8_main[0x16] = CalcChecksumEeprom(D_800D09A8_main, 0, 0x16);
+    WriteEepromCommonBuf(D_800D09A8_main);
+}
 
 void func_80050D38_main(void) {
     u16 sp10 = CalcChecksumEeprom(D_800D0E50_main, 0, D_800CE2C0_main);
