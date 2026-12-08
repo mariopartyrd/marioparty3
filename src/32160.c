@@ -883,7 +883,34 @@ s16 func_80033FEC_main(void) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_80034048_main);
+void func_80034048_main(s16 idx, s16 count) {
+    UnkStruct_800D1714 *p;
+    UnkStruct_800D408C_Entry *e;
+    s16 j;
+
+    if (D_800D1714_main[idx].unk0 == -1) {
+        return;
+    }
+    p = &D_800D1714_main[idx];
+    e = &D_800D408C_main[p->unk0].unk10[p->unk4];
+    p->unk2 = 0;
+    p->unk6 = 0;
+    for (j = 0; j < count; j++) {
+        p->unk6++;
+        while (p->unk6 >= e->unk4[p->unk2].unk2) {
+            p->unk6 -= e->unk4[p->unk2].unk2;
+            p->unk2++;
+            if (e->unk0 <= p->unk2) {
+                if ((p->unkA & 2) || e->unk4[p->unk2 - 1].unk2 != -1) {
+                    p->unk2--;
+                } else {
+                    p->unk2 = 0;
+                    p->unk6 = 0;
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/32160", D_800A6D44_main);
 
