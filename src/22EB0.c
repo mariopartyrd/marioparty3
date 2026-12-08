@@ -313,7 +313,7 @@ extern s16 D_800D5214_main;
 extern s16 D_800D138A_main;
 extern f32 D_800D5A00_main[][4][4];
 void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
-void func_80023700_main(HmfData *, s32);
+void func_80023700_main(HmfData *, s16);
 void func_80023AF8_main(HmfData *, s32);
 void func_8002404C_main(HmfData *, s32);
 void func_80024354_main(HmfData *, s32);
@@ -402,7 +402,88 @@ void func_8002367C_main(f32 (*dst)[4], f32 (*src)[4]) {
     dst[3][3] = src[3][3];
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_80023700_main);
+typedef struct UnkHmfJoint {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[0x1A];
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ f32 unk30;
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ char unk44[4];
+    /* 0x48 */ HmfData *unk48;
+    /* 0x4C */ f32 unk4C[4][4];
+} UnkHmfJoint; // size: 0x8C
+
+void func_8008A070_main(f32 (*)[4]);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+
+void func_80023700_main(HmfData *hmf, s16 idx) {
+    f32 mtx[4][4];
+    f32 tmp[4][4];
+    UnkHmfJoint *joint = &((UnkHmfJoint *)hmf->unk68)[idx];
+    s32 model = joint->unk00;
+    s32 scaled = 0;
+    s32 pushed = 0;
+
+    if (hmf->unk8C == NULL) {
+        func_80018044_main(joint->unk4C, D_800D5A00_main[0], mtx);
+    } else {
+        func_8008A070_main(mtx);
+        if (joint->unk2C != 0.0f || joint->unk30 != 0.0f || joint->unk34 != 0.0f) {
+            func_80017C10_main((Mtx *)mtx, joint->unk2C, joint->unk30, joint->unk34);
+            pushed = 1;
+        }
+        if (joint->unk38 != 0.0f || joint->unk3C != 0.0f || joint->unk40 != 0.0f) {
+            hmf->unkD4(mtx, joint->unk38, joint->unk3C, joint->unk40);
+            pushed = 1;
+        }
+        if (joint->unk20 != 1.0f || joint->unk24 != 1.0f || joint->unk28 != 1.0f) {
+            func_80017CD0_main(mtx, joint->unk20, joint->unk24, joint->unk28);
+            func_8008A070_main(tmp);
+            func_80017CD0_main(tmp, joint->unk20, joint->unk24, joint->unk28);
+            D_800D5214_main++;
+            func_80018044_main(tmp, D_800D41F0_main[D_800D5214_main - 1], D_800D41F0_main[D_800D5214_main]);
+            scaled = 1;
+            pushed = 1;
+        }
+        if (pushed) {
+            D_800D138A_main++;
+            func_80018044_main(mtx, D_800D5A00_main[D_800D138A_main - 1], D_800D5A00_main[D_800D138A_main]);
+        }
+        func_80018044_main(D_800D5A00_main[D_800D138A_main], D_800D5A00_main[0], mtx);
+    }
+    if (model >= 0) {
+        if (joint->unk48->unk60[model].unk50 & 0x70000000) {
+            func_8002C4C0_main(joint->unk48, model, (s32)mtx, (s32)tmp);
+            func_80018044_main(D_800D41F0_main[D_800D5214_main], tmp, mtx);
+        }
+        func_800898F0_main((Mtx *)mtx, (Mtx *)MTXBuf + MTXBufNum);
+        func_80024DF0_main(joint->unk48, model, (Mtx *)MTXBuf + MTXBufNum, (Mtx *)mtx);
+        MTXBufNum++;
+    }
+    if (joint->unk04 != 0) {
+        func_80023700_main(hmf, idx + joint->unk04);
+    }
+    if (pushed) {
+        D_800D138A_main--;
+    }
+    if (scaled) {
+        D_800D5214_main--;
+    }
+    if (model >= 0 && joint->unk48 == hmf && hmf->unk60[model].unk58 != NULL) {
+        func_80023700_main(hmf->unk60[model].unk58, 0);
+    }
+    if (joint->unk02 != 0) {
+        func_80023700_main(hmf, idx + joint->unk02);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_80023AF8_main);
 
