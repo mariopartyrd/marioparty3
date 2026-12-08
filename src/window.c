@@ -12,22 +12,22 @@ extern u8 *D_800A2344_main[];
 extern s16 D_800BDA50_main[12];
 extern s8 D_800BDA6D_main;
 extern s16 D_800BDA68_main;
-extern s8 D_800CD2A4_main;
+extern u8 D_800CD2A4_main;
 extern void *D_800CE2C4_main;
 extern Process *D_800D040C_main;
 extern u8 D_800D1F34_main;
 extern void *D_800D1FE4_main;
 extern void *D_800D4084_main;
 extern u8 D_800D5206_main[5];
-extern s8 D_800D5540_main;
+extern u8 D_800D5540_main;
 extern u8 D_800D6A26_main;
 extern s16 D_800D6B62_main;
 extern s32 D_800A25D0_main[];
-extern s8 D_800BDA6A_main;
+extern u8 D_800BDA6A_main;
 extern u16 D_800BDA6C_main;
 extern u16 D_800BDA6E_main;
 extern u8 D_800D5206_main[5];
-extern s8 D_800D5540_main;
+extern u8 D_800D5540_main;
 s32 func_8005CC3C_main(TextWindow *, s32);
 extern s32 D_800D209C_main;
 extern u8 D_800A2194_main[];
@@ -1110,7 +1110,119 @@ INCLUDE_RODATA("asm/nonmatchings/window", D_800A7EA8_main);
 
 INCLUDE_RODATA("asm/nonmatchings/window", D_800A7ECC_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_800605A4_main);
+extern u8 D_800D51F5_main[];
+
+void func_800605A4_main(u32 mess) {
+    void *buf = NULL;
+    u8 alloc;
+    u8 *str;
+    s16 height;
+    s16 width;
+    s16 cw;
+    s16 lh;
+    u8 tab;
+
+    if (mess > 0x80000000) {
+        alloc = FALSE;
+    } else {
+        alloc = TRUE;
+        buf = func_800364DC_main(mess);
+        mess = (u32)buf;
+    }
+    str = (u8 *)mess;
+    height = 14;
+    width = 0;
+    if (*str != 0) {
+        tab = D_800D5540_main;
+        do {
+            lh = 0;
+            if (gLanguageIndex == 1) {
+                cw = ((u8)(*str + 0x80) < 2) ? 0 : 10;
+            } else {
+                cw = D_800A2194_main[*str];
+            }
+            if (*str != 0 && *str < 9) {
+                cw = 0;
+            }
+            switch (*str) {
+                case 16:
+                case 26:
+                case 32:
+                    if (gLanguageIndex == 1 || *str == 26) {
+                        cw = 10;
+                    } else {
+                        cw = 4;
+                    }
+                    break;
+                case 10:
+                    if (D_800CD2A4_main != 0) {
+                        cw = 0;
+                        break;
+                    }
+                    if ((s16)D_800BDA6C_main < width) {
+                        D_800BDA6C_main = width;
+                    }
+                    cw = 0;
+                    width = 0;
+                    if (str[1] != 0) {
+                        lh = 14;
+                    }
+                    break;
+                case 23:
+                    lh = 5;
+                case 12:
+                case 13:
+                case 15:
+                case 22:
+                case 25:
+                    cw = 0;
+                    break;
+                case 11:
+                    if (D_800BDA6A_main != 0) {
+                        width += cw;
+                        goto next;
+                    }
+                    if ((s16)D_800BDA6C_main < width) {
+                        D_800BDA6C_main = width;
+                    }
+                    if ((s16)D_800BDA6E_main < height) {
+                        D_800BDA6E_main = height;
+                    }
+                    height = 14;
+                    lh = 0;
+                    cw = 0;
+                    width = 0;
+                    break;
+                case 14:
+                    cw = (width + tab) / tab * tab - width;
+                    break;
+                case 24:
+                    str++;
+                    break;
+                case 17:
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                    cw = D_800D51F5_main[*str];
+                    break;
+            }
+            width += cw;
+        next:
+            str++;
+            height += lh;
+        } while (*str != 0);
+    }
+    if ((s16)D_800BDA6C_main < width) {
+        D_800BDA6C_main = width;
+    }
+    if ((s16)D_800BDA6E_main < height) {
+        D_800BDA6E_main = height;
+    }
+    if (alloc) {
+        func_800365E8_main(buf);
+    }
+}
 
 void func_80060848_main() {
     D_800CD2A4_main = 1;
