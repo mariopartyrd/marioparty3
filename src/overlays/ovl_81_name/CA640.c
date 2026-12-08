@@ -39,6 +39,16 @@ extern Name81SprOwner *D_80102CCC_name_81;
 extern Name81SprOwner *D_80102CD0_name_81;
 extern s16 D_80100FD4_name_81[];
 
+typedef struct Name81Table {
+    /* 0x00 */ u8 values[10];
+} Name81Table;
+extern Name81Table D_80102478_name_81;
+extern omObjData *D_80102CB4_name_81;
+extern s16 D_80102CBA_name_81[2];
+extern s16 D_80102CBE_name_81[2];
+extern s32 D_80102CC4_name_81;
+void func_800E2978_name_81(omObjData *);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102450_name_81);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102458_name_81);
@@ -75,7 +85,45 @@ void func_800E2F84_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E2F94_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E31A0_name_81);
+void func_800E31A0_name_81(void) {
+    Name81Table table = D_80102478_name_81;
+    omObjData *obj;
+    void *file;
+
+    obj = omAddObj(-0x8000, 0, 0, -1, func_800E2978_name_81);
+    D_80102CB4_name_81 = obj;
+    obj->rot.x = 0.0f;
+    if (D_80102CC4_name_81 == 0) {
+        D_80102CBA_name_81[0] = HuSprGrpCreate(1, 0);
+        file = DataRead(0x1301E0);
+        D_80102CBE_name_81[0] = func_80055810_main(file);
+        DataClose(file);
+        func_80055024_main(D_80102CBA_name_81[0], 0, D_80102CBE_name_81[0], 0);
+        HuSprPriSet(D_80102CBA_name_81[0], 0, 0x10);
+        HuSprAttrSet(D_80102CBA_name_81[0], 0, 0x1000);
+        func_80054904_main(D_80102CBA_name_81[0], 0, 0xA0, 0x32);
+        D_80102CBA_name_81[1] = D_80102CBE_name_81[1] = -1;
+        obj->work[0] = 1;
+    } else {
+        D_80102CBA_name_81[0] = HuSprGrpCreate(1, 0);
+        file = DataRead(0x1301DF);
+        D_80102CBE_name_81[0] = func_80055810_main(file);
+        DataClose(file);
+        func_80055024_main(D_80102CBA_name_81[0], 0, D_80102CBE_name_81[0], table.values[D_80102CC4_name_81]);
+        HuSprPriSet(D_80102CBA_name_81[0], 0, 0x10);
+        HuSprAttrSet(D_80102CBA_name_81[0], 0, 0x1000);
+        func_80054904_main(D_80102CBA_name_81[0], 0, 0xA0, 0x32);
+        D_80102CBA_name_81[1] = HuSprGrpCreate(1, 0);
+        file = DataRead(0x1301DE);
+        D_80102CBE_name_81[1] = func_80055810_main(file);
+        DataClose(file);
+        func_80055024_main(D_80102CBA_name_81[1], 0, D_80102CBE_name_81[1], 0);
+        HuSprPriSet(D_80102CBA_name_81[1], 0, 0x11);
+        HuSprAttrSet(D_80102CBA_name_81[1], 0, 0x1000);
+        func_80054904_main(D_80102CBA_name_81[1], 0, 0xA0, 0x32);
+        obj->work[0] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E3400_name_81);
 
