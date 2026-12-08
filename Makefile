@@ -267,6 +267,8 @@ build/src/2.0L/os/seteventmesg.c.o: OPTFLAGS = -O2
 build/src/2.0L/os/setthreadpri.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/sirawdma.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/contreaddata.c.o: OPTFLAGS = -O2
+build/src/2.0L/os/startthread.c.o: OPTFLAGS = -O2
+build/src/2.0L/os/destroythread.c.o: OPTFLAGS = -O2
 build/src/88CF0.c.o: CFLAGS = -G0 -mips3 -mgp32 -mfp32 -D_LANGUAGE_C -Wa,--force-n64align
 
 # Files that have scommon
