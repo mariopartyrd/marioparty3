@@ -1,5 +1,22 @@
 #include "common.h"
 #include "overlays/minigame.h"
+extern s32 D_8010A164_locked_out;
+extern s16 D_8010A166_locked_out;
+extern u16 D_8010A168_locked_out;
+extern s32 D_8010A16C_locked_out;
+extern s16 D_8010A170_locked_out;
+extern s8 D_8010A172_locked_out;
+extern s8 D_8010A173_locked_out;
+extern u8 D_8010A174_locked_out;
+extern s32 D_8010A580_locked_out;
+extern s16 D_8010A584_locked_out;
+extern s16 D_8010A678_locked_out;
+extern Vec D_8010A110_locked_out[];
+void func_80109110_locked_out(void);
+u32 func_80109D70_locked_out(void);
+void func_80109CDC_locked_out(void);
+void func_800E6F0C_minigame(s8);
+
 typedef struct LockedOutPlayer {
     /* 0x00 */ char unk00[0xC];
     /* 0x0C */ Vec pos;
@@ -120,7 +137,215 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106134_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106424_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801064E0_locked_out);
+#define LO_PLAYER(i) ((LockedOutPlayer *)((func_800E1BA8_minigame_ObjData *)D_800EC598_minigame[i]->data)->unk158)
+
+void func_801064E0_locked_out(omObjData *obj) {
+    LockedOutPlayer *p;
+    f32 s;
+    f32 c;
+    s32 i;
+    s32 j;
+    s32 found;
+    u8 cnt;
+    s32 n;
+    s32 attr;
+
+    cnt = 0;
+    switch (D_8010A674_locked_out) {
+        case 0:
+            GMesCreate(7);
+            D_8010A168_locked_out = 300;
+            D_8010A674_locked_out++;
+            D_8010A584_locked_out = 20;
+        case 1:
+            if (--D_8010A584_locked_out == 0) {
+                HuAudSeqPlay(0x35);
+            }
+            if (GMesStatGet() == 0) {
+                func_800E6F0C_minigame(2);
+                D_8010A674_locked_out++;
+                GMesCreate(0x1A, (D_8010A168_locked_out + 29) / 30, 0xA0, 0x20);
+                HuAudFXPlay(0xE);
+                HuAudSeqPlay(0x35);
+            }
+            break;
+        case 2:
+            n = 0;
+            for (i = 0; i < D_8010A173_locked_out; i++) {
+                n += D_8010A638_locked_out[i].unk10 == 0;
+            }
+            if (n >= D_8010A172_locked_out - 1) {
+                D_8010A674_locked_out = 3;
+            }
+            D_8010A168_locked_out--;
+            func_8003F578_main((D_8010A168_locked_out + 29) / 30);
+            if (D_8010A168_locked_out == 0) {
+                D_8010A674_locked_out = 3;
+            }
+            break;
+        case 3:
+            D_8010A172_locked_out = 0;
+            D_8010A16C_locked_out = -1;
+            for (i = 0; i < 4; i++) {
+                if (LO_PLAYER(i)->unk23 != 0) {
+                    D_8010A172_locked_out++;
+                    cnt++;
+                    D_8010A16C_locked_out = i;
+                }
+                if (LO_PLAYER(i)->unk3C != 0 && LO_PLAYER(i)->unk3C < 5) {
+                    break;
+                }
+            }
+            if (i >= 4) {
+                for (i = 0; i < 4; i++) {
+                    p = LO_PLAYER(i);
+                    if (p->unk23 == 0 && p->unk24 == 0) {
+                        p->unk24 = cnt;
+                    }
+                }
+                if (D_8010A172_locked_out >= 2) {
+                    WipeCreateOut(12, 30);
+                    D_8010A674_locked_out = 4;
+                    D_8010A174_locked_out = 0;
+                } else {
+                    func_8003F5C0_main();
+                    GMesCreate(0x12);
+                    HuAudSeqFadeOut(120);
+                    D_8010A674_locked_out = 6;
+                }
+            }
+            break;
+        case 4:
+            if (WipeStatGet() == 0) {
+                func_8001ACDC_main(obj->model[1]);
+                attr = 0x2B9;
+                obj->model[1] = func_8000B108_main(0x3B0002, 0x2B9);
+                D_8010A67A_locked_out = (f32)(s32)func_80109D70_locked_out() * 1.52587890625e-05 * 3.0;
+                D_8010A173_locked_out = 2;
+                for (i = 0; i < 3; i++) {
+                    if (obj->model[i + 2] != 0) {
+                        func_8001ACDC_main(obj->model[i + 2]);
+                        func_8001ACDC_main(D_8010A638_locked_out[i].model);
+                        obj->model[i + 2] = 0;
+                        D_8010A638_locked_out[i].unk10 = 0;
+                    }
+                    if (i < 2) {
+                        D_8010A638_locked_out[i].pos.x = D_8010A110_locked_out[i * 3 + 1].x;
+                        D_8010A638_locked_out[i].pos.y = D_8010A110_locked_out[i * 3 + 1].y;
+                        D_8010A638_locked_out[i].pos.z = D_8010A110_locked_out[i * 3 + 1].z;
+                        D_8010A638_locked_out[i].active = 0;
+                        D_8010A638_locked_out[i].unk10 = 1;
+                        if (D_8010A172_locked_out == 2) {
+                            D_8010A638_locked_out[i].unk0D = obj->model[i + 2] = func_8000B108_main((D_8010A67A_locked_out + 13) | 0x3B0000, (u16)attr);
+                        } else {
+                            D_8010A638_locked_out[i].unk0D = obj->model[i + 2] = func_8000B108_main((D_8010A67A_locked_out + 4) | 0x3B0000, (u16)attr);
+                        }
+                        if (D_8010A172_locked_out == 2) {
+                            D_8010A638_locked_out[i].model = Hu3DModelLink(obj->model[7]);
+                        } else {
+                            D_8010A638_locked_out[i].model = Hu3DModelLink(obj->model[6]);
+                        }
+                        func_8001C92C_main(D_8010A638_locked_out[i].model, 0.0f);
+                        func_8001C92C_main(D_8010A638_locked_out[i].unk0F, 0.0f);
+                        func_8001C6A8_main(D_8010A638_locked_out[i].unk0F, 0.0f);
+                        func_8001C258_main(D_8010A638_locked_out[i].unk0F, 4, 4);
+                        Hu3DModelPosSet(obj->model[i + 2], D_8010A638_locked_out[i].pos.x, D_8010A638_locked_out[i].pos.y, D_8010A638_locked_out[i].pos.z);
+                        func_8001C92C_main(obj->model[i + 2], 0.0f);
+                    }
+                }
+                func_8001ACDC_main(obj->model[5]);
+                obj->model[5] = func_8000B108_main((14 - D_8010A172_locked_out) | 0x3B0000, (u16)attr);
+                func_80109CDC_locked_out();
+                D_8010A676_locked_out = (D_8010A172_locked_out - 1) * 3;
+                D_8010A678_locked_out = 0;
+                func_80109110_locked_out();
+                func_8003F578_main(10);
+                WipeCreateIn(12, 30);
+                D_8010A674_locked_out++;
+            }
+            break;
+        case 5:
+            if (WipeStatGet() == 0) {
+                D_8010A168_locked_out = 300;
+                D_8010A674_locked_out = 2;
+            }
+            break;
+        case 6:
+            if (D_8010A16C_locked_out != -1) {
+                if (D_8010A170_locked_out != 0) {
+                    s = sindf(D_8010A170_locked_out * 0.5);
+                    c = cosdf(D_8010A170_locked_out * 0.5);
+                    CZoom = (s * 47.0 + 23.0) * 20.0;
+                    CRot.x = -(s * 22.0 + 18.0);
+                    Center.x = c * D_8010A638_locked_out[LO_PLAYER(D_8010A16C_locked_out)->unk3E].pos.x;
+                    Center.y = (s * 1.5 + 4.0) * 20.0;
+                    Center.z = c * D_8010A638_locked_out[LO_PLAYER(D_8010A16C_locked_out)->unk3E].pos.z;
+                    D_8010A170_locked_out -= 6;
+                }
+            }
+            if (D_8010A16C_locked_out == -1 && D_8010A174_locked_out != 0) {
+                for (i = 0; i < 4; i++) {
+                    LO_PLAYER(i)->unk24 = 3;
+                }
+            } else {
+                cnt = 0;
+                for (j = 0; j < 4; j++) {
+                    found = 0;
+                    for (i = 0; i < 4; i++) {
+                        p = LO_PLAYER(i);
+                        if (p->unk24 == j) {
+                            p->unk24 = cnt;
+                            found = 1;
+                        }
+                    }
+                    cnt += found;
+                }
+            }
+            if (GMesStatGet() == 0) {
+                if (D_8010A16C_locked_out == -1) {
+                    D_8010A164_locked_out = 0x9F;
+                } else {
+                    D_8010A164_locked_out = 0x71;
+                }
+                D_8010A580_locked_out = 15;
+                D_8010A674_locked_out++;
+                func_800E6F0C_minigame(4);
+            }
+            break;
+        case 7:
+            if (--D_8010A164_locked_out == 0) {
+                D_8010A674_locked_out++;
+            }
+            if (--D_8010A580_locked_out == 0) {
+                if (D_8010A16C_locked_out == -1) {
+                    HuAudSeqPlay(0x6C);
+                } else {
+                    HuAudSeqPlay(0x65);
+                }
+            }
+            break;
+        case 8:
+            if (D_8010A164_locked_out != 0) {
+                if (--D_8010A164_locked_out == 0) {
+                    D_8010A674_locked_out++;
+                }
+            } else {
+                func_800E6F0C_minigame(5);
+                D_8010A164_locked_out = 16;
+                WipeCreateOut(0, (s16)D_8010A164_locked_out);
+                HuAudSeqFadeOut((s16)D_8010A164_locked_out);
+                func_8004AB0C_main((s16)D_8010A164_locked_out);
+            }
+            break;
+        case 9:
+            func_8004A950_main();
+            omOvlReturnEx(1);
+            break;
+    }
+    if (D_800D530C_main == 1 && WipeStatGet() == 0) {
+        D_8010A674_locked_out = 8;
+    }
+}
 
 void func_80106FBC_locked_out(omObjData *obj) {
     Vec pos;
