@@ -370,4 +370,20 @@ void SLCurBoxNoSet(u32 arg0) {
     D_800A1E81_main = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_80050E84_main);
+void func_80050E84_main(void) {
+    s8 used[4];
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 4; i++) {
+        used[i] = 0;
+    }
+    used[GwPlayer[0].pad] = -1;
+    used[GwPlayer[1].pad] = -1;
+    for (i = 0, j = 2; i < 4; i++) {
+        if (used[i] == 0) {
+            GwPlayer[j].pad = i;
+            j++;
+        }
+    }
+}
