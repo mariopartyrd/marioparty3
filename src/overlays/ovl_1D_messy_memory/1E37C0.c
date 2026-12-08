@@ -1,4 +1,10 @@
 #include "common.h"
+extern u8 D_80111630_messy_memory[];
+extern u8 D_80111639_messy_memory;
+extern u8 D_8011163B_messy_memory;
+extern s16 D_80111650_messy_memory;
+extern f32 D_80115D7C_messy_memory;
+extern s16 D_80115D8E_messy_memory;
 
 extern u8 D_80115D8C_messy_memory;
 
@@ -690,7 +696,248 @@ void func_8010FD98_messy_memory(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FDF0_messy_memory);
+void func_8010FDF0_messy_memory(omObjData *arg0) {
+    u8 chr[4];
+    u8 i;
+    u8 j;
+    s32 coin;
+
+    switch (D_80115D8C_messy_memory) {
+        case 0:
+            if (D_80115D8E_messy_memory > 0) {
+                D_80115D8E_messy_memory--;
+            }
+            if (D_80115D8E_messy_memory < 91) {
+                GMesCreate(0x1A, D_80115D8E_messy_memory / 30, 0xA0, 0x1C);
+                D_80115D8E_messy_memory = 91;
+                func_80105B7C_messy_memory(1);
+            }
+            break;
+        case 1:
+            if (D_80115D8E_messy_memory > 0) {
+                D_80115D8E_messy_memory--;
+                if (D_80115D8E_messy_memory == 88) {
+                    HuAudFXPlay(8);
+                }
+                func_8003F578_main((D_80115D8E_messy_memory + 29) / 30);
+            } else {
+                func_8003F5C0_main();
+                D_80115D8E_messy_memory = 0;
+                func_80105B7C_messy_memory(2);
+            }
+            break;
+        case 2:
+            if (D_80115D9A_messy_memory == 2) {
+                for (i = 0; i < 10; i++) {
+                    D_80115D90_messy_memory[i] = 10;
+                }
+                func_80105B7C_messy_memory(3);
+            }
+            break;
+        case 3:
+            if (D_80115D9A_messy_memory == 3) {
+                func_80105B7C_messy_memory(4);
+            }
+            break;
+        case 4:
+            if (D_80115D9A_messy_memory == 4) {
+                func_80105B7C_messy_memory(5);
+            }
+            break;
+        case 5:
+            D_8011165C_messy_memory -= 0.02f;
+            if (D_80115D9A_messy_memory == 5) {
+                func_80105B7C_messy_memory(6);
+            }
+            break;
+        case 6:
+            if (D_80115D9A_messy_memory == 6) {
+                func_80105B7C_messy_memory(8);
+                D_80115D8E_messy_memory = 0;
+            }
+            break;
+        case 7:
+            if (--D_80115D8E_messy_memory <= 0) {
+                func_80105B7C_messy_memory(8);
+                D_80115D8E_messy_memory = 0;
+            }
+            break;
+        case 8:
+            if (D_80115D8E_messy_memory == 0) {
+                GMesCreate(3);
+                D_80115D8E_messy_memory++;
+            } else if (D_80115D8E_messy_memory >= 43) {
+                HuAudSeqPlay(0x31);
+            } else {
+                D_80115D8E_messy_memory++;
+            }
+            if (GMesStatGet() == 0) {
+                func_80105B7C_messy_memory(9);
+                GMesCreate(0x1A, 30, 0xA0, 0x1C);
+                D_80115D8E_messy_memory = 901;
+            }
+            break;
+        case 9:
+            if (D_80115D8E_messy_memory > 0) {
+                D_80115D8E_messy_memory--;
+                func_8003F578_main((D_80115D8E_messy_memory + 29) / 30);
+            } else {
+                func_8003F5C0_main();
+                func_80105B7C_messy_memory(10);
+                D_8011165C_messy_memory = 0.01f;
+                GMesCreate(0xE);
+                HuAudSeqFadeOut(120);
+            }
+            break;
+        case 10:
+            if (D_80115D9A_messy_memory == 10 && GMesStatGet() == 0) {
+                func_80105B7C_messy_memory(11);
+            }
+            break;
+        case 11:
+            if (D_80115D9A_messy_memory == 11) {
+                func_80105B7C_messy_memory(12);
+            }
+            break;
+        case 12:
+            D_8011165C_messy_memory += 0.01f;
+            if (D_80115D9A_messy_memory == 12) {
+                func_80105B7C_messy_memory(13);
+            }
+            break;
+        case 13:
+            if (D_80111639_messy_memory == 0) {
+                if (D_801116A0_messy_memory == 1.0f) {
+                    HuAudFXPlay(0x3EF);
+                }
+                D_8011165C_messy_memory += 0.1f;
+                D_801116A0_messy_memory += 0.05f;
+                if (D_801116A0_messy_memory >= 1.5f) {
+                    D_80111639_messy_memory = 1;
+                }
+            }
+            if (D_80111639_messy_memory == 1) {
+                D_8011165C_messy_memory -= 0.1f;
+                D_801116A0_messy_memory -= 0.05f;
+                if (D_801116A0_messy_memory <= 1.0f) {
+                    D_801116A0_messy_memory = 1.0f;
+                    D_8011163A_messy_memory++;
+                    D_80111639_messy_memory = 0;
+                    if (D_8011163A_messy_memory >= 10) {
+                        for (i = 0; i < 4; i++) {
+                            D_80111630_messy_memory[i] = i;
+                        }
+                        for (i = 0; i < 4; i++) {
+                            for (j = 0; j < 3; j++) {
+                                if (D_80115D76_messy_memory[D_80111630_messy_memory[j]] < D_80115D76_messy_memory[D_80111630_messy_memory[j + 1]]) {
+                                    D_80111630_messy_memory[j] ^= D_80111630_messy_memory[j + 1] ^= D_80111630_messy_memory[j] ^= D_80111630_messy_memory[j + 1];
+                                }
+                            }
+                        }
+                        for (i = 0; i < 3; i++) {
+                            if (D_80115D76_messy_memory[D_80111630_messy_memory[0]] == D_80115D76_messy_memory[D_80111630_messy_memory[i + 1]]) {
+                                D_8011163B_messy_memory++;
+                            }
+                        }
+                        if (D_80115D76_messy_memory[D_80111630_messy_memory[0]] < 4) {
+                            D_8011163B_messy_memory = 4;
+                        }
+                        D_80115D8E_messy_memory = 30;
+                        func_80105B7C_messy_memory(14);
+                    }
+                }
+            }
+            break;
+        case 14:
+            D_80115D7C_messy_memory += 0.05f;
+            if (D_80115D7C_messy_memory >= 1.0f) {
+                D_80115D7C_messy_memory = 1.0f;
+            }
+            if (D_80115D9A_messy_memory == 14) {
+                func_80105B7C_messy_memory(15);
+            }
+            break;
+        case 15:
+            if (--D_80115D8E_messy_memory < 0) {
+                D_80115D7C_messy_memory -= 0.045f;
+            }
+            if (D_80115D9A_messy_memory == 15) {
+                func_80105B7C_messy_memory(16);
+                D_80115D8E_messy_memory = -15;
+            }
+            break;
+        case 16:
+            if (GMesStatGet() == 0 && D_80115D8E_messy_memory == 0) {
+                D_80115D8E_messy_memory = 1;
+                switch (D_8011163B_messy_memory) {
+                    case 0:
+                        chr[0] = GwPlayer[D_80111630_messy_memory[0]].chr;
+                        GwPlayer[D_80111630_messy_memory[0]].bonusCoin = 10;
+                        GMesCreate(0x16, chr[0]);
+                        HuAudSeqPlay(0x65);
+                        break;
+                    case 1:
+                        for (i = 0; i < 2; i++) {
+                            chr[i] = GwPlayer[D_80111630_messy_memory[i]].chr;
+                            GwPlayer[D_80111630_messy_memory[i]].bonusCoin = coin = 10;
+                        }
+                        GMesCreate(0x1E, chr[0], chr[1], coin);
+                        HuAudSeqPlay(0x66);
+                        break;
+                    case 2:
+                        for (i = 0; i < 3; i++) {
+                            chr[i] = GwPlayer[D_80111630_messy_memory[i]].chr;
+                            GwPlayer[D_80111630_messy_memory[i]].bonusCoin = 10;
+                        }
+                        GMesCreate(0x22, chr[0], chr[1], chr[2]);
+                        HuAudSeqPlay(0x66);
+                        break;
+                    case 3:
+                        for (i = 0; i < 4; i++) {
+                            chr[i] = GwPlayer[D_80111630_messy_memory[i]].chr;
+                            GwPlayer[D_80111630_messy_memory[i]].bonusCoin = 10;
+                        }
+                        GMesCreate(0x23, chr[0], chr[1], chr[2], chr[3]);
+                        HuAudSeqPlay(0x66);
+                        break;
+                    case 4:
+                        GMesCreate(0x20);
+                        HuAudSeqPlay(0x6C);
+                        break;
+                }
+            }
+            if (D_80115D8E_messy_memory > 0) {
+                if (GMesStatGet() == 0) {
+                    func_80105B7C_messy_memory(17);
+                    D_80115D8E_messy_memory = 15;
+                }
+            } else if (D_80115D8E_messy_memory < 0) {
+                D_80115D8E_messy_memory++;
+            }
+            break;
+        case 17:
+            if (D_80115D8E_messy_memory > 0) {
+                D_80115D8E_messy_memory--;
+            } else {
+                WipeCreateOut(0, 20);
+                arg0->func = func_8010FD60_messy_memory;
+            }
+            break;
+    }
+    if (D_80111650_messy_memory > 0) {
+        if (D_80111650_messy_memory % 5 == 1) {
+            for (i = 0; i < 4; i++) {
+                if (!(GwPlayer[i].stat & 1)) {
+                    omVibrate(i, 2, 3, 10);
+                }
+            }
+        }
+        D_80111650_messy_memory++;
+    }
+    if (D_80111650_messy_memory > 30000) {
+        D_80111650_messy_memory = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801109BC_messy_memory);
 
