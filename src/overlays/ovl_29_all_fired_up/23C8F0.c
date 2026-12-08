@@ -35,6 +35,13 @@ typedef struct MinigameSetupInfo {
 } MinigameSetupInfo;
 extern s16 D_800EB932_minigame;
 
+typedef struct AllFiredUpPlayerData {
+    /* 0x00 */ char unk00[0x59];
+    /* 0x59 */ s8 player;
+} AllFiredUpPlayerData;
+extern s16 D_801099C0_all_fired_up[];
+extern omObjData *D_800EC598_minigame[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801059A0_all_fired_up);
 
 void func_80105C54_all_fired_up(MinigameSetupInfo *info) {
@@ -116,7 +123,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_8010744
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80107578_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80107BD4_all_fired_up);
+void func_80107BD4_all_fired_up(omObjData *obj) {
+    s32 i;
+    omObjData *other;
+    AllFiredUpPlayerData *data;
+    f32 dx;
+    f32 dz;
+    f32 range = 66.0f;
+
+    for (i = 0; i < 4; i++) {
+        other = D_800EC598_minigame[i];
+        data = other->data;
+        if (other->work[0] != 0) {
+            continue;
+        }
+        dx = (0.0f < other->trans.x - obj->trans.x) ? other->trans.x - obj->trans.x : 0.0f - (other->trans.x - obj->trans.x);
+        dz = (0.0f < other->trans.z - obj->trans.z) ? other->trans.z - obj->trans.z : 0.0f - (other->trans.z - obj->trans.z);
+        if ((dx < range) & (dz < range)) {
+            if (other->trans.y < obj->trans.y + 36.0f && other->trans.y + 150.0f > obj->trans.y - 36.0f) {
+                other->work[0] = 1;
+                D_801099C0_all_fired_up[data->player] = func_800E6E9C_minigame();
+                func_8004AC98_main(0x440, data->player);
+                func_8004ACE0_main(0x286, data->player);
+                omVibrate(data->player, 2, 2, 20);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80107DA4_all_fired_up);
 
