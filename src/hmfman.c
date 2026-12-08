@@ -274,7 +274,82 @@ s32 Hu3DModelLink(s16 linkMdlId) {
     return modelId;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001A894_main);
+void func_80017D24_main(f32 mf[4][4], f32 x, f32 y, f32 z);
+void func_80088910_main(f32 mf[4][4], f32 x, f32 y, f32 z);
+
+s32 func_8001A894_main(s32 attr, void *dl, s32 mode) {
+    HmfModel *modelP;
+    HmfData *hmf;
+    s16 modelId;
+
+    for (modelId = 0; modelId < HU3D_MODEL_MAX; modelId++) {
+        if (HmfModelData[modelId].hmf == NULL) {
+            break;
+        }
+    }
+    if (modelId == HU3D_MODEL_MAX) {
+        osSyncPrintf(D_800A6BBC_main);
+        return -1;
+    }
+    D_800D5204_main = 10000 + modelId * 2;
+    D_800CDD6A_main = 10001 + modelId * 2;
+    modelP = &HmfModelData[modelId];
+    hmf = modelP->hmf = HuMemAllocTag(sizeof(HmfData), D_800CDD6A_main);
+    hmf->unk0E = D_800D5204_main;
+    hmf->unk3C = dl;
+    hmf->unk0B = 1;
+    hmf->unk00 = ((u32)attr >> 10) & 7;
+    modelP->unk70 = 0;
+    modelP->hmf->unk98 = NULL;
+    modelP->unk08 = 0xFF;
+    modelP->unk18 = attr | 1;
+    modelP->unk40 =
+        modelP->unk03 =
+            modelP->unk48 =
+                modelP->unk4C =
+                    modelP->unk05 =
+                        modelP->unk54 = 0;
+    modelP->unk50 = 1.0f;
+    modelP->unk44 = 1.0f;
+    modelP->unk04 = -1;
+    modelP->unk02 = -1;
+    modelP->unk09 = -1;
+    modelP->unkB4 = 0;
+    modelP->pos.x = modelP->pos.y = modelP->pos.z = 0.0f;
+    modelP->rot.x = modelP->rot.y = modelP->rot.z = 0.0f;
+    modelP->scale.x = modelP->scale.y = modelP->scale.z = 1.0f;
+    switch (mode & 6) {
+        case 4:
+            func_8008A070_main(modelP->mtx);
+            hmf->unk3C = HuMemAllocTag(4, D_800CDD6A_main);
+            hmf->unk3C->unk00[0] = dl;
+            hmf->unk60 = HuMemAllocTag(0x68, D_800CDD6A_main);
+            hmf->unk10 = 1;
+            hmf->unk14 = 1;
+            hmf->unk38 = 0;
+            hmf->unkC8 = NULL;
+            hmf->unk60->unk50 = 0;
+            hmf->unk60->unk20 = -1;
+            hmf->unk60->unk5C = -1;
+            hmf->unk60->unk60 = 0;
+            hmf->unkB4 = 0;
+            hmf->unk0A = 0;
+            hmf->unkD4 = func_80017D24_main;
+            hmf->unkD8 = func_80088910_main;
+            hmf->unk60->unk42 = hmf->unk60->unk44 = hmf->unk60->unk46 = -0x8000;
+            hmf->unk60->unk48 = hmf->unk60->unk4A = hmf->unk60->unk4C = -0x8000;
+        case 0:
+        case 2:
+            modelP->unk01 = -1;
+            break;
+        case 6:
+            modelP->unk01 = 0;
+            break;
+    }
+    modelP->unk00 = mode | 1;
+    D_800D1FE8_main++;
+    return modelId;
+}
 
 s16 func_8001ABD4_main(s16 arg0, s8 arg1) {
     s16 idx = Hu3DModelLink(arg0);
