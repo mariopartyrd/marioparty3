@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 void func_800ECD0C_name_81(s16 playerNo, s16 link, s16 idx);
 
 void func_800E95C4_name_81(Gfx **arg0, Mtx *arg1, s32 arg2);
@@ -308,7 +309,25 @@ void func_800EA388_name_81(s16 arg0) {
     omAddPrcObj(func_800EA2C8_name_81, 0xEF00, 0, 0)->user_data = (void *)(s32)arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA3CC_name_81);
+void func_800EA3CC_name_81(s16 arg0, void *arg1) {
+    switch (arg0) {
+        case -2:
+            D_80105114_name_81 = arg1;
+            break;
+        case -3:
+            D_80105118_name_81 = arg1;
+            break;
+        case -4:
+            D_8010511C_name_81 = arg1;
+            break;
+        case -5:
+            D_80105120_name_81 = arg1;
+            break;
+        default:
+            MBDMasuGet(arg0)->event_list = arg1;
+            break;
+    }
+}
 
 void func_800EA46C_name_81(event_table_entry *arg0) {
     event_table_entry *entry;
