@@ -572,7 +572,48 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_800257BC_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_800260F0_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_80029FB4_main);
+extern s16 D_800CDD66_main;
+
+void func_80029FB4_main(HmfData *hmf, s16 idx) {
+    s16 *p;
+
+    gSPClearGeometryMode(gMainGfxPos++, G_LIGHTING);
+    p = (s16 *)((Vtx *)D_800D5308_main + D_800CE1CE_main++);
+    *p++ = hmf->unk60[idx].unk42;
+    *p++ = hmf->unk60[idx].unk44;
+    *p = hmf->unk60[idx].unk46;
+    p = (s16 *)((Vtx *)D_800D5308_main + D_800CE1CE_main++);
+    *p++ = hmf->unk60[idx].unk42;
+    *p++ = hmf->unk60[idx].unk4A;
+    *p = hmf->unk60[idx].unk46;
+    p = (s16 *)((Vtx *)D_800D5308_main + D_800CE1CE_main++);
+    *p++ = hmf->unk60[idx].unk48;
+    *p++ = hmf->unk60[idx].unk4A;
+    *p = hmf->unk60[idx].unk46;
+    p = (s16 *)((Vtx *)D_800D5308_main + D_800CE1CE_main++);
+    *p++ = hmf->unk60[idx].unk48;
+    *p++ = hmf->unk60[idx].unk44;
+    *p = hmf->unk60[idx].unk46;
+    p = (s16 *)((Vtx *)D_800D5308_main + D_800CE1CE_main++);
+    *p++ = hmf->unk60[idx].unk42;
+    *p++ = hmf->unk60[idx].unk44;
+    *p = hmf->unk60[idx].unk4C;
+    p = (s16 *)((Vtx *)D_800D5308_main + D_800CE1CE_main++);
+    *p++ = hmf->unk60[idx].unk42;
+    *p++ = hmf->unk60[idx].unk4A;
+    *p = hmf->unk60[idx].unk4C;
+    p = (s16 *)((Vtx *)D_800D5308_main + D_800CE1CE_main++);
+    *p++ = hmf->unk60[idx].unk48;
+    *p++ = hmf->unk60[idx].unk4A;
+    *p = hmf->unk60[idx].unk4C;
+    p = (s16 *)((Vtx *)D_800D5308_main + D_800CE1CE_main++);
+    *p++ = hmf->unk60[idx].unk48;
+    *p++ = hmf->unk60[idx].unk44;
+    *p = hmf->unk60[idx].unk4C;
+    gSPVertex(gMainGfxPos++, (Vtx *)0x01000000 + D_800CDD66_main, D_800CE1CE_main - D_800CDD66_main, 0);
+    D_800CDD66_main = D_800CE1CE_main;
+    gSPCullDisplayList(gMainGfxPos++, 0, 7);
+}
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002A358_main);
 
