@@ -1,5 +1,10 @@
 #include "common.h"
 #include "ovl_81.h"
+extern s16 D_80105440_name_81;
+extern f32 D_80105424_name_81;
+extern Vec2f D_80105428_name_81;
+extern Vec2f D_80105430_name_81;
+
 void func_800F6FE8_name_81(omObjData *obj);
 
 typedef struct Name81Panel {
@@ -175,7 +180,26 @@ s32 func_800F6CA0_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6CEC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6E3C_name_81);
+void func_800F6E3C_name_81(f32 arg0, f32 arg1) {
+    void *temp_s0;
+
+    if (D_80105420_name_81 == -1) {
+        D_80105420_name_81 = HuSprGrpCreate(1, 5);
+        temp_s0 = DataRead(0x130261);
+        D_80105428_name_81.y = arg1;
+        D_80105422_name_81 = func_80055810_main(temp_s0);
+        DataClose(temp_s0);
+        func_80055024_main(D_80105420_name_81, 0, D_80105422_name_81, 0);
+        HuSprPriSet(D_80105420_name_81, 0, 0x4780);
+        HuSprAttrSet(D_80105420_name_81, 0, 0x1000);
+        func_80054904_main(D_80105420_name_81, 0, 0xA0, D_80105428_name_81.y);
+        HuSprScaleSet(D_80105420_name_81, 0, 0.0f, 0.0f);
+        D_80105424_name_81 = 0.0f;
+        D_80105428_name_81.x = arg0;
+        D_80105430_name_81.x = D_80105430_name_81.y = 0.0f;
+        D_80105440_name_81 = 0;
+    }
+}
 
 void func_800F6F84_name_81(void) {
     if (D_80105420_name_81 != -1) {
