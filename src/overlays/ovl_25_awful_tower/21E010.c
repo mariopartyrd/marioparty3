@@ -1,4 +1,41 @@
 #include "common.h"
+typedef struct {
+    s32 v[4];
+} AwfulTowerI4;
+
+typedef struct {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[0x1E];
+} AwfulTowerSprGrp; // Size 0x24
+
+extern AwfulTowerI4 D_8010CCC0_awful_tower;
+extern AwfulTowerI4 D_8010CCD0_awful_tower;
+extern Gfx D_8010CBA0_awful_tower[];
+extern f32 D_8010D320_awful_tower[];
+extern s16 D_8010D3D0_awful_tower[];
+extern u32 D_8010D3DC_awful_tower;
+extern s16 D_8010D3E4_awful_tower;
+extern s8 D_8010D3FC_awful_tower;
+extern f32 D_800D54FC_main[][3];
+extern AwfulTowerSprGrp *D_800CD1DC_main;
+extern Gfx *gMainGfxPos;
+
+#define gSPScisTextureRectangle_MP(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy)                                                                                                  \
+    {                                                                                                                                                                            \
+        Gfx *_g = (pkt);                                                                                                                                                         \
+        _g->words.w0 = (_SHIFTL(G_TEXRECT, 24, 8) |                                                                                                                              \
+                        _SHIFTL(MAX((s16)(xh), 0), 12, 12) |                                                                                                                     \
+                        _SHIFTL(MAX((s16)(yh), 0), 0, 12));                                                                                                                      \
+        _g->words.w1 = (_SHIFTL((tile), 24, 3) |                                                                                                                                 \
+                        _SHIFTL(MAX((s16)(xl), 0), 12, 12) |                                                                                                                     \
+                        _SHIFTL(MAX((s16)(yl), 0), 0, 12));                                                                                                                      \
+        gImmp1(pkt, G_RDPHALF_1,                                                                                                                                                 \
+               (_SHIFTL(((s) - (((s16)(xl) < 0) ? (((s16)(dsdx) < 0) ? (MAX((((s16)(xl) * (s16)(dsdx)) >> 7), 0)) : (MIN((((s16)(xl) * (s16)(dsdx)) >> 7), 0))) : 0)), 16, 16) | \
+                _SHIFTL(((t) - (((s32)(yl) < 0) ? (((s16)(dtdy) < 0) ? (MAX((((s16)(yl) * (s16)(dtdy)) >> 7), 0)) : (MIN((((s16)(yl) * (s16)(dtdy)) >> 7), 0))) : 0)), 0, 16))); \
+        gImmp1(pkt, G_RDPHALF_2, (_SHIFTL((s16)(dsdx), 16, 16) | _SHIFTL((s16)(dtdy), 0, 16)));                                                                                  \
+    }
 
 void func_80107858_awful_tower(void);
 
@@ -65,17 +102,137 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106FDC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80107734_awful_tower);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CE40_awful_tower);
+void func_80107858_awful_tower(void) {
+    s32 order[4] = { 3, 2, 1, 0 };
+    AwfulTowerI4 startL = D_8010CCC0_awful_tower;
+    AwfulTowerI4 startR = D_8010CCD0_awful_tower;
+    s32 startS[4] = { 0, 25, 25, 25 };
+    s32 endL[4] = { 0, 0, 0, 0 };
+    s32 endR[4] = { 320, 320, 320, 320 };
+    s32 endS[4] = { 0, 0, 0, 0 };
+    u8 drawOrder[4] = { 0, 1, 2, 3 };
+    AwfulTowerI4 curL = D_8010CCC0_awful_tower;
+    AwfulTowerI4 curR = D_8010CCD0_awful_tower;
+    HuSprite *spr;
+    HuSprite_Unk84_Unk00_Struct *img;
+    f32 rate;
+    f32 w0;
+    f32 w1;
+    f32 scale;
+    s16 i;
+    s16 j;
+    s16 k;
+    s32 x0;
+    s32 x1;
+    s32 top;
+    s32 bot;
+    s16 p;
+    s32 ofs;
+    s32 xl;
+    s32 xh;
+    s32 yl;
+    s32 yh;
+    s32 s;
+    s32 dsdx;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CE50_awful_tower);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CE60_awful_tower);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CE70_awful_tower);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CE80_awful_tower);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80107858_awful_tower);
+    rate = 0.0f;
+    if (D_8010D3FC_awful_tower < 4) {
+        for (i = 0, k = 0; i < 4; i++) {
+            if (D_8010D3FC_awful_tower == i) {
+                if (D_8010D3E4_awful_tower == 4 && D_8010D3DC_awful_tower < 30) {
+                    rate = 1.0f - D_8010D3DC_awful_tower / 29.0f;
+                    rate = ((1.0f - rate) + 1.0f - rate * rate * rate) * 0.5;
+                } else if (D_8010D3E4_awful_tower == 7 ||
+                           (D_8010D3E4_awful_tower == 4 && D_8010D3DC_awful_tower >= 30)) {
+                    rate = 1.0f;
+                }
+            } else {
+                drawOrder[k++] = i;
+            }
+        }
+        drawOrder[k] = D_8010D3FC_awful_tower;
+    }
+    if (rate > 0.0f) {
+        w0 = 1.0f - rate;
+        w1 = 1.0f - w0;
+        scale = ((w0 * 160.0f + w1 * 320.0f) - (w0 * 93.0f + w1 * 0.0f)) / (w0 * 67.0f + w1 * 113.0f);
+        x0 = curL.v[D_8010D3FC_awful_tower] =
+            startL.v[D_8010D3FC_awful_tower] * w0 + endL[D_8010D3FC_awful_tower] * w1;
+        x1 = curR.v[D_8010D3FC_awful_tower] =
+            startR.v[D_8010D3FC_awful_tower] * w0 + endR[D_8010D3FC_awful_tower] * w1;
+        ScissorSet(D_8010D3FC_awful_tower, x0, 0.0f, x1, 240.0f);
+        ViewportSet(D_8010D3FC_awful_tower, scale * 320.0f * 2.0f, scale * 240.0f * 2.0f, 511.0f,
+                    ((D_8010D3FC_awful_tower * 68 + 59) * w0 + w1 * 160.0f) * 4.0f, 480.0f, 511.0f);
+        D_800D54FC_main[D_8010D3FC_awful_tower][0] =
+            w0 * D_8010D320_awful_tower[D_8010D3FC_awful_tower] + w1 * 4605.0f;
+        for (i = 0; i < 4; i++) {
+            if (D_8010D3FC_awful_tower != i) {
+                if (i < D_8010D3FC_awful_tower) {
+                    curL.v[i] = MIN(x0, curL.v[i]);
+                    curR.v[i] = MIN(x0, curR.v[i]);
+                } else {
+                    curL.v[i] = MAX(x1, curL.v[i]);
+                    curR.v[i] = MAX(x1, curR.v[i]);
+                }
+            }
+        }
+    }
+    gSPDisplayList(gMainGfxPos++, D_8010CBA0_awful_tower);
+    gDPSetTextureLUT(gMainGfxPos++, G_TT_RGBA16);
+    for (i = 3; i >= 0; i--) {
+        spr = HuSprGet(D_800CD1DC_main[D_8010D3D0_awful_tower[order[i]]].unk04, 0);
+        img = &spr->unk_84->unk00[spr->unk_90];
+        for (j = 0; j < 9; j++) {
+            top = j * 16;
+            bot = (top + 17 > 130) ? 130 : top + 17;
+            if (i != 0) {
+                gDPLoadTextureTile(gMainGfxPos++, (u8 *)img->unk00 + top * 114, G_IM_FMT_CI, G_IM_SIZ_8b, 114, 131,
+                                   0, 0, 114, bot - top, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                   G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                gDPLoadTLUT_pal256(gMainGfxPos++, spr->unk_84->unk0C);
+            } else {
+                gDPLoadTextureTile_4b(gMainGfxPos++, (u8 *)img->unk00 + top * 57, G_IM_FMT_CI, 114, 131,
+                                      0, 0, 114, bot - top, 0, G_TX_NOMIRROR | G_TX_CLAMP,
+                                      G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                gDPLoadTLUT_pal16(gMainGfxPos++, 0, spr->unk_84->unk0C);
+            }
+            for (k = 0; k < 4; k++) {
+                p = drawOrder[k];
+                if (rate > 0.0f) {
+                    if (curL.v[p] == curR.v[p]) {
+                        continue;
+                    }
+                    gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, curL.v[p], 0,
+                                  curR.v[p] - (p == D_8010D3FC_awful_tower), 240);
+                }
+                if (p == D_8010D3FC_awful_tower) {
+                    w0 = 1.0f - rate;
+                    w1 = 1.0f - w0;
+                } else {
+                    w0 = 1.0f;
+                    w1 = 0.0f;
+                }
+                ofs = (D_8010D320_awful_tower[p] - 650.0f) / 3850.0 * -284.0 + 284.0;
+                xl = (startL.v[p] * w0 + endL[p] * w1) * 4.0f;
+                xh = (startR.v[p] * w0 + endR[p] * w1) * 4.0f;
+                yl = ((top + i * 131 - ofs - 120) * (w0 + w1 * 2.831858407079646) + 120.0) * 4.0;
+                yh = ((bot + 2 + i * 131 - ofs - 120) * (w0 + w1 * 2.831858407079646) + 120.0) * 4.0 - 1.0;
+                if (xl > 1280 || xh < 0) {
+                    continue;
+                }
+                if (yl > 960 || yh < 0) {
+                    continue;
+                }
+                s = (startS[p] * w0 + endS[p] * w1) * 32.0;
+                dsdx = (w0 * 67.0f + w1 * 113.0f) / ((w0 * 160.0f + w1 * 320.0f) - (w0 * 93.0f + w1 * 0.0f)) * 1024.0;
+                gSPScisTextureRectangle_MP(gMainGfxPos++, xl, yl, xh, yh, G_TX_RENDERTILE, s, 0, dsdx, dsdx);
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        ScissorSet(i, curL.v[i], 0.0f, curR.v[i], 240.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80108880_awful_tower);
 
