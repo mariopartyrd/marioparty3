@@ -595,7 +595,29 @@ void func_8001C954_main(s16 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001CAA4_main);
+void func_8001CAA4_main(s16 idx, s16 other, f32 t) {
+    HmfData *hmf = HmfModelData[idx].hmf;
+    Vtx_tn *src = hmf->unk40;
+    Vtx_tn *src2 = HmfModelData[other].hmf->unk40;
+    Vtx_tn *dst = (Vtx_tn *)hmf->unk44[D_800D2008_main];
+    s16 count;
+    s16 i;
+
+    count = hmf->unk18;
+    for (i = 0; i < count; i++, dst++) {
+        *dst = *src;
+        if (src->ob[0] != src2->ob[0] || src->ob[1] != src2->ob[1] || src->ob[2] != src2->ob[2]) {
+            dst->ob[0] = src->ob[0] * t + src2->ob[0] * (1.0f - t);
+            dst->ob[1] = src->ob[1] * t + src2->ob[1] * (1.0f - t);
+            dst->ob[2] = src->ob[2] * t + src2->ob[2] * (1.0f - t);
+            dst->n[0] = src->n[0] * t + src2->n[0] * (1.0f - t);
+            dst->n[1] = src->n[1] * t + src2->n[1] * (1.0f - t);
+            dst->n[2] = src->n[2] * t + src2->n[2] * (1.0f - t);
+        }
+        src++;
+        src2++;
+    }
+}
 
 void func_8001CD34_main(s16 arg0, s16 arg1, f32 arg2, const char *name, s32 arg4) {
     HmfData *hmf0 = HmfModelData[arg0].hmf;
