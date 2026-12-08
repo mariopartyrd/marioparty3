@@ -141,12 +141,12 @@ typedef struct HuSprite {
     /* 0x116 */ s16 unk_116;
     /* 0x118 */ struct HuSprite *unk_118; // next sprite in the priority-sorted draw list
     /* 0x11C */ struct HuSprite *unk_11C; // previous sprite in the priority-sorted draw list
-    /* 0x120 */ void *unk_120;
+    /* 0x120 */ s32 unk_120; // current buffer index
     /* 0x124 */ void *unk_124;
     /* 0x128 */ void *unk_128[3];
     /* 0x134 */ void *unk_134[3];
     /* 0x140 */ Mtx unk_140[3];
-    /* 0x200 */ char unk_200_pad[0x4];
+    /* 0x200 */ s32 unk_200; // previous attr
     /* 0x204 */ u16 unk_204;
     /* 0x206 */ u16 unk_206;
     /* 0x208 */ u16 unk_208;

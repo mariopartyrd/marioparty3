@@ -420,7 +420,7 @@ void func_80052E68_main(HuSprGrp *group, u16 count) {
         func_8008A0D0_main(&sprite->unk_140[0]);
         func_8008A0D0_main(&sprite->unk_140[1]);
         func_8008A0D0_main(&sprite->unk_140[2]);
-        sprite->unk_120 = NULL;
+        sprite->unk_120 = 0;
         sprite->unk_124 = NULL;
         sprite->unk_204 = sprite->unk_206 = 0;
         sprite->unk_208 = 0x140;
@@ -1402,7 +1402,103 @@ void func_80056650_main(HuSprite *sprite) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprman", func_80056758_main);
+void func_80056758_main(HuSprite *sprite) {
+    HuSprite_Unk84_Unk00_Struct *tex;
+    s32 shift;
+    s32 siz;
+    s32 w;
+    u32 rows;
+    u32 n;
+    u32 diff;
+
+    siz = 0;
+    shift = 0;
+    sprite->unk_24 = (u8)sprite->unk_92 ^ sprite->unk_5C;
+    if (sprite->unk_84 == NULL || (sprite->unk_24 & 0x8000)) {
+        return;
+    }
+    if (__builtin_fabs(fmod(sprite->unk_20, 360.0)) > 0.1f || (sprite->unk_24 & 0x3C0C00) || (sprite->unk_24 & 0x30000) == 0x30000 || (sprite->unk_24 & 0x20000000)) {
+        tex = &sprite->unk_84->unk00[sprite->unk_90];
+        switch (sprite->unk_84->unk18 & 0x7FFF) {
+            case 4:
+                siz = 2;
+                shift = 0;
+                break;
+            case 8:
+                siz = 2;
+                shift = 1;
+                break;
+            case 16:
+                siz = 0;
+                shift = 2;
+                break;
+            case 24:
+                siz = 0;
+                shift = 3;
+                break;
+        }
+        w = ((tex->unk04 << shift) >> 4 << 4) >> shift;
+        if (w < tex->unk04) {
+            w += 16 >> shift;
+        }
+        switch (siz) {
+            case 2:
+                if ((0x1000 >> shift) >= tex->unk06 * w) {
+                    rows = tex->unk06;
+                } else {
+                    rows = (0x1000 >> shift) / w;
+                }
+                break;
+            case 4:
+                rows = tex->unk06;
+                if (tex->unk06 * w > 0x1000) {
+                    rows = 0x1000 / w;
+                }
+                break;
+            default:
+                if ((0x2000 >> shift) >= tex->unk06 * w) {
+                    rows = tex->unk06;
+                } else {
+                    rows = (0x2000 >> shift) / w;
+                }
+                break;
+        }
+        n = tex->unk06 / rows;
+        sprite->unk_24 |= 0x40000000;
+        if (!(sprite->unk_24 & 0x8000000)) {
+            D_800D1FDC_main += !(sprite->unk_24 & 0x2000) ? (n + 2) * 32 : (n + 2) * 64;
+        } else {
+            diff = sprite->unk_24 ^ sprite->unk_200;
+            if (sprite->unk_124 == NULL || (diff & 0x40000000)) {
+                sprite->unk_24 |= 0x10000000;
+            }
+            if (sprite->unk_24 & 0x10000000) {
+                if (sprite->unk_128[sprite->unk_120] != NULL) {
+                    HuMemFree(sprite->unk_128[sprite->unk_120]);
+                    HuMemFree(sprite->unk_134[sprite->unk_120]);
+                    sprite->unk_128[sprite->unk_120] = NULL;
+                    sprite->unk_134[sprite->unk_120] = NULL;
+                }
+                sprite->unk_134[sprite->unk_120] = HuMemAlloc(!(sprite->unk_24 & 0x2000) ? (n + 2) * 32 : (n + 2) * 64);
+            }
+        }
+    } else {
+        sprite->unk_24 &= ~0x40000000;
+        if (sprite->unk_24 & 0x8000000) {
+            diff = sprite->unk_24 ^ sprite->unk_200;
+            if (sprite->unk_124 == NULL || (diff & 0x40000000)) {
+                sprite->unk_24 |= 0x10000000;
+            }
+            if ((sprite->unk_24 & 0x10000000) && sprite->unk_128[sprite->unk_120] != NULL) {
+                HuMemFree(sprite->unk_128[sprite->unk_120]);
+                HuMemFree(sprite->unk_134[sprite->unk_120]);
+                sprite->unk_128[sprite->unk_120] = NULL;
+                sprite->unk_134[sprite->unk_120] = NULL;
+            }
+        }
+    }
+    sprite->unk_200 = sprite->unk_24;
+}
 
 void func_80056BAC_main(void) {
     s16 i;
