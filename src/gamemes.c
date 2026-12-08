@@ -768,7 +768,122 @@ INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A3C4_main);
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A81C_main);
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A9C8_main);
+extern u8 D_800A136C_main[];
+extern u8 D_800A1334_main[];
+
+s32 func_8003A9C8_main(u8 *str, s32 flag, s32 *out) {
+    u16 c;
+    u8 next;
+    s32 i;
+    s32 v;
+
+    c = str[0];
+    next = str[1];
+    *out = 0;
+    if (c >= 'A' && c <= 'Z') {
+        *out = c - 'A';
+        return 0;
+    }
+    if (c >= 'a' && c <= 'z') {
+        *out = c - 'a';
+        return 1;
+    }
+    if (c >= '0' && c <= '9') {
+        *out = c - '0';
+        return 2;
+    }
+    if (flag == 0) {
+        if (c >= 0x86 && c <= 0xBD) {
+            if (next >= 0x80 && next <= 0x81) {
+                for (i = 0; i < 20; i++) {
+                    if (c == D_800A136C_main[i]) {
+                        break;
+                    }
+                }
+                if (next == 0x81) {
+                    i += 5;
+                }
+                *out = i;
+                return 5;
+            }
+            for (i = 0; i < 55; i++) {
+                if (c == D_800A1334_main[i]) {
+                    break;
+                }
+            }
+            *out = i;
+            return 4;
+        }
+        if (c >= 0xC6 && c <= 0xFD) {
+            c -= 0x40;
+            if (next >= 0x80 && next <= 0x81) {
+                for (i = 0; i < 20; i++) {
+                    if (c == D_800A136C_main[i]) {
+                        break;
+                    }
+                }
+                if (next == 0x81) {
+                    i += 5;
+                }
+                *out = i;
+                return 7;
+            }
+            for (i = 0; i < 55; i++) {
+                if (c == D_800A1334_main[i]) {
+                    break;
+                }
+            }
+            *out = i;
+            return 6;
+        }
+    } else {
+        if (c >= 0x90 && c <= 0xAF) {
+            return 8;
+        }
+        if (c >= 0xD0 && c <= 0xEF) {
+            return 8;
+        }
+    }
+    switch (c) {
+        case 0x7D:
+            *out = 6;
+            break;
+        case 0x82:
+            *out = 10;
+            break;
+        case 0x85:
+            *out = 7;
+            break;
+        case 0xC2:
+            *out = 1;
+            break;
+        case 0xC4:
+            *out = 1;
+            break;
+        case 0xC6:
+            *out = 8;
+            break;
+        case 0x5C:
+            *out = 5;
+            break;
+        case 0x84:
+            *out = 2;
+            break;
+        case 0xC3:
+            *out = 3;
+            break;
+        case 0xC5:
+            *out = 3;
+            break;
+        case 0xC7:
+            *out = 9;
+            break;
+        case 0x3D:
+            *out = 4;
+            break;
+    }
+    return 3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003AC9C_main);
 
