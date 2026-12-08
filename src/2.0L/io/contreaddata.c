@@ -1,6 +1,37 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/contreaddata", osContStartReadData);
+typedef struct {
+    u8 dummy;
+    u8 txsize;
+    u8 rxsize;
+    u8 cmd;
+    u16 button;
+    s8 stick_x;
+    s8 stick_y;
+} __OSContReadFormat;
+
+extern u8 D_800D1F58_main;
+extern u32 D_800CC3F0_main[];
+extern u8 D_800CE204;
+void __osSiGetAccess(void);
+void __osSiRelAccess(void);
+s32 __osSiRawStartDma(s32 direction, void *dramAddr);
+void __osPackReadData(void);
+
+s32 osContStartReadData(OSMesgQueue *mq) {
+    s32 ret = 0;
+
+    __osSiGetAccess();
+    if (D_800D1F58_main != 1) {
+        __osPackReadData();
+        ret = __osSiRawStartDma(OS_WRITE, D_800CC3F0_main);
+        osRecvMesg(mq, NULL, OS_MESG_BLOCK);
+    }
+    ret = __osSiRawStartDma(OS_READ, D_800CC3F0_main);
+    D_800D1F58_main = 1;
+    __osSiRelAccess();
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/io/contreaddata", osContGetReadData);
 
