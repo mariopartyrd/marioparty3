@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+void func_800F6FE8_name_81(omObjData *obj);
 
 typedef struct Name81Panel {
     /* 0x00 */ u8 flags;
@@ -13,7 +14,7 @@ typedef struct Name81Panel {
     /* 0x14 */ char unk14[0x58];
 } Name81Panel; // sizeof 0x6C
 extern Name81Panel D_80105630_name_81[];
-extern s32 D_80105444_name_81[];
+extern omObjData *D_80105444_name_81[];
 
 extern s32 D_801014E0_name_81;
 extern s32 D_801014E4_name_81;
@@ -227,7 +228,28 @@ void func_800F6FE8_name_81(omObjData *obj) {
     obj->scale.z += 2.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F7228_name_81);
+void func_800F7228_name_81(s32 playerIndex, s32 coinAmount, s32 arg2) {
+    if (coinAmount != 0) {
+        if (D_80105444_name_81[playerIndex] != NULL) {
+            func_800F37E0_name_81(playerIndex, coinAmount);
+            return;
+        }
+
+        if ((GwPlayer[playerIndex].coin == 0) && (coinAmount < 0)) {
+            return;
+        }
+
+        D_80105444_name_81[playerIndex] = omAddObj(-0x8000, 0, 0, -1, func_800F6FE8_name_81);
+        D_80105444_name_81[playerIndex]->work[0] = playerIndex;
+        D_80105444_name_81[playerIndex]->trans.x = coinAmount;
+
+        D_80105444_name_81[playerIndex]->scale.x = coinAmount > 0.0f ? (30.0f / coinAmount) : (30.0f / (0.0f - coinAmount));
+
+        (D_80105444_name_81[playerIndex])->scale.y = 0.0f;
+        (D_80105444_name_81[playerIndex])->scale.z = 3.0f;
+        (D_80105444_name_81[playerIndex])->work[3] = arg2;
+    }
+}
 
 void func_800F7378_name_81(s32 arg0, s32 arg1) {
     func_800F7228_name_81(arg0, arg1, 1);
