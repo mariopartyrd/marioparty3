@@ -143,4 +143,16 @@ void func_8008D130_main(f32 a[4][4], f32 b[4][4], f32 res[4][4]) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/8D8C0", func_8008D1F0_main);
+void func_8008D1F0_main(Mtx *m, Mtx *n, Mtx *res) {
+    f32 m1[4][4];
+    f32 m2[4][4];
+    u16(*src)[4];
+
+    func_80089980_main((Mtx *)m1, m);
+    src = (u16(*)[4])n;
+    m2[3][0] = (s32)((src[3][0] << 16) | src[7][0]) * (1.0f / 65536.0f);
+    m2[3][1] = (s32)((src[3][1] << 16) | src[7][1]) * (1.0f / 65536.0f);
+    m2[3][2] = (s32)((src[3][2] << 16) | src[7][2]) * (1.0f / 65536.0f);
+    func_8008D130_main(m1, m2, m1);
+    func_800898F0_main((Mtx *)m1, res);
+}
