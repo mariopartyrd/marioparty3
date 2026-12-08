@@ -886,7 +886,82 @@ s32 func_8003966C_main(GAMEMES *gMes, Gfx **arg1) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_80039A6C_main);
+s32 func_80039A6C_main(GAMEMES *gMes, Gfx **arg1) {
+    s32 i;
+    s32 ret;
+    s32 n;
+    f32 scale;
+    UnkGMesFx *fx;
+
+    ret = func_80038208_main(gMes);
+    n = 5;
+    switch (gMes->unk08) {
+        case 0:
+            func_80054904_main(gMes->strGId[0], 0, 0xA0, 0x78);
+            for (i = 0; i < n; i++) {
+                fx = &D_800B1BC0_main[i];
+                fx->unk00 = i * 22 - (n - 1) * 11;
+                fx->unk04 = i * (0.2f * 36) + 144.0f;
+                HuSprScaleSet(gMes->strGId[0], i + 1, fx->unk20, fx->unk24);
+                func_80054904_main(gMes->strGId[0], i + 1, fx->unk00, fx->unk04);
+            }
+            gMes->unk08 = 1;
+            break;
+        case 1:
+            if (gMes->unk04 >= 61) {
+                gMes->unk08 = 2;
+                for (i = 0; i < n; i++) {
+                    fx = &D_800B1BC0_main[i];
+                    fx->unk30 = 0xFF;
+                    func_80055458_main(gMes->strGId[0], i + 1, 0xFF);
+                }
+            } else if (gMes->unk0A == 0) {
+                for (i = 0; i < n; i++) {
+                    fx = &D_800B1BC0_main[i];
+                    if (fx->unk34 == 0) {
+                        fx->unk1C += -(7.2f / 10);
+                        fx->unk04 += fx->unk1C;
+                        if (fx->unk04 < 0.0f) {
+                            fx->unk04 = fx->unk1C = fx->unk1C * 0.5f;
+                            fx->unk34 = 1;
+                        }
+                    } else {
+                        fx->unk1C += (7.2f / 10);
+                        fx->unk04 += fx->unk1C;
+                        if (fx->unk04 > 0.0f) {
+                            fx->unk04 = 0.0f;
+                            fx->unk1C = 0.0f;
+                        }
+                    }
+                    func_80054904_main(gMes->strGId[0], i + 1, fx->unk00, fx->unk04);
+                }
+            }
+            func_80054904_main(gMes->strGId[0], 0, 0xA0, 0x78);
+            break;
+        case 2:
+            if (gMes->unk04 >= 90) {
+                gMes->unk08 = 5;
+                gMes->unk0A = 0;
+            }
+            break;
+        case 5:
+            if (gMes->unk0A < 6) {
+                scale = cosdf(gMes->unk0A * 15.0f);
+                gMes->unk0A++;
+            } else {
+                scale = 0.0f;
+                gMes->unk08 = 6;
+            }
+            for (i = 0; i < n; i++) {
+                HuSprScaleSet(gMes->strGId[0], i + 1, scale, scale);
+            }
+            gMes->stat = 2;
+            break;
+        case 7:
+            break;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_80039E80_main);
 
