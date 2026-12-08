@@ -431,7 +431,51 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_80029FB4_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002A358_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002AC5C_main);
+extern s16 D_800A0AE0_main[];
+extern u8 D_800CD2A0_main;
+extern u8 D_800D1F2A_main;
+extern u8 D_800D20A0_main;
+extern u8 D_800D211C_main;
+
+void func_8002AC5C_main(u32 flags) {
+    u8 mode;
+
+    mode = (flags >> 7) & 3;
+    if (mode != D_800D1F2A_main) {
+        D_800D1F2A_main = mode;
+        gDPSetTextureFilter(gMainGfxPos++, D_800A0AE0_main[mode]);
+    }
+    if (D_800D20A0_main != D_800D211C_main) {
+        D_800D211C_main = D_800D20A0_main;
+        if (D_800D20A0_main == 0) {
+            gSPSetGeometryMode(gMainGfxPos++, G_SHADING_SMOOTH);
+        } else {
+            gSPClearGeometryMode(gMainGfxPos++, G_SHADING_SMOOTH);
+        }
+    }
+    mode = (flags >> 9) & 3;
+    if (mode != D_800CD2A0_main) {
+        D_800CD2A0_main = mode;
+        switch (mode) {
+            case 0:
+                gDPSetColorDither(gMainGfxPos++, G_CD_DISABLE);
+                break;
+            case 1:
+                gDPSetColorDither(gMainGfxPos++, G_CD_NOISE);
+                break;
+            case 2:
+                gDPSetColorDither(gMainGfxPos++, G_CD_BAYER);
+                break;
+            case 3:
+                gDPSetColorDither(gMainGfxPos++, G_CD_MAGICSQ);
+                break;
+        }
+    }
+    if (D_800CE1C6_main != 0) {
+        gSPFogPosition(gMainGfxPos++, D_800D6B64_main, D_800CC0B6_main);
+        gDPSetFogColor(gMainGfxPos++, D_800D0599_main, D_800D41C4_main, D_800CDA84_main, 0xFF);
+    }
+}
 
 void func_8002AF40_main(void) {
     gMoveWd(gMainGfxPos++, G_MW_CLIP, G_MWO_CLIP_RNX, D_800A0AE8_main[D_800CC0A8_main * 2]);
