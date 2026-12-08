@@ -1189,7 +1189,77 @@ s16 func_8005630C_main(HuSprAnm *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprman", func_800563A4_main);
+void func_800563A4_main(HuSprAnm *anm) {
+    HuSprite_Unk84_Struct *desc = anm->unk00;
+    HuSprCelAnm *cel;
+    HuSprCelFrame *frame;
+    s16 old;
+
+    if (desc != NULL) {
+        anm->unk04 &= 0x80;
+        switch (anm->unk06) {
+            case 0:
+                break;
+            case 1:
+                if (desc->unk04 != NULL) {
+                    cel = &(*desc->unk04)[anm->unk08];
+                    frame = &cel->unk04[anm->unk0A];
+                    anm->unk0C += anm->unk10;
+                    if ((s16)anm->unk0C > (s16)frame->unk02) {
+                        anm->unk0C = 0.0f;
+                        anm->unk0A++;
+                        anm->unk04 |= 4;
+                        if (anm->unk0A >= cel->unk00) {
+                            anm->unk06 = 0;
+                            anm->unk04 |= 2;
+                        } else if ((s16)cel->unk04[anm->unk0A].unk02 < 0) {
+                            anm->unk0A = 0;
+                            anm->unk04 |= 8;
+                        }
+                    }
+                    anm->unk14 = frame->unk00;
+                    anm->unk17 = frame->unk04;
+                    anm->unk18 = frame->unk05;
+                    anm->unk16 = frame->unk06;
+                    anm->unk04 |= 1;
+                }
+                break;
+            case 2:
+                old = anm->unk0A;
+                anm->unk0C += anm->unk10;
+                anm->unk0A = (s32)anm->unk0C + anm->unk0A;
+                if (anm->unk0A != old) {
+                    anm->unk0C -= anm->unk0A - old;
+                    anm->unk04 |= 4;
+                }
+                if (anm->unk0A >= anm->unk00->unk10) {
+                    anm->unk0A = 0;
+                    anm->unk0C = 0.0f;
+                    anm->unk04 |= 8;
+                }
+                anm->unk14 = anm->unk0A;
+                anm->unk04 |= 1;
+                break;
+            case 3:
+                old = anm->unk0A;
+                anm->unk0C += anm->unk10;
+                anm->unk0A = (s32)anm->unk0C + anm->unk0A;
+                if (anm->unk0A != old) {
+                    anm->unk0C -= anm->unk0A - old;
+                    anm->unk04 |= 8;
+                }
+                if (anm->unk0A < 0 || anm->unk0A >= anm->unk00->unk10) {
+                    anm->unk0A = (anm->unk10 < 0.0f) ? 1 : anm->unk00->unk10 - 2;
+                    anm->unk0C = 0.0f;
+                    anm->unk10 = -anm->unk10;
+                    anm->unk04 |= 8;
+                }
+                anm->unk14 = anm->unk0A;
+                anm->unk04 |= 1;
+                break;
+        }
+    }
+}
 
 void func_80056650_main(HuSprite *sprite) {
     HuSprAnm *anm = &sprite->unk_68;
