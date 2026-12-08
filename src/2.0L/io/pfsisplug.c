@@ -46,4 +46,21 @@ void __osPfsRequestData(u8 cmd) {
     *ptr = 0xFE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/pfsisplug", __osPfsGetInitData);
+void __osPfsGetInitData(u8 *pattern, OSContStatus *data) {
+    u8 *ptr;
+    __OSContRequesFormat requestformat;
+    int i;
+    u8 bits = 0;
+
+    ptr = (u8 *)&__osPfsPifRam;
+    for (i = 0; i < D_800CE204; i++, ptr += sizeof(requestformat), data++) {
+        requestformat = *(__OSContRequesFormat *)ptr;
+        data->errno = (requestformat.rxsize & 0xC0) >> 4;
+        if (data->errno == 0) {
+            data->type = (requestformat.typel << 8) | requestformat.typeh;
+            data->status = requestformat.status;
+            bits |= 1 << i;
+        }
+    }
+    *pattern = bits;
+}
