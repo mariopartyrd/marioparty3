@@ -788,7 +788,97 @@ s32 func_8005E1D8_main(s16 id, s16 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005E348_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005EEE4_main);
+void func_8005EEE4_main(TextWindow *window, TextWindowUnkF4 *arg1) {
+    f32 dx;
+    f32 dy;
+    f32 len;
+    f32 ox;
+    f32 oy;
+    f32 sx;
+    f32 sy;
+    f32 x;
+    f32 y;
+
+    sy = 1.0f;
+    x = arg1->unk02 - 12;
+    y = arg1->unk04 + 8;
+    sx = sy;
+    switch (window->unk_6E[22]) {
+        case 0:
+            if (window->unk6A == -1) {
+                return;
+            }
+            HuSprAttrSet(window->unk_6C, 2, 0x8000);
+            return;
+        case 1:
+            if (window->unk_38 & 0x8000) {
+                window->unk_6E[27] = 0;
+                window->unk_6E[22] = 2;
+            } else {
+                sy = window->unk_6E[27] / 8.0f;
+                window->unk_6E[27]++;
+                sx = sy;
+                if (window->unk_6E[27] >= 8) {
+                    window->unk_6E[27] = 0;
+                    window->unk_6E[22] = 2;
+                }
+            }
+            break;
+        case 3:
+            window->unk_6E[27]++;
+            dx = window->unk_6E[25] - window->unk_6E[23];
+            dy = window->unk_6E[26] - window->unk_6E[24];
+            len = HuSqrtf(dx * dx + dy * dy);
+            ox = dx / len * 10.0f * window->unk_6E[27];
+            oy = dy / len * 10.0f * window->unk_6E[27];
+            dx = window->unk_6E[23] + ox - window->unk_6E[25];
+            dy = window->unk_6E[24] + oy - window->unk_6E[26];
+            if (dx * dx + dy * dy < 100.0f) {
+                x = window->unk_6E[25];
+                y = window->unk_6E[26];
+                window->unk_6E[27] = 0;
+                window->unk_6E[22] = 2;
+            } else {
+                x = window->unk_6E[23] + ox;
+                y = window->unk_6E[24] + oy;
+            }
+            break;
+        case 2:
+            window->unk_6E[27] = window->unk_6E[27] + 10.0f;
+            if (window->unk_6E[27] >= 181) {
+                window->unk_6E[27] = 0;
+            }
+            x += sindf(window->unk_6E[27]) * 4.0f;
+            break;
+        case 4:
+            if (window->unk_38 & 0x8000) {
+                sy = 0.0f;
+            } else if (window->unk_6E[27] >= 11) {
+                sy = 1.3333334f;
+            } else {
+                sy = ++window->unk_6E[27] / 30.0f + 1.0f;
+            }
+            sx = sy;
+            break;
+        case 5:
+            if (--window->unk_6E[27] == 0) {
+                window->unk_6E[27] = 0;
+                window->unk_6E[22] = 2;
+            }
+            break;
+    }
+    if (sx == 0.0f || sy == 0.0f) {
+        HuSprAttrSet(window->unk_6C, 2, 0x8000);
+        return;
+    }
+    dy = 0.8f;
+    dx = sx * dy;
+    HuSprScaleSet(window->unk_6C, 2, dx * window->unkEC, (dy = sy * dy) * window->unkF0);
+    func_80054904_main(window->unk_6C, 2, dx = x / dx * window->unkEC, dy = y / dy * window->unkF0);
+    if (!(window->unk_38 & 8)) {
+        HuSprAttrReset(window->unk_6C, 2, 0x8000);
+    }
+}
 
 void func_8005F364_main(s16 win) {
     TextWindow *window = &D_800CC69C_main[win];
