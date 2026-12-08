@@ -59,9 +59,60 @@ extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
 void func_80107A4C_fowl_play(omObjData *);
 
+typedef struct FowlCamWork {
+    /* 0x00 */ u8 index;
+    /* 0x01 */ u8 unk01;
+    /* 0x04 */ f32 zoom;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ Vec center;
+    /* 0x18 */ Vec rot;
+    /* 0x24 */ char unk24[4];
+} FowlCamWork; // sizeof 0x28
+extern f32 D_8010F328_fowl_play;
+extern f32 D_8010F2A8_fowl_play[4][4];
+extern f32 D_8010F2E8_fowl_play[4][4];
+void func_80105E4C_fowl_play(omObjData *);
+void func_80106528_fowl_play(f32 (*)[4], f32 (*)[4]);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80105BEC_fowl_play);
+void func_80105BEC_fowl_play(omObjData *obj) {
+    HuCamera *camera;
+    omObjData *camObj;
+    FowlCamWork *work;
+    s32 i;
+
+    CZoom = 1000.0f;
+    CRot.x = -15.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 160.0f;
+    Center.z = 0.0f;
+    omOutView(obj);
+    camera = gCameraList;
+    D_8010F328_fowl_play = sindf(camera->fov[0] / 2.0) / cosdf(camera->fov[0] / 2.0);
+    guMtxL2F(D_8010F2A8_fowl_play, &camera->mtxs[0].lookAtMtx);
+    guMtxL2F(D_8010F2E8_fowl_play, &camera->mtxs[0].lookAtMtx);
+    func_80106528_fowl_play(D_8010F2E8_fowl_play, D_8010F2E8_fowl_play);
+    for (i = 0; i < 2; i++) {
+        camObj = omAddObj(6, 1, 0, -1, func_80105E4C_fowl_play);
+        D_8010F290_fowl_play[i + 1] = camObj;
+        work = HuMemAllocTag(sizeof(FowlCamWork), 0x7918);
+        camObj->data = work;
+        memset(work, 0, sizeof(FowlCamWork));
+        work->index = i;
+        work->unk08 = 0;
+        work->unk01 = 2;
+        work->center.x = CenterM[i].x = Center.x;
+        work->center.y = CenterM[i].y = Center.y;
+        work->center.z = CenterM[i].z = Center.z;
+        work->rot.x = CRotM[i].x = CRot.x;
+        work->rot.y = CRotM[i].y = 90.0 - i * 180.0;
+        work->rot.z = CRotM[i].z = CRot.z;
+        work->zoom = CZoomM[i] = CZoom;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80105E4C_fowl_play);
 
