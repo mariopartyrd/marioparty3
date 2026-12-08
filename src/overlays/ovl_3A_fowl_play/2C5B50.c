@@ -1,5 +1,26 @@
 #include "common.h"
 #include "overlays/minigame.h"
+typedef struct FowlPlayerWork {
+    /* 0x00 */ char pad00[0x23];
+    /* 0x23 */ u8 unk23;
+    /* 0x24 */ char pad24[8];
+    /* 0x2C */ s16 unk2C;
+    /* 0x2E */ s16 unk2E;
+    /* 0x30 */ s16 unk30;
+    /* 0x32 */ s16 unk32;
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ s16 unk36;
+} FowlPlayerWork;
+
+void func_800E4A90_minigame(omObjData *);
+f32 sindf(f32);
+f32 cosdf(f32);
+double fabs(double);
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+extern u16 D_800D5558_main[4];
+void func_80109410_fowl_play(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, s32 *arg2);
+
 void func_80034998_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_800341D0_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -204,9 +225,115 @@ void func_80108A70_fowl_play(omObjData *obj, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", D_8010EE68_fowl_play);
+u16 func_80108B08_fowl_play(omObjData *obj) {
+    Vec pts[4] = { { 1000.0f, 0.0f, 0.0f }, { -1000.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1000.0f }, { 0.0f, 0.0f, -1000.0f } };
+    Vec v;
+    func_800E1BA8_minigame_ObjData *data;
+    FowlPlayerWork *w;
+    omObjData *chick;
+    FowlWork *cw;
+    f32 angle;
+    f32 dist;
+    f32 d;
+    f32 res;
+    f32 diff;
+    s16 pad;
+    u8 press;
+    u16 ret;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80108B08_fowl_play);
+    press = 0;
+    func_80109410_fowl_play(obj, &data, (s32 *)&w);
+    pad = data->unk57;
+    func_800E4A90_minigame(obj);
+    chick = D_8010F290_fowl_play[0];
+    cw = (FowlWork *)((func_800E1BA8_minigame_ObjData *)chick->data)->unk158;
+    if (D_8010F29E_fowl_play > 1500) {
+        v.x = chick->trans.x + sindf(cw->target) * 60.0;
+        v.z = chick->trans.z + cosdf(cw->target) * 60.0;
+    } else {
+        v.x = chick->trans.x + (w->unk23 * 0.5 + 1.0) * 20.0 * sindf(cw->target);
+        v.z = chick->trans.z + (w->unk23 * 0.5 + 1.0) * 20.0 * cosdf(cw->target);
+    }
+    angle = func_8010A9EC_fowl_play(v.x - obj->trans.x, v.z - obj->trans.z);
+    dist = func_8010AA64_fowl_play(&obj->trans, &chick->trans);
+    w->unk36--;
+    switch (w->unk2C) {
+        case 0:
+            if (dist < (w->unk23 * 5.0 + 20.0) * 20.0) {
+                w->unk2C = 1;
+            }
+            if (w->unk32 != 0) {
+                d = func_8010AA64_fowl_play(&obj->trans, &pts[w->unk32 - 1]);
+                angle = func_8010A9EC_fowl_play(pts[w->unk32 - 1].x - obj->trans.x, pts[w->unk32 - 1].z - obj->trans.z);
+                if (d < 200.0) {
+                    w->unk32 = 0;
+                }
+            } else {
+                w->unk32 = (s32)((f32)(s32)func_8010A9A0_fowl_play() * (1.0 / 65536) * 4.0) + 1;
+            }
+            if (w->unk36 == 0) {
+                w->unk2C = 2;
+                w->unk36 = w->unk23 * 20 + (u32)((s32)((f32)(s32)func_8010A9A0_fowl_play() * (1.0 / 65536) * 40.0) + 30);
+            }
+            break;
+        case 1:
+            if (dist >= (w->unk23 * 5.0 + 25.0) * 20.0) {
+                w->unk2C = 0;
+            }
+            if (w->unk2E == 0) {
+                w->unk2E = (s32)((f32)(s32)func_8010A9A0_fowl_play() * (1.0 / 65536) * 60.0) + 10;
+                w->unk30 = (f32)(s32)(func_8010A9A0_fowl_play() - 0x8000) * (1.0 / 32768) * (55 - w->unk23 * 5);
+            }
+            w->unk2E--;
+            if (dist < data->unk48 + cw->unkC + 26.0) {
+                if (D_8010F29E_fowl_play > 1260) {
+                    w->unk34 = 3;
+                } else if ((s32)((f32)(s32)func_8010A9A0_fowl_play() * (1.0 / 65536) * (6 - w->unk23)) == 0) {
+                    press = 1;
+                }
+            } else if (w->unk34 != 0) {
+                if (--w->unk34 == 0) {
+                    press = 1;
+                }
+            }
+            if (w->unk36 == 0) {
+                w->unk2C = 2;
+                w->unk36 = w->unk23 * 15 + (u32)((s32)((f32)(s32)func_8010A9A0_fowl_play() * (1.0 / 65536) * 30.0) + 30);
+            }
+            break;
+        case 2:
+            w->unk30 = 0;
+            if (dist < data->unk48 + cw->unkC + 20.0) {
+                press = 1;
+            }
+            if (w->unk36 == 0) {
+                w->unk2C = 0;
+                w->unk36 = 135.0 - w->unk23 * 20 + (s32)((f32)(s32)func_8010A9A0_fowl_play() * (1.0 / 65536) * 60.0);
+            }
+            break;
+    }
+    angle += w->unk30;
+    D_800CBB6E_main[pad] = (2.0 * w->unk23 + 56.0) * sindf(angle);
+    D_800D20A1_main[pad] = (2.0 * w->unk23 + 56.0) * -cosdf(angle);
+    if (press) {
+        D_800D5558_main[pad] |= 0x4000;
+    }
+    v.x = obj->trans.x;
+    v.y = 0.0f;
+    v.z = obj->trans.z;
+    res = func_801075B0_fowl_play(&v, 120.0f, angle);
+    diff = angle - data->unk3C;
+    while (diff < -180.0) {
+        diff += 360.0;
+    }
+    while (diff > 180.0) {
+        diff -= 360.0;
+    }
+    if (res != angle && fabs(diff) < 30.0) {
+        D_800D5558_main[pad] |= 0x8000;
+    }
+    return ret;
+}
 
 void func_80109410_fowl_play(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, s32 *arg2) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
