@@ -3,6 +3,7 @@
 #include "malloc.h"
 #include "mallocblock.h"
 #include "PR/ultratypes.h"
+
 typedef struct {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
@@ -47,7 +48,28 @@ s16 func_801095F4_mgenter(void) {
     return sprGrp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/46BB50", func_801096EC_mgenter);
+void func_801096EC_mgenter(s16 arg0) {
+    HvqImageHeader *imageData;
+    HvqFileHeader *decodeData;
+    u8 *workBuffer;
+
+    imageData = DataRead(arg0 | 0x170000);
+    decodeData = DataRead((arg0 + 1) | 0x170000);
+    hvqMpsInit1(0xFF);
+    hvqMpsDecodeStart1(decodeData);
+    workBuffer = HuMemMemoryAllocPerm(0xC00);
+    hvqMpsDecode1(imageData, D_80109B48_mgenter[D_80109B44_mgenter], 0x80, workBuffer);
+    HuMemMemoryFreePerm(workBuffer);
+    DataClose(imageData);
+    DataClose(decodeData);
+    HuSprGet(D_800CD1DC_main[D_80109B42_mgenter].unk04, 0)->unk_84->unk00->unk00 =
+        D_80109B48_mgenter[D_80109B44_mgenter];
+    D_80109B44_mgenter++;
+    if (D_80109B44_mgenter >= ARRAY_COUNT(D_80109B48_mgenter)) {
+        D_80109B44_mgenter = 0;
+    }
+    func_8000BB54_main(D_80109B42_mgenter);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/46BB50", func_80109820_mgenter);
 
