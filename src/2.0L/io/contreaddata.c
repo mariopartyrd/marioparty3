@@ -50,4 +50,28 @@ void osContGetReadData(OSContPad *data) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/contreaddata", __osPackReadData);
+extern u32 D_800CC42C_main;
+
+void __osPackReadData(void) {
+    u8 *ptr;
+    __OSContReadFormat readformat;
+    int i;
+
+    ptr = (u8 *)D_800CC3F0_main;
+    for (i = 0; i < 15; i++) {
+        D_800CC3F0_main[i] = 0;
+    }
+    D_800CC42C_main = 1;
+    readformat.dummy = 0xFF;
+    readformat.txsize = 1;
+    readformat.rxsize = 4;
+    readformat.cmd = 1;
+    readformat.button = 0xFFFF;
+    readformat.stick_x = -1;
+    readformat.stick_y = -1;
+    for (i = 0; i < D_800CE204; i++) {
+        *(__OSContReadFormat *)ptr = readformat;
+        ptr += sizeof(readformat);
+    }
+    *ptr = 0xFE;
+}
