@@ -48,7 +48,152 @@ extern s16 D_800A2780_main[];
         _a->words.w1 = (unsigned int)(a);                                         \
     }
 
-INCLUDE_ASM("asm/nonmatchings/6B050", func_8006A450_main);
+Acmd *func_8006AA6C_main(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+s16 func_8006ADCC_main(s16 ivol, s32 samples, s16 ratem, u16 ratel);
+s32 func_8006A9C8_main(UnkEnvMixer *e, s32 paramID, void *param);
+void func_8006BC60_main(void *pvoice);
+void func_8006BBE8_main(ALLink *p);
+
+Acmd *func_8006A450_main(void *filter, s32 sampleOffset, Acmd *p) {
+    Acmd *ptr = p;
+    UnkEnvMixer *e = filter;
+    s16 inp;
+    s32 lastOffset;
+    s32 thisOffset = sampleOffset;
+    s32 samples;
+    s16 loutp;
+    s32 fVol;
+    ALParam *thisParam;
+    s32 outCount = 0xB8;
+
+    loutp = 0;
+    inp = 0;
+    while (e->ctrlList != NULL) {
+        lastOffset = thisOffset;
+        thisOffset = e->ctrlList->delta;
+        samples = (thisOffset - lastOffset + 0x5C) / 0xB8 * 0xB8;
+        if (samples == 0) {
+            thisOffset = lastOffset;
+        }
+        if (samples > outCount) {
+            break;
+        }
+        switch (e->ctrlList->type) {
+            case AL_FILTER_START_VOICE_ALT: {
+                ALStartParamAlt *param = (ALStartParamAlt *)e->ctrlList;
+
+                if (param->unity) {
+                    e->unk48 = 1;
+                }
+                func_8006B268_main(e, AL_FILTER_SET_WAVETABLE, param->wave);
+                e->motion = 1;
+                e->first = 1;
+                e->delta = 0;
+                e->unk74 = (param->samples + 0x5C) / 0xB8 * 0xB8;
+                fVol = (param->volume * param->volume) >> 15;
+                e->volume = fVol;
+                e->pan = param->pan;
+                e->dryamt = D_800A2780_main[param->fxMix];
+                e->wetamt = D_800A2780_main[0x7F - param->fxMix];
+                if (param->samples) {
+                    e->cvolL = 1;
+                    e->cvolR = 1;
+                } else {
+                    e->cvolL = (e->volume * D_800A2780_main[e->pan]) >> 15;
+                    e->cvolR = (e->volume * D_800A2780_main[0x7F - e->pan]) >> 15;
+                }
+                *(f32 *)&e->unk14[0x30] = param->pitch;
+                break;
+            }
+            case AL_FILTER_SET_FXAMT:
+            case AL_FILTER_SET_PAN:
+            case AL_FILTER_SET_VOLUME:
+                ptr = func_8006AA6C_main(e, &inp, (s32)&loutp, samples, ptr);
+                if (e->delta >= e->unk74) {
+                    e->ltgt = (e->volume * D_800A2780_main[e->pan]) >> 15;
+                    e->rtgt = (e->volume * D_800A2780_main[0x7F - e->pan]) >> 15;
+                    e->delta = e->unk74;
+                    e->cvolL = e->ltgt;
+                    e->cvolR = e->rtgt;
+                } else {
+                    e->cvolL = func_8006ADCC_main(e->cvolL, e->delta, e->lratm, e->lratl);
+                    e->cvolR = func_8006ADCC_main(e->cvolR, e->delta, e->rratm, e->rratl);
+                }
+                if (e->cvolL == 0) {
+                    e->cvolL = 1;
+                }
+                if (e->cvolR == 0) {
+                    e->cvolR = 1;
+                }
+                if (e->ctrlList->type == AL_FILTER_SET_PAN) {
+                    e->pan = e->ctrlList->data.i;
+                }
+                if (e->ctrlList->type == AL_FILTER_SET_VOLUME) {
+                    e->delta = 0;
+                    fVol = e->ctrlList->data.i;
+                    fVol = (fVol * fVol) >> 15;
+                    e->volume = fVol;
+                    e->unk74 = (e->ctrlList->moredata.i + 0x5C) / 0xB8 * 0xB8;
+                }
+                if (e->ctrlList->type == AL_FILTER_SET_FXAMT) {
+                    e->dryamt = D_800A2780_main[e->ctrlList->data.i];
+                    e->wetamt = D_800A2780_main[0x7F - e->ctrlList->data.i];
+                }
+                e->first = 1;
+                break;
+            case AL_FILTER_START_VOICE: {
+                ALStartParam *param = (ALStartParam *)e->ctrlList;
+
+                if (param->unity) {
+                    e->unk48 = 1;
+                }
+                func_8006B268_main(e, AL_FILTER_SET_WAVETABLE, param->wave);
+                e->motion = 1;
+                break;
+            }
+            case AL_FILTER_STOP_VOICE:
+                ptr = func_8006AA6C_main(e, &inp, (s32)&loutp, samples, ptr);
+                func_8006A9C8_main(e, AL_FILTER_RESET, NULL);
+                break;
+            case AL_FILTER_FREE_VOICE: {
+                ALFreeParam *param = (ALFreeParam *)e->ctrlList;
+
+                *(s32 *)((u8 *)param->pvoice + 0x88) = 0;
+                func_8006BC60_main(param->pvoice);
+                break;
+            }
+            case AL_FILTER_SET_PITCH:
+                ptr = func_8006AA6C_main(e, &inp, (s32)&loutp, samples, ptr);
+                *(f32 *)&e->unk14[0x30] = e->ctrlList->data.f;
+                break;
+            case AL_FILTER_SET_UNITY_PITCH:
+                ptr = func_8006AA6C_main(e, &inp, (s32)&loutp, samples, ptr);
+                e->unk48 = 1;
+                break;
+            case AL_FILTER_SET_WAVETABLE:
+                ptr = func_8006AA6C_main(e, &inp, (s32)&loutp, samples, ptr);
+                func_8006B268_main(e, AL_FILTER_SET_WAVETABLE, (void *)e->ctrlList->data.i);
+                break;
+            default:
+                ptr = func_8006AA6C_main(e, &inp, (s32)&loutp, samples, ptr);
+                func_8006A9C8_main(e, e->ctrlList->type, (void *)e->ctrlList->data.i);
+                break;
+        }
+        loutp += samples << 1;
+        outCount -= samples;
+        thisParam = e->ctrlList;
+        e->ctrlList = e->ctrlList->next;
+        if (e->ctrlList == NULL) {
+            e->ctrlTail = NULL;
+        }
+        func_8006BBE8_main((ALLink *)thisParam);
+    }
+    ptr = func_8006AA6C_main(e, &inp, (s32)&loutp, outCount, ptr);
+    if (e->delta > e->unk74) {
+        e->delta = e->unk74;
+    }
+    return ptr;
+}
 
 s32 func_8006A9C8_main(UnkEnvMixer *e, s32 paramID, void *param) {
     switch (paramID) {
