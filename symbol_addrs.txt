@@ -1621,3 +1621,9 @@ D_800C9500_main = 0x800C9500; //size:0x4
 D_8010B018_mgresultboard = 0x8010B018; //size:0x30 segment:mgresultboard
 D_8010B048_mgresultboard = 0x8010B048; //size:0x30 segment:mgresultboard
 D_800CB8C0_main = 0x800CB8C0; //type:HmfData
+
+// pimgr.c bss: thread structs and their stacks are separate objects.
+D_800C2180_main = 0x800C2180; //size:0x1B0
+D_800C2330_main = 0x800C2330; //size:0x1000
+D_800C3330_main = 0x800C3330; //size:0x1B0
+D_800C34E0_main = 0x800C34E0; //size:0x400
