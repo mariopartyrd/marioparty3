@@ -48,8 +48,6 @@ void *func_8006F980_main(s16 bus, ALSynConfig *c, ALHeap *hp) {
     return ((UnkFxBus70470 *)D_800A2884_main->mainBus)->fx[bus];
 }
 
-INCLUDE_ASM("asm/nonmatchings/70470", func_8006F9D0_main);
-
 typedef struct UnkPVoice70470 {
     /* 0x00 */ ALLink node;
     /* 0x08 */ ALVoice *vvoice;
@@ -63,6 +61,63 @@ typedef struct UnkSynthLists70470 {
     /* 0x18 */ ALLink pAllocList;
     /* 0x20 */ ALLink pLameList;
 } UnkSynthLists70470;
+
+s32 func_8006FAE8_main(UnkPVoice70470 **pvoice, s16 priority);
+
+typedef struct UnkParam70470 {
+    /* 0x00 */ struct UnkParam70470 *next;
+    /* 0x04 */ s32 delta;
+    /* 0x08 */ s16 type;
+    /* 0x0A */ s16 unity;
+    /* 0x0C */ s32 data;
+    /* 0x10 */ s32 moredata;
+} UnkParam70470;
+
+UnkParam70470 *func_8006BBBC_main(void);
+s32 func_8006A9C8_main(void *e, s32 paramID, void *param);
+
+s32 func_8006F9D0_main(ALVoice *voice, ALVoiceConfig *vc) {
+    UnkPVoice70470 *pvoice = NULL;
+    UnkParam70470 *update;
+    s32 stolen;
+
+    voice->priority = vc->priority;
+    voice->unityPitch = vc->unityPitch;
+    voice->table = NULL;
+    voice->fxBus = vc->fxBus;
+    voice->state = AL_STOPPED;
+    voice->pvoice = NULL;
+
+    stolen = func_8006FAE8_main(&pvoice, vc->priority);
+
+    if (pvoice != NULL) {
+        if (stolen) {
+            pvoice->offset = 0x228;
+            pvoice->vvoice->pvoice = NULL;
+            pvoice->vvoice = voice;
+            voice->pvoice = (struct PVoice_s *)pvoice;
+
+            update = func_8006BBBC_main();
+            update->delta = D_800A2884_main->paramSamples;
+            update->type = 11;
+            update->data = 0;
+            update->moredata = 0x170;
+            func_8006A9C8_main(voice->pvoice, 3, update);
+            update = func_8006BBBC_main();
+            if (update != NULL) {
+                update->delta = D_800A2884_main->paramSamples + pvoice->offset;
+                update->type = 15;
+                update->next = NULL;
+                func_8006A9C8_main(voice->pvoice, 3, update);
+            }
+        } else {
+            pvoice->offset = 0;
+            pvoice->vvoice = voice;
+            voice->pvoice = (struct PVoice_s *)pvoice;
+        }
+    }
+    return (pvoice != NULL);
+}
 
 s32 func_8006FAE8_main(UnkPVoice70470 **pvoice, s16 priority) {
     UnkSynthLists70470 *drvr = (UnkSynthLists70470 *)D_800A2884_main;
