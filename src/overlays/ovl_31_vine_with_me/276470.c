@@ -128,7 +128,7 @@ static u16 D_801155B8_vine_with_me;
 // Original sizes unknown; split to keep each array below the assembler's
 // 0x10-byte minimum 8-byte alignment for common symbols.
 static u8 D_801155BC_vine_with_me[0xC]; // unused?
-static u8 D_801155C8_vine_with_me[8]; // unused?
+static u8 D_801155C8_vine_with_me[8];   // unused?
 static s32 D_801155D0_vine_with_me;
 static u8 D_801155D4_vine_with_me[4]; // unused?
 static f32 D_801155D8_vine_with_me[2][4];
@@ -822,7 +822,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_8011204
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", func_801087BC_vine_with_me);
 
 // TODO: only works with -Wa,--vr4300mul-off.
-#ifdef NON_MATCHING
 void func_8010ADB0_vine_with_me(Gfx **arg0, s32 arg1, s32 arg2) {
     f32 sp10[2];
     s16 var_s1;
@@ -976,9 +975,6 @@ void func_8010ADB0_vine_with_me(Gfx **arg0, s32 arg1, s32 arg2) {
     gDPSetBlendColor(gMainGfxPos++, 0xFF, 0xFF, 0xFF, 0x00);
     gDPPipeSync(gMainGfxPos++);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", func_8010ADB0_vine_with_me);
-#endif
 
 void func_8010CEA8_vine_with_me(omObjData *arg0) {
     func_8010CF18_vine_with_me(arg0, 0, 0);
@@ -1155,8 +1151,8 @@ void func_8010D4AC_vine_with_me(omObjData *arg0, s8 arg1, s8 arg2) {
         }
     }
     D_80111C8C_vine_with_me[arg1] = (D_80111C68_vine_with_me[arg1] > D_80111C60_vine_with_me[arg1])
-                                               ? ((D_80111C68_vine_with_me[arg1] - D_80111C60_vine_with_me[arg1]) * 0.0625 + 20.0)
-                                               : 20.0f;
+                                        ? ((D_80111C68_vine_with_me[arg1] - D_80111C60_vine_with_me[arg1]) * 0.0625 + 20.0)
+                                        : 20.0f;
     if (!(D_80111C80_vine_with_me[arg1] >= 10.0f) && (D_8011563C_vine_with_me != 0) && (D_8011563C_vine_with_me != 1 || D_801155D0_vine_with_me >= 5)) {
         if (D_80111C70_vine_with_me[arg1] > -550.0) {
             if (D_80111C3C_vine_with_me[arg1] == 1) {
@@ -1292,14 +1288,14 @@ void func_8010D4AC_vine_with_me(omObjData *arg0, s8 arg1, s8 arg2) {
         temp_f0_5 = temp_f2_7;
         temp_f6_3 = temp_f2_7 - temp_f0_5;
         D_80111C68_vine_with_me[arg1] = (temp_f6_3 == 0.0)
-                                                   ? sp60[D_80111C38_vine_with_me[arg1]][temp_f0_5]
-                                                   : (sp60[D_80111C38_vine_with_me[arg1]][temp_f0_5] * (1.0 - temp_f6_3) + temp_f6_3 * sp60[D_80111C38_vine_with_me[arg1]][temp_f0_5 + 1]);
+                                            ? sp60[D_80111C38_vine_with_me[arg1]][temp_f0_5]
+                                            : (sp60[D_80111C38_vine_with_me[arg1]][temp_f0_5] * (1.0 - temp_f6_3) + temp_f6_3 * sp60[D_80111C38_vine_with_me[arg1]][temp_f0_5 + 1]);
         D_80111C70_vine_with_me[arg1] = (temp_f6_3 == 0.0)
-                                                   ? sp138[D_80111C38_vine_with_me[arg1]][temp_f0_5]
-                                                   : (sp138[D_80111C38_vine_with_me[arg1]][temp_f0_5] * (1.0 - temp_f6_3) + temp_f6_3 * sp138[D_80111C38_vine_with_me[arg1]][temp_f0_5 + 1]);
+                                            ? sp138[D_80111C38_vine_with_me[arg1]][temp_f0_5]
+                                            : (sp138[D_80111C38_vine_with_me[arg1]][temp_f0_5] * (1.0 - temp_f6_3) + temp_f6_3 * sp138[D_80111C38_vine_with_me[arg1]][temp_f0_5 + 1]);
         D_80112590_vine_with_me[arg1] = (temp_f6_3 == 0.0)
-                                                   ? sp210[D_80111C38_vine_with_me[arg1]][temp_f0_5]
-                                                   : (sp210[D_80111C38_vine_with_me[arg1]][temp_f0_5] * (1.0 - temp_f6_3) + temp_f6_3 * sp210[D_80111C38_vine_with_me[arg1]][temp_f0_5 + 1]);
+                                            ? sp210[D_80111C38_vine_with_me[arg1]][temp_f0_5]
+                                            : (sp210[D_80111C38_vine_with_me[arg1]][temp_f0_5] * (1.0 - temp_f6_3) + temp_f6_3 * sp210[D_80111C38_vine_with_me[arg1]][temp_f0_5 + 1]);
         if (D_80111C94_vine_with_me[arg1] == 0) {
             if (sp3D7 != -1) {
                 if (sp3C4->unk04 != -1) {
@@ -1491,7 +1487,7 @@ void func_8010D4AC_vine_with_me(omObjData *arg0, s8 arg1, s8 arg2) {
                     D_80111C68_vine_with_me[arg1] =
                         (D_80111C68_vine_with_me[arg1] > temp_f20_3 + 75.0)   ? (temp_f20_3 + 75.0)
                         : (D_80111C68_vine_with_me[arg1] < temp_f20_3 - 95.0) ? (temp_f20_3 - 95.0)
-                                                                                     : D_80111C68_vine_with_me[arg1];
+                                                                              : D_80111C68_vine_with_me[arg1];
                     D_80111C70_vine_with_me[arg1] = (D_8011563C_vine_with_me == 0) ? -176.25f : -182.5f;
                     D_80112590_vine_with_me[arg1] = 270.0f;
                     D_80112598_vine_with_me[arg1] = 0.0f;
@@ -1568,14 +1564,14 @@ void func_8010D4AC_vine_with_me(omObjData *arg0, s8 arg1, s8 arg2) {
         temp_f0_13 = temp_f2_17;
         temp_f6_4 = temp_f2_17 - temp_f0_13;
         D_80111C68_vine_with_me[arg1] = (temp_f6_4 == 0.0)
-                                                   ? sp60[D_80111C38_vine_with_me[arg1]][temp_f0_13]
-                                                   : (sp60[D_80111C38_vine_with_me[arg1]][temp_f0_13] * (1.0 - temp_f6_4) + temp_f6_4 * sp60[D_80111C38_vine_with_me[arg1]][temp_f0_13 + 1]);
+                                            ? sp60[D_80111C38_vine_with_me[arg1]][temp_f0_13]
+                                            : (sp60[D_80111C38_vine_with_me[arg1]][temp_f0_13] * (1.0 - temp_f6_4) + temp_f6_4 * sp60[D_80111C38_vine_with_me[arg1]][temp_f0_13 + 1]);
         D_80111C70_vine_with_me[arg1] = (temp_f6_4 == 0.0)
-                                                   ? sp138[D_80111C38_vine_with_me[arg1]][temp_f0_13]
-                                                   : (sp138[D_80111C38_vine_with_me[arg1]][temp_f0_13] * (1.0 - temp_f6_4) + temp_f6_4 * sp138[D_80111C38_vine_with_me[arg1]][temp_f0_13 + 1]);
+                                            ? sp138[D_80111C38_vine_with_me[arg1]][temp_f0_13]
+                                            : (sp138[D_80111C38_vine_with_me[arg1]][temp_f0_13] * (1.0 - temp_f6_4) + temp_f6_4 * sp138[D_80111C38_vine_with_me[arg1]][temp_f0_13 + 1]);
         D_80112590_vine_with_me[arg1] = (temp_f6_4 == 0.0)
-                                                   ? sp210[D_80111C38_vine_with_me[arg1]][temp_f0_13]
-                                                   : (sp210[D_80111C38_vine_with_me[arg1]][temp_f0_13] * (1.0 - temp_f6_4) + temp_f6_4 * sp210[D_80111C38_vine_with_me[arg1]][temp_f0_13 + 1]);
+                                            ? sp210[D_80111C38_vine_with_me[arg1]][temp_f0_13]
+                                            : (sp210[D_80111C38_vine_with_me[arg1]][temp_f0_13] * (1.0 - temp_f6_4) + temp_f6_4 * sp210[D_80111C38_vine_with_me[arg1]][temp_f0_13 + 1]);
     }
     omSetTra(arg0,
              D_80111C68_vine_with_me[arg1] + cosdf(D_80112590_vine_with_me[arg1]) * 125.0,
