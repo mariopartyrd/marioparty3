@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+extern s8 D_80105710_name_81;
 
 extern u8 D_80105555_name_81;
 extern f32 D_800A0A7C_main;
@@ -228,7 +229,41 @@ void func_800DAAB0_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DAB1C_name_81);
+void func_800DAB1C_name_81(void) {
+    UnkDiceRelated *entry;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 5; i++) {
+        entry = &D_800CDBD0_main[i];
+
+        for (j = 0; j < DICE_TOTAL; j++) {
+            entry->sprites[j] = -1;
+            entry->predecidedRollValue[j] = 0;
+        }
+
+        entry->rollValueIdx = 0;
+        entry->unk_16 = -1;
+        entry->unk_18 = -1;
+        entry->unk_30 = NULL;
+        entry->unk_26 = -1;
+        entry->unk_14 = -1;
+        entry->unk_0C = 0;
+        entry->dice = NULL;
+        entry->unk_38 = NULL;
+        entry->omObj = NULL;
+        entry->unk_0B = 0;
+        entry->unk28 = -1;
+        entry->unk2A = 0;
+        entry->unk_09 = -1;
+    }
+
+    D_80105554_name_81 = 0;
+    D_80105710_name_81 = 1;
+    D_80105708_name_81 = 25.0f;
+    D_80105555_name_81 = 1;
+    D_80105555_name_81 = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DABE0_name_81);
 
