@@ -1,4 +1,12 @@
 #include "common.h"
+typedef struct ItemSlotEntry {
+    /* 0x00 */ s16 obj;
+    /* 0x02 */ s16 x;
+    /* 0x04 */ s16 y;
+    /* 0x06 */ s16 w;
+    /* 0x08 */ s16 h;
+} ItemSlotEntry; // sizeof 0xA
+
 typedef struct NameRecentMg {
     s16 unk_00;
     char unk_02[6];
@@ -437,7 +445,43 @@ void func_800DF1B0_name_81(void) {
     D_80102BB4_name_81 = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DF210_name_81);
+void func_800DF210_name_81(void) {
+    ItemSlotEntry *entry;
+    s32 i;
+
+    for (i = 0; i < ARRAY_COUNT(D_80102B70_name_81); i++) {
+        entry = &D_80102B70_name_81[i];
+        if (entry->obj != -1) {
+            func_8005F364_main(entry->obj);
+            entry->obj = -1;
+        }
+    }
+
+    if (D_80102BA4_name_81 != NULL) {
+        omDelObj(D_80102BA4_name_81);
+        D_80102BA4_name_81 = NULL;
+    }
+
+    if (D_80102BB0_name_81 != -1) {
+        HuSprGrpKill(D_80102BB0_name_81);
+        D_80102BB0_name_81 = -1;
+    }
+
+    if (D_80102BB2_name_81 != -1) {
+        HuSprKill(D_80102BB2_name_81);
+        D_80102BB2_name_81 = -1;
+    }
+
+    if (D_80102BB4_name_81 != -1) {
+        HuSprGrpKill(D_80102BB4_name_81);
+        D_80102BB4_name_81 = -1;
+    }
+
+    if (D_80102BB6_name_81 != -1) {
+        HuSprKill(D_80102BB6_name_81);
+        D_80102BB6_name_81 = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DF348_name_81);
 
