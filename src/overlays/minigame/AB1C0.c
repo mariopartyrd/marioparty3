@@ -23,6 +23,13 @@ extern MinigameE048CEntry D_800EBEB8_minigame[];
 extern f32 D_800EBE2C_minigame;
 extern f32 D_800EC5D8_minigame;
 
+typedef struct MinigameVtx16 {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ s16 z;
+} MinigameVtx16; // sizeof 0x6
+f32 func_800DA204_minigame(f32, f32, f32, MinigameVtx16 *, MinigameVtx16 *, Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8640_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8778_minigame);
@@ -51,7 +58,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DA054_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DA204_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DA2E0_minigame);
+s32 func_800DA2E0_minigame(Vec *pos, s16 *indices, MinigameVtx16 *verts, Vec *normal) {
+    f32 x = pos->x;
+    f32 y = pos->y;
+    f32 z = pos->z;
+    s32 count = ((u16)*indices >> 14) + 2;
+    MinigameVtx16 *a;
+    MinigameVtx16 *b;
+    s32 next;
+    s32 i;
+
+    indices++;
+
+    if (func_800DA204_minigame(x, y, z, &verts[indices[0]], &verts[indices[1]], normal) > 0.0f) {
+        for (i = 1; i < count; i++) {
+            next = (i + 1) % count;
+            a = &verts[indices[i]];
+            b = &verts[indices[next]];
+            if (func_800DA204_minigame(x, y, z, a, b, normal) < 0.0f) {
+                return 0;
+            }
+        }
+    } else {
+        for (i = 1; i < count; i++) {
+            next = (i + 1) % count;
+            a = &verts[indices[i]];
+            b = &verts[indices[next]];
+            if (func_800DA204_minigame(x, y, z, a, b, normal) > 0.0f) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DA540_minigame);
 
