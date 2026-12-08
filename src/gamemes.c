@@ -526,7 +526,74 @@ extern s8 D_800D6A58_main;
 
 INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A7450_main);
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_80037574_main);
+extern char D_800A7450_main[];
+void func_800452BC_main(s32 arg0);
+
+s32 func_80037574_main(GAMEMES *gMes, Gfx **arg1) {
+    s32 i;
+    s32 ret;
+    s32 n = 5;
+
+    if (gMesCloseF || gMes->stat == 4) {
+        gMes->unk08 = 4;
+    }
+    ret = 1;
+    switch (gMes->unk08) {
+        case 0:
+            func_8003A37C_main(gMes, D_800A7450_main, 1, -1, -1);
+            func_80054904_main(gMes->strGId[0], 0, 0xA0, 0x78);
+            for (i = 0; i < n; i++) {
+                HuSprScaleSet(gMes->strGId[0], i + 1, 1.0f, 0.0f);
+                func_80055458_main(gMes->strGId[0], i + 1, 0);
+            }
+            gMes->unk08 = 1;
+            break;
+        case 1:
+            for (i = 0; i < n; i++) {
+                HuSprScaleSet(gMes->strGId[0], i + 1, 1.0f, gMes->unk04 * 0.05f);
+                func_80055458_main(gMes->strGId[0], i + 1, gMes->unk04 * 12);
+            }
+            if (gMes->unk04 >= 20) {
+                gMes->unk08 = 2;
+                for (i = 0; i < n; i++) {
+                    func_80055458_main(gMes->strGId[0], i + 1, 0xFF);
+                }
+            }
+            break;
+        case 2:
+            if (gMes->unk04 >= 30) {
+                gMes->unk08 = 3;
+                gMes->unk0A = 0;
+            }
+            break;
+        case 3:
+            gMes->stat = 2;
+            gMes->unk0A += 6;
+            for (i = 0; i < n; i++) {
+                HuSprScaleSet(gMes->strGId[0], i + 1, 1.0f, cosdf(gMes->unk0A));
+            }
+            if (gMes->unk04 >= gMes->unk06) {
+                for (i = 0; i < n; i++) {
+                    HuSprAttrSet(gMes->strGId[0], i + 1, 0x8000);
+                }
+                gMes->unk08 = 4;
+            }
+            break;
+        case 4:
+            GMesSprKill(gMes);
+            D_800D6A58_main = 0;
+            D_800D1100_main = 1;
+            ret = 0;
+            break;
+    }
+    if (gMes->unk04 == 10) {
+        HuAudFXPlay(0x251);
+    }
+    if (gMes->unk04 == 38) {
+        func_800452BC_main(func_80036610_main());
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_80037878_main);
 
