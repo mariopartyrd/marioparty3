@@ -1045,9 +1045,18 @@ typedef struct UnkSndModEntry {
     /* 0x02 */ s16 type;
 } UnkSndModEntry;
 
+typedef struct UnkSndEnv {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ u8 unkC;
+    /* 0x0D */ u8 unkD;
+    /* 0x0E */ char unkE[2];
+} UnkSndEnv; // size: 0x10
+
 typedef struct UnkSndVoice {
     /* 0x00 */ s32 flags;
-    /* 0x04 */ char unk04[4];
+    /* 0x04 */ s32 unk04;
     /* 0x08 */ s32 unk08;
     /* 0x0C */ s16 unk0C;
     /* 0x0E */ char unk0E[6];
@@ -1056,7 +1065,9 @@ typedef struct UnkSndVoice {
     /* 0x1A */ s8 unk1A;
     /* 0x1B */ s8 unk1B;
     /* 0x1C */ s8 unk1C;
-    /* 0x1D */ char unk1D[0x2F];
+    /* 0x1D */ char unk1D[0x2B];
+    /* 0x48 */ s16 unk48;
+    /* 0x4A */ char unk4A[2];
     /* 0x4C */ s16 unk4C;
     /* 0x4E */ s16 unk4E;
     /* 0x50 */ s8 unk50;
@@ -1080,8 +1091,12 @@ typedef struct UnkSndVoice {
     /* 0xC4 */ char unkC4[8];
     /* 0xCC */ s32 unkCC;
     /* 0xD0 */ UnkSndModEntry unkD0[3];
-    /* 0xDC */ char unkDC[0xD];
+    /* 0xDC */ UnkSndEnv *unkDC;
+    /* 0xE0 */ s32 unkE0;
+    /* 0xE4 */ char unkE4[5];
     /* 0xE9 */ u8 unkE9;
+    /* 0xEA */ char unkEA[2];
+    /* 0xEC */ UnkSndEnv unkEC;
 } UnkSndVoice;
 
 s32 func_8007B1E0_main(void);
@@ -1152,7 +1167,80 @@ void func_80006148_main(UnkSndVoice *v) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800062A8_main);
+void func_8006DC40_main(s16 id, u8 priority);
+void func_8000658C_main(UnkSndVoice *v, s32 force);
+
+void func_800062A8_main(UnkSndVoice *v) {
+    s32 start;
+    s32 rate;
+    s16 id;
+
+    if (v->flags & 0x40000) {
+        switch (v->unk08) {
+            case 1:
+                v->unkEC.unk8 = 184000000 / func_80000E9C_main()->unks1C24[0];
+                func_8006DCE0_main();
+            case 2:
+                v->unk04 = 1;
+                break;
+            default:
+                v->unk04 = 0;
+                break;
+        }
+        v->flags = 0x800;
+        return;
+    }
+    start = 0;
+    if (v->flags & 0x1000) {
+        if (v->unk08 == 0) {
+            start = 1;
+            v->flags &= ~0x1000;
+        } else if (v->unk48 >= 0) {
+            func_8006DCE0_main();
+            v->flags |= 0x800;
+        }
+    }
+    if (start) {
+        if (v->flags & 0x2000000) {
+            rate = v->unk48 & 0x7FFF;
+            bcopy(&((UnkAudioSnd *)D_800A97BC_main->unk04)[rate], &v->unkDC, 0x10);
+            if (v->flags & 0x1F00000) {
+                if (!(v->flags & 0x100000)) {
+                    v->unkEC.unkC = v->unkDC->unkC;
+                }
+                if (!(v->flags & 0x200000)) {
+                    v->unkEC.unkD = v->unkDC->unkD;
+                }
+                if (!(v->flags & 0x400000)) {
+                    v->unkEC.unk0 = v->unkDC->unk0;
+                }
+                if (!(v->flags & 0x800000)) {
+                    v->unkEC.unk4 = v->unkDC->unk4;
+                }
+                if (!(v->flags & 0x1000000)) {
+                    v->unkEC.unk8 = v->unkDC->unk8;
+                }
+            } else {
+                bcopy(v->unkDC, &v->unkEC, 0x10);
+            }
+            v->unkDC = &v->unkEC;
+            if (v->unk48 >= 0) {
+                v->unkEC.unk8 = 184000000 / func_80000E9C_main()->unks1C24[0];
+            }
+            if (!(v->flags & 0x4000000)) {
+                rate = v->unkE0;
+                v->unk14 = (f32)rate / (f32)func_80000E9C_main()->unks1C24[0];
+            }
+            v->unkE0 = 0;
+            v->flags &= 0xF80FFFFF;
+        }
+        v->unk0C = id = alSndpAllocate((ALSound *)&v->unkDC);
+        if (id >= 0) {
+            func_8006DC40_main(id, 20);
+        }
+    }
+    func_8000658C_main(v, start);
+}
 
 void func_8006DC80_main(s16);
 void func_8006DB80_main(u8);
