@@ -88,7 +88,8 @@ typedef struct UnkStruct_8004B7B0 {
     /* 0x0C */ f32 unk0C;
     /* 0x10 */ f32 unk10;
     /* 0x14 */ f32 unk14;
-    /* 0x18 */ char unk18[8];
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
     /* 0x20 */ UnkStruct_800D6A78 unk20;
     /* 0x2C */ s32 unk2C;
     /* 0x30 */ HuCamera *unk30;
@@ -184,7 +185,49 @@ void func_8004BC00_main(void) {
 
 INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004BCE4_main);
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004C4C4_main);
+void func_80012B14_main(s16, UnkStruct_800D6A78 *, f32 *);
+
+void func_8004C4C4_main(omObjData *object) {
+    UnkStruct_8004B7B0 *w = object->data;
+    Vec pos, at, up;
+    UnkStruct_800D6A78 hit;
+    f32 a[2];
+    f32 b[2];
+    f32 dist;
+    f32 rot_x = CRot.x;
+    f32 rot_y = CRot.y;
+
+    pos.x = Center.x + CZoom * (sindf(rot_y) * cosdf(rot_x));
+    pos.y = Center.y + -sindf(rot_x) * CZoom;
+    pos.z = Center.z + cosdf(rot_y) * cosdf(rot_x) * CZoom;
+    at.x = Center.x;
+    at.y = Center.y;
+    at.z = Center.z;
+    up.x = sindf(rot_y) * sindf(rot_x);
+    up.y = cosdf(rot_x);
+    up.z = cosdf(rot_y) * sindf(rot_x);
+    D_800CE17C_main[0] = pos.x;
+    D_800CE17C_main[1] = pos.z;
+    D_800CE17C_main[-1] = CRot.y;
+    D_800CE17C_main[2] = gCameraList->fov[0];
+    D_800CE17C_main[3] = D_800D5210_main;
+    D_800CE17C_main[4] = D_800CB890_main;
+    Hu3DCamSetPositionOrientation(0, &pos, &at, &up);
+    Hu3DCamUpdateMtx(0);
+    dist = HuSqrtf((Center.x - pos.x) * (Center.x - pos.x) + (Center.y - pos.y) * (Center.y - pos.y) + (Center.z - pos.z) * (Center.z - pos.z));
+    w->unk04 = w->unk14 / dist * w->unk0C;
+    w->unk08 = w->unk14 / dist * w->unk10;
+    func_8004CB44_main(&hit, &D_800D6A78_main);
+    func_80012B14_main(0, &hit, a);
+    func_80012B14_main(0, &w->unk20, b);
+    w->unk18 = (a[0] - b[0]) * w->unk0C;
+    w->unk1C = (a[1] - b[1]) * w->unk10;
+    if (w->unk2C != 0) {
+        func_8004BC00_main();
+        ((void (*)(UnkStruct_8004B7B0 *))w->unk2C)(w);
+        gSPEndDisplayList(gMainGfxPos++);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004C76C_main);
 
