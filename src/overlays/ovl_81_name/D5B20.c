@@ -1,5 +1,7 @@
 #include "common.h"
 #include "ovl_81.h"
+extern s32 D_801012EC_name_81;
+
 extern s8 D_800A176D_main;
 extern s16 D_801053E4_name_81;
 extern s16 D_800D10F2_main;
@@ -774,7 +776,31 @@ void func_800F159C_name_81(UnkBoard8 *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F1784_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F2090_name_81);
+s32 func_800F2090_name_81(s32 arg0) {
+    Process *temp_s3;
+    s16 temp_v0;
+    s16 temp;
+
+    temp_v0 = func_800F140C_name_81(func_800F0700_name_81(0x511E), 0x36);
+    func_8005BE30_main(temp_v0, 5);
+    func_8005BEE0_main(temp_v0, 0xFF);
+    func_8005B43C_main(temp_v0, func_800F0700_name_81(0x511E), -1, -1);
+    func_8005BDFC_main(temp_v0, 0);
+
+    while ((func_8005E0C0_main(temp_v0)) != 0) {
+        HuPrcVSleep();
+    }
+
+    temp_s3 = func_800F1340_name_81(&D_801012EC_name_81, 0, temp_v0);
+    func_8005FE54_main(temp_v0, 1 << arg0);
+    temp = func_8005E1D8_main(temp_v0, 0, 0);
+    if (temp == 1) {
+        D_801053E6_name_81 = 1;
+    }
+    func_800F13C0_name_81(temp_s3);
+    func_8005F364_main(temp_v0);
+    return 4;
+}
 
 s32 func_800F21CC_name_81(s16 arg0) {
     GW_PLAYER *player;
