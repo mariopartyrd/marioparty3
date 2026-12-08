@@ -1,4 +1,38 @@
 #include "common.h"
+typedef struct CoconutConkWork {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ s16 unk_16;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ s32 unk_38;
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ s16 unk_40;
+    /* 0x42 */ s16 unk_42;
+    /* 0x44 */ Vec unk_44;
+    /* 0x50 */ Vec unk_50;
+    /* 0x5C */ Vec unk_5C;
+    /* 0x68 */ f32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ f32 unk_74;
+    /* 0x78 */ Vec unk_78;
+} CoconutConkWork; // sizeof 0x84
+extern CoconutConkWork D_8010A300_pipe_cleaners[10];
 
 extern u16 D_8010A342_pipe_cleaners;
 extern f32 D_8010A344_pipe_cleaners;
@@ -70,7 +104,44 @@ s32 func_80105A3C_pipe_cleaners(s32 arg0) {
     return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105A74_pipe_cleaners);
+void func_80105A74_pipe_cleaners(void) {
+    CoconutConkWork *work;
+    u32 i;
+
+    for (i = 0, work = D_8010A300_pipe_cleaners; i < 10; i++, work++) {
+        work->obj = NULL;
+        work->unk_04 = 0;
+        work->unk_06 = 0;
+        work->unk_08 = 0;
+        work->unk_0A = 0;
+        work->unk_0C = 0;
+        work->unk_0E = 0;
+        work->unk_10 = 0;
+        work->unk_12 = 0;
+        work->unk_14 = 0;
+        work->unk_16 = 0;
+        work->unk_18 = 0;
+        work->unk_1C = 0;
+        work->unk_20 = 0;
+        work->unk_24 = 0;
+        work->unk_28 = 0;
+        work->unk_2C = 0;
+        work->unk_30 = 0;
+        work->unk_34 = 0;
+        work->unk_38 = 0;
+        work->unk_3C = 0;
+        work->unk_40 = -1;
+        work->unk_42 = -1;
+        work->unk_44.x = work->unk_44.y = work->unk_44.z = 0.0f;
+        work->unk_50.x = work->unk_50.y = work->unk_50.z = 0.0f;
+        work->unk_5C.x = work->unk_5C.y = work->unk_5C.z = 0.0f;
+        work->unk_68 = 0.0f;
+        work->unk_6C = 0.0f;
+        work->unk_70 = 0.0f;
+        work->unk_74 = 0.0f;
+        work->unk_78.x = work->unk_78.y = work->unk_78.z = 0.0f;
+    }
+}
 
 void func_80105B3C_pipe_cleaners(s32 arg0) {
     D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
