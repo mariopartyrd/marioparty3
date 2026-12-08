@@ -656,7 +656,66 @@ void func_8005DD54_main(TextWindow *window) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005DDDC_main);
+extern u8 D_800D6A90_main;
+void func_8005C190_main(s16);
+s32 func_8005E348_main(s16);
+void func_8005EEE4_main(TextWindow *, TextWindowUnkF4 *);
+s16 func_8005F918_main(TextWindow *);
+
+void func_8005DDDC_main(void) {
+    TextWindow *window;
+    s16 id;
+    s16 btn;
+
+    while (TRUE) {
+        HuPrcVSleep();
+        id = D_800CC69C_main[0].unk64;
+        while (D_800CC69C_main[id].unk64 != -1) {
+            window = &D_800CC69C_main[id];
+            if ((window->unk_38 & 0x400) || ((D_800CB99C_main == 0 || (window->unk_38 & 0x40)) && func_80049F98_main() + D_800D6A90_main != 0)) {
+                if (window->unk_38 & 0x100) {
+                    func_8005DC94_main(id);
+                }
+                id = D_800CC69C_main[id].unk64;
+                continue;
+            }
+            window->unk_38 &= ~0x200;
+            switch (window->unk20) {
+                case 1:
+                    func_8005C190_main(id);
+                    break;
+                case 2:
+                case 6:
+                    if (!(window->unk_38 & 0x10) || window->unk20 == 6) {
+                        btn = func_8005F918_main(window);
+                        if ((btn & 0xC000) || (btn & window->unkA6)) {
+                            if (window->unkAA != -1) {
+                                HuAudFXPlay(window->unkAA);
+                            }
+                            if (window->unk20 == 6) {
+                                func_8005D294_main(id);
+                            }
+                            window->unk20 = 1;
+                            window->unk_38 |= 0x200;
+                            window->unkA8 = btn;
+                            func_8005CF94_main(id);
+                        }
+                    }
+                    break;
+                case 5:
+                    if (func_8005E348_main(id) == 0) {
+                        window->unk20 = 0;
+                    }
+                    break;
+            }
+            if (window->unk_38 & 0x100) {
+                func_8005DC94_main(id);
+            }
+            func_8005EEE4_main(window, &window->unkF4[window->unk_31]);
+            id = D_800CC69C_main[id].unk64;
+        }
+    }
+}
 
 s16 func_8005E0C0_main(s16 id) {
     s16 cur;
