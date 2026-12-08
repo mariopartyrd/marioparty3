@@ -162,4 +162,46 @@ void ScExecuteAudio(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/nnsched", ScExecuteGraphics);
+extern OSMesgQueue D_800CC3C0_main;
+extern OSMesgQueue D_800BBB38_main;
+extern s16 func_8004D710_main(s32, s32, s32);
+extern void func_8004D788_main(s16);
+extern void func_8004D888_main(void);
+
+void ScExecuteGraphics(void) {
+    ScTask *task = NULL;
+    s32 mask;
+    s16 id1;
+    s16 id2;
+
+    while (TRUE) {
+        osRecvMesg(&D_800CC3C0_main, (OSMesg *)&task, OS_MESG_BLOCK);
+        osWritebackDCacheAll();
+        mask = osSetIntMask(OS_IM_NONE);
+        if (D_800BCC80_main != NULL) {
+            D_800BCCB0_main = 1;
+            osSetIntMask(mask);
+            osRecvMesg(&D_800BCCB8_main, NULL, OS_MESG_BLOCK);
+            mask = osSetIntMask(OS_IM_NONE);
+            D_800BCCB0_main = 0;
+        }
+        D_800BCC84_main = task;
+        osSpTaskLoad(&task->list);
+        osSpTaskStartGo(&task->list);
+        osSetIntMask(mask);
+        id1 = func_8004D710_main(0, 0, 0xFF);
+        id2 = func_8004D710_main(0, 0xFF, 0);
+        osRecvMesg(&D_800BBB00_main, (OSMesg *)&D_800BCC88_main, OS_MESG_BLOCK);
+        func_8004D788_main(id1);
+        mask = osSetIntMask(OS_IM_NONE);
+        D_800BCC84_main = NULL;
+        D_800BCC88_main = 0;
+        osSetIntMask(mask);
+        osRecvMesg(&D_800BBB38_main, NULL, OS_MESG_BLOCK);
+        func_8004D788_main(id2);
+        osSendMesg(task->msgQ, task->msg, OS_MESG_BLOCK);
+        if ((s32)task->msg & 1) {
+            func_8004D888_main();
+        }
+    }
+}
