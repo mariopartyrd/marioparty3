@@ -21,7 +21,14 @@ void func_8006BBE8_main(ALLink *p) {
     D_800A2884_main->unk_38 = p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BC00_main);
+void func_8006BC00_main(void) {
+    ALLink *dl;
+
+    while ((dl = D_800A2884_main->unk_20.next) != NULL) {
+        alUnlink(dl);
+        alLink(dl, (ALLink *)D_800A2884_main->unk_10);
+    }
+}
 
 void func_8006BC60_main(ALLink *pvoice) {
     alUnlink(pvoice);
