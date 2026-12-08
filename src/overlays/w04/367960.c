@@ -671,6 +671,8 @@ void func_80106C64_w04(void) {
     MBHelpWinKill(D_8011E04C_w04);
 }
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/w04/367960", D_8011DDD0_w04);
+
 s32 func_80106CC4_w04(u8 *arg0) {
     s32 var_s2 = 0;
     s16 sp18[MB_MAX_PLAYERS];
@@ -1545,6 +1547,8 @@ void func_8010A054_w04(void) {
     func_80109CC4_w04();
 }
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/w04/367960", D_8011DDD4_w04);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010A400_w04);
 
 s32 func_8010AF34_w04(s32 arg0) {
@@ -1744,6 +1748,8 @@ void func_8010ED84_w04(omObjData *arg0) {
     }
     func_8001F9E4_main(obj->omObj1->model[0], temp_s0->unk_0C);
 }
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/w04/367960", D_8011DDE0_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010EE9C_w04);
 
