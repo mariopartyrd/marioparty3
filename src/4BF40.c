@@ -302,7 +302,35 @@ void func_8004CB44_main(UnkStruct_800D6A78 *out, UnkStruct_800D6A78 *normal) {
     out->unk8 = dz * t + eye.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004CD04_main);
+void func_8004CD04_main(Vec *eye, Vec *target, f32 *zoom, Vec *rot, Vec *center) {
+    f32 m[4][4];
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 angle;
+    f32 x;
+    f32 y;
+
+    dx = eye->x - target->x;
+    dy = eye->y - target->y;
+    dz = eye->z - target->z;
+    *zoom = HuSqrtf(dx * dx + dy * dy + dz * dz);
+    angle = atan2df(dz, dx);
+    rot->y = -(angle - 90.0f);
+    angle = -angle;
+    m[0][0] = m[2][2] = cosdf(angle);
+    m[2][0] = -sindf(angle);
+    m[0][2] = sindf(angle);
+    m[1][1] = m[3][3] = 1.0f;
+    m[1][0] = m[3][0] = m[0][1] = m[2][1] = m[3][1] = m[1][2] = m[3][2] = m[0][3] = m[1][3] = m[2][3] = 0.0f;
+    x = dx * m[0][0] + dy * m[1][0] + dz * m[2][0];
+    y = dx * m[0][1] + dy * m[1][1] + dz * m[2][1];
+    rot->x = -atan2df(y, x);
+    rot->z = 0.0f;
+    center->x = target->x;
+    center->y = target->y;
+    center->z = target->z;
+}
 
 void func_8004CEA4_main() {
     D_800CE194_main = omAddObj(0x7FD8, 0, 0, -1, func_8004CF00_main);
