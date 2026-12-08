@@ -32,7 +32,8 @@ typedef struct CheepChaseWork40 {
     /* 0x02 */ char unk02[8];
     /* 0x0A */ s8 unk0A;
     /* 0x0B */ u8 unk0B;
-    /* 0x0C */ char unk0C[0x10];
+    /* 0x0C */ s8 counter;
+    /* 0x0D */ char unk0D[0xF];
     /* 0x1C */ s16 timer;
     /* 0x1E */ char unk1E[0x22];
 } CheepChaseWork40; // sizeof 0x40
@@ -54,6 +55,9 @@ typedef struct CheepChaseList {
 } CheepChaseList;
 
 void func_8001CF1C_main(HmfData *, HmfData *, f32, s16, s16, s32);
+
+void func_801080C8_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010D6F4_cheep_cheep_chase(s32, s32, s32, s32, s32, void (*)(CheepChaseWork40 *), s32, s32);
 
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
@@ -131,7 +135,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107760_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107BDC_cheep_cheep_chase);
+void func_80107BDC_cheep_cheep_chase(CheepChaseWork40 *work) {
+    f32 t;
+
+    switch (work->unk01) {
+        case 0:
+            work->counter = 0;
+            work->unk01 = 1;
+            break;
+        case 1:
+            t = work->counter * 0.025f * 90.0f;
+            t = sindf(t);
+            CZoom = t * 230.0f + 1670.0f;
+            Center.x = t * -244.0f + -26.0f;
+            Center.y = t * -343.0f + 327.0f;
+            Center.z = t * 30.0f + -485.0f;
+            CRot.x = t * -5.0f + 320.0f;
+            CRot.y = t * -90.0f + 180.0f;
+            if (++work->counter > 40.0f) {
+                CZoom = 1900.0f;
+                Center.x = -270.0f;
+                Center.y = -16.0f;
+                Center.z = -455.0f;
+                CRot.x = 315.0f;
+                CRot.y = 90.0f;
+                func_8010D7F4_cheep_cheep_chase(0, work);
+                func_8010D6F4_cheep_cheep_chase(0, 2, -1, 0, 0, func_801080C8_cheep_cheep_chase, 0, 0);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107E3C_cheep_cheep_chase);
 
