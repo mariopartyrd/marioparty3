@@ -350,6 +350,11 @@ void func_8011A858_w04(void);
 
 extern s16 D_8011B9C4_w04[];
 
+extern s32 D_8011E0B8_w04;
+extern s32 D_8011C884_w04[];
+void func_80110080_w04(void);
+void func_8010B1FC_w04(void);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1619,7 +1624,83 @@ void func_801109A8_w04(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80110BB8_w04);
+void func_80110BB8_w04(void) {
+    GW_SYSTEM *system = &GwSystem;
+    void *data;
+    s32 choice;
+    s32 i;
+    Process *proc;
+    s32 sfx;
+
+    data = DataRead(0x1301B8);
+    D_8011E0B8_w04 = func_80055810_main(data);
+    DataClose(data);
+    func_80110080_w04();
+retry:
+    MBDlgWinInsertCreate(-1, 0x3A01, 0, 0, 0, 0, 0);
+    choice = func_80109CD4_w04((s32)D_8011C884_w04, 0);
+    MBDlgWinClose();
+    MBDlgWinKill();
+    if (choice < 2) {
+        if (choice >= 0) {
+            GwSystem.forceShopHost = choice + 1;
+            goto chosen;
+        }
+    }
+    {
+        proc = omAddPrcObj(func_8010A014_w04, 0, 0, 0);
+        omPrcSetStatBit(proc, 0x80);
+        func_80106B38_w04();
+        D_800CB99C_main = 1;
+        func_80049FB8_main();
+        omDelPrcObj(proc);
+        func_800FC8A4_shared_board();
+        goto retry;
+    }
+chosen:
+    HuPrcSleep(30);
+    HuAudFXPlay(0x147);
+    for (i = 0; i < 5; i++) {
+        proc = omAddPrcObj(func_801109A8_w04, 0x4002, 0, 0);
+        proc->user_data = (void *)i;
+        HuPrcChildLink(HuPrcCurrentGet(), proc);
+        HuPrcSleep(3);
+    }
+    HuPrcChildWait();
+    HuPrcSleep(20);
+    for (i = 0; i < 5; i++) {
+        proc = omAddPrcObj(func_801109A8_w04, 0x4002, 0, 0);
+        proc->user_data = (void *)i;
+        HuPrcChildLink(HuPrcCurrentGet(), proc);
+        HuPrcSleep(3);
+    }
+    HuPrcChildWait();
+    HuPrcSleep(20);
+    GwPlayer[system->current_player_index].itemNo[MBItemSelNoGet()] = -1;
+    MBItemRemoveEmpty(system->current_player_index);
+    MBStatusItemTPLvlSet(system->current_player_index, MBItemSelNoGet(), 0);
+    HuSprKill(D_8011E0BA_w04);
+    MBStatusShrink(-1);
+    MBStatusItemDispSetAll(0);
+    MBStatusGrow(-1);
+    sfx = 0x2A0;
+    if (choice == 0) {
+        sfx = 0x29A;
+        if (GwPlayer[system->current_player_index].coin >= 5) {
+            sfx = 0x298;
+            if (system->current_turn == system->total_turns) {
+                goto last_turn;
+            }
+        }
+    }
+    HuAudFXPlay(sfx);
+    goto done;
+last_turn:
+    HuAudFXPlay(0x29A);
+done:
+    func_8010B1FC_w04();
+    GwSystem.forceShopHost = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80110E78_w04);
 
