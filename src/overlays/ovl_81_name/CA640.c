@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 extern f32 D_80102D14_name_81;
 
 typedef struct SomeStruct2 {
@@ -239,7 +240,40 @@ void func_800E3868_name_81(void) {
     D_80102CA6_name_81 &= 0xC3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E38B0_name_81);
+void func_800E38B0_name_81(void) {
+    s32 temp_v0;
+    s32 temp_v1;
+    TelopData *temp_s0;
+
+    temp_s0 = HuPrcCurrentGet()->user_data;
+    while (1) {
+        temp_v0 = temp_s0->unk_00;
+        switch (temp_v0) {
+            case 0:
+                HuAudFXPlay(0x10C);
+                if (temp_s0->playerNo == 0) {
+                    s32 turnsRemaining = GwSystem.total_turns - GwSystem.current_turn;
+                    D_80102CC4_name_81 = turnsRemaining;
+                    if (turnsRemaining >= 0) {
+                        if (turnsRemaining < 5) {
+                            func_800E31A0_name_81();
+                        } else if (turnsRemaining == 9) {
+                            func_800E31A0_name_81();
+                        }
+                    }
+                }
+                func_800E3400_name_81(temp_s0->playerNo);
+                temp_s0->unk_00++;
+                break;
+            case 1:
+                if (D_80102CA8_name_81 == -1) {
+                    omDelPrcObj(NULL);
+                }
+                break;
+        }
+        HuPrcVSleep();
+    }
+}
 
 Process *func_800E39AC_name_81(s32 playerNo) {
     Process *proc;
