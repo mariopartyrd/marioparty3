@@ -48,7 +48,9 @@ typedef struct TextWindow {
     /* 0x066 */ char pad66[6];                      /* maybe part of unk64[4]? */
     /* 0x06C */ s16 unk_6C;
     /* 0x06E */ s16 unk_6E[0xC];
-    /* 0x086 */ char pad86[0x27];                   /* maybe part of unk_6E[2]? */
+    /* 0x086 */ char pad86[0x22];                   /* maybe part of unk_6E[2]? */
+    /* 0x0A8 */ u16 unkA8;
+    /* 0x0AA */ char padAA[3];
     /* 0x0AD */ s8 usingStringIDBool[5];
     /* 0x0B2 */ s8 unk_B2[6];
     /* 0x0B8 */ void *unk_B8[4];
