@@ -21,3 +21,4 @@ D_8010BF84_silly_screws = 0x8010BF84;
 
 D_80109C96_hey_batter_batter = 0x80109C96;
 D_8010C7F0_etch_n_catch = 0x8010C7F0;
+D_8010D25A_game_guys_lucky_7 = 0x8010D25A;
