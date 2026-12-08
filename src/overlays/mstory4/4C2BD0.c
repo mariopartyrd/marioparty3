@@ -1,4 +1,29 @@
 #include "common.h"
+typedef struct ParticleEntry {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ char unk08[0x28];
+} ParticleEntry; // sizeof 0x30
+
+typedef struct ParticleSetup {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0xA];
+    /* 0x10 */ f32 range;
+    /* 0x14 */ f32 timer;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ Vec pos;
+    /* 0x28 */ char unk28[0x30];
+    /* 0x58 */ ParticleEntry *entries;
+} ParticleSetup;
+
+typedef struct ParticleHmf {
+    /* 0x00 */ char unk00[0x1A];
+    /* 0x1A */ s16 count;
+} ParticleHmf;
+
+s32 func_80110724_mstory4(s16 modelId, f32 x, f32 y, f32 z);
+
 void func_80110528_mstory4(omObjData *obj);
 s16 func_801108FC_mstory4(s32 arg0, s32 arg1);
 
@@ -1069,7 +1094,43 @@ void func_80110500_mstory4(s16 arg0) {
     func_800138EC_main(arg0, 5, 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110528_mstory4);
+void func_80110528_mstory4(omObjData *obj) {
+    s16 model = obj->work[0];
+    ParticleHmf *hmf = (ParticleHmf *)HmfModelData[model].hmf;
+    ParticleSetup *setup = (ParticleSetup *)HmfModelData[model].unkBC;
+    ParticleEntry *entry;
+    s16 i;
+    f32 x;
+    f32 z;
+
+    if (setup->flags & 4) {
+        entry = setup->entries;
+        for (i = 0; i < hmf->count; i++, entry++) {
+            if (entry->unk04 > 0.0f) {
+                break;
+            }
+        }
+        if (i == hmf->count) {
+            func_8001ACDC_main(model);
+            omDelObj(obj);
+            return;
+        }
+        setup->flags &= ~1;
+    }
+
+    if (setup->timer >= 0.0f) {
+        setup->timer -= 1.0f;
+        if (setup->timer <= 0.0f) {
+            setup->flags &= ~1;
+        }
+    }
+
+    if (setup->flags & 1) {
+        x = rand8() * setup->range / 256.0f - setup->range / 2.0f;
+        z = rand8() * setup->range / 256.0f - setup->range / 2.0f;
+        func_80110724_mstory4(model, x + setup->pos.x, setup->pos.y, z + setup->pos.z);
+    }
+}
 
 s32 func_80110724_mstory4(s16 modelId, f32 x, f32 y, f32 z) {
     s16 i;
