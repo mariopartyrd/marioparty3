@@ -46,7 +46,156 @@ void WipeInit(void) {
     func_8003661C_main();
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", WipeExecAlways);
+void GMesExec(Gfx **dl);
+void func_80062844_main(Gfx **dl);
+void func_8006231C_main(Gfx **dl, u8 alpha, Gfx *arg2);
+s32 func_80062168_main(Gfx **dl);
+s32 func_800623F0_main(Gfx **dl);
+s32 func_80063454_main(s32 arg0);
+s32 func_800640EC_main(s32 arg0);
+s32 func_80065D80_main(s32 arg0);
+s32 func_8006515C_main(Gfx **dl);
+s32 func_80062244_main(Gfx **dl);
+s32 func_80062584_main(Gfx **dl);
+s32 func_80063510_main(s32 arg0);
+s32 func_80065094_main(s32 arg0);
+s32 func_80065E88_main(s32 arg0);
+s32 func_80065C9C_main(Gfx **dl, s32 arg1);
+
+void WipeExecAlways(Gfx **dl) {
+    s16 i;
+
+    if (D_800CC0BA_main == 3) {
+        switch (D_800A26D0_main) {
+            case 0xFE:
+                func_80062844_main(dl);
+                break;
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+                func_800651F0_main(dl, 1.0f);
+                break;
+            default:
+                func_8006231C_main(dl, 0xFF, D_800A2728_main);
+                break;
+        }
+        return;
+    }
+    GMesExec(dl);
+    if (D_800CC0BA_main == 0) {
+        return;
+    }
+    switch (D_800CC0BA_main) {
+        case 1:
+            switch (D_800A26D0_main) {
+                case 11:
+                    D_800CCF84_main = func_80062168_main(dl);
+                    break;
+                case 0xFE:
+                    D_800CCF84_main = func_800623F0_main(dl);
+                    break;
+                case 1:
+                    D_800CCF84_main = func_80063454_main((s32)dl);
+                    break;
+                case 2:
+                    D_800CCF84_main = func_800640EC_main((s32)dl);
+                    break;
+                case 12:
+                    D_800CCF84_main = func_80065D80_main((s32)dl);
+                    break;
+                case 0:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                case 10:
+                    D_800CCF84_main = func_8006515C_main(dl);
+                    break;
+            }
+            D_800D51F4_main += 1.0f;
+            if (D_800CCF84_main == 0) {
+                WipeColorSet(0, 0, 0);
+                if (D_800A26D4_main != 0) {
+                    if (D_800D5304_main == 0) {
+                        HuMemMemoryFreePerm((void *)D_800A26D4_main);
+                    }
+                    D_800A26D4_main = 0;
+                }
+                for (i = 0; i < 8; i++) {
+                    if (D_800D1F80_main[i] != NULL) {
+                        HuMemMemoryFreePerm(D_800D1F80_main[i]);
+                    }
+                    D_800D1F80_main[i] = NULL;
+                }
+                D_800D1F60_main = 0;
+                func_80019C68_main(0x6D60);
+            }
+            break;
+        case 2:
+            switch (D_800A26D0_main) {
+                case 0:
+                    D_800CCF84_main = func_80065C9C_main(dl, 0);
+                    break;
+                case 11:
+                    D_800CCF84_main = func_80062244_main(dl);
+                    break;
+                case 0xFE:
+                    D_800CCF84_main = func_80062584_main(dl);
+                    break;
+                case 1:
+                    D_800CCF84_main = func_80063510_main((s32)dl);
+                    break;
+                case 2:
+                    D_800CCF84_main = func_80065094_main((s32)dl);
+                    break;
+                case 12:
+                    D_800CCF84_main = func_80065E88_main((s32)dl);
+                    break;
+                case 3:
+                    D_800CCF84_main = func_80065C9C_main(dl, 0x12);
+                    break;
+                case 4:
+                    D_800CCF84_main = func_80065C9C_main(dl, 0x13);
+                    break;
+                case 5:
+                    D_800CCF84_main = func_80065C9C_main(dl, 0x14);
+                    break;
+                case 6:
+                    D_800CCF84_main = func_80065C9C_main(dl, 0x15);
+                    break;
+                case 7:
+                    D_800CCF84_main = func_80065C9C_main(dl, 0x16);
+                    break;
+                case 8:
+                    D_800CCF84_main = func_80065C9C_main(dl, 0x11);
+                    break;
+                case 9:
+                    D_800CCF84_main = func_80065C9C_main(dl, 0x10);
+                    break;
+                case 10:
+                    D_800CCF84_main = func_80065C9C_main(dl, 0xF);
+                    break;
+            }
+            D_800D51F4_main += 1.0f;
+            break;
+    }
+    if (D_800CCF84_main == 0) {
+        if (D_800CC0BA_main == 2) {
+            D_800CC0BA_main = 3;
+        } else {
+            D_800CC0BA_main = 0;
+        }
+        D_800D51F4_main = 0;
+    }
+}
 
 void WipeCreateIn(s16 type, s16 duration) {
     if (D_800CCF84_main == 0) {
