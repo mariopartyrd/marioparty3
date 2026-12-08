@@ -1,5 +1,8 @@
 #include "common.h"
 #include "overlays/minigame.h"
+void func_80034998_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_800341D0_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
 typedef struct FowlImg {
     /* 0x00 */ void *unk00;
     /* 0x04 */ u16 unk04;
@@ -563,7 +566,25 @@ HuSprite_Unk84_Unk00_Struct *func_8010B3D4_fowl_play(s16 sprite, s16 index) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010B41C_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010B564_fowl_play);
+void func_8010B564_fowl_play(Gfx **gdl, FowlImg *img, u8 fmt, u8 siz, u16 lines, u16 uls, u16 ult, u16 lrs, u16 lrt, u16 cms, u16 cmt, u16 masks, u16 maskt, s32 mode) {
+    Gfx *gfx = *gdl;
+
+    switch (mode) {
+        case 0:
+            gDPLoadTextureTile_4b(gfx++, 0x0C000000, fmt, img->unk04, lines, uls, ult, lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0);
+            break;
+        case 1:
+            func_80034998_main(&gfx, (void *)0x0C000000, fmt, img->unk04, lines, uls, ult, lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0);
+            break;
+        case 2:
+            func_800341D0_main(&gfx, (void *)0x0C000000, fmt, siz, img->unk04, img->unk06, uls, ult, lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0);
+            break;
+        case 3:
+            func_8003465C_main(&gfx, (void *)0x0C000000, fmt, siz, img->unk04, lines, uls, ult, lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0);
+            break;
+    }
+    *gdl = gfx;
+}
 
 s32 func_8010B8D4_fowl_play(MgEntityWork *arg0) {
     FowlImg info;
