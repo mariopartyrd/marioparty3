@@ -131,4 +131,81 @@ INCLUDE_ASM("asm/nonmatchings/30C40", func_80030414_main);
 
 INCLUDE_ASM("asm/nonmatchings/30C40", func_800308C0_main);
 
-INCLUDE_ASM("asm/nonmatchings/30C40", func_80031324_main);
+typedef struct UnkStruct_80031324_Shape {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ u16 count;
+    /* 0x1E */ char unk1E[0xA];
+    /* 0x28 */ s16 *idx;
+    /* 0x2C */ s16 *pos;
+    /* 0x30 */ s8 *color;
+} UnkStruct_80031324_Shape; // size: 0x34
+
+typedef struct UnkStruct_80031324_Key {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 frameNum;
+    /* 0x04 */ s16 *shape;
+} UnkStruct_80031324_Key; // size: 0x8
+
+typedef struct UnkStruct_80031324 {
+    /* 0x00 */ char unk00[0x18];
+    /* 0x18 */ u16 vtxNum;
+    /* 0x1A */ char unk1A[0xA];
+    /* 0x24 */ s16 keyNum;
+    /* 0x26 */ char unk26[0x1A];
+    /* 0x40 */ Vtx_t *vtx;
+    /* 0x44 */ Vtx_t *vtxBuf[3];
+    /* 0x50 */ char unk50[0xC];
+    /* 0x5C */ s16 *vtxIdx;
+    /* 0x60 */ char unk60[0x54];
+    /* 0xB4 */ UnkStruct_80031324_Shape *shape;
+    /* 0xB8 */ UnkStruct_80031324_Key *key;
+} UnkStruct_80031324;
+
+extern u8 D_800D2008_main;
+
+void func_80031324_main(UnkStruct_80031324 *hmf, f32 frame) {
+    UnkStruct_80031324_Shape *shape;
+    Vtx_t *src;
+    Vtx_t *dst;
+    s16 *idx;
+    s16 *pos;
+    s8 *color;
+    s16 i;
+    s16 j;
+    s16 n;
+
+    if (hmf->shape == NULL || hmf->key == NULL) {
+        return;
+    }
+    src = hmf->vtx;
+    dst = hmf->vtxBuf[D_800D2008_main];
+    n = hmf->vtxNum;
+    for (i = 0; i < n; i++) {
+        *dst++ = *src++;
+    }
+    src = hmf->vtxBuf[D_800D2008_main];
+    if (frame >= hmf->key->frameNum - 1) {
+        frame = hmf->key->frameNum - 1;
+    }
+    for (j = 0; j < hmf->keyNum; j++) {
+        shape = &hmf->shape[hmf->key[j].shape[(s16)frame]];
+        idx = shape->idx;
+        pos = shape->pos;
+        color = shape->color;
+        n = shape->count;
+        for (i = 0; i < n; i++) {
+            dst = &src[hmf->vtxIdx[*idx]];
+            dst->ob[0] = pos[0];
+            dst->ob[1] = pos[1];
+            dst->ob[2] = pos[2];
+            if (color[0] != 0 || color[1] != 0 || color[2] != 0) {
+                dst->cn[0] = color[0];
+                dst->cn[1] = color[1];
+                dst->cn[2] = color[2];
+            }
+            idx++;
+            pos += 3;
+            color += 3;
+        }
+    }
+}
