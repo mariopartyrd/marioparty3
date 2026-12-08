@@ -76,7 +76,11 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ s16 unk00;
-    /* 0x02 */ char unk02[0x4E];
+    /* 0x02 */ char unk02[0x26];
+    /* 0x28 */ Vec unk28;
+    /* 0x34 */ Vec unk34;
+    /* 0x40 */ Vec unk40;
+    /* 0x4C */ char unk4C[4];
     /* 0x50 */ s16 *unk50;
     /* 0x54 */ void *unk54;
     /* 0x58 */ f32 unk58[4][4];
