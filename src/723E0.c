@@ -1,6 +1,53 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/723E0", func_800717E0_main);
+u8 func_80071A5C_main(ALSeq *seq);
+u32 func_80071A70_main(ALSeq *seq);
+
+void func_800717E0_main(ALSeq *seq, ALEvent *event) {
+    u8 status;
+    s32 deltaTicks;
+
+    deltaTicks = func_80071A70_main(seq);
+    seq->lastTicks += deltaTicks;
+    status = func_80071A5C_main(seq);
+    if (status == AL_MIDI_Meta) {
+        u8 type = func_80071A5C_main(seq);
+        if (type == AL_MIDI_META_TEMPO) {
+            event->type = AL_TEMPO_EVT;
+            event->msg.tempo.ticks = deltaTicks;
+            event->msg.tempo.status = status;
+            event->msg.tempo.type = type;
+            event->msg.tempo.len = func_80071A5C_main(seq);
+            event->msg.tempo.byte1 = func_80071A5C_main(seq);
+            event->msg.tempo.byte2 = func_80071A5C_main(seq);
+            event->msg.tempo.byte3 = func_80071A5C_main(seq);
+        } else if (type == AL_MIDI_META_EOT) {
+            event->type = AL_SEQ_END_EVT;
+            event->msg.end.ticks = deltaTicks;
+            event->msg.end.status = status;
+            event->msg.end.type = type;
+            event->msg.end.len = func_80071A5C_main(seq);
+        }
+        seq->lastStatus = 0;
+    } else {
+        event->type = AL_SEQ_MIDI_EVT;
+        event->msg.midi.ticks = deltaTicks;
+        if (status & 0x80) {
+            event->msg.midi.status = status;
+            event->msg.midi.byte1 = func_80071A5C_main(seq);
+            seq->lastStatus = status;
+        } else {
+            event->msg.midi.status = seq->lastStatus;
+            event->msg.midi.byte1 = status;
+        }
+        if (((event->msg.midi.status & 0xF0) != AL_MIDI_ProgramChange) &&
+            ((event->msg.midi.status & 0xF0) != AL_MIDI_ChannelPressure)) {
+            event->msg.midi.byte2 = func_80071A5C_main(seq);
+        } else {
+            event->msg.midi.byte2 = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/723E0", func_80071948_main);
 
