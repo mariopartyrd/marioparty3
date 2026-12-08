@@ -330,6 +330,8 @@ extern Object *D_8011EBD8_w03;
 
 extern Vec2f D_8011D26C_w03[4];
 
+extern Vec2f D_8011D24C_w03[4];
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2108,7 +2110,35 @@ void func_801100FC_w03(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011026C_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801105B8_w03);
+void func_801105B8_w03(void) {
+    GW_SYSTEM *system = &GwSystem;
+    f32 position[2];
+    Process *process;
+    s32 i;
+
+    func_80055140_main(mbItemCursorGrpId, 0, 1, 0);
+    func_800550F4_main(mbItemCursorGrpId, 0, 1);
+    HuPrcSleep(20);
+    HuAudFXPlay(0x145);
+    MBStatusSprPosGet(mbItemCursorGrpId, 0, &position[0], &position[1]);
+    process = HuPrcCurrentGet();
+    HuPrcChildLink(process,
+                   func_8010FC2C_w03(mbItemCursorGrpId, position[0], position[1],
+                                     D_8011D24C_w03[system->current_player_index].x,
+                                     D_8011D24C_w03[system->current_player_index].y, -1));
+    HuPrcChildWait();
+    HuPrcSleep(10);
+    func_80055140_main(mbItemCursorGrpId, 0, 0, 0);
+    func_800550F4_main(mbItemCursorGrpId, 0, 1);
+
+    for (i = 1; i < 10; i++) {
+        func_80055458_main(mbItemCursorGrpId, 0, 255 - (i * 25));
+        HuPrcVSleep();
+    }
+
+    func_80055458_main(mbItemCursorGrpId, 0, 0);
+    HuSprAttrSet(mbItemCursorGrpId, 0, 0x8000);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011077C_w03);
 
