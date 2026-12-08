@@ -230,7 +230,18 @@ void func_800166D0_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80016784_main);
+UnkStruct_80016784 *func_80016784_main(s16 arg0, s16 arg1) {
+    HmfData *hmf = HmfModelData[arg0].hmf;
+    D_800CCF58_main_Struct *s = &D_800CCF58_main[HmfModelData[arg0].unk02];
+    UnkStruct_80016784 *p = HuMemMemoryAllocPerm(sizeof(UnkStruct_80016784));
+
+    p->unk08 = HuMemMemoryAllocPerm(((s->unk02 + arg1) / arg1) * (s32)sizeof(Mtx) * hmf->unk16);
+    p->unk04 = HuMemMemoryAllocPerm(hmf->unk16 * sizeof(s16));
+    p->unk00 = s->unk02;
+    p->unk02 = arg1;
+    func_800169E0_main(arg0, arg1, p, -1);
+    return p;
+}
 
 UnkStruct_80016784 *func_800168A8_main(s16 arg0, s16 arg1, s32 arg2) {
     HmfData *hmf = HmfModelData[arg0].hmf;
