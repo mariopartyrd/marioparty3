@@ -31,6 +31,14 @@ extern char D_80102C30_name_81[];
 extern s16 D_80102CA8_name_81;
 extern s16 D_80102CAA_name_81[2];
 
+typedef struct Name81SprOwner {
+    /* 0x00 */ char unk_00[0xA];
+    /* 0x0A */ s16 group;
+} Name81SprOwner;
+extern Name81SprOwner *D_80102CCC_name_81;
+extern Name81SprOwner *D_80102CD0_name_81;
+extern s16 D_80100FD4_name_81[];
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102450_name_81);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102458_name_81);
@@ -111,7 +119,34 @@ Process *func_800E39AC_name_81(s32 playerNo) {
     return proc;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E3A0C_name_81);
+void func_800E3A0C_name_81(void) {
+    s32 i = 0;
+    s32 *args = HuPrcCurrentGet()->user_data;
+    s32 index = args[0];
+    Name81SprOwner *owner;
+    f32 scale;
+
+    HuSprAttrReset(D_80102CCC_name_81->group, index, 0x8000);
+    HuSprAttrReset(D_80102CD0_name_81->group, index, 0x8000);
+    for (; i < 0x5D; i += 0x17) {
+        owner = D_80102CCC_name_81;
+        scale = (120 - i) / 20.0f + 1.0f;
+        HuSprScaleSet(owner->group, index, scale, scale);
+        HuSprScaleSet(D_80102CD0_name_81->group, index, scale, scale);
+        func_80054904_main(D_80102CCC_name_81->group, index, D_80100FD4_name_81[index], i);
+        func_80054904_main(D_80102CD0_name_81->group, index, D_80100FD4_name_81[index], i);
+        func_80055458_main(D_80102CCC_name_81->group, index, i * 2);
+        func_80055458_main(D_80102CD0_name_81->group, index, i * 2);
+        HuPrcVSleep();
+    }
+    HuSprScaleSet(D_80102CCC_name_81->group, index, 1.0f, 1.0f);
+    HuSprScaleSet(D_80102CD0_name_81->group, index, 1.0f, 1.0f);
+    func_80054904_main(D_80102CCC_name_81->group, index, D_80100FD4_name_81[index], 92);
+    func_80054904_main(D_80102CD0_name_81->group, index, D_80100FD4_name_81[index], 92);
+    func_80055458_main(D_80102CCC_name_81->group, index, 0x100);
+    func_80055458_main(D_80102CD0_name_81->group, index, 0x100);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E3C6C_name_81);
 
