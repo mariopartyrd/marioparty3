@@ -1293,7 +1293,82 @@ void func_80060858_main(s32 arg0, s16 arg1) {
     window->unkA6 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_80060880_main);
+typedef struct UnkWinStyle {
+    /* 0x00 */ u32 img0;
+    /* 0x04 */ u32 img1;
+    /* 0x08 */ s16 w;
+    /* 0x0A */ s16 h;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ u8 unk18;
+    /* 0x19 */ u8 unk19;
+} UnkWinStyle; // size: 0x1C
+
+extern UnkWinStyle D_800A2384_main[];
+
+s32 func_80060880_main(s32 x, s32 y, s32 type) {
+    UnkWinStyle *style;
+    TextWindow *win;
+    HuSprite *sprite;
+    s32 id;
+    s32 spr;
+
+    style = &D_800A2384_main[type];
+    id = func_8005A968_main(x, y, style->w, style->h, 0, 12);
+    func_8005BDFC_main(id, 0);
+    func_8005C060_main(id, 2, 0xFF, 0, 0);
+    func_8005C060_main(id, 4, 0x46, 0xE0, 0x46);
+    func_8005C060_main(id, 5, 0, 0xB0, 0xC0);
+    func_8005C060_main(id, 6, 0xFF, 0xAD, 0);
+    win = &D_800CC69C_main[id];
+    win->unk54 = win->unk4C = style->unk0C;
+    win->unk56 = win->unk4E = style->unk0E;
+    win->unk50 = style->unk10;
+    win->unk52 = style->unk12;
+    func_8005BCA4_main(id, style->unk14, style->unk16);
+    win->unk58 = win->unk54 + style->unk10 - win->unk27;
+    win->unk5A = win->unk56 + style->unk12 - win->unk28;
+    win->unk_33 = 7;
+    func_8005C060_main(id, 7, 0x40, 0x40, 0x40);
+    if (type == 5) {
+        win->unk_29 = 0;
+    }
+    spr = func_8005B7B8_main(id, style->img0, 0, 0, 0);
+    win->unk274 = spr;
+    HuSprPriSet(win->unk_6C, spr, 15000);
+    func_80054904_main(win->unk_6C, spr, 0, 0);
+    HuSprScaleSet(win->unk_6C, spr, 0.0f, 0.0f);
+    HuSprAttrSet(win->unk_6C, spr, style->unk19);
+    sprite = HuSprGet(win->unk_6C, spr);
+    sprite->unk_84->unk00->unk08 = style->unk14;
+    sprite->unk_84->unk00->unk0A = style->unk16;
+    if (style->img1 != 0) {
+        spr = func_8005B7B8_main(id, style->img1, 0, 0, 0);
+        win->unk276 = spr;
+        func_80055458_main(win->unk_6C, spr, 0xFF);
+        HuSprPriSet(win->unk_6C, spr, 15001);
+        func_80054904_main(win->unk_6C, spr, 0, 0);
+        HuSprScaleSet(win->unk_6C, spr, 0.0f, 0.0f);
+        func_80055420_main(win->unk_6C, spr, 0x1B, 0x1B, 0xFF);
+        HuSprAttrSet(win->unk_6C, spr, style->unk19 | 0x1000);
+        sprite = HuSprGet(win->unk_6C, spr);
+        sprite->unk_84->unk00->unk08 = style->unk14;
+        sprite->unk_84->unk00->unk0A = style->unk16;
+    } else {
+        win->unk276 = 0;
+    }
+    win->unk_38 |= 0x2000;
+    func_8005BEE0_main(id, 0);
+    func_8005C154_main(id, 0xC0, 0xC0, 0xC0);
+    func_8005C02C_main(id, style->unk18);
+    func_8005FBF8_main(id, 0xFF, 0xFF, 0xFF);
+    func_8005BB18_main(id, 0.0f, 0.0f);
+    return id;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_80060C14_main);
 
