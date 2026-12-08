@@ -33,6 +33,21 @@ s32 osContStartReadData(OSMesgQueue *mq) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/contreaddata", osContGetReadData);
+void osContGetReadData(OSContPad *data) {
+    u8 *ptr;
+    __OSContReadFormat readformat;
+    int i;
+
+    ptr = (u8 *)D_800CC3F0_main;
+    for (i = 0; i < D_800CE204; i++, ptr += sizeof(__OSContReadFormat), data++) {
+        readformat = *(__OSContReadFormat *)ptr;
+        data->errno = (readformat.rxsize & 0xC0) >> 4;
+        if (data->errno == 0) {
+            data->button = readformat.button;
+            data->stick_x = readformat.stick_x;
+            data->stick_y = readformat.stick_y;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/io/contreaddata", __osPackReadData);
