@@ -73,7 +73,11 @@ typedef struct {
     /* 0x04 */ s8 unk04;
     /* 0x05 */ s8 unk05;
     /* 0x06 */ s8 unk06;
-    /* 0x07 */ char unk07[0x11];
+    /* 0x07 */ char unk07[1];
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
     /* 0x18 */ s8 unk18;
     /* 0x19 */ char unk19[3];
     /* 0x1C */ s16 unk1C;
@@ -93,7 +97,7 @@ void func_800E5EA0_minigame(D_80111B50_vine_with_me_Struct *);
 u8 func_800E6E8C_minigame(void);
 void func_800E6F1C_minigame(void);
 void func_800E6F34_minigame(s32);
-void func_800E6F40_minigame(void);
+u8 func_800E6F40_minigame(void);
 
 extern s16 D_800EBE28_minigame;
 extern s16 D_800EC1B8_minigame;
