@@ -41,4 +41,18 @@ void __osPfsRequestOneChannel(int channel, u8 cmd) {
     *ptr = 0xFE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/pfsgetstatus", __osPfsGetOneChannelData);
+void __osPfsGetOneChannelData(int channel, OSContStatus *data) {
+    u8 *ptr = (u8 *)&__osPfsPifRam;
+    __OSContRequesFormatShort requestformat;
+    int i;
+
+    for (i = 0; i < channel; i++) {
+        ptr++;
+    }
+    requestformat = *(__OSContRequesFormatShort *)ptr;
+    data->errno = (requestformat.rxsize & 0xC0) >> 4;
+    if (data->errno == 0) {
+        data->type = (requestformat.typel << 8) | requestformat.typeh;
+        data->status = requestformat.status;
+    }
+}
