@@ -111,4 +111,24 @@ u32 func_80071A70_main(ALSeq *seq) {
     return value;
 }
 
-INCLUDE_ASM("asm/nonmatchings/723E0", func_80071AC0_main);
+typedef struct UnkBusFilter723E0 {
+    /* 0x00 */ void *source;
+    /* 0x04 */ Acmd *(*handler)(s32 sampleOffset, Acmd *p);
+} UnkBusFilter723E0;
+
+typedef struct UnkSynth723E0 {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ UnkBusFilter723E0 *mainBus;
+} UnkSynth723E0;
+
+extern UnkSynth723E0 *D_800A2884_main;
+
+Acmd *func_80071AC0_main(s32 sampleOffset, Acmd *p) {
+    Acmd *ptr = p;
+
+    aClearBuffer(ptr++, 0x4E0, 0x2E0);
+    ptr = (D_800A2884_main->mainBus->handler)(sampleOffset, ptr);
+    aMix(ptr++, 0, 0x7FFF, 0x7C0, 0x4E0);
+    aMix(ptr++, 0, 0x7FFF, 0x930, 0x650);
+    return ptr;
+}
