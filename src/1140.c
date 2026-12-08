@@ -985,7 +985,34 @@ s8 func_800035C0_main(void) {
     return seq->unk19;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800035E8_main);
+void func_800035E8_main(s32 slot) {
+    UnkSeq *seq;
+    UnkSeqEntry *e;
+    s32 i;
+
+    seq = func_800025B4_main();
+    if (seq != NULL) {
+        if (slot < 0) {
+            func_80002300_main(0, 7, 0);
+            seq->unk14.half.unk14 = 1;
+            for (i = 0; i < seq->unk18; i++) {
+                e = &seq->unk00[i];
+                if (e->unk20 >= 2) {
+                    e->unk20 = 1;
+                }
+            }
+        } else {
+            e = &seq->unk00[slot];
+            if (e->unk20 < 2) {
+                return;
+            }
+            seq->unk14.half.unk14 = 1;
+            func_80002300_main(slot, 6, 0);
+            e->unk20 = 1;
+        }
+        seq->unk14.half.unk14 = 0;
+    }
+}
 
 void func_800036E8_main(s32 arg0, s32 vol) {
     UnkSeq *seq = func_800025B4_main();
