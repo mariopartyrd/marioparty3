@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 extern struct Name81Point *D_801015BC_name_81[];
 
 extern s16 D_80105440_name_81;
@@ -18,7 +19,11 @@ typedef struct Name81Panel {
     /* 0x0A */ char unk0A[2];
     /* 0x0C */ f32 x;
     /* 0x10 */ f32 y;
-    /* 0x14 */ char unk14[0x58];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ char unk24[0x48];
 } Name81Panel; // sizeof 0x6C
 extern Name81Panel D_80105630_name_81[];
 extern omObjData *D_80105444_name_81[];
@@ -170,7 +175,17 @@ void func_800F64FC_name_81(void) {
     func_800F6F84_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6550_name_81);
+void func_800F6550_name_81(s32 playerNo, s16 x, s16 y) {
+    Name81Panel *panel = &D_80105630_name_81[playerNo];
+
+    panel->unk14 = x;
+    panel->x = x;
+    panel->unk18 = y;
+    panel->y = y;
+    panel->unk1C = panel->unk20 = 0;
+    panel->state = -2;
+    func_80054904_main(panel->group, 0, x + 48, y + 24);
+}
 
 void func_800F6600_name_81(s32 index, s16 *x, s16 *y) {
     Name81Panel *panel = &D_80105630_name_81[index];
