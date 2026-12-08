@@ -366,6 +366,8 @@ extern s32 D_8011E110_w04;
 
 extern Object *D_8011E0E8_w04;
 
+extern Vec2f D_8011C824_w04[4];
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1790,7 +1792,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010F6F4_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010F7C4_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010F9F4_w04);
+void func_8010F9F4_w04(void) {
+    GW_SYSTEM *system = &GwSystem;
+    f32 position[2];
+    s32 i;
+
+    func_80055140_main(mbItemCursorGrpId, 0, 1, 0);
+    func_800550F4_main(mbItemCursorGrpId, 0, 1);
+    HuPrcSleep(20);
+    HuAudFXPlay(0x145);
+    MBStatusSprPosGet(mbItemCursorGrpId, 0, &position[0], &position[1]);
+    func_8010F6F4_w04(
+        mbItemCursorGrpId, position[0], position[1],
+        D_8011C824_w04[system->current_player_index].x,
+        D_8011C824_w04[system->current_player_index].y, -1);
+    HuPrcSleep(20);
+
+    for (i = 1; i < 10; i++) {
+        MBStatusItemTPLvlSet(system->current_player_index,
+                             MBItemSelNoGet(), 255 - (i * 25));
+        func_80055458_main(mbItemCursorGrpId, 0, 255 - (i * 25));
+        HuPrcVSleep();
+    }
+
+    MBStatusItemTPLvlSet(system->current_player_index,
+                         MBItemSelNoGet(), 0);
+    func_80055458_main(mbItemCursorGrpId, 0, 0);
+    HuPrcSleep(2);
+    HuSprAttrSet(mbItemCursorGrpId, 0, 0x8000);
+}
 
 void func_8010FBC4_w04(void) {
     f32 position[2];
