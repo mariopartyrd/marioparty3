@@ -258,6 +258,8 @@ build/src/2.0L/io/sptaskyielded.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/epiread.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/epiwrite.c.o: OPTFLAGS = -O2
 build/src/2.0L/os/resetglobalintmask.c.o: OPTFLAGS = -O2
+build/src/2.0L/os/gettime.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/pfsselectbank.c.o: OPTFLAGS = -O2
 build/src/88CF0.c.o: CFLAGS = -G0 -mips3 -mgp32 -mfp32 -D_LANGUAGE_C -Wa,--force-n64align
 
 # Files that have scommon
