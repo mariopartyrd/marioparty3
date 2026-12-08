@@ -192,7 +192,41 @@ void func_800EBAD4_name_81(s32 index) {
     func_800EED30_name_81(D_801011E0_name_81[(s16)index]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBB00_name_81);
+void func_800EBB00_name_81(void) {
+    UnkVecStruct *temp_s0 = HuPrcCurrentGet()->user_data;
+    s32 temp_s1 = temp_s0->unk_1C;
+    f32 var_f22 = func_800D76D0_name_81(&temp_s0->unk_00);
+    f32 var_f20 = func_800D76D0_name_81(&temp_s0->coords) - var_f22;
+    f32 temp_f2;
+
+    if (var_f20 < -180.0f) {
+        var_f20 += 360.0f;
+    }
+    if (var_f20 > 180.0f) {
+        var_f20 -= 360.0f;
+    }
+
+    temp_f2 = (f32)temp_s1;
+    var_f20 = var_f20 / temp_f2;
+
+    if (temp_s0->unk_20 != 0) {
+        if (var_f20 >= 0.0f) {
+            var_f20 += 720.0f / temp_f2;
+        } else {
+            var_f20 -= 720.0f / temp_f2;
+        }
+    }
+
+    for (var_f22 = 0.0f; temp_s0->unk_1C != 0;) {
+        HuVecCopy3F(temp_s0->unk_18, &temp_s0->unk_00);
+        var_f22 += var_f20;
+        func_800D7934_name_81(temp_s0->unk_18, var_f22);
+        temp_s0->unk_1C--;
+        HuPrcVSleep();
+    }
+
+    omDelPrcObj(NULL);
+}
 
 Process *func_800EBC60_name_81(Vec *arg0, Vec *arg1, Vec *arg2, s32 arg3) {
     Process *temp_v0 = omAddPrcObj(func_800EBB00_name_81, 0x4002U, 0, 0x80);
