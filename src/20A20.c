@@ -38,7 +38,66 @@ s32 func_8001FED0_main(s16 arg0) {
     return D_800D1104_main[arg0].unk00 == D_800D1104_main[arg0].unk04;
 }
 
-INCLUDE_ASM("asm/nonmatchings/20A20", func_8001FF04_main);
+typedef struct UnkAnimKey {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s16 unk04;
+} UnkAnimKey; // size: 0x8
+
+s16 func_8001FF04_main(s16 model) {
+    s16 id;
+    u8 *p;
+    u32 size;
+    Hu3DAnim *anim;
+    UnkAnimKey *key;
+    s16 *dst;
+    u16 i;
+    u16 j;
+    u32 k;
+    union {
+        s32 i;
+        f32 f;
+    } u;
+
+    if (D_800B19E2_main == D_800B19E0_main) {
+        return -1;
+    }
+    id = D_800B19E4_main;
+    D_800B19E4_main = D_800B19E8_main[id];
+    p = (u8 *)HmfModelData[model].hmf->unk38;
+    size = ((p[4] << 24) | (p[5] << 16) | (p[6] << 8) | p[7]) - 0x10;
+    anim = &D_800D1104_main[id];
+    anim->unk00 = (p[8] << 8) | p[9];
+    anim->unk04 = (p[10] << 8) | p[11];
+    u.i = (p[16] << 24) | (p[17] << 16) | (p[18] << 8) | p[19];
+    anim->unk08 = u.f;
+    u.i = (p[20] << 24) | (p[21] << 16) | (p[22] << 8) | p[23];
+    anim->unk0C = u.f;
+    key = anim->unk20 = HuMemAllocTag(anim->unk00 * 8 * anim->unk04, 0x55F0);
+    p += 0x18;
+    anim->unk14 = HuMemAllocTag(anim->unk00 * 2 * anim->unk04, 0x55F0);
+    anim->unk18 = HuMemAllocTag(anim->unk00 * 2 * anim->unk04, 0x55F0);
+    anim->unk1C = HuMemAllocTag(anim->unk00 * 2 * anim->unk04, 0x55F0);
+    for (i = 0; i < anim->unk04; i++) {
+        for (j = 0; j < anim->unk00; j++) {
+            anim->unk14[i * anim->unk00 + j] = (p[0] << 8) | p[1];
+            anim->unk18[i * anim->unk00 + j] = (p[2] << 8) | p[3];
+            anim->unk1C[i * anim->unk00 + j] = (p[4] << 8) | p[5];
+            key->unk00 = (p[6] << 24) | (p[7] << 16) | (p[8] << 8) | p[9];
+            key->unk04 = (p[10] << 8) | p[11];
+            p += 12;
+            key++;
+            size -= 12;
+        }
+    }
+    anim->unk10 = HuMemAllocTag(size, 0x55F0);
+    dst = anim->unk10;
+    for (k = 0; k < size; k += 2) {
+        *dst++ = (p[0] << 8) | p[1];
+        p += 2;
+    }
+    D_800B19E2_main++;
+    return id;
+}
 
 f32 func_800202A8_main(f32 angle) {
     if (angle >= 360.0f) {
