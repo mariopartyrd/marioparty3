@@ -781,7 +781,40 @@ void func_8001D330_main(s16 arg0) {
     D_800A0A78_main = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001D33C_main);
+void *func_8001D33C_main(s16 model, s32 name) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    s16 obj = func_8002C834_main(hmf, name);
+    s16 i;
+    s16 j;
+    s16 cnt;
+
+    if ((s32)hmf->unk80 != -1) {
+        for (i = 0; i < hmf->unk16; i++) {
+            cnt = hmf->unk80[i].unk00;
+            for (j = 0; j < cnt; j++) {
+                if (hmf->unk80[i].unk50[j] == obj) {
+                    break;
+                }
+            }
+            if (j != cnt) {
+                break;
+            }
+        }
+        if (i == hmf->unk16) {
+            return (void *)-1;
+        }
+        return &hmf->unk80[i];
+    }
+    for (i = 0; i < hmf->unk64; i++) {
+        if (hmf->unk68[i].unk00 == obj) {
+            break;
+        }
+    }
+    if (i == hmf->unk64) {
+        return (void *)-1;
+    }
+    return &hmf->unk68[i];
+}
 
 void func_8001D558_main(s16 arg0, f32 arg1, f32 arg2, s32 arg3) {
     HmfData *hmf = HmfModelData[arg0].hmf;
