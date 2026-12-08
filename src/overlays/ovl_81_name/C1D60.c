@@ -1,5 +1,9 @@
 #include "common.h"
 #include "ovl_81.h"
+extern u8 D_80105555_name_81;
+extern f32 D_800A0A7C_main;
+void func_800DBD88_name_81(s32 arg0);
+
 void func_800DC4E4_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void func_800DC4E4_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -37,7 +41,93 @@ void func_800D9F90_name_81(s32 player) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DA00C_name_81);
+void func_800DA00C_name_81(omObjData *arg0) {
+    UnkDiceRelated *entry;
+    f32 base;
+    f32 scale;
+    f32 decay;
+    s32 i;
+
+    entry = &D_800CDBD0_main[arg0->work[3]];
+    if (D_80105554_name_81 == 1) {
+        base = 1.0f;
+    } else {
+        base = 0.1f;
+    }
+
+    switch (arg0->work[0]) {
+        case 0:
+            if (HmfPauseF != 0) {
+                return;
+            }
+            arg0->trans.y = GwPlayer[arg0->work[3]].player_obj->coords.y + D_80105708_name_81;
+
+            scale = (sindf(arg0->work[1] * 2) * entry->unk48 * base) + base;
+            arg0->scale.x = arg0->scale.y = arg0->scale.z = scale;
+
+            arg0->rot.y += 22.5f;
+            arg0->work[1] = (arg0->work[1] + 25) % 180;
+
+            decay = entry->unk48 - 0.05;
+            entry->unk48 = decay;
+            if (decay <= 0.0f) {
+                entry->unk48 = 0.0f;
+                arg0->scale.x = arg0->scale.y = arg0->scale.z = base;
+                arg0->work[1] = 0;
+                arg0->work[0] = 1;
+
+                if (D_80105554_name_81 == 1) {
+                    for (i = 0; i < 4; i++) {
+                        if (D_800CDBD0_main[i].unk28 != -1) {
+                            break;
+                        }
+                    }
+
+                    if (i == 4) {
+                        if (GwSystem.current_board_index == 8) {
+                            entry->unk28 = HuAudFXPlay(0x10B);
+                        } else {
+                            entry->unk28 = HuAudFXPlay(0x100);
+                        }
+                        return;
+                    } else {
+                        entry->unk28 = D_800CDBD0_main[i].unk28;
+                        return;
+                    }
+                } else if ((entry->unk2A != 0) || (D_80105554_name_81 == 2) ||
+                           (entry->unk_0A == 2) || (D_80105555_name_81 == 0)) {
+                    return;
+                } else if (entry->unk_0A == 1) {
+                    entry->unk28 = HuAudFXPlay(0x1D5);
+                } else {
+                    entry->unk28 = HuAudFXPlay(0x100);
+                }
+            }
+            break;
+
+        case 1:
+            if (HmfPauseF == 0) {
+                arg0->trans.y = GwPlayer[arg0->work[3]].player_obj->coords.y + D_80105708_name_81 + (sindf(arg0->work[1] * 2) * 10.0f * base);
+                arg0->work[1] = (arg0->work[1] + 5) % 180;
+                return;
+            }
+            break;
+
+        case 2:
+            D_800A0A7C_main = entry->unk48;
+            func_8001C2FC_main(*arg0->model, 0x22000, 0x20000);
+            func_8001D558_main(*arg0->model, entry->unk40, entry->unk44, 2);
+            if (HmfPauseF == 0) {
+                entry->unk48 += 39.0f;
+                entry->unk40 += 0.05f;
+                entry->unk44 = ((10.0f - entry->unk44) / 30.0f) + entry->unk44;
+                if (entry->unk40 > 1.0f) {
+                    func_800DBD88_name_81(arg0->work[3]);
+                }
+            }
+            break;
+    }
+}
 
 void func_800DA460_name_81(omObjData *arg0) {
     UnkDiceRelated *entry;
