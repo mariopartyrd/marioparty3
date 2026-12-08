@@ -29,6 +29,15 @@ double fmod(double x, double y) {
     return x - __fint(x / y) * y;
 }
 
-INCLUDE_ASM("asm/nonmatchings/libkmc/fmod", ceil);
+double __fint(double x);
+
+double ceil(double x) {
+    double i = __fint(x);
+
+    if ((x >= 0.0) & (i != x)) {
+        return i + 1.0;
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/libkmc/fmod", floor);
