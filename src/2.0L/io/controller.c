@@ -1,7 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/controller", osContInit);
-
 typedef struct {
     u8 dummy;
     u8 txsize;
@@ -20,6 +18,44 @@ typedef struct {
 
 extern UnkPifRam D_800CC3F0_main;
 extern u8 D_800CE204;
+extern s32 D_800A2D50_main;
+extern u8 D_800D1F58_main;
+extern OSMesgQueue D_800D6A28_main;
+extern OSMesg D_800D1F6C_main;
+void func_8007C720_main(void);
+s32 __osSiRawStartDma(s32 direction, void *dramAddr);
+void __osPackRequestData(u8 cmd);
+void __osContGetInitData(u8 *pattern, OSContStatus *data);
+
+s32 osContInit(OSMesgQueue *mq, u8 *bitpattern, OSContStatus *data) {
+    OSTimer mytimer;
+    OSMesgQueue timerMesgQueue;
+    OSMesg dummy;
+    s32 ret = 0;
+    OSTime t;
+
+    if (D_800A2D50_main) {
+        return 0;
+    }
+    D_800A2D50_main = 1;
+    t = osGetTime();
+    if (t < 23437500) {
+        osCreateMesgQueue(&timerMesgQueue, &dummy, 1);
+        osSetTimer(&mytimer, 23437500 - t, 0, &timerMesgQueue, &dummy);
+        osRecvMesg(&timerMesgQueue, &dummy, OS_MESG_BLOCK);
+    }
+    D_800CE204 = 4;
+    __osPackRequestData(0);
+    ret = __osSiRawStartDma(OS_WRITE, &D_800CC3F0_main);
+    osRecvMesg(mq, &dummy, OS_MESG_BLOCK);
+    ret = __osSiRawStartDma(OS_READ, &D_800CC3F0_main);
+    osRecvMesg(mq, &dummy, OS_MESG_BLOCK);
+    __osContGetInitData(bitpattern, data);
+    D_800D1F58_main = 0;
+    func_8007C720_main();
+    osCreateMesgQueue(&D_800D6A28_main, &D_800D1F6C_main, 1);
+    return ret;
+}
 
 void __osContGetInitData(u8 *pattern, OSContStatus *data) {
     u8 *ptr;
