@@ -589,7 +589,18 @@ void func_80032FF8_main(s32 arg0, u8 arg1) {
     p->unk6 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_8003302C_main);
+void func_8003302C_main(s32 arg0, u8 arg1) {
+    UnkStruct_800D1714 *p = &D_800D1714_main[(s16)arg0];
+    UnkStruct_800D408C_Entry *e;
+
+    p->unk2 = arg1;
+    e = &D_800D408C_main[p->unk0].unk10[p->unk4];
+    if (e->unk0 <= arg1) {
+        p->unk2 = arg1 % e->unk0;
+    }
+    p->unk6 = 0;
+    p->unkB = 16;
+}
 
 u8 func_800330D4_main(s16 arg0) {
     UnkStruct_800D1714 *p = &D_800D1714_main[arg0];
