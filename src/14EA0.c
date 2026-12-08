@@ -538,7 +538,49 @@ void func_800185A4_main(Mtx *mtx, f32 angle) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_8001866C_main);
+void func_8001866C_main(f32 mtx[4][4], f32 x, f32 y, f32 z) {
+    f32 tmp[4][4];
+    f32 sx, cx;
+    f32 sy, cy;
+    f32 sz, cz;
+    f32 a, b, c;
+
+    sincosdf(x, &sx, &cx);
+    sincosdf(y, &sy, &cy);
+    sincosdf(z, &sz, &cz);
+    tmp[0][0] = mtx[0][0];
+    tmp[0][1] = mtx[0][1];
+    tmp[0][2] = mtx[0][2];
+    tmp[0][3] = mtx[0][3];
+    tmp[1][0] = mtx[1][0];
+    tmp[1][1] = mtx[1][1];
+    tmp[1][2] = mtx[1][2];
+    tmp[1][3] = mtx[1][3];
+    tmp[2][0] = mtx[2][0];
+    tmp[2][1] = mtx[2][1];
+    tmp[2][2] = mtx[2][2];
+    tmp[2][3] = mtx[2][3];
+    a = cx * sz;
+    b = -cz * sy + cy * sx * sz;
+    c = cy * cz + sx * sy * sz;
+    mtx[0][0] = a * tmp[1][0] + b * tmp[2][0] + c * tmp[0][0];
+    mtx[0][1] = a * tmp[1][1] + b * tmp[2][1] + c * tmp[0][1];
+    mtx[0][2] = a * tmp[1][2] + b * tmp[2][2] + c * tmp[0][2];
+    mtx[0][3] = a * tmp[1][3] + b * tmp[2][3] + c * tmp[0][3];
+    a = cx * cz;
+    b = cz * sx * sy - cy * sz;
+    c = cy * cz * sx + sy * sz;
+    mtx[1][0] = a * tmp[1][0] + b * tmp[0][0] + tmp[2][0] * c;
+    mtx[1][1] = a * tmp[1][1] + b * tmp[0][1] + tmp[2][1] * c;
+    mtx[1][2] = a * tmp[1][2] + b * tmp[0][2] + tmp[2][2] * c;
+    mtx[1][3] = a * tmp[1][3] + b * tmp[0][3] + tmp[2][3] * c;
+    a = cx * cy;
+    b = cx * sy;
+    mtx[2][0] = a * tmp[2][0] - tmp[1][0] * sx + b * tmp[0][0];
+    mtx[2][1] = a * tmp[2][1] - tmp[1][1] * sx + b * tmp[0][1];
+    mtx[2][2] = a * tmp[2][2] - tmp[1][2] * sx + b * tmp[0][2];
+    mtx[2][3] = a * tmp[2][3] - tmp[1][3] * sx + b * tmp[0][3];
+}
 
 void func_80018978_main(f32 mtx[4][4], f32 x, f32 y, f32 z) {
     f32 sx, cx;
