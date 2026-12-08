@@ -650,7 +650,18 @@ s32 func_8010ECFC_duel04(void) {
     return (5 - GwPlayer[GwSystem.current_player_index].star) * 10;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010ED34_duel04);
+s16 func_8010ED34_duel04(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s16 table[] = {
+        40, 90, 30, 50, 90, 10,
+        80, 15, 60, 80, 70, 90
+    };
+
+    if (player->stats.partners.frontID == -1) {
+        return 0;
+    }
+    return table[player->stats.partners.frontID];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010EDDC_duel04);
 
@@ -681,8 +692,6 @@ void func_80110C94_duel04(void) {
         func_80110124_duel04(1);
     }
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AFAC_duel04);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AFC4_duel04);
 
