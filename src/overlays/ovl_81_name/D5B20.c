@@ -1,6 +1,8 @@
 #include "common.h"
 #include "ovl_81.h"
 
+extern u8 D_801014B4_name_81[];
+
 extern s16 D_801053F0_name_81[];
 
 extern s32 D_801012EC_name_81;
@@ -50,7 +52,7 @@ void func_800EF3F8_name_81(s32, s32);
 
 extern s8 D_80105555_name_81;
 
-void func_800F3C98_name_81(s32, s32, s32);
+void func_800F3C98_name_81(s16 playerNo, u32 *arg1, s32 arg2);
 
 s32 func_800EF7D4_name_81(Object *arg0);
 
@@ -1442,7 +1444,28 @@ void func_800F3C28_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3C98_name_81);
+void func_800F3C98_name_81(s16 playerNo, u32 *arg1, s32 arg2) {
+    GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
+    Process *proc;
+    u8 chr;
+
+    player->turn = playerNo;
+    chr = player->chr;
+
+    switch (arg2) {
+        case 0:
+            player->player_obj = func_800D8010_name_81(D_801014B4_name_81[chr], arg1);
+            break;
+        case 1:
+        case 2:
+            player->player_obj = func_800D8010_name_81(D_801014BC_name_81[chr], arg1);
+            break;
+    }
+
+    proc = omAddPrcObj(func_800F3C28_name_81, 0x5000, 0, 0);
+    player->unk_20 = proc;
+    proc->user_data = player;
+}
 
 void func_800F3D50_name_81(s16 arg0, s32 arg1) {
     func_800F3C98_name_81((s32)arg0, arg1, 0);
