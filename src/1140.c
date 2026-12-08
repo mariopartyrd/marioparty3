@@ -1016,7 +1016,20 @@ void func_80004928_main(UnkStruct_800048D0 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_8000499C_main);
+void func_8000499C_main(UnkStruct_800048D0 *arg0) {
+    switch (arg0->unk4) {
+        case 2:
+        case 3:
+        case 4:
+            D_800A97BC_main->unk18++;
+            break;
+        case 1:
+            if (arg0->unkC < 0) {
+                arg0->unk4 = 0;
+            }
+            break;
+    }
+}
 
 typedef struct UnkSeqVoice {
     /* 0x00 */ s32 flags;
