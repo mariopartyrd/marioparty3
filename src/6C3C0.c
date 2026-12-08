@@ -23,7 +23,10 @@ void func_8006BBE8_main(ALLink *p) {
 
 INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BC00_main);
 
-INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BC60_main);
+void func_8006BC60_main(ALLink *pvoice) {
+    alUnlink(pvoice);
+    alLink(pvoice, &D_800A2884_main->unk_20);
+}
 
 INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BC98_main);
 
