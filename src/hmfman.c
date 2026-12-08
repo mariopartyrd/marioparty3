@@ -775,7 +775,48 @@ void func_8001CE28_main(s16 arg0, s16 arg1, f32 arg2, const char *name0, const c
     func_8001CF1C_main(hmf0, hmf1, arg2, idx0, idx1, arg5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001CF1C_main);
+void func_8001CF1C_main(HmfData *arg0, HmfData *arg1, f32 t, s16 idx0, s16 idx1, s32 all) {
+    Vtx_tn *src;
+    Vtx_tn *src2;
+    Vtx_tn *dst;
+    s16 start;
+    s16 count;
+    s16 i;
+
+    start = 0;
+    if (all) {
+        src = arg0->unk40;
+        dst = (Vtx_tn *)arg0->unk44[D_800D2008_main];
+        start = arg0->unk60[idx0].unk28;
+        for (i = 0; i < start; i++) {
+            *dst++ = *src++;
+        }
+    }
+    src = (Vtx_tn *)arg0->unk40 + arg0->unk60[idx0].unk28;
+    src2 = (Vtx_tn *)arg1->unk40 + arg1->unk60[idx1].unk28;
+    dst = (Vtx_tn *)arg0->unk44[D_800D2008_main] + arg0->unk60[idx0].unk28;
+    count = arg0->unk60[idx0].unk2A;
+    for (i = 0; i < count; i++, dst++) {
+        *dst = *src;
+        if (src->ob[0] != src2->ob[0] || src->ob[1] != src2->ob[1] || src->ob[2] != src2->ob[2]) {
+            dst->ob[0] = src->ob[0] * t + src2->ob[0] * (1.0f - t);
+            dst->ob[1] = src->ob[1] * t + src2->ob[1] * (1.0f - t);
+            dst->ob[2] = src->ob[2] * t + src2->ob[2] * (1.0f - t);
+            dst->n[0] = src->n[0] * t + src2->n[0] * (1.0f - t);
+            dst->n[1] = src->n[1] * t + src2->n[1] * (1.0f - t);
+            dst->n[2] = src->n[2] * t + src2->n[2] * (1.0f - t);
+        }
+        src++;
+        src2++;
+    }
+    if (all) {
+        start += count;
+        count = arg0->unk18;
+        for (i = start; i < count; i++) {
+            *dst++ = *src++;
+        }
+    }
+}
 
 void func_8001D330_main(s16 arg0) {
     D_800A0A78_main = arg0;
