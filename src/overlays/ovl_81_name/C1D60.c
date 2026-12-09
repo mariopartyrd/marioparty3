@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+extern u8 D_80105555_name_81;
 
 extern u8 D_80105555_name_81;
 
@@ -402,7 +403,10 @@ void func_800DB5AC_name_81(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB600_name_81);
+void func_800DB600_name_81(s32 arg0) {
+    D_80105555_name_81 = 1;
+    func_800DB5AC_name_81(arg0);
+}
 
 void func_800DB624_name_81(s32 arg0, s8 arg1) {
     D_800CDBD0_main[arg0].unk_09 = arg1;
