@@ -23,7 +23,7 @@ extern f32 D_800D0A3C_main;
 extern f32 D_800D51F4_main;
 extern void *D_800D1F80_main[8];
 extern Gfx D_800A2728_main[];
-void func_800641C8_main(s32 arg0, f32 arg1);
+void func_800641C8_main(Gfx **dl, f32 arg1);
 void func_8006265C_main(Gfx **dl, s32 arg1);
 void *func_800635F4_main(s32 arg0);
 void func_800636D8_main(s32 arg0, f32 arg1, f32 arg2);
@@ -458,14 +458,90 @@ s32 func_800640EC_main(s32 arg0) {
     if (D_800D51F4_main == 0.0f && D_800D1F60_main == 0) {
         func_800635F4_main(23);
     }
-    func_800641C8_main(arg0, 1.0f - 1.0f / D_800D0A3C_main * D_800D51F4_main);
+    func_800641C8_main((Gfx **)arg0, 1.0f - 1.0f / D_800D0A3C_main * D_800D51F4_main);
     if (D_800D51F4_main >= D_800D0A3C_main) {
         return 0;
     }
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_800641C8_main);
+#define WIPE_TEX_MASK(n) ((n) < 3 ? 1 : (n) < 5 ? 2 : (n) < 9 ? 3 : (n) < 17 ? 4 : (n) < 33 ? 5 : (n) < 65 ? 6 : (n) < 129 ? 7 : (n) < 257 ? 8 : 9)
+
+void func_800641C8_main(Gfx **dl, f32 arg1) {
+    s16 i;
+    f32 alpha;
+    f32 a;
+
+    gSPDisplayList((*dl)++, D_800A26D8_main);
+    gDPSetAlphaCompare((*dl)++, G_AC_THRESHOLD);
+    gDPSetBlendColor((*dl)++, 0, 0, 0, 1);
+    gDPLoadTextureTile_4b((*dl)++, ((void **)D_800D1F5C_main)[1], G_IM_FMT_I, D_800D1F5C_main[0], D_800D1F5C_main[1], 0, 0,
+                          D_800D1F5C_main[0], D_800D1F5C_main[1], 0, G_TX_WRAP, G_TX_WRAP,
+                          WIPE_TEX_MASK(D_800D1F5C_main[0]), WIPE_TEX_MASK(D_800D1F5C_main[1]), G_TX_NOLOD, G_TX_NOLOD);
+    gDPSetRenderMode((*dl)++, 0x005041C8, 0);
+    gDPSetCombine((*dl)++, 0xFFB3FF, 0xFF65FEFF);
+    alpha = arg1 * 1.2f * 255.0f - 51.0f;
+    if (alpha > 255.0f) {
+        alpha = 255.0f;
+    }
+    for (i = 0; i < 6; i++) {
+        a = alpha;
+        if (alpha < 0.0f) {
+            a = 0.0f;
+        }
+        gDPSetPrimColor((*dl)++, 0, 0, D_800CDA74_main, D_800D0598_main, D_800D212E_main, a);
+        alpha += 8.0f;
+        if (alpha > 255.0f) {
+            alpha = 255.0f;
+        }
+        if (!(alpha <= 0.0f)) {
+            if (i == 0) {
+                gSPScisTextureRectangle((*dl)++, 144 << 2, 104 << 2, 176 << 2, 136 << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+            } else {
+                if (i < 5) {
+                    gSPScisTextureRectangle((*dl)++, (144 - i * 32) << 2, (104 - i * 32) << 2, (176 + i * 32) << 2,
+                                            (136 - i * 32) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+                    gSPScisTextureRectangle((*dl)++, (144 - i * 32) << 2, (104 + i * 32) << 2, (176 + i * 32) << 2,
+                                            (136 + i * 32) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+                }
+                gSPScisTextureRectangle((*dl)++, (144 - i * 32) << 2, (136 - i * 32) << 2, (176 - i * 32) << 2,
+                                        (104 + i * 32) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+                gSPScisTextureRectangle((*dl)++, (144 + i * 32) << 2, (136 - i * 32) << 2, (176 + i * 32) << 2,
+                                        (104 + i * 32) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+            }
+        }
+    }
+    gDPPipeSync((*dl)++);
+    gDPSetCombine((*dl)++, 0xFFFFFF, 0xFFFDF6FB);
+    alpha = arg1 * 1.4f * 255.0f - 102.0f;
+    if (alpha > 255.0f) {
+        alpha = 255.0f;
+    }
+    for (i = 0; i < 6; i++) {
+        a = alpha;
+        if (alpha < 0.0f) {
+            a = 0.0f;
+        }
+        gDPSetPrimColor((*dl)++, 0, 0, D_800CDA74_main, D_800D0598_main, D_800D212E_main, a);
+        alpha += 16.0f;
+        if (alpha > 255.0f) {
+            alpha = 255.0f;
+        }
+        if (!(alpha <= 0.0f)) {
+            if (i == 0) {
+                gDPScisFillRectangle((*dl)++, 144, 104, 176, 136);
+            } else {
+                if (i < 5) {
+                    gDPScisFillRectangle((*dl)++, 144 - i * 32, 104 - i * 32, 176 + i * 32, 136 - i * 32);
+                    gDPScisFillRectangle((*dl)++, 144 - i * 32, 104 + i * 32, 176 + i * 32, 136 + i * 32);
+                }
+                gDPScisFillRectangle((*dl)++, 144 - i * 32, 136 - i * 32, 176 - i * 32, 104 + i * 32);
+                gDPScisFillRectangle((*dl)++, 144 + i * 32, 136 - i * 32, 176 + i * 32, 104 + i * 32);
+            }
+        }
+    }
+}
+
 
 s32 func_80065094_main(s32 arg0) {
     if (D_800D0A3C_main == 0.0f) {
@@ -474,7 +550,7 @@ s32 func_80065094_main(s32 arg0) {
     if (D_800D51F4_main == 0.0f) {
         func_800635F4_main(23);
     }
-    func_800641C8_main(arg0, 1.0f / D_800D0A3C_main * D_800D51F4_main);
+    func_800641C8_main((Gfx **)arg0, 1.0f / D_800D0A3C_main * D_800D51F4_main);
     if (D_800D51F4_main >= D_800D0A3C_main) {
         return 0;
     }
