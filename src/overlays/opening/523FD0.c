@@ -252,4 +252,6 @@ void opDemoEndSet(s32 arg0) {
     D_80114EA4_opening = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEndGet);
+s32 opDemoEndGet(void) {
+    return D_80114EA4_opening;
+}
