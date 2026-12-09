@@ -296,6 +296,7 @@ build/src/2.0L/io/conteeplongwrite.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/epirawread.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/epirawwrite.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/visetspecial.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/cartrominit.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonbrk.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonmisc.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonsio.c.o: OPTFLAGS = -O2
