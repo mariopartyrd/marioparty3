@@ -1,9 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonGetGRegisters);
-
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonSetGRegisters);
-
 typedef struct {
     s32 length;
     s8 code;
@@ -15,7 +11,13 @@ typedef struct {
 } KKHeaderR_;
 
 typedef struct RmonThreadR_ {
-    u8 pad0[0x12C];
+    u8 pad0[0x20];
+    u64 regs[31];
+    u32 sr;
+    u32 pc;
+    u32 cause;
+    u32 badvaddr;
+    u32 rcp;
     u32 fpcsr;
     u32 fp0[32];
 } RmonThreadR_;
@@ -36,6 +38,10 @@ typedef struct {
 RmonThreadR_ *__rmonGetTCB(int threadNumber);
 void __rmonCopyWords(u32 *dest, u32 *srce, u32 count);
 void __rmonSendReply(void *reply, u32 replyLen, u32 replyType);
+
+INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonGetGRegisters);
+
+INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonSetGRegisters);
 
 int __rmonGetFRegisters(KKHeaderR_ *req) {
     KKObjectEventR_ *request = (KKObjectEventR_ *)req;

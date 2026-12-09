@@ -42,7 +42,35 @@ RmonThread_ *__rmonGetTCB(int threadNumber) {
     return NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonStopUserThreads);
+int __rmonStopUserThreads(int whichThread) {
+    register int whichMasks = 0;
+    register RmonThread_ *tptr = func_80086C30_main();
+
+    if (whichThread != 0) {
+        while (tptr->priority != -1) {
+            if (tptr->id == whichThread) {
+                break;
+            }
+            tptr = tptr->tlnext;
+        }
+        if (tptr->priority == -1) {
+            return 0;
+        }
+        if (tptr->priority > 0 && tptr->priority <= 127) {
+            osStopThread((OSThread *)tptr);
+            whichMasks = whichThread;
+        }
+    } else {
+        while (tptr->priority != -1) {
+            if (tptr->priority > 0 && tptr->priority <= 127) {
+                osStopThread((OSThread *)tptr);
+                whichMasks = -1;
+            }
+            tptr = tptr->tlnext;
+        }
+    }
+    return whichMasks;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonListThreads);
 
