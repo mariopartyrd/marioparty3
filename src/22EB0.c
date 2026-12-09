@@ -891,7 +891,119 @@ void func_80024DF0_main(HmfData *hmf, s16 arg1, Mtx *arg2, Mtx *arg3) {
     entry->unk54 = hmf->unkD0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_800250D4_main);
+extern u16 D_800D1F78_main;
+extern u16 D_800D1FE2_main;
+extern u16 D_800CDA76_main;
+extern u16 D_800CDA86_main;
+extern u16 D_800CE170_main;
+extern u16 D_800CDD5A_main;
+extern u8 D_800CD2A0_main;
+extern u8 D_800D1F2A_main;
+extern u8 D_800D211C_main;
+extern Light *D_800CB8A8_main;
+extern u64 D_800CE2F0_main;
+extern u64 D_800D1FD0_main;
+void HmfLightExec(s16);
+void func_800127C4_main(s16 camIndex, Gfx **dispList);
+u8 func_8000EF64_main(void *arg0, u16 arg1, s32 arg2, void *arg3, s32 arg4);
+void func_8002D094_main(Gfx **gfx, s16 n, u32 color);
+void func_8002AC5C_main(u32 flags);
+void func_8002AF40_main(void);
+
+Gfx *func_800250D4_main(s16 camera, Gfx *setup, Gfx *init) {
+    s16 numLights;
+    s16 drawn;
+    u8 r;
+    u8 g;
+    u8 b;
+    Gfx *start;
+    s32 flush;
+    HmfSortNode *node;
+    HmfSortEntry *entry;
+    HmfData *hmf;
+    s16 i;
+    s16 j;
+    s16 k;
+    s16 n;
+    s16 prev;
+
+    start = gMainGfxPos;
+    if (init != NULL) {
+        gSPDisplayList(gMainGfxPos++, init);
+    }
+    flush = D_800CE19A_main != 0;
+    HmfLightExec(camera);
+    r = D_800CB8A8_main->l.col[0];
+    g = D_800CB8A8_main->l.col[1];
+    b = D_800CB8A8_main->l.col[2];
+    numLights = *(s16 *)D_800CE1D4_main + 1;
+    for (i = 0, drawn = 0; i < 8; i++) {
+        if (D_800D6AC8_main[i] == 2) {
+            continue;
+        }
+        if (flush) {
+            gDPFullSync(gMainGfxPos++);
+            gSPEndDisplayList(gMainGfxPos++);
+            func_8000EF64_main(start, D_800CE19A_main, 0, NULL, 0);
+            start = gMainGfxPos;
+        }
+        func_800127C4_main(camera, &gMainGfxPos);
+        drawn++;
+        flush = 1;
+        D_800CE19A_main = i;
+        gSPDisplayList(gMainGfxPos++, setup);
+        D_800D1FD0_main = D_800CE2F0_main = 0xFFFFFFFF;
+        D_800D1F74_main = -1;
+        D_800D0440_main = 0;
+        gSPNumLights(gMainGfxPos++, numLights - 1);
+        for (k = 1; k < numLights; k++) {
+            gSPLight(gMainGfxPos++, &D_800CB8A8_main[k], k);
+        }
+        gSPLight(gMainGfxPos++, &D_800CB8A8_main[0], numLights);
+        D_800D1F2A_main = D_800D211C_main = D_800CD2A0_main = 0xFF;
+        func_8002AF40_main();
+        prev = -1;
+        node = &((HmfSortNode *)D_800D2070_main[i])[((HmfSortNode *)D_800D2070_main[i])->next];
+        n = D_800D6AC8_main[i];
+        for (j = 2; j < n; j++) {
+            entry = &((HmfSortEntry *)D_800CC0BC_main)[node->idx];
+            hmf = entry->unk48;
+            D_800D1F78_main = r;
+            D_800D1FE2_main = g;
+            D_800CDA76_main = b;
+            D_800CDD5A_main = D_800CE170_main = D_800CDA86_main = 0;
+            func_8002D094_main(&gMainGfxPos, numLights, (D_800D1F78_main << 24) + (D_800D1FE2_main << 16) + (D_800CDA76_main << 8));
+            func_8002D094_main(&gMainGfxPos, 1, 0);
+            if (entry->unk54) {
+                gSPLight(gMainGfxPos++, &((HmfData_UnkD0 *)hmf->unkD0)->unk08[D_800D2008_main], 2);
+            }
+            if (prev != entry->unk4C) {
+                prev = entry->unk4C;
+                func_8002AC5C_main((u16)prev);
+            }
+            gSPMatrix(gMainGfxPos++, osVirtualToPhysical(entry->unk44), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+            D_800C9940_main = entry->unk50;
+            func_80024814_main(hmf, entry->unk00, (UnkHmfDrawArg *)entry);
+            if (entry->unk54) {
+                gSPLight(gMainGfxPos++, &D_800CB8A8_main[2], 2);
+            }
+            node = &((HmfSortNode *)D_800D2070_main[i])[node->next];
+            if (node->next == 0) {
+                break;
+            }
+        }
+    }
+    if (drawn == 0) {
+        gSPDisplayList(gMainGfxPos++, setup);
+        gSPNumLights(gMainGfxPos++, numLights - 1);
+        for (k = 1; k < numLights; k++) {
+            gSPLight(gMainGfxPos++, &D_800CB8A8_main[k], k);
+        }
+        gSPLight(gMainGfxPos++, &D_800CB8A8_main[0], numLights);
+    }
+    return start;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_800257BC_main);
 
