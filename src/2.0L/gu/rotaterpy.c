@@ -2,7 +2,7 @@
 
 extern f32 D_800A2D70_main;
 
-void func_8007B210_main(float mf[4][4], float r, float p, float h) {
+inline void func_8007B210_main(float mf[4][4], float r, float p, float h) {
     float sinr;
     float sinp;
     float sinh;
@@ -31,4 +31,9 @@ void func_8007B210_main(float mf[4][4], float r, float p, float h) {
     mf[2][2] = cosr * cosp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/gu/rotaterpy", func_8007B398_main);
+void func_8007B398_main(Mtx *m, float r, float p, float h) {
+    float mf[4][4];
+
+    func_8007B210_main(mf, r, p, h);
+    guMtxF2L(mf, m);
+}
