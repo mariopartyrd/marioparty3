@@ -112,6 +112,33 @@ s32 __osGetId(OSPfs *pfs) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/contpfs", __osCheckId);
+s32 __osCheckId(OSPfs *pfs) {
+    __OSPackId temp;
+    s32 ret;
+
+    if (pfs->activebank != 0) {
+        ret = __osPfsSelectBank(pfs, 0);
+        if (ret == 2) {
+            ret = __osPfsSelectBank(pfs, 0);
+        }
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    ret = __osContRamRead(pfs->queue, pfs->channel, 1, (u8 *)&temp);
+    if (ret != 0) {
+        if (ret != 2) {
+            return ret;
+        }
+        ret = __osContRamRead(pfs->queue, pfs->channel, 1, (u8 *)&temp);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    if (bcmp(&pfs->id, &temp, 32) != 0) {
+        return 2;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/io/contpfs", __osPfsRWInode);
