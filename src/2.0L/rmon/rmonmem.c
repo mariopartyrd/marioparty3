@@ -271,4 +271,58 @@ int __rmonGetRegionCount(KKHdrRC_ *req) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonGetRegions);
+typedef struct {
+    u32 vaddr;
+    u32 size;
+    s16 flags;
+    s16 pad;
+    u32 paddr;
+} KKRegion_;
+
+typedef struct {
+    KKHdrLP_ header;
+    s32 object;
+    s32 number;
+    KKRegion_ regions[1];
+} KKRegionEvent_;
+
+int __rmonGetRegions(KKHdrLP_ *req) {
+    KKObjectRequest_ *request = (KKObjectRequest_ *)req;
+    KKRegionEvent_ *reply = (KKRegionEvent_ *)D_800D1250_main;
+    int numRegions;
+
+    numRegions = (req->method == 1) ? 2 : 6;
+    reply->header.length = numRegions * sizeof(KKRegion_) + sizeof(KKRegionEvent_);
+    reply->header.code = request->header.code;
+    reply->header.error = 0;
+    reply->object = request->object;
+    reply->number = numRegions;
+    reply->regions[1].vaddr = 0x04001000;
+    reply->regions[1].size = 0x1000;
+    reply->regions[1].flags = 7;
+    reply->regions[1].paddr = 0x04001000;
+    reply->regions[0].vaddr = 0x04000000;
+    reply->regions[0].size = 0x1000;
+    reply->regions[0].flags = 3;
+    reply->regions[0].paddr = 0x04000000;
+    if (numRegions > 2) {
+        reply->regions[2].vaddr = 0x88200000;
+        reply->regions[2].size = 0x6130;
+        reply->regions[2].flags = 5;
+        reply->regions[2].paddr = 0;
+        reply->regions[3].vaddr = 4;
+        reply->regions[3].size = 0x200000;
+        reply->regions[3].flags = 3;
+        reply->regions[3].paddr = 0;
+        reply->regions[4].vaddr = 0x04002000;
+        reply->regions[4].size = 0x800000;
+        reply->regions[4].flags = 3;
+        reply->regions[4].paddr = 0;
+        reply->regions[5].vaddr = 0x88206130;
+        reply->regions[5].size = 0x9000;
+        reply->regions[5].flags = 3;
+        reply->regions[5].paddr = 0;
+    }
+    __rmonSendReply(&reply->header, reply->header.length, 1);
+    return 0;
+}
