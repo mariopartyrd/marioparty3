@@ -5,12 +5,6 @@ extern u32 D_800C93D4_main;
 extern u32 *D_800C9450_main;
 extern u32 D_800C9454_main;
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonbrk", __rmonSetBreak);
-
-s32 __rmonListBreak(void *arg) {
-    return -1;
-}
-
 typedef struct {
     s32 length;
     u8 code;
@@ -37,6 +31,71 @@ extern BreakInfo_ D_800C9458_main[];
 u32 __rmonReadWordAt(u32 *addr);
 void __rmonWriteWordTo(u32 *addr, u32 val);
 void __rmonSendReply(void *reply, u32 replyLen, u32 replyType);
+
+typedef struct {
+    KKHdrCB_ header;
+    s32 object;
+    u32 addr;
+} KKSetBkptRequest_;
+
+typedef struct {
+    KKHdrCB_ header;
+    s32 object;
+    s32 instrID;
+    u32 oldInstruction;
+} KKBkptReply_;
+
+int __rmonSetBreak(KKHdrCB_ *req) {
+    KKSetBkptRequest_ *request = (KKSetBkptRequest_ *)req;
+    BreakInfo_ *breakBase;
+    BreakInfo_ *whichBreak;
+    BreakInfo_ *lastBreak;
+    KKBkptReply_ reply;
+
+    if (req->method == 1) {
+        breakBase = D_800C9458_main;
+        whichBreak = &D_800C9458_main[1];
+        lastBreak = &D_800C9458_main[16];
+    } else {
+        breakBase = (BreakInfo_ *)&D_800C93D0_main;
+        whichBreak = &((BreakInfo_ *)&D_800C93D0_main)[1];
+        lastBreak = &((BreakInfo_ *)&D_800C93D0_main)[16];
+    }
+    for (; whichBreak < lastBreak; whichBreak++) {
+        if (whichBreak->breakAddress == NULL) {
+            break;
+        }
+        if (whichBreak->breakAddress == (u32 *)request->addr) {
+            break;
+        }
+    }
+    if (whichBreak == lastBreak) {
+        return -10;
+    }
+    if (whichBreak->breakAddress == NULL) {
+        if (req->method == 1) {
+            whichBreak->oldInstruction = __rmonReadWordAt((u32 *)request->addr);
+            __rmonWriteWordTo((u32 *)request->addr, ((((whichBreak - breakBase) + 16) & 0xFFFFF) << 6) | 0xD);
+        } else {
+            whichBreak->oldInstruction = *(u32 *)request->addr;
+            *(u32 *)request->addr = ((((whichBreak - breakBase) + 16) & 0xFFFFF) << 6) | 0xD;
+            osWritebackDCache((void *)request->addr, 4);
+            osInvalICache((void *)request->addr, 4);
+        }
+        whichBreak->breakAddress = (u32 *)request->addr;
+    }
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    reply.object = request->object;
+    reply.instrID = whichBreak - breakBase;
+    reply.oldInstruction = whichBreak->oldInstruction;
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    return 0;
+}
+
+s32 __rmonListBreak(void *arg) {
+    return -1;
+}
 
 int __rmonClearBreak(KKHdrCB_ *req) {
     KKBkptEvent_ *request = (KKBkptEvent_ *)req;
