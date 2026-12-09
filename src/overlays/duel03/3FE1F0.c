@@ -166,6 +166,26 @@ extern s32 D_801180F8_duel03[];
 void func_8010E958_duel03(s16);
 
 #include "game/board.h"
+typedef struct DuelVecTbl4 {
+    Vec v[4];
+} DuelVecTbl4;
+extern s16 D_80117596_duel03[];
+extern s16 D_8011759A_duel03[];
+extern s16 D_8011759E_duel03[];
+extern s32 D_801175AC_duel03;
+extern Object *D_801175B0_duel03;
+extern DuelVecTbl4 D_80117C84_duel03;
+void func_800EB140_name_81(s32, s32);
+void func_800EB7BC_name_81(Vec *);
+Process *func_800EBC60_name_81(Vec *, Vec *, Vec *, s32);
+Object *func_800F8050_name_81(s32);
+void func_800FC8DC_name_81(Object *);
+void func_8010DF6C_duel03(Vec *);
+void func_8010E00C_duel03(void);
+void func_8010E578_duel03(Vec *);
+void func_8010E618_duel03(void);
+void func_8010EF60_duel03(void);
+
 extern s32 D_80105550_name_81;
 extern s32 D_80105558_name_81;
 extern s32 D_80105718_name_81;
@@ -1988,7 +2008,138 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010EDF0_duel03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010EF60_duel03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010F7D0_duel03);
+#define EBF2C4 ((Process * (*)(Vec *, Vec *, Vec *, s32)) func_800EBF2C_name_81)
+
+s32 func_8010F7D0_duel03(s32 arg0) {
+    Vec rot;
+    Vec cam;
+    Vec pos;
+    Object *smoke[4];
+    Vec unused[2];
+    DuelVecTbl4 offs;
+    Vec2f unused2;
+    SpaceData *from = MBDMasuGet(D_8011759A_duel03[arg0 * 6]);
+    SpaceData *to = MBDMasuGet(D_8011759E_duel03[arg0 * 6]);
+    GW_PLAYER *player = MBDGetPlayerStruct(arg0);
+    Process *process;
+    Object *base;
+    Object *partner;
+    SpaceData *space;
+    Vec *back;
+    s32 mode;
+    s32 i;
+
+    if (arg0 == 0) {
+        mode = GwSystem.playerIndexVisitingBowser & 0xFF;
+    } else {
+        mode = (GwSystem.playerIndexVisitingBowser / 256) & 0xFF;
+    }
+    if (mode == 2) {
+        func_800EB140_name_81(0x16, 0x1F07);
+    }
+    HuVecCopy3F(&cam, &player->player_obj->coords);
+    func_800FC888_name_81(4);
+    func_800FC8C4_name_81(&cam);
+    HuVecCopy3F(&pos, &from->coords);
+    HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&cam, &pos, &cam, 3.0f));
+    func_800F3880_name_81(-1, 0, 2);
+    func_800EB708_name_81((s32)&player->player_obj->coords, (s32)&from->coords, &player->player_obj->rot);
+    HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&player->player_obj->coords, &from->coords, &player->player_obj->coords, 3.0f));
+    HuPrcChildWait();
+    func_800EB708_name_81((s32)&player->player_obj->coords, (s32)&to->coords, &player->player_obj->rot);
+    func_800F3880_name_81(-1, 7, 0);
+    HuPrcSleep(8);
+    HuAudFXPlay(0x1C9);
+    if (arg0 == 0) {
+        func_8010DF6C_duel03(&player->player_obj->coords);
+    } else {
+        func_8010E578_duel03(&player->player_obj->coords);
+    }
+    func_800EFABC_name_81(player->player_obj);
+    func_800F3880_name_81(-1, -1, 2);
+    D_801175AC_duel03 = -1;
+    process = omAddPrcObj(func_8010EF60_duel03, 10, 0, 0x40);
+    process->user_data = HuMemMemoryAlloc(process->heap, 0x10);
+    *(s32 *)process->user_data = arg0;
+    space = MBDMasuGet(D_80117596_duel03[arg0 * 6]);
+    func_800EB708_name_81((s32)&player->player_obj->coords, (s32)&space->coords, &player->player_obj->rot);
+    func_800F3880_name_81(-1, 0, 2);
+    HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&player->player_obj->coords, &space->coords, &player->player_obj->coords, 2.0f));
+    HuPrcChildWait();
+    func_800F3880_name_81(-1, -1, 2);
+    func_800EB7BC_name_81(&rot);
+    func_800EBC60_name_81(&player->player_obj->rot, &rot, &player->player_obj->rot, 8);
+    HuPrcSleep(8);
+    while (D_801175AC_duel03 == -1) {
+        HuPrcVSleep();
+    }
+    HuVecCopy3F(&pos, &to->coords);
+    pos.y += 26.0f;
+    HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&cam, &pos, &cam, 2.0f));
+    HuPrcChildWait();
+    if (arg0 == 0) {
+        func_8010E00C_duel03();
+    } else {
+        func_8010E618_duel03();
+    }
+    base = func_800D8010_name_81(0x35, 0);
+    func_800D8F0C_name_81(base);
+    partner = func_800F8050_name_81(D_801175AC_duel03);
+    HuVecCopy3F(&partner->coords, &to->coords);
+    partner->coords.y += 26.0f;
+    func_800D8F0C_name_81(partner);
+    HuAudFXPlay(0x1CA);
+    if (arg0 == 0) {
+        func_8010E2D0_duel03();
+    } else {
+        func_8010E8DC_duel03();
+    }
+    HuPrcSleep(20);
+    offs = D_80117C84_duel03;
+    for (i = 0; i < 4; i++) {
+        smoke[i] = func_800D8B18_name_81(base);
+        func_8001C8E4_main(smoke[i]->omObj1->model[0], 0x800);
+        func_8001C258_main(smoke[i]->omObj1->model[0], 0x180, 0);
+        func_8001C814_main(smoke[i]->omObj1->model[0], 2, 0);
+        HuVecCopy3F(&smoke[i]->coords, &to->coords);
+        smoke[i]->velocity.x = 26.0f;
+        smoke[i]->coords.x += offs.v[i].x;
+        smoke[i]->coords.y += offs.v[i].y;
+        smoke[i]->coords.z += offs.v[i].z;
+        if (i == 3) {
+            func_800D8E88_name_81(partner);
+        }
+        HuPrcSleep(4);
+    }
+    HuPrcSleep(25);
+    for (i = 0; i < 4; i++) {
+        func_800D8F3C_name_81(smoke[i]);
+    }
+    func_800D8F3C_name_81(base);
+    func_800FC888_name_81(5);
+    func_800FC8DC_name_81(partner);
+    back = &MBDMasuGet(D_8011759A_duel03[arg0 * 6])->coords;
+    func_800EB708_name_81((s32)&partner->coords, (s32)back, &partner->rot);
+    partner->velocity.x = partner->coords.y;
+    partner->coords.y = 0.0f;
+    func_800EF7C8_name_81(partner, 2.0f, -0.255f);
+    HuPrcChildLink(HuPrcCurrentGet(), EBF2C4(&partner->coords, back, &partner->coords, 20));
+    HuPrcChildWait();
+    func_800EF800_name_81(partner);
+    if (arg0 == 0) {
+        func_8010E2FC_duel03();
+    } else {
+        func_8010E908_duel03();
+    }
+    func_800FC888_name_81(4);
+    func_800FC8C4_name_81(&cam);
+    HuVecCopy3F(&cam, &partner->coords);
+    HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&cam, &player->player_obj->coords, &cam, 2.0f));
+    HuPrcChildWait();
+    func_800FC888_name_81(1);
+    D_801175B0_duel03 = partner;
+    return D_801175AC_duel03;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010FE9C_duel03);
 
