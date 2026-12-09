@@ -80,7 +80,8 @@ typedef struct TextWindow {
     /* 0x0CC */ u8 *unkCC;
     /* 0x0D0 */ u8 *unkD0;
     /* 0x0D4 */ u8 unkD4;
-    /* 0x0D5 */ char padD5[0xB];
+    /* 0x0D5 */ char padD5[7];
+    /* 0x0DC */ u8 *unkDC;
     /* 0x0E0 */ void *unkE0[3];
     /* 0x0EC */ f32 unkEC;
     /* 0x0F0 */ f32 unkF0;

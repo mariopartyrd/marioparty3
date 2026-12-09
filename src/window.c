@@ -119,7 +119,151 @@ void func_8005A6B0_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005A968_main);
+extern u8 D_800A2154_main[];
+extern u8 D_800A2174_main[];
+void func_8005B238_main(u8 *buf, s32 w, s32 h);
+void func_8005B040_main(u8 *buf, s16 w, s16 h);
+
+s16 func_8005A968_main(s16 x, s16 y, s16 w, s16 h, s32 arg4, s16 flags) {
+    TextWindow *window;
+    HuSprite *spr;
+    s16 id;
+    s16 i;
+    s16 grp;
+    s32 size;
+    s32 ww;
+    s32 hh;
+
+    for (id = 2; id < 16; id++) {
+        if (D_800CC69C_main[id].unk5E == -1) {
+            break;
+        }
+    }
+    if (id == 16) {
+        return -1;
+    }
+    if (w & 1) {
+        w++;
+    }
+    window = &D_800CC69C_main[id];
+    window->unk64 = 1;
+    window->unk62 = D_800CC69C_main[1].unk62;
+    window->unk5E = 0x7D00;
+    D_800CC69C_main[D_800CC69C_main[1].unk62].unk64 = id;
+    D_800CC69C_main[1].unk62 = id;
+    window->unk40 = w;
+    window->unk42 = h;
+    if (flags & 2) {
+        window->unk3C = (320 - w) / 2;
+        window->unk3E = (240 - h) / 2;
+    } else if (!(flags & 4)) {
+        if (x + w > 0x128) {
+            window->unk3C = 0x128 - w;
+        } else {
+            window->unk3C = x;
+        }
+        if (y + h > 0xE0) {
+            window->unk3E = 0xE0 - h;
+        } else {
+            window->unk3E = y;
+        }
+    } else {
+        window->unk3C = x;
+        window->unk3E = y;
+    }
+    window->unk44 = (w + 15) & 0xFFF0;
+    window->unk46 = h + 16;
+    window->unkEC = window->unkF0 = 1.0f;
+    window->unk4C = window->unk4E = window->unk54 = window->unk56 = 4;
+    window->unk50 = w - 8;
+    window->unk52 = h - 8;
+    window->unk20 = 0;
+    window->unk22 = 7;
+    window->unk23 = 7;
+    window->unk_33 = 0;
+    window->unk25 = window->unk26 = 1;
+    window->unk27 = 10;
+    window->unk28 = 12;
+    window->unk_29 = 0;
+    window->unk_2A = 2;
+    window->unk58 = window->unk40 - window->unk27 - 4;
+    window->unk5A = window->unk42 - window->unk28;
+    window->unk48 = window->unk4A = 0;
+    window->unk2D = D_800A2154_main[0];
+    window->unk2E = D_800A2154_main[1];
+    window->unk2F = D_800A2154_main[2];
+    window->unk21 = 15;
+    window->unk_31 = window->unk_32 = 0;
+    window->unk_38 = 0;
+    window->unkD0 = NULL;
+    window->unkA6 = 0;
+    window->padAC[0] = -1;
+    window->unk_35 = 12;
+    for (i = 0; i < 5; i++) {
+        window->unk_B8[i] = NULL;
+        window->unk_B2[i] = -1;
+    }
+    window->unkE0[0] = NULL;
+    window->unk6A = -1;
+    window->unk24 = 0;
+    for (i = 0; i < 0x16; i++) {
+        window->unk_6E[i] = (i < 3) ? 0 : -1;
+    }
+    window->unk_6E[0x16] = 0;
+    window->unk66 = func_80055810_main(D_800D4084_main);
+    window->unk68 = func_80055810_main(D_800CE2C4_main);
+    window->unk_6C = grp = HuSprGrpCreate(0x16, 5);
+    func_80055458_main(grp, 0, 0x100);
+    HuSprAttrReset(grp, 0, 0xFFFF);
+    HuSprAttrSet(grp, 0, 0x1009000);
+    func_80055024_main(grp, 0, window->unk66, 0);
+    func_800550F4_main(grp, 0, 0);
+    func_800554C4_main(grp, 0, -1);
+    func_80054904_main(grp, 0, window->unk3C, window->unk3E);
+    func_80055420_main(window->unk_6C, 0, 0x40, 0x20, 0xB0);
+    spr = HuSprGet(grp, 0);
+    if (!(flags & 8)) {
+        spr->unk_84->unk00[0].unk04 = w;
+        spr->unk_84->unk00[0].unk06 = h;
+        HuMemFree(spr->unk_84->unk00[0].unk00);
+        ww = w;
+        hh = h;
+        size = ww * hh / 2;
+        spr->unk_84->unk00[0].unk00 = window->unkDC = HuMemAlloc(size);
+        memset(window->unkDC, 0xFF, size);
+        if (!(flags & 1)) {
+            if (flags & 0x10) {
+                func_8005B238_main(window->unkDC, ww, hh);
+            } else {
+                func_8005B040_main(window->unkDC, w, h);
+            }
+        }
+        func_80055458_main(grp, 0, 100);
+        HuSprAttrReset(grp, 0, 0x8000);
+        func_800550F4_main(grp, 0, 0);
+    } else {
+        func_80055458_main(grp, 0, 0);
+        HuSprAttrSet(grp, 0, 0x8000);
+        func_800550F4_main(grp, 0, 0);
+    }
+    func_80055458_main(grp, 1, 0x100);
+    HuSprAttrReset(grp, 1, 0xFFFF);
+    HuSprAttrSet(grp, 1, 0x1009000);
+    func_80055024_main(grp, 1, window->unk68, 0);
+    func_800550F4_main(grp, 1, 0);
+    func_80054904_main(grp, 1, 0, 0);
+    func_800554C4_main(grp, 1, 0);
+    bcopy(D_800A2174_main, window, 0x20);
+    for (i = 0; i < 0x16; i++) {
+        HuSprPriSet(grp, i, D_800D6B62_main);
+    }
+    HuSprPriSet(grp, 2, D_800D6B62_main - 1);
+    window->unk60 = D_800D6B62_main;
+    D_800D6B62_main -= 0x20;
+    window->unkAA = 0x138;
+    return id;
+}
+
 
 extern u8 D_800A2324_main[];
 
