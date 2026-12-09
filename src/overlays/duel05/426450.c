@@ -156,6 +156,9 @@ extern omObjData *D_801163D8_duel05;
 void func_800FC5B4_name_81(void (*)(void));
 
 #include "game/board.h"
+extern f32 D_801156CC_duel05;
+extern Object *D_80100F44_name_81;
+
 extern s16 D_8010555C_name_81;
 void func_800F8418_name_81(s32, s16, s16);
 void func_800F821C_name_81(s32, s16);
@@ -2774,7 +2777,96 @@ void func_80110C0C_duel05(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80111DCC_duel05);
+void func_80111DCC_duel05(void) {
+    Vec pos;
+    char buf[8];
+    GW_PLAYER *player;
+    SpaceData *space;
+    BellMotion *mot;
+    s32 i;
+    f32 f;
+    s16 model;
+    GW_SYSTEM *sys = &GwSystem;
+
+    player = MBDGetPlayerStruct(-1);
+    space = MBDMasuGet(0x23);
+    func_800DB3E0_name_81(sys->current_player_index);
+    func_800F38DC_name_81(-1, -1, 2);
+    HuPrcChildLink(HuPrcCurrentGet(), MBDCameraZoomMotStart(2.0f));
+    HuVecCopy3F(&pos, &player->player_obj->coords);
+    func_800FC888_name_81(4);
+    func_800FC8C4_name_81(&pos);
+    HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&pos, &space->coords, &pos, 4.0f));
+    func_800D90D0_name_81(D_801163C0_duel05, 2, 0);
+    model = D_801163C0_duel05->omObj1->model[0];
+    func_8002FD8C_main(model, HmfModelData[model].unk02, D_80115E78_duel05, 0x4C, 0x46);
+    func_8002FD8C_main(D_801163C0_duel05->omObj1->model[0], D_801163C0_duel05->omObj1->motion[2], D_80115E78_duel05, 0x4C, 0x46);
+    i = 0;
+    func_8001D33C_main(D_801163C0_duel05->omObj1->model[0], D_80115E78_duel05)->unk_14 = (GwSystem.bank_coins - 5) * 60;
+    while (TRUE) {
+        if (func_800D9234_name_81(D_801163C0_duel05) & 1) {
+            break;
+        }
+        i++;
+        if (i == 8) {
+            HuAudFXPlay(0x1C5);
+        }
+        HuPrcVSleep();
+    }
+    model = D_801163C0_duel05->omObj1->model[0];
+    func_8002FD8C_main(model, HmfModelData[model].unk02, D_80115E78_duel05, 0x4C, 0x46);
+    mot = func_8001D33C_main(D_801163C0_duel05->omObj1->model[0], D_80115E78_duel05);
+    mot->unk_14 = (GwSystem.bank_coins - 5) * 60;
+    HuAudFXPlay(0x1C7);
+    for (f = 0.0f; f >= -60.0f; f -= 4.0f) {
+        mot->unk_14 = (GwSystem.bank_coins - 5) * 60 + f;
+        HuPrcVSleep();
+    }
+    HuPrcChildWait();
+    if (GwSystem.bank_coins != 0) {
+        GwSystem.bank_coins--;
+    }
+    func_8010DC14_duel05();
+    D_801156CC_duel05 = 12.0f;
+    if (GwSystem.bank_coins != 0) {
+        HuAudFXPlay(0x207);
+        func_800D918C_name_81(D_801163C0_duel05, 0, 0, 5, 2);
+        func_8002FD8C_main(D_801163C0_duel05->omObj1->model[0], D_801163C0_duel05->omObj1->motion[0], D_80115E78_duel05, 0x4C, 0x46);
+        func_8001C92C_main(D_801163C0_duel05->omObj1->model[0], (5.0f - GwSystem.bank_coins) / 4.0f + 1.0f);
+        HuPrcSleep(24);
+        func_800D90D0_name_81(D_801163C0_duel05, -1, 2);
+    } else {
+        HuAudFXPlay(0x1C6);
+        func_800D918C_name_81(D_801163C0_duel05, 1, 0, 5, 2);
+        func_8002FD8C_main(D_801163C0_duel05->omObj1->model[0], D_801163C0_duel05->omObj1->motion[1], D_80115E78_duel05, 0x4C, 0x46);
+        func_8001C92C_main(D_801163C0_duel05->omObj1->model[0], 1.0f);
+        func_8010DC14_duel05();
+        func_800F74E4_name_81(-1);
+        func_800EEC40_name_81(&pos);
+        if (sys->current_turn < 11) {
+            sprintf(buf, "20");
+        } else if (sys->current_turn >= 20) {
+            sprintf(buf, "40");
+        } else {
+            sprintf(buf, "30");
+        }
+        HuAudFXPlay(0x2A7);
+        func_800EB49C_name_81(0x15, 0x1F30, buf, 0, 0, 0, 0);
+        func_800EB58C_name_81();
+        func_800EB278_name_81();
+        func_800EB29C_name_81();
+        func_80115550_duel05();
+        D_80100F44_name_81 = D_801163C0_duel05;
+        func_800FD620_name_81();
+        HuPrcSleep(-1);
+    }
+    D_801156CC_duel05 = 3.0f;
+    HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&pos, &player->player_obj->coords, &pos, 4.0f));
+    func_800DADA0_name_81(sys->current_player_index);
+    HuPrcChildLink(HuPrcCurrentGet(), MBDCameraZoomMotStart(1.7f));
+    HuPrcChildWait();
+    func_800FC888_name_81(1);
+}
 
 void func_801123B8_duel05(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);
