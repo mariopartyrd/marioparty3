@@ -1,4 +1,5 @@
 #include "common.h"
+
 f32 func_80018ACC_main(f32 *, f32 *, f32);
 
 f32 func_80018ACC_main(f32 *, f32 *, f32);
@@ -114,7 +115,7 @@ extern s16 D_8011B946_mstory2;
 extern u16 D_8011C646_mstory2;
 extern s16 D_8011C644_mstory2;
 extern s16 D_8011C648_mstory2;
-extern s32 D_8011C680_mstory2;
+extern MStory2Cast D_8011C680_mstory2[];
 extern omObjData *D_8011C694_mstory2;
 extern s32 D_8011C774_mstory2;
 extern MStory2Cast D_8011C760_mstory2[];
@@ -733,13 +734,6 @@ void func_80108A3C_mstory2(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80108AB0_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80108C40_mstory2);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80109D04_mstory2);
-
-void func_8010A290_mstory2(void) {
-}
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BE1C_mstory2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BE24_mstory2);
@@ -758,7 +752,257 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BE98_mstory2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BEB0_mstory2);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BEE0_mstory2);
+extern Vec D_8011B950_mstory2[];
+extern Vec D_8011B980_mstory2[];
+extern Vec D_8011B9C8_mstory2;
+extern Vec D_8011B9D4_mstory2;
+extern Vec D_8011B9E0_mstory2;
+extern Vec D_8011BA1C_mstory2;
+extern Vec D_8011BA28_mstory2;
+extern Vec D_8011BA34_mstory2;
+extern s16 D_8011C740_mstory2[];
+extern s16 D_8011C744_mstory2;
+extern s16 D_8011C746_mstory2;
+extern s16 D_8011C75C_mstory2;
+extern u16 D_8011C75E_mstory2;
+extern u8 D_8011C75F_mstory2;
+struct SplinePath *func_80107B90_mstory2(Vec *, s32);
+void func_8010A298_mstory2();
+void func_8010A3B4_mstory2();
+void func_8010BACC_mstory2();
+void func_8010C328_mstory2(s32);
+void func_8010B688_mstory2();
+void func_8010B738_mstory2(omObjData *);
+void func_8010B110_mstory2();
+void func_8010BD04_mstory2(omObjData *);
+void func_8010C348_mstory2(omObjData *);
+void func_8010C018_mstory2(s32);
+void func_8010BDC4_mstory2();
+void func_8010A784_mstory2();
+void func_8010B200_mstory2();
+void func_8010A9F0_mstory2();
+void func_8010B46C_mstory2();
+void func_80107E94_mstory2(struct SplinePath *sp, f32 t, Vec *out);
+
+// Same layout as Vec. A distinct type keeps gcc from sharing this initializer
+// with the identical one in func_8010D5C0 (the target has two copies).
+typedef struct MStory2Pos {
+    f32 x, y, z;
+} MStory2Pos;
+
+void func_80108C40_mstory2(void) {
+    s16 j = 0;
+    Vec pos;
+    SplinePath *path[2];
+    MStory2Pos v[6] = {
+        { 150.0f, 0.0f, 384.0f },
+        { 0.0f, 200.0f, 300.0f },
+        { 0.0f, 200.0f, 150.0f },
+        { 300.0f, 25.0f, 400.0f },
+        { 300.0f, 125.0f, 400.0f },
+        { 238.0f, 100.0f, 214.0f },
+    };
+    f32 t;
+    s16 i;
+
+    func_8001C258_main(D_8011C680_mstory2[4].obj->model[1], 4, 0);
+    func_8001C258_main(D_8011C680_mstory2[4].obj->model[2], 4, 0);
+    func_800138EC_main(D_8011C680_mstory2[4].obj->model[2], 1, 1);
+    HuAudFXPlay(0x215);
+    path[0] = func_80107B90_mstory2(D_8011B950_mstory2, 0);
+    for (i = 0; i < 40.0f; i++) {
+        if (i == 30) {
+            func_8001C624_main(D_8011C680_mstory2[0].obj->model[1], HmfModelData[D_8011C680_mstory2[0].obj->motion[9]].unk02, 0, 10, 2);
+        }
+        t = i * 0.025f;
+        func_80107E94_mstory2(path[0], t * t, &pos);
+        Hu3DModelPosSet(D_8011C680_mstory2[4].obj->model[1], pos.x, pos.y, pos.z);
+        func_8000CFA4_main(D_8011C680_mstory2[4].obj->model[2], pos.x, pos.y - 40.0f, pos.z);
+        HuPrcVSleep();
+    }
+    func_8010873C_mstory2((UnkBufferHeader *)path[0]);
+    D_8011C680_mstory2[0].func = func_8010A298_mstory2;
+    while (TRUE) {
+        if (D_8011C680_mstory2[0].state == 1) {
+            pos.x -= 0.19999999f;
+            pos.y -= 2.0f;
+            pos.z += 1.0f;
+            Hu3DModelPosSet(D_8011C680_mstory2[4].obj->model[1], pos.x, pos.y, pos.z);
+            func_8000CFA4_main(D_8011C680_mstory2[4].obj->model[2], pos.x, pos.y - 40.0f, pos.z);
+            if (j++ == 30.0f) {
+                j = 0;
+                break;
+            }
+        }
+        HuPrcVSleep();
+    }
+    func_8004AAD0_main(CharFXPlay(0x2BD, D_8011C75F_mstory2), 0x50);
+    if (D_8011C75C_mstory2 != 4) {
+        func_801060A4_mstory2();
+        func_801060F8_mstory2(0x5A11);
+        func_801060D4_mstory2();
+    } else {
+        HuPrcSleep(30);
+    }
+    func_8001C258_main(D_8011C680_mstory2[1].obj->model[1], 4, 0);
+    func_8001C258_main(D_8011C680_mstory2[1].obj->model[2], 4, 0);
+    func_8010622C_mstory2();
+    HuPrcSleep(10);
+    D_8011C680_mstory2[0].func = func_8010A3B4_mstory2;
+    D_8011C680_mstory2[2].func = func_8010BACC_mstory2;
+    while (TRUE) {
+        pos.x += 1.0f;
+        pos.y += 10.0f;
+        pos.z -= 5.0f;
+        Hu3DModelPosSet(D_8011C680_mstory2[4].obj->model[1], pos.x, pos.y, pos.z);
+        func_8000CFA4_main(D_8011C680_mstory2[4].obj->model[2], pos.x, pos.y - 40.0f, pos.z);
+        if (j++ == 6.0f) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    D_8011B980_mstory2[0].x = pos.x;
+    D_8011B980_mstory2[0].y = pos.y;
+    D_8011B980_mstory2[0].z = pos.z;
+    func_801070D8_mstory2(D_8011C680_mstory2[3].obj, &D_8011B9C8_mstory2, 5);
+    D_8011C680_mstory2[3].func = func_8010C328_mstory2;
+    while (TRUE) {
+        if (D_8011C680_mstory2[2].state == 5) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    func_801072AC_mstory2(D_8011C680_mstory2[1].obj->model[1]);
+    HuPrcSleep(30);
+    D_8011C680_mstory2[1].unkC = 1;
+    D_8011C680_mstory2[1].unk10 = 40;
+    func_8001C92C_main(D_8011C680_mstory2[0].obj->model[1], 0.25f);
+    func_8001C624_main(D_8011C680_mstory2[0].obj->model[1], HmfModelData[D_8011C680_mstory2[0].obj->motion[10]].unk02, 0, 10, 2);
+    func_8001C624_main(D_8011C680_mstory2[1].obj->model[1], HmfModelData[D_8011C680_mstory2[1].obj->motion[2]].unk02, 0, 10, 2);
+    func_80107824_mstory2(D_8011C680_mstory2[1].obj, (Vec *)v, 180, 1);
+    D_8011C680_mstory2[1].unkC = 0;
+    func_8001C624_main(D_8011C680_mstory2[0].obj->model[1], HmfModelData[D_8011C680_mstory2[0].obj->motion[0]].unk02, 0, 10, 2);
+    func_8001C92C_main(D_8011C680_mstory2[0].obj->model[1], 1.0f);
+    func_80106D58_mstory2(D_8011C680_mstory2[2].obj->model[1], D_8011C746_mstory2, D_8011C740_mstory2[0]);
+    func_8001C624_main(D_8011C680_mstory2[1].obj->model[1], HmfModelData[D_8011C680_mstory2[1].obj->motion[3]].unk02, 0, 10, 2);
+    HuPrcSleep(60);
+    func_80106D58_mstory2(D_8011C680_mstory2[2].obj->model[1], D_8011C746_mstory2, D_8011C740_mstory2[0]);
+    func_8001C624_main(D_8011C680_mstory2[1].obj->model[1], HmfModelData[D_8011C680_mstory2[1].obj->motion[0]].unk02, 0, 10, 2);
+    func_801070D8_mstory2(D_8011C680_mstory2[1].obj, &D_8011B9D4_mstory2, 5);
+    if (D_8011C75C_mstory2 != 4) {
+        D_8011C680_mstory2[1].func = func_8010B688_mstory2;
+        func_801060A4_mstory2();
+        func_801060F8_mstory2(0x5A12);
+        func_801060D4_mstory2();
+        func_80106D58_mstory2(D_8011C680_mstory2[2].obj->model[1], D_8011C746_mstory2, D_8011C740_mstory2[0]);
+        D_8011C680_mstory2[1].func = func_8010889C_mstory2;
+    } else {
+        for (i = 0; i < 2; i++) {
+            func_80106E48_mstory2(D_8011C680_mstory2[2].obj, (Vec *)&v[3], 15, 0);
+            func_8001C624_main(D_8011C680_mstory2[1].obj->model[1], HmfModelData[D_8011C680_mstory2[1].obj->motion[1]].unk02, 0, 10, 2);
+            func_801070D8_mstory2(D_8011C680_mstory2[1].obj, &D_8011BA1C_mstory2, 10);
+            func_8001C624_main(D_8011C680_mstory2[0].obj->model[1], HmfModelData[D_8011C680_mstory2[0].obj->motion[0]].unk02, 0, 10, 2);
+            func_8001C624_main(D_8011C680_mstory2[1].obj->model[1], HmfModelData[D_8011C680_mstory2[1].obj->motion[5]].unk02, 0, 10, 0);
+            HuPrcSleep(10);
+            func_8001C624_main(D_8011C680_mstory2[2].obj->model[1], HmfModelData[D_8011C680_mstory2[2].obj->motion[2]].unk02, 0, 10, 2);
+            func_801072AC_mstory2(D_8011C680_mstory2[1].obj->model[1]);
+            if (i == 0) {
+                func_8001C624_main(D_8011C680_mstory2[1].obj->model[1], HmfModelData[D_8011C680_mstory2[1].obj->motion[5]].unk02, 0, 10, 0);
+                func_801072AC_mstory2(D_8011C680_mstory2[1].obj->model[1]);
+            }
+            func_8001C624_main(D_8011C680_mstory2[1].obj->model[1], HmfModelData[D_8011C680_mstory2[1].obj->motion[0]].unk02, 0, 10, 2);
+            func_8001C624_main(D_8011C680_mstory2[2].obj->model[1], HmfModelData[D_8011C680_mstory2[2].obj->motion[0]].unk02, 0, 10, 2);
+            D_8011C680_mstory2[2].func = func_8010889C_mstory2;
+            func_80106E2C_mstory2(D_8011C680_mstory2[2].obj, (Vec *)&v[4], 8);
+            func_801070D8_mstory2(D_8011C680_mstory2[2].obj, &D_8011B9E0_mstory2, 10);
+            func_8001C624_main(D_8011C680_mstory2[1].obj->model[1], HmfModelData[D_8011C680_mstory2[1].obj->motion[1]].unk02, 0, 10, 2);
+            func_801070D8_mstory2(D_8011C680_mstory2[1].obj, &D_8011B9D4_mstory2, 5);
+            func_8001C624_main(D_8011C680_mstory2[1].obj->model[1], HmfModelData[D_8011C680_mstory2[1].obj->motion[0]].unk02, 0, 10, 2);
+            D_8011C680_mstory2[3].func = func_8010889C_mstory2;
+            D_8011C680_mstory2[0].func = func_8010889C_mstory2;
+            func_801070D8_mstory2(D_8011C680_mstory2[3].obj, &D_8011BA28_mstory2, 5);
+            func_801070D8_mstory2(D_8011C680_mstory2[0].obj, &D_8011BA34_mstory2, 5);
+            func_801060A4_mstory2();
+            D_8011C680_mstory2[1].func = func_8010B738_mstory2;
+            func_801060F8_mstory2(i + 0x5B01);
+            func_801060D4_mstory2();
+            func_8001C624_main(D_8011C680_mstory2[0].obj->model[1], HmfModelData[D_8011C680_mstory2[0].obj->motion[8]].unk02, 0, 10, 0);
+            func_801072AC_mstory2(D_8011C680_mstory2[0].obj->model[1]);
+        }
+    }
+    func_801072AC_mstory2(D_8011C680_mstory2[1].obj->model[1]);
+    func_8001C624_main(D_8011C680_mstory2[0].obj->model[1], HmfModelData[D_8011C680_mstory2[0].obj->motion[0]].unk02, 0, 10, 2);
+    D_8011C680_mstory2[1].func = func_8010B110_mstory2;
+    D_8011C680_mstory2[2].func = func_8010BD04_mstory2;
+    D_8011C680_mstory2[3].func = func_8010C348_mstory2;
+    path[1] = func_80107B90_mstory2(D_8011B980_mstory2, 0);
+    for (i = 0; i < 50.0f; i++) {
+        t = i * 0.02f;
+        func_80107E94_mstory2(path[1], t * t, &pos);
+        Hu3DModelPosSet(D_8011C680_mstory2[4].obj->model[1], pos.x, pos.y, pos.z);
+        func_8000CFA4_main(D_8011C680_mstory2[4].obj->model[2], pos.x, pos.y - 40.0f, pos.z);
+        HuPrcVSleep();
+    }
+    func_8010873C_mstory2((UnkBufferHeader *)path[1]);
+    func_8001C258_main(D_8011C680_mstory2[4].obj->model[1], 4, 4);
+    func_8001C258_main(D_8011C680_mstory2[4].obj->model[2], 4, 4);
+    func_800138EC_main(D_8011C680_mstory2[4].obj->model[2], 1, 0);
+    HuPrcSleep(5);
+    func_80106D58_mstory2(D_8011C680_mstory2[2].obj->model[1], D_8011C746_mstory2, D_8011C744_mstory2);
+    func_8001C624_main(D_8011C680_mstory2[2].obj->model[1], HmfModelData[D_8011C680_mstory2[2].obj->motion[1]].unk02, 0, 10, 2);
+    if (D_8011C75C_mstory2 == 4) {
+        D_8011C680_mstory2[2].func = func_8010C018_mstory2;
+        HuPrcSleep(10);
+        func_80106E2C_mstory2(D_8011C680_mstory2[2].obj, (Vec *)&v[5], 60);
+        HuPrcSleep(30);
+    } else {
+        HuPrcSleep(60);
+    }
+    D_8011C748_mstory2 = 1;
+    v[2].y = v[1].y = HmfModelData[D_8011C680_mstory2[3].obj->model[1]].pos.y;
+    func_80106E2C_mstory2(D_8011C680_mstory2[3].obj, (Vec *)&v[1], 3);
+    HuAudFXPlay(0x217);
+    D_8011C680_mstory2[2].func = func_8010BDC4_mstory2;
+    D_8011C680_mstory2[0].func = func_8010A784_mstory2;
+    D_8011C680_mstory2[1].func = func_8010B200_mstory2;
+    func_8004AC98_main(D_8011C75C_mstory2 + 0x2AC, 0);
+    func_8004AC98_main(D_8011C75E_mstory2 + 0x2AC, 1);
+    D_8011C748_mstory2 = 0;
+    func_80106E48_mstory2(D_8011C680_mstory2[3].obj, (Vec *)&v[2], 5, 0);
+    while (TRUE) {
+        if (D_8011C680_mstory2[2].state == 1) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    HuPrcSleep(10);
+    func_8001C624_main(D_8011C680_mstory2[3].obj->model[1], HmfModelData[D_8011C680_mstory2[3].obj->motion[1]].unk02, 0, 10, 2);
+    func_801060A4_mstory2();
+    func_801060F8_mstory2(D_8011C75C_mstory2 != 4 ? 0x5A13 : 0x5B03);
+    func_801060D4_mstory2();
+    func_8001C624_main(D_8011C680_mstory2[3].obj->model[1], HmfModelData[D_8011C680_mstory2[3].obj->motion[0]].unk02, 0, 10, 2);
+    D_8011C680_mstory2[0].func = func_8010A9F0_mstory2;
+    D_8011C680_mstory2[1].func = func_8010B46C_mstory2;
+    while (TRUE) {
+        if (D_8011C680_mstory2[0].state == 10 && D_8011C680_mstory2[1].state == 10) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    HuPrcSleep(30);
+    func_80105EA4_mstory2();
+    D_8011C680_mstory2[0].func = func_8010889C_mstory2;
+    D_8011C680_mstory2[3].func = func_8010889C_mstory2;
+    D_8011C680_mstory2[2].func = func_8010889C_mstory2;
+    D_8011C680_mstory2[4].func = func_8010889C_mstory2;
+    D_8011C680_mstory2[1].func = func_8010889C_mstory2;
+    D_8011C680_mstory2[5].func = func_8010889C_mstory2;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80109D04_mstory2);
+
+void func_8010A290_mstory2(void) {
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BF28_mstory2);
 
@@ -849,7 +1093,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8010BDC4_mstory2);
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8010BF7C_mstory2);
 
 void func_8010C018_mstory2(s32 arg0) {
-    func_801076DC_mstory2(arg0, D_8011C680_mstory2);
+    func_801076DC_mstory2(arg0, D_8011C680_mstory2[0].obj);
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8010C038_mstory2);
