@@ -1,4 +1,27 @@
 #include "common.h"
+typedef struct StackedDeckPlayerData {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ char unk44[0xC];
+    /* 0x50 */ u16 unk50;
+} StackedDeckPlayerData;
+
+extern f32 D_800EB744_minigame;
+extern s32 D_8010F290_stacked_deck[];
+extern s16 D_8010F6F2_stacked_deck;
+extern s16 D_8010F720_stacked_deck;
+extern s16 D_8011110A_stacked_deck;
+extern s16 D_80111120_stacked_deck;
+extern s16 D_80111140_stacked_deck;
+extern s16 D_80111142_stacked_deck[];
+extern s16 D_8011114A_stacked_deck;
+extern s16 D_8011116E_stacked_deck;
+void func_80106780_stacked_deck(omObjData *obj);
+void func_801069A0_stacked_deck(omObjData *obj);
+s32 func_800E5690_minigame(omObjData *, u16);
+void func_800DDD94_minigame(omObjData *);
+
 typedef struct StackedDeckPos {
     f32 x;
     f32 z;
@@ -242,7 +265,705 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801069A
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", D_8010F42C_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80106BC8_stacked_deck);
+void func_80106BC8_stacked_deck(omObjData *obj) {
+    f32 sx;
+    f32 sz;
+    StackedDeckSlot *s;
+    StackedDeckSlot *t;
+    StackedDeckSlot *w;
+    StackedDeckPlayerData *p;
+    omObjData *o;
+    omObjData *q;
+    omObjData *o2;
+    s16 i;
+    s16 j;
+    s16 k;
+    f32 tx;
+    s16 flag;
+
+    s = &D_8010F838_stacked_deck[obj->work[0]];
+    p = obj->data;
+    if (D_8010F6F4_stacked_deck != 6) {
+        func_80105B3C_stacked_deck(obj->work[0]);
+    }
+    switch (D_8010F6F4_stacked_deck) {
+        case 1:
+        case 2:
+        case 3:
+            obj->rot.y = 0.0f;
+            p->unk3C = 180.0f;
+            break;
+        case 4:
+            if (obj->work[1] == 0) {
+                if (obj->trans.x > 0.0f) {
+                    D_800CBB6E_main[obj->work[3]] = -60;
+                } else if (obj->trans.z > 800.0f) {
+                    D_800D20A1_main[obj->work[3]] = 60;
+                }
+                if (obj->trans.z <= 800.0f) {
+                    D_80111169_stacked_deck = 4;
+                }
+            } else if (D_8011116E_stacked_deck >= obj->work[1]) {
+                if ((obj->work[1] - 1) * 140.0f < obj->trans.x) {
+                    D_800CBB6E_main[obj->work[3]] = -60;
+                } else {
+                    obj->trans.x = (obj->work[1] - 1) * 140.0f;
+                    p->unk3C = 180.0f;
+                }
+            }
+            break;
+        case 5:
+            if (obj->work[1] != 0) {
+                if (D_8011116E_stacked_deck >= obj->work[1]) {
+                    if ((obj->work[1] - 1) * 140.0f < obj->trans.x) {
+                        D_800CBB6E_main[obj->work[3]] = -60;
+                    } else {
+                        obj->trans.x = (obj->work[1] - 1) * 140.0f;
+                        p->unk3C = 180.0f;
+                    }
+                }
+            }
+            break;
+        case 13:
+            if (obj->work[1] == 0) {
+                if (obj->trans.x > 0.0f) {
+                    D_800CBB6E_main[obj->work[3]] = -60;
+                } else if (obj->trans.z > 800.0f) {
+                    D_800D20A1_main[obj->work[3]] = 60;
+                }
+                if (obj->trans.z <= 800.0f) {
+                    D_80111169_stacked_deck = 13;
+                }
+            } else if (D_8011116E_stacked_deck >= obj->work[1]) {
+                if ((obj->work[1] - 1) * 140.0f < obj->trans.x) {
+                    D_800CBB6E_main[obj->work[3]] = -60;
+                } else {
+                    obj->trans.x = (obj->work[1] - 1) * 140.0f;
+                    p->unk3C = 180.0f;
+                }
+            }
+            break;
+        case 6:
+            if (D_8010F720_stacked_deck >= 286) {
+                func_80105B3C_stacked_deck(obj->work[0]);
+            } else {
+                if (obj->work[1] == 0) {
+                    if (GwPlayer[obj->work[0]].stat & 1) {
+                        func_80105B3C_stacked_deck(obj->work[0]);
+                        func_80106780_stacked_deck(obj);
+                    }
+                    func_801069A0_stacked_deck(obj);
+                    D_8011114A_stacked_deck = 0;
+                } else if (D_8011116E_stacked_deck >= obj->work[1]) {
+                    func_80105B3C_stacked_deck(obj->work[0]);
+                    if ((obj->work[1] - 1) * 140.0f < obj->trans.x) {
+                        D_800CBB6E_main[obj->work[3]] = -60;
+                    } else {
+                        obj->trans.x = (obj->work[1] - 1) * 140.0f;
+                        p->unk3C = 180.0f;
+                    }
+                }
+                D_80111140_stacked_deck = 0;
+            }
+            break;
+        case 7:
+            if (obj->work[1] == 0) {
+                for (i = 0; i < 12; i++) {
+                    t = &D_8010FA48_stacked_deck[i];
+                    o = t->obj;
+                    if (t->unk04 == 1) {
+                        break;
+                    }
+                }
+                if (p->unk50 == 0x80 || (o->trans.x - 90.0f < obj->trans.x && obj->trans.x < o->trans.x + 90.0f && o->trans.z - 135.0f < obj->trans.z && obj->trans.z < o->trans.z + 135.0f && t->unk04 == 1 && D_8011114A_stacked_deck == 0)) {
+                    func_800E5690_minigame(obj, 0);
+                    D_800D5558_main[obj->work[3]] |= 0x8000;
+                    D_8011114A_stacked_deck = 1;
+                }
+            }
+            if (obj->work[1] == 0) {
+                if (D_80111140_stacked_deck == 3) {
+                    D_80111140_stacked_deck = 4;
+                    func_8004AC98_main(0x445, obj->work[0]);
+                    p->unk3C = 0.0f;
+                } else {
+                    if (D_80111140_stacked_deck < 3) {
+                        D_80111140_stacked_deck++;
+                    }
+                    p->unk3C = 0.0f;
+                }
+                if (obj->trans.x >= -175.0f && obj->trans.x <= 175.0f) {
+                    if (obj->trans.x < -20.0f) {
+                        D_800CBB6E_main[obj->work[3]] = 60;
+                    } else if (obj->trans.x > 20.0f) {
+                        D_800CBB6E_main[obj->work[3]] = -60;
+                    }
+                }
+                if (obj->trans.x < -175.0f) {
+                    if (obj->trans.x < -370.0f) {
+                        D_800CBB6E_main[obj->work[3]] = 60;
+                    } else if (obj->trans.x > -330.0f) {
+                        D_800CBB6E_main[obj->work[3]] = -60;
+                    }
+                }
+                if (obj->trans.x > 175.0f) {
+                    if (obj->trans.x < 330.0f) {
+                        D_800CBB6E_main[obj->work[3]] = 60;
+                    } else if (obj->trans.x > 370.0f) {
+                        D_800CBB6E_main[obj->work[3]] = -60;
+                    }
+                }
+            } else if (D_8011116E_stacked_deck >= obj->work[1]) {
+                if ((obj->work[1] - 1) * 140.0f < obj->trans.x) {
+                    D_800CBB6E_main[obj->work[3]] = -60;
+                } else {
+                    obj->trans.x = (obj->work[1] - 1) * 140.0f;
+                    p->unk3C = 180.0f;
+                }
+            }
+            D_8010F6F2_stacked_deck = 0;
+            break;
+        case 8:
+            if (obj->work[1] == 0) {
+                w = &D_80110078_stacked_deck[0];
+                switch (s->unk08) {
+                    case 0:
+                        if (w->unk04 == 2 && s->unk06 != 39) {
+                            func_800E5690_minigame(obj, 39);
+                            s->unk06 = 39;
+                        }
+                        if (s->unk06 == 39) {
+                            if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= HmfModelData[obj->model[0]].unk40) {
+                                s->unk08 = 1;
+                                s->unk06 = 0;
+                            }
+                        }
+                        break;
+                    case 1:
+                        if (D_8011116E_stacked_deck >= 2) {
+                            func_801063F4_stacked_deck((D_8011116E_stacked_deck - 1) * 140.0f, 800.0f, obj->trans.x, obj->trans.z, &sx, &sz, 60.0f);
+                            D_800CBB6E_main[obj->work[3]] = sx;
+                            D_800D20A1_main[obj->work[3]] = -sz;
+                            if ((D_8011116E_stacked_deck - 1) * 140.0f - 10.0f < obj->trans.x && obj->trans.x < (D_8011116E_stacked_deck - 1) * 140.0f + 10.0f) {
+                                s->unk08 = 2;
+                                p->unk40 = 0;
+                                obj->trans.x = (D_8011116E_stacked_deck - 1) * 140.0f;
+                            }
+                        } else {
+                            func_801063F4_stacked_deck(D_8011116E_stacked_deck * 140.0f, 800.0f, obj->trans.x, obj->trans.z, &sx, &sz, 60.0f);
+                            D_800CBB6E_main[obj->work[3]] = sx;
+                            D_800D20A1_main[obj->work[3]] = -sz;
+                            if (D_8011116E_stacked_deck * 140.0f - 10.0f < obj->trans.x && obj->trans.x < D_8011116E_stacked_deck * 140.0f + 10.0f) {
+                                s->unk08 = 2;
+                                p->unk40 = 0;
+                                obj->trans.x = D_8011116E_stacked_deck * 140.0f;
+                            }
+                        }
+                        break;
+                    case 2:
+                        if (obj->trans.z < 1100.0f) {
+                            D_800D20A1_main[obj->work[3]] = -60;
+                        } else {
+                            obj->trans.z = 1100.0f;
+                            if ((D_8011116E_stacked_deck - 1) * 140.0f < obj->trans.x) {
+                                D_800CBB6E_main[obj->work[3]] = -60;
+                            } else {
+                                p->unk40 = 0;
+                                obj->trans.x = (D_8011116E_stacked_deck - 1) * 140.0f;
+                                if (p->unk3C <= 200.0f && p->unk3C >= 160.0f) {
+                                    if (s->unk06 != 0) {
+                                        func_800E5690_minigame(obj, 2);
+                                        obj->motion[0] = obj->motion[43];
+                                        func_800E5690_minigame(obj, 0);
+                                        s->unk06 = 0;
+                                    }
+                                    p->unk3C = 180.0f;
+                                    if (w->unk04 == 5) {
+                                        s->unk08 = 0;
+                                        D_80111169_stacked_deck = 8;
+                                        w->unk04 = 0;
+                                    }
+                                } else {
+                                    p->unk3C = func_801059BC_stacked_deck(p->unk3C, -15.0f);
+                                    if (s->unk06 != 2) {
+                                        func_800E5690_minigame(obj, 2);
+                                        obj->motion[43] = obj->motion[0];
+                                        obj->motion[0] = obj->motion[2];
+                                        s->unk06 = 2;
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                }
+            } else if (D_8011116E_stacked_deck >= obj->work[1]) {
+                for (i = 0; i < 4; i++) {
+                    t = &D_8010F838_stacked_deck[i];
+                    o2 = t->obj;
+                    if (o2->work[1] == 0) {
+                        break;
+                    }
+                }
+                if (o2->trans.x > 60.0f) {
+                    if (obj->work[1] == 1) {
+                        if (obj->trans.z > 800.0f) {
+                            D_800D20A1_main[obj->work[3]] = 60;
+                        }
+                    } else if ((obj->work[1] - 2) * 140.0f < obj->trans.x) {
+                        D_800CBB6E_main[obj->work[3]] = -60;
+                    } else {
+                        obj->trans.x = (obj->work[1] - 2) * 140.0f;
+                        p->unk3C = 180.0f;
+                    }
+                }
+            }
+            if (obj->work[0] == 3 && D_80111169_stacked_deck == 8) {
+                for (i = 0; i < 4; i++) {
+                    t = &D_8010F838_stacked_deck[i];
+                    o2 = t->obj;
+                    if (o2->work[1] == 0) {
+                        o2->work[1] = D_8011116E_stacked_deck;
+                    } else if (D_8011116E_stacked_deck >= o2->work[1]) {
+                        o2->work[1]--;
+                    }
+                }
+            }
+            break;
+        case 9:
+            w = &D_80110078_stacked_deck[1];
+            if (obj->work[1] == 0) {
+                switch (s->unk08) {
+                    case 0:
+                        p->unk3C = 0.0f;
+                        if (w->unk04 == 2 && s->unk06 != 40) {
+                            func_800E5690_minigame(obj, 40);
+                            s->unk06 = 40;
+                        }
+                        if (s->unk06 == 40) {
+                            if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= HmfModelData[obj->model[0]].unk40) {
+                                s->unk08 = 1;
+                                s->unk06 = 0;
+                                obj->motion[43] = obj->motion[2];
+                                obj->motion[2] = obj->motion[42];
+                                func_8004ACE0_main(0x286, obj->work[0]);
+                            }
+                        }
+                        break;
+                    case 1:
+                        if (obj->trans.z < 800.0f) {
+                            func_801063F4_stacked_deck(150.0f, 800.0f, obj->trans.x, obj->trans.z, &sx, &sz, 60.0f);
+                        } else {
+                            func_801063F4_stacked_deck(150.0f, 1600.0f, obj->trans.x, obj->trans.z, &sx, &sz, 60.0f);
+                        }
+                        D_800CBB6E_main[obj->work[3]] = sx;
+                        D_800D20A1_main[obj->work[3]] = -sz;
+                        if (obj->trans.z > 1500.0f) {
+                            obj->trans.z = 3000.0f;
+                            obj->motion[2] = obj->motion[43];
+                            s->unk08 = 2;
+                        }
+                        break;
+                    case 2:
+                        s->unk08 = 3;
+                        break;
+                }
+            } else if (D_8011116E_stacked_deck >= obj->work[1]) {
+                switch (s->unk08) {
+                    case 0:
+                        if (w->unk04 == 2 && s->unk06 != 40) {
+                            p->unk3C = 180.0f;
+                            func_800E5690_minigame(obj, 40);
+                            s->unk06 = 40;
+                        }
+                        if (s->unk06 == 40) {
+                            if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= HmfModelData[obj->model[0]].unk40) {
+                                s->unk08 = 1;
+                                s->unk06 = 0;
+                                obj->motion[43] = obj->motion[2];
+                                obj->motion[2] = obj->motion[42];
+                            }
+                        }
+                        break;
+                    case 1:
+                        for (i = 0; i < 4; i++) {
+                            t = &D_8010F838_stacked_deck[i];
+                            o2 = t->obj;
+                            if (o2->work[1] == 0) {
+                                break;
+                            }
+                        }
+                        k = t->unk08;
+                        if (k == 1 && o2->trans.z > 800.0f && o2->trans.x > -150.0f && o2->trans.x < 450.0f) {
+                            j = (u8)(rand8() % 100);
+                            switch (obj->work[1]) {
+                                case 1:
+                                    s->unk18 = -60.0f;
+                                    s->unk1C = -j;
+                                    break;
+                                case 2:
+                                    s->unk18 = !(rand8() & 1) ? j : -j;
+                                    s->unk1C = -60.0f;
+                                    break;
+                                case 3:
+                                    s->unk18 = 60.0f;
+                                    s->unk1C = -j;
+                                    break;
+                            }
+                            s->unk08 = 2;
+                            func_8004ACE0_main(0x286, obj->work[0]);
+                        }
+                        break;
+                    case 2:
+                        D_800CBB6E_main[obj->work[3]] = s->unk18;
+                        D_800D20A1_main[obj->work[3]] = s->unk1C;
+                        if (obj->trans.z > 1500.0f || obj->trans.x < -1000.0f || obj->trans.x > 1000.0f) {
+                            obj->trans.z = 3000.0f;
+                            obj->motion[2] = obj->motion[43];
+                            s->unk08 = 3;
+                        }
+                        break;
+                }
+            }
+            flag = 0;
+            if (obj->work[0] == 3) {
+                for (i = 0; i < 4; i++) {
+                    t = &D_8010F838_stacked_deck[i];
+                    o2 = t->obj;
+                    if (t->unk08 != 3) {
+                        if (D_8011116E_stacked_deck >= o2->work[1]) {
+                            flag = 1;
+                        }
+                    }
+                }
+                if (flag == 0 && w->unk04 == 5) {
+                    for (i = 0; i < 4; i++) {
+                        t = &D_8010F838_stacked_deck[i];
+                        t->unk08 = 0;
+                    }
+                    D_80111169_stacked_deck = 9;
+                    w->unk04 = 0;
+                }
+            }
+            break;
+        case 10:
+            if (D_8011116E_stacked_deck >= obj->work[1]) {
+                switch (s->unk08) {
+                    case 0:
+                        j = rand8() % (D_8011116E_stacked_deck + 1);
+                        while (TRUE) {
+                            if (D_80111142_stacked_deck[j] == 0) {
+                                obj->work[1] = j;
+                                obj->trans.x = j * 140.0f;
+                                obj->trans.z = 1500.0f;
+                                s->unk08 = 1;
+                                p->unk40 = 0;
+                                D_80111142_stacked_deck[j] = 1;
+                                break;
+                            }
+                            j++;
+                            if (j > D_8011116E_stacked_deck) {
+                                j = 0;
+                            }
+                        }
+                        break;
+                    case 1:
+                        if (obj->trans.z > 1100.0f) {
+                            D_800D20A1_main[obj->work[3]] = 60;
+                        } else {
+                            p->unk40 = 0;
+                            obj->trans.z = 1100.0f;
+                            s->unk08 = 2;
+                        }
+                        break;
+                    case 2:
+                        break;
+                }
+            }
+            flag = 0;
+            if (obj->work[0] == 3) {
+                for (i = 0; i < 4; i++) {
+                    t = &D_8010F838_stacked_deck[i];
+                    o2 = t->obj;
+                    if (t->unk08 != 2) {
+                        if (D_8011116E_stacked_deck >= o2->work[1]) {
+                            flag = 1;
+                        }
+                    }
+                }
+                if (flag == 0) {
+                    for (i = 0; i < 4; i++) {
+                        t = &D_8010F838_stacked_deck[i];
+                        t->unk08 = 0;
+                        D_80111142_stacked_deck[i] = 0;
+                    }
+                    D_80111169_stacked_deck = 10;
+                }
+            }
+            break;
+        case 11:
+            if (obj->work[1] == 0) {
+                w = &D_80110078_stacked_deck[2];
+                q = w->obj;
+                switch (s->unk08) {
+                    case 0:
+                        p->unk40 = 0;
+                        p->unk3C = 0.0f;
+                        if (w->unk04 == 2 && s->unk06 != 41) {
+                            func_800E5690_minigame(obj, 41);
+                            s->unk06 = 41;
+                            s->unk12 = D_8011116E_stacked_deck;
+                        }
+                        if (q->trans.x > obj->trans.x) {
+                            s->unk10 = 1;
+                        } else {
+                            s->unk10 = 2;
+                        }
+                        if (w->unk04 >= 5) {
+                            s->unk08 = 1;
+                            func_800E5690_minigame(obj, 18);
+                            s->unk06 = 18;
+                            func_8001C6A8_main(obj->model[0], 0.0f);
+                            func_8001C92C_main(obj->model[0], 0.0f);
+                            s->unk20 = 50.0f;
+                            D_80111120_stacked_deck = 1;
+                        }
+                        break;
+                    case 1:
+                        if (D_8010F6F2_stacked_deck == 0) {
+                            D_8010F6F2_stacked_deck = 1;
+                            func_8004ACE0_main(0x286, obj->work[0]);
+                            HuAudFXPlay(0x44A);
+                        }
+                        obj->trans.y = s->unk24 = func_80106338_stacked_deck(s->unk24, &s->unk20, 0.05f);
+                        if (s->unk10 == 1) {
+                            obj->trans.x -= 20.0f;
+                        } else {
+                            obj->trans.x += 20.0f;
+                        }
+                        obj->trans.z += 20.0f;
+                        obj->rot.y = func_801059BC_stacked_deck(obj->rot.y, 66.0f);
+                        obj->rot.x = func_801059BC_stacked_deck(obj->rot.x, 66.0f);
+                        if (obj->trans.y > 3000.0f) {
+                            obj->trans.x = 3000.0f;
+                            s->unk08 = 2;
+                            obj->trans.y = 0.0f;
+                        }
+                        break;
+                    case 2:
+                        if (w->unk04 == 7) {
+                            s->unk08 = 0;
+                            D_80111169_stacked_deck = 11;
+                            w->unk04 = 0;
+                            s->unk06 = 0;
+                        }
+                        break;
+                }
+            } else if (D_8011116E_stacked_deck >= obj->work[1]) {
+                for (i = 0; i < 4; i++) {
+                    t = &D_8010F838_stacked_deck[i];
+                    o2 = t->obj;
+                    if (o2->work[1] == 0) {
+                        break;
+                    }
+                }
+                if (t->unk08 > 0) {
+                    if (obj->work[1] == 1) {
+                        if (obj->trans.z > 800.0f) {
+                            D_800D20A1_main[obj->work[3]] = 60;
+                        }
+                    } else if ((obj->work[1] - 2) * 140.0f < obj->trans.x) {
+                        D_800CBB6E_main[obj->work[3]] = -60;
+                    } else {
+                        obj->trans.x = (obj->work[1] - 2) * 140.0f;
+                        p->unk3C = 180.0f;
+                    }
+                }
+            }
+            if (obj->work[0] == 3 && D_80111169_stacked_deck == 11) {
+                for (i = 0; i < 4; i++) {
+                    t = &D_8010F838_stacked_deck[i];
+                    o2 = t->obj;
+                    if (o2->work[1] == 0) {
+                        o2->work[1] = 99;
+                    } else if (D_8011116E_stacked_deck >= o2->work[1]) {
+                        o2->work[1]--;
+                    }
+                }
+                D_8011116E_stacked_deck--;
+            }
+            break;
+        case 14:
+        case 15:
+            if (obj->work[1] == 0) {
+                w = &D_80110078_stacked_deck[2];
+                q = w->obj;
+                switch (s->unk08) {
+                    case 0:
+                        p->unk40 = 0;
+                        p->unk3C = 0.0f;
+                        if (w->unk04 == 2 && s->unk06 != 41) {
+                            func_800E5690_minigame(obj, 41);
+                            s->unk06 = 41;
+                            s->unk12 = D_8011116E_stacked_deck;
+                        }
+                        if (q->trans.x > obj->trans.x) {
+                            s->unk10 = 1;
+                        } else {
+                            s->unk10 = 2;
+                        }
+                        if (w->unk04 >= 5) {
+                            s->unk08 = 1;
+                            func_800E5690_minigame(obj, 18);
+                            s->unk06 = 18;
+                            func_8001C6A8_main(obj->model[0], 0.0f);
+                            func_8001C92C_main(obj->model[0], 0.0f);
+                            s->unk20 = 50.0f;
+                            D_80111120_stacked_deck = 1;
+                            D_8011110A_stacked_deck = 1;
+                        }
+                        break;
+                    case 1:
+                        if (D_8010F6F2_stacked_deck == 0) {
+                            D_8010F6F2_stacked_deck = 1;
+                            func_8004ACE0_main(0x286, obj->work[0]);
+                            HuAudFXPlay(0x44A);
+                        }
+                        obj->trans.y = s->unk24 = func_80106338_stacked_deck(s->unk24, &s->unk20, 0.05f);
+                        if (s->unk10 == 1) {
+                            obj->trans.x -= 20.0f;
+                        } else {
+                            obj->trans.x += 20.0f;
+                        }
+                        obj->trans.z += 20.0f;
+                        obj->rot.y = func_801059BC_stacked_deck(obj->rot.y, 66.0f);
+                        obj->rot.x = func_801059BC_stacked_deck(obj->rot.x, 66.0f);
+                        if (obj->trans.y > 3000.0f) {
+                            obj->trans.x = 3000.0f;
+                            s->unk08 = 2;
+                        }
+                        break;
+                    case 2:
+                        break;
+                }
+            } else if (D_8011116E_stacked_deck >= obj->work[1]) {
+                if (D_8010F6F4_stacked_deck == 15) {
+                    if (p->unk3C <= 20.0f || p->unk3C >= 340.0f) {
+                        p->unk3C = 0.0f;
+                        func_800E5690_minigame(obj, 2);
+                        obj->motion[0] = obj->motion[43];
+                        func_800E5690_minigame(obj, 0);
+                        s->unk06 = 0;
+                    } else {
+                        p->unk3C = func_801059BC_stacked_deck(p->unk3C, 15.0f);
+                        if (s->unk06 != 2) {
+                            func_800E5690_minigame(obj, 2);
+                            obj->motion[43] = obj->motion[0];
+                            obj->motion[0] = obj->motion[2];
+                            s->unk06 = 2;
+                        }
+                    }
+                }
+            }
+            break;
+        case 16:
+        case 17:
+            if (obj->work[1] == 0) {
+                w = &D_80110078_stacked_deck[2];
+                q = w->obj;
+                switch (s->unk08) {
+                    case 0:
+                        p->unk40 = 0;
+                        p->unk3C = 0.0f;
+                        if (w->unk04 == 2 && s->unk06 != 41) {
+                            func_800E5690_minigame(obj, 41);
+                            s->unk06 = 41;
+                            s->unk12 = D_8011116E_stacked_deck;
+                        }
+                        if (q->trans.x > obj->trans.x) {
+                            s->unk10 = 1;
+                        } else {
+                            s->unk10 = 2;
+                        }
+                        if (w->unk04 >= 5) {
+                            s->unk08 = 1;
+                            func_800E5690_minigame(obj, 18);
+                            s->unk06 = 18;
+                            func_8001C6A8_main(obj->model[0], 0.0f);
+                            func_8001C92C_main(obj->model[0], 0.0f);
+                            s->unk20 = 50.0f;
+                            D_80111120_stacked_deck = 1;
+                            D_8011110A_stacked_deck = 1;
+                        }
+                        break;
+                    case 1:
+                        if (D_8010F6F2_stacked_deck == 0) {
+                            D_8010F6F2_stacked_deck = 1;
+                            func_8004ACE0_main(0x286, obj->work[0]);
+                            HuAudFXPlay(0x44A);
+                        }
+                        obj->trans.y = s->unk24 = func_80106338_stacked_deck(s->unk24, &s->unk20, 0.05f);
+                        if (s->unk10 == 1) {
+                            obj->trans.x -= 20.0f;
+                        } else {
+                            obj->trans.x += 20.0f;
+                        }
+                        obj->trans.z += 20.0f;
+                        obj->rot.y = func_801059BC_stacked_deck(obj->rot.y, 66.0f);
+                        obj->rot.x = func_801059BC_stacked_deck(obj->rot.x, 66.0f);
+                        if (obj->trans.y > 3000.0f) {
+                            obj->trans.x = 3000.0f;
+                            s->unk08 = 2;
+                        }
+                        break;
+                    case 2:
+                        if (w->unk04 == 7) {
+                            s->unk08 = 0;
+                            D_80111169_stacked_deck = 11;
+                            w->unk04 = 0;
+                            s->unk06 = 0;
+                        }
+                        break;
+                }
+            } else if (D_8011116E_stacked_deck >= obj->work[1]) {
+                if (p->unk3C <= 20.0f || p->unk3C >= 340.0f) {
+                    p->unk3C = 0.0f;
+                    if (s->unk06 != 13 && D_8010F720_stacked_deck >= 0) {
+                        obj->motion[0] = obj->motion[43];
+                        func_800E5690_minigame(obj, 13);
+                        s->unk06 = 13;
+                        s->unk12 = 0;
+                        func_80045ED0_main((D_8010F290_stacked_deck[GwPlayer[obj->work[0]].chr] << 16) | 0x30);
+                    }
+                } else {
+                    p->unk3C = func_801059BC_stacked_deck(p->unk3C, 15.0f);
+                    if (s->unk06 != 2) {
+                        func_800E5690_minigame(obj, 2);
+                        obj->motion[43] = obj->motion[0];
+                        obj->motion[0] = obj->motion[2];
+                        s->unk06 = 2;
+                    }
+                }
+            }
+            break;
+    }
+    if (D_8010F6F4_stacked_deck == 7) {
+        D_800EB744_minigame = 1.7f;
+    } else {
+        D_800EB744_minigame = 1.3f;
+    }
+    if (D_8011116E_stacked_deck < obj->work[1]) {
+        func_80105B3C_stacked_deck(obj->work[0]);
+        p->unk40 = 0;
+    }
+    func_800DDD94_minigame(obj);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 1.0f, obj->trans.z);
+    if (obj->trans.x >= 3000.0f) {
+        obj->trans.y = obj->work[0] * 500.0f + 100.0f;
+    }
+    if (obj->trans.z < -500.0f) {
+        obj->trans.z = -499.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80108E48_stacked_deck);
 
