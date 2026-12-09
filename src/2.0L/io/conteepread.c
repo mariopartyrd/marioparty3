@@ -1,7 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/conteepread", osEepromRead);
-
 typedef struct {
     u8 txsize;
     u8 rxsize;
@@ -12,6 +10,15 @@ typedef struct {
 
 extern u8 D_800D0470_main[];
 extern s32 D_800D04AC_main;
+extern s32 D_800D2004_main;
+extern u8 D_800D1F58_main;
+void func_8007FA88_main(u8 address);
+s32 __osEepStatus(OSMesgQueue *mq, OSContStatus *data);
+void __osSiGetAccess(void);
+void __osSiRelAccess(void);
+
+
+INCLUDE_ASM("asm/nonmatchings/2.0L/io/conteepread", osEepromRead);
 
 void func_8007FA88_main(u8 address) {
     u8 *ptr = (u8 *)&D_800D0470_main;
