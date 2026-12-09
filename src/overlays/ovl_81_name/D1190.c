@@ -1,5 +1,7 @@
 #include "common.h"
 #include "ovl_81.h"
+extern s32 D_801050B0_name_81[];
+
 extern u8 D_80105100_name_81[];
 
 void func_800ECD0C_name_81(s16 playerNo, s16 link, s16 idx);
@@ -48,7 +50,16 @@ extern u16 D_801050A0_name_81;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9468_name_81);
+void func_800E9468_name_81(void) {
+    s32 i;
+
+    for (i = 0; i < 19; i++) {
+        if (D_801050B0_name_81[i] != 0) {
+            DataClose(D_801050B0_name_81[i]);
+        }
+        D_801050B0_name_81[i] = 0;
+    }
+}
 
 void func_800E94D0_name_81(void) {
     s32 i;
