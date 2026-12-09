@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 typedef struct NameModelWork {
     /* 0x00 */ Object *unk_00;
     /* 0x04 */ f32 unk_04;
@@ -56,7 +57,10 @@ void func_800D7D70_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7DA0_name_81);
+s16 func_800D7DA0_name_81(s16 arg0) {
+    D_801029C8_name_81[arg0]++;
+    return arg0;
+}
 
 s16 func_800D7DC8_name_81(s32 arg0) {
     s16 res = func_8001F1FC_main(DataRead(arg0), 8);
