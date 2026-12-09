@@ -35,6 +35,13 @@ extern s16 D_80105370_name_81;
 
 extern u16 D_801050A0_name_81;
 
+extern void *D_80105114_name_81;
+extern void *D_80105118_name_81;
+extern void *D_8010511C_name_81;
+extern void *D_80105120_name_81;
+f32 MBDBackMdlScaleGet(void);
+void func_800E95C4_name_81(Gfx **arg0, Mtx *arg1, s32 arg2);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9468_name_81);
@@ -77,7 +84,67 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E95C4_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9B00_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9B10_name_81);
+s32 func_800E9B10_name_81(s32 arg0, s32 arg1) {
+    f32 sp10[3];
+    LinkData *var_s1_2;
+    SpaceData *var_s1;
+    s16 *temp_v0_3;
+    u16 *var_s0_2;
+    s32 var_s2;
+    s32 var_v1;
+    u16 *temp_s3;
+    u16 *temp_v0_2;
+    struct var_s0 *var_s0;
+
+    D_80101060_name_81 = DataRead((arg0 << 0x10) | (arg1 << 0x10 >> 0x10));
+    if (D_80101060_name_81 != NULL) {
+        D_80105114_name_81 = 0;
+        D_80105118_name_81 = 0;
+        D_8010511C_name_81 = 0;
+        D_80105120_name_81 = 0;
+        var_s0_2 = D_80101060_name_81;
+        D_801050A0_name_81 = var_s0_2[0];
+        D_801050A2_name_81 = var_s0_2[1];
+        D_801050A4_name_81 = HuMemMemoryAllocTemp(D_801050A0_name_81 * 0x24);
+        var_s0_2 = func_800E9B00_name_81(D_80101060_name_81, 4);
+        var_s1 = D_801050A4_name_81;
+        for (var_s2 = 0; var_s2 < D_801050A0_name_81; var_s2++) {
+            var_s1->unk_00 = 1;
+            var_s1->unk_02 = *var_s0_2++;
+            var_s1->space_type = *var_s0_2++;
+            sp10[0] = var_s1->coords.x = (((f32 *)var_s0_2))[0] * 5.0f * MBDBackMdlScaleGet();
+            sp10[1] = var_s1->coords.y = (((f32 *)var_s0_2))[1] * 5.0f * MBDBackMdlScaleGet();
+            sp10[2] = var_s1->coords.z = (((f32 *)var_s0_2))[2] * 5.0f * MBDBackMdlScaleGet();
+            var_s0_2 += 6;
+            var_s1->rot.x = MBDBackMdlScaleGet();
+            var_s1->rot.y = MBDBackMdlScaleGet();
+            var_s1->rot.z = MBDBackMdlScaleGet();
+            var_s1->event_list = NULL;
+            var_s1 += 1;
+        }
+        (void)sp10; // Suppress unused variable warning
+        D_801050A8_name_81 = HuMemMemoryAllocTemp(D_801050A2_name_81 * 8);
+        temp_s3 = func_800E9B00_name_81(D_80101060_name_81, 6);
+        var_s1_2 = D_801050A8_name_81;
+        for (var_s2 = 0; var_s2 < D_801050A2_name_81; var_s2++) {
+            var_s0_2 = func_800E9B00_name_81(temp_s3, var_s2 * 2);
+            var_s1_2->chainIndicies = *var_s0_2++;
+            var_s1_2->spaces = HuMemMemoryAllocTemp(((var_s1_2->chainIndicies << 1)));
+            temp_v0_3 = var_s1_2->spaces;
+            for (var_v1 = 0; var_v1 < var_s1_2->chainIndicies; var_v1++) {
+                *temp_v0_3++ = *var_s0_2++;
+            }
+            var_s1_2 += 1;
+        }
+        DataClose(D_80101060_name_81);
+        func_8001F95C_main(1, &func_800E95C4_name_81);
+        D_801050FE_name_81 = 1;
+    }
+    D_8010534E_name_81 = 0;
+    D_80105370_name_81 = 0;
+
+    return 0;
+}
 
 void func_800E9D9C_name_81(void) {
     LinkData *var_s1;
