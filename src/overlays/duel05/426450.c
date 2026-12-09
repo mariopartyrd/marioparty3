@@ -156,6 +156,7 @@ extern omObjData *D_801163D8_duel05;
 void func_800FC5B4_name_81(void (*)(void));
 
 #include "game/board.h"
+
 typedef void (*PartnerFunc)(s16, s32, Object *, Object *, s32, s32);
 void func_800FAC94_name_81(PartnerFunc *, PartnerFunc *);
 void func_80106838_duel05(s16, s32, Object *, Object *, s32, s32);
@@ -234,7 +235,30 @@ void func_80105B64_duel05(void) {
     omOvlGotoEx(0x5A, 0, 0x4190U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80105BA0_duel05);
+void func_80105BA0_duel05(void) {
+    s8 sp10;
+    s8 sp11;
+
+    omInitObjMan(0xA, 0);
+    func_800E94D0_name_81();
+    func_800E9B10_name_81(0x13, 0x245);
+    func_800E9F4C_name_81(0x1E, &sp10, &sp11);
+    func_800ECD0C_name_81(0, sp10, sp11);
+    func_800E9F4C_name_81(0x1D, &sp10, &sp11);
+    func_800ECD0C_name_81(1, sp10, sp11);
+    GwPlayer[0].nnlink = -1;
+    GwPlayer[0].nnidx = -1;
+    GwPlayer[1].nnlink = -1;
+    GwPlayer[1].nnidx = -1;
+    func_800E9D9C_name_81();
+    func_800E9564_name_81();
+    GwSystem.bank_coins = 5;
+    GwSystem.playerIndexVisitingBowser = 0;
+    GwSystem.boardData.halfWordBytes[0] = 0;
+    GwSystem.boardData.halfWordBytes[1] = 1;
+    func_800EA760_name_81();
+    omOvlReturnEx(1);
+}
 
 void func_80105C74_duel05(s32 arg0, s32 arg1, Vec *arg2) {
     f32 angle;
