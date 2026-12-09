@@ -72,7 +72,43 @@ s32 is_proutSyncPrintf(void *arg, const u8 *str, s32 count) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/os/initialize_isv", __checkHardware_isv);
+extern u32 D_800D1F64_main;
+
+s32 __checkHardware_isv(void) {
+    OSPiHandle *hnd;
+    u32 i = 0;
+    u32 save[4];
+    u32 data;
+
+    hnd = osCartRomInit();
+    D_800CCF90_main = NULL;
+    D_800D1F64_main = 0;
+    D_800D5568_main = 0x49533634;
+    D_800D6A24_main = 0;
+    for (; i < 4; i++) {
+        osEPiReadIo(hnd, 0xB0000100 + i * 4, &save[i]);
+    }
+    osEPiWriteIo(hnd, 0xB000010C, data);
+    data = 0x49533634;
+    osEPiWriteIo(hnd, 0xB0000100, 0x49533634);
+    for (i = 0; i < 0x20000; i++) {
+        osEPiReadIo(hnd, 0xB000010C, &data);
+        if (data == 0x49533634) {
+            data = 0;
+            osEPiWriteIo(hnd, 0xB0000100, 0);
+            D_800D6A24_main |= 1;
+            osEPiReadIo(hnd, 0xB0000104, (u32 *)&D_800CCF90_main);
+            osEPiReadIo(hnd, 0xB0000108, &D_800D1F64_main);
+            break;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        osEPiWriteIo(hnd, 0xB0000100 + i * 4, save[i]);
+    }
+    osEPiReadIo(hnd, 0xBFF00000, &data);
+    D_800D6A24_main |= (data == 0x49533634) ? 2 : 0;
+    return D_800D6A24_main != 0;
+}
 
 typedef struct __osExceptionVector {
     /* 0x00 */ u32 inst1;
