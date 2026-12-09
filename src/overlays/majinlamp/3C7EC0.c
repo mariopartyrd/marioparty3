@@ -46,7 +46,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105B14_majinlam
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105CA8_majinlamp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105E2C_majinlamp);
+#define MJL_ARC(o, f) (sinf((f32)(o)->work[1] * 180.0f / (f32)(o)->work[2] * M_DTOR) * (o)->rot.f - sinf((f32)((o)->work[1] + 1) * 180.0f / (f32)(o)->work[2] * M_DTOR) * (o)->rot.f)
+
+void func_80105E2C_majinlamp(omObjData *arg0) {
+    Object *obj = arg0->data;
+
+    arg0->work[1]--;
+    if (obj == NULL) {
+        if (arg0->work[1] == 0) {
+            GwPlayer[arg0->work[0]].player_obj->coords.x = arg0->trans.x;
+            GwPlayer[arg0->work[0]].player_obj->coords.y = arg0->trans.y;
+            GwPlayer[arg0->work[0]].player_obj->coords.z = arg0->trans.z;
+            omDelObj(arg0);
+            return;
+        }
+        GwPlayer[arg0->work[0]].player_obj->coords.x += arg0->scale.x;
+        GwPlayer[arg0->work[0]].player_obj->coords.y += arg0->scale.y;
+        GwPlayer[arg0->work[0]].player_obj->coords.z += arg0->scale.z;
+        GwPlayer[arg0->work[0]].player_obj->coords.x += MJL_ARC(arg0, x);
+        GwPlayer[arg0->work[0]].player_obj->coords.y += MJL_ARC(arg0, y);
+        GwPlayer[arg0->work[0]].player_obj->coords.z += MJL_ARC(arg0, z);
+    } else {
+        if (arg0->work[1] == 0) {
+            obj->coords.x = arg0->trans.x;
+            obj->coords.y = arg0->trans.y;
+            obj->coords.z = arg0->trans.z;
+            arg0->data = NULL;
+            omDelObj(arg0);
+            return;
+        }
+        obj->coords.x += arg0->scale.x;
+        obj->coords.y += arg0->scale.y;
+        obj->coords.z += arg0->scale.z;
+        obj->coords.x += MJL_ARC(arg0, x);
+        obj->coords.y += MJL_ARC(arg0, y);
+        obj->coords.z += MJL_ARC(arg0, z);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80106634_majinlamp);
 
