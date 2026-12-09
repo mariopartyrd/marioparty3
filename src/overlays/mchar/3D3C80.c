@@ -5,7 +5,40 @@ void func_80106E54_mchar(void);
 
 extern Vec D_80107A50_mchar;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_801059A0_mchar);
+void func_80105B38_mchar(omObjData *);
+void func_80106898_mchar(omObjData *);
+void func_80106D7C_mchar(void);
+void func_80106DF8_mchar(omObjData *);
+void func_80045C2C_main(void);
+extern u16 omdispinfo;
+extern s16 D_800A1786_main;
+
+void func_801059A0_mchar(void) {
+    Hu3DCamInit(1);
+    Hu3DAnimInit(1);
+    func_800142A0_main(0x19);
+    omInitObjMan(0x33, 0);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    if (omdispinfo != 0) {
+        omdispinfo = 0;
+        func_8004DEC8_main(D_800A1786_main);
+        D_800A1786_main = -1;
+    }
+    omAddObj(0x2710, 0, 0, -1, func_80106DF8_mchar);
+    HmfLightMaxSet(3);
+    HmfLightColorSet(0, 0x78, 0x78, 0x78);
+    HmfLightColorSet(1, 0x40, 0x40, 0x60);
+    HmfLightDirSet(1, -100.0f, 100.0f, 100.0f);
+    HmfLightColorSet(2, 0, 0, 0);
+    HmfLightColorSet(3, 0, 0, 0);
+    func_80106D7C_mchar();
+    omAddObj(0x7D0, 10, 10, -1, func_80105B38_mchar);
+    omAddObj(0x7D0, 0, 0, -1, func_80106898_mchar);
+    WipeCreateIn(0, 0x10);
+    D_800CD280_main = 1;
+    func_8001F38C_main(0xC0, 0xE0, 0xFF);
+    func_80045C2C_main();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80105B38_mchar);
 
