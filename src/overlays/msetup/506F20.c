@@ -1,4 +1,45 @@
 #include "common.h"
+typedef struct MsCurItem {
+    /* 0x0 */ s16 spr;
+    /* 0x2 */ s16 on;
+    /* 0x4 */ s16 off;
+    /* 0x6 */ s16 state;
+} MsCurItem;
+
+typedef struct MsCurPos {
+    /* 0x0 */ s16 x;
+    /* 0x2 */ s16 y;
+} MsCurPos;
+
+typedef struct MsCurWork {
+    /* 0x00 */ MsCurItem *items;
+    /* 0x04 */ MsCurPos pos;
+    /* 0x08 */ MsCurPos *tbl;
+    /* 0x0C */ s16 cursor;
+    /* 0x0E */ s16 cmd;
+    /* 0x10 */ s16 time;
+    /* 0x12 */ s16 pad;
+    /* 0x14 */ s16 kind;
+    /* 0x16 */ s16 num;
+    /* 0x18 */ s16 result;
+} MsCurWork;
+
+typedef struct MsCurIcons {
+    s16 order[4];
+    s16 slot[4];
+    s16 spr[4];
+    s16 espr[4];
+} MsCurIcons;
+
+extern s32 D_80119AD0_msetup[];
+extern s16 D_80119CB0_msetup[];
+extern s32 D_80119CC0_msetup[];
+extern s32 D_80119CE0_msetup[];
+extern s32 D_80119D00_msetup[];
+extern s32 D_80119D20_msetup[];
+extern s16 D_8011A906_msetup;
+s16 func_8010D4DC_msetup(MsCurPos *, u8 *, s32, s16, s16, s16);
+
 typedef struct MotionLinkWork {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
@@ -396,7 +437,317 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010F87C_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8011035C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80110954_msetup);
+void func_80110954_msetup(void) {
+    MsCurIcons ic;
+    u8 buf[8];
+    s16 padbuf;
+    MsCurPos *pos;
+    s32 *tbl;
+    s16 sprId;
+    s16 espr;
+    s16 lastCmd;
+    s16 active;
+    s16 alpha;
+    s16 alphaSpd;
+    s16 curX;
+    s16 curY;
+    s16 startX;
+    s16 startY;
+    s16 tgtX;
+    s16 tgtY;
+    s16 dX;
+    s16 dY;
+    s16 offX;
+    s16 offY;
+    s16 lastCursor;
+    s16 timer;
+    s16 setGlobal;
+    MsCurWork *w;
+    s16 cursor;
+    s16 count;
+    s16 selecting;
+    s16 dirty;
+    s32 btn;
+    s32 i;
+    s16 res;
+    f32 t;
+
+    w = HuPrcCurrentGet()->user_data;
+    setGlobal = 0;
+    switch (D_8011A938_msetup) {
+        default:
+        case 0:
+            tbl = D_80119CC0_msetup;
+            break;
+        case 1:
+            tbl = D_80119CE0_msetup;
+            setGlobal = 1;
+            break;
+        case 5:
+            tbl = D_80119D00_msetup;
+            break;
+        case 6:
+            tbl = D_80119D20_msetup;
+            break;
+    }
+    if (w->kind < 0) {
+        sprId = func_8000B838_main(0x11000E);
+        espr = InitEspriteSlot(sprId, 0, 1);
+    } else {
+        sprId = func_8000B838_main(0x140042);
+        espr = InitEspriteSlot(sprId, w->kind, 1);
+    }
+    func_8000BCC8_main(espr, 1);
+    pos = &w->pos;
+    offX = (w->kind & 1) ? 1 : -1;
+    offY = (w->kind & 2) ? 1 : -1;
+    if (w->tbl != NULL && w->cursor >= 0) {
+        w->pos.x = offX + w->tbl[w->cursor].x;
+        w->pos.y = offY + w->tbl[w->cursor].y;
+    }
+    curX = tgtX = pos->x;
+    curY = tgtY = pos->y;
+    func_8000BBD4_main(espr, curX, curY);
+    func_8000BB94_main(espr);
+    active = 0;
+    alpha = 0;
+    alphaSpd = 0;
+    lastCursor = w->cursor;
+    timer = 0;
+    lastCmd = w->cmd;
+    startX = curX;
+    startY = curY;
+    dY = 0;
+    dX = 0;
+    cursor = lastCursor;
+    w->result = 0;
+    count = 0;
+    selecting = 0;
+    for (i = 0; i < w->num; i++) {
+        ic.order[i] = w->kind + (s16)(i + 1);
+    }
+    HuPrcVSleep();
+    for (i = 0; i < 4; i++) {
+        ic.espr[i] = -1;
+        ic.spr[i] = -1;
+    }
+    for (i = 0; i < w->num; i++) {
+        ic.spr[i] = func_8000B838_main(D_80119AD0_msetup[w->kind]);
+        ic.espr[i] = InitEspriteSlot(ic.spr[i], 0, 1);
+        func_8000BCC8_main(ic.espr[i], 2);
+        func_8000BE5C_main(ic.espr[i], 0.75f, 0.75f);
+        func_8000BBFC_main(ic.espr[i], 0x100);
+        func_8000BB94_main(ic.espr[i]);
+    }
+    dirty = 0;
+    HuPrcVSleep();
+    if (setGlobal) {
+        D_8011A906_msetup = cursor;
+    }
+    while (1) {
+        if (lastCmd != w->cmd) {
+            switch (w->cmd) {
+                case 1:
+                    alphaSpd = 0x40;
+                    if (active == 0) {
+                        if (w->result == 1) {
+                            count--;
+                            i = ic.slot[count];
+                            if (ic.order[count] == w->items[i].state) {
+                                w->items[i].state = 0;
+                                HuSprAttrSet(w->items[i].spr, w->items[i].off, 0x8000);
+                                HuSprAttrReset(w->items[i].spr, w->items[i].on, 0x8000);
+                                func_8000BB94_main(ic.espr[count]);
+                            }
+                        }
+                        w->result = 0;
+                        alpha = 0;
+                        func_8000BBFC_main(espr, 0);
+                        func_8000BB54_main(espr);
+                        func_8010D684_msetup(w->pad, &padbuf);
+                        func_8010D684_msetup(w->pad, &padbuf);
+                        active = 1;
+                        dirty = 1;
+                        cursor = lastCursor;
+                        selecting = 1;
+                        if (!(w->items[cursor].state & 0xFFEF)) {
+                            w->items[cursor].state = 0x10;
+                        }
+                    }
+                    break;
+                case 2:
+                    if (active) {
+                        alphaSpd = -0x40;
+                        active = 0;
+                        selecting = 0;
+                        if (!(w->items[cursor].state & 0xFFEF)) {
+                            w->items[cursor].state = 0;
+                        }
+                        HuSprAttrSet(w->items[cursor].spr, w->items[cursor].off, 0x8000);
+                        HuSprAttrReset(w->items[cursor].spr, w->items[cursor].on, 0x8000);
+                    }
+                    break;
+                case 0:
+                    break;
+                case -1:
+                    func_8000C184_main(espr);
+                    HuSprKill(sprId);
+                    for (i = 0; i < 4; i++) {
+                        if (ic.espr[i] >= 0) {
+                            func_8000C184_main(ic.espr[i]);
+                        }
+                        if (ic.spr[i] >= 0) {
+                            HuSprKill(ic.spr[i]);
+                        }
+                    }
+                    w->cmd = 100;
+                    while (1) {
+                        HuPrcVSleep();
+                    }
+            }
+            lastCmd = w->cmd;
+        }
+        if (active) {
+            if (dirty) {
+                if (w->kind == 4) {
+                    func_8010B82C_msetup(tbl[cursor]);
+                }
+                if (setGlobal) {
+                    D_8011A906_msetup = cursor;
+                }
+                HuSprAttrSet(w->items[cursor].spr, w->items[cursor].on, 0x8000);
+                HuSprAttrReset(w->items[cursor].spr, w->items[cursor].off, 0x8000);
+                dirty = 0;
+            }
+            btn = func_8010D684_msetup(w->pad, &padbuf);
+            if (btn & 0x4000) {
+                HuAudFXPlay(4);
+                if (count != 0) {
+                    count--;
+                    i = ic.slot[count];
+                    if (ic.order[count] == w->items[i].state) {
+                        w->items[i].state = 0;
+                        if (i == cursor) {
+                            w->items[i].state = 0x10;
+                        } else {
+                            HuSprAttrSet(w->items[i].spr, w->items[i].off, 0x8000);
+                            HuSprAttrReset(w->items[i].spr, w->items[i].on, 0x8000);
+                        }
+                        func_8000BB94_main(ic.espr[count]);
+                    }
+                    w->result = 0;
+                    selecting = 1;
+                } else {
+                    w->result = -1;
+                }
+            } else if (selecting) {
+                if ((btn & 0x8000) && !(w->items[cursor].state & 0xFFEF)) {
+                    if (w->kind != 4) {
+                        func_8004AC5C_main(D_80119CB0_msetup[cursor], w->pad);
+                        RepeatVibrator(w->pad, 5, 0, 5);
+                    } else {
+                        HuAudFXPlay(D_80119CB0_msetup[cursor]);
+                    }
+                    w->items[cursor].state = ic.order[count];
+                    HuSprAttrSet(w->items[cursor].spr, w->items[cursor].on, 0x8000);
+                    HuSprAttrReset(w->items[cursor].spr, w->items[cursor].off, 0x8000);
+                    ic.slot[count] = cursor;
+                    func_8000BBD4_main(ic.espr[count], tgtX, tgtY + 13);
+                    func_8000BB54_main(ic.espr[count]);
+                    count++;
+                    if (count >= w->num) {
+                        w->result = 1;
+                        selecting = 0;
+                    } else {
+                        for (i = cursor + 1; i < 8; i++) {
+                            if (w->items[i].state == 0) {
+                                break;
+                            }
+                        }
+                        if (i >= 8) {
+                            for (i = 0; i < cursor; i++) {
+                                if (w->items[i].state == 0) {
+                                    break;
+                                }
+                            }
+                            if (i >= 8) {
+                                i = 0;
+                            }
+                        }
+                        cursor = i;
+                        w->cursor = cursor;
+                        w->items[cursor].state = 0x10;
+                        dirty = 1;
+                    }
+                }
+            }
+            if (selecting && (btn & 0xF00)) {
+                for (i = 0; i < 8; i++) {
+                    buf[i] = w->items[i].state;
+                }
+                res = func_8010D4DC_msetup(w->tbl, buf, 8, cursor, w->pad, btn);
+                if (res >= 0) {
+                    HuAudFXPlay(1);
+                    if (!(w->items[cursor].state & 0xFFEF)) {
+                        w->items[cursor].state = 0;
+                    }
+                    HuSprAttrSet(w->items[cursor].spr, w->items[cursor].off, 0x8000);
+                    HuSprAttrReset(w->items[cursor].spr, w->items[cursor].on, 0x8000);
+                    cursor = res;
+                    w->cursor = cursor;
+                    w->items[cursor].state = 0x10;
+                    dirty = 1;
+                }
+            }
+        }
+        if (lastCursor != w->cursor) {
+            lastCursor = w->cursor;
+            if (w->tbl != NULL) {
+                pos->x = offX + w->tbl[lastCursor].x;
+                pos->y = offY + w->tbl[lastCursor].y;
+            }
+            cursor = lastCursor;
+        }
+        if (tgtX != pos->x || tgtY != pos->y) {
+            tgtX = pos->x;
+            tgtY = pos->y;
+            if ((timer = w->time) != 0) {
+                startX = curX;
+                startY = curY;
+                dX = tgtX - curX;
+                dY = tgtY - curY;
+            }
+        }
+        if (alphaSpd != 0) {
+            alpha += alphaSpd;
+            if (alpha >= 0x100) {
+                alpha = 0xFF;
+                alphaSpd = 0;
+                w->cmd = 0;
+            } else if (alpha < 0) {
+                alpha = 0;
+                alphaSpd = 0;
+                func_8000BB94_main(espr);
+                active = 0;
+                w->cmd = 0;
+            }
+            func_8000BBFC_main(espr, alpha);
+        }
+        if ((curX != tgtX) | (curY != tgtY)) {
+            if (timer == 0) {
+                curX = tgtX;
+                curY = tgtY;
+            } else {
+                timer--;
+                t = sindf(90.0f / w->time * (w->time - timer));
+                curX = startX + dX * t;
+                curY = startY + dY * t;
+            }
+            func_8000BBD4_main(espr, curX, curY);
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80111650_msetup);
 
