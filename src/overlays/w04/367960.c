@@ -402,6 +402,8 @@ extern D_800CCF58_main_Struct *D_800CCF58_main;
 extern u8 D_80100F94_shared_board[];
 extern HmfModel *HmfModelData;
 
+Process *MBCameraZoomMotStart(f32 arg0);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1393,7 +1395,115 @@ s32 func_80109690_w04(s32 arg0) {
     func_8005E1D8_main(mbDlgWinId, 0, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801098A0_w04);
+void func_801098A0_w04(void) {
+    GW_SYSTEM *loc;
+    GW_PLAYER *player;
+    s32 flag;
+    s32 choice;
+    void *prc;
+    s16 sp18;
+    s16 masuId;
+
+    loc = &GwSystem;
+    player = MBPlayerGet(GwSystem.current_player_index);
+    flag = 1;
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) != 0x6F) {
+        if (MBMasuLinkMasuIdGet(player->blink, player->bidx) != 0x6A) {
+            if (MBItemFind(GwSystem.current_player_index, 1) != -1) {
+                func_800DBEC0_shared_board(GwSystem.current_player_index);
+                MBPlayerMotionSet(-1, -1, 2);
+                sp18 = MBMasuLinkMasuIdGet(player->clink, player->cidx);
+                switch (sp18) {
+                    case 0x70:
+                    case 0x88:
+                        func_800ED20C_shared_board(-1, 8, 0x6F);
+                        break;
+                    default:
+                        func_800ED20C_shared_board(-1, 8, 0x6A);
+                        break;
+                }
+                HuPrcChildLink(HuPrcCurrentGet(), MBCameraZoomMotStart(1.6f));
+                HuPrcChildWait();
+                MBPlayerVibrate(-1, 1);
+
+                while (1) {
+                    MBDlgWinCreate(0x38, 0x4103);
+                    choice = func_80109690_w04(0);
+                    MBDlgWinClose();
+                    MBDlgWinKill();
+
+                    switch (choice) {
+                        case 0:
+                            MBDlgWinExec(0x38, 0x4104);
+                            GwPlayer[loc->current_player_index].itemNo[MBItemFind(loc->current_player_index, 1)] = -1;
+                            MBItemRemoveEmpty(GwSystem.current_player_index);
+                            MBStatusItemIconSprReinit(-1);
+                            sp18 = MBMasuLinkMasuIdGet(player->clink, player->cidx);
+                            switch (sp18) {
+                                case 0x70:
+                                    func_80108490_w04(0, 0);
+                                    break;
+                                case 0x88:
+                                    func_80108490_w04(0, 1);
+                                    break;
+                                case 0x69:
+                                    func_80108490_w04(1, 0);
+                                    break;
+                                default:
+                                    func_80108490_w04(1, 1);
+                                    break;
+                            }
+                            flag = 0;
+                            prc = MBPlayerVibrateObjCreate(-1, 2, 5);
+                            HuPrcSleep(0x14);
+                            MBPlayerVibrateObjKill(prc);
+                            break;
+                        case 1:
+                            MBDlgWinExec(0x38, 0x4105);
+                            break;
+                        case 2:
+                            func_80106AB0_w04();
+                            continue;
+                        default:
+                            break;
+                    }
+                    break;
+                }
+
+                func_800DB884_shared_board(loc->current_player_index);
+                HuPrcChildLink(HuPrcCurrentGet(), MBCameraZoomMotStart(1.3f));
+                HuPrcChildWait();
+            } else {
+                MBDlgWinExec(-1, 0x4106);
+            }
+        }
+    }
+
+    if (flag != 0) {
+        masuId = MBMasuLinkMasuIdGet(player->clink, player->cidx);
+        switch (masuId) {
+            case 0x70:
+                MBMoveNextMasuSet(-1, 5, 0);
+                player->rev |= 1;
+                break;
+            case 0x88:
+                MBMoveNextMasuSet(-1, 3, 2);
+                player->rev &= ~1;
+                break;
+            case 0x69:
+                MBMoveNextMasuSet(-1, 0xE, 1);
+                player->rev |= 1;
+                break;
+            default:
+                MBMoveNextMasuSet(-1, 0xC, 2);
+                player->rev &= ~1;
+                break;
+        }
+    }
+
+    omDelPrcObj(NULL);
+}
 
 void func_80109CBC_w04(void) {
 }
