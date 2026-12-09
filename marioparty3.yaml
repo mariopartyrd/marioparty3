@@ -525,7 +525,7 @@ segments:
       - [0xA91D0, .rodata, 2.0L/gu/lookatref]
       - [0xA91D8, .rodata, 2.0L/gu/ortho]
       - [0xA91E0, .rodata, 2.0L/gu/perspective]
-      - [0xA9228, .rodata, 2.0L/gu/sinf]
+      - [0xA9220, .rodata, 2.0L/gu/sinf]
       - [0xA9280, .rodata, 2.0L/io/viswapcontext]
       - [0xA9290, rodata] # exceptasm
       - [0xA9300, rodata] #nan?
