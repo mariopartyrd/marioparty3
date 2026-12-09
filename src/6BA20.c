@@ -1,7 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/6BA20", func_8006AE20_main);
-
 #include "PR/synthInternals.h"
 
 typedef struct UnkLoadFilter6BA20 {
@@ -16,6 +14,153 @@ typedef struct UnkLoadFilter6BA20 {
     /* 0x38 */ s32 first;
     /* 0x3C */ s32 memin;
 } UnkLoadFilter6BA20;
+
+struct UnkDecoder6BA20;
+Acmd *func_8006B3F4_main(Acmd *ptr, struct UnkDecoder6BA20 *f, s32 tsam, s32 nbytes, s16 outp, s32 inp, u32 flags);
+
+Acmd *func_8006AE20_main(UnkLoadFilter6BA20 *filter, s16 *outp, s32 outCount, Acmd *p) {
+    Acmd *ptr = p;
+    s32 tsam;
+    s32 nframes;
+    s32 nbytes;
+    s32 overFlow;
+    s32 startZero;
+    s32 nOver;
+    s32 nSam;
+    s32 op;
+    s32 nLeft;
+    s32 bEnd;
+    s32 decoded = 0;
+    s32 looped = 0;
+    UnkLoadFilter6BA20 *f = filter;
+    s16 inp;
+
+    if (outCount == 0) {
+        return ptr;
+    }
+
+    {
+        Acmd *_a = ptr++;
+
+        _a->words.w0 = _SHIFTL(A_LOADADPCM, 24, 8) | _SHIFTL(f->bookSize, 0, 24);
+        _a->words.w1 = K0_TO_PHYS(f->table->waveInfo.adpcmWave.book->book);
+    }
+
+    inp = 0;
+    looped = (outCount + f->sample > f->loop.end) && (f->loop.count != 0);
+    if (looped) {
+        nSam = f->loop.end - f->sample;
+    } else {
+        nSam = outCount;
+    }
+
+    if (f->lastsam) {
+        nLeft = 16 - f->lastsam;
+    } else {
+        nLeft = 0;
+    }
+    tsam = nSam - nLeft;
+    if (tsam < 0) {
+        tsam = 0;
+    }
+
+    nframes = (tsam + 15) >> 4;
+    nbytes = nframes * 9;
+
+    if (looped) {
+        ptr = func_8006B3F4_main(ptr, (struct UnkDecoder6BA20 *)f, tsam, nbytes, *outp, inp, f->first);
+
+        if (f->lastsam) {
+            *outp += (f->lastsam << 1);
+        } else {
+            *outp += (16 << 1);
+        }
+
+        f->lastsam = f->loop.start & 0xF;
+        f->memin = (s32)f->table->base + 9 * ((s32)(f->loop.start >> 4) + 1);
+        f->sample = f->loop.start;
+
+        bEnd = *outp;
+        while (outCount > nSam) {
+            outCount -= nSam;
+
+            op = (bEnd + ((nframes + 1) << 5) + 16) & ~0x1F;
+            bEnd += nSam << 1;
+
+            if (f->loop.count != -1 && f->loop.count != 0) {
+                f->loop.count--;
+            }
+
+            nSam = MIN(outCount, f->loop.end - f->loop.start);
+            tsam = nSam - 16 + f->lastsam;
+            if (tsam < 0) {
+                tsam = 0;
+            }
+            nframes = (tsam + 15) >> 4;
+            nbytes = nframes * 9;
+            ptr = func_8006B3F4_main(ptr, (struct UnkDecoder6BA20 *)f, tsam, nbytes, op, inp, f->first | A_LOOP);
+
+            {
+                Acmd *_a = ptr++;
+
+                _a->words.w0 = _SHIFTL(A_DMEMMOVE, 24, 8) | _SHIFTL(op + (f->lastsam << 1), 0, 24);
+                _a->words.w1 = _SHIFTL(bEnd, 16, 16) | _SHIFTL(nSam << 1, 0, 16);
+            }
+        }
+
+        f->lastsam = (outCount + f->lastsam) & 0xF;
+        f->sample += outCount;
+        f->memin += 9 * nframes;
+        return ptr;
+    }
+
+    nSam = nframes << 4;
+
+    overFlow = f->memin + nbytes - ((s32)f->table->base + f->table->len);
+    if (overFlow < 0) {
+        overFlow = 0;
+    }
+    nOver = (overFlow / 9) << 4;
+    if (nOver > nSam + nLeft) {
+        nOver = nSam + nLeft;
+    }
+
+    nbytes -= overFlow;
+
+    if ((nOver - (nOver & 0xF)) < outCount) {
+        decoded = 1;
+        ptr = func_8006B3F4_main(ptr, (struct UnkDecoder6BA20 *)f, nSam - nOver, nbytes, *outp, inp, f->first);
+
+        if (f->lastsam) {
+            *outp += (f->lastsam << 1);
+        } else {
+            *outp += (16 << 1);
+        }
+
+        f->lastsam = (outCount + f->lastsam) & 0xF;
+        f->sample += outCount;
+        f->memin += 9 * nframes;
+    } else {
+        f->lastsam = 0;
+        f->memin += 9 * nframes;
+    }
+
+    if (nOver) {
+        f->lastsam = 0;
+        if (decoded) {
+            startZero = (nLeft + nSam - nOver) << 1;
+        } else {
+            startZero = 0;
+        }
+        {
+            Acmd *_a = ptr++;
+
+            _a->words.w0 = _SHIFTL(A_CLEARBUFF, 24, 8) | _SHIFTL(startZero + *outp, 0, 24);
+            _a->words.w1 = nOver << 1;
+        }
+    }
+    return ptr;
+}
 
 void func_8006B268_main(void *filter, s32 paramID, void *param) {
     UnkLoadFilter6BA20 *a = (UnkLoadFilter6BA20 *)filter;
