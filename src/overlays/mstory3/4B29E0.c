@@ -384,6 +384,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010A23C_mstory3);
 void func_8010A7C8_mstory3(void) {
 }
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801154F0_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801154F8_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115500_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115508_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115510_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_8011552C_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115554_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115560_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_8011556C_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115578_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115590_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801155C0_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115608_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115668_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115674_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115680_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_8011568C_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115698_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801156A4_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801156B0_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801156BC_mstory3);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010A7D0_mstory3);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010A8EC_mstory3);
@@ -416,6 +458,12 @@ void func_8010BBB4_mstory3(omObjData *obj) {
     func_80107244_mstory3(obj->model[1]);
     D_80115BD8_mstory3 = func_80108A94_mstory3;
 }
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801156D4_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801156E0_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801156EC_mstory3);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010BC34_mstory3);
 
@@ -499,3 +547,45 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010C870_mstory3);
 
 void func_8010C9E0_mstory3(void) {
 }
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115704_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115710_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_8011571C_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115728_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115740_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_8011574C_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115758_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115764_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115770_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_8011577C_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115788_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115794_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801157A0_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801157AC_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801157B8_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801157C4_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801157D0_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801157DC_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801157E8_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_801157F4_mstory3);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B29E0", D_80115800_mstory3);
