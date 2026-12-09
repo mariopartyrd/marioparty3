@@ -457,7 +457,165 @@ void func_8010E170_mstory3(void) {
     CAST(10).func = (void *)func_8010EBE4_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010EBE4_mstory3);
+extern Vec D_801153B0_mstory3;
+extern f32 D_801153B4_mstory3[];
+extern Vec D_801153BC_mstory3;
+extern f32 D_801153CC_mstory3[];
+extern Vec D_801153D4_mstory3;
+extern s16 D_80115D98_mstory3[];
+extern s16 D_80115DAA_mstory3;
+void func_801060E4_mstory3(s32 mesNo);
+void func_80105E8C_mstory3(void);
+void func_80110A84_mstory3();
+void func_8011315C_mstory3();
+void func_80114CD8_mstory3();
+void func_8011517C_mstory3();
+void func_80110774_mstory3();
+void func_8011272C_mstory3();
+void func_80111E4C_mstory3();
+void func_801130A4_mstory3();
+void func_801115D8_mstory3();
+void func_80110998_mstory3();
+void func_80111F5C_mstory3();
+void func_80112854_mstory3();
+void func_80113668_mstory3();
+void func_80113AA8_mstory3();
+void func_801136E8_mstory3();
+void func_80113B3C_mstory3();
+void func_80113800_mstory3();
+
+void func_8010EBE4_mstory3(void) {
+    CAST(4).func = (void *)func_8011289C_mstory3;
+    CAST(3).func = (void *)func_80111FA4_mstory3;
+    CAST(0).func = (void *)func_80110A84_mstory3;
+    MOT(2, 7, 10, 0);
+    func_80106CF0_mstory3(CAST(2).obj->model[1], D_80115DAE_mstory3, D_80115DAA_mstory3);
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A69);
+    func_8010606C_mstory3();
+    MOT(2, 0, 10, 2);
+    CAST(4).func = (void *)func_8011289C_mstory3;
+    CAST(3).func = (void *)func_80111FA4_mstory3;
+    CAST(0).func = (void *)func_80110A84_mstory3;
+    MOT(5, 7, 10, 0);
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A6A);
+    func_8010606C_mstory3();
+    MOT(5, 7, 10, 0);
+    MOT(2, 7, 10, 0);
+    HuPrcSleep(10);
+    CAST(5).func = (void *)func_8011315C_mstory3;
+    CAST(9).func = (void *)func_80114CD8_mstory3;
+    CAST(2).func = (void *)func_8011517C_mstory3;
+    HuPrcSleep(120);
+    CAST(2).flags = 1;
+    HuPrcSleep(10);
+    while (TRUE) {
+        if (CAST(9).flags == 1) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    CAST(9).flags = 0;
+    HuPrcSleep(20);
+    CAST(2).func = (void *)func_8010D774_mstory3;
+    MOT(2, 1, 10, 2);
+    func_80107070_mstory3(CAST(2).obj, &D_801153BC_mstory3, 5);
+    MOT(2, 0, 10, 2);
+    HmfModelData[CAST(2).obj->model[1]].rot.y = 0.0f;
+    MOT(2, 6, 10, 2);
+    CAST(0).flags = 1;
+    CAST(4).flags = 1;
+    CAST(3).flags = 1;
+    HuAudFXPlay(0x2C4);
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A6C);
+    func_8010606C_mstory3();
+    HuPrcSleep(5);
+    CAST(0).func = (void *)func_80110774_mstory3;
+    CAST(4).func = (void *)func_8011272C_mstory3;
+    CAST(3).func = (void *)func_80111E4C_mstory3;
+    HuAudFXPlay(0x29E);
+    CAST(5).func = (void *)func_801130A4_mstory3;
+    func_8010603C_mstory3();
+    func_801060E4_mstory3(0x5A6D);
+    func_8010606C_mstory3();
+    HuPrcSleep(5);
+    CAST(0).func = (void *)func_80110774_mstory3;
+    CAST(4).func = (void *)func_8011272C_mstory3;
+    CAST(3).func = (void *)func_80111E4C_mstory3;
+    MOT(2, 1, 10, 2);
+    func_80107070_mstory3(CAST(2).obj, &D_801153D4_mstory3, 10);
+    MOT(2, 0, 10, 2);
+    func_8010603C_mstory3();
+    func_801060E4_mstory3(0x5A6F);
+    func_8010606C_mstory3();
+    MOT(2, 1, 10, 2);
+    func_80107070_mstory3(CAST(2).obj, &D_801153BC_mstory3, 10);
+    MOT(2, 0, 10, 2);
+    MOT(2, 7, 10, 0);
+    func_80107244_mstory3(CAST(2).obj->model[1]);
+    MOT(2, 1, 10, 2);
+    func_80107070_mstory3(CAST(2).obj, &D_801153B0_mstory3, 10);
+    MOT(2, 0, 10, 2);
+    CAST(2).func = (void *)func_801115D8_mstory3;
+    while (TRUE) {
+        if (CAST(2).flags == 1) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    CAST(2).flags = 0;
+    CAST(0).func = (void *)func_80110998_mstory3;
+    CAST(4).func = (void *)func_80111F5C_mstory3;
+    CAST(3).func = (void *)func_80112854_mstory3;
+    HuPrcSleep(30);
+    D_801153B4_mstory3[0] = HmfModelData[CAST(0).obj->model[1]].rot.y;
+    D_801153CC_mstory3[0] = -62.78f;
+    func_80106CF0_mstory3(CAST(0).obj->model[1], D_80115DA2_mstory3, D_80115D98_mstory3[0]);
+    MOT(0, 1, 10, 2);
+    func_80107070_mstory3(CAST(0).obj, (Vec *)&D_801153CC_mstory3[-1], 10);
+    MOT(0, 0, 10, 2);
+    HuPrcSleep(40);
+    MOT(0, 1, 10, 2);
+    func_80107070_mstory3(CAST(0).obj, &D_801153BC_mstory3, 10);
+    MOT(0, 0, 10, 2);
+    HuPrcSleep(15);
+    func_80106CF0_mstory3(CAST(0).obj->model[1], D_80115DA2_mstory3, D_80115D98_mstory3[2]);
+    MOT(0, 11, 10, 0);
+    func_80107244_mstory3(CAST(0).obj->model[1]);
+    MOT(0, 2, 10, 2);
+    func_80107070_mstory3(CAST(0).obj, (Vec *)&D_801153B4_mstory3[-1], 3);
+    CAST(0).func = (void *)func_80110998_mstory3;
+    HuPrcSleep(60);
+    CAST(6).func = (void *)func_80113668_mstory3;
+    CAST(7).func = (void *)func_80113AA8_mstory3;
+    HuPrcSleep(15);
+    HuAudFXPlay(0x2A0);
+    func_8010603C_mstory3();
+    func_801060E4_mstory3(0x5A6E);
+    func_8010606C_mstory3();
+    while (TRUE) {
+        if (CAST(7).flags == 1) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    CAST(7).flags = 0;
+    CAST(6).func = (void *)func_801136E8_mstory3;
+    CAST(7).func = (void *)func_80113B3C_mstory3;
+    while (TRUE) {
+        if (CAST(6).flags == 1) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    CAST(6).flags = 0;
+    CAST(6).func = (void *)func_80113800_mstory3;
+    HuPrcSleep(60);
+    func_80105E8C_mstory3();
+    CAST(10).func = (void *)func_8010D774_mstory3;
+}
 
 void func_8010F658_mstory3(void) {
 }
