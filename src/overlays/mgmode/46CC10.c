@@ -1,4 +1,7 @@
 #include "common.h"
+extern char D_8011A430_mgmode[];
+u16 GWMgRecordGet(s16);
+void func_8000BE5C_main(u16, f32, f32);
 
 extern s32 D_8011B3EC_mgmode;
 extern s16 D_8011B3E4_mgmode;
@@ -410,13 +413,146 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A46C_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_801076B0_mgmode);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A484_mgmode);
+void func_80107D0C_mgmode(s32 arg0, s16 arg1, s16 arg2) {
+    s16 win[10];
+    u8 buf0[32];
+    u8 buf1[32];
+    u8 buf2[32];
+    u8 kinds[10] = { 0, 1, 2, 4, 3, 5, 6, 7, 9, 8 };
+    s8 games[10] = { 13, 16, 35, 52, 44, 71, 71, 71, 0, -1 };
+    s32 msgs[10] = { 0x4501, 0x4502, 0x4503, 0x4504, 0x4505, 0x4506, 0x4507, 0x4508, 0x4509, 0x450A };
+    s16 spr;
+    s16 esp;
+    s16 cur;
+    s16 rec;
+    s16 g;
+    s32 y;
+    s16 y2;
+    s16 i;
+    s16 j;
+    f32 f;
+    f32 s;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A490_mgmode);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A49C_mgmode);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80107D0C_mgmode);
+    HuPrcSleep(3);
+    spr = func_8000B838_main(arg0);
+    esp = InitEspriteSlot(spr, 0, 1);
+    func_8000BBD4_main(esp, arg1, arg2);
+    func_8000BCC8_main(esp, 0x8000);
+    func_8000BE5C_main(esp, 0.0f, 0.0f);
+    for (i = 0; i < 10; i++) {
+        y = i * 14 - 71;
+        win[i] = func_80061188_main(-1, arg1 - 104, arg2 + y, 0xD5, 0x14, 0);
+        func_8005BEE0_main(win[i], 0);
+    }
+    cur = func_80061188_main(-1, 0, 0, 0xD2, 0xE, 1);
+    func_8005FBF8_main(cur, 0xFF, 0xFF, 0xFF);
+    HuAudFXPlay(0x2E7);
+    for (i = 1; i < 11; i++) {
+        f = i;
+        s = cosdf(f * 36.0f) * 0.5f + 0.5f;
+        func_8000BE5C_main(esp, s, sindf(f * 9.0f));
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 10; i++) {
+        rec = GWMgRecordGet(kinds[i]);
+        if (rec < 0) {
+            rec = 0;
+        }
+        switch (kinds[i]) {
+            case 0:
+                sprintf((char *)buf0, "%3d", rec);
+                func_8005B6BC_main(win[i], (u32)buf0, 0);
+                break;
+            case 1:
+            case 2:
+            case 5:
+            case 6:
+            case 7:
+                sprintf((char *)buf0, D_8011A430_mgmode, (s16)(rec / 3600));
+                func_8005B6BC_main(win[i], (u32)buf0, 0);
+                rec = rec % 3600;
+                sprintf((char *)buf1, "%2d", (s16)(rec / 60));
+                if (buf1[0] == ' ') {
+                    buf1[0] = '0';
+                }
+                func_8005B6BC_main(win[i], (u32)buf1, 1);
+                sprintf((char *)buf2, "%2d", (s16)((s16)(rec % 60) / 60.0f * 100.0f));
+                if (buf2[0] == ' ') {
+                    buf2[0] = '0';
+                }
+                func_8005B6BC_main(win[i], (u32)buf2, 2);
+                break;
+            case 4:
+                sprintf((char *)buf0, "%3d", (s16)(rec / 100));
+                g = rec % 100;
+                func_8005B6BC_main(win[i], (u32)buf0, 0);
+                sprintf((char *)buf1, "%2d", g);
+                if (buf1[0] == ' ') {
+                    buf1[0] = '0';
+                }
+                func_8005B6BC_main(win[i], (u32)buf1, 1);
+                break;
+            case 3:
+            case 9:
+                sprintf((char *)buf0, D_8011A430_mgmode, (s16)(rec / 1800));
+                func_8005B6BC_main(win[i], (u32)buf0, 0);
+                rec = rec % 1800;
+                sprintf((char *)buf1, "%2d", (s16)(rec / 30));
+                if (buf1[0] == ' ') {
+                    buf1[0] = '0';
+                }
+                func_8005B6BC_main(win[i], (u32)buf1, 1);
+                sprintf((char *)buf2, "%2d", (s16)((s16)(rec % 30) * 0.033333335f * 99.0f));
+                if (buf2[0] == ' ') {
+                    buf2[0] = '0';
+                }
+                func_8005B6BC_main(win[i], (u32)buf2, 2);
+                break;
+            case 8:
+                sprintf((char *)buf0, "%4d", rec);
+                func_8005B6BC_main(win[i], (u32)buf0, 0);
+                break;
+        }
+        func_8005FFA8_main(win[i]);
+        rec = games[i] - 1;
+        if (rec == 70 && _CheckFlag(0x2B)) {
+            func_8005B43C_main(win[i], msgs[i], -1, -1);
+        } else if (rec >= 0 && GWMgUnlockCheck(rec)) {
+            func_8005B43C_main(win[i], msgs[i], -1, -1);
+        } else if (rec == -1 && _CheckFlag(0x1E)) {
+            func_8005B43C_main(win[i], msgs[i], -1, -1);
+        } else if (rec == -2 && _CheckFlag(0x1F)) {
+            func_8005B43C_main(win[i], msgs[i], -1, -1);
+        } else {
+            func_8005B43C_main(win[i], 0x4500, -1, -1);
+        }
+        func_8005BA90_main(cur, arg1, arg2 + (y2 = i * 14 - 62));
+        func_8005FFA8_main(cur);
+        HuAudFXPlay(0x2E8);
+        for (j = 1; j < 4; j++) {
+            func_8005BEE0_main(cur, (1.0f - j / 3.0f) * 256.0f);
+            HuPrcVSleep();
+        }
+    }
+    func_8005F364_main(cur);
+    do {
+        HuPrcVSleep();
+    } while (!(D_800D5558_main[0] & 0xC000));
+    for (i = 0; i < 10; i++) {
+        func_8005FE90_main(win[i]);
+    }
+    HuAudFXPlay(0x2E9);
+    for (i = 1; i < 11; i++) {
+        s = 1.0f - sindf(i * 9.0f);
+        func_8000BE5C_main(esp, s, s);
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 10; i++) {
+        func_8005F364_main(win[i]);
+    }
+    func_8000C184_main(esp);
+    HuSprKill(spr);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80108824_mgmode);
 
