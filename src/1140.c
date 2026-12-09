@@ -199,7 +199,60 @@ void func_80000540_main(UnkAudioConfig *cfg, s32 base) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000650_main);
+extern s16 D_800A97B0_main;
+extern s16 D_800A97B4_main;
+void *func_800010B8_main(s32 arg0);
+void func_80000FE4_main(s32 arg0, s32 arg1, s32 arg2, s32 chunk);
+
+s32 func_80000650_main(void) {
+    str800D5298 *p = &D_800A9740_main;
+    s32 *buf = (s32 *)D_800A9740_main.unk6C;
+    s32 src;
+    s32 tmp;
+    s32 size;
+    s32 n;
+
+    D_800A9740_main.unk70 = D_800A9740_main.unk74 = 0;
+    p->unk4 &= ~3;
+    if (p->unk10 != NULL) {
+        func_80000FE4_main((s32)buf, (s32)p->unk10, 0x10, 0);
+        if (buf[0] == 0x46584430) {
+            p->unk70 = ((u16 *)buf)[3];
+        }
+    }
+    if (p->unk0 & 0x100) {
+        if (p->unk2C != 0) {
+            p->unk4 |= 3;
+            return 0;
+        }
+    } else if (p->unk2C != 0) {
+        src = p->unk2C;
+        p->unk4 |= 1;
+        goto load;
+    }
+    if (D_800A97B0_main == 0 || p->unk28 == 0) {
+        return 0;
+    }
+    if (D_800A97B0_main < (n = p->unk28)) {
+        func_80001134_main(0, 0x20);
+        return 1;
+    }
+    src = (s32)((u8 *)p->unk10 + ((n - 1) * 0x208 + 0x10));
+    p->unk4 |= 2;
+load:
+    func_80000FE4_main((s32)buf, src, 4, 0);
+    D_800A97B4_main = buf[0] >> 16;
+    buf[0] = ((u8 *)buf)[3];
+    tmp = buf[0] << 5;
+    size = tmp | 8;
+    if ((p->unk2C = (s32)func_800010B8_main(size)) == 0) {
+        return 2;
+    }
+    func_80000FE4_main(p->unk2C, src, size, 0);
+    ((s32 *)p->unk2C)[0] = ((u8 *)p->unk2C)[3];
+    return 0;
+}
+
 
 void func_800007FC_main(str800D5298 *arg0) {
     osCreateMesgQueue(&D_800A9718_main, D_800A9650_main, 0x32);
