@@ -2374,7 +2374,151 @@ void func_8002D514_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D5B0_main);
+typedef struct UnkMtnHmf {
+    /* 0x00 */ char unk00[0xE];
+    /* 0x0E */ s16 unkE;
+    /* 0x10 */ char unk10[0x20];
+    /* 0x30 */ u8 *unk30;
+    /* 0x34 */ u8 *unk34;
+    /* 0x38 */ char unk38[0x60];
+    /* 0x98 */ void *unk98;
+} UnkMtnHmf;
+
+typedef struct UnkMtnTrack {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ char unk0A[6];
+} UnkMtnTrack; // size: 0x10
+
+typedef struct UnkMtnAnimEntry {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ char unk08[8];
+} UnkMtnAnimEntry; // size: 0x10
+
+typedef struct UnkMtnAnimBlock {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ UnkMtnAnimEntry entries[1];
+} UnkMtnAnimBlock;
+
+extern u16 D_800B1A00_main;
+extern u16 D_800B1A02_main;
+u8 *func_80010A38_main(s32, void *, void *);
+u8 *func_80010AC8_main(void *);
+s16 func_8000FDAC_main(void *, s16);
+s32 func_8002DA98_main(D_800CCF58_main_Struct *, s16, u8 *);
+s32 func_8002DD4C_main(HmfData *, s16, u8 *);
+
+s32 func_8002D5B0_main(D_800CCF58_main_Struct *esp, s32 arg1) {
+    UnkMtnHmf *hmf = (UnkMtnHmf *)arg1;
+    u8 *chunk;
+    u8 *p;
+    s16 total;
+    UnkMtnTrack *tracks;
+    s16 i;
+    s16 id;
+    s16 nchunks;
+    s16 maxLen;
+    void *buf2;
+    void *buf1;
+    s16 j;
+    s16 k;
+    s16 nAnim;
+    s16 n;
+    s16 type;
+
+    chunk = hmf->unk34;
+    total = 0;
+    nchunks = 0;
+    while ((chunk = func_80010A38_main(0x4D544E31, chunk, hmf->unk30)) != NULL) {
+        type = chunk[2];
+        if (type == 'N' || type == 0xD || type == 8) {
+            total += chunk[10];
+        }
+        nchunks++;
+        chunk = func_80010AC8_main(chunk + 4);
+    }
+    if (total == 0) {
+        return 0;
+    }
+    esp->unk08 = HuMemAllocTag(total * 4, D_800CE2B4_main);
+    esp->unk0C = HuMemAllocTag(total, D_800CE2B4_main);
+    buf1 = esp->unk10 = HuMemAllocTag(0x2000, D_800CE2B4_main);
+    buf2 = esp->unk14 = HuMemAllocTag(0x4000, D_800CE2B4_main);
+    D_800B1A02_main = 0;
+    D_800B1A00_main = 0;
+    maxLen = 0;
+    chunk = hmf->unk34;
+    for (i = 0, k = 0, nAnim = 0; i < nchunks; i++) {
+        chunk = func_80010A38_main(0x4D544E31, chunk, hmf->unk30);
+        p = chunk;
+        id = func_8000FDAC_main(hmf, (chunk[8] << 8) + chunk[9]);
+        n = chunk[10];
+        if (n != 0) {
+            if ((chunk[11] << 8) + chunk[12] > maxLen) {
+                maxLen = (chunk[11] << 8) + chunk[12];
+            }
+            p += 13;
+            tracks = HuMemAllocTag(n * 16, D_800CE2B4_main);
+            for (j = 0; j < n; j++) {
+                type = p[2];
+                ((u8 *)esp->unk0C)[k] = type;
+                esp->unk08[k] = &tracks[j];
+                switch (type) {
+                    case 'N':
+                        if (func_8002DA98_main(esp, k, p + 2)) {
+                            k++;
+                        }
+                        break;
+                    case 0xD:
+                        if (func_8002DA98_main(esp, k, p + 2)) {
+                            ((UnkMtnTrack *)esp->unk08[k])->unk8 = id;
+                            if (id == -1) {
+                                ((u8 *)esp->unk0C)[k] = 'N';
+                            }
+                            k++;
+                        }
+                        break;
+                    case 8:
+                        if (nAnim == 0) {
+                            hmf->unk98 = HuMemAllocTag(0x10C, hmf->unkE + 1);
+                        }
+                        if (func_8002DD4C_main((HmfData *)hmf, nAnim, p + 4)) {
+                            nAnim++;
+                        }
+                        break;
+                }
+                p += (p[0] << 8) + p[1] + 2;
+            }
+            chunk = func_80010AC8_main(chunk + 4);
+        }
+    }
+    if (nAnim != 0) {
+        ((UnkMtnAnimBlock *)hmf->unk98)->unk0 = nAnim;
+        ((UnkMtnAnimBlock *)hmf->unk98)->unk8 = 0;
+        for (j = 0, i = 0; j < nAnim; j++) {
+            if (((UnkMtnAnimEntry *)((u8 *)hmf->unk98 + 0xC))[j].unk6 > i) {
+                i = ((UnkMtnAnimEntry *)((u8 *)hmf->unk98 + 0xC))[j].unk6;
+            }
+        }
+        ((UnkMtnAnimBlock *)hmf->unk98)->unk4 = i;
+        ((UnkMtnAnimBlock *)hmf->unk98)->unk2 = 0;
+    }
+    esp->unk10 = HuMemAllocTag(D_800B1A00_main * 2, D_800CE2B4_main);
+    bcopy(buf1, esp->unk10, D_800B1A00_main * 2);
+    HuMemFree(buf1);
+    esp->unk14 = HuMemAllocTag(D_800B1A02_main * 4, D_800CE2B4_main);
+    bcopy(buf2, esp->unk14, D_800B1A02_main * 4);
+    HuMemFree(buf2);
+    esp->unk02 = maxLen;
+    esp->unk00 = k;
+    return 1;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002DA98_main);
 
