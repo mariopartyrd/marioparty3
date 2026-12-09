@@ -33,8 +33,15 @@ extern MotionLinkWork *D_800D1714_main;
 extern s16 D_80108E3C_duelresult2;
 void func_80032FC0_main(s16, s32, s32);
 
-extern void *D_80108DB4_duelresult2[3];
-extern void *D_80108C30_duelresult2;
+#include "game/board.h"
+
+typedef struct BoardResultSprites {
+    /* 0x00 */ char unk00[0xA];
+    /* 0x0A */ s16 group;
+    /* 0x0C */ s16 *sprites;
+} BoardResultSprites;
+extern BoardResultSprites *D_80108DB4_duelresult2[3];
+extern BoardResultSprites *D_80108C30_duelresult2;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801059A0_duelresult2);
 
@@ -79,7 +86,152 @@ s16 func_80105C68_duelresult2(s32 dirAndFile) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80105CB0_duelresult2);
+typedef struct DuelResult2Arr4 {
+    s32 v[4];
+} DuelResult2Arr4;
+typedef struct DuelResult2Files {
+    s32 v[2][3];
+} DuelResult2Files;
+typedef struct DuelResult2Chars {
+    s32 v[8];
+} DuelResult2Chars;
+extern DuelResult2Files D_80108C40_duelresult2;
+extern DuelResult2Files D_80108C58_duelresult2;
+extern DuelResult2Chars D_80108C70_duelresult2;
+extern DuelResult2Arr4 D_80108C90_duelresult2;
+extern s16 kakusiMasuItemHis[];
+BoardResultSprites *func_800F4528_name_81(s16, s16);
+
+void func_80105CB0_duelresult2(void) {
+    DuelResult2Files files;
+    DuelResult2Files files2;
+    DuelResult2Chars chars;
+    DuelResult2Arr4 xs2;
+    void *data;
+    s32 i;
+    s32 j;
+
+    files = D_80108C40_duelresult2;
+    files2 = D_80108C58_duelresult2;
+    chars = D_80108C70_duelresult2;
+    xs2 = D_80108C90_duelresult2;
+    for (i = 0; i < 2; i++) {
+        D_80108DB4_duelresult2[i] = func_800F4528_name_81(11, 2);
+        for (j = 0; j < 3; j++) {
+            data = DataRead(files.v[i][j]);
+            D_80108DB4_duelresult2[i]->sprites[j + 1] = func_80055810_main(data);
+            DataClose(data);
+            func_80055024_main(D_80108DB4_duelresult2[i]->group, j + 1, D_80108DB4_duelresult2[i]->sprites[j + 1], 0);
+            HuSprPriSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x62 - j);
+            HuSprAttrSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x4000);
+            func_80054904_main(D_80108DB4_duelresult2[i]->group, j + 1, xs2.v[j], 0);
+        }
+        data = DataRead(chars.v[GwPlayer[i].chr]);
+        j = 4;
+        D_80108DB4_duelresult2[i]->sprites[4] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_80108DB4_duelresult2[i]->group, 4, D_80108DB4_duelresult2[i]->sprites[4], 0);
+        HuSprPriSet(D_80108DB4_duelresult2[i]->group, 4, 0x5F);
+        HuSprAttrSet(D_80108DB4_duelresult2[i]->group, 4, 0x4000);
+        func_80054904_main(D_80108DB4_duelresult2[i]->group, 4, xs2.v[3], 1);
+        if (GwPlayer[i].star >= 10) {
+            data = DataRead(0xC0086);
+            D_80108DB4_duelresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        } else {
+            data = DataRead(0xC003C);
+            D_80108DB4_duelresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        }
+        DataClose(data);
+        func_80055024_main(D_80108DB4_duelresult2[i]->group, j + 1, D_80108DB4_duelresult2[i]->sprites[j + 1], (s8)(GwPlayer[i].star / 10));
+        HuSprPriSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x62 - j);
+        HuSprAttrSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x4000);
+        func_80054904_main(D_80108DB4_duelresult2[i]->group, j + 1, 0x44, 4);
+        j = 5;
+        data = DataRead(0xC0086);
+        D_80108DB4_duelresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_80108DB4_duelresult2[i]->group, j + 1, D_80108DB4_duelresult2[i]->sprites[j + 1], (s8)(GwPlayer[i].star % 10));
+        HuSprPriSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x62 - j);
+        HuSprAttrSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x4000);
+        func_80054904_main(D_80108DB4_duelresult2[i]->group, j + 1, 0x54, 4);
+        j = 6;
+        if (GwPlayer[i].coin >= 100) {
+            data = DataRead(0xC0086);
+            D_80108DB4_duelresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        } else {
+            data = DataRead(0xC003C);
+            D_80108DB4_duelresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        }
+        DataClose(data);
+        func_80055024_main(D_80108DB4_duelresult2[i]->group, j + 1, D_80108DB4_duelresult2[i]->sprites[j + 1], GwPlayer[i].coin / 100);
+        HuSprPriSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x62 - j);
+        HuSprAttrSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x4000);
+        func_80054904_main(D_80108DB4_duelresult2[i]->group, j + 1, 0x8E, 4);
+        j = 7;
+        data = DataRead(0xC0086);
+        D_80108DB4_duelresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        DataClose(data);
+        if (GwPlayer[i].coin >= 10) {
+            func_80055024_main(D_80108DB4_duelresult2[i]->group, j + 1, D_80108DB4_duelresult2[i]->sprites[j + 1], (s16)(GwPlayer[i].coin / 10) % 10);
+        } else {
+            func_80055024_main(D_80108DB4_duelresult2[i]->group, j + 1, D_80108DB4_duelresult2[i]->sprites[j + 1], GwPlayer[i].coin);
+        }
+        HuSprPriSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x62 - j);
+        HuSprAttrSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x4000);
+        func_80054904_main(D_80108DB4_duelresult2[i]->group, j + 1, 0x9E, 4);
+        if (GwPlayer[i].coin >= 10) {
+            j = 8;
+            data = DataRead(0xC0086);
+            D_80108DB4_duelresult2[i]->sprites[j + 1] = func_80055810_main(data);
+            DataClose(data);
+            func_80055024_main(D_80108DB4_duelresult2[i]->group, j + 1, D_80108DB4_duelresult2[i]->sprites[j + 1], GwPlayer[i].coin % 10);
+            HuSprPriSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x62 - j);
+            HuSprAttrSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x4000);
+            func_80054904_main(D_80108DB4_duelresult2[i]->group, j + 1, 0xAE, 4);
+        }
+        j = 9;
+        if (kakusiMasuItemHis[2] == -1) {
+            data = DataRead(files2.v[i][2]);
+        } else if (kakusiMasuItemHis[0] == i) {
+            data = DataRead(files2.v[i][0]);
+        } else {
+            data = DataRead(files2.v[i][1]);
+        }
+        D_80108DB4_duelresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_80108DB4_duelresult2[i]->group, j + 1, D_80108DB4_duelresult2[i]->sprites[j + 1], 0);
+        HuSprPriSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x62 - j);
+        HuSprAttrSet(D_80108DB4_duelresult2[i]->group, j + 1, 0x4000);
+        func_80054904_main(D_80108DB4_duelresult2[i]->group, j + 1, -0x38, 0);
+    }
+    for (j = 0; j < 2; j++) {
+        func_80054904_main(D_80108DB4_duelresult2[j]->group, 0, 0x6F, j * 62 + 0x5B);
+    }
+    D_80108DB4_duelresult2[2] = func_800F4528_name_81(1, 0);
+    data = DataRead(0x130046);
+    D_80108DB4_duelresult2[2]->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_80108DB4_duelresult2[2]->group, 0, D_80108DB4_duelresult2[2]->sprites[0], 0);
+    HuSprPriSet(D_80108DB4_duelresult2[2]->group, 0, 0x5A);
+    HuSprAttrSet(D_80108DB4_duelresult2[2]->group, 0, 0x4000);
+    func_80054904_main(D_80108DB4_duelresult2[2]->group, 0, 0xA0, 0x21);
+    if (kakusiMasuItemHis[2] != -1) {
+        D_80108C30_duelresult2 = func_800F4528_name_81(1, 0);
+        data = DataRead(0x130062);
+        D_80108C30_duelresult2->sprites[0] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_80108C30_duelresult2->group, 0, D_80108C30_duelresult2->sprites[0], 0);
+        HuSprPriSet(D_80108C30_duelresult2->group, 0, 0x59);
+        HuSprAttrSet(D_80108C30_duelresult2->group, 0, 0x4000);
+        if (kakusiMasuItemHis[0] == 0) {
+            func_80054904_main(D_80108C30_duelresult2->group, 0, 0x37, 0x40);
+        } else {
+            func_80054904_main(D_80108C30_duelresult2->group, 0, 0x37, 0x7E);
+        }
+    } else {
+        D_80108C30_duelresult2 = NULL;
+    }
+}
 
 void func_80106848_duelresult2(void) {
     s32 i;
@@ -109,12 +261,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult2/45D380", D_80108D28_duelre
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult2/45D380", D_80108D48_duelresult2);
 
-#include "game/board.h"
-typedef struct BoardResultSprites {
-    /* 0x00 */ char unk00[0xA];
-    /* 0x0A */ s16 group;
-    /* 0x0C */ s16 *sprites;
-} BoardResultSprites;
 typedef struct DuelResult2Arr8 {
     s32 v[8];
 } DuelResult2Arr8;
