@@ -1,7 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/pfsgetstatus", __osPfsGetStatus);
-
 typedef struct {
     u8 txsize;
     u8 rxsize;
@@ -18,6 +16,31 @@ typedef struct {
 
 extern UnkPfsPifRam __osPfsPifRam;
 extern u8 D_800D1F58_main;
+extern u8 D_800A4204_main;
+void __osPfsRequestOneChannel(int channel, u8 cmd);
+void __osPfsGetOneChannelData(int channel, OSContStatus *data);
+
+s32 __osPfsGetStatus(OSMesgQueue *queue, int channel) {
+    s32 ret = 0;
+    OSContStatus data;
+    OSMesg dummy;
+
+    D_800A4204_main = 250;
+    __osPfsRequestOneChannel(channel, 0);
+    ret = __osSiRawStartDma(OS_WRITE, &__osPfsPifRam);
+    osRecvMesg(queue, &dummy, OS_MESG_BLOCK);
+    ret = __osSiRawStartDma(OS_READ, &__osPfsPifRam);
+    osRecvMesg(queue, &dummy, OS_MESG_BLOCK);
+    __osPfsGetOneChannelData(channel, &data);
+    if (((data.status & 1) != 0) && ((data.status & 2) != 0)) {
+        return 2;
+    } else if ((data.errno != 0) || ((data.status & 1) == 0)) {
+        return 1;
+    } else if ((data.status & 4) != 0) {
+        return 4;
+    }
+    return ret;
+}
 
 void __osPfsRequestOneChannel(int channel, u8 cmd) {
     u8 *ptr;

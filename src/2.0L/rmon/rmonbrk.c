@@ -1,5 +1,10 @@
 #include "common.h"
 
+extern u32 *D_800C93D0_main;
+extern u32 D_800C93D4_main;
+extern u32 *D_800C9450_main;
+extern u32 D_800C9454_main;
+
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonbrk", __rmonSetBreak);
 
 s32 __rmonListBreak(void *arg) {
@@ -40,11 +45,6 @@ void __rmonGetExceptionStatus(KKStatusEvent_ *reply) {
     reply->error = 0;
     reply->length = sizeof(*reply);
 }
-
-extern u32 *D_800C93D0_main;
-extern u32 D_800C93D4_main;
-extern u32 *D_800C9450_main;
-extern u32 D_800C9454_main;
 
 void __rmonHitBreak(void) {
     u32 inst;
