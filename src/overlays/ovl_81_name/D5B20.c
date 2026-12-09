@@ -875,7 +875,260 @@ void func_800F159C_name_81(UnkBoard8 *arg0, s32 arg1) {
     D_8010124A_name_81 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F1784_name_81);
+extern s16 D_80101248_name_81;
+extern s32 D_8010126C_name_81[];
+extern s32 D_8010128C_name_81[];
+extern s32 D_801012E8_name_81;
+UnkMBGuideData *func_800E4B64_name_81(u32 *arg0, s32 arg1);
+void func_800E4E64_name_81(UnkMBGuideData *arg0);
+void func_800F0D1C_name_81(UnkMBGuideData *arg0, s16 arg1);
+Process *func_800F1340_name_81(s32 arg0, s32 arg1, s32 arg2);
+void func_800F13C0_name_81(Process *arg0);
+s16 func_800F14A8_name_81(void);
+void func_800F159C_name_81(UnkBoard8 *arg0, s32 arg1);
+
+static s32 func_800F1784_name_81(s32 arg0) {
+    void *data;
+    Process *mesProc;
+    UnkBoard4 *icons;
+    UnkBoard4 *cursor;
+    s32 dataNum;
+    s8 ret;
+    s16 sel;
+    s16 prevSel;
+    s32 i;
+    u8 sleepFlag;
+    GW_SYSTEM *system;
+    GW_COMMON *common = &GwCommon;
+    s8 temp;
+
+    ret = 4;
+    sel = 0;
+    prevSel = 0;
+    mesProc = NULL;
+    icons = NULL;
+    cursor = NULL;
+    sleepFlag = 0;
+    system = &GwSystem;
+
+    if (!D_801053E6_name_81) {
+        sel = D_80101248_name_81;
+        prevSel = sel;
+        icons = func_800F4528_name_81(8, 0);
+
+        for (i = 0; i < 8; i++) {
+            switch (i) {
+                case 0:
+                    if ((func_800F14A8_name_81()) != 0) {
+                        dataNum = D_801012E8_name_81;
+                    } else {
+                        dataNum = D_8010128C_name_81[0];
+                    }
+                    break;
+                case 1:
+                    dataNum = D_801012AC_name_81[system->show_minigame_explanations];
+                    break;
+                case 2:
+                    dataNum = D_801012B4_name_81[system->show_com_minigames];
+                    break;
+                case 5:
+                    dataNum = D_801012BC_name_81[system->message_speed];
+                    break;
+                case 4:
+                    dataNum = D_801012C8_name_81[system->walk_speed];
+                    break;
+                case 6:
+                    dataNum = D_801012D4_name_81[system->save_mode];
+                    break;
+                case 3:
+                    if (_CheckFlag(0x20) != 0) {
+                        dataNum = D_801012E4_name_81;
+                    } else {
+                        dataNum = D_801012E0_name_81;
+                    }
+                    break;
+                default:
+                    dataNum = D_8010128C_name_81[i];
+                    break;
+            }
+
+            data = DataRead(dataNum);
+            icons->unk_0C[i] = func_80055810_main(data);
+            DataClose(data);
+            func_80055024_main(icons->unk_0A, i, icons->unk_0C[i], 0);
+            HuSprPriSet(icons->unk_0A, i, 8);
+            HuSprAttrSet(icons->unk_0A, i, 0x1000);
+            func_80054904_main(icons->unk_0A, i,
+                               ((i % 4) << 6) + 0x46,
+                               ((i / 4) * 0x3C) + 0x3C);
+        }
+
+        if (D_801053E0_name_81 == NULL) {
+            HuPrcVSleep();
+            D_801053E0_name_81 = func_800E4B64_name_81(0, 8);
+            HuVecCopyXYZ(&D_801053E0_name_81->obj->scale, 1.0f, 1.0f, 1.0f);
+            func_8005E1A8_main(D_801053E0_name_81->amount, 0x2C);
+            func_800D8944_name_81(D_801053E0_name_81->obj);
+            func_8001C258_main(D_801053E0_name_81->obj->omObj1->model[0], 0x8000, 0x8000);
+            D_801053E0_name_81->obj->flags |= 0x10;
+            func_800E4EAC_name_81(D_801053E0_name_81, 0x104, 8);
+            func_800F0D1C_name_81(D_801053E0_name_81, 0x69);
+            func_80061100_main(D_801053E0_name_81->amount, 5);
+            func_80060C14_main(D_801053E0_name_81->amount, 1);
+        }
+
+        cursor = func_800F4528_name_81(1, 0);
+        data = DataRead(0x13009C);
+        cursor->unk_0C[0] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(cursor->unk_0A, 0, cursor->unk_0C[0], 0);
+        HuSprPriSet(cursor->unk_0A, 0, 7);
+        HuSprAttrSet(cursor->unk_0A, 0, 0x1000);
+        func_80054904_main(cursor->unk_0A, 0,
+                           ((D_80101248_name_81 % 4) * 64) + 0x2A,
+                           ((D_80101248_name_81 / 4) * 60) + 0x20);
+
+        mesProc = func_800F1340_name_81((s32)D_8010126C_name_81, 1, -1);
+
+    restart:
+        while (1) {
+            HuPrcVSleep();
+
+            if (D_800D0590_main[arg0] & 0x200) {
+                sel--;
+                if ((sel == 3) || (sel == -1)) {
+                    sel += 4;
+                }
+            }
+            if (D_800D0590_main[arg0] & 0x100) {
+                sel++;
+                if ((sel == 4) || (sel == 8)) {
+                    sel -= 4;
+                }
+            }
+            if (D_800D0590_main[arg0] & 0x800) {
+                sel -= 4;
+                if (sel < 0) {
+                    sel += 8;
+                }
+            }
+            if (D_800D0590_main[arg0] & 0x400) {
+                sel += 4;
+                if (sel >= 8) {
+                    sel -= 8;
+                }
+            }
+
+            if (D_800C9520_main[arg0] & 0x8000) {
+                HuAudFXPlay(2);
+                break;
+            }
+            if (D_800C9520_main[arg0] & 0x4000) {
+                HuAudFXPlay(4);
+                sel = -1;
+                break;
+            }
+
+            if (sel != -1) {
+                D_80101248_name_81 = sel;
+            }
+            if (prevSel != sel) {
+                prevSel = sel;
+                HuAudFXPlay(1);
+            }
+            func_80054904_main(cursor->unk_0A, 0,
+                               ((D_80101248_name_81 % 4) * 64) + 0x2A,
+                               ((D_80101248_name_81 / 4) * 0x3C) + 0x20);
+        }
+
+        switch (sel) {
+            case 0:
+                if ((func_800F14A8_name_81()) == 0) {
+                    ret = 2;
+                }
+                break;
+            case 1:
+                system->show_minigame_explanations ^= 1;
+                func_800F159C_name_81((UnkBoard8 *)icons, 1);
+                break;
+            case 2:
+                system->show_com_minigames ^= 1;
+                func_800F159C_name_81((UnkBoard8 *)icons, 2);
+                break;
+            case 5:
+                temp = (system->message_speed + 1);
+                system->message_speed = temp % 3;
+                func_800F159C_name_81((UnkBoard8 *)icons, 5);
+                break;
+            case 4:
+                temp = (system->walk_speed + 1);
+                system->walk_speed = temp % 3;
+                func_800F159C_name_81((UnkBoard8 *)icons, 4);
+                break;
+            case 6:
+                temp = (system->save_mode + 1);
+                system->save_mode = temp % 3;
+                func_800F159C_name_81((UnkBoard8 *)icons, 6);
+                break;
+            case 3:
+                if (_CheckFlag(0x20) != 0) {
+                    _ClearFlag(0x20);
+                } else {
+                    _SetFlag(0x20);
+                }
+                func_800F159C_name_81((UnkBoard8 *)icons, 3);
+                break;
+            case 7:
+                ret = 9;
+                break;
+            case -1:
+                ret = 1;
+                break;
+        }
+
+        common->unk9E = system->save_mode;
+        common->unk9F = system->show_minigame_explanations;
+        common->unkA0 = system->message_speed;
+        common->unkA1 = system->walk_speed;
+        common->unkA2 = system->show_com_minigames;
+        func_800EBAD4_name_81(common->unkA0);
+        if ((ret == 2) || (ret == 9)) {
+            func_800F4584_name_81(icons);
+            func_800F4584_name_81(cursor);
+            icons = NULL;
+            cursor = NULL;
+        }
+    } else {
+        ret = 0;
+    }
+
+    switch (ret) {
+        case 0:
+        case 1:
+            if (D_801053E0_name_81 != NULL) {
+                func_80060EA8_main(D_801053E0_name_81->amount, 1);
+                func_800F0D1C_name_81(D_801053E0_name_81, 0x104);
+                func_800E4E64_name_81(D_801053E0_name_81);
+                D_801053E0_name_81 = NULL;
+                if (icons != NULL) {
+                    func_800F4584_name_81(icons);
+                    func_800F4584_name_81(cursor);
+                }
+                sleepFlag = 1;
+            }
+            break;
+        case 4:
+            goto restart;
+    }
+
+    if (mesProc != NULL) {
+        func_800F13C0_name_81(mesProc);
+    }
+    if (sleepFlag != 0) {
+        HuPrcSleep(5);
+    }
+    return ret;
+}
 
 s32 func_800F2090_name_81(s32 arg0) {
     Process *temp_s3;
