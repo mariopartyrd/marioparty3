@@ -559,7 +559,70 @@ Process *func_800E0924_name_81(void) {
     return omAddPrcObj(func_800E08D8_name_81, 0, 0x2000, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E0950_name_81);
+extern f32 D_80102BD8_name_81[][2];
+extern f32 D_80100F50_name_81[][2];
+
+void func_800E0950_name_81(omObjData *arg0) {
+    Vec sp10;
+    f32 sp20[2];
+    s32 i;
+
+    switch (D_80102BD4_name_81) {
+        case 1:
+            sp10.x = GwPlayer[arg0->work[3]].player_obj->coords.x;
+            sp10.y = GwPlayer[arg0->work[3]].player_obj->coords.y + 30.0f;
+            sp10.z = GwPlayer[arg0->work[3]].player_obj->coords.z;
+            MBDCamera3Dto2D(&sp10, sp20);
+            break;
+        case 0:
+            sp20[0] = D_80100F50_name_81[arg0->work[3]][0];
+            sp20[1] = D_80100F50_name_81[arg0->work[3]][1];
+            break;
+        default:
+            sp20[0] = D_80102BD8_name_81[arg0->work[3]][0];
+            sp20[1] = D_80102BD8_name_81[arg0->work[3]][1];
+            break;
+    }
+
+    if (arg0->work[0] < 10) {
+        if (arg0->rot.x > 0.0f) {
+            arg0->trans.y -= 1.5f;
+        } else {
+            arg0->trans.y += 1.5f;
+        }
+        func_80054904_main(D_80102BC0_name_81[arg0->work[3]], 0, sp20[0], (sp20[1] + arg0->trans.y));
+    } else if (arg0->work[0] >= 0x18U) {
+        arg0->scale.x += 0.4f;
+        arg0->scale.y -= 0.3f;
+
+        if (arg0->scale.x < 0.0f) {
+            arg0->scale.x = 0.0f;
+        }
+        if (arg0->scale.y < 0.0f) {
+            arg0->scale.y = 0.0f;
+        }
+
+        for (i = 1; i < arg0->work[1]; i++) {
+            HuSprScaleSet(D_80102BC0_name_81[arg0->work[3]], i, arg0->scale.x, arg0->scale.y);
+        }
+    } else if (arg0->work[0] >= 22) {
+        arg0->scale.y -= 0.3f;
+        if (arg0->scale.y < 0.0f) {
+            arg0->scale.y = 0.0f;
+        }
+
+        for (i = 1; i < arg0->work[1]; i++) {
+            HuSprScaleSet(D_80102BC0_name_81[arg0->work[3]], i, arg0->scale.x, arg0->scale.y);
+        }
+    }
+
+    if (arg0->work[0] >= 30) {
+        func_800E0D64_name_81(arg0->work[3]);
+        return;
+    }
+
+    arg0->work[0]++;
+}
 
 void func_800E0CEC_name_81(void) {
     s32 i;
