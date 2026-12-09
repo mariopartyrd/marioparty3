@@ -233,6 +233,7 @@ build/src/709E0.c.o: OPTFLAGS = -O2
 build/src/70A70.c.o: OPTFLAGS = -O2
 build/src/70B20.c.o: OPTFLAGS = -O2
 build/src/6C3C0.c.o: OPTFLAGS = -O2
+build/src/6C140.c.o: OPTFLAGS = -O2
 build/src/70420.c.o: OPTFLAGS = -O2
 build/src/6C9F0.c.o: OPTFLAGS = -O2
 build/src/6DF70.c.o: OPTFLAGS = -O2
