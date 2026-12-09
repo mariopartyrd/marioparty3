@@ -490,7 +490,13 @@ s32 opMotionEndCheck(s32 index) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionSet);
+void opMotionSet(s32 index, s32 motion, s16 attr) {
+    s16 model = opModelIdGet(index);
+    s16 motionId = opMotionIdGet(motion);
+
+    func_8001F304_main(model, motionId);
+    func_8001C814_main(model, -1, attr);
+}
 
 void func_80107048_opening(s32 fileId) {
     D_801171B0_opening = func_8000B838_main(fileId);
