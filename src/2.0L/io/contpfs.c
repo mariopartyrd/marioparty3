@@ -276,4 +276,88 @@ s32 __osCheckId(OSPfs *pfs) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/contpfs", __osPfsRWInode);
+typedef union {
+    struct {
+        u8 bank;
+        u8 page;
+    } inode_t;
+    u16 ipage;
+} __OSInodeUnit;
+
+typedef struct {
+    __OSInodeUnit inode_page[128];
+} __OSInode;
+
+extern __OSInode D_800D5310_main;
+extern u8 D_800A4204_main;
+extern s32 D_800A4200_main;
+
+static inline u16 __osSumcalcI(u8 *ptr, int length) {
+    int i;
+    u32 sum;
+    u8 *tmp;
+
+    sum = 0;
+    tmp = ptr;
+    for (i = 0; i < length; i++) {
+        sum += *tmp;
+        tmp++;
+    }
+    return sum & 0xFFFF;
+}
+
+s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank) {
+    u8 sum;
+    int j;
+    s32 ret;
+    int offset;
+    u8 *addr;
+
+    if (flag == 0 && bank == D_800A4204_main && pfs->channel == D_800A4200_main) {
+        bcopy(&D_800D5310_main, inode, sizeof(__OSInode));
+        return 0;
+    }
+    if (pfs->activebank != 0) {
+        ret = __osPfsSelectBank(pfs, 0);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    offset = (bank > 0) ? 1 : pfs->inode_start_page;
+    if (flag == 1) {
+        inode->inode_page[0].inode_t.page = __osSumcalcI((u8 *)&inode->inode_page[offset], (128 - offset) * 2);
+    }
+    for (j = 0; j < 8; j++) {
+        addr = ((u8 *)inode->inode_page + j * 32);
+        if (flag == 1) {
+            ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr, FALSE);
+            ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + j, addr, FALSE);
+        } else {
+            ret = __osContRamRead(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr);
+        }
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    if (flag == 0) {
+        sum = __osSumcalcI((u8 *)&inode->inode_page[offset], (128 - offset) * 2);
+        if (sum != inode->inode_page[0].inode_t.page) {
+            for (j = 0; j < 8; j++) {
+                addr = ((u8 *)inode->inode_page + j * 32);
+                ret = __osContRamRead(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + j, addr);
+            }
+            sum = __osSumcalcI((u8 *)&inode->inode_page[offset], (128 - offset) * 2);
+            if (sum != inode->inode_page[0].inode_t.page) {
+                return 3;
+            }
+            for (j = 0; j < 8; j++) {
+                addr = ((u8 *)inode->inode_page + j * 32);
+                ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr, FALSE);
+            }
+        }
+    }
+    D_800A4204_main = bank;
+    bcopy(inode, &D_800D5310_main, sizeof(__OSInode));
+    D_800A4200_main = pfs->channel;
+    return 0;
+}
