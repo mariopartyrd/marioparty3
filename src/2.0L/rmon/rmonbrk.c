@@ -339,4 +339,59 @@ void __rmonHitCpuFault(void) {
     rmonFindFaultedThreads();
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonbrk", rmonFindFaultedThreads);
+OSThread *func_80086C30_main(void);
+void __rmonSendFault(OSThread *thread);
+
+static inline void rmonSendBreakMessage(s32 whichThread, int breakNumber) {
+    KKStatusEvent_ reply;
+
+    if (whichThread == 0) {
+        whichThread = 1003;
+    }
+    __rmonGetThreadStatus(0, whichThread, &reply);
+    reply.flags = 1;
+    reply.why = 2;
+    reply.what = 0;
+    reply.rv = 0;
+    reply.major = 2;
+    reply.minor = 4;
+    reply.code = 4;
+    reply.error = 0;
+    reply.length = sizeof(reply);
+    if (breakNumber == 15) {
+        reply.major = 1;
+        reply.minor = 2;
+    }
+    if (breakNumber < 16) {
+        breakNumber = 0;
+    } else {
+        breakNumber -= 16;
+    }
+    if (breakNumber) {
+        reply.pad14[2] = 0xD;
+    }
+    __rmonSendReply(&reply, sizeof(reply), 2);
+}
+
+void rmonFindFaultedThreads(void) {
+    register OSThread *tptr = func_80086C30_main();
+
+    while (tptr->priority != -1) {
+        if (tptr->priority > 0 && tptr->priority <= 127) {
+            if (tptr->flags & 1) {
+                int inst = *(u32 *)(tptr->context.pc);
+
+                if ((inst & 0xFC00003F) == 0xD) {
+                    rmonSendBreakMessage(tptr->id, inst >> 6);
+                } else {
+                    rmonSendBreakMessage(tptr->id, 0);
+                }
+            }
+            if (tptr->flags & 2) {
+                __rmonSendFault(tptr);
+                rmonSendBreakMessage(tptr->id, 15);
+            }
+        }
+        tptr = tptr->tlnext;
+    }
+}
