@@ -23,3 +23,7 @@ D_80109C96_hey_batter_batter = 0x80109C96;
 D_8010C7F0_etch_n_catch = 0x8010C7F0;
 D_8010D25A_game_guys_lucky_7 = 0x8010D25A;
 D_8010C5A2_popgun_pickoff = 0x8010C5A2;
+D_800D1F2C_main = 0x800D1F2C;
+D_800D4194_main = 0x800D4194;
+D_800CC438_main = 0x800CC438;
+D_800CE29C_main = 0x800CE29C;
