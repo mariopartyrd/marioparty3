@@ -72,7 +72,57 @@ int __rmonStopUserThreads(int whichThread) {
     return whichMasks;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonListThreads);
+typedef struct {
+    s32 length;
+    u8 code;
+    u8 type;
+    s16 error;
+    u8 rev;
+    s8 method;
+    s16 pad;
+} KKHdrLT_;
+
+typedef struct {
+    KKHdrLT_ header;
+    s32 object;
+    u16 number;
+    u16 pad;
+    s32 objects[1];
+} KKObjsEventLT_;
+
+typedef struct {
+    KKHdrLT_ header;
+    s32 object;
+} KKObjectRequestLT_;
+
+extern u8 D_800D1250_main[];
+void __rmonSendReply(void *reply, u32 replyLen, u32 replyType);
+
+int __rmonListThreads(KKHdrLT_ *req) {
+    register KKObjectRequestLT_ *request = (KKObjectRequestLT_ *)req;
+    register KKObjsEventLT_ *reply = (KKObjsEventLT_ *)D_800D1250_main;
+
+    reply->object = (request->object == -1) ? 1002 : request->object;
+    if (req->method == 1) {
+        reply->number = 1;
+        reply->objects[0] = 1000;
+    } else {
+        register RmonThread_ *tptr = func_80086C30_main();
+
+        reply->number = 0;
+        while (tptr->priority != -1) {
+            if (tptr->id != 0) {
+                reply->objects[reply->number] = tptr->id;
+                reply->number++;
+            }
+            tptr = tptr->tlnext;
+        }
+    }
+    reply->header.code = request->header.code;
+    reply->header.error = 0;
+    __rmonSendReply(&reply->header, sizeof(*reply) + sizeof(reply->objects[0]) * (reply->number - 1), 1);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonGetThreadStatus);
 
