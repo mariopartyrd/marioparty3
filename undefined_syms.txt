@@ -21,3 +21,4 @@ D_8010BF84_silly_screws = 0x8010BF84;
 
 viThreadStack = 0x800C3B60;
 rmonIOStack = 0x800C4EF0;
+nnScAudioStackEnd = 0x800BC6D0;

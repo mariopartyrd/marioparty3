@@ -9,13 +9,77 @@ void InitSchedulerEvent(void) {
     osSetEventMesg(OS_EVENT_PRENMI, &D_800BBAC8_main, (OSMesg)0x29D);
 }
 
-INCLUDE_ASM("asm/nonmatchings/nnsched", InitScheduler);
-
 typedef struct SchedClient {
     /* 0x00 */ struct SchedClient *next;
     /* 0x04 */ OSMesgQueue *mq;
     /* 0x08 */ s32 mask;
 } SchedClient;
+
+typedef struct ScTask {
+    /* 0x00 */ OSTask list;
+    /* 0x40 */ OSMesgQueue *msgQ;
+    /* 0x44 */ OSMesg msg;
+} ScTask;
+
+extern s32 D_800D2094_main;
+extern u32 D_800CE210_main;
+extern u32 D_800CE2C8_main;
+extern SchedClient *D_800BBAC0_main;
+extern ScTask *D_800BCC80_main;
+extern ScTask *D_800BCC84_main;
+extern s32 D_800BCC88_main;
+extern s32 D_800BCCB0_main;
+extern OSMesgQueue D_800BBB00_main;
+extern OSMesg D_800BBB18_main[];
+extern OSMesgQueue D_800BBB38_main;
+extern OSMesg D_800BBB50_main[];
+extern OSMesgQueue D_800CC3C0_main;
+extern OSMesg D_800BCC90_main[];
+extern OSMesgQueue D_800BCCB8_main;
+extern OSMesg D_800BCCD0_main[];
+extern OSMesgQueue D_800CC3A0_main;
+extern OSMesg D_800BCCD8_main[];
+extern OSViMode D_800A2E00_main[];
+extern OSThread D_800BBB70_main;
+extern OSThread D_800BC120_main;
+extern OSThread D_800BC6D0_main;
+extern s32 _osPreNMI;
+extern u8 nnScAudioStackEnd[];
+void EventHandler(void);
+void ScExecuteAudio(void);
+void ScExecuteGraphics(void);
+
+void InitScheduler(u8 mode, u8 retrace) {
+    D_800CE2C8_main = retrace;
+    D_800CCF2C_main = 0;
+    D_800CE210_main = 0;
+    D_800D2094_main = 0;
+    D_800BBAC0_main = NULL;
+    D_800BCC80_main = NULL;
+    D_800BCC84_main = NULL;
+    D_800BCC88_main = 0;
+    D_800BCCB0_main = 0;
+    osCreateViManager(OS_PRIORITY_VIMGR);
+    osViSetMode(&D_800A2E00_main[mode]);
+    osViSetYScale(1.0f);
+    osViBlack(1);
+    osCreateMesgQueue(&D_800BBB00_main, D_800BBB18_main, 8);
+    osCreateMesgQueue(&D_800BBB38_main, D_800BBB50_main, 8);
+    osCreateMesgQueue(&D_800CC3C0_main, D_800BCC90_main, 8);
+    osCreateMesgQueue(&D_800BCCB8_main, D_800BCCD0_main, 1);
+    osCreateMesgQueue(&D_800CC3A0_main, D_800BCCD8_main, 8);
+    osViSetEvent(&D_800BBAC8_main, (OSMesg)0x29A, retrace);
+    osSetEventMesg(OS_EVENT_SP, &D_800BBB00_main, (OSMesg)0x29B);
+    osSetEventMesg(OS_EVENT_DP, &D_800BBB38_main, (OSMesg)0x29C);
+    osCreateThread(&D_800BBB70_main, 0x13, (void (*)(void *))EventHandler, NULL, &D_800BC120_main, 0x78);
+    osStartThread(&D_800BBB70_main);
+    while (_osPreNMI != 0) {
+    }
+    osCreateThread(&D_800BC120_main, 0x12, (void (*)(void *))ScExecuteAudio, NULL, nnScAudioStackEnd, 0x6F);
+    osStartThread(&D_800BC120_main);
+    osCreateThread(&D_800BC6D0_main, 0x11, (void (*)(void *))ScExecuteGraphics, NULL, &D_800BCC80_main, 0x65);
+    osStartThread(&D_800BC6D0_main);
+}
 
 extern SchedClient *D_800BBAC0_main;
 
@@ -100,12 +164,6 @@ void EventHandler(void) {
         }
     }
 }
-
-typedef struct ScTask {
-    /* 0x00 */ OSTask list;
-    /* 0x40 */ OSMesgQueue *msgQ;
-    /* 0x44 */ OSMesg msg;
-} ScTask;
 
 extern OSMesgQueue D_800BBB00_main;
 extern ScTask *D_800BCC80_main;
