@@ -96,8 +96,8 @@ void func_800142A0_main(s32 arg0) {
 
 extern u8 D_800D2008_main;
 extern void *D_800CC080_main[];
-extern void *D_800CDD54_main;
-extern void *D_800D1F30_main;
+extern Vtx *D_800CDD54_main;
+extern Gfx *D_800D1F30_main;
 
 void func_800143F0_main(void) {
     if (D_800A0620_main != 0) {
@@ -106,13 +106,41 @@ void func_800143F0_main(void) {
     }
 }
 
+typedef struct UnkStruct_800D408C_Frame {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ u8 unk4;
+    /* 0x05 */ u8 unk5;
+    /* 0x06 */ u8 unk6;
+    /* 0x07 */ char unk7;
+} UnkStruct_800D408C_Frame; // size: 0x8
+
+typedef struct UnkStruct_800D408C_Entry {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ UnkStruct_800D408C_Frame *unk4;
+} UnkStruct_800D408C_Entry; // size: 0x8
+
+typedef struct UnkStruct_800D408C_Tex {
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ u16 unk6;
+    /* 0x08 */ u16 unk8;
+    /* 0x0C */ void *unkC;
+    /* 0x10 */ void *unk10;
+} UnkStruct_800D408C_Tex; // size: 0x14
+
 typedef struct UnkStruct_800D408C {
-    /* 0x00 */ char unk00[8];
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
     /* 0x08 */ u16 unk08;
     /* 0x0A */ char unk0A[2];
-    /* 0x0C */ void *unk0C;
-    /* 0x10 */ void *unk10;
-    /* 0x14 */ char unk14[4];
+    /* 0x0C */ UnkStruct_800D408C_Tex *unk0C;
+    /* 0x10 */ UnkStruct_800D408C_Entry *unk10;
+    /* 0x14 */ void *unk14;
 } UnkStruct_800D408C; // size: 0x18
 
 extern UnkStruct_800D408C *D_800D408C_main;
@@ -233,7 +261,213 @@ void func_800149D0_main(s16 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/14EA0", func_80014A3C_main);
+extern s16 D_800A0624_main[];
+extern s8 HmfPauseF;
+#define HMFSPR_TEX_MASK(n) ((n) < 3 ? 1 : (n) < 5 ? 2 : (n) < 9 ? 3 : (n) < 17 ? 4 : (n) < 33 ? 5 : (n) < 65 ? 6 : (n) < 129 ? 7 : (n) < 257 ? 8 : 9)
+
+void func_80014A3C_main(s32 steps) {
+    s16 i;
+    s16 j;
+    UnkStruct_800CBB60 *p;
+    HmfData *hmf;
+    UnkStruct_800D408C *anim;
+    UnkStruct_800D408C_Entry *entry;
+    UnkStruct_800D408C_Tex *tex;
+    u8 *key;
+    u16 end;
+    u8 *prev;
+    s16 num;
+    s16 den;
+    f32 t;
+    s16 w;
+    s16 h;
+    s16 x;
+    s16 y;
+    s16 nh;
+
+    if (D_800A0620_main == 0) {
+        return;
+    }
+    for (i = 0; i < D_800CDD4E_main; i++) {
+        if (D_800CBB60_main[i].unk00 == -1) {
+            continue;
+        }
+        p = &D_800CBB60_main[i];
+        if (HmfModelData[p->unk00].unk18 & 4) {
+            continue;
+        }
+        if (p->unk02 == 0xFFFF) {
+            continue;
+        }
+        if (p->unk10 & 0x80) {
+            func_8001C258_main(p->unk00, 4, 4);
+            p->unk10 &= 0xFF7F;
+            continue;
+        }
+        hmf = HmfModelData[p->unk00].hmf;
+        *hmf->unk3C->unk00 = D_800D1F30_main;
+        anim = &D_800D408C_main[p->unk02];
+        entry = &anim->unk10[p->unk06];
+        gDPSetCycleType(D_800D1F30_main++, G_CYC_1CYCLE);
+        if (p->unk10 & 0x40) {
+            if (p->unk20 != 0) {
+                key = (u8 *)p->unk20;
+                for (; *key != 0xFF; key += 5) {
+                    if (p->unk0A < *key) {
+                        break;
+                    }
+                }
+                if (*key == 0xFF) {
+                    end = entry->unk2;
+                } else {
+                    end = *key;
+                }
+                prev = key - 5;
+                num = p->unk0A - prev[0];
+                den = end - prev[0];
+                t = (f32)num / (f32)den;
+                p->unk13 = prev[1] + (key[1] - prev[1]) * t;
+                p->unk14 = prev[2] + (key[2] - prev[2]) * t;
+                p->unk15 = prev[3] + (key[3] - prev[3]) * t;
+                p->unk12 = prev[4] + (key[4] - prev[4]) * t;
+            } else {
+                t = (f32)p->unk0A / (f32)entry->unk2;
+                p->unk13 = p->unk16 + (p->unk1A - p->unk16) * t;
+                p->unk14 = p->unk17 + (p->unk1B - p->unk17) * t;
+                p->unk15 = p->unk18 + (p->unk1C - p->unk18) * t;
+                p->unk12 = p->unk19 + (p->unk1D - p->unk19) * t;
+            }
+        }
+        if (anim->unk04 == 0) {
+            if (anim->unk06 & 0x8000) {
+                gDPSetCombine(D_800D1F30_main++, 0xFF97FF, 0xFF2DFEFF);
+            } else {
+                gDPSetCombine(D_800D1F30_main++, 0x119623, 0xFF2FFFFF);
+            }
+            hmf->unk60->unk50 |= 0x10000;
+            if (p->unk10 & 0x100) {
+                gDPSetRenderMode(D_800D1F30_main++, 0x5041C8, 0);
+            } else {
+                gDPSetRenderMode(D_800D1F30_main++, 0x5049D8, 0);
+            }
+            gDPSetAlphaCompare(D_800D1F30_main++, G_AC_THRESHOLD);
+            gDPSetBlendColor(D_800D1F30_main++, 0, 0, 0, 1);
+            gDPSetPrimColor(D_800D1F30_main++, 0, 0, p->unk13, p->unk14, p->unk15, p->unk12);
+        } else if (p->unk12 == 0xFF) {
+            if (p->unk10 & 0x100) {
+                gDPSetRenderMode(D_800D1F30_main++, 0x553048, 0);
+            } else {
+                gDPSetRenderMode(D_800D1F30_main++, 0x553078, 0);
+            }
+            gDPSetCombine(D_800D1F30_main++, 0xFFFFFF, 0xFFFCF279);
+        } else {
+            hmf->unk60->unk50 |= 0x10000;
+            gDPSetAlphaCompare(D_800D1F30_main++, G_AC_THRESHOLD);
+            gDPSetBlendColor(D_800D1F30_main++, 0, 0, 0, 1);
+            gDPSetPrimColor(D_800D1F30_main++, 0, 0, 0, 0, 0, p->unk12);
+            if (p->unk10 & 0x100) {
+                gDPSetRenderMode(D_800D1F30_main++, 0x5041C8, 0);
+            } else {
+                gDPSetRenderMode(D_800D1F30_main++, 0x5049D8, 0);
+            }
+            gDPSetCombine(D_800D1F30_main++, 0x121624, 0xFF2FFFFF);
+        }
+        gDPSetTextureFilter(D_800D1F30_main++, D_800A0624_main[(p->unk10 & 0x18) >> 3]);
+        gSPClearGeometryMode(D_800D1F30_main++, G_LIGHTING | G_CULL_BACK);
+        gSPSetGeometryMode(D_800D1F30_main++, G_ZBUFFER);
+        tex = &anim->unk0C[entry->unk4[p->unk04].unk0];
+        w = tex->unk0;
+        h = tex->unk2;
+        if (anim->unk04 == 0) {
+            gDPSetTextureLUT(D_800D1F30_main++, G_TT_NONE);
+            if (anim->unk06 & 0x8000) {
+                gDPLoadTextureBlock_4b(D_800D1F30_main++, tex->unk10, G_IM_FMT_I, w, h, 0, G_TX_CLAMP,
+                                       G_TX_CLAMP, HMFSPR_TEX_MASK((s16)tex->unk0),
+                                       HMFSPR_TEX_MASK((s16)tex->unk2), G_TX_NOLOD, G_TX_NOLOD);
+            } else {
+                gDPLoadTextureBlock(D_800D1F30_main++, tex->unk10, G_IM_FMT_IA, G_IM_SIZ_8b, w, h, 0,
+                                    G_TX_CLAMP, G_TX_CLAMP,
+                                    HMFSPR_TEX_MASK((s16)tex->unk0), HMFSPR_TEX_MASK((s16)tex->unk2), G_TX_NOLOD,
+                                    G_TX_NOLOD);
+            }
+        } else {
+            gDPSetTextureLUT(D_800D1F30_main++, G_TT_RGBA16);
+            if (anim->unk04 < 17) {
+                gDPLoadTLUT_pal16(D_800D1F30_main++, 0, anim->unk14);
+                gDPLoadTextureBlock_4b(D_800D1F30_main++, tex->unk10, G_IM_FMT_CI, w, h, 0, G_TX_CLAMP,
+                                       G_TX_CLAMP, HMFSPR_TEX_MASK((s16)tex->unk0),
+                                       HMFSPR_TEX_MASK((s16)tex->unk2), G_TX_NOLOD, G_TX_NOLOD);
+            } else {
+                gDPLoadTLUT_pal256(D_800D1F30_main++, anim->unk14);
+                gDPLoadTextureBlock(D_800D1F30_main++, tex->unk10, G_IM_FMT_CI, G_IM_SIZ_8b, w, h, 0,
+                                    G_TX_CLAMP, G_TX_CLAMP,
+                                    HMFSPR_TEX_MASK((s16)tex->unk0), HMFSPR_TEX_MASK((s16)tex->unk2), G_TX_NOLOD,
+                                    G_TX_NOLOD);
+            }
+        }
+        gSPVertex(D_800D1F30_main++, osVirtualToPhysical(D_800CDD54_main), 4, 0);
+        gSP1Quadrangle(D_800D1F30_main++, 0, 1, 2, 3, 0);
+        nh = -h;
+        x = -tex->unk4;
+        y = tex->unk6;
+        D_800CDD54_main->v.ob[0] = x;
+        D_800CDD54_main->v.ob[1] = y;
+        D_800CDD54_main->v.ob[2] = 0;
+        D_800CDD54_main->n.n[0] = D_800CDD54_main->n.n[1] = D_800CDD54_main->n.n[2] = -1;
+        D_800CDD54_main->v.tc[0] = 0;
+        D_800CDD54_main->v.tc[1] = 0;
+        D_800CDD54_main->n.a = 255;
+        D_800CDD54_main++;
+        D_800CDD54_main->v.ob[0] = x;
+        D_800CDD54_main->v.ob[1] = nh + y;
+        D_800CDD54_main->v.ob[2] = 0;
+        D_800CDD54_main->n.n[0] = D_800CDD54_main->n.n[1] = D_800CDD54_main->n.n[2] = -1;
+        D_800CDD54_main->v.tc[0] = 0;
+        D_800CDD54_main->v.tc[1] = (-nh - 1) << 5;
+        D_800CDD54_main->n.a = 255;
+        D_800CDD54_main++;
+        D_800CDD54_main->v.ob[0] = w + x;
+        D_800CDD54_main->v.ob[1] = nh + y;
+        D_800CDD54_main->v.ob[2] = 0;
+        D_800CDD54_main->n.n[0] = D_800CDD54_main->n.n[1] = D_800CDD54_main->n.n[2] = -1;
+        D_800CDD54_main->v.tc[0] = (w - 1) << 5;
+        D_800CDD54_main->v.tc[1] = (-nh - 1) << 5;
+        D_800CDD54_main->n.a = 255;
+        D_800CDD54_main++;
+        D_800CDD54_main->v.ob[0] = w + x;
+        D_800CDD54_main->v.ob[1] = y;
+        D_800CDD54_main->v.ob[2] = 0;
+        D_800CDD54_main->n.n[0] = D_800CDD54_main->n.n[1] = D_800CDD54_main->n.n[2] = -1;
+        D_800CDD54_main->v.tc[0] = (w - 1) << 5;
+        D_800CDD54_main->v.tc[1] = 0;
+        D_800CDD54_main->n.a = 255;
+        D_800CDD54_main++;
+        gSPEndDisplayList(D_800D1F30_main++);
+        if (!(p->unk10 & 1) && (HmfPauseF == 0 || (HmfModelData[p->unk00].unk18 & 0x8000))) {
+            for (j = 0; j < steps; j++) {
+                p->unk08++;
+                p->unk0A++;
+                if (p->unk08 >= entry->unk4[p->unk04].unk2) {
+                    p->unk04++;
+                    p->unk08 = 0;
+                    if (entry->unk0 <= p->unk04) {
+                        if (p->unk10 & 4) {
+                            p->unk10 |= 0x80;
+                        }
+                        if ((p->unk10 & 2) || entry->unk4[p->unk04 - 1].unk2 != -1) {
+                            p->unk04--;
+                            p->unk0A--;
+                            break;
+                        }
+                        p->unk04 = 0;
+                        p->unk0A = 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
 
 void func_80016638_main(s32 arg0) {
     if (D_800A0620_main != 0) {
