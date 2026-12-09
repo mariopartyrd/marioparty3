@@ -1,4 +1,5 @@
 #include "common.h"
+#include "overlays/minigame.h"
 
 extern s16 D_800CDD6A_main;
 extern u8 D_800D1FF0_main;
@@ -79,7 +80,48 @@ typedef struct SlotSynchBuffer {
 } SlotSynchBuffer; // sizeof 0xC
 extern SlotSynchBuffer D_8010DF70_slot_synch;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
+extern omObjData *D_8010DF40_slot_synch;
+extern s32 D_8010DF48_slot_synch;
+extern s32 D_8010DF4C_slot_synch;
+extern s32 D_8010DF50_slot_synch;
+extern s32 D_8010DF54_slot_synch;
+extern s32 D_8010DF58_slot_synch;
+extern s16 D_8010DF64_slot_synch;
+extern void *D_8010DF8C_slot_synch;
+extern D_80111B50_vine_with_me_Struct D_8010DFF8_slot_synch;
+void func_80105B98_slot_synch(omObjData *obj);
+
+void func_801059A0_slot_synch(void) {
+    s32 camIndex;
+
+    Hu3DAnimInit(50);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    func_800142A0_main(0x40);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -56.0f, 50.0f, 56.0f);
+    func_8000B5F0_main(1);
+    camIndex = func_8000B638_main();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 30.0f, 80.0f, 4000.0f);
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    D_800EC1B8_minigame = 0;
+    D_8010DF50_slot_synch = 900;
+    D_8010DF4C_slot_synch = 0;
+    D_8010DF48_slot_synch = 0;
+    D_8010DF54_slot_synch = 0;
+    D_8010DF58_slot_synch = 0;
+    D_8010DF64_slot_synch = -1;
+    D_8010DF8C_slot_synch = HuMemAllocTag(0x40, 31000);
+    D_8010DF40_slot_synch = omAddObj(0x20, 0, 0, -1, func_80105B98_slot_synch);
+    memset(&D_8010DFF8_slot_synch, 0, 0x28);
+    D_8010DFF8_slot_synch.unk01 = 4;
+    func_800E5EA0_minigame(&D_8010DFF8_slot_synch);
+}
 
 void func_80105B98_slot_synch(omObjData *obj) {
     obj->func = func_80105C08_slot_synch;
