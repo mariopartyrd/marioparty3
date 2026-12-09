@@ -475,7 +475,9 @@ void opMotionSpeedSet(s32 arg0, f32 speed) {
     func_8001C92C_main(D_80115630_opening[arg0].unk_00, speed);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionTimeSet);
+void opMotionTimeSet(s32 index, u32 frame) {
+    func_8001C6A8_main(D_80115630_opening[index].unk_00, frame);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionEndWait);
 
