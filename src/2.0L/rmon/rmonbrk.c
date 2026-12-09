@@ -41,7 +41,35 @@ void __rmonGetExceptionStatus(KKStatusEvent_ *reply) {
     reply->length = sizeof(*reply);
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonbrk", __rmonHitBreak);
+extern u32 *D_800C93D0_main;
+extern u32 D_800C93D4_main;
+extern u32 *D_800C9450_main;
+extern u32 D_800C9454_main;
+
+void __rmonHitBreak(void) {
+    u32 inst;
+
+    if (D_800C93D0_main != NULL) {
+        inst = *D_800C93D0_main;
+        if ((inst & 0xFC00003F) == 0xD) {
+            *D_800C93D0_main = D_800C93D4_main;
+            osWritebackDCache(D_800C93D0_main, 4);
+            osInvalICache(D_800C93D0_main, 4);
+        }
+        D_800C93D0_main = NULL;
+    }
+    if (D_800C9450_main != NULL) {
+        inst = *D_800C9450_main;
+        if ((inst & 0xFC00003F) == 0xD) {
+            *D_800C9450_main = D_800C9454_main;
+            osWritebackDCache(D_800C9450_main, 4);
+            osInvalICache(D_800C9450_main, 4);
+        }
+        D_800C9450_main = NULL;
+    }
+    __rmonStopUserThreads(0);
+    rmonFindFaultedThreads();
+}
 
 u32 __rmonReadWordAt(u32 *addr);
 void __rmonWriteWordTo(u32 *addr, u32 val);
