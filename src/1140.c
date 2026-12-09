@@ -1040,7 +1040,7 @@ typedef struct UnkSeqInitCfg {
 } UnkSeqInitCfg;
 
 void func_8006BDF0_main(ALSeqPlayer *seqp, ALSeqpConfig *config);
-void func_800025CC_main(void);
+ALMicroTime func_800025CC_main(void **oscState, f32 *initVal, u8 type, u8 rate, u8 depth, u8 delay);
 ALMicroTime func_80002A28_main(void *oscState, f32 *updateVal);
 void func_800032B4_main(UnkSeqNode *node);
 
@@ -1257,8 +1257,6 @@ void func_800025C0_main(void) {
     D_800A97B8_main = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800025CC_main);
-
 typedef struct UnkOsc2A28 {
     /* 0x00 */ char unk00[4];
     /* 0x04 */ u8 type;
@@ -1280,6 +1278,158 @@ typedef struct UnkOsc2A28 {
         s32 i;
     } b;
 } UnkOsc2A28;
+
+f32 func_800032CC_main(u8 arg0);
+
+ALMicroTime func_800025CC_main(void **oscState, f32 *initVal, u8 type, u8 rate, u8 depth, u8 delay) {
+    UnkSeqNode *node;
+    UnkOsc2A28 *osc;
+    ALMicroTime deltaTime = 0;
+    s32 cents;
+
+    node = D_800A97B8_main->unk10;
+    if (node != NULL) {
+        osc = (UnkOsc2A28 *)node;
+        D_800A97B8_main->unk10 = node->next;
+        osc->type = type;
+        *oscState = osc;
+        deltaTime = delay << 14;
+        switch (type) {
+            case 1:
+                osc->count = 0;
+                osc->period = 259 - rate;
+                osc->a.b.depth = depth >> 1;
+                osc->a.b.center = 127 - osc->a.b.depth;
+                *initVal = osc->a.b.center;
+                break;
+            case 2:
+                osc->count = osc->period = 256 - rate;
+                osc->phase = 0;
+                osc->a.b.alt = 127 - depth;
+                osc->a.b.depth = osc->a.b.center = 127;
+                *initVal = 127.0f;
+                break;
+            case 3:
+                osc->period = 256 - rate;
+                osc->count = 0;
+                osc->a.b.center = depth;
+                osc->a.b.depth = 127;
+                *initVal = 127.0f;
+                break;
+            case 4:
+                osc->period = 256 - rate;
+                osc->count = 0;
+                osc->a.b.center = depth;
+                osc->a.b.depth = 127 - depth;
+                *initVal = osc->a.b.depth;
+                break;
+            case 5:
+                osc->count = 0;
+                osc->period = (259 - rate) / 4;
+                osc->a.b.depth = depth >> 1;
+                osc->a.b.center = 127 - osc->a.b.depth;
+                osc->phase = 0;
+                *initVal = osc->a.b.center;
+                break;
+            case 6:
+            case 7:
+                osc->count = 0;
+                osc->period = 259 - rate;
+                osc->a.b.depth = depth >> 1;
+                osc->a.b.center = 127;
+                *initVal = 127.0f;
+                break;
+            case 8:
+            case 9:
+                osc->count = 0;
+                osc->period = (259 - rate) / 4;
+                osc->a.b.depth = depth >> 1;
+                osc->a.b.center = 127;
+                osc->phase = 0;
+                *initVal = osc->a.b.center;
+                break;
+            case 0x80:
+            case 0x8A:
+                osc->a.f = func_800032CC_main(depth);
+                osc->count = 0;
+                osc->period = 259 - rate;
+                *initVal = 1.0f;
+                break;
+            case 0x81:
+                osc->count = osc->period = 256 - rate;
+                osc->phase = 0;
+                cents = func_800032CC_main(depth);
+                osc->a.f = alCents2Ratio(-cents);
+                *initVal = osc->b.f = alCents2Ratio(cents);
+                break;
+            case 0x82:
+                osc->count = osc->period = 256 - rate;
+                cents = func_800032CC_main(depth);
+                osc->a.i = cents;
+                osc->b.i = cents * 2;
+                *initVal = alCents2Ratio(osc->a.i);
+                break;
+            case 0x83:
+                osc->count = osc->period = 256 - rate;
+                cents = func_800032CC_main(depth);
+                osc->a.i = -cents;
+                osc->b.i = cents * 2;
+                *initVal = alCents2Ratio(osc->a.i);
+                break;
+            case 0x84:
+                osc->a.f = func_800032CC_main(depth);
+                osc->phase = 0;
+                osc->count = 0;
+                osc->period = (259 - rate) / 4;
+                *initVal = 1.0f;
+                break;
+            case 0x85:
+                osc->count = osc->period = 256 - rate;
+                osc->phase = 0;
+                cents = func_800032CC_main(depth);
+                osc->a.f = alCents2Ratio(-cents);
+                osc->b.f = alCents2Ratio(cents);
+                *initVal = 1.0f;
+                break;
+            case 0x86:
+                osc->count = osc->period = 256 - rate;
+                osc->phase = 1;
+                cents = func_800032CC_main(depth);
+                osc->a.f = alCents2Ratio(-cents);
+                osc->b.f = alCents2Ratio(cents);
+                *initVal = 1.0f;
+                break;
+            case 0x87:
+                osc->period = 256 - rate;
+                osc->count = 0;
+                cents = func_800032CC_main(depth);
+                osc->a.i = cents;
+                osc->b.i = cents * 2;
+                *initVal = 1.0f;
+                break;
+            case 0x88:
+                osc->period = 256 - rate;
+                osc->count = 0;
+                cents = func_800032CC_main(depth);
+                osc->a.i = -cents;
+                osc->b.i = cents * 2;
+                *initVal = 1.0f;
+                break;
+            case 0x89:
+                osc->a.f = func_800032CC_main(depth);
+                osc->phase = 2;
+                osc->count = 0;
+                osc->period = (259 - rate) / 4;
+                *initVal = 1.0f;
+                break;
+            default:
+                deltaTime = 0xFF << 14;
+                break;
+        }
+    }
+    return deltaTime;
+}
+
 
 f32 sinf(f32);
 
