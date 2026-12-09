@@ -197,4 +197,29 @@ s32 func_8006BCE8_main(s32 micros) {
     return func_8006BC98_main(micros) & ~0xF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BD3C_main);
+s32 func_8006BD3C_main(ALPlayer **client) {
+    s32 pDelta = 0x7FFFFFFF;
+    s32 d;
+
+    *client = NULL;
+    if (n_syn->sndp != NULL) {
+        d = n_syn->sndp->samplesLeft - n_syn->curSamples;
+        if (d < pDelta) {
+            *client = n_syn->sndp;
+            pDelta = d;
+        }
+    }
+    if (n_syn->seqp1 != NULL) {
+        d = n_syn->seqp1->samplesLeft - n_syn->curSamples;
+        if (d < pDelta) {
+            *client = n_syn->seqp1;
+            pDelta = d;
+        }
+    }
+    if (n_syn->seqp2 != NULL) {
+        if (n_syn->seqp2->samplesLeft - n_syn->curSamples < pDelta) {
+            *client = n_syn->seqp2;
+        }
+    }
+    return (*client)->samplesLeft;
+}
