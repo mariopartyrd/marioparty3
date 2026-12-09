@@ -244,10 +244,12 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_30_eye_sore/270EF0.c.o \
 	build/src/overlays/ovl_26_cheep_cheep_chase/225740.c.o \
 	build/src/overlays/mgresultdealer/4EC1B0.c.o \
+	build/src/overlays/mgresultdealer/4EDCB0.c.o \
 	build/src/overlays/ovl_27_pipe_cleaners/22E100.c.o \
 	build/src/overlays/ovl_22_curtain_call/20BFA0.c.o \
 	build/src/overlays/msetup/501C00.c.o \
 	build/src/overlays/mgresultboard/4E9120.c.o \
+	build/src/overlays/mgresultboard/4EB420.c.o \
 	build/src/overlays/mgresultbattle/4F3780.c.o \
 	build/src/overlays/ovl_20_the_beat_goes_on/1FE4D0.c.o \
 	build/src/overlays/ovl_04_boulder_ball/12DD30.c.o \
@@ -336,6 +338,7 @@ NOP_OBJECTS := \
 	build/src/overlays/w02/335610.c.o \
 	build/src/overlays/msetup/506F20.c.o \
 	build/src/overlays/opening/523FD0.c.o \
+	build/src/overlays/opening/524820.c.o \
 	build/src/overlays/opdueltutorial/464360.c.o \
 	build/src/overlays/opduel/460790.c.o \
 	build/src/overlays/opboardtutorial/3CDEC0.c.o \
