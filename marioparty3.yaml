@@ -530,6 +530,7 @@ segments:
       - [0xA9300, rodata] #nan?
       - [0xA9310, .rodata, 2.0L/libc/xprintf]
       - [0xA9490, .rodata, 2.0L/libc/xldtob]
+      - [0xA94F8, rodata] # zero padding after xldtob rodata
       - [0xA9500, .rodata, 2.0L/rmon/rmonmem]
       - [0xA9510, .rodata, 2.0L/rmon/rmonbrk]
       - [0xA9570, .rodata, libkmc/fmod]
