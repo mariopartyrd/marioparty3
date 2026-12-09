@@ -1,4 +1,83 @@
 #include "common.h"
+typedef struct MgBoardPos {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+} MgBoardPos;
+
+typedef struct MgBoardSprDef {
+    /* 0x00 */ s32 file;
+    /* 0x04 */ MgBoardPos pos;
+} MgBoardSprDef;
+
+typedef struct MgBoardSpr {
+    /* 0x00 */ MgBoardPos pos;
+    /* 0x04 */ s16 spr;
+    /* 0x06 */ s16 maxAlpha;
+    /* 0x08 */ s16 fade;
+    /* 0x0A */ s16 unk0A;
+} MgBoardSpr; // sizeof 0xC
+
+typedef struct MgBoardWinDef {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ s16 w;
+    /* 0x06 */ s16 h;
+} MgBoardWinDef;
+
+typedef struct MgBoardParam {
+    /* 0x00 */ s16 mode;
+    /* 0x02 */ s16 index;
+    /* 0x04 */ s16 state;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 x;
+    /* 0x0A */ s16 y;
+} MgBoardParam;
+
+typedef struct MgBoardWork {
+    /* 0x000 */ MgBoardParam *param;
+    /* 0x004 */ MgBoardSpr spr[23];
+    /* 0x118 */ s16 unk118;
+    /* 0x11A */ s16 win[6];
+    /* 0x126 */ s16 winFade[6];
+    /* 0x132 */ s16 grp;
+    /* 0x134 */ s16 spr2[4];
+    /* 0x13C */ s16 grp2;
+    /* 0x13E */ s16 spr3;
+    /* 0x140 */ s16 grp2Fade;
+} MgBoardWork; // sizeof 0x144
+
+extern MgBoardSprDef D_800EB950_minigame[15];
+extern s32 D_800EB9C8_minigame[];
+extern s32 D_800EB9E4_minigame[];
+extern s32 D_800EB9FC_minigame[];
+extern s32 D_800EBA14_minigame[];
+extern s32 D_800EBA24_minigame[];
+extern u8 D_800EBA40_minigame[];
+extern u8 D_800EBA4C_minigame[];
+extern u8 D_800EBA58_minigame[][3];
+extern MgBoardWinDef D_800EBA70_minigame[];
+extern u8 D_800EBAF4_minigame[];
+extern s16 D_800D6B62_main;
+
+void func_800E7930_minigame(s16, s16, s16, s16, s16, s16);
+void func_800E7E08_minigame(s16, MgBoardWork *);
+s16 func_800E905C_minigame(s16);
+void func_8005BF70_main(s16, s16);
+
+typedef struct {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
+} func_800E8FE4_minigame_Work;
+
+typedef struct MinigamePrcWork {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s16 state;
+} MinigamePrcWork;
+
+typedef struct MinigameE8F78Data {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 state;
+} MinigameE8F78Data;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7930_minigame);
 
@@ -8,17 +87,438 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7BCC_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7E08_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7F60_minigame);
+void func_800E7F60_minigame(void) {
+    s16 col[3];
+    s16 step[3];
+    s32 mess[4];
+    MgBoardParam *param;
+    s16 *colWin;
+    u8 *tblStart;
+    u8 *tbl;
+    s16 grp;
+    s16 prevState;
+    s16 shown;
+    s16 waitFade;
+    s16 speed1;
+    s16 alpha2;
+    s16 hasKind;
+    u16 period;
+    s16 counter;
+    s16 colAnim;
+    s16 page;
+    s16 shownPage;
+    s16 pageChange;
+    s16 kind;
+    MgBoardWork *work;
+    MgBoardSprDef *def;
+    MgBoardSpr *e;
+    s16 *p;
+    s16 *win;
+    s32 i;
+    s16 j;
+    s16 prio;
+    s16 spr;
+    s16 x;
+    s16 tx;
+    s16 y;
+    s16 alpha1;
+    s16 speed2;
+    s32 done;
+    s16 tp;
+
+    param = HuPrcCurrentGet()->user_data;
+    work = HuMemAllocTag(sizeof(MgBoardWork), 0x7918);
+    memset(work, 0, sizeof(MgBoardWork));
+    work->param = param;
+    page = 0;
+    shownPage = 0;
+    for (e = work->spr, i = 0; i < 23; i++, e++) {
+        e->spr = -1;
+        e->maxAlpha = 0x100;
+        e->fade = 0;
+        e->unk0A = 0;
+    }
+    work->grp2 = work->spr3 = -1;
+    hasKind = 0;
+    kind = -1;
+    switch (param->mode) {
+        case 0:
+        default:
+            hasKind = 1;
+            kind = func_800E905C_minigame(param->index);
+            mess[0] = 0x6101;
+            mess[2] = D_800EBA14_minigame[GwStory.unk5E[param->index]];
+            mess[3] = D_800EBA24_minigame[kind];
+            work->unk118 = param->index;
+            break;
+        case 1:
+            param->index = GwStory.unk1;
+            hasKind = 1;
+            kind = func_800E905C_minigame(-1);
+            mess[0] = 0x6101;
+            mess[2] = D_800EBA14_minigame[GwStory.unk2];
+            mess[3] = D_800EBA24_minigame[kind];
+            work->unk118 = -1;
+            break;
+        case 2:
+            param->index = GwStory.unk1;
+            mess[0] = 0x6100;
+            mess[2] = D_800EBA14_minigame[GwStory.unk2];
+            work->unk118 = -1;
+            if (GwStory.unk0 == 12) {
+                hasKind = 1;
+                kind = func_800E905C_minigame(-1);
+                page = 2;
+                shownPage = 2;
+                mess[3] = D_800EBA24_minigame[kind];
+            } else {
+                page = D_800EBAF4_minigame[GwStory.unk0];
+                shownPage = page;
+            }
+            break;
+    }
+    mess[1] = D_800EB9FC_minigame[param->index];
+    grp = HuSprGrpCreate(23, 0);
+    for (j = 0, def = D_800EB950_minigame, e = work->spr, i = 0; i < 15U; i++, j++, def++, e++) {
+        prio = 0x4B0;
+        spr = func_8000B838_main(def->file);
+        e->spr = spr;
+        e->pos = def->pos;
+        x = e->pos.x + param->x;
+        y = e->pos.y + param->y;
+        if (i >= 2) {
+            prio = 0x4AF;
+        }
+        func_800E7930_minigame(grp, j, spr, prio, x, y);
+    }
+    HuSprScaleSet(grp, 1, 1.0f, 1.02f);
+    func_80055420_main(grp, 1, 0, 0, 0);
+    func_80055458_main(grp, 1, 0xFF);
+    work->spr[1].maxAlpha = 0xFF;
+    work->grp = grp;
+    spr = func_8000B838_main(D_800EB9E4_minigame[param->index]);
+    work->spr[15].spr = spr;
+    work->spr[15].pos.x = -96;
+    work->spr[15].pos.y = -74;
+    x = work->spr[15].pos.x + param->x;
+    y = param->y - 74;
+    func_800E7930_minigame(grp, 15, spr, 0x4B0, x, y);
+    for (p = work->spr2, i = 0; i < 4; i++, p++) {
+        *p = func_8000B838_main(D_800EB9C8_minigame[i]);
+    }
+    work->grp2 = HuSprGrpCreate(13, 0);
+    work->spr3 = func_8000B838_main(0x15001D);
+    y = param->y - 28;
+    for (i = 0; i < 13; i++) {
+        tx = param->x + (s16)(i * 12 - 24);
+        func_800E7930_minigame(work->grp2, i, work->spr3, 0x4B0, tx, y);
+    }
+    D_800D6B62_main = 400;
+    win = work->win;
+    p = work->winFade;
+    x = param->x;
+    y = param->y;
+    for (i = 0; i < 6U; i++, win++, p++) {
+        *win = func_8005A968_main(x + D_800EBA70_minigame[i].x, y + D_800EBA70_minigame[i].y,
+                                  D_800EBA70_minigame[i].w, D_800EBA70_minigame[i].h, 0, 12);
+        func_8005BDFC_main(*win, 0);
+        func_8005BEE0_main(*win, 0);
+        func_8005C060_main(*win, 2, 0xFF, 0, 0);
+        func_8005C060_main(*win, 4, 0, 0x90, 0);
+        func_8005C060_main(*win, 5, 0, 0xB0, 0xC0);
+        func_8005C060_main(*win, 6, 0xFF, 0xAD, 0);
+        func_8005C154_main(*win, 0x40, 0x40, 0x40);
+        func_8005FBF8_main(*win, 0, 0, 0);
+        func_8005C02C_main(*win, 7);
+        func_8005BF70_main(*win, 0);
+        *p = 0;
+    }
+    win = work->win;
+    func_8005B43C_main(win[0], mess[0], -1, -1);
+    func_8005B43C_main(win[1], mess[1], -1, -1);
+    func_8005B43C_main(win[2], mess[2], -1, -1);
+    work->winFade[0] = work->winFade[1] = work->winFade[2] = 1;
+    if (hasKind) {
+        func_8005B43C_main(win[3], mess[3], -1, -1);
+        work->winFade[3] = 1;
+        func_8005C060_main(win[3], 7, D_800EBA58_minigame[kind][0], D_800EBA58_minigame[kind][1], D_800EBA58_minigame[kind][2]);
+    }
+    func_8005B43C_main(win[5], 0x6111, -1, -1);
+    func_800E7E08_minigame(page, work);
+    prevState = 0;
+    work->grp2Fade = 0;
+    shown = 0;
+    waitFade = 0;
+    pageChange = 0;
+    speed1 = 0;
+    alpha1 = 0;
+    speed2 = 0;
+    alpha2 = 0;
+    colAnim = 0;
+    counter = 0;
+    period = 0;
+    colWin = &work->win[3];
+    do {
+        if ((prevState == 1 || prevState == 2) && work->winFade[0] == 0) {
+            param->state = 0;
+        }
+        if (waitFade != 0) {
+            if (speed1 == 0 && speed2 == 0) {
+                waitFade = 0;
+                param->state = 0;
+            }
+        }
+        if (pageChange != 0) {
+            if (speed1 == 0 && speed2 == 0) {
+                pageChange = 0;
+                func_800E7E08_minigame(page, work);
+                alpha1 = 0;
+                speed1 = 0x33;
+                alpha2 = 0;
+                speed2 = 0x33;
+                waitFade = 1;
+            }
+        } else if (shownPage != page) {
+            alpha1 = 0xFF;
+            speed1 = -0x33;
+            alpha2 = 0xFF;
+            speed2 = -0x33;
+            work->winFade[4] = 1;
+            if (shownPage == 3) {
+                work->winFade[5] = 1;
+                work->grp2Fade = 1;
+            }
+            for (e = work->spr, i = 0; i < 23; i++, e++) {
+                if (e->unk0A > 0) {
+                    e->unk0A = 0;
+                    e->fade = 1;
+                }
+            }
+            shownPage = page;
+            pageChange = 1;
+        }
+        if (prevState != param->state) {
+            e = work->spr;
+            switch (param->state) {
+                case 0:
+                    break;
+                case 1:
+                    if (shown == 0) {
+                        shown = 1;
+                        alpha1 = 0;
+                        speed1 = 0x24;
+                        alpha2 = 0;
+                        e[0].fade = 1;
+                        e[1].fade = 1;
+                        e[15].fade = 1;
+                        speed2 = 0x24;
+                        if (kind == 4) {
+                            colAnim = 1;
+                            tbl = D_800EBA40_minigame;
+                            tblStart = tbl;
+                            period = 6;
+                        } else if (kind == 3) {
+                            colAnim = 1;
+                            tbl = D_800EBA4C_minigame;
+                            tblStart = tbl;
+                            period = 8;
+                        }
+                    }
+                    break;
+                case 2:
+                    if (shown != 0) {
+                        shown = 0;
+                        alpha1 = 0xFF;
+                        speed1 = -0x24;
+                        alpha2 = 0xFF;
+                        speed2 = -0x24;
+                        e[0].fade = 1;
+                        e[1].fade = 1;
+                        e[15].fade = 1;
+                        for (p = work->winFade, i = 0; i < 5; i++, p++) {
+                            *p = 1;
+                        }
+                        if (shownPage == 3) {
+                            work->winFade[5] = 1;
+                            work->grp2Fade = 1;
+                        }
+                        for (e = work->spr, i = 0; i < 23; i++, e++) {
+                            if (e->unk0A > 0) {
+                                e->unk0A = 0;
+                                e->fade = 1;
+                            }
+                        }
+                    }
+                    break;
+                case 3:
+                    page++;
+                    if (page >= 4) {
+                        page = 0;
+                    }
+                    break;
+                case 4:
+                    page--;
+                    if (page < 0) {
+                        page = 3;
+                    }
+                    break;
+                case 0xFF:
+                    break;
+            }
+            prevState = param->state;
+        }
+        if (colAnim != 0) {
+            if (counter != 0) {
+                counter--;
+                col[0] -= step[0];
+                col[1] -= step[1];
+                col[2] -= step[2];
+                func_8005C060_main(*colWin, 7, (u8)col[0], (u8)col[1], (u8)col[2]);
+            } else {
+                col[0] = tbl[0];
+                col[1] = tbl[1];
+                col[2] = tbl[2];
+                func_8005C060_main(*colWin, 7, (u8)col[0], (u8)col[1], (u8)col[2]);
+                tbl += 3;
+                if (tbl[0] == 0 && tbl[1] == 0 && tbl[2] == 0) {
+                    tbl = tblStart;
+                }
+                tp = period;
+                step[0] = (col[0] - tbl[0]) / tp;
+                step[1] = (col[1] - tbl[1]) / tp;
+                step[2] = (col[2] - tbl[2]) / tp;
+                counter = tp - 1;
+            }
+        }
+        if (speed1 != 0) {
+            alpha1 += speed1;
+            done = 0;
+            if (alpha1 >= 0xFF) {
+                speed1 = 0;
+                alpha1 = 0xFF;
+                done = 1;
+            } else if (alpha1 <= 0) {
+                speed1 = 0;
+                alpha1 = 0;
+                done = 1;
+            }
+            for (e = work->spr, i = 0; i < 23; i++, e++) {
+                if (e->fade > 0) {
+                    if (e->fade == 1) {
+                        e->fade = 2;
+                        HuSprAttrReset(grp, i, 0x8000);
+                    }
+                    if ((s16)done) {
+                        e->fade = 0;
+                    }
+                    if (alpha1 == 0) {
+                        HuSprAttrSet(grp, i, 0x8000);
+                    }
+                    if (alpha1 >= e->maxAlpha) {
+                        func_80055458_main(grp, i, e->maxAlpha);
+                    } else {
+                        func_80055458_main(grp, i, alpha1);
+                    }
+                }
+            }
+            if (work->grp2Fade != 0) {
+                if (done) {
+                    work->grp2Fade = 0;
+                }
+                x = work->grp2;
+                for (i = 0; i < 13; i++) {
+                    if (alpha1 == 0) {
+                        HuSprAttrSet(x, i, 0x8000);
+                    }
+                    func_80055458_main(x, i, alpha1);
+                }
+            }
+        }
+        if (speed2 != 0) {
+            alpha2 += speed2;
+            done = 0;
+            if (alpha2 >= 0xFF) {
+                speed2 = 0;
+                alpha2 = 0xFF;
+                done = 1;
+            } else if (alpha2 <= 0) {
+                speed2 = 0;
+                alpha2 = 0;
+                done = 1;
+            }
+            for (win = work->win, p = work->winFade, i = 0; i < 6; i++, win++, p++) {
+                if (*p > 0) {
+                    if ((s16)done) {
+                        *p = 0;
+                    }
+                    func_8005BF70_main(*win, alpha2);
+                }
+            }
+        }
+        HuPrcVSleep();
+    } while (prevState != 0xFF);
+    HuSprGrpKill(grp);
+    for (e = work->spr, i = 0; i < 23U; i++, e++) {
+        if (e->spr >= 0) {
+            HuSprKill(e->spr);
+        }
+    }
+    HuSprGrpKill(work->grp2);
+    HuSprKill(work->spr3);
+    for (p = work->spr2, i = 0; i < 4; i++, p++) {
+        if (*p >= 0) {
+            HuSprKill(*p);
+        }
+    }
+    for (win = work->win, i = 0; i < 6U; i++, win++) {
+        func_8005F364_main(*win);
+    }
+    HuMemFree(work);
+    param->state = 0;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E8EC4_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E8F78_minigame);
+s32 func_800E8F78_minigame(Process *process) {
+    MinigameE8F78Data *data;
+    s32 result;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E8FE4_minigame);
+    if (process == NULL) {
+        return 0;
+    }
+    data = process->user_data;
+    data->state = 0xFF;
+    while (data->state != 0) {
+        HuPrcVSleep();
+    }
+    result = omDelPrcObj(process);
+    HuMemFree(data);
+    return result;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E8FF8_minigame);
+s16 func_800E8FE4_minigame(Process *arg0, s16 arg1) {
+    func_800E8FE4_minigame_Work *work = arg0->user_data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E9004_minigame);
+    work->unk04 = arg1;
+    return arg1;
+}
+
+s16 func_800E8FF8_minigame(Process *arg0) {
+    func_800E8FE4_minigame_Work *work = arg0->user_data;
+
+    return work->unk04;
+}
+
+void func_800E9004_minigame(Process *process, s16 state) {
+    MinigamePrcWork *work = process->user_data;
+
+    while (work->state != state) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E905C_minigame);
 

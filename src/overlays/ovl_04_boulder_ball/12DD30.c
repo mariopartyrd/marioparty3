@@ -1,8 +1,19 @@
 #include "common.h"
 
+typedef struct BoulderBallWork {
+    /* 0x00 */ char unk00[0x40];
+    /* 0x40 */ f32 speed;
+    /* 0x44 */ char unk44[0x34];
+    /* 0x78 */ s32 timer;
+} BoulderBallWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801059A0_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80105E74_boulder_ball);
+void func_80105E74_boulder_ball(void) {
+    if (WipeStatGet() == 0) {
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80105EA0_boulder_ball);
 
@@ -54,7 +65,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80108CF
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80108E5C_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801093B8_boulder_ball);
+void func_801093B8_boulder_ball(omObjData *obj) {
+    BoulderBallWork *work = obj->data;
+
+    work->speed += 0.3f;
+    work->timer++;
+    if (work->speed > 35.0f) {
+        work->speed = 35.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80109410_boulder_ball);
 

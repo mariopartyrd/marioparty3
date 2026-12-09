@@ -1,5 +1,10 @@
 #include "common.h"
 
+typedef struct {
+    /* 0x00 */ char unk00[0x84];
+    /* 0x84 */ s32 unk84[9];
+} func_800D861C_minigame_Struct;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D6B70_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D6E14_minigame);
@@ -34,4 +39,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D83D8_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D853C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D861C_minigame);
+void func_800D861C_minigame(func_800D861C_minigame_Struct *arg0, s32 arg1, s32 arg2) {
+    if (arg1 < ARRAY_COUNT(arg0->unk84)) {
+        arg0->unk84[arg1] = arg2;
+    }
+}

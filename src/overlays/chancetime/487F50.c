@@ -1,8 +1,38 @@
 #include "common.h"
 
+extern s8 D_8010FB81_chancetime;
+extern s32 D_8010FC14_chancetime;
+extern s32 D_8010FC18_chancetime;
+extern s32 D_8010FC10_chancetime;
+extern s8 D_8010FEC8_chancetime;
+extern s8 D_8010FEC9_chancetime;
+extern s32 D_8010FEC4_chancetime;
+extern void (*D_80110084_chancetime)();
+extern s32 D_8010FC1C_chancetime;
+extern s32 D_80110008_chancetime;
+
+void func_8010DFA4_chancetime();
+
+void func_8010D320_chancetime(s32);
+void func_8010E280_chancetime();
+void func_8010F1F8_chancetime();
+
+extern s8 D_80110000_chancetime;
+void func_8010D6A4_chancetime(s32);
+void func_8010E210_chancetime(void);
+
+extern omObjData *D_801100C8_chancetime;
+extern u16 D_8010FE94_chancetime[];
+
+extern s8 D_8010FB80_chancetime;
+extern void (*D_801100CC_chancetime)(void);
+void func_8010C610_chancetime(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010BF80_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010C5F4_chancetime);
+void func_8010C5F4_chancetime(s32 arg0) {
+    func_8010D320_chancetime(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010C610_chancetime);
 
@@ -35,17 +65,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010D6A4_chancet
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010D92C_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DA24_chancetime);
+void func_8010DA24_chancetime(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DAA4_chancetime);
+    D_8010FB80_chancetime = 1;
+    D_8010FB81_chancetime = 0;
+    for (i = 0; i < 3; i++) {
+        func_8000BB54_main(D_8010FE94_chancetime[i]);
+    }
+    func_8000BB54_main(D_8010FE94_chancetime[3]);
+    D_801100CC_chancetime = func_8010C610_chancetime;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DAB0_chancetime);
+s8 func_8010DAA4_chancetime(void) {
+    return D_8010FB81_chancetime;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DB1C_chancetime);
+void func_8010DAB0_chancetime(void) {
+    omObjData *obj = D_801100C8_chancetime;
+    s8 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DB78_chancetime);
+    for (i = 0; i < 3; i++) {
+        func_8001C258_main(obj->model[i + 1], 4, 4);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DB98_chancetime);
+void func_8010DB1C_chancetime(s8 index) {
+    omObjData *obj = D_801100C8_chancetime;
+
+    func_8000BB94_main(D_8010FE94_chancetime[index]);
+    func_8001C258_main(obj->model[index + 1], 4, 0);
+}
+
+void func_8010DB78_chancetime(void) {
+    D_8010FEC4_chancetime = 0;
+    D_8010FEC8_chancetime = 1;
+    D_8010FEC9_chancetime = 0;
+}
+
+void func_8010DB98_chancetime(void) {
+    D_8010FEC8_chancetime = 0;
+    D_8010FEC9_chancetime = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DBB0_chancetime);
 
@@ -55,31 +116,63 @@ void func_8010DF68_chancetime(void) {
 void func_8010DF70_chancetime(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DF78_chancetime);
+void func_8010DF78_chancetime(s8 arg0) {
+    D_8010FC14_chancetime = 0;
+    D_80110008_chancetime = arg0;
+    D_80110084_chancetime = func_8010DFA4_chancetime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010DFA4_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E1E0_chancetime);
+void func_8010E1E0_chancetime(void) {
+    func_8010D6A4_chancetime(D_80110000_chancetime);
+    D_80110084_chancetime = func_8010E210_chancetime;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E210_chancetime);
+void func_8010E210_chancetime(void) {
+    s32 temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E258_chancetime);
+    temp_v0 = D_8010FC1C_chancetime + 1;
+    D_8010FC1C_chancetime = temp_v0;
+    if (temp_v0 >= 0xA) {
+        D_8010FC14_chancetime = 1;
+        D_8010FC1C_chancetime = 0;
+        D_80110084_chancetime = func_8010DF70_chancetime;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E264_chancetime);
+s32 func_8010E258_chancetime(void) {
+    return D_8010FC14_chancetime;
+}
+
+void func_8010E264_chancetime(void) {
+    D_8010FC18_chancetime = 0;
+    D_80110084_chancetime = func_8010E280_chancetime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E280_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E4C4_chancetime);
+s32 func_8010E4C4_chancetime(void) {
+    return D_8010FC18_chancetime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E4D0_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010F1DC_chancetime);
+void func_8010F1DC_chancetime(void) {
+    D_8010FC10_chancetime = 0;
+    D_80110084_chancetime = func_8010F1F8_chancetime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010F1F8_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010F420_chancetime);
+s32 func_8010F420_chancetime(void) {
+    return D_8010FC10_chancetime;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010F42C_chancetime);
+void func_8010F42C_chancetime(void) {
+    D_8010FC10_chancetime = 1;
+    D_80110084_chancetime = func_8010DF70_chancetime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010F44C_chancetime);
 

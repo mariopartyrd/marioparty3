@@ -5,8 +5,8 @@
 #include "types.h"
 
 typedef struct Vec2f {
-/* 0x00 */ f32 x;
-/* 0x04 */ f32 y;
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
 } Vec2f;
 
 // EXTERN
@@ -217,10 +217,89 @@ void func_80012B14_main(s16 camIndex, Vec *worldPos, Vec *outPos) {
     outPos->y = ((projectedY * (f4 / y)) + f4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/camera", func_80012D0C_main);
+void func_80012D0C_main(s16 camIndex, f32 dist, Vec2f *screen, Vec2f *out) {
+    HuCamera *camera;
+    HuMtx4F viewMtx;
+    f32 x;
+    f32 y;
+    f32 sx;
+    f32 sy;
 
-INCLUDE_ASM("asm/nonmatchings/camera", func_80012E54_main);
+    camera = &gCameraList[camIndex];
+    guLookAtF(
+        viewMtx,
+        camera->pos.x,
+        camera->pos.y,
+        camera->pos.z,
+        camera->at.x,
+        camera->at.y,
+        camera->at.z,
+        camera->up.x,
+        camera->up.y,
+        camera->up.z);
+    y = sindf(camera->fov[0] / 2.0f) / cosdf(camera->fov[0] / 2.0f) * dist;
+    x = y * ASPECT_RATIO;
+    sx = screen->x / 320.0f;
+    sy = (240.0f - screen->y) / 240.0f;
+    out->x = (x + x) * sx - x;
+    out->y = (y + y) * sy - y;
+}
 
-INCLUDE_ASM("asm/nonmatchings/camera", func_80013320_main);
+typedef struct UnkCamObj {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ Vec at;
+    /* 0x20 */ Vec up;
+} UnkCamObj;
 
-INCLUDE_ASM("asm/nonmatchings/camera", func_80013350_main);
+void func_80012E54_main(s16 cam) {
+    HuCamera *camera;
+    HmfData *hmf;
+    UnkCamObj *obj;
+    f32 x, y, z;
+    f32 ux, uy, uz;
+    f32 len;
+    f32 angle;
+
+    camera = &gCameraList[cam];
+    hmf = HmfModelData[camera->unk4].hmf;
+    if (hmf == NULL) {
+        return;
+    }
+    obj = hmf->unkBC;
+    if (obj == NULL) {
+        return;
+    }
+    angle = -90.0f;
+    x = obj->at.x - obj->pos.x;
+    y = obj->at.y - obj->pos.y;
+    z = obj->at.z - obj->pos.z;
+    len = x * x + y * y + z * z;
+    len = HuSqrtf(len);
+    x /= len;
+    y /= len;
+    z /= len;
+    ux = y * z - z * (y + 1.0f);
+    uy = z * x - x * z;
+    uz = x * (y + 1.0f) - y * x;
+    obj->up.x = ux * (x * x + (1.0f - x * x) * cosdf(angle))
+              + uy * (y * x * (1.0f - cosdf(angle)) - z * sindf(angle))
+              + uz * (z * x * (1.0f - cosdf(angle)) + y * sindf(angle));
+    obj->up.y = ux * (y * x * (1.0f - cosdf(angle)) + z * sindf(angle))
+              + uy * (y * y + (1.0f - y * y) * cosdf(angle))
+              + uz * (y * z * (1.0f - cosdf(angle)) - x * sindf(angle));
+    obj->up.z = ux * (z * x * (1.0f - cosdf(angle)) - y * sindf(angle))
+              + uy * (y * z * (1.0f - cosdf(angle)) + x * sindf(angle))
+              + uz * (z * z + (1.0f - z * z) * cosdf(angle));
+    Hu3DCamSetPositionOrientation(cam, &obj->pos, &obj->at, &obj->up);
+    Hu3DCamUpdateMtx(cam);
+}
+
+
+void func_80013320_main(s16 arg0, s16 arg1) {
+    gCameraList[arg1].unk4 = arg0;
+}
+
+void func_80013350_main(s16 arg0) {
+    gCameraList[arg0].unk4 = -1;
+}

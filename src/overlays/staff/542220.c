@@ -1,5 +1,22 @@
 #include "common.h"
 #include "../ovl_81_name/ovl_81.h"
+void func_80013390_main(s16, s32, s32, void (*)(s16));
+void func_800138EC_main(s16, s32, s32);
+s32 func_80013928_main(s16);
+void func_80013954_main(s16, s32);
+void func_8010F04C_staff(s16, u32);
+void func_8010F3E4_staff(s16, f32, f32, f32, f32, f32, f32, s32, s32, s32);
+void func_8010F4C4_staff(s16);
+void func_8010F9D4_staff(s16);
+
+typedef struct SplinePath {
+    s16 n;
+    s16 flags;
+    s32 unk4;
+    Vec *pos;
+    f32 (*time)[2];
+} SplinePath;
+f32 func_80018ACC_main(f32 *, f32 *, f32);
 
 typedef struct UnkStaff {
     char unk_00[0x18];
@@ -10,15 +27,13 @@ typedef struct UnkStaff {
 } UnkStaff;
 
 typedef struct UnkStaff_1 {
-    /* 0x00 */ char unk_00[0x18];
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ s16 unk_1C;
-    /* 0x1E */ s16 unk_1E;
-    /* 0x20 */ char unk_20[8];
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ Vec unk_18;
+    /* 0x24 */ f32 unk_24;
     /* 0x28 */ s16 unk_28;
-    /* 0x2A */ char unk_2A[2];
-} UnkStaff_1;
+    /* 0x2A */ s16 unk_2A;
+} UnkStaff_1; // sizeof 0x2C
 
 typedef struct UnkStaff_2 {
     /* 0x00 */ s32 unk_00;
@@ -26,6 +41,8 @@ typedef struct UnkStaff_2 {
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ Vec unk_0C;
+    /* 0x18 */ Vec unk_18;
 } UnkStaff_2;
 
 void func_80105E6C_staff(void *, s16 *, s32);
@@ -40,6 +57,51 @@ extern Vec D_80111534_staff;
 extern Vec D_80111540_staff;
 extern f32 D_80111560_staff;
 extern f32 D_80111564_staff;
+extern s32 D_8011053C_staff;
+
+typedef struct UnkBufferHeader {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ void *unk_0C;
+} UnkBufferHeader;
+
+static void func_8010615C_staff(void);
+
+typedef struct ResultFadeWork {
+    char unk_00[0x18];
+    s32 unk_18;
+    f32 unk_1C;
+    s32 unk_20;
+    char unk_24[0x28];
+} ResultFadeWork;
+void func_8010FB88_staff(void);
+
+typedef struct StaffSprEntry {
+    /* 0x00 */ void *unk00;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+    /* 0x0C */ s16 group;
+    /* 0x0E */ s16 sprite;
+    /* 0x10 */ char unk10[4];
+} StaffSprEntry; // sizeof 0x14
+
+typedef struct StaffResultWork {
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ Vec unk_0C;
+    /* 0x18 */ Vec unk_18;
+    /* 0x24 */ Vec unk_24;
+    /* 0x30 */ Vec unk_30;
+    /* 0x3C */ f32 unk_3C;
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
+} StaffResultWork; // sizeof 0x4C
+void func_8010DF34_staff(void);
+
+extern Vec D_80110FA0_staff[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
@@ -51,17 +113,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105DB8_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105E6C_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105F48_staff);
+s32 func_80105F48_staff(u32 seed) {
+    u32 hi;
+    u32 lo;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010601C_staff);
+    if (seed == 0) {
+        seed = rand8();
+        seed ^= osGetCount();
+        seed ^= 0xD826BC89;
+    }
+    hi = seed / 127773;
+    lo = seed % 127773;
+    seed = hi * 2836;
+    return seed - lo * 16807;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80106044_staff);
+void func_8010601C_staff(void) {
+    D_8011053C_staff = func_80105F48_staff(D_8011053C_staff);
+}
+
+u32 func_80106044_staff(u32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_80105F48_staff(D_8011053C_staff);
+    D_8011053C_staff = temp_v0;
+    return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010609C_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010615C_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80106720_staff);
+void func_80106720_staff(void) {
+    while (1) {
+        func_8010615C_staff();
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010674C_staff);
 
@@ -75,7 +163,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107508_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107740_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107A9C_staff);
+void func_80107A9C_staff(StaffSprEntry *entries) {
+    StaffSprEntry *entry;
+    s32 i;
+
+    for (i = 0, entry = entries; i < 4; i++, entry++) {
+        HuSprGrpKill(entry->group);
+        HuSprKill(entry->sprite);
+        HuMemFree(entry->unk00);
+        HuMemFree(entry->unk04);
+        HuMemFree(entry->unk08);
+    }
+    HuMemFree(entries);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107B1C_staff);
 
@@ -87,11 +187,189 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107EB8_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801085F0_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801088F4_staff);
+void func_801088F4_staff(SplinePath *sp, f32 t, Vec *out) {
+    f32 p[4];
+    f32 k[4];
+    f32(*tm)[2];
+    Vec *pos;
+    f32 *tp;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010919C_staff);
+    if (t >= 1.0f) {
+        out->x = sp->pos[sp->n - 1].x;
+        out->y = sp->pos[sp->n - 1].y;
+        out->z = sp->pos[sp->n - 1].z;
+        return;
+    }
+    tm = sp->time;
+    for (i = 0; i < sp->n; i++, tm++) {
+        if (t <= tm[0][0]) {
+            break;
+        }
+    }
+    i--;
+    if (i < 0) {
+        i = 0;
+    }
+    if (i >= sp->n - 1) {
+        i--;
+    }
+    tm = sp->time;
+    if (sp->flags & 1) {
+        if (i == 0) {
+            k[0] = -(1.0f - tm[sp->n - 1][0]);
+        } else {
+            k[0] = tm[i - 1][0];
+        }
+        k[1] = tm[i][0];
+        if (i >= sp->n - 1) {
+            k[2] = tm[sp->n - 1][1];
+        } else {
+            k[2] = tm[i + 1][0];
+        }
+        if (i + 1 >= sp->n - 1) {
+            k[3] = tm[sp->n - 1][1];
+        } else {
+            k[3] = tm[i + 2][0];
+        }
+        pos = sp->pos;
+        if (i == 0) {
+            p[0] = pos[sp->n - 1].x;
+        } else {
+            p[0] = pos[i - 1].x;
+        }
+        p[1] = pos[i].x;
+        if (i >= sp->n - 1) {
+            p[2] = pos[0].x;
+        } else {
+            p[2] = pos[i + 1].x;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[0].x;
+        } else {
+            p[3] = pos[i + 2].x;
+        }
+        out->x = func_80018ACC_main(p, k, t);
+        if (i == 0) {
+            p[0] = pos[sp->n - 1].y;
+        } else {
+            p[0] = pos[i - 1].y;
+        }
+        p[1] = pos[i].y;
+        if (i >= sp->n - 1) {
+            p[2] = pos[0].y;
+        } else {
+            p[2] = pos[i + 1].y;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[0].y;
+        } else {
+            p[3] = pos[i + 2].y;
+        }
+        out->y = func_80018ACC_main(p, k, t);
+        if (i == 0) {
+            p[0] = pos[sp->n - 1].z;
+        } else {
+            p[0] = pos[i - 1].z;
+        }
+        p[1] = pos[i].z;
+        if (i >= sp->n - 1) {
+            p[2] = pos[0].z;
+        } else {
+            p[2] = pos[i + 1].z;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[0].z;
+        } else {
+            p[3] = pos[i + 2].z;
+        }
+    } else {
+        if (i == 0) {
+            k[0] = -1.0f;
+        } else {
+            k[0] = tm[i - 1][0];
+        }
+        k[1] = tm[i][0];
+        if (i >= sp->n - 1) {
+            k[2] = tm[sp->n - 1][1];
+        } else {
+            k[2] = tm[i + 1][0];
+        }
+        if (i + 1 >= sp->n - 1) {
+            k[3] = tm[sp->n - 1][1];
+        } else {
+            k[3] = tm[i + 2][0];
+        }
+        pos = sp->pos;
+        if (i == 0) {
+            p[0] = pos[0].x;
+        } else {
+            p[0] = pos[i - 1].x;
+        }
+        p[1] = pos[i].x;
+        if (i >= sp->n - 1) {
+            p[2] = pos[sp->n - 1].x;
+        } else {
+            p[2] = pos[i + 1].x;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[sp->n - 1].x;
+        } else {
+            p[3] = pos[i + 2].x;
+        }
+        out->x = func_80018ACC_main(p, k, t);
+        if (i == 0) {
+            p[0] = pos[0].y;
+        } else {
+            p[0] = pos[i - 1].y;
+        }
+        p[1] = pos[i].y;
+        if (i >= sp->n - 1) {
+            p[2] = pos[sp->n - 1].y;
+        } else {
+            p[2] = pos[i + 1].y;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[sp->n - 1].y;
+        } else {
+            p[3] = pos[i + 2].y;
+        }
+        out->y = func_80018ACC_main(p, k, t);
+        if (i == 0) {
+            p[0] = pos[0].z;
+        } else {
+            p[0] = pos[i - 1].z;
+        }
+        p[1] = pos[i].z;
+        if (i >= sp->n - 1) {
+            p[2] = pos[sp->n - 1].z;
+        } else {
+            p[2] = pos[i + 1].z;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[sp->n - 1].z;
+        } else {
+            p[3] = pos[i + 2].z;
+        }
+    }
+    out->z = func_80018ACC_main(p, k, t);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801091CC_staff);
+void func_8010919C_staff(UnkBufferHeader *arg0) {
+    HuMemFree(arg0->unk_0C);
+    HuMemFree(arg0);
+}
+
+void func_801091CC_staff(Vec *out, Vec *center, f32 angle) {
+    f32 x = cosdf(angle) * 1235.0f;
+    f32 y = sindf(angle) * 880.0f;
+
+    x += center->x;
+    y += center->y;
+    out->x = x;
+    out->y = y;
+    out->z = center->z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80109264_staff);
 
@@ -111,9 +389,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010A848_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B1E0_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B430_staff);
+void func_8010B430_staff(s16 group, s16 member, s16 dx, s16 dy) {
+    HuSprGrp *grp = HuSprGrpData[group];
+    HuSprite *sprite = grp->members[member];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B4B4_staff);
+    if (dx != 0 || dy != 0) {
+        grp->unk_0C = 1;
+        sprite->unk_48 += dx;
+        sprite->unk_4C += dy;
+    }
+}
+
+void func_8010B4B4_staff(s16 group, s16 member, s16 value) {
+    f32 fvalue = value;
+    HuSprGrp *grp = HuSprGrpData[group];
+    HuSprite *sprite = grp->members[member];
+
+    if (sprite->unk_4C != fvalue) {
+        grp->unk_0C = 1;
+        sprite->unk_4C = fvalue;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B514_staff);
 
@@ -165,7 +461,50 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010C680_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010C8F4_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010CD74_staff);
+void func_8010CD74_staff(UnkStaff_1 *actors) {
+    s16 base = -1;
+    UnkStaff_1 *actor;
+    s32 i;
+    s16 model;
+
+    for (actor = actors, i = 0; i < 3; i++, actor++) {
+        if (base < 0) {
+            model = Hu3DModelCreate(DataReadTemp(0xA015E), 0x2B9);
+            base = model;
+        } else {
+            model = Hu3DModelLink(base);
+        }
+        actor->unk_28 = model;
+        func_8001C814_main(model, -1, 2);
+        actor->pos = D_80110FA0_staff[i];
+        Hu3DModelPosSet(model, actor->pos.x, actor->pos.y, actor->pos.z);
+        actor->rot.x = actor->rot.y = actor->rot.z = 0.0f;
+        actor->unk_24 = 30.0f;
+        switch (i) {
+            case 0:
+                Hu3DModelScaleSet(model, 0.8f, 0.8f, 0.8f);
+                actor->rot.y = -90.0f;
+                Hu3DModelRotSet(model, 0.0f, -90.0f, 0.0f);
+                actor->unk_18.z = 0.0f;
+                actor->unk_18.x = 0.0f;
+                actor->unk_18.y = 0.0f;
+                break;
+            case 1:
+                Hu3DModelScaleSet(model, 0.4f, 0.4f, 0.4f);
+                actor->unk_18.z = 60.0f;
+                actor->unk_18.x = 0.0f;
+                actor->unk_18.y = 50.0f;
+                break;
+            case 2:
+                Hu3DModelScaleSet(model, 0.4f, 0.4f, 0.4f);
+                actor->unk_18.z = 120.0f;
+                actor->unk_18.x = 180.0f;
+                actor->unk_18.y = 80.0f;
+                break;
+        }
+        actor->unk_2A = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010CFD4_staff);
 
@@ -254,21 +593,46 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010D580_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010D998_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DE50_staff);
+void func_8010DE50_staff(s32 arg0) {
+    Process *process = omAddPrcObj(func_8010DF34_staff, 0x3F00, 0x2000, 0);
+    StaffResultWork *work = HuMemAllocTag(sizeof(StaffResultWork), 0x7918);
+
+    process->user_data = work;
+    work->unk_06 = 60;
+    work->unk_0A = 60;
+    work->unk_0C.x = 0.0f;
+    work->unk_0C.y = 500.0f;
+    work->unk_0C.z = 0.0f;
+    work->unk_18.x = 0.0f;
+    work->unk_18.y = 0.0f;
+    work->unk_18.z = 0.0f;
+    work->unk_00 = arg0;
+    work->unk_04 = 0;
+}
 
 void func_8010DEDC_staff(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DEE4_staff);
+void func_8010DEE4_staff(UnkStaff_2 *arg0, f32 x, f32 y, f32 z) {
+    arg0->unk_0C.x = x;
+    arg0->unk_0C.y = y;
+    arg0->unk_0C.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DEF4_staff);
+void func_8010DEF4_staff(UnkStaff_2 *arg0, f32 x, f32 y, f32 z) {
+    arg0->unk_18.x = x;
+    arg0->unk_18.y = y;
+    arg0->unk_18.z = z;
+}
 
 void func_8010DF04_staff(UnkStaff_2 *arg0, s16 arg1) {
     arg0->unk_0A = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DF0C_staff);
+void func_8010DF0C_staff(UnkStaff_2 *arg0, s32 mask, s32 value) {
+    arg0->unk_04 = value | (arg0->unk_04 & ~mask);
+}
 
 s16 func_8010DF24_staff(UnkStaff_2 *arg0) {
     return arg0->unk_04;
@@ -278,7 +642,182 @@ void func_8010DF2C_staff(UnkStaff_2 *arg0, s16 arg1) {
     arg0->unk_06 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DF34_staff);
+typedef struct StaffResultBC {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ char unk0C[0xC];
+    /* 0x18 */ void (*unk18)(s16);
+} StaffResultBC;
+#define ST_ROT_X(x, y, z, a, vx, vy, vz) \
+    (((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) * (vx) + ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) * (vy) + ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)) * (vz))
+#define ST_ROT_Y(x, y, z, a, vx, vy, vz) \
+    (((x) * (y) * (1.0f - cosdf(a)) + (z) * sindf(a)) * (vx) + ((y) * (y) + (1.0f - (y) * (y)) * cosdf(a)) * (vy) + ((y) * (z) * (1.0f - cosdf(a)) - (x) * sindf(a)) * (vz))
+#define ST_ROT_Z(x, y, z, a, vx, vy, vz) \
+    (((x) * (z) * (1.0f - cosdf(a)) - (y) * sindf(a)) * (vx) + ((y) * (z) * (1.0f - cosdf(a)) + (x) * sindf(a)) * (vy) + ((z) * (z) + (1.0f - (z) * (z)) * cosdf(a)) * (vz))
+
+void func_8010DF34_staff(void) {
+    Vec pos;
+    Vec prev;
+    s16 model;
+    s16 model2;
+    s16 frame;
+    s16 rot;
+    StaffResultBC *bc;
+    StaffResultWork *work;
+    HmfData *hmf;
+    HmfModelData_Unk64_Unk60_Unk54_Struct *p;
+    s16 i;
+    s16 j;
+    s16 n;
+    f32 angle;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+    f32 m;
+    f32 s;
+    f32 t;
+    s32 ri;
+    f32 ox;
+    f32 oy;
+    f32 oz;
+
+    angle = 0.0f;
+    work = HuPrcCurrentGet()->user_data;
+    rot = 0;
+    model = func_8000B108_main(0xB0034, 0x2A8);
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    hmf = HmfModelData[model].hmf;
+    for (i = 0; i < hmf->unk10; i++) {
+        n = hmf->unk60[i].unk22;
+        p = hmf->unk60[i].unk54;
+        for (j = 0; j < n; j++, p++) {
+            p->unk00 |= 0x80;
+        }
+    }
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_80013390_main(model, -1, 0, func_8010F4C4_staff);
+    func_800138EC_main(model, 8, 8);
+    bc = (StaffResultBC *)HmfModelData[model].unkBC;
+    func_8001C258_main(model, 4, 4);
+    model2 = func_8000B108_main(0xB0035, 0x2B9);
+    func_8001C258_main(model2, 4, 4);
+    Hu3DModelScaleSet(model2, 2.0f, 2.0f, 2.0f);
+    func_8001C92C_main(model2, 2.0f);
+    while (TRUE) {
+        if (work->unk_04 & 4) {
+            break;
+        }
+        if (work->unk_04 & 1) {
+            HuPrcVSleep();
+            continue;
+        }
+        work->unk_04 &= ~1;
+        work->unk_30 = work->unk_18;
+        work->unk_24 = work->unk_0C;
+        work->unk_08 = work->unk_0A;
+        ri = (rand8() * 2) + 400;
+        work->unk_3C = ri - ri / 2.0f;
+        ri = (rand8() * 2) + 200;
+        work->unk_40 = ri - ri / 2.0f;
+        ri = (rand8() * 2) + 200;
+        work->unk_44 = ri - ri / 2.0f;
+        work->unk_48 = (rand8() & 1) ? 180.0f : 0.0f;
+        bc->unk8 = work->unk_06;
+        pos = work->unk_30;
+        prev = pos;
+        HuAudFXPlay(0x16F);
+        func_8001C258_main(model, 4, 0);
+        func_80013954_main(model, 0);
+        bc->unk18 = func_8010F9D4_staff;
+        func_800138EC_main(model, 2, 0);
+        for (frame = 0; frame <= work->unk_08; frame++) {
+            HuPrcVSleep();
+            prev = pos;
+            dx = work->unk_24.x - work->unk_30.x;
+            dy = work->unk_24.y - work->unk_30.y;
+            dz = work->unk_24.z - work->unk_30.z;
+            s = sindf(90.0f / work->unk_08 * frame);
+            t = sindf(180.0f / work->unk_08 * frame + work->unk_48);
+            pos.x = s * dx + work->unk_30.x + t * work->unk_3C;
+            pos.y = s * dy + work->unk_30.y + t * work->unk_40;
+            pos.z = s * dz + work->unk_30.z + t * work->unk_44;
+            rot += 5;
+            if (rot > 360) {
+                rot -= 360;
+            }
+            angle += 20.0f;
+            if (angle > 360.0f) {
+                angle -= 360.0f;
+            }
+            dx = prev.x - pos.x;
+            dy = prev.y - pos.y;
+            dz = prev.z - pos.z;
+            len = HuSqrtf(dx * dx + dy * dy + dz * dz);
+            if (len != 0.0f) {
+                dx /= len;
+                dy /= len;
+                dz /= len;
+                for (j = 0; j < 2; j++) {
+                    ox = dx * (((rand8() * 15) >> 7) * 0.01f + 1.0f);
+                    oy = dy * (((rand8() * 15) >> 7) * 0.01f + 1.0f);
+                    oz = dz * (((rand8() * 15) >> 7) * 0.01f + 1.0f);
+                    m = len * ((s32)((u32)(rand8() * 25) >> 7) * 0.01f);
+                    ox *= m;
+                    oy *= m;
+                    oz *= m;
+                    func_8010F3E4_staff(model, ox + pos.x, oy + pos.y, oz + pos.z, ox, oy, oz, 0xFF, 0xFF, 0xC0);
+                }
+                ox = ST_ROT_X(dx, dy, dz, angle, 0.0f, 1.0f, 0.0f);
+                oy = ST_ROT_Y(dx, dy, dz, angle, 0.0f, 1.0f, 0.0f);
+                oz = ST_ROT_Z(dx, dy, dz, angle, 0.0f, 1.0f, 0.0f);
+                ox = (dx * 0.5f + ox * 0.5f) * len / 2.0f;
+                oy = (dy * 0.5f + oy * 0.5f) * len / 2.0f;
+                oz = (dz * 0.5f + oz * 0.5f) * len / 2.0f;
+                func_8010F3E4_staff(model, pos.x, pos.y, pos.z, ox, oy, oz, 0xFF, 0x20, 0x20);
+                ox = ST_ROT_X(dx, dy, dz, angle, 0.0f, -1.0f, 0.0f);
+                oy = ST_ROT_Y(dx, dy, dz, angle, 0.0f, -1.0f, 0.0f);
+                oz = ST_ROT_Z(dx, dy, dz, angle, 0.0f, -1.0f, 0.0f);
+                ox = (dx * 0.5f + ox * 0.5f) * len / 2.0f;
+                oy = (dy * 0.5f + oy * 0.5f) * len / 2.0f;
+                oz = (dz * 0.5f + oz * 0.5f) * len / 2.0f;
+                func_8010F3E4_staff(model, pos.x, pos.y, pos.z, ox, oy, oz, 0xFF, 0x40, 0);
+            }
+        }
+        HuPrcSleep(15);
+        func_8001C258_main(model, 4, 4);
+        func_8001C6A8_main(model2, 0.0f);
+        func_8001C258_main(model2, 4, 0);
+        Hu3DModelPosSet(model2, pos.x, pos.y, pos.z);
+        HuPrcVSleep();
+        HuAudFXPlay(0x170);
+        func_8010F04C_staff(model, work->unk_00);
+        bc->unk18 = func_8010F4C4_staff;
+        func_80013954_main(model, 0);
+        func_8001C258_main(model, 4, 0);
+        Hu3DModelPosSet(model, pos.x, pos.y, pos.z);
+        func_800138EC_main(model, 2, 0);
+        while (!(func_80013928_main(model) & 2)) {
+            HuPrcVSleep();
+        }
+        func_8001C258_main(model2, 4, 4);
+        func_8001C258_main(model, 4, 4);
+        Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+        if (!(work->unk_04 & 2)) {
+            work->unk_04 |= 1;
+        }
+        HuPrcVSleep();
+    }
+    func_8001ACDC_main(model);
+    func_8001ACDC_main(model2);
+    HuMemFree(work);
+    omDelPrcObj(NULL);
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F04C_staff);
 
@@ -288,7 +827,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F4C4_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F9D4_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010FB28_staff);
+void func_8010FB28_staff(void) {
+    Process *process = omAddPrcObj(func_8010FB88_staff, 0x3F00, 0x2000, 0);
+    ResultFadeWork *work = HuMemAllocTag(sizeof(ResultFadeWork), 0x7918);
+
+    process->user_data = work;
+    work->unk_18 = 0;
+    work->unk_1C = 100.0f;
+    work->unk_20 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010FB88_staff);
 

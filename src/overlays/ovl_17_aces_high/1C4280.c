@@ -1,8 +1,44 @@
 #include "common.h"
+double fabs(double);
+
+extern s32 D_8010DE5C_aces_high;
+extern u16 D_8010DE88_aces_high;
+extern s16 D_8010DE96_aces_high;
+
+typedef struct AcesHighPlaneData {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 camera;
+} AcesHighPlaneData;
+extern Vec D_8010DEA8_aces_high;
+extern Vec D_8010DEB4_aces_high;
+extern Vec D_8010DEC0_aces_high;
+
+extern s32 D_8010DE60_aces_high;
+extern s16 D_8010DE8C_aces_high;
+extern s16 D_8010DE8E_aces_high;
+extern s16 D_8010DE90_aces_high;
+void func_80105E84_aces_high(omObjData *);
+
+typedef struct AcesHighSprWork {
+    /* 0x00 */ char unk00[0x28];
+    /* 0x28 */ u16 sprites[2];
+} AcesHighSprWork;
+extern omObjData **D_8010DE68_aces_high;
+
+extern omObjData *D_8010DE80_aces_high;
+extern u16 D_8010DF20_aces_high;
+void func_8010CA6C_aces_high(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80105E44_aces_high);
+void func_80105E44_aces_high(omObjData *obj) {
+    D_8010DE60_aces_high = 0;
+    D_8010DE5C_aces_high = 0;
+    D_8010DE8C_aces_high = 4;
+    D_8010DE8E_aces_high = -1;
+    D_8010DE90_aces_high = 0;
+    obj->func = func_80105E84_aces_high;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80105E84_aces_high);
 
@@ -32,11 +68,300 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801081A8_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010843C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801085B0_aces_high);
+void func_801085B0_aces_high(void) {
+    AcesHighSprWork *work;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        work = D_8010DE68_aces_high[i]->data;
+        for (j = 0; j < 2; j++) {
+            func_8000BB94_main(work->sprites[j]);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010862C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801088A4_aces_high);
+typedef struct AcesHighAIWork {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 player;
+    /* 0x04 */ omObjData *unk04;
+    /* 0x08 */ char unk08[4];
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ char unk0E[0x26];
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ char unk36[0x18];
+    /* 0x4E */ u16 unk4E;
+    /* 0x50 */ char unk50[2];
+    /* 0x52 */ u16 unk52;
+    /* 0x54 */ char unk54[0x1C];
+    /* 0x70 */ s16 unk70;
+    /* 0x72 */ char unk72[0x20];
+    /* 0x92 */ u16 state;
+    /* 0x94 */ u16 prevState;
+    /* 0x96 */ char unk96[2];
+    /* 0x98 */ omObjData *target;
+    /* 0x9C */ Vec unk9C;
+    /* 0xA8 */ f32 unkA8;
+    /* 0xAC */ u16 unkAC;
+    /* 0xAE */ u16 unkAE;
+    /* 0xB0 */ u16 unkB0;
+} AcesHighAIWork;
+
+s32 func_8010951C_aces_high(omObjData *, Vec *, f32, f32, s8 *, s8 *);
+void func_80109928_aces_high(omObjData *);
+s16 func_80109EEC_aces_high(omObjData *, f32, Vec *, omObjData **, f32 *);
+f32 func_8010A0F0_aces_high(omObjData *);
+void func_8010A214_aces_high(omObjData *);
+void func_8010B26C_aces_high(omObjData *);
+void func_801071D4_aces_high(omObjData *);
+void func_8010B4BC_aces_high(omObjData *);
+
+void func_801088A4_aces_high(omObjData *arg0, s8 *arg1, s8 *arg2, u16 *arg3, u16 *arg4) {
+    AcesHighAIWork *work;
+    omObjData *target;
+    u16 state;
+    f32 farDist;
+    f32 nearDist;
+    f32 lookDist;
+    f32 turnRate;
+    f32 brakeDist;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 dist;
+    f32 angle;
+    f32 rot;
+    f32 diff;
+    f32 turn;
+    s32 flags;
+    s32 outside;
+    Vec sp18;
+    Vec pos;
+    omObjData *found;
+    f32 foundDist;
+
+    *arg2 = 0;
+    *arg1 = 0;
+    *arg4 = 0;
+    *arg3 = 0;
+    work = arg0->data;
+    switch (GwPlayer[work->player].cpu_difficulty) {
+        case 0:
+            farDist = 1000.0f;
+            nearDist = 500.0f;
+            lookDist = 30.0f;
+            turnRate = 5.0f;
+            brakeDist = 500.0f;
+            break;
+        case 1:
+            farDist = 900.0f;
+            nearDist = 500.0f;
+            lookDist = 30.0f;
+            turnRate = 4.0f;
+            brakeDist = 700.0f;
+            break;
+        case 2:
+            farDist = 800.0f;
+            nearDist = 400.0f;
+            lookDist = 40.0f;
+            turnRate = 3.0f;
+            brakeDist = 900.0f;
+            break;
+        case 3:
+            farDist = 700.0f;
+            nearDist = 400.0f;
+            lookDist = 40.0f;
+            turnRate = 3.0f;
+            brakeDist = 1200.0f;
+            break;
+    }
+    state = work->state;
+    if ((HuSqrtf(arg0->trans.x * arg0->trans.x + arg0->trans.z * arg0->trans.z) > 3150.0f) & (state != 2) && state != 5 && state != 6) {
+        angle = atan2df(arg0->trans.x, arg0->trans.z);
+        if (angle < 0.0f) {
+            angle += 360.0f;
+        }
+        rot = arg0->rot.y;
+        if (rot < 0.0f) {
+            rot += 360.0f;
+        }
+        diff = rot - angle;
+        if (fabs(diff) < 75.0) {
+            work->prevState = work->state;
+            work->state = 2;
+            work->unkA8 = angle - 180.0f;
+            if (work->unkA8 < 0.0f) {
+                work->unkA8 += 360.0f;
+            }
+        }
+    }
+    if (state == 0) {
+        func_80109928_aces_high(arg0);
+    }
+    switch (state) {
+        case 1:
+            target = work->target;
+            if (*(u16 *)target->data != 4 && *(u16 *)target->data != 5 && *(u16 *)target->data != 6) {
+                dist = HuSqrtf((target->trans.x - arg0->trans.x) * (target->trans.x - arg0->trans.x) + (target->trans.z - arg0->trans.z) * (target->trans.z - arg0->trans.z)) * 0.8f;
+                if (dist > 1500.0f) {
+                    dist = 1500.0f;
+                }
+                if (dist < 100.0f) {
+                    dist = 100.0f;
+                }
+                pos.x = sindf(target->rot.y - 180.0f) * dist + target->trans.x;
+                pos.z = cosdf(target->rot.y - 180.0f) * dist + target->trans.z;
+                pos.y = target->trans.y;
+                dist = HuSqrtf((arg0->trans.x - target->trans.x) * (arg0->trans.x - target->trans.x) + (arg0->trans.y - target->trans.y) * (arg0->trans.y - target->trans.y) + (arg0->trans.z - target->trans.z) * (arg0->trans.z - target->trans.z));
+                flags = func_8010951C_aces_high(arg0, &pos, turnRate, 60.0f, arg1, arg2);
+                if (dist < 2400.0f) {
+                    *arg3 |= 0x2000;
+                }
+                if ((farDist < dist && !(flags & 0x4000)) || (flags & 0x8000)) {
+                    *arg4 |= 0x8000;
+                }
+                if ((dist < nearDist && !(flags & 0x8000)) || (flags & 0x4000)) {
+                    *arg4 |= 0x4000;
+                }
+                if (--work->unkB0 == 0) {
+                    work->state = 0;
+                    work->unk34 = 0;
+                }
+            } else {
+                work->state = 0;
+                work->unk34 = 0;
+            }
+            break;
+        case 3:
+            target = work->target;
+            if (*(u16 *)target->data == 4 || *(u16 *)target->data == 5 || *(u16 *)target->data == 6 || work->unkAE == 0) {
+                work->state = 0;
+                work->unk34 = 0;
+                break;
+            }
+            dist = HuSqrtf((target->trans.x - arg0->trans.x) * (target->trans.x - arg0->trans.x) + (target->trans.z - arg0->trans.z) * (target->trans.z - arg0->trans.z)) * 0.8f;
+            if (dist > 1500.0f) {
+                dist = 1500.0f;
+            }
+            if (dist < 100.0f) {
+                dist = 100.0f;
+            }
+            pos.x = sindf(target->rot.y - 180.0f) * dist + target->trans.x;
+            pos.z = cosdf(target->rot.y - 180.0f) * dist + target->trans.z;
+            pos.y = target->trans.y;
+            dist = HuSqrtf((arg0->trans.x - target->trans.x) * (arg0->trans.x - target->trans.x) + (arg0->trans.y - target->trans.y) * (arg0->trans.y - target->trans.y) + (arg0->trans.z - target->trans.z) * (arg0->trans.z - target->trans.z));
+            flags = func_8010951C_aces_high(arg0, &pos, turnRate, 60.0f, arg1, arg2);
+            if ((farDist < dist && !(flags & 0x4000)) || (flags & 0x8000)) {
+                *arg4 |= 0x8000;
+            }
+            if ((dist < nearDist && !(flags & 0x8000)) || (flags & 0x4000)) {
+                *arg4 |= 0x4000;
+            }
+            break;
+        case 4:
+            pos = work->unk9C;
+            dist = HuSqrtf((arg0->trans.x - work->unk9C.x) * (arg0->trans.x - work->unk9C.x) + (arg0->trans.y - work->unk9C.y) * (arg0->trans.y - work->unk9C.y) + (arg0->trans.z - work->unk9C.z) * (arg0->trans.z - work->unk9C.z));
+            flags = func_8010951C_aces_high(arg0, &pos, turnRate, 20.0f, arg1, arg2);
+            if ((farDist < dist && !(flags & 0x4000)) || (flags & 0x8000)) {
+                *arg4 |= 0x8000;
+            }
+            if ((dist < nearDist && !(flags & 0x8000)) || (flags & 0x4000)) {
+                *arg4 |= 0x4000;
+            }
+            if (dist < 100.0f) {
+                work->state = 0;
+            }
+            if (--work->unkB0 == 0) {
+                work->state = 0;
+            }
+            break;
+        case 2:
+            angle = work->unkA8;
+            rot = arg0->rot.y;
+            if (rot < 0.0f) {
+                rot += 360.0f;
+            }
+            diff = rot - angle;
+            if (fabs(diff) < 5.0) {
+                work->state = work->prevState;
+            } else {
+                if (fabs(diff) > 35.0) {
+                    turn = 70.0f;
+                } else {
+                    turn = (f32)fabs(diff / 2.0f);
+                }
+                if (turn < 10.0f) {
+                    turn = 10.0f;
+                }
+                if (diff < 0.0f) {
+                    diff += 360.0f;
+                }
+                if (diff < 180.0f) {
+                    *arg1 = turn;
+                } else {
+                    *arg1 = -turn;
+                }
+                if (HuSqrtf(arg0->trans.x * arg0->trans.x + arg0->trans.z * arg0->trans.z) > 3600.0f) {
+                    *arg4 |= 0x4000;
+                }
+            }
+            break;
+        case 5:
+            pos = work->unk9C;
+            dist = HuSqrtf((arg0->trans.x - work->unk9C.x) * (arg0->trans.x - work->unk9C.x) + (arg0->trans.y - work->unk9C.y) * (arg0->trans.y - work->unk9C.y) + (arg0->trans.z - work->unk9C.z) * (arg0->trans.z - work->unk9C.z));
+            flags = func_8010951C_aces_high(arg0, &pos, 3.0f, 20.0f, arg1, arg2);
+            if ((farDist < dist && !(flags & 0x4000)) || (flags & 0x8000)) {
+                *arg4 |= 0x8000;
+            }
+            if ((dist < nearDist && !(flags & 0x8000)) || (flags & 0x4000)) {
+                *arg4 |= 0x4000;
+            }
+            if ((func_800E6E8C_minigame() & 0xFF) == 4) {
+                work->state = 6;
+                func_8010B26C_aces_high(arg0);
+                work->unk04->func = func_8010B4BC_aces_high;
+                arg0->func = func_801071D4_aces_high;
+                work->unk4E = 25;
+            }
+            break;
+        case 6:
+            if (work->unk4E != 0) {
+                *arg2 = -45;
+                *arg1 = -65;
+                work->unk4E--;
+            } else {
+                *arg2 = -70;
+                work->unk0C = 1;
+            }
+            *arg4 |= 0x8000;
+            break;
+    }
+    if (state != 5 && state != 6) {
+        if (func_80109EEC_aces_high(arg0, lookDist, &sp18, &found, &foundDist) != 0) {
+            if (foundDist <= 2750.0f) {
+                *arg3 |= 0x2000;
+            }
+            if (work->state == 1 && foundDist < 1000.0f) {
+                work->unkB0 = (u8)(rand8() % 181) + 60;
+                work->state = 1;
+                work->target = found;
+            }
+        }
+        if (work->unk70 != 0 && func_8010A0F0_aces_high(arg0) < brakeDist) {
+            *arg4 = (*arg4 & ~0x4000) | 0x8000;
+        }
+        if (work->unkAE != 0) {
+            if (work->unk52 < work->unkAC) {
+                *arg4 |= 0x2000;
+            } else {
+                work->unkAE = 0;
+            }
+        }
+        func_8010A214_aces_high(arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010951C_aces_high);
 
@@ -66,11 +391,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010AE30_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B0E8_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B224_aces_high);
+void func_8010B224_aces_high(omObjData *obj) {
+    Hu3DCamSetPositionOrientation((s16)obj->work[0], &D_8010DEA8_aces_high, &D_8010DEB4_aces_high, &D_8010DEC0_aces_high);
+    Hu3DCamUpdateMtx((s16)obj->work[0]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B26C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B4BC_aces_high);
+void func_8010B4BC_aces_high(omObjData *obj) {
+    omObjData *plane = (omObjData *)obj->work[1];
+    AcesHighPlaneData *data = plane->data;
+    f32 rx;
+    f32 ry;
+
+    D_8010DEB4_aces_high.x = sindf(plane->rot.y) * 30.0f + plane->trans.x;
+    D_8010DEB4_aces_high.z = cosdf(plane->rot.y) * 30.0f + plane->trans.z;
+    D_8010DEB4_aces_high.y = plane->trans.y + 100.0f;
+    CRotM[data->camera].y = atan2df(plane->trans.x - D_8010DEA8_aces_high.x, plane->trans.z - D_8010DEA8_aces_high.z);
+    rx = CRotM[data->camera].x;
+    ry = CRotM[data->camera].y;
+    D_8010DEC0_aces_high.x = sindf(ry) * sindf(rx);
+    D_8010DEC0_aces_high.y = cosdf(rx);
+    D_8010DEC0_aces_high.z = cosdf(ry) * sindf(rx);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B618_aces_high);
 
@@ -86,11 +429,40 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010BF3C_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010C288_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010C9DC_aces_high);
+void func_8010C9DC_aces_high(void) {
+    omObjData *obj = omAddObj(30, 0, 0, -1, func_8010CA6C_aces_high);
+
+    D_8010DE80_aces_high = obj;
+    obj->work[0] = 1;
+    D_8010DF20_aces_high = InitEspriteSlot(func_8000B838_main(0x38001C), 0, 0);
+    func_8000BBD4_main(D_8010DF20_aces_high, 160, 120);
+    func_8000BCC8_main(D_8010DF20_aces_high, 0x8064);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CA6C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CD88_aces_high);
+void func_8010CD88_aces_high(omObjData *arg0) {
+    switch (D_8010DE88_aces_high) { /* irregular */
+        case 0:
+            WipeCreateIn(0xFF, 0x10);
+            D_8010DE88_aces_high = 1;
+            return;
+        case 1:
+            if (WipeStatGet() == 0) {
+                D_8010DE88_aces_high = 2;
+                D_8010DE96_aces_high = HuAudFXPlay(0x3AC);
+                HuAudFXPlay(0x3B3);
+                return;
+            }
+            return;
+        case 2:
+            if ((func_800E6E8C_minigame() & 0xFF) == 1) {
+                omDelObj(arg0);
+                D_8010DE5C_aces_high = 0;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CE5C_aces_high);
 

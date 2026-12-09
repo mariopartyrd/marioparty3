@@ -118,13 +118,21 @@ typedef struct str800D5298 {
     s32 unks1C24[3];
     s32 unk28;
     s32 unk2C;
-    s32 unks3040[5];
+    s32 unks3040[4];
+    s32 unk40;
     s32 unk44;
-    s32 unks4858[5];
+    s32 unks4858[3];
+    s16 unk54;
+    s16 unk56;
+    s32 unk58;
     s32 unk5C;
     s32 unk60;
     s32 unk64;
     s32 unk68;
+    s32 unk6C;
+    s16 unk70;
+    s16 unk72;
+    s16 unk74;
 } str800D5298;
 
 typedef struct HeapNode {
@@ -170,9 +178,14 @@ typedef struct Unk3 {
 } Unk3; //sizeof 0x10
 
 typedef struct {
-    /* 0x00 */ char unk00[2];
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ char unk01[1];
     /* 0x02 */ s16 unk02;
-    /* 0x04 */ char unk04[0x14];
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ void **unk08;
+    /* 0x0C */ void *unk0C;
+    /* 0x10 */ void *unk10;
+    /* 0x14 */ void *unk14;
 } D_800CCF58_main_Struct; // Size 0x18
 
 #endif

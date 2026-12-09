@@ -2,19 +2,235 @@
 
 INCLUDE_ASM("asm/nonmatchings/13F90", func_80013390_main);
 
-INCLUDE_ASM("asm/nonmatchings/13F90", func_800138EC_main);
+void func_800138EC_main(s16 arg0, s32 arg1, s32 arg2) {
+    HmfModelData[arg0].unkBC->unk04 = arg2 | (HmfModelData[arg0].unkBC->unk04 & ~arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/13F90", func_80013928_main);
+s16 func_80013928_main(s16 model) {
+    return HmfModelData[model].unkBC->unk04;
+}
 
-INCLUDE_ASM("asm/nonmatchings/13F90", func_80013954_main);
+void func_80013954_main(s16 model, s16 arg1) {
+    HmfModelData[model].unkBC->unk02 = arg1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/13F90", func_80013980_main);
+s16 func_80013980_main(s16 model) {
+    return HmfModelData[model].unkBC->unk02;
+}
 
-INCLUDE_ASM("asm/nonmatchings/13F90", func_800139AC_main);
+typedef struct UnkEnvBC {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x22];
+    /* 0x28 */ Vec dirs[4];
+    /* 0x58 */ HmfModelData_UnkBC_Unk58_Struct *lights;
+} UnkEnvBC;
+
+typedef struct UnkEnvGroup {
+    /* 0x00 */ u8 count;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ s16 idx[10];
+} UnkEnvGroup; // size: 0x18
+
+extern u8 D_800CD6A6_main;
+extern u8 D_800D2008_main;
+s32 func_80018F18_main(f32 (*src)[4], f32 (*dst)[4]);
+
+void func_800139AC_main(s16 model, s16 obj) {
+    f32 look[4][4];
+    f32 rot[4][4];
+    Vec out[4];
+    HmfData *hmf;
+    HmfModel *m;
+    UnkEnvBC *bc;
+    HuCamera *cam;
+    UnkEnvGroup *grp;
+    HmfModelData_UnkBC_Unk58_Struct *light;
+    Vtx *vtx;
+    Vtx *v;
+    Vtx *w;
+    Vec *o;
+    s16 *idx;
+    s32 start;
+    s32 count;
+    s32 n;
+    s32 i;
+    s32 j;
+    f32 scale;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    m = &HmfModelData[model];
+    hmf = m->hmf;
+    bc = (UnkEnvBC *)m->unkBC;
+    cam = &gCameraList[D_800CD6A6_main];
+    guLookAtF(look, cam->pos.x, cam->pos.y, cam->pos.z, cam->at.x, cam->at.y, cam->at.z, cam->up.x, cam->up.y, cam->up.z);
+    func_80018F18_main(look, rot);
+    if (obj != -1) {
+        start = (s16)hmf->unk60[obj].unk2C;
+        count = (s16)hmf->unk60[obj].unk2E;
+    } else {
+        start = 0;
+        count = (s16)hmf->unk1A;
+    }
+    grp = &((UnkEnvGroup *)hmf->unkB0)[start];
+    o = out;
+    for (i = 0; i < grp->count; i++) {
+        x = bc->dirs[i].x;
+        y = bc->dirs[i].y;
+        z = bc->dirs[i].z;
+        o->x = x * rot[0][0] + y * rot[1][0] + z * rot[2][0];
+        o->y = x * rot[0][1] + y * rot[1][1] + z * rot[2][1];
+        o->z = x * rot[0][2] + y * rot[1][2] + z * rot[2][2];
+        o++;
+    }
+    light = bc->lights;
+    vtx = hmf->unk44[D_800D2008_main];
+    if (bc->flags & 8) {
+        for (j = 0; j < count; j++) {
+            n = grp->count & 0x7F;
+            idx = grp->idx;
+            o = out;
+            scale = light->unk08;
+            for (i = 0; i < n; i++) {
+                v = &vtx[*idx];
+                v->v.ob[0] = o->x * scale + light->unk0C;
+                v->v.ob[1] = o->y * scale + light->unk10;
+                v->v.ob[2] = o->z * scale + light->unk14;
+                w = &vtx[*idx++];
+                w->v.cn[0] = light->unk00[0];
+                w->v.cn[1] = light->unk00[1];
+                w->v.cn[2] = light->unk00[2];
+                o++;
+            }
+            grp++;
+            light++;
+        }
+    } else {
+        for (j = 0; j < count; j++) {
+            n = grp->count & 0x7F;
+            idx = grp->idx;
+            o = out;
+            scale = light->unk08;
+            for (i = 0; i < n; i++) {
+                v = &vtx[*idx++];
+                v->v.ob[0] = o->x * scale + light->unk0C;
+                v->v.ob[1] = o->y * scale + light->unk10;
+                v->v.ob[2] = o->z * scale + light->unk14;
+                o++;
+            }
+            grp++;
+            light++;
+        }
+    }
+}
 
 void func_80013D44_main(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/13F90", func_80013D4C_main);
+void func_80013D4C_main(s16 arg0) {
+    HmfData *hmf;
+    HmfModelData_UnkBC_Struct *fx;
+    HmfModelData_UnkBC_Unk58_Struct *e;
+    u16 count;
+    s16 i;
+    f32 scale;
+    f32 t;
+    f32 r;
 
-INCLUDE_ASM("asm/nonmatchings/13F90", func_80013FB4_main);
+    hmf = HmfModelData[arg0].hmf;
+    fx = HmfModelData[arg0].unkBC;
+    if (fx->unk00 == -1) {
+        count = hmf->unk1A;
+    } else {
+        count = hmf->unk60[fx->unk00].unk2E;
+    }
+    e = fx->unk58;
+    if (fx->unk02 >= 50) {
+        if (!(fx->unk04 & 1)) {
+            return;
+        }
+        fx->unk02 = 0;
+    }
+    scale = 2.0f * cosdf(fx->unk02 * 1.8f);
+    if (fx->unk02 <= 0) {
+        fx->unk04 &= ~4;
+        fx->unk08 = 0.0f;
+        fx->unk0C = 10.0f;
+        for (i = 0; i < (s16)count; i++) {
+            e[i].unk04 = (rand8() & 0xF) * 0.1f;
+        }
+        scale = 0.0f;
+    }
+    t = fx->unk08;
+    for (i = 0; i < (s16)count; i++, e++) {
+        r = e->unk04;
+        e->unk0C = t * e->unk18 * r;
+        e->unk10 = t * e->unk1C * r;
+        e->unk14 = t * e->unk20 * r;
+        e->unk08 = scale;
+    }
+    fx->unk08 += fx->unk0C;
+    fx->unk0C *= 0.98;
+    if (++fx->unk02 >= 50) {
+        fx->unk04 |= 4;
+    }
+}
+
+void func_80013FB4_main(s16 arg0) {
+    HmfData *hmf;
+    HmfModelData_UnkBC_Struct *fx;
+    HmfModelData_UnkBC_Unk58_Struct *e;
+    u16 count;
+    s16 i;
+    f32 scale;
+    f32 y;
+
+    hmf = HmfModelData[arg0].hmf;
+    fx = HmfModelData[arg0].unkBC;
+    if (fx->unk00 == -1) {
+        count = hmf->unk1A;
+    } else {
+        count = hmf->unk60[fx->unk00].unk2E;
+    }
+    if (fx->unk02 >= 100) {
+        if (!(fx->unk04 & 1)) {
+            return;
+        }
+        fx->unk02 = 0;
+    }
+    scale = 2.0f * cosdf(fx->unk02 * 0.9f);
+    if (fx->unk02 <= 0) {
+        fx->unk04 &= ~4;
+        scale = 0.0f;
+        e = fx->unk58;
+        for (i = 0; i < (s16)count; i++, e++) {
+            e->unk0C = e->unk10 = e->unk14 = 0.0f;
+            e->unk24 = e->unk18 * 10.0f;
+            e->unk28 = e->unk1C * 10.0f;
+            e->unk2C = e->unk20 * 10.0f;
+        }
+    }
+    e = fx->unk58;
+    y = HmfModelData[arg0].pos.y;
+    for (i = 0; i < (s16)count; i++, e++) {
+        e->unk0C = e->unk24 * e->unk04 + e->unk0C;
+        e->unk10 = e->unk28 * e->unk04 + e->unk10;
+        e->unk14 = e->unk2C * e->unk04 + e->unk14;
+        e->unk28 -= 0.1f;
+        if (y + e->unk10 < 0.0f) {
+            e->unk10 = -y;
+            e->unk24 *= 0.9f;
+            e->unk28 = -(e->unk28 * 0.3f);
+            e->unk2C *= 0.9f;
+        }
+        e->unk24 *= 0.999f;
+        e->unk28 *= 0.999f;
+        e->unk2C *= 0.999f;
+        e->unk08 = scale;
+    }
+    if (++fx->unk02 >= 100) {
+        fx->unk04 |= 4;
+    }
+}

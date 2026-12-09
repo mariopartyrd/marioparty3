@@ -1,3 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/8A460", func_80089860_main);
+extern f32 D_800A12A4_main;
+
+s32 func_80089860_main(f32 arg0) {
+    if (-D_800A12A4_main <= arg0 && arg0 <= D_800A12A4_main) {
+        return 1;
+    }
+    return 0;
+}

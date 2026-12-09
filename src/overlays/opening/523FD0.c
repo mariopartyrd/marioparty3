@@ -10,344 +10,248 @@ void opContErrorCreate(void);
 extern Vec D_80114BB8_opening;
 extern Vec D_80114BC4_opening;
 extern RectF D_80114BD0_opening;
+extern s32 D_80117338_opening;
+extern s32 D_80114EA4_opening;
+extern s16 D_801155B0_opening[];
+extern s32 D_80114BE0_opening;
+extern s16 D_801171B0_opening;
+extern u16 D_801171B2_opening;
+extern u16 D_80117752_opening;
+extern omObjData *D_80117374_opening;
+
+typedef struct UnkOpening0C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ char unk_08[4];
+} UnkOpening0C; // sizeof 0xC
+
+typedef struct UnkOpening1C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 x;
+    /* 0x08 */ s32 y;
+    /* 0x0C */ f32 scaleX;
+    /* 0x10 */ f32 scaleY;
+    /* 0x14 */ char unk_14[8];
+} UnkOpening1C; // sizeof 0x1C
+
+extern UnkOpening0C D_801171B8_opening[];
+extern UnkOpening1C D_80114EB0_opening[];
+
+typedef struct UnkOpening2C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s32 pos[3];
+    /* 0x10 */ Vec scale;
+    /* 0x1C */ Vec rot;
+    /* 0x28 */ char unk_28[4];
+} UnkOpening2C; // sizeof 0x2C
+
+extern UnkOpening2C D_80115630_opening[];
+
+void func_8011105C_opening(void);
+
+void opModelKillAll(void);
+
+void opSprKillAll(void);
+
+void opSprDispOff(s32);
+
+void opSprDispOn(s32);
+
+void opDemoCreate(void);
+void opObjectInit(void);
+
+void opObjectInit(void);
+void opTitleCreate(void);
+
+void func_8010621C_opening(void);
+void func_801067D4_opening(void);
+void func_80107A4C_opening(void);
+
+void func_80107B74_opening(void);
+void func_80110B9C_opening(void);
+void opContErrorKill(void);
+void opDemoObjKillAll(void);
+void opWipeKill(s32);
+
+void opEspKill(void);
+void opAnimKill(s32);
+
+void func_8000BBFC_main(u16, s16);
+
+void func_8000BC48_main(u16, u16);
+
+void func_8000BC88_main(u16, u16);
+
+void func_8000BCC8_main(u16, s32);
+
+void func_8001C814_main(s16, s16, s16);
+
+void func_8005FFA8_main(s16);
+
+void func_8005FE90_main(s16);
+
+void func_8000BBD4_main(u16, s16, s16);
+
+void func_8000BE5C_main(u16, f32, f32);
+
+u16 func_8000B108_main(s32, s32);
+void Hu3DModelPosSet(s16, f32, f32, f32);
+void Hu3DModelRotSet(s16, f32, f32, f32);
+void Hu3DModelScaleSet(s16, f32, f32, f32);
+
+void func_8001C258_main(s16, s32, s32);
+
+void func_8001C624_main(s16, s16, s16, s16, s16);
+
+void func_8001C92C_main(s16, f32);
+
+void func_8000BDDC_main(u16, s32);
+void func_8000BD94_main(u16, s32, s32);
+
+void func_80107140_opening(s32, s32, s32, s32, s32, s32, s32);
+
+void opEspCreate(s32, s16);
+
+extern Vec D_80117350_opening[3];
+
+void opDemoObjKill(s32);
+
+void opModelKill(s32);
+
+void opSprKill(s32);
+
+extern Process *D_80114EA0_opening;
+void opEventInit(void);
+void opDemoMain(void);
+
+extern Process *D_80114EA0_opening;
+void opEventInit(void);
+void opTitleMain(void);
+
+void opTitleSprMain(void);
+
+void opDemoEvent(void);
+
+typedef struct OpDemoObj {
+    /* 0x00 */ s32 active;
+    /* 0x04 */ char unk_04[8];
+    /* 0x0C */ u8 color[4];
+    /* 0x10 */ s16 model;
+    /* 0x12 */ char unk_12[0x2A];
+} OpDemoObj; // sizeof 0x3C
+
+extern OpDemoObj D_80117388_opening[];
+
+typedef struct OpSwirlParticle {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 riseAngle;
+    /* 0x08 */ f32 height;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ f32 angle;
+    /* 0x1C */ f32 radiusSpeed;
+    /* 0x20 */ f32 radius;
+    /* 0x24 */ f32 angleSpeed;
+    /* 0x28 */ f32 yScale;
+    /* 0x2C */ f32 xzScale;
+} OpSwirlParticle; // size 0x30
+
+typedef struct OpSwirlWork {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 frame;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ f32 duration;
+    /* 0x0C */ f32 totalAngle;
+    /* 0x10 */ f32 maxRadius;
+    /* 0x14 */ f32 riseSpeed;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ Vec center;
+    /* 0x28 */ char unk28[0x30];
+    /* 0x58 */ OpSwirlParticle *particles;
+} OpSwirlWork;
+
+void func_80107A90_opening(s32);
+
+s32 func_800452A0_main(void *, void *);
+
+typedef struct OpeningSprSlot {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ u8 id;
+} OpeningSprSlot;
+extern OpeningSprSlot D_800D20B8_main[];
+extern OpeningSprSlot D_800D5570_main[];
+
+void func_80111028_opening(void);
+void func_80111090_opening(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleObjectSetup);
+void opTitleObjectSetup(void) {
+    opObjectInit();
+    opTitleCreate();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80105C2C_opening);
+void func_80105C2C_opening(void) {
+    opObjectInit();
+    opDemoCreate();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoObjectSetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEventInit);
+void opEventInit(void) {
+    opDemoEndReset();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleCreate);
+void opTitleCreate(void) {
+    opEventInit();
+    D_80114EA0_opening = omAddPrcObj(opTitleMain, 0x5000, 0x800, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoCreate);
+void opDemoCreate(void) {
+    opEventInit();
+    D_80114EA0_opening = omAddPrcObj(opDemoMain, 0x5000, 0x800, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEventCreate);
+Process *opDemoEventCreate(void) {
+    Process *parent = HuPrcCurrentGet();
+    Process *process = omAddPrcObj(opDemoEvent, 0x5000, 0x2000, 0);
+
+    HuPrcChildLink(parent, process);
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80105F68_opening);
+Process *func_80105F68_opening(void) {
+    Process *parent = HuPrcCurrentGet();
+    Process *process = omAddPrcObj(opTitleSprMain, 0x5000, 0x2000, 0);
+
+    HuPrcChildLink(parent, process);
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opBtnStartCheck);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEndReset);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEndSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEndGet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801061F0_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_8010621C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opAnimIdGet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEspIdGet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opAnimCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opAnimKill);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEspCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opEspKill);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprBGCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprKill);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprKillAll);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprDispOn);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprDispOff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprBGDispOn);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprBGDispOff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprPosSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprPosGet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprScaleSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprAlphaSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprAttrSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSprAttrReset);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80106734_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80106768_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801067D4_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelKill);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelKillAll);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelIdGet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionIdGet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelRotSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelPosSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelScaleSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelPosGet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelRotGet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelScaleGet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelDispOff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opModelDispOn);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionFlagSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionShiftSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80106DD0_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionSpeedSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionTimeSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionEndWait);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionEndCheck);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opMotionSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107048_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801070AC_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801070D8_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107140_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_8010738C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801074D8_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107640_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801077E8_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801078B4_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107980_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107A4C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107A90_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107B74_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107BD8_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107C08_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107C70_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107CA0_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107CD0_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107D9C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107DD8_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107E10_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107E2C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107E80_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107EBC_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80107EF4_opening);
-
-void opDemoEventSetup(void) {
-    func_801061F0_opening();
-    func_80110F48_opening();
-    CameraViewportSet(0, &D_80114BB8_opening, &D_80114BC4_opening);
-    CameraScissorSet(0, &D_80114BD0_opening);
-    func_800E6630_shared_board((u32)hvq_data_ROM_START);
-    func_80112944_opening();
-    func_80110B90_opening();
-    opContErrorCreate();
+s32 opBtnStartCheck(void) {
+    if (GWContErrorGet() == 1) {
+        return (D_800D5558_main[0] >> 12) & 1;
+    }
+    return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80108118_opening);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/opening/523FD0", D_80114CE4_opening);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/opening/523FD0", D_80114D84_opening);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/opening/523FD0", D_80114D90_opening);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/opening/523FD0", D_80114D9C_opening);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/opening/523FD0", D_80114DA8_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEvent);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoEventKill);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110B90_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110B9C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110C04_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110D8C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoCharCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoShadowCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoModelKill);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoSprKill);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110F48_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80110FB0_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111028_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_8011105C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111090_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801110AC_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801110F0_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111164_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801111AC_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_8011124C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111490_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111580_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801117D4_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111984_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111B34_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111C08_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111C30_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111C88_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111DDC_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80111F58_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80112120_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleSetup);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleSprMain);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleKill);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80112944_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoObjKillAll);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoObjKill);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoObjCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80112A74_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80112BA0_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80112C8C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80112D30_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoOutEffMain);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoOutEffCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoGuideInEffMain);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoGuideInEffCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoStarWaitMain);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoStarWaitCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801134FC_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_8011361C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_8011373C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801139B0_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80113AE8_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80113E8C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80114150_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_80114250_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeDraw);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeColorSet);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeInMain);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeOutMain);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeKill);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeInCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeOutCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeWhiteInCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opWipeWhiteOutCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801149A4_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opSleep);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opContErrorCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opContErrorDispOn);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opContErrorDispOff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opContErrorKill);
+void opDemoEndReset(void) {
+    D_80114EA4_opening = 0;
+}
+
+void opDemoEndSet(s32 arg0) {
+    D_80114EA4_opening = arg0;
+}
+
+s32 opDemoEndGet(void) {
+    return D_80114EA4_opening;
+}

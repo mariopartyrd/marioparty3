@@ -1,22 +1,234 @@
 #include "common.h"
+extern u8 D_80111678_messy_memory[4][10];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801059A0_messy_memory);
+typedef struct CoconutConkWork {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ s16 unk_16;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ s32 unk_38;
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ s16 unk_40;
+    /* 0x42 */ s16 unk_42;
+    /* 0x44 */ Vec unk_44;
+    /* 0x50 */ Vec unk_50;
+    /* 0x5C */ Vec unk_5C;
+    /* 0x68 */ f32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ f32 unk_74;
+    /* 0x78 */ Vec unk_78;
+} CoconutConkWork; // sizeof 0x84
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801059BC_messy_memory);
+omObjData *func_80045ED0_main(u32 arg0);
+extern s16 D_80115D84_messy_memory[];
+extern s16 D_8011133C_messy_memory;
+extern s32 D_80110FC0_messy_memory[];
+f32 func_801059BC_messy_memory(f32 angle, f32 delta);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80105A3C_messy_memory);
+extern u8 D_80111630_messy_memory[];
+extern u8 D_80111639_messy_memory;
+extern u8 D_8011163B_messy_memory;
+extern s16 D_80111650_messy_memory;
+extern f32 D_80115D7C_messy_memory;
+extern s16 D_80115D8E_messy_memory;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80105B04_messy_memory);
+extern u8 D_80115D8C_messy_memory;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80105B7C_messy_memory);
+void func_80110EC4_messy_memory(void);
+
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+
+void func_8010FD60_messy_memory(omObjData *obj);
+
+extern omObjData *D_80113A94_messy_memory;
+void func_8010F04C_messy_memory();
+
+void func_80105B88_messy_memory(void);
+
+extern HuSprite_Unk84_Struct *D_80111654_messy_memory;
+extern HuSprite_Unk84_Struct *D_801116D8_messy_memory;
+extern omObjData *D_80111A9C_messy_memory;
+
+typedef struct MessyMemoryObjSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ char unk16[2];
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ char unk2C[0xC];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ char unk40[2];
+    /* 0x42 */ u16 unk42;
+    /* 0x44 */ f32 x;
+    /* 0x48 */ f32 y;
+    /* 0x4C */ char unk4C[0x10];
+    /* 0x5C */ f32 unk5C;
+    /* 0x60 */ f32 unk60;
+    /* 0x64 */ char unk64[0x20];
+} MessyMemoryObjSlot; // sizeof 0x84
+extern MessyMemoryObjSlot D_80111910_messy_memory[];
+extern MessyMemoryObjSlot D_80113B18_messy_memory[];
+
+int abs(int);
+typedef struct MessyMemoryPos16 {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+} MessyMemoryPos16;
+
+typedef struct MessyMemoryVec2 {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+} MessyMemoryVec2;
+
+extern MessyMemoryPos16 D_80110FE0_messy_memory[];
+extern MessyMemoryPos16 D_80110FF4_messy_memory[];
+extern MessyMemoryPos16 D_80111044_messy_memory[];
+extern MessyMemoryPos16 D_80111094_messy_memory[];
+extern MessyMemoryVec2 D_801110A4_messy_memory[];
+extern MessyMemoryVec2 D_80111298_messy_memory[];
+extern u8 D_80111638_messy_memory;
+extern u8 D_8011163A_messy_memory;
+extern f32 D_8011165C_messy_memory;
+extern u8 D_80111674_messy_memory;
+extern f32 D_801116A0_messy_memory;
+extern u8 D_801116A4_messy_memory[];
+extern u8 D_801116B0_messy_memory[];
+extern u8 D_801116E0_messy_memory[];
+extern MessyMemoryObjSlot D_80111700_messy_memory[];
+extern MessyMemoryObjSlot D_80112FC0_messy_memory[];
+extern MessyMemoryVec2 D_80115D20_messy_memory[];
+extern u8 D_80115D76_messy_memory[];
+extern u8 D_80115D90_messy_memory[];
+extern u8 D_80115D9A_messy_memory;
+void func_8000BC88_main(u16, s32);
+void func_8000BE5C_main(u16, f32, f32);
+void func_801063FC_messy_memory(omObjData *);
+
+void func_801059A0_messy_memory(void) {
+    func_80110EC4_messy_memory();
+}
+
+f32 func_801059BC_messy_memory(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
+
+void func_80105A3C_messy_memory(void) {
+    CoconutConkWork *work;
+    u32 i;
+
+    for (i = 0, work = D_80111700_messy_memory; i < 136; i++, work++) {
+        work->obj = NULL;
+        work->unk_04 = 0;
+        work->unk_06 = 0;
+        work->unk_08 = 0;
+        work->unk_0A = 0;
+        work->unk_0C = 0;
+        work->unk_0E = 0;
+        work->unk_10 = 0;
+        work->unk_12 = 0;
+        work->unk_14 = 0;
+        work->unk_16 = 0;
+        work->unk_18 = 0;
+        work->unk_1C = 0;
+        work->unk_20 = 0;
+        work->unk_24 = 0;
+        work->unk_28 = 0;
+        work->unk_2C = 0;
+        work->unk_30 = 0;
+        work->unk_34 = 0;
+        work->unk_38 = 0;
+        work->unk_3C = 0;
+        work->unk_40 = -1;
+        work->unk_42 = -1;
+        work->unk_44.x = work->unk_44.y = work->unk_44.z = 0.0f;
+        work->unk_50.x = work->unk_50.y = work->unk_50.z = 0.0f;
+        work->unk_5C.x = work->unk_5C.y = work->unk_5C.z = 0.0f;
+        work->unk_68 = 0.0f;
+        work->unk_6C = 0.0f;
+        work->unk_70 = 0.0f;
+        work->unk_74 = 0.0f;
+        work->unk_78.x = work->unk_78.y = work->unk_78.z = 0.0f;
+    }
+}
+
+void func_80105B04_messy_memory(s32 arg0) {
+    D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
+    D_800D5558_main[GwPlayer[arg0].pad] = 0;
+    D_800CBB6E_main[GwPlayer[arg0].pad] = 0;
+    D_800D20A1_main[GwPlayer[arg0].pad] = 0;
+}
+
+void func_80105B7C_messy_memory(u8 arg0) {
+    D_80115D8C_messy_memory = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80105B88_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801060E0_messy_memory);
+void func_801060E0_messy_memory(omObjData *obj) {
+    switch (D_80115D8C_messy_memory) {
+        case 8:
+            func_8001C258_main(obj->model[0], 4, 0);
+            break;
+        case 12:
+            func_8001C258_main(obj->model[0], 4, 4);
+            break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106140_messy_memory);
+void func_80106140_messy_memory(omObjData *obj) {
+    obj->model[0] = func_8001AC8C_main(0, func_80105B88_messy_memory, 2);
+    func_8001C8A8_main(obj->model[0], 2);
+    func_8001C258_main(obj->model[0], 4, 4);
+    obj->func = func_801060E0_messy_memory;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801061AC_messy_memory);
+void func_801061AC_messy_memory(void) {
+    omObjData *obj;
+
+    D_80111654_messy_memory = func_80055194_main(func_8000B838_main(0x3E0002));
+    D_801116D8_messy_memory = func_80055194_main(func_8000B838_main(0x3E0004));
+    obj = omAddObj(200, 1, 0, -1, func_80106140_messy_memory);
+    obj->work[0] = 0;
+    D_80111A9C_messy_memory = obj;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_801113F0_messy_memory);
 
@@ -38,7 +250,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010622
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801063FC_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106588_messy_memory);
+void func_80106588_messy_memory(void) {
+    u8 i;
+    MessyMemoryObjSlot *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 2; i++) {
+        slot = &D_80111910_messy_memory[i];
+        obj = omAddObj(950, 0, 0, -1, func_801063FC_messy_memory);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106620_messy_memory);
 
@@ -48,9 +271,778 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801067D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106800_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106C60_messy_memory);
+extern s16 D_80111338_messy_memory;
+extern s16 D_8011133A_messy_memory;
+extern s32 D_80111640_messy_memory[];
+extern u8 D_80111670_messy_memory[];
+extern u8 D_80115D72_messy_memory[];
+extern u8 D_80115D80_messy_memory[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80107C88_messy_memory);
+void func_80106C60_messy_memory(omObjData *obj) {
+    MessyMemoryObjSlot *cur;
+    MessyMemoryObjSlot *cell;
+    MessyMemoryObjSlot *cell2;
+    omObjData *o;
+    s32 row;
+    s32 row2;
+    s32 idx;
+    f32 a;
+    f32 b;
+    u16 pid;
+    u8 j;
+    u8 k;
+    u8 m;
+    u8 hit;
+    u8 free;
+
+    pid = obj->work[0];
+    cur = &D_80111700_messy_memory[pid];
+    if (D_800D5558_main[GwPlayer[pid].pad] & 0x2000) {
+        switch (D_80115D80_messy_memory[pid]) {
+            case 0:
+                D_80115D80_messy_memory[pid] = 1;
+                break;
+            case 1:
+                D_80115D80_messy_memory[pid] = 2;
+                break;
+        }
+    }
+    if (D_80115D80_messy_memory[pid] != 0) {
+        return;
+    }
+    free = 1;
+    hit = 0;
+    D_80115D72_messy_memory[obj->work[0]] = 0xFF;
+    for (k = 0; k < 10; k++) {
+        a = D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x;
+        if (a - 7.0f <= cur->x && cur->x <= a + 7.0f) {
+            b = D_80111044_messy_memory[k].y + D_80110FE0_messy_memory[pid].y;
+            if (b - 15.0f <= cur->y && cur->y <= b + 6.0f) {
+                free = 0;
+            }
+        }
+    }
+    for (k = 10; k < 20; k++) {
+        a = D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x;
+        if (a - 7.0f <= cur->x && cur->x <= a + 7.0f) {
+            b = D_80111044_messy_memory[k].y + D_80110FE0_messy_memory[pid].y;
+            if (b - 7.0f <= cur->y && cur->y <= b + 6.0f) {
+                free = 0;
+            }
+        }
+    }
+    if (D_80111670_messy_memory[pid] == 1) {
+        for (j = 0; j < 10; j++) {
+            row = pid * 10 + 8;
+            cell = &D_80111700_messy_memory[j + row];
+            o = cell->obj;
+            if (cur->x == cell->x && cur->y == cell->y) {
+                for (k = 0; k < 10; k++) {
+                    cell2 = &D_80111700_messy_memory[k + row];
+                    if (o->work[1] * 10 + o->work[0] != cell2->obj->work[1] * 10 + cell2->obj->work[0]) {
+                        for (m = 0; m < 20; m++) {
+                            if (D_80111044_messy_memory[m].x + D_80110FE0_messy_memory[pid].x <= cell2->x && cell2->x <= D_80111044_messy_memory[m].x + D_80110FE0_messy_memory[pid].x) {
+                                if (m < 10) {
+                                    if (cell2->x - 7.0f <= cur->x && cur->x <= cell2->x + 7.0f && cell2->y - 15.0f <= cur->y && cur->y <= cell2->y + 6.0f) {
+                                        hit = 1;
+                                    }
+                                } else {
+                                    if (cell2->x - 7.0f <= cur->x && cur->x <= cell2->x + 7.0f && cell2->y - 7.0f <= cur->y && cur->y <= cell2->y + 6.0f) {
+                                        hit = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (free | hit) {
+        D_80115D72_messy_memory[obj->work[0]] = 0x96;
+    }
+    if (D_800D5558_main[GwPlayer[pid].pad] & 0x8000) {
+        switch (D_80111670_messy_memory[pid]) {
+            case 0:
+                for (j = 0; j < 10; j++) {
+                    for (k = 0; k < 4; k++) {
+                        idx = k * 10 + 8;
+                        cell = &D_80111700_messy_memory[j + idx];
+                        for (m = 0; m < 20; m++) {
+                            if (D_80111044_messy_memory[m].x + D_80110FE0_messy_memory[pid].x <= cell->x && cell->x <= D_80111044_messy_memory[m].x + D_80110FE0_messy_memory[pid].x) {
+                                if (m < 10) {
+                                    if (cell->x - 7.0f <= cur->x && cur->x <= cell->x + 7.0f && cell->y - 15.0f <= cur->y && cur->y <= cell->y + 6.0f) {
+                                        D_801116B0_messy_memory[k * 10 + j] = 1;
+                                        D_80111640_messy_memory[obj->work[0]] = 1;
+                                        func_8004AC98_main(D_80111338_messy_memory, obj->work[0]);
+                                        D_80111670_messy_memory[pid] = 1;
+                                        omVibrate(pid, 5, 0, 5);
+                                    }
+                                } else {
+                                    if (cell->x - 7.0f <= cur->x && cur->x <= cell->x + 7.0f && cell->y - 7.0f <= cur->y && cur->y <= cell->y + 6.0f) {
+                                        D_801116B0_messy_memory[k * 10 + j] = 1;
+                                        D_80111640_messy_memory[obj->work[0]] = 1;
+                                        func_8004AC98_main(D_80111338_messy_memory, obj->work[0]);
+                                        D_80111670_messy_memory[pid] = 1;
+                                        omVibrate(pid, 5, 0, 5);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+            case 1:
+                hit = 0;
+                for (j = 0; j < 10; j++) {
+                    row2 = pid * 10 + 8;
+                    cell = &D_80111700_messy_memory[j + row2];
+                    o = cell->obj;
+                    if (cur->x == cell->x && cur->y == cell->y) {
+                        for (k = 0; k < 10; k++) {
+                            cell2 = &D_80111700_messy_memory[k + row2];
+                            if (o->work[1] * 10 + o->work[0] != cell2->obj->work[1] * 10 + cell2->obj->work[0]) {
+                                for (m = 0; m < 20; m++) {
+                                    if (D_80111044_messy_memory[m].x + D_80110FE0_messy_memory[pid].x <= cell2->x && cell2->x <= D_80111044_messy_memory[m].x + D_80110FE0_messy_memory[pid].x) {
+                                        if (m < 10) {
+                                            if (cell2->x - 7.0f <= cur->x && cur->x <= cell2->x + 7.0f && cell2->y - 15.0f <= cur->y && cur->y <= cell2->y + 6.0f) {
+                                                hit = 1;
+                                            }
+                                        } else {
+                                            if (cell2->x - 7.0f <= cur->x && cur->x <= cell2->x + 7.0f && cell2->y - 7.0f <= cur->y && cur->y <= cell2->y + 6.0f) {
+                                                hit = 1;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if (hit == 0) {
+                            for (k = 0; k < 10; k++) {
+                                if (D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x - 7.0f <= cur->x && cur->x <= D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x + 7.0f) {
+                                    b = D_80111044_messy_memory[k].y + D_80110FE0_messy_memory[pid].y;
+                                    if (b - 15.0f <= cur->y && cur->y <= b + 6.0f) {
+                                        D_801116B0_messy_memory[obj->work[0] * 10 + j] = 0;
+                                        cell->x = D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x;
+                                        cell->y = D_80111044_messy_memory[k].y + D_80110FE0_messy_memory[pid].y;
+                                        D_80111640_messy_memory[obj->work[0]] = 0;
+                                        func_8004AC98_main(D_8011133A_messy_memory, obj->work[0]);
+                                        D_80111670_messy_memory[pid] = 0;
+                                        omVibrate(pid, 2, 3, 10);
+                                    }
+                                }
+                            }
+                            for (k = 10; k < 20; k++) {
+                                if (D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x - 7.0f <= cur->x && cur->x <= D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x + 7.0f) {
+                                    b = D_80111044_messy_memory[k].y + D_80110FE0_messy_memory[pid].y;
+                                    if (b - 7.0f <= cur->y && cur->y <= b + 6.0f) {
+                                        D_801116B0_messy_memory[obj->work[0] * 10 + j] = 0;
+                                        cell->x = D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x;
+                                        cell->y = D_80111044_messy_memory[k].y + D_80110FE0_messy_memory[pid].y;
+                                        D_80111640_messy_memory[obj->work[0]] = 0;
+                                        func_8004AC98_main(D_8011133A_messy_memory, obj->work[0]);
+                                        D_80111670_messy_memory[pid] = 0;
+                                        omVibrate(pid, 2, 3, 10);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+        }
+    }
+    if (D_800CBB6E_main[GwPlayer[pid].pad] < -29) {
+        cur->x -= 2.0f;
+        if (cur->x < D_80110FE0_messy_memory[pid].x + 30.0f) {
+            cur->x = D_80110FE0_messy_memory[pid].x + 30.0f;
+        }
+    }
+    if (D_800CBB6E_main[GwPlayer[pid].pad] >= 30) {
+        cur->x += 2.0f;
+        if (D_80110FE0_messy_memory[pid].x + 140.0f < cur->x) {
+            cur->x = D_80110FE0_messy_memory[pid].x + 140.0f;
+        }
+    }
+    if (D_800D20A1_main[GwPlayer[pid].pad] >= 30) {
+        cur->y -= 2.0f;
+        if (cur->y < D_80110FE0_messy_memory[pid].y + 20.0f) {
+            cur->y = D_80110FE0_messy_memory[pid].y + 20.0f;
+        }
+    }
+    if (D_800D20A1_main[GwPlayer[pid].pad] < -29) {
+        cur->y += 2.0f;
+        if (D_80110FE0_messy_memory[pid].y + 108.0f < cur->y) {
+            cur->y = D_80110FE0_messy_memory[pid].y + 108.0f;
+        }
+    }
+}
+
+#define MM_STEER(cur)                 \
+    cur->unk24 = 0.0f;                \
+    cur->unk28 = 0.0f;                \
+    if (cur->unk1C + 5.0f < cur->x) { \
+        cur->unk24 = 1.0f;            \
+    }                                 \
+    if (cur->x < cur->unk1C - 5.0f) { \
+        cur->unk24 = 2.0f;            \
+    }                                 \
+    if (cur->unk20 + 5.0f < cur->y) { \
+        cur->unk28 = 1.0f;            \
+    }                                 \
+    if (cur->y < cur->unk20 - 5.0f) { \
+        cur->unk28 = 2.0f;            \
+    }
+
+void func_80107C88_messy_memory(omObjData *obj) {
+    MessyMemoryObjSlot *cur;
+    MessyMemoryObjSlot *cell;
+    MessyMemoryObjSlot *cell2;
+    omObjData *o;
+    f32 a;
+    f32 b;
+    u16 pid;
+    u8 i;
+    u8 k;
+    u8 m;
+    u8 r;
+    u8 hit;
+    u8 free;
+    u8 found;
+    s32 row;
+
+    pid = obj->work[0];
+    cur = &D_80111700_messy_memory[pid];
+    if (cur->unk14 >= 7) {
+        if (cur->unk12 == 0) {
+            switch (GwPlayer[pid].cpu_difficulty) {
+                case 0:
+                    if (rand8() < 30) {
+                        cur->unk12 = 1;
+                    }
+                    break;
+                case 1:
+                    if (rand8() < 20) {
+                        cur->unk12 = 1;
+                    }
+                    break;
+                case 2:
+                    if (rand8() < 20) {
+                        cur->unk12 = 1;
+                    }
+                    break;
+                case 3:
+                    if (rand8() < 30) {
+                        cur->unk12 = 1;
+                    }
+                    break;
+            }
+        }
+        if (cur->unk12 == 2) {
+            if (D_80115D8E_messy_memory == 300 || D_80115D8E_messy_memory == 210) {
+                switch (GwPlayer[pid].cpu_difficulty) {
+                    case 0:
+                        if (rand8() < 250) {
+                            cur->unk12 = 3;
+                        }
+                        break;
+                    case 1:
+                        if (rand8() < 200) {
+                            cur->unk12 = 3;
+                        }
+                        break;
+                    case 2:
+                        if (rand8() < 150) {
+                            cur->unk12 = 3;
+                        }
+                        break;
+                    case 3:
+                        if (rand8() < 50) {
+                            cur->unk12 = 3;
+                        }
+                        break;
+                }
+            }
+        }
+        if (cur->unk12 == 5) {
+            switch (GwPlayer[pid].cpu_difficulty) {
+                case 0:
+                    if (rand8() < 250) {
+                        cur->unk12 = 6;
+                    }
+                    break;
+                case 1:
+                    if (rand8() < 250) {
+                        cur->unk12 = 6;
+                    }
+                    break;
+                case 2:
+                    if (rand8() < 250) {
+                        cur->unk12 = 6;
+                    }
+                    break;
+                case 3:
+                    if (rand8() < 250) {
+                        cur->unk12 = 6;
+                    }
+                    break;
+            }
+        }
+    }
+    if (cur->unk12 == 1 || cur->unk12 == 3 || cur->unk12 == 6) {
+        switch (D_80115D80_messy_memory[pid]) {
+            case 0:
+                D_80115D80_messy_memory[pid] = 1;
+                cur->unk12++;
+                cur->unk06 = 0;
+                break;
+            case 1:
+                D_80115D80_messy_memory[pid] = 2;
+                cur->unk12++;
+                cur->unk06 = 0;
+                break;
+        }
+    }
+    if (D_80115D80_messy_memory[pid] != 0) {
+        return;
+    }
+    free = 1;
+    hit = 0;
+    D_80115D72_messy_memory[obj->work[0]] = 0xFF;
+    for (i = 0; i < 10; i++) {
+        a = D_80111044_messy_memory[i].x + D_80110FE0_messy_memory[pid].x;
+        if (a - 7.0f <= cur->x && cur->x <= a + 7.0f) {
+            if (D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[pid].y - 15.0f <= cur->y && cur->y <= D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[pid].y + 6.0f) {
+                free = 0;
+            }
+        }
+    }
+    for (i = 10; i < 20; i++) {
+        a = D_80111044_messy_memory[i].x + D_80110FE0_messy_memory[pid].x;
+        if (a - 7.0f <= cur->x && cur->x <= a + 7.0f) {
+            if (D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[pid].y - 7.0f <= cur->y && cur->y <= D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[pid].y + 6.0f) {
+                free = 0;
+            }
+        }
+    }
+    if (D_80111670_messy_memory[pid] == 1) {
+        for (k = 0; k < 10; k++) {
+            row = pid * 10 + 8;
+            cell = &D_80111700_messy_memory[k + row];
+            o = cell->obj;
+            if (cur->x == cell->x && cur->y == cell->y) {
+                for (i = 0; i < 10; i++) {
+                    cell2 = &D_80111700_messy_memory[i + row];
+                    if (o->work[1] * 10 + o->work[0] != cell2->obj->work[1] * 10 + cell2->obj->work[0]) {
+                        for (m = 0; m < 20; m++) {
+                            if (D_80111044_messy_memory[m].x + D_80110FE0_messy_memory[pid].x <= cell2->x && cell2->x <= D_80111044_messy_memory[m].x + D_80110FE0_messy_memory[pid].x) {
+                                if (m < 10) {
+                                    if (cell2->x - 7.0f <= cur->x && cur->x <= cell2->x + 7.0f && cell2->y - 15.0f <= cur->y && cur->y <= cell2->y + 6.0f) {
+                                        hit = 1;
+                                    }
+                                } else {
+                                    if (cell2->x - 7.0f <= cur->x && cur->x <= cell2->x + 7.0f && cell2->y - 7.0f <= cur->y && cur->y <= cell2->y + 6.0f) {
+                                        hit = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (free | hit) {
+        D_80115D72_messy_memory[obj->work[0]] = 0x96;
+    }
+    if (cur->unk12 == 0) {
+        switch (cur->unk06) {
+            case 0:
+                r = rand8() % 10;
+                cell = &D_80111700_messy_memory[r + 8 + pid * 10];
+                if (D_80110FE0_messy_memory[pid].y + 80.0f < cell->y) {
+                    cur->unk08 = r;
+                    cur->unk1C = cell->x;
+                    cur->unk20 = cell->y;
+                    cur->unk06 = 1;
+                }
+                if (cur->unk06 != 1 && D_80111678_messy_memory[pid][r] == 0 && D_80115D8E_messy_memory >= 451) {
+                    cur->unk08 = r;
+                    cur->unk1C = cell->x;
+                    cur->unk20 = cell->y;
+                    cur->unk06 = 10;
+                }
+                break;
+            case 10:
+                MM_STEER(cur);
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                if (cell->x - 5.0f <= cur->x && cur->x <= cell->x + 5.0f && cell->y - 5.0f <= cur->y && cur->y <= cell->y + 5.0f) {
+                    cur->unk06 = 0;
+                }
+                break;
+            case 9:
+                for (k = 0; k < 10; k++) {
+                    if (k != cur->unk08) {
+                        cell = &D_80111700_messy_memory[k + 8 + pid * 10];
+                        if (D_80110FE0_messy_memory[pid].y + 80.0f < cell->y) {
+                            cur->unk08 = k;
+                            cur->unk1C = cell->x;
+                            cur->unk20 = cell->y;
+                            cur->unk06 = 1;
+                        }
+                    }
+                }
+                if (cur->unk06 != 1) {
+                    cur->unk06 = 0;
+                }
+                break;
+            case 1:
+                MM_STEER(cur);
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                if (cell->x - 5.0f <= cur->x && cur->x <= cell->x + 5.0f && cell->y - 5.0f <= cur->y && cur->y <= cell->y + 5.0f) {
+                    D_801116B0_messy_memory[pid * 10 + cur->unk08] = 1;
+                    D_80111640_messy_memory[obj->work[0]] = 1;
+                    func_8004AC98_main(D_80111338_messy_memory, obj->work[0]);
+                    D_80111670_messy_memory[pid] = 1;
+                    if (D_80111678_messy_memory[pid][cur->unk08] == 1) {
+                        cur->unk06 = 2;
+                    } else {
+                        cur->unk06 = 3;
+                    }
+                }
+                break;
+            case 2:
+                o = D_80111700_messy_memory[cur->unk08 + 8 + pid * 10].obj;
+                for (k = 0; k < 10; k++) {
+                    if (D_801116A4_messy_memory[k] == o->work[0]) {
+                        cur->unk1C = D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x;
+                        cur->unk20 = D_80111044_messy_memory[k].y + D_80110FE0_messy_memory[pid].y;
+                        cur->unk0A = k;
+                        cur->unk06 = 4;
+                    }
+                }
+                break;
+            case 3:
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                o = cell->obj;
+                r = rand8() % 10;
+                found = 0;
+                for (k = 0; k < 10; k++) {
+                    cell2 = &D_80111700_messy_memory[k + 8 + pid * 10];
+                    if (D_80111044_messy_memory[r].x + D_80110FE0_messy_memory[pid].x == cell2->x && D_80111044_messy_memory[r].y + D_80110FE0_messy_memory[pid].y == cell2->y) {
+                        found = 1;
+                    }
+                }
+                for (k = 0; k < 10; k++) {
+                    if (D_80111678_messy_memory[pid][k] == 1 && D_801116A4_messy_memory[r] == k) {
+                        found = 1;
+                    }
+                }
+                if (!found && D_801116A4_messy_memory[r] != o->work[0]) {
+                    cur->unk1C = D_80111044_messy_memory[r].x + D_80110FE0_messy_memory[pid].x;
+                    cur->unk20 = D_80111044_messy_memory[r].y + D_80110FE0_messy_memory[pid].y;
+                    cur->unk0A = r;
+                    cur->unk06 = 4;
+                    cur->unk0E = 0;
+                }
+                if (!found && D_801116A4_messy_memory[r] == o->work[0] && cur->unk14 >= 6) {
+                    cur->unk1C = D_80111044_messy_memory[10].x + D_80110FE0_messy_memory[pid].x;
+                    cur->unk20 = D_80111044_messy_memory[10].y + D_80110FE0_messy_memory[pid].y;
+                    cur->unk0A = r;
+                    cur->unk0C = 10;
+                    cur->unk06 = 5;
+                    cur->unk0E = 0;
+                }
+                cur->unk0E++;
+                if (cur->unk0E >= 50) {
+                    cur->unk0E = 0;
+                    cur->unk06 = 9;
+                    for (i = 0; i < 20; i++) {
+                        if (D_80111044_messy_memory[i].x + D_80110FE0_messy_memory[pid].x - 7.0f <= cur->x && cur->x <= D_80111044_messy_memory[i].x + D_80110FE0_messy_memory[pid].x + 7.0f) {
+                            if (D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[pid].y - 7.0f <= cur->y && cur->y <= D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[pid].y + 6.0f) {
+                                D_801116B0_messy_memory[pid * 10 + cur->unk08] = 0;
+                                cell->x = D_80111044_messy_memory[i].x + D_80110FE0_messy_memory[pid].x;
+                                cell->y = D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[pid].y;
+                                D_80111640_messy_memory[obj->work[0]] = 0;
+                                func_8004AC98_main(D_8011133A_messy_memory, obj->work[0]);
+                                D_80111670_messy_memory[pid] = 0;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 4:
+                MM_STEER(cur);
+                if (D_80115D8E_messy_memory >= 151) {
+                    switch (GwPlayer[pid].cpu_difficulty) {
+                        case 0:
+                            if (rand8() < 30) {
+                                cur->unk06 = 8;
+                            }
+                            break;
+                        case 1:
+                            if (rand8() < 7) {
+                                cur->unk06 = 8;
+                            }
+                            break;
+                        case 2:
+                            if (rand8() < 5) {
+                                cur->unk06 = 8;
+                            }
+                            break;
+                        case 3:
+                            if (rand8() < 3) {
+                                cur->unk06 = 8;
+                            }
+                            break;
+                    }
+                }
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                if (cur->unk1C - 5.0f <= cur->x && cur->x <= cur->unk1C + 5.0f && cur->unk20 - 5.0f <= cur->y && cur->y <= cur->unk20 + 5.0f) {
+                    D_801116B0_messy_memory[pid * 10 + cur->unk08] = 0;
+                    D_80111640_messy_memory[obj->work[0]] = 0;
+                    func_8004AC98_main(D_8011133A_messy_memory, obj->work[0]);
+                    D_80111670_messy_memory[pid] = 0;
+                    cell->x = D_80111044_messy_memory[cur->unk0A].x + D_80110FE0_messy_memory[pid].x;
+                    cell->y = D_80111044_messy_memory[cur->unk0A].y + D_80110FE0_messy_memory[pid].y;
+                    cur->unk06 = 0;
+                    cur->unk14++;
+                }
+                break;
+            case 8:
+                cur->unk10++;
+                if (cur->unk10 % 10 == 0) {
+                    cur->unk24 = 0.0f;
+                    cur->unk28 = 0.0f;
+                    r = rand8();
+                    if (r % 2 == 0) {
+                        cur->unk24 = 1.0f;
+                    }
+                    if (r % 2 == 1) {
+                        cur->unk24 = 2.0f;
+                    }
+                    if (r % 3 == 0) {
+                        cur->unk28 = 1.0f;
+                    }
+                    if (r % 3 == 1) {
+                        cur->unk28 = 2.0f;
+                    }
+                }
+                if (cur->unk10 >= 31) {
+                    cur->unk10 = 0;
+                    cur->unk06 = 4;
+                }
+                break;
+            case 5:
+                MM_STEER(cur);
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                if (cur->unk1C - 5.0f <= cur->x && cur->x <= cur->unk1C + 5.0f && cur->unk20 - 5.0f <= cur->y && cur->y <= cur->unk20 + 5.0f) {
+                    D_801116B0_messy_memory[pid * 10 + cur->unk08] = 0;
+                    D_80111640_messy_memory[obj->work[0]] = 0;
+                    func_8004AC98_main(D_8011133A_messy_memory, obj->work[0]);
+                    D_80111670_messy_memory[pid] = 0;
+                    cell->x = D_80111044_messy_memory[cur->unk0C].x + D_80110FE0_messy_memory[pid].x;
+                    cell->y = D_80111044_messy_memory[cur->unk0C].y + D_80110FE0_messy_memory[pid].y;
+                    cur->unk06 = 6;
+                }
+                break;
+            case 6:
+                r = rand8() % 10;
+                cell = &D_80111700_messy_memory[r + 8 + pid * 10];
+                if (cell->y < D_80110FE0_messy_memory[pid].y + 80.0f && D_80111678_messy_memory[pid][r] != 1) {
+                    cur->unk08 = r;
+                    cur->unk1C = cell->x;
+                    cur->unk20 = cell->y;
+                    cur->unk06 = 7;
+                }
+                break;
+            case 7:
+                MM_STEER(cur);
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                if (cell->x - 5.0f <= cur->x && cur->x <= cell->x + 5.0f && cell->y - 5.0f <= cur->y && cur->y <= cell->y + 5.0f) {
+                    D_801116B0_messy_memory[pid * 10 + cur->unk08] = 1;
+                    D_80111640_messy_memory[obj->work[0]] = 1;
+                    func_8004AC98_main(D_80111338_messy_memory, obj->work[0]);
+                    D_80111670_messy_memory[pid] = 1;
+                    cur->unk1C = D_80111044_messy_memory[cur->unk0A].x + D_80110FE0_messy_memory[pid].x;
+                    cur->unk20 = D_80111044_messy_memory[cur->unk0A].y + D_80110FE0_messy_memory[pid].y;
+                    cur->unk06 = 4;
+                    cur->unk14--;
+                }
+                break;
+        }
+    }
+    if (cur->unk12 == 4) {
+        switch (cur->unk06) {
+            case 0:
+                r = rand8() % 10;
+                cell = &D_80111700_messy_memory[r + 8 + pid * 10];
+                if (cell->y < D_80110FE0_messy_memory[pid].y + 80.0f) {
+                    cur->unk08 = r;
+                    cur->unk38 = cur->unk1C = cell->x;
+                    cur->unk3C = cur->unk20 = cell->y;
+                    cur->unk06 = 1;
+                }
+                break;
+            case 1:
+                MM_STEER(cur);
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                if (cell->x - 5.0f <= cur->x && cur->x <= cell->x + 5.0f && cell->y - 5.0f <= cur->y && cur->y <= cell->y + 5.0f) {
+                    D_801116B0_messy_memory[pid * 10 + cur->unk08] = 1;
+                    D_80111640_messy_memory[obj->work[0]] = 1;
+                    func_8004AC98_main(D_80111338_messy_memory, obj->work[0]);
+                    D_80111670_messy_memory[pid] = 1;
+                    cur->unk14--;
+                    cur->unk06 = 2;
+                }
+                break;
+            case 2:
+                r = rand8() % 10;
+                cur->unk1C = D_80111044_messy_memory[r + 10].x + D_80110FE0_messy_memory[pid].x;
+                cur->unk20 = D_80111044_messy_memory[r + 10].y + D_80110FE0_messy_memory[pid].y;
+                cur->unk0A = r + 10;
+                cur->unk06 = 3;
+                break;
+            case 3:
+                MM_STEER(cur);
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                if (cur->unk1C - 5.0f <= cur->x && cur->x <= cur->unk1C + 5.0f && cur->unk20 - 5.0f <= cur->y && cur->y <= cur->unk20 + 5.0f) {
+                    D_801116B0_messy_memory[pid * 10 + cur->unk08] = 0;
+                    D_80111640_messy_memory[obj->work[0]] = 0;
+                    func_8004AC98_main(D_8011133A_messy_memory, obj->work[0]);
+                    D_80111670_messy_memory[pid] = 0;
+                    cell->x = D_80111044_messy_memory[cur->unk0A].x + D_80110FE0_messy_memory[pid].x;
+                    cell->y = D_80111044_messy_memory[cur->unk0A].y + D_80110FE0_messy_memory[pid].y;
+                    cur->unk06 = 4;
+                }
+                break;
+            case 4:
+                r = rand8() % 10;
+                cell = &D_80111700_messy_memory[r + 8 + pid * 10];
+                if (cell->y < D_80110FE0_messy_memory[pid].y + 80.0f) {
+                    cur->unk08 = r;
+                    cur->unk1C = cell->x;
+                    cur->unk20 = cell->y;
+                    cur->unk06 = 5;
+                }
+                break;
+            case 5:
+                MM_STEER(cur);
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                if (cell->x - 5.0f <= cur->x && cur->x <= cell->x + 5.0f && cell->y - 5.0f <= cur->y && cur->y <= cell->y + 5.0f) {
+                    D_801116B0_messy_memory[pid * 10 + cur->unk08] = 1;
+                    D_80111640_messy_memory[obj->work[0]] = 1;
+                    func_8004AC98_main(D_80111338_messy_memory, obj->work[0]);
+                    D_80111670_messy_memory[pid] = 1;
+                    cur->unk14--;
+                    cur->unk06 = 6;
+                }
+                break;
+            case 6:
+                for (k = 0; k < 10; k++) {
+                    if (cur->unk38 == D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x && cur->unk3C == D_80111044_messy_memory[k].y + D_80110FE0_messy_memory[pid].y) {
+                        cur->unk1C = D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x;
+                        cur->unk20 = D_80111044_messy_memory[k].y + D_80110FE0_messy_memory[pid].y;
+                        cur->unk0A = k;
+                        cur->unk06 = 7;
+                    }
+                }
+                break;
+            case 7:
+                MM_STEER(cur);
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                if (cur->unk1C - 5.0f <= cur->x && cur->x <= cur->unk1C + 5.0f && cur->unk20 - 5.0f <= cur->y && cur->y <= cur->unk20 + 5.0f) {
+                    D_801116B0_messy_memory[pid * 10 + cur->unk08] = 0;
+                    D_80111640_messy_memory[obj->work[0]] = 0;
+                    func_8004AC98_main(D_8011133A_messy_memory, obj->work[0]);
+                    D_80111670_messy_memory[pid] = 0;
+                    cell->x = D_80111044_messy_memory[cur->unk0A].x + D_80110FE0_messy_memory[pid].x;
+                    cell->y = D_80111044_messy_memory[cur->unk0A].y + D_80110FE0_messy_memory[pid].y;
+                    cur->unk06 = 8;
+                    cur->unk14++;
+                }
+                break;
+            case 8:
+                for (k = 0; k < 10; k++) {
+                    cell = &D_80111700_messy_memory[k + 8 + pid * 10];
+                    if (D_80110FE0_messy_memory[pid].y + 80.0f < cell->y) {
+                        cur->unk08 = k;
+                        cur->unk1C = cell->x;
+                        cur->unk20 = cell->y;
+                        cur->unk06 = 9;
+                    }
+                }
+                break;
+            case 9:
+                MM_STEER(cur);
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                if (cell->x - 5.0f <= cur->x && cur->x <= cell->x + 5.0f && cell->y - 5.0f <= cur->y && cur->y <= cell->y + 5.0f) {
+                    D_801116B0_messy_memory[pid * 10 + cur->unk08] = 1;
+                    D_80111640_messy_memory[obj->work[0]] = 1;
+                    func_8004AC98_main(D_80111338_messy_memory, obj->work[0]);
+                    D_80111670_messy_memory[pid] = 1;
+                    cur->unk06 = 10;
+                }
+                break;
+            case 10:
+                for (k = 0; k < 10; k++) {
+                    found = 0;
+                    for (i = 0; i < 10; i++) {
+                        cell2 = &D_80111700_messy_memory[i + 8 + pid * 10];
+                        if (D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x == cell2->x && D_80111044_messy_memory[k].y + D_80110FE0_messy_memory[pid].y == cell2->y) {
+                            found = 1;
+                        }
+                    }
+                    if (!found) {
+                        cur->unk1C = D_80111044_messy_memory[k].x + D_80110FE0_messy_memory[pid].x;
+                        cur->unk20 = D_80111044_messy_memory[k].y + D_80110FE0_messy_memory[pid].y;
+                        cur->unk0A = k;
+                        cur->unk06 = 11;
+                    }
+                }
+                break;
+            case 11:
+                MM_STEER(cur);
+                cell = &D_80111700_messy_memory[cur->unk08 + 8 + pid * 10];
+                if (cur->unk1C - 5.0f <= cur->x && cur->x <= cur->unk1C + 5.0f && cur->unk20 - 5.0f <= cur->y && cur->y <= cur->unk20 + 5.0f) {
+                    D_801116B0_messy_memory[pid * 10 + cur->unk08] = 0;
+                    D_80111640_messy_memory[obj->work[0]] = 0;
+                    func_8004AC98_main(D_8011133A_messy_memory, obj->work[0]);
+                    D_80111670_messy_memory[pid] = 0;
+                    cell->x = D_80111044_messy_memory[cur->unk0A].x + D_80110FE0_messy_memory[pid].x;
+                    cell->y = D_80111044_messy_memory[cur->unk0A].y + D_80110FE0_messy_memory[pid].y;
+                    cur->unk06 = 12;
+                    cur->unk14++;
+                    cur->unk12 = 5;
+                }
+                break;
+        }
+    }
+    if (cur->unk24 == 1.0f) {
+        cur->x -= 2.0f;
+        if (cur->x < D_80110FE0_messy_memory[pid].x + 30.0f) {
+            cur->x = D_80110FE0_messy_memory[pid].x + 30.0f;
+        }
+    }
+    if (cur->unk24 == 2.0f) {
+        cur->x += 2.0f;
+        if (D_80110FE0_messy_memory[pid].x + 140.0f < cur->x) {
+            cur->x = D_80110FE0_messy_memory[pid].x + 140.0f;
+        }
+    }
+    if (cur->unk28 == 1.0f) {
+        cur->y -= 2.0f;
+        if (cur->y < D_80110FE0_messy_memory[pid].y + 20.0f) {
+            cur->y = D_80110FE0_messy_memory[pid].y + 20.0f;
+        }
+    }
+    if (cur->unk28 == 2.0f) {
+        cur->y += 2.0f;
+        if (D_80110FE0_messy_memory[pid].y + 108.0f < cur->y) {
+            cur->y = D_80110FE0_messy_memory[pid].y + 108.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010ACE4_messy_memory);
 
@@ -60,13 +1052,435 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010B32
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010B4CC_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010B5C8_messy_memory);
+void func_8010B5C8_messy_memory(omObjData *obj) {
+    MessyMemoryObjSlot *slot;
+    MessyMemoryObjSlot *s;
+    HmfModel *m;
+    s16 i;
+    s16 found;
+    u16 player;
+
+    player = obj->work[0];
+    slot = &D_80113B18_messy_memory[obj->work[0]];
+    switch (D_80115D8C_messy_memory) {
+        case 5:
+            func_8001C258_main(obj->model[0], 4, 0);
+            func_8001C258_main(obj->model[1], 4, 0);
+            break;
+        case 6:
+            func_8001C258_main(obj->model[0], 4, 0);
+            switch (slot->unk04) {
+                case 0:
+                    func_8001C5B4_main(obj->model[0], obj->motion[2]);
+                    slot->unk04 = 1;
+                    break;
+                case 1:
+                    if (player == 0 || player == 2) {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, 20.0f);
+                    } else {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, -20.0f);
+                    }
+                    if ((s16)obj->rot.y == 180) {
+                        slot->unk04 = 2;
+                        obj->rot.y = 180.0f;
+                        func_8001C5B4_main(obj->model[0], obj->motion[0]);
+                    }
+                    break;
+                case 2:
+                    slot->unk08++;
+                    if (slot->unk08 >= 5) {
+                        slot->unk04 = 3;
+                        func_8001C5B4_main(obj->model[0], obj->motion[5]);
+                        func_8004ACE0_main(0x286, obj->work[0]);
+                    }
+                    break;
+                case 3:
+                    if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= HmfModelData[obj->model[0]].unk40) {
+                        slot->unk04 = 4;
+                        func_8001C5B4_main(obj->model[0], obj->motion[2]);
+                        func_8001C814_main(obj->model[0], 2, 2);
+                    }
+                    break;
+                case 4:
+                    if (player == 0 || player == 2) {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, 15.0f);
+                    } else {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, -15.0f);
+                    }
+                    if ((s16)obj->rot.y == 90 || (s16)obj->rot.y == 270) {
+                        slot->unk04 = 5;
+                    }
+                    break;
+                case 5:
+                    obj->trans.x -= D_80111298_messy_memory[player].x;
+                    if (obj->work[0] == 3) {
+                        found = 0;
+                        for (i = 0; i < 4; i++) {
+                            s = &D_80113B18_messy_memory[i];
+                            if (abs((s32)s->obj->trans.x) < 651) {
+                                found = 1;
+                            }
+                        }
+                        if (found == 0) {
+                            D_80115D9A_messy_memory = 6;
+                            for (i = 0; i < 4; i++) {
+                                s = &D_80113B18_messy_memory[i];
+                                func_8001C258_main(s->obj->model[0], 4, 4);
+                            }
+                        }
+                    }
+                    break;
+            }
+            break;
+        case 13:
+            switch (player) {
+                case 0:
+                    obj->trans.x = -650.0f;
+                    obj->trans.y = -180.0f;
+                    obj->trans.z = -1000.0f;
+                    obj->rot.y = 90.0f;
+                    break;
+                case 1:
+                    obj->trans.x = 650.0f;
+                    obj->trans.y = -180.0f;
+                    obj->trans.z = -1000.0f;
+                    obj->rot.y = 270.0f;
+                    break;
+                case 2:
+                    obj->trans.x = -650.0f;
+                    obj->trans.y = -435.0f;
+                    obj->trans.z = -610.0f;
+                    obj->rot.y = 90.0f;
+                    break;
+                case 3:
+                    obj->trans.x = 650.0f;
+                    obj->trans.y = -435.0f;
+                    obj->trans.z = -610.0f;
+                    obj->rot.y = 270.0f;
+                    break;
+            }
+            obj->rot.x = 0.0f;
+            obj->rot.z = 0.0f;
+            Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+            slot->unk04 = 0;
+            break;
+        case 14:
+            func_8001C258_main(obj->model[0], 4, 0);
+            switch (slot->unk04) {
+                case 0:
+                    obj->trans.x += D_80111298_messy_memory[player].x;
+                    if (slot->unk06 >= 8) {
+                        if (D_80115D84_messy_memory[obj->work[0]] != -1) {
+                            HuAudFXStop(D_80115D84_messy_memory[obj->work[0]]);
+                        }
+                        D_80115D84_messy_memory[obj->work[0]] = func_8004ACE0_main(D_8011133C_messy_memory, obj->work[0]);
+                        slot->unk06 = 0;
+                    } else {
+                        slot->unk06++;
+                    }
+                    if (abs((s32)obj->trans.x) <= abs((s32)D_80111298_messy_memory[player].y)) {
+                        obj->trans.x = D_80111298_messy_memory[player].y;
+                        slot->unk04 = 1;
+                        func_8001C5B4_main(obj->model[0], obj->motion[1]);
+                    }
+                    break;
+                case 1:
+                    if (obj->rot.y >= 270.0f) {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, 15.0f);
+                    } else if (obj->rot.y <= 90.0f) {
+                        obj->rot.y = func_801059BC_messy_memory(obj->rot.y, -15.0f);
+                    }
+                    if ((s16)obj->rot.y == 0) {
+                        slot->unk04 = 2;
+                        func_8001C5B4_main(obj->model[0], obj->motion[0]);
+                        if (player == 3) {
+                            D_80115D9A_messy_memory = 14;
+                        }
+                    }
+                    break;
+            }
+            break;
+        case 16:
+            if (D_80115D8E_messy_memory >= 0 && slot->unk04 == 2) {
+                if (D_8011163B_messy_memory == 0) {
+                    if (player == D_80111630_messy_memory[0]) {
+                        func_8001C5B4_main(obj->model[0], obj->motion[3]);
+                        func_80045ED0_main((D_80110FC0_messy_memory[GwPlayer[obj->work[0]].chr] << 16) | 0x2F);
+                    } else {
+                        func_8001C5B4_main(obj->model[0], obj->motion[4]);
+                    }
+                }
+                if (D_8011163B_messy_memory == 1) {
+                    if (player == D_80111630_messy_memory[0] || player == D_80111630_messy_memory[1]) {
+                        func_8001C5B4_main(obj->model[0], obj->motion[3]);
+                        func_80045ED0_main((D_80110FC0_messy_memory[GwPlayer[obj->work[0]].chr] << 16) | 0x2F);
+                    } else {
+                        func_8001C5B4_main(obj->model[0], obj->motion[4]);
+                    }
+                }
+                if (D_8011163B_messy_memory == 2) {
+                    if (player == D_80111630_messy_memory[0] || player == D_80111630_messy_memory[1] || player == D_80111630_messy_memory[2]) {
+                        func_8001C5B4_main(obj->model[0], obj->motion[3]);
+                        func_80045ED0_main((D_80110FC0_messy_memory[GwPlayer[obj->work[0]].chr] << 16) | 0x2F);
+                    } else {
+                        func_8001C5B4_main(obj->model[0], obj->motion[4]);
+                    }
+                }
+                if (D_8011163B_messy_memory == 3) {
+                    func_8001C5B4_main(obj->model[0], obj->motion[3]);
+                    func_80045ED0_main((D_80110FC0_messy_memory[GwPlayer[obj->work[0]].chr] << 16) | 0x2F);
+                }
+                if (D_8011163B_messy_memory == 4) {
+                    func_8001C5B4_main(obj->model[0], obj->motion[4]);
+                }
+                slot->unk04 = 3;
+            }
+            break;
+    }
+    if (GwPlayer[obj->work[0]].chr != 5) {
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y - 5.0f, obj->trans.z);
+    } else {
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y - 10.0f, obj->trans.z + 30.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010C03C_messy_memory);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010C37C_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010C478_messy_memory);
+void func_8010C478_messy_memory(omObjData *obj) {
+    MessyMemoryObjSlot *slot;
+    MessyMemoryObjSlot *other;
+    u8 i;
+    u8 r;
+    u8 found;
+    s32 d0;
+    s32 d1;
+    s32 idx;
+    s32 idx0;
+    s32 idx5;
+    s32 idx10;
+    MessyMemoryObjSlot *src;
+
+    idx0 = obj->work[1] * 10 + 8;
+    slot = &D_80111700_messy_memory[idx0 + obj->work[0]];
+    switch (D_80115D8C_messy_memory) {
+        case 2:
+            D_80111674_messy_memory = 7;
+            break;
+        case 3:
+            if (obj->work[1] == 4 && D_80115D90_messy_memory[obj->work[0]] == 10 && D_80111638_messy_memory < D_80111674_messy_memory) {
+                r = rand8() % 10;
+                if (r != D_80115D90_messy_memory[0] && r != D_80115D90_messy_memory[1] && r != D_80115D90_messy_memory[2] && r != D_80115D90_messy_memory[3] && r != D_80115D90_messy_memory[4] && r != D_80115D90_messy_memory[5] && r != D_80115D90_messy_memory[6] && r != D_80115D90_messy_memory[7] && r != D_80115D90_messy_memory[8] && r != D_80115D90_messy_memory[9]) {
+                    D_80115D90_messy_memory[obj->work[0]] = r;
+                    D_80111638_messy_memory++;
+                    for (i = 0; i < 10; i++) {
+                        if (r == i) {
+                            slot->x = D_80110FF4_messy_memory[r + 10].x;
+                            slot->y = D_80110FF4_messy_memory[r + 10].y;
+                        }
+                    }
+                }
+            }
+            if (D_80111638_messy_memory < D_80111674_messy_memory) {
+                break;
+            }
+            if (obj->work[1] == 4) {
+                func_8000BCC8_main(slot->unk42, 0x1111);
+                func_8000BBD4_main(slot->unk42, slot->x, slot->y);
+            }
+            for (i = 0; i < 10; i++) {
+                u8 j;
+
+                slot = &D_80112FC0_messy_memory[i];
+                obj = slot->obj;
+                for (j = 0; j < 20; j++) {
+                    if (slot->x == D_80110FF4_messy_memory[j].x && slot->y == D_80110FF4_messy_memory[j].y) {
+                        D_801116E0_messy_memory[j] = obj->work[0];
+                    }
+                }
+            }
+            break;
+        case 4:
+            if (obj->work[1] == 4) {
+                func_8000BC88_main(slot->unk42, 0x4000);
+            }
+            if (obj->work[1] < 4) {
+                for (i = 0; i < 20; i++) {
+                    if (D_801116E0_messy_memory[i] == obj->work[0]) {
+                        slot->x = D_80111044_messy_memory[i].x + D_80110FE0_messy_memory[obj->work[1]].x;
+                        slot->y = D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[obj->work[1]].y;
+                        func_8000BBD4_main(slot->unk42, slot->x, slot->y);
+                        func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
+                        if (i < 15) {
+                            func_8000BCC8_main(slot->unk42, 0xDDDD);
+                        } else {
+                            func_8000BCC8_main(slot->unk42, 0xBBBB);
+                        }
+                    }
+                }
+                if (obj->work[1] * 10 + obj->work[0] == 39) {
+                    D_80115D9A_messy_memory = 4;
+                }
+            }
+            break;
+        case 5:
+            if (obj->work[1] == 4) {
+                idx5 = obj->work[0] + 48;
+                slot = &D_80111700_messy_memory[idx5];
+                for (i = 0; i < 20; i++) {
+                    if (slot->x == D_80110FF4_messy_memory[i].x && slot->y == D_80110FF4_messy_memory[i].y) {
+                        D_80115D20_messy_memory[obj->work[0]].x = D_801110A4_messy_memory[i].x * 2;
+                        D_80115D20_messy_memory[obj->work[0]].y = D_801110A4_messy_memory[i].y * 2;
+                    }
+                }
+                slot->x += D_80115D20_messy_memory[obj->work[0]].x;
+                slot->y += D_80115D20_messy_memory[obj->work[0]].y;
+                func_8000BBD4_main(slot->unk42, slot->x, slot->y);
+                slot->unk5C = slot->unk60 = D_8011165C_messy_memory;
+                func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
+                if (slot->unk5C <= 0.01 || slot->unk60 <= 0.01) {
+                    func_8000BB94_main(slot->unk42);
+                    for (i = 0; i < 10; i++) {
+                        if (obj->work[0] == D_801116A4_messy_memory[i]) {
+                            slot->x = D_80110FF4_messy_memory[i].x;
+                            slot->y = D_80110FF4_messy_memory[i].y;
+                        }
+                    }
+                    for (i = 0; i < 20; i++) {
+                        if (slot->x == D_80110FF4_messy_memory[i].x && slot->y == D_80110FF4_messy_memory[i].y) {
+                            D_80115D20_messy_memory[obj->work[0]].x = -D_801110A4_messy_memory[i].x;
+                            D_80115D20_messy_memory[obj->work[0]].y = -D_801110A4_messy_memory[i].y;
+                            slot->x = 160.0f;
+                            slot->y = 120.0f;
+                        }
+                    }
+                }
+            }
+            break;
+        case 9:
+            if (obj->work[1] < 4) {
+                switch (D_801116B0_messy_memory[obj->work[1] * 10 + obj->work[0]]) {
+                    case 0:
+                        func_8000BCC8_main(slot->unk42, 0xDDDD);
+                        for (i = 15; i < 21; i++) {
+                            if (slot->x == D_80111044_messy_memory[i].x + D_80110FE0_messy_memory[obj->work[1]].x && slot->y == D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[obj->work[1]].y) {
+                                func_8000BCC8_main(slot->unk42, 0xBBBB);
+                            }
+                        }
+                        break;
+                    case 1:
+                        src = &D_80111700_messy_memory[obj->work[1]];
+                        slot->x = src->x;
+                        slot->y = src->y;
+                        func_8000BCC8_main(slot->unk42, 0xAAAA);
+                        break;
+                }
+                func_8000BBD4_main(slot->unk42, slot->x, slot->y);
+                func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
+            }
+            break;
+        case 10:
+            if (obj->work[1] < 4) {
+                if (D_801116B0_messy_memory[obj->work[1] * 10 + obj->work[0]] == 1) {
+                    idx10 = obj->work[1] * 10 + 86;
+                    other = &D_80111700_messy_memory[idx10 + obj->work[0]];
+                    if (D_80110FE0_messy_memory[obj->work[1]].y + 93.0f <= slot->y) {
+                        for (i = 1; i < 4; i++) {
+                            d0 = abs((s32)(D_80110FE0_messy_memory[obj->work[1]].x + D_80111094_messy_memory[slot->unk06].x - slot->x));
+                            d1 = abs((s32)(D_80110FE0_messy_memory[obj->work[1]].x + D_80111094_messy_memory[i].x - slot->x));
+                            if (d1 < d0) {
+                                slot->unk06 = i;
+                            }
+                        }
+                        slot->x = D_80110FE0_messy_memory[obj->work[1]].x + D_80111094_messy_memory[slot->unk06].x;
+                        slot->y = D_80110FE0_messy_memory[obj->work[1]].y + D_80111094_messy_memory[slot->unk06].y;
+                        func_8000BCC8_main(other->unk42, 0xABBB);
+                    }
+                    if (slot->y < D_80110FE0_messy_memory[obj->work[1]].y + 93.0f) {
+                        if (slot->x <= D_80110FE0_messy_memory[obj->work[1]].x + 80.0f && slot->unk08 == 0) {
+                            slot->unk18 = 2.0f;
+                            slot->unk08 = 1;
+                        }
+                        if (D_80110FE0_messy_memory[obj->work[1]].x + 80.0f < slot->x && slot->unk08 == 0) {
+                            slot->unk18 = -2.0f;
+                            slot->unk08 = 1;
+                        }
+                        slot->unk1C += 0.5f;
+                        slot->x += slot->unk18;
+                        slot->y += slot->unk1C;
+                        func_8000BCC8_main(slot->unk42, 0xCDDD);
+                        func_8000BCC8_main(other->unk42, 0xCDEE);
+                    }
+                    if (D_80110FE0_messy_memory[obj->work[1]].y + 93.0f <= slot->y) {
+                        D_801116B0_messy_memory[obj->work[1] * 10 + obj->work[0]] = 0;
+                        func_8000BB54_main(other->unk42);
+                        func_8000BBD4_main(other->unk42, slot->x, slot->y + 1.0f);
+                    }
+                }
+                found = 0;
+                for (i = 0; i < 40; i++) {
+                    if (D_801116B0_messy_memory[i] == 1) {
+                        found = 1;
+                    }
+                }
+                if (found == 0) {
+                    D_80115D9A_messy_memory = 10;
+                }
+                func_8000BBD4_main(slot->unk42, slot->x, slot->y);
+            }
+            break;
+        case 11:
+            if (obj->work[1] == 4) {
+                slot->x = 160.0f;
+                slot->y = 120.0f;
+            }
+            break;
+        case 12:
+            if (obj->work[1] == 4) {
+                idx = obj->work[0] + 48;
+                slot = &D_80111700_messy_memory[idx];
+                slot->x += D_80115D20_messy_memory[obj->work[0]].x;
+                slot->y += D_80115D20_messy_memory[obj->work[0]].y;
+                func_8000BBD4_main(slot->unk42, slot->x, slot->y);
+                slot->unk5C = slot->unk60 = D_8011165C_messy_memory;
+                func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
+                func_8000BB54_main(slot->unk42);
+            }
+            break;
+        case 13:
+            if (obj->work[1] < 4) {
+                if (slot->y < D_80110FE0_messy_memory[obj->work[1]].y + 80.0f) {
+                    func_8000BCC8_main(slot->unk42, 0xDDDD);
+                    if (D_801116A4_messy_memory[D_8011163A_messy_memory] == obj->work[0]) {
+                        for (i = 0; i < 10; i++) {
+                            if (slot->x == D_80111044_messy_memory[i].x + D_80110FE0_messy_memory[obj->work[1]].x && slot->y == D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[obj->work[1]].y) {
+                                D_801116E0_messy_memory[i] = obj->work[0];
+                                if (D_801116A4_messy_memory[i] == D_801116E0_messy_memory[i]) {
+                                    func_8000BCC8_main(slot->unk42, 0x1111);
+                                    if (slot->unk04 == 0) {
+                                        D_80115D76_messy_memory[obj->work[1]]++;
+                                        slot->unk04 = 1;
+                                    }
+                                    slot->unk5C = slot->unk60 = D_801116A0_messy_memory;
+                                    func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (obj->work[1] == 4) {
+                func_8000BCC8_main(slot->unk42, 0x3333);
+                if (D_801116A4_messy_memory[D_8011163A_messy_memory] == obj->work[0]) {
+                    func_8000BCC8_main(slot->unk42, 0x1111);
+                    slot->unk5C = slot->unk60 = D_8011165C_messy_memory;
+                    func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
+                }
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010D55C_messy_memory);
 
@@ -88,7 +1502,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010EF1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F04C_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F15C_messy_memory);
+void func_8010F15C_messy_memory(void) {
+    omObjData *obj = omAddObj(250, 1, 10, -1, func_8010F04C_messy_memory);
+
+    obj->work[0] = 0;
+    D_80113A94_messy_memory = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F19C_messy_memory);
 
@@ -104,13 +1523,268 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FBB
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FC90_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FD3C_messy_memory);
+void func_8010FD3C_messy_memory(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FD60_messy_memory);
+void func_8010FD60_messy_memory(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010FD3C_messy_memory;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FD98_messy_memory);
+void func_8010FD98_messy_memory(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_8010FD60_messy_memory;
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FDF0_messy_memory);
+void func_8010FDF0_messy_memory(omObjData *arg0) {
+    u8 chr[4];
+    u8 i;
+    u8 j;
+    s32 coin;
+
+    switch (D_80115D8C_messy_memory) {
+        case 0:
+            if (D_80115D8E_messy_memory > 0) {
+                D_80115D8E_messy_memory--;
+            }
+            if (D_80115D8E_messy_memory < 91) {
+                GMesCreate(0x1A, D_80115D8E_messy_memory / 30, 0xA0, 0x1C);
+                D_80115D8E_messy_memory = 91;
+                func_80105B7C_messy_memory(1);
+            }
+            break;
+        case 1:
+            if (D_80115D8E_messy_memory > 0) {
+                D_80115D8E_messy_memory--;
+                if (D_80115D8E_messy_memory == 88) {
+                    HuAudFXPlay(8);
+                }
+                func_8003F578_main((D_80115D8E_messy_memory + 29) / 30);
+            } else {
+                func_8003F5C0_main();
+                D_80115D8E_messy_memory = 0;
+                func_80105B7C_messy_memory(2);
+            }
+            break;
+        case 2:
+            if (D_80115D9A_messy_memory == 2) {
+                for (i = 0; i < 10; i++) {
+                    D_80115D90_messy_memory[i] = 10;
+                }
+                func_80105B7C_messy_memory(3);
+            }
+            break;
+        case 3:
+            if (D_80115D9A_messy_memory == 3) {
+                func_80105B7C_messy_memory(4);
+            }
+            break;
+        case 4:
+            if (D_80115D9A_messy_memory == 4) {
+                func_80105B7C_messy_memory(5);
+            }
+            break;
+        case 5:
+            D_8011165C_messy_memory -= 0.02f;
+            if (D_80115D9A_messy_memory == 5) {
+                func_80105B7C_messy_memory(6);
+            }
+            break;
+        case 6:
+            if (D_80115D9A_messy_memory == 6) {
+                func_80105B7C_messy_memory(8);
+                D_80115D8E_messy_memory = 0;
+            }
+            break;
+        case 7:
+            if (--D_80115D8E_messy_memory <= 0) {
+                func_80105B7C_messy_memory(8);
+                D_80115D8E_messy_memory = 0;
+            }
+            break;
+        case 8:
+            if (D_80115D8E_messy_memory == 0) {
+                GMesCreate(3);
+                D_80115D8E_messy_memory++;
+            } else if (D_80115D8E_messy_memory >= 43) {
+                HuAudSeqPlay(0x31);
+            } else {
+                D_80115D8E_messy_memory++;
+            }
+            if (GMesStatGet() == 0) {
+                func_80105B7C_messy_memory(9);
+                GMesCreate(0x1A, 30, 0xA0, 0x1C);
+                D_80115D8E_messy_memory = 901;
+            }
+            break;
+        case 9:
+            if (D_80115D8E_messy_memory > 0) {
+                D_80115D8E_messy_memory--;
+                func_8003F578_main((D_80115D8E_messy_memory + 29) / 30);
+            } else {
+                func_8003F5C0_main();
+                func_80105B7C_messy_memory(10);
+                D_8011165C_messy_memory = 0.01f;
+                GMesCreate(0xE);
+                HuAudSeqFadeOut(120);
+            }
+            break;
+        case 10:
+            if (D_80115D9A_messy_memory == 10 && GMesStatGet() == 0) {
+                func_80105B7C_messy_memory(11);
+            }
+            break;
+        case 11:
+            if (D_80115D9A_messy_memory == 11) {
+                func_80105B7C_messy_memory(12);
+            }
+            break;
+        case 12:
+            D_8011165C_messy_memory += 0.01f;
+            if (D_80115D9A_messy_memory == 12) {
+                func_80105B7C_messy_memory(13);
+            }
+            break;
+        case 13:
+            if (D_80111639_messy_memory == 0) {
+                if (D_801116A0_messy_memory == 1.0f) {
+                    HuAudFXPlay(0x3EF);
+                }
+                D_8011165C_messy_memory += 0.1f;
+                D_801116A0_messy_memory += 0.05f;
+                if (D_801116A0_messy_memory >= 1.5f) {
+                    D_80111639_messy_memory = 1;
+                }
+            }
+            if (D_80111639_messy_memory == 1) {
+                D_8011165C_messy_memory -= 0.1f;
+                D_801116A0_messy_memory -= 0.05f;
+                if (D_801116A0_messy_memory <= 1.0f) {
+                    D_801116A0_messy_memory = 1.0f;
+                    D_8011163A_messy_memory++;
+                    D_80111639_messy_memory = 0;
+                    if (D_8011163A_messy_memory >= 10) {
+                        for (i = 0; i < 4; i++) {
+                            D_80111630_messy_memory[i] = i;
+                        }
+                        for (i = 0; i < 4; i++) {
+                            for (j = 0; j < 3; j++) {
+                                if (D_80115D76_messy_memory[D_80111630_messy_memory[j]] < D_80115D76_messy_memory[D_80111630_messy_memory[j + 1]]) {
+                                    D_80111630_messy_memory[j] ^= D_80111630_messy_memory[j + 1] ^= D_80111630_messy_memory[j] ^= D_80111630_messy_memory[j + 1];
+                                }
+                            }
+                        }
+                        for (i = 0; i < 3; i++) {
+                            if (D_80115D76_messy_memory[D_80111630_messy_memory[0]] == D_80115D76_messy_memory[D_80111630_messy_memory[i + 1]]) {
+                                D_8011163B_messy_memory++;
+                            }
+                        }
+                        if (D_80115D76_messy_memory[D_80111630_messy_memory[0]] < 4) {
+                            D_8011163B_messy_memory = 4;
+                        }
+                        D_80115D8E_messy_memory = 30;
+                        func_80105B7C_messy_memory(14);
+                    }
+                }
+            }
+            break;
+        case 14:
+            D_80115D7C_messy_memory += 0.05f;
+            if (D_80115D7C_messy_memory >= 1.0f) {
+                D_80115D7C_messy_memory = 1.0f;
+            }
+            if (D_80115D9A_messy_memory == 14) {
+                func_80105B7C_messy_memory(15);
+            }
+            break;
+        case 15:
+            if (--D_80115D8E_messy_memory < 0) {
+                D_80115D7C_messy_memory -= 0.045f;
+            }
+            if (D_80115D9A_messy_memory == 15) {
+                func_80105B7C_messy_memory(16);
+                D_80115D8E_messy_memory = -15;
+            }
+            break;
+        case 16:
+            if (GMesStatGet() == 0 && D_80115D8E_messy_memory == 0) {
+                D_80115D8E_messy_memory = 1;
+                switch (D_8011163B_messy_memory) {
+                    case 0:
+                        chr[0] = GwPlayer[D_80111630_messy_memory[0]].chr;
+                        GwPlayer[D_80111630_messy_memory[0]].bonusCoin = 10;
+                        GMesCreate(0x16, chr[0]);
+                        HuAudSeqPlay(0x65);
+                        break;
+                    case 1:
+                        for (i = 0; i < 2; i++) {
+                            chr[i] = GwPlayer[D_80111630_messy_memory[i]].chr;
+                            GwPlayer[D_80111630_messy_memory[i]].bonusCoin = coin = 10;
+                        }
+                        GMesCreate(0x1E, chr[0], chr[1], coin);
+                        HuAudSeqPlay(0x66);
+                        break;
+                    case 2:
+                        for (i = 0; i < 3; i++) {
+                            chr[i] = GwPlayer[D_80111630_messy_memory[i]].chr;
+                            GwPlayer[D_80111630_messy_memory[i]].bonusCoin = 10;
+                        }
+                        GMesCreate(0x22, chr[0], chr[1], chr[2]);
+                        HuAudSeqPlay(0x66);
+                        break;
+                    case 3:
+                        for (i = 0; i < 4; i++) {
+                            chr[i] = GwPlayer[D_80111630_messy_memory[i]].chr;
+                            GwPlayer[D_80111630_messy_memory[i]].bonusCoin = 10;
+                        }
+                        GMesCreate(0x23, chr[0], chr[1], chr[2], chr[3]);
+                        HuAudSeqPlay(0x66);
+                        break;
+                    case 4:
+                        GMesCreate(0x20);
+                        HuAudSeqPlay(0x6C);
+                        break;
+                }
+            }
+            if (D_80115D8E_messy_memory > 0) {
+                if (GMesStatGet() == 0) {
+                    func_80105B7C_messy_memory(17);
+                    D_80115D8E_messy_memory = 15;
+                }
+            } else if (D_80115D8E_messy_memory < 0) {
+                D_80115D8E_messy_memory++;
+            }
+            break;
+        case 17:
+            if (D_80115D8E_messy_memory > 0) {
+                D_80115D8E_messy_memory--;
+            } else {
+                WipeCreateOut(0, 20);
+                arg0->func = func_8010FD60_messy_memory;
+            }
+            break;
+    }
+    if (D_80111650_messy_memory > 0) {
+        if (D_80111650_messy_memory % 5 == 1) {
+            for (i = 0; i < 4; i++) {
+                if (!(GwPlayer[i].stat & 1)) {
+                    omVibrate(i, 2, 3, 10);
+                }
+            }
+        }
+        D_80111650_messy_memory++;
+    }
+    if (D_80111650_messy_memory > 30000) {
+        D_80111650_messy_memory = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801109BC_messy_memory);
 

@@ -1,15 +1,153 @@
 #include "common.h"
 #include "../ovl_80_shared_board/FA250.h"
 
+typedef struct SplinePath {
+    s16 n;
+    s16 flags;
+    s32 unk4;
+    Vec *pos;
+    f32 (*time)[2];
+} SplinePath;
+f32 func_80018ACC_main(f32 *, f32 *, f32);
+
+extern Object *D_80108F1C_opboard;
+
+typedef struct UnkBufferHeader {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ void *unk_0C;
+} UnkBufferHeader;
+
+void MBModelInit(void);
+void func_800F26E8_shared_board(void);
+void func_800EE700_shared_board(void);
+void func_800F2A20_shared_board(void);
+
+void func_800F2A34_shared_board(void);
+void func_800EE740_shared_board(void);
+void func_800F27C4_shared_board(void);
+void MBModelClose(void);
+
+GW_PLAYER *MBPlayerGet(s32 playerIndex);
+
+void func_80108C8C_opboard(void);
+extern s32 D_80108D70_opboard;
+void func_800F4730_shared_board(void);
+
+typedef struct OpSwirlParticle {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 riseAngle;
+    /* 0x08 */ f32 height;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ f32 angle;
+    /* 0x1C */ f32 radiusSpeed;
+    /* 0x20 */ f32 radius;
+    /* 0x24 */ f32 angleSpeed;
+    /* 0x28 */ f32 yScale;
+    /* 0x2C */ f32 xzScale;
+} OpSwirlParticle; // size 0x30
+
+typedef struct OpSwirlWork {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 frame;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ f32 duration;
+    /* 0x0C */ f32 totalAngle;
+    /* 0x10 */ f32 maxRadius;
+    /* 0x14 */ f32 riseSpeed;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ Vec center;
+    /* 0x28 */ char unk28[0x30];
+    /* 0x58 */ OpSwirlParticle *particles;
+} OpSwirlWork;
+
+void func_80013390_main(s16, s32, s32, void (*)(s16));
+void func_80105DC4_opboard(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801059A0_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80105AE0_opboard);
+s16 func_80105AE0_opboard(s32 arg0, s32 arg1) {
+    s16 model = func_8000B108_main(arg0, arg1);
+    HmfData *hmf;
+    OpSwirlWork *work;
+    OpSwirlParticle *particle;
+    f32 radius;
+    f32 radiusSpeed;
+    f32 angleSpeed;
+    s16 i;
+
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_80013390_main(model, -1, 0, func_80105DC4_opboard);
+    hmf = HmfModelData[model].hmf;
+    work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    particle = work->particles;
+    work->duration = 30.0f;
+    work->totalAngle = 720.0f;
+    work->maxRadius = 80.0f;
+    work->riseSpeed = 5.0f;
+    radius = work->maxRadius / 10.0f;
+    radiusSpeed = (work->maxRadius - radius) / work->duration;
+    angleSpeed = work->totalAngle / work->duration;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        particle->angle = particle->pos.x = particle->pos.y = particle->pos.z = 0.0f;
+        particle->radius = radius;
+        particle->radiusSpeed = radiusSpeed;
+        particle->angleSpeed = angleSpeed;
+        particle->height = particle->xzScale = particle->yScale = 0.0f;
+        particle->riseAngle = 180.0f;
+    }
+    return model;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80105C60_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80105DC4_opboard);
+void func_80105DC4_opboard(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    OpSwirlWork *work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    OpSwirlParticle *particle = work->particles;
+    s16 i = 0;
+    s16 count = hmf->unk1A;
+    f32 r;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80105F8C_opboard);
+    for (; i < count; i++, particle++) {
+        if (particle->riseAngle < 180.0f) {
+            particle->angle += particle->angleSpeed;
+            if (particle->angle < 0.0f) {
+                particle->angle += 360.0f;
+            } else if (particle->angle >= 360.0f) {
+                particle->angle -= 360.0f;
+            }
+            particle->radius += particle->radiusSpeed;
+            r = particle->radius * particle->xzScale;
+            particle->pos.x = r * sindf(particle->angle) + work->center.x;
+            particle->pos.z = r * cosdf(particle->angle) + work->center.z;
+            particle->pos.y = particle->radius * particle->yScale + work->center.y;
+            particle->riseAngle += work->riseSpeed;
+            if (particle->riseAngle > 180.0f) {
+                particle->riseAngle = 180.0f;
+            }
+            particle->height = sindf(particle->riseAngle) * work->riseSpeed;
+        }
+    }
+    work->frame++;
+}
+
+void func_80105F8C_opboard(s32 arg0, s32 arg1) {
+    GW_PLAYER *temp_s1;
+    GW_PLAYER *temp_s2;
+    void *temp_v0;
+
+    temp_s1 = MBPlayerGet(arg0);
+    temp_s2 = MBPlayerGet(arg1);
+    temp_v0 = HuMemMemoryAllocPerm(0x38U);
+    bcopy(temp_s1, temp_v0, 0x38);
+    bcopy(temp_s2, temp_s1, 0x38);
+    bcopy(temp_v0, temp_s2, 0x38);
+    HuMemMemoryFreePerm(temp_v0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80106014_opboard);
 
@@ -25,25 +163,183 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801066F0_opboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80106CFC_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801071F4_opboard);
+void func_801071F4_opboard(omObjData *obj) {
+    D_80108F1C_opboard->velocity.x = sindf(obj->rot.x) * 20.0f + obj->rot.y;
+    obj->rot.x += 5.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_8010727C_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80107580_opboard);
+void func_80107580_opboard(SplinePath *sp, f32 t, Vec *out) {
+    f32 p[4];
+    f32 k[4];
+    f32(*tm)[2];
+    Vec *pos;
+    f32 *tp;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80107E28_opboard);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80107E58_opboard);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108B3C_opboard);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108BB0_opboard);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108C0C_opboard);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108C58_opboard);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108C8C_opboard);
+    if (t >= 1.0f) {
+        out->x = sp->pos[sp->n - 1].x;
+        out->y = sp->pos[sp->n - 1].y;
+        out->z = sp->pos[sp->n - 1].z;
+        return;
+    }
+    tm = sp->time;
+    for (i = 0; i < sp->n; i++, tm++) {
+        if (t <= tm[0][0]) {
+            break;
+        }
+    }
+    i--;
+    if (i < 0) {
+        i = 0;
+    }
+    if (i >= sp->n - 1) {
+        i--;
+    }
+    tm = sp->time;
+    if (sp->flags & 1) {
+        if (i == 0) {
+            k[0] = -(1.0f - tm[sp->n - 1][0]);
+        } else {
+            k[0] = tm[i - 1][0];
+        }
+        k[1] = tm[i][0];
+        if (i >= sp->n - 1) {
+            k[2] = tm[sp->n - 1][1];
+        } else {
+            k[2] = tm[i + 1][0];
+        }
+        if (i + 1 >= sp->n - 1) {
+            k[3] = tm[sp->n - 1][1];
+        } else {
+            k[3] = tm[i + 2][0];
+        }
+        pos = sp->pos;
+        if (i == 0) {
+            p[0] = pos[sp->n - 1].x;
+        } else {
+            p[0] = pos[i - 1].x;
+        }
+        p[1] = pos[i].x;
+        if (i >= sp->n - 1) {
+            p[2] = pos[0].x;
+        } else {
+            p[2] = pos[i + 1].x;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[0].x;
+        } else {
+            p[3] = pos[i + 2].x;
+        }
+        out->x = func_80018ACC_main(p, k, t);
+        if (i == 0) {
+            p[0] = pos[sp->n - 1].y;
+        } else {
+            p[0] = pos[i - 1].y;
+        }
+        p[1] = pos[i].y;
+        if (i >= sp->n - 1) {
+            p[2] = pos[0].y;
+        } else {
+            p[2] = pos[i + 1].y;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[0].y;
+        } else {
+            p[3] = pos[i + 2].y;
+        }
+        out->y = func_80018ACC_main(p, k, t);
+        if (i == 0) {
+            p[0] = pos[sp->n - 1].z;
+        } else {
+            p[0] = pos[i - 1].z;
+        }
+        p[1] = pos[i].z;
+        if (i >= sp->n - 1) {
+            p[2] = pos[0].z;
+        } else {
+            p[2] = pos[i + 1].z;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[0].z;
+        } else {
+            p[3] = pos[i + 2].z;
+        }
+    } else {
+        if (i == 0) {
+            k[0] = -1.0f;
+        } else {
+            k[0] = tm[i - 1][0];
+        }
+        k[1] = tm[i][0];
+        if (i >= sp->n - 1) {
+            k[2] = tm[sp->n - 1][1];
+        } else {
+            k[2] = tm[i + 1][0];
+        }
+        if (i + 1 >= sp->n - 1) {
+            k[3] = tm[sp->n - 1][1];
+        } else {
+            k[3] = tm[i + 2][0];
+        }
+        pos = sp->pos;
+        if (i == 0) {
+            p[0] = pos[0].x;
+        } else {
+            p[0] = pos[i - 1].x;
+        }
+        p[1] = pos[i].x;
+        if (i >= sp->n - 1) {
+            p[2] = pos[sp->n - 1].x;
+        } else {
+            p[2] = pos[i + 1].x;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[sp->n - 1].x;
+        } else {
+            p[3] = pos[i + 2].x;
+        }
+        out->x = func_80018ACC_main(p, k, t);
+        if (i == 0) {
+            p[0] = pos[0].y;
+        } else {
+            p[0] = pos[i - 1].y;
+        }
+        p[1] = pos[i].y;
+        if (i >= sp->n - 1) {
+            p[2] = pos[sp->n - 1].y;
+        } else {
+            p[2] = pos[i + 1].y;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[sp->n - 1].y;
+        } else {
+            p[3] = pos[i + 2].y;
+        }
+        out->y = func_80018ACC_main(p, k, t);
+        if (i == 0) {
+            p[0] = pos[0].z;
+        } else {
+            p[0] = pos[i - 1].z;
+        }
+        p[1] = pos[i].z;
+        if (i >= sp->n - 1) {
+            p[2] = pos[sp->n - 1].z;
+        } else {
+            p[2] = pos[i + 1].z;
+        }
+        if (i + 1 >= sp->n - 1) {
+            p[3] = pos[sp->n - 1].z;
+        } else {
+            p[3] = pos[i + 2].z;
+        }
+    }
+    out->z = func_80018ACC_main(p, k, t);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/opboard/3CA800", D_80108F80_opboard);
 
@@ -51,17 +347,252 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/opboard/3CA800", D_80108F98_opboard);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/opboard/3CA800", D_80108FB0_opboard);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/opboard/3CA800", D_80108FC0_opboard);
+void func_80107E28_opboard(UnkBufferHeader *arg0) {
+    HuMemFree(arg0->unk_0C);
+    HuMemFree(arg0);
+}
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/opboard/3CA800", D_80108FD8_opboard);
+extern Object *D_80108F20_opboard;
+extern s16 D_80108F2C_opboard;
+extern Vec D_80108D98_opboard;
+extern Vec D_80108DD4_opboard[4];
+extern Vec D_80108E04_opboard[4];
+extern u32 D_80108F14_opboard;
+extern Vec D_80108F44_opboard[];
+extern GW_PLAYER *D_80109068_opboard[4];
+extern s32 mbCharNameMesTbl[];
+void func_80105C60_opboard(s16, f32, f32, f32);
+void func_80106CFC_opboard(void);
+SplinePath *func_8010727C_opboard(Vec *, s32);
+void func_801071F4_opboard(omObjData *obj);
+void func_80107580_opboard(SplinePath *sp, f32 t, Vec *out);
+void func_80107E28_opboard(UnkBufferHeader *arg0);
+Object *MBModelFileCreate(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u32 *arg4);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/opboard/3CA800", D_80108FF0_opboard);
+void func_80107E58_opboard(void) {
+    s32 bg[6] = { 4, 7, 10, 13, 16, 19 };
+    Vec dir[4];
+    s16 models[4];
+    omObjData *obj;
+    s32 i;
+    s32 j;
+    f32 f;
+    f32 t;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/opboard/3CA800", D_80109008_opboard);
+    MBBackKill();
+    MBBackLoad(bg[GwSystem.current_board_index]);
+    func_800E9344_shared_board(1000.0f, 10000.0f);
+    D_80108F1C_opboard = MBModelCreate(0x3A, &D_80108F14_opboard);
+    func_800461B4_main(D_80108F1C_opboard->omObj1->model[0]);
+    HuVecCopy3F(&D_80108F1C_opboard->coords, &D_80108D98_opboard);
+    D_80108F1C_opboard->velocity.x = 1000.0f;
+    D_80108F2C_opboard = func_8000CED8_main(0xB0004, 0x6A9);
+    func_8000CD00_main(D_80108F2C_opboard, 10.0f, 20.0f, 10.0f);
+    func_8000D018_main(D_80108F2C_opboard, 300.0f);
+    func_800138EC_main(D_80108F2C_opboard, 1, 0);
+    for (i = 0; i < 4; i++) {
+        HuVecCopy3F(&D_80109068_opboard[i]->player_obj->coords, &D_80108DD4_opboard[i]);
+        models[i] = func_80105AE0_opboard(0xB0004, 0x689);
+    }
+    WipeColorSet(0xFF, 0xFF, 0xFF);
+    WipeCreateIn(0xB, 0x10);
+    while (WipeStatGet() != 0) {
+        HuPrcVSleep();
+    }
+    HuAudFXPlay(0x2DB);
+    for (j = 0; j < 20; j++) {
+        for (i = 0; i < 4; i++) {
+            func_80105C60_opboard(models[i], D_80109068_opboard[i]->player_obj->coords.x, D_80109068_opboard[i]->player_obj->coords.y + 50.0f, D_80109068_opboard[i]->player_obj->coords.z);
+            if (j == 0) {
+                MBPlayerVibrate((s16)i, 1);
+            }
+        }
+        HuPrcVSleep();
+    }
+    for (f = 0.0f; f <= 1.0f; f += 0.1f) {
+        for (i = 0; i < 4; i++) {
+            MBModelDispOn(D_80109068_opboard[i]->player_obj);
+            HuVecCopyXYZ(&D_80109068_opboard[i]->player_obj->scale, f, 1.0f, f);
+        }
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 4; i++) {
+        HuVecCopyXYZ(&D_80109068_opboard[i]->player_obj->scale, 1.0f, 1.0f, 1.0f);
+    }
+    func_800138EC_main(D_80108F2C_opboard, 1, 0);
+    HuPrcSleep(20);
+    j = 0;
+    func_8000CD00_main(D_80108F2C_opboard, 10.0f, 20.0f, 15.0f);
+    func_8000D018_main(D_80108F2C_opboard, 300.0f);
+    func_800138EC_main(D_80108F2C_opboard, 0, 1);
+    HuAudFXPlay(0x157);
+    while (D_80108F1C_opboard->velocity.x >= 400.0f) {
+        D_80108F1C_opboard->velocity.x -= 10.0f;
+        func_8000CFA4_main(D_80108F2C_opboard, D_80108F1C_opboard->coords.x, D_80108F1C_opboard->velocity.x - 100.0f, D_80108F1C_opboard->coords.z);
+        j++;
+        if (j == 20) {
+            for (i = 0; i < 4; i++) {
+                MBVecDirGet(&D_80109068_opboard[i]->player_obj->coords, &D_80108E04_opboard[i], &D_80109068_opboard[i]->player_obj->rot);
+                MBPlayerPosMoveCreate(&D_80109068_opboard[i]->player_obj->coords, &D_80108E04_opboard[i], &D_80109068_opboard[i]->player_obj->coords, 20);
+                MBMotionSet(D_80109068_opboard[i]->player_obj, 1, 2);
+            }
+        }
+        if (j == 40) {
+            for (i = 0; i < 4; i++) {
+                MBVecDirGet(&D_80109068_opboard[i]->player_obj->coords, &D_80108F1C_opboard->coords, &dir[i]);
+                func_800ED128_shared_board(&D_80109068_opboard[i]->player_obj->rot, &dir[i], &D_80109068_opboard[i]->player_obj->rot, 10);
+                MBMotionShiftSet(D_80109068_opboard[i]->player_obj, -1, 0, 5, 2);
+            }
+        }
+        HuPrcVSleep();
+    }
+    obj = omAddObj(0x1000, 0, 0, -1, func_801071F4_opboard);
+    obj->rot.y = D_80108F1C_opboard->velocity.x;
+    obj->rot.x = 180.0f;
+    HuAudSeqPlay(0xD);
+    HuAudFXPlay(0x159);
+    if (GwSystem.playMode & 4) {
+        s32 msg[6] = { 0x1800, 0x1802, 0x1804, 0x1806, 0x1808, 0x180A };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/opboard/3CA800", D_80109020_opboard);
+        MBMotionShiftSet(D_80108F1C_opboard, 0, 0, 5, 2);
+        func_800EC92C_shared_board(-1, msg[GwSystem.current_board_index], mbCharNameMesTbl[GwStory.unk1], 0, 0, 0, 0);
+        func_800ECA38_shared_board();
+        func_800ECA38_shared_board();
+        if (GwSystem.current_board_index == 5) {
+            func_800ECA38_shared_board();
+        }
+        MBDlgWinClose();
+        MBDlgWinKill();
+        MBMotionShiftSet(D_80108F1C_opboard, -1, 0, 5, 2);
+        {
+            s32 mdl[6] = { 0x1D0003, 0x1D0004, 0x1D0005, 0x1D0006, 0x1D0007, 0x1D0008 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/opboard/3CA800", D_80109038_opboard);
+            if (GwSystem.current_board_index != 5) {
+                SplinePath *path;
+                s16 cam;
+                Vec pos;
+                s32 k;
+
+                D_80108F20_opboard = MBModelFileCreate(mdl[GwSystem.current_board_index], -1, 1.0f, 0, 0);
+                path = func_8010727C_opboard(D_80108F44_opboard, 0);
+                cam = func_8000CED8_main(0xB0004, 0x6A9);
+                func_8000CD00_main(cam, 4.0f, 20.0f, 4.0f);
+                func_8000D018_main(cam, 60.0f);
+                func_800138EC_main(cam, 1, 1);
+                func_8001C258_main(cam, 4, 0);
+                HuAudFXPlay(0x215);
+                for (k = 0; k < 50; k++) {
+                    t = k * 0.02f;
+                    func_80107580_opboard(path, t * t, &pos);
+                    HuVecCopy3F(&D_80108F20_opboard->coords, &pos);
+                    func_8000CFA4_main(cam, pos.x, pos.y - 50.0f, pos.z);
+                    HuPrcVSleep();
+                }
+                func_80107E28_opboard((UnkBufferHeader *)path);
+            }
+            {
+                s32 msg2[6] = { 0x1801, 0x1803, 0x1805, 0x1807, 0x1809, 0x180B };
+
+                if (GwSystem.current_board_index != 5) {
+                    MBMotionShiftSet(D_80108F1C_opboard, 0, 0, 5, 2);
+                    func_800EC92C_shared_board(-1, msg2[GwSystem.current_board_index], 0, 0, 0, 0, 0);
+                    func_800ECA38_shared_board();
+                    MBDlgWinClose();
+                    MBDlgWinKill();
+                    MBMotionShiftSet(D_80108F1C_opboard, -1, 0, 5, 2);
+                }
+            }
+        }
+    } else {
+        {
+            s32 msg3[6] = { 0x180C, 0x180D, 0x180E, 0x180F, 0x1810, 0x1811 };
+
+            MBMotionShiftSet(D_80108F1C_opboard, 0, 0, 5, 2);
+            func_800EC92C_shared_board(-1, msg3[GwSystem.current_board_index], 0, 0, 0, 0, 0);
+            func_800ECA38_shared_board();
+            func_800ECA38_shared_board();
+            MBDlgWinClose();
+            MBDlgWinKill();
+            MBMotionShiftSet(D_80108F1C_opboard, -1, 0, 5, 2);
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        MBVecDirGet(&D_80109068_opboard[i]->player_obj->coords, &D_80108DD4_opboard[i], &D_80109068_opboard[i]->player_obj->rot);
+        HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&D_80109068_opboard[i]->player_obj->coords, &D_80108DD4_opboard[i], &D_80109068_opboard[i]->player_obj->coords, 20));
+        MBMotionSet(D_80109068_opboard[i]->player_obj, 1, 2);
+    }
+    HuPrcChildWait();
+    for (i = 0; i < 4; i++) {
+        f32 ang[4] = { 5.0f, 0.0f, 0.0f, -5.0f };
+
+        dir[i].x = sindf(ang[i]);
+        dir[i].z = cosdf(ang[i]);
+        dir[i].y = 0.0f;
+        HuPrcChildLink(HuPrcCurrentGet(), func_800ED128_shared_board(&D_80109068_opboard[i]->player_obj->rot, &dir[i], &D_80109068_opboard[i]->player_obj->rot, 10));
+        MBMotionShiftSet(D_80109068_opboard[i]->player_obj, -1, 0, 5, 2);
+    }
+    HuPrcChildWait();
+    func_80106CFC_opboard();
+    MBMotionShiftSet(D_80108F1C_opboard, 0, 0, 5, 2);
+    func_800EC92C_shared_board(-1, 0x1816, 0, 0, 0, 0, 0);
+    MBDlgWinClose();
+    MBDlgWinKill();
+    MBMotionShiftSet(D_80108F1C_opboard, -1, 0, 5, 2);
+    for (i = 0; i < 4; i++) {
+        if (i == 0) {
+            MBCoinTakeCreate(i, 10);
+        } else {
+            MBCoinTakeCreateSound(i, 10, 0);
+        }
+        func_800EE94C_shared_board(D_80109068_opboard[i]->player_obj, 4, 0);
+    }
+    HuPrcSleep(60);
+    for (i = 0; i < 4; i++) {
+        func_800EE94C_shared_board(D_80109068_opboard[i]->player_obj, -1, 2);
+    }
+    MBMotionShiftSet(D_80108F1C_opboard, 0, 0, 5, 2);
+    func_800EC92C_shared_board(-1, 0x1817, 0, 0, 0, 0, 0);
+    MBDlgWinClose();
+    MBDlgWinKill();
+    MBMotionShiftSet(D_80108F1C_opboard, -1, 0, 5, 2);
+    func_8000D044_main(D_80108F2C_opboard);
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108B3C_opboard);
+
+void func_80108BB0_opboard(void) {
+    if (WipeStatGet() == 0) {
+        func_80108D44_opboard();
+        func_80108C8C_opboard();
+        func_8005F524_main();
+        if (D_80108D70_opboard != 0) {
+            func_800F4730_shared_board();
+        }
+        omOvlReturnEx(1);
+    }
+}
+
+void func_80108C0C_opboard(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeCreateOut(2, 20);
+        HuAudSeqFadeOut(60);
+        obj->func = (void *)func_80108BB0_opboard;
+    }
+}
+
+void func_80108C58_opboard(void) {
+    MBModelInit();
+    func_800F26E8_shared_board();
+    func_800EE700_shared_board();
+    func_800F2A20_shared_board();
+}
+
+void func_80108C8C_opboard(void) {
+    func_800F2A34_shared_board();
+    func_800EE740_shared_board();
+    func_800F27C4_shared_board();
+    MBModelClose();
+}
 
 void func_80108CC0_opboard(void) {
     s32 sp10[] = { 3, 6, 9, 0xC, 0xF, 0x12 };

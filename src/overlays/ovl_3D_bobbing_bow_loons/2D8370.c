@@ -1,8 +1,83 @@
 #include "common.h"
 
+extern s16 D_80109B18_bobbing_bow_loons;
+
+void func_80107C74_bobbing_bow_loons(void);
+
+void func_80107D78_bobbing_bow_loons(void);
+
+void func_80107E94_bobbing_bow_loons(void);
+
+void func_80107F94_bobbing_bow_loons(void);
+
+void func_80108354_bobbing_bow_loons(void);
+
+void func_801088C0_bobbing_bow_loons(void);
+
+void func_80109594_bobbing_bow_loons(void);
+
+extern omObjData *D_80109B58_bobbing_bow_loons;
+
+typedef struct BobbingBowLoonsWork {
+    /* 0x00 */ u32 flags[5];
+    /* 0x14 */ char unk14[0x64];
+    /* 0x78 */ s32 unk78;
+} BobbingBowLoonsWork;
+extern omObjData *D_80109B2C_bobbing_bow_loons;
+
+typedef struct BobbingBowLoonsTarget {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ f32 x;
+    /* 0x08 */ f32 y;
+} BobbingBowLoonsTarget;
+extern omObjData *D_80109B30_bobbing_bow_loons;
+extern omObjData *D_80109B1C_bobbing_bow_loons;
+
+typedef struct BobbingBowLoonsPlayerWork {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ Vec pos;
+} BobbingBowLoonsPlayerWork;
+typedef struct BobbingBowLoonsCamWork {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ char unk04[0x10];
+    /* 0x14 */ f32 y;
+    /* 0x18 */ char unk18[0x10];
+    /* 0x28 */ f32 z;
+} BobbingBowLoonsCamWork;
+extern omObjData *D_80109B60_bobbing_bow_loons;
+
+typedef struct BobbingBowLoonsShotWork {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ u32 flags[5];
+    /* 0x50 */ s32 unk50;
+    /* 0x54 */ s32 unk54;
+    /* 0x58 */ s32 unk58;
+} BobbingBowLoonsShotWork;
+extern omObjData *D_80109B38_bobbing_bow_loons;
+extern s32 D_80109B54_bobbing_bow_loons;
+extern s32 D_80109B40_bobbing_bow_loons[];
+extern s32 D_80109B10_bobbing_bow_loons;
+extern s16 D_80109B08_bobbing_bow_loons;
+void func_80107A7C_bobbing_bow_loons(void);
+s16 func_8000CED8_main(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80105AE8_bobbing_bow_loons);
+void func_80105AE8_bobbing_bow_loons(void) {
+    s16 temp_v0;
+
+    func_8000B5F0_main(1U);
+    temp_v0 = func_8000B638_main();
+    D_80109B18_bobbing_bow_loons = temp_v0;
+    Hu3DCamSetPerspective(temp_v0, 30.0f, 80.0f, 8000.0f);
+    CZoom = 500.0f;
+    CRot.x = 0.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 0.0f;
+    Center.z = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80105B64_bobbing_bow_loons);
 
@@ -18,7 +93,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801068B0_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80106A00_bobbing_bow_loons);
+void func_80106A00_bobbing_bow_loons(void) {
+    if (WipeStatGet() == 0) {
+        func_8005F524_main();
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801097D0_bobbing_bow_loons);
 
@@ -54,7 +134,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80106F44_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107130_bobbing_bow_loons);
+void func_80107130_bobbing_bow_loons(void) {
+    BobbingBowLoonsWork *work = D_80109B2C_bobbing_bow_loons->data;
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        work->flags[i] = (work->flags[i] | 2) & ~1;
+    }
+    work->unk78 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107174_bobbing_bow_loons);
 
@@ -66,23 +154,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107830_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801079E8_bobbing_bow_loons);
+void func_801079E8_bobbing_bow_loons(s32 index) {
+    BobbingBowLoonsShotWork *work = D_80109B38_bobbing_bow_loons->data;
+
+    work->flags[index] |= 2;
+    work->unk50 = 0;
+    work->unk54 = 0;
+    work->unk58 = 0;
+    D_80109B54_bobbing_bow_loons = index;
+    D_80109B10_bobbing_bow_loons = D_80109B40_bobbing_bow_loons[index];
+    D_80109B08_bobbing_bow_loons = func_8000CED8_main(0xB0004, 0x6A9);
+    omAddPrcObj(func_80107A7C_bobbing_bow_loons, 0x50, 0, 0);
+    HuAudFXPlay(0x4DD);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107A7C_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107C48_bobbing_bow_loons);
+void func_80107C48_bobbing_bow_loons(void) {
+    omAddPrcObj(func_80107C74_bobbing_bow_loons, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107C74_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107D4C_bobbing_bow_loons);
+void func_80107D4C_bobbing_bow_loons(void) {
+    omAddPrcObj(func_80107D78_bobbing_bow_loons, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107D78_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107E68_bobbing_bow_loons);
+void func_80107E68_bobbing_bow_loons(void) {
+    omAddPrcObj(func_80107E94_bobbing_bow_loons, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107E94_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107F68_bobbing_bow_loons);
+void func_80107F68_bobbing_bow_loons(void) {
+    omAddPrcObj(func_80107F94_bobbing_bow_loons, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107F94_bobbing_bow_loons);
 
@@ -92,13 +200,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_8010817C_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_8010829C_bobbing_bow_loons);
+void func_8010829C_bobbing_bow_loons(void) {
+    BobbingBowLoonsTarget *target = D_80109B30_bobbing_bow_loons->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80108328_bobbing_bow_loons);
+    target->x = D_80109B1C_bobbing_bow_loons->trans.x;
+    target->y = D_80109B1C_bobbing_bow_loons->trans.y + 100.0f;
+    target->flags |= 1;
+    func_8001C258_main(D_80109B30_bobbing_bow_loons->model[0], 4, 0);
+    func_8001C258_main(D_80109B30_bobbing_bow_loons->model[0], 0x4000, 0);
+    HuAudFXPlay(0x4DB);
+}
+
+void func_80108328_bobbing_bow_loons(void) {
+    omAddPrcObj(func_80108354_bobbing_bow_loons, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80108354_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80108894_bobbing_bow_loons);
+void func_80108894_bobbing_bow_loons(void) {
+    omAddPrcObj(func_801088C0_bobbing_bow_loons, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801088C0_bobbing_bow_loons);
 
@@ -124,16 +245,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801091FC_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_8010934C_bobbing_bow_loons);
+void func_8010934C_bobbing_bow_loons(void) {
+    BobbingBowLoonsCamWork *cam = D_80109B60_bobbing_bow_loons->data;
+    BobbingBowLoonsPlayerWork *player = D_80109B1C_bobbing_bow_loons->data;
+
+    cam->x = player->pos.x;
+    cam->y = player->pos.y + 50.0f;
+    cam->z = player->pos.z + 2.0f;
+    func_8001C258_main(D_80109B60_bobbing_bow_loons->model[0], 4, 0);
+    func_8001C6A8_main(D_80109B60_bobbing_bow_loons->model[0], 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801093DC_bobbing_bow_loons);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801094B0_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80109568_bobbing_bow_loons);
+void func_80109568_bobbing_bow_loons(void) {
+    omAddPrcObj(func_80109594_bobbing_bow_loons, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80109594_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80109680_bobbing_bow_loons);
+void func_80109680_bobbing_bow_loons(void) {
+    omObjData *obj = omAddObj(255, 1, 0, -1, NULL);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801096E8_bobbing_bow_loons);
+    D_80109B58_bobbing_bow_loons = obj;
+    obj->data = HuMemAllocTag(8, 31000);
+    obj->model[0] = func_8000B108_main(0xB0003, 0x6DD);
+}
+
+void func_801096E8_bobbing_bow_loons(void) {
+    func_8001C258_main(D_80109B58_bobbing_bow_loons->model[0], 4, 0);
+}
