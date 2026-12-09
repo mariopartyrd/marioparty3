@@ -280,7 +280,56 @@ int __rmonSetSRegs(KKHeaderR_ *req) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonGetVRegs);
+typedef struct {
+    KKHeaderR_ header;
+    s32 tid;
+    u32 vregs[128];
+} KKCpVregEventG_;
+
+u32 __osRdbSend(u8 *buf, u32 size, u32 type);
+void __rmonSendHeader(KKHeaderR_ *block, u32 blockSize, u32 type);
+void __rmonSendData(char *block, unsigned int blockSize);
+
+int __rmonGetVRegs(KKHeaderR_ *req) {
+    char *cPtr;
+    int sent;
+    int dataSize;
+    KKObjectEventR_ *request = (KKObjectEventR_ *)req;
+    KKCpVregEventG_ reply;
+    int i;
+
+    if (__rmonRCPrunning()) {
+        return -4;
+    }
+    reply.tid = request->object;
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    reply.header.length = sizeof(reply);
+    dataSize = sizeof(reply);
+    cPtr = (char *)&dataSize;
+    sent = 0;
+    while (sent < 4) {
+        sent += __osRdbSend((u8 *)cPtr + sent, 4 - sent, 8);
+    }
+    __rmonSendHeader(&reply.header, 0x10, 1);
+    D_800C8F30_main = __rmonReadWordAt((u32 *)0x04080000);
+    D_800C8F34_main = __rmonReadWordAt((u32 *)0x04001000);
+    D_800C8F38_main = __rmonReadWordAt((u32 *)0x04000000);
+    D_800C8F3C_main = __rmonReadWordAt((u32 *)0x04000004);
+    D_800C8F40_main = __rmonReadWordAt((u32 *)0x04000008);
+    D_800C8F44_main = __rmonReadWordAt((u32 *)0x0400000C);
+    for (i = 0; i < 32; i++) {
+        LoadStoreVU(0x3A, i);
+        __rmonSendData((char *)0x04000000, 16);
+    }
+    __rmonWriteWordTo((u32 *)0x04000000, D_800C8F38_main);
+    __rmonWriteWordTo((u32 *)0x04000004, D_800C8F3C_main);
+    __rmonWriteWordTo((u32 *)0x04000008, D_800C8F40_main);
+    __rmonWriteWordTo((u32 *)0x0400000C, D_800C8F40_main);
+    __rmonWriteWordTo((u32 *)0x04001000, D_800C8F34_main);
+    __rmonWriteWordTo((u32 *)0x04080000, D_800C8F30_main);
+    return 0;
+}
 
 int __rmonSetVRegs(KKHeaderR_ *req) {
     KKCpVregEvent_ *request = (KKCpVregEvent_ *)req;
