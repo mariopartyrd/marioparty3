@@ -2275,6 +2275,7 @@ segments:
     bss_size: 0x1F0
     subsegments:
       - [0x4DEB60, c]
+      - [0x4E2670, c]
       - [0x4E2C50, c]
       - [0x4E3390, c]
       - [0x4E65C0, data, 4DEB60] #8010D400
