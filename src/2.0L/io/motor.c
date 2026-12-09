@@ -56,4 +56,76 @@ s32 __osMotorAccess(OSPfs *pfs, s32 flag) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/motor", osMotorInit);
+u8 __osContAddressCrc(u16 addr);
+s32 __osPfsSelectBank(OSPfs *pfs, u8 bank);
+s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
+
+static inline void _MakeMotorData(int channel, u16 address, u8 *buffer, MotorPifRam *mdata) {
+    u8 *ptr = (u8 *)mdata->ramarray;
+    __OSContRamReadFormat ramreadformat;
+    int i;
+
+    ramreadformat.dummy = 0xFF;
+    ramreadformat.txsize = 0x23;
+    ramreadformat.rxsize = 1;
+    ramreadformat.cmd = 3;
+    ramreadformat.addrh = address >> 3;
+    ramreadformat.addrl = (u8)(__osContAddressCrc(address) | (address << 5));
+    if (channel != 0) {
+        for (i = 0; i < channel; i++) {
+            *ptr++ = 0;
+        }
+    }
+    *(__OSContRamReadFormat *)ptr = ramreadformat;
+    ptr += sizeof(ramreadformat);
+    ptr[0] = 0xFE;
+}
+
+s32 osMotorInit(OSMesgQueue *mq, OSPfs *pfs, int channel) {
+    s32 ret;
+    u8 temp[32];
+
+    pfs->queue = mq;
+    pfs->channel = channel;
+    pfs->activebank = 0xFF;
+    pfs->status = 0;
+    ret = __osPfsSelectBank(pfs, 0xFE);
+    if (ret == 2) {
+        ret = __osPfsSelectBank(pfs, 0x80);
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    ret = __osContRamRead(mq, channel, 0x400, temp);
+    if (ret == 2) {
+        ret = 4;
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    if (temp[31] == 0xFE) {
+        return 11;
+    }
+    ret = __osPfsSelectBank(pfs, 0x80);
+    if (ret == 2) {
+        ret = 4;
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    ret = __osContRamRead(mq, channel, 0x400, temp);
+    if (ret == 2) {
+        ret = 4;
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    if (temp[31] != 0x80) {
+        return 11;
+    }
+    if (!(pfs->status & 8)) {
+        _MakeMotorData(channel, 0x600, temp, &D_800C4BC0_main[channel]);
+    }
+    pfs->status = 8;
+    return 0;
+}
