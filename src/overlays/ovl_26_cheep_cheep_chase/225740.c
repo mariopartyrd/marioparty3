@@ -421,6 +421,14 @@ u8 func_8010DF48_cheep_cheep_chase(f32 *out, u8 *timer, f32 start, f32 end, f32 
     return FALSE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DFC0_cheep_cheep_chase);
+f32 func_8010DFC0_cheep_cheep_chase(f32 t, f32 p0, f32 p1, f32 p2) {
+    f32 u = 1.0f - t;
+    f32 ret;
+
+    ret = u * u * p0;
+    ret += 2.0f * u * t * p1;
+    ret += u * u * p2; // Bug? Should be t * t * p2.
+    return ret;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E350_cheep_cheep_chase);
