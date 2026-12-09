@@ -346,7 +346,7 @@ typedef struct Duel10WindowArgs {
 void func_800EF754_name_81(s32);
 
 Process *func_800E0924_name_81(void);
-extern void *D_80114CEC_duel10;
+extern DuelItemWindow *D_80114CEC_duel10;
 void func_800F4584_name_81(void *);
 void func_800F75EC_name_81(s32);
 extern s32 D_80114A30_duel10;
@@ -3172,7 +3172,60 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80113AF4_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80114140_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8011450C_duel10);
+void func_8011450C_duel10(void) {
+    void *data;
+    s32 angle;
+    s32 offset;
+    s32 i;
+
+    D_80114A30_duel10 = 0;
+    mbItemBtnF = 0;
+    func_800F74E4_name_81(-1);
+    HuAudFXPlay(0x204);
+    D_80114CEC_duel10 = func_800F4528_name_81(2, 2);
+    data = DataRead(0x130103);
+    D_80114CEC_duel10->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_80114CEC_duel10->group, 0, D_80114CEC_duel10->sprites[0], 0);
+    HuSprPriSet(D_80114CEC_duel10->group, 0, 11);
+    HuSprAttrSet(D_80114CEC_duel10->group, 0, 0x1000);
+    func_80054904_main(D_80114CEC_duel10->group, 0, 160, -32);
+    func_800555E8_main(D_80114CEC_duel10->group, 0, 16, 12, 304, 228);
+    data = DataRead(0x130104);
+    D_80114CEC_duel10->sprites[1] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_80114CEC_duel10->group, 1, D_80114CEC_duel10->sprites[1], 0);
+    HuSprPriSet(D_80114CEC_duel10->group, 1, 12);
+    HuSprAttrSet(D_80114CEC_duel10->group, 1, 0x1000);
+    func_80054904_main(D_80114CEC_duel10->group, 1, 0, 0);
+    func_800555E8_main(D_80114CEC_duel10->group, 0, 16, 12, 304, 228);
+    func_80055420_main(D_80114CEC_duel10->group, 1, 0xFB, 0xCB, 0);
+    angle = 90;
+    do {
+        func_80054904_main(D_80114CEC_duel10->group, 0, 160, sindf(angle) * -152.0f + 120.0f);
+        angle += 10;
+        HuPrcVSleep();
+    } while (angle < 180);
+    angle = 0;
+    do {
+        func_80054904_main(D_80114CEC_duel10->group, 0, 160, sindf(angle) * -60.0f + 120.0f);
+        angle += 15;
+        HuPrcVSleep();
+    } while (angle < 180);
+    angle = 0;
+    do {
+        func_80054904_main(D_80114CEC_duel10->group, 0, 160, sindf(angle) * -30.0f + 120.0f);
+        angle += 20;
+        HuPrcVSleep();
+    } while (angle < 180);
+    func_80054904_main(D_80114CEC_duel10->group, 0, 160, 120);
+    offset = 0;
+    for (i = 0; i < 9; i++) {
+        offset += i * 2;
+        func_80054904_main(D_80114CEC_duel10->group, 0, 160, 120 - offset);
+        HuPrcVSleep();
+    }
+}
 
 void func_801148D8_duel10(void) {
     HuPrcChildLink(HuPrcCurrentGet(), func_800E0924_name_81());
