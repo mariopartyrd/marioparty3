@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../ovl_81_name/ovl_81.h"
+
 typedef struct BoardResultF8 {
     f32 v[8];
 } BoardResultF8;
@@ -261,7 +262,216 @@ void func_80107EE8_boardresult(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80107F84_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80108378_boardresult);
+extern Object *D_8010EBA0_boardresult[4];
+extern s16 D_8010EBB0_boardresult[4];
+extern Vec *D_8010E8F8_boardresult[];
+extern Vec D_8010E414_boardresult;
+extern Vec D_8010E534_boardresult[4];
+void func_80107F84_boardresult(u8 *flags);
+
+void func_80108378_boardresult(s16 cam) {
+    u8 flags[4];
+    u32 chars[4];
+    s32 i;
+    s32 j;
+    s32 n;
+    s32 k;
+    s32 max;
+    Vec *dst;
+
+    for (i = 0; i < 4; i++) {
+        D_8010EBA0_boardresult[i] = func_800D8010_name_81(0x1D, NULL);
+        func_800D8F0C_name_81(D_8010EBA0_boardresult[i]);
+        HuPrcVSleep();
+        D_8010EBB0_boardresult[i] = func_8000CED8_main(0xB0004, 0x6A9);
+        func_8000CD00_main(D_8010EBB0_boardresult[i], 10.0f, 20.0f, 8.0f);
+        func_800138EC_main(D_8010EBB0_boardresult[i], 1, 0);
+        HuPrcVSleep();
+    }
+
+    func_800EB164_name_81(-1, 0x1402);
+    func_800EB164_name_81(-1, 0x1403);
+    for (i = 0, max = -100000; i < 4; i++) {
+        if (max < GwPlayer[i].gamePrize) {
+            max = GwPlayer[i].gamePrize;
+        }
+    }
+    for (i = 0, n = 0; i < 4; i++) {
+        if (GwPlayer[i].gamePrize == max) {
+            flags[i] = 1;
+            n++;
+        } else {
+            flags[i] = 0;
+        }
+    }
+    for (i = 0, j = 0; i < 4; i++) {
+        if (flags[i]) {
+            chars[j++] = D_80101200_shared_board[GwPlayer[i].chr];
+        }
+    }
+    for (; j < 4; j++) {
+        chars[j] = 0;
+    }
+    {
+        s32 msg[4] = { 0x1404, 0x1405, 0x1406, 0x1407 };
+        if (n == 4) {
+            func_80106968_boardresult(D_8010EB70_boardresult->omObj1->model[0], D_8010EB78_boardresult[2]);
+        } else {
+            func_80106968_boardresult(D_8010EB70_boardresult->omObj1->model[0], D_8010EB78_boardresult[3]);
+        }
+        func_800EB4DC_name_81(-1, msg[n - 1], chars[0], chars[1], chars[2], chars[3], 0);
+    }
+    func_800EB278_name_81();
+    func_800EB29C_name_81();
+    func_80106968_boardresult(D_8010EB70_boardresult->omObj1->model[0], D_8010EB78_boardresult[0]);
+    if (n == 3) {
+        func_800EBF2C_name_81(&D_8010EB70_boardresult->coords, &D_8010E414_boardresult, &D_8010EB70_boardresult->coords, 10);
+    }
+    if (n != 4) {
+        dst = D_8010E8F8_boardresult[n];
+        for (k = 0, i = 0; i < 4; i++) {
+            if (flags[i]) {
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB38_boardresult[i]->player_obj->coords, &dst[k], &D_8010EB38_boardresult[i]->player_obj->coords, 20));
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB60_boardresult[3 - i]->coords, &dst[k++], &D_8010EB60_boardresult[3 - i]->coords, 20));
+            }
+        }
+        HuPrcChildWait();
+        func_80107F84_boardresult(flags);
+        dst = D_8010E534_boardresult;
+        for (i = 0; i < 4; i++) {
+            if (flags[i]) {
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB38_boardresult[i]->player_obj->coords, &dst[i], &D_8010EB38_boardresult[i]->player_obj->coords, 10));
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB60_boardresult[3 - i]->coords, &dst[i], &D_8010EB60_boardresult[3 - i]->coords, 10));
+            }
+        }
+        HuPrcChildWait();
+    }
+    if (n == 3) {
+        HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB70_boardresult->coords, &D_8010E408_boardresult, &D_8010EB70_boardresult->coords, 10));
+    }
+    func_800EB164_name_81(-1, 0x1408);
+    for (i = 0, max = -100000; i < 4; i++) {
+        if (max < GwPlayer[i].coinPrize) {
+            max = GwPlayer[i].coinPrize;
+        }
+    }
+    for (i = 0, n = 0; i < 4; i++) {
+        if (GwPlayer[i].coinPrize == max) {
+            flags[i] = 1;
+            n++;
+        } else {
+            flags[i] = 0;
+        }
+    }
+    for (i = 0, j = 0; i < 4; i++) {
+        if (flags[i]) {
+            chars[j++] = D_80101200_shared_board[GwPlayer[i].chr];
+        }
+    }
+    for (; j < 4; j++) {
+        chars[j] = 0;
+    }
+    {
+        s32 msg[4] = { 0x1409, 0x140A, 0x140B, 0x140C };
+        if (n == 4) {
+            func_80106968_boardresult(D_8010EB70_boardresult->omObj1->model[0], D_8010EB78_boardresult[2]);
+        } else {
+            func_80106968_boardresult(D_8010EB70_boardresult->omObj1->model[0], D_8010EB78_boardresult[3]);
+        }
+        func_800EB4DC_name_81(-1, msg[n - 1], chars[0], chars[1], chars[2], chars[3], 0);
+    }
+    func_800EB278_name_81();
+    func_800EB29C_name_81();
+    func_80106968_boardresult(D_8010EB70_boardresult->omObj1->model[0], D_8010EB78_boardresult[0]);
+    if (n == 3) {
+        func_800EBF2C_name_81(&D_8010EB70_boardresult->coords, &D_8010E414_boardresult, &D_8010EB70_boardresult->coords, 10);
+    }
+    if (n != 4) {
+        dst = D_8010E8F8_boardresult[n];
+        for (k = 0, i = 0; i < 4; i++) {
+            if (flags[i]) {
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB38_boardresult[i]->player_obj->coords, &dst[k], &D_8010EB38_boardresult[i]->player_obj->coords, 20));
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB60_boardresult[3 - i]->coords, &dst[k++], &D_8010EB60_boardresult[3 - i]->coords, 20));
+            }
+        }
+        HuPrcChildWait();
+        func_80107F84_boardresult(flags);
+        dst = D_8010E534_boardresult;
+        for (i = 0; i < 4; i++) {
+            if (flags[i]) {
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB38_boardresult[i]->player_obj->coords, &dst[i], &D_8010EB38_boardresult[i]->player_obj->coords, 10));
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB60_boardresult[3 - i]->coords, &dst[i], &D_8010EB60_boardresult[3 - i]->coords, 10));
+            }
+        }
+        HuPrcChildWait();
+    }
+    if (n == 3) {
+        HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB70_boardresult->coords, &D_8010E408_boardresult, &D_8010EB70_boardresult->coords, 10));
+    }
+    func_800EB164_name_81(-1, 0x140D);
+    for (i = 0, max = -100000; i < 4; i++) {
+        if (max < GwPlayer[i].stats.prize.hatenaPrize) {
+            max = GwPlayer[i].stats.prize.hatenaPrize;
+        }
+    }
+    for (i = 0, n = 0; i < 4; i++) {
+        if (GwPlayer[i].stats.prize.hatenaPrize == max) {
+            flags[i] = 1;
+            n++;
+        } else {
+            flags[i] = 0;
+        }
+    }
+    for (i = 0, j = 0; i < 4; i++) {
+        if (flags[i]) {
+            chars[j++] = D_80101200_shared_board[GwPlayer[i].chr];
+        }
+    }
+    for (; j < 4; j++) {
+        chars[j] = 0;
+    }
+    {
+        s32 msg[4] = { 0x140E, 0x140F, 0x1410, 0x1411 };
+        if (n == 4) {
+            func_80106968_boardresult(D_8010EB70_boardresult->omObj1->model[0], D_8010EB78_boardresult[2]);
+        } else {
+            func_80106968_boardresult(D_8010EB70_boardresult->omObj1->model[0], D_8010EB78_boardresult[3]);
+        }
+        func_800EB4DC_name_81(-1, msg[n - 1], chars[0], chars[1], chars[2], chars[3], 0);
+    }
+    func_800EB278_name_81();
+    func_800EB29C_name_81();
+    func_80106968_boardresult(D_8010EB70_boardresult->omObj1->model[0], D_8010EB78_boardresult[0]);
+    if (n == 3) {
+        func_800EBF2C_name_81(&D_8010EB70_boardresult->coords, &D_8010E414_boardresult, &D_8010EB70_boardresult->coords, 10);
+    }
+    if (n != 4) {
+        dst = D_8010E8F8_boardresult[n];
+        for (k = 0, i = 0; i < 4; i++) {
+            if (flags[i]) {
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB38_boardresult[i]->player_obj->coords, &dst[k], &D_8010EB38_boardresult[i]->player_obj->coords, 20));
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB60_boardresult[3 - i]->coords, &dst[k++], &D_8010EB60_boardresult[3 - i]->coords, 20));
+            }
+        }
+        HuPrcChildWait();
+        func_80107F84_boardresult(flags);
+        dst = D_8010E534_boardresult;
+        for (i = 0; i < 4; i++) {
+            if (flags[i]) {
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB38_boardresult[i]->player_obj->coords, &dst[i], &D_8010EB38_boardresult[i]->player_obj->coords, 10));
+                HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB60_boardresult[3 - i]->coords, &dst[i], &D_8010EB60_boardresult[3 - i]->coords, 10));
+            }
+        }
+        HuPrcChildWait();
+    }
+    if (n == 3) {
+        HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010EB70_boardresult->coords, &D_8010E408_boardresult, &D_8010EB70_boardresult->coords, 10));
+    }
+    for (i = 0; i < 4; i++) {
+        func_800D8F3C_name_81(D_8010EBA0_boardresult[i]);
+        func_8000D044_main(D_8010EBB0_boardresult[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80109128_boardresult);
 
@@ -279,12 +489,6 @@ s32 func_80109320_boardresult(void) {
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010935C_boardresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_801094A8_boardresult);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult/3B9670", D_8010EA60_boardresult);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult/3B9670", D_8010EA70_boardresult);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult/3B9670", D_8010EA80_boardresult);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult/3B9670", D_8010EA90_boardresult);
 
