@@ -461,6 +461,8 @@ extern DecisionTreeNonLeafNode *D_80120604_w05[2];
 
 s32 func_8011CC50_w05(void);
 
+extern Object *D_80120840_w05;
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -3865,7 +3867,88 @@ void func_801123C4_w05(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80112554_w05);
+void func_80112554_w05(void) {
+    s32 flag = 0;
+    GW_SYSTEM *system = &GwSystem;
+    void *data;
+    UnkVibrateProcess *process;
+    s32 positionX;
+    s32 positionY;
+    s32 bankCoins;
+    s32 coinCount;
+    s32 spriteId;
+    f32 coinStep;
+    f32 coinProgress;
+
+    mbItemCursorGrpId = HuSprGrpCreate(1, 5);
+    data = DataRead(D_80101040_shared_board[GwPlayer[system->current_player_index].chr]);
+    spriteId = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(mbItemCursorGrpId, 0, spriteId, 0);
+    HuSprPriSet(mbItemCursorGrpId, 0, 10);
+    func_800550F4_main(mbItemCursorGrpId, 0, 1);
+    HuSprAttrSet(mbItemCursorGrpId, 0, 0x8000);
+    MBStatusItemPosGet(-1, 0, &positionX, &positionY);
+    func_80054904_main(mbItemCursorGrpId, 0, positionX, positionY);
+    MBStatusShrink(-1);
+    MBStatusItemDispSetAll(1);
+    MBStatusGrow(-1);
+    MBItemSelNoSet(MBItemFind(-1, 0xF));
+    func_8010F400_w05();
+
+    D_80120844_w05 = MBModelCreate(0x44, NULL);
+    HuVecCopy3F(&D_80120844_w05->coords, &MBPlayerGet(-1)->player_obj->coords);
+    D_80120844_w05->velocity.x = 100.0f;
+    while (30.0f < D_80120844_w05->velocity.x) {
+        D_80120844_w05->velocity.x -= 1.0f;
+        HuPrcVSleep();
+    }
+    MBStatusShrink(-1);
+    MBStatusItemDispSetAll(0);
+    MBStatusGrow(-1);
+    omAddPrcObj(func_801123C4_w05, 0x4002, 0, 0)->user_data = &flag;
+    process = MBPlayerVibrateObjCreate(-1, 4, 5);
+
+    bankCoins = GwSystem.bank_coins;
+    coinStep = (f32)bankCoins / 30.0f;
+    coinProgress = 0.0f;
+    D_80120840_w05 = MBModelCreate(0x19, NULL);
+    MBModelTempAllocFree(D_80120840_w05);
+    MBModelDispOff(D_80120840_w05);
+    if (bankCoins != 0) {
+        while (bankCoins != 0) {
+            coinProgress += coinStep;
+            coinCount = 0;
+            while (coinProgress >= 1.0f) {
+                coinProgress -= 1.0f;
+                coinCount++;
+            }
+            if (coinCount != 0) {
+                func_80112388_w05(D_80120844_w05);
+                if (bankCoins - coinCount < 0) {
+                    coinCount = bankCoins;
+                }
+                bankCoins -= coinCount;
+                MBPlayerCoinAdd(system->current_player_index, coinCount);
+                HuAudFXPlay(0x106);
+                GwSystem.bank_coins -= coinCount;
+                func_80107FF4_w05();
+                HuPrcSleep(5);
+            }
+        }
+    }
+
+    MBPlayerVibrateObjKill(process);
+    flag = 1;
+    HuPrcSleep(20);
+    MBModelKill(D_80120840_w05);
+    MBVecForwardSet(&MBPlayerGet(-1)->player_obj->rot);
+    MBPlayerMotionSet(-1, 5, 0);
+    HuPrcSleep(5);
+    func_8004ACE0_main(0x274, system->current_player_index);
+    HuPrcSleep(0x2D);
+    MBPlayerMotionSet(-1, -1, 2);
+}
 
 s32 func_80112910_w05(u8 *arg0, s32 arg1) {
     s32 delay = 0;
