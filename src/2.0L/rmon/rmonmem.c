@@ -27,10 +27,6 @@ void __rmonCopyWords(u32 *dest, u32 *srce, u32 count) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonReadMem);
-
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonWriteMem);
-
 typedef struct {
     s32 length;
     u8 code;
@@ -55,6 +51,66 @@ typedef struct {
 } KKObjectRequest_;
 
 void __rmonSendReply(void *reply, u32 replyLen, u32 replyType);
+
+typedef struct {
+    KKHdrLP_ header;
+    s32 object;
+    u32 addr;
+    u32 nbytes;
+} KKReadRequest_;
+
+typedef struct {
+    KKHdrLP_ header;
+    s32 object;
+    u8 buffer[1];
+} KKBufferEventRM_;
+
+extern u8 D_800D1250_main[];
+int __osRdbSend(u8 *buf, int size, u32 type);
+void __rmonSendHeader(KKHdrLP_ *block, u32 blockSize, u32 type);
+void __rmonSendData(char *block, unsigned int blockSize);
+
+int __rmonReadMem(KKHdrLP_ *req) {
+    char *cPtr;
+    char *blockStart;
+    KKReadRequest_ *request = (KKReadRequest_ *)req;
+    KKBufferEventRM_ *reply = (KKBufferEventRM_ *)D_800D1250_main;
+    int sent;
+    int dataSize;
+
+    reply->header.code = request->header.code;
+    reply->object = request->object;
+    reply->header.error = 0;
+    if (request->addr == (u32)-1) {
+        return -5;
+    }
+    if (request->nbytes > 1024) {
+        return -8;
+    }
+    if (req->method == 1) {
+        if (!((request->addr >= 0x04001000 && (request->addr + request->nbytes) <= 0x04001FFF) ||
+              (request->addr >= 0x04000000 && (request->addr + request->nbytes) <= 0x04000FFF))) {
+            return -5;
+        }
+    } else {
+        if (osVirtualToPhysical((void *)request->addr) == (u32)-1) {
+            return -5;
+        }
+    }
+    blockStart = (char *)request->addr;
+    reply->header.length = request->nbytes + 0x10;
+    dataSize = request->nbytes + 0x10;
+    cPtr = (char *)&dataSize;
+    sent = 0;
+    while (sent < 4) {
+        sent += __osRdbSend((u8 *)cPtr + sent, 4 - sent, 8);
+    }
+    __rmonSendHeader(&reply->header, 0x10, 1);
+    __rmonSendData(blockStart, request->nbytes);
+    return 0;
+}
+
+INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonWriteMem);
 
 int __rmonListProcesses(KKHdrLP_ *req) {
     KKObjectRequest_ *request = (KKObjectRequest_ *)req;
