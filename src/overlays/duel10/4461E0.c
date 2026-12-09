@@ -1,5 +1,34 @@
 #include "common.h"
 #include "game/board.h"
+typedef struct DuelItemWindow {
+    /* 0x00 */ char unk00[0xA];
+    /* 0x0A */ s16 group;
+    /* 0x0C */ s16 *sprites;
+} DuelItemWindow;
+DuelItemWindow *func_800F4528_name_81(s16, s16);
+typedef struct DuelSprPos3 {
+    struct {
+        s16 x;
+        s16 y;
+    } p[3];
+} DuelSprPos3;
+typedef struct DuelFile6 {
+    s32 f[6];
+} DuelFile6;
+typedef struct DuelSfx12 {
+    s32 s[12];
+} DuelSfx12;
+extern DuelSprPos3 D_80114BF0_duel10;
+extern DuelFile6 D_80114BFC_duel10;
+extern DuelSfx12 D_80114C14_duel10;
+extern s32 D_80114A84_duel10;
+extern s32 D_80114A8C_duel10;
+void func_800E0310_name_81(u8 *, s32);
+void func_800E1854_minigame(s32);
+s32 func_800F37B8_name_81(s32);
+extern s32 D_80114A30_duel10;
+void func_80111E6C_duel10(void);
+
 typedef struct DuelVecTbl4 {
     Vec v[4];
 } DuelVecTbl4;
@@ -2770,7 +2799,134 @@ s16 func_80111DC4_duel10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80111E6C_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80111FDC_duel10);
+void func_80111FDC_duel10(void) {
+    DuelSprPos3 pos = D_80114BF0_duel10;
+    DuelFile6 files = D_80114BFC_duel10;
+    u8 order[32];
+    DuelSfx12 sfx;
+    s32 player = *(s32 *)HuPrcCurrentGet()->user_data;
+    s32 handle;
+    s16 win;
+    Process *spin = NULL;
+    s32 mode;
+    s32 count = 11;
+    DuelItemWindow *w;
+    void *data;
+    s32 stop;
+    s32 wait;
+    s32 ang;
+    s32 i;
+    u8 *p;
+
+    D_80114A30_duel10 = 0;
+    mbItemBtnF = 0;
+    if (player == 0) {
+        mode = GwSystem.playerIndexVisitingBowser & 0xFF;
+    } else {
+        mode = (GwSystem.playerIndexVisitingBowser / 256) & 0xFF;
+    }
+    win = func_8005A968_main(60, -160, 200, 160, 0, 0);
+    func_8005FBF8_main(win, 0x43, 5, 1);
+    func_8005BEE0_main(win, 0xC0);
+    if (mode == 2) {
+        spin = omAddPrcObj(func_80111E6C_duel10, 10, 0, 0x40);
+        spin->user_data = HuMemMemoryAlloc(spin->heap, 0x10);
+        *(s32 *)spin->user_data = win;
+    }
+    w = func_800F4528_name_81(3, 0);
+    for (i = 0; i < 3; i++) {
+        data = DataRead(files.f[player * 3 + i]);
+        w->sprites[i] = func_80055810_main(data);
+        func_80055024_main(w->group, i, w->sprites[i], 0);
+        HuSprPriSet(w->group, i, i + 1);
+        HuSprAttrSet(w->group, i, 0);
+        func_80054904_main(w->group, i, pos.p[i].x, pos.p[i].y);
+        DataClose(data);
+        if (i == 2) {
+            func_80055140_main(w->group, 2, func_800EFE20_name_81(12.0f), 0);
+        }
+    }
+    for (ang = 90; ang < 180; ang += 15) {
+        for (i = 0; i < 3; i++) {
+            func_80054904_main(w->group, i, pos.p[i].x, pos.p[i].y + 215 + sindf(ang) * -200.0f);
+        }
+        func_8005BA90_main(win, 60, sindf(ang) * -200.0f + 55.0f);
+        HuPrcVSleep();
+    }
+    for (ang = 0; ang < 180; ang += 20) {
+        for (i = 0; i < 3; i++) {
+            func_80054904_main(w->group, i, pos.p[i].x, pos.p[i].y + 215 + sindf(ang) * -50.0f);
+        }
+        func_8005BA90_main(win, 60, sindf(ang) * -50.0f + 55.0f);
+        HuPrcVSleep();
+    }
+    for (ang = 0; ang < 180; ang += 20) {
+        for (i = 0; i < 3; i++) {
+            func_80054904_main(w->group, i, pos.p[i].x, pos.p[i].y + 215 + sindf(ang) * -30.0f);
+        }
+        func_8005BA90_main(win, 60, sindf(ang) * -30.0f + 55.0f);
+        HuPrcVSleep();
+    }
+    if (func_800F37B8_name_81(-1) != 0) {
+        stop = func_800EFE20_name_81(10.0f) + 100;
+    } else {
+        stop = -1;
+    }
+    handle = func_800E1824_name_81(0x13, 0xB9, 0);
+    D_80114A8C_duel10 = 1;
+    do {
+        func_800E0310_name_81(order, 11);
+        for (i = 0; i <= count; i++) {
+            HuAudFXPlay(0x1C8);
+            func_80055140_main(w->group, 2, order[i], 0);
+            func_800550F4_main(w->group, 2, 1);
+            wait = (mode == 2) ? 15 : 1;
+            while (1) {
+                if (stop > 0) {
+                    if (--stop == 0) {
+                        break;
+                    }
+                } else if (D_800C9520_main[GwPlayer[player].pad] & 0x8000) {
+                    break;
+                }
+                HuPrcVSleep();
+                if (--wait == 0) {
+                    break;
+                }
+            }
+            if (wait != 0) {
+                break;
+            }
+        }
+    } while (i == count + 1);
+    sfx = D_80114C14_duel10;
+    HuAudFXPlay(sfx.s[order[i]]);
+    D_80114A8C_duel10 = 0;
+    if (player == 0) {
+        if (mode == 2) {
+            GwSystem.playerIndexVisitingBowser &= 0xFF00;
+        } else {
+            GwSystem.playerIndexVisitingBowser++;
+        }
+    } else {
+        if (mode == 2) {
+            GwSystem.playerIndexVisitingBowser &= 0xFF;
+        } else {
+            GwSystem.playerIndexVisitingBowser += 0x100;
+        }
+    }
+    HuPrcSleep(30);
+    D_80114A84_duel10 = order[i];
+    func_800E1854_minigame(handle);
+    if (spin != NULL) {
+        omDelPrcObj(spin);
+    }
+    func_800F4584_name_81(w);
+    func_8005F364_main(win);
+    D_80114A30_duel10 = 1;
+    mbItemBtnF = 1;
+    omDelPrcObj(NULL);
+}
 
 #define EBF2C4 ((Process * (*)(Vec *, Vec *, Vec *, s32)) func_800EBF2C_name_81)
 
