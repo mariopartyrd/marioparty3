@@ -19,7 +19,7 @@ typedef struct MgEntityWork {
     /* 0x1E */ u8 unk_1E;
     /* 0x1F */ u8 unk_1F;
     /* 0x20 */ s16 unk_20;
-    /* 0x22 */ char unk_22[2];
+    /* 0x22 */ u16 unk_22;
     /* 0x24 */ s16 unk_24;
     /* 0x26 */ char unk_26[2];
     /* 0x28 */ s32 unk_28;
@@ -40,7 +40,7 @@ extern f32 D_8010D868_crowd_cover[4][4];
 extern f32 D_8010D8A8_crowd_cover[4][4];
 void func_80105CD4_crowd_cover(f32 (*)[4], f32 (*)[4]);
 
-void func_8010980C_crowd_cover(MgEntityWork *);
+s32 func_8010980C_crowd_cover(MgEntityWork *);
 
 extern s16 D_800EBE28_minigame;
 extern omObjData *D_800EC1C0_minigame[];
@@ -82,6 +82,13 @@ typedef struct TexCrowdCoverTex {
 
 void func_80034998_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_800341D0_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+extern s32 D_8010C804_crowd_cover[];
+extern s16 D_8010C814_crowd_cover[];
+extern s16 D_8010C94C_crowd_cover[];
+void *memcpy(void *, const void *, unsigned int);
+void *HuMemAlloc(s32 size);
+void HuMemFree(void *ptr);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
 
@@ -265,7 +272,155 @@ void func_8010949C_crowd_cover(Gfx **gdl, TexCrowdCoverImg *img, u8 fmt, u8 siz,
     *gdl = gfx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010980C_crowd_cover);
+s32 func_8010980C_crowd_cover(MgEntityWork *arg0) {
+    TexCrowdCoverImg info;
+    Gfx *gfx;
+    Gfx *buf;
+    Gfx *start;
+    TexCrowdCoverImg *img;
+    s32 fmt;
+    s32 siz;
+    s32 mode;
+    s32 w;
+    u32 lines;
+    u32 n;
+    u32 i;
+    s32 rem;
+    s32 shifts;
+    s32 masks;
+    s32 shiftt;
+    s32 maskt;
+
+    img = ((TexCrowdCoverTex *)arg0->unk_08)->unk00;
+    gfx = buf = HuMemAlloc(0x1000);
+    gSPSegment(gfx++, 0x0C, img->unk00);
+    gSPSegment(gfx++, 0x0E, arg0->unk_04);
+    start = gfx;
+    gDPPipeSync(gfx++);
+    switch (((TexCrowdCoverTex *)arg0->unk_08)->unk18) {
+        case 4:
+            siz = 0;
+            if (((TexCrowdCoverTex *)arg0->unk_08)->unk1A == 1) {
+                fmt = 3;
+                gDPSetTextureLUT(gfx++, G_TT_NONE);
+            } else {
+                fmt = 2;
+                gDPLoadTLUT_pal16(gfx++, 0, ((TexCrowdCoverTex *)arg0->unk_08)->unk0C);
+                gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+            }
+            mode = 0;
+            break;
+        case 8:
+            siz = 1;
+            if (((TexCrowdCoverTex *)arg0->unk_08)->unk1A == 1) {
+                fmt = 3;
+                gDPSetTextureLUT(gfx++, G_TT_NONE);
+            } else {
+                fmt = 2;
+                gDPLoadTLUT_pal256(gfx++, ((TexCrowdCoverTex *)arg0->unk_08)->unk0C);
+                gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+            }
+            mode = 2;
+            break;
+        case 0x10:
+            siz = 2;
+            fmt = (((TexCrowdCoverTex *)arg0->unk_08)->unk1A == 1) ? 3 : 0;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 2;
+            break;
+        case 0x20:
+            siz = 3;
+            fmt = 0;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 2;
+            break;
+        case 0x8004:
+            siz = 0;
+            fmt = 4;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 0;
+            break;
+        case 0x8008:
+            siz = 1;
+            fmt = 4;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 2;
+            break;
+    }
+    w = ((img->unk04 << siz) >> 4 << 4) >> siz;
+    if (w < img->unk04) {
+        w += 16 >> siz;
+    }
+    switch (fmt) {
+        case 2:
+            if ((0x1000 >> siz) >= img->unk06 * w) {
+                lines = img->unk06;
+            } else {
+                lines = (0x1000 >> siz) / w;
+            }
+            break;
+        case 4:
+            if (img->unk06 * w <= 0x1000) {
+                lines = img->unk06;
+            } else {
+                lines = 0x1000 / w;
+            }
+            break;
+        default:
+            if ((0x2000 >> siz) >= img->unk06 * w) {
+                lines = img->unk06;
+            } else {
+                lines = (0x2000 >> siz) / w;
+            }
+            break;
+    }
+    n = img->unk06 / lines;
+    rem = img->unk06 - n * lines;
+    if (img->unk04 % (16 >> siz) == 0 && (u32)((lines * img->unk04) << siz) <= 0x1000 && (D_8010C814_crowd_cover[img->unk04 >> D_8010C804_crowd_cover[siz]] >= lines || lines == D_8010C94C_crowd_cover[img->unk04 >> D_8010C804_crowd_cover[siz]])) {
+        mode++;
+    }
+    if (arg0->unk_28 & 0xC0000) {
+        masks = arg0->unk_1B;
+        shifts = (arg0->unk_28 >> 18) - 1;
+    } else {
+        masks = 0;
+        shifts = 0;
+    }
+    if (arg0->unk_28 & 0x300000) {
+        maskt = arg0->unk_1C;
+        shiftt = (arg0->unk_28 >> 20) - 1;
+    } else {
+        maskt = 0;
+        shiftt = 0;
+    }
+    gDPPipeSync(gfx++);
+    info = *img;
+    info.unk00 = (void *)0x0C000000;
+    if ((((arg0->unk_28 >> 31) == -1) & (n == 1)) && rem == 0) {
+        func_8010949C_crowd_cover(&gfx, &info, fmt, siz, lines, 0, 0, img->unk04 - 1, img->unk06 - 1, shifts, shiftt, masks, maskt, mode);
+        gSPVertex(gfx++, 0x0E000000, 5, 0);
+        gSP2Triangles(gfx++, 0, 2, 4, 0, 2, 3, 4, 0);
+        gSP2Triangles(gfx++, 0, 4, 1, 0, 4, 3, 1, 0);
+    } else {
+        for (i = 0; i < n; i++) {
+            func_8010949C_crowd_cover(&gfx, &info, fmt, siz, lines, 0, i * lines, img->unk04 - 1, (i + 1) * lines - 1, shifts, shiftt, masks, maskt, mode);
+            gSPVertex(gfx++, 0x0E000000 + i * 32, 4, 0);
+            gSP2Triangles(gfx++, 0, 2, 3, 0, 0, 3, 1, 0);
+        }
+        if (rem != 0) {
+            func_8010949C_crowd_cover(&gfx, &info, fmt, siz, rem, 0, i * lines, img->unk04 - 1, img->unk06 - 1, shifts, shiftt, masks, maskt, mode);
+            gSPVertex(gfx++, 0x0E000000 + i * 32, 4, 0);
+            gSP2Triangles(gfx++, 0, 2, 3, 0, 0, 3, 1, 0);
+        }
+    }
+    gDPPipeSync(gfx++);
+    gSPEndDisplayList(gfx++);
+    arg0->unk_22 = (gfx - start);
+    arg0->unk_00 = HuMemAlloc(arg0->unk_22 * 8);
+    memcpy(arg0->unk_00, start, arg0->unk_22 * 8);
+    HuMemFree(buf);
+    return 1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CE38_crowd_cover);
 
