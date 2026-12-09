@@ -71,7 +71,8 @@ typedef struct {
 typedef struct {
     /* 0x00 */ char unk_00[0x1C];
     /* 0x1C */ u8 unk_1C;
-    /* 0x1D */ char unk_1D[2];
+    /* 0x1D */ u8 unk_1D;
+    /* 0x1E */ u8 unk_1E;
     /* 0x1F */ u8 unk_1F;
     /* 0x20 */ char unk_20[2];
     /* 0x22 */ u16 unk_22;
