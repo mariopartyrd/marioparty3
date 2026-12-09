@@ -44,4 +44,12 @@ void __rmonPanic(void) {
     for (;;) {}
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmisc", __rmonSetComm);
+int __rmonSetComm(KKObjectEvent_ *request) {
+    KKObjectEvent_ reply;
+
+    reply.code = request->code;
+    reply.object = 0;
+    reply.error = 0;
+    __rmonSendReply(&reply, sizeof(reply), 1);
+    return 0;
+}
