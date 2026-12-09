@@ -12,7 +12,54 @@ typedef struct UnkStruct_8006CF20 {
     /* 0x24 */ s32 unk24;
 } UnkStruct_8006CF20;
 
-INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006BDF0_main);
+extern ALSynth *D_800A2884_main;
+void *func_80077290_main(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
+void func_800714E4_main(ALSeqPlayer *seqp);
+void func_8006DD60_main(ALEventQueue *evtq, ALEventListItem *items, s32 itemCount);
+void func_8006F914_main(ALPlayer *client);
+ALMicroTime func_8006BF60_main(void *node);
+
+void func_8006BDF0_main(ALSeqPlayer *seqp, ALSeqpConfig *c) {
+    s32 i;
+    ALEventListItem *items;
+    ALVoiceState *vs;
+    ALVoiceState *voices;
+    ALHeap *hp = c->heap;
+
+    seqp->bank = 0;
+    seqp->target = NULL;
+    seqp->drvr = D_800A2884_main;
+    seqp->chanMask = 0xFF;
+    seqp->uspt = 488;
+    seqp->nextDelta = 0;
+    seqp->state = AL_STOPPED;
+    seqp->vol = 0x7FFF;
+    seqp->debugFlags = c->debugFlags;
+    seqp->frameTime = AL_USEC_PER_FRAME;
+    seqp->curTime = 0;
+    seqp->initOsc = c->initOsc;
+    seqp->updateOsc = c->updateOsc;
+    seqp->stopOsc = c->stopOsc;
+    seqp->nextEvent.type = AL_SEQP_API_EVT;
+    seqp->maxChannels = c->maxChannels;
+    seqp->chanState = func_80077290_main(0, 0, hp, c->maxChannels, sizeof(ALChanState));
+    func_800714E4_main(seqp);
+    voices = func_80077290_main(0, 0, hp, c->maxVoices, sizeof(ALVoiceState));
+    seqp->vFreeList = 0;
+    for (i = 0; i < c->maxVoices; i++) {
+        vs = &voices[i];
+        vs->next = seqp->vFreeList;
+        seqp->vFreeList = vs;
+    }
+    seqp->vAllocHead = 0;
+    seqp->vAllocTail = 0;
+    items = func_80077290_main(0, 0, hp, c->maxEvents, sizeof(ALEventListItem));
+    func_8006DD60_main(&seqp->evtq, items, c->maxEvents);
+    seqp->node.next = 0;
+    seqp->node.handler = func_8006BF60_main;
+    seqp->node.clientData = seqp;
+    func_8006F914_main((ALPlayer *)seqp);
+}
 
 INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006BF60_main);
 
