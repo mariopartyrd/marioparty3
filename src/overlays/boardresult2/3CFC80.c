@@ -40,6 +40,7 @@ void func_80032FC0_main(s16, s32, s32);
 typedef struct BoardResultSprites {
     /* 0x00 */ char unk00[0xA];
     /* 0x0A */ s16 group;
+    /* 0x0C */ s16 *sprites;
 } BoardResultSprites;
 extern BoardResultSprites *D_801099C0_boardresult2;
 
@@ -92,7 +93,148 @@ s16 func_80105C68_boardresult2(s32 dirAndFile) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80105CB0_boardresult2);
+typedef struct BoardResult2Arr4 {
+    s32 v[4];
+} BoardResult2Arr4;
+typedef struct BoardResult2Files {
+    s32 v[4][3];
+} BoardResult2Files;
+typedef struct BoardResult2Arr8 {
+    s32 v[8];
+} BoardResult2Arr8;
+extern BoardResult2Arr4 D_801097C0_boardresult2;
+extern BoardResult2Files D_801097D0_boardresult2;
+extern BoardResult2Arr8 D_80109800_boardresult2;
+extern BoardResult2Arr4 D_80109820_boardresult2;
+extern s16 kakusiMasuItemHis[];
+BoardResultSprites *func_800F4528_name_81(s16, s16);
+
+void func_80105CB0_boardresult2(void) {
+    BoardResult2Arr4 xs;
+    BoardResult2Files files;
+    BoardResult2Arr8 chars;
+    BoardResult2Arr4 xs2;
+    void *data;
+    s32 i;
+    s32 j;
+
+    xs = D_801097C0_boardresult2;
+    files = D_801097D0_boardresult2;
+    chars = D_80109800_boardresult2;
+    xs2 = D_80109820_boardresult2;
+    D_801099A4_boardresult2 = func_800F4528_name_81(4, 0);
+    data = DataRead(0x130030);
+    D_801099A4_boardresult2->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    for (j = 0; j < 4; j++) {
+        func_80055024_main(D_801099A4_boardresult2->group, j, D_801099A4_boardresult2->sprites[0], 0);
+        HuSprPriSet(D_801099A4_boardresult2->group, j, 0x63);
+        HuSprAttrSet(D_801099A4_boardresult2->group, j, 0x4000);
+        func_80054904_main(D_801099A4_boardresult2->group, j, xs.v[j], 0x68);
+    }
+    D_801099A8_boardresult2 = func_800F4528_name_81(1, 0);
+    data = DataRead(0x130031);
+    D_801099A8_boardresult2->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_801099A8_boardresult2->group, 0, D_801099A8_boardresult2->sprites[0], 0);
+    HuSprPriSet(D_801099A8_boardresult2->group, 0, 0x63);
+    HuSprAttrSet(D_801099A8_boardresult2->group, 0, 0x4000);
+    func_80054904_main(D_801099A8_boardresult2->group, 0, 0x37, 0x81);
+    for (i = 0; i < 4; i++) {
+        D_801099B0_boardresult2[i] = func_800F4528_name_81(10, 2);
+        for (j = 0; j < 3; j++) {
+            data = DataRead(files.v[i][j]);
+            D_801099B0_boardresult2[i]->sprites[j + 1] = func_80055810_main(data);
+            DataClose(data);
+            func_80055024_main(D_801099B0_boardresult2[i]->group, j + 1, D_801099B0_boardresult2[i]->sprites[j + 1], 0);
+            HuSprPriSet(D_801099B0_boardresult2[i]->group, j + 1, 0x62 - j);
+            HuSprAttrSet(D_801099B0_boardresult2[i]->group, j + 1, 0x4000);
+            func_80054904_main(D_801099B0_boardresult2[i]->group, j + 1, xs2.v[j], 0);
+        }
+        data = DataRead(chars.v[GwPlayer[kakusiMasuItemHis[i]].chr]);
+        j = 4;
+        D_801099B0_boardresult2[i]->sprites[4] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_801099B0_boardresult2[i]->group, 4, D_801099B0_boardresult2[i]->sprites[4], 0);
+        HuSprPriSet(D_801099B0_boardresult2[i]->group, 4, 0x5F);
+        HuSprAttrSet(D_801099B0_boardresult2[i]->group, 4, 0x4000);
+        func_80054904_main(D_801099B0_boardresult2[i]->group, 4, xs2.v[3], 1);
+        if (GwPlayer[kakusiMasuItemHis[i]].star >= 10) {
+            data = DataRead(0xC0086);
+            D_801099B0_boardresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        } else {
+            data = DataRead(0xC003C);
+            D_801099B0_boardresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        }
+        DataClose(data);
+        func_80055024_main(D_801099B0_boardresult2[i]->group, j + 1, D_801099B0_boardresult2[i]->sprites[j + 1], (s8)(GwPlayer[kakusiMasuItemHis[i]].star / 10));
+        HuSprPriSet(D_801099B0_boardresult2[i]->group, j + 1, 0x62 - j);
+        HuSprAttrSet(D_801099B0_boardresult2[i]->group, j + 1, 0x4000);
+        func_80054904_main(D_801099B0_boardresult2[i]->group, j + 1, 0x44, 4);
+        j = 5;
+        data = DataRead(0xC0086);
+        D_801099B0_boardresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_801099B0_boardresult2[i]->group, j + 1, D_801099B0_boardresult2[i]->sprites[j + 1], (s8)(GwPlayer[kakusiMasuItemHis[i]].star % 10));
+        HuSprPriSet(D_801099B0_boardresult2[i]->group, j + 1, 0x62 - j);
+        HuSprAttrSet(D_801099B0_boardresult2[i]->group, j + 1, 0x4000);
+        func_80054904_main(D_801099B0_boardresult2[i]->group, j + 1, 0x54, 4);
+        j = 6;
+        if (GwPlayer[kakusiMasuItemHis[i]].coin >= 100) {
+            data = DataRead(0xC0086);
+            D_801099B0_boardresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        } else {
+            data = DataRead(0xC003C);
+            D_801099B0_boardresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        }
+        DataClose(data);
+        func_80055024_main(D_801099B0_boardresult2[i]->group, j + 1, D_801099B0_boardresult2[i]->sprites[j + 1], GwPlayer[kakusiMasuItemHis[i]].coin / 100);
+        HuSprPriSet(D_801099B0_boardresult2[i]->group, j + 1, 0x62 - j);
+        HuSprAttrSet(D_801099B0_boardresult2[i]->group, j + 1, 0x4000);
+        func_80054904_main(D_801099B0_boardresult2[i]->group, j + 1, 0x8E, 4);
+        j = 7;
+        data = DataRead(0xC0086);
+        D_801099B0_boardresult2[i]->sprites[j + 1] = func_80055810_main(data);
+        DataClose(data);
+        if (GwPlayer[kakusiMasuItemHis[i]].coin >= 10) {
+            func_80055024_main(D_801099B0_boardresult2[i]->group, j + 1, D_801099B0_boardresult2[i]->sprites[j + 1], (s16)(GwPlayer[kakusiMasuItemHis[i]].coin / 10) % 10);
+        } else {
+            func_80055024_main(D_801099B0_boardresult2[i]->group, j + 1, D_801099B0_boardresult2[i]->sprites[j + 1], GwPlayer[kakusiMasuItemHis[i]].coin);
+        }
+        HuSprPriSet(D_801099B0_boardresult2[i]->group, j + 1, 0x62 - j);
+        HuSprAttrSet(D_801099B0_boardresult2[i]->group, j + 1, 0x4000);
+        func_80054904_main(D_801099B0_boardresult2[i]->group, j + 1, 0x9E, 4);
+        if (GwPlayer[kakusiMasuItemHis[i]].coin >= 10) {
+            j = 8;
+            data = DataRead(0xC0086);
+            D_801099B0_boardresult2[i]->sprites[j + 1] = func_80055810_main(data);
+            DataClose(data);
+            func_80055024_main(D_801099B0_boardresult2[i]->group, j + 1, D_801099B0_boardresult2[i]->sprites[j + 1], GwPlayer[kakusiMasuItemHis[i]].coin % 10);
+            HuSprPriSet(D_801099B0_boardresult2[i]->group, j + 1, 0x62 - j);
+            HuSprAttrSet(D_801099B0_boardresult2[i]->group, j + 1, 0x4000);
+            func_80054904_main(D_801099B0_boardresult2[i]->group, j + 1, 0xAE, 4);
+        }
+    }
+    for (j = 0; j < 4; j++) {
+        func_80054904_main(D_801099B0_boardresult2[j]->group, 0, 0x6F, j * 40 + 0x45);
+    }
+    D_801099C0_boardresult2 = func_800F4528_name_81(1, 0);
+    data = DataRead(0x130046);
+    D_801099C0_boardresult2->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_801099C0_boardresult2->group, 0, D_801099C0_boardresult2->sprites[0], 0);
+    HuSprPriSet(D_801099C0_boardresult2->group, 0, 0x5A);
+    HuSprAttrSet(D_801099C0_boardresult2->group, 0, 0x4000);
+    func_80054904_main(D_801099C0_boardresult2->group, 0, 0xA0, 0x21);
+    D_801099C4_boardresult2 = func_800F4528_name_81(1, 0);
+    data = DataRead(0x130062);
+    D_801099C4_boardresult2->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_801099C4_boardresult2->group, 0, D_801099C4_boardresult2->sprites[0], 0);
+    HuSprPriSet(D_801099C4_boardresult2->group, 0, 0x59);
+    HuSprAttrSet(D_801099C4_boardresult2->group, 0, 0x4000);
+    func_80054904_main(D_801099C4_boardresult2->group, 0, 0x37, 0x29);
+}
 
 void func_80106924_boardresult2(void) {
     s32 i;
