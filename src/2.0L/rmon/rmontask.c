@@ -27,7 +27,20 @@ void __rmonMaskIdleThreadInts(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonGetTCB);
+RmonThread_ *__rmonGetTCB(int threadNumber) {
+    register RmonThread_ *tptr = func_80086C30_main();
+
+    if (threadNumber < 1) {
+        return NULL;
+    }
+    while (tptr->priority != -1) {
+        if (tptr->id == threadNumber) {
+            return tptr;
+        }
+        tptr = tptr->tlnext;
+    }
+    return NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonStopUserThreads);
 
