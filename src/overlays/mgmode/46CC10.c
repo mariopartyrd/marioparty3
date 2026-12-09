@@ -426,7 +426,194 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80108CF4_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80108DDC_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_801090C4_mgmode);
+extern s16 D_801191E6_mgmode[][2];
+extern s16 D_8011B940_mgmode[];
+extern s16 D_8011AA18_mgmode[][2];
+extern u8 D_8011B6B0_mgmode[][25];
+extern u16 D_80119200_mgmode[];
+extern u16 D_800A6D46_main[];
+extern s32 D_800D1FDC_main;
+extern s32 D_800D20AC_main;
+void func_8000BC48_main(u16, u16);
+void func_8000BE5C_main(u16, f32, f32);
+void func_80109DBC_mgmode(s16, s16);
+s16 func_8010A148_mgmode(s16);
+s32 func_80116B20_mgmode(void);
+void func_80116C18_mgmode(s32);
+void func_80116D4C_mgmode(void);
+void func_801182C0_mgmode(s32);
+s16 func_801182DC_mgmode(s16, s8);
+void func_80118D0C_mgmode(void);
+void func_80109C10_mgmode(s16 mode, s16 slot);
+void func_8010A5F0_mgmode(void);
+
+#define MGS_VALID(id) ((id) != 0xFF && (id) < 0x48)
+#define MGS_ABS(x) ((x) < 0 ? -(x) : (x))
+
+void func_801090C4_mgmode(s16 mode) {
+    s16 kind;
+    s16 count;
+    s16 i;
+    s16 sel;
+    s16 win;
+    s16 sprId;
+    u16 spr;
+    u16 esp;
+    s16 r;
+    s16 ok;
+    Vec pos;
+    Vec2f scr;
+
+    kind = D_801191E6_mgmode[mode][0];
+    count = D_8011B940_mgmode[kind];
+    for (i = 0; i < count; i++) {
+        pos = D_8011AA80_mgmode[mode][i];
+        Hu3DCam3DToScreen(0, &pos, &scr);
+        D_8011AA18_mgmode[i][0] = scr.x;
+        D_8011AA18_mgmode[i][1] = scr.y;
+    }
+    D_8011AA18_mgmode[i][0] = -1;
+    D_8011AA18_mgmode[i][1] = -1;
+    win = func_80061188_main(-1, 24, 16, 272, 80, 0);
+    func_8005FE54_main(win, 1 << D_8011B808_mgmode);
+    spr = func_80116B20_mgmode();
+    func_8000BC48_main(spr, 8);
+    func_8000BBD4_main(spr, 76, 56);
+    func_8000BE5C_main(spr, 0.75f, 0.75f);
+    sprId = func_8000B838_main(0x120013);
+    esp = InitEspriteSlot(sprId, 0, 1);
+    func_8000BCC8_main(esp, 1);
+    func_8000BB94_main(esp);
+    func_8000BBD4_main(esp, 76, 84);
+    func_8011822C_mgmode(D_8011AA18_mgmode);
+    sel = D_800D2120_main[mode + 4];
+    for (i = 0; i < count; i++) {
+        if (!MGS_VALID(D_8011B6B0_mgmode[kind][i])) {
+            func_801182C0_mgmode(i);
+        } else if (sel == -1) {
+            sel = D_800D2120_main[mode + 4] = i;
+        }
+    }
+    func_801181F4_mgmode(sel);
+    func_801182B4_mgmode(1);
+    func_8011829C_mgmode(3);
+    if (MGS_VALID(D_8011B6B0_mgmode[kind][sel])) {
+        func_80109C10_mgmode(mode, sel);
+    }
+    func_8005B6BC_main(win, D_8011B6B0_mgmode[kind][sel] + 0x4700, 0);
+    func_8005B43C_main(win, D_80119200_mgmode[D_8011B6B0_mgmode[kind][sel]], -1, -1);
+    func_80061388_main(win);
+    if (MGS_VALID(D_8011B6B0_mgmode[kind][sel])) {
+        func_8000BB54_main(spr);
+        if (D_800A6D46_main[D_8011B6B0_mgmode[kind][sel] * 10] >> 15) {
+            func_8000BB54_main(esp);
+        } else {
+            func_8000BB94_main(esp);
+        }
+        func_80116C18_mgmode(D_800A6D46_main[D_8011B6B0_mgmode[kind][sel] * 10] & 0x7FF);
+    } else {
+        func_8000BB94_main(spr);
+    }
+    while (TRUE) {
+        HuPrcVSleep();
+        func_80118D0C_mgmode();
+        if (MGS_ABS(D_800CBB6E_main[D_8011B808_mgmode]) >= 31 || MGS_ABS(D_800D20A1_main[D_8011B808_mgmode]) >= 31) {
+            r = func_801182DC_mgmode(-D_800CBB6E_main[D_8011B808_mgmode], D_800D20A1_main[D_8011B808_mgmode]);
+            if (r != -1) {
+                HuAudFXPlay(1);
+                func_801182A8_mgmode(r);
+                sel = r;
+                D_800D2120_main[mode + 4] = sel;
+                for (i = 0; i < 8; i++) {
+                    func_8001C258_main(D_8011B8B6_mgmode[i], 4, 4);
+                }
+                if (MGS_VALID(D_8011B6B0_mgmode[kind][sel])) {
+                    func_80109C10_mgmode(mode, sel);
+                    func_8000BB54_main(spr);
+                    if (D_800A6D46_main[D_8011B6B0_mgmode[kind][sel] * 10] >> 15) {
+                        func_8000BB54_main(esp);
+                    } else {
+                        func_8000BB94_main(esp);
+                    }
+                    func_80116C18_mgmode(D_800A6D46_main[D_8011B6B0_mgmode[kind][sel] * 10] & 0x7FF);
+                    func_8005B6BC_main(win, D_8011B6B0_mgmode[kind][sel] + 0x4700, 0);
+                    func_8005B43C_main(win, D_80119200_mgmode[D_8011B6B0_mgmode[kind][sel]], -1, -1);
+                } else {
+                    func_8000BB94_main(spr);
+                    func_8005B43C_main(win, 0x4401, -1, -1);
+                }
+                HuPrcSleep(3);
+            }
+        } else if ((D_800D5558_main[D_8011B808_mgmode] & 0x8000) && D_8011B6B0_mgmode[kind][sel] != 0xFF) {
+            HuAudFXPlay(2);
+            for (i = 0; i < 4; i++) {
+                GwPlayer[i].group = i;
+            }
+            ok = 1;
+            if (kind == 1 || kind == 2) {
+                func_801182B4_mgmode(0);
+                ok = func_8010A148_mgmode(kind);
+                if (ok == 0) {
+                    func_8010A5F0_mgmode();
+                    func_801182B4_mgmode(1);
+                    HuPrcSleep(5);
+                }
+            }
+            if (ok != 0) {
+                func_8005B43C_main(win, 0x4400, -1, -1);
+                while (func_8005E0C0_main(win) != 0) {
+                    HuPrcVSleep();
+                }
+                i = func_8005E1D8_main(win, 0, 0);
+                if (kind == 1 || kind == 2) {
+                    func_8010A5F0_mgmode();
+                }
+                if (i == -1) {
+                    func_801182B4_mgmode(1);
+                    HuPrcSleep(2);
+                    func_8005B43C_main(win, D_80119200_mgmode[D_8011B6B0_mgmode[kind][sel]], -1, -1);
+                    continue;
+                }
+                func_801182B4_mgmode(0);
+                _SetFlag(0xD);
+                func_80109DBC_mgmode(mode, sel);
+                if (i == 1) {
+                    GwSystem.show_minigame_explanations = 1;
+                } else {
+                    GwSystem.show_minigame_explanations = 0;
+                }
+                GwSystem.minigame_index = D_8011B6B0_mgmode[kind][sel] + 1;
+                ((u8 *)&D_800D20AC_main)[4] = mode;
+                omOvlHisChg(0, 0x69, 1, 0x84);
+                D_80118EB1_mgmode = 1;
+                D_8011B95A_mgmode = 0x68;
+                if (GwSystem.minigame_index == 0x47 || GwSystem.minigame_index == 0x1F) {
+                    D_8011B950_mgmode = 0;
+                } else {
+                    HuAudSeqFadeOut(60);
+                    D_8011B950_mgmode = 1;
+                }
+                D_80118EB4_mgmode = 0x82;
+                ((s16 *)&D_800D1FDC_main)[2] = 0;
+                while (TRUE) {
+                    HuPrcVSleep();
+                }
+            }
+        } else if (D_800D5558_main[D_8011B808_mgmode] & 0x4000) {
+            break;
+        }
+    }
+    HuAudFXPlay(4);
+    func_801182B4_mgmode(0);
+    func_80116D4C_mgmode();
+    func_8000C184_main(esp);
+    HuSprKill(sprId);
+    func_80061A5C_main(win, 0);
+    for (i = 0; i < 8; i++) {
+        func_8001C258_main(D_8011B8B6_mgmode[i], 4, 4);
+    }
+    func_8005F364_main(win);
+}
 
 void func_80109C10_mgmode(s16 mode, s16 slot) {
     s16 model;
