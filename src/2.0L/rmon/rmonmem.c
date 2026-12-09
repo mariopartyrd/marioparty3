@@ -73,7 +73,53 @@ s32 __rmonLoadProgram(void *arg) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonGetExeName);
+typedef struct {
+    s32 length;
+    u8 code;
+    u8 type;
+    s16 error;
+    u8 rev;
+    s8 method;
+    s16 pad;
+} KKHdrEN_;
+
+typedef struct {
+    KKHdrEN_ header;
+    s32 object;
+    char buffer[8];
+} KKBufferEvent_;
+
+typedef struct {
+    KKHdrEN_ header;
+    s32 object;
+} KKObjectRequestEN_;
+
+extern u8 D_800D1250_main[];
+extern const char D_800A8900_main[];
+extern const char D_800A8908_main[];
+
+int __rmonGetExeName(KKHdrEN_ *req) {
+    KKObjectRequestEN_ *request = (KKObjectRequestEN_ *)req;
+    KKBufferEvent_ *reply = (KKBufferEvent_ *)D_800D1250_main;
+    char *cPtr;
+    const char *nameptr;
+
+    reply->header.code = request->header.code;
+    reply->header.error = 0;
+    reply->object = request->object;
+    cPtr = reply->buffer;
+    if (req->method == 1) {
+        nameptr = D_800A8900_main;
+        while ((*cPtr++ = *nameptr++) != 0) {
+        }
+    } else {
+        nameptr = D_800A8908_main;
+        while ((*cPtr++ = *nameptr++) != 0) {
+        }
+    }
+    __rmonSendReply(&reply->header, sizeof(*reply), 1);
+    return 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/2.0L/rmon/rmonmem", D_800A8900_main);
 
