@@ -1573,20 +1573,274 @@ s32 func_8002DF2C_main(D_800CCF58_main_Struct *esp, void *data) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002DFF8_main);
-
-typedef struct UnkAnimKeys {
-    /* 0x00 */ char unk00[0x10];
-    /* 0x10 */ s16 *times;
-    /* 0x14 */ f32 *values;
-} UnkAnimKeys;
-
 typedef struct UnkAnimTrack {
-    /* 0x00 */ char unk00[0xA];
+    /* 0x00 */ u8 type;
+    /* 0x01 */ u8 axis;
+    /* 0x02 */ u8 interp;
+    /* 0x03 */ char unk03;
+    /* 0x04 */ s16 flags;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ u16 target;
     /* 0x0A */ s16 timeIdx;
     /* 0x0C */ s16 valueIdx;
     /* 0x0E */ s16 count;
 } UnkAnimTrack;
+
+typedef struct UnkAnimKeys {
+    /* 0x00 */ u8 count;
+    /* 0x01 */ char unk01[7];
+    /* 0x08 */ UnkAnimTrack **tracks;
+    /* 0x0C */ u8 *kinds;
+    /* 0x10 */ s16 *times;
+    /* 0x14 */ f32 *values;
+} UnkAnimKeys;
+
+typedef struct {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ Vec pos0;
+    /* 0x14 */ Vec rot0;
+    /* 0x20 */ char unk20[0xC];
+    /* 0x2C */ Vec pos;
+    /* 0x38 */ Vec rot;
+    /* 0x44 */ u8 posDirty;
+    /* 0x45 */ u8 rotDirty;
+    /* 0x46 */ char unk46[0x46];
+} UnkAnimObj; // size: 0x8C
+
+typedef struct {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[2];
+    /* 0x04 */ Vec pos0;
+    /* 0x10 */ Vec rot0;
+    /* 0x1C */ Vec scale0;
+    /* 0x28 */ Vec pos;
+    /* 0x34 */ Vec rot;
+    /* 0x40 */ Vec scale;
+    /* 0x4C */ u8 posDirty;
+    /* 0x4D */ u8 rotDirty;
+    /* 0x4E */ u8 scaleDirty;
+    /* 0x4F */ char unk4F[0x49];
+} UnkAnimNode; // size: 0x98
+
+typedef struct {
+    /* 0x00 */ s16 idx[3];
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ Vec v[3];
+} UnkAnimCam;
+
+typedef struct {
+    /* 0x00 */ char unk00[0x20];
+    /* 0x20 */ Vec pos;
+    /* 0x2C */
+} UnkAnimCamPoint; // size: 0x2C
+
+f32 func_8002E78C_main(UnkAnimKeys *keys, UnkAnimTrack *track, f32 time);
+f32 func_8002E8E8_main(UnkAnimKeys *keys, UnkAnimTrack *track, f32 time);
+
+void func_8002DFF8_main(HmfData *hmf, f32 time, HmfModelData_Unk64_Unk8C_Struct *arg2, s32 reset) {
+    UnkAnimKeys *keys = (UnkAnimKeys *)arg2;
+    UnkAnimCam *cam = NULL;
+    UnkAnimTrack *track;
+    UnkAnimObj *obj;
+    UnkAnimObj *target;
+    UnkAnimNode *node;
+    f32 *dst;
+    s32 i;
+    s32 n;
+    s32 idx;
+
+    if (reset) {
+        if (hmf->unk80 == (HmfData_Unk80_Entry *)-1) {
+            idx = hmf->unk64;
+            obj = (UnkAnimObj *)hmf->unk68;
+            for (i = 0; i < idx; i++, obj++) {
+                if (obj->posDirty) {
+                    obj->pos = obj->pos0;
+                }
+                if (obj->rotDirty) {
+                    obj->rot = obj->rot0;
+                }
+                obj->rotDirty = obj->posDirty = 0;
+            }
+        } else {
+            node = (UnkAnimNode *)hmf->unk80;
+            n = hmf->unk16;
+            for (i = 0; i < n; i++, node++) {
+                if (node->posDirty) {
+                    node->pos = node->pos0;
+                }
+                if (node->rotDirty) {
+                    node->rot = node->rot0;
+                }
+                if (node->scaleDirty) {
+                    node->scale = node->scale0;
+                }
+                node->posDirty = node->rotDirty = node->scaleDirty = 0;
+            }
+        }
+        if (hmf->unkC4 != NULL) {
+            cam = hmf->unkBC;
+            cam->v[0].x = ((UnkAnimCamPoint *)hmf->unkC4)[cam->idx[0]].pos.x;
+            cam->v[0].y = ((UnkAnimCamPoint *)hmf->unkC4)[cam->idx[0]].pos.y;
+            cam->v[0].z = ((UnkAnimCamPoint *)hmf->unkC4)[cam->idx[0]].pos.z;
+            cam->v[1].x = ((UnkAnimCamPoint *)hmf->unkC4)[cam->idx[1]].pos.x;
+            cam->v[1].y = ((UnkAnimCamPoint *)hmf->unkC4)[cam->idx[1]].pos.y;
+            cam->v[1].z = ((UnkAnimCamPoint *)hmf->unkC4)[cam->idx[1]].pos.z;
+            cam->v[2].x = ((UnkAnimCamPoint *)hmf->unkC4)[cam->idx[2]].pos.x;
+            cam->v[2].y = ((UnkAnimCamPoint *)hmf->unkC4)[cam->idx[2]].pos.y;
+            cam->v[2].z = ((UnkAnimCamPoint *)hmf->unkC4)[cam->idx[2]].pos.z;
+        }
+    }
+    if (keys == (UnkAnimKeys *)-1) {
+        return;
+    }
+    n = keys->count;
+    for (i = 0; i < n; i++) {
+        track = keys->tracks[i];
+        if (track->flags & 0x8000) {
+            continue;
+        }
+        idx = track->target & 0x7FFF;
+        if (idx == 0x7FFF) {
+            idx = 0;
+        }
+        if ((idx >> 14) && cam != NULL) {
+            idx &= 0x3FFF;
+            if (cam->idx[0] == idx) {
+                dst = &cam->v[0].x;
+            } else if (cam->idx[1] == idx) {
+                dst = &cam->v[1].x;
+            } else {
+                dst = &cam->v[2].x;
+            }
+            if (track->axis != 'E') {
+                if (track->axis == 'F') {
+                    dst += 1;
+                } else {
+                    dst += 2;
+                }
+            }
+            if (track->interp == 'I') {
+                *dst = func_8002E78C_main(keys, track, time);
+            } else {
+                *dst = func_8002E8E8_main(keys, track, time);
+            }
+            continue;
+        }
+        if (time < keys->times[track->timeIdx]) {
+            continue;
+        }
+        switch (keys->kinds[i]) {
+            case 'N':
+                switch (track->type) {
+                    case 0x4C:
+                        target = &((UnkAnimObj *)hmf->unk68)[idx];
+                        dst = &target->rot.x;
+                        if (track->axis != 'E') {
+                            if (track->axis == 'F') {
+                                dst = &target->rot.y;
+                            } else {
+                                dst += 2;
+                            }
+                        }
+                        if (track->interp == 'I') {
+                            *dst = func_8002E78C_main(keys, track, time);
+                        } else {
+                            *dst = func_8002E8E8_main(keys, track, time);
+                        }
+                        ((UnkAnimObj *)hmf->unk68)[idx].rotDirty = 0x80;
+                        break;
+                    case 0x4F:
+                        dst = &((UnkAnimObj *)hmf->unk68)[idx].pos.x;
+                        if (track->axis != 'E') {
+                            if (track->axis == 'F') {
+                                dst += 1;
+                            } else {
+                                dst += 2;
+                            }
+                        }
+                        if (track->interp == 'I') {
+                            *dst = func_8002E78C_main(keys, track, time);
+                        } else {
+                            *dst = func_8002E8E8_main(keys, track, time);
+                        }
+                        ((UnkAnimObj *)hmf->unk68)[idx].posDirty = 0x80;
+                        break;
+                    case 0x17:
+                        dst = &((UnkAnimObj *)hmf->unk68)[idx].pos.x;
+                        if (track->axis != 'E') {
+                            if (track->axis == 'F') {
+                                dst += 1;
+                            } else {
+                                dst += 2;
+                            }
+                        }
+                        if (track->interp == 'I') {
+                            *dst = func_8002E78C_main(keys, track, time);
+                        } else {
+                            *dst = func_8002E8E8_main(keys, track, time);
+                        }
+                        ((UnkAnimObj *)hmf->unk68)[idx].posDirty = 0x80;
+                        break;
+                    default:
+                        continue;
+                }
+                break;
+            case 0xD:
+                node = &((UnkAnimNode *)hmf->unk80)[idx];
+                switch (track->type) {
+                    case 0x17:
+                        dst = &node->pos.x;
+                        if (track->axis == 'F') {
+                            dst = &node->pos.y;
+                        } else if (track->axis == 'G') {
+                            dst += 2;
+                        }
+                        if (track->interp == 'I') {
+                            *dst = func_8002E78C_main(keys, track, time);
+                        } else {
+                            *dst = func_8002E8E8_main(keys, track, time);
+                        }
+                        node->posDirty = 0x80;
+                        break;
+                    case 0x4C:
+                        dst = &node->rot.x;
+                        if (track->axis == 'F') {
+                            dst = &node->rot.y;
+                        } else if (track->axis == 'G') {
+                            dst += 2;
+                        }
+                        if (track->interp == 'I') {
+                            *dst = func_8002E78C_main(keys, track, time);
+                        } else {
+                            *dst = func_8002E8E8_main(keys, track, time);
+                        }
+                        node->rotDirty = 0x80;
+                        break;
+                    case 0x1B:
+                        dst = &node->scale.x;
+                        if (track->axis == 'F') {
+                            dst = &node->scale.y;
+                        } else if (track->axis == 'G') {
+                            dst += 2;
+                        }
+                        if (track->interp == 'I') {
+                            *dst = func_8002E78C_main(keys, track, time);
+                        } else {
+                            *dst = func_8002E8E8_main(keys, track, time);
+                        }
+                        node->scaleDirty = 0x80;
+                        break;
+                    default:
+                        continue;
+                }
+                break;
+            default:
+                continue;
+        }
+    }
+}
+
 
 f32 func_8002E78C_main(UnkAnimKeys *keys, UnkAnimTrack *track, f32 time) {
     f32 *values = &keys->values[track->valueIdx];

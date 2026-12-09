@@ -178,7 +178,7 @@ typedef struct {
     /* 0xB8 */ char unkB8[4];
     /* 0xBC */ void *unkBC;
     /* 0xC0 */ void* unkC0; // light data only?
-    /* 0xC4 */ char unkC4[4];
+    /* 0xC4 */ void *unkC4;
     /* 0xC8 */ u8 *unkC8;
     /* 0xCC */ Gfx ***unkCC;
     /* 0xD0 */ s32 unkD0;
