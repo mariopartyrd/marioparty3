@@ -173,7 +173,188 @@ void func_800225D4_main(void) {
     D_800D5564_main = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_80022660_main);
+extern s32 D_800C9940_main;
+extern s32 D_800D0440_main;
+extern u64 D_800CE2F0_main;
+extern u64 D_800D1FD0_main;
+extern Light *D_800CB8A8_main;
+extern u16 D_800D1F78_main;
+extern u16 D_800D1FE2_main;
+extern u16 D_800CDA76_main;
+extern u16 D_800CDA86_main;
+extern u16 D_800CE170_main;
+extern u16 D_800CDD5A_main;
+extern Gfx *D_800D6A88_main;
+extern u8 D_800D5544_main;
+extern s32 D_800CC0AC_main;
+extern u16 D_800D5562_main;
+void func_80022F08_main(HmfData *hmf);
+void func_80022FF4_main(HmfData *hmf);
+void func_800230F8_main(HmfData *hmf);
+void func_80030208_main(HmfData *hmf);
+void HmfLightReset(void);
+void func_8002D094_main(Gfx **gfx, s16 n, u32 color);
+void func_800257BC_main(HmfData *hmf, s16 idx);
+
+void func_80022660_main(HmfData *hmf) {
+    s16 savedVtxNum;
+    s16 maxGfx;
+    Gfx *savedGfx;
+    void *savedVtx;
+    HmfModelData_Unk64_Unk60_Struct *model;
+    Gfx *gfxBuf;
+    Gfx *subBuf;
+    s32 size;
+    s32 flags;
+    s16 vtxNum;
+    s16 i;
+    s16 j;
+    s32 gfxSize;
+    Vtx *vtx;
+    u16 *buf;
+
+    maxGfx = 0;
+    if (hmf->unk10 == 0 || hmf->unk14 == 0) {
+        return;
+    }
+    savedGfx = gMainGfxPos;
+    savedVtx = D_800D5308_main;
+    savedVtxNum = D_800CE1CE_main;
+    hmf->unk3C = HuMemAllocTag(hmf->unk10 * 4, D_800CDD6A_main);
+    subBuf = HuMemAlloc(200);
+    size = hmf->unk1C * 4 + hmf->unk10 * 8;
+    D_800D5308_main = HuMemAlloc(size * 16);
+    if (hmf->unkB4 != 0 || (D_800C9940_main & 0x400000)) {
+        if (hmf->unk5C != NULL) {
+            HuMemFree(hmf->unk5C);
+        }
+        hmf->unk5C = HuMemAlloc(hmf->unk14 * 2);
+        hmf->unk28 = 0;
+    }
+    if (D_800D5308_main == NULL) {
+        D_800D5308_main = hmf->unk40 = (void *)(D_800CE1CE_main << 4);
+    }
+    i = 0;
+    for (j = 0; i < hmf->unk12; i++) {
+        if (hmf->unk84[i].unkC->unk_1F & 1) {
+            j++;
+            break;
+        }
+    }
+    gfxSize = hmf->unk1C * (j == 0 ? 32 : 128);
+    gfxBuf = HuMemAlloc(gfxSize + 4000);
+    if (gfxBuf == NULL) {
+        gfxBuf = gMainGfxPos;
+    }
+    if (hmf->unkCC != NULL) {
+        for (i = 0; i < hmf->unk10; i++) {
+            if ((*hmf->unkCC)[i] != NULL) {
+                func_80019C00_main((*hmf->unkCC)[i]);
+            }
+        }
+        HuMemFree(*hmf->unkCC);
+        HuMemFree(hmf->unkCC);
+        hmf->unkCC = NULL;
+    }
+    func_80022F08_main(hmf);
+    D_800CE1CE_main = 0;
+    D_800D5562_main = 0;
+    HmfLightReset();
+    func_800230F8_main(hmf);
+    model = hmf->unk60;
+    for (i = 0; i < hmf->unk10; i++, model++) {
+        gMainGfxPos = gfxBuf;
+        D_800D6A88_main = subBuf;
+        D_800D5544_main = 0;
+        vtxNum = D_800CE1CE_main;
+        D_800CDD5A_main = D_800CE170_main = D_800CDA86_main = 0;
+        D_800D1FD0_main = D_800CE2F0_main = 0xFFFFFFFF;
+        D_800D0440_main = 0;
+        func_8002D094_main(&gMainGfxPos, 1, 0);
+        if (D_800C9940_main & 0x200) {
+            gSPLight(gMainGfxPos++, D_800CB8A8_main, *(s16 *)D_800CE1D4_main + 1);
+            D_800D1F78_main = D_800CB8A8_main->l.col[0];
+            D_800D1FE2_main = D_800CB8A8_main->l.col[1];
+            D_800CDA76_main = D_800CB8A8_main->l.col[2];
+        }
+        flags = model->unk50;
+        model->unk28 = D_800CE1CE_main;
+        model->unk2C = D_800D5562_main;
+        model->unk50 &= ~0x06000000;
+        func_800257BC_main(hmf, i);
+        flags &= 0x06000000;
+        if (flags) {
+            model->unk50 |= flags;
+        }
+        model->unk2A = D_800CE1CE_main - model->unk28;
+        model->unk2E = D_800D5562_main - model->unk2C;
+        gSPEndDisplayList(gMainGfxPos++);
+        model->unk60 = D_800D0440_main;
+        if (D_800D6A88_main == subBuf) {
+            size = (gMainGfxPos - gfxBuf) * sizeof(Gfx);
+            ((Gfx **)hmf->unk3C)[i] = HuMemAllocTag(size, D_800CDD6A_main);
+            bcopy(gfxBuf, ((Gfx **)hmf->unk3C)[i], size);
+            model->unk5C = 0;
+            *(Gfx **)model->unk64 = NULL;
+        } else {
+            gSPEndDisplayList(D_800D6A88_main++);
+            model->unk5C = D_800CC0AC_main;
+            ((Gfx **)hmf->unk3C)[i] = HuMemAllocTag((gMainGfxPos - gfxBuf + D_800D6A88_main - subBuf) * sizeof(Gfx), D_800CDD6A_main);
+            bcopy(gfxBuf, ((Gfx **)hmf->unk3C)[i], (gMainGfxPos - gfxBuf) * sizeof(Gfx));
+            *(Gfx **)model->unk64 = ((Gfx **)hmf->unk3C)[i] + (gMainGfxPos - gfxBuf);
+            bcopy(subBuf, *(Gfx **)model->unk64, (D_800D6A88_main - subBuf) * sizeof(Gfx));
+        }
+        if (maxGfx < gMainGfxPos - gfxBuf) {
+            maxGfx = gMainGfxPos - gfxBuf;
+        }
+        if (model->unk50 & 0x06000000) {
+            if (hmf->unkCC == NULL) {
+                hmf->unkCC = HuMemAllocTag(4, D_800CDD6A_main);
+                *hmf->unkCC = HuMemAllocTag(hmf->unk10 * 4, D_800CDD6A_main);
+                for (j = 0; j < hmf->unk10; j++) {
+                    (*hmf->unkCC)[j] = NULL;
+                }
+            }
+            gMainGfxPos = gfxBuf;
+            D_800CE1CE_main = vtxNum;
+            D_800D1F78_main = D_800D1FE2_main = D_800CDA76_main = D_800CDD5A_main = D_800CE170_main = D_800CDA86_main = 0;
+            D_800D1FD0_main = D_800CE2F0_main = 0xFFFFFFFF;
+            D_800D0440_main = 0;
+            func_800257BC_main(hmf, i);
+            gSPEndDisplayList(gMainGfxPos++);
+            (*hmf->unkCC)[i] = HuMemAllocTag((gMainGfxPos - gfxBuf) * sizeof(Gfx), D_800CDD6A_main);
+            bcopy(gfxBuf, (*hmf->unkCC)[i], (gMainGfxPos - gfxBuf) * sizeof(Gfx));
+        }
+    }
+    hmf->unk18 = D_800CE1CE_main;
+    hmf->unk1A = D_800D5562_main;
+    vtx = HuMemAllocTag(D_800CE1CE_main * sizeof(Vtx), D_800CDD6A_main);
+    bcopy(D_800D5308_main, vtx, D_800CE1CE_main * sizeof(Vtx));
+    hmf->unk40 = vtx;
+    func_80022FF4_main(hmf);
+    for (i = 0; i < 3; i++) {
+        hmf->unk44[i] = vtx;
+    }
+    if (hmf->unk5C != NULL) {
+        buf = HuMemAllocTag(hmf->unk14 * 2, D_800CDD6A_main);
+        bcopy(hmf->unk5C, buf, hmf->unk14 * 2);
+        HuMemFree(hmf->unk5C);
+        hmf->unk5C = buf;
+    }
+    if (hmf->unkB4 != 0 || (D_800C9940_main & 0x400000)) {
+        func_80030208_main(hmf);
+    }
+    if (hmf->unk1C * 4 + hmf->unk10 * 8 < D_800CE1CE_main) {
+        osSyncPrintf("Vertex Over!\n");
+    }
+    HuMemFree(D_800D5308_main);
+    HuMemFree(gfxBuf);
+    HuMemFree(subBuf);
+    D_800CE1CE_main = savedVtxNum;
+    D_800D5308_main = savedVtx;
+    gMainGfxPos = savedGfx;
+}
+
 
 void func_80022F08_main(HmfData *hmf) {
     s16 flag;
