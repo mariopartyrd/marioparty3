@@ -10,6 +10,7 @@ typedef struct RmonThread_ {
     s32 id;
     u8 pad18[0x100];
     u32 sr;
+    u32 pc;
 } RmonThread_;
 
 RmonThread_ *func_80086C30_main(void);
@@ -124,8 +125,6 @@ int __rmonListThreads(KKHdrLT_ *req) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonGetThreadStatus);
-
 typedef struct {
     s32 length;
     u8 code;
@@ -142,9 +141,94 @@ typedef struct {
 } KKObjectRequestTS_;
 
 typedef struct {
+    s32 flags;
+    u16 why;
+    u16 what;
+    s32 tid;
+    s32 pid;
+    u32 instr;
+    u32 pc;
+    u16 major;
+    u16 minor;
+    s32 priority;
+    u32 start;
+    s32 rv;
+    u8 pad[0x18];
+} KKThreadStatusTS_;
+
+typedef struct {
     KKHdrTS_ header;
-    s32 data[16];
+    KKThreadStatusTS_ status;
 } KKStatusEventTS_;
+
+int __rmonRCPrunning(void);
+u32 __rmonReadWordAt(u32 *addr);
+extern u8 D_800D6A5C_main;
+
+int __rmonGetThreadStatus(int method, int id, KKStatusEventTS_ *reply) {
+    RmonThread_ *tptr;
+    u32 inst;
+
+    reply->status.tid = id;
+    reply->status.pid = (method == 1) ? 1001 : 1002;
+    reply->status.why = 1;
+    reply->status.what = 0;
+    reply->status.major = 0;
+    reply->status.minor = 0;
+    reply->status.rv = 0;
+    if (method == 1) {
+        reply->status.start = 0x04001000;
+        reply->status.priority = 42;
+        if (__rmonRCPrunning()) {
+            reply->status.flags = 4;
+            reply->status.pc = 0;
+            reply->status.instr = 0;
+        } else {
+            reply->status.flags = 1;
+            reply->status.pc = __rmonReadWordAt((u32 *)0x04080000) + 0x04001000;
+            inst = __rmonReadWordAt((u32 *)reply->status.pc);
+            if ((inst & 0xFC00003F) == 0xD) {
+                inst = 0xD;
+            }
+            if (D_800D6A5C_main) {
+                reply->status.why = 2;
+                reply->status.major = 2;
+                reply->status.minor = 4;
+            }
+            reply->status.instr = inst;
+        }
+    } else {
+        tptr = func_80086C30_main();
+        while (tptr->priority != -1) {
+            if (tptr->id == id) {
+                break;
+            }
+            tptr = tptr->tlnext;
+        }
+        if (tptr->priority == -1) {
+            return -2;
+        }
+        reply->status.priority = tptr->priority;
+        reply->status.flags = tptr->state ? tptr->state : 1;
+        reply->status.pc = tptr->pc;
+        inst = *(u32 *)tptr->pc;
+        if ((inst & 0xFC00003F) == 0xD) {
+            inst = 0xD;
+        }
+        reply->status.instr = inst;
+        reply->status.start = (u32)tptr;
+        if (tptr->flags & 1) {
+            reply->status.why = 2;
+            reply->status.major = 2;
+            reply->status.minor = 4;
+        } else if (tptr->flags & 2) {
+            reply->status.why = 2;
+            reply->status.major = 1;
+            reply->status.minor = 2;
+        }
+    }
+    return 0;
+}
 
 int __rmonGetThreadStatus(int method, int id, KKStatusEventTS_ *reply);
 void __rmonSendReply(void *reply, u32 replyLen, u32 replyType);
@@ -221,7 +305,7 @@ int __rmonStopThread(KKHdrTS_ *req) {
     reply.header.code = request->header.code;
     reply.header.error = 0;
     __rmonSendReply(&reply.header, sizeof(reply), 1);
-    if (reply.data[0] == 1) {
+    if (reply.status.flags == 1) {
         reply.header.code = 4;
         __rmonSendReply(&reply.header, sizeof(reply), 2);
     }
