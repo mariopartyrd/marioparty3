@@ -76,7 +76,7 @@ void* func_800D8010_name_81(s32, s32);
 void func_800D8944_name_81(Object*);
 void func_800D8F0C_name_81(Object*);
 void func_80089A20_main(Vec*, s32);
-void func_800D8E88_name_81(void);
+void func_800D8E88_name_81(Object *);
 s16 MBDGetCurrentPlayerIndex(void);
 GW_PLAYER* MBDGetPlayerStruct(s32);
 void func_800F38DC_name_81(s32, s32, s32);
