@@ -119,6 +119,12 @@ extern void (*D_801188E4_duel01[])(void);
 extern s32 D_8011875C_duel01;
 
 #include "game/board.h"
+SpaceData *MBDMasuGet(s16);
+extern Object *D_80119490_duel01;
+extern s32 D_80118730_duel01[];
+extern Process *D_80119494_duel01;
+void func_8010DB2C_duel01(void);
+
 void func_800EA46C_name_81(event_table_entry *);
 void func_800FC5A8_name_81(void (*)(void));
 void func_800FC59C_name_81(void (*)(void));
@@ -496,7 +502,17 @@ void func_8010DC04_duel01(void) {
     func_8001D33C_main(D_80119490_duel01->omObj1->model[0], D_80118F18_duel01)->unk_14 = (GwSystem.bank_coins - 5) * 60;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010DCA8_duel01);
+void func_8010DCA8_duel01(void) {
+    Object *obj = func_800D8010_name_81(0x34, (s32)D_80118730_duel01);
+
+    func_800D8944_name_81(obj);
+    D_80119490_duel01 = obj;
+    obj->flags |= 2;
+    HuVecCopy3F(&obj->coords, &MBDMasuGet(0x1D)->coords);
+    func_8010DC04_duel01();
+    D_80119494_duel01 = omAddPrcObj(func_8010DB2C_duel01, 10, 0, 0);
+    omPrcSetStatBit(D_80119494_duel01, 0xA0);
+}
 
 void func_8010DD3C_duel01(void) {
     Object *temp_v0;
