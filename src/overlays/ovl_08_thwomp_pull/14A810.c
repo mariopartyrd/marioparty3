@@ -75,7 +75,79 @@ void func_801097AC_thwomp_pull(omObjData *, s32);
 
 void func_8010AF88_thwomp_pull(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_801059A0_thwomp_pull);
+void func_80105D3C_thwomp_pull(omObjData *);
+void func_80106D5C_thwomp_pull(omObjData *);
+void func_8010974C_thwomp_pull(omObjData *);
+void func_80109780_thwomp_pull(omObjData *);
+extern omObjData *D_8010F52C_thwomp_pull;
+extern omObjData *D_8010F568_thwomp_pull[2];
+extern s16 D_8010EFD0_thwomp_pull[];
+extern D_80111B50_vine_with_me_Struct D_8010ED60_thwomp_pull;
+void func_8001EF24_main(s32, s32, s32, s32, s32);
+void func_8001F38C_main(s32, s32, s32);
+
+void func_801059A0_thwomp_pull(void) {
+    omObjData *temp_v0;
+    omObjData *temp_v0_2;
+    s16 n;
+
+    func_800142A0_main(0x20);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    D_800CD280_main = 1;
+    func_8000B5F0_main(2);
+    func_8000B710_main(2);
+    ScissorSet(0, 0.0f, 0.0f, 140.0f, 240.0f);
+    ScissorSet(1, 180.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 320.0f, 480.0f, 511.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 960.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 65.0f, 500.0f, 3000.0f);
+    Hu3DCamSetPerspective(1, 65.0f, 500.0f, 3000.0f);
+    func_8001EF24_main(950, 1000, 0xFF, 0xFF, 0xFF);
+    func_8001F38C_main(0xFF, 0xFF, 0xFF);
+    HmfLightMaxSet(2);
+    HmfLightDirSet(0, 0.0f, 0.0f, 90.0f);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(1, -39.0f, 45.0f, 104.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    CenterM[0].x = 0.0f;
+    CenterM[0].y = 115.0f;
+    CenterM[0].z = -500.0f;
+    CRotM[0].x = -16.0f;
+    CRotM[0].y = 0.0f;
+    CRotM[0].z = 0.0f;
+    CZoomM[0] = 1260.0f;
+    CenterM[1].x = 0.0f;
+    CenterM[1].y = 115.0f;
+    CenterM[1].z = -500.0f;
+    CRotM[1].x = -16.0f;
+    CRotM[1].y = 0.0f;
+    CRotM[1].z = 0.0f;
+    CZoomM[1] = 1260.0f;
+    omAddObj(0, 0, 0, -1, func_80105D3C_thwomp_pull);
+    temp_v0 = omAddObj(8, 1, 1, -1, func_80106D5C_thwomp_pull);
+    D_8010F52C_thwomp_pull = temp_v0;
+    omSetStatBit(temp_v0, 0xA0);
+    D_8010F568_thwomp_pull[0] = omAddObj(3, 52, 21, -1, func_8010974C_thwomp_pull);
+    D_8010F568_thwomp_pull[1] = omAddObj(3, 52, 21, -1, func_80109780_thwomp_pull);
+    temp_v0_2 = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    temp_v0_2->work[0] = 2;
+    omSetStatBit(temp_v0_2, 0xA0);
+    func_80045010_main(D_8010EFD0_thwomp_pull, 1);
+    WipeCreateIn(0xFF, 0x10);
+    D_8010ED60_thwomp_pull.unk01 = 2;
+    n = -1;
+    D_8010ED60_thwomp_pull.unk1C = 75;
+    D_8010ED60_thwomp_pull.unk1E = 1800;
+    D_8010ED60_thwomp_pull.unk03 = 2;
+    D_8010ED60_thwomp_pull.unk02 = 1;
+    D_8010ED60_thwomp_pull.unk22 = 45;
+    D_8010ED60_thwomp_pull.unk24 = 165;
+    D_8010ED60_thwomp_pull.unk04 = 0;
+    D_8010ED60_thwomp_pull.unk05 = 0;
+    D_8010ED60_thwomp_pull.unk20 = n;
+    func_800E5EA0_minigame(&D_8010ED60_thwomp_pull);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_80105D3C_thwomp_pull);
 
