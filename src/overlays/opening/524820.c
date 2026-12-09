@@ -766,7 +766,49 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111490_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111580_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_801117D4_opening);
+extern Vec D_80117378_opening;
+extern s32 D_80117384_opening;
+void func_80111F58_opening(s16);
+
+s16 func_801117D4_opening(s32 arg0, s32 arg1) {
+    s16 model;
+    HmfData *hmf;
+    OpSwirlWork *work;
+    OpSwirlParticle *particle;
+    f32 radius;
+    f32 radiusSpeed;
+    f32 angleSpeed;
+    s16 i;
+
+    HuVecCopyXYZ(&D_80117378_opening, 0.0f, 0.0f, 0.0f);
+    D_80117384_opening = 0;
+    model = func_8000B108_main(arg0, arg1);
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_80013390_main(model, -1, 0, func_80111F58_opening);
+    hmf = HmfModelData[model].hmf;
+    work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    particle = work->particles;
+    work->duration = 30.0f;
+    work->totalAngle = 720.0f;
+    work->maxRadius = 80.0f;
+    work->riseSpeed = 5.0f;
+    radius = work->maxRadius / 10.0f;
+    radiusSpeed = (work->maxRadius - radius) / work->duration;
+    angleSpeed = work->totalAngle / work->duration;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        particle->angle = particle->pos.x = particle->pos.y = particle->pos.z = 0.0f;
+        particle->radius = radius;
+        particle->radiusSpeed = radiusSpeed;
+        particle->angleSpeed = angleSpeed;
+        particle->height = particle->xzScale = particle->yScale = 0.0f;
+        particle->riseAngle = 180.0f;
+    }
+    return model;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111984_opening);
 
