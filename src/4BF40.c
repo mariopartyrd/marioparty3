@@ -183,7 +183,78 @@ void func_8004BC00_main(void) {
     gDPSetTexturePersp(gMainGfxPos++, G_TP_NONE);
 }
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004BCE4_main);
+typedef struct UnkStripDraw {
+    /* 0x00 */ s16 sprite;
+    /* 0x04 */ f32 scaleX;
+    /* 0x08 */ f32 scaleY;
+    /* 0x0C */ char unk0C[0xC];
+    /* 0x18 */ f32 x;
+    /* 0x1C */ f32 y;
+    /* 0x20 */ char unk20[0x10];
+    /* 0x30 */ HuCamera *cam;
+} UnkStripDraw;
+
+void func_8004BCE4_main(UnkStripDraw *arg0) {
+    HuSprite *spr;
+    u16 width;
+    u16 height;
+    u16 rows;
+    s16 ulx;
+    s16 uly;
+    s16 lrx;
+    s16 lry;
+    s32 t;
+    f32 hw;
+    f32 hh;
+    f32 x0;
+    f32 y;
+    f32 x1;
+    f32 y1;
+    f32 step;
+    f32 yEnd;
+
+    spr = HuSprGet(arg0->sprite, 0);
+    width = spr->unk_84->unk14;
+    height = spr->unk_84->unk16;
+    gDPSetTextureLUT(gMainGfxPos++, G_TT_RGBA16);
+    gDPLoadTLUT_pal256(gMainGfxPos++, spr->unk_84->unk0C);
+    ulx = arg0->cam->screenLeft;
+    uly = arg0->cam->screenTop;
+    lrx = arg0->cam->screenRight;
+    lry = arg0->cam->screenBottom;
+    gDPSetScissorFrac(gMainGfxPos++, G_SC_NON_INTERLACE, ulx * 4.0f, uly * 4.0f, lrx * 4.0f, lry * 4.0f);
+    hw = width / 2.0f * arg0->scaleX;
+    hh = height / 2.0f * arg0->scaleY;
+    x0 = (lrx - ulx) / 2.0f - hw - arg0->x + ulx;
+    y = (lry - uly) / 2.0f - hh - arg0->y + uly;
+    x1 = (lrx - ulx) / 2.0f + hw - arg0->x + ulx;
+    y1 = (lry - uly) / 2.0f + hh - arg0->y + uly;
+    rows = 0x800 / width - 1;
+    x1 -= 1.0f;
+    y1 -= 1.0f;
+    step = (f32)fabs((f64)y1 - y) / (u16)(height / rows);
+    for (t = 0; t < height - 1; t += rows) {
+        if (t + rows >= height - 1) {
+            rows = height - t - 1;
+        }
+        yEnd = y + step;
+        if (uly <= yEnd) {
+            if (y1 < yEnd) {
+                step = y1 - y;
+            }
+            gDPLoadTextureTile(gMainGfxPos++, spr->unk_84->unk08, G_IM_FMT_CI, G_IM_SIZ_8b, width, height, 0, t, width,
+                               t + rows, 0, G_TX_WRAP, G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            gSPScisTextureRectangle(gMainGfxPos++, (s32)(x0 * 4.0f), (s32)(y * 4.0f), (s32)(x1 * 4.0f),
+                                    (s32)((y + step) * 4.0f), G_TX_RENDERTILE, 0, t << 5,
+                                    (s32)(1024.0f / arg0->scaleX), (s32)(1024.0f / arg0->scaleY));
+        }
+        y += step;
+        if (lry <= y) {
+            break;
+        }
+    }
+}
+
 
 void func_80012B14_main(s16, UnkStruct_800D6A78 *, f32 *);
 
