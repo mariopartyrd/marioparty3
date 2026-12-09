@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/board.h"
+
 typedef struct BellMotion {
     char unk_00[0x14];
     f32 unk_14;
@@ -719,7 +720,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010FE0C_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80111D0C_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80111DC4_duel10);
+s16 func_80111DC4_duel10(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s16 table[] = {
+        40, 90, 30, 50, 90, 10,
+        80, 15, 60, 80, 70, 90
+    };
+
+    if (player->stats.partners.frontID == -1) {
+        return 0;
+    }
+    return table[player->stats.partners.frontID];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80111E6C_duel10);
 
@@ -777,8 +789,6 @@ s32 func_80114940_duel10(void) {
     }
     return -1;
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114BD8_duel10);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114BF0_duel10);
 
