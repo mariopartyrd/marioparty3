@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/board.h"
+
 typedef struct DuelItemWindow {
     /* 0x00 */ char unk00[0xA];
     /* 0x0A */ s16 group;
@@ -1370,7 +1371,52 @@ void func_8010A27C_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     func_800FADB4_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010AB1C_duel10);
+extern char D_801149FC_duel10[];
+
+void func_8010AB1C_duel10(Object *arg0, s32 arg1) {
+    Object *model;
+    f32 scale;
+    f32 angle;
+
+    if (arg1 != 0) {
+        D_80114CC8_duel10 = func_800D8010_name_81(8, (s32)D_801149FC_duel10);
+        func_800D8944_name_81(D_80114CC8_duel10);
+        func_800D8F0C_name_81(D_80114CC8_duel10);
+    } else {
+        HuPrcSleep(3);
+    }
+    model = func_800D8010_name_81(0x21, 0);
+    func_8001C258_main(model->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(model->omObj1->model[0], 0x800);
+    func_8001C448_main(model->omObj1->model[0]);
+    HuVecCopy3F(&model->coords, &arg0->coords);
+    model->coords.y += 5.0f;
+    HuAudFXPlay(0x1E3);
+
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 10.0f; scale = (f32)((f64)scale + 1.0)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    if (arg1 != 0) {
+        HuVecCopy3F(&D_80114CC8_duel10->coords, &arg0->coords);
+        HuVecCopy3F(&D_80114CC8_duel10->rot, &arg0->rot);
+        func_800D8E88_name_81(D_80114CC8_duel10);
+        func_800D8F0C_name_81(arg0);
+    }
+
+    for (; scale >= 1.0f; scale = (f32)((f64)scale - 1.0)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_800D8F3C_name_81(model);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ADB4_duel10);
 
