@@ -1,11 +1,67 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/os/initialize_kmc", kmc_proutSyncPrintf);
+extern u32 D_800A3FC0_main;
+extern u32 D_800A3FC4_main;
+extern s32 D_800A3FCC_main;
+
+static inline void kmc_waitwrite(char c) {
+    u32 data;
+
+    while (TRUE) {
+        osPiReadIo(D_800A3FC0_main, &data);
+        if (data & 4) {
+            osPiWriteIo(D_800A3FC4_main, c);
+            break;
+        }
+    }
+}
+
+void *kmc_proutSyncPrintf(void *arg, const char *str, int count) {
+    int i;
+    char c;
+    char *p;
+    char *q;
+    char xbuf[128];
+
+    p = xbuf;
+    for (i = 0; i < count; i++) {
+        c = *str++;
+        switch (c) {
+            case '\n':
+                *p++ = '\n';
+                D_800A3FCC_main = 0;
+                break;
+            case '\t':
+                do {
+                    *p++ = ' ';
+                } while (++D_800A3FCC_main & 7);
+                break;
+            default:
+                D_800A3FCC_main++;
+                *p++ = c;
+                break;
+        }
+        if (c == '\n' || (p - xbuf) > 100) {
+            kmc_waitwrite(p - xbuf - 1);
+            for (q = xbuf; q != p;) {
+                kmc_waitwrite(*q++);
+            }
+            p = xbuf;
+        }
+    }
+    if (p != xbuf) {
+        kmc_waitwrite(p - xbuf - 1);
+        for (q = xbuf; q != p;) {
+            kmc_waitwrite(*q++);
+        }
+    }
+    return (void *)1;
+}
 
 extern s32 D_800CB9A0_main;
 extern u32 D_8007FB20_main[];
 extern void *__printfunc;
-void *kmc_proutSyncPrintf(void *arg, const char *str, u32 count);
+void *kmc_proutSyncPrintf(void *arg, const char *str, int count);
 
 void __osInitialize_kmc(void) {
     if (!D_800CB9A0_main) {
