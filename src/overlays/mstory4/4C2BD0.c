@@ -249,7 +249,159 @@ void func_801060F8_mstory4(s32 arg0) {
     omAddPrcObj(func_80106134_mstory4, 0x1000, 0x800, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80106134_mstory4);
+extern s32 D_80111C34_mstory4[];
+extern s16 D_80111C50_mstory4[][2];
+extern s16 D_80112130_mstory4[];
+extern s16 D_80112140_mstory4[][8];
+extern s16 D_801121B0_mstory4;
+void func_8000BE5C_main(u16, f32, f32);
+void func_8000BEAC_main(u16, s32, s32, s32);
+void func_8000BD94_main(u16, s32, s32);
+void func_8000BDDC_main(u16, s32);
+void func_80106B2C_mstory4(void);
+
+void func_80106134_mstory4(void) {
+    void *data;
+    s32 i;
+    s32 j;
+    s32 k;
+    f32 x;
+    f32 y;
+    f32 angle;
+    f32 alpha;
+
+    D_80112130_mstory4[0] = InitEspriteSlot(func_8000B838_main(0x1D0001), 0, 0);
+    func_8000BBD4_main(D_80112130_mstory4[0], 0xA0, 0x78);
+    func_8000BB94_main(D_80112130_mstory4[0]);
+    for (j = 0; j < 7; j++) {
+        D_80112130_mstory4[j + 1] = InitEspriteSlot(func_8000B838_main(D_80111C34_mstory4[j]), 0, 0);
+        func_8000BBD4_main(D_80112130_mstory4[j + 1], D_80111C50_mstory4[j][0] + 0x30, D_80111C50_mstory4[j][1] + 0x30);
+        func_8000BC48_main(D_80112130_mstory4[j + 1], 8);
+        func_8000BB94_main(D_80112130_mstory4[j + 1]);
+    }
+    data = DataRead(0x1D0002);
+    for (i = 0; i < 7; i++) {
+        for (j = 0; j < 8; j++) {
+            D_80112140_mstory4[i][j] = InitEspriteSlot(func_80055810_main(data), 0, 1);
+            x = D_80111C50_mstory4[i][0] + 0x30;
+            y = D_80111C50_mstory4[i][1] + 0x30;
+            angle = j * 45.0f;
+            x = x + cosdf(angle) * 32.0f;
+            y = y - sindf(angle) * 32.0f;
+            func_8000BBD4_main(D_80112140_mstory4[i][j], x, y);
+            func_8000BC48_main(D_80112140_mstory4[i][j], 0x1000);
+            func_8000BEAC_main(D_80112140_mstory4[i][j], 0xFF, 0xFF, 0xC0);
+            func_8000BC48_main(D_80112140_mstory4[i][j], 8);
+            func_8000BE5C_main(D_80112140_mstory4[i][j], 1.5f, 1.5f);
+            func_8000BBFC_main(D_80112140_mstory4[i][j], 0xFF);
+            func_8000BB94_main(D_80112140_mstory4[i][j]);
+        }
+    }
+    HuMemMemoryFreePerm(data);
+    D_801121B0_mstory4 = InitEspriteSlot(func_8000B838_main(0x1D0000), 0, 0);
+    func_8000BBD4_main(D_801121B0_mstory4, 0xA0, 0x78);
+    func_8000BE5C_main(D_801121B0_mstory4, 40.0f, 30.0f);
+    func_8000BC48_main(D_801121B0_mstory4, 0);
+    func_8000BB94_main(D_801121B0_mstory4);
+    omPrcSetDestructor(0, func_80106B2C_mstory4);
+    func_8000BB54_main(D_801121B0_mstory4);
+    func_8000BBFC_main(D_801121B0_mstory4, 0);
+    for (j = 0; j < 20; j++) {
+        func_8000BBFC_main(D_801121B0_mstory4, j * 0.05f * 255.0f);
+        HuPrcVSleep();
+    }
+    func_8000BBFC_main(D_801121B0_mstory4, 0x100);
+    for (j = 0; j < D_801121B4_mstory4; j++) {
+        func_8000BB54_main(D_80112130_mstory4[j + 1]);
+    }
+    func_80106000_mstory4();
+    func_8000BB54_main(D_80112130_mstory4[0]);
+    HuPrcSleep(30);
+    for (j = 0; j < 20; j++) {
+        func_8000BBFC_main(D_801121B0_mstory4, 255.0f - j * 0.05f * 255.0f);
+        HuPrcVSleep();
+    }
+    func_8000BB94_main(D_801121B0_mstory4);
+    func_8000BBFC_main(D_80112130_mstory4[D_801121B4_mstory4 + 1], 0);
+    func_8000BB54_main(D_80112130_mstory4[D_801121B4_mstory4 + 1]);
+    for (k = 0, alpha = 0.0f; k < 20; k++) {
+        alpha += 12.75f;
+        func_8000BBFC_main(D_80112130_mstory4[D_801121B4_mstory4 + 1], alpha);
+        HuPrcVSleep();
+    }
+    func_8000BBFC_main(D_80112130_mstory4[D_801121B4_mstory4 + 1], 0xFF);
+    func_8000BE5C_main(D_80112130_mstory4[D_801121B4_mstory4 + 1], 1.0f, 1.0f);
+    HuAudFXPlay(0x131);
+    for (j = 0; j < 8; j++) {
+        func_8000BD94_main(D_80112140_mstory4[D_801121B4_mstory4][j], 0, 0);
+        func_8000BDDC_main(D_80112140_mstory4[D_801121B4_mstory4][j], 1);
+        func_8000BB54_main(D_80112140_mstory4[D_801121B4_mstory4][j]);
+    }
+    HuPrcSleep(20);
+    for (j = 0; j < 8; j++) {
+        func_8000BB94_main(D_80112140_mstory4[D_801121B4_mstory4][j]);
+    }
+    HuPrcSleep(30);
+    HuAudFXPlay(0x131);
+    for (i = 0; i < 7; i++) {
+        for (j = 0; j < 8; j++) {
+            func_8000BD94_main(D_80112140_mstory4[i][j], 0, 0);
+            func_8000BDDC_main(D_80112140_mstory4[i][j], 1);
+            func_8000BB54_main(D_80112140_mstory4[i][j]);
+        }
+    }
+    HuPrcSleep(20);
+    for (i = 0; i < 7; i++) {
+        for (j = 0; j < 8; j++) {
+            func_8000BB94_main(D_80112140_mstory4[i][j]);
+        }
+    }
+    if (D_801121B4_mstory4 != 6) {
+        HuPrcSleep(60);
+    } else {
+        HuPrcSleep(40);
+        HuAudFXPlay(0x221);
+        for (i = 0; i < 2; i++) {
+            func_8000BB54_main(D_801121B0_mstory4);
+            func_8000BBFC_main(D_801121B0_mstory4, 0);
+            for (j = 0; j < 7; j++) {
+                func_8000BBFC_main(D_801121B0_mstory4, j * (1.0f / 7.0f) * 255.0f);
+                HuPrcVSleep();
+            }
+            func_8000BBFC_main(D_801121B0_mstory4, 0x100);
+            HuPrcSleep(3);
+            for (j = 0; j < 7; j++) {
+                func_8000BBFC_main(D_801121B0_mstory4, 255.0f - j * (1.0f / 7.0f) * 255.0f);
+                HuPrcVSleep();
+            }
+            func_8000BB94_main(D_801121B0_mstory4);
+            HuPrcSleep(5);
+        }
+    }
+    func_8000BB54_main(D_801121B0_mstory4);
+    func_8000BBFC_main(D_801121B0_mstory4, 0);
+    for (j = 0; j < 20; j++) {
+        func_8000BBFC_main(D_801121B0_mstory4, j * 0.05f * 255.0f);
+        HuPrcVSleep();
+    }
+    func_8000BBFC_main(D_801121B0_mstory4, 0x100);
+    func_8000BB94_main(D_80112130_mstory4[D_801121B4_mstory4 + 1]);
+    func_8000BB94_main(D_80112130_mstory4[0]);
+    func_80106034_mstory4();
+    HuPrcSleep(30);
+    for (j = 0; j < D_801121B4_mstory4; j++) {
+        func_8000BB94_main(D_80112130_mstory4[j + 1]);
+    }
+    for (j = 0; j < 20; j++) {
+        func_8000BBFC_main(D_801121B0_mstory4, 255.0f - j * 0.05f * 255.0f);
+        HuPrcVSleep();
+    }
+    func_8000BB94_main(D_801121B0_mstory4);
+    D_80111AF4_mstory4 = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 s32 func_80106B20_mstory4(void) {
     return D_80111AF4_mstory4;
