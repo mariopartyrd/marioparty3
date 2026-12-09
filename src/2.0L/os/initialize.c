@@ -86,4 +86,22 @@ void __osInitialize_common(void) {
     *(vu32 *)0xA4500014 = 0xF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/os/initialize", __osInitialize_autodetect);
+s32 __checkHardware_msp(void);
+s32 __checkHardware_kmc(void);
+s32 __checkHardware_isv(void);
+void __osInitialize_msp(void);
+void __osInitialize_kmc(void);
+void __osInitialize_isv(void);
+void __osInitialize_emu(void);
+
+void __osInitialize_autodetect(void) {
+    if (__checkHardware_msp()) {
+        __osInitialize_msp();
+    } else if (__checkHardware_kmc()) {
+        __osInitialize_kmc();
+    } else if (__checkHardware_isv()) {
+        __osInitialize_isv();
+    } else {
+        __osInitialize_emu();
+    }
+}
