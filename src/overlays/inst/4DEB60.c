@@ -423,7 +423,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80108954_inst);
 void func_80108A10_inst(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80108A18_inst);
+typedef struct InstMotionLinkWork {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ char unk_08[2];
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ char unk_0B;
+} InstMotionLinkWork; // sizeof 0xC
+extern InstMotionLinkWork *D_800D1714_main;
+
+void func_80108A18_inst(s16 model, s16 index, s16 motion) {
+    InstMotionLinkWork *work;
+
+    if (index >= 0) {
+        if (motion == -1) {
+            func_80033910_main(HmfModelData[model].hmf);
+        } else {
+            func_80033970_main(HmfModelData[model].hmf);
+            work = &D_800D1714_main[index];
+            work->unk_00 = motion;
+            work->unk_04 = 0;
+            work->unk_0A = 0;
+            work->unk_06 = 0;
+            work->unk_02 = 0;
+        }
+    }
+}
 
 const char D_8010D99C_inst[] = "gamen";
 
