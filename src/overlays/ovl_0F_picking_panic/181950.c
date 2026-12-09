@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct {
     /* 0x00 */ char unk00[4];
     /* 0x04 */ s16 unk04;
@@ -366,7 +367,152 @@ void func_80107A48_picking_panic(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E990_picking_panic);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_80109C00_picking_panic);
+typedef struct PPRect {
+    s32 v[7];
+} PPRect; // 0x1C
+typedef struct PPRects {
+    PPRect r[2];
+} PPRects;
+extern PPRects D_8010E990_picking_panic;
+extern u8 D_8010E628_picking_panic;
+extern u8 D_8010EF15_picking_panic[];
+extern s16 D_8010EFE0_picking_panic;
+extern s16 D_8010EFE2_picking_panic;
+
+void func_80109C00_picking_panic(void) {
+    PPRects rc;
+    HuSprite *spr;
+    HuSprite_Unk84_Unk00_Struct *tex;
+    f32 top;
+    f32 bot;
+    f32 mid;
+    f32 t;
+    s32 alpha;
+    s32 i;
+    s32 k;
+    s32 other;
+    s32 p;
+    s32 n;
+
+    alpha = 0xFF;
+    rc = D_8010E990_picking_panic;
+    top = (D_8010EF78_picking_panic * 240.0f - 1.0f < 0.0f) ? 0.0f : D_8010EF78_picking_panic * 240.0f - 1.0f;
+    bot = (D_8010EF78_picking_panic * 240.0f + 1.0f > 240.0f) ? 240.0f : D_8010EF78_picking_panic * 240.0f + 1.0f;
+    mid = D_8010EF78_picking_panic * 240.0f;
+    D_8010E628_picking_panic = (D_8010E628_picking_panic == 0);
+    if (D_8010E628_picking_panic != 0) {
+        return;
+    }
+    if (D_8010EF14_picking_panic < 2 && D_8010EFA4_picking_panic < 0xFF) {
+        p = D_8010EF14_picking_panic;
+        other = 1 - p;
+        t = 1.0 - D_8010EFA4_picking_panic / 46.0;
+        t = (t < 0.0f) ? 0.0f : (t > 1.0f) ? 1.0f
+                                           : t;
+        for (k = 0; k < 6; k++) {
+            (rc.r + p)->v[k] -= p * t * 101.0f;
+            (rc.r + other)->v[k] = (rc.r + other)->v[k] * (1.0f - t) + other * t * 240.0f;
+        }
+        rc.r[other].v[6] = (1.0f - t <= 0.0625) ? 0x3FFF : (s32)(1024.0f / (1.0f - t));
+        alpha = (1.0f - t) * 255.0f;
+    }
+    gSPDisplayList(gMainGfxPos++, D_8010E5E0_picking_panic);
+    gDPSetRenderMode(gMainGfxPos++, 0x5041C8, 0);
+    gDPSetPrimColor(gMainGfxPos++, 0, 0, 0, 0, 0xDA, alpha * 0xD4 / 255);
+    gDPSetCombine(gMainGfxPos++, 0xFF97FF, 0xFF2DFEFF);
+    spr = HuSprGet(D_800CD1DC_main[D_8010EFE2_picking_panic].unk04, 0);
+    tex = &spr->unk_84->unk00[spr->unk_90];
+    for (k = 0; k < 2; k++) {
+        if (k == 0) {
+            gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, 0, 320, top);
+        } else {
+            gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, bot, 320, 240);
+        }
+        gDPLoadTextureTile(gMainGfxPos++, tex->unk00, G_IM_FMT_I, G_IM_SIZ_8b, 60, 0, 0, 0, 60, 22, 0, G_TX_CLAMP,
+                           G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gSPScisTextureRectangle_MP(gMainGfxPos++, 239 * 4, rc.r[k].v[4] << 2, 299 * 4, rc.r[k].v[5] << 2,
+                                   G_TX_RENDERTILE, 0, 0, 1024, rc.r[k].v[6]);
+    }
+    gDPPipeSync(gMainGfxPos++);
+    gDPSetTextureLUT(gMainGfxPos++, G_TT_RGBA16);
+    gDPSetRenderMode(gMainGfxPos++, 0x553048, 0);
+    gDPSetAlphaCompare(gMainGfxPos++, G_AC_THRESHOLD);
+    gDPSetBlendColor(gMainGfxPos++, 0x00, 0x00, 0x00, 0xD0);
+    gDPSetCombine(gMainGfxPos++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetRenderMode(gMainGfxPos++, 0x5041C8, 0);
+    gDPSetPrimColor(gMainGfxPos++, 0, 0, 0xFF, 0xFF, 0xFF, alpha);
+    gDPSetAlphaCompare(gMainGfxPos++, G_AC_NONE);
+    gDPSetCombine(gMainGfxPos++, 0xFF97FF, 0xFF2CFE7F);
+    gDPPipeSync(gMainGfxPos++);
+    for (i = 0; i < 4; i++) {
+        spr = HuSprGet(D_800CD1DC_main[D_8010EFD0_picking_panic[(i == 0) ? 7 : (i == 1) ? 6
+                                                                                        : 5]]
+                           .unk04,
+                       0);
+        tex = &spr->unk_84->unk00[spr->unk_90];
+        if (i < 2) {
+            gDPLoadTLUT_pal16(gMainGfxPos++, 0, spr->unk_84->unk0C);
+        } else {
+            gDPLoadTLUT_pal256(gMainGfxPos++, spr->unk_84->unk0C);
+        }
+        for (k = 0; k < 2; k++) {
+            if (k == 0) {
+                gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, 0, 320, top);
+            } else {
+                gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, bot, 320, 240);
+            }
+            if (i != 3 || D_8010EF15_picking_panic[k] >= 10) {
+                if (!(i < 2)) {
+                    if (i == 2) {
+                        if (D_8010EF15_picking_panic[k] < 10) {
+                            n = D_8010EF15_picking_panic[k];
+                        } else {
+                            n = (u8)(D_8010EF15_picking_panic[k] / 10);
+                        }
+                    } else {
+                        n = (u8)(D_8010EF15_picking_panic[k] % 10);
+                    }
+                    tex = &spr->unk_84->unk00[n];
+                } else {
+                    n = (i == 0) ? 16 : 12;
+                }
+                if (i < 2) {
+                    gDPLoadTextureTile_4b(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, n, 0, 0, 0, n, n, 0, G_TX_CLAMP,
+                                          G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                } else {
+                    gDPLoadTextureTile(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, G_IM_SIZ_8b, 12, 0, 0, 0, 12, 12, 0,
+                                       G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                }
+                if (i == 0) {
+                    gSPScisTextureRectangle_MP(gMainGfxPos++, (i * 12 + 243) * 4, rc.r[k].v[0] << 2, (i * 12 + 258) * 4, rc.r[k].v[1] << 2,
+                                               G_TX_RENDERTILE, 0, 0, 1024, rc.r[k].v[6]);
+                } else {
+                    gSPScisTextureRectangle_MP(gMainGfxPos++, (i * 12 + 249) * 4, rc.r[k].v[2] << 2, (i * 12 + 260) * 4,
+                                               rc.r[k].v[3] << 2, G_TX_RENDERTILE, 0, 0, 1024, rc.r[k].v[6]);
+                }
+            }
+        }
+    }
+    gDPPipeSync(gMainGfxPos++);
+    gDPSetRenderMode(gMainGfxPos++, 0x553048, 0);
+    gDPSetAlphaCompare(gMainGfxPos++, G_AC_THRESHOLD);
+    gDPSetBlendColor(gMainGfxPos++, 0x00, 0x00, 0x00, 0xD0);
+    gDPSetCombine(gMainGfxPos++, 0xFFFFFF, 0xFFFCF279);
+    spr = HuSprGet(D_800CD1DC_main[D_8010EFE0_picking_panic].unk04, 0);
+    tex = &spr->unk_84->unk00[spr->unk_90];
+    gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
+    gDPLoadTLUT_pal16(gMainGfxPos++, 0, spr->unk_84->unk0C);
+    gDPPipeSync(gMainGfxPos++);
+    gDPLoadTextureTile_4b(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, 320, 0, 0, 0, 320, 6, 0, G_TX_CLAMP, G_TX_CLAMP,
+                          G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+    if (D_8010EF78_picking_panic > 0.0f) {
+        gSPScisTextureRectangle_MP(gMainGfxPos++, 0, (s32)(mid - 3.0f) * 4, 320 * 4, (s32)(mid + 3.0f) * 4,
+                                   G_TX_RENDERTILE, 0, 0, 1024, 1024);
+    }
+    gDPPipeSync(gMainGfxPos++);
+    gDPSetBlendColor(gMainGfxPos++, 0xFF, 0xFF, 0xFF, 0x00);
+    gDPPipeSync(gMainGfxPos++);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_8010B11C_picking_panic);
 
