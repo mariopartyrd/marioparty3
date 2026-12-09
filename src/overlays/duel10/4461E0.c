@@ -317,6 +317,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80106894_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_801071F4_duel10);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114AC0_duel10);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80107A24_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80107F28_duel10);
@@ -464,6 +466,14 @@ void func_8010E494_duel10(void) {
     D_80100E20_name_81 = 0;
     HuPrcChildWait();
 }
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114AF8_duel10);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114B04_duel10);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114B10_duel10);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114B40_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E4B4_duel10);
 
