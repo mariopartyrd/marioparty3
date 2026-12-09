@@ -235,7 +235,35 @@ int __rmonGetSRegs(KKHeaderR_ *req) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonSetSRegs);
+int __rmonSetSRegs(KKHeaderR_ *req) {
+    KKCpSregEvent_ *request = (KKCpSregEvent_ *)req;
+    KKObjectEventR_ reply;
+    int i;
+
+    if (__rmonRCPrunning()) {
+        return -4;
+    }
+    D_800C8F30_main = __rmonReadWordAt((u32 *)0x04080000);
+    D_800C8F34_main = __rmonReadWordAt((u32 *)0x04001000);
+    D_800C8F38_main = __rmonReadWordAt((u32 *)0x04000000);
+    for (i = 0; i < 32; i++) {
+        __rmonWriteWordTo((u32 *)0x04000000, request->sregs[i]);
+        LoadStoreSU(0x23, i);
+    }
+    __rmonWriteWordTo((u32 *)0x04000000, D_800C8F38_main);
+    __rmonWriteWordTo((u32 *)0x04001000, D_800C8F34_main);
+    __rmonWriteWordTo((u32 *)0x04080000, D_800C8F30_main);
+    __rmonWriteWordTo((u32 *)0x04040004, request->sregs[32]);
+    __rmonWriteWordTo((u32 *)0x04040000, request->sregs[33]);
+    __rmonWriteWordTo((u32 *)0x04080000, request->sregs[35] & 0xFFF);
+    __rmonWriteWordTo((u32 *)0x0404000C, request->sregs[36]);
+    __rmonWriteWordTo((u32 *)0x04040010, request->sregs[37]);
+    reply.object = request->tid;
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonGetVRegs);
 
