@@ -48,7 +48,41 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonListThreads);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonGetThreadStatus);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonThreadStatus);
+typedef struct {
+    s32 length;
+    u8 code;
+    u8 type;
+    s16 error;
+    u8 rev;
+    s8 method;
+    s16 pad;
+} KKHdrTS_;
+
+typedef struct {
+    KKHdrTS_ header;
+    s32 object;
+} KKObjectRequestTS_;
+
+typedef struct {
+    KKHdrTS_ header;
+    s32 data[16];
+} KKStatusEventTS_;
+
+int __rmonGetThreadStatus(int method, int id, KKStatusEventTS_ *reply);
+void __rmonSendReply(void *reply, u32 replyLen, u32 replyType);
+
+int __rmonThreadStatus(KKHdrTS_ *req) {
+    KKObjectRequestTS_ *request = (KKObjectRequestTS_ *)req;
+    KKStatusEventTS_ reply;
+
+    if (__rmonGetThreadStatus(req->method, request->object, &reply) != 0) {
+        return -2;
+    }
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonStopThread);
 
