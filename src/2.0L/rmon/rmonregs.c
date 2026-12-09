@@ -362,4 +362,26 @@ int __rmonSetVRegs(KKHeaderR_ *req) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonGetRegisterContents);
+u32 __rmonGetRegisterContents(int method, int threadNumber, int regNumber) {
+    u32 *regPointer;
+    RmonThreadR_ *tptr;
+
+    if (method == 0) {
+        if (regNumber >= 1 && regNumber <= 25) {
+            regNumber -= 1;
+        } else if (regNumber >= 28 && regNumber <= 31) {
+            regNumber -= 3;
+        } else {
+            return 0;
+        }
+        tptr = __rmonGetTCB(threadNumber);
+        if (tptr == NULL) {
+            return 0;
+        }
+        regPointer = (u32 *)&tptr->regs[0];
+        regPointer += regNumber;
+        return *regPointer;
+    } else {
+        return rmonGetRcpRegister(regNumber);
+    }
+}
