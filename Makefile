@@ -338,6 +338,7 @@ NOP_OBJECTS := \
 	build/src/overlays/w05/37FFB0.c.o \
 	build/src/overlays/w02/335610.c.o \
 	build/src/overlays/msetup/506F20.c.o \
+	build/src/overlays/msetup/508D50.c.o \
 	build/src/overlays/opening/523FD0.c.o \
 	build/src/overlays/opening/524820.c.o \
 	build/src/overlays/opdueltutorial/464360.c.o \
