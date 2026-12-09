@@ -139,7 +139,7 @@ void func_80007058_main(void);
 void func_8006CFD0_main(ALSeqPlayer *);
 void func_8006D370_main(void);
 s32 func_8006D3A0_main(void);
-void func_8000086C_main(str800D5298 *);
+s32 func_8000086C_main(str800D5298 *);
 void *func_80077290_main(s32, s32, void *, s32, s32);
 s32 func_80001134_main(s32 arg0, s32 arg1);
 void func_80002300_main(s32, s32, s32);
@@ -210,7 +210,219 @@ void func_800007FC_main(str800D5298 *arg0) {
     func_8000086C_main(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_8000086C_main);
+typedef struct {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ s32 unk30;
+    /* 0x34 */ s32 unk34;
+    /* 0x38 */ s32 unk38;
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ s32 unk44;
+    /* 0x48 */ s32 unk48;
+    /* 0x4C */ s32 unk4C;
+    /* 0x50 */ s32 unk50;
+    /* 0x54 */ s32 unk54;
+    /* 0x58 */ s32 unk58;
+    /* 0x5C */ s32 unk5C;
+    /* 0x60 */ s32 unk60;
+    /* 0x64 */ s32 unk64;
+    /* 0x68 */ OSPiHandle *unk68;
+} UnkAudioSetup;
+
+typedef struct {
+    /* 0x00 */ s32 magic;
+    /* 0x04 */ s32 count;
+    /* 0x08 */ char unk08[8];
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ char unk14[0x14];
+    /* 0x28 */ s8 unk28;
+} UnkBfHeader;
+
+extern UnkBfHeader *D_800A97AC_main;
+void *func_800010B8_main(s32 arg0);
+s32 func_80001E10_main(void *arg0, ALHeap *heap, s32 count, s32 arg3);
+s32 func_80006A8C_main(void *arg0, void *heap, s32 count, s8 arg3);
+s32 func_80000650_main(void);
+s32 func_80008320_main(void *config, ALHeap *heap);
+void func_80008678_main(str800D5298 *arg0);
+void func_80077250_main(void *heap, void *base, s32 len);
+
+s32 func_8000086C_main(str800D5298 *arg0) {
+    UnkAudioSetup *cfg = (UnkAudioSetup *)arg0;
+    s32 mbfCount = 0;
+    s32 sbfCount = 0;
+    UnkAudioSetup *p = (UnkAudioSetup *)&D_800A9740_main;
+    UnkBfHeader *buf;
+    s32 mbfArg;
+    s32 sbfArg;
+    s32 ret;
+    s32 tmp;
+
+    if ((s32)cfg->flags < 0) {
+        p->flags = 0;
+        cfg->flags &= 0x7FFFFFFF;
+    }
+    if (cfg->flags & 0x40000000) {
+        p->flags &= ~0x184;
+        cfg->flags &= ~0x40000000;
+    }
+    if (cfg->flags & 8) {
+        p->unk14 = cfg->unk14;
+        p->unk18 = cfg->unk18;
+    }
+    if (p->unk14 == 0 || p->unk18 == 0) {
+        return 1;
+    }
+    func_80077250_main(&D_800A9730_main, (void *)p->unk14, p->unk18);
+    if (cfg->flags & 0x800000) {
+        p->unk68 = cfg->unk68;
+    } else if (!(p->flags & 0x800000)) {
+        p->unk68 = osCartRomInit();
+    }
+    buf = func_800010B8_main(0x40);
+    D_800A97AC_main = buf;
+    if (buf == NULL) {
+        return 2;
+    }
+    if (cfg->flags & 1) {
+        if ((p->unk08 = cfg->unk08) != 0) {
+            p->flags = 0;
+        }
+    }
+    if (cfg->flags & 2) {
+        p->unk0C = cfg->unk0C;
+        if (!(cfg->flags & 1)) {
+            if (p->unk0C != 0) {
+                p->flags = 0;
+            }
+        }
+    }
+    if (p->unk08 == 0 && p->unk0C == 0) {
+        return 3;
+    }
+    if (p->unk0C != 0) {
+        func_80000FE4_main((s32)buf, p->unk0C, 0x40, 0);
+        if (buf->magic == 0x53424630) {
+            if (p->unk08 == 0) {
+                func_80000540_main((UnkAudioConfig *)buf, p->unk0C);
+            }
+            if (!(p->flags & 0x40000)) {
+                p->unk54 = buf->unk10;
+            }
+            if (!(p->flags & 0x80000)) {
+                p->unk58 = buf->unk12;
+            }
+            sbfArg = buf->unk28;
+            sbfCount = buf->count;
+        }
+    }
+    if (p->unk08 != 0) {
+        func_80000FE4_main((s32)buf, p->unk08, 0x40, 0);
+        if (buf->magic == 0x4D424630) {
+            func_80000540_main((UnkAudioConfig *)buf, p->unk08);
+            if (!(p->flags & 0x10000)) {
+                p->unk4C = buf->unk10;
+            }
+            if (!(p->flags & 0x20000)) {
+                p->unk50 = buf->unk12;
+            }
+            mbfArg = buf->unk28;
+            mbfCount = buf->count;
+        }
+    }
+    if (cfg->flags & 4) {
+        p->unk10 = cfg->unk10;
+    }
+    if (cfg->flags & 0x10) {
+        p->unk1C = cfg->unk1C;
+    }
+    if (cfg->flags & 0x20) {
+        p->unk20 = cfg->unk20;
+    }
+    if (cfg->flags & 0x40) {
+        p->unk24 = cfg->unk24;
+    }
+    if (cfg->flags & 0x80) {
+        p->unk28 = cfg->unk28;
+    }
+    if (cfg->flags & 0x100) {
+        p->unk2C = cfg->unk2C;
+    }
+    if (cfg->flags & 0x200) {
+        p->unk30 = cfg->unk30;
+    }
+    if (cfg->flags & 0x400) {
+        p->unk34 = cfg->unk34;
+    }
+    if (cfg->flags & 0x800) {
+        p->unk38 = cfg->unk38;
+    }
+    if (cfg->flags & 0x1000) {
+        p->unk3C = cfg->unk3C;
+    }
+    if (cfg->flags & 0x2000) {
+        p->unk40 = cfg->unk40;
+    }
+    if (cfg->flags & 0x4000) {
+        p->unk44 = cfg->unk44;
+    }
+    if (cfg->flags & 0x8000) {
+        p->unk48 = cfg->unk48;
+    }
+    if (cfg->flags & 0x10000) {
+        p->unk4C = cfg->unk4C;
+    }
+    if (cfg->flags & 0x20000) {
+        p->unk50 = cfg->unk50;
+    }
+    if (cfg->flags & 0x40000) {
+        p->unk54 = cfg->unk54;
+    }
+    if (cfg->flags & 0x80000) {
+        p->unk58 = cfg->unk58;
+    }
+    if (cfg->flags & 0x100000) {
+        p->unk5C = cfg->unk5C;
+    }
+    if (cfg->flags & 0x200000) {
+        p->unk60 = cfg->unk60;
+    }
+    if (cfg->flags & 0x400000) {
+        p->unk64 = cfg->unk64;
+    }
+    p->flags |= cfg->flags;
+    if ((cfg->flags & 0x100) && cfg->unk2C == 0) {
+        p->flags &= ~0x100;
+    }
+    if ((ret = func_80000650_main()) != 0) {
+        return ret + 100;
+    }
+    if ((ret = func_80008320_main(p, (ALHeap *)&D_800A9730_main)) != 0) {
+        return ret + 200;
+    }
+    if ((ret = func_80001E10_main(&D_800A9740_main, (ALHeap *)&D_800A9730_main, mbfCount, mbfArg)) != 0) {
+        return ret + 300;
+    }
+    if ((ret = func_80006A8C_main(&D_800A9740_main, &D_800A9730_main, sbfCount, sbfArg)) != 0) {
+        return ret + 400;
+    }
+    func_80001134_main(100, 0);
+    func_80008678_main((str800D5298 *)p);
+    return 0;
+}
+
 
 typedef struct {
     /* 0x00 */ s8 cmdType;   // cmdType
