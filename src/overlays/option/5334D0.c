@@ -843,7 +843,13 @@ s32 func_80110ED0_option(s32 index) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110F58_option);
+void func_80110F58_option(s32 index, s32 motion, u16 attr) {
+    s16 model = func_801109AC_option(index);
+    s16 motionId = func_801109D0_option(motion);
+
+    func_8001F304_main(model, motionId);
+    func_8001C814_main(model, -1, attr);
+}
 
 void func_80110FC8_option(s32 fileId) {
     D_80115A70_option = func_8000B838_main(fileId);
