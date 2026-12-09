@@ -4,6 +4,8 @@ extern u8 D_80105555_name_81;
 
 extern u8 D_80105555_name_81;
 
+extern u8 D_80105555_name_81;
+
 extern s8 D_80105710_name_81;
 
 extern u8 D_80105555_name_81;
@@ -393,7 +395,10 @@ void func_800DB544_name_81(s32 player) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB58C_name_81);
+void func_800DB58C_name_81(s32 arg0) {
+    D_80105555_name_81 = 0;
+    func_800DB544_name_81(arg0);
+}
 
 void func_800DB5AC_name_81(s32 arg0) {
     if (D_80105555_name_81 != 0) {
