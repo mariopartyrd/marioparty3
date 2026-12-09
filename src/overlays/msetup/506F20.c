@@ -1,4 +1,32 @@
 #include "common.h"
+typedef struct MsPlayerWork {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 rotY;
+    /* 0x10 */ s16 player;
+    /* 0x12 */ s16 cmd;
+} MsPlayerWork;
+
+extern u8 D_800D20B8_main[][3];
+extern u8 D_800D5570_main[][3];
+extern s16 D_801198C0_msetup;
+extern s32 D_80119964_msetup[];
+extern u8 D_80119984_msetup[];
+extern s32 D_8011998C_msetup[];
+extern s32 D_801199AC_msetup[];
+extern s32 D_801199EC_msetup[];
+extern s32 D_80119A7C_msetup[];
+extern s32 D_80119A8C_msetup[];
+extern s32 D_80119AB4_msetup[];
+extern u8 D_80119AC8_msetup[];
+extern u16 D_80119ACC_msetup;
+extern u8 D_8011AA34_msetup[];
+extern u8 D_8011AA38_msetup[];
+extern u8 D_8011AA3C_msetup[];
+s16 func_8000B13C_main(s32);
+void func_80012B14_main(s32, Vec *, f32 *);
+void func_8010CD14_msetup(s16, f32, f32, f32);
+s16 func_8010CAF0_msetup(s32, s32);
+
 typedef struct MsCurItem {
     /* 0x0 */ s16 spr;
     /* 0x2 */ s16 on;
@@ -274,4 +302,303 @@ s16 func_8010BEB0_msetup(s16 index, s16 value) {
     return old;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BEF8_msetup);
+void func_8010BEF8_msetup(void) {
+    s16 ofs[2];
+    f32 scr[2];
+    s16 spr[4];
+    s16 espr[4];
+    s16 alpha[4];
+    s16 speed[4];
+    s16 target[4];
+    s16 flag[4];
+    s16 motion[4];
+    s16 model;
+    s16 no;
+    s16 link;
+    s16 sprite;
+    s16 chr;
+    s16 useAlt;
+    s16 playing;
+    MsPlayerWork *w;
+    Vec *pos;
+    HmfModel *m;
+    s16 cmd;
+    s32 file;
+    s32 id;
+    s32 i;
+    f32 scale;
+    f32 step;
+
+    w = HuPrcCurrentGet()->user_data;
+    for (i = 0; i < 4; i++) {
+        espr[i] = -1;
+        spr[i] = -1;
+        speed[i] = 0;
+        target[i] = 0;
+        alpha[i] = 0;
+        flag[i] = 0;
+    }
+    motion[0] = -1;
+    motion[1] = -1;
+    chr = D_8011AA34_msetup[w->player];
+    model = func_8000B108_main(D_80119964_msetup[chr], 0x2A9);
+    no = model;
+    func_8001C814_main(no, 2, 2);
+    func_8001C258_main(no, 4, 4);
+    pos = &w->pos;
+    Hu3DModelPosSet(no, w->pos.x, w->pos.y, w->pos.z);
+    Hu3DModelRotSet(no, 0.0f, w->rotY, 0.0f);
+    motion[3] = HmfModelData[no].unk02;
+    HuPrcVSleep();
+    if (D_80119984_msetup[chr]) {
+        func_80017790_main(no, 1, chr, func_80017BB8_main(chr, 0xA4));
+    } else {
+        func_80017790_main(no, 0, chr, func_80017BB8_main(chr, 0xA3));
+    }
+    func_8001C514_main(no);
+    HuPrcVSleep();
+    if (D_801198C0_msetup < 0) {
+        no = D_801198C0_msetup = func_8000B108_main(9, 0x299);
+    } else {
+        no = Hu3DModelLink(D_801198C0_msetup);
+    }
+    link = no;
+    func_8001C258_main(no, 4, 4);
+    Hu3DModelPosSet(no, pos->x, 0.0f, pos->z);
+    HuPrcVSleep();
+    useAlt = 0;
+    if ((D_80119ACC_msetup >> D_8011A938_msetup) & 1) {
+        useAlt = 1;
+        id = D_801199AC_msetup[chr];
+    } else {
+        id = D_8011998C_msetup[chr];
+    }
+    cmd = 0;
+    motion[0] = func_8000B13C_main(id);
+    HuPrcVSleep();
+    motion[1] = func_8000B13C_main(D_801199EC_msetup[chr]);
+    HuPrcVSleep();
+    sprite = func_8010CAF0_msetup(0x110012, 0x289);
+    scale = 0.0f;
+    step = 0.0f;
+    playing = 0;
+    do {
+        HuPrcVSleep();
+        if (cmd != w->cmd) {
+            cmd = w->cmd;
+        }
+        switch (cmd) {
+            case 1:
+                for (i = 15; i != 0; i--) {
+                    func_8010CD14_msetup(sprite, pos->x, pos->y + 50.0f, pos->z);
+                    HuPrcVSleep();
+                }
+                w->cmd = 3;
+                break;
+            case 3:
+                func_8001C258_main(model, 4, 0);
+                func_8001C258_main(link, 4, 0);
+                if (motion[0] >= 0 && (!useAlt || w->player != 0)) {
+                    func_8001C5B4_main(model, motion[0]);
+                    playing = 1;
+                }
+                scale = 0.0f;
+                step = 1.0f / 15;
+                for (i = 15; i != 0; i--) {
+                    scale += step;
+                    Hu3DModelScaleSet(model, scale, 1.0f, scale);
+                    Hu3DModelScaleSet(link, scale, 1.0f, scale);
+                    HuPrcVSleep();
+                }
+                w->cmd = 0;
+                break;
+            case 2:
+                scale = 1.0f;
+                step = 1.0f / 7;
+                w->cmd = 4;
+                break;
+            case 4:
+                scale -= step;
+                if (scale <= 0.0f) {
+                    scale = 0.0f;
+                    func_8001C258_main(model, 4, 4);
+                    func_8001C258_main(link, 4, 4);
+                    w->cmd = 0;
+                }
+                Hu3DModelScaleSet(model, scale, 1.0f, scale);
+                Hu3DModelScaleSet(link, scale, 1.0f, scale);
+                func_8010CD14_msetup(sprite, pos->x, pos->y + 50.0f, pos->z);
+                break;
+            case 11:
+                for (i = 0; i < 4; i++) {
+                    if (espr[i] >= 0) {
+                        func_8000BB54_main(espr[i]);
+                        target[i] = D_80119AC8_msetup[i];
+                        speed[i] = (u8)(D_80119AC8_msetup[i] / 5);
+                    }
+                }
+                w->cmd = 0;
+                break;
+            case 12:
+                for (i = 0; i < 4; i++) {
+                    target[i] = 0;
+                    speed[i] = -alpha[i] / 5;
+                }
+                w->cmd = 0;
+                break;
+            case 13:
+                i = D_8011AA3C_msetup[w->player];
+                if ((s16)(i - 1) >= 0) {
+                    file = D_80119AB4_msetup[(s16)(i - 1)];
+                    no = 2;
+                    ofs[0] = 28;
+                    ofs[1] = -48;
+                    goto show;
+                }
+                break;
+            case 15:
+                flag[2] = 1;
+            case 14:
+                no = 2;
+                goto hide;
+            case 5:
+                file = D_80119A7C_msetup[D_8011AA38_msetup[w->player]];
+                no = 0;
+                ofs[0] = 8;
+                ofs[1] = -6;
+                goto show;
+            case 7:
+                flag[0] = 1;
+            case 6:
+                no = 0;
+                goto hide;
+            case 8:
+                file = D_80119A8C_msetup[D_8011AA3C_msetup[w->player]];
+                no = 1;
+                ofs[0] = 16;
+                ofs[1] = -30;
+            show:
+                if (espr[no] >= 0) {
+                    func_8000C184_main(espr[no]);
+                }
+                if (spr[no] >= 0) {
+                    HuSprKill(spr[no]);
+                }
+                flag[no] = 0;
+                spr[no] = func_8000B838_main(file);
+                espr[no] = InitEspriteSlot(spr[no], 0, 1);
+                func_8000BCC8_main(espr[no], 1);
+                func_80012B14_main(0, pos, scr);
+                func_8000BBD4_main(espr[no], ofs[0] + scr[0], ofs[1] + scr[1]);
+                func_8000BBFC_main(espr[no], 0);
+                func_8000BB54_main(espr[no]);
+                target[no] = D_80119AC8_msetup[no];
+                speed[no] = (u8)(D_80119AC8_msetup[no] / 7);
+                w->cmd = 0;
+                break;
+            case 10:
+                flag[1] = 1;
+            case 9:
+                no = 1;
+            hide:
+                target[no] = 0;
+                speed[no] = -alpha[no] / 7;
+                w->cmd = 0;
+                if (alpha[no] == 0 && flag[no] != 0) {
+                    flag[no] = 0;
+                    if (espr[no] >= 0) {
+                        func_8000C184_main(espr[no]);
+                        espr[no] = -1;
+                    }
+                    if (spr[no] >= 0) {
+                        HuSprKill(spr[no]);
+                        spr[no] = -1;
+                    }
+                }
+                break;
+            case 16:
+                if (motion[1] >= 0) {
+                    func_8001C5B4_main(model, motion[1]);
+                }
+                w->cmd = 0;
+                break;
+            case 17:
+                if (motion[0] >= 0) {
+                    func_8001C624_main(model, HmfModelData[motion[0]].unk02, 0, 6, 0);
+                }
+                w->cmd = 0;
+                playing = 1;
+                break;
+            case 18:
+                cmd = -1;
+                break;
+            case 0:
+                break;
+        }
+        if (playing) {
+            if (D_800CCF58_main[HmfModelData[model].unk02].unk02 <= HmfModelData[model].unk40) {
+                func_8001C624_main(model, motion[3], 0, 30, 2);
+                playing = 0;
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            if (espr[i] >= 0 && speed[i] != 0) {
+                alpha[i] += speed[i];
+                if (speed[i] < 0) {
+                    if (alpha[i] <= target[i]) {
+                        alpha[i] = target[i];
+                        speed[i] = 0;
+                    }
+                } else {
+                    if (alpha[i] >= target[i]) {
+                        alpha[i] = target[i];
+                        speed[i] = 0;
+                    }
+                }
+                func_8000BBFC_main(espr[i], alpha[i]);
+                if (alpha[i] == 0) {
+                    func_8000BB94_main(espr[i]);
+                    if (flag[i]) {
+                        flag[i] = 0;
+                        if (espr[i] >= 0) {
+                            func_8000C184_main(espr[i]);
+                            espr[i] = -1;
+                        }
+                        if (spr[i] >= 0) {
+                            HuSprKill(spr[i]);
+                            spr[i] = -1;
+                        }
+                    }
+                }
+            }
+        }
+    } while (cmd >= 0);
+    for (i = 0; i < 4; i++) {
+        if (espr[i] >= 0) {
+            func_8000C184_main(espr[i]);
+        }
+        if (spr[i] >= 0) {
+            HuSprKill(spr[i]);
+        }
+    }
+    if (D_800D20B8_main[chr][1] != 0xFF) {
+        func_80033354_main(D_800D20B8_main[chr][1]);
+        func_80033354_main(D_800D5570_main[chr][1]);
+        D_800D20B8_main[chr][1] = 0xFF;
+    }
+    func_8001ACDC_main(model);
+    func_8001ACDC_main(link);
+    if (D_801198C0_msetup == link) {
+        D_801198C0_msetup = -1;
+    }
+    for (i = 0; i < 2; i++) {
+        if (motion[i] >= 0) {
+            func_8001ACDC_main(motion[i]);
+        }
+    }
+    func_8001ACDC_main(sprite);
+    w->cmd = 0;
+    while (1) {
+        HuPrcVSleep();
+    }
+}

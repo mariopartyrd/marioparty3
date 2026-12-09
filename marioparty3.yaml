@@ -2386,6 +2386,7 @@ segments:
     name: msetup
     exclusive_ram_id: minigame # ovl_78
     bss_size: 0x1D0
+    subalign: 16 # 506F20.c/508D50.c .rodata boundary is 16-aligned
     subsegments:
       - [0x501C00, c]
       - [0x506F20, c]
