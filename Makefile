@@ -300,6 +300,7 @@ build/src/2.0L/io/cartrominit.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/epirawdma.c.o: OPTFLAGS = -O2
 build/src/2.0L/os/rdbsend.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/contramread.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/contramwrite.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonbrk.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonmisc.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonsio.c.o: OPTFLAGS = -O2
