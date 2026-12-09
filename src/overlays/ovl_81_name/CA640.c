@@ -1,5 +1,10 @@
 #include "common.h"
 #include "ovl_81.h"
+extern s16 D_80102CA4_name_81;
+extern s16 D_80102CA8_name_81;
+extern s16 D_80102CAA_name_81[2];
+extern omObjData *D_80102CB0_name_81;
+extern omObjData *D_80102CB4_name_81;
 
 extern f32 D_80102D14_name_81;
 
@@ -80,7 +85,14 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102520_name_81
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102540_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E2870_name_81);
+void func_800E2870_name_81(void) {
+    D_80102CA4_name_81 = -1;
+    D_80102CA6_name_81 = 0;
+    D_80102CA8_name_81 = -1;
+    D_80102CAA_name_81[0] = D_80102CAA_name_81[1] = -1;
+    D_80102CB0_name_81 = NULL;
+    D_80102CB4_name_81 = NULL;
+}
 
 void func_800E28B0_name_81(void) {
     if (D_80102CA6_name_81 & 0x20) {
