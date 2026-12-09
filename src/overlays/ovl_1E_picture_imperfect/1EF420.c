@@ -1,17 +1,79 @@
 #include "common.h"
 #include "overlays/minigame.h"
+extern s32 D_800A178C_main[][6];
+extern s8 D_8010A028_picture_imperfect;
+extern s16 D_8010A018_picture_imperfect[][2];
+extern s16 D_8010A15C_picture_imperfect[];
+extern s16 D_8010A168_picture_imperfect[][5];
+extern s16 D_8010A190_picture_imperfect[][5];
+extern s16 D_8010A1B8_picture_imperfect[][5];
+extern s16 D_8010A1E0_picture_imperfect[][5];
+extern s16 D_8010A208_picture_imperfect[][5];
+extern s16 D_8010A230_picture_imperfect;
+extern s16 D_8010A232_picture_imperfect[];
+extern s16 D_8010A23C_picture_imperfect[];
+extern s16 D_8010A246_picture_imperfect[];
+extern s16 D_8010A250_picture_imperfect[];
+extern s16 D_8010A25A_picture_imperfect[];
+extern s16 D_8010A264_picture_imperfect;
+extern s16 D_8010A266_picture_imperfect;
+extern s16 D_8010A268_picture_imperfect;
+extern s16 D_8010A26A_picture_imperfect;
+extern s16 D_8010A26C_picture_imperfect;
+extern s16 D_8010A26E_picture_imperfect[];
+extern s16 D_8010A276_picture_imperfect[];
+extern s16 D_8010A27E_picture_imperfect[];
+extern s16 D_8010A286_picture_imperfect[];
+extern s16 D_8010A28E_picture_imperfect[];
+extern s16 D_8010A296_picture_imperfect[];
+extern s16 D_8010A29E_picture_imperfect[];
+void func_80107820_picture_imperfect(omObjData *obj);
+void func_8000BC48_main(u16, s32);
+
+#define PIM_GRP()                                                                                         \
+    func_80055024_main(D_8010A15C_picture_imperfect[D_8010A028_picture_imperfect] = HuSprGrpCreate(1, 0), \
+                       0, D_8010A230_picture_imperfect, 0);                                               \
+    HuSprAttrReset(D_8010A15C_picture_imperfect[D_8010A028_picture_imperfect], 0, 0xFFFF);                \
+    HuSprAttrSet(D_8010A15C_picture_imperfect[D_8010A028_picture_imperfect], 0, 0x5000);                  \
+    func_80054904_main(D_8010A15C_picture_imperfect[D_8010A028_picture_imperfect], 0,                     \
+                       D_8010A018_picture_imperfect[D_8010A028_picture_imperfect][0],                     \
+                       D_8010A018_picture_imperfect[D_8010A028_picture_imperfect][1]);                    \
+    HuSprPriSet(D_8010A15C_picture_imperfect[D_8010A028_picture_imperfect], 0, 0xFFFF)
+
+#define PIM_ESPR(tbl, src)                                                             \
+    tbl[D_8010A028_picture_imperfect][i] = InitEspriteSlot(src[i], 0, 1);              \
+    func_8000BBD4_main(tbl[D_8010A028_picture_imperfect][i],                           \
+                       D_8010A018_picture_imperfect[D_8010A028_picture_imperfect][0],  \
+                       D_8010A018_picture_imperfect[D_8010A028_picture_imperfect][1]); \
+    func_8000BC48_main(tbl[D_8010A028_picture_imperfect][i], 0x5000);                  \
+    func_8000BCC8_main(tbl[D_8010A028_picture_imperfect][i], 0xFFF0);                  \
+    func_8000BB94_main(tbl[D_8010A028_picture_imperfect][i])
+
+#define PIM_ONE(tbl, src)                                                              \
+    tbl[D_8010A028_picture_imperfect] = InitEspriteSlot(src, 0, 1);                    \
+    func_8000BBD4_main(tbl[D_8010A028_picture_imperfect],                              \
+                       D_8010A018_picture_imperfect[D_8010A028_picture_imperfect][0],  \
+                       D_8010A018_picture_imperfect[D_8010A028_picture_imperfect][1]); \
+    func_8000BC48_main(tbl[D_8010A028_picture_imperfect], 0x1000);                     \
+    func_8000BCC8_main(tbl[D_8010A028_picture_imperfect], 0xF);                        \
+    func_8000BB94_main(tbl[D_8010A028_picture_imperfect])
 
 typedef struct PictureImperfectWork {
-    /* 0x00 */ char unk00[3];
+    /* 0x00 */ s8 unk0;
+    /* 0x01 */ s8 unk1;
+    /* 0x02 */ s8 unk2;
     /* 0x03 */ s8 unk3;
     /* 0x04 */ s8 unk4;
     /* 0x05 */ s8 unk5;
     /* 0x06 */ s8 unk6;
     /* 0x07 */ s8 unk7;
-    /* 0x08 */ char unk08[8];
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ f32 unkC;
     /* 0x10 */ f32 unk10;
     /* 0x14 */ f32 unk14;
-} PictureImperfectWork;
+    /* 0x18 */ s16 unk18;
+} PictureImperfectWork; // Size 0x1C
 
 extern u8 D_800D6A90_main;
 extern f32 D_800EB748_minigame;
@@ -108,7 +170,115 @@ void func_80105EF4_picture_imperfect(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80106154_picture_imperfect);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_8010629C_picture_imperfect);
+void func_8010629C_picture_imperfect(omObjData *obj) {
+    func_800E1BA8_minigame_ObjData *data;
+    PictureImperfectWork *w;
+    s8 chr;
+    s32 a;
+    s32 b;
+    s16 v;
+    s32 i;
+
+    chr = GwPlayer[D_8010A028_picture_imperfect].chr;
+    a = D_800A178C_main[chr][0];
+    b = D_800A178C_main[chr][1];
+    func_800E19F0_minigame(1);
+    func_800E1BA8_minigame(obj, a, b, D_8010A028_picture_imperfect, 0x2A9, 0x2B9);
+    data = obj->data;
+    data->unk158 = (s32)HuMemAllocTag(0x1C, 0x7918);
+    memset((void *)data->unk158, 0, 0x1C);
+    w = (PictureImperfectWork *)data->unk158;
+    obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    obj->trans.x = 0.0f;
+    obj->trans.y = -8.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, 0.0f);
+    Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
+    w->unk10 = 272.0f;
+    obj->model[2] = func_8000B108_main(0x3F0000, 0x2B9);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, w->unk10, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[2], 1.2f, 1.2f, 1.2f);
+    obj->model[3] = func_8000B108_main(8, 0x88D);
+    switch (D_8010A028_picture_imperfect) {
+        case 0:
+        default:
+            v = 1;
+            break;
+        case 1:
+            v = 2;
+            break;
+        case 2:
+            v = 4;
+            break;
+        case 3:
+            v = 8;
+            break;
+    }
+    func_8001C8A8_main(obj->model[0], v);
+    func_8001C8A8_main(obj->model[1], v);
+    func_8001C8A8_main(obj->model[2], v);
+    func_8001C8A8_main(obj->model[3], v);
+    func_800E149C_minigame(obj, 0, 2);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 19);
+    func_800E5A00_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 1, 120);
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x36), 1, 120);
+    func_800E5690_minigame(obj, 0);
+    obj->func = func_80107820_picture_imperfect;
+    w->unk0 = 0;
+    w->unk1 = 0;
+    w->unk2 = 0;
+    w->unk8 = 0;
+    w->unk3 = 0;
+    w->unk4 = 0;
+    w->unkA = 0xFF;
+    w->unkC = 1.0f;
+    w->unk14 = 0.0f;
+    w->unk5 = 0;
+    w->unk6 = 0;
+    w->unk7 = 0;
+    w->unk18 = ((rand8() * 15) >> 7) + 30;
+    switch (D_8010A150_picture_imperfect) {
+        case 0:
+            PIM_GRP();
+            for (i = 0; i < 5; i++) {
+                PIM_ESPR(D_8010A168_picture_imperfect, D_8010A232_picture_imperfect);
+                PIM_ESPR(D_8010A190_picture_imperfect, D_8010A23C_picture_imperfect);
+                PIM_ESPR(D_8010A1B8_picture_imperfect, D_8010A246_picture_imperfect);
+                PIM_ESPR(D_8010A1E0_picture_imperfect, D_8010A250_picture_imperfect);
+                PIM_ESPR(D_8010A208_picture_imperfect, D_8010A25A_picture_imperfect);
+            }
+            break;
+        case 1:
+            PIM_GRP();
+            for (i = 0; i < 5; i++) {
+                PIM_ESPR(D_8010A168_picture_imperfect, D_8010A232_picture_imperfect);
+                PIM_ESPR(D_8010A190_picture_imperfect, D_8010A23C_picture_imperfect);
+                PIM_ESPR(D_8010A1B8_picture_imperfect, D_8010A246_picture_imperfect);
+                PIM_ESPR(D_8010A1E0_picture_imperfect, D_8010A250_picture_imperfect);
+            }
+            break;
+        case 2:
+        default:
+            PIM_GRP();
+            for (i = 0; i < 5; i++) {
+                PIM_ESPR(D_8010A168_picture_imperfect, D_8010A232_picture_imperfect);
+                PIM_ESPR(D_8010A190_picture_imperfect, D_8010A23C_picture_imperfect);
+                PIM_ESPR(D_8010A1B8_picture_imperfect, D_8010A246_picture_imperfect);
+            }
+            break;
+    }
+    PIM_ONE(D_8010A26E_picture_imperfect, D_8010A264_picture_imperfect);
+    PIM_ONE(D_8010A276_picture_imperfect, D_8010A266_picture_imperfect);
+    PIM_ONE(D_8010A27E_picture_imperfect, D_8010A266_picture_imperfect);
+    PIM_ONE(D_8010A286_picture_imperfect, D_8010A268_picture_imperfect);
+    PIM_ONE(D_8010A28E_picture_imperfect, D_8010A26A_picture_imperfect);
+    PIM_ONE(D_8010A296_picture_imperfect, D_8010A26A_picture_imperfect);
+    PIM_ONE(D_8010A29E_picture_imperfect, D_8010A26C_picture_imperfect);
+    D_8010A028_picture_imperfect++;
+}
 
 void func_80107820_picture_imperfect(omObjData *obj) {
     func_800E1BA8_minigame_ObjData *p = obj->data;
