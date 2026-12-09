@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u16 D_8010C758_end_of_the_line;
 extern u16 D_8010C75A_end_of_the_line;
 extern s16 D_8010C7D0_end_of_the_line;
@@ -44,7 +45,293 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801069D8_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80106CDC_end_of_the_line);
+typedef struct EotlMainWork {
+    /* 0x00 */ u16 se[6];
+    /* 0x0C */ u16 sprA[2];
+    /* 0x10 */ u16 sprB[4];
+    /* 0x18 */ f32 z[2][2];
+} EotlMainWork;
+
+typedef struct EotlPlayerWork {
+    /* 0x00 */ u16 index;
+    /* 0x02 */ char unk02[0xA];
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ char unk10[6];
+    /* 0x16 */ u16 unk16;
+    /* 0x18 */ s16 mode;
+    /* 0x1A */ char unk1A[0xA];
+    /* 0x24 */ Vec pos;
+    /* 0x30 */ Vec rot;
+    /* 0x3C */ Vec pos2;
+    /* 0x48 */ Vec rot2;
+    /* 0x54 */ f32 unk54;
+    /* 0x58 */ char unk58[6];
+    /* 0x5E */ u16 spr[4];
+    /* 0x66 */ char unk66[2];
+    /* 0x68 */ f32 unk68;
+    /* 0x6C */ f32 unk6C;
+    /* 0x70 */ char unk70[0x16];
+    /* 0x86 */ s16 se;
+    /* 0x88 */ s16 unk88;
+} EotlPlayerWork;
+
+extern f32 D_8010C5CC_end_of_the_line;
+extern f32 D_8010C5D0_end_of_the_line[];
+void func_801069D8_end_of_the_line(omObjData *);
+
+void func_80106CDC_end_of_the_line(omObjData *arg0, omObjData *arg1, s16 arg2) {
+    EotlPlayerWork *work;
+    EotlMainWork *main;
+    u16 idx;
+    s32 i;
+
+    work = arg1->data;
+    idx = work->index;
+    main = arg0->data;
+    func_8001C258_main(arg0->model[idx * 2], 4, 4);
+    func_8001C258_main(arg0->model[idx * 2 + 1], 4, 4);
+    func_8001C258_main(arg0->model[idx + 4], 4, 4);
+    func_8001C258_main(arg0->model[idx + 12], 4, 4);
+    func_8001C258_main(arg0->model[idx + 14], 4, 4);
+    func_8001C258_main(arg0->model[idx + 16], 4, 4);
+    func_8001C258_main(arg0->model[idx + 18], 4, 4);
+    for (i = 0; i < 5; i++) {
+        func_8001C258_main(arg0->model[i * 2 + 20 + idx], 4, 4);
+    }
+    func_8001C258_main(arg0->model[idx * 3 + 6], 4, 4);
+    func_8001C258_main(arg0->model[idx * 3 + 7], 4, 4);
+    func_8001C258_main(arg0->model[idx * 3 + 8], 4, 4);
+    func_8001C258_main(arg1->model[0], 4, 4);
+    func_8001C258_main(arg1->model[1], 4, 4);
+    func_8001C258_main(arg1->model[2], 4, 4);
+    func_8001C258_main(arg1->model[3], 4, 4);
+    func_8001C258_main(arg1->model[4], 4, 4);
+    func_8001C258_main(arg1->model[5], 4, 4);
+    func_8000BB94_main(main->se[idx]);
+    func_8000BB94_main(work->spr[0]);
+    func_8000BB94_main(work->spr[1]);
+    func_8000BB94_main(work->spr[2]);
+    func_8000BB94_main(work->spr[3]);
+    HmfLightDirSet(1, 3.0f, 89.0f, 80.0f);
+    work->mode = arg2;
+    work->unk88 = 0x48;
+    switch (arg2) {
+        case 0:
+            HmfLightDirSet(1, 44.0f, 82.0f, -74.0f);
+            func_8001C258_main(arg0->model[idx + 16], 4, 0);
+            func_8001C258_main(arg1->model[0], 4, 0);
+            func_8001C258_main(arg1->model[1], 4, 0);
+            func_8001C258_main(arg1->model[2], 4, 0);
+            omSetTra(arg1, 0.0f, 0.0f, 2000.0f);
+            omSetRot(arg1, 0.0f, 180.0f, 0.0f);
+            work->pos.x = 0.0f;
+            work->pos.y = 0.0f;
+            work->pos.z = arg1->trans.z + 237.5f + 105.0f + 50.0f;
+            work->rot.x = 0.0f;
+            work->rot.y = 180.0f;
+            work->rot.z = 0.0f;
+            Hu3DModelPosSet(arg1->model[1], work->pos.x, work->pos.y, work->pos.z);
+            Hu3DModelRotSet(arg1->model[1], work->rot.x, work->rot.y, work->rot.z);
+            work->pos2.x = 0.0f;
+            work->pos2.y = 0.0f;
+            work->pos2.z = 0.0f;
+            work->rot2.x = 0.0f;
+            work->rot2.y = 180.0f;
+            work->rot2.z = 0.0f;
+            Hu3DModelPosSet(arg1->model[2], work->pos2.x, work->pos2.y, work->pos2.z);
+            Hu3DModelRotSet(arg1->model[2], work->rot2.x, work->rot2.y, work->rot2.z);
+            func_8000BB54_main(main->se[idx]);
+            for (i = 0; i < 5; i++) {
+                func_8001C258_main(arg0->model[i * 2 + 20 + idx], 4, 0);
+            }
+            func_8001C258_main(arg0->model[idx + 18], 4, 0);
+            Hu3DModelPosSet(arg0->model[idx + 18], -1000.0f, 4000.0f, 0.0f);
+            Hu3DModelScaleSet(arg0->model[idx + 18], 4.5f, 4.5f, 4.5f);
+            break;
+        case 1:
+            func_8001C258_main(arg0->model[idx * 2], 4, 0);
+            func_8001C258_main(arg0->model[idx + 4], 4, 0);
+            func_8001C258_main(arg0->model[idx * 3 + 6 + work->unk16], 4, 0);
+            Hu3DModelPosSet(arg0->model[idx * 2], 0.0f, 0.0f, 0.0f);
+            Hu3DModelPosSet(arg0->model[idx + 4], 0.0f, 0.0f, -3300.0f);
+            Hu3DModelPosSet(arg0->model[idx * 3 + 6 + work->unk16], 0.0f, 0.0f, -3150.0f);
+            func_8001C258_main(arg1->model[0], 4, 0);
+            func_8001C258_main(arg1->model[1], 4, 0);
+            func_8001C258_main(arg1->model[2], 4, 0);
+            omSetTra(arg1, 0.0f, 0.0f, 0.0f);
+            omSetRot(arg1, 0.0f, 180.0f, 0.0f);
+            work->pos.x = 0.0f;
+            work->pos.y = 0.0f;
+            work->pos.z = 292.5f;
+            work->rot.x = 0.0f;
+            work->rot.y = 180.0f;
+            work->rot.z = 0.0f;
+            work->pos2.y = 0.0f;
+            Hu3DModelPosSet(arg1->model[1], work->pos.x, work->pos.y, work->pos.z);
+            Hu3DModelRotSet(arg1->model[1], work->rot.x, work->rot.y, work->rot.z);
+            Hu3DModelPosSet(arg1->model[2], work->pos.x - sindf(work->rot.y) * 20.0f, work->pos2.y + 100.0f,
+                            work->pos.z - cosdf(work->rot.y) * 20.0f);
+            Hu3DModelRotSet(arg1->model[2], 0.0f, 180.0f, 0.0f);
+            Hu3DModelPosSet(arg1->model[4], work->pos.x - sindf(work->rot.y) * 20.0f, work->pos2.y + 100.0f,
+                            work->pos.z - cosdf(work->rot.y) * 20.0f);
+            func_8001C258_main(arg1->model[4], 4, 0);
+            func_8000BB54_main(main->se[idx]);
+            func_8000BBD4_main(main->se[work->index], D_8010C5D0_end_of_the_line[work->index] + D_8010C5CC_end_of_the_line, 120);
+            if (D_8010C75A_end_of_the_line == 0 && D_8010C758_end_of_the_line == 0) {
+                work->speed = 40.0f;
+                work->unk88 = 0x48;
+            } else {
+                work->speed = 0.0f;
+                work->unk88 = 0;
+            }
+            work->unk68 = 0.0f;
+            if (work->se != -1) {
+                func_80007D2C_main(work->se, 0x16);
+            }
+            break;
+        case 2:
+            func_8001C258_main(arg0->model[idx + 14], 4, 0);
+            Hu3DModelPosSet(arg0->model[idx + 14], 0.0f, 0.0f, -1650.0f);
+            omSetTra(arg1, 0.0f, 0.0f, 0.0f);
+            omSetRot(arg1, 0.0f, 180.0f, 0.0f);
+            Hu3DModelPosSet(arg1->model[2], arg1->trans.x, arg1->trans.y + 100.0f, arg1->trans.z + 20.0f);
+            Hu3DModelRotSet(arg1->model[2], 0.0f, 180.0f, 0.0f);
+            if (D_8010C758_end_of_the_line == 0) {
+                work->speed = 40.0f;
+                work->unk88 = 0x48;
+            } else {
+                work->speed = 0.0f;
+                work->unk88 = 0;
+            }
+            break;
+        case 3:
+            work->unk88 = 0;
+            work->unk54 = 345.0f;
+            func_8001C258_main(arg1->model[0], 4, 0);
+            func_8001C258_main(arg1->model[1], 4, 0);
+            func_8001C258_main(arg1->model[2], 4, 0);
+            for (i = 0; i < 5; i++) {
+                func_8001C258_main(arg0->model[i * 2 + 20 + idx], 4, 0);
+            }
+            func_8001C258_main(arg0->model[idx + 12], 4, 0);
+            Hu3DModelPosSet(arg0->model[idx + 12], 0.0f, 0.0f, 0.0f);
+            func_8001C258_main(arg0->model[idx + 18], 4, 0);
+            Hu3DModelPosSet(arg0->model[idx + 18], 1000.0f, 2500.0f, 900.0f);
+            Hu3DModelScaleSet(arg0->model[idx + 18], 5.0f, 5.0f, 5.0f);
+            omSetTra(arg1, -500.0f, -sindf(work->unk54) * 447.5f, -500.0f);
+            omSetRot(arg1, work->unk54, 0.0f, 0.0f);
+            work->pos.x = -500.0f;
+            work->pos.y = -sindf(work->unk54) * 105.0f;
+            work->pos.z = -792.5f;
+            work->rot.x = work->unk54;
+            work->rot.y = 0.0f;
+            work->rot.z = 0.0f;
+            Hu3DModelPosSet(arg1->model[1], work->pos.x, work->pos.y, work->pos.z);
+            Hu3DModelRotSet(arg1->model[1], work->rot.x, work->rot.y, work->rot.z);
+            Hu3DModelPosSet(arg1->model[2], work->pos.x - sindf(work->rot.y) * 20.0f, -sindf(work->unk54) * 85.0f + 100.0f,
+                            work->pos.z - cosdf(work->rot.y) * 20.0f);
+            Hu3DModelRotSet(arg1->model[2], 0.0f, 180.0f, 0.0f);
+            func_8000BB54_main(main->se[idx]);
+            func_8000BBD4_main(main->se[work->index], D_8010C5D0_end_of_the_line[work->index] + D_8010C5CC_end_of_the_line, 120);
+            work->speed = 48.0f;
+            break;
+        case 4:
+            func_8001C258_main(arg1->model[0], 4, 0);
+            func_8001C258_main(arg1->model[1], 4, 0);
+            func_8001C258_main(arg1->model[2], 4, 0);
+            omSetTra(arg1, 0.0f, 0.0f, 950.0f);
+            omSetRot(arg1, 0.0f, 180.0f, 0.0f);
+            work->pos.x = 0.0f;
+            work->pos.y = 0.0f;
+            work->pos.z = 1242.5f;
+            work->rot.x = 0.0f;
+            work->rot.y = 180.0f;
+            work->rot.z = 0.0f;
+            Hu3DModelPosSet(arg1->model[1], work->pos.x, work->pos.y, work->pos.z);
+            Hu3DModelRotSet(arg1->model[1], work->rot.x, work->rot.y, work->rot.z);
+            Hu3DModelPosSet(arg1->model[2], work->pos.x - sindf(work->rot.y) * 20.0f, work->pos.y + 100.0f,
+                            work->pos.z - cosdf(work->rot.y) * 20.0f);
+            Hu3DModelRotSet(arg1->model[2], 0.0f, 180.0f, 0.0f);
+            Hu3DModelPosSet(arg1->model[4], work->pos.x - sindf(work->rot.y) * 20.0f, work->pos.y + 100.0f,
+                            work->pos.z - cosdf(work->rot.y) * 20.0f);
+            func_8001C258_main(arg1->model[4], 4, 0);
+            func_8000BB54_main(main->sprA[idx]);
+            if (idx == 0) {
+                func_8000BBD4_main(main->sprA[0], 0, 120);
+            } else {
+                func_8000BBD4_main(main->sprA[idx], 320, 120);
+            }
+            work->unk88 = 0x48;
+            if (work->se != -1) {
+                func_80007D2C_main(work->se, 0x16);
+            }
+            break;
+        case 5:
+            func_8001C258_main(arg0->model[idx * 2], 4, 0);
+            func_8001C258_main(arg0->model[idx * 2 + 1], 4, 0);
+            main->z[idx][0] = 1650.0f;
+            main->z[idx][1] = -1650.0f;
+            Hu3DModelPosSet(arg0->model[idx * 2], 0.0f, 0.0f, main->z[idx][0]);
+            Hu3DModelPosSet(arg0->model[idx * 2 + 1], 0.0f, 0.0f, main->z[idx][1]);
+            func_8001C258_main(arg1->model[0], 4, 0);
+            func_8001C258_main(arg1->model[1], 4, 0);
+            func_8001C258_main(arg1->model[2], 4, 0);
+            omSetTra(arg1, 0.0f, 0.0f, 0.0f);
+            omSetRot(arg1, 0.0f, 180.0f, 0.0f);
+            work->pos.x = 0.0f;
+            work->pos.y = 0.0f;
+            work->pos.z = 292.5f;
+            work->rot.x = 0.0f;
+            work->rot.y = 180.0f;
+            work->rot.z = 0.0f;
+            Hu3DModelPosSet(arg1->model[1], work->pos.x, work->pos.y, work->pos.z);
+            Hu3DModelRotSet(arg1->model[1], work->rot.x, work->rot.y, work->rot.z);
+            work->pos2.x = work->pos.x - sindf(work->rot.y) * 20.0f;
+            work->pos2.y = work->pos.y + 700.0f + 100.0f;
+            work->pos2.z = work->pos.z - cosdf(work->rot.y) * 20.0f;
+            work->rot2.x = 0.0f;
+            work->rot2.y = 180.0f;
+            work->rot2.z = 0.0f;
+            Hu3DModelPosSet(arg1->model[2], work->pos2.x, work->pos2.y, work->pos2.z);
+            Hu3DModelRotSet(arg1->model[2], work->rot2.x, work->rot2.y, work->rot2.z);
+            func_8001C258_main(arg1->model[4], 4, 0);
+            Hu3DModelPosSet(arg1->model[4], work->pos2.x, 100.0f, work->pos2.z);
+            work->unk6C = 0.1f;
+            func_8000BB54_main(main->se[idx]);
+            D_8010C738_end_of_the_line->func = func_801069D8_end_of_the_line;
+            break;
+        case 6:
+            func_8001C258_main(arg1->model[0], 4, 0);
+            func_8001C258_main(arg1->model[1], 4, 0);
+            func_8001C258_main(arg1->model[2], 4, 0);
+            omSetTra(arg1, 0.0f, 0.0f, 950.0f);
+            omSetRot(arg1, 0.0f, 180.0f, 0.0f);
+            work->pos.x = 0.0f;
+            work->pos.y = 0.0f;
+            work->pos.z = 1242.5f;
+            work->rot.x = 0.0f;
+            work->rot.y = 180.0f;
+            work->rot.z = 0.0f;
+            Hu3DModelPosSet(arg1->model[1], work->pos.x, work->pos.y, work->pos.z);
+            Hu3DModelRotSet(arg1->model[1], work->rot.x, work->rot.y, work->rot.z);
+            Hu3DModelPosSet(arg1->model[2], work->pos.x - sindf(work->rot.y) * 20.0f, work->pos.y + 100.0f,
+                            work->pos.z - cosdf(work->rot.y) * 20.0f);
+            Hu3DModelRotSet(arg1->model[2], 0.0f, 180.0f, 0.0f);
+            Hu3DModelPosSet(arg1->model[4], work->pos.x - sindf(work->rot.y) * 20.0f, work->pos.y + 100.0f,
+                            work->pos.z - cosdf(work->rot.y) * 20.0f);
+            func_8001C258_main(arg1->model[4], 4, 0);
+            func_8000BB54_main(main->sprB[idx]);
+            if (idx == 0) {
+                func_8000BBD4_main(main->sprA[0], 0, 120);
+            } else {
+                func_8000BBD4_main(main->sprA[idx], 320, 120);
+            }
+            break;
+    }
+    if (work->se != -1) {
+        func_8004AAD0_main(work->se, work->unk88);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80107F0C_end_of_the_line);
 
