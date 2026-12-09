@@ -272,7 +272,171 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_8010991C_board
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_8010992C_boardresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80107964_boardresult2);
+#include "game/board.h"
+typedef struct BoardResult2Arr6 {
+    s32 v[6];
+} BoardResult2Arr6;
+typedef struct BoardResult2Arr13 {
+    s32 v[13];
+} BoardResult2Arr13;
+typedef struct BoardResult2Ani {
+    s16 v[7];
+} BoardResult2Ani;
+extern BoardResult2Arr4 D_801098B4_boardresult2;
+extern BoardResult2Arr6 D_801098C4_boardresult2;
+extern BoardResult2Arr8 D_801098DC_boardresult2;
+extern BoardResult2Arr8 D_801098FC_boardresult2;
+extern BoardResult2Arr4 D_8010991C_boardresult2;
+extern BoardResult2Arr13 D_8010992C_boardresult2;
+extern UnkMBGuideData *D_801099C8_boardresult2;
+extern BoardResultSprites *D_801099CC_boardresult2;
+extern BoardResultSprites *D_801099D0_boardresult2;
+extern BoardResultSprites *D_801099D4_boardresult2;
+extern BoardResultSprites *D_801099D8_boardresult2[4];
+extern BoardResultSprites *D_801099E8_boardresult2;
+extern BoardResultSprites *D_801099EC_boardresult2;
+extern BoardResultSprites *D_801099F0_boardresult2;
+extern BoardResultSprites *D_801099F4_boardresult2;
+extern BoardResult2Ani D_80109A38_boardresult2;
+UnkMBGuideData *func_800E4B64_name_81(u32 *, s32);
+void func_800E4EAC_name_81(UnkMBGuideData *, s16, s16);
+s16 func_80105C68_boardresult2(s32);
+
+void func_80107964_boardresult2(void) {
+    BoardResult2Arr4 names;
+    BoardResult2Arr6 boards;
+    BoardResult2Arr8 chars;
+    BoardResult2Arr8 chars2;
+    BoardResult2Arr4 lengths;
+    BoardResult2Arr13 nums;
+    void *data;
+    s32 i;
+
+    names = D_801098B4_boardresult2;
+    boards = D_801098C4_boardresult2;
+    chars = D_801098DC_boardresult2;
+    chars2 = D_801098FC_boardresult2;
+    lengths = D_8010991C_boardresult2;
+    nums = D_8010992C_boardresult2;
+    D_801099CC_boardresult2 = func_800F4528_name_81(1, 0);
+    data = DataRead(boards.v[GwSystem.current_board_index]);
+    D_801099CC_boardresult2->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_801099CC_boardresult2->group, 0, D_801099CC_boardresult2->sprites[0], 0);
+    HuSprPriSet(D_801099CC_boardresult2->group, 0, 0x6E);
+    HuSprAttrSet(D_801099CC_boardresult2->group, 0, 0x4000);
+    func_80054904_main(D_801099CC_boardresult2->group, 0, 0x4A, 0x27);
+    D_801099D0_boardresult2 = func_800F4528_name_81(2, 0);
+    data = DataRead(0x13004B);
+    D_801099D0_boardresult2->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_801099D0_boardresult2->group, 0, D_801099D0_boardresult2->sprites[0], 0);
+    HuSprPriSet(D_801099D0_boardresult2->group, 0, 0x64);
+    HuSprAttrSet(D_801099D0_boardresult2->group, 0, 0x4000);
+    func_80054904_main(D_801099D0_boardresult2->group, 0, 0xD2, 0x1C);
+    if (GwSystem.playMode & 4) {
+        data = DataRead(0x13007C);
+    } else {
+        data = DataRead(lengths.v[GwSystem.current_game_length]);
+    }
+    D_801099D0_boardresult2->sprites[1] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_801099D0_boardresult2->group, 1, D_801099D0_boardresult2->sprites[1], 0);
+    HuSprPriSet(D_801099D0_boardresult2->group, 1, 0x63);
+    HuSprAttrSet(D_801099D0_boardresult2->group, 1, 0x4000);
+    func_80054904_main(D_801099D0_boardresult2->group, 1, 0xD2, 0x1C);
+    D_801099D4_boardresult2 = func_800F4528_name_81(1, 0);
+    data = DataRead(0x13004C);
+    D_801099D4_boardresult2->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_801099D4_boardresult2->group, 0, D_801099D4_boardresult2->sprites[0], 0);
+    HuSprPriSet(D_801099D4_boardresult2->group, 0, 0x63);
+    HuSprAttrSet(D_801099D4_boardresult2->group, 0, 0x4000);
+    func_80054904_main(D_801099D4_boardresult2->group, 0, 0xDA, 0x33);
+    for (i = 0; i < 4; i++) {
+        D_801099D8_boardresult2[i] = func_800F4528_name_81(10, 2);
+        data = DataRead(names.v[i]);
+        D_801099D8_boardresult2[i]->sprites[1] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_801099D8_boardresult2[i]->group, 1, D_801099D8_boardresult2[i]->sprites[1], 0);
+        HuSprPriSet(D_801099D8_boardresult2[i]->group, 1, 0x62);
+        HuSprAttrSet(D_801099D8_boardresult2[i]->group, 1, 0x4000);
+        func_80054904_main(D_801099D8_boardresult2[i]->group, 1, 0xAC, 0);
+        data = DataRead(chars.v[GwPlayer[kakusiMasuItemHis[i]].chr]);
+        D_801099D8_boardresult2[i]->sprites[2] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_801099D8_boardresult2[i]->group, 2, D_801099D8_boardresult2[i]->sprites[2], 0);
+        HuSprPriSet(D_801099D8_boardresult2[i]->group, 2, 0x61);
+        HuSprAttrSet(D_801099D8_boardresult2[i]->group, 2, 0x4000);
+        func_80054904_main(D_801099D8_boardresult2[i]->group, 2, 0x24, 1);
+        data = DataRead(chars2.v[GwPlayer[kakusiMasuItemHis[i]].chr]);
+        D_801099D8_boardresult2[i]->sprites[3] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_801099D8_boardresult2[i]->group, 3, D_801099D8_boardresult2[i]->sprites[3], 0);
+        HuSprPriSet(D_801099D8_boardresult2[i]->group, 3, 0x60);
+        HuSprAttrSet(D_801099D8_boardresult2[i]->group, 3, 0x4000);
+        func_80054904_main(D_801099D8_boardresult2[i]->group, 3, 0x4D, 1);
+    }
+    for (i = 0; i < 4; i++) {
+        func_80054904_main(D_801099D8_boardresult2[i]->group, 0, 0, i * 22 + 0x49);
+    }
+    D_801099E8_boardresult2 = func_800F4528_name_81(2, 0);
+    for (i = 0; i < 2; i++) {
+        data = DataRead(0x13002E);
+        D_801099E8_boardresult2->sprites[i] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_801099E8_boardresult2->group, i, D_801099E8_boardresult2->sprites[i], 0);
+        HuSprPriSet(D_801099E8_boardresult2->group, i, 0x5A);
+        HuSprAttrSet(D_801099E8_boardresult2->group, i, 0x4000);
+        func_80054904_main(D_801099E8_boardresult2->group, i, i * 154 + 0x85, 0xA1);
+    }
+    HuSprAttrSet(D_801099E8_boardresult2->group, 0, 1);
+    D_801099EC_boardresult2 = func_800F4528_name_81(13, 0);
+    for (i = 0; i < 13; i++) {
+        data = DataRead(nums.v[i]);
+        D_801099EC_boardresult2->sprites[i] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_801099EC_boardresult2->group, i, D_801099EC_boardresult2->sprites[i], 0);
+        HuSprPriSet(D_801099EC_boardresult2->group, i, 0x50);
+        HuSprAttrSet(D_801099EC_boardresult2->group, i, 0xC000);
+    }
+    D_801099F0_boardresult2 = func_800F4528_name_81(64, 0);
+    data = DataRead(0x130077);
+    D_801099F0_boardresult2->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x130078);
+    D_801099F0_boardresult2->sprites[1] = func_80055810_main(data);
+    DataClose(data);
+    for (i = 0; i < 64; i++) {
+        func_80055024_main(D_801099F0_boardresult2->group, i, D_801099F0_boardresult2->sprites[0], 0);
+        HuSprPriSet(D_801099F0_boardresult2->group, i, 0x46);
+        HuSprAttrSet(D_801099F0_boardresult2->group, i, 0xC000);
+    }
+    D_801099F4_boardresult2 = func_800F4528_name_81(1, 0);
+    data = DataRead(0x130076);
+    D_801099F4_boardresult2->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_801099F4_boardresult2->group, 0, D_801099F4_boardresult2->sprites[0], 0);
+    HuSprPriSet(D_801099F4_boardresult2->group, 0, 0x3C);
+    HuSprAttrSet(D_801099F4_boardresult2->group, 0, 0x4000);
+    D_801099C8_boardresult2 = func_800E4B64_name_81(0, 8);
+    func_800E4EAC_name_81(D_801099C8_boardresult2, 0x69, 8);
+    HuVecCopyXYZ(&D_801099C8_boardresult2->obj->scale, 0.1f, 0.1f, 0.1f);
+    func_8005BB18_main(D_801099C8_boardresult2->amount, 1.0f, 1.0f);
+    func_8005B63C_main(D_801099C8_boardresult2->amount, 0x4000, 0x4000);
+    func_8005C060_main(D_801099C8_boardresult2->amount, 2, 0xFF, 0x60, 0x60);
+    func_8005C060_main(D_801099C8_boardresult2->amount, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(D_801099C8_boardresult2->amount, 6, 0x40, 0xFF, 0xFF);
+    func_800E4EAC_name_81(D_801099C8_boardresult2, 0x71, 8);
+    D_80109A38_boardresult2.v[0] = func_80105A8C_boardresult2(*D_801099C8_boardresult2->obj->omObj1->model, 0xA007E, "c204n_0_DEF");
+    D_80109A38_boardresult2.v[1] = func_80105C68_boardresult2(0xA007F);
+    D_80109A38_boardresult2.v[2] = func_80105C68_boardresult2(0xA0080);
+    D_80109A38_boardresult2.v[3] = func_80105C68_boardresult2(0xA0081);
+    D_80109A38_boardresult2.v[4] = func_80105C68_boardresult2(0xA0082);
+    D_80109A38_boardresult2.v[5] = func_80105C68_boardresult2(0xA0083);
+    D_80109A38_boardresult2.v[6] = func_80105C68_boardresult2(0xA0084);
+    func_80105B98_boardresult2(*D_801099C8_boardresult2->obj->omObj1->model, D_80109A38_boardresult2.v[0]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108548_boardresult2);
 
