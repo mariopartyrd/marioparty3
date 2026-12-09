@@ -2735,7 +2735,64 @@ f32 func_8002E78C_main(UnkAnimKeys *keys, UnkAnimTrack *track, f32 time) {
     return (values[i] - values[j]) / dt * (time - times[j]) + values[j];
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002E8E8_main);
+typedef struct UnkMotKey {
+    /* 0x00 */ f32 v;
+    /* 0x04 */ f32 t0;
+    /* 0x08 */ f32 t1;
+} UnkMotKey;
+
+const f64 D_800A6CD0_main = 1.0;
+const f64 D_800A6CD8_main = 3.0;
+
+f32 func_8002E8E8_main(UnkAnimKeys *data, UnkAnimTrack *track, f32 frame) {
+    UnkMotKey *keys;
+    UnkMotKey *p0;
+    UnkMotKey *p1;
+    s16 *frames;
+    s32 i;
+    s32 n;
+    s16 *fp;
+    s32 f0;
+    s32 f1;
+    f32 t;
+    f32 inv;
+    f32 inv2;
+    f32 t2;
+    f32 a;
+    f32 b;
+    f32 h;
+    f32 g;
+
+    keys = (UnkMotKey *)&data->values[track->valueIdx];
+    if (frame == 0.0f || track->count == 1) {
+        return keys->v;
+    }
+    frames = &data->times[track->timeIdx];
+    n = track->count;
+    for (i = 0, fp = frames; i < n; i++) {
+        if (frame < *fp++) {
+            break;
+        }
+    }
+    if (i == n) {
+        return keys[track->count - 1].v;
+    }
+    p1 = &keys[i];
+    f1 = frames[i];
+    i--;
+    p0 = &keys[i];
+    f0 = frames[i];
+    t = frame - f0;
+    inv = D_800A6CD0_main / (f1 - f0);
+    inv2 = inv * inv;
+    t2 = t * t;
+    a = t2 * inv;
+    b = t2 * t * inv2;
+    h = 2.0 * b * inv;
+    g = t2 * D_800A6CD8_main * inv2;
+    return (h - g + 1.0f) * p0->v + (-h + g) * p1->v + (b - a - a + t) * p0->t0 + (b - a) * p0->t1;
+}
+
 
 void func_8002EAC0_main(HmfData *hmf, f32 time, f32 t) {
     UnkAnimKeys *keys = (UnkAnimKeys *)hmf->unk90;
