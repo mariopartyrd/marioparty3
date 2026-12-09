@@ -77,4 +77,51 @@ void __rmonSendData(char *const block, unsigned int blockSize) {
     __rmonIOflush();
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmain", rmonMain);
+extern vu32 D_800C8F50_main;
+extern u8 D_800C93C1_main;
+extern u8 D_800C93C0_main;
+extern s32 D_800A4320_main;
+extern s32 D_800C93C4_main;
+extern u8 *D_800C93C8_main;
+extern u8 D_800C8F60_main[];
+extern OSMesgQueue D_800D6A60_main;
+void __rmonInit(void);
+void __rmonHitBreak(void);
+void __rmonHitSpBreak(void);
+void __rmonHitCpuFault(void);
+
+void rmonMain(void *arg) {
+    OSMesg work;
+
+    D_800C8F50_main = 0;
+    D_800C93C1_main = 0;
+    D_800C93C0_main = 0;
+    __rmonInit();
+    D_800A4320_main = 1;
+    D_800C93C4_main = 0;
+    D_800C93C8_main = D_800C8F60_main;
+    for (;;) {
+        osRecvMesg(&D_800D6A60_main, &work, OS_MESG_BLOCK);
+        D_800C8F50_main |= (u32)work;
+        if (D_800C8F50_main & 2) {
+            D_800C8F50_main &= ~2;
+            __rmonHitBreak();
+        }
+        if (D_800C8F50_main & 4) {
+            D_800C8F50_main &= ~4;
+            __rmonHitSpBreak();
+        }
+        if (D_800C8F50_main & 8) {
+            D_800C8F50_main &= ~8;
+            __rmonHitCpuFault();
+        }
+        if (D_800C8F50_main & 0x10) {
+            D_800C8F50_main;
+            D_800C8F50_main &= 0xEF;
+        }
+        if (D_800C8F50_main & 0x20) {
+            D_800C8F50_main;
+            D_800C8F50_main &= 0xDF;
+        }
+    }
+}
