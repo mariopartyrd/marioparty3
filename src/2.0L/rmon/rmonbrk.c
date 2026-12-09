@@ -138,7 +138,54 @@ int __rmonClearBreak(KKHdrCB_ *req) {
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonbrk", __rmonGetBranchTarget);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonbrk", __rmonSetSingleStep);
+u32 __rmonGetBranchTarget(int method, int thread, char *addr);
+
+static inline void __rmonSetTempBreak(u32 *addr1, u32 *addr2) {
+    D_800C93D4_main = *addr1;
+    *addr1 = 0x40D;
+    osWritebackDCache(addr1, 4);
+    osInvalICache(addr1, 4);
+    D_800C93D0_main = addr1;
+    if (addr2 != NULL) {
+        D_800C9454_main = *addr2;
+        *addr2 = 0x40D;
+        osWritebackDCache(addr2, 4);
+        osInvalICache(addr2, 4);
+        D_800C9450_main = addr2;
+    }
+}
+
+static inline int __rmonIsJump(u32 inst) {
+    switch ((inst >> 26) & 0x3F) {
+        case 0:
+            if (((inst >> 5) & 0x7FFF) == 0 && (inst & 0x3F) == 8) {
+                return TRUE;
+            }
+            if (((inst >> 16) & 0x1F) == 0 && (inst & 0x7FF) == 9) {
+                return TRUE;
+            }
+            break;
+        case 2:
+        case 3:
+            return TRUE;
+    }
+    return FALSE;
+}
+
+int __rmonSetSingleStep(int thread, u32 *instptr) {
+    u32 branchTarget = __rmonGetBranchTarget(0, thread, (char *)instptr);
+
+    if ((branchTarget & 3) != 0) {
+        __rmonSetTempBreak(instptr + 1, NULL);
+    } else if (branchTarget == (u32)instptr) {
+        return FALSE;
+    } else if (__rmonIsJump(*instptr) || branchTarget == (u32)(instptr + 2)) {
+        __rmonSetTempBreak((u32 *)branchTarget, NULL);
+    } else {
+        __rmonSetTempBreak((u32 *)branchTarget, instptr + 2);
+    }
+    return TRUE;
+}
 
 typedef struct {
     s32 length;
