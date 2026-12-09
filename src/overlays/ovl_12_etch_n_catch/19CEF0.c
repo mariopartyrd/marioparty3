@@ -1,5 +1,6 @@
 #include "common.h"
 #include "overlays/minigame.h"
+
 struct EtchNode;
 struct EtchList;
 typedef struct EtchPad {
@@ -55,7 +56,7 @@ void func_8010914C_etch_n_catch(s16, s16, u8);
 void func_80109370_etch_n_catch(struct EtchNode *, u8);
 void func_801097B4_etch_n_catch(struct EtchNode *);
 s32 func_8010B154_etch_n_catch(s16, s16);
-void func_8010C574_etch_n_catch(f32 *, s16, s16, s16, s16);
+void func_8010C574_etch_n_catch(f32 *, s32, s32, s32, s32);
 void func_8010C628_etch_n_catch(omObjData *, f32);
 
 #define ETCH_ABS_LT2(a, b) (((a) - (b) >= 0 ? (a) - (b) : (b) - (a)) < 2)
@@ -520,7 +521,130 @@ void func_80106A64_etch_n_catch(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80107D38_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80107EA4_etch_n_catch);
+extern u8 D_8010C6E4_etch_n_catch[];
+extern omObjData *D_8010C85C_etch_n_catch;
+s32 func_80107D38_etch_n_catch(f32, f32, EtchPad *);
+#define ENC_FABS(x) ((x) > 0.0f ? (x) : 0.0f - (x))
+
+void func_80107EA4_etch_n_catch(omObjData *obj) {
+    EtchMgWork *w = obj->data;
+    EtchPad *pad = D_8010C868_etch_n_catch[w->player];
+    omObjData *target;
+    f32 range;
+    s32 speed;
+    s32 side;
+    f32 dx;
+    f32 dz;
+    f32 vec[2];
+    f32 tx;
+    f32 tz;
+    f32 r;
+
+    if ((u8)func_800E6E8C_minigame() != 2) {
+        return;
+    }
+    switch (GwPlayer[w->player].cpu_difficulty) {
+        case 3:
+            range = 200.0f;
+            speed = 60;
+            break;
+        case 2:
+            range = 250.0f;
+            speed = 60;
+            break;
+        default:
+        case 1:
+            range = 300.0f;
+            speed = 57;
+            break;
+        case 0:
+            range = 350.0f;
+            speed = 54;
+            break;
+    }
+    side = obj->trans.x < 0.0f ? 0 : 1;
+    if (D_8010C858_etch_n_catch[side]->work[0] >= 6 || D_8010C860_etch_n_catch[side]->work[0] != 3) {
+        D_800CBB6E_main[w->pad] = 0;
+        D_800D20A1_main[w->pad] = 0;
+        return;
+    }
+    if (obj->trans.x < 0.0f) {
+        target = D_8010C858_etch_n_catch[0];
+    } else {
+        target = D_8010C85C_etch_n_catch;
+    }
+    dx = ENC_FABS(target->trans.x - obj->trans.x);
+    dz = ENC_FABS(target->trans.z - obj->trans.z);
+    if (HuSqrtf(dx * dx + dz * dz) > 375.0f) {
+        D_8010C6E4_etch_n_catch[w->player] = 0;
+    }
+    switch (D_8010C6E4_etch_n_catch[w->player]) {
+        case 0:
+            if (pad->mask == 1 || pad->mask == 4) {
+                func_8010C574_etch_n_catch(vec, obj->trans.x, obj->trans.z, target->trans.x, target->trans.z - 75.0f);
+            } else {
+                func_8010C574_etch_n_catch(vec, obj->trans.x, obj->trans.z, target->trans.x, target->trans.z + 75.0f);
+            }
+            D_800CBB6E_main[w->pad] = speed * vec[0];
+            D_800D20A1_main[w->pad] = -(speed * vec[1]);
+            dx = ENC_FABS(target->trans.x - obj->trans.x);
+            if (pad->mask == 1 || pad->mask == 4) {
+                dz = ENC_FABS(target->trans.z - 75.0f - obj->trans.z);
+            } else {
+                dz = ENC_FABS(target->trans.z + 75.0f - obj->trans.z);
+            }
+            if (HuSqrtf(dx * dx + dz * dz) < 50.0f) {
+                D_8010C6E4_etch_n_catch[w->player] = 1;
+            }
+            break;
+        case 1:
+            if (pad->mask == 1 || pad->mask == 4) {
+                w->rot = func_8010C4F8_etch_n_catch(w->rot);
+                if (ENC_FABS(w->rot - 90.0f) < 5.0f) {
+                    w->rot = 90.0f;
+                    D_8010C6E4_etch_n_catch[w->player] = 2;
+                } else {
+                    D_800CBB6E_main[w->pad] = speed / 2;
+                    D_800D20A1_main[w->pad] = 0;
+                }
+            }
+            if (pad->mask == 2 || pad->mask == 8) {
+                w->rot = func_8010C4F8_etch_n_catch(w->rot);
+                if (ENC_FABS(w->rot - 270.0f) < 5.0f) {
+                    w->rot = 270.0f;
+                    D_8010C6E4_etch_n_catch[w->player] = 2;
+                } else {
+                    D_800CBB6E_main[w->pad] = -speed / 2;
+                    D_800D20A1_main[w->pad] = 0;
+                }
+            }
+            break;
+        case 2:
+            w->rot += 5.0f;
+            if (w->rot > 360.0f) {
+                w->rot -= 360.0f;
+            }
+            tx = sindf(w->rot) * (range + 75.0f) + target->trans.x;
+            tz = cosdf(w->rot) * (range + 75.0f) + target->trans.z;
+            func_8010C574_etch_n_catch(vec, obj->trans.x, obj->trans.z, tx, tz);
+            D_800CBB6E_main[w->pad] = speed * vec[0];
+            D_800D20A1_main[w->pad] = -(speed * vec[1]);
+            break;
+    }
+    tx = sindf(w->rot) * 65.0f * 0.75f + obj->trans.x;
+    tz = cosdf(w->rot) * 65.0f * 0.75f + obj->trans.z;
+    if (func_80107D38_etch_n_catch(tx, tz, pad) != 0) {
+        w->rot += 20.0f;
+        if (w->rot > 360.0f) {
+            w->rot -= 360.0f;
+        }
+        tx = sindf(w->rot) * 10.0f + obj->trans.x;
+        tz = cosdf(w->rot) * 10.0f + obj->trans.z;
+        func_8010C574_etch_n_catch(vec, obj->trans.x, obj->trans.z, tx, tz);
+        D_800CBB6E_main[w->pad] = speed * vec[0];
+        D_800D20A1_main[w->pad] = -(speed * vec[1]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010880C_etch_n_catch);
 
