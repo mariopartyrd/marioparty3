@@ -1,4 +1,37 @@
 #include "common.h"
+typedef struct {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[0x1E];
+} PPSprSlot; // Size 0x24
+
+extern PPSprSlot *D_800CD1DC_main;
+extern Gfx *gMainGfxPos;
+extern Gfx D_8010E5E0_picking_panic[];
+extern u16 D_8010EF10_picking_panic[];
+extern s16 D_8010EFD0_picking_panic[];
+void func_8010B11C_picking_panic(s16, s32);
+
+#define gSPScisTextureRectangle_MP(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy)                                                                                                  \
+    {                                                                                                                                                                            \
+        Gfx *_g = (pkt);                                                                                                                                                         \
+        _g->words.w0 = (_SHIFTL(G_TEXRECT, 24, 8) |                                                                                                                              \
+                        _SHIFTL(MAX((s16)(xh), 0), 12, 12) |                                                                                                                     \
+                        _SHIFTL(MAX((s16)(yh), 0), 0, 12));                                                                                                                      \
+        _g->words.w1 = (_SHIFTL((tile), 24, 3) |                                                                                                                                 \
+                        _SHIFTL(MAX((s16)(xl), 0), 12, 12) |                                                                                                                     \
+                        _SHIFTL(MAX((s16)(yl), 0), 0, 12));                                                                                                                      \
+        gImmp1(pkt, G_RDPHALF_1,                                                                                                                                                 \
+               (_SHIFTL(((s) - (((s16)(xl) < 0) ? (((s16)(dsdx) < 0) ? (MAX((((s16)(xl) * (s16)(dsdx)) >> 7), 0)) : (MIN((((s16)(xl) * (s16)(dsdx)) >> 7), 0))) : 0)), 16, 16) | \
+                _SHIFTL(((t) - (((s32)(yl) < 0) ? (((s16)(dtdy) < 0) ? (MAX((((s16)(yl) * (s16)(dtdy)) >> 7), 0)) : (MIN((((s16)(yl) * (s16)(dtdy)) >> 7), 0))) : 0)), 0, 16))); \
+        gImmp1(pkt, G_RDPHALF_2, (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16)));                                                                                            \
+    }
+
+#define PP_SX(p, v) ((s32)((v) * D_8010EEF4_picking_panic[p] + D_8010EF9C_picking_panic[p]))
+#define PP_SY(p, v) ((s32)((v) * D_8010EFC4_picking_panic[p] + D_8010EFAC_picking_panic[p]))
+#define PP_DX(p, v) ((s32)((v) * 4.0 * D_8010EEF4_picking_panic[p] + D_8010EF9C_picking_panic[p]))
+#define PP_DY(p, v) ((s32)((v) * 4.0 * D_8010EFC4_picking_panic[p] + D_8010EFAC_picking_panic[p]))
+
 extern s32 D_8010E5D8_picking_panic;
 extern u8 D_8010EEF0_picking_panic[];
 extern f32 D_8010EEF4_picking_panic[];
@@ -176,7 +209,160 @@ void func_80106E84_picking_panic(void) {
     ViewportSet(1, vx[1] * 640.0f, vy[1] * 480.0f, 511.0f, 640.0f, vz[1] * 4.0f * 240.0f, 511.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_80107A48_picking_panic);
+void func_80107A48_picking_panic(void) {
+    f32 a[2];
+    HuSprite *spr;
+    HuSprite_Unk84_Unk00_Struct *tex;
+    f32 top;
+    f32 bot;
+    f32 cx;
+    f32 cy;
+    f32 sc;
+    s32 w;
+    s32 h;
+    s32 ofs;
+    s32 y;
+    s32 i;
+    s32 col;
+    s32 row;
+    s32 p;
+
+    top = (D_8010EF78_picking_panic * 240.0f - 1.0f < 0.0f) ? 0.0f : D_8010EF78_picking_panic * 240.0f - 1.0f;
+    bot = (D_8010EF78_picking_panic * 240.0f + 1.0f > 240.0f) ? 240.0f : D_8010EF78_picking_panic * 240.0f + 1.0f;
+    gSPDisplayList(gMainGfxPos++, D_8010E5E0_picking_panic);
+    gDPSetTextureLUT(gMainGfxPos++, G_TT_RGBA16);
+    for (i = 0; i < 2; i++) {
+        spr = HuSprGet(D_800CD1DC_main[D_8010EFD0_picking_panic[i == 0 ? 0 : 1]].unk04, 0);
+        tex = &spr->unk_84->unk00[spr->unk_90];
+        gDPLoadTLUT_pal256(gMainGfxPos++, spr->unk_84->unk0C);
+        for (col = 0; col < 4; col++) {
+            for (row = 0; row < 3; row++) {
+                w = (i == 1 && col == 3) ? 40 : 41;
+                h = (row == 2) ? 40 : 41;
+                gDPLoadTextureTile(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, G_IM_SIZ_8b, (i == 0) ? 161 : 160, 0,
+                                   col * 40, row * 40, col * 40 + w, row * 40 + h, 0, G_TX_CLAMP, G_TX_CLAMP,
+                                   G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+                for (p = 0; p < 2; p++) {
+                    if (p == 0) {
+                        gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, 0, 320, top);
+                    } else {
+                        gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, bot, 320, 240);
+                    }
+                    gSPScisTextureRectangle_MP(gMainGfxPos++,
+                                               PP_SX(p, (col * 40 + i * 160) * 4),
+                                               PP_SY(p, (row * 40 + p * 120) * 4),
+                                               PP_SX(p, (col * 40 + i * 160 + w) * 4),
+                                               PP_SY(p, (row * 40 + p * 120 + h) * 4),
+                                               G_TX_RENDERTILE, col * 40 * 32, row * 40 * 32,
+                                               (s32)(D_8010EFEC_picking_panic[p] * 1024.0f), (s32)(D_8010EF8C_picking_panic[p] * 1024.0f));
+                }
+            }
+        }
+    }
+    gDPSetRenderMode(gMainGfxPos++, 0x5041C8, 0);
+    gDPSetAlphaCompare(gMainGfxPos++, G_AC_THRESHOLD);
+    gDPSetBlendColor(gMainGfxPos++, 0x00, 0x00, 0x00, 0xD0);
+    cx = 51.0f;
+    cy = 64.0f;
+    sc = 0.2875f;
+    for (p = 0; p < 2; p++) {
+        a[p] = (D_8010EF10_picking_panic[p] >= 26)
+                   ? ((D_8010EF10_picking_panic[p] < 30) ? (D_8010EF10_picking_panic[p] - 26) / 4.0
+                                                         : ((D_8010EF10_picking_panic[p] >= 37)
+                                                                ? ((D_8010EF10_picking_panic[p] < 45) ? (D_8010EF10_picking_panic[p] - 37) / 7.0 : 0.0f)
+                                                                : 1.0f))
+                   : 0.0f;
+        if (D_8010EF10_picking_panic[p] >= 37 && D_8010EF10_picking_panic[p] < 45) {
+            a[p] = (1.0f - a[p] * a[p]) * 0.75 + (1.0f - a[p]) * 0.25;
+        }
+        if (D_8010EF10_picking_panic[p] == 26) {
+            func_8001C258_main(D_8010EEFC_picking_panic->model[p + 10], 4, 0);
+            func_8001C6A8_main(D_8010EEFC_picking_panic->model[p + 10], 0.0f);
+            func_8001C814_main(D_8010EEFC_picking_panic->model[p + 10], 3, 0);
+            func_8010B11C_picking_panic(D_8010EEFC_picking_panic->model[p + 10], 0);
+        }
+        if (D_8010EF10_picking_panic[p] == 27) {
+            func_8001C258_main(*D_8010EF18_picking_panic[p][D_8010EEF0_picking_panic[p]][D_8010EF98_picking_panic[p]], 4, 0);
+            func_8001C6A8_main(*D_8010EF18_picking_panic[p][D_8010EEF0_picking_panic[p]][D_8010EF98_picking_panic[p]], 0.0f);
+            func_8001C814_main(*D_8010EF18_picking_panic[p][D_8010EEF0_picking_panic[p]][D_8010EF98_picking_panic[p]], 1, 1);
+        }
+        if (D_8010EF10_picking_panic[p] >= 26 && D_8010EF10_picking_panic[p] < 31) {
+            Hu3DModelPosSet(*D_8010EF18_picking_panic[p][D_8010EEF0_picking_panic[p]][D_8010EF98_picking_panic[p]],
+                            -855.0f, (1.0f - a[p]) * 175.0f + -25.0f, 0.0f);
+        }
+        if (D_8010EF10_picking_panic[p] == 30) {
+            func_8001C6A8_main(*D_8010EF18_picking_panic[p][D_8010EEF0_picking_panic[p]][D_8010EF98_picking_panic[p]], 0.0f);
+            func_8001C814_main(*D_8010EF18_picking_panic[p][D_8010EEF0_picking_panic[p]][D_8010EF98_picking_panic[p]], 1, 0);
+        }
+        if (D_8010EF10_picking_panic[p] >= 10 && D_8010EF10_picking_panic[p] < 21) {
+            D_8010EF84_picking_panic[p] = sindf((D_8010EF10_picking_panic[p] - 10) / 15.0 * 1440.0) * 0.625;
+        }
+    }
+    if (a[0] != 0.0f || a[1] != 0.0f) {
+        spr = HuSprGet(D_800CD1DC_main[D_8010EFD0_picking_panic[4]].unk04, 0);
+        tex = &spr->unk_84->unk00[spr->unk_90];
+        gDPLoadTLUT_pal256(gMainGfxPos++, spr->unk_84->unk0C);
+        for (row = 0; row < 4; row++) {
+            gDPLoadTextureTile(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 0,
+                               0, row * 24, 64, row * 24 + 24 + (row < 3 ? 1 : 0), 0, G_TX_CLAMP, G_TX_CLAMP,
+                               G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            for (p = 0; p < 2; p++) {
+                if (a[p] != 0.0f) {
+                    if (p == 0) {
+                        gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, 0, 320, top);
+                    } else {
+                        gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, bot, 320, 240);
+                    }
+                    gSPScisTextureRectangle_MP(gMainGfxPos++,
+                                               PP_DX(p, cx - sc * 32.0f),
+                                               PP_DY(p, cy + a[p] * 21.0f - 48.0f + (row * 24) * sc + p * 120),
+                                               PP_DX(p, cx + sc * 32.0f),
+                                               PP_DY(p, cy + a[p] * 21.0f - 48.0f + (row * 24 + 23 + (row < 3 ? 2 : 0)) * sc + p * 120),
+                                               G_TX_RENDERTILE, 0, row * 24 * 32,
+                                               (s32)(1024.0f / sc * D_8010EFEC_picking_panic[p]), (s32)(1024.0f / sc * D_8010EF8C_picking_panic[p]));
+                }
+            }
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        spr = HuSprGet(D_800CD1DC_main[D_8010EFD0_picking_panic[i == 0 ? 2 : 3]].unk04, 0);
+        tex = &spr->unk_84->unk00[spr->unk_90];
+        if (i == 0) {
+            gDPLoadTLUT_pal256(gMainGfxPos++, spr->unk_84->unk0C);
+        }
+        for (col = 0; col < 3; col++) {
+            w = (i == 1 && col == 2) ? 32 : 39;
+            if (i == 0) {
+                gDPLoadTextureTile(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, G_IM_SIZ_8b, (i == 0) ? 115 : 108, 0,
+                                   col * 38, 0, col * 38 + w, 48, 0, G_TX_CLAMP, G_TX_CLAMP,
+                                   G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            } else {
+                gDPLoadTextureTile(gMainGfxPos++, tex->unk00, G_IM_FMT_RGBA, G_IM_SIZ_16b, (i == 0) ? 115 : 108, 0,
+                                   col * 38, 0, col * 38 + w, 48, 0, G_TX_CLAMP, G_TX_CLAMP,
+                                   G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            }
+            for (p = 0; p < 2; p++) {
+                ofs = 0;
+                if (i == 0) {
+                    ofs = D_8010EF84_picking_panic[p] * 4.0;
+                }
+                if (p == 0) {
+                    gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, 0, 320, top);
+                } else {
+                    gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, bot, 320, 240);
+                }
+                gSPScisTextureRectangle_MP(gMainGfxPos++,
+                                           PP_SX(p, (col * 38 + i * 212) * 4 + ofs),
+                                           PP_SY(p, (p * 120) * 4),
+                                           PP_SX(p, (col * 38 + i * 212 + w) * 4 + ofs),
+                                           PP_SY(p, (p * 120 + 48) * 4),
+                                           G_TX_RENDERTILE, col * 38 * 32, 0,
+                                           (s32)(D_8010EFEC_picking_panic[p] * 1024.0f), (s32)(D_8010EF8C_picking_panic[p] * 1024.0f));
+            }
+        }
+        gDPSetTextureLUT(gMainGfxPos++, G_TT_NONE);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E990_picking_panic);
 
