@@ -309,6 +309,7 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_81_name/CA640.c.o \
 	build/src/overlays/ovl_16_toadstool_titan/1BA850.c.o \
 	build/src/overlays/inst/4DEB60.c.o \
+	build/src/overlays/inst/4E1CB0.c.o \
 	build/src/overlays/inst/4E2670.c.o \
 	build/src/overlays/ovl_81_name/DC4E0.c.o \
 	build/src/overlays/ovl_03_spotlight_swim/1263E0.c.o \
