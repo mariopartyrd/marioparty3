@@ -2365,7 +2365,403 @@ void func_800049E8_main(UnkSeqVoice *v) {
     } while (i <= n);
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80004D4C_main);
+typedef struct UnkSfxMod4D4C {
+    /* 0x00 */ u16 value;
+    /* 0x02 */ s16 mode;
+} UnkSfxMod4D4C;
+
+typedef struct UnkSfx4D4C {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ char unk0C[8];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[0x28];
+    /* 0x40 */ u8 *pc;
+    /* 0x44 */ char unk44[4];
+    /* 0x48 */ s16 unk48;
+    /* 0x4A */ s16 wait;
+    /* 0x4C */ u16 unk4C;
+    /* 0x4E */ char unk4E[2];
+    /* 0x50 */ s8 unk50;
+    /* 0x51 */ char unk51[1];
+    /* 0x52 */ s8 unk52;
+    /* 0x53 */ char unk53[1];
+    /* 0x54 */ s8 unk54;
+    /* 0x55 */ char unk55[3];
+    /* 0x58 */ u16 loopPc[3];
+    /* 0x5E */ u8 loopCnt[3];
+    /* 0x61 */ s8 loopIdx;
+    /* 0x62 */ char unk62[2];
+    /* 0x64 */ u8 *stack[2];
+    /* 0x6C */ s8 sp;
+    /* 0x6D */ char unk6D[8];
+    /* 0x75 */ u8 unk75;
+    /* 0x76 */ u8 unk76;
+    /* 0x77 */ u8 unk77;
+    /* 0x78 */ u16 unk78;
+    /* 0x7A */ char unk7A[4];
+    /* 0x7E */ u16 unk7E;
+    /* 0x80 */ char unk80[2];
+    /* 0x82 */ u8 unk82;
+    /* 0x83 */ char unk83[1];
+    /* 0x84 */ s8 unk84;
+    /* 0x85 */ u8 unk85;
+    /* 0x86 */ u16 unk86;
+    /* 0x88 */ u16 unk88;
+    /* 0x8A */ u16 unk8A;
+    /* 0x8C */ s32 unk8C;
+    /* 0x90 */ char unk90[4];
+    /* 0x94 */ f32 unk94;
+    /* 0x98 */ u16 unk98;
+    /* 0x9A */ s16 unk9A;
+    /* 0x9C */ char unk9C[0x1C];
+    /* 0xB8 */ u32 unkB8;
+    /* 0xBC */ u8 unkBC;
+    /* 0xBD */ u8 unkBD;
+    /* 0xBE */ u8 unkBE;
+    /* 0xBF */ char unkBF[1];
+    /* 0xC0 */ u8 unkC0;
+    /* 0xC1 */ u8 unkC1;
+    /* 0xC2 */ u8 unkC2;
+    /* 0xC3 */ char unkC3[1];
+    /* 0xC4 */ u16 unkC4;
+    /* 0xC6 */ u16 unkC6;
+    /* 0xC8 */ u8 unkC8;
+    /* 0xC9 */ char unkC9[3];
+    /* 0xCC */ u32 modMask;
+    /* 0xD0 */ UnkSfxMod4D4C mods[3];
+    /* 0xDC */ char unkDC[0x10];
+    /* 0xEC */ s32 unkEC;
+    /* 0xF0 */ s32 unkF0;
+    /* 0xF4 */ s32 unkF4;
+    /* 0xF8 */ u8 unkF8;
+    /* 0xF9 */ u8 unkF9;
+} UnkSfx4D4C;
+
+struct UnkVarLenReader;
+s32 func_80005804_main(struct UnkVarLenReader *reader);
+
+void func_80004D4C_main(UnkSfx4D4C *e) {
+    u8 *p;
+    u8 *op;
+    u8 *cnt;
+    s8 i;
+    u16 bit;
+
+    if (e->flags & 0x1000) {
+        return;
+    }
+    if (e->wait != 0) {
+        e->wait--;
+        return;
+    }
+    p = e->pc;
+    if (p == NULL) {
+        e->flags |= 0x40000;
+        return;
+    }
+    while (e->wait == 0) {
+        op = p++;
+        if (!(*op & 0x80)) {
+            e->wait = func_80005804_main((struct UnkVarLenReader *)&p);
+        }
+        switch (*op & 0x7F) {
+            case 2:
+                cnt = &e->loopCnt[e->loopIdx];
+                if (*cnt != 0) {
+                    if (((u32)p & 0xFFFF) != e->loopPc[e->loopIdx]) {
+                        if (e->loopIdx == 2) {
+                            p += 3;
+                            break;
+                        }
+                        e->loopIdx++;
+                        cnt = &e->loopCnt[e->loopIdx];
+                        *cnt = 0;
+                    } else if (*cnt == 1) {
+                        (*cnt)--;
+                        if (e->loopIdx != 0) {
+                            e->loopIdx--;
+                        }
+                        p += 3;
+                        break;
+                    } else {
+                        (*cnt)--;
+                    }
+                    if (*cnt != 0) {
+                        goto jump;
+                    }
+                }
+                if (*p == 0) {
+                    p += 3;
+                    break;
+                }
+                *cnt = *p;
+                e->loopPc[e->loopIdx] = (u16)(u32)p;
+            jump:
+                p++;
+                p = op + (s16)((p[0] << 8) | p[1]);
+                break;
+            case 3:
+                p = op + ((p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3]);
+                break;
+            case 4: {
+                s32 off = (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+
+                p += 4;
+                if (e->sp < 2) {
+                    e->stack[e->sp++] = p;
+                    p = op + off;
+                }
+                break;
+            }
+            case 0x10:
+                if (e->unk48 < 0 && ((e->flags & 0x1000) || e->unk08 != 0)) {
+                    p = op;
+                    e->wait = 1;
+                    break;
+                }
+                e->unk4C = (p[0] << 8) | p[1];
+                p += 2;
+                e->flags |= 0x1000;
+                if (e->unk84 & 8) {
+                    e->unk84 &= ~8;
+                } else {
+                    e->unk85 = 0;
+                }
+                if (e->modMask != 0) {
+                    for (i = 0; i < 3; i++) {
+                        bit = 1 << i;
+                        if (bit & e->modMask) {
+                            if (e->mods[i].mode & 8) {
+                                e->mods[i].mode &= ~8;
+                            } else {
+                                e->modMask &= ~bit;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 0x11:
+                e->flags |= 0x2000;
+                break;
+            case 0x12:
+                e->unk48 = (p[0] << 8) | p[1];
+                p += 2;
+                e->flags = (e->flags & 0xFA0FFFFF) | 0x2000000;
+                break;
+            case 0x13:
+                e->unk48 = ((p[0] << 8) | p[1]) | 0x8000;
+                p += 2;
+                e->flags = (e->flags & 0xFA0FFFFF) | 0x2000000;
+                break;
+            case 0x14:
+                e->unk50 = *p++ & 0x7F;
+                e->flags |= 0x4000;
+                break;
+            case 0x15:
+                i = *p++;
+                e->unk50 += i;
+                if (e->unk50 < 0) {
+                    if (i < 0) {
+                        e->unk50 = 0;
+                    } else {
+                        e->unk50 = 0x7F;
+                    }
+                }
+                e->flags |= 0x4000;
+                break;
+            case 0x16:
+                e->unk52 = *p++ & 0x7F;
+                e->flags |= 0x8000;
+                break;
+            case 0x17:
+                i = *p++;
+                e->unk52 += i;
+                if (e->unk52 < 0) {
+                    if (i < 0) {
+                        e->unk52 = 0;
+                    } else {
+                        e->unk52 = 0x7F;
+                    }
+                }
+                e->flags |= 0x8000;
+                break;
+            case 0x19:
+                e->unk4C = (p[0] << 8) | p[1];
+                p += 2;
+                e->flags |= 0x20000;
+                break;
+            case 0x1A:
+                e->unk4C += (p[0] << 8) | p[1];
+                p += 2;
+                e->flags |= 0x20000;
+                break;
+            case 0x1B:
+                e->unk54 = *p++ & 0x7F;
+                e->flags |= 0x10000;
+                break;
+            case 0x20:
+                e->unk75 = p[0];
+                e->unk76 = p[1];
+                e->unk7E = (p[2] << 8) | p[3];
+                e->unk78 = 0;
+                e->unk77 = 0;
+                e->unk82 = 0;
+                p += 4;
+                break;
+            case 0x21:
+                e->unk78 = (p[0] << 8) | p[1];
+                p += 2;
+                break;
+            case 0x22:
+                e->unk85 = p[0];
+                e->unk86 = (p[1] << 8) | p[2];
+                e->unk8A = (p[3] << 8) | p[4];
+                e->unk88 = 0;
+                e->unk84 |= 8;
+                p += 5;
+                break;
+            case 0x23:
+                if (D_800A97BC_main->unk10 != NULL) {
+                    e->unk8C = D_800A97BC_main->unk10[p[0]];
+                    e->unk98 = (p[1] << 8) | p[2];
+                    e->unk9A = -1;
+                }
+                p += 3;
+                break;
+            case 0x24:
+                e->unk94 = ((p[0] << 8) | p[1]) / 100.0f;
+                p += 2;
+                break;
+            case 0x25:
+                e->unk8C = 0;
+                break;
+            case 0x30:
+                e->unkF8 = *p++ & 0x7F;
+                if (e->flags & 0x2000000) {
+                    e->flags |= 0x100000;
+                }
+                break;
+            case 0x31:
+                e->unkF9 = *p++ & 0x7F;
+                if (e->flags & 0x2000000) {
+                    e->flags |= 0x200000;
+                }
+                break;
+            case 0x32:
+                e->unkEC = (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+                p += 4;
+                if (e->flags & 0x2000000) {
+                    e->flags |= 0x400000;
+                }
+                break;
+            case 0x33:
+                e->unkF0 = (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+                p += 4;
+                if (e->flags & 0x2000000) {
+                    e->flags |= 0x800000;
+                }
+                break;
+            case 0x34:
+                if (e->unk48 < 0) {
+                    e->unkF4 = (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+                    if (e->flags & 0x2000000) {
+                        e->flags |= 0x1000000;
+                    }
+                }
+                p += 4;
+                break;
+            case 0x35:
+                bit = (p[0] << 8) | p[1];
+                p += 2;
+                e->unk14 = (f32)bit / (f32)func_80000E9C_main()->unks1C24[0];
+                if (e->flags & 0x2000000) {
+                    e->flags |= 0x4000000;
+                }
+                break;
+            case 0x40:
+                e->unkBD = p[0];
+                e->unkBC = p[1];
+                e->unkBE = p[2];
+                e->unkB8 |= 1;
+                p += 3;
+                break;
+            case 0x41:
+                e->unkB8 &= ~1;
+                break;
+            case 0x42:
+                e->unkC1 = p[0];
+                e->unkC0 = p[1];
+                e->unkC2 = p[2];
+                e->unkB8 |= 2;
+                p += 3;
+                break;
+            case 0x43:
+                e->unkB8 &= ~2;
+                break;
+            case 0x44:
+                e->unkC6 = (p[0] << 8) | p[1];
+                e->unkC4 = (p[2] << 8) | p[3];
+                e->unkC8 = p[4];
+                e->unkB8 |= 4;
+                p += 5;
+                break;
+            case 0x45:
+                e->unkB8 &= ~4;
+                break;
+            case 0x50:
+                i = *p++;
+                e->mods[i].value = 0;
+                break;
+            case 0x51:
+                i = p[0];
+                e->mods[i].value = (p[1] << 8) | p[2];
+                p += 3;
+                break;
+            case 0x52:
+                i = p[0];
+                e->mods[i].value += (p[1] << 8) | p[2];
+                p += 3;
+                break;
+            case 0x58:
+                i = *p++;
+                e->mods[i].mode = 9;
+                e->modMask |= 1 << i;
+                break;
+            case 0x59:
+                i = *p++;
+                e->mods[i].mode = 10;
+                e->modMask |= 1 << i;
+                break;
+            case 0x5A:
+                i = *p++;
+                e->mods[i].mode = 11;
+                e->modMask |= 1 << i;
+                break;
+            case 1:
+                break;
+            case 0:
+                if (e->sp != 0) {
+                    p = e->stack[--e->sp];
+                    e->wait = 0;
+                    break;
+                }
+                if (e->unk48 < 0 && ((e->flags & 0x1000) || e->unk08 != 0)) {
+                    p = op;
+                    e->wait = 1;
+                    break;
+                }
+            default:
+                e->flags |= 0x40000;
+                e->wait = 1;
+                break;
+        }
+    }
+    e->pc = p;
+    e->wait--;
+}
+
 
 typedef struct UnkVarLenReader {
     /* 0x00 */ u8 *cur;
