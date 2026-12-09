@@ -312,4 +312,88 @@ int __rmonStopThread(KKHdrTS_ *req) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonRunThread);
+typedef struct {
+    KKHdrTS_ header;
+    s32 tid;
+    u32 flags;
+    u32 vaddr;
+} KKRunThreadRequestTS_;
+
+int __rmonRCPrunning(void);
+void __rmonRunRCP(void);
+void __rmonStepRCP(void);
+u32 __rmonReadWordAt(u32 *addr);
+void __rmonWriteWordTo(u32 *addr, u32 val);
+u32 __rmonGetBranchTarget(int method, int thread, char *addr);
+int __rmonSetSingleStep(int thread, u32 *instptr);
+void __rmonGetExceptionStatus(KKStatusEventTS_ *reply);
+extern u8 D_800D6A5C_main;
+
+int __rmonRunThread(KKHdrTS_ *req) {
+    KKRunThreadRequestTS_ *request = (KKRunThreadRequestTS_ *)req;
+    KKObjectRequestTS_ reply;
+    KKStatusEventTS_ exceptionReply;
+    RmonThread_ *tptr;
+    int runNeeded = FALSE;
+
+    switch (req->method) {
+        case 0:
+            for (tptr = func_80086C30_main(); tptr->priority != -1; tptr = tptr->tlnext) {
+                if (tptr->id == request->tid) {
+                    break;
+                }
+            }
+            if (tptr->priority == -1) {
+                return -2;
+            }
+            if (tptr->state != 1) {
+                return -4;
+            }
+            tptr->flags &= ~3;
+            if (request->flags & 2) {
+                tptr->pc = request->vaddr;
+            }
+            if ((request->flags & 1) && !__rmonSetSingleStep(request->tid, (u32 *)tptr->pc)) {
+                return -4;
+            }
+            runNeeded = TRUE;
+            break;
+        case 1:
+            if (__rmonRCPrunning()) {
+                return -4;
+            }
+            if (request->flags & 2) {
+                __rmonWriteWordTo((u32 *)0x04080000, request->vaddr - 0x04001000);
+            }
+            if (request->flags & 1) {
+                if (!(__rmonGetBranchTarget(1, 1000, (char *)(0x04001000 + __rmonReadWordAt((u32 *)0x04080000))) & 3)) {
+                    __rmonStepRCP();
+                }
+                __rmonStepRCP();
+                D_800D6A5C_main = TRUE;
+            } else {
+                D_800D6A5C_main = FALSE;
+                __rmonRunRCP();
+            }
+            reply.header.code = request->header.code;
+            reply.header.error = 0;
+            reply.object = request->tid;
+            __rmonSendReply(&reply.header, sizeof(reply), 1);
+            if (request->flags & 1) {
+                __rmonGetThreadStatus(1, 1000, &exceptionReply);
+                __rmonGetExceptionStatus(&exceptionReply);
+                __rmonSendReply(&exceptionReply.header, sizeof(exceptionReply), 2);
+            }
+            return 0;
+        default:
+            return -4;
+    }
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    reply.object = request->tid;
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    if (runNeeded) {
+        osStartThread((OSThread *)tptr);
+    }
+    return TRUE;
+}
