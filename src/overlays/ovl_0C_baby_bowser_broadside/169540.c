@@ -133,6 +133,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010ACF8_baby_bowser_broadside);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", D_8010FFE0_baby_bowser_broadside);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010AE60_baby_bowser_broadside);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010AFF4_baby_bowser_broadside);
