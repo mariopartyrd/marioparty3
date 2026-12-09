@@ -54,4 +54,35 @@ void send(u8 *s, u32 n) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/debug/kdebugserver", kdebugserver);
+extern u32 D_800A4020_main;
+extern u8 D_800C4CC0_main[];
+extern OSThread *__osRunningThread;
+
+static inline u32 string_to_u32(u8 *s) {
+    u32 k;
+
+    k = ((s[0] & 0xFF) << 24);
+    k |= ((s[1] & 0xFF) << 16);
+    k |= ((s[2] & 0xFF) << 8);
+    k |= (s[3] & 0xFF);
+    return k;
+}
+
+void kdebugserver(rdbPacket_ packet) {
+    u32 i;
+    u32 addr;
+    u32 length;
+
+    for (i = 0; i < 3; i++) {
+        D_800C4CC0_main[D_800A4020_main++] = packet.buf[i];
+    }
+    if (D_800C4CC0_main[0] == 2) {
+        send((u8 *)&__osRunningThread->context, sizeof(__OSThreadContext));
+        D_800A4020_main = 0;
+    } else if (D_800A4020_main >= 9 && D_800C4CC0_main[0] == 1) {
+        addr = string_to_u32(&D_800C4CC0_main[1]);
+        length = string_to_u32(&D_800C4CC0_main[5]);
+        send((u8 *)addr, length);
+        D_800A4020_main = 0;
+    }
+}
