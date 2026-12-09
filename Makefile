@@ -290,6 +290,7 @@ build/src/2.0L/os/initialize_kmc.c.o: OPTFLAGS = -O2
 build/src/2.0L/os/initialize_msp.c.o: OPTFLAGS = -O2
 build/src/2.0L/os/initialize_emu.c.o: OPTFLAGS = -O2
 build/src/2.0L/libc/xlitob.c.o: OPTFLAGS = -O2
+build/src/2.0L/debug/threadprofile.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonbrk.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonmisc.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonsio.c.o: OPTFLAGS = -O2
