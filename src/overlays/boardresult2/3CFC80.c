@@ -252,7 +252,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801069A4_board
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80106A9C_boardresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80106B94_boardresult2);
+#define BR2_CASE(n, field)                                   \
+    case n:                                                  \
+        for (i = 0, max = -100000; i < 4; i++) {             \
+            if (max < GwPlayer[kakusiMasuItemHis[i]].field)  \
+                max = GwPlayer[kakusiMasuItemHis[i]].field;  \
+        }                                                    \
+        for (i = 0; i < 4; i++) {                            \
+            if (GwPlayer[kakusiMasuItemHis[i]].field == max) \
+                mask |= 1 << i;                              \
+        }                                                    \
+        break;
+
+s32 func_80106B94_boardresult2(u32 arg0) {
+    s32 i;
+    s32 max;
+    s32 mask = 0;
+
+    switch (arg0) {
+        BR2_CASE(0, star)
+        BR2_CASE(1, coin)
+        BR2_CASE(2, gamePrize)
+        BR2_CASE(3, coinPrize)
+        BR2_CASE(4, stats.prize.bluePrize)
+        BR2_CASE(5, stats.prize.redPrize)
+        BR2_CASE(6, stats.prize.hatenaPrize)
+        BR2_CASE(7, stats.prize.eventPrize)
+        BR2_CASE(8, stats.prize.kupaPrize)
+        BR2_CASE(9, stats.prize.battlePrize)
+        BR2_CASE(10, stats.prize.itemPrize)
+        BR2_CASE(11, stats.prize.bankPrize)
+        BR2_CASE(12, stats.prize.gamblePrize)
+    }
+    if (mask == 0xF) {
+        mask = 0;
+    }
+    return mask;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_80109864_boardresult2);
 
