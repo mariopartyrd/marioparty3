@@ -488,6 +488,7 @@ NOP_OBJECTS := \
 	build/src/overlays/duel04/410910.c.o \
 	build/src/overlays/duel03/3FE1F0.c.o \
 	build/src/overlays/duel01/3D8AC0.c.o \
+	build/src/471D0.c.o \
 	build/src/hmfload.c.o \
 	build/src/overlays/ovl_80_shared_board/EC3B0.c.o \
 	build/src/overlays/ovl_80_shared_board/ECA50.c.o \
