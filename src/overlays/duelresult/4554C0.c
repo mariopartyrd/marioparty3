@@ -40,7 +40,43 @@ extern omObjData *D_8010D668_duelresult[];
 extern DuelResultSprSlot D_8010D900_duelresult[];
 extern s16 D_8010D912_duelresult;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_801059A0_duelresult);
+void func_8010AB50_duelresult(void);
+void func_8010AAE8_duelresult(void);
+void func_8010A938_duelresult(void);
+void func_8010AA9C_duelresult(omObjData *);
+extern u8 D_8010D860_duelresult;
+extern s32 D_8010D4C8_duelresult[];
+extern s32 *D_8010D608_duelresult[];
+extern u32 D_8010D4D4_duelresult[];
+extern s32 *D_8010D628_duelresult[];
+extern GW_SYSTEM GwSystem;
+
+void func_801059A0_duelresult(void) {
+    s32 i;
+    u32 j;
+
+    D_8010D860_duelresult = GwSystem.current_board_index;
+    omInitObjMan(0x32, 0x32);
+    func_8010AB50_duelresult();
+    func_8010AAE8_duelresult();
+    func_800D87DC_name_81(700.0f);
+    func_800D85A8_name_81(1.6f);
+    func_8005A6B0_main();
+    omAddPrcObj(func_8010A938_duelresult, 0x300, 0x2000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_8010AA9C_duelresult);
+
+    for (i = 1; i < 8; i++) {
+        for (j = 0; j < D_8010D4C8_duelresult[0]; j++) {
+            D_8010D608_duelresult[i][j + 1] = func_80017BB8_main(i, D_8010D4C8_duelresult[j + 1]);
+        }
+    }
+
+    for (i = 1; i < 8; i++) {
+        for (j = 0; j < D_8010D4D4_duelresult[0]; j++) {
+            D_8010D628_duelresult[i][j + 1] = func_80017BB8_main(i, D_8010D4D4_duelresult[j + 1]);
+        }
+    }
+}
 
 void func_80105B60_duelresult(omObjData *obj) {
     D_8010D864_duelresult->scale.x = sindf(obj->rot.x) * obj->rot.z;
