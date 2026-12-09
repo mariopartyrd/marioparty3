@@ -308,6 +308,7 @@ build/src/2.0L/rmon/rmonmain.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmontask.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmoncmds.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonregs.c.o: OPTFLAGS = -O2
+build/src/2.0L/io/devmgr.c.o: OPTFLAGS = -O2
 build/src/88CF0.c.o: CFLAGS = -G0 -mips3 -mgp32 -mfp32 -D_LANGUAGE_C -Wa,--force-n64align
 
 # Files that have scommon
