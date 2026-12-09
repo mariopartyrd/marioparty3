@@ -77,7 +77,36 @@ int __rmonGetGRegisters(KKHeaderR_ *req) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonSetGRegisters);
+int __rmonSetGRegisters(KKHeaderR_ *req) {
+    register KKGregEvent_ *request = (KKGregEvent_ *)req;
+    RmonThreadR_ *tptr;
+    u64 *tcbregptr;
+    register int i;
+    KKObjectEventR_ reply;
+
+    if (request->header.method == 0) {
+        tptr = __rmonGetTCB(request->tid);
+        if (tptr == NULL) {
+            return -2;
+        }
+        for (i = 1, tcbregptr = &tptr->regs[0]; i < 26; i++, tcbregptr++) {
+            *tcbregptr = (s32)request->gregs[i];
+        }
+        for (i = 28, tcbregptr = &tptr->regs[25]; i < 34; i++, tcbregptr++) {
+            *tcbregptr = (s32)request->gregs[i];
+        }
+        tptr->cause = request->gregs[34];
+        tptr->pc = request->gregs[35];
+        tptr->sr = request->gregs[36];
+    } else {
+        return -2;
+    }
+    reply.object = request->tid;
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    return 0;
+}
 
 int __rmonGetFRegisters(KKHeaderR_ *req) {
     KKObjectEventR_ *request = (KKObjectEventR_ *)req;
