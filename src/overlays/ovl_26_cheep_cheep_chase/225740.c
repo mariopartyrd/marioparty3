@@ -1,4 +1,5 @@
 #include "common.h"
+#include "overlays/minigame.h"
 
 #define ANIMMDL_MAX 40
 
@@ -81,7 +82,43 @@ void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801059BC_cheep_cheep_chase);
+void func_8010D560_cheep_cheep_chase(void);
+void func_80105BBC_cheep_cheep_chase(void);
+void func_801076B4_cheep_cheep_chase(CheepChaseWork40 *);
+void func_80105F50_cheep_cheep_chase(omObjData *);
+void func_80105DD0_cheep_cheep_chase(omObjData *);
+extern const s16 D_8010E050_cheep_cheep_chase[];
+extern const s16 D_8010E05C_cheep_cheep_chase[];
+extern const s16 D_8010E06C_cheep_cheep_chase[];
+
+void func_801059BC_cheep_cheep_chase(void) {
+    s32 camIndex;
+
+    Hu3DAnimInit(50);
+    func_800142A0_main(0x20);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -56.0f, 50.0f, 56.0f);
+    func_8000B5F0_main(1);
+    camIndex = func_8000B638_main();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 30.0f, 80.0f, 4000.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_8010D560_cheep_cheep_chase();
+    func_80105BBC_cheep_cheep_chase();
+    func_8010D6F4_cheep_cheep_chase(0, 0, -1, 0, 0, func_801076B4_cheep_cheep_chase, 0, 0);
+    omAddObj(100, 0, 0, -1, func_80105F50_cheep_cheep_chase);
+    omAddObj(1000, 0, 0, -1, func_80105DD0_cheep_cheep_chase);
+    func_80045010_main(D_8010E050_cheep_cheep_chase, 1);
+    func_80045010_main(D_8010E05C_cheep_cheep_chase, 1);
+    func_80045010_main(D_8010E06C_cheep_cheep_chase, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105BBC_cheep_cheep_chase);
 
