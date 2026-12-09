@@ -287,6 +287,7 @@ build/src/2.0L/libc/xldtob.c.o: OPTFLAGS = -O2
 build/src/2.0L/debug/kdebugserver.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/viswapcontext.c.o: OPTFLAGS = -O2
 build/src/2.0L/os/initialize_kmc.c.o: OPTFLAGS = -O2
+build/src/2.0L/os/initialize_msp.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonbrk.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonmisc.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonsio.c.o: OPTFLAGS = -O2
