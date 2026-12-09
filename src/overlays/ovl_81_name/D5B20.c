@@ -780,7 +780,144 @@ s32 func_800F0EA8_name_81(s16 arg0, s16 arg1, s16 arg2) {
     return win;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F0FE8_name_81);
+typedef struct NamePauseMesWork {
+    /* 0x00 */ s32 *mes;
+    /* 0x04 */ u16 unk_04;
+} NamePauseMesWork;
+extern s32 D_801053E8_name_81;
+extern s32 D_801053EC_name_81;
+extern s16 D_80101248_name_81;
+
+void func_800F0FE8_name_81(void) {
+    NamePauseMesWork *work;
+    s32 *mes;
+    s16 sel;
+    s16 sel2;
+    s16 prev;
+    s32 help;
+    s32 i;
+    GW_SYSTEM *system;
+
+    work = HuPrcCurrentGet()->user_data;
+
+    mes = work->mes;
+    sel = work->unk_04;
+    system = &GwSystem;
+    prev = -1;
+
+    if (D_8010124C_name_81 != 0) {
+        D_801053E8_name_81 = func_800F0EA8_name_81(0, 0, 0x92);
+        D_801053EC_name_81 = func_800F0EA8_name_81(2, 0x64, 0x92);
+    }
+
+    while (1) {
+        if (D_8010124C_name_81 != 0) {
+            sel2 = D_80101248_name_81;
+        } else {
+            sel2 = func_8006014C_main(sel);
+        }
+
+        if (((sel2 != prev) && (sel2 != -1)) || (D_8010124A_name_81 != 0)) {
+            if ((D_8010124A_name_81 == 0) && (D_8010124C_name_81 != 0)) {
+                switch (sel2) {
+                    case 0:
+                    case 7:
+                        func_800F0E4C_name_81(D_801053E8_name_81, 0);
+                        break;
+                    default:
+                        func_800F0E4C_name_81(D_801053E8_name_81, 1);
+                }
+            }
+
+            prev = sel2;
+            D_8010124A_name_81 = 0;
+
+            switch (mes[prev]) {
+                case 0x5102:
+                    for (i = 0; i < 2; i++) {
+                        if (GwPlayer[i].stat & 1) {
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x5104), i);
+                        } else {
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x5103), i);
+                        }
+                    }
+                    break;
+
+                case 0x5105:
+                    if (system->show_minigame_explanations == 0) {
+                        func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x5106), 0);
+                    } else {
+                        func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x5107), 0);
+                    }
+                    break;
+
+                case 0x5108:
+                    switch (system->message_speed) {
+                        case 0:
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x5109), 0);
+                            break;
+                        case 1:
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x510A), 0);
+                            break;
+                        case 2:
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x510B), 0);
+                            break;
+                    }
+                    break;
+
+                case 0x510C:
+                    switch (system->save_mode) {
+                        case 0:
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x510D), 0);
+                            break;
+                        case 1:
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x510E), 0);
+                            break;
+                        case 2:
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x510F), 0);
+                            break;
+                    }
+                    break;
+
+                case 0x5121:
+                    switch (system->walk_speed) {
+                        case 0:
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x5122), 0);
+                            break;
+                        case 1:
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x5123), 0);
+                            break;
+                        case 2:
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x5124), 0);
+                            break;
+                    }
+                    break;
+
+                case 0x5127:
+                    switch (system->show_com_minigames) {
+                        case 0:
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x5128), 0);
+                            break;
+                        case 1:
+                            func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x5129), 0);
+                            break;
+                    }
+                    break;
+
+                case 0x512C:
+                    if (_CheckFlag(0x20) != 0) {
+                        func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x512B), 0);
+                    } else {
+                        func_8005B6BC_main(D_801053E0_name_81->amount, func_800F0700_name_81(0x512A), 0);
+                    }
+                    break;
+            }
+
+            func_800F0DF8_name_81(D_801053E0_name_81->amount, mes[prev]);
+        }
+        HuPrcVSleep();
+    }
+}
 
 Process *func_800F1340_name_81(s32 arg0, s32 arg1, s32 arg2) {
     Process *process = omAddPrcObj(func_800F0FE8_name_81, 0x1005, 0, 0x40);
