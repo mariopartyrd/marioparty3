@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct ParticleEntry {
     /* 0x00 */ char unk00[4];
     /* 0x04 */ f32 unk04;
@@ -1173,7 +1174,28 @@ s32 func_80110724_mstory4(s16 modelId, f32 x, f32 y, f32 z) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110888_mstory4);
+void func_80110888_mstory4(s16 modelId, f32 x, f32 y, f32 z) {
+    s16 i;
+    u8 *hmfData;
+    u8 *modelSetup;
+    u8 *entry;
+
+    hmfData = (u8 *)HmfModelData[modelId].hmf;
+    modelSetup = (u8 *)HmfModelData[modelId].unkBC;
+    entry = *(u8 **)(modelSetup + 0x58);
+
+    *(f32 *)(modelSetup + 0x08) = x;
+    *(f32 *)(modelSetup + 0x0C) = y;
+
+    i = 0;
+    if (*(s16 *)(hmfData + 0x1A) > 0) {
+        do {
+            *(f32 *)(entry + 0x1C) = -z;
+            i++;
+            entry += 0x30;
+        } while (i < *(s16 *)(hmfData + 0x1A));
+    }
+}
 
 s16 func_801108FC_mstory4(s32 arg0, s32 arg1) {
     s16 modelId;
