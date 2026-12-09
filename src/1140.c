@@ -711,7 +711,184 @@ void func_80001348_main(UnkStruct_80001348 *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80001408_main);
+typedef struct UnkSeqTrack1408 {
+    /* 0x00 */ ALSeqPlayer *seqp;
+    /* 0x04 */ char unk04[0x10];
+    /* 0x14 */ s32 flags;
+    /* 0x18 */ char unk18[2];
+    /* 0x1A */ s16 bank;
+    /* 0x1C */ char unk1C[4];
+    /* 0x20 */ s32 state;
+    /* 0x24 */ s32 fadeStep;
+    /* 0x28 */ s32 fadeTimer;
+    /* 0x2C */ s8 fadeVol;
+    /* 0x2D */ char unk2D[2];
+    /* 0x2F */ s8 vol;
+    /* 0x30 */ u8 unk30;
+    /* 0x31 */ u8 unk31;
+    /* 0x32 */ s8 unk32;
+} UnkSeqTrack1408; // size: 0x34
+
+typedef struct UnkSeqCmd1408 {
+    /* 0x00 */ s8 type;
+    /* 0x01 */ s8 slot;
+    /* 0x02 */ char unk02[2];
+    /* 0x04 */ union {
+        s32 i;
+        struct {
+            s16 hi;
+            s16 lo;
+        } s;
+        struct {
+            u8 b0;
+            u8 b1;
+            u8 b2;
+            u8 b3;
+        } b;
+    } arg;
+} UnkSeqCmd1408; // size: 0x8
+
+void func_80001408_main(void) {
+    UnkSeqCmd1408 *msg;
+    UnkSeqTrack1408 *e;
+    s32 i;
+    s32 n;
+
+    for (n = 0; n < D_800A97B8_main->unk1E; n++) {
+        msg = (UnkSeqCmd1408 *)&D_800A97B8_main->unk20[n];
+        e = (UnkSeqTrack1408 *)&D_800A97B8_main->unk00[msg->slot];
+        switch (msg->type) {
+            case 0:
+                e->flags |= 2;
+                break;
+            case 1:
+                e->flags = (e->flags & ~0x18) | 1;
+                e->bank = msg->arg.s.lo;
+                e->unk32 = 0;
+                break;
+            case 2:
+                e->vol = msg->arg.b.b3;
+                if (e->flags & 3) {
+                    e->flags |= 4;
+                } else {
+                    alSeqpSetVol(e->seqp, func_8000113C_main(func_800012C4_main((UnkStruct_800012C4 *)e)));
+                }
+                break;
+            case 3:
+                for (i = 0; i < D_800A97B8_main->unk18; i++) {
+                    e = (UnkSeqTrack1408 *)&D_800A97B8_main->unk00[i];
+                    e->vol = msg->arg.b.b3;
+                    if (e->flags & 3) {
+                        e->flags |= 4;
+                    } else {
+                        alSeqpSetVol(e->seqp, func_8000113C_main(func_800012C4_main((UnkStruct_800012C4 *)e)));
+                    }
+                }
+                break;
+            case 4:
+                D_800A97B8_main->unk1A = msg->arg.b.b3;
+                for (i = 0; i < D_800A97B8_main->unk18; i++) {
+                    e = (UnkSeqTrack1408 *)&D_800A97B8_main->unk00[i];
+                    e->fadeTimer = 0;
+                    e->fadeVol = 0x7F;
+                    alSeqpSetVol(e->seqp, func_8000113C_main(func_800012C4_main((UnkStruct_800012C4 *)e)));
+                }
+                break;
+            case 6:
+                if (!(e->flags & 1)) {
+                    alSeqpStop(e->seqp);
+                    e->state = 1;
+                }
+                e->flags = 0;
+                break;
+            case 7:
+                for (i = 0; i < D_800A97B8_main->unk18; i++) {
+                    e = (UnkSeqTrack1408 *)&D_800A97B8_main->unk00[i];
+                    if (!(e->flags & 1)) {
+                        alSeqpStop(e->seqp);
+                        e->state = 1;
+                    }
+                    e->flags = 0;
+                }
+                break;
+            case 8:
+                e->fadeTimer = (msg->arg.i > 0) ? msg->arg.i : 1;
+                e->fadeStep = 0x7F000000 / e->fadeTimer;
+                e->fadeVol = 0x7F;
+                break;
+            case 9:
+                for (i = 0; i < D_800A97B8_main->unk18; i++) {
+                    e = (UnkSeqTrack1408 *)&D_800A97B8_main->unk00[i];
+                    if (e->state >= 3) {
+                        e->fadeTimer = (msg->arg.i > 0) ? msg->arg.i : 1;
+                        e->fadeStep = 0x7F000000 / e->fadeTimer;
+                        e->fadeVol = 0x7F;
+                    }
+                }
+                break;
+            case 10:
+                if (!(e->flags & 1)) {
+                    alSeqpStop(e->seqp);
+                }
+                e->flags = (e->flags | 8) & ~0x10;
+                break;
+            case 11:
+                for (i = 0; i < D_800A97B8_main->unk18; i++) {
+                    e = (UnkSeqTrack1408 *)&D_800A97B8_main->unk00[i];
+                    if (!(e->flags & 1)) {
+                        alSeqpStop(e->seqp);
+                    }
+                    e->flags = (e->flags | 8) & ~0x10;
+                }
+                break;
+            case 12:
+                func_80001348_main((UnkStruct_80001348 *)e, msg->arg.i);
+                break;
+            case 13:
+                for (i = 0; i < D_800A97B8_main->unk18; i++) {
+                    e = (UnkSeqTrack1408 *)&D_800A97B8_main->unk00[i];
+                    if (e->flags & 8) {
+                        func_80001348_main((UnkStruct_80001348 *)e, msg->arg.i);
+                    }
+                }
+                break;
+            case 14:
+                if (msg->arg.i != 0) {
+                    e->fadeTimer = (msg->arg.i > 0) ? -msg->arg.i : -1;
+                    e->fadeStep = 0x7F000000 / -e->fadeTimer;
+                    e->fadeVol = 0;
+                    if (e->flags & 3) {
+                        e->flags |= 0x20;
+                    } else {
+                        alSeqpSetVol(e->seqp, 0);
+                    }
+                }
+                break;
+            case 15:
+                e->flags = (e->flags & ~0x18) | 1;
+                e->bank = msg->arg.s.lo;
+                e->unk32 = 1;
+                for (i = 0; i < D_800A97B8_main->unk18; i++) {
+                    if (i != msg->slot) {
+                        e = (UnkSeqTrack1408 *)&D_800A97B8_main->unk00[i];
+                        if (e->state >= 2) {
+                            if (e->state == 4) {
+                                alSeqpStop(e->seqp);
+                            }
+                            e->flags = (e->flags | 8) & ~0x10;
+                            e->fadeTimer = 0;
+                            e->unk30 = msg->slot;
+                            e->unk31 = D_800A97B8_main->unk04[e->bank].unk4[0];
+                            e->flags |= 0x40;
+                        }
+                    }
+                }
+                break;
+        }
+    }
+    D_800A97B8_main->unk1E = 0;
+}
+
 
 typedef struct UnkStruct_80001ADC {
     /* 0x00 */ ALCSPlayer *seqp;
