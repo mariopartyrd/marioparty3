@@ -40,7 +40,47 @@ void func_80105AAC_last5(s16 window) {
     func_800EE2C0_shared_board(window);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105B04_last5);
+s16 func_80105B04_last5(s32 mes, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s16 x, s16 y) {
+    Last5Size size;
+    s16 window;
+
+    if (arg1 != 0) {
+        func_8006022C_main(arg1, 0);
+    }
+    if (arg2 != 0) {
+        func_8006022C_main(arg2, 1);
+    }
+    if (arg3 != 0) {
+        func_8006022C_main(arg3, 2);
+    }
+    if (arg4 != 0) {
+        func_8006022C_main(arg4, 3);
+    }
+    if (arg5 != 0) {
+        func_8006022C_main(arg5, 4);
+    }
+    func_80060394_main(1, &size, mes);
+    window = func_80105A68_last5(&size, x, y);
+    if (arg1 != 0) {
+        func_8005B6BC_main(window, arg1, 0);
+    }
+    if (arg2 != 0) {
+        func_8005B6BC_main(window, arg2, 1);
+    }
+    if (arg3 != 0) {
+        func_8005B6BC_main(window, arg3, 2);
+    }
+    if (arg4 != 0) {
+        func_8005B6BC_main(window, arg4, 3);
+    }
+    if (arg5 != 0) {
+        func_8005B6BC_main(window, arg5, 4);
+    }
+    func_8005B43C_main(window, mes, -1, -1);
+    func_80061388_main(window);
+    func_800EE2C0_shared_board(window);
+    return window;
+}
 
 void func_80105C9C_last5(s16 arg0) {
     func_80061A5C_main(arg0, 0);
@@ -95,6 +135,7 @@ void MBGuideFaceSet(Object *arg0, s32 arg1);
 #include "../ovl_80_shared_board/106A50.h"
 #include "../ovl_80_shared_board/113520.h"
 #include "../ovl_80_shared_board/ECA50.h"
+
 extern Vec D_80107480_last5;
 extern Vec D_8010748C_last5;
 extern Vec D_80107498_last5;
@@ -106,7 +147,7 @@ extern u8 D_801074E8_last5[];
 extern s32 D_80107500_last5;
 extern s32 D_80107504_last5;
 extern s32 D_80107558_last5[];
-s16 func_80105B04_last5(s32, s32, s32, s32, s32, s32, s32, s32);
+s16 func_80105B04_last5(s32, s32, s32, s32, s32, s32, s16, s16);
 void func_80105DEC_last5(void);
 void func_800138EC_main(s16, s32, s32);
 void func_800EC5B4_shared_board(s32, s32);
