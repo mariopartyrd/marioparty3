@@ -81,7 +81,7 @@ void func_80110594_option(s32, s32 *, s32 *);
 
 void func_80111A10_option(s32);
 
-void func_80111C50_option(s32);
+void func_80111C50_option(s32, u32);
 
 void func_80111BF0_option(s32);
 
@@ -1022,7 +1022,22 @@ void func_80111C20_option(s32 arg0) {
     func_8005FE90_main(D_80115A78_option[arg0].unk_00);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111C50_option);
+void func_80111C50_option(s32 arg0, u32 arg1) {
+    u32 temp_v0;
+
+    func_8005D294_main(D_80115A78_option[arg0].unk_00);
+    if (D_80115A78_option[arg0].unk_04 != 0) {
+        func_80019C00_main(D_80115A78_option[arg0].unk_04);
+        D_80115A78_option[arg0].unk_04 = 0;
+    }
+
+    temp_v0 = (u32)func_80111058_option((void *)arg1);
+    // pointer check
+    if (temp_v0 > 0x80000000U) {
+        D_80115A78_option[arg0].unk_04 = temp_v0;
+    }
+    func_8005B43C_main(D_80115A78_option[arg0].unk_00, temp_v0, -1, -1);
+}
 
 void func_80111D1C_option(s32 arg0, s8 arg1, s32 arg2) {
     func_800601BC_main(D_80115A78_option[arg0].unk_00, arg2, arg1);
@@ -1196,8 +1211,8 @@ void func_801133EC_option(s32 arg0) {
     func_80111A10_option(arg0);
 }
 
-void func_80113408_option(s32 arg0) {
-    func_80111C50_option(arg0);
+void func_80113408_option(s32 arg0, u32 arg1) {
+    func_80111C50_option(arg0, arg1);
 }
 
 void func_80113424_option(s32 arg0) {
