@@ -563,7 +563,61 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/E3CD0", func_800FCD44_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/E3CD0", func_800FCF50_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/E3CD0", func_800FD298_name_81);
+SpaceData *MBDMasuGet(s16 spaceIdx);
+s16 MBDMasuLinkMasuIdGet(u16, u16);
+f32 func_800D76D0_name_81(Vec *arg0);
+extern f32 D_80101AA4_name_81[][2];
+extern f32 D_80101ACC_name_81[][2];
+
+s32 func_800FD298_name_81(s32 arg0) {
+    Vec sp10;
+    GW_PLAYER *curPlayer;
+    GW_PLAYER *player;
+    f32 var_f4;
+    SpaceData *space;
+    SpaceData *nextSpace;
+    s32 var_s2;
+    s32 var_s4;
+    s32 i;
+    Vec *temp;
+
+    curPlayer = MBDGetPlayerStruct(arg0);
+    var_s2 = 0;
+    var_s4 = 0;
+
+    for (i = 0; i < 2; i++) {
+        if (i == arg0) {
+            continue;
+        }
+        player = MBDGetPlayerStruct(i);
+        if (curPlayer->clink == player->clink) {
+            var_s4 += curPlayer->cidx == player->cidx;
+        }
+        if (curPlayer->nlink == player->clink) {
+            var_s2 += curPlayer->nidx == player->cidx;
+        }
+    }
+
+    space = MBDMasuGet(MBDMasuLinkMasuIdGet(curPlayer->clink, curPlayer->cidx));
+    HuVecSubtract(&sp10, &MBDMasuGet(MBDMasuLinkMasuIdGet(curPlayer->nlink, curPlayer->nidx))->coords, &space->coords);
+    var_f4 = func_800D76D0_name_81(&sp10);
+    if ((var_s4 == 0) || (!(D_80101AA4_name_81[var_s4][0] < var_f4)) || (!(var_f4 <= D_80101AA4_name_81[var_s4][1]))) {
+        if (var_s2 != 0) {
+            if (D_80101ACC_name_81[var_s2][0] < 0.0f) {
+                var_f4 -= 360.0f;
+            }
+            if (!(D_80101ACC_name_81[var_s2][0] < var_f4) || (!(var_f4 <= D_80101ACC_name_81[var_s2][1]))) {
+                return 0;
+            } else {
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 1;
+    }
+}
 
 u8 func_800FD498_name_81(void) {
     s32 var_a0 = (GwSystem.current_turn - 1) / 5;
