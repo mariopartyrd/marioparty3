@@ -3,7 +3,7 @@
 extern f32 D_800BD810_main[8];
 s32 func_800575D8_main(f32 *quad);
 
-void func_80057400_main(HuSprite *sprite) {
+s32 func_80057400_main(HuSprite *sprite) {
     HuSprite_Unk84_Unk00_Struct *cel;
     f32 sinVal;
     f32 cosVal;
@@ -31,7 +31,7 @@ void func_80057400_main(HuSprite *sprite) {
     D_800BD810_main[5] = -sinVal * x1 + cosVal * y1 + sprite->unk_08;
     D_800BD810_main[6] = cosVal * x0 + sinVal * y1 + sprite->unk_04;
     D_800BD810_main[7] = -sinVal * x0 + cosVal * y1 + sprite->unk_08;
-    func_800575D8_main(D_800BD810_main);
+    return func_800575D8_main(D_800BD810_main);
 }
 
 #define INR(x, hi) ((0.0f <= (x)) & ((x) < (hi)))
@@ -107,7 +107,288 @@ s32 func_800575D8_main(f32 *quad) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprput", func_800579E4_main);
+extern s32 D_800A1EB0_main;
+extern s32 D_800A1EB4_main[4];
+extern s32 D_800A1EC4_main[];
+extern s32 D_800A1ED0_main[4];
+extern s16 D_800A1EE0_main[];
+extern s16 D_800A2018_main[];
+extern s32 D_800BD830_main;
+extern s32 D_800BD834_main;
+extern s32 D_800BD838_main;
+extern s32 D_800BD83C_main;
+extern s32 D_800BD840_main;
+extern s32 D_800BD844_main;
+extern s32 D_800BD848_main;
+extern s32 D_800BD850_main;
+extern Gfx *D_800CCF30_main;
+extern u8 D_800D2008_main;
+extern Vtx *D_800D59F4_main;
+Gfx *func_800589F4_main(Gfx *gfx, HuSprite *sprite, Vtx *vtx, Mtx *mtx, s32 arg4);
+void func_8003521C_main(f32 (*m)[4], f64 x, f64 y, f64 angle);
+void func_80017C10_main(Mtx *, f32, f32, f32);
+void func_80017CD0_main(Mtx *, f32, f32, f32);
+void func_800898F0_main(Mtx *, Mtx *);
+
+void func_800579E4_main(Gfx **gdl, HuSprite *sprite, s32 arg2) {
+    HuSprite_Unk84_Unk00_Struct *cel;
+    Gfx *gfx;
+    Gfx *dl;
+    f32 sx;
+    f32 sy;
+    f32 ox;
+    f32 oy;
+    f32 mf[4][4];
+    s32 w;
+    s32 idx;
+    s32 rm;
+    s32 isI;
+    s32 size;
+    Vtx *vtx;
+
+    gfx = *gdl;
+    sx = sprite->unk_18;
+    sy = sprite->unk_1C;
+    if (sprite->unk_84 == NULL) {
+        return;
+    }
+    cel = &sprite->unk_84->unk00[sprite->unk_90];
+    if ((sx <= 0.0f) | (sy <= 0.0f)) {
+        return;
+    }
+    if (func_80057400_main(sprite) == 0) {
+        return;
+    }
+    gDPSetScissor(gfx++, G_SC_NON_INTERLACE, sprite->unk_204, sprite->unk_206, sprite->unk_208, sprite->unk_20A);
+    switch (sprite->unk_84->unk18) {
+        case 4:
+            D_800BD834_main = G_IM_SIZ_4b;
+            if (sprite->unk_84->unk1A == 1) {
+                D_800BD830_main = G_IM_FMT_IA;
+                gDPSetTextureLUT(gfx++, G_TT_NONE);
+            } else {
+                D_800BD830_main = G_IM_FMT_CI;
+                if (sprite->unk_98 != NULL) {
+                    gDPLoadTLUT_pal16(gfx++, 0, sprite->unk_104);
+                } else {
+                    gDPLoadTLUT_pal16(gfx++, 0, sprite->unk_84->unk0C);
+                }
+                gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+                D_800A1EB0_main = 0x80;
+            }
+            D_800BD838_main = 0;
+            break;
+        case 8:
+            D_800BD834_main = G_IM_SIZ_8b;
+            if (sprite->unk_84->unk1A == 1) {
+                D_800BD830_main = G_IM_FMT_IA;
+                gDPSetTextureLUT(gfx++, G_TT_NONE);
+            } else {
+                D_800BD830_main = G_IM_FMT_CI;
+                if (sprite->unk_98 != NULL) {
+                    gDPLoadTLUT_pal256(gfx++, sprite->unk_104);
+                } else {
+                    gDPLoadTLUT_pal256(gfx++, sprite->unk_84->unk0C);
+                }
+                gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+                D_800A1EB0_main = 0x80;
+            }
+            D_800BD838_main = 2;
+            break;
+        case 16:
+            D_800BD834_main = G_IM_SIZ_16b;
+            if (sprite->unk_84->unk1A == 1) {
+                D_800BD830_main = G_IM_FMT_IA;
+            } else {
+                D_800BD830_main = G_IM_FMT_RGBA;
+            }
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            D_800A1EB0_main = 0x100;
+            D_800BD838_main = 2;
+            break;
+        case 32:
+            D_800BD834_main = G_IM_SIZ_32b;
+            D_800BD830_main = G_IM_FMT_RGBA;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            D_800A1EB0_main = 0x100;
+            D_800BD838_main = 2;
+            break;
+        case 0x8004:
+            D_800BD834_main = G_IM_SIZ_4b;
+            D_800BD830_main = G_IM_FMT_I;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            D_800A1EB0_main = 0x100;
+            D_800BD838_main = 0;
+            break;
+        case 0x8008:
+            D_800BD834_main = G_IM_SIZ_8b;
+            D_800BD830_main = G_IM_FMT_I;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            D_800A1EB0_main = 0x100;
+            D_800BD838_main = 2;
+            break;
+    }
+    w = (((cel->unk04 << D_800BD834_main) >> 4) << 4) >> D_800BD834_main;
+    if (w < cel->unk04) {
+        w += 16 >> D_800BD834_main;
+    }
+    switch (D_800BD830_main) {
+        case G_IM_FMT_CI:
+            if ((0x1000 >> D_800BD834_main) >= cel->unk06 * w) {
+                D_800BD844_main = cel->unk06;
+            } else {
+                D_800BD844_main = (0x1000 >> D_800BD834_main) / w;
+            }
+            break;
+        case G_IM_FMT_I:
+            if (cel->unk06 * w <= 0x1000) {
+                D_800BD844_main = cel->unk06;
+            } else {
+                D_800BD844_main = 0x1000 / w;
+            }
+            break;
+        default:
+            if ((0x2000 >> D_800BD834_main) >= cel->unk06 * w) {
+                D_800BD844_main = cel->unk06;
+            } else {
+                D_800BD844_main = (0x2000 >> D_800BD834_main) / w;
+            }
+            break;
+    }
+    D_800BD840_main = cel->unk06 / D_800BD844_main;
+    D_800BD848_main = cel->unk06 - D_800BD840_main * D_800BD844_main;
+    if (cel->unk04 % (16 >> D_800BD834_main) == 0 && ((cel->unk04 * D_800BD844_main) << D_800BD834_main) <= 0x1000) {
+        idx = cel->unk04 >> D_800A1ED0_main[D_800BD834_main];
+        if (D_800A1EE0_main[idx] >= D_800BD844_main || D_800BD844_main == D_800A2018_main[idx]) {
+            D_800BD838_main++;
+        }
+    }
+    gDPPipeSync(gfx++);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, D_800A1EB4_main[0], 2,
+                    (((u32)sprite->unk_24 >> 2) & 3) << D_800A1EB4_main[0]);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, D_800A1EB4_main[1], 2,
+                    ((((u32)sprite->unk_24 >> 4) ^ 3) & 3) << D_800A1EB4_main[1]);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, D_800A1EB4_main[2], 2,
+                    (((u32)sprite->unk_24 >> 6) & 3) << D_800A1EB4_main[2]);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_L, D_800A1EB4_main[3], 2, D_800A1EC4_main[((u32)sprite->unk_24 >> 22) & 3]);
+    if (((u32)sprite->unk_24 >> 6) & 2) {
+        gDPSetRenderMode(gfx++, 0, 0);
+        gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+        D_800BD83C_main = 4;
+    } else {
+        isI = (u16)sprite->unk_84->unk18 >> 15;
+        rm = (sprite->unk_24 & 0x4000000) ? Z_CMP | Z_UPD : 0;
+        switch (((u32)sprite->unk_24 >> 10) & 3) {
+            case 0:
+                if (sprite->unk_24 & 0x1000) {
+                    if ((sprite->unk_2C == 0x100) & (isI == 0)) {
+                        rm |= 0x0C087008;
+                    } else {
+                        rm |= 0x404240;
+                    }
+                } else {
+                    rm |= 0x0C084000;
+                }
+                break;
+            case 1:
+                if (sprite->unk_24 & 0x1000) {
+                    if ((sprite->unk_2C == 0x100) & (isI == 0)) {
+                        rm |= 0x443048;
+                    } else {
+                        rm |= 0x4041C8;
+                    }
+                } else {
+                    rm |= 0x442008;
+                }
+                break;
+            case 2:
+                if (sprite->unk_24 & 0x1000) {
+                    if ((sprite->unk_2C == 0x100) & (isI == 0)) {
+                        rm |= 0x443048;
+                    } else {
+                        rm |= 0x4041C8;
+                    }
+                } else {
+                    rm |= 0x442048;
+                }
+                break;
+        }
+        gDPSetRenderMode(gfx++, rm, 0);
+        if (isI) {
+            if (sprite->unk_2C == 0x100) {
+                gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFDF2F9);
+            } else {
+                gDPSetCombine(gfx++, 0xFF97FF, 0xFF2DFEFF);
+            }
+        } else if (sprite->unk_2C == 0x100) {
+            if (sprite->unk_24 & 0x2000000) {
+                gDPSetCombine(gfx++, 0x60FEC1, 0x33FDF2F9);
+            } else {
+                gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+            }
+        } else if (sprite->unk_24 & 0x2000000) {
+            gDPSetCombine(gfx++, 0x6096C1, 0x332DFEFF);
+        } else {
+            gDPSetCombine(gfx++, 0xFF97FF, 0xFF2CFE7F);
+        }
+        gDPSetPrimColor(gfx++, 0, 0, sprite->unk_28[0], sprite->unk_28[1], sprite->unk_28[2], sprite->unk_2C);
+        D_800BD83C_main = 1;
+    }
+    D_800BD850_main = ((u32)sprite->unk_24 >> 30) & 1;
+    gSPSegment(gfx++, 2, osVirtualToPhysical(cel->unk00));
+    if (D_800BD850_main != 0) {
+        if (sprite->unk_24 & 0x10000) {
+            ox = (sprite->unk_3C - sprite->unk_40) * cel->unk08 / cel->unk04;
+            oy = (sprite->unk_42 - sprite->unk_3E) * cel->unk0A / cel->unk06;
+            sprite->unk_04 = sprite->unk_3C + (sprite->unk_40 - sprite->unk_3C) * cel->unk08 / cel->unk04;
+            sprite->unk_08 = sprite->unk_3E + (sprite->unk_42 - sprite->unk_3E) * cel->unk0A / cel->unk06;
+        } else {
+            ox = -cel->unk08;
+            oy = cel->unk0A;
+        }
+        mf[0][2] = mf[0][3] = mf[1][2] = mf[1][3] = mf[2][0] = mf[2][1] = mf[2][3] = mf[3][2] = 0.0f;
+        mf[2][2] = mf[3][3] = 1.0f;
+        func_8003521C_main(mf, sprite->unk_04 - 160.0f, 120.0f - sprite->unk_08, sprite->unk_20);
+        func_80017CD0_main((Mtx *)mf, sx, sy, 1.0f);
+        func_80017C10_main((Mtx *)mf, ox, oy, 0.0f);
+        func_800898F0_main((Mtx *)mf, &sprite->unk_140[D_800D2008_main]);
+        gSPMatrix(gfx++, osVirtualToPhysical(&sprite->unk_140[D_800D2008_main]), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    }
+    if (sprite->unk_24 & 0x8000000) {
+        if (sprite->unk_24 & 0x10000000) {
+            if (D_800BD850_main != 0) {
+                dl = func_800589F4_main(D_800CCF30_main, sprite, sprite->unk_134[sprite->unk_120],
+                                        &sprite->unk_140[D_800D2008_main], arg2);
+            } else {
+                dl = func_800589F4_main(D_800CCF30_main, sprite, NULL, NULL, arg2);
+            }
+            gSPEndDisplayList(dl++);
+            size = (u32)dl - (u32)D_800CCF30_main;
+            sprite->unk_128[sprite->unk_120] = HuMemAlloc(size);
+            bcopy(D_800CCF30_main, sprite->unk_128[sprite->unk_120], size);
+            sprite->unk_124 = sprite->unk_128[sprite->unk_120];
+            if (++sprite->unk_120 >= 3) {
+                sprite->unk_120 = 0;
+            }
+            sprite->unk_24 &= ~0x10000000;
+        }
+        gSPDisplayList(gfx++, sprite->unk_124);
+    } else if (D_800BD850_main != 0) {
+        vtx = D_800D59F4_main;
+        gfx = func_800589F4_main(gfx, sprite, vtx, &sprite->unk_140[D_800D2008_main], arg2);
+        if (!(sprite->unk_24 & 0x2000)) {
+            D_800D59F4_main = vtx + (D_800BD840_main + 2) * 2;
+        } else {
+            D_800D59F4_main = vtx + (D_800BD840_main + 2) * 4;
+        }
+        *gdl = gfx;
+        return;
+    } else {
+        gfx = func_800589F4_main(gfx, sprite, NULL, NULL, arg2);
+    }
+    *gdl = gfx;
+}
+
 
 extern s32 D_800BD83C_main;
 extern s32 D_800BD840_main;
@@ -118,7 +399,7 @@ extern s32 D_800BD850_main;
 void func_8005988C_main(Gfx **gdl, HuSprite *sprite, u16 height, u16 uls, u16 ult, u16 lrs, u16 lrt, u16 cms,
                         u16 cmt, u16 masks, u16 maskt);
 
-Gfx *func_800589F4_main(Gfx *gfx, HuSprite *sprite, Vtx *vtx) {
+Gfx *func_800589F4_main(Gfx *gfx, HuSprite *sprite, Vtx *vtx, Mtx *mtx, s32 arg4) {
     HuSprite_Unk84_Unk00_Struct *cel;
     f32 texS;
     f32 tStep;
