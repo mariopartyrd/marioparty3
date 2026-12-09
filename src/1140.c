@@ -482,7 +482,7 @@ typedef struct {
     /* 0x32 */ s8 unk32;
     /* 0x33 */ char unk33[1];
     /* 0x34 */ s16 unk34;
-    /* 0x36 */ char unk36[2];
+    /* 0x36 */ s16 unk36;
     /* 0x38 */ s32 unk38;           // write index (wraps at 0x80)
     /* 0x3C */ AudioCmd cmds[0x80]; // ring buffer of commands
     /* 0x43C */ f32 unk43C;
@@ -3581,7 +3581,46 @@ void func_80006D80_main(s32 voiceSlot, s32 cmdType, f32 cmdArg) {
     osSetIntMask(mask);
 }
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80006E30_main);
+void func_80006E30_main(void) {
+    s32 i;
+    UnkAudioEntry *entry;
+
+    if (D_800A97BC_main == NULL || *(s32 *)&D_800A97BC_main->unk34 != 0) {
+        return;
+    }
+    D_800A97BC_main->unk36 = 1;
+    D_800A97BC_main->unk18 = 0;
+    func_80003FB4_main();
+    func_80006830_main();
+    for (i = 0; i < D_800A97BC_main->unk14; i++) {
+        entry = &D_800A97BC_main->unk08[i];
+        func_80004928_main((UnkStruct_800048D0 *)entry);
+        func_800049E8_main((UnkSeqVoice *)entry);
+        func_8000499C_main((UnkStruct_800048D0 *)entry);
+        if (entry->unk04 != 4) {
+            if (entry->unk04 == 2) {
+                if (D_800A97BC_main->unk32 >= 0) {
+                    entry->unk00 |= 0x4000;
+                    func_8000658C_main((UnkSndVoice *)entry, 0);
+                }
+            }
+        } else {
+            func_80004D4C_main((UnkSfx4D4C *)entry);
+            func_80005BAC_main((UnkSndVoice *)entry, func_80005850_main((UnkSndLfo *)entry));
+            func_80005FE4_main((UnkSndVoice *)entry);
+            func_80006148_main((UnkSndVoice *)entry);
+            func_800062A8_main((UnkSndVoice *)entry);
+            if (entry->unk04 < 2) {
+                D_800A97BC_main->unk18--;
+            }
+        }
+    }
+    if (D_800A97BC_main->unk32 == 0x7F) {
+        func_800068B8_main();
+    }
+    D_800A97BC_main->unk36 = 0;
+}
+
 
 void func_80006FC4_main(void) {
     UnkAudioEntry *entry;
