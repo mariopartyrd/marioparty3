@@ -156,6 +156,7 @@ extern omObjData *D_801163D8_duel05;
 void func_800FC5B4_name_81(void (*)(void));
 
 #include "game/board.h"
+
 extern f32 D_801156CC_duel05;
 extern Object *D_80100F44_name_81;
 
@@ -1375,7 +1376,52 @@ void func_8010A220_duel05(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     func_800FADB4_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010AAC0_duel05);
+extern char D_801156B8_duel05[];
+
+void func_8010AAC0_duel05(Object *arg0, s32 arg1) {
+    Object *model;
+    f32 scale;
+    f32 angle;
+
+    if (arg1 != 0) {
+        D_801163B8_duel05 = func_800D8010_name_81(8, (s32)D_801156B8_duel05);
+        func_800D8944_name_81(D_801163B8_duel05);
+        func_800D8F0C_name_81(D_801163B8_duel05);
+    } else {
+        HuPrcSleep(3);
+    }
+    model = func_800D8010_name_81(0x21, 0);
+    func_8001C258_main(model->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(model->omObj1->model[0], 0x800);
+    func_8001C448_main(model->omObj1->model[0]);
+    HuVecCopy3F(&model->coords, &arg0->coords);
+    model->coords.y += 5.0f;
+    HuAudFXPlay(0x1E3);
+
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 10.0f; scale = (f32)((f64)scale + 1.0)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    if (arg1 != 0) {
+        HuVecCopy3F(&D_801163B8_duel05->coords, &arg0->coords);
+        HuVecCopy3F(&D_801163B8_duel05->rot, &arg0->rot);
+        func_800D8E88_name_81(D_801163B8_duel05);
+        func_800D8F0C_name_81(arg0);
+    }
+
+    for (; scale >= 1.0f; scale = (f32)((f64)scale - 1.0)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_800D8F3C_name_81(model);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010AD58_duel05);
 
