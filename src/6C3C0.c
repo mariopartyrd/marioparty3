@@ -117,7 +117,45 @@ void func_8006B7C0_main(ALSynConfig *c) {
     n_syn->heap = hp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BA3C_main);
+s32 func_8006BD3C_main(ALPlayer **client);
+s32 func_8006BC98_main(s32 micros);
+void func_8006BC00_main(void);
+Acmd *func_8006F820_main(s32 sampleOffset, Acmd *cmdList);
+
+Acmd *func_8006BA3C_main(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen) {
+    ALPlayer *client;
+    Acmd *cmdlEnd = cmdList;
+    Acmd *cmdPtr;
+    s32 nOut;
+    s16 *lOutBuf = outBuf;
+
+    if (n_syn->head == NULL) {
+        *cmdLen = 0;
+        return cmdList;
+    }
+
+    for (n_syn->paramSamples = func_8006BD3C_main(&client);
+         n_syn->paramSamples - n_syn->curSamples < outLen;
+         n_syn->paramSamples = func_8006BD3C_main(&client)) {
+        n_syn->paramSamples &= ~0xF;
+        client->samplesLeft += func_8006BC98_main((*client->handler)(client));
+    }
+
+    n_syn->paramSamples &= ~0xF;
+
+    while (outLen > 0) {
+        nOut = MIN(n_syn->maxOutSamples, outLen);
+        cmdPtr = cmdlEnd;
+        n_syn->sv_dramout = (s32)lOutBuf;
+        cmdlEnd = func_8006F820_main(n_syn->curSamples, cmdPtr);
+        outLen -= nOut;
+        lOutBuf += nOut << 1;
+        n_syn->curSamples += nOut;
+    }
+    *cmdLen = (s32)(cmdlEnd - cmdList);
+    func_8006BC00_main();
+    return cmdlEnd;
+}
 
 ALLink *func_8006BBBC_main(void) {
     ALLink *p = NULL;
