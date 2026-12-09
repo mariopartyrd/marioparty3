@@ -101,7 +101,59 @@ void func_8006C408_main(N_ALCSPlayer *seqp) {
 
 INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006C4C8_main);
 
-INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006CD00_main);
+void func_8006CE90_main(ALEventQueue *evtq, ALEventListItem *item);
+void func_8006CF20_main(N_ALCSPlayer *seqp, f32 tempo);
+
+void func_8006CD00_main(N_ALCSPlayer *seqp, N_ALEvent *event) {
+    ALTempoEvent *tevt = &event->msg.tempo;
+    N_ALEvent evt;
+    s32 tempo;
+    s32 oldUspt;
+    u32 ticks;
+    ALMicroTime tempDelta, curDelta = 0;
+    ALEventListItem *thisNode, *nextNode, *firstTemp = 0;
+
+    if (event->msg.tempo.status == AL_MIDI_Meta) {
+        if (event->msg.tempo.type == AL_MIDI_META_TEMPO) {
+            oldUspt = seqp->uspt;
+            tempo = (tevt->byte1 << 16) | (tevt->byte2 << 8) | (tevt->byte3 << 0);
+            func_8006CF20_main(seqp, (f32)tempo);
+
+            thisNode = (ALEventListItem *)seqp->evtq.allocList.next;
+            while (thisNode) {
+                curDelta += thisNode->delta;
+                nextNode = (ALEventListItem *)thisNode->node.next;
+                if (thisNode->evt.type == AL_CSP_NOTEOFF_EVT) {
+                    alUnlink((ALLink *)thisNode);
+
+                    if (firstTemp) {
+                        alLink((ALLink *)thisNode, (ALLink *)firstTemp);
+                    } else {
+                        thisNode->node.next = 0;
+                        thisNode->node.prev = 0;
+                        firstTemp = thisNode;
+                    }
+                    tempDelta = curDelta;
+                    if (nextNode) {
+                        curDelta -= thisNode->delta;
+                        nextNode->delta += thisNode->delta;
+                    }
+                    thisNode->delta = tempDelta;
+                }
+                thisNode = nextNode;
+            }
+
+            thisNode = firstTemp;
+            while (thisNode) {
+                nextNode = (ALEventListItem *)thisNode->node.next;
+                ticks = thisNode->delta / oldUspt;
+                thisNode->delta = ticks * seqp->uspt;
+                func_8006CE90_main(&seqp->evtq, thisNode);
+                thisNode = nextNode;
+            }
+        }
+    }
+}
 
 void func_8006CE90_main(ALEventQueue *evtq, ALEventListItem *item) {
     OSIntMask mask;
