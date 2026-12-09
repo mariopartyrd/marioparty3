@@ -20,7 +20,7 @@ typedef struct MgEntityWork {
     /* 0x1E */ u8 unk_1E;
     /* 0x1F */ u8 unk_1F;
     /* 0x20 */ s16 unk_20;
-    /* 0x22 */ char unk_22[2];
+    /* 0x22 */ u16 unk_22;
     /* 0x24 */ s16 unk_24;
     /* 0x26 */ char unk_26[2];
     /* 0x28 */ s32 unk_28;
@@ -37,7 +37,7 @@ typedef struct MgEntityWork {
 extern MgEntityWork *D_8010F32C_fowl_play;
 void func_8010D2F0_fowl_play(s16);
 
-void func_8010B8D4_fowl_play(MgEntityWork *);
+s32 func_8010B8D4_fowl_play(MgEntityWork *);
 
 void func_80106960_fowl_play(omObjData *);
 void func_800E1490_minigame(u8);
@@ -96,6 +96,13 @@ typedef struct FowlTex {
 
 void func_80034998_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_800341D0_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+extern s32 D_8010E8CC_fowl_play[];
+extern s16 D_8010E8DC_fowl_play[];
+extern s16 D_8010EA14_fowl_play[];
+void *memcpy(void *, const void *, unsigned int);
+void *HuMemAlloc(s32 size);
+void HuMemFree(void *ptr);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
 
@@ -317,7 +324,155 @@ void func_8010B564_fowl_play(Gfx **gdl, FowlImg *img, u8 fmt, u8 siz, u16 lines,
     *gdl = gfx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010B8D4_fowl_play);
+s32 func_8010B8D4_fowl_play(MgEntityWork *arg0) {
+    FowlImg info;
+    Gfx *gfx;
+    Gfx *buf;
+    Gfx *start;
+    FowlImg *img;
+    s32 fmt;
+    s32 siz;
+    s32 mode;
+    s32 w;
+    u32 lines;
+    u32 n;
+    u32 i;
+    s32 rem;
+    s32 shifts;
+    s32 masks;
+    s32 shiftt;
+    s32 maskt;
+
+    img = ((FowlTex *)arg0->unk_08)->unk00;
+    gfx = buf = HuMemAlloc(0x1000);
+    gSPSegment(gfx++, 0x0C, img->unk00);
+    gSPSegment(gfx++, 0x0E, arg0->unk_04);
+    start = gfx;
+    gDPPipeSync(gfx++);
+    switch (((FowlTex *)arg0->unk_08)->unk18) {
+        case 4:
+            siz = 0;
+            if (((FowlTex *)arg0->unk_08)->unk1A == 1) {
+                fmt = 3;
+                gDPSetTextureLUT(gfx++, G_TT_NONE);
+            } else {
+                fmt = 2;
+                gDPLoadTLUT_pal16(gfx++, 0, ((FowlTex *)arg0->unk_08)->unk0C);
+                gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+            }
+            mode = 0;
+            break;
+        case 8:
+            siz = 1;
+            if (((FowlTex *)arg0->unk_08)->unk1A == 1) {
+                fmt = 3;
+                gDPSetTextureLUT(gfx++, G_TT_NONE);
+            } else {
+                fmt = 2;
+                gDPLoadTLUT_pal256(gfx++, ((FowlTex *)arg0->unk_08)->unk0C);
+                gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+            }
+            mode = 2;
+            break;
+        case 0x10:
+            siz = 2;
+            fmt = (((FowlTex *)arg0->unk_08)->unk1A == 1) ? 3 : 0;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 2;
+            break;
+        case 0x20:
+            siz = 3;
+            fmt = 0;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 2;
+            break;
+        case 0x8004:
+            siz = 0;
+            fmt = 4;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 0;
+            break;
+        case 0x8008:
+            siz = 1;
+            fmt = 4;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 2;
+            break;
+    }
+    w = ((img->unk04 << siz) >> 4 << 4) >> siz;
+    if (w < img->unk04) {
+        w += 16 >> siz;
+    }
+    switch (fmt) {
+        case 2:
+            if ((0x1000 >> siz) >= img->unk06 * w) {
+                lines = img->unk06;
+            } else {
+                lines = (0x1000 >> siz) / w;
+            }
+            break;
+        case 4:
+            if (img->unk06 * w <= 0x1000) {
+                lines = img->unk06;
+            } else {
+                lines = 0x1000 / w;
+            }
+            break;
+        default:
+            if ((0x2000 >> siz) >= img->unk06 * w) {
+                lines = img->unk06;
+            } else {
+                lines = (0x2000 >> siz) / w;
+            }
+            break;
+    }
+    n = img->unk06 / lines;
+    rem = img->unk06 - n * lines;
+    if (img->unk04 % (16 >> siz) == 0 && (u32)((lines * img->unk04) << siz) <= 0x1000 && (D_8010E8DC_fowl_play[img->unk04 >> D_8010E8CC_fowl_play[siz]] >= lines || lines == D_8010EA14_fowl_play[img->unk04 >> D_8010E8CC_fowl_play[siz]])) {
+        mode++;
+    }
+    if (arg0->unk_28 & 0xC0000) {
+        masks = arg0->unk_1B;
+        shifts = (arg0->unk_28 >> 18) - 1;
+    } else {
+        masks = 0;
+        shifts = 0;
+    }
+    if (arg0->unk_28 & 0x300000) {
+        maskt = arg0->unk_1C;
+        shiftt = (arg0->unk_28 >> 20) - 1;
+    } else {
+        maskt = 0;
+        shiftt = 0;
+    }
+    gDPPipeSync(gfx++);
+    info = *img;
+    info.unk00 = (void *)0x0C000000;
+    if ((((arg0->unk_28 >> 31) == -1) & (n == 1)) && rem == 0) {
+        func_8010B564_fowl_play(&gfx, &info, fmt, siz, lines, 0, 0, img->unk04 - 1, img->unk06 - 1, shifts, shiftt, masks, maskt, mode);
+        gSPVertex(gfx++, 0x0E000000, 5, 0);
+        gSP2Triangles(gfx++, 0, 2, 4, 0, 2, 3, 4, 0);
+        gSP2Triangles(gfx++, 0, 4, 1, 0, 4, 3, 1, 0);
+    } else {
+        for (i = 0; i < n; i++) {
+            func_8010B564_fowl_play(&gfx, &info, fmt, siz, lines, 0, i * lines, img->unk04 - 1, (i + 1) * lines - 1, shifts, shiftt, masks, maskt, mode);
+            gSPVertex(gfx++, 0x0E000000 + i * 32, 4, 0);
+            gSP2Triangles(gfx++, 0, 2, 3, 0, 0, 3, 1, 0);
+        }
+        if (rem != 0) {
+            func_8010B564_fowl_play(&gfx, &info, fmt, siz, rem, 0, i * lines, img->unk04 - 1, img->unk06 - 1, shifts, shiftt, masks, maskt, mode);
+            gSPVertex(gfx++, 0x0E000000 + i * 32, 4, 0);
+            gSP2Triangles(gfx++, 0, 2, 3, 0, 0, 3, 1, 0);
+        }
+    }
+    gDPPipeSync(gfx++);
+    gSPEndDisplayList(gfx++);
+    arg0->unk_22 = (gfx - start);
+    arg0->unk_00 = HuMemAlloc(arg0->unk_22 * 8);
+    memcpy(arg0->unk_00, start, arg0->unk_22 * 8);
+    HuMemFree(buf);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010C1F4_fowl_play);
 
