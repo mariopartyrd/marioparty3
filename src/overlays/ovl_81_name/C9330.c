@@ -1,5 +1,12 @@
 #include "common.h"
 #include "ovl_81.h"
+typedef struct NameHelpWin {
+    s32 unk_00;
+    s32 unk_04;
+    omObjData *obj;
+    s16 winID;
+    void *mem;
+} NameHelpWin;
 
 s32 func_800E172C_name_81(s16, s32, s16, u16);
 
@@ -38,4 +45,18 @@ s32 func_800E1824_name_81(s32 arg0, s32 arg1, s32 arg2) {
     return func_800E172C_name_81(arg0, -1, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9330", func_800E1854_name_81);
+void func_800E1854_name_81(s32 arg) {
+    NameHelpWin *arg0 = (NameHelpWin *)arg;
+
+    if (arg0 != NULL) {
+        arg0->obj->data = NULL;
+        omDelObj(arg0->obj);
+        if (arg0->winID >= 0) {
+            func_8005F364_main(arg0->winID);
+            if (arg0->mem != NULL) {
+                HuMemMemoryFreeTemp(arg0->mem);
+            }
+        }
+        HuMemMemoryFreeTemp(arg0);
+    }
+}
