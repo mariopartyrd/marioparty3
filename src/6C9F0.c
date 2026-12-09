@@ -16,7 +16,41 @@ INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006BDF0_main);
 
 INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006BF60_main);
 
-INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006C408_main);
+#include "PR/n_libaudio.h"
+
+void func_8006E13C_main(void *seq, void *evt);
+void func_8006C4C8_main(N_ALCSPlayer *seqp, N_ALEvent *evt);
+void func_8006CD00_main(N_ALCSPlayer *seqp, N_ALEvent *evt);
+void func_8006CF54_main(N_ALCSPlayer *seqp);
+
+void func_8006C408_main(N_ALCSPlayer *seqp) {
+    N_ALEvent evt;
+
+    if (seqp->target == NULL) {
+        return;
+    }
+    func_8006E13C_main(seqp->target, &evt);
+    switch (evt.type) {
+        case AL_SEQ_MIDI_EVT:
+            func_8006C4C8_main(seqp, &evt);
+            func_8006CF54_main(seqp);
+            break;
+        case AL_TEMPO_EVT:
+            func_8006CD00_main(seqp, &evt);
+            func_8006CF54_main(seqp);
+            break;
+        case AL_SEQ_END_EVT:
+            seqp->state = AL_STOPPING;
+            evt.type = AL_SEQP_STOP_EVT;
+            alEvtqPostEvent(&seqp->evtq, (ALEvent *)&evt, AL_EVTQ_END);
+            break;
+        case AL_TRACK_END:
+        case AL_CSP_LOOPSTART:
+        case AL_CSP_LOOPEND:
+            func_8006CF54_main(seqp);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/6C9F0", func_8006C4C8_main);
 
