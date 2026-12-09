@@ -56,7 +56,239 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80106084
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80106504_eatsa_pizza);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_8010679C_eatsa_pizza);
+typedef struct PizzaCursor {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ f32 prevX;
+    /* 0x10 */ f32 prevY;
+    /* 0x14 */ f32 angle;
+    /* 0x18 */ f32 comAngle;
+    /* 0x1C */ char unk1C[4];
+    /* 0x20 */ s16 col;
+    /* 0x22 */ s16 row;
+    /* 0x24 */ s16 prevCol;
+    /* 0x26 */ s16 prevRow;
+    /* 0x28 */ char unk28[4];
+    /* 0x2C */ u32 unk2C;
+    /* 0x30 */ u8 unk30;
+    /* 0x31 */ char unk31;
+    /* 0x32 */ u8 side;
+    /* 0x33 */ char unk33;
+    /* 0x34 */ u8 unk34;
+    /* 0x35 */ u8 com;
+    /* 0x36 */ u8 unk36;
+    /* 0x37 */ u8 unk37;
+} PizzaCursor;
+
+typedef struct PizzaPlayerWork {
+    /* 0x000 */ char unk00[0x3C];
+    /* 0x03C */ f32 angle;
+    /* 0x040 */ f32 speed;
+    /* 0x044 */ char unk44[0x13];
+    /* 0x057 */ u8 pad;
+    /* 0x058 */ char unk58;
+    /* 0x059 */ s8 player;
+    /* 0x05A */ char unk5A[0x8E];
+    /* 0x0E8 */ void *unkE8;
+    /* 0x0EC */ char unkEC[0x6C];
+    /* 0x158 */ PizzaCursor *cursor;
+} PizzaPlayerWork;
+
+extern s16 D_80109350_eatsa_pizza;
+s32 func_800E4A90_minigame();
+u32 func_800E2250_minigame(omObjData *, s8, s8);
+void func_80105F24_eatsa_pizza(f32, f32, f32, Vec *);
+u16 func_801070E8_eatsa_pizza(omObjData *);
+void func_801078C4_eatsa_pizza(omObjData *);
+void func_80107A64_eatsa_pizza(omObjData *);
+s32 func_80107E6C_eatsa_pizza(omObjData *);
+
+void func_8010679C_eatsa_pizza(omObjData *obj) {
+    f32 pos[11];
+    u16 btn;
+    PizzaPlayerWork *w;
+    PizzaCursor *c;
+    f32 cur;
+    u16 hit;
+    u16 mode;
+    s8 pad;
+    s16 sx;
+    s16 sy;
+    u32 stick;
+    f32 dist;
+    f32 target;
+    u16 res;
+
+    btn = 0;
+    w = obj->data;
+    c = w->cursor;
+    cur = w->angle;
+    hit = 0;
+    mode = func_800E4A90_minigame();
+    c->col = (s16)(c->x + 160.0f) >> 5;
+    c->row = ((s16)(c->y + 120.0f) - 8) >> 5;
+    if (c->col >= 5) {
+        c->col -= 5;
+    }
+    switch (D_80109350_eatsa_pizza) {
+        case 2:
+            c = w->cursor;
+            pad = w->pad;
+            if (mode == 2) {
+                func_800E5690_minigame(obj, 16);
+            }
+            if (c->com == 0) {
+                stick = func_800E2250_minigame(obj, D_800CBB6E_main[pad], D_800D20A1_main[pad]);
+                sx = stick >> 16;
+                sy = stick;
+                btn = D_800D5558_main[pad];
+                c->prevCol = c->col;
+                c->prevRow = c->row;
+            } else {
+                btn = func_801070E8_eatsa_pizza(obj);
+                sy = 48;
+                sx = 48;
+            }
+            c->prevX = c->x;
+            c->prevY = c->y;
+            if (fabs(sx) < 16.0) {
+                sx = 0;
+            }
+            if (fabs(sy) < 16.0) {
+                sy = 0;
+            }
+            dist = sqrtf(sx * sx + sy * sy);
+            w->speed = dist / 6.0;
+            if (w->speed > 16.0) {
+                w->speed = 16.0f;
+            }
+            if (w->speed != 0.0) {
+                if (mode == 2) {
+                    func_800E5690_minigame(obj, 16);
+                }
+                if (c->com == 0) {
+                    target = atan2df(sx, -sy) + 180.0;
+                } else {
+                    target = c->comAngle;
+                }
+                if (target >= 360.0) {
+                    target -= 360.0;
+                }
+                if (target != cur) {
+                    if ((target - cur < -180.0f && target - cur < 0.0f) || (target - cur < 180.0f && target - cur > 0.0f)) {
+                        cur += 20.0f;
+                        if ((target - cur > -180.0f && target - cur < 0.0f) || (target - cur > 180.0f && target - cur > 0.0f)) {
+                            cur = target;
+                        }
+                        if (cur > 360.0) {
+                            cur -= 360.0;
+                        }
+                    } else {
+                        cur -= 20.0f;
+                        if ((target - cur < -180.0f && target - cur < 0.0f) || (target - cur < 180.0f && target - cur > 0.0f)) {
+                            cur = target;
+                        }
+                        if (cur < 0.0) {
+                            cur += 360.0;
+                        }
+                    }
+                }
+                w->angle = cur;
+                c->angle = cur;
+                obj->rot.z = cur - 180.0;
+                if (HmfModelData[obj->model[0]].unk40 == 0.0) {
+                    hit = 1;
+                }
+                c->unk36 = 4;
+                c->x -= sindf(target) * w->speed * 0.1;
+                c->y -= cosdf(target) * w->speed * 0.1;
+            }
+            if (c->unk37 != 0) {
+                func_8001C92C_main(obj->model[0], 1.0f);
+                c->unk37--;
+            } else {
+                func_8001C92C_main(obj->model[0], w->speed * 0.075);
+            }
+            break;
+        case 0:
+        case 1:
+            break;
+        case 3:
+        case 4:
+            func_800E5690_minigame(obj, 0);
+            func_8001C92C_main(obj->model[0], 1.0f);
+            c->unk36 = 2;
+            break;
+        case 5:
+            if (c->unk36 != 0) {
+                if (c->unk34 != 0) {
+                    func_800E5690_minigame(obj, 13);
+                    func_80045F1C_main(c->unk2C, c->side * 40 + 44, c->unk30);
+                    GwPlayer[w->player].bonusCoin += 10;
+                } else {
+                    func_800E5690_minigame(obj, 14);
+                }
+            }
+            break;
+        case 6:
+            if (w != NULL) {
+                HuMemFree(w->unkE8);
+                HuMemFree(w->cursor);
+                HuMemFree(w);
+                obj->data = NULL;
+                obj->func = NULL;
+            }
+        case 7:
+            return;
+    }
+    if (btn & 0x8000) {
+        res = func_80107E6C_eatsa_pizza(obj);
+        if (res) {
+            hit = res;
+        }
+        if (c->unk37 == 0) {
+            c->unk37 = 16;
+        }
+    }
+    if (hit == 1) {
+        CharFXPlay(0x1F, GwPlayer[w->player].chr);
+    } else if (hit == 3) {
+        CharFXPlay(0x350, GwPlayer[w->player].chr);
+    } else if (hit == 2) {
+        CharFXPlay(0x347, GwPlayer[w->player].chr);
+    }
+    if (c->unk36 != 0) {
+        c->unk36--;
+        func_801078C4_eatsa_pizza(obj);
+        func_80107A64_eatsa_pizza(obj);
+    }
+    if (c->side == 0) {
+        if (c->x < -144.0f) {
+            c->x = -144.0f;
+        }
+        if (c->x > -16.0f) {
+            c->x = -16.0f;
+        }
+    } else {
+        if (c->x < 16.0f) {
+            c->x = 16.0f;
+        }
+        if (c->x > 144.0f) {
+            c->x = 144.0f;
+        }
+    }
+    if (c->y < -104.0f) {
+        c->y = -104.0f;
+    }
+    if (c->y > 104.0f) {
+        c->y = 104.0f;
+    }
+    func_80105F24_eatsa_pizza(c->x, c->y, c->z, (Vec *)pos);
+    obj->trans.x = pos[0];
+    obj->trans.y = pos[1];
+    func_800E4E30_minigame(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801070E8_eatsa_pizza);
 
