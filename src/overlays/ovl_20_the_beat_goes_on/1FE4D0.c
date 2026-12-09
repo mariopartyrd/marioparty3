@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct BeatGoesOnTimer {
     /* 0x00 */ s32 unk00;
     /* 0x04 */ f32 unk04;
@@ -166,7 +167,152 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80107504_the_beat_goes_on);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010775C_the_beat_goes_on);
+typedef struct BeatGoesOnCount {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s8 unk02;
+} BeatGoesOnCount;
+extern u8 D_8010C310_the_beat_goes_on;
+void func_80105F60_the_beat_goes_on(f32);
+void func_801060B0_the_beat_goes_on(f32);
+void func_80106204_the_beat_goes_on(f32);
+s32 func_800E6E8C_minigame(void);
+void func_8004A950_main(void);
+
+#define BG_ANIM_DONE(mdl) (HmfModelData[mdl].unk40 >= D_800CCF58_main[HmfModelData[mdl].unk02].unk02 - 2.0f)
+
+void func_8010775C_the_beat_goes_on(omObjData *arg0) {
+    BeatGoesOnCount *cnt = arg0->data;
+    BeatGoesOnWork *w;
+    s16 mdl;
+
+    mdl = arg0->model[1];
+    if (BG_ANIM_DONE(mdl)) {
+        func_8001C814_main(mdl, 2, 1);
+    }
+    mdl = arg0->model[2];
+    if (BG_ANIM_DONE(mdl)) {
+        func_8001C814_main(mdl, 2, 1);
+    }
+    mdl = arg0->model[3];
+    if (BG_ANIM_DONE(mdl)) {
+        func_8001C814_main(mdl, 2, 1);
+    }
+    w = D_8010C4E4_the_beat_goes_on->data;
+    if ((u8)func_800E6E8C_minigame() == 1) {
+        if (cnt->unk02 >= 73) {
+            w->unk16 = 1;
+            w->unk17 = 1;
+            cnt->unk02 = 0;
+        } else {
+            cnt->unk02++;
+        }
+        return;
+    }
+    if ((u8)func_800E6E8C_minigame() != 2) {
+        return;
+    }
+    if (arg0->work[0] == 6) {
+        return;
+    }
+    if (arg0->work[0] == 0) {
+        func_80106204_the_beat_goes_on(33.0f);
+        if (CZoom == 1060.0f && Center.z == 140.0f && CRot.x == -40.0f) {
+            arg0->work[0] = 1;
+        }
+    } else if (arg0->work[0] == 5) {
+        if (cnt->unk02 >= 30) {
+            HuAudSeqPlay(0x40);
+            cnt->unk02 = 0;
+        } else {
+            cnt->unk02++;
+        }
+        switch (D_8010C310_the_beat_goes_on) {
+            case 0:
+                func_801060B0_the_beat_goes_on(63.5f);
+                if (CZoom == 2200.0f && Center.z == 380.0f && CRot.x == -30.0f) {
+                    D_8010C310_the_beat_goes_on = 1;
+                }
+                break;
+            case 1:
+                func_80105F60_the_beat_goes_on(63.5f);
+                if (CZoom == 700.0f && Center.z == 880.0f && CRot.x == -10.0f) {
+                    D_8010C310_the_beat_goes_on = 2;
+                    arg0->work[0] = 6;
+                }
+                break;
+        }
+    } else {
+        w->unk08 = 1;
+        if (D_8010C4E9_the_beat_goes_on < 4 && cnt->unk00 >= (s16)D_8010C4A0_the_beat_goes_on[D_8010C4E9_the_beat_goes_on][1]) {
+            if (D_8010C4A0_the_beat_goes_on[D_8010C4E9_the_beat_goes_on][0] == 0x8000) {
+                func_8001C624_main(arg0->model[0], HmfModelData[arg0->motion[3]].unk02, 0, 1, 2);
+                func_8001C92C_main(arg0->model[0], 1.0f);
+                arg0->work[0] = 4;
+                w->unk2A[D_8010C4E9_the_beat_goes_on] = 1;
+                w->unk0C = 1;
+                w->unk0A = 0x8000;
+            } else if (D_8010C4A0_the_beat_goes_on[D_8010C4E9_the_beat_goes_on][0] == 0x4000) {
+                func_8001C624_main(arg0->model[0], HmfModelData[arg0->motion[1]].unk02, 0, 1, 2);
+                func_8001C92C_main(arg0->model[0], 1.0f);
+                arg0->work[0] = 2;
+                w->unk3A[D_8010C4E9_the_beat_goes_on] = 1;
+                w->unk0C = 1;
+                w->unk0A = 0x4000;
+            } else if (D_8010C4A0_the_beat_goes_on[D_8010C4E9_the_beat_goes_on][0] == 0x2000) {
+                func_8001C624_main(arg0->model[0], HmfModelData[arg0->motion[2]].unk02, 0, 1, 2);
+                func_8001C92C_main(arg0->model[0], 1.0f);
+                arg0->work[0] = 3;
+                w->unk4A[D_8010C4E9_the_beat_goes_on] = 1;
+                w->unk0C = 1;
+                w->unk0A = 0x2000;
+            }
+            cnt->unk00 = 0;
+            D_8010C4E9_the_beat_goes_on++;
+        } else {
+            if (arg0->work[0] != 1) {
+                mdl = arg0->model[0];
+                if (BG_ANIM_DONE(mdl)) {
+                    func_8001C624_main(mdl, HmfModelData[arg0->motion[0]].unk02, 10, 1, 2);
+                    func_8001C92C_main(arg0->model[0], 1.0f);
+                    arg0->work[0] = 1;
+                }
+            }
+            if (arg0->work[0] != 0) {
+                if (D_8010C4E9_the_beat_goes_on == 3) {
+                    func_8004A950_main();
+                }
+                if (BG_ANIM_DONE(arg0->model[0])) {
+                    if (D_8010C4E9_the_beat_goes_on >= 4) {
+                        HuAudFXPlay(0x40A);
+                        arg0->work[0] = 5;
+                        D_8010C4E8_the_beat_goes_on = 4;
+                        D_8010C4E9_the_beat_goes_on = 0;
+                        func_8010C14C_the_beat_goes_on();
+                        w->unk08 = 0;
+                    } else {
+                        arg0->work[0] = 1;
+                    }
+                }
+            }
+            cnt->unk00++;
+        }
+        if (HmfModelData[arg0->model[0]].unk40 == D_800CCF58_main[HmfModelData[arg0->model[0]].unk02].unk02 / 2.0f) {
+            if (arg0->work[0] == 4) {
+                func_8001C624_main(arg0->model[1], HmfModelData[arg0->motion[4]].unk02, 0, 1, 2);
+                func_8001C92C_main(arg0->model[1], 1.0f);
+                HuAudFXPlay(0x405);
+            } else if (arg0->work[0] == 2) {
+                func_8001C624_main(arg0->model[2], HmfModelData[arg0->motion[4]].unk02, 0, 1, 2);
+                func_8001C92C_main(arg0->model[2], 1.0f);
+                HuAudFXPlay(0x406);
+            } else if (arg0->work[0] == 3) {
+                func_8001C624_main(arg0->model[3], HmfModelData[arg0->motion[4]].unk02, 0, 1, 2);
+                func_8001C92C_main(arg0->model[3], 1.0f);
+                HuAudFXPlay(0x407);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801080DC_the_beat_goes_on);
 
