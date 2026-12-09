@@ -60,7 +60,28 @@ int __rmonGetFRegisters(KKHeaderR_ *req) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonSetFRegisters);
+int __rmonSetFRegisters(KKHeaderR_ *req) {
+    KKFPRegsEvent_ *request = (KKFPRegsEvent_ *)req;
+    KKObjectEventR_ reply;
+    RmonThreadR_ *tptr;
+    volatile f32 f;
+
+    if (req->method != 0) {
+        return -2;
+    }
+    f = 0.0f;
+    tptr = __rmonGetTCB(request->tid);
+    if (tptr == NULL) {
+        return -2;
+    }
+    __rmonCopyWords(tptr->fp0, request->regs, 32);
+    tptr->fpcsr = request->fpcsr;
+    reply.object = request->tid;
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", rmonGetRcpRegister);
 
