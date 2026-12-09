@@ -573,7 +573,110 @@ void func_80032950_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/32160", func_800329B4_main);
+s16 func_800329B4_main(void *arg0) {
+    u8 *data = arg0;
+    UnkStruct_800D408C *anim;
+    UnkStruct_800D408C_Tex *tex;
+    UnkStruct_800D408C_Frame *frame;
+    u8 *p;
+    u8 *src;
+    u8 *img;
+    s16 id;
+    s16 i;
+    s16 j;
+    s16 count;
+    s16 w;
+    s16 h;
+    s16 n;
+    s16 total;
+    s16 dur;
+    s16 v;
+    s16 bpp;
+    s32 npal;
+
+    for (id = 0; id < 32; id++) {
+        if (D_800D408C_main[id].unk0C == NULL) {
+            break;
+        }
+    }
+    if (id == 32) {
+        return -1;
+    }
+    anim = &D_800D408C_main[id];
+    anim->unk06 = (data[0x18] << 8) + data[0x19];
+    bpp = anim->unk06 & 0xFF;
+    anim->unk04 = npal = data[0x1A];
+    p = data + (data[0xD] << 16) + (data[0xE] << 8) + data[0xF];
+    if (bpp < 9) {
+        if (npal >= 2 && !(anim->unk06 & 0x8000)) {
+            npal *= 2;
+            anim->unk14 = HuMemAllocTag(npal, id + 20000);
+            bcopy(p, anim->unk14, npal);
+        } else {
+            anim->unk04 = 0;
+            anim->unk14 = NULL;
+        }
+    } else {
+        anim->unk04 = 0;
+        anim->unk14 = NULL;
+    }
+    anim->unk00 = count = (data[0x10] << 8) + data[0x11];
+    anim->unk0C = HuMemAllocTag(count * sizeof(UnkStruct_800D408C_Tex), id + 20000);
+    p = data + (data[1] << 16) + (data[2] << 8) + data[3];
+    for (i = 0; i < count; i++, p += 12) {
+        tex = &anim->unk0C[i];
+        img = data + (p[1] << 16) + (p[2] << 8) + p[3];
+        w = tex->unk0 = (p[4] << 8) + p[5];
+        h = tex->unk2 = (p[6] << 8) + p[7];
+        tex->unk4 = (p[8] << 8) + p[9];
+        tex->unk6 = (p[10] << 8) + p[11];
+        tex->unk10 = HuMemAllocTag(w * h * bpp / 8, id + 20000);
+        bcopy(img, tex->unk10, w * h * bpp / 8);
+        tex->unkC = anim->unk14;
+        tex->unk8 = anim->unk04;
+    }
+    anim->unk02 = n = (data[0x12] << 8) + data[0x13];
+    if (n != 0) {
+        anim->unk10 = HuMemAllocTag(n * sizeof(UnkStruct_800D408C_Entry), id + 20000);
+        p = data + (data[5] << 16) + (data[6] << 8) + data[7];
+        for (i = 0; i < n; i++) {
+            src = data + (p[i * 4 + 1] << 16) + (p[i * 4 + 2] << 8) + p[i * 4 + 3];
+            anim->unk10[i].unk0 = v = (src[0] << 8) + src[1];
+            anim->unk10[i].unk4 = HuMemAllocTag(v * sizeof(UnkStruct_800D408C_Frame), id + 20000);
+            src += 2;
+            total = 0;
+            for (j = 0; j < v; j++, src += 7) {
+                frame = &anim->unk10[i].unk4[j];
+                frame->unk0 = (src[0] << 8) + src[1];
+                frame->unk2 = dur = (src[2] << 8) + src[3];
+                if (dur > 0) {
+                    total += dur;
+                }
+                frame->unk4 = src[4];
+                frame->unk5 = src[5];
+                frame->unk6 = src[6];
+            }
+            anim->unk10[i].unk2 = total;
+        }
+    } else {
+        anim->unk02 = 1;
+        anim->unk10 = HuMemAllocTag(sizeof(UnkStruct_800D408C_Entry), id + 20000);
+        anim->unk10->unk0 = v = count;
+        anim->unk10->unk4 = HuMemAllocTag(v * sizeof(UnkStruct_800D408C_Frame), id + 20000);
+        for (j = 0; j < v; j++) {
+            frame = &anim->unk10->unk4[j];
+            frame->unk0 = j;
+            frame->unk2 = 1;
+            frame->unk5 = 0;
+            frame->unk4 = 0;
+            frame->unk6 = 0;
+        }
+        anim->unk10->unk2 = v;
+    }
+    D_800D408C_main[id].unk08 = 1;
+    return id;
+}
+
 
 void func_80032FC0_main(s16 arg0, s32 arg1, s32 arg2) {
     UnkStruct_800D1714 *p = &D_800D1714_main[arg0];
