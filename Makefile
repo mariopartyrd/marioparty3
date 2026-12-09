@@ -298,6 +298,7 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_81_name/C1BA0.c.o \
 	build/src/overlays/ovl_81_name/BFB40.c.o \
 	build/src/overlays/inst/4E2C50.c.o \
+	build/src/overlays/inst/4E3390.c.o \
 	build/src/overlays/w10/3B3620.c.o \
 	build/src/overlays/koopa/3C27C0.c.o \
 	build/src/overlays/ovl_3C_hey_batter_batter/2D3E70.c.o \
