@@ -364,7 +364,21 @@ s32 func_80050D84_main(void) {
     return sp10 == CalcChecksumEeprom(D_800D0E50_main, 0, D_800CE2C0_main);
 }
 
-INCLUDE_ASM("asm/nonmatchings/saveload", func_80050DDC_main);
+s32 func_80050DDC_main(s16 src, s16 dst) {
+    s32 prev = D_800A1E81_main;
+
+    SLCurBoxNoSet(src);
+    if (ReadEepromBox(D_800A1E81_main | 0x80, 0, 0, 0x2A0) != 0) {
+        SLCurBoxNoSet(prev);
+        return 1;
+    }
+    SLCurBoxNoSet(dst);
+    if (WriteEepromBox(D_800A1E81_main) != 0) {
+        SLCurBoxNoSet(prev);
+        return 1;
+    }
+    SLCurBoxNoSet(prev);
+}
 
 void SLCurBoxNoSet(u32 arg0) {
     D_800A1E81_main = arg0;
