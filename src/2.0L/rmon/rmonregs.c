@@ -39,7 +39,43 @@ RmonThreadR_ *__rmonGetTCB(int threadNumber);
 void __rmonCopyWords(u32 *dest, u32 *srce, u32 count);
 void __rmonSendReply(void *reply, u32 replyLen, u32 replyType);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonGetGRegisters);
+typedef struct {
+    KKHeaderR_ header;
+    s32 tid;
+    u32 gregs[37];
+} KKGregEvent_;
+
+int __rmonGetGRegisters(KKHeaderR_ *req) {
+    register KKObjectEventR_ *request = (KKObjectEventR_ *)req;
+    KKGregEvent_ reply;
+    RmonThreadR_ *tptr;
+    u64 *tcbregptr;
+    register int i;
+
+    reply.tid = request->object;
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    if (request->header.method == 0) {
+        tptr = __rmonGetTCB(request->object);
+        if (tptr == NULL) {
+            return -2;
+        }
+        for (i = 1, tcbregptr = &tptr->regs[0]; i < 26; i++, tcbregptr++) {
+            reply.gregs[i] = *tcbregptr;
+        }
+        for (i = 28, tcbregptr = &tptr->regs[25]; i < 34; i++, tcbregptr++) {
+            reply.gregs[i] = *tcbregptr;
+        }
+        reply.gregs[34] = tptr->cause;
+        reply.gregs[35] = tptr->pc;
+        reply.gregs[36] = tptr->sr;
+        reply.gregs[0] = 0;
+    } else {
+        return -2;
+    }
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", __rmonSetGRegisters);
 
