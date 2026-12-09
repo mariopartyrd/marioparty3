@@ -1428,7 +1428,61 @@ INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002E8E8_main);
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002EAC0_main);
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002F60C_main);
+typedef struct {
+    /* 0x00 */ s16 count;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ f32 frame;
+    /* 0x0C */ UnkHmfAnimEntry entries[1];
+} UnkHmfColorAnimBlock;
+
+s32 func_8002F60C_main(HmfData *hmf) {
+    UnkHmfAnimEntry *ent;
+    s16 i;
+    s16 j;
+    s16 k;
+    s16 frame;
+    s16 sum;
+    s16 t;
+    f32 alpha;
+
+    for (i = 0; i < ((UnkHmfColorAnimBlock *)hmf->unk98)->count; i++) {
+        ent = &((UnkHmfColorAnimBlock *)hmf->unk98)->entries[i];
+        frame = ((UnkHmfColorAnimBlock *)hmf->unk98)->frame;
+        sum = 0;
+        for (j = 0; j < ent->unk2; j++) {
+            sum += ent->unk8[j];
+            if (!(sum < frame)) {
+                break;
+            }
+        }
+        if (j < ent->unk2 - 1) {
+            sum -= ent->unk8[j];
+            t = frame - sum;
+            alpha = ent->unkC[j + 1][0] - ent->unkC[j][0];
+            hmf->unk88[ent->unk0].unk05 = ent->unkC[j][0] + alpha / (s16)ent->unk8[j] * t;
+            alpha = ent->unkC[j + 1][1] - ent->unkC[j][1];
+            hmf->unk88[ent->unk0].unk06 = ent->unkC[j][1] + alpha / (s16)ent->unk8[j] * t;
+            alpha = ent->unkC[j + 1][2] - ent->unkC[j][2];
+            hmf->unk88[ent->unk0].unk07 = ent->unkC[j][2] + alpha / (s16)ent->unk8[j] * t;
+            alpha = ent->unkC[j + 1][3] - ent->unkC[j][3];
+            alpha = ent->unkC[j][3] + alpha / (s16)ent->unk8[j] * t;
+        } else {
+            hmf->unk88[ent->unk0].unk05 = ent->unkC[j][0];
+            hmf->unk88[ent->unk0].unk06 = ent->unkC[j][1];
+            hmf->unk88[ent->unk0].unk07 = ent->unkC[j][2];
+            alpha = ent->unkC[j][3];
+        }
+        for (k = 0; k < hmf->unk10; k++) {
+            if (*(s16 *)hmf->unk60[k].unk1E == ent->unk0) {
+                hmf->unk60[k].unk20 = alpha;
+            }
+        }
+    }
+    return 1;
+}
+
 
 void func_8002FB08_main(HmfData *arg0, f32 arg1) {
     if (!(arg0->unk98->unk02 & 1)) {
