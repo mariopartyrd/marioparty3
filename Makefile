@@ -342,6 +342,7 @@ NOP_OBJECTS := \
 	build/src/overlays/opboard/3CA800.c.o \
 	build/src/overlays/mstory3/4B29E0.c.o \
 	build/src/overlays/mstory2/49BD40.c.o \
+	build/src/overlays/mstory2/4AC200.c.o \
 	build/src/overlays/duel02/3EC590.c.o \
 	build/src/overlays/ovl_34_bowser_toss/291020.c.o \
 	build/src/overlays/mstory5/4CF350.c.o \
