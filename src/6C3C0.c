@@ -1,7 +1,121 @@
 #include "common.h"
 #include "PR/sndp.h"
 
-INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006B7C0_main);
+typedef struct UnkAuxBus6C3C0 {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ s32 sourceCount;
+    /* 0x18 */ s32 maxSources;
+    /* 0x1C */ void **sources;
+    /* 0x20 */ void *fx;
+} UnkAuxBus6C3C0; // size 0x44
+
+typedef struct UnkMainBus6C3C0 {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ void *handler;
+} UnkMainBus6C3C0; // size 0x14
+
+typedef struct UnkPVoice6C3C0 {
+    /* 0x00 */ ALLink node;
+    /* 0x08 */ void *vvoice;
+    /* 0x0C */ char unk0C[0x80];
+} UnkPVoice6C3C0; // size 0x8C
+
+typedef struct UnkParam6C3C0 {
+    /* 0x00 */ struct UnkParam6C3C0 *next;
+    /* 0x04 */ char unk04[0x18];
+} UnkParam6C3C0; // size 0x1C
+
+typedef struct UnkSynth6C3C0 {
+    /* 0x00 */ ALPlayer *head;
+    /* 0x04 */ ALPlayer *seqp1;
+    /* 0x08 */ ALPlayer *seqp2;
+    /* 0x0C */ ALPlayer *sndp;
+    /* 0x10 */ ALLink pFreeList;
+    /* 0x18 */ ALLink pAllocList;
+    /* 0x20 */ ALLink pLameList;
+    /* 0x28 */ s32 paramSamples;
+    /* 0x2C */ s32 curSamples;
+    /* 0x30 */ void *dma;
+    /* 0x34 */ ALHeap *heap;
+    /* 0x38 */ UnkParam6C3C0 *paramList;
+    /* 0x3C */ UnkMainBus6C3C0 *mainBus;
+    /* 0x40 */ UnkAuxBus6C3C0 *auxBus;
+    /* 0x44 */ s32 numPVoices;
+    /* 0x48 */ s32 maxAuxBusses;
+    /* 0x4C */ s32 outputRate;
+    /* 0x50 */ s32 maxOutSamples;
+    /* 0x54 */ s32 sv_dramout;
+    /* 0x58 */ s32 sv_first;
+} UnkSynth6C3C0;
+
+#define n_syn ((UnkSynth6C3C0 *)D_800A2884_main)
+
+void *func_80077290_main(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
+void *func_8006F980_main(s16 bus, ALSynConfig *c, ALHeap *hp);
+void func_8006ECFC_main(void *pv, void *dma, ALHeap *hp);
+Acmd *func_8006E870_main(s32 arg0, Acmd *cmdList);
+Acmd *func_8006EE30_main(s32 sampleOffset, Acmd *p);
+
+void func_8006B7C0_main(ALSynConfig *c) {
+    s32 i;
+    UnkPVoice6C3C0 *pv;
+    UnkPVoice6C3C0 *pvoices;
+    ALHeap *hp = c->heap;
+    UnkParam6C3C0 *params;
+    UnkParam6C3C0 *paramPtr;
+
+    n_syn->head = NULL;
+    n_syn->seqp1 = NULL;
+    n_syn->seqp2 = NULL;
+    n_syn->sndp = NULL;
+    n_syn->numPVoices = c->maxPVoices;
+    n_syn->curSamples = 0;
+    n_syn->paramSamples = 0;
+    n_syn->outputRate = c->outputRate;
+    n_syn->maxOutSamples = 0xB8;
+    n_syn->dma = c->dmaproc;
+    n_syn->sv_dramout = 0;
+    n_syn->sv_first = 1;
+
+    n_syn->auxBus = func_80077290_main(0, 0, hp, 1, 0x44);
+    n_syn->auxBus->sourceCount = 0;
+    n_syn->auxBus->maxSources = c->maxPVoices;
+    n_syn->auxBus->sources = func_80077290_main(0, 0, hp, c->maxPVoices, sizeof(void *));
+
+    n_syn->mainBus = func_80077290_main(0, 0, hp, 1, 0x14);
+
+    if (c->fxType != AL_FX_NONE) {
+        n_syn->auxBus->fx = func_8006F980_main(0, c, hp);
+        n_syn->mainBus->handler = func_8006EE30_main;
+    } else {
+        n_syn->mainBus->handler = func_8006E870_main;
+    }
+
+    n_syn->pFreeList.next = 0;
+    n_syn->pFreeList.prev = 0;
+    n_syn->pLameList.next = 0;
+    n_syn->pLameList.prev = 0;
+    n_syn->pAllocList.next = 0;
+    n_syn->pAllocList.prev = 0;
+
+    pvoices = func_80077290_main(0, 0, hp, c->maxPVoices, 0x8C);
+    for (i = 0; i < c->maxPVoices; i++) {
+        pv = &pvoices[i];
+        alLink((ALLink *)pv, &n_syn->pFreeList);
+        pv->vvoice = 0;
+        func_8006ECFC_main(pv, n_syn->dma, hp);
+        n_syn->auxBus->sources[n_syn->auxBus->sourceCount++] = pv;
+    }
+
+    params = func_80077290_main(0, 0, hp, c->maxUpdates, sizeof(UnkParam6C3C0));
+    n_syn->paramList = 0;
+    for (i = 0; i < c->maxUpdates; i++) {
+        paramPtr = &params[i];
+        paramPtr->next = n_syn->paramList;
+        n_syn->paramList = paramPtr;
+    }
+    n_syn->heap = hp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/6C3C0", func_8006BA3C_main);
 
