@@ -154,8 +154,6 @@ int __rmonSetFRegisters(KKHeaderR_ *req) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonregs", rmonGetRcpRegister);
-
 int __rmonRCPrunning(void);
 u32 __rmonReadWordAt(u32 *addr);
 void __rmonWriteWordTo(u32 *addr, u32 val);
@@ -201,6 +199,23 @@ typedef struct {
     s32 tid;
     u32 vregs[1];
 } KKCpVregEvent_;
+
+u32 rmonGetRcpRegister(int regNumber) {
+    u32 contents;
+
+    if (__rmonRCPrunning()) {
+        return 0;
+    }
+    D_800C8F30_main = __rmonReadWordAt((u32 *)0x04080000);
+    D_800C8F34_main = __rmonReadWordAt((u32 *)0x04001000);
+    D_800C8F38_main = __rmonReadWordAt((u32 *)0x04000000);
+    LoadStoreSU(0x2B, regNumber);
+    contents = __rmonReadWordAt((u32 *)0x04000000);
+    __rmonWriteWordTo((u32 *)0x04000000, D_800C8F38_main);
+    __rmonWriteWordTo((u32 *)0x04001000, D_800C8F34_main);
+    __rmonWriteWordTo((u32 *)0x04080000, D_800C8F30_main);
+    return contents;
+}
 
 int __rmonGetSRegs(KKHeaderR_ *req) {
     KKObjectEventR_ *request = (KKObjectEventR_ *)req;
