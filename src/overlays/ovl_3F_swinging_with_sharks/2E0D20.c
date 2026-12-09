@@ -5,6 +5,32 @@ extern s32 D_8010BAE8_swinging_with_sharks;
 extern s16 D_8010B938_swinging_with_sharks;
 extern s16 D_8010BB48_swinging_with_sharks;
 
+typedef struct SharksMotion {
+    /* 0x00 */ char unk00[0x4C];
+    /* 0x4C */ s32 unk4C;
+} SharksMotion;
+SharksMotion *func_8001D33C_main(s16, char *);
+void func_80108F20_swinging_with_sharks(s16, s32, s32 *);
+extern s16 D_8010B8E4_swinging_with_sharks[];
+extern char D_8010B7C8_swinging_with_sharks[];
+
+extern char D_8010B7C0_swinging_with_sharks[];
+
+extern u8 D_8010ACE1_swinging_with_sharks;
+extern u16 D_800D530C_main;
+void func_80109924_swinging_with_sharks(void);
+
+typedef struct SharksModelPose {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec rot;
+} SharksModelPose; // sizeof 0x24
+
+extern Vec D_8010BBA8_swinging_with_sharks;
+extern Vec D_8010BB90_swinging_with_sharks;
+extern f32 D_8010BB9C_swinging_with_sharks;
+extern Vec D_8010BB78_swinging_with_sharks;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801059A0_swinging_with_sharks);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B770_swinging_with_sharks);
@@ -56,9 +82,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80108C08_swinging_with_sharks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80108DB0_swinging_with_sharks);
+void func_80108DB0_swinging_with_sharks(s32 arg0) {
+    func_80108F20_swinging_with_sharks(D_8010B8E4_swinging_with_sharks[0], arg0,
+                                       &func_8001D33C_main(D_8010B8E4_swinging_with_sharks[0], D_8010B7C8_swinging_with_sharks)->unk4C);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80108E00_swinging_with_sharks);
+void func_80108E00_swinging_with_sharks(s32 arg0) {
+    func_80108F20_swinging_with_sharks(D_8010B8E4_swinging_with_sharks[0], arg0,
+                                       &func_8001D33C_main(D_8010B8E4_swinging_with_sharks[0], D_8010B7C0_swinging_with_sharks)->unk4C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80108E50_swinging_with_sharks);
 
@@ -66,13 +98,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80109020_swinging_with_sharks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801096AC_swinging_with_sharks);
+void func_801096AC_swinging_with_sharks(void) {
+    CRot = D_8010BBA8_swinging_with_sharks;
+    D_8010BB90_swinging_with_sharks = CRot;
+    CZoom = D_8010BB9C_swinging_with_sharks;
+    Center = D_8010BB78_swinging_with_sharks;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80109730_swinging_with_sharks);
+void func_80109730_swinging_with_sharks(SharksModelPose *poses, s16 index, s16 model) {
+    SharksModelPose *pose = &poses[index];
+
+    Hu3DModelPosSet(model, pose->pos.x, pose->pos.y, pose->pos.z);
+    Hu3DModelRotSet(model, pose->rot.x, pose->rot.y, pose->rot.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_8010979C_swinging_with_sharks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801098C0_swinging_with_sharks);
+void func_801098C0_swinging_with_sharks(omObjData *obj) {
+    if (D_8010ACE1_swinging_with_sharks != 0 || D_800D530C_main != 0) {
+        WipeCreateOut(0, 20);
+        obj->func = (void *)func_80109924_swinging_with_sharks;
+        HuAudSeqFadeOut(60);
+        func_8004AB0C_main(30);
+    }
+}
 
 void func_80109924_swinging_with_sharks(void) {
     if (WipeStatGet() == 0) {

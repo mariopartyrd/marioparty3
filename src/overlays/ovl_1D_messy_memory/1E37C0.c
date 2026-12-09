@@ -2,13 +2,54 @@
 
 extern u8 D_80115D8C_messy_memory;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801059A0_messy_memory);
+void func_80110EC4_messy_memory(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801059BC_messy_memory);
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+
+void func_8010FD60_messy_memory(omObjData *obj);
+
+extern omObjData *D_80113A94_messy_memory;
+void func_8010F04C_messy_memory();
+
+void func_80105B88_messy_memory(void);
+
+extern HuSprite_Unk84_Struct *D_80111654_messy_memory;
+extern HuSprite_Unk84_Struct *D_801116D8_messy_memory;
+extern omObjData *D_80111A9C_messy_memory;
+
+typedef struct MessyMemoryObjSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} MessyMemoryObjSlot; // sizeof 0x84
+extern MessyMemoryObjSlot D_80111910_messy_memory[];
+void func_801063FC_messy_memory(omObjData *);
+
+void func_801059A0_messy_memory(void) {
+    func_80110EC4_messy_memory();
+}
+
+f32 func_801059BC_messy_memory(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80105A3C_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80105B04_messy_memory);
+void func_80105B04_messy_memory(s32 arg0) {
+    D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
+    D_800D5558_main[GwPlayer[arg0].pad] = 0;
+    D_800CBB6E_main[GwPlayer[arg0].pad] = 0;
+    D_800D20A1_main[GwPlayer[arg0].pad] = 0;
+}
 
 void func_80105B7C_messy_memory(u8 arg0) {
     D_80115D8C_messy_memory = arg0;
@@ -16,11 +57,33 @@ void func_80105B7C_messy_memory(u8 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80105B88_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801060E0_messy_memory);
+void func_801060E0_messy_memory(omObjData *obj) {
+    switch (D_80115D8C_messy_memory) {
+        case 8:
+            func_8001C258_main(obj->model[0], 4, 0);
+            break;
+        case 12:
+            func_8001C258_main(obj->model[0], 4, 4);
+            break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106140_messy_memory);
+void func_80106140_messy_memory(omObjData *obj) {
+    obj->model[0] = func_8001AC8C_main(0, func_80105B88_messy_memory, 2);
+    func_8001C8A8_main(obj->model[0], 2);
+    func_8001C258_main(obj->model[0], 4, 4);
+    obj->func = func_801060E0_messy_memory;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801061AC_messy_memory);
+void func_801061AC_messy_memory(void) {
+    omObjData *obj;
+
+    D_80111654_messy_memory = func_80055194_main(func_8000B838_main(0x3E0002));
+    D_801116D8_messy_memory = func_80055194_main(func_8000B838_main(0x3E0004));
+    obj = omAddObj(200, 1, 0, -1, func_80106140_messy_memory);
+    obj->work[0] = 0;
+    D_80111A9C_messy_memory = obj;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_801113F0_messy_memory);
 
@@ -42,7 +105,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010622
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801063FC_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106588_messy_memory);
+void func_80106588_messy_memory(void) {
+    u8 i;
+    MessyMemoryObjSlot *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 2; i++) {
+        slot = &D_80111910_messy_memory[i];
+        obj = omAddObj(950, 0, 0, -1, func_801063FC_messy_memory);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106620_messy_memory);
 
@@ -92,7 +166,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010EF1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F04C_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F15C_messy_memory);
+void func_8010F15C_messy_memory(void) {
+    omObjData *obj = omAddObj(250, 1, 10, -1, func_8010F04C_messy_memory);
+
+    obj->work[0] = 0;
+    D_80113A94_messy_memory = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F19C_messy_memory);
 
@@ -113,9 +192,20 @@ void func_8010FD3C_messy_memory(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FD60_messy_memory);
+void func_8010FD60_messy_memory(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010FD3C_messy_memory;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FD98_messy_memory);
+void func_8010FD98_messy_memory(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_8010FD60_messy_memory;
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FDF0_messy_memory);
 

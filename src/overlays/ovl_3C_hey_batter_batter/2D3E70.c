@@ -1,8 +1,38 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_801059A0_hey_batter_batter);
+void func_801059BC_hey_batter_batter(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_801059BC_hey_batter_batter);
+extern u16 D_800D530C_main;
+
+void func_80106C24_hey_batter_batter(omObjData *);
+
+s32 func_8000B13C_main(void);
+
+void func_800557A0_main(void);
+
+void func_80106C6C_hey_batter_batter(void);
+
+void func_80105A4C_hey_batter_batter(void);
+void func_80105AB8_hey_batter_batter(void);
+void func_80105C44_hey_batter_batter(void);
+void func_80105CE8_hey_batter_batter(omObjData *);
+void func_80106CBC_hey_batter_batter(omObjData *);
+
+void func_801059A0_hey_batter_batter(void) {
+    func_801059BC_hey_batter_batter();
+}
+
+void func_801059BC_hey_batter_batter(void) {
+    Hu3DAnimInit(32);
+    func_800142A0_main(32);
+    omInitObjMan(32, 32);
+    func_8004A208_main();
+    func_80105A4C_hey_batter_batter();
+    func_80105AB8_hey_batter_batter();
+    func_80105C44_hey_batter_batter();
+    omAddObj(1000, 0, 0, -1, func_80105CE8_hey_batter_batter);
+    omAddObj(2000, 0, 0, -1, func_80106CBC_hey_batter_batter);
+}
 
 void func_80105A4C_hey_batter_batter(void) {
     HmfLightMaxSet(3);
@@ -30,17 +60,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106928_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106C24_hey_batter_batter);
+void func_80106C24_hey_batter_batter(omObjData *obj) {
+    WipeCreateOut(0, 20);
+    HuAudSeqFadeOut(30);
+    func_8004AB0C_main(30);
+    obj->func = (void *)func_80106C6C_hey_batter_batter;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106C6C_hey_batter_batter);
+void func_80106C6C_hey_batter_batter(void) {
+    if (WipeStatGet() != 1) {
+        osViBlack(0);
+        GMesClose();
+        func_8005F524_main();
+        func_800557A0_main();
+        omOvlReturnEx(1);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106CBC_hey_batter_batter);
+void func_80106CBC_hey_batter_batter(omObjData *arg0) {
+    if (D_800D530C_main == 1) {
+        arg0->func = func_80106C24_hey_batter_batter;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106CE4_hey_batter_batter);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106FA8_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_801070D8_hey_batter_batter);
+void func_801070D8_hey_batter_batter(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x5D0001, 0x2A9);
+    obj->model[1] = func_8000B108_main(0x5D0002, 0x2A9);
+    Hu3DModelPosSet(obj->model[1], 0.0f, 0.0f, -1000.0f);
+    obj->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80107144_hey_batter_batter);
 
@@ -62,4 +114,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80109A78_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80109B24_hey_batter_batter);
+s16 func_80109B24_hey_batter_batter(void) {
+    s32 ret = func_8000B13C_main();
+
+    if ((s16)ret < 0) {
+        ret = -1;
+    }
+    return ret;
+}

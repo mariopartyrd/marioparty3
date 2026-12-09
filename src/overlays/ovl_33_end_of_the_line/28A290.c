@@ -1,5 +1,33 @@
 #include "common.h"
 
+typedef struct EndOfTheLineSeWork {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u16 seNo[2];
+    /* 0x08 */ u16 loopSeNo[1];
+} EndOfTheLineSeWork;
+typedef struct EndOfTheLineSeArgs {
+    /* 0x00 */ u16 index;
+    /* 0x02 */ char unk02[0x1E];
+    /* 0x20 */ omObjData *obj;
+} EndOfTheLineSeArgs;
+extern omObjData *D_8010C738_end_of_the_line;
+void func_8000BB94_main(u16);
+
+typedef struct EotlSpriteData {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u16 sprA[2];
+    /* 0x08 */ u16 sprB[2];
+} EotlSpriteData;
+void func_8000BBFC_main(u16, s16);
+
+extern omObjData *D_8010C74C_end_of_the_line[];
+
+typedef struct EndOfTheLineWork {
+    /* 0x00 */ u16 index;
+} EndOfTheLineWork;
+extern Vec D_8010C7A0_end_of_the_line[];
+extern Vec D_8010C788_end_of_the_line[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80105E0C_end_of_the_line);
@@ -36,19 +64,53 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010A7D0_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010A8B4_end_of_the_line);
+void func_8010A8B4_end_of_the_line(omObjData *obj) {
+    func_8001C624_main(obj->model[2], HmfModelData[obj->motion[3]].unk02, 0, 6, 0);
+    obj->func = NULL;
+    func_800E6F0C_minigame(4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010A91C_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AA1C_end_of_the_line);
+void func_8010AA1C_end_of_the_line(omObjData *obj) {
+    EotlSpriteData *data = D_8010C738_end_of_the_line->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AA7C_end_of_the_line);
+    obj->work[2] += obj->work[3];
+    if (obj->work[2] >= 256) {
+        obj->work[2] = 255;
+        obj->work[1] = 0;
+    }
+    func_8000BBFC_main(data->sprA[obj->work[0]], (s16)obj->work[2]);
+}
+
+void func_8010AA7C_end_of_the_line(EndOfTheLineSeArgs *args) {
+    EndOfTheLineSeWork *work = D_8010C738_end_of_the_line->data;
+
+    func_8000BB94_main(work->seNo[args->index]);
+    omDelObj(args->obj);
+    args->obj = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AAC8_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010ABD4_end_of_the_line);
+void func_8010ABD4_end_of_the_line(omObjData *obj) {
+    EotlSpriteData *data = D_8010C738_end_of_the_line->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AC34_end_of_the_line);
+    obj->work[2] += obj->work[3];
+    if (obj->work[2] >= 256) {
+        obj->work[2] = 255;
+        obj->work[1] = 0;
+    }
+    func_8000BBFC_main(data->sprB[obj->work[0]], (s16)obj->work[2]);
+}
+
+void func_8010AC34_end_of_the_line(EndOfTheLineSeArgs *args) {
+    EndOfTheLineSeWork *work = D_8010C738_end_of_the_line->data;
+
+    func_8000BB94_main(work->loopSeNo[args->index]);
+    omDelObj(args->obj);
+    args->obj = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AC80_end_of_the_line);
 
@@ -64,7 +126,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B420_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B4EC_end_of_the_line);
+void func_8010B4EC_end_of_the_line(omObjData *obj) {
+    omObjData *parent = (omObjData *)obj->work[0];
+    EndOfTheLineWork *work = parent->data;
+    s32 index = work->index;
+
+    if (obj->work[1] == 1) {
+        D_8010C7A0_end_of_the_line[index].x = parent->trans.x;
+        D_8010C7A0_end_of_the_line[index].y = 0.0f;
+        D_8010C7A0_end_of_the_line[index].z = parent->trans.z;
+        D_8010C788_end_of_the_line[index].x = parent->trans.x;
+        D_8010C788_end_of_the_line[index].y = 0.0f;
+        D_8010C788_end_of_the_line[index].z = D_8010C7A0_end_of_the_line[index].z + 10.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B588_end_of_the_line);
 
@@ -78,7 +153,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010C110_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010C3F4_end_of_the_line);
+void func_8010C3F4_end_of_the_line(void) {
+    omObjData *obj;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        obj = omAddObj(0x28, 1, 0, -1, NULL);
+        D_8010C74C_end_of_the_line[i] = obj;
+        obj->model[0] = func_8000B108_main(0x540012, 0xA8D);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010C47C_end_of_the_line);
 

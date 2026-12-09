@@ -871,6 +871,9 @@ segments:
       - [0x165010, c]
       - [0x169540, c]
       - [0x16F3D0, data, 165010] #8010FD60
+      - [0x16F400, data, 169540] #8010FD90
+      - [0x16F530, .rodata, 165010] #8010FEC0
+      - [0x16F650, .rodata, 169540] #8010FFE0
       - {0x16F670, type: bss, vram: 0x80110000, name: ovl_0C_bss}
 
   - type: code
@@ -1699,7 +1702,7 @@ segments:
       - [0x335610, c]
       - [0x34C270, .data, 3355E0] #8011C630
       - [0x34C2A0, data, 335610] #335610
-      - [0x34E7A0, .rodata, 335610] #8011EB60
+      - [0x34E6B0, .rodata, 335610] #8011EA70
       - {0x34E810, type: bss, vram: 0x8011EBD0, name: w02_bss}
 
   # Spiny Desert
@@ -1735,7 +1738,7 @@ segments:
       - [0x367960, c]
       - [0x37D6A0, .data, 367930] #8011B710
       - [0x37D6D0, data, 367960] #8011B710
-      - [0x37FDD0, .rodata, 367960] #8011DE40
+      - [0x37FD60, .rodata, 367960] #8011DDD0
       - {0x37FF80, type: bss, vram: 0x8011DFF0, name: w04_bss}
 
   # Creepy Cavern
@@ -1753,7 +1756,7 @@ segments:
       - [0x37FFB0, c]
       - [0x3975F0, .data, 37FF80] #8011D010
       - [0x397620, data, 37FFB0]
-      - [0x39AC70, .rodata, 37FFB0] #80120690
+      - [0x39AC00, .rodata, 37FFB0] #80120620
       - {0x39AD20, type: bss, vram: 0x80120740, name: w05_bss}
 
   # Waluigi's Island

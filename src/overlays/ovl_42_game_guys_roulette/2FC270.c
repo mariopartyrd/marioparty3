@@ -5,9 +5,48 @@ extern s8 D_8010AB50_game_guys_roulette;
 extern u16 D_8010A678_game_guys_roulette;
 extern u16 D_8010A65C_game_guys_roulette;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801059A0_game_guys_roulette);
+void func_80105C40_game_guys_roulette(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801059BC_game_guys_roulette);
+extern u16 D_800D530C_main;
+
+void func_801088B0_game_guys_roulette(omObjData *);
+
+typedef struct RouletteParams {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ f32 unk_1C;
+} RouletteParams;
+
+void func_80109D14_game_guys_roulette(void);
+
+void func_8000BC48_main(u16, u16);
+
+void func_80105A28_game_guys_roulette(void);
+void func_80105A78_game_guys_roulette(void);
+void func_80105BD8_game_guys_roulette(void);
+void func_80105CD0_game_guys_roulette(omObjData *);
+void func_801089EC_game_guys_roulette(omObjData *);
+
+void func_801059A0_game_guys_roulette(void) {
+    func_80105C40_game_guys_roulette();
+}
+
+s32 func_801059BC_game_guys_roulette(f32 arg0) { // 800EEF80 in party mode
+    // rand8 returns an unsigned byte
+    u8 randomByte1 = rand8();
+    u8 randomByte2 = rand8();
+    s32 shiftedByte1 = (randomByte1 << 8);
+
+    // Normalize the 16-bit number to the range [0, 1), then multiply by arg0
+    s32 scaledRandom = ((randomByte2 | shiftedByte1) / 65536.0f) * arg0;
+
+    return scaledRandom;
+}
 
 void func_80105A28_game_guys_roulette(void) {
     HmfLightColorSet(0, 0xFFU, 0xFFU, 0xFFU);
@@ -37,7 +76,17 @@ void func_80105A78_game_guys_roulette(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105BD8_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105C40_game_guys_roulette);
+void func_80105C40_game_guys_roulette(void) {
+    Hu3DAnimInit(32);
+    func_800142A0_main(32);
+    omInitObjMan(32, 32);
+    func_8004A208_main();
+    func_80105A28_game_guys_roulette();
+    func_80105A78_game_guys_roulette();
+    func_80105BD8_game_guys_roulette();
+    omAddObj(1000, 0, 0, -1, func_80105CD0_game_guys_roulette);
+    omAddObj(2000, 0, 0, -1, func_801089EC_game_guys_roulette);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105CD0_game_guys_roulette);
 
@@ -149,13 +198,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801088B0_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108998_game_guys_roulette);
+void func_80108998_game_guys_roulette(void) {
+    if (WipeStatGet() == 0) {
+        osViBlack(0);
+        func_80109D14_game_guys_roulette();
+        GMesClose();
+        func_8005F524_main();
+        func_800557A0_main();
+        omOvlReturnEx(1);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801089EC_game_guys_roulette);
+void func_801089EC_game_guys_roulette(omObjData *arg0) {
+    if (D_800D530C_main == 1) {
+        arg0->func = func_801088B0_game_guys_roulette;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A14_game_guys_roulette);
+void func_80108A14_game_guys_roulette(u8 *sprite, s32 fileId, u16 attr) {
+    *sprite = InitEspriteSlot((s16)func_8000B838_main(fileId), 0, 1);
+    func_8000BC48_main(*sprite, attr);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A6C_game_guys_roulette);
+void func_80108A6C_game_guys_roulette(RouletteParams *params, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7) {
+    params->unk_04 = arg1;
+    params->unk_08 = arg2;
+    params->unk_0C = arg3;
+    params->unk_10 = arg4;
+    params->unk_14 = arg5;
+    params->unk_18 = arg6;
+    params->unk_1C = arg7;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A9C_game_guys_roulette);
 

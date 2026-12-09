@@ -1,11 +1,43 @@
 #include "common.h"
 #include "../ovl_80_shared_board/FA250.h"
 
+void MBModelInit(void);
+void func_800F26E8_shared_board(void);
+void func_800EE700_shared_board(void);
+
+void MBModelClose(void);
+void func_800EE740_shared_board(void);
+void func_800F27C4_shared_board(void);
+
+void func_800F4730_shared_board(void);
+
+void func_80105F9C_last5(void);
+
+extern s32 D_801074F0_last5[];
+extern s32 D_80107568_last5[];
+void MBStatusPosSet(s32, s16, s16);
+
+typedef struct Last5Size {
+    /* 0x00 */ s16 w;
+    /* 0x02 */ s16 h;
+} Last5Size;
+
+#include "game/window.h"
+void func_800EE2C0_shared_board(s16);
+
+extern omObjData *D_8010757C_last5;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801059A0_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105A68_last5);
+s16 func_80105A68_last5(Last5Size *size, s16 x, s16 y) {
+    return func_80061188_main(-1, x, y, size->w, size->h, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105AAC_last5);
+void func_80105AAC_last5(s16 window) {
+    D_800CC69C_main[window].unk20 = 1;
+    HuPrcVSleep();
+    func_800EE2C0_shared_board(window);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105B04_last5);
 
@@ -18,25 +50,74 @@ INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105CD4_last5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105DEC_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105F9C_last5);
+void func_80105F9C_last5(void) {
+    s32 angle = 0;
+    s32 player = *(s32 *)HuPrcCurrentGet()->user_data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801060A4_last5);
+    do {
+        MBStatusPosSet(D_80107568_last5[player], 30, sindf(angle) * 250.0f - (241 - D_801074F0_last5[player]));
+        angle += 5;
+        HuPrcVSleep();
+    } while (angle < 110);
+    MBStatusPosSet(D_80107568_last5[player], 30, D_801074F0_last5[player]);
+    omDelPrcObj(NULL);
+}
+
+Process *func_801060A4_last5(s32 arg0) {
+    Process *process;
+    s32 *work;
+
+    process = omAddPrcObj(func_80105F9C_last5, 0xA, 0, 0x40);
+    work = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = work;
+    *work = arg0;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80106100_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801066E0_last5);
+void func_801066E0_last5(omObjData *obj) {
+    D_8010757C_last5->scale.x = sindf(obj->rot.x) * 20.0f + obj->rot.y;
+    obj->rot.x += 5.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80106768_last5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80107178_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801072B0_last5);
+void func_801072B0_last5(void) {
+    if (WipeStatGet() == 0) {
+        func_80107450_last5();
+        func_80107384_last5();
+        func_800F4730_shared_board();
+        func_8005F524_main();
+        omOvlReturnEx(1);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801072FC_last5);
+void func_801072FC_last5(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeColorSet(255, 255, 255);
+        WipeCreateOut(2, 20);
+        HuAudSeqFadeOut(60);
+        obj->func = (void *)func_801072B0_last5;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80107358_last5);
+void func_80107358_last5(void) {
+    MBModelInit();
+    func_800F26E8_shared_board();
+    func_800EE700_shared_board();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80107384_last5);
+void func_80107384_last5(void) {
+    func_800EE740_shared_board();
+    func_800F27C4_shared_board();
+    MBModelClose();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/last5/3C6310", D_80107510_last5);
 

@@ -31,7 +31,7 @@ typedef struct UnkBowser2 {
 void func_8005A6B0_main(void);
 void func_80108D2C_koopa(void);
 void func_80109220_koopa(omObjData *);
-s32 func_8010926C_koopa(void);
+void func_8010926C_koopa(void);
 void func_801092D4_koopa(void);
 void func_80107724_koopa(void);
 s32 func_80107A9C_koopa(void);
@@ -142,6 +142,19 @@ s16 D_80109464_koopa[][2] = {
 };
 
 //.text
+void func_801092A0_koopa(void);
+
+void func_800F2A34_shared_board(void);
+void func_800EE740_shared_board(void);
+void func_800F27C4_shared_board(void);
+void MBModelClose(void);
+
+void MBModelInit(void);
+void func_800F26E8_shared_board(void);
+void func_800F2A20_shared_board(void);
+
+void func_80108360_koopa(s32);
+
 void func_801059A0_koopa(void) {
     s32 i;
 
@@ -497,9 +510,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80107DDC_koopa);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80108360_koopa);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801085E4_koopa);
+s32 func_801085E4_koopa(void) {
+    MBWinOpen(0x4217);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    func_80108360_koopa(0xB0036);
+    MBWinOpen(0x4218);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    MBWinOpen(0x420F);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    func_800E4A94_shared_board();
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80108664_koopa);
+s32 func_80108664_koopa(void) {
+    MBWinOpen(0x421A);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    func_80108360_koopa(0xB0037);
+    MBWinOpen(0x421B);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    MBWinOpen(0x420F);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    func_800E4B18_shared_board();
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801086E4_koopa);
 
@@ -511,13 +550,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80108BB0_koopa);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80108D2C_koopa);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801091C4_koopa);
+void func_801091C4_koopa(void) {
+    if (WipeStatGet() == 0) {
+        func_80109320_koopa();
+        func_801092A0_koopa();
+        func_800F4730_shared_board();
+        func_8005F524_main();
+        func_800EB09C_shared_board();
+        func_800EA694_shared_board();
+        omOvlReturnEx(1);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80109220_koopa);
+void func_80109220_koopa(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeCreateOut(3, 20);
+        HuAudSeqFadeOut(60);
+        obj->func = (void *)func_801091C4_koopa;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_8010926C_koopa);
+void func_8010926C_koopa(void) {
+    MBModelInit();
+    func_800F26E8_shared_board();
+    func_800EE700_shared_board();
+    func_800F2A20_shared_board();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801092A0_koopa);
+void func_801092A0_koopa(void) {
+    func_800F2A34_shared_board();
+    func_800EE740_shared_board();
+    func_800F27C4_shared_board();
+    MBModelClose();
+}
 
 void func_801092D4_koopa(void) {
     Hu3DCamInit(1);

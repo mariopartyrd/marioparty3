@@ -1,4 +1,23 @@
 #include "common.h"
+#include "mallocblock.h"
+
+extern s32 D_80116100_marios_puzzle_party;
+extern s32 D_80116168_marios_puzzle_party[];
+extern Process *D_801163D8_marios_puzzle_party[];
+
+typedef struct MarioPuzzlePiece {
+    /* 0x00 */ s32 x;
+    /* 0x04 */ s32 y;
+    /* 0x08 */ s32 type;
+} MarioPuzzlePiece;
+extern s32 D_801163E8_marios_puzzle_party;
+extern MarioPuzzlePiece D_801163F0_marios_puzzle_party[];
+
+typedef struct MarioPuzzleCell {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ s32 state;
+} MarioPuzzleCell; // sizeof 0x14
+extern MarioPuzzleCell D_801102E0_marios_puzzle_party[][6][40];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801059A0_marios_puzzle_party);
 
@@ -24,11 +43,44 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107000_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107070_marios_puzzle_party);
+s32 func_80107070_marios_puzzle_party(s32 board, s32 row) {
+    s32 i;
+    s32 count;
+    MarioPuzzleCell *cell;
+
+    for (i = 1, count = 0; i < 40; i++) {
+        cell = &D_801102E0_marios_puzzle_party[board][row][i];
+        if (cell->state == 0) {
+            break;
+        }
+        if (cell->state == 1) {
+            i++;
+            count++;
+        }
+        if (cell->state == 3) {
+            count++;
+        }
+    }
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107108_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010718C_marios_puzzle_party);
+s32 func_8010718C_marios_puzzle_party(s32 x, s32 y) {
+    s32 i;
+    MarioPuzzlePiece *piece;
+
+    for (i = 0; i < D_801163E8_marios_puzzle_party; i++) {
+        piece = &D_801163F0_marios_puzzle_party[i];
+        if (x == piece->x && y == piece->y) {
+            return 1;
+        }
+        if (piece->type == 1 && x == piece->x && y == piece->y + 1) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107224_marios_puzzle_party);
 
@@ -50,7 +102,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80108C80_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010913C_marios_puzzle_party);
+void func_8010913C_marios_puzzle_party(void) {
+    func_80019C00_main(HuPrcCurrentGet()->user_data);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80109160_marios_puzzle_party);
 
@@ -78,7 +132,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010D290_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010D46C_marios_puzzle_party);
+void func_8010D46C_marios_puzzle_party(void) {
+    func_80019C00_main(HuPrcCurrentGet()->user_data);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010D490_marios_puzzle_party);
 
@@ -96,7 +152,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010ECD8_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010EEB0_marios_puzzle_party);
+void func_8010EEB0_marios_puzzle_party(void) {
+    s32 i;
+
+    for (i = 0; i < D_80116100_marios_puzzle_party; i++) {
+        if (D_80116168_marios_puzzle_party[i] == 0) {
+            omDelPrcObj(D_801163D8_marios_puzzle_party[i]);
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", D_801102B4_marios_puzzle_party);
 

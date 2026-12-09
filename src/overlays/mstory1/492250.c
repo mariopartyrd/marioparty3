@@ -1,10 +1,44 @@
 #include "common.h"
 
+typedef struct UnkBufferHeader {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ void *unk_0C;
+} UnkBufferHeader;
+
+extern Vec D_80115250_mstory1;
+extern void (*D_80115A34_mstory1)(void);
+void func_8010704C_mstory1(omObjData *, Vec *, s32);
+void func_8010CAD8_mstory1(void);
+
+extern Vec D_8011525C_mstory1;
+extern void (*D_80115A34_mstory1)(void);
+void func_8010704C_mstory1(omObjData *, Vec *, s32);
+void func_8010CAD8_mstory1(void);
+
+extern Vec D_80115460_mstory1;
+extern void (*D_80115AC4_mstory1)(void);
+void func_8010704C_mstory1(omObjData *, Vec *, s32);
+void func_8010CAD8_mstory1(void);
+
+extern Vec D_8011531C_mstory1;
+void func_80106B14_mstory1(omObjData *arg0, Vec *arg1, s32 arg2);
+extern Vec D_80115310_mstory1;
+extern void (*D_80115A4C_mstory1)(void);
+
+extern s16 D_80115B68_mstory1;
+extern s16 D_80115B66_mstory1;
+
+extern s32 D_80114B40_mstory1;
+extern omObjData *D_80115AC0_mstory1;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010BDC0_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C0C4_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C96C_mstory1);
+void func_8010C96C_mstory1(UnkBufferHeader *arg0) {
+    HuMemFree(arg0->unk_0C);
+    HuMemFree(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C99C_mstory1);
 
@@ -50,11 +84,25 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/492250", D_801151DC_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010CEF8_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010D90C_mstory1);
+void func_8010D90C_mstory1(omObjData *obj) {
+    s16 model = obj->model[1];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010D9D0_mstory1);
+    func_8001C624_main(model, HmfModelData[obj->motion[9]].unk02, 0, 10, 0);
+    func_80107220_mstory1(model);
+    HuPrcSleep(80);
+    func_8001C624_main(model, HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    D_80115A34_mstory1 = func_8010CAD8_mstory1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010DA04_mstory1);
+void func_8010D9D0_mstory1(omObjData *arg0) {
+    func_8010704C_mstory1(arg0, &D_80115250_mstory1, 10);
+    D_80115A34_mstory1 = func_8010CAD8_mstory1;
+}
+
+void func_8010DA04_mstory1(omObjData *arg0) {
+    func_8010704C_mstory1(arg0, &D_8011525C_mstory1, 10);
+    D_80115A34_mstory1 = func_8010CAD8_mstory1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/492250", D_8011520C_mstory1);
 
@@ -81,9 +129,36 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/492250", D_80115274_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010DD70_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010E0B0_mstory1);
+void func_8010E0B0_mstory1(omObjData *arg0) {
+    func_8010704C_mstory1(arg0, &D_8011531C_mstory1, 10);
+    func_80106B14_mstory1(arg0, &D_80115310_mstory1, 50);
+    func_8001C258_main(arg0->model[1], 4, 4);
+    func_8001C258_main(arg0->model[2], 4, 4);
+    D_80115A4C_mstory1 = func_8010CAD8_mstory1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010E12C_mstory1);
+void func_8010E12C_mstory1(omObjData *obj) {
+    s16 model = obj->model[1];
+    Vec pos;
+    Vec base;
+    f32 y;
+    s32 i;
+
+    base.x = HmfModelData[model].pos.x;
+    base.y = HmfModelData[model].pos.y;
+    base.z = HmfModelData[model].pos.z;
+    pos.y = HmfModelData[model].pos.y;
+    for (i = 0; i < 12; i++) {
+        pos.x = HmfModelData[model].pos.x;
+        pos.z = HmfModelData[model].pos.z;
+        y = sindf(i * 15.0f) * 80.0f;
+        Hu3DModelPosSet(model, pos.x, y + pos.y, pos.z);
+        HuPrcVSleep();
+    }
+    Hu3DModelPosSet(model, base.x, y + base.y, base.z);
+    func_801068B0_mstory1(obj->model[1], D_80115B68_mstory1, D_80115B66_mstory1);
+    D_80115A4C_mstory1 = func_8010CAD8_mstory1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010E29C_mstory1);
 
@@ -170,9 +245,31 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/492250", D_80115418_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010FA48_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010FAC4_mstory1);
+void func_8010FAC4_mstory1(omObjData *arg0) {
+    func_8010704C_mstory1(arg0, &D_80115460_mstory1, 20);
+    D_80115AC4_mstory1 = func_8010CAD8_mstory1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010FAF8_mstory1);
+void func_8010FAF8_mstory1(void) {
+    f32 angle = 0.0f;
+    s16 model;
+    Vec pos;
+    f32 y;
+
+    if (D_80114B40_mstory1 != 0) {
+        model = D_80115AC0_mstory1->model[1];
+        pos.y = HmfModelData[model].pos.y;
+        while (TRUE) {
+            pos.x = HmfModelData[model].pos.x;
+            pos.z = HmfModelData[model].pos.z;
+            y = sindf(angle) * 25.0f + 25.0f;
+            angle += 2.0f;
+            angle = (angle >= 360.0f) ? angle - 360.0f : angle;
+            Hu3DModelPosSet(model, pos.x, y + pos.y, pos.z);
+            HuPrcVSleep();
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010FC24_mstory1);
 
@@ -181,7 +278,29 @@ void func_8010FDDC_mstory1(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010FDE4_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_80110100_mstory1);
+void func_80110100_mstory1(omObjData *arg0, omObjData *arg1) {
+    s16 models[2];
+    Vec pos[2];
+    Vec rot;
+    Vec diff;
+    s32 i;
+
+    models[0] = arg0->model[1];
+    models[1] = arg1->model[1];
+    for (i = 0; i < 2; i++) {
+        pos[i].x = HmfModelData[models[i]].pos.x;
+        pos[i].y = HmfModelData[models[i]].pos.y;
+        pos[i].z = HmfModelData[models[i]].pos.z;
+    }
+    rot.x = HmfModelData[models[0]].rot.x;
+    rot.y = HmfModelData[models[0]].rot.y;
+    rot.z = HmfModelData[models[0]].rot.z;
+    diff.x = pos[1].x - pos[0].x;
+    diff.y = pos[1].y - pos[0].y;
+    diff.z = pos[1].z - pos[0].z;
+    rot.y = -(atan2df(diff.z, diff.x) - 90.0f);
+    Hu3DModelRotSet(models[0], rot.x, rot.y, rot.z);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/492250", D_80115448_mstory1);
 

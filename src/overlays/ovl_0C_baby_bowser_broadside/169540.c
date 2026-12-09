@@ -1,16 +1,99 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109ED0_baby_bowser_broadside);
+extern u8 D_800D2008_main;
+
+typedef struct {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} RGBA;
+
+typedef struct BabyBowserBroadsideSprite {
+    /* 0x00 */ s8 active;
+    /* 0x01 */ u8 sprite;
+    /* 0x02 */ char unk_02[6];
+} BabyBowserBroadsideSprite; // sizeof 0x8
+
+extern BabyBowserBroadsideSprite *D_80110018_baby_bowser_broadside;
+
+typedef struct BabyBowserBroadsideBuf {
+    /* 0x00 */ char unk_00[4];
+    /* 0x04 */ void *buf;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk_0A[6];
+    /* 0x10 */ u8 dirty;
+    /* 0x11 */ char unk_11[3];
+} BabyBowserBroadsideBuf; // sizeof 0x14
+
+extern BabyBowserBroadsideBuf *D_80110014_baby_bowser_broadside;
+
+typedef struct BroadsideEntry24 {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s16 model;
+    /* 0x0E */ char unk0E[0x16];
+} BroadsideEntry24;
+extern BroadsideEntry24 *D_80110010_baby_bowser_broadside;
+
+typedef struct BroadsideTask {
+    /* 0x00 */ char unk00[0x40];
+    /* 0x40 */ void (*func)(void);
+} BroadsideTask;
+extern void *D_80110020_baby_bowser_broadside;
+void func_8010DE70_baby_bowser_broadside(void);
+
+void func_8010F878_baby_bowser_broadside(HuMtx4F);
+
+extern void *D_8011001C_baby_bowser_broadside;
+
+typedef struct BroadsideTrail {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 *buf;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec rot;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ s16 unk28;
+} BroadsideTrail;
+
+s16 func_8010D6C4_baby_bowser_broadside(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
+extern Gfx D_8010FE80_baby_bowser_broadside[];
+extern Gfx D_801135A0_motor_rooter[];
+s16 func_80110A00_motor_rooter(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
+
+extern s16 D_800CDD6A_main;
+extern u8 D_800D1FF0_main;
+extern HmfModel *HmfModelData;
+extern void *HuMemAllocTag(s32 size, s16 tag);
+
+void func_80109ED0_baby_bowser_broadside(void) {
+    D_80110018_baby_bowser_broadside = HuMemAllocTag(14 * sizeof(BabyBowserBroadsideSprite), 0x7918);
+    memset(D_80110018_baby_bowser_broadside, 0, 14 * sizeof(BabyBowserBroadsideSprite));
+    D_8011001C_baby_bowser_broadside = HuMemAllocTag(0x1C0, 0x7918);
+    memset(D_8011001C_baby_bowser_broadside, 0, 0x1C0);
+    D_80110010_baby_bowser_broadside = HuMemAllocTag(8 * sizeof(BroadsideEntry24), 0x7918);
+    memset(D_80110010_baby_bowser_broadside, 0, 8 * sizeof(BroadsideEntry24));
+    D_80110014_baby_bowser_broadside = HuMemAllocTag(7 * sizeof(BabyBowserBroadsideBuf), 0x7918);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109F64_baby_bowser_broadside);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A0B4_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A158_baby_bowser_broadside);
+void func_8010A158_baby_bowser_broadside(s8 id, void *buf) {
+    memset(buf, 0, 0x44);
+    D_80110014_baby_bowser_broadside[id].dirty = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A1B0_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A264_baby_bowser_broadside);
+void func_8010A264_baby_bowser_broadside(s8 id) {
+    BabyBowserBroadsideBuf *entry = &D_80110014_baby_bowser_broadside[id];
+
+    memset(entry->buf, 0, entry->count * 0x44);
+    entry->dirty = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A2C4_baby_bowser_broadside);
 
@@ -18,9 +101,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A598_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A738_baby_bowser_broadside);
+void func_8010A738_baby_bowser_broadside(s16 id, s32 x, s32 y) {
+    BabyBowserBroadsideSprite *entry = &D_80110018_baby_bowser_broadside[id];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A7CC_baby_bowser_broadside);
+    if (entry->active != 0) {
+        func_80054FF8_main(entry->sprite, 0, 0);
+        HuSprAttrReset(entry->sprite, 0, 0x8000);
+        func_80054904_main(entry->sprite, 0, x, y);
+        entry->active = 2;
+    }
+}
+
+void func_8010A7CC_baby_bowser_broadside(s16 id) {
+    BabyBowserBroadsideSprite *entry = &D_80110018_baby_bowser_broadside[id];
+
+    if (entry->active != 0) {
+        HuSprAttrSet(entry->sprite, 0, 0x8000);
+        entry->active = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A81C_baby_bowser_broadside);
 
@@ -34,6 +133,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010ACF8_baby_bowser_broadside);
 
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", D_8010FFE0_baby_bowser_broadside);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010AE60_baby_bowser_broadside);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010AFF4_baby_bowser_broadside);
@@ -42,25 +143,417 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B198_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B328_baby_bowser_broadside);
+BroadsideEntry24 *func_8010B328_baby_bowser_broadside(s16 index) {
+    if (index >= 8) {
+        return NULL;
+    }
+    return &D_80110010_baby_bowser_broadside[index];
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B360_baby_bowser_broadside);
+HmfModel *func_8010B360_baby_bowser_broadside(s16 index) {
+    if (index >= 8) {
+        return NULL;
+    }
+    return &HmfModelData[D_80110010_baby_bowser_broadside[index].model];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B3B4_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B54C_baby_bowser_broadside);
+s16 func_8010B54C_baby_bowser_broadside(HuSprite_Unk84_Struct *arg0, f32 arg1) {
+    HmfData *temp_s6;
+    Gfx *temp_v0_0;
+    Gfx *temp_v0;
+    u32 temp_s5;
+    s32 temp_s0;
+    s32 var_s7;
+    s16 temp_v0_2;
+    s16 var_s4;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010BCBC_baby_bowser_broadside);
+    temp_v0_0 = temp_v0 = HuMemAlloc(0x10000);
+    temp_v0_2 = func_8001A894_main(0x4C1, temp_v0_0, 4);
+    temp_s6 = HmfModelData[temp_v0_2].hmf;
+    temp_s6->unk60->unk50 |= 0x01010000;
+    temp_s5 = func_8010D6C4_baby_bowser_broadside(arg0, temp_s6, 1.0f, 0, 0x64);
+    gSPDisplayList(temp_v0++, osVirtualToPhysical(D_8010FE80_baby_bowser_broadside));
+    gDPPipeSync(temp_v0++);
+    gDPSetCycleType(temp_v0++, G_CYC_1CYCLE);
+    gDPPipeSync(temp_v0++);
+    gSPClearGeometryMode(temp_v0++, G_CULL_BOTH | G_LIGHTING);
+    gSPSetGeometryMode(temp_v0++, G_ZBUFFER | G_SHADE | G_CULL_FRONT | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH);
+    gDPSetColorDither(temp_v0++, G_CD_NOISE);
+    gDPSetTexturePersp(temp_v0++, G_TP_NONE);
+    gDPSetTextureFilter(temp_v0++, G_TF_BILERP);
+    gDPSetTextureConvert(temp_v0++, G_TC_FILT);
+    gDPSetAlphaDither(temp_v0++, G_AD_PATTERN);
+    gDPSetAlphaCompare(temp_v0++, G_AC_NONE);
+    gDPSetBlendColor(temp_v0++, 0x01, 0x01, 0x01, 0x01);
+    gDPPipeSync(temp_v0++);
+    gDPSetRenderMode(temp_v0++, G_RM_ZB_XLU_SURF, G_RM_NOOP2);
+    gDPSetCombineLERP(temp_v0++, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0);
+    gDPSetPrimColor(temp_v0++, 0, 0, 0xFF, 0xFF, 0xFF, arg1 * 255.0f);
+    gDPPipeSync(temp_v0++);
+    gSPTexture(temp_v0++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gDPSetTexturePersp(temp_v0++, G_TP_PERSP);
+    if (arg0->unk1A >= 2) {
+        gDPSetTextureLUT(temp_v0++, G_TT_RGBA16);
+        var_s7 = 0x800;
+        if (arg0->unk18 == 4) {
+            gDPLoadTLUT_pal16(temp_v0++, 0, arg0->unk0C);
+        } else {
+            gDPLoadTLUT_pal256(temp_v0++, arg0->unk0C);
+        }
+    } else {
+        gDPSetTextureLUT(temp_v0++, G_TT_NONE);
+        var_s7 = 0x1000;
+    }
+    gDPPipeSync(temp_v0++);
+    for (var_s4 = 0; var_s4 < temp_s5; var_s4++) {
+        gSPSegment(temp_v0++, 0x02, osVirtualToPhysical(arg0->unk08 + var_s7 * var_s4));
+        gDPLoadTextureBlock(temp_v0++, 0x02000000, G_IM_FMT_CI, G_IM_SIZ_8b,
+                            arg0->unk00->unk04, arg0->unk00->unk06 / temp_s5, 0,
+                            G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                            G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPPipeSync(temp_v0++);
+        gSPSegment(temp_v0++, 0x01, osVirtualToPhysical(&temp_s6->unk44[0][var_s4 * 4]));
+        gSPVertex(temp_v0++, 0x01000000, 4, 0);
+        gSP2Triangles(temp_v0++, 0, 1, 2, 0, 1, 3, 2, 0);
+    }
+    gSPClearGeometryMode(temp_v0++, G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0x0040F9FA);
+    gSPSetGeometryMode(temp_v0++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_TEXTURE_GEN_LINEAR);
+    gDPPipeSync(temp_v0++);
+    gSPEndDisplayList(temp_v0++);
+    temp_s0 = (u32)temp_v0 - (u32)temp_v0_0;
+    temp_s6->unk3C->unk00[0] = HuMemAllocTag(temp_s0, temp_s6->unk0E);
+    bcopy(temp_v0_0, temp_s6->unk3C->unk00[0], temp_s0);
+    HuMemFree(temp_v0_0);
+    return temp_v0_2;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010C8D4_baby_bowser_broadside);
+s16 func_8010BCBC_baby_bowser_broadside(HuSprite_Unk84_Struct *arg0, f32 arg1) {
+    HmfData *temp_s4;
+    Gfx *temp_v0_0;
+    Gfx *temp_v0;
+    s32 temp_s0;
+    s16 temp_v0_2;
+    s16 var_a2;
+    s16 var_s1;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010D4C0_baby_bowser_broadside);
+    temp_v0_0 = temp_v0 = HuMemAlloc(0x10000);
+    temp_v0_2 = func_8001A894_main(0x4C1, temp_v0_0, 4);
+    temp_s4 = HmfModelData[temp_v0_2].hmf;
+    temp_s4->unk60->unk50 |= 0x01010000;
+    HuMemFree(temp_s4->unk3C);
+    temp_s4->unk3C = HuMemAllocTag(0x14, D_800CDD6A_main);
+    func_8010D6C4_baby_bowser_broadside(arg0, temp_s4, 1.0f, 0, 0x1E);
+    gSPDisplayList(temp_v0++, osVirtualToPhysical(D_8010FE80_baby_bowser_broadside));
+    gDPPipeSync(temp_v0++);
+    gDPSetCycleType(temp_v0++, G_CYC_1CYCLE);
+    gDPPipeSync(temp_v0++);
+    gSPClearGeometryMode(temp_v0++, G_CULL_BOTH | G_LIGHTING);
+    gSPSetGeometryMode(temp_v0++, G_ZBUFFER | G_CULL_FRONT | G_TEXTURE_GEN_LINEAR);
+    gDPSetColorDither(temp_v0++, G_CD_NOISE);
+    gDPSetTexturePersp(temp_v0++, G_TP_NONE);
+    gDPSetTextureFilter(temp_v0++, G_TF_BILERP);
+    gDPSetTextureConvert(temp_v0++, G_TC_FILT);
+    gDPSetAlphaDither(temp_v0++, G_AD_PATTERN);
+    gDPSetAlphaCompare(temp_v0++, G_AC_NONE);
+    gDPSetBlendColor(temp_v0++, 0x01, 0x01, 0x01, 0x01);
+    gDPPipeSync(temp_v0++);
+    gDPSetRenderMode(temp_v0++, G_RM_ZB_XLU_SURF, G_RM_NOOP2);
+    if (arg0->unk1A >= 2) {
+        gDPSetCombineLERP(temp_v0++, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0);
+        gDPSetPrimColor(temp_v0++, 0, 0, 0xFF, 0xFF, 0xFF, arg1 * 255.0f);
+    } else {
+        if (arg0->unk18 & 0x8000) {
+            gDPSetCombineLERP(temp_v0++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
+        } else {
+            gDPSetCombineLERP(temp_v0++, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0);
+        }
+        gDPSetPrimColor(temp_v0++, 0, 0, 0xFF, 0xFF, 0xFF, arg1 * 255.0f);
+    }
+    gDPPipeSync(temp_v0++);
+    gSPTexture(temp_v0++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gDPSetTexturePersp(temp_v0++, G_TP_PERSP);
+    if (arg0->unk1A >= 2) {
+        gDPSetTextureLUT(temp_v0++, G_TT_RGBA16);
+        if (arg0->unk18 == 4) {
+            gDPLoadTLUT_pal16(temp_v0++, 0, arg0->unk0C);
+        } else {
+            gDPLoadTLUT_pal256(temp_v0++, arg0->unk0C);
+        }
+        gDPPipeSync(temp_v0++);
+        var_a2 = 2;
+    } else {
+        gDPSetTextureLUT(temp_v0++, G_TT_NONE);
+        gDPPipeSync(temp_v0++);
+        var_a2 = (arg0->unk18 & 0x8000) ? 4 : 0;
+    }
+    switch (arg0->unk18 & 0xFFF) {
+        case 4:
+            gDPLoadTextureBlock_4b(temp_v0++, 0x02000000, var_a2,
+                                   arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                   G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+        case 8:
+            gDPLoadTextureBlock(temp_v0++, 0x02000000, var_a2, G_IM_SIZ_8b,
+                                arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+        case 16:
+            gDPLoadTextureBlock(temp_v0++, 0x02000000, var_a2, G_IM_SIZ_16b,
+                                arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+    }
+    gDPPipeSync(temp_v0++);
+    gSPSegment(temp_v0++, 0x01, osVirtualToPhysical(temp_s4->unk44[0]));
+    gSPVertex(temp_v0++, 0x01000000, 4, 0);
+    gSP2Triangles(temp_v0++, 0, 1, 2, 0, 1, 3, 2, 0);
+    gSPClearGeometryMode(temp_v0++, G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0x0040F9FA);
+    gSPSetGeometryMode(temp_v0++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_TEXTURE_GEN_LINEAR);
+    gDPPipeSync(temp_v0++);
+    gSPEndDisplayList(temp_v0++);
+    temp_s0 = (u32)temp_v0 - (u32)temp_v0_0;
+    temp_s4->unk3C->unk00[0] = temp_s4->unk3C->unk10 = HuMemAllocTag(temp_s0, temp_s4->unk0E);
+    bcopy(temp_v0_0, temp_s4->unk3C->unk00[0], temp_s0);
+    HuMemFree(temp_v0_0);
+    for (var_s1 = 0; var_s1 < D_800D1FF0_main; var_s1++) {
+        temp_v0 = *(temp_s4->unk3C->unk00 + (var_s1 + 1)) = HuMemAllocTag(0x100, temp_s4->unk0E);
+        gDPPipeSync(temp_v0++);
+        gSPSegment(temp_v0++, 0x02, osVirtualToPhysical(arg0->unk00->unk00));
+        gSPDisplayList(temp_v0++, osVirtualToPhysical(temp_s4->unk3C->unk10));
+        gSPEndDisplayList(temp_v0++);
+    }
+    temp_s4->unk3C->unk00[0] = temp_s4->unk3C->unk00[D_800D2008_main + 1];
+    return temp_v0_2;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010D590_baby_bowser_broadside);
+s16 func_8010C8D4_baby_bowser_broadside(HuSprite_Unk84_Struct *arg0, RGBA *arg1) {
+    HmfData *temp_s4;
+    Gfx *temp_v0_0;
+    Gfx *temp_v0_2;
+    s32 temp_s0;
+    s32 temp_v0;
+    s32 var_a2;
+    s32 var_s1;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010D6C4_baby_bowser_broadside);
+    temp_v0_0 = temp_v0_2 = HuMemAlloc(0x10000);
+    temp_v0 = func_8001A894_main(0x8C1, temp_v0_0, 4);
+    temp_s4 = HmfModelData[temp_v0].hmf;
+    temp_s4->unk60->unk50 |= 0x01010000;
+    HuMemFree(temp_s4->unk3C);
+    temp_s4->unk3C = HuMemAllocTag(0x18, D_800CDD6A_main);
+    func_8010D6C4_baby_bowser_broadside(arg0, temp_s4, 1.0f, 0, 0);
+    gSPDisplayList(temp_v0_2++, osVirtualToPhysical(D_8010FE80_baby_bowser_broadside));
+    gDPPipeSync(temp_v0_2++);
+    gDPSetCycleType(temp_v0_2++, G_CYC_1CYCLE);
+    gDPPipeSync(temp_v0_2++);
+    gSPClearGeometryMode(temp_v0_2++, G_CULL_BOTH | G_LIGHTING);
+    gSPSetGeometryMode(temp_v0_2++, G_ZBUFFER | G_CULL_FRONT | G_TEXTURE_GEN_LINEAR);
+    gDPSetColorDither(temp_v0_2++, G_CD_NOISE);
+    gDPSetTexturePersp(temp_v0_2++, G_TP_NONE);
+    gDPSetTextureFilter(temp_v0_2++, G_TF_BILERP);
+    gDPSetTextureConvert(temp_v0_2++, G_TC_FILT);
+    gDPSetAlphaDither(temp_v0_2++, G_AD_PATTERN);
+    gDPSetAlphaCompare(temp_v0_2++, G_AC_NONE);
+    gDPSetBlendColor(temp_v0_2++, 0x01, 0x01, 0x01, 0x01);
+    gDPPipeSync(temp_v0_2++);
+    gDPSetRenderMode(temp_v0_2++, G_RM_ZB_XLU_SURF, G_RM_NOOP2);
+    if (arg0->unk18 & 0x8000) {
+        gDPSetCombineLERP(temp_v0_2++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
+    } else {
+        gDPSetCombineLERP(temp_v0_2++, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0);
+    }
+    gDPPipeSync(temp_v0_2++);
+    gSPEndDisplayList(temp_v0_2++);
+    temp_s0 = (u32)temp_v0_2 - (u32)temp_v0_0;
+    temp_s4->unk3C->unk10 = HuMemAllocTag(temp_s0, temp_s4->unk0E);
+    bcopy(temp_v0_0, temp_s4->unk3C->unk10, temp_s0);
+    HuMemFree(temp_v0_0);
+    temp_v0_0 = temp_v0_2 = HuMemAlloc(0x10000);
+    gSPTexture(temp_v0_2++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gDPSetTexturePersp(temp_v0_2++, G_TP_PERSP);
+    if (arg0->unk1A >= 2) {
+        gDPSetTextureLUT(temp_v0_2++, G_TT_RGBA16);
+        if (arg0->unk18 == 4) {
+            gDPLoadTLUT_pal16(temp_v0_2++, 0, arg0->unk0C);
+        } else {
+            gDPLoadTLUT_pal256(temp_v0_2++, arg0->unk0C);
+        }
+        gDPPipeSync(temp_v0_2++);
+        var_a2 = 2;
+    } else {
+        gDPSetTextureLUT(temp_v0_2++, G_TT_NONE);
+        gDPPipeSync(temp_v0_2++);
+        var_a2 = (arg0->unk18 & 0x8000) ? 4 : 0;
+    }
+    switch (arg0->unk18 & 0xFFF) {
+        case 4:
+            gDPLoadTextureBlock_4b(temp_v0_2++, 0x02000000, var_a2,
+                                   arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                   G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+        case 8:
+            gDPLoadTextureBlock(temp_v0_2++, 0x02000000, var_a2, G_IM_SIZ_8b,
+                                arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+        case 16:
+            gDPLoadTextureBlock(temp_v0_2++, 0x02000000, var_a2, G_IM_SIZ_16b,
+                                arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+    }
+    gDPPipeSync(temp_v0_2++);
+    gSPSegment(temp_v0_2++, 0x01, osVirtualToPhysical(temp_s4->unk44[0]));
+    gSPVertex(temp_v0_2++, 0x01000000, 4, 0);
+    gSP2Triangles(temp_v0_2++, 0, 1, 2, 0, 1, 3, 2, 0);
+    gSPClearGeometryMode(temp_v0_2++, G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0x0040F9FA);
+    gSPSetGeometryMode(temp_v0_2++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_TEXTURE_GEN_LINEAR);
+    gDPPipeSync(temp_v0_2++);
+    gSPEndDisplayList(temp_v0_2++);
+    temp_s0 = (u32)temp_v0_2 - (u32)temp_v0_0;
+    temp_s4->unk3C->unk14 = HuMemAllocTag(temp_s0, temp_s4->unk0E);
+    bcopy(temp_v0_0, temp_s4->unk3C->unk14, temp_s0);
+    HuMemFree(temp_v0_0);
+    for (var_s1 = 0; var_s1 < D_800D1FF0_main; var_s1++) {
+        temp_v0_2 = temp_s4->unk3C->unk00[var_s1 + 1] = HuMemAllocTag(0x100, temp_s4->unk0E);
+        gDPPipeSync(temp_v0_2++);
+        gSPSegment(temp_v0_2++, 0x02, osVirtualToPhysical(arg0->unk00->unk00));
+        gSPDisplayList(temp_v0_2++, osVirtualToPhysical(temp_s4->unk3C->unk10));
+        gDPSetPrimColor(temp_v0_2++, 0, 0, arg1->r, arg1->g, arg1->b, arg1->a);
+        gDPPipeSync(temp_v0_2++);
+        gSPDisplayList(temp_v0_2++, osVirtualToPhysical(temp_s4->unk3C->unk14));
+        gDPPipeSync(temp_v0_2++);
+        gSPEndDisplayList(temp_v0_2++);
+    }
+    temp_s4->unk3C->unk00[0] = temp_s4->unk3C->unk00[D_800D2008_main + 1];
+    return temp_v0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DAE8_baby_bowser_broadside);
+void func_8010D4C0_baby_bowser_broadside(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2) {
+    HmfModel *model = &HmfModelData[modelId];
+    HmfData *temp_s2 = model->hmf;
+    Gfx *temp_s0 = temp_s2->unk3C->unk00[D_800D2008_main + 1];
+
+    temp_s2->unk3C->unk00[0] = temp_s0;
+    gDPPipeSync(&temp_s0[0]);
+    gSPSegment(&temp_s0[1], 0x02, osVirtualToPhysical(arg1->unk00[arg2].unk00));
+    gSPDisplayList(&temp_s0[2], osVirtualToPhysical(temp_s2->unk3C->unk10));
+    gDPPipeSync(&temp_s0[3]);
+    gSPEndDisplayList(&temp_s0[4]);
+}
+
+void func_8010D590_baby_bowser_broadside(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3) {
+    HmfModel *model = &HmfModelData[modelId];
+    HmfData *temp_s3 = model->hmf;
+    HmfModelData_Unk64_Unk3C_Struct *temp_v1 = temp_s3->unk3C;
+    Gfx *temp_s0 = temp_v1->unk00[D_800D2008_main + 1];
+
+    temp_v1->unk00[0] = temp_s0;
+    gDPPipeSync(&temp_s0[0]);
+    gSPSegment(&temp_s0[1], 0x02, osVirtualToPhysical(arg1->unk00[arg2].unk00));
+    gSPDisplayList(&temp_s0[2], osVirtualToPhysical(temp_s3->unk3C->unk10));
+    gDPSetPrimColor(&temp_s0[3], 0, 0, arg3->r, arg3->g, arg3->b, arg3->a);
+    gDPPipeSync(&temp_s0[4]);
+    gSPDisplayList(&temp_s0[5], osVirtualToPhysical(temp_s3->unk3C->unk14));
+    gDPPipeSync(&temp_s0[6]);
+    gSPEndDisplayList(&temp_s0[7]);
+}
+
+s16 func_8010D6C4_baby_bowser_broadside(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4) {
+    Vtx *temp_s7;
+    Vtx *var_s1;
+    Vtx_t *var_t0;
+    Vtx_t *var_a3;
+    s32 var_a2;
+    s32 temp_s4;
+    s32 temp_a1;
+    s32 sp24;
+    s32 temp_f2;
+    s32 var_s0;
+    s32 var_s2;
+    s32 sp2C;
+    s32 temp_lo;
+    s32 temp_s3;
+    s32 var_s0_2;
+    s32 var_a2_2;
+
+    if (arg0->unk1A >= 2) {
+        var_a2 = 0x800;
+    } else {
+        var_a2 = 0x1000;
+    }
+    temp_s4 = arg0->unk00->unk04;
+    temp_a1 = arg0->unk00->unk06;
+    sp24 = (f64)(temp_s4 * 0x64) * arg2 / 32.0;
+    temp_f2 = (f64)(temp_a1 * 0x64) * arg2 / 32.0;
+    if ((arg0->unk18 & 0xFFF) == 4) {
+        var_s0 = ((temp_s4 + 1) & 0xFFFE) * temp_a1 * 4;
+    } else {
+        var_s0 = temp_s4 * temp_a1 * arg0->unk18;
+    }
+    var_s0 = (var_s0 < 0) ? (var_s0 + 7) : var_s0;
+    var_s0 >>= 3;
+    var_s2 = var_s0 / var_a2;
+    if (var_s2 <= 0) {
+        var_s2 = 1;
+    }
+    sp2C = temp_a1 / var_s2;
+    temp_lo = temp_f2 / var_s2;
+    temp_s3 = var_s2 * 4;
+    temp_s7 = var_s1 = HuMemAllocTag(temp_s3 * sizeof(Vtx), arg1->unk0E);
+    memset(temp_s7, 0, temp_s3 * sizeof(Vtx));
+    for (var_s0_2 = 0; var_s0_2 < var_s2; var_s0_2++, var_s1 += 4) {
+        var_s1[0].v.ob[0] = (s32)(sp24 * 0.5);
+        var_s1[0].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * var_s0_2);
+        var_s1[0].v.tc[0] = (temp_s4 - 1) * 64;
+        var_s1[0].v.tc[1] = 0;
+        var_s1[1].v.ob[0] = (s32)(sp24 * 0.5);
+        var_s1[1].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * (var_s0_2 + 1));
+        var_s1[1].v.tc[0] = (temp_s4 - 1) * 64;
+        var_s1[1].v.tc[1] = (sp2C - 1) * 64;
+        var_s1[2].v.ob[0] = (s32) - (sp24 * 0.5);
+        var_s1[2].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * var_s0_2);
+        var_s1[2].v.tc[0] = 0;
+        var_s1[2].v.tc[1] = 0;
+        var_s1[3].v.ob[0] = (s32) - (sp24 * 0.5);
+        var_s1[3].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * (var_s0_2 + 1));
+        var_s1[3].v.tc[0] = 0;
+        var_s1[3].v.tc[1] = (sp2C - 1) * 64;
+        for (var_a2_2 = 0; var_a2_2 < 4; var_a2_2++) {
+            var_s1[var_a2_2].v.ob[0] += arg3;
+            var_s1[var_a2_2].v.ob[1] += arg4;
+            var_s1[var_a2_2].v.ob[2] = 0;
+            var_s1[var_a2_2].v.flag = 0;
+            var_s1[var_a2_2].v.cn[3] = 0xFF;
+            var_s1[var_a2_2].v.cn[0] = var_s1[var_a2_2].v.cn[1] = var_s1[var_a2_2].v.cn[2] = 0;
+        }
+    }
+    var_s1 = temp_s7;
+    for (var_s0_2 = 0; var_s0_2 < D_800D1FF0_main; var_s0_2++) {
+        arg1->unk44[var_s0_2] = HuMemAllocTag(temp_s3 * sizeof(Vtx), arg1->unk0E);
+        var_t0 = &arg1->unk44[var_s0_2]->v;
+        var_a3 = &var_s1->v;
+        for (var_a2_2 = 0; var_a2_2 < temp_s3; var_a2_2++) {
+            *(var_t0++) = *(var_a3++);
+        }
+    }
+    HuMemFree(temp_s7);
+    return var_s2;
+}
+
+void func_8010DAE8_baby_bowser_broadside(s32 arg0, BroadsideTask *task) {
+    D_80110020_baby_bowser_broadside = HuMemAllocTag(0xAB0, 31000);
+    memset(D_80110020_baby_bowser_broadside, 0, 0xAB0);
+    task->func = func_8010DE70_baby_bowser_broadside;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DB38_baby_bowser_broadside);
 
@@ -70,7 +563,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DE70_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010E018_baby_bowser_broadside);
+void func_8010E018_baby_bowser_broadside(BroadsideTrail *trail, s32 length, f32 arg2, s16 arg3) {
+    if (trail != NULL) {
+        trail->count = length + 1;
+        trail->buf = HuMemAllocTag(trail->count * sizeof(s16), 0x7918);
+        memset(trail->buf, -1, trail->count * sizeof(s16));
+        trail->pos.x = trail->pos.y = trail->pos.z = 0.0f;
+        trail->rot.x = trail->rot.y = trail->rot.z = 0.0f;
+        trail->unk24 = arg2;
+        trail->unk28 = arg3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010E0B0_baby_bowser_broadside);
 
@@ -86,15 +589,72 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010EDC0_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F004_baby_bowser_broadside);
+f32 func_8010F004_baby_bowser_broadside(Object *obj, Vec *a, Vec *b) {
+    Vec origin;
+    Vec da;
+    Vec db;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F060_baby_bowser_broadside);
+    origin.x = obj->coords.x;
+    origin.z = obj->coords.z;
+    da.x = a->x - origin.x;
+    da.z = a->z - origin.z;
+    db.x = b->x - origin.x;
+    db.z = b->z - origin.z;
+    return da.z * db.x - da.x * db.z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F0D8_baby_bowser_broadside);
+u8 func_8010F060_baby_bowser_broadside(f32 *out, u8 *timer, f32 start, f32 end, f32 duration) {
+    f32 t = *timer / duration;
+
+    *out = start + (end - start) * t;
+    if (++(*timer) > duration) {
+        *timer = 0;
+        *out = end;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+f32 func_8010F0D8_baby_bowser_broadside(f32 t, f32 p0, f32 p1, f32 p2) {
+    if (t > 1.0f) {
+        t = 1.0f;
+    }
+    return (1.0f - t) * (1.0f - t) * p0 + 2.0f * (1.0f - t) * t * p1 + t * t * p2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F144_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F250_baby_bowser_broadside);
+void func_8010F250_baby_bowser_broadside(omObjData *object) {
+    HmfModel *model = &HmfModelData[object->model[0]];
+
+    object->scale.x = model->scale.x;
+    object->scale.y = model->scale.y;
+    object->scale.z = model->scale.z;
+    object->trans.x = model->pos.x;
+    object->trans.y = model->pos.y;
+    object->trans.z = model->pos.z;
+    if (model->rot.x >= 360.0f) {
+        model->rot.x -= 360.0f;
+    }
+    if (model->rot.x < 0.0f) {
+        model->rot.x += 360.0f;
+    }
+    if (model->rot.y >= 360.0f) {
+        model->rot.y -= 360.0f;
+    }
+    if (model->rot.y < 0.0f) {
+        model->rot.y += 360.0f;
+    }
+    if (model->rot.z >= 360.0f) {
+        model->rot.z -= 360.0f;
+    }
+    if (model->rot.z < 0.0f) {
+        model->rot.z += 360.0f;
+    }
+    object->rot.x = model->rot.x;
+    object->rot.y = model->rot.y;
+    object->rot.z = model->rot.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F3C4_baby_bowser_broadside);
 
@@ -102,17 +662,49 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F6F8_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F878_baby_bowser_broadside);
+void func_8010F878_baby_bowser_broadside(HuMtx4F mtx) {
+    f32 *elems = (f32 *)mtx;
+    s16 i;
+    s16 j;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F900_baby_bowser_broadside);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            elems[i * 4 + j] = 0.0f;
+        }
+        elems[i * 5] = 1.0f;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F958_baby_bowser_broadside);
+void func_8010F900_baby_bowser_broadside(HuMtx4F mtx, f32 x, f32 y, f32 z) {
+    func_8010F878_baby_bowser_broadside(mtx);
+    mtx[3][0] = x;
+    mtx[3][1] = y;
+    mtx[3][2] = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F9C0_baby_bowser_broadside);
+void func_8010F958_baby_bowser_broadside(HuMtx4F mtx, f32 angle) {
+    func_8010F878_baby_bowser_broadside(mtx);
+    mtx[1][1] = cosdf(angle);
+    mtx[1][2] = sindf(angle);
+    mtx[2][1] = -sindf(angle);
+    mtx[2][2] = cosdf(angle);
+}
+
+void func_8010F9C0_baby_bowser_broadside(HuMtx4F mtx, f32 angle) {
+    func_8010F878_baby_bowser_broadside(mtx);
+    mtx[0][0] = cosdf(angle);
+    mtx[0][2] = -sindf(angle);
+    mtx[2][0] = sindf(angle);
+    mtx[2][2] = cosdf(angle);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010FA28_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010FADC_baby_bowser_broadside);
+void func_8010FADC_baby_bowser_broadside(f32 mtx[4][4], f32 *out) {
+    *out++ = mtx[3][0] * mtx[0][0] + mtx[3][1] * mtx[1][0] + mtx[3][2] * mtx[2][0];
+    *out++ = mtx[3][0] * mtx[0][1] + mtx[3][1] * mtx[1][1] + mtx[3][2] * mtx[2][1];
+    *out = mtx[3][0] * mtx[0][2] + mtx[3][1] * mtx[1][2] + mtx[3][2] * mtx[2][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010FB74_baby_bowser_broadside);
 

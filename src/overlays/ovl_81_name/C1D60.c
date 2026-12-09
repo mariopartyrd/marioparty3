@@ -5,7 +5,29 @@ extern u8 D_8010562C_name_81;
 extern u8 D_80105554_name_81;
 extern f32 D_80105708_name_81;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800D9F90_name_81);
+typedef struct UnkDice2 {
+    s32 unk0;
+    s32 unk4;
+} UnkDice2;
+
+typedef struct UnkSharedBoard {
+    s32 playerNo;
+    s32 unk_04;
+    char unk_08[8];
+} UnkSharedBoard; // sizeof 0x10
+static void func_800DC0EC_name_81(void);
+
+void func_800D9F90_name_81(s32 player) {
+    UnkDiceRelated *dice = &D_800CDBD0_main[player];
+
+    if (dice->unk28 == -1 && dice->dice->work[0] == 1) {
+        if (dice->unk_0A == 1) {
+            dice->unk28 = HuAudFXPlay(0x1D5);
+        } else {
+            dice->unk28 = HuAudFXPlay(0x100);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DA00C_name_81);
 
@@ -13,7 +35,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DA460_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DA85C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DAAB0_name_81);
+void func_800DAAB0_name_81(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 5; i++) {
+        for (j = 0; j < 3; j++) {
+            D_800CDBD0_main[i].rollValue[j] = 0;
+            D_800CDBD0_main[i].predecidedRollValue[j] = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DAB1C_name_81);
 
@@ -23,13 +55,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DADA0_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB148_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB38C_name_81);
+void func_800DB38C_name_81(s32 arg0) {
+    UnkDiceRelated *temp_s0;
+    omObjData *temp_a0;
+    temp_s0 = &D_800CDBD0_main[arg0];
+    temp_a0 = temp_s0->omObj;
+    if (temp_a0 != NULL) {
+        omDelObj(temp_a0);
+        temp_s0->omObj = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB3E0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB4DC_name_81);
+void func_800DB4DC_name_81(s32 player) {
+    UnkDiceRelated *dice = &D_800CDBD0_main[player];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB544_name_81);
+    dice->rollValue[dice->rollValueIdx]--;
+    if (dice->rollValue[dice->rollValueIdx] <= 0) {
+        func_800DB3E0_name_81(player);
+    }
+}
+
+void func_800DB544_name_81(s32 player) {
+    if (D_800CDBD0_main[player].unk_16 != -1) {
+        func_8001C258_main(D_800CDBD0_main[player].unk_16, 4, 4);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB58C_name_81);
 
@@ -37,13 +89,53 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB5AC_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB600_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB624_name_81);
+void func_800DB624_name_81(s32 arg0, s8 arg1) {
+    D_800CDBD0_main[arg0].unk_09 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB648_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DBAB0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DBD88_name_81);
+void func_800DBD88_name_81(s32 arg0) {
+    UnkDiceRelated *entry = &D_800CDBD0_main[arg0];
+    s16 id;
+    s32 i;
+
+    if (entry->unk_16 != -1) {
+        func_8001ACDC_main(entry->unk_16);
+        for (i = 0; i < 6; i++) {
+            if (entry->unk_1A[i] != -1) {
+                func_80033430_main(entry->unk_1A[i]);
+            }
+        }
+        if (entry->unk_2C != NULL) {
+            DataClose(entry->unk_2C);
+        }
+        omDelObj(entry->dice);
+        entry->dice = NULL;
+        entry->unk_16 = -1;
+    }
+
+    if (entry->unk_18 != -1) {
+        func_8001ACDC_main(entry->unk_18);
+        entry->unk_18 = -1;
+        if (entry->unk_38 != NULL) {
+            omDelObj(entry->unk_38);
+            entry->unk_38 = NULL;
+        }
+    }
+
+    if (entry->unk_26 != -1) {
+        func_80033430_main(entry->unk_26);
+        entry->unk_26 = -1;
+    }
+
+    if (entry->unk_30 != NULL) {
+        DataClose(entry->unk_30);
+        entry->unk_30 = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DBEB0_name_81);
 
@@ -54,17 +146,37 @@ void func_800DBFF8_name_81(void) {
     D_80105708_name_81 = 250.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC018_name_81);
+s32 func_800DC018_name_81(s32 arg0) {
+    if (~D_800CDBD0_main[arg0].unk_16) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC044_name_81);
+void func_800DC044_name_81(s32 arg0, s32 arg1) {
+    D_800CDBD0_main[arg0].rollValue[D_800CDBD0_main[arg0].rollValueIdx] = arg1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC07C_name_81);
+void func_800DC07C_name_81(s32 arg0, s32 arg1) {
+    D_800CDBD0_main[arg0].predecidedRollValue[D_800CDBD0_main[arg0].rollValueIdx] = arg1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC0B4_name_81);
+s32 func_800DC0B4_name_81(s32 arg0) {
+    return D_800CDBD0_main[arg0].rollValue[D_800CDBD0_main[arg0].rollValueIdx];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC0EC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC324_name_81);
+Process *func_800DC324_name_81(s32 playerNo) {
+    Process *proc = omAddPrcObj(func_800DC0EC_name_81, 0, 0, 0x40);
+    UnkSharedBoard *temp_v0_2 = HuMemMemoryAlloc(proc->heap, sizeof(UnkSharedBoard));
+
+    proc->user_data = temp_v0_2;
+    temp_v0_2->playerNo = playerNo;
+    temp_v0_2->unk_04 = 0;
+    return proc;
+}
 
 u8 func_800DC384_name_81(void) {
     return D_8010562C_name_81;
@@ -78,7 +190,15 @@ void func_800DC3A0_name_81(void) {
     D_8010562C_name_81 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC3AC_name_81);
+void func_800DC3AC_name_81(s32 arg0) {
+    UnkDiceRelated *temp_s0 = &D_800CDBD0_main[arg0];
+
+    if (temp_s0->unk28 != -1) {
+        HuAudFXStop(temp_s0->unk28);
+        temp_s0->unk28 = -1;
+    }
+    temp_s0->unk2A = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC410_name_81);
 
@@ -86,8 +206,31 @@ void func_800DC4B4_name_81(u8 arg0) {
     D_80105554_name_81 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC4C0_name_81);
+void func_800DC4C0_name_81(s32 arg0, s8 arg1) {
+    D_800CDBD0_main[arg0].rollValueIdx = arg1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC4E4_name_81);
+void func_800DC4E4_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    UnkDiceRelated *entry;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC5CC_name_81);
+    entry = &D_800CDBD0_main[arg0];
+
+    if (entry->rollValue[arg1] >= 10) {
+        HuSprAttrReset(entry->sprites[arg1], 1, 0x8000);
+        func_80054904_main(entry->sprites[arg1], 0, arg2 + 10, arg3);
+        func_80054904_main(entry->sprites[arg1], 1, -0x1C, 0);
+    } else {
+        HuSprAttrSet(entry->sprites[arg1], 1, 0x8000);
+        func_80054904_main(entry->sprites[arg1], 0, arg2, arg3);
+    }
+}
+
+void func_800DC5CC_name_81(s32 player) {
+    UnkDiceRelated *dice = &D_800CDBD0_main[player];
+
+    if (dice->dice != NULL) {
+        dice->dice->trans.x = GwPlayer[player].player_obj->coords.x;
+        dice->dice->trans.y = GwPlayer[player].player_obj->coords.y + D_80105708_name_81;
+        dice->dice->trans.z = GwPlayer[player].player_obj->coords.z;
+    }
+}

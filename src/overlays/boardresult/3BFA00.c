@@ -1,6 +1,42 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010BD30_boardresult);
+typedef struct ResultFadeWork {
+    char unk_00[0x18];
+    s32 unk_18;
+    f32 unk_1C;
+    s32 unk_20;
+    char unk_24[0x28];
+} ResultFadeWork;
+void func_8010DA30_boardresult(void);
+
+typedef struct BoardResultFadeWork {
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ Vec unk_0C;
+    /* 0x18 */ Vec unk_18;
+    /* 0x24 */ char unk_24[0x28];
+} BoardResultFadeWork; // sizeof 0x4C
+void func_8010BE14_boardresult(void);
+
+void func_8010BD30_boardresult(s32 arg0) {
+    Process *process = omAddPrcObj(func_8010BE14_boardresult, 0x3F00, 0x2000, 0);
+    BoardResultFadeWork *work = HuMemAllocTag(sizeof(BoardResultFadeWork), 0x7918);
+
+    process->user_data = work;
+    work->unk_06 = 60;
+    work->unk_0A = 60;
+    work->unk_0C.x = 0.0f;
+    work->unk_0C.y = 500.0f;
+    work->unk_0C.z = 0.0f;
+    work->unk_18.x = 0.0f;
+    work->unk_18.y = 0.0f;
+    work->unk_18.z = 0.0f;
+    work->unk_00 = arg0;
+    work->unk_04 = 0;
+}
 
 // Work area allocated by func_8010BD30 (HuMemAllocTag 0x4C bytes) and stored at
 // the process object's user_data (offset 0x8C). Total size is 0x4C; fields are
@@ -11,22 +47,34 @@ typedef struct BoardResultWork {
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ char unk_0C[0x40];
+    /* 0x0C */ Vec unk_0C;
+    /* 0x18 */ Vec unk_18;
+    /* 0x24 */ char unk_24[0x28];
 } BoardResultWork; // sizeof 0x4C
 
 void func_8010BDBC_boardresult(BoardResultWork *arg0, s32 arg1) {
     arg0->unk_00 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010BDC4_boardresult);
+void func_8010BDC4_boardresult(BoardResultWork *arg0, f32 x, f32 y, f32 z) {
+    arg0->unk_0C.x = x;
+    arg0->unk_0C.y = y;
+    arg0->unk_0C.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010BDD4_boardresult);
+void func_8010BDD4_boardresult(BoardResultWork *arg0, f32 x, f32 y, f32 z) {
+    arg0->unk_18.x = x;
+    arg0->unk_18.y = y;
+    arg0->unk_18.z = z;
+}
 
 void func_8010BDE4_boardresult(BoardResultWork *arg0, s16 arg1) {
     arg0->unk_0A = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010BDEC_boardresult);
+void func_8010BDEC_boardresult(BoardResultWork *arg0, s32 mask, s32 value) {
+    arg0->unk_04 = value | (arg0->unk_04 & ~mask);
+}
 
 s16 func_8010BE04_boardresult(BoardResultWork *arg0) {
     return arg0->unk_04;
@@ -46,6 +94,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010D36C_boardr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010D87C_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010D9D0_boardresult);
+void func_8010D9D0_boardresult(void) {
+    Process *process = omAddPrcObj(func_8010DA30_boardresult, 0x3F00, 0x2000, 0);
+    ResultFadeWork *work = HuMemAllocTag(sizeof(ResultFadeWork), 0x7918);
+
+    process->user_data = work;
+    work->unk_18 = 0;
+    work->unk_1C = 100.0f;
+    work->unk_20 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010DA30_boardresult);

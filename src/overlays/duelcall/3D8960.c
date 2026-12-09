@@ -1,8 +1,25 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelcall/3D8960", func_801059D0_duelcall);
+void func_800FC030_name_81(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelcall/3D8960", func_80105A44_duelcall);
+void func_800FBFA4_name_81(void);
+
+void func_801059D0_duelcall(void) {
+    if (_CheckFlag(0)) {
+        GWBoardFlagSet(1);
+    } else {
+        GWBoardFlagClear(1);
+    }
+    omInitObjMan(10, 0);
+    func_800FBFA4_name_81();
+    omOvlGotoEx(0x5A, 1, 0x4190);
+    omOvlHisChg(0, 0x5A, 1, 0x4190);
+}
+
+void func_80105A44_duelcall(void) {
+    omInitObjMan(10, 0);
+    func_800FC030_name_81();
+}
 
 void func_80105A6C_duelcall(void) {
     omOvlReturnEx(1);

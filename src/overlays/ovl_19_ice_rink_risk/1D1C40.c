@@ -1,5 +1,34 @@
 #include "common.h"
 
+extern s32 D_801085EC_ice_rink_risk[];
+extern s32 D_801085F8_ice_rink_risk;
+
+extern s32 D_800A178C_main[][6];
+void func_80106710_ice_rink_risk(omObjData *, s32, s32, s32);
+extern Vec D_80108550_ice_rink_risk;
+
+extern s32 D_800A178C_main[][6];
+void func_80106710_ice_rink_risk(omObjData *, s32, s32, s32);
+extern Vec D_8010855C_ice_rink_risk;
+
+extern s32 D_800A178C_main[][6];
+void func_80106710_ice_rink_risk(omObjData *, s32, s32, s32);
+extern Vec D_80108568_ice_rink_risk;
+
+extern s32 D_800A178C_main[][6];
+void func_80106710_ice_rink_risk(omObjData *, s32, s32, s32);
+extern Vec D_80108574_ice_rink_risk;
+
+typedef struct IceRinkF24Work {
+    /* 0x00 */ char unk00[0x53];
+    /* 0x53 */ u8 unk53;
+} IceRinkF24Work;
+typedef struct IceRinkF24Player {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ f32 unk14;
+} IceRinkF24Player;
+extern omObjData *D_800EC1C0_minigame[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801059A0_ice_rink_risk);
 
 void func_80105E34_ice_rink_risk(void) {
@@ -8,7 +37,11 @@ void func_80105E34_ice_rink_risk(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80105E60_ice_rink_risk);
+void func_80105E60_ice_rink_risk(void) {
+    D_801085EC_ice_rink_risk[D_801085F8_ice_rink_risk] = 1;
+    D_801085F8_ice_rink_risk++;
+    HuAudFXPlay(0x3D3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80105EA4_ice_rink_risk);
 
@@ -28,13 +61,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106E
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106FC0_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107590_ice_rink_risk);
+void func_80107590_ice_rink_risk(omObjData *obj) {
+    func_80106710_ice_rink_risk(obj, D_800A178C_main[GwPlayer[0].chr][0], D_800A178C_main[GwPlayer[0].chr][2], 0);
+    obj->trans.x = D_80108550_ice_rink_risk.x;
+    obj->trans.y = D_80108550_ice_rink_risk.y;
+    obj->trans.z = D_80108550_ice_rink_risk.z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107604_ice_rink_risk);
+void func_80107604_ice_rink_risk(omObjData *obj) {
+    func_80106710_ice_rink_risk(obj, D_800A178C_main[GwPlayer[1].chr][0], D_800A178C_main[GwPlayer[1].chr][2], 1);
+    obj->trans.x = D_8010855C_ice_rink_risk.x;
+    obj->trans.y = D_8010855C_ice_rink_risk.y;
+    obj->trans.z = D_8010855C_ice_rink_risk.z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107678_ice_rink_risk);
+void func_80107678_ice_rink_risk(omObjData *obj) {
+    func_80106710_ice_rink_risk(obj, D_800A178C_main[GwPlayer[2].chr][0], D_800A178C_main[GwPlayer[2].chr][2], 2);
+    obj->trans.x = D_80108568_ice_rink_risk.x;
+    obj->trans.y = D_80108568_ice_rink_risk.y;
+    obj->trans.z = D_80108568_ice_rink_risk.z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801076EC_ice_rink_risk);
+void func_801076EC_ice_rink_risk(omObjData *obj) {
+    func_80106710_ice_rink_risk(obj, D_800A178C_main[GwPlayer[3].chr][0], D_800A178C_main[GwPlayer[3].chr][2], 3);
+    obj->trans.x = D_80108574_ice_rink_risk.x;
+    obj->trans.y = D_80108574_ice_rink_risk.y;
+    obj->trans.z = D_80108574_ice_rink_risk.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107760_ice_rink_risk);
 
@@ -46,7 +99,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107DEC_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107F24_ice_rink_risk);
+f32 func_80107F24_ice_rink_risk(omObjData *obj, s32 unused, Vec *dir) {
+    IceRinkF24Work *work = obj->data;
+    IceRinkF24Player *player;
+    f32 value;
+
+    work->unk53 = 0;
+    player = D_800EC1C0_minigame[0]->data;
+    value = player->unk14;
+    dir->x = 0.0f;
+    dir->y = 1.0f;
+    dir->z = 0.0f;
+    return value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107F58_ice_rink_risk);
 

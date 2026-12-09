@@ -1,8 +1,21 @@
 #include "common.h"
 
+void func_80107858_awful_tower(void);
+
+typedef struct AwfulTowerPlayerWork {
+    /* 0x00 */ char unk00[0x54];
+    /* 0x54 */ s8 unk54;
+    /* 0x55 */ char unk55[4];
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char unk5A[0x1E];
+    /* 0x78 */ s32 unk78;
+} AwfulTowerPlayerWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_801059A0_awful_tower);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_8010600C_awful_tower);
+void func_8010600C_awful_tower(void) {
+    func_80107858_awful_tower();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106028_awful_tower);
 
@@ -18,7 +31,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_801061FC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106A9C_awful_tower);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106C44_awful_tower);
+s32 func_80106C44_awful_tower(omObjData *src, omObjData *obj) {
+    AwfulTowerPlayerWork *work = obj->data;
+
+    GwPlayer[((AwfulTowerPlayerWork *)src->data)->player].gameCoin++;
+    HuAudFXPlay(9);
+    work->unk54 = 0;
+    work->unk78 = 0;
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C258_main(obj->model[1], 4, 4);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106CDC_awful_tower);
 

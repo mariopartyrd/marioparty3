@@ -9,6 +9,18 @@ extern f32 D_801097C8_dizzy_dinghies;
 extern f32 D_801097CC_dizzy_dinghies;
 extern f32 D_801097D0_dizzy_dinghies;
 
+void func_80107738_dizzy_dinghies(s32, s32);
+
+typedef struct BoatTiltData {
+    /* 0x00 */ char unk00[0x90];
+    /* 0x90 */ Vec tilt;
+} BoatTiltData;
+void func_80108E30_dizzy_dinghies(Vec *, Vec *, Vec *, Vec *);
+void func_800202FC_main(Vec *);
+
+extern s32 D_80109E34_dizzy_dinghies;
+extern s16 D_80109E08_dizzy_dinghies[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801059A0_dizzy_dinghies);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105CAC_dizzy_dinghies);
@@ -46,19 +58,80 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107738_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107DE8_dizzy_dinghies);
+void func_80107DE8_dizzy_dinghies(s32 arg0) {
+    func_80107738_dizzy_dinghies(arg0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107E04_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108488_dizzy_dinghies);
+s32 func_80108488_dizzy_dinghies(s32 unused, s16 value) {
+    s32 sum = 0;
+    u8 i;
+
+    D_80109E08_dizzy_dinghies[D_80109E34_dizzy_dinghies] = value;
+    D_80109E34_dizzy_dinghies++;
+    if (D_80109E34_dizzy_dinghies >= 20) {
+        D_80109E34_dizzy_dinghies = 0;
+    }
+    for (i = 0; i < 20; i++) {
+        sum += D_80109E08_dizzy_dinghies[i];
+    }
+    return sum / 20;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108514_dizzy_dinghies);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801085F4_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108E30_dizzy_dinghies);
+void func_80108E30_dizzy_dinghies(Vec *a, Vec *b, Vec *c, Vec *out) {
+    f32 abx = b->x - a->x;
+    f32 aby = b->y - a->y;
+    f32 abz = b->z - a->z;
+    f32 acx = c->x - a->x;
+    f32 acy = c->y - a->y;
+    f32 acz = c->z - a->z;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108EC4_dizzy_dinghies);
+    out->x = aby * acz - abz * acy;
+    out->y = abz * acx - abx * acz;
+    out->z = abx * acy - aby * acx;
+    func_800202FC_main(out);
+}
+
+void func_80108EC4_dizzy_dinghies(omObjData *obj, f32 x, f32 z) {
+    Vec center;
+    Vec front;
+    Vec side;
+    Vec normal;
+    BoatTiltData *data;
+
+    center.x = x;
+    center.y = func_80105D90_dizzy_dinghies(x, z);
+    center.z = z;
+    front.x = x + sindf(0.0f) * 10.0f;
+    front.z = z + cosdf(0.0f) * 10.0f;
+    front.y = func_80105D90_dizzy_dinghies(front.x, front.z);
+    side.x = x + sindf(90.0f) * 10.0f;
+    side.z = z + cosdf(90.0f) * 10.0f;
+    side.y = func_80105D90_dizzy_dinghies(side.x, side.z);
+    func_80108E30_dizzy_dinghies(&center, &front, &side, &normal);
+    normal.y = 0.0f;
+    func_800202FC_main(&normal);
+    data = obj->data;
+    normal.x *= 5.0f;
+    normal.z *= 20.0f;
+    if (data->tilt.x < normal.x) {
+        data->tilt.x += 1.0f;
+    } else if (normal.x < data->tilt.x) {
+        data->tilt.x -= 1.0f;
+    }
+    if (data->tilt.z < normal.z) {
+        data->tilt.z += 1.0f;
+    } else if (normal.z < data->tilt.z) {
+        data->tilt.z -= 1.0f;
+    }
+    obj->rot.x = data->tilt.x;
+    obj->rot.z = data->tilt.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801090BC_dizzy_dinghies);
 

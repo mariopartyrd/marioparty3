@@ -7,7 +7,7 @@
 #include "../ovl_80_shared_board/10C230.h"
 
 void func_80105CA4_w02(void);
-void func_80106094_w02(void *);
+void func_80106094_w02(omObjData **arg);
 extern s32 D_8011C6B0_w02[];
 extern s32 D_8011C6CC_w02[];
 extern Object *D_8011EBD8_w02[];
@@ -20,21 +20,513 @@ extern omObjData *D_8011ED04_w02;
 extern Object *D_8011C8E0_w02;
 extern Object *D_8011C8DC_w02;
 
+void func_80108620_w02(s32);
+
+void func_80107438_w02(s32, s32, s32);
+
+void func_80107830_w02(void);
+
+void func_800EC3E4_shared_board(void);
+
+void func_801199EC_w02(void);
+
+void func_8010D854_w02(void);
+
+void func_801127F0_w02(void);
+
+void func_80108570_w02(void);
+
+static void func_801064DC_w02(void);
+
+void func_801059F8_w02(void);
+
+extern s32 D_8011EC34_w02;
+
+void func_80107170_w02(void);
+extern s32 D_8011EC34_w02;
+extern s32 D_8011EC38_w02;
+
+extern Object *D_8011EC70_w02;
+extern Object *D_8011EC74_w02[];
+void func_80108280_w02(s16 arg0);
+
+extern Object *D_8011EC74_w02[];
+extern s32 D_8011C844_w02[];
+extern s32 D_8011C868_w02[];
+void func_8010844C_w02(void);
+
+extern Object *D_8011EC74_w02[];
+extern s32 D_8011C8B0_w02[];
+
+extern Object *D_8011EC70_w02;
+extern s16 D_8011C8D4_w02[];
+extern s16 D_8011C72C_w02[][2];
+
+extern s16 D_8011C8D8_w02[];
+extern s16 D_8011C734_w02[][2];
+
+extern u8 *D_8011EC98_w02;
+extern s8 D_8011D45C_w02[2][5][7];
+extern s32 D_8011EC90_w02;
+extern s32 D_8011EC94_w02;
+
+extern Object *D_8011ECB0_w02;
+
+extern omObjData *D_8011ECE8_w02[];
+extern Object *D_8011ECD8_w02[];
+
+void func_801162C0_w02(omObjData *obj);
+extern omObjData *D_8011ECE8_w02[];
+
+Process *func_8010F6BC_w02(s32 spriteGroup, s16 startX, s16 startY, s16 endX, s16 endY,
+                           s16 duration);
+
+extern s32 D_8011ECA8_w02;
+extern s32 D_8011ECA4_w02;
+void func_80112124_w02(void);
+
+extern Object *D_8011EC48_w02[10];
+
+extern RectF D_8011DADC_w02;
+
+extern s16 D_8011D190_w02[3][3];
+extern s32 D_8011D1A4_w02[];
+extern void *D_8011CDD8_w02[];
+void func_80115FEC_w02(s16 (*)[3], s32 *, void **);
+
+extern s16 D_8011D070_w02[3][3];
+extern s32 D_8011D084_w02[];
+extern void *D_8011C994_w02[];
+void func_80115FEC_w02(s16 (*)[3], s32 *, void **);
+
+extern s16 D_8011D100_w02[3][3];
+extern s32 D_8011D114_w02[];
+extern void *D_8011CB8C_w02[];
+
+extern s16 D_8011D1D8_w02[3][3];
+extern s32 D_8011D1EC_w02[];
+extern void *D_8011CE68_w02[];
+
+extern s16 D_8011D220_w02[3][3];
+extern s32 D_8011D234_w02[];
+extern void *D_8011CEEC_w02[];
+
+extern s16 D_8011D268_w02[3][3];
+extern s32 D_8011D27C_w02[];
+extern void *D_8011CF58_w02[];
+
+extern s16 D_8011D2B0_w02[3][3];
+extern s32 D_8011D2B8_w02[];
+extern void *D_8011CFA0_w02[];
+
+typedef struct {
+    /* 0x00 */ Object *obj1;
+    /* 0x04 */ Object *obj2;
+    /* 0x08 */ s32 state;
+    /* 0x0C */ s32 flag;
+} ModelAnimWork;
+
+typedef struct {
+    /* 0x00 */ Vec unk00;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ Object *model;
+    /* 0x1C */ u16 unk1C;
+} ModelFadeWork;
+
+typedef struct {
+    u8 unk[4];
+} Unk4Bytes;
+extern const u8 D_8011EA70_w02[];
+s32 func_8011C274_w02(void);
+
+typedef struct UnkStar {
+    /* 0x00 */ char unk_00[8];
+    /* 0x08 */ Vec pos;
+} UnkStar; // sizeof?
+
+typedef struct UnkStarWork {
+    /* 0x00 */ char pad00[0xC];
+    /* 0x0C */ Vec unk_0C;
+} UnkStarWork; /* size >= 0x18 */
+
+typedef struct UnkChillyWaters {
+    Vec coords;
+    f32 unk_0C;
+    f32 unk_10;
+    f32 unk_14;
+    Object *unk_18;
+    u16 unk_1C;
+    char unk_1E[2];
+} UnkChillyWaters; // sizeof 0x20
+void func_8010ED4C_w02(omObjData *);
+
+GW_PLAYER *MBPlayerGet(s32 playerIndex);
+
+s16 MBComTreeExec(void *);
+extern s32 D_8011E914_w02;
+extern s32 D_8011D594_w02;
+extern void *D_8011EA68_w02[];
+
+extern s32 D_8011EC3C_w02;
+extern s32 D_8011EC40_w02[1];
+void func_80107E34_w02(s16);
+
+s16 MBMasuLinkMasuIdGet(u16 linkIdx, u16 spaceIdx);
+
+void MBMoveNextMasuSet(s16 playerNo, s16 arg1, s16 arg2);
+
+extern s32 D_8011EC80_w02[4];
+void func_801088EC_w02(s16);
+void func_80108870_w02(void);
+
+extern s16 D_8011ECA2_w02;
+extern s32 D_8011D7FC_w02[];
+
+void func_8010F9BC_w02(void);
+s32 func_80112ECC_w02(u8 *, s32);
+extern Vec2f D_8011D770_w02[];
+extern Vec2f D_8011D750_w02[];
+extern u32 *D_80101734_shared_board[];
+void MBDlgWinClose(void);
+void MBDlgWinInsertCreate(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void MBDlgWinKill(void);
+s32 MBItemFindEmpty(s32 arg0);
+void MBItemRemoveEmpty(s32 arg0);
+s32 MBItemSelNoGet(void);
+Object *MBModelCreate(u8 arg0, u32 *arg1);
+void MBModelKill(Object *arg0);
+void MBPlayerMotionLoad(s32 arg0, s32 arg1, s32 arg2);
+void MBPlayerVibrate(s16 playerIndex, s16 vibrationStrength);
+s32 MBRand(f32 arg0);
+void MBStatusItemPosSet(s32 playerNo, s32 arg1, s16 arg2, s16 arg3);
+void MBStatusItemPriSet(s32 playerNo, s32 arg1, u16 arg2);
+void MBStatusItemSprKill(s32 playerIndex);
+void MBStatusItemTPLvlSet(s32 playerNo, s32 arg1, s16 arg2);
+void MBWinInsertOpen(s32 arg0, char *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5);
+void func_800E2260_shared_board(s32 arg0, char *arg1);
+void func_800EC3C0_shared_board(s32 arg0);
+s32 func_800EF0D8_shared_board(s32 arg0);
+
+extern s16 D_8011C670_w02[];
+extern s16 D_8011C660_w02[];
+
+extern s16 D_8011C680_w02[];
+extern s16 D_8011C690_w02[];
+void MBMasuTypeSet(s16 spaceIdx, s32 newSpaceType);
+
+extern Unk3 *D_8011EC20_w02;
+extern Unk3 *D_8011EC24_w02;
+extern Unk3 *D_8011EC30_w02;
+extern Unk3 *D_8011EC28_w02;
+extern Unk3 *D_8011EC2C_w02;
+s32 MBCameraStopCheck(void);
+Unk3 *func_800E210C_shared_board(s16 arg0, s16 arg1, u8 arg2);
+
+extern Unk3 *D_8011EC20_w02;
+extern Unk3 *D_8011EC24_w02;
+extern Unk3 *D_8011EC30_w02;
+extern Unk3 *D_8011EC28_w02;
+extern Unk3 *D_8011EC2C_w02;
+void MBHelpWinKill(Unk3 *arg0);
+
+extern Object *D_8011EBD0_w02;
+extern Process *D_8011EBF8_w02[8];
+extern s16 D_8011C74C_w02[];
+extern s16 D_8011C704_w02[][2];
+SpaceData *MBMasuGet(s16 arg0);
+s32 func_800D771C_shared_board(s8 arg0, Object *arg1, s16 arg2, s16 arg3);
+Process *func_800EDB98_shared_board(Object *arg0, f32 arg1, f32 arg2);
+
+extern s16 D_8011C76C_w02[];
+extern s16 D_8011C724_w02[][2];
+SpaceData *MBMasuGet(s16 arg0);
+void MBModelDispOff(Object *arg0);
+Object *MBModelLinkCreate(Object *src);
+s32 func_800D771C_shared_board(s8 arg0, Object *arg1, s16 arg2, s16 arg3);
+
+extern Object *D_8011EC44_w02;
+extern s16 D_8011C770_w02[];
+extern Vec D_8011C774_w02[];
+extern Vec D_8011C7B0_w02[];
+SpaceData *MBMasuGet(s16 arg0);
+void MBModelDispOff(Object *arg0);
+Object *MBModelLinkCreate(Object *src);
+void MBModelTempAllocFree(Object *arg0);
+
+extern s32 D_8011C88C_w02[];
+
+extern s16 D_8011C690_w02[];
+s32 MBMasuEventCall(s16 arg0, s16 arg1);
+s16 func_800FF834_shared_board(void);
+
+extern Vec2f D_8011D5C8_w02[];
+extern Vec2f D_8011D5A8_w02[];
+extern Vec2f D_8011D81C_w02[];
+void MBStatusItemPosGet(s32 playerIndex, s32 itemIndex, s32 *xPos, s32 *yPos);
+
+extern s32 D_8011ECB4_w02;
+extern s32 D_8011ECB8_w02;
+s32 func_800EDC40_shared_board(void);
+
+void MBStatusItemPosGet(s32 playerIndex, s32 itemIndex, s32 *xPos, s32 *yPos);
+void MBStatusItemScaleSet(s32 playerNo, s32 arg1, f32 arg2, f32 arg3);
+
+extern s32 D_8011ECC0_w02[4];
+
+extern RGB D_8011D874_w02[];
+extern s32 D_8011ECC0_w02[4];
+
+extern DecisionTreeNonLeafNode *D_8011E338_w02[];
+extern DecisionTreeNonLeafNode D_8011E254_w02[];
+void func_800DA778_shared_board(s32 arg0);
+
+extern DecisionTreeNonLeafNode *D_8011E73C_w02[];
+extern DecisionTreeNonLeafNode *D_8011E75C_w02[];
+void func_800DA778_shared_board(s32 arg0);
+
+s16 MBRandCheck100(s8 arg0);
+
+extern GW_PLAYER GwPlayer[5]; // 5 players due to remnants of mp2's bowser bomb
+extern GW_SYSTEM GwSystem;
+extern s16 mbDlgWinId;
+
+typedef struct ChanceTable {
+    /* 0x00 */ s32 entries[4];
+} ChanceTable; // size 0x10
+
+typedef struct StarChaseWork {
+    /* 0x00 */ Vec dir;
+    /* 0x0C */ char pad0C[4];
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ char pad1C[4];
+    /* 0x20 */ ChanceTable chaseChanceA;
+    /* 0x30 */ ChanceTable chaseChanceB;
+    /* 0x40 */ ChanceTable eventTableA;
+    /* 0x50 */ ChanceTable eventTableB;
+} StarChaseWork; // size 0x60
+
+typedef struct WarpBlockSwapWork {
+    /* 0x00 */ s16 startX;
+    /* 0x02 */ s16 startY;
+    /* 0x04 */ s16 endX;
+    /* 0x06 */ s16 endY;
+    /* 0x08 */ s16 duration;
+    /* 0x0A */ s16 spriteGroup;
+} WarpBlockSwapWork;
+void func_800F6848_shared_board(s32 playerNo, s32 arg1, f32 *arg2, f32 *arg3);
+
+typedef struct W02ModelWork {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+} W02ModelWork;
+
+extern s32 D_8011D95C_w02;
+void func_8011946C_w02(s16);
+
+extern event_table_entry D_8011D688_w02[];
+extern event_table_entry D_8011D9CC_w02[];
+extern event_table_entry D_8011D700_w02[];
+extern event_table_entry D_8011D894_w02[];
+void func_8011B8A0_w02(void);
+
+void func_80119DB0_w02(void);
+void func_8011B038_w02(s16);
+
+extern s32 D_8011ECA0_w02;
+extern s32 D_8011D790_w02[];
+void func_80110048_w02(void);
+void func_8010B1C8_w02(void);
+
+void func_80112340_w02(void);
+
+extern s32 D_8011ECFC_w02;
+
+extern s32 D_8011ECF8_w02;
+
+extern Vec2f D_8011D730_w02[4];
+
+extern Vec2f D_8011D710_w02[4];
+
+extern Vec2f D_8011D710_w02[4];
+extern DecisionTreeNonLeafNode D_8011D810_w02[1];
+extern u8 D_800CB99C_main;
+extern s32 D_8010197C_shared_board[];
+
+extern Object *D_801011FC_shared_board;
+extern HmfModel *HmfModelData;
+
+extern Object *D_8011ECD0_w02;
+extern HmfModel *HmfModelData;
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801059F8_w02);
+void func_801059F8_w02(void) {
+    s32 i;
+    s32 idx1;
+    s32 idx2;
+    GW_SYSTEM *loc = &GwSystem;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80105B00_w02);
+    for (i = 0; i < 0x3C; i++) {
+        idx1 = rand8() & 7;
+        idx2 = rand8() & 7;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80105B8C_w02);
+        if (idx1 != idx2) {
+            if (idx1 < D_8011C670_w02[idx2]) {
+                continue;
+            }
+            if (idx2 < D_8011C670_w02[idx1]) {
+                continue;
+            }
+            {
+                s32 temp = D_8011C660_w02[idx1];
+                D_8011C660_w02[idx1] = D_8011C660_w02[idx2];
+                D_8011C660_w02[idx2] = temp;
+                temp = D_8011C670_w02[idx1];
+                D_8011C670_w02[idx1] = D_8011C670_w02[idx2];
+                D_8011C670_w02[idx2] = temp;
+            }
+        }
+    }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80105C30_w02);
+    for (i = 0; i < 8; i++) {
+        loc->star_spawn_indices[i] = D_8011C660_w02[i];
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80105CA4_w02);
+void func_80105B00_w02(void) {
+    GW_SYSTEM *loc;
+    s32 sp7;
+    s32 sp0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80106094_w02);
+    loc = &GwSystem;
+    loc->current_star_spawn++;
+    if (loc->current_star_spawn >= 8) {
+        sp7 = loc->star_spawn_indices[7];
+        loc->current_star_spawn = 0;
+        GWBoardFlagSet(4);
+        func_801059F8_w02();
+        sp0 = loc->star_spawn_indices[0];
+        if ((sp7 ^ sp0) == 0) {
+            loc->star_spawn_indices[0] = loc->star_spawn_indices[7];
+            loc->star_spawn_indices[7] = sp0;
+        }
+    }
+}
+
+void func_80105B8C_w02(void) {
+    s32 i;
+    GW_SYSTEM *loc = &GwSystem;
+
+    for (i = 0; i < 8; i++) {
+        GWBoardFlagSet(D_8011C680_w02[i]);
+    }
+    MBMasuTypeSet(D_8011C690_w02[loc->star_spawn_indices[loc->current_star_spawn]], 0xE);
+    GWBoardFlagClear(D_8011C680_w02[loc->star_spawn_indices[loc->current_star_spawn]]);
+}
+
+s32 func_80105C30_w02(s16 space) {
+    GW_SYSTEM *sys = &GwSystem;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (space == D_8011C690_w02[i]) {
+            if (i == sys->star_spawn_indices[sys->current_star_spawn]) {
+                sys->unk_0E = D_8011C680_w02[i];
+                return 1;
+            }
+            break;
+        }
+    }
+    return 0;
+}
+
+void func_80105CA4_w02(void) {
+    SpaceData *space = HuPrcCurrentGet()->user_data;
+    Object *model;
+    s32 obj;
+    f32 scale;
+    f32 angle;
+    s32 i;
+
+    HuAudFXPlay(0x11B);
+    D_8011EC1C_w02 = MBModelCreate(0x3A, NULL);
+    model = D_8011EC1C_w02;
+    func_800461B4_main(model->omObj1->model[0]);
+    model->flags |= 4;
+    func_800ECC54_shared_board(model);
+    HuVecCopy3F(&model->coords, &space->coords);
+    model->velocity.x = 50.0f;
+    obj = func_8000CED8_main(0xB0004, 0xAA9);
+    func_8000CD00_main(obj, 2.0f, 20.0f, 1.0f);
+    func_8000D018_main(obj, 30.0f);
+    func_8000CFA4_main(obj, model->coords.x, model->coords.y + model->velocity.x, model->coords.z);
+    func_8001C8A8_main(obj, 1);
+
+    scale = 0.0f;
+    for (i = 0; i < 6; i++) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        scale += 0.5f;
+        func_8000D018_main(obj, scale * 30.0f);
+        HuPrcVSleep();
+    }
+
+    for (i = 0; i < 3; i++) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        scale -= 0.4f;
+        func_8000D018_main(obj, scale * 30.0f);
+        HuPrcVSleep();
+    }
+
+    func_8000D018_main(obj, scale * 30.0f);
+    HuPrcSleep(30);
+    HuAudFXPlay(0x132);
+
+    angle = 0.0f;
+    while (1) {
+        func_8008A2A0_main(HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        if (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+        if (scale > 0.6f) {
+            scale -= 0.04f;
+        }
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        if (model->velocity.x > 10.0f) {
+            model->velocity.x -= 1.2f;
+        }
+        func_8000D018_main(obj, scale * 30.0f);
+        func_8000CFA4_main(obj, model->coords.x, model->coords.y + model->velocity.x, model->coords.z);
+        if ((model->velocity.x <= 10.0f) & (scale <= 0.6f)) {
+            if (angle == 0.0f) {
+                break;
+            }
+        }
+        HuPrcVSleep();
+    }
+
+    func_8008A2A0_main(HmfModelData[model->omObj1->model[0]].mtx, 0.0f);
+    func_8000D044_main(obj);
+    D_8011EC18_w02 = 0;
+    omDelPrcObj(NULL);
+}
+
+void func_80106094_w02(omObjData **arg) {
+    omObjData *s0 = *arg;
+
+    s0->scale.y = 4.0f;
+    s0->scale.z = -0.6f;
+    HuPrcSleep(3);
+    while (s0->scale.z != 0.0f) {
+        HuPrcVSleep();
+    }
+}
 
 #define GET_STAR_MODEL() D_8011EBD8_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]]
 // MB3Ev_StarMapView
@@ -130,29 +622,213 @@ void func_80106120_w02(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801064DC_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80106A3C_w02);
+void func_80106A3C_w02(void *arg0) {
+    Process *temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80106AB0_w02);
+    mbItemBtnF = 0;
+    temp_v0 = omAddPrcObj(func_801064DC_w02, 0x4800U, 0, 0);
+    temp_v0->user_data = arg0;
+    HuPrcChildLink(HuPrcCurrentGet(), temp_v0);
+    HuPrcChildWait();
+    mbItemBtnF = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80106B38_w02);
+void func_80106AB0_w02(void) {
+    mbCameraBtnF = 1;
+    mbItemBtnF = 0;
+    omPrcSetStatBit(HuPrcCurrentGet(), 0x80);
+    MBMapScrollExec(GwPlayer[GwSystem.current_player_index].pad);
+    omPrcResetStatBit(HuPrcCurrentGet(), 0x80);
+    mbCameraBtnF = 0;
+    mbItemBtnF = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80106B94_w02);
+void func_80106B38_w02(void) {
+    mbItemBtnF = 0;
+    omPrcSetStatBit(HuPrcCurrentGet(), 0x80);
+    MBMapScrollExec(GwPlayer[GwSystem.current_player_index].pad);
+    mbItemBtnF = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80106C64_w02);
+void func_80106B94_w02(void) {
+    while (MBCameraStopCheck() != 0) {
+        HuPrcVSleep();
+    }
+    HuPrcVSleep();
+    D_8011EC20_w02 = func_800E210C_shared_board(0, 0x92, 1);
+    D_8011EC24_w02 = func_800E210C_shared_board(1, 0xA0, 1);
+    D_8011EC30_w02 = func_800E210C_shared_board(0xD, 0xAE, 1);
+    D_8011EC28_w02 = func_800E210C_shared_board(3, 0xBC, 1);
+    D_8011EC2C_w02 = func_800E210C_shared_board(0xB, 0xCA, 1);
+    HuPrcSleep(3);
+    mbCameraBtnF = 1;
+    D_800D51F8_main = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80106CC4_w02);
+void func_80106C64_w02(void) {
+    mbCameraBtnF = 0;
+    D_800D51F8_main = 0;
+    MBHelpWinKill(D_8011EC20_w02);
+    MBHelpWinKill(D_8011EC24_w02);
+    MBHelpWinKill(D_8011EC30_w02);
+    MBHelpWinKill(D_8011EC28_w02);
+    MBHelpWinKill(D_8011EC2C_w02);
+}
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EA70_w02);
+
+s32 func_80106CC4_w02(u8 *arg0) {
+    s32 var_s2 = 0;
+    s16 sp18[MB_MAX_PLAYERS];
+    u8 sp20[MB_MAX_PLAYERS];
+    s32 i;
+    s32 j;
+
+    *(Unk4Bytes *)sp20 = *(Unk4Bytes *)D_8011EA70_w02;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (i == GwSystem.current_player_index) {
+            if (GwPlayer[i].stat & 1) {
+                var_s2 = func_8011C274_w02();
+                sp18[GwPlayer[GwSystem.current_player_index].pad] = 0x400;
+            } else {
+                func_8005FE54_main(mbDlgWinId, sp20[GwPlayer[i].pad]);
+                sp18[GwPlayer[i].pad] = -1;
+            }
+        } else {
+            sp18[GwPlayer[i].pad] = 0;
+        }
+    }
+
+    if (var_s2 != 0) {
+        func_8005B63C_main(mbDlgWinId, 2, 2);
+        for (j = 0; var_s2 != 0; j++) {
+            if (--var_s2 == 0) {
+                sp18[GwPlayer[GwSystem.current_player_index].pad] = -0x8000;
+            }
+            if (j == 0) {
+                func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], func_800EDC40_shared_board());
+            } else {
+                func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], 5);
+            }
+        }
+    } else {
+        func_8005F744_main(sp18[0], sp18[1], sp18[2], sp18[3]);
+    }
+
+    for (i = 0; i < 9; i++) {
+        if (arg0[i] == 0) {
+            func_8006010C_main(mbDlgWinId, i);
+        }
+    }
+
+    i = 0;
+    do {
+        i = func_8005E1D8_main(mbDlgWinId, i, 0);
+        if (i == -1) {
+            return -1;
+        }
+    } while (arg0[i] == 0);
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80106F58_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107170_w02);
+void func_80107170_w02(void) {
+    s32 current;
+    s32 i;
+    s32 j;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801072A0_w02);
+    current = GwSystem.current_player_index;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if ((i != current) && (GwPlayer[i].star != 0)) {
+            break;
+        }
+    }
+
+    if (i != MB_MAX_PLAYERS) {
+        if (GwPlayer[current].coin >= 50) {
+            if (MBRand(100.0f) < (GwPlayer[current].coin + 10)) {
+                D_8011EC34_w02 = 1;
+                if (GwPlayer[current].star < STARS_MAX) {
+                    return;
+                }
+            }
+        }
+    }
+
+    for (j = 0; j < MB_MAX_PLAYERS; j++) {
+        if ((j != current) && (GwPlayer[j].coin >= 5)) {
+            break;
+        }
+    }
+
+    if (j != MB_MAX_PLAYERS) {
+        D_8011EC34_w02 = 0;
+        return;
+    }
+    D_8011EC34_w02 = 2;
+}
+
+void func_801072A0_w02(void) {
+    s32 sp10[MB_MAX_PLAYERS];
+    s32 current;
+    s32 target;
+    s32 rank;
+    s32 i;
+
+    current = GwSystem.current_player_index;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        sp10[i] = -1;
+    }
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        rank = MBPlayerStealRankGet(i);
+        while (1) {
+            if (sp10[rank] == -1) {
+                break;
+            }
+            rank++;
+        }
+        sp10[rank] = i;
+    }
+
+    func_80107170_w02();
+
+    if (D_8011EC34_w02 == 1) {
+        for (i = 0; i < MB_MAX_PLAYERS; i++) {
+            target = sp10[i];
+            if ((target != current) && (GwPlayer[target].star != 0)) {
+                D_8011EC38_w02 = target;
+                break;
+            }
+        }
+    } else if (D_8011EC34_w02 == 0) {
+        for (i = 0; i < MB_MAX_PLAYERS; i++) {
+            target = sp10[i];
+            if ((target != current) && (GwPlayer[target].coin >= 5)) {
+                D_8011EC38_w02 = target;
+                break;
+            }
+        }
+    }
+
+    if (i == MB_MAX_PLAYERS) {
+        D_8011EC34_w02 = 2;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107438_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107704_w02);
+void func_80107704_w02(s32 arg0) {
+    func_80107438_w02(arg0, 0, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107724_w02);
+void func_80107724_w02(s32 arg0) {
+    func_80107438_w02(arg0, 1, 0);
+}
 
 void func_80107744_w02(void) {
     GwSystem.current_board_index = 1;
@@ -164,41 +840,222 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107780_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107830_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107B4C_w02);
+void func_80107B4C_w02(void) {
+    HuAudSeqPlay(0x19);
+    D_800CE198_main = 0x19;
+    func_800F8D6C_shared_board(0x19);
+    Hu3DCamInit(2);
+    func_80107830_w02();
+    MBMasuEventTblAdd(D_8011D688_w02);
+    MBMasuEventTblAdd(D_8011D9CC_w02);
+    MBHatenaFuncSet(func_8011B8A0_w02);
+    MBMasuEventTblAdd(D_8011D700_w02);
+    MBMasuEventTblAdd(D_8011D894_w02);
+    MBStart(0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107BD0_w02);
+void func_80107BD0_w02(void) {
+    Hu3DCamInit(1U);
+    func_80107830_w02();
+    MBStart(1U);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107BFC_w02);
+void func_80107BFC_w02(s16 arg0) {
+    Object *obj;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107D24_w02);
+    if (D_8011EBD8_w02[arg0] != NULL) {
+        return;
+    }
+    obj = MBModelCreate(0x3A, NULL);
+    func_800461B4_main(obj->omObj1->model[0]);
+    if (D_8011EBD0_w02 == NULL) {
+        D_8011EBD0_w02 = obj;
+    }
+    D_8011EBD8_w02[arg0] = obj;
+    obj->flags |= 2;
+    HuVecCopyXYZ(&obj->scale, 0.6f, 0.6f, 0.6f);
+    obj->velocity.x = 10.0f;
+    D_8011EBF8_w02[arg0] = func_800EDB98_shared_board(obj, 6.0f, 2.0f);
+    HuVecCopy3F(&obj->coords, &MBMasuGet(D_8011C74C_w02[arg0])->coords);
+    func_800D771C_shared_board(0xB, obj, D_8011C704_w02[arg0][0], D_8011C704_w02[arg0][1]);
+}
+
+void func_80107D24_w02(void) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (D_8011EBF8_w02[i] != NULL) {
+            omDelPrcObj(D_8011EBF8_w02[i]);
+            D_8011EBF8_w02[i] = NULL;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107D88_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107E34_w02);
+void func_80107E34_w02(s16 arg0) {
+    Object *obj;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107F54_w02);
+    if (D_8011EC40_w02[arg0] != NULL) {
+        return;
+    }
+    if (D_8011EC3C_w02 == NULL) {
+        obj = MBModelCreate(0xA, NULL);
+        func_8001FA68_main(obj->omObj1->model[0]);
+        func_8001FA68_main(obj->omObj2->model[0]);
+        D_8011EC3C_w02 = obj;
+    } else {
+        obj = MBModelLinkCreate(D_8011EC3C_w02);
+    }
+    MBModelDispOff(obj);
+    D_8011EC40_w02[arg0] = obj;
+    obj->flags |= 2;
+    obj->velocity.x = 15.0f;
+    HuVecCopy3F(&obj->coords, &MBMasuGet(D_8011C76C_w02[arg0])->coords);
+    func_800D771C_shared_board(0xA, obj, D_8011C724_w02[arg0][0], D_8011C724_w02[arg0][1]);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80107FB0_w02);
+void func_80107F54_w02(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801080AC_w02);
+    D_8011EC3C_w02 = 0;
+    for (i = 0; i < 1; i++) {
+        D_8011EC40_w02[i] = 0;
+        func_80107E34_w02(i);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108218_w02);
+void func_80107FB0_w02(void) {
+    s32 count;
+    s32 i;
+    s32 bank;
+
+    for (bank = 0; bank < 2; bank++) {
+        count = (GwSystem.bank_coins + 9) / 10;
+        if (count > 5) {
+            count = 5;
+        }
+        for (i = 0; i < count; i++) {
+            MBModelDispOn(D_8011EC48_w02[(bank * 5) + i]);
+        }
+        for (; i < 5; i++) {
+            MBModelDispOff(D_8011EC48_w02[(bank * 5) + i]);
+        }
+    }
+}
+
+void func_801080AC_w02(s16 arg0) {
+    Object *obj;
+
+    if (D_8011EC48_w02[arg0] != NULL) {
+        return;
+    }
+    if (D_8011EC44_w02 == NULL) {
+        obj = MBModelCreate(0x1E, NULL);
+        MBModelTempAllocFree(obj);
+        D_8011EC44_w02 = obj;
+    } else {
+        obj = MBModelLinkCreate(D_8011EC44_w02);
+    }
+    D_8011EC48_w02[arg0] = obj;
+    obj->flags |= 2;
+    HuVecCopy3F(&obj->coords, &MBMasuGet(D_8011C770_w02[arg0 / 5])->coords);
+    HuVecAdd(&obj->coords, &D_8011C774_w02[arg0 % 5], &obj->coords);
+    obj->omObj1->rot.x = D_8011C7B0_w02[arg0 % 5].x;
+    obj->omObj1->rot.z = D_8011C7B0_w02[arg0 % 5].z;
+    MBModelDispOff(obj);
+}
+
+void func_80108218_w02(void) {
+    s32 i;
+
+    D_8011EC44_w02 = NULL;
+    for (i = 0; i < 10; i++) {
+        D_8011EC48_w02[i] = NULL;
+        func_801080AC_w02(i);
+    }
+    func_80107FB0_w02();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108280_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801083EC_w02);
+void func_801083EC_w02(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010844C_w02);
+    D_8011EC70_w02 = NULL;
+    for (i = 0; i < 2; i++) {
+        D_8011EC74_w02[i] = 0;
+        func_80108280_w02(i);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801084A8_w02);
+void func_8010844C_w02(void) {
+    HuPrcSleep(D_8011C88C_w02[GwSystem.current_board_index]);
+    HuAudFXPlay((s16)D_8011C868_w02[GwSystem.current_board_index]);
+    omDelPrcObj(NULL);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108570_w02);
+void func_801084A8_w02(s32 arg0, s32 arg1) {
+    MBMotionSet(D_8011EC74_w02[arg0], (arg1 - 1), 0);
+    func_8001C814_main(D_8011EC74_w02[arg0]->omObj1->model[0], 5, 0);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108620_w02);
+    if (D_8011C844_w02[GwSystem.current_board_index] != -1) {
+        HuAudFXPlay(D_8011C844_w02[GwSystem.current_board_index]);
+    }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010865C_w02);
+    if (D_8011C868_w02[GwSystem.current_board_index] != -1) {
+        omAddPrcObj(func_8010844C_w02, 0x1000U, 0, 0);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801086DC_w02);
+void func_80108570_w02(void) {
+    GW_SYSTEM *system = &GwSystem;
+    s32 temp_s0 = (s32)HuPrcCurrentGet()->user_data;
+    s32 sleepTime;
+
+    switch (system->walk_speed) {
+        case 0:
+            HuPrcSleep(5);
+            break;
+        case 1:
+            HuPrcSleep(10);
+            break;
+        default:
+            HuPrcSleep(15);
+            break;
+    }
+
+    func_8001C814_main(D_8011EC74_w02[temp_s0]->omObj1->model[0], 1, 4);
+
+    if (D_8011C8B0_w02[GwSystem.current_board_index] != -1) {
+        HuAudFXPlay(D_8011C8B0_w02[GwSystem.current_board_index]);
+    }
+
+    omDelPrcObj(NULL);
+}
+
+void func_80108620_w02(s32 arg0) {
+    Process *process = omAddPrcObj(func_80108570_w02, 0x1000, 0, 0);
+
+    process->user_data = (void *)arg0;
+}
+
+void func_8010865C_w02(void) {
+    s32 i;
+
+    D_8011EC70_w02 = NULL;
+    for (i = 0; i < 2; i++) {
+        func_800D7790_shared_board(8, &MBMasuGet(D_8011C8D4_w02[i])->coords, D_8011C72C_w02[i][0], D_8011C72C_w02[i][1]);
+    }
+}
+
+void func_801086DC_w02(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        func_800D7790_shared_board(9, &MBMasuGet(D_8011C8D8_w02[i])->coords, D_8011C734_w02[i][0], D_8011C734_w02[i][1]);
+    }
+}
 
 void func_80108754_w02(void) {
     Object *temp_v0;
@@ -230,77 +1087,276 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108870_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801088EC_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801089C0_w02);
+void func_801089C0_w02(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108A20_w02);
+    for (i = 0; i < 4; i++) {
+        D_8011EC80_w02[i] = 0;
+        func_801088EC_w02(i);
+    }
+    func_80108870_w02();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108A58_w02);
+s32 func_80108A20_w02(void) {
+    s32 count = 0;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108A8C_w02);
+    for (i = 0; i < 4; i++) {
+        count += (GwSystem.boardData.halfWordBytes[0] >> i) & 1;
+    }
+    return count >= 3;
+}
+
+void func_80108A58_w02(void) {
+    MBMoveNextMasuSet(-1, 0, 0xF);
+    MBMoveBackMasuSet(-1, 0, 0xF);
+}
+
+void func_80108A8C_w02(void) {
+    func_80115FEC_w02(D_8011D070_w02, D_8011D084_w02, D_8011C994_w02);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108AC4_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108B6C_w02);
+void func_80108B6C_w02(void) {
+    func_80115FEC_w02(D_8011D100_w02, D_8011D114_w02, D_8011CB8C_w02);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108BA4_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108C4C_w02);
+void func_80108C4C_w02(void) {
+    func_80115FEC_w02(D_8011D190_w02, D_8011D1A4_w02, D_8011CDD8_w02);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108C7C_w02);
+void func_80108C7C_w02(void) {
+    if ((MBPlayerGet(-1)->rev & 0x80) && mbWalkNum != 0) {
+        func_80108C4C_w02();
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108CC0_w02);
+void func_80108CC0_w02(void) {
+    func_80115FEC_w02(D_8011D1D8_w02, D_8011D1EC_w02, D_8011CE68_w02);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108CF0_w02);
+void func_80108CF0_w02(void) {
+    if ((MBPlayerGet(-1)->rev & 0x80) && mbWalkNum != 0) {
+        func_80108CC0_w02();
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108D34_w02);
+void func_80108D34_w02(void) {
+    func_80115FEC_w02(D_8011D220_w02, D_8011D234_w02, D_8011CEEC_w02);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108D64_w02);
+void func_80108D64_w02(void) {
+    if ((MBPlayerGet(-1)->rev & 0x80) && mbWalkNum != 0) {
+        func_80108D34_w02();
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108DA8_w02);
+void func_80108DA8_w02(void) {
+    func_80115FEC_w02(D_8011D268_w02, D_8011D27C_w02, D_8011CF58_w02);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108DD8_w02);
+void func_80108DD8_w02(void) {
+    if ((MBPlayerGet(-1)->rev & 0x80) && mbWalkNum != 0) {
+        func_80108DA8_w02();
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108E1C_w02);
+void func_80108E1C_w02(void) {
+    func_80115FEC_w02(D_8011D2B0_w02, D_8011D2B8_w02, D_8011CFA0_w02);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108E4C_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108F8C_w02);
+void func_80108F8C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108FEC_w02);
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x12) {
+        MBMoveNextMasuSet(-1, 4, 5);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010904C_w02);
+void func_80108FEC_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801090AC_w02);
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x23) {
+        MBMoveNextMasuSet(-1, 0, 0x14);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010910C_w02);
+void func_8010904C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010916C_w02);
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x24) {
+        MBMoveNextMasuSet(-1, 0, 5);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801091CC_w02);
+void func_801090AC_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010922C_w02);
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x42) {
+        MBMoveNextMasuSet(-1, 0, 0x14);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010928C_w02);
+void func_8010910C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801092EC_w02);
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 9) {
+        MBMoveNextMasuSet(-1, 5, 0);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010934C_w02);
+void func_8010916C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801093AC_w02);
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x85) {
+        MBMoveNextMasuSet(-1, 4, 5);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010940C_w02);
+void func_801091CC_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010946C_w02);
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x28) {
+        MBMoveNextMasuSet(-1, 2, 7);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801094CC_w02);
+void func_8010922C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010952C_w02);
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0xd) {
+        MBMoveNextMasuSet(-1, 5, 0);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010958C_w02);
+void func_8010928C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801095EC_w02);
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x2b) {
+        MBMoveNextMasuSet(-1, 5, 0);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010964C_w02);
+void func_801092EC_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x38) {
+        MBMoveNextMasuSet(-1, 6, 0xb);
+    }
+}
+
+void func_8010934C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x69) {
+        MBMoveNextMasuSet(-1, 6, 0xb);
+    }
+}
+
+void func_801093AC_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x5c) {
+        MBMoveNextMasuSet(-1, 7, 0x12);
+    }
+}
+
+void func_8010940C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x87) {
+        MBMoveNextMasuSet(-1, 7, 0x16);
+    }
+}
+
+void func_8010946C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x88) {
+        MBMoveNextMasuSet(-1, 6, 5);
+    }
+}
+
+void func_801094CC_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x50) {
+        MBMoveNextMasuSet(-1, 7, 0x16);
+    }
+}
+
+void func_8010952C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x56) {
+        MBMoveNextMasuSet(-1, 5, 0);
+    }
+}
+
+void func_8010958C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x2a) {
+        MBMoveNextMasuSet(-1, 5, 0);
+    }
+}
+
+void func_801095EC_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0xc) {
+        MBMoveNextMasuSet(-1, 5, 0);
+    }
+}
+
+s32 func_8010964C_w02(s32 arg0) {
+    s32 var_s2 = 0;
+    s16 sp18[MB_MAX_PLAYERS];
+    u8 sp20[MB_MAX_PLAYERS];
+    s32 i;
+    s32 j;
+
+    *(Unk4Bytes *)sp20 = *(Unk4Bytes *)D_8011EA70_w02;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (i == GwSystem.current_player_index) {
+            if (GwPlayer[i].stat & 1) {
+                var_s2 = 1;
+                sp18[GwPlayer[i].pad] = 0x400;
+            } else {
+                func_8005FE54_main(mbDlgWinId, sp20[GwPlayer[i].pad]);
+                sp18[GwPlayer[i].pad] = -1;
+            }
+        } else {
+            sp18[GwPlayer[i].pad] = 0;
+        }
+    }
+
+    if (var_s2 != 0) {
+        func_8005B63C_main(mbDlgWinId, 2, 2);
+        for (j = 0; var_s2 != 0; j++) {
+            if (--var_s2 == 0) {
+                sp18[GwPlayer[GwSystem.current_player_index].pad] = -0x8000;
+            }
+            if (j == 0) {
+                func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], func_800EDC40_shared_board());
+            } else {
+                func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], 0x10);
+            }
+        }
+    } else {
+        func_8005F744_main(sp18[0], sp18[1], sp18[2], sp18[3]);
+    }
+
+    func_8005E1D8_main(mbDlgWinId, 0, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010985C_w02);
 
@@ -313,151 +1369,2452 @@ void func_80109C88_w02(void) {
 void func_80109C90_w02(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80109C98_w02);
+s32 func_80109C98_w02(s32 arg0, s32 arg1) {
+    s32 var_s2 = 0;
+    s16 sp18[MB_MAX_PLAYERS];
+    u8 sp20[MB_MAX_PLAYERS];
+    s32 i;
+    s32 j;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80109F1C_w02);
+    *(Unk4Bytes *)sp20 = *(Unk4Bytes *)D_8011EA70_w02;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80109FD8_w02);
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (i == GwSystem.current_player_index) {
+            if (GwPlayer[i].stat & 1) {
+                switch (arg0) {
+                    case 0:
+                        var_s2 = func_800EF0D8_shared_board(0) + 1;
+                        break;
+                    case 1:
+                        var_s2 = func_800EF0D8_shared_board(1) + 1;
+                        break;
+                    case 2:
+                        var_s2 = arg1 + 1;
+                        break;
+                    default:
+                        var_s2 = MBComTreeExec((void *)arg0) + 1;
+                        break;
+                }
+                sp18[GwPlayer[i].pad] = 0x400;
+            } else {
+                func_8005FE54_main(mbDlgWinId, sp20[GwPlayer[i].pad]);
+                sp18[GwPlayer[i].pad] = -1;
+            }
+        } else {
+            sp18[GwPlayer[i].pad] = 0;
+        }
+    }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010A018_w02);
+    if (var_s2 != 0) {
+        func_8005B63C_main(mbDlgWinId, 2, 2);
+        for (j = 0; var_s2 != 0; j++) {
+            if (--var_s2 == 0) {
+                sp18[GwPlayer[GwSystem.current_player_index].pad] = -0x8000;
+            }
+            if (j == 0) {
+                func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], func_800EDC40_shared_board());
+            } else {
+                func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], 5);
+            }
+        }
+    } else {
+        func_8005F744_main(sp18[0], sp18[1], sp18[2], sp18[3]);
+    }
+
+    return func_8005E1D8_main(mbDlgWinId, 0, 1);
+}
+
+void func_80109F1C_w02(s16 arg0, s32 arg1, s16 arg2, s32 arg3) {
+    s16 sp10[2];
+    s16 temp_v0;
+
+    func_80060394_main(1, sp10, arg1);
+    temp_v0 = MBWinCreate(arg0, sp10, arg2);
+    mbDlgWinId = temp_v0;
+    func_8005B43C_main(temp_v0, arg1, -1, -1);
+    func_80061388_main(temp_v0);
+    func_800EBF98_shared_board(temp_v0, arg3);
+    func_80061A5C_main(temp_v0, 0);
+    func_8005F364_main(temp_v0);
+}
+
+void func_80109FD8_w02(void) {
+    while (TRUE) {
+        MBStatusItemAttrSet(GwSystem.current_player_index, MBItemSelNoGet(), 0x8000);
+        HuPrcVSleep();
+    }
+}
+
+void func_8010A018_w02(void) {
+    GW_SYSTEM *loc;
+    s16 spaceIdx;
+    s16 choice;
+
+    spaceIdx = MBMasuCurGet();
+    loc = &GwSystem;
+    spaceIdx = func_80105C30_w02(spaceIdx);
+    if (spaceIdx == 1) {
+        func_800DBEC0_shared_board(loc->current_player_index);
+        MBPlayerMotionSet(-1, -1, 2);
+        func_800ED20C_shared_board(-1, 8, func_801059D0_w02());
+        HuPrcChildLink(HuPrcCurrentGet(), MBCameraZoomMotStart(1.6f));
+        HuPrcChildWait();
+        HuAudFXPlay(0x159);
+
+        if (GwPlayer[loc->current_player_index].itemTurn != 0) {
+            MBDlgWinInsertCreate(0x16, 0x4805, GwPlayer[loc->current_player_index].chr + 0x1C00, 0, 0, 0, 0);
+            func_800EC9DC_shared_board();
+            MBDlgWinClose();
+            MBDlgWinKill();
+        }
+
+        if (GwPlayer[loc->current_player_index].star >= 99) {
+            MBDlgWinExec(0x16, 0x4804);
+        } else {
+            if (GwPlayer[loc->current_player_index].coin >= 20) {
+            purchaseMenu:
+                MBDlgWinInsertCreate(0x16, 0x4800, GwPlayer[loc->current_player_index].chr + 0x1C00, 0, 0, 0, 0);
+                choice = func_80109C98_w02(2, 0);
+                MBDlgWinClose();
+                MBDlgWinKill();
+
+                switch (choice) {
+                    case 0:
+                        MBCoinChangeCreate(loc->current_player_index, -20);
+                        MBCoinTakeCreate(loc->current_player_index, -20);
+                        HuPrcSleep(30);
+                        MBDlgWinExec(0x16, 0x4802);
+                        if (D_800A12D0_main != 0) {
+                            func_8004A950_main();
+                            func_800039A4_main(D_800C9930_main, 60);
+                            D_800C9930_main = -1;
+                        } else {
+                            HuAudSeqFadeOut(0x5A);
+                        }
+                        func_80106A3C_w02(D_8011EBD0_w02);
+                        HuPrcSleep(30);
+                        func_800EDA58_shared_board();
+                        func_800FF7F0_shared_board(2);
+                        func_80109C88_w02();
+                        return;
+                    case 1:
+                        if (D_800A12D0_main != 0) {
+                            func_800039A4_main(D_800C9930_main, 60);
+                            func_80003310_main(D_800CE198_main);
+                            func_8004A670_main(0);
+                            func_8004A72C_main(0x5A);
+                            D_800C9930_main = -1;
+                        }
+                        MBDlgWinExec(0x16, 0x4803);
+                        func_800DB884_shared_board(loc->current_player_index);
+                        HuPrcChildLink(HuPrcCurrentGet(), MBCameraZoomMotStart(1.3f));
+                        HuPrcChildWait();
+                        func_80109C88_w02();
+                        return;
+                    case 2:
+                        func_80106AB0_w02();
+                        goto purchaseMenu;
+                    default:
+                        func_80109C88_w02();
+                        return;
+                }
+            } else {
+                MBDlgWinExec(0x16, 0x4801);
+            }
+        }
+
+        if (D_800A12D0_main != 0) {
+            func_800039A4_main(D_800C9930_main, 60);
+            func_80003310_main(D_800CE198_main);
+            func_8004A670_main(0);
+            func_8004A72C_main(0x5A);
+            D_800C9930_main = -1;
+        }
+
+        func_800DB884_shared_board(loc->current_player_index);
+        HuPrcChildLink(HuPrcCurrentGet(), MBCameraZoomMotStart(1.3f));
+        HuPrcChildWait();
+    }
+
+    func_80109C88_w02();
+}
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EA74_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010A3C4_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010AF00_w02);
+s32 func_8010AF00_w02(s32 arg0) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010AF88_w02);
+    for (i = 0; i < 7; i++) {
+        if (D_8011EC98_w02[i] != 0) {
+            if (D_8011D45C_w02[D_8011EC90_w02]
+                              [D_8011EC94_w02][i] == arg0) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010AFF0_w02);
+s32 func_8010AF88_w02(void) {
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        if (D_8011D45C_w02[D_8011EC90_w02]
+                          [D_8011EC94_w02][i] == -1) {
+            break;
+        }
+    }
+    return i;
+}
+
+void func_8010AFF0_w02(void) {
+    s32 sprite = (s32)HuPrcCurrentGet()->user_data;
+    f32 angle;
+    f32 scaleX;
+
+    MBPlayerGet(GwSystem.current_player_index);
+    MBPlayerVibrate(-1, 2);
+    HuAudFXPlay(0x15A);
+    for (angle = 0.0f; angle < 180.0f; angle += 20.0f) {
+        scaleX = sindf(angle) * 1.5f + 1.0f;
+        HuSprScaleSet(sprite, 0, scaleX, 1.0f - sindf(angle) * 0.5f);
+        HuPrcVSleep();
+    }
+    for (; angle < 360.0f; angle += 20.0f) {
+        scaleX = sindf(angle) * 0.5f + 1.0f;
+        HuSprScaleSet(sprite, 0, scaleX, 1.0f - sindf(angle) * 0.25f);
+        HuPrcVSleep();
+    }
+    HuSprScaleSet(sprite, 0, 1.0f, 1.0f);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010B1C8_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010C47C_w02);
+void func_8010C47C_w02(Object *arg0) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010C51C_w02);
+    MBModelDispOn(arg0);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010C5BC_w02);
+    for (i = 0; i < 256; i += 12, HuPrcVSleep()) {
+        func_8001F9E4_main(arg0->omObj1->model[0], i);
+        func_8001F9E4_main(arg0->omObj2->model[0], i);
+    }
+    func_8001F9E4_main(arg0->omObj1->model[0], 0xFF);
+    func_8001F9E4_main(arg0->omObj2->model[0], 0xFF);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010CA04_w02);
+void func_8010C51C_w02(Object *arg0) {
+    s32 i;
+
+    for (i = 255; i >= 0; i -= 12, HuPrcVSleep()) {
+        func_8001F9E4_main(arg0->omObj1->model[0], i);
+        func_8001F9E4_main(arg0->omObj2->model[0], i);
+    }
+
+    func_8001F9E4_main(arg0->omObj1->model[0], 0);
+    func_8001F9E4_main(arg0->omObj2->model[0], 0);
+    MBModelDispOff(arg0);
+}
+
+s32 func_8010C5BC_w02(s32 playerIndex) {
+    s32 hasRareItem = 0;
+    s16 grp;
+    void *data;
+    s16 spriteId;
+    s32 i;
+    s32 duration;
+    Process *process;
+
+    grp = HuSprGrpCreate(1, 5);
+    data = DataRead(0x13020E);
+    spriteId = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(grp, 0, spriteId, 0);
+    HuSprPriSet(grp, 0, 0xA);
+    func_800550F4_main(grp, 0, 0);
+    HuSprAttrSet(grp, 0, 0x1000);
+    func_80054904_main(grp, 0, D_8011D5A8_w02[playerIndex].x,
+                       D_8011D5A8_w02[playerIndex].y);
+    func_80055458_main(grp, 0, 0);
+    HuAudFXPlay(0x134);
+
+    for (i = 0; i < 0x11; i++) {
+        func_80054904_main(grp, 0,
+                           (i * D_8011D5C8_w02[playerIndex].x) +
+                               D_8011D5A8_w02[playerIndex].x,
+                           (i * D_8011D5C8_w02[playerIndex].y) +
+                               D_8011D5A8_w02[playerIndex].y);
+        func_80055458_main(grp, 0, i << 4);
+        HuPrcVSleep();
+    }
+    func_80055458_main(grp, 0, 0xFF);
+
+    if (MBItemFind(playerIndex, 0xC) != -1) {
+        hasRareItem = 1;
+        process = omAddPrcObj(func_80112340_w02, 0x4002, 0, 0);
+        process->user_data = (void *)playerIndex;
+    }
+
+    if (!hasRareItem) {
+        GwPlayer[playerIndex].star--;
+    }
+    MBPlayerVibrate(playerIndex, 5);
+    HuAudFXPlay(0x257);
+
+    duration = hasRareItem ? 0x78 : 0x1E;
+    for (i = 0; i < duration; i++) {
+        func_80054904_main(grp, 0,
+                           (D_8011D5C8_w02[playerIndex].x * 16.0f) +
+                               D_8011D5A8_w02[playerIndex].x,
+                           (D_8011D5C8_w02[playerIndex].y * 16.0f) +
+                               D_8011D5A8_w02[playerIndex].y +
+                               (sindf(i * 90) * 4.0f));
+        HuPrcVSleep();
+    }
+
+    for (i = 0x10; i >= 0; i--) {
+        func_80054904_main(grp, 0,
+                           (i * D_8011D5C8_w02[playerIndex].x) +
+                               D_8011D5A8_w02[playerIndex].x,
+                           (i * D_8011D5C8_w02[playerIndex].y) +
+                               D_8011D5A8_w02[playerIndex].y);
+        func_80055458_main(grp, 0, i << 4);
+        HuPrcVSleep();
+    }
+    HuSprGrpKill(grp);
+    HuSprKill(spriteId);
+    return !hasRareItem;
+}
+
+void func_8010CA04_w02(void) {
+    func_800EC3E4_shared_board();
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010CA28_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010D854_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010D9A8_w02);
+void func_8010D9A8_w02(void *arg0) {
+    Process *process = omAddPrcObj(func_8010D854_w02, 0x1000, 0, 0);
+
+    process->user_data = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010D9E4_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010EBB8_w02);
+void func_8010EBB8_w02(void) {
+    func_80108620_w02(0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010EBD4_w02);
+void func_8010EBD4_w02(void) {
+    func_80108620_w02(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010EBF0_w02);
+omObjData *func_8010EBF0_w02(Vec *arg0, f32 arg1, f32 arg2, s16 arg3, Vec *arg4, s32 arg5) {
+    Object *temp_v0_2;
+    UnkChillyWaters *temp_v0;
+    omObjData *temp_s4;
+    s32 var_a0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010ED4C_w02);
+    temp_s4 = omAddObj(0x1F4, 0, 0, -1, func_8010ED4C_w02);
+    temp_v0 = temp_s4->data = HuMemAllocTag(sizeof(UnkChillyWaters), 0x7918);
+    temp_v0->unk_0C = 255.0f;
+    temp_v0->unk_10 = arg1;
+    temp_v0->unk_14 = arg2;
+
+    HuVecCopy3F(&temp_v0->coords, arg4);
+    if (arg5 != 0) {
+        temp_v0_2 = MBModelFileCreate(0x1301F8, 0, 1.0f, 0.0f, 0);
+    } else {
+        temp_v0_2 = MBModelFileCreate(0x1301F7, 0, 1.0f, 0.0f, 0);
+    }
+
+    Hu3DModelScaleSet(temp_v0_2->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    temp_v0_2->coords.x = arg0->x;
+    temp_v0_2->coords.y = arg0->y;
+    temp_v0_2->coords.z = arg0->z;
+    func_8001FA68_main(temp_v0_2->omObj1->model[0]);
+    func_8001F9E4_main(temp_v0_2->omObj1->model[0], 0xFF);
+    temp_v0->unk_18 = temp_v0_2;
+    temp_v0->unk_1C = arg3;
+    return temp_s4;
+}
+
+void func_8010ED4C_w02(omObjData *arg0) {
+    ModelFadeWork *data = arg0->data;
+    Object *model = data->model;
+    f32 scale;
+    f32 alpha;
+
+    HuVecAdd(&model->coords, &model->coords, &data->unk00);
+    scale = model->scale.z + data->unk10;
+    model->scale.z = scale;
+    model->scale.y = scale;
+    model->scale.x = scale;
+    alpha = data->unk0C - data->unk14;
+    data->unk0C = alpha;
+    if (alpha < 0.0f) {
+        data->unk0C = 0.0f;
+        if (data->unk1C != 0) {
+            MBModelKill(data->model);
+            omDelObj(arg0);
+            return;
+        }
+        omSetStatBit(arg0, 8);
+    }
+    func_8001F9E4_main(model->omObj1->model[0], (u8)data->unk0C);
+}
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EA80_w02);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EAE0_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010EE64_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010F22C_w02);
+void func_8010F22C_w02(void) {
+    s16 ret;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010F298_w02);
+    D_800A12D0_main = 1;
+    MBMasuEventCall(D_8011C690_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]], 1);
+    D_800A12D0_main = 0;
+    ret = func_800FF834_shared_board();
+    if (ret >= 0) {
+        HuPrcSleep(-1);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010F458_w02);
+void func_8010F298_w02(void) {
+    s32 currentPlayerIndex;
+    GW_PLAYER *player;
+    s16 playerIndex;
+    s16 spaceIndex;
+    s16 fxId;
+    s16 ret;
+
+    currentPlayerIndex = GwSystem.current_player_index;
+    player = MBPlayerGet(CUR_PLAYER);
+    func_8010F9BC_w02();
+    func_800DCA64_shared_board(currentPlayerIndex);
+    MBPlayerVibrate(CUR_PLAYER, 3);
+    GWBoardFlagSet(0x11);
+    func_800DC128_shared_board(currentPlayerIndex);
+    playerIndex = func_800EF0D8_shared_board(1);
+    func_8004A0E0_main();
+    func_800FC8A4_shared_board();
+    HuPrcSleep(5);
+    HuPrcSleep(25);
+    MBPlayerMotionSet(currentPlayerIndex, 2, 0);
+    func_800EE688_shared_board(GwPlayer[currentPlayerIndex].player_obj, 2.0f, -0.3f);
+    HuPrcSleep(5);
+    func_800DCBCC_shared_board(currentPlayerIndex);
+    func_800F2388_shared_board(currentPlayerIndex, CUR_PLAYER, 0, 10, 2);
+    HuPrcSleep(20);
+    MBItemWarpBlockSwapInit();
+    MBItemWarpBlockSwapPlayerSet(playerIndex);
+    MBItemWarpBlockSwapCreate();
+    GWBoardFlagClear(0x11);
+    fxId = func_800DC128_shared_board(currentPlayerIndex);
+    HuAudFXStop(fxId);
+    func_800DC06C_shared_board(currentPlayerIndex);
+    MBStatusShrink(CUR_PLAYER);
+    MBStatusItemDispSetAll(0);
+    MBStatusGrow(CUR_PLAYER);
+    func_800DCD2C_shared_board(currentPlayerIndex, CUR_PLAYER);
+    spaceIndex = MBMasuLinkMasuIdGet(player->clink, player->cidx);
+    MBMasuCurSet(spaceIndex);
+    MBMasuEventCall(spaceIndex, 1);
+    ret = func_800FF834_shared_board();
+    if (ret >= 0) {
+        HuPrcSleep(CUR_PLAYER);
+    }
+    func_800DAA40_shared_board(currentPlayerIndex);
+}
+
+void func_8010F458_w02(void) {
+    Process *process = HuPrcCurrentGet();
+    WarpBlockSwapWork *work = process->user_data;
+    f32 deltaX;
+    f32 deltaY;
+    f32 spriteX;
+    f32 spriteY;
+    s32 i;
+
+    deltaX = (f32)(work->endX - work->startX) / (f32)work->duration;
+    deltaY = (f32)(work->endY - work->startY) / (f32)work->duration;
+    func_800F6848_shared_board(GwSystem.current_player_index, MBItemSelNoGet(), &spriteX, &spriteY);
+
+    for (i = 1; i <= work->duration; i++) {
+        if (work->spriteGroup != -1) {
+            func_80054904_main(work->spriteGroup, 0,
+                               work->startX + (deltaX * i), work->startY + (deltaY * i));
+        }
+
+        MBStatusItemPosSet(GwSystem.current_player_index, MBItemSelNoGet(),
+                           spriteX + (deltaX * i), spriteY + (deltaY * i));
+        HuPrcVSleep();
+    }
+
+    if (work->spriteGroup != -1) {
+        func_80054904_main(work->spriteGroup, 0, work->endX, work->endY);
+    }
+
+    MBStatusItemPosSet(GwSystem.current_player_index, MBItemSelNoGet(),
+                       work->endX + spriteX - work->startX,
+                       work->endY + spriteY - work->startY);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010F6BC_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010F78C_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010F9BC_w02);
+void func_8010F9BC_w02(void) {
+    GW_SYSTEM *system = &GwSystem;
+    f32 position[2];
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010FB8C_w02);
+    func_80055140_main(mbItemCursorGrpId, 0, 1, 0);
+    func_800550F4_main(mbItemCursorGrpId, 0, 1);
+    HuPrcSleep(20);
+    HuAudFXPlay(0x145);
+    MBStatusSprPosGet(mbItemCursorGrpId, 0, &position[0], &position[1]);
+    func_8010F6BC_w02(
+        mbItemCursorGrpId, position[0], position[1],
+        D_8011D730_w02[system->current_player_index].x,
+        D_8011D730_w02[system->current_player_index].y, -1);
+    HuPrcSleep(20);
+
+    for (i = 1; i < 10; i++) {
+        MBStatusItemTPLvlSet(system->current_player_index,
+                             MBItemSelNoGet(), 255 - (i * 25));
+        func_80055458_main(mbItemCursorGrpId, 0, 255 - (i * 25));
+        HuPrcVSleep();
+    }
+
+    MBStatusItemTPLvlSet(system->current_player_index,
+                         MBItemSelNoGet(), 0);
+    func_80055458_main(mbItemCursorGrpId, 0, 0);
+    HuPrcSleep(2);
+    HuSprAttrSet(mbItemCursorGrpId, 0, 0x8000);
+}
+
+void func_8010FB8C_w02(void) {
+    f32 position[2];
+    s32 targetX;
+    s32 targetY;
+    Process *process;
+    s32 i;
+
+    func_80055140_main(mbItemCursorGrpId, 0, 1, 0);
+    func_800550F4_main(mbItemCursorGrpId, 0, 1);
+    HuPrcSleep(20);
+    HuAudFXPlay(0x145);
+    func_800F6848_shared_board(GwSystem.current_player_index,
+                               MBItemSelNoGet(), &position[0], &position[1]);
+    MBStatusItemPosGet(-1, MBItemSelNoGet(), &targetX, &targetY);
+    process = HuPrcCurrentGet();
+    HuPrcChildLink(process,
+                   func_8010F6BC_w02(mbItemCursorGrpId, position[0], position[1],
+                                     targetX, targetY, -1));
+    HuPrcChildWait();
+
+    for (i = 1; i < 10; i++) {
+        func_80055458_main(mbItemCursorGrpId, 0, 255 - (i * 25));
+        HuPrcVSleep();
+    }
+
+    func_80055458_main(mbItemCursorGrpId, 0, 0);
+    HuSprAttrSet(mbItemCursorGrpId, 0, 0x8000);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8010FCFC_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80110048_w02);
+void func_80110048_w02(void) {
+    GW_SYSTEM *system = &GwSystem;
+    f32 position[2];
+    Process *process;
+    s32 i;
+
+    func_80055140_main(mbItemCursorGrpId, 0, 1, 0);
+    func_800550F4_main(mbItemCursorGrpId, 0, 1);
+    HuPrcSleep(20);
+    HuAudFXPlay(0x145);
+    MBStatusSprPosGet(mbItemCursorGrpId, 0, &position[0], &position[1]);
+    process = HuPrcCurrentGet();
+    HuPrcChildLink(process,
+                   func_8010F6BC_w02(mbItemCursorGrpId, position[0], position[1],
+                                     D_8011D710_w02[system->current_player_index].x,
+                                     D_8011D710_w02[system->current_player_index].y, -1));
+    HuPrcChildWait();
+    HuPrcSleep(10);
+    func_80055140_main(mbItemCursorGrpId, 0, 0, 0);
+    func_800550F4_main(mbItemCursorGrpId, 0, 1);
+
+    for (i = 1; i < 10; i++) {
+        func_80055458_main(mbItemCursorGrpId, 0, 255 - (i * 25));
+        HuPrcVSleep();
+    }
+
+    func_80055458_main(mbItemCursorGrpId, 0, 0);
+    HuSprAttrSet(mbItemCursorGrpId, 0, 0x8000);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011020C_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801104A4_w02);
+void func_801104A4_w02(void) {
+    GW_PLAYER *player;
+    Object *model;
+    f32 scale;
+    f32 angle;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80110730_w02);
+    player = MBPlayerGet(-1);
+    MBKSuitCreate();
+    MBModelDispOff(D_801011FC_shared_board);
+    D_801011FC_shared_board->omObj1->scale.x = 0.0f;
+    D_801011FC_shared_board->omObj1->scale.y = 0.0f;
+    D_801011FC_shared_board->omObj1->scale.z = 0.0f;
+    MBPlayerVibrate(-1, 3);
+    HuAudFXPlay(0x143);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80110970_w02);
+    model = MBModelCreate(0x22, NULL);
+    func_8001C258_main(model->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(model->omObj1->model[0], 0x1800);
+    func_8001C448_main(model->omObj1->model[0]);
+    HuVecCopy3F(&model->coords, &player->player_obj->coords);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80110B80_w02);
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 10.0f; scale = (f32)((f64)scale + 0.5)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80110E40_w02);
+    MBModelDispOff(player->player_obj);
+    MBModelDispOn(D_801011FC_shared_board);
+
+    for (; scale >= 1.0f; scale = (f32)((f64)scale - 0.5)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    MBModelKill(model);
+    HuPrcSleep(20);
+    func_8004ACE0_main(0x274, GwSystem.current_player_index);
+    MBKSuitMotionSet(5, 2);
+    HuPrcSleep(40);
+    MBKSuitMotionSet(-1, 2);
+    MBDlgResultWinExec(0x3A14);
+}
+
+void func_80110730_w02(void) {
+    Vec direction;
+    GW_PLAYER *player;
+    Object *model;
+    f32 scale;
+    f32 angle;
+
+    player = MBPlayerGet(-1);
+    MBKSuitMotionSet(-1, 2);
+    MBVecForwardSet(&direction);
+    func_800ED128_shared_board(&player->player_obj->rot, &direction, &player->player_obj->rot, 8);
+    HuPrcSleep(8);
+    HuAudFXPlay(0x143);
+
+    model = MBModelCreate(0x22, NULL);
+    func_8001C258_main(model->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(model->omObj1->model[0], 0x1800);
+    func_8001C448_main(model->omObj1->model[0]);
+    HuVecCopy3F(&model->coords, &player->player_obj->coords);
+
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 10.0f; scale = (f32)((f64)scale + 0.5)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    MBModelDispOn(player->player_obj);
+    MBKSuitKill();
+
+    for (; scale >= 1.0f; scale = (f32)((f64)scale - 0.5)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    MBModelKill(model);
+}
+
+void func_80110970_w02(void) {
+    s32 item = (s32)HuPrcCurrentGet()->user_data;
+    void *vibrate = MBPlayerVibrateObjCreate(-1, 1, 5);
+    s32 group = (s16)HuSprGrpCreate(1, 0);
+    s32 alpha;
+    f32 angle;
+    f32 x;
+    f32 y;
+
+    func_80055024_main(group, 0, D_8011ECA2_w02, 0);
+    HuSprPriSet(group, 0, 0x4780);
+    HuSprAttrSet(group, 0, 0x1000);
+    func_800F6848_shared_board(GwSystem.current_player_index, MBItemSelNoGet(), &x, &y);
+    x += 20.0f;
+    y -= 20.0f;
+    func_80054904_main(group, 0, x, y);
+    func_80055420_main(group, 0, 0xFF, 0xFF, 0);
+    alpha = 255;
+    angle = D_8011D7FC_w02[item];
+    do {
+        x += cosdf(angle) * 5.0f;
+        y -= sindf(angle) * 5.0f;
+        func_80054904_main(group, 0, x, y);
+        func_80055458_main(group, 0, alpha);
+        HuPrcVSleep();
+        alpha -= 20;
+    } while (alpha >= 0);
+    func_80055458_main(group, 0, 0);
+    MBPlayerVibrateObjKill(vibrate);
+    HuSprGrpKill(group);
+    omDelPrcObj(NULL);
+}
+
+void func_80110B80_w02(void) {
+    GW_SYSTEM *system = &GwSystem;
+    void *data;
+    s32 choice;
+    s32 i;
+    Process *proc;
+    s32 sfx;
+
+    data = DataRead(0x1301B8);
+    D_8011ECA0_w02 = func_80055810_main(data);
+    DataClose(data);
+    func_80110048_w02();
+retry:
+    MBDlgWinInsertCreate(-1, 0x3A01, 0, 0, 0, 0, 0);
+    choice = func_80109C98_w02((s32)D_8011D790_w02, 0);
+    MBDlgWinClose();
+    MBDlgWinKill();
+    if (choice < 2) {
+        if (choice >= 0) {
+            GwSystem.forceShopHost = choice + 1;
+            goto chosen;
+        }
+    }
+    {
+        proc = omAddPrcObj(func_80109FD8_w02, 0, 0, 0);
+        omPrcSetStatBit(proc, 0x80);
+        func_80106B38_w02();
+        D_800CB99C_main = 1;
+        func_80049FB8_main();
+        omDelPrcObj(proc);
+        func_800FC8A4_shared_board();
+        goto retry;
+    }
+chosen:
+    HuPrcSleep(30);
+    HuAudFXPlay(0x147);
+    for (i = 0; i < 5; i++) {
+        proc = omAddPrcObj(func_80110970_w02, 0x4002, 0, 0);
+        proc->user_data = (void *)i;
+        HuPrcChildLink(HuPrcCurrentGet(), proc);
+        HuPrcSleep(3);
+    }
+    HuPrcChildWait();
+    HuPrcSleep(20);
+    for (i = 0; i < 5; i++) {
+        proc = omAddPrcObj(func_80110970_w02, 0x4002, 0, 0);
+        proc->user_data = (void *)i;
+        HuPrcChildLink(HuPrcCurrentGet(), proc);
+        HuPrcSleep(3);
+    }
+    HuPrcChildWait();
+    HuPrcSleep(20);
+    GwPlayer[system->current_player_index].itemNo[MBItemSelNoGet()] = -1;
+    MBItemRemoveEmpty(system->current_player_index);
+    MBStatusItemTPLvlSet(system->current_player_index, MBItemSelNoGet(), 0);
+    HuSprKill(D_8011ECA2_w02);
+    MBStatusShrink(-1);
+    MBStatusItemDispSetAll(0);
+    MBStatusGrow(-1);
+    sfx = 0x2A0;
+    if (choice == 0) {
+        sfx = 0x29A;
+        if (GwPlayer[system->current_player_index].coin >= 5) {
+            sfx = 0x298;
+            if (system->current_turn == system->total_turns) {
+                goto last_turn;
+            }
+        }
+    }
+    HuAudFXPlay(sfx);
+    goto done;
+last_turn:
+    HuAudFXPlay(0x29A);
+done:
+    func_8010B1C8_w02();
+    GwSystem.forceShopHost = 0;
+}
+
+void func_80110E40_w02(void) {
+    GW_SYSTEM *loc;
+    void *data;
+    s32 choice;
+    Process *process;
+    s32 one;
+
+    loc = &GwSystem;
+    data = DataRead(0x001301B8);
+    D_8011ECA0_w02 = func_80055810_main(data);
+    DataClose(data);
+    func_80110048_w02();
+
+    {
+        s32 i;
+
+        HuPrcSleep(30);
+        HuAudFXPlay(0x147);
+        for (i = 0; i < 5; i++) {
+            process = omAddPrcObj(func_80110970_w02, 0x4002, 0, 0);
+            process->user_data = (void *)i;
+            HuPrcChildLink(HuPrcCurrentGet(), process);
+            HuPrcSleep(3);
+        }
+        HuPrcChildWait();
+        HuPrcSleep(20);
+
+        for (i = 0; i < 5; i++) {
+            process = omAddPrcObj(func_80110970_w02, 0x4002, 0, 0);
+            process->user_data = (void *)i;
+            HuPrcChildLink(HuPrcCurrentGet(), process);
+            HuPrcSleep(3);
+        }
+        HuPrcChildWait();
+        HuPrcSleep(20);
+    }
+
+    HuAudFXPlay(0x29F);
+retry:
+    MBDlgWinInsertCreate(4, 0x3A0A,
+                         mbCharNameMesTbl[GwPlayer[0].chr],
+                         mbCharNameMesTbl[GwPlayer[1].chr],
+                         mbCharNameMesTbl[GwPlayer[2].chr],
+                         mbCharNameMesTbl[GwPlayer[3].chr], 0);
+    if (GwPlayer[loc->current_player_index].coin != 0) {
+        choice = func_80109C98_w02(1, 0);
+    } else {
+        choice = func_80109C98_w02(2, loc->current_player_index);
+    }
+    MBDlgWinClose();
+    MBDlgWinKill();
+
+    switch (choice) {
+        case 4:
+            choice = func_800EF0D8_shared_board(0);
+            MBDlgWinInsertCreate(4, 0x3A0C, 0, 0, 0, 0, 0);
+            break;
+        case 5:
+            process = omAddPrcObj(func_80109FD8_w02, 0, 0, 0);
+            omPrcSetStatBit(process, 0x80);
+            func_80106B38_w02();
+            one = 1;
+            D_800CB99C_main = one;
+            func_80049FB8_main();
+            omDelPrcObj(process);
+            func_800FC8A4_shared_board();
+            goto retry;
+        default:
+            MBDlgWinInsertCreate(4, 0x3A0B,
+                                 (s32)((char **)0x801014A0)[GwPlayer[choice].chr],
+                                 0, 0, 0, 0);
+            break;
+    }
+    MBDlgWinClose();
+    MBDlgWinKill();
+
+    HuAudFXPlay(0x29C);
+    GwPlayer[loc->current_player_index].itemNo[MBItemSelNoGet()] = -1;
+    MBItemRemoveEmpty(loc->current_player_index);
+    MBStatusItemTPLvlSet(loc->current_player_index,
+                         MBItemSelNoGet(), 0);
+    HuSprKill(D_8011ECA0_w02);
+
+    if (func_800DEB2C_shared_board(loc->current_player_index) == 3) {
+        GWBoardFlagSet(0x17);
+    } else {
+        GWBoardFlagClear(0x17);
+    }
+    GwSystem.playerIndexVisitingBowser = choice;
+    func_800FCA4C_shared_board();
+    func_800FF794_shared_board(0x50, 0, 3, 1);
+    func_800FC8A4_shared_board();
+    func_800FF7F0_shared_board(2);
+    func_8004A0E0_main();
+    HuPrcSleep(-1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801111E0_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80111BDC_w02);
+void func_80111BDC_w02(void) {
+    GW_SYSTEM *system = &GwSystem;
+    s32 player;
+    Process *process;
+    s32 group;
+    void *sprite;
+    s32 spriteCount;
+    s32 i;
+    f32 position[2];
+    s32 result;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80112124_w02);
+    player = GwSystem.current_player_index;
+    group = HuSprGrpCreate(1, 0);
+    sprite = DataRead(D_8010197C_shared_board[1]);
+    spriteCount = func_80055810_main(sprite);
+    DataClose(sprite);
+    func_80055024_main(group, 0, spriteCount, 0);
+    HuSprPriSet(group, 0, 0x4780);
+    HuSprAttrSet(group, 0, 0x9000);
+    func_80055140_main(mbItemCursorGrpId, 0, 1, 0);
+    func_800550F4_main(mbItemCursorGrpId, 0, 1);
+    HuPrcSleep(20);
+    HuAudFXPlay(0x145);
+    MBStatusSprPosGet(mbItemCursorGrpId, 0, &position[0], &position[1]);
+    process = HuPrcCurrentGet();
+    HuPrcChildLink(process,
+                   func_8010F6BC_w02(mbItemCursorGrpId, position[0], position[1],
+                                     D_8011D710_w02[system->current_player_index].x,
+                                     D_8011D710_w02[system->current_player_index].y, -1));
+    HuPrcChildWait();
+    HuPrcSleep(10);
+    func_80055140_main(mbItemCursorGrpId, 0, 0, 0);
+    func_800550F4_main(mbItemCursorGrpId, 0, 1);
+    for (i = 1; i < 10; i++) {
+        func_80055458_main(mbItemCursorGrpId, 0, 255 - i * 25);
+        HuPrcVSleep();
+    }
+    func_80055458_main(mbItemCursorGrpId, 0, 0);
+    HuSprAttrSet(mbItemCursorGrpId, 0, 0x8000);
+    GwPlayer[player].itemNo[MBItemSelNoGet()] = -1;
+    MBStatusItemTPLvlSet(player, MBItemSelNoGet(), 0);
+    func_800F6848_shared_board(player, MBItemSelNoGet(), &position[0], &position[1]);
+    func_80054904_main(group, 0, position[0], position[1]);
+    HuSprAttrReset(group, 0, 0x8000);
+    MBItemRemoveEmpty(player);
+    MBStatusShrink(-1);
+    MBStatusItemDispSetAll(0);
+    MBStatusGrow(-1);
+retry:
+    MBDlgWinInsertCreate(0x38, 0x4100, 0, 0, 0, 0, 0);
+    result = func_80109C98_w02((s32)&D_8011D810_w02, 0);
+    MBDlgWinClose();
+    MBDlgWinKill();
+    switch (result) {
+        case 0:
+            MBDlgWinInsertCreate(0x38, 0x4101, 0, 0, 0, 0, 0);
+            break;
+        case 1:
+            MBDlgWinInsertCreate(0x38, 0x4102, 0, 0, 0, 0, 0);
+            HuSprAttrSet(group, 0, 0x8000);
+            GwPlayer[player].itemNo[MBItemFindEmpty(player)] = 1;
+            MBItemRemoveEmpty(player);
+            GwSystem.cur_player_used_item &= ~1;
+            break;
+        default:
+            HuSprAttrSet(group, 0, 0x8000);
+            func_80106B38_w02();
+            D_800CB99C_main = 1;
+            func_80049FB8_main();
+            HuSprAttrReset(group, 0, 0x8000);
+            goto retry;
+    }
+    MBDlgWinClose();
+    MBDlgWinKill();
+    if (result == 0) {
+        HuPrcSleep(10);
+        for (i = 1; i < 0x40; i++) {
+            func_80055458_main(group, 0, (u16)(255.0f - (f32)i * 3.984f));
+            HuPrcVSleep();
+        }
+        func_80055458_main(group, 0, 0);
+    }
+    HuSprGrpKill(group);
+    HuSprKill(spriteCount);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80112340_w02);
+void func_80112124_w02(void) {
+    s32 playerIndex;
+    s32 group;
+    s16 setupGroup;
+    s32 xPos;
+    s16 fadeGroup;
+    s32 yPos;
+    f32 scale;
+    s32 alpha;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80112734_w02);
+    playerIndex = (s32)HuPrcCurrentGet()->user_data;
+    group = HuSprGrpCreate(1, 0);
+    setupGroup = group;
+    func_80055024_main(setupGroup, 0, D_8011ECA8_w02, 0);
+    HuSprPriSet(setupGroup, 0, 9);
+    HuSprAttrSet(setupGroup, 0, 0x1000);
+    MBStatusItemPosGet(D_8011ECA4_w02, 0, &xPos, &yPos);
+
+    xPos = (s32)((D_8011D5C8_w02[D_8011ECA4_w02].x * 16.0f) +
+                 D_8011D5A8_w02[D_8011ECA4_w02].x);
+    yPos = (s32)((D_8011D5C8_w02[D_8011ECA4_w02].y * 16.0f) +
+                 D_8011D5A8_w02[D_8011ECA4_w02].y);
+    func_80054904_main(
+        setupGroup, 0, (f32)xPos + D_8011D81C_w02[playerIndex].x,
+        (f32)yPos + D_8011D81C_w02[playerIndex].y);
+    func_80055420_main(group, 0, 0xFF, 0xFF, 0xFF);
+    func_80055458_main(group, 0, 0xFF);
+
+    scale = 0.0f;
+    alpha = 0xFF;
+    while (alpha >= 0) {
+        HuSprScaleSet(group, 0, scale, scale);
+        func_80055458_main(group, 0, alpha);
+        HuPrcVSleep();
+        alpha -= 10;
+        scale += 0.1f;
+    }
+
+    func_80055458_main(group, 0, 0);
+    HuSprGrpKill(group);
+    omDelPrcObj(NULL);
+}
+
+void func_80112340_w02(void) {
+    Process *proc;
+    void *file;
+    s32 grpId;
+    s32 charmSpr;
+    s32 booSpr;
+    s32 sfx;
+    s32 x;
+    s32 startX;
+    s32 playerNo;
+    s32 y;
+    s32 i;
+    s32 j;
+    s32 alpha;
+
+    playerNo = (s32)HuPrcCurrentGet()->user_data;
+
+    file = DataRead(0x21002C);
+    booSpr = func_80055810_main(file);
+    DataClose(file);
+    file = DataRead(0x1301BA);
+    charmSpr = func_80055810_main(file);
+    DataClose(file);
+    file = DataRead(0x1301B9);
+    D_8011ECA8_w02 = func_80055810_main(file);
+    DataClose(file);
+
+    grpId = HuSprGrpCreate(2, 2);
+    func_800550F4_main(grpId, 0, 1);
+    func_80055024_main(grpId, 0, booSpr, 0xC);
+    HuSprPriSet(grpId, 0, 9);
+    HuSprAttrSet(grpId, 0, 0x1000);
+    func_800554C4_main(grpId, 0, -1);
+    func_80055024_main(grpId, 1, charmSpr, 0);
+    HuSprPriSet(grpId, 1, 9);
+    HuSprAttrSet(grpId, 1, 0x9000);
+    func_80055420_main(grpId, 1, 0xFF, 0xFF, 0xFF);
+    func_80055458_main(grpId, 1, 0xFF);
+    HuSprScaleSet(grpId, 1, 2.0f, 2.0f);
+    func_800554C4_main(grpId, 1, 0);
+
+    if (playerNo & 1) {
+        x = 0xC8;
+        HuSprAttrSet(grpId, 0, 1);
+        HuSprAttrSet(grpId, 1, 1);
+        func_80054904_main(grpId, 1, 0x14, -5);
+    } else {
+        x = 0x78;
+        func_80054904_main(grpId, 1, -0x14, -5);
+    }
+
+    if (playerNo < 2) {
+        y = -0x20;
+    } else {
+        y = 0x110;
+    }
+
+    HuPrcSleep(0x14);
+    GwPlayer[playerNo].itemNo[MBItemFind(playerNo, ITEM_BOO_REPELLENT)] = ITEM_NONE;
+    MBItemRemoveEmpty(playerNo);
+    MBStatusItemIconSprReinit(playerNo);
+
+    // TODO: this sure is some cod...
+    while (1) {
+        if (playerNo < 2) {
+            y += 5;
+            if (y > 50) {
+                break;
+            }
+        } else {
+            y -= 5;
+            if (y < 210) {
+                break;
+            }
+        }
+    loop:
+        func_80054904_main(grpId, 0, x, y);
+        HuPrcVSleep();
+
+        if (playerNo < 2) {
+            y += 5;
+            if (y < 51) {
+                goto loop;
+            }
+            break;
+        }
+    }
+
+    HuPrcSleep(0xA);
+    HuSprAttrReset(grpId, 1, 0x8000);
+    sfx = HuAudFXPlay(0x14C);
+    D_8011ECA4_w02 = playerNo;
+
+    for (j = 0; j < 4; j++) {
+        for (i = 0; i < 6; i++) {
+            proc = omAddPrcObj(func_80112124_w02, 0x4002, 0, 0);
+            proc->user_data = (void *)i;
+            HuPrcSleep(2);
+        }
+        HuPrcSleep(5);
+    }
+
+    HuPrcChildLink(HuPrcCurrentGet(), proc);
+    HuPrcChildWait();
+    HuAudFXStop(sfx);
+    func_80055458_main(grpId, 1, 0);
+
+    for (alpha = 0xFF; alpha >= 0; alpha -= 30) {
+        func_80055458_main(grpId, 0, alpha);
+        HuPrcVSleep();
+    }
+
+    func_80055458_main(grpId, 0, 0);
+    HuSprGrpKill(grpId);
+    HuSprKill(D_8011ECA8_w02);
+    HuSprKill(charmSpr);
+    HuSprKill(booSpr);
+    omDelPrcObj(NULL);
+}
+
+void func_80112734_w02(void) {
+    s32 i;
+
+    HuPrcSleep(10);
+    for (i = 1; i < 64; i++) {
+        MBStatusItemTPLvlSet(GwSystem.current_player_index, MBItemSelNoGet(), 255.0f - (i * 3.984f));
+        HuPrcVSleep();
+    }
+    MBStatusItemTPLvlSet(GwSystem.current_player_index, MBItemSelNoGet(), 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801127F0_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80112944_w02);
+void func_80112944_w02(void *arg0) {
+    Process *process = omAddPrcObj(func_801127F0_w02, 0x1000, 0, 0);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80112980_w02);
+    process->user_data = arg0;
+}
+
+void func_80112980_w02(void) {
+    s32 *done = HuPrcCurrentGet()->user_data;
+    f32 angle = 0.0f;
+    f32 scale = 1.0f;
+    GW_SYSTEM *system = &GwSystem;
+
+    while (1) {
+        D_8011ECB0_w02->rot.x = -sindf(angle);
+        D_8011ECB0_w02->rot.z = cosdf(angle);
+        angle += 30.0f;
+        if (angle > 360.0f) {
+            angle -= 360.0f;
+        }
+
+        if (*done != 0) {
+            D_8011ECB0_w02->scale.x =
+                D_8011ECB0_w02->scale.y =
+                    D_8011ECB0_w02->scale.z = scale;
+            scale -= 0.1f;
+            if (scale <= 0.0f) {
+                break;
+            }
+        }
+        HuPrcVSleep();
+    }
+
+    D_8011ECB0_w02->scale.x =
+        D_8011ECB0_w02->scale.y =
+            D_8011ECB0_w02->scale.z = 0.0f;
+    GwPlayer[system->current_player_index].itemNo[MBItemFind(CUR_PLAYER, ITEM_KOOPA_KARD)] = ITEM_NONE;
+    MBItemRemoveEmpty(system->current_player_index);
+    MBStatusItemIconSprReinit(system->current_player_index);
+    MBModelKill(D_8011ECB0_w02);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80112B10_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80112ECC_w02);
+s32 func_80112ECC_w02(u8 *arg0, s32 arg1) {
+    s32 delay = 0;
+    s16 inputs[MB_MAX_PLAYERS];
+    u8 buttons[MB_MAX_PLAYERS];
+    s32 i;
+    s32 j;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80113164_w02);
+    *(Unk4Bytes *)buttons = *(Unk4Bytes *)D_8011EA70_w02;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80113270_w02);
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (i == GwSystem.current_player_index) {
+            if (GwPlayer[i].stat & 1) {
+                delay = 1; // Required for matching register allocation.
+                if (arg1 != 0) {
+                    delay = D_8011ECB4_w02 + 1;
+                } else {
+                    delay = D_8011ECB8_w02 + 1;
+                }
+                inputs[GwPlayer[i].pad] = 0x400;
+            } else {
+                func_8005FE54_main(mbDlgWinId, buttons[GwPlayer[i].pad]);
+                inputs[GwPlayer[i].pad] = -1;
+            }
+        } else {
+            inputs[GwPlayer[i].pad] = 0;
+        }
+    }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011344C_w02);
+    if (delay != 0) {
+        func_8005B63C_main(mbDlgWinId, 2, 2);
+        for (j = 0; delay != 0; j++) {
+            if (--delay == 0) {
+                inputs[GwPlayer[GwSystem.current_player_index].pad] = 0x8000;
+            }
+            if (j == 0) {
+                func_8005F698_main(inputs[0], inputs[1], inputs[2], inputs[3],
+                                   func_800EDC40_shared_board());
+            } else {
+                func_8005F698_main(inputs[0], inputs[1], inputs[2], inputs[3], 5);
+            }
+        }
+    } else {
+        func_8005F744_main(inputs[0], inputs[1], inputs[2], inputs[3]);
+    }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801140F8_w02);
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (arg0[i] == 0) {
+            func_8006010C_main(mbDlgWinId, i);
+        }
+    }
+
+    i = 0;
+    do {
+        i = func_8005E1D8_main(mbDlgWinId, i, 1);
+    } while (arg0[i] == 0);
+    return i;
+}
+
+void func_80113164_w02(void) {
+    Process *prc = HuPrcCurrentGet();
+    s32 playerIdx = (s32)prc->user_data;
+    s32 j;
+    s32 val;
+    s32 unk[2]; // unreferenced; preserves an 8-byte stack slot
+
+    MBPlayerVibrate(((s16 *)&prc->user_data)[1], 4);
+
+    for (val = 0x80; val > 0; val -= 0xA) {
+        for (j = 0; j < 3; j++) {
+            if (GwPlayer[playerIdx].itemNo[j] != -1) {
+                MBStatusItemTPLvlSet(playerIdx, j, val);
+            }
+        }
+        HuPrcVSleep();
+    }
+
+    for (j = 0; j < 3; j++) {
+        if (GwPlayer[playerIdx].itemNo[j] != -1) {
+            MBStatusItemTPLvlSet(playerIdx, j, 0);
+        }
+    }
+    omDelPrcObj(NULL);
+}
+
+void func_80113270_w02(void) {
+    Process *process = HuPrcCurrentGet();
+    s32 playerIndex = (s32)process->user_data;
+    GW_SYSTEM *system = &GwSystem;
+    s32 i;
+    s32 alpha;
+    s32 itemIndex;
+    s32 xPos;
+    s16 fadeGroup;
+    s32 yPos;
+
+    for (i = 0, itemIndex = 0; i < 3; i++) {
+        if (GwPlayer[system->current_player_index].itemNo[i] != -1) {
+            MBStatusItemScaleSet(system->current_player_index, i, 1.0f, 1.0f);
+            MBStatusItemPosGet(playerIndex, itemIndex, &xPos, &yPos);
+            MBStatusItemPosSet(system->current_player_index, i, xPos, yPos);
+            itemIndex += (i != MBItemSelNoGet());
+        }
+    }
+
+    for (alpha = 0; alpha < 0x80; alpha += 0x14) {
+        for (i = 0; i < 3; i++) {
+            if (GwPlayer[system->current_player_index].itemNo[i] != -1) {
+                if (i != MBItemSelNoGet()) {
+                    MBStatusItemTPLvlSet(system->current_player_index, i, alpha);
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+
+    for (i = 0; i < 3; i++) {
+        if (GwPlayer[system->current_player_index].itemNo[i] != -1) {
+            if (i != MBItemSelNoGet()) {
+                MBStatusItemTPLvlSet(system->current_player_index, i, 0x80);
+            }
+        }
+    }
+    omDelPrcObj(NULL);
+}
+
+void func_8011344C_w02(void) {
+    char playerNames[4][16];
+    u8 choices[16];
+    Vec2f position;
+    Vec2f target;
+    s32 xPos;
+    s16 fadeGroup;
+    s32 yPos;
+    u16 spriteId;
+    Object *box;
+    Process *process;
+    GW_SYSTEM *system = &GwSystem;
+    s32 targetPlayer;
+    s32 noAnimation = 0;
+    s32 itemCount;
+    s32 itemSlot;
+    s32 sleepTime;
+    s32 i;
+    s32 j;
+    s32 item;
+    f32 angle;
+    f32 angleStep;
+    f32 spinStep;
+    f32 scale;
+    f32 scaleY;
+    f32 itemAngle;
+    f32 scaleZ;
+    f32 finalScale;
+
+    func_8010F9BC_w02();
+    box = MBModelCreate(0x20, NULL);
+    func_8001C2FC_main(box->omObj1->model[0], 0x20000, 0x20000);
+    func_8001C448_main(box->omObj1->model[0]);
+    func_8001C954_main(box->omObj1->model[0]);
+    func_8001C514_main(box->omObj1->model[0]);
+    Hu3DModelScaleSet(box->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    HuVecCopy3F(&box->coords, &MBPlayerGet(-1)->player_obj->coords);
+    func_8001C814_main(box->omObj1->model[0], 2, 1);
+    box->velocity.x = 100.0f;
+    HuAudFXPlay(0x142);
+    while (box->velocity.x > 30.0f) {
+        box->velocity.x -= 1.0f;
+        HuPrcVSleep();
+    }
+
+    for (itemSlot = 0; itemSlot < 4; itemSlot++) {
+        if (GwSystem.current_player_index == itemSlot) {
+            playerNames[itemSlot][0] = 1;
+            choices[itemSlot] = 0;
+        } else {
+            playerNames[itemSlot][0] = 8;
+            choices[itemSlot] = 1;
+        }
+        func_800E2260_shared_board(itemSlot, &playerNames[itemSlot][1]);
+    }
+    choices[4] = 1;
+    choices[5] = 1;
+    MBDlgWinInsertCreate(-1, 0x5C01, (s32)playerNames[0], (s32)playerNames[1], (s32)playerNames[2],
+                         (s32)playerNames[3], 0);
+    targetPlayer = func_80112ECC_w02(choices, 1);
+    MBDlgWinClose();
+    MBDlgWinKill();
+    if (targetPlayer == 4) {
+        targetPlayer = func_800EF0D8_shared_board(1);
+    }
+
+    itemSlot = MBItemSelNoGet();
+    if (GwPlayer[GwSystem.current_player_index].itemNo[itemSlot] == 0x10 &&
+        MBItemFindEmpty(GwSystem.current_player_index) == 1 && MBItemFindEmpty(targetPlayer) == 0) {
+        noAnimation = 1;
+    }
+
+    if (!noAnimation) {
+        HuAudFXPlay(0x149);
+        func_8001C814_main(box->omObj1->model[0], 1, 0);
+        HuPrcSleep(20);
+        position.x = 160.0f;
+        position.y = 84.0f;
+        for (itemSlot = 0; itemSlot < 3; itemSlot++) {
+            for (j = 0; j < 3; j++) {
+                spriteId = 0x4790;
+                if (j == itemSlot) {
+                    spriteId = 0x4786;
+                }
+                MBStatusItemPriSet(system->current_player_index, j, spriteId);
+            }
+            if (GwPlayer[system->current_player_index].itemNo[itemSlot] != -1) {
+                if (itemSlot != MBItemSelNoGet()) {
+                    func_8011020C_w02(system->current_player_index, itemSlot, 10, &position.x, 0);
+                    HuPrcSleep(2);
+                }
+            }
+        }
+        func_8001C814_main(box->omObj1->model[0], 4, 4);
+        while (HmfModelData[box->omObj1->model[0]].unk40 != 0.0f) {
+            HuPrcVSleep();
+        }
+        HuAudFXPlay(0x150);
+        HuPrcSleep(20);
+        process = omAddPrcObj(func_80113164_w02, 0x4800, 0, 0);
+        process->user_data = (void *)targetPlayer;
+        HuAudFXPlay(0x151);
+
+        angle = 0.0f;
+        spinStep = 5.0f;
+        i = 0;
+        while (1) {
+            box->rot.x = -sindf(angle);
+            box->rot.z = cosdf(angle);
+            angle += spinStep;
+            if (angle > 360.0f) {
+                angle -= 360.0f;
+            }
+            spinStep += 2.0f;
+            if (spinStep > 45.0f) {
+                spinStep = 45.0f;
+                if (i++ >= 31) {
+                    break;
+                }
+            }
+            HuPrcVSleep();
+        }
+
+        i = 0;
+        while (1) {
+            box->rot.x = -sindf(angle);
+            box->rot.z = cosdf(angle);
+            angle += spinStep;
+            if (angle > 360.0f) {
+                angle -= 360.0f;
+                if (++i >= 2) {
+                    break;
+                }
+            }
+            spinStep -= 2.0f;
+            if (spinStep < 5.0f) {
+                spinStep = 5.0f;
+            }
+            HuPrcVSleep();
+        }
+        box->rot.x = 0.0f;
+        box->rot.z = 1.0f;
+        HuAudFXPlay(0x152);
+        for (itemSlot = 0; itemSlot < 1441; itemSlot += 40) {
+            scale = itemSlot;
+            angleStep = sindf(scale) / 1.5f + 1.0f;
+            scaleY = sindf(scale) / 1.5f + 1.0f;
+            scaleZ = sindf(scale) / 1.5f + 1.0f;
+            HuVecCopyXYZ(&box->scale, angleStep, scaleY, scaleZ);
+            HuPrcVSleep();
+        }
+
+        HuAudFXPlay(0x149);
+        func_8001C814_main(box->omObj1->model[0], 4, 0);
+        HuPrcSleep(20);
+        process = omAddPrcObj(func_80113270_w02, 0x4800, 0, 0);
+        process->user_data = (void *)targetPlayer;
+        itemCount = MBItemFindEmpty(targetPlayer);
+        target.y = 70.0f;
+
+        switch (itemCount) {
+            case 0:
+                break;
+            case 1:
+                target.x = 160.0f;
+                MBStatusItemPosSet(targetPlayer, 0, 160, 84);
+                func_8011020C_w02(targetPlayer, 0, 10, &target.x, 1);
+                HuPrcSleep(20);
+                MBStatusItemPosGet(system->current_player_index, 0, &xPos, &yPos);
+                target.x = xPos;
+                target.y = yPos;
+                MBStatusItemPriSet(targetPlayer, 0, 0x4790);
+                func_8011020C_w02(targetPlayer, 0, 7, &target.x, 2);
+                break;
+            case 2:
+                target.x = 130.0f;
+                MBStatusItemPosSet(targetPlayer, 0, 160, 84);
+                func_8011020C_w02(targetPlayer, 0, 10, &target.x, 1);
+                target.x = 190.0f;
+                MBStatusItemPosSet(targetPlayer, 1, 160, 84);
+                func_8011020C_w02(targetPlayer, 1, 10, &target.x, 1);
+                HuPrcSleep(20);
+                MBStatusItemPosGet(system->current_player_index, 0, &xPos, &yPos);
+                target.x = xPos;
+                target.y = yPos;
+                MBStatusItemPriSet(targetPlayer, 0, 0x4790);
+                func_8011020C_w02(targetPlayer, 0, 7, &target.x, 2);
+                MBStatusItemPosGet(system->current_player_index, 1, &xPos, &yPos);
+                target.x = xPos;
+                target.y = yPos;
+                MBStatusItemPriSet(targetPlayer, 1, 0x478F);
+                func_8011020C_w02(targetPlayer, 1, 7, &target.x, 2);
+                break;
+            default:
+                target.x = 110.0f;
+                MBStatusItemPosSet(targetPlayer, 0, 160, 84);
+                func_8011020C_w02(targetPlayer, 0, 10, &target.x, 1);
+                target.x = 210.0f;
+                MBStatusItemPosSet(targetPlayer, 1, 160, 84);
+                func_8011020C_w02(targetPlayer, 1, 10, &target.x, 1);
+                target.x = 160.0f;
+                MBStatusItemPosSet(targetPlayer, 2, 160, 84);
+                func_8011020C_w02(targetPlayer, 2, 10, &target.x, 1);
+                HuPrcSleep(20);
+                MBStatusItemPosGet(system->current_player_index, 0, &xPos, &yPos);
+                target.x = xPos;
+                target.y = yPos;
+                MBStatusItemPriSet(targetPlayer, 0, 0x4790);
+                func_8011020C_w02(targetPlayer, 0, 7, &target.x, 2);
+                MBStatusItemPosGet(system->current_player_index, 1, &xPos, &yPos);
+                target.x = xPos;
+                target.y = yPos;
+                MBStatusItemPriSet(targetPlayer, 1, 0x478F);
+                func_8011020C_w02(targetPlayer, 1, 7, &target.x, 2);
+                MBStatusItemPosGet(system->current_player_index, 2, &xPos, &yPos);
+                target.x = xPos;
+                target.y = yPos;
+                MBStatusItemPriSet(targetPlayer, 2, 0x478E);
+                func_8011020C_w02(targetPlayer, 2, 7, &target.x, 2);
+                break;
+        }
+        HuPrcSleep(2);
+    }
+
+    itemSlot = MBItemSelNoGet();
+    GwPlayer[system->current_player_index].itemNo[itemSlot] = -1;
+    MBItemRemoveEmpty(system->current_player_index);
+    for (itemSlot = 0; itemSlot < 3; itemSlot++) {
+        item = GwPlayer[targetPlayer].itemNo[itemSlot];
+        GwPlayer[targetPlayer].itemNo[itemSlot] = GwPlayer[system->current_player_index].itemNo[itemSlot];
+        GwPlayer[system->current_player_index].itemNo[itemSlot] = item;
+    }
+    if (!noAnimation) {
+        MBStatusItemSprKill(-1);
+        MBStatusItemSprKill(targetPlayer);
+        sleepTime = 10;
+    } else {
+        sleepTime = 20;
+    }
+    HuPrcSleep(sleepTime);
+    HuAudFXPlay(0x15B);
+    finalScale = 0.1f;
+    for (i = 0; i < 20; i++) {
+        finalScale += 0.044999998f;
+        func_8001D558_main(box->omObj1->model[0], finalScale, finalScale * 10.0f, 1);
+        HuPrcVSleep();
+    }
+    MBModelKill(box);
+
+    if (noAnimation) {
+        func_8004ACE0_main(0x286, system->current_player_index);
+        MBPlayerMotionSet(-1, 3, 0);
+        HuPrcSleep(70);
+    } else {
+        func_8004ACE0_main(0x274, system->current_player_index);
+        MBPlayerMotionSet(-1, 5, 0);
+        HuPrcSleep(50);
+    }
+    func_800F2388_shared_board(-1, -1, 0, 10, 2);
+    MBDlgWinInsertCreate(-1, noAnimation ? 0x3A2E : 0x3A2D,
+                         mbCharNameMesTbl[GwPlayer[system->current_player_index].chr],
+                         mbCharNameMesTbl[GwPlayer[targetPlayer].chr], 0, 0, 0);
+    MBDlgWinClose();
+    MBDlgWinKill();
+}
+
+void func_801140F8_w02(void) {
+    ModelAnimWork *data = HuPrcCurrentGet()->user_data;
+    Object *obj1 = data->obj1;
+    Object *obj2 = data->obj2;
+
+    MBMotionSet(obj1, -1, data->state);
+    HuVecCopy3F(&obj1->coords, &obj2->coords);
+    obj1->coords.y += obj2->velocity.x - 10.0f;
+    func_800D9A40_shared_board(obj1);
+    while (MBMotionCheck(obj1) == 0 && data->flag == 0) {
+        HuPrcVSleep();
+    }
+    MBModelKill(obj1);
+    omDelPrcObj(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801141B8_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801146E8_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80114FF4_w02);
+void func_80114FF4_w02(s32 arg0, s32 arg1, f32 *arg2) {
+    f32 curX;
+    f32 curY;
+    f32 stepX;
+    f32 stepY;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011512C_w02);
+    MBStatusSprPosGet((s16)arg0, 0, &curX, &curY);
+    stepX = (arg2[0] - curX) / arg1;
+    stepY = (arg2[1] - curY) / arg1;
+    while (arg1 != 0) {
+        curX += stepX;
+        curY += stepY;
+        func_80054904_main(arg0, 0, curX, curY);
+        HuPrcVSleep();
+        arg1--;
+    }
+    func_80054904_main(arg0, 0, arg2[0], arg2[1]);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011529C_w02);
+void func_8011512C_w02(void) {
+    s32 idx;
+    s32 divisor;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80115464_w02);
+    idx = (s32)HuPrcCurrentGet()->user_data;
+    divisor = 10;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801156E8_w02);
+    switch (idx) {
+        case 0:
+            func_80054904_main(D_8011ECC0_w02[idx], 0, 0xB1, 0x2C);
+            break;
+        case 1:
+            func_80054904_main(D_8011ECC0_w02[idx], 0, 0x7A, 0x39);
+            break;
+        default:
+            func_80054904_main(D_8011ECC0_w02[idx], 0, 0xA0, 0x98);
+            divisor = 30;
+            break;
+    }
+
+    HuSprAttrReset(D_8011ECC0_w02[idx], 0, 0x8000U);
+    for (i = 0; i < 255; i += 255 / divisor) {
+        func_80055458_main(D_8011ECC0_w02[idx], 0, i & 0xFFFF);
+        HuPrcVSleep();
+    }
+
+    func_80055458_main(D_8011ECC0_w02[idx], 0, 0xFF);
+    omDelPrcObj(0);
+}
+
+void func_8011529C_w02(omObjData *obj) {
+    RGB2 sp18;
+    RGB2 sp28;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i <= 0; i++) {
+        sp18.r = D_8011D874_w02[i].r;
+        sp18.g = D_8011D874_w02[i].g;
+        sp18.b = D_8011D874_w02[i].b;
+
+        sp28.r = (D_8011D874_w02[i + 1].r - sp18.r) / 30;
+        sp28.g = (D_8011D874_w02[i + 1].g - sp18.g) / 30;
+        sp28.b = (D_8011D874_w02[i + 1].b - sp18.b) / 30;
+
+        for (j = 0; j < 30; j++) {
+            func_80055420_main(D_8011ECC0_w02[3], 0, sp18.r, sp18.g, sp18.b);
+            sp18.r += sp28.r;
+            sp18.g += sp28.g;
+            sp18.b += sp28.b;
+            HuPrcVSleep();
+        }
+        func_80055420_main(D_8011ECC0_w02[3], 0, D_8011D874_w02[i + 1].r, D_8011D874_w02[i + 1].g, D_8011D874_w02[i + 1].b);
+        HuPrcSleep(0xA);
+    }
+
+    omDelPrcObj(0);
+}
+
+void func_80115464_w02(void) {
+    s32 *state = HuPrcCurrentGet()->user_data;
+    Object *model;
+    f32 scale;
+    f32 angle;
+    f32 wait_angle_step;
+
+    HuAudFXPlay(0x143);
+    model = D_8011ECD0_w02;
+    func_800D9A40_shared_board(model);
+
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 18.0f; scale = (f32)((f64)scale + 0.8)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    if (*state != 1) {
+        wait_angle_step = 20.0f;
+        while (*state != 1) {
+            func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+            angle += wait_angle_step;
+            HuPrcVSleep();
+        }
+    }
+
+    for (; scale < 40.0f; scale = (f32)((f64)scale + 0.8)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    if (*state != 2) {
+        scale = 20.0f;
+        while (*state != 2) {
+            func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+            angle += scale;
+            HuPrcVSleep();
+        }
+    }
+
+    MBModelKill(model);
+    omDelPrcObj(0);
+}
+
+void func_801156E8_w02(void) {
+    s32 sp18[4];
+    f32 sp28[2];
+    s32 sp30;
+    s32 sp34;
+    f32 sp38;
+    f32 sp3C;
+    s32 sp40;
+    Process *temp_v0_4;
+    f32 temp_f20;
+    f32 var_f20;
+    s32 temp_s0_3;
+    s32 temp_s4;
+    s32 temp_s7;
+    void *temp_s1_2;
+    s32 var_s1;
+    s32 var_v0;
+    s32 var_v1;
+    void *temp_v0;
+    Object *temp_v0_3;
+    s32 i;
+    s32 j;
+    GW_SYSTEM *system = &GwSystem;
+    s32 temp;
+    s16 grp;
+
+    temp_s4 = HuSprGrpCreate(1, 0);
+    temp_v0 = DataRead(D_8010197C_shared_board[18]);
+    temp_s7 = func_80055810_main(temp_v0);
+    DataClose(temp_v0);
+    func_80055024_main(temp_s4, 0, temp_s7, 0);
+    HuSprPriSet(temp_s4, 0, 0x4776U);
+    HuSprAttrSet(temp_s4, 0, 0x1000U);
+    for (i = 0; i < 4; i++) {
+        D_8011ECC0_w02[i] = HuSprGrpCreate(1, 0);
+        temp_v0 = DataRead((i + 0x1BB) | 0x130000);
+        sp18[i] = func_80055810_main(temp_v0);
+        DataClose(temp_v0);
+        func_80055024_main(D_8011ECC0_w02[i], 0, sp18[i], 0);
+        HuSprPriSet(D_8011ECC0_w02[i], 0, 0x4780U);
+        HuSprAttrSet(D_8011ECC0_w02[i], 0, 0x980CU);
+        func_80055458_main(D_8011ECC0_w02[i], 0, 0U);
+        func_80055420_main(D_8011ECC0_w02[i], 0, 0xFF, 0xFF, 0);
+    }
+    temp_v0_3 = MBModelCreate(0x46, NULL);
+    D_8011ECD0_w02 = temp_v0_3;
+    func_8001C258_main(temp_v0_3->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(temp_v0_3->omObj1->model[0], 0x1800);
+    func_8001C448_main(temp_v0_3->omObj1->model[0]);
+    grp = temp_s4;
+    Hu3DModelScaleSet(temp_v0_3->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    HuVecCopy3F(&temp_v0_3->coords, &MBPlayerGet(CUR_PLAYER)->player_obj->coords);
+    MBModelTempAllocFree(temp_v0_3);
+    MBModelDispOff(temp_v0_3);
+    HuSprAttrSet(mbItemCursorGrpId, 0, 0x8000U);
+    MBStatusItemTPLvlSet(system->current_player_index, MBItemSelNoGet(), 0);
+    MBStatusItemPosGet(system->current_player_index, MBItemSelNoGet(), &sp30, &sp34);
+    func_80054904_main(grp, 0, sp30, sp34);
+    sp28[0] = 160.0f;
+    sp28[1] = 76.0f;
+    HuAudFXPlay(0x145);
+    func_80114FF4_w02(temp_s4, 0x1E, sp28);
+    GwPlayer[system->current_player_index].itemNo[MBItemSelNoGet()] = -1;
+    MBItemRemoveEmpty(system->current_player_index);
+    MBStatusShrink(CUR_PLAYER);
+    MBStatusItemDispSetAll(0);
+    MBStatusGrow(CUR_PLAYER);
+    HuPrcSleep(0x1E);
+    sp28[0] = 203.0f;
+    sp28[1] = 44.0f;
+    func_80114FF4_w02(temp_s4, 0xA, sp28);
+    temp_v0_4 = omAddPrcObj(func_8011512C_w02, 0x4002U, 0, 0);
+    temp_v0_4->user_data = NULL;
+    HuPrcChildLink(HuPrcCurrentGet(), temp_v0_4);
+    sp28[0] -= 76.0f;
+    HuAudFXPlay(0x14D);
+    func_80114FF4_w02(temp_s4, 0xA, sp28);
+    HuPrcChildWait();
+    HuPrcSleep(0xA);
+    temp_v0_4 = omAddPrcObj(func_8011512C_w02, 0x4002U, 0, 0);
+    temp_v0_4->user_data = (void *)1;
+    HuPrcChildLink(HuPrcCurrentGet(), temp_v0_4);
+    sp28[1] += 64.0f;
+    HuAudFXPlay(0x14D);
+    func_80114FF4_w02(temp_s4, 0xA, sp28);
+    HuPrcChildWait();
+    HuPrcSleep(0xA);
+    HuAudFXPlay(0x14E);
+    MBStatusSprPosGet(grp, 0, &sp38, &sp3C);
+    for (var_f20 = 0.0f, var_s1 = 0; var_f20 < 90.0f; var_f20 += 3.6f) {
+        func_80054904_main(temp_s4, 0, ((cosdf((2.0f * var_f20) + 270.0f) * 80.0f) + sp38), (((1.0f - cosdf(var_f20)) * 90.0f) + sp3C));
+        if (!(var_f20 > 54.0f)) {
+            var_v1 = 0;
+        } else {
+            var_v1 = 1;
+        }
+        temp = var_v1 != 0;
+        if (temp && var_s1 == 0) {
+            var_s1 = 1;
+            temp_v0_4 = omAddPrcObj(func_8011512C_w02, 0x4002U, 0, 0);
+            temp_v0_4->user_data = (void *)2;
+            HuPrcChildLink(HuPrcCurrentGet(), temp_v0_4);
+        }
+        HuPrcVSleep();
+    }
+
+    temp_s0_3 = (s16)(s32)((cosdf(450.0f) * 80.0f) + sp38);
+    func_80054904_main(temp_s4, 0, temp_s0_3, (((1.0f - cosdf(90.0f)) * 90.0f) + sp3C));
+
+    for (j = 255; j > 0; j -= 0x19, HuPrcVSleep()) {
+        func_80055458_main(temp_s4, 0, j);
+    }
+
+    HuSprGrpKill(temp_s4);
+    HuSprKill(temp_s7);
+    HuPrcChildWait();
+
+    for (i = 0; i < 3; i++) {
+        HuSprAttrSet(D_8011ECC0_w02[i], 0, 0x8000);
+    }
+
+    HuSprAttrReset(D_8011ECC0_w02[3], 0, 0x8000U);
+    func_80055458_main(D_8011ECC0_w02[3], 0, 0xFFU);
+    func_80054904_main(D_8011ECC0_w02[3], 0, 0xA0, 0x78);
+    HuPrcChildLink(HuPrcCurrentGet(), omAddPrcObj(func_8011529C_w02, 0x4002U, 0, 0));
+    sp40 = 0;
+    omAddPrcObj(func_80115464_w02, 0x4002U, 0, 0)->user_data = &sp40;
+    HuPrcChildWait();
+    HuAudFXPlay(0x14F);
+    temp_s1_2 = MBPlayerVibrateObjCreate(-1, 4, 5);
+
+    for (i = 0; i <= 2880; i += 50) {
+        temp_f20 = (sindf(i) / 2.0f) + 1.0f;
+        HuSprScaleSet(D_8011ECC0_w02[3], 0, temp_f20, (sindf(i) / 3.0f) + 1.0f);
+        if (i >= (2880 / 2 + 1)) {
+            sp40 = 1;
+        }
+        HuPrcVSleep();
+    }
+
+    HuAudFXPlay(0x129);
+    WipeColorSet(0xFF, 0xFF, 0xFF);
+    WipeCreateOut(0xB, 0x32);
+    MBPlayerVibrateObjKill(temp_s1_2);
+
+    for (var_f20 = 0.0f; WipeStatGet() != 0; var_f20 += 0.1f) {
+        HuSprScaleSet(D_8011ECC0_w02[3], 0, var_f20, var_f20);
+        HuPrcVSleep();
+    }
+
+    while (WipeStatGet() != 0) {
+        HuPrcVSleep();
+    }
+
+    sp40 = 2;
+    for (i = 0; i < 4; i++) {
+        HuSprGrpKill(D_8011ECC0_w02[i]);
+        HuSprKill(sp18[i]);
+    }
+
+    WipeCreateIn(0xB, 0x5A);
+    while (WipeStatGet() != 0) {
+        HuPrcVSleep();
+    }
+
+    MBDlgResultWinExec(0x3A23);
+    GwSystem.wackyWatchUsedState = 2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80115FEC_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801161E4_w02);
+void func_801161E4_w02(s32 arg0) {
+    if (D_8011ECE8_w02[arg0] != NULL) {
+        omDelObj(D_8011ECE8_w02[arg0]);
+        D_8011ECE8_w02[arg0] = NULL;
+    }
+    if (D_8011ECD8_w02[arg0] != NULL) {
+        MBModelKill(D_8011ECD8_w02[arg0]);
+        D_8011ECD8_w02[arg0] = NULL;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011625C_w02);
+void func_8011625C_w02(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801162C0_w02);
+    for (i = 0; i < 4; i++) {
+        if (D_8011ECE8_w02[i] != NULL) {
+            omDelObj(D_8011ECE8_w02[i]);
+            D_8011ECE8_w02[i] = NULL;
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011646C_w02);
+void func_801162C0_w02(omObjData *obj) {
+    GW_PLAYER *player;
+    Object *model;
+    s32 playerNo;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011656C_w02);
+    playerNo = obj->work[0];
+
+    if ((GwSystem.current_player_index == 4) && (obj->work[2] == 0)) {
+        if (obj->work[1] == 0) {
+            obj->work[1] = 0x28;
+            return;
+        }
+        obj->work[1]--;
+        if (obj->work[1] != 0) {
+            return;
+        }
+        obj->work[2] = 1;
+    }
+
+    player = MBPlayerGet(playerNo);
+    model = D_8011ECD8_w02[playerNo];
+    HuVecCopy3F(&model->coords, &player->player_obj->coords);
+    model->velocity.x = player->player_obj->velocity.x + 20.0f;
+    HuVecCopy3F(&model->rot, &player->player_obj->rot);
+    model->coords.x += sindf(obj->rot.x) * obj->trans.x;
+    model->coords.z += cosdf(obj->rot.x) * obj->trans.x;
+
+    obj->rot.x += 5.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+    if (obj->trans.x <= 5.0f) {
+        obj->trans.x += 0.25f;
+    }
+
+    if (player->player_obj->flags & 8) {
+        func_800D9A40_shared_board(model);
+    } else {
+        MBModelDispOff(model);
+    }
+}
+
+void func_8011646C_w02(s32 playerNo, s32 type) {
+    GW_PLAYER *player;
+    Object *obj;
+    s32 modelId;
+
+    player = MBPlayerGet(playerNo);
+
+    if (D_8011ECD8_w02[playerNo] == NULL) {
+        switch (type) {
+            case 0:
+                modelId = 0x3F;
+                break;
+            case 1:
+                modelId = 0x40;
+                break;
+            case 2:
+                modelId = 0x41;
+                break;
+            default:
+                modelId = 0x42;
+                break;
+        }
+
+        obj = MBModelCreate(modelId, NULL);
+        MBModelTempAllocFree(obj);
+        D_8011ECD8_w02[playerNo] = obj;
+        obj->flags |= 2;
+        HuVecCopy3F(&obj->coords, &player->player_obj->coords);
+        obj->velocity.x = 20.0f;
+        MBVecForwardSet(&obj->rot);
+    } else {
+        func_800D9A40_shared_board(D_8011ECD8_w02[playerNo]);
+    }
+}
+
+void func_8011656C_w02(u32 arg0) {
+    omObjData *temp_v0 = omAddObj(0x3FFF, 0, 0, -1, func_801162C0_w02);
+
+    D_8011ECE8_w02[arg0] = temp_v0;
+    temp_v0->work[0] = arg0;
+    D_8011ECE8_w02[arg0]->work[1] = 0;
+    D_8011ECE8_w02[arg0]->work[2] = 0;
+    D_8011ECE8_w02[arg0]->rot.x = MBRand(360.0f);
+    D_8011ECE8_w02[arg0]->trans.x = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80116608_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80116708_w02);
+void func_80116708_w02(void) {
+    GW_SYSTEM *loc = &GwSystem;
+    GW_PLAYER *player = MBPlayerGet(-1);
+    s16 *slowDiceFlags = &loc->slow_dice_flags;
+    f32 scale;
+
+    if ((((*slowDiceFlags >> loc->current_player_index) & 1))) {
+        GWBoardFlagSet(0x10);
+        *slowDiceFlags &= ~(1 << loc->current_player_index);
+        if ((player->rev & 0x20) || ((player->rev & 8) && !(player->rev & 2))) {
+            MBDlgWinExec(-1, 0x4219);
+        } else {
+            MBDlgWinExec(-1, 0x3A07);
+        }
+
+        if (player->rev & 2) {
+            if (D_8011ECD8_w02[loc->current_player_index] != NULL) {
+                for (scale = 1.0f; scale >= 0.0f; scale -= 0.08f) {
+                    HuVecCopyXYZ(&D_8011ECD8_w02[loc->current_player_index]->scale, scale, scale, scale);
+                    HuPrcVSleep();
+                }
+            }
+            func_801161E4_w02(loc->current_player_index);
+        }
+        if (player->rev & 8) {
+            if (D_8011ECD8_w02[loc->current_player_index] != NULL) {
+                for (scale = 1.0f; scale >= 0.0f; scale -= 0.08f) {
+                    HuVecCopyXYZ(&D_8011ECD8_w02[loc->current_player_index]->scale, scale, scale, scale);
+                    HuPrcVSleep();
+                }
+            }
+            func_801161E4_w02(loc->current_player_index);
+        }
+        player->rev &= 0xD5;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80116914_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80116A74_w02);
+void func_80116A74_w02() {
+    void *data;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80116AC4_w02);
+    i = 0x3C;
+    data = HuPrcCurrentGet()->user_data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011703C_w02);
+    while (i != 0) {
+        HuPrcVSleep();
+        i--;
+    }
+
+    MBPlayerVibrateObjKill(data);
+    omDelPrcObj(NULL);
+}
+
+void func_80116AC4_w02(void) {
+    GW_SYSTEM *loc = &GwSystem;
+    GW_PLAYER *player;
+    s32 choice;
+    s16 targetPlayer;
+    UnkVibrateProcess *vib;
+    s16 previousPlayer;
+    f32 scale;
+    f32 hudScale;
+
+    MBDlgWinInsertCreate(-1, 0x5C01, GwPlayer[0].chr + 0x1C00, GwPlayer[1].chr + 0x1C00,
+                         GwPlayer[2].chr + 0x1C00, GwPlayer[3].chr + 0x1C00, 0);
+    choice = func_80109C98_w02(2, D_8011ECFC_w02);
+    MBDlgWinClose();
+    MBDlgWinKill();
+
+    if (choice >= MB_MAX_PLAYERS) {
+        targetPlayer = func_800EF0D8_shared_board(0);
+    } else if (choice < 0) {
+        targetPlayer = func_800EF0D8_shared_board(0);
+    } else {
+        targetPlayer = choice;
+    }
+
+    GwSystem.slow_dice_flags |= 1 << targetPlayer;
+    player = MBPlayerGet(targetPlayer);
+
+    for (scale = 1.0f, hudScale = 1.0f; scale > 0.0f;) {
+        scale -= 0.1f;
+        hudScale += 0.07f;
+        MBStatusItemScaleSet(loc->current_player_index, MBItemSelNoGet(), scale, hudScale);
+        HuPrcVSleep();
+    }
+
+    MBStatusItemTPLvlSet(loc->current_player_index, MBItemSelNoGet(), 0);
+    MBStatusShrink(-1);
+    MBStatusItemDispSetAll(0);
+    MBStatusGrow(-1);
+
+    if (targetPlayer != loc->current_player_index) {
+        WipeCreateOut(0, 0x10);
+        HuPrcSleep(0x10);
+        MBCameraFocusModeSet(2);
+        MBCameraFocusStaticPosSet(&player->player_obj->coords);
+        MBCameraPos3DSet(&player->player_obj->coords);
+        HuPrcVSleep();
+        WipeCreateIn(0, 0x10);
+        D_800A12D8_main = 1;
+        HuPrcSleep(0x10);
+    }
+
+    func_801161E4_w02(targetPlayer);
+    player->rev = (player->rev & 0x99) | 2;
+    func_8011646C_w02(targetPlayer, 0);
+    for (scale = 0.0f; scale <= 1.0f; scale += 0.08f) {
+        HuVecCopyXYZ(&D_8011ECD8_w02[targetPlayer]->scale, scale, scale, scale);
+        HuPrcVSleep();
+    }
+    HuVecCopyXYZ(&D_8011ECD8_w02[targetPlayer]->scale, 1.0f, 1.0f, 1.0f);
+
+    if (targetPlayer == loc->current_player_index) {
+        MBPlayerMotionSet(targetPlayer, 4, 2);
+    } else {
+        MBMotionSet(MBPlayerGet(targetPlayer)->player_obj, 4, 2);
+    }
+    CharFXPlay(0x286, GwPlayer[targetPlayer].chr);
+    func_8011656C_w02(targetPlayer);
+    vib = MBPlayerVibrateObjCreate(targetPlayer, 1, 5);
+    omAddPrcObj(func_80116A74_w02, 0x4002, 0, 0)->user_data = vib;
+    HuPrcSleep(0x14);
+
+    previousPlayer = loc->current_player_index;
+    loc->current_player_index = targetPlayer;
+    if (player->rev & 0x80) {
+        MBDlgWinExec(-1, 0x3A09);
+    }
+    MBDlgWinExec(-1, 0x3A06);
+    loc->current_player_index = previousPlayer;
+    if (targetPlayer == (s8)previousPlayer) {
+        MBPlayerMotionSet(-1, -1, 2);
+    } else {
+        MBMotionSet(MBPlayerGet(targetPlayer)->player_obj, -1, 2);
+        D_800A12D8_main = 0;
+    }
+
+    if (targetPlayer != loc->current_player_index) {
+        WipeCreateOut(0, 0x10);
+        HuPrcSleep(0x10);
+        MBCameraFocusModeSet(1);
+        MBCameraPos3DSet(&MBPlayerGet(-1)->player_obj->coords);
+        HuPrcVSleep();
+        WipeCreateIn(0, 0x10);
+        HuPrcSleep(0x10);
+    }
+
+    if (targetPlayer == loc->current_player_index) {
+        GWBoardFlagSet(0x10);
+        MBDlgWinExec(-1, 0x3A07);
+        for (scale = 1.0f; scale >= 0.0f; scale -= 0.08f) {
+            HuVecCopyXYZ(&D_8011ECD8_w02[targetPlayer]->scale, scale, scale, scale);
+            HuPrcVSleep();
+        }
+        HuVecCopyXYZ(&D_8011ECD8_w02[targetPlayer]->scale, 0.0f, 0.0f, 0.0f);
+        func_801161E4_w02(loc->current_player_index);
+        func_800DCA64_shared_board(GwSystem.current_player_index);
+        MBPlayerVibrate(-1, 2);
+        func_800DC128_shared_board(GwSystem.current_player_index);
+        HuPrcSleep(0xF);
+        GwSystem.slow_dice_flags &= ~(1 << GwSystem.current_player_index);
+        player->rev &= ~2;
+    }
+}
+
+void func_8011703C_w02(void) {
+    GW_SYSTEM *loc = &GwSystem;
+    GW_PLAYER *player = MBPlayerGet(-1);
+    f32 scale;
+
+    if (player->rev & 0x80) {
+        if ((player->rev & 0x40) || ((player->rev & 0x10) && !(player->rev & 4))) {
+            MBDlgWinExec(-1, 0x421C);
+        } else {
+            MBDlgWinExec(-1, 0x3A03);
+        }
+        if (player->rev & 4) {
+            if (D_8011ECD8_w02[loc->current_player_index] != NULL) {
+                for (scale = 1.0f; scale >= 0.0f; scale -= 0.08f) {
+                    HuVecCopyXYZ(&D_8011ECD8_w02[loc->current_player_index]->scale, scale, scale, scale);
+                    HuPrcVSleep();
+                }
+            }
+            func_801161E4_w02(loc->current_player_index);
+        }
+        if (player->rev & 0x10) {
+            if (D_8011ECD8_w02[loc->current_player_index] != NULL) {
+                for (scale = 1.0f; scale >= 0.0f; scale -= 0.08f) {
+                    HuVecCopyXYZ(&D_8011ECD8_w02[loc->current_player_index]->scale, scale, scale, scale);
+                    HuPrcVSleep();
+                }
+            }
+            func_801161E4_w02(loc->current_player_index);
+        }
+        player->rev &= 0xAB;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011720C_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80117344_w02);
+void func_80117344_w02(void) {
+    GW_SYSTEM *loc = &GwSystem;
+    GW_PLAYER *player;
+    s32 choice;
+    s16 targetPlayer;
+    s16 previousPlayer;
+    f32 scale;
+    f32 hudScale;
+    UnkVibrateProcess *vib;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801177C8_w02);
+    MBDlgWinInsertCreate(-1, 0x5C01, GwPlayer[0].chr + 0x1C00, GwPlayer[1].chr + 0x1C00,
+                         GwPlayer[2].chr + 0x1C00, GwPlayer[3].chr + 0x1C00, 0);
+    choice = func_80109C98_w02(2, D_8011ECF8_w02);
+    MBDlgWinClose();
+    MBDlgWinKill();
+
+    if (choice >= MB_MAX_PLAYERS) {
+        targetPlayer = func_800EF0D8_shared_board(0);
+    } else if (choice < 0) {
+        targetPlayer = func_800EF0D8_shared_board(0);
+    } else {
+        targetPlayer = choice;
+    }
+
+    player = MBPlayerGet(targetPlayer);
+    player->rev |= 0x80;
+
+    for (scale = 1.0f, hudScale = 1.0f; scale > 0.0f;) {
+        scale -= 0.1f;
+        hudScale += 0.07f;
+        MBStatusItemScaleSet(loc->current_player_index, MBItemSelNoGet(), scale, hudScale);
+        HuPrcVSleep();
+    }
+    MBStatusItemTPLvlSet(loc->current_player_index, MBItemSelNoGet(), 0);
+
+    if (targetPlayer != loc->current_player_index) {
+        WipeCreateOut(0, 0x10);
+        HuPrcSleep(0x10);
+        MBCameraFocusModeSet(2);
+        MBCameraFocusStaticPosSet(&player->player_obj->coords);
+        MBCameraPos3DSet(&player->player_obj->coords);
+        HuPrcVSleep();
+        WipeCreateIn(0, 0x10);
+        D_800A12D8_main = 1;
+        HuPrcSleep(0x10);
+    }
+
+    func_801161E4_w02(targetPlayer);
+    player->rev = (player->rev & 0x99) | 4;
+    MBPlayerVibrate(targetPlayer, 3);
+    func_8011646C_w02(targetPlayer, 1);
+    for (scale = 0.0f; scale <= 1.0f; scale += 0.08f) {
+        HuVecCopyXYZ(&D_8011ECD8_w02[targetPlayer]->scale, scale, scale, scale);
+        HuPrcVSleep();
+    }
+    HuVecCopyXYZ(&D_8011ECD8_w02[targetPlayer]->scale, 1.0f, 1.0f, 1.0f);
+
+    if (targetPlayer == loc->current_player_index) {
+        MBPlayerMotionSet(targetPlayer, 4, 2);
+    } else {
+        MBMotionSet(MBPlayerGet(targetPlayer)->player_obj, 4, 2);
+    }
+    CharFXPlay(0x286, GwPlayer[targetPlayer].chr);
+    vib = MBPlayerVibrateObjCreate(targetPlayer, 1, 5);
+    func_8011656C_w02(targetPlayer);
+    omAddPrcObj(func_80116A74_w02, 0x4002, 0, 0)->user_data = vib;
+    HuPrcSleep(0x14);
+
+    previousPlayer = loc->current_player_index;
+    loc->current_player_index = targetPlayer;
+    if (((previousPlayer == targetPlayer) && (func_800DEB2C_shared_board(previousPlayer) == 3)) ||
+        ((GwSystem.slow_dice_flags >> targetPlayer) & 1)) {
+        MBDlgWinExec(-1, 0x3A05);
+    }
+    MBDlgWinExec(-1, 0x3A02);
+    loc->current_player_index = previousPlayer;
+    if (targetPlayer == (s8)previousPlayer) {
+        MBPlayerMotionSet(-1, -1, 2);
+    } else {
+        MBMotionSet(MBPlayerGet(targetPlayer)->player_obj, -1, 2);
+        D_800A12D8_main = 0;
+    }
+
+    if (targetPlayer != loc->current_player_index) {
+        WipeCreateOut(0, 0x10);
+        HuPrcSleep(0x10);
+        MBCameraFocusModeSet(1);
+        MBCameraPos3DSet(&MBPlayerGet(-1)->player_obj->coords);
+        HuPrcVSleep();
+        WipeCreateIn(0, 0x10);
+        HuPrcSleep(0x10);
+    }
+
+    if (targetPlayer == loc->current_player_index) {
+        func_8011703C_w02();
+    }
+}
+
+void func_801177C8_w02(void) {
+    char playerNames[4][16];
+    u8 choices[16];
+    Object *chest;
+    Process *process;
+    GW_SYSTEM *system = &GwSystem;
+    s32 targetPlayer = 0;
+    s32 itemSlot;
+    s32 i;
+    f32 angle;
+    u32 *motion;
+
+    func_8010F9BC_w02();
+    chest = MBModelCreate(0x21, NULL);
+    Hu3DModelScaleSet(chest->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    HuVecCopy3F(&chest->coords, &MBPlayerGet(-1)->player_obj->coords);
+    func_8001C814_main(chest->omObj1->model[0], 2, 1);
+    chest->velocity.x = 100.0f;
+    HuAudFXPlay(0x142);
+    while (chest->velocity.x > 30.0f) {
+        chest->velocity.x -= 1.0f;
+        HuPrcVSleep();
+    }
+
+    if (targetPlayer != 0) {
+        for (i = 0; i < 1081; i += 30) {
+            angle = sindf((f32)i) / 2.0f + 1.0f;
+            HuVecCopyXYZ(&chest->scale, angle, sindf((f32)i) / 2.0f + 1.0f,
+                         sindf((f32)i) / 2.0f + 1.0f);
+            HuPrcVSleep();
+        }
+    }
+
+    HuAudFXPlay(0x149);
+    func_8001C814_main(chest->omObj1->model[0], 1, 0);
+    HuPrcSleep(20);
+
+    for (i = 0; i < 4; i++) {
+        if (GwSystem.current_player_index == i) {
+            playerNames[i][0] = 1;
+            choices[i] = 0;
+        } else {
+            playerNames[i][0] = 8;
+            choices[i] = 1;
+        }
+        func_800E2260_shared_board(i, &playerNames[i][1]);
+    }
+    choices[4] = 1;
+    choices[5] = 1;
+    MBDlgWinInsertCreate(-1, 0x5C01, (s32)playerNames[0], (s32)playerNames[1], (s32)playerNames[2],
+                         (s32)playerNames[3], 0);
+    targetPlayer = func_80112ECC_w02(choices, 0);
+    MBDlgWinClose();
+    MBDlgWinKill();
+    if (targetPlayer == 4) {
+        targetPlayer = func_800EF0D8_shared_board(1);
+    }
+
+    if (GwPlayer[targetPlayer].itemNo[0] == -1) {
+        MBPlayerMotionSet(-1, 3, 0);
+        func_8004ACE0_main(0x286, system->current_player_index);
+        HuPrcSleep(60);
+        func_800E2260_shared_board(targetPlayer, playerNames[0]);
+        MBWinInsertOpen(0x3A0F, playerNames[0], 0, 0, 0, 0);
+        func_800EC3C0_shared_board(system->current_player_index);
+        func_800EC3E4_shared_board();
+        func_800F2388_shared_board(-1, -1, 0, 10, 2);
+        MBModelKill(chest);
+        GwPlayer[system->current_player_index].itemNo[MBItemSelNoGet()] = -1;
+        MBItemRemoveEmpty(system->current_player_index);
+        return;
+    }
+
+    itemSlot = MBItemFindEmpty(targetPlayer);
+    if (itemSlot == -1) {
+        itemSlot = 3;
+    }
+    itemSlot = MBRand((f32)itemSlot);
+    GwPlayer[system->current_player_index].itemNo[MBItemSelNoGet()] =
+        GwPlayer[targetPlayer].itemNo[itemSlot];
+    GwPlayer[targetPlayer].itemNo[itemSlot] = -1;
+    MBItemRemoveEmpty(targetPlayer);
+    MBPlayerVibrate((s16)targetPlayer, 3);
+    if (MBItemSelNoGet() == itemSlot) {
+        MBStatusItemTPLvlSet(targetPlayer, MBItemSelNoGet(), 0);
+    }
+    MBStatusItemSprKill(-1);
+    MBStatusItemPosSet(system->current_player_index, MBItemSelNoGet(),
+                       D_8011D770_w02[system->current_player_index].x,
+                       D_8011D770_w02[system->current_player_index].y);
+    MBStatusItemTPLvlSet(system->current_player_index, MBItemSelNoGet(), 0x100);
+    MBStatusItemTPLvlSet(targetPlayer, itemSlot, 0);
+    MBStatusItemPriSet(system->current_player_index, MBItemSelNoGet(), 0x4786);
+    process = HuPrcCurrentGet();
+    HuPrcChildLink(process,
+                   func_8010F6BC_w02(-1,
+                                     D_8011D770_w02[system->current_player_index].x,
+                                     D_8011D770_w02[system->current_player_index].y,
+                                     D_8011D750_w02[system->current_player_index].x,
+                                     D_8011D750_w02[system->current_player_index].y, 5));
+    HuPrcChildWait();
+    func_8004ACE0_main(0x274, system->current_player_index);
+    MBPlayerMotionLoad(system->current_player_index, 5, 0x31);
+    MBPlayerMotionSet(-1, 5, 0);
+    HuPrcSleep(50);
+    func_800F2388_shared_board(system->current_player_index, -1, 0, 10, 2);
+    HuPrcSleep(11);
+    motion = D_80101734_shared_board[0];
+    for (i = 6; i != 0; i--) {
+        motion++;
+    }
+    MBPlayerMotionLoad(system->current_player_index, 5, ((u16 *)motion)[1]);
+    MBModelKill(chest);
+    MBDlgWinInsertCreate(-1, 0x3A0D, GwPlayer[targetPlayer].chr + 0x1C00,
+                         GwPlayer[system->current_player_index].chr + 0x1C00, 0, 0, 0);
+    MBDlgWinClose();
+    MBDlgWinKill();
+    func_8010FB8C_w02();
+}
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EB20_w02);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EB34_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80117E70_w02);
 
@@ -465,7 +3822,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80118480_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119244_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119360_w02);
+void func_80119360_w02(void) {
+    s32 i;
+
+    if (D_8011D958_w02 != 0) {
+        for (i = 0; i < D_8011D95C_w02; i++) {
+            func_8011946C_w02(D_8011ED00_w02);
+        }
+    }
+}
 
 void func_801193C0_w02(void) {
     D_8011D958_w02 = 1;
@@ -482,31 +3847,229 @@ void func_801193DC_w02(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119408_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119438_w02);
+void func_80119438_w02(s16 model, s32 a, s32 b, s32 c) {
+    W02ModelWork *work = (W02ModelWork *)HmfModelData[model].unkBC;
+
+    work->unk1C = a;
+    work->unk20 = b;
+    work->unk24 = c;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011946C_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119680_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801199EC_w02);
+void func_801199EC_w02(void) {
+    void *data;
+    s32 spriteId;
+    s32 grp;
+    s32 count;
+    s32 wrapped;
+    s32 fading;
+    s32 mask;
+    s32 clampedAlpha;
+    s32 alpha;
+    f32 angle;
+    f32 speed;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119D84_w02);
+    data = DataRead(0x1300F7);
+    spriteId = func_80055810_main(data);
+    DataClose(data);
+    grp = HuSprGrpCreate(1, 5);
+    func_80055024_main(grp, 0, spriteId, 0);
+    HuSprAttrReset(grp, 0, 0xFFFF);
+    HuSprAttrSet(grp, 0, 0x1008);
+    HuSprPriSet(grp, 0, 0x1000);
+    func_80054904_main(grp, 0, 0xA0, 0x5A);
+
+    angle = 0.0f;
+    speed = 30.0f;
+    count = 0;
+    wrapped = 0;
+
+    while (1) {
+        if (angle >= 90.0f && wrapped == 0) {
+            wrapped = 1;
+            count++;
+        }
+        if (angle >= 360.0f) {
+            wrapped = 0;
+            angle -= 360.0f;
+        }
+        if (angle >= 180.0f && angle <= 360.0f) {
+            HuSprAttrSet(grp, 0, 2);
+        } else {
+            HuSprAttrReset(grp, 0, 2);
+        }
+        HuSprScaleSet(grp, 0, 1.0f, sindf(angle >= 180.0f ? angle - 180.0f : angle));
+        if (count >= 2) {
+            break;
+        }
+        HuPrcVSleep();
+        angle += speed;
+    }
+
+    HuSprAttrReset(grp, 0, 2);
+    HuSprScaleSet(grp, 0, 1.0f, 1.0f);
+    HuPrcSleep(20);
+
+    angle = 90.0f;
+    count = 0;
+    fading = 0;
+    wrapped = 0;
+    alpha = 255;
+
+    while (1) {
+        if (angle >= 360.0f && wrapped == 0) {
+            wrapped = 1;
+            count++;
+        }
+        if (angle >= 360.0f) {
+            wrapped = 0;
+            angle -= 360.0f;
+        }
+        if (fading == 0 && count != 0) {
+            if (angle >= 90.0f && angle < 180.0f) {
+                fading = 1;
+            }
+        }
+        if (fading != 0) {
+            alpha -= 21;
+            mask = -(alpha > 0);
+            clampedAlpha = mask & alpha;
+            alpha = clampedAlpha;
+        }
+        func_80055458_main(grp, 0, alpha);
+        if (count >= 2) {
+            break;
+        }
+        HuPrcVSleep();
+        angle += speed;
+    }
+
+    HuSprScaleSet(grp, 0, 1.0f, 0.0f);
+    HuSprGrpKill(grp);
+    HuSprKill(spriteId);
+    omDelPrcObj(NULL);
+}
+
+void func_80119D84_w02(void) {
+    omAddPrcObj(func_801199EC_w02, 4096, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119DB0_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B038_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B8A0_w02);
+void func_8011B8A0_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+    s16 masu = MBMasuLinkMasuIdGet(player->clink, player->cidx);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B934_w02);
+    HuPrcSleep(8);
+    if (masu < 0x56) {
+        if (masu >= 0x50) {
+            func_80119DB0_w02();
+        } else {
+            func_8011B038_w02(masu);
+        }
+    } else {
+        func_8011B038_w02(masu);
+    }
+    omDelPrcObj(NULL);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B988_w02);
+void func_8011B934_w02() {
+    Hu3DCamInit(2);
+    CameraScissorSet(1, &D_8011DADC_w02);
+    func_80107830_w02();
+    MBStart(2);
+    omAddPrcObj(func_80106120_w02, 0x1005, 0x1000, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011BA58_w02);
+s32 func_8011B988_w02(void) {
+    s32 i;
+    DecisionTreeNonLeafNode *data;
+    GW_SYSTEM *loc = &GwSystem;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011BB30_w02);
+    data = D_8011E338_w02[loc->star_spawn_indices[loc->current_star_spawn]];
+    func_800DA778_shared_board(loc->current_player_index);
+    if (MBComTreeExec(D_8011E254_w02) == 0) {
+        return loc->current_player_index;
+    }
+    for (i = 0; i < 4; i++) {
+        if (i != loc->current_player_index) {
+            func_800DA778_shared_board(i);
+            if (MBComTreeExec(data) == 0) {
+                return i;
+            }
+        }
+    }
+    MBRand(4.0f);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011BB84_w02);
+s32 func_8011BA58_w02(void) {
+    s32 i;
+    DecisionTreeNonLeafNode *data1;
+    DecisionTreeNonLeafNode *data2;
+    GW_SYSTEM *loc = &GwSystem;
+
+    data1 = D_8011E73C_w02[loc->star_spawn_indices[loc->current_star_spawn]];
+    data2 = D_8011E75C_w02[loc->star_spawn_indices[loc->current_star_spawn]];
+    func_800DA778_shared_board(loc->current_player_index);
+    if (MBComTreeExec(data1) == 0) {
+        return loc->current_player_index;
+    }
+    for (i = 0; i < 4; i++) {
+        if (i != loc->current_player_index) {
+            func_800DA778_shared_board(i);
+            if (MBComTreeExec(data2) == 0) {
+                return i;
+            }
+        }
+    }
+    MBRand(4.0f);
+}
+
+s32 func_8011BB30_w02() {
+    s32 temp_s0;
+    s32 phi_v1;
+    GW_SYSTEM *loc;
+    loc = &GwSystem;
+
+    temp_s0 = loc->total_turns - loc->current_turn + 1;
+
+    phi_v1 = MBItemFindEmpty(-1);
+    if (phi_v1 == -1) {
+        phi_v1 = 3;
+    }
+
+    return (phi_v1 < temp_s0) ? 0 : 1;
+}
+
+s32 func_8011BB84_w02(s32 arg0, s32 arg1) {
+    s32 result = 1;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        s32 j;
+
+        if (i == GwSystem.current_player_index) {
+            continue;
+        }
+        for (j = 0; j < 3; j++) {
+            if (GwPlayer[i].itemNo[j] == ITEM_PLUNDER_CHEST || GwPlayer[i].itemNo[j] == ITEM_BARTER_BOX) {
+                break;
+            }
+        }
+        if (j < 3) {
+            break;
+        }
+    }
+    if (i < 4) {
+        result &= -!MBRandCheck100((s8)(arg0 + arg1 * GwPlayer[i].cpu_difficulty));
+    }
+    return result;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EB68_w02);
 
@@ -514,4 +4077,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011BC6C_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011C274_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011C5D8_w02);
+s32 func_8011C5D8_w02(void) {
+    if (D_8011E914_w02 != 0) {
+        D_8011E914_w02 = 0;
+        return 2;
+    }
+    return MBComTreeExec(D_8011EA68_w02[D_8011D594_w02]) + 1;
+}

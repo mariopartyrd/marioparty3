@@ -2,6 +2,17 @@
 
 void func_80107DFC_selmenu(omObjData *);
 
+typedef struct SelmenuSe {
+    /* 0x00 */ s16 seNo;
+    /* 0x02 */ s8 unk02;
+    /* 0x03 */ s8 pitch;
+} SelmenuSe;
+extern SelmenuSe D_80109740_selmenu[];
+
+extern GW_PLAYER D_8010A098_selmenu[];
+
+extern s32 fontcolor;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_801059A0_selmenu);
 
 void func_80105F30_selmenu(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
@@ -31,17 +42,38 @@ void func_80107DEC_selmenu(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80107DFC_selmenu);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_801087C8_selmenu);
+void func_801087C8_selmenu(u16 index) {
+    func_8004AAD0_main(HuAudFXPlay(D_80109740_selmenu[index].seNo), D_80109740_selmenu[index].pitch);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108814_selmenu);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108890_selmenu);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_801089C0_selmenu);
+void func_801089C0_selmenu(u16 x, u16 y, char *str, u16 color, u16 shadow) {
+    fontcolor = shadow;
+    print8(x + 1, y + 1, str);
+    fontcolor = color;
+    print8(x, y, str);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108A40_selmenu);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108AB4_selmenu);
+void func_80108AB4_selmenu(void) {
+    GW_PLAYER *src;
+    GW_PLAYER *dst;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        src = &D_8010A098_selmenu[i];
+        dst = &GwPlayer[i];
+        dst->stat = src->stat;
+        dst->group = src->group;
+        dst->pad = src->pad;
+        dst->cpu_difficulty = src->cpu_difficulty;
+        dst->coin = src->coin;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108B1C_selmenu);
 

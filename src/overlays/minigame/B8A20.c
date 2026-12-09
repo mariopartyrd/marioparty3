@@ -1,10 +1,11 @@
 #include "common.h"
+#include "overlays/minigame.h"
 
 extern s32 D_800EB924_minigame;
 extern s16 D_800EB91A_minigame;
 extern s32 D_800EB91C_minigame;
 extern s32 D_800EB920_minigame;
-extern u8 *D_800EBDE0_minigame;
+extern D_80111B50_vine_with_me_Struct *D_800EBDE0_minigame;
 extern s16 D_800EBDE4_minigame;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E5EA0_minigame);
@@ -36,26 +37,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6670_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6968_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E4C_minigame);
+void func_800E6E4C_minigame(s16 arg0) {
+    D_800EBDE0_minigame->unk1C = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E5C_minigame);
+void func_800E6E5C_minigame(s16 arg0) {
+    D_800EBDE0_minigame->unk1E = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E6C_minigame);
+void func_800E6E6C_minigame(s16 arg0) {
+    D_800EBDE0_minigame->unk24 = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E7C_minigame);
+void func_800E6E7C_minigame(s8 arg0) {
+    D_800EBDE0_minigame->unk01 = arg0;
+}
 
 u8 func_800E6E8C_minigame(void) {
-    return *D_800EBDE0_minigame;
+    return D_800EBDE0_minigame->unk00;
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E9C_minigame);
 
 void func_800E6F0C_minigame(s8 arg0) {
-    *D_800EBDE0_minigame = arg0;
+    D_800EBDE0_minigame->unk00 = arg0;
 }
 
 void func_800E6F1C_minigame(void) {
-    *D_800EBDE0_minigame += 1;
+    D_800EBDE0_minigame->unk00 += 1;
 }
 
 void func_800E6F34_minigame(s32 arg0) {

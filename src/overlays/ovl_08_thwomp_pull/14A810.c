@@ -1,5 +1,9 @@
 #include "common.h"
 
+void func_801097AC_thwomp_pull(omObjData *, s32);
+
+void func_8010AF88_thwomp_pull(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_801059A0_thwomp_pull);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_80105D3C_thwomp_pull);
@@ -24,9 +28,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_80107FF4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_801089B4_thwomp_pull);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_8010974C_thwomp_pull);
+void func_8010974C_thwomp_pull(omObjData *obj) {
+    func_801097AC_thwomp_pull(obj, 0);
+    obj->func = func_8010AF88_thwomp_pull;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_80109780_thwomp_pull);
+void func_80109780_thwomp_pull(omObjData *arg0) {
+    func_801097AC_thwomp_pull(arg0, 1);
+    arg0->func = NULL;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F140_thwomp_pull);
 
