@@ -1186,7 +1186,201 @@ Gfx *func_800250D4_main(s16 camera, Gfx *setup, Gfx *init) {
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_800257BC_main);
+typedef struct {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2[4];
+    /* 0x0A */ u8 unkA;
+    /* 0x0C */ HmfData_Unk88_Entry *unkC;
+    /* 0x10 */ HmfData_Unk84_Entry *unk10;
+} UnkHmfPoly; // size: 0x14
+
+typedef struct {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ u8 unk3;
+    /* 0x04 */ s16 unk4[10];
+} UnkHmfPolyInfo; // size: 0x18
+
+extern HmfModelData_Unk64_Unk60_Struct *D_800B19F0_main;
+extern s32 D_800B19F4_main;
+extern s16 D_800D0A44_main;
+extern s16 D_800CDD66_main;
+extern u8 D_800A0AD8_main[];
+extern UnkHmfPoly D_800CD6B0_main[];
+void func_800260F0_main(HmfData *hmf, s32 *flags);
+void func_80029FB4_main(HmfData *hmf, s16 idx);
+
+void func_800257BC_main(HmfData *hmf, s16 idx) {
+    s16 i;
+    s16 count;
+    u16 maxVtx;
+    HmfData_Unk88_Entry *prevMat;
+    HmfData_Unk84_Entry *prevTex;
+    HmfModelData_Unk64_Unk60_Unk54_Struct *node;
+    HmfData_Unk88_Entry *mat;
+    HmfData_Unk84_Entry *tex;
+    s32 flags;
+    s16 hasInfo;
+    s16 lit;
+    s16 prevLit;
+    s16 flush;
+    UnkHmfPoly *poly;
+    s16 n;
+    s16 j;
+    s16 k;
+    s16 *pos;
+    s8 *col;
+    s16 tw;
+    s16 th;
+    s16 s;
+    s16 t;
+    Vtx *v;
+    s16 vi;
+
+    D_800B19F0_main = &hmf->unk60[idx];
+    count = D_800B19F0_main->unk22;
+    D_800D0A44_main = 0;
+    D_800B19F4_main = -1;
+    D_800CDD66_main = D_800CE1CE_main;
+    node = D_800B19F0_main->unk54;
+    prevMat = &hmf->unk88[node->unk30];
+    flags = D_800B19F0_main->unk50 &= ~0x40000;
+    hasInfo = (flags & 0x6020000) == 0x20000;
+    if ((D_800C9940_main & 0x2001) == 0x2001) {
+        func_80029FB4_main(hmf, idx);
+    }
+    prevLit = lit = node->unk00 & 0x80;
+    if (lit) {
+        gSPClearGeometryMode(gMainGfxPos++, G_LIGHTING);
+    } else {
+        gSPSetGeometryMode(gMainGfxPos++, G_LIGHTING);
+    }
+    if (node->unk32 >= 0) {
+        prevTex = &hmf->unk84[node->unk32];
+    } else {
+        prevTex = (HmfData_Unk84_Entry *)-1;
+    }
+    maxVtx = D_800A0AD8_main[(D_800C9940_main & 0x1C00U) >> 10];
+    for (i = 0, flush = 0; i < count; i++) {
+        node = &hmf->unk60[idx].unk54[i];
+        if (node->unk00 < 3) {
+            continue;
+        }
+        mat = &hmf->unk88[node->unk30];
+        if (node->unk32 >= 0) {
+            tex = &hmf->unk84[node->unk32];
+        } else {
+            tex = (HmfData_Unk84_Entry *)-1;
+        }
+        lit = node->unk00 & 0x80;
+        if (D_800CE1CE_main - D_800CDD66_main > maxVtx || prevMat != mat || prevTex != tex || D_800D0A44_main >= 0x30 ||
+            lit != prevLit || flush) {
+            prevMat = mat;
+            prevTex = tex;
+            func_800260F0_main(hmf, &D_800B19F0_main->unk50);
+            if (lit != prevLit) {
+                if (lit) {
+                    gSPClearGeometryMode(gMainGfxPos++, G_LIGHTING);
+                } else {
+                    gSPSetGeometryMode(gMainGfxPos++, G_LIGHTING);
+                }
+                prevLit = lit;
+            }
+            D_800D0A44_main = 0;
+            flush = 0;
+        }
+        poly = &D_800CD6B0_main[D_800D0A44_main];
+        n = poly->unk0 = (u8)(node->unk00 & 0x7F);
+        if (n == 2) {
+            continue;
+        }
+        poly->unkC = mat;
+        poly->unk10 = tex;
+        if (tex != (HmfData_Unk84_Entry *)-1) {
+            tw = tex->unkC->unk_24 << 5;
+            th = tex->unkC->unk_26 << 5;
+            if (tex->unkC->unk_1F & 1) {
+                flush = 1;
+            }
+        } else {
+            tw = th = 0;
+        }
+        if (hasInfo) {
+            ((UnkHmfPolyInfo *)hmf->unkB0)[(s16)D_800D5562_main].unk0 = n;
+            ((UnkHmfPolyInfo *)hmf->unkB0)[(s16)D_800D5562_main].unk1 = node->unk01;
+            ((UnkHmfPolyInfo *)hmf->unkB0)[(s16)D_800D5562_main].unk2 = node->unk02;
+            ((UnkHmfPolyInfo *)hmf->unkB0)[(s16)D_800D5562_main].unk3 = node->unk03;
+        }
+        for (j = 0; j < n; j++) {
+            k = node->unk04[j];
+            pos = (s16 *)hmf->unk50 + k * 3;
+            if (lit) {
+                col = (s8 *)&hmf->unk88[node->unk2C[j]].unk05;
+            } else {
+                col = (s8 *)hmf->unk54 + k * 3;
+            }
+            s = node->unk0C[j] * tw;
+            t = node->unk1C[j] * th;
+            vi = D_800CE1CE_main;
+            v = &((Vtx *)D_800D5308_main)[vi - 1];
+            if (flags & 0x20000) {
+                if (hasInfo) {
+                    ((UnkHmfPolyInfo *)hmf->unkB0)[(s16)D_800D5562_main].unk4[j] = vi;
+                }
+                vi = D_800CDD66_main;
+            } else {
+                for (vi = D_800CE1CE_main - 1; vi >= D_800CDD66_main; vi--, v--) {
+                    if (v->n.ob[0] == pos[0] && v->n.ob[1] == pos[1] && v->n.ob[2] == pos[2] && v->n.n[0] == col[0] &&
+                        v->n.n[1] == col[1] && v->n.n[2] == col[2] && v->n.tc[0] == s && v->n.tc[1] == t) {
+                        break;
+                    }
+                }
+            }
+            if (vi <= D_800CDD66_main) {
+                v = (Vtx *)D_800D5308_main + D_800CE1CE_main;
+                v->n.ob[0] = pos[0];
+                v->n.ob[1] = pos[1];
+                v->n.ob[2] = pos[2];
+                v->n.n[0] = col[0];
+                v->n.n[1] = col[1];
+                v->n.n[2] = col[2];
+                v->n.tc[0] = s;
+                v->n.tc[1] = t;
+                v->n.a = 0xFF;
+                poly->unk2[j] = D_800CE1CE_main - D_800CDD66_main;
+                poly->unkA = lit;
+                if (hmf->unk5C != NULL) {
+                    hmf->unk5C[k] = D_800CE1CE_main;
+                }
+                D_800CE1CE_main++;
+            } else {
+                poly->unk2[j] = vi - D_800CDD66_main;
+                if (hmf->unk5C != NULL) {
+                    hmf->unk5C[k] = vi;
+                }
+            }
+        }
+        if (hasInfo) {
+            D_800D5562_main++;
+        }
+        D_800D0A44_main++;
+    }
+    if (D_800CE1CE_main != D_800CDD66_main) {
+        if (lit != prevLit) {
+            if (lit) {
+                gSPClearGeometryMode(gMainGfxPos++, G_LIGHTING);
+            } else {
+                gSPSetGeometryMode(gMainGfxPos++, G_LIGHTING);
+            }
+        }
+        func_800260F0_main(hmf, &D_800B19F0_main->unk50);
+        if (lit) {
+            gSPSetGeometryMode(gMainGfxPos++, G_LIGHTING);
+        }
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_800260F0_main);
 

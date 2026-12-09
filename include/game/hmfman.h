@@ -14,10 +14,15 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ u8 unk00;
-    /* 0x01 */ char unk01[3];
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ u8 unk02;
+    /* 0x03 */ u8 unk03;
     /* 0x04 */ u16 unk04[4];
     /* 0x0C */ f32 unk0C[4];
-    /* 0x1C */ f32 unk1C[6];
+    /* 0x1C */ f32 unk1C[4];
+    /* 0x2C */ u8 unk2C[4];
+    /* 0x30 */ s16 unk30;
+    /* 0x32 */ s16 unk32;
 } HmfModelData_Unk64_Unk60_Unk54_Struct; // size: 0x34
 
 typedef struct {
@@ -70,7 +75,8 @@ typedef struct {
     /* 0x1F */ u8 unk_1F;
     /* 0x20 */ char unk_20[2];
     /* 0x22 */ u16 unk_22;
-    /* 0x24 */ char unk_24[4];
+    /* 0x24 */ u16 unk_24;
+    /* 0x26 */ u16 unk_26;
     /* 0x28 */ void *unk_28;
     /* 0x2C */ s32 unk_2C;
     /* 0x30 */ s32 unk_30;
@@ -158,7 +164,8 @@ typedef struct {
     /* 0x40 */ void* unk40;
     /* 0x44 */ Vtx* unk44[3];
     /* 0x50 */ void* unk50;
-    /* 0x54 */ char unk54[8];
+    /* 0x54 */ void *unk54;
+    /* 0x58 */ char unk58[4];
     /* 0x5C */ u16 *unk5C;
     /* 0x60 */ HmfModelData_Unk64_Unk60_Struct* unk60;
     /* 0x64 */ s16 unk64;
