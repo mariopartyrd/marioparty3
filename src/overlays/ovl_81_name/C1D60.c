@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 extern u8 D_80105555_name_81;
 
 extern u8 D_80105555_name_81;
@@ -271,7 +272,37 @@ void func_800DAB1C_name_81(void) {
     D_80105555_name_81 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DABE0_name_81);
+void func_800DABE0_name_81(s32 arg0) {
+    UnkDiceRelated *entry;
+    void *data;
+    s32 i;
+
+    entry = &D_800CDBD0_main[arg0];
+
+    if ((arg0 != 0) && (D_800CDBD0_main[0].unk_14 != -1)) {
+        entry->unk_14 = D_800CDBD0_main[0].unk_14;
+        D_800CDBD0_main[0].unk_0C++;
+    } else {
+        data = DataRead(0x13020D);
+        entry->unk_14 = func_80055810_main(data);
+        entry->unk_0C = 1;
+        DataClose(data);
+    }
+
+    entry->sprites[entry->rollValueIdx] = HuSprGrpCreate(2, 5);
+
+    for (i = 0; i < 2; i++) {
+        func_80055024_main(entry->sprites[entry->rollValueIdx], i, entry->unk_14, 0);
+        HuSprPriSet(entry->sprites[entry->rollValueIdx], i, 0x4000);
+        HuSprAttrSet(entry->sprites[entry->rollValueIdx], i, 0x9000);
+        func_800550B4_main(entry->sprites[entry->rollValueIdx], i, 0.0f);
+        HuSprScaleSet(entry->sprites[entry->rollValueIdx], i, 0.0f, 0.0f);
+        func_80055140_main(entry->sprites[entry->rollValueIdx], i, 0, 0);
+        func_800550F4_main(entry->sprites[entry->rollValueIdx], i, 1);
+    }
+
+    entry->unk_0B = 1;
+}
 
 void func_800DADA0_name_81(s32 arg0) {
     UnkDiceRelated *entry;
