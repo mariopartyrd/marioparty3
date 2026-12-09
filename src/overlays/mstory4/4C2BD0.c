@@ -1,4 +1,5 @@
 #include "common.h"
+
 f32 func_80018ACC_main(f32 *, f32 *, f32);
 
 typedef struct SplinePath {
@@ -613,11 +614,200 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111CEC_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111D0C_mstory4);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111D2C_mstory4);
+typedef struct MStory4Motion {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ Vec scale;
+    /* 0x28 */ char unk28[0x18];
+    /* 0x40 */ Vec scale2;
+} MStory4Motion;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111D38_mstory4);
+MStory4Motion *func_8001D33C_main(s16, char *);
+void func_8001EF6C_main(s16, s16, char *);
+void func_8002FD8C_main(s16, s32, char *, s32, s32);
+void func_8002FDCC_main(s16, s32, char *, s32, s32);
+void func_80106B3C_mstory4(s16 model, s16 index, s16 motion);
+void func_80106DA0_mstory4(omObjData *arg0, Vec *arg1, s32 arg2);
+void func_80107480_mstory4(omObjData *arg0, f32 x, f32 y, f32 z, s32 arg4);
+void func_801074AC_mstory4(s16 model);
+void func_801060E8_mstory4(void);
+void func_801060F8_mstory4(s32 arg0);
+s32 func_80106B20_mstory4(void);
+void func_80106C78_mstory4(void);
+void func_80106CA8_mstory4(void);
+void func_80106CCC_mstory4(s32 mesNo);
+void func_80109CCC_mstory4(omObjData *obj);
+void func_80109B5C_mstory4(omObjData *obj);
+void func_80109E3C_mstory4(void);
+void func_80109E68_mstory4(omObjData *obj);
+typedef struct MStory4Cast {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(void);
+    /* 0x08 */ s32 flags;
+    /* 0x0C */ char unk0C[0xC];
+} MStory4Cast; // sizeof 0x18
+extern MStory4Cast D_801121D8_mstory4[];
+extern s16 D_8011228E_mstory4;
+extern s16 D_80112294_mstory4[];
+extern s16 D_8011223A_mstory4;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801086F4_mstory4);
+void func_801086F4_mstory4(omObjData *obj) {
+    static const Vec D_80111D2C_mstory4 = { 0.0f, 0.0f, 0.0f };
+    static const Vec D_80111D38_mstory4 = { 0.0f, 180.0f, 0.0f };
+    static const Vec D_80111D44_mstory4 = { 0.0f, 90.0f, 0.0f };
+    static const Vec D_80111D50_mstory4 = { 0.0f, -90.0f, 0.0f };
+    static const Vec D_80111D5C_mstory4 = { -100.0f, 0.0f, 350.0f };
+    static const Vec D_80111D68_mstory4 = { -100.0f, 0.0f, 150.0f };
+    static const Vec D_80111D74_mstory4 = { 0.0f, 20.0f, 0.0f };
+    static const Vec D_80111D80_mstory4 = { 0.0f, 0.0f, 0.0f };
+    static const Vec D_80111D8C_mstory4 = { 0.0f, -26.565f, 0.0f };
+    omObjData *obj0;
+    omObjData *obj1;
+    s16 model;
+    MStory4Motion *motion;
+    s32 i;
+    f32 scale;
+    f32 frame;
+
+    HuPrcSleep(20);
+    obj0 = D_801121D8_mstory4[0].obj;
+    obj1 = D_801121D8_mstory4[2].obj;
+    model = obj->model[1];
+    HuPrcSleep(50);
+    func_8001C624_main(model, HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_80107480_mstory4(obj, 0.0f, 110.0f, 0.0f, 10);
+    func_8001C624_main(model, HmfModelData[obj->motion[7]].unk02, 0, 10, 0);
+    HuPrcSleep(10);
+    func_8001C258_main(obj->model[3], 0x4000, 0x4000);
+    func_8001EF6C_main(obj->model[3], model, "item_hook");
+    func_8001C258_main(obj->model[3], 4, 0);
+    func_801074AC_mstory4(model);
+    func_8001C624_main(model, HmfModelData[obj->motion[6]].unk02, 0, 10, 0);
+    func_801074AC_mstory4(model);
+    while (!(D_801121D8_mstory4[3].flags & 1)) {
+        HuPrcVSleep();
+    }
+    func_8001C258_main(D_801121D8_mstory4[3].obj->model[1], 4, 4);
+    func_8001C258_main(D_8011228E_mstory4, 4, 4);
+    func_8002FD8C_main(model, HmfModelData[model].unk02, "item_hook", 0x1B, 0x45);
+    func_8002FD8C_main(model, HmfModelData[model].unk02, "item_hook", 0x1B, 0x46);
+    func_8002FD8C_main(model, HmfModelData[model].unk02, "item_hook", 0x1B, 0x47);
+    motion = func_8001D33C_main(model, "item_hook");
+    for (i = 0; i < 10; i++) {
+        scale = sindf(i * 18.0f) * 0.8 + 1.0;
+        motion->scale.x = scale;
+        motion->scale.y = scale;
+        motion->scale.z = scale;
+        motion->scale2.x = scale;
+        motion->scale2.y = scale;
+        motion->scale2.z = scale;
+        HuPrcVSleep();
+    }
+    func_8002FDCC_main(model, HmfModelData[model].unk02, "item_hook", 0x1B, 0x47);
+    func_8002FDCC_main(model, HmfModelData[model].unk02, "item_hook", 0x1B, 0x46);
+    func_8002FDCC_main(model, HmfModelData[model].unk02, "item_hook", 0x1B, 0x45);
+    func_801060F8_mstory4(6);
+    while (func_80106B20_mstory4() == 0) {
+        HuPrcVSleep();
+    }
+    HuPrcSleep(20);
+    func_80106C78_mstory4();
+    func_80106CCC_mstory4(0x5A72);
+    func_80106CA8_mstory4();
+    func_80106B3C_mstory4(obj0->model[1], D_80112248_mstory4, D_80112246_mstory4);
+    D_801121D8_mstory4[0].func = (void (*)(void))func_80109CCC_mstory4;
+    HuPrcSleep(12);
+    func_80106C78_mstory4();
+    func_80106CCC_mstory4(0x5A73);
+    func_80106CA8_mstory4();
+    func_8001C5B4_main(model, obj->motion[6]);
+    func_8001C814_main(model, 4, 4);
+    func_8001C92C_main(model, 2.0f);
+    func_8001C6A8_main(model, D_800CCF58_main[HmfModelData[model].unk02].unk02);
+    do {
+        frame = HmfModelData[model].unk40;
+        HuPrcVSleep();
+    } while (frame > 0.0f);
+    func_8001C5B4_main(model, obj->motion[7]);
+    func_8001C814_main(model, 4, 4);
+    func_8001C6A8_main(model, D_800CCF58_main[HmfModelData[model].unk02].unk02);
+    do {
+        frame = HmfModelData[model].unk40;
+        HuPrcVSleep();
+    } while (frame > 0.0f);
+    func_8001C92C_main(model, 1.0f);
+    func_8001C258_main(obj->model[3], 0x4000, 0);
+    func_8001C258_main(obj->model[3], 4, 4);
+    HuAudSeqFadeOut(20);
+    func_8001C624_main(model, HmfModelData[obj->motion[4]].unk02, 0, 10, 0);
+    func_801072D8_mstory4(obj, (Vec *)&D_80111D2C_mstory4, 10);
+    HuAudSeqPlay(0x72);
+    func_8001C624_main(model, HmfModelData[obj->motion[2]].unk02, 0, 10, 0);
+    func_80017954_main(obj->model[1], 2, GwStory.unk1, D_80112294_mstory4[0]);
+    func_801074AC_mstory4(model);
+    CharFXPlay(0x262, GwStory.unk1);
+    HuPrcSleep(30);
+    HuPrcSleep(60);
+    func_801072D8_mstory4(obj1, (Vec *)&D_80111D8C_mstory4, 3);
+    func_80106DA0_mstory4(obj1, (Vec *)&D_80111D5C_mstory4, 5);
+    func_801072D8_mstory4(obj1, (Vec *)&D_80111D74_mstory4, 3);
+    D_801121D8_mstory4[0].func = (void (*)(void))func_80109B5C_mstory4;
+    HuAudFXPlay(0x219);
+    func_8001C258_main(obj->model[4], 4, 0);
+    func_8001C624_main(model, HmfModelData[obj->motion[5]].unk02, 0, 10, 0);
+    func_80017954_main(obj->model[1], 2, GwStory.unk1, D_80112294_mstory4[1]);
+    func_801072D8_mstory4(obj1, (Vec *)&D_80111D80_mstory4, 3);
+    func_80106DBC_mstory4(obj1, (Vec *)&D_80111D68_mstory4, 10, 0);
+    func_80107480_mstory4(obj0, 0.0f, 225.0f, 0.0f, 10);
+    func_801074AC_mstory4(model);
+    HuAudSeqPlay(0x26);
+    func_801072D8_mstory4(obj, (Vec *)&D_80111D38_mstory4, 10);
+    func_8001C624_main(model, HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    HuAudFXPlay(0x159);
+    func_8001C624_main(obj1->model[1], HmfModelData[obj1->motion[2]].unk02, 0, 10, 2);
+    func_80106C78_mstory4();
+    func_80106CCC_mstory4(0x5A74);
+    func_80106CA8_mstory4();
+    func_8001C624_main(obj1->model[1], HmfModelData[obj1->motion[0]].unk02, 0, 10, 2);
+    HuPrcSleep(50);
+    func_8001C624_main(model, HmfModelData[obj->motion[11]].unk02, 0, 10, 2);
+    func_80106B3C_mstory4(obj0->model[1], D_80112248_mstory4, D_8011223A_mstory4);
+    func_80107480_mstory4(obj0, 0.0f, 225.0f, 0.0f, 10);
+    HuPrcSleep(50);
+    func_80107480_mstory4(obj1, 30.0f, -20.0f, 0.0f, 10);
+    func_8001C624_main(obj1->model[1], HmfModelData[obj1->motion[1]].unk02, 0, 10, 2);
+    func_80106C78_mstory4();
+    func_80106CCC_mstory4(0x5A76);
+    func_80106CA8_mstory4();
+    func_8001C624_main(obj1->model[1], HmfModelData[obj1->motion[0]].unk02, 0, 10, 2);
+    func_80107480_mstory4(obj1, 0.0f, 0.0f, 0.0f, 5);
+    HuPrcSleep(50);
+    HuAudSeqPlay(0x29);
+    HuAudFXPlay(0x159);
+    func_8001C624_main(obj1->model[1], HmfModelData[obj1->motion[3]].unk02, 0, 10, 0);
+    func_80106C78_mstory4();
+    func_80106CCC_mstory4(0x5A77);
+    func_80106CA8_mstory4();
+    func_8001C624_main(obj1->model[1], HmfModelData[obj1->motion[0]].unk02, 0, 10, 2);
+    D_801121D8_mstory4[0].func = func_80109E3C_mstory4;
+    func_8001C624_main(model, HmfModelData[obj->motion[12]].unk02, 0, 10, 0);
+    func_801074AC_mstory4(model);
+    func_8001C624_main(model, HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    func_8001C624_main(obj1->model[1], HmfModelData[obj1->motion[2]].unk02, 0, 10, 2);
+    func_80106C78_mstory4();
+    func_80106CCC_mstory4(0x5A78);
+    func_80106CA8_mstory4();
+    func_8001C624_main(obj1->model[1], HmfModelData[obj1->motion[3]].unk02, 0, 10, 0);
+    func_80107480_mstory4(obj1, 0.0f, 0.0f, 0.0f, 10);
+    func_80106B3C_mstory4(obj0->model[1], D_80112248_mstory4, D_80112246_mstory4);
+    D_801121D8_mstory4[0].func = (void (*)(void))func_80109E68_mstory4;
+    func_80107480_mstory4(obj, 0.0f, 0.0f, 0.0f, 10);
+    func_80017954_main(obj->model[1], 2, GwStory.unk1, D_80112294_mstory4[-1]);
+    func_8001C624_main(model, HmfModelData[obj->motion[3]].unk02, 0, 10, 0);
+    func_801074AC_mstory4(model);
+    HuPrcSleep(30);
+    func_801060E8_mstory4();
+    D_801121D8_mstory4[-1].func = func_80108280_mstory4;
+}
 
 void func_801093B0_mstory4(omObjData *obj) {
     s16 model = obj->model[1];
@@ -638,18 +828,6 @@ void func_801094A8_mstory4(omObjData *arg0) {
     func_801072D8_mstory4(arg0, &D_80111DC4_mstory4, 10);
     D_801121C4_mstory4 = func_80108280_mstory4;
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111D74_mstory4);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111D80_mstory4);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111D8C_mstory4);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111D98_mstory4);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111DA8_mstory4);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111DB0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111DB8_mstory4);
 
