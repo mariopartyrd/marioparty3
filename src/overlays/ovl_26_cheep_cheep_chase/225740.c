@@ -410,7 +410,30 @@ void func_8010DB80_cheep_cheep_chase(void) {
     s32 sp0[4];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DB8C_cheep_cheep_chase);
+s32 func_8010DB8C_cheep_cheep_chase(s32 dir, s32 file, f32 freq, s32 arg4) {
+    AnimModelData *animModel;
+    HmfModel *hmfModel;
+    s16 i;
+
+    animModel = D_8010E394_cheep_cheep_chase;
+    for (i = 0; i < ANIMMDL_MAX; i++, animModel++) {
+        if (!animModel->set) {
+            animModel->modelId = func_8000B108_main((dir << 16) | file, arg4);
+            func_8001C258_main(animModel->modelId, 4, 4);
+            hmfModel = &HmfModelData[animModel->modelId];
+            hmfModel->unk40 = 0.0f;
+            hmfModel->unk44 = 0.0f;
+            if (hmfModel->hmf->unk98 != NULL) {
+                hmfModel->hmf->unk98->unk08 = 0;
+            }
+            animModel->freq = freq;
+            animModel->state = ANIMMDL_STATE_INVISIBLE;
+            animModel->set = TRUE;
+            break;
+        }
+    }
+    return i;
+}
 
 s32 func_8010DC7C_cheep_cheep_chase(s16 animModelId, f32 posX, f32 posY, f32 posZ, f32 rotX, f32 rotY, f32 rotZ, f32 scale, f32 animStart) {
     AnimModelData *animModel;
