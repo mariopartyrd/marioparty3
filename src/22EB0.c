@@ -724,7 +724,83 @@ void func_80024354_main(HmfData *hmf, s32 idx) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_80024814_main);
+typedef struct {
+    /* 0x00 */ char unk00[0x44];
+    /* 0x44 */ Mtx *unk44;
+} UnkHmfDrawArg;
+
+extern s32 D_800C9940_main;
+extern s32 D_800D0440_main;
+void func_8002AFEC_main(s32 arg0, u32 flags, s16 arg2);
+void func_80033694_main(HmfData *hmf);
+void func_800257BC_main(HmfData *hmf, s16 idx);
+
+void func_80024814_main(HmfData *hmf, s16 idx, UnkHmfDrawArg *arg2) {
+    HmfModelData_Unk64_Unk60_Struct *model;
+    HmfData_Unk88_Entry *color;
+    s32 flags = hmf->unk60[idx].unk50;
+
+    if (flags & 0x06000000) {
+        if (D_800C9940_main == 0) {
+            hmf->unk60[idx].unk50 = flags & ~0x06000000;
+            gSPSegment(gMainGfxPos++, 1, osVirtualToPhysical(D_800D5308_main));
+            func_80024814_main(hmf, idx, arg2);
+            hmf->unk60[idx].unk50 = flags;
+        } else {
+            model = &hmf->unk60[idx];
+            func_8002AFEC_main((s32)hmf, model->unk50 & ~0x06000000, idx);
+            gSPSegment(gMainGfxPos++, 1, osVirtualToPhysical(hmf->unk44[D_800D2008_main]));
+            if (model->unk5C) {
+                if (D_800D0440_main != model->unk5C && model->unk5C != -1) {
+                    gSPDisplayList(gMainGfxPos++, *(Gfx **)model->unk64);
+                }
+                D_800D0440_main = model->unk60;
+            } else {
+                D_800D0440_main = 0;
+            }
+            gSPDisplayList(gMainGfxPos++, ((Gfx **)hmf->unk3C)[idx]);
+            func_8002AFEC_main((s32)hmf, model->unk50, idx);
+            gSPMatrix(gMainGfxPos++, osVirtualToPhysical(arg2->unk44), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+            gSPDisplayList(gMainGfxPos++, (*hmf->unkCC)[idx]);
+            return;
+        }
+    }
+    model = &hmf->unk60[idx];
+    func_8002AFEC_main((s32)hmf, model->unk50, idx);
+    if (model->unk50 & 0x40000) {
+        func_80033694_main(hmf);
+    }
+    if (model->unk20 != -1 || (hmf->unk98 != NULL && (hmf->unk88[*(s16 *)model->unk1E].unk09 & 4))) {
+        color = &hmf->unk88[*(s16 *)model->unk1E];
+        gDPSetPrimColor(gMainGfxPos++, 0, 0, color->unk05, color->unk06, color->unk07, model->unk20);
+    }
+    if (D_800C9940_main & 0x10000) {
+        gDPSetEnvColor(gMainGfxPos++, hmf->unk02[4], hmf->unk02[5], hmf->unk02[6], hmf->unk02[7]);
+        gDPSetPrimColor(gMainGfxPos++, 0, 0, hmf->unk02[0], hmf->unk02[1], hmf->unk02[2], hmf->unk02[3]);
+    }
+    if (D_800C9940_main & 1) {
+        if (((Gfx **)hmf->unk3C)[idx] == NULL) {
+            return;
+        }
+        if (model->unk5C) {
+            if (D_800D0440_main != model->unk5C && model->unk5C != -1) {
+                gSPDisplayList(gMainGfxPos++, *(Gfx **)model->unk64);
+            }
+            D_800D0440_main = model->unk60;
+        } else {
+            D_800D0440_main = 0;
+        }
+        gSPSegment(gMainGfxPos++, 1, osVirtualToPhysical(hmf->unk44[D_800D2008_main]));
+        gSPDisplayList(gMainGfxPos++, ((Gfx **)hmf->unk3C)[idx]);
+    } else {
+        gSPSegment(gMainGfxPos++, 1, osVirtualToPhysical(D_800D5308_main));
+        func_800257BC_main(hmf, idx);
+    }
+    if (gMainGfxPos >= D_800D1FF8_main + D_800D5306_main * 8) {
+        osSyncPrintf("GfxMax Over\n");
+    }
+}
+
 
 void func_80024D94_main(s32 arg0, s16 arg1, Mtx *arg2) {
     Mtx sp10;

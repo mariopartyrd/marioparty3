@@ -180,7 +180,7 @@ typedef struct {
     /* 0xC0 */ void* unkC0; // light data only?
     /* 0xC4 */ char unkC4[4];
     /* 0xC8 */ u8 *unkC8;
-    /* 0xCC */ char unkCC[4];
+    /* 0xCC */ Gfx ***unkCC;
     /* 0xD0 */ s32 unkD0;
     /* 0xD4 */ void (*unkD4)(f32 (*)[4], f32, f32, f32);
     /* 0xD8 */ void (*unkD8)(f32 (*)[4], f32, f32, f32);
