@@ -1,11 +1,11 @@
 #include "common.h"
 
-void __rmonWriteWordTo(u32 *addr, u32 val) {
+inline void __rmonWriteWordTo(u32 *addr, u32 val) {
     while (__osSpRawWriteIo((u32)addr, val) != 0) {
     }
 }
 
-u32 __rmonReadWordAt(u32 *addr) {
+inline u32 __rmonReadWordAt(u32 *addr) {
     u32 data;
 
     if ((u32)addr >= 0x04000000 && (u32)addr < 0x05000000) {
@@ -15,7 +15,7 @@ u32 __rmonReadWordAt(u32 *addr) {
     return 0;
 }
 
-void __rmonMemcpy(u8 *dest, u8 *srce, u32 count) {
+inline void __rmonMemcpy(u8 *dest, u8 *srce, u32 count) {
     while (count--) {
         *dest++ = *srce++;
     }
@@ -110,7 +110,62 @@ int __rmonReadMem(KKHdrLP_ *req) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmonmem", __rmonWriteMem);
+typedef struct {
+    KKHdrLP_ header;
+    s32 object;
+    u32 addr;
+    u32 nbytes;
+    char buffer[1];
+} KKWriteRequest_;
+
+int __rmonWriteMem(KKHdrLP_ *req) {
+    KKWriteRequest_ *request = (KKWriteRequest_ *)req;
+    KKObjectRequest_ reply;
+
+    if (req->method == 0 && osVirtualToPhysical((void *)request->addr) == (u32)-1) {
+        return -5;
+    }
+    if (request->nbytes > 1024) {
+        return -8;
+    }
+    if (request->addr >= 0x04000000 && (request->addr + request->nbytes) <= 0x04FFFFFF) {
+        int align;
+        u32 word;
+
+        if ((align = request->addr & 3) != 0) {
+            if (request->nbytes != 1) {
+                return -5;
+            }
+            word = __rmonReadWordAt((u32 *)(request->addr & ~3));
+            if (align == 1) {
+                word = (word & ~0xFF0000) | (request->buffer[0] << 16);
+            } else if (align == 2) {
+                word = (word & ~0xFF00) | (request->buffer[0] << 8);
+            } else {
+                word = (word & ~0xFF) | request->buffer[0];
+            }
+            __rmonWriteWordTo((u32 *)(request->addr & ~3), word);
+        } else {
+            int wordCount = request->nbytes / 4;
+            u32 *wordPointer = (u32 *)request->buffer;
+
+            if (request->nbytes % 4 != 0) {
+                return -5;
+            }
+            while (wordCount--) {
+                __rmonWriteWordTo((u32 *)request->addr, *wordPointer++);
+                request->addr += 4;
+            }
+        }
+    } else {
+        __rmonMemcpy((u8 *)request->addr, (u8 *)request->buffer, request->nbytes);
+    }
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    reply.object = request->object;
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    return 0;
+}
 
 int __rmonListProcesses(KKHdrLP_ *req) {
     KKObjectRequest_ *request = (KKObjectRequest_ *)req;
