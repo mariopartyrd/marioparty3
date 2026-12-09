@@ -1502,7 +1502,20 @@ void func_8002AFEC_main(s32 arg0, u32 flags, s16 arg2) {
 }
 
 extern HuCamera *D_800D10F4_main;
-void func_8002B2AC_main(void *, s32, s32);
+typedef struct HmfTexture {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ u8 fmt;
+    /* 0x1D */ u8 siz;
+    /* 0x1E */ s16 numColors;
+    /* 0x20 */ char unk20[4];
+    /* 0x24 */ u16 width;
+    /* 0x26 */ u16 height;
+    /* 0x28 */ void *img;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ struct HmfTexture *pal;
+} HmfTexture;
+
+void func_8002B2AC_main(HmfTexture *tex, u8 cms, u8 cmt);
 void func_8007AB68_main(Mtx *m, LookAt *l, f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt, f32 zAt, f32 xUp, f32 yUp, f32 zUp);
 
 void func_8002B104_main(HmfData *hmf, s16 index) {
@@ -1525,7 +1538,74 @@ void func_8002B104_main(HmfData *hmf, s16 index) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002B2AC_main);
+extern u32 D_800CCF88_main;
+extern u32 D_800CD2FC_main;
+extern u32 D_800D1FFC_main;
+extern u32 D_800D6A20_main;
+extern u32 D_800C952C_main;
+
+#define TEX_MASK(n) ((n) < 3 ? 1 : (n) < 5 ? 2 : (n) < 9 ? 3 : (n) < 17 ? 4 : (n) < 33 ? 5 : (n) < 65 ? 6 : (n) < 129 ? 7 : (n) < 257 ? 8 : 9)
+
+void func_8002B2AC_main(HmfTexture *tex, u8 cms, u8 cmt) {
+
+    if (tex->fmt != G_IM_FMT_CI) {
+        gDPSetTextureLUT(gMainGfxPos++, G_TT_NONE);
+        switch (tex->siz) {
+            case G_IM_SIZ_16b:
+                D_800CCF88_main = G_IM_SIZ_16b;
+                D_800CD2FC_main = 0;
+                D_800D6A20_main = 2;
+                D_800C952C_main = 2;
+                D_800D1FFC_main = 0;
+                break;
+            case G_IM_SIZ_8b:
+                D_800CCF88_main = G_IM_SIZ_16b;
+                D_800CD2FC_main = 1;
+                D_800D6A20_main = 1;
+                D_800C952C_main = 1;
+                D_800D1FFC_main = 1;
+                break;
+            case G_IM_SIZ_4b:
+                D_800CCF88_main = G_IM_SIZ_16b;
+                D_800CD2FC_main = 3;
+                D_800D6A20_main = 0;
+                D_800C952C_main = 0;
+                D_800D1FFC_main = 2;
+                break;
+            default:
+                D_800CCF88_main = G_IM_SIZ_32b;
+                D_800CD2FC_main = 0;
+                D_800D6A20_main = 4;
+                D_800C952C_main = 2;
+                D_800D1FFC_main = 0;
+                break;
+        }
+        gDPSetTextureImage(gMainGfxPos++, tex->fmt, D_800CCF88_main, 1, tex->img);
+        gDPSetTile(gMainGfxPos++, tex->fmt, D_800CCF88_main, 0, 0, G_TX_LOADTILE, 0, cmt, TEX_MASK(tex->height), 0, cms,
+                   TEX_MASK(tex->width), 0);
+        gDPLoadSync(gMainGfxPos++);
+        gDPLoadBlock(gMainGfxPos++, G_TX_LOADTILE, 0, 0, ((tex->width * tex->height + D_800CD2FC_main) >> D_800D1FFC_main) - 1,
+                     ((1 << G_TX_DXT_FRAC) + MAX(1, tex->width * D_800D6A20_main / 8) - 1) / MAX(1, tex->width * D_800D6A20_main / 8));
+        gDPPipeSync(gMainGfxPos++);
+        gDPSetTile(gMainGfxPos++, tex->fmt, tex->siz, ((tex->width * D_800C952C_main) + 7) >> 3, 0, G_TX_RENDERTILE, 0, cmt,
+                   TEX_MASK(tex->height), 0, cms, TEX_MASK(tex->width), 0);
+        gDPSetTileSize(gMainGfxPos++, G_TX_RENDERTILE, 0, 0, (tex->width - 1) << G_TEXTURE_IMAGE_FRAC,
+                       (tex->height - 1) << G_TEXTURE_IMAGE_FRAC);
+    } else {
+        gDPSetTextureLUT(gMainGfxPos++, G_TT_RGBA16);
+        if (tex->pal->numColors <= 16) {
+            gDPLoadTLUT_pal16(gMainGfxPos++, 0, tex->pal->img);
+            gDPLoadTextureBlock_4b(gMainGfxPos++, tex->img, tex->fmt, tex->width, tex->height, 0, cms, cmt,
+                                   TEX_MASK(tex->width), TEX_MASK(tex->height), 0, 0);
+        } else {
+            gDPLoadTLUT_pal256(gMainGfxPos++, tex->pal->img);
+            gDPLoadTextureBlock(gMainGfxPos++, tex->img, tex->fmt, G_IM_SIZ_8b, tex->width, tex->height, 0, cms, cmt,
+                                TEX_MASK(tex->width), TEX_MASK(tex->height), 0, 0);
+        }
+    }
+}
+
+
 
 extern Gfx D_800A1118_main[];
 extern u8 *D_800A114C_main[];
