@@ -2,7 +2,7 @@
 
 extern f32 D_800A3F80_main;
 
-void func_8007E0C0_main(f32 mf[4][4], f32 a, f32 x, f32 y, f32 z) {
+inline void func_8007E0C0_main(f32 mf[4][4], f32 a, f32 x, f32 y, f32 z) {
     f32 sine, cosine;
     f32 ab, bc, ca, t;
     f32 xs, ys, zs;
@@ -38,4 +38,9 @@ void func_8007E0C0_main(f32 mf[4][4], f32 a, f32 x, f32 y, f32 z) {
     mf[0][1] = ab + zs;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/gu/rotate", func_8007E220_main);
+void func_8007E220_main(Mtx *m, f32 a, f32 x, f32 y, f32 z) {
+    f32 mf[4][4];
+
+    func_8007E0C0_main(mf, a, x, y, z);
+    guMtxF2L(mf, m);
+}
