@@ -2313,7 +2313,28 @@ void func_8002D260_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D2D8_main);
+s32 func_8002D2D8_main(void *data, HmfData *hmf) {
+    s16 i;
+    s32 slot;
+
+    for (i = 0; i < 128; i++) {
+        if (D_800CCF58_main[i].unk02 == -1) {
+            break;
+        }
+    }
+    if (i == 128) {
+        return -1;
+    }
+    slot = i;
+    if ((s16)func_8002D3D0_main((s32)hmf, data, slot) != 0) {
+        if (hmf == NULL) {
+            return slot;
+        }
+        hmf->unkA0 = 0.0f;
+        return i;
+    }
+    return -1;
+}
 
 s32 func_8002D3AC_main(void *arg0) {
     return (s16)func_8002D2D8_main(arg0, NULL);
