@@ -38,6 +38,11 @@ void func_80060174_main(u8 *src, u8 *dst);
 void func_8005F784_main(s16, s16, s16, s16, s16);
 void func_8005DD54_main(TextWindow *);
 void func_8005CD84_main(TextWindow *);
+s32 func_8005CC18_main(TextWindow *);
+s32 func_8005CD38_main(TextWindow *);
+void func_8005CEB0_main(s16);
+s32 func_8005CFE0_main(s16, s16);
+void func_8005D30C_main(s16, u8, u8, s16, s16);
 
 s16 func_8005BA54_main(s16, s16);
 void func_8005BB18_main(s16, f32, f32);
@@ -197,7 +202,7 @@ s16 func_8005A968_main(s16 x, s16 y, s16 w, s16 h, s32 arg4, s16 flags) {
     window->unk_38 = 0;
     window->unkD0 = NULL;
     window->unkA6 = 0;
-    window->padAC[0] = -1;
+    window->unkAC = -1;
     window->unk_35 = 12;
     for (i = 0; i < 5; i++) {
         window->unk_B8[i] = NULL;
@@ -574,10 +579,222 @@ void func_8005C154_main(s16 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8005C060_main(arg0, 0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005C190_main);
+s32 func_8005C190_main(s16 id) {
+    TextWindow *window = &D_800CC69C_main[id];
+    TextWindowUnkF4 *sel;
+    u8 *p;
+    s16 skip = 0;
+    s16 x;
+    s16 w;
+    u8 c;
 
-void func_8005CC18_main(TextWindow *arg0) {
-    func_8005CC3C_main(arg0, arg0->unk_34 + arg0->unk_29);
+    if ((u8)window->unk25 == 0xFF) {
+        return 1;
+    }
+    while (window->unk5C >= (u8)window->unk26) {
+        while (*window->unkCC < 0x21) {
+            if (*window->unkCC == 0) {
+                if (window->unkAC >= 0) {
+                    if (window->unk_B2[window->unkAC] != -1) {
+                        window->unk22 = window->unk_B2[5];
+                    }
+                    window->unkAC = -1;
+                    window->unkCC = window->unkD8;
+                    continue;
+                }
+                if (window->unkD4 != 0) {
+                    func_800365E8_main(window->unkD0);
+                }
+                window->unkD0 = NULL;
+                window->unk20 = 0;
+                return 0;
+            }
+            if (*window->unkCC < 9) {
+                if (window->unkAC == -1 && skip != 0) {
+                    skip--;
+                } else {
+                    window->unk22 = *window->unkCC - 1;
+                    skip = 0;
+                    if (window->unkAC != -1) {
+                        skip = (window->unkCC[1] == 0) * 2;
+                    }
+                }
+            }
+            if (*window->unkCC >= 0x11 && *window->unkCC <= 0x15) {
+                window->unkAC = *window->unkCC - 0x11;
+                if (window->unk_B8[window->unkAC] != NULL) {
+                    window->unkCC++;
+                    window->unkD8 = window->unkCC;
+                    window->unkCC = window->unk_B8[window->unkAC];
+                    if (window->unk_B2[window->unkAC] != -1) {
+                        window->unk_B2[5] = window->unk22;
+                        window->unk22 = window->unk_B2[window->unkAC];
+                    }
+                    continue;
+                }
+                window->unkAC = -1;
+            }
+            if (window->unk_38 & 4) {
+                p = window->unkCC;
+                if (*p == 0x10 || *p == 0x20 || *p == 0x1A) {
+                    if (*window->unkCC == 0x1A) {
+                        *window->unkCC = 0x60;
+                    } else {
+                        *window->unkCC = 0x40;
+                    }
+                    break;
+                }
+            }
+            switch (*window->unkCC) {
+            case 0x10:
+            case 0x1A:
+            case 0x20:
+                if (gLanguageIndex == 1 || *window->unkCC == 0x1A || (window->unk_38 & 0x80000)) {
+                    window->unk_34 = 10;
+                } else {
+                    window->unk_34 = 4;
+                }
+                window->unkCC++;
+                if (func_8005CC18_main(window) == 0) {
+                    window->unk20 = 6;
+                    func_8005CEB0_main(id);
+                    return 1;
+                }
+                continue;
+            case 10:
+                if (!(window->unk_38 & 0x40000) && func_8005CCF0_main(window) == 0 && window->unkCC[1] != 0) {
+                    window->unk20 = 6;
+                    func_8005CEB0_main(id);
+                    window->unkCC++;
+                    return 1;
+                }
+                break;
+            case 0x17:
+                if (!(window->unk_38 & 0x40000) && func_8005CD38_main(window) == 0) {
+                    window->unkCC++;
+                    return 1;
+                }
+                break;
+            case 11:
+                if (window->unk_38 & 4) {
+                    func_8005CE10_main(window);
+                } else if (window->unkAC < 0 && !(window->unk_38 & 0x1800)) {
+                    func_8005CD84_main(window);
+                }
+                break;
+            case 12:
+                sel = &window->unkF4[window->unk_30];
+                sel->unk02 = window->unk54 - window->unk48;
+                sel->unk04 = window->unk56 - window->unk4A;
+                window->unk26 = 0;
+                window->unk5C = 0;
+                break;
+            case 13:
+                sel = &window->unkF4[window->unk_30];
+                sel->unk06 = window->unk54 - sel->unk02;
+                sel->unk08 = window->unk56 - sel->unk04 + window->unk28;
+                sel->unk00 = 0;
+                window->unk26 = window->unk25;
+                window->unk_30++;
+                if (window->unk_30 >= 0x18) {
+                    osSyncPrintf("Select Max Over!\n");
+                    window->unk_30--;
+                }
+                break;
+            case 14:
+                x = window->unk54 - window->unk4C;
+                w = (x + window->unk_35) / window->unk_35 * window->unk_35;
+                if (w < window->unk50) {
+                    window->unk54 = w + window->unk4C;
+                }
+                break;
+            case 15:
+                window->unk_38 |= 0x20000;
+                break;
+            case 0x16:
+                window->unk_38 &= ~0x20000;
+                break;
+            case 0x18:
+                window->unkCC++;
+                break;
+            case 0x19:
+                if (window->unkAC == -1 && skip != 0) {
+                    skip--;
+                } else {
+                    window->unk22 = window->unk23;
+                }
+                break;
+            }
+            window->unkCC++;
+        }
+        if (*window->unkCC >= 0x21 && *window->unkCC < 0x30) {
+            x = window->unk_29 + func_8005CFE0_main(id, *window->unkCC - 0x21);
+            window->unkCC++;
+            if (func_8005CC3C_main(window, x) == 0) {
+                window->unk20 = 6;
+                func_8005CEB0_main(id);
+                return 1;
+            }
+            continue;
+        }
+        if (*window->unkCC == 0xFF) {
+            window->unk20 = 2;
+            func_8005CEB0_main(id);
+            window->unkCC++;
+            return 1;
+        }
+        window->unk5C -= (u8)window->unk26;
+        if (window->unk56 + window->unk28 > window->unk4E + window->unk52) {
+            window->unk20 = 6;
+            func_8005CEB0_main(id);
+            return 1;
+        }
+        if (*window->unkCC >= 0x30) {
+            if ((window->unk_38 & 0x10000) && *window->unkCC >= 0x30 && *window->unkCC <= 0x39) {
+                *window->unkCC += 0x70;
+            }
+            if (window->unk_38 & 0x80) {
+                if ((u8)window->unk22 != 0) {
+                    func_8005D30C_main(id, *window->unkCC, 0, window->unk54 + 2, window->unk56 + 1);
+                }
+                func_8005D30C_main(id, *window->unkCC, window->unk22, window->unk54, window->unk56);
+                func_8005D30C_main(id, *window->unkCC, window->unk22, window->unk54 + 1, window->unk56);
+            } else if (window->unk_38 & 0x20000) {
+                func_8005D30C_main(id, *window->unkCC, window->unk_33, window->unk54, window->unk56 - 1);
+                func_8005D30C_main(id, *window->unkCC, window->unk_33, window->unk54, window->unk56 + 1);
+                func_8005D30C_main(id, *window->unkCC, window->unk_33, window->unk54 + 1, window->unk56);
+                func_8005D30C_main(id, *window->unkCC, window->unk_33, window->unk54 - 1, window->unk56);
+                func_8005D30C_main(id, *window->unkCC, window->unk22, window->unk54, window->unk56);
+            } else {
+                if ((u8)window->unk22 != 0) {
+                    func_8005D30C_main(id, *window->unkCC, 0, window->unk54 + 1, window->unk56 + 1);
+                }
+                func_8005D30C_main(id, *window->unkCC, window->unk22, window->unk54, window->unk56);
+            }
+        }
+        window->unkCC++;
+        if (*window->unkCC >= 0x80 && *window->unkCC <= 0x81) {
+            if (window->unk_38 & 0x20000) {
+                func_8005D30C_main(id, *window->unkCC, window->unk_33, window->unk27 + window->unk54 - 3, window->unk56 - 2);
+                func_8005D30C_main(id, *window->unkCC, window->unk_33, window->unk27 + window->unk54 - 3, window->unk56);
+                func_8005D30C_main(id, *window->unkCC, window->unk_33, window->unk27 + window->unk54 - 4, window->unk56 - 1);
+                func_8005D30C_main(id, *window->unkCC, window->unk_33, window->unk27 + window->unk54 - 2, window->unk56 - 1);
+            } else if ((u8)window->unk22 != 0) {
+                func_8005D30C_main(id, *window->unkCC, 0, window->unk27 + window->unk54 - 2, window->unk56);
+            }
+            func_8005D30C_main(id, *window->unkCC, window->unk22, window->unk27 + window->unk54 - 3, window->unk56 - 1);
+            window->unkCC++;
+        }
+        if (func_8005CC18_main(window) == 0) {
+            return 1;
+        }
+    }
+    window->unk5C++;
+    return 1;
+}
+
+s32 func_8005CC18_main(TextWindow *arg0) {
+    return func_8005CC3C_main(arg0, arg0->unk_34 + arg0->unk_29);
 }
 
 s32 func_8005CC3C_main(TextWindow *window, s32 arg1) {
@@ -665,7 +882,7 @@ typedef struct UnkWinIconTbl {
 
 extern UnkWinIconTbl D_800A2294_main[];
 
-u8 func_8005CFE0_main(s16 win_id, s16 icon) {
+s32 func_8005CFE0_main(s16 win_id, s16 icon) {
     TextWindow *window = &D_800CC69C_main[win_id];
     s16 spriteId;
     void *spriteBytes;
@@ -821,7 +1038,7 @@ void func_8005DD54_main(TextWindow *window) {
 }
 
 extern u8 D_800D6A90_main;
-void func_8005C190_main(s16);
+s32 func_8005C190_main(s16);
 s32 func_8005E348_main(s16);
 void func_8005EEE4_main(TextWindow *, TextWindowUnkF4 *);
 s16 func_8005F918_main(TextWindow *);
