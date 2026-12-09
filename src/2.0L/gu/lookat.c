@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_80079480_main(f32 mf[4][4], f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt, f32 zAt, f32 xUp, f32 yUp,
+inline void func_80079480_main(f32 mf[4][4], f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt, f32 zAt, f32 xUp, f32 yUp,
                         f32 zUp) {
     f32 len, xLook, yLook, zLook, xRight, yRight, zRight;
 
@@ -55,8 +55,9 @@ void func_80079480_main(f32 mf[4][4], f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32
     mf[3][3] = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/gu/lookat", guLookAt);
+void guLookAt(Mtx *m, f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt, f32 zAt, f32 xUp, f32 yUp, f32 zUp) {
+    f32 mf[4][4];
 
-INCLUDE_RODATA("asm/nonmatchings/2.0L/gu/lookat", D_800A8598_main);
-
-INCLUDE_RODATA("asm/nonmatchings/2.0L/gu/lookat", D_800A859C_main);
+    func_80079480_main(mf, xEye, yEye, zEye, xAt, yAt, zAt, xUp, yUp, zUp);
+    guMtxF2L(mf, m);
+}
