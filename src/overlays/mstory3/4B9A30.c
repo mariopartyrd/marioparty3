@@ -271,7 +271,191 @@ void func_8010D97C_mstory3(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010DA00_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010E170_mstory3);
+typedef struct MStory3Cast {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(void);
+    /* 0x08 */ s32 flags;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+} MStory3Cast; // sizeof 0x14
+extern MStory3Cast D_80115CB0_mstory3[];
+extern Vec D_801157DC_mstory3;
+extern Vec D_801157E8_mstory3;
+extern Vec D_801157F4_mstory3;
+extern s16 D_80115D9C_mstory3;
+extern s16 D_80115DA2_mstory3;
+extern s16 D_80115DA4_mstory3[];
+extern s16 D_80115DAE_mstory3;
+void func_80106CF0_mstory3();
+void func_80106284_mstory3(void);
+void func_80107A18_mstory3(omObjData *, Vec *, s32, s32);
+void func_80107244_mstory3(s16 model);
+void func_8010603C_mstory3(void);
+void func_8010606C_mstory3(void);
+void func_80106090_mstory3(s32 mesNo);
+void func_801125F8_mstory3();
+void func_80114260_mstory3();
+void func_80112DA0_mstory3();
+void func_80114474_mstory3();
+void func_8011204C_mstory3();
+void func_80112944_mstory3();
+void func_8011475C_mstory3();
+void func_80111B34_mstory3();
+void func_80111064_mstory3();
+void func_80112FD0_mstory3();
+void func_8011289C_mstory3();
+void func_80111FA4_mstory3();
+void func_8011067C_mstory3();
+void func_80111500_mstory3();
+void func_8010EBE4_mstory3();
+void func_801103E8_mstory3(omObjData *obj);
+void func_80111C50_mstory3(omObjData *obj);
+void func_80110628_mstory3(omObjData *arg0);
+void func_80111DF8_mstory3(omObjData *arg0);
+void func_801126D8_mstory3(omObjData *arg0);
+void func_80112F7C_mstory3(omObjData *arg0);
+
+#define CAST(i) D_80115CB0_mstory3[i]
+#define MOT(i, m, t, l) func_8001C624_main(CAST(i).obj->model[1], HmfModelData[CAST(i).obj->motion[m]].unk02, 0, t, l)
+
+void func_8010E170_mstory3(void) {
+    CAST(0).func = (void *)func_801103E8_mstory3;
+    CAST(3).func = (void *)func_80111C50_mstory3;
+    CAST(4).func = (void *)func_801125F8_mstory3;
+    HuAudFXPlay(0x29C);
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A5E);
+    func_8010606C_mstory3();
+    CAST(8).func = (void *)func_80114260_mstory3;
+    CAST(5).func = (void *)func_80112DA0_mstory3;
+    while (TRUE) {
+        if (CAST(5).flags == 1) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    CAST(5).flags = 0;
+    MOT(4, 3, 10, 2);
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A5F);
+    func_8010606C_mstory3();
+    MOT(4, 0, 10, 2);
+    HuAudFXPlay(0x29D);
+    MOT(5, 2, 10, 2);
+    HuPrcSleep(5);
+    CAST(8).func = (void *)func_80114474_mstory3;
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A60);
+    func_8010606C_mstory3();
+    MOT(0, 9, 10, 2);
+    MOT(5, 3, 10, 2);
+    HuPrcSleep(30);
+    CAST(3).flags = 0;
+    CAST(3).func = (void *)func_8011204C_mstory3;
+    while (TRUE) {
+        if (CAST(3).flags == 1) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    CAST(3).flags = 0;
+    HuAudFXPlay(0x2AA);
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A61);
+    func_8010606C_mstory3();
+    MOT(4, 3, 10, 2);
+    func_8010603C_mstory3();
+    HuAudSeqFadeOut(30);
+    func_80106090_mstory3(0x5A62);
+    func_8010606C_mstory3();
+    MOT(4, 0, 10, 2);
+    CAST(3).flags = 1;
+    CAST(3).func = (void *)func_8011204C_mstory3;
+    CAST(4).func = (void *)func_80112944_mstory3;
+    MOT(0, 10, 10, 0);
+    func_80107070_mstory3(CAST(5).obj, &D_801157F4_mstory3, 10);
+    MOT(5, 6, 10, 0);
+    func_80107244_mstory3(CAST(5).obj->model[1]);
+    func_8004AAD0_main(CharFXPlay(0x2BD, 6), 0x50);
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A63);
+    HuAudSeqPlay(0x28);
+    func_8010606C_mstory3();
+    HuPrcSleep(10);
+    MOT(0, 0, 10, 2);
+    MOT(5, 0, 10, 2);
+    func_8001C258_main(CAST(2).obj->model[1], 4, 0);
+    func_8001C258_main(CAST(2).obj->model[2], 4, 0);
+    MOT(2, 3, 10, 0);
+    HuPrcSleep(5);
+    HuAudFXPlay(0x228);
+    func_80106284_mstory3();
+    CAST(0).func = (void *)func_80110628_mstory3;
+    CAST(3).func = (void *)func_80111DF8_mstory3;
+    CAST(4).func = (void *)func_801126D8_mstory3;
+    CAST(5).func = (void *)func_80112F7C_mstory3;
+    MOT(2, 0, 10, 2);
+    HuPrcSleep(10);
+    CAST(8).func = (void *)func_8011475C_mstory3;
+    HuPrcSleep(50);
+    CAST(3).func = (void *)func_80111B34_mstory3;
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A64);
+    func_8010606C_mstory3();
+    HuPrcSleep(10);
+    MOT(4, 1, 10, 2);
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A65);
+    func_8010606C_mstory3();
+    MOT(4, 0, 10, 2);
+    CAST(3).func = (void *)func_80111E2C_mstory3;
+    MOT(2, 2, 10, 2);
+    CAST(1).func = (void *)func_80111064_mstory3;
+    func_8001C92C_main(CAST(0).obj->model[1], 0.25f);
+    MOT(0, 13, 10, 2);
+    CAST(2).unk0C = 1;
+    CAST(2).unk10 = 40;
+    func_80107A18_mstory3(CAST(2).obj, &D_801157DC_mstory3, 180, 1);
+    CAST(2).unk0C = 0;
+    func_8001C92C_main(CAST(0).obj->model[1], 1.0f);
+    MOT(0, 0, 10, 2);
+    func_80106CF0_mstory3(CAST(2).obj->model[1], D_80115DAE_mstory3, D_80115DA4_mstory3[3]);
+    MOT(2, 4, 10, 0);
+    func_80107244_mstory3(CAST(2).obj->model[1]);
+    func_80106CF0_mstory3(CAST(2).obj->model[1], D_80115DAE_mstory3, D_80115DA4_mstory3[0]);
+    HuPrcSleep(30);
+    MOT(2, 1, 10, 2);
+    func_80107070_mstory3(CAST(2).obj, &D_801157E8_mstory3, 10);
+    CAST(2).unk0C = 1;
+    CAST(2).unk10 = 31;
+    func_8010733C_mstory3(CAST(2).obj, 17.0f, 10);
+    CAST(2).unk0C = 0;
+    MOT(2, 7, 10, 0);
+    func_80106CF0_mstory3(CAST(0).obj->model[1], D_80115DA2_mstory3, D_80115D9C_mstory3);
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A66);
+    func_8010606C_mstory3();
+    CAST(0).func = (void *)func_8010D774_mstory3;
+    CAST(3).func = (void *)func_8010D774_mstory3;
+    CAST(4).func = (void *)func_8010D774_mstory3;
+    CAST(5).func = (void *)func_80112FD0_mstory3;
+    CAST(4).func = (void *)func_8011289C_mstory3;
+    CAST(3).flags = 0;
+    CAST(3).func = (void *)func_80111FA4_mstory3;
+    CAST(0).func = (void *)func_8011067C_mstory3;
+    CAST(2).func = (void *)func_80111500_mstory3;
+    func_8010603C_mstory3();
+    func_80106090_mstory3(0x5A67);
+    func_8010606C_mstory3();
+    while (TRUE) {
+        if (CAST(5).flags == 1) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    CAST(5).flags = 0;
+    CAST(10).func = (void *)func_8010EBE4_mstory3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010EBE4_mstory3);
 
@@ -306,13 +490,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B9A30", D_801158D4_mstory3);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B9A30", D_801158E0_mstory3);
 
-typedef struct MStory3Cast {
-    /* 0x00 */ omObjData *obj;
-    /* 0x04 */ void (*func)(void);
-    /* 0x08 */ s32 flags;
-    /* 0x0C */ char unk0C[0xC];
-} MStory3Cast; // sizeof 0x18
-extern MStory3Cast D_80115CB0_mstory3[];
 typedef struct MStory3Motion {
     /* 0x00 */ char unk00[0x1C];
     /* 0x1C */ Vec scale;
