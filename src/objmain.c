@@ -1002,7 +1002,138 @@ void func_80048E88_main(void) {
 
 INCLUDE_ASM("asm/nonmatchings/objmain", func_80048EE8_main);
 
-INCLUDE_ASM("asm/nonmatchings/objmain", func_800499B0_main);
+extern u8 D_800D2132_main;
+extern s8 HmfPauseF;
+extern u16 D_800CDD5C_main[];
+extern u8 D_800A1752_main[];
+extern u16 D_800CE214_main;
+extern s8 D_800A1785_main;
+extern s16 D_800A1894_main[];
+extern u8 D_800A2150_main;
+void func_80045A90_main(void);
+void func_8004B0D4_main(void);
+void func_800453BC_main(void);
+s32 func_800034D8_main(s16);
+void func_8004AFBC_main(s16 arg0);
+
+void func_800499B0_main(omObjData *obj) {
+    s32 i;
+    s32 j;
+    u8 type;
+
+    if (D_800D6A58_main != 0) {
+        return;
+    }
+    if (obj->work[0] & 1) {
+        if (D_800D2132_main == 0) {
+            return;
+        }
+        if ((D_800CDD5C_main[(u16)obj->work[1]] & 0x1000) || D_800A176C_main == 1 || D_800A1752_main[1] == 1) {
+            D_800A1752_main[1] = 0;
+            HmfPauseF = 0;
+            obj->work[0] &= ~1;
+            for (i = 0; i < ommaxobjs; i++) {
+                if (!(omobjall[i].stat & 0x21)) {
+                    omResetStatBit(&omobjall[i], 0x10);
+                }
+            }
+            for (i = 0; i < D_800A1774_main; i++) {
+                if (!(D_800A177C_main[i].stat & 0x21)) {
+                    omPrcResetStatBit(D_800A177C_main[i].processInstance, 0x10);
+                    if (!(D_800A177C_main[i].stat & 0x40)) {
+                        D_800A177C_main[i].processInstance->stat &= ~1;
+                    }
+                }
+            }
+            if (_CheckFlag(0xF)) {
+                func_8000BB54_main(D_800B23C4_main);
+            }
+            for (i = 0; i < 4; i++) {
+                if (CheckControllerRead(i)) {
+                    ResetVibrator(i);
+                }
+            }
+            if (D_800CE214_main == 1) {
+                func_8005F524_main();
+            }
+            func_80045A90_main();
+            func_80003B70_main(D_800CDBC8_main, 0);
+            if (D_800A1785_main == 1) {
+                func_80003B70_main(1, 0);
+                D_800A1785_main = 0;
+            }
+            func_8004B0D4_main();
+            if (D_800A1906_main & 8) {
+                D_800A1906_main &= ~8;
+            }
+        }
+        return;
+    }
+    for (j = 0; j < 4; j++) {
+        if (CheckControllerRead(GwPlayer[j].pad) && _CheckFlag(0xF) && D_800D1100_main == 1
+            && (D_800CDD5C_main[GwPlayer[j].pad] & 0x10)) {
+            D_800D530C_main = 1;
+            return;
+        }
+    }
+    if (WipeStatGet() == 1 || D_800D530C_main == 1 || D_800A176C_main == 1 || !(omovlstat & 4)) {
+        return;
+    }
+    for (j = 0; j < 4; j++) {
+        if (!CheckControllerRead(GwPlayer[j].pad)) {
+            continue;
+        }
+        type = D_800A6D44_main[GwSystem.minigame_index - 1].minigameType;
+        if (type == 7) {
+            if (j != 0) {
+                continue;
+            }
+        } else if (GwPlayer[j].group >= D_800A1894_main[type]) {
+            continue;
+        }
+        if (D_800CDD5C_main[GwPlayer[j].pad] & 0x1000) {
+            D_800D2132_main = 0;
+            D_800A1752_main[1] = 0;
+            HmfPauseF = 1;
+            obj->work[0] = 1;
+            obj->work[1] = GwPlayer[j].pad;
+            for (i = 0; i < ommaxobjs; i++) {
+                if (!(omobjall[i].stat & 0x21)) {
+                    omSetStatBit(&omobjall[i], 0x10);
+                }
+            }
+            for (i = 0; i < D_800A1774_main; i++) {
+                if (!(D_800A177C_main[i].stat & 0x21)) {
+                    omPrcSetStatBit(D_800A177C_main[i].processInstance, 0x10);
+                    D_800A177C_main[i].processInstance->stat |= 1;
+                }
+            }
+            if (D_800A2150_main != 1) {
+                func_8005A6B0_main();
+                D_800CE214_main = 1;
+            } else {
+                D_800CE214_main = 0;
+            }
+            func_800453BC_main();
+            if (_CheckFlag(0xF)) {
+                func_8000BB94_main(D_800B23C4_main);
+            }
+            func_80003A70_main(D_800CDBC8_main);
+            if (func_800034D8_main(1) == 4) {
+                func_80003A70_main(1);
+                D_800A1785_main = 1;
+            }
+            func_8004AFBC_main(4);
+            for (i = 0; i < 4; i++) {
+                if (CheckControllerRead(i)) {
+                    ResetVibrator(i);
+                }
+            }
+            return;
+        }
+    }
+}
+
 
 u16 func_80049F98_main(void) {
     if (D_800D2118_main == NULL) {

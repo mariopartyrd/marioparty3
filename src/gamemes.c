@@ -525,7 +525,7 @@ typedef struct UnkGMesFx {
 
 extern UnkGMesFx D_800B1BC0_main[];
 extern u16 D_800D1100_main;
-extern s8 D_800D6A58_main;
+extern u8 D_800D6A58_main;
 
 INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A7450_main);
 
