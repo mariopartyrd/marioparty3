@@ -162,6 +162,70 @@ int __rmonThreadStatus(KKHdrTS_ *req) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonStopThread);
+int __rmonRCPrunning(void);
+void __rmonIdleRCP(void);
+void __rmonStepRCP(void);
+u32 __rmonReadWordAt(u32 *addr);
+u32 __rmonGetBranchTarget(int method, int thread, char *addr);
+
+int __rmonStopThread(KKHdrTS_ *req) {
+    KKObjectRequestTS_ *request = (KKObjectRequestTS_ *)req;
+    KKStatusEventTS_ reply;
+    RmonThread_ *tptr;
+    u32 *pc;
+    s32 id;
+
+    switch (request->header.method) {
+        case 0:
+            id = request->object;
+            tptr = func_80086C30_main();
+            if (id != 0) {
+                while (tptr->priority != -1) {
+                    if (tptr->id == id) {
+                        break;
+                    }
+                    tptr = tptr->tlnext;
+                }
+                if (tptr->priority != -1) {
+                    if (tptr->priority > 0 && tptr->priority <= 127) {
+                        osStopThread((OSThread *)tptr);
+                    }
+                }
+            } else {
+                while (tptr->priority != -1) {
+                    if (tptr->priority > 0 && tptr->priority <= 127) {
+                        osStopThread((OSThread *)tptr);
+                    }
+                    tptr = tptr->tlnext;
+                }
+            }
+            break;
+        case 1:
+            if (__rmonRCPrunning()) {
+                __rmonIdleRCP();
+                pc = (u32 *)__rmonReadWordAt((u32 *)0x04080000);
+                if (pc == NULL) {
+                    break;
+                }
+                if ((__rmonGetBranchTarget(1, 1000, (char *)pc + 0x04001000 - 4) & 3) == 0) {
+                    __rmonStepRCP();
+                }
+            }
+            break;
+        default:
+            return -4;
+    }
+    if (__rmonGetThreadStatus(req->method, request->object, &reply) != 0) {
+        return -2;
+    }
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    if (reply.data[0] == 1) {
+        reply.header.code = 4;
+        __rmonSendReply(&reply.header, sizeof(reply), 2);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/rmon/rmontask", __rmonRunThread);
