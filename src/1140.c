@@ -1041,7 +1041,7 @@ typedef struct UnkSeqInitCfg {
 
 void func_8006BDF0_main(ALSeqPlayer *seqp, ALSeqpConfig *config);
 void func_800025CC_main(void);
-void func_80002A28_main(void);
+ALMicroTime func_80002A28_main(void *oscState, f32 *updateVal);
 void func_800032B4_main(UnkSeqNode *node);
 
 s32 func_80001E10_main(void *arg0, ALHeap *heap, s32 count, s32 arg3) {
@@ -1259,7 +1259,230 @@ void func_800025C0_main(void) {
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800025CC_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80002A28_main);
+typedef struct UnkOsc2A28 {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u8 type;
+    /* 0x05 */ u8 phase;
+    /* 0x06 */ u16 period;
+    /* 0x08 */ u16 count;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ union {
+        struct {
+            u8 depth;
+            u8 center;
+            u8 alt;
+        } b;
+        f32 f;
+        s32 i;
+    } a;
+    /* 0x10 */ union {
+        f32 f;
+        s32 i;
+    } b;
+} UnkOsc2A28;
+
+f32 sinf(f32);
+
+ALMicroTime func_80002A28_main(void *oscState, f32 *out) {
+    UnkOsc2A28 *osc = oscState;
+    f32 t;
+    s32 delta = 16000;
+
+    switch (osc->type) {
+        case 1:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+            }
+            t = sinf((f32)osc->count / (f32)osc->period * 6.2831855f) * osc->a.b.depth;
+            *out = osc->a.b.center + t;
+            break;
+        case 2:
+            if (osc->phase == 0) {
+                *out = osc->a.b.alt;
+                osc->phase = 1;
+            } else {
+                *out = osc->a.b.center;
+                osc->phase = 0;
+            }
+            delta *= osc->period;
+            break;
+        case 3:
+            osc->count++;
+            if (osc->count > osc->period) {
+                osc->count = 0;
+            }
+            t = (f32)osc->count / (f32)osc->period * osc->a.b.center;
+            *out = osc->a.b.depth - t;
+            break;
+        case 4:
+            osc->count++;
+            if (osc->count > osc->period) {
+                osc->count = 0;
+            }
+            t = (f32)osc->count / (f32)osc->period * osc->a.b.center;
+            *out = osc->a.b.depth + t;
+            break;
+        case 5:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+                osc->phase = (osc->phase + 1) & 3;
+            }
+            t = (f32)osc->count / (f32)osc->period;
+            switch (osc->phase) {
+                case 0:
+                    t = t * osc->a.b.depth;
+                    break;
+                case 1:
+                    t = (1.0f - t) * osc->a.b.depth;
+                    break;
+                case 2:
+                    t = -t * osc->a.b.depth;
+                    break;
+                case 3:
+                    t = (t - 1.0f) * osc->a.b.depth;
+                    break;
+            }
+            *out = osc->a.b.center + t;
+            break;
+        case 6:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+            }
+            t = sinf((f32)osc->count / (f32)osc->period * 3.1415927f) * osc->a.b.depth;
+            if (t < 0.0f) {
+                *out = osc->a.b.center + t;
+            } else {
+                *out = osc->a.b.center - t;
+            }
+            break;
+        case 7:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+            }
+            t = sinf((f32)osc->count / (f32)osc->period * 3.1415927f) * osc->a.b.depth;
+            if (t < 0.0f) {
+                *out = osc->a.b.center - t;
+            } else {
+                *out = osc->a.b.center + t;
+            }
+            break;
+        case 8:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+                osc->phase = (osc->phase + 1) & 1;
+            }
+            t = (f32)osc->count / (f32)osc->period;
+            switch (osc->phase) {
+                case 0:
+                    t = -t * osc->a.b.depth;
+                    break;
+                case 1:
+                    t = (t - 1.0f) * osc->a.b.depth;
+                    break;
+            }
+            *out = osc->a.b.center + t;
+            break;
+        case 9:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+                osc->phase = (osc->phase + 1) & 1;
+            }
+            t = (f32)osc->count / (f32)osc->period;
+            switch (osc->phase) {
+                case 0:
+                    t = t * osc->a.b.depth;
+                    break;
+                case 1:
+                    t = (1.0f - t) * osc->a.b.depth;
+                    break;
+            }
+            *out = osc->a.b.center + t;
+            break;
+        case 0x80:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+            }
+            t = sinf((f32)osc->count / (f32)osc->period * 6.2831855f) * osc->a.f;
+            *out = alCents2Ratio(t);
+            break;
+        case 0x81:
+        case 0x85:
+        case 0x86:
+            if (osc->phase == 0) {
+                osc->phase = 1;
+                *out = osc->a.f;
+            } else {
+                osc->phase = 0;
+                *out = osc->b.f;
+            }
+            delta *= osc->period;
+            break;
+        case 0x82:
+        case 0x87:
+            osc->count++;
+            if (osc->count > osc->period) {
+                osc->count = 0;
+            }
+            t = (f32)osc->count / (f32)osc->period * (f32)osc->b.i;
+            t = (f32)osc->a.i - t;
+            *out = alCents2Ratio(t);
+            break;
+        case 0x83:
+        case 0x88:
+            osc->count++;
+            if (osc->count > osc->period) {
+                osc->count = 0;
+            }
+            t = (f32)osc->count / (f32)osc->period * (f32)osc->b.i;
+            t = t + (f32)osc->a.i;
+            *out = alCents2Ratio(t);
+            break;
+        case 0x84:
+        case 0x89:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+                osc->phase = (osc->phase + 1) & 3;
+            }
+            t = (f32)osc->count / (f32)osc->period;
+            switch (osc->phase) {
+                case 0:
+                    t = osc->a.f * t;
+                    break;
+                case 1:
+                    t = 1.0f - t;
+                    t = osc->a.f * t;
+                    break;
+                case 2:
+                    t = -t;
+                    t = osc->a.f * t;
+                    break;
+                case 3:
+                    t = t - 1.0f;
+                    t = osc->a.f * t;
+                    break;
+            }
+            *out = alCents2Ratio(t);
+            break;
+        case 0x8A:
+            osc->count++;
+            if (osc->count >= osc->period) {
+                osc->count = 0;
+            }
+            t = sinf((f32)osc->count / (f32)osc->period * 6.2831855f) * -osc->a.f;
+            *out = alCents2Ratio(t);
+            break;
+    }
+    return delta;
+}
+
 
 void func_800032B4_main(UnkSeqNode *node) {
     node->next = D_800A97B8_main->unk10;
