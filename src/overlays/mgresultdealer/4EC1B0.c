@@ -1,4 +1,7 @@
 #include "common.h"
+extern omObjData *D_8010A250_mgresultdealer;
+extern s8 D_8010A266_mgresultdealer;
+extern s16 D_80109A6A_mgresultdealer;
 
 extern s8 D_801098E2_mgresultdealer;
 extern s8 D_80109911_mgresultdealer;
@@ -126,4 +129,6 @@ void func_801073F4_mgresultdealer(void) {
     func_80017954_main(D_8010A250_mgresultdealer->model[0], 2, GwPlayer[D_8010A266_mgresultdealer].chr, D_80109A68_mgresultdealer);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80107448_mgresultdealer);
+void func_80107448_mgresultdealer(void) {
+    func_80017954_main(D_8010A250_mgresultdealer->model[0], 2, GwPlayer[D_8010A266_mgresultdealer].chr, D_80109A6A_mgresultdealer);
+}
