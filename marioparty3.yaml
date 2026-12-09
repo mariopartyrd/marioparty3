@@ -2489,6 +2489,7 @@ segments:
       - [0x552F50, c]
       - [0x556240, data, 552F50] #80108C90
       - [0x5575C8, .rodata, 552F50] #8010A018
+      - [0x557618, rodata] # 8-byte pad after 552F50.c .rodata
       - {0x557620, type: bss, vram: 0x8010A070, name: selmenu_bss}
 
   - [0x557620, bin, unk_557620]
