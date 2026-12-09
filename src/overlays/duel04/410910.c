@@ -155,6 +155,19 @@ extern void (*D_80119E6C_duel04[])(void);
 void func_800E9F4C_name_81(s32, s8 *, s8 *);
 
 #include "game/board.h"
+typedef void (*PartnerFunc)(s16, s32, Object *, Object *, s32, s32);
+void func_800FAC94_name_81(PartnerFunc *, PartnerFunc *);
+void func_8010682C_duel04(s16, s32, Object *, Object *, s32, s32);
+void func_8010718C_duel04(s16, s32, Object *, Object *, s32, s32);
+void func_801079BC_duel04(s16, s32, Object *, Object *, s32, s32);
+void func_80107EC0_duel04(s16, s32, Object *, Object *, s32, s32);
+void func_80108554_duel04(s16, s32, Object *, Object *, s32, s32);
+void func_8010988C_duel04(s16, s32, Object *, Object *, s32, s32);
+void func_8010A214_duel04(s16, s32, Object *, Object *, s32, s32);
+void func_8010B550_duel04(s16, s32, Object *, Object *, s32, s32);
+void func_8010BCD8_duel04(s16, s32, Object *, Object *, s32, s32);
+void func_8010CE6C_duel04(s16, s32, Object *, Object *, s32, s32);
+void func_8010D428_duel04(s16, s32, Object *, Object *, s32, s32);
 
 void func_800EA46C_name_81(event_table_entry *);
 void func_800FC5A8_name_81(void (*)(void));
@@ -453,7 +466,42 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010CE6C_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010D428_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010D960_duel04);
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AF08_duel04);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AF14_duel04);
+
+void func_8010D960_duel04(void) {
+    PartnerFunc funcs[] = {
+        func_8010682C_duel04,
+        func_8010718C_duel04,
+        func_801079BC_duel04,
+        func_80107EC0_duel04,
+        func_8010988C_duel04,
+        func_801084A8_duel04,
+        func_8010CE6C_duel04,
+        func_8010D428_duel04,
+        func_8010BCD8_duel04,
+        func_80108554_duel04,
+        func_8010A214_duel04,
+        func_8010B550_duel04
+    };
+    PartnerFunc altFuncs[] = {
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        func_8010988C_duel04,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        NULL
+    };
+
+    func_800FAC94_name_81(funcs, altFuncs);
+}
 
 void func_8010D9F8_duel04(void) {
     omInitObjMan(160, 80);
@@ -490,14 +538,6 @@ void func_8010DB10_duel04(void) {
     func_8010D9F8_duel04();
     func_800FF640_name_81(1);
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AF08_duel04);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AF14_duel04);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AF20_duel04);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel04/410910", D_8011AF50_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010DB3C_duel04);
 
