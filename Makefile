@@ -180,6 +180,7 @@ build/src/77F20.c.o: OPTFLAGS = -O3
 build/src/2.0L/io/sptask.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/pimgr.c.o: OPTFLAGS = -O2
 build/src/8B560.c.o: OPTFLAGS = -O2
+build/src/89510.c.o: OPTFLAGS = -O2
 build/src/6E960.c.o: OPTFLAGS = -O2
 build/src/8D8C0.c.o: OPTFLAGS = -O2
 build/src/2.0L/os/timerintr.c.o: OPTFLAGS = -O2
