@@ -1373,7 +1373,52 @@ void func_8010A214_duel04(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     func_800FADB4_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010AAB4_duel04);
+extern char D_80119CA8_duel04[];
+
+void func_8010AAB4_duel04(Object *arg0, s32 arg1) {
+    Object *model;
+    f32 scale;
+    f32 angle;
+
+    if (arg1 != 0) {
+        D_8011B4F8_duel04 = func_800D8010_name_81(8, (s32)D_80119CA8_duel04);
+        func_800D8944_name_81(D_8011B4F8_duel04);
+        func_800D8F0C_name_81(D_8011B4F8_duel04);
+    } else {
+        HuPrcSleep(3);
+    }
+    model = func_800D8010_name_81(0x21, 0);
+    func_8001C258_main(model->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(model->omObj1->model[0], 0x800);
+    func_8001C448_main(model->omObj1->model[0]);
+    HuVecCopy3F(&model->coords, &arg0->coords);
+    model->coords.y += 5.0f;
+    HuAudFXPlay(0x1E3);
+
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 10.0f; scale = (f32)((f64)scale + 1.0)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    if (arg1 != 0) {
+        HuVecCopy3F(&D_8011B4F8_duel04->coords, &arg0->coords);
+        HuVecCopy3F(&D_8011B4F8_duel04->rot, &arg0->rot);
+        func_800D8E88_name_81(D_8011B4F8_duel04);
+        func_800D8F0C_name_81(arg0);
+    }
+
+    for (; scale >= 1.0f; scale = (f32)((f64)scale - 1.0)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_800D8F3C_name_81(model);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010AD4C_duel04);
 
