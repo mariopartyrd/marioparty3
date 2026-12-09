@@ -1,5 +1,10 @@
 #include "common.h"
 
+extern s16 D_800CDD6A_main;
+extern u8 D_800D1FF0_main;
+extern Gfx D_8010E190_log_jam[];
+s32 func_8010DA84_log_jam(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
+
 typedef struct UnkLogJam0C {
     /* 0x00 */ char unk_00[8];
     /* 0x08 */ s16 unk_08;
@@ -239,7 +244,18 @@ LogJamEntry78 *func_8010910C_log_jam(s16 index) {
     return &D_8010E5C4_log_jam[index];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109140_log_jam);
+void func_80109140_log_jam(s16 index, f32 x, f32 y, f32 z) {
+    LogJamEntry78 *entry;
+
+    if (D_8010E5C4_log_jam != NULL) {
+        entry = &D_8010E5C4_log_jam[index];
+        if (entry->active != 0) {
+            entry->pos.x = x;
+            entry->pos.y = y;
+            entry->pos.z = z;
+        }
+    }
+}
 
 void func_80109190_log_jam(s16 index, f32 xz, f32 y) {
     LogJamEntry78 *entry;

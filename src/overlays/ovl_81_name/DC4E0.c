@@ -1,6 +1,15 @@
 #include "common.h"
 #include "ovl_81.h"
 
+extern struct Name81Point *D_801015BC_name_81[];
+
+extern s16 D_80105440_name_81;
+extern f32 D_80105424_name_81;
+extern Vec2f D_80105428_name_81;
+extern Vec2f D_80105430_name_81;
+
+void func_800F6FE8_name_81(omObjData *obj);
+
 typedef struct Name81Panel {
     /* 0x00 */ u8 flags;
     /* 0x01 */ char unk01[3];
@@ -10,12 +19,14 @@ typedef struct Name81Panel {
     /* 0x0A */ char unk0A[2];
     /* 0x0C */ f32 x;
     /* 0x10 */ f32 y;
-    /* 0x14 */ char unk14[0x3C];
-    /* 0x50 */ char unk50[0x1B];
-    /* 0x6B */ s8 unk6B;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ char unk24[0x48];
 } Name81Panel; // sizeof 0x6C
 extern Name81Panel D_80105630_name_81[];
-extern s32 D_80105444_name_81[];
+extern omObjData *D_80105444_name_81[];
 
 extern s32 D_801014E0_name_81;
 extern s32 D_801014E4_name_81;
@@ -45,10 +56,6 @@ void func_800F6110_name_81(void);
 void func_800F628C_name_81(s32);
 void func_800F4F20_name_81(void);
 
-extern Name81Point D_801015A4_name_81[];
-extern Name81Point D_801015B0_name_81[];
-void func_800F5834_name_81(s32, s8, char *, s32);
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4710_name_81);
 
 void func_800F4E90_name_81(void) {
@@ -72,9 +79,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F53C4_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F54A4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F55FC_name_81);
+void func_800F55FC_name_81(s32 playerNo) {
+    Name81Panel *panel = &D_80105630_name_81[playerNo];
+    s16 group = HuSprGrpCreate(0x1D, 2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F56C0_name_81);
+    panel->group = group;
+    func_80055024_main(group, 0, D_80105414_name_81[0], 0);
+    HuSprPriSet(group, 0, ((playerNo * 5) + 0x4790));
+    HuSprAttrSet(group, 0, 0);
+    func_80054904_main(group, 0, 0, 0);
+}
+
+void func_800F56C0_name_81(s32 playerNo) {
+    s16 group;
+
+    group = D_80105630_name_81[playerNo].group;
+    func_80055024_main(group, 6, D_80105414_name_81[5], 0);
+    func_800550F4_main(group, 6, 0);
+    HuSprPriSet(group, 6, ((playerNo * 5) + 0x478E));
+    HuSprAttrSet(group, 6, 0);
+    func_80054904_main(group, 6, D_801015BC_name_81[playerNo][6].x, D_801015BC_name_81[playerNo][6].y);
+    if (!(GwPlayer[playerNo].stat & 1)) {
+        HuSprAttrSet(group, 6, 0x8000);
+    }
+}
 
 void func_800F57B0_name_81(s32 player) {
     Name81Panel *panel;
@@ -104,35 +132,7 @@ void func_800F5E2C_name_81(s32 player) {
     }
 }
 
-void func_800F5EB0_name_81(s32 player) {
-    GW_PLAYER *gp = MBDGetPlayerStruct(player);
-    s16 group;
-    s32 i;
-
-    func_800F5E2C_name_81(player);
-    if (gp->stats.partners.backID == -1) {
-        return;
-    }
-    D_80105630_name_81[player].unk6B = -1;
-    func_800F5834_name_81(player, gp->stats.partners.backID, D_80105630_name_81[player].unk50, 0x12);
-    group = D_80105630_name_81[player].group;
-    func_80055140_main(group, 0x17, gp->stats.partners.backHp, 0);
-    func_80055140_main(group, 0x18, gp->stats.partners.backPower, 0);
-    func_80055140_main(group, 0x19, 0xC, 0);
-    if (gp->stats.partners.backCost >= 10) {
-        func_80055140_main(group, 0x1A, (s8)(gp->stats.partners.backCost / 10), 0);
-        func_80055140_main(group, 0x1B, (s8)(gp->stats.partners.backCost % 10), 0);
-        for (i = 0; i < 3; i++) {
-            func_80054904_main(group, i + 0x19, D_801015A4_name_81[i].x, D_801015A4_name_81[i].y);
-        }
-    } else {
-        func_80055140_main(group, 0x1A, gp->stats.partners.backCost, 0);
-        HuSprAttrSet(group, 0x1B, 0x8000);
-        for (i = 0; i < 3; i++) {
-            func_80054904_main(group, i + 0x19, D_801015B0_name_81[i].x, D_801015B0_name_81[i].y);
-        }
-    }
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F5EB0_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6110_name_81);
 
@@ -175,7 +175,17 @@ void func_800F64FC_name_81(void) {
     func_800F6F84_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6550_name_81);
+void func_800F6550_name_81(s32 playerNo, s16 x, s16 y) {
+    Name81Panel *panel = &D_80105630_name_81[playerNo];
+
+    panel->unk14 = x;
+    panel->x = x;
+    panel->unk18 = y;
+    panel->y = y;
+    panel->unk1C = panel->unk20 = 0;
+    panel->state = -2;
+    func_80054904_main(panel->group, 0, x + 48, y + 24);
+}
 
 void func_800F6600_name_81(s32 index, s16 *x, s16 *y) {
     Name81Panel *panel = &D_80105630_name_81[index];
@@ -206,9 +216,48 @@ s32 func_800F6CA0_name_81(void) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6CEC_name_81);
+void func_800F6CEC_name_81(void) {
+    void *temp_s0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6E3C_name_81);
+    if (D_80105420_name_81 == -1) {
+        D_80105420_name_81 = HuSprGrpCreate(1, 0);
+        temp_s0 = DataRead(0x130115);
+        D_80105428_name_81.y = 158.0f;
+        D_80105422_name_81 = func_80055810_main(temp_s0);
+        DataClose(temp_s0);
+        func_80055024_main(D_80105420_name_81, 0, D_80105422_name_81, 0);
+        HuSprPriSet(D_80105420_name_81, 0, 0x4780);
+        HuSprAttrSet(D_80105420_name_81, 0, 0x1000);
+        func_80054904_main(D_80105420_name_81, 0, 0xA0, D_80105428_name_81.y);
+        HuSprScaleSet(D_80105420_name_81, 0, 0.0f, 0.0f);
+        D_80105424_name_81 = 10.0f;
+        D_80105428_name_81.x = 160.0f;
+        D_80105430_name_81.x = D_80105430_name_81.y = 0.0f;
+
+        D_80105440_name_81 = 0;
+    }
+}
+
+void func_800F6E3C_name_81(f32 arg0, f32 arg1) {
+    void *temp_s0;
+
+    if (D_80105420_name_81 == -1) {
+        D_80105420_name_81 = HuSprGrpCreate(1, 5);
+        temp_s0 = DataRead(0x130261);
+        D_80105428_name_81.y = arg1;
+        D_80105422_name_81 = func_80055810_main(temp_s0);
+        DataClose(temp_s0);
+        func_80055024_main(D_80105420_name_81, 0, D_80105422_name_81, 0);
+        HuSprPriSet(D_80105420_name_81, 0, 0x4780);
+        HuSprAttrSet(D_80105420_name_81, 0, 0x1000);
+        func_80054904_main(D_80105420_name_81, 0, 0xA0, D_80105428_name_81.y);
+        HuSprScaleSet(D_80105420_name_81, 0, 0.0f, 0.0f);
+        D_80105424_name_81 = 0.0f;
+        D_80105428_name_81.x = arg0;
+        D_80105430_name_81.x = D_80105430_name_81.y = 0.0f;
+        D_80105440_name_81 = 0;
+    }
+}
 
 void func_800F6F84_name_81(void) {
     if (D_80105420_name_81 != -1) {
@@ -261,7 +310,28 @@ void func_800F6FE8_name_81(omObjData *obj) {
     obj->scale.z += 2.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F7228_name_81);
+void func_800F7228_name_81(s32 playerIndex, s32 coinAmount, s32 arg2) {
+    if (coinAmount != 0) {
+        if (D_80105444_name_81[playerIndex] != NULL) {
+            func_800F37E0_name_81(playerIndex, coinAmount);
+            return;
+        }
+
+        if ((GwPlayer[playerIndex].coin == 0) && (coinAmount < 0)) {
+            return;
+        }
+
+        D_80105444_name_81[playerIndex] = omAddObj(-0x8000, 0, 0, -1, func_800F6FE8_name_81);
+        D_80105444_name_81[playerIndex]->work[0] = playerIndex;
+        D_80105444_name_81[playerIndex]->trans.x = coinAmount;
+
+        D_80105444_name_81[playerIndex]->scale.x = coinAmount > 0.0f ? (30.0f / coinAmount) : (30.0f / (0.0f - coinAmount));
+
+        (D_80105444_name_81[playerIndex])->scale.y = 0.0f;
+        (D_80105444_name_81[playerIndex])->scale.z = 3.0f;
+        (D_80105444_name_81[playerIndex])->work[3] = arg2;
+    }
+}
 
 void func_800F7378_name_81(s32 arg0, s32 arg1) {
     func_800F7228_name_81(arg0, arg1, 1);

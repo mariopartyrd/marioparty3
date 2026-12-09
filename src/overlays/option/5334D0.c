@@ -81,7 +81,7 @@ void func_80110594_option(s32, s32 *, s32 *);
 
 void func_80111A10_option(s32);
 
-void func_80111C50_option(s32);
+void func_80111C50_option(s32, u32);
 
 void func_80111BF0_option(s32);
 
@@ -843,7 +843,13 @@ s32 func_80110ED0_option(s32 index) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110F58_option);
+void func_80110F58_option(s32 index, s32 motion, u16 attr) {
+    s16 model = func_801109AC_option(index);
+    s16 motionId = func_801109D0_option(motion);
+
+    func_8001F304_main(model, motionId);
+    func_8001C814_main(model, -1, attr);
+}
 
 void func_80110FC8_option(s32 fileId) {
     D_80115A70_option = func_8000B838_main(fileId);
@@ -1016,7 +1022,22 @@ void func_80111C20_option(s32 arg0) {
     func_8005FE90_main(D_80115A78_option[arg0].unk_00);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111C50_option);
+void func_80111C50_option(s32 arg0, u32 arg1) {
+    u32 temp_v0;
+
+    func_8005D294_main(D_80115A78_option[arg0].unk_00);
+    if (D_80115A78_option[arg0].unk_04 != 0) {
+        func_80019C00_main(D_80115A78_option[arg0].unk_04);
+        D_80115A78_option[arg0].unk_04 = 0;
+    }
+
+    temp_v0 = (u32)func_80111058_option((void *)arg1);
+    // pointer check
+    if (temp_v0 > 0x80000000U) {
+        D_80115A78_option[arg0].unk_04 = temp_v0;
+    }
+    func_8005B43C_main(D_80115A78_option[arg0].unk_00, temp_v0, -1, -1);
+}
 
 void func_80111D1C_option(s32 arg0, s8 arg1, s32 arg2) {
     func_800601BC_main(D_80115A78_option[arg0].unk_00, arg2, arg1);
@@ -1103,7 +1124,13 @@ void func_80112FD8_option(s32 arg0, s32 arg1, s32 arg2) {
     func_8011083C_option(arg0, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112FF4_option);
+void func_80112FF4_option(s32 index, s32 dataNum, f32 x, f32 y, f32 z) {
+    func_801107A0_option(index, dataNum, 0x2002A9);
+    func_80110A5C_option(index, x, y, z);
+    func_80110AD0_option(index, 1.0f, 1.0f, 1.0f);
+    func_80110DCC_option(index, 0);
+    func_80110C9C_option(index, 1);
+}
 
 void func_80113088_option(void) {
     func_801103C8_option(0, 0x88);
@@ -1184,8 +1211,8 @@ void func_801133EC_option(s32 arg0) {
     func_80111A10_option(arg0);
 }
 
-void func_80113408_option(s32 arg0) {
-    func_80111C50_option(arg0);
+void func_80113408_option(s32 arg0, u32 arg1) {
+    func_80111C50_option(arg0, arg1);
 }
 
 void func_80113424_option(s32 arg0) {

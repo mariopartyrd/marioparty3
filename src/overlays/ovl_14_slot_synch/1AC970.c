@@ -1,5 +1,9 @@
 #include "common.h"
 
+extern s16 D_800CDD6A_main;
+extern u8 D_800D1FF0_main;
+extern Gfx D_8010DB60_slot_synch[];
+
 typedef struct UnkSlotSynch20 {
     /* 0x00 */ char unk_00[0x12];
     /* 0x12 */ s16 unk_12;
@@ -74,14 +78,6 @@ typedef struct SlotSynchBuffer {
     /* 0x08 */ void *data;
 } SlotSynchBuffer; // sizeof 0xC
 extern SlotSynchBuffer D_8010DF70_slot_synch;
-
-extern u8 D_800D1FF0_main;
-extern void *HuMemAllocTag(s32 size, s16 tag);
-
-s32 func_8010D3E0_slot_synch(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
-extern Gfx D_8010DB60_slot_synch[];
-extern s16 D_800CDD6A_main;
-extern HmfModel *HmfModelData;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
@@ -337,6 +333,8 @@ u32 func_8010C428_slot_synch(omObjData *obj) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C47C_slot_synch);
+
+s32 func_8010D3E0_slot_synch(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
 
 s32 func_8010C4C0_slot_synch(HuSprite_Unk84_Struct *arg0, RGBA *arg1) {
     HmfData *temp_s4;

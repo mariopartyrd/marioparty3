@@ -1,4 +1,37 @@
 #include "common.h"
+typedef struct SlapdownWork {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ s16 unk_16;
+    /* 0x18 */ f32 unk_18;
+} SlapdownWork;
+
+typedef struct SlapdownStep {
+    f32 x;
+    f32 z;
+} SlapdownStep;
+
+extern s32 D_8010A6A0_slapdown[];
+extern f32 D_8010A720_slapdown[];
+extern f32 D_8010A730_slapdown[];
+extern SlapdownStep D_8010A7B0_slapdown[];
+extern SlapdownStep D_8010A7D0_slapdown[];
+extern s16 D_8010AA10_slapdown;
+extern s16 D_8010AA16_slapdown[];
+extern s16 D_8010AA30_slapdown;
+extern s16 D_8010AA32_slapdown;
+extern s16 D_8010AA74_slapdown;
+extern s16 D_8010AA98_slapdown;
+extern s16 D_8010AAA0_slapdown;
+void func_80106780_slapdown(omObjData *obj);
 
 extern u8 D_8010AA6E_slapdown;
 extern s16 D_8010AA52_slapdown;
@@ -199,7 +232,308 @@ void func_801066E4_slapdown(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80106780_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80106900_slapdown);
+void func_80106900_slapdown(omObjData *obj) {
+    SlapdownWork *wk[4];
+    omObjData *ob[4];
+    SlapdownWork *w;
+    s16 i;
+    s16 j;
+    s16 max;
+    s16 found;
+    s16 any;
+
+    w = (SlapdownWork *)&D_8010AAB0_slapdown[obj->work[0] + 11];
+    for (i = 0; i < 4; i++) {
+        wk[i] = (SlapdownWork *)&D_8010AAB0_slapdown[i + 11];
+        ob[i] = wk[i]->obj;
+    }
+    switch (D_8010AA6E_slapdown) {
+        case 3:
+        case 4:
+        case 5:
+            if (GwPlayer[obj->work[0]].stat & 1) {
+                func_80105B3C_slapdown(obj->work[0]);
+                if (D_8010AA6E_slapdown == 5) {
+                    func_80106780_slapdown(obj);
+                }
+            }
+            if (obj->work[0] == 3) {
+                if (D_8010AA74_slapdown > 0) {
+                    for (i = 0; i < 4; i++) {
+                        if (*(s32 *)&wk[i]->unk_04 == 0) {
+                            if (D_800D5558_main[ob[i]->work[3]] & 0x8000) {
+                                wk[i]->unk_06 = 1;
+                            }
+                        }
+                    }
+                }
+                any = 0;
+                for (i = 0; i < 4; i++) {
+                    if ((wk[i]->unk_06 != 0) & (wk[i]->unk_06 < 99)) {
+                        any = 1;
+                    }
+                }
+                if (any == 1) {
+                    max = 1;
+                    for (i = 0; i < 4; i++) {
+                        if (max < wk[i]->unk_06 && wk[i]->unk_06 < 99) {
+                            max = wk[i]->unk_06;
+                        }
+                    }
+                    if (D_8010AA74_slapdown % 3 == 0) {
+                        j = rand8() % 4;
+                        while (1) {
+                            if (wk[j]->unk_06 == max) {
+                                func_8004AC98_main(0x47B, ob[j]->work[0]);
+                                func_80106338_slapdown(ob[j], 2, 2, 0, &wk[j]->unk_04);
+                                func_8001C92C_main(ob[j]->model[4], 1.0f);
+                                wk[j]->unk_06 = 99;
+                                wk[j]->unk_08 = D_8010AA98_slapdown;
+                                D_8010AA98_slapdown++;
+                                if (D_8010AA30_slapdown == 1) {
+                                    wk[j]->unk_0A = D_8010AA74_slapdown;
+                                } else {
+                                    wk[j]->unk_0A = -1;
+                                    D_8010AAA0_slapdown++;
+                                }
+                                break;
+                            }
+                            j++;
+                            if (j >= 4) {
+                                j = 0;
+                            }
+                        }
+                        for (i = 0; i < 4; i++) {
+                            if (j != i) {
+                                if ((wk[i]->unk_06 != 0) & (wk[i]->unk_06 < 99)) {
+                                    wk[i]->unk_06++;
+                                }
+                            }
+                        }
+                    }
+                }
+                for (i = 0; i < 4; i++) {
+                    if (wk[i]->unk_04 == 2 && HmfModelData[ob[i]->model[0]].unk40 >= 10.0f) {
+                        func_8001C6A8_main(ob[i]->model[0], 9.0f);
+                        func_8001C92C_main(ob[i]->model[0], 0.0f);
+                        if (wk[i]->unk_0E == 0) {
+                            wk[i]->unk_0E = 1;
+                        }
+                    }
+                }
+                D_8010AA10_slapdown = 0;
+                for (i = 0; i < 4; i++) {
+                    if ((wk[i]->unk_06 != 0) & (wk[i]->unk_06 != 100)) {
+                        D_8010AA10_slapdown = 1;
+                    }
+                }
+            }
+            switch (w->unk_0E) {
+                case 0:
+                    w->unk_18 = 0.0f;
+                    break;
+                case 1:
+                    w->unk_18 = func_801059BC_slapdown(w->unk_18, 20.0f);
+                    switch (w->unk_08) {
+                        case 0:
+                            if (w->unk_18 >= 93.0f) {
+                                w->unk_18 = 93.0f;
+                                w->unk_0E = 50;
+                                func_8001C6A8_main(obj->model[2], 8.0f);
+                                func_8001C92C_main(obj->model[2], 1.0f);
+                                func_8004AC98_main(0x47C, obj->work[0]);
+                            }
+                            break;
+                        case 1:
+                            if (w->unk_18 >= 91.0f) {
+                                w->unk_18 = 91.0f;
+                                w->unk_0E = 50;
+                                func_8001C6A8_main(obj->model[2], 8.0f);
+                                func_8001C92C_main(obj->model[2], 1.0f);
+                                func_8004AC98_main(0x47C, obj->work[0]);
+                            }
+                            break;
+                        case 2:
+                            if (w->unk_18 >= 89.0f) {
+                                w->unk_18 = 89.0f;
+                                w->unk_0E = 50;
+                                func_8001C6A8_main(obj->model[2], 8.0f);
+                                func_8001C92C_main(obj->model[2], 1.0f);
+                                func_8004AC98_main(0x47C, obj->work[0]);
+                            }
+                            break;
+                        case 3:
+                            if (w->unk_18 >= 87.0f) {
+                                w->unk_18 = 87.0f;
+                                w->unk_0E = 50;
+                                func_8001C6A8_main(obj->model[2], 8.0f);
+                                func_8001C92C_main(obj->model[2], 1.0f);
+                                func_8004AC98_main(0x47C, obj->work[0]);
+                            }
+                            break;
+                    }
+                    break;
+                case 50:
+                    if (D_8010AA74_slapdown < -29) {
+                        if (D_8010AA30_slapdown != 1) {
+                            w->unk_0E = 99;
+                        } else {
+                            w->unk_0E = 100;
+                        }
+                    }
+                    break;
+                case 99:
+                    if (w->unk_18 <= 15.0f || w->unk_18 >= 345.0f) {
+                        w->unk_18 = 0.0f;
+                        w->unk_0E = 100;
+                    } else {
+                        w->unk_18 = func_801059BC_slapdown(w->unk_18, -15.0f);
+                    }
+                    break;
+                case 100:
+                    w->unk_06 = 100;
+                    if (w->unk_0A == -1) {
+                        switch (w->unk_0C) {
+                            case 0:
+                                if (D_8010AA16_slapdown[obj->work[0]] == -1) {
+                                    D_8010AA16_slapdown[obj->work[0]] = func_8004AC98_main(0x47E, obj->work[0]);
+                                    func_8004ACE0_main(0x286, obj->work[0]);
+                                }
+                                obj->rot.y = func_801059BC_slapdown(obj->rot.y, 20.0f);
+                                if (GwPlayer[obj->work[0]].chr != 5) {
+                                    obj->trans.x += D_8010A7B0_slapdown[obj->work[1]].x;
+                                    obj->trans.z += D_8010A7B0_slapdown[obj->work[1]].z;
+                                } else {
+                                    obj->trans.x += D_8010A7D0_slapdown[obj->work[1]].x;
+                                    obj->trans.z += D_8010A7D0_slapdown[obj->work[1]].z;
+                                }
+                                func_8010629C_slapdown(obj, 3, 0, 5, 2, &w->unk_04);
+                                func_8001C92C_main(obj->model[0], 1.0f);
+                                if ((s16)obj->rot.y == D_8010A720_slapdown[obj->work[1]]) {
+                                    w->unk_0C = 1;
+                                    obj->rot.y = D_8010A720_slapdown[obj->work[1]];
+                                }
+                                break;
+                            case 1:
+                                func_8010629C_slapdown(obj, 3, 0, 5, 1, &w->unk_04);
+                                break;
+                        }
+                    }
+                    break;
+            }
+            break;
+        case 6:
+            if (w->unk_0A == -1) {
+                switch (w->unk_0C) {
+                    case 0:
+                        if (D_8010AA16_slapdown[obj->work[0]] == -1) {
+                            D_8010AA16_slapdown[obj->work[0]] = func_8004AC98_main(0x47E, obj->work[0]);
+                            func_8004ACE0_main(0x286, obj->work[0]);
+                        }
+                        obj->rot.y = func_801059BC_slapdown(obj->rot.y, 20.0f);
+                        if (GwPlayer[obj->work[0]].chr != 5) {
+                            obj->trans.x += D_8010A7B0_slapdown[obj->work[1]].x;
+                            obj->trans.z += D_8010A7B0_slapdown[obj->work[1]].z;
+                        } else {
+                            obj->trans.x += D_8010A7D0_slapdown[obj->work[1]].x;
+                            obj->trans.z += D_8010A7D0_slapdown[obj->work[1]].z;
+                        }
+                        func_8010629C_slapdown(obj, 3, 0, 5, 2, &w->unk_04);
+                        func_8001C92C_main(obj->model[0], 1.0f);
+                        if ((s16)obj->rot.y == D_8010A720_slapdown[obj->work[1]]) {
+                            w->unk_0C = 1;
+                            obj->rot.y = D_8010A720_slapdown[obj->work[1]];
+                        }
+                        break;
+                    case 1:
+                        func_8010629C_slapdown(obj, 3, 0, 5, 1, &w->unk_04);
+                        break;
+                }
+            }
+            break;
+        case 7:
+        case 8:
+            if (w->unk_16 == 0) {
+                switch (w->unk_0C) {
+                    case 0:
+                        obj->rot.y = func_801059BC_slapdown(obj->rot.y, 20.0f);
+                        if (GwPlayer[obj->work[0]].chr != 5) {
+                            obj->trans.x += D_8010A7B0_slapdown[obj->work[1]].x;
+                            obj->trans.z += D_8010A7B0_slapdown[obj->work[1]].z;
+                        } else {
+                            obj->trans.x += D_8010A7D0_slapdown[obj->work[1]].x;
+                            obj->trans.z += D_8010A7D0_slapdown[obj->work[1]].z;
+                        }
+                        func_8010629C_slapdown(obj, 1, 0, 3, 2, &w->unk_04);
+                        func_8001C92C_main(obj->model[0], 1.0f);
+                        if ((s16)obj->rot.y == D_8010A720_slapdown[obj->work[1]]) {
+                            w->unk_0C = 1;
+                            obj->rot.y = D_8010A720_slapdown[obj->work[1]];
+                        }
+                        break;
+                    case 1:
+                        if (D_8010AA6E_slapdown == 8 && D_8010AA74_slapdown >= 0) {
+                            func_8010629C_slapdown(obj, 4, 0, 5, 0, &w->unk_04);
+                            func_80045ED0_main((D_8010A6A0_slapdown[GwPlayer[obj->work[0]].chr] << 16) | 0x30);
+                            w->unk_0C = 2;
+                        } else {
+                            func_8010629C_slapdown(obj, 0, 0, 5, 1, &w->unk_04);
+                        }
+                        break;
+                    case 2:
+                        break;
+                }
+            } else {
+                switch (w->unk_0C) {
+                    case 0:
+                        obj->rot.y = func_801059BC_slapdown(obj->rot.y, 20.0f);
+                        if (GwPlayer[obj->work[0]].chr != 5) {
+                            obj->trans.x += D_8010A7B0_slapdown[obj->work[1]].x;
+                            obj->trans.z += D_8010A7B0_slapdown[obj->work[1]].z;
+                        } else {
+                            obj->trans.x += D_8010A7D0_slapdown[obj->work[1]].x;
+                            obj->trans.z += D_8010A7D0_slapdown[obj->work[1]].z;
+                        }
+                        func_8010629C_slapdown(obj, 3, 0, 3, 2, &w->unk_04);
+                        func_8001C92C_main(obj->model[0], 1.0f);
+                        if ((s16)obj->rot.y == D_8010A720_slapdown[obj->work[1]]) {
+                            w->unk_0C = 1;
+                            obj->rot.y = D_8010A720_slapdown[obj->work[1]];
+                        }
+                        break;
+                    case 1:
+                        if (D_8010AA6E_slapdown == 8 && D_8010AA32_slapdown != 0 && D_8010AA74_slapdown >= 0) {
+                            func_8010629C_slapdown(obj, 5, 0, 5, 0, &w->unk_04);
+                            if (D_8010AA16_slapdown[obj->work[0]] != -1) {
+                                HuAudFXStop(D_8010AA16_slapdown[obj->work[0]]);
+                            }
+                            w->unk_0C = 2;
+                        } else {
+                            func_8010629C_slapdown(obj, 3, 0, 5, 1, &w->unk_04);
+                        }
+                        break;
+                    case 2:
+                        break;
+                }
+            }
+            if (obj->work[0] == 3 && D_8010AA32_slapdown == 0) {
+                found = 0;
+                for (i = 0; i < 4; i++) {
+                    if (wk[i]->unk_16 != 0) {
+                        if (wk[i]->unk_04 != 3 || (s16)ob[i]->rot.y != D_8010A720_slapdown[ob[i]->work[1]]) {
+                            found = 1;
+                        }
+                    }
+                }
+                if (found == 0) {
+                    D_8010AA32_slapdown = 1;
+                }
+            }
+            break;
+    }
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[2], w->unk_18, D_8010A730_slapdown[obj->work[1]], 0.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80107858_slapdown);
 

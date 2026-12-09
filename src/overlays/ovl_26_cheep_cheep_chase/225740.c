@@ -1,5 +1,23 @@
 #include "common.h"
 
+#define ANIMMDL_MAX 40
+
+#define ANIMMDL_STATE_INVISIBLE -1
+#define ANIMMDL_STATE_WAIT 0
+#define ANIMMDL_STATE_ANIM 1
+
+typedef struct {
+    /* 0x00 */ s8 set;
+    /* 0x04 */ s32 attr;
+    /* 0x08 */ s8 state;
+    /* 0x0A */ s16 modelId;
+    /* 0x0C */ f32 freq;
+    /* 0x10 */ f32 animTimer;
+    /* 0x14 */ f32 animStart;
+} AnimModelData; // Size 0x18
+
+extern AnimModelData *D_8010E394_cheep_cheep_chase;
+
 typedef struct UnkCheepCheepChase {
     /* 0x00 */ char unk_00[0x10];
     /* 0x10 */ u8 unk_10;
@@ -85,7 +103,19 @@ void func_80105E50_cheep_cheep_chase(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105E74_cheep_cheep_chase);
+void func_80105E74_cheep_cheep_chase(void) {
+    if (CRot.x > 360.0f) {
+        CRot.x -= 360.0f;
+    } else if (CRot.x < 0.0f) {
+        CRot.x += 360.0f;
+    }
+    if (CRot.y > 360.0f) {
+        CRot.y -= 360.0f;
+    } else if (CRot.y < 0.0f) {
+        CRot.y += 360.0f;
+    }
+    func_8010D8FC_cheep_cheep_chase(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105F50_cheep_cheep_chase);
 
@@ -319,7 +349,16 @@ s32 func_8010DA74_cheep_cheep_chase(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DA84_cheep_cheep_chase);
+void func_8010DA84_cheep_cheep_chase(s16 id, s32 posX, s32 posY) {
+    CheepCheepChaseSprite *entry = &D_8010E390_cheep_cheep_chase[id];
+
+    if (entry->active != 0) {
+        func_80054FF8_main(entry->sprite, 0, 0);
+        HuSprAttrReset(entry->sprite, 0, 0x8000);
+        func_80054904_main(entry->sprite, 0, posX, posY);
+        entry->active = 2;
+    }
+}
 
 void func_8010DB24_cheep_cheep_chase(s16 id) {
     CheepCheepChaseSprite *entry = &D_8010E390_cheep_cheep_chase[id];
@@ -336,7 +375,37 @@ void func_8010DB80_cheep_cheep_chase(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DB8C_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DC7C_cheep_cheep_chase);
+s32 func_8010DC7C_cheep_cheep_chase(s16 animModelId, f32 posX, f32 posY, f32 posZ, f32 rotX, f32 rotY, f32 rotZ, f32 scale, f32 animStart) {
+    AnimModelData *animModel;
+    HmfModel *hmfModel;
+
+    if (animModelId >= ANIMMDL_MAX) {
+        return FALSE;
+    }
+    if (!D_8010E394_cheep_cheep_chase[animModelId].set) {
+        return FALSE;
+    }
+    animModel = &D_8010E394_cheep_cheep_chase[animModelId];
+    hmfModel = &HmfModelData[animModel->modelId];
+    if ((hmfModel->unk18 & 4) && animModel->state == ANIMMDL_STATE_INVISIBLE) {
+        Hu3DModelPosSet(animModel->modelId, posX, posY, posZ);
+        Hu3DModelRotSet(animModel->modelId, rotX, rotY, rotZ);
+        Hu3DModelScaleSet(animModel->modelId, scale, scale, scale);
+        if (animStart == 0.0f) {
+            func_8001C258_main(animModel->modelId, 4, 0);
+            animModel->state = ANIMMDL_STATE_ANIM;
+            animModel->animStart = 0.0f;
+            animModel->animTimer = 0.0f;
+            hmfModel->unk44 = animModel->freq;
+        } else {
+            animModel->state = ANIMMDL_STATE_WAIT;
+            animModel->animStart = animStart;
+            animModel->animTimer = 0.0f;
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DDF4_cheep_cheep_chase);
 
@@ -352,6 +421,14 @@ u8 func_8010DF48_cheep_cheep_chase(f32 *out, u8 *timer, f32 start, f32 end, f32 
     return FALSE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DFC0_cheep_cheep_chase);
+f32 func_8010DFC0_cheep_cheep_chase(f32 t, f32 p0, f32 p1, f32 p2) {
+    f32 u = 1.0f - t;
+    f32 ret;
+
+    ret = u * u * p0;
+    ret += 2.0f * u * t * p1;
+    ret += u * u * p2; // Bug? Should be t * t * p2.
+    return ret;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E350_cheep_cheep_chase);

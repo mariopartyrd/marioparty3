@@ -1,8 +1,66 @@
 #include "common.h"
+#include "overlays/minigame.h"
+
+typedef struct BounceWork {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 unk02;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ u16 unk06;
+    /* 0x08 */ u16 unk08;
+    /* 0x0A */ u16 unk0A;
+    /* 0x0C */ u16 unk0C;
+    /* 0x0E */ u16 unk0E[4];
+    /* 0x16 */ u16 unk16;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ omObjData *unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ char unk30[4];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ char unk48[4];
+    /* 0x4C */ Vec unk4C;
+    /* 0x58 */ char unk58[0xC];
+    /* 0x64 */ f32 unk64;
+    /* 0x68 */ f32 unk68;
+    /* 0x6C */ f32 unk6C;
+    /* 0x70 */ char unk70[4];
+    /* 0x74 */ f32 unk74;
+    /* 0x78 */ omObjData *unk78;
+    /* 0x7C */ char unk7C[0x26];
+    /* 0xA2 */ u16 unkA2;
+    /* 0xA4 */ char unkA4[4];
+    /* 0xA8 */ u16 unkA8;
+} BounceWork;
+
+typedef struct BounceStateData {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 unk02;
+} BounceStateData;
+
+typedef struct BounceArrowData {
+    /* 0x00 */ s16 unk00;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+} BounceArrowData;
+
+f32 func_80106434_bounce_n_trounce(omObjData *);
+void func_80108454_bounce_n_trounce(omObjData *, f32);
+void func_8010846C_bounce_n_trounce(omObjData *);
+void func_801085EC_bounce_n_trounce(omObjData *);
+void func_80108350_bounce_n_trounce(omObjData *);
+void func_80108398_bounce_n_trounce(omObjData *, omObjData *);
+void func_80108EFC_bounce_n_trounce(omObjData *, f32, f32, f32);
+void func_80108F98_bounce_n_trounce(omObjData *);
 
 typedef struct {
     /* 0x00 */ char unk00[0x2C];
-    /* 0x2C */ s32 unk2C;
+    /* 0x2C */ f32 unk2C;
     /* 0x30 */ char unk30[0xC];
     /* 0x3C */ s32 unk3C;
     /* 0x40 */ f32 unk40;
@@ -95,7 +153,308 @@ void func_801070CC_bounce_n_trounce(omObjData *obj) {
     func_80107114_bounce_n_trounce(obj, D_8010ABD8_bounce_n_trounce[index], D_8010ABDC_bounce_n_trounce[index], D_8010ABE0_bounce_n_trounce[index]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80107114_bounce_n_trounce);
+void func_80107114_bounce_n_trounce(omObjData *obj, s8 stickX, s8 stickY, u16 btn) {
+    BounceWork *w;
+    BounceWork *ow;
+    BounceArrowData *arrow;
+    omObjData *other;
+    f32 angle;
+    f32 speed;
+    f32 rotY;
+    f32 ground;
+    f32 power;
+    f32 myPow;
+    f32 otherPow;
+    s16 snd;
+    s32 i;
+
+    w = obj->data;
+    angle = atan2df(stickX, -stickY) + CRot.y;
+    speed = HuSqrtf(stickX * stickX + stickY * stickY) * 0.1f;
+    rotY = obj->rot.y;
+    ground = func_80106434_bounce_n_trounce(obj);
+    if (w->unk1C != NULL) {
+        if (((BounceStateData *)w->unk1C->data)->unk02 == 1) {
+            if (w->unkA8 == 0) {
+                omVibrate(w->unk00, 2, 3, 10);
+                w->unkA8 = 10;
+            } else {
+                w->unkA8--;
+            }
+        } else if (w->unkA8 >= 6) {
+            w->unkA8--;
+        } else {
+            w->unkA8 = 0;
+        }
+    } else if (w->unkA8 >= 6) {
+        w->unkA8--;
+    } else {
+        w->unkA8 = 0;
+    }
+    switch (w->unk04) {
+        case 4:
+            if (w->unk0C == 1) {
+                snd = func_8004ACE0_main(0x3BE, w->unk00);
+                if (func_800E6E8C_minigame() != 2) {
+                    func_8004AAD0_main(snd, 0x75);
+                }
+                w->unk0A++;
+                if (w->unk0A >= 4) {
+                    w->unk0A = 1;
+                }
+                power = (w->unk0A - 1) * 50.0f * 0.24f + 70.0f;
+                w->unk0C = 0;
+            } else {
+                w->unk0A = 0;
+                power = 37.5f;
+                snd = func_8004ACE0_main(0x3B5, w->unk00);
+                if (func_800E6E8C_minigame() != 2) {
+                    func_8004AAD0_main(snd, 0x75);
+                }
+            }
+            func_80108454_bounce_n_trounce(obj, power);
+            w->unk08 = 1;
+            w->unk04 = 3;
+        case 2:
+            w->unk34 = sindf(angle) * speed;
+            w->unk38 = cosdf(angle) * speed;
+            if (stickX != 0 || stickY != 0) {
+                rotY = angle;
+            }
+            if (btn & 0x8000) {
+                w->unk0C = 1;
+            }
+            break;
+    }
+    if (w->unk08 == 1) {
+        if (w->unk44 == 0.0f && (btn & 0x2000) && w->unk0A != 0 && w->unk02 == 0) {
+            snd = func_8004ACE0_main(0x3C7, w->unk00);
+            if (func_800E6E8C_minigame() != 2) {
+                func_8004AAD0_main(snd, 0x75);
+            }
+            w->unk02 = 1;
+            w->unk44 = obj->trans.y / 1500.0f * 140.0f + 20.0f;
+            if (w->unk44 > 160.0f) {
+                w->unk44 = 160.0f;
+            }
+            w->unk2C = 0.0f;
+            w->unk3C = 0.0f;
+            w->unk40 = obj->trans.y;
+            w->unk74 = 85.0f;
+            func_8001C258_main(obj->model[3], 4, 0);
+            func_8001C814_main(obj->model[3], 3, 2);
+            func_8001C6A8_main(obj->model[3], 0.0f);
+            w->unk06 = 1;
+            arrow = w->unk78->data;
+            arrow->unk00 = 3;
+            arrow->unk04 = obj->rot.y + 180.0f;
+            if (arrow->unk04 >= 360.0f) {
+                arrow->unk04 -= 360.0f;
+            }
+            arrow->unk08 = w->unk44 / 0.6666667f;
+            if (arrow->unk08 < 15.0f) {
+                arrow->unk08 = 15.0f;
+            }
+            if (arrow->unk08 > 100.0f) {
+                arrow->unk08 = 100.0f;
+            }
+            w->unk78->work[2] = 0;
+            w->unk78->work[0] = 1;
+        }
+        if (w->unk44 != 0.0f) {
+            rotY += w->unk44;
+        }
+        w->unk3C += 1.0f;
+        obj->trans.y = w->unk2C * w->unk3C + w->unk40 - w->unk3C * 2.4f * w->unk3C;
+        if (w->unk16 == 0) {
+            w->unk34 = sindf(angle) * speed;
+            w->unk38 = cosdf(angle) * speed;
+            if ((stickX != 0 || stickY != 0) && w->unk44 == 0.0f) {
+                rotY = angle;
+            }
+        } else {
+            obj->trans.x += w->unk64;
+            obj->trans.z += w->unk68;
+        }
+        obj->trans.x += w->unk34;
+        obj->trans.z += w->unk38;
+        func_801085EC_bounce_n_trounce(obj);
+        for (i = 0; i < 4; i++) {
+            if (i == w->unk00) {
+                continue;
+            }
+            other = D_8010AEDC_bounce_n_trounce[i];
+            ow = other->data;
+            if (w->unk02 != 1) {
+                if (w->unk0E[i] & 1) {
+                    if (ow->unk02 == 1) {
+                        w->unk16 = 1;
+                        atan2df(obj->trans.x - other->trans.x, -(obj->trans.z - other->trans.z));
+                        func_80108398_bounce_n_trounce(other, obj);
+                        func_80108EFC_bounce_n_trounce(obj, obj->trans.x, obj->trans.y + 120.0f, obj->trans.z);
+                    } else {
+                        w->unk2C = 0.0f;
+                        w->unk3C = 0.0f;
+                        w->unk40 = obj->trans.y;
+                    }
+                } else if (w->unk0E[i] & 2) {
+                    if (ow->unk02 == 1) {
+                        w->unk16 = 1;
+                        atan2df(obj->trans.x - other->trans.x, -(obj->trans.z - other->trans.z));
+                        func_80108398_bounce_n_trounce(other, obj);
+                        func_80108EFC_bounce_n_trounce(obj, obj->trans.x, obj->trans.y + 70.0f, obj->trans.z);
+                    } else {
+                        w->unk38 = -w->unk38;
+                        w->unk34 = -w->unk34;
+                        w->unk16 = 1;
+                    }
+                } else if (w->unk0E[i] & 4) {
+                    if (ow->unk02 == 1) {
+                        w->unk16 = 1;
+                        atan2df(obj->trans.x - other->trans.x, -(obj->trans.z - other->trans.z));
+                        func_80108398_bounce_n_trounce(other, obj);
+                        func_80108EFC_bounce_n_trounce(obj, obj->trans.x, obj->trans.y, obj->trans.z);
+                    } else {
+                        w->unk2C = 50.0f;
+                        w->unk3C = 0.0f;
+                        w->unk40 = obj->trans.y;
+                    }
+                }
+            } else {
+                w->unkA2 = 1;
+                if (w->unk0E[i] & 1) {
+                    func_80108EFC_bounce_n_trounce(obj, obj->trans.x, obj->trans.y + 120.0f, obj->trans.z);
+                    omVibrate(w->unk00, 2, 2, 20);
+                    if (ow->unk02 == 1) {
+                        if ((otherPow = ow->unk44) == (myPow = w->unk44)) {
+                            func_80108350_bounce_n_trounce(obj);
+                            func_80108350_bounce_n_trounce(other);
+                        } else if (myPow < otherPow) {
+                            w->unk16 = 1;
+                            atan2df(obj->trans.x - other->trans.x, -(obj->trans.z - other->trans.z));
+                            func_80108398_bounce_n_trounce(other, obj);
+                            func_80108350_bounce_n_trounce(obj);
+                        } else {
+                            ow->unk16 = 1;
+                            atan2df(other->trans.x - obj->trans.x, -(other->trans.z - obj->trans.z));
+                            func_80108398_bounce_n_trounce(obj, other);
+                            func_80108350_bounce_n_trounce(other);
+                        }
+                    } else {
+                        ow->unk16 = 1;
+                        atan2df(other->trans.x - obj->trans.x, -(other->trans.z - obj->trans.z));
+                        func_80108398_bounce_n_trounce(obj, other);
+                    }
+                } else if (w->unk0E[i] & 2) {
+                    func_80108EFC_bounce_n_trounce(obj, obj->trans.x, obj->trans.y + 70.0f, obj->trans.z);
+                    omVibrate(w->unk00, 2, 2, 20);
+                    if (ow->unk02 == 1) {
+                        if ((otherPow = ow->unk44) == (myPow = w->unk44)) {
+                            func_80108350_bounce_n_trounce(obj);
+                            func_80108350_bounce_n_trounce(other);
+                        } else if (myPow < otherPow) {
+                            w->unk16 = 1;
+                            atan2df(obj->trans.x - other->trans.x, -(obj->trans.z - other->trans.z));
+                            func_80108398_bounce_n_trounce(other, obj);
+                            func_80108350_bounce_n_trounce(obj);
+                        } else {
+                            ow->unk16 = 1;
+                            atan2df(other->trans.x - obj->trans.x, -(other->trans.z - obj->trans.z));
+                            func_80108398_bounce_n_trounce(obj, other);
+                            func_80108350_bounce_n_trounce(other);
+                        }
+                    } else {
+                        ow->unk16 = 1;
+                        atan2df(other->trans.x - obj->trans.x, -(other->trans.z - obj->trans.z));
+                        func_80108398_bounce_n_trounce(obj, other);
+                    }
+                } else if (w->unk0E[i] & 4) {
+                    func_80108EFC_bounce_n_trounce(obj, obj->trans.x, obj->trans.y, obj->trans.z);
+                    omVibrate(w->unk00, 2, 2, 20);
+                    if (ow->unk02 == 1) {
+                        if ((otherPow = ow->unk44) == (myPow = w->unk44)) {
+                            func_80108350_bounce_n_trounce(obj);
+                            func_80108350_bounce_n_trounce(other);
+                        } else if (myPow < otherPow) {
+                            w->unk16 = 1;
+                            atan2df(obj->trans.x - other->trans.x, -(obj->trans.z - other->trans.z));
+                            func_80108398_bounce_n_trounce(other, obj);
+                            func_80108350_bounce_n_trounce(obj);
+                        } else {
+                            ow->unk16 = 1;
+                            atan2df(other->trans.x - obj->trans.x, -(other->trans.z - obj->trans.z));
+                            func_80108398_bounce_n_trounce(obj, other);
+                            func_80108350_bounce_n_trounce(other);
+                        }
+                    } else {
+                        ow->unk16 = 1;
+                        atan2df(other->trans.x - obj->trans.x, -(other->trans.z - obj->trans.z));
+                        func_80108398_bounce_n_trounce(obj, other);
+                    }
+                }
+            }
+        }
+        if (obj->trans.y < ground) {
+            obj->trans.y = ground;
+            w->unk20 = 4.0f;
+            w->unk24 = 1.0f;
+            w->unk04 = 2;
+            w->unk34 = w->unk38 = 0.0f;
+            w->unk0C = 0;
+            func_80108350_bounce_n_trounce(obj);
+            w->unk78->work[0] = 0;
+            w->unk06 = 0;
+            w->unk08 = 0;
+            w->unk64 = w->unk68 = 0.0f;
+            w->unk74 = 55.0f;
+            func_80108F98_bounce_n_trounce(obj);
+        }
+    }
+    w->unk64 *= w->unk6C;
+    w->unk68 *= w->unk6C;
+    if (fabs(w->unk64) < 0.01f) {
+        w->unk64 = 0.0f;
+    }
+    if (fabs(w->unk68) < 0.01f) {
+        w->unk68 = 0.0f;
+    }
+    if (w->unk64 == 0.0f && w->unk68 == 0.0f) {
+        w->unk16 = 0;
+    } else {
+        obj->trans.x += w->unk64;
+        obj->trans.z += w->unk68;
+    }
+    omSetRot(obj, obj->rot.x, rotY, obj->rot.z);
+    if (obj->rot.y >= 360.0f) {
+        obj->rot.y -= 360.0f;
+    }
+    Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    if (ground == -100000.0f) {
+        func_8001C258_main(obj->model[2], 4, 4);
+    } else {
+        w->unk28 = 1.5 - fabs(obj->trans.y - ground) / 900.0 * 1.2f;
+        if (w->unk28 < 0.3f) {
+            w->unk28 = 0.3f;
+        }
+        func_8001C258_main(obj->model[2], 4, 0);
+        Hu3DModelPosSet(obj->model[2], obj->trans.x, ground + 1.0f, obj->trans.z);
+        Hu3DModelScaleSet(obj->model[2], w->unk28, 1.0f, w->unk28);
+    }
+    if (w->unk06 == 1) {
+        Hu3DModelPosSet(obj->model[3], obj->trans.x, obj->trans.y + 60.0f, obj->trans.z);
+    }
+    func_8010846C_bounce_n_trounce(obj);
+    if (obj->trans.y < -45.0f && w->unk08 == 1 && w->unk02 != 2) {
+        func_8004AC98_main(0x3D0, w->unk00);
+        w->unk02 = 2;
+        w->unk34 = w->unk38 = w->unk64 = w->unk68 = 0.0f;
+        D_8010AEBC_bounce_n_trounce--;
+    }
+    w->unk4C.x = obj->trans.x;
+    w->unk4C.y = obj->trans.y;
+    w->unk4C.z = obj->trans.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80107EDC_bounce_n_trounce);
 
@@ -121,7 +480,7 @@ void func_80108398_bounce_n_trounce(omObjData *attacker, omObjData *target) {
     targetData->friction = 0.8f;
 }
 
-void func_80108454_bounce_n_trounce(omObjData *arg0, s32 arg1) {
+void func_80108454_bounce_n_trounce(omObjData *arg0, f32 arg1) {
     func_80108454_bounce_n_trounce_ObjData *temp_data = arg0->data;
 
     temp_data->unk2C = arg1;
@@ -169,7 +528,7 @@ void func_80108CA8_bounce_n_trounce(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108D28_bounce_n_trounce);
 
-void func_80108EFC_bounce_n_trounce(omObjData *obj) {
+void func_80108EFC_bounce_n_trounce(omObjData *obj, f32 x, f32 y, f32 z) {
     func_8001C258_main(obj->model[4], 4, 0);
     Hu3DModelPosSet(obj->model[4], obj->trans.x, obj->trans.y + 200.0f, obj->trans.z);
     Hu3DModelRotSet(obj->model[4], 0.0f, CRot.y, 0.0f);

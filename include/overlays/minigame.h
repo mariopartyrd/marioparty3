@@ -21,7 +21,7 @@ typedef struct {
     /* 0x018 */ char unk18[0x1C];
     /* 0x034 */ f32 unk34;
     /* 0x038 */ f32 unk38;
-    /* 0x03C */ char unk3C[4];
+    /* 0x03C */ f32 unk3C;
     /* 0x040 */ s32 unk40;
     /* 0x044 */ f32 unk44;
     /* 0x048 */ f32 unk48;
@@ -73,7 +73,11 @@ typedef struct {
     /* 0x04 */ s8 unk04;
     /* 0x05 */ s8 unk05;
     /* 0x06 */ s8 unk06;
-    /* 0x07 */ char unk07[0x11];
+    /* 0x07 */ char unk07[1];
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
     /* 0x18 */ s8 unk18;
     /* 0x19 */ char unk19[3];
     /* 0x1C */ s16 unk1C;
@@ -87,13 +91,13 @@ void func_800E18D8_minigame(void);
 void func_800E19F0_minigame(s8);
 void func_800E1BA8_minigame(omObjData *, u32, s32, u16, s32, s32);
 void func_800E4E30_minigame(omObjData *);
-void func_800E5690_minigame(omObjData *, u16);
+s32 func_800E5690_minigame(omObjData *, u16);
 void func_800E5A00_minigame(omObjData *, u16, s32, s32, u16);
 void func_800E5EA0_minigame(D_80111B50_vine_with_me_Struct *);
 u8 func_800E6E8C_minigame(void);
 void func_800E6F1C_minigame(void);
 void func_800E6F34_minigame(s32);
-void func_800E6F40_minigame(void);
+u8 func_800E6F40_minigame(void);
 
 extern s16 D_800EBE28_minigame;
 extern s16 D_800EC1B8_minigame;

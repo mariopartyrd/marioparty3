@@ -59,6 +59,10 @@ D_801157C8_mstory1 = 0x801157C8; //rom:0x49BC58 type:f32 size:0xC force_migratio
 //mstory3
 D_80115AAC_mstory3 = 0x80115AAC; //rom:0x4C2AEC type:f32 size:0x78 force_migration:True
 D_80115B60_mstory3 = 0x80115B60; //rom:0x4C2BA0 type:f32 size:0x10 force_migration:True
+D_80115740_mstory3 = 0x80115740; //rom:0x4C2780 type:f32 size:0xC
+D_8011574C_mstory3 = 0x8011574C; //rom:0x4C278C type:f32 size:0xC
+D_80115794_mstory3 = 0x80115794; //rom:0x4C27D4 type:f32 size:0xC
+D_801157DC_mstory3 = 0x801157DC; //rom:0x4C281C type:f32 size:0xC
 
 //mstory4
 D_80111D5C_mstory4 = 0x80111D5C; //rom:0x4CEF8C type:f32 size:0x0C force_migration:True

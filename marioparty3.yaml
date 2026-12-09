@@ -563,6 +563,7 @@ segments:
     vram: 0x800D6B70
     dir: overlays/minigame
     name: minigame
+    subalign: 16 # minigame C rodata needs 16-byte input-section alignment
     exclusive_ram_id: board_code
     bss_size: 0x820
     subsegments:
@@ -2016,7 +2017,7 @@ segments:
       - [0x410910, c]
       - [0x424BB0, .data, 4108E0] #80119C70
       - [0x424BE0, data, 410910]
-      - [0x426370, .rodata, 410910] #8011B430
+      - [0x425E10, .rodata, 410910] #8011AED0
       - {0x426420, type: bss, vram: 0x8011B4E0, name: duel04_bss}
 
   - type: code
@@ -2030,7 +2031,7 @@ segments:
       - [0x426420, c]
       - [0x426450, c]
       - [0x436100, data, 426420] #80115680
-      - [0x4368F0, .rodata, 426450] #80115E70
+      - [0x436840, .rodata, 426450] #80115DC0
       - {0x436E20, type: bss, vram: 0x801163A0, name: duel05_bss}
 
   - type: code
@@ -2058,7 +2059,7 @@ segments:
       - [0x4461B0, c]
       - [0x4461E0, c]
       - [0x4551C0, data, 4461B0] #801149B0
-      - [0x455380, .rodata, 4461E0] #80114B70
+      - [0x4552D0, .rodata, 4461E0] #80114AC0
       - {0x4554C0, type: bss, vram: 0x80114CB0, name: duel10_bss}
 
   - type: code
@@ -2225,8 +2226,10 @@ segments:
     bss_size: 0x450
     subsegments:
       - [0x49BD40, c] # TODO: split at 49DF30, 4A7540, 4AC200 and 4B0E80? Having issues with rodata.
+      - [0x4AC200, c]
       - [0x4B1CC0, data, 49BD40] #8011B920
       - [0x4B2180, .rodata, 49BD40] #8011BDE0
+      - [0x4B2790, .rodata, 4AC200] #8011C3F0
       - {0x4B29E0, type: bss, vram: 0x8011C640, name: mstory2_bss}
 
   - type: code
@@ -2240,6 +2243,7 @@ segments:
       - [0x4B29E0, c]
       - [0x4B9A30, c]
       - [0x4C22A0, data, 4B29E0] #80115260
+      - [0x4C2530, .rodata, 4B29E0] #801154F0
       - [0x4C28C0, .rodata, 4B9A30] #80115880
       - {0x4C2BD0, type: bss, vram: 0x80115B90, name: mstory3_bss}
 
@@ -2279,9 +2283,11 @@ segments:
     subsegments:
       - [0x4DEB60, c]
       - [0x4E2C50, c]
+      - [0x4E3390, c]
       - [0x4E65C0, data, 4DEB60] #8010D400
       - [0x4E6780, .rodata, 4DEB60] #8010D5C0
       - [0x4E6B70, .rodata, 4E2C50] #8010D9B0
+      - [0x4E6B88, .rodata, 4E3390] #8010D9C8
       - {0x4E6DC0, type: bss, vram: 0x8010DC00, name: inst_bss}
 
   - type: code
@@ -2294,10 +2300,12 @@ segments:
     subsegments:
       - [0x4E6DC0, c]
       - [0x4E9120, c]
+      - [0x4EB420, c]
       - [0x4EBD50, c]
       - [0x4EBF10, data, 4E6DC0] #8010AAF0
       - [0x4EC0E0, .rodata, 4E6DC0] #8010ACC0
       - [0x4EC160, .rodata, 4E9120] #8010AD40
+      - [0x4EC1A0, .rodata, 4EB420] #8010AD80
       - {0x4EC1B0, type: bss, vram: 0x8010AD90, name: mgresultboard_bss}
 
   - type: code
@@ -2309,6 +2317,7 @@ segments:
     bss_size: 0x8A0
     subsegments:
       - [0x4EC1B0, c]
+      - [0x4EDCB0, c]
       - [0x4F00D0, data, 4EC1B0] #801098C0
       - [0x4F0170, .rodata, 4EC1B0] #80109960
       - {0x4F01F0, type: bss, vram: 0x801099E0, name: mgresultdealer_bss}
@@ -2414,8 +2423,10 @@ segments:
     bss_size: 0x28C0
     subsegments:
       - [0x523FD0, c]
+      - [0x524820, c]
       - [0x533180, data, 523FD0] #80114B50
       - [0x5332A0, .rodata, 523FD0] #80114C70
+      - [0x5332A8, .rodata, 524820] #80114C78
       - {0x5334D0, type: bss, vram: 0x80114EA0, name: opening_bss}
 
   - type: code
@@ -2475,11 +2486,13 @@ segments:
     vram: 0x801059A0
     dir: overlays/selmenu
     name: selmenu
+    align: 8 # data ends 8-aligned right before .rodata
     exclusive_ram_id: minigame # ovl_7F
     bss_size: 0x220
     subsegments:
       - [0x552F50, c]
       - [0x556240, data, 552F50] #80108C90
+      - [0x5575C8, .rodata, 552F50] #8010A018
       - {0x557620, type: bss, vram: 0x8010A070, name: selmenu_bss}
 
   - [0x557620, bin, unk_557620]

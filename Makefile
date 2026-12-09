@@ -316,6 +316,8 @@ build/src/2.0L/rmon/rmoncmds.c.o: OPTFLAGS = -O2
 build/src/2.0L/rmon/rmonregs.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/devmgr.c.o: OPTFLAGS = -O2
 build/src/2.0L/io/conteepprobe.c.o: OPTFLAGS = -O2
+# selmenu data ends 8-aligned (0x8010A018) right before its .rodata; keep gas from padding it to 16
+build/asm/data/overlays/selmenu/552F50.data.s.o: ASFLAGS += --no-pad-sections
 build/src/88CF0.c.o: CFLAGS = -G0 -mips3 -mgp32 -mfp32 -D_LANGUAGE_C -Wa,--force-n64align
 
 # Files that have scommon
@@ -336,6 +338,7 @@ build/src/overlays/ovl_80_shared_board/ECA50.c.o: CFLAGS = -G0 -mips3 -mgp32 -mf
 # by stripping the blank newline, this will cause functions with nop issues to match
 NOP_OBJECTS := \
 	build/src/sprput.c.o \
+	build/src/overlays/ovl_31_vine_with_me/276470.c.o \
 	build/src/overlays/ovl_2A_stacked_deck/240A10.c.o \
 	build/src/overlays/ovl_81_name/C9690.c.o \
 	build/src/overlays/duelresult/45A700.c.o \
@@ -377,10 +380,12 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_30_eye_sore/270EF0.c.o \
 	build/src/overlays/ovl_26_cheep_cheep_chase/225740.c.o \
 	build/src/overlays/mgresultdealer/4EC1B0.c.o \
+	build/src/overlays/mgresultdealer/4EDCB0.c.o \
 	build/src/overlays/ovl_27_pipe_cleaners/22E100.c.o \
 	build/src/overlays/ovl_22_curtain_call/20BFA0.c.o \
 	build/src/overlays/msetup/501C00.c.o \
 	build/src/overlays/mgresultboard/4E9120.c.o \
+	build/src/overlays/mgresultboard/4EB420.c.o \
 	build/src/overlays/mgresultbattle/4F3780.c.o \
 	build/src/overlays/ovl_20_the_beat_goes_on/1FE4D0.c.o \
 	build/src/overlays/ovl_04_boulder_ball/12DD30.c.o \
@@ -429,6 +434,7 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_81_name/C1BA0.c.o \
 	build/src/overlays/ovl_81_name/BFB40.c.o \
 	build/src/overlays/inst/4E2C50.c.o \
+	build/src/overlays/inst/4E3390.c.o \
 	build/src/overlays/w10/3B3620.c.o \
 	build/src/overlays/koopa/3C27C0.c.o \
 	build/src/overlays/ovl_3C_hey_batter_batter/2D3E70.c.o \
@@ -469,12 +475,14 @@ NOP_OBJECTS := \
 	build/src/overlays/w02/335610.c.o \
 	build/src/overlays/msetup/506F20.c.o \
 	build/src/overlays/opening/523FD0.c.o \
+	build/src/overlays/opening/524820.c.o \
 	build/src/overlays/opdueltutorial/464360.c.o \
 	build/src/overlays/opduel/460790.c.o \
 	build/src/overlays/opboardtutorial/3CDEC0.c.o \
 	build/src/overlays/opboard/3CA800.c.o \
 	build/src/overlays/mstory3/4B29E0.c.o \
 	build/src/overlays/mstory2/49BD40.c.o \
+	build/src/overlays/mstory2/4AC200.c.o \
 	build/src/overlays/duel02/3EC590.c.o \
 	build/src/overlays/ovl_34_bowser_toss/291020.c.o \
 	build/src/overlays/mstory5/4CF350.c.o \

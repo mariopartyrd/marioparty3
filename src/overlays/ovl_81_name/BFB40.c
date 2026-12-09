@@ -1,6 +1,24 @@
 #include "common.h"
 #include "ovl_81.h"
 
+typedef struct NameModelWork {
+    /* 0x00 */ Object *unk_00;
+    /* 0x04 */ f32 unk_04;
+} NameModelWork;
+
+Object *func_800D7F4C_name_81(void);
+void func_800D85B4_name_81(omObjData *);
+void func_800D87E8_name_81(omObjData *);
+s16 func_800D7DA0_name_81(s16);
+
+/* name_81's board objects are 0x4C bytes: the two s16 fields sit 2 bytes later than in Object */
+typedef struct NameObjectTail {
+    /* 0x00 */ s32 head[0x44 / 4];
+    /* 0x44 */ s16 unk44;
+    /* 0x46 */ s16 unk46;
+    /* 0x48 */ s16 unk48;
+} NameObjectTail; // sizeof 0x4C
+
 extern f32 D_80100E10_name_81;
 extern f32 D_80100E14_name_81;
 extern Object *D_801029C0_name_81;
@@ -39,7 +57,10 @@ void func_800D7D70_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7DA0_name_81);
+s16 func_800D7DA0_name_81(s16 arg0) {
+    D_801029C8_name_81[arg0]++;
+    return arg0;
+}
 
 s16 func_800D7DC8_name_81(s32 arg0) {
     s16 res = func_8001F1FC_main(DataRead(arg0), 8);
@@ -80,11 +101,97 @@ void func_800D7F0C_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7F4C_name_81);
+Object *func_800D7F4C_name_81(void) {
+    Object *temp_v0;
+
+    temp_v0 = HuMemMemoryAllocTemp(sizeof(NameObjectTail));
+    if (temp_v0 != NULL) {
+        D_801029C4_name_81++;
+        temp_v0->prev = D_801029C0_name_81;
+        temp_v0->next = NULL;
+        if (D_801029C0_name_81 != NULL) {
+            D_801029C0_name_81->next = temp_v0;
+        }
+        D_801029C0_name_81 = temp_v0;
+        temp_v0->flags = 8;
+        HuVecCopyXYZ(&temp_v0->coords, 0.0f, 0.0f, 0.0f);
+        HuVecCopyXYZ(&temp_v0->rot, 0.0f, 0.0f, 1.0f);
+        HuVecCopyXYZ(&temp_v0->scale, 1.0f, 1.0f, 1.0f);
+        temp_v0->velocity.x = 0.0f;
+        temp_v0->velocity.y = 0.0f;
+        temp_v0->velocity.z = 0.0f;
+        ((NameObjectTail *)temp_v0)->unk46 = -1;
+        ((NameObjectTail *)temp_v0)->unk48 = -1;
+    }
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8010_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8314_name_81);
+Object *func_800D8314_name_81(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u32 *arg4) {
+    Object *object;
+    omObjData *objData;
+    NameModelWork *work;
+    HmfModel *model;
+    u32 *dataPtr;
+    s16 mdlIdx;
+    s16 motionCnt;
+    s16 i;
+    u8 temp;
+
+    dataPtr = arg4;
+    motionCnt = 0;
+
+    object = func_800D7F4C_name_81();
+    if (object != NULL) {
+        object->unk8 = 0xFF;
+
+        if (dataPtr != NULL) {
+            motionCnt = dataPtr[0];
+            dataPtr++;
+        }
+
+        objData = object->omObj1 = omAddObj(0x4000, 1, motionCnt, -1, func_800D85B4_name_81);
+
+        mdlIdx = func_8000B108_main(arg0, 0x6A9);
+        omSetStatBit(objData, 0x80);
+        objData->model[0] = mdlIdx;
+        omSetRot(objData, 0.0f, 0.0f, 0.0f);
+        func_8001C814_main(mdlIdx, 2, 2);
+        func_8001C8A8_main(mdlIdx, 1);
+        Hu3DModelScaleSet(mdlIdx, 0.0f, 0.0f, 0.0f);
+        if (HmfModelData[mdlIdx].unk02 != 0xFF) {
+            object->unk46 = func_800D7DA0_name_81(HmfModelData[mdlIdx].unk02);
+        }
+
+        work = HuMemMemoryAllocTemp(sizeof(NameModelWork));
+        objData->data = work;
+        work->unk_00 = object;
+        work->unk_04 = arg2;
+
+        for (i = 0; i < motionCnt; i++) {
+            objData->motion[i] = func_800D7DC8_name_81(*dataPtr++);
+        }
+
+        if ((arg1 >= 0) && (arg3 > 0.0f)) {
+            objData = object->omObj2 = omAddObj(0x4000, 1, 0, -1, func_800D87E8_name_81);
+            mdlIdx = func_8000B108_main(arg1, 0x229);
+            omSetStatBit(objData, 0x80);
+            objData->model[0] = mdlIdx;
+            omSetRot(objData, 0.0f, 0.0f, 0.0f);
+            func_8001C8A8_main(mdlIdx, 1);
+            Hu3DModelScaleSet(mdlIdx, 0.0f, 0.0f, 0.0f);
+
+            work = HuMemMemoryAllocTemp(sizeof(NameModelWork));
+            objData->data = work;
+            work->unk_00 = object;
+            work->unk_04 = arg3;
+        } else {
+            object->omObj2 = NULL;
+        }
+    }
+    return object;
+}
 
 void func_800D85A8_name_81(f32 arg0) {
     D_80100E10_name_81 = arg0;
@@ -136,7 +243,46 @@ void func_800D8F0C_name_81(Object *arg0) {
     arg0->flags &= ~8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8F3C_name_81);
+void func_800D8F3C_name_81(Object *arg0) {
+    s32 i;
+
+    if (D_801029C0_name_81 != NULL) {
+        if (arg0->prev != NULL) {
+            arg0->prev->next = arg0->next;
+        }
+        if (arg0->next != NULL) {
+            arg0->next->prev = arg0->prev;
+        } else {
+            D_801029C0_name_81 = arg0->prev;
+        }
+        func_8001F304_main(arg0->omObj1->model[0], -1);
+        func_8001ACDC_main(arg0->omObj1->model[0]);
+        if (arg0->omObj2 != NULL) {
+            func_8001ACDC_main(arg0->omObj2->model[0]);
+        }
+
+        for (i = 0; i < arg0->omObj1->mtncnt; i++) {
+            func_800D7E14_name_81(arg0->omObj1->motion[i]);
+        }
+
+        if (arg0->unk46 != -1) {
+            func_800D7E14_name_81(arg0->unk46);
+        }
+
+        HuMemMemoryFreeTemp(arg0->omObj1->data);
+
+        arg0->omObj1->data = NULL;
+        omDelObj(arg0->omObj1);
+
+        if (arg0->omObj2 != NULL) {
+            HuMemMemoryFreeTemp(arg0->omObj2->data);
+            arg0->omObj2->data = NULL;
+            omDelObj(arg0->omObj2);
+        }
+        HuMemMemoryFreeTemp(arg0);
+        D_801029C4_name_81 -= 1;
+    }
+}
 
 s32 func_800D9098_name_81(Object *arg0) {
     Object *var_v0;

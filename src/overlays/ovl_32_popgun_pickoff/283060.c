@@ -1,4 +1,85 @@
 #include "common.h"
+typedef struct PopShot {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 vx;
+    /* 0x10 */ f32 vy;
+    /* 0x14 */ f32 vz;
+    /* 0x18 */ u8 target;
+    /* 0x19 */ u8 state;
+    /* 0x1A */ u8 player;
+    /* 0x1B */ u8 timer;
+    /* 0x1C */ u8 entity;
+    /* 0x1D */ char pad1D[3];
+} PopShot; // sizeof 0x20
+typedef struct PopTarget {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 angle;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ s16 spr;
+    /* 0x16 */ u8 hp;
+    /* 0x17 */ u8 entity;
+    /* 0x18 */ char pad18[2];
+    /* 0x1A */ u8 kind;
+    /* 0x1B */ u8 state;
+    /* 0x1C */ u8 timer;
+    /* 0x1D */ char pad1D[3];
+} PopTarget; // sizeof 0x20
+typedef struct PopPlayerUnk158 {
+    /* 0x00 */ char pad00[0x28];
+    /* 0x28 */ u8 no;
+} PopPlayerUnk158;
+typedef struct PopPlayerWork {
+    /* 0x000 */ char pad000[0x158];
+    /* 0x158 */ PopPlayerUnk158 *unk158;
+} PopPlayerWork;
+extern u8 D_8010DDD4_popgun_pickoff;
+extern PopShot D_8010CD50_popgun_pickoff[];
+extern PopTarget D_8010CC28_popgun_pickoff[];
+extern s16 D_8010CBE4_popgun_pickoff;
+extern s16 D_8010C5A2_popgun_pickoff;
+extern s16 D_8010C5A4_popgun_pickoff;
+extern omObjData *D_800EC598_minigame[];
+s32 func_801068D0_popgun_pickoff(s16, s16);
+u32 func_80108E1C_popgun_pickoff(void);
+f32 func_80108EF4_popgun_pickoff(Vec *a, Vec *b);
+s32 func_8010A024_popgun_pickoff(s16, s32);
+void func_8010AC34_popgun_pickoff(s16 id, s32 value);
+void func_8010AD54_popgun_pickoff(s16 id, f32 x, f32 y, f32 z);
+void func_8010AE0C_popgun_pickoff(s16 id, f32 x, f32 y, f32 z);
+void func_8010AE5C_popgun_pickoff(s16 id, f32 x, f32 y, f32 z);
+void func_8010AEAC_popgun_pickoff(s16 id, s32 flag);
+void func_8010AEF0_popgun_pickoff(s16 id, s32 flag);
+void func_8010B0D4_popgun_pickoff(s16 id, s32 r, s32 g, s32 b, u16 a);
+
+void func_80034998_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_800341D0_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+typedef struct MgTexImg {
+    /* 0x00 */ void *unk00;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ u16 unk06;
+    /* 0x08 */ s32 unk08;
+} MgTexImg;
+
+typedef struct MgTexInfo {
+    /* 0x00 */ MgTexImg *unk00;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+    /* 0x0C */ void *unk0C;
+    /* 0x10 */ u16 unk10;
+    /* 0x12 */ u16 unk12;
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ u16 unk18;
+    /* 0x1A */ u16 unk1A;
+} MgTexInfo;
+
+extern s32 D_8010C5F8_popgun_pickoff[];
+extern s16 D_8010C608_popgun_pickoff[];
+extern s16 D_8010C740_popgun_pickoff[];
+void func_801093A8_popgun_pickoff(Gfx **, MgTexImg *, u8, u8, u16, u16, u16, u16, u16, u16, u16, u16, u16, s32);
+void *memcpy(void *, const void *, unsigned int);
 
 extern u32 D_8010C5F4_popgun_pickoff;
 
@@ -52,36 +133,6 @@ extern s32 D_8010DDF0_popgun_pickoff;
 extern void *D_8010DDDC_popgun_pickoff[];
 void func_8010B120_popgun_pickoff(s16);
 
-typedef struct TexPopgunPickoffImg {
-    /* 0x00 */ void *unk00;
-    /* 0x04 */ u16 unk04;
-    /* 0x06 */ u16 unk06;
-    /* 0x08 */ s32 unk08;
-} TexPopgunPickoffImg;
-
-typedef struct TexPopgunPickoffTex {
-    /* 0x00 */ TexPopgunPickoffImg *unk00;
-    /* 0x04 */ void *unk04;
-    /* 0x08 */ void *unk08;
-    /* 0x0C */ void *unk0C;
-    /* 0x10 */ u16 unk10;
-    /* 0x12 */ u16 unk12;
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ s16 unk16;
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ u16 unk1A;
-} TexPopgunPickoffTex;
-
-void func_80034998_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_800341D0_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-
-extern s32 D_8010C5F8_popgun_pickoff[];
-extern s16 D_8010C608_popgun_pickoff[];
-extern s16 D_8010C740_popgun_pickoff[];
-void *memcpy(void *, const void *, unsigned int);
-void *HuMemAlloc(s32 size);
-void HuMemFree(void *ptr);
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801059A0_popgun_pickoff);
 
 void func_80105AFC_popgun_pickoff(omObjData *obj) {
@@ -132,7 +183,180 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80106A44_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010704C_popgun_pickoff);
+void func_8010704C_popgun_pickoff(omObjData *obj) {
+    PopShot *shot;
+    PopTarget *tgt;
+    s32 i;
+    s32 n;
+    s32 k;
+    s16 id;
+    f32 scale;
+
+    D_8010DDD4_popgun_pickoff = 0;
+    for (i = 0; i < 128; i++) {
+        shot = &D_8010CD50_popgun_pickoff[i];
+        switch (shot->state) {
+            case 0:
+                continue;
+            case 1:
+                tgt = &D_8010CC28_popgun_pickoff[shot->target];
+                if (func_80108EF4_popgun_pickoff(&tgt->pos, &shot->pos) <= 48.0) {
+                    shot->pos.x = tgt->pos.x;
+                    shot->pos.y = tgt->pos.y;
+                    shot->pos.z = tgt->pos.z + 40.0;
+                    shot->vx = shot->vx * 0.2 + (f32)(s32)(func_80108E1C_popgun_pickoff() - 0x8000) * 3.0517578125e-05 * (shot->vx * 0.2);
+                    shot->vy = (f32)(s32)func_80108E1C_popgun_pickoff() * 1.52587890625e-05 * 6.0 + 15.0;
+                    shot->vz = -shot->vz * 0.1 - (f32)(s32)func_80108E1C_popgun_pickoff() * 1.52587890625e-05 * (shot->vz * 0.05);
+                    shot->timer = 120;
+                    shot->state++;
+                    if (tgt->state == 2) {
+                        tgt->angle = -50.0f;
+                        func_8010AC34_popgun_pickoff(tgt->entity, tgt->kind * 2 + 1);
+                        if (tgt->kind == 0) {
+                            func_8010B0D4_popgun_pickoff(tgt->entity, -1, -1, -1, 0x100);
+                            if (tgt->hp != 0) {
+                                tgt->hp--;
+                            }
+                            D_8010CC22_popgun_pickoff[shot->player]++;
+                            id = func_8010A024_popgun_pickoff(D_8010CBE4_popgun_pickoff, 0x60001808);
+                            func_8010AD54_popgun_pickoff(id, tgt->pos.x, tgt->pos.y, tgt->pos.z + 20.0f);
+                            func_8010B0D4_popgun_pickoff(tgt->entity, -1, -1, -1, 0xC6);
+                            func_8010AE0C_popgun_pickoff(id, 2.0f, 2.0f, 1.0f);
+                            HuAudFXPlay(0x497);
+                        } else {
+                            if (D_8010CC22_popgun_pickoff[shot->player] > 10) {
+                                D_8010CC22_popgun_pickoff[shot->player] -= 10;
+                            } else {
+                                D_8010CC22_popgun_pickoff[shot->player] = 0;
+                            }
+                            tgt->spr = func_801068D0_popgun_pickoff(tgt->unk10, tgt->unk12) & 0xFF;
+                            func_8010B0D4_popgun_pickoff(tgt->entity, -1, 0, 0, 0x100);
+                            HuAudFXPlay(0x498);
+                            omVibrate(((PopPlayerWork *)D_800EC598_minigame[shot->player]->data)->unk158->no, 10, 0, 10);
+                            tgt->hp = 0;
+                            tgt->state++;
+                        }
+                    }
+                }
+                D_8010DDD4_popgun_pickoff++;
+                break;
+            case 2:
+                if (--shot->timer == 0) {
+                    shot->state++;
+                }
+                break;
+            case 3:
+                shot->state = 0;
+                func_8010B120_popgun_pickoff(shot->entity);
+                shot->entity = 0xFF;
+                continue;
+        }
+        shot->vy += -2.0f;
+        shot->pos.x += shot->vx;
+        shot->pos.y += shot->vy;
+        shot->pos.z += shot->vz;
+        func_8010AD54_popgun_pickoff(shot->entity, shot->pos.x, shot->pos.y, shot->pos.z);
+        scale = 1.5 - shot->pos.z / -400.0f;
+        func_8010AE0C_popgun_pickoff(shot->entity, scale, scale, 1.0f);
+    }
+    for (i = 0; i < 9; i++) {
+        tgt = &D_8010CC28_popgun_pickoff[i];
+        switch (tgt->state) {
+            case 0:
+                break;
+            case 1:
+                func_8010AEF0_popgun_pickoff(tgt->entity, 0x8000);
+                tgt->state++;
+                break;
+            case 2:
+                tgt->angle += 15.0;
+                if (tgt->angle > 0.0) {
+                    tgt->angle = 0.0f;
+                    func_8010AC34_popgun_pickoff(tgt->entity, tgt->kind * 2);
+                } else if (tgt->angle > -30.0) {
+                    func_8010B0D4_popgun_pickoff(tgt->entity, 0, 0, 0, 0x100);
+                }
+                if ((--tgt->timer == 0) | (tgt->hp == 0)) {
+                    tgt->state++;
+                }
+                break;
+            case 3:
+                func_8010B0D4_popgun_pickoff(tgt->entity, 0, 0, 0, 0x100);
+                if (tgt->angle <= -90.0) {
+                    func_8010AEAC_popgun_pickoff(tgt->entity, 0x8000);
+                } else {
+                    tgt->angle -= 10.0;
+                }
+                if (tgt->timer-- != 0) {
+                    break;
+                }
+                func_8001C6A8_main(obj->model[i], 4.2f);
+                func_8001C92C_main(obj->model[i], -0.2f);
+                tgt->timer = 9;
+                tgt->state++;
+            case 4:
+                if (tgt->angle <= -90.0) {
+                    func_8010AEAC_popgun_pickoff(tgt->entity, 0x8000);
+                } else {
+                    tgt->angle -= 10.0;
+                }
+                if (--tgt->timer == 0) {
+                    func_8001C92C_main(obj->model[i], 0.0f);
+                    func_8001C6A8_main(obj->model[i], 0.0f);
+                    tgt->state = 0;
+                }
+                break;
+        }
+        if (tgt->spr != -1) {
+            if (tgt->angle > -90.0) {
+                scale = 1.0 - tgt->angle * 0.005;
+                HuSprScaleSet(tgt->spr, 0, scale, scale);
+                HuSprScaleSet(tgt->spr, 1, scale, scale);
+                HuSprScaleSet(tgt->spr, 2, scale, scale);
+            } else if (tgt->angle > -180.0) {
+                tgt->angle = tgt->angle - 15.0;
+                scale = (tgt->angle + 180.0) * 0.005 + 1.0;
+                HuSprScaleSet(tgt->spr, 0, scale, scale);
+                HuSprScaleSet(tgt->spr, 1, scale, scale);
+                HuSprScaleSet(tgt->spr, 2, scale, scale);
+            } else {
+                HuSprGrpKill(tgt->spr);
+                tgt->angle = 0.0f;
+                tgt->spr = -1;
+            }
+        }
+        func_8010AE5C_popgun_pickoff(tgt->entity, tgt->angle, 0.0f, 0.0f);
+    }
+    if (D_8010CC20_popgun_pickoff == 2) {
+        if (--D_8010C5A2_popgun_pickoff == 0) {
+            D_8010C5A2_popgun_pickoff = 120;
+            n = ++D_8010C5A4_popgun_pickoff / 2 + 2;
+            if (n >= 9) {
+                n = 9;
+            }
+            for (i = 0; i < n;) {
+                k = (f32)(s32)func_80108E1C_popgun_pickoff() * 1.52587890625e-05 * 8.0;
+                tgt = &D_8010CC28_popgun_pickoff[k];
+                if (tgt->state == 0) {
+                    tgt->timer = (s32)((f32)(s32)func_80108E1C_popgun_pickoff() * 1.52587890625e-05 * 20.0) + 60;
+                    tgt->hp = 10;
+                    tgt->state = 1;
+                    tgt->angle = -90.0f;
+                    tgt->spr = -1;
+                    if (i != 0) {
+                        tgt->kind = func_80108E1C_popgun_pickoff() & 1;
+                    } else {
+                        tgt->kind = 0;
+                    }
+                    func_8010AC34_popgun_pickoff(tgt->entity, tgt->kind * 2);
+                    func_8001C92C_main(obj->model[k], 1.0f);
+                    i++;
+                    HuAudFXPlay(0x499);
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80107A54_popgun_pickoff);
 
@@ -220,7 +444,7 @@ HuSprite_Unk84_Unk00_Struct *func_80109218_popgun_pickoff(s16 sprite, s16 index)
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80109260_popgun_pickoff);
 
-void func_801093A8_popgun_pickoff(Gfx **gdl, TexPopgunPickoffImg *img, u8 fmt, u8 siz, u16 lines, u16 uls, u16 ult, u16 lrs, u16 lrt, u16 cms, u16 cmt, u16 masks, u16 maskt, s32 mode) {
+void func_801093A8_popgun_pickoff(Gfx **gdl, MgTexImg *img, u8 fmt, u8 siz, u16 lines, u16 uls, u16 ult, u16 lrs, u16 lrt, u16 cms, u16 cmt, u16 masks, u16 maskt, s32 mode) {
     Gfx *gfx = *gdl;
 
     switch (mode) {
@@ -241,11 +465,11 @@ void func_801093A8_popgun_pickoff(Gfx **gdl, TexPopgunPickoffImg *img, u8 fmt, u
 }
 
 s32 func_80109718_popgun_pickoff(MgEntityWork *arg0) {
-    TexPopgunPickoffImg info;
+    MgTexImg info;
     Gfx *gfx;
     Gfx *buf;
     Gfx *start;
-    TexPopgunPickoffImg *img;
+    MgTexImg *img;
     s32 fmt;
     s32 siz;
     s32 mode;
@@ -259,40 +483,40 @@ s32 func_80109718_popgun_pickoff(MgEntityWork *arg0) {
     s32 shiftt;
     s32 maskt;
 
-    img = ((TexPopgunPickoffTex *)arg0->unk_08)->unk00;
+    img = ((MgTexInfo *)arg0->unk_08)->unk00;
     gfx = buf = HuMemAlloc(0x1000);
     gSPSegment(gfx++, 0x0C, img->unk00);
     gSPSegment(gfx++, 0x0E, arg0->unk_04);
     start = gfx;
     gDPPipeSync(gfx++);
-    switch (((TexPopgunPickoffTex *)arg0->unk_08)->unk18) {
+    switch (((MgTexInfo *)arg0->unk_08)->unk18) {
         case 4:
             siz = 0;
-            if (((TexPopgunPickoffTex *)arg0->unk_08)->unk1A == 1) {
+            if (((MgTexInfo *)arg0->unk_08)->unk1A == 1) {
                 fmt = 3;
                 gDPSetTextureLUT(gfx++, G_TT_NONE);
             } else {
                 fmt = 2;
-                gDPLoadTLUT_pal16(gfx++, 0, ((TexPopgunPickoffTex *)arg0->unk_08)->unk0C);
+                gDPLoadTLUT_pal16(gfx++, 0, ((MgTexInfo *)arg0->unk_08)->unk0C);
                 gDPSetTextureLUT(gfx++, G_TT_RGBA16);
             }
             mode = 0;
             break;
         case 8:
             siz = 1;
-            if (((TexPopgunPickoffTex *)arg0->unk_08)->unk1A == 1) {
+            if (((MgTexInfo *)arg0->unk_08)->unk1A == 1) {
                 fmt = 3;
                 gDPSetTextureLUT(gfx++, G_TT_NONE);
             } else {
                 fmt = 2;
-                gDPLoadTLUT_pal256(gfx++, ((TexPopgunPickoffTex *)arg0->unk_08)->unk0C);
+                gDPLoadTLUT_pal256(gfx++, ((MgTexInfo *)arg0->unk_08)->unk0C);
                 gDPSetTextureLUT(gfx++, G_TT_RGBA16);
             }
             mode = 2;
             break;
         case 0x10:
             siz = 2;
-            fmt = (((TexPopgunPickoffTex *)arg0->unk_08)->unk1A == 1) ? 3 : 0;
+            fmt = (((MgTexInfo *)arg0->unk_08)->unk1A == 1) ? 3 : 0;
             gDPSetTextureLUT(gfx++, G_TT_NONE);
             mode = 2;
             break;
