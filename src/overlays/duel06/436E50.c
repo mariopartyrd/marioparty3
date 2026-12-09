@@ -161,6 +161,13 @@ Process *func_800E0924_name_81(void);
 extern void (*D_80114694_duel06[])(void);
 
 #include "game/board.h"
+s16 MBDGetCurrentPlayerIndex(void);
+void Duel_SwapPartnerPositions(s16);
+void func_800DD41C_name_81(Vec *);
+void func_800DD554_name_81(void);
+void func_800DD564_name_81(void);
+void func_800DD570_name_81(void);
+
 typedef struct DuelSprPos3 {
     struct {
         s16 x;
@@ -2709,7 +2716,68 @@ void func_80112D7C_duel06(void) {
     func_800EDDBC_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80112F68_duel06);
+void func_80112F68_duel06(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 index = MBDGetCurrentPlayerIndex();
+    Object *obj;
+    void *window;
+    f32 ang;
+
+    func_800DD41C_name_81(&player->player_obj->coords);
+    func_800EDD50_name_81(&player->player_obj->coords);
+    func_800EE0F4_name_81(1);
+    func_800EDF48_name_81();
+    HuAudFXPlay(0x1F6);
+    func_800EE74C_name_81(1);
+    HuAudFXPlay(0x1FD);
+    func_800DD554_name_81();
+    window = func_800FFC2C_name_81(-1, 1, 5);
+    for (ang = 0.0f; ang < 120.0f; ang += 5.0f) {
+        if (player->stats.prize.gamblePrize != -1) {
+            obj = MBDGetPlayerPartnerRef(index, 0);
+            obj->velocity.x = ang;
+            MODEL_ROTY(obj, ang * 10.0f);
+        }
+        if (player->stats.prize.duelNo != -1) {
+            obj = MBDGetPlayerPartnerRef(index, 1);
+            obj->velocity.x = ang;
+            MODEL_ROTY(obj, ang * 10.0f);
+        }
+        HuPrcVSleep();
+    }
+    Duel_SwapPartnerPositions(index);
+    func_800DD564_name_81();
+    for (ang = 120.0f; ang > 0.0f; ang -= 5.0f) {
+        if (player->stats.prize.gamblePrize != -1) {
+            obj = MBDGetPlayerPartnerRef(index, 0);
+            obj->velocity.x = ang;
+            MODEL_ROTY(obj, ang * 10.0f);
+        }
+        if (player->stats.prize.duelNo != -1) {
+            obj = MBDGetPlayerPartnerRef(index, 1);
+            obj->velocity.x = ang;
+            MODEL_ROTY(obj, ang * 10.0f);
+        }
+        HuPrcVSleep();
+    }
+    func_800FFCCC_name_81(window);
+    if (player->stats.prize.gamblePrize != -1) {
+        obj = MBDGetPlayerPartnerRef(index, 0);
+        obj->velocity.x = 0.0f;
+        MODEL_ROTY(obj, ang * 10.0f);
+    }
+    if (player->stats.prize.duelNo != -1) {
+        obj = MBDGetPlayerPartnerRef(index, 1);
+        obj->velocity.x = 0.0f;
+        MODEL_ROTY(obj, ang * 10.0f);
+    }
+    func_800DD570_name_81();
+    HuAudFXPlay(0x159);
+    func_800EB140_name_81(0x16, 0x1F2C);
+    func_800EDF78_name_81();
+    func_800EE468_name_81(1);
+    func_800EDDBC_name_81();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_801137A0_duel06);
 
