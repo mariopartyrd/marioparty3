@@ -1,5 +1,30 @@
 #include "common.h"
 
+typedef struct {
+    /* 0x00 */ u32 repaired;
+    /* 0x04 */ u32 random;
+    /* 0x08 */ u64 serial_mid;
+    /* 0x10 */ u64 serial_low;
+    /* 0x18 */ u16 deviceid;
+    /* 0x1A */ u8 banks;
+    /* 0x1B */ u8 version;
+    /* 0x1C */ u16 checksum;
+    /* 0x1E */ u16 inverted_checksum;
+} __OSPackId; // size: 0x20
+
+#define PFS_ID_0AREA 1
+#define PFS_LABEL_AREA 7
+#define DEF_DIR_PAGES 2
+#define PFS_ONE_PAGE 8
+#define BLOCKSIZE 32
+
+s32 __osPfsSelectBank(OSPfs *pfs, u8 bank);
+s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
+s32 __osCheckPackId(OSPfs *pfs, __OSPackId *check);
+s32 __osRepairPackId(OSPfs *pfs, __OSPackId *badid, __OSPackId *newid);
+void bcopy(const void *src, void *dst, int n);
+s32 __osContRamWrite(OSMesgQueue *mq, int channel, u16 address, u8 *buffer, int force);
+
 u16 __osSumcalc(u8 *ptr, int length) {
     int i;
     u32 sum;
@@ -30,31 +55,47 @@ inline s32 __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum) {
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/io/contpfs", __osRepairPackId);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/io/contpfs", __osCheckPackId);
+s32 __osCheckPackId(OSPfs *pfs, __OSPackId *temp) {
+    u16 index[4];
+    u16 sum;
+    u16 isum;
+    s32 ret = 0;
+    int i;
+    int j;
 
-typedef struct {
-    /* 0x00 */ u32 repaired;
-    /* 0x04 */ u32 random;
-    /* 0x08 */ u64 serial_mid;
-    /* 0x10 */ u64 serial_low;
-    /* 0x18 */ u16 deviceid;
-    /* 0x1A */ u8 banks;
-    /* 0x1B */ u8 version;
-    /* 0x1C */ u16 checksum;
-    /* 0x1E */ u16 inverted_checksum;
-} __OSPackId; // size: 0x20
-
-#define PFS_ID_0AREA 1
-#define PFS_LABEL_AREA 7
-#define DEF_DIR_PAGES 2
-#define PFS_ONE_PAGE 8
-#define BLOCKSIZE 32
-
-s32 __osPfsSelectBank(OSPfs *pfs, u8 bank);
-s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
-s32 __osCheckPackId(OSPfs *pfs, __OSPackId *check);
-s32 __osRepairPackId(OSPfs *pfs, __OSPackId *badid, __OSPackId *newid);
-void bcopy(const void *src, void *dst, int n);
+    if (pfs->activebank != 0) {
+        ret = __osPfsSelectBank(pfs, 0);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    index[0] = 1;
+    index[1] = 3;
+    index[2] = 4;
+    index[3] = 6;
+    for (i = 1; i < 4; i++) {
+        ret = __osContRamRead(pfs->queue, pfs->channel, index[i], (u8 *)temp);
+        if (ret != 0) {
+            return ret;
+        }
+        __osIdCheckSum((u16 *)temp, &sum, &isum);
+        if ((temp->checksum == sum) && (temp->inverted_checksum == isum)) {
+            break;
+        }
+    }
+    if (i == 4) {
+        return 10;
+    }
+    for (j = 0; j < 4; j++) {
+        if (j != i) {
+            ret = __osContRamWrite(pfs->queue, pfs->channel, index[j], (u8 *)temp, TRUE);
+            if (ret != 0) {
+                return ret;
+            }
+        }
+    }
+    return 0;
+}
 
 s32 __osGetId(OSPfs *pfs) {
     u16 sum, isum;
