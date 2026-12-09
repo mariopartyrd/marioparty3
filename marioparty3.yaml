@@ -2024,7 +2024,7 @@ segments:
       - [0x426420, c]
       - [0x426450, c]
       - [0x436100, data, 426420] #80115680
-      - [0x4368F0, .rodata, 426450] #80115E70
+      - [0x436840, .rodata, 426450] #80115DC0
       - {0x436E20, type: bss, vram: 0x801163A0, name: duel05_bss}
 
   - type: code
