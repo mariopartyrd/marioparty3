@@ -1084,4 +1084,14 @@ void opContErrorDispOff(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opContErrorKill);
+void opContErrorKill(void) {
+    u16 *id;
+    s16 *spr;
+
+    if (GWContErrorGet() == 0) {
+        id = &D_80117752_opening;
+        spr = (s16 *)id - 1;
+        func_8000C184_main(*id);
+        HuSprKill(*spr);
+    }
+}
