@@ -1,5 +1,9 @@
 #include "common.h"
 #include "overlays/minigame.h"
+void func_80106480_tidal_toss(omObjData *);
+void func_80106514_tidal_toss(omObjData *);
+void func_800E1490_minigame(s32);
+void func_80106104_tidal_toss(omObjData *obj);
 
 extern s16 D_8010AF40_tidal_toss;
 
@@ -91,7 +95,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80105E70_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80105F40_tidal_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010600C_tidal_toss);
+void func_8010600C_tidal_toss(void) {
+    D_800EBE28_minigame = 0;
+    func_800E1490_minigame(0);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 1, 0, -1, func_80106104_tidal_toss);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 1, 0, -1, func_80106480_tidal_toss);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 1, 0, -1, func_80106514_tidal_toss);
+    D_8010AF40_tidal_toss = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106104_tidal_toss);
 
