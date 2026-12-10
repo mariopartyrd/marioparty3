@@ -1,4 +1,6 @@
 #include "common.h"
+void func_80107598_pipe_cleaners(omObjData *);
+
 extern s16 D_8010A2E0_pipe_cleaners[];
 extern s32 D_8010A2B0_pipe_cleaners[][3];
 extern s32 D_80109F60_pipe_cleaners[];
@@ -291,7 +293,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801074
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80107598_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80107A48_pipe_cleaners);
+void func_80107A48_pipe_cleaners(void) {
+    u16 type = 0;
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        switch (i) {
+            case 0:
+                type = 0;
+                break;
+            case 1:
+                type = 1;
+                break;
+            case 2:
+                type = 2;
+                break;
+            case 3:
+                type = 3;
+                break;
+        }
+        omAddObj(300, 9, 60, -1, func_80107598_pipe_cleaners)->work[0] = type;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80107B28_pipe_cleaners);
 
