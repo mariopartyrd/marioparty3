@@ -344,7 +344,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D198_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D560_cheep_cheep_chase);
+typedef struct {
+    s8 v[8];
+} CheepChaseGroupSizes;
+extern CheepChaseGroupSizes D_8010E350_cheep_cheep_chase;
+void func_8010D62C_cheep_cheep_chase(CheepChaseList *group, s16 maxFuncs);
+void func_8010D560_cheep_cheep_chase(void) {
+    CheepChaseGroupSizes maxFuncs = D_8010E350_cheep_cheep_chase;
+    s16 i;
+
+    D_8010E394_cheep_cheep_chase = HuMemAllocTag(ANIMMDL_MAX * sizeof(AnimModelData), 31000);
+    memset(D_8010E394_cheep_cheep_chase, 0, ANIMMDL_MAX * sizeof(AnimModelData));
+    D_8010E398_cheep_cheep_chase = HuMemAllocTag(8 * sizeof(CheepChaseList), 31000);
+    for (i = 0; i < 8; i++) {
+        func_8010D62C_cheep_cheep_chase((CheepChaseList *)&D_8010E398_cheep_cheep_chase[i], maxFuncs.v[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D62C_cheep_cheep_chase);
 
