@@ -82,6 +82,44 @@ extern void *HuMemAllocTag(s32 size, s16 tag);
 extern Vec CRot;
 void func_80017D24_main(f32 *, f32, f32, f32);
 
+typedef struct {
+    /* 0x00 */ s8 s8[16];
+    /* 0x10 */ s16 s16[8];
+    /* 0x20 */ f32 f32[4];
+} Work; // Size 0x30
+
+typedef struct {
+    /* 0x00 */ omObjData *object;
+    /* 0x04 */ s16 *modelIds;
+    /* 0x08 */ s16 maxModels;
+} FuncGroupContext; // Size 0xC
+
+typedef struct func_context {
+    /* 0x00 */ s8 set;
+    /* 0x02 */ s16 id;
+    /* 0x04 */ s8 state;
+    /* 0x05 */ s8 tag;
+    /* 0x08 */ s32 prio;
+    /* 0x0C */ Work work;
+    /* 0x3C */ void *data;
+    /* 0x40 */ void (*func)(FuncGroupContext *, struct func_context *);
+} FuncContext; // Size 0x44
+
+typedef struct {
+    /* 0x00 */ u32 prio;
+    /* 0x04 */ s16 next;
+    /* 0x06 */ s16 prev;
+    /* 0x08 */ s16 id;
+} FuncOrder; // Size 0xC
+
+typedef struct {
+    /* 0x00 */ FuncGroupContext *groupCtx;
+    /* 0x04 */ FuncContext *funcCtx;
+    /* 0x08 */ s16 maxFuncs;
+    /* 0x0C */ FuncOrder *order;
+    /* 0x10 */ s8 sort;
+} FuncGroup; // Size 0x14
+
 void func_80109ED0_baby_bowser_broadside(void) {
     D_80110018_baby_bowser_broadside = HuMemAllocTag(14 * sizeof(BabyBowserBroadsideSprite), 0x7918);
     memset(D_80110018_baby_bowser_broadside, 0, 14 * sizeof(BabyBowserBroadsideSprite));
@@ -92,7 +130,29 @@ void func_80109ED0_baby_bowser_broadside(void) {
     D_80110014_baby_bowser_broadside = HuMemAllocTag(7 * sizeof(BabyBowserBroadsideBuf), 0x7918);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109F64_baby_bowser_broadside);
+FuncGroup *func_80109F64_baby_bowser_broadside(omObjData *object, s8 groupId, s16 maxModels, s16 maxFuncs) {
+    FuncGroup *group;
+
+    if (groupId >= 7) {
+        return NULL;
+    }
+    group = (FuncGroup *)&D_80110014_baby_bowser_broadside[groupId];
+    if (maxFuncs != 0) {
+        group->funcCtx = HuMemAllocTag(maxFuncs * sizeof(FuncContext), 31000);
+        memset(group->funcCtx, 0, maxFuncs * sizeof(FuncContext));
+        group->order = HuMemAllocTag((maxFuncs + 1) * sizeof(FuncOrder), 31000);
+    }
+    group->maxFuncs = maxFuncs;
+    group->groupCtx = HuMemAllocTag(sizeof(FuncGroupContext), 31000);
+    if (maxModels != 0) {
+        group->groupCtx->modelIds = HuMemAllocTag(maxModels * sizeof(s16), 31000);
+        memset(group->groupCtx->modelIds, 0, maxModels * sizeof(s16));
+    }
+    group->groupCtx->maxModels = maxModels;
+    group->sort = TRUE;
+    group->groupCtx->object = object;
+    return group;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A0B4_baby_bowser_broadside);
 
