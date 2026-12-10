@@ -1,4 +1,5 @@
 #include "common.h"
+void func_8011322C_mstory3(s32);
 
 typedef struct SplinePath {
     s16 n;
@@ -1333,4 +1334,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80114FA4_mstory3);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8011517C_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8011522C_mstory3);
+void func_8011522C_mstory3(void) {
+    D_80115CB0_mstory3[5].func = (void (*)(void))func_8011322C_mstory3;
+    D_80115CB0_mstory3[2].func = func_8010D774_mstory3;
+    D_80115CB0_mstory3[2].flags = 0;
+}
