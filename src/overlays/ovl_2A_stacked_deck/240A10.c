@@ -1,4 +1,17 @@
 #include "common.h"
+extern omObjData *D_800EC1C0_minigame[];
+extern u16 D_800EBE28_minigame;
+extern f32 D_800EB73C_minigame;
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E139C_minigame(omObjData *, f32, f32, f32, f32, f32);
+typedef struct StackedDeckInitWork {
+    /* 0x00 */ u8 unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ u8 unk05[0xB4 - 5];
+} StackedDeckInitWork;
 
 typedef struct StackedDeckPlayerData {
     /* 0x00 */ char unk00[0x3C];
@@ -235,7 +248,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801063F
 void func_80106554_stacked_deck(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010655C_stacked_deck);
+void func_8010655C_stacked_deck(omObjData *obj) {
+    StackedDeckInitWork *work;
+
+    D_800EC1C0_minigame[D_800EBE28_minigame++] = obj;
+    work = HuMemAllocTag(sizeof(StackedDeckInitWork), 0x7918);
+    obj->data = work;
+    memset(work, 0, sizeof(StackedDeckInitWork));
+    work->unk03 = 1;
+    work->unk04 = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.5f);
+    func_800E1310_minigame(obj, D_800EB73C_minigame);
+    func_800E139C_minigame(D_800EC1C0_minigame[0], 1.0f, -5060.0f, -5000.0f, 5060.0f, 5000.0f);
+    obj->func = (void (*)(omObjData *))func_80106554_stacked_deck;
+}
 
 void func_80106654_stacked_deck(void) {
     omObjData *obj = omAddObj(998, 1, 1, -1, func_8010655C_stacked_deck);
