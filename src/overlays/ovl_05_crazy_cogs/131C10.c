@@ -1,4 +1,6 @@
 #include "common.h"
+void func_8010694C_crazy_cogs(omObjData *);
+
 void func_801067AC_crazy_cogs(omObjData *);
 
 typedef struct CoconutConkWork {
@@ -230,7 +232,18 @@ void func_80106910_crazy_cogs(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010694C_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801069DC_crazy_cogs);
+void func_801069DC_crazy_cogs(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x260004, 0xB9);
+    obj->model[1] = func_8000B108_main(0x260007, 0xB9);
+    obj->trans.x = 185.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = -800.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, -800.0f);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    obj->func = func_8010694C_crazy_cogs;
+}
 
 void func_80106AB0_crazy_cogs(void) {
     D_8010BB7C_crazy_cogs = omAddObj(1200, 2, 0, -1, func_801069DC_crazy_cogs);
