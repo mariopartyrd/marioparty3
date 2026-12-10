@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../ovl_81_name/ovl_81.h"
+
 typedef struct OpDuelS6 {
     s32 v[6];
 } OpDuelS6;
@@ -83,7 +84,43 @@ void func_80105E20_opduel(s16);
 
 extern Object *D_80109208_opduel;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801059A0_opduel);
+extern u32 D_8010934C_opduel[];
+extern s32 *D_8010940C_opduel[];
+void func_80108FDC_opduel(void);
+void func_801090AC_opduel(omObjData *obj);
+void func_801090F8_opduel(void);
+void func_80109158_opduel(void);
+
+void func_801059A0_opduel(void) {
+    GW_PLAYER *player;
+    s32 i;
+    s32 j;
+
+    D_80109570_opduel = GwSystem.current_board_index;
+    omInitObjMan(0x32, 0x14);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(2, 0xC8, 0xC8, 0xC8);
+    func_80109158_opduel();
+    func_801090F8_opduel();
+    func_800D87DC_name_81(700.0f);
+    func_800D85A8_name_81(1.6f);
+    func_8005A6B0_main();
+    omAddPrcObj(func_80108FDC_opduel, 0x300, 0x2000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_801090AC_opduel);
+
+    for (j = 0; j < 2; j++) {
+        player = MBDGetPlayerStruct(j);
+        player->stats.prize.gamblePrize = -1;
+        player->stats.prize.duelNo = -1;
+    }
+
+    for (i = 1; i < 8; i++) {
+        for (j = 0; j < D_8010934C_opduel[0]; j++) {
+            D_8010940C_opduel[i][j + 1] = func_80017BB8_main(i, D_8010934C_opduel[j + 1]);
+        }
+    }
+    func_8004A208_main();
+}
 
 s16 func_80105B3C_opduel(s32 arg0, s32 arg1) {
     s16 model = func_8000B108_main(arg0, arg1);
