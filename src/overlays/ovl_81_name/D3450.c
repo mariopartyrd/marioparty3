@@ -500,7 +500,22 @@ void func_800ECE10_name_81(void) {
     temp_v0->rev &= 0xFE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECE38_name_81);
+void func_800ECE38_name_81(s32 arg0) {
+    Vec sp10;
+    Vec sp20;
+    GW_PLAYER *player;
+    s16 id;
+
+    player = MBDGetPlayerStruct(arg0);
+    id = MBDMasuLinkMasuIdGet(player->clink, player->cidx);
+    func_800EB680_name_81(arg0, id, &sp10);
+    func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), &sp20);
+    if (!(player->rev & 4)) {
+        func_800EB708_name_81(&sp10, &sp20, &player->player_obj->rot);
+    } else {
+        func_800EB708_name_81(&sp20, &sp10, &player->player_obj->rot);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECF1C_name_81);
 
