@@ -686,7 +686,60 @@ s32 func_800DC0B4_name_81(s32 arg0) {
     return D_800CDBD0_main[arg0].rollValue[D_800CDBD0_main[arg0].rollValueIdx];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC0EC_name_81);
+typedef struct Name81DiceProc {
+    /* 0x00 */ s32 playerNo;
+    /* 0x04 */ s32 state;
+} Name81DiceProc;
+extern u8 D_80100E20_name_81;
+void func_800DB648_name_81(s32);
+void func_800EF7C8_name_81(Object *, f32, f32);
+void func_800F3880_name_81(s32 arg0, s16 arg1, s32 arg2);
+void func_800F397C_name_81(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4);
+
+void func_800DC0EC_name_81(void) {
+    Name81DiceProc *work;
+    s32 timer;
+
+    work = HuPrcCurrentGet()->user_data;
+    timer = 0;
+
+    while (TRUE) {
+        switch (work->state) {
+            case 0:
+                D_80105710_name_81 = 0;
+                func_800DB648_name_81(work->playerNo);
+                D_80105710_name_81 = 1;
+                work->state++;
+                HuPrcSleep(20);
+                break;
+
+            case 1:
+                if (((GwPlayer[work->playerNo].stat & 1) || (D_800D5558_main[GwPlayer[work->playerNo].pad] & A_BUTTON)) && !(HmfModelData[D_800CDBD0_main[work->playerNo].unk_16].unk18 & 4) && GWBoardFlagCheck(0x11) == 0 && D_80100E20_name_81 == 0) {
+                    work->state++;
+                    func_800F3880_name_81(work->playerNo, 1, 0);
+                    func_800EF7C8_name_81(GwPlayer[work->playerNo].player_obj, 2.0f, -0.3f);
+                    mbCameraBtnF = 0;
+                    D_800D51F8_main = 0;
+                }
+                break;
+
+            case 2:
+                timer++;
+                if (timer >= 5) {
+                    func_800DBEF0_name_81(work->playerNo);
+                    func_800F397C_name_81(work->playerNo, -1, 0, 10, 2);
+                    work->state++;
+                }
+                break;
+
+            case 3:
+                HuPrcSleep(20);
+                omDelPrcObj(NULL);
+                break;
+        }
+        HuPrcVSleep();
+    }
+}
 
 Process *func_800DC324_name_81(s32 playerNo) {
     Process *proc = omAddPrcObj(func_800DC0EC_name_81, 0, 0, 0x40);
