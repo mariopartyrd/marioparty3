@@ -858,7 +858,19 @@ void func_80110E30_mstory3(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80110F04_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80110FE8_mstory3);
+void func_801061C4_mstory3(void);
+void func_80106220_mstory3(void);
+
+void func_80110FE8_mstory3(void) {
+    omObjData *obj = CAST(2).obj;
+
+    func_8001C258_main(obj->model[1], 4, 0);
+    func_8001C258_main(obj->model[2], 4, 0);
+    func_801061C4_mstory3();
+    HuPrcSleep(3);
+    func_80106220_mstory3();
+    CAST(1).func = func_8010D774_mstory3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80111064_mstory3);
 
