@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct CoconutConkWork {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 unk_04;
@@ -263,7 +264,21 @@ void func_80109084_crazy_cogs(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010908C_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801091F4_crazy_cogs);
+extern CoconutConkWork D_8010C338_crazy_cogs[];
+void func_8010908C_crazy_cogs(omObjData *obj);
+
+void func_801091F4_crazy_cogs(void) {
+    s8 i;
+    CoconutConkWork *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 5; i++) {
+        slot = &D_8010C338_crazy_cogs[i];
+        obj = omAddObj(1500, 1, 1, -1, func_8010908C_crazy_cogs);
+        slot->obj = obj;
+        obj->work[0] = i;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80109298_crazy_cogs);
 
