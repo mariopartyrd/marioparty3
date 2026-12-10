@@ -283,7 +283,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010AAB8_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010ADF8_spotlight_swim);
+extern CoconutConkWork D_8010D924_spotlight_swim[];
+void func_8010AAB8_spotlight_swim(omObjData *obj);
+
+void func_8010ADF8_spotlight_swim(void) {
+    s16 i;
+    CoconutConkWork *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 3; i++) {
+        slot = &D_8010D924_spotlight_swim[i];
+        obj = omAddObj(1000, 5, 5, -1, func_8010AAB8_spotlight_swim);
+        slot->obj = obj;
+        obj->work[0] = i;
+    }
+}
 
 extern s16 D_8010DB38_spotlight_swim;
 extern s8 D_8010EE48_spotlight_swim;
