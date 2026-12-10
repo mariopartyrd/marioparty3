@@ -512,7 +512,39 @@ s32 func_8010DC7C_cheep_cheep_chase(s16 animModelId, f32 posX, f32 posY, f32 pos
     return FALSE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DDF4_cheep_cheep_chase);
+void func_8010DDF4_cheep_cheep_chase(void) {
+    AnimModelData *animModel;
+    HmfModel *hmfModel;
+    s16 i;
+
+    animModel = D_8010E394_cheep_cheep_chase;
+    for (i = 0; i < ANIMMDL_MAX; i++, animModel++) {
+        if (!animModel->set || animModel->state == ANIMMDL_STATE_INVISIBLE) {
+            continue;
+        }
+        hmfModel = &HmfModelData[animModel->modelId];
+        switch (animModel->state) {
+            default:
+                if (D_800CCF58_main[hmfModel->unk02].unk02 <= hmfModel->unk40) {
+                    func_8001C258_main(animModel->modelId, 4, 4);
+                    hmfModel->unk40 = 0.0f;
+                    hmfModel->unk44 = 0.0f;
+                    if (hmfModel->hmf->unk98 != NULL) {
+                        hmfModel->hmf->unk98->unk08 = 0;
+                    }
+                    animModel->state = ANIMMDL_STATE_INVISIBLE;
+                }
+                break;
+            case ANIMMDL_STATE_WAIT:
+                if (animModel->animStart <= animModel->animTimer++) {
+                    func_8001C258_main(animModel->modelId, 4, 0);
+                    animModel->state = ANIMMDL_STATE_ANIM;
+                    hmfModel->unk44 = animModel->freq;
+                }
+                break;
+        }
+    }
+}
 
 u8 func_8010DF48_cheep_cheep_chase(f32 *out, u8 *timer, f32 start, f32 end, f32 duration) {
     f32 t = *timer / duration;
