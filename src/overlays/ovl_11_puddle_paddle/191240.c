@@ -30,8 +30,12 @@ void func_80105C84_puddle_paddle(omObjData *obj);
 typedef struct PuddlePaddleSprite {
     /* 0x00 */ s8 active;
     /* 0x01 */ u8 sprite;
-    /* 0x02 */ char unk_02[6];
+    /* 0x02 */ u8 unk02;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ s16 unk06;
 } PuddlePaddleSprite; // sizeof 0x8
+
+void func_8010C11C_puddle_paddle(s16 id);
 
 extern PuddlePaddleSprite *D_80111664_puddle_paddle;
 
@@ -264,7 +268,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BD18_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BEE8_puddle_paddle);
+s16 func_8010BEE8_puddle_paddle(u16 prio, s32 dir, s32 file, u16 arg3, s32 attr) {
+    PuddlePaddleSprite *sprite;
+    HuSprite *temp_v0_2;
+    s16 i;
+
+    sprite = D_80111664_puddle_paddle;
+    for (i = 0; i < 20; i++, sprite++) {
+        if (sprite->active == 0) {
+            sprite->unk02 = func_8000B838_main((dir << 16) | file);
+            sprite->sprite = HuSprGrpCreate(1, 0);
+            sprite->unk06 = 0xFF;
+            HuSprAttrReset(sprite->sprite, 0, -1);
+            func_80055024_main(sprite->sprite, 0, sprite->unk02, 0);
+            HuSprAttrSet(sprite->sprite, 0, attr);
+            func_800550F4_main(sprite->sprite, 0, arg3);
+            HuSprPriSet(sprite->sprite, 0, prio);
+            func_80054FF8_main(sprite->sprite, 0, 0);
+            func_800550B4_main(sprite->sprite, 0, 1.0f);
+            HuSprScaleSet(sprite->sprite, 0, 1.0f, 1.0f);
+            func_80054904_main(sprite->sprite, 0, 100, 100);
+            temp_v0_2 = HuSprGet(sprite->sprite, 0);
+            if (arg3 == 0) {
+                sprite->unk04 = 99;
+            } else {
+                sprite->unk04 = temp_v0_2->unk_84->unk10;
+            }
+            sprite->active = 2;
+            func_8010C11C_puddle_paddle(i);
+            break;
+        }
+    }
+    return i;
+}
 
 void func_8010C088_puddle_paddle(s16 id, s32 x, s32 y) {
     PuddlePaddleSprite *entry = &D_80111664_puddle_paddle[id];
