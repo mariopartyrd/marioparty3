@@ -1,4 +1,9 @@
 #include "common.h"
+void func_80109BFC_pipe_cleaners(void);
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_8010A2A8_pipe_cleaners;
 
 void func_80107598_pipe_cleaners(omObjData *);
 
@@ -411,6 +416,28 @@ void func_80109BF4_pipe_cleaners(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80109BFC_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80109D70_pipe_cleaners);
+void func_80109D70_pipe_cleaners(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x32);
+    omInitObjMan(0x3C, 0);
+    func_8004A208_main();
+    func_80109BFC_pipe_cleaners();
+    HmfLightMaxSet(1);
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, 0.0f, 90.0f, 560.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, 0.0f, 90.0f, 560.0f);
+    HmfLightColorSet(2, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(2, 0.0f, 90.0f, 560.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(&D_8010A2A8_pipe_cleaners, 0);
+    func_80045010_main(&D_8010A2A8_pipe_cleaners, 1);
+    omAddObj(0x3E8, 0, 0, -1, func_80109B74_pipe_cleaners);
+    omAddObj(0x3E8, 0, 0, -1, func_80109884_pipe_cleaners);
+    func_80105A74_pipe_cleaners();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", D_8010A2A8_pipe_cleaners);
