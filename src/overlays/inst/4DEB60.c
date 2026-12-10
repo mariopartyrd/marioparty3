@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_8010B124_inst(void);
 void func_80107F98_inst(void);
 
@@ -374,7 +375,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107BF8_inst);
 void func_80107E18_inst(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107E20_inst);
+s32 func_80107E20_inst(void) {
+    f32 frame;
+    s16 model = D_8010DDD8_inst.obj->model[0];
+
+    frame = HmfModelData[model].unk40;
+    if (frame >= D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+        return 1;
+    }
+    return 0;
+}
 
 void func_80107E98_inst(void) {
     func_8001C6A8_main(D_8010DDD8_inst.obj->model[0], 0.0f);
