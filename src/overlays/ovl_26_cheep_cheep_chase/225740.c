@@ -191,7 +191,27 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80106E80_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010732C_cheep_cheep_chase);
+void func_8010D9E8_cheep_cheep_chase(CheepChaseList *list);
+
+void func_8010732C_cheep_cheep_chase(omObjData *obj) {
+    CheepChaseList *group = (CheepChaseList *)&D_8010E398_cheep_cheep_chase[obj->work[0] + 4];
+    CheepChaseWork40 *ctx = group->nodes;
+    s8 i;
+
+    if (group->unk05) {
+        func_8010D9E8_cheep_cheep_chase(group);
+    }
+    for (i = 0; i < 10; i++) {
+        s8 funcId = group->heads[i];
+
+        while (funcId != -1) {
+            group->nodes[funcId].timer = obj->work[0];
+            group->nodes[funcId].func(&ctx[funcId]);
+            funcId = group->nodes[funcId].unk0B;
+        }
+    }
+    func_800E4E30_minigame(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107440_cheep_cheep_chase);
 
