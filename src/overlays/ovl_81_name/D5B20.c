@@ -112,6 +112,12 @@ typedef struct NameScaleArgs {
     /* 0x0C */ f32 start;
 } NameScaleArgs;
 
+typedef struct {
+    u8 unk[4];
+} Unk4Bytes;
+extern const u8 D_80102580_name_81[];
+extern TextWindow *D_800CC69C_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -211,7 +217,55 @@ void func_800EED84_name_81(s32 arg0, s32 arg1) {
     func_800EEDA0_name_81(arg0, arg1, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EEDA0_name_81);
+void func_800EEDA0_name_81(s32 arg0, s32 arg1, s32 arg2) {
+    s16 sp18[MB_MAX_PLAYERS];
+    s32 hasCom = 0;
+    u8 sp20[MB_MAX_PLAYERS];
+    s32 sp2C;
+    s32 i;
+
+    *(Unk4Bytes *)sp20 = *(Unk4Bytes *)D_80102580_name_81;
+    hasCom = 0;
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        if (i == arg1) {
+            if (GwPlayer[i].stat & 1) {
+                hasCom = 1;
+                sp18[GwPlayer[i].pad] = -0x8000;
+            } else {
+                func_8005FE54_main(arg0, sp20[GwPlayer[i].pad]);
+                sp18[GwPlayer[i].pad] = -1;
+            }
+        } else {
+            sp18[GwPlayer[i].pad] = 0;
+        }
+    }
+
+    if (hasCom != 0) {
+        func_8005B63C_main(arg0, 2, 2);
+        func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], D_800A12C0_main);
+        func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], D_800A12C0_main);
+        func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], D_800A12C0_main);
+        func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], D_800A12C0_main);
+        func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], D_800A12C0_main);
+        func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], D_800A12C0_main);
+        func_8005F698_main(sp18[0], sp18[1], sp18[2], sp18[3], D_800A12C0_main);
+        D_800A12C0_main = D_800A12C4_main;
+    } else {
+        func_8005F744_main(sp18[0], sp18[1], sp18[2], sp18[3]);
+    }
+
+    if (arg2 == 0) {
+        while (func_8005E0C0_main(arg0) != 0) {
+            HuPrcVSleep();
+        }
+    } else {
+        while ((func_8005E0C0_main(arg0) != 0) && !(func_8005B68C_main(arg0) & 0x200)) {
+            HuPrcVSleep();
+        }
+        D_800CC69C_main[arg0].unk20 = 7;
+    }
+    func_8005F904_main();
+}
 
 void func_800EF0A0_name_81(s32 arg0, s32 arg1, s32 arg2) {
     func_800EF0D8_name_81(arg0, arg1, arg2, 0);
