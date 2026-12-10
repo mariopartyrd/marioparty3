@@ -86,7 +86,43 @@ void func_800DA460_name_81(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DA85C_name_81);
+void func_800DA85C_name_81(omObjData *arg0) {
+    UnkDiceRelated *entry;
+    Vec pos;
+    f32 pos2d[2];
+    f32 scale;
+    s8 roll;
+
+    entry = &D_800CDBD0_main[arg0->work[3]];
+
+    if ((arg0->work[0] == 0) && (HmfPauseF == 0)) {
+        arg0->scale.x = (sindf(arg0->rot.x) * arg0->scale.z) + 1.0f;
+
+        arg0->rot.x += 20.0f;
+        if (arg0->rot.x >= 360.0f) {
+            arg0->rot.x -= 360.0f;
+        }
+
+        arg0->scale.z -= 0.05;
+        if (arg0->scale.z <= 0.0f) {
+            arg0->scale.x = 1.0f;
+            arg0->work[0] = 1;
+        }
+    }
+
+    HuSprScaleSet(entry->sprites[entry->rollValueIdx], 0, arg0->scale.x, arg0->scale.x);
+
+    roll = entry->rollValueIdx;
+    func_80055140_main(entry->sprites[roll], 0, entry->rollValue[roll], 0);
+    func_800550F4_main(entry->sprites[entry->rollValueIdx], 0, 1);
+
+    pos.x = GwPlayer[arg0->work[3]].player_obj->coords.x;
+    pos.y = GwPlayer[arg0->work[3]].player_obj->coords.y + D_80105708_name_81 + arg0->trans.y;
+    pos.z = GwPlayer[arg0->work[3]].player_obj->coords.z;
+    MBDCamera3Dto2D(&pos, pos2d);
+
+    func_80054904_main(entry->sprites[entry->rollValueIdx], 0, pos2d[0], pos2d[1]);
+}
 
 void func_800DAAB0_name_81(void) {
     s32 i;
