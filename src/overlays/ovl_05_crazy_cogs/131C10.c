@@ -184,7 +184,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80106418_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801064AC_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010654C_crazy_cogs);
+extern CoconutConkWork D_8010C8E4_crazy_cogs[];
+void func_801064AC_crazy_cogs(omObjData *obj);
+
+void func_8010654C_crazy_cogs(void) {
+    s8 i;
+    CoconutConkWork *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010C8E4_crazy_cogs[i];
+        obj = omAddObj(1700, 1, 0, -1, func_801064AC_crazy_cogs);
+        slot->obj = obj;
+        obj->work[0] = i;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801065F0_crazy_cogs);
 
