@@ -463,6 +463,11 @@ extern s16 D_8011B8CC_w04[];
 extern s16 D_8011B824_w04[][2];
 extern s16 D_8011B81C_w04[][2];
 
+void Hu3DModelScaleSet(s16, f32, f32, f32);
+Object *MBModelFileCreate(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u32 *arg4);
+void func_8010ED84_w04(omObjData *);
+extern void *HuMemAllocTag(s32 size, s16 tag);
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -3535,7 +3540,35 @@ void func_8010EC0C_w04(void) {
     func_80108608_w04(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010EC28_w04);
+omObjData *func_8010EC28_w04(Vec *arg0, f32 arg1, f32 arg2, s16 arg3, Vec *arg4, s32 arg5) {
+    Object *temp_v0_2;
+    UnkChillyWaters *temp_v0;
+    omObjData *temp_s4;
+    s32 var_a0;
+
+    temp_s4 = omAddObj(0x1F4, 0, 0, -1, func_8010ED84_w04);
+    temp_v0 = temp_s4->data = HuMemAllocTag(sizeof(UnkChillyWaters), 0x7918);
+    temp_v0->unk_0C = 255.0f;
+    temp_v0->unk_10 = arg1;
+    temp_v0->unk_14 = arg2;
+
+    HuVecCopy3F(&temp_v0->coords, arg4);
+    if (arg5 != 0) {
+        temp_v0_2 = MBModelFileCreate(0x1301F8, 0, 1.0f, 0.0f, 0);
+    } else {
+        temp_v0_2 = MBModelFileCreate(0x1301F7, 0, 1.0f, 0.0f, 0);
+    }
+
+    Hu3DModelScaleSet(temp_v0_2->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    temp_v0_2->coords.x = arg0->x;
+    temp_v0_2->coords.y = arg0->y;
+    temp_v0_2->coords.z = arg0->z;
+    func_8001FA68_main(temp_v0_2->omObj1->model[0]);
+    func_8001F9E4_main(temp_v0_2->omObj1->model[0], 0xFF);
+    temp_v0->unk_18 = temp_v0_2;
+    temp_v0->unk_1C = arg3;
+    return temp_s4;
+}
 
 void func_8010ED84_w04(omObjData *arg0) {
     Object *obj;
