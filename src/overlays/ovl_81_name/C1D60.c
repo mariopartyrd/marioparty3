@@ -567,7 +567,44 @@ void func_800DBEB0_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DBEF0_name_81);
+void func_800DBEF0_name_81(s32 arg0) {
+    UnkDiceRelated *entry;
+    s32 count;
+    s32 i;
+
+    entry = &D_800CDBD0_main[arg0];
+
+    if (entry->unk_16 != -1) {
+        entry->dice->work[0] = 2;
+
+        if (D_80105554_name_81 != 2) {
+            func_800DB148_name_81(arg0);
+        }
+
+        if (D_80105554_name_81 == 1) {
+            count = 0;
+            for (i = 0; i < 4; i++) {
+                if (D_800CDBD0_main[i].unk28 != -1) {
+                    count++;
+                }
+            }
+        } else {
+            count = 1;
+        }
+
+        if (count == 1) {
+            HuAudFXStop(entry->unk28);
+        }
+        entry->unk28 = -1;
+        entry->unk2A = 0;
+
+        if (D_80105554_name_81 == 2) {
+            HuAudFXPlay(0x10D);
+        } else {
+            HuAudFXPlay(0x103);
+        }
+    }
+}
 
 void func_800DBFF8_name_81(void) {
     D_80105554_name_81 = 1;
