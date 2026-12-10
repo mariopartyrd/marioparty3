@@ -90,7 +90,17 @@ void func_800F52B8_name_81(s32 playerNo) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F53C4_name_81);
+void func_800F53C4_name_81(s32 playerNo) {
+    s16 group = D_80105630_name_81[playerNo].group;
+
+    func_80055024_main(group, 2, D_80105414_name_81[3], 0);
+    HuSprPriSet(group, 2, (playerNo * 5) + 0x4790);
+    HuSprAttrSet(group, 2, 0);
+    func_800552DC_main(group, 2, 0.0f);
+    func_80054904_main(group, 2, D_801015BC_name_81[playerNo][2].x, D_801015BC_name_81[playerNo][2].y);
+    func_800550B4_main(group, 2, 0.0f);
+    func_80055458_main(group, 2, 0x100);
+}
 
 void func_800F54A4_name_81(s32 arg0) {
     Name81Panel *panel = &D_80105630_name_81[arg0];
