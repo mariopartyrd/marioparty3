@@ -709,7 +709,11 @@ s32 func_801090E0_etch_n_catch(s16 arg0, s16 arg1) {
     return (D_8010C846_etch_n_catch * arg1) + D_8010C84C_etch_n_catch + arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80109114_etch_n_catch);
+u8 func_80109114_etch_n_catch(s16 arg0, s16 arg1) {
+    u8 *p = (u8 *)((D_8010C846_etch_n_catch * arg1) + D_8010C84C_etch_n_catch);
+
+    return p[arg0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010914C_etch_n_catch);
 
