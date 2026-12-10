@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 extern s32 D_801050B0_name_81[];
 
 extern u8 D_80105100_name_81[];
@@ -48,7 +49,31 @@ extern s16 D_80105370_name_81;
 
 extern u16 D_801050A0_name_81;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E93C0_name_81);
+extern s16 D_801050FC_name_81;
+extern s32 D_80101068_name_81[];
+extern s32 D_801010B4_name_81[];
+
+void func_800E93C0_name_81(s32 arg0) {
+    s32 *files;
+    s32 i;
+
+    D_801050FC_name_81 = arg0;
+    switch (GwSystem.current_board_index) {
+        case 5:
+            files = D_801010B4_name_81;
+            break;
+        default:
+            files = D_80101068_name_81;
+            break;
+    }
+    for (i = 0; i < 19; i++) {
+        if (files[i] != 0) {
+            D_801050B0_name_81[i] = DataRead(files[i]);
+        } else {
+            D_801050B0_name_81[i] = 0;
+        }
+    }
+}
 
 void func_800E9468_name_81(void) {
     s32 i;
