@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern s16 D_8010CE78_curtain_call[];
 extern s32 D_8010CE90_curtain_call[][3];
 extern s32 D_8010B120_curtain_call[];
@@ -568,7 +569,20 @@ void func_8010A7D8_curtain_call(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010A7FC_curtain_call);
+void func_8010A7FC_curtain_call(omObjData *obj) {
+    s8 i;
+    s8 j;
+
+    if (WipeStatGet() == 0) {
+        for (i = 0; i < 4; i++) {
+            for (j = 0; j < 3; j++) {
+                DataClose((void *)D_8010CE90_curtain_call[i][j]);
+            }
+            func_80033354_main(D_8010CE78_curtain_call[i]);
+        }
+        obj->func = (void (*)(omObjData *))func_8010A7D8_curtain_call;
+    }
+}
 
 void func_8010A8E8_curtain_call(omObjData *obj) {
     if (D_800D530C_main == 1) {
