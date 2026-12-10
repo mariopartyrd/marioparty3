@@ -203,7 +203,37 @@ void func_800D87DC_name_81(f32 arg0) {
     D_80100E14_name_81 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D87E8_name_81);
+f32 MBDBackMdlScaleGet(void);
+
+void func_800D87E8_name_81(omObjData *arg0) {
+    f32 var_f20;
+    Object *temp_s0;
+    NameModelWork *temp_s2;
+
+    temp_s2 = (NameModelWork *)arg0->data;
+    temp_s0 = temp_s2->unk_00;
+    var_f20 = 1.0f;
+    arg0->rot.y = func_800D76D0_name_81(&temp_s0->rot);
+    if (temp_s0->flags & 1) {
+        var_f20 = 0.0f;
+    } else {
+        if (temp_s0->velocity.x != 0.0f) {
+            var_f20 = 1.0f - (temp_s0->velocity.x / D_80100E14_name_81);
+            if (var_f20 <= 0.0f) {
+                var_f20 = 0.0f;
+            }
+            if (var_f20 >= 1.0f) {
+                var_f20 = 1.0f;
+            }
+        }
+    }
+    arg0->scale.x = var_f20 * temp_s0->scale.x * temp_s2->unk_04 * MBDBackMdlScaleGet() * D_80100E10_name_81;
+    arg0->scale.y = MBDBackMdlScaleGet();
+    arg0->scale.z = var_f20 * temp_s0->scale.z * temp_s2->unk_04 * MBDBackMdlScaleGet() * D_80100E10_name_81;
+    arg0->trans.x = temp_s0->coords.x;
+    arg0->trans.y = temp_s0->coords.y;
+    arg0->trans.z = temp_s0->coords.z;
+}
 
 void func_800D8944_name_81(Object *arg0) {
     omObjData *temp_v0;
