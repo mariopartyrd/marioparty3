@@ -938,7 +938,12 @@ void opDemoObjKillAll(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoObjKill);
+void opDemoObjKill(s32 index) {
+    if ((omObjData *)D_80117388_opening[index].active != NULL) {
+        omDelObj((omObjData *)D_80117388_opening[index].active);
+    }
+    D_80117388_opening[index].active = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoObjCreate);
 
