@@ -9,6 +9,8 @@
 #include "game/wipe.h"
 #include "mallocblock.h"
 #include "include_asm.h"
+#include "game/pause.h"
+#include "variables.h"
 
 #define PLAYERS_TOTAL 2
 
@@ -380,7 +382,32 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010B970_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010BB78_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010BCD0_motor_rooter);
+extern s32 D_800A178C_main[][6];
+
+typedef struct MotorRooterPlayer {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x2E];
+    /* 0x32 */ s8 updateAnimation;
+    /* 0x33 */ char unk33[1];
+    /* 0x34 */ s16 state;
+} MotorRooterPlayer;
+
+void func_8010BCD0_motor_rooter(FuncContext *ctx) {
+    MotorRooterPlayer *player = ctx->data;
+    omObjData *object = player->obj;
+    HmfModel *model = &HmfModelData[object->model[0]];
+
+    if (D_800CCF58_main[model->unk02].unk02 - 1 <= model->unk40) {
+        player->updateAnimation = TRUE;
+    }
+    if (player->updateAnimation) {
+        func_800E5690_minigame(object, player->state);
+        player->updateAnimation = FALSE;
+        if (player->state == 13) {
+            func_80045F1C_main(D_800A178C_main[GwPlayer[m254_playerId[object->work[0]]].chr][0] | 0x2F, -1, 0);
+        }
+    }
+}
 
 void func_8010BDE4_motor_rooter(func_8010BDE4_motor_rooter_Struct *arg0, s16 arg1, u8 arg2) {
     arg0->unk32 = arg2;
