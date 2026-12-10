@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct SlapdownWork {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 unk_04;
@@ -594,7 +595,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108FE4_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010924C_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109640_slapdown);
+extern CoconutConkWork D_8010B26C_slapdown[];
+void func_8010924C_slapdown(omObjData *obj);
+
+void func_80109640_slapdown(void) {
+    s16 i;
+    CoconutConkWork *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010B26C_slapdown[i];
+        obj = omAddObj(300, 1, 0, -1, func_8010924C_slapdown);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801096E4_slapdown);
 
