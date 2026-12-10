@@ -24,6 +24,9 @@ extern UnkDiceRelated D_800CDBD0_main[5];
 
 extern s8 HmfPauseF;
 
+void func_800DA00C_name_81(omObjData *arg0);
+extern HmfModel *HmfModelData;
+
 void func_800D9F90_name_81(s32 player) {
     UnkDiceRelated *dice = &D_800CDBD0_main[player];
 
@@ -243,7 +246,73 @@ void func_800DB624_name_81(s32 arg0, s8 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB648_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DBAB0_name_81);
+void func_800DBAB0_name_81(s32 arg0, s32 arg1, s32 arg2, char *arg3[]) {
+    UnkDiceRelated *entry = &D_800CDBD0_main[arg0];
+    omObjData *dice;
+    f32 height;
+    s32 i;
+
+    if (entry->unk_16 == -1) {
+        if (D_80105554_name_81 == 1) {
+            D_80105708_name_81 = 250.0f;
+        } else {
+            D_80105708_name_81 = 25.0f;
+        }
+
+        func_800DB3E0_name_81(arg0);
+        entry->unk_0A = 0;
+
+        entry->unk_16 = Hu3DModelCreate(DataRead(arg1), 0x6A9);
+        func_8001C8A8_main(entry->unk_16, 1);
+        Hu3DModelScaleSet(entry->unk_16, 0.0f, 0.0f, 0.0f);
+        func_8001C2FC_main(entry->unk_16, 0x20000, 0x20000);
+
+        if (arg2 != -1) {
+            entry->unk_2C = DataRead(arg2);
+        } else {
+            entry->unk_2C = NULL;
+        }
+
+        for (i = 0; i < 6; i++) {
+            if (arg3[i] != 0) {
+                if (i == 0) {
+                    entry->unk_1A[0] = HmfAnimCreate(HmfModelData[entry->unk_16].hmf, entry->unk_2C, 0, arg3[0]);
+                } else {
+                    entry->unk_1A[1] = func_80032694_main(HmfModelData[entry->unk_16].hmf, entry->unk_1A[0], 0, arg3[i]);
+                }
+            } else {
+                entry->unk_1A[i] = -1;
+            }
+        }
+
+        func_8001C448_main(entry->unk_16);
+        func_8001C954_main(entry->unk_16);
+
+        dice = omAddObj(-0x8000, 1, 1, -1, func_800DA00C_name_81);
+        entry->dice = dice;
+        dice->model[0] = entry->unk_16;
+        omSetStatBit(dice, 0xA0);
+        dice->trans.x = GwPlayer[arg0].player_obj->coords.x;
+        dice->trans.y = GwPlayer[arg0].player_obj->coords.y + D_80105708_name_81;
+        dice->trans.z = GwPlayer[arg0].player_obj->coords.z;
+        dice->rot.y = -90.0f;
+        dice->scale.z =
+            dice->scale.y =
+                dice->scale.x =
+                    dice->rot.x =
+                        dice->rot.z = 0.0f;
+        dice->work[0] = 0;
+        dice->work[1] = 0x87;
+        dice->work[2] = 0;
+        dice->work[3] = arg0;
+
+        entry->unk48 = 1.0f;
+        entry->unk40 = 0.0f;
+        entry->unk44 = 1.0f;
+
+        HuAudFXPlay(0x10E);
+    }
+}
 
 void func_800DBD88_name_81(s32 arg0) {
     UnkDiceRelated *entry = &D_800CDBD0_main[arg0];
