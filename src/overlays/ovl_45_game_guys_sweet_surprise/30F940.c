@@ -197,7 +197,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_80107894_game_guys_sweet_surprise);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_80107A8C_game_guys_sweet_surprise);
+void func_80107A8C_game_guys_sweet_surprise(void) {
+    s32 i = 30;
+
+    D_8010CF78_game_guys_sweet_surprise[i] = func_8010AD94_game_guys_sweet_surprise(0x21001A, 0, 600, i, 22);
+    D_8010CF78_game_guys_sweet_surprise[31] = func_8010AD94_game_guys_sweet_surprise(0x21001B, 0, 600, 42, 22);
+    D_8010CF78_game_guys_sweet_surprise[32] = func_8010AD94_game_guys_sweet_surprise(0x31, 0, 600, 54, 22);
+    D_8010CF78_game_guys_sweet_surprise[33] = func_8010AD94_game_guys_sweet_surprise(0x31, 0, 600, 66, 22);
+    D_8010CF78_game_guys_sweet_surprise[34] = func_8010AD94_game_guys_sweet_surprise(0x31, 0, 600, 78, 22);
+}
 
 void func_80107B50_game_guys_sweet_surprise(void) {
     func_80107B8C_game_guys_sweet_surprise();
