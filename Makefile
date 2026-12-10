@@ -278,6 +278,7 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_01_hand_line_sinker/11A480.c.o \
 	build/src/overlays/mgmode/47DD90.c.o \
 	build/src/overlays/modesel/4F7E90.c.o \
+	build/src/overlays/modesel/4F7EC0.c.o \
 	build/src/overlays/ovl_81_name/C45D0.c.o \
 	build/src/overlays/ovl_21_mpiq/204F90.c.o \
 	build/src/overlays/ovl_10_cosmic_coaster/18ABD0.c.o \
