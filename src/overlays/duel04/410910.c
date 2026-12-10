@@ -192,6 +192,12 @@ extern const f64 D_8011AF90_duel04;
 
 extern const f64 D_8011AF98_duel04;
 
+typedef struct {
+    s16 v[12];
+} S16Tbl12;
+extern S16Tbl12 D_8011AFAC_duel04;
+GW_PLAYER *MBDGetPlayerStruct(s32);
+
 void func_801059D0_duel04(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -649,7 +655,15 @@ s32 func_8010ECFC_duel04(void) {
     return (5 - GwPlayer[GwSystem.current_player_index].star) * 10;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010ED34_duel04);
+s16 func_8010ED34_duel04(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    S16Tbl12 table = D_8011AFAC_duel04;
+
+    if (player->stats.partners.frontID == -1) {
+        return 0;
+    }
+    return table.v[player->stats.partners.frontID];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010EDDC_duel04);
 
