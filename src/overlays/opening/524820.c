@@ -959,7 +959,14 @@ void opDemoObjKill(s32 index) {
     D_80117388_opening[index].active = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoObjCreate);
+void opDemoObjCreate(s32 index, void (*func)(omObjData *)) {
+    omObjData *obj;
+
+    opDemoObjKill(index);
+    obj = omAddObj(6, 0, 0, -1, func);
+    D_80117388_opening[index].active = (s32)obj;
+    obj->work[0] = index;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112A74_opening);
 
