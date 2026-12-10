@@ -1,4 +1,7 @@
 #include "common.h"
+extern s16 D_8010AF22_eye_sore[];
+extern s32 D_8010CC18_eye_sore[][2];
+extern s32 D_8010AC78_eye_sore[];
 
 void func_8010AAF8_eye_sore(void);
 
@@ -154,7 +157,13 @@ void func_80106210_eye_sore(void) {
     D_8010AF70_eye_sore[0].obj = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80106250_eye_sore);
+void func_80106250_eye_sore(omObjData *obj, u8 anim) {
+    u8 idx = obj->work[0];
+    u8 chr = GwPlayer[idx].chr;
+
+    func_80033354_main(D_8010AF22_eye_sore[idx]);
+    D_8010AF22_eye_sore[idx] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010CC18_eye_sore[idx][anim], 0, D_8010AC78_eye_sore[chr]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80106328_eye_sore);
 
