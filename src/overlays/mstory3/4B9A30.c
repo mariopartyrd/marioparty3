@@ -842,7 +842,19 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B9A30", D_80115950_mstory3);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B9A30", D_8011595C_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80110E30_mstory3);
+const Vec D_80115974_mstory3 = { 200.0f, 0.0f, 1200.0f };
+
+void func_80110E30_mstory3(omObjData *obj) {
+    HuAudFXPlay(0x28E);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 10, 2);
+    CAST(1).unk0C = 1;
+    CAST(1).unk10 = 40;
+    func_80106DC4_mstory3(obj, (Vec *)&D_80115974_mstory3, 40);
+    CAST(1).unk0C = 0;
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    CAST(1).func = func_8010D774_mstory3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80110F04_mstory3);
 
