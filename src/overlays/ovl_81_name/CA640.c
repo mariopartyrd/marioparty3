@@ -81,7 +81,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E2870_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E28B0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E2978_name_81);
+void func_800E2978_name_81(omObjData *obj) {
+    s32 i;
+    f32 scale;
+
+    switch (obj->work[0]) {
+        case 0:
+            obj->rot.x += 30.0f;
+            scale = sindf(obj->rot.x) * 0.5f + 1.0f;
+            obj->scale.x = scale;
+            HuSprScaleSet(D_80102CBA_name_81[0], 0, scale, scale);
+            if (obj->rot.x >= 360.0f) {
+                obj->rot.x -= 360.0f;
+            }
+            break;
+        case 1:
+            break;
+
+        case 2:
+            for (i = 0; i < 2; i++) {
+                if (D_80102CBE_name_81[i] != -1) {
+                    HuSprKill(D_80102CBE_name_81[i]);
+                }
+                if (D_80102CBA_name_81[i] != -1) {
+                    HuSprGrpKill(D_80102CBA_name_81[i]);
+                }
+            }
+            D_80102CB4_name_81 = 0;
+            omDelObj(obj);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E2AD0_name_81);
 
