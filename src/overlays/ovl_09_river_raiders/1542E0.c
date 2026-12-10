@@ -1,4 +1,7 @@
 #include "common.h"
+void func_80108188_river_raiders(omObjData *);
+extern omObjData *D_8010DE94_river_raiders;
+
 void func_8010CF00_river_raiders(omObjData *obj);
 void func_8010D0F8_river_raiders(void);
 extern s16 D_800EBE28_minigame;
@@ -257,7 +260,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80107B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108188_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108574_river_raiders);
+void func_80108574_river_raiders(void) {
+    u16 type = 0;
+    s16 i;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            switch (i) {
+                case 0:
+                    type = 0;
+                    break;
+                case 1:
+                    type = 1;
+                    break;
+                case 2:
+                    type = 2;
+                    break;
+                case 3:
+                    type = 3;
+                    break;
+            }
+            obj = omAddObj(700, 9, 60, -1, func_80108188_river_raiders);
+            obj->work[0] = type;
+            D_8010DE94_river_raiders = obj;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108678_river_raiders);
 
