@@ -705,7 +705,12 @@ void opDemoCharCreate(s32 index, s32 dataNum, f32 x, f32 y, f32 z) {
     opMotionFlagSet(index, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoShadowCreate);
+void opDemoShadowCreate(s32 index, f32 x, f32 y, f32 z) {
+    opModelCreate(index, 9, 0x229);
+    opModelPosSet(index, x, y, z);
+    opModelRotSet(index, 0.0f, 0.0f, 0.0f);
+    opModelScaleSet(index, 1.0f, 1.0f, 1.0f);
+}
 
 void opDemoModelKill(void) {
     opModelKillAll();
