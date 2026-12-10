@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct {
     s32 v[4];
 } AwfulTowerI4;
@@ -274,4 +275,8 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CFDC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80108E8C_awful_tower);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_8010CB1C_awful_tower);
+void func_8010CB1C_awful_tower(s16 model, s16 value) {
+    HmfModel *m = &HmfModelData[model];
+
+    *(f32 *)&m->hmf->unk98->unk08 = value;
+}
