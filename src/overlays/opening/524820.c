@@ -412,7 +412,11 @@ void opMotionTimeSet(s32 index, u32 frame) {
     func_8001C6A8_main(D_80115630_opening[index].unk_00, frame);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opMotionEndWait);
+void opMotionEndWait(s32 index) {
+    while (HmfModelData[D_80115630_opening[index].unk_00].unk40 != D_800CCF58_main[HmfModelData[D_80115630_opening[index].unk_00].unk02].unk02) {
+        HuPrcVSleep();
+    }
+}
 
 s32 opMotionEndCheck(s32 index) {
     s16 model = D_80115630_opening[index].unk_00;
