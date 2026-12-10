@@ -196,7 +196,7 @@ void func_8010E268_duel10(void);
 void func_8010E37C_duel10(s32);
 void func_8010E408_duel10(s32);
 void func_8010E8F4_duel10(void);
-void func_8010EDF8_duel10(s32, s32);
+void func_8010EDF8_duel10(UnkMBGuideData *, s16);
 void func_8010EEE4_duel10(void);
 void func_80112E74_duel10(s32, s32);
 void func_80113644_duel10(s32, s32, s32);
@@ -2054,7 +2054,25 @@ void func_8010ED98_duel10(Duel10Actor *actor) {
     func_800D90D0_name_81(actor->obj, -1, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EDF8_duel10);
+void func_8010EDF8_duel10(UnkMBGuideData *arg0, s16 arg1) {
+    s32 i;
+    Object *obj;
+    s16 temp_s2;
+    s16 temp = arg0->spriteGroup;
+
+    obj = arg0->obj;
+    obj->velocity.y = 4.0f;
+    obj->velocity.z = -0.5f;
+    temp_s2 = (arg1 - temp) / 14;
+
+    for (i = 0; i < 14; i++) {
+        temp = arg0->spriteGroup;
+        func_800E4EAC_name_81((s32)arg0, (s16)(temp + temp_s2), 0);
+        HuPrcVSleep();
+    }
+    func_800E4EAC_name_81((s32)arg0, arg1, 0);
+    func_800D90D0_name_81(arg0->obj, -1, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EEE4_duel10);
 
