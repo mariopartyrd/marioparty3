@@ -15,7 +15,8 @@ extern MotionLinkWork *D_800D1714_main;
 typedef struct UnkTemp { // is this just a copy of PlayerResult ?
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ char unk_01;
-    /* 0x02 */ s16 unk_02;
+    /* 0x02 */ s8 unk_02;
+    /* 0x03 */ s8 unk_03;
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
@@ -61,7 +62,15 @@ void func_801080C4_mgresultboard(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108150_mgresultboard);
+s32 func_801081F0_mgresultboard(omObjData *obj, s8 index, s8 row, s8 col);
+
+void func_80108150_mgresultboard(omObjData *obj) {
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        func_801081F0_mgresultboard(obj, i, D_8010B048_mgresultboard[i].unk_02, D_8010B048_mgresultboard[i].unk_03);
+    }
+}
 
 void func_801081CC_mgresultboard(omObjData *arg0) {
     func_80108330_mgresultboard(arg0);
