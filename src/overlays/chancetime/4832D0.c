@@ -133,7 +133,15 @@ void func_80108A88_chancetime(void) {
     D_801100D4_chancetime.func = func_80107A88_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108B50_chancetime);
+void func_80107A80_chancetime(void);
+
+void func_80108B50_chancetime(void) {
+    omObjData *obj = D_801100D4_chancetime.obj;
+
+    D_801100D4_chancetime.func = func_80107A80_chancetime;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[4]].unk02, 0, 30, 2);
+    func_8001C624_main(obj->model[3], HmfModelData[obj->motion[4]].unk02, 0, 30, 2);
+}
 
 void func_80108C08_chancetime(s16 model, s16 index, s16 motion) {
     MotionLinkWork *work;
