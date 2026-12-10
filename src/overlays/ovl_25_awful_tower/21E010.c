@@ -1,4 +1,29 @@
 #include "common.h"
+#include "overlays/minigame.h"
+void func_8000B710_main(s32);
+s16 func_8000D658_main(s32, s32);
+void func_80021BE0_main(void *, s32);
+void func_800E1490_minigame(s32);
+void func_80106028_awful_tower(omObjData *);
+void func_80106A9C_awful_tower(omObjData *);
+void func_80106CDC_awful_tower(omObjData *);
+void func_80106E84_awful_tower(omObjData *);
+void func_80106FDC_awful_tower(omObjData *);
+void func_80108CCC_awful_tower(omObjData *);
+void func_80108D3C_awful_tower(omObjData *);
+void func_80108DAC_awful_tower(omObjData *);
+void func_80108E1C_awful_tower(omObjData *);
+extern omObjData *D_800EBE70_minigame[];
+extern u8 D_800EBEB0_minigame[];
+extern D_80111B50_vine_with_me_Struct D_8010CB70_awful_tower;
+extern s16 D_8010CCE0_awful_tower[];
+extern s16 D_8010D2CC_awful_tower[];
+extern omObjData *D_8010D344_awful_tower;
+extern omObjData *D_8010D360_awful_tower[4][3];
+extern omObjData *D_8010D390_awful_tower[];
+extern omObjData *D_8010D3A8_awful_tower[];
+extern omObjData *D_8010D3E8_awful_tower;
+
 void func_800E1304_minigame(omObjData *, f32);
 void func_800E1310_minigame(omObjData *, f32);
 void func_800E13CC_minigame(omObjData *, f32, f32, f32, f32, f32, f32);
@@ -58,7 +83,82 @@ typedef struct AwfulTowerPlayerWork {
     /* 0x78 */ s32 unk78;
 } AwfulTowerPlayerWork;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_801059A0_awful_tower);
+void func_801059A0_awful_tower(void) {
+    AwfulTowerI4 left;
+    AwfulTowerI4 right;
+    omObjData *obj;
+    s32 i;
+    s32 j;
+
+    Hu3DAnimInit(50);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(32);
+    omInitObjMan(100, 0);
+    func_8004A208_main();
+    D_800CD280_main = 1;
+    func_8000B5F0_main(4);
+    func_8000B710_main(4);
+    for (i = 0; i < 4; i++) {
+        left = D_8010CCC0_awful_tower;
+        right = D_8010CCD0_awful_tower;
+        ScissorSet(i, left.v[i], 0.0f, right.v[i], 240.0f);
+        ViewportSet(i, 640.0f, 480.0f, 511.0f, i * 272 + 236, 480.0f, 511.0f);
+        Hu3DCamSetPerspective(i, 7.152669f, 8000.0f, 16000.0f);
+        CenterM[i].x = 0.0f;
+        CenterM[i].y = 650.0f;
+        CenterM[i].z = 0.0f;
+        CRotM[i].x = 0.0f;
+        CRotM[i].y = 0.0f;
+        CRotM[i].z = 0.0f;
+        CZoomM[i] = 12000.0f;
+    }
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_800E18D8_minigame();
+    func_800E19F0_minigame(1);
+    HmfLightMaxSet(2);
+    HmfLightDirSet(0, 0.0f, 80.0f, 130.0f);
+    HmfLightColorSet(0, 0x80, 0x80, 0x90);
+    HmfLightDirSet(1, 20.0f, 80.0f, 110.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xF0);
+    omAddObj(0, 0, 0, -1, func_80106028_awful_tower);
+    D_8010D3E8_awful_tower = omAddObj(4, 21, 21, -1, func_80106FDC_awful_tower);
+    omSetStatBit(D_8010D3E8_awful_tower, 0xA0);
+    func_800E1490_minigame((u16)D_800EBE28_minigame);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = D_8010D344_awful_tower = omAddObj(2, 21, 21, -1, func_80106A9C_awful_tower);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = D_8010D360_awful_tower[i][j] = omAddObj(2, 4, 4, -1, func_80106E84_awful_tower);
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = D_8010D390_awful_tower[i] = omAddObj(2, 4, 2, -1, func_80106CDC_awful_tower);
+    }
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = D_8010D3A8_awful_tower[0] = omAddObj(3, 12, 60, -1, func_80108CCC_awful_tower);
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = D_8010D3A8_awful_tower[1] = omAddObj(3, 12, 60, -1, func_80108D3C_awful_tower);
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = D_8010D3A8_awful_tower[2] = omAddObj(3, 12, 60, -1, func_80108DAC_awful_tower);
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = D_8010D3A8_awful_tower[3] = omAddObj(3, 12, 60, -1, func_80108E1C_awful_tower);
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 4;
+    omSetStatBit(obj, 0xA0);
+    WipeCreateIn(0xFF, 30);
+    func_80045010_main(D_8010CCE0_awful_tower, 1);
+    D_8010CB70_awful_tower.unk01 = 0;
+    D_8010CB70_awful_tower.unk1C = 60;
+    D_8010CB70_awful_tower.unk1E = 1800;
+    D_8010CB70_awful_tower.unk03 = 2;
+    D_8010CB70_awful_tower.unk02 = 1;
+    D_8010CB70_awful_tower.unk22 = 75;
+    D_8010CB70_awful_tower.unk24 = 165;
+    D_8010CB70_awful_tower.unk04 = 0;
+    D_8010CB70_awful_tower.unk05 = 0;
+    D_8010CB70_awful_tower.unk20 = -1;
+    func_800E5EA0_minigame(&D_8010CB70_awful_tower);
+    for (i = 0; i < 4; i++) {
+        D_8010D2CC_awful_tower[i] = func_8000D658_main(0x6A9, 4);
+    }
+}
 
 void func_8010600C_awful_tower(void) {
     func_80107858_awful_tower();
