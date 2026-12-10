@@ -135,7 +135,71 @@ void func_801059A0_picking_panic(void) {
     func_800E5EA0_minigame(&D_8010E5B0_picking_panic);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_80105D3C_picking_panic);
+typedef struct PPPlayerWork {
+    /* 0x00 */ s8 unk00;
+    /* 0x01 */ s8 unk01;
+    /* 0x02 */ s8 unk02;
+    /* 0x03 */ s8 unk03;
+    /* 0x04 */ s8 unk04;
+    /* 0x05 */ char unk05[1];
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 unk08;
+    /* 0x0C */ s32 unk0C;
+} PPPlayerWork; // Size 0x10
+
+extern PPPlayerWork D_8010EEA0_picking_panic[4];
+extern PPPlayerWork *D_8010EEE0_picking_panic[4];
+extern s32 D_8010EF7C_picking_panic;
+extern u8 D_8010EFBC_picking_panic[];
+extern s16 D_8010EFBE_picking_panic;
+extern u8 D_8010EFC0_picking_panic[];
+extern u8 D_8010EF15_picking_panic[];
+void func_80106020_picking_panic(omObjData *);
+void func_80109C00_picking_panic(void);
+
+void func_80105D3C_picking_panic(omObjData *obj) {
+    u8 group[4];
+    s32 i;
+
+    D_8010EFBE_picking_panic = 0;
+    D_8010EF80_picking_panic = 0;
+    D_8010EFA8_picking_panic = 0;
+    D_8010EF7C_picking_panic = 0;
+    D_8010EF14_picking_panic = 5;
+    D_8010EF10_picking_panic[0] = D_8010EF10_picking_panic[1] = 1;
+    D_8010EF98_picking_panic[0] = D_8010EF98_picking_panic[1] = -1;
+    D_8010EFBC_picking_panic[0] = D_8010EFBC_picking_panic[1] = 0;
+    D_8010EEF0_picking_panic[0] = D_8010EEF0_picking_panic[1] = 0;
+    D_8010EF15_picking_panic[0] = D_8010EF15_picking_panic[1] = 0;
+    D_8010EFA4_picking_panic = 0xFF;
+    D_8010EF84_picking_panic[0] = D_8010EF84_picking_panic[1] = 0.0f;
+    D_8010EF94_picking_panic = 0.0f;
+    for (i = 0; i < 4; i++) {
+        D_8010EEE0_picking_panic[i] = &D_8010EEA0_picking_panic[i];
+        bzero(D_8010EEE0_picking_panic[i], sizeof(PPPlayerWork));
+    }
+    for (i = 0; i < 4; i++) {
+        u8 g = GwPlayer[i].group;
+        group[i] = g;
+        D_8010EFC0_picking_panic[group[i]] = i;
+    }
+    for (i = 0; i < 4; i++) {
+        D_8010EEE0_picking_panic[group[i]]->unk00 = i;
+        D_8010EEE0_picking_panic[i]->unk02 = GwPlayer[D_8010EFC0_picking_panic[i]].pad;
+        D_8010EEE0_picking_panic[i]->unk03 = GwPlayer[D_8010EFC0_picking_panic[i]].chr;
+        D_8010EEE0_picking_panic[i]->unk01 = i;
+        D_8010EEE0_picking_panic[i]->unk04 = (GwPlayer[D_8010EFC0_picking_panic[i]].stat & 1) ? GwPlayer[D_8010EFC0_picking_panic[i]].cpu_difficulty : -1;
+    }
+    for (i = 0; i < 4; i++) {
+        if (D_8010EEE0_picking_panic[i]->unk04 != -1) {
+            if (D_8010EEE0_picking_panic[(i & 1) ? i - 1 : i + 1]->unk04 == -1) {
+                D_8010EEE0_picking_panic[i]->unk04 += 4;
+            }
+        }
+    }
+    func_8001AC8C_main(0, (void (*)(Gfx **, s32, s32))func_80109C00_picking_panic, 2);
+    obj->func = func_80106020_picking_panic;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E720_picking_panic);
 
