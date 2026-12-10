@@ -309,6 +309,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_8010991C_board
 INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_8010992C_boardresult2);
 
 #include "game/board.h"
+
 typedef struct BoardResult2Arr6 {
     s32 v[6];
 } BoardResult2Arr6;
@@ -482,7 +483,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_8010879C_board
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108958_boardresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108A48_boardresult2);
+void func_80108A48_boardresult2(void) {
+    s32 i;
+    f32 angle;
+    f32 amp;
+
+    i = *(s32 *)HuPrcCurrentGet()->user_data;
+    for (angle = 90.0f; angle < 180.0f; angle += 10.0f) {
+        func_80054904_main(D_801099B0_boardresult2[i]->group, 0, 0x6F, (i * 40 + 69) + sindf(angle) * -(i * 40 + 109));
+        HuPrcVSleep();
+    }
+    amp = -8.0f;
+    HuAudFXPlay(0x178);
+    for (angle = 0.0f; angle <= 1260.0f; angle += 50.0f) {
+        func_80054904_main(D_801099B0_boardresult2[i]->group, 0, 0x6F, (i * 40 + 69) + sindf(angle) * amp);
+        amp += 0.3174603f;
+        if (amp > 0.0f) {
+            amp = 0.0f;
+        }
+        HuPrcVSleep();
+    }
+    func_80054904_main(D_801099B0_boardresult2[i]->group, 0, 0x6F, i * 40 + 69);
+    omDelPrcObj(NULL);
+}
 
 void func_80108C70_boardresult2(void) {
     f32 angle;
