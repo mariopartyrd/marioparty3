@@ -186,8 +186,14 @@ typedef struct FileselColorPair {
 } FileselColorPair;
 extern FileselColorPair D_801129A4_filesel[];
 
+extern s32 D_80112E90_filesel;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059D0_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_80105BC0_filesel);
+void func_80105BC0_filesel(void) {
+    D_80112E90_filesel = 0;
+    func_801059D0_filesel();
+    func_80107C84_filesel();
+}
