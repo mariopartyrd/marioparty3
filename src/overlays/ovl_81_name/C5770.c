@@ -498,7 +498,21 @@ void func_800DF210_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DF348_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DF49C_name_81);
+void func_800DF49C_name_81(void) {
+    s32 files[2] = { 0x130210, 0x130105 };
+    void *data;
+
+    if (D_80102BB4_name_81 == -1) {
+        D_80102BB4_name_81 = HuSprGrpCreate(1, 4);
+        data = DataRead(files[D_80102BAD_name_81]);
+        D_80102BB6_name_81 = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(D_80102BB4_name_81, 0, D_80102BB6_name_81, 0);
+        HuSprPriSet(D_80102BB4_name_81, 0, 0x100);
+        HuSprAttrSet(D_80102BB4_name_81, 0, 0);
+        func_80054904_main(D_80102BB4_name_81, 0, D_80100ED0_name_81[D_80102BAD_name_81], 0x9A);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/C5770", D_801023C8_name_81);
 
