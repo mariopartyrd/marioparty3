@@ -1,4 +1,6 @@
 #include "common.h"
+void func_801095FC_dorrie_dip(omObjData *);
+extern omObjData *D_8010A24C_dorrie_dip;
 
 typedef struct {
     /* 0x00 */ Vec pos;
@@ -275,7 +277,25 @@ void func_801092E0_dorrie_dip(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010930C_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109520_dorrie_dip);
+void func_80109520_dorrie_dip(void) {
+    s32 tag = 0x69D;
+    omObjData *obj;
+    s32 *flags;
+    s32 i;
+
+    obj = omAddObj(255, 9, 0, -1, func_801095FC_dorrie_dip);
+    D_8010A24C_dorrie_dip = obj;
+    flags = obj->data = HuMemAllocTag(0x24, 31000);
+    for (i = 0; i < 9; i++) {
+        if (i == 0) {
+            obj->model[0] = func_8000B108_main(0x5F000C, tag);
+        } else {
+            obj->model[i] = Hu3DModelLink(obj->model[0]);
+        }
+        flags[i] = 0;
+    }
+    D_8010A250_dorrie_dip = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801095FC_dorrie_dip);
 
