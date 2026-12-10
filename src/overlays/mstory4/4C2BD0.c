@@ -2056,7 +2056,35 @@ s16 func_80110B4C_mstory4(s32 arg0, s32 arg1) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110BB4_mstory4);
+void func_80110BB4_mstory4(omObjData *obj) {
+    s16 model = obj->model[1];
+    Vec pos;
+    Vec base;
+    Vec rot;
+    f32 step;
+    f32 y;
+    s32 i;
+
+    base.x = HmfModelData[model].pos.x;
+    base.y = HmfModelData[model].pos.y;
+    base.z = HmfModelData[model].pos.z;
+    pos.y = HmfModelData[model].pos.y;
+    rot.x = HmfModelData[model].rot.x;
+    rot.y = HmfModelData[model].rot.y;
+    rot.z = HmfModelData[model].rot.z;
+    step = (230.0f - rot.y) / 12.0f;
+    for (i = 0; i < 12; i++) {
+        pos.x = HmfModelData[model].pos.x;
+        pos.z = HmfModelData[model].pos.z;
+        y = sindf(i * 15.0f) * 80.0f;
+        rot.y += step;
+        Hu3DModelPosSet(model, pos.x, y + pos.y, pos.z);
+        Hu3DModelRotSet(model, rot.x, y + rot.y, rot.z);
+        HuPrcVSleep();
+    }
+    Hu3DModelPosSet(model, base.x, base.y, base.z);
+    D_801122BC_mstory4 = func_8010BAF0_mstory4;
+}
 
 void func_80110D5C_mstory4(omObjData *obj) {
     HuPrcSleep(30);
