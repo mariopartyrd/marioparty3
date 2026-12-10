@@ -1,4 +1,8 @@
 #include "common.h"
+extern s16 D_8010CE78_curtain_call[];
+extern s32 D_8010CE90_curtain_call[][3];
+extern s32 D_8010B120_curtain_call[];
+
 void func_8004AD8C_main(s32);
 void func_80109920_curtain_call(void);
 void func_8010954C_curtain_call(void);
@@ -218,7 +222,13 @@ void func_80106688_curtain_call(void) {
     D_8010B4B0_curtain_call[0].obj = omAddObj(500, 4, 2, -1, func_80106500_curtain_call);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801066C4_curtain_call);
+void func_801066C4_curtain_call(omObjData *obj, u8 anim) {
+    u8 idx = obj->work[0];
+    u8 chr = GwPlayer[idx].chr;
+
+    func_80033354_main(D_8010CE78_curtain_call[idx]);
+    D_8010CE78_curtain_call[idx] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010CE90_curtain_call[idx][anim], 0, D_8010B120_curtain_call[chr]);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B32C_curtain_call);
 
