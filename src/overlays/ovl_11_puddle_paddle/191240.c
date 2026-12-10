@@ -106,11 +106,52 @@ extern void *HuMemAllocTag(s32 size, s16 tag);
 extern u8 D_800D1FF0_main;
 extern void *HuMemAllocTag(s32 size, s16 tag);
 
+extern s16 D_80111370_puddle_paddle[];
+extern s16 D_8011137C_puddle_paddle[];
+extern s16 D_8011138C_puddle_paddle[];
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_800EBE28_minigame;
+void func_8010B820_puddle_paddle(void);
+void func_80105B94_puddle_paddle(void);
+void func_80105DBC_puddle_paddle(omObjData *obj);
+void func_80105C3C_puddle_paddle(omObjData *obj);
+void Hu3DAnimInit(s32);
+void func_8000B5F0_main(u8 arg0);
+s32 func_8000B638_main(void);
+void func_800142A0_main(s32);
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801059BC_puddle_paddle);
+void func_801059BC_puddle_paddle(void) {
+    u8 camIndex;
+
+    Hu3DAnimInit(50);
+    func_800142A0_main(0x30);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -56.0f, 50.0f, 56.0f);
+    func_8000B5F0_main(1);
+    camIndex = func_8000B638_main();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 30.0f, 80.0f, 5000.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_8010B820_puddle_paddle();
+    func_80105B94_puddle_paddle();
+    omAddObj(1000, 0, 0, -1, func_80105DBC_puddle_paddle);
+    omAddObj(2000, 0, 0, -1, func_80105C3C_puddle_paddle);
+    func_80045010_main(D_80111370_puddle_paddle, 1);
+    func_80045010_main(D_8011137C_puddle_paddle, 1);
+    func_80045010_main(D_8011138C_puddle_paddle, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105B94_puddle_paddle);
 
