@@ -221,7 +221,44 @@ void func_8010B818_chancetime(omObjData *arg0, Vec *arg1, s32 arg2) {
     func_8010B834_chancetime(arg0, arg1, arg2, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010B834_chancetime);
+void func_8010B834_chancetime(omObjData *obj, Vec *dest, s32 frames, s32 turn) {
+    Vec start;
+    Vec diff;
+    Vec step;
+    Vec cur;
+    s16 model;
+    f32 t;
+
+    model = obj->model[1];
+    start.x = HmfModelData[model].pos.x;
+    start.y = HmfModelData[model].pos.y;
+    start.z = HmfModelData[model].pos.z;
+    diff.x = dest->x - start.x;
+    diff.y = dest->y - start.y;
+    diff.z = dest->z - start.z;
+    if (turn != 0) {
+        Hu3DModelRotSet(model, 0.0f, -(atan2df(diff.z, diff.x) - 90.0f), 0.0f);
+    }
+    t = frames;
+    step.x = diff.x / t;
+    step.y = diff.y / t;
+    step.z = diff.z / t;
+    for (t = 0.0f; t < frames; t += 1.0f) {
+        cur.x = t * step.x + start.x;
+        cur.y = t * step.y + start.y;
+        cur.z = t * step.z + start.z;
+        Hu3DModelPosSet(model, cur.x, cur.y, cur.z);
+        if (obj->model[2] >= 0) {
+            Hu3DModelPosSet(obj->model[2], cur.x, 0.0f, cur.z);
+        }
+        HuPrcVSleep();
+    }
+    Hu3DModelPosSet(model, dest->x, dest->y, dest->z);
+    if (obj->model[2] >= 0) {
+        Hu3DModelPosSet(obj->model[2], dest->x, 0.0f, dest->z);
+    }
+    HuPrcVSleep();
+}
 
 void func_8010BA68_chancetime(omObjData *obj, Vec *rot, s32 frames) {
     s16 model = obj->model[1];
