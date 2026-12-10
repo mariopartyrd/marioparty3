@@ -1,5 +1,7 @@
 #include "common.h"
 #include "../ovl_81_name/ovl_81.h"
+void func_8005BF70_main(s16, s32);
+
 void func_80013390_main(s16, s32, s32, void (*)(s16));
 void func_800138EC_main(s16, s32, s32);
 s32 func_80013928_main(s16);
@@ -421,7 +423,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B9BC_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010BA30_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010BE20_staff);
+void func_8010BE20_staff(s16 *windows, s16 count) {
+    s16 *win = windows;
+    s32 i;
+    s16 id;
+    s16 n;
+
+    n = count;
+    for (i = 0; i < n; i++) {
+        id = func_8005A968_main(-120, -50, 240, 20, 0, 12);
+        *win = id;
+        func_8005BCA4_main(id, 120, 10);
+        func_8005BDFC_main(id, 0);
+        func_8005BEE0_main(id, 0);
+        func_8005C060_main(id, 2, 0xFF, 0, 0);
+        func_8005C060_main(id, 4, 0, 0x90, 0);
+        func_8005C060_main(id, 5, 0, 0xB0, 0xC0);
+        func_8005C060_main(id, 6, 0xFF, 0xAD, 0);
+        func_8005C154_main(id, 0x40, 0x40, 0x40);
+        func_8005FBF8_main(id, 0, 0, 0);
+        func_8005C02C_main(id, 7);
+        func_8005BF70_main(id, 0x100);
+        func_8005FE90_main(id);
+        win++;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_8011133C_staff);
 
