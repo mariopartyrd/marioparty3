@@ -121,6 +121,44 @@ void func_8000B5F0_main(u8 arg0);
 s32 func_8000B638_main(void);
 void func_800142A0_main(s32);
 
+typedef struct {
+    /* 0x00 */ s8 s8[16];
+    /* 0x10 */ s16 s16[8];
+    /* 0x20 */ f32 f32[4];
+} Work; // Size 0x30
+
+typedef struct {
+    /* 0x00 */ omObjData *object;
+    /* 0x04 */ s16 *modelIds;
+    /* 0x08 */ s16 maxModels;
+} FuncGroupContext; // Size 0xC
+
+typedef struct func_context {
+    /* 0x00 */ s8 set;
+    /* 0x02 */ s16 id;
+    /* 0x04 */ s8 state;
+    /* 0x05 */ s8 tag;
+    /* 0x08 */ s32 prio;
+    /* 0x0C */ Work work;
+    /* 0x3C */ void *data;
+    /* 0x40 */ void (*func)(FuncGroupContext *, struct func_context *);
+} FuncContext; // Size 0x44
+
+typedef struct {
+    /* 0x00 */ u32 prio;
+    /* 0x04 */ s16 next;
+    /* 0x06 */ s16 prev;
+    /* 0x08 */ s16 id;
+} FuncOrder; // Size 0xC
+
+typedef struct {
+    /* 0x00 */ FuncGroupContext *groupCtx;
+    /* 0x04 */ FuncContext *funcCtx;
+    /* 0x08 */ s16 maxFuncs;
+    /* 0x0C */ FuncOrder *order;
+    /* 0x10 */ s8 sort;
+} FuncGroup; // Size 0x14
+
 void func_801059A0_puddle_paddle(void) {
     func_801059BC_puddle_paddle();
 }
@@ -295,7 +333,29 @@ void func_8010B820_puddle_paddle(void) {
     D_8011166C_puddle_paddle = HuMemAllocTag(0xA0, 0x7918);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010B8B4_puddle_paddle);
+FuncGroup *func_8010B8B4_puddle_paddle(omObjData *object, s8 groupId, s16 maxModels, s16 maxFuncs) {
+    FuncGroup *group;
+
+    if (groupId >= 8) {
+        return NULL;
+    }
+    group = (FuncGroup *)&D_8011166C_puddle_paddle[groupId];
+    if (maxFuncs != 0) {
+        group->funcCtx = HuMemAllocTag(maxFuncs * sizeof(FuncContext), 31000);
+        memset(group->funcCtx, 0, maxFuncs * sizeof(FuncContext));
+        group->order = HuMemAllocTag((maxFuncs + 1) * sizeof(FuncOrder), 31000);
+    }
+    group->maxFuncs = maxFuncs;
+    group->groupCtx = HuMemAllocTag(sizeof(FuncGroupContext), 31000);
+    if (maxModels != 0) {
+        group->groupCtx->modelIds = HuMemAllocTag(maxModels * sizeof(s16), 31000);
+        memset(group->groupCtx->modelIds, 0, maxModels * sizeof(s16));
+    }
+    group->groupCtx->maxModels = maxModels;
+    group->sort = TRUE;
+    group->groupCtx->object = object;
+    return group;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BA04_puddle_paddle);
 
