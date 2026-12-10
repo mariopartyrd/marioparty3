@@ -1,4 +1,8 @@
 #include "common.h"
+s16 func_801061BC_mstory2(void);
+void func_8011AD8C_mstory2(void);
+void func_8011B080_mstory2(void);
+
 void func_80116B6C_mstory2();
 
 extern s16 D_8011CA78_mstory2;
@@ -938,7 +942,31 @@ void func_8011AB84_mstory2(void) {
 void func_8011AC08_mstory2(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011AC10_mstory2);
+void func_8011AC10_mstory2(omObjData *obj) {
+    s16 choice;
+
+    HuPrcSleep(40);
+    HuAudFXPlay(0x159);
+    func_801060A4_mstory2();
+    func_801060F8_mstory2(0x5A7F);
+    func_801060D4_mstory2();
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[0]].unk02, 0, 10, 2);
+    HuPrcSleep(20);
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[1]].unk02, 0, 10, 2);
+    func_801060A4_mstory2();
+    func_801060F8_mstory2(0x5A80);
+    choice = func_801061BC_mstory2();
+    func_801060D4_mstory2();
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[0]].unk02, 0, 10, 2);
+    switch (choice) {
+        case 0:
+            D_8011C920_mstory2[14].func = func_8011AD8C_mstory2;
+            break;
+        case 1:
+            D_8011C920_mstory2[14].func = func_8011B080_mstory2;
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011AD8C_mstory2);
 
