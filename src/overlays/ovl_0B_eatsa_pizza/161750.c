@@ -10,7 +10,36 @@ void func_80105C64_eatsa_pizza(f32 (*)[4], f32 (*)[4]);
 
 void func_80106084_eatsa_pizza(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801059A0_eatsa_pizza);
+extern u8 D_800EBEB0_minigame[];
+s32 func_8000B638_main(void);
+void func_80021BE0_main(void *, s32);
+void func_800E1804_minigame(void);
+void func_80105AF4_eatsa_pizza(omObjData *);
+void func_801083BC_eatsa_pizza(void);
+void func_80105FF0_eatsa_pizza(void);
+
+void func_801059A0_eatsa_pizza(void) {
+    omObjData *obj;
+    u8 cam;
+
+    Hu3DAnimInit(1);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    omInitObjMan(0x10, 0);
+    func_8004A208_main();
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutView);
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 5.0f, 80.0f, 4000.0f);
+    func_800E1804_minigame();
+    func_80105AF4_eatsa_pizza(obj);
+    func_801083BC_eatsa_pizza();
+    func_80105FF0_eatsa_pizza();
+    func_8001F38C_main(0, 0, 0);
+    WipeCreateIn(0xFF, 0x10);
+}
 
 void func_80105AF4_eatsa_pizza(omObjData *obj) {
     HuCamera *camera;
