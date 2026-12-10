@@ -106,7 +106,12 @@ void func_8001C624_main(s16, s16, s16, s16, s16);
 void func_8000BC48_main(u16, u16);
 
 extern s32 D_80114824_mstory5;
-extern omObjData *D_80115430_mstory5;
+extern struct {
+    omObjData *obj;
+    void (*func)();
+    s32 unk8;
+    s32 unkC;
+} D_80115430_mstory5;
 
 extern f32 D_800CE17C_main[];
 extern f32 D_800D5210_main;
@@ -2380,7 +2385,42 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80113618_mstory5);
 void func_8011396C_mstory5(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80113974_mstory5);
+extern Vec D_801154C0_mstory5;
+extern Vec D_80114D68_mstory5;
+void func_80113B64_mstory5();
+
+void func_80113974_mstory5(void) {
+    omObjData *obj;
+
+    obj = omAddObj(0x14, 4, 8, -1, NULL);
+    D_80115430_mstory5.obj = obj;
+    D_80115430_mstory5.unk8 = 0;
+    D_80115430_mstory5.unkC = 0;
+    obj->model[1] = func_8000B108_main(0xA0122, 0x2A9);
+    Hu3DModelScaleSet(obj->model[1], 2.0f, 2.0f, 2.0f);
+    func_800461B4_main(obj->model[1]);
+    func_8000B460_main(obj, 0, 0xA0123);
+    func_8000B460_main(obj, 1, 0xA0125);
+    func_8000B460_main(obj, 2, 0xA0127);
+    obj->model[2] = Hu3DModelLink(D_801154D8_mstory5);
+    Hu3DModelScaleSet(obj->model[2], 2.0f, 1.0f, 2.0f);
+    func_8001C814_main(obj->model[1], 2, 2);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 30.0f, 0.0f);
+    D_801154C0_mstory5 = D_80114D68_mstory5;
+    Hu3DModelPosSet(obj->model[1], D_801154C0_mstory5.x, D_801154C0_mstory5.y, D_801154C0_mstory5.z);
+    Hu3DModelPosSet(obj->model[2], D_801154C0_mstory5.x, -5.0f, D_801154C0_mstory5.z);
+    omPrcSetDestructor(0, func_80113B64_mstory5);
+    D_80115430_mstory5.func = func_80110200_mstory5;
+    D_80114824_mstory5 = 1;
+    while (1) {
+        D_80115430_mstory5.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80113B64_mstory5(void) {
 }
@@ -2429,7 +2469,7 @@ void func_80113D2C_mstory5(void) {
     f32 y;
 
     if (D_80114824_mstory5 != 0) {
-        model = D_80115430_mstory5->model[1];
+        model = D_80115430_mstory5.obj->model[1];
         pos.y = HmfModelData[model].pos.y;
         while (TRUE) {
             pos.x = HmfModelData[model].pos.x;
