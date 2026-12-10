@@ -285,6 +285,7 @@ NOP_OBJECTS := \
 	build/src/overlays/minigame/B7600.c.o \
 	build/src/overlays/minigame/BC7A0.c.o \
 	build/src/overlays/filesel/516AE0.c.o \
+	build/src/overlays/filesel/516B10.c.o \
 	build/src/overlays/ovl_81_name/D1190.c.o \
 	build/src/overlays/ovl_45_game_guys_sweet_surprise/30F940.c.o \
 	build/src/overlays/ovl_42_game_guys_roulette/2FC270.c.o \
