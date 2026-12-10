@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern s16 D_8010D234_three_door_monty[];
 extern s32 D_8010D8A8_three_door_monty;
 void func_80107384_three_door_monty(omObjData *obj);
@@ -735,7 +736,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80109890_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801099EC_three_door_monty);
+extern CoconutConkWork D_8010D704_three_door_monty[];
+void func_80109890_three_door_monty(omObjData *obj);
+
+void func_801099EC_three_door_monty(void) {
+    s16 i;
+    CoconutConkWork *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 3; i++) {
+        slot = &D_8010D704_three_door_monty[i];
+        obj = omAddObj(250, 5, 10, -1, func_80109890_three_door_monty);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80109A90_three_door_monty);
 
