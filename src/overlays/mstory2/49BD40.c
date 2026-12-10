@@ -2203,7 +2203,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80114588_mstory2);
 void func_80114A9C_mstory2(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80114AA4_mstory2);
+void func_801073A4_mstory2(omObjData *obj, f32 height, s32 time);
+void func_80113F88_mstory2(void);
+
+void func_80114AA4_mstory2(omObjData *obj) {
+    D_8011C840_mstory2[1].unkC = 1;
+    D_8011C840_mstory2[1].unk10 = 31;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_801073A4_mstory2(obj, 4.5f, 15);
+    D_8011C840_mstory2[1].unkC = 0;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    D_8011C840_mstory2[1].func = func_80111EAC_mstory2;
+    D_8011C840_mstory2[0].func = func_80113F88_mstory2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80114B94_mstory2);
 
