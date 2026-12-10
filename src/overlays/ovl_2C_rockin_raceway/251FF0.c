@@ -185,7 +185,59 @@ void func_8010B774_rockin_raceway(void);
 void func_8010D5B8_rockin_raceway(void);
 extern s32 D_80111AC8_rockin_raceway;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
+s32 func_8000B638_main(void);
+void func_80105C24_rockin_raceway(omObjData *obj);
+extern s16 D_800EC280_minigame;
+extern s16 D_800EC1B8_minigame;
+extern omObjData *D_80111AC4_rockin_raceway;
+extern s16 D_80111740_rockin_raceway[];
+extern s16 D_8011174C_rockin_raceway[];
+
+void func_801059A0_rockin_raceway(void) {
+    u8 cam;
+
+    Hu3DAnimInit(0x32);
+    omInitObjMan(0x32, 0);
+    func_8004A208_main();
+    func_800142A0_main(0x40);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, 67.0f, 16.0f, 98.0f);
+    HmfLightColorSet(2, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(2, 1.0f, 50.0f, -108.0f);
+    HmfLightMaxSet(2);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 30.0f, 80.0f, 6000.0f);
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    D_800EC1B8_minigame = 0;
+    D_80111ACC_rockin_raceway = 0;
+    D_80111AD0_rockin_raceway = 0;
+    D_80111AD4_rockin_raceway = 0;
+    D_80111AD8_rockin_raceway = 0;
+    D_80111ADC_rockin_raceway = 0;
+    D_80111AE0_rockin_raceway = 0;
+    D_80111BD4_rockin_raceway = -1;
+    D_80111BD6_rockin_raceway = -1;
+    D_80111B36_rockin_raceway = 0;
+    D_80111B38_rockin_raceway = 0;
+    D_80111AE4_rockin_raceway = 0;
+    D_80111AEC_rockin_raceway = 5400;
+    D_80111AE8_rockin_raceway = (u16)GWMgRecordGet(3);
+    if (D_80111AE8_rockin_raceway == 0) {
+        D_80111AE8_rockin_raceway = 9000;
+    }
+    D_80111BD8_rockin_raceway = NULL;
+    D_80111C30_rockin_raceway = NULL;
+    D_80111B68_rockin_raceway = HuMemAllocTag(0x40, 0x7918);
+    D_80111AC4_rockin_raceway = omAddObj(0x20, 0, 0, -1, func_80105C24_rockin_raceway);
+    func_80045010_main(D_80111740_rockin_raceway, 1);
+    func_80045010_main(D_8011174C_rockin_raceway, 1);
+}
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
     obj->func = func_80105CB0_rockin_raceway;
