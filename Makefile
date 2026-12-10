@@ -172,6 +172,7 @@ build/src/8A6B0.c.o: OPTFLAGS = -O2 #Could also be -O3?
 build/src/8ACD0.c.o: OPTFLAGS = -O2
 build/src/8AA90.c.o: OPTFLAGS = -O2
 build/src/8DEC0.c.o: OPTFLAGS = -O2
+build/src/8B0C0.c.o: OPTFLAGS = -O2
 build/src/8B1C0.c.o: OPTFLAGS = -O2
 build/src/6DFD0.c.o: OPTFLAGS = -O2
 build/src/70470.c.o: OPTFLAGS = -O2
