@@ -44,7 +44,19 @@ Process *func_800DCA64_name_81(s32 arg0, s32 arg1, Vec *pos, f32 scale, s32 arg4
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCB04_name_81);
+Process *func_800DCB04_name_81(s32 arg0, s32 arg1, Vec *pos, f32 scale, s32 arg4) {
+    Process *process = omAddPrcObj(func_800DC800_name_81, 0, 0, 0x40);
+    NameEffectArgs *work = HuMemMemoryAlloc(process->heap, sizeof(NameEffectArgs));
+
+    process->user_data = work;
+    work->unk00 = arg0;
+    work->unk04 = arg1;
+    work->pos = pos;
+    work->scale = scale;
+    work->unk10 = arg4;
+    work->unk14 = 1;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCBA8_name_81);
 
