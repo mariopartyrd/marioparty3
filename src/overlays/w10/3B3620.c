@@ -157,7 +157,31 @@ void func_80105C28_w10(void) {
     func_80105B90_w10();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105C48_w10);
+extern Object *D_8010BA30_w10;
+extern Vec D_8010B818_w10[];
+extern Vec D_8010B854_w10[];
+Object *MBModelLinkCreate(Object *);
+
+void func_80105C48_w10(s16 arg0) {
+    Object *obj;
+
+    if (D_8010BA38_w10[arg0] != 0) {
+        return;
+    }
+    if (D_8010BA30_w10 == NULL) {
+        obj = MBModelCreate(0x1E, NULL);
+        MBModelTempAllocFree(obj);
+        D_8010BA30_w10 = obj;
+    } else {
+        obj = MBModelLinkCreate(D_8010BA30_w10);
+    }
+    D_8010BA38_w10[arg0] = (s32)obj;
+    obj->flags |= 2;
+    HuVecCopy3F(&obj->coords, &MBMasuGet(0x2F)->coords);
+    HuVecAdd(&obj->coords, &D_8010B818_w10[arg0], &obj->coords);
+    obj->omObj1->rot.x = D_8010B854_w10[arg0].x;
+    obj->omObj1->rot.z = D_8010B854_w10[arg0].z;
+}
 
 void func_80105D6C_w10(void) {
     s32 i;
