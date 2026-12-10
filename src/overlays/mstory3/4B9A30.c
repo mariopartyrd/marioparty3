@@ -872,7 +872,13 @@ void func_80110FE8_mstory3(void) {
     CAST(1).func = func_8010D774_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80111064_mstory3);
+const Vec D_80115980_mstory3 = { 138.0f, 100.0f, 214.0f };
+void func_80106DE0_mstory3(omObjData *, Vec *, s32, s32);
+
+void func_80111064_mstory3(void) {
+    func_80106DE0_mstory3(CAST(3).obj, (Vec *)&D_80115980_mstory3, 180, 0);
+    CAST(1).func = func_8010D774_mstory3;
+}
 
 void func_801110AC_mstory3(void) {
 }
