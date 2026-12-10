@@ -1,4 +1,11 @@
 #include "common.h"
+void func_801109BC_messy_memory(omObjData *obj);
+void func_80110D50_messy_memory(void);
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_801115F4_messy_memory;
+
 void func_8010FA38_messy_memory(omObjData *);
 
 extern u8 D_80111678_messy_memory[4][10];
@@ -1840,6 +1847,23 @@ void func_80110D48_messy_memory(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80110D50_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80110EC4_messy_memory);
+void func_80110EC4_messy_memory(void) {
+    Hu3DAnimInit(50);
+    func_800142A0_main(32);
+    omInitObjMan(150, 0);
+    func_8004A208_main();
+    HmfLightColorSet(0, 0x40, 0x40, 0x60);
+    HmfLightColorSet(1, 0x40, 0x40, 0x40);
+    HmfLightDirSet(1, 0.0f, 85.0f, 100.0f);
+    func_80110D50_messy_memory();
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(&D_801115F4_messy_memory, 0);
+    func_80045010_main(&D_801115F4_messy_memory, 1);
+    omAddObj(1000, 0, 0, -1, func_801109BC_messy_memory);
+    omAddObj(1000, 0, 0, -1, func_8010FD98_messy_memory);
+    func_80105A3C_messy_memory();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_801115F4_messy_memory);
