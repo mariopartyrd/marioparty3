@@ -51,9 +51,14 @@ typedef struct PuddlePaddleBuf {
 extern PuddlePaddleBuf *D_8011166C_puddle_paddle;
 
 typedef struct PuddleEntry24 {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ s8 set;
+    /* 0x04 */ s32 attr;
+    /* 0x08 */ char unk08[4];
     /* 0x0C */ s16 model;
-    /* 0x0E */ char unk0E[0x16];
+    /* 0x0E */ char unk0E[0xA];
+    /* 0x18 */ f32 *posX;
+    /* 0x1C */ f32 *posY;
+    /* 0x20 */ f32 *posZ;
 } PuddleEntry24;
 extern PuddleEntry24 *D_80111668_puddle_paddle;
 
@@ -340,7 +345,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C9
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CA30_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CAD4_puddle_paddle);
+void func_8010CAD4_puddle_paddle(s16 billId, f32 *posX, f32 *posY, f32 *posZ) {
+    if (billId < 16) {
+        HmfModel *model = &HmfModelData[D_80111668_puddle_paddle[billId].model];
+
+        if (posX != NULL) {
+            D_80111668_puddle_paddle[billId].posX = posX;
+        } else {
+            D_80111668_puddle_paddle[billId].posX = &model->pos.x;
+        }
+        if (posY != NULL) {
+            D_80111668_puddle_paddle[billId].posY = posY;
+        } else {
+            D_80111668_puddle_paddle[billId].posY = &model->pos.y;
+        }
+        if (posZ != NULL) {
+            D_80111668_puddle_paddle[billId].posZ = posZ;
+        } else {
+            D_80111668_puddle_paddle[billId].posZ = &model->pos.z;
+        }
+        func_8001C258_main(D_80111668_puddle_paddle[billId].model, 4, 0);
+        D_80111668_puddle_paddle[billId].attr &= ~0x18;
+        D_80111668_puddle_paddle[billId].attr |= 0x10;
+    }
+}
 
 PuddleEntry24 *func_8010CC64_puddle_paddle(s16 index) {
     if (index >= 16) {
