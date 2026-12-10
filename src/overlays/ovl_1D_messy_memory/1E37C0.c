@@ -1,4 +1,5 @@
 #include "common.h"
+void func_8010FA38_messy_memory(omObjData *);
 
 extern u8 D_80111678_messy_memory[4][10];
 
@@ -1548,7 +1549,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F6E
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FA38_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FBB0_messy_memory);
+void func_8010FBB0_messy_memory(void) {
+    u8 i;
+    u8 j;
+    omObjData *obj;
+    omObjData **slot;
+    s32 k;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            k = j + 74;
+            slot = &D_80111700_messy_memory[i * 3 + k].obj;
+            obj = omAddObj(900, 1, 10, -1, func_8010FA38_messy_memory);
+            obj->work[0] = j;
+            obj->work[1] = i;
+            *slot = obj;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FC90_messy_memory);
 
