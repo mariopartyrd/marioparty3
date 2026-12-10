@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/window.h"
+
 typedef struct MgModeMdlSlot {
     s32 mdl;
     u8 pad[0x20];
@@ -307,7 +308,7 @@ void func_8000BCC8_main(u16, s32);
 s32 func_80114048_mgmode(void);
 void func_801141EC_mgmode(s32);
 void func_80114404_mgmode(void);
-void func_80114614_mgmode(s32);
+void func_80114614_mgmode(s16);
 void func_801146D8_mgmode(void);
 s16 func_801149F4_mgmode(void);
 s16 func_80114C80_mgmode(void);
@@ -504,7 +505,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114344_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114404_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114614_mgmode);
+void func_80114614_mgmode(s16 i) {
+    while (func_8001C7D0_main(D_8011B8A8_mgmode[i]) != -1.0f || HmfModelData[D_8011B8A8_mgmode[i]].unk40 < D_800CCF58_main[HmfModelData[D_8011B8A8_mgmode[i]].unk02].unk02) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801146D8_mgmode);
 
