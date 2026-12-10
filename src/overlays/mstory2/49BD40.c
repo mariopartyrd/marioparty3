@@ -1,4 +1,15 @@
 #include "common.h"
+typedef struct MStoryVec4 {
+    Vec v[4];
+} MStoryVec4;
+extern MStoryVec4 D_8011BEB0_mstory2;
+extern s16 D_8011C75C_mstory2;
+void func_801060A4_mstory2(void);
+void func_801060D4_mstory2(void);
+void func_801060F8_mstory2(s32);
+void func_8010614C_mstory2(s32);
+void func_80108C40_mstory2(void);
+
 void func_80111EAC_mstory2();
 
 void func_8010D21C_mstory2();
@@ -924,7 +935,26 @@ void func_80108A3C_mstory2(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80108AB0_mstory2);
+void func_80108AB0_mstory2(omObjData *obj) {
+    MStoryVec4 pos = D_8011BEB0_mstory2;
+
+    HuPrcSleep(40);
+    func_801070D8_mstory2(D_8011C680_mstory2[3].obj, &pos.v[0], 10);
+    func_801070D8_mstory2(D_8011C680_mstory2[2].obj, &pos.v[1], 10);
+    HuAudFXPlay(0x159);
+    func_8001C624_main(D_8011C680_mstory2[3].obj->model[1], HmfModelData[D_8011C680_mstory2[3].obj->motion[1]].unk02, 0, 10, 2);
+    func_801060A4_mstory2();
+    if (D_8011C75C_mstory2 != 4) {
+        func_8010614C_mstory2(0x5A0F);
+    } else {
+        func_801060F8_mstory2(0x5B00);
+    }
+    func_801060D4_mstory2();
+    func_8001C624_main(D_8011C680_mstory2[3].obj->model[1], HmfModelData[D_8011C680_mstory2[3].obj->motion[0]].unk02, 0, 10, 2);
+    func_801070D8_mstory2(D_8011C680_mstory2[3].obj, &pos.v[2], 10);
+    func_801070D8_mstory2(D_8011C680_mstory2[2].obj, &pos.v[3], 10);
+    D_8011C680_mstory2[5].func = func_80108C40_mstory2;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BE1C_mstory2);
 
