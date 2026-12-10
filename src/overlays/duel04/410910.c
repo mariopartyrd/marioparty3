@@ -335,7 +335,7 @@ void func_800FC59C_name_81(void (*)(void));
 extern event_table_entry D_80119E9C_duel04[];
 extern event_table_entry D_8011ADE8_duel04[];
 void func_801139D4_duel04(void);
-void func_801187B8_duel04(void);
+s32 func_801187B8_duel04(void);
 void func_800FC590_name_81(void (*)(void));
 void func_801198EC_duel04(void);
 
@@ -3570,7 +3570,24 @@ void func_80118774_duel04(void) {
 void func_801187B0_duel04(s8 *link, s8 *idx) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801187B8_duel04);
+s32 func_801187B8_duel04(void) {
+    s32 current = GwSystem.current_player_index;
+    s32 other = (current + 1) & 1;
+    GW_PLAYER *player = MBDGetPlayerStruct(current);
+    GW_PLAYER *opponent = MBDGetPlayerStruct(other);
+
+    if (player->nlink == opponent->clink && player->nidx == opponent->cidx) {
+        s32 dir;
+        if (player->rev & 1) {
+            s32 b = opponent->rev & 1;
+            dir = b == 0;
+        } else {
+            dir = opponent->rev & 1;
+        }
+        return -dir & 3;
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80118850_duel04);
 
