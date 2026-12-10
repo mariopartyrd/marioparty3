@@ -403,6 +403,12 @@ extern DecisionTreeNonLeafNode D_8011CF50_w03[2];
 
 void MBStatusItemOfsApply(s32 playerNo, s32 arg1, f32 arg2, f32 arg3);
 
+extern u8 D_8011C26D_w03[][2];
+extern u32 *D_8011C2A8_w03[];
+extern s16 D_8011C268_w03[];
+extern s16 D_8011C1C0_w03[][2];
+extern s16 D_8011C1B8_w03[][2];
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1161,7 +1167,33 @@ void func_801083DC_w03(void) {
     func_80108174_w03();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80108444_w03);
+void func_80108444_w03(s16 arg0) {
+    Object *obj;
+    SpaceData *space;
+    char pad[4];
+
+    if (D_8011EB8C_w03[arg0] == NULL) {
+        if (D_8011EB88_w03 == NULL) {
+            obj = MBModelCreate(D_8011C26D_w03[GwSystem.current_board_index][0],
+                                D_8011C2A8_w03[GwSystem.current_board_index]);
+            MBModelTempAllocFree(obj);
+            D_8011EB88_w03 = obj;
+        } else {
+            obj = MBModelLinkCreate(D_8011EB88_w03);
+        }
+        D_8011EB8C_w03[arg0] = obj;
+        obj->flags |= 2;
+        func_8001C814_main(obj->omObj1->model[0], 2, 1);
+        HuVecCopy3F(&obj->coords, &MBMasuGet(D_8011C268_w03[arg0])->coords);
+
+        space = MBMasuGet(D_8011C1C0_w03[arg0][0]);
+        MBVecDirGet(&MBMasuGet(D_8011C1C0_w03[arg0][1])->coords,
+                    &space->coords, &obj->rot);
+        func_800D771C_shared_board(0xC, obj,
+                                   D_8011C1B8_w03[arg0][0],
+                                   D_8011C1B8_w03[arg0][1]);
+    }
+}
 
 void func_801085B0_w03(void) {
     s32 i;
