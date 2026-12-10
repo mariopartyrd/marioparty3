@@ -700,7 +700,78 @@ void func_800FF420_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/E3CD0", func_800FF480_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/E3CD0", func_800FF640_name_81);
+void func_800EB6C4_name_81(s16, s16);
+void func_800FD6F4_name_81(void);
+void func_800FF480_name_81(void);
+
+void func_800FF640_name_81(u32 arg0) {
+    GW_PLAYER *player;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        s16 masuID;
+        player = MBDGetPlayerStruct(i);
+        masuID = MBDMasuLinkMasuIdGet(player->clink, player->cidx);
+        func_800EB6C4_name_81(i, masuID);
+        func_800ED214_name_81(i);
+    }
+
+    func_800E5954_name_81();
+    func_800E856C_name_81(1.0f);
+    MBDCameraSpeedSet(-1.0f);
+    D_800CD280_main = 1;
+    switch (arg0) {
+        case 0:
+            switch (mbGameMode) {
+                case 0:
+                case 1:
+                    WipeCreateIn(0, 0);
+                    func_800F40E4_name_81();
+                    break;
+                default:
+                    if (D_800A12C8_main != -1) {
+                        if (D_800A12C8_main == 0) {
+                            WipeColorSet(255, 255, 255);
+                        } else {
+                            WipeColorSet(0, 0, 0);
+                        }
+                        WipeCreateIn(D_800A12C8_main, 0x10);
+                        D_800A12C8_main = -1;
+                        func_800FFAE0_name_81(0, 0);
+                        func_800FFAE0_name_81(1, 0);
+                    } else {
+                        WipeCreateIn(0xFF, 0x10);
+                    }
+                    MBDCameraZoomSet(D_800C9938_main);
+                    func_800F4080_name_81();
+                    break;
+            }
+            MBDCameraPos3DSet(&GwPlayer[GwSystem.current_player_index].player_obj->coords);
+            omAddPrcObj(func_800FD6F4_name_81, 0xEFFF, 0x4000, 0);
+            omAddPrcObj(func_800FCAB4_name_81, 0x1005, 0, 0);
+            omPrcSetStatBit(omAddPrcObj(func_800FF480_name_81, 0x1001, 0, 0), 0x80);
+            mbCameraBtnF = 0;
+            mbItemBtnF = 0;
+            D_800D51F8_main = 0;
+            omAddPrcObj(func_800FC8E8_name_81, 0x1005, 0, 0);
+            func_800FC888_name_81(1);
+            if (func_800037C4_main(D_800CDBC8_main) < 0x7F) {
+                func_800DC7CC_name_81();
+                return;
+            }
+            return;
+        case 1:
+            MBDCameraPos3DSet(&GwPlayer[GwSystem.current_player_index].player_obj->coords);
+            omAddPrcObj(func_800FCAB4_name_81, 0x1005, 0, 0);
+            omPrcSetStatBit(omAddPrcObj(func_800FF420_name_81, 0x1005, 0, 0), 0x80);
+            mbCameraBtnF = 1;
+            return;
+        case 2:
+            func_800F73C0_name_81();
+            func_800FC888_name_81(0);
+            break;
+    }
+}
 
 void func_800FF944_name_81(s16 arg0) {
     D_800CD2A0_main.unk_02 = 1;
