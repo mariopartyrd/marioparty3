@@ -953,7 +953,14 @@ void func_801125C4_mstory3(omObjData *arg0) {
     D_80115D04_mstory3 = func_8010D774_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_801125F8_mstory3);
+extern Vec D_80115A58_mstory3;
+
+void func_801125F8_mstory3(omObjData *obj) {
+    HuPrcSleep(10);
+    func_80107070_mstory3(obj, &D_80115A58_mstory3, 5);
+    CAST(8).flags = 2;
+    CAST(4).func = (void *)func_8010D774_mstory3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80112650_mstory3);
 
