@@ -12,7 +12,8 @@ void func_800F6FE8_name_81(omObjData *obj);
 
 typedef struct Name81Panel {
     /* 0x00 */ u8 flags;
-    /* 0x01 */ char unk01[3];
+    /* 0x01 */ s8 prevStars;
+    /* 0x02 */ s16 prevCoins;
     /* 0x04 */ s16 group;
     /* 0x06 */ char unk06[2];
     /* 0x08 */ s16 state;
@@ -23,7 +24,9 @@ typedef struct Name81Panel {
     /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C;
     /* 0x20 */ f32 unk20;
-    /* 0x24 */ char unk24[0x48];
+    /* 0x24 */ char unk24[0x10];
+    /* 0x34 */ s16 numSpr;
+    /* 0x36 */ char unk36[0x36];
 } Name81Panel; // sizeof 0x6C
 extern Name81Panel D_80105630_name_81[];
 extern omObjData *D_80105444_name_81[];
@@ -89,7 +92,27 @@ void func_800F52B8_name_81(s32 playerNo) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F53C4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F54A4_name_81);
+void func_800F54A4_name_81(s32 arg0) {
+    Name81Panel *panel = &D_80105630_name_81[arg0];
+    s16 group;
+    void *data;
+    s32 i;
+
+    panel->prevCoins = -1;
+    panel->prevStars = -1;
+    data = DataRead(0x1300CF);
+    panel->numSpr = func_80055810_main(data);
+    group = panel->group;
+    for (i = 0; i < 3; i++) {
+        func_80055024_main(group, i + 3, panel->numSpr, 0);
+        func_800550F4_main(group, i + 3, 1);
+        func_80055140_main(group, i + 3, 0xA, 0);
+        HuSprPriSet(group, i + 3, (arg0 * 5) + 0x4790);
+        HuSprAttrSet(group, i + 3, 0);
+        func_80054904_main(group, i + 3, D_801015BC_name_81[arg0][i + 3].x, D_801015BC_name_81[arg0][i + 3].y);
+    }
+    DataClose(data);
+}
 
 void func_800F55FC_name_81(s32 playerNo) {
     Name81Panel *panel = &D_80105630_name_81[playerNo];
