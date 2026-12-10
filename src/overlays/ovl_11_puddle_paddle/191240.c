@@ -399,7 +399,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C98C_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CA30_puddle_paddle);
+void func_8010CA30_puddle_paddle(s16 billId, f32 posX, f32 posY, f32 posZ) {
+    if (billId < 16) {
+        HmfModel *model = &HmfModelData[D_80111668_puddle_paddle[billId].model];
+
+        model->pos.x = posX;
+        model->pos.y = posY;
+        model->pos.z = posZ;
+        func_8001C258_main(D_80111668_puddle_paddle[billId].model, 4, 0);
+        D_80111668_puddle_paddle[billId].attr &= ~0x18;
+    }
+}
 
 void func_8010CAD4_puddle_paddle(s16 billId, f32 *posX, f32 *posY, f32 *posZ) {
     if (billId < 16) {
