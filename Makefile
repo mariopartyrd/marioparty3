@@ -329,6 +329,7 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_05_crazy_cogs/131C10.c.o \
 	build/src/overlays/ovl_81_name/D5B20.c.o \
 	build/src/overlays/ovl_81_name/BECB0.c.o \
+	build/src/overlays/ovl_81_name/BF4A0.c.o \
 	build/src/overlays/ovl_3E_dorrie_dip/2DC4D0.c.o \
 	build/src/overlays/last5/3C6310.c.o \
 	build/src/overlays/ovl_0B_eatsa_pizza/161750.c.o \

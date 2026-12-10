@@ -592,6 +592,7 @@ segments:
     subsegments:
       - [0xBE940, c]
       - [0xBECB0, c]
+      - [0xBF4A0, c]
       - [0xBFB40, c]
       - [0xC1580, c]
       - [0xC1BA0, c]
@@ -618,7 +619,7 @@ segments:
       - [0xE98E0, .data, E78B0]
       - [0xE98F0, .data, E7AE0] #80101B20
       - [0xE99F0, .data, BE940]
-      - [0xE9A00, .rodata, BECB0]
+      - [0xE9A00, .rodata, BF4A0]
       - [0xE9A18, .rodata, BFB40]
       - [0xE9FD8, .rodata, C1580]
       - [0xEA060, .rodata, C1D60]
