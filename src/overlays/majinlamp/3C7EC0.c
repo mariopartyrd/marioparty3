@@ -1,4 +1,7 @@
 #include "common.h"
+void func_80105E2C_majinlamp(omObjData *);
+void func_80105B14_majinlamp(omObjData *);
+void func_801067EC_majinlamp(omObjData *);
 
 extern u16 D_800D530C_main;
 
@@ -40,7 +43,23 @@ void func_80105A20_majinlamp(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105A50_majinlamp);
+void func_80105A50_majinlamp(void) {
+    s32 i;
+    omObjData *obj;
+
+    for (i = 0; i < 32; i++) {
+        obj = (omObjData *)D_80108350_majinlamp[i];
+        if (obj == NULL) {
+            continue;
+        }
+        if (obj->func == func_80105B14_majinlamp || obj->func == func_80105E2C_majinlamp || obj->func == func_801067EC_majinlamp) {
+            if (((omObjData *)D_80108350_majinlamp[i])->stat & 4) {
+                ((omObjData *)D_80108350_majinlamp[i])->data = NULL;
+                omDelObj((omObjData *)D_80108350_majinlamp[i]);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105B14_majinlamp);
 
