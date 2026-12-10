@@ -157,7 +157,48 @@ void func_800EB804_name_81(Object *obj) {
     obj->omObj1->rot.z = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB8B0_name_81);
+void func_800EB8B0_name_81(s16 playerNoOne, s16 playerNoTwo) {
+    GW_PLAYER *playerOne = MBDGetPlayerStruct(playerNoOne);
+    GW_PLAYER *playerTwo = MBDGetPlayerStruct(playerNoTwo);
+    u8 prev_clink;
+    u8 prev_cidx;
+    u8 prev_nlink;
+    u8 prev_nidx;
+    u8 prev_blink;
+    u8 prev_bidx;
+    u8 prev_nnlink;
+    u8 prev_nnidx;
+    u8 prev_rev;
+
+    prev_clink = playerOne->clink;
+    playerOne->clink = playerTwo->clink;
+    playerTwo->clink = prev_clink;
+    prev_cidx = playerOne->cidx;
+    playerOne->cidx = playerTwo->cidx;
+    playerTwo->cidx = prev_cidx;
+    prev_nlink = playerOne->nlink;
+    playerOne->nlink = playerTwo->nlink;
+    playerTwo->nlink = prev_nlink;
+    prev_nidx = playerOne->nidx;
+    playerOne->nidx = playerTwo->nidx;
+    playerTwo->nidx = prev_nidx;
+    prev_blink = playerOne->blink;
+    playerOne->blink = playerTwo->blink;
+    playerTwo->blink = prev_blink;
+    prev_bidx = playerOne->bidx;
+    playerOne->bidx = playerTwo->bidx;
+    playerTwo->bidx = prev_bidx;
+    prev_nnlink = playerOne->nnlink;
+    playerOne->nnlink = playerTwo->nnlink;
+    playerTwo->nnlink = prev_nnlink;
+    prev_nnidx = playerOne->nnidx;
+    playerOne->nnidx = playerTwo->nnidx;
+    playerTwo->nnidx = prev_nnidx;
+    prev_rev = playerOne->rev;
+    prev_nnidx = playerTwo->rev;
+    playerOne->rev = prev_nnidx;
+    playerTwo->rev = prev_rev;
+}
 
 s16 func_800EB984_name_81(void) {
     s32 total = 0;
