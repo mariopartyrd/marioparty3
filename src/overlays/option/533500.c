@@ -260,7 +260,6 @@ s32 func_800452A0_main(void *, void *);
 void func_800078F8_main(s32);
 void func_8010FE84_option(omObjData *);
 
-
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_801059D0_option);
 
 void func_80105C14_option(void) {
@@ -1205,7 +1204,11 @@ void func_80110DCC_option(s32 index, s32 frame) {
     func_8001C6A8_main(D_80114F70_option[index].unk_00, (u32)frame);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80110E30_option);
+void func_80110E30_option(s32 index) {
+    while (HmfModelData[D_80114F70_option[index].unk_00].unk40 != D_800CCF58_main[HmfModelData[D_80114F70_option[index].unk_00].unk02].unk02) {
+        HuPrcVSleep();
+    }
+}
 
 s32 func_80110ED0_option(s32 index) {
     s16 model = D_80114F70_option[index].unk_00;
