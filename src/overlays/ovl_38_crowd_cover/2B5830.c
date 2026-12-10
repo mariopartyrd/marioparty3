@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_80034998_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_800341D0_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -125,7 +126,41 @@ extern s32 D_8010D904_crowd_cover;
 extern void *D_8010D8F0_crowd_cover[];
 void func_8010B228_crowd_cover(s16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
+extern u8 D_800EBEB0_minigame[];
+s32 func_8000B638_main(void);
+void func_80021BE0_main(void *, s32);
+void func_800E1804_minigame(void);
+
+void func_801059A0_crowd_cover(void) {
+    omObjData *obj;
+    u8 cam;
+    s32 n;
+
+    Hu3DAnimInit(1);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    omInitObjMan(0x10, 0);
+    func_8004A208_main();
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutView);
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 45.0f, 80.0f, 8000.0f);
+    func_800E1804_minigame();
+    func_80105B58_crowd_cover(obj);
+    func_801060C4_crowd_cover();
+    func_80109354_crowd_cover(0x80);
+    func_80106CB8_crowd_cover();
+    func_80107E0C_crowd_cover();
+    n = (s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 16.0) - 1;
+    while (n != 0) {
+        n--;
+        func_80108F1C_crowd_cover();
+    }
+    func_8001F38C_main(0xB4, 0xB4, 0xB4);
+    WipeCreateIn(0xFF, 0x10);
+}
 
 void func_80105B58_crowd_cover(omObjData *obj) {
     HuCamera *camera;
