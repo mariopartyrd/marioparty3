@@ -1,4 +1,7 @@
 #include "common.h"
+void func_801089DC_coconut_conk(omObjData *);
+extern omObjData *D_8010BCC4_coconut_conk;
+
 void func_800E5EA0_minigame(void *);
 void func_8010AB4C_coconut_conk(omObjData *obj);
 void func_8010AC90_coconut_conk(void);
@@ -386,7 +389,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010815
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801089DC_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80108FA0_coconut_conk);
+void func_80108FA0_coconut_conk(void) {
+    u16 type = 0;
+    s16 i;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            switch (i) {
+                case 0:
+                    type = 0;
+                    break;
+                case 1:
+                    type = 1;
+                    break;
+                case 2:
+                    type = 2;
+                    break;
+                case 3:
+                    type = 3;
+                    break;
+            }
+            obj = omAddObj(700, 9, 60, -1, func_801089DC_coconut_conk);
+            obj->work[0] = type;
+            obj->work[3] = GwPlayer[type].pad;
+            D_8010BCC4_coconut_conk = obj;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801090C4_coconut_conk);
 
