@@ -1,4 +1,6 @@
 #include "common.h"
+void func_8010A04C_game_guys_lucky_7(omObjData *);
+
 extern s16 D_8010D758_game_guys_lucky_7;
 void func_8010A458_game_guys_lucky_7(omObjData *);
 
@@ -403,7 +405,16 @@ void func_80109570_game_guys_lucky_7(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80109FA4_game_guys_lucky_7);
+void func_80109FA4_game_guys_lucky_7(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x83, 0x2A9);
+    omSetTra(obj, 0.0f, 0.0f, 0.0f);
+    omSetRot(obj, 0.0f, 0.0f, 0.0f);
+    omSetSca(obj, 1.0f, 1.0f, 1.0f);
+    func_8000B460_main(obj, 0, 0x83);
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    D_8010D76C_game_guys_lucky_7 = 0;
+    obj->func = func_8010A04C_game_guys_lucky_7;
+}
 
 void func_8010A04C_game_guys_lucky_7(omObjData *arg0) {
     if (D_8010D76C_game_guys_lucky_7 == 1) {
