@@ -1,5 +1,6 @@
 #include "common.h"
 #include "overlays/minigame.h"
+
 typedef struct FowlPlayerWork {
     /* 0x00 */ char pad00[0x23];
     /* 0x23 */ u8 unk23;
@@ -156,7 +157,48 @@ extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
 void func_80107A4C_fowl_play(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
+extern u8 D_800EBEB0_minigame[];
+extern D_80111B50_vine_with_me_Struct D_8010F208_fowl_play;
+void func_8000B710_main(s32);
+extern s16 D_8010F2A0_fowl_play;
+void func_80021BE0_main(void *, s32);
+void func_800E1804_minigame(void);
+void func_80105BEC_fowl_play(omObjData *);
+
+void func_801059A0_fowl_play(void) {
+    omObjData *obj;
+
+    Hu3DAnimInit(1);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    omInitObjMan(0x14, 0);
+    func_8004A208_main();
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -56.0f, 50.0f, 56.0f);
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    omSetStatBit(obj, 0xA0);
+    obj->work[0] = 2;
+    func_8000B5F0_main(2);
+    func_8000B710_main(2);
+    ScissorSet(0, 0.0f, 0.0f, 160.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 320.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 45.0f, 80.0f, 8000.0f);
+    ScissorSet(1, 160.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 960.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(1, 45.0f, 80.0f, 8000.0f);
+    func_800E1804_minigame();
+    func_80105BEC_fowl_play(obj);
+    func_8010B41C_fowl_play(0x80);
+    func_801068F0_fowl_play();
+    memset(&D_8010F208_fowl_play, 0, 0x28);
+    D_8010F208_fowl_play.unk01 = 4;
+    func_800E5EA0_minigame(&D_8010F208_fowl_play);
+    func_801079B0_fowl_play();
+    D_8010F2A0_fowl_play = 0;
+    func_80109424_fowl_play();
+    func_8001F38C_main(0, 0, 0);
+    WipeCreateIn(0xFF, 0x10);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80105BEC_fowl_play);
 
