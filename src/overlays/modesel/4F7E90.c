@@ -202,4 +202,7 @@ void func_80105BFC_modesel(void) {
     func_80107CB0_modesel();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105C20_modesel);
+void func_80105C20_modesel(void) {
+    func_801059D0_modesel();
+    func_80107CB0_modesel();
+}
