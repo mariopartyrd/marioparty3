@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+s32 func_80017B6C_main(s16, s16, s16);
 
 extern u32 D_80101374_name_81[];
 void Duel_ClearPartnerObjects(void);
@@ -652,7 +653,16 @@ void func_800F05B4_name_81(Object *obj, s32 arg) {
     func_80017954_main(obj->omObj1->model[0], obj->omObj1->work[1], obj->omObj1->work[2], obj->omObj1->work[0]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F061C_name_81);
+void func_800F061C_name_81(GW_PLAYER *player, s16 arg1) {
+    Object *obj = player->player_obj;
+    s32 r = func_80017B6C_main((s16)obj->omObj1->work[2], (s16)obj->omObj1->work[1], arg1);
+
+    if (r != -1) {
+        func_800333B0_main(obj->omObj1->work[0]);
+        obj->omObj1->work[0] = func_80017AD8_main(r);
+        func_80017954_main(obj->omObj1->model[0], obj->omObj1->work[1], obj->omObj1->work[2], obj->omObj1->work[0]);
+    }
+}
 
 void func_800F06A8_name_81(Object *obj) {
     func_80017B20_main((s16)obj->omObj1->work[1], (s16)obj->omObj1->work[2], 1, 1);
