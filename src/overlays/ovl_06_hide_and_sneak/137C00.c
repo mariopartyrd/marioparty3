@@ -1,4 +1,17 @@
 #include "common.h"
+extern s8 D_8010C782_hide_and_sneak;
+extern s8 D_8010E170_hide_and_sneak;
+extern s8 D_8010E174_hide_and_sneak;
+extern s16 D_8010E17A_hide_and_sneak;
+extern s8 D_8010E180_hide_and_sneak;
+extern s8 D_8010E1AC_hide_and_sneak;
+extern s8 D_8010E1AD_hide_and_sneak;
+extern s8 D_8010E1B2_hide_and_sneak;
+extern s8 D_8010E1B3_hide_and_sneak;
+void func_801078E4_hide_and_sneak(void);
+void func_8010A48C_hide_and_sneak(void);
+void func_8010BBBC_hide_and_sneak(void);
+void func_8010BD40_hide_and_sneak(omObjData *);
 
 extern s16 D_8010CE58_hide_and_sneak;
 
@@ -362,7 +375,26 @@ void func_8010BCE8_hide_and_sneak(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010BD40_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010BFE8_hide_and_sneak);
+void func_8010BFE8_hide_and_sneak(omObjData *obj) {
+    D_8010E180_hide_and_sneak = 0;
+    D_8010E170_hide_and_sneak = 0;
+    D_8010E17A_hide_and_sneak = 0;
+    D_8010E174_hide_and_sneak = 0;
+    D_8010E1B3_hide_and_sneak = 3;
+    D_8010E1AD_hide_and_sneak = 0;
+    D_8010E1B2_hide_and_sneak = 0;
+    D_8010C782_hide_and_sneak = 4;
+    D_8010E1AC_hide_and_sneak = 0;
+    func_8010BBBC_hide_and_sneak();
+    func_80106960_hide_and_sneak();
+    func_801078E4_hide_and_sneak();
+    func_8010A48C_hide_and_sneak();
+    func_8010ABC8_hide_and_sneak();
+    func_8010B55C_hide_and_sneak();
+    func_8010B0D0_hide_and_sneak();
+    WipeCreateIn(0xFF, 16);
+    obj->func = func_8010BD40_hide_and_sneak;
+}
 
 void func_8010C0A4_hide_and_sneak(void) {
 }
