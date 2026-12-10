@@ -12,8 +12,12 @@ typedef struct {
 typedef struct BabyBowserBroadsideSprite {
     /* 0x00 */ s8 active;
     /* 0x01 */ u8 sprite;
-    /* 0x02 */ char unk_02[6];
+    /* 0x02 */ u8 unk02;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ s16 unk06;
 } BabyBowserBroadsideSprite; // sizeof 0x8
+
+void func_8010A7CC_baby_bowser_broadside(s16 id);
 
 extern BabyBowserBroadsideSprite *D_80110018_baby_bowser_broadside;
 
@@ -99,7 +103,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A3C8_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A598_baby_bowser_broadside);
+s16 func_8010A598_baby_bowser_broadside(u16 prio, s32 dir, s32 file, u16 arg3, s32 attr) {
+    BabyBowserBroadsideSprite *sprite;
+    HuSprite *temp_v0_2;
+    s16 i;
+
+    sprite = D_80110018_baby_bowser_broadside;
+    for (i = 0; i < 14; i++, sprite++) {
+        if (sprite->active == 0) {
+            sprite->unk02 = func_8000B838_main((dir << 16) | file);
+            sprite->sprite = HuSprGrpCreate(1, 0);
+            sprite->unk06 = 0xFF;
+            HuSprAttrReset(sprite->sprite, 0, -1);
+            func_80055024_main(sprite->sprite, 0, sprite->unk02, 0);
+            HuSprAttrSet(sprite->sprite, 0, attr);
+            func_800550F4_main(sprite->sprite, 0, arg3);
+            HuSprPriSet(sprite->sprite, 0, prio);
+            func_80054FF8_main(sprite->sprite, 0, 0);
+            func_800550B4_main(sprite->sprite, 0, 1.0f);
+            HuSprScaleSet(sprite->sprite, 0, 1.0f, 1.0f);
+            func_80054904_main(sprite->sprite, 0, 100, 100);
+            temp_v0_2 = HuSprGet(sprite->sprite, 0);
+            if (arg3 == 0) {
+                sprite->unk04 = 99;
+            } else {
+                sprite->unk04 = temp_v0_2->unk_84->unk10;
+            }
+            sprite->active = 2;
+            func_8010A7CC_baby_bowser_broadside(i);
+            break;
+        }
+    }
+    return i;
+}
 
 void func_8010A738_baby_bowser_broadside(s16 id, s32 x, s32 y) {
     BabyBowserBroadsideSprite *entry = &D_80110018_baby_bowser_broadside[id];
