@@ -478,6 +478,12 @@ extern const f64 D_80120690_w05;
 extern u32 D_8011E9D0_w05[2];
 extern DecisionTreeNonLeafNode D_8011E9B8_w05[2];
 
+void MBCameraSpeedSet(f32 arg0);
+void func_800E9730_shared_board(f32 arg0);
+extern s32 D_8011D090_w05[7];
+extern s32 D_8011D0AC_w05[7];
+extern s32 D_800A12D4_main;
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -644,7 +650,78 @@ void func_80106094_w05(omObjData **arg) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80106120_w05);
+void func_80106120_w05(void) {
+    struct UnkMBGuideData *data;
+    GW_SYSTEM *loc = &GwSystem;
+    SpaceData *space;
+    s32 idx;
+
+    D_800A12D4_main = 0;
+    data = MBGuideCreate(0, 0);
+    HuAudSeqPlay(0x12);
+    MBGuideFaceCreate(data->obj, 2, 0xF, D_8011D090_w05[0]);
+    func_800FFF44_shared_board();
+    MBModelDispOff(D_80120748_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]]);
+    WipeCreateIn(2, 0x10);
+    while (WipeStatGet() != 0) {
+        HuPrcVSleep();
+    }
+    func_800E6FCC_shared_board();
+    func_800E9730_shared_board(3.0f);
+    func_80106094_w05((omObjData **)data);
+    func_8005B43C_main(
+        data->amount,
+        (loc->current_star_spawn == 0 && GWBoardFlagCheck(4) == 0)
+            ? (((loc->current_board_index == 2) ? 0x5E09 : 0) | 0x5E00)
+            : (((loc->current_board_index == 2) ? 0x5E09 : 0) | 0x5E01),
+        -1, -1);
+    func_80060C14_main(data->amount, 1);
+    HuAudFXPlay(0x2A7);
+    func_800EE2C0_shared_board(data->amount);
+    MBMotionShiftSet(data->obj, -1, 0, 6, 2);
+    func_80060EA8_main(data->amount, 1);
+    func_8001FDE8_main(data->obj->omObj1->model[0]);
+    if (loc->current_board_index != 2 || (rand8() & 1)) {
+        space = MBMasuGet(D_8011D080_w05[loc->star_spawn_indices[loc->current_star_spawn]]);
+    }
+    MBCameraPos3DSet(&space->coords);
+    MBCameraSpeedSet(5.0f);
+    HuPrcSleep(5);
+    while (MBCameraStopCheck() != 0) {
+        HuPrcVSleep();
+    }
+    HuPrcSleep(5);
+    idx = MBRand(7.0f);
+    MBGuideFaceSet(data->obj, D_8011D090_w05[idx]);
+    MBMotionSet(data->obj, -1, 2);
+    if (loc->current_board_index != 2) {
+        Process *prc = omAddPrcObj(func_80105CA4_w05, 0x4800, 0, 0);
+        D_80120788_w05 = (s32)prc;
+        prc->user_data = space;
+        HuPrcSleep(30);
+    } else {
+        D_80120788_w05 = 0;
+    }
+    func_8005B43C_main(data->amount, D_8011D0AC_w05[idx], -1, -1);
+    func_80060C14_main(data->amount, 1);
+    func_800EE2C0_shared_board(data->amount);
+    MBMotionShiftSet(data->obj, -1, 0, 6, 2);
+    func_80060EA8_main(data->amount, 1);
+    HuAudSeqFadeOut(0x5A);
+    HuPrcSleep(30);
+    WipeCreateOut(2, 0x10);
+    HuPrcSleep(0x11);
+    D_800A12D4_main = 1;
+    func_80100130_shared_board();
+    func_80046558_main(D_8012078C_w05->omObj1->model[0]);
+    MBModelKill(D_8012078C_w05);
+    MBModelDispOn(D_80120748_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]]);
+    MBGuideKill(data);
+    MBExit();
+    omOvlReturnEx(1);
+    omOvlKill();
+    HuPrcVSleep();
+}
 
 void func_801064DC_w05(void) {
     Object *playerModel = HuPrcCurrentGet()->user_data;
