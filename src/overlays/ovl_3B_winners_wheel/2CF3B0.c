@@ -1,4 +1,5 @@
 #include "common.h"
+void func_80105C5C_winners_wheel(omObjData *);
 
 extern s32 D_8010A460_winners_wheel;
 extern s16 D_8010A462_winners_wheel;
@@ -46,7 +47,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105BA8_winners_wheel);
+void func_80105BA8_winners_wheel(void) {
+    omObjData *obj = omAddObj(10, 1, 0, -1, func_80105C5C_winners_wheel);
+    s32 *data;
+
+    D_8010A498_winners_wheel = obj;
+    data = obj->data = HuMemAllocTag(8, 31000);
+    obj->model[0] = func_8000B108_main(0x5C0000, 0x699);
+    func_8001C814_main(obj->model[0], 1, 1);
+    omSetTra(obj, -175.0f, -400.0f, 400.0f);
+    obj->func = func_80105C5C_winners_wheel;
+    data[0] = 0;
+    data[1] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105C5C_winners_wheel);
 
