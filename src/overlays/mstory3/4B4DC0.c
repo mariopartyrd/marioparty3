@@ -1,4 +1,12 @@
 #include "common.h"
+typedef struct MStoryVec4 {
+    Vec v[4];
+} MStoryVec4;
+extern MStoryVec4 D_80115590_mstory3;
+void func_8010603C_mstory3(void);
+void func_8010606C_mstory3(void);
+void func_80108E28_mstory3(void);
+
 void func_80108A94_mstory3();
 
 typedef struct SplinePath {
@@ -369,7 +377,27 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B4DC0", D_80115578_mstory3);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B4DC0", D_80115590_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B4DC0", func_80108CA8_mstory3);
+void func_80108CA8_mstory3(omObjData *obj) {
+    MStoryVec4 pos = D_80115590_mstory3;
+    s32 mess;
+
+    HuPrcSleep(40);
+    func_80107070_mstory3(D_80115BC0_mstory3[3].obj, &pos.v[0], 10);
+    func_80107070_mstory3(D_80115BC0_mstory3[2].obj, &pos.v[1], 10);
+    HuAudFXPlay(0x159);
+    func_8001C624_main(D_80115BC0_mstory3[3].obj->model[1], HmfModelData[D_80115BC0_mstory3[3].obj->motion[1]].unk02, 0, 10, 2);
+    func_8010603C_mstory3();
+    mess = 0x5B38;
+    if (D_80115C9C_mstory3 != 0) {
+        mess = 0x5A45;
+    }
+    func_80106090_mstory3(mess);
+    func_8010606C_mstory3();
+    func_8001C624_main(D_80115BC0_mstory3[3].obj->model[1], HmfModelData[D_80115BC0_mstory3[3].obj->motion[0]].unk02, 0, 10, 2);
+    func_80107070_mstory3(D_80115BC0_mstory3[3].obj, &pos.v[2], 10);
+    func_80107070_mstory3(D_80115BC0_mstory3[2].obj, &pos.v[3], 10);
+    D_80115BC0_mstory3[5].func = func_80108E28_mstory3;
+}
 
 void func_80108E28_mstory3(void) {
     s16 j = 0;
