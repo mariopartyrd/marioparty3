@@ -50,7 +50,7 @@ typedef struct CheepChaseWork40 {
     /* 0x01 */ s8 unk01;
     /* 0x02 */ char unk02[8];
     /* 0x0A */ s8 unk0A;
-    /* 0x0B */ u8 unk0B;
+    /* 0x0B */ s8 unk0B;
     /* 0x0C */ s8 counter;
     /* 0x0D */ char unk0D[0xF];
     /* 0x1C */ s16 timer;
@@ -361,7 +361,18 @@ void func_8010D560_cheep_cheep_chase(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D62C_cheep_cheep_chase);
+void func_8010D62C_cheep_cheep_chase(CheepChaseList *group, s16 maxFuncs) {
+    s16 i;
+
+    group->nodes = HuMemAllocTag(maxFuncs * sizeof(CheepChaseWork40), 31000);
+    memset(group->nodes, 0, maxFuncs * sizeof(CheepChaseWork40));
+    memset(group->heads, -1, sizeof(group->heads));
+    for (i = 0; i < maxFuncs; i++) {
+        group->nodes[i].unk0B = -1;
+    }
+    group->unk05 = FALSE;
+    group->count = maxFuncs;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D6F4_cheep_cheep_chase);
 
