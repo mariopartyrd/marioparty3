@@ -1124,7 +1124,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80113BB0_mstory3);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80113E68_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80114260_mstory3);
+void func_80114260_mstory3(void) {
+    func_80107674_mstory3((s32)CAST(5).obj, (s32)CAST(0).obj);
+    func_80107674_mstory3((s32)CAST(0).obj, (s32)CAST(5).obj);
+    func_80107674_mstory3((s32)CAST(4).obj, (s32)CAST(5).obj);
+    func_80107674_mstory3((s32)CAST(3).obj, (s32)CAST(5).obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_801142C0_mstory3);
 
