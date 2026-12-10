@@ -484,6 +484,12 @@ extern s32 D_8011D090_w05[7];
 extern s32 D_8011D0AC_w05[7];
 extern s32 D_800A12D4_main;
 
+extern u8 D_8011D1D5_w05[][2];
+extern u32 *D_8011D210_w05[];
+extern s16 D_8011D1D0_w05[];
+extern s16 D_8011D128_w05[][2];
+extern s16 D_8011D120_w05[][2];
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1272,7 +1278,33 @@ void func_8010825C_w05(void) {
     func_80107FF4_w05();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801082C4_w05);
+void func_801082C4_w05(s16 arg0) {
+    Object *obj;
+    SpaceData *space;
+    char pad[4];
+
+    if (D_8012081C_w05[arg0] == NULL) {
+        if (D_80120818_w05 == NULL) {
+            obj = MBModelCreate(D_8011D1D5_w05[GwSystem.current_board_index][0],
+                                D_8011D210_w05[GwSystem.current_board_index]);
+            MBModelTempAllocFree(obj);
+            D_80120818_w05 = obj;
+        } else {
+            obj = MBModelLinkCreate(D_80120818_w05);
+        }
+        D_8012081C_w05[arg0] = obj;
+        obj->flags |= 2;
+        func_8001C814_main(obj->omObj1->model[0], 2, 1);
+        HuVecCopy3F(&obj->coords, &MBMasuGet(D_8011D1D0_w05[arg0])->coords);
+
+        space = MBMasuGet(D_8011D128_w05[arg0][0]);
+        MBVecDirGet(&MBMasuGet(D_8011D128_w05[arg0][1])->coords,
+                    &space->coords, &obj->rot);
+        func_800D771C_shared_board(0xC, obj,
+                                   D_8011D120_w05[arg0][0],
+                                   D_8011D120_w05[arg0][1]);
+    }
+}
 
 void func_80108430_w05(void) {
     s32 i;
