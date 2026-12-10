@@ -2031,7 +2031,23 @@ void func_8010EC60_duel10(void) {
     player->rev = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ECA0_duel10);
+typedef struct DuelMesWin {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 window;
+} DuelMesWin;
+extern s32 D_80114A3C_duel10;
+
+void func_8010ECA0_duel10(s32 arg0, s32 mesNo) {
+    DuelMesWin *win = (DuelMesWin *)arg0;
+
+    func_8005B43C_main(win->window, mesNo, -1, -1);
+    func_80060C14_main(win->window, 1);
+    func_800EF754_name_81(win->window);
+    D_80114A3C_duel10 = 1;
+    func_80060EA8_main(win->window, 1);
+    func_8005D294_main(win->window);
+    HuPrcVSleep();
+}
 
 void func_8010ED14_duel10(Duel10WindowArgs *args, s32 mesNo) {
     func_8005B43C_main(args->window, mesNo, -1, -1);
