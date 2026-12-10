@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern omObjData *D_800EC1C0_minigame[];
 extern u16 D_800EBE28_minigame;
 extern f32 D_800EB73C_minigame;
@@ -307,7 +308,22 @@ void func_801066A4_coconut_conk(void) {
     D_8010B1F0_coconut_conk[5].obj = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801066E4_coconut_conk);
+void func_801066E4_coconut_conk(omObjData *obj) {
+    CoconutConkObjSlot *slot = &D_8010B508_coconut_conk[obj->work[0]];
+
+    switch (*(s16 *)slot->unk04) {
+        case 0:
+            func_8001C6A8_main(obj->model[0], 0.0f);
+            func_8001C92C_main(obj->model[0], 0.0f);
+            break;
+        case 1:
+            func_8001C92C_main(obj->model[0], 1.0f);
+            if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 == HmfModelData[obj->model[0]].unk40) {
+                *(s16 *)slot->unk04 = 0;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801067E0_coconut_conk);
 
