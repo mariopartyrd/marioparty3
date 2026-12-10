@@ -374,13 +374,66 @@ void func_800EA46C_name_81(event_table_entry *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA4D4_name_81);
+void func_800EA698_name_81(s16 arg0);
+s32 func_800EA6A4_name_81(void);
+
+s32 func_800EA4D4_name_81(s16 arg0, s16 arg1) {
+    event_list_entry *entry;
+    Process *proc;
+    s32 prevSpace;
+    s32 ret;
+
+    switch (arg0) {
+        case -2:
+            entry = D_80105114_name_81;
+            break;
+        case -3:
+            entry = D_80105118_name_81;
+            break;
+        case -4:
+            entry = D_8010511C_name_81;
+            break;
+        case -5:
+            entry = D_80105120_name_81;
+            break;
+        default:
+            entry = MBDMasuGet(arg0)->event_list;
+            break;
+    }
+
+    ret = 0;
+    prevSpace = func_800EA6A4_name_81();
+    func_800EA698_name_81(arg0);
+
+    if (entry != NULL) {
+        while (entry->activation_type != 0) {
+            if (entry->activation_type == arg1) {
+                D_80105124_name_81 = 0;
+                switch (entry->execution_type) {
+                    case 1:
+                        entry->event_fn();
+                        break;
+                    case 2:
+                        proc = HuPrcCurrentGet();
+                        HuPrcChildLink(proc, omAddPrcObj(entry->event_fn, 0x4800, 0, 0));
+                        HuPrcChildWait();
+                        break;
+                }
+                ret |= D_80105124_name_81;
+            }
+            entry++;
+        }
+    }
+
+    func_800EA698_name_81(prevSpace);
+    return ret;
+}
 
 void func_800EA68C_name_81(s32 arg0) {
     D_80105124_name_81 = arg0;
 }
 
-void func_800EA698_name_81(s8 arg0) {
+void func_800EA698_name_81(s16 arg0) {
     GwSystem.current_space_index = arg0;
 }
 
