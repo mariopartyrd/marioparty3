@@ -73,7 +73,19 @@ void func_800F4E90_name_81(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4F20_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F52B8_name_81);
+void func_800F52B8_name_81(s32 playerNo) {
+    s16 group;
+
+    group = D_80105630_name_81[playerNo].group;
+    func_80055024_main(group, 1, D_80105414_name_81[playerNo + 1], 0);
+    func_800550F4_main(group, 1, 0);
+    HuSprPriSet(group, 1, ((playerNo * 5) + 0x4790));
+    HuSprAttrSet(group, 1, 0);
+    func_80054904_main(group, 1, D_801015BC_name_81[playerNo][1].x, D_801015BC_name_81[playerNo][1].y);
+    if (playerNo != 0 && GwPlayer[playerNo].chr != 1 && GwPlayer[playerNo].chr != 6) {
+        HuSprAttrSet(group, 1, 1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F53C4_name_81);
 
