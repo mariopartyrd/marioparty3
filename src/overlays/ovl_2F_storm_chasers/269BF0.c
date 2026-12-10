@@ -1,4 +1,5 @@
 #include "common.h"
+
 #define SC_RAND3() ((u8)(rand8() % 3))
 #define SC_WRAP(a) (((a) >= 360.0f) ? ((a) - 360.0f) : (((a) < 0.0f) ? ((a) + 360.0f) : (a)))
 
@@ -52,7 +53,9 @@ void func_8010C060_storm_chasers();
 
 typedef struct StormChasersSlot58 {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ char unk_04[0x44];
+    /* 0x04 */ char unk_04[0x18];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ char unk_20[0x28];
     /* 0x48 */ f32 unk48;
     /* 0x4C */ s32 unk4C;
     /* 0x50 */ s32 unk50;
@@ -332,7 +335,30 @@ void func_8010B840_storm_chasers(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010B87C_storm_chasers);
+void func_8010B87C_storm_chasers(omObjData *obj) {
+    s32 i;
+    StormChasersSlot58 *slots;
+
+    if (D_8010CCAC_storm_chasers > 0) {
+        D_8010CCAC_storm_chasers--;
+        return;
+    }
+    i = 0;
+    slots = D_8010CD80_storm_chasers;
+    for (; i < 4; i++) {
+        if (slots[i].unk_00 != -1 && slots[i].unk1C == 0) {
+            break;
+        }
+    }
+    if (i < 4) {
+        HuAudSeqPlay(0x65);
+        D_8010CCAC_storm_chasers = 0x62;
+    } else {
+        HuAudSeqPlay(0x6C);
+        D_8010CCAC_storm_chasers = 0x90;
+    }
+    obj->func = func_8010B840_storm_chasers;
+}
 
 void func_8010B944_storm_chasers(omObjData *obj) {
     if (D_8010CCAC_storm_chasers > 0) {
