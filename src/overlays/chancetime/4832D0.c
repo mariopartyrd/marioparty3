@@ -1,5 +1,11 @@
 #include "common.h"
-void func_80107F58_chancetime(void);
+void func_801080EC_chancetime();
+void func_80108738_chancetime(omObjData *);
+extern s32 D_8010FB68_chancetime;
+extern s16 D_8010FE8A_chancetime;
+extern s16 D_8010FE8E_chancetime;
+
+void func_80107F58_chancetime(omObjData *);
 
 extern s32 D_8010FB04_chancetime;
 extern s32 D_8010FB60_chancetime;
@@ -100,10 +106,29 @@ void func_80107E40_chancetime(omObjData *obj) {
     func_8001C814_main(obj->model[6], 2, 0);
     func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 30, 0);
     func_8001C624_main(obj->model[3], HmfModelData[obj->motion[2]].unk02, 0, 30, 0);
-    D_801100D8_chancetime = func_80107F58_chancetime;
+    D_801100D8_chancetime = (void (*)())func_80107F58_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107F58_chancetime);
+void func_80107F58_chancetime(omObjData *obj) {
+    f32 frame = func_8001C7D0_main(obj->model[1]);
+
+    if (D_8010FB68_chancetime == 0)
+        if (frame >= 20.0f) {
+            func_8001C258_main(obj->model[5], 0x4000, 0);
+            func_8001C258_main(obj->model[5], 4, 4);
+            func_8001C258_main(obj->model[6], 0x4000, 0);
+            func_8001C258_main(obj->model[6], 4, 4);
+            func_80108738_chancetime(obj);
+            D_8010FB68_chancetime = 1;
+        }
+    if (frame < 0.0f) {
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 30, 2);
+        func_8001C624_main(obj->model[3], HmfModelData[obj->motion[1]].unk02, 0, 30, 2);
+        D_8010FB68_chancetime = 0;
+        func_80108C08_chancetime(obj->model[1], D_8010FE8E_chancetime, D_8010FE8A_chancetime);
+        D_801100D8_chancetime = func_801080EC_chancetime;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_801080EC_chancetime);
 
