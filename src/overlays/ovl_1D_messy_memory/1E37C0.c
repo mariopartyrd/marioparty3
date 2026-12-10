@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u8 D_80111678_messy_memory[4][10];
 
 typedef struct CoconutConkWork {
@@ -1513,7 +1514,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F19
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F3DC_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F644_messy_memory);
+extern CoconutConkWork D_80113884_messy_memory[];
+void func_8010F3DC_messy_memory(omObjData *obj);
+
+void func_8010F644_messy_memory(void) {
+    s16 i;
+    CoconutConkWork *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_80113884_messy_memory[i];
+        obj = omAddObj(470, 1, 3, -1, func_8010F3DC_messy_memory);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F6E8_messy_memory);
 
