@@ -1,4 +1,5 @@
 #include "common.h"
+void func_801090EC_bobbing_bow_loons(omObjData *);
 
 extern s16 D_80109B18_bobbing_bow_loons;
 
@@ -239,7 +240,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80108F2C_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80109044_bobbing_bow_loons);
+void func_80109044_bobbing_bow_loons(void) {
+    omObjData *obj = omAddObj(255, 2, 0, -1, func_801090EC_bobbing_bow_loons);
+    s32 i;
+
+    D_80109B60_bobbing_bow_loons = obj;
+    obj->data = HuMemAllocTag(0x3C, 31000);
+    obj->model[0] = func_8000B108_main(0x5D0008, 0xA3D);
+    for (i = 1; i < 5; i++) {
+        obj->model[i] = Hu3DModelLink(obj->model[0]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801090EC_bobbing_bow_loons);
 
