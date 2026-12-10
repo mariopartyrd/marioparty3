@@ -168,7 +168,22 @@ void func_8010A7CC_baby_bowser_broadside(s16 id) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A81C_baby_bowser_broadside);
+void func_8010A81C_baby_bowser_broadside(void) {
+    BabyBowserBroadsideSprite *sprite;
+    s16 i;
+
+    sprite = D_80110018_baby_bowser_broadside;
+    for (i = 0; i < 14; i++, sprite++) {
+        switch (sprite->active) {
+            case 2:
+                if (HuSprGet(sprite->sprite, 0)->unk_90 + 1 >= sprite->unk04) {
+                    HuSprAttrSet(sprite->sprite, 0, 0x8000);
+                    func_80054FF8_main(sprite->sprite, 0, 0);
+                }
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A8C4_baby_bowser_broadside);
 
