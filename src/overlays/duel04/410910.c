@@ -155,6 +155,8 @@ extern void (*D_80119E6C_duel04[])(void);
 void func_800E9F4C_name_81(s32, s8 *, s8 *);
 
 #include "game/board.h"
+void func_800FC5B4_name_81(void (*)(void));
+void func_8010EA94_duel04(void);
 
 extern f32 D_80119CBC_duel04;
 extern Object *D_80100F44_name_81;
@@ -2090,7 +2092,22 @@ void func_8010E914_duel04(void) {
     func_8001C92C_main(D_8011B510_duel04->omObj1->model[0], 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010E964_duel04);
+void func_8010E964_duel04(void) {
+    Object *obj;
+
+    if (D_8011B518_duel04 == 0) {
+        obj = func_800D8010_name_81(0x2F, 0);
+        D_8011B518_duel04 = (s32)obj;
+        obj->flags |= 2;
+        func_8001C814_main(obj->omObj1->model[0], 2, 1);
+        HuVecCopy3F(&obj->coords, &MBDMasuGet(0x20)->coords);
+    }
+    D_80119CE0_duel04 = DataRead(0x13013A);
+    D_80119CE4_duel04 = HmfAnimCreate(HmfModelData[((Object *)D_8011B518_duel04)->omObj1->model[0]].hmf, D_80119CE0_duel04, 0, "tura_DEF");
+    func_80032FF8_main(D_80119CE4_duel04, 0);
+    func_8001C448_main(((Object *)D_8011B518_duel04)->omObj1->model[0]);
+    func_800FC5B4_name_81(func_8010EA94_duel04);
+}
 
 void func_8010EA74_duel04(void) {
     D_8011B518_duel04 = 0;
