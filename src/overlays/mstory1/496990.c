@@ -34,7 +34,12 @@ extern s16 D_80115CA6_mstory1;
 extern void (*D_80115B8C_mstory1)(void);
 
 extern s32 D_80114BC0_mstory1;
-extern omObjData *D_80115C00_mstory1;
+extern struct {
+    omObjData *obj;
+    void (*func)();
+    s32 unk8;
+    s32 unkC;
+} D_80115C00_mstory1;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_80110500_mstory1);
 
@@ -687,7 +692,41 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_80113AAC_mstory1);
 void func_80113D2C_mstory1(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_80113D34_mstory1);
+extern Vec D_80115C78_mstory1;
+extern Vec D_80115518_mstory1;
+void func_80113F20_mstory1();
+
+void func_80113D34_mstory1(void) {
+    omObjData *obj;
+
+    obj = omAddObj(0x14, 4, 8, -1, NULL);
+    D_80115C00_mstory1.obj = obj;
+    D_80115C00_mstory1.unk8 = 0;
+    obj->model[1] = func_8000B108_main(0xA0122, 0x2A9);
+    Hu3DModelScaleSet(obj->model[1], 2.0f, 2.0f, 2.0f);
+    func_800461B4_main(obj->model[1]);
+    func_8000B460_main(obj, 0, 0xA0123);
+    func_8000B460_main(obj, 1, 0xA0125);
+    func_8000B460_main(obj, 2, 0xA0127);
+    obj->model[2] = Hu3DModelLink(D_80115C90_mstory1);
+    Hu3DModelScaleSet(obj->model[2], 2.0f, 1.0f, 2.0f);
+    func_8001C814_main(obj->model[1], 2, 2);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 30.0f, 0.0f);
+    D_80115C78_mstory1 = D_80115518_mstory1;
+    Hu3DModelPosSet(obj->model[1], D_80115C78_mstory1.x, D_80115C78_mstory1.y, D_80115C78_mstory1.z);
+    Hu3DModelPosSet(obj->model[2], D_80115C78_mstory1.x, -5.0f, D_80115C78_mstory1.z);
+    omPrcSetDestructor(0, func_80113F20_mstory1);
+    D_80115C00_mstory1.func = func_80111218_mstory1;
+    D_80114BC0_mstory1 = 1;
+    while (1) {
+        D_80115C00_mstory1.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80113F20_mstory1(void) {
 }
@@ -712,7 +751,7 @@ void func_80114084_mstory1(void) {
     f32 y;
 
     if (D_80114BC0_mstory1 != 0) {
-        model = D_80115C00_mstory1->model[1];
+        model = D_80115C00_mstory1.obj->model[1];
         pos.y = HmfModelData[model].pos.y;
         while (TRUE) {
             pos.x = HmfModelData[model].pos.x;
