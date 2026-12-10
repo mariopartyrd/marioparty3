@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct StackedDeckPlayerData {
     /* 0x00 */ char unk00[0x3C];
     /* 0x3C */ f32 unk3C;
@@ -2185,7 +2186,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DEF
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E368_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E4EC_stacked_deck);
+extern CoconutConkWork D_8011030C_stacked_deck[];
+void func_8010E368_stacked_deck(omObjData *obj);
+
+void func_8010E4EC_stacked_deck(void) {
+    s16 i;
+    CoconutConkWork *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 3; i++) {
+        slot = &D_8011030C_stacked_deck[i];
+        obj = omAddObj(600, 1, 1, -1, func_8010E368_stacked_deck);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E590_stacked_deck);
 
