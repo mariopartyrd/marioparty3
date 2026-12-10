@@ -456,7 +456,21 @@ void func_800DC3AC_name_81(s32 arg0) {
     temp_s0->unk2A = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC410_name_81);
+void func_800DC410_name_81(s32 arg0) {
+    UnkDiceRelated *temp_s0;
+
+    temp_s0 = &D_800CDBD0_main[arg0];
+    if ((temp_s0->unk2A == 1) && (temp_s0->unk_16 != -1)) {
+        if ((temp_s0->dice != NULL) && (temp_s0->dice->work[0] != 2) && (D_80105554_name_81 != 2)) {
+            if (temp_s0->unk_0A == 1) {
+                temp_s0->unk28 = HuAudFXPlay(0x1D5);
+            } else {
+                temp_s0->unk28 = HuAudFXPlay(0x100);
+            }
+        }
+    }
+    temp_s0->unk2A = 0;
+}
 
 void func_800DC4B4_name_81(u8 arg0) {
     D_80105554_name_81 = arg0;
