@@ -164,7 +164,16 @@ void func_80107C50_mpiq(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107C74_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107D70_mpiq);
+void func_80107DE0_mpiq(omObjData *obj);
+
+void func_80107D70_mpiq(void) {
+    omObjData *obj = omAddObj(255, 1, 0, -1, func_80107DE0_mpiq);
+
+    D_8010CAD0_mpiq = obj;
+    obj->data = HuMemAllocTag(4, 31000);
+    *(s32 *)obj->data = 0;
+    obj->model[0] = func_8000B108_main(8, 0x69D);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107DE0_mpiq);
 
