@@ -648,7 +648,11 @@ void func_80109C00_picking_panic(void) {
     gDPPipeSync(gMainGfxPos++);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_8010B11C_picking_panic);
+void func_8010B11C_picking_panic(s16 model, s32 value) {
+    HmfModel *m = &HmfModelData[model];
+
+    *(f32 *)&m->hmf->unk98->unk08 = (s16)value;
+}
 
 void func_8010B160_picking_panic(omObjData *obj) {
     func_8010B220_picking_panic(obj, 0);
