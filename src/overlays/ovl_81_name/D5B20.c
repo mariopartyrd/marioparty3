@@ -1429,7 +1429,11 @@ void func_800F23FC_name_81(s16 arg0) {
     D_801053F4_name_81 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F2408_name_81);
+void func_800F2408_name_81(UnkBoard4 *arg0, s16 i) {
+    func_80054904_main(arg0->unk_0A, 0, D_80101348_name_81[i] - 50, D_8010134C_name_81[i] - 8);
+    func_80054904_main(arg0->unk_0A, 1, D_80101348_name_81[i] + 50, D_8010134C_name_81[i] + 4);
+    func_80054904_main(arg0->unk_0A, 2, D_80101348_name_81[i] - 50, D_8010134C_name_81[i] + 4);
+}
 
 void func_800F24DC_name_81(void) {
     f32 var_f20;
