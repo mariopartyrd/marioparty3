@@ -188,6 +188,8 @@ void func_800E9D9C_name_81(void);
 void func_800EA760_name_81(void);
 void func_800ECD0C_name_81(s32, s8, s8);
 
+extern const f64 D_8011AF90_duel04;
+
 void func_801059D0_duel04(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -537,7 +539,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010DF78_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010E018_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010E1C4_duel04);
+void func_8010E1C4_duel04(void) {
+    s32 i;
+    f32 amp;
+    f32 y;
+
+    func_8001C814_main(D_8011B508_duel04->omObj1->model[0], 5, 0);
+    func_8001C92C_main(D_8011B508_duel04->omObj1->model[0], 1.5f);
+    func_800EFABC_name_81(D_8011B508_duel04);
+    amp = 0.5f;
+    i = 0;
+    do {
+        y = 1.0f - cosdf(i) * amp;
+        i += 60;
+        amp -= D_8011AF90_duel04;
+        HuVecCopyXYZ(&D_8011B508_duel04->scale, 1.0f, y, 1.0f);
+        HuPrcVSleep();
+    } while (i < 2160);
+    HuVecCopyXYZ(&D_8011B508_duel04->scale, 1.0f, 1.0f, 1.0f);
+    omDelPrcObj(NULL);
+}
 
 void func_8010E2DC_duel04(void) {
     omAddPrcObj(func_8010E1C4_duel04, 10, 0, 0);
