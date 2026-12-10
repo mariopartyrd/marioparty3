@@ -187,71 +187,8 @@ extern OpeningSprSlot D_800D5570_main[];
 void func_80111028_opening(void);
 void func_80111090_opening(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", func_801059A0_opening);
+extern OvlEntrypoint D_80114B50_opening[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opObjectInit);
-
-void opTitleObjectSetup(void) {
-    opObjectInit();
-    opTitleCreate();
-}
-
-void func_80105C2C_opening(void) {
-    opObjectInit();
-    opDemoCreate();
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoObjectSetup);
-
-void opEventInit(void) {
-    opDemoEndReset();
-}
-
-void opTitleCreate(void) {
-    opEventInit();
-    D_80114EA0_opening = omAddPrcObj(opTitleMain, 0x5000, 0x800, 0);
-}
-
-void opDemoCreate(void) {
-    opEventInit();
-    D_80114EA0_opening = omAddPrcObj(opDemoMain, 0x5000, 0x800, 0);
-}
-
-Process *opDemoEventCreate(void) {
-    Process *parent = HuPrcCurrentGet();
-    Process *process = omAddPrcObj(opDemoEvent, 0x5000, 0x2000, 0);
-
-    HuPrcChildLink(parent, process);
-    return process;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opDemoMain);
-
-Process *func_80105F68_opening(void) {
-    Process *parent = HuPrcCurrentGet();
-    Process *process = omAddPrcObj(opTitleSprMain, 0x5000, 0x2000, 0);
-
-    HuPrcChildLink(parent, process);
-    return process;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleMain);
-
-s32 opBtnStartCheck(void) {
-    if (GWContErrorGet() == 1) {
-        return (D_800D5558_main[0] >> 12) & 1;
-    }
-    return 0;
-}
-
-void opDemoEndReset(void) {
-    D_80114EA4_opening = 0;
-}
-
-void opDemoEndSet(s32 arg0) {
-    D_80114EA4_opening = arg0;
-}
-
-s32 opDemoEndGet(void) {
-    return D_80114EA4_opening;
+void func_801059A0_opening(void) {
+    ovlEventCall(D_80114B50_opening, omovlevtno);
 }

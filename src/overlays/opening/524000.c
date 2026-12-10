@@ -1,0 +1,256 @@
+#include "common.h"
+#include "../ovl_80_shared_board/FA250.h"
+
+void func_801061F0_opening(void);
+void func_80110B90_opening(void);
+void func_80110F48_opening(void);
+void func_80112944_opening(void);
+void opContErrorCreate(void);
+
+extern Vec D_80114BB8_opening;
+extern Vec D_80114BC4_opening;
+extern RectF D_80114BD0_opening;
+extern s32 D_80117338_opening;
+extern s32 D_80114EA4_opening;
+extern s16 D_801155B0_opening[];
+extern s32 D_80114BE0_opening;
+extern s16 D_801171B0_opening;
+extern u16 D_801171B2_opening;
+extern u16 D_80117752_opening;
+extern omObjData *D_80117374_opening;
+
+typedef struct UnkOpening0C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ char unk_08[4];
+} UnkOpening0C; // sizeof 0xC
+
+typedef struct UnkOpening1C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 x;
+    /* 0x08 */ s32 y;
+    /* 0x0C */ f32 scaleX;
+    /* 0x10 */ f32 scaleY;
+    /* 0x14 */ char unk_14[8];
+} UnkOpening1C; // sizeof 0x1C
+
+extern UnkOpening0C D_801171B8_opening[];
+extern UnkOpening1C D_80114EB0_opening[];
+
+typedef struct UnkOpening2C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s32 pos[3];
+    /* 0x10 */ Vec scale;
+    /* 0x1C */ Vec rot;
+    /* 0x28 */ char unk_28[4];
+} UnkOpening2C; // sizeof 0x2C
+
+extern UnkOpening2C D_80115630_opening[];
+
+void func_8011105C_opening(void);
+
+void opModelKillAll(void);
+
+void opSprKillAll(void);
+
+void opSprDispOff(s32);
+
+void opSprDispOn(s32);
+
+void opDemoCreate(void);
+void opObjectInit(void);
+
+void opObjectInit(void);
+void opTitleCreate(void);
+
+void func_8010621C_opening(void);
+void func_801067D4_opening(void);
+void func_80107A4C_opening(void);
+
+void func_80107B74_opening(void);
+void func_80110B9C_opening(void);
+void opContErrorKill(void);
+void opDemoObjKillAll(void);
+void opWipeKill(s32);
+
+void opEspKill(void);
+void opAnimKill(s32);
+
+void func_8000BBFC_main(u16, s16);
+
+void func_8000BC48_main(u16, u16);
+
+void func_8000BC88_main(u16, u16);
+
+void func_8000BCC8_main(u16, s32);
+
+void func_8001C814_main(s16, s16, s16);
+
+void func_8005FFA8_main(s16);
+
+void func_8005FE90_main(s16);
+
+void func_8000BBD4_main(u16, s16, s16);
+
+void func_8000BE5C_main(u16, f32, f32);
+
+u16 func_8000B108_main(s32, s32);
+void Hu3DModelPosSet(s16, f32, f32, f32);
+void Hu3DModelRotSet(s16, f32, f32, f32);
+void Hu3DModelScaleSet(s16, f32, f32, f32);
+
+void func_8001C258_main(s16, s32, s32);
+
+void func_8001C624_main(s16, s16, s16, s16, s16);
+
+void func_8001C92C_main(s16, f32);
+
+void func_8000BDDC_main(u16, s32);
+void func_8000BD94_main(u16, s32, s32);
+
+void func_80107140_opening(s32, s32, s32, s32, s32, s32, s32);
+
+void opEspCreate(s32, s16);
+
+extern Vec D_80117350_opening[3];
+
+void opDemoObjKill(s32);
+
+void opModelKill(s32);
+
+void opSprKill(s32);
+
+extern Process *D_80114EA0_opening;
+void opEventInit(void);
+void opDemoMain(void);
+
+extern Process *D_80114EA0_opening;
+void opEventInit(void);
+void opTitleMain(void);
+
+void opTitleSprMain(void);
+
+void opDemoEvent(void);
+
+typedef struct OpDemoObj {
+    /* 0x00 */ s32 active;
+    /* 0x04 */ char unk_04[8];
+    /* 0x0C */ u8 color[4];
+    /* 0x10 */ s16 model;
+    /* 0x12 */ char unk_12[0x2A];
+} OpDemoObj; // sizeof 0x3C
+
+extern OpDemoObj D_80117388_opening[];
+
+typedef struct OpSwirlParticle {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 riseAngle;
+    /* 0x08 */ f32 height;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ f32 angle;
+    /* 0x1C */ f32 radiusSpeed;
+    /* 0x20 */ f32 radius;
+    /* 0x24 */ f32 angleSpeed;
+    /* 0x28 */ f32 yScale;
+    /* 0x2C */ f32 xzScale;
+} OpSwirlParticle; // size 0x30
+
+typedef struct OpSwirlWork {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 frame;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ f32 duration;
+    /* 0x0C */ f32 totalAngle;
+    /* 0x10 */ f32 maxRadius;
+    /* 0x14 */ f32 riseSpeed;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ Vec center;
+    /* 0x28 */ char unk28[0x30];
+    /* 0x58 */ OpSwirlParticle *particles;
+} OpSwirlWork;
+
+void func_80107A90_opening(s32);
+
+s32 func_800452A0_main(void *, void *);
+
+typedef struct OpeningSprSlot {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ u8 id;
+} OpeningSprSlot;
+extern OpeningSprSlot D_800D20B8_main[];
+extern OpeningSprSlot D_800D5570_main[];
+
+void func_80111028_opening(void);
+void func_80111090_opening(void);
+
+
+INCLUDE_ASM("asm/nonmatchings/overlays/opening/524000", opObjectInit);
+
+void opTitleObjectSetup(void) {
+    opObjectInit();
+    opTitleCreate();
+}
+
+void func_80105C2C_opening(void) {
+    opObjectInit();
+    opDemoCreate();
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/opening/524000", opDemoObjectSetup);
+
+void opEventInit(void) {
+    opDemoEndReset();
+}
+
+void opTitleCreate(void) {
+    opEventInit();
+    D_80114EA0_opening = omAddPrcObj(opTitleMain, 0x5000, 0x800, 0);
+}
+
+void opDemoCreate(void) {
+    opEventInit();
+    D_80114EA0_opening = omAddPrcObj(opDemoMain, 0x5000, 0x800, 0);
+}
+
+Process *opDemoEventCreate(void) {
+    Process *parent = HuPrcCurrentGet();
+    Process *process = omAddPrcObj(opDemoEvent, 0x5000, 0x2000, 0);
+
+    HuPrcChildLink(parent, process);
+    return process;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/opening/524000", opDemoMain);
+
+Process *func_80105F68_opening(void) {
+    Process *parent = HuPrcCurrentGet();
+    Process *process = omAddPrcObj(opTitleSprMain, 0x5000, 0x2000, 0);
+
+    HuPrcChildLink(parent, process);
+    return process;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/opening/524000", opTitleMain);
+
+s32 opBtnStartCheck(void) {
+    if (GWContErrorGet() == 1) {
+        return (D_800D5558_main[0] >> 12) & 1;
+    }
+    return 0;
+}
+
+void opDemoEndReset(void) {
+    D_80114EA4_opening = 0;
+}
+
+void opDemoEndSet(s32 arg0) {
+    D_80114EA4_opening = arg0;
+}
+
+s32 opDemoEndGet(void) {
+    return D_80114EA4_opening;
+}
