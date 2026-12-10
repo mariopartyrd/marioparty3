@@ -1,5 +1,6 @@
 #include "common.h"
 #include "mallocblock.h"
+
 extern u8 D_800CE20A_main;
 extern s16 D_800CB890_main[];
 extern s32 D_80116070_marios_puzzle_party[];
@@ -286,7 +287,23 @@ s32 func_80107070_marios_puzzle_party(s32 board, s32 row) {
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107108_marios_puzzle_party);
+s32 func_80107108_marios_puzzle_party(s32 board, s32 row) {
+    s32 i;
+    s32 count;
+    MarioPuzzleCell *cell;
+
+    for (i = 1, count = 0; i < 40; i++) {
+        cell = &D_801102E0_marios_puzzle_party[board][row][i];
+        if (cell->state == 0) {
+            break;
+        }
+        if (cell->state == 1) {
+            i++;
+            count++;
+        }
+    }
+    return count;
+}
 
 s32 func_8010718C_marios_puzzle_party(s32 x, s32 y) {
     s32 i;
