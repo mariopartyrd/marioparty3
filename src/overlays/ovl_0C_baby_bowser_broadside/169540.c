@@ -33,9 +33,17 @@ typedef struct BabyBowserBroadsideBuf {
 extern BabyBowserBroadsideBuf *D_80110014_baby_bowser_broadside;
 
 typedef struct BroadsideEntry24 {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ s8 set;
+    /* 0x04 */ s32 attr;
+    /* 0x08 */ char unk08[2];
+    /* 0x0A */ u8 unk0A;
     /* 0x0C */ s16 model;
-    /* 0x0E */ char unk0E[0x16];
+    /* 0x0E */ s16 duration;
+    /* 0x10 */ s16 timer;
+    /* 0x14 */ f32 *posX;
+    /* 0x18 */ f32 *posY;
+    /* 0x1C */ f32 *posZ;
+    /* 0x20 */ RGBA unk20;
 } BroadsideEntry24;
 extern BroadsideEntry24 *D_80110010_baby_bowser_broadside;
 
@@ -177,7 +185,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B098_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B198_baby_bowser_broadside);
+void func_8010B198_baby_bowser_broadside(s16 billId, f32 *posX, f32 *posY, f32 *posZ) {
+    if (billId < 8) {
+        HmfModel *model = &HmfModelData[D_80110010_baby_bowser_broadside[billId].model];
+
+        if (posX != NULL) {
+            D_80110010_baby_bowser_broadside[billId].posX = posX;
+        } else {
+            D_80110010_baby_bowser_broadside[billId].posX = &model->pos.x;
+        }
+        if (posY != NULL) {
+            D_80110010_baby_bowser_broadside[billId].posY = posY;
+        } else {
+            D_80110010_baby_bowser_broadside[billId].posY = &model->pos.y;
+        }
+        if (posZ != NULL) {
+            D_80110010_baby_bowser_broadside[billId].posZ = posZ;
+        } else {
+            D_80110010_baby_bowser_broadside[billId].posZ = &model->pos.z;
+        }
+        func_8001C258_main(D_80110010_baby_bowser_broadside[billId].model, 4, 0);
+        D_80110010_baby_bowser_broadside[billId].attr &= ~0x18;
+        D_80110010_baby_bowser_broadside[billId].attr |= 0x10;
+    }
+}
 
 BroadsideEntry24 *func_8010B328_baby_bowser_broadside(s16 index) {
     if (index >= 8) {
