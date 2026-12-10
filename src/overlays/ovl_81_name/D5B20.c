@@ -125,6 +125,18 @@ s32 func_800F73AC_name_81(void);
 extern s16 D_801053E6_name_81;
 extern s8 HmfPauseF;
 
+void func_800FC4E4_name_81(void);
+void func_800DF154_name_81(void);
+void func_800F336C_name_81(void);
+extern UnkMBGuideData *D_801053E0_name_81;
+extern s16 D_801053E4_name_81;
+extern s16 D_801053E6_name_81;
+extern s8 D_800A176D_main;
+extern s16 D_800C9930_main;
+extern u8 D_800CB99C_main;
+extern s16 D_800D10F2_main;
+extern GW_SYSTEM GwSystem;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
@@ -890,7 +902,75 @@ void func_800F336C_name_81(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F3500_name_81);
+void func_800F3500_name_81(s32 arg0) {
+    Process *temp_s1_2;
+    Process *temp_v0;
+    s16 var_a0;
+    s32 temp_s1;
+    s32 temp_s2;
+    s32 var_v0;
+    s32 i;
+
+    func_800E9190_name_81();
+    D_800CB99C_main = 1;
+    func_80049FB8_main();
+    temp_s2 = _CheckFlag(0x20) != 0;
+
+    for (i = 0; i < 4; i++) {
+        if (CheckControllerRead(i) != 0) {
+            ResetVibrator(i);
+        }
+    }
+
+    func_8004A9DC_main(0x60);
+    if (D_800C9930_main != -1) {
+        func_800036E8_main(D_800C9930_main, 0x60);
+    }
+
+    func_8001AC34_main(D_800D10F2_main, 2);
+    func_8001C8A8_main(D_800D10F2_main, 1);
+    D_801053E0_name_81 = 0;
+    D_801053E4_name_81 = 0;
+    D_801053E6_name_81 = 0;
+    temp_s1_2 = HuPrcCurrentGet();
+    temp_v0 = omAddPrcObj(func_800F336C_name_81, 0xEFFFU, 0x1000, 0);
+    temp_v0->user_data = (void *)arg0;
+    omPrcSetStatBit(temp_v0, 0x80);
+    HuPrcChildLink(temp_s1_2, temp_v0);
+    HuPrcChildWait();
+    func_8001AC34_main(D_800D10F2_main, 6);
+    func_8004A9DC_main(0x7F);
+    if (D_800C9930_main != -1) {
+        func_800036E8_main(D_800C9930_main, 0x7F);
+    }
+    if (((_CheckFlag(0x20) != 0) && (temp_s2 == 0)) || ((_CheckFlag(0x20) == 0) && (temp_s2 != 0))) {
+        func_800DF154_name_81();
+    }
+    if (D_801053E6_name_81 != 0) {
+        D_800A176D_main = 0;
+        HuAudSeqFadeOut(0x5A);
+        if (D_800C9930_main != -1) {
+            func_800039A4_main(D_800C9930_main, 0x5A);
+            D_800C9930_main = -1;
+            func_8004A950_main();
+        }
+        WipeCreateOut(0, 0x10);
+        HuPrcSleep(0x11);
+        func_800FC4E4_name_81();
+        func_800FC108_name_81();
+        if (GwSystem.playMode & 4) {
+            omOvlReturnEx(3);
+        } else {
+            omOvlReturnEx(1);
+        }
+
+        omOvlKill();
+        HuPrcVSleep();
+    }
+    func_8004A0E0_main();
+    D_800CB99C_main = 0;
+    func_800E9180_name_81();
+}
 
 s16 MBDGetCurrentPlayerIndex(void) {
     return GwSystem.current_player_index;
