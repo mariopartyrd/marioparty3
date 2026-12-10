@@ -411,7 +411,11 @@ void func_8010684C_filesel(s32 index, u32 frame) {
     func_8001C6A8_main(D_80113650_filesel[index].unk_00, frame);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_801068B0_filesel);
+void func_801068B0_filesel(s32 index) {
+    while (HmfModelData[D_80113650_filesel[index].unk_00].unk40 != D_800CCF58_main[HmfModelData[D_80113650_filesel[index].unk_00].unk02].unk02) {
+        HuPrcVSleep();
+    }
+}
 
 s32 func_80106950_filesel(s32 index) {
     s16 model = D_80113650_filesel[index].unk_00;
