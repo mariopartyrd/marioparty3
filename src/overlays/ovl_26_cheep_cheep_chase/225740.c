@@ -385,7 +385,16 @@ void func_8010D7F4_cheep_cheep_chase(s8 index, CheepChaseWork40 *work) {
     D_8010E398_cheep_cheep_chase[index].active = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D85C_cheep_cheep_chase);
+void func_8010D85C_cheep_cheep_chase(s8 groupId) {
+    CheepChaseList *group = (CheepChaseList *)&D_8010E398_cheep_cheep_chase[groupId];
+    s8 i = 0;
+
+    memset(group->nodes, 0, group->count * sizeof(CheepChaseWork40));
+    memset(group->heads, -1, sizeof(group->heads));
+    for (i = 0; i < group->count; i++) {
+        group->nodes[i].unk0B = -1;
+    }
+}
 
 void func_8010D9E8_cheep_cheep_chase(CheepChaseList *list);
 
