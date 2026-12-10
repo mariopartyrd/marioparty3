@@ -71,6 +71,15 @@ void func_801096EC_mgenter(s16 arg0) {
     func_8000BB54_main(D_80109B42_mgenter);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/46BB50", func_80109820_mgenter);
+void func_80109820_mgenter(void) {
+    s16 i;
+
+    HuSprGet(D_800CD1DC_main[D_80109B42_mgenter].unk04, 0)->unk_84->unk00->unk00 = D_80109B54_mgenter;
+    func_8000C184_main(D_80109B42_mgenter);
+    HuSprKill(D_80109B40_mgenter);
+    for (i = 0; i < ARRAY_COUNT(D_80109B48_mgenter); i++) {
+        HuMemFree(D_80109B48_mgenter[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/46BB50", func_801098D8_mgenter);
