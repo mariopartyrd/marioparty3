@@ -1,4 +1,11 @@
 #include "common.h"
+void func_8000BC48_main(u16, s32);
+void func_80105D98_coconut_conk(Gfx **, s32, s32);
+extern HuSprite_Unk84_Struct *D_8010B1C4_coconut_conk;
+extern s16 D_8010B2B4_coconut_conk;
+extern s16 D_8010B2B6_coconut_conk;
+extern f32 D_8010B2B8_coconut_conk;
+extern f32 D_8010B2BC_coconut_conk;
 
 extern s16 D_8010B3BC_coconut_conk;
 extern u16 D_8010B3BE_coconut_conk;
@@ -197,7 +204,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80105D9
 void func_801060C0_coconut_conk(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801060C8_coconut_conk);
+void func_801060C8_coconut_conk(omObjData *obj) {
+    D_8010B2B4_coconut_conk = func_8000B838_main(0x23000D);
+    D_8010B2B6_coconut_conk = InitEspriteSlot(D_8010B2B4_coconut_conk, 0, 0);
+    func_8000BC48_main(D_8010B2B6_coconut_conk, 0x4000);
+    D_8010B2B8_coconut_conk = 160.0f;
+    D_8010B2BC_coconut_conk = 67.0f;
+    func_8000BBD4_main(D_8010B2B6_coconut_conk, 160, 67);
+    D_8010B1C4_coconut_conk = func_80055194_main(func_8000B838_main(0x23000E));
+    func_8001C8A8_main(func_8001AC8C_main(0, func_80105D98_coconut_conk, 2), 1);
+    obj->func = (void (*)(omObjData *))func_801060C0_coconut_conk;
+}
 
 void func_801061AC_coconut_conk(void) {
     omObjData *obj = omAddObj(900, 1, 10, -1, func_801060C8_coconut_conk);
