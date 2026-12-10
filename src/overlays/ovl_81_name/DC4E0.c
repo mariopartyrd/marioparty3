@@ -49,6 +49,22 @@ extern Name81Point D_801015A4_name_81[];
 extern Name81Point D_801015B0_name_81[];
 void func_800F5834_name_81(s32, s8, char *, s32);
 
+typedef struct Name81PanelF {
+    /* 0x00 */ u8 flags;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ s16 group;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ s16 state;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ f32 x;
+    /* 0x10 */ f32 y;
+    /* 0x14 */ f32 x2;
+    /* 0x18 */ f32 y2;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ char unk24[0x48];
+} Name81PanelF; // sizeof 0x6C
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F4710_name_81);
 
 void func_800F4E90_name_81(void) {
@@ -184,7 +200,17 @@ void func_800F64FC_name_81(void) {
     func_800F6F84_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6550_name_81);
+void func_800F6550_name_81(s32 player, s16 x, s16 y) {
+    Name81PanelF *panel = (Name81PanelF *)&D_80105630_name_81[player];
+
+    panel->x2 = x;
+    panel->x = x;
+    panel->y2 = y;
+    panel->y = y;
+    panel->unk1C = panel->unk20 = 0;
+    panel->state = -2;
+    func_80054904_main(panel->group, 0, x + 48, y + 24);
+}
 
 void func_800F6600_name_81(s32 index, s16 *x, s16 *y) {
     Name81Panel *panel = &D_80105630_name_81[index];
