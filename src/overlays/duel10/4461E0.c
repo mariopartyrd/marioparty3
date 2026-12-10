@@ -142,6 +142,16 @@ extern Process *D_80114CD8_duel10;
 void func_8010F070_duel10(void);
 void func_8010EF98_duel10(void);
 
+typedef struct BellMotion {
+    char unk_00[0x14];
+    f32 unk_14;
+} BellMotion;
+extern char D_80114BBC_duel10[];
+extern GW_SYSTEM GwSystem;
+extern HmfModel *HmfModelData;
+BellMotion *func_8001D33C_main(s16, char *);
+void func_8002FD8C_main(s16, s32, char *, s32, s32);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -526,7 +536,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EEE4_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EF98_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F070_duel10);
+void func_8010F070_duel10(void) {
+    func_8002FD8C_main(D_80114CD4_duel10->omObj1->model[0], HmfModelData[D_80114CD4_duel10->omObj1->model[0]].unk02, D_80114BBC_duel10, 0x4C, 0x46);
+    func_8001D33C_main(D_80114CD4_duel10->omObj1->model[0], D_80114BBC_duel10)->unk_14 = (GwSystem.bank_coins - 5) * 60;
+}
 
 void func_8010F114_duel10(void) {
     Object *obj = func_800D8010_name_81(0x34, (s32)D_80114A48_duel10);
