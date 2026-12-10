@@ -1,4 +1,6 @@
 #include "common.h"
+void func_8010A6A8_river_raiders(omObjData *);
+
 void func_80108188_river_raiders(omObjData *);
 extern omObjData *D_8010DE94_river_raiders;
 
@@ -472,7 +474,38 @@ void func_80109C08_river_raiders(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010A6A8_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010ABA0_river_raiders);
+void func_8010ABA0_river_raiders(void) {
+    u16 type = 0;
+    s16 i;
+    s32 j = 0;
+    omObjData **slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group != 0) {
+            switch (i) {
+                case 0:
+                    type = 0;
+                    break;
+                case 1:
+                    type = 1;
+                    break;
+                case 2:
+                    type = 2;
+                    break;
+                case 3:
+                    type = 3;
+                    break;
+            }
+            slot = &D_8010DD08_river_raiders.a[j].obj;
+            obj = omAddObj(750, 9, 60, -1, func_8010A6A8_river_raiders);
+            obj->work[0] = type;
+            obj->work[1] = j;
+            j++;
+            *slot = obj;
+        }
+    }
+}
 
 void func_8010ACD8_river_raiders(omObjData *obj) {
     RRBoat *bp[4];
