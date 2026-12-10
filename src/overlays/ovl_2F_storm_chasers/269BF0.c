@@ -1,4 +1,11 @@
 #include "common.h"
+void func_800E5EA0_minigame(void *);
+void func_8010C60C_storm_chasers(void);
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s32 D_8010C8B0_storm_chasers;
+extern s16 D_8010CC8C_storm_chasers;
 
 #define SC_RAND3() ((u8)(rand8() % 3))
 #define SC_WRAP(a) (((a) >= 360.0f) ? ((a) - 360.0f) : (((a) < 0.0f) ? ((a) + 360.0f) : (a)))
@@ -562,6 +569,25 @@ void func_8010C604_storm_chasers(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C60C_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C780_storm_chasers);
+void func_8010C780_storm_chasers(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x32);
+    omInitObjMan(0x3C, 0);
+    func_8004A208_main();
+    func_8010C60C_storm_chasers();
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, -215.0f, 295.0f, 470.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -215.0f, 295.0f, 470.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(&D_8010CC8C_storm_chasers, 0);
+    func_80045010_main(&D_8010CC8C_storm_chasers, 1);
+    omAddObj(0x3E8, 0, 0, -1, func_8010C57C_storm_chasers);
+    omAddObj(0x3E8, 0, 0, -1, func_8010C29C_storm_chasers);
+    func_800E5EA0_minigame(&D_8010C8B0_storm_chasers);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", D_8010CC8C_storm_chasers);
