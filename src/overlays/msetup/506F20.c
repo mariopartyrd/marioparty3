@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct MsPlayerWork {
     /* 0x00 */ Vec pos;
     /* 0x0C */ f32 rotY;
@@ -207,7 +208,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B1F4_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B388_msetup);
+typedef struct MsetupAnimSlot {
+    /* 0x00 */ s16 link;
+    /* 0x02 */ s16 anim;
+    /* 0x04 */ s16 motion;
+} MsetupAnimSlot;
+
+s16 func_8010B388_msetup(s16 model, MsetupAnimSlot *slot, s32 dataNum, char *name) {
+    void *data;
+    s32 anim;
+    s16 motion;
+    s16 idx;
+
+    if (slot->link >= 0) {
+        func_80033354_main(slot->link);
+        func_80033354_main(slot->anim);
+    }
+    data = DataRead(dataNum);
+    anim = HmfAnimCreate(HmfModelData[model].hmf, data, 0, name);
+    slot->anim = anim;
+    idx = anim;
+    func_80032FC0_main(idx, 1, 1);
+    DataClose(data);
+    motion = D_800D1714_main[idx].unk_00;
+    slot->motion = motion;
+    slot->link = func_80032694_main(HmfModelData[model].hmf, anim, 0, name);
+    func_8001C448_main(model);
+    return motion;
+}
 
 void func_8010B4B8_msetup(s16 model, s16 *index, s16 motion) {
     MotionLinkWork *work;
