@@ -1,4 +1,10 @@
 #include "common.h"
+void func_8010A2B8_slapdown(omObjData *obj);
+void func_8010A3E0_slapdown(void);
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_8010AA08_slapdown;
 
 typedef struct SlapdownWork {
     /* 0x00 */ omObjData *obj;
@@ -653,6 +659,28 @@ void func_8010A3D8_slapdown(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010A3E0_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010A550_slapdown);
+void func_8010A550_slapdown(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x32);
+    omInitObjMan(0x3C, 0);
+    func_8004A208_main();
+    func_8010A3E0_slapdown();
+    HmfLightMaxSet(1);
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, -41.0f, 70.0f, 87.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -41.0f, 70.0f, 87.0f);
+    HmfLightColorSet(2, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(2, -41.0f, 70.0f, 87.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(&D_8010AA08_slapdown, 0);
+    func_80045010_main(&D_8010AA08_slapdown, 1);
+    omAddObj(0x3E8, 0, 0, -1, func_8010A2B8_slapdown);
+    omAddObj(0x3E8, 0, 0, -1, func_80109E90_slapdown);
+    func_80105A74_slapdown();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", D_8010AA08_slapdown);
