@@ -47,7 +47,11 @@ void func_80033910_main(HmfData *);
 void func_80033970_main(HmfData *);
 extern MotionLinkWork *D_800D1714_main;
 
-extern omObjData *D_801100D4_chancetime;
+typedef struct ChanceCast {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(void);
+} ChanceCast;
+extern ChanceCast D_801100D4_chancetime;
 
 s32 func_8010B6F4_chancetime(s16 model);
 
@@ -118,7 +122,16 @@ s32 func_8010872C_chancetime(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108738_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108A88_chancetime);
+extern s32 D_8010FB08_chancetime;
+
+void func_80108A88_chancetime(void) {
+    omObjData *obj = D_801100D4_chancetime.obj;
+
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[5]].unk02, 0, 30, 2);
+    func_8001C624_main(obj->model[3], HmfModelData[obj->motion[5]].unk02, 0, 30, 2);
+    D_8010FB08_chancetime = 0;
+    D_801100D4_chancetime.func = func_80107A88_chancetime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108B50_chancetime);
 
@@ -254,7 +267,7 @@ s32 func_8010BF3C_chancetime(void) {
 }
 
 void func_8010BF48_chancetime(void) {
-    omObjData *obj = D_801100D4_chancetime;
+    omObjData *obj = D_801100D4_chancetime.obj;
 
     func_8010BC10_chancetime(obj, 0.0f, 45.0f, 0.0f, 10);
 }
