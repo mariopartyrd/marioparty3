@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u8 D_800D09A8_main;
 
 extern Vec D_801136F4_option;
@@ -28,7 +29,7 @@ void func_8010737C_option(Vec *, Vec *, s32);
 u32 func_80109504_option(void);
 void func_8010FB40_option(s32, s32);
 void func_80112084_option(void);
-void func_80113338_option(s32, s32, s32, s32, s32);
+void func_80113338_option(s32, s32, s32, s32, u16);
 
 typedef struct OptRecKinds {
     u8 v[10];
@@ -1648,7 +1649,9 @@ void func_8011331C_option(s32 arg0, s32 arg1, s32 arg2) {
     func_80110F58_option(arg0, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80113338_option);
+void func_80113338_option(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
+    ((void (*)(s32, s32, s16, s16, s32))func_80110CE0_option)(arg0, arg1, arg2, arg3, arg4);
+}
 
 void func_80113368_option(s32 arg0, s32 *arg1, s32 *arg2) {
     func_80110594_option(arg0, arg1, arg2);
