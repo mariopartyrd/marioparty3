@@ -396,6 +396,8 @@ extern const VecTbl8 D_8011E998_w03;
 extern const VecTbl8 D_8011E998_w03;
 extern s16 D_800CDBC8_main;
 
+extern const f64 D_8011E9F8_w03;
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -3364,7 +3366,46 @@ void func_801105B8_w03(void) {
     HuSprAttrSet(mbItemCursorGrpId, 0, 0x8000);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011077C_w03);
+void func_8011077C_w03(s32 arg0, s32 arg1, s32 duration, f32 *target, s32 mode) {
+    f32 position[2];
+    f32 stepX;
+    f32 stepY;
+    f32 scale;
+    s32 i;
+
+    if (mode == 2) {
+        HuAudFXPlay(0x145);
+    }
+
+    func_800F6848_shared_board(arg0, arg1, &position[0], &position[1]);
+    stepX = (target[0] - position[0]) / duration;
+    stepY = (target[1] - position[1]) / duration;
+
+    for (i = 2; duration != 0; duration--, i++) {
+        position[0] += stepX;
+        position[1] += stepY;
+        MBStatusItemPosSet(arg0, arg1, position[0], position[1]);
+
+        if ((mode == 1) && (i < 11)) {
+            MBStatusItemTPLvlSet(arg0, arg1, i * 25);
+            scale = i * 0.07f;
+            MBStatusItemScaleSet(arg0, arg1, scale + 0.3f,
+                                 (f32)((f64)scale + D_8011E9F8_w03));
+        }
+        HuPrcVSleep();
+    }
+
+    MBStatusItemPosSet(arg0, arg1, target[0], target[1]);
+
+    if (mode == 0) {
+        for (i = 1; i < 10; i++) {
+            MBStatusItemTPLvlSet(arg0, arg1, 255 - (i * 25));
+            MBStatusItemScaleSet(arg0, arg1, 1.0f - (i * 0.1f), 1.0f - (i * 0.1f));
+            HuPrcVSleep();
+        }
+        MBStatusItemTPLvlSet(arg0, arg1, 0);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/w03/34E840", D_8011E998_w03);
 
