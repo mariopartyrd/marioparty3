@@ -3166,7 +3166,64 @@ void func_80112BD4_duel03(void) {
     func_800EDDBC_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8011340C_duel03);
+void func_800EA8DC_name_81(void);
+
+void func_8011340C_duel03(void) {
+    GW_PLAYER *player;
+    Object *model;
+    void *vib[2];
+    f32 scale;
+    f32 angle;
+
+    player = MBDGetPlayerStruct(-1);
+    func_800EDD50_name_81(&player->player_obj->coords);
+    func_800EE0F4_name_81(1);
+    func_800EDF48_name_81();
+    HuPrcSleep(10);
+    HuAudFXPlay(0x1FB);
+    func_800EE74C_name_81(4);
+    HuPrcSleep(15);
+
+    model = func_800D8010_name_81(0x22, NULL);
+    func_8001C258_main(model->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(model->omObj1->model[0], 0);
+    HuVecCopy3F(&model->coords, &player->player_obj->coords);
+    model->coords.y += 30.0f;
+    HuAudFXPlay(0x1FE);
+    vib[0] = func_800FFC2C_name_81(0, 2, 5);
+    vib[1] = func_800FFC2C_name_81(1, 2, 5);
+
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 20.0f; scale = (f32)((f64)scale + 0.5)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_800EA8DC_name_81();
+    func_800EA97C_name_81();
+
+    for (; scale >= 1.0f; scale = (f32)((f64)scale - 0.5)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_800FFCCC_name_81(vib[0]);
+    func_800FFCCC_name_81(vib[1]);
+    func_800D8F3C_name_81(model);
+    HuPrcSleep(15);
+    HuAudFXPlay(0x159);
+    func_800EB140_name_81(0x16, 0x1F2D);
+    func_800EDF78_name_81();
+    func_800EE468_name_81(2);
+    func_800EDDBC_name_81();
+    CharFXPlay(0x286, GwPlayer[GwSystem.current_player_index].chr);
+    func_800F3880_name_81(-1, 5, 0);
+    func_800EFABC_name_81(player->player_obj);
+}
 
 void func_80113704_duel03(void) {
     GW_SYSTEM *sys = &GwSystem;
