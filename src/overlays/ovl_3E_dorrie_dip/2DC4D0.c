@@ -1,4 +1,11 @@
 #include "common.h"
+void func_80108C6C_dorrie_dip(omObjData *);
+extern omObjData *D_8010A248_dorrie_dip;
+typedef struct DorrieDip8B98Work {
+    /* 0x00 */ char unk00[0x48];
+    /* 0x48 */ s32 unk48[6];
+} DorrieDip8B98Work;
+
 void func_801095FC_dorrie_dip(omObjData *);
 extern omObjData *D_8010A24C_dorrie_dip;
 
@@ -259,7 +266,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010898C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108A74_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108B98_dorrie_dip);
+void func_80108B98_dorrie_dip(void) {
+    s32 tag = 0xA3D;
+    omObjData *obj;
+    DorrieDip8B98Work *work;
+    s32 i;
+
+    obj = omAddObj(255, 6, 0, -1, func_80108C6C_dorrie_dip);
+    D_8010A248_dorrie_dip = obj;
+    work = obj->data = HuMemAllocTag(0x60, 31000);
+    for (i = 0; i < 6; i++) {
+        if (i == 0) {
+            obj->model[0] = func_8000B108_main(0x5D0008, tag);
+        } else {
+            obj->model[i] = Hu3DModelLink(obj->model[0]);
+        }
+        work->unk48[i] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108C6C_dorrie_dip);
 
