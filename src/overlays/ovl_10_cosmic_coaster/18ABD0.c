@@ -1,4 +1,6 @@
 #include "common.h"
+extern omObjData *D_8010C3C4_cosmic_coaster;
+
 extern f32 D_8010BB38_cosmic_coaster[];
 extern s16 D_8010BB58_cosmic_coaster[];
 extern f32 D_8010BB84_cosmic_coaster[];
@@ -313,7 +315,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010A244_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010A434_cosmic_coaster);
+void func_8010A434_cosmic_coaster(omObjData *obj) {
+    f32 *data;
+
+    data = (f32 *)D_8010C3B0_cosmic_coaster[obj->work[2]]->data;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, data[2] - obj->trans.z);
+    obj->motion = NULL;
+    if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= HmfModelData[obj->model[0]].unk40) {
+        func_8001ACDC_main(obj->model[0]);
+        D_8010C3C4_cosmic_coaster->model[obj->work[0]] = -1;
+        omDelObj(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010A528_cosmic_coaster);
 
