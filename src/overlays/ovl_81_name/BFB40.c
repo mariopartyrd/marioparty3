@@ -40,6 +40,23 @@ static void func_800D85B4_name_81(omObjData *playerObj);
 static void func_800D87E8_name_81(omObjData *arg0);
 extern HmfModel *HmfModelData;
 
+typedef struct ObjectN81 {
+    /* 0x00 */ struct ObjectN81 *prev;
+    /* 0x04 */ struct ObjectN81 *next;
+    /* 0x08 */ u8 unk8;
+    /* 0x09 */ s8 unk9;
+    /* 0x0A */ u16 flags;
+    /* 0x0C */ Vec coords;
+    /* 0x18 */ Vec rot;
+    /* 0x24 */ Vec scale;
+    /* 0x30 */ Vec velocity;
+    /* 0x3C */ omObjData *omObj1;
+    /* 0x40 */ omObjData *omObj2;
+    /* 0x44 */ s16 unk44;
+    /* 0x46 */ s16 unk46;
+    /* 0x48 */ s16 unk48;
+} ObjectN81; // sizeof 0x4C
+
 void func_800D7D70_name_81(void) {
     s32 i;
 
@@ -89,7 +106,30 @@ void func_800D7F0C_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7F4C_name_81);
+Object *func_800D7F4C_name_81(void) {
+    ObjectN81 *temp_v0;
+
+    temp_v0 = HuMemMemoryAllocTemp(sizeof(ObjectN81));
+    if (temp_v0 != NULL) {
+        D_801029C4_name_81++;
+        temp_v0->prev = (ObjectN81 *)D_801029C0_name_81;
+        temp_v0->next = NULL;
+        if (D_801029C0_name_81 != NULL) {
+            ((ObjectN81 *)D_801029C0_name_81)->next = temp_v0;
+        }
+        D_801029C0_name_81 = (Object *)temp_v0;
+        temp_v0->flags = 8;
+        HuVecCopyXYZ(&temp_v0->coords, 0.0f, 0.0f, 0.0f);
+        HuVecCopyXYZ(&temp_v0->rot, 0.0f, 0.0f, 1.0f);
+        HuVecCopyXYZ(&temp_v0->scale, 1.0f, 1.0f, 1.0f);
+        temp_v0->velocity.x = 0.0f;
+        temp_v0->velocity.y = 0.0f;
+        temp_v0->velocity.z = 0.0f;
+        temp_v0->unk46 = -1;
+        temp_v0->unk48 = -1;
+    }
+    return (Object *)temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8010_name_81);
 
