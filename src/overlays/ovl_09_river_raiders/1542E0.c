@@ -1,4 +1,11 @@
 #include "common.h"
+void func_8010CF00_river_raiders(omObjData *obj);
+void func_8010D0F8_river_raiders(void);
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_8010D9BC_river_raiders;
+
 void func_80105D1C_river_raiders(omObjData *);
 
 void func_8010C494_river_raiders(omObjData *);
@@ -789,6 +796,27 @@ void func_8010D0F0_river_raiders(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010D0F8_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010D268_river_raiders);
+void func_8010D268_river_raiders(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x64);
+    omInitObjMan(0x64, 0);
+    func_8004A208_main();
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x40, 0x40, 0x40);
+    HmfLightDirSet(0, 0.0f, 0.0f, 100.0f);
+    HmfLightColorSet(1, 0x40, 0x40, 0x40);
+    HmfLightDirSet(1, 0.0f, 0.0f, 100.0f);
+    HmfLightColorSet(2, 0x40, 0x40, 0x40);
+    HmfLightDirSet(2, 0.0f, 0.0f, 100.0f);
+    func_8010D0F8_river_raiders();
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(&D_8010D9BC_river_raiders, 0);
+    func_80045010_main(&D_8010D9BC_river_raiders, 1);
+    omAddObj(0x3E8, 0, 0, -1, func_8010CF00_river_raiders);
+    omAddObj(0x3E8, 0, 0, -1, func_8010CA84_river_raiders);
+    func_80105A3C_river_raiders();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", D_8010D9BC_river_raiders);
