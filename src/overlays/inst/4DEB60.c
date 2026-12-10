@@ -1,4 +1,6 @@
 #include "common.h"
+void func_8010B124_inst(void);
+void func_80107F98_inst(void);
 
 void func_80105D9C_inst(omObjData *);  /* extern */
 void func_801061EC_inst(void);         /* extern */
@@ -33,7 +35,11 @@ extern void *D_8010DC18_inst;
 extern f32 D_8010D414_inst;
 extern s8 D_8010D4A8_inst;
 
-extern omObjData *D_8010DDD8_inst;
+typedef struct InstHook {
+    omObjData *obj;
+    void (*func)(void);
+} InstHook;
+extern InstHook D_8010DDD8_inst;
 
 void func_80107A24_inst(void);
 
@@ -371,8 +377,8 @@ void func_80107E18_inst(void) {
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107E20_inst);
 
 void func_80107E98_inst(void) {
-    func_8001C6A8_main(D_8010DDD8_inst->model[0], 0.0f);
-    func_8001C814_main(D_8010DDD8_inst->model[0], 1, 0);
+    func_8001C6A8_main(D_8010DDD8_inst.obj->model[0], 0.0f);
+    func_8001C814_main(D_8010DDD8_inst.obj->model[0], 1, 0);
 }
 
 void func_80107EE0_inst(void) {
@@ -381,19 +387,27 @@ void func_80107EE0_inst(void) {
     DataClose(D_8010DC14_inst);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107F18_inst);
+void func_80107F18_inst(void) {
+    omObjData *obj = D_8010DDD8_inst.obj;
+
+    func_8001C814_main(obj->model[3], 1, 0);
+    func_8001C814_main(obj->model[3], 4, 4);
+    func_8001C258_main(obj->model[3], 4, 0);
+    func_8010B124_inst();
+    D_8010DDD8_inst.func = func_80107F98_inst;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107F98_inst);
 
 s32 func_801080A8_inst(void) {
-    if (HmfModelData[D_8010DDD8_inst->model[0]].unk40 == 0.0f) {
+    if (HmfModelData[D_8010DDD8_inst.obj->model[0]].unk40 == 0.0f) {
         return 1;
     }
     return 0;
 }
 
 void func_801080FC_inst(void) {
-    omObjData *obj = D_8010DDD8_inst;
+    omObjData *obj = D_8010DDD8_inst.obj;
 
     func_8001C814_main(obj->model[0], 1, 0);
     func_8001C258_main(obj->model[0], 4, 0);
