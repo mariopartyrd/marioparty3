@@ -2147,7 +2147,55 @@ void func_80111C48_mstory5(omObjData *obj) {
     D_801153BC_mstory5 = func_80110200_mstory5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80111DB8_mstory5);
+extern struct {
+    omObjData *obj;
+    void (*func)();
+    s32 unk8;
+    s32 unkC;
+} D_801153D0_mstory5;
+extern Vec D_80115490_mstory5;
+extern Vec D_80114D38_mstory5;
+extern s16 D_801154D8_mstory5;
+void func_80111FE0_mstory5();
+void func_80111FE8_mstory5();
+
+void func_80111DB8_mstory5(void) {
+    omObjData *obj;
+
+    obj = omAddObj(0x14, 4, 8, -1, NULL);
+    D_801153D0_mstory5.obj = obj;
+    D_801153D0_mstory5.unk8 = 0;
+    D_801153D0_mstory5.unkC = 0;
+    if (func_80106B30_mstory5(2) == 0) {
+        obj->model[1] = func_8000B108_main(0x700A0, 0x2B9);
+        obj->model[2] = Hu3DModelLink(D_801154D8_mstory5);
+        func_8000B460_main(obj, 0, 0x70000);
+        func_8000B460_main(obj, 1, 0x1D0050);
+        func_8000B460_main(obj, 2, 0x1D0051);
+    } else {
+        obj->model[1] = func_8000B108_main(0x300A0, 0x2B9);
+        obj->model[2] = Hu3DModelLink(D_801154D8_mstory5);
+        func_8000B460_main(obj, 0, 0x30000);
+        func_8000B460_main(obj, 1, 0x1D0046);
+        func_8000B460_main(obj, 2, 0x1D0047);
+    }
+    func_8001C5B4_main(obj->model[1], obj->motion[1]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 340.0f, 0.0f);
+    D_80115490_mstory5 = D_80114D38_mstory5;
+    Hu3DModelPosSet(obj->model[1], D_80115490_mstory5.x, D_80115490_mstory5.y, D_80115490_mstory5.z);
+    Hu3DModelPosSet(obj->model[2], D_80115490_mstory5.x, -5.0f, D_80115490_mstory5.z);
+    omPrcSetDestructor(0, func_80111FE0_mstory5);
+    D_801153D0_mstory5.func = func_80111FE8_mstory5;
+    while (1) {
+        D_801153D0_mstory5.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80111FE0_mstory5(void) {
 }
