@@ -882,7 +882,25 @@ void func_801122BC_mstory3(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_801122C4_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8011249C_mstory3);
+void func_8011249C_mstory3(void) {
+    f32 angle = 0.0f;
+    omObjData *obj = D_80115CB0_mstory3[4].obj;
+    Vec pos;
+    f32 y;
+
+    pos.y = HmfModelData[obj->model[1]].pos.y;
+    while (TRUE) {
+        pos.x = HmfModelData[obj->model[1]].pos.x;
+        pos.z = HmfModelData[obj->model[1]].pos.z;
+        y = sindf(angle) * 25.0f + 25.0f;
+        angle += 2.0f;
+        if (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+        Hu3DModelPosSet(obj->model[1], pos.x, y + pos.y, pos.z);
+        HuPrcVSleep();
+    }
+}
 
 void func_801125C4_mstory3(omObjData *arg0) {
     func_80107070_mstory3(arg0, &D_80115A4C_mstory3, 20);
