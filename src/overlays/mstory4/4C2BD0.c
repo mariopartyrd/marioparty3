@@ -203,7 +203,31 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C18_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80105C90_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80105DA8_mstory4);
+extern s8 D_80111ACC_mstory4;
+extern s32 D_80111AC4_mstory4;
+
+void func_80105DA8_mstory4(void) {
+    s32 type;
+
+    if (D_800D530C_main == 1) {
+        if (D_80111ACC_mstory4 == 0) {
+            if (GwPlayer[0].coin == 0) {
+                WipeCreateOut(2, 20);
+            } else {
+                WipeCreateOut(11, 20);
+            }
+            D_80111ACC_mstory4 = 1;
+        } else if (WipeStatGet() == 0) {
+            func_8005F524_main();
+            if (D_80111AC4_mstory4 == 1) {
+                MBDBackKill();
+                MBDBackClose();
+            }
+            func_80050064_main(1);
+            omOvlReturnEx(1);
+        }
+    }
+}
 
 void func_80105E58_mstory4(void) {
     func_8001C814_main(D_80112122_mstory4, 4, 0);
