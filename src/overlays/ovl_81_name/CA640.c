@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 extern s16 D_80102CA4_name_81;
 extern s16 D_80102CA8_name_81;
 extern s16 D_80102CAA_name_81[2];
@@ -146,7 +147,99 @@ void func_800E2978_name_81(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E2AD0_name_81);
+void func_800E2AD0_name_81(omObjData *arg0) {
+    s32 i;
+
+    if (arg0->rot.y > 0.0f) {
+        arg0->rot.y = arg0->rot.y - 1.0f;
+    }
+
+    switch (arg0->work[0]) {
+        case 0:
+            arg0->scale.x += 0.2f;
+            HuSprScaleSet(D_80102CA8_name_81, 0, arg0->scale.x, arg0->scale.x);
+            if (arg0->scale.x >= 1.0f) {
+                arg0->work[0] = 1;
+                arg0->work[1] = 0xC;
+                return;
+            }
+            break;
+
+        case 1:
+            if (arg0->work[3] == 6) {
+                arg0->work[1]--;
+                for (i = 0; i < 4; i++) {
+                    if (!(GwPlayer[i].stat & 1)) {
+                        break;
+                    }
+                }
+                if (i != 4) {
+                    for (i = 0; i < 4; i++) {
+                        if (!(GwPlayer[i].stat & 1) && (D_800D5558_main[GwPlayer[i].pad] & (A_BUTTON | B_BUTTON))) {
+                            arg0->work[0] = 2;
+                        }
+                    }
+                } else if (arg0->work[1] == 0) {
+                    arg0->work[0] = 2;
+                }
+                if (arg0->work[2] == 0) {
+                    func_80054904_main(D_80102CA8_name_81, 0, 160, (s32)(sindf(arg0->rot.x) * 5.0f + 0.5f) + 120);
+                    arg0->rot.x += 10.0f;
+                    if (arg0->rot.x >= 360.0f) {
+                        arg0->rot.x -= 360.0f;
+                    }
+                } else {
+                    arg0->work[2]--;
+                }
+                return;
+            }
+
+            if (arg0->work[1] != 0) {
+                arg0->work[1]--;
+                return;
+            }
+
+            if (!(GwPlayer[arg0->work[3]].stat & 1)) {
+                if (!(arg0->rot.y <= 0.0f)) {
+                    if (!(D_800D5558_main[GwPlayer[arg0->work[3]].pad] & (A_BUTTON | B_BUTTON))) {
+                        return;
+                    }
+                }
+            }
+            arg0->work[0] = 2;
+            return;
+
+        case 2:
+            arg0->scale.x += 0.2f;
+            HuSprScaleSet(D_80102CA8_name_81, 0, arg0->scale.x, arg0->scale.x);
+            func_80055458_main(D_80102CA8_name_81, 0, (2.0f - arg0->scale.x) * 256.0f);
+            if (arg0->scale.x >= 2.0f) {
+                arg0->work[0] = 3;
+                return;
+            }
+            break;
+        case 3:
+            HuSprGrpKill(D_80102CA8_name_81);
+            HuSprKill(D_80102CAA_name_81[0]);
+            D_80102CA8_name_81 = -1;
+            D_80102CAA_name_81[0] = -1;
+            if (D_80102CB4_name_81 != NULL) {
+                for (i = 0; i < 2; i++) {
+                    if (D_80102CBE_name_81[i] != -1) {
+                        HuSprKill(D_80102CBE_name_81[i]);
+                    }
+                    if (D_80102CBA_name_81[i] != -1) {
+                        HuSprGrpKill(D_80102CBA_name_81[i]);
+                    }
+                }
+                omDelObj(D_80102CB4_name_81);
+                D_80102CB4_name_81 = NULL;
+            }
+            D_80102CB0_name_81 = NULL;
+            omDelObj(arg0);
+            break;
+    }
+}
 
 void func_800E2F84_name_81(void) {
     D_80102CB8_name_81 = 1;
