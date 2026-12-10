@@ -28,7 +28,12 @@ extern s8 D_801088D8_mgresultbattle;
 
 extern s32 D_801088E0_mgresultbattle[4];
 
-extern omObjData *D_80108F90_mgresultbattle;
+typedef struct MRBHookObj {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(void); // same storage as D_80108F94_mgresultbattle
+} MRBHookObj;
+
+extern MRBHookObj D_80108F90_mgresultbattle;
 
 extern u16 D_80108F30_mgresultbattle[];
 extern u16 D_80108F38_mgresultbattle[][3];
@@ -225,7 +230,42 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108920_mgr
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_801089A0_mgresultbattle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107400_mgresultbattle);
+void func_801075EC_mgresultbattle(void);
+void func_801075F4_mgresultbattle(void);
+void func_80107CA4_mgresultbattle(void);
+
+void func_80107400_mgresultbattle(void) {
+    omObjData *obj;
+
+    obj = omAddObj(0x14, 4, 8, -1, NULL);
+    D_80108F90_mgresultbattle.obj = obj;
+    obj->model[1] = func_8000B108_main(0xA00A5, 0x2B9);
+    func_8001C814_main(obj->model[1], 2, 2);
+    func_8001C258_main(obj->model[1], 4, 4);
+    obj->model[2] = func_8000B108_main(0x1B0000, 0x2B9);
+    func_8001C258_main(obj->model[2], 0x4000, 0x4000);
+    func_8001C814_main(obj->model[2], 2, 2);
+    func_8001C258_main(obj->model[2], 4, 4);
+    func_8001EF6C_main(obj->model[2], obj->model[1], "item_hook");
+    obj->model[3] = func_8000B108_main(0x130200, 0x2B9);
+    func_8001C814_main(obj->model[3], 2, 2);
+    func_8001C258_main(obj->model[3], 4, 4);
+    func_8000B460_main(obj, 0, 0xA00A6);
+    func_8000B460_main(obj, 1, 0xA00B6);
+    func_8001C5B4_main(obj->model[1], obj->motion[1]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    func_80107CA4_mgresultbattle();
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    omPrcSetDestructor(0, func_801075EC_mgresultbattle);
+    D_80108F90_mgresultbattle.func = func_801075F4_mgresultbattle;
+    while (1) {
+        ((void (*)(omObjData *))D_80108F94_mgresultbattle)(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_801075EC_mgresultbattle(void) {
 }
@@ -240,21 +280,21 @@ void func_801075FC_mgresultbattle(void) {
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107610_mgresultbattle);
 
 void func_80107B5C_mgresultbattle(f32 x, f32 y, f32 z) {
-    omObjData *obj = D_80108F90_mgresultbattle;
+    omObjData *obj = D_80108F90_mgresultbattle.obj;
 
     Hu3DModelPosSet(obj->model[1], x, y, z);
     Hu3DModelPosSet(obj->model[3], x, y, z);
 }
 
 void func_80107BDC_mgresultbattle(f32 rotZ) {
-    omObjData *obj = D_80108F90_mgresultbattle;
+    omObjData *obj = D_80108F90_mgresultbattle.obj;
 
     Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, rotZ);
     Hu3DModelRotSet(obj->model[3], 0.0f, 0.0f, rotZ);
 }
 
 void func_80107C44_mgresultbattle(void) {
-    omObjData *obj = D_80108F90_mgresultbattle;
+    omObjData *obj = D_80108F90_mgresultbattle.obj;
 
     func_8001C258_main(obj->model[1], 4, 0);
     func_8001C258_main(obj->model[2], 4, 0);
@@ -262,7 +302,7 @@ void func_80107C44_mgresultbattle(void) {
 }
 
 void func_80107CA4_mgresultbattle(void) {
-    omObjData *obj = D_80108F90_mgresultbattle;
+    omObjData *obj = D_80108F90_mgresultbattle.obj;
 
     func_8001C258_main(obj->model[1], 4, 4);
     func_8001C258_main(obj->model[2], 4, 4);
