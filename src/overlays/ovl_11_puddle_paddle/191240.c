@@ -898,7 +898,21 @@ f32 func_8011059C_puddle_paddle(f32 t, f32 p0, f32 p1, f32 p2) {
     return (1.0f - t) * (1.0f - t) * p0 + 2.0f * (1.0f - t) * t * p1 + t * t * p2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110608_puddle_paddle);
+void func_80110608_puddle_paddle(s16 *out, s16 n) {
+    s16 temp;
+    s16 i;
+
+    for (i = 0; i < n; i++) {
+        out[i] = i;
+    }
+    for (i = n - 1; i >= 0; i--) {
+        s16 rand = rand16() % (i + 1);
+
+        temp = out[i];
+        out[i] = out[rand];
+        out[rand] = temp;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110714_puddle_paddle);
 
