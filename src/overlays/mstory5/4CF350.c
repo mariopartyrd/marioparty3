@@ -1132,7 +1132,55 @@ void func_8010ABC4_mstory5(s32 arg0) {
     func_8010E3F0_mstory5(arg0, D_801151F0_mstory5[0].obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010ABE4_mstory5);
+extern struct {
+    omObjData *obj;
+    void (*func)();
+    s32 unk8;
+    s32 unkC;
+} D_80115220_mstory5;
+extern Vec D_80115310_mstory5;
+extern Vec D_80114918_mstory5;
+extern s16 D_80115364_mstory5;
+void func_8010AE0C_mstory5();
+void func_8010AE14_mstory5();
+
+void func_8010ABE4_mstory5(void) {
+    omObjData *obj;
+
+    obj = omAddObj(0x14, 4, 8, -1, NULL);
+    D_80115220_mstory5.obj = obj;
+    D_80115220_mstory5.unk8 = 0;
+    D_80115220_mstory5.unkC = 0;
+    if (func_80106B30_mstory5(0) == 0) {
+        obj->model[1] = func_8000B108_main(0x200A0, 0x2B9);
+        obj->model[2] = Hu3DModelLink(D_80115364_mstory5);
+        func_8000B460_main(obj, 0, 0x20000);
+        func_8000B460_main(obj, 1, 0x1D003C);
+        func_8000B460_main(obj, 2, 0x1D003D);
+    } else {
+        obj->model[1] = func_8000B108_main(0x300A0, 0x2B9);
+        obj->model[2] = Hu3DModelLink(D_80115364_mstory5);
+        func_8000B460_main(obj, 0, 0x30000);
+        func_8000B460_main(obj, 1, 0x1D0046);
+        func_8000B460_main(obj, 2, 0x1D0047);
+    }
+    func_8001C5B4_main(obj->model[1], obj->motion[1]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 340.0f, 0.0f);
+    D_80115310_mstory5 = D_80114918_mstory5;
+    Hu3DModelPosSet(obj->model[1], D_80115310_mstory5.x, D_80115310_mstory5.y, D_80115310_mstory5.z);
+    Hu3DModelPosSet(obj->model[2], D_80115310_mstory5.x, -5.0f, D_80115310_mstory5.z);
+    omPrcSetDestructor(0, func_8010AE0C_mstory5);
+    D_80115220_mstory5.func = func_8010AE14_mstory5;
+    while (1) {
+        D_80115220_mstory5.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010AE0C_mstory5(void) {
 }
