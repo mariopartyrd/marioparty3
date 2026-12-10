@@ -1,4 +1,6 @@
 #include "common.h"
+extern s16 D_8011CA78_mstory2;
+extern s16 D_8011CA7A_mstory2;
 
 typedef struct SplinePath {
     s16 n;
@@ -925,7 +927,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011AC10_mstory2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011AD8C_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011B080_mstory2);
+void func_8011B080_mstory2(void) {
+    func_80106D58_mstory2(D_8011C920_mstory2[12].obj->model[1], D_8011CA7A_mstory2, D_8011CA78_mstory2);
+    HuPrcSleep(20);
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[2]].unk02, 0, 10, 2);
+    func_801060A4_mstory2();
+    func_801060F8_mstory2(0x5A82);
+    func_801060D4_mstory2();
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[0]].unk02, 0, 10, 2);
+    HuPrcSleep(30);
+    func_80105EA4_mstory2();
+    D_8011C920_mstory2[13].func = func_8011AB7C_mstory2;
+    D_8011C920_mstory2[12].func = func_8011AB7C_mstory2;
+    D_8011C920_mstory2[14].func = func_8011AB7C_mstory2;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C5DC_mstory2);
 
