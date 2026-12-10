@@ -1,4 +1,6 @@
 #include "common.h"
+void func_80116B6C_mstory2();
+
 extern s16 D_8011CA78_mstory2;
 extern s16 D_8011CA7A_mstory2;
 
@@ -689,7 +691,20 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C588_mstory2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C594_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_801188B0_mstory2);
+void func_801188B0_mstory2(omObjData *obj) {
+    s16 model = obj->model[1];
+
+    HuPrcSleep(20);
+    func_8001C258_main(obj->model[3], 0x4000, 0x4000);
+    func_8001EF6C_main(obj->model[3], obj->model[1], "item_hook");
+    func_8001C258_main(obj->model[3], 4, 0);
+    func_8001C624_main(model, HmfModelData[obj->motion[3]].unk02, 0, 10, 0);
+    func_801072AC_mstory2(model);
+    func_8001C624_main(model, HmfModelData[obj->motion[4]].unk02, 0, 10, 0);
+    func_801072AC_mstory2(model);
+    D_8011C920_mstory2[0].func = func_80116B6C_mstory2;
+    D_8011C920_mstory2[0].state = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_801189CC_mstory2);
 
