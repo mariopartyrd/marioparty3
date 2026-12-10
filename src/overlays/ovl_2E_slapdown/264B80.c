@@ -572,7 +572,10 @@ void func_80108340_slapdown(void) {
     D_8010AAB0_slapdown[1].obj = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108380_slapdown);
+void func_80108380_slapdown(omObjData *obj, s16 index) {
+    func_80033354_main(D_8010AA38_slapdown[obj->work[0]]);
+    D_8010AA38_slapdown[obj->work[0]] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010AA78_slapdown[index], 0, D_8010A984_slapdown);
+}
 
 void func_80108420_slapdown(void) {
     s16 i;
