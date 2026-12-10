@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct SplinePath {
     s16 n;
     s16 flags;
@@ -700,7 +701,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80119234_mstory2);
 void func_80119720_mstory2(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80119728_mstory2);
+void func_801073A4_mstory2(omObjData *obj, f32 height, s32 time);
+void func_80118C34_mstory2(void);
+
+void func_80119728_mstory2(omObjData *obj) {
+    D_8011C920_mstory2[1].unkC = 1;
+    D_8011C920_mstory2[1].unk10 = 31;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_801073A4_mstory2(obj, 4.5f, 15);
+    D_8011C920_mstory2[1].unkC = 0;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    D_8011C920_mstory2[1].func = func_80116B6C_mstory2;
+    D_8011C920_mstory2[0].func = func_80118C34_mstory2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80119818_mstory2);
 
