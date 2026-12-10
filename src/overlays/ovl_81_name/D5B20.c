@@ -456,7 +456,36 @@ s32 func_800EFBE8_name_81(s32 arg0) {
     return GwPlayer[arg0].star * 1000 + GwPlayer[arg0].coin;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFC28_name_81);
+void func_800EFC28_name_81(void) {
+    s32 i;
+
+    HuPrcSleep(2);
+    for (i = 0; i < 2; i++) {
+        if (!(GwPlayer[i].stat & 1)) {
+            break;
+        }
+    }
+
+    if (i == 2) {
+        HuPrcSleep(30);
+        return;
+    }
+
+    while (1) {
+        for (i = 0; i < 2; i++) {
+            if (!(GwPlayer[i].stat & 1) &&
+                (D_800D5558_main[GwPlayer[i].pad] & (A_BUTTON | B_BUTTON))) {
+                break;
+            }
+        }
+
+        if (i == 2) {
+            HuPrcVSleep();
+        } else {
+            break;
+        }
+    }
+}
 
 void func_800EFD24_name_81(void) {
     s32 i;
