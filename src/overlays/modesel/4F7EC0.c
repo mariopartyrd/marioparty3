@@ -1,4 +1,5 @@
 #include "common.h"
+void func_80109290_modesel(omObjData *);
 
 extern s32 D_80110C10_modesel;
 extern s16 D_8010FE10_modesel[];
@@ -145,7 +146,15 @@ void func_8010B824_modesel(s32);
 void func_80107CEC_modesel(void);
 extern Process *D_80110BDC_modesel;
 
-extern omObjData *D_80110C38_modesel;
+typedef struct ModeselCam {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec target;
+    /* 0x24 */ Vec up;
+} ModeselCam;
+extern ModeselCam D_80110C38_modesel;
 
 void func_8010AC3C_modesel(omObjData *);
 void func_8010ACA8_modesel(omObjData *);
@@ -1119,7 +1128,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80109188_modesel);
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80109290_modesel);
 
 void func_80109408_modesel(void) {
-    omObjData **slot = &D_80110C38_modesel;
+    omObjData **slot = &D_80110C38_modesel.obj;
 
     if (*slot != NULL) {
         omDelObj(*slot);
@@ -1127,7 +1136,12 @@ void func_80109408_modesel(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80109444_modesel);
+void func_80109444_modesel(void) {
+    D_80110C38_modesel.obj = omAddObj(6, 0, 0, -1, func_80109290_modesel);
+    D_80110C38_modesel.unk4 = 0;
+    func_801089DC_modesel(&D_80110C38_modesel.pos, &D_80110C38_modesel.target, &D_80110C38_modesel.up);
+    D_80110C38_modesel.unk8 = 1;
+}
 
 f32 func_801094A8_modesel(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     return -(atan2df(arg3 - arg1, arg2 - arg0) - 90.0f);
