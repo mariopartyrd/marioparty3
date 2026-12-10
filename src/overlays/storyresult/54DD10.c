@@ -61,7 +61,7 @@ extern u8 D_8010AAEC_storyresult[][3];
 extern StoryResultWinDef D_8010AB04_storyresult[];
 extern s16 D_800D6B62_main;
 
-void func_801085E8_storyresult(s16, s16, s16, s32, s16, s16);
+void func_801085E8_storyresult(s16, s16, s16, s16, s16, s16);
 void func_80108D34_storyresult(s16, StoryResultWork *);
 s16 func_8010A370_storyresult(s16);
 void func_8005BF70_main(s16, s16);
@@ -213,7 +213,16 @@ Process *func_8010832C_storyresult(s16 *handle, s16 id) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801083A4_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801085E8_storyresult);
+void func_801085E8_storyresult(s16 group, s16 index, s16 spr, s16 prio, s16 x, s16 y) {
+    func_80055458_main(group, index, 0x100);
+    HuSprAttrReset(group, index, 0xFFFF);
+    HuSprAttrSet(group, index, 0x9000);
+    HuSprScaleSet(group, index, 1.0f, 1.0f);
+    func_800550F4_main(group, index, 0);
+    func_80055024_main(group, index, spr, 0);
+    HuSprPriSet(group, index, prio);
+    func_80054904_main(group, index, x, y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801086E4_storyresult);
 
