@@ -505,7 +505,44 @@ void func_80106DA0_mstory4(omObjData *arg0, Vec *arg1, s32 arg2) {
     func_80106DBC_mstory4(arg0, arg1, arg2, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80106DBC_mstory4);
+void func_80106DBC_mstory4(omObjData *obj, Vec *dest, s32 frames, s32 turn) {
+    Vec start;
+    Vec diff;
+    Vec step;
+    Vec cur;
+    s16 model;
+    f32 t;
+
+    model = obj->model[1];
+    start.x = HmfModelData[model].pos.x;
+    start.y = HmfModelData[model].pos.y;
+    start.z = HmfModelData[model].pos.z;
+    diff.x = dest->x - start.x;
+    diff.y = dest->y - start.y;
+    diff.z = dest->z - start.z;
+    if (turn != 0) {
+        Hu3DModelRotSet(model, 0.0f, -(atan2df(diff.z, diff.x) - 90.0f), 0.0f);
+    }
+    t = frames;
+    step.x = diff.x / t;
+    step.y = diff.y / t;
+    step.z = diff.z / t;
+    for (t = 0.0f; t < frames; t += 1.0f) {
+        cur.x = t * step.x + start.x;
+        cur.y = t * step.y + start.y;
+        cur.z = t * step.z + start.z;
+        Hu3DModelPosSet(model, cur.x, cur.y, cur.z);
+        if (obj->model[2] >= 0) {
+            Hu3DModelPosSet(obj->model[2], cur.x, -5.0f, cur.z);
+        }
+        HuPrcVSleep();
+    }
+    Hu3DModelPosSet(model, dest->x, dest->y, dest->z);
+    if (obj->model[2] >= 0) {
+        Hu3DModelPosSet(obj->model[2], dest->x, -5.0f, dest->z);
+    }
+    HuPrcVSleep();
+}
 
 void func_80106FF0_mstory4(omObjData *arg0, Vec *arg1, s32 arg2) {
     func_8010700C_mstory4(arg0, arg1, arg2, 1);
