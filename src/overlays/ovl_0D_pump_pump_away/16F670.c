@@ -752,7 +752,17 @@ void func_80110290_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801102E4_pump_pump_away);
+void func_801102E4_pump_pump_away(omObjData *obj) {
+    if (D_801116FC_pump_pump_away != 0) {
+        func_8003F578_main((D_801116FC_pump_pump_away-- + 28) / 30);
+    } else {
+        func_8003F5C0_main();
+        D_801116FC_pump_pump_away = 90;
+        obj->func = func_80110290_pump_pump_away;
+        D_801116F8_pump_pump_away = 1;
+        D_800D6A58_main = 1;
+    }
+}
 
 void func_8011038C_pump_pump_away(omObjData *obj) {
     GMesCreate(0x1A, 0xA, 0xA0, 0x1C);
