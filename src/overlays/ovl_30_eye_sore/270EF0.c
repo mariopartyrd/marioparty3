@@ -1,4 +1,11 @@
 #include "common.h"
+typedef struct EyeSoreSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} EyeSoreSlot; // sizeof 0x84
+void func_80108330_eye_sore(omObjData *);
+extern EyeSoreSlot D_8010B204_eye_sore[];
+
 void func_8010A984_eye_sore(void);
 extern s16 D_800EBE28_minigame;
 extern s16 D_800EC1B8_minigame;
@@ -207,7 +214,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80107CBC_ey
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80108330_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80108AAC_eye_sore);
+void func_80108AAC_eye_sore(void) {
+    u16 type = 0;
+    s8 i;
+    omObjData *obj;
+    EyeSoreSlot *slot;
+
+    for (i = 0; i < 4; i++) {
+        switch (i) {
+            case 0:
+                type = 0;
+                break;
+            case 1:
+                type = 1;
+                break;
+            case 2:
+                type = 2;
+                break;
+            case 3:
+                type = 3;
+                break;
+        }
+        slot = &D_8010B204_eye_sore[i];
+        obj = omAddObj(600, 7, 12, -1, func_80108330_eye_sore);
+        obj->work[0] = type;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80108BBC_eye_sore);
 
