@@ -700,7 +700,16 @@ void func_80110B90_opening(void) {
     D_80117338_opening = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110B9C_opening);
+void func_80110B9C_opening(void) {
+    s32 *cam = &D_80117338_opening;
+
+    if (*cam != 0) {
+        CameraViewportSet(0, &D_80114BB8_opening, &D_80114BC4_opening);
+        MBCameraOffsetSet(0, 0);
+        omDelObj((omObjData *)*cam);
+    }
+    D_80117338_opening = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110C04_opening);
 
