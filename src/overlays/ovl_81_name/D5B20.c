@@ -68,6 +68,7 @@ extern u16 D_800D5558_main[];
 
 extern u8 D_80101254_name_81[][3];
 extern s32 D_80101250_name_81;
+UnkBoard8 *func_800F08BC_name_81(void);
 
 extern s32 D_801012AC_name_81[];
 extern s32 D_801012B4_name_81[];
@@ -692,7 +693,61 @@ void func_800F0708_name_81(UnkBoard8 *arg0, s16 arg1, s16 arg2, s16 arg3, u16 ar
     DataClose(temp_s5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F08BC_name_81);
+extern s32 D_80101230_name_81[];
+
+UnkBoard8 *func_800F08BC_name_81(void) {
+    UnkBoard8 *board = (UnkBoard8 *)func_800F4528_name_81(0x10, 0);
+    void *data;
+
+    if (GwSystem.playMode & 4) {
+        data = DataRead(0x13008B);
+        D_80101250_name_81 = 2;
+    } else if (GwSystem.total_turns == 20) {
+        D_80101250_name_81 = 0;
+        data = DataRead(0x130084);
+    } else {
+        D_80101250_name_81 = 1;
+        data = DataRead(0x130086);
+    }
+    board->model[0] = func_80055810_main(data);
+    func_80055024_main(board->spriteGroup, 0, board->model[0], 0);
+    HuSprPriSet(board->spriteGroup, 0, 7);
+    HuSprAttrSet(board->spriteGroup, 0, 0x1000);
+    func_80054904_main(board->spriteGroup, 0, 0xA0, 0x73);
+    func_80055420_main(board->spriteGroup, 0, D_80101254_name_81[D_80101250_name_81][0], D_80101254_name_81[D_80101250_name_81][1], D_80101254_name_81[D_80101250_name_81][2]);
+    DataClose(data);
+    if (GwSystem.total_turns == 20) {
+        data = DataRead(0x130088);
+    } else {
+        data = DataRead(0x130089);
+    }
+    board->model[1] = func_80055810_main(data);
+    func_80055024_main(board->spriteGroup, 1, board->model[1], 0);
+    HuSprPriSet(board->spriteGroup, 1, 7);
+    HuSprAttrSet(board->spriteGroup, 1, 0x1000);
+    func_80054904_main(board->spriteGroup, 1, 0xA0, 0x90);
+    func_80055420_main(board->spriteGroup, 1, D_80101254_name_81[D_80101250_name_81][0], D_80101254_name_81[D_80101250_name_81][1], D_80101254_name_81[D_80101250_name_81][2]);
+    DataClose(data);
+    if (GwSystem.total_turns == 20) {
+        func_800F0708_name_81(board, 2, 20, 0xCB, 0x90);
+        func_800F0708_name_81(board, 4, GwSystem.current_turn, 0xA1, 0x90);
+    }
+    data = DataRead(0x130083);
+    board->model[6] = func_80055810_main(data);
+    func_80055024_main(board->spriteGroup, 6, board->model[6], 0);
+    HuSprPriSet(board->spriteGroup, 6, 7);
+    HuSprAttrSet(board->spriteGroup, 6, 0x1000);
+    func_80054904_main(board->spriteGroup, 6, 0xA0, 0x3C);
+    DataClose(data);
+    data = DataRead(D_80101230_name_81[GwSystem.current_board_index]);
+    board->model[7] = func_80055810_main(data);
+    func_80055024_main(board->spriteGroup, 7, board->model[7], 0);
+    HuSprPriSet(board->spriteGroup, 7, 6);
+    HuSprAttrSet(board->spriteGroup, 7, 0x1000);
+    func_80054904_main(board->spriteGroup, 7, 0xA0, 0x22);
+    DataClose(data);
+    return board;
+}
 
 void func_800F0C30_name_81(UnkBoard4 *arg0) {
     func_800F4584_name_81(arg0);
