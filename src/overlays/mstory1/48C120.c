@@ -916,6 +916,29 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48C120", D_8011505C_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_8010BB08_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_8010BBEC_mstory1);
+typedef struct StorySound {
+    /* 0x00 */ s32 active;
+    /* 0x04 */ char unk04[6];
+    /* 0x0A */ s16 seNo;
+    /* 0x0C */ char unk0C[0xC];
+} StorySound; // sizeof 0x18
+extern StorySound D_801158FC_mstory1[];
+
+void func_8010BBEC_mstory1(s32 index) {
+    if (D_801158FC_mstory1[index].active == 1) {
+        D_801158FC_mstory1[index].active = 0;
+        switch (index) {
+            case 0:
+            case 2:
+                HuAudFXStop(D_801158FC_mstory1[index].seNo);
+                break;
+            case 1:
+            case 3:
+            case 4:
+            case 5:
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_8010BC68_mstory1);
