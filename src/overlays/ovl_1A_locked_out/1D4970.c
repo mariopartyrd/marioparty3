@@ -1,5 +1,6 @@
 #include "common.h"
 #include "overlays/minigame.h"
+
 extern s32 D_8010A164_locked_out;
 extern s16 D_8010A166_locked_out;
 extern u16 D_8010A168_locked_out;
@@ -135,7 +136,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106040_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106134_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106424_locked_out);
+typedef struct LockedOutWork {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05[0xAF];
+} LockedOutWork; // sizeof 0xB4
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
+
+void func_80106424_locked_out(omObjData *obj) {
+    LockedOutWork *work = HuMemAllocTag(sizeof(LockedOutWork), 0x7918);
+
+    obj->data = work;
+    memset(work, 0, sizeof(LockedOutWork));
+    work->unk03 = 1;
+    work->unk04 = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.5f);
+    func_800E1310_minigame(obj, 10.0f);
+    func_800E139C_minigame(obj, 0, -600.0f, -615.0f, 600.0f, 665.0f);
+    obj->func = NULL;
+}
 
 #define LO_PLAYER(i) ((LockedOutPlayer *)((func_800E1BA8_minigame_ObjData *)D_800EC598_minigame[i]->data)->unk158)
 
