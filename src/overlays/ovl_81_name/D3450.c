@@ -299,7 +299,26 @@ Process *func_800EBF2C_name_81(Vec *arg0, Vec *arg1, Vec *outVec, s32 interpolat
     return interpolationProcess;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBFE0_name_81);
+void func_800EBFE0_name_81(s16 arg0, s32 arg1) {
+    Vec sp10;
+    Vec sp20;
+    Vec sp30;
+    GW_PLAYER *player;
+    Process *proc;
+
+    player = MBDGetPlayerStruct(arg0);
+    func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->clink, player->cidx), &sp10);
+    func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), &sp20);
+    if (!(player->rev & 4)) {
+        func_800EB708_name_81(&sp10, &sp20, &sp30);
+    } else {
+        func_800EB708_name_81(&sp20, &sp10, &sp30);
+    }
+    func_800EBC60_name_81(&player->player_obj->rot, &sp30, &player->player_obj->rot, arg1);
+    proc = func_800EBF2C_name_81(&sp10, &sp20, &player->player_obj->coords, arg1);
+    HuPrcChildLink(HuPrcCurrentGet(), proc);
+    HuPrcChildWait();
+}
 
 void func_800EC114_name_81(void) {
 }
