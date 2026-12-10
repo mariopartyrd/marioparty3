@@ -1,4 +1,13 @@
 #include "common.h"
+void func_800E5EA0_minigame(void *);
+void func_8010B46C_crazy_cogs(omObjData *obj);
+void func_8010B570_crazy_cogs(void);
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s32 D_8010B830_crazy_cogs;
+extern s16 D_8010B97C_crazy_cogs;
+
 void func_8010694C_crazy_cogs(omObjData *);
 
 void func_801067AC_crazy_cogs(omObjData *);
@@ -427,6 +436,26 @@ void func_8010B568_crazy_cogs(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010B570_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010B6E0_crazy_cogs);
+void func_8010B6E0_crazy_cogs(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x20);
+    omInitObjMan(0x32, 0);
+    func_8004A208_main();
+    func_8010B570_crazy_cogs();
+    HmfLightMaxSet(1);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, 0.0f, 90.0f, 560.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, 0.0f, 90.0f, 560.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(&D_8010B97C_crazy_cogs, 0);
+    func_80045010_main(&D_8010B97C_crazy_cogs, 1);
+    omAddObj(0x7D0, 0, 0, -1, func_8010B46C_crazy_cogs);
+    omAddObj(0x7D0, 0, 0, -1, func_8010B09C_crazy_cogs);
+    func_80105A3C_crazy_cogs();
+    func_800E5EA0_minigame(&D_8010B830_crazy_cogs);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", D_8010B97C_crazy_cogs);
