@@ -1,4 +1,7 @@
 #include "common.h"
+extern s16 D_80115A1E_mstory1;
+extern s16 D_80115A22_mstory1;
+void func_80109478_mstory1(void);
 
 typedef struct SplinePath {
     s16 n;
@@ -1037,7 +1040,37 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48C120", D_80114F00_mstory1);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48C120", D_80114F0C_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80109C28_mstory1);
+void func_80109C28_mstory1(omObjData *obj) {
+    static const Vec D_80114F24_mstory1 = { 200.0f, 0.0f, 1200.0f };
+
+    HuPrcSleep(10);
+    if (func_80106AFC_mstory1(4) == 0) {
+        CharFXPlay(0x26B, 4);
+    } else {
+        CharFXPlay(0x26B, 1);
+    }
+    HuPrcSleep(20);
+    if (func_80106AFC_mstory1(4) == 0) {
+        func_801068B0_mstory1(D_801158F0_mstory1[1].obj->model[1], D_80115A28_mstory1, D_80115A22_mstory1);
+        func_801069EC_mstory1();
+        func_80106A40_mstory1(0x5A14);
+        func_80106A1C_mstory1();
+        func_801068B0_mstory1(D_801158F0_mstory1[1].obj->model[1], D_80115A28_mstory1, D_80115A1E_mstory1);
+    }
+    D_801158F0_mstory1[1].func = func_80109478_mstory1;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 10, 2);
+    if (func_80106AFC_mstory1(4) == 0) {
+        CharFXPlay(0x286, 4);
+    } else {
+        CharFXPlay(0x286, 1);
+    }
+    func_8010BB08_mstory1(2, 40);
+    func_80106B14_mstory1(obj, (Vec *)&D_80114F24_mstory1, 40);
+    func_8010BBEC_mstory1(2);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    D_801158F0_mstory1[2].func = func_801081D8_mstory1;
+}
 
 extern struct {
     omObjData *obj;
