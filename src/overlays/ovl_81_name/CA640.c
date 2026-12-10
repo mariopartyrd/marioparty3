@@ -49,6 +49,12 @@ extern s16 D_80102CBE_name_81[2];
 extern s32 D_80102CC4_name_81;
 void func_800E2978_name_81(omObjData *);
 
+typedef struct SomeStruct2 {
+    u16 unk_00[8];
+} SomeStruct2;
+extern SomeStruct2 D_80102484_name_81;
+void func_800E2AD0_name_81(omObjData *arg0);
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102450_name_81);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102458_name_81);
@@ -125,7 +131,37 @@ void func_800E31A0_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E3400_name_81);
+void func_800E3400_name_81(s32 arg0) {
+    omObjData *temp_v0_2;
+    void *temp_v0;
+    SomeStruct2 sp18 = D_80102484_name_81;
+
+    D_80102CA8_name_81 = HuSprGrpCreate(1U, 0);
+    temp_v0 = DataRead(sp18.unk_00[GwPlayer[arg0].chr] | 0x130000);
+    D_80102CAA_name_81[0] = func_80055810_main(temp_v0);
+    DataClose(temp_v0);
+    func_80055024_main(D_80102CA8_name_81, 0, D_80102CAA_name_81[0], 0);
+    HuSprPriSet(D_80102CA8_name_81, 0, 0x10);
+    HuSprAttrSet(D_80102CA8_name_81, 0, 0x1000);
+    func_80054904_main(D_80102CA8_name_81, 0, 0xA0, 0x78);
+    temp_v0_2 = omAddObj(-0x8000, 0U, 0U, -1, func_800E2AD0_name_81);
+    D_80102CB0_name_81 = temp_v0_2;
+
+    temp_v0_2->scale.x = 0;
+    temp_v0_2->rot.x = 180.0f;
+    temp_v0_2->rot.y = 150.0f;
+    temp_v0_2->work[2] = 30;
+    temp_v0_2->work[0] = 0;
+    temp_v0_2->work[1] = 12;
+
+    if (D_80102CB4_name_81 != 0) {
+        temp_v0_2->work[1] = 24;
+    }
+    temp_v0_2->work[3] = arg0;
+    if (arg0 >= 2) {
+        temp_v0_2->work[3] = 4;
+    }
+}
 
 s32 func_800E35C4_name_81(void) {
     return D_80102CA6_name_81 & 4;
