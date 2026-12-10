@@ -1,4 +1,8 @@
 #include "common.h"
+void func_801065F0_crazy_cogs(omObjData *);
+extern f32 D_8010B9A8_crazy_cogs;
+extern f32 D_8010DE14_crazy_cogs;
+
 typedef struct crazy_cogsHostWork {
     /* 0x00 */ char unk00[3];
     /* 0x03 */ u8 unk03;
@@ -251,7 +255,18 @@ void func_8010654C_crazy_cogs(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801065F0_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80106688_crazy_cogs);
+void func_80106688_crazy_cogs(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x260002, 0xB9);
+    obj->model[1] = func_8000B108_main(0x260005, 0xB9);
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    obj->func = func_801065F0_crazy_cogs;
+    D_8010B9A8_crazy_cogs = 4.4f;
+    D_8010DE14_crazy_cogs = 6.6000004f;
+}
 
 void func_80106770_crazy_cogs(void) {
     D_8010BA74_crazy_cogs = omAddObj(1000, 2, 0, -1, func_80106688_crazy_cogs);
