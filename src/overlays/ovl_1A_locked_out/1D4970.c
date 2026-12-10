@@ -100,7 +100,43 @@ extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
 void func_801071D8_locked_out(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801059A0_locked_out);
+extern u8 D_800EBEB0_minigame[];
+extern D_80111B50_vine_with_me_Struct D_8010A588_locked_out;
+s32 func_8000B638_main(void);
+void func_80021BE0_main(void *, s32);
+void func_800E1804_minigame(void);
+void func_80105B38_locked_out(omObjData *obj);
+void func_80106040_locked_out(void);
+void func_8010713C_locked_out(void);
+
+void func_801059A0_locked_out(void) {
+    omObjData *obj;
+    u8 cam;
+
+    Hu3DAnimInit(2);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    omInitObjMan(0x20, 0);
+    func_8004A208_main();
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutView);
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 45.0f, 80.0f, 8000.0f);
+    func_800E1804_minigame();
+    func_80105B38_locked_out(obj);
+    func_80106040_locked_out();
+    memset(&D_8010A588_locked_out, 0, 0x28);
+    D_8010A588_locked_out.unk01 = 4;
+    func_800E5EA0_minigame(&D_8010A588_locked_out);
+    func_8010713C_locked_out();
+    D_8010A676_locked_out = 9;
+    D_8010A678_locked_out = 0;
+    func_80109110_locked_out();
+    func_8001F38C_main(0, 0, 0);
+    WipeCreateIn(0xFF, 0x10);
+}
 
 void func_80105B38_locked_out(omObjData *obj) {
     HuCamera *camera;
