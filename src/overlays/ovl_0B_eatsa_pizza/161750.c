@@ -1,5 +1,10 @@
 #include "common.h"
 #include "overlays/minigame.h"
+extern s16 D_800EBE28_minigame;
+extern omObjData *D_800EC1C0_minigame[];
+void func_800E1490_minigame(s32);
+void func_80108470_eatsa_pizza(omObjData *);
+void func_801084F8_eatsa_pizza(omObjData *);
 
 extern u32 D_80109148_eatsa_pizza;
 
@@ -334,7 +339,13 @@ void func_801083A8_eatsa_pizza(omObjData *arg0, func_800E1BA8_minigame_ObjData *
     *arg2 = temp_data->unk158;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801083BC_eatsa_pizza);
+void func_801083BC_eatsa_pizza(void) {
+    D_800EBE28_minigame = 0;
+    func_800E1490_minigame(0);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 1, 0, -1, func_80108470_eatsa_pizza);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 1, 0, -1, func_801084F8_eatsa_pizza);
+    D_80109350_eatsa_pizza = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108470_eatsa_pizza);
 
