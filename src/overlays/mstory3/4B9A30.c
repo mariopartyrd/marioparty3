@@ -990,7 +990,14 @@ void func_801130A4_mstory3(omObjData *obj) {
     D_80115D18_mstory3 = (void *)func_8010D774_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8011315C_mstory3);
+extern Vec D_80115B48_mstory3;
+
+void func_8011315C_mstory3(omObjData *obj) {
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_80106DC4_mstory3(obj, &D_80115B48_mstory3, 30);
+    func_8001C624_main(D_80115CB0_mstory3[5].obj->model[1], HmfModelData[D_80115CB0_mstory3[5].obj->motion[2]].unk02, 0, 10, 2);
+    D_80115D18_mstory3 = (void *)func_8010D774_mstory3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8011322C_mstory3);
 
