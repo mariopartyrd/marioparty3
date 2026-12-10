@@ -1,4 +1,8 @@
 #include "common.h"
+extern s16 D_8010DC22_inst;
+extern s16 D_8010DC28_inst;
+void func_80108808_inst(omObjData *obj);
+void func_80108A18_inst(s16 model, s16 index, s16 motion);
 
 void func_8010B124_inst(void);
 void func_80107F98_inst(void);
@@ -428,7 +432,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_8010815C_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80108350_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_8010872C_inst);
+void func_8010872C_inst(omObjData *obj) {
+    obj->trans.x = -86.0f;
+    obj->trans.y = -148.0f;
+    obj->trans.z = 253.0f;
+    obj->rot.x = -20.0f;
+    obj->rot.y = 15.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C5B4_main(obj->model[0], obj->motion[1]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    func_80108A18_inst(obj->model[0], D_8010DC28_inst, D_8010DC22_inst);
+    D_8010DDE4_inst = func_80108808_inst;
+}
 
 void func_80108808_inst(omObjData *obj) {
     if (++D_8010D520_inst >= 100) {
