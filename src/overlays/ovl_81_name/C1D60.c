@@ -217,7 +217,38 @@ void func_800DB38C_name_81(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB3E0_name_81);
+s32 func_800DB3E0_name_81(s32 arg0) {
+    s32 count = 0;
+    UnkDiceRelated *entry = &D_800CDBD0_main[arg0];
+    s32 i;
+
+    for (i = 0; i < DICE_TOTAL; i++) {
+        if (entry->sprites[i] != -1) {
+            count++;
+            HuSprGrpKill(entry->sprites[i]);
+            entry->sprites[i] = -1;
+        }
+    }
+
+    if (entry->unk_14 != -1) {
+        if (entry->unk_0C != 0) {
+            entry->unk_0C--;
+            if (entry->unk_0C == 0) {
+                HuSprKill(entry->unk_14);
+                entry->unk_14 = -1;
+            }
+        }
+        count++;
+    }
+
+    if (entry->omObj != NULL) {
+        omDelObj(entry->omObj);
+        entry->omObj = NULL;
+        count++;
+    }
+
+    return count;
+}
 
 void func_800DB4DC_name_81(s32 player) {
     UnkDiceRelated *dice = &D_800CDBD0_main[player];
