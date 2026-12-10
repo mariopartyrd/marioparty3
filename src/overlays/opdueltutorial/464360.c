@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../ovl_81_name/ovl_81.h"
+
 extern Vec D_80108938_opdueltutorial;
 extern Vec D_80108968_opdueltutorial;
 extern Vec D_801089A4_opdueltutorial[2];
@@ -92,7 +93,48 @@ extern u16 D_800D530C_main;
 
 extern Object *D_80108C1C_opdueltutorial;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801059A0_opdueltutorial);
+extern u32 D_80108A64_opdueltutorial[];
+extern s32 *D_80108B24_opdueltutorial[];
+extern s8 D_80108C10_opdueltutorial;
+void func_80108774_opdueltutorial(void);
+void func_80108810_opdueltutorial(omObjData *obj);
+void func_80108854_opdueltutorial(void);
+void func_801088C4_opdueltutorial(void);
+
+void func_801059A0_opdueltutorial(void) {
+    GW_PLAYER *player;
+    s32 i;
+    s32 j;
+
+    D_80108C10_opdueltutorial = GwSystem.current_board_index = 6;
+    omInitObjMan(0x32, 0x14);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(2, 0xC8, 0xC8, 0xC8);
+    func_801088C4_opdueltutorial();
+    func_80108854_opdueltutorial();
+    func_800D87DC_name_81(700.0f);
+    func_800D85A8_name_81(1.6f);
+    func_8005A6B0_main();
+    omAddPrcObj(func_80108774_opdueltutorial, 0x300, 0x2000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_80108810_opdueltutorial);
+
+    for (j = 0; j < 2; j++) {
+        player = MBDGetPlayerStruct(j);
+        player->stats.prize.gamblePrize = -1;
+        player->stats.prize.duelNo = -1;
+    }
+
+    for (i = 1; i < 8; i++) {
+        for (j = 0; j < D_80108A64_opdueltutorial[0]; j++) {
+            D_80108B24_opdueltutorial[i][j + 1] = func_80017BB8_main(i, D_80108A64_opdueltutorial[j + 1]);
+        }
+    }
+    GwPlayer[0].stat = 1;
+    GwPlayer[1].stat = 1;
+    GwPlayer[0].chr = 0;
+    GwPlayer[1].chr = 1;
+    func_8004A208_main();
+}
 
 s16 func_80105B54_opdueltutorial(s32 arg0, s32 arg1) {
     s16 model = func_8000B108_main(arg0, arg1);
