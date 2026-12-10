@@ -1,4 +1,9 @@
 #include "common.h"
+void func_8010F2B8_snowball_summit(void);
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_8010F870_snowball_summit;
 
 extern s32 D_8010F880_snowball_summit;
 extern s32 D_8010F884_snowball_summit;
@@ -762,6 +767,24 @@ void func_8010F2B0_snowball_summit(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F2B8_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F42C_snowball_summit);
+void func_8010F42C_snowball_summit(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x32);
+    omInitObjMan(0x64, 0);
+    func_8004A208_main();
+    func_8010F2B8_snowball_summit();
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, -215.0f, 295.0f, 470.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -215.0f, 295.0f, 470.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(&D_8010F870_snowball_summit, 0);
+    func_80045010_main(&D_8010F870_snowball_summit, 1);
+    omAddObj(0x3E8, 0, 0, -1, func_8010F234_snowball_summit);
+    omAddObj(0x3E8, 0, 0, -1, func_8010CA18_snowball_summit);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", D_8010F870_snowball_summit);
