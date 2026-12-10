@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 SpaceData *MBDMasuGet(s16 spaceIdx);
 
 typedef struct UnkVecStruct2 {
@@ -351,7 +352,24 @@ Process *func_800EC36C_name_81(Vec *arg0, Vec *arg1, Vec *out, f32 speed) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC420_name_81);
+void func_800EC420_name_81(s16 arg0, f32 arg1) {
+    Vec sp10;
+    Vec sp20;
+    GW_PLAYER *player;
+    Process *proc;
+
+    player = MBDGetPlayerStruct(arg0);
+    func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->clink, player->cidx), &sp10);
+    func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), &sp20);
+    if (!(player->rev & 4)) {
+        func_800EB708_name_81(&sp10, &sp20, &player->player_obj->rot);
+    } else {
+        func_800EB708_name_81(&sp20, &sp10, &player->player_obj->rot);
+    }
+    proc = func_800EC1E4_name_81(&sp10, &sp20, &player->player_obj->coords, arg1);
+    HuPrcChildLink(HuPrcCurrentGet(), proc);
+    HuPrcChildWait();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC548_name_81);
 
