@@ -368,7 +368,22 @@ void func_8010C11C_puddle_paddle(s16 id) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C16C_puddle_paddle);
+void func_8010C16C_puddle_paddle(void) {
+    PuddlePaddleSprite *sprite;
+    s16 i;
+
+    sprite = D_80111664_puddle_paddle;
+    for (i = 0; i < 20; i++, sprite++) {
+        switch (sprite->active) {
+            case 2:
+                if (HuSprGet(sprite->sprite, 0)->unk_90 + 1 >= sprite->unk04) {
+                    HuSprAttrSet(sprite->sprite, 0, 0x8000);
+                    func_80054FF8_main(sprite->sprite, 0, 0);
+                }
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C214_puddle_paddle);
 
