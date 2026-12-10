@@ -50,6 +50,14 @@ Object *MBModelCreate(u8, u32 *);
 SpaceData *MBMasuGet(s16);
 void MBModelDispOff(Object *);
 
+typedef struct UnkMBGuideData {
+    Object *obj;
+    Process *unk_04;
+    s16 amount;
+    s16 spriteGroup;
+} UnkMBGuideData; // sizeof 0x0C
+void MBGuidePosSet(UnkMBGuideData *arg0, s16 arg1, s16 arg2);
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -249,7 +257,24 @@ void func_80107028_w10(W10WindowArgs *args, s32 mesNo) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801070B8_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010714C_w10);
+void func_8010714C_w10(UnkMBGuideData *arg0, s16 arg1) {
+    s32 i;
+    Object *obj;
+    s16 temp_s2;
+    s16 temp = arg0->spriteGroup;
+
+    obj = arg0->obj;
+    obj->velocity.y = 4.0f;
+    obj->velocity.z = -0.5f;
+    temp_s2 = (arg1 - temp) / 14;
+
+    for (i = 0; i < 14; i++) {
+        temp = arg0->spriteGroup;
+        MBGuidePosSet(arg0, (temp + temp_s2), 0);
+        HuPrcVSleep();
+    }
+    MBGuidePosSet(arg0, arg1, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107228_w10);
 
