@@ -221,7 +221,14 @@ f32 func_80106338_stacked_deck(f32 arg0, f32 *arg1, f32 arg2) {
     return arg0 + temp_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80106354_stacked_deck);
+extern s16 D_80111150_stacked_deck[];
+extern void *D_8010F708_stacked_deck[];
+extern char D_8010F42C_stacked_deck[];
+
+void func_80106354_stacked_deck(omObjData *obj, u8 anim) {
+    func_80033354_main(D_80111150_stacked_deck[obj->work[0]]);
+    D_80111150_stacked_deck[obj->work[0]] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010F708_stacked_deck[anim], 0, D_8010F42C_stacked_deck);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801063F4_stacked_deck);
 
