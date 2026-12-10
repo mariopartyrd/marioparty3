@@ -2230,7 +2230,21 @@ void func_8010E4EC_stacked_deck(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E590_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E650_stacked_deck);
+extern void *D_8010F708_stacked_deck[];
+extern s16 D_80111150_stacked_deck[];
+
+void func_8010E650_stacked_deck(omObjData *obj) {
+    s16 i;
+
+    for (i = 0; i < 6; i++) {
+        DataClose(D_8010F708_stacked_deck[i]);
+    }
+    for (i = 0; i < 12; i++) {
+        func_80033354_main(D_80111150_stacked_deck[i]);
+    }
+    osViBlack(0);
+    omOvlReturnEx(1);
+}
 
 void func_8010E6FC_stacked_deck(omObjData *obj) {
     if (WipeStatGet() == 0) {
