@@ -73,7 +73,7 @@ typedef struct PuddlePaddleF410Arg {
     /* 0x00 */ char unk00[5];
     /* 0x05 */ s8 index;
 } PuddlePaddleF410Arg;
-void func_8010BAA8_puddle_paddle(s8);
+void func_8010BAA8_puddle_paddle();
 
 typedef struct PuddleExitWork {
     /* 0x00 */ char unk00[4];
@@ -359,7 +359,13 @@ FuncGroup *func_8010B8B4_puddle_paddle(omObjData *object, s8 groupId, s16 maxMod
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BA04_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BAA8_puddle_paddle);
+void func_8010BAA8_puddle_paddle(id, buf)
+    s32 id;
+void *buf;
+{
+    memset(buf, 0, 0x44);
+    D_8011166C_puddle_paddle[(s8)id].dirty = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BB00_puddle_paddle);
 
