@@ -633,4 +633,73 @@ void func_801077BC_mstory3(omObjData *obj, Vec *dest, s32 frames, s32 turn) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80107A18_mstory3);
+void func_80107A18_mstory3(omObjData *obj, Vec *dest, s32 frames, s32 turn) {
+    Vec start;
+    Vec diff;
+    Vec step;
+    Vec cur;
+    Vec accel;
+    s16 model;
+    f32 t;
+    f32 sx;
+    f32 sy;
+    f32 sz;
+
+    model = obj->model[1];
+    start.x = HmfModelData[model].pos.x;
+    start.y = HmfModelData[model].pos.y;
+    start.z = HmfModelData[model].pos.z;
+    diff.x = dest->x - start.x;
+    diff.y = dest->y - start.y;
+    diff.z = dest->z - start.z;
+    if (turn != 0) {
+        Hu3DModelRotSet(model, 0.0f, -(atan2df(diff.z, diff.x) - 90.0f), 0.0f);
+    }
+    t = frames;
+    sx = diff.x / t;
+    accel.x = sx / 90.0f;
+    sy = diff.y / t;
+    accel.y = sy / 90.0f;
+    sz = diff.z / t;
+    accel.z = sz / 90.0f;
+    step.x = sx;
+    step.y = sy;
+    step.z = sz;
+    cur.x = start.x;
+    cur.y = start.y;
+    cur.z = start.z;
+    for (t = 0.0f; t < frames; t += 1.0f) {
+        if (t < 50.0f) {
+            cur.x += step.x;
+            cur.y += step.y;
+            cur.z += step.z;
+        } else {
+            step.x += accel.x;
+            cur.x = step.x + cur.x;
+            step.y += accel.y;
+            cur.y = step.y + cur.y;
+            step.z += accel.z;
+            cur.z = step.z + cur.z;
+        }
+        if (cur.x <= dest->x) {
+            cur.x = dest->x;
+            cur.y = dest->y;
+            cur.z = dest->z;
+            Hu3DModelPosSet(model, cur.x, cur.y, cur.z);
+            if (obj->model[2] >= 0) {
+                Hu3DModelPosSet(obj->model[2], cur.x, cur.y - 5.0f, cur.z);
+            }
+            break;
+        }
+        Hu3DModelPosSet(model, cur.x, cur.y, cur.z);
+        if (obj->model[2] >= 0) {
+            Hu3DModelPosSet(obj->model[2], cur.x, cur.y - 5.0f, cur.z);
+        }
+        HuPrcVSleep();
+    }
+    Hu3DModelPosSet(model, dest->x, dest->y, dest->z);
+    if (obj->model[2] >= 0) {
+        Hu3DModelPosSet(obj->model[2], dest->x, dest->y - 5.0f, dest->z);
+    }
+    HuPrcVSleep();
+}
