@@ -22,6 +22,8 @@ void func_800DA460_name_81(omObjData *arg0);
 void func_800DA85C_name_81(omObjData *arg0);
 extern UnkDiceRelated D_800CDBD0_main[5];
 
+extern s8 HmfPauseF;
+
 void func_800D9F90_name_81(s32 player) {
     UnkDiceRelated *dice = &D_800CDBD0_main[player];
 
@@ -36,7 +38,53 @@ void func_800D9F90_name_81(s32 player) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DA00C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DA460_name_81);
+void func_800DA460_name_81(omObjData *arg0) {
+    UnkDiceRelated *entry;
+    Vec pos;
+    f32 pos2d[2];
+    f32 scale;
+    u32 roll;
+
+    entry = &D_800CDBD0_main[arg0->work[3]];
+
+    if ((arg0->work[0] == 0) && (HmfPauseF == 0)) {
+        arg0->scale.x = (sindf(arg0->rot.x) * arg0->scale.z) + 1.0f;
+        arg0->rot.x += 20.0f;
+        arg0->scale.z -= 0.15;
+
+        if (arg0->rot.x >= 360.0f) {
+            arg0->rot.x -= 360.0f;
+        }
+        if (arg0->scale.z <= 0.0f) {
+            arg0->scale.x = 1.0f;
+            arg0->work[0] = 1;
+        }
+    }
+
+    HuSprScaleSet(entry->sprites[arg0->work[1]], 0, arg0->scale.x / 2.0f, arg0->scale.x / 2.0f);
+    HuSprScaleSet(entry->sprites[arg0->work[1]], 1, arg0->scale.x / 2.0f, arg0->scale.x / 2.0f);
+
+    roll = arg0->work[1];
+    func_80055140_main(entry->sprites[roll], 0, entry->rollValue[roll] % 10, 0);
+    func_800550F4_main(entry->sprites[arg0->work[1]], 0, 1);
+
+    roll = arg0->work[1];
+    func_80055140_main(entry->sprites[roll], 1, entry->rollValue[roll] / 10, 0);
+    func_800550F4_main(entry->sprites[arg0->work[1]], 1, 1);
+
+    pos.x = GwPlayer[arg0->work[3]].player_obj->coords.x;
+    pos.y = GwPlayer[arg0->work[3]].player_obj->coords.y + D_80105708_name_81 + arg0->trans.y;
+    pos.z = GwPlayer[arg0->work[3]].player_obj->coords.z;
+    MBDCamera3Dto2D(&pos, pos2d);
+
+    func_80054904_main(entry->sprites[arg0->work[1]], 0, pos2d[0], pos2d[1] - 8.0f);
+
+    if ((pos2d[0] >= 0.0f) && (pos2d[0] <= 320.0f) &&
+        (pos2d[1] >= 0.0f) && (pos2d[1] <= 240.0f)) {
+        func_800DC4E4_name_81(arg0->work[3], arg0->work[1], 160,
+                              120 - (s32)(MBDCameraZoomGet() * 24.0f));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DA85C_name_81);
 
