@@ -63,7 +63,35 @@ typedef struct OpSwirlWork {
 void func_80013390_main(s16, s32, s32, void (*)(s16));
 void func_80105DC4_opboard(s16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801059A0_opboard);
+extern u32 D_80108E34_opboard[];
+extern s32 *D_80108EF4_opboard[];
+extern u8 D_80109060_opboard;
+void func_800D95C4_shared_board(f32);
+void func_80108B3C_opboard(void);
+void func_80108C0C_opboard(omObjData *obj);
+void func_80108C58_opboard(void);
+void func_80108CC0_opboard(void);
+
+void func_801059A0_opboard(void) {
+    s32 i;
+    s32 j;
+
+    D_80109060_opboard = GwSystem.current_board_index;
+    omInitObjMan(0x32, 0x32);
+    func_80108CC0_opboard();
+    func_80108C58_opboard();
+    func_800D95C4_shared_board(1000.0f);
+    func_8005A6B0_main();
+    omAddPrcObj(func_80108B3C_opboard, 0x300, 0x2000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_80108C0C_opboard);
+
+    for (i = 1; i < 8; i++) {
+        for (j = 0; j < D_80108E34_opboard[0]; j++) {
+            D_80108EF4_opboard[i][j + 1] = func_80017BB8_main(i, D_80108E34_opboard[j + 1]);
+        }
+    }
+    func_8004A208_main();
+}
 
 s16 func_80105AE0_opboard(s32 arg0, s32 arg1) {
     s16 model = func_8000B108_main(arg0, arg1);
