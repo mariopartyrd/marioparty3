@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern HmfModel *HmfModelData;
 typedef struct MotionLinkWork {
     /* 0x00 */ s16 unk_00;
@@ -76,7 +77,20 @@ s32 func_801081F0_mgresultboard(omObjData *obj, s8 index, s8 row, s8 col) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108250_mgresultboard);
+s32 func_80108250_mgresultboard(omObjData *obj, s8 index, s8 row, s8 col) {
+    if (D_8010AFE8_mgresultboard[index].timer >= 0) {
+        return 0;
+    }
+
+    D_8010AFE8_mgresultboard[index].timer = row * 3 + col;
+
+    if (D_8010AFE8_mgresultboard[index].unk08 >= 0) {
+        func_8001C258_main(obj->model[D_8010AFE8_mgresultboard[index].unk08 + 1], 4, 0);
+    }
+
+    D_8010AFE8_mgresultboard[index].active = 1;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108330_mgresultboard);
 
