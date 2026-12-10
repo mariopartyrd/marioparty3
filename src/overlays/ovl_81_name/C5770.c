@@ -433,7 +433,17 @@ void func_800DE4D0_name_81(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DF154_name_81);
+void func_800DF154_name_81(void) {
+    s32 category;
+    s32 i;
+
+    for (category = 0; category < 1; category++) {
+        for (i = 0; i < 10; i++) {
+            D_800CC4A0_main.recent[category][i] = -1;
+        }
+        D_800CC3E0_main[category] = 0;
+    }
+}
 
 void func_800DF1B0_name_81(void) {
     s32 i;
