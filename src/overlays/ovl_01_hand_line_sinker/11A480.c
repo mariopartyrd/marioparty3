@@ -1,4 +1,10 @@
 #include "common.h"
+extern omObjData *D_8010C160_hand_line_sinker[];
+typedef struct HlsFollowWork {
+    /* 0x00 */ omObjData *target;
+    /* 0x04 */ Vec offset;
+} HlsFollowWork;
+
 typedef struct HlsCamera {
     /* 0x00 */ f32 unk0;
     /* 0x04 */ f32 unk4;
@@ -580,7 +586,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010A6D0_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010A904_hand_line_sinker);
+void func_8010A904_hand_line_sinker(omObjData *obj) {
+    HlsFollowWork *work = obj->data;
+    omObjData *target = work->target;
+    s16 model;
+
+    if (target != NULL) {
+        omSetTra(obj, target->trans.x + work->offset.x, target->trans.y + work->offset.y, target->trans.z + work->offset.z);
+    }
+    model = obj->model[0];
+    if (HmfModelData[model].unk40 >= D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+        func_8001C258_main(model, 4, 4);
+        D_8010C160_hand_line_sinker[obj->work[0]] = NULL;
+        omDelObj(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010A9F8_hand_line_sinker);
 
