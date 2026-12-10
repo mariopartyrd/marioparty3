@@ -1,4 +1,11 @@
 #include "common.h"
+void func_801094B0_bobbing_bow_loons(omObjData *);
+extern omObjData *D_80109B64_bobbing_bow_loons;
+typedef struct BobbingBowLoons93DCWork {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ s32 unk4;
+} BobbingBowLoons93DCWork;
+
 void func_80107368_bobbing_bow_loons(omObjData *);
 extern omObjData *D_80109B34_bobbing_bow_loons;
 
@@ -281,7 +288,19 @@ void func_8010934C_bobbing_bow_loons(void) {
     func_8001C6A8_main(D_80109B60_bobbing_bow_loons->model[0], 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801093DC_bobbing_bow_loons);
+void func_801093DC_bobbing_bow_loons(void) {
+    omObjData *obj = omAddObj(255, 2, 0, -1, func_801094B0_bobbing_bow_loons);
+    BobbingBowLoons93DCWork *work;
+
+    D_80109B64_bobbing_bow_loons = obj;
+    work = obj->data = HuMemAllocTag(sizeof(BobbingBowLoons93DCWork), 31000);
+    obj->model[0] = func_8000B108_main(0xA00EE, 0x6D9);
+    omSetSca(obj, 0.7f, 0.7f, 0.7f);
+    omSetRot(obj, 0.0f, 325.0f, 0.0f);
+    func_8001C814_main(obj->model[0], 2, 2);
+    work->unk0 = -130.0f;
+    work->unk4 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801094B0_bobbing_bow_loons);
 
