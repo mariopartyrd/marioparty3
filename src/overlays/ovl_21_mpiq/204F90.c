@@ -175,7 +175,18 @@ void func_80107D70_mpiq(void) {
     obj->model[0] = func_8000B108_main(8, 0x69D);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107DE0_mpiq);
+void func_80107DE0_mpiq(omObjData *obj) {
+    s32 *flags = obj->data;
+    s16 model;
+
+    if (*flags & 1) {
+        model = obj->model[0];
+        if (HmfModelData[model].unk40 >= D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+            func_8001C258_main(model, 4, 4);
+            *flags &= ~1;
+        }
+    }
+}
 
 void func_80107E90_mpiq(f32 x, f32 y, f32 z) {
     ((MpiqHostWork *)D_8010CAD0_mpiq->data)->flags |= 1;
