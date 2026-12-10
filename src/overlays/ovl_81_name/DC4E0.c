@@ -24,9 +24,14 @@ typedef struct Name81Panel {
     /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C;
     /* 0x20 */ f32 unk20;
-    /* 0x24 */ char unk24[0x10];
+    /* 0x24 */ char unk24[8];
+    /* 0x2C */ omObjData *unk2C;
+    /* 0x30 */ char unk30[4];
     /* 0x34 */ s16 numSpr;
-    /* 0x36 */ char unk36[0x36];
+    /* 0x36 */ char unk36[4];
+    /* 0x3A */ s16 unk3A[11];
+    /* 0x50 */ s16 unk50[11];
+    /* 0x66 */ char unk66[6];
 } Name81Panel; // sizeof 0x6C
 extern Name81Panel D_80105630_name_81[];
 extern omObjData *D_80105444_name_81[];
@@ -207,7 +212,29 @@ void func_800F6390_name_81(void) {
     D_80105420_name_81 = D_80105422_name_81 = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6408_name_81);
+void func_800F6408_name_81(s32 playerNo) {
+    Name81Panel *panel = &D_80105630_name_81[playerNo];
+    s32 i;
+
+    HuSprKill(panel->numSpr);
+    HuSprGrpKill(panel->group);
+    for (i = 0; i < 11; i++) {
+        if (panel->unk3A[i] != -1) {
+            HuSprKill(panel->unk3A[i]);
+        }
+        if (panel->unk50[i] != -1) {
+            HuSprKill(panel->unk50[i]);
+        }
+    }
+    if (panel->unk2C != NULL) {
+        omDelObj(panel->unk2C);
+        panel->unk2C = NULL;
+    }
+    if (D_80105444_name_81[playerNo] != NULL) {
+        omDelObj(D_80105444_name_81[playerNo]);
+        D_80105444_name_81[playerNo] = NULL;
+    }
+}
 
 void func_800F64FC_name_81(void) {
     s32 i;
