@@ -79,6 +79,9 @@ extern u8 D_800D1FF0_main;
 extern HmfModel *HmfModelData;
 extern void *HuMemAllocTag(s32 size, s16 tag);
 
+extern Vec CRot;
+void func_80017D24_main(f32 *, f32, f32, f32);
+
 void func_80109ED0_baby_bowser_broadside(void) {
     D_80110018_baby_bowser_broadside = HuMemAllocTag(14 * sizeof(BabyBowserBroadsideSprite), 0x7918);
     memset(D_80110018_baby_bowser_broadside, 0, 14 * sizeof(BabyBowserBroadsideSprite));
@@ -224,7 +227,43 @@ HmfModel *func_8010B360_baby_bowser_broadside(s16 index) {
     return &HmfModelData[D_80110010_baby_bowser_broadside[index].model];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B3B4_baby_bowser_broadside);
+void func_8010B3B4_baby_bowser_broadside(void) {
+    BroadsideEntry24 *bill;
+    HmfModel *model;
+    s16 i;
+
+    bill = D_80110010_baby_bowser_broadside;
+    for (i = 0; i < 8; i++, bill++) {
+        if (!bill->set || (bill->attr & 8)) {
+            continue;
+        }
+        model = &HmfModelData[bill->model];
+        if (bill->attr & 0x10) {
+            model->pos.x = *bill->posX;
+            model->pos.y = *bill->posY;
+            model->pos.z = *bill->posZ;
+        }
+        model->rot.x = CRot.x;
+        model->rot.y = CRot.y;
+        func_8010F878_baby_bowser_broadside(model->mtx);
+        func_80017D24_main(model->mtx, 0.0f, 0.0f, CRot.z);
+        if (bill->attr & 1) {
+            if (bill->attr & 2) {
+                func_8010D590_baby_bowser_broadside((u16)bill->model, func_80055194_main(bill->unk0A), (u16)bill->timer, &bill->unk20);
+                bill->timer++;
+                if (bill->timer >= bill->duration) {
+                    if (bill->attr & 4) {
+                        bill->timer = 0;
+                    } else {
+                        bill->timer = 0;
+                        bill->attr |= 8;
+                        func_8001C258_main(bill->model, 4, 4);
+                    }
+                }
+            }
+        }
+    }
+}
 
 s16 func_8010B54C_baby_bowser_broadside(HuSprite_Unk84_Struct *arg0, f32 arg1) {
     HmfData *temp_s6;
