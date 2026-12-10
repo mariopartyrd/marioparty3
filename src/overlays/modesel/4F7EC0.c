@@ -427,7 +427,11 @@ void func_801068AC_modesel(s32 index, u32 frame) {
     func_8001C6A8_main(D_8010FE90_modesel[index].unk_00, frame);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80106910_modesel);
+void func_80106910_modesel(s32 index) {
+    while (HmfModelData[D_8010FE90_modesel[index].unk_00].unk40 != D_800CCF58_main[HmfModelData[D_8010FE90_modesel[index].unk_00].unk02].unk02) {
+        HuPrcVSleep();
+    }
+}
 
 s32 func_801069B0_modesel(s32 index) {
     s16 model = D_8010FE90_modesel[index].unk_00;
