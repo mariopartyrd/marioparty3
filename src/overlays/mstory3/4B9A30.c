@@ -1,4 +1,8 @@
 #include "common.h"
+void func_80112834_mstory3(s32);
+extern Vec D_80115A7C_mstory3;
+extern Vec D_80115A88_mstory3;
+
 void func_8011322C_mstory3(s32);
 
 typedef struct SplinePath {
@@ -1098,7 +1102,23 @@ void func_8011270C_mstory3(s32 arg0) {
     func_80107674_mstory3(arg0, D_80115CD8_mstory3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8011272C_mstory3);
+void func_8011272C_mstory3(omObjData *obj) {
+    s32 *state = &CAST(4).flags;
+
+    if (*state == 1) {
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+        func_80107070_mstory3(obj, &D_80115A7C_mstory3, 10);
+        *state = 2;
+        CAST(4).func = func_8010D774_mstory3;
+    } else if (CAST(4).flags == 2) {
+        func_80107070_mstory3(obj, &D_80115A88_mstory3, 10);
+        CAST(4).flags = 3;
+        CAST(4).func = (void (*)(void))func_80112834_mstory3;
+    } else if (CAST(4).flags == 3) {
+        func_80107070_mstory3(obj, &D_80115A7C_mstory3, 10);
+        CAST(4).func = (void (*)(void))func_80112834_mstory3;
+    }
+}
 
 void func_80112834_mstory3(s32 arg0) {
     func_80107674_mstory3(arg0, D_80115CD8_mstory3);
