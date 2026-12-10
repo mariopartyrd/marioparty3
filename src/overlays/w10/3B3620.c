@@ -362,7 +362,56 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107444_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107780_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107ABC_w10);
+void func_80107ABC_w10(void) {
+    s32 *state;
+    GW_PLAYER *player;
+    omObjData *obj;
+    s32 wait;
+
+    state = HuPrcCurrentGet()->user_data;
+    player = MBPlayerGet(-1);
+    D_8010BA70_w10 = MBModelCreate(0xC, NULL);
+    Hu3DModelScaleSet(D_8010BA70_w10->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    func_8001FDE8_main(D_8010BA70_w10->omObj1->model[0]);
+
+    D_8010BA70_w10->flags |= 1;
+    D_8010BA74_w10 = MBModelCreate(0x1F, NULL);
+
+    Hu3DModelScaleSet(D_8010BA74_w10->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    HuVecCopy3F(&D_8010BA70_w10->coords, &player->player_obj->coords);
+    HuVecCopy3F(&D_8010BA74_w10->coords, &player->player_obj->coords);
+
+    D_8010BA70_w10->velocity.x = 120.0f;
+    D_8010BA74_w10->velocity.x = 122.0f;
+
+    while (D_8010BA70_w10->velocity.x > 30.0f) {
+        HuPrcVSleep();
+        D_8010BA70_w10->velocity.x -= 2.0f;
+        D_8010BA74_w10->velocity.x -= 2.0f;
+    }
+    obj = omAddObj(0x1F4, 0, 0, -1, func_801073C8_w10);
+    obj->rot.x = 180.0f;
+
+    wait = 1;
+    if (state != NULL) {
+        *state = wait;
+    } else {
+        *state = wait;
+    }
+    do {
+        HuPrcVSleep();
+    } while (*state == wait);
+    while (D_8010BA70_w10->velocity.x < 120.0f) {
+        HuPrcVSleep();
+        D_8010BA70_w10->velocity.x += 2.0f;
+        D_8010BA74_w10->velocity.x += 2.0f;
+    }
+    *state = 3;
+    MBModelKill(D_8010BA70_w10);
+    MBModelKill(D_8010BA74_w10);
+    omDelObj(obj);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107D64_w10);
 
