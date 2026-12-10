@@ -728,7 +728,21 @@ f32 func_8010F0D8_baby_bowser_broadside(f32 t, f32 p0, f32 p1, f32 p2) {
     return (1.0f - t) * (1.0f - t) * p0 + 2.0f * (1.0f - t) * t * p1 + t * t * p2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F144_baby_bowser_broadside);
+void func_8010F144_baby_bowser_broadside(s16 *out, s16 n) {
+    s16 temp;
+    s16 i;
+
+    for (i = 0; i < n; i++) {
+        out[i] = i;
+    }
+    for (i = n - 1; i >= 0; i--) {
+        s16 rand = rand16() % (i + 1);
+
+        temp = out[i];
+        out[i] = out[rand];
+        out[rand] = temp;
+    }
+}
 
 void func_8010F250_baby_bowser_broadside(omObjData *object) {
     HmfModel *model = &HmfModelData[object->model[0]];
