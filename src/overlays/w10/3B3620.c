@@ -358,7 +358,64 @@ void func_801073C8_w10(omObjData *arg0) {
     arg0->rot.x += 10.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107444_w10);
+void func_80107350_w10(omObjData *arg0);
+Object *MBModelFileCreate(s32, s32, f32, f32, u32 *);
+
+void func_80107444_w10(void) {
+    s32 *state;
+    GW_PLAYER *player;
+    s32 eff;
+    s32 wait;
+    omObjData *obj;
+
+    state = HuPrcCurrentGet()->user_data;
+    player = MBPlayerGet(-1);
+    D_8010BA68_w10 = MBModelCreate(9, NULL);
+    D_8010BA6C_w10 = MBModelFileCreate(0x1301C8, -1, 1.0f, 0.0f, NULL);
+    eff = (s16)func_8000CED8_main(0xB0004, 0xAA9);
+    HuAudFXPlay(0x119);
+    func_8001C8A8_main(eff, 1);
+    func_8000CD00_main(eff, 1.0f, 20.0f, 1.0f);
+    func_8000D018_main(eff, 15.0f);
+    MBModelTempAllocFree(D_8010BA68_w10);
+    D_8010BA68_w10->flags |= 1;
+    MBModelTempAllocFree(D_8010BA6C_w10);
+    HuVecCopy3F(&D_8010BA68_w10->coords, &player->player_obj->coords);
+    HuVecCopy3F(&D_8010BA6C_w10->coords, &player->player_obj->coords);
+    D_8010BA68_w10->velocity.x = 120.0f;
+    D_8010BA6C_w10->velocity.x = 120.0f;
+
+    while (D_8010BA68_w10->velocity.x > 50.0f) {
+        func_8000CFA4_main(eff, D_8010BA68_w10->coords.x, D_8010BA68_w10->velocity.x - 10.0f, D_8010BA68_w10->coords.z);
+        HuPrcVSleep();
+        D_8010BA68_w10->velocity.x -= 4.0f;
+        D_8010BA6C_w10->velocity.x -= 4.0f;
+    }
+    obj = omAddObj(0x1F4, 0, 0, -1, func_80107350_w10);
+    obj->rot.x = 180.0f;
+
+    wait = 1;
+    if (state != NULL) {
+        *state = wait;
+    } else {
+        *state = wait;
+    }
+    do {
+        HuPrcVSleep();
+    } while (*state == wait);
+    while (D_8010BA68_w10->velocity.x < 120.0f) {
+        func_8000CFA4_main(eff, D_8010BA68_w10->coords.x, D_8010BA68_w10->velocity.x - 10.0f, D_8010BA68_w10->coords.z);
+        HuPrcVSleep();
+        D_8010BA68_w10->velocity.x += 4.0f;
+        D_8010BA6C_w10->velocity.x += 4.0f;
+    }
+    *state = 3;
+    func_8000D044_main(eff);
+    MBModelKill(D_8010BA68_w10);
+    MBModelKill(D_8010BA6C_w10);
+    omDelObj(obj);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107780_w10);
 
