@@ -152,6 +152,11 @@ extern HmfModel *HmfModelData;
 BellMotion *func_8001D33C_main(s16, char *);
 void func_8002FD8C_main(s16, s32, char *, s32, s32);
 
+typedef struct {
+    s16 v[12];
+} S16Tbl12;
+extern S16Tbl12 D_80114BD8_duel10;
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -670,7 +675,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010FE0C_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80111D0C_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80111DC4_duel10);
+s16 func_80111DC4_duel10(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    S16Tbl12 table = D_80114BD8_duel10;
+
+    if (player->stats.partners.frontID == -1) {
+        return 0;
+    }
+    return table.v[player->stats.partners.frontID];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80111E6C_duel10);
 
