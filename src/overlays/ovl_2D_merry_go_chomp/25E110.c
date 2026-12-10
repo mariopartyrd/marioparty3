@@ -1,4 +1,11 @@
 #include "common.h"
+void func_80106054_merry_go_chomp(Gfx **, s32, s32);
+void func_8010637C_merry_go_chomp(void);
+extern HuSprite_Unk84_Struct *D_8010C414_merry_go_chomp;
+extern s16 D_8010C540_merry_go_chomp;
+extern u16 D_8010C542_merry_go_chomp;
+extern f32 D_8010C544_merry_go_chomp;
+extern f32 D_8010C548_merry_go_chomp;
 
 extern s8 D_8010DECC_merry_go_chomp[];
 
@@ -205,7 +212,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106
 void func_8010637C_merry_go_chomp(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106384_merry_go_chomp);
+void func_80106384_merry_go_chomp(omObjData *obj) {
+    D_8010C544_merry_go_chomp = 160.0f;
+    D_8010C548_merry_go_chomp = 107.0f;
+    D_8010C540_merry_go_chomp = func_8000B838_main(0x4E0000);
+    D_8010C542_merry_go_chomp = InitEspriteSlot(D_8010C540_merry_go_chomp, 0, 0);
+    func_8000BC48_main(D_8010C542_merry_go_chomp, 0x5000);
+    func_8000BBD4_main(D_8010C542_merry_go_chomp, D_8010C544_merry_go_chomp, D_8010C548_merry_go_chomp);
+    D_8010C414_merry_go_chomp = func_80055194_main(func_8000B838_main(0x4E0001));
+    func_8001C8A8_main(func_8001AC8C_main(0, func_80106054_merry_go_chomp, 2), 1);
+    obj->model[0] = -1;
+    obj->func = (void (*)(omObjData *))func_8010637C_merry_go_chomp;
+}
 
 void func_801064A0_merry_go_chomp(void) {
     omObjData *obj = omAddObj(500, 1, 1, -1, func_80106384_merry_go_chomp);
