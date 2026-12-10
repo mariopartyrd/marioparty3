@@ -216,57 +216,10 @@ void func_80107C44_mgresultbattle(void) {
     func_8001C258_main(obj->model[3], 4, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107CA4_mgresultbattle);
+void func_80107CA4_mgresultbattle(void) {
+    omObjData *obj = D_80108F90_mgresultbattle;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107D10_mgresultbattle);
-
-void func_80107F94_mgresultbattle(void) {
-}
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_801089C0_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_801089D0_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_801089D4_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_801089D8_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108A00_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108A10_mgresultbattle);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107F9C_mgresultbattle);
-
-void func_801080A0_mgresultbattle(void) {
-    omObjData *obj = D_80108F7C_mgresultbattle;
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        func_8001C258_main(obj->model[i + 1], 4, 0);
-        func_8001C814_main(obj->model[i + 1], 1, 0);
-        func_8001C6A8_main(obj->model[i + 1], 0);
-    }
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80108130_mgresultbattle);
-
-void func_8010829C_mgresultbattle(void) {
-}
-
-void func_801082A4_mgresultbattle(void) {
-}
-
-void func_801082AC_mgresultbattle(void) {
-    D_80108F88_mgresultbattle = func_801082C0_mgresultbattle;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_801082C0_mgresultbattle);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80108510_mgresultbattle);
-
-void func_80108858_mgresultbattle(s16 index) {
-    func_8000BB94_main(D_80108F30_mgresultbattle[index]);
-    func_8000BB94_main(D_80108F38_mgresultbattle[index][0]);
-    func_8000BB94_main(D_80108F38_mgresultbattle[index][1]);
-    func_8000BB94_main(D_80108F38_mgresultbattle[index][2]);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    func_8001C258_main(obj->model[3], 4, 4);
 }

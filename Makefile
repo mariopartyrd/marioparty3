@@ -251,6 +251,7 @@ NOP_OBJECTS := \
 	build/src/overlays/mgresultboard/4E9120.c.o \
 	build/src/overlays/mgresultboard/4EB420.c.o \
 	build/src/overlays/mgresultbattle/4F3780.c.o \
+	build/src/overlays/mgresultbattle/4F5AF0.c.o \
 	build/src/overlays/ovl_20_the_beat_goes_on/1FE4D0.c.o \
 	build/src/overlays/ovl_04_boulder_ball/12DD30.c.o \
 	build/src/overlays/ovl_1B_chip_shot_challenge/1D9550.c.o \
