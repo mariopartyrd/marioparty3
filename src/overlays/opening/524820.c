@@ -934,7 +934,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opTitleSetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opTitleSprMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opTitleKill);
+void opTitleKill(void) {
+    opSprKill(5);
+    opSprKill(4);
+    opSprKill(3);
+    opSprKill(2);
+    opSprKill(1);
+    opSprKill(0);
+    opContErrorKill();
+    opDemoObjKillAll();
+    opDemoModelKill();
+    opDemoSprKill();
+}
 
 void func_80112944_opening(void) {
     s32 i;
