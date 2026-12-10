@@ -1,4 +1,13 @@
 #include "common.h"
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E13CC_minigame(omObjData *, f32, f32, f32, f32, f32, f32);
+typedef struct AwfulTowerHostWork {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05[0xAF];
+} AwfulTowerHostWork; // sizeof 0xB4
 
 typedef struct {
     s32 v[4];
@@ -83,7 +92,23 @@ s32 func_80106C44_awful_tower(omObjData *src, omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106CDC_awful_tower);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106E84_awful_tower);
+void func_80106E84_awful_tower(omObjData *obj) {
+    AwfulTowerHostWork *work;
+
+    obj->model[0] = -1;
+    obj->trans.z = 250.0f;
+    obj->trans.y = 250.0f;
+    obj->trans.x = 250.0f;
+    work = HuMemAllocTag(sizeof(AwfulTowerHostWork), 0x7918);
+    obj->data = work;
+    memset(work, 0, sizeof(AwfulTowerHostWork));
+    work->unk03 = 1;
+    func_800E13CC_minigame(obj, 50.0f, 100.0f, -50.0f, -50.0f, 50.0f, 50.0f);
+    func_800E1304_minigame(obj, 1.0f);
+    func_800E1310_minigame(obj, 6.0f);
+    work->unk04 = 0;
+    obj->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106F58_awful_tower);
 
