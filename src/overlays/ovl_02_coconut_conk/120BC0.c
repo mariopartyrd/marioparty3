@@ -1,4 +1,20 @@
 #include "common.h"
+extern omObjData *D_800EC1C0_minigame[];
+extern u16 D_800EBE28_minigame;
+extern f32 D_800EB73C_minigame;
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E139C_minigame(omObjData *, f32, f32, f32, f32, f32);
+typedef struct CoconutConkInitWork {
+    /* 0x00 */ u8 unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ u8 unk05;
+    /* 0x06 */ u16 unk06;
+    /* 0x08 */ u8 unk08[0xB4 - 8];
+} CoconutConkInitWork;
+
 void func_8000BC48_main(u16, s32);
 void func_80105D98_coconut_conk(Gfx **, s32, s32);
 extern HuSprite_Unk84_Struct *D_8010B1C4_coconut_conk;
@@ -190,7 +206,22 @@ void func_80105BA4_coconut_conk(omObjData *obj, u8 anim) {
 void func_80105C58_coconut_conk(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80105C60_coconut_conk);
+void func_80105C60_coconut_conk(omObjData *obj) {
+    CoconutConkInitWork *work;
+
+    D_800EC1C0_minigame[D_800EBE28_minigame++] = obj;
+    work = HuMemAllocTag(sizeof(CoconutConkInitWork), 0x7918);
+    obj->data = work;
+    memset(work, 0, sizeof(CoconutConkInitWork));
+    work->unk03 = 1;
+    work->unk04 = 0;
+    work->unk06 &= ~0x200;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.5f);
+    func_800E1310_minigame(obj, D_800EB73C_minigame);
+    func_800E139C_minigame(D_800EC1C0_minigame[0], 512.0f, -1000.0f, -285.0f, 1000.0f, -165.0f);
+    obj->func = (void (*)(omObjData *))func_80105C58_coconut_conk;
+}
 
 void func_80105D58_coconut_conk(void) {
     omObjData *obj = omAddObj(1000, 1, 10, -1, func_80105C60_coconut_conk);
