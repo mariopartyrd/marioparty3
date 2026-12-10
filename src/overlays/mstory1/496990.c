@@ -805,7 +805,47 @@ void func_80114084_mstory1(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_801141B0_mstory1);
+extern struct {
+    omObjData *obj;
+    void (*func)();
+    s32 unk8;
+    s32 unkC;
+} D_80115C18_mstory1;
+extern Vec D_80115C84_mstory1;
+extern Vec D_80115524_mstory1;
+extern s32 D_80115854_mstory1;
+void func_80114364_mstory1();
+
+void func_801141B0_mstory1(void) {
+    omObjData *obj;
+    s16 obj_2;
+
+    obj = omAddObj(0x14, 8, 0, -1, NULL);
+    D_80115C18_mstory1.obj = obj;
+    D_80115C18_mstory1.unk8 = 0;
+    obj->model[1] = func_8000B108_main(D_80115854_mstory1, 0x20299);
+    func_8001C814_main(obj->model[1], 2, 2);
+    func_8001C258_main(obj->model[1], 4, 4);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    D_80115C84_mstory1 = D_80115524_mstory1;
+    Hu3DModelPosSet(obj->model[1], D_80115C84_mstory1.x, D_80115C84_mstory1.y, D_80115C84_mstory1.z);
+    obj_2 = func_8000CED8_main(0xB0004, 0x6A9);
+    D_80115C92_mstory1 = obj_2;
+    func_8000CD00_main(obj_2, 4.0f, 20.0f, 4.0f);
+    func_8000D018_main(D_80115C92_mstory1, 60.0f);
+    func_800138EC_main(D_80115C92_mstory1, 1, 0);
+    func_8001C258_main(D_80115C92_mstory1, 4, 4);
+    omPrcSetDestructor(0, func_80114364_mstory1);
+    D_80115C18_mstory1.func = func_80111218_mstory1;
+    while (1) {
+        D_80115C18_mstory1.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80114364_mstory1(void) {
 }
