@@ -218,7 +218,25 @@ void func_800E0CEC_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E0D64_name_81);
+void func_800E0D64_name_81(s32 arg0) {
+    s32 i;
+
+    if (D_80102BC0_name_81[arg0] != -1) {
+        HuSprGrpKill(D_80102BC0_name_81[arg0]);
+        D_80102BC0_name_81[arg0] = -1;
+    }
+    if (D_80102BCC_name_81[arg0] != 0) {
+        omDelObj(D_80102BCC_name_81[arg0]);
+        D_80102BCC_name_81[arg0] = 0;
+    }
+
+    for (i = 0; i < 2; i++) {
+        if (D_80102BC4_name_81[arg0][i] != -1) {
+            HuSprKill(D_80102BC4_name_81[arg0][i]);
+            D_80102BC4_name_81[arg0][i] = -1;
+        }
+    }
+}
 
 void func_800E0E38_name_81(void) {
     s32 i;
