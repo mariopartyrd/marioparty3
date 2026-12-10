@@ -1,4 +1,10 @@
 #include "common.h"
+typedef struct BBLModelPos {
+    /* 0x00 */ f32 x[5];
+    /* 0x14 */ f32 y[5];
+    /* 0x28 */ f32 z[5];
+} BBLModelPos;
+
 extern s32 D_80109788_bobbing_bow_loons[];
 extern s32 D_80109B0C_bobbing_bow_loons;
 void func_8010934C_bobbing_bow_loons(void);
@@ -286,7 +292,20 @@ void func_80109044_bobbing_bow_loons(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801090EC_bobbing_bow_loons);
+void func_801090EC_bobbing_bow_loons(omObjData *obj) {
+    BBLModelPos *p = obj->data;
+    s32 i;
+
+    omSetTra(obj, p->x[0], p->y[0], p->z[0]);
+    for (i = 1; i < 5; i++) {
+        Hu3DModelPosSet(obj->model[i], p->x[i], p->y[i], p->z[i]);
+    }
+    if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= HmfModelData[obj->model[0]].unk40) {
+        for (i = 0; i < 5; i++) {
+            func_8001C258_main(obj->model[i], 4, 4);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801091FC_bobbing_bow_loons);
 
