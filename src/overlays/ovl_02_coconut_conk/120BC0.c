@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_801089DC_coconut_conk(omObjData *);
 extern omObjData *D_8010BCC4_coconut_conk;
 
@@ -356,7 +357,25 @@ void func_80106D40_coconut_conk(s32 arg0) {
     func_801069BC_coconut_conk(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80106D5C_coconut_conk);
+void func_80106D5C_coconut_conk(omObjData *obj) {
+    if (obj->work[0] < 3) {
+        obj->model[0] = func_8000B108_main(0x23000B, 0x289);
+    }
+    if (obj->work[0] >= 3 && obj->work[0] < 6) {
+        obj->model[0] = func_8000B108_main(0x23000A, 0x289);
+    }
+    if (obj->work[0] >= 6) {
+        obj->model[0] = func_8000B108_main(0x230002, 0x289);
+    }
+    obj->trans.x = obj->trans.y = 0.0f;
+    obj->trans.z = -200.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->model[1] = func_8000B108_main(7, 0x2AD);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C8A8_main(obj->model[0], 2);
+    func_8001C8A8_main(obj->model[1], 2);
+    obj->func = (void (*)(omObjData *))func_80106D40_coconut_conk;
+}
 
 void func_80106E80_coconut_conk(void) {
     u8 i;
