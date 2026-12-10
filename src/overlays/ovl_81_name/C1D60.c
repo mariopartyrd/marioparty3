@@ -365,7 +365,62 @@ void func_800DADA0_name_81(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB148_name_81);
+s32 func_800DB3E0_name_81(s32);
+
+void func_800DB148_name_81(s32 arg0) {
+    UnkDiceRelated *entry = &D_800CDBD0_main[arg0];
+    s32 i;
+
+    if ((entry->unk_0B == 0)) {
+        if ((entry->rollValueIdx == 0)) {
+            func_800DB3E0_name_81(arg0);
+        }
+    }
+
+    entry->unk_0B = 0;
+
+    if (D_80105554_name_81 == 1) {
+        do {
+            if (entry->predecidedRollValue[entry->rollValueIdx] != 0) {
+                entry->rollValue[entry->rollValueIdx] = entry->predecidedRollValue[entry->rollValueIdx];
+                entry->predecidedRollValue[entry->rollValueIdx] = 0;
+            } else {
+                entry->rollValue[entry->rollValueIdx] = (rand8() % 10) + 1;
+            }
+
+            for (i = 0; i < 5; i++) {
+                if (i == arg0) {
+                    continue;
+                }
+                if (D_800CDBD0_main[i].rollValue[D_800CDBD0_main[i].rollValueIdx] == entry->rollValue[entry->rollValueIdx]) {
+                    break;
+                }
+            }
+        } while (i != 5);
+    } else {
+        switch (entry->unk_0A) {
+            case 0:
+            case 1:
+                if (entry->predecidedRollValue[entry->rollValueIdx] != 0) {
+                    entry->rollValue[entry->rollValueIdx] = entry->predecidedRollValue[entry->rollValueIdx];
+                    entry->predecidedRollValue[entry->rollValueIdx] = 0;
+                } else {
+                    entry->rollValue[entry->rollValueIdx] = (rand8() % 10) + 1;
+                }
+                break;
+            case 2:
+                if (entry->predecidedRollValue[entry->rollValueIdx] != 0) {
+                    entry->rollValue[entry->rollValueIdx] = entry->predecidedRollValue[entry->rollValueIdx];
+                    entry->predecidedRollValue[entry->rollValueIdx] = 0;
+                } else {
+                    entry->rollValue[entry->rollValueIdx] = (rand8() % 3) + 1;
+                }
+                break;
+        }
+    }
+
+    func_800DADA0_name_81(arg0);
+}
 
 void func_800DB38C_name_81(s32 arg0) {
     UnkDiceRelated *temp_s0;
