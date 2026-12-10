@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_80109290_modesel(omObjData *);
 
 extern s32 D_80110C10_modesel;
@@ -1343,7 +1344,38 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010C874_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010CA30_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010CB34_modesel);
+void func_8010CB34_modesel(void) {
+    func_80105F20_modesel(39);
+    func_80105F20_modesel(38);
+    func_80105F20_modesel(36);
+    func_80105F20_modesel(35);
+    func_80105F20_modesel(26);
+    func_80105F20_modesel(25);
+    func_80105F20_modesel(23);
+    func_80105F20_modesel(22);
+    func_80105F20_modesel(37);
+    func_80105F20_modesel(24);
+    func_80105F20_modesel(34);
+    func_80105F20_modesel(21);
+    func_80105F20_modesel(33);
+    func_80105F20_modesel(20);
+    func_80105F20_modesel(32);
+    func_80105F20_modesel(19);
+    func_80105F20_modesel(31);
+    func_80105F20_modesel(30);
+    func_80105F20_modesel(18);
+    func_80105F20_modesel(17);
+    func_80105F20_modesel(16);
+    func_80105F20_modesel(15);
+    func_80105F20_modesel(29);
+    func_80105F20_modesel(28);
+    func_80105F20_modesel(14);
+    func_80105F20_modesel(13);
+    func_80105F20_modesel(12);
+    func_80105F20_modesel(11);
+    func_80105F20_modesel(27);
+    func_80105F20_modesel(10);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010CC38_modesel);
 
