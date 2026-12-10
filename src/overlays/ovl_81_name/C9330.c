@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 typedef struct NameHelpWin {
     s32 unk_00;
     s32 unk_04;
@@ -8,7 +9,7 @@ typedef struct NameHelpWin {
     void *mem;
 } NameHelpWin;
 
-s32 func_800E172C_name_81(s16, s32, s16, u16);
+s32 func_800E172C_name_81(s16, s16, s16, u16);
 
 typedef struct NameScrollWork {
     /* 0x00 */ u8 unk00;
@@ -39,7 +40,46 @@ void func_800E16C4_name_81(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9330", func_800E172C_name_81);
+typedef struct NameHelpWinData {
+    /* 0x00 */ u8 type;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x08 */ omObjData *obj;
+    /* 0x0C */ s16 winID;
+    /* 0x10 */ char *mem;
+} NameHelpWinData; // Size 0x14
+
+extern char D_80102450_name_81[];
+extern s16 D_800D41C2_main;
+
+s32 func_800E172C_name_81(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
+    NameHelpWinData *win;
+    char *str;
+    omObjData *obj;
+
+    win = HuMemMemoryAllocTemp(sizeof(NameHelpWinData));
+    if (win != NULL) {
+        win->type = arg0;
+        win->unk02 = arg1;
+        win->unk04 = arg2;
+        win->unk01 = arg3;
+        obj = omAddObj(0x100, 0, 0, -1, func_800E16C4_name_81);
+        win->obj = obj;
+        obj->data = win;
+        omSetStatBit(win->obj, 0x80);
+        win->winID = -1;
+        if (arg0 != 6) {
+            win->mem = NULL;
+        } else {
+            str = HuMemMemoryAllocTemp(8);
+            win->mem = str;
+            sprintf(str, D_80102450_name_81, D_800D41C2_main);
+            return (s32)win;
+        }
+    }
+    return (s32)win;
+}
 
 s32 func_800E1824_name_81(s32 arg0, s32 arg1, s32 arg2) {
     return func_800E172C_name_81(arg0, -1, arg1, arg2);
