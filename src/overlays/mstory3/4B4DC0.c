@@ -1,4 +1,6 @@
 #include "common.h"
+void func_80108A94_mstory3();
+
 typedef struct SplinePath {
     s16 n;
     s16 flags;
@@ -618,7 +620,20 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B4DC0", D_801156B0_mstory3);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B4DC0", D_801156BC_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B4DC0", func_8010A7D0_mstory3);
+void func_8010A7D0_mstory3(omObjData *obj) {
+    s16 model = obj->model[1];
+
+    HuPrcSleep(20);
+    func_8001C258_main(obj->model[3], 0x4000, 0x4000);
+    func_8001EF6C_main(obj->model[3], obj->model[1], "item_hook");
+    func_8001C258_main(obj->model[3], 4, 0);
+    func_8001C624_main(model, HmfModelData[obj->motion[3]].unk02, 0, 10, 0);
+    func_80107244_mstory3(model);
+    func_8001C624_main(model, HmfModelData[obj->motion[4]].unk02, 0, 10, 0);
+    func_80107244_mstory3(model);
+    D_80115BC0_mstory3[0].func = func_80108A94_mstory3;
+    D_80115BC0_mstory3[0].state = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B4DC0", func_8010A8EC_mstory3);
 
