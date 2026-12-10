@@ -33,6 +33,39 @@ extern s16 D_80102BC0_name_81[2];
 extern s16 D_80102BC4_name_81[2][2];
 extern s32 D_80102BCC_name_81[2];
 
+typedef struct ItemRect {
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} ItemRect;
+
+typedef struct DefinitelyNotItemRect {
+    s8 x[100500];
+} DefinitelyNotItemRect;
+
+typedef struct ItemRectTable {
+    ItemRect *rects[6];
+} ItemRectTable; // sizeof 0x18
+
+typedef struct DefinitelyNotItemRectTable {
+    DefinitelyNotItemRect *notRects[6];
+} DefinitelyNotItemRectTable; // sizeof 0x18
+
+typedef struct Sp18Struct {
+    ItemRectTable rectTable;
+    DefinitelyNotItemRectTable notRectTable1;
+    DefinitelyNotItemRectTable notRectTable2;
+} Sp18Struct;
+
+typedef struct ItemSlotEntry {
+    /* 0x00 */ s16 obj;
+    /* 0x02 */ s16 x;
+    /* 0x04 */ s16 y;
+    /* 0x06 */ s16 w;
+    /* 0x08 */ s16 h;
+} ItemSlotEntry;
+
 void func_800DD9A0_name_81(void) {
     if ((u32)D_800D2094_main >= (u32)(D_80100F38_name_81 + 4)) {
         HuAudFXPlay(0x104);
@@ -59,7 +92,43 @@ void func_800DF1B0_name_81(void) {
     D_80102BB4_name_81 = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DF210_name_81);
+void func_800DF210_name_81(void) {
+    ItemSlotEntry *entry;
+    s32 i;
+
+    for (i = 0; i < ARRAY_COUNT(D_80102B70_name_81); i++) {
+        entry = &D_80102B70_name_81[i];
+        if (entry->obj != -1) {
+            func_8005F364_main(entry->obj);
+            entry->obj = -1;
+        }
+    }
+
+    if (D_80102BA4_name_81 != NULL) {
+        omDelObj(D_80102BA4_name_81);
+        D_80102BA4_name_81 = NULL;
+    }
+
+    if (D_80102BB0_name_81 != -1) {
+        HuSprGrpKill(D_80102BB0_name_81);
+        D_80102BB0_name_81 = -1;
+    }
+
+    if (D_80102BB2_name_81 != -1) {
+        HuSprKill(D_80102BB2_name_81);
+        D_80102BB2_name_81 = -1;
+    }
+
+    if (D_80102BB4_name_81 != -1) {
+        HuSprGrpKill(D_80102BB4_name_81);
+        D_80102BB4_name_81 = -1;
+    }
+
+    if (D_80102BB6_name_81 != -1) {
+        HuSprKill(D_80102BB6_name_81);
+        D_80102BB6_name_81 = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800DF348_name_81);
 
