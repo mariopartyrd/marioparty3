@@ -191,7 +191,43 @@ void func_80106D04_mgresultduel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106D0C_mgresultduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106F38_mgresultduel);
+extern s32 D_800A178C_main[][6];
+extern s8 D_80109311_mgresultduel;
+extern UnkOmData D_8010932C_mgresultduel;
+void func_801074B0_mgresultduel(void);
+void func_80107170_mgresultduel(void);
+
+void func_80106F38_mgresultduel(void) {
+    omObjData *obj;
+    s32 chr;
+
+    obj = omAddObj(0x14, 5, 8, -1, NULL);
+    D_8010932C_mgresultduel.unk_00 = obj;
+    chr = GwPlayer[D_80109311_mgresultduel].chr;
+    obj->model[1] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][3], 0x2B9);
+    func_8001C814_main(obj->model[1], 2, 2);
+    Hu3DModelPosSet(obj->model[1], 460.0f, 0.0f, 2300.0f);
+    obj->model[2] = func_8000B108_main(9, 0x2B9);
+    Hu3DModelPosSet(obj->model[2], 460.0f, -5.0f, 2300.0f);
+    Hu3DModelScaleSet(obj->model[2], 1.0f, 1.0f, 1.0f);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 1));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x2F));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0x36));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x25));
+    func_8001C5B4_main(obj->model[1], obj->motion[0]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    omPrcSetDestructor(0, func_801074B0_mgresultduel);
+    D_8010932C_mgresultduel.objFunc = func_80107170_mgresultduel;
+    while (1) {
+        D_8010932C_mgresultduel.objFunc(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80107170_mgresultduel(void) {
 }
