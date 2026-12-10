@@ -306,7 +306,21 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B410_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B55C_hide_and_sneak);
+extern CoconutConkWork D_8010CC44_hide_and_sneak[];
+void func_8010B410_hide_and_sneak(omObjData *obj);
+
+void func_8010B55C_hide_and_sneak(void) {
+    s8 i;
+    CoconutConkWork *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010CC44_hide_and_sneak[i];
+        obj = omAddObj(900, 1, 1, -1, func_8010B410_hide_and_sneak);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B600_hide_and_sneak);
 
