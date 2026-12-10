@@ -461,7 +461,31 @@ s32 func_800D9098_name_81(Object *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D90D0_name_81);
+void func_800D90D0_name_81(Object *obj, s16 motion, u16 arg2) {
+    u16 t;
+    u16 id;
+
+    s32 m;
+
+    if (obj->unk44 == -1) {
+        return;
+    }
+    if (motion == -1) {
+        t = obj->unk46;
+        id = t;
+        (&obj->unk46)[1] = motion;
+    } else {
+        m = motion;
+        if (obj->unk44 - 1 < m) {
+            return;
+        }
+        id = obj->omObj1->motion[m];
+        (&obj->unk46)[1] = motion;
+    }
+    func_8001F304_main(obj->omObj1->model[0], id);
+    t = 0;
+    func_8001C814_main(obj->omObj1->model[t], -1, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D918C_name_81);
 
