@@ -1,6 +1,13 @@
 #include "common.h"
 #include "game/object.h"
 #include "../ovl_81_name/ovl_81.h"
+typedef struct MgResultDuelMotion {
+    char unk_00[0x14];
+    f32 unk_14;
+} MgResultDuelMotion;
+void func_8002FD8C_main(s16, s32, char *, s32, s32);
+MgResultDuelMotion *func_8001D33C_main(s16, char *);
+extern char D_80108EC0_mgresultduel[];
 
 typedef struct UnkOmData {
     omObjData *unk_00;
@@ -159,7 +166,13 @@ void func_80106730_mgresultduel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106744_mgresultduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106850_mgresultduel);
+void func_80106850_mgresultduel(omObjData *obj, s32 motion) {
+    func_8002FD8C_main(obj->model[1], HmfModelData[obj->model[1]].unk02, D_80108EC0_mgresultduel, 0x4C, 0x46);
+    if ((s16)motion >= 0) {
+        func_8002FD8C_main(obj->model[1], (s16)motion, D_80108EC0_mgresultduel, 0x4C, 0x46);
+    }
+    func_8001D33C_main(obj->model[1], D_80108EC0_mgresultduel)->unk_14 = (GwSystem.bank_coins - 5) * 60;
+}
 
 extern s32 D_800A178C_main[][6];
 extern s8 D_80109310_mgresultduel;
