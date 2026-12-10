@@ -1,4 +1,18 @@
 #include "common.h"
+typedef struct storm_chasersHostWork {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05[0xAF];
+} storm_chasersHostWork; // sizeof 0xB4
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1404_minigame(omObjData *, s32, f32);
+extern omObjData *D_800EC1C0_minigame[];
+extern s16 D_8010CF08_storm_chasers;
+extern f32 D_800EB73C_minigame;
+
 void func_8010B1B0_storm_chasers(omObjData *);
 extern omObjData *D_800EC598_minigame[];
 
@@ -180,7 +194,27 @@ void func_801061C0_storm_chasers(void) {
     func_8000BBD4_main(D_8010CF0A_storm_chasers, (s16)(s32)D_8010CF0C_storm_chasers, (s16)(s32)D_8010CF10_storm_chasers);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80106218_storm_chasers);
+void func_80106218_storm_chasers(omObjData *obj) {
+    storm_chasersHostWork *work;
+
+    D_8010CF0C_storm_chasers = 160.0f;
+    D_8010CF10_storm_chasers = 120.0f;
+    D_8010CF08_storm_chasers = func_8000B838_main(0x500000);
+    D_8010CF0A_storm_chasers = InitEspriteSlot(D_8010CF08_storm_chasers, 0, 0);
+    func_8000BC48_main(D_8010CF0A_storm_chasers, 0x5000);
+    func_8000BBD4_main(D_8010CF0A_storm_chasers, D_8010CF0C_storm_chasers, D_8010CF10_storm_chasers);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    work = HuMemAllocTag(0xB4, 31000);
+    obj->data = work;
+    memset(work, 0, 0xB4);
+    work->unk03 = 1;
+    work->unk04 = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.5f);
+    func_800E1310_minigame(obj, D_800EB73C_minigame);
+    func_800E1404_minigame(D_800EC1C0_minigame[0], 0, 500.0f);
+    obj->func = (void (*)(omObjData *))func_801061C0_storm_chasers;
+}
 
 void func_8010637C_storm_chasers(void) {
     omAddObj(150, 1, 0, -1, func_80106218_storm_chasers);
