@@ -1058,7 +1058,47 @@ void func_80109E68_mstory4(omObjData *obj) {
     D_801121DC_mstory4 = func_80108280_mstory4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80109EA4_mstory4);
+extern struct {
+    omObjData *obj;
+    void (*func)();
+    s32 unk8;
+    s32 unkC;
+} D_801121F0_mstory4;
+extern Vec D_80112268_mstory4;
+extern Vec D_80111C88_mstory4;
+extern s16 D_8011228C_mstory4;
+void func_8010A05C_mstory4();
+void func_8010A064_mstory4();
+
+void func_80109EA4_mstory4(void) {
+    omObjData *obj;
+
+    obj = omAddObj(0x14, 4, 8, -1, NULL);
+    D_801121F0_mstory4.obj = obj;
+    D_801121F0_mstory4.unk8 = 0;
+    D_801121F0_mstory4.unkC = 0;
+    obj->model[1] = func_8000B108_main(0x800A0, 0x2B9);
+    obj->model[2] = Hu3DModelLink(D_8011228C_mstory4);
+    func_8000B460_main(obj, 0, 0x80000);
+    func_8000B460_main(obj, 1, 0x1D0076);
+    func_8000B460_main(obj, 2, 0x1D0077);
+    func_8001C5B4_main(obj->model[1], obj->motion[1]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 340.0f, 0.0f);
+    D_80112268_mstory4 = D_80111C88_mstory4;
+    Hu3DModelPosSet(obj->model[1], D_80112268_mstory4.x, D_80112268_mstory4.y, D_80112268_mstory4.z);
+    Hu3DModelPosSet(obj->model[2], D_80112268_mstory4.x, -5.0f, D_80112268_mstory4.z);
+    omPrcSetDestructor(0, func_8010A05C_mstory4);
+    D_801121F0_mstory4.func = func_8010A064_mstory4;
+    while (1) {
+        D_801121F0_mstory4.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010A05C_mstory4(void) {
 }
