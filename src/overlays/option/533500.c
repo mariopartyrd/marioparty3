@@ -1,4 +1,5 @@
 #include "common.h"
+extern u8 D_800D09A8_main;
 
 extern Vec D_801136F4_option;
 extern Vec D_80113700_option;
@@ -863,7 +864,40 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010A498_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010A66C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010A8DC_option);
+void func_8010A8DC_option(s32 mode, s32 *x, s32 *y) {
+    s32 posX = 160;
+    s32 posY = 120;
+
+    switch (mode) {
+        case 0:
+            if (!(D_800D09A8_main & 1)) {
+                posX = 224;
+                posY = 56;
+            } else {
+                posX = 184;
+                posY = 56;
+            }
+            break;
+        case 1:
+        case 2:
+            posX = 160;
+            posY = 130;
+            break;
+        case 3:
+        case 4:
+            posX = 160;
+            posY = 130;
+            break;
+        case 5:
+            posX = 160;
+            posY = 130;
+            break;
+        case 6:
+            break;
+    }
+    *x = posX;
+    *y = posY;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010A940_option);
 
