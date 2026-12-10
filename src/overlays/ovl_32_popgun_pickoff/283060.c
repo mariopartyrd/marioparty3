@@ -1,4 +1,9 @@
 #include "common.h"
+void func_800E18D8_minigame(void);
+extern u16 D_800EC280_minigame;
+extern s16 D_8010CBD4_popgun_pickoff[];
+s16 func_80109108_popgun_pickoff(s32 arg0);
+void func_80107B20_popgun_pickoff(omObjData *);
 
 typedef struct PopShot {
     /* 0x00 */ Vec pos;
@@ -390,7 +395,18 @@ void func_8010704C_popgun_pickoff(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80107A54_popgun_pickoff);
+void func_80107A54_popgun_pickoff(void) {
+    s32 i;
+
+    func_800E18D8_minigame();
+    D_8010CBD4_popgun_pickoff[0] = func_80109108_popgun_pickoff(0x530002);
+    D_8010CBD4_popgun_pickoff[1] = func_80109108_popgun_pickoff(0x530003);
+    D_8010CBD4_popgun_pickoff[8] = func_80109108_popgun_pickoff(0x530006);
+    D_800EC280_minigame = 0;
+    for (i = 0; i < 2; i++) {
+        D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(2, 11, 50, -1, func_80107B20_popgun_pickoff);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010CA78_popgun_pickoff);
 
