@@ -76,7 +76,7 @@ void opContErrorKill(void);
 void opDemoObjKillAll(void);
 void opWipeKill(s32);
 
-void opEspKill(void);
+void opEspKill(s32);
 void opAnimKill(s32);
 
 void func_8000BBFC_main(u16, s16);
@@ -219,7 +219,12 @@ void opEspCreate(s32 index, s16 sprite) {
     opSprPosSet(index, 160, 120);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opEspKill);
+void opEspKill(s32 index) {
+    if (D_80114EB0_opening[index].unk_00 != -1) {
+        func_8000C184_main(D_80114EB0_opening[index].unk_00);
+    }
+    D_80114EB0_opening[index].unk_00 = -1;
+}
 
 void opSprCreate(s32 arg0, s32 arg1) {
     opAnimCreate(arg0, arg1);
@@ -232,7 +237,7 @@ void opSprBGCreate(s32 index, s32 arg1) {
 }
 
 void opSprKill(s32 arg0) {
-    opEspKill();
+    opEspKill(arg0);
     opAnimKill(arg0);
 }
 
