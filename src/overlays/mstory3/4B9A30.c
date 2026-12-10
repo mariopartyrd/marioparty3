@@ -757,7 +757,17 @@ void func_801103E8_mstory3(omObjData *obj) {
     D_80115CB4_mstory3 = (void *)func_8010D774_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80110474_mstory3);
+void func_801074D8_mstory3(omObjData *, f32, s32);
+
+void func_80110474_mstory3(omObjData *obj) {
+    CAST(0).unk0C = 1;
+    CAST(0).unk10 = 31;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_801074D8_mstory3(obj, 1.5f, 60);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    CAST(0).unk0C = 0;
+    CAST(0).func = func_8010D774_mstory3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80110558_mstory3);
 
