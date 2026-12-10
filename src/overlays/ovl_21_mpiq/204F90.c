@@ -1,4 +1,5 @@
 #include "common.h"
+void func_80107FC4_mpiq(void);
 
 extern s16 D_8010C9C2_mpiq;
 extern s32 D_8010C9D8_mpiq;
@@ -195,7 +196,17 @@ void func_80107E90_mpiq(f32 x, f32 y, f32 z) {
     omSetTra(D_8010CAD0_mpiq, x, y, z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107F28_mpiq);
+void func_80107F28_mpiq(void) {
+    omObjData *obj = omAddObj(255, 1, 0, -1, (void (*)(omObjData *))func_80107FC4_mpiq);
+    s32 *data;
+
+    D_8010CAD4_mpiq = obj;
+    data = obj->data = HuMemAllocTag(8, 31000);
+    data[0] = 0;
+    obj->model[0] = func_8000B108_main(0x230009, 0x69D);
+    Hu3DModelScaleSet(obj->model[0], 1.5f, 1.5f, 1.5f);
+    data[1] = 0;
+}
 
 void func_80107FC4_mpiq(void) {
 }
