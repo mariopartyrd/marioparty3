@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../ovl_80_shared_board/FA250.h"
+
 extern s16 D_80107784_opboardtutorial;
 
 s32 func_800329B4_main(void *);
@@ -67,7 +68,39 @@ void func_801063A4_opboardtutorial(void);
 void func_80106F40_opboardtutorial(void);
 extern u16 D_800D530C_main;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801059A0_opboardtutorial);
+extern u32 D_80107660_opboardtutorial[];
+extern s32 *D_80107720_opboardtutorial[];
+extern u8 D_80107760_opboardtutorial;
+void func_800D95C4_shared_board(f32);
+void func_80107408_opboardtutorial(void);
+void func_801074A4_opboardtutorial(omObjData *obj);
+void func_801074E8_opboardtutorial(void);
+void func_80107550_opboardtutorial(void);
+
+void func_801059A0_opboardtutorial(void) {
+    s32 i;
+    s32 j;
+
+    D_80107760_opboardtutorial = GwSystem.current_board_index;
+    omInitObjMan(0x32, 0x32);
+    func_80107550_opboardtutorial();
+    func_801074E8_opboardtutorial();
+    func_800D95C4_shared_board(1000.0f);
+    func_8005A6B0_main();
+    omAddPrcObj(func_80107408_opboardtutorial, 0x300, 0x2000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_801074A4_opboardtutorial);
+
+    for (i = 1; i < 8; i++) {
+        for (j = 0; j < D_80107660_opboardtutorial[0]; j++) {
+            D_80107720_opboardtutorial[i][j + 1] = func_80017BB8_main(i, D_80107660_opboardtutorial[j + 1]);
+        }
+    }
+    GwPlayer[0].chr = 3;
+    GwPlayer[1].chr = 2;
+    GwPlayer[2].chr = 0;
+    GwPlayer[3].chr = 4;
+    func_8004A208_main();
+}
 
 s16 func_80105AFC_opboardtutorial(s32 arg0, s32 arg1) {
     s16 model = func_8000B108_main(arg0, arg1);
