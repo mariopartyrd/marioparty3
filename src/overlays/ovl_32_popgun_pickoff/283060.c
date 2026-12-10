@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct PopShot {
     /* 0x00 */ Vec pos;
     /* 0x0C */ f32 vx;
@@ -133,7 +134,38 @@ extern s32 D_8010DDF0_popgun_pickoff;
 extern void *D_8010DDDC_popgun_pickoff[];
 void func_8010B120_popgun_pickoff(s16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801059A0_popgun_pickoff);
+extern u8 D_800EBEB0_minigame[];
+s32 func_8000B638_main(void);
+void func_80021BE0_main(void *, s32);
+void func_800E1804_minigame(void);
+void func_80105AFC_popgun_pickoff(omObjData *);
+void func_80106068_popgun_pickoff(void);
+void func_80109260_popgun_pickoff(s32);
+void func_80107A54_popgun_pickoff(void);
+
+void func_801059A0_popgun_pickoff(void) {
+    omObjData *obj;
+    u8 cam;
+
+    Hu3DAnimInit(1);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    omInitObjMan(0x10, 0);
+    func_8004A208_main();
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutView);
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 45.0f, 80.0f, 8000.0f);
+    func_800E1804_minigame();
+    func_80105AFC_popgun_pickoff(obj);
+    func_80106068_popgun_pickoff();
+    func_80109260_popgun_pickoff(0x80);
+    func_80107A54_popgun_pickoff();
+    func_8001F38C_main(0xB4, 0xB4, 0xB4);
+    WipeCreateIn(0xFF, 0x10);
+}
 
 void func_80105AFC_popgun_pickoff(omObjData *obj) {
     HuCamera *camera;
