@@ -1,4 +1,5 @@
 #include "common.h"
+void func_8010C494_river_raiders(omObjData *);
 
 typedef struct CoconutConkWork {
     /* 0x00 */ omObjData *obj;
@@ -715,7 +716,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010BE
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010C494_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010C890_river_raiders);
+void func_8010C890_river_raiders(void) {
+    s16 i;
+    RRBoat *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 30; i++) {
+        slot = &D_8010DD08_river_raiders.b[i];
+        obj = omAddObj(550, 5, 5, -1, func_8010C494_river_raiders);
+        obj->work[0] = i;
+        if (i < 20) {
+            obj->work[1] = 0;
+        }
+        if (i >= 20 && i < 24) {
+            obj->work[1] = 1;
+        }
+        if (i >= 24) {
+            obj->work[1] = 2;
+        }
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010C980_river_raiders);
 
