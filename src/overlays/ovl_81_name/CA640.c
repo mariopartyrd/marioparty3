@@ -79,7 +79,25 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102540_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E2870_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E28B0_name_81);
+void func_800E28B0_name_81(void) {
+    if (D_80102CA6_name_81 & 0x20) {
+        func_8003B128_main(D_80102C30_name_81);
+    }
+    if (D_80102CA6_name_81 & 0x10) {
+        HuSprGrpKill(D_80102CA8_name_81);
+        HuSprKill(D_80102CAA_name_81[0]);
+        HuSprKill(D_80102CAA_name_81[1]);
+    }
+    if (D_80102CB0_name_81 != NULL) {
+        omDelObj(D_80102CB0_name_81);
+        D_80102CB0_name_81 = NULL;
+    }
+    if (D_80102CB4_name_81 != NULL) {
+        omDelObj(D_80102CB4_name_81);
+        D_80102CB4_name_81 = NULL;
+    }
+    D_80102CA6_name_81 &= ~(0x20 | 0x10);
+}
 
 void func_800E2978_name_81(omObjData *obj) {
     s32 i;
