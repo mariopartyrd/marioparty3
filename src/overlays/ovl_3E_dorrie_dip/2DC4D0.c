@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_80109C14_dorrie_dip(omObjData *);
 typedef struct DorrieDip9B28Work {
     /* 0x00 */ char unk00[0x48];
@@ -328,7 +329,23 @@ void func_80109520_dorrie_dip(void) {
     D_8010A250_dorrie_dip = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801095FC_dorrie_dip);
+void func_801095FC_dorrie_dip(omObjData *obj) {
+    s32 *data = obj->data;
+    s32 i;
+    s16 model;
+    s32 *flags;
+
+    for (i = 0; i < 9; i++) {
+        flags = (s32 *)(i * 4 + (s32)data);
+        if (*flags & 1) {
+            model = obj->model[i];
+            if (HmfModelData[model].unk40 >= D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+                func_8001C258_main(model, 4, 4);
+                *flags &= ~1;
+            }
+        }
+    }
+}
 
 void func_801096F0_dorrie_dip(void) {
     omAddPrcObj(func_80109738_dorrie_dip, 80, 0, 0);
