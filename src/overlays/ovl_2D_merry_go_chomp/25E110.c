@@ -1,4 +1,11 @@
 #include "common.h"
+void func_8010BDE8_merry_go_chomp(omObjData *obj);
+void func_8010BEBC_merry_go_chomp(void);
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_8010C400_merry_go_chomp;
+
 void func_80106054_merry_go_chomp(Gfx **, s32, s32);
 void func_8010637C_merry_go_chomp(void);
 extern HuSprite_Unk84_Struct *D_8010C414_merry_go_chomp;
@@ -1013,6 +1020,25 @@ void func_8010BEB4_merry_go_chomp(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010BEBC_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010C030_merry_go_chomp);
+void func_8010C030_merry_go_chomp(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x32);
+    omInitObjMan(0x3C, 0);
+    func_8004A208_main();
+    func_8010BEBC_merry_go_chomp();
+    HmfLightMaxSet(1);
+    HmfLightMaxSet(2);
+    HmfLightDirSet(0, -33.0f, 0.0f, 115.0f);
+    HmfLightDirSet(1, -33.0f, 0.0f, 115.0f);
+    HmfLightDirSet(2, -33.0f, 0.0f, 115.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(&D_8010C400_merry_go_chomp, 0);
+    func_80045010_main(&D_8010C400_merry_go_chomp, 1);
+    omAddObj(0x5DC, 0, 0, -1, func_8010BDE8_merry_go_chomp);
+    omAddObj(0x5DC, 0, 0, -1, func_8010BBD8_merry_go_chomp);
+    func_80105A74_merry_go_chomp();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", D_8010C400_merry_go_chomp);
