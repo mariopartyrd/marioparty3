@@ -1832,7 +1832,20 @@ void func_801097D4_stacked_deck(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010C188_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010C524_stacked_deck);
+void func_8010C188_stacked_deck(omObjData *obj);
+
+void func_8010C524_stacked_deck(void) {
+    s16 i;
+    StackedDeckSlot *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 12; i++) {
+        slot = &D_8010FA48_stacked_deck[i];
+        obj = omAddObj(550, 3, 3, -1, func_8010C188_stacked_deck);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 void func_8010C5C8_stacked_deck(omObjData *obj) {
     StackedDeckSlot *w;
