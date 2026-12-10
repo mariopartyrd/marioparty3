@@ -2049,7 +2049,36 @@ void func_8010E904_duel01(void) {
     func_8001C92C_main(*D_801194A0_duel01->omObj1->model, 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010E954_duel01);
+typedef struct D01SpacePair {
+    s16 from;
+    s16 to;
+} D01SpacePair;
+
+extern s16 D_80118750_duel01[];
+extern D01SpacePair D_80118754_duel01[];
+
+void func_8010E954_duel01(s16 arg0) {
+    Object *obj;
+    SpaceData *from;
+    s32 pad[2];
+
+    if (D_801194AC_duel01[arg0] != NULL) {
+        return;
+    }
+    if (D_801194A8_duel01 == NULL) {
+        obj = func_800D8010_name_81(0x2D, NULL);
+        func_800D8944_name_81(obj);
+        D_801194A8_duel01 = obj;
+    } else {
+        obj = func_800D8B18_name_81(D_801194A8_duel01);
+    }
+    D_801194AC_duel01[arg0] = obj;
+    obj->flags |= 2;
+    func_8001C814_main(obj->omObj1->model[0], 2, 1);
+    HuVecCopy3F(&obj->coords, &MBDMasuGet(D_80118750_duel01[arg0])->coords);
+    from = MBDMasuGet(D_80118754_duel01[arg0].from);
+    func_800EB708_name_81((s32)&from->coords, (s32)&MBDMasuGet(D_80118754_duel01[arg0].to)->coords, (unkStruct01 *)&obj->rot);
+}
 
 void func_8010EA74_duel01(void) {
     s32 i;
