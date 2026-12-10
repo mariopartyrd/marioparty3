@@ -290,6 +290,7 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_44_game_guys_magic_boxes/308D10.c.o \
 	build/src/overlays/ovl_43_game_guys_lucky_7/3010E0.c.o \
 	build/src/overlays/option/5334D0.c.o \
+	build/src/overlays/option/533500.c.o \
 	build/src/overlays/w10/3B3620.c.o \
 	build/src/overlays/ovl_81_name/C9330.c.o \
 	build/src/overlays/ovl_81_name/C1D60.c.o \
