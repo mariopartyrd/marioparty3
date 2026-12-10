@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern s16 D_8010B3BC_coconut_conk;
 extern u16 D_8010B3BE_coconut_conk;
 extern f32 D_8010B3C0_coconut_conk;
@@ -170,7 +171,14 @@ f32 func_80105B88_coconut_conk(f32 arg0, f32 *arg1, f32 arg2) {
     return arg0 + temp_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80105BA4_coconut_conk);
+extern char *D_8010AF98_coconut_conk[];
+
+void func_80105BA4_coconut_conk(omObjData *obj, u8 anim) {
+    u8 chr = GwPlayer[obj->work[0]].chr;
+
+    func_80033354_main(D_8010B1DC_coconut_conk);
+    D_8010B1DC_coconut_conk = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010B1D0_coconut_conk[anim], 0, D_8010AF98_coconut_conk[chr]);
+}
 
 void func_80105C58_coconut_conk(void) {
 }
