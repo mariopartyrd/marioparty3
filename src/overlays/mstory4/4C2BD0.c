@@ -1734,7 +1734,38 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111FC8_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010D1A0_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010E5C4_mstory4);
+void func_8010E5C4_mstory4(void *arg0, f32 x, f32 y, f32 z, s32 frames, s32 turn) {
+    Vec start;
+    Vec diff;
+    Vec step;
+    Vec cur;
+    s16 model;
+    f32 t;
+
+    model = ((omObjData *)arg0)->model[6];
+    start.x = HmfModelData[model].pos.x;
+    start.y = HmfModelData[model].pos.y;
+    start.z = HmfModelData[model].pos.z;
+    diff.x = x - start.x;
+    diff.y = y - start.y;
+    diff.z = z - start.z;
+    if (turn != 0) {
+        Hu3DModelRotSet(model, 0.0f, -(atan2df(diff.z, diff.x) - 90.0f), 0.0f);
+    }
+    t = frames;
+    step.x = diff.x / t;
+    step.y = diff.y / t;
+    step.z = diff.z / t;
+    for (t = 0.0f; t < frames; t += 1.0f) {
+        cur.x = t * step.x + start.x;
+        cur.y = t * step.y + start.y;
+        cur.z = t * step.z + start.z;
+        Hu3DModelPosSet(model, cur.x, cur.y, cur.z);
+        HuPrcVSleep();
+    }
+    Hu3DModelPosSet(model, x, y, z);
+    HuPrcVSleep();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010E7C0_mstory4);
 
