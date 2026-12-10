@@ -19,7 +19,30 @@ typedef struct NameModelWork {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DC800_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCA64_name_81);
+typedef struct NameEffectArgs {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ Vec *pos;
+    /* 0x0C */ f32 scale;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[8];
+} NameEffectArgs; // sizeof 0x20
+void func_800DC800_name_81(void);
+
+Process *func_800DCA64_name_81(s32 arg0, s32 arg1, Vec *pos, f32 scale, s32 arg4) {
+    Process *process = omAddPrcObj(func_800DC800_name_81, 0, 0, 0x40);
+    NameEffectArgs *work = HuMemMemoryAlloc(process->heap, sizeof(NameEffectArgs));
+
+    process->user_data = work;
+    work->unk00 = arg0;
+    work->unk04 = arg1;
+    work->pos = pos;
+    work->scale = scale;
+    work->unk10 = arg4;
+    work->unk14 = 0;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCB04_name_81);
 
