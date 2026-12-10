@@ -53,6 +53,20 @@ typedef struct BroadsideExitWork {
 
 void func_8010A158_baby_bowser_broadside(s32);
 
+extern s16 D_8010FEC0_baby_bowser_broadside[];
+extern s16 D_8010FECC_baby_bowser_broadside[];
+extern s16 D_8010FEDC_baby_bowser_broadside[];
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_800EBE28_minigame;
+void func_80105B94_baby_bowser_broadside(void);
+void func_80105F64_baby_bowser_broadside(omObjData *obj);
+void func_80105DE4_baby_bowser_broadside(omObjData *obj);
+void Hu3DAnimInit(s32);
+void func_8000B5F0_main(u8 arg0);
+s32 func_8000B638_main(void);
+void func_800142A0_main(s32);
+
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
 }
@@ -63,7 +77,33 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", 
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", D_8010FEDC_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801059BC_baby_bowser_broadside);
+void func_801059BC_baby_bowser_broadside(void) {
+    u8 camIndex;
+
+    Hu3DAnimInit(50);
+    func_800142A0_main(0x30);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -56.0f, 50.0f, 56.0f);
+    func_8000B5F0_main(1);
+    camIndex = func_8000B638_main();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 30.0f, 80.0f, 6000.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80109ED0_baby_bowser_broadside();
+    func_80105B94_baby_bowser_broadside();
+    omAddObj(1000, 0, 0, -1, func_80105F64_baby_bowser_broadside);
+    omAddObj(2000, 0, 0, -1, func_80105DE4_baby_bowser_broadside);
+    func_80045010_main(D_8010FEC0_baby_bowser_broadside, 1);
+    func_80045010_main(D_8010FECC_baby_bowser_broadside, 1);
+    func_80045010_main(D_8010FEDC_baby_bowser_broadside, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80105B94_baby_bowser_broadside);
 
