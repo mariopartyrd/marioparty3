@@ -99,7 +99,62 @@ typedef struct DorrieDipFlags {
     /* 0x00 */ u32 flags;
 } DorrieDipFlags;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
+extern f32 D_800EB774_minigame;
+extern s16 D_800EBE28_minigame;
+extern u8 D_800EBEB0_minigame[];
+extern s16 D_800EC280_minigame;
+extern u8 D_8010A040_dorrie_dip[];
+extern s8 D_8010A1F8_dorrie_dip;
+void func_80021BE0_main(void *, s32);
+void func_800E18D8_minigame(void);
+void func_800E5EA0_minigame(void *);
+void func_80105B44_dorrie_dip(f32, f32, f32, f32, f32, f32, f32);
+void func_80105C7C_dorrie_dip(omObjData *);
+void func_8010601C_dorrie_dip(void);
+void func_80106538_dorrie_dip(void);
+void func_80106DB8_dorrie_dip(s32);
+void func_80107690_dorrie_dip(void);
+void func_80107D58_dorrie_dip(void);
+void func_80108800_dorrie_dip(void);
+void func_80108B98_dorrie_dip(void);
+void func_80109520_dorrie_dip(void);
+void func_801096F0_dorrie_dip(void);
+void func_80109978_dorrie_dip(void);
+void func_80109B28_dorrie_dip(void);
+
+void func_801059A0_dorrie_dip(void) {
+    omObjData *obj;
+
+    omInitObjMan(30, 10);
+    Hu3DAnimInit(16);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(0x40);
+    func_8004A208_main();
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutView);
+    omSetStatBit(obj, 0xA0);
+    func_80105B44_dorrie_dip(500.0f, 345.0f, 0.0f, 0.0f, 0.0f, 190.0f, 0.0f);
+    omOutView(obj);
+    func_8001F38C_main(0, 0, 0);
+    func_800E5EA0_minigame(D_8010A040_dorrie_dip);
+    D_800EBE28_minigame = 0;
+    D_800EC280_minigame = 0;
+    func_800E18D8_minigame();
+    D_800EB774_minigame = 1.0f;
+    WipeCreateIn(0xFF, 16);
+    func_80108800_dorrie_dip();
+    omAddObj(80, 0, 0, -1, func_80105C7C_dorrie_dip);
+    func_8010601C_dorrie_dip();
+    func_80106538_dorrie_dip();
+    omAddObj(4, 10, 60, -1, (void (*)(omObjData *))func_80106DB8_dorrie_dip);
+    func_80107690_dorrie_dip();
+    func_80107D58_dorrie_dip();
+    func_80108B98_dorrie_dip();
+    func_80109520_dorrie_dip();
+    func_801096F0_dorrie_dip();
+    func_80109978_dorrie_dip();
+    func_80109B28_dorrie_dip();
+    D_8010A1F8_dorrie_dip = 0;
+}
 
 extern s32 D_8010A1F4_dorrie_dip;
 s32 func_8000B638_main(void);
