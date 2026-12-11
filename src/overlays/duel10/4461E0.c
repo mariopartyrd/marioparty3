@@ -412,7 +412,44 @@ void func_80105B64_duel10(void) {
     omOvlGotoEx(0x5A, 0, 0x4190U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80105BA0_duel10);
+void func_80105BA0_duel10(void) {
+    s8 sp10;
+    s8 sp11;
+
+    omInitObjMan(0xA, 0);
+    func_800E94D0_name_81();
+    func_800E9B10_name_81(0x13, 0x247);
+    func_800E9F4C_name_81(0xD, &sp10, &sp11);
+    func_800ECD0C_name_81(0, sp10, sp11);
+    func_800E9F4C_name_81(2, &sp10, &sp11);
+    func_800ECD0C_name_81(1, sp10, sp11);
+    GwPlayer[0].nnlink = -1;
+    GwPlayer[0].nnidx = -1;
+    GwPlayer[1].nnlink = -1;
+    GwPlayer[1].nnidx = -1;
+    GwPlayer[0].stat = 1;
+    GwPlayer[1].stat = 1;
+    GwPlayer[2].stat = 1;
+    GwPlayer[3].stat = 1;
+    GwPlayer[0].chr = 0;
+    GwPlayer[1].chr = 1;
+    GwPlayer[0].pad = 0;
+    GwPlayer[1].pad = 1;
+    GwPlayer[2].pad = 2;
+    GwPlayer[3].pad = 3;
+    GwPlayer[0].coin = 10;
+    GwPlayer[1].coin = 10;
+    GwSystem.current_turn = 1;
+    GwSystem.current_player_index = 0;
+    func_800E9D9C_name_81();
+    func_800E9564_name_81();
+    func_800F8418_name_81(0, 0, 0);
+    func_800F8418_name_81(1, 1, 1);
+    GwSystem.bank_coins = 5;
+    GwSystem.playerIndexVisitingBowser = 0;
+    func_800EA760_name_81();
+    omOvlReturnEx(1);
+}
 
 void func_80105CD0_duel10(s32 arg0, s32 arg1, Vec *arg2) {
     f32 angle;
