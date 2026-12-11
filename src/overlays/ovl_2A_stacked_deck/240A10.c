@@ -67,6 +67,13 @@ extern s16 D_80111150_stacked_deck[];
 extern void *D_8010F708_stacked_deck[];
 extern char D_8010F42C_stacked_deck[];
 
+void func_8010C188_stacked_deck(omObjData *);
+typedef struct StackedDeckObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} StackedDeckObjSlot84; // sizeof 0x84
+extern StackedDeckObjSlot84 D_8010FA48_stacked_deck[];
+
 void func_801059A0_stacked_deck(void) {
     func_8010F134_stacked_deck();
 }
@@ -213,7 +220,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801097D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010C188_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010C524_stacked_deck);
+void func_8010C524_stacked_deck(void) {
+    s16 i;
+    StackedDeckObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 0xC; i++) {
+        slot = &D_8010FA48_stacked_deck[i];
+        obj = omAddObj(0x226, 3, 3, -1, func_8010C188_stacked_deck);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010C5C8_stacked_deck);
 
