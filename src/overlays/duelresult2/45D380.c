@@ -43,7 +43,28 @@ typedef struct BoardResultSprites {
 extern BoardResultSprites *D_80108DB4_duelresult2[3];
 extern BoardResultSprites *D_80108C30_duelresult2;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801059A0_duelresult2);
+void func_80108BF8_duelresult2(void);
+void func_80108BA0_duelresult2(void);
+void func_80108B7C_duelresult2(omObjData *);
+s32 func_800EFE20_name_81(f32);
+void func_801084F4_duelresult2(void);
+extern s32 D_80108DE8_duelresult2[16];
+
+void func_801059A0_duelresult2(void) {
+    u32 i;
+
+    omInitObjMan(80, 80);
+    func_80108BF8_duelresult2();
+    func_80108BA0_duelresult2();
+    func_8005A6B0_main();
+    omAddPrcObj(func_801084F4_duelresult2, 0x300, 0x4000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_80108B7C_duelresult2);
+    for (i = 0; i < 16; i++) {
+        do {
+            D_80108DE8_duelresult2[i] = func_800EFE20_name_81(7.0f);
+        } while (i != 0 && D_80108DE8_duelresult2[i - 1] == D_80108DE8_duelresult2[i]);
+    }
+}
 
 s16 func_80105A8C_duelresult2(s16 model, s32 dataNum, char *name) {
     void *data = DataRead(dataNum);
