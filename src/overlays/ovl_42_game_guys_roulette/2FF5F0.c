@@ -55,7 +55,6 @@ extern GameGuysRouletteCanvas D_8010AC20_game_guys_roulette;
 extern s16 D_8010AC34_game_guys_roulette;
 void func_80109FD0_game_guys_roulette(void);
 
-
 typedef struct GameGuysSpeeds {
     /* 0x00 */ s16 v[3][2];
 } GameGuysSpeeds;
@@ -270,7 +269,32 @@ s16 func_80109D98_game_guys_roulette(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_80109E6C_game_guys_roulette);
+void func_80109E6C_game_guys_roulette(void) {
+    s16 *pal;
+
+    D_8010AC38_game_guys_roulette.sprite = func_80109D98_game_guys_roulette(0x63000A, 0, 10, 0x80);
+    D_8010AC38_game_guys_roulette.win = (GameGuysRouletteWindow *)HuSprGet(D_8010AC38_game_guys_roulette.sprite, 0);
+    D_8010AC38_game_guys_roulette.values[0] = *D_8010AC38_game_guys_roulette.win->unk_84[0];
+    pal = (s16 *)D_8010AC38_game_guys_roulette.win->unk_84[3];
+    D_8010AC38_game_guys_roulette.values[1] = HuMemAllocTag(0x9600, 0x7918);
+    D_8010AC38_game_guys_roulette.values[2] = HuMemAllocTag(0x9600, 0x7918);
+    pal[0] = 1;
+    pal[1] = 0x3F;
+    pal[2] = 0x7C1;
+    pal[3] = 0x7FF;
+    pal[4] = -0x7FF;
+    pal[5] = -0x7C1;
+    pal[6] = -0x3F;
+    pal[7] = -2;
+    D_8010AC20_game_guys_roulette.sprite = func_80109D98_game_guys_roulette(0x63000A, 0, 10, 0x100);
+    D_8010AC20_game_guys_roulette.win = (GameGuysRouletteWindow *)HuSprGet(D_8010AC20_game_guys_roulette.sprite, 0);
+    D_8010AC20_game_guys_roulette.values[0] = *D_8010AC20_game_guys_roulette.win->unk_84[0];
+    pal = (s16 *)D_8010AC20_game_guys_roulette.win->unk_84[3];
+    D_8010AC20_game_guys_roulette.values[1] = HuMemAllocTag(0x9600, 0x7918);
+    D_8010AC20_game_guys_roulette.values[2] = HuMemAllocTag(0x9600, 0x7918);
+    pal[0] = 1;
+    pal[1] = 0;
+}
 
 void func_80109FD0_game_guys_roulette(void) {
     s32 i;
