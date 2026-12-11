@@ -262,7 +262,40 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010D5CC_mstory3);
 void func_8010D774_mstory3(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010D77C_mstory3);
+typedef struct MStory3Cast {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(void);
+    /* 0x08 */ s32 flags;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+} MStory3Cast; // sizeof 0x14
+extern MStory3Cast D_80115CB0_mstory3[];
+extern u8 D_80115DB1_mstory3;
+void func_8010D77C_mstory3(void) {
+    s16 se;
+    f32 z;
+    s32 vol;
+
+    while (TRUE) {
+        if (D_80115CB0_mstory3[0].unk0C == 1 && HmfModelData[D_80115CB0_mstory3[0].obj->model[1]].unk40 == 0.0f) {
+            CharFXPlay(D_80115CB0_mstory3[0].unk10, D_80115DB1_mstory3);
+        }
+        if (D_80115CB0_mstory3[2].unk0C == 1 && HmfModelData[D_80115CB0_mstory3[2].obj->model[1]].unk40 == 0.0f) {
+            se = CharFXPlay(D_80115CB0_mstory3[2].unk10, 6);
+            z = HmfModelData[D_80115CB0_mstory3[2].obj->model[1]].pos.z;
+            if (z <= 0.0f) {
+                vol = z / 15.0f + 127.0f;
+            } else {
+                vol = 127;
+            }
+            func_8004AAD0_main(se, vol);
+        }
+        if (D_80115CB0_mstory3[1].unk0C == 1 && HmfModelData[D_80115CB0_mstory3[1].obj->model[1]].unk40 == 0.0f) {
+            CharFXPlay(D_80115CB0_mstory3[1].unk10, 7);
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_8010D974_mstory3(void) {
 }
@@ -282,14 +315,6 @@ void func_8010D97C_mstory3(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010DA00_mstory3);
 
-typedef struct MStory3Cast {
-    /* 0x00 */ omObjData *obj;
-    /* 0x04 */ void (*func)(void);
-    /* 0x08 */ s32 flags;
-    /* 0x0C */ s32 unk0C;
-    /* 0x10 */ s32 unk10;
-} MStory3Cast; // sizeof 0x14
-extern MStory3Cast D_80115CB0_mstory3[];
 extern Vec D_801157DC_mstory3;
 extern Vec D_801157E8_mstory3;
 extern Vec D_801157F4_mstory3;
