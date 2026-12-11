@@ -83,6 +83,12 @@ extern Gfx D_8010DB60_slot_synch[];
 extern s16 D_800CDD6A_main;
 extern HmfModel *HmfModelData;
 
+extern s32 D_8010DFE8_slot_synch;
+extern s32 D_8010DFEC_slot_synch;
+extern s32 D_8010DFF0_slot_synch;
+void func_8010BB90_slot_synch(s32);
+void func_8010B754_slot_synch(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
 void func_80105B98_slot_synch(omObjData *obj) {
@@ -259,7 +265,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AC14_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AD68_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AF38_slot_synch);
+void func_8010AF38_slot_synch(void) {
+    HuCamera *cam;
+    s32 i;
+
+    Center.x = 0.0f;
+    Center.y = 184.8f;
+    Center.z = -708.8f;
+    CRot.x = 354.505f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    CZoom = 2000.0f;
+    func_8010BB90_slot_synch(0);
+    func_8010BB90_slot_synch(1);
+    D_8010DFF0_slot_synch = 0;
+    D_8010DFEC_slot_synch = 0;
+    D_8010DFE8_slot_synch = 0;
+    omAddObj(0x1F, 0, 0, -1, func_8010B754_slot_synch);
+    cam = gCameraList;
+    for (i = 1; i < D_800D1FF0_main; i++) {
+        cam->viewports[i].vp.vscale[0] = cam->viewports[0].vp.vscale[0];
+        cam->viewports[i].vp.vscale[1] = cam->viewports[0].vp.vscale[1];
+        cam->viewports[i].vp.vscale[2] = cam->viewports[0].vp.vscale[2];
+        cam->viewports[i].vp.vtrans[0] = cam->viewports[0].vp.vtrans[0];
+        cam->viewports[i].vp.vtrans[1] = cam->viewports[0].vp.vtrans[1];
+        cam->viewports[i].vp.vtrans[2] = cam->viewports[0].vp.vtrans[2];
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", D_8010DD28_slot_synch);
 
