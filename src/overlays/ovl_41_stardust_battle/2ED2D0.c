@@ -162,6 +162,9 @@ typedef struct StardustWorkG {
     /* 0x4C */ Vec unk_4C;
 } StardustWorkG;
 
+s16 func_8002C834_main(HmfData *, char *);
+void func_8010A690_stardust_battle(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -362,7 +365,17 @@ void func_8010A5A4_stardust_battle(void *arg0) {
     work->unk_28 = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010A5E0_stardust_battle);
+void func_8010A5E0_stardust_battle(omObjData *obj) {
+    StardustUnk *work = func_80111FEC_stardust_battle(obj);
+    HmfData *hmf = HmfModelData[obj->model[0]].hmf;
+
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.1f);
+    func_800E1310_minigame(obj, 5.0f);
+    func_8001C954_main(obj->model[0]);
+    *(s16 *)work->unk_2C = func_8002C834_main(hmf, "comet-nagare");
+    work->unk_30 = (s32)func_8010A690_stardust_battle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010A690_stardust_battle);
 
