@@ -112,7 +112,7 @@ extern u16 D_8011C9FE_mstory2;
 extern u8 D_8011C9FF_mstory2;
 void func_800138EC_main(s16, s32, s32);
 void func_80107824_mstory2(omObjData *, Vec *, s32, s32);
-struct UnkBufferHeader *func_80115E60_mstory2(Vec *, s32);
+struct UnkBufferHeader *func_80115E60_mstory2(Vec *, s16);
 void func_80116164_mstory2(struct UnkBufferHeader *, f32, Vec *);
 void func_80116A0C_mstory2(struct UnkBufferHeader *);
 void func_80106D58_mstory2(s16, s16, s16);
@@ -257,7 +257,85 @@ extern s16 D_8011C640_mstory2;
 void func_800E989C_minigame(void);
 void func_80050064_main(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80115E60_mstory2);
+typedef struct PathSeg {
+    f32 start;
+    f32 end;
+} PathSeg;
+typedef struct PathInfo {
+    s16 count;
+    s16 flags;
+    s32 unk4;
+    Vec *pts;
+    PathSeg *segs;
+} PathInfo;
+struct UnkBufferHeader *func_80115E60_mstory2(Vec *pts, s16 flags) {
+    PathInfo *info;
+    Vec *a;
+    Vec *b;
+    PathSeg *seg;
+    f32 total;
+    f32 dist;
+    f32 len;
+    f32 end;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s16 count;
+    s16 i;
+
+    info = HuMemAllocTag(sizeof(PathInfo), 0x7918);
+    info->flags = flags;
+    info->pts = pts;
+    a = pts;
+    b = pts + 1;
+    total = 0.0f;
+    count = 0;
+    while (b->x != 9999.0f || b->y != 9999.0f || b->z != 9999.0f) {
+        dx = b->x - a->x;
+        dy = b->y - a->y;
+        dz = b->z - a->z;
+        total += HuSqrtf(dx * dx + dy * dy + dz * dz);
+        count++;
+        b++;
+        a++;
+    }
+    if (flags & 1) {
+        dx = pts->x - a->x;
+        dy = pts->y - a->y;
+        dz = pts->z - a->z;
+        total += HuSqrtf(dx * dx + dy * dy + dz * dz);
+    }
+    count = count + 1;
+    info->count = count;
+    seg = HuMemAllocTag(count * sizeof(PathSeg), 0x7918);
+    info->segs = seg;
+    a = pts;
+    b = pts + 1;
+    dist = 0.0f;
+    i = 0;
+    while (i < count) {
+        dx = b->x - a->x;
+        dy = b->y - a->y;
+        dz = b->z - a->z;
+        if ((flags & 1) && i == count - 1) {
+            dx = pts->x - a->x;
+            dy = pts->y - a->y;
+            dz = pts->z - a->z;
+        }
+        len = HuSqrtf(dx * dx + dy * dy + dz * dz);
+        seg->start = dist / total;
+        seg->end = end = (dist + len) / total;
+        if (end > 1.0f) {
+            seg->end = 1.0001f;
+        }
+        dist += len;
+        i++;
+        a++;
+        b++;
+        seg++;
+    }
+    return (struct UnkBufferHeader *)info;
+}
 
 void func_80116164_mstory2(struct UnkBufferHeader *sp, f32 t, Vec *out) {
     f32 p[4];
