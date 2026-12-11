@@ -1,6 +1,7 @@
 #include "common.h"
 #include "game/object.h"
 #include "../ovl_81_name/ovl_81.h"
+
 typedef struct MgResultDuelMotion {
     char unk_00[0x14];
     f32 unk_14;
@@ -82,7 +83,109 @@ void func_80107178_mgresultduel();
 void func_80107654_mgresultduel(void);
 void func_8001C624_main(s16, s16, s16, s16, s16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801059A0_mgresultduel);
+extern s8 D_80109310_mgresultduel[];
+#define MRD_ORD D_80109310_mgresultduel
+extern s16 D_80108EA0_mgresultduel[];
+extern s32 D_80109314_mgresultduel;
+extern s8 D_80109318_mgresultduel;
+extern u8 D_128CC60[];
+void func_800F6550_name_81(s32, s16, s16);
+void func_800F7458_name_81(s32, f32, f32);
+void func_80105E90_mgresultduel(omObjData *);
+void func_80105FD4_mgresultduel(void);
+void func_80106080_mgresultduel(void);
+void func_80106930_mgresultduel(void);
+void func_80106F38_mgresultduel(void);
+void func_80107710_mgresultduel(void);
+void func_801084B0_mgresultduel(void);
+
+void func_801059A0_mgresultduel(void) {
+    s16 coin[2];
+    s8 n;
+    s8 g;
+    s8 p;
+    s8 w;
+
+    n = 0;
+    for (g = 0; g < 4; g++) {
+        for (p = 0; p < 4; p++) {
+            if (g == GwPlayer[p].group) {
+                MRD_ORD[n] = p;
+                n++;
+                if (n >= 4) {
+                    goto done;
+                }
+            }
+        }
+        if (n >= 4) {
+            break;
+        }
+    }
+done:
+    omInitObjMan(50, 20);
+    func_800142A0_main(0x78);
+    func_800F6390_name_81();
+    func_800F6550_name_81(0, D_80108EA0_mgresultduel[0], D_80108EA0_mgresultduel[1]);
+    func_800F6550_name_81(1, D_80108EA0_mgresultduel[2], D_80108EA0_mgresultduel[3]);
+    func_800F7458_name_81(0, 0.0f, 0.0f);
+    func_800F7458_name_81(1, 0.0f, 0.0f);
+    Hu3DCamInit(1);
+    func_800E4F50_name_81(D_128CC60);
+    MBDBackLoad(0x17);
+    func_800E8180_name_81(1000.0f, 10000.0f);
+    coin[0] = GwPlayer[MRD_ORD[0]].gameCoin + GwPlayer[MRD_ORD[0]].bonusCoin;
+    coin[1] = GwPlayer[MRD_ORD[1]].gameCoin + GwPlayer[MRD_ORD[1]].bonusCoin;
+    if (coin[0] >= coin[1]) {
+        if (coin[0] == coin[1]) {
+            D_80109318_mgresultduel = 2;
+            D_80109314_mgresultduel = 0;
+        } else {
+            w = MRD_ORD[0];
+            D_80109318_mgresultduel = -1;
+            D_80109314_mgresultduel = GwPlayer[MRD_ORD[w]].gameCoin + GwPlayer[w].bonusCoin;
+            if (GwSystem.bank_coins == 0) {
+                if (GwSystem.current_turn < 11) {
+                    D_80109314_mgresultduel *= 2;
+                } else if (GwSystem.current_turn < 20) {
+                    D_80109314_mgresultduel *= 3;
+                } else {
+                    D_80109314_mgresultduel *= 4;
+                }
+            }
+        }
+    } else {
+        w = MRD_ORD[1];
+        D_80109318_mgresultduel = 1;
+        D_80109314_mgresultduel = GwPlayer[MRD_ORD[w]].gameCoin + GwPlayer[w].bonusCoin;
+        if (GwSystem.bank_coins == 0) {
+            if (GwSystem.current_turn < 11) {
+                D_80109314_mgresultduel *= 2;
+            } else if (GwSystem.current_turn < 20) {
+                D_80109314_mgresultduel *= 3;
+            } else {
+                D_80109314_mgresultduel *= 4;
+            }
+        }
+    }
+    if (coin[0] != coin[1]) {
+        if (coin[0] >= coin[1]) {
+            GwPlayer[MRD_ORD[0]].gamePrize += D_80109314_mgresultduel;
+        } else {
+            GwPlayer[MRD_ORD[1]].gamePrize += D_80109314_mgresultduel;
+        }
+    }
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, 0.0f, 50.0f, 100.0f);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    omAddPrcObj(func_80106930_mgresultduel, 0x1001, 0x2000, 0);
+    omAddPrcObj(func_80106F38_mgresultduel, 0x1001, 0x2000, 0);
+    omAddPrcObj(func_80106080_mgresultduel, 0x1001, 0x2000, 0);
+    omAddPrcObj(func_801084B0_mgresultduel, 0x1001, 0x2000, 0);
+    omAddPrcObj(func_80107710_mgresultduel, 0x1001, 0x2000, 0);
+    omAddObj(10, 0, 0, -1, func_80105E90_mgresultduel);
+    omAddObj(10, 0, 0, -1, (void (*)(omObjData *))func_80105FD4_mgresultduel);
+    WipeCreateIn(0xFF, 16);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F01F0", D_80108EA0_mgresultduel);
 
@@ -175,7 +278,7 @@ void func_80106850_mgresultduel(omObjData *obj, s32 motion) {
 }
 
 extern s32 D_800A178C_main[][6];
-extern s8 D_80109310_mgresultduel;
+extern s8 D_80109310_mgresultduel[];
 extern UnkOmData D_80109340_mgresultduel;
 void func_80106D04_mgresultduel(void);
 void func_80106B68_mgresultduel(void);
