@@ -13,6 +13,10 @@ extern GW_PLAYER D_8010A098_selmenu[];
 
 extern s32 fontcolor;
 
+extern u8 D_80108C90_selmenu[][16];
+extern s16 D_8010A070_selmenu;
+extern s16 D_8010A072_selmenu;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_801059A0_selmenu);
 
 void func_80105F30_selmenu(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
@@ -46,7 +50,19 @@ void func_801087C8_selmenu(u16 index) {
     func_8004AAD0_main(HuAudFXPlay(D_80109740_selmenu[index].seNo), D_80109740_selmenu[index].pitch);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108814_selmenu);
+void func_80108814_selmenu(s32 dir) {
+    s16 col = D_8010A072_selmenu;
+
+    do {
+        col += dir;
+        if (col >= 10) {
+            col = 0;
+        } else if (col < 0) {
+            col = 9;
+        }
+    } while (D_80108C90_selmenu[D_8010A070_selmenu * 10 + col][0] == 1);
+    D_8010A072_selmenu = col;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108890_selmenu);
 
