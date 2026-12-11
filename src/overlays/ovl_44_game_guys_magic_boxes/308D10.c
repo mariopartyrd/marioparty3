@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_8010982C_game_guys_magic_boxes(omObjData *);
 extern s16 D_8010CA10_game_guys_magic_boxes;
 extern s16 D_8010CA12_game_guys_magic_boxes;
@@ -337,7 +338,37 @@ s16 func_8010A4EC_game_guys_magic_boxes(s16 arg0, s16 arg1, s16 arg2) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_8010A560_game_guys_magic_boxes);
+typedef struct GGPair__boxes {
+    u8 a;
+    u8 b;
+} GGPair__boxes;
+extern GGPair__boxes D_8010C1E8_game_guys_magic_boxes[];
+extern s16 D_8010CA14_game_guys_magic_boxes;
+
+void func_8010A560_game_guys_magic_boxes(s16 win, s16 pad, s16 mode) {
+    s16 i;
+
+    func_8005F904_main();
+    while (func_8005E0C0_main(win) != 0) {
+        switch (mode) {
+            case 0:
+                if (D_800D5558_main[pad] & 0x8000) {
+                    func_8005F744_main(-0x8000, -0x8000, -0x8000, -0x8000);
+                }
+                break;
+            case 1:
+                for (i = 0; i < 10; i++) {
+                    func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, (D_8010C1E8_game_guys_magic_boxes + D_8010CA14_game_guys_magic_boxes)->b);
+                }
+                while (func_8005E0C0_main(win) != 0) {
+                    HuPrcVSleep();
+                }
+                break;
+        }
+        HuPrcVSleep();
+    }
+    func_8005F904_main();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_8010A6AC_game_guys_magic_boxes);
 
