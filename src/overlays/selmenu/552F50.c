@@ -93,4 +93,19 @@ void func_80108AB4_selmenu(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108B1C_selmenu);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80108BE8_selmenu);
+void func_80108BE8_selmenu(void) {
+    u8 used[4];
+    s32 i;
+    s32 pad;
+
+    for (i = 0; i < 4; i++) {
+        used[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        do {
+            pad = rand8() & 3;
+        } while (used[pad] == 1);
+        used[pad] = 1;
+        D_8010A098_selmenu[i].pad = pad;
+    }
+}
