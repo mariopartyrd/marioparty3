@@ -359,7 +359,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107554
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107C5C_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107CE0_crowd_cover);
+extern s16 D_8010CFB8_crowd_cover[16];
+
+s16 func_80107CE0_crowd_cover(s16 id, s16 x, s16 y, f32 scale) {
+    s16 grp;
+    s32 i;
+
+    if (id == -1) {
+        return -1;
+    }
+    for (i = 0; i < 16; i++) {
+        if (D_8010CFB8_crowd_cover[i] == 0) {
+            break;
+        }
+    }
+    if (i >= 16) {
+        return -1;
+    }
+    D_8010CFB8_crowd_cover[i] = 1;
+    func_80055024_main(grp, i, id, 0);
+    func_800550F4_main(grp, i, 2);
+    func_80054904_main(grp, i, x, y);
+    func_800552DC_main(grp, i, scale);
+    HuSprAttrReset(grp, i, 0x8000);
+    return i;
+}
 
 void func_80107E0C_crowd_cover(void) {
     omAddObj(3, 11, 50, -1, func_80107E40_crowd_cover);
