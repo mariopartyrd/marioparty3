@@ -1476,7 +1476,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D3D0_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D4D0_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D5A0_fowl_play);
+void func_8010D5A0_fowl_play(s32 id, s32 vertical) {
+    MgEntityWork *work;
+    s32 rem;
+    s32 i;
+
+    work = &D_8010F32C_fowl_play[id];
+    rem = ((FowlTex *)work->unk_08)->unk00->unk06 - (work->unk_18 - 2) * (u8)work->unk_19;
+    if (vertical) {
+        for (i = 0; i < work->unk_18 - 1; i++) {
+            work->unk_04[i * 2].v.tc[1] = work->unk_04[i * 2 + 1].v.tc[1] = ((FowlTex *)work->unk_08)->unk00->unk06 - i * (u8)work->unk_19;
+        }
+        if (rem != 0) {
+            work->unk_04[i * 2].v.tc[1] = work->unk_04[i * 2 + 1].v.tc[1] = 0;
+        }
+    } else {
+        for (i = 0; i < work->unk_18 - 1; i++) {
+            work->unk_04[i * 2].v.ob[1] = work->unk_04[i * 2 + 1].v.ob[1] = i * (u8)work->unk_19;
+        }
+        if (rem != 0) {
+            work->unk_04[i * 2].v.ob[1] = work->unk_04[i * 2 + 1].v.ob[1] = ((FowlTex *)work->unk_08)->unk00->unk06;
+        }
+    }
+}
 
 void func_8010D6D8_fowl_play(s16 id, s32 value) {
     MgEntityWork *work;
