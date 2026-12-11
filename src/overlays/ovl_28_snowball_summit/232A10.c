@@ -151,6 +151,13 @@ extern s32 D_8011024C_snowball_summit;
 
 s32 func_8010C36C_snowball_summit(void);
 
+void func_801062E0_snowball_summit(Gfx **, s32, s32);
+extern s32 D_8010F8C0_snowball_summit;
+extern s32 D_8010F8C8_snowball_summit;
+extern s16 D_8010F8CA_snowball_summit;
+extern HuSprite_Unk84_Struct *D_8010F8CC_snowball_summit;
+extern HuSprite_Unk84_Struct *D_8010F8D4_snowball_summit;
+
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
@@ -203,7 +210,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 void func_80106758_snowball_summit(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80106760_snowball_summit);
+void func_80106760_snowball_summit(omObjData *obj) {
+    D_8010F8CC_snowball_summit = func_80055194_main(func_8000B838_main(0x490000));
+    D_8010F8D4_snowball_summit = func_80055194_main(func_8000B838_main(0x490001));
+    D_8010F8C8_snowball_summit = ((s32(*)(s32, void (*)(Gfx **, s32, s32), u8))func_8001AC8C_main)(0, func_801062E0_snowball_summit, 2);
+    func_8001C8A8_main(D_8010F8CA_snowball_summit, 1);
+    D_8010F8C0_snowball_summit = 0;
+    obj->func = (void (*)(omObjData *))func_80106758_snowball_summit;
+}
 
 void func_801067FC_snowball_summit(void) {
     omAddObj(160, 1, 0, -1, func_80106760_snowball_summit)->work[0] = 0;
