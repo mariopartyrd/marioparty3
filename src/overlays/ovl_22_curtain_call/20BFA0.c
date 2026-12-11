@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_80109138_curtain_call(omObjData *);
 extern s16 D_8010BB68_curtain_call;
 
@@ -636,7 +637,27 @@ void func_8010AD68_curtain_call(omObjData *obj) {
 void func_8010AE00_curtain_call(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010AE08_curtain_call);
+typedef struct CamViewDef {
+    /* 0x00 */ f32 scissor[4];
+    /* 0x10 */ f32 viewport[6];
+    /* 0x28 */ f32 fov;
+} CamViewDef; // sizeof 0x2C
+extern CamViewDef D_8010B280_curtain_call[];
+void func_8010AE08_curtain_call(void) {
+    omObjData *obj;
+    s32 i;
+
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 1;
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    func_8000B710_main(1);
+    for (i = 0; i < 1; i++) {
+        ScissorSet(i, D_8010B280_curtain_call[i].scissor[0], D_8010B280_curtain_call[i].scissor[1], D_8010B280_curtain_call[i].scissor[2], D_8010B280_curtain_call[i].scissor[3]);
+        ViewportSet(i, D_8010B280_curtain_call[i].viewport[0], D_8010B280_curtain_call[i].viewport[1], D_8010B280_curtain_call[i].viewport[2], D_8010B280_curtain_call[i].viewport[3], D_8010B280_curtain_call[i].viewport[4], D_8010B280_curtain_call[i].viewport[5]);
+        Hu3DCamSetPerspective(i, D_8010B280_curtain_call[i].fov, 80.0f, 8000.0f);
+    }
+}
 
 void func_8010AF78_curtain_call(void) {
     Hu3DAnimInit(0x32);
