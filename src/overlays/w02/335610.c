@@ -1479,7 +1479,17 @@ void func_801087F8_w02(void) {
     HuVecCopy3F(&temp_v0->coords, &temp_s1->coords);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108870_w02);
+void func_80108870_w02(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if ((GwSystem.boardData.halfWordBytes[0] >> i) & 1) {
+            MBModelDispOn((Object *)D_8011EC80_w02[i]);
+        } else {
+            MBModelDispOff((Object *)D_8011EC80_w02[i]);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801088EC_w02);
 
