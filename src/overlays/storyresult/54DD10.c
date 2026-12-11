@@ -9,6 +9,29 @@ extern s16 D_8010A914_storyresult;
 extern Vec D_8010AB9C_storyresult[];
 extern s16 D_8010AC28_storyresult;
 extern s16 D_8010AC2A_storyresult;
+extern s32 D_8010A920_storyresult;
+
+static void func_80106190_storyresult(void);
+
+extern u8 D_8010AB90_storyresult[];
+
+s16 func_80108AC0_storyresult(s32, s32, u8 *);
+
+typedef struct StoryResultPrcData {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 state;
+} StoryResultPrcData;
+
+s16 func_800E905C_minigame(s16);
+void func_800E9170_minigame(void);
+extern s16 D_800EBAF0_minigame;
+
+typedef struct StoryresultPoseWork {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ u32 mode;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec rot;
+} StoryresultPoseWork;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801059A0_storyresult);
 
@@ -16,21 +39,60 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105C30_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105CF8_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105DEC_storyresult);
+void func_80105DEC_storyresult(StoryresultPoseWork *work, s16 model) {
+    switch (work->mode) {
+        case 1:
+            Hu3DModelPosSet(model, work->pos.x, work->pos.y, work->pos.z);
+            Hu3DModelRotSet(model, work->rot.x, work->rot.y, work->rot.z);
+            break;
+        case 0:
+            break;
+        case 2:
+            Hu3DModelPosSet(model, work->pos.x * 5.0f, work->pos.y * 5.0f, work->pos.z * 5.0f);
+            Hu3DModelRotSet(model, work->rot.x, work->rot.y, work->rot.z);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105EA0_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105F7C_storyresult);
+s32 func_80105F7C_storyresult(u32 seed) {
+    u32 hi;
+    u32 lo;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106050_storyresult);
+    if (seed == 0) {
+        seed = rand8();
+        seed ^= osGetCount();
+        seed ^= 0xD826BC89;
+    }
+    hi = seed / 127773;
+    lo = seed % 127773;
+    seed = hi * 2836;
+    return seed - lo * 16807;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106078_storyresult);
+void func_80106050_storyresult(void) {
+    D_8010A920_storyresult = func_80105F7C_storyresult(D_8010A920_storyresult);
+}
+
+u32 func_80106078_storyresult(u32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_80105F7C_storyresult(D_8010A920_storyresult);
+    D_8010A920_storyresult = temp_v0;
+    return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801060D0_storyresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106190_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106754_storyresult);
+void func_80106754_storyresult(void) {
+    while (1) {
+        func_80106190_storyresult();
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106780_storyresult);
 
@@ -38,7 +100,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106C84_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106E48_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106FF0_storyresult);
+s16 func_80106FF0_storyresult(void) {
+    s16 count = (u8)GwStory.unk_64[0xF] != 0;
+    s32 i;
+
+    for (i = 0; i < 12; i++) {
+        if ((u8)GwStory.unk_64[i + 3] != 0) {
+            count++;
+        }
+    }
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80107030_storyresult);
 
@@ -80,7 +152,19 @@ void func_8010822C_storyresult(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010832C_storyresult);
+Process *func_8010832C_storyresult(s16 *handle, s16 id) {
+    Process *process;
+
+    if (func_800E905C_minigame(id) < 0) {
+        *handle = -1;
+        return NULL;
+    }
+    *handle = id;
+    D_800EBAF0_minigame = 0;
+    process = omAddPrcObj(func_800E9170_minigame, 0x4000, 0x800, 0);
+    process->user_data = handle;
+    return process;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801083A4_storyresult);
 
@@ -92,9 +176,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80108884_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80108AC0_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80108CB8_storyresult);
+s16 func_80108CB8_storyresult(s32 arg0) {
+    return func_80108AC0_storyresult(arg0, GwStory.unk58[GwStory.unk1], GwStory.unk10[GwStory.unk1]);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80108D04_storyresult);
+s16 func_80108D04_storyresult(s32 arg0) {
+    return func_80108AC0_storyresult(arg0, (u8)GwStory.unk_64[0xF], (u8 *)&GwStory.unk_64[3]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80108D34_storyresult);
 
@@ -104,12 +192,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A370_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A4A4_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A558_storyresult);
+s32 func_8010A558_storyresult(Process *process) {
+    StoryResultPrcData *data;
+    s32 result;
+
+    if (process == NULL) {
+        return 0;
+    }
+    data = process->user_data;
+    data->state = 0xFF;
+    while (data->state != 0) {
+        HuPrcVSleep();
+    }
+    result = omDelPrcObj(process);
+    HuMemFree(data);
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A5C4_storyresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A738_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A7B0_storyresult);
+s32 func_8010A7B0_storyresult(s16 player) {
+    s16 index = GwPlayer[player].bonusCoin;
+    s32 ret = 0;
+
+    if (index >= 0) {
+        ret = D_8010AB90_storyresult[index];
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A7EC_storyresult);

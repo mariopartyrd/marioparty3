@@ -1,8 +1,43 @@
 #include "common.h"
 
+extern s32 D_8010DE5C_aces_high;
+extern u16 D_8010DE88_aces_high;
+extern s16 D_8010DE96_aces_high;
+
+typedef struct AcesHighPlaneData {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 camera;
+} AcesHighPlaneData;
+extern Vec D_8010DEA8_aces_high;
+extern Vec D_8010DEB4_aces_high;
+extern Vec D_8010DEC0_aces_high;
+
+extern s32 D_8010DE60_aces_high;
+extern s16 D_8010DE8C_aces_high;
+extern s16 D_8010DE8E_aces_high;
+extern s16 D_8010DE90_aces_high;
+void func_80105E84_aces_high(omObjData *);
+
+typedef struct AcesHighSprWork {
+    /* 0x00 */ char unk00[0x28];
+    /* 0x28 */ u16 sprites[2];
+} AcesHighSprWork;
+extern omObjData **D_8010DE68_aces_high;
+
+extern omObjData *D_8010DE80_aces_high;
+extern u16 D_8010DF20_aces_high;
+void func_8010CA6C_aces_high(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80105E44_aces_high);
+void func_80105E44_aces_high(omObjData *obj) {
+    D_8010DE60_aces_high = 0;
+    D_8010DE5C_aces_high = 0;
+    D_8010DE8C_aces_high = 4;
+    D_8010DE8E_aces_high = -1;
+    D_8010DE90_aces_high = 0;
+    obj->func = func_80105E84_aces_high;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80105E84_aces_high);
 
@@ -32,7 +67,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801081A8_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010843C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801085B0_aces_high);
+void func_801085B0_aces_high(void) {
+    AcesHighSprWork *work;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        work = D_8010DE68_aces_high[i]->data;
+        for (j = 0; j < 2; j++) {
+            func_8000BB94_main(work->sprites[j]);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010862C_aces_high);
 
@@ -66,11 +112,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010AE30_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B0E8_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B224_aces_high);
+void func_8010B224_aces_high(omObjData *obj) {
+    Hu3DCamSetPositionOrientation((s16)obj->work[0], &D_8010DEA8_aces_high, &D_8010DEB4_aces_high, &D_8010DEC0_aces_high);
+    Hu3DCamUpdateMtx((s16)obj->work[0]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B26C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B4BC_aces_high);
+void func_8010B4BC_aces_high(omObjData *obj) {
+    omObjData *plane = (omObjData *)obj->work[1];
+    AcesHighPlaneData *data = plane->data;
+    f32 rx;
+    f32 ry;
+
+    D_8010DEB4_aces_high.x = sindf(plane->rot.y) * 30.0f + plane->trans.x;
+    D_8010DEB4_aces_high.z = cosdf(plane->rot.y) * 30.0f + plane->trans.z;
+    D_8010DEB4_aces_high.y = plane->trans.y + 100.0f;
+    CRotM[data->camera].y = atan2df(plane->trans.x - D_8010DEA8_aces_high.x, plane->trans.z - D_8010DEA8_aces_high.z);
+    rx = CRotM[data->camera].x;
+    ry = CRotM[data->camera].y;
+    D_8010DEC0_aces_high.x = sindf(ry) * sindf(rx);
+    D_8010DEC0_aces_high.y = cosdf(rx);
+    D_8010DEC0_aces_high.z = cosdf(ry) * sindf(rx);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B618_aces_high);
 
@@ -86,11 +150,40 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010BF3C_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010C288_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010C9DC_aces_high);
+void func_8010C9DC_aces_high(void) {
+    omObjData *obj = omAddObj(30, 0, 0, -1, func_8010CA6C_aces_high);
+
+    D_8010DE80_aces_high = obj;
+    obj->work[0] = 1;
+    D_8010DF20_aces_high = InitEspriteSlot(func_8000B838_main(0x38001C), 0, 0);
+    func_8000BBD4_main(D_8010DF20_aces_high, 160, 120);
+    func_8000BCC8_main(D_8010DF20_aces_high, 0x8064);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CA6C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CD88_aces_high);
+void func_8010CD88_aces_high(omObjData *arg0) {
+    switch (D_8010DE88_aces_high) { /* irregular */
+        case 0:
+            WipeCreateIn(0xFF, 0x10);
+            D_8010DE88_aces_high = 1;
+            return;
+        case 1:
+            if (WipeStatGet() == 0) {
+                D_8010DE88_aces_high = 2;
+                D_8010DE96_aces_high = HuAudFXPlay(0x3AC);
+                HuAudFXPlay(0x3B3);
+                return;
+            }
+            return;
+        case 2:
+            if ((func_800E6E8C_minigame() & 0xFF) == 1) {
+                omDelObj(arg0);
+                D_8010DE5C_aces_high = 0;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CE5C_aces_high);
 

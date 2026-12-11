@@ -2,27 +2,83 @@
 
 typedef struct UnkTemp { // is this just a copy of PlayerResult ?
     /* 0x00 */ u8 unk_00;
-    /* 0x01 */ char unk_01[3];
+    /* 0x01 */ char unk_01;
+    /* 0x02 */ s16 unk_02;
     /* 0x04 */ s16 unk_04;
-    /* 0x06 */ char unk_06[2];
+    /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
-    /* 0x0A */ char unk_0A[2];
+    /* 0x0A */ s16 unk_0A;
 } UnkTemp; // sizeof 0xC
 
 extern UnkTemp D_8010AFB0_mgresultboard[];
 
+void func_80108330_mgresultboard(omObjData *);
+void func_8010A4A0_mgresultboard(omObjData *);
+
+typedef struct MgResultBoardSlot {
+    /* 0x00 */ u8 active;
+    /* 0x01 */ char unk01;
+    /* 0x02 */ s16 value;
+    /* 0x04 */ s16 timer;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
+} MgResultBoardSlot; // sizeof 0xC
+extern MgResultBoardSlot D_8010AFE8_mgresultboard[];
+
+extern MgResultBoardSlot D_8010AEA8_mgresultboard[][5];
+
+extern UnkTemp D_8010B048_mgresultboard[4];
+s32 func_8010A454_mgresultboard(s32, s8, s8);
+
+void func_80109744_mgresultboard(omObjData *, s8, s16);
+void func_80109DAC_mgresultboard(omObjData *, s8, s16);
+
+typedef struct MotionLinkWork {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ char unk_08[2];
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ char unk_0B;
+} MotionLinkWork;
+extern MotionLinkWork *D_800D1714_main;
+extern s16 D_8010EB76_boardresult;
+extern HmfModel *HmfModelData;
+void func_80033910_main(HmfData *);
+void func_80033970_main(HmfData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80107D00_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801080C4_mgresultboard);
+void func_801080C4_mgresultboard(void) {
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8010AFE8_mgresultboard[i].active = 0;
+        D_8010AFE8_mgresultboard[i].value = 0;
+        D_8010AFE8_mgresultboard[i].timer = -1;
+        D_8010AFE8_mgresultboard[i].unk06 = i;
+        D_8010AFE8_mgresultboard[i].unk08 = i + 4;
+        D_8010AFE8_mgresultboard[i].unk0A = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108150_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801081CC_mgresultboard);
+void func_801081CC_mgresultboard(omObjData *arg0) {
+    func_80108330_mgresultboard(arg0);
+}
 
 void func_801081E8_mgresultboard(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801081F0_mgresultboard);
+s32 func_801081F0_mgresultboard(omObjData *obj, s8 index, s8 row, s8 col) {
+    D_8010AFE8_mgresultboard[index].value = row * 3 + col;
+    D_8010AFE8_mgresultboard[index].timer = -1;
+    D_8010AFE8_mgresultboard[index].active = 0;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108250_mgresultboard);
 
@@ -33,7 +89,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108700_mgre
 void func_80108BBC_mgresultboard(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108BC4_mgresultboard);
+void func_80108BC4_mgresultboard(omObjData *obj) {
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        func_80109744_mgresultboard(obj, i, D_8010B048_mgresultboard[i].unk_04);
+        func_80109DAC_mgresultboard(obj, i, D_8010B048_mgresultboard[i].unk_06);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108C60_mgresultboard);
 
@@ -46,9 +109,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801092E0_mgre
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109498_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109650_mgresultboard);
+s32 func_80109650_mgresultboard(s32 unused, s8 row) {
+    s8 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801096E0_mgresultboard);
+    if (D_8010AEA8_mgresultboard[row][0].timer >= 0) {
+        return 0;
+    }
+    for (i = 0; i < 2; i++) {
+        D_8010AEA8_mgresultboard[row][i].active = 0;
+    }
+    return 1;
+}
+
+s32 func_801096E0_mgresultboard(omObjData *obj, s8 row) {
+    s8 i;
+
+    for (i = 0; i < 2; i++) {
+        D_8010AEA8_mgresultboard[row][i].active = 1;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109744_mgresultboard);
 
@@ -56,42 +136,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109878_mgre
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109A90_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109CB0_mgresultboard);
+s32 func_80109CB0_mgresultboard(omObjData *obj, s8 row) {
+    s8 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109D44_mgresultboard);
+    if (D_8010AEA8_mgresultboard[row][2].timer >= 0) {
+        return 0;
+    }
+    for (i = 0; i < 4; i++) {
+        D_8010AEA8_mgresultboard[row][i + 2].active = 0;
+    }
+    return 1;
+}
+
+s32 func_80109D44_mgresultboard(omObjData *obj, s8 row) {
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8010AEA8_mgresultboard[row][i + 2].active = 1;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109DAC_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109F30_mgresultboard);
+void func_80109F30_mgresultboard(s16 model, s16 idx, s16 motion) {
+    MotionLinkWork *work;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultboard/4E9120", D_8010AD58_mgresultboard);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A000_mgresultboard);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A334_mgresultboard);
-
-void func_8010A350_mgresultboard(void) {
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A358_mgresultboard);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A3E4_mgresultboard);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A454_mgresultboard);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_8010A4A0_mgresultboard);
-
-s32 func_8010A864_mgresultboard(omObjData *arg0, s8 arg1, s8 arg2) {
-    if (D_8010AFB0_mgresultboard[arg1].unk_04 >= 0) {
-        return 0;
+    if (idx >= 0) {
+        if (motion == -1) {
+            func_80033910_main(HmfModelData[model].hmf);
+        } else {
+            func_80033970_main(HmfModelData[model].hmf);
+            work = &D_800D1714_main[idx];
+            work->unk_00 = motion;
+        }
     }
-
-    D_8010AFB0_mgresultboard[arg1].unk_04 = arg2;
-
-    if (D_8010AFB0_mgresultboard[arg1].unk_08 >= 0) {
-        func_8001C258_main(arg0->model[D_8010AFB0_mgresultboard[arg1].unk_08 + 1], 4, 0);
-    }
-
-    D_8010AFB0_mgresultboard[arg1].unk_00 = 1;
-    return 1;
 }

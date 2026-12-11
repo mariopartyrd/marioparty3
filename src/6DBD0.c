@@ -1,3 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/6DBD0", func_8006CFD0_main);
+void func_8006CFD0_main(ALSynth *arg0) {
+    alSynRemovePlayer(arg0);
+}

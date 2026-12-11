@@ -403,7 +403,9 @@ void GMesClose(void) {
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_800371DC_main);
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003724C_main);
+void func_8003724C_main(s16 arg0) {
+    D_800B1A54_main = arg0;
+}
 
 void func_80037258_main(void) {
     s16 i;

@@ -13,7 +13,7 @@ void Hu3DModelScaleSet(s16, f32, f32, f32);
 void func_8001C258_main(s16, s32, s32);
 void HuSprKill(s16);
 void func_8010B82C_msetup(s32);
-void func_8010B858_msetup();
+s32 func_8010B858_msetup();
 void func_8010B998_msetup();
 s32 func_8010D684_msetup(s16, s16 *);
 void func_8010DDD8_msetup(void *);
@@ -30,15 +30,40 @@ extern s32 D_80119EE0_msetup[];
 extern s16 D_8011A938_msetup;
 extern s16 D_8011A948_msetup;
 extern u8 D_8011AA45_msetup; // board index chosen
+extern s32 D_8011941C_msetup;
 typedef struct UnkStarLift {
     char unk_00[0x04];
     s16 unk4;
 } UnkStarLift;
 
-s32 _CheckFlag(s32);             /* extern */
+s32 _CheckFlag(s32);            /* extern */
 s16 func_80055810_main(void *); /* extern */
 
 s32 func_80113ED4_msetup(UnkStarLift *arg0);
+
+void func_8010A7EC_msetup(s32);
+
+extern s32 D_80119510_msetup;
+void func_8010A35C_msetup(s32 *);
+
+extern s16 D_8011A882_msetup;
+extern s16 D_8011A886_msetup;
+
+extern s8 D_8011AA43_msetup;
+
+void func_8010F2F4_msetup(s32, s32);
+
+typedef struct MsetupPoseWork {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ u32 mode;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec rot;
+} MsetupPoseWork;
+
+extern s8 D_8011AA47_msetup;
+
+extern s16 D_8011A880_msetup;
+void func_8010BE8C_msetup(s16);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801059A0_msetup);
 
@@ -48,15 +73,49 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105DB4_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105E90_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105F7C_msetup);
+void func_80105F7C_msetup(MsetupPoseWork *work, s16 model) {
+    switch (work->mode) {
+        case 1:
+            Hu3DModelPosSet(model, work->pos.x, work->pos.y, work->pos.z);
+            Hu3DModelRotSet(model, work->rot.x, work->rot.y, work->rot.z);
+            break;
+        case 0:
+            break;
+        case 2:
+            Hu3DModelPosSet(model, work->pos.x * 5.0f, work->pos.y * 5.0f, work->pos.z * 5.0f);
+            Hu3DModelRotSet(model, work->rot.x, work->rot.y, work->rot.z);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106030_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010610C_msetup);
+s32 func_8010610C_msetup(u32 seed) {
+    u32 hi;
+    u32 lo;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801061E0_msetup);
+    if (seed == 0) {
+        seed = rand8();
+        seed ^= osGetCount();
+        seed ^= 0xD826BC89;
+    }
+    hi = seed / 127773;
+    lo = seed % 127773;
+    seed = hi * 2836;
+    return seed - lo * 16807;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106208_msetup);
+void func_801061E0_msetup(void) {
+    D_8011941C_msetup = func_8010610C_msetup(D_8011941C_msetup);
+}
+
+u32 func_80106208_msetup(u32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_8010610C_msetup(D_8011941C_msetup);
+    D_8011941C_msetup = temp_v0;
+    return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106260_msetup);
 
@@ -72,7 +131,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801070FC_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107428_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801077E0_msetup);
+s16 func_801077E0_msetup(s32 cursor) {
+    D_8011A882_msetup = 1;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A882_msetup != 0);
+    if (D_8011A886_msetup < 0) {
+        cursor--;
+    } else {
+        cursor++;
+    }
+    return cursor;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107840_msetup);
 
@@ -82,19 +152,111 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107A58_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107B8C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107CF4_msetup);
+s16 func_80107CF4_msetup(s32 cursor) {
+    D_8011A882_msetup = 5;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A882_msetup != 0);
+    if (D_8011A886_msetup == -1) {
+        func_8010F2F4_msetup(D_80119420_msetup, 3);
+    } else {
+        func_8010F2F4_msetup(D_80119420_msetup, 4);
+    }
+    if (D_8011A886_msetup < 0) {
+        cursor--;
+    } else {
+        cursor++;
+    }
+    return cursor;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107D84_msetup);
+s16 func_80107D84_msetup(s32 arg0) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107E48_msetup);
+    D_8011A882_msetup = 13;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A882_msetup != 0);
+    if (D_8011A886_msetup == 0) {
+        D_8011AA47_msetup = 0;
+    } else {
+        D_8011AA47_msetup = 1;
+    }
+    if (D_8011A886_msetup == -1) {
+        func_8010F2F4_msetup(D_80119420_msetup, 6);
+        for (i = 7; i != 0; i--) {
+            HuPrcVSleep();
+        }
+    }
+    if (D_8011A886_msetup < 0) {
+        arg0--;
+    } else {
+        arg0++;
+    }
+    return arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107ECC_msetup);
+s16 func_80107E48_msetup(s32 value) {
+    D_8011A882_msetup = 7;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A882_msetup != 0);
+    if (D_8011A886_msetup == 0) {
+        D_8011AA43_msetup = 1;
+    } else {
+        D_8011AA43_msetup = 0;
+    }
+    if (D_8011A886_msetup < 0) {
+        value--;
+    } else {
+        value++;
+    }
+    return value;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107F88_msetup);
+s16 func_80107ECC_msetup(s32 arg0) {
+    D_8011A886_msetup = 0;
+    func_8010B82C_msetup(0x152D);
+    if (func_8010B858_msetup() == 0) {
+        func_8010B82C_msetup(0x152F);
+        func_8010B858_msetup();
+        HuAudFXPlay(0x2A6);
+        arg0 = -2;
+    } else {
+        func_8010B82C_msetup(0x152E);
+        if (func_8010B858_msetup() == 0) {
+            func_8010F2F4_msetup(D_80119420_msetup, 9);
+            HuAudFXPlay(0x2E4);
+            func_8010BE8C_msetup(D_8011A880_msetup);
+            arg0 = 0;
+        } else {
+            D_8011A886_msetup = -1;
+            arg0--;
+        }
+    }
+    return arg0;
+}
+
+void func_80107F88_msetup(s32 arg0, s32 arg1, s16 arg2) {
+    if (arg2 == 0x31) {
+        HuAudSeqPlay(9);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107FB4_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80108464_msetup);
+s16 func_80108464_msetup(s32 cursor) {
+    D_8011A882_msetup = 9;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A882_msetup != 0);
+    if (D_8011A886_msetup < 0) {
+        cursor--;
+    } else {
+        cursor++;
+    }
+    return cursor;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801084C4_msetup);
 
@@ -104,11 +266,72 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801086C8_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801087F4_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801088A8_msetup);
+s16 func_801088A8_msetup(s32 cursor) {
+    D_8011A882_msetup = 5;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A882_msetup != 0);
+    if (D_8011A886_msetup == -1) {
+        func_8010F2F4_msetup(D_80119420_msetup, 3);
+    } else {
+        func_8010F2F4_msetup(D_80119420_msetup, 4);
+    }
+    if (D_8011A886_msetup < 0) {
+        cursor--;
+    } else {
+        cursor++;
+    }
+    return cursor;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80108938_msetup);
+s16 func_80108938_msetup(s32 arg0) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801089FC_msetup);
+    D_8011A882_msetup = 13;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A882_msetup != 0);
+    if (D_8011A886_msetup == 0) {
+        D_8011AA47_msetup = 0;
+    } else {
+        D_8011AA47_msetup = 1;
+    }
+    if (D_8011A886_msetup == -1) {
+        func_8010F2F4_msetup(D_80119420_msetup, 6);
+        for (i = 7; i != 0; i--) {
+            HuPrcVSleep();
+        }
+    }
+    if (D_8011A886_msetup < 0) {
+        arg0--;
+    } else {
+        arg0++;
+    }
+    return arg0;
+}
+
+s16 func_801089FC_msetup(s32 arg0) {
+    D_8011A886_msetup = 0;
+    func_8010B82C_msetup(0x241B);
+    if (func_8010B858_msetup() == 0) {
+        func_8010B82C_msetup(0x241D);
+        func_8010B858_msetup();
+        HuAudFXPlay(0x2A6);
+        arg0 = -2;
+    } else {
+        func_8010B82C_msetup(0x241C);
+        if (func_8010B858_msetup() == 0) {
+            func_8010F2F4_msetup(D_80119420_msetup, 9);
+            HuAudFXPlay(0x2E4);
+            func_8010BE8C_msetup(D_8011A880_msetup);
+            arg0 = 0;
+        } else {
+            D_8011A886_msetup = -1;
+            arg0--;
+        }
+    }
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80108AB8_msetup);
 
@@ -132,15 +355,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010A2B0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010A35C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010A780_msetup);
+void func_8010A780_msetup(void) {
+    func_8010A35C_msetup(&D_80119510_msetup);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010A7A0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010A7EC_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010AC78_msetup);
+void func_8010AC78_msetup(void) {
+    func_8010A7EC_msetup(0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010AC94_msetup);
+void func_8010AC94_msetup(void) {
+    func_8010A7EC_msetup(1);
+}
 
 void func_8010ACB0_msetup(void) {
 }

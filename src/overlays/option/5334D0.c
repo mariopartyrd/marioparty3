@@ -1,34 +1,293 @@
 #include "common.h"
 
+extern Vec D_80114718_option;
+
+typedef struct OptionObjCtl {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s32 arg;
+} OptionObjCtl;
+
+extern OptionObjCtl D_801147E0_option;
+extern s16 D_80114EF0_option[];
+extern s16 D_80115A70_option;
+extern u16 D_80115A72_option;
+extern omObjData *D_80114728_option;
+
+typedef struct UnkOption0C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ char unk_08[4];
+} UnkOption0C; // sizeof 0xC
+
+typedef struct UnkOption1C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 x;
+    /* 0x08 */ s32 y;
+    /* 0x0C */ f32 scaleX;
+    /* 0x10 */ f32 scaleY;
+    /* 0x14 */ char unk_14[8];
+} UnkOption1C; // sizeof 0x1C
+
+extern UnkOption0C D_80115A78_option[];
+extern UnkOption1C D_801147F0_option[];
+
+typedef struct UnkOption2C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s32 pos[3];
+    /* 0x10 */ Vec scale;
+    /* 0x1C */ Vec rot;
+    /* 0x28 */ char unk_28[4];
+} UnkOption2C; // sizeof 0x2C
+
+extern UnkOption2C D_80114F70_option[];
+
+s16 func_801109AC_option(s32);
+s16 func_801109D0_option(s32);
+
+void func_801104A4_option(s32);
+
+void func_801104D4_option(s32);
+
+void func_8011053C_option(s32, s32, s32);
+
+void func_80110614_option(s32, u16);
+
+void func_8011083C_option(s32, s32, s32);
+
+void func_80110440_option(s32);
+
+void func_80110C5C_option(s32);
+
+void func_80110C1C_option(s32);
+
+void func_80110B38_option(s32, f32 *, f32 *, f32 *);
+
+void func_801109F4_option(s32, f32, f32, f32);
+
+void func_80110C9C_option(s32, s32);
+
+void func_80110D50_option(s32, s32);
+
+void func_80110DCC_option(s32, s32);
+
+void func_80110E30_option(s32);
+
+void func_80110F58_option(s32, s32, u16);
+
+void func_80110594_option(s32, s32 *, s32 *);
+
+void func_80111A10_option(s32);
+
+void func_80111C50_option(s32);
+
+void func_80111BF0_option(s32);
+
+void func_80111C20_option(s32);
+
+void func_80111DAC_option(s32);
+
+void func_801059D0_option(void);
+void func_80108A68_option(void);
+
+void func_801059D0_option(void);
+void func_80108AAC_option(void);
+
+void func_801059D0_option(void);
+void func_80108AF0_option(void);
+
+void func_8010F94C_option(void);
+
+void func_80105D10_option(void);
+void func_80110170_option(void);
+
+void func_8011019C_option(void);
+void func_80110754_option(void);
+void func_801119CC_option(void);
+
+void func_801102F0_option(s32, s32);
+
+void func_80111D58_option(s32, s32, s32);
+
+void func_80105E40_option(void);
+void func_8011046C_option(void);
+void func_80110974_option(void);
+void func_80111AF4_option(void);
+
+void func_801106B4_option(s32, u16);
+
+void func_80110358_option();
+void func_80110298_option(s32);
+
+void func_8000BB54_main(u16);
+
+void func_8000BB94_main(u16);
+
+void func_8000BC48_main(u16, u16);
+
+void func_8000BC88_main(u16, u16);
+
+void func_8005FFA8_main(s16);
+
+void func_8005FE90_main(s16);
+
+void func_8000BCC8_main(u16, s32);
+
+void func_8000BBFC_main(u16, s16);
+
+void func_8000BBD4_main(u16, s16, s16);
+
+void func_8000BE5C_main(u16, f32, f32);
+
+u16 func_8000B108_main(s32, s32);
+void Hu3DModelPosSet(s16, f32, f32, f32);
+void Hu3DModelRotSet(s16, f32, f32, f32);
+void Hu3DModelScaleSet(s16, f32, f32, f32);
+
+void func_8001C258_main(s16, s32, s32);
+
+void func_8001C624_main(s16, s16, s16, s16, s16);
+
+void func_8001C92C_main(s16, f32);
+
+void func_8000BDDC_main(u16, s32);
+void func_8000BD94_main(u16, s32, s32);
+
+void func_801108C4_option(s32);
+
+omObjData *func_80106F88_option(void);
+void func_8010744C_option(omObjData *);
+extern s32 D_80114764_option;
+
+void func_801077BC_option(omObjData *);
+
+void func_801110C0_option(s32, s32, s32, s32, s32, s32, s32);
+
+extern s32 D_801147E8_option;
+void func_8010FF88_option(omObjData *);
+
+extern Process *D_80114770_option;
+void func_80108B58_option(void);
+
+extern Process *D_80114770_option;
+void func_8010A66C_option(void);
+
+extern Process *D_80114770_option;
+void func_8010C224_option(void);
+
+extern Vec D_801146F4_option[3];
+
+typedef struct OptionObjSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk_04[0x28];
+} OptionObjSlot; // sizeof 0x2C
+
+extern OptionObjSlot D_801147B0_option[2];
+
+void func_80012E54_main(s32);
+
+typedef struct OptionPair {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 counter;
+} OptionPair;
+extern OptionPair D_80114778_option;
+
+void func_8010A8DC_option(s32, s32 *, s32 *);
+void func_801096E4_option(s32);
+
+typedef struct OptionCameraState {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ char unk04[0x24];
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ f32 unk30;
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ char unk36[2];
+    /* 0x38 */ s32 unk38;
+} OptionCameraState;
+extern OptionCameraState D_801146F0_option;
+
+s32 func_800452A0_main(void *, void *);
+
+void func_800078F8_main(s32);
+void func_8010FE84_option(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105C14_option);
+void func_80105C14_option(void) {
+    func_801059D0_option();
+    func_80108A68_option();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105C38_option);
+void func_80105C38_option(void) {
+    func_801059D0_option();
+    func_80108A68_option();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105C5C_option);
+void func_80105C5C_option(void) {
+    func_801059D0_option();
+    func_80108A68_option();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105C80_option);
+void func_80105C80_option(void) {
+    func_801059D0_option();
+    func_80108A68_option();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105CA4_option);
+void func_80105CA4_option(void) {
+    func_801059D0_option();
+    func_80108AAC_option();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105CC8_option);
+void func_80105CC8_option(void) {
+    func_801059D0_option();
+    func_80108AAC_option();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105CEC_option);
+void func_80105CEC_option(void) {
+    func_801059D0_option();
+    func_80108AF0_option();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105D10_option);
+void func_80105D10_option(void) {
+    D_801146F0_option.unk00 = 0;
+    D_801146F0_option.unk38 = 0;
+    D_801146F0_option.unk34 = -1;
+    D_801146F0_option.unk28 = 50.0f;
+    D_801146F0_option.unk2C = 80.0f;
+    D_801146F0_option.unk30 = 4000.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105D5C_option);
+void func_80105D5C_option(f32 x, f32 y, f32 z) {
+    D_80114718_option.x = x;
+    D_80114718_option.y = y;
+    D_80114718_option.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105D74_option);
+void func_80105D74_option(void) {
+    while (TRUE) {
+        func_80012E54_main(0);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105DA0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105E40_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105EB8_option);
+void func_80105EB8_option(void) {
+    while (TRUE) {
+        Hu3DCamSetPositionOrientation(0, &D_801146F4_option[0], &D_801146F4_option[1], &D_801146F4_option[2]);
+        Hu3DCamUpdateMtx(0);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105F08_option);
 
@@ -38,7 +297,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80106508_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80106998_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80106B78_option);
+void func_80106B78_option(void) {
+    if (D_80114728_option != NULL) {
+        omDelObj(D_80114728_option);
+    }
+    D_80114728_option = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80106BAC_option);
 
@@ -52,17 +316,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010737C_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010744C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107758_option);
+omObjData *func_80107758_option(void) {
+    omObjData *obj = func_80106F88_option();
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010778C_option);
+    obj->func = func_8010744C_option;
+    D_80114764_option = 1;
+    return obj;
+}
+
+void func_8010778C_option(void) {
+    func_80106F88_option()->func = func_8010744C_option;
+    D_80114764_option = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801077BC_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107AD4_option);
+omObjData *func_80107AD4_option(void) {
+    omObjData *obj = func_80106F88_option();
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107B08_option);
+    obj->func = func_801077BC_option;
+    D_80114764_option = 1;
+    return obj;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107B38_option);
+void func_80107B08_option(void) {
+    func_80106F88_option()->func = func_801077BC_option;
+    D_80114764_option = 0;
+}
+
+f32 func_80107B38_option(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    return -(atan2df(arg3 - arg1, arg2 - arg0) - 90.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107B80_option);
 
@@ -72,13 +356,28 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113A20_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107F50_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80108A68_option);
+void func_80108A68_option(void) {
+    func_80108B34_option();
+    func_80112060_option();
+    D_80114770_option = omAddPrcObj(func_80108B58_option, 0x5000, 0x2000, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80108AAC_option);
+void func_80108AAC_option(void) {
+    func_80108B34_option();
+    func_80112060_option();
+    D_80114770_option = omAddPrcObj(func_8010A66C_option, 0x5000, 0x2000, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80108AF0_option);
+void func_80108AF0_option(void) {
+    func_80108B34_option();
+    func_80112060_option();
+    D_80114770_option = omAddPrcObj(func_8010C224_option, 0x5000, 0x2000, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80108B34_option);
+void func_80108B34_option(void) {
+    func_8010F94C_option();
+    func_8010FDF4_option();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113A4C_option);
 
@@ -120,9 +419,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80108B58_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109504_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801096B8_option);
+void func_801096B8_option(s32 arg0, s32 arg1, s32 arg2) {
+    D_80114778_option.unk00 = arg1;
+    D_80114778_option.unk04 = arg2;
+    func_80112028_option(arg0, 0xA0, arg2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801096E4_option);
+void func_801096E4_option(s32 arg0) {
+    if (++D_80114778_option.counter >= 21) {
+        D_80114778_option.counter = 0;
+    }
+    D_80114778_option.unk08 = 0;
+    func_80112028_option(arg0, D_80114778_option.unk00, D_80114778_option.unk04);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109730_option);
 
@@ -134,7 +443,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109A0C_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109B7C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109CB0_option);
+void func_80109CB0_option(s32 mode, s32 *x, s32 *y) {
+    s32 posX = 160;
+    s32 posY = 120;
+
+    switch (mode) {
+        case 0:
+            posX = 160;
+            posY = 80;
+            break;
+        case 1:
+        case 2:
+            posX = 160;
+            posY = 130;
+            break;
+        case 3:
+        case 4:
+            posX = 160;
+            posY = 110;
+            break;
+        case 5:
+            break;
+    }
+    *x = posX;
+    *y = posY;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113B90_option);
 
@@ -168,7 +501,14 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113CD0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010AF54_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010B654_option);
+void func_8010B654_option(s32 arg0) {
+    s32 x;
+    s32 y;
+
+    func_8010A8DC_option(arg0, &x, &y);
+    func_801096B8_option(0, x, y);
+    func_801096E4_option(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010B68C_option);
 
@@ -184,7 +524,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010C3E4_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010D5B0_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010E77C_option);
+void func_8010E77C_option(s32 x, s32 arg1, s32 angle) {
+    func_80112028_option(1, (s32)(x + sindf(angle * 18) * 4.0f) - 2, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010E7FC_option);
 
@@ -192,11 +534,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010E8E0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010F138_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010F914_option);
+f32 func_8010F914_option(f32 arg0, f32 arg1) {
+    return -(atan2df(arg1, arg0) - 90.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010F94C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FA28_option);
+void func_8010FA28_option(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        omDelObj(D_801147B0_option[i].obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FA7C_option);
 
@@ -212,175 +562,521 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_8011421C_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FC40_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FDF4_option);
+void func_8010FDF4_option(void) {
+    D_801147E0_option.obj = NULL;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE00_option);
+s32 func_8010FE00_option(void) {
+    return D_801147E0_option.obj != NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE10_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE84_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FF0C_option);
+omObjData *func_8010FF0C_option(s32 arg) {
+    if (D_801147E0_option.obj != NULL) {
+        omDelObj(D_801147E0_option.obj);
+    }
+    D_801147E0_option.obj = omAddObj(6, 0, 0, -1, func_8010FE84_option);
+    D_801147E0_option.arg = arg;
+    func_800078F8_main(arg);
+    return D_801147E0_option.obj;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FF88_option);
+void func_8010FF88_option(omObjData *obj) {
+    s32 *counter;
+    s32 next;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FFDC_option);
+    if (D_801147E8_option == 0) {
+        RepeatVibrator(0, 5, 0, 5);
+    }
+    counter = &D_801147E8_option;
+    if (*counter < 11) {
+        next = *counter + 1;
+    } else {
+        next = 0;
+    }
+    *counter = next;
+}
+
+void func_8010FFDC_option(void) {
+    D_801147E8_option = 0;
+    omAddObj(6, 0, 0, -1, func_8010FF88_option);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110018_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110170_option);
+void func_80110170_option(void) {
+    func_8011019C_option();
+    func_80110754_option();
+    func_801119CC_option();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011019C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110230_option);
+s16 func_80110230_option(s32 arg0) {
+    return D_80114EF0_option[arg0];
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110244_option);
+s16 func_80110244_option(s32 arg0) {
+    return D_801147F0_option[arg0].unk_00;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110260_option);
+void func_80110260_option(s32 arg0, s32 arg1) {
+    D_80114EF0_option[arg0] = func_8000B838_main(arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110298_option);
+void func_80110298_option(s32 index) {
+    if (D_80114EF0_option[index] != -1) {
+        HuSprKill(D_80114EF0_option[index]);
+    }
+    D_80114EF0_option[index] = -1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801102F0_option);
+void func_801102F0_option(s32 index, s32 sprite) {
+    D_801147F0_option[index].unk_00 = InitEspriteSlot(D_80114EF0_option[(s16)sprite], 0, 0);
+    func_8011053C_option(index, 160, 120);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110358_option);
+void func_80110358_option(index)
+    s32 index;
+{
+    if (D_801147F0_option[index].unk_00 != -1) {
+        func_8000C184_main(D_801147F0_option[index].unk_00);
+    }
+    D_801147F0_option[index].unk_00 = -1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801103C8_option);
+void func_801103C8_option(s32 arg0, s32 arg1) {
+    func_80110260_option(arg0, arg1);
+    func_801102F0_option(arg0, (s16)arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801103FC_option);
+void func_801103FC_option(s32 index, s32 arg1) {
+    func_801103C8_option(index, arg1);
+    func_8000BC48_main(D_801147F0_option[index].unk_00, 0x4000);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110440_option);
+void func_80110440_option(s32 arg0) {
+    func_80110358_option();
+    func_80110298_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011046C_option);
+void func_8011046C_option(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801104A4_option);
+    for (i = 0; i < 64; i++) {
+        func_80110440_option(i);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801104D4_option);
+void func_801104A4_option(s32 arg0) {
+    func_8000BB54_main(D_801147F0_option[arg0].unk_00);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110504_option);
+void func_801104D4_option(s32 arg0) {
+    func_8000BB94_main(D_801147F0_option[arg0].unk_00);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110520_option);
+void func_80110504_option(s32 arg0) {
+    func_801104A4_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011053C_option);
+void func_80110520_option(s32 arg0) {
+    func_801104D4_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110594_option);
+void func_8011053C_option(s32 arg0, s32 x, s32 y) {
+    D_801147F0_option[arg0].x = x;
+    D_801147F0_option[arg0].y = y;
+    func_8000BBD4_main(D_801147F0_option[arg0].unk_00, x, y);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801105C4_option);
+void func_80110594_option(s32 arg0, s32 *x, s32 *y) {
+    *x = D_801147F0_option[arg0].x;
+    *y = D_801147F0_option[arg0].y;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110614_option);
+void func_801105C4_option(s32 arg0, f32 x, f32 y) {
+    D_801147F0_option[arg0].scaleX = x;
+    D_801147F0_option[arg0].scaleY = y;
+    func_8000BE5C_main(D_801147F0_option[arg0].unk_00, x, y);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011064C_option);
+void func_80110614_option(s32 arg0, u16 arg1) {
+    func_8000BBFC_main(D_801147F0_option[arg0].unk_00, (s16)arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110680_option);
+void func_8011064C_option(s32 arg0, u16 arg1) {
+    func_8000BC48_main(D_801147F0_option[arg0].unk_00, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801106B4_option);
+void func_80110680_option(s32 arg0, u16 arg1) {
+    func_8000BC88_main(D_801147F0_option[arg0].unk_00, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801106E8_option);
+void func_801106B4_option(s32 arg0, u16 arg1) {
+    func_8000BCC8_main(D_801147F0_option[arg0].unk_00, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110754_option);
+void func_801106E8_option(s32 arg0, u16 arg1, u16 arg2) {
+    func_8000BDDC_main(D_801147F0_option[arg0].unk_00, 1);
+    func_8000BD94_main(D_801147F0_option[arg0].unk_00, arg1, arg2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801107A0_option);
+void func_80110754_option(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011083C_option);
+    for (i = 0; i < 64; i++) {
+        D_80114F70_option[i].unk_00 = -1;
+        D_80114F70_option[i].unk_02 = -1;
+    }
+}
+
+void func_801107A0_option(s32 arg0, s32 arg1, s32 arg2) {
+    s16 model = func_8000B108_main(arg1, arg2);
+
+    D_80114F70_option[arg0].unk_00 = model;
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(model, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(model, 1.0f, 1.0f, 1.0f);
+}
+
+void func_8011083C_option(s32 index, s32 dataNum, s32 motion) {
+    void *data;
+
+    if (motion == -1) {
+        motion = 0x6AD;
+    }
+    data = DataRead(dataNum);
+    D_80114F70_option[index].unk_02 = func_8001F1FC_main(data, (s16)motion);
+    DataClose(data);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801108C4_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110974_option);
+void func_80110974_option(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801109AC_option);
+    for (i = 0; i < 64; i++) {
+        func_801108C4_option(i);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801109D0_option);
+s16 func_801109AC_option(s32 arg0) {
+    return D_80114F70_option[arg0].unk_00;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801109F4_option);
+s16 func_801109D0_option(s32 arg0) {
+    return D_80114F70_option[arg0].unk_02;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110A5C_option);
+void func_801109F4_option(s32 arg0, f32 x, f32 y, f32 z) {
+    D_80114F70_option[arg0].rot.x = x;
+    D_80114F70_option[arg0].rot.y = y;
+    D_80114F70_option[arg0].rot.z = z;
+    Hu3DModelRotSet(D_80114F70_option[arg0].unk_00, x, y, z);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110AD0_option);
+void func_80110A5C_option(s32 arg0, f32 x, f32 y, f32 z) {
+    D_80114F70_option[arg0].pos[0] = x;
+    D_80114F70_option[arg0].pos[1] = y;
+    D_80114F70_option[arg0].pos[2] = z;
+    Hu3DModelPosSet(D_80114F70_option[arg0].unk_00, x, y, z);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110B38_option);
+void func_80110AD0_option(s32 arg0, f32 x, f32 y, f32 z) {
+    D_80114F70_option[arg0].scale.x = x;
+    D_80114F70_option[arg0].scale.y = y;
+    D_80114F70_option[arg0].scale.z = z;
+    Hu3DModelScaleSet(D_80114F70_option[arg0].unk_00, x, y, z);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110B8C_option);
+void func_80110B38_option(s32 arg0, f32 *x, f32 *y, f32 *z) {
+    *x = D_80114F70_option[arg0].pos[0];
+    *y = D_80114F70_option[arg0].pos[1];
+    *z = D_80114F70_option[arg0].pos[2];
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110BD4_option);
+void func_80110B8C_option(s32 arg0, f32 *x, f32 *y, f32 *z) {
+    *x = D_80114F70_option[arg0].rot.x;
+    *y = D_80114F70_option[arg0].rot.y;
+    *z = D_80114F70_option[arg0].rot.z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110C1C_option);
+void func_80110BD4_option(s32 arg0, f32 *x, f32 *y, f32 *z) {
+    *x = D_80114F70_option[arg0].scale.x;
+    *y = D_80114F70_option[arg0].scale.y;
+    *z = D_80114F70_option[arg0].scale.z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110C5C_option);
+void func_80110C1C_option(s32 arg0) {
+    func_8001C258_main(D_80114F70_option[arg0].unk_00, 4, 4);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110C9C_option);
+void func_80110C5C_option(s32 arg0) {
+    func_8001C258_main(D_80114F70_option[arg0].unk_00, 4, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110CE0_option);
+void func_80110C9C_option(s32 arg0, s32 arg1) {
+    func_8001C814_main(D_80114F70_option[arg0].unk_00, -1, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110D50_option);
+void func_80110CE0_option(s32 arg0, s32 motion, s16 arg2, s16 arg3, s16 arg4) {
+    func_8001C624_main(D_80114F70_option[arg0].unk_00, D_80114F70_option[motion].unk_02, arg2, arg3, arg4);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110D94_option);
+void func_80110D50_option(s32 arg0, s32 arg1) {
+    func_8001C814_main(D_80114F70_option[arg0].unk_00, arg1, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110DCC_option);
+void func_80110D94_option(s32 arg0, f32 speed) {
+    func_8001C92C_main(D_80114F70_option[arg0].unk_00, speed);
+}
+
+void func_80110DCC_option(s32 index, s32 frame) {
+    func_8001C6A8_main(D_80114F70_option[index].unk_00, (u32)frame);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110E30_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110ED0_option);
+s32 func_80110ED0_option(s32 index) {
+    s16 model = D_80114F70_option[index].unk_00;
+
+    if (HmfModelData[model].unk40 == D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110F58_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110FC8_option);
+void func_80110FC8_option(s32 fileId) {
+    D_80115A70_option = func_8000B838_main(fileId);
+    D_80115A72_option = InitEspriteSlot(D_80115A70_option, 0, 0);
+    func_8000BC48_main(D_80115A72_option, 0x4000);
+    func_8000BBD4_main(D_80115A72_option, 160, 120);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011102C_option);
+void func_8011102C_option(void) {
+    func_8000C184_main(D_80115A72_option);
+    HuSprKill(D_80115A70_option);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111058_option);
+void *func_80111058_option(void *data) {
+    u8 buf[0x100];
+    s32 size;
+    void *copy;
+
+    if ((u32)data > 0x80000000) {
+        size = func_800452A0_main(buf, data);
+        copy = HuMemAlloc(size);
+        bcopy(buf, copy, size);
+        return copy;
+    }
+    return data;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801110C0_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011130C_option);
+s16 func_8011130C_option(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+    s16 temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111458_option);
+    temp_v0 = func_8005A968_main(arg1, arg2, arg3, arg4, 0, (s16)8);
+    func_8005B63C_main(temp_v0, -1, 0x11);
+    func_8005BDFC_main(temp_v0, 0);
+    func_8005BEE0_main(temp_v0, 0xFF);
+    func_80060144_main(temp_v0);
+    func_8005BE30_main(temp_v0, 1);
+    func_8005FE54_main(temp_v0, 1);
+    func_8005C154_main(temp_v0, 0xC0, 0xC0, 0xC0);
+    func_8005FBF8_main(temp_v0, 0, 0x40, 0x40);
+    func_8005C02C_main(temp_v0, 7);
+    func_8005C060_main(temp_v0, 2, 0xFF, 0x40, 0x40);
+    func_8005C060_main(temp_v0, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(temp_v0, 6, 0xFF, 0xFF, 0x40);
+    func_8005D294_main(temp_v0);
+    func_8005B43C_main(temp_v0, arg0, -1, -1);
+    return temp_v0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801115C0_option);
+s16 func_80111458_option(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+    s16 temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111768_option);
+    temp_v0 = func_8005A968_main(arg1, arg2, arg3, arg4, 0, (s16)4);
+    func_8005B63C_main(temp_v0, -1, 0x11);
+    func_8005BDFC_main(temp_v0, 0);
+    func_8005BEE0_main(temp_v0, 0xFF);
+    func_80060144_main(temp_v0);
+    func_8005BE30_main(temp_v0, 1);
+    func_8005FE54_main(temp_v0, 1);
+    func_8005C060_main(temp_v0, 5, 0, 0xB0, 0xC0);
+    func_8005C060_main(temp_v0, 2, 0xFF, 0x40, 0x40);
+    func_8005C060_main(temp_v0, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(temp_v0, 6, 0xFF, 0xFF, 0x40);
+    func_8005C154_main(temp_v0, 0xC0, 0xC0, 0xC0);
+    func_8005FBF8_main(temp_v0, 0xFF, 0xFF, 0xFF);
+    func_8005C02C_main(temp_v0, 1);
+    func_8005D294_main(temp_v0);
+    func_8005B43C_main(temp_v0, arg0, -1, -1);
+    return temp_v0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111834_option);
+s16 func_801115C0_option(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+    s16 temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111900_option);
+    temp_v0 = func_8005A968_main(arg1, arg2, arg3, arg4, 0, (s16)8);
+    func_8005B63C_main(temp_v0, -1, 0x11);
+    func_8005BDFC_main(temp_v0, 0);
+    func_80060144_main(temp_v0);
+    func_8005BE30_main(temp_v0, 1);
+    func_8005FE54_main(temp_v0, 1);
+    func_8005C060_main(temp_v0, 5, 0, 0xB0, 0xC0);
+    func_8005C060_main(temp_v0, 7, 0xFF, 0xFF, 0xFF);
+    func_8005C060_main(temp_v0, 0, 0, 0, 0);
+    func_8005C060_main(temp_v0, 3, 0, 0, 0);
+    func_8005C060_main(temp_v0, 2, 0xFF, 0x40, 0x40);
+    func_8005C060_main(temp_v0, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(temp_v0, 6, 0xFF, 0xFF, 0x40);
+    func_8005C154_main(temp_v0, 0xC0, 0xC0, 0);
+    func_8005FBF8_main(temp_v0, 0xFF, 0xFF, 0xFF);
+    func_8005C02C_main(temp_v0, 6);
+    func_8005D294_main(temp_v0);
+    func_8005B43C_main(temp_v0, arg0, -1, -1);
+    return temp_v0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801119CC_option);
+s16 func_80111768_option(s32 arg0, s16 arg1, s16 arg2) {
+    s16 temp_v0;
+
+    temp_v0 = func_80060880_main((s32)arg1, (s32)arg2, 0x13);
+    func_8005C060_main(temp_v0, 2, 0xFF, 0x40, 0x40);
+    func_8005C060_main(temp_v0, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(temp_v0, 6, 0xFF, 0xFF, 0x40);
+    func_80060C14_main(temp_v0, 1);
+    func_8005FE54_main(temp_v0, 1);
+    func_8005B43C_main(temp_v0, arg0, -1, -1);
+    return temp_v0;
+}
+
+s16 func_80111834_option(s32 arg0, s16 arg1, s16 arg2) {
+    s16 temp_v0;
+
+    temp_v0 = func_80060880_main((s32)arg1, (s32)arg2, 0x14);
+    func_8005C060_main(temp_v0, 2, 0xFF, 0x40, 0x40);
+    func_8005C060_main(temp_v0, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(temp_v0, 6, 0xFF, 0xFF, 0x40);
+    func_80060C14_main(temp_v0, 0);
+    func_8005FE54_main(temp_v0, 1);
+    func_8005B43C_main(temp_v0, arg0, -1, -1);
+    return temp_v0;
+}
+
+s16 func_80111900_option(s32 arg0, s16 arg1, s16 arg2) {
+    s16 temp_v0;
+
+    temp_v0 = func_80060880_main((s32)arg1, (s32)arg2, 0x13);
+    func_8005C060_main(temp_v0, 2, 0xFF, 0x40, 0x40);
+    func_8005C060_main(temp_v0, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(temp_v0, 6, 0xFF, 0xFF, 0x40);
+    func_8005FE54_main(temp_v0, 1);
+    func_80060C14_main(temp_v0, 0);
+    func_8005B43C_main(temp_v0, arg0, -1, -1);
+    return temp_v0;
+}
+
+void func_801119CC_option(void) {
+    s32 i;
+
+    for (i = 0; i < 32; i++) {
+        D_80115A78_option[i].unk_00 = -1;
+        D_80115A78_option[i].unk_04 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111A10_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111AF4_option);
+void func_80111AF4_option(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111B58_option);
+    for (i = 0; i < 32; i++) {
+        if (D_80115A78_option[i].unk_00 != -1) {
+            func_80111A10_option(i);
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111B88_option);
+void func_80111B58_option(s32 arg0, f32 arg1, f32 arg2) {
+    func_8005BB18_main(D_80115A78_option[arg0].unk_00, arg1, arg2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111BF0_option);
+void func_80111B88_option(s32 arg0, f32 arg1, f32 arg2) {
+    func_8005BA90_main(D_80115A78_option[arg0].unk_00, (s16)(s32)arg1, (s16)(s32)arg2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111C20_option);
+void func_80111BF0_option(s32 arg0) {
+    func_8005FFA8_main(D_80115A78_option[arg0].unk_00);
+}
+
+void func_80111C20_option(s32 arg0) {
+    func_8005FE90_main(D_80115A78_option[arg0].unk_00);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111C50_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111D1C_option);
+void func_80111D1C_option(s32 arg0, s8 arg1, s32 arg2) {
+    func_800601BC_main(D_80115A78_option[arg0].unk_00, arg2, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111D58_option);
+void func_80111D58_option(s32 index, s32 arg1, s32 arg2) {
+    func_8005E1D8_main(D_80115A78_option[index].unk_00, arg1, arg2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111D90_option);
+s16 func_80111D90_option(s32 arg0) {
+    return D_80115A78_option[arg0].unk_00;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111DAC_option);
+void func_80111DAC_option(s32 index) {
+    while (func_8005E0C0_main(D_80115A78_option[index].unk_00) != 0) {
+        HuPrcVSleep();
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111E00_option);
+void func_80111E00_option(s32 arg0) {
+    do {
+        HuPrcVSleep();
+    } while (!(arg0 & *D_800D5558_main));
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111E3C_option);
+void func_80111E3C_option(s32 arg0, s16 arg1) {
+    func_8005BE30_main(D_80115A78_option[arg0].unk_00, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111E74_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112028_option);
+void func_80112028_option(s32 arg0, s32 arg1, s32 arg2) {
+    func_8011053C_option(arg0, arg1, arg2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112044_option);
+void func_80112044_option(s32 arg0, s32 arg1) {
+    func_80110614_option(arg0, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112060_option);
+void func_80112060_option(void) {
+    func_80110170_option();
+    func_80105D10_option();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112084_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011239C_option);
+void func_8011239C_option(void) {
+    func_801130CC_option();
+    func_80105E40_option();
+    func_80110974_option();
+    func_8011046C_option();
+    func_80111AF4_option();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80114674_option);
 
@@ -394,63 +1090,127 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112B08_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112E14_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112EB8_option);
+void func_80112EB8_option(s32 index, s32 dataNum, f32 x, f32 y, f32 z) {
+    func_801107A0_option(index, dataNum, 0x2A9);
+    func_80110A5C_option(index, x, y, z);
+    func_80110AD0_option(index, 1.0f, 1.0f, 1.0f);
+    func_80110DCC_option(index, 0);
+    func_80110C9C_option(index, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112F48_option);
+void func_80112F48_option(s32 index, s32 dataNum, f32 x, f32 y, f32 z) {
+    func_801107A0_option(index, dataNum, 0x6A9);
+    func_80110A5C_option(index, x, y, z);
+    func_80110AD0_option(index, 1.0f, 1.0f, 1.0f);
+    func_80110DCC_option(index, 0);
+    func_80110C9C_option(index, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112FD8_option);
+void func_80112FD8_option(s32 arg0, s32 arg1, s32 arg2) {
+    func_8011083C_option(arg0, arg1, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112FF4_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113088_option);
+void func_80113088_option(void) {
+    func_801103C8_option(0, 0x88);
+    func_801106B4_option(0, 5);
+    func_8011053C_option(0, 0xA0, 0x71);
+    func_801104D4_option(0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801130CC_option);
+void func_801130CC_option(void) {
+    func_80110440_option(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801130E8_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113204_option);
+u16 func_80113204_option(s32 arg0) {
+    return D_800D0590_main[arg0];
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113218_option);
+s16 func_80113218_option(s32 arg0) {
+    return func_801109AC_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011323C_option);
+void func_8011323C_option(s32 arg0) {
+    func_80110C5C_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113258_option);
+void func_80113258_option(s32 arg0) {
+    func_80110C1C_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113274_option);
+void func_80113274_option(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+    func_80110B38_option(arg0, arg1, arg2, arg3);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113290_option);
+void func_80113290_option(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    func_801109F4_option(arg0, arg1, arg2, arg3);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801132AC_option);
+void func_801132AC_option(s32 arg0, s32 arg1) {
+    func_80110C9C_option(arg0, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801132C8_option);
+void func_801132C8_option(s32 arg0, s32 arg1) {
+    func_80110D50_option(arg0, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801132E4_option);
+void func_801132E4_option(s32 arg0, s32 arg1) {
+    func_80110DCC_option(arg0, arg1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113300_option);
+void func_80113300_option(s32 arg0) {
+    func_80110E30_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011331C_option);
+void func_8011331C_option(s32 arg0, s32 arg1, s32 arg2) {
+    func_80110F58_option(arg0, arg1, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113338_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113368_option);
+void func_80113368_option(s32 arg0, s32 *arg1, s32 *arg2) {
+    func_80110594_option(arg0, arg1, arg2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113384_option);
+void func_80113384_option(s32 arg0) {
+    func_80110504_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801133A0_option);
+void func_801133A0_option(s32 arg0) {
+    func_80110520_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801133BC_option);
+void func_801133BC_option(s32 arg0, s32 arg1) {
+    func_801110C0_option(arg0, arg1, 0xA0, 0xC2, 0, 0, 4);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801133EC_option);
+void func_801133EC_option(s32 arg0) {
+    func_80111A10_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113408_option);
+void func_80113408_option(s32 arg0) {
+    func_80111C50_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113424_option);
+void func_80113424_option(s32 arg0) {
+    func_80111BF0_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113440_option);
+void func_80113440_option(s32 arg0) {
+    func_80111C20_option(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011345C_option);
+void func_8011345C_option(s32 arg0) {
+    func_80111DAC_option(arg0);
+    func_80111D58_option(arg0, 0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113490_option);
+void func_80113490_option(s32 arg0) {
+    func_80111DAC_option(arg0);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_801146BC_option);
 

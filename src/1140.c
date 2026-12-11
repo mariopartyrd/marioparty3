@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern s32 D_800A97B8_main;
+
 s32 func_80007080_main(s32, s32);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80000540_main);
@@ -14,11 +16,15 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80000DF0_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80000E9C_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000EA8_main);
+void func_80000EA8_main(str800D5298 *arg0) {
+    bcopy(func_80000E9C_main(), arg0, 0x6C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80000EDC_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80000EFC_main);
+s32 func_80000EFC_main(void) {
+    return 0x660104;
+}
 
 s32 func_80000F08_main(s32 arg0) {
     return 0;
@@ -68,9 +74,13 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_800023B4_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80002528_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800025B4_main);
+s32 func_800025B4_main(void) {
+    return D_800A97B8_main;
+}
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_800025C0_main);
+void func_800025C0_main(void) {
+    D_800A97B8_main = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_800025CC_main);
 
@@ -191,9 +201,13 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80006E30_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80006FC4_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_8000704C_main);
+s32 func_8000704C_main(void) {
+    return D_800A97BC_main;
+}
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80007058_main);
+void func_80007058_main(void) {
+    D_800A97BC_main = 0;
+}
 
 s32 func_80007064_main(s32 arg0) {
     return func_80007080_main(arg0, 0);
@@ -219,7 +233,11 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80007A10_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80007A60_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80007AF0_main);
+void func_80007AF0_main(s32 arg0) {
+    if (func_8000704C_main() != 0) {
+        func_80006CD4_main(0, 3, arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80007B28_main);
 
@@ -231,7 +249,11 @@ INCLUDE_ASM("asm/nonmatchings/1140", func_80007D2C_main);
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80007DD8_main);
 
-INCLUDE_ASM("asm/nonmatchings/1140", func_80007EC0_main);
+void func_80007EC0_main(s32 arg0) {
+    if (func_8000704C_main() != 0) {
+        func_80006CD4_main(0, 0xD, arg0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/1140", func_80007EF8_main);
 

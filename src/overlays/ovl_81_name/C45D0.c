@@ -1,9 +1,48 @@
 #include "common.h"
 #include "ovl_81.h"
 
+extern s32 D_80100E40_name_81;
+extern s16 D_80102B50_name_81;
+extern omObjData *D_80102B54_name_81;
+
+void func_800DD5CC_name_81(s32);
+
+void func_800DCC8C_name_81(s32, s32, s32, s32, s32, f32);
+
+extern D_800CCF58_main_Struct *D_800CCF58_main;
+
+typedef struct NameModelWork {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+} NameModelWork;
+
+void func_800DC800_name_81(void);
+typedef struct Name81DCA64Data {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[8];
+} Name81DCA64Data;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DC800_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCA64_name_81);
+Process *func_800DCA64_name_81(s32 arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
+    Process *proc = omAddPrcObj(func_800DC800_name_81, 0, 0, 0x40);
+    Name81DCA64Data *data = HuMemMemoryAlloc(proc->heap, sizeof(Name81DCA64Data));
+
+    proc->user_data = data;
+    data->unk00 = arg0;
+    data->unk04 = arg1;
+    data->unk08 = arg2;
+    data->unk0C = arg3;
+    data->unk10 = arg4;
+    data->unk14 = 0;
+    return proc;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCB04_name_81);
 
@@ -11,33 +50,63 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCBA8_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCC8C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCE10_name_81);
+void func_800DCE10_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    func_800DCC8C_name_81(arg0, arg1, arg2, arg3, arg4, 1.0f);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCE40_name_81);
+void func_800DCE40_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_800DCC8C_name_81(arg0, arg1, arg2, arg3, 0, 1.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCE6C_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD1E0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD2BC_name_81);
+void func_800DD2BC_name_81(s16 arg0) {
+    func_8001ACDC_main(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD2DC_name_81);
+void func_800DD2DC_name_81(s16 model, Vec *pos) {
+    Hu3DModelPosSet(model, pos->x, pos->y, pos->z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD30C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD3B4_name_81);
+s32 func_800DD3B4_name_81(s32 model) {
+    if (D_800CCF58_main[HmfModelData[model].unk02].unk02 <= HmfModelData[model].unk40) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD41C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD518_name_81);
+void func_800DD518_name_81(void) {
+    if (D_80100E40_name_81 != 0) {
+        func_800DD5CC_name_81(D_80102B50_name_81);
+        func_800DD5CC_name_81(D_80102B50_name_81);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD554_name_81);
+void func_800DD554_name_81(void) {
+    D_80100E40_name_81 = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD564_name_81);
+void func_800DD564_name_81(void) {
+    D_80100E40_name_81 = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD570_name_81);
+void func_800DD570_name_81(void) {
+    func_8001ACDC_main(D_80102B50_name_81);
+    omDelObj(D_80102B54_name_81);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD59C_name_81);
+void func_800DD59C_name_81(s16 model, s32 a, s32 b) {
+    NameModelWork *work = (NameModelWork *)HmfModelData[model].unkBC;
+
+    work->unk08 = a;
+    work->unk0C = b;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD5CC_name_81);
 

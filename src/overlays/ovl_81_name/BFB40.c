@@ -1,71 +1,371 @@
 #include "common.h"
 #include "ovl_81.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7D70_name_81);
+extern f32 D_80100E10_name_81;
+extern f32 D_80100E14_name_81;
+extern Object *D_801029C0_name_81;
+
+extern s16 D_801029C8_name_81[128];
+
+void func_800D96F4_name_81(void);
+
+void func_800EB708_name_81(Vec *arg0, Vec *arg1, Vec *arg2);
+f32 func_800D76D0_name_81(Vec *arg0);
+
+extern s16 D_801029C4_name_81;
+extern s16 D_80105624_name_81;
+
+typedef struct NamePrcData {
+    /* 0x00 */ Object *obj;
+} NamePrcData;
+
+void func_8002D4B8_main(s16);
+
+extern D_800CCF58_main_Struct *D_800CCF58_main;
+
+typedef struct NameMovePrcData {
+    /* 0x00 */ Object *obj;
+    /* 0x04 */ f32 unk_04;
+    /* 0x08 */ f32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+} NameMovePrcData;
+void func_800D94C4_name_81(void);
+
+s16 func_800D7DA0_name_81(s16 arg0);
+typedef struct UnkObj {
+    Object *unk_00;
+    f32 unk_04;
+} UnkObj;
+static void func_800D85B4_name_81(omObjData *playerObj);
+static void func_800D87E8_name_81(omObjData *arg0);
+extern HmfModel *HmfModelData;
+
+typedef struct ObjectN81 {
+    /* 0x00 */ struct ObjectN81 *prev;
+    /* 0x04 */ struct ObjectN81 *next;
+    /* 0x08 */ u8 unk8;
+    /* 0x09 */ s8 unk9;
+    /* 0x0A */ u16 flags;
+    /* 0x0C */ Vec coords;
+    /* 0x18 */ Vec rot;
+    /* 0x24 */ Vec scale;
+    /* 0x30 */ Vec velocity;
+    /* 0x3C */ omObjData *omObj1;
+    /* 0x40 */ omObjData *omObj2;
+    /* 0x44 */ s16 unk44;
+    /* 0x46 */ s16 unk46;
+    /* 0x48 */ s16 unk48;
+} ObjectN81; // sizeof 0x4C
+
+void func_800D7D70_name_81(void) {
+    s32 i;
+
+    for (i = 0; i < ARRAY_COUNT(D_801029C8_name_81); i++) {
+        D_801029C8_name_81[i] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7DA0_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7DC8_name_81);
+s16 func_800D7DC8_name_81(s32 arg0) {
+    s16 res = func_8001F1FC_main(DataRead(arg0), 8);
+    D_801029C8_name_81[res]++;
+    return res;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7E14_name_81);
+void func_800D7E14_name_81(s16 index) {
+    if (D_801029C8_name_81[index] != 0) {
+        if (--D_801029C8_name_81[index] == 0) {
+            func_8002D4B8_main(index);
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7E68_name_81);
+s16 func_800D7E68_name_81(s16 arg0) {
+    if (D_801029C8_name_81[arg0] != 0) {
+        D_801029C8_name_81[arg0]++;
+        return arg0;
+    }
+    return -1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7EB8_name_81);
+void func_800D7EB8_name_81(void) {
+    D_801029C0_name_81 = NULL;
+    D_801029C4_name_81 = 0;
+    D_80105624_name_81 = 1;
+    func_800D7D70_name_81();
+    func_800D87DC_name_81(100.0f);
+    func_800D85A8_name_81(1.0f);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7F0C_name_81);
+void func_800D7F0C_name_81(void) {
+    if (D_801029C0_name_81 != NULL) {
+        do {
+            func_800D8F3C_name_81(D_801029C0_name_81);
+        } while (D_801029C0_name_81 != NULL);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D7F4C_name_81);
+Object *func_800D7F4C_name_81(void) {
+    ObjectN81 *temp_v0;
+
+    temp_v0 = HuMemMemoryAllocTemp(sizeof(ObjectN81));
+    if (temp_v0 != NULL) {
+        D_801029C4_name_81++;
+        temp_v0->prev = (ObjectN81 *)D_801029C0_name_81;
+        temp_v0->next = NULL;
+        if (D_801029C0_name_81 != NULL) {
+            ((ObjectN81 *)D_801029C0_name_81)->next = temp_v0;
+        }
+        D_801029C0_name_81 = (Object *)temp_v0;
+        temp_v0->flags = 8;
+        HuVecCopyXYZ(&temp_v0->coords, 0.0f, 0.0f, 0.0f);
+        HuVecCopyXYZ(&temp_v0->rot, 0.0f, 0.0f, 1.0f);
+        HuVecCopyXYZ(&temp_v0->scale, 1.0f, 1.0f, 1.0f);
+        temp_v0->velocity.x = 0.0f;
+        temp_v0->velocity.y = 0.0f;
+        temp_v0->velocity.z = 0.0f;
+        temp_v0->unk46 = -1;
+        temp_v0->unk48 = -1;
+    }
+    return (Object *)temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8010_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8314_name_81);
+Object *func_800D8314_name_81(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u32 *arg4) {
+    Object *object;
+    omObjData *objData;
+    UnkObj *work;
+    HmfModel *model;
+    u32 *dataPtr;
+    s16 mdlIdx;
+    s16 motionCnt;
+    s16 i;
+    u8 temp;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D85A8_name_81);
+    dataPtr = arg4;
+    motionCnt = 0;
+
+    object = func_800D7F4C_name_81();
+    if (object != NULL) {
+        object->unk8 = 0xFF;
+
+        if (dataPtr != NULL) {
+            motionCnt = dataPtr[0];
+            dataPtr++;
+        }
+
+        objData = object->omObj1 = omAddObj(0x4000, 1, motionCnt, -1, func_800D85B4_name_81);
+
+        mdlIdx = func_8000B108_main(arg0, 0x6A9);
+        omSetStatBit(objData, 0x80);
+        objData->model[0] = mdlIdx;
+        omSetRot(objData, 0.0f, 0.0f, 0.0f);
+        func_8001C814_main(mdlIdx, 2, 2);
+        func_8001C8A8_main(mdlIdx, 1);
+        Hu3DModelScaleSet(mdlIdx, 0.0f, 0.0f, 0.0f);
+        if (HmfModelData[mdlIdx].unk02 != 0xFF) {
+            object->unk46 = func_800D7DA0_name_81(HmfModelData[mdlIdx].unk02);
+        }
+
+        work = HuMemMemoryAllocTemp(sizeof(UnkObj));
+        objData->data = work;
+        work->unk_00 = object;
+        work->unk_04 = arg2;
+
+        for (i = 0; i < motionCnt; i++) {
+            objData->motion[i] = func_800D7DC8_name_81(*dataPtr++);
+        }
+
+        if ((arg1 >= 0) && (arg3 > 0.0f)) {
+            objData = object->omObj2 = omAddObj(0x4000, 1, 0, -1, func_800D87E8_name_81);
+            mdlIdx = func_8000B108_main(arg1, 0x229);
+            omSetStatBit(objData, 0x80);
+            objData->model[0] = mdlIdx;
+            omSetRot(objData, 0.0f, 0.0f, 0.0f);
+            func_8001C8A8_main(mdlIdx, 1);
+            Hu3DModelScaleSet(mdlIdx, 0.0f, 0.0f, 0.0f);
+
+            work = HuMemMemoryAllocTemp(sizeof(UnkObj));
+            objData->data = work;
+            work->unk_00 = object;
+            work->unk_04 = arg3;
+        } else {
+            object->omObj2 = NULL;
+        }
+    }
+    return object;
+}
+
+void func_800D85A8_name_81(f32 arg0) {
+    D_80100E10_name_81 = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D85B4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D87DC_name_81);
+void func_800D87DC_name_81(f32 arg0) {
+    D_80100E14_name_81 = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D87E8_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8944_name_81);
+void func_800D8944_name_81(Object *arg0) {
+    omObjData *temp_v0;
+
+    func_8001C514_main(*arg0->omObj1->model);
+    temp_v0 = arg0->omObj2;
+    if (temp_v0 != NULL) {
+        func_8001C514_main(*temp_v0->model);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D898C_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8B18_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8E34_name_81);
+void func_800D8E34_name_81(Object *arg0) {
+    func_8001C258_main(arg0->omObj1->model[0], 4, 0);
+    if (arg0->omObj2 != NULL) {
+        func_8001C258_main(arg0->omObj2->model[0], 4, 0);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8E88_name_81);
+void func_800D8E88_name_81(Object *arg0) {
+    func_800D8E34_name_81(arg0);
+    arg0->flags |= 8;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8EB8_name_81);
+void func_800D8EB8_name_81(Object *arg0) {
+    func_8001C258_main(arg0->omObj1->model[0], 4, 4);
+    if (arg0->omObj2 != NULL) {
+        func_8001C258_main(arg0->omObj2->model[0], 4, 4);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8F0C_name_81);
+void func_800D8F0C_name_81(Object *arg0) {
+    func_800D8EB8_name_81(arg0);
+    arg0->flags &= ~8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D8F3C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D9098_name_81);
+s32 func_800D9098_name_81(Object *arg0) {
+    Object *var_v0;
+
+    var_v0 = D_801029C0_name_81;
+
+    while (var_v0 != NULL) {
+        if (var_v0 == arg0) {
+            return 1;
+        }
+        var_v0 = var_v0->prev;
+    }
+
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D90D0_name_81);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D918C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D9234_name_81);
+u16 func_800D9234_name_81(Object *obj) {
+    s16 model = obj->omObj1->model[0];
+    u16 done = 0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D92A8_name_81);
+    if (HmfModelData[model].unk40 == D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+        done = 1;
+    }
+    return done;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D92F8_name_81);
+u16 func_800D92A8_name_81(Object *arg0) {
+    u16 ret;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D9384_name_81);
+    ret = 0;
+    if (HmfModelData[arg0->omObj1->model[0]].unk40 == 0.0f) {
+        ret = 1;
+    }
+    return ret;
+}
+
+void func_800D92F8_name_81(omObjData *arg0) {
+    Object *temp_s1;
+
+    temp_s1 = arg0->data;
+
+    if (--arg0->work[1] == 0) {
+        temp_s1->rot.x = arg0->rot.x;
+        temp_s1->rot.y = arg0->rot.y;
+        temp_s1->rot.z = arg0->rot.z;
+        arg0->data = NULL;
+        omDelObj(arg0);
+        return;
+    }
+
+    arg0->scale.y += arg0->scale.x;
+    temp_s1->rot.x = sindf(arg0->scale.y);
+    temp_s1->rot.y = 0.0f;
+    temp_s1->rot.z = cosdf(arg0->scale.y);
+}
+
+omObjData *func_800D9384_name_81(Object *arg0, Vec *arg1, s32 arg2) {
+    Vec sp18;
+    f32 var_f20;
+    f32 var_f4;
+    omObjData *temp_v0;
+
+    func_800EB708_name_81(&arg0->coords, arg1, &sp18);
+    temp_v0 = omAddObj(0x1000, 0, 0, -1, func_800D92F8_name_81);
+    temp_v0->work[1] = arg2;
+    temp_v0->rot.x = sp18.x;
+    temp_v0->rot.y = sp18.y;
+    temp_v0->rot.z = sp18.z;
+    var_f20 = func_800D76D0_name_81(&arg0->rot);
+    var_f4 = func_800D76D0_name_81(&sp18);
+    if ((var_f4 < var_f20)) {
+        if ((var_f20 - var_f4) >= 180.0f) {
+            var_f4 += 360.0f;
+        }
+    } else if ((var_f4 - var_f20) >= 180.0f) {
+        var_f20 += 360.0f;
+    }
+    temp_v0->scale.y = var_f20;
+    temp_v0->scale.x = (var_f4 - var_f20) / (f32)arg2;
+    temp_v0->data = arg0;
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D94C4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D9668_name_81);
+Process *func_800D9668_name_81(Object *obj, f32 arg1, f32 arg2, s32 arg3) {
+    Process *process = omAddPrcObj(func_800D94C4_name_81, 0, 0, 0x40);
+    NameMovePrcData *data = HuMemMemoryAlloc(process->heap, sizeof(NameMovePrcData));
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D96F4_name_81);
+    process->user_data = data;
+    data->obj = obj;
+    data->unk_04 = arg1;
+    data->unk_08 = arg2;
+    data->unk_0C = arg3;
+    return process;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D974C_name_81);
+void func_800D96F4_name_81(void) {
+    Object *obj = ((NamePrcData *)HuPrcCurrentGet()->user_data)->obj;
+
+    func_8001C814_main(obj->omObj1->model[0], 3, 0);
+    func_800EFABC_name_81(obj);
+    func_800D8F3C_name_81(obj);
+    omDelPrcObj(NULL);
+}
+
+void func_800D974C_name_81(Object *arg) {
+    Process *temp = omAddPrcObj(func_800D96F4_name_81, 0, 0, 0x40);
+    s32 *data = HuMemMemoryAlloc(temp->heap, 0x10);
+
+    temp->user_data = data;
+    *data = (s32)arg;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/BFB40", D_80101C48_name_81);
 

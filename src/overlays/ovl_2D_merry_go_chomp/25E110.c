@@ -1,26 +1,211 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801059A0_merry_go_chomp);
+void func_8010C030_merry_go_chomp(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801059BC_merry_go_chomp);
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105A3C_merry_go_chomp);
+void func_8010BBA0_merry_go_chomp(omObjData *obj);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105A74_merry_go_chomp);
+typedef struct CoconutConkWork {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ s16 unk_16;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ s32 unk_38;
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ s16 unk_40;
+    /* 0x42 */ s16 unk_42;
+    /* 0x44 */ Vec unk_44;
+    /* 0x50 */ Vec unk_50;
+    /* 0x5C */ Vec unk_5C;
+    /* 0x68 */ f32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ f32 unk_74;
+    /* 0x78 */ Vec unk_78;
+} CoconutConkWork; // sizeof 0x84
+extern CoconutConkWork D_8010C500_merry_go_chomp[50];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105B3C_merry_go_chomp);
+extern omObjData *D_8010CCBC_merry_go_chomp;
+void func_801064E8_merry_go_chomp(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105BB4_merry_go_chomp);
+extern omObjData *D_8010D1E4_merry_go_chomp;
+void func_80106920_merry_go_chomp(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105CE4_merry_go_chomp);
+extern omObjData *D_8010CA28_merry_go_chomp;
+void func_8010A9D0_merry_go_chomp(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105D38_merry_go_chomp);
+extern omObjData *D_8010D478_merry_go_chomp;
+void func_8010AE2C_merry_go_chomp(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105DA0_merry_go_chomp);
+void func_80106384_merry_go_chomp(omObjData *);
+
+typedef struct MerryGoChompPathPoint {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 z;
+    /* 0x08 */ f32 rotY;
+    /* 0x0C */ char unk0C[0x18];
+} MerryGoChompPathPoint; // sizeof 0x24
+extern MerryGoChompPathPoint D_8010C420_merry_go_chomp[];
+
+typedef struct MerryGoChompEntry84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0xA];
+    /* 0x0E */ s16 unkE;
+    /* 0x10 */ char unk10[0x74];
+} MerryGoChompEntry84; // sizeof 0x84
+extern MerryGoChompEntry84 D_8010C794_merry_go_chomp[];
+
+f32 func_801059BC_merry_go_chomp(f32, f32);
+
+void func_801059A0_merry_go_chomp(void) {
+    func_8010C030_merry_go_chomp();
+}
+
+f32 func_801059BC_merry_go_chomp(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
+
+s32 func_80105A3C_merry_go_chomp(s32 arg0) {
+    return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
+}
+
+void func_80105A74_merry_go_chomp(void) {
+    CoconutConkWork *work;
+    u32 i;
+
+    for (i = 0, work = D_8010C500_merry_go_chomp; i < 50; i++, work++) {
+        work->obj = NULL;
+        work->unk_04 = 0;
+        work->unk_06 = 0;
+        work->unk_08 = 0;
+        work->unk_0A = 0;
+        work->unk_0C = 0;
+        work->unk_0E = 0;
+        work->unk_10 = 0;
+        work->unk_12 = 0;
+        work->unk_14 = 0;
+        work->unk_16 = 0;
+        work->unk_18 = 0;
+        work->unk_1C = 0;
+        work->unk_20 = 0;
+        work->unk_24 = 0;
+        work->unk_28 = 0;
+        work->unk_2C = 0;
+        work->unk_30 = 0;
+        work->unk_34 = 0;
+        work->unk_38 = 0;
+        work->unk_3C = 0;
+        work->unk_40 = -1;
+        work->unk_42 = -1;
+        work->unk_44.x = work->unk_44.y = work->unk_44.z = 0.0f;
+        work->unk_50.x = work->unk_50.y = work->unk_50.z = 0.0f;
+        work->unk_5C.x = work->unk_5C.y = work->unk_5C.z = 0.0f;
+        work->unk_68 = 0.0f;
+        work->unk_6C = 0.0f;
+        work->unk_70 = 0.0f;
+        work->unk_74 = 0.0f;
+        work->unk_78.x = work->unk_78.y = work->unk_78.z = 0.0f;
+    }
+}
+
+void func_80105B3C_merry_go_chomp(s32 arg0) {
+    D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
+    D_800D5558_main[GwPlayer[arg0].pad] = 0;
+    D_800CBB6E_main[GwPlayer[arg0].pad] = 0;
+    D_800D20A1_main[GwPlayer[arg0].pad] = 0;
+}
+
+void func_80105BB4_merry_go_chomp(f32 x0, f32 z0, f32 x1, f32 z1) {
+    f32 zoom;
+    f32 rot;
+    f32 dx;
+    f32 dz;
+
+    dx = (x0 - x1) * 5.0f;
+    dz = (z0 - z1) * 5.0f;
+
+    if (dx < 0.0f) {
+        dx = 0.0f - dx;
+    }
+    if (dz < 0.0f) {
+        dz = 0.0f - dz;
+    }
+    zoom = sqrtf(dx * dx + dz * dz);
+    rot = func_801059BC_merry_go_chomp(atan2df(dx, dz), 0.0f);
+    osSyncPrintf("Zoom = %f\n", zoom);
+    osSyncPrintf("Rot  = %f\n", 360.0f - rot);
+}
+
+s32 func_80105CE4_merry_go_chomp(s32 arg0) {
+    return (s32)(rand8() & 0xFF) % arg0;
+}
+
+void func_80105D38_merry_go_chomp(omObjData *obj, u16 motion, s16 attr) {
+    func_8001C5B4_main(obj->model[0], obj->motion[motion]);
+    func_8001C814_main(obj->model[0], attr, attr);
+}
+
+void func_80105DA0_merry_go_chomp(omObjData *obj, u16 motion, s16 start, s16 end, s16 attr) {
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[motion]].unk02, start, end, attr);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105E0C_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105F40_merry_go_chomp);
+s32 func_80105F40_merry_go_chomp(omObjData *obj, f32 target) {
+    f32 cur = obj->rot.y;
+    f32 diff = target - cur;
+
+    if (diff < 0.0f) {
+        diff = 0.0f - diff;
+    }
+    if (diff < 15.0f) {
+        obj->rot.y = target;
+        return 0;
+    }
+    if (cur < target) {
+        if (diff > 180.0f) {
+            obj->rot.y = func_801059BC_merry_go_chomp(obj->rot.y, -15.0f);
+        } else {
+            obj->rot.y = func_801059BC_merry_go_chomp(obj->rot.y, 15.0f);
+        }
+        return 1;
+    }
+    if (target < cur) {
+        if (diff > 180.0f) {
+            obj->rot.y = func_801059BC_merry_go_chomp(obj->rot.y, 15.0f);
+        } else {
+            obj->rot.y = func_801059BC_merry_go_chomp(obj->rot.y, -15.0f);
+        }
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106054_merry_go_chomp);
 
@@ -29,20 +214,29 @@ void func_8010637C_merry_go_chomp(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106384_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801064A0_merry_go_chomp);
+void func_801064A0_merry_go_chomp(void) {
+    omObjData *obj = omAddObj(500, 1, 1, -1, func_80106384_merry_go_chomp);
+
+    obj->work[0] = 0;
+    D_8010C500_merry_go_chomp[0].obj = obj;
+}
 
 void func_801064E0_merry_go_chomp(void) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801064E8_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010662C_merry_go_chomp);
+void func_8010662C_merry_go_chomp(void) {
+    D_8010CCBC_merry_go_chomp = omAddObj(700, 4, 1, -1, func_801064E8_merry_go_chomp);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106668_merry_go_chomp);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106920_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106AB8_merry_go_chomp);
+void func_80106AB8_merry_go_chomp(void) {
+    D_8010D1E4_merry_go_chomp = omAddObj(600, 5, 1, -1, func_80106920_merry_go_chomp);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106AF4_merry_go_chomp);
 
@@ -52,7 +246,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80107664_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801077D0_merry_go_chomp);
+void func_801077D0_merry_go_chomp(omObjData *obj) {
+    MerryGoChompPathPoint *point = &D_8010C420_merry_go_chomp[obj->work[0]];
+
+    obj->trans.x += point->x;
+    obj->trans.z += point->z;
+    obj->rot.y = point->rotY;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80107818_merry_go_chomp);
 
@@ -68,7 +268,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109420_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109604_merry_go_chomp);
+void func_80109604_merry_go_chomp(void) {
+    s8 i;
+    MerryGoChompEntry84 *entries;
+
+    for (i = 0, entries = D_8010C794_merry_go_chomp; i < 4; i++) {
+        GwPlayer[entries[i].obj->work[0]].bonusCoin = entries[i].unkE;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109670_merry_go_chomp);
 
@@ -76,24 +283,50 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010A9D0_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010ADE8_merry_go_chomp);
+void func_8010ADE8_merry_go_chomp(void) {
+    D_8010CA28_merry_go_chomp = omAddObj(900, 15, 4, -1, func_8010A9D0_merry_go_chomp);
+}
 
 void func_8010AE24_merry_go_chomp(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010AE2C_merry_go_chomp);
+void func_8010AE2C_merry_go_chomp(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x4E0003, 0x2B9);
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C92C_main(obj->model[0], 0.0f);
+    obj->scale.x = obj->scale.y = obj->scale.z = 2.5f;
+    obj->rot.y = 270.0f;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = (omObjFunc)func_8010AE24_merry_go_chomp;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010AECC_merry_go_chomp);
+void func_8010AECC_merry_go_chomp(void) {
+    D_8010D478_merry_go_chomp = omAddObj(1000, 1, 1, -1, func_8010AE2C_merry_go_chomp);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010AF08_merry_go_chomp);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010BAB8_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010BB7C_merry_go_chomp);
+void func_8010BB7C_merry_go_chomp(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010BBA0_merry_go_chomp);
+void func_8010BBA0_merry_go_chomp(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010BB7C_merry_go_chomp;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010BBD8_merry_go_chomp);
+void func_8010BBD8_merry_go_chomp(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_8010BBA0_merry_go_chomp;
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010BC30_merry_go_chomp);
 

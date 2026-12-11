@@ -1,5 +1,16 @@
 #include "common.h"
 
+extern s16 D_80109B20_mgenter;
+extern s16 D_80109B34_mgenter;
+extern s16 D_80109B36_mgenter;
+extern s16 D_80109B38_mgenter;
+extern s16 D_80109B3A_mgenter;
+
+extern u16 D_80109AA4_mgenter;
+extern s16 D_80109AA6_mgenter;
+extern u16 D_800D530C_main;
+void func_801089A0_mgenter(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_801059D0_mgenter);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80105C60_mgenter);
@@ -10,7 +21,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80106294_mgenter);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80106568_mgenter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80106710_mgenter);
+void func_80106710_mgenter(u8 *str) {
+    u8 *src = str;
+
+    while (*src != 0) {
+        *str = *src;
+        if (*src >= 0x20 || *src == 0x10 || *src == 0x20 || *src == 0x11) {
+            str++;
+        }
+        src++;
+    }
+    *str = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_8010677C_mgenter);
 
@@ -26,12 +48,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80107E5C_mgenter);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80107F0C_mgenter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80108560_mgenter);
+void func_80108560_mgenter(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+    D_80109B34_mgenter = arg0;
+    D_80109B36_mgenter = arg2;
+    D_80109B38_mgenter = arg1;
+    D_80109B3A_mgenter = arg3;
+    D_80109B20_mgenter = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80108590_mgenter);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_801087C0_mgenter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80108934_mgenter);
+void func_80108934_mgenter(omObjData *obj) {
+    if (D_80109AA4_mgenter != 0 || D_800D530C_main != 0) {
+        WipeCreateOut(0, 8);
+        if (D_80109AA6_mgenter == 0) {
+            HuAudSeqFadeOut(60);
+        }
+        obj->func = func_801089A0_mgenter;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_801089A0_mgenter);

@@ -1,10 +1,51 @@
 #include "common.h"
 
+typedef struct ChipShotWork53 {
+    /* 0x00 */ char unk00[0x53];
+    /* 0x53 */ u8 unk53;
+} ChipShotWork53;
+ChipShotWork53 *func_80108274_chip_shot_challenge(omObjData *, s32);
+extern s32 D_8010A928_chip_shot_challenge;
+
+extern s32 D_8010A92C_chip_shot_challenge;
+
+extern s32 D_8010A930_chip_shot_challenge;
+
+extern s32 D_8010A934_chip_shot_challenge;
+
+typedef struct ChipShotSlot {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+} ChipShotSlot;
+extern s16 D_8010AAE8_chip_shot_challenge;
+extern ChipShotSlot D_8010AAD8_chip_shot_challenge[];
+void func_80107238_chip_shot_challenge(s16);
+
+typedef struct FallParticle {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ Vec rot;
+} FallParticle; // sizeof 0x30
+typedef struct FallParticleOwner {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 init;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ FallParticle *list;
+} FallParticleOwner;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801059A0_chip_shot_challenge);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80105DE0_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80105E8C_chip_shot_challenge);
+void func_80105E8C_chip_shot_challenge(void) {
+    if (WipeStatGet() == 0) {
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80105EB8_chip_shot_challenge);
 
@@ -16,11 +57,49 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", D_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107048_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801071A8_chip_shot_challenge);
+void func_801071A8_chip_shot_challenge(void) {
+    s16 i = 0;
+    ChipShotSlot *slots = D_8010AAD8_chip_shot_challenge;
+
+    for (; i < 4; i++) {
+        if (((D_8010AAE8_chip_shot_challenge + i) & 3) == 0) {
+            func_80107238_chip_shot_challenge(slots[i].unk_02);
+        }
+    }
+    D_8010AAE8_chip_shot_challenge++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107238_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801073D4_chip_shot_challenge);
+void func_801073D4_chip_shot_challenge(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    FallParticleOwner *owner = (FallParticleOwner *)HmfModelData[model].unkBC;
+    u16 count = hmf->unk1A;
+    FallParticle *p;
+    s16 i;
+
+    if (owner->init == 0) {
+        owner->flags &= ~4;
+        p = owner->list;
+        for (i = 0; i < (s16)count; i++, p++) {
+            p->pos.x = p->pos.y = p->pos.z = 0.0f;
+            p->rot.x = p->rot.y = p->rot.z = 0.0f;
+            p->life = 0.0f;
+            p->scale = 1.0f;
+        }
+        owner->init++;
+    }
+    p = owner->list;
+    for (i = 0; i < (s16)count; i++, p++) {
+        if (p->pos.y > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y = (p->vel.y - 15.0f) + p->pos.y;
+            p->pos.z += p->vel.z;
+        } else {
+            p->life = 0.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107520_chip_shot_challenge);
 
@@ -36,13 +115,41 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80108274_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801085C0_chip_shot_challenge);
+void func_801085C0_chip_shot_challenge(omObjData *obj) {
+    ChipShotWork53 *work = func_80108274_chip_shot_challenge(obj, D_8010A928_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80108638_chip_shot_challenge);
+    obj->trans.x = -300.0f;
+    obj->trans.z = 20.0f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    work->unk53 = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801086B4_chip_shot_challenge);
+void func_80108638_chip_shot_challenge(omObjData *obj) {
+    ChipShotWork53 *work = func_80108274_chip_shot_challenge(obj, D_8010A92C_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80108730_chip_shot_challenge);
+    obj->trans.x = -600.0f;
+    obj->trans.z = 20.0f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    work->unk53 = 1;
+}
+
+void func_801086B4_chip_shot_challenge(omObjData *obj) {
+    ChipShotWork53 *work = func_80108274_chip_shot_challenge(obj, D_8010A930_chip_shot_challenge);
+
+    obj->trans.x = -900.0f;
+    obj->trans.z = 20.0f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    work->unk53 = 2;
+}
+
+void func_80108730_chip_shot_challenge(omObjData *obj) {
+    ChipShotWork53 *work = func_80108274_chip_shot_challenge(obj, D_8010A934_chip_shot_challenge);
+
+    obj->trans.x = -1200.0f;
+    obj->trans.z = 20.0f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    work->unk53 = 3;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", D_8010AA00_chip_shot_challenge);
 

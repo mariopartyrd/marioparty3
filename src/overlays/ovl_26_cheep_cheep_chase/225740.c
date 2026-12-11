@@ -1,26 +1,128 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801059A0_cheep_cheep_chase);
+typedef struct UnkCheepCheepChase {
+    /* 0x00 */ char unk_00[0x10];
+    /* 0x10 */ u8 unk_10;
+    /* 0x11 */ char unk_11[1];
+    /* 0x12 */ s16 unk_12;
+} UnkCheepCheepChase;
+
+void func_801059BC_cheep_cheep_chase(void);
+
+void func_8010D8FC_cheep_cheep_chase(s32);
+
+void func_80105E74_cheep_cheep_chase(void);
+void func_8010DDF4_cheep_cheep_chase(void);
+
+void func_80105E50_cheep_cheep_chase(void);
+
+void func_80105E18_cheep_cheep_chase(omObjData *obj);
+
+typedef struct CheepCheepChaseSprite {
+    /* 0x00 */ s8 active;
+    /* 0x01 */ u8 sprite;
+    /* 0x02 */ char unk_02[4];
+} CheepCheepChaseSprite; // sizeof 0x6
+
+extern CheepCheepChaseSprite *D_8010E390_cheep_cheep_chase;
+
+typedef struct CheepChaseWork40 {
+    /* 0x00 */ s8 unk00;
+    /* 0x01 */ s8 unk01;
+    /* 0x02 */ char unk02[8];
+    /* 0x0A */ s8 unk0A;
+    /* 0x0B */ u8 unk0B;
+    /* 0x0C */ s8 counter;
+    /* 0x0D */ char unk0D[0xF];
+    /* 0x1C */ s16 timer;
+    /* 0x1E */ char unk1E[0x22];
+} CheepChaseWork40; // sizeof 0x40
+typedef struct CheepChaseSlot10 {
+    /* 0x00 */ char unk00[5];
+    /* 0x05 */ u8 active;
+    /* 0x06 */ char unk06[0xA];
+} CheepChaseSlot10; // sizeof 0x10
+extern CheepChaseSlot10 *D_8010E398_cheep_cheep_chase;
+
+extern s16 D_8010E380_cheep_cheep_chase;
+void func_8010D7F4_cheep_cheep_chase(s8, CheepChaseWork40 *);
+
+typedef struct CheepChaseList {
+    /* 0x00 */ CheepChaseWork40 *nodes;
+    /* 0x04 */ s8 count;
+    /* 0x05 */ s8 unk05;
+    /* 0x06 */ s8 heads[10];
+} CheepChaseList;
+
+void func_8001CF1C_main(HmfData *, HmfData *, f32, s16, s16, s32);
+
+void func_801080C8_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010D6F4_cheep_cheep_chase(s32, s32, s32, s32, s32, void (*)(CheepChaseWork40 *), s32, s32);
+
+typedef struct CheepCheepChaseUnk14 {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ s16 unk14;
+} CheepCheepChaseUnk14;
+extern CheepCheepChaseUnk14 *D_8010E360_cheep_cheep_chase;
+
+typedef struct CheepCheepChaseUnk1E {
+    /* 0x00 */ char unk00[0x1E];
+    /* 0x1E */ s16 unk1E;
+} CheepCheepChaseUnk1E;
+
+void func_801059A0_cheep_cheep_chase(void) {
+    func_801059BC_cheep_cheep_chase();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801059BC_cheep_cheep_chase);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105BBC_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105DD0_cheep_cheep_chase);
+void func_80105DD0_cheep_cheep_chase(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_80105E18_cheep_cheep_chase;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105E18_cheep_cheep_chase);
+void func_80105E18_cheep_cheep_chase(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = (void *)func_80105E50_cheep_cheep_chase;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105E50_cheep_cheep_chase);
+void func_80105E50_cheep_cheep_chase(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105E74_cheep_cheep_chase);
+void func_80105E74_cheep_cheep_chase(void) {
+    if (CRot.x > 360.0f) {
+        CRot.x -= 360.0f;
+    } else if (CRot.x < 0.0f) {
+        CRot.x += 360.0f;
+    }
+    if (CRot.y > 360.0f) {
+        CRot.y -= 360.0f;
+    } else if (CRot.y < 0.0f) {
+        CRot.y += 360.0f;
+    }
+    func_8010D8FC_cheep_cheep_chase(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80105F50_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010619C_cheep_cheep_chase);
+void func_8010619C_cheep_cheep_chase(void) {
+    func_8010D8FC_cheep_cheep_chase(1);
+    func_8010DDF4_cheep_cheep_chase();
+    func_80105E74_cheep_cheep_chase();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801061C8_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010636C_cheep_cheep_chase);
+void func_8010636C_cheep_cheep_chase(void) {
+    func_8010D8FC_cheep_cheep_chase(2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80106388_cheep_cheep_chase);
 
@@ -48,13 +150,44 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107440_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107698_cheep_cheep_chase);
+void func_80107698_cheep_cheep_chase(void) {
+    func_8010D8FC_cheep_cheep_chase(3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801076B4_cheep_cheep_chase);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107760_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107BDC_cheep_cheep_chase);
+void func_80107BDC_cheep_cheep_chase(CheepChaseWork40 *work) {
+    f32 t;
+
+    switch (work->unk01) {
+        case 0:
+            work->counter = 0;
+            work->unk01 = 1;
+            break;
+        case 1:
+            t = work->counter * 0.025f * 90.0f;
+            t = sindf(t);
+            CZoom = t * 230.0f + 1670.0f;
+            Center.x = t * -244.0f + -26.0f;
+            Center.y = t * -343.0f + 327.0f;
+            Center.z = t * 30.0f + -485.0f;
+            CRot.x = t * -5.0f + 320.0f;
+            CRot.y = t * -90.0f + 180.0f;
+            if (++work->counter > 40.0f) {
+                CZoom = 1900.0f;
+                Center.x = -270.0f;
+                Center.y = -16.0f;
+                Center.z = -455.0f;
+                CRot.x = 315.0f;
+                CRot.y = 90.0f;
+                func_8010D7F4_cheep_cheep_chase(0, work);
+                func_8010D6F4_cheep_cheep_chase(0, 2, -1, 0, 0, func_801080C8_cheep_cheep_chase, 0, 0);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107E3C_cheep_cheep_chase);
 
@@ -66,7 +199,17 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801085FC_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801088F8_cheep_cheep_chase);
+void func_801088F8_cheep_cheep_chase(CheepChaseWork40 *work) {
+    if (work->unk01 == 0) {
+        work->timer = 0;
+        work->unk01 = 1;
+    }
+    if (++work->timer >= 16) {
+        work->timer = 15;
+        func_8004AEF0_main(D_8010E380_cheep_cheep_chase, 15);
+        func_8010D7F4_cheep_cheep_chase(1, work);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010896C_cheep_cheep_chase);
 
@@ -82,9 +225,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801092B8_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801093CC_cheep_cheep_chase);
+void func_801093CC_cheep_cheep_chase(s16 model) {
+    Hu3DModelPosSet(model, 0.0f, 110.0f, -250.0 - D_8010E360_cheep_cheep_chase->unk14 * 500.0);
+    D_8010E360_cheep_cheep_chase->unk14++;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80109444_cheep_cheep_chase);
+void func_80109444_cheep_cheep_chase(s16 model) {
+    Hu3DModelPosSet(model, -325.0f, 200.0f, 200.0 - ((CheepCheepChaseUnk1E *)D_8010E360_cheep_cheep_chase)->unk1E * 1000.0);
+    ((CheepCheepChaseUnk1E *)D_8010E360_cheep_cheep_chase)->unk1E++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801094C0_cheep_cheep_chase);
 
@@ -100,7 +249,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010A938_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010ACD8_cheep_cheep_chase);
+void func_8010ACD8_cheep_cheep_chase(s32 arg0) {
+    s32 temp_a0;
+
+    temp_a0 = arg0 & 0xFF;
+    D_800CBB6E_main[temp_a0] = 0;
+    D_800D20A1_main[temp_a0] = 0;
+    D_800CDA7C_main[temp_a0] = 0;
+    D_800D5558_main[temp_a0] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010AD14_cheep_cheep_chase);
 
@@ -112,7 +269,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010B52C_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010B63C_cheep_cheep_chase);
+void func_8010B63C_cheep_cheep_chase(UnkCheepCheepChase *arg0, s16 arg1, u8 arg2) {
+    arg0->unk_10 = arg2;
+    arg0->unk_12 = arg1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E258_cheep_cheep_chase);
 
@@ -126,7 +286,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010C440_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010C8EC_cheep_cheep_chase);
+void func_8010C8EC_cheep_cheep_chase(s16 dst, s16 src, f32 rate, s32 start, s32 end, s32 flags) {
+    HmfData *dstHmf = HmfModelData[dst].hmf;
+    HmfData *srcHmf = HmfModelData[src].hmf;
+
+    if (start == -1 || end == -1) {
+        return;
+    }
+    func_8001CF1C_main(dstHmf, srcHmf, rate, start, end, flags);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010C988_cheep_cheep_chase);
 
@@ -144,21 +312,56 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D6F4_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D7F4_cheep_cheep_chase);
+void func_8010D7F4_cheep_cheep_chase(s8 index, CheepChaseWork40 *work) {
+    u8 saved = work->unk0B;
+
+    memset(work, 0, sizeof(CheepChaseWork40));
+    work->unk0B = saved;
+    D_8010E398_cheep_cheep_chase[index].active = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D85C_cheep_cheep_chase);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D8FC_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D9E8_cheep_cheep_chase);
+void func_8010D9E8_cheep_cheep_chase(CheepChaseList *list) {
+    CheepChaseWork40 *node = list->nodes;
+    s8 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DA74_cheep_cheep_chase);
+    for (i = 0; i < 10; i++) {
+        list->heads[i] = -1;
+    }
+    for (i = 0; i < list->count; i++, node++) {
+        if (node->unk00 != 0) {
+            s32 bucket = node->unk0A;
+
+            node->unk0B = list->heads[bucket];
+            list->heads[bucket] = i;
+        }
+    }
+    list->unk05 = 0;
+}
+
+s32 func_8010DA74_cheep_cheep_chase(void) {
+    s32 sp0[6];
+
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DA84_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DB24_cheep_cheep_chase);
+void func_8010DB24_cheep_cheep_chase(s16 id) {
+    CheepCheepChaseSprite *entry = &D_8010E390_cheep_cheep_chase[id];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DB80_cheep_cheep_chase);
+    if (entry->active != 0) {
+        HuSprAttrSet(entry->sprite, 0, 0x8000);
+        entry->active = 1;
+    }
+}
+
+void func_8010DB80_cheep_cheep_chase(void) {
+    s32 sp0[4];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DB8C_cheep_cheep_chase);
 
@@ -166,7 +369,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DDF4_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DF48_cheep_cheep_chase);
+u8 func_8010DF48_cheep_cheep_chase(f32 *out, u8 *timer, f32 start, f32 end, f32 duration) {
+    f32 t = *timer / duration;
+
+    *out = start + (end - start) * t;
+    if (++(*timer) > duration) {
+        *timer = 0;
+        *out = end;
+        return TRUE;
+    }
+    return FALSE;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DFC0_cheep_cheep_chase);
 

@@ -1,6 +1,19 @@
 #include "game/wipe.h"
 #include "include_asm.h"
 
+extern u8 D_800CCF84_main;
+extern u8 D_800CDA74_main;
+extern u8 D_800D0598_main;
+extern u8 D_800D212E_main;
+extern s32 D_800A26D4_main;
+extern s32 D_800BDA70_main;
+extern s32 D_800BDA74_main;
+extern s8 D_800D5304_main;
+extern s32 D_800D5550_main;
+extern Gfx D_800A26D8_main[];
+extern s16 D_800D1F5C_main[];
+extern u32 D_800D1F60_main;
+
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeInit);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeExecAlways);
@@ -9,9 +22,15 @@ INCLUDE_ASM("asm/nonmatchings/wipe", WipeCreateIn);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeCreateOut);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", WipeStatGet);
+s32 WipeStatGet(void) {
+    return D_800CCF84_main;
+}
 
-INCLUDE_ASM("asm/nonmatchings/wipe", WipeColorSet);
+void WipeColorSet(u8 arg0, u8 arg1, u8 arg2) {
+    D_800CDA74_main = arg0;
+    D_800D0598_main = arg1;
+    D_800D212E_main = arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", WipeMalloc);
 
@@ -49,7 +68,256 @@ INCLUDE_ASM("asm/nonmatchings/wipe", func_80065094_main);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_8006515C_main);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_800651F0_main);
+#define WIPE_EMIT(cmd0, cmd1)                   \
+    do {                                        \
+        Gfx *wipeCmd = (*dl)++;               \
+        wipeCmd->words.w0 = (u32)(cmd0);       \
+        wipeCmd->words.w1 = (u32)(cmd1);       \
+    } while (0)
+
+void func_800651F0_main(Gfx **dl, f32 progress) {
+    s16 i;
+    s32 center;
+    s32 lineCenter;
+    s32 firstTileWidth;
+    s32 height;
+    s32 row;
+    u32 initialValue;
+    u32 tile;
+    u32 tileFinal1;
+    u32 line;
+    f32 fade;
+    f32 halfThickness;
+    f32 halfProduct;
+    f32 centerY;
+    f32 stripY;
+    f32 stripHeight;
+
+    if (progress == 0.0f) {
+        return;
+    }
+
+    gSPDisplayList((*dl)++, D_800A26D8_main);
+    {
+        Gfx *setupCmd = *dl;
+        *dl = setupCmd + 1;
+        setupCmd->words.w0 = 0xE2001E01;
+        initialValue = 1;
+        setupCmd->words.w1 = initialValue;
+    }
+    WIPE_EMIT(0xF9000000, initialValue);
+
+    fade = (progress + 0.2f) * 255.0f;
+    if (fade > 255.0f) {
+        fade = 255.0f;
+    }
+
+    i = 0;
+    stripHeight = 24.0f;
+    halfProduct = progress * stripHeight;
+    halfThickness = halfProduct / 2.0f;
+
+    for (; i < 10; i++) {
+        lineCenter = (s32)((f32)(s16)i * stripHeight + 12.0f);
+
+        gDPPipeSync((*dl)++);
+
+        if (fade == 255.0f) {
+            gDPSetRenderMode((*dl)++, 0x00552048, 0);
+        } else {
+            gDPSetRenderMode((*dl)++, 0x00504340, 0);
+        }
+
+        WIPE_EMIT(0xFCFFFFFF, 0xFFFDF6FB);
+        gDPSetPrimColor((*dl)++, 0, 0, 0, 0, 0, fade);
+
+        gDPFillRectangle((*dl)++, 0, (f32)(s16)lineCenter - halfThickness, 320, (f32)(s16)lineCenter + halfThickness);
+
+        if (*(volatile u32 *)&D_800D1F60_main == 0) {
+            continue;
+        }
+        height = ((s16 *)&D_800D1F60_main)[-1];
+
+        center = (240 - height) / 2;
+        centerY = (f32)center;
+        {
+            f32 stripIndex = (f32)(s16)i;
+            stripY = stripIndex * stripHeight;
+        }
+
+        if (stripY < centerY) {
+            continue;
+        }
+
+        if (stripY >= (f32)(height + center)) {
+            continue;
+        }
+
+        row = (s32)(stripY - centerY);
+
+        gDPPipeSync((*dl)++);
+        gDPSetRenderMode((*dl)++, 0x005041C8, 0);
+        WIPE_EMIT(0xFCFFB3FF, 0xFF65FEFF);
+        gDPSetPrimColor((*dl)++, 0, 0, 255, 255, 255, fade);
+
+        WIPE_EMIT(
+            0xFD880000 | (((((s32)((u32)((u16 *)D_800D1F5C_main)[0] << 16)) >> 17) - 1) & 0xFFF),
+            ((u32 *)D_800D1F5C_main)[1] + (((u32)((s16)row * (s16)D_800D1F5C_main[0])) >> 1)
+        );
+
+        {
+            Gfx *firstTileCommand = (*dl)++;
+        line = (((((D_800D1F5C_main[0] + 1) >> 1) + 7) >> 3) & 0x1FF) << 9;
+            firstTileCommand->words.w0 = 0xF5880000 | line;
+
+        if (D_800D1F5C_main[1] < 3) goto MP3_FIRST_HEIGHT_0;
+        if (D_800D1F5C_main[1] < 5) goto MP3_FIRST_HEIGHT_1;
+        if (D_800D1F5C_main[1] < 9) goto MP3_FIRST_HEIGHT_2;
+        if (D_800D1F5C_main[1] < 17) goto MP3_FIRST_HEIGHT_3;
+        if (D_800D1F5C_main[1] < 33) goto MP3_FIRST_HEIGHT_4;
+        if (D_800D1F5C_main[1] < 65) goto MP3_FIRST_HEIGHT_5;
+        if (D_800D1F5C_main[1] < 129) goto MP3_FIRST_HEIGHT_6;
+        tile = D_800D1F5C_main[1] < 257 ? 0x070A0200 : 0x070A4200;
+        goto MP3_FIRST_HEIGHT_DONE;
+    MP3_FIRST_HEIGHT_6:
+        tile = 0x0709C200;
+        goto MP3_FIRST_HEIGHT_DONE;
+    MP3_FIRST_HEIGHT_5:
+        tile = 0x07098200;
+        goto MP3_FIRST_HEIGHT_DONE;
+    MP3_FIRST_HEIGHT_4:
+        tile = 0x07094200;
+        goto MP3_FIRST_HEIGHT_DONE;
+    MP3_FIRST_HEIGHT_3:
+        tile = 0x07090200;
+        goto MP3_FIRST_HEIGHT_DONE;
+    MP3_FIRST_HEIGHT_2:
+        tile = 0x0708C200;
+        goto MP3_FIRST_HEIGHT_DONE;
+    MP3_FIRST_HEIGHT_1:
+        tile = 0x07088200;
+        goto MP3_FIRST_HEIGHT_DONE;
+    MP3_FIRST_HEIGHT_0:
+        tile = 0x07084200;
+        goto MP3_FIRST_HEIGHT_DONE;
+    MP3_FIRST_HEIGHT_DONE:
+        ;
+        firstTileWidth = D_800D1F5C_main[0];
+        if (firstTileWidth < 3) {
+            tileFinal1 = tile | 0x10;
+        } else if (firstTileWidth < 5) {
+            tileFinal1 = tile | 0x20;
+        } else if (firstTileWidth < 9) {
+            tileFinal1 = tile | 0x30;
+        } else if (firstTileWidth < 17) {
+            tileFinal1 = tile | 0x40;
+        } else if (firstTileWidth < 33) {
+            tileFinal1 = tile | 0x50;
+        } else if (firstTileWidth < 65) {
+            tileFinal1 = tile | 0x60;
+        } else if (firstTileWidth < 129) {
+            tileFinal1 = tile | 0x70;
+        } else if (firstTileWidth < 257) {
+            tileFinal1 = tile | 0x80;
+        } else {
+            tileFinal1 = tile | 0x90;
+        }
+
+            firstTileCommand->words.w1 = tileFinal1;
+        }
+        WIPE_EMIT(0xE6000000, 0);
+
+        WIPE_EMIT(
+            0xF4000000,
+            (((D_800D1F5C_main[0] << 1) & 0xFFF) << 12) | 0x07000060
+        );
+
+        gDPPipeSync((*dl)++);
+        {
+            Gfx *secondTileCommand = (*dl)++;
+            s32 width2;
+            s32 height2;
+            u32 tile2;
+            u32 tileFinal2;
+            u32 line2;
+            line2 = (((((D_800D1F5C_main[0] + 1) >> 1) + 7) >> 3) & 0x1FF) << 9;
+            secondTileCommand->words.w0 = 0xF5800000 | line2;
+            height2 = D_800D1F5C_main[1];
+        if (height2 < 3) goto MP3_WIPE_H2_C0;
+        if (height2 < 5) goto MP3_WIPE_H2_C1;
+        if (height2 < 9) goto MP3_WIPE_H2_C2;
+        if (height2 < 17) goto MP3_WIPE_H2_C3;
+        if (height2 < 33) goto MP3_WIPE_H2_C4;
+        if (height2 < 65) goto MP3_WIPE_H2_C5;
+        if (height2 < 129) goto MP3_WIPE_H2_C6;
+        tile2 = height2 < 257 ? 0x000A0200 : 0x000A4200;
+        goto MP3_WIPE_H2_DONE;
+    MP3_WIPE_H2_C6:
+        tile2 = 0x0009C200;
+        goto MP3_WIPE_H2_DONE;
+    MP3_WIPE_H2_C5:
+        tile2 = 0x00098200;
+        goto MP3_WIPE_H2_DONE;
+    MP3_WIPE_H2_C4:
+        tile2 = 0x00094200;
+        goto MP3_WIPE_H2_DONE;
+    MP3_WIPE_H2_C3:
+        tile2 = 0x00090200;
+        goto MP3_WIPE_H2_DONE;
+    MP3_WIPE_H2_C2:
+        tile2 = 0x0008C200;
+        goto MP3_WIPE_H2_DONE;
+    MP3_WIPE_H2_C1:
+        tile2 = 0x00088200;
+        goto MP3_WIPE_H2_DONE;
+    MP3_WIPE_H2_C0:
+        tile2 = 0x00084200;
+        goto MP3_WIPE_H2_DONE;
+    MP3_WIPE_H2_DONE:
+        ;
+            width2 = D_800D1F5C_main[0];
+        if (width2 < 3) {
+            tileFinal2 = tile2 | 0x10;
+        }
+        else if (width2 < 5) {
+            tileFinal2 = tile2 | 0x20;
+        }
+        else if (width2 < 9) {
+            tileFinal2 = tile2 | 0x30;
+        }
+        else if (width2 < 17) {
+            tileFinal2 = tile2 | 0x40;
+        }
+        else if (width2 < 33) {
+            tileFinal2 = tile2 | 0x50;
+        }
+        else if (width2 < 65) {
+            tileFinal2 = tile2 | 0x60;
+        }
+        else if (width2 < 129) {
+            tileFinal2 = tile2 | 0x70;
+        }
+        else if (width2 < 257) {
+            tileFinal2 = tile2 | 0x80;
+        }
+        else {
+            tileFinal2 = tile2 | 0x90;
+        }
+
+            secondTileCommand->words.w1 = tileFinal2;
+        }
+
+        WIPE_EMIT(
+            0xF2000000,
+            (((D_800D1F5C_main[0] << 2) & 0xFFF) << 12) | 0x60
+        );
+
+        gSPScisTextureRectangle((*dl)++, (160 - D_800D1F5C_main[0] / 2) << 2, ((f32)(s16)lineCenter - halfThickness) * 4.0f, (160 + D_800D1F5C_main[0] / 2) << 2, ((f32)(s16)lineCenter + halfThickness) * 4.0f,
+                                G_TX_RENDERTILE, 0, 0, 1 << 10, (1.0f / progress) * 1024.0f);
+    }
+}
+
+#undef WIPE_EMIT
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_80065C9C_main);
 
@@ -69,6 +337,10 @@ INCLUDE_ASM("asm/nonmatchings/wipe", func_8006619C_main);
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_800661D4_main);
 
-INCLUDE_ASM("asm/nonmatchings/wipe", func_800661F8_main);
+void func_800661F8_main(void) {
+    D_800BDA70_main = D_800A26D4_main;
+    D_800BDA74_main = D_800D5550_main;
+    D_800D5304_main = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/wipe", func_80066228_main);

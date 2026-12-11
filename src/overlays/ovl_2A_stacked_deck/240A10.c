@@ -1,26 +1,191 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801059A0_stacked_deck);
+extern u8 D_8010F6F4_stacked_deck;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801059BC_stacked_deck);
+void func_8010F134_stacked_deck(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80105A3C_stacked_deck);
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80105A74_stacked_deck);
+void func_8010E6FC_stacked_deck(omObjData *obj);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80105B3C_stacked_deck);
+void func_8010E650_stacked_deck(omObjData *obj);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80105BB4_stacked_deck);
+typedef struct CoconutConkWork {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ s16 unk_16;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ s32 unk_38;
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ s16 unk_40;
+    /* 0x42 */ s16 unk_42;
+    /* 0x44 */ Vec unk_44;
+    /* 0x50 */ Vec unk_50;
+    /* 0x5C */ Vec unk_5C;
+    /* 0x68 */ f32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ f32 unk_74;
+    /* 0x78 */ Vec unk_78;
+} CoconutConkWork; // sizeof 0x84
+extern CoconutConkWork D_8010F730_stacked_deck[50];
+
+void func_8010DAE4_stacked_deck(omObjData *);
+
+void func_8010DDAC_stacked_deck(omObjData *);
+
+void func_8010655C_stacked_deck(omObjData *);
+
+void func_8010669C_stacked_deck(omObjData *);
+
+extern s16 D_8010F7F4_stacked_deck;
+extern u16 D_8010F7F6_stacked_deck;
+extern f32 D_8010F7F8_stacked_deck;
+extern f32 D_8010F7FC_stacked_deck;
+void func_8000BC48_main(u16, s32);
+
+void func_80033354_main(s16);
+extern s16 D_80111150_stacked_deck[];
+extern void *D_8010F708_stacked_deck[];
+extern char D_8010F42C_stacked_deck[];
+
+void func_8010C188_stacked_deck(omObjData *);
+typedef struct StackedDeckObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} StackedDeckObjSlot84; // sizeof 0x84
+extern StackedDeckObjSlot84 D_8010FA48_stacked_deck[];
+
+void func_8010D58C_stacked_deck(omObjData *);
+extern StackedDeckObjSlot84 D_80110078_stacked_deck[];
+
+void func_8010E368_stacked_deck(omObjData *);
+extern StackedDeckObjSlot84 D_8011030C_stacked_deck[];
+
+f32 func_801059BC_stacked_deck(f32, f32);
+
+void func_801059A0_stacked_deck(void) {
+    func_8010F134_stacked_deck();
+}
+
+f32 func_801059BC_stacked_deck(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
+
+s32 func_80105A3C_stacked_deck(s32 arg0) {
+    return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
+}
+
+void func_80105A74_stacked_deck(void) {
+    CoconutConkWork *work;
+    u32 i;
+
+    for (i = 0, work = D_8010F730_stacked_deck; i < 50; i++, work++) {
+        work->obj = NULL;
+        work->unk_04 = 0;
+        work->unk_06 = 0;
+        work->unk_08 = 0;
+        work->unk_0A = 0;
+        work->unk_0C = 0;
+        work->unk_0E = 0;
+        work->unk_10 = 0;
+        work->unk_12 = 0;
+        work->unk_14 = 0;
+        work->unk_16 = 0;
+        work->unk_18 = 0;
+        work->unk_1C = 0;
+        work->unk_20 = 0;
+        work->unk_24 = 0;
+        work->unk_28 = 0;
+        work->unk_2C = 0;
+        work->unk_30 = 0;
+        work->unk_34 = 0;
+        work->unk_38 = 0;
+        work->unk_3C = 0;
+        work->unk_40 = -1;
+        work->unk_42 = -1;
+        work->unk_44.x = work->unk_44.y = work->unk_44.z = 0.0f;
+        work->unk_50.x = work->unk_50.y = work->unk_50.z = 0.0f;
+        work->unk_5C.x = work->unk_5C.y = work->unk_5C.z = 0.0f;
+        work->unk_68 = 0.0f;
+        work->unk_6C = 0.0f;
+        work->unk_70 = 0.0f;
+        work->unk_74 = 0.0f;
+        work->unk_78.x = work->unk_78.y = work->unk_78.z = 0.0f;
+    }
+}
+
+void func_80105B3C_stacked_deck(s32 arg0) {
+    D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
+    D_800D5558_main[GwPlayer[arg0].pad] = 0;
+    D_800CBB6E_main[GwPlayer[arg0].pad] = 0;
+    D_800D20A1_main[GwPlayer[arg0].pad] = 0;
+}
+
+void func_80105BB4_stacked_deck(f32 x0, f32 z0, f32 x1, f32 z1) {
+    f32 zoom;
+    f32 rot;
+    f32 dx;
+    f32 dz;
+
+    dx = fabs(x0 - x1) * 5.0;
+    dz = fabs(z0 - z1) * 5.0;
+    zoom = sqrtf(dx * dx + dz * dz);
+    rot = func_801059BC_stacked_deck(atan2df(dx, dz), 0.0f);
+    osSyncPrintf("Zoom = %f\n", zoom);
+    osSyncPrintf("Rot  = %f\n", 360.0f - rot);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80105CBC_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80106290_stacked_deck);
+void func_80106290_stacked_deck(u8 arg0) {
+    D_8010F6F4_stacked_deck = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010629C_stacked_deck);
+void func_8010629C_stacked_deck(omObjData *obj, s16 motion, s16 start, s16 end, s16 attr, s16 *current) {
+    if (*current != motion) {
+        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[motion]].unk02, start, end, attr);
+        *current = motion;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80106338_stacked_deck);
+f32 func_80106338_stacked_deck(f32 arg0, f32 *arg1, f32 arg2) {
+    f32 temp_f0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80106354_stacked_deck);
+    temp_f0 = *arg1;
+    *arg1 = temp_f0 - arg2;
+    return arg0 + temp_f0;
+}
+
+void func_80106354_stacked_deck(omObjData *obj, s32 anim) {
+    func_80033354_main(D_80111150_stacked_deck[obj->work[0]]);
+    D_80111150_stacked_deck[obj->work[0]] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010F708_stacked_deck[(u8)anim], 0, D_8010F42C_stacked_deck);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801063F4_stacked_deck);
 
@@ -29,14 +194,32 @@ void func_80106554_stacked_deck(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010655C_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80106654_stacked_deck);
+void func_80106654_stacked_deck(void) {
+    omObjData *obj = omAddObj(998, 1, 1, -1, func_8010655C_stacked_deck);
+
+    obj->work[0] = 0;
+    D_8010F730_stacked_deck[0].obj = obj;
+}
 
 void func_80106694_stacked_deck(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010669C_stacked_deck);
+void func_8010669C_stacked_deck(omObjData *obj) {
+    D_8010F7F4_stacked_deck = func_8000B838_main(0x4B0000);
+    D_8010F7F6_stacked_deck = InitEspriteSlot(D_8010F7F4_stacked_deck, 0, 0);
+    func_8000BC48_main(D_8010F7F6_stacked_deck, 0x4000);
+    D_8010F7F8_stacked_deck = 160.0f;
+    D_8010F7FC_stacked_deck = 120.0f;
+    func_8000BBD4_main(D_8010F7F6_stacked_deck, 160, 120);
+    obj->func = func_80106694_stacked_deck;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80106738_stacked_deck);
+void func_80106738_stacked_deck(void) {
+    omObjData *obj = omAddObj(999, 1, 1, -1, func_8010669C_stacked_deck);
+
+    obj->work[0] = 0;
+    D_8010F730_stacked_deck[1].obj = obj;
+}
 
 void func_80106778_stacked_deck(void) {
 }
@@ -57,39 +240,87 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801097D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010C188_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010C524_stacked_deck);
+void func_8010C524_stacked_deck(void) {
+    s16 i;
+    StackedDeckObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 0xC; i++) {
+        slot = &D_8010FA48_stacked_deck[i];
+        obj = omAddObj(0x226, 3, 3, -1, func_8010C188_stacked_deck);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010C5C8_stacked_deck);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010D58C_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010D8E8_stacked_deck);
+void func_8010D8E8_stacked_deck(void) {
+    s16 i;
+    StackedDeckObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 3; i++) {
+        slot = &D_80110078_stacked_deck[i];
+        obj = omAddObj(0x23A, 5, 5, -1, func_8010D58C_stacked_deck);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010D98C_stacked_deck);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DAE4_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DBF4_stacked_deck);
+void func_8010DBF4_stacked_deck(void) {
+    omAddObj(580, 1, 0, -1, func_8010DAE4_stacked_deck)->work[0] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DC2C_stacked_deck);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DDAC_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DEBC_stacked_deck);
+void func_8010DEBC_stacked_deck(void) {
+    omAddObj(590, 1, 0, -1, func_8010DDAC_stacked_deck)->work[0] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DEF4_stacked_deck);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E368_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E4EC_stacked_deck);
+void func_8010E4EC_stacked_deck(void) {
+    s16 i;
+    StackedDeckObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 3; i++) {
+        slot = &D_8011030C_stacked_deck[i];
+        obj = omAddObj(0x258, 1, 1, -1, func_8010E368_stacked_deck);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E590_stacked_deck);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E650_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E6FC_stacked_deck);
+void func_8010E6FC_stacked_deck(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010E650_stacked_deck;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E734_stacked_deck);
+void func_8010E734_stacked_deck(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_8010E6FC_stacked_deck;
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E78C_stacked_deck);
 

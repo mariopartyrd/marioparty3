@@ -2,6 +2,9 @@
 #include "malloc.h"
 #include "mallocblock.h"
 
+extern u8 D_80105630_name_81;
+extern s32 D_80105444_name_81[];
+
 typedef struct {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
@@ -20,12 +23,43 @@ typedef struct {
     /* 0x22 */ char unk22[2];
 } D_800CD1DC_main_Struct; // Size 0x24
 
-extern D_800CD1DC_main_Struct* D_800CD1DC_main;
+extern D_800CD1DC_main_Struct *D_800CD1DC_main;
 extern s16 D_8011B650_mgmode;
 extern s16 D_8011B652_mgmode;
-extern u16* D_8011B654_mgmode[3];
-extern void* D_8011B660_mgmode;
+extern u16 *D_8011B654_mgmode[3];
+extern void *D_8011B660_mgmode;
 extern s16 D_8011A3E0_mgmode;
+extern s16 D_8011B668_mgmode;
+extern s16 D_8011B66A_mgmode;
+extern s16 D_8011B66E_mgmode;
+extern s16 D_8011A3F8_mgmode[];
+extern u8 D_8011B630_mgmode[];
+
+void func_80050064_main(s32);
+
+typedef struct MgmodePair {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 unk02;
+} MgmodePair;
+extern MgmodePair *D_8011B670_mgmode;
+extern u16 D_8011B664_mgmode;
+extern u16 D_8011B666_mgmode;
+
+typedef struct FallParticle {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ Vec rot;
+} FallParticle; // sizeof 0x30
+typedef struct FallParticleOwner {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 init;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ FallParticle *list;
+} FallParticleOwner;
 
 s16 func_80116B20_mgmode(void) {
     s16 sprGrp;
@@ -90,36 +124,36 @@ typedef struct CamData {
 
 extern f32 D_8011B6A4_mgmode;
 extern Vec D_8011B898_mgmode;
-extern CamData* D_8011B954_mgmode;
+extern CamData *D_8011B954_mgmode;
 extern s8 D_8011B958_mgmode;
 
 void func_80116E24_mgmode(s16 arg0) {
     CRot = D_8011B954_mgmode[arg0].rot;
     D_8011B898_mgmode = CRot;
-    
+
     Center = D_8011B954_mgmode[arg0].center;
     CZoom = D_8011B954_mgmode[arg0].zoom;
-    
+
     D_8011B6A4_mgmode = D_8011B954_mgmode[arg0].unk_1C;
     D_8011B958_mgmode = arg0;
 }
 
 #ifdef NON_MATCHING
-void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*callback)(s16*)) {
-    Vec rotDelta;                       /* sp10 */
-    Vec centerDelta;                    /* sp20 */
-    Vec rotStart;                       /* sp30 */
-    Vec centerStart;                    /* sp40 */
-    Vec rot;                            /* sp50 */
-    Vec center;                         /* sp60 */
-    s16 cbArg[24];                      /* sp70..sp9F (0x30 bytes) */
-    Vec eye;                            /* spA0 */
-    void (*cb)(s16*);                   /* s8 */
-    f32 zoom;                           /* f22 */
-    f32 zoomDelta;                      /* f24 */
-    f32 zoomStart;                      /* f22_2 */
-    f32 unkDelta;                       /* f28 */
-    f32 unkStart;                       /* f26 */
+void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*callback)(s16 *)) {
+    Vec rotDelta;      /* sp10 */
+    Vec centerDelta;   /* sp20 */
+    Vec rotStart;      /* sp30 */
+    Vec centerStart;   /* sp40 */
+    Vec rot;           /* sp50 */
+    Vec center;        /* sp60 */
+    s16 cbArg[24];     /* sp70..sp9F (0x30 bytes) */
+    Vec eye;           /* spA0 */
+    void (*cb)(s16 *); /* s8 */
+    f32 zoom;          /* f22 */
+    f32 zoomDelta;     /* f24 */
+    f32 zoomStart;     /* f22_2 */
+    f32 unkDelta;      /* f28 */
+    f32 unkStart;      /* f26 */
     f64 mag;
     f64 diff;
     f64 rate;
@@ -175,7 +209,7 @@ void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*call
             Center.z = rate * centerDelta.z + centerStart.z;
             CZoom = rate * zoomDelta + zoomStart;
             D_8011B6A4_mgmode = rate * unkDelta + unkStart;
-            if (callback != (void (*)(s16*))-1) {
+            if (callback != (void (*)(s16 *))-1) {
                 cbArg[0] = i;
                 cb(cbArg);
             }
@@ -191,7 +225,7 @@ void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*call
             Center.y = rate * centerDelta.y + centerStart.y;
             Center.z = rate * centerDelta.z + centerStart.z;
             CZoom = rate * zoomDelta + zoomStart;
-            if (callback != (void (*)(s16*))-1) {
+            if (callback != (void (*)(s16 *))-1) {
                 cbArg[0] = i;
                 cb(cbArg);
             }
@@ -206,7 +240,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80116ED4_mgmode);
 
 #ifdef NON_MATCHING
 f32 atan2df(f32, f32);
-void func_801177BC_mgmode(Vec* arg0, Vec* arg1) {
+void func_801177BC_mgmode(Vec *arg0, Vec *arg1) {
     f32 temp_f0;
     f32 temp_f22;
     f32 temp_f24;
@@ -234,17 +268,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80117DD0_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801180A4_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801181F4_mgmode);
+void func_801181F4_mgmode(s16 index) {
+    D_8011B664_mgmode = D_8011B670_mgmode[index].unk00;
+    D_8011B666_mgmode = D_8011B670_mgmode[index].unk02;
+    D_8011B66A_mgmode = index;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_8011822C_mgmode);
+void func_8011822C_mgmode(MgmodePair *pairs) {
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_8011829C_mgmode);
+    D_8011B670_mgmode = pairs;
+    for (i = 0; (s16)pairs[i].unk00 != -1 || (s16)pairs[i].unk02 != -1; i++) {
+        D_8011B630_mgmode[i] = 0;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182A8_mgmode);
+void func_8011829C_mgmode(s16 arg0) {
+    D_8011B668_mgmode = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182B4_mgmode);
+void func_801182A8_mgmode(s16 arg0) {
+    D_8011B66A_mgmode = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182C0_mgmode);
+void func_801182B4_mgmode(s16 arg0) {
+    D_8011B66E_mgmode = arg0;
+}
+
+void func_801182C0_mgmode(s16 arg0) {
+    D_8011B630_mgmode[arg0] = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182DC_mgmode);
 
@@ -252,16 +305,53 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118624_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118678_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118888_mgmode);
+void func_80118888_mgmode(s16 arg0) {
+    D_8011A3F8_mgmode[arg0] = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801188A4_mgmode);
+void func_801188A4_mgmode(s16 arg0) {
+    D_8011A3F8_mgmode[arg0] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801188BC_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801189C4_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118B8C_mgmode);
+void func_80118B8C_mgmode(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    FallParticleOwner *owner = (FallParticleOwner *)HmfModelData[model].unkBC;
+    u16 count = hmf->unk1A;
+    FallParticle *p;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118CD8_mgmode);
+    if (owner->init == 0) {
+        owner->flags &= ~4;
+        p = owner->list;
+        for (i = 0; i < (s16)count; i++, p++) {
+            p->pos.x = p->pos.y = p->pos.z = 0.0f;
+            p->rot.x = p->rot.y = p->rot.z = 0.0f;
+            p->life = 0.0f;
+            p->scale = 1.0f;
+        }
+        owner->init++;
+    }
+    p = owner->list;
+    for (i = 0; i < (s16)count; i++, p++) {
+        if (p->pos.y > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y = (p->vel.y - 8.0f) + p->pos.y;
+            p->pos.z += p->vel.z;
+        } else {
+            p->life = 0.0f;
+        }
+    }
+}
+
+void func_80118CD8_mgmode(void) {
+    _ClearFlag(0x1C);
+    func_80050064_main(1);
+    _ClearFlag(0xD);
+    _SetFlag(0x1C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118D0C_mgmode);
