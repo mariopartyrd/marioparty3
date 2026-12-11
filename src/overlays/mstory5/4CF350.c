@@ -119,13 +119,49 @@ typedef struct MStory5SeSlotB {
 } MStory5SeSlotB; // sizeof 0x18
 extern MStory5SeSlotB D_801151FC_mstory5[];
 
+extern s32 D_80114734_mstory5;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A8_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80105BDC_mstory5);
+void func_80105BDC_mstory5(void) {
+    s32 state = D_80114730_mstory5;
+
+    switch (state) {
+        case 0:
+            HuAudSeqPlay(0x26);
+            state++;
+            break;
+        case 1:
+            if (WipeStatGet() == 0) {
+                state++;
+            }
+            break;
+        case 2:
+            if (D_80114734_mstory5 == 1) {
+                if (D_800D5558_main[D_801151B4_mstory5] & 0x1000) {
+                    state++;
+                }
+            }
+            break;
+        case 3:
+            WipeCreateOut(2, 20);
+            HuAudSeqFadeOut(30);
+            state++;
+            break;
+        case 4:
+            if (WipeStatGet() == 0) {
+                func_8005F524_main();
+                func_80050064_main(1);
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+    D_80114730_mstory5 = state;
+}
 
 void func_80105CCC_mstory5(omObjData *obj) {
     if (D_800D530C_main == 1) {
