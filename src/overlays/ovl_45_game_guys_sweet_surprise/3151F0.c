@@ -55,7 +55,6 @@ extern GameGuysSweetSurpriseCanvas D_8010D0D0_game_guys_sweet_surprise;
 extern s16 D_8010D0FC_game_guys_sweet_surprise;
 void func_8010C500_game_guys_sweet_surprise(void);
 
-
 typedef struct GameGuysSpeeds {
     /* 0x00 */ s16 v[3][2];
 } GameGuysSpeeds;
@@ -270,7 +269,32 @@ s16 func_8010C2C8_game_guys_sweet_surprise(s32 arg0, s32 arg1, s32 arg2, s32 arg
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010C39C_game_guys_sweet_surprise);
+void func_8010C39C_game_guys_sweet_surprise(void) {
+    s16 *pal;
+
+    D_8010D0E8_game_guys_sweet_surprise.sprite = func_8010C2C8_game_guys_sweet_surprise(0x66000C, 0, 10, 0x80);
+    D_8010D0E8_game_guys_sweet_surprise.win = (GameGuysSweetSurpriseWindow *)HuSprGet(D_8010D0E8_game_guys_sweet_surprise.sprite, 0);
+    D_8010D0E8_game_guys_sweet_surprise.values[0] = *D_8010D0E8_game_guys_sweet_surprise.win->unk_84[0];
+    pal = (s16 *)D_8010D0E8_game_guys_sweet_surprise.win->unk_84[3];
+    D_8010D0E8_game_guys_sweet_surprise.values[1] = HuMemAllocTag(0x9600, 0x7918);
+    D_8010D0E8_game_guys_sweet_surprise.values[2] = HuMemAllocTag(0x9600, 0x7918);
+    pal[0] = 1;
+    pal[1] = 0x3F;
+    pal[2] = 0x7C1;
+    pal[3] = 0x7FF;
+    pal[4] = -0x7FF;
+    pal[5] = -0x7C1;
+    pal[6] = -0x3F;
+    pal[7] = -2;
+    D_8010D0D0_game_guys_sweet_surprise.sprite = func_8010C2C8_game_guys_sweet_surprise(0x66000C, 0, 10, 0x100);
+    D_8010D0D0_game_guys_sweet_surprise.win = (GameGuysSweetSurpriseWindow *)HuSprGet(D_8010D0D0_game_guys_sweet_surprise.sprite, 0);
+    D_8010D0D0_game_guys_sweet_surprise.values[0] = *D_8010D0D0_game_guys_sweet_surprise.win->unk_84[0];
+    pal = (s16 *)D_8010D0D0_game_guys_sweet_surprise.win->unk_84[3];
+    D_8010D0D0_game_guys_sweet_surprise.values[1] = HuMemAllocTag(0x9600, 0x7918);
+    D_8010D0D0_game_guys_sweet_surprise.values[2] = HuMemAllocTag(0x9600, 0x7918);
+    pal[0] = 1;
+    pal[1] = 0;
+}
 
 void func_8010C500_game_guys_sweet_surprise(void) {
     s32 i;
