@@ -428,7 +428,43 @@ void func_80105C68_duel04(s32 arg0, s32 arg1, Vec *arg2) {
     arg2->z = cosdf(angle);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80105CC4_duel04);
+void MBDCamera3Dto2D(Vec *, f32 *);
+void func_80105CC4_duel04(void) {
+    Vec *src = HuPrcCurrentGet()->user_data;
+    f32 x = src->x;
+    f32 y = src->y;
+    f32 z = src->z;
+    Vec pos;
+    f32 scr[2];
+    DuelItemWindow *win;
+    void *data;
+    f32 amp;
+    s32 i;
+
+    HuPrcSleep(5);
+    HuVecCopyXYZ(&pos, x, y, z);
+    MBDCamera3Dto2D(&pos, scr);
+    win = func_800F4528_name_81(1, 0);
+    data = DataRead(0x1301EC);
+    win->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(win->group, 0, win->sprites[0], 0);
+    HuSprPriSet(win->group, 0, 0x2010);
+    HuSprAttrSet(win->group, 0, 0);
+    func_80054904_main(win->group, 0, scr[0], scr[1]);
+    HuAudFXPlay(0x202);
+    amp = 20.0f;
+    for (i = 0; i < 20; i++) {
+        func_80054904_main(win->group, 0, scr[0], scr[1] - fabs(sindf(i * 20) * amp));
+        amp -= 1.0f;
+        if (amp < 0.0f) {
+            amp = 0.0f;
+        }
+        HuPrcVSleep();
+    }
+    func_800F4584_name_81(win);
+    omDelPrcObj(NULL);
+}
 
 Process *func_80105EB4_duel04(Object *arg0) {
     Process *process = omAddPrcObj(func_80105CC4_duel04, 10, 0, 0x40);
