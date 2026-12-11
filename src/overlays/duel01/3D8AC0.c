@@ -4649,4 +4649,60 @@ void func_80118414_duel01(void) {
     func_800E27D4_name_81(player, &cam.center, &cam.at, &cam.pos);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80118530_duel01);
+extern s32 D_80118CF0_duel01[];
+extern s32 D_80118DE4_duel01[];
+void func_800D6CA0_name_81(s32);
+void func_800D7250_name_81(s32, s32);
+void func_800D742C_name_81(s32, s32, s32);
+s32 func_800D7518_name_81(s32);
+s32 func_800D76A0_name_81(s32, void *);
+Process *func_800ED70C_name_81(s32, s32);
+Process *func_800EDC6C_name_81(s32, s32);
+void func_80118530_duel01(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 h;
+    s32 res;
+    s32 i;
+    s32 n;
+    Process *p;
+    s8 l;
+    s8 x;
+
+    if (player->nnlink == -2 && player->nnidx == -2) {
+        player->nnlink = -1;
+        player->nnidx = -1;
+        func_800F38DC_name_81(-1, -1, 2);
+        HuPrcVSleep();
+        func_80105A58_duel01();
+        h = func_800D76A0_name_81(GwSystem.current_player_index, D_80118DE4_duel01);
+        func_800D742C_name_81(h, GwSystem.current_player_index, 0);
+        if (func_800F37B8_name_81(-1) != 0) {
+            n = func_800D97B0_name_81(D_80118CF0_duel01);
+            for (i = 0; i < n; i++) {
+                func_800D7250_name_81(h, -2);
+            }
+            func_800D7250_name_81(h, -4);
+        }
+        res = func_800D7518_name_81(h);
+        func_800D6CA0_name_81(h);
+        func_80105B10_duel01();
+        if (res != 0) {
+            l = player->nlink;
+            x = player->nidx;
+            player->nlink = player->blink;
+            player->nidx = player->bidx;
+            player->blink = l;
+            player->bidx = x;
+            func_800ECDE8_name_81();
+            p = func_800ED70C_name_81(GwSystem.current_player_index, 1);
+            if (p != NULL) {
+                HuPrcChildLink(HuPrcCurrentGet(), p);
+            }
+            p = func_800EDC6C_name_81(GwSystem.current_player_index, 0);
+            if (p != NULL) {
+                HuPrcChildLink(HuPrcCurrentGet(), p);
+            }
+            HuPrcChildWait();
+        }
+    }
+}
