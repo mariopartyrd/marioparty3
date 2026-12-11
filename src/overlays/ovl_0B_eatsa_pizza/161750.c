@@ -16,6 +16,9 @@ s16 func_80108FA4_eatsa_pizza(s32 arg0);
 s16 func_80108FEC_eatsa_pizza(s16 sprite, s16 count);
 void func_801087DC_eatsa_pizza(omObjData *);
 
+void func_8007DFE0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
+void func_8007DE20_main(f32 a[4][4], f32 b[4][4], f32 r[4][4]);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801059A0_eatsa_pizza);
 
 void func_80105AF4_eatsa_pizza(omObjData *obj) {
@@ -44,7 +47,18 @@ void func_80105BE4_eatsa_pizza(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105C64_eatsa_pizza);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105E54_eatsa_pizza);
+void func_80105E54_eatsa_pizza(Vec *pos, Vec2f *out) {
+    f32 mf[4][4];
+    f32 z;
+
+    func_8007DFE0_main(mf, pos->x, pos->y, pos->z);
+    func_8007DE20_main(mf, D_80109358_eatsa_pizza, mf);
+    z = fabs(mf[3][2] * D_801093D8_eatsa_pizza);
+    if (z != 0.0) {
+        out->x = mf[3][0] * 160.0f / z / 1.3333334f;
+        out->y = -mf[3][1] * 120.0f / z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105F24_eatsa_pizza);
 
