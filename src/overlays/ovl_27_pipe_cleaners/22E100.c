@@ -94,6 +94,9 @@ typedef struct MgPoolWork {
 } MgPoolWork;
 extern MgPoolWork D_8010A300_pipe_cleaners[];
 
+extern s32 D_800A178C_main[][6];
+void func_80045ED0_main(s32);
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -253,7 +256,16 @@ void func_80106CB4_pipe_cleaners(s32 arg0, PipeCleanersActor14 *actor) {
     actor->unk10 = 3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106CF4_pipe_cleaners);
+void func_80106CF4_pipe_cleaners(PipeCleanersActor *actor) {
+    s32 voice = D_800A178C_main[GwPlayer[actor->obj->work[0]].chr][0];
+
+    func_80106A70_pipe_cleaners(actor->obj, 5);
+    func_8001C814_main(actor->obj->model[0], 2, 2);
+    func_8001C6A8_main(actor->obj->model[0], 0.0f);
+    actor->state = 5;
+    func_80045ED0_main(voice | 0x2F);
+    func_8010698C_pipe_cleaners(actor->obj, 1);
+}
 
 void func_80106DA4_pipe_cleaners(PipeCleanersActor *actor) {
     func_80106A70_pipe_cleaners(actor->obj, 6);
