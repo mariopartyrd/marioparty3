@@ -51,6 +51,15 @@ extern omObjData *D_800EC1C0_minigame[];
 void func_801081C0_baby_bowser_bonkers(omObjData *);
 void func_80109704_baby_bowser_bonkers(void);
 
+u32 func_8010B3AC_baby_bowser_bonkers(omObjData *obj);
+typedef struct BonkersWork4C {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ char unk04[0x40];
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+} BonkersWork4C;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801059A0_baby_bowser_bonkers);
 
 void func_80105BB0_baby_bowser_bonkers(omObjData *obj) {
@@ -86,7 +95,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80106CEC_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801075F4_baby_bowser_bonkers);
+void func_801075F4_baby_bowser_bonkers(omObjData *obj, f32 arg1, f32 arg2) {
+    BonkersWork4C *work = (BonkersWork4C *)func_8010B3AC_baby_bowser_bonkers(obj);
+
+    work->unk2++;
+    work->unk44 = arg1;
+    work->unk48 = arg2;
+    func_80109E98_baby_bowser_bonkers(work->unk0, work->unk2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80107648_baby_bowser_bonkers);
 
