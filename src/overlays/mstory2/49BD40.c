@@ -228,6 +228,18 @@ void func_8010D3BC_mstory2(void);
 void func_80110E10_mstory2(void);
 void func_8010D224_mstory2(void);
 
+extern s16 D_8011C91C_mstory2;
+extern s16 D_8011C91E_mstory2;
+extern u16 D_8011C91A_mstory2;
+void func_80113670_mstory2(void);
+void func_80114588_mstory2(void);
+void func_8011509C_mstory2(void);
+void func_8011591C_mstory2(void);
+void func_80115CDC_mstory2(void);
+void func_8011204C_mstory2(void);
+void func_80115AC8_mstory2(void);
+void func_80111EB4_mstory2(void);
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -1005,7 +1017,28 @@ void func_80111D4C_mstory2(UnkBufferHeader *arg0) {
     HuMemFree(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80111D7C_mstory2);
+void func_80111D7C_mstory2(void) {
+    s16 story = GwStory.unk1;
+
+    D_8011C91C_mstory2 = story;
+    if (story == 5) {
+        D_8011C91E_mstory2 = 1;
+    } else {
+        D_8011C91E_mstory2 = 5;
+    }
+    func_80105FBC_mstory2();
+    D_8011C91A_mstory2 = func_8000B108_main(9, 0x2B9);
+    omAddPrcObj(func_80113670_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_80114588_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_8011509C_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_8011591C_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_80115CDC_mstory2, 0x1001, 0x1000, 0);
+    HuPrcVSleep();
+    omAddPrcObj(func_8011204C_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_80115AC8_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_80111EB4_mstory2, 0x1001, 0x1000, 0);
+    func_8001C258_main(D_8011C91A_mstory2, 4, 4);
+}
 
 void func_80111EAC_mstory2(void) {
 }
