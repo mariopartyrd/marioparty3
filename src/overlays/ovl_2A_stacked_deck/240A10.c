@@ -1,4 +1,7 @@
 #include "common.h"
+void func_80108E48_stacked_deck(omObjData *);
+extern omObjData *D_800EC598_minigame[];
+
 void func_800E5EA0_minigame(void *);
 void func_8010ED44_stacked_deck(omObjData *obj);
 void func_8010EFC4_stacked_deck(void);
@@ -1010,7 +1013,39 @@ void func_80106BC8_stacked_deck(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80108E48_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010969C_stacked_deck);
+void func_8010969C_stacked_deck(void) {
+    u16 type;
+    StackedDeckSlot *slot;
+    s16 i;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        switch (i) {
+            case 0:
+                type = 0;
+                break;
+            case 1:
+                type = 1;
+                break;
+            case 2:
+                type = 2;
+                break;
+            case 3:
+                type = 3;
+                break;
+            default:
+                type = 0;
+                break;
+        }
+        slot = &D_8010F838_stacked_deck[i];
+        obj = omAddObj(500, 9, 60, -1, func_80108E48_stacked_deck);
+        obj->work[0] = type;
+        obj->work[3] = GwPlayer[type].pad;
+        slot->obj = obj;
+        D_800EC598_minigame[(u16)D_800EC280_minigame] = obj;
+        D_800EC280_minigame++;
+    }
+}
 
 void func_801097D4_stacked_deck(omObjData *obj) {
     StackedDeckSlot *s;
