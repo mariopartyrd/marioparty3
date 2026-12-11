@@ -311,7 +311,285 @@ s32 func_80108BD8_hide_and_sneak(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80108BE0_hide_and_sneak);
+typedef struct HnsAiState {
+    /* 0x00 */ s8 state;
+    /* 0x01 */ s8 unk1;
+    /* 0x02 */ s8 unk2;
+    /* 0x03 */ s8 unk3;
+    /* 0x04 */ s8 unk4;
+    /* 0x05 */ s8 unk5;
+} HnsAiState;
+
+typedef struct HnsAiWork {
+    /* 0x00 */ char unk00[0x12];
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ char unk14[0x70];
+} HnsAiWork; // sizeof 0x84
+
+extern HnsAiState D_8010C788_hide_and_sneak[];
+extern HnsAiWork D_8010C8A8_hide_and_sneak[];
+extern s8 (*D_8010C434_hide_and_sneak[])(omObjData *);
+extern s8 (*D_8010C444_hide_and_sneak[])(omObjData *);
+extern s8 (*D_8010C454_hide_and_sneak[])(omObjData *);
+extern s8 (*D_8010C464_hide_and_sneak[])(omObjData *);
+void func_80107B30_hide_and_sneak(omObjData *);
+void func_801079E8_hide_and_sneak(omObjData *);
+s8 func_80107CF4_hide_and_sneak(omObjData *);
+
+void func_80108BE0_hide_and_sneak(omObjData *obj) {
+    s8 p;
+    HnsAiWork *w;
+    HnsAiState *ai;
+
+    p = obj->work[1];
+    w = &D_8010C8A8_hide_and_sneak[p];
+    ai = &D_8010C788_hide_and_sneak[p];
+    func_80107B30_hide_and_sneak(obj);
+    switch (ai->state) {
+        case 0:
+            if (D_8010E174_hide_and_sneak == 0) {
+                switch (func_80107CF4_hide_and_sneak(obj)) {
+                    case 0:
+                        ai->state = 1;
+                        ai->unk4 = 0;
+                        break;
+                    case 1:
+                        ai->state = 2;
+                        ai->unk4 = 1;
+                        break;
+                    case 2:
+                        ai->state = 3;
+                        ai->unk4 = 2;
+                        break;
+                    case 3:
+                        ai->state = 4;
+                        ai->unk4 = 3;
+                        break;
+                }
+            } else {
+                ai->state = 5;
+            }
+            break;
+        case 1:
+            if (obj->trans.z > -575.0f) {
+                if (obj->trans.x > -220.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -220.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z > -850.0f) {
+                if (obj->trans.x < -30.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -575.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = -30.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z <= -850.0f) {
+                if (obj->trans.x > -400.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->trans.z = -850.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -400.0f;
+                    ai->state = (func_801064F4_hide_and_sneak(2) == 0) ? 7 : 5;
+                }
+            }
+            break;
+        case 2:
+            if (obj->trans.z > -575.0f) {
+                if (obj->trans.x > -220.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -220.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z > -1150.0f) {
+                if (obj->trans.x < -30.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -575.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = -30.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z > -1600.0f) {
+                if (obj->trans.x < 90.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -1150.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = 90.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z <= -1600.0f) {
+                if (obj->trans.x > -250.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->trans.z = -1600.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -250.0f;
+                    ai->state = (func_801064F4_hide_and_sneak(2) == 0) ? 7 : 5;
+                }
+            }
+            break;
+        case 3:
+            if (obj->trans.z > -575.0f) {
+                if (obj->trans.x > -220.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -220.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z <= -575.0f) {
+                if (obj->trans.x < 150.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -575.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = 150.0f;
+                    ai->state = (func_801064F4_hide_and_sneak(2) == 0) ? 7 : 5;
+                }
+            }
+            break;
+        case 4:
+            if (obj->trans.z > -575.0f) {
+                if (obj->trans.x > -220.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -220.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z > -1150.0f) {
+                if (obj->trans.x < -30.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -575.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = -30.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z > -1350.0f) {
+                if (obj->trans.x < 90.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -1150.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = 90.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z <= -1350.0f) {
+                if (obj->trans.x < 475.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -1350.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = 475.0f;
+                    ai->state = (func_801064F4_hide_and_sneak(2) == 0) ? 7 : 5;
+                }
+            }
+            break;
+        case 5:
+            ai->unk5 = func_80107CF4_hide_and_sneak(obj);
+            ai->unk2 = func_801064F4_hide_and_sneak(2);
+            ai->unk3 = 0;
+            ai->state = 6;
+            ai->unk1 = 0;
+            w->unk12 = 0;
+            break;
+        case 6:
+            switch (ai->unk4) {
+                case 0:
+                    if (D_8010C434_hide_and_sneak[ai->unk5](obj)) {
+                        ai->unk4 = ai->unk5;
+                        ai->state = 7;
+                    }
+                    break;
+                case 1:
+                    if (D_8010C444_hide_and_sneak[ai->unk5](obj)) {
+                        ai->unk4 = ai->unk5;
+                        ai->state = 7;
+                    }
+                    break;
+                case 2:
+                    if (D_8010C454_hide_and_sneak[ai->unk5](obj)) {
+                        ai->unk4 = ai->unk5;
+                        ai->state = 7;
+                    }
+                    break;
+                case 3:
+                    if (D_8010C464_hide_and_sneak[ai->unk5](obj)) {
+                        ai->unk4 = ai->unk5;
+                        ai->state = 7;
+                    }
+                    break;
+            }
+            break;
+        case 7:
+            if (ai->unk2 != 0) {
+                switch (ai->unk3) {
+                    case 0:
+                        obj->trans.x += 24.0f;
+                        obj->rot.y = 90.0f;
+                        if (++w->unk12 >= 17) {
+                            ai->unk3 = 1;
+                        }
+                        break;
+                    case 1:
+                        obj->trans.x -= 24.0f;
+                        obj->rot.y = 270.0f;
+                        if (--w->unk12 <= 0) {
+                            if (func_801064F4_hide_and_sneak(4) <= 0) {
+                                ai->unk3 = 0;
+                                ai->unk2 = 0;
+                            } else {
+                                ai->state = 5;
+                            }
+                        }
+                        break;
+                }
+            } else {
+                switch (ai->unk3) {
+                    case 0:
+                        obj->trans.x -= 24.0f;
+                        obj->rot.y = 270.0f;
+                        if (++w->unk12 >= 17) {
+                            ai->unk3 = 1;
+                        }
+                        break;
+                    case 1:
+                        obj->trans.x += 24.0f;
+                        obj->rot.y = 90.0f;
+                        if (--w->unk12 <= 0) {
+                            if (func_801064F4_hide_and_sneak(4) <= 0) {
+                                ai->unk3 = 0;
+                                ai->unk2 = 1;
+                            } else {
+                                ai->state = 5;
+                            }
+                        }
+                        break;
+                }
+            }
+            break;
+    }
+    func_801079E8_hide_and_sneak(obj);
+}
 
 void func_80109578_hide_and_sneak(void) {
     s8 i;
