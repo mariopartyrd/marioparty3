@@ -119,7 +119,22 @@ void func_80105C80_tidal_toss(HuMtx4F src, HuMtx4F dst) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80105E70_tidal_toss);
+void func_8007DFE0_main(void *, f32, f32, f32);
+void func_8007DE20_main(void *, void *, void *);
+extern f32 D_8010B058_tidal_toss[4][4];
+
+void func_80105E70_tidal_toss(Vec *in, Vec2f *out) {
+    f32 mtx[4][4];
+    f32 s;
+
+    func_8007DFE0_main(mtx, in->x, in->y, in->z);
+    func_8007DE20_main(mtx, D_8010B058_tidal_toss, mtx);
+    s = __builtin_fabs(mtx[3][2] * D_8010B0D8_tidal_toss);
+    if (s != 0.0) {
+        out->x = mtx[3][0] * 160.0f / s / 1.3333334f;
+        out->y = -mtx[3][1] * 120.0f / s;
+    }
+}
 
 extern f32 D_8010B090_tidal_toss;
 void func_8007DFE0_main(void *, f32, f32, f32);
