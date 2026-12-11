@@ -3068,7 +3068,61 @@ s16 func_8010ECF0_duel05(s32 index) {
     return table[index];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010ED70_duel05);
+typedef struct DuelGameChance {
+    /* 0x00 */ s8 game;
+    /* 0x01 */ s8 chance;
+} DuelGameChance;
+extern s8 D_801156FC_duel05[];
+extern s8 D_801156FD_duel05[];
+extern DuelGameChance *D_801157F8_duel05[];
+s32 func_8010ED70_duel05(void) {
+    GW_PLAYER *player;
+    s32 game;
+    s32 r;
+    s32 i;
+
+    player = MBDGetPlayerStruct(-1);
+    game = -1;
+    r = func_800EFE20_name_81(10.0f);
+    switch (player->cpu_difficulty) {
+        case 0:
+        case 1:
+            break;
+        case 2:
+        case 3:
+            if (player->stats.prize.gamblePrize == -1 && player->stats.prize.duelNo == -1) {
+                goto chrsel;
+            }
+            if (r < 6) {
+                if (player->stats.prize.gamblePrize != -1) {
+                    game = player->stats.prize.gamblePrize;
+                }
+                if (player->stats.prize.duelNo != -1) {
+                    game = player->stats.prize.duelNo;
+                }
+            } else if (r < 8) {
+                for (i = 0; D_801156FC_duel05[i * 2] != -1; i++) {
+                    if (D_801156FD_duel05[i * 2] > func_800EFE20_name_81(100.0f)) {
+                        break;
+                    }
+                }
+                game = D_801156FC_duel05[i * 2];
+            } else {
+            chrsel:
+                for (i = 0; D_801157F8_duel05[player->chr][i].game != -1; i++) {
+                    if (D_801157F8_duel05[player->chr][i].chance > func_800EFE20_name_81(100.0f)) {
+                        break;
+                    }
+                }
+                game = D_801157F8_duel05[player->chr][i].game;
+            }
+            break;
+    }
+    if (game == -1) {
+        game = func_800EFE20_name_81(12.0f);
+    }
+    return ((u32)game < 12) ? game : 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010EF8C_duel05);
 
