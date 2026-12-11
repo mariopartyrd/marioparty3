@@ -231,7 +231,19 @@ void func_8010C390_etch_n_catch(omObjData *obj) {
     func_800E1468_minigame(obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010C444_etch_n_catch);
+void func_8010C444_etch_n_catch(omObjData *obj) {
+    EtchWorkB4 *work;
+
+    obj->model[0] = -1;
+    obj->func = NULL;
+    obj->data = work = HuMemAllocTag(0xB4, 0x7918);
+    memset(work, 0, 0xB4);
+    work->unk03 = 1;
+    work->unk04 = 1;
+    work->unk08 = 0.5f;
+    func_800E139C_minigame(obj, 0, 80.0f, -400.0f, 450.0f, 300.0f);
+    func_800E1468_minigame(obj);
+}
 
 f32 func_8010C4F8_etch_n_catch(f32 angle) {
     while (angle >= 360.0f) {
