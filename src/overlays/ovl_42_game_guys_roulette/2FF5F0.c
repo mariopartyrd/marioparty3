@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct GameGuysRouletteObj {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
@@ -51,7 +52,46 @@ void func_80109FD0_game_guys_roulette(void);
 
 extern u8 *D_8010AC24_game_guys_roulette[3];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_80108D20_game_guys_roulette);
+typedef struct GameGuysSpeeds {
+    /* 0x00 */ s16 v[3][2];
+} GameGuysSpeeds;
+extern GameGuysSpeeds D_8010A800_game_guys_roulette;
+extern s16 D_8010ABAE_game_guys_roulette;
+void func_80109E6C_game_guys_roulette(void);
+void func_80108D20_game_guys_roulette(s16 arg0, s16 arg1) {
+    GameGuysSpeeds speeds = D_8010A800_game_guys_roulette;
+    s16 i;
+    s32 sel;
+
+    D_8010ABA8_game_guys_roulette = 160;
+    D_8010ABAA_game_guys_roulette = 120;
+    D_8010ABAC_game_guys_roulette = 95;
+    D_8010ABAE_game_guys_roulette = arg0;
+    D_8010ABB0_game_guys_roulette = arg1;
+    i = 0;
+    sel = (u8)(rand8() % 3);
+    for (; i < 3; i++) {
+        D_8010AB60_game_guys_roulette[i].unk00 = 0;
+        D_8010AB60_game_guys_roulette[i].unk0A = speeds.v[sel][0];
+        D_8010AB60_game_guys_roulette[i].unk0C = speeds.v[sel][1];
+        D_8010AB60_game_guys_roulette[i].unk14 = 1.5f;
+        if (sel == 0) {
+            D_8010AB60_game_guys_roulette[i].unk14 = 1.75f;
+        }
+        D_8010AB60_game_guys_roulette[i].unk10 = i * 120;
+        D_8010AB60_game_guys_roulette[i].unk04 = D_8010ABA8_game_guys_roulette + cosdf(D_8010AB60_game_guys_roulette[i].unk0A * D_8010AB60_game_guys_roulette[i].unk10) * D_8010ABAC_game_guys_roulette;
+        D_8010AB60_game_guys_roulette[i].unk06 = D_8010ABAA_game_guys_roulette + sindf(D_8010AB60_game_guys_roulette[i].unk0C * D_8010AB60_game_guys_roulette[i].unk10) * D_8010ABAC_game_guys_roulette;
+        D_8010AB60_game_guys_roulette[i].unk08 = 0;
+    }
+    D_8010AB60_game_guys_roulette[0].unk02 = 1;
+    D_8010AB60_game_guys_roulette[1].unk02 = 2;
+    D_8010AB60_game_guys_roulette[2].unk02 = 4;
+    D_8010AC3C_game_guys_roulette.unk_0E = 0x80;
+    D_8010AC30_game_guys_roulette.unk_02 = 0x100;
+    func_80109E6C_game_guys_roulette();
+    func_80109FD0_game_guys_roulette();
+    D_8010AC34_game_guys_roulette = 0;
+}
 
 void func_80108FEC_game_guys_roulette(void) {
     func_80109FD0_game_guys_roulette();
