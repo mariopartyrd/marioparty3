@@ -171,7 +171,17 @@ void func_8010A158_baby_bowser_broadside(s8 id, void *buf) {
     D_80110014_baby_bowser_broadside[id].dirty = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A1B0_baby_bowser_broadside);
+void func_8010A1B0_baby_bowser_broadside(s8 id, s8 type) {
+    BabyBowserBroadsideBuf *b = &D_80110014_baby_bowser_broadside[id];
+    u8 *p = b->buf;
+    s16 i;
+
+    for (i = 0; i < b->count; i++, p += 0x44) {
+        if ((s8)p[5] == type) {
+            func_8010A158_baby_bowser_broadside(id, p);
+        }
+    }
+}
 
 void func_8010A264_baby_bowser_broadside(s8 id) {
     BabyBowserBroadsideBuf *entry = &D_80110014_baby_bowser_broadside[id];
