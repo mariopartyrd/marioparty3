@@ -63,6 +63,22 @@ typedef struct OpDuelFollower {
 } OpDuelFollower;
 extern OpDuelFollower *D_80108C1C_opdueltutorial;
 
+typedef struct OpBobPos {
+    char unk00[0x10];
+    f32 y;
+} OpBobPos;
+typedef struct OpBobEnt {
+    char unk00[0x24];
+    OpBobPos *pos;
+} OpBobEnt;
+typedef struct OpBobWave {
+    char unk00[0x24];
+    f32 angle;
+    f32 speed;
+    f32 base;
+} OpBobWave;
+extern OpBobEnt *D_80108C14_opdueltutorial[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801059A0_opdueltutorial);
 
 s16 func_80105B54_opdueltutorial(s32 arg0, s32 arg1) {
@@ -176,7 +192,18 @@ s16 func_801061DC_opdueltutorial(s32 dirAndFile) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80106224_opdueltutorial);
+void func_80106224_opdueltutorial(OpBobWave *wave) {
+    s32 i;
+
+    ((f32 *)D_80108C1C_opdueltutorial)[4] = sindf(wave->angle) * 5.0f + wave->base;
+    for (i = 0; i < 2; i++) {
+        D_80108C14_opdueltutorial[i]->pos->y = ((f32 *)D_80108C1C_opdueltutorial)[4];
+    }
+    wave->angle += wave->speed;
+    if (wave->angle >= 360.0f) {
+        wave->angle -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801062E0_opdueltutorial);
 
