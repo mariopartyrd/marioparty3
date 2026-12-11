@@ -1042,7 +1042,32 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_80115134_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_8011514C_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8011447C_mstory5);
+void func_8011447C_mstory5(u32 index, s32 seNo) {
+    if (D_801153AC_mstory5[index].active == 0) {
+        D_801153AC_mstory5[index].active = 1;
+        *(s32 *)D_801153AC_mstory5[index].unk04 = seNo;
+        switch (index) {
+            case 0:
+                *(s32 *)&D_801153AC_mstory5[index].unk04[4] = CharFXPlay(seNo, GwStory.unk1);
+                break;
+            case 1:
+                break;
+            case 2:
+                if (func_80106B30_mstory5(2) == 0) {
+                    *(s32 *)&D_801153AC_mstory5[index].unk04[4] = CharFXPlay(seNo, 2);
+                } else {
+                    *(s32 *)&D_801153AC_mstory5[index].unk04[4] = CharFXPlay(seNo, 1);
+                }
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+            case 5:
+                break;
+        }
+    }
+}
 
 void func_80114560_mstory5(u32 index) {
     if (D_801153AC_mstory5[index].active == 1) {
