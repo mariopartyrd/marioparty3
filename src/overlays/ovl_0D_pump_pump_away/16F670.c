@@ -229,7 +229,7 @@ s32 func_8010FAA8_pump_pump_away(void);
 
 void func_80108FE0_pump_pump_away();
 
-void func_80109B80_pump_pump_away();
+void func_80109B80_pump_pump_away(omObjData *);
 
 typedef struct PumpFade {
     s32 state;
@@ -561,7 +561,7 @@ void func_8010A3F0_pump_pump_away(omObjData *obj) {
     PumpPumpAwaySlot34 *slot = &D_80111978_pump_pump_away[obj->work[0]];
 
     if (slot->unk_18 - *(f32 *)&slot->unk_1C > 300.0f) {
-        func_80109B80_pump_pump_away();
+        func_80109B80_pump_pump_away(obj);
         *(f32 *)&slot->unk_1C = slot->unk_18;
     }
 }
