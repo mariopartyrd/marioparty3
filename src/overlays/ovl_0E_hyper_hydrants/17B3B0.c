@@ -63,7 +63,52 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80105
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80105FC8_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801060F8_hyper_hydrants);
+extern s32 D_8010BE30_hyper_hydrants;
+extern s8 D_8010BE34_hyper_hydrants;
+extern s16 D_800EB930_minigame;
+extern u8 D_800D6A90_main;
+extern u16 D_800A1906_main;
+void func_8004AD70_main(void);
+void func_800E1840_minigame(void);
+void func_800E6F0C_minigame(s32);
+u8 func_800E6F40_minigame(void);
+
+void func_801060F8_hyper_hydrants(void) {
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        if (D_8010BE34_hyper_hydrants == 0 && D_800D530C_main == 1) {
+            func_8004AD70_main();
+            if (!(D_800A1906_main & 4)) {
+                HuAudSeqFadeOut(30);
+            } else {
+                func_8004A950_main();
+            }
+            func_800E6F0C_minigame(5);
+            D_8010BE34_hyper_hydrants = 1;
+        }
+        func_800E1840_minigame();
+        switch (func_800E6F40_minigame()) {
+            case 0:
+                D_800EB930_minigame = 0x34;
+                break;
+            case 5:
+                if (D_8010BE30_hyper_hydrants == 0) {
+                    WipeCreateOut(0, 20);
+                } else if (WipeStatGet() == 0 && !(D_800A1906_main & 4)) {
+                    omOvlReturnEx(1);
+                }
+                D_8010BE30_hyper_hydrants++;
+                break;
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80106238_hyper_hydrants);
 
