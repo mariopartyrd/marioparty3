@@ -52,6 +52,12 @@ typedef struct MpiqHostWork {
 } MpiqHostWork;
 extern omObjData *D_8010CAD0_mpiq;
 
+typedef struct MpiqWork {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s32 flags;
+} MpiqWork;
+extern omObjData *D_8010CA78_mpiq;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -210,7 +216,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108688_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801087F8_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801089A4_mpiq);
+void func_801089A4_mpiq(s32 arg0) {
+    MpiqWork *work = D_8010CA78_mpiq->data;
+
+    s32 flags = work->flags;
+
+    flags &= ~2;
+    flags &= ~4;
+    work->flags = arg0 | flags;
+}
 
 s32 func_801089D0_mpiq(omObjData *a, omObjData *b) {
     s32 close = 0;
