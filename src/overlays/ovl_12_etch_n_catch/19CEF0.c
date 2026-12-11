@@ -159,7 +159,59 @@ extern void *D_8010C878_etch_n_catch;
 extern void *D_8010C87C_etch_n_catch[];
 extern EtchPad *D_8010C868_etch_n_catch[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801059A0_etch_n_catch);
+extern f32 D_800EB740_minigame;
+extern u8 D_800EBEB0_minigame[];
+extern MinigameSetupInfo D_801113B0_etch_n_catch;
+void func_80021BE0_main(void *, s32);
+void func_800E1490_minigame(u16);
+void func_800E1804_minigame(void);
+void func_80105D5C_etch_n_catch(void);
+void func_80105ED4_etch_n_catch(omObjData *);
+void func_80106334_etch_n_catch(omObjData *);
+void func_80109A54_etch_n_catch(omObjData *);
+void func_8010B24C_etch_n_catch(omObjData *);
+void func_8010BBE4_etch_n_catch(omObjData *);
+void func_8010BE84_etch_n_catch(omObjData *);
+void func_8010C390_etch_n_catch(omObjData *);
+void func_8010C444_etch_n_catch(omObjData *);
+
+void func_801059A0_etch_n_catch(void) {
+    s32 i;
+
+    Hu3DAnimInit(32);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(0x40);
+    omInitObjMan(32, 0);
+    func_8004A208_main();
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_800E1804_minigame();
+    func_80105CD0_etch_n_catch(&D_801113B0_etch_n_catch);
+    func_800E5EA0_minigame((D_80111B50_vine_with_me_Struct *)&D_801113B0_etch_n_catch);
+    HmfLightColorSet(1, 0x40, 0x40, 0x40);
+    HmfLightDirSet(1, 0.0f, 0.0f, 100.0f);
+    omSetStatBit(omAddObj(0, 0, 0, -1, func_80105ED4_etch_n_catch), 0xA0);
+    func_80105D5C_etch_n_catch();
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(2, 1, 0, -1, func_8010C390_etch_n_catch);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(2, 1, 0, -1, func_8010C444_etch_n_catch);
+    func_800E1490_minigame(D_800EBE28_minigame);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(1, 0, 0, -1, func_8010BE84_etch_n_catch);
+    func_800E18D8_minigame();
+    D_800EB740_minigame = 0.5f;
+    for (i = 0; i < 4; i++) {
+        D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(3, 5, 60, -1, func_80106334_etch_n_catch);
+        omSetStatBit(D_800EC598_minigame[i], 0xA0);
+        D_801113D8_etch_n_catch[i] = HuMemAllocTag(0x3800, 0x7918);
+        memset(D_801113D8_etch_n_catch[i], 0, 0x3800);
+    }
+    for (i = 0; i < 2; i++) {
+        D_8010C860_etch_n_catch[i] = omAddObj(2, 3, 0, -1, func_8010B24C_etch_n_catch);
+        D_8010C858_etch_n_catch[i] = omAddObj(2, 7, 2, -1, func_80109A54_etch_n_catch);
+    }
+    omAddObj(3, 0, 0, -1, func_8010BBE4_etch_n_catch);
+    WipeCreateIn(0xFF, 16);
+}
 
 void func_80105CD0_etch_n_catch(MinigameSetupInfo *info) {
     s32 i;
