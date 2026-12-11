@@ -949,7 +949,32 @@ void func_801188B0_mstory2(omObjData *obj) {
     D_8011C920_mstory2[0].state = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_801189CC_mstory2);
+void func_80118C14_mstory2(s32);
+void func_801189CC_mstory2(omObjData *obj) {
+    s16 model = obj->model[1];
+    f32 frame;
+
+    func_8001C5B4_main(model, obj->motion[4]);
+    func_8001C814_main(model, 4, 4);
+    func_8001C92C_main(model, 2.0f);
+    func_8001C6A8_main(model, D_800CCF58_main[HmfModelData[model].unk02].unk02);
+    do {
+        frame = HmfModelData[model].unk40;
+        HuPrcVSleep();
+    } while (frame > 0.0f);
+    func_8001C5B4_main(model, obj->motion[3]);
+    func_8001C814_main(model, 4, 4);
+    func_8001C6A8_main(model, D_800CCF58_main[HmfModelData[model].unk02].unk02);
+    do {
+        frame = HmfModelData[model].unk40;
+        HuPrcVSleep();
+    } while (frame > 0.0f);
+    func_8001C92C_main(model, 1.0f);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    func_8001C258_main(obj->model[3], 0x4000, 0);
+    func_8001C258_main(obj->model[3], 4, 4);
+    D_8011C920_mstory2[0].func = func_80118C14_mstory2;
+}
 
 void func_80118C14_mstory2(s32 arg0) {
     func_801076DC_mstory2(arg0, D_8011C934_mstory2);
