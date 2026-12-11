@@ -97,6 +97,17 @@ extern MgPoolWork D_8010A300_pipe_cleaners[];
 extern s32 D_800A178C_main[][6];
 void func_80045ED0_main(s32);
 
+typedef struct PipeCleanersSlot1C {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+} PipeCleanersSlot1C;
+extern PipeCleanersSlot1C D_8010A968_pipe_cleaners[];
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -307,7 +318,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80107B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80107C08_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80107D84_pipe_cleaners);
+void func_80107D84_pipe_cleaners(omObjData *obj) {
+    PipeCleanersSlot1C *slot = &D_8010A968_pipe_cleaners[obj->work[0]];
+    s32 end;
+
+    if (slot->unk10 == 0) {
+        slot->unk10 = 1;
+        slot->unk14 = 0;
+        func_8001C814_main(obj->model[0], 1, 1);
+        Hu3DModelScaleSet(obj->model[0], 1.0f, 1.0f, 1.0f);
+    }
+    end = 0x77;
+    if (slot->unk0C == 0) {
+        end = 0x1D;
+    }
+    if (slot->unk14 == end) {
+        slot->unk04 = 3;
+        slot->unk10 = 0;
+    }
+    slot->unk14++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80107E3C_pipe_cleaners);
 
