@@ -74,6 +74,15 @@ extern ThreeDoorMontyObjSlot84 D_8010D4F4_three_door_monty[];
 void func_80109890_three_door_monty(omObjData *);
 extern ThreeDoorMontyObjSlot84 D_8010D704_three_door_monty[];
 
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern const s16 D_8010D228_three_door_monty[];
+void func_8010C8C0_three_door_monty(omObjData *obj);
+void func_8010C390_three_door_monty(omObjData *obj);
+void func_8010CA48_three_door_monty(void);
+void func_80105A74_three_door_monty(void);
+
 void func_801059A0_three_door_monty(void) {
     func_8010CBBC_three_door_monty();
 }
@@ -329,6 +338,28 @@ void func_8010CA40_three_door_monty(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010CA48_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010CBBC_three_door_monty);
+void func_8010CBBC_three_door_monty(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x32);
+    omInitObjMan(0x3C, 0);
+    func_8004A208_main();
+    func_8010CA48_three_door_monty();
+    HmfLightMaxSet(1);
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, 0.0f, 90.0f, 560.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, 0.0f, 90.0f, 560.0f);
+    HmfLightColorSet(2, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(2, 0.0f, 90.0f, 560.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(D_8010D228_three_door_monty, 0);
+    func_80045010_main(D_8010D228_three_door_monty, 1);
+    omAddObj(0x3E8, 0, 0, -1, func_8010C8C0_three_door_monty);
+    omAddObj(0x3E8, 0, 0, -1, func_8010C390_three_door_monty);
+    func_80105A74_three_door_monty();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", D_8010D228_three_door_monty);
