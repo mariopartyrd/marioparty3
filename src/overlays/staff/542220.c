@@ -96,13 +96,33 @@ typedef struct StaffScale14 {
     /* 0x10 */ u16 count;
 } StaffScale14;
 
+typedef struct StaffPoseWork {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ u32 mode;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec rot;
+} StaffPoseWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105CB4_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105DB8_staff);
+void func_80105DB8_staff(StaffPoseWork *work, s16 model) {
+    switch (work->mode) {
+        case 1:
+            Hu3DModelPosSet(model, work->pos.x, work->pos.y, work->pos.z);
+            Hu3DModelRotSet(model, work->rot.x, work->rot.y, work->rot.z);
+            break;
+        case 0:
+            break;
+        case 2:
+            Hu3DModelPosSet(model, work->pos.x * 5.0f, work->pos.y * 5.0f, work->pos.z * 5.0f);
+            Hu3DModelRotSet(model, work->rot.x, work->rot.y, work->rot.z);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105E6C_staff);
 
