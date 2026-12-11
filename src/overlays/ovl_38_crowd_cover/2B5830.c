@@ -1247,7 +1247,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B308
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B408_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B4D8_crowd_cover);
+void func_8010B4D8_crowd_cover(s32 id, s32 vertical) {
+    MgEntityWork *work;
+    s32 rem;
+    s32 i;
+
+    work = &D_8010D8EC_crowd_cover[id];
+    rem = ((MgTexInfo *)work->unk_08)->unk00->unk06 - (work->unk_18 - 2) * (u8)work->unk_19;
+    if (vertical) {
+        for (i = 0; i < work->unk_18 - 1; i++) {
+            work->unk_04[i * 2].v.tc[1] = work->unk_04[i * 2 + 1].v.tc[1] = ((MgTexInfo *)work->unk_08)->unk00->unk06 - i * (u8)work->unk_19;
+        }
+        if (rem != 0) {
+            work->unk_04[i * 2].v.tc[1] = work->unk_04[i * 2 + 1].v.tc[1] = 0;
+        }
+    } else {
+        for (i = 0; i < work->unk_18 - 1; i++) {
+            work->unk_04[i * 2].v.ob[1] = work->unk_04[i * 2 + 1].v.ob[1] = i * (u8)work->unk_19;
+        }
+        if (rem != 0) {
+            work->unk_04[i * 2].v.ob[1] = work->unk_04[i * 2 + 1].v.ob[1] = ((MgTexInfo *)work->unk_08)->unk00->unk06;
+        }
+    }
+}
 
 void func_8010B610_crowd_cover(s16 id, s32 value) {
     MgEntityWork *work;
