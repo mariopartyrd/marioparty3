@@ -81,6 +81,13 @@ void func_8010DF34_staff(void);
 
 extern Vec D_80110FA0_staff[];
 
+typedef struct StaffEntry3C {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ char unk1E[0x1C];
+    /* 0x3A */ s16 unk3A;
+} StaffEntry3C; // sizeof 0x3C
+
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
@@ -187,7 +194,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80109264_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801095E4_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010992C_staff);
+void func_8010992C_staff(void *arg0, s16 id) {
+    StaffEntry3C *entry = **(StaffEntry3C ***)((u8 *)arg0 + 0x8C);
+    s32 i;
+
+    for (i = 0; i < 3; i++, entry++) {
+        if (entry->unk3A == 3 && entry->unk1C == id) {
+            break;
+        }
+    }
+    if (i < 3) {
+        entry->unk3A |= 4;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010998C_staff);
 
