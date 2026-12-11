@@ -40,6 +40,22 @@ typedef struct OpDuelFollower {
 } OpDuelFollower;
 extern OpDuelFollower *D_80109208_opduel;
 
+typedef struct OpBobPos {
+    char unk00[0x10];
+    f32 y;
+} OpBobPos;
+typedef struct OpBobEnt {
+    char unk00[0x24];
+    OpBobPos *pos;
+} OpBobEnt;
+typedef struct OpBobWave {
+    char unk00[0x24];
+    f32 angle;
+    f32 speed;
+    f32 base;
+} OpBobWave;
+extern OpBobEnt *D_80109574_opduel[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801059A0_opduel);
 
 s16 func_80105B3C_opduel(s32 arg0, s32 arg1) {
@@ -130,7 +146,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106070_opduel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801061C4_opduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106294_opduel);
+void func_80106294_opduel(OpBobWave *wave) {
+    s32 i;
+
+    ((f32 *)D_80109208_opduel)[4] = sindf(wave->angle) * 5.0f + wave->base;
+    for (i = 0; i < 2; i++) {
+        D_80109574_opduel[i]->pos->y = ((f32 *)D_80109208_opduel)[4];
+    }
+    wave->angle += wave->speed;
+    if (wave->angle >= 360.0f) {
+        wave->angle -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106350_opduel);
 
