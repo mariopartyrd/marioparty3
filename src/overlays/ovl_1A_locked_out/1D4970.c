@@ -197,7 +197,24 @@ void func_80105CB4_locked_out(HuMtx4F src, HuMtx4F dst) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80105EA4_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80105F74_locked_out);
+extern f32 D_8010A6B8_locked_out;
+void func_8007DFE0_main(void *, f32, f32, f32);
+void func_8007DE20_main(void *, void *, void *);
+
+void func_80105F74_locked_out(f32 x, f32 y, f32 z, Vec *out) {
+    f32 mtx[4][4];
+    f32 d;
+    f32 s;
+
+    d = z + D_8010A6B8_locked_out;
+    s = __builtin_fabsf(d * D_8010A700_locked_out);
+    x = 2.0f * x * s * 1.3333334f;
+    func_8007DFE0_main(mtx, x / 320.0f, -(2.0f * y * s / 240.0f), d);
+    func_8007DE20_main(mtx, D_8010A6C0_locked_out, mtx);
+    out->x = mtx[3][0];
+    out->y = mtx[3][1];
+    out->z = mtx[3][2];
+}
 
 void func_80106040_locked_out(void) {
     D_800EBE28_minigame = 0;
