@@ -102,6 +102,8 @@ void func_8010CADC_rockin_raceway(Vec *, f32);
 
 extern s16 D_80111B54_rockin_raceway;
 
+extern void *D_80111C4C_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -288,7 +290,23 @@ void func_8010C9CC_rockin_raceway(void) {
     D_80111BD8_rockin_raceway->func = func_8010C0D8_rockin_raceway;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CA1C_rockin_raceway);
+void func_8010CA1C_rockin_raceway(void) {
+    HuCamera *cam;
+    s32 i;
+
+    D_80111C34_rockin_raceway = 0;
+    D_80111C4C_rockin_raceway = HuMemAllocTag(0x100, 0x7918);
+    D_80111C30_rockin_raceway = omAddObj(0x1F, 0, 0, -1, func_8010CE90_rockin_raceway);
+    cam = gCameraList;
+    for (i = 1; i < D_800D1FF0_main; i++) {
+        cam->viewports[i].vp.vscale[0] = cam->viewports[0].vp.vscale[0];
+        cam->viewports[i].vp.vscale[1] = cam->viewports[0].vp.vscale[1];
+        cam->viewports[i].vp.vscale[2] = cam->viewports[0].vp.vscale[2];
+        cam->viewports[i].vp.vtrans[0] = cam->viewports[0].vp.vtrans[0];
+        cam->viewports[i].vp.vtrans[1] = cam->viewports[0].vp.vtrans[1];
+        cam->viewports[i].vp.vtrans[2] = cam->viewports[0].vp.vtrans[2];
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CADC_rockin_raceway);
 
