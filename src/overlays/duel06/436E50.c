@@ -196,6 +196,8 @@ extern f32 D_80114D64_duel06;
 
 s16 MBDMasuLinkMasuIdGet(u16, u16);
 
+extern f32 D_801144CC_duel06;
+
 void func_801059D0_duel06(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -519,7 +521,24 @@ void func_8010DB08_duel06(void) {
     func_800FF640_name_81(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010DB34_duel06);
+void func_8010DB34_duel06(void) {
+    f32 angle = 0.0f;
+    char *name = "neji";
+    BellMotion *motion;
+    s16 model;
+
+    while (TRUE) {
+        model = D_80114D50_duel06->omObj1->model[0];
+        func_8002FD8C_main(model, HmfModelData[model].unk02, name, 0x4C, 0x46);
+        motion = func_8001D33C_main(D_80114D50_duel06->omObj1->model[0], name);
+        angle += D_801144CC_duel06;
+        if (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+        motion->unk_14 = angle;
+        HuPrcVSleep();
+    }
+}
 
 void func_8010DC0C_duel06(void) {
     func_8002FD8C_main(D_80114D50_duel06->omObj1->model[0], HmfModelData[D_80114D50_duel06->omObj1->model[0]].unk02, D_80114858_duel06, 0x4C, 0x46);
