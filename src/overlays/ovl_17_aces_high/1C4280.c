@@ -30,7 +30,89 @@ extern omObjData *D_8010DE80_aces_high;
 extern u16 D_8010DF20_aces_high;
 void func_8010CA6C_aces_high(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
+void func_80105E44_aces_high(omObjData *);
+typedef struct AcesRect {
+    f32 x0;
+    f32 y0;
+    f32 x1;
+    f32 y1;
+} AcesRect;
+extern s16 D_800EB930_minigame;
+extern s16 D_800EB932_minigame;
+extern u8 D_8010DB40_aces_high[];
+extern AcesRect D_8010DB70_aces_high[4];
+extern AcesRect D_8010DBB0_aces_high[4];
+extern Vec D_8010DBF0_aces_high;
+extern omObjData *D_8010DE64_aces_high;
+extern omObjData *D_8010DE84_aces_high;
+extern Vec D_8010DE98_aces_high;
+extern s16 D_8010DEA4_aces_high;
+extern s16 D_8010DEA6_aces_high;
+void HmfLightStatSet(s32, s32, s32);
+void func_8000B710_main(s32);
+void func_80047C0C_main(s32, s32);
+omObjData **func_80047DBC_main(s32);
+void func_800E5EA0_minigame(void *);
+void func_80105FC8_aces_high(omObjData *);
+void func_801062DC_aces_high(omObjData *);
+void func_8010B618_aces_high(void);
+void func_8010C9DC_aces_high(void);
+
+void func_801059A0_aces_high(void) {
+    omObjData *obj;
+    s32 i;
+
+    omInitObjMan(80, 0);
+    func_8004A208_main();
+    func_8000B690_main(4);
+    func_8000B710_main(4);
+    for (i = 0; i < 4; i++) {
+        CZoomM[i] = 1500.0f;
+        CRotM[i].x = -5.0f;
+        CRotM[i].y = 0.0f;
+        CRotM[i].z = 0.0f;
+        CenterM[i].x = 0.0f;
+        CenterM[i].y = 0.0f;
+        CenterM[i].z = 0.0f;
+        Hu3DCamSetPerspective(i, 90.0f, 80.0f, 14000.0f);
+        ScissorSet(i, D_8010DB70_aces_high[i].x0, D_8010DB70_aces_high[i].y0, D_8010DB70_aces_high[i].x1, D_8010DB70_aces_high[i].y1);
+        ViewportSet(i, D_8010DBB0_aces_high[i].x0, D_8010DBB0_aces_high[i].y0, 511.0f, D_8010DBB0_aces_high[i].x1, D_8010DBB0_aces_high[i].y1, 511.0f);
+    }
+    {
+        omObjData *cam = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+
+        D_8010DE84_aces_high = cam;
+        cam->work[0] = 4;
+        omSetStatBit(cam, 0xA0);
+    }
+    D_8010DE98_aces_high.x = D_8010DBF0_aces_high.x;
+    D_8010DE98_aces_high.y = D_8010DBF0_aces_high.y;
+    D_8010DE98_aces_high.z = D_8010DBF0_aces_high.z;
+    func_8001F38C_main((u8)D_8010DE98_aces_high.x, (u8)D_8010DE98_aces_high.y, (u8)D_8010DE98_aces_high.z);
+    HmfLightMaxSet(3);
+    HmfLightColorSet(1, 0x40, 0x40, 0x60);
+    HmfLightDirSet(1, 3.0f, 89.0f, 80.0f);
+    HmfLightStatSet(1, 1, 1);
+    HmfLightColorSet(3, 0, 0, 0);
+    HmfLightDirSet(3, -115.0f, 6.0f, -33.0f);
+    HmfLightStatSet(2, 1, 1);
+    omAddObj(0, 0, 0, -1, func_80105E44_aces_high);
+    obj = D_8010DE64_aces_high = omAddObj(10, 4, 0, -1, func_80105FC8_aces_high);
+    omSetStatBit(obj, 0xA0);
+    omSetStatBit(D_8010DE64_aces_high, 0x100);
+    func_800E5EA0_minigame(D_8010DB40_aces_high);
+    D_800EB930_minigame = 50;
+    D_800EB932_minigame = 10;
+    func_80047C0C_main(0, 4);
+    D_8010DE68_aces_high = func_80047DBC_main(0);
+    for (i = 0; i < 4; i++) {
+        omAddObj(20, 7, 0, 0, func_801062DC_aces_high)->work[0] = i;
+    }
+    func_8010C9DC_aces_high();
+    func_8010B618_aces_high();
+    D_8010DEA4_aces_high = func_8000B838_main(0x380027);
+    D_8010DEA6_aces_high = func_8000B838_main(0x380028);
+}
 
 void func_80105E44_aces_high(omObjData *obj) {
     D_8010DE60_aces_high = 0;
