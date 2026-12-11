@@ -45,6 +45,22 @@ extern MgmodePair *D_8011B670_mgmode;
 extern u16 D_8011B664_mgmode;
 extern u16 D_8011B666_mgmode;
 
+typedef struct FallParticle {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ Vec rot;
+} FallParticle; // sizeof 0x30
+typedef struct FallParticleOwner {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 init;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ FallParticle *list;
+} FallParticleOwner;
+
 s16 func_80116B20_mgmode(void) {
     s16 sprGrp;
     s16 i;
@@ -301,7 +317,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801188BC_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801189C4_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118B8C_mgmode);
+void func_80118B8C_mgmode(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    FallParticleOwner *owner = (FallParticleOwner *)HmfModelData[model].unkBC;
+    u16 count = hmf->unk1A;
+    FallParticle *p;
+    s16 i;
+
+    if (owner->init == 0) {
+        owner->flags &= ~4;
+        p = owner->list;
+        for (i = 0; i < (s16)count; i++, p++) {
+            p->pos.x = p->pos.y = p->pos.z = 0.0f;
+            p->rot.x = p->rot.y = p->rot.z = 0.0f;
+            p->life = 0.0f;
+            p->scale = 1.0f;
+        }
+        owner->init++;
+    }
+    p = owner->list;
+    for (i = 0; i < (s16)count; i++, p++) {
+        if (p->pos.y > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y = (p->vel.y - 8.0f) + p->pos.y;
+            p->pos.z += p->vel.z;
+        } else {
+            p->life = 0.0f;
+        }
+    }
+}
 
 void func_80118CD8_mgmode(void) {
     _ClearFlag(0x1C);
