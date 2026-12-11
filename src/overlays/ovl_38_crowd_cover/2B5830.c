@@ -1266,7 +1266,35 @@ void func_8010B6BC_crowd_cover(s16 id, s32 shade) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B754_crowd_cover);
+extern s32 D_8010CA9C_crowd_cover;
+extern void *D_8010D8FC_crowd_cover;
+extern s32 D_8010D900_crowd_cover;
+
+void func_8010B754_crowd_cover(void) {
+    MgEntityWork *work;
+    s32 i;
+
+    D_8010CA9C_crowd_cover++;
+    if (D_8010CA9C_crowd_cover >= 3) {
+        D_8010CA9C_crowd_cover = 0;
+    }
+    D_8010D900_crowd_cover = 0;
+    for (i = 0; i < D_8010D904_crowd_cover; i++) {
+        work = &D_8010D8EC_crowd_cover[i];
+        if (work->unk_08 != NULL) {
+            D_8010D900_crowd_cover += 0x40 + (work->unk_22 * 8 + work->unk_18 * 32);
+        }
+    }
+    if (D_8010D8F0_crowd_cover[D_8010CA9C_crowd_cover] != NULL) {
+        HuMemFree(D_8010D8F0_crowd_cover[D_8010CA9C_crowd_cover]);
+    }
+    if (D_8010D900_crowd_cover != 0) {
+        D_8010D8F0_crowd_cover[D_8010CA9C_crowd_cover] = HuMemAlloc(D_8010D900_crowd_cover);
+    } else {
+        D_8010D8F0_crowd_cover[D_8010CA9C_crowd_cover] = NULL;
+    }
+    D_8010D8FC_crowd_cover = D_8010D8F0_crowd_cover[D_8010CA9C_crowd_cover];
+}
 
 typedef struct CrowdCoverDrawCam {
     /* 0x00 */ char unk00[0x10];
