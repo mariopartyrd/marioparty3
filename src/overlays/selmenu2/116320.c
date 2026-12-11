@@ -91,7 +91,24 @@ void func_80108A04_selmenu2(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80108A6C_selmenu2);
+void func_80108A6C_selmenu2(void) {
+    u8 groups[4];
+    u8 used[4];
+    s32 i;
+    s32 r;
+
+    for (i = 0; i < 4; i++) {
+        groups[i] = D_80109B20_selmenu2[i].group;
+        used[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        do {
+            r = rand8() & 3;
+        } while (used[r] == 1);
+        used[r] = 1;
+        D_80109B20_selmenu2[i].group = groups[r];
+    }
+}
 
 void func_80108B38_selmenu2(void) {
     u8 used[4];
