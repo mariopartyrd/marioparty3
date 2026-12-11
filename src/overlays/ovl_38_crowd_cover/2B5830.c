@@ -186,7 +186,34 @@ void func_80105C54_crowd_cover(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
     out->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105CD4_crowd_cover);
+void func_80105CD4_crowd_cover(HuMtx4F src, HuMtx4F dst) {
+    HuMtx4F m;
+    f32 a;
+    f32 b;
+    f32 c;
+    f32 det;
+
+    func_8002367C_main(m, src);
+    a = m[1][1] * m[2][2] - m[1][2] * m[2][1];
+    b = m[1][2] * m[2][0] - m[1][0] * m[2][2];
+    c = m[1][0] * m[2][1] - m[1][1] * m[2][0];
+    det = a * m[0][0] + b * m[0][1] + c * m[0][2];
+    if (det != 0.0f) {
+        det = 1.0f / det;
+        dst[0][0] = a * det;
+        dst[1][0] = b * det;
+        dst[2][0] = c * det;
+        dst[0][1] = (m[0][2] * m[2][1] - m[0][1] * m[2][2]) * det;
+        dst[0][2] = (m[0][1] * m[1][2] - m[0][2] * m[1][1]) * det;
+        dst[1][1] = (m[0][0] * m[2][2] - m[0][2] * m[2][0]) * det;
+        dst[1][2] = (m[0][2] * m[1][0] - m[0][0] * m[1][2]) * det;
+        dst[2][1] = (m[0][1] * m[2][0] - m[0][0] * m[2][1]) * det;
+        dst[2][2] = (m[0][0] * m[1][1] - m[0][1] * m[1][0]) * det;
+        dst[0][3] = dst[1][3] = dst[2][3] = 0.0f;
+        dst[3][3] = 1.0f;
+        func_80105C54_crowd_cover(dst, -m[3][0], -m[3][1], -m[3][2], (Vec *)dst[3]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105EC4_crowd_cover);
 
