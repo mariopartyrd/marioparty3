@@ -52,6 +52,17 @@ typedef struct OpSwirlWork {
 void func_80013390_main(s16, s32, s32, void (*)(s16));
 void func_80105DC4_opboard(s16);
 
+typedef struct OpboardBobWork {
+    /* 0x00 */ char unk00[0x24];
+    /* 0x24 */ f32 angle;
+    /* 0x28 */ f32 base;
+} OpboardBobWork;
+typedef struct OpboardBobTarget {
+    /* 0x00 */ char unk00[0x30];
+    /* 0x30 */ f32 unk30;
+} OpboardBobTarget;
+extern OpboardBobTarget *D_80108F1C_opboard;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801059A0_opboard);
 
 s16 func_80105AE0_opboard(s32 arg0, s32 arg1) {
@@ -152,7 +163,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801066F0_opboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80106CFC_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801071F4_opboard);
+void func_801071F4_opboard(OpboardBobWork *work) {
+    D_80108F1C_opboard->unk30 = sindf(work->angle) * 20.0f + work->base;
+    work->angle += 5.0f;
+    if (work->angle >= 360.0f) {
+        work->angle -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_8010727C_opboard);
 
