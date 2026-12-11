@@ -34,7 +34,7 @@ extern GameGuysSweetSurpriseSprite2 D_8010D0E0_game_guys_sweet_surprise;
 void func_8010C244_game_guys_sweet_surprise(void);
 void func_8010C590_game_guys_sweet_surprise(s16, s16, s16, s16);
 
-void func_8010C72C_game_guys_sweet_surprise(s32, s32, s32, s32, s32);
+void func_8010C72C_game_guys_sweet_surprise(s16, s16, s16, s16, s16);
 
 typedef struct GameGuysSweetSurpriseSprite {
     /* 0x00 */ u8 *values[3];
@@ -271,7 +271,43 @@ void func_8010C6EC_game_guys_sweet_surprise(s16 arg0, s16 arg1, s16 arg2, s16 ar
     func_8010C72C_game_guys_sweet_surprise(arg0, arg1, arg2, 0x2D, (s32)arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010C72C_game_guys_sweet_surprise);
+void func_8010C72C_game_guys_sweet_surprise(s16 active, s16 cx, s16 cy, s16 r, s16 color) {
+    s32 r2;
+    s32 y;
+    s32 x;
+    s32 x0;
+    s32 half;
+    s32 dy;
+    s32 dx;
+    u8 *p;
+    u8 *q;
+
+    r2 = r * r;
+    if ((active == 0) | (r < 1)) {
+        return;
+    }
+    for (y = cy - r; y < cy + r; y++) {
+        p = &D_8010D0EC_game_guys_sweet_surprise.values[D_8010D0FC_game_guys_sweet_surprise][(cx - r) / 2] + y * 160;
+        q = &D_8010D0D4_game_guys_sweet_surprise[D_8010D0FC_game_guys_sweet_surprise][(cx - r) / 2] + y * 160;
+        dy = (y - cy) * (y - cy);
+        for (x = cx - r; x < cx + r; x++) {
+            dx = (x - cx) * (x - cx);
+            if (((u32)x < 320) & (y >= 0) && y < 240 && dx + dy < r2) {
+                if (x & 1) {
+                    *p |= color;
+                    *q |= 1;
+                } else {
+                    *p |= color << 4;
+                    *q |= 0x10;
+                }
+            }
+            if (x & 1) {
+                p++;
+                q++;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010C924_game_guys_sweet_surprise);
 
