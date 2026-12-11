@@ -732,7 +732,41 @@ void func_80108718_selmenu2(u16 index) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80108764_selmenu2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_801087E0_selmenu2);
+extern s16 D_80109B08_selmenu2[];
+void func_80108764_selmenu2(s32);
+
+void func_801087E0_selmenu2(s32 dir) {
+    s16 old;
+    s16 cat;
+    u16 found;
+    s32 i;
+
+    found = 0;
+    old = cat = D_80109B00_selmenu2;
+    do {
+        cat += dir;
+        if (cat >= 8) {
+            cat = 0;
+        } else if (cat < 0) {
+            cat = 7;
+        }
+        for (i = 0; i < 10; i++) {
+            if ((u8)D_80108BE0_selmenu2[cat * 10 + i].unk00[0] == 0) {
+                found = 1;
+                break;
+            }
+        }
+    } while (!found);
+    D_80109B00_selmenu2 = cat;
+    if (old == -1) {
+        D_80109B02_selmenu2 = -1;
+        func_80108764_selmenu2(1);
+        D_80109B08_selmenu2[D_80109B00_selmenu2] = D_80109B02_selmenu2;
+    } else {
+        D_80109B08_selmenu2[old] = D_80109B02_selmenu2;
+        D_80109B02_selmenu2 = D_80109B08_selmenu2[D_80109B00_selmenu2];
+    }
+}
 
 void func_80108910_selmenu2(u16 x, u16 y, char *str, u16 color, u16 shadow) {
     fontcolor = shadow;
