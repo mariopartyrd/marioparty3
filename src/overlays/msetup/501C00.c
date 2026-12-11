@@ -53,6 +53,13 @@ extern s8 D_8011AA43_msetup;
 
 void func_8010F2F4_msetup(s32, s32);
 
+typedef struct MsetupPoseWork {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ u32 mode;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec rot;
+} MsetupPoseWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801059A0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105C4C_msetup);
@@ -61,7 +68,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105DB4_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105E90_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105F7C_msetup);
+void func_80105F7C_msetup(MsetupPoseWork *work, s16 model) {
+    switch (work->mode) {
+        case 1:
+            Hu3DModelPosSet(model, work->pos.x, work->pos.y, work->pos.z);
+            Hu3DModelRotSet(model, work->rot.x, work->rot.y, work->rot.z);
+            break;
+        case 0:
+            break;
+        case 2:
+            Hu3DModelPosSet(model, work->pos.x * 5.0f, work->pos.y * 5.0f, work->pos.z * 5.0f);
+            Hu3DModelRotSet(model, work->rot.x, work->rot.y, work->rot.z);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106030_msetup);
 
