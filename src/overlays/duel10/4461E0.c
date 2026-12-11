@@ -2866,7 +2866,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F258_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F3D4_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F474_duel10);
+extern Process *D_80114A5C_duel10;
+extern f32 D_80114CE0_duel10;
+void func_8010F474_duel10(void) {
+    if (D_80114A5C_duel10 != NULL) {
+        while (D_80114CE0_duel10 >= 0.0f) {
+            D_80114CE0_duel10 -= 1.0f;
+            HuPrcVSleep();
+        }
+        omDelPrcObj(D_80114A5C_duel10);
+        sincosdf(0.0f, &HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[1], &HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[0]);
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[4] = -HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[1];
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[5] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[0];
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[2] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[3] =
+            HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[7] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[6] =
+                HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[8] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[9] =
+                    HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[11] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[12] =
+                        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[13] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[14] = 0.0f;
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[10] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[15] = 1.0f;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114BBC_duel10);
 
