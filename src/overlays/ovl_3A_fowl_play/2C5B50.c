@@ -905,7 +905,137 @@ s32 func_8010B8D4_fowl_play(MgEntityWork *arg0) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010C1F4_fowl_play);
+s16 func_8010C1F4_fowl_play(s16 index, s32 flags) {
+    MgEntityWork *work;
+    FowlImg *img;
+    s32 fmt;
+    s32 siz;
+    s32 w;
+    u32 lines;
+    u32 n;
+    u32 i;
+    s32 rem;
+    s32 j;
+    s32 id;
+
+    for (id = 0; id < D_8010F350_fowl_play; id++) {
+        if (D_8010F32C_fowl_play[id].unk_08 == NULL) {
+            break;
+        }
+    }
+    if (id == D_8010F350_fowl_play) {
+        return -1;
+    }
+    work = &D_8010F32C_fowl_play[id];
+    work->unk_08 = D_800C9530_main[index];
+    work->unk_28 = flags;
+    work->unk_1A = 7;
+    img = ((FowlTex *)work->unk_08)->unk00;
+    switch (((FowlTex *)work->unk_08)->unk18) {
+        case 4:
+            siz = 0;
+            fmt = (((FowlTex *)work->unk_08)->unk1A == 1) ? 3 : 2;
+            break;
+        case 8:
+            siz = 1;
+            fmt = (((FowlTex *)work->unk_08)->unk1A == 1) ? 3 : 2;
+            break;
+        case 0x10:
+            siz = 2;
+            fmt = (((FowlTex *)work->unk_08)->unk1A == 1) ? 3 : 0;
+            break;
+        case 0x20:
+            siz = 3;
+            fmt = 0;
+            break;
+        case 0x8004:
+            siz = 0;
+            fmt = 4;
+            break;
+        case 0x8008:
+            siz = 1;
+            fmt = 4;
+            break;
+    }
+    w = ((img->unk04 << siz) >> 4 << 4) >> siz;
+    if (w < img->unk04) {
+        w += 16 >> siz;
+    }
+    switch (fmt) {
+        case 2:
+            if ((0x1000 >> siz) >= img->unk06 * w) {
+                lines = img->unk06;
+            } else {
+                lines = (0x1000 >> siz) / w;
+            }
+            break;
+        case 4:
+            if (img->unk06 * w <= 0x1000) {
+                lines = img->unk06;
+            } else {
+                lines = 0x1000 / w;
+            }
+            break;
+        default:
+            if ((0x2000 >> siz) >= img->unk06 * w) {
+                lines = img->unk06;
+            } else {
+                lines = (0x2000 >> siz) / w;
+            }
+            break;
+    }
+    n = img->unk06 / lines;
+    rem = img->unk06 - n * lines;
+    work->unk_18 = n + 2;
+    work->unk_19 = lines;
+    work->unk_04 = HuMemAlloc((n + 2) * 32);
+    for (i = 0; i < n + 1; i++) {
+        work->unk_04[i * 2].v.ob[0] = 0;
+        work->unk_04[i * 2 + 1].v.ob[0] = img->unk04;
+        work->unk_04[i * 2].v.ob[1] = work->unk_04[i * 2 + 1].v.ob[1] = -i * lines;
+        work->unk_04[i * 2].v.tc[0] = 0;
+        work->unk_04[i * 2 + 1].v.tc[0] = img->unk04 << 6;
+        work->unk_04[i * 2].v.tc[1] = (i * lines) << 6;
+        work->unk_04[i * 2 + 1].v.tc[1] = (i * lines) << 6;
+        for (j = 0; j < 2; j++) {
+            work->unk_04[i * 2 + j].v.ob[2] = 0;
+            work->unk_04[i * 2 + j].v.cn[0] = 0xFF;
+            work->unk_04[i * 2 + j].v.cn[1] = 0xFF;
+            work->unk_04[i * 2 + j].v.cn[2] = 0xFF;
+            work->unk_04[i * 2 + j].v.cn[3] = 0xFF;
+        }
+    }
+    if (rem != 0) {
+        work->unk_04[i * 2].v.ob[0] = 0;
+        work->unk_04[i * 2 + 1].v.ob[0] = img->unk04;
+        work->unk_04[i * 2].v.ob[1] = work->unk_04[i * 2 + 1].v.ob[1] = img->unk06;
+        work->unk_04[i * 2].v.tc[0] = 0;
+        work->unk_04[i * 2 + 1].v.tc[0] = img->unk04 << 6;
+        work->unk_04[i * 2].v.tc[1] = work->unk_04[i * 2 + 1].v.tc[1] = img->unk06 << 6;
+        for (j = 0; j < 2; j++) {
+            work->unk_04[i * 2 + j].v.ob[2] = 0;
+            work->unk_04[i * 2 + j].v.cn[0] = 0xFF;
+            work->unk_04[i * 2 + j].v.cn[1] = 0xFF;
+            work->unk_04[i * 2 + j].v.cn[2] = 0xFF;
+            work->unk_04[i * 2 + j].v.cn[3] = 0xFF;
+        }
+    } else if (n == 1) {
+        work->unk_04[4].v.ob[0] = img->unk04 * 0.5;
+        work->unk_04[4].v.ob[1] = -img->unk06 * 0.5;
+        work->unk_04[4].v.ob[2] = 0;
+        work->unk_04[4].v.tc[0] = img->unk04 * 0.5 * 64.0;
+        work->unk_04[4].v.tc[1] = img->unk06 * 0.5 * 64.0;
+        work->unk_04[4].v.cn[0] = 0xFF;
+        work->unk_04[4].v.cn[1] = 0xFF;
+        work->unk_04[4].v.cn[2] = 0xFF;
+        work->unk_04[4].v.cn[3] = 0xFF;
+    }
+    if ((s16)func_8010B8D4_fowl_play(work) == 0) {
+        HuMemFree(work->unk_04);
+        id = -1;
+    }
+    return id;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010C7FC_fowl_play);
 
