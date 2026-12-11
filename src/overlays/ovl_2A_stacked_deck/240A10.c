@@ -82,6 +82,8 @@ extern StackedDeckObjSlot84 D_8011030C_stacked_deck[];
 
 f32 func_801059BC_stacked_deck(f32, f32);
 
+extern s32 D_8010F35C_stacked_deck;
+
 void func_801059A0_stacked_deck(void) {
     func_8010F134_stacked_deck();
 }
@@ -303,7 +305,22 @@ void func_8010E4EC_stacked_deck(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E590_stacked_deck);
+void func_8010E590_stacked_deck(void) {
+    u32 i;
+
+    if (D_8010F35C_stacked_deck == 0) {
+        D_8010F35C_stacked_deck = 1;
+        for (i = 0; i < 1; i++) {
+            CZoomM[i] = 2522.7217f;
+            CRotM[i].x = 332.3684f;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = -200.0f;
+            CenterM[i].z = 75.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E650_stacked_deck);
 
