@@ -253,6 +253,10 @@ typedef struct PumpPlayer38 {
 void func_8010FF70_pump_pump_away(omObjData *);
 extern s32 D_801119E4_pump_pump_away;
 
+extern s32 D_80111700_pump_pump_away;
+extern s32 D_80111704_pump_pump_away;
+extern s32 D_80111708_pump_pump_away;
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -1200,7 +1204,29 @@ void func_8011096C_pump_pump_away(void) {
     D_801116F2_pump_pump_away = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801109BC_pump_pump_away);
+void func_801109BC_pump_pump_away(void) {
+    D_801116F4_pump_pump_away = 0;
+    D_801116F8_pump_pump_away = 0;
+    D_801116FC_pump_pump_away = 0;
+    D_80111700_pump_pump_away = 0;
+    D_80111704_pump_pump_away = 0;
+    D_80111708_pump_pump_away = 30;
+    D_801119E4_pump_pump_away = 0;
+    func_801105D8_pump_pump_away();
+    func_80110638_pump_pump_away();
+    func_8011066C_pump_pump_away();
+    func_801106AC_pump_pump_away();
+    func_80110718_pump_pump_away();
+    func_8011078C_pump_pump_away();
+    func_801107C4_pump_pump_away();
+    func_801107E4_pump_pump_away();
+    func_80110824_pump_pump_away();
+    func_80110868_pump_pump_away();
+    func_80110888_pump_pump_away();
+    func_801108D8_pump_pump_away();
+    func_8011091C_pump_pump_away();
+    func_8011096C_pump_pump_away();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110A78_pump_pump_away);
 
