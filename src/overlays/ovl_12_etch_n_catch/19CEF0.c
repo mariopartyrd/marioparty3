@@ -49,6 +49,17 @@ extern void *D_8010C878_etch_n_catch;
 extern void *D_8010C87C_etch_n_catch[];
 extern void *D_8010C868_etch_n_catch[];
 
+typedef struct EtchWorkB4 {
+    u8 unk00[3];
+    u8 unk03;
+    u8 unk04;
+    u8 unk05[3];
+    f32 unk08;
+    u8 unk0C[0xA8];
+} EtchWorkB4;
+void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
+void func_800E1468_minigame(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801059A0_etch_n_catch);
 
 void func_80105CD0_etch_n_catch(MinigameSetupInfo *info) {
@@ -206,7 +217,19 @@ void func_8010C2F4_etch_n_catch(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010C390_etch_n_catch);
+void func_8010C390_etch_n_catch(omObjData *obj) {
+    EtchWorkB4 *work;
+
+    obj->model[0] = -1;
+    obj->func = NULL;
+    obj->data = work = HuMemAllocTag(0xB4, 0x7918);
+    memset(work, 0, 0xB4);
+    work->unk03 = 1;
+    work->unk04 = 0;
+    work->unk08 = 0.5f;
+    func_800E139C_minigame(obj, 0, -450.0f, -400.0f, -80.0f, 300.0f);
+    func_800E1468_minigame(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010C444_etch_n_catch);
 
