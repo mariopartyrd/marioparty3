@@ -169,7 +169,19 @@ void func_8010B4EC_end_of_the_line(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B588_end_of_the_line);
+void func_8010B588_end_of_the_line(omObjData *obj) {
+    omObjData *parent = (omObjData *)obj->work[0];
+    s32 index = *(u16 *)parent->data;
+
+    if (obj->work[1] == 1) {
+        D_8010C7A0_end_of_the_line[index].x = parent->trans.x;
+        D_8010C7A0_end_of_the_line[index].y = parent->trans.y + 100.0f;
+        D_8010C7A0_end_of_the_line[index].z = parent->trans.z;
+    }
+    D_8010C788_end_of_the_line[index].x = -2200.0f;
+    D_8010C788_end_of_the_line[index].y = -1100.0f;
+    D_8010C788_end_of_the_line[index].z = 700.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B640_end_of_the_line);
 
