@@ -108,6 +108,14 @@ typedef struct PipeCleanersSlot1C {
 } PipeCleanersSlot1C;
 extern PipeCleanersSlot1C D_8010A968_pipe_cleaners[];
 
+typedef struct PipeCleanersFade {
+    s16 unk0;
+    s16 unk2;
+    s32 unk4;
+    f32 unk8;
+} PipeCleanersFade;
+void func_8000BE5C_main(u16, f32, f32);
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -359,7 +367,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801084
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108708_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801088AC_pipe_cleaners);
+void func_801088AC_pipe_cleaners(PipeCleanersFade *p, s32 grow) {
+    if (grow != 0) {
+        if (p->unk8 < 1.0f) {
+            p->unk8 += 0.1;
+            if (p->unk8 >= 1.0f) {
+                p->unk8 = 1.0f;
+            }
+        } else {
+            p->unk8 = 1.0f;
+        }
+    } else if (p->unk8 < 1.0f) {
+        p->unk8 += 0.1;
+        if (p->unk8 >= 1.0f) {
+            p->unk8 = 1.0f;
+        }
+    } else {
+        p->unk8 = 1.0f;
+    }
+    func_8000BE5C_main(p->unk2, p->unk8, p->unk8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108964_pipe_cleaners);
 
