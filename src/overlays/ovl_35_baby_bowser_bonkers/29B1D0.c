@@ -8,7 +8,8 @@ typedef struct UnkBabyBowserBonkers {
 
 extern UnkBabyBowserBonkers *D_8010BCAC_baby_bowser_bonkers;
 
-void func_8010B148_baby_bowser_bonkers(f32, f32, f32);
+f32 func_8010B148_baby_bowser_bonkers(f32, f32, f32);
+f32 func_8010B320_baby_bowser_bonkers(f32 a, f32 b, f32 c);
 
 typedef struct BonkersEntry {
     /* 0x00 */ char unk00[2];
@@ -414,7 +415,85 @@ void func_80109FE8_baby_bowser_bonkers(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010A6D8_baby_bowser_bonkers);
+typedef struct BonkersCamKey {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+} BonkersCamKey; // sizeof 0x24
+extern BonkersCamKey D_8010BCB0_baby_bowser_bonkers[2];
+extern s32 D_8010BCF8_baby_bowser_bonkers;
+extern s32 D_8010BCFC_baby_bowser_bonkers;
+extern s32 D_8010BD00_baby_bowser_bonkers;
+f32 func_8010B308_baby_bowser_bonkers(f32 arg0, f32 arg1, f32 arg2);
+void func_8010AEF0_baby_bowser_bonkers(s32 camIndex);
+
+void func_8010A6D8_baby_bowser_bonkers(void) {
+    f32 t;
+
+    if (D_8010BCFC_baby_bowser_bonkers <= 0) {
+        func_8010AEF0_baby_bowser_bonkers(0);
+        D_8010BD00_baby_bowser_bonkers = 0;
+        return;
+    }
+    if (D_8010BCF8_baby_bowser_bonkers == 0) {
+        Center.x = D_8010BCB0_baby_bowser_bonkers[0].center.x;
+        Center.y = D_8010BCB0_baby_bowser_bonkers[0].center.y;
+        Center.z = D_8010BCB0_baby_bowser_bonkers[0].center.z;
+        CRot.x = D_8010BCB0_baby_bowser_bonkers[0].rot.x;
+        CRot.y = D_8010BCB0_baby_bowser_bonkers[0].rot.y;
+        CRot.z = D_8010BCB0_baby_bowser_bonkers[0].rot.z;
+        CZoom = D_8010BCB0_baby_bowser_bonkers[0].zoom;
+        if (CRot.x >= 360.0) {
+            CRot.x -= 360.0;
+        } else if (CRot.x < 0.0) {
+            CRot.x += 360.0;
+        }
+        if (CRot.y >= 360.0) {
+            CRot.y -= 360.0;
+        } else if (CRot.y < 0.0) {
+            CRot.y += 360.0;
+        }
+        if (CRot.z >= 360.0) {
+            CRot.z -= 360.0;
+        } else if (CRot.z < 0.0) {
+            CRot.z += 360.0;
+        }
+        D_8010BCFC_baby_bowser_bonkers = 0;
+    } else {
+        t = (f32)D_8010BCF8_baby_bowser_bonkers / (f32)D_8010BCFC_baby_bowser_bonkers;
+        Center.x = func_8010B308_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].center.x, D_8010BCB0_baby_bowser_bonkers[1].center.x);
+        Center.y = func_8010B308_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].center.y, D_8010BCB0_baby_bowser_bonkers[1].center.y);
+        Center.z = func_8010B308_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].center.z, D_8010BCB0_baby_bowser_bonkers[1].center.z);
+        CRot.x = func_8010B320_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].rot.x, D_8010BCB0_baby_bowser_bonkers[1].rot.x);
+        CRot.y = func_8010B320_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].rot.y, D_8010BCB0_baby_bowser_bonkers[1].rot.y);
+        CRot.z = func_8010B320_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].rot.z, D_8010BCB0_baby_bowser_bonkers[1].rot.z);
+        CZoom = func_8010B308_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].zoom, D_8010BCB0_baby_bowser_bonkers[1].zoom);
+        if (CRot.x >= 360.0) {
+            CRot.x -= 360.0;
+        } else if (CRot.x < 0.0) {
+            CRot.x += 360.0;
+        }
+        if (CRot.y >= 360.0) {
+            CRot.y -= 360.0;
+        } else if (CRot.y < 0.0) {
+            CRot.y += 360.0;
+        }
+        if (CRot.z >= 360.0) {
+            CRot.z -= 360.0;
+        } else if (CRot.z < 0.0) {
+            CRot.z += 360.0;
+        }
+        if (D_8010BCF8_baby_bowser_bonkers > 0) {
+            D_8010BCF8_baby_bowser_bonkers--;
+        } else {
+            D_8010BCF8_baby_bowser_bonkers++;
+        }
+    }
+    D_8010BD00_baby_bowser_bonkers = 1;
+    func_8010AEF0_baby_bowser_bonkers(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010AB14_baby_bowser_bonkers);
 
@@ -464,8 +543,8 @@ f32 func_8010B308_baby_bowser_bonkers(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
 }
 
-void func_8010B320_baby_bowser_bonkers(f32 a, f32 b, f32 c) {
-    func_8010B148_baby_bowser_bonkers(c, b, __builtin_fabsf(func_8010B044_baby_bowser_bonkers(c, b) * a));
+f32 func_8010B320_baby_bowser_bonkers(f32 a, f32 b, f32 c) {
+    return func_8010B148_baby_bowser_bonkers(c, b, __builtin_fabsf(func_8010B044_baby_bowser_bonkers(c, b) * a));
 }
 
 void func_8010B380_baby_bowser_bonkers(omObjData *arg0, u32 color) {
