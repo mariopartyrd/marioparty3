@@ -149,7 +149,18 @@ void func_80105F8C_opboard(s32 arg0, s32 arg1) {
     HuMemMemoryFreePerm(temp_v0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80106014_opboard);
+void func_80106014_opboard(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 3; i > 0; i--) {
+        for (j = 0; j < i; j++) {
+            if (GwPlayer[j].turn > GwPlayer[j + 1].turn) {
+                func_80105F8C_opboard(j, j + 1);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801060A8_opboard);
 
