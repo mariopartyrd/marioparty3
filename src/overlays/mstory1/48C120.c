@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern s16 D_80115A10_mstory1;
 void func_801081E0_mstory1(void);
 void func_80109140_mstory1(void);
@@ -539,7 +540,85 @@ s32 func_8010726C_mstory1(s16 model) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80107318_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_801074C0_mstory1);
+typedef struct PathSeg {
+    f32 start;
+    f32 end;
+} PathSeg;
+typedef struct PathInfo {
+    s16 count;
+    s16 flags;
+    s32 unk4;
+    Vec *pts;
+    PathSeg *segs;
+} PathInfo;
+PathInfo *func_801074C0_mstory1(Vec *pts, s16 flags) {
+    PathInfo *info;
+    Vec *a;
+    Vec *b;
+    PathSeg *seg;
+    f32 total;
+    f32 dist;
+    f32 len;
+    f32 end;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s16 count;
+    s16 i;
+
+    info = HuMemAllocTag(sizeof(PathInfo), 0x7918);
+    info->flags = flags;
+    info->pts = pts;
+    a = pts;
+    b = pts + 1;
+    total = 0.0f;
+    count = 0;
+    while (b->x != 9999.0f || b->y != 9999.0f || b->z != 9999.0f) {
+        dx = b->x - a->x;
+        dy = b->y - a->y;
+        dz = b->z - a->z;
+        total += HuSqrtf(dx * dx + dy * dy + dz * dz);
+        count++;
+        b++;
+        a++;
+    }
+    if (flags & 1) {
+        dx = pts->x - a->x;
+        dy = pts->y - a->y;
+        dz = pts->z - a->z;
+        total += HuSqrtf(dx * dx + dy * dy + dz * dz);
+    }
+    count = count + 1;
+    info->count = count;
+    seg = HuMemAllocTag(count * sizeof(PathSeg), 0x7918);
+    info->segs = seg;
+    a = pts;
+    b = pts + 1;
+    dist = 0.0f;
+    i = 0;
+    while (i < count) {
+        dx = b->x - a->x;
+        dy = b->y - a->y;
+        dz = b->z - a->z;
+        if ((flags & 1) && i == count - 1) {
+            dx = pts->x - a->x;
+            dy = pts->y - a->y;
+            dz = pts->z - a->z;
+        }
+        len = HuSqrtf(dx * dx + dy * dy + dz * dz);
+        seg->start = dist / total;
+        seg->end = end = (dist + len) / total;
+        if (end > 1.0f) {
+            seg->end = 1.0001f;
+        }
+        dist += len;
+        i++;
+        a++;
+        b++;
+        seg++;
+    }
+    return info;
+}
 
 void func_801077C4_mstory1(SplinePath *sp, f32 t, Vec *out) {
     f32 p[4];
