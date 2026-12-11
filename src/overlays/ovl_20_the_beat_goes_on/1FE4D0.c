@@ -81,6 +81,17 @@ typedef struct BeatSlot {
 extern BeatSlot D_8010C4A0_the_beat_goes_on[];
 s16 func_80108198_the_beat_goes_on(s32);
 
+typedef struct BeatInputWork {
+    char pad0[0x18];
+    u8 busy;
+    char pad19;
+    u8 held[0x10];
+    u8 up[0x10];
+    u8 left[0x10];
+    u8 right[0x10];
+} BeatInputWork;
+extern s8 D_8010C4E8_the_beat_goes_on;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801059A0_the_beat_goes_on);
 
 void func_80105C68_the_beat_goes_on(BeatGoesOnPlayer *player) {
@@ -208,7 +219,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010A5FC_the_beat_goes_on);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010A88C_the_beat_goes_on);
+void func_8010A88C_the_beat_goes_on(s16 button) {
+    BeatInputWork *work = D_8010C4E4_the_beat_goes_on->data;
+
+    if ((u16)button == 0x8000) {
+        work->up[D_8010C4E9_the_beat_goes_on] = 1;
+    } else if ((u16)button == 0x4000) {
+        work->left[D_8010C4E9_the_beat_goes_on] = 1;
+    } else if ((u16)button == 0x2000) {
+        work->right[D_8010C4E9_the_beat_goes_on] = 1;
+    }
+    if (D_8010C4E9_the_beat_goes_on == D_8010C4E8_the_beat_goes_on) {
+        work->busy = 0;
+        D_8010C4A0_the_beat_goes_on[D_8010C4E9_the_beat_goes_on].id = button;
+        return;
+    }
+    work->held[D_8010C4E9_the_beat_goes_on] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010A94C_the_beat_goes_on);
 
