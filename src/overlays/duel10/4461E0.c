@@ -163,6 +163,10 @@ void func_8010F258_duel10(void);
 extern Process *D_80114A5C_duel10;
 extern f32 D_80114CE0_duel10;
 
+void func_8010F864_duel10(void);
+extern Process *D_80114A64_duel10;
+extern f32 D_80114CE8_duel10;
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -660,7 +664,21 @@ void func_8010F7B4_duel10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F864_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F9E0_duel10);
+void func_8010F9E0_duel10(Vec *pos) {
+    Process *proc;
+    s32 *data;
+
+    D_80114CE8_duel10 = 10.0f;
+    proc = omAddPrcObj(func_8010F864_duel10, 10, 0, 0x40);
+    D_80114A64_duel10 = proc;
+    data = HuMemMemoryAlloc(proc->heap, 0x10);
+    proc->user_data = data;
+    if (pos->x <= D_80114CE4_duel10->coords.x) {
+        *data = 180;
+    } else {
+        *data = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010FA80_duel10);
 
