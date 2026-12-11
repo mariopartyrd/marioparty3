@@ -75,6 +75,15 @@ typedef struct ParasolBlinkS {
     s32 timer;
 } ParasolBlinkS;
 
+typedef struct ParasolWork5C {
+    char pad0[0x10];
+    s8 unk10;
+    char pad11[3];
+    s32 flags;
+    char pad18[0x30];
+    s32 unk48;
+} ParasolWork5C;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -91,7 +100,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80106788_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010687C_parasol_plummet);
+void func_8010687C_parasol_plummet(omObjData *obj) {
+    ParasolWork5C *work = obj->data;
+
+    if (!(work->flags & 0x20)) {
+        func_8001C5B4_main(obj->model[0], obj->motion[2]);
+        func_8001C814_main(obj->model[0], 2, 2);
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[9]].unk02, 0, 10, 2);
+        work->unk10 = 0;
+        work->unk48 = 0;
+        work->flags = (work->flags | 4) & ~8;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010693C_parasol_plummet);
 
