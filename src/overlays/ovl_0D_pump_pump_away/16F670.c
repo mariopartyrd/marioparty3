@@ -240,6 +240,9 @@ typedef struct PumpFade {
 
 void func_80107964_pump_pump_away(omObjData *);
 
+void func_8010D6F4_pump_pump_away(omObjData *);
+void func_8010D95C_pump_pump_away(omObjData *);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -703,7 +706,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010D95C_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010DC68_pump_pump_away);
+void func_8010DC68_pump_pump_away(omObjData *obj) {
+    s32 index = obj->work[0];
+    PumpPumpAwaySlot *slot = &D_80113418_pump_pump_away[index];
+
+    if (slot->unk_00 != -1) {
+        if (index == 0) {
+            func_8010D6F4_pump_pump_away(obj);
+        } else {
+            func_8010D95C_pump_pump_away(obj);
+        }
+        if (D_80113530_pump_pump_away >= 2 && slot->unk_00 < 10) {
+            func_8001C258_main(obj->model[0], 4, 4);
+            func_8001C258_main(obj->model[1], 4, 4);
+            slot->unk_00 = 10;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010DD24_pump_pump_away);
 
