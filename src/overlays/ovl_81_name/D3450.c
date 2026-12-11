@@ -209,7 +209,14 @@ Process *func_800EBC60_name_81(Vec *arg0, Vec *arg1, Vec *arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBD1C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBDDC_name_81);
+void func_800EBDDC_name_81(s16 player, s32 arg1, s16 space) {
+    Vec dir;
+    GW_PLAYER *p = MBDGetPlayerStruct(player);
+
+    HuVecSubtract(&dir, (Vec *)((u8 *)MBDMasuGet(space) + 8), &p->player_obj->coords);
+    func_800D7828_name_81(&dir);
+    func_800EBC60_name_81(&p->player_obj->rot, &dir, &p->player_obj->rot, arg1);
+}
 
 void func_800EBE60_name_81(omObjData *obj) {
     UnkProcess *temp_s0 = HuPrcCurrentGet()->user_data;
