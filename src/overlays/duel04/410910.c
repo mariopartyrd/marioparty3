@@ -198,6 +198,10 @@ typedef struct {
 extern S16Tbl12 D_8011AFAC_duel04;
 GW_PLAYER *MBDGetPlayerStruct(s32);
 
+void func_8010DDFC_duel04(void);
+extern Process *D_80119CD4_duel04;
+extern f32 D_8011B50C_duel04;
+
 void func_801059D0_duel04(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -543,7 +547,21 @@ void func_8010DD4C_duel04(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010DDFC_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010DF78_duel04);
+void func_8010DF78_duel04(Vec *pos) {
+    Process *proc;
+    s32 *data;
+
+    D_8011B50C_duel04 = 10.0f;
+    proc = omAddPrcObj(func_8010DDFC_duel04, 10, 0, 0x40);
+    D_80119CD4_duel04 = proc;
+    data = HuMemMemoryAlloc(proc->heap, 0x10);
+    proc->user_data = data;
+    if (pos->x <= D_8011B508_duel04->coords.x) {
+        *data = 180;
+    } else {
+        *data = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010E018_duel04);
 
