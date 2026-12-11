@@ -74,6 +74,13 @@ void func_80033354_main(s16);
 extern void *D_8010AA78_slapdown[];
 extern s16 D_8010AA38_slapdown[];
 
+void func_8010924C_slapdown(omObjData *);
+typedef struct SlapdownObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} SlapdownObjSlot84; // sizeof 0x84
+extern SlapdownObjSlot84 D_8010B26C_slapdown[];
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -263,7 +270,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108FE4_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010924C_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109640_slapdown);
+void func_80109640_slapdown(void) {
+    s16 i;
+    SlapdownObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010B26C_slapdown[i];
+        obj = omAddObj(0x12C, 1, 0, -1, func_8010924C_slapdown);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801096E4_slapdown);
 
