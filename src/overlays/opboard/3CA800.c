@@ -63,6 +63,22 @@ typedef struct OpboardBobTarget {
 } OpboardBobTarget;
 extern OpboardBobTarget *D_80108F1C_opboard;
 
+typedef struct OpBobPos {
+    char unk00[0x10];
+    f32 y;
+} OpBobPos;
+typedef struct OpBobEnt {
+    char unk00[0x24];
+    OpBobPos *pos;
+} OpBobEnt;
+typedef struct OpBobWave {
+    char unk00[0x24];
+    f32 angle;
+    f32 speed;
+    f32 base;
+} OpBobWave;
+extern OpBobEnt *D_80109068_opboard[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801059A0_opboard);
 
 s16 func_80105AE0_opboard(s32 arg0, s32 arg1) {
@@ -166,7 +182,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801060A8_opboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801061FC_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801062CC_opboard);
+void func_801062CC_opboard(OpBobWave *wave) {
+    s32 i;
+
+    ((f32 *)D_80108F1C_opboard)[4] = sindf(wave->angle) * 5.0f + wave->base;
+    for (i = 0; i < 4; i++) {
+        D_80109068_opboard[i]->pos->y = ((f32 *)D_80108F1C_opboard)[4];
+    }
+    wave->angle += wave->speed;
+    if (wave->angle >= 360.0f) {
+        wave->angle -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80106388_opboard);
 
