@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_80112834_mstory3(s32);
 extern Vec D_80115A7C_mstory3;
 extern Vec D_80115A88_mstory3;
@@ -996,7 +997,26 @@ void func_80111E2C_mstory3(s32 arg0) {
     func_80107674_mstory3(arg0, D_80115CD8_mstory3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80111E4C_mstory3);
+extern Vec D_80115A1C_mstory3;
+extern Vec D_80115A28_mstory3;
+extern s16 D_80115D92_mstory3;
+void func_80111F3C_mstory3(s32);
+void func_80111E4C_mstory3(omObjData *obj) {
+    if (CAST(3).flags == 1) {
+        func_80106CF0_mstory3(obj->model[1], D_80115D8E_mstory3, D_80115D90_mstory3);
+        func_80107070_mstory3(obj, &D_80115A1C_mstory3, 10);
+        CAST(3).flags = 2;
+        CAST(3).func = func_8010D774_mstory3;
+    } else if (CAST(3).flags == 2) {
+        func_80106CF0_mstory3(obj->model[1], D_80115D8E_mstory3, D_80115D92_mstory3);
+        func_80107070_mstory3(obj, &D_80115A28_mstory3, 10);
+        CAST(3).flags = 3;
+        CAST(3).func = (void *)func_80111F3C_mstory3;
+    } else if (CAST(3).flags == 3) {
+        func_80107070_mstory3(obj, &D_80115A1C_mstory3, 10);
+        CAST(3).func = (void *)func_80111F3C_mstory3;
+    }
+}
 
 void func_80111F3C_mstory3(s32 arg0) {
     func_80107674_mstory3(arg0, D_80115CD8_mstory3);
