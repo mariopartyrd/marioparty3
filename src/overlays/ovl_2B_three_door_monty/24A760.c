@@ -83,6 +83,8 @@ void func_8010C390_three_door_monty(omObjData *obj);
 void func_8010CA48_three_door_monty(void);
 void func_80105A74_three_door_monty(void);
 
+f32 func_801059BC_three_door_monty(f32, f32);
+
 void func_801059A0_three_door_monty(void) {
     func_8010CBBC_three_door_monty();
 }
@@ -148,7 +150,19 @@ void func_80105B3C_three_door_monty(s32 arg0) {
     D_800D20A1_main[GwPlayer[arg0].pad] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80105BB4_three_door_monty);
+void func_80105BB4_three_door_monty(f32 x0, f32 z0, f32 x1, f32 z1) {
+    f32 zoom;
+    f32 rot;
+    f32 dx;
+    f32 dz;
+
+    dx = fabs(x0 - x1) * 5.0;
+    dz = fabs(z0 - z1) * 5.0;
+    zoom = sqrtf(dx * dx + dz * dz);
+    rot = func_801059BC_three_door_monty(atan2df(dx, dz), 0.0f);
+    osSyncPrintf("Zoom = %f\n", zoom);
+    osSyncPrintf("Rot  = %f\n", 360.0f - rot);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80105CBC_three_door_monty);
 
