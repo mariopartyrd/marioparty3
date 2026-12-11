@@ -1491,7 +1491,62 @@ void func_8010A5AC_mstory4(void) {
 void func_8010A764_mstory4(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010A76C_mstory4);
+typedef struct MsObjSlot {
+    omObjData *obj;
+    void (*func)();
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+} MsObjSlot;
+extern Vec D_80111B04_mstory4[];
+extern Vec D_80111B34_mstory4[];
+void func_8010A76C_mstory4(omObjData *obj) {
+    Vec pos;
+    SplinePath *path[2];
+    f32 t;
+    f32 rot;
+    omObjData *bank;
+    s32 i;
+
+    path[0] = (SplinePath *)func_801075B0_mstory4(D_80111B04_mstory4, 0);
+    path[1] = (SplinePath *)func_801075B0_mstory4(D_80111B34_mstory4, 0);
+    func_8001C258_main(obj->model[1], 4, 0);
+    func_8001C258_main(D_8011228E_mstory4, 4, 0);
+    func_800138EC_main(D_8011228E_mstory4, 1, 1);
+    HuAudFXPlay(0x215);
+    for (i = 0; i < 50; i++) {
+        t = i * 0.02f;
+        func_801078B4_mstory4(path[0], t * t, &pos);
+        Hu3DModelPosSet(obj->model[1], pos.x, pos.y, pos.z);
+        func_8000CFA4_main(D_8011228E_mstory4, pos.x, pos.y - 40.0f, pos.z);
+        HuPrcVSleep();
+    }
+    HuPrcSleep(40);
+    bank = D_80112208_mstory4.obj;
+    func_8001C624_main(bank->model[1], HmfModelData[bank->motion[3]].unk02, 0, 10, 0);
+    HuPrcSleep(20);
+    ((MsObjSlot *)&D_80112208_mstory4)[1].unk8 |= 2;
+    HuAudFXPlay(0x218);
+    func_8001C624_main(bank->model[1], HmfModelData[bank->motion[0]].unk02, 0, 10, 2);
+    rot = 0.0f;
+    for (i = 0; i < 120; i++) {
+        t = i * (1.0f / 120.0f);
+        func_801078B4_mstory4(path[1], t * t, &pos);
+        rot -= 24.0f;
+        Hu3DModelPosSet(obj->model[1], pos.x, pos.y, pos.z);
+        Hu3DModelRotSet(obj->model[1], 0.0f, rot, 0.0f);
+        func_8000CFA4_main(D_8011228E_mstory4, pos.x, pos.y - 40.0f, pos.z);
+        HuPrcVSleep();
+    }
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(D_8011228E_mstory4, 4, 4);
+    HuAudFXPlay(0x21A);
+    func_8010815C_mstory4((UnkBufferHeader *)path[0]);
+    func_8010815C_mstory4((UnkBufferHeader *)path[1]);
+    D_80112220_mstory4.unk8 = 1;
+    D_80112220_mstory4.func = func_80108280_mstory4;
+}
 
 void func_8010AA88_mstory4(omObjData *arg0, omObjData *arg1) {
     s16 models[2];
