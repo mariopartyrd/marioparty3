@@ -141,7 +141,22 @@ void func_80105F50_mgresultbattle(void) {
     func_8001AC8C_main(0, func_80105F78_mgresultbattle, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80105F78_mgresultbattle);
+void func_80105F78_mgresultbattle(Gfx **gfxp, s32 arg1, s32 arg2) {
+    Gfx *gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, 20, 2, 0x0);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, 19, 1, 0x0);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 127);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_L, 3, 29, 0x5041C8);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFDF6FB);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, 14, 2, 0x0);
+    gDPSetFillColor(gfx++, 0x10001);
+    gDPFillRectangle(gfx++, 0, 0, 319, 239);
+    *gfxp = gfx;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_801060A4_mgresultbattle);
 
