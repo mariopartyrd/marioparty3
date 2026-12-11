@@ -22,6 +22,8 @@ void func_80108880_awful_tower(omObjData *, s32, s32, s32, f32, f32, s32);
 void func_80108E8C_awful_tower(omObjData *);
 extern s8 *D_8010D308_awful_tower;
 
+extern s8 *D_8010D30C_awful_tower;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_801059A0_awful_tower);
 
 void func_8010600C_awful_tower(void) {
@@ -99,7 +101,14 @@ void func_80108CCC_awful_tower(omObjData *obj) {
     obj->func = func_80108E8C_awful_tower;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80108D3C_awful_tower);
+void func_80108D3C_awful_tower(omObjData *obj) {
+    s32 chr = *D_8010D30C_awful_tower;
+    s32 motion = D_800A178C_main[chr][1];
+    s32 model = D_800A178C_main[chr][0];
+
+    func_80108880_awful_tower(obj, model, motion, 1, 0.0f, 0.0f, 0);
+    obj->func = func_80108E8C_awful_tower;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80108DAC_awful_tower);
 
