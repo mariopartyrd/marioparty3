@@ -58,6 +58,9 @@ typedef struct UnkMBGuideData {
 } UnkMBGuideData; // sizeof 0x0C
 void MBGuidePosSet(UnkMBGuideData *arg0, s16 arg1, s16 arg2);
 
+void MBMotionSet(Object *, s32, s32);
+u16 MBMotionCheck(Object *);
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -255,7 +258,18 @@ void func_80107028_w10(W10WindowArgs *args, s32 mesNo) {
     func_8005F904_main();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801070B8_w10);
+void func_801070B8_w10(Object **objp) {
+    Object *obj = *objp;
+
+    obj->velocity.y = 4.0f;
+    obj->velocity.z = -0.6f;
+    MBMotionSet(*objp, 0, 0);
+    HuPrcSleep(3);
+    while (!MBMotionCheck(*objp)) {
+        HuPrcVSleep();
+    }
+    MBMotionSet(*objp, -1, 2);
+}
 
 void func_8010714C_w10(UnkMBGuideData *arg0, s16 arg1) {
     s32 i;
