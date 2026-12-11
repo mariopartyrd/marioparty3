@@ -50,6 +50,10 @@ extern f32 D_8010BBA4_swinging_with_sharks;
 void func_8001E888_main(s16, s32, f32, s32, s32, char *, s32);
 extern u8 D_800D6A90_main;
 
+extern s16 D_8010B93C_swinging_with_sharks;
+extern s16 D_8010BAF8_swinging_with_sharks[];
+extern u16 D_8010BB20_swinging_with_sharks[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801059A0_swinging_with_sharks);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B770_swinging_with_sharks);
@@ -189,7 +193,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_8010A260_swinging_with_sharks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_8010A41C_swinging_with_sharks);
+void func_8010A41C_swinging_with_sharks(void) {
+    s16 *id = &D_8010B93C_swinging_with_sharks;
+    s16 i;
+
+    func_8001FA68_main(*id);
+    func_8001C514_main(*id);
+    for (i = 0; i < 20; i++) {
+        D_8010BB20_swinging_with_sharks[i] = func_8000B108_main(0xB0031, 0xA8C);
+        D_8010BAF8_swinging_with_sharks[i] = 90;
+        func_8001FA68_main(D_8010BB20_swinging_with_sharks[i]);
+        func_8001C514_main(D_8010BB20_swinging_with_sharks[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_8010A4DC_swinging_with_sharks);
 
