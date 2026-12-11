@@ -308,7 +308,31 @@ HuSprite_Unk84_Unk00_Struct *func_8010B3D4_fowl_play(s16 sprite, s16 index) {
     return &func_80055194_main(sprite)->unk00[index];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010B41C_fowl_play);
+void func_8010B41C_fowl_play(u16 count) {
+    MgEntityWork *work;
+    s16 i;
+
+    D_8010F350_fowl_play = count;
+    D_8010F32C_fowl_play = HuMemAlloc(count * sizeof(MgEntityWork));
+    for (i = 0; i < 6; i++) {
+        D_8010F330_fowl_play[i] = NULL;
+    }
+    for (i = 0; i < D_8010F350_fowl_play; i++) {
+        work = &D_8010F32C_fowl_play[i];
+        work->unk_08 = NULL;
+        work->unk_14 = 0;
+        work->unk_28 = 0;
+        work->unk_20 = 0x100;
+        work->unk_1D = work->unk_1E = work->unk_1F = 0xFF;
+        work->unk_24 = work->unk_2C = 0;
+        work->unk_30 = 1.0f;
+        work->unk_1B = work->unk_1C = 0;
+        work->unk_34 = work->unk_38 = work->unk_3C = 0.0f;
+        work->unk_40.x = work->unk_40.y = work->unk_40.z = 0.0f;
+        work->unk_4C.x = work->unk_4C.y = work->unk_4C.z = 1.0f;
+        work->unk_58.x = work->unk_58.y = work->unk_58.z = 0.0f;
+    }
+}
 
 void func_8010B564_fowl_play(Gfx **gdl, FowlImg *img, u8 fmt, u8 siz, u16 lines, u16 uls, u16 ult, u16 lrs, u16 lrt, u16 cms, u16 cmt, u16 masks, u16 maskt, s32 mode) {
     Gfx *gfx = *gdl;
