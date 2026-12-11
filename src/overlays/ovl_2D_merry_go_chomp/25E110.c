@@ -241,7 +241,15 @@ void func_8010ADE8_merry_go_chomp(void) {
 void func_8010AE24_merry_go_chomp(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010AE2C_merry_go_chomp);
+void func_8010AE2C_merry_go_chomp(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x4E0003, 0x2B9);
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C92C_main(obj->model[0], 0.0f);
+    obj->scale.x = obj->scale.y = obj->scale.z = 2.5f;
+    obj->rot.y = 270.0f;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = (omObjFunc)func_8010AE24_merry_go_chomp;
+}
 
 void func_8010AECC_merry_go_chomp(void) {
     D_8010D478_merry_go_chomp = omAddObj(1000, 1, 1, -1, func_8010AE2C_merry_go_chomp);
