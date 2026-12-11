@@ -39,6 +39,9 @@ typedef struct MessyMemoryObjSlot84 {
 } MessyMemoryObjSlot84; // sizeof 0x84
 extern MessyMemoryObjSlot84 D_801134E8_messy_memory[];
 
+void func_8010F3DC_messy_memory(omObjData *);
+extern MessyMemoryObjSlot84 D_80113884_messy_memory[];
+
 void func_801059A0_messy_memory(void) {
     func_80110EC4_messy_memory();
 }
@@ -213,7 +216,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F19
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F3DC_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F644_messy_memory);
+void func_8010F644_messy_memory(void) {
+    s16 i;
+    MessyMemoryObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_80113884_messy_memory[i];
+        obj = omAddObj(0x1D6, 1, 3, -1, func_8010F3DC_messy_memory);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F6E8_messy_memory);
 
