@@ -57,7 +57,17 @@ extern OptionObjCtl D_801147E0_option;
 extern s16 D_80114EF0_option[];
 extern s16 D_80115A70_option;
 extern u16 D_80115A72_option;
-extern omObjData *D_80114728_option;
+typedef struct OptionCamMove {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ Vec pos;
+    /* 0x10 */ Vec target;
+    /* 0x1C */ Vec pos2;
+    /* 0x28 */ Vec target2;
+    /* 0x34 */ s32 time;
+    /* 0x38 */ s32 duration;
+} OptionCamMove;
+
+extern OptionCamMove D_80114728_option;
 
 typedef struct UnkOption0C {
     /* 0x00 */ s16 unk_00;
@@ -342,13 +352,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80106508_option);
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80106998_option);
 
 void func_80106B78_option(void) {
-    if (D_80114728_option != NULL) {
-        omDelObj(D_80114728_option);
+    if (D_80114728_option.obj != NULL) {
+        omDelObj(D_80114728_option.obj);
     }
-    D_80114728_option = NULL;
+    D_80114728_option.obj = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80106BAC_option);
+void func_80106998_option(omObjData *);
+
+#define OPT_MOVE (&D_80114728_option)
+
+omObjData *func_80106BAC_option(Vec *pos, Vec *target, s32 time) {
+    omObjData *obj;
+    OptionCamMove *m;
+
+    func_80106B78_option();
+    obj = omAddObj(6, 0, 0, -1, func_80106998_option);
+    obj->work[0] = 0;
+    obj->work[1] = 0;
+    D_80114728_option.obj = obj;
+    D_80114728_option.time = 0;
+    D_80114728_option.duration = time;
+    m = OPT_MOVE;
+    HuVecCopy3F(&m->target, (Vec *)((u8 *)m - 0x28));
+    HuVecCopy3F(&m->pos, (Vec *)((u8 *)m - 0x34));
+    HuVecCopyXYZ(&m->target2, target->x, target->y, target->z);
+    HuVecCopyXYZ(&m->pos2, pos->x, pos->y, pos->z);
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80106C7C_option);
 
