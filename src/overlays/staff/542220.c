@@ -106,7 +106,60 @@ void func_8010DF34_staff(void);
 
 extern Vec D_80110FA0_staff[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
+extern s16 D_80111512_staff;
+extern u16 D_80111514_staff;
+extern s16 D_80111530_staff;
+extern s16 D_8011154C_staff;
+extern s16 D_8011155C_staff;
+extern Vec D_80111550_staff;
+void func_80105BD4_staff(omObjData *);
+void func_80106720_staff(void);
+void func_80106C50_staff(void);
+void func_80106E20_staff(void);
+
+void func_801059A0_staff(void) {
+    Hu3DCamInit(1);
+    Hu3DAnimInit(1);
+    func_800142A0_main(25);
+    omInitObjMan(51, 25);
+    func_8005A6B0_main();
+    func_8004A208_main();
+    D_800CD280_main = 0;
+    D_80111564_staff = 80.0f;
+    D_80111560_staff = 6000.0f;
+    D_80110534_staff = 58.0f;
+    Hu3DCamSetPerspective(0, 58.0f, 80.0f, 6000.0f);
+    D_80111550_staff.x = 0.0f;
+    D_80111550_staff.y = 0.0f;
+    D_80111550_staff.z = 0.0f;
+    CRot.x = 0.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    func_8010615C_staff();
+    omAddObj(10000, 0, 0, -1, func_80105BD4_staff);
+    HmfLightMaxSet(3);
+    HmfLightColorSet(2, 0, 0, 0);
+    HmfLightDirSet(2, 0.0f, 0.0f, 100.0f);
+    HmfLightColorSet(3, 0xF0, 0xF0, 0xF0);
+    HmfLightDirSet(3, 0.0f, 100.0f, 0.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    func_8001F38C_main(0, 0, 0);
+    omPrcSetStatBit(omAddPrcObj(func_80106720_staff, 0x1100, 0x400, 0), 0xA0);
+    D_8011155C_staff = 0;
+    func_80106C50_staff();
+    D_80111514_staff = 0;
+    D_80111512_staff = 0;
+    if (omovlevtno >= 0 && omovlevtno < 6) {
+        D_80111514_staff = omovlevtno;
+    } else if (omovlevtno >= 6) {
+        D_80111514_staff = GwStory.unk1;
+        D_80111512_staff = 1;
+    }
+    omAddPrcObj(func_80106E20_staff, 0x3F00, 0x1000, 0);
+    WipeColorSet(0, 0, 0);
+    D_80111530_staff = 11;
+    D_8011154C_staff = 20;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
 
