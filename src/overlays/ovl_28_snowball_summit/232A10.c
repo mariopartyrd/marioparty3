@@ -175,7 +175,35 @@ void func_80105B9C_snowball_summit(s32 arg0) {
     D_800D20A1_main[GwPlayer[arg0].pad] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105C14_snowball_summit);
+f32 func_80105C14_snowball_summit(f32 x) {
+    s32 region;
+    s32 n;
+    f32 t;
+
+    if (x > 1.0f) {
+        region = 1;
+        x = 1.0f / x;
+    } else if (x < -1.0f) {
+        region = -1;
+        x = 1.0f / x;
+    } else {
+        region = 0;
+    }
+    t = 0.0f;
+    for (n = 6; n > 0; n--) {
+        t = n * n * x * x / (n * 2 + 1 + t);
+    }
+    if (t != -1.0f) {
+        if (region > 0) {
+            return 1.5707963267948966 - x / (t + 1.0f);
+        }
+        if (region < 0) {
+            return -1.5707963267948966 - x / (t + 1.0f);
+        }
+        return x / (t + 1.0f);
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105D64_snowball_summit);
 
