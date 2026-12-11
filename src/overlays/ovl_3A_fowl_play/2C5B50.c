@@ -1478,7 +1478,64 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D81C_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D970_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010DC24_fowl_play);
+typedef struct FowlPlayDrawCam {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec at;
+    /* 0x28 */ Vec up;
+} FowlPlayDrawCam;
+
+typedef struct FowlPlayDrawNode {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ struct FowlPlayDrawNode *next;
+} FowlPlayDrawNode;
+
+extern FowlPlayDrawNode *D_8010F370_fowl_play;
+extern FowlPlayDrawNode *D_8010F3D8_fowl_play;
+void func_80079480_main(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_8010AAB8_fowl_play(Vec *, f32 *);
+void func_8010D81C_fowl_play(void);
+void func_8010D970_fowl_play(FowlPlayDrawCam *, void *);
+Gfx *func_8010DE4C_fowl_play(Gfx *, FowlPlayDrawNode *, void *, f32 *);
+void func_8010E544_fowl_play(void);
+extern s8 HmfPauseF;
+
+void func_8010DC24_fowl_play(Gfx **gfxp, s32 arg1, FowlPlayDrawCam *cam) {
+    u8 pad0[0x80];
+    u8 mtx[0x140];
+    f32 dirn[4];
+    Vec dir;
+    u8 pad[0x840];
+    Gfx *gfx;
+    FowlPlayDrawNode *node;
+
+    gfx = *gfxp;
+    func_80079480_main(mtx, cam->pos.x, cam->pos.y, cam->pos.z, cam->at.x, cam->at.y, cam->at.z, cam->up.x, cam->up.y, cam->up.z);
+    dir.x = cam->at.x - cam->pos.x;
+    dir.y = cam->at.y - cam->pos.y;
+    dir.z = cam->at.z - cam->pos.z;
+    func_8010AAB8_fowl_play(&dir, dirn);
+    func_8010D81C_fowl_play();
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_2CYCLE);
+    gDPSetTexturePersp(gfx++, G_TP_PERSP);
+    gSPTexture(gfx++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gSPClearGeometryMode(gfx++, 0x060600);
+    gSPSetGeometryMode(gfx++, 0x280004);
+    gDPSetAlphaDither(gfx++, G_AD_PATTERN);
+    func_8010D970_fowl_play(cam, mtx);
+    for (node = D_8010F370_fowl_play; node != NULL; node = node->next) {
+        gfx = func_8010DE4C_fowl_play(gfx, node, mtx, dirn);
+    }
+    for (node = D_8010F3D8_fowl_play; node != NULL; node = node->next) {
+        gfx = func_8010DE4C_fowl_play(gfx, node, mtx, dirn);
+    }
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    *gfxp = gfx;
+    if (!HmfPauseF) {
+        func_8010E544_fowl_play();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010DE4C_fowl_play);
 
