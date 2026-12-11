@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct SpotSwimSlot {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 index;
@@ -285,7 +286,45 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109C1C_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109E08_spotlight_swim);
+void func_80109C1C_spotlight_swim(omObjData *);
+extern SpotSwimSlot D_8010D60C_spotlight_swim[];
+extern u8 D_8010D320_spotlight_swim[];
+extern u8 D_8010D340_spotlight_swim[];
+
+void func_80109E08_spotlight_swim(void) {
+    u16 type = 0;
+    s32 j = 0;
+    s16 i;
+    SpotSwimSlot *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group != 0) {
+            switch (i) {
+                case 0:
+                    type = 0;
+                    break;
+                case 1:
+                    type = 1;
+                    break;
+                case 2:
+                    type = 2;
+                    break;
+                case 3:
+                    type = 3;
+                    break;
+            }
+            slot = &D_8010D60C_spotlight_swim[j];
+            obj = omAddObj(800, 4, 1, -1, func_80109C1C_spotlight_swim);
+            obj->work[0] = type;
+            slot->obj = obj;
+            obj->work[1] = slot->index = j;
+            D_8010D320_spotlight_swim[j] = obj->work[0];
+            D_8010D340_spotlight_swim[j] = GwPlayer[obj->work[0]].chr;
+            j++;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109F60_spotlight_swim);
 
