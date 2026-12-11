@@ -295,7 +295,22 @@ Gfx **func_80106620_messy_memory(Gfx **gfxp) {
     return gfxp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106704_messy_memory);
+Gfx **func_80106704_messy_memory(Gfx **gfxp) {
+    Gfx *gfx;
+    s32 mode = 0x200404;
+
+    gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, mode);
+    gDPSetCombine(gfx++, 0x119623, 0xFF2FFFFF);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetRenderMode(gfx++, 0x504240, 0);
+    *gfxp = gfx;
+    return gfxp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801067D0_messy_memory);
 
