@@ -330,7 +330,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80109DE
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010A344_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010A4AC_coconut_conk);
+void func_8010A4AC_coconut_conk(void) {
+    u32 i;
+
+    for (i = 0; i < 2; i++) {
+        CZoomM[i] = 1270.8f;
+        CRotM[i].x = 350.94f;
+        CRotM[i].y = 0;
+        CRotM[i].z = 0;
+        CenterM[i].x = 0.0f;
+        CenterM[i].y = 415.0f;
+        CenterM[i].z = -115.0f;
+    }
+}
 
 void func_8010A55C_coconut_conk(omObjData *obj) {
     u8 i;
