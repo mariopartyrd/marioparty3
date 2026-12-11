@@ -42,6 +42,11 @@ extern u8 D_8010A464_winners_wheel;
 extern omObjData *D_8010A4B8_winners_wheel;
 extern omObjData *D_8010A4BC_winners_wheel;
 
+void func_80106718_winners_wheel(void);
+void func_80106734_winners_wheel(void);
+void func_80108E80_winners_wheel(void);
+void func_80108F04_winners_wheel(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
@@ -50,7 +55,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105C5C_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105E78_winners_wheel);
+void func_80105E78_winners_wheel(s32 arg0) {
+    s32 *work = D_8010A498_winners_wheel->data;
+
+    func_8001C814_main(D_8010A498_winners_wheel->model[0], 4, 0);
+    func_8001C814_main(D_8010A498_winners_wheel->model[0], 1, 0);
+    work[0] |= 1;
+    work[1] = arg0;
+    if (arg0 == 0) {
+        func_80106718_winners_wheel();
+        func_80108E80_winners_wheel();
+    } else {
+        func_80106734_winners_wheel();
+        func_80108F04_winners_wheel(arg0);
+    }
+}
 
 void func_80105F18_winners_wheel(void) {
     WinnersWheelWork *work = D_8010A498_winners_wheel->data;
