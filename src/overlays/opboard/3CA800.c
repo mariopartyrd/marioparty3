@@ -211,7 +211,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801060A8_opboard);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801061FC_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801062CC_opboard);
+extern GW_PLAYER *D_80109068_opboard[4];
+void func_801062CC_opboard(omObjData *obj) {
+    s32 i;
+
+    D_80108F1C_opboard->coords.y = sindf(obj->rot.x) * 5.0f + obj->rot.z;
+    for (i = 0; i < 4; i++) {
+        D_80109068_opboard[i]->player_obj->coords.y = D_80108F1C_opboard->coords.y;
+    }
+    obj->rot.x += obj->rot.y;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80106388_opboard);
 
