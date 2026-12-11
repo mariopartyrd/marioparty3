@@ -149,7 +149,34 @@ void func_80105CDC_the_beat_goes_on(void) {
     Hu3DCamSetPerspective(temp_v0, 30.0f, 80.0f, 8000.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80105E0C_the_beat_goes_on);
+void func_80012B14_main(s16, Vec *, f32 *);
+extern s16 D_8010C4F4_the_beat_goes_on;
+
+void func_80105E0C_the_beat_goes_on(f32 t) {
+    Vec pos;
+    f32 out[2];
+    f32 dz = 1500.0f;
+    f32 dc = -500.0f;
+    f32 dr = -20.0f;
+
+    CZoom += dz / t;
+    if (CZoom > 2200.0f) {
+        CZoom = 2200.0f;
+    }
+    Center.z += dc / t;
+    if (Center.z < 380.0f) {
+        Center.z = 380.0f;
+    }
+    CRot.x += dr / t;
+    if (CRot.x < -30.0f) {
+        CRot.x = -30.0f;
+    }
+    pos.x = 0.0f;
+    pos.y = -100.0f;
+    pos.z = -1794.6355f;
+    func_80012B14_main(0, &pos, out);
+    func_80054904_main(D_8010C4F4_the_beat_goes_on, 0, 160, out[1] + -50.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80105F60_the_beat_goes_on);
 
