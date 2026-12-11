@@ -271,7 +271,17 @@ void func_801059E4_mstory2(void) {
     Hu3DCamUpdateMtx(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80105A64_mstory2);
+void func_80105A64_mstory2(void) {
+    omObjData *obj;
+
+    func_8000B5F0_main(1);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 35.0f, 80.0f, 8000.0f);
+    obj = omAddObj(0x7FDA, 0, 0, -1, (void (*)(omObjData *))func_801059E4_mstory2);
+    omSetStatBit(obj, 0xA0);
+    ((void (*)(omObjData *))func_801059E4_mstory2)(obj);
+}
 
 void func_80105B44_mstory2(void) {
     func_8005A6B0_main();
