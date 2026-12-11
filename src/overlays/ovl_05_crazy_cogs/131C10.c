@@ -99,7 +99,21 @@ void func_801060A0_crazy_cogs(omObjData *obj, u16 motion, s16 start, s16 end, s1
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010611C_crazy_cogs);
+f32 func_8010611C_crazy_cogs(f32 angle) {
+    f32 delta;
+
+    if ((angle > 5.0f) & (angle < 355.0f)) {
+        if (angle < 180.0f) {
+            delta = -6.0f;
+        } else {
+            delta = 6.0f;
+        }
+        angle = func_801059BC_crazy_cogs(angle, delta);
+    } else {
+        angle = 0.0f;
+    }
+    return angle;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", D_8010B8F0_crazy_cogs);
 
