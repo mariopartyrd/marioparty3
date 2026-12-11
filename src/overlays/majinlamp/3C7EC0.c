@@ -22,6 +22,19 @@ void func_80107E40_majinlamp(void);
 void func_80107D98_majinlamp(void);
 void func_80107E1C_majinlamp(omObjData *);
 
+extern f32 D_801080D0_majinlamp;
+extern f32 D_801080D4_majinlamp;
+extern f32 D_801080D8_majinlamp;
+extern f32 D_801080DC_majinlamp;
+extern f32 D_801080E0_majinlamp;
+extern f32 D_801080E4_majinlamp;
+extern Vec D_801082E4_majinlamp;
+extern Vec D_801082F0_majinlamp;
+extern Vec D_801082FC_majinlamp;
+extern Vec D_80108308_majinlamp;
+extern Vec D_80108314_majinlamp;
+extern Vec D_80108320_majinlamp;
+
 void func_801059A0_majinlamp(void) {
     D_8010833C_majinlamp = GwSystem.current_player_index;
     omInitObjMan(0x50, 0x50);
@@ -98,7 +111,17 @@ void func_80107E64_majinlamp(void) {
     MBModelClose();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107EA0_majinlamp);
+void func_80107EA0_majinlamp(void) {
+    while (TRUE) {
+        Hu3DCamSetPerspective(0, D_801080D0_majinlamp, D_801080D4_majinlamp, D_801080D8_majinlamp);
+        Hu3DCamSetPositionOrientation(0, &D_801082E4_majinlamp, &D_801082F0_majinlamp, &D_801082FC_majinlamp);
+        Hu3DCamUpdateMtx(0);
+        Hu3DCamSetPerspective(1, D_801080DC_majinlamp, D_801080E0_majinlamp, D_801080E4_majinlamp);
+        Hu3DCamSetPositionOrientation(1, &D_80108308_majinlamp, &D_80108314_majinlamp, &D_80108320_majinlamp);
+        Hu3DCamUpdateMtx(1);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107F54_majinlamp);
 
