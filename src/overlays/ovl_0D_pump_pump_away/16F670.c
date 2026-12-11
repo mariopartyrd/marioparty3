@@ -537,7 +537,24 @@ void func_80109B48_pump_pump_away(void) {
     omAddObj(740, 1, 2, -1, func_80109A50_pump_pump_away)->work[0] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80109B80_pump_pump_away);
+void func_80109B80_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot *slot;
+    PumpPumpAwaySlot34 *s34;
+    s32 i;
+
+    for (i = 0; i < 20; i++) {
+        slot = &D_801117E0_pump_pump_away[i];
+        if (slot->unk_00 == 0) {
+            s34 = &D_80111978_pump_pump_away[obj->work[0]];
+            slot->unk_00 = 1;
+            slot->unk_0C->trans.x = obj->trans.x;
+            slot->unk_0C->trans.y = obj->trans.y - 200.0f;
+            slot->unk_0C->trans.z = obj->trans.z;
+            *(f32 *)&slot->unk_08 = *(f32 *)&s34->unk_20 * 0.6;
+            return;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80109C30_pump_pump_away);
 
