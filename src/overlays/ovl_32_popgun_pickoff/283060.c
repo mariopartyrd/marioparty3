@@ -1153,7 +1153,64 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B7A0_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010BA44_popgun_pickoff);
+typedef struct PopgunPickoffDrawCam {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec at;
+    /* 0x28 */ Vec up;
+} PopgunPickoffDrawCam;
+
+typedef struct PopgunPickoffDrawNode {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ struct PopgunPickoffDrawNode *next;
+} PopgunPickoffDrawNode;
+
+extern PopgunPickoffDrawNode *D_8010DE10_popgun_pickoff;
+extern PopgunPickoffDrawNode *D_8010DE78_popgun_pickoff;
+void func_80079480_main(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_80108F5C_popgun_pickoff(Vec *, f32 *);
+void func_8010B64C_popgun_pickoff(void);
+void func_8010B7A0_popgun_pickoff(PopgunPickoffDrawCam *, void *);
+Gfx *func_8010BC6C_popgun_pickoff(Gfx *, PopgunPickoffDrawNode *, void *, f32 *);
+void func_8010C32C_popgun_pickoff(void);
+extern s8 HmfPauseF;
+
+void func_8010BA44_popgun_pickoff(Gfx **gfxp, s32 arg1, PopgunPickoffDrawCam *cam) {
+    u8 pad0[0x80];
+    u8 mtx[0x140];
+    f32 dirn[4];
+    Vec dir;
+    u8 pad[0x800];
+    Gfx *gfx;
+    PopgunPickoffDrawNode *node;
+
+    gfx = *gfxp;
+    func_80079480_main(mtx, cam->pos.x, cam->pos.y, cam->pos.z, cam->at.x, cam->at.y, cam->at.z, cam->up.x, cam->up.y, cam->up.z);
+    dir.x = cam->pos.x - cam->at.x;
+    dir.y = cam->pos.y - cam->at.y;
+    dir.z = cam->pos.z - cam->at.z;
+    func_80108F5C_popgun_pickoff(&dir, dirn);
+    func_8010B64C_popgun_pickoff();
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_2CYCLE);
+    gDPSetTexturePersp(gfx++, G_TP_PERSP);
+    gSPTexture(gfx++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gSPClearGeometryMode(gfx++, 0x060600);
+    gSPSetGeometryMode(gfx++, 0x280004);
+    gDPSetAlphaDither(gfx++, G_AD_PATTERN);
+    func_8010B7A0_popgun_pickoff(cam, mtx);
+    for (node = D_8010DE10_popgun_pickoff; node != NULL; node = node->next) {
+        gfx = func_8010BC6C_popgun_pickoff(gfx, node, mtx, dirn);
+    }
+    for (node = D_8010DE78_popgun_pickoff; node != NULL; node = node->next) {
+        gfx = func_8010BC6C_popgun_pickoff(gfx, node, mtx, dirn);
+    }
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    *gfxp = gfx;
+    if (!HmfPauseF) {
+        func_8010C32C_popgun_pickoff();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010BC6C_popgun_pickoff);
 
