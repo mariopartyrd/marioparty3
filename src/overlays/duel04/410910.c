@@ -4496,7 +4496,106 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80117004_duel04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801173C8_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801176F0_duel04);
+s16 MBDMasuLinkMasuIdGet(u16, u16);
+void func_800ECE10_name_81(void);
+void func_800ECD88_name_81(s32, s32, s32);
+void func_800ECDE8_name_81(void);
+void func_800ED788_name_81(s32);
+void func_800D6CA0_name_81(s32);
+void func_800D7250_name_81(s32, s32);
+void func_800D742C_name_81(s32, s32, s32);
+s32 func_800D7518_name_81(s32);
+s32 func_800D76A0_name_81(s32, void *);
+s16 func_800D97B0_name_81(void *);
+extern u8 D_8011A1DC_duel04[];
+extern u8 D_8011A290_duel04[];
+extern u8 D_8011A350_duel04[];
+extern u8 D_8011ABC4_duel04[];
+extern u8 D_8011ABCC_duel04[];
+extern u8 D_8011ABD4_duel04[];
+
+void func_801176F0_duel04(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 masu;
+    s32 h;
+    s32 res;
+    s32 i;
+
+    masu = MBDMasuLinkMasuIdGet(player->blink, player->bidx);
+    func_800ECE10_name_81();
+    switch (masu) {
+        case 0xE:
+            func_800F38DC_name_81(-1, -1, 2);
+            func_800ECD88_name_81(-1, 2, 0);
+            HuPrcVSleep();
+            func_80105A58_duel04();
+            h = func_800D76A0_name_81(GwSystem.current_player_index, D_8011ABC4_duel04);
+            func_800D742C_name_81(h, GwSystem.current_player_index, 0);
+            if (func_800F37B8_name_81(-1) != 0) {
+                s32 n = func_800D97B0_name_81(D_8011A1DC_duel04);
+                for (i = 0; i < n; i++) {
+                    func_800D7250_name_81(h, -2);
+                }
+                func_800D7250_name_81(h, -4);
+            }
+            res = func_800D7518_name_81(h);
+            func_800D6CA0_name_81(h);
+            func_80105B10_duel04();
+            if (res != 0) {
+                func_800E9F4C_name_81(12, &player->nlink, &player->nidx);
+                func_800ED788_name_81(GwSystem.current_player_index);
+            }
+            break;
+        case 0xC:
+            func_800F38DC_name_81(-1, -1, 2);
+            func_800ECD88_name_81(-1, 1, 4);
+            HuPrcVSleep();
+            func_80105A58_duel04();
+            h = func_800D76A0_name_81(GwSystem.current_player_index, D_8011ABCC_duel04);
+            func_800D742C_name_81(h, GwSystem.current_player_index, 0);
+            if (func_800F37B8_name_81(-1) != 0) {
+                s32 n = func_800D97B0_name_81(D_8011A290_duel04);
+                for (i = 0; i < n; i++) {
+                    func_800D7250_name_81(h, -2);
+                }
+                func_800D7250_name_81(h, -4);
+            }
+            res = func_800D7518_name_81(h);
+            func_800D6CA0_name_81(h);
+            func_80105B10_duel04();
+            if (res != 0) {
+                func_800E9F4C_name_81(11, &player->nlink, &player->nidx);
+                func_800ED788_name_81(GwSystem.current_player_index);
+            } else {
+                func_800ECDE8_name_81();
+            }
+            break;
+        default:
+            func_800F38DC_name_81(-1, -1, 2);
+            func_800ECD88_name_81(-1, 1, 4);
+            HuPrcVSleep();
+            func_80105A58_duel04();
+            h = func_800D76A0_name_81(GwSystem.current_player_index, D_8011ABD4_duel04);
+            func_800D742C_name_81(h, GwSystem.current_player_index, 0);
+            if (func_800F37B8_name_81(-1) != 0) {
+                s32 n = func_800D97B0_name_81(D_8011A350_duel04);
+                for (i = 0; i < n; i++) {
+                    func_800D7250_name_81(h, -2);
+                }
+                func_800D7250_name_81(h, -4);
+            }
+            res = func_800D7518_name_81(h);
+            func_800D6CA0_name_81(h);
+            func_80105B10_duel04();
+            if (res != 0) {
+                func_800E9F4C_name_81(12, &player->nlink, &player->nidx);
+                func_800ED788_name_81(GwSystem.current_player_index);
+            } else {
+                func_800ECDE8_name_81();
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80117A14_duel04);
 
