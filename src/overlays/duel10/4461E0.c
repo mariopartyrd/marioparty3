@@ -169,6 +169,10 @@ extern f32 D_80114CE8_duel10;
 
 extern f32 D_80114A44_duel10;
 
+void func_800D918C_name_81(Object *, s16, s32, s32, s32);
+u16 func_800D9234_name_81(Object *);
+extern s16 D_80114A40_duel10;
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -559,7 +563,21 @@ void func_8010ED98_duel10(Duel10Actor *actor) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EDF8_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EEE4_duel10);
+void func_8010EEE4_duel10(void) {
+    Object **obj = HuPrcCurrentGet()->user_data;
+
+    while (TRUE) {
+        do {
+            HuPrcVSleep();
+        } while (D_80114A40_duel10 == -1);
+        func_800D918C_name_81(*obj, D_80114A40_duel10, 0, 10, 0);
+        D_80114A40_duel10 = -1;
+        while (!func_800D9234_name_81(*obj) && D_80114A40_duel10 == -1) {
+            HuPrcVSleep();
+        }
+        func_800D90D0_name_81(*obj, -1, 2);
+    }
+}
 
 void func_8010EF98_duel10(void) {
     f32 angle = 0.0f;
