@@ -47,11 +47,25 @@ void func_80106734_winners_wheel(void);
 void func_80108E80_winners_wheel(void);
 void func_80108F04_winners_wheel(s32);
 
+void func_80105C5C_winners_wheel(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105BA8_winners_wheel);
+void func_80105BA8_winners_wheel(void) {
+    omObjData *obj;
+    s32 *work;
+
+    obj = D_8010A498_winners_wheel = omAddObj(10, 1, 0, -1, func_80105C5C_winners_wheel);
+    obj->data = work = HuMemAllocTag(8, 0x7918);
+    obj->model[0] = func_8000B108_main(0x5C0000, 0x699);
+    func_8001C814_main(obj->model[0], 1, 1);
+    omSetTra(obj, -175.0f, -400.0f, 400.0f);
+    obj->func = func_80105C5C_winners_wheel;
+    work[0] = 0;
+    work[1] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105C5C_winners_wheel);
 
