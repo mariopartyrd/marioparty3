@@ -93,6 +93,8 @@ void func_8010733C_mstory3(omObjData *, f32, s32);
 void func_80108A94_mstory3(void);
 void func_8010AB54_mstory3(void);
 
+extern s16 D_80115DC0_mstory3[];
+
 void func_801059A0_mstory3(void) {
     func_80105C1C_mstory3();
 }
@@ -128,7 +130,25 @@ void func_80105B44_mstory3(void) {
     func_8005A6B0_main();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105B60_mstory3);
+void func_80105B60_mstory3(void) {
+    s16 n = 0;
+    s16 g;
+    s16 i;
+
+    for (g = 0; g < 4; g++) {
+        for (i = 0; i < 4; i++) {
+            if (g == GwPlayer[i].group) {
+                D_80115DC0_mstory3[n++] = i;
+            }
+            if (n >= 4) {
+                break;
+            }
+        }
+        if (n >= 4) {
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105C1C_mstory3);
 
