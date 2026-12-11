@@ -194,6 +194,8 @@ void func_8010E400_duel06(void);
 extern Process *D_801144EC_duel06;
 extern f32 D_80114D64_duel06;
 
+s16 MBDMasuLinkMasuIdGet(u16, u16);
+
 void func_801059D0_duel06(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -987,7 +989,14 @@ void func_80113AD4_duel06(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80113E74_duel06);
+void func_80113E74_duel06(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 id = MBDMasuLinkMasuIdGet(player->blink, player->bidx);
+
+    if (id == MBDMasuLinkMasuIdGet(player->clink, player->cidx + 1)) {
+        func_800E9F4C_name_81(0x13, &player->nlink, &player->nidx);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80113F14_duel06);
 
