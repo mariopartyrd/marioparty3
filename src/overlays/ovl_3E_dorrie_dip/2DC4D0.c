@@ -101,7 +101,23 @@ typedef struct DorrieDipFlags {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105B44_dorrie_dip);
+extern s32 D_8010A1F4_dorrie_dip;
+s32 func_8000B638_main(void);
+
+void func_80105B44_dorrie_dip(f32 zoom, f32 rx, f32 ry, f32 rz, f32 cx, f32 cy, f32 cz) {
+    func_8000B5F0_main(1);
+    D_8010A1F4_dorrie_dip = func_8000B638_main();
+    ScissorSet(D_8010A1F4_dorrie_dip, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(D_8010A1F4_dorrie_dip, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    CZoom = zoom;
+    CRot.x = rx;
+    CRot.y = ry;
+    CRot.z = rz;
+    Center.x = cx;
+    Center.y = cy;
+    Center.z = cz;
+    Hu3DCamSetPerspective(D_8010A1F4_dorrie_dip, 41.5f, 80.0f, 8000.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105C7C_dorrie_dip);
 
