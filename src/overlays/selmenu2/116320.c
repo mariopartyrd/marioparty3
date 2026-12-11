@@ -5,7 +5,8 @@ typedef struct Selmenu2Game {
     /* 0x02 */ u8 mgNo;
     /* 0x03 */ char unk03[3];
     /* 0x06 */ s16 ovl;
-    /* 0x08 */ char unk08[8];
+    /* 0x08 */ char unk08[4];
+    /* 0x0C */ char *name;
 } Selmenu2Game;
 typedef struct Selmenu2MgOvl {
     /* 0x00 */ s32 ovl;
@@ -486,7 +487,80 @@ void func_80106D94_selmenu2(omObjData *obj) {
     func_8000BBD4_main(D_80109C8E_selmenu2, x - 4, y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_801078CC_selmenu2);
+extern s32 D_801093C0_selmenu2;
+extern u16 D_801093C2_selmenu2[];
+extern s32 D_801093C4_selmenu2;
+extern s32 D_801093C8_selmenu2;
+extern s16 D_80109C90_selmenu2;
+extern s16 D_80109C98_selmenu2[];
+void func_8000BC48_main(u16, s32);
+void func_8000BD08_main(u16, f32);
+void func_8000BE5C_main(u16, f32, f32);
+void func_8000BEAC_main(u16, s32, s32, s32);
+s32 func_8000BE1C_main(u16);
+
+void func_801078CC_selmenu2(void) {
+    s32 i;
+    s32 y;
+    u32 x;
+    s32 t;
+    s32 b;
+    s32 a;
+
+    a = 12;
+    b = 6;
+    do {
+        rand8();
+    } while (0);
+    sprintf(D_800D5218_main, D_80108BE0_selmenu2[D_80109B00_selmenu2 * 10 + D_80109B02_selmenu2].name);
+    x = (320 - strlen(D_800D5218_main) * 8) / 2;
+    y = (D_80109B02_selmenu2 + 10) * 9;
+    if (y - D_801093C0_selmenu2 > 48) {
+        if (--D_801093C8_selmenu2 == 0) {
+            D_80109C98_selmenu2[D_801093C4_selmenu2] = InitEspriteSlot(D_80109C90_selmenu2, 0, 1);
+            func_8000BC48_main(D_80109C98_selmenu2[D_801093C4_selmenu2], 0x4000);
+            func_8000BCC8_main(D_80109C98_selmenu2[D_801093C4_selmenu2], 0x8000);
+            func_8000BE5C_main(D_80109C98_selmenu2[D_801093C4_selmenu2], 0.75f, 0.75f);
+            func_8000BD08_main(D_80109C98_selmenu2[D_801093C4_selmenu2], 8.0f);
+            func_8000BBD4_main(D_80109C98_selmenu2[D_801093C4_selmenu2], x, y - D_801093C2_selmenu2[0] + b + 8);
+            func_8000BEAC_main(D_80109C98_selmenu2[D_801093C4_selmenu2], 0xFF, 0xFF, 0xBE);
+            D_801093C4_selmenu2++;
+            D_80109C98_selmenu2[D_801093C4_selmenu2] = InitEspriteSlot(D_80109C90_selmenu2, 0, 1);
+            func_8000BC48_main(D_80109C98_selmenu2[D_801093C4_selmenu2], 0x4000);
+            func_8000BCC8_main(D_80109C98_selmenu2[D_801093C4_selmenu2], 0x8000);
+            func_8000BE5C_main(D_80109C98_selmenu2[D_801093C4_selmenu2], 0.75f, 0.75f);
+            func_8000BD08_main(D_80109C98_selmenu2[D_801093C4_selmenu2], 8.0f);
+            func_8000BBD4_main(D_80109C98_selmenu2[D_801093C4_selmenu2], x + strlen(D_80108BE0_selmenu2[D_80109B00_selmenu2 * 10 + D_80109B02_selmenu2].name) * 8, y - D_801093C2_selmenu2[0] + b + 8);
+            func_8000BEAC_main(D_80109C98_selmenu2[D_801093C4_selmenu2], 0xFF, 0xFF, 0xBE);
+            D_801093C4_selmenu2++;
+            D_801093C8_selmenu2 = 4;
+        }
+        D_801093C0_selmenu2 += 4;
+        t = y - D_801093C0_selmenu2;
+        if (t + a > y) {
+            a = t + a - y;
+        }
+        t = y - D_801093C0_selmenu2;
+        if (t + b > y) {
+            b = t + b - y;
+        }
+        fontcolor = 9;
+        print8(x, y - D_801093C2_selmenu2[0] + a, D_800D5218_main);
+        fontcolor = 13;
+        print8(x, y - D_801093C2_selmenu2[0] + b, D_800D5218_main);
+    }
+    for (i = 0; i < D_801093C4_selmenu2; i++) {
+        if (D_80109C98_selmenu2[i] != -1 && (func_8000BE1C_main(D_80109C98_selmenu2[i]) & 6)) {
+            func_8000C184_main(D_80109C98_selmenu2[i]);
+            D_80109C98_selmenu2[i] = -1;
+        }
+    }
+    x = (320 - strlen(D_800D5218_main) * 8) / 2;
+    fontcolor = 7;
+    print8(x + 1, y + 1 - D_801093C2_selmenu2[0], D_800D5218_main);
+    fontcolor = 15;
+    print8(x, y - D_801093C2_selmenu2[0], D_800D5218_main);
+}
 
 void func_80107D94_selmenu2(omObjData *arg0) {
     arg0->func = func_80107DA4_selmenu2;
