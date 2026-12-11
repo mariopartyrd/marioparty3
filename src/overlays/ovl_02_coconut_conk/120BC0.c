@@ -1,4 +1,8 @@
 #include "common.h"
+void func_80106468_coconut_conk(omObjData *);
+extern f32 D_8010B4A0_coconut_conk;
+extern f32 D_8010B4A4_coconut_conk;
+
 typedef struct CoconutSlot {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ char unk04[0x80];
@@ -317,7 +321,20 @@ void func_8010641C_coconut_conk(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80106468_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010659C_coconut_conk);
+void func_8010659C_coconut_conk(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x230005, 0x289);
+    obj->model[1] = func_8000B108_main(0x230005, 0x289);
+    obj->trans.x = -400.0f;
+    obj->trans.y = 700.0f;
+    obj->trans.z = -1000.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, -1000.0f);
+    Hu3DModelPosSet(obj->model[1], 450.0f, 750.0f, -1000.0f);
+    D_8010B4A0_coconut_conk = 1.0f;
+    D_8010B4A4_coconut_conk = 1.0f;
+    func_8001C8A8_main(obj->model[0], 2);
+    func_8001C8A8_main(obj->model[1], 2);
+    obj->func = func_80106468_coconut_conk;
+}
 
 void func_801066A4_coconut_conk(void) {
     omObjData *obj = omAddObj(870, 5, 10, -1, func_8010659C_coconut_conk);
