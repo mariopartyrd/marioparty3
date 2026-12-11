@@ -118,6 +118,12 @@ void func_8007DFE0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
 void func_8007DE20_main(f32 a[4][4], f32 b[4][4], f32 r[4][4]);
 extern f32 D_8010F2E0_fowl_play;
 
+void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
 
 void func_80105BEC_fowl_play(omObjData *obj) {
@@ -296,7 +302,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AC88_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AE10_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010B1A0_fowl_play);
+void func_8010B1A0_fowl_play(s16 model, char *name, s16 part, Vec *out) {
+    f32 xform[4][4];
+    f32 world[4][4];
+    f32 local[4][4];
+    HmfModel *m;
+    f32(*lp)[4];
+
+    func_80016B00_main(model, part, name, lp = local);
+    m = &HmfModelData[model];
+    func_80088800_main(xform, m->pos.x, m->pos.y, m->pos.z);
+    func_80017D24_main(xform, m->rot.x, m->rot.y, m->rot.z);
+    func_80017CD0_main(xform, m->scale.x, m->scale.y, m->scale.z);
+    func_80018044_main(lp, xform, world);
+    out->x = world[0][0] + world[1][0] + world[2][0] + world[3][0];
+    out->y = world[0][1] + world[1][1] + world[2][1] + world[3][1];
+    out->z = world[0][2] + world[1][2] + world[2][2] + world[3][2];
+}
 
 s16 func_8010B2C4_fowl_play(s32 arg0) {
     s16 temp_s0;
