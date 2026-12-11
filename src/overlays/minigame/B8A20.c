@@ -8,6 +8,12 @@ extern s32 D_800EB920_minigame;
 extern D_80111B50_vine_with_me_Struct *D_800EBDE0_minigame;
 extern s16 D_800EBDE4_minigame;
 
+extern u16 D_800EB910_minigame;
+extern u16 D_800EB912_minigame;
+extern u16 D_800EB914_minigame;
+extern u16 D_800EB916_minigame;
+extern u16 D_800EB918_minigame;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E5EA0_minigame);
 
 void func_800E6248_minigame(s32 arg0, s32 arg1) {
@@ -57,7 +63,29 @@ u8 func_800E6E8C_minigame(void) {
     return D_800EBDE0_minigame->unk00;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6E9C_minigame);
+u16 func_800E6E9C_minigame(void) {
+    u16 value;
+
+    switch (D_800EBDE0_minigame->unk00) {
+        case 0:
+            value = D_800EB910_minigame;
+            break;
+        case 1:
+            value = D_800EB912_minigame;
+            break;
+        case 2:
+            value = D_800EB914_minigame;
+            break;
+        case 3:
+            value = D_800EB916_minigame;
+            break;
+        case 4:
+        default:
+            value = D_800EB918_minigame;
+            break;
+    }
+    return value;
+}
 
 void func_800E6F0C_minigame(s8 arg0) {
     D_800EBDE0_minigame->unk00 = arg0;
