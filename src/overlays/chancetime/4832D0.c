@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_801080EC_chancetime();
 void func_80108738_chancetime(omObjData *);
 extern s32 D_8010FB68_chancetime;
@@ -203,7 +204,52 @@ INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108EDC_chancet
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_801094CC_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010963C_chancetime);
+extern void (*D_80110094_chancetime)(void);
+void func_8010BC88_chancetime(omObjData *obj, f32 x, f32 y, f32 z, s32 time);
+void func_8010963C_chancetime(omObjData *obj) {
+    s16 model;
+    omObjData *cast;
+    f32 y;
+    s32 i;
+    s32 j;
+
+    model = obj->model[1];
+    cast = D_801100D4_chancetime.obj;
+    HuPrcSleep(5);
+    HuPrcSleep(4);
+    y = HmfModelData[model].pos.y;
+    for (j = 0; j < 3; j++) {
+        func_8001C624_main(model, HmfModelData[cast->motion[12]].unk02, 0, 10, 0);
+        for (i = 0; i < 9; i++) {
+            HmfModelData[model].pos.y = y + sindf(i * 20.0f) * 50.0f;
+            HuPrcVSleep();
+        }
+    }
+    HmfModelData[model].pos.y = y;
+    func_8001C624_main(obj->model[1], HmfModelData[cast->motion[0]].unk02, 0, 10, 2);
+    HuPrcSleep(1);
+    for (j = 0; j < 1; j++) {
+        for (i = 0; i < 2; i++) {
+            func_8001C624_main(model, HmfModelData[cast->motion[5]].unk02, 0, 10, 0);
+            func_8001C92C_main(model, 1.5f);
+            func_8010B7A0_chancetime(model);
+        }
+        func_8001C624_main(model, HmfModelData[cast->motion[6]].unk02, 0, 10, 0);
+        func_8001C92C_main(model, 1.5f);
+        func_8010B7A0_chancetime(model);
+        func_8001C624_main(model, HmfModelData[cast->motion[7]].unk02, 0, 10, 0);
+        func_8001C92C_main(model, 1.5f);
+        func_8010B7A0_chancetime(model);
+    }
+    HuPrcSleep(1);
+    func_8001C624_main(model, HmfModelData[cast->motion[9]].unk02, 0, 10, 0);
+    HuPrcSleep(50);
+    func_8001C624_main(model, HmfModelData[cast->motion[1]].unk02, 0, 10, 2);
+    func_8010BC88_chancetime(obj, -400.0f, 0.0f, 300.0f, 10);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    D_80110094_chancetime = func_80107A80_chancetime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80109A00_chancetime);
 
