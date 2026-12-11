@@ -2881,7 +2881,23 @@ void func_8010E358_duel04(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010E408_duel04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010E584_duel04);
+extern Process *D_80119CDC_duel04;
+extern f32 D_8011B514_duel04;
+void func_8010E408_duel04(void);
+void func_8010E584_duel04(Vec *arg0) {
+    Process *process;
+    s32 *angle;
+
+    D_8011B514_duel04 = 10.0f;
+    process = D_80119CDC_duel04 = omAddPrcObj(func_8010E408_duel04, 10, 0, 0x40);
+    angle = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = angle;
+    if (arg0->x <= D_8011B510_duel04->coords.x) {
+        *angle = 180;
+    } else {
+        *angle = 0;
+    }
+}
 
 extern Process *D_80119CDC_duel04;
 extern f32 D_8011B514_duel04;
