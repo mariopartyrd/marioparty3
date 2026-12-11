@@ -53,6 +53,10 @@ extern GW_SYSTEM GwSystem;
 
 extern omObjData *D_8010D8C8_duelresult[];
 
+extern s32 D_8010D914_duelresult[];
+extern void *D_8010D91C_duelresult[];
+extern s32 D_8010D924_duelresult[];
+
 void func_801059A0_duelresult(void) {
     s32 i;
     u32 j;
@@ -182,7 +186,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107AF4_duelres
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107BC0_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107E7C_duelresult);
+void func_80107E7C_duelresult(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        func_80033430_main((s16)D_8010D924_duelresult[i]);
+        DataClose(D_8010D91C_duelresult[i]);
+        func_800D8F3C_name_81(D_8010D914_duelresult[i]);
+        if (D_8010D668_duelresult[i] != NULL) {
+            omDelObj(D_8010D668_duelresult[i]);
+            D_8010D668_duelresult[i] = NULL;
+        }
+    }
+    HuPrcVSleep();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107F3C_duelresult);
 
