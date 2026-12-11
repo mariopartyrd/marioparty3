@@ -39,6 +39,8 @@ typedef struct MStory1SeSlotB {
 } MStory1SeSlotB; // sizeof 0x18
 extern MStory1SeSlotB D_80115A3C_mstory1[];
 
+s32 func_80106AFC_mstory1(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010BDC0_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C0C4_mstory1);
@@ -316,7 +318,32 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/492250", D_80115460_mstory1);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/492250", D_80115470_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_80110248_mstory1);
+void func_80110248_mstory1(u32 index, s32 seNo) {
+    if (D_80115A3C_mstory1[index].active == 0) {
+        D_80115A3C_mstory1[index].active = 1;
+        *(s32 *)D_80115A3C_mstory1[index].unk04 = seNo;
+        switch (index) {
+            case 0:
+                *(s32 *)&D_80115A3C_mstory1[index].unk04[4] = CharFXPlay(seNo, GwStory.unk1);
+                break;
+            case 1:
+                break;
+            case 2:
+                if (func_80106AFC_mstory1(3) == 0) {
+                    *(s32 *)&D_80115A3C_mstory1[index].unk04[4] = CharFXPlay(seNo, 3);
+                } else {
+                    *(s32 *)&D_80115A3C_mstory1[index].unk04[4] = CharFXPlay(seNo, 1);
+                }
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+            case 5:
+                break;
+        }
+    }
+}
 
 void func_8011032C_mstory1(u32 index) {
     if (D_80115A3C_mstory1[index].active == 1) {
