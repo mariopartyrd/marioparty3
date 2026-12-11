@@ -41,6 +41,17 @@ void func_80017D24_main(f32 (*)[4], f32, f32, f32);
 void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
 void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 
+typedef struct LockedOutWorkB4 {
+    u8 unk00[3];
+    u8 unk03;
+    u8 unk04;
+    u8 unk05[0xAF];
+} LockedOutWorkB4;
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801059A0_locked_out);
 
 void func_80105B38_locked_out(omObjData *obj) {
@@ -101,7 +112,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106040_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106134_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106424_locked_out);
+void func_80106424_locked_out(omObjData *obj) {
+    LockedOutWorkB4 *work;
+
+    obj->data = work = HuMemAllocTag(0xB4, 0x7918);
+    memset(work, 0, 0xB4);
+    work->unk03 = 1;
+    work->unk04 = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.5f);
+    func_800E1310_minigame(obj, 10.0f);
+    func_800E139C_minigame(obj, 0, -600.0f, -615.0f, 600.0f, 665.0f);
+    obj->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801064E0_locked_out);
 
