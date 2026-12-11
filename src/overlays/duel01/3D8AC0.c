@@ -1012,7 +1012,14 @@ void func_80117D3C_duel01(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80117DDC_duel01);
+void func_80117DDC_duel01(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 id = MBDMasuLinkMasuIdGet(player->blink, player->bidx);
+
+    if (id == MBDMasuLinkMasuIdGet(player->clink, player->cidx + 1)) {
+        func_800E9F4C_name_81(0x22, &player->nlink, &player->nidx);
+    }
+}
 
 void func_80117E7C_duel01(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);
