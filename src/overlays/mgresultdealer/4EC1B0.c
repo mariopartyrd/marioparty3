@@ -181,7 +181,53 @@ void func_8010705C_mgresultdealer(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801070EC_mgresultdealer);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801072A8_mgresultdealer);
+typedef struct MgResultDealerSpark {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ f32 alpha;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ Vec rot;
+} MgResultDealerSpark; // sizeof 0x30
+
+typedef struct MgResultDealerSparkState {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 time;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ MgResultDealerSpark *sparks;
+} MgResultDealerSparkState;
+
+void func_801072A8_mgresultdealer(s16 modelId) {
+    MgResultDealerSparkState *st;
+    u16 n;
+    HmfData *hmf;
+    MgResultDealerSpark *p;
+    s16 i;
+
+    hmf = HmfModelData[modelId].hmf;
+    st = (MgResultDealerSparkState *)HmfModelData[modelId].unkBC;
+    n = hmf->unk1A;
+    if (st->time == 0) {
+        st->flags &= ~4;
+        p = st->sparks;
+        for (i = 0; i < (s16)n; i++, p++) {
+            p->alpha = p->rot.x = p->rot.y = p->rot.z = p->pos.x = p->pos.y = p->pos.z = 0.0f;
+            p->scale = 1.0f;
+        }
+        st->time++;
+    }
+    p = st->sparks;
+    for (i = 0; i < (s16)n; i++, p++) {
+        if (p->pos.y > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y += p->vel.y - 8.0f;
+            p->pos.z += p->vel.z;
+        } else {
+            p->alpha = 0.0f;
+        }
+    }
+}
 
 void func_801073F4_mgresultdealer(void) {
     func_80017954_main(D_8010A250_mgresultdealer->model[0], 2, GwPlayer[D_8010A266_mgresultdealer].chr, D_80109A68_mgresultdealer);
