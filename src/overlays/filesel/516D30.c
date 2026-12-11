@@ -1172,7 +1172,146 @@ void func_8010BE14_filesel(void) {
     func_80105F54_filesel(0x11);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010BE30_filesel);
+typedef struct FileselNameState {
+    /* 0x00 */ s32 active;
+    /* 0x04 */ s32 mode;
+    /* 0x08 */ s32 next;
+    /* 0x0C */ s32 col;
+    /* 0x10 */ s32 row;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s16 name[0x20];
+    /* 0x58 */ s32 len;
+} FileselNameState;
+
+extern s32 D_80114470_filesel;
+extern FileselNameState D_80114478_filesel;
+void func_8010B6F4_filesel(s32);
+
+s32 func_8010BE30_filesel(s32 btn) {
+    s32 m;
+
+    if (btn & 0x1000) {
+        D_80114478_filesel.active = 1;
+        D_80114478_filesel.next = 11;
+        func_8010BE14_filesel();
+        func_8010B6F4_filesel(D_80114478_filesel.next);
+        return 0;
+    }
+    if (btn & 0xF00) {
+        func_8010BDC4_filesel();
+        if (btn & 0x800) {
+            if (--D_80114478_filesel.row < 0) {
+                D_80114478_filesel.row = 0;
+                D_80114478_filesel.active = 1;
+                D_80114478_filesel.next = 7;
+                func_8010B6F4_filesel(7);
+                func_8010BE14_filesel();
+                return 0;
+            }
+        } else if (btn & 0x400) {
+            if (++D_80114478_filesel.row >= 5) {
+                D_80114478_filesel.row = 4;
+                D_80114478_filesel.active = 1;
+                D_80114478_filesel.next = 7;
+                func_8010B6F4_filesel(7);
+                func_8010BE14_filesel();
+                goto end;
+            }
+        } else if (btn & 0x200) {
+            if (--D_80114478_filesel.col < 0) {
+                D_80114478_filesel.col = 17;
+            }
+        } else if (btn & 0x100) {
+            if (++D_80114478_filesel.col >= 18) {
+                D_80114478_filesel.col = 0;
+            }
+        } else {
+            return 0;
+        }
+        func_8010BDC4_filesel();
+        return 0;
+    }
+    if (D_800D5558_main[0] & 0x8000) {
+        if (D_80114478_filesel.len < 5) {
+            HuAudFXPlay(0x2EE);
+            D_80114478_filesel.name[D_80114478_filesel.len] = func_8010B4D0_filesel(D_80114478_filesel.col, D_80114478_filesel.row);
+            D_80114478_filesel.len++;
+            D_80114470_filesel = 1;
+        }
+        D_80114478_filesel.name[D_80114478_filesel.len] = 0;
+        func_801076D0_filesel(10, (u32)D_80114478_filesel.name);
+        func_8010A978_filesel(D_80114478_filesel.len + 1);
+        if (D_80114478_filesel.len >= 5) {
+            D_80114478_filesel.active = 1;
+            D_80114478_filesel.next = 11;
+            func_8010B6F4_filesel(11);
+            m = D_80114478_filesel.mode;
+            goto done;
+        }
+        return 0;
+    }
+    if (D_800D5558_main[0] & 0x4000) {
+        D_80114478_filesel.name[D_80114478_filesel.len] = 0;
+        if (D_80114478_filesel.len > 0) {
+            HuAudFXPlay(0x2EF);
+            D_80114478_filesel.len--;
+            D_80114478_filesel.name[D_80114478_filesel.len] = 0;
+            func_801076D0_filesel(10, (u32)D_80114478_filesel.name);
+            func_8010A978_filesel(D_80114478_filesel.len + 1);
+            D_80114470_filesel = 1;
+            return 0;
+        }
+        HuAudFXPlay(1);
+        D_80114478_filesel.active = 1;
+        D_80114478_filesel.next = 11;
+        func_8010B6F4_filesel(11);
+        m = D_80114478_filesel.mode;
+    done:
+        func_8010B684_filesel(m);
+        func_8010BE14_filesel();
+        return 0;
+    }
+    if (btn & 0x2000) {
+        HuAudFXPlay(1);
+        switch (D_80114478_filesel.mode) {
+            case 4:
+                D_80114478_filesel.mode = 6;
+                if (D_80114478_filesel.col >= 13) {
+                    D_80114478_filesel.col = 12;
+                }
+                func_8010BDC4_filesel();
+                break;
+            case 5:
+                D_80114478_filesel.mode = 4;
+                break;
+            case 6:
+                D_80114478_filesel.mode = 5;
+                break;
+        }
+        func_8010B684_filesel(D_80114478_filesel.mode);
+    } else if (btn & 0x10) {
+        HuAudFXPlay(1);
+        switch (D_80114478_filesel.mode) {
+            case 5:
+                D_80114478_filesel.mode = 6;
+                if (D_80114478_filesel.col >= 13) {
+                    D_80114478_filesel.col = 12;
+                }
+                func_8010BDC4_filesel();
+                break;
+            case 4:
+                D_80114478_filesel.mode = 5;
+                break;
+            case 6:
+                D_80114478_filesel.mode = 4;
+                break;
+        }
+        func_8010BDC4_filesel();
+        func_8010B684_filesel(D_80114478_filesel.mode);
+    }
+end:
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010C25C_filesel);
 
