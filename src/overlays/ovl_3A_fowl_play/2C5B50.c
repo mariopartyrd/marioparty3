@@ -241,7 +241,26 @@ void func_80106528_fowl_play(HuMtx4F src, HuMtx4F dst) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80106718_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80106824_fowl_play);
+extern f32 D_8010F2E0_fowl_play;
+extern f32 D_8010F328_fowl_play;
+extern f32 D_8010F2E8_fowl_play[4][4];
+void func_8007DFE0_main(void *, f32, f32, f32);
+void func_8007DE20_main(void *, void *, void *);
+
+void func_80106824_fowl_play(f32 x, f32 y, f32 z, Vec *out) {
+    f32 mtx[4][4];
+    f32 d;
+    f32 s;
+
+    d = z + D_8010F2E0_fowl_play;
+    s = __builtin_fabsf(d * D_8010F328_fowl_play);
+    x = 2.0f * x * s * 1.3333334f;
+    func_8007DFE0_main(mtx, x / 320.0f, -(2.0f * y * s / 240.0f), d);
+    func_8007DE20_main(mtx, D_8010F2E8_fowl_play, mtx);
+    out->x = mtx[3][0];
+    out->y = mtx[3][1];
+    out->z = mtx[3][2];
+}
 
 void func_801068F0_fowl_play(void) {
     D_800EBE28_minigame = 0;
