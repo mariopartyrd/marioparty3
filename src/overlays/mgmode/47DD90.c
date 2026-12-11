@@ -1,6 +1,7 @@
 #include "common.h"
 #include "malloc.h"
 #include "mallocblock.h"
+
 #define WRAP180(out, d, a, b)         \
     if ((d < 0.0 ? -d : d) > 180.0) { \
         if (a < b) {                  \
@@ -304,7 +305,53 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801188BC_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801189C4_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118B8C_mgmode);
+typedef struct MgModeSpark {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ f32 alpha;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ Vec rot;
+} MgModeSpark; // sizeof 0x30
+
+typedef struct MgModeSparkState {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 time;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ MgModeSpark *sparks;
+} MgModeSparkState;
+
+void func_80118B8C_mgmode(s16 modelId) {
+    MgModeSparkState *st;
+    u16 n;
+    HmfData *hmf;
+    MgModeSpark *p;
+    s16 i;
+
+    hmf = HmfModelData[modelId].hmf;
+    st = (MgModeSparkState *)HmfModelData[modelId].unkBC;
+    n = hmf->unk1A;
+    if (st->time == 0) {
+        st->flags &= ~4;
+        p = st->sparks;
+        for (i = 0; i < (s16)n; i++, p++) {
+            p->alpha = p->rot.x = p->rot.y = p->rot.z = p->pos.x = p->pos.y = p->pos.z = 0.0f;
+            p->scale = 1.0f;
+        }
+        st->time++;
+    }
+    p = st->sparks;
+    for (i = 0; i < (s16)n; i++, p++) {
+        if (p->pos.y > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y += p->vel.y - 8.0f;
+            p->pos.z += p->vel.z;
+        } else {
+            p->alpha = 0.0f;
+        }
+    }
+}
 
 void func_80118CD8_mgmode(void) {
     _ClearFlag(0x1C);
