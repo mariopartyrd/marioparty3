@@ -348,7 +348,25 @@ void func_80108730_treadmill_grill(omObjData *obj) {
     work->unk3C = i * 90.0f + 135.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80108888_treadmill_grill);
+void func_80108888_treadmill_grill(omObjData *obj) {
+    TGPlayerWork *work;
+    s32 i;
+    s32 a;
+    s32 b;
+
+    b = D_800A178C_main[GwPlayer[3].chr][1];
+    a = D_800A178C_main[GwPlayer[3].chr][0];
+    func_80106DA0_treadmill_grill(obj, a, b, 3, 0, 250.0f, -300.0f);
+    work = (TGPlayerWork *)obj->work[4];
+    do {
+        i = rand8() & 3;
+    } while (D_8010AFB0_treadmill_grill[i].x == 0.0f);
+    obj->trans.x = D_8010AFB0_treadmill_grill[i].x;
+    obj->trans.y = D_8010AFB0_treadmill_grill[i].y;
+    obj->trans.z = D_8010AFB0_treadmill_grill[i].z;
+    D_8010AFB0_treadmill_grill[i].x = D_8010AFB0_treadmill_grill[i].y = D_8010AFB0_treadmill_grill[i].z = 0.0f;
+    work->unk3C = i * 90.0f + 135.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801089E0_treadmill_grill);
 
