@@ -53,6 +53,13 @@ void func_80105B44_game_guys_magic_boxes(void);
 void func_80105B60_game_guys_magic_boxes(omObjData *);
 void func_801099E4_game_guys_magic_boxes(omObjData *);
 
+typedef struct MagicBoxesProc {
+    /* 0x00 */ char unk00[0x84];
+    /* 0x84 */ s32 **unk84;
+} MagicBoxesProc;
+extern MagicBoxesProc *D_8010C9EC_game_guys_magic_boxes;
+extern s32 D_8010C9F4_game_guys_magic_boxes;
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -255,7 +262,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_8010A388_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_8010A4CC_game_guys_magic_boxes);
+void func_8010A4CC_game_guys_magic_boxes(void) {
+    **D_8010C9EC_game_guys_magic_boxes->unk84 = D_8010C9F4_game_guys_magic_boxes;
+}
 
 s16 func_8010A4EC_game_guys_magic_boxes(s16 arg0, s16 arg1, s16 arg2) {
     s16 temp_v0;
