@@ -71,6 +71,9 @@ typedef struct ThreeDoorMontyObjSlot84 {
 } ThreeDoorMontyObjSlot84; // sizeof 0x84
 extern ThreeDoorMontyObjSlot84 D_8010D4F4_three_door_monty[];
 
+void func_80109890_three_door_monty(omObjData *);
+extern ThreeDoorMontyObjSlot84 D_8010D704_three_door_monty[];
+
 void func_801059A0_three_door_monty(void) {
     func_8010CBBC_three_door_monty();
 }
@@ -254,7 +257,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80109890_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801099EC_three_door_monty);
+void func_801099EC_three_door_monty(void) {
+    s16 i;
+    ThreeDoorMontyObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 3; i++) {
+        slot = &D_8010D704_three_door_monty[i];
+        obj = omAddObj(0xFA, 5, 0xA, -1, func_80109890_three_door_monty);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80109A90_three_door_monty);
 
