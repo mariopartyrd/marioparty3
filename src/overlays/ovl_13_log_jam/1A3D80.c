@@ -239,7 +239,18 @@ LogJamEntry78 *func_8010910C_log_jam(s16 index) {
     return &D_8010E5C4_log_jam[index];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109140_log_jam);
+void func_80109140_log_jam(s16 id, f32 x, f32 y, f32 z) {
+    LogJamEntry78 *entry;
+
+    if (D_8010E5C4_log_jam != NULL) {
+        entry = &D_8010E5C4_log_jam[id];
+        if (entry->active != 0) {
+            entry->pos.x = x;
+            entry->pos.y = y;
+            entry->pos.z = z;
+        }
+    }
+}
 
 void func_80109190_log_jam(s16 index, f32 xz, f32 y) {
     LogJamEntry78 *entry;
