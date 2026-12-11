@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct GameGuysMagicBoxesObj {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
@@ -51,7 +52,46 @@ void func_8010BB70_game_guys_magic_boxes(void);
 
 extern u8 *D_8010CAE4_game_guys_magic_boxes[3];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010A8C0_game_guys_magic_boxes);
+typedef struct GameGuysSpeeds {
+    /* 0x00 */ s16 v[3][2];
+} GameGuysSpeeds;
+extern GameGuysSpeeds D_8010C5C0_game_guys_magic_boxes;
+extern s16 D_8010CA6E_game_guys_magic_boxes;
+void func_8010BA0C_game_guys_magic_boxes(void);
+void func_8010A8C0_game_guys_magic_boxes(s16 arg0, s16 arg1) {
+    GameGuysSpeeds speeds = D_8010C5C0_game_guys_magic_boxes;
+    s16 i;
+    s32 sel;
+
+    D_8010CA68_game_guys_magic_boxes = 160;
+    D_8010CA6A_game_guys_magic_boxes = 120;
+    D_8010CA6C_game_guys_magic_boxes = 95;
+    D_8010CA6E_game_guys_magic_boxes = arg0;
+    D_8010CA70_game_guys_magic_boxes = arg1;
+    i = 0;
+    sel = (u8)(rand8() % 3);
+    for (; i < 3; i++) {
+        D_8010CA20_game_guys_magic_boxes[i].unk00 = 0;
+        D_8010CA20_game_guys_magic_boxes[i].unk0A = speeds.v[sel][0];
+        D_8010CA20_game_guys_magic_boxes[i].unk0C = speeds.v[sel][1];
+        D_8010CA20_game_guys_magic_boxes[i].unk14 = 1.5f;
+        if (sel == 0) {
+            D_8010CA20_game_guys_magic_boxes[i].unk14 = 1.75f;
+        }
+        D_8010CA20_game_guys_magic_boxes[i].unk10 = i * 120;
+        D_8010CA20_game_guys_magic_boxes[i].unk04 = D_8010CA68_game_guys_magic_boxes + cosdf(D_8010CA20_game_guys_magic_boxes[i].unk0A * D_8010CA20_game_guys_magic_boxes[i].unk10) * D_8010CA6C_game_guys_magic_boxes;
+        D_8010CA20_game_guys_magic_boxes[i].unk06 = D_8010CA6A_game_guys_magic_boxes + sindf(D_8010CA20_game_guys_magic_boxes[i].unk0C * D_8010CA20_game_guys_magic_boxes[i].unk10) * D_8010CA6C_game_guys_magic_boxes;
+        D_8010CA20_game_guys_magic_boxes[i].unk08 = 0;
+    }
+    D_8010CA20_game_guys_magic_boxes[0].unk02 = 1;
+    D_8010CA20_game_guys_magic_boxes[1].unk02 = 2;
+    D_8010CA20_game_guys_magic_boxes[2].unk02 = 4;
+    D_8010CAFC_game_guys_magic_boxes.unk_0E = 0x80;
+    D_8010CAF0_game_guys_magic_boxes.unk_02 = 0x100;
+    func_8010BA0C_game_guys_magic_boxes();
+    func_8010BB70_game_guys_magic_boxes();
+    D_8010CB0C_game_guys_magic_boxes = 0;
+}
 
 void func_8010AB8C_game_guys_magic_boxes(void) {
     func_8010BB70_game_guys_magic_boxes();
