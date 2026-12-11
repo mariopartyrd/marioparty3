@@ -132,7 +132,21 @@ void func_80105C54_crowd_cover(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105CD4_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105EC4_crowd_cover);
+void func_80105EC4_crowd_cover(Vec *pos, Vec *out) {
+    f32 mf[4][4];
+    f32 z;
+
+    func_8007DFE0_main(mf, pos->x, pos->y, pos->z);
+    func_8007DE20_main(mf, D_8010D868_crowd_cover, mf);
+    z = fabs(mf[3][2] * D_8010D8E8_crowd_cover);
+    if (z != 0.0) {
+        out->x = mf[3][0] * 160.0f / z / 1.3333333333333333;
+        out->y = -mf[3][1] * 120.0f / z;
+    }
+    out->x = out->x + 160.0;
+    out->y = out->y + 120.0;
+    out->z = z;
+}
 
 void func_80105FD0_crowd_cover(f32 x, f32 y, f32 dist, Vec *out) {
     f32 mf[4][4];
