@@ -187,8 +187,41 @@ extern OpeningSprSlot D_800D5570_main[];
 void func_80111028_opening(void);
 void func_80111090_opening(void);
 
+extern Vec D_80114C40_opening;
+extern Vec D_80114C4C_opening;
+extern Vec D_80114C58_opening;
+extern s8 D_800D2132_main;
+void func_80030030_main(f32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524000", opObjectInit);
+void opObjectInit(void) {
+    Vec pos;
+    Vec target;
+    Vec up;
+
+    omInitObjMan(0x20, 8);
+    func_800142A0_main(8);
+    func_8004A208_main();
+    func_8000B5F0_main(1);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    pos = D_80114C40_opening;
+    target = D_80114C4C_opening;
+    up = D_80114C58_opening;
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 41.0f, 80.0f, 8000.0f);
+    Hu3DCamSetPositionOrientation(0, &pos, &target, &up);
+    func_80030030_main(1.0f);
+    func_8004A950_main();
+    pfInit();
+    func_8005A6B0_main();
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x80, 0x80, 0x80);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(2, 0, 0, 0);
+    HmfLightDirSet(1, 0.0f, 64.0f, 192.0f);
+    D_800D2132_main = 0;
+}
 
 void opTitleObjectSetup(void) {
     opObjectInit();
