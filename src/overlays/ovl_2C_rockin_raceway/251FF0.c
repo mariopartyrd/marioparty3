@@ -695,7 +695,40 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010C0D8_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010C5E0_rockin_raceway);
+typedef struct RacewayCamKey {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+} RacewayCamKey; // sizeof 0x24
+extern RacewayCamKey D_80111BE0_rockin_raceway[];
+
+void func_8010C5E0_rockin_raceway(s32 i) {
+    if (CRot.x >= 360.0) {
+        CRot.x -= 360.0;
+    } else if (CRot.x < 0.0) {
+        CRot.x += 360.0;
+    }
+    if (CRot.y >= 360.0) {
+        CRot.y -= 360.0;
+    } else if (CRot.y < 0.0) {
+        CRot.y += 360.0;
+    }
+    if (CRot.z >= 360.0) {
+        CRot.z -= 360.0;
+    } else if (CRot.z < 0.0) {
+        CRot.z += 360.0;
+    }
+    D_80111BE0_rockin_raceway[i].center.x = Center.x;
+    D_80111BE0_rockin_raceway[i].center.y = Center.y;
+    D_80111BE0_rockin_raceway[i].center.z = Center.z;
+    D_80111BE0_rockin_raceway[i].rot.x = CRot.x;
+    D_80111BE0_rockin_raceway[i].rot.y = CRot.y;
+    D_80111BE0_rockin_raceway[i].rot.z = CRot.z;
+    D_80111BE0_rockin_raceway[i].zoom = CZoom;
+    D_80111BE0_rockin_raceway[i].unk1C = D_80111BE0_rockin_raceway[i].unk20 = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010C7CC_rockin_raceway);
 
