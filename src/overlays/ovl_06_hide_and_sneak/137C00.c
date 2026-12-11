@@ -87,6 +87,15 @@ typedef struct HideAndSneakObjSlot84 {
 } HideAndSneakObjSlot84; // sizeof 0x84
 extern HideAndSneakObjSlot84 D_8010CC44_hide_and_sneak[];
 
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern const s16 D_8010C754_hide_and_sneak[];
+void func_8010BFE8_hide_and_sneak(omObjData *obj);
+void func_8010BCE8_hide_and_sneak(omObjData *obj);
+void func_8010C0AC_hide_and_sneak(void);
+void func_80105A74_hide_and_sneak(void);
+
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
@@ -452,6 +461,28 @@ void func_8010C0A4_hide_and_sneak(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010C0AC_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010C220_hide_and_sneak);
+void func_8010C220_hide_and_sneak(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x32);
+    omInitObjMan(0x32, 0);
+    func_8004A208_main();
+    func_8010C0AC_hide_and_sneak();
+    HmfLightMaxSet(1);
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, 0.0f, 0.0f, 100.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, 0.0f, 0.0f, 100.0f);
+    HmfLightColorSet(2, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(2, 0.0f, 0.0f, 100.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(D_8010C754_hide_and_sneak, 0);
+    func_80045010_main(D_8010C754_hide_and_sneak, 1);
+    omAddObj(0x5DC, 0, 0, -1, func_8010BFE8_hide_and_sneak);
+    omAddObj(0x5DC, 0, 0, -1, func_8010BCE8_hide_and_sneak);
+    func_80105A74_hide_and_sneak();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C754_hide_and_sneak);
