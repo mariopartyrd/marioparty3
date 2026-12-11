@@ -116,6 +116,16 @@ typedef struct PipeCleanersFade {
 } PipeCleanersFade;
 void func_8000BE5C_main(u16, f32, f32);
 
+typedef struct PipeCleanersPipe {
+    char pad[0x10];
+    s32 state;
+    f32 rot;
+    char pad18[4];
+    f32 x;
+    f32 y;
+    f32 z;
+} PipeCleanersPipe;
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -268,7 +278,15 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", D_8010A1
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", D_8010A188_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106BF8_pipe_cleaners);
+void func_80106BF8_pipe_cleaners(omObjData *obj, PipeCleanersPipe *p) {
+    p->y += 10.0;
+    p->rot += 46.0;
+    Hu3DModelPosSet(obj->model[2], p->x, p->y, p->z);
+    Hu3DModelRotSet(obj->model[2], p->rot, 0.0f, 0.0f);
+    if (p->y >= 240.0) {
+        p->state = 2;
+    }
+}
 
 void func_80106CB4_pipe_cleaners(s32 arg0, PipeCleanersActor14 *actor) {
     func_8001C258_main(actor->obj->model[2], 4, 4);
