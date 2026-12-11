@@ -100,6 +100,8 @@ typedef struct RockinPos58 {
 } RockinPos58;
 void func_8010CADC_rockin_raceway(Vec *, f32);
 
+extern s16 D_80111B54_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -167,7 +169,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108D84_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108ED4_rockin_raceway);
+void func_80108ED4_rockin_raceway(omObjData *obj) {
+    HmfModel *m;
+    s16 model;
+    s32 i;
+
+    if (D_80111B54_rockin_raceway == 0) {
+        for (i = 1; i < 13; i++) {
+            model = obj->model[i];
+            if (model != -1) {
+                m = &HmfModelData[model];
+                if (!(m->unk18 & 4) && D_800CCF58_main[m->unk02].unk02 <= m->unk40) {
+                    m->unk18 |= 4;
+                    m->unk40 = 0.0f;
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108F8C_rockin_raceway);
 
