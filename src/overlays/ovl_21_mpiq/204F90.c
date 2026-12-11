@@ -67,6 +67,9 @@ typedef struct MpiqObjData8 {
     /* 0x04 */ s32 unk04;
 } MpiqObjData8;
 
+void func_8000BE5C_main(u16, f32, f32);
+extern u16 D_8010C9E0_mpiq;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -148,7 +151,16 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C878_mpiq);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C898_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107168_mpiq);
+void func_80107168_mpiq(omObjData *obj) {
+    f32 *angle = obj->data;
+    f32 scale = sindf(*angle) * 0.02f + 1.02;
+
+    func_8000BE5C_main(D_8010C9E0_mpiq, scale, scale);
+    *angle += 5.0f;
+    if (*angle >= 360.0f) {
+        *angle -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010720C_mpiq);
 
