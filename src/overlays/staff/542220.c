@@ -1228,7 +1228,53 @@ void func_8010F4C4_staff(s16 model) {
     bc->unk02++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F9D4_staff);
+typedef struct ResultSparkstaff {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ Vec vel;
+} ResultSparkstaff; // sizeof 0x30
+
+typedef struct ResultSparkstaffState {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 time;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ ResultSparkstaff *sparks;
+} ResultSparkstaffState;
+
+void func_8010F9D4_staff(s16 modelId) {
+    ResultSparkstaffState *st;
+    u16 n;
+    HmfData *hmf;
+    ResultSparkstaff *p;
+    s16 i;
+
+    hmf = HmfModelData[modelId].hmf;
+    st = (ResultSparkstaffState *)HmfModelData[modelId].unkBC;
+    n = hmf->unk1A;
+    if (st->time == 0) {
+        st->flags &= ~4;
+        p = st->sparks;
+        for (i = 0; i < (s16)n; i++, p++) {
+            p->life = p->pos.x = p->pos.y = p->pos.z = 0.0f;
+        }
+        st->time++;
+    }
+    p = st->sparks;
+    for (i = 0; i < (s16)n; i++, p++) {
+        if (p->life > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y += p->vel.y;
+            p->pos.z += p->vel.z;
+            p->pos.y -= 5.0f;
+            p->life -= 0.05f;
+        } else {
+            p->life = 0.0f;
+        }
+    }
+}
 
 void func_8010FB28_staff(void) {
     Process *process = omAddPrcObj(func_8010FB88_staff, 0x3F00, 0x2000, 0);
