@@ -1495,7 +1495,35 @@ void func_8010D784_fowl_play(s16 id, s32 shade) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D81C_fowl_play);
+extern s32 D_8010EB64_fowl_play;
+extern void *D_8010F348_fowl_play;
+extern s32 D_8010F34C_fowl_play;
+
+void func_8010D81C_fowl_play(void) {
+    MgEntityWork *work;
+    s32 i;
+
+    D_8010EB64_fowl_play++;
+    if (D_8010EB64_fowl_play >= 6) {
+        D_8010EB64_fowl_play = 0;
+    }
+    D_8010F34C_fowl_play = 0;
+    for (i = 0; i < D_8010F350_fowl_play; i++) {
+        work = &D_8010F32C_fowl_play[i];
+        if (work->unk_08 != NULL) {
+            D_8010F34C_fowl_play += 0x40 + (work->unk_22 * 8 + work->unk_18 * 32);
+        }
+    }
+    if (D_8010F330_fowl_play[D_8010EB64_fowl_play] != NULL) {
+        HuMemFree(D_8010F330_fowl_play[D_8010EB64_fowl_play]);
+    }
+    if (D_8010F34C_fowl_play != 0) {
+        D_8010F330_fowl_play[D_8010EB64_fowl_play] = HuMemAlloc(D_8010F34C_fowl_play);
+    } else {
+        D_8010F330_fowl_play[D_8010EB64_fowl_play] = NULL;
+    }
+    D_8010F348_fowl_play = D_8010F330_fowl_play[D_8010EB64_fowl_play];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D970_fowl_play);
 
