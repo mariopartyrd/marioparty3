@@ -207,6 +207,8 @@ void func_8010E3FC_duel03(void);
 extern Process *D_8011746C_duel03;
 extern f32 D_801180F4_duel03;
 
+s16 MBDMasuLinkMasuIdGet(u16, u16);
+
 void func_801059D0_duel03(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -1056,7 +1058,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80116EB4_duel03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80116FE4_duel03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80117124_duel03);
+void func_80117124_duel03(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 id = MBDMasuLinkMasuIdGet(player->blink, player->bidx);
+
+    if (id == MBDMasuLinkMasuIdGet(player->clink, player->cidx + 1)) {
+        func_800E9F4C_name_81(0x23, &player->nlink, &player->nidx);
+    }
+}
 
 void func_801171C4_duel03(void) {
     GW_PLAYER *player;
