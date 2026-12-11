@@ -471,7 +471,46 @@ Process *func_80105EB4_duel03(Object *arg0) {
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80105F24_duel03);
+extern s32 D_80105620_name_81;
+extern u16 D_80101994_name_81;
+void func_800D7934_name_81(Vec *, f32);
+void func_800FB0B8_name_81(Object *, s32, s32);
+void func_80105F24_duel03(void) {
+    Process *process = HuPrcCurrentGet();
+    DuelPrcArgs *args = HuPrcCurrentGet()->user_data;
+    GW_PLAYER *player = (GW_PLAYER *)args->unk_00;
+    Object *obj = (Object *)args->unk_04;
+    s32 delay = args->unk_08;
+    s32 wait = args->unk_0C;
+    Vec dest;
+    Vec home;
+
+    if (delay - 5 > 0) {
+        HuPrcSleep(delay - 5);
+    }
+    func_80105EB4_duel03((void *)obj);
+    HuVecSubtract(&dest, &obj->coords, &player->player_obj->coords);
+    if (D_80105620_name_81 == 3 || D_80105620_name_81 == 1) {
+        func_800D7934_name_81(&dest, -90.0f);
+    } else {
+        func_800D7934_name_81(&dest, 90.0f);
+    }
+    HuVecAdd(&dest, &dest, &obj->coords);
+    HuVecCopy3F(&home, &obj->coords);
+    func_800FB0B8_name_81(obj, 3, 0);
+    D_80101994_name_81++;
+    HuPrcChildLink(process, func_800EC1E4_name_81(&obj->coords, (s32)&dest, &obj->coords, 2.0f));
+    HuPrcChildWait();
+    delay = wait;
+    HuPrcSleep(delay);
+    HuPrcChildLink(process, func_800EC1E4_name_81(&obj->coords, (s32)&home, &obj->coords, 2.0f));
+    func_8001C814_main(obj->omObj1->model[0], 0, 4);
+    HuPrcChildWait();
+    func_800EFB00_name_81(obj);
+    func_800D90D0_name_81(obj, -1, 2);
+    D_80101994_name_81--;
+    omDelPrcObj(NULL);
+}
 
 Process *func_801060D4_duel03(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Process *process = omAddPrcObj(func_80105F24_duel03, 10, 0, 0x40);
