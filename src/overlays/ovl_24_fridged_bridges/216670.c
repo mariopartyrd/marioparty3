@@ -50,6 +50,8 @@ typedef struct FridgedBobWork {
     /* 0x40 */ f32 angle;
 } FridgedBobWork;
 
+extern f32 D_8010DA00_fridged_bridges[][2];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 void func_80105F00_fridged_bridges(omObjData *obj) {
@@ -203,7 +205,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109F84_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010A0F4_fridged_bridges);
+s32 func_8010A0F4_fridged_bridges(omObjData *obj, f32 x, f32 y, f32 z) {
+    s32 index = ((u16 *)obj->data)[1];
+    f32 dx;
+    f32 dz;
+    f32 dist;
+
+    if (!(D_8010DA70_fridged_bridges->work[2] & (1 << index))) {
+        return 0;
+    }
+    dx = x - D_8010DA00_fridged_bridges[index][0];
+    dx *= dx;
+    dz = z - D_8010DA00_fridged_bridges[index][1];
+    dz *= dz;
+    dist = HuSqrtf(dx + dz);
+    if (HuSqrtf(6400.0f) < dist) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010A1A4_fridged_bridges);
 
