@@ -50,6 +50,8 @@ extern omObjData *D_8010E8EC_boardresult[];
 extern BoardResultSprSlot D_8010EB88_boardresult[];
 extern s16 D_8010EB9A_boardresult;
 
+extern omObjData *D_8010EB60_boardresult[];
+
 void func_801059A0_boardresult(void) {
     s32 i;
     u32 j;
@@ -132,7 +134,24 @@ s16 func_80106A38_boardresult(s32 dirAndFile) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80106A80_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80106CA8_boardresult);
+void func_80106CA8_boardresult(omObjData *obj) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8010EB60_boardresult[i]->trans.x = sindf(obj->rot.x);
+        D_8010EB60_boardresult[i]->trans.z = cosdf(obj->rot.x);
+    }
+    if (obj->work[0] == 0) {
+        obj->rot.x += 20.0f;
+        if (obj->rot.x >= 360.0f) {
+            obj->rot.x -= 360.0f;
+        }
+    } else if (obj->rot.x < 360.0f) {
+        obj->rot.x += 20.0f;
+    } else {
+        obj->rot.x = 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80106DA4_boardresult);
 
