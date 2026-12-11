@@ -140,6 +140,18 @@ extern Gfx D_80114020_stardust_battle[];
 extern s16 D_800CDD6A_main;
 extern HmfModel *HmfModelData;
 
+typedef struct StardustWorkF {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ char unk_06[0x1E];
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ char unk_26[2];
+    /* 0x28 */ f32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ f32 unk_30;
+} StardustWorkF;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -350,7 +362,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010BFE4_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C06C_stardust_battle);
+void func_8010C06C_stardust_battle(void) {
+    StardustWorkF *work;
+
+    if (D_80114B18_stardust_battle != NULL) {
+        work = (StardustWorkF *)func_80111FEC_stardust_battle(D_80114B18_stardust_battle);
+        work->unk_2C = 0;
+        work->unk_24 = 0;
+        if (work->unk_04 != 7) {
+            work->unk_28 = work->unk_30 = 0.0f;
+            work->unk_04 = 11;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C0C8_stardust_battle);
 
