@@ -233,7 +233,50 @@ void func_80105FE8_opduel(s32 arg0, s32 arg1) {
     HuMemMemoryFreePerm(temp_v0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106070_opduel);
+extern Object *D_8010920C_opduel;
+extern omObjData *D_80109210_opduel;
+extern Process *D_80109218_opduel;
+extern UnkBoard4 *D_8010921C_opduel;
+extern UnkBoard4 *D_80109220_opduel;
+
+void func_80106070_opduel(omObjData *obj) {
+    s32 i;
+
+    if (WipeStatGet() == 0) {
+        if (D_80109214_opduel != -1) {
+            func_8000D044_main(D_80109214_opduel);
+            D_80109214_opduel = -1;
+        }
+        if (D_80109208_opduel != NULL) {
+            func_800D8F3C_name_81(D_80109208_opduel);
+            D_80109208_opduel = NULL;
+        }
+        if (D_8010920C_opduel != NULL) {
+            func_800D8F3C_name_81(D_8010920C_opduel);
+            D_8010920C_opduel = NULL;
+        }
+        if (D_80109210_opduel != NULL) {
+            omDelObj(D_80109210_opduel);
+            D_80109210_opduel = NULL;
+        }
+        if (D_80109218_opduel != NULL) {
+            omDelPrcObj(D_80109218_opduel);
+            D_80109218_opduel = NULL;
+        }
+        if (D_8010921C_opduel != NULL) {
+            func_800F4584_name_81(D_8010921C_opduel);
+            D_8010921C_opduel = NULL;
+        }
+        if (D_80109220_opduel != NULL) {
+            func_800F4584_name_81(D_80109220_opduel);
+            D_80109220_opduel = NULL;
+        }
+        for (i = 0; i < 2; i++) {
+            func_800D8F0C_name_81(D_80109574_opduel[i]->player_obj);
+        }
+        omDelObj(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801061C4_opduel);
 
