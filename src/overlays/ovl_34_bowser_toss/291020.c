@@ -94,6 +94,23 @@ extern Gfx D_8010F4F0_bowser_toss[];
 extern s16 D_800CDD6A_main;
 extern HmfModel *HmfModelData;
 
+typedef struct BowserTossInit {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ char pad04[0xC];
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ s16 unk22;
+    /* 0x24 */ s16 unk24;
+    /* 0x26 */ char pad26[0x36];
+    /* 0x5C */ s32 unk5C;
+    /* 0x60 */ char pad60[4];
+} BowserTossInit;
+void func_8010882C_bowser_toss(omObjData *);
+extern omObjData *D_8010FB88_bowser_toss;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
 void func_80105C80_bowser_toss(omObjData *obj) {
@@ -168,7 +185,25 @@ void func_8010847C_bowser_toss(omObjData *obj, s16 a, s16 b) {
     second->hmf = hmf;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801084DC_bowser_toss);
+void func_801084DC_bowser_toss(void) {
+    BowserTossInit *p;
+    s32 i;
+
+    p = (BowserTossInit *)(D_8010FB8C_bowser_toss = (s32)HuMemAllocTag(0xC8, 0x7918));
+    memset(p, 0, 0xC8);
+    for (i = 0; i < 2; i++, p++) {
+        p->unk00 = 0;
+        p->unk5C = 0;
+        p->unk10 = 0;
+        p->unk14 = 120.0f;
+        p->unk18 = 0;
+        p->unk1C = 0;
+        p->unk20 = -1;
+        p->unk22 = 0;
+        p->unk24 = 0;
+    }
+    D_8010FB88_bowser_toss = omAddObj(0x14, 0, 0, -1, func_8010882C_bowser_toss);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010858C_bowser_toss);
 
