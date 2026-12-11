@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct EyeSoreSlot {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ char unk04[0x80];
@@ -338,7 +339,27 @@ void func_8010A8EC_eye_sore(omObjData *obj) {
 void func_8010A97C_eye_sore(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010A984_eye_sore);
+typedef struct CamViewDef {
+    /* 0x00 */ f32 scissor[4];
+    /* 0x10 */ f32 viewport[6];
+    /* 0x28 */ f32 fov;
+} CamViewDef; // sizeof 0x2C
+extern CamViewDef D_8010ACF8_eye_sore[];
+void func_8010A984_eye_sore(void) {
+    omObjData *obj;
+    s32 i;
+
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 4;
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(4);
+    func_8000B710_main(4);
+    for (i = 0; i < 4; i++) {
+        ScissorSet(i, D_8010ACF8_eye_sore[i].scissor[0], D_8010ACF8_eye_sore[i].scissor[1], D_8010ACF8_eye_sore[i].scissor[2], D_8010ACF8_eye_sore[i].scissor[3]);
+        ViewportSet(i, D_8010ACF8_eye_sore[i].viewport[0], D_8010ACF8_eye_sore[i].viewport[1], D_8010ACF8_eye_sore[i].viewport[2], D_8010ACF8_eye_sore[i].viewport[3], D_8010ACF8_eye_sore[i].viewport[4], D_8010ACF8_eye_sore[i].viewport[5]);
+        Hu3DCamSetPerspective(i, D_8010ACF8_eye_sore[i].fov, 80.0f, 8000.0f);
+    }
+}
 
 void func_8010AAF8_eye_sore(void) {
     Hu3DAnimInit(0x32);
