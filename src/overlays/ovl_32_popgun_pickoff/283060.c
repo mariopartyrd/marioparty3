@@ -1281,7 +1281,23 @@ void func_8010B200_popgun_pickoff(s32 id, s32 dark) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B300_popgun_pickoff);
+void func_8010B300_popgun_pickoff(s32 id, s32 flip) {
+    MgEntityWork *work;
+    s32 i;
+
+    work = &D_8010DDD8_popgun_pickoff[id];
+    if (flip) {
+        for (i = 0; i < work->unk_18; i++) {
+            work->unk_04[i * 2].v.tc[0] = ((MgTexInfo *)work->unk_08)->unk00->unk04 << 6;
+            work->unk_04[i * 2 + 1].v.tc[0] = 0;
+        }
+    } else {
+        for (i = 0; i < work->unk_18; i++) {
+            work->unk_04[i * 2].v.tc[0] = 0;
+            work->unk_04[i * 2 + 1].v.tc[0] = ((MgTexInfo *)work->unk_08)->unk00->unk04 << 6;
+        }
+    }
+}
 
 void func_8010B3D0_popgun_pickoff(s32 id, s32 vertical) {
     MgEntityWork *work;
