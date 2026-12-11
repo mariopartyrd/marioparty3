@@ -35,7 +35,98 @@ typedef struct EndOfTheLineWork {
 extern Vec D_8010C7A0_end_of_the_line[];
 extern Vec D_8010C788_end_of_the_line[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
+typedef struct EotlRect {
+    s16 x0;
+    s16 y0;
+    s16 x1;
+    s16 y1;
+} EotlRect;
+typedef struct EotlSprPair {
+    s16 unk0;
+    s16 unk2;
+} EotlSprPair;
+extern EotlRect D_8010C600_end_of_the_line[];
+extern EotlRect D_8010C610_end_of_the_line[];
+extern u8 D_8010C5A0_end_of_the_line[];
+extern omObjData *D_8010C73C_end_of_the_line[];
+extern s16 D_8010C76E_end_of_the_line;
+extern s16 D_8010C770_end_of_the_line;
+extern s16 D_8010C772_end_of_the_line;
+extern s16 D_8010C774_end_of_the_line;
+extern s16 D_8010C776_end_of_the_line;
+extern EotlSprPair D_8010C778_end_of_the_line;
+extern EotlSprPair D_8010C77C_end_of_the_line;
+extern s16 D_8010C780_end_of_the_line;
+extern Vec D_8010C7B8_end_of_the_line[];
+void HmfLightStatSet(s32, s32, s32);
+void func_8000B710_main(s32);
+void func_80045C2C_main(void);
+void func_800E5EA0_minigame(void *);
+void func_80105E0C_end_of_the_line(omObjData *);
+void func_80106444_end_of_the_line(omObjData *);
+void func_80107F0C_end_of_the_line(void);
+void func_801082D8_end_of_the_line(omObjData *);
+void func_8010C060_end_of_the_line(omObjData *);
+void func_8010C3F4_end_of_the_line(void);
+
+void func_801059A0_end_of_the_line(void) {
+    omObjData *obj;
+    s32 i;
+
+    omInitObjMan(30, 0);
+    func_8004A208_main();
+    func_80045C2C_main();
+    func_8000B690_main(2);
+    func_8000B710_main(2);
+    for (i = 0; i < 2; i++) {
+        D_8010C7A0_end_of_the_line[i].x = 0.0f;
+        D_8010C7A0_end_of_the_line[i].y = 200.0f;
+        D_8010C7A0_end_of_the_line[i].z = 0.0f;
+        D_8010C788_end_of_the_line[i].x = 0.0f;
+        D_8010C788_end_of_the_line[i].y = 300.0f;
+        D_8010C788_end_of_the_line[i].z = 1000.0f;
+        D_8010C7B8_end_of_the_line[i].x = 0.0f;
+        D_8010C7B8_end_of_the_line[i].y = 0.1f;
+        D_8010C7B8_end_of_the_line[i].z = 0.0f;
+        Hu3DCamSetPerspective(i, 60.0f, 80.0f, 20000.0f);
+        ScissorSet(i, D_8010C600_end_of_the_line[i].x0, D_8010C600_end_of_the_line[i].y0, D_8010C600_end_of_the_line[i].x1, D_8010C600_end_of_the_line[i].y1);
+        ViewportSet(i, D_8010C610_end_of_the_line[i].x0, D_8010C610_end_of_the_line[i].y0, 511.0f, D_8010C610_end_of_the_line[i].x1, D_8010C610_end_of_the_line[i].y1, 511.0f);
+    }
+    obj = omAddObj(0x7FDA, 0, 0, -1, func_8010C060_end_of_the_line);
+    obj->work[0] = 2;
+    omSetStatBit(obj, 0xA0);
+    HmfLightMaxSet(3);
+    HmfLightColorSet(1, 0x40, 0x40, 0x60);
+    HmfLightDirSet(1, 3.0f, 89.0f, 80.0f);
+    HmfLightStatSet(1, 1, 1);
+    HmfLightColorSet(3, 0, 0, 0);
+    HmfLightDirSet(3, -115.0f, 6.0f, -33.0f);
+    HmfLightStatSet(2, 1, 1);
+    omAddObj(0, 0, 0, -1, func_80105E0C_end_of_the_line);
+    {
+        omObjData *o = omAddObj(10, 30, 0, -1, func_80106444_end_of_the_line);
+
+        D_8010C738_end_of_the_line = o;
+        omSetStatBit(o, 0x100);
+    }
+    for (i = 0; i < 2; i++) {
+        D_8010C73C_end_of_the_line[i] = obj = omAddObj(20, 6, 12, -1, func_801082D8_end_of_the_line);
+        obj->work[0] = i;
+    }
+    D_8010C76E_end_of_the_line = func_8000B838_main(0x54001A);
+    D_8010C770_end_of_the_line = func_8000B838_main(0x540018);
+    D_8010C772_end_of_the_line = func_8000B838_main(0x540019);
+    D_8010C774_end_of_the_line = func_8000B838_main(0x540013);
+    D_8010C776_end_of_the_line = func_8000B838_main(0x54001B);
+    D_8010C778_end_of_the_line.unk0 = func_8000B838_main(0x540015);
+    D_8010C778_end_of_the_line.unk2 = func_8000B838_main(0x540014);
+    D_8010C77C_end_of_the_line.unk0 = func_8000B838_main(0x540017);
+    D_8010C77C_end_of_the_line.unk2 = func_8000B838_main(0x540016);
+    D_8010C780_end_of_the_line = func_8000B838_main(0x38001F);
+    func_80107F0C_end_of_the_line();
+    func_8010C3F4_end_of_the_line();
+    func_800E5EA0_minigame(D_8010C5A0_end_of_the_line);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80105E0C_end_of_the_line);
 
