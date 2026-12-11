@@ -157,6 +157,8 @@ typedef struct {
 } S16Tbl12;
 extern S16Tbl12 D_80114BD8_duel10;
 
+extern s32 D_80114A3C_duel10;
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -512,7 +514,17 @@ void func_8010EC60_duel10(void) {
     player->rev = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ECA0_duel10);
+void func_8010ECA0_duel10(s32 arg0, s32 mesNo) {
+    Duel10WindowArgs *args = (Duel10WindowArgs *)arg0;
+
+    func_8005B43C_main(args->window, mesNo, -1, -1);
+    func_80060C14_main(args->window, 1);
+    func_800EF754_name_81(args->window);
+    D_80114A3C_duel10 = 1;
+    func_80060EA8_main(args->window, 1);
+    func_8005D294_main(args->window);
+    HuPrcVSleep();
+}
 
 void func_8010ED14_duel10(Duel10WindowArgs *args, s32 mesNo) {
     func_8005B43C_main(args->window, mesNo, -1, -1);
