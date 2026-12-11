@@ -223,7 +223,19 @@ void func_80105B3C_stacked_deck(s32 arg0) {
     D_800D20A1_main[GwPlayer[arg0].pad] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80105BB4_stacked_deck);
+void func_80105BB4_stacked_deck(f32 x0, f32 z0, f32 x1, f32 z1) {
+    f32 dx;
+    f32 dz;
+    f32 zoom;
+    f32 rot;
+
+    dx = __builtin_fabs(x0 - x1) * 5.0;
+    dz = __builtin_fabs(z0 - z1) * 5.0;
+    zoom = sqrtf(dx * dx + dz * dz);
+    rot = func_801059BC_stacked_deck(atan2df(dx, dz), 0.0f);
+    osSyncPrintf("Zoom = %f\n", zoom);
+    osSyncPrintf("Rot  = %f\n", 360.0f - rot);
+}
 
 void func_80105CBC_stacked_deck(s32 arg0) {
     s16 no = arg0;
