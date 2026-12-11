@@ -1239,14 +1239,98 @@ void func_8010B5B4_popgun_pickoff(s16 id, s32 shade) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B64C_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B7A0_popgun_pickoff);
-
 typedef struct PopgunPickoffDrawCam {
     /* 0x00 */ char unk00[0x10];
     /* 0x10 */ Vec pos;
     /* 0x1C */ Vec at;
     /* 0x28 */ Vec up;
-} PopgunPickoffDrawCam;
+} PopgunPickoffDrawCam; // sizeof 0x34
+
+typedef struct PopgunPickoffSortNode {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ void *unk08;
+    /* 0x0C */ struct PopgunPickoffSortNode *prev;
+    /* 0x10 */ struct PopgunPickoffSortNode *next;
+    /* 0x14 */ char unk14[0xC];
+    /* 0x20 */ u16 unk20;
+    /* 0x22 */ char unk22[6];
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ char unk2C[0x14];
+    /* 0x40 */ Vec pos;
+    /* 0x4C */ char unk4C[0x18];
+    /* 0x64 */ f32 depth;
+} PopgunPickoffSortNode; // sizeof 0x68
+
+extern PopgunPickoffSortNode D_8010DE00_popgun_pickoff;
+extern PopgunPickoffSortNode D_8010DE68_popgun_pickoff;
+void func_8007DFE0_main(void *, f32, f32, f32);
+void func_8007DE20_main(void *, void *, void *);
+
+void func_8010B7A0_popgun_pickoff(PopgunPickoffDrawCam *cam, void *view) {
+    PopgunPickoffSortNode tail1;
+    PopgunPickoffSortNode tail2;
+    u8 pad[0x400];
+    f32 mtx[4][4];
+    PopgunPickoffSortNode *node;
+    PopgunPickoffSortNode *p;
+    f32 xmin;
+    f32 xmax;
+    f32 zmin;
+    f32 zmax;
+    f64 z;
+    s32 i;
+
+    xmin = cam->at.x - 640.0;
+    xmax = cam->at.x + 640.0;
+    zmin = cam->at.z - 640.0;
+    zmax = cam->at.z + 640.0;
+    D_8010DE00_popgun_pickoff.depth = 0.0f;
+    D_8010DE68_popgun_pickoff.depth = 99999.9f;
+    tail1.depth = -99999.9f;
+    tail2.depth = 0.0f;
+    D_8010DE68_popgun_pickoff.prev = NULL;
+    D_8010DE00_popgun_pickoff.prev = NULL;
+    D_8010DE00_popgun_pickoff.next = &tail1;
+    D_8010DE68_popgun_pickoff.next = &tail2;
+    tail1.prev = &D_8010DE00_popgun_pickoff;
+    tail2.prev = &D_8010DE68_popgun_pickoff;
+    tail2.next = NULL;
+    tail1.next = NULL;
+    for (i = 0; i < D_8010DDF0_popgun_pickoff; i++) {
+        node = (PopgunPickoffSortNode *)&D_8010DDD8_popgun_pickoff[i];
+        if (node->unk08 == NULL) {
+            continue;
+        }
+        if (node->pos.x < xmin || xmax < node->pos.x) {
+            continue;
+        }
+        if (node->pos.z < zmin || zmax < node->pos.z) {
+            continue;
+        }
+        func_8007DFE0_main(mtx, node->pos.x, node->pos.y, node->pos.z);
+        func_8007DE20_main(mtx, view, mtx);
+        node->depth = mtx[3][2];
+        z = node->depth;
+        if (z > 0.0) {
+            continue;
+        }
+        if ((node->unk28 & 0x1000) && node->unk20 < 0x100) {
+            node->depth = -z;
+            p = &D_8010DE68_popgun_pickoff;
+        } else {
+            p = &D_8010DE00_popgun_pickoff;
+        }
+        for (p = p->next; p->depth > node->depth; p = p->next) {
+        }
+        p->prev->next = node;
+        node->prev = p->prev;
+        node->next = p;
+        p->prev = node;
+    }
+    tail1.prev->next = tail2.prev->next = NULL;
+}
+
+// PopgunPickoffDrawCam is defined above func_8010B7A0_popgun_pickoff
 
 typedef struct PopgunPickoffDrawNode {
     /* 0x00 */ char unk00[0x10];
