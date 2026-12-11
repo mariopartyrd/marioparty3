@@ -19,9 +19,33 @@ typedef struct MarioPuzzleCell {
 } MarioPuzzleCell; // sizeof 0x14
 extern MarioPuzzleCell D_801102E0_marios_puzzle_party[][6][40];
 
+extern s32 D_801160E8_marios_puzzle_party;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801059A0_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80105C98_marios_puzzle_party);
+void func_80105C98_marios_puzzle_party(void) {
+    s32 exit = 0;
+
+    while (TRUE) {
+        if (D_800D530C_main == 1) {
+            exit = 1;
+        }
+        if (exit) {
+            D_801160E8_marios_puzzle_party = 1;
+            WipeCreateOut(0, 20);
+            HuAudSeqFadeOut(30);
+            func_8004AB0C_main(30);
+            while (WipeStatGet() != 0) {
+                HuPrcVSleep();
+            }
+            func_8001F38C_main(0, 0, 0);
+            func_8005F524_main();
+            omOvlKill();
+            omOvlReturnEx(1);
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80105D50_marios_puzzle_party);
 
