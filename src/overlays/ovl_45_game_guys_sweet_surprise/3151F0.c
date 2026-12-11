@@ -309,6 +309,56 @@ void func_8010C72C_game_guys_sweet_surprise(s16 active, s16 cx, s16 cy, s16 r, s
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010C924_game_guys_sweet_surprise);
+void func_8010C924_game_guys_sweet_surprise(s16 x0, s16 y0, s16 x1, s16 y1) {
+    s16 dx;
+    s16 dy;
+    s16 err;
+    u8 *p;
+
+    if (x0 > x1) {
+        dx = x0 - x1;
+    } else {
+        dx = x1 - x0;
+    }
+    if (y0 > y1) {
+        dy = y0 - y1;
+    } else {
+        dy = y1 - y0;
+    }
+    err = dy / 2;
+    if (x0 <= x1) {
+        for (; y0 <= y1; y0++) {
+            err -= dx;
+            if (err < 0) {
+                err += dy;
+                x0++;
+            }
+            if (((u16)x0 < 320) & (y0 >= 0) && y0 < 240) {
+                p = &D_8010D0EC_game_guys_sweet_surprise.values[D_8010D0FC_game_guys_sweet_surprise][x0 / 2] + y0 * 160;
+                if (x0 & 1) {
+                    *p |= 7;
+                } else {
+                    *p |= 0x70;
+                }
+            }
+        }
+    } else {
+        for (; y0 <= y1; y0++) {
+            err -= dx;
+            if (err < 0) {
+                err += dy;
+                x0--;
+            }
+            if (((u16)x0 < 320) & (y0 >= 0) && y0 < 240) {
+                p = &D_8010D0EC_game_guys_sweet_surprise.values[D_8010D0FC_game_guys_sweet_surprise][x0 / 2] + y0 * 160;
+                if (x0 & 1) {
+                    *p |= 7;
+                } else {
+                    *p |= 0x70;
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", D_8010CE40_game_guys_sweet_surprise);
