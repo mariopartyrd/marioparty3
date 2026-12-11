@@ -152,6 +152,16 @@ typedef struct StardustWorkF {
     /* 0x30 */ f32 unk_30;
 } StardustWorkF;
 
+typedef struct StardustWorkG {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ char unk_06[0x12];
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ char unk_1C[0x30];
+    /* 0x4C */ Vec unk_4C;
+} StardustWorkG;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -443,7 +453,20 @@ void func_8010C44C_stardust_battle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C498_stardust_battle);
+void func_8010C498_stardust_battle(void) {
+    StardustWorkG *work;
+
+    if (D_80114B18_stardust_battle != NULL) {
+        work = (StardustWorkG *)func_80111FEC_stardust_battle(D_80114B18_stardust_battle);
+        work->unk_18 = 0;
+        work->unk_00 = 0;
+        work->unk_04 = 0x11;
+        HuAudFXPlay(0x50B);
+        work->unk_4C.x = D_80114B18_stardust_battle->trans.x;
+        work->unk_4C.y = D_80114B18_stardust_battle->trans.y;
+        work->unk_4C.z = D_80114B18_stardust_battle->trans.z;
+    }
+}
 
 s32 func_8010C508_stardust_battle(void) {
     s32 ret = 0;
