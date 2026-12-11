@@ -383,7 +383,20 @@ void func_800E19FC_minigame(MinigameSeWork *work, s32 se) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1A9C_minigame);
+void func_800E1A9C_minigame(MinigameSeWork *work, s32 se) {
+    s8 player = work->unk59;
+    s16 id = D_800EB784_minigame[player][se];
+
+    if (id >= 0) {
+        if (work->unkC4 != se) {
+            work->unkC5 = func_8004AC98_main(id, player);
+            work->unkC4 = se;
+            D_800EBE10_minigame[work->unk59] = id;
+        }
+    } else {
+        work->unkC4 = -1;
+    }
+}
 
 void func_800E1B3C_minigame(void) {
     s32 i;
