@@ -167,6 +167,8 @@ void func_8010F864_duel10(void);
 extern Process *D_80114A64_duel10;
 extern f32 D_80114CE8_duel10;
 
+extern f32 D_80114A44_duel10;
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -559,7 +561,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EDF8_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EEE4_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EF98_duel10);
+void func_8010EF98_duel10(void) {
+    f32 angle = 0.0f;
+    char *name = "neji";
+    BellMotion *motion;
+    s16 model;
+
+    while (TRUE) {
+        model = D_80114CD4_duel10->omObj1->model[0];
+        func_8002FD8C_main(model, HmfModelData[model].unk02, name, 0x4C, 0x46);
+        motion = func_8001D33C_main(D_80114CD4_duel10->omObj1->model[0], name);
+        angle += D_80114A44_duel10;
+        if (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+        motion->unk_14 = angle;
+        HuPrcVSleep();
+    }
+}
 
 void func_8010F070_duel10(void) {
     func_8002FD8C_main(D_80114CD4_duel10->omObj1->model[0], HmfModelData[D_80114CD4_duel10->omObj1->model[0]].unk02, D_80114BBC_duel10, 0x4C, 0x46);
