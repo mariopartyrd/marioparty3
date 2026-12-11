@@ -99,6 +99,15 @@ typedef struct MinigameArea {
     /* 0x4C */ s16 maxZ;
 } MinigameArea;
 
+typedef struct MinigameSeWork {
+    /* 0x00 */ char unk00[0x59];
+    /* 0x59 */ s8 unk59;
+    /* 0x5A */ char unk5A[0x6A];
+    /* 0xC4 */ s8 unkC4;
+    /* 0xC5 */ s8 unkC5;
+} MinigameSeWork;
+extern s16 D_800EBE10_minigame[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
 void func_800E123C_minigame(omObjData *obj, u16 index, s32 dataNum, s32 attr, f32 speed) {
@@ -359,7 +368,20 @@ void func_800E19F0_minigame(s8 arg0) {
     D_800EB739_minigame = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E19FC_minigame);
+void func_800E19FC_minigame(MinigameSeWork *work, s32 se) {
+    s8 player = work->unk59;
+    s16 id = D_800EB784_minigame[player][se];
+
+    if (id >= 0) {
+        if (work->unkC4 != se) {
+            work->unkC5 = func_8004AC98_main(id, player);
+            work->unkC4 = se;
+            D_800EBE10_minigame[work->unk59] = id;
+        }
+    } else {
+        work->unkC4 = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1A9C_minigame);
 
