@@ -139,7 +139,35 @@ s16 func_80105AFC_opboardtutorial(s32 arg0, s32 arg1) {
     return model;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80105C7C_opboardtutorial);
+s32 MBRand(f32);
+s32 func_80105C7C_opboardtutorial(s16 model, f32 x, f32 y, f32 z) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    OpSwirlWork *work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    OpSwirlParticle *particle = work->particles;
+    f32 a;
+    s16 i;
+
+    work->center.x = x;
+    work->center.y = y;
+    work->center.z = z;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        if (particle->riseAngle >= 180.0f) {
+            particle->angle = MBRand(360.0f);
+            particle->radius = work->maxRadius / 10.0f;
+            a = MBRand(150.0f);
+            a -= 75.0f;
+            if (a < 0.0f) {
+                a += 360.0f;
+            }
+            particle->yScale = sindf(a);
+            particle->xzScale = cosdf(a);
+            particle->height = 0;
+            particle->riseAngle = 0.0f;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_80105DE0_opboardtutorial(s16 model) {
     HmfData *hmf = HmfModelData[model].hmf;
