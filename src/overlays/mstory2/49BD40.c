@@ -753,7 +753,21 @@ s32 func_801072F8_mstory2(s16 model) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801073A4_mstory2);
+void func_801073A4_mstory2(omObjData *obj, f32 height, s32 time) {
+    f32 dx;
+    f32 dz;
+    f32 t;
+    s16 n;
+
+    n = time;
+    dx = height * sindf(HmfModelData[obj->model[1]].rot.y);
+    dz = height * cosdf(HmfModelData[obj->model[1]].rot.y);
+    for (t = 0.0f; t < n; t += 1.0f) {
+        HmfModelData[obj->model[2]].pos.x = HmfModelData[obj->model[1]].pos.x += dx;
+        HmfModelData[obj->model[2]].pos.z = HmfModelData[obj->model[1]].pos.z += dz;
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80107540_mstory2);
 
