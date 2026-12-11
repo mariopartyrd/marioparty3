@@ -69,6 +69,11 @@ typedef struct BeatIconWork {
     /* 0x18 */ BeatSprInfo *info;
 } BeatIconWork;
 
+void func_800335BC_main(void *, void *);
+extern s32 D_8010C500_the_beat_goes_on;
+extern f32 D_8010C504_the_beat_goes_on;
+void func_8010B0E0_the_beat_goes_on(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801059A0_the_beat_goes_on);
 
 void func_80105C68_the_beat_goes_on(BeatGoesOnPlayer *player) {
@@ -189,7 +194,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010AF10_the_beat_goes_on);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010B058_the_beat_goes_on);
+void func_8010B058_the_beat_goes_on(omObjData *obj) {
+    obj->func = func_8010B0E0_the_beat_goes_on;
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->model[0] = func_8000B108_main(0x410005, 0x699);
+    func_8001C954_main(obj->model[0]);
+    func_800335BC_main("mizu_DEF", &D_8010C500_the_beat_goes_on);
+    D_8010C504_the_beat_goes_on = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010B0E0_the_beat_goes_on);
 
