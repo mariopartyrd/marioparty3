@@ -25,7 +25,7 @@ extern Vec D_80113B04_option;
 extern Vec D_80113B10_option;
 extern Vec D_80113B1C_option;
 void func_80106508_option(Vec *, Vec *, Vec *);
-void func_8010737C_option(Vec *, Vec *, s32);
+omObjData *func_8010737C_option(Vec *, Vec *, s32);
 u32 func_80109504_option(void);
 void func_8010FB40_option(s32, s32);
 void func_80112084_option(void);
@@ -406,7 +406,26 @@ omObjData *func_80106F88_option(Vec *pos, Vec *target, s32 time) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80107058_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010737C_option);
+void func_80107058_option(omObjData *);
+
+omObjData *func_8010737C_option(Vec *pos, Vec *target, s32 time) {
+    omObjData *obj;
+    OptionCamMove *m;
+
+    func_80106B78_option();
+    obj = omAddObj(6, 0, 0, -1, func_80107058_option);
+    obj->work[0] = 0;
+    obj->work[1] = 0;
+    D_80114728_option.obj = obj;
+    D_80114728_option.time = 0;
+    D_80114728_option.duration = time;
+    m = (&D_80114728_option);
+    HuVecCopy3F(&m->target, (Vec *)((u8 *)m - 0x28));
+    HuVecCopy3F(&m->pos, (Vec *)((u8 *)m - 0x34));
+    HuVecCopyXYZ(&m->target2, target->x, target->y, target->z);
+    HuVecCopyXYZ(&m->pos2, pos->x, pos->y, pos->z);
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010744C_option);
 
