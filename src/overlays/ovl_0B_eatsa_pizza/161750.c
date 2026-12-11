@@ -21,6 +21,11 @@ void func_8007DE20_main(f32 a[4][4], f32 b[4][4], f32 r[4][4]);
 
 extern f32 D_80109390_eatsa_pizza;
 
+void func_800E1490_minigame(s32);
+void func_801084F8_eatsa_pizza(omObjData *obj);
+void func_80108470_eatsa_pizza(omObjData *obj);
+extern s16 D_80109350_eatsa_pizza;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801059A0_eatsa_pizza);
 
 void func_80105AF4_eatsa_pizza(omObjData *obj) {
@@ -108,7 +113,13 @@ void func_801083A8_eatsa_pizza(omObjData *arg0, func_800E1BA8_minigame_ObjData *
     *arg2 = temp_data->unk158;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801083BC_eatsa_pizza);
+void func_801083BC_eatsa_pizza(void) {
+    D_800EBE28_minigame = 0;
+    func_800E1490_minigame(0);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 1, 0, -1, func_80108470_eatsa_pizza);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 1, 0, -1, func_801084F8_eatsa_pizza);
+    D_80109350_eatsa_pizza = 0;
+}
 
 void func_80108470_eatsa_pizza(omObjData *obj) {
     D_80109278_eatsa_pizza = func_80108FA4_eatsa_pizza(0x2C0000);
