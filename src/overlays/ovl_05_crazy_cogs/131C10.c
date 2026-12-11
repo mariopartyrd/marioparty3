@@ -1,4 +1,14 @@
 #include "common.h"
+typedef struct CogsSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} CogsSlot; // sizeof 0x84
+void func_80108B0C_crazy_cogs(omObjData *);
+extern omObjData *D_800EC598_minigame[];
+extern u8 D_8010B991_crazy_cogs[];
+extern CogsSlot D_8010BC84_crazy_cogs[];
+extern u8 D_8010DE10_crazy_cogs[];
+
 void func_801065F0_crazy_cogs(omObjData *);
 extern f32 D_8010B9A8_crazy_cogs;
 extern f32 D_8010DE14_crazy_cogs;
@@ -357,7 +367,44 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801087B8_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80108B0C_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80108EE8_crazy_cogs);
+void func_80108EE8_crazy_cogs(void) {
+    s16 k = 0;
+    u16 type = 0;
+    s32 j = 0;
+    s16 i;
+    CogsSlot *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group != 0) {
+            switch (i) {
+                case 0:
+                    type = 0;
+                    break;
+                case 1:
+                    type = 1;
+                    break;
+                case 2:
+                    type = 2;
+                    break;
+                case 3:
+                    type = 3;
+                    break;
+            }
+            slot = &D_8010BC84_crazy_cogs[j];
+            obj = omAddObj(900, 9, 60, -1, func_80108B0C_crazy_cogs);
+            obj->work[0] = type;
+            slot->obj = obj;
+            obj->work[1] = j;
+            j++;
+            D_800EC598_minigame[(u16)D_800EC280_minigame] = obj;
+            D_800EC280_minigame++;
+            D_8010B991_crazy_cogs[k] = GwPlayer[obj->work[0]].chr;
+            D_8010DE10_crazy_cogs[k] = obj->work[0];
+            k++;
+        }
+    }
+}
 
 void func_80109084_crazy_cogs(void) {
 }
