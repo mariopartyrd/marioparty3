@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct BBLModelPos {
     /* 0x00 */ f32 x[5];
     /* 0x14 */ f32 y[5];
@@ -82,7 +83,56 @@ extern s16 D_80109B08_bobbing_bow_loons;
 void func_80107A7C_bobbing_bow_loons(void);
 s16 func_8000CED8_main(s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
+void func_80105AE8_bobbing_bow_loons(void);
+void func_801093DC_bobbing_bow_loons(void);
+void func_8010728C_bobbing_bow_loons(void);
+void func_80109044_bobbing_bow_loons(void);
+void func_80109680_bobbing_bow_loons(void);
+void func_800E5EA0_minigame(void *);
+extern s32 D_800EBE24_minigame;
+extern u8 D_800EBEB0_minigame[];
+extern u8 D_80109720_bobbing_bow_loons[];
+extern s8 D_80109B04_bobbing_bow_loons;
+extern s16 D_80109B06_bobbing_bow_loons;
+void func_80021BE0_main(void *, s32);
+void func_80105B64_bobbing_bow_loons(void);
+void func_80105D04_bobbing_bow_loons(void);
+void func_801065C8_bobbing_bow_loons(void);
+void func_80106A34_bobbing_bow_loons(omObjData *);
+void func_80106CC0_bobbing_bow_loons(void);
+void func_801074CC_bobbing_bow_loons(void);
+void func_8010805C_bobbing_bow_loons(void);
+
+void func_801059A0_bobbing_bow_loons(void) {
+    omInitObjMan(30, 10);
+    Hu3DAnimInit(16);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(0x40);
+    func_80105AE8_bobbing_bow_loons();
+    func_8004A208_main();
+    func_8001F38C_main(0, 0, 0);
+    func_800E5EA0_minigame(D_80109720_bobbing_bow_loons);
+    WipeCreateIn(0xFF, 16);
+    func_80105B64_bobbing_bow_loons();
+    func_80105D04_bobbing_bow_loons();
+    func_801065C8_bobbing_bow_loons();
+    func_80106CC0_bobbing_bow_loons();
+    func_801074CC_bobbing_bow_loons();
+    func_801093DC_bobbing_bow_loons();
+    D_80109B06_bobbing_bow_loons = 0;
+    D_800EBE24_minigame = 0;
+    D_80109B04_bobbing_bow_loons = 0;
+    D_80109B10_bobbing_bow_loons = -1;
+    omAddObj(80, 0, 0, -1, func_80106A34_bobbing_bow_loons);
+    func_8010728C_bobbing_bow_loons();
+    func_8010805C_bobbing_bow_loons();
+    func_80109044_bobbing_bow_loons();
+    func_80109680_bobbing_bow_loons();
+    CZoom = 1000.0f;
+    Center.x = 200.0f;
+    Center.y = 80.0f;
+    Center.z = 0.0f;
+}
 
 void func_80105AE8_bobbing_bow_loons(void) {
     s16 temp_v0;
