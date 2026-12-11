@@ -58,6 +58,8 @@ typedef struct MpiqWork {
 } MpiqWork;
 extern omObjData *D_8010CA78_mpiq;
 
+void func_80107DE0_mpiq(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -170,7 +172,16 @@ void func_80107C50_mpiq(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107C74_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107D70_mpiq);
+void func_80107D70_mpiq(void) {
+    omObjData *obj = omAddObj(0xFF, 1, 0, -1, func_80107DE0_mpiq);
+    s32 *work;
+
+    D_8010CAD0_mpiq = obj;
+    work = HuMemAllocTag(4, 0x7918);
+    obj->data = work;
+    *work = 0;
+    obj->model[0] = func_8000B108_main(8, 0x69D);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107DE0_mpiq);
 
