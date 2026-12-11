@@ -1,5 +1,6 @@
 #include "common.h"
 #include "overlays/minigame.h"
+
 typedef struct ChipShotPlayerWork {
     /* 0x00 */ char unk00[0x38];
     /* 0x38 */ f32 unk38;
@@ -95,7 +96,53 @@ void func_801071A8_chip_shot_challenge(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107238_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801073D4_chip_shot_challenge);
+typedef struct ChipShotSpark {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ f32 alpha;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ Vec rot;
+} ChipShotSpark; // sizeof 0x30
+
+typedef struct ChipShotSparkState {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 time;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ ChipShotSpark *sparks;
+} ChipShotSparkState;
+
+void func_801073D4_chip_shot_challenge(s16 modelId) {
+    ChipShotSparkState *st;
+    u16 n;
+    HmfData *hmf;
+    ChipShotSpark *p;
+    s16 i;
+
+    hmf = HmfModelData[modelId].hmf;
+    st = (ChipShotSparkState *)HmfModelData[modelId].unkBC;
+    n = hmf->unk1A;
+    if (st->time == 0) {
+        st->flags &= ~4;
+        p = st->sparks;
+        for (i = 0; i < (s16)n; i++, p++) {
+            p->alpha = p->rot.x = p->rot.y = p->rot.z = p->pos.x = p->pos.y = p->pos.z = 0.0f;
+            p->scale = 1.0f;
+        }
+        st->time++;
+    }
+    p = st->sparks;
+    for (i = 0; i < (s16)n; i++, p++) {
+        if (p->pos.y > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y += p->vel.y - 15.0f;
+            p->pos.z += p->vel.z;
+        } else {
+            p->alpha = 0.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107520_chip_shot_challenge);
 
