@@ -243,6 +243,16 @@ void func_80107964_pump_pump_away(omObjData *);
 void func_8010D6F4_pump_pump_away(omObjData *);
 void func_8010D95C_pump_pump_away(omObjData *);
 
+typedef struct PumpPlayer38 {
+    s32 unk00;
+    omObjData *obj;
+    char pad08[0x18];
+    s32 unk20;
+    char pad24[0x14];
+} PumpPlayer38;
+void func_8010FF70_pump_pump_away(omObjData *);
+extern s32 D_801119E4_pump_pump_away;
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -887,7 +897,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FF70_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110034_pump_pump_away);
+void func_80110034_pump_pump_away(omObjData *obj) {
+    PumpPlayer38 *p;
+    s32 i;
+
+    D_801116FC_pump_pump_away = 0x2D;
+    D_801116F8_pump_pump_away = 1;
+    obj->func = func_8010FF70_pump_pump_away;
+    if (D_801119E4_pump_pump_away != 0) {
+        for (i = 0; i < 4; i++) {
+            p = &((PumpPlayer38 *)D_80113438_pump_pump_away)[i];
+            if (p->unk00 != -1 && p->unk20 == 0) {
+                omVibrate((s16)p->obj->work[0], 2, 2, 20);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801100F0_pump_pump_away);
 
