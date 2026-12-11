@@ -62,6 +62,9 @@ typedef struct MsetupPoseWork {
 
 extern s8 D_8011AA47_msetup;
 
+extern s16 D_8011A880_msetup;
+void func_8010BE8C_msetup(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801059A0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105C4C_msetup);
@@ -211,7 +214,28 @@ s16 func_80107E48_msetup(s32 value) {
     return value;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107ECC_msetup);
+s16 func_80107ECC_msetup(s32 arg0) {
+    D_8011A886_msetup = 0;
+    func_8010B82C_msetup(0x152D);
+    if (func_8010B858_msetup() == 0) {
+        func_8010B82C_msetup(0x152F);
+        func_8010B858_msetup();
+        HuAudFXPlay(0x2A6);
+        arg0 = -2;
+    } else {
+        func_8010B82C_msetup(0x152E);
+        if (func_8010B858_msetup() == 0) {
+            func_8010F2F4_msetup(D_80119420_msetup, 9);
+            HuAudFXPlay(0x2E4);
+            func_8010BE8C_msetup(D_8011A880_msetup);
+            arg0 = 0;
+        } else {
+            D_8011A886_msetup = -1;
+            arg0--;
+        }
+    }
+    return arg0;
+}
 
 void func_80107F88_msetup(s32 arg0, s32 arg1, s16 arg2) {
     if (arg2 == 0x31) {
