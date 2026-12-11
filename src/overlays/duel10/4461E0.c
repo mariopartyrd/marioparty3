@@ -173,6 +173,17 @@ void func_800D918C_name_81(Object *, s16, s32, s32, s32);
 u16 func_800D9234_name_81(Object *);
 extern s16 D_80114A40_duel10;
 
+s32 func_80114940_duel10(void);
+void func_800EA46C_name_81(void *);
+void func_800FC59C_name_81(void *);
+void func_800FC5A8_name_81(void *);
+void func_800FC8E8_name_81(void);
+void func_8010E0EC_duel10(void);
+void func_8010FE0C_duel10(void);
+extern s32 D_80114AA0_duel10;
+extern s32 D_80114AB0_duel10;
+void func_8011450C_duel10(void);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -758,7 +769,19 @@ void func_8010FDC0_duel10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010FE0C_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80111D0C_duel10);
+void func_80111D0C_duel10(void) {
+    HuAudSeqPlay(11);
+    Hu3DCamInit(2);
+    func_8010DA60_duel10();
+    func_8004A208_main();
+    func_800EA46C_name_81(&D_80114AA0_duel10);
+    func_800EA46C_name_81(&D_80114AB0_duel10);
+    func_800FC5A8_name_81(func_8011450C_duel10);
+    func_800FC59C_name_81(func_80114940_duel10);
+    omAddPrcObj(func_8010FE0C_duel10, 0xEFFF, 0x2000, 0);
+    omAddPrcObj(func_800FC8E8_name_81, 0x1005, 0, 0);
+    omPrcSetStatBit(omAddPrcObj(func_8010E0EC_duel10, 0x1005, 0, 0), 0x80);
+}
 
 s16 func_80111DC4_duel10(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);
