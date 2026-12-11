@@ -156,7 +156,35 @@ void func_80105DA0_merry_go_chomp(omObjData *obj, u16 motion, s16 start, s16 end
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105E0C_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105F40_merry_go_chomp);
+s32 func_80105F40_merry_go_chomp(omObjData *obj, f32 target) {
+    f32 cur = obj->rot.y;
+    f32 diff = target - cur;
+
+    if (diff < 0.0f) {
+        diff = 0.0f - diff;
+    }
+    if (diff < 15.0f) {
+        obj->rot.y = target;
+        return 0;
+    }
+    if (cur < target) {
+        if (diff > 180.0f) {
+            obj->rot.y = func_801059BC_merry_go_chomp(obj->rot.y, -15.0f);
+        } else {
+            obj->rot.y = func_801059BC_merry_go_chomp(obj->rot.y, 15.0f);
+        }
+        return 1;
+    }
+    if (target < cur) {
+        if (diff > 180.0f) {
+            obj->rot.y = func_801059BC_merry_go_chomp(obj->rot.y, 15.0f);
+        } else {
+            obj->rot.y = func_801059BC_merry_go_chomp(obj->rot.y, -15.0f);
+        }
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106054_merry_go_chomp);
 
