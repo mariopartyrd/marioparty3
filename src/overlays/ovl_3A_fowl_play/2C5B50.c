@@ -104,6 +104,12 @@ void *memcpy(void *, const void *, unsigned int);
 void *HuMemAlloc(s32 size);
 void HuMemFree(void *ptr);
 
+typedef struct MgEntitySize {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 w;
+    /* 0x06 */ s16 h;
+} MgEntitySize;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
 
 void func_80105BEC_fowl_play(omObjData *obj) {
@@ -660,7 +666,22 @@ void func_8010D2F0_fowl_play(s16 id) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D3D0_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D4D0_fowl_play);
+void func_8010D4D0_fowl_play(s32 id, s32 flip) {
+    MgEntityWork *work = &D_8010F32C_fowl_play[id];
+    s32 i;
+
+    if (flip != 0) {
+        for (i = 0; i < work->unk_18; i++) {
+            work->unk_04[i * 2].v.tc[0] = (*(MgEntitySize **)work->unk_08)->w << 6;
+            work->unk_04[i * 2 + 1].v.tc[0] = 0;
+        }
+    } else {
+        for (i = 0; i < work->unk_18; i++) {
+            work->unk_04[i * 2].v.tc[0] = 0;
+            work->unk_04[i * 2 + 1].v.tc[0] = (*(MgEntitySize **)work->unk_08)->w << 6;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D5A0_fowl_play);
 
