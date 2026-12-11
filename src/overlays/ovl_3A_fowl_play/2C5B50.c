@@ -703,7 +703,27 @@ void func_8010D4D0_fowl_play(s32 id, s32 flip) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D5A0_fowl_play);
+void func_8010D5A0_fowl_play(s32 id, s32 flip) {
+    MgEntityWork *work = &D_8010F32C_fowl_play[id];
+    s32 rem = (u16)(*(MgEntitySize **)work->unk_08)->h - (work->unk_18 - 2) * (u8)work->unk_19;
+    s32 i;
+
+    if (flip != 0) {
+        for (i = 0; i < work->unk_18 - 1; i++) {
+            work->unk_04[i * 2].v.tc[1] = work->unk_04[i * 2 + 1].v.tc[1] = (u16)(*(MgEntitySize **)work->unk_08)->h - i * (u8)work->unk_19;
+        }
+        if (rem != 0) {
+            work->unk_04[i * 2].v.tc[1] = work->unk_04[i * 2 + 1].v.tc[1] = 0;
+        }
+    } else {
+        for (i = 0; i < work->unk_18 - 1; i++) {
+            work->unk_04[i * 2].v.ob[1] = work->unk_04[i * 2 + 1].v.ob[1] = i * (u8)work->unk_19;
+        }
+        if (rem != 0) {
+            work->unk_04[i * 2].v.ob[1] = work->unk_04[i * 2 + 1].v.ob[1] = (u16)(*(MgEntitySize **)work->unk_08)->h;
+        }
+    }
+}
 
 void func_8010D6D8_fowl_play(s16 id, s32 value) {
     MgEntityWork *work;
