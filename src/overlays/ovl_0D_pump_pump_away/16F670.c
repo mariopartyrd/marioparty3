@@ -231,6 +231,13 @@ void func_80108FE0_pump_pump_away();
 
 void func_80109B80_pump_pump_away();
 
+typedef struct PumpFade {
+    s32 state;
+    char pad04[0xC];
+    s32 alpha;
+    s32 wait;
+} PumpFade;
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -383,7 +390,43 @@ void func_8010745C_pump_pump_away(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010749C_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010775C_pump_pump_away);
+void func_8010775C_pump_pump_away(void) {
+    PumpFade *f = (PumpFade *)&D_80113530_pump_pump_away;
+
+    if (f->state == -1) {
+        return;
+    }
+    switch (f->state) {
+        case 0:
+            f->alpha = 0;
+            break;
+        case 1:
+            f->alpha += 26;
+            if (f->alpha >= 256) {
+                f->alpha = 255;
+                f->state = 2;
+            }
+            break;
+        case 2:
+            if (f->wait != 0) {
+                f->wait--;
+            } else {
+                f->state = 3;
+            }
+            break;
+        case 3:
+            f->alpha -= 25;
+            if (f->alpha < 30) {
+                f->alpha = 0;
+                f->state = 4;
+            }
+            break;
+        case 4:
+            f->alpha = 0;
+            f->state = -1;
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010780C_pump_pump_away);
 
