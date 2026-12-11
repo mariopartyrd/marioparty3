@@ -137,9 +137,18 @@ extern u8 D_800CB99C_main;
 extern s16 D_800D10F2_main;
 extern GW_SYSTEM GwSystem;
 
+extern s16 D_801011F8_name_81;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
+void func_800EDDBC_name_81(void) {
+    func_80046558_main(**(s16 **)(*(s32 *)(D_801011F0_name_81 + 0x3C) + 0x40));
+    func_800D8F3C_name_81((Object *)D_801011F0_name_81);
+    if (D_801011F8_name_81 != -1) {
+        func_8000D044_main(D_801011F8_name_81);
+        D_801011F8_name_81 = -1;
+    }
+}
 
 void func_800EDE1C_name_81(void) {
     ObjBobArgs *args = HuPrcCurrentGet()->user_data;
