@@ -98,6 +98,8 @@ void func_80105A74_hide_and_sneak(void);
 
 f32 func_801059BC_hide_and_sneak(f32, f32);
 
+void func_8010AAC8_hide_and_sneak(omObjData *);
+
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
@@ -442,7 +444,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010AAC8_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010ABC8_hide_and_sneak);
+void func_8010ABC8_hide_and_sneak(void) {
+    omObjData *obj;
+    HideSneakEntry84 *entry;
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        entry = &D_8010CA34_hide_and_sneak[i];
+        obj = omAddObj(0x320, 2, 1, -1, func_8010AAC8_hide_and_sneak);
+        obj->work[0] = i;
+        *(omObjData **)entry->unk00 = obj;
+        omSetStatBit(obj, 0xA0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010AC78_hide_and_sneak);
 
