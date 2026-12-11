@@ -385,7 +385,53 @@ void func_8010C21C_duelresult(s16 model) {
     bc->unk02++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010C72C_duelresult);
+typedef struct DuelResultSpark {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ Vec vel;
+} DuelResultSpark; // sizeof 0x30
+
+typedef struct DuelResultSparkState {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 time;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ DuelResultSpark *sparks;
+} DuelResultSparkState;
+
+void func_8010C72C_duelresult(s16 modelId) {
+    DuelResultSparkState *st;
+    u16 n;
+    HmfData *hmf;
+    DuelResultSpark *p;
+    s16 i;
+
+    hmf = HmfModelData[modelId].hmf;
+    st = (DuelResultSparkState *)HmfModelData[modelId].unkBC;
+    n = hmf->unk1A;
+    if (st->time == 0) {
+        st->flags &= ~4;
+        p = st->sparks;
+        for (i = 0; i < (s16)n; i++, p++) {
+            p->life = p->pos.x = p->pos.y = p->pos.z = 0.0f;
+        }
+        st->time++;
+    }
+    p = st->sparks;
+    for (i = 0; i < (s16)n; i++, p++) {
+        if (p->life > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y += p->vel.y;
+            p->pos.z += p->vel.z;
+            p->pos.y -= 5.0f;
+            p->life -= 0.05f;
+        } else {
+            p->life = 0.0f;
+        }
+    }
+}
 
 void func_8010C880_duelresult(void) {
     Process *process = omAddPrcObj(func_8010C8E0_duelresult, 0x3F00, 0x2000, 0);
