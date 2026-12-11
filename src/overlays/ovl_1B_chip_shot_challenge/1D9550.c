@@ -62,7 +62,86 @@ extern s16 D_8010AAE8_chip_shot_challenge;
 extern ChipShotSlot D_8010AAD8_chip_shot_challenge[];
 void func_80107238_chip_shot_challenge(s16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801059A0_chip_shot_challenge);
+void func_8000BC48_main(u16, s32);
+extern s32 D_800EB77C_minigame;
+extern s16 D_800EB930_minigame;
+extern s16 D_800EB932_minigame;
+extern s16 D_800EBE28_minigame;
+extern u8 D_800EBEB0_minigame[];
+extern s16 D_800EC1B8_minigame;
+extern omObjData *D_800EC1C0_minigame[];
+extern omObjData *D_800EC598_minigame[];
+extern u8 D_8010A900_chip_shot_challenge[];
+extern omObjData *D_8010AAF0_chip_shot_challenge;
+s32 func_8000B638_main(void);
+void func_80021BE0_main(void *, s32);
+void func_800E1490_minigame(u16);
+void func_800E1804_minigame(void);
+void func_800E18D8_minigame(void);
+s32 func_80105DE0_chip_shot_challenge(s32);
+void func_80106B84_chip_shot_challenge(omObjData *);
+void func_80107520_chip_shot_challenge(omObjData *);
+void func_80108108_chip_shot_challenge(omObjData *);
+void func_801085C0_chip_shot_challenge(omObjData *);
+void func_80108638_chip_shot_challenge(omObjData *);
+void func_801086B4_chip_shot_challenge(omObjData *);
+void func_80108730_chip_shot_challenge(omObjData *);
+
+void func_801059A0_chip_shot_challenge(void) {
+    u8 cam;
+    u16 spr;
+    s32 i;
+    s32 j;
+
+    Hu3DAnimInit(50);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(32);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    func_800E1804_minigame();
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 40.0f, 80.0f, 8000.0f);
+    HmfLightDirSet(1, 32.0f, 99.0f, 59.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_800E18D8_minigame();
+    func_800E19F0_minigame(1);
+    D_800EB77C_minigame = 0;
+    func_800E1490_minigame(D_800EBE28_minigame);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(1, 12, 0, -1, func_80106B84_chip_shot_challenge);
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = omAddObj(2, 10, 10, -1, func_801085C0_chip_shot_challenge);
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = omAddObj(2, 10, 10, -1, func_80108638_chip_shot_challenge);
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = omAddObj(2, 10, 10, -1, func_801086B4_chip_shot_challenge);
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = omAddObj(2, 10, 10, -1, func_80108730_chip_shot_challenge);
+    omAddObj(3, 25, 10, -1, func_80107520_chip_shot_challenge);
+    D_8010AAF0_chip_shot_challenge = omAddObj(3, 10, 0, -1, func_80108108_chip_shot_challenge);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    spr = InitEspriteSlot(func_8000B838_main(0x3C001E), 0, 1);
+    func_8000BB54_main(spr);
+    func_8000BBD4_main(spr, 160, 120);
+    func_8000BC48_main(spr, 0x4000);
+    WipeCreateIn(0xFF, 16);
+    func_800E5EA0_minigame((D_80111B50_vine_with_me_Struct *)D_8010A900_chip_shot_challenge);
+    D_800EB930_minigame = 45;
+    D_800EB932_minigame = 60;
+    Center.x = 0.0f;
+    Center.y = 200.0f;
+    Center.z = 0.0f;
+    CRot.x = 350.0f;
+    CRot.y = 0.0f;
+    CZoom = 750.0f;
+    for (i = 0; i < 4; i++) {
+        j = func_80105DE0_chip_shot_challenge(i);
+        while ((&D_8010A928_chip_shot_challenge)[j] != -1) {
+            j++;
+        }
+        (&D_8010A928_chip_shot_challenge)[j] = i;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80105DE0_chip_shot_challenge);
 
