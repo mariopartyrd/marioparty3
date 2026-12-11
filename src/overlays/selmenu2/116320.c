@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct Selmenu2Game {
     /* 0x00 */ char unk00[2];
     /* 0x02 */ u8 mgNo;
@@ -67,7 +68,186 @@ void func_80105F74_selmenu2(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f3
     Center.z = arg6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_8010600C_selmenu2);
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+extern s8 D_80109C80_selmenu2[];
+extern s8 D_80109C84_selmenu2[];
+extern u16 D_80109CFC_selmenu2[];
+extern u16 D_80109D04_selmenu2[];
+extern u16 D_80109D0C_selmenu2[];
+
+void func_8010600C_selmenu2(void) {
+    s32 i;
+    s32 t;
+    s8 x;
+    s8 y;
+
+    for (i = 0; i < 4; i++) {
+        D_80109CF8_selmenu2[i] = 0;
+        if (!CheckControllerRead(i) || WipeStatGet() == 1) {
+            continue;
+        }
+        x = D_800CBB6E_main[i];
+        y = D_800D20A1_main[i];
+        if (D_800D5558_main[i] & 0x808) {
+            D_80109CF8_selmenu2[i] |= 1;
+        }
+        if (D_800D5558_main[i] & 0x404) {
+            D_80109CF8_selmenu2[i] |= 2;
+        }
+        if (D_800D5558_main[i] & 0x202) {
+            D_80109CF8_selmenu2[i] |= 4;
+        }
+        if (D_800D5558_main[i] & 0x101) {
+            D_80109CF8_selmenu2[i] |= 8;
+        }
+        if (y < -10) {
+            t = D_80109C84_selmenu2[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_80109CF8_selmenu2[i] |= 2;
+            }
+        }
+        if (y > 10) {
+            t = D_80109C84_selmenu2[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_80109CF8_selmenu2[i] |= 1;
+            }
+        }
+        if (x < -10) {
+            t = D_80109C80_selmenu2[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_80109CF8_selmenu2[i] |= 4;
+            }
+        }
+        if (x > 10) {
+            t = D_80109C80_selmenu2[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_80109CF8_selmenu2[i] |= 8;
+            }
+        }
+        D_80109C80_selmenu2[i] = x;
+        D_80109C84_selmenu2[i] = y;
+        if (D_800D5558_main[i] & 0x2000) {
+            D_80109CF8_selmenu2[i] |= 0x40;
+        }
+        if ((D_800CDA7C_main[i] & 0x808) || y > 10) {
+            if (D_80109CFC_selmenu2[i] & 1) {
+                D_80109D04_selmenu2[i]++;
+                if (D_80109D04_selmenu2[i] >= 16) {
+                    D_80109D04_selmenu2[i] = 15;
+                }
+            } else {
+                D_80109D04_selmenu2[i] = 0;
+            }
+            if (D_80109CFC_selmenu2[i] != 1) {
+                D_80109D0C_selmenu2[i] = 0;
+                D_80109D04_selmenu2[i] = 0;
+            }
+            D_80109CFC_selmenu2[i] = 1;
+            if (D_80109D04_selmenu2[i] == 15) {
+                if (D_80109D0C_selmenu2[i] == 0) {
+                    D_80109CF8_selmenu2[i] |= 1;
+                    D_80109D0C_selmenu2[i] = 2;
+                } else {
+                    D_80109D0C_selmenu2[i]--;
+                }
+            }
+        } else if ((D_800CDA7C_main[i] & 0x404) || y < -10) {
+            if (D_80109CFC_selmenu2[i] & 2) {
+                D_80109D04_selmenu2[i]++;
+                if (D_80109D04_selmenu2[i] >= 16) {
+                    D_80109D04_selmenu2[i] = 15;
+                }
+            } else {
+                D_80109D04_selmenu2[i] = 0;
+            }
+            if (D_80109CFC_selmenu2[i] != 2) {
+                D_80109D0C_selmenu2[i] = 0;
+                D_80109D04_selmenu2[i] = 0;
+            }
+            D_80109CFC_selmenu2[i] = 2;
+            if (D_80109D04_selmenu2[i] == 15) {
+                if (D_80109D0C_selmenu2[i] == 0) {
+                    D_80109CF8_selmenu2[i] |= 2;
+                    D_80109D0C_selmenu2[i] = 2;
+                } else {
+                    D_80109D0C_selmenu2[i]--;
+                }
+            }
+        } else if ((D_800CDA7C_main[i] & 0x202) || x < -10) {
+            if (D_80109CFC_selmenu2[i] & 4) {
+                D_80109D04_selmenu2[i]++;
+                if (D_80109D04_selmenu2[i] >= 16) {
+                    D_80109D04_selmenu2[i] = 15;
+                }
+            } else {
+                D_80109D04_selmenu2[i] = 0;
+            }
+            if (D_80109CFC_selmenu2[i] != 4) {
+                D_80109D0C_selmenu2[i] = 0;
+                D_80109D04_selmenu2[i] = 0;
+            }
+            D_80109CFC_selmenu2[i] = 4;
+            if (D_80109D04_selmenu2[i] == 15) {
+                if (D_80109D0C_selmenu2[i] == 0) {
+                    D_80109CF8_selmenu2[i] |= 4;
+                    D_80109D0C_selmenu2[i] = 2;
+                } else {
+                    D_80109D0C_selmenu2[i]--;
+                }
+            }
+        } else if ((D_800CDA7C_main[i] & 0x101) || x > 10) {
+            if (D_80109CFC_selmenu2[i] & 8) {
+                D_80109D04_selmenu2[i]++;
+                if (D_80109D04_selmenu2[i] >= 16) {
+                    D_80109D04_selmenu2[i] = 15;
+                }
+            } else {
+                D_80109D04_selmenu2[i] = 0;
+            }
+            if (D_80109CFC_selmenu2[i] != 8) {
+                D_80109D0C_selmenu2[i] = 0;
+                D_80109D04_selmenu2[i] = 0;
+            }
+            D_80109CFC_selmenu2[i] = 8;
+            if (D_80109D04_selmenu2[i] == 15) {
+                if (D_80109D0C_selmenu2[i] == 0) {
+                    D_80109CF8_selmenu2[i] |= 8;
+                    D_80109D0C_selmenu2[i] = 2;
+                } else {
+                    D_80109D0C_selmenu2[i]--;
+                }
+            }
+        } else {
+            D_80109D04_selmenu2[i] = 0;
+        }
+        if (D_800D5558_main[i] & 0x8000) {
+            D_80109CF8_selmenu2[i] |= 0x10;
+        }
+        if (D_800D5558_main[i] & 0x4000) {
+            D_80109CF8_selmenu2[i] |= 0x20;
+        }
+        if (D_800D5558_main[i] & 0x1000) {
+            D_80109CF8_selmenu2[i] |= 0x80;
+        }
+        if ((D_800CDA7C_main[i] & 0x30) == 0x30) {
+            omOvlReturnEx(0);
+            return;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_801067B4_selmenu2);
 
