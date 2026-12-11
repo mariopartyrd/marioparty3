@@ -11,6 +11,12 @@ typedef struct AwfulTowerPlayerWork {
     /* 0x78 */ s32 unk78;
 } AwfulTowerPlayerWork;
 
+extern HmfModel *HmfModelData;
+typedef struct HmfUnk98F {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+} HmfUnk98F;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_801059A0_awful_tower);
 
 void func_8010600C_awful_tower(void) {
@@ -117,4 +123,8 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CFDC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80108E8C_awful_tower);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_8010CB1C_awful_tower);
+void func_8010CB1C_awful_tower(s16 model, s16 value) {
+    HmfModel *m = &HmfModelData[model];
+
+    ((HmfUnk98F *)m->hmf->unk98)->unk08 = value;
+}
