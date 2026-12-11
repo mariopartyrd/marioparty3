@@ -207,7 +207,55 @@ void func_80105F8C_opboard(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80106014_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801060A8_opboard);
+extern s16 D_80108F2C_opboard;
+extern Object *D_80108F24_opboard;
+extern omObjData *D_80108F28_opboard;
+extern Process *D_80108F30_opboard;
+extern s32 D_80108F34_opboard;
+extern s32 D_80108F38_opboard;
+extern GW_PLAYER *D_80109068_opboard[4];
+void MBModelKill(Object *);
+void MBModelDispOff(Object *);
+void func_800F2CA4_shared_board(s32);
+
+void func_801060A8_opboard(omObjData *obj) {
+    s32 i;
+
+    if (WipeStatGet() == 0) {
+        if (D_80108F2C_opboard != -1) {
+            func_8000D044_main(D_80108F2C_opboard);
+            D_80108F2C_opboard = -1;
+        }
+        if (D_80108F1C_opboard != NULL) {
+            MBModelKill(D_80108F1C_opboard);
+            D_80108F1C_opboard = NULL;
+        }
+        if (D_80108F24_opboard != NULL) {
+            MBModelKill(D_80108F24_opboard);
+            D_80108F24_opboard = NULL;
+        }
+        if (D_80108F28_opboard != NULL) {
+            omDelObj(D_80108F28_opboard);
+            D_80108F28_opboard = NULL;
+        }
+        if (D_80108F30_opboard != NULL) {
+            omDelPrcObj(D_80108F30_opboard);
+            D_80108F30_opboard = NULL;
+        }
+        if (D_80108F34_opboard != 0) {
+            func_800F2CA4_shared_board(D_80108F34_opboard);
+            D_80108F34_opboard = 0;
+        }
+        if (D_80108F38_opboard != 0) {
+            func_800F2CA4_shared_board(D_80108F38_opboard);
+            D_80108F38_opboard = 0;
+        }
+        for (i = 0; i < 4; i++) {
+            MBModelDispOff(D_80109068_opboard[i]->player_obj);
+        }
+        omDelObj(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801061FC_opboard);
 
