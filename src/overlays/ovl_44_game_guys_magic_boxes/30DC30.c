@@ -225,7 +225,31 @@ s32 func_8010AC18_game_guys_magic_boxes(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010B700_game_guys_magic_boxes);
+extern s16 D_8010C264_game_guys_magic_boxes;
+extern GameGuysMagicBoxesSprite2 D_8010CB08_game_guys_magic_boxes;
+void func_8010BF94_game_guys_magic_boxes(s16 x0, s16 y0, s16 x1, s16 y1);
+s32 func_8010B700_game_guys_magic_boxes(s16 x) {
+    s16 i;
+
+    *D_8010CAF8_game_guys_magic_boxes->unk_84[0] = D_8010CAFC_game_guys_magic_boxes.values[0];
+    if (D_8010C264_game_guys_magic_boxes++ < 10) {
+        D_8010CAFC_game_guys_magic_boxes.unk_0E = 0;
+    } else if (D_8010C264_game_guys_magic_boxes < 30) {
+        D_8010CB08_game_guys_magic_boxes.unk_02 = sindf((D_8010C264_game_guys_magic_boxes - 10) * 4.5f) * 128.0f;
+        func_80055458_main(D_8010CB08_game_guys_magic_boxes.sprite, 0, D_8010CB08_game_guys_magic_boxes.unk_02);
+    } else if (D_8010C264_game_guys_magic_boxes >= 40) {
+        if (D_8010C264_game_guys_magic_boxes < 90) {
+            for (i = 0; i < 5; i++) {
+                func_8010BF94_game_guys_magic_boxes(x, -100, x + (-40 + D_8010C264_game_guys_magic_boxes) + i, 240);
+                func_8010BF94_game_guys_magic_boxes(x, -100, x + (40 - D_8010C264_game_guys_magic_boxes) - i, 240);
+            }
+            D_8010C264_game_guys_magic_boxes += 4;
+        } else {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010B8B4_game_guys_magic_boxes);
 
