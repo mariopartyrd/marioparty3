@@ -231,7 +231,13 @@ void func_800EB530_name_81(s16 arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4, u32
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EB58C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D28F0", func_800EB5E8_name_81);
+void func_800EB5E8_name_81(void) {
+    D_801011D2_name_81 = 1;
+    D_800CC69C_main[D_8010555C_name_81].unk20 = 1;
+    HuPrcVSleep();
+    func_800EAB6C_name_81(D_8010555C_name_81, GwSystem.current_player_index);
+    D_801011D2_name_81 = 0;
+}
 
 void func_800EB658_name_81(s16 arg0) {
     D_801011D0_name_81 = arg0;
