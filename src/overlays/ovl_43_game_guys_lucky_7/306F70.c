@@ -55,7 +55,6 @@ extern GameGuysLucky7Canvas D_8010D8D0_game_guys_lucky_7;
 extern s16 D_8010D8E4_game_guys_lucky_7;
 void func_8010CAE0_game_guys_lucky_7(void);
 
-
 typedef struct GameGuysLucky7Speeds {
     /* 0x00 */ s16 v[3][2];
 } GameGuysLucky7Speeds;
@@ -270,7 +269,32 @@ s16 func_8010C8A8_game_guys_lucky_7(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/306F70", func_8010C97C_game_guys_lucky_7);
+void func_8010C97C_game_guys_lucky_7(void) {
+    s16 *pal;
+
+    D_8010D8E8_game_guys_lucky_7.sprite = func_8010C8A8_game_guys_lucky_7(0x64000A, 0, 10, 0x80);
+    D_8010D8E8_game_guys_lucky_7.win = (GameGuysLucky7Window *)HuSprGet(D_8010D8E8_game_guys_lucky_7.sprite, 0);
+    D_8010D8E8_game_guys_lucky_7.values[0] = *D_8010D8E8_game_guys_lucky_7.win->unk_84[0];
+    pal = (s16 *)D_8010D8E8_game_guys_lucky_7.win->unk_84[3];
+    D_8010D8E8_game_guys_lucky_7.values[1] = HuMemAllocTag(0x9600, 0x7918);
+    D_8010D8E8_game_guys_lucky_7.values[2] = HuMemAllocTag(0x9600, 0x7918);
+    pal[0] = 1;
+    pal[1] = 0x3F;
+    pal[2] = 0x7C1;
+    pal[3] = 0x7FF;
+    pal[4] = -0x7FF;
+    pal[5] = -0x7C1;
+    pal[6] = -0x3F;
+    pal[7] = -2;
+    D_8010D8D0_game_guys_lucky_7.sprite = func_8010C8A8_game_guys_lucky_7(0x64000A, 0, 10, 0x100);
+    D_8010D8D0_game_guys_lucky_7.win = (GameGuysLucky7Window *)HuSprGet(D_8010D8D0_game_guys_lucky_7.sprite, 0);
+    D_8010D8D0_game_guys_lucky_7.values[0] = *D_8010D8D0_game_guys_lucky_7.win->unk_84[0];
+    pal = (s16 *)D_8010D8D0_game_guys_lucky_7.win->unk_84[3];
+    D_8010D8D0_game_guys_lucky_7.values[1] = HuMemAllocTag(0x9600, 0x7918);
+    D_8010D8D0_game_guys_lucky_7.values[2] = HuMemAllocTag(0x9600, 0x7918);
+    pal[0] = 1;
+    pal[1] = 0;
+}
 
 void func_8010CAE0_game_guys_lucky_7(void) {
     s32 i;
