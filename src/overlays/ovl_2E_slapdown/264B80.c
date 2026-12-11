@@ -83,6 +83,8 @@ extern SlapdownObjSlot84 D_8010B26C_slapdown[];
 
 f32 func_801059BC_slapdown(f32, f32);
 
+extern s32 D_8010A888_slapdown;
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -301,7 +303,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801096E4_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801099C0_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109D54_slapdown);
+void func_80109D54_slapdown(void) {
+    u32 i;
+
+    if (D_8010A888_slapdown == 0) {
+        D_8010A888_slapdown = 1;
+        for (i = 0; i < 1; i++) {
+            CZoomM[i] = 2037.5552f;
+            CRotM[i].x = 311.9663f;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = -42.5f;
+            CenterM[i].z = -160.0f;
+        }
+    }
+}
 
 void func_80109E14_slapdown(void) {
     func_80108064_slapdown();
