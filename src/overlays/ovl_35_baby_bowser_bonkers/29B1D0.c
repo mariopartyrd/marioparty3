@@ -495,7 +495,31 @@ void func_8010A6D8_baby_bowser_bonkers(void) {
     func_8010AEF0_baby_bowser_bonkers(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010AB14_baby_bowser_bonkers);
+void func_8010AB14_baby_bowser_bonkers(s32 i) {
+    if (CRot.x >= 360.0) {
+        CRot.x -= 360.0;
+    } else if (CRot.x < 0.0) {
+        CRot.x += 360.0;
+    }
+    if (CRot.y >= 360.0) {
+        CRot.y -= 360.0;
+    } else if (CRot.y < 0.0) {
+        CRot.y += 360.0;
+    }
+    if (CRot.z >= 360.0) {
+        CRot.z -= 360.0;
+    } else if (CRot.z < 0.0) {
+        CRot.z += 360.0;
+    }
+    D_8010BCB0_baby_bowser_bonkers[i].center.x = Center.x;
+    D_8010BCB0_baby_bowser_bonkers[i].center.y = Center.y;
+    D_8010BCB0_baby_bowser_bonkers[i].center.z = Center.z;
+    D_8010BCB0_baby_bowser_bonkers[i].rot.x = CRot.x;
+    D_8010BCB0_baby_bowser_bonkers[i].rot.y = CRot.y;
+    D_8010BCB0_baby_bowser_bonkers[i].rot.z = CRot.z;
+    D_8010BCB0_baby_bowser_bonkers[i].zoom = CZoom;
+    D_8010BCB0_baby_bowser_bonkers[i].unk1C = D_8010BCB0_baby_bowser_bonkers[i].unk20 = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010AD00_baby_bowser_bonkers);
 
