@@ -11,6 +11,11 @@ void func_80105D28_hand_line_sinker(omObjData *);
 
 extern omObjData **D_8010C100_hand_line_sinker;
 
+void func_800335BC_main(char *, void *);
+extern s32 D_8010C104_hand_line_sinker;
+extern s32 D_8010C108_hand_line_sinker;
+void func_80105FA4_hand_line_sinker(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801059A0_hand_line_sinker);
 
 void func_80105CF0_hand_line_sinker(omObjData *obj) {
@@ -26,7 +31,17 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", D_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80105D28_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80105EE8_hand_line_sinker);
+void func_80105EE8_hand_line_sinker(omObjData *obj) {
+    obj->data = HuMemAllocTag(0x24, 0x7918);
+    obj->model[0] = func_8000B108_main(0x220000, 0x699);
+    obj->model[1] = func_8000B108_main(0x220001, 0x1A99);
+    obj->model[2] = func_8000B108_main(0x220003, 0x699);
+    func_8001C814_main(obj->model[2], 2, 2);
+    func_800335BC_main("m201_3mizu_DEF", &D_8010C104_hand_line_sinker);
+    func_8001C954_main(obj->model[1]);
+    D_8010C108_hand_line_sinker = 0;
+    obj->func = func_80105FA4_hand_line_sinker;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80105FA4_hand_line_sinker);
 
