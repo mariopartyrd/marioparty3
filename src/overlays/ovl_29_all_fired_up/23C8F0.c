@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern f32 D_800EB76C_minigame;
 extern s8 D_801099C8_all_fired_up;
 extern f32 D_801099CC_all_fired_up;
@@ -93,7 +94,52 @@ void func_80105CE8_all_fired_up(void) {
     Hu3DCamSetPerspective(temp_v0, 30.0f, 80.0f, 8000.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80105E1C_all_fired_up);
+extern s32 D_801099F8_all_fired_up;
+extern s8 D_801099FC_all_fired_up;
+extern s16 D_800EB930_minigame;
+extern u8 D_800D6A90_main;
+extern u16 D_800A1906_main;
+void func_8004AD70_main(void);
+void func_800E1840_minigame(void);
+void func_800E6F0C_minigame(s32);
+u8 func_800E6F40_minigame(void);
+
+void func_80105E1C_all_fired_up(void) {
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        if (D_801099FC_all_fired_up == 0 && D_800D530C_main == 1) {
+            func_8004AD70_main();
+            if (!(D_800A1906_main & 4)) {
+                HuAudSeqFadeOut(30);
+            } else {
+                func_8004A950_main();
+            }
+            func_800E6F0C_minigame(5);
+            D_801099FC_all_fired_up = 1;
+        }
+        func_800E1840_minigame();
+        switch (func_800E6F40_minigame()) {
+            case 0:
+                D_800EB930_minigame = 0x35;
+                break;
+            case 5:
+                if (D_801099F8_all_fired_up == 0) {
+                    WipeCreateOut(0, 20);
+                } else if (WipeStatGet() == 0 && !(D_800A1906_main & 4)) {
+                    omOvlReturnEx(1);
+                }
+                D_801099F8_all_fired_up++;
+                break;
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80105F5C_all_fired_up);
 
