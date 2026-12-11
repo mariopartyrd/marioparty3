@@ -215,7 +215,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105F40_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106054_merry_go_chomp);
+void func_80106054_merry_go_chomp(Gfx **gfxp, s32 arg1, s32 arg2) {
+    Gfx *gfx;
+    s32 i;
+    s32 x;
+    s32 y;
+
+    gfx = *gfxp;
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    gDPLoadTLUT_pal256(gfx++, D_8010C414_merry_go_chomp->unk0C);
+    i = 0;
+    y = 180;
+    x = 0;
+    for (; i < 0x3C; i += 4) {
+        gDPLoadTextureTile(gfx++, D_8010C414_merry_go_chomp->unk08, G_IM_FMT_CI, G_IM_SIZ_8b, 320, 0, 0, i, 320, i + 4, 0,
+                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 320 << 2, 4 << 2);
+        gSPTextureRectangle(gfx++, x << 2, (y + i) << 2, (x + 320) << 2, (y + i + 4) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+    }
+    *gfxp = gfx;
+}
 
 void func_8010637C_merry_go_chomp(void) {
 }
