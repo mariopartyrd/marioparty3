@@ -79,6 +79,10 @@ typedef struct OpBobWave {
 } OpBobWave;
 extern OpBobEnt *D_80109068_opboard[];
 
+extern s32 D_80108F40_opboard;
+void func_801060A8_opboard(omObjData *obj);
+void func_80007EC0_main(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801059A0_opboard);
 
 s16 func_80105AE0_opboard(s32 arg0, s32 arg1) {
@@ -180,7 +184,23 @@ void func_80106014_opboard(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801060A8_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801061FC_opboard);
+void func_801061FC_opboard(omObjData *obj) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (!(GwPlayer[i].stat & 1) && (D_800C9520_main[GwPlayer[i].pad] & 0x1000)) {
+            break;
+        }
+    }
+    if (i != 4) {
+        D_80108F40_opboard = 1;
+        WipeColorSet(0xFF, 0xFF, 0xFF);
+        WipeCreateOut(0xB, 0x10);
+        HuAudSeqFadeOut(0x20);
+        func_80007EC0_main(0x20);
+        obj->func = func_801060A8_opboard;
+    }
+}
 
 void func_801062CC_opboard(OpBobWave *wave) {
     s32 i;
