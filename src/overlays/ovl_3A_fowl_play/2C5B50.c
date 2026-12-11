@@ -809,7 +809,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AC88_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AE10_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010B1A0_fowl_play);
+void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+
+void func_8010B1A0_fowl_play(s16 model, char *name, s32 arg2, Vec *out) {
+    f32 mtx[4][4];
+    f32 res[4][4];
+    f32 hook[4][4];
+    HmfModel *m;
+
+    func_80016B00_main(model, arg2, name, hook);
+    m = &HmfModelData[model];
+    func_80088800_main(mtx, m->pos.x, m->pos.y, m->pos.z);
+    func_80017D24_main(mtx, m->rot.x, m->rot.y, m->rot.z);
+    func_80017CD0_main(mtx, m->scale.x, m->scale.y, m->scale.z);
+    func_80018044_main(hook, mtx, res);
+    out->x = res[0][0] + res[1][0] + res[2][0] + res[3][0];
+    out->y = res[0][1] + res[1][1] + res[2][1] + res[3][1];
+    out->z = res[0][2] + res[1][2] + res[2][2] + res[3][2];
+}
 
 s16 func_8010B2C4_fowl_play(s32 arg0) {
     s16 temp_s0;
