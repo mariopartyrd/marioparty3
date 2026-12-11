@@ -186,7 +186,22 @@ Gfx **func_801059BC_snowball_summit(Gfx **gfxp) {
     return gfxp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105AA0_snowball_summit);
+Gfx **func_80105AA0_snowball_summit(Gfx **gfxp) {
+    Gfx *gfx;
+    s32 mode = 0x200404;
+
+    gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, mode);
+    gDPSetCombine(gfx++, 0x119623, 0xFF2FFFFF);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetRenderMode(gfx++, 0x504240, 0);
+    *gfxp = gfx;
+    return gfxp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105B6C_snowball_summit);
 
