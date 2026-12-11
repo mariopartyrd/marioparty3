@@ -414,7 +414,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801087DC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108C50_eatsa_pizza);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108D1C_eatsa_pizza);
+extern s16 D_8010928E_eatsa_pizza;
+extern s16 D_80109298_eatsa_pizza[16];
+
+s16 func_80108D1C_eatsa_pizza(s16 id, s16 x, s16 y, f32 scale) {
+    s16 grp;
+    s32 i;
+
+    if (id == -1) {
+        return -1;
+    }
+    for (i = 0; i < 16; i++) {
+        if (D_80109298_eatsa_pizza[i] == 0) {
+            break;
+        }
+    }
+    if (i >= 16) {
+        return -1;
+    }
+    D_80109298_eatsa_pizza[i] = 1;
+    grp = D_8010928E_eatsa_pizza;
+    func_80055024_main(grp, i, id, 0);
+    func_800550F4_main(grp, i, 2);
+    func_80054904_main(grp, i, x, y);
+    func_800552DC_main(grp, i, scale);
+    HuSprAttrReset(grp, i, 0x8000);
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108E48_eatsa_pizza);
 
