@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_80107FC4_mpiq(void);
 
 extern s16 D_8010C9C2_mpiq;
@@ -256,7 +257,23 @@ s32 func_801089D0_mpiq(omObjData *a, omObjData *b) {
     return close;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108A3C_mpiq);
+extern s32 D_8010C9B4_mpiq;
+s32 func_8000B638_main(void);
+
+void func_80108A3C_mpiq(f32 zoom, f32 rx, f32 ry, f32 rz, f32 cx, f32 cy, f32 cz) {
+    func_8000B5F0_main(1);
+    D_8010C9B4_mpiq = func_8000B638_main();
+    ScissorSet(D_8010C9B4_mpiq, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(D_8010C9B4_mpiq, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    CZoom = zoom;
+    CRot.x = rx;
+    CRot.y = ry;
+    CRot.z = rz;
+    Center.x = cx;
+    Center.y = cy;
+    Center.z = cz;
+    Hu3DCamSetPerspective(D_8010C9B4_mpiq, 30.0f, 80.0f, 8000.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108B74_mpiq);
 
