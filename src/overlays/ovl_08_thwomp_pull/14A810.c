@@ -4,6 +4,11 @@ void func_801097AC_thwomp_pull(omObjData *, s32);
 
 void func_8010AF88_thwomp_pull(omObjData *);
 
+typedef struct ThwompPullUnk98 {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+} ThwompPullUnk98;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_801059A0_thwomp_pull);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_80105D3C_thwomp_pull);
@@ -52,7 +57,13 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F1F0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_801097AC_thwomp_pull);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_8010AF18_thwomp_pull);
+void func_8010AF18_thwomp_pull(s16 model, s16 frame) {
+    HmfModel *m = &HmfModelData[model];
+    f32 time = frame;
+
+    func_8001C6A8_main(model, time);
+    ((ThwompPullUnk98 *)m->hmf->unk98)->unk08 = time;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F238_thwomp_pull);
 
