@@ -93,6 +93,12 @@ void func_801067E0_coconut_conk(omObjData *);
 extern CoconutConkObjSlot D_8010B820_coconut_conk[];
 void func_80106D5C_coconut_conk(omObjData *);
 
+void func_8000BC48_main(u16, s32);
+extern s16 D_8010B3BC_coconut_conk;
+extern s16 D_8010B3BE_coconut_conk;
+extern f32 D_8010B3C0_coconut_conk;
+extern f32 D_8010B3C4_coconut_conk;
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -197,7 +203,17 @@ void func_801061AC_coconut_conk(void) {
 void func_801061EC_coconut_conk(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801061F4_coconut_conk);
+void func_801061F4_coconut_conk(omObjData *obj) {
+    s16 sprite = func_8000B838_main(0x23000F);
+
+    D_8010B3BC_coconut_conk = sprite;
+    D_8010B3BE_coconut_conk = InitEspriteSlot(sprite, 0, 0);
+    func_8000BC48_main(D_8010B3BE_coconut_conk, 0);
+    D_8010B3C0_coconut_conk = 160.0f;
+    D_8010B3C4_coconut_conk = 219.0f;
+    func_8000BBD4_main(D_8010B3BE_coconut_conk, 160, 219);
+    obj->func = (void (*)(omObjData *))func_801061EC_coconut_conk;
+}
 
 void func_80106294_coconut_conk(void) {
     omObjData *obj = omAddObj(950, 1, 10, -1, func_801061F4_coconut_conk);
