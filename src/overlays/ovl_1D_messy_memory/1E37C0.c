@@ -27,6 +27,11 @@ typedef struct MessyMemoryObjSlot {
 extern MessyMemoryObjSlot D_80111910_messy_memory[];
 void func_801063FC_messy_memory(omObjData *);
 
+typedef struct MessyMemoryObjWork {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 player;
+} MessyMemoryObjWork;
+
 void func_801059A0_messy_memory(void) {
     func_80110EC4_messy_memory();
 }
@@ -130,7 +135,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106C6
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80107C88_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010ACE4_messy_memory);
+void func_8010ACE4_messy_memory(omObjData *obj) {
+    MessyMemoryObjWork *work = OM_GET_WORK_PTR(obj, MessyMemoryObjWork);
+    s32 player = work->player;
+    s32 difficulty;
+
+    if (D_80115D8C_messy_memory == 9) {
+        difficulty = GwPlayer[player].cpu_difficulty;
+        if (difficulty < 4) {
+            if (difficulty >= 0) {
+                func_80107C88_messy_memory(obj, player);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010AD40_messy_memory);
 
