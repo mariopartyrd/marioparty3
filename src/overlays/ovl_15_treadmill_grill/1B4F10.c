@@ -9,6 +9,15 @@ typedef struct TreadmillExtra {
     /* 0x3C */ f32 rotY;
 } TreadmillExtra;
 
+extern f32 D_8010B17C_treadmill_grill[];
+extern f32 D_8010B1B4_treadmill_grill[];
+extern f32 D_8010B1C4_treadmill_grill[];
+extern s32 D_8010B19C_treadmill_grill;
+extern s32 D_8010B1D4_treadmill_grill;
+extern s32 D_8010B1D8_treadmill_grill;
+extern s32 D_8010B1DC_treadmill_grill;
+extern s32 D_8010B258_treadmill_grill;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801059A0_treadmill_grill);
 
 void func_80106008_treadmill_grill(void) {
@@ -121,7 +130,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010A548_treadmill_grill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010A6A4_treadmill_grill);
+void func_8010A6A4_treadmill_grill(void) {
+    s32 i;
+
+    if (D_8010B258_treadmill_grill++ < 2) {
+        D_8010B19C_treadmill_grill = 50;
+        D_8010B1DC_treadmill_grill = 0;
+        for (i = 0; i < 4; i++) {
+            D_8010B17C_treadmill_grill[i] = -D_8010B1B4_treadmill_grill[i] / 20.0f;
+            D_8010B1C4_treadmill_grill[i] = -D_8010B1B4_treadmill_grill[i] / 20.0f;
+        }
+        D_8010B1D8_treadmill_grill = 20;
+        D_8010B1D4_treadmill_grill = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010A754_treadmill_grill);
 
