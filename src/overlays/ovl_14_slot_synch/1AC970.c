@@ -492,7 +492,31 @@ void func_8010B754_slot_synch(void) {
     func_8010BF6C_slot_synch(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010BB90_slot_synch);
+void func_8010BB90_slot_synch(s32 i) {
+    if (CRot.x >= 360.0) {
+        CRot.x -= 360.0;
+    } else if (CRot.x < 0.0) {
+        CRot.x += 360.0;
+    }
+    if (CRot.y >= 360.0) {
+        CRot.y -= 360.0;
+    } else if (CRot.y < 0.0) {
+        CRot.y += 360.0;
+    }
+    if (CRot.z >= 360.0) {
+        CRot.z -= 360.0;
+    } else if (CRot.z < 0.0) {
+        CRot.z += 360.0;
+    }
+    D_8010DFA0_slot_synch[i].center.x = Center.x;
+    D_8010DFA0_slot_synch[i].center.y = Center.y;
+    D_8010DFA0_slot_synch[i].center.z = Center.z;
+    D_8010DFA0_slot_synch[i].rot.x = CRot.x;
+    D_8010DFA0_slot_synch[i].rot.y = CRot.y;
+    D_8010DFA0_slot_synch[i].rot.z = CRot.z;
+    D_8010DFA0_slot_synch[i].zoom = CZoom;
+    D_8010DFA0_slot_synch[i].unk1C = D_8010DFA0_slot_synch[i].unk20 = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010BD7C_slot_synch);
 
