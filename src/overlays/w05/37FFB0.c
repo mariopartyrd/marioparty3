@@ -501,6 +501,10 @@ extern s16 D_8011E3A8_w05[][3];
 extern s32 D_8011E3BC_w05[];
 extern void *D_8011D524_w05[];
 
+extern s16 D_8011E558_w05[][3];
+extern s32 D_8011E56C_w05[];
+extern void *D_8011DA28_w05[];
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1468,7 +1472,18 @@ void func_80108B88_w05(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108BC0_w05);
+void func_80108BC0_w05(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+    s16 masu = MBMasuLinkMasuIdGet(player->blink, player->bidx);
+
+    if (masu == 0x61 && !(player->rev & 0x80)) {
+        MBMoveNextMasuSet(-1, 0xF, 0);
+        player->rev &= ~1;
+    } else {
+        func_80115A30_w05(D_8011E558_w05, D_8011E56C_w05, D_8011DA28_w05);
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_80108C70_w05(void) {
     GW_PLAYER *player = MBPlayerGet(-1);
