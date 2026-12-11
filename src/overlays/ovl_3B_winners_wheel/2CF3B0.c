@@ -49,6 +49,9 @@ void func_80108F04_winners_wheel(s32);
 
 void func_80105C5C_winners_wheel(omObjData *);
 
+extern s32 D_8010A480_winners_wheel;
+extern omObjData *D_8010A4A0_winners_wheel;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
@@ -154,7 +157,16 @@ void func_801077F4_winners_wheel(void) {
     omAddPrcObj(func_80107820_winners_wheel, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80107820_winners_wheel);
+void func_80107820_winners_wheel(void) {
+    f32 *work = D_8010A4A0_winners_wheel->data;
+    s32 i;
+
+    for (i = 0; i < 60; i++) {
+        work[D_8010A480_winners_wheel + 30] = sindf(i * 36.0f) * 0.3f + 1.395f;
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801078D8_winners_wheel);
 
