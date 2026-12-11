@@ -152,6 +152,12 @@ extern s16 D_8011C640_mstory2;
 void func_800E989C_minigame(void);
 void func_80050064_main(s32);
 
+void func_80105FBC_mstory2(void);
+void func_8011B198_mstory2(void);
+void func_8011B64C_mstory2(void);
+void func_8011AB84_mstory2(void);
+extern u16 D_8011CA4C_mstory2;
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -1206,7 +1212,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8011A960_mstory2);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8011AAD0_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8011AAE0_mstory2);
+void func_8011AAE0_mstory2(void) {
+    func_80105FBC_mstory2();
+    D_8011CA4C_mstory2 = func_8000B108_main(9, 0x2B9);
+    omAddPrcObj(func_8011B198_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_8011B64C_mstory2, 0x1001, 0x1000, 0);
+    HuPrcVSleep();
+    omAddPrcObj(func_8011AB84_mstory2, 0x1001, 0x1000, 0);
+    HuPrcVSleep();
+    func_8001C258_main(D_8011CA4C_mstory2, 4, 4);
+}
 
 void func_8011AB7C_mstory2(void) {
 }
