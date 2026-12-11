@@ -4499,7 +4499,33 @@ void func_80117E7C_duel01(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80117ED8_duel01);
+void func_800ECE10_name_81(void);
+void func_80117ED8_duel01(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 id = MBDMasuLinkMasuIdGet(player->blink, player->bidx);
+
+    if (player->rev & 1) {
+        if (mbWalkNum != 0) {
+            func_8010EAD4_duel01(0);
+        }
+    } else {
+        func_8010EB44_duel01(0);
+    }
+    if (player->rev & 1) {
+        func_800E9F4C_name_81(1, &player->nnlink, &player->nnidx);
+    }
+    if (id == 0x22) {
+        return;
+    }
+    if (id == MBDMasuLinkMasuIdGet(player->clink, player->cidx + 1)) {
+        func_800E9F4C_name_81(0x22, &player->nlink, &player->nidx);
+        func_800ECE10_name_81();
+        return;
+    }
+    osSyncPrintf("route 3 start error\n");
+    while (TRUE) {
+    }
+}
 
 void func_80117FFC_duel01(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);
