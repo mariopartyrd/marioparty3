@@ -30,7 +30,76 @@ extern D_800CD1DC_main_Struct *D_800CD1DC_main;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/46BB50", func_80108A60_mgenter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/46BB50", func_80109020_mgenter);
+extern s8 D_80109AB4_mgenter;
+extern Vec D_80109B88_mgenter;
+extern Vec D_80109BA4_mgenter;
+extern f32 D_800CE17C_main[];
+extern f32 D_800D5210_main;
+extern f32 D_800CB890_main;
+#define MG_ROT_X(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) + (vy) * ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) + (vz) * ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)))
+#define MG_ROT_Y(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (y) * (1.0f - cosdf(a)) + (z) * sindf(a)) + (vy) * ((y) * (y) + (1.0f - (y) * (y)) * cosdf(a)) + (vz) * ((y) * (z) * (1.0f - cosdf(a)) - (x) * sindf(a)))
+#define MG_ROT_Z(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (z) * (1.0f - cosdf(a)) - (y) * sindf(a)) + (vy) * ((y) * (z) * (1.0f - cosdf(a)) + (x) * sindf(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * cosdf(a)))
+
+void func_80109020_mgenter(void) {
+    Vec pos;
+    Vec at;
+    Vec up;
+    f32 rx;
+    f32 ry;
+    f32 rz;
+    f32 ux;
+    f32 uy;
+    f32 uz;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+
+    while (TRUE) {
+        if (D_80109AB4_mgenter == 0) {
+            rx = CRot.x;
+            ry = CRot.y;
+            rz = CRot.z;
+            pos.x = Center.x + sindf(ry) * cosdf(rx) * CZoom;
+            pos.y = -sindf(rx) * CZoom + Center.y;
+            pos.z = cosdf(ry) * cosdf(rx) * CZoom + Center.z;
+            at.x = Center.x;
+            at.y = Center.y;
+            at.z = Center.z;
+            ux = sindf(ry) * sindf(rx);
+            uy = cosdf(rx);
+            uz = cosdf(ry) * sindf(rx);
+            dx = at.x - pos.x;
+            dy = at.y - pos.y;
+            dz = at.z - pos.z;
+            len = HuSqrtf(dx * dx + dy * dy + dz * dz);
+            dx /= len;
+            dy /= len;
+            dz /= len;
+            up.x = MG_ROT_X(dx, dy, dz, rz, ux, uy, uz);
+            up.y = MG_ROT_Y(dx, dy, dz, rz, ux, uy, uz);
+            up.z = MG_ROT_Z(dx, dy, dz, rz, ux, uy, uz);
+        } else {
+            pos = D_80109BA4_mgenter;
+            at = D_80109B88_mgenter;
+            up.x = 0.0f;
+            up.y = 1.0f;
+            up.z = 0.0f;
+        }
+        D_800CE17C_main[0] = pos.x;
+        D_800CE17C_main[1] = pos.z;
+        D_800CE17C_main[-1] = CRot.y;
+        D_800CE17C_main[2] = gCameraList->fov[0];
+        D_800CE17C_main[3] = D_800D5210_main;
+        D_800CE17C_main[4] = D_800CB890_main;
+        Hu3DCamSetPositionOrientation(0, &pos, &at, &up);
+        Hu3DCamUpdateMtx(0);
+        HuPrcVSleep();
+    }
+}
 
 s16 func_801095F4_mgenter(void) {
     s16 sprGrp;
