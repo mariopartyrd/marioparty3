@@ -182,7 +182,73 @@ void func_80105B3C_slapdown(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80105BB4_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80105CBC_slapdown);
+void func_80105CBC_slapdown(s32 arg0) {
+    s16 no = arg0;
+    s16 i;
+
+    if ((u16)arg0 >= 4) {
+        osSyncPrintf("\n ConNo False! \n");
+        return;
+    }
+    if (D_800CDA7C_main[no] & 0x400) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].x = func_801059BC_slapdown(CRotM[i].x, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x800) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].x = func_801059BC_slapdown(CRotM[i].x, -1.0f);
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x200) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].y = func_801059BC_slapdown(CRotM[i].y, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x100) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].y = func_801059BC_slapdown(CRotM[i].y, -1.0f);
+        }
+    }
+    if ((u16)D_800CDA7C_main[no] & 0x8000) {
+        for (i = 0; i < 1; i++) {
+            CZoomM[i] += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x4000) {
+        for (i = 0; i < 1; i++) {
+            CZoomM[i] -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 2) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].x -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 1) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].x += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 8) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].y += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 4) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].y -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x2000) {
+        osSyncPrintf("\n");
+        for (i = 0; i < 1; i++) {
+            osSyncPrintf("CameraNo / %d   Zoom / %f\n", i, CZoomM[i]);
+            osSyncPrintf("Rot:   X / %f   Y / %f   Z / %f\n", CRotM[i].x, CRotM[i].y, CRotM[i].z);
+            osSyncPrintf("Center:   X / %f   Y / %f   Z / %f\n", CenterM[i].x, CenterM[i].y, CenterM[i].z);
+        }
+    }
+}
 
 void func_80106290_slapdown(u8 arg0) {
     D_8010AA6E_slapdown = arg0;
