@@ -28,6 +28,14 @@ extern s8 *D_8010D310_awful_tower;
 
 extern s8 *D_8010D314_awful_tower;
 
+typedef struct AwfulTowerSpr24 {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ char unk04[0x20];
+} AwfulTowerSpr24;
+extern AwfulTowerSpr24 *D_800CBB60_main;
+s16 func_800329B4_main(void *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_801059A0_awful_tower);
 
 void func_8010600C_awful_tower(void) {
@@ -64,7 +72,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106CDC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106E84_awful_tower);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106F58_awful_tower);
+s16 func_80106F58_awful_tower(s32 dataNum, s16 *out) {
+    void *data = DataRead(dataNum);
+    s16 id = func_800329B4_main(data);
+    s16 spr;
+
+    HuMemMemoryFreePerm(data);
+    spr = HmfSprModelCreate((void *)-1, 0x6B9, 0);
+    *out = spr;
+    D_800CBB60_main[(u16)spr].unk2 = id;
+    return D_800CBB60_main[(u16)spr].unk0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CDC0_awful_tower);
 
