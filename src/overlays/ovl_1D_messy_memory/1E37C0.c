@@ -32,6 +32,13 @@ typedef struct MessyMemoryObjWork {
     /* 0x02 */ u16 player;
 } MessyMemoryObjWork;
 
+void func_8010EBB0_messy_memory(omObjData *);
+typedef struct MessyMemoryObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} MessyMemoryObjSlot84; // sizeof 0x84
+extern MessyMemoryObjSlot84 D_801134E8_messy_memory[];
+
 void func_801059A0_messy_memory(void) {
     func_80110EC4_messy_memory();
 }
@@ -178,7 +185,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010E65
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010EBB0_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010EE6C_messy_memory);
+void func_8010EE6C_messy_memory(void) {
+    s16 i;
+    MessyMemoryObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 7; i++) {
+        slot = &D_801134E8_messy_memory[i];
+        obj = omAddObj(0x1F4, 1, 0xA, -1, func_8010EBB0_messy_memory);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010EF10_messy_memory);
 
