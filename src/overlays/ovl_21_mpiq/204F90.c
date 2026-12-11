@@ -70,6 +70,9 @@ typedef struct MpiqObjData8 {
 void func_8000BE5C_main(u16, f32, f32);
 extern u16 D_8010C9E0_mpiq;
 
+s32 func_8000B638_main(void);
+extern s32 D_8010C9B4_mpiq;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -280,7 +283,20 @@ s32 func_801089D0_mpiq(omObjData *a, omObjData *b) {
     return close;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108A3C_mpiq);
+void func_80108A3C_mpiq(f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f32 z) {
+    func_8000B5F0_main(1);
+    D_8010C9B4_mpiq = func_8000B638_main();
+    ScissorSet((u8)D_8010C9B4_mpiq, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet((u8)D_8010C9B4_mpiq, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    CZoom = zoom;
+    CRot.x = rotX;
+    CRot.y = rotY;
+    CRot.z = rotZ;
+    Center.x = x;
+    Center.y = y;
+    Center.z = z;
+    Hu3DCamSetPerspective((s16)D_8010C9B4_mpiq, 30.0f, 80.0f, 8000.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108B74_mpiq);
 
