@@ -61,6 +61,9 @@ extern s16 D_80109B08_bobbing_bow_loons;
 void func_80107A7C_bobbing_bow_loons(void);
 s16 func_8000CED8_main(s32, s32);
 
+void *func_8001D33C_main(s16, char *);
+void func_8002FD8C_main(s16, u8, char *, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -258,7 +261,19 @@ void func_8010934C_bobbing_bow_loons(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801093DC_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801094B0_bobbing_bow_loons);
+void func_801094B0_bobbing_bow_loons(omObjData *obj) {
+    f32 *work = obj->data;
+    s16 model;
+    f32 *part;
+
+    omSetTra(obj, 370.0f, work[0], -70.0f);
+    model = obj->model[0];
+    func_8002FD8C_main(model, HmfModelData[model].unk02, "c162_000-atama", 0x4C, 0x45);
+    part = func_8001D33C_main(model, "c162_000-atama");
+    part[4] = work[1];
+    part[13] = work[1];
+    func_8001C814_main(obj->model[0], 1, 1);
+}
 
 void func_80109568_bobbing_bow_loons(void) {
     omAddPrcObj(func_80109594_bobbing_bow_loons, 80, 0, 0);
