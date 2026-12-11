@@ -678,7 +678,27 @@ void func_8010B228_crowd_cover(s16 id) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B308_crowd_cover);
+void func_8010B308_crowd_cover(s32 id, s32 dark) {
+    MgEntityWork *work = &D_8010D8EC_crowd_cover[id];
+    s32 i;
+
+    if (dark != 0) {
+        work->unk_28 |= 0x10000;
+        for (i = 0; i < work->unk_18; i++) {
+            work->unk_04[i].v.cn[0] = 0;
+            work->unk_04[i].v.cn[1] = 0;
+            work->unk_04[i].v.cn[2] = 0x80;
+        }
+    } else {
+        work->unk_28 &= ~0x10000;
+        for (i = 0; i < work->unk_18; i++) {
+            work->unk_04[i].v.cn[0] = 0xFF;
+            work->unk_04[i].v.cn[1] = 0xFF;
+            work->unk_04[i].v.cn[2] = 0xFF;
+            work->unk_04[i].v.cn[3] = 0xFF;
+        }
+    }
+}
 
 void func_8010B408_crowd_cover(s32 id, s32 flip) {
     MgEntityWork *work = &D_8010D8EC_crowd_cover[id];
