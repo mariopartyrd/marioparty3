@@ -1268,14 +1268,98 @@ void func_8010B6BC_crowd_cover(s16 id, s32 shade) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B754_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B8A8_crowd_cover);
-
 typedef struct CrowdCoverDrawCam {
     /* 0x00 */ char unk00[0x10];
     /* 0x10 */ Vec pos;
     /* 0x1C */ Vec at;
     /* 0x28 */ Vec up;
-} CrowdCoverDrawCam;
+} CrowdCoverDrawCam; // sizeof 0x34
+
+typedef struct CrowdCoverSortNode {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ void *unk08;
+    /* 0x0C */ struct CrowdCoverSortNode *prev;
+    /* 0x10 */ struct CrowdCoverSortNode *next;
+    /* 0x14 */ char unk14[0xC];
+    /* 0x20 */ u16 unk20;
+    /* 0x22 */ char unk22[6];
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ char unk2C[0x14];
+    /* 0x40 */ Vec pos;
+    /* 0x4C */ char unk4C[0x18];
+    /* 0x64 */ f32 depth;
+} CrowdCoverSortNode; // sizeof 0x68
+
+extern CrowdCoverSortNode D_8010D918_crowd_cover;
+extern CrowdCoverSortNode D_8010D980_crowd_cover;
+void func_8007DFE0_main(void *, f32, f32, f32);
+void func_8007DE20_main(void *, void *, void *);
+
+void func_8010B8A8_crowd_cover(CrowdCoverDrawCam *cam, void *view) {
+    CrowdCoverSortNode tail1;
+    CrowdCoverSortNode tail2;
+    u8 pad[0x400];
+    f32 mtx[4][4];
+    CrowdCoverSortNode *node;
+    CrowdCoverSortNode *p;
+    f32 xmin;
+    f32 xmax;
+    f32 zmin;
+    f32 zmax;
+    f64 z;
+    s32 i;
+
+    xmin = cam->at.x - 640.0;
+    xmax = cam->at.x + 640.0;
+    zmin = cam->at.z - 640.0;
+    zmax = cam->at.z + 640.0;
+    D_8010D918_crowd_cover.depth = 0.0f;
+    D_8010D980_crowd_cover.depth = 99999.9f;
+    tail1.depth = -99999.9f;
+    tail2.depth = 0.0f;
+    D_8010D980_crowd_cover.prev = NULL;
+    D_8010D918_crowd_cover.prev = NULL;
+    D_8010D918_crowd_cover.next = &tail1;
+    D_8010D980_crowd_cover.next = &tail2;
+    tail1.prev = &D_8010D918_crowd_cover;
+    tail2.prev = &D_8010D980_crowd_cover;
+    tail2.next = NULL;
+    tail1.next = NULL;
+    for (i = 0; i < D_8010D904_crowd_cover; i++) {
+        node = (CrowdCoverSortNode *)&D_8010D8EC_crowd_cover[i];
+        if (node->unk08 == NULL) {
+            continue;
+        }
+        if (node->pos.x < xmin || xmax < node->pos.x) {
+            continue;
+        }
+        if (node->pos.z < zmin || zmax < node->pos.z) {
+            continue;
+        }
+        func_8007DFE0_main(mtx, node->pos.x, node->pos.y, node->pos.z);
+        func_8007DE20_main(mtx, view, mtx);
+        node->depth = mtx[3][2];
+        z = node->depth;
+        if (z > 0.0) {
+            continue;
+        }
+        if ((node->unk28 & 0x1000) && node->unk20 < 0x100) {
+            node->depth = -z;
+            p = &D_8010D980_crowd_cover;
+        } else {
+            p = &D_8010D918_crowd_cover;
+        }
+        for (p = p->next; p->depth > node->depth; p = p->next) {
+        }
+        p->prev->next = node;
+        node->prev = p->prev;
+        node->next = p;
+        p->prev = node;
+    }
+    tail1.prev->next = tail2.prev->next = NULL;
+}
+
+// CrowdCoverDrawCam is defined above func_8010B8A8_crowd_cover
 
 typedef struct CrowdCoverDrawNode {
     /* 0x00 */ char unk00[0x10];
