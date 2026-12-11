@@ -6053,7 +6053,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80119120_w03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80119290_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011A2BC_w03);
+void func_8011A2BC_w03(void) {
+    s32 i;
+    GW_PLAYER *player = MBPlayerGet((s32)HuPrcCurrentGet()->user_data);
+
+    for (i = 0; i < 60; i++) {
+        player->player_obj->velocity.x -= 0.41666666f;
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011A338_w03);
 
