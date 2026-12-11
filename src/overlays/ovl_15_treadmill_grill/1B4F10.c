@@ -1,5 +1,6 @@
 #include "common.h"
 #include "overlays/minigame.h"
+
 typedef struct TGPlayerWork {
     /* 0x00 */ char pad00[0x38];
     /* 0x38 */ f32 unk38;
@@ -303,7 +304,29 @@ void func_80107798_treadmill_grill(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801084B4_treadmill_grill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801085D8_treadmill_grill);
+extern s32 D_800A178C_main[][6];
+extern Vec D_8010AFB0_treadmill_grill[];
+void func_80106DA0_treadmill_grill(omObjData *, s32, s32, s32, s32, f32, f32);
+
+void func_801085D8_treadmill_grill(omObjData *obj) {
+    TGPlayerWork *work;
+    s32 i;
+    s32 a;
+    s32 b;
+
+    b = D_800A178C_main[GwPlayer[1].chr][1];
+    a = D_800A178C_main[GwPlayer[1].chr][0];
+    func_80106DA0_treadmill_grill(obj, a, b, 1, 0, 250.0f, -300.0f);
+    work = (TGPlayerWork *)obj->work[4];
+    do {
+        i = rand8() & 3;
+    } while (D_8010AFB0_treadmill_grill[i].x == 0.0f);
+    obj->trans.x = D_8010AFB0_treadmill_grill[i].x;
+    obj->trans.y = D_8010AFB0_treadmill_grill[i].y;
+    obj->trans.z = D_8010AFB0_treadmill_grill[i].z;
+    D_8010AFB0_treadmill_grill[i].x = D_8010AFB0_treadmill_grill[i].y = D_8010AFB0_treadmill_grill[i].z = 0.0f;
+    work->unk3C = i * 90.0f + 135.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80108730_treadmill_grill);
 
