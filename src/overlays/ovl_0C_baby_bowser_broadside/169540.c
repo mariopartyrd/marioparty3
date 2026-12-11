@@ -120,6 +120,16 @@ typedef struct {
     /* 0x10 */ s8 sort;
 } FuncGroup; // Size 0x14
 
+typedef struct BroadsideEntry1C {
+    /* 0x00 */ s8 unk00;
+    /* 0x01 */ char unk01[7];
+    /* 0x08 */ s8 unk08;
+    /* 0x09 */ char unk09;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ char unk0E[0xE];
+} BroadsideEntry1C;
+
 void func_80109ED0_baby_bowser_broadside(void) {
     D_80110018_baby_bowser_broadside = HuMemAllocTag(14 * sizeof(BabyBowserBroadsideSprite), 0x7918);
     memset(D_80110018_baby_bowser_broadside, 0, 14 * sizeof(BabyBowserBroadsideSprite));
@@ -249,7 +259,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A9D4_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010AADC_baby_bowser_broadside);
+s32 func_8010AADC_baby_bowser_broadside(s16 model) {
+    BroadsideEntry1C *entry = D_8011001C_baby_bowser_broadside;
+    s16 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->unk00 != 0 && entry->unk0A == model && (HmfModelData[entry->unk0C].unk18 & 4) && entry->unk08 == -1) {
+            goto found;
+        }
+    }
+found:
+    if (i == 16) {
+        return -1;
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010AB80_baby_bowser_broadside);
 
