@@ -60,6 +60,13 @@ extern omObjData *D_8010CA78_mpiq;
 
 void func_80107DE0_mpiq(omObjData *);
 
+void func_80107FC4_mpiq(void);
+void *HuMemAllocTag(s32 size, s16 tag);
+typedef struct MpiqObjData8 {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+} MpiqObjData8;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -192,7 +199,18 @@ void func_80107E90_mpiq(f32 x, f32 y, f32 z) {
     omSetTra(D_8010CAD0_mpiq, x, y, z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107F28_mpiq);
+void func_80107F28_mpiq(void) {
+    omObjData *obj = omAddObj(0xFF, 1, 0, -1, (omObjFunc)func_80107FC4_mpiq);
+    MpiqObjData8 *data;
+
+    D_8010CAD4_mpiq = obj;
+    data = HuMemAllocTag(sizeof(MpiqObjData8), 0x7918);
+    obj->data = data;
+    data->unk00 = 0;
+    obj->model[0] = func_8000B108_main(0x230009, 0x69D);
+    Hu3DModelScaleSet(obj->model[0], 1.5f, 1.5f, 1.5f);
+    data->unk04 = 0;
+}
 
 void func_80107FC4_mpiq(void) {
 }
