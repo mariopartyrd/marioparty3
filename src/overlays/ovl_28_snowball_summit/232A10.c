@@ -511,7 +511,22 @@ void func_8010C600_snowball_summit(omObjData *obj) {
     obj->func = func_8010C5C0_snowball_summit;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C648_snowball_summit);
+s32 func_8010C648_snowball_summit(void) {
+    s32 i;
+    s32 count;
+    SnowballSummitSlot9C *slots;
+
+    for (i = 0, count = 0, slots = D_8010F9B8_snowball_summit; i < 4; i++) {
+        count += (u32)slots[i].unk_00 < 90;
+    }
+    if (count == 1) {
+        return 1;
+    }
+    if (count == 0) {
+        return -1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C6A8_snowball_summit);
 
