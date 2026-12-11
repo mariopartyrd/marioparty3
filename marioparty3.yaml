@@ -2201,12 +2201,10 @@ segments:
     bss_size: 0x410
     subsegments:
       - [0x48BE30, c]
-      - [0x48C120, c]
       - [0x492250, c]
       - [0x496990, c]
       - [0x49AF10, data, 48BE30] #80114A80
       - [0x49B0D0, .rodata, 48BE30] #80114C40
-      - [0x49B0E0, .rodata, 48C120] #80114C50
       - [0x49B550, .rodata, 492250] #801150B0
       - [0x49B960, .rodata, 496990] #801154C0
       - {0x49BD40, type: bss, vram: 0x801158B0, name: mstory1_bss}
