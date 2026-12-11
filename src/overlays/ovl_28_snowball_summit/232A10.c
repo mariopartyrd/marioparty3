@@ -1,4 +1,6 @@
 #include "common.h"
+s32 func_8010C648_snowball_summit();
+
 void func_8010F2B8_snowball_summit(void);
 extern s16 D_800EBE28_minigame;
 extern s16 D_800EC1B8_minigame;
@@ -541,7 +543,31 @@ void func_8010C600_snowball_summit(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C648_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C6A8_snowball_summit);
+void func_8010C6A8_snowball_summit(omObjData *obj) {
+    s32 result;
+
+    if (D_8010F88C_snowball_summit != 0) {
+        func_8003F578_main((D_8010F88C_snowball_summit-- + 28) / 30);
+        result = func_8010C648_snowball_summit();
+        if (result == 1) {
+            func_8003F5C0_main();
+            D_8010F88C_snowball_summit = 90;
+            obj->func = func_8010C600_snowball_summit;
+            D_8010F884_snowball_summit = result;
+        } else if (result == -1) {
+            func_8003F5C0_main();
+            D_8010F88C_snowball_summit = 90;
+            obj->func = func_8010C600_snowball_summit;
+            HuAudSeqFadeOut(120);
+            D_8010F884_snowball_summit = 1;
+        }
+    } else {
+        func_8003F5C0_main();
+        obj->func = func_8010C600_snowball_summit;
+        HuAudSeqFadeOut(120);
+        D_8010F884_snowball_summit = 1;
+    }
+}
 
 void func_8010C7A4_snowball_summit(omObjData *obj) {
     GMesCreate(0x1A, 60, 160, 28);
