@@ -34,7 +34,7 @@ extern GameGuysLucky7Sprite2 D_8010D8E0_game_guys_lucky_7;
 void func_8010C824_game_guys_lucky_7(void);
 void func_8010CB70_game_guys_lucky_7(s16, s16, s16, s16);
 
-void func_8010CD0C_game_guys_lucky_7(s32, s32, s32, s32, s32);
+void func_8010CD0C_game_guys_lucky_7(s16, s16, s16, s16, s16);
 
 typedef struct GameGuysLucky7Sprite {
     /* 0x00 */ u8 *values[3];
@@ -271,7 +271,43 @@ void func_8010CCCC_game_guys_lucky_7(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     func_8010CD0C_game_guys_lucky_7(arg0, arg1, arg2, 0x2D, (s32)arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/306F70", func_8010CD0C_game_guys_lucky_7);
+void func_8010CD0C_game_guys_lucky_7(s16 active, s16 cx, s16 cy, s16 r, s16 color) {
+    s32 r2;
+    s32 y;
+    s32 x;
+    s32 x0;
+    s32 half;
+    s32 dy;
+    s32 dx;
+    u8 *p;
+    u8 *q;
+
+    r2 = r * r;
+    if ((active == 0) | (r < 1)) {
+        return;
+    }
+    for (y = cy - r; y < cy + r; y++) {
+        p = &D_8010D8EC_game_guys_lucky_7.values[D_8010D8E4_game_guys_lucky_7][(cx - r) / 2] + y * 160;
+        q = &D_8010D8D4_game_guys_lucky_7[D_8010D8E4_game_guys_lucky_7][(cx - r) / 2] + y * 160;
+        dy = (y - cy) * (y - cy);
+        for (x = cx - r; x < cx + r; x++) {
+            dx = (x - cx) * (x - cx);
+            if (((u32)x < 320) & (y >= 0) && y < 240 && dx + dy < r2) {
+                if (x & 1) {
+                    *p |= color;
+                    *q |= 1;
+                } else {
+                    *p |= color << 4;
+                    *q |= 0x10;
+                }
+            }
+            if (x & 1) {
+                p++;
+                q++;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/306F70", func_8010CF04_game_guys_lucky_7);
 
