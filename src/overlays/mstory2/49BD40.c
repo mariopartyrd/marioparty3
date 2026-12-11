@@ -783,7 +783,85 @@ void func_801076DC_mstory2(omObjData *arg0, omObjData *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80107824_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80107B90_mstory2);
+typedef struct PathSeg {
+    f32 start;
+    f32 end;
+} PathSeg;
+typedef struct PathInfo {
+    s16 count;
+    s16 flags;
+    s32 unk4;
+    Vec *pts;
+    PathSeg *segs;
+} PathInfo;
+struct SplinePath *func_80107B90_mstory2(Vec *pts, s16 flags) {
+    PathInfo *info;
+    Vec *a;
+    Vec *b;
+    PathSeg *seg;
+    f32 total;
+    f32 dist;
+    f32 len;
+    f32 end;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s16 count;
+    s16 i;
+
+    info = HuMemAllocTag(sizeof(PathInfo), 0x7918);
+    info->flags = flags;
+    info->pts = pts;
+    a = pts;
+    b = pts + 1;
+    total = 0.0f;
+    count = 0;
+    while (b->x != 9999.0f || b->y != 9999.0f || b->z != 9999.0f) {
+        dx = b->x - a->x;
+        dy = b->y - a->y;
+        dz = b->z - a->z;
+        total += HuSqrtf(dx * dx + dy * dy + dz * dz);
+        count++;
+        b++;
+        a++;
+    }
+    if (flags & 1) {
+        dx = pts->x - a->x;
+        dy = pts->y - a->y;
+        dz = pts->z - a->z;
+        total += HuSqrtf(dx * dx + dy * dy + dz * dz);
+    }
+    count = count + 1;
+    info->count = count;
+    seg = HuMemAllocTag(count * sizeof(PathSeg), 0x7918);
+    info->segs = seg;
+    a = pts;
+    b = pts + 1;
+    dist = 0.0f;
+    i = 0;
+    while (i < count) {
+        dx = b->x - a->x;
+        dy = b->y - a->y;
+        dz = b->z - a->z;
+        if ((flags & 1) && i == count - 1) {
+            dx = pts->x - a->x;
+            dy = pts->y - a->y;
+            dz = pts->z - a->z;
+        }
+        len = HuSqrtf(dx * dx + dy * dy + dz * dz);
+        seg->start = dist / total;
+        seg->end = end = (dist + len) / total;
+        if (end > 1.0f) {
+            seg->end = 1.0001f;
+        }
+        dist += len;
+        i++;
+        a++;
+        b++;
+        seg++;
+    }
+    return (struct SplinePath *)info;
+}
 
 void func_80107E94_mstory2(SplinePath *sp, f32 t, Vec *out) {
     f32 p[4];
@@ -1072,7 +1150,7 @@ extern s16 D_8011C746_mstory2;
 extern s16 D_8011C75C_mstory2;
 extern u16 D_8011C75E_mstory2;
 extern u8 D_8011C75F_mstory2;
-struct SplinePath *func_80107B90_mstory2(Vec *, s32);
+struct SplinePath *func_80107B90_mstory2(Vec *, s16);
 void func_8010A298_mstory2();
 void func_8010A3B4_mstory2();
 void func_8010BACC_mstory2();
