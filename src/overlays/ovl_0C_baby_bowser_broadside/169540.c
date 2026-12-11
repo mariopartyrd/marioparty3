@@ -941,7 +941,16 @@ void func_8010F9C0_baby_bowser_broadside(HuMtx4F mtx, f32 angle) {
     mtx[2][2] = cosdf(angle);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010FA28_baby_bowser_broadside);
+void func_8010FA28_baby_bowser_broadside(f32 a[4][4], f32 b[4][4], f32 *out) {
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            out[i * 4 + j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j] + a[i][3] * b[3][j];
+        }
+    }
+}
 
 void func_8010FADC_baby_bowser_broadside(f32 mtx[4][4], f32 *out) {
     *out++ = mtx[3][0] * mtx[0][0] + mtx[3][1] * mtx[1][0] + mtx[3][2] * mtx[2][0];
