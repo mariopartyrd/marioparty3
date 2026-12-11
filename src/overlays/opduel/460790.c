@@ -237,7 +237,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106070_opduel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801061C4_opduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106294_opduel);
+void func_80106294_opduel(omObjData *obj) {
+    s32 i;
+
+    D_80109208_opduel->coords.y = sindf(obj->rot.x) * 5.0f + obj->rot.z;
+    for (i = 0; i < 2; i++) {
+        D_80109574_opduel[i]->player_obj->coords.y = D_80109208_opduel->coords.y;
+    }
+    obj->rot.x += obj->rot.y;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106350_opduel);
 
