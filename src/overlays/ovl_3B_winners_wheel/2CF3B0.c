@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_80105C5C_winners_wheel(omObjData *);
 
 extern s32 D_8010A460_winners_wheel;
@@ -43,7 +44,50 @@ extern u8 D_8010A464_winners_wheel;
 extern omObjData *D_8010A4B8_winners_wheel;
 extern omObjData *D_8010A4BC_winners_wheel;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
+void func_8010A190_winners_wheel(void);
+void func_80105BA8_winners_wheel(void);
+void func_800E5EA0_minigame(void *);
+extern s32 D_800EBE24_minigame;
+extern u8 D_800EBEB0_minigame[];
+extern u8 D_8010A260_winners_wheel[];
+extern s16 D_8010A466_winners_wheel;
+void func_80105FE4_winners_wheel(omObjData *);
+void func_80021BE0_main(void *, s32);
+void func_80105AB0_winners_wheel(void);
+void func_801063B0_winners_wheel(void);
+void func_80106910_winners_wheel(void);
+void func_801070CC_winners_wheel(void);
+void func_801078D8_winners_wheel(void);
+void func_80107D50_winners_wheel(void);
+void func_80109454_winners_wheel(void);
+void func_80109D44_winners_wheel(void);
+
+void func_801059A0_winners_wheel(void) {
+    omInitObjMan(30, 10);
+    Hu3DAnimInit(16);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(0x40);
+    func_8010A190_winners_wheel();
+    func_8004A208_main();
+    func_8001F38C_main(0, 0, 0);
+    func_800E5EA0_minigame(D_8010A260_winners_wheel);
+    WipeCreateIn(0xFF, 16);
+    func_80105AB0_winners_wheel();
+    func_80105BA8_winners_wheel();
+    func_801063B0_winners_wheel();
+    func_80106910_winners_wheel();
+    func_801070CC_winners_wheel();
+    func_801078D8_winners_wheel();
+    func_80107D50_winners_wheel();
+    func_80109454_winners_wheel();
+    func_80109D44_winners_wheel();
+    D_8010A466_winners_wheel = 0;
+    CZoom = 1800.0f;
+    D_800EBE24_minigame = 0;
+    D_8010A464_winners_wheel = 0;
+    omAddObj(80, 0, 0, -1, func_80105FE4_winners_wheel);
+    HuAudSeqPlay(0x44);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
 
