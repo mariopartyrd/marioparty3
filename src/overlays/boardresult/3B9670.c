@@ -802,7 +802,66 @@ s32 func_80109320_boardresult(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010935C_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_801094A8_boardresult);
+extern s32 D_8010E928_boardresult[];
+void *func_8010BD30_boardresult(s32);
+void func_8010BDBC_boardresult(void *, u32);
+void func_8010BDC4_boardresult(void *, f32, f32, f32);
+void func_8010BDEC_boardresult(void *, s32, s32);
+s16 func_8010BE04_boardresult(void *);
+void func_8010BE0C_boardresult(void *, s16);
+void func_8010935C_boardresult(void *, s32);
+
+void func_801094A8_boardresult(void) {
+    void *w[3];
+    s32 i;
+    s32 n;
+
+    for (i = 0; i < 3; i++) {
+        w[i] = func_8010BD30_boardresult(D_8010E928_boardresult[GwPlayer[kakusiMasuItemHis[0]].chr]);
+        func_8010935C_boardresult(w[i], i);
+        func_8010BDEC_boardresult(w[i], 2, 2);
+    }
+    while (TRUE) {
+        for (i = 0; i < 3; i++) {
+            if ((func_8010BE04_boardresult(w[i]) & 1) && rand8() < 32) {
+                while (TRUE) {
+                    for (i = 0, n = 0; i < 3; i++) {
+                        func_8010BDEC_boardresult(w[i], 2, 0);
+                        n += func_8010BE04_boardresult(w[i]) & 1;
+                    }
+                    if (n >= 3) {
+                        break;
+                    }
+                    HuPrcVSleep();
+                }
+                func_8010935C_boardresult(w[0], 0);
+                func_8010BDC4_boardresult(w[0], 0.0f, 250.0f, 1500.0f);
+                func_8010BDEC_boardresult(w[0], 1, 0);
+                func_8010BDBC_boardresult(w[0], 0xB0046);
+                func_8010BE0C_boardresult(w[0], 120);
+                while (TRUE) {
+                    for (i = 0, n = 0; i < 3; i++) {
+                        func_8010BDEC_boardresult(w[i], 2, 0);
+                        n += func_8010BE04_boardresult(w[i]) & 1;
+                    }
+                    if (n >= 3) {
+                        break;
+                    }
+                    HuPrcVSleep();
+                }
+                for (i = 0; i < 3; i++) {
+                    func_8010BDEC_boardresult(w[i], 3, 2);
+                    func_8010BDBC_boardresult(w[i], D_8010E928_boardresult[GwPlayer[kakusiMasuItemHis[0]].chr]);
+                }
+                func_8010BE0C_boardresult(w[0], 60);
+                func_8010935C_boardresult(w[0], 0);
+                break;
+            }
+            func_8010935C_boardresult(w[i], i);
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult/3B9670", D_8010EA90_boardresult);
 
