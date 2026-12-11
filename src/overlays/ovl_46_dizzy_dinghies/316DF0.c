@@ -21,9 +21,21 @@ void func_800202FC_main(Vec *);
 extern s32 D_80109E34_dizzy_dinghies;
 extern s16 D_80109E08_dizzy_dinghies[];
 
+extern omObjData *D_800EC598_minigame[];
+extern f32 D_801097B0_dizzy_dinghies;
+extern f32 D_801097E0_dizzy_dinghies;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801059A0_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105CAC_dizzy_dinghies);
+void func_80105CAC_dizzy_dinghies(void) {
+    f32 *work = D_800EC598_minigame[0]->data;
+    f32 angle = work[15];
+    f32 dist = D_801097B0_dizzy_dinghies * 100.0f + D_801097E0_dizzy_dinghies + 2.0f * work[16];
+
+    Center.x = D_800EC598_minigame[0]->trans.x + sindf(angle) * dist;
+    Center.y = 0.0f;
+    Center.z = D_800EC598_minigame[0]->trans.z + cosdf(angle) * dist;
+}
 
 void func_80105D64_dizzy_dinghies(void) {
     if (WipeStatGet() == 0) {
