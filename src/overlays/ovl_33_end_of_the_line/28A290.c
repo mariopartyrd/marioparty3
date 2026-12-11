@@ -28,6 +28,8 @@ typedef struct EndOfTheLineWork {
 extern Vec D_8010C7A0_end_of_the_line[];
 extern Vec D_8010C788_end_of_the_line[];
 
+extern Vec D_8010C7B8_end_of_the_line[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80105E0C_end_of_the_line);
@@ -175,7 +177,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010BF64_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010C060_end_of_the_line);
+void func_8010C060_end_of_the_line(omObjData *obj) {
+    u32 i;
+
+    for (i = 0; i < obj->work[0]; i++) {
+        Hu3DCamSetPositionOrientation((s16)i, &D_8010C788_end_of_the_line[i], &D_8010C7A0_end_of_the_line[i], &D_8010C7B8_end_of_the_line[i]);
+        Hu3DCamUpdateMtx((s16)i);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010C110_end_of_the_line);
 
