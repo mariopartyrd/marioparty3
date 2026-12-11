@@ -14,6 +14,8 @@ extern u16 D_80118EB4_mgmode;
 extern s16 D_8011B884_mgmode;
 extern Gfx D_80119290_mgmode[];
 
+extern s16 D_8011B8B2_mgmode;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_801059A0_mgmode);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A400_mgmode);
@@ -26,7 +28,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010606C_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80107298_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80107610_mgmode);
+void func_80107610_mgmode(void) {
+    s32 angle = 0;
+
+    Hu3DModelScaleSet(D_8011B8B2_mgmode, 0.5f, 0.5f, 0.5f);
+    while (TRUE) {
+        HuPrcVSleep();
+        HmfModelData[D_8011B8B2_mgmode].pos.y = sindf(angle) * 20.0f;
+        angle += 2;
+        if (angle > 360) {
+            angle -= 360;
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A430_mgmode);
 
