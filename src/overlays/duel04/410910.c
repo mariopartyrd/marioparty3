@@ -3150,7 +3150,49 @@ s32 func_8010EE5C_duel04(void) {
     return ((u32)game < 12) ? game : 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010F078_duel04);
+void func_8010F078_duel04(void) {
+    struct {
+        s32 unk0;
+    } *data;
+    f32 b;
+    f32 a;
+    s32 win;
+    u8 c;
+    s32 t;
+    s16 x;
+    s16 y;
+
+    c = 0x43;
+    data = HuPrcCurrentGet()->user_data;
+    b = 0.0f;
+    a = 90.0f;
+    win = data->unk0;
+    func_8005FBF8_main(win, 0x43, 0x80, 1);
+    while (TRUE) {
+        if (D_80119E24_duel04 != 0) {
+            t = (s16)(sindf(a) * 128.0f);
+            if (t < 0) {
+                t = -t;
+            }
+            x = t;
+            a += 6.0f;
+            if (a > 360.0f) {
+                a -= 360.0f;
+            }
+            t = (s16)(sindf(b) * 64.0f);
+            if (t < 0) {
+                t = -t;
+            }
+            y = t;
+            b += 3.0f;
+            if (b > 360.0f) {
+                b -= 360.0f;
+            }
+            func_8005FBF8_main(win, c, x & 0xFF, y & 0xFF);
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_8010F1E8_duel04(void) {
     DuelSprPos3 pos = D_8011AFDC_duel04;
