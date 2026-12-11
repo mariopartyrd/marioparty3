@@ -1417,7 +1417,78 @@ void func_8010AD48_duel01(Object *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010AFB4_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010B130_duel01);
+typedef struct DuelSmokeWork {
+    /* 0x000 */ Vec pos[16];
+    /* 0x0C0 */ Vec vel[16];
+    /* 0x180 */ s16 active[16];
+    /* 0x1A0 */ s16 sfx[16];
+    /* 0x1C0 */ s16 model[16];
+    /* 0x1E0 */ s16 delay;
+    /* 0x1E4 */ f32 timer[16];
+    /* 0x224 */ f32 scale[16];
+} DuelSmokeWork;
+void func_800146DC_main(s16, s32, s32);
+void func_80014850_main(s16);
+void func_800D7828_name_81(Vec *);
+void func_8010B130_duel01(omObjData *obj) {
+    DuelSmokeWork *w = obj->data;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        if (w->active[i] != 0) {
+            w->pos[i].x += w->vel[i].x;
+            w->pos[i].y += w->vel[i].y;
+            w->pos[i].z += w->vel[i].z;
+            if (w->pos[i].y < 0.0f) {
+                w->pos[i].y = 0.0f;
+            }
+            Hu3DModelPosSet(w->model[i], w->pos[i].x, w->pos[i].y, w->pos[i].z);
+            w->timer[i] -= 2.0f;
+            if (w->timer[i] <= 0.0f) {
+                w->active[i] = 0;
+                func_8001C258_main(w->model[i], 4, 4);
+                func_800146DC_main(w->sfx[i], 0, 0x80);
+            }
+            w->scale[i] += 0.02f;
+            if (w->scale[i] >= 3.0f) {
+                w->scale[i] = 3.0f;
+            }
+            Hu3DModelScaleSet(w->model[i], w->scale[i], w->scale[i], w->scale[i]);
+        }
+    }
+    if (obj->work[0] == 1) {
+        if (w->delay == 0) {
+            for (i = 0; i < 16; i++) {
+                if (w->active[i] == 0) {
+                    break;
+                }
+            }
+            if (i != 16) {
+                w->active[i] = 1;
+                w->delay = 1;
+                w->vel[i].x = D_80119488_duel01->rot.x;
+                w->vel[i].y = -0.8f;
+                w->vel[i].z = D_80119488_duel01->rot.z;
+                func_800D7828_name_81(&w->vel[i]);
+                w->vel[i].x = 2.0f * w->vel[i].x;
+                w->vel[i].y = 2.0f * w->vel[i].y;
+                w->vel[i].z = 2.0f * w->vel[i].z;
+                w->pos[i].x = D_80119488_duel01->rot.x * 10.0f + D_80119488_duel01->coords.x;
+                w->pos[i].z = D_80119488_duel01->rot.z * 10.0f + D_80119488_duel01->coords.z;
+                w->pos[i].y = D_80119488_duel01->coords.y + 6.0f;
+                w->timer[i] = 15.0f;
+                w->scale[i] = 0.1f;
+                func_8001C258_main(w->model[i], 4, 0);
+                func_80014850_main(w->sfx[i]);
+                Hu3DModelPosSet(w->model[i], w->pos[i].x, w->pos[i].y, w->pos[i].z);
+                Hu3DModelScaleSet(w->model[i], w->scale[i], w->scale[i], w->scale[i]);
+                func_8001C8A8_main(w->model[i], 1);
+            }
+        } else {
+            w->delay--;
+        }
+    }
+}
 
 s32 func_8010B480_duel01(void) {
     DuelObjWork *work = D_8011948C_duel01->data;
