@@ -33,6 +33,17 @@ typedef struct StoryresultPoseWork {
     /* 0x1C */ Vec rot;
 } StoryresultPoseWork;
 
+typedef struct StoryResCamKey {
+    Vec rot;
+    Vec center;
+    f32 zoom;
+    f32 fov;
+} StoryResCamKey;
+extern Vec D_8010AC0C_storyresult;
+extern f32 D_8010A918_storyresult;
+extern f32 D_8010AC24_storyresult;
+extern f32 D_8010AC2C_storyresult;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801059A0_storyresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105C30_storyresult);
@@ -83,7 +94,19 @@ u32 func_80106078_storyresult(u32 arg0) {
     return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801060D0_storyresult);
+void func_801060D0_storyresult(Vec *key) {
+    f32 fov;
+
+    CRot = key[0];
+    D_8010AC0C_storyresult = CRot;
+    Center = key[1];
+    CZoom = ((f32 *)key)[6];
+    fov = ((f32 *)key)[7];
+    if (fov != D_8010A918_storyresult) {
+        D_8010A918_storyresult = fov;
+        Hu3DCamSetPerspective(0, fov, D_8010AC24_storyresult, D_8010AC2C_storyresult);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106190_storyresult);
 
