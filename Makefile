@@ -200,6 +200,10 @@ build/src/overlays/ovl_80_shared_board/ECA50.c.o: CFLAGS = -G0 -mips3 -mgp32 -mf
 #
 # by stripping the blank newline, this will cause functions with nop issues to match
 NOP_OBJECTS := \
+	build/src/overlays/minigame/B8A20.c.o \
+	build/src/overlays/ovl_08_thwomp_pull/14A810.c.o \
+	build/src/overlays/modesel/4F8140.c.o \
+	build/src/overlays/filesel/516D30.c.o \
 	build/src/overlays/ovl_2A_stacked_deck/240A10.c.o \
 	build/src/overlays/ovl_81_name/C9690.c.o \
 	build/src/overlays/duelresult/45A700.c.o \
