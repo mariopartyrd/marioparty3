@@ -1,4 +1,6 @@
 #include "common.h"
+extern omObjData *D_80115298_mstory5;
+
 extern s16 D_801154D8_mstory5;
 void func_80110208_mstory5(void);
 void func_801114E8_mstory5(void);
@@ -1678,7 +1680,20 @@ void func_8010D460_mstory5(void) {
 void func_8010D47C_mstory5(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010D484_mstory5);
+void func_8010D484_mstory5(omObjData *obj) {
+    omObjData *o = D_80115298_mstory5;
+    s16 model = o->model[1];
+    Vec pos;
+
+    pos.x = HmfModelData[model].pos.x;
+    pos.y = HmfModelData[model].pos.y;
+    pos.z = HmfModelData[model].pos.z;
+    func_80107228_mstory5(o, 0.0f, 90.0f, 0.0f, 20);
+    func_80106FC8_mstory5(o, pos.x + 1000.0f, pos.y, pos.z, 30);
+    func_8001C258_main(o->model[1], 4, 4);
+    func_8001C258_main(o->model[2], 4, 4);
+    D_801152E4_mstory5 = func_801085D8_mstory5;
+}
 
 void func_8010D560_mstory5(omObjData *arg0) {
     func_80107080_mstory5(arg0, &D_80114C44_mstory5, 20);
