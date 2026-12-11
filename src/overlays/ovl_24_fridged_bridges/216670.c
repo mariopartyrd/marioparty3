@@ -176,7 +176,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108FBC_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109154_fridged_bridges);
+void func_80109154_fridged_bridges(omObjData *obj) {
+    f32 *scale = (f32 *)&obj->work[0];
+
+    *scale += 0.05f;
+    if (*scale >= 1.0f) {
+        *scale = 1.0f;
+    }
+    omSetSca(obj, 1.0f, *scale, 1.0f);
+    if (*scale == 1.0f) {
+        omDelObj(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801091F8_fridged_bridges);
 
