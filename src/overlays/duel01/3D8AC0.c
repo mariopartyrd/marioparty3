@@ -4322,7 +4322,80 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_80119410_duel01);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80117480_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80117624_duel01);
+extern s32 D_80118AEC_duel01[];
+s16 func_800D97B0_name_81(void *);
+void func_80117624_duel01(void) {
+    DuelSelB tbl;
+    DuelSelH sel;
+    s32 idx;
+    GW_PLAYER *player;
+    s16 id;
+    s16 choice;
+
+    idx = MBDGetCurrentPlayerIndex();
+    player = MBDGetPlayerStruct(-1);
+    id = MBDMasuLinkMasuIdGet(player->blink, player->bidx);
+    if (id == 1) {
+        return;
+    }
+    if (id == 0x13) {
+        func_800ECD88_name_81(-1, 1, 0);
+        func_8010EB44_duel01(0);
+        return;
+    }
+    func_800ECD88_name_81(-1, 1, 0);
+    func_800F38DC_name_81(-1, -1, 2);
+    func_800EBDDC_name_81(-1, 8, 0x23);
+    HuPrcSleep(8);
+    func_800DB3E0_name_81(idx);
+    if (player->coin < 5) {
+        func_800EB140_name_81(0x12, 0x2103);
+    } else {
+        tbl = D_80118FE4_duel01;
+        sel = D_80118FE8_duel01;
+    loop:
+        func_800EB1D8_name_81(0x12, 0x2100);
+        if (func_800F37B8_name_81(idx) == 0) {
+            func_8005FE54_main(D_8010555C_name_81, tbl.v[GwPlayer[idx].pad]);
+            sel.v[GwPlayer[idx].pad] = -1;
+            func_8005F744_main(sel.v[0], sel.v[1], sel.v[2], sel.v[3]);
+        } else {
+            if (func_800D97B0_name_81(&D_80118AEC_duel01) == 0) {
+                sel.v[GwPlayer[idx].pad] = 0x400;
+                func_8005F698_main(sel.v[0], sel.v[1], sel.v[2], sel.v[3], func_800EED50_name_81());
+            }
+            sel.v[GwPlayer[idx].pad] = -0x8000;
+            func_8005F698_main(sel.v[0], sel.v[1], sel.v[2], sel.v[3], func_800EED50_name_81());
+            func_8005B63C_main(D_8010555C_name_81, 2, 2);
+        }
+        choice = func_8005E1D8_main(D_8010555C_name_81, 0, 1);
+        sel.v[GwPlayer[idx].pad] = 0;
+        func_800EB278_name_81();
+        func_800EB29C_name_81();
+        if (choice == 2) {
+            func_801059D0_duel01();
+            goto loop;
+        }
+        if (choice == 3) {
+            mbItemBtnF = 0;
+            func_800FB524_name_81(idx);
+            mbItemBtnF = 1;
+            goto loop;
+        }
+        if (choice == 0) {
+            func_800E14D8_name_81(idx, -5);
+            func_800F7378_name_81(idx, -5);
+            HuPrcSleep(30);
+            func_800ECD88_name_81(-1, 2, 0);
+            func_800ED788_name_81(idx);
+            func_800EB140_name_81(0x12, 0x2101);
+            func_8010EAD4_duel01(0);
+        } else {
+            func_800EB140_name_81(0x12, 0x2102);
+        }
+    }
+    func_800DADA0_name_81(idx);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_801179AC_duel01);
 
