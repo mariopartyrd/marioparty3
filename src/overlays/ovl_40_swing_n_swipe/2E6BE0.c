@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct SnsSwing {
     /* 0x0 */ u16 angle;
     /* 0x2 */ s16 dir;
@@ -60,7 +61,45 @@ void func_801059A0_swing_n_swipe(void) {
     func_801059BC_swing_n_swipe();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801059BC_swing_n_swipe);
+typedef struct SwingIdTbl {
+    s16 v[4];
+} SwingIdTbl;
+extern SwingIdTbl D_8010BEF0_swing_n_swipe;
+s32 func_8000B638_main(void);
+void func_80105C08_swing_n_swipe(omObjData *);
+void func_8010673C_swing_n_swipe(omObjData *);
+
+void func_801059BC_swing_n_swipe(void) {
+    SwingIdTbl tbl = D_8010BEF0_swing_n_swipe;
+    s32 cam;
+    s16 i;
+
+    Hu3DAnimInit(0x40);
+    func_800142A0_main(0x40);
+    omInitObjMan(0x40, 0x40);
+    func_8004A208_main();
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(cam, 30.0f, 80.0f, 8000.0f);
+    CZoom = 1800.0f;
+    CRot.x = -15.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 174.5f;
+    Center.z = 150.0f;
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            break;
+        }
+    }
+    D_8010C144_swing_n_swipe = (i < 4) ? tbl.v[i] : tbl.v[0];
+    omAddObj(1000, 0, 0, -1, func_80105C08_swing_n_swipe);
+    omAddObj(2000, 0, 0, -1, func_8010673C_swing_n_swipe);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80105C08_swing_n_swipe);
 
