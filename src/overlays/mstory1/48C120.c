@@ -81,9 +81,45 @@ typedef struct MStory1SeSlotA {
 } MStory1SeSlotA; // sizeof 0x18
 extern MStory1SeSlotA D_801158FC_mstory1[];
 
+extern s32 D_80114A84_mstory1;
+
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48C120", D_80114C50_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_80105C90_mstory1);
+void func_80105C90_mstory1(void) {
+    s32 state = D_80114A80_mstory1;
+
+    switch (state) {
+        case 0:
+            HuAudSeqPlay(0x26);
+            state++;
+            break;
+        case 1:
+            if (WipeStatGet() == 0) {
+                state++;
+            }
+            break;
+        case 2:
+            if (D_80114A84_mstory1 == 1) {
+                if (D_800D5558_main[D_801158B4_mstory1] & 0x1000) {
+                    state++;
+                }
+            }
+            break;
+        case 3:
+            WipeCreateOut(2, 20);
+            HuAudSeqFadeOut(30);
+            state++;
+            break;
+        case 4:
+            if (WipeStatGet() == 0) {
+                func_8005F524_main();
+                func_80050064_main(1);
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+    D_80114A80_mstory1 = state;
+}
 
 void func_80105D80_mstory1(omObjData *obj) {
     if (D_800D530C_main == 1) {
