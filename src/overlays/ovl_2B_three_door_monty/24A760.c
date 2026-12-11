@@ -975,7 +975,60 @@ void func_8010A678_three_door_monty(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010B138_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010B5A8_three_door_monty);
+typedef struct ThreeDoorMontyPlayer {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} ThreeDoorMontyPlayer; // sizeof 0x84
+
+extern ThreeDoorMontyPlayer D_8010D2E4_three_door_monty[];
+void func_8010B138_three_door_monty(omObjData *);
+
+void func_8010B5A8_three_door_monty(void) {
+    s16 order[4];
+    omObjData *obj;
+    ThreeDoorMontyPlayer *slot;
+    s32 player;
+    s16 i;
+    s16 j;
+    s16 k;
+
+    for (i = 0; i < 4; i++) {
+        order[i] = i;
+    }
+    for (i = 0; i < 4; i++) {
+        switch (i) {
+            case 0:
+                player = 0;
+                break;
+            case 1:
+                player = 1;
+                break;
+            case 2:
+                player = 2;
+                break;
+            case 3:
+                player = 3;
+                break;
+            default:
+                player = 0;
+                break;
+        }
+        slot = &D_8010D2E4_three_door_monty[i];
+        obj = omAddObj(100, 10, 60, -1, func_8010B138_three_door_monty);
+        obj->work[0] = (u16)player;
+        obj->work[3] = GwPlayer[(u16)player].pad;
+        slot->obj = obj;
+        k = rand8() % (4 - i);
+        obj->work[1] = order[k];
+        order[k] = -1;
+        for (j = 1; j < 4 - i; j++) {
+            if (order[j - 1] == -1) {
+                order[j - 1] = order[j];
+                order[j] = -1;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010B7B8_three_door_monty);
 
