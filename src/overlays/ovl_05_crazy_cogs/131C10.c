@@ -48,6 +48,9 @@ typedef struct CrazyCogsObjSlot84 {
 } CrazyCogsObjSlot84; // sizeof 0x84
 extern CrazyCogsObjSlot84 D_8010C8E4_crazy_cogs[];
 
+void func_8010908C_crazy_cogs(omObjData *);
+extern CrazyCogsObjSlot84 D_8010C338_crazy_cogs[];
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -211,7 +214,18 @@ void func_80109084_crazy_cogs(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010908C_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801091F4_crazy_cogs);
+void func_801091F4_crazy_cogs(void) {
+    s8 i;
+    CrazyCogsObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 5; i++) {
+        slot = &D_8010C338_crazy_cogs[i];
+        obj = omAddObj(0x5DC, 1, 1, -1, func_8010908C_crazy_cogs);
+        slot->obj = obj;
+        obj->work[0] = i;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80109298_crazy_cogs);
 
