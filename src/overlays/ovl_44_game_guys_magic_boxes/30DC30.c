@@ -34,7 +34,7 @@ extern GameGuysMagicBoxesSprite2 D_8010CAF0_game_guys_magic_boxes;
 void func_8010B8B4_game_guys_magic_boxes(void);
 void func_8010BC00_game_guys_magic_boxes(s16, s16, s16, s16);
 
-void func_8010BD9C_game_guys_magic_boxes(s32, s32, s32, s32, s32);
+void func_8010BD9C_game_guys_magic_boxes(s16, s16, s16, s16, s16);
 
 typedef struct GameGuysMagicBoxesSprite {
     /* 0x00 */ u8 *values[3];
@@ -271,7 +271,43 @@ void func_8010BD5C_game_guys_magic_boxes(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
     func_8010BD9C_game_guys_magic_boxes(arg0, arg1, arg2, 0x2D, (s32)arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010BD9C_game_guys_magic_boxes);
+void func_8010BD9C_game_guys_magic_boxes(s16 active, s16 cx, s16 cy, s16 r, s16 color) {
+    s32 r2;
+    s32 y;
+    s32 x;
+    s32 x0;
+    s32 half;
+    s32 dy;
+    s32 dx;
+    u8 *p;
+    u8 *q;
+
+    r2 = r * r;
+    if ((active == 0) | (r < 1)) {
+        return;
+    }
+    for (y = cy - r; y < cy + r; y++) {
+        p = &D_8010CAFC_game_guys_magic_boxes.values[D_8010CB0C_game_guys_magic_boxes][(cx - r) / 2] + y * 160;
+        q = &D_8010CAE4_game_guys_magic_boxes[D_8010CB0C_game_guys_magic_boxes][(cx - r) / 2] + y * 160;
+        dy = (y - cy) * (y - cy);
+        for (x = cx - r; x < cx + r; x++) {
+            dx = (x - cx) * (x - cx);
+            if (((u32)x < 320) & (y >= 0) && y < 240 && dx + dy < r2) {
+                if (x & 1) {
+                    *p |= color;
+                    *q |= 1;
+                } else {
+                    *p |= color << 4;
+                    *q |= 0x10;
+                }
+            }
+            if (x & 1) {
+                p++;
+                q++;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010BF94_game_guys_magic_boxes);
 
