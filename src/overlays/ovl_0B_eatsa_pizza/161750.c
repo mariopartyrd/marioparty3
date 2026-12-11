@@ -10,6 +10,12 @@ void func_80105C64_eatsa_pizza(f32 (*)[4], f32 (*)[4]);
 
 void func_80106084_eatsa_pizza(omObjData *);
 
+extern s16 D_80109278_eatsa_pizza;
+extern s16 D_80109288_eatsa_pizza[];
+s16 func_80108FA4_eatsa_pizza(s32 arg0);
+s16 func_80108FEC_eatsa_pizza(s16 sprite, s16 count);
+void func_801087DC_eatsa_pizza(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801059A0_eatsa_pizza);
 
 void func_80105AF4_eatsa_pizza(omObjData *obj) {
@@ -75,7 +81,13 @@ void func_801083A8_eatsa_pizza(omObjData *arg0, func_800E1BA8_minigame_ObjData *
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801083BC_eatsa_pizza);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108470_eatsa_pizza);
+void func_80108470_eatsa_pizza(omObjData *obj) {
+    D_80109278_eatsa_pizza = func_80108FA4_eatsa_pizza(0x2C0000);
+    D_80109288_eatsa_pizza[0] = func_80108FEC_eatsa_pizza(D_80109278_eatsa_pizza, 1);
+    func_80054904_main(D_80109288_eatsa_pizza[0], 0, 0xA0, 0x78);
+    HuSprAttrSet(D_80109288_eatsa_pizza[0], 0, 0x4000);
+    obj->func = func_801087DC_eatsa_pizza;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801084F8_eatsa_pizza);
 
