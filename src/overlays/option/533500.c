@@ -967,7 +967,43 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_80113DA8_option);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_8011421C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010FC40_option);
+typedef struct OptionDebugCam {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ Vec at;
+    /* 0x20 */ Vec up;
+} OptionDebugCam;
+
+u16 func_8010FC40_option(s32 arg0) {
+    static const char fmtEnd[] = "\n%d\n";
+    static const char fmtPos[] = "POS:%4.2f,%4.2f,%4.2f";
+    static const char fmtAt[] = "A T:%4.2f,%4.2f,%4.2f";
+    static const char fmtUp[] = "U P:%4.2f,%4.2f,%4.2f";
+    char buf[256];
+    OptionDebugCam *cam;
+
+    HuPrcSleep(3);
+    while (TRUE) {
+        if (D_800D5558_main[0] & 0xD010) {
+            sprintf(buf, fmtEnd, arg0);
+            break;
+        }
+        if (D_800D5558_main[0] & 0x2000) {
+            cam = *(OptionDebugCam **)((u8 *)HmfModelData[gCameraList->unk4].hmf + 0xBC);
+            sprintf(buf, fmtPos, cam->pos.x, cam->pos.y, cam->pos.z);
+            print8(16, 180, buf);
+            sprintf(buf, fmtAt, cam->at.x, cam->at.y, cam->at.z);
+            print8(16, 190, buf);
+            sprintf(buf, fmtUp, cam->up.x, cam->up.y, cam->up.z);
+            print8(16, 200, buf);
+        } else {
+            sprintf(buf, D_80113A4C_option, arg0);
+            print8(16, 220, buf);
+        }
+        HuPrcVSleep();
+    }
+    return D_800D5558_main[0];
+}
 
 void func_8010FDF4_option(void) {
     D_801147E0_option.obj = NULL;
