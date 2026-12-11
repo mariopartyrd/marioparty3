@@ -1937,7 +1937,54 @@ void func_8010ADB4_duel10(Object *arg0) {
     func_800D8F3C_name_81(model);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010B020_duel10);
+typedef struct DuelSmokeWork {
+    /* 0x000 */ Vec pos[16];
+    /* 0x0C0 */ Vec vel[16];
+    /* 0x180 */ s16 active[16];
+    /* 0x1A0 */ s16 sfx[16];
+    /* 0x1C0 */ s16 model[16];
+    /* 0x1E0 */ s16 delay;
+    /* 0x1E4 */ f32 timer[16];
+    /* 0x224 */ f32 scale[16];
+} DuelSmokeWork;
+void func_800146DC_main(s16, s32, s32);
+void func_8010B19C_duel10(omObjData *);
+typedef struct SprModelEntry {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ u8 pad[0x22];
+} SprModelEntry;
+extern SprModelEntry *D_800CBB60_main;
+s16 func_80014618_main(s16, s32);
+void func_80014794_main(s16, s32);
+void func_800147FC_main(s16, s32, s32, s32);
+void func_8010B020_duel10(void) {
+    DuelSmokeWork *w;
+    void *data;
+    s32 i;
+
+    func_800142A0_main(0x1A);
+    D_80114CCC_duel10 = omAddObj(500, 0, 0, -1, func_8010B19C_duel10);
+    w = D_80114CCC_duel10->data = HuMemAllocTag(sizeof(DuelSmokeWork), 0x7918);
+    data = DataRead(0xB0047);
+    for (i = 0; i < 16; i++) {
+        if (i == 0) {
+            w->sfx[i] = HmfSprModelCreate(data, 0x1A0D, 8);
+        } else {
+            w->sfx[i] = func_80014618_main(w->sfx[0], 8);
+        }
+        func_800146DC_main(w->sfx[i], 6, 0x180);
+        w->model[i] = D_800CBB60_main[w->sfx[i]].model;
+        func_800147FC_main(w->sfx[i], 0xFF, 0x40, 8);
+        func_80014794_main(w->sfx[i], 200);
+        func_8001C2FC_main(w->model[i], 0x70000000, 0x70000000);
+    }
+    DataClose(data);
+    for (i = 0; i < 16; i++) {
+        w->active[i] = 0;
+    }
+    D_80114CCC_duel10->work[0] = 0;
+    w->delay = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010B19C_duel10);
 
