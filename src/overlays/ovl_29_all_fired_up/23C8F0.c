@@ -229,7 +229,39 @@ void func_801085A4_all_fired_up(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80108710_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80108958_all_fired_up);
+typedef struct AfuObjData59 {
+    /* 0x00 */ char unk00[0x59];
+    /* 0x59 */ s8 unk59;
+} AfuObjData59;
+extern s16 D_80109AF2_all_fired_up[];
+extern s32 D_80109A18_all_fired_up[][4];
+extern f32 D_80109A58_all_fired_up[];
+
+void func_80108958_all_fired_up(omObjData *obj) {
+    s32 k;
+    s16 *m;
+    s32 i;
+    f32 sc;
+
+    k = ((AfuObjData59 *)obj->data)->unk59;
+    for (i = 0; i < 4; i++) {
+        if (D_80109A18_all_fired_up[k][i] >= 0) {
+            if (D_80109A18_all_fired_up[k][i] == 0) {
+                m = &D_80109AF2_all_fired_up[i];
+                Hu3DModelPosSet(*m, obj->trans.x, obj->trans.y, obj->trans.z);
+                func_8001C258_main(*m, 4, 0);
+            }
+            if (D_80109A18_all_fired_up[k][i] < 8) {
+                sc = D_80109A58_all_fired_up[D_80109A18_all_fired_up[k][i] / 2];
+                Hu3DModelScaleSet(D_80109AF2_all_fired_up[i], sc, sc, 1.0f);
+            }
+            if (D_80109A18_all_fired_up[k][i] >= 8) {
+                D_80109A18_all_fired_up[k][i] = -1;
+            }
+        }
+        D_80109A18_all_fired_up[k][i]++;
+    }
+}
 
 typedef struct AllFiredUpAIWork {
     /* 0x00 */ char unk00[8];
