@@ -279,7 +279,25 @@ void func_800EA388_name_81(s16 arg0) {
     omAddPrcObj(func_800EA2C8_name_81, 0xEF00, 0, 0)->user_data = (void *)(s32)arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800EA3CC_name_81);
+void func_800EA3CC_name_81(s16 space, void *list) {
+    switch (space) {
+        case -2:
+            D_80105114_name_81 = list;
+            break;
+        case -3:
+            D_80105118_name_81 = list;
+            break;
+        case -4:
+            D_8010511C_name_81 = list;
+            break;
+        case -5:
+            D_80105120_name_81 = list;
+            break;
+        default:
+            MBDMasuGet(space)->event_list = list;
+            break;
+    }
+}
 
 void func_800EA46C_name_81(event_table_entry *arg0) {
     event_table_entry *entry;
