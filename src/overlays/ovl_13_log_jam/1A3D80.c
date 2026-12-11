@@ -122,6 +122,16 @@ void func_8010B86C_log_jam(omObjData *);
 
 extern s8 HmfPauseF;
 
+typedef struct LogJamKey {
+    u16 flags;
+    u16 len;
+    char pad4[8];
+} LogJamKey;
+typedef struct LogJamMotWork {
+    char pad[0xE8];
+    LogJamKey *keys;
+} LogJamMotWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 void func_80105B9C_log_jam(omObjData *obj) {
@@ -511,7 +521,24 @@ void func_8010C6A4_log_jam(omObjData *obj, s16 motion, s16 value) {
     model->unk4C = value;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C714_log_jam);
+void func_8010C714_log_jam(omObjData *obj, s16 index, s16 frame) {
+    HmfModel *m = &HmfModelData[obj->model[0]];
+    LogJamKey *key;
+
+    m->unk02 = ((u8 *)&obj->motion[index])[1];
+    m->unk44 = 1.0f;
+    m->unk40 = 1.0f;
+    m->unk48 = 1.0f;
+    m->unk04 = 0xFF;
+    m->unk40 = frame;
+    key = &((LogJamMotWork *)obj->data)->keys[index];
+    if (key->flags & 1) {
+        m->unk03 = 2;
+    } else {
+        m->unk03 = 0;
+    }
+    m->unk48 = key->len;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C7D0_log_jam);
 
