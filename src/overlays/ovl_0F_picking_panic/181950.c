@@ -8,6 +8,12 @@ void func_8010B8D0_picking_panic(s32);
 
 void func_8010B8EC_picking_panic(s32);
 
+extern HmfModel *HmfModelData;
+typedef struct HmfUnk98F {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+} HmfUnk98F;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_801059A0_picking_panic);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_80105D3C_picking_panic);
@@ -34,7 +40,11 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E9
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_80109C00_picking_panic);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_8010B11C_picking_panic);
+void func_8010B11C_picking_panic(s16 model, s16 value) {
+    HmfModel *m = &HmfModelData[model];
+
+    ((HmfUnk98F *)m->hmf->unk98)->unk08 = value;
+}
 
 void func_8010B160_picking_panic(omObjData *obj) {
     func_8010B220_picking_panic(obj, 0);
