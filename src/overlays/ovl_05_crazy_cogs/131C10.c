@@ -41,6 +41,13 @@ extern s8 D_8010B990_crazy_cogs;
 extern s16 D_8010DE22_crazy_cogs;
 void func_8010A67C_crazy_cogs(omObjData *);
 
+void func_801064AC_crazy_cogs(omObjData *);
+typedef struct CrazyCogsObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} CrazyCogsObjSlot84; // sizeof 0x84
+extern CrazyCogsObjSlot84 D_8010C8E4_crazy_cogs[];
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -113,7 +120,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80106418_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801064AC_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010654C_crazy_cogs);
+void func_8010654C_crazy_cogs(void) {
+    s8 i;
+    CrazyCogsObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010C8E4_crazy_cogs[i];
+        obj = omAddObj(0x6A4, 1, 0, -1, func_801064AC_crazy_cogs);
+        slot->obj = obj;
+        obj->work[0] = i;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801065F0_crazy_cogs);
 
