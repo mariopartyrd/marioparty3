@@ -225,7 +225,31 @@ s32 func_8010B5A8_game_guys_sweet_surprise(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010C090_game_guys_sweet_surprise);
+extern s16 D_8010CC64_game_guys_sweet_surprise;
+extern GameGuysSweetSurpriseSprite2 D_8010D0F8_game_guys_sweet_surprise;
+void func_8010C924_game_guys_sweet_surprise(s16 x0, s16 y0, s16 x1, s16 y1);
+s32 func_8010C090_game_guys_sweet_surprise(s16 x) {
+    s16 i;
+
+    *D_8010D0E8_game_guys_sweet_surprise->unk_84[0] = D_8010D0EC_game_guys_sweet_surprise.values[0];
+    if (D_8010CC64_game_guys_sweet_surprise++ < 10) {
+        D_8010D0EC_game_guys_sweet_surprise.unk_0E = 0;
+    } else if (D_8010CC64_game_guys_sweet_surprise < 30) {
+        D_8010D0F8_game_guys_sweet_surprise.unk_02 = sindf((D_8010CC64_game_guys_sweet_surprise - 10) * 4.5f) * 128.0f;
+        func_80055458_main(D_8010D0F8_game_guys_sweet_surprise.sprite, 0, D_8010D0F8_game_guys_sweet_surprise.unk_02);
+    } else if (D_8010CC64_game_guys_sweet_surprise >= 40) {
+        if (D_8010CC64_game_guys_sweet_surprise < 90) {
+            for (i = 0; i < 5; i++) {
+                func_8010C924_game_guys_sweet_surprise(x, -100, x + (-40 + D_8010CC64_game_guys_sweet_surprise) + i, 240);
+                func_8010C924_game_guys_sweet_surprise(x, -100, x + (40 - D_8010CC64_game_guys_sweet_surprise) - i, 240);
+            }
+            D_8010CC64_game_guys_sweet_surprise += 4;
+        } else {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/3151F0", func_8010C244_game_guys_sweet_surprise);
 
