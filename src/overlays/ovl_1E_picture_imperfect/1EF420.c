@@ -120,7 +120,58 @@ extern s16 D_800EB932_minigame;
 
 void func_8000B710_main(u8);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_801059A0_picture_imperfect);
+extern u8 D_800CE20A_main;
+extern u8 D_800EBEB0_minigame[];
+extern MinigameSetupInfo D_8010A128_picture_imperfect;
+extern s8 D_8010A151_picture_imperfect;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EBE28_minigame;
+extern omObjData *D_800EC1C0_minigame[];
+extern omObjData *D_800EC598_minigame[];
+void func_80021BE0_main(void *, s32);
+void func_800E1490_minigame(u16);
+void func_800E1804_minigame(void);
+void func_80105BA8_picture_imperfect(void);
+void func_80105E68_picture_imperfect(MinigameSetupInfo *);
+void func_80105EF4_picture_imperfect(void);
+void func_80106154_picture_imperfect(void);
+void func_8010629C_picture_imperfect(omObjData *);
+void func_80109608_picture_imperfect(omObjData *);
+void omOutViewMulti(omObjData *);
+
+void func_801059A0_picture_imperfect(void) {
+    omObjData *obj;
+    s32 i;
+
+    Hu3DAnimInit(32);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(0x40);
+    omInitObjMan(32, 0);
+    func_8004A208_main();
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_800E1804_minigame();
+    func_80105EF4_picture_imperfect();
+    D_8010A150_picture_imperfect = 2 - D_800CE20A_main;
+    func_80105BA8_picture_imperfect();
+    func_80105E68_picture_imperfect(&D_8010A128_picture_imperfect);
+    func_800E5EA0_minigame((D_80111B50_vine_with_me_Struct *)&D_8010A128_picture_imperfect);
+    HmfLightColorSet(1, 0x40, 0x40, 0x40);
+    HmfLightDirSet(1, 0.0f, 0.0f, 100.0f);
+    D_8010A151_picture_imperfect = (rand8() & 0xFF) >> 6;
+    omSetStatBit(omAddObj(0, 0, 0, -1, (void (*)(omObjData *))func_80106154_picture_imperfect), 0xA0);
+    func_800E1490_minigame(D_800EBE28_minigame);
+    obj = omAddObj(0, 1, 0, -1, func_80109608_picture_imperfect);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    for (i = 0; i < 4; i++) {
+        omSetStatBit(D_800EC598_minigame[i] = omAddObj(1, 4, 60, -1, func_8010629C_picture_imperfect), 0xA0);
+    }
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    omSetStatBit(obj, 0xA0);
+    obj->work[0] = 4;
+    WipeCreateIn(0xFF, 16);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80105BA8_picture_imperfect);
 
