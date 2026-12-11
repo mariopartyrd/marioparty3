@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct GameGuysLucky7Obj {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 unk02;
@@ -51,7 +52,46 @@ void func_8010CAE0_game_guys_lucky_7(void);
 
 extern u8 *D_8010D8D4_game_guys_lucky_7[3];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/306F70", func_8010B830_game_guys_lucky_7);
+typedef struct GameGuysLucky7Speeds {
+    /* 0x00 */ s16 v[3][2];
+} GameGuysLucky7Speeds;
+extern GameGuysLucky7Speeds D_8010D5C0_game_guys_lucky_7;
+extern s16 D_8010D85E_game_guys_lucky_7;
+void func_8010C97C_game_guys_lucky_7(void);
+void func_8010B830_game_guys_lucky_7(s16 arg0, s16 arg1) {
+    GameGuysLucky7Speeds speeds = D_8010D5C0_game_guys_lucky_7;
+    s16 i;
+    s32 sel;
+
+    D_8010D858_game_guys_lucky_7 = 160;
+    D_8010D85A_game_guys_lucky_7 = 120;
+    D_8010D85C_game_guys_lucky_7 = 95;
+    D_8010D85E_game_guys_lucky_7 = arg0;
+    D_8010D860_game_guys_lucky_7 = arg1;
+    i = 0;
+    sel = (u8)(rand8() % 3);
+    for (; i < 3; i++) {
+        D_8010D810_game_guys_lucky_7[i].unk00 = 0;
+        D_8010D810_game_guys_lucky_7[i].unk0A = speeds.v[sel][0];
+        D_8010D810_game_guys_lucky_7[i].unk0C = speeds.v[sel][1];
+        D_8010D810_game_guys_lucky_7[i].unk14 = 1.5f;
+        if (sel == 0) {
+            D_8010D810_game_guys_lucky_7[i].unk14 = 1.75f;
+        }
+        D_8010D810_game_guys_lucky_7[i].unk10 = i * 120;
+        D_8010D810_game_guys_lucky_7[i].unk04 = D_8010D858_game_guys_lucky_7 + cosdf(D_8010D810_game_guys_lucky_7[i].unk0A * D_8010D810_game_guys_lucky_7[i].unk10) * D_8010D85C_game_guys_lucky_7;
+        D_8010D810_game_guys_lucky_7[i].unk06 = D_8010D85A_game_guys_lucky_7 + sindf(D_8010D810_game_guys_lucky_7[i].unk0C * D_8010D810_game_guys_lucky_7[i].unk10) * D_8010D85C_game_guys_lucky_7;
+        D_8010D810_game_guys_lucky_7[i].unk08 = 0;
+    }
+    D_8010D810_game_guys_lucky_7[0].unk02 = 1;
+    D_8010D810_game_guys_lucky_7[1].unk02 = 2;
+    D_8010D810_game_guys_lucky_7[2].unk02 = 4;
+    D_8010D8EC_game_guys_lucky_7.unk_0E = 0x80;
+    D_8010D8E0_game_guys_lucky_7.unk_02 = 0x100;
+    func_8010C97C_game_guys_lucky_7();
+    func_8010CAE0_game_guys_lucky_7();
+    D_8010D8E4_game_guys_lucky_7 = 0;
+}
 
 void func_8010BAFC_game_guys_lucky_7(void) {
     func_8010CAE0_game_guys_lucky_7();
