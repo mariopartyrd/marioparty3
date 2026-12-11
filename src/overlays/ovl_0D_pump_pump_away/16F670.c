@@ -306,7 +306,62 @@ void func_80105D1C_pump_pump_away(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105D94_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105EE4_pump_pump_away);
+f32 func_80105D94_pump_pump_away(f32);
+#define PP_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
+#define PP_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
+void func_80105EE4_pump_pump_away(Vec *from, Vec *to, Vec *out) {
+    Vec d;
+    Vec a;
+    Vec b;
+    f32 len;
+    f32 yaw;
+    f32 pitch;
+
+    a.x = from->x;
+    a.y = from->y;
+    a.z = from->z;
+    b.x = to->x;
+    b.y = to->y;
+    b.z = to->z;
+    d.x = b.x - a.x;
+    d.y = b.y - a.y;
+    d.z = b.z - a.z;
+    len = HuSqrtf(d.x * d.x + d.z * d.z);
+    if (PP_IS_ZERO(len)) {
+        len = 0.0f;
+        yaw = 0.0f;
+        if (!(d.y > 0.0001f) && d.y < 0.0001f) {
+            pitch = 0.0f;
+        } else {
+            pitch = 180.0f;
+        }
+    } else {
+        if (d.x != 0.0f && d.z != 0.0f) {
+            yaw = func_80105D94_pump_pump_away(d.x / d.z) * 57.29577951308232;
+        } else if (d.z == 0.0f) {
+            yaw = (d.x >= 0.0f) ? 90.0f : 270.0f;
+        } else {
+            yaw = 0.0f;
+        }
+        if (d.z < 0.0f) {
+            yaw -= 180.0f;
+        }
+        if (len != 0.0f && d.y != 0.0f) {
+            pitch = func_80105D94_pump_pump_away(d.y / len) * 57.29577951308232;
+        } else {
+            pitch = 0.0f;
+        }
+        yaw = PP_WRAP360(yaw);
+        pitch = PP_WRAP360(pitch + 90.0f);
+    }
+    if (PP_IS_ZERO(pitch)) {
+        pitch = 0.0f;
+    }
+    len = HuSqrtf(d.y * d.y + len * len);
+    out->z = yaw;
+    out->x = len;
+}
 
 void func_80106260_pump_pump_away(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
     fontcolor = arg3 & 0xFFFF;
