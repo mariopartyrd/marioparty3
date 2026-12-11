@@ -65,6 +65,11 @@ typedef struct CheepCheepChaseUnk14 {
 } CheepCheepChaseUnk14;
 extern CheepCheepChaseUnk14 *D_8010E360_cheep_cheep_chase;
 
+typedef struct CheepCheepChaseUnk1E {
+    /* 0x00 */ char unk00[0x1E];
+    /* 0x1E */ s16 unk1E;
+} CheepCheepChaseUnk1E;
+
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
 }
@@ -213,7 +218,10 @@ void func_801093CC_cheep_cheep_chase(s16 model) {
     D_8010E360_cheep_cheep_chase->unk14++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80109444_cheep_cheep_chase);
+void func_80109444_cheep_cheep_chase(s16 model) {
+    Hu3DModelPosSet(model, -325.0f, 200.0f, 200.0 - ((CheepCheepChaseUnk1E *)D_8010E360_cheep_cheep_chase)->unk1E * 1000.0);
+    ((CheepCheepChaseUnk1E *)D_8010E360_cheep_cheep_chase)->unk1E++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801094C0_cheep_cheep_chase);
 
