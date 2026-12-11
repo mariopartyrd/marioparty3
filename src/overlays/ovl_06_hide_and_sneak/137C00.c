@@ -80,6 +80,13 @@ extern s32 D_800A178C_main[][6];
 void func_80088800_main(f32 *mtx, f32 x, f32 y, f32 z);
 void func_80109D88_hide_and_sneak(omObjData *obj);
 
+void func_8010B410_hide_and_sneak(omObjData *);
+typedef struct HideAndSneakObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} HideAndSneakObjSlot84; // sizeof 0x84
+extern HideAndSneakObjSlot84 D_8010CC44_hide_and_sneak[];
+
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
@@ -371,7 +378,18 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B410_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B55C_hide_and_sneak);
+void func_8010B55C_hide_and_sneak(void) {
+    s8 i;
+    HideAndSneakObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010CC44_hide_and_sneak[i];
+        obj = omAddObj(0x384, 1, 1, -1, func_8010B410_hide_and_sneak);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B600_hide_and_sneak);
 
