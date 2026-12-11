@@ -265,7 +265,30 @@ void func_80109FD0_game_guys_roulette(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_8010A060_game_guys_roulette);
+void func_8010A060_game_guys_roulette(s16 active, s16 cx, s16 cy, s16 r) {
+    s32 y;
+    s32 x;
+    u8 *p;
+    u8 *q;
+
+    if ((active == 0) | (r < 1)) {
+        return;
+    }
+    p = &D_8010AC3C_game_guys_roulette.values[D_8010AC34_game_guys_roulette][(cx + r) / 2] + (-1 - r + cy) * 160 + 1;
+    q = &D_8010AC24_game_guys_roulette[D_8010AC34_game_guys_roulette][(cx + r) / 2] + (-1 - r + cy) * 160 + 1;
+    for (y = cy - r; y < cy + r; y++) {
+        p += 159 - r;
+        q += 159 - r;
+        for (x = cx - r; x < cx + (1 + r); x += 2) {
+            if (((u32)x < 320) & (y >= 0) && y < 240) {
+                *p = 0;
+                *q = 0;
+            }
+            p++;
+            q++;
+        }
+    }
+}
 
 void func_8010A1BC_game_guys_roulette(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     func_8010A1FC_game_guys_roulette(arg0, arg1, arg2, 0x2D, (s32)arg3);
