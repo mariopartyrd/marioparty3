@@ -1,4 +1,17 @@
 #include "common.h"
+extern s16 D_80115A10_mstory1;
+void func_801081E0_mstory1(void);
+void func_80109140_mstory1(void);
+void func_801099F8_mstory1(void);
+void func_80109DC0_mstory1(void);
+void func_8010A424_mstory1(void);
+void func_8010AA98_mstory1(void);
+void func_8010B110_mstory1(void);
+void func_8010B3B8_mstory1(void);
+void func_8010B4E4_mstory1(void);
+void func_8010BC68_mstory1(void);
+void func_80106984_mstory1(void);
+
 extern s16 D_80115A1E_mstory1;
 extern s16 D_80115A22_mstory1;
 void func_80109478_mstory1(void);
@@ -701,7 +714,22 @@ void func_8010806C_mstory1(UnkBufferHeader *arg0) {
     HuMemFree(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48C120", func_8010809C_mstory1);
+void func_8010809C_mstory1(void) {
+    func_80106984_mstory1();
+    D_80115A10_mstory1 = func_8000B108_main(9, 0x2B9);
+    omAddPrcObj(func_801081E0_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80109140_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_801099F8_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80109DC0_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010A424_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010AA98_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010B110_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010B3B8_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010B4E4_mstory1, 0x384, 0x800, 0);
+    omAddPrcObj(func_8010BC68_mstory1, 0x384, 0x800, 0);
+    HuPrcVSleep();
+    func_8001C258_main(D_80115A10_mstory1, 4, 4);
+}
 
 void func_801081D8_mstory1(void) {
 }
