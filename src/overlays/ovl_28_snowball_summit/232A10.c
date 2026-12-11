@@ -467,7 +467,24 @@ void func_8010C328_snowball_summit(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C36C_snowball_summit);
+s32 func_8010C36C_snowball_summit(void) {
+    s32 i;
+    s32 count;
+    s32 last;
+    SnowballSummitSlot9C *slots;
+
+    for (i = 0, count = 0, last = -1, slots = D_8010F9B8_snowball_summit; i < 4; i++) {
+        if ((u32)slots[i].unk_00 < 90) {
+            count++;
+            last = i;
+        }
+    }
+    if (count == 1) {
+        D_80110044_snowball_summit = 1;
+        return last;
+    }
+    return -1;
+}
 
 void func_8010C3E4_snowball_summit(s32 index) {
     SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[index];
