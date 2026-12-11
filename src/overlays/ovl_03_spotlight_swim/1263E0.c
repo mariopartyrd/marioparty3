@@ -138,7 +138,12 @@ void func_80105B7C_spotlight_swim(s32 sound, s16 channel) {
     D_8010D3B0_spotlight_swim[channel] = func_8004AC98_main(D_8010CCF4_spotlight_swim[(s16)sound], channel);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105C04_spotlight_swim);
+void func_80105C04_spotlight_swim(s32 sound, s16 channel) {
+    if (D_8010D3B0_spotlight_swim[channel] != -1) {
+        HuAudFXStop(D_8010D3B0_spotlight_swim[channel]);
+    }
+    D_8010D3B0_spotlight_swim[channel] = ((s16(*)(s32, s16))func_8004ACE0_main)(D_8010CCF4_spotlight_swim[(s16)sound], channel);
+}
 
 s32 func_80105C8C_spotlight_swim(s32 arg0) {
     return (s32)(rand8() & 0xFF) % arg0;
