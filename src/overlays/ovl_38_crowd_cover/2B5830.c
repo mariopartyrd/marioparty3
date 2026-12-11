@@ -1415,7 +1415,74 @@ void func_8010BB4C_crowd_cover(Gfx **gfxp, s32 arg1, CrowdCoverDrawCam *cam) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010BD74_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010C45C_crowd_cover);
+typedef struct CrowdCoverAnimData {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ u16 frameNum;
+} CrowdCoverAnimData;
+
+typedef struct CrowdCoverAnimEnt {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ CrowdCoverAnimData *anim;
+    /* 0x0C */ char unk0C[8];
+    /* 0x14 */ void (*func)(struct CrowdCoverAnimEnt *);
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ s16 frame;
+    /* 0x26 */ char unk26[2];
+    /* 0x28 */ s32 attr;
+    /* 0x2C */ f32 time;
+    /* 0x30 */ f32 speed;
+    /* 0x34 */ char unk34[0x34];
+} CrowdCoverAnimEnt; // sizeof 0x68
+
+void func_8010B228_crowd_cover(s16);
+
+void func_8010C45C_crowd_cover(void) {
+    CrowdCoverAnimEnt *ent;
+    CrowdCoverAnimData *anim;
+    s32 i;
+    s32 num;
+
+    for (i = 0; i < D_8010D904_crowd_cover; i++) {
+        ent = (CrowdCoverAnimEnt *)&D_8010D8EC_crowd_cover[i];
+        if (ent->func != NULL) {
+            ent->func(ent);
+        }
+        anim = ent->anim;
+        if (anim == NULL) {
+            continue;
+        }
+        if (ent->attr & 0x8000) {
+            continue;
+        }
+        if (ent->attr & 0x10000000) {
+            continue;
+        }
+        num = anim->frameNum;
+        ent->time += ent->speed;
+        if (ent->time >= 1.0) {
+            do {
+                ent->frame++;
+                ent->time -= 1.0f;
+                if (ent->frame >= num) {
+                    if (ent->attr & 0x20000000) {
+                        ent->attr |= 0x8000;
+                        ent->frame--;
+                        ent->time += 1.0f;
+                        if (ent->attr & 0x40000000) {
+                            func_8010B228_crowd_cover(i);
+                        }
+                        break;
+                    } else if (ent->attr & 0x40000000) {
+                        ent->frame--;
+                        break;
+                    } else {
+                        ent->frame = 0;
+                    }
+                }
+            } while (ent->time >= 1.0);
+        }
+    }
+}
 
 void func_8010C61C_crowd_cover(void) {
     s32 i;
