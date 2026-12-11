@@ -84,6 +84,10 @@ extern MStory3Actor D_80115BE8_mstory3;
 
 extern void (*D_80115BD8_mstory3)(void);
 
+extern Vec D_8011571C_mstory3;
+extern s16 D_80115C80_mstory3;
+extern s16 D_80115C86_mstory3;
+
 void func_801059A0_mstory3(void) {
     func_80105C1C_mstory3();
 }
@@ -444,7 +448,16 @@ void func_8010C17C_mstory3(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010C23C_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010C3F4_mstory3);
+void func_8010C3F4_mstory3(omObjData *obj) {
+    Vec pos = D_8011571C_mstory3;
+
+    func_80106CF0_mstory3(obj->model[1], D_80115C86_mstory3, D_80115C80_mstory3);
+    func_80107070_mstory3(obj, &pos, 10);
+    while (TRUE) {
+        func_80107674_mstory3(D_80115BE8_mstory3.obj, ((omObjData **)&D_80115BE8_mstory3)[-10]);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010C490_mstory3(s32 arg0) {
     func_80107674_mstory3(arg0, D_80115BC0_mstory3);
