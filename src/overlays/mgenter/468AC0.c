@@ -11,7 +11,76 @@ extern s16 D_80109AA6_mgenter;
 extern u16 D_800D530C_main;
 void func_801089A0_mgenter(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_801059D0_mgenter);
+s16 func_800341C0_main(s8);
+void func_80105CD8_mgenter(void);
+void func_80106294_mgenter(void);
+void func_801079B4_mgenter(void);
+void func_80108934_mgenter(omObjData *);
+void func_80109020_mgenter(void);
+extern u16 D_800A6D46_main[];
+extern u16 D_800D1F36_main;
+extern s16 D_800D1FE0_main;
+extern f32 D_80109AB0_mgenter;
+extern s16 D_80109B2A_mgenter;
+extern s16 D_80109B2E_mgenter;
+extern f32 D_80109B64_mgenter;
+extern u16 D_80109B74_mgenter;
+extern s16 D_80109B76_mgenter;
+extern f32 D_80109B78_mgenter;
+extern s16 D_80109B7C_mgenter;
+extern s16 D_80109B98_mgenter;
+
+void func_801059D0_mgenter(void) {
+    u32 n;
+
+    Hu3DCamInit(1);
+    Hu3DAnimInit(1);
+    func_800142A0_main(25);
+    omInitObjMan(51, 25);
+    func_8005A6B0_main();
+    func_8004A208_main();
+    omAddObj(10000, 0, 0, -1, func_80108934_mgenter);
+    HmfLightMaxSet(1);
+    D_80109B78_mgenter = 8000.0f;
+    D_80109AB0_mgenter = 45.0f;
+    D_80109B64_mgenter = 80.0f;
+    CRot.x = 354.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    CZoom = 2240.0f;
+    Center.x = 0.0f;
+    Center.y = 260.0f;
+    Center.z = 13.0f;
+    Hu3DCamSetPerspective(0, 45.0f, 80.0f, 8000.0f);
+    omPrcSetStatBit(omAddPrcObj(func_80109020_mgenter, 0x1100, 0x800, 0), 0xA0);
+    WipeCreateIn(0xFF, 16);
+    D_800CD280_main = 1;
+    func_8001F38C_main(0xFF, 0xFF, 0xFF);
+    D_80109B74_mgenter = D_800D1F36_main;
+    D_80109B7C_mgenter = 1;
+    D_80109B76_mgenter = func_800341C0_main(GwSystem.minigame_index);
+    D_80109B98_mgenter = 0;
+    D_80109B2A_mgenter = GwSystem.minigame_index - 1;
+    n = (D_800A6D46_main[D_80109B2A_mgenter * 10] & 0x3800) >> 11;
+    D_80109B2E_mgenter = n + 1;
+    if (D_80109B2E_mgenter >= 2) {
+        D_80109B2E_mgenter = n;
+    }
+    if (D_80109B2A_mgenter == 70) {
+        omAddPrcObj(func_80105CD8_mgenter, 0x3F00, 0x2000, 0);
+    } else if (D_80109B2A_mgenter == 30) {
+        omAddPrcObj(func_801079B4_mgenter, 0x3F00, 0x2000, 0);
+    } else {
+        omAddPrcObj(func_80106294_mgenter, 0x3F00, 0x2000, 0);
+    }
+    if (D_800D1FE0_main != 0) {
+        GwSystem.show_minigame_explanations = 1;
+    } else {
+        D_800D1FE0_main++;
+    }
+    _SetFlag(13);
+    HuAudSeqPlay(8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80105C60_mgenter);
 
