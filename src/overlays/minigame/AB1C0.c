@@ -30,6 +30,10 @@ typedef struct MinigameVtx16 {
 } MinigameVtx16; // sizeof 0x6
 f32 func_800DA204_minigame(f32, f32, f32, MinigameVtx16 *, MinigameVtx16 *, Vec *);
 
+extern f32 D_800EB76C_minigame;
+extern f32 D_800EB768_minigame;
+extern f32 D_800EB764_minigame;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8640_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D8778_minigame);
@@ -141,7 +145,18 @@ void func_800DFCDC_minigame(f32 x, f32 z, f32 speed) {
     D_800EC5D8_minigame += speed * dir.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFD48_minigame);
+f32 func_800DFD48_minigame(f32 arg0) {
+    if (arg0 < D_800EB76C_minigame) {
+        return D_800EB76C_minigame;
+    }
+    if (arg0 < D_800EB768_minigame) {
+        return D_800EB768_minigame;
+    }
+    if (arg0 < D_800EB764_minigame) {
+        return D_800EB764_minigame;
+    }
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFD9C_minigame);
 
