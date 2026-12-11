@@ -28,7 +28,7 @@ extern GW_PLAYER *D_80109574_opduel[2];
 extern Object *D_8010957C_opduel[2];
 extern u32 D_80101200_shared_board[];
 extern u8 D_80101960[];
-void func_80105CBC_opduel(s16 model, f32 x, f32 y, f32 z);
+s32 func_80105CBC_opduel(s16 model, f32 x, f32 y, f32 z);
 void func_80106CB4_opduel(omObjData *obj);
 void func_800138EC_main(s16, s32, s32);
 OpDuelPart *func_8001D33C_main(s16, char *);
@@ -159,7 +159,34 @@ s16 func_80105B3C_opduel(s32 arg0, s32 arg1) {
     return model;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80105CBC_opduel);
+s32 func_80105CBC_opduel(s16 model, f32 x, f32 y, f32 z) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    OpSwirlWork *work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    OpSwirlParticle *particle = work->particles;
+    f32 a;
+    s16 i;
+
+    work->center.x = x;
+    work->center.y = y;
+    work->center.z = z;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        if (particle->riseAngle >= 180.0f) {
+            particle->angle = func_800EFE20_name_81(360.0f);
+            particle->radius = work->maxRadius / 10.0f;
+            a = func_800EFE20_name_81(150.0f);
+            a -= 75.0f;
+            if (a < 0.0f) {
+                a += 360.0f;
+            }
+            particle->yScale = sindf(a);
+            particle->xzScale = cosdf(a);
+            particle->height = 0;
+            particle->riseAngle = 0.0f;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_80105E20_opduel(s16 model) {
     HmfData *hmf = HmfModelData[model].hmf;
