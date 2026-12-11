@@ -100,7 +100,21 @@ void func_80105C64_eatsa_pizza(HuMtx4F src, HuMtx4F dst) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80105E54_eatsa_pizza);
+void func_8007DFE0_main(void *, f32, f32, f32);
+void func_8007DE20_main(void *, void *, void *);
+
+void func_80105E54_eatsa_pizza(Vec *in, Vec2f *out) {
+    f32 mtx[4][4];
+    f32 s;
+
+    func_8007DFE0_main(mtx, in->x, in->y, in->z);
+    func_8007DE20_main(mtx, D_80109358_eatsa_pizza, mtx);
+    s = __builtin_fabs(mtx[3][2] * D_801093D8_eatsa_pizza);
+    if (s != 0.0) {
+        out->x = mtx[3][0] * 160.0f / s / 1.3333334f;
+        out->y = -mtx[3][1] * 120.0f / s;
+    }
+}
 
 extern f32 D_80109390_eatsa_pizza;
 void func_8007DFE0_main(void *, f32, f32, f32);
