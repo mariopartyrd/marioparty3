@@ -1770,7 +1770,26 @@ void func_8010CBE0_mstory5(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010CBE8_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010CFE4_mstory5);
+void func_8010CFE4_mstory5(void) {
+    omObjData *obj = D_80115298_mstory5;
+    s16 m[2];
+
+    m[0] = obj->model[1];
+    m[1] = obj->model[5];
+    func_8001C258_main(m[0], 4, 4);
+    func_8001C258_main(m[1], 4, 0);
+    HmfModelData[m[1]].pos.x = HmfModelData[m[0]].pos.x;
+    HmfModelData[m[1]].pos.y = HmfModelData[m[0]].pos.y;
+    HmfModelData[m[1]].pos.z = HmfModelData[m[0]].pos.z;
+    HmfModelData[m[1]].rot.x = HmfModelData[m[0]].rot.x;
+    HmfModelData[m[1]].rot.y = HmfModelData[m[0]].rot.y;
+    HmfModelData[m[1]].rot.z = HmfModelData[m[0]].rot.z;
+    HmfModelData[m[1]].scale.x = HmfModelData[m[0]].scale.x;
+    HmfModelData[m[1]].scale.y = HmfModelData[m[0]].scale.y;
+    HmfModelData[m[1]].scale.z = HmfModelData[m[0]].scale.z;
+    obj->model[1] = m[1];
+    obj->model[5] = m[0];
+}
 
 void func_8010D214_mstory5(void) {
     func_8010CFE4_mstory5();
