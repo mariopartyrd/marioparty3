@@ -62,6 +62,19 @@ void func_80108FFC_parasol_plummet(void);
 s32 func_8000B638_main(void);
 extern s32 D_8010AB50_parasol_plummet;
 
+typedef struct ParasolBlink {
+    char pad[0x14];
+    u32 flags;
+    char pad18[0x24];
+    s32 timer;
+} ParasolBlink;
+typedef struct ParasolBlinkS {
+    char pad[0x14];
+    s32 flags;
+    char pad18[0x24];
+    s32 timer;
+} ParasolBlinkS;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -118,7 +131,26 @@ void func_80107B5C_parasol_plummet(omObjData *arg0) {
     temp_data->unk3C = 45;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107B78_parasol_plummet);
+void func_80107B78_parasol_plummet(omObjData *obj) {
+    ParasolBlinkS *work = obj->data;
+    s32 flags = work->flags;
+
+    if (flags & 0x100) {
+        if (flags & 0x40) {
+            return;
+        }
+        if (--work->timer == 0) {
+            func_80107C30_parasol_plummet(obj);
+        }
+        if (work->timer & 1) {
+            func_8001C258_main(obj->model[0], 4, 4);
+            func_8001C258_main(obj->model[1], 4, 4);
+        } else {
+            func_8001C258_main(obj->model[0], 4, 0);
+            func_8001C258_main(obj->model[1], 4, 0);
+        }
+    }
+}
 
 void func_80107C30_parasol_plummet(omObjData *obj) {
     ParasolPlummetFlags *work = obj->data;
