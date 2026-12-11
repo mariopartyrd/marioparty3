@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s16 D_8010B8E0_swinging_with_sharks;
-extern s32 D_8010BAE8_swinging_with_sharks;
+extern f32 D_8010BAE8_swinging_with_sharks;
 extern s16 D_8010B938_swinging_with_sharks;
 extern s16 D_8010BB48_swinging_with_sharks;
 
