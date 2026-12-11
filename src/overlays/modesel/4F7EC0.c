@@ -198,7 +198,43 @@ extern Vec D_80110CBC_modesel;
 
 void func_8010A84C_modesel(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_801059D0_modesel);
+extern Vec D_8010F3B0_modesel;
+extern Vec D_8010F3BC_modesel;
+extern Vec D_8010F3C8_modesel;
+extern s8 D_800D2132_main;
+void func_80030030_main(f32);
+
+void func_801059D0_modesel(void) {
+    Vec pos;
+    Vec target;
+    Vec up;
+
+    omInitObjMan(0x40, 0x20);
+    func_800142A0_main(0x20);
+    func_8004A208_main();
+    func_8000B5F0_main(1);
+    pos = D_8010F3B0_modesel;
+    target = D_8010F3BC_modesel;
+    up = D_8010F3C8_modesel;
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 41.0f, 80.0f, 8000.0f);
+    Hu3DCamSetPositionOrientation(0, &pos, &target, &up);
+    func_80030030_main(1.0f);
+    if (func_800465D0_main() != 0) {
+        func_8004A950_main();
+    }
+    pfInit();
+    func_8005A6B0_main();
+    HmfLightMaxSet(1);
+    HmfLightColorSet(0, 0x80, 0x80, 0x80);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(2, 0, 0, 0);
+    HmfLightColorSet(3, 0, 0, 0);
+    HmfLightDirSet(1, 0.0f, 64.0f, 192.0f);
+    D_800D2132_main = 0;
+    _ClearFlag(13);
+}
 
 void func_80105BD8_modesel(void) {
     func_801059D0_modesel();
