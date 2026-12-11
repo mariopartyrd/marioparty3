@@ -89,7 +89,35 @@ void func_801059A0_winners_wheel(void) {
     HuAudSeqPlay(0x44);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
+typedef struct WheelSprSlot {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[0x1E];
+} WheelSprSlot;
+typedef struct WheelSprArg {
+    s32 unk00;
+    f32 unk04;
+    f32 unk08;
+} WheelSprArg;
+extern WheelSprSlot *D_800CD1DC_main;
+void func_8004B760_main(s32, s16, void *, f32, WheelSprArg *, Vec *);
+void func_8004BCE4_main();
+
+void func_80105AB0_winners_wheel(void) {
+    WheelSprArg arg;
+    Vec pos;
+    s16 slot;
+
+    slot = InitEspriteSlot(func_8000B838_main(0x5C0006), 0, 1);
+    func_8000BB94_main(slot);
+    arg.unk00 = 0;
+    arg.unk04 = 200.0f;
+    arg.unk08 = 2625.0f;
+    pos.x = -0.9f;
+    pos.y = -21.9f;
+    pos.z = -253.6f;
+    func_8004B760_main(100, D_800CD1DC_main[slot].unk04, func_8004BCE4_main, 11.1f, &arg, &pos);
+}
 
 void func_80105BA8_winners_wheel(void) {
     omObjData *obj = omAddObj(10, 1, 0, -1, func_80105C5C_winners_wheel);
