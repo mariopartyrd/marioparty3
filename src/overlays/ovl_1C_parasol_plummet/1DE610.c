@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct ParasolPlayerWork {
     /* 0x00 */ char unk00[0x10];
     /* 0x10 */ u8 unk10;
@@ -284,4 +285,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010A484_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010A75C_parasol_plummet);
+extern s32 D_8010AB50_parasol_plummet;
+s32 func_8000B638_main(void);
+
+void func_8010A75C_parasol_plummet(f32 zoom, f32 rx, f32 ry, f32 rz, f32 cx, f32 cy, f32 cz) {
+    func_8000B5F0_main(1);
+    D_8010AB50_parasol_plummet = func_8000B638_main();
+    ScissorSet(D_8010AB50_parasol_plummet, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(D_8010AB50_parasol_plummet, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    CZoom = zoom;
+    CRot.x = rx;
+    CRot.y = ry;
+    CRot.z = rz;
+    Center.x = cx;
+    Center.y = cy;
+    Center.z = cz;
+    Hu3DCamSetPerspective(D_8010AB50_parasol_plummet, 30.0f, 80.0f, 8000.0f);
+}
