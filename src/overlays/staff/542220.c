@@ -103,6 +103,21 @@ typedef struct StaffPoseWork {
     /* 0x1C */ Vec rot;
 } StaffPoseWork;
 
+typedef struct ResultParticle {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ Vec vel;
+} ResultParticle; // sizeof 0x30
+typedef struct ResultParticleOwner {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 init;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ ResultParticle *list;
+} ResultParticleOwner;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
@@ -536,7 +551,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F3E4_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F4C4_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F9D4_staff);
+void func_8010F9D4_staff(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    ResultParticleOwner *owner = (ResultParticleOwner *)HmfModelData[model].unkBC;
+    u16 count = hmf->unk1A;
+    ResultParticle *p;
+    s16 i;
+
+    if (owner->init == 0) {
+        owner->flags &= ~4;
+        p = owner->list;
+        for (i = 0; i < (s16)count; i++, p++) {
+            p->pos.x = p->pos.y = p->pos.z = 0.0f;
+            p->life = 0.0f;
+        }
+        owner->init++;
+    }
+    p = owner->list;
+    for (i = 0; i < (s16)count; i++, p++) {
+        if (p->life > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y += p->vel.y;
+            p->pos.z += p->vel.z;
+            p->pos.y -= 5.0f;
+            p->life -= 0.05f;
+        } else {
+            p->life = 0.0f;
+        }
+    }
+}
 
 void func_8010FB28_staff(void) {
     Process *process = omAddPrcObj(func_8010FB88_staff, 0x3F00, 0x2000, 0);
