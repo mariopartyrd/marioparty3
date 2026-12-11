@@ -1096,7 +1096,24 @@ void func_8010AF08_merry_go_chomp(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010BAB8_merry_go_chomp);
+extern s32 D_8010C254_merry_go_chomp;
+
+void func_8010BAB8_merry_go_chomp(void) {
+    u32 i;
+
+    if (D_8010C254_merry_go_chomp == 0) {
+        D_8010C254_merry_go_chomp = 1;
+        for (i = 0; i < 2; i++) {
+            CZoomM[i] = 2023.019f;
+            CRotM[i].x = 330.45712f;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = 500.0f;
+            CenterM[i].z = 140.0f;
+        }
+    }
+}
 
 void func_8010BB7C_merry_go_chomp(void) {
     osViBlack(0U);
