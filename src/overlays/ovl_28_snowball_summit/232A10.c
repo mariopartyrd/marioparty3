@@ -160,6 +160,11 @@ extern HuSprite_Unk84_Struct *D_8010F8D4_snowball_summit;
 
 void func_8010B34C_snowball_summit(omObjData *);
 
+void func_8010D86C_snowball_summit(void);
+void func_8010EA68_snowball_summit(void);
+void func_8010EBC0_snowball_summit(void);
+extern s32 D_8010F5C8_snowball_summit;
+
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
@@ -723,7 +728,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010EBC0_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010EEEC_snowball_summit);
+void func_8010EEEC_snowball_summit(omObjData *obj) {
+    func_8010CA70_snowball_summit();
+    switch (D_8010F880_snowball_summit) {
+        case 0:
+        case 4:
+            break;
+        case 1:
+            if (D_8010F5C8_snowball_summit == -1) {
+                D_8010F5C8_snowball_summit = HuAudFXPlay(0x43D);
+            }
+            break;
+        case 2:
+        case 3:
+            func_8010D86C_snowball_summit();
+            func_8010EA68_snowball_summit();
+            func_8010EBC0_snowball_summit();
+            break;
+        case 5:
+            WipeCreateOut(0, 20);
+            obj->func = func_8010C9E0_snowball_summit;
+            break;
+    }
+}
 
 void func_8010EFA0_snowball_summit(void) {
     SnowballSummitSlot9C *slot;
