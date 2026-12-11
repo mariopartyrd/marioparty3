@@ -664,7 +664,27 @@ void func_8010D2F0_fowl_play(s16 id) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D3D0_fowl_play);
+void func_8010D3D0_fowl_play(s32 id, s32 dark) {
+    MgEntityWork *work = &D_8010F32C_fowl_play[id];
+    s32 i;
+
+    if (dark != 0) {
+        work->unk_28 |= 0x10000;
+        for (i = 0; i < work->unk_18; i++) {
+            work->unk_04[i].v.cn[0] = 0;
+            work->unk_04[i].v.cn[1] = 0;
+            work->unk_04[i].v.cn[2] = 0x80;
+        }
+    } else {
+        work->unk_28 &= ~0x10000;
+        for (i = 0; i < work->unk_18; i++) {
+            work->unk_04[i].v.cn[0] = 0xFF;
+            work->unk_04[i].v.cn[1] = 0xFF;
+            work->unk_04[i].v.cn[2] = 0xFF;
+            work->unk_04[i].v.cn[3] = 0xFF;
+        }
+    }
+}
 
 void func_8010D4D0_fowl_play(s32 id, s32 flip) {
     MgEntityWork *work = &D_8010F32C_fowl_play[id];
