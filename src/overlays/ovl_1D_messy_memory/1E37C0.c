@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_8010B32C_messy_memory(omObjData *);
 
 void func_8010C03C_messy_memory(omObjData *);
@@ -1907,7 +1908,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801109B
 void func_80110D48_messy_memory(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80110D50_messy_memory);
+typedef struct CamViewDef {
+    /* 0x00 */ f32 scissor[4];
+    /* 0x10 */ f32 viewport[6];
+    /* 0x28 */ f32 fov;
+} CamViewDef; // sizeof 0x2C
+extern CamViewDef D_80111340_messy_memory[];
+void func_80110D50_messy_memory(void) {
+    omObjData *obj;
+    s32 i;
+
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 2;
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(2);
+    func_8000B710_main(2);
+    for (i = 0; i < 2; i++) {
+        ScissorSet(i, D_80111340_messy_memory[i].scissor[0], D_80111340_messy_memory[i].scissor[1], D_80111340_messy_memory[i].scissor[2], D_80111340_messy_memory[i].scissor[3]);
+        ViewportSet(i, D_80111340_messy_memory[i].viewport[0], D_80111340_messy_memory[i].viewport[1], D_80111340_messy_memory[i].viewport[2], D_80111340_messy_memory[i].viewport[3], D_80111340_messy_memory[i].viewport[4], D_80111340_messy_memory[i].viewport[5]);
+        Hu3DCamSetPerspective(i, D_80111340_messy_memory[i].fov, 80.0f, 8000.0f);
+    }
+}
 
 void func_80110EC4_messy_memory(void) {
     Hu3DAnimInit(50);
