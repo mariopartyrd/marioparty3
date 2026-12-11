@@ -529,7 +529,93 @@ Process *func_80106460_duel04(s32 arg0, s32 arg1) {
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_801064CC_duel04);
+extern s32 D_80105620_name_81;
+extern Object *D_8011B4F0_duel04;
+extern Object *D_8011B4F4_duel04;
+void func_801064CC_duel04(s32 arg0, s32 arg1) {
+    GW_PLAYER *player = MBDGetPlayerStruct(arg0);
+    Object *partner;
+    Object *obj;
+
+    switch (arg1) {
+        case 0:
+            if (player->stats.prize.gamblePrize == 3) {
+                partner = MBDGetPlayerPartnerRef(arg0, 0);
+                obj = func_800D8010_name_81(0x28, 0);
+                D_8011B4F0_duel04 = obj;
+                HuVecCopy3F(&obj->coords, &partner->coords);
+                HuVecCopy3F(&obj->rot, &partner->rot);
+                func_800D8F0C_name_81(partner);
+            }
+            if (player->stats.prize.duelNo == 3) {
+                partner = MBDGetPlayerPartnerRef(arg0, 1);
+                obj = func_800D8010_name_81(0x28, 0);
+                D_8011B4F4_duel04 = obj;
+                HuVecCopy3F(&obj->coords, &partner->coords);
+                HuVecCopy3F(&obj->rot, &partner->rot);
+                func_800D8F0C_name_81(partner);
+            }
+            break;
+        case 1:
+            if (player->stats.prize.gamblePrize == 3) {
+                partner = MBDGetPlayerPartnerRef(arg0, 0);
+                func_800D8F3C_name_81(D_8011B4F0_duel04);
+                func_800D8E88_name_81(partner);
+            }
+            if (player->stats.prize.duelNo == 3) {
+                partner = MBDGetPlayerPartnerRef(arg0, 1);
+                func_800D8F3C_name_81(D_8011B4F4_duel04);
+                func_800D8E88_name_81(partner);
+            }
+            break;
+        case 2:
+            switch (D_80105620_name_81) {
+                case 1:
+                case 3:
+                    if (player->stats.prize.gamblePrize == 3) {
+                        partner = MBDGetPlayerPartnerRef(arg0, 0);
+                        obj = func_800D8010_name_81(0x28, 0);
+                        D_8011B4F0_duel04 = obj;
+                        HuVecCopy3F(&obj->coords, &partner->coords);
+                        HuVecCopy3F(&obj->rot, &partner->rot);
+                        func_800D8F0C_name_81(partner);
+                    }
+                    break;
+                case 0:
+                case 2:
+                    if (player->stats.prize.duelNo == 3) {
+                        partner = MBDGetPlayerPartnerRef(arg0, 1);
+                        obj = func_800D8010_name_81(0x28, 0);
+                        D_8011B4F4_duel04 = obj;
+                        HuVecCopy3F(&obj->coords, &partner->coords);
+                        HuVecCopy3F(&obj->rot, &partner->rot);
+                        func_800D8F0C_name_81(partner);
+                    }
+                    break;
+            }
+            break;
+        case 3:
+            switch (D_80105620_name_81) {
+                case 1:
+                case 3:
+                    if (player->stats.prize.gamblePrize == 3) {
+                        partner = MBDGetPlayerPartnerRef(arg0, 0);
+                        func_800D8F3C_name_81(D_8011B4F0_duel04);
+                        func_800D8E88_name_81(partner);
+                    }
+                    break;
+                case 0:
+                case 2:
+                    if (player->stats.prize.duelNo == 3) {
+                        partner = MBDGetPlayerPartnerRef(arg0, 1);
+                        func_800D8F3C_name_81(D_8011B4F4_duel04);
+                        func_800D8E88_name_81(partner);
+                    }
+                    break;
+            }
+            break;
+    }
+}
 
 Object *func_80106744_duel04(s32 arg0) {
     Object *obj = func_800D8010_name_81(arg0 & 0xFF, 0);
