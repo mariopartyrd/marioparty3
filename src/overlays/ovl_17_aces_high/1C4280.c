@@ -1,4 +1,5 @@
 #include "common.h"
+
 double fabs(double);
 
 extern s32 D_8010DE5C_aces_high;
@@ -396,7 +397,28 @@ void func_8010B224_aces_high(omObjData *obj) {
     Hu3DCamUpdateMtx((s16)obj->work[0]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B26C_aces_high);
+extern omObjData *D_8010DE84_aces_high;
+void func_8010B26C_aces_high(omObjData *obj) {
+    AcesHighPlaneData *data = obj->data;
+    f32 rx = CRotM[data->camera].x;
+    f32 ry = CRotM[data->camera].y;
+    omObjData *cam;
+
+    D_8010DEA8_aces_high.x = CenterM[data->camera].x + sindf(ry) * cosdf(rx) * CZoomM[data->camera];
+    D_8010DEA8_aces_high.y = CenterM[data->camera].y + -sindf(rx) * CZoomM[data->camera];
+    D_8010DEA8_aces_high.z = CenterM[data->camera].z + cosdf(ry) * cosdf(rx) * CZoomM[data->camera];
+    D_8010DEB4_aces_high.x = CenterM[data->camera].x;
+    D_8010DEB4_aces_high.y = CenterM[data->camera].y;
+    D_8010DEB4_aces_high.z = CenterM[data->camera].z;
+    D_8010DEC0_aces_high.x = sindf(ry) * sindf(rx);
+    D_8010DEC0_aces_high.y = cosdf(rx);
+    D_8010DEC0_aces_high.z = cosdf(ry) * sindf(rx);
+    omDelObj(D_8010DE84_aces_high);
+    cam = omAddObj(0x7FDA, 0, 0, -1, func_8010B224_aces_high);
+    D_8010DE84_aces_high = cam;
+    cam->work[0] = data->camera;
+    omSetStatBit(cam, 0xA0);
+}
 
 void func_8010B4BC_aces_high(omObjData *obj) {
     omObjData *plane = (omObjData *)obj->work[1];
