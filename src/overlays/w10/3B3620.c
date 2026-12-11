@@ -128,7 +128,22 @@ void func_801059D0_w10(void) {
     omOvlGotoEx(0x47, 0, 0x192U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105A0C_w10);
+extern u8 D_8010B7F0_w10[][2];
+
+void func_80105A0C_w10(void) {
+    s32 i;
+    u8 *tbl;
+
+    omInitObjMan(10, 0);
+    MBMoveMasuSet(0, 0, 0);
+    MBMoveMasuSet(1, 0, 0);
+    MBMoveMasuSet(2, 0, 0);
+    MBMoveMasuSet(3, 0, 0);
+    for (i = 0, tbl = D_8010B7F0_w10[0]; i < 4; i++) {
+        MBPlayerGet(i)->chr = tbl[i * 2 + 1];
+    }
+    omOvlReturnEx(1);
+}
 
 extern s32 D_8010BA28_w10;
 s32 func_800EDB98_shared_board(Object *, f32, f32);
