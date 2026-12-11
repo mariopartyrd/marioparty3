@@ -70,6 +70,13 @@ extern s16 D_8010CCF4_spotlight_swim[];
 
 void func_801061DC_spotlight_swim(omObjData *);
 
+void func_8010AAB8_spotlight_swim(omObjData *);
+typedef struct SpotlightSwimObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} SpotlightSwimObjSlot84; // sizeof 0x84
+extern SpotlightSwimObjSlot84 D_8010D924_spotlight_swim[];
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -268,7 +275,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010AAB8_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010ADF8_spotlight_swim);
+void func_8010ADF8_spotlight_swim(void) {
+    s16 i;
+    SpotlightSwimObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 3; i++) {
+        slot = &D_8010D924_spotlight_swim[i];
+        obj = omAddObj(0x3E8, 5, 5, -1, func_8010AAB8_spotlight_swim);
+        slot->obj = obj;
+        obj->work[0] = i;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010AE9C_spotlight_swim);
 
