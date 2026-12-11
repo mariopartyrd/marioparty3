@@ -2953,7 +2953,23 @@ void func_8010F7B4_duel10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F864_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F9E0_duel10);
+extern Process *D_80114A64_duel10;
+extern f32 D_80114CE8_duel10;
+void func_8010F864_duel10(void);
+void func_8010F9E0_duel10(Vec *arg0) {
+    Process *process;
+    s32 *angle;
+
+    D_80114CE8_duel10 = 10.0f;
+    process = D_80114A64_duel10 = omAddPrcObj(func_8010F864_duel10, 10, 0, 0x40);
+    angle = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = angle;
+    if (arg0->x <= D_80114CE4_duel10->coords.x) {
+        *angle = 180;
+    } else {
+        *angle = 0;
+    }
+}
 
 extern Process *D_80114A64_duel10;
 extern f32 D_80114CE8_duel10;
