@@ -409,6 +409,8 @@ extern s16 D_8011C268_w03[];
 extern s16 D_8011C1C0_w03[][2];
 extern s16 D_8011C1B8_w03[][2];
 
+void MBModelDispOn(Object *);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -2823,7 +2825,28 @@ s32 func_8010CF98_w03(s32 playerIndex) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/w03/34E840", D_8011E98C_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8010DDC4_w03);
+void func_8010DDC4_w03(void) {
+    Object *src = HuPrcCurrentGet()->user_data;
+    Object *obj = MBModelLinkCreate(D_8011EBA0_w03);
+    f32 angle;
+
+    HuVecCopy3F(&obj->coords, &src->coords);
+    HuVecCopyXYZ(&obj->scale, 2.0f, 2.0f, 2.0f);
+    obj->velocity.x = src->velocity.x + 10.0f;
+    MBModelDispOn(obj);
+    angle = MBRand(360.0f);
+    while (TRUE) {
+        HuPrcVSleep();
+        obj->velocity.x += 1.5;
+        if (src->velocity.x + 35.0f <= obj->velocity.x) {
+            break;
+        }
+        angle += 40.0f;
+        func_8008A2A0_main(HmfModelData[obj->omObj1->model[0]].mtx, angle);
+    }
+    MBModelKill(obj);
+    omDelPrcObj(NULL);
+}
 
 void func_8010DF18_w03(void *arg0) {
     Process *process = omAddPrcObj(func_8010DDC4_w03, 0x1000, 0, 0);
