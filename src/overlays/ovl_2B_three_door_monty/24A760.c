@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_8010C8C0_three_door_monty(omObjData *obj);
 void func_8010CA48_three_door_monty(void);
 extern s16 D_800EBE28_minigame;
@@ -1036,7 +1037,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801
 void func_8010CA40_three_door_monty(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010CA48_three_door_monty);
+typedef struct CamViewDef {
+    /* 0x00 */ f32 scissor[4];
+    /* 0x10 */ f32 viewport[6];
+    /* 0x28 */ f32 fov;
+} CamViewDef; // sizeof 0x2C
+extern CamViewDef D_8010CDD0_three_door_monty[];
+void func_8010CA48_three_door_monty(void) {
+    omObjData *obj;
+    s32 i;
+
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 3;
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(3);
+    func_8000B710_main(3);
+    for (i = 0; i < 3; i++) {
+        ScissorSet(i, D_8010CDD0_three_door_monty[i].scissor[0], D_8010CDD0_three_door_monty[i].scissor[1], D_8010CDD0_three_door_monty[i].scissor[2], D_8010CDD0_three_door_monty[i].scissor[3]);
+        ViewportSet(i, D_8010CDD0_three_door_monty[i].viewport[0], D_8010CDD0_three_door_monty[i].viewport[1], D_8010CDD0_three_door_monty[i].viewport[2], D_8010CDD0_three_door_monty[i].viewport[3], D_8010CDD0_three_door_monty[i].viewport[4], D_8010CDD0_three_door_monty[i].viewport[5]);
+        Hu3DCamSetPerspective(i, D_8010CDD0_three_door_monty[i].fov, 80.0f, 8000.0f);
+    }
+}
 
 void func_8010CBBC_three_door_monty(void) {
     Hu3DAnimInit(0x32);
