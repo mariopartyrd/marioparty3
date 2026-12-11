@@ -6207,7 +6207,20 @@ void func_8011720C_w05(void) {
     func_8010F5D0_w05();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801178B4_w05);
+void func_801178B4_w05(u8 *dst, s32 index, u8 *table) {
+    u8 *entry = &table[index * 12];
+
+    dst[0xF] = entry[1];
+    entry += 2;
+    dst[0x10] = entry[1];
+    entry += 2;
+    dst[0x11] = entry[1];
+    entry += 2;
+    dst[0x12] = entry[1];
+    entry += 2;
+    dst[0x15] = entry[1];
+    dst[0x16] = entry[3];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80117908_w05);
 
