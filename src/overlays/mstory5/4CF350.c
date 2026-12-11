@@ -103,6 +103,14 @@ extern void (*D_8011523C_mstory5)(void);
 
 extern void (*D_801152E4_mstory5)(void);
 
+typedef struct MStory5SeSlotA {
+    /* 0x00 */ s32 active;
+    /* 0x04 */ char unk04[6];
+    /* 0x0A */ s16 seNo;
+    /* 0x0C */ char unk0C[0xC];
+} MStory5SeSlotA; // sizeof 0x18
+extern MStory5SeSlotA D_801153AC_mstory5[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -1005,6 +1013,26 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_8011514C_mstory5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8011447C_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80114560_mstory5);
+void func_80114560_mstory5(u32 index) {
+    if (D_801153AC_mstory5[index].active == 1) {
+        D_801153AC_mstory5[index].active = 0;
+        switch (index) {
+            case 0:
+                HuAudFXStop(D_801153AC_mstory5[index].seNo);
+                break;
+            case 1:
+                break;
+            case 2:
+                HuAudFXStop(D_801153AC_mstory5[index].seNo);
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+            case 5:
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801145DC_mstory5);
