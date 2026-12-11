@@ -1,5 +1,14 @@
 #include "common.h"
 
+void func_80106DA0_treadmill_grill(omObjData *, s32, s32, s32, s32, f32, f32);
+extern s32 D_800A178C_main[][6];
+extern s32 D_800A1790_main[][6];
+extern Vec D_8010AFB0_treadmill_grill[];
+typedef struct TreadmillExtra {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 rotY;
+} TreadmillExtra;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801059A0_treadmill_grill);
 
 void func_80106008_treadmill_grill(void) {
@@ -34,7 +43,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801084B4_treadmill_grill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801085D8_treadmill_grill);
+void func_801085D8_treadmill_grill(omObjData *obj) {
+    TreadmillExtra *ext;
+    s32 i;
+    s32 chr = GwPlayer[1].chr;
+    s32 b = D_800A1790_main[chr][0];
+    s32 a = D_800A178C_main[chr][0];
+
+    func_80106DA0_treadmill_grill(obj, a, b, 1, 0, 250.0f, -300.0f);
+    ext = obj->data;
+    do {
+        i = rand8() & 3;
+    } while (D_8010AFB0_treadmill_grill[i].x == 0.0f);
+    obj->trans.x = D_8010AFB0_treadmill_grill[i].x;
+    obj->trans.y = D_8010AFB0_treadmill_grill[i].y;
+    obj->trans.z = D_8010AFB0_treadmill_grill[i].z;
+    D_8010AFB0_treadmill_grill[i].x = D_8010AFB0_treadmill_grill[i].y = D_8010AFB0_treadmill_grill[i].z = 0.0f;
+    ext->rotY = i * 90.0f + 135.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80108730_treadmill_grill);
 
