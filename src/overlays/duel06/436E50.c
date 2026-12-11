@@ -2786,7 +2786,29 @@ void func_8010DD44_duel06(void) {
     func_800EB708_name_81((s32)&start->coords, (s32)&end->coords, &obj->rot);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010DDF4_duel06);
+extern f32 D_80114D5C_duel06;
+void func_8010DDF4_duel06(void) {
+    s32 angle = *(s32 *)HuPrcCurrentGet()->user_data;
+    f32 a;
+
+    while (TRUE) {
+        a = angle;
+        angle += 45;
+        sincosdf(sindf(a) * D_80114D5C_duel06, &HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[1], &HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[0]);
+        HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[4] = -HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[1];
+        HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[5] = HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[0];
+        HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[2] = HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[3] =
+            HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[7] = HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[6] =
+                HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[8] = HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[9] =
+                    HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[11] = HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[12] =
+                        HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[13] = HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[14] = 0.0f;
+        HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[10] = HmfModelData[D_80114D58_duel06->omObj1->model[0]].mtx[15] = 1.0f;
+        if (angle >= 360) {
+            angle -= 360;
+        }
+        HuPrcVSleep();
+    }
+}
 
 extern Process *D_801144E4_duel06;
 extern f32 D_80114D5C_duel06;
