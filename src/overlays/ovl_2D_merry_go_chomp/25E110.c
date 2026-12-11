@@ -74,6 +74,8 @@ typedef struct MerryGoChompEntry84 {
 } MerryGoChompEntry84; // sizeof 0x84
 extern MerryGoChompEntry84 D_8010C794_merry_go_chomp[];
 
+f32 func_801059BC_merry_go_chomp(f32, f32);
+
 void func_801059A0_merry_go_chomp(void) {
     func_8010C030_merry_go_chomp();
 }
@@ -139,7 +141,26 @@ void func_80105B3C_merry_go_chomp(s32 arg0) {
     D_800D20A1_main[GwPlayer[arg0].pad] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105BB4_merry_go_chomp);
+void func_80105BB4_merry_go_chomp(f32 x0, f32 z0, f32 x1, f32 z1) {
+    f32 zoom;
+    f32 rot;
+    f32 dx;
+    f32 dz;
+
+    dx = (x0 - x1) * 5.0f;
+    dz = (z0 - z1) * 5.0f;
+
+    if (dx < 0.0f) {
+        dx = 0.0f - dx;
+    }
+    if (dz < 0.0f) {
+        dz = 0.0f - dz;
+    }
+    zoom = sqrtf(dx * dx + dz * dz);
+    rot = func_801059BC_merry_go_chomp(atan2df(dx, dz), 0.0f);
+    osSyncPrintf("Zoom = %f\n", zoom);
+    osSyncPrintf("Rot  = %f\n", 360.0f - rot);
+}
 
 s32 func_80105CE4_merry_go_chomp(s32 arg0) {
     return (s32)(rand8() & 0xFF) % arg0;
