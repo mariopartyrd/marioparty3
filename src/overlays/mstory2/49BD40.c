@@ -375,7 +375,15 @@ void func_80106290_mstory2(void) {
     func_8001C6A8_main((s32)D_8011C648_mstory2, HmfModelData[D_8011C648_mstory2].unk40);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_801062F4_mstory2);
+void func_801062F4_mstory2(void) {
+    s16 i = 0;
+
+    HmfModelData[D_8011C648_mstory2].rot.y += -10.6f;
+    for (; i < 5; i++) {
+        HmfModelData[D_8011C648_mstory2].rot.x += 17.84f;
+        HuPrcVSleep();
+    }
+}
 
 void func_801063B0_mstory2(void) {
     D_8011C646_mstory2 = InitEspriteSlot(func_8000B838_main(0x1D0012), 0, 0);
