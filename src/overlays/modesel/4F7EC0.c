@@ -681,7 +681,39 @@ void func_8010791C_modesel(s32 arg0, s16 arg1) {
     func_8005BE30_main(D_80110998_modesel[arg0].unk_00, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80107954_modesel);
+typedef struct ModeselDebugCam {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ Vec at;
+    /* 0x20 */ Vec up;
+} ModeselDebugCam;
+
+u16 func_80107954_modesel(s32 arg0) {
+    char buf[256];
+    ModeselDebugCam *cam;
+
+    HuPrcSleep(3);
+    while (TRUE) {
+        if (D_800D5558_main[0] & 0xD010) {
+            sprintf(buf, "\n%d\n", arg0);
+            break;
+        }
+        if (D_800D5558_main[0] & 0x2000) {
+            cam = *(ModeselDebugCam **)((u8 *)HmfModelData[gCameraList->unk4].hmf + 0xBC);
+            sprintf(buf, "POS:%4.2f,%4.2f,%4.2f", cam->pos.x, cam->pos.y, cam->pos.z);
+            print8(16, 180, buf);
+            sprintf(buf, "A T:%4.2f,%4.2f,%4.2f", cam->at.x, cam->at.y, cam->at.z);
+            print8(16, 190, buf);
+            sprintf(buf, "U P:%4.2f,%4.2f,%4.2f", cam->up.x, cam->up.y, cam->up.z);
+            print8(16, 200, buf);
+        } else {
+            sprintf(buf, "%d", arg0);
+            print8(16, 220, buf);
+        }
+        HuPrcVSleep();
+    }
+    return D_800D5558_main[0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80107B08_modesel);
 
