@@ -114,6 +114,12 @@ void func_8010ABA4_log_jam(void);
 void func_8010B04C_log_jam(void);
 extern s32 D_8010E594_log_jam;
 
+extern s32 D_8010E630_log_jam;
+extern s32 D_8010E634_log_jam;
+extern s32 D_8010E638_log_jam;
+void func_8010BCA8_log_jam(s32);
+void func_8010B86C_log_jam(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
 void func_80105B9C_log_jam(omObjData *obj) {
@@ -381,7 +387,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010AD04_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010AE58_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010B04C_log_jam);
+void func_8010B04C_log_jam(void) {
+    HuCamera *cam;
+    s32 i;
+
+    Center.x = 0.0f;
+    Center.y = 126.8f;
+    Center.z = -0.8f;
+    CRot.x = 350.505f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    CZoom = 1062.0f;
+    func_8010BCA8_log_jam(0);
+    func_8010BCA8_log_jam(1);
+    D_8010E638_log_jam = 0;
+    D_8010E634_log_jam = 0;
+    D_8010E630_log_jam = 0;
+    omAddObj(0x1F, 0, 0, -1, func_8010B86C_log_jam);
+    cam = gCameraList;
+    for (i = 1; i < D_800D1FF0_main; i++) {
+        cam->viewports[i].vp.vscale[0] = cam->viewports[0].vp.vscale[0];
+        cam->viewports[i].vp.vscale[1] = cam->viewports[0].vp.vscale[1];
+        cam->viewports[i].vp.vscale[2] = cam->viewports[0].vp.vscale[2];
+        cam->viewports[i].vp.vtrans[0] = cam->viewports[0].vp.vtrans[0];
+        cam->viewports[i].vp.vtrans[1] = cam->viewports[0].vp.vtrans[1];
+        cam->viewports[i].vp.vtrans[2] = cam->viewports[0].vp.vtrans[2];
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E370_log_jam);
 
