@@ -71,6 +71,9 @@ typedef struct FallParticleOwner {
 
 void func_8010A328_game_guys_lucky_7(omObjData *);
 
+void func_8010A19C_game_guys_lucky_7(omObjData *);
+extern s16 D_8010D76E_game_guys_lucky_7;
+
 void func_801059A0_game_guys_lucky_7(void) {
     func_80105A28_game_guys_lucky_7();
 }
@@ -285,7 +288,17 @@ void func_8010A04C_game_guys_lucky_7(omObjData *arg0) {
     omSetTra(arg0, D_8010D75C_game_guys_lucky_7, D_8010D760_game_guys_lucky_7 - 50.0f, D_8010D764_game_guys_lucky_7 + 120.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010A0DC_game_guys_lucky_7);
+void func_8010A0DC_game_guys_lucky_7(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0xB002F, 0x2A9);
+    omSetTra(obj, 0.0f, 0.0f, 0.0f);
+    omSetRot(obj, 0.0f, 0.0f, 0.0f);
+    omSetSca(obj, 1.0f, 1.0f, 1.0f);
+    func_8000B460_main(obj, 0, 0xB002F);
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C8A8_main(obj->model[0], 0);
+    D_8010D76E_game_guys_lucky_7 = 0;
+    obj->func = func_8010A19C_game_guys_lucky_7;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010A19C_game_guys_lucky_7);
 
