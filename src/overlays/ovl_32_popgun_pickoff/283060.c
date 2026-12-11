@@ -551,7 +551,27 @@ void func_8010B0D4_popgun_pickoff(s16 id, s32 r, s32 g, s32 b, u16 a) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B120_popgun_pickoff);
+void func_8010B120_popgun_pickoff(s16 id) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010DDD8_popgun_pickoff[id];
+        if (work->unk_08 != NULL) {
+            HuMemFree(work->unk_00);
+            HuMemFree(work->unk_04);
+            work->unk_08 = NULL;
+            work->unk_28 = 0;
+            work->unk_20 = 0x100;
+            work->unk_1D = work->unk_1E = work->unk_1F = 0xFF;
+            work->unk_1B = work->unk_1C = work->unk_24 = work->unk_2C = 0;
+            work->unk_34 = work->unk_38 = work->unk_3C = 0.0f;
+            work->unk_40.x = work->unk_40.y = work->unk_40.z = 0.0f;
+            work->unk_4C.x = work->unk_4C.y = work->unk_4C.z = 1.0f;
+            work->unk_58.x = work->unk_58.y = work->unk_58.z = 0.0f;
+            work->unk_30 = 1.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010B200_popgun_pickoff);
 
