@@ -165,6 +165,9 @@ typedef struct StardustWorkG {
 s16 func_8002C834_main(HmfData *, char *);
 void func_8010A690_stardust_battle(omObjData *);
 
+void func_80108EC4_stardust_battle(s16, s32, f32, s32, s32, s32);
+extern u8 D_800D6A90_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -377,7 +380,19 @@ void func_8010A5E0_stardust_battle(omObjData *obj) {
     work->unk_30 = (s32)func_8010A690_stardust_battle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010A690_stardust_battle);
+void func_8010A690_stardust_battle(omObjData *obj) {
+    StardustUnk *work = func_80111FEC_stardust_battle(obj);
+    f32 *scroll;
+
+    if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+        scroll = (f32 *)&work->unk_0C[0x10];
+        *scroll += 2.0f;
+        if (*scroll >= 64.0f) {
+            *scroll -= 128.0f;
+        }
+    }
+    func_80108EC4_stardust_battle(obj->model[0], *(s32 *)&work->unk_0C[0xC], *(f32 *)&work->unk_0C[0x10], 0x40, 0x40, *(s16 *)work->unk_2C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010A74C_stardust_battle);
 
