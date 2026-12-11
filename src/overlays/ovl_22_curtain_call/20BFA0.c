@@ -1,4 +1,7 @@
 #include "common.h"
+void func_80109138_curtain_call(omObjData *);
+extern s16 D_8010BB68_curtain_call;
+
 void func_8010AE08_curtain_call(void);
 extern s16 D_800EBE28_minigame;
 extern s16 D_800EC1B8_minigame;
@@ -299,7 +302,19 @@ void func_801090FC_curtain_call(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80109138_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801092F0_curtain_call);
+void func_801092F0_curtain_call(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x430006, 0x2A8);
+    func_8001FA68_main(obj->model[0]);
+    func_8001F9E4_main(obj->model[0], 210);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 125.0f;
+    obj->trans.z = -725.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, -725.0f);
+    D_8010BB68_curtain_call = 255;
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C8A8_main(obj->model[0], 1);
+    obj->func = func_80109138_curtain_call;
+}
 
 void func_801093C4_curtain_call(void) {
     D_8010BB64_curtain_call = omAddObj(900, 1, 1, -1, func_801092F0_curtain_call);
