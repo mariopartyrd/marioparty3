@@ -558,7 +558,46 @@ f32 func_8010C0C0_slot_synch(f32 a, f32 b) {
     return diff;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C1C4_slot_synch);
+f64 fmod(f64, f64);
+
+f32 func_8010C1C4_slot_synch(f32 a, f32 b, f32 step) {
+    f32 d;
+    f32 r;
+    f64 t;
+
+    if (a >= 360.0) {
+        a -= 360.0;
+    } else if (a < 0.0) {
+        a += 360.0;
+    }
+    if (b >= 360.0) {
+        b -= 360.0;
+    } else if (b < 0.0) {
+        b += 360.0;
+    }
+    d = fmod(a - b + 360.0, 360.0);
+    if (d < 180.0) {
+        if (d <= step) {
+            r = d;
+        } else {
+            r = step;
+        }
+    } else {
+        t = 360.0 - d;
+        if (t <= step) {
+            r = -t;
+        } else {
+            r = -step;
+        }
+    }
+    r += b;
+    if (r >= 360.0) {
+        r -= 360.0;
+    } else if (r < 0.0) {
+        r += 360.0;
+    }
+    return r;
+}
 
 f32 func_8010C384_slot_synch(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
