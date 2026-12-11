@@ -118,6 +118,14 @@ typedef struct ResultParticleOwner {
     /* 0x58 */ ResultParticle *list;
 } ResultParticleOwner;
 
+typedef struct StaffCamKey {
+    Vec rot;
+    Vec center;
+    f32 zoom;
+    f32 fov;
+} StaffCamKey;
+extern Vec D_80111550_staff;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
@@ -168,7 +176,19 @@ u32 func_80106044_staff(u32 arg0) {
     return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010609C_staff);
+void func_8010609C_staff(StaffCamKey *key) {
+    f32 fov;
+
+    CRot = key->rot;
+    D_80111550_staff = CRot;
+    Center = key->center;
+    CZoom = key->zoom;
+    fov = key->fov;
+    if (fov != D_80110534_staff) {
+        D_80110534_staff = fov;
+        Hu3DCamSetPerspective(0, fov, D_80111564_staff, D_80111560_staff);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010615C_staff);
 
