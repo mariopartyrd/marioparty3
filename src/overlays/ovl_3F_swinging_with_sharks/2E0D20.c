@@ -47,6 +47,9 @@ extern Vec D_8010BB84_swinging_with_sharks;
 extern f32 D_8010BBA0_swinging_with_sharks;
 extern f32 D_8010BBA4_swinging_with_sharks;
 
+void func_8001E888_main(s16, s32, f32, s32, s32, char *, s32);
+extern u8 D_800D6A90_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801059A0_swinging_with_sharks);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B770_swinging_with_sharks);
@@ -117,7 +120,15 @@ void func_80108B24_swinging_with_sharks(void) {
     D_8010BAE8_swinging_with_sharks = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80108B4C_swinging_with_sharks);
+void func_80108B4C_swinging_with_sharks(void) {
+    func_8001E888_main(D_8010B8E0_swinging_with_sharks, 0, -D_8010BAE8_swinging_with_sharks, 0x20, 0x20, "sea", 0);
+    if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+        D_8010BAE8_swinging_with_sharks += 0.3f;
+        if (D_8010BAE8_swinging_with_sharks > 32.0f) {
+            D_8010BAE8_swinging_with_sharks = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80108C08_swinging_with_sharks);
 
