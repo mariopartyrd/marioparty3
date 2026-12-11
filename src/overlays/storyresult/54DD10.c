@@ -91,7 +91,79 @@ s16 func_800E905C_minigame(s16);
 void func_800E9170_minigame(void);
 extern s16 D_800EBAF0_minigame;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801059A0_storyresult);
+void func_80106754_storyresult(void);
+void func_8010822C_storyresult(void);
+extern Vec D_8010AC0C_storyresult;
+extern f32 D_8010A918_storyresult;
+extern s16 D_8010ABE2_storyresult;
+extern f32 D_8010AC24_storyresult;
+extern f32 D_8010AC2C_storyresult;
+extern u16 omovlstat;
+void func_800E989C_minigame(void);
+void func_80105C30_storyresult(omObjData *);
+void func_80106C84_storyresult(void);
+s16 func_80106E48_storyresult(void);
+void func_80107204_storyresult(void);
+void func_801083A4_storyresult(void);
+
+void func_801059A0_storyresult(void) {
+    omInitObjMan(51, 25);
+    switch (omovlevtno) {
+        case 0:
+            if (func_80106E48_storyresult() == 0) {
+                return;
+            }
+            break;
+        case 2:
+            func_800E989C_minigame();
+            return;
+    }
+    Hu3DCamInit(1);
+    Hu3DAnimInit(1);
+    func_800142A0_main(25);
+    func_8005A6B0_main();
+    D_800CD280_main = 0;
+    D_8010AC24_storyresult = 80.0f;
+    D_8010AC2C_storyresult = 6000.0f;
+    D_8010A918_storyresult = 58.0f;
+    Hu3DCamSetPerspective(0, 58.0f, 80.0f, 6000.0f);
+    D_8010AC0C_storyresult.x = 0.0f;
+    D_8010AC0C_storyresult.y = 0.0f;
+    D_8010AC0C_storyresult.z = 0.0f;
+    CRot.x = 0.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    func_80106190_storyresult();
+    omAddObj(10000, 0, 0, -1, func_80105C30_storyresult);
+    HmfLightMaxSet(3);
+    HmfLightColorSet(2, 0, 0, 0);
+    HmfLightDirSet(2, 0.0f, 0.0f, 100.0f);
+    HmfLightColorSet(3, 0xF0, 0xF0, 0xF0);
+    HmfLightDirSet(3, 0.0f, 100.0f, 0.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    func_8001F38C_main(0x10, 0x10, 0xF0);
+    omPrcSetStatBit(omAddPrcObj(func_80106754_storyresult, 0x1100, 0x400, 0), 0xA0);
+    D_8010ABE2_storyresult = 0;
+    func_80106C84_storyresult();
+    switch (omovlevtno) {
+        case 0:
+            if (omovlstat & 0x4000) {
+                omAddPrcObj(func_80107204_storyresult, 0x3F00, 0x1000, 0);
+            }
+            break;
+        case 1:
+            omAddPrcObj(func_8010822C_storyresult, 0x3F00, 0x1000, 0);
+            break;
+        case 2:
+            break;
+        case 3:
+            omAddPrcObj(func_801083A4_storyresult, 0x3F00, 0x1000, 0);
+            break;
+    }
+    WipeColorSet(0, 0, 0);
+    D_8010AC2A_storyresult = 2;
+    D_8010AC28_storyresult = 20;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105C30_storyresult);
 
