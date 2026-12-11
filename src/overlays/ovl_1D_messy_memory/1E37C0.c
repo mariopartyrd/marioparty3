@@ -277,7 +277,23 @@ void func_80106588_messy_memory(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106620_messy_memory);
+Gfx **func_80106620_messy_memory(Gfx **gfxp) {
+    Gfx *gfx;
+    s32 mode = 0x200404;
+
+    gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, mode);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    *gfxp = gfx;
+    return gfxp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106704_messy_memory);
 
