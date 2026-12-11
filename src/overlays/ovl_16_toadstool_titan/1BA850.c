@@ -118,7 +118,15 @@ void func_8010BB64_toadstool_titan(omObjData *obj) {
     obj->func = func_8010BD2C_toadstool_titan;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_8010BC48_toadstool_titan);
+void func_8010BC48_toadstool_titan(omObjData *obj) {
+    s32 a;
+    s32 b;
+
+    b = D_800A178C_main[*(&D_8010F56C_toadstool_titan)[2]][3];
+    a = D_800A178C_main[*(&D_8010F56C_toadstool_titan)[2]][0];
+    func_8010B658_toadstool_titan(obj, a, b, 3, ((&D_8010F669_toadstool_titan)[2] >> 1) ? -400.0f : 400.0f, 800.0f, ((&D_8010F669_toadstool_titan)[2] & 1) ? -350.0f : 350.0f);
+    obj->func = func_8010BD2C_toadstool_titan;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010F218_toadstool_titan);
 
