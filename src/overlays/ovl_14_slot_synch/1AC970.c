@@ -336,7 +336,14 @@ u32 func_8010C428_slot_synch(omObjData *obj) {
     return color.rgba;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C47C_slot_synch);
+s16 func_8010C47C_slot_synch(s32 id) {
+    s16 result = func_8001F1FC_main(DataRead(id), 0x18);
+
+    if (result >= 0) {
+        return result;
+    }
+    return -1;
+}
 
 s32 func_8010C4C0_slot_synch(HuSprite_Unk84_Struct *arg0, RGBA *arg1) {
     HmfData *temp_s4;
