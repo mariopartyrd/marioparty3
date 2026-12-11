@@ -616,7 +616,20 @@ void func_8010AA88_mstory4(omObjData *arg0, omObjData *arg1) {
     Hu3DModelRotSet(models[0], rot.x, rot.y, rot.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010ABD0_mstory4);
+void func_8010ABD0_mstory4(s32 index, s32 seNo) {
+    if (D_801121CC_mstory4[index].active == 0) {
+        D_801121CC_mstory4[index].active = 1;
+        *(s32 *)D_801121CC_mstory4[index].unk04 = seNo;
+        switch (index) {
+            case 0:
+                *(s32 *)&D_801121CC_mstory4[index].unk04[4] = CharFXPlay(seNo, GwStory.unk1);
+                break;
+            case 2:
+                *(s32 *)&D_801121CC_mstory4[index].unk04[4] = CharFXPlay(seNo, 6);
+                break;
+        }
+    }
+}
 
 void func_8010AC84_mstory4(s32 index) {
     if (D_801121CC_mstory4[index].active == 1) {
