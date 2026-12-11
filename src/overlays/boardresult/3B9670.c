@@ -827,7 +827,23 @@ s32 func_80109320_boardresult(void) {
     return i == 6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010935C_boardresult);
+void func_8010BDC4_boardresult(void *, f32, f32, f32);
+void func_8010BDD4_boardresult(void *, f32, f32, f32);
+void func_8010BDE4_boardresult(void *, s16);
+s32 func_800EFE20_name_81(f32);
+
+void func_8010935C_boardresult(void *arg0, s32 arg1) {
+    s32 x;
+    s32 y;
+
+    x = func_800EFE20_name_81(256.0f) - 128;
+    y = -func_800EFE20_name_81(256.0f) - 500;
+    func_8010BDD4_boardresult(arg0, x, y, 0.0f);
+    x = func_800EFE20_name_81(100.0f) + arg1 * 500 - 550;
+    y = func_800EFE20_name_81(64.0f) + 218;
+    func_8010BDC4_boardresult(arg0, x, y, func_800EFE20_name_81(500.0f) - 500);
+    func_8010BDE4_boardresult(arg0, func_800EFE20_name_81(60.0f) + 30);
+}
 
 extern s32 D_8010E928_boardresult[];
 void *func_8010BD30_boardresult(s32);
