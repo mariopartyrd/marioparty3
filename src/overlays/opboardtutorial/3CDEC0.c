@@ -196,7 +196,18 @@ void func_801061CC_opboardtutorial(s32 arg0, s32 arg1) {
     HuMemMemoryFreePerm(temp_v0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80106254_opboardtutorial);
+void func_80106254_opboardtutorial(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 3; i > 0; i--) {
+        for (j = 0; j < i; j++) {
+            if (GwPlayer[j].turn > GwPlayer[j + 1].turn) {
+                func_801061CC_opboardtutorial(j, j + 1);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801062E8_opboardtutorial);
 
