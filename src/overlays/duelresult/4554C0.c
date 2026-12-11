@@ -579,7 +579,23 @@ s32 func_80108138_duelresult(void) {
     return i == 6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80108174_duelresult);
+void func_8010AC74_duelresult(void *, f32, f32, f32);
+void func_8010AC84_duelresult(void *, f32, f32, f32);
+void func_8010AC94_duelresult(void *, s16);
+s32 func_800EFE20_name_81(f32);
+
+void func_80108174_duelresult(void *arg0, s32 arg1) {
+    s32 x;
+    s32 y;
+
+    x = func_800EFE20_name_81(256.0f) - 128;
+    y = -func_800EFE20_name_81(256.0f) - 500;
+    func_8010AC84_duelresult(arg0, x, y, 0.0f);
+    x = func_800EFE20_name_81(100.0f) + arg1 * 500 - 550;
+    y = func_800EFE20_name_81(64.0f) + 218;
+    func_8010AC74_duelresult(arg0, x, y, func_800EFE20_name_81(500.0f) - 500);
+    func_8010AC94_duelresult(arg0, func_800EFE20_name_81(60.0f) + 30);
+}
 
 extern s32 D_8010D698_duelresult[];
 void *func_8010ABE0_duelresult(s32);
