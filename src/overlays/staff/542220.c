@@ -154,7 +154,114 @@ void func_80106720_staff(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010674C_staff);
+typedef struct StaffCamKey {
+    /* 0x00 */ Vec rot;
+    /* 0x0C */ Vec center;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 fov;
+    /* 0x20 */ f32 t;
+} StaffCamKey; // sizeof 0x24
+f32 func_80018ACC_main(f32 *, f32 *, f32);
+extern Vec D_80111550_staff;
+extern f32 D_80110534_staff;
+
+void func_8010674C_staff(StaffCamKey *keys, f32 speed, void (*cb)(s16, s16, s16)) {
+    f32 out[10];
+    f32 p[4];
+    f32 k[4];
+    f32 *a;
+    f32 *b;
+    f32 *c;
+    f32 *d;
+    f32 *o;
+    StaffCamKey *key;
+    f32 total;
+    f32 px;
+    f32 py;
+    f32 pz;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+    s16 i;
+    s16 seg;
+    s16 j;
+    void (*f)(s16, s16, s16);
+
+    f = cb;
+    total = px = py = pz = 0.0f;
+    for (i = 0, key = keys; key->zoom != 0.0f; i++, key = &keys[i]) {
+        if (speed != 0.0f) {
+            x = sindf(key->rot.y) * cosdf(key->rot.x) * key->zoom + key->center.x;
+            y = -sindf(key->rot.x) * key->zoom + key->center.y;
+            z = cosdf(key->rot.y) * cosdf(key->rot.x) * key->zoom + key->center.z;
+            if (i > 0) {
+                dx = px - x;
+                dy = py - y;
+                dz = pz - z;
+                dx = dx * dx + dy * dy;
+                len = HuSqrtf(dx + dz * dz);
+                if (len == 0.0f) {
+                    len = speed * 10.0f;
+                }
+                total += len / speed;
+                key->t = total;
+            }
+            px = x;
+            py = y;
+            pz = z;
+        } else {
+            total = key->t;
+        }
+    }
+    total -= 10.0f;
+    for (i = 10, seg = 1; i < total; i++) {
+        if (i > keys[seg + 1].t) {
+            seg++;
+        }
+        k[0] = keys[seg - 1].t;
+        k[1] = keys[seg].t;
+        k[2] = keys[seg + 1].t;
+        k[3] = keys[seg + 2].t;
+        a = (f32 *)&keys[seg - 1];
+        b = (f32 *)&keys[seg];
+        c = (f32 *)&keys[seg + 1];
+        d = (f32 *)&keys[seg + 2];
+        o = out;
+        for (j = 0; j < 8; j++) {
+            p[0] = *a++;
+            p[1] = *b++;
+            p[2] = *c++;
+            p[3] = *d++;
+            *o++ = func_80018ACC_main(p, k, i);
+        }
+        Center.x = out[3];
+        Center.y = out[4];
+        Center.z = out[5];
+        D_80111550_staff.x = CRot.x = out[0];
+        D_80111550_staff.y = CRot.y = out[1];
+        D_80111550_staff.z = CRot.z = out[2];
+        CZoom = out[6];
+        gCameraList->fov[0] = D_80110534_staff = out[7];
+        if (cb != NULL) {
+            f((s32)total, seg, i);
+        }
+        HuPrcVSleep();
+    }
+    seg++;
+    D_80111550_staff.x = CRot.x = keys[seg].rot.x;
+    D_80111550_staff.y = CRot.y = keys[seg].rot.y;
+    D_80111550_staff.z = CRot.z = keys[seg].rot.z;
+    CZoom = keys[seg].zoom;
+    Center.x = keys[seg].center.x;
+    Center.y = keys[seg].center.y;
+    Center.z = keys[seg].center.z;
+    gCameraList->fov[0] = D_80110534_staff = keys[seg].fov;
+    D_800CB99C_main = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80106C50_staff);
 
