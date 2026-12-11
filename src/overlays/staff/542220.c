@@ -88,6 +88,14 @@ typedef struct StaffEntry3C {
     /* 0x3A */ s16 unk3A;
 } StaffEntry3C; // sizeof 0x3C
 
+typedef struct StaffScale14 {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ f32 *dst;
+    /* 0x08 */ f32 *src;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ u16 count;
+} StaffScale14;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
@@ -162,7 +170,22 @@ void func_80107A9C_staff(StaffSprEntry *entries) {
     HuMemFree(entries);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107B1C_staff);
+void func_80107B1C_staff(StaffScale14 *entry, f32 scale) {
+    s16 i;
+    s16 j;
+    u16 count;
+    f32 *dst;
+    f32 *src;
+
+    for (i = 0; i < 4; i++, entry++) {
+        dst = entry->dst;
+        src = entry->src;
+        count = entry->count;
+        for (j = 0; j < (s16)count; j++, dst++, src++) {
+            *dst = scale * *src;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107BA0_staff);
 
