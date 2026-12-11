@@ -105,7 +105,67 @@ typedef struct BeatGoesOnPlayer {
     /* 0x24 */ s16 unk24;
 } BeatGoesOnPlayer;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801059A0_the_beat_goes_on);
+extern u8 D_800EBEB0_minigame[];
+extern s8 D_8010C4EA_the_beat_goes_on;
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern BeatGoesOnPlayer D_8010C478_the_beat_goes_on;
+void func_80021BE0_main(void *, s32);
+void func_800E1804_minigame(void);
+void func_80105C68_the_beat_goes_on(BeatGoesOnPlayer *);
+void func_80105CDC_the_beat_goes_on(void);
+void func_80106358_the_beat_goes_on(omObjData *);
+void func_80106708_the_beat_goes_on(omObjData *);
+void func_80107504_the_beat_goes_on(omObjData *);
+void func_80108324_the_beat_goes_on(omObjData *);
+void func_8010B058_the_beat_goes_on(omObjData *);
+void func_8010B17C_the_beat_goes_on(omObjData *);
+
+void func_801059A0_the_beat_goes_on(void) {
+    omObjData *obj;
+    s32 i;
+    u16 model;
+
+    Hu3DAnimInit(32);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(0x40);
+    omInitObjMan(32, 0);
+    func_8004A208_main();
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_800E1804_minigame();
+    func_80105CDC_the_beat_goes_on();
+    func_80105C68_the_beat_goes_on(&D_8010C478_the_beat_goes_on);
+    func_800E5EA0_minigame(&D_8010C478_the_beat_goes_on);
+    HmfLightColorSet(1, 0x40, 0x40, 0x40);
+    HmfLightDirSet(1, 0.0f, 0.0f, 100.0f);
+    omSetStatBit(omAddObj(0, 0, 0, -1, func_80106358_the_beat_goes_on), 0xA0);
+    omSetStatBit(omAddObj(0, 1, 0, -1, func_8010B058_the_beat_goes_on), 0xA0);
+    D_8010C4E0_the_beat_goes_on = omAddObj(0, 4, 5, -1, func_80107504_the_beat_goes_on);
+    model = func_8000B108_main(0x41000A, 0x819);
+    for (i = 0; i < 4; i++) {
+        if (i == 0) {
+            D_8010C4EC_the_beat_goes_on[0] = model;
+        } else {
+            D_8010C4EC_the_beat_goes_on[i] = Hu3DModelLink(model);
+        }
+        func_8001C258_main(D_8010C4EC_the_beat_goes_on[i], 4, 4);
+    }
+    obj = omAddObj(1, 0, 0, -1, func_8010B17C_the_beat_goes_on);
+    D_8010C4E4_the_beat_goes_on = obj;
+    omSetStatBit(obj, 0xA0);
+    D_8010C4EA_the_beat_goes_on = (rand8() & 0xFF) * 3U >> 5;
+    for (i = 0; i < 4; i++) {
+        D_800EC598_minigame[i] = omAddObj(2, 7, 10, -1, func_80108324_the_beat_goes_on);
+    }
+    for (i = 0; i < 5; i++) {
+        omSetStatBit(omAddObj(3, 4, 2, -1, func_80106708_the_beat_goes_on), 0xA0);
+    }
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    WipeCreateIn(0xFF, 16);
+}
 
 void func_80105C68_the_beat_goes_on(BeatGoesOnPlayer *player) {
     s32 i;
