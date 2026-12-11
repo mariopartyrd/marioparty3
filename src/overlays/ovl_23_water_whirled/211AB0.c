@@ -227,7 +227,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801094
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010956C_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010960C_water_whirled);
+s32 func_8010960C_water_whirled(omObjData *obj) {
+    f32 x = obj->trans.x;
+    f32 z = obj->trans.z;
+
+    if ((x > -550.0f) & (x < 550.0f)) {
+        if (z > 0.0f) {
+            return 0;
+        }
+        return 2;
+    }
+    if (x > 0.0f) {
+        return 1;
+    }
+    return 3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801096BC_water_whirled);
 
