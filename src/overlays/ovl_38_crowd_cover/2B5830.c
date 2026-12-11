@@ -100,6 +100,10 @@ extern s32 D_8010CA9C_crowd_cover;
 extern void *D_8010D8FC_crowd_cover;
 extern s32 D_8010D900_crowd_cover;
 
+void func_8007DFE0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
+void func_8007DE20_main(f32 a[4][4], f32 b[4][4], f32 r[4][4]);
+extern f32 D_8010D8A0_crowd_cover;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
 
 void func_80105B58_crowd_cover(omObjData *obj) {
@@ -130,7 +134,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105CD4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105EC4_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105FD0_crowd_cover);
+void func_80105FD0_crowd_cover(f32 x, f32 y, f32 dist, Vec *out) {
+    f32 mf[4][4];
+    f32 z = dist + D_8010D8A0_crowd_cover;
+    f32 t = fabs(z * D_8010D8E8_crowd_cover);
+    f32 px;
+    f32 py;
+    f32 sx;
+
+    x = x - 160.0;
+    y = y - 120.0;
+    px = 2.0f * x * t;
+    sx = px * 1.3333333333333333 / 320.0;
+    py = -((2.0f * y * t) / 240.0f);
+
+    func_8007DFE0_main(mf, sx, py, z);
+    func_8007DE20_main(mf, D_8010D8A8_crowd_cover, mf);
+    out->x = mf[3][0];
+    out->y = mf[3][1];
+    out->z = mf[3][2];
+}
 
 void func_801060C4_crowd_cover(void) {
     D_800EBE28_minigame = 0;
