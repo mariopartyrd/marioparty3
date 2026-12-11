@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct MStoryVec4 {
     Vec v[4];
 } MStoryVec4;
@@ -456,7 +457,30 @@ void func_80116A3C_mstory2(void) {
 void func_80116B6C_mstory2(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80116B74_mstory2);
+extern u8 D_8011C9FD_mstory2;
+extern u8 D_8011C9FF_mstory2;
+void func_80116B74_mstory2(void) {
+    s16 se;
+    f32 z;
+    s32 vol;
+
+    while (TRUE) {
+        if (D_8011C920_mstory2[0].unkC == 1 && HmfModelData[D_8011C920_mstory2[0].obj->model[1]].unk40 == 0.0f) {
+            CharFXPlay(D_8011C920_mstory2[0].unk10, D_8011C9FD_mstory2);
+        }
+        if (D_8011C920_mstory2[1].unkC == 1 && HmfModelData[D_8011C920_mstory2[1].obj->model[1]].unk40 == 0.0f) {
+            se = CharFXPlay(D_8011C920_mstory2[1].unk10, D_8011C9FF_mstory2);
+            z = HmfModelData[D_8011C920_mstory2[1].obj->model[1]].pos.z;
+            if (z <= 0.0f) {
+                vol = z / 15.0f + 127.0f;
+            } else {
+                vol = 127;
+            }
+            func_8004AAD0_main(se, vol);
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80116D0C_mstory2(void) {
     omObjData *obj = omAddObj(20, 0, 0, -1, NULL);
