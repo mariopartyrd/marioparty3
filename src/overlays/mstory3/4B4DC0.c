@@ -1,4 +1,6 @@
 #include "common.h"
+extern u8 D_80115C9D_mstory3;
+
 extern s16 D_80115C9A_mstory3;
 extern s16 D_80115C9C_mstory3;
 extern u16 D_80115C9E_mstory3;
@@ -374,7 +376,28 @@ void func_8010895C_mstory3(void) {
 void func_80108A94_mstory3(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B4DC0", func_80108A9C_mstory3);
+void func_80108A9C_mstory3(void) {
+    s16 se;
+    f32 z;
+    s32 vol;
+
+    while (TRUE) {
+        if (D_80115BC0_mstory3[0].unkC == 1 && HmfModelData[D_80115BC0_mstory3[0].obj->model[1]].unk40 == 0.0f) {
+            CharFXPlay(D_80115BC0_mstory3[0].unk10, D_80115C9D_mstory3);
+        }
+        if (D_80115BC0_mstory3[1].unkC == 1 && HmfModelData[D_80115BC0_mstory3[1].obj->model[1]].unk40 == 0.0f) {
+            se = CharFXPlay(D_80115BC0_mstory3[1].unk10, D_80115C9F_mstory3);
+            z = HmfModelData[D_80115BC0_mstory3[1].obj->model[1]].pos.z;
+            if (z <= 0.0f) {
+                vol = z / 15.0f + 127.0f;
+            } else {
+                vol = 127;
+            }
+            func_8004AAD0_main(se, vol);
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80108C34_mstory3(void) {
     omObjData *obj = omAddObj(20, 0, 0, -1, NULL);
