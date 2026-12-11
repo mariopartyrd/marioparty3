@@ -92,6 +92,14 @@ extern Gfx D_801116F0_rockin_raceway[];
 extern s16 D_800CDD6A_main;
 extern HmfModel *HmfModelData;
 
+typedef struct RockinPos58 {
+    char pad[0x58];
+    f32 x;
+    f32 y;
+    f32 z;
+} RockinPos58;
+void func_8010CADC_rockin_raceway(Vec *, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -265,7 +273,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CADC_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CB5C_rockin_raceway);
+void func_8010CB5C_rockin_raceway(RockinPos58 *p, f32 arg1) {
+    Vec v;
+
+    v.x = p->x + 100.0;
+    v.y = p->y + 100.0;
+    v.z = p->z;
+    func_8010CADC_rockin_raceway(&v, arg1);
+    v.x = p->x - 100.0;
+    v.y = p->y - 100.0;
+    v.z = p->z;
+    func_8010CADC_rockin_raceway(&v, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CC10_rockin_raceway);
 
