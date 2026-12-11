@@ -130,7 +130,24 @@ void func_801059D0_w10(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105A0C_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105AB8_w10);
+extern s32 D_8010BA28_w10;
+s32 func_800EDB98_shared_board(Object *, f32, f32);
+
+void func_80105AB8_w10(void) {
+    Object *obj;
+
+    if (D_8010BA24_w10 == 0) {
+        obj = MBModelCreate(0x3A, NULL);
+        func_800461B4_main(obj->omObj1->model[0]);
+        MBModelTempAllocFree(obj);
+        D_8010BA24_w10 = (s32)obj;
+        obj->flags |= 2;
+        HuVecCopyXYZ(&obj->scale, 0.6f, 0.6f, 0.6f);
+        obj->velocity.x = 10.0f;
+        D_8010BA28_w10 = func_800EDB98_shared_board(obj, 6.0f, 2.0f);
+        HuVecCopy3F(&obj->coords, &MBMasuGet(0x25)->coords);
+    }
+}
 
 void func_80105B70_w10(void) {
     D_8010BA24_w10 = 0;
