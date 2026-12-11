@@ -611,7 +611,60 @@ void func_80106900_slapdown(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80107858_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80107DCC_slapdown);
+typedef struct SlapdownPlayer {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} SlapdownPlayer; // sizeof 0x84
+
+extern SlapdownPlayer D_8010B05C_slapdown[];
+void func_80107858_slapdown(omObjData *);
+
+void func_80107DCC_slapdown(void) {
+    s16 order[4];
+    omObjData *obj;
+    SlapdownPlayer *slot;
+    s32 player;
+    s16 i;
+    s16 j;
+    s16 k;
+
+    for (i = 0; i < 4; i++) {
+        order[i] = i;
+    }
+    for (i = 0; i < 4; i++) {
+        switch (i) {
+            case 0:
+                player = 0;
+                break;
+            case 1:
+                player = 1;
+                break;
+            case 2:
+                player = 2;
+                break;
+            case 3:
+                player = 3;
+                break;
+            default:
+                player = 0;
+                break;
+        }
+        slot = &D_8010B05C_slapdown[i];
+        obj = omAddObj(250, 10, 60, -1, func_80107858_slapdown);
+        obj->work[0] = (u16)player;
+        obj->work[3] = GwPlayer[(u16)player].pad;
+        slot->obj = obj;
+        k = rand8() % (4 - i);
+        obj->work[1] = order[k];
+        order[k] = -1;
+        for (j = 1; j < 4 - i; j++) {
+            if (order[j - 1] == -1) {
+                order[j - 1] = order[j];
+                order[j] = -1;
+            }
+        }
+    }
+}
 
 void func_80107FDC_slapdown(omObjData *obj, s16 index) {
     func_80033354_main(D_8010AA12_slapdown);
