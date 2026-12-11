@@ -74,6 +74,13 @@ extern s32 D_8010C500_the_beat_goes_on;
 extern f32 D_8010C504_the_beat_goes_on;
 void func_8010B0E0_the_beat_goes_on(omObjData *);
 
+typedef struct BeatSlot {
+    s16 id;
+    s16 len;
+} BeatSlot;
+extern BeatSlot D_8010C4A0_the_beat_goes_on[];
+s16 func_80108198_the_beat_goes_on(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801059A0_the_beat_goes_on);
 
 void func_80105C68_the_beat_goes_on(BeatGoesOnPlayer *player) {
@@ -174,7 +181,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010775C_the_beat_goes_on);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801080DC_the_beat_goes_on);
+void func_801080DC_the_beat_goes_on(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8010C4A0_the_beat_goes_on[i].id = func_80108198_the_beat_goes_on((s8)i);
+        if (i == 0) {
+            D_8010C4A0_the_beat_goes_on[0].len = 0x1A;
+        } else {
+            D_8010C4A0_the_beat_goes_on[i].len = 0x16;
+        }
+    }
+    for (i = 4; i < 16; i++) {
+        D_8010C4A0_the_beat_goes_on[i].id = 0;
+        D_8010C4A0_the_beat_goes_on[i].len = 0x16;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80108198_the_beat_goes_on);
 
