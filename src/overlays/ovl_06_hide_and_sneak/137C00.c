@@ -312,7 +312,18 @@ s32 func_8010A7A4_hide_and_sneak(void) {
     return empty == found;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A824_hide_and_sneak);
+s32 func_8010A824_hide_and_sneak(void) {
+    s8 i;
+    s8 count;
+    HideSneakEntry84 *entries;
+
+    for (i = 0, count = 0, entries = D_8010CA34_hide_and_sneak; i < 4; i++) {
+        if (entries[i].unk04 == -0x40) {
+            count++;
+        }
+    }
+    return count == 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A88C_hide_and_sneak);
 
