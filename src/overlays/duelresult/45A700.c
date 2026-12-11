@@ -25,6 +25,21 @@ void func_8010C8E0_duelresult(void);
 
 void func_8010ACC4_duelresult(void);
 
+typedef struct ResultParticle {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ Vec vel;
+} ResultParticle; // sizeof 0x30
+typedef struct ResultParticleOwner {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 init;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ ResultParticle *list;
+} ResultParticleOwner;
+
 void func_8010ABE0_duelresult(s32 arg0) {
     Process *process = omAddPrcObj(func_8010ACC4_duelresult, 0x3F00, 0x2000, 0);
     DuelResultWork *work = HuMemAllocTag(sizeof(DuelResultWork), 0x7918);
@@ -82,7 +97,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010C13C_duelres
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010C21C_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010C72C_duelresult);
+void func_8010C72C_duelresult(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    ResultParticleOwner *owner = (ResultParticleOwner *)HmfModelData[model].unkBC;
+    u16 count = hmf->unk1A;
+    ResultParticle *p;
+    s16 i;
+
+    if (owner->init == 0) {
+        owner->flags &= ~4;
+        p = owner->list;
+        for (i = 0; i < (s16)count; i++, p++) {
+            p->pos.x = p->pos.y = p->pos.z = 0.0f;
+            p->life = 0.0f;
+        }
+        owner->init++;
+    }
+    p = owner->list;
+    for (i = 0; i < (s16)count; i++, p++) {
+        if (p->life > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y += p->vel.y;
+            p->pos.z += p->vel.z;
+            p->pos.y -= 5.0f;
+            p->life -= 0.05f;
+        } else {
+            p->life = 0.0f;
+        }
+    }
+}
 
 void func_8010C880_duelresult(void) {
     Process *process = omAddPrcObj(func_8010C8E0_duelresult, 0x3F00, 0x2000, 0);
