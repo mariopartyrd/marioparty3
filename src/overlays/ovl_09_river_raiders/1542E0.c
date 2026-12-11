@@ -18,6 +18,13 @@ void func_8010CA4C_river_raiders(omObjData *obj);
 extern omObjData *D_8010EE90_river_raiders;
 void func_80106300_river_raiders(omObjData *);
 
+void func_801060BC_river_raiders(omObjData *);
+typedef struct RiverRaidersObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} RiverRaidersObjSlot84; // sizeof 0x84
+extern RiverRaidersObjSlot84 D_8010D9F0_river_raiders[];
+
 void func_801059A0_river_raiders(void) {
     func_8010D268_river_raiders();
 }
@@ -64,7 +71,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801060BC_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801061A0_river_raiders);
+void func_801061A0_river_raiders(void) {
+    s16 i;
+    RiverRaidersObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 3; i++) {
+        slot = &D_8010D9F0_river_raiders[i];
+        obj = omAddObj(0x1F4, 1, 0xA, -1, func_801060BC_river_raiders);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80106244_river_raiders);
 
