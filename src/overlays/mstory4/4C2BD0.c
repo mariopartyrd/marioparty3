@@ -134,6 +134,8 @@ extern s16 D_80112352_mstory4;
 
 extern HmfModel *HmfModelData;
 
+extern s32 D_801122B4_mstory4;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -1063,7 +1065,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80111430_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80111740_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801118F8_mstory4);
+void func_801118F8_mstory4(s32 index, s32 seNo) {
+    if (D_801122AC_mstory4[index].active == 0) {
+        D_801122AC_mstory4[index].active = 1;
+        *(s32 *)D_801122AC_mstory4[index].unk04 = seNo;
+        if (index == 0) {
+            D_801122B4_mstory4 = CharFXPlay(seNo, GwStory.unk1);
+        }
+    }
+}
 
 void func_8011196C_mstory4(s32 index) {
     if (D_801122AC_mstory4[index].active == 1) {
