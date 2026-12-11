@@ -1,4 +1,7 @@
 #include "common.h"
+extern s32 D_8010BFA0_hand_line_sinker[];
+extern s16 D_8010C148_hand_line_sinker[2][6];
+
 void func_800E5EA0_minigame(void *);
 s16 func_800329B4_main(void *);
 void func_80045C2C_main(void);
@@ -661,7 +664,20 @@ omObjData *func_8010A554_hand_line_sinker(void) {
     return closest;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010A5F0_hand_line_sinker);
+void func_8010A5F0_hand_line_sinker(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 6; j++) {
+            D_8010C148_hand_line_sinker[i][j] = func_8000B108_main(D_8010BFA0_hand_line_sinker[i], 0x1A9D);
+            if (i == 0) {
+                func_8001C2FC_main(D_8010C148_hand_line_sinker[i][j], 0x20000000, 0x20000000);
+            }
+            D_8010C160_hand_line_sinker[j] = NULL;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010A6D0_hand_line_sinker);
 
