@@ -105,9 +105,31 @@ extern Gfx D_8010E190_log_jam[];
 extern s16 D_800CDD6A_main;
 extern HmfModel *HmfModelData;
 
+void func_80105C10_log_jam(omObjData *);
+void func_80106190_log_jam(void);
+void func_80108D50_log_jam(void);
+void func_8010A344_log_jam(void);
+void func_8010A724_log_jam(void);
+void func_8010ABA4_log_jam(void);
+void func_8010B04C_log_jam(void);
+extern s32 D_8010E594_log_jam;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
+void func_80105B9C_log_jam(omObjData *obj) {
+    obj->func = func_80105C10_log_jam;
+    func_80109B34_log_jam();
+    func_8010A344_log_jam();
+    func_8010A724_log_jam();
+    func_8010ABA4_log_jam();
+    func_80109A00_log_jam();
+    func_80106190_log_jam();
+    func_80108D50_log_jam();
+    func_8010B04C_log_jam();
+    if (_CheckFlag(0xA) != 0) {
+        D_8010E594_log_jam = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105C10_log_jam);
 
