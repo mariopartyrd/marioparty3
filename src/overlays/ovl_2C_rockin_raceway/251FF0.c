@@ -131,7 +131,7 @@ extern s16 D_80111C2C_rockin_raceway;
 void func_8010C5E0_rockin_raceway(s32);
 void func_8010C0D8_rockin_raceway(omObjData *);
 
-void func_8010E608_rockin_raceway(f32, f32, f32);
+f32 func_8010E608_rockin_raceway(f32, f32, f32);
 
 typedef struct RaceTrackEntry {
     /* 0x00 */ char unk00[0x20];
@@ -863,7 +863,46 @@ f32 func_8010E504_rockin_raceway(f32 a, f32 b) {
     return diff;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E608_rockin_raceway);
+f64 fmod(f64, f64);
+
+f32 func_8010E608_rockin_raceway(f32 a, f32 b, f32 step) {
+    f32 d;
+    f32 r;
+    f64 t;
+
+    if (a >= 360.0) {
+        a -= 360.0;
+    } else if (a < 0.0) {
+        a += 360.0;
+    }
+    if (b >= 360.0) {
+        b -= 360.0;
+    } else if (b < 0.0) {
+        b += 360.0;
+    }
+    d = fmod(a - b + 360.0, 360.0);
+    if (d < 180.0) {
+        if (d <= step) {
+            r = d;
+        } else {
+            r = step;
+        }
+    } else {
+        t = 360.0 - d;
+        if (t <= step) {
+            r = -t;
+        } else {
+            r = -step;
+        }
+    }
+    r += b;
+    if (r >= 360.0) {
+        r -= 360.0;
+    } else if (r < 0.0) {
+        r += 360.0;
+    }
+    return r;
+}
 
 f32 func_8010E7C8_rockin_raceway(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
