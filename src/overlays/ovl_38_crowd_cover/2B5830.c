@@ -1182,7 +1182,64 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B754
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B8A8_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010BB4C_crowd_cover);
+typedef struct CrowdCoverDrawCam {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec at;
+    /* 0x28 */ Vec up;
+} CrowdCoverDrawCam;
+
+typedef struct CrowdCoverDrawNode {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ struct CrowdCoverDrawNode *next;
+} CrowdCoverDrawNode;
+
+extern CrowdCoverDrawNode *D_8010D928_crowd_cover;
+extern CrowdCoverDrawNode *D_8010D990_crowd_cover;
+void func_80079480_main(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_80109044_crowd_cover(Vec *, f32 *);
+void func_8010B754_crowd_cover(void);
+void func_8010B8A8_crowd_cover(CrowdCoverDrawCam *, void *);
+Gfx *func_8010BD74_crowd_cover(Gfx *, CrowdCoverDrawNode *, void *, f32 *);
+void func_8010C45C_crowd_cover(void);
+extern s8 HmfPauseF;
+
+void func_8010BB4C_crowd_cover(Gfx **gfxp, s32 arg1, CrowdCoverDrawCam *cam) {
+    u8 pad0[0x80];
+    u8 mtx[0x140];
+    f32 dirn[4];
+    Vec dir;
+    u8 pad[0x800];
+    Gfx *gfx;
+    CrowdCoverDrawNode *node;
+
+    gfx = *gfxp;
+    func_80079480_main(mtx, cam->pos.x, cam->pos.y, cam->pos.z, cam->at.x, cam->at.y, cam->at.z, cam->up.x, cam->up.y, cam->up.z);
+    dir.x = cam->pos.x - cam->at.x;
+    dir.y = cam->pos.y - cam->at.y;
+    dir.z = cam->pos.z - cam->at.z;
+    func_80109044_crowd_cover(&dir, dirn);
+    func_8010B754_crowd_cover();
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_2CYCLE);
+    gDPSetTexturePersp(gfx++, G_TP_PERSP);
+    gSPTexture(gfx++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gSPClearGeometryMode(gfx++, 0x060600);
+    gSPSetGeometryMode(gfx++, 0x280004);
+    gDPSetAlphaDither(gfx++, G_AD_PATTERN);
+    func_8010B8A8_crowd_cover(cam, mtx);
+    for (node = D_8010D928_crowd_cover; node != NULL; node = node->next) {
+        gfx = func_8010BD74_crowd_cover(gfx, node, mtx, dirn);
+    }
+    for (node = D_8010D990_crowd_cover; node != NULL; node = node->next) {
+        gfx = func_8010BD74_crowd_cover(gfx, node, mtx, dirn);
+    }
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    *gfxp = gfx;
+    if (!HmfPauseF) {
+        func_8010C45C_crowd_cover();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010BD74_crowd_cover);
 
