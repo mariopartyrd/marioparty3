@@ -33,6 +33,8 @@ void func_801071D8_locked_out(omObjData *);
 void func_8007DFE0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
 void func_8007DE20_main(f32 a[4][4], f32 b[4][4], f32 r[4][4]);
 
+extern f32 D_8010A6B8_locked_out;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801059A0_locked_out);
 
 void func_80105B38_locked_out(omObjData *obj) {
@@ -74,7 +76,20 @@ void func_80105EA4_locked_out(Vec *pos, Vec2f *out) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80105F74_locked_out);
+void func_80105F74_locked_out(f32 x, f32 y, f32 dist, Vec *out) {
+    f32 mf[4][4];
+    f32 z = dist + D_8010A6B8_locked_out;
+    f32 t = fabs(z * D_8010A700_locked_out);
+    f32 px = 2.0f * x * t * 1.3333334f;
+    f32 sx = px / 320.0f;
+    f32 py = -((2.0f * y * t) / 240.0f);
+
+    func_8007DFE0_main(mf, sx, py, z);
+    func_8007DE20_main(mf, D_8010A6C0_locked_out, mf);
+    out->x = mf[3][0];
+    out->y = mf[3][1];
+    out->z = mf[3][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106040_locked_out);
 
