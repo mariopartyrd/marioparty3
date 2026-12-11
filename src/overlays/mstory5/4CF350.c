@@ -1,4 +1,17 @@
 #include "common.h"
+extern s16 D_801154D8_mstory5;
+void func_80110208_mstory5(void);
+void func_801114E8_mstory5(void);
+void func_80111DB8_mstory5(void);
+void func_80112104_mstory5(void);
+void func_8011275C_mstory5(void);
+void func_80112F38_mstory5(void);
+void func_80113470_mstory5(void);
+void func_80113974_mstory5(void);
+void func_80113D2C_mstory5(void);
+void func_80113E58_mstory5(void);
+void func_801145DC_mstory5(void);
+void func_801069B8_mstory5(void);
 
 typedef struct MStory5Motion {
     /* 0x00 */ char unk00[0x1C];
@@ -2130,7 +2143,23 @@ void func_8011007C_mstory5(UnkBufferHeader *arg0) {
     HuMemFree(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801100AC_mstory5);
+void func_801100AC_mstory5(void) {
+    func_801069B8_mstory5();
+    D_801154D8_mstory5 = func_8000B108_main(9, 0x2B9);
+    omAddPrcObj(func_80110208_mstory5, 0x1001, 0x800, 0);
+    omAddPrcObj(func_801114E8_mstory5, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80111DB8_mstory5, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8011275C_mstory5, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80112F38_mstory5, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80113470_mstory5, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80113974_mstory5, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80113D2C_mstory5, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80113E58_mstory5, 0x384, 0x800, 0);
+    omAddPrcObj(func_80112104_mstory5, 0x384, 0x800, 0);
+    omAddPrcObj(func_801145DC_mstory5, 0x1001, 0x800, 0);
+    HuPrcVSleep();
+    func_8001C258_main(D_801154D8_mstory5, 4, 4);
+}
 
 void func_80110200_mstory5(void) {
 }
