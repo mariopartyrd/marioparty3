@@ -1,5 +1,6 @@
 #include "common.h"
 #include "overlays/minigame.h"
+
 extern s32 D_800A178C_main[][6];
 extern s8 D_8010A028_picture_imperfect;
 extern s16 D_8010A018_picture_imperfect[][2];
@@ -168,7 +169,52 @@ void func_80105EF4_picture_imperfect(void) {
     ViewportSet(3, 640.0f, 480.0f, 511.0f, 960.0f, 720.0f, 511.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80106154_picture_imperfect);
+extern s32 D_8010A010_picture_imperfect;
+extern s8 D_8010A014_picture_imperfect;
+extern s16 D_800EB930_minigame;
+extern u8 D_800D6A90_main;
+extern u16 D_800A1906_main;
+void func_8004AD70_main(void);
+void func_800E1840_minigame(void);
+u8 func_800E6F40_minigame(void);
+
+void func_80106154_picture_imperfect(void) {
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        if (D_8010A014_picture_imperfect == 0 && D_800D530C_main == 1) {
+            func_8004AD70_main();
+            if (!(D_800A1906_main & 4)) {
+                HuAudSeqFadeOut(30);
+            } else {
+                func_8004A950_main();
+            }
+            func_800E6F0C_minigame(5);
+            D_8010A014_picture_imperfect = 1;
+        }
+        func_800E1840_minigame();
+        switch (func_800E6F40_minigame()) {
+            case 0:
+                D_800EB930_minigame = 0x31;
+                break;
+            case 5:
+                if (D_8010A010_picture_imperfect == 0) {
+                    WipeCreateOut(0, 20);
+                } else if (WipeStatGet() == 0 && !(D_800A1906_main & 4)) {
+                    func_80037258_main();
+                    omOvlReturnEx(1);
+                }
+                D_8010A010_picture_imperfect++;
+                break;
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+        }
+    }
+}
 
 void func_8010629C_picture_imperfect(omObjData *obj) {
     func_800E1BA8_minigame_ObjData *data;
