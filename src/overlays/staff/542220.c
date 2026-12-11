@@ -210,7 +210,19 @@ void func_8010992C_staff(void *arg0, s16 id) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010998C_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80109D08_staff);
+void func_80109D08_staff(void *arg0, s16 id, Vec *pos) {
+    StaffEntry3C *entry = **(StaffEntry3C ***)((u8 *)arg0 + 0x8C);
+    s32 i;
+
+    for (i = 0; i < 3; i++, entry++) {
+        if (entry->unk3A == 3 && entry->unk1C == id) {
+            break;
+        }
+    }
+    if (i < 3) {
+        *(Vec *)entry = *pos;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80109D74_staff);
 
