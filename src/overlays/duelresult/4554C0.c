@@ -51,6 +51,8 @@ extern u32 D_8010D4D4_duelresult[];
 extern s32 *D_8010D628_duelresult[];
 extern GW_SYSTEM GwSystem;
 
+extern omObjData *D_8010D8C8_duelresult[];
+
 void func_801059A0_duelresult(void) {
     s32 i;
     u32 j;
@@ -131,7 +133,24 @@ s16 func_801069DC_duelresult(s32 dirAndFile) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80106A24_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80106C4C_duelresult);
+void func_80106C4C_duelresult(omObjData *obj) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        D_8010D8C8_duelresult[i]->trans.x = sindf(obj->rot.x);
+        D_8010D8C8_duelresult[i]->trans.z = cosdf(obj->rot.x);
+    }
+    if (obj->work[0] == 0) {
+        obj->rot.x += 20.0f;
+        if (obj->rot.x >= 360.0f) {
+            obj->rot.x -= 360.0f;
+        }
+    } else if (obj->rot.x < 360.0f) {
+        obj->rot.x += 20.0f;
+    } else {
+        obj->rot.x = 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80106D48_duelresult);
 
