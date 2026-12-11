@@ -3066,7 +3066,60 @@ s16 func_8010ED20_duel01(s32 index) {
     return table[index];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010EDA0_duel01);
+typedef struct DuelCpuPick {
+    s8 id;
+    s8 chance;
+} DuelCpuPick;
+extern DuelCpuPick D_80118760_duel01[];
+extern DuelCpuPick *D_8011885C_duel01[];
+s32 func_8010EDA0_duel01(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 sel = -1;
+    s32 i;
+    s32 r;
+
+    r = func_800EFE20_name_81(10.0f);
+    switch (player->cpu_difficulty) {
+        case 0:
+        case 1:
+            break;
+        case 2:
+        case 3:
+            if ((*(s32 *)&player->stats.partners.frontID & 0xFFFF0000) != 0xFFFF0000) {
+                if (r < 6) {
+                    if (player->stats.prize.gamblePrize != -1) {
+                        sel = player->stats.prize.gamblePrize;
+                    }
+                    if (player->stats.prize.duelNo != -1) {
+                        sel = player->stats.prize.duelNo;
+                    }
+                    break;
+                } else if (r < 8) {
+                    for (i = 0; (&D_80118760_duel01[0].id)[i * 2] != -1; i++) {
+                        if ((&D_80118760_duel01[0].chance)[i * 2] > func_800EFE20_name_81(100.0f)) {
+                            break;
+                        }
+                    }
+                    sel = D_80118760_duel01[i].id;
+                    break;
+                }
+            }
+            for (i = 0; -1 != D_8011885C_duel01[player->chr][i].id; i++) {
+                if (D_8011885C_duel01[player->chr][i].chance > func_800EFE20_name_81(100.0f)) {
+                    break;
+                }
+            }
+            sel = D_8011885C_duel01[player->chr][i].id;
+            break;
+    }
+    if (sel == -1) {
+        sel = func_800EFE20_name_81(12.0f);
+    }
+    if ((u32)sel < 12) {
+        return sel;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_8010EFBC_duel01);
 
