@@ -607,7 +607,21 @@ s32 func_801072A0_mstory5(s16 model) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010734C_mstory5);
+void func_8010734C_mstory5(omObjData *obj, f32 height, s32 time) {
+    f32 dx;
+    f32 dz;
+    f32 t;
+    s16 n;
+
+    n = time;
+    dx = height * sindf(HmfModelData[obj->model[1]].rot.y);
+    dz = height * cosdf(HmfModelData[obj->model[1]].rot.y);
+    for (t = 0.0f; t < n; t += 1.0f) {
+        HmfModelData[obj->model[2]].pos.x = HmfModelData[obj->model[1]].pos.x += dx;
+        HmfModelData[obj->model[2]].pos.z = HmfModelData[obj->model[1]].pos.z += dz;
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801074E8_mstory5);
 
