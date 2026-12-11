@@ -66,6 +66,14 @@ typedef struct MerryGoChompPathPoint {
 } MerryGoChompPathPoint; // sizeof 0x24
 extern MerryGoChompPathPoint D_8010C420_merry_go_chomp[];
 
+typedef struct MerryGoChompEntry84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0xA];
+    /* 0x0E */ s16 unkE;
+    /* 0x10 */ char unk10[0x74];
+} MerryGoChompEntry84; // sizeof 0x84
+extern MerryGoChompEntry84 D_8010C794_merry_go_chomp[];
+
 void func_801059A0_merry_go_chomp(void) {
     func_8010C030_merry_go_chomp();
 }
@@ -211,7 +219,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109420_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109604_merry_go_chomp);
+void func_80109604_merry_go_chomp(void) {
+    s8 i;
+    MerryGoChompEntry84 *entries;
+
+    for (i = 0, entries = D_8010C794_merry_go_chomp; i < 4; i++) {
+        GwPlayer[entries[i].obj->work[0]].bonusCoin = entries[i].unkE;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109670_merry_go_chomp);
 
