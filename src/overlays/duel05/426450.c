@@ -2698,7 +2698,24 @@ void func_8010DB10_duel05(void) {
     func_800FF640_name_81(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_8010DB3C_duel05);
+void func_8010DB3C_duel05(void) {
+    f32 angle = 0.0f;
+    char *name = "neji";
+    s16 model;
+    BellMotion *motion;
+
+    while (TRUE) {
+        model = D_801163C0_duel05->omObj1->model[0];
+        func_8002FD8C_main(model, HmfModelData[model].unk02, name, 0x4C, 0x46);
+        motion = func_8001D33C_main(D_801163C0_duel05->omObj1->model[0], name);
+        angle += D_801156CC_duel05;
+        if (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+        motion->unk_14 = angle;
+        HuPrcVSleep();
+    }
+}
 
 void func_8010DC14_duel05(void) {
     func_8002FD8C_main(D_801163C0_duel05->omObj1->model[0], HmfModelData[D_801163C0_duel05->omObj1->model[0]].unk02, D_80115E78_duel05, 0x4C, 0x46);
