@@ -70,6 +70,14 @@ extern EyeSoreObjSlot84 D_8010B72C_eye_sore[];
 
 f32 func_801059BC_eye_sore(f32, f32);
 
+typedef struct EyeSoreSlot84 {
+    char pad[0x14];
+    s16 se;
+    char pad16[0x6E];
+} EyeSoreSlot84;
+extern EyeSoreSlot84 D_8010B204_eye_sore[];
+extern s16 D_8010AC30_eye_sore[];
+
 void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
@@ -215,7 +223,17 @@ void func_80106210_eye_sore(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80106250_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80106328_eye_sore);
+void func_80106328_eye_sore(omObjData *obj, s8 type) {
+    EyeSoreSlot84 *slot = &D_8010B204_eye_sore[obj->work[0]];
+
+    if (obj->work[2] == 0) {
+        if (slot->se != 0) {
+            HuAudFXStop(slot->se);
+        }
+        slot->se = ((s16(*)(s32, s16))func_8004ACE0_main)(D_8010AC30_eye_sore[type], (s16)obj->work[0]);
+    }
+    obj->work[2] = (obj->work[2] + 1) % 11;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010ADC8_eye_sore);
 
