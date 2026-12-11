@@ -333,7 +333,37 @@ s16 func_8010AE44_game_guys_sweet_surprise(s16 arg0, s16 arg1, s16 arg2) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010AEB8_game_guys_sweet_surprise);
+typedef struct GGPair_rprise {
+    u8 a;
+    u8 b;
+} GGPair_rprise;
+extern GGPair_rprise D_8010CB70_game_guys_sweet_surprise[];
+extern s16 D_8010D002_game_guys_sweet_surprise;
+
+void func_8010AEB8_game_guys_sweet_surprise(s16 win, s16 pad, s16 mode) {
+    s16 i;
+
+    func_8005F904_main();
+    while (func_8005E0C0_main(win) != 0) {
+        switch (mode) {
+            case 0:
+                if (D_800D5558_main[pad] & 0x8000) {
+                    func_8005F744_main(-0x8000, -0x8000, -0x8000, -0x8000);
+                }
+                break;
+            case 1:
+                for (i = 0; i < 10; i++) {
+                    func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, (D_8010CB70_game_guys_sweet_surprise + D_8010D002_game_guys_sweet_surprise)->b);
+                }
+                while (func_8005E0C0_main(win) != 0) {
+                    HuPrcVSleep();
+                }
+                break;
+        }
+        HuPrcVSleep();
+    }
+    func_8005F904_main();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010B004_game_guys_sweet_surprise);
 
