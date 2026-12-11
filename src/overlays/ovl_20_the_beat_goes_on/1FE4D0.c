@@ -960,7 +960,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010AD60_the_beat_goes_on);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010AF10_the_beat_goes_on);
+extern s32 D_8010C328_the_beat_goes_on[][4];
+extern f32 D_8010C368_the_beat_goes_on[];
+
+void func_8010AF10_the_beat_goes_on(omObjData *obj) {
+    s32 k;
+    s16 *m;
+    s32 i;
+    f32 sc;
+
+    k = ((BeatGoesOnObjData *)obj->data)->unk59;
+    for (i = 0; i < 4; i++) {
+        if (D_8010C328_the_beat_goes_on[k][i] >= 0) {
+            if (D_8010C328_the_beat_goes_on[k][i] == 0) {
+                m = &D_8010C4EC_the_beat_goes_on[i];
+                Hu3DModelPosSet(*m, obj->trans.x, obj->trans.y, obj->trans.z);
+                func_8001C258_main(*m, 4, 0);
+            }
+            if (D_8010C328_the_beat_goes_on[k][i] < 8) {
+                sc = D_8010C368_the_beat_goes_on[D_8010C328_the_beat_goes_on[k][i] / 2];
+                Hu3DModelScaleSet(D_8010C4EC_the_beat_goes_on[i], sc, sc, 1.0f);
+            }
+            if (D_8010C328_the_beat_goes_on[k][i] >= 8) {
+                D_8010C328_the_beat_goes_on[k][i] = -1;
+            }
+        }
+        D_8010C328_the_beat_goes_on[k][i]++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010B058_the_beat_goes_on);
 
