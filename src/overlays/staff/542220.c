@@ -747,11 +747,33 @@ void func_8010DF2C_staff(UnkStaff_2 *arg0, s16 arg1) {
     arg0->unk_06 = arg1;
 }
 
+typedef struct StaffResultParticle {
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ u8 a;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+} StaffResultParticle; // sizeof 0x30
 typedef struct StaffResultBC {
-    /* 0x00 */ char unk00[8];
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ char unk06[2];
     /* 0x08 */ f32 unk8;
     /* 0x0C */ char unk0C[0xC];
     /* 0x18 */ void (*unk18)(s16);
+    /* 0x1C */ char unk1C[0x3C];
+    /* 0x58 */ StaffResultParticle *unk58;
 } StaffResultBC;
 #define ST_ROT_X(x, y, z, a, vx, vy, vz) \
     (((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) * (vx) + ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) * (vy) + ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)) * (vz))
@@ -928,7 +950,109 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F04C_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F3E4_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F4C4_staff);
+void func_8010F4C4_staff(s16 model) {
+    HmfData *h;
+    StaffResultBC *bc;
+    StaffResultParticle *p;
+    StaffResultParticle *src;
+    StaffResultParticle *dst;
+    f32 a;
+    s16 cnt;
+    s16 i;
+    s16 k;
+    s16 n;
+    u8 r;
+    u8 g;
+    u8 b;
+
+    h = HmfModelData[model].hmf;
+    bc = (StaffResultBC *)HmfModelData[model].unkBC;
+    cnt = h->unk1A;
+    if (bc->unk02 == 0) {
+        bc->unk04 &= ~4;
+        p = bc->unk58;
+        for (i = 0; i < cnt; i++, p++) {
+            if (p->unk2C > 0.0f) {
+                p->unk08 = 1.0f;
+            }
+        }
+    }
+    p = bc->unk58;
+    r = rand8() | 0x80;
+    g = rand8() | 0x80;
+    b = rand8() | 0x80;
+    if (bc->unk02 <= bc->unk8) {
+        if (bc->unk02 > 20) {
+            for (k = 0; k < 2; k++) {
+                src = &bc->unk58[(rand8() * cnt) >> 8];
+                if (src->unk2C > 0.0f) {
+                    dst = &bc->unk58[(rand8() * cnt) >> 8];
+                    if (dst->unk2C <= 0.0f) {
+                        dst->unk0C = src->unk0C;
+                        dst->unk10 = src->unk10;
+                        dst->unk14 = src->unk14;
+                        dst->unk08 = 1.0f;
+                    }
+                }
+            }
+        }
+        for (i = 0; i < cnt; i++, p++) {
+            if (p->unk08 > 0.0f) {
+                p->r = r;
+                p->g = g;
+                p->b = b;
+                if (p->unk2C > 0.0f) {
+                    a = bc->unk02 * p->unk04;
+                    if (a > 90.0f) {
+                        a = 90.0f;
+                    }
+                    p->unk0C = sindf(a) * p->unk24;
+                    p->unk10 = sindf(a) * p->unk28;
+                    p->unk14 = 0.0f;
+                    p->unk08 = ((bc->unk02 + i) & 1) * 0.5f + 1.0f;
+                } else {
+                    p->unk10 -= 10.0f;
+                    p->unk08 -= 0.04f;
+                }
+            } else {
+                p->unk08 = 0.0f;
+            }
+        }
+    } else {
+        i = 0;
+        n = 0;
+        for (; i < cnt; i++, p++) {
+            if (p->unk08 > 0.0f) {
+                p->r = r;
+                p->g = g;
+                p->b = b;
+                if (p->unk2C > 0.0f) {
+                    if (p->unk18 <= 0.0f) {
+                        p->unk10 -= p->unk04 * 5.0f;
+                        p->unk08 -= 0.02f;
+                        if (p->unk08 < 0.0f) {
+                            p->unk08 = 0.0f;
+                        }
+                    } else {
+                        p->unk18 -= 1.0f;
+                        p->unk08 = ((bc->unk02 + i) & 1) * 0.5f + 1.0f;
+                    }
+                } else {
+                    p->unk10 -= 10.0f;
+                    p->unk08 -= 0.04f;
+                }
+            } else {
+                p->unk08 = 0.0f;
+                n++;
+            }
+        }
+        if (n >= i) {
+            bc->unk04 |= 2;
+            return;
+        }
+    }
+    bc->unk02++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F9D4_staff);
 
