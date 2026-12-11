@@ -655,7 +655,39 @@ void func_801078BC_filesel(s32 arg0, s16 arg1) {
     func_8005BE30_main(D_80114158_filesel[arg0].unk_00, (s32)arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_801078F4_filesel);
+typedef struct FileselDebugCam {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ Vec at;
+    /* 0x20 */ Vec up;
+} FileselDebugCam;
+
+u16 func_801078F4_filesel(s32 arg0) {
+    char buf[256];
+    FileselDebugCam *cam;
+
+    HuPrcSleep(3);
+    while (TRUE) {
+        if (D_800D5558_main[0] & 0xD010) {
+            sprintf(buf, "\n%d\n", arg0);
+            break;
+        }
+        if (D_800D5558_main[0] & 0x2000) {
+            cam = *(FileselDebugCam **)((u8 *)HmfModelData[gCameraList->unk4].hmf + 0xBC);
+            sprintf(buf, "POS:%4.2f,%4.2f,%4.2f", cam->pos.x, cam->pos.y, cam->pos.z);
+            print8(16, 180, buf);
+            sprintf(buf, "A T:%4.2f,%4.2f,%4.2f", cam->at.x, cam->at.y, cam->at.z);
+            print8(16, 190, buf);
+            sprintf(buf, "U P:%4.2f,%4.2f,%4.2f", cam->up.x, cam->up.y, cam->up.z);
+            print8(16, 200, buf);
+        } else {
+            sprintf(buf, "%d", arg0);
+            print8(16, 220, buf);
+        }
+        HuPrcVSleep();
+    }
+    return D_800D5558_main[0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80107AA8_filesel);
 
