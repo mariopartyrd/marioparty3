@@ -544,7 +544,31 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108A78_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108CF0_popgun_pickoff);
+extern s16 D_8010CC00_popgun_pickoff[16];
+
+s16 func_80108CF0_popgun_pickoff(s16 id, s16 x, s16 y, f32 scale) {
+    s16 grp;
+    s32 i;
+
+    if (id == -1) {
+        return -1;
+    }
+    for (i = 0; i < 16; i++) {
+        if (D_8010CC00_popgun_pickoff[i] == 0) {
+            break;
+        }
+    }
+    if (i >= 16) {
+        return -1;
+    }
+    D_8010CC00_popgun_pickoff[i] = 1;
+    func_80055024_main(grp, i, id, 0);
+    func_800550F4_main(grp, i, 2);
+    func_80054904_main(grp, i, x, y);
+    func_800552DC_main(grp, i, scale);
+    HuSprAttrReset(grp, i, 0x8000);
+    return i;
+}
 
 u32 func_80108E1C_popgun_pickoff(void) {
     u32 temp_v0;
