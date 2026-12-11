@@ -274,7 +274,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80108
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010841C_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80108588_hide_and_sneak);
+s32 func_80108588_hide_and_sneak(omObjData *obj) {
+    HideSneakPlayerState *state = &D_8010C788_hide_and_sneak[obj->work[1]];
+
+    switch ((s8)state->unk1) {
+        case 0:
+            if (obj->trans.x < 150.0f) {
+                obj->trans.x += 24.0f;
+                obj->rot.y = 90.0f;
+            } else {
+                obj->trans.x = 150.0f;
+                state->unk1++;
+            }
+            break;
+        case 1:
+            if (obj->trans.z < -575.0f) {
+                obj->trans.z += 24.0f;
+                obj->rot.y = 0.0f;
+            } else {
+                obj->trans.z = -575.0f;
+                return 1;
+            }
+            break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80108670_hide_and_sneak);
 
