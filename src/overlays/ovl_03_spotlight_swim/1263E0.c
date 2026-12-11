@@ -77,6 +77,15 @@ typedef struct SpotlightSwimObjSlot84 {
 } SpotlightSwimObjSlot84; // sizeof 0x84
 extern SpotlightSwimObjSlot84 D_8010D924_spotlight_swim[];
 
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern const s16 D_8010D2E0_spotlight_swim[];
+void func_8010C900_spotlight_swim(omObjData *obj);
+void func_8010C588_spotlight_swim(omObjData *obj);
+void func_8010CA08_spotlight_swim(void);
+void func_80105A3C_spotlight_swim(void);
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -371,6 +380,28 @@ void func_8010CA00_spotlight_swim(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010CA08_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010CB78_spotlight_swim);
+void func_8010CB78_spotlight_swim(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x32);
+    omInitObjMan(0x32, 0);
+    func_8004A208_main();
+    func_8010CA08_spotlight_swim();
+    HmfLightMaxSet(1);
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, 0.0f, 90.0f, 560.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, 0.0f, 90.0f, 560.0f);
+    HmfLightColorSet(2, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(2, 0.0f, 90.0f, 560.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(D_8010D2E0_spotlight_swim, 0);
+    func_80045010_main(D_8010D2E0_spotlight_swim, 1);
+    omAddObj(0x5DC, 0, 0, -1, func_8010C900_spotlight_swim);
+    omAddObj(0x5DC, 0, 0, -1, func_8010C588_spotlight_swim);
+    func_80105A3C_spotlight_swim();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", D_8010D2E0_spotlight_swim);
