@@ -779,7 +779,19 @@ void func_801073A4_mstory2(omObjData *obj, f32 height, s32 time) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80107540_mstory2);
+void func_80107540_mstory2(omObjData *obj, f32 speed, s16 frames) {
+    f32 dx;
+    f32 dz;
+    f32 i;
+
+    dx = speed * sindf(HmfModelData[obj->model[1]].rot.y);
+    dz = speed * cosdf(HmfModelData[obj->model[1]].rot.y);
+    for (i = 0.0f; i < frames; i += 1.0f) {
+        HmfModelData[obj->model[2]].pos.x = HmfModelData[obj->model[1]].pos.x -= dx;
+        HmfModelData[obj->model[2]].pos.z = HmfModelData[obj->model[1]].pos.z -= dz;
+        HuPrcVSleep();
+    }
+}
 
 void func_801076DC_mstory2(omObjData *arg0, omObjData *arg1) {
     s16 models[2];
