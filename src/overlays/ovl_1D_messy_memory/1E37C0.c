@@ -1587,7 +1587,31 @@ void func_8010C478_messy_memory(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010D55C_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010D910_messy_memory);
+void func_8010D55C_messy_memory(omObjData *);
+
+void func_8010D910_messy_memory(void) {
+    omObjData *obj;
+    MessyMemoryObjSlot *p;
+    s16 i;
+    s16 j;
+    s16 k;
+    s32 row;
+
+    for (j = 0; j < 5; j++) {
+        for (i = 0; i < 10; i++) {
+            row = j * 10 + 8;
+            p = &D_80111700_messy_memory[i + row];
+            obj = omAddObj(300, 0, 0, -1, func_8010D55C_messy_memory);
+            for (k = 0; k < 10; k++) {
+                if ((s16)(i % 10) == k) {
+                    obj->work[0] = i;
+                }
+            }
+            p->obj = obj;
+            obj->work[1] = j;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010DA64_messy_memory);
 
