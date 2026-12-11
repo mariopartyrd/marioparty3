@@ -50,7 +50,28 @@ extern BoardResultSprites *D_801099A8_boardresult2;
 extern BoardResultSprites *D_801099B0_boardresult2[4];
 extern BoardResultSprites *D_801099C4_boardresult2;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801059A0_boardresult2);
+void func_8010976C_boardresult2(void);
+void func_80109714_boardresult2(void);
+void func_801096F0_boardresult2(omObjData *);
+s32 func_800EFE20_name_81(f32);
+void func_80108E1C_boardresult2(void);
+extern s32 D_801099F8_boardresult2[16];
+
+void func_801059A0_boardresult2(void) {
+    u32 i;
+
+    omInitObjMan(80, 80);
+    func_8010976C_boardresult2();
+    func_80109714_boardresult2();
+    func_8005A6B0_main();
+    omAddPrcObj(func_80108E1C_boardresult2, 0x300, 0x4000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_801096F0_boardresult2);
+    for (i = 0; i < 16; i++) {
+        do {
+            D_801099F8_boardresult2[i] = func_800EFE20_name_81(7.0f);
+        } while (i != 0 && D_801099F8_boardresult2[i - 1] == D_801099F8_boardresult2[i]);
+    }
+}
 
 s16 func_80105A8C_boardresult2(s16 model, s32 dataNum, char *name) {
     void *data = DataRead(dataNum);
