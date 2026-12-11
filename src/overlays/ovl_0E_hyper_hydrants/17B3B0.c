@@ -28,7 +28,75 @@ void func_8010B38C_hyper_hydrants(void);
 
 void func_8004AE00_main(s16, s16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801059A0_hyper_hydrants);
+extern s16 D_800EBE28_minigame;
+extern u8 D_800EBEB0_minigame[];
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+extern MinigameSetupInfo D_8010BF60_hyper_hydrants;
+extern omObjData *D_8010BFE8_hyper_hydrants[2][5];
+extern s8 D_8010C010_hyper_hydrants;
+void func_80021BE0_main(void *, s32);
+void func_800E1804_minigame(void);
+void func_800E5EA0_minigame(void *);
+void func_80105FC8_hyper_hydrants(void);
+void func_80105CB4_hyper_hydrants(MinigameSetupInfo *);
+void func_80105D44_hyper_hydrants(void);
+void func_801060F8_hyper_hydrants(void);
+void func_80106238_hyper_hydrants(omObjData *);
+void func_801078B8_hyper_hydrants(omObjData *);
+void func_80108F34_hyper_hydrants(omObjData *);
+void func_80109588_hyper_hydrants(omObjData *);
+void func_8010A68C_hyper_hydrants(omObjData *);
+void func_8010AE08_hyper_hydrants(omObjData *);
+void func_8010B658_hyper_hydrants(omObjData *);
+
+void func_801059A0_hyper_hydrants(void) {
+    omObjData *obj;
+    s32 i;
+    s32 j;
+
+    Hu3DAnimInit(32);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(0x40);
+    omInitObjMan(32, 0);
+    func_8004A208_main();
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_800E1804_minigame();
+    func_80105FC8_hyper_hydrants();
+    func_80105CB4_hyper_hydrants(&D_8010BF60_hyper_hydrants);
+    func_800E5EA0_minigame(&D_8010BF60_hyper_hydrants);
+    HmfLightColorSet(1, 0x40, 0x40, 0x40);
+    HmfLightDirSet(1, 0.0f, 0.0f, 100.0f);
+    obj = omAddObj(0x7FDA, 0, 0, -1, (void (*)(omObjData *))func_80105D44_hyper_hydrants);
+    omSetStatBit(obj, 0xA0);
+    ((void (*)(omObjData *))func_80105D44_hyper_hydrants)(obj);
+    omSetStatBit(omAddObj(0, 0, 0, -1, (void (*)(omObjData *))func_801060F8_hyper_hydrants), 0xA0);
+    for (j = 0; j < 2; j++) {
+        (&D_8010BFE0_hyper_hydrants)[j] = omAddObj(0, 2, 0, -1, func_80108F34_hyper_hydrants);
+    }
+    i = 0;
+    D_8010C010_hyper_hydrants = (rand8() & 0xFF) * 3 >> 8;
+    for (; i < 2; i++) {
+        for (j = 0; j < 5; j++) {
+            D_8010BFE8_hyper_hydrants[i][j] = omAddObj(0, 3, 0, -1, func_80109588_hyper_hydrants);
+        }
+    }
+    for (j = 0; j < 2; j++) {
+        omAddObj(1, 10, 0, -1, func_801078B8_hyper_hydrants);
+    }
+    omAddObj(1, 0, 0, -1, func_8010AE08_hyper_hydrants);
+    for (j = 0; j < 4; j++) {
+        D_800EC598_minigame[(u16)D_800EC280_minigame++] = omAddObj(2, 3, 5, -1, func_80106238_hyper_hydrants);
+    }
+    for (j = 0; j < 2; j++) {
+        omAddObj(3, 6, 0, -1, func_8010A68C_hyper_hydrants);
+    }
+    omAddObj(3, 0, 0, -1, func_8010B658_hyper_hydrants);
+    WipeCreateIn(0xFF, 16);
+}
 
 void func_80105CB4_hyper_hydrants(MinigameSetupInfo *info) {
     s32 i;
