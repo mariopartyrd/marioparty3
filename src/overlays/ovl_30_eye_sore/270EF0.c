@@ -150,7 +150,35 @@ void func_80105DA0_eye_sore(omObjData *obj, u16 motion, s16 start, s16 end, s16 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80105E0C_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80105F40_eye_sore);
+s32 func_80105F40_eye_sore(omObjData *obj, f32 target) {
+    f32 cur = obj->rot.y;
+    f32 diff = target - cur;
+
+    if (diff < 0.0f) {
+        diff = 0.0f - diff;
+    }
+    if (diff < 10.0f) {
+        obj->rot.y = target;
+        return 0;
+    }
+    if (cur < target) {
+        if (diff > 180.0f) {
+            obj->rot.y = func_801059BC_eye_sore(obj->rot.y, -10.0f);
+        } else {
+            obj->rot.y = func_801059BC_eye_sore(obj->rot.y, 10.0f);
+        }
+        return 1;
+    }
+    if (target < cur) {
+        if (diff > 180.0f) {
+            obj->rot.y = func_801059BC_eye_sore(obj->rot.y, 10.0f);
+        } else {
+            obj->rot.y = func_801059BC_eye_sore(obj->rot.y, -10.0f);
+        }
+        return 1;
+    }
+    return 0;
+}
 
 void func_80106054_eye_sore(void) {
 }
