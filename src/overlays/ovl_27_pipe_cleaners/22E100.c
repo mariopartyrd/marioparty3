@@ -128,6 +128,9 @@ typedef struct PipeCleanersPipe {
 
 extern s32 D_8010A034_pipe_cleaners;
 
+extern void *D_8010A2B0_pipe_cleaners[][3];
+extern s16 D_8010A2E0_pipe_cleaners[];
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -439,7 +442,19 @@ void func_801096C0_pipe_cleaners(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80109784_pipe_cleaners);
+void func_80109784_pipe_cleaners(omObjData *obj) {
+    u8 i;
+    u8 j;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            DataClose(D_8010A2B0_pipe_cleaners[i][j]);
+        }
+        func_80033354_main(D_8010A2E0_pipe_cleaners[i]);
+    }
+    osViBlack(0);
+    omOvlReturnEx(1);
+}
 
 void func_8010984C_pipe_cleaners(omObjData *obj) {
     if (WipeStatGet() == 0) {
