@@ -102,6 +102,16 @@ typedef struct ParasolInput5C {
 void func_80106788_parasol_plummet(omObjData *);
 s32 func_801076D4_parasol_plummet();
 
+typedef struct ParasolChute28 {
+    char pad0[0x10];
+    u8 unk10;
+    char pad11[3];
+    s32 flags;
+    char pad18[0xE];
+    s16 sfx;
+} ParasolChute28;
+s32 func_800E6E8C_minigame();
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -116,7 +126,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80106418_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80106788_parasol_plummet);
+void func_80106788_parasol_plummet(omObjData *obj) {
+    ParasolChute28 *work = obj->data;
+
+    if (!(work->flags & 0x20)) {
+        func_8001C5B4_main(obj->model[0], obj->motion[1]);
+        func_8001C814_main(obj->model[0], 2, 2);
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[8]].unk02, 0, 10, 2);
+        func_8001C258_main(obj->model[1], 4, 0);
+        work->unk10 = 1;
+        work->flags &= ~4;
+        if ((func_800E6E8C_minigame() & 0xFF) == 2) {
+            func_8004AC5C_main(0x3E1, work->sfx);
+        }
+    }
+}
 
 void func_8010687C_parasol_plummet(omObjData *obj) {
     ParasolWork5C *work = obj->data;
