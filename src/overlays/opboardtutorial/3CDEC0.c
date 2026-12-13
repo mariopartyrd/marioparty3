@@ -313,11 +313,149 @@ void func_801068E4_opboardtutorial(OpBoardTutWork *work) {
     func_8005BDFC_main(D_80107768_opboardtutorial, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80106990_opboardtutorial);
+#include "../ovl_80_shared_board/EE660.h"
+#include "../ovl_80_shared_board/101840.h"
+#include "../ovl_80_shared_board/106A50.h"
+#include "../ovl_80_shared_board/ECA50.h"
+#include "../ovl_80_shared_board/F5B90.h"
+extern s32 D_80100D90_shared_board;
+extern Object *D_80107764_opboardtutorial;
+extern s16 D_80107770_opboardtutorial[7];
+void *func_800E210C_minigame(s32, s32, s32);
+void func_800DCD64_shared_board(s32, s32);
+void func_80106254_opboardtutorial(void);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", D_80107740_opboardtutorial);
+void func_80106990_opboardtutorial(void) {
+    s32 val[4];
+    s32 cnt[4];
+    s32 order[4];
+    u8 mot[4] = { 3, 6, 5, 0 };
+    void *win;
+    s32 i;
+    s32 n;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", D_80107744_opboardtutorial);
+    func_800DB5DC_shared_board();
+    func_800DB56C_shared_board();
+    for (i = 0; i < 4; i++) {
+        if (i != 0) {
+            D_80100D90_shared_board = 0;
+        }
+        func_800DC128_shared_board(i);
+        func_800DB6A8_shared_board(i);
+    }
+    func_800DCCE0_shared_board();
+    HuPrcSleep(20);
+    func_8005B43C_main(D_80107768_opboardtutorial, 0x1601, -1, -1);
+    func_80060C14_main(D_80107768_opboardtutorial, 1);
+    func_800EE614_shared_board(D_80107768_opboardtutorial);
+    func_80060EA8_main(D_80107768_opboardtutorial, 1);
+    win = func_800E210C_minigame(2, 0xBE, 1);
+    for (i = 0; i < 4; i++) {
+        switch (i) {
+            case 0:
+                n = (rand8() & 3) + 2;
+                break;
+            case 1:
+                n = (rand8() & 3) + 6;
+                break;
+            case 2:
+                n = 10;
+                break;
+            case 3:
+                n = 1;
+                break;
+            default:
+                n = 5;
+                break;
+        }
+        func_800DCD64_shared_board(i, n);
+    }
+    for (i = 0; i < 4; i++) {
+        val[i] = 1;
+        cnt[i] = 0;
+    }
+    HuPrcSleep(20);
+    while (1) {
+        for (i = 0; i < 4; i++) {
+            if (val[i] == 1) {
+                val[i] = 2;
+                MBMotionSet(D_80107788_opboardtutorial[i]->player_obj, 2, 0);
+                func_800EE884_shared_board(D_80107788_opboardtutorial[i]->player_obj, -1, 2);
+            } else if (val[i] == 2) {
+                if (++cnt[i] == 5) {
+                    func_800DCBCC_shared_board(i);
+                    val[i] = 0;
+                }
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            if (val[i] != 0) {
+                break;
+            }
+        }
+        if (i == 4) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    MBHelpWinKill(win);
+    HuPrcSleep(20);
+    for (i = 0; i < 4; i++) {
+        val[i] = func_800DCD9C_shared_board(i);
+        order[i] = i;
+    }
+    for (i = 0; i < 4; i++) {
+        for (n = i; n < 4; n++) {
+            if (val[i] < val[n]) {
+                s32 tmp = val[i];
+                val[i] = val[n];
+                val[n] = tmp;
+                tmp = order[i];
+                order[i] = order[n];
+                order[n] = tmp;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        GwPlayer[order[i]].turn = i;
+        func_800DBE6C_shared_board(i);
+    }
+    func_80106254_opboardtutorial();
+    func_800F453C_shared_board();
+    D_801075C0_opboardtutorial = 1;
+    for (i = 0; i < 4; i++) {
+        MBStatusDispSideSet(i, 1);
+    }
+    HuPrcSleep(5);
+    func_8005C060_main(D_80107768_opboardtutorial, 4, 0, 0xFF, 0xFF);
+    func_8005B43C_main(D_80107768_opboardtutorial, 0x1602, -1, -1);
+    func_80060C14_main(D_80107768_opboardtutorial, 1);
+    func_800EE614_shared_board(D_80107768_opboardtutorial);
+    for (i = 0; i < 4; i++) {
+        s32 mes[4] = { 0x1603, 0x1604, 0x1605, 0x1606 };
+
+        func_801060B4_opboardtutorial(D_80107764_opboardtutorial->omObj1->model[0], D_80107770_opboardtutorial[mot[i]]);
+        func_8005B43C_main(D_80107768_opboardtutorial, mes[i], -1, -1);
+        if (i != 0) {
+            func_80060C14_main(D_80107768_opboardtutorial, 1);
+        }
+        func_800EE614_shared_board(D_80107768_opboardtutorial);
+        func_80060EA8_main(D_80107768_opboardtutorial, 1);
+        func_8004ACE0_main(0x274, i);
+        func_800EE94C_shared_board(D_80107788_opboardtutorial[i]->player_obj, 3, 0);
+        func_800EE884_shared_board(D_80107788_opboardtutorial[i]->player_obj, -1, 2);
+        func_800DBEC0_shared_board(order[i]);
+        if (i == 2) {
+            func_801068E4_opboardtutorial((OpBoardTutWork *)D_80107764_opboardtutorial);
+        }
+        MBStatusDispMoveSet(i + 10);
+        while (func_800F5278_shared_board()) {
+            HuPrcVSleep();
+        }
+        HuPrcSleep(20);
+    }
+    func_801060B4_opboardtutorial(D_80107764_opboardtutorial->omObj1->model[0], D_80107770_opboardtutorial[0]);
+}
 
 void MBBackLoad(s32);
 extern Object *D_80107764_opboardtutorial;
