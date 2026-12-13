@@ -64,7 +64,80 @@ void func_8010986C_inst(omObjData *);
 s8 func_8010B10C_inst(void);
 void func_801079CC_inst(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E1510", func_80108350_inst);
+typedef struct InstObjProc {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(omObjData *);
+} InstObjProc;
+
+typedef struct InstMotionLink {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk02[0xA];
+} InstMotionLink; // sizeof 0xC
+
+extern InstMotionLink *D_800D1714_main;
+extern s32 D_8010DC20_inst[2];
+extern s16 D_8010DC22_inst; // low half of D_8010DC20_inst[0]
+extern s16 D_8010DC28_inst;
+extern InstObjProc D_8010DDE0_inst;
+s32 func_800329B4_main(void *);
+void func_80108A18_inst(s16 model, s16 link, s16 anim);
+void func_8010872C_inst(omObjData *obj);
+void func_80108A10_inst(void);
+
+void func_80108350_inst(void) {
+    omObjData *obj;
+    void *data;
+
+    obj = omAddObj(0x19, 5, 5, -1, NULL);
+    D_8010DDE0_inst.obj = obj;
+    obj->model[0] = func_8000B108_main(0xA0075, 0x16A9);
+    func_8000B460_main(obj, 0, 0xA0076);
+    func_8000B460_main(obj, 1, 0xA0077);
+    func_8000B460_main(obj, 2, 0xA0078);
+    func_8000B460_main(obj, 3, 0xA0079);
+    func_8001C5B4_main(obj->model[0], obj->motion[1]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    data = DataRead(0xA007E);
+    D_8010DC20_inst[0] = (s16)HmfAnimCreate(HmfModelData[obj->model[0]].hmf, data, 0, "c204n_0_DEF");
+    HuMemMemoryFreePerm(data);
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    func_80032FC0_main(D_8010DC22_inst, 1, 0);
+    func_80032FF8_main(D_8010DC22_inst, 0);
+    D_8010DC28_inst = func_80032694_main(HmfModelData[obj->model[0]].hmf, D_8010DC22_inst, 0, "c204n_0_DEF");
+    D_8010DC20_inst[0] = D_800D1714_main[D_8010DC20_inst[0]].unk_00;
+    data = DataRead(0xA007F);
+    D_8010DC20_inst[1] = (s16)func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    func_80108A18_inst(obj->model[0], D_8010DC28_inst, D_8010DC22_inst);
+    obj->trans.x = -86.0f;
+    obj->trans.y = -148.0f;
+    obj->trans.z = 253.0f;
+    obj->rot.x = -20.0f;
+    obj->rot.y = 15.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 0.5f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->scale.x = obj->scale.y = obj->scale.z = 0.4f;
+    Hu3DModelScaleSet(obj->model[0], 0.4f, 0.4f, 0.4f);
+    func_8001C258_main(obj->model[0], 4, 4);
+    if (D_8010D408_inst == 1) {
+        func_8001C5B4_main(obj->model[0], obj->motion[3]);
+        func_8001C814_main(obj->model[0], 2, 2);
+        func_8001C258_main(obj->model[0], 4, 0);
+        obj->trans.x = -86.0f;
+        obj->trans.y = 52.0f;
+        obj->trans.z = 253.0f;
+        obj->rot.x = -20.0f;
+        obj->rot.y = 15.0f;
+        D_8010DDE0_inst.func = (void (*)(omObjData *))func_80108A10_inst;
+    } else {
+        D_8010DDE0_inst.func = func_8010872C_inst;
+    }
+    while (TRUE) {
+        D_8010DDE0_inst.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E1510", func_8010872C_inst);
 
@@ -116,11 +189,6 @@ void func_80108A10_inst(void) {
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E1510", func_80108A18_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E1510", func_80108AF0_inst);
-
-typedef struct InstObjProc {
-    /* 0x00 */ omObjData *obj;
-    /* 0x04 */ void (*func)(omObjData *);
-} InstObjProc;
 
 extern InstObjProc D_8010DDE8_inst;
 extern s32 D_8010DC30_inst;
