@@ -2001,7 +2001,27 @@ void func_8010C4B8_mstory5(void) {
 void func_8010C69C_mstory5(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010C6A4_mstory5);
+void func_8010C6A4_mstory5(omObjData *obj) {
+    s16 model = obj->model[1];
+    Vec pos;
+
+    pos.x = HmfModelData[model].pos.x;
+    pos.y = HmfModelData[model].pos.y;
+    pos.z = HmfModelData[model].pos.z;
+    func_8001C258_main(model, 4, 0);
+    func_8001C258_main(obj->model[2], 4, 0);
+    func_8001C624_main(model, HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_80106FC8_mstory5(obj, 100.0f, pos.y, pos.z, 30);
+    func_8001C624_main(model, HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    func_80107228_mstory5(obj, 0.0f, 210.0f, 0.0f, 10);
+    while (!(D_801151F0_mstory5[0].flags & 1)) {
+        HuPrcVSleep();
+    }
+    while (TRUE) {
+        func_8001C624_main(model, HmfModelData[obj->motion[2]].unk02, 0, 10, 2);
+        func_80107254_mstory5(model);
+    }
+}
 
 extern struct {
     omObjData *obj;
