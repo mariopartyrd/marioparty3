@@ -1357,7 +1357,19 @@ const f64 D_8011A618_mgmode = 255.0;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80111380_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80111B08_mgmode);
+extern u8 D_80119430_mgmode[];
+
+s32 func_80111B08_mgmode(void) {
+    s16 i;
+
+    func_80110420_mgmode(D_800CE298_main[2]);
+    for (i = 0; i < D_8011B434_mgmode; i++) {
+        if (D_800D03FC[D_8011B430_mgmode[i] + 1] + 1 >= D_80119430_mgmode[(&omobjlast)[4]]) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_80111BB0_mgmode(void) {
     s16 i;
