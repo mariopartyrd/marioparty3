@@ -21,6 +21,8 @@ extern MarioPuzzleCell D_801102E0_marios_puzzle_party[][6][40];
 
 extern s32 D_801160E8_marios_puzzle_party;
 
+extern s32 D_801161B8_marios_puzzle_party[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801059A0_marios_puzzle_party);
 
 void func_80105C98_marios_puzzle_party(void) {
@@ -162,7 +164,24 @@ void func_8010D46C_marios_puzzle_party(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010D490_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010D8E8_marios_puzzle_party);
+void func_8010D8E8_marios_puzzle_party(void) {
+    s32 index = HuPrcCurrentGet()->user_data;
+    f32 angle = 0.0f;
+
+    while (TRUE) {
+        angle += 90.0f;
+        if (angle > 1080.0f) {
+            break;
+        }
+        D_801161B8_marios_puzzle_party[index] = 2.0f * sindf(angle);
+        HuPrcVSleep();
+    }
+    D_801161B8_marios_puzzle_party[index] = 0;
+    omDelPrcObj(NULL);
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010D9AC_marios_puzzle_party);
 
