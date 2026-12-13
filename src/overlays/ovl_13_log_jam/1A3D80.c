@@ -73,7 +73,15 @@ typedef struct LogJamEntry78 {
         /* 0x36 */ char unk02[0x1C];
         /* 0x52 */ s16 timer;
     } unk34;
-    /* 0x54 */ char unk54[0x20];
+    /* 0x54 */ struct {
+        /* 0x54 */ f32 vel;
+        /* 0x58 */ f32 amp;
+        /* 0x5C */ f32 decay;
+        /* 0x60 */ f32 angle;
+        /* 0x64 */ f32 speed;
+        /* 0x68 */ f32 base;
+        /* 0x6C */ char unk18[8];
+    } unk54;
     /* 0x74 */ void (*unk74)(struct LogJamEntry78 *);
 } LogJamEntry78; // sizeof 0x78
 extern LogJamEntry78 *D_8010E5C4_log_jam;
@@ -628,7 +636,7 @@ void func_80108D50_log_jam(void) {
         entry->scale.x = entry->scale.y = entry->scale.z = 0.0f;
         entry->unk28.x = entry->unk28.y = entry->unk28.z = 0.0f;
         memset(&entry->unk34, 0, sizeof(entry->unk34));
-        memset(entry->unk54, 0, sizeof(entry->unk54));
+        memset(&entry->unk54, 0, sizeof(entry->unk54));
         entry->unk74 = 0;
     }
     D_8010E5C0_log_jam = omAddObj(0x18, 0, 0, -1, func_80108E54_log_jam);
@@ -780,7 +788,7 @@ void func_8010925C_log_jam(s16 index) {
             entry->scale.x = entry->scale.y = entry->scale.z = 0.0f;
             entry->unk28.x = entry->unk28.y = entry->unk28.z = 0.0f;
             memset(&entry->unk34, 0, sizeof(entry->unk34));
-            memset(entry->unk54, 0, sizeof(entry->unk54));
+            memset(&entry->unk54, 0, sizeof(entry->unk54));
             entry->unk74 = 0;
         }
     }
@@ -838,7 +846,64 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E2C0_log
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E2CC_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801094E4_log_jam);
+void func_801094E4_log_jam(LogJamEntry78 *entry) {
+    Vec pos = D_8010E2C0_log_jam;
+    Vec scale = D_8010E2CC_log_jam;
+    f32 amp;
+
+    switch (entry->unk34.timer) {
+        case 0:
+            if (entry->unk34.side == 0) {
+                entry->unk28.x = ((f32)(u8)(rand8() % 100) * 0.01 * 0.02 + 0.03f) * 100.0;
+                entry->unk54.vel = -((f32)(u8)(rand8() % 100) * 0.01 * 0.75 + 4.0);
+                entry->unk54.base = -90.0f;
+            } else {
+                entry->unk28.x = -(((f32)(u8)(rand8() % 100) * 0.01 * 0.02 + 0.03f) * 100.0);
+                entry->unk54.vel = (f32)(u8)(rand8() % 100) * 0.01 * 0.75 + 4.0;
+                entry->unk54.base = 90.0f;
+            }
+            entry->unk28.y = (f32)(u8)(rand8() % 100) * 0.01 * 2.0 + 0.11f * 100.0;
+            entry->unk28.z = (f32)(u8)(rand8() % 100) * 0.01 * (0.0125f * 100.0) + 0.00625f * 100.0;
+            entry->unk34.timer++;
+            break;
+        case 1:
+            entry->scale.z += entry->unk54.vel;
+            entry->unk28.y -= 1.6333001f;
+            if (entry->pos.y <= 0.0f) {
+                entry->pos.y = 0.0f;
+                entry->unk28.x = entry->unk28.y = entry->unk28.z = 0.0f;
+                entry->unk54.amp = 20.0f;
+                entry->unk54.decay = 1.0f;
+                entry->unk54.angle = 0.0f;
+                entry->unk54.speed = 55.0f;
+                entry->unk34.timer++;
+                pos.x = entry->pos.x;
+                pos.y = entry->pos.y;
+                pos.z = entry->pos.z;
+                func_8010A9D4_log_jam(&pos, NULL, &scale, 1.0f, (RGBA *)&D_8010DF48_log_jam);
+            }
+            break;
+        case 2:
+            entry->unk54.angle += entry->unk54.speed;
+            if (entry->unk54.angle >= 360.0f) {
+                entry->unk54.angle -= 360.0f;
+            }
+            amp = entry->unk54.amp - entry->unk54.decay;
+            if (amp > 0.0f) {
+                entry->unk54.amp = amp;
+            } else {
+                entry->unk54.amp = 0.0f;
+            }
+            entry->scale.z = sindf(entry->unk54.angle) * entry->unk54.amp + entry->unk54.base;
+            if (entry->unk0C == 0) {
+                entry->unk0C = 1;
+            }
+            break;
+    }
+    entry->pos.x += entry->unk28.x;
+    entry->pos.y += entry->unk28.y;
+    entry->pos.z += entry->unk28.z;
+}
 
 void func_80109A00_log_jam(void) {
     s32 i;
