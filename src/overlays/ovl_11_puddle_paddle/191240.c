@@ -1363,8 +1363,6 @@ void func_8010F4E8_puddle_paddle(PuddleTrail *trail, s32 length, f32 arg2, s16 a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F580_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F80C_puddle_paddle);
-
 typedef struct PuddleCollider {
     /* 0x00 */ s32 flags;
     /* 0x04 */ char unk04[0x8C];
@@ -1381,6 +1379,59 @@ typedef struct PuddleMover {
     /* 0x18 */ Vec vel;
     /* 0x24 */ f32 radius;
 } PuddleMover;
+
+s32 func_8010F80C_puddle_paddle(PuddleCollider *col, PuddleMover *m) {
+    f32 range[2];
+    Vec pos;
+    Vec vel;
+    Vec next;
+    Vec diff;
+    f32 half;
+    f32 dist;
+
+    pos.x = m->pos.x;
+    pos.y = m->pos.y;
+    pos.z = m->pos.z;
+    vel.x = m->vel.x;
+    vel.y = m->vel.y;
+    vel.z = m->vel.z;
+    next.x = pos.x + vel.x;
+    next.y = pos.y + vel.y;
+    next.z = pos.z + vel.z;
+    half = m->radius * 0.5f;
+    range[0] = col->pos.y - half;
+    range[1] = col->pos.y + col->height + half;
+    if (!(next.y < range[0])) {
+        if (range[1] < next.y) {
+            return 0;
+        }
+        diff.x = col->pos.x - next.x;
+        diff.z = col->pos.z - next.z;
+        dist = HuSqrtf(diff.x * diff.x + diff.z * diff.z);
+        if (!(dist <= m->radius + col->radius)) {
+            return 0;
+        }
+        if (col->flags & 0x10) {
+            return 1;
+        }
+        if (dist != 0.0f) {
+            diff.x /= dist;
+            diff.x = (m->radius + col->radius) * diff.x;
+            diff.z /= dist;
+            diff.z = (m->radius + col->radius) * diff.z;
+        }
+        next.x = col->pos.x - diff.x;
+        next.z = col->pos.z - diff.z;
+    } else {
+        return 0;
+    }
+    vel.x = next.x - pos.x;
+    vel.z = next.z - pos.z;
+    m->vel.x = vel.x;
+    m->vel.y = vel.y;
+    m->vel.z = vel.z;
+    return 1;
+}
 
 s32 func_8010F9FC_puddle_paddle(PuddleCollider *col, PuddleMover *m) {
     Vec pos;
