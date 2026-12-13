@@ -796,7 +796,37 @@ u16 func_80107954_modesel(s32 arg0) {
     return D_800D5558_main[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80107B08_modesel);
+void func_80107B08_modesel(void) {
+    s16 i;
+    s16 n;
+    s16 c;
+    s16 j;
+
+    for (i = 0; i < 4; i++) {
+        GwPlayer[i].pad = 0xFF;
+    }
+    for (i = 0, n = 0; i < 4; i++) {
+        if (CheckControllerRead(i) != 0) {
+            GwPlayer[n].pad = i;
+            n++;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].pad == 0xFF) {
+            for (c = 0; c < 4; c++) {
+                for (j = 0; j < 4; j++) {
+                    if (GwPlayer[j].pad == c) {
+                        break;
+                    }
+                }
+                if (j == 4) {
+                    break;
+                }
+            }
+            GwPlayer[i].pad = c;
+        }
+    }
+}
 
 void func_80107CB0_modesel(void) {
     func_80105C50_modesel();
