@@ -209,7 +209,74 @@ void func_80105D94_hide_and_sneak(f32 x0, f32 z0, f32 x1, f32 z1) {
     osSyncPrintf("Rot  = %f\n", 360.0f - rot);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80105EC4_hide_and_sneak);
+extern u16 D_800D5558_main[];
+void func_80105EC4_hide_and_sneak(s32 arg0) {
+    s16 conNo = arg0;
+    s16 i;
+
+    if ((u16)arg0 >= 4) {
+        osSyncPrintf("\n ConNo False! \n");
+        return;
+    }
+    if (D_800CDA7C_main[conNo] & 0x400) {
+        for (i = 0; i < 2; i++) {
+            CRotM[i].x = func_801059BC_hide_and_sneak(CRotM[i].x, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[GwPlayer[0].pad] & 0x800) {
+        for (i = 0; i < 2; i++) {
+            CRotM[i].x = func_801059BC_hide_and_sneak(CRotM[i].x, -1.0f);
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 0x200) {
+        for (i = 0; i < 2; i++) {
+            CRotM[i].y = func_801059BC_hide_and_sneak(CRotM[i].y, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 0x100) {
+        for (i = 0; i < 2; i++) {
+            CRotM[i].y = func_801059BC_hide_and_sneak(CRotM[i].y, -1.0f);
+        }
+    }
+    if ((u16)D_800CDA7C_main[conNo] & 0x8000) {
+        for (i = 0; i < 2; i++) {
+            CZoomM[i] += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 0x4000) {
+        for (i = 0; i < 2; i++) {
+            CZoomM[i] -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 2) {
+        for (i = 0; i < 2; i++) {
+            CenterM[i].x -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 1) {
+        for (i = 0; i < 2; i++) {
+            CenterM[i].x += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 8) {
+        for (i = 0; i < 2; i++) {
+            CenterM[i].y += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 4) {
+        for (i = 0; i < 2; i++) {
+            CenterM[i].y -= 10.0f;
+        }
+    }
+    if (D_800D5558_main[conNo] & 0x2000) {
+        osSyncPrintf("\n");
+        for (i = 0; i < 2; i++) {
+            osSyncPrintf("CameraNo / %d   Zoom / %f\n", i, CZoomM[i]);
+            osSyncPrintf("Rot:   X / %f   Y / %f   Z / %f\n", CRotM[i].x, CRotM[i].y, CRotM[i].z);
+            osSyncPrintf("Center:   X / %f   Y / %f   Z / %f\n", CenterM[i].x, CenterM[i].y, CenterM[i].z);
+        }
+    }
+}
 
 s32 func_801064F4_hide_and_sneak(s32 arg0) {
     return (s32)(rand8() & 0xFF) % arg0;
