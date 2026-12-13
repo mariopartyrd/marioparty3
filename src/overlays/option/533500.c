@@ -411,7 +411,27 @@ void func_80105EB8_option(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80105F08_option);
+s32 func_80105FF8_option(Vec *, Vec *, Vec *);
+void func_80105F08_option(f32 fov) {
+    Vec pos;
+    Vec at;
+    Vec up;
+
+    D_801146F0_option.unk28 = fov;
+    if (D_801146F0_option.unk34 != -1) {
+        func_80105FF8_option(&pos, &at, &up);
+        HuVecCopy3F(&((Vec *)D_801146F0_option.unk04)[0], &pos);
+        HuVecCopy3F(&((Vec *)D_801146F0_option.unk04)[1], &at);
+        HuVecCopy3F(&((Vec *)D_801146F0_option.unk04)[2], &up);
+    }
+    if (D_801146F0_option.unk00 != 0) {
+        func_80105E40_option();
+    }
+    Hu3DCamSetPositionOrientation(0, &((Vec *)D_801146F0_option.unk04)[0], &((Vec *)D_801146F0_option.unk04)[1], &((Vec *)D_801146F0_option.unk04)[2]);
+    Hu3DCamUpdateMtx(0);
+    Hu3DCamSetPerspective(0, D_801146F0_option.unk28, D_801146F0_option.unk2C, D_801146F0_option.unk30);
+    D_801146F0_option.unk00 = (s32)omAddPrcObj(func_80105EB8_option, 0x5000, 0x2000, 0);
+}
 
 typedef struct OptionUpCam {
     char unk00[8];
