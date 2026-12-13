@@ -106,6 +106,14 @@ extern s16 D_8010C542_merry_go_chomp;
 extern f32 D_8010C544_merry_go_chomp;
 extern f32 D_8010C548_merry_go_chomp;
 
+typedef struct MotionCtl {
+    omObjData *obj;
+    s16 unk4;
+    s16 motion;
+} MotionCtl;
+void func_80045ED0_main(s32);
+extern s32 D_8010C140_merry_go_chomp[];
+
 void func_801059A0_merry_go_chomp(void) {
     func_8010C030_merry_go_chomp();
 }
@@ -281,7 +289,51 @@ void func_80106AB8_merry_go_chomp(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106AF4_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106B9C_merry_go_chomp);
+void func_80106B9C_merry_go_chomp(omObjData *obj, s8 motion) {
+    u32 index = obj->work[0];
+    s8 chr = GwPlayer[index].chr;
+    MotionCtl *ctl = (MotionCtl *)&D_8010C794_merry_go_chomp[index];
+    s16 attr;
+
+    if (ctl->motion != motion) {
+        switch (motion) {
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+                attr = 0;
+                break;
+            case 0:
+                attr = 2;
+                break;
+            case 1:
+                attr = 2;
+                break;
+            case 2:
+                attr = 2;
+                break;
+            case 3:
+                attr = 2;
+                break;
+            case 4:
+                attr = 2;
+                break;
+            case 5:
+                attr = 2;
+                break;
+            default:
+                attr = 2;
+                break;
+        }
+        func_8001C92C_main(obj->model[0], 1.0f);
+        func_80105DA0_merry_go_chomp(obj, motion, 0, 5, attr);
+        ctl->motion = motion;
+        if (motion == 9) {
+            func_80045ED0_main((D_8010C140_merry_go_chomp[chr] << 16) | 0x30);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106CC4_merry_go_chomp);
 
