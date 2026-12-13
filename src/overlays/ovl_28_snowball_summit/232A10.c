@@ -35,7 +35,9 @@ void func_8010C4F4_snowball_summit();
 typedef struct SnowballSummitSlot9C {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
-    /* 0x08 */ char unk_08[0x70];
+    /* 0x08 */ char unk_08[0x28];
+    /* 0x30 */ Vec pos;
+    /* 0x3C */ char unk_3C[0x3C];
     /* 0x78 */ omObjData *obj;
     /* 0x7C */ char unk_7C[0x20];
 } SnowballSummitSlot9C; // sizeof 0x9C
@@ -73,7 +75,7 @@ extern SnowballSummitSlot1C D_8010F8D8_snowball_summit[8];
 
 typedef struct SnowballSummitSlot8 {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ char unk_04[0x4];
+    /* 0x04 */ omObjData *obj;
 } SnowballSummitSlot8; // sizeof 0x8
 
 extern SnowballSummitSlot8 D_801101C8_snowball_summit[4];
@@ -199,6 +201,9 @@ typedef struct SnowBall18 {
     omObjData *obj;
 } SnowBall18;
 void func_801070F4_snowball_summit(omObjData *);
+
+void func_8010BEE8_snowball_summit(omObjData *);
+extern u16 D_8010F8AE_snowball_summit;
 
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
@@ -609,7 +614,27 @@ void func_8010BE8C_snowball_summit(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010BEE8_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C000_snowball_summit);
+void func_8010C000_snowball_summit(omObjData *obj) {
+    SnowballSummitSlot9C *slot;
+    SnowballSummitSlot8 *entry;
+
+    if (obj->work[0] == 0) {
+        obj->model[0] = D_8010F8AE_snowball_summit = func_8000B108_main(0x49000C, 0x1699);
+    } else {
+        obj->model[0] = Hu3DModelLink(D_8010F8AE_snowball_summit);
+    }
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C814_main(obj->model[0], 2, 2);
+    slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+    obj->trans.x = slot->pos.x;
+    obj->trans.y = slot->pos.y + 40.0f;
+    obj->trans.z = slot->pos.z;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = func_8010BEE8_snowball_summit;
+    entry = &D_801101C8_snowball_summit[obj->work[0]];
+    entry->unk_00 = 0;
+    entry->obj = obj;
+}
 
 void func_8010C10C_snowball_summit(void) {
     s32 i;
