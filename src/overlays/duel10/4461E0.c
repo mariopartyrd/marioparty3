@@ -518,7 +518,19 @@ void func_8010E37C_duel10(s16 arg0) {
     HuPrcChildWait();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E408_duel10);
+void func_8010E408_duel10(s16 arg0) {
+    Process *self;
+    Process *child;
+    do {
+        func_800DC07C_name_81(GwSystem.current_player_index, arg0);
+    } while (0);
+    D_80100E20_name_81 = 1;
+    self = HuPrcCurrentGet();
+    HuPrcChildLink(self, MBDCameraZoomMotStart(1.7f));
+    child = func_800DC324_name_81(GwSystem.current_player_index);
+    HuPrcChildWait();
+    HuPrcChildLink(self, child);
+}
 
 void func_8010E494_duel10(void) {
     D_80100E20_name_81 = 0;
