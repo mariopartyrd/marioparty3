@@ -701,7 +701,35 @@ s32 func_8010C648_snowball_summit(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C6A8_snowball_summit);
+void func_8010C6A8_snowball_summit(omObjData *obj) {
+    s32 time = D_8010F88C_snowball_summit;
+    s32 result;
+
+    if (time != 0) {
+        D_8010F88C_snowball_summit = time - 1;
+        func_8003F578_main((time + 28) / 30);
+        result = func_8010C648_snowball_summit();
+        if (result == 1) {
+            func_8003F5C0_main();
+            D_8010F88C_snowball_summit = 90;
+            obj->func = func_8010C600_snowball_summit;
+            D_8010F884_snowball_summit = result;
+            return;
+        }
+        if (result == -1) {
+            func_8003F5C0_main();
+            D_8010F88C_snowball_summit = 90;
+            obj->func = func_8010C600_snowball_summit;
+            HuAudSeqFadeOut(120);
+            D_8010F884_snowball_summit = 1;
+        }
+    } else {
+        func_8003F5C0_main();
+        obj->func = func_8010C600_snowball_summit;
+        HuAudSeqFadeOut(120);
+        D_8010F884_snowball_summit = 1;
+    }
+}
 
 void func_8010C7A4_snowball_summit(omObjData *obj) {
     GMesCreate(0x1A, 60, 160, 28);
