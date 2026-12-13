@@ -2259,7 +2259,42 @@ void func_8010F240_mstory5(s32 index) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010F2BC_mstory5);
+void func_8010F2BC_mstory5(void) {
+    s32 i;
+    s32 se;
+
+    while (TRUE) {
+        for (i = 0; i < 9; i++) {
+            if (D_801151F0_mstory5[i].unk0C == 1 && HmfModelData[D_801151F0_mstory5[i].obj->model[1]].unk40 == 0.0f) {
+                se = D_801151F0_mstory5[i].unk10;
+                switch (i) {
+                    case 0:
+                        D_801151F0_mstory5[i].unk14 = CharFXPlay(se, GwStory.unk1);
+                        break;
+                    case 2:
+                        if (func_80106B30_mstory5(0) == 0) {
+                            D_801151F0_mstory5[i].unk14 = CharFXPlay(se, 0);
+                        } else {
+                            D_801151F0_mstory5[i].unk14 = CharFXPlay(se, 1);
+                        }
+                        break;
+                    case 3:
+                        D_801151F0_mstory5[i].unk14 = CharFXPlay(se, 7);
+                        break;
+                    case 1:
+                    case 4:
+                    case 5:
+                    case 6:
+                        break;
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
+
+/* Unreferenced zero rodata that follows this function's jump table in the original. */
+const s32 D_80114D14_mstory5[3] = { 0, 0, 0 };
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010F41C_mstory5);
 
