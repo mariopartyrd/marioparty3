@@ -3794,7 +3794,19 @@ void func_80111790_filesel(omObjData *obj) {
     D_801146B0_filesel.cnt = cnt;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111944_filesel);
+omObjData *func_80111944_filesel(u32 dur) {
+    omObjData *obj = omAddObj(6, 0, 0, -1, func_80111790_filesel);
+
+    obj->work[0] = 0;
+    obj->work[1] = dur;
+    obj->work[2] = 0;
+    HuVecCopyXYZ(&D_801146B0_filesel.center, 0.0f, 200.0f, 0.0f);
+    HuVecCopyXYZ(&D_801146B0_filesel.rot, 0.0f, 0.0f, 0.0f);
+    D_801146B0_filesel.zoom = 3000.0f;
+    D_801146B0_filesel.dur = dur;
+    D_801146B0_filesel.cnt = 0;
+    return obj;
+}
 
 void func_801119F4_filesel(void) {
     D_801129A0_filesel = 0;
