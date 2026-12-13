@@ -19,6 +19,10 @@ void func_8010B100_swing_n_swipe(omObjData *);
 void func_80105EE0_swing_n_swipe(omObjData *);
 extern omObjData *D_8010C140_swing_n_swipe;
 
+void func_800E4E30_minigame(omObjData *);
+extern s16 D_8010C144_swing_n_swipe;
+extern s16 D_8010C168_swing_n_swipe;
+
 void func_801059A0_swing_n_swipe(void) {
     func_801059BC_swing_n_swipe();
 }
@@ -67,7 +71,16 @@ void func_8010673C_swing_n_swipe(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80106764_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801069CC_swing_n_swipe);
+void func_801069CC_swing_n_swipe(omObjData *obj) {
+    f32 scale = 1.5f - obj->trans.y * 0.003f;
+
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], scale, 1.0f, scale);
+    if (D_8010C168_swing_n_swipe == 1 && HmfModelData[obj->model[0]].unk40 == 0.0f) {
+        CharFXPlay(0x1F, GwPlayer[D_8010C144_swing_n_swipe].chr);
+    }
+    func_800E4E30_minigame(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80106AD0_swing_n_swipe);
 
