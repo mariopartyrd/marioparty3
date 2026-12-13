@@ -63,7 +63,18 @@ void func_80109F50_inst(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010A000_inst);
+extern s32 D_8010D544_inst;
+void func_8010A0E8_inst(omObjData *obj);
+
+void func_8010A000_inst(omObjData *obj) {
+    D_8010D544_inst++;
+    obj->trans.y = sindf(D_8010D544_inst * 5) * 200.0f + ((D_8010D40A_inst == 3) ? -150.0f : -164.0f);
+    if (D_8010D544_inst > 16) {
+        obj->trans.y = (D_8010D40A_inst == 3) ? 50.0f : 36.0f;
+        D_8010D544_inst = 0;
+        D_8010DDD4_inst = func_8010A0E8_inst;
+    }
+}
 
 void func_8010C848_inst(void);
 void func_8010A1BC_inst(void);
