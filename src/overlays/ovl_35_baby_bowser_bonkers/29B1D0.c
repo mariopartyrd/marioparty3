@@ -89,6 +89,13 @@ typedef struct BonkersEntryC {
 } BonkersEntryC;
 void func_801089CC_baby_bowser_bonkers();
 
+extern u8 D_800D1FF0_main;
+extern s32 D_8010BCF8_baby_bowser_bonkers;
+extern s32 D_8010BCFC_baby_bowser_bonkers;
+extern s32 D_8010BD00_baby_bowser_bonkers;
+void func_8010AB14_baby_bowser_bonkers(s32);
+void func_8010A6D8_baby_bowser_bonkers(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801059A0_baby_bowser_bonkers);
 
 void func_80105BB0_baby_bowser_bonkers(omObjData *obj) {
@@ -337,7 +344,33 @@ void func_80109E98_baby_bowser_bonkers(s32 arg0, s16 arg1) {
     temp->unk_0E = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109EB8_baby_bowser_bonkers);
+void func_80109EB8_baby_bowser_bonkers(void) {
+    HuCamera *cam;
+    s32 i;
+
+    Center.x = 0.0f;
+    Center.y = -708.8f;
+    Center.z = -781.8f;
+    CRot.x = 318.38f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    CZoom = 2938.0f;
+    func_8010AB14_baby_bowser_bonkers(0);
+    func_8010AB14_baby_bowser_bonkers(1);
+    D_8010BD00_baby_bowser_bonkers = 0;
+    D_8010BCFC_baby_bowser_bonkers = 0;
+    D_8010BCF8_baby_bowser_bonkers = 0;
+    omAddObj(0x1F, 0, 0, -1, func_8010A6D8_baby_bowser_bonkers);
+    cam = gCameraList;
+    for (i = 1; i < D_800D1FF0_main; i++) {
+        cam->viewports[i].vp.vscale[0] = cam->viewports[0].vp.vscale[0];
+        cam->viewports[i].vp.vscale[1] = cam->viewports[0].vp.vscale[1];
+        cam->viewports[i].vp.vscale[2] = cam->viewports[0].vp.vscale[2];
+        cam->viewports[i].vp.vtrans[0] = cam->viewports[0].vp.vtrans[0];
+        cam->viewports[i].vp.vtrans[1] = cam->viewports[0].vp.vtrans[1];
+        cam->viewports[i].vp.vtrans[2] = cam->viewports[0].vp.vtrans[2];
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", D_8010BA00_baby_bowser_bonkers);
 
