@@ -1,4 +1,9 @@
 #include "common.h"
+extern f32 D_8011BDD4_mstory2;
+extern f32 D_8011BDD8_mstory2;
+extern f32 D_8011CA04_mstory2;
+extern s32 D_8011CA2C_mstory2;
+
 extern s16 D_8011CA4C_mstory2;
 void func_8011AB84_mstory2(void);
 void func_8011B198_mstory2();
@@ -1555,7 +1560,7 @@ extern Vec D_8011C618_mstory2;
 extern Vec D_8011CA5C_mstory2;
 extern s16 D_8011CA4C_mstory2;
 void func_8011B818_mstory2(void);
-void func_8011B820_mstory2(void);
+void func_8011B820_mstory2(omObjData *obj);
 
 void func_8011B64C_mstory2(void) {
     omObjData *obj = omAddObj(0x14, 20, 20, -1, NULL);
@@ -1587,4 +1592,14 @@ void func_8011B64C_mstory2(void) {
 void func_8011B818_mstory2(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011B820_mstory2);
+void func_8011B820_mstory2(omObjData *obj) {
+    D_8011CA04_mstory2 = HmfModelData[obj->model[1]].pos.y;
+    D_8011BDD8_mstory2 = sindf(D_8011BDD4_mstory2) * 15.0f + 15.0f;
+    D_8011BDD4_mstory2 += 2.0f;
+    if (D_8011BDD4_mstory2 >= 360.0f) {
+        D_8011BDD4_mstory2 -= 360.0f;
+    }
+    if (D_8011CA2C_mstory2 != 1) {
+        Hu3DModelPosSet(obj->model[1], 0.0f, D_8011BDD8_mstory2 + 225.0f, 400.0f);
+    }
+}
