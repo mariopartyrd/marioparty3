@@ -1,4 +1,10 @@
 #include "common.h"
+extern Vec D_801159BC_mstory3;
+extern Vec D_801159C8_mstory3;
+extern Vec D_801159D4_mstory3;
+extern Vec D_801159E0_mstory3;
+void func_801125C4_mstory3();
+
 void func_80110F04_mstory3();
 void func_80112650_mstory3();
 
@@ -1478,7 +1484,22 @@ void func_80111764_mstory3(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80111A58_mstory3);
+const Vec D_801159B0_mstory3 = { 10.0f, 378.9f, 0.0f };
+
+void func_80111A58_mstory3(omObjData *obj) {
+    HuPrcSleep(60);
+    CAST(0).func = (void *)func_8010FCA4_mstory3;
+    CAST(4).func = (void *)func_801125C4_mstory3;
+    func_80107070_mstory3(obj, &D_801159B0_mstory3, 30);
+    func_80106DC4_mstory3(obj, &D_801159D4_mstory3, 20);
+    HuPrcSleep(30);
+    func_80107070_mstory3(obj, &D_801159BC_mstory3, 10);
+    func_80106DC4_mstory3(obj, &D_801159E0_mstory3, 15);
+    CAST(0).func = (void *)func_8010FD64_mstory3;
+    func_80107070_mstory3(obj, &D_801159C8_mstory3, 10);
+    CAST(3).flags = 1;
+    CAST(3).func = (void *)func_8010D774_mstory3;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B9A30", D_801159BC_mstory3);
 
