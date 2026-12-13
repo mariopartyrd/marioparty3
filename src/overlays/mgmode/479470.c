@@ -1157,7 +1157,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80116024_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801160A0_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_8011611C_mgmode);
+extern s16 D_8011B61C_mgmode;
+extern s16 D_8011B61E_mgmode;
+void func_80116260_mgmode(void);
+void *HuMemAllocTag(s32 size, s16 tag);
+void HuMemFree(void *data);
+
+void func_8011611C_mgmode(void) {
+    HuSprite *spr;
+
+    D_8011B61C_mgmode = func_8000B838_main(0x12003D);
+    D_8011B61E_mgmode = HuSprGrpCreate(5, 0);
+    func_80055024_main(D_8011B61E_mgmode, 0, D_8011B61C_mgmode, 0);
+    HuSprAttrReset(D_8011B61E_mgmode, 0, 0xFFFF);
+    HuSprAttrSet(D_8011B61E_mgmode, 0, 0x9008);
+    func_80054904_main(D_8011B61E_mgmode, 0, 160, 120);
+    HuSprPriSet(D_8011B61E_mgmode, 0, 15);
+    HuSprScaleSet(D_8011B61E_mgmode, 0, 1.0f, 2.0f);
+    spr = HuSprGet(D_8011B61E_mgmode, 0);
+    HuMemFree(spr->unk_84->unk00->unk00);
+    D_8011B610_mgmode[0] = HuMemAllocTag(0x4B00, 0x7918);
+    D_8011B610_mgmode[1] = HuMemAllocTag(0x4B00, 0x7918);
+    D_8011B610_mgmode[2] = HuMemAllocTag(0x4B00, 0x7918);
+    spr->unk_84->unk00->unk00 = D_8011B610_mgmode[0];
+    func_80116260_mgmode();
+}
 
 void func_80116260_mgmode(void) {
     memset(D_8011B610_mgmode[0], 0xFF, 0x4B00);
