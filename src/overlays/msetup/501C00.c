@@ -557,7 +557,46 @@ s16 func_80107964_msetup(s16 sel) {
     return sel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107A58_msetup);
+typedef struct MsetupStep {
+    /* 0x00 */ s16 num;
+    /* 0x02 */ s16 step;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 result;
+} MsetupStep;
+extern MsetupStep D_8011A880_msetupStep;
+
+s16 func_80107A58_msetup(s16 sel) {
+    s32 i;
+
+    if (D_8011A880_msetupStep.result < 0) {
+        for (i = 0; i < D_8011A880_msetup; i++) {
+            D_8011A9F0_msetup[i].unk02 = 10;
+        }
+    }
+    D_8011A880_msetupStep.step = 6;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A880_msetupStep.step != 0);
+    if (D_8011A880_msetupStep.result == 0) {
+        D_8011A880_msetupStep.step = 4;
+        do {
+            HuPrcVSleep();
+        } while (D_8011A880_msetupStep.step != 0);
+        if (D_8011A880_msetupStep.result >= 0) {
+            sel++;
+        }
+    } else {
+        for (i = 0; i < D_8011A880_msetup; i++) {
+            D_8011AA34_msetup.unk08[i] = 0;
+        }
+        if (D_8011A880_msetupStep.result < 0) {
+            sel--;
+        } else {
+            sel++;
+        }
+    }
+    return sel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107B8C_msetup);
 
