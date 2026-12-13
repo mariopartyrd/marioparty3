@@ -195,7 +195,7 @@ typedef struct OpDemoObj {
             /* 0x10 */ char unk10[4];
             /* 0x14 */ f32 angle;
             /* 0x18 */ f32 height;
-            /* 0x1C */ char unk1C[0xC];
+            /* 0x1C */ Vec from;
             /* 0x28 */ Vec pos;
             /* 0x34 */ struct OpMtxObj *obj1;
             /* 0x38 */ struct OpMtxObj *obj2;
@@ -1144,7 +1144,25 @@ void func_8011361C_opening(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8011373C_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_801139B0_opening);
+void func_8011373C_opening(omObjData *obj);
+OpMtxObj *func_8001D33C_main(s16 model, s32 arg1);
+
+void func_801139B0_opening(s32 index, s32 model, Vec *from, Vec *pos, s32 arg4, s32 arg5) {
+    s16 modelId;
+
+    opDemoObjCreate(index, (void (*)(void))func_8011373C_opening);
+    D_80117388_opening[index].u.pair.model = model;
+    HuVecCopy3F(&D_80117388_opening[index].u.pair.from, from);
+    HuVecCopy3F(&D_80117388_opening[index].u.pair.pos, pos);
+    D_80117388_opening[index].u.pair.height = 12.0f;
+    D_80117388_opening[index].u.pair.angle = 0;
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = 20;
+    modelId = opModelIdGet(model);
+    D_80117388_opening[index].u.pair.obj1 = func_8001D33C_main(modelId, arg4);
+    D_80117388_opening[index].u.pair.obj2 = func_8001D33C_main(modelId, arg5);
+    func_8011373C_opening(D_80117388_opening[index].obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80113AE8_opening);
 
