@@ -1076,7 +1076,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801107
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110888_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110A8C_puddle_paddle);
+void func_80110A8C_puddle_paddle(Vec from, Vec to, f32 *out) {
+    f32 range = 360.0f;
+    Vec diff;
+    f32 angle;
+
+    diff.x = to.x - from.x;
+    diff.y = to.y - from.y;
+    diff.z = to.z - from.z;
+    angle = atan2df(diff.y, sqrtf(diff.x * diff.x + diff.z * diff.z));
+    if (angle < 0.0f) {
+        angle += range;
+    } else if (angle >= range) {
+        angle -= range;
+    }
+    *out++ = angle;
+    angle = atan2df(diff.x, diff.z);
+    if (angle < 0.0f) {
+        angle += range;
+    } else if (angle >= range) {
+        angle -= range;
+    }
+    *out = angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110BBC_puddle_paddle);
 
