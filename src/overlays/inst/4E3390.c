@@ -186,7 +186,97 @@ s32 func_8010C55C_inst(void) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010C5C4_inst);
+typedef struct InstPageInfo {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 mes;
+    /* 0x0A */ char unk0A[8];
+    /* 0x12 */ s16 endMes;
+} InstPageInfo;
+
+extern InstPageInfo *D_8010DCD0_inst;
+extern s8 D_8010D406_inst;
+extern s8 D_8010D40B_inst;
+extern s8 D_8010D411_inst;
+extern s16 D_8010DB04_inst[];
+extern s16 D_8010DB0A_inst[];
+extern s16 D_8010DB10_inst[];
+extern s16 D_8010DB16_inst[];
+extern s16 D_8010DB1C_inst[];
+extern s16 D_8010DB24_inst[];
+extern s16 D_8010DB2A_inst[];
+extern s16 D_8010DB30_inst[];
+
+void func_8010C5C4_inst(void) {
+    s32 mes;
+    s8 i;
+
+    if (D_8010D409_inst == 1) {
+        return;
+    }
+    for (i = 0; i < 3; i++) {
+        switch (D_8010D40B_inst) {
+            case 8:
+            case 16:
+            case 27:
+                mes = D_8010DB1C_inst[i];
+                break;
+            default:
+                switch (D_8010D40A_inst) {
+                    case 5:
+                        mes = D_8010DB0A_inst[i];
+                        break;
+                    case 4:
+                        mes = D_8010DB10_inst[i];
+                        mes += (D_8010D411_inst != 2);
+                        break;
+                    case 3:
+                        mes = D_8010DB16_inst[i];
+                        break;
+                    case 7:
+                        if (D_8010D40B_inst == 70) {
+                            mes = D_8010DB2A_inst[i];
+                        } else {
+                            mes = D_8010DB30_inst[i];
+                        }
+                        break;
+                    case 8:
+                        mes = D_8010DB24_inst[i];
+                        break;
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 6:
+                    default:
+                        mes = D_8010DB04_inst[i];
+                        break;
+                }
+                break;
+        }
+        func_8005B43C_main(D_8010DCA8_inst.window, mes, -1, -1);
+        while (func_8005E0C0_main(D_8010DCA8_inst.window) != 0) {
+            if (func_8010C55C_inst() != 0) {
+                return;
+            }
+        }
+    }
+    mes = D_8010DCD0_inst->endMes;
+    if (D_8010D40A_inst == 4) {
+        mes += (D_8010D411_inst != 2);
+    }
+    func_8005B43C_main(D_8010DCA8_inst.window, mes, -1, -1);
+    while (func_8005E0C0_main(D_8010DCA8_inst.window) != 0) {
+        if (func_8010C55C_inst() != 0) {
+            return;
+        }
+    }
+    while (func_8010C8E0_inst(0x8000) == 0) {
+        if (func_8010C55C_inst() != 0) {
+            return;
+        }
+    }
+    D_8010D406_inst = 1;
+    D_8010DCA4_inst = func_8010BE70_inst;
+}
 
 void func_8010C848_inst(void) {
     if (D_8010D408_inst == 0) {
@@ -364,11 +454,6 @@ void func_8010CFF4_inst(void) {
     D_8010DD58_inst.y = 512.0f;
     func_80054904_main(D_8010DD58_inst.groups[D_8010DD58_inst.index], 0, 512, 512);
 }
-
-typedef struct InstPageInfo {
-    /* 0x00 */ char unk00[8];
-    /* 0x08 */ s16 mes;
-} InstPageInfo;
 
 extern InstPageInfo *D_8010DCD0_inst;
 extern s32 D_8010DCCC_inst;
