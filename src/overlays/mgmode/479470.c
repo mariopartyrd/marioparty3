@@ -584,7 +584,45 @@ void func_80114FA0_mgmode(void) {
     func_8000D044_main(eff);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801152C0_mgmode);
+extern s16 D_8011B61E_mgmode;
+extern s16 D_8011B798_mgmode;
+void func_80116260_mgmode(void);
+void func_801162B4_mgmode(f32, f32);
+void func_80118888_mgmode(s16);
+void func_801188A4_mgmode(s16);
+
+void func_801152C0_mgmode(void) {
+    s16 i;
+
+    D_801194C8_mgmode = 0;
+    HuAudFXPlay(0x248);
+    func_80116260_mgmode();
+    HuSprAttrReset(D_8011B61E_mgmode, 0, 0x8000);
+    for (i = 0; i < 31; i++) {
+        if (i == 15) {
+            func_80118888_mgmode(D_8011B624_mgmode);
+        }
+        if (i == 25) {
+            func_8001C624_main(D_8011B8B0_mgmode[4], D_8011B798_mgmode, 0, 8, 0);
+            func_8004AC5C_main(GwPlayer[0].chr + 0x263, 0);
+        }
+        func_80055458_main(D_8011B61E_mgmode, 0, i / 30.0f * 220.0f);
+        func_801162B4_mgmode(186.0f, sindf(i / 30.0f * 90.0f) * 10.0f);
+        HuPrcVSleep();
+    }
+    func_80114614_mgmode(8);
+    D_801194C8_mgmode = 1;
+    while (D_801194C8_mgmode != 0) {
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 11; i++) {
+        func_80055458_main(D_8011B61E_mgmode, 0, (1.0f - i / 30.0f) * 220.0f);
+        HuPrcVSleep();
+    }
+    HuSprAttrSet(D_8011B61E_mgmode, 0, 0x8000);
+    func_801188A4_mgmode(D_8011B624_mgmode);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115590_mgmode);
 
