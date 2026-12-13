@@ -28,7 +28,20 @@ void func_80106008_treadmill_grill(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80106034_treadmill_grill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801061E8_treadmill_grill);
+void func_801061E8_treadmill_grill(omObjData *obj) {
+    s32 i;
+    f32 scale;
+
+    for (i = 0; i < 3; i++) {
+        scale = HmfModelData[obj->model[i + 10]].scale.x;
+        scale -= 0.1f;
+        if (scale < 0.0f) {
+            scale = 0.0f;
+        }
+        Hu3DModelScaleSet(obj->model[i + 10], scale, scale, scale);
+        Hu3DModelScaleSet(obj->model[i + 13], scale, scale, scale);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801062DC_treadmill_grill);
 
