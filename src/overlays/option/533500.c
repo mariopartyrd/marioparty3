@@ -1378,19 +1378,63 @@ void func_80109CB0_option(s32 mode, s32 *x, s32 *y) {
     *y = posY;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_80113B90_option);
+s32 func_80109D04_option(s32 sel, s32 btn) {
+    switch (sel) {
+        case 0:
+            func_801133A0_option(0);
+            func_80113440_option(0);
+            {
+                Vec pos = { 0.0f, 430.0f, -150.0f };
+                Vec at = { 0.0f, 430.0f, -550.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_80113B9C_option);
+                func_8010737C_option(&pos, &at, 30);
+                func_80113338_option(9, 11, 0, 8, 0);
+                func_80113338_option(10, 12, 0, 8, 0);
+                HuPrcSleep(30);
+            }
+            break;
+        case 1:
+            func_801133A0_option(0);
+            func_80113440_option(0);
+            {
+                Vec pos = { -535.0f, 128.72f, -150.0f };
+                Vec at = { -535.0f, 78.72f, -550.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_80113BA8_option);
+                func_8010737C_option(&pos, &at, 20);
+                HuPrcSleep(20);
+            }
+            break;
+        case 2:
+            func_801133A0_option(0);
+            func_80113440_option(0);
+            {
+                Vec pos = { 535.0f, 128.72f, -150.0f };
+                Vec at = { 535.0f, 78.72f, -550.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_80113BB4_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_80113BC0_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_80113BCC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109D04_option);
+                func_8010737C_option(&pos, &at, 20);
+                HuPrcSleep(20);
+            }
+            break;
+        case 3:
+            func_801133A0_option(0);
+            func_80113408_option(0, 0x4E04);
+            if (func_8011345C_option(0)) {
+                func_80113408_option(0, 0x4E03);
+                func_80113384_option(0);
+                return -1;
+            }
+            sel = 3;
+            break;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            break;
+    }
+    return sel;
+}
 
 extern Vec D_8011376C_option[];
 extern Vec D_80113778_option;
