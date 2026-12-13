@@ -191,7 +191,74 @@ s32 func_80105CB8_curtain_call(omObjData *obj, f32 target) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80105D14_curtain_call);
+extern u16 D_800D5558_main[];
+void func_80105D14_curtain_call(s32 arg0) {
+    s16 conNo = arg0;
+    s16 i;
+
+    if ((u16)arg0 >= 4) {
+        osSyncPrintf("\n ConNo False! \n");
+        return;
+    }
+    if (D_800CDA7C_main[conNo] & 0x400) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].x = func_801059BC_curtain_call(CRotM[i].x, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[GwPlayer[0].pad] & 0x800) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].x = func_801059BC_curtain_call(CRotM[i].x, -1.0f);
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 0x200) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].y = func_801059BC_curtain_call(CRotM[i].y, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 0x100) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].y = func_801059BC_curtain_call(CRotM[i].y, -1.0f);
+        }
+    }
+    if ((u16)D_800CDA7C_main[conNo] & 0x8000) {
+        for (i = 0; i < 1; i++) {
+            CZoomM[i] += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 0x4000) {
+        for (i = 0; i < 1; i++) {
+            CZoomM[i] -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 2) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].x -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 1) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].x += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 8) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].y += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 4) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].y -= 10.0f;
+        }
+    }
+    if (D_800D5558_main[conNo] & 0x2000) {
+        osSyncPrintf("\n");
+        for (i = 0; i < 1; i++) {
+            osSyncPrintf("CameraNo / %d   Zoom / %f\n", i, CZoomM[i]);
+            osSyncPrintf("Rot:   X / %f   Y / %f   Z / %f\n", CRotM[i].x, CRotM[i].y, CRotM[i].z);
+            osSyncPrintf("Center:   X / %f   Y / %f   Z / %f\n", CenterM[i].x, CenterM[i].y, CenterM[i].z);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801062EC_curtain_call);
 
