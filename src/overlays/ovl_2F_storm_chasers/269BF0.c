@@ -99,6 +99,8 @@ void func_8010BF3C_storm_chasers(omObjData *);
 
 void func_8010BD04_storm_chasers(void);
 
+void func_801078E0_storm_chasers(omObjData *);
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -234,7 +236,37 @@ void func_801078A0_storm_chasers(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801078E0_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80107EA4_storm_chasers);
+void func_80107EA4_storm_chasers(omObjData *obj) {
+    StormChasersSlot14 *slot = &D_8010CEE0_storm_chasers[obj->work[0]];
+
+    if (slot->unk_00 != -1) {
+        switch (D_8010CCA0_storm_chasers) {
+            case 0:
+                break;
+            case 1:
+                break;
+            case 2:
+                func_801078E0_storm_chasers(obj);
+                break;
+            case 3:
+                func_8001C258_main(obj->model[0], 4, 4);
+                func_8001C258_main(obj->model[1], 4, 4);
+                func_8001C258_main(obj->model[2], 4, 4);
+                slot->unk_00 = 0;
+                break;
+            case 4:
+                break;
+            case 5:
+                break;
+            case 6:
+                break;
+            case 7:
+                break;
+            case 8:
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80107F70_storm_chasers);
 
