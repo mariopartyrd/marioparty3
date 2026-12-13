@@ -137,7 +137,8 @@ typedef struct FileselObjEntry {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
-    /* 0x0C */ char unk_0C[0x18];
+    /* 0x0C */ Vec from;
+    /* 0x18 */ Vec to;
 } FileselObjEntry; // sizeof 0x24
 extern FileselObjEntry D_80114508_filesel[];
 
@@ -2958,7 +2959,61 @@ void func_8011072C_filesel(s32 index, s32 arg1) {
     D_80114508_filesel[index].unk_08 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_801107AC_filesel);
+void func_801107AC_filesel(omObjData *obj) {
+    Vec from;
+    Vec to;
+    Vec pos;
+    Vec rot;
+    f32 max;
+    f32 cur;
+    f32 t;
+    f32 scale;
+    f32 k;
+    f32 spin;
+    u32 idx;
+    s32 idx2;
+
+    idx = obj->work[0];
+    max = D_80114508_filesel[idx].unk_08;
+    cur = D_80114508_filesel[idx].unk_04;
+    HuVecCopy3F(&from, &D_80114508_filesel[idx].from);
+    HuVecCopy3F(&to, &D_80114508_filesel[idx].to);
+    t = cur / max;
+    if (t > 1.0f) {
+        t = 1.0f;
+    }
+    if (to.y - from.y < 0.0f) {
+        scale = t * (0.8f - 0.48) + 0.48;
+        func_80106550_filesel(idx, scale, scale, scale);
+        func_80106550_filesel(idx + 3, scale, scale, scale);
+    }
+    if (to.y - from.y < 0.0f) {
+        k = -((0.2f - t) * -1.6666666f * (0.2f - t) + 1.0666666f) + 1.0f;
+    } else {
+        k = (t - 0.8f) * -1.6666666f * (t - 0.8f) + 1.0666666f;
+    }
+    pos.x = (to.x - from.x) * t + from.x;
+    pos.y = (to.y - from.y) * k + from.y;
+    pos.z = (to.z - from.z) * t + from.z;
+    func_801064DC_filesel(idx, pos.x, pos.y, pos.z);
+    idx2 = idx + 3;
+    func_801064DC_filesel(idx2, pos.x, pos.y, pos.z);
+    rot.x = rot.y = rot.z = 0.0f;
+    spin = t * 3.0f;
+    rot.y = (spin - (s32)spin) * 360.0f;
+    func_80106474_filesel(idx, rot.x, rot.y, rot.z);
+    func_80106474_filesel(idx2, rot.x, rot.y, rot.z);
+    if (max <= cur) {
+        func_801064DC_filesel(idx, to.x, to.y, to.z);
+        func_801064DC_filesel(idx2, to.x, to.y, to.z);
+        func_80106474_filesel(idx, 0.0f, 0.0f, 0.0f);
+        func_80106474_filesel(idx2, 0.0f, 0.0f, 0.0f);
+        omDelObj(obj);
+        return;
+    }
+    cur += 1.0f;
+    D_80114508_filesel[idx].unk_04 = cur;
+}
 
 void func_80110B4C_filesel(s32 index) {
     omDelObj(D_80114508_filesel[index].obj);
