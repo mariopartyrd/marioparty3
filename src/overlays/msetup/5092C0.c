@@ -347,7 +347,131 @@ s32 func_8010D684_msetup(s16 pad, s16 *prev) {
     return (s16)old;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D6D0_msetup);
+typedef struct MsetupSlideWork {
+    /* 0x00 */ MsCurPos pos;
+    /* 0x04 */ MsCurPos *tbl;
+    /* 0x08 */ s32 file;
+    /* 0x0C */ s16 idx;
+    /* 0x0E */ s16 cmd;
+    /* 0x10 */ s16 time;
+    /* 0x12 */ s16 attr;
+} MsetupSlideWork;
+
+void func_8010D6D0_msetup(void) {
+    MsetupSlideWork *w;
+    MsCurPos *pos;
+    s16 file;
+    u16 spr;
+    s16 cmd;
+    s16 visible;
+    s16 alpha;
+    s16 step;
+    s16 time;
+    s16 x;
+    s16 y;
+    s16 tx;
+    s16 ty;
+    s16 fx;
+    s16 fy;
+    s16 dx;
+    s16 dy;
+    s16 idx;
+    f32 s;
+
+    w = HuPrcCurrentGet()->user_data;
+    pos = &w->pos;
+    file = func_8000B838_main(w->file);
+    spr = InitEspriteSlot(file, w->attr, 1);
+    func_8000BCC8_main(spr, 1);
+    x = tx = w->pos.x;
+    y = ty = w->pos.y;
+    func_8000BBD4_main(spr, x, y);
+    func_8000BB94_main(spr);
+    visible = 0;
+    alpha = 0;
+    step = 0;
+    idx = w->idx;
+    time = 0;
+    cmd = w->cmd;
+    fx = x;
+    fy = y;
+    dy = 0;
+    dx = 0;
+    while (TRUE) {
+        if (cmd != w->cmd) {
+            switch (w->cmd) {
+                case 0:
+                    break;
+                case 1:
+                    step = 0x40;
+                    if (!visible) {
+                        alpha = 0;
+                        func_8000BBFC_main(spr, 0);
+                        func_8000BB54_main(spr);
+                        visible = 1;
+                    }
+                    break;
+                case 2:
+                    if (visible) {
+                        step = -0x40;
+                    }
+                    break;
+                case -1:
+                    func_8000C184_main(spr);
+                    HuSprKill(file);
+                    w->cmd = 100;
+                    while (TRUE) {
+                        HuPrcVSleep();
+                    }
+            }
+            cmd = w->cmd;
+        }
+        if (idx != w->idx) {
+            idx = w->idx;
+            if (w->tbl != NULL) {
+                pos->x = w->tbl[idx].x;
+                pos->y = w->tbl[idx].y;
+            }
+        }
+        if (tx != pos->x || ty != pos->y) {
+            tx = pos->x;
+            ty = pos->y;
+            time = w->time;
+            if (time != 0) {
+                fx = x;
+                fy = y;
+                dx = tx - x;
+                dy = ty - y;
+            }
+        }
+        if (step != 0) {
+            alpha += step;
+            if (alpha >= 0x100) {
+                alpha = 0xFF;
+                step = 0;
+            } else if (alpha < 0) {
+                alpha = 0;
+                step = 0;
+                func_8000BB94_main(spr);
+                visible = 0;
+            }
+            func_8000BBFC_main(spr, alpha);
+        }
+        if ((x != tx) | (y != ty)) {
+            if (time == 0) {
+                x = tx;
+                y = ty;
+            } else {
+                time--;
+                s = sindf(90.0f / w->time * (w->time - time));
+                x = fx + dx * s;
+                y = fy + dy * s;
+            }
+            func_8000BBD4_main(spr, x, y);
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010DAC4_msetup);
 
