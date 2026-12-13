@@ -535,7 +535,39 @@ void func_80106508_option(Vec *pos, Vec *at, Vec *up) {
     HuVecCopy3F(&D_801146F4_option[2], up);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80106998_option);
+void func_80106998_option(omObjData *obj) {
+    Vec eye;
+    Vec at;
+    Vec up;
+    Vec p0;
+    Vec p1;
+    f32 t;
+    f32 len;
+
+    len = (f32)D_80114728_option.time / (f32)D_80114728_option.duration;
+    if (len < 0.0f) {
+        len = 0.0f;
+    }
+    if (len > 1.0f) {
+        t = 1.0f;
+    } else {
+        t = len;
+    }
+    HuVecCopy3F(&p0, &D_80114728_option.pos);
+    HuVecCopy3F(&p1, &D_80114728_option.pos2);
+    HuVecCopyXYZ(&eye, (p1.x - p0.x) * t + p0.x, (p1.y - p0.y) * t + p0.y, (p1.z - p0.z) * t + p0.z);
+    HuVecCopy3F(&p0, &D_80114728_option.target);
+    HuVecCopy3F(&p1, &D_80114728_option.target2);
+    HuVecCopyXYZ(&at, (p1.x - p0.x) * t + p0.x, (p1.y - p0.y) * t + p0.y, (p1.z - p0.z) * t + p0.z);
+    if (D_80114728_option.time > D_80114728_option.duration) {
+        omDelObj(obj);
+        func_80106508_option(&D_80114728_option.pos2, &D_80114728_option.target2, &up);
+        D_80114728_option.obj = NULL;
+    } else {
+        D_80114728_option.time++;
+        func_80106508_option(&eye, &at, &up);
+    }
+}
 
 void func_80106B78_option(void) {
     if (D_80114728_option.obj != NULL) {
