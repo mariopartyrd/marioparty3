@@ -257,7 +257,136 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CBD8
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CBE0_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80106D4C_crowd_cover);
+typedef struct CrowdIdx8 {
+    u8 v[8];
+} CrowdIdx8;
+
+typedef struct CrowdMot3 {
+    s32 v[3][8];
+} CrowdMot3;
+
+typedef struct CrowdMdl3 {
+    s16 v[3];
+} CrowdMdl3;
+
+typedef struct CrowdSetupEnt {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ char unk0C[8];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ char unk22[2];
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ u8 unk28;
+    /* 0x29 */ u8 unk29;
+    /* 0x2A */ u8 unk2A;
+    /* 0x2B */ u8 unk2B;
+    /* 0x2C */ u8 unk2C;
+    /* 0x2D */ u8 unk2D;
+    /* 0x2E */ u8 unk2E;
+    /* 0x2F */ u8 unk2F;
+    /* 0x30 */ u8 unk30;
+    /* 0x31 */ u8 unk31;
+} CrowdSetupEnt;
+
+typedef struct CrowdSetupWork {
+    /* 0x000 */ char unk000[0x3C];
+    /* 0x03C */ f32 unk3C;
+    /* 0x040 */ char unk040[0x118];
+    /* 0x158 */ CrowdSetupEnt *unk158;
+} CrowdSetupWork;
+
+extern s32 D_800A178C_main[][6];
+extern u8 D_8010C6E4_crowd_cover;
+extern s16 D_8010C6EC_crowd_cover[][3];
+extern f32 D_8010C704_crowd_cover[];
+extern CrowdIdx8 D_8010CB70_crowd_cover;
+extern CrowdMot3 D_8010CB78_crowd_cover;
+extern CrowdMdl3 D_8010CBD8_crowd_cover;
+extern char D_8010CBE0_crowd_cover[];
+void func_80107298_crowd_cover(omObjData *obj, u32 dataNum, u32 dataNum2, u16 player, u16 attr);
+void func_80107554_crowd_cover(omObjData *);
+void func_8001EF6C_main(s16, s16, char *);
+
+void func_80106D4C_crowd_cover(omObjData *obj) {
+    CrowdIdx8 idx = D_8010CB70_crowd_cover;
+    CrowdMot3 mot = D_8010CB78_crowd_cover;
+    CrowdMdl3 mdl = D_8010CBD8_crowd_cover;
+    CrowdSetupWork *data;
+    s32 pad[4];
+    CrowdSetupEnt *e;
+    s32 i;
+    u8 player;
+    s8 chr;
+    u32 m0;
+    u32 m2;
+    s32 k;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        if (D_8010C6E4_crowd_cover == GwPlayer[i].group) {
+            break;
+        }
+    }
+    player = i;
+    chr = GwPlayer[player].chr;
+    m0 = D_800A178C_main[chr][0];
+    m2 = D_800A178C_main[chr][2];
+    func_800E19F0_minigame(1);
+    func_80107298_crowd_cover(obj, m0, m2, player, 0x2C9);
+    data = obj->data;
+    obj->trans.x = D_8010C6EC_crowd_cover[D_8010C6E4_crowd_cover][0];
+    obj->trans.y = D_8010C6EC_crowd_cover[D_8010C6E4_crowd_cover][1];
+    obj->trans.z = D_8010C6EC_crowd_cover[D_8010C6E4_crowd_cover][2];
+    data->unk3C = D_8010C704_crowd_cover[D_8010C6E4_crowd_cover];
+    obj->rot.y = obj->rot.x = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 0.65f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y - 4.0, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelRotSet(obj->model[1], -50.0f, obj->rot.y, obj->rot.z);
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
+    e = data->unk158;
+    e->unk28 = i;
+    e->unk29 = chr;
+    e->unk2A = D_8010C6E4_crowd_cover;
+    e->unk18 = e->unk14 = data->unk3C;
+    e->unk2D = GwPlayer[player].stat & 1;
+    e->unk2E = 0;
+    e->unk2B = GwPlayer[player].cpu_difficulty;
+    e->unk24 = m0 | 0x2F;
+    e->unk2C = 0;
+    e->unk1C = 11.0f;
+    e->x = obj->trans.x;
+    e->y = obj->trans.y;
+    e->z = obj->trans.z;
+    e->unk20 = 0;
+    e->unk31 = func_80017790_main(obj->model[0], 2, idx.v[chr], m0 | mot.v[2][chr]);
+    e->unk2F = func_80017AD8_main(m0 | mot.v[0][chr]);
+    e->unk30 = func_80017AD8_main(m0 | mot.v[1][chr]);
+    func_8001C514_main(obj->model[0]);
+    k = 0x2BD;
+    for (i = 0; i < 3; i++) {
+        j = i + 2;
+        obj->model[j] = func_8000B108_main(mdl.v[i] | 0x590000, (u16)k);
+        func_8001EF6C_main(obj->model[j], obj->model[0], D_8010CBE0_crowd_cover);
+        func_8001C258_main(obj->model[j], 0x4000, 0x4000);
+    }
+    func_8001C258_main(obj->model[2], 4, 0);
+    obj->model[9] = func_8000B0A0_main(7, 0x2DD);
+    obj->func = func_80107554_crowd_cover;
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, 0x66), 1, 0);
+    func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(chr, 0x67), 1, 0x3C);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 2, 0x78);
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x36), 2, 0x78);
+    func_800E5690_minigame(obj, 0x26);
+    D_8010C6E4_crowd_cover++;
+}
 
 typedef struct CrowdCoverInitMot {
     /* 0x00 */ s16 unk0;
