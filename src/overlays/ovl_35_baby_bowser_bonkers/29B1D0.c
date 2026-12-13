@@ -60,6 +60,20 @@ typedef struct BonkersWork4C {
     /* 0x48 */ f32 unk48;
 } BonkersWork4C;
 
+typedef struct BonkersBlock {
+    char pad0[2];
+    s16 model;
+    s16 unk04;
+    s16 unk06;
+    char pad8[2];
+    s16 timer;
+    char padC[0xC];
+    f32 unk18;
+    char pad1C[0x10];
+    void (*func)();
+} BonkersBlock;
+void func_80108F9C_baby_bowser_bonkers();
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801059A0_baby_bowser_bonkers);
 
 void func_80105BB0_baby_bowser_bonkers(omObjData *obj) {
@@ -175,7 +189,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108D6C_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108E90_baby_bowser_bonkers);
+void func_80108E90_baby_bowser_bonkers(BonkersBlock *block) {
+    HmfModel *model = &HmfModelData[block->model];
+    f32 t;
+
+    block->unk06 = 4;
+    block->unk04 = 0;
+    block->unk18 = 110.0f;
+    t = 1.0f - block->timer / 5.0f;
+    if (t <= 0.0f) {
+        t = 0.0f;
+    }
+    model->scale.x = 1.0f;
+    model->scale.z = 1.0f;
+    model->scale.y = 0.4f - t * 0.35f;
+    model->unk44 = 0.0f;
+    if (block->timer >= 15.0f) {
+        block->timer = 0;
+        block->func = func_80108F9C_baby_bowser_bonkers;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108F9C_baby_bowser_bonkers);
 
