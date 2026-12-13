@@ -101,6 +101,26 @@ void func_8010BD04_storm_chasers(void);
 
 void func_801078E0_storm_chasers(omObjData *);
 
+typedef struct StormCloud28 {
+    s32 state;
+    char pad4[8];
+    f32 speed;
+    f32 accel;
+    char pad14[4];
+    f32 x;
+    f32 z;
+    char pad20[8];
+} StormCloud28;
+typedef struct StormPlayer58 {
+    s32 unk00;
+    char pad4[8];
+    s32 chr;
+    char pad10[0x34];
+    omObjData *obj;
+    char pad48[0x10];
+} StormPlayer58;
+extern f32 D_8010C8E4_storm_chasers[][5];
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -278,7 +298,21 @@ void func_8010834C_storm_chasers(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801083A8_storm_chasers);
+void func_801083A8_storm_chasers(omObjData *obj) {
+    s32 index = obj->work[0];
+    StormCloud28 *cloud = (StormCloud28 *)&D_8010CCE0_storm_chasers[index];
+    StormPlayer58 *player = (StormPlayer58 *)&D_8010CD80_storm_chasers[index];
+
+    obj->trans.x = player->obj->trans.x;
+    obj->trans.y = 100.0f;
+    obj->trans.z = player->obj->trans.z + 50.0f;
+    obj->rot.y = D_8010C8E4_storm_chasers[player->chr][0];
+    cloud->speed = 14.0f;
+    cloud->accel = 2.0f;
+    cloud->x = obj->trans.x;
+    cloud->z = obj->trans.z;
+    cloud->state = 2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80108478_storm_chasers);
 
