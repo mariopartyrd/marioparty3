@@ -6,7 +6,9 @@ extern Gfx D_8010E190_log_jam[];
 s32 func_8010DA84_log_jam(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
 
 typedef struct UnkLogJam0C {
-    /* 0x00 */ char unk_00[8];
+    /* 0x00 */ s16 index;
+    /* 0x02 */ s16 group;
+    /* 0x04 */ char unk_04[4];
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ char unk_0A[2];
 } UnkLogJam0C; // sizeof 0xC
@@ -448,7 +450,48 @@ s32 func_8010A300_log_jam(s32 arg0) {
     return temp_s1 & 0xFFFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010A344_log_jam);
+typedef struct LogJamWork10 {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ s16 digits;
+    /* 0x08 */ char unk08[4];
+    /* 0x0C */ s16 sprite;
+    /* 0x0E */ s16 sprite2;
+} LogJamWork10;
+
+extern LogJamWork10 *D_8010E5CC_log_jam;
+extern s16 D_8010E090_log_jam[];
+s32 func_8010A300_log_jam(s32 arg0);
+void func_8010A4C0_log_jam(omObjData *obj);
+
+void func_8010A344_log_jam(void) {
+    UnkLogJam0C *grp;
+    s32 i;
+    s32 j;
+    s32 x;
+
+    D_8010E5CC_log_jam->digits = func_8010A300_log_jam(0x34000F);
+    grp = D_8010E5D0_log_jam = HuMemAllocTag(0x18, 0x7918);
+    for (i = 0; i < 2; i++, grp++) {
+        x = D_8010E090_log_jam[i];
+        memset(grp, 0, 0xC);
+        grp->index = i;
+        grp->group = HuSprGrpCreate(10, 0);
+        for (j = 0; j < 10; j++) {
+            func_80055024_main(grp->group, j, D_8010E5CC_log_jam->digits, 0);
+            func_800550F4_main(grp->group, j, 0);
+            func_80054FF8_main(grp->group, j, 0);
+            func_80055458_main(grp->group, j, 0x100);
+            HuSprAttrSet(grp->group, j, 0x9000);
+            func_80054904_main(grp->group, j, x, 0x1C);
+            if (i == 0) {
+                x += 0x10;
+            } else {
+                x -= 0x10;
+            }
+        }
+    }
+    omAddObj(0x1E, 0, 0, -1, (void *)func_8010A4C0_log_jam);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010A4C0_log_jam);
 
@@ -457,12 +500,6 @@ void func_8010A6FC_log_jam(s16 arg0, s16 arg1) {
 
     temp->unk_08 = arg1;
 }
-
-typedef struct LogJamWork10 {
-    /* 0x00 */ char unk00[0xC];
-    /* 0x0C */ s16 sprite;
-    /* 0x0E */ s16 sprite2;
-} LogJamWork10;
 
 typedef struct LogJamFx34 {
     /* 0x00 */ u16 active;
@@ -475,7 +512,6 @@ typedef struct LogJamFx34 {
     /* 0x28 */ Vec scale;
 } LogJamFx34; // sizeof 0x34
 
-extern LogJamWork10 *D_8010E5CC_log_jam;
 extern LogJamFx34 *D_8010E5DC_log_jam;
 extern LogJamFx34 *D_8010E5E4_log_jam;
 void func_8010D950_log_jam(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
