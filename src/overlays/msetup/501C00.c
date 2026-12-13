@@ -477,7 +477,26 @@ void func_801068F4_msetup(MsetupCamKey *keys, f32 speed, void (*cb)(s16, s16, s1
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106DF8_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106FC0_msetup);
+extern s16 D_8011AA4A_msetup;
+
+f32 func_80106FC0_msetup(Vec *v, u32 mask, f32 radius) {
+    f32 ang;
+    u32 n;
+
+    n = ((u32(*)(void))func_801061E0_msetup)() & mask;
+    v->y -= n;
+    n = ((u32(*)(void))func_801061E0_msetup)() & 0x7FFFFFFF;
+    if (D_8011AA4A_msetup != 0) {
+        n %= 120;
+        n += 120;
+    } else {
+        n %= 360;
+    }
+    ang = n;
+    v->x = radius * sindf(ang);
+    v->z = radius * cosdf(ang);
+    return ang;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801070FC_msetup);
 
