@@ -60,6 +60,10 @@ typedef struct MagicBoxesProc {
 extern MagicBoxesProc *D_8010C9EC_game_guys_magic_boxes;
 extern s32 D_8010C9F4_game_guys_magic_boxes;
 
+extern u8 D_8010C250_game_guys_magic_boxes;
+extern u8 D_8010C9CA_game_guys_magic_boxes;
+extern s16 D_8010C9CC_game_guys_magic_boxes;
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -176,7 +180,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_801090F0_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_8010935C_game_guys_magic_boxes);
+void func_8010935C_game_guys_magic_boxes(omObjData *obj) {
+    if (D_8010C250_game_guys_magic_boxes != D_8010C9CA_game_guys_magic_boxes) {
+        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[D_8010C9CA_game_guys_magic_boxes]].unk02, 0, 4, 2);
+        D_8010C250_game_guys_magic_boxes = D_8010C9CA_game_guys_magic_boxes;
+    }
+    D_8010C9CC_game_guys_magic_boxes = HmfModelData[obj->model[0]].unk40 / 2.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_8010942C_game_guys_magic_boxes);
 
