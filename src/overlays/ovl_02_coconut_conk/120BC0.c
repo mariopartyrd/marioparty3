@@ -280,7 +280,38 @@ void func_8010641C_coconut_conk(void) {
     omSetStatBit(obj, 0xA0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80106468_coconut_conk);
+typedef struct CoconutPulse {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 state;
+    /* 0x06 */ char unk06[0x16];
+    /* 0x1C */ f32 scaleA;
+    /* 0x20 */ f32 scaleB;
+} CoconutPulse;
+extern CoconutPulse D_8010B484_coconut_conk;
+
+void func_80106468_coconut_conk(omObjData *obj) {
+    CoconutPulse *p = &D_8010B484_coconut_conk;
+
+    switch (p->state) {
+        case 0:
+            p->scaleA += 0.005f;
+            p->scaleB -= 0.005f;
+            if (p->scaleA > 1.1f) {
+                p->state = 1;
+            }
+            break;
+        case 1:
+            p->scaleA -= 0.005f;
+            p->scaleB += 0.005f;
+            if (p->scaleA < 1.0f) {
+                p->state = 0;
+            }
+            break;
+    }
+    obj->scale.x = obj->scale.y = obj->scale.z = p->scaleA;
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    Hu3DModelScaleSet(obj->model[1], p->scaleB, p->scaleB, p->scaleB);
+}
 
 void func_8010659C_coconut_conk(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x230005, 0x289);
