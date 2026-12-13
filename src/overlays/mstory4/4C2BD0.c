@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern s32 D_801120D4_mstory4[];
 extern s16 D_801120F4_mstory4[][2];
 extern s16 D_80112114_mstory4[];
@@ -2462,7 +2463,27 @@ f32 func_8010EA34_mstory4(void *arg0, f32 x, f32 y, f32 z, s32 frames, s32 turn)
     return 20.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010EC38_mstory4);
+void func_8010EC38_mstory4(void) {
+    s32 i;
+    s32 j;
+
+    D_80112352_mstory4 = func_8000B838_main(0x1D0028);
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            D_8011234A_mstory4[i][j] = InitEspriteSlot(D_80112352_mstory4, 0, 0);
+            func_8000BBD4_main(D_8011234A_mstory4[i][j], j * 160 + 80, i * 120 + 60);
+            func_8000BC48_main(D_8011234A_mstory4[i][j], 0x4000);
+        }
+    }
+    func_8000BC48_main(D_8011234A_mstory4[0][1], 1);
+    func_8000BC48_main(D_8011234A_mstory4[1][0], 2);
+    func_8000BC48_main(D_8011234A_mstory4[1][1], 3);
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            func_8000BB54_main(D_8011234A_mstory4[i][j]);
+        }
+    }
+}
 
 void func_8010EDA0_mstory4(void) {
     s32 i;
