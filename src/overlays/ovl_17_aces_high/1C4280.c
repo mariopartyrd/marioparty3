@@ -39,6 +39,13 @@ typedef struct AcesHighWork74 {
 extern s32 *D_8010DE70_aces_high[];
 void func_80047E90_main(s32, s32);
 
+typedef struct AhCamWork {
+    char pad0[2];
+    u16 cam;
+    char pad4[0x88];
+    f32 rotY;
+} AhCamWork;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
 void func_80105E44_aces_high(omObjData *obj) {
@@ -109,7 +116,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A51C_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A884_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A9D4_aces_high);
+void func_8010A9D4_aces_high(omObjData *obj) {
+    omObjData *plane = (omObjData *)obj->work[1];
+    AhCamWork *work = plane->data;
+
+    f32 pitch = (plane->trans.y - -250.0f) * 0.08f;
+
+    CRotM[work->cam].x = pitch;
+    CRotM[work->cam].z = 0.0f;
+    CRotM[work->cam].y = work->rotY;
+    CenterM[work->cam].x = plane->trans.x;
+    CenterM[work->cam].y = 0.0f;
+    CenterM[work->cam].z = plane->trans.z;
+    CZoomM[work->cam] = 650.0f;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", D_8010DDA8_aces_high);
 
