@@ -1291,7 +1291,173 @@ void func_8010A8DC_option(s32 mode, s32 *x, s32 *y) {
     *y = posY;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010A940_option);
+extern Vec D_80113580_option[];
+void func_80109B7C_option(s32, s32, s32, s32, s32, s32);
+void func_80113368_option(s32 arg0, s32 *arg1, s32 *arg2);
+void func_80113408_option(s32 arg0, u32 arg1);
+void func_8011323C_option(s32 arg0);
+void func_80113258_option(s32 arg0);
+void func_801133A0_option(s32 arg0);
+void func_80113440_option(s32 arg0);
+void func_80113384_option(s32 arg0);
+void func_80113424_option(s32 arg0);
+
+s32 func_8010A940_option(s32 mode, s32 btn) {
+    Vec pos;
+    Vec at;
+    s32 x;
+    s32 y;
+    s32 tx;
+    s32 ty;
+    Vec *p;
+
+    switch (mode) {
+        case 0:
+            if (btn & 0x200) {
+                mode = 2;
+                p = D_80113580_option;
+                HuVecCopy3F(&pos, &p[4]);
+                HuVecCopy3F(&at, &p[5]);
+                func_80107758_option(&pos, &at, 8);
+                func_80113258_option(6);
+                func_80113258_option(7);
+                func_80113368_option(0, &x, &y);
+                func_8010A8DC_option(2, &tx, &ty);
+                func_80109B7C_option(0, x, y, tx, ty, 8);
+                func_80113408_option(0, 0x4E0A);
+            } else if (btn & 0x100) {
+                mode = 3;
+                p = D_80113580_option;
+                HuVecCopy3F(&pos, &p[6]);
+                HuVecCopy3F(&at, &p[7]);
+                func_80107758_option(&pos, &at, 8);
+                func_80113258_option(6);
+                func_80113258_option(7);
+                func_80113368_option(0, &x, &y);
+                func_8010A8DC_option(3, &tx, &ty);
+                func_80109B7C_option(0, x, y, tx, ty, 8);
+                func_80113408_option(0, 0x4E09);
+            }
+            break;
+        case 2:
+            if (btn & 0x200) {
+                mode = 4;
+                p = D_80113580_option;
+                HuVecCopy3F(&pos, &p[8]);
+                HuVecCopy3F(&at, &p[9]);
+                func_80107758_option(&pos, &at, 20);
+                func_801133A0_option(0);
+                func_80113440_option(0);
+                func_80113368_option(0, &x, &y);
+                func_8010A8DC_option(4, &tx, &ty);
+                func_80109B7C_option(0, x, y, tx, ty, 20);
+                HuPrcSleep(12);
+                func_80113384_option(0);
+                func_80113424_option(0);
+                func_80113408_option(0, 0x4E0B);
+            } else if (btn & 0x100) {
+                mode = 0;
+                p = D_80113580_option;
+                HuVecCopy3F(&pos, &p[0]);
+                HuVecCopy3F(&at, &p[1]);
+                func_80107758_option(&pos, &at, 8);
+                func_80113368_option(0, &x, &y);
+                func_8010A8DC_option(0, &tx, &ty);
+                func_80109B7C_option(0, x, y, tx, ty, 8);
+                func_80113408_option(0, 0x4E06);
+                func_8011323C_option(6);
+                func_8011323C_option(7);
+            }
+            break;
+        case 3:
+            if (btn & 0x200) {
+                mode = 0;
+                p = D_80113580_option;
+                HuVecCopy3F(&pos, &p[0]);
+                HuVecCopy3F(&at, &p[1]);
+                func_80107758_option(&pos, &at, 8);
+                func_80113368_option(0, &x, &y);
+                func_8010A8DC_option(0, &tx, &ty);
+                func_80109B7C_option(0, x, y, tx, ty, 8);
+                func_80113408_option(0, 0x4E06);
+                func_8011323C_option(6);
+                func_8011323C_option(7);
+            } else if (btn & 0x100) {
+                mode = 5;
+                p = D_80113580_option;
+                HuVecCopy3F(&pos, &p[10]);
+                HuVecCopy3F(&at, &p[11]);
+                func_80107758_option(&pos, &at, 20);
+                func_801133A0_option(0);
+                func_80113440_option(0);
+                func_80113368_option(0, &x, &y);
+                func_8010A8DC_option(5, &tx, &ty);
+                func_80109B7C_option(0, x, y, tx, ty, 20);
+                HuPrcSleep(12);
+                func_80113384_option(0);
+                func_80113424_option(0);
+                func_80113408_option(0, 0x4E0B);
+            }
+            break;
+        case 4:
+            if (btn & 0x200) {
+                mode = 5;
+                p = D_80113580_option;
+                HuVecCopy3F(&pos, &p[10]);
+                HuVecCopy3F(&at, &p[11]);
+                func_80107758_option(&pos, &at, 8);
+                func_80113368_option(0, &x, &y);
+                func_8010A8DC_option(5, &tx, &ty);
+                func_80109B7C_option(0, x, y, tx, ty, 8);
+                func_80113408_option(0, 0x4E0B);
+            } else if (btn & 0x100) {
+                mode = 2;
+                p = D_80113580_option;
+                HuVecCopy3F(&pos, &p[4]);
+                HuVecCopy3F(&at, &p[5]);
+                func_80107758_option(&pos, &at, 20);
+                func_801133A0_option(0);
+                func_80113440_option(0);
+                func_80113368_option(0, &x, &y);
+                func_8010A8DC_option(2, &tx, &ty);
+                func_80109B7C_option(0, x, y, tx, ty, 20);
+                HuPrcSleep(12);
+                func_80113384_option(0);
+                func_80113424_option(0);
+                func_80113408_option(0, 0x4E0A);
+            }
+            break;
+        case 5:
+            if (btn & 0x200) {
+                mode = 3;
+                p = D_80113580_option;
+                HuVecCopy3F(&pos, &p[6]);
+                HuVecCopy3F(&at, &p[7]);
+                func_80107758_option(&pos, &at, 20);
+                func_801133A0_option(0);
+                func_80113440_option(0);
+                func_80113368_option(0, &x, &y);
+                func_8010A8DC_option(3, &tx, &ty);
+                func_80109B7C_option(0, x, y, tx, ty, 20);
+                HuPrcSleep(12);
+                func_80113384_option(0);
+                func_80113424_option(0);
+                func_80113408_option(0, 0x4E09);
+            } else if (btn & 0x100) {
+                mode = 4;
+                p = D_80113580_option;
+                HuVecCopy3F(&pos, &p[8]);
+                HuVecCopy3F(&at, &p[9]);
+                func_80107758_option(&pos, &at, 8);
+                func_80113368_option(0, &x, &y);
+                func_8010A8DC_option(4, &tx, &ty);
+                func_80109B7C_option(0, x, y, tx, ty, 8);
+                func_80113408_option(0, 0x4E0B);
+            }
+            break;
+    }
+    return mode;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_80113CB8_option);
 
