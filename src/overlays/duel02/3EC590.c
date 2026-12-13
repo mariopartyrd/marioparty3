@@ -218,6 +218,10 @@ extern f32 D_801165BC_duel02;
 
 s16 MBDMasuLinkMasuIdGet(u16, u16);
 
+extern s16 D_801165E0_duel02[];
+extern Vec D_801165E4_duel02[];
+extern s32 D_801165FC_duel02;
+
 void func_801059D0_duel02(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -732,7 +736,20 @@ void func_8010E908_duel02(void) {
     func_8001C92C_main(D_80117630_duel02->omObj1->model[0], 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010E958_duel02);
+void func_8010E958_duel02(s16 index) {
+    Object *obj;
+    Object **slot;
+    if ((*(&D_80117638_duel02[(s32)index])) == 0) {
+        obj = func_800D8010_name_81(0x2E, (s32)(&D_801165FC_duel02));
+        func_800D8944_name_81(obj);
+        *(&D_80117638_duel02[(s32)index]) = obj;
+        do {
+            obj->flags |= 2;
+            HuVecCopy3F(&obj->coords, (Vec *)(((u8 *)MBDMasuGet(D_801165E0_duel02[index])) + 8));
+            HuVecCopy3F(&obj->rot, &D_801165E4_duel02[index]);
+        } while (0);
+    }
+}
 
 void func_8010EA10_duel02(void) {
     s32 i;
