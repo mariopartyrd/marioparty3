@@ -728,7 +728,19 @@ spin:
     func_800D918C_name_81(D_80109208_opduel, -1, 0, 5, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80108FDC_opduel);
+extern Process *D_80109218_opduel;
+void func_801066B8_opduel(void);
+
+void func_80108FDC_opduel(void) {
+    D_80109218_opduel = omAddPrcObj(func_801066B8_opduel, 0x300, 0x2000, 0);
+    HuPrcChildLink(HuPrcCurrentGet(), D_80109218_opduel);
+    HuPrcChildWait();
+    func_80106D18_opduel();
+    D_800D530C_main = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80109050_opduel(void) {
     if (WipeStatGet() == 0) {
