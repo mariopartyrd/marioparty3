@@ -51,4 +51,26 @@ void func_8008A6D0_main(f32 mf[4][4], Vec *t) {
     mf[0][0] = mf[1][1] = mf[2][2] = mf[3][3] = one;
 }
 
-INCLUDE_ASM("asm/nonmatchings/8B1C0", func_8008A730_main);
+void func_8008A730_main(Mtx *m, const Vec *t) {
+    u32 *p = (u32 *)m;
+    u32 x = (s32)(t->x * 65536.0f);
+    u32 y = (s32)(t->y * 65536.0f);
+    u32 z = (s32)(t->z * 65536.0f);
+
+    p[0] = 0x10000;
+    p[1] = 0;
+    p[2] = 1;
+    p[3] = 0;
+    p[4] = 0;
+    p[5] = 0x10000;
+    p[6] = (x & 0xFFFF0000) | (y >> 16);
+    p[7] = (z & 0xFFFF0000) | 1;
+    p[8] = 0;
+    p[9] = 0;
+    p[10] = 0;
+    p[11] = 0;
+    p[12] = 0;
+    p[13] = 0;
+    p[14] = ((x << 16) & 0xFFFF0000) | (y & 0xFFFF);
+    p[15] = (z << 16) & 0xFFFF0000;
+}
