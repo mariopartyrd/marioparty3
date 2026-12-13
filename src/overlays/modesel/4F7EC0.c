@@ -1593,7 +1593,20 @@ void func_80109B74_modesel(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80109BC0_modesel);
+void func_80109BC0_modesel(omObjData *obj) {
+    s32 idx;
+    s32 cnt;
+    f32 s;
+    f32 a;
+
+    idx = obj->work[0];
+    cnt = obj->work[1];
+    a = cnt * 1.4117647f;
+    s = sindf(a);
+    func_8010648C_modesel(idx);
+    func_8010B75C_modesel(idx, 0.0f, s * 8.0f + 8.0f + 8.0f, 0.0f, s * 16.0f + 20.0f);
+    obj->work[1] = cnt + 4;
+}
 
 void func_80109C8C_modesel(s32 index) {
     ModeselObj18 *slot;
