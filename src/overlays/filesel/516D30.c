@@ -1363,7 +1363,53 @@ s32 func_80109968_filesel(s32 arg0) {
     return temp_s0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_801099A8_filesel);
+s32 func_801099A8_filesel(s32 cur, s32 f0, s32 f1, s32 f2) {
+    s32 flags[3];
+    s32 btn;
+    s32 pad;
+    s32 timer;
+
+    timer = 0;
+    flags[0] = f0;
+    flags[1] = f1;
+    flags[2] = f2;
+    func_8010AB60_filesel(0x12, cur);
+    while (TRUE) {
+        HuPrcVSleep();
+        func_8010AB1C_filesel(0x12, cur);
+        func_8010AB58_filesel(0x12, -(timer / 8));
+        timer = (timer < 20) ? timer + 1 : 0;
+        btn = D_800D1244_main;
+        pad = func_80111B14_filesel(0);
+        if (pad != -1) {
+            btn |= pad;
+        }
+        if (D_800D5558_main[0] & 0x4000) {
+            return -1;
+        }
+        if (D_800D5558_main[0] & 0x8000) {
+            HuAudFXPlay(3);
+            if (flags[cur] == 1) {
+                break;
+            }
+        } else if (btn & 0x200) {
+            do {
+                if (--cur < 0) {
+                    cur = 2;
+                }
+            } while (flags[cur] != 1);
+            func_8010AB60_filesel(0x12, cur);
+        } else if (btn & 0x100) {
+            do {
+                if (++cur >= 3) {
+                    cur = 0;
+                }
+            } while (flags[cur] != 1);
+            func_8010AB60_filesel(0x12, cur);
+        }
+    }
+    return cur;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80109B2C_filesel);
 
