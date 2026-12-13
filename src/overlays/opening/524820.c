@@ -982,12 +982,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoObjKill);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoObjCreate);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112A74_opening);
+void func_80112A74_opening(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.mot.model;
 
-void func_80112A74_opening(void);
+    if (D_80117388_opening[index].time < 0) {
+        if (opMotionEndCheck(model)) {
+            opMotionShiftSet(model, D_80117388_opening[index].u.mot.altMotion, 4, 4, 2);
+            D_80117388_opening[index].time = 0;
+        }
+    } else if (D_80117388_opening[index].time >= D_80117388_opening[index].maxTime) {
+        opMotionShiftSet(model, D_80117388_opening[index].u.mot.motion, 4, 4, 0);
+        D_80117388_opening[index].time = -1;
+    } else {
+        D_80117388_opening[index].time++;
+    }
+}
 
 void func_80112BA0_opening(s32 index, s32 model, s32 motion, s32 altMotion, s32 time, s32 maxTime) {
-    opDemoObjCreate(index, func_80112A74_opening);
+    opDemoObjCreate(index, (void (*)(void))func_80112A74_opening);
     D_80117388_opening[index].u.mot.model = model;
     D_80117388_opening[index].u.mot.motion = motion;
     D_80117388_opening[index].u.mot.altMotion = altMotion;
