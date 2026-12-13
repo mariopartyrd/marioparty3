@@ -146,7 +146,19 @@ void func_80105CBC_puddle_paddle(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105CE0_puddle_paddle);
+void func_80105CE0_puddle_paddle(void) {
+    if (CRot.x > 360.0f) {
+        CRot.x -= 360.0f;
+    } else if (CRot.x < 0.0f) {
+        CRot.x += 360.0f;
+    }
+    if (CRot.y > 360.0f) {
+        CRot.y -= 360.0f;
+    } else if (CRot.y < 0.0f) {
+        CRot.y += 360.0f;
+    }
+    func_8010BC14_puddle_paddle(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105DBC_puddle_paddle);
 
