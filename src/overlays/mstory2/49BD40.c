@@ -370,7 +370,27 @@ void func_80105B44_mstory2(void) {
     func_8005A6B0_main();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80105B60_mstory2);
+extern s16 D_8011CA80_mstory2[];
+void func_80105B60_mstory2(void) {
+    s16 g;
+    s16 p;
+    s16 n;
+
+    n = 0;
+    for (g = 0; g < 4; g++) {
+        for (p = 0; p < 4; p++) {
+            if (g == GwPlayer[p].group) {
+                D_8011CA80_mstory2[n++] = p;
+            }
+            if (n >= 4) {
+                break;
+            }
+        }
+        if (n >= 4) {
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80105C1C_mstory2);
 
