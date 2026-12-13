@@ -6008,7 +6008,37 @@ void func_80115FB0_w05(s32 index) {
     D_80120880_w05[index]->trans.x = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011604C_w05);
+void func_8011604C_w05(void) {
+    s32 var_s1;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        D_80120880_w05[i] = 0;
+        D_80120870_w05[i] = 0;
+
+        if (MBPlayerGet(i)->rev & 2) {
+            var_s1 = 0;
+        } else {
+            var_s1 = -1;
+        }
+
+        if (MBPlayerGet(i)->rev & 4) {
+            var_s1 = 1;
+        }
+        if (MBPlayerGet(i)->rev & 0x20) {
+            var_s1 = 2;
+        }
+        if (MBPlayerGet(i)->rev & 0x40) {
+            var_s1 = 3;
+        }
+        if (var_s1 != -1) {
+            func_80115EB0_w05(i, var_s1);
+            func_80115FB0_w05(i);
+        }
+    }
+
+    func_800F8D54_shared_board(&func_80115CA0_w05);
+}
 
 void func_8011614C_w05(void) {
     GW_SYSTEM *loc = &GwSystem;
