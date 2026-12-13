@@ -67,6 +67,12 @@ Process *func_800DD6C4_shared_board(s8);
 
 extern s32 D_8010B8E8_w10[];
 
+Object *MBModelLinkCreate(Object *src);
+void MBModelTempAllocFree(Object *arg0);
+extern Object *D_8010BA30_w10;
+extern Vec D_8010B818_w10[];
+extern Vec D_8010B854_w10[];
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -102,7 +108,26 @@ void func_80105C28_w10(void) {
     func_80105B90_w10();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105C48_w10);
+void func_80105C48_w10(s16 index) {
+    Object *obj;
+
+    if (D_8010BA38_w10[index] != 0) {
+        return;
+    }
+    if (D_8010BA30_w10 == NULL) {
+        obj = MBModelCreate(0x1E, NULL);
+        MBModelTempAllocFree(obj);
+        D_8010BA30_w10 = obj;
+    } else {
+        obj = MBModelLinkCreate(D_8010BA30_w10);
+    }
+    D_8010BA38_w10[index] = (s32)obj;
+    obj->flags |= 2;
+    HuVecCopy3F(&obj->coords, &MBMasuGet(0x2F)->coords);
+    HuVecAdd(&obj->coords, &D_8010B818_w10[index], &obj->coords);
+    obj->omObj1->rot.x = D_8010B854_w10[index].x;
+    obj->omObj1->rot.z = D_8010B854_w10[index].z;
+}
 
 void func_80105D6C_w10(void) {
     s32 i;
