@@ -63,7 +63,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80107798_treadmill_grill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801084B4_treadmill_grill);
+void func_801084B4_treadmill_grill(omObjData *obj) {
+    TreadmillExtra *ext;
+    s32 i;
+    s32 chr = GwPlayer[0].chr;
+    s32 b = D_800A1790_main[chr][0];
+    s32 a = D_800A178C_main[chr][0];
+
+    func_80106DA0_treadmill_grill(obj, a, b, 0, 0, 250.0f, -500.0f);
+    ext = obj->data;
+    i = rand8() & 3;
+    obj->trans.x = D_8010AFB0_treadmill_grill[i].x;
+    obj->trans.y = D_8010AFB0_treadmill_grill[i].y;
+    obj->trans.z = D_8010AFB0_treadmill_grill[i].z;
+    D_8010AFB0_treadmill_grill[i].x = D_8010AFB0_treadmill_grill[i].y = D_8010AFB0_treadmill_grill[i].z = 0.0f;
+    ext->rotY = i * 90.0f + 135.0f;
+}
 
 void func_801085D8_treadmill_grill(omObjData *obj) {
     TreadmillExtra *ext;
