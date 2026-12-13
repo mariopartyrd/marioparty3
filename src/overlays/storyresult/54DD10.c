@@ -218,7 +218,16 @@ Process *func_8010832C_storyresult(s16 *handle, s16 id) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801083A4_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801085E8_storyresult);
+void func_801085E8_storyresult(s16 arg0, s16 arg1, s16 arg2, short arg3, s32 arg4, s32 arg5) {
+    func_80055458_main(arg0, arg1, 0x100);
+    HuSprAttrReset(arg0, arg1, 0xFFFF);
+    HuSprAttrSet(arg0, arg1, 0x9000);
+    HuSprScaleSet(arg0, arg1, 1.0f, 1.0f);
+    func_800550F4_main(arg0, arg1, 0);
+    func_80055024_main(arg0, arg1, arg2, 0);
+    HuSprPriSet(arg0, arg1, arg3 & 0xFFFF);
+    func_80054904_main(arg0, arg1, (s16)arg4, (s16)arg5);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801086E4_storyresult);
 
