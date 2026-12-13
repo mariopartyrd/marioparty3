@@ -289,7 +289,42 @@ void func_8010CBB8_inst(u8 arg0) {
     func_80055024_main(window->unk_6C, D_8010DCA8_inst.choice, window->unk_6E[D_8010DCA8_inst.choice], arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010CC14_inst);
+void func_8010CC14_inst(void) {
+    s32 mask;
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        func_8005B6BC_main(D_8010DCA8_inst.window, GwPlayer[D_8010D400_inst[i]].chr + 0x1C00, i);
+    }
+    mask = 0;
+    switch (D_8010D40A_inst) {
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            mask |= 1 << GwPlayer[D_8010D400_inst[0]].pad;
+            break;
+        case 4:
+            for (i = 0; i < 2; i++) {
+                if (!(GwPlayer[D_8010D400_inst[i]].stat & 1)) {
+                    mask |= 1 << GwPlayer[D_8010D400_inst[i]].pad;
+                }
+            }
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        default:
+            for (i = 0; i < 4; i++) {
+                if (!(GwPlayer[D_8010D400_inst[i]].stat & 1)) {
+                    mask |= 1 << GwPlayer[D_8010D400_inst[i]].pad;
+                }
+            }
+            break;
+    }
+    func_8005FE54_main(D_8010DCA8_inst.window, mask);
+}
 
 s16 func_8003A37C_main(void *gMes, const char *arg1, u8 arg2, s16 arg3, s16 arg4);
 
