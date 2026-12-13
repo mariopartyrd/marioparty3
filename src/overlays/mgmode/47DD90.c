@@ -61,6 +61,10 @@ typedef struct FallParticleOwner {
     /* 0x58 */ FallParticle *list;
 } FallParticleOwner;
 
+void func_801189C4_mgmode(s16);
+extern s16 D_8011B678_mgmode[][4];
+extern s16 D_8011B698_mgmode[];
+
 s16 func_80116B20_mgmode(void) {
     s16 sprGrp;
     s16 i;
@@ -313,7 +317,20 @@ void func_801188A4_mgmode(s16 arg0) {
     D_8011A3F8_mgmode[arg0] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801188BC_mgmode);
+void func_801188BC_mgmode(omObjData *obj) {
+    s16 idx = ((s16 *)obj->work)[1];
+    s16 i;
+
+    if (D_8011A3F8_mgmode[idx] != 0) {
+        for (i = 0; i < 4; i++) {
+            func_8001C258_main(D_8011B678_mgmode[idx][i], 4, 0);
+            if (!((D_8011B698_mgmode[idx] + i) & 3)) {
+                func_801189C4_mgmode(D_8011B678_mgmode[idx][i]);
+            }
+        }
+        D_8011B698_mgmode[idx]++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801189C4_mgmode);
 
