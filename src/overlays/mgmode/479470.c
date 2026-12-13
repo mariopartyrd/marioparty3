@@ -1073,4 +1073,54 @@ void func_80116260_mgmode(void) {
     memset(D_8011B610_mgmode[2], 0xFF, 0x4B00);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801162B4_mgmode);
+extern u8 D_800D2008_main;
+#define PIX_SET(buf, row, x, v)                           \
+    {                                                     \
+        u8 *pp = &(buf)[((row) + (x)) / 2];               \
+        u8 cc = *pp;                                      \
+        *pp = ((x) & 1) ? (cc & 0xF0) : (cc & 0xF);       \
+        cc = *pp;                                         \
+        *pp = ((x) & 1) ? (cc | (v)) : (cc | ((v) << 4)); \
+    }
+#define PIXB(buf, i, x, v)                                \
+    {                                                     \
+        u8 *pp = &(buf)[(i) / 2];                         \
+        u8 cc;                                            \
+        *pp &= ((x) & 1) ? 0xF0 : 0xF;                    \
+        cc = *pp;                                         \
+        *pp = ((x) & 1) ? (cc | (v)) : (cc | ((v) << 4)); \
+    }
+
+void func_801162B4_mgmode(f32 cx, f32 ang) {
+    u8 *p;
+    u8 c;
+    s16 y;
+    s16 x;
+    s16 l;
+    s16 r;
+    f32 s;
+    f32 w;
+
+    p = ((u8 *)D_8011B610_mgmode[D_800D2008_main]);
+    s = sindf(ang);
+    for (y = 0; y < 120; y++) {
+        w = s * (y + 100);
+        l = cx - w;
+        r = cx + w;
+        for (x = 0; x < 320; x++) {
+            if (l < x && x < r) {
+                c = *p;
+                *p = (x & 1) ? (c & 0xF0) : (c & 0xF);
+            } else {
+                c = *p;
+                *p = (x & 1) ? (c | 0xF) : (c | 0xF0);
+            }
+            p += x & 1;
+        }
+        PIXB(((u8 *)D_8011B610_mgmode[D_800D2008_main]), y * 320 + l - 1, l - 1, 0xA);
+        PIXB(((u8 *)D_8011B610_mgmode[D_800D2008_main]), y * 320 + r + 1, r + 1, 0xA);
+        PIX_SET(((u8 *)D_8011B610_mgmode[D_800D2008_main]), y * 320, l, 4);
+        PIX_SET(((u8 *)D_8011B610_mgmode[D_800D2008_main]), y * 320, r, 4);
+    }
+    HuSprGet(D_8011B61E_mgmode, 0)->unk_84->unk00->unk00 = D_8011B610_mgmode[D_800D2008_main];
+}
