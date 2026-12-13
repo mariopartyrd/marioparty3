@@ -1,4 +1,6 @@
 #include "common.h"
+extern Vec D_80115950_mstory3;
+extern Vec D_8011595C_mstory3;
 
 void func_800138EC_main(s16, s32, s32);
 
@@ -1185,7 +1187,27 @@ void func_80110998_mstory3(omObjData *obj) {
     CAST(0).func = func_8010D774_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80110A84_mstory3);
+void func_80110A84_mstory3(omObjData *obj) {
+    if (CAST(0).flags == 0) {
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+        func_80107070_mstory3(obj, &D_80115950_mstory3, 10);
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+        CAST(0).flags = 1;
+        CAST(0).func = (void *)func_8010D774_mstory3;
+    } else if (CAST(0).flags == 1) {
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+        func_80107070_mstory3(obj, &D_8011595C_mstory3, 10);
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+        CAST(0).flags = 2;
+        CAST(0).func = (void *)func_8010D774_mstory3;
+    } else if (CAST(0).flags == 2) {
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+        func_80107070_mstory3(obj, &D_80115950_mstory3, 10);
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+        CAST(0).flags = 0;
+        CAST(0).func = (void *)func_8010D774_mstory3;
+    }
+}
 
 void func_80110CAC_mstory3(void) {
 }
