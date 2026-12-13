@@ -423,6 +423,10 @@ extern void *D_8011CABC_w03;
 extern s16 D_8011CAD8_w03[3];
 extern s32 D_8011CAEC_w03;
 
+void func_80107D54_w03(s16);
+extern s16 D_8011C1D8_w03[];
+extern s32 D_8011EAC0_w03;
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1095,7 +1099,22 @@ void func_80107ECC_w03(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80107F30_w03);
+void func_80107F30_w03(void) {
+    s32 i;
+
+    D_8011EAC0_w03 = 0;
+    for (i = 0; i < 8; i++) {
+        D_8011EAC8_w03[i] = 0;
+        D_8011EAE8_w03[i] = 0;
+        MBKinokoEffKillHookSet(func_80107ECC_w03);
+        if (GWBoardFlagCheck(D_8011C1D8_w03[i]) == 0) {
+            func_80107D54_w03(i);
+        }
+    }
+    if (GwSystem.boardData.halfWordBytes[0] != -1) {
+        func_80107D54_w03(GwSystem.boardData.halfWordBytes[0]);
+    }
+}
 
 void func_80107FF8_w03(s16 arg0) {
     Object *obj;
