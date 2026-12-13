@@ -57,6 +57,14 @@ extern omObjData *D_8010C73C_end_of_the_line[];
 extern u8 D_8010C5B8_end_of_the_line;
 extern s32 D_800A178C_main[][6];
 
+typedef struct EolCart3C {
+    char pad0[0x30];
+    s16 unk30[3];
+    s16 unk36;
+    char pad38[4];
+} EolCart3C;
+extern omObjData *D_8010C744_end_of_the_line[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 void func_80105E0C_end_of_the_line(omObjData *obj) {
@@ -93,7 +101,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80106CDC_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80107F0C_end_of_the_line);
+void func_80107F0C_end_of_the_line(void) {
+    EolCart3C *data;
+    omObjData *obj;
+    s32 i;
+    s32 j;
+    for (i = 0; i < 2; i++) {
+        D_8010C744_end_of_the_line[i] = (obj = omAddObj(40, 3, 0, -1, 0));
+        omSetStatBit(obj, 0x100);
+        data = (obj->data = HuMemAllocTag(0x3C, 0x7918));
+        for (j = 0; j < 3; j++) {
+            data->unk30[j] = 0;
+            obj->model[j] = func_8000B108_main(0x540010, 0xA8D);
+        }
+
+        data->unk36 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80107FF0_end_of_the_line);
 
