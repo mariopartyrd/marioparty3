@@ -49,6 +49,15 @@ void func_80108D28_bounce_n_trounce(omObjData *);
 
 void func_80108CA8_bounce_n_trounce(omObjData *);
 
+typedef struct BntHop {
+    s16 unk0;
+    s16 state;
+    f32 y;
+    u16 timer;
+} BntHop;
+void func_80106854_bounce_n_trounce(omObjData *);
+extern omObjData *D_8010AED0_bounce_n_trounce;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801059A0_bounce_n_trounce);
 
 void func_80105C84_bounce_n_trounce(omObjData *obj) {
@@ -70,7 +79,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 void func_8010675C_bounce_n_trounce(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80106764_bounce_n_trounce);
+void func_80106764_bounce_n_trounce(omObjData *obj) {
+    BntHop *work = obj->data;
+
+    if (D_8010AED0_bounce_n_trounce->work[0] == 0) {
+        omSetTra(obj, obj->trans.x, 0.0f, obj->trans.z);
+        obj->func = NULL;
+        return;
+    }
+    if (work->y == 0.0f) {
+        omSetTra(obj, obj->trans.x, 0.0f, obj->trans.z);
+        work->y = -15.0f;
+    } else {
+        omSetTra(obj, obj->trans.x, work->y, obj->trans.z);
+        work->y = 0.0f;
+    }
+    if (--work->timer == 0) {
+        work->y = -4.4f;
+        work->state = 2;
+        obj->func = func_80106854_bounce_n_trounce;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80106854_bounce_n_trounce);
 
