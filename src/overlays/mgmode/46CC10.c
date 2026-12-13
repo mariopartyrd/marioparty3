@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct MgTeamSpr {
     s32 id;
     u16 attr;
@@ -596,7 +597,107 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A464_mgmode);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A46C_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_801076B0_mgmode);
+extern u8 D_800D1FF0_main;
+extern s32 D_801191E4_mgmode[];
+extern char *D_801192D8_mgmode[];
+extern u8 D_801192F4_mgmode[];
+extern u8 D_8011B6B0_mgmode[][25];
+
+typedef struct MgBoardFace {
+    u8 n;
+    char pad1[3];
+    s16 idx[10];
+} MgBoardFace;
+
+typedef struct MgBoardPart {
+    char pad0[0x2C];
+    s16 start;
+    s16 count;
+    char pad30[0x38];
+} MgBoardPart;
+
+void func_801076B0_mgmode(void) {
+    s16 order[20];
+    Vec tmp;
+    HmfData *hmf;
+    MgBoardFace *face;
+    Vtx *vtx;
+    s16 model;
+    s16 i;
+    s16 k;
+    s16 j;
+    s16 f;
+    s16 part;
+    s16 n;
+    s16 t;
+    f32 x;
+    f32 y;
+    f32 z;
+    void *data;
+
+    func_8002367C_main((s32)D_8011A808_mgmode, (void *)(func_8001D33C_main(D_8011B8A8_mgmode[6], D_8011A46C_mgmode) + 0x58));
+    func_8002367C_main((s32)D_8011A848_mgmode, (void *)(func_8001D33C_main(D_8011B8A8_mgmode[3], D_8011A404_mgmode) + 0x58));
+    func_8002367C_main((s32)D_8011A888_mgmode, (void *)(func_8001D33C_main(D_8011B8A8_mgmode[3], D_8011A40C_mgmode) + 0x58));
+    model = D_8011B8A8_mgmode[2];
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    hmf = HmfModelData[model].hmf;
+    for (i = 0; i < 7; i++) {
+        part = func_8002C834_main(hmf, D_801192D8_mgmode[i]);
+        face = (MgBoardFace *)(*(s32 *)hmf->unkB0) + ((MgBoardPart *)hmf->unk60)[part].start;
+        vtx = hmf->unk40;
+        n = ((MgBoardPart *)hmf->unk60)[part].count;
+        for (k = 0; k < n; k++, face++) {
+            x = y = z = 0.0f;
+            for (j = 0; j < face->n; j++) {
+                x += vtx[face->idx[j]].v.ob[0];
+                y += vtx[face->idx[j]].v.ob[1];
+                z += vtx[face->idx[j]].v.ob[2];
+            }
+            D_8011AA80_mgmode[i][k].x = x / face->n;
+            D_8011AA80_mgmode[i][k].y = y / face->n;
+            D_8011AA80_mgmode[i][k].z = z / face->n;
+            order[k] = k;
+        }
+        for (j = n - 1; j >= 0; j--) {
+            for (f = 0; f < j; f++) {
+                if (D_8011AA80_mgmode[i][f].x > D_8011AA80_mgmode[i][f + 1].x) {
+                    tmp = D_8011AA80_mgmode[i][f];
+                    D_8011AA80_mgmode[i][f] = D_8011AA80_mgmode[i][f + 1];
+                    D_8011AA80_mgmode[i][f + 1] = tmp;
+                    t = order[f];
+                    order[f] = order[f + 1];
+                    order[f + 1] = t;
+                }
+            }
+        }
+        for (k = 0; k < n; k++) {
+            face = (MgBoardFace *)(*(s32 *)hmf->unkB0) + (((MgBoardPart *)hmf->unk60)[part].start + order[k]);
+            for (f = 0; f < D_800D1FF0_main; f++) {
+                vtx = hmf->unk44[f];
+                for (j = 0; j < face->n; j++) {
+                    if (D_8011B6B0_mgmode[D_801191E4_mgmode[i]][k] != 0xFF) {
+                        if (i == 6 && k == 0) {
+                            vtx[face->idx[j]].v.tc[0] += 0x1000;
+                        } else {
+                            vtx[face->idx[j]].v.tc[0] += D_801192F4_mgmode[i] << 9;
+                        }
+                    } else {
+                        vtx[face->idx[j]].v.tc[0] += 0xE00;
+                    }
+                }
+            }
+        }
+    }
+    model = D_8011B8A8_mgmode[15];
+    data = DataRead(0xA002A);
+    HmfAnimCreate(HmfModelData[model].hmf, data, 0, "c160n_0_DEF");
+    DataClose(data);
+    func_8001C448_main(model);
+    func_8001C514_main(model);
+}
 
 void func_80107D0C_mgmode(s32 arg0, s16 arg1, s16 arg2) {
     s16 win[10];
