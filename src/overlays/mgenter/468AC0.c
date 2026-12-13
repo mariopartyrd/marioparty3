@@ -13,7 +13,18 @@ void func_801089A0_mgenter(omObjData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_801059D0_mgenter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80105C60_mgenter);
+extern s16 D_800D1FE0_main;
+
+void func_80105C60_mgenter(void) {
+    Hu3DCamInit(1);
+    Hu3DAnimInit(1);
+    func_800142A0_main(0x19);
+    omInitObjMan(0x33, 0x19);
+    omOvlHisChg(0, 0x68, 0, 4);
+    omOvlCallEx(0x70, 0, 2);
+    _SetFlag(0xD);
+    D_800D1FE0_main++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80105CD8_mgenter);
 
