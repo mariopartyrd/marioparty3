@@ -233,7 +233,26 @@ u32 func_80106208_msetup(u32 arg0) {
     return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106260_msetup);
+typedef struct MsetupCamSet {
+    /* 0x00 */ Vec rot;
+    /* 0x0C */ Vec center;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 fov;
+} MsetupCamSet;
+
+void func_80106260_msetup(MsetupCamSet *c) {
+    f32 fov;
+
+    CRot = c->rot;
+    D_8011A994_msetup = CRot;
+    Center = c->center;
+    CZoom = c->zoom;
+    fov = c->fov;
+    if (fov != D_80119414_msetup) {
+        D_80119414_msetup = fov;
+        Hu3DCamSetPerspective(0, fov, D_8011A940_msetup, D_8011A93C_msetup);
+    }
+}
 
 extern s8 D_80119418_msetup;
 extern Vec D_8011A920_msetup;
