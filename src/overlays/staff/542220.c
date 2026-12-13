@@ -520,8 +520,6 @@ void func_8010B4B4_staff(s16 group, s16 member, s16 value) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B514_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B794_staff);
-
 typedef struct StaffSprSlot {
     /* 0x00 */ s16 group;
     /* 0x02 */ char unk02[4];
@@ -529,6 +527,55 @@ typedef struct StaffSprSlot {
 } StaffSprSlot;
 extern StaffSprSlot *D_801114C8_staff;
 extern StaffSprSlot *D_80111508_staff;
+
+extern s16 D_80111490_staff[27];
+extern s16 D_801114D0_staff[28];
+extern u16 D_8011150C_staff;
+extern u16 D_8011150E_staff;
+
+void func_8010B794_staff(s16 type) {
+    StaffSprSlot *slots;
+    StaffSprSlot *slot;
+    s16 *sprites;
+    s16 count;
+    s16 num;
+    s32 i;
+
+    switch (type) {
+        case 0:
+        default:
+            slots = D_801114C8_staff;
+            sprites = D_80111490_staff;
+            count = D_8011150C_staff;
+            num = 27;
+            break;
+        case 1:
+            slots = D_80111508_staff;
+            sprites = D_801114D0_staff;
+            count = D_8011150E_staff;
+            num = 28;
+            break;
+    }
+    if (slots == NULL) {
+        return;
+    }
+    for (i = 0, slot = slots; i < count; i++, slot++) {
+        HuSprGrpKill(slot->group);
+    }
+    HuMemFree(slots);
+    for (i = 0; i < num; i++, sprites++) {
+        HuSprKill(*sprites);
+    }
+    switch (type) {
+        case 0:
+        default:
+            D_801114C8_staff = NULL;
+            break;
+        case 1:
+            D_80111508_staff = NULL;
+            break;
+    }
+}
 
 void func_8010B8C0_staff(s16 type, s16 index, s16 show) {
     StaffSprSlot *entry;
