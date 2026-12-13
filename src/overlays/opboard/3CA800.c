@@ -205,7 +205,118 @@ void func_80106388_opboard(void) {
     D_80108F34_opboard = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801066F0_opboard);
+extern u32 *D_80108EF4_opboard[];
+extern GW_PLAYER *D_80109068_opboard[4];
+Object *MBModelFileCreate(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u32 *arg4);
+extern Vec D_80108DA4_opboard[4];
+extern Object *D_80108F24_opboard;
+extern Vec D_80108D74_opboard;
+extern s16 D_80108F2C_opboard;
+extern omObjData *D_80108F3C_opboard;
+extern omObjData *D_80108F28_opboard;
+extern s32 D_80108F40_opboard;
+void MBPlayerModelCreate(s16 playerNo, u32 *arg1, s32 arg2);
+void MBModelTempAllocFree(Object *arg0);
+void MBModelDispOff(Object *arg0);
+void MBModelKill(Object *arg0);
+void MBBackTPLvlSet(u8 arg0);
+void func_800138EC_main(s16, s32, s32);
+void func_801061FC_opboard(omObjData *obj);
+void func_801062CC_opboard(omObjData *obj);
+void func_801066F0_opboard(void) {
+    s32 i;
+    f32 s;
+    f32 scale;
+
+    for (i = 0; i < 4; i++) {
+        D_80109068_opboard[i] = MBPlayerGet(i);
+        MBPlayerModelCreate(i, D_80108EF4_opboard[GwPlayer[i].chr], 2);
+        HuVecCopy3F(&D_80109068_opboard[i]->player_obj->coords, &D_80108DA4_opboard[i]);
+        MBModelTempAllocFree(D_80109068_opboard[i]->player_obj);
+        D_80109068_opboard[i]->stat |= 4;
+    }
+    D_80108F1C_opboard = MBModelFileCreate(0x1301FE, -1, 1.0f, 0.0f, NULL);
+    D_80108F24_opboard = MBModelFileCreate(0x1301FD, -1, 1.0f, 0.0f, NULL);
+    HuVecCopy3F(&D_80108F1C_opboard->coords, &D_80108D74_opboard);
+    HuVecCopy3F(&D_80108F24_opboard->coords, &D_80108D74_opboard);
+    D_80108F24_opboard->coords.y = 0.0f;
+    HuVecCopyXYZ(&D_80108F24_opboard->scale, D_80108F24_opboard->coords.y, D_80108F24_opboard->coords.y, D_80108F24_opboard->coords.y);
+    D_80108F2C_opboard = func_8000CED8_main(0xB0004, 0x6A9);
+    func_8000CD00_main(D_80108F2C_opboard, 2.0f, 20.0f, 1.0f);
+    func_8000D018_main(D_80108F2C_opboard, 40.0f);
+    func_800138EC_main(D_80108F2C_opboard, 1, 0);
+    MBBackTPLvlSet(0x80);
+    WipeCreateIn(2, 0x10);
+    HuPrcSleep(17);
+    D_80108F3C_opboard = omAddObj(0x1000, 0, 0, -1, func_801061FC_opboard);
+    HuAudSeqPlay(0x6E);
+    func_80106388_opboard();
+    for (i = 0x80; i < 0x100; i += 8) {
+        MBBackTPLvlSet(i);
+        HuPrcVSleep();
+    }
+    MBBackTPLvlSet(0xFF);
+    HuAudFXPlay(0x2ED);
+    while (D_80108F1C_opboard->coords.y >= 10.0f) {
+        D_80108F1C_opboard->coords.y -= 3.0f;
+        for (i = 0; i < 4; i++) {
+            D_80109068_opboard[i]->player_obj->coords.y -= 3.0f;
+        }
+        {
+            Vec *sc = &D_80108F24_opboard->scale;
+            s = 1.0f - D_80108F1C_opboard->coords.y / 250.0f;
+            HuVecCopyXYZ(sc, s, s, s);
+        }
+        HuPrcVSleep();
+    }
+    D_80108F28_opboard = omAddObj(0x1000, 0, 0, -1, func_801062CC_opboard);
+    D_80108F28_opboard->rot.x = 180.0f;
+    D_80108F28_opboard->rot.y = 5.0f;
+    D_80108F28_opboard->rot.z = D_80108F1C_opboard->coords.y;
+    HuPrcSleep(30);
+    func_8000CFA4_main(D_80108F2C_opboard, D_80108F1C_opboard->coords.x, D_80108F1C_opboard->coords.y + 40.0f, D_80108F1C_opboard->coords.z);
+    func_800138EC_main(D_80108F2C_opboard, 0, 1);
+    HuAudFXPlay(0x2E4);
+    HuPrcSleep(30);
+    for (scale = 1.0f; scale >= 0.0f; scale -= 0.1f) {
+        for (i = 0; i < 4; i++) {
+            HuVecCopyXYZ(&D_80109068_opboard[i]->player_obj->scale, scale, 1.0f, scale);
+        }
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 4; i++) {
+        MBModelDispOff(D_80109068_opboard[i]->player_obj);
+    }
+    func_800138EC_main(D_80108F2C_opboard, 1, 0);
+    HuPrcSleep(20);
+    if (D_80108F40_opboard) {
+        HuPrcSleep(-1);
+    } else {
+        omDelObj(D_80108F3C_opboard);
+        D_80108F3C_opboard = NULL;
+    }
+    for (i = 0, scale = 1.0f; scale < 10.0f; i++) {
+        HuVecCopyXYZ(&D_80108F1C_opboard->scale, scale, scale, scale);
+        HuPrcVSleep();
+        if (i == 5) {
+            WipeColorSet(0xFF, 0xFF, 0xFF);
+            WipeCreateOut(0xB, 0x10);
+        }
+        scale += 0.5f;
+    }
+    while (WipeStatGet()) {
+        HuPrcVSleep();
+    }
+    func_8000D044_main(D_80108F2C_opboard);
+    D_80108F2C_opboard = -1;
+    MBModelKill(D_80108F1C_opboard);
+    D_80108F1C_opboard = NULL;
+    MBModelKill(D_80108F24_opboard);
+    D_80108F24_opboard = NULL;
+    omDelObj(D_80108F28_opboard);
+    D_80108F28_opboard = NULL;
+    omDelPrcObj(NULL);
+}
 
 #include "../ovl_80_shared_board/EE660.h"
 #include "../ovl_80_shared_board/101840.h"
