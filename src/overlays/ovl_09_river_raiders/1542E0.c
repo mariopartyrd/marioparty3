@@ -50,6 +50,11 @@ void func_80105FA0_river_raiders(omObjData *);
 extern s32 D_8010D3B8_river_raiders[];
 extern f32 D_8010D3C4_river_raiders[];
 
+void func_800335BC_main(char *, void *);
+void func_80106244_river_raiders(omObjData *);
+extern s32 D_8010EEA8_river_raiders;
+extern u8 D_80110D88_river_raiders[];
+
 void func_801059A0_river_raiders(void) {
     func_8010D268_river_raiders();
 }
@@ -160,7 +165,22 @@ void func_801061A0_river_raiders(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80106244_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80106300_river_raiders);
+void func_80106300_river_raiders(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x2A0004, 0x2A8);
+    func_8001FA68_main(obj->model[0]);
+    func_8001F9E4_main(obj->model[0], 0x80);
+    func_8001C258_main(obj->model[0], 4, 0);
+    func_8001C954_main(obj->model[0]);
+    func_800335BC_main("209_water_00_DEF", D_80110D88_river_raiders);
+    D_8010EEA8_river_raiders = 0;
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = -100.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    obj->func = func_80106244_river_raiders;
+}
 
 void func_801063FC_river_raiders(void) {
     omObjData *obj = omAddObj(950, 1, 10, -1, func_80106300_river_raiders);
