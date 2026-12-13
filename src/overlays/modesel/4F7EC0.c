@@ -2777,7 +2777,51 @@ void func_8010E280_modesel(s32 spr, s32 sel) {
     func_8010601C_modesel(spr, tx, ty);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010E3A4_modesel);
+void func_8010B940_modesel(s32, f32);
+
+void func_8010E3A4_modesel(s32 idx, f32 t) {
+    f32 ang;
+    f32 s;
+    f32 sc;
+    s32 n;
+
+    n = idx;
+
+    if (t > 1.0f) {
+        t = 1.0f;
+    }
+    if (t < 0.0f) {
+        return;
+    }
+    ang = t * 360.0f;
+    s = sindf(ang);
+    cosdf(ang);
+    sc = s * 0.1f + 1.0f;
+    sc = s * 0.1f + 1.0f;
+    switch (n) {
+        case 2:
+            func_801065B0_modesel(idx, 1.0f, 1.0f, 1.0f);
+            break;
+        case 3:
+            func_801065B0_modesel(idx, sc, sc, 1.0f);
+            break;
+        case 5:
+            sc = s * 0.3f + 1.0f;
+            D_80110BD4_modesel->unk24 = sc;
+            D_80110BD4_modesel->unk48 = sc;
+            D_80110BD4_modesel->unk20 = sc;
+            D_80110BD4_modesel->unk44 = sc;
+            D_80110BD4_modesel->unk1C = sc;
+            D_80110BD4_modesel->unk40 = sc;
+            break;
+        case 7:
+        case 8:
+        case 9:
+            func_8010B940_modesel(idx, 180.0f / 23.0f);
+            func_8010B824_modesel(idx);
+            break;
+    }
+}
 
 void func_8010E50C_modesel(void) {
     s32 i;
