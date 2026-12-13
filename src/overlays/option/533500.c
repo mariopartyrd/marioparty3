@@ -1396,7 +1396,16 @@ void func_8011083C_option(s32 index, s32 dataNum, s32 motion) {
     DataClose(data);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_801108C4_option);
+void func_801108C4_option(s32 i) {
+    if (D_80114F70_option[i].unk_00 != -1) {
+        func_8001ACDC_main(D_80114F70_option[i].unk_00);
+        D_80114F70_option[i].unk_00 = -1;
+    }
+    if (D_80114F70_option[i].unk_02 != -1) {
+        func_8002D4B8_main(D_80114F70_option[i].unk_02);
+        D_80114F70_option[i].unk_02 = -1;
+    }
+}
 
 void func_80110974_option(void) {
     s32 i;
