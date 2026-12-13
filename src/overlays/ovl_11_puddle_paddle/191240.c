@@ -251,7 +251,38 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80108D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80108E2C_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010910C_puddle_paddle);
+typedef struct PuddleSlot34 {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u8 active;
+    /* 0x05 */ char unk05[0x2F];
+} PuddleSlot34; // sizeof 0x34
+
+s16 func_8010910C_puddle_paddle(s16 kind) {
+    s16 end = 0;
+    s16 start = 0;
+    s16 i;
+
+    switch (kind) {
+        case 2:
+            start += 4;
+            end += 4;
+        case 1:
+            start += 8;
+            end += 4;
+        case 0:
+            end += 8;
+            break;
+    }
+    for (i = start; i < end; i++) {
+        if (((PuddleSlot34 *)D_80111658_puddle_paddle->unk38)[i].active == 0) {
+            break;
+        }
+    }
+    if (i == end) {
+        return -1;
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801091F8_puddle_paddle);
 
