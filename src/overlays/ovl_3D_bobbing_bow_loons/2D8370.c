@@ -73,6 +73,14 @@ extern s16 D_80109B22_bobbing_bow_loons;
 extern s16 D_801097AA_bobbing_bow_loons[];
 extern s32 D_80109768_bobbing_bow_loons[];
 
+typedef struct BowLoonPop {
+    Vec pos;
+    s32 flags;
+    f32 scale;
+    s32 timer;
+} BowLoonPop;
+extern omObjData *D_80109B5C_bobbing_bow_loons;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -277,7 +285,19 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80108C18_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80108E5C_bobbing_bow_loons);
+void func_80108E5C_bobbing_bow_loons(omObjData *obj) {
+    BowLoonPop *work = obj->data;
+
+    omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
+    if (work->flags & 1) {
+        work->scale += 0.03f;
+        func_8001D558_main(obj->model[0], work->scale, work->scale * 25.0f, 2);
+        if (++work->timer == 30) {
+            func_8001C258_main(D_80109B5C_bobbing_bow_loons->model[0], 4, 4);
+            work->flags &= ~1;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80108F2C_bobbing_bow_loons);
 
