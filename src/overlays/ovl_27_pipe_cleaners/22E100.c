@@ -137,6 +137,16 @@ extern s16 D_800EC280_minigame;
 extern s16 D_800EBE28_minigame;
 extern const s16 D_8010A2A8_pipe_cleaners[];
 
+typedef struct PipeSlot1C {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+} PipeSlot1C;
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -378,7 +388,23 @@ void func_80107D84_pipe_cleaners(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80107E3C_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_8010801C_pipe_cleaners);
+void func_8010801C_pipe_cleaners(omObjData *obj) {
+    PipeSlot1C *slot = &D_8010A968_pipe_cleaners[obj->work[0]];
+
+    if (slot->unk10 == 0) {
+        slot->unk10 = 1;
+        slot->unk14 = 0;
+        func_8001C5B4_main(obj->model[0], obj->motion[1]);
+        func_8001C814_main(obj->model[0], 2, 2);
+        func_8001C6A8_main(obj->model[0], 0.0f);
+        Hu3DModelScaleSet(obj->model[0], 1.0f, 1.0f, 1.0f);
+        func_80032FF8_main(((s16 *)obj->work)[3], 2);
+        slot->unk4 = 3;
+        slot->unk10 = 0;
+        slot->unk18 = 1;
+    }
+    slot->unk14++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801080F4_pipe_cleaners);
 
