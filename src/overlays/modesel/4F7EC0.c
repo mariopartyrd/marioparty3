@@ -393,7 +393,16 @@ void func_8010631C_modesel(s32 index, s32 dataNum, s32 motion) {
     DataClose(data);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_801063A4_modesel);
+void func_801063A4_modesel(s32 i) {
+    if (D_8010FE90_modesel[i].unk_00 != -1) {
+        func_8001ACDC_main(D_8010FE90_modesel[i].unk_00);
+        D_8010FE90_modesel[i].unk_00 = -1;
+    }
+    if (D_8010FE90_modesel[i].unk_02 != -1) {
+        func_8002D4B8_main(D_8010FE90_modesel[i].unk_02);
+        D_8010FE90_modesel[i].unk_02 = -1;
+    }
+}
 
 void func_80106454_modesel(void) {
     s32 i;
