@@ -671,7 +671,45 @@ s32 func_801136EC_mgmode(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114048_mgmode);
+void func_80060394_main(s32, s16 *, s32);
+void func_8005F364_main(s16);
+s32 func_80061188_main(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5);
+void func_8005FE54_main(s16, s16);
+
+s32 func_80114048_mgmode(void) {
+    s16 size[2];
+    s16 win;
+    s16 ret;
+    s32 res;
+
+    res = 0;
+    func_8005B43C_main(D_8011B6A8_mgmode, 0x5813, -1, -1);
+    while (func_8005E0C0_main(D_8011B6A8_mgmode) != 0) {
+        HuPrcVSleep();
+    }
+    if ((s16)func_8005E1D8_main(D_8011B6A8_mgmode, 0, 0) == 0) {
+        if (((s16 *)&D_800D1FDC_main)[2] < 11) {
+            res = 1;
+        } else {
+            func_80061A5C_main(D_8011B6A8_mgmode, 0);
+            func_80060394_main(1, size, 0x5814);
+            win = func_80061188_main(-1, (320 - size[0]) / 2, 224 - size[1], size[0], size[1], 0);
+            func_8005FE54_main(win, 1 << D_8011B808_mgmode);
+            func_80061388_main(win);
+            func_8005B43C_main(win, 0x5814, -1, -1);
+            while (func_8005E0C0_main(win) != 0) {
+                HuPrcVSleep();
+            }
+            ret = func_8005E1D8_main(win, 0, 0);
+            func_80061A5C_main(win, 0);
+            func_8005F364_main(win);
+            if (ret == 0) {
+                res = 1;
+            }
+        }
+    }
+    return res;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801141EC_mgmode);
 
