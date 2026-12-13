@@ -618,7 +618,9 @@ typedef struct PuddleModelEntry {
     /* 0x0C */ s16 model;
     /* 0x0E */ char unk0E[2];
     /* 0x10 */ f32 unk10;
-    /* 0x14 */ char unk14[0x14];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 speed;
+    /* 0x1C */ Vec rot;
 } PuddleModelEntry; // sizeof 0x28
 
 s16 func_8010C214_puddle_paddle(s16 dir, s32 file, f32 arg2, s16 id, s32 arg4, s32 arg5) {
@@ -690,7 +692,46 @@ s16 func_8010C42C_puddle_paddle(s16 id) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C4D0_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C664_puddle_paddle);
+void func_80088910_main(f32 *, f32, f32, f32);
+
+void func_8010C664_puddle_paddle(void) {
+    PuddleModelEntry *entry = D_80111660_puddle_paddle;
+    HmfModel *model;
+    f32 time;
+    s16 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->active == 0) {
+            continue;
+        }
+        if (entry->unk08 == -1) {
+            continue;
+        }
+        model = &HmfModelData[entry->model];
+        func_80088910_main(model->mtx, entry->rot.x, entry->rot.y, entry->rot.z);
+        if (entry->unk08 != 0) {
+            if (model->unk40 >= D_800CCF58_main[HmfModelData[entry->model].unk02].unk02) {
+                model->unk40 = 0.0f;
+                if (model->hmf->unk98 != NULL) {
+                    model->hmf->unk98->unk08 = 0;
+                }
+                if (!(entry->unk04 & 1)) {
+                    func_8001C258_main(entry->model, 4, 4);
+                    entry->unk08 = -1;
+                    model->unk44 = 0.0f;
+                }
+            }
+        } else {
+            time = entry->unk14;
+            entry->unk14 = time + 1.0f;
+            if (time >= entry->speed) {
+                func_8001C258_main(entry->model, 4, 0);
+                entry->unk08 = 1;
+                model->unk44 = entry->unk10;
+            }
+        }
+    }
+}
 
 s16 func_8010CE74_puddle_paddle(HuSprite_Unk84_Struct *arg0, f32 arg1);
 s16 func_8010D5E4_puddle_paddle(HuSprite_Unk84_Struct *arg0, f32 arg1);
