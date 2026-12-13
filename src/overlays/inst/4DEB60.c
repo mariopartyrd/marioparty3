@@ -383,7 +383,20 @@ void func_80107EE0_inst(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107F18_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107F98_inst);
+extern s32 D_8010D510_inst;
+
+void func_80107F98_inst(omObjData *obj) {
+    f32 len = D_800CCF58_main[HmfModelData[obj->model[3]].unk02].unk02 - 25.0f;
+    f32 angle = D_8010D414_inst - D_8010D510_inst / len * D_8010D414_inst;
+
+    HmfModelData[obj->model[1]].rot.x = angle - 90.0f;
+    HmfModelData[obj->model[2]].rot.x = angle;
+    D_8010D510_inst++;
+    if (D_8010D510_inst == len) {
+        D_8010DDDC_inst = func_80107BF8_inst;
+        D_8010D510_inst = 0;
+    }
+}
 
 s32 func_801080A8_inst(void) {
     if (HmfModelData[D_8010DDD8_inst->model[0]].unk40 == 0.0f) {
