@@ -1636,7 +1636,34 @@ void func_8010A62C_modesel(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010A674_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010A84C_modesel);
+void func_8010A84C_modesel(omObjData *obj) {
+    Vec cur;
+    Vec from;
+    Vec to;
+    s32 idx;
+    s32 cnt;
+    f32 t;
+    f32 s;
+
+    idx = obj->work[0];
+    cnt = obj->work[1];
+    t = cnt * 0.05f;
+    s = (t > 1.0f) ? 1.0f : t * t;
+    t = -3.0f;
+    t = s * t * (s - 4.0f / 3.0f);
+    HuVecCopy3F(&from, &D_80110CB0_modesel);
+    HuVecCopy3F(&to, &D_80110CBC_modesel);
+    HuVecCopyXYZ(&cur, (to.x - from.x) * s + from.x, (to.y - from.y) * t + from.y, (to.z - from.z) * s + from.z);
+    func_8010653C_modesel(idx, cur.x, cur.y, cur.z);
+    if (cnt > 20) {
+        obj->func = func_8010A674_modesel;
+        HuVecCopy3F(&D_80110CB0_modesel, &cur);
+        cnt = 0;
+    } else {
+        cnt++;
+    }
+    obj->work[1] = cnt;
+}
 
 omObjData *func_8010A9B8_modesel(s32 index) {
     omObjData *obj = omAddObj(6, 0, 0, -1, func_8010A84C_modesel);
