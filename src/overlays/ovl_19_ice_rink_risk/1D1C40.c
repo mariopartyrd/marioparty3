@@ -127,7 +127,51 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801061
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106554_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106710_ice_rink_risk);
+typedef struct IceSetupWork {
+    /* 0x00 */ char unk00[0x59];
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char unk5A[0x92];
+    /* 0xEC */ void *unkEC;
+} IceSetupWork;
+
+void func_800E149C_minigame(omObjData *, s32, s32);
+void func_800E3568_minigame(void *, s32, void *);
+void func_80106A60_ice_rink_risk(void);
+void func_80106E20_ice_rink_risk(void);
+void func_80106FC0_ice_rink_risk(void);
+
+void func_80106710_ice_rink_risk(omObjData *obj, s32 arg1, s32 arg2, s32 arg3) {
+    IceSetupWork *work;
+    s32 chr;
+
+    func_800E1BA8_minigame(obj, arg1, arg2, (u16)arg3, 0xA99, 0xA99);
+    work = obj->data;
+    chr = GwPlayer[work->player].chr;
+    obj->model[3] = func_8000B108_main(3, 0x88D);
+    obj->model[4] = func_8000B108_main(4, 0x88D);
+    obj->model[5] = func_8000B108_main(6, 0x88D);
+    obj->model[7] = func_8000B108_main(8, 0x88D);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5A00_minigame(obj, 9, func_80017BB8_main(chr, 7), 1, 0x27);
+    func_800E5A00_minigame(obj, 0x11, func_80017BB8_main(chr, 0xE), 1, 0xF);
+    func_800E5A00_minigame(obj, 0xA, func_80017BB8_main(chr, 0x11), 1, 0x27);
+    func_800E5A00_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0);
+    func_800E5A00_minigame(obj, 3, func_80017BB8_main(chr, 0x1D), 1, 0);
+    func_800E5A00_minigame(obj, 4, func_80017BB8_main(chr, 0x1E), 1, 0);
+    func_800E5A00_minigame(obj, 0x1E, func_80017BB8_main(chr, 0x20), 2, 0);
+    func_800E5A00_minigame(obj, 0x1F, func_80017BB8_main(chr, 0x21), 2, 0);
+    func_800E5A00_minigame(obj, 0x20, func_80017BB8_main(chr, 0x22), 0, 0);
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, 0x1A), 1, 0);
+    func_800E5978_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 1, 0x78);
+    func_800E5978_minigame(obj, 0xE, func_80017BB8_main(chr, 0x36), 1, 0x78);
+    work->unkEC = func_80106A60_ice_rink_risk;
+    func_800E149C_minigame(obj, 0, 2);
+    func_800E3568_minigame(work, 0, func_80106FC0_ice_rink_risk);
+    func_800E3568_minigame(work, 1, func_80106E20_ice_rink_risk);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106A60_ice_rink_risk);
 
