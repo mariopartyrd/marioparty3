@@ -1,4 +1,8 @@
 #include "common.h"
+extern s16 D_8011CA4C_mstory2;
+void func_8011AB84_mstory2(void);
+void func_8011B198_mstory2();
+void func_8011B64C_mstory2(void);
 
 typedef struct MStoryVec4 {
     Vec v[4];
@@ -1455,7 +1459,16 @@ void func_8011A960_mstory2(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011AAD0_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011AAE0_mstory2);
+void func_8011AAE0_mstory2(void) {
+    func_80105FBC_mstory2();
+    D_8011CA4C_mstory2 = func_8000B108_main(9, 0x2B9);
+    omAddPrcObj(func_8011B198_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_8011B64C_mstory2, 0x1001, 0x1000, 0);
+    HuPrcVSleep();
+    omAddPrcObj(func_8011AB84_mstory2, 0x1001, 0x1000, 0);
+    HuPrcVSleep();
+    func_8001C258_main(D_8011CA4C_mstory2, 4, 4);
+}
 
 void func_8011AB7C_mstory2(void) {
 }
