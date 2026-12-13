@@ -104,6 +104,8 @@ void func_8007DFE0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
 void func_8007DE20_main(f32 a[4][4], f32 b[4][4], f32 r[4][4]);
 extern f32 D_8010D8A0_crowd_cover;
 
+extern s16 D_8010CFB8_crowd_cover[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
 
 void func_80105B58_crowd_cover(omObjData *obj) {
@@ -221,7 +223,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107554
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107C5C_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107CE0_crowd_cover);
+s16 func_80107CE0_crowd_cover(s16 sprite, s16 x, s16 y, f32 scale) {
+    s32 i;
+    s16 group;
+
+    if (sprite != -1) {
+        for (i = 0; i < 16; i++) {
+            if (D_8010CFB8_crowd_cover[i] == 0) {
+                break;
+            }
+        }
+        if (i < 16) {
+            D_8010CFB8_crowd_cover[i] = 1;
+            func_80055024_main(group, i, sprite, 0);
+            func_800550F4_main(group, i, 2);
+            func_80054904_main(group, i, x, y);
+            func_800552DC_main(group, i, scale);
+            HuSprAttrReset(group, i, 0x8000);
+            return i;
+        }
+    }
+    return -1;
+}
 
 void func_80107E0C_crowd_cover(void) {
     omAddObj(3, 11, 50, -1, func_80107E40_crowd_cover);
