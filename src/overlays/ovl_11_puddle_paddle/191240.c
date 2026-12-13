@@ -70,7 +70,7 @@ typedef struct PuddlePaddleF410Arg {
     /* 0x00 */ char unk00[5];
     /* 0x05 */ s8 index;
 } PuddlePaddleF410Arg;
-void func_8010BAA8_puddle_paddle(s8);
+void func_8010BAA8_puddle_paddle();
 
 typedef struct PuddleExitWork {
     /* 0x00 */ char unk00[4];
@@ -110,7 +110,9 @@ void func_801059A0_puddle_paddle(void) {
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801059BC_puddle_paddle);
 
 typedef struct PuddleWork44 {
-    /* 0x00 */ char unk00[0x38];
+    /* 0x00 */ s32 state;
+    /* 0x04 */ f32 timer;
+    /* 0x08 */ char unk08[0x30];
     /* 0x38 */ void *unk38;
     /* 0x3C */ char unk3C[8];
 } PuddleWork44; // sizeof 0x44
@@ -223,7 +225,52 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801076
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010788C_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801079D4_puddle_paddle);
+typedef struct PuddleObjRef {
+    /* 0x00 */ omObjData *obj;
+} PuddleObjRef;
+
+typedef struct PuddleTimerWork {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ u16 timer;
+} PuddleTimerWork;
+
+extern s16 D_8011122E_puddle_paddle;
+extern s16 D_80111230_puddle_paddle;
+void func_8010788C_puddle_paddle();
+void func_8010B574_puddle_paddle(void);
+s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+
+void func_801079D4_puddle_paddle(PuddleObjRef *ref, PuddleTimerWork *work) {
+    s32 stat;
+
+    switch ((s16)++work->timer) {
+        case 5:
+            HuAudFXPlay(0x374);
+            break;
+        case 30:
+            GMesCreate(5);
+            HuAudFXPlay(0xE);
+            break;
+        case 50:
+            D_8011122E_puddle_paddle = 1;
+            break;
+        default:
+            if (D_8011122E_puddle_paddle == 1) {
+                stat = GMesStatGet();
+                if (stat == 2) {
+                    func_8010B574_puddle_paddle();
+                    func_8010BA04_puddle_paddle((s8)ref->obj->work[1], 0xF, 0, (s32)func_8010788C_puddle_paddle, 0);
+                    D_80111658_puddle_paddle->state = stat;
+                    func_8010BAA8_puddle_paddle((s8)ref->obj->work[1], work);
+                }
+            }
+            break;
+    }
+    if (D_80111230_puddle_paddle == 0 && GMesStatGet() != 0) {
+        HuAudSeqPlay(0x30);
+        D_80111230_puddle_paddle = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107B2C_puddle_paddle);
 
@@ -319,10 +366,6 @@ s16 func_8010910C_puddle_paddle(s16 kind) {
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801091F8_puddle_paddle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801094C4_puddle_paddle);
-
-typedef struct PuddleObjRef {
-    /* 0x00 */ omObjData *obj;
-} PuddleObjRef;
 
 typedef struct PuddleWorkRef {
     /* 0x00 */ char unk00[0x3C];
