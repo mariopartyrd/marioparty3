@@ -83,6 +83,12 @@ extern s32 D_8010ACF4_eye_sore;
 extern s32 D_8010CC18_eye_sore[4][2];
 extern s16 D_8010AF22_eye_sore[4];
 
+void func_8010A984_eye_sore(void);
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_8010AF0C_eye_sore;
+
 void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
@@ -383,6 +389,25 @@ void func_8010A97C_eye_sore(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010A984_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010AAF8_eye_sore);
+void func_8010AAF8_eye_sore(void) {
+    Hu3DAnimInit(50);
+    func_800142A0_main(50);
+    omInitObjMan(60, 0);
+    func_8004A208_main();
+    func_8010A984_eye_sore();
+    HmfLightMaxSet(1);
+    HmfLightMaxSet(2);
+    HmfLightDirSet(0, -33.0f, 0.0f, 115.0f);
+    HmfLightDirSet(1, -33.0f, 0.0f, 115.0f);
+    HmfLightDirSet(2, -33.0f, 0.0f, 115.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(&D_8010AF0C_eye_sore, 0);
+    func_80045010_main(&D_8010AF0C_eye_sore, 1);
+    omAddObj(1000, 0, 0, -1, func_8010A8EC_eye_sore);
+    omAddObj(1000, 0, 0, -1, func_8010A62C_eye_sore);
+    func_80105A74_eye_sore();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010AF0C_eye_sore);
