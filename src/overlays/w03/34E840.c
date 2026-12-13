@@ -6334,7 +6334,22 @@ void func_80118E3C_w03(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80118F64_w03);
+void func_80118F64_w03(omObjData *obj) {
+    func_8001E888_main(D_8011EB30_w03->omObj1->model[0], 0.0f, obj->trans.x, 64, 64, "R3-cyl5_2", 0);
+    obj->trans.x += 1.0f;
+    if (obj->trans.x >= 64.0f) {
+        obj->trans.x -= 64.0f;
+    }
+    if (obj->trans.y >= 64.0f) {
+        obj->trans.y -= 64.0f;
+    }
+    if (obj->trans.x <= -64.0f) {
+        obj->trans.x += 64.0f;
+    }
+    if (obj->trans.y <= -64.0f) {
+        obj->trans.y += 64.0f;
+    }
+}
 
 void func_8011908C_w03(void) {
     Object *obj;
