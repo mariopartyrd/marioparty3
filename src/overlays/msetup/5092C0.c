@@ -1244,7 +1244,185 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/5092C0", D_8011A7A4_msetup);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/5092C0", D_8011A7AC_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80112804_msetup);
+typedef struct MsetupHelpLocal {
+    /* 0x00 */ s16 files[6];
+    /* 0x0C */ s16 pad[2];
+    /* 0x10 */ f32 pos[2];
+    /* 0x18 */ s16 alpha[4];
+    /* 0x20 */ s16 speed[4];
+    /* 0x28 */ s16 on[4];
+    /* 0x30 */ s16 delay[4];
+} MsetupHelpLocal;
+
+typedef struct MsetupHelpWork {
+    /* 0x00 */ s16 cmd;
+    /* 0x02 */ s16 sel;
+    /* 0x04 */ s16 mode;
+} MsetupHelpWork;
+
+void func_8010F43C_msetup(s16, s32, f32 *);
+extern s32 D_80119E20_msetup[];
+extern s32 D_80119E38_msetup[];
+extern s16 D_80119E50_msetup[];
+extern s16 D_80119E54_msetup[];
+
+void func_80112804_msetup(void) {
+    MsetupHelpLocal l;
+    MsetupHelpWork *w;
+    s16 grp;
+    s16 sel;
+    s32 i;
+    s16 j;
+    s32 k;
+    s16 last;
+    u16 first;
+    u16 end;
+
+    w = HuPrcCurrentGet()->user_data;
+    sel = w->sel;
+    grp = HuSprGrpCreate(6, 0);
+    for (k = 0; k < 6; k++) {
+        j = func_8000B838_main(D_80119E38_msetup[k]);
+        l.files[k] = j;
+        func_80055458_main(grp, k, 0);
+        HuSprAttrReset(grp, k, 0xFFFF);
+        HuSprAttrSet(grp, k, 0x9000);
+        HuSprScaleSet(grp, k, 1.0f, 1.0f);
+        func_800550F4_main(grp, k, 0);
+        func_80055024_main(grp, k, j, 0);
+        HuSprPriSet(grp, k, 0x258);
+    }
+    for (k = 0; k < 2; k++) {
+        l.alpha[k] = 0;
+        l.speed[k] = 0;
+        l.on[k] = 0;
+        l.delay[k] = 0;
+    }
+    last = 0;
+    while (TRUE) {
+        if (last != w->cmd) {
+            switch (w->cmd) {
+                case 0:
+                    break;
+                case 1:
+                    j = 0;
+                    goto show;
+                case 3:
+                    j = 1;
+                show:
+                    if (l.on[j] == 0) {
+                        l.alpha[j] = 0;
+                        l.speed[j] = 0x24;
+                        l.on[j] = 1;
+                        l.delay[j] = 3;
+                    }
+                    w->cmd = 0;
+                    break;
+                case 2:
+                    j = 0;
+                    goto hide;
+                case 4:
+                    j = 1;
+                hide:
+                    if (l.on[j] != 0) {
+                        l.alpha[j] = 0x100;
+                        l.speed[j] = -0x24;
+                        l.delay[j] = 0;
+                    }
+                    w->cmd = 0;
+                    break;
+                case 5:
+                    j = 0;
+                    i = 0;
+                    if (l.on[0] != 0 && l.on[1] == 0) {
+                        i = 1;
+                    } else if (l.on[1] != 0 && l.on[0] == 0) {
+                        j = 1;
+                        i = 0;
+                    }
+                    if ((j != 0) | (i != 0)) {
+                        l.alpha[j] = 0x100;
+                        l.speed[j] = -0x55;
+                        l.delay[j] = 0;
+                        l.alpha[i] = 0;
+                        l.speed[i] = 0x55;
+                        l.on[i] = 1;
+                        l.delay[i] = 4;
+                    }
+                    w->cmd = 0;
+                    break;
+                case 6:
+                    for (j = 0; j < 2; j++) {
+                        if (l.on[j] != 0) {
+                            l.alpha[j] = 0x100;
+                            l.speed[j] = -0x24;
+                            l.delay[j] = 0;
+                        }
+                    }
+                    w->cmd = 0;
+                    break;
+                case 7:
+                    w->cmd = -1;
+                    break;
+            }
+            last = w->cmd;
+        }
+        for (i = 0; i < 2; i++) {
+            if (l.on[i] == 0) {
+                continue;
+            }
+            if (l.delay[i] != 0) {
+                l.delay[i]--;
+                continue;
+            }
+            first = D_80119E50_msetup[i];
+            end = D_80119E54_msetup[i];
+            if (i == 1 && w->mode == 3) {
+                end--;
+            }
+            for (k = (s16)first; k <= (s16)end; k++) {
+                func_8010F43C_msetup(sel, D_80119E20_msetup[k], l.pos);
+                func_80054904_main(grp, k, l.pos[0], l.pos[1]);
+            }
+            if (l.speed[i] != 0) {
+                j = l.alpha[i];
+                l.alpha[i] += l.speed[i];
+                if (l.alpha[i] <= 0) {
+                    l.alpha[i] = 0;
+                    l.speed[i] = 0;
+                    l.on[i] = 0;
+                    for (k = (s16)first; k <= (s16)end; k++) {
+                        HuSprAttrSet(grp, k, 0x8000);
+                    }
+                } else if (l.alpha[i] >= 0x100) {
+                    l.alpha[i] = 0x100;
+                    l.speed[i] = 0;
+                } else if (j == 0) {
+                    for (k = (s16)first; k <= (s16)end; k++) {
+                        HuSprAttrReset(grp, k, 0x8000);
+                    }
+                }
+                for (k = (s16)first; k <= (s16)end; k++) {
+                    func_80055458_main(grp, k, l.alpha[i]);
+                }
+            }
+        }
+        HuPrcVSleep();
+        if (last < 0) {
+            break;
+        }
+    }
+    HuSprGrpKill(grp);
+    for (k = 0; k < 6; k++) {
+        if (l.files[k] >= 0) {
+            HuSprKill(l.files[k]);
+        }
+    }
+    w->cmd = 0;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 extern s32 D_80119E18_msetup[];
 
