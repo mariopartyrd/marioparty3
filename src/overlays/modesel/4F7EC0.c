@@ -1675,7 +1675,33 @@ void func_8010A068_modesel(omObjData *obj) {
     obj->work[1] = cnt;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010A1C4_modesel);
+void func_8010A1C4_modesel(omObjData *obj) {
+    Vec pos;
+    s32 idx;
+    s32 cnt;
+    f32 h;
+
+    idx = obj->work[0];
+    cnt = obj->work[1];
+    pos.x = D_8010F2CC_modesel[idx - 7].x;
+    pos.y = D_8010F2CC_modesel[idx - 7].y;
+    pos.z = D_8010F2CC_modesel[idx - 7].z;
+    func_8010653C_modesel(idx, 0.0f, 0.0f, 0.0f);
+    h = (pos.y + 20.0f) - 12.0f;
+    if (h < 0.0f) {
+        h = 0.0f;
+    }
+    func_8010B790_modesel(idx, pos.x, pos.y, pos.z, h);
+    func_8010B804_modesel(idx, 0);
+    func_8010B824_modesel(idx);
+    cnt++;
+    if (cnt > 20) {
+        HuAudFXPlay(0x2E2);
+        obj->func = func_8010A068_modesel;
+        obj->work[1] = 0;
+    }
+    obj->work[1] = cnt;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010A2E8_modesel);
 
