@@ -189,7 +189,76 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E0C0_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80106E80_cheep_cheep_chase);
+typedef struct CheepSetupInfo {
+    /* 0x00 */ u8 pad;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ char unk02[2];
+    /* 0x04 */ f32 speed;
+    /* 0x08 */ char unk08[0x18];
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ char unk24[4];
+} CheepSetupInfo;
+
+typedef struct CheepSetupData {
+    /* 0x00 */ char unk00[0x57];
+    /* 0x57 */ u8 pad;
+} CheepSetupData;
+
+typedef struct CheepSpeedTbl {
+    f32 v[8];
+} CheepSpeedTbl;
+
+extern s32 D_800A178C_main[][6];
+extern CheepSpeedTbl D_8010E0C0_cheep_cheep_chase;
+extern CheepSetupInfo *D_8010E364_cheep_cheep_chase;
+extern f32 D_8010E370_cheep_cheep_chase[];
+void func_8010B52C_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010BB9C_cheep_cheep_chase(CheepChaseWork40 *);
+void func_8010732C_cheep_cheep_chase(omObjData *obj);
+
+void func_80106E80_cheep_cheep_chase(omObjData *obj) {
+    CheepSpeedTbl tbl;
+    s32 k;
+    s32 chr;
+    s32 m0;
+    s32 m2;
+    CheepSetupData *data;
+
+    k = 0x2A9;
+    tbl = D_8010E0C0_cheep_cheep_chase;
+    obj->work[0] = D_800EC280_minigame;
+    chr = GwPlayer[D_800EC280_minigame].chr;
+    m0 = D_800A178C_main[chr][0];
+    m2 = D_800A178C_main[chr][2];
+    func_800E1BA8_minigame(obj, m0, m2, D_800EC280_minigame, k, 0x2BD);
+    obj->model[9] = func_8000B108_main(0x47000A, 0x2B9);
+    func_8001C258_main(obj->model[9], 4, 4);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, 0xD), 1, 0);
+    func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(chr, 0x3B), 1, 0);
+    func_800E5A00_minigame(obj, 0x28, func_80017BB8_main(chr, 0x3C), 1, 0);
+    func_800E5A00_minigame(obj, 0x2A, func_80017BB8_main(chr, 0x59), 1, 0);
+    func_800E5A00_minigame(obj, 0x2B, func_80017BB8_main(chr, 0x5D), 1, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 1, 0x3E7);
+    Hu3DModelScaleSet(obj->model[0], 0.7f, 0.7f, 0.7f);
+    obj->trans.x = 300.0 - (D_8010E370_cheep_cheep_chase[D_800EC280_minigame] + 1.0f) * 120.0;
+    obj->trans.y = 1060.0f;
+    obj->trans.z = -600.0f;
+    obj->rot.y = 180.0f;
+    func_800E5690_minigame(obj, 0x2A);
+    Hu3DModelPosSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    func_8001C258_main(obj->model[1], 4, 4);
+    D_800EC280_minigame++;
+    data = obj->data;
+    D_8010E364_cheep_cheep_chase[obj->work[0]].pad = data->pad;
+    D_8010E364_cheep_cheep_chase[obj->work[0]].unk01 = 0;
+    D_8010E364_cheep_cheep_chase[obj->work[0]].speed = tbl.v[GwPlayer[obj->work[0]].chr] * 20.0f * 5.0f;
+    D_8010E364_cheep_cheep_chase[obj->work[0]].unk20 = D_800CCF58_main[HmfModelData[obj->model[9]].unk02].unk02;
+    func_8010D6F4_cheep_cheep_chase((s8)(obj->work[0] + 4), 9, obj->model[0], 0, 0, func_8010B52C_cheep_cheep_chase, 0, 0);
+    func_8010D6F4_cheep_cheep_chase((s8)(obj->work[0] + 4), 8, obj->model[0], 1, 0, func_8010BB9C_cheep_cheep_chase, 1, 0);
+    obj->func = func_8010732C_cheep_cheep_chase;
+}
 
 void func_8010D9E8_cheep_cheep_chase(CheepChaseList *list);
 
