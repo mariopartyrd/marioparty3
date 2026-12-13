@@ -55,6 +55,9 @@ void func_80106244_river_raiders(omObjData *);
 extern s32 D_8010EEA8_river_raiders;
 extern u8 D_80110D88_river_raiders[];
 
+extern omObjData *D_8010DE94_river_raiders;
+void func_80108188_river_raiders(omObjData *);
+
 void func_801059A0_river_raiders(void) {
     func_8010D268_river_raiders();
 }
@@ -231,7 +234,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80107B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108188_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108574_river_raiders);
+void func_80108574_river_raiders(void) {
+    omObjData *obj;
+    u16 type = 0;
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            switch (i) {
+                case 0:
+                    type = 0;
+                    break;
+                case 1:
+                    type = 1;
+                    break;
+                case 2:
+                    type = 2;
+                    break;
+                case 3:
+                    type = 3;
+                    break;
+            }
+            obj = omAddObj(0x2BC, 9, 60, -1, func_80108188_river_raiders);
+            obj->work[0] = type;
+            D_8010DE94_river_raiders = obj;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108678_river_raiders);
 
