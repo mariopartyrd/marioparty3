@@ -2268,7 +2268,14 @@ s32 func_8010FE00_option(void) {
     return D_801147E0_option.obj != NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010FE10_option);
+void func_8010FE10_option(void) {
+    if (D_801147E0_option.obj != NULL) {
+        func_80033910_main(HmfModelData[func_80113218_option(2)].hmf);
+        HuAudFXStop((s16)D_801147E0_option.arg);
+        omDelObj(D_801147E0_option.obj);
+        D_801147E0_option.obj = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010FE84_option);
 
