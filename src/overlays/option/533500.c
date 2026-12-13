@@ -3445,7 +3445,57 @@ void func_80112060_option(void) {
     func_80105D10_option();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80112084_option);
+void func_80017A84_main(s16, s32, s32, s32, f32);
+void func_80105DA0_option(s16, f32);
+void func_80105F08_option(f32);
+void func_80112EB8_option(s32 index, s32 dataNum, f32 x, f32 y, f32 z);
+void func_80112FD8_option(s32 arg0, s32 arg1, s32 arg2);
+void func_80112FF4_option(s32 index, s32 dataNum, f32 x, f32 y, f32 z);
+void func_80113088_option(void);
+extern const Vec D_80114674_option;
+extern const Vec D_80114680_option;
+
+void func_80112084_option(void) {
+    Vec pos;
+    Vec at;
+    Vec v0;
+    Vec v1;
+    Vec up;
+    s16 model;
+
+    func_80112FF4_option(0, 0xE0004, 0.0f, 0.0f, 0.0f);
+    func_80112EB8_option(1, 0xE0007, 0.0f, 0.0f, 0.0f);
+    func_80112EB8_option(3, 0xE0009, 0.0f, 0.0f, 0.0f);
+    func_80112EB8_option(4, 0xE000A, 0.0f, 0.0f, 0.0f);
+    func_80110C9C_option(4, 2);
+    func_80112FD8_option(6, 0xE0005, 1);
+    func_80112FD8_option(7, 0xE0006, 1);
+    func_80112EB8_option(9, 0xA0000, -385.0f, -6.25f, -500.0f);
+    func_80110AD0_option(9, 0.75f, 0.75f, 0.75f);
+    func_80110C9C_option(9, 2);
+    func_80112EB8_option(10, 0xA0000, 385.0f, -6.25f, -500.0f);
+    func_80110AD0_option(10, 0.75f, 0.75f, 0.75f);
+    func_80110C9C_option(10, 2);
+    func_80017790_main(func_80113218_option(9), 0, 10, 0xA002A);
+    model = func_80113218_option(10);
+    func_80017790_main(model, 0, 10, 0xA002A);
+    func_80017A84_main(model, 0, 10, 1, 0.0f);
+    func_80112FD8_option(0xB, 0xA001D, 1);
+    func_80112FD8_option(0xC, 0xA001E, 1);
+    func_80112FD8_option(0xD, 0xA001D, 1);
+    func_80112FD8_option(0xE, 0xA001E, 1);
+    func_80112FD8_option(0xF, 0xA0001, 1);
+    func_80112EB8_option(0x14, 9, -385.0f, 0.049999997f, -500.0f);
+    func_80112EB8_option(0x15, 9, 385.0f, 0.049999997f, -500.0f);
+    func_80105DA0_option(func_80113218_option(0), 68.0f);
+    func_80105D5C_option(68.0f, 45.0f, 3200.0f);
+    func_80105F08_option(68.0f);
+    pos = D_80114674_option;
+    at = D_80114680_option;
+    func_80105FF8_option(&v0, &v1, &up);
+    func_80106508_option(&pos, &at, &up);
+    func_80113088_option();
+}
 
 void func_8011239C_option(void) {
     func_801130CC_option();
