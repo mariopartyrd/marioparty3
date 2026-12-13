@@ -211,7 +211,39 @@ void func_801059A0_mstory5(void) {
     WipeCreateIn(2, 0x10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80105BDC_mstory5);
+void func_80105BDC_mstory5(omObjData *obj) {
+    s32 next = D_80114730_mstory5;
+
+    switch (next) {
+        case 0:
+            HuAudSeqPlay(0x26);
+            next++;
+            break;
+        case 1:
+            next += WipeStatGet() == 0;
+            break;
+        case 2:
+            if (D_80114734_mstory5 == 1) {
+                if (D_800D5558_main[D_801151B4_mstory5] & 0x1000) {
+                    next++;
+                }
+            }
+            break;
+        case 3:
+            WipeCreateOut(2, 0x14);
+            HuAudSeqFadeOut(0x1E);
+            next++;
+            break;
+        case 4:
+            if (WipeStatGet() == 0) {
+                func_8005F524_main();
+                func_80050064_main(1);
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+    D_80114730_mstory5 = next;
+}
 
 void func_80105CCC_mstory5(omObjData *obj) {
     if (D_800D530C_main == 1) {
