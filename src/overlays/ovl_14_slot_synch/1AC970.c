@@ -119,6 +119,14 @@ void HuMemFree(void *);
 extern SsState18 *D_8010DF84_slot_synch;
 extern SsReel58 *D_8010DF88_slot_synch;
 
+typedef struct SsReelAngle {
+    char pad0[0x14];
+    f32 speed;
+    char pad18[0x18];
+    f32 angle;
+} SsReelAngle;
+s16 func_80108C88_slot_synch(s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
 void func_80105B98_slot_synch(omObjData *obj) {
@@ -216,7 +224,25 @@ s32 func_80108A7C_slot_synch(s16 index) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108AA8_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108B74_slot_synch);
+s16 func_80108B74_slot_synch(s16 index, s16 step) {
+    SsReelAngle *reel = (SsReelAngle *)&D_8010DF7C_slot_synch[index];
+    f32 scaled;
+    s16 face;
+    f32 angle;
+
+    scaled = step * reel->speed;
+    angle = scaled + reel->angle;
+    angle += 45.0f;
+
+    while (angle > 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    face = angle / 90.0f;
+    return func_80108C88_slot_synch(index, face);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108C88_slot_synch);
 
