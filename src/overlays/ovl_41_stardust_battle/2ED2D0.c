@@ -175,6 +175,9 @@ extern s32 D_80114AA4_stardust_battle;
 extern s32 D_80114AB8_stardust_battle;
 extern s32 D_80114ABC_stardust_battle;
 
+extern s32 D_80113DE4_stardust_battle;
+extern s16 D_80113DE6_stardust_battle;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -204,7 +207,25 @@ void func_801065B4_stardust_battle(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801065D8_stardust_battle);
+void func_801065D8_stardust_battle(omObjData *obj) {
+    if (D_80113DE4_stardust_battle != 0) {
+        if (D_80113DE4_stardust_battle == 1) {
+            obj->func = (void *)func_801065B4_stardust_battle;
+        }
+        D_80113DE4_stardust_battle--;
+        return;
+    }
+    if (D_800D530C_main == 1 && WipeStatGet() == 0) {
+        s16 *time;
+
+        D_80113DE4_stardust_battle = 16;
+        WipeColorSet(0, 0, 0);
+        time = &D_80113DE6_stardust_battle;
+        WipeCreateOut(0, *time);
+        HuAudSeqFadeOut(*time);
+        func_8004AB0C_main(*time);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106690_stardust_battle);
 
