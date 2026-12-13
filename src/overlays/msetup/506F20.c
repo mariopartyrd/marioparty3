@@ -123,7 +123,7 @@ s32 func_80113ED4_msetup(UnkStarLift *arg0);
 
 void func_8010BA6C_msetup(s16, s16);
 
-void func_8010BC18_msetup(s32, s32);
+void func_8010BC18_msetup(s16, s16);
 
 s32 func_800329B4_main(void *);
 
@@ -546,7 +546,41 @@ void func_8010BBF4_msetup(s16 arg0) {
     func_8010BA6C_msetup(0, arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BC18_msetup);
+void func_8010BC18_msetup(s16 start, s16 end) {
+    s32 i;
+    s32 last;
+
+    last = end - 1;
+    for (i = start; i < end; i++) {
+        D_8011A9E0_msetupDrop[i].state = 0xC;
+    }
+    while (D_8011A9E0_msetupDrop[last].state != 0) {
+        HuPrcVSleep();
+    }
+    for (i = start; i < end; i++) {
+        D_8011A9E0_msetupDrop[i].state = 2;
+    }
+    while (D_8011A9E0_msetupDrop[last].state != 0) {
+        HuPrcVSleep();
+    }
+    for (i = 30; i != 0; i--) {
+        HuPrcVSleep();
+    }
+    for (i = start; i < end; i++) {
+        D_8011A9E0_msetupDrop[i].state = 0x12;
+    }
+    HuPrcVSleep();
+    while (D_8011A9E0_msetupDrop[last].state != 0) {
+        HuPrcVSleep();
+    }
+    HuPrcVSleep();
+    for (i = start; i < end; i++) {
+        omDelPrcObj(D_8011A898_msetup[i]);
+        D_8011A898_msetup[i] = NULL;
+    }
+    HuPrcVSleep();
+    HuPrcVSleep();
+}
 
 void func_8010BE8C_msetup(s16 arg0) {
     func_8010BC18_msetup(0, arg0);
