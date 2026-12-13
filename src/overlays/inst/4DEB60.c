@@ -25,7 +25,7 @@ extern s8 D_8010D40B_inst;
 extern s8 D_8010D411_inst;
 extern Vec D_8010D45C_inst;
 extern Vec D_8010D48C_inst;
-void func_80107BF8_inst(void);
+void func_80107BF8_inst(omObjData *obj);
 extern void (*D_8010DDDC_inst)(void);
 extern void *D_8010DC10_inst;
 extern void *D_8010DC14_inst;
@@ -330,7 +330,7 @@ void func_80107A24_inst(omObjData *obj) {
 }
 
 void func_80107BE4_inst(void) {
-    D_8010DDDC_inst = func_80107BF8_inst;
+    D_8010DDDC_inst = (void *)func_80107BF8_inst;
 }
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D770_inst);
@@ -429,7 +429,58 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D978_inst);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D980_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107BF8_inst);
+typedef struct InstScaleNode {
+    /* 0x00 */ char unk00[0x4C];
+    /* 0x4C */ f32 x;
+    /* 0x50 */ char unk50[0x10];
+    /* 0x60 */ f32 y;
+    /* 0x64 */ char unk64[0x10];
+    /* 0x74 */ f32 z;
+} InstScaleNode;
+
+InstScaleNode *func_8001D33C_main(s16, char *);
+extern char D_8010D978_inst[];
+extern char D_8010D980_inst[];
+
+void func_80107BF8_inst(omObjData *obj) {
+    InstScaleNode *nodes[2];
+    f32 scale;
+    s32 i;
+    s32 j;
+
+    nodes[0] = func_8001D33C_main(obj->model[1], D_8010D978_inst);
+    nodes[1] = func_8001D33C_main(obj->model[2], D_8010D980_inst);
+    if (nodes[0] == (InstScaleNode *)-1 || nodes[1] == (InstScaleNode *)-1) {
+        osSyncPrintf("ERROR\n");
+    }
+    for (i = 0; i < 5; i++) {
+        scale = sindf(i * 18.0f) * 0.5f;
+        for (j = 0; j < 2; j++) {
+            nodes[j]->x = scale + 1.0f;
+            nodes[j]->y = scale + 1.0f;
+            nodes[j]->z = scale + 1.0f;
+        }
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 5; i++) {
+        scale = cosdf(i * 18.0f) * 0.5f;
+        if (scale < 0.3f) {
+            scale = 0.3f;
+        }
+        for (j = 0; j < 2; j++) {
+            nodes[j]->x = scale + 1.0f;
+            nodes[j]->y = scale + 1.0f;
+            nodes[j]->z = scale + 1.0f;
+        }
+        HuPrcVSleep();
+    }
+    for (j = 0; j < 2; j++) {
+        nodes[j]->x = 1.3f;
+        nodes[j]->y = 1.3f;
+        nodes[j]->z = 1.3f;
+    }
+    D_8010DDDC_inst = func_80107E18_inst;
+}
 
 void func_80107E18_inst(void) {
 }
@@ -459,7 +510,7 @@ void func_80107F98_inst(omObjData *obj) {
     HmfModelData[obj->model[2]].rot.x = angle;
     D_8010D510_inst++;
     if (D_8010D510_inst == len) {
-        D_8010DDDC_inst = func_80107BF8_inst;
+        D_8010DDDC_inst = (void *)func_80107BF8_inst;
         D_8010D510_inst = 0;
     }
 }
