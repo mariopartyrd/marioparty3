@@ -72,7 +72,7 @@ void func_8010DDD8_msetup(void *);
 omObjData *func_8010DE38_msetup(s32, s32, s32);
 void func_8010E4BC_msetup(Array2D *, s32, f32);
 void func_8010E4D8_msetup(s16 (*)[18], s32);
-void func_8010E8C8_msetup(Array2D *, s32, s32, f32, f32, f32, f32, s32);
+void func_8010E8C8_msetup(void *, s16, s16, f32, f32, f32, f32, s16);
 void func_8010F320_msetup(Process *, s32, s16, s16);
 extern s32 D_80119420_msetup;
 extern s32 D_80119E94_msetup[];
@@ -529,7 +529,65 @@ void func_8010E4D8_msetup(s16 (*row)[18], s32 n) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010E52C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010E8C8_msetup);
+void func_8010E8C8_msetup(void *arg, s16 n, s16 steps, f32 rotY, f32 posY, f32 scale0, f32 scale1, s16 cnt) {
+    MsetupRing *r;
+    f32 dRot;
+    f32 dPos;
+    f32 dScale;
+    Vec *rot;
+    s16 mdl;
+    s32 i;
+    Vec *pos;
+
+    if ((D_80119AF0_msetup != NULL) & (cnt != 0)) {
+        D_80119AF0_msetup->work[0] = 1;
+        D_80119AF0_msetup->work[1] = 1;
+        cnt = func_8010E00C_msetup(D_80119AF0_msetup, cnt);
+    } else {
+        cnt = 0;
+    }
+    dRot = rotY / steps;
+    dPos = posY / steps;
+    dScale = (scale1 - scale0) / steps;
+    for (; steps != 0; steps--) {
+        r = arg;
+        for (i = 0; i < n; i++) {
+            if (r->unk20 & 1) {
+                continue;
+            }
+            mdl = r->mdl;
+            pos = &r->pos;
+            rot = &r->rot;
+            r->rot.y += dRot;
+            if (r->rot.y >= 360.0f) {
+                r->rot.y -= 360.0f;
+            }
+            if (rot->y < 0.0f) {
+                rot->y += 360.0f;
+            }
+            pos->y += dPos;
+            Hu3DModelRotSet(mdl, rot->x, rot->y, rot->z);
+            Hu3DModelPosSet(mdl, pos->x, pos->y, pos->z);
+            Hu3DModelScaleSet(mdl, scale0, scale0, scale0);
+            if (i < cnt) {
+                func_8010E044_msetup(D_80119AF0_msetup, i, 120, pos->x, pos->y, pos->z);
+            }
+            r++;
+        }
+        scale0 += dScale;
+        HuPrcVSleep();
+    }
+    r = arg;
+    for (i = 0; i < n; i++) {
+        if (!(r->unk20 & 1)) {
+            Hu3DModelScaleSet(r->mdl, scale1, scale1, scale1);
+            r++;
+        }
+    }
+    if (cnt != 0) {
+        D_80119AF0_msetup->work[0] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010EB94_msetup);
 
