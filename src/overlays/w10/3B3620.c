@@ -65,6 +65,8 @@ Process *MBCameraZoomMotStart(f32);
 void func_800DCD64_shared_board(s8, s16);
 Process *func_800DD6C4_shared_board(s8);
 
+extern s32 D_8010B8E8_w10[];
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -158,7 +160,18 @@ void func_801061E8_w10(W10SprWork *work) {
     HuMemMemoryFreeTemp(work);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106230_w10);
+void func_80106230_w10(s16 index, s16 x, s16 y) {
+    void *data;
+
+    D_8010BA4C_w10 = HuSprGrpCreate(1, 0);
+    data = DataRead(D_8010B8E8_w10[index]);
+    D_8010BA4E_w10 = func_80055810_main(data);
+    func_80055024_main(D_8010BA4C_w10, 0, D_8010BA4E_w10, 0);
+    HuSprPriSet(D_8010BA4C_w10, 0, 11);
+    HuSprAttrSet(D_8010BA4C_w10, 0, 0x1000);
+    func_80054904_main(D_8010BA4C_w10, 0, x, y);
+    DataClose(data);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106314_w10);
 
