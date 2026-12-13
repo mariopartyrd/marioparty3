@@ -77,6 +77,8 @@ typedef struct MgPoolWork {
 } MgPoolWork;
 extern MgPoolWork D_80111700_messy_memory[];
 
+void func_8010EF10_messy_memory(omObjData *);
+
 void func_801059A0_messy_memory(void) {
     func_80110EC4_messy_memory();
 }
@@ -275,7 +277,27 @@ void func_8010EE6C_messy_memory(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010EF10_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F04C_messy_memory);
+void func_8010F04C_messy_memory(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x3E001C, 0xA9);
+    func_8001C814_main(obj->model[0], 2, 2);
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001FA68_main(obj->model[0]);
+    func_8001F9E4_main(obj->model[0], 100);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    obj->rot.x = 0.0f;
+    obj->rot.y = 0.0f;
+    obj->rot.z = 0.0f;
+    obj->scale.x = 1.0f;
+    obj->scale.y = 1.0f;
+    obj->scale.z = 1.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = func_8010EF10_messy_memory;
+}
 
 void func_8010F15C_messy_memory(void) {
     omObjData *obj = omAddObj(250, 1, 10, -1, func_8010F04C_messy_memory);
