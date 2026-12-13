@@ -390,7 +390,78 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010998C_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_80109D08_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_80109D74_staff);
+typedef struct StaffVec16 {
+    s16 x;
+    s16 y;
+    s16 z;
+} StaffVec16;
+typedef struct StaffActorDef {
+    /* 0x00 */ f32 scale;
+    /* 0x04 */ s32 file;
+    /* 0x08 */ s32 motFile;
+    /* 0x0C */ StaffVec16 pos;
+    /* 0x12 */ u16 unk12;
+    /* 0x14 */ char unk14[2];
+    /* 0x16 */ s16 anim;
+} StaffActorDef; // sizeof 0x18
+typedef struct StaffActor {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ s16 model;
+    /* 0x1E */ s16 mot;
+    /* 0x20 */ char unk20[2];
+    /* 0x22 */ StaffVec16 pos;
+    /* 0x28 */ char unk28[0xA];
+    /* 0x32 */ s16 anim;
+    /* 0x34 */ u16 unk34;
+    /* 0x36 */ char unk36[4];
+    /* 0x3A */ s16 unk3A;
+} StaffActor; // sizeof 0x3C
+typedef struct StaffAnimDef {
+    /* 0x00 */ s32 file;
+    /* 0x04 */ char *name;
+} StaffAnimDef;
+extern StaffAnimDef D_80110674_staff[];
+u16 func_8000B13C_main(s32 file);
+
+StaffActorDef *func_80109D74_staff(StaffActor *actor, StaffActorDef *def) {
+    void *data;
+    s16 model;
+    s16 mot;
+    s16 hasAnim;
+    s32 i;
+
+    for (i = 0; i < 3; i++, actor++, def++) {
+        hasAnim = FALSE;
+        actor->unk3A = 1;
+        actor->unk34 = def->unk12;
+        actor->pos = def->pos;
+        model = func_8000B108_main(def->file, 0x2AD);
+        func_8001C814_main(model, -1, 2);
+        Hu3DModelScaleSet(model, def->scale, def->scale, def->scale);
+        actor->anim = -1;
+        if (def->anim != 0) {
+            i = def->anim - 1;
+            hasAnim = TRUE;
+            data = DataRead(D_80110674_staff[i].file);
+            actor->anim = HmfAnimCreate(HmfModelData[model].hmf, data, 0, D_80110674_staff[i].name);
+            HuMemMemoryFreePerm(data);
+        }
+        if (def->motFile != 0) {
+            mot = func_8000B13C_main(def->motFile);
+            func_8001C5B4_main(model, mot);
+            func_8001C814_main(model, -1, 2);
+        } else {
+            mot = -1;
+        }
+        actor->model = model;
+        actor->mot = mot;
+        if (hasAnim) {
+            func_8001C448_main(model);
+        }
+        func_8001C514_main(model);
+    }
+    return def;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_80109F34_staff);
 
