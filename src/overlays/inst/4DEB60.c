@@ -53,7 +53,7 @@ void func_8000BC48_main(u16, u16);
 
 extern s32 D_8010D530_inst;
 extern void (*D_8010DDEC_inst)(void);
-void func_801098D8_inst(void);
+void func_801098D8_inst(omObjData *obj);
 void func_8010C8D0_inst(void);
 
 extern Vec D_8010D450_inst;
@@ -469,7 +469,7 @@ void func_801097DC_inst(omObjData *obj) {
 
 void func_8010986C_inst(omObjData *obj) {
     if (++D_8010D530_inst >= 100) {
-        D_8010DDEC_inst = func_801098D8_inst;
+        D_8010DDEC_inst = (void *)func_801098D8_inst;
         D_8010D530_inst = 0;
         func_8001C258_main(obj->model[0], 4, 0);
         HuAudFXPlay(0x298);
@@ -477,7 +477,22 @@ void func_8010986C_inst(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801098D8_inst);
+extern s32 D_8010D534_inst;
+void func_801099C0_inst(omObjData *obj);
+
+void func_801098D8_inst(omObjData *obj) {
+    D_8010D534_inst++;
+    obj->trans.y = sindf(D_8010D534_inst * 5) * 200.0f + -171.0f;
+    if (D_8010D534_inst == 13) {
+        func_8001C5B4_main(obj->model[0], obj->motion[4]);
+        func_8001C814_main(obj->model[0], 2, 0);
+    }
+    if (D_8010D534_inst > 16) {
+        obj->trans.y = 29.0f;
+        D_8010D534_inst = 0;
+        D_8010DDEC_inst = (void *)func_801099C0_inst;
+    }
+}
 
 void func_80109A84_inst(void);
 
