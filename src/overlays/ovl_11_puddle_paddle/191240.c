@@ -502,7 +502,81 @@ s16 func_8010910C_puddle_paddle(s16 kind) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801091F8_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801094C4_puddle_paddle);
+typedef struct PuddleRowPlayer {
+    /* 0x00 */ s16 player;
+    /* 0x02 */ char unk02[2];
+    /* 0x04 */ s32 flags;
+    /* 0x08 */ char unk08[0x44];
+    /* 0x4C */ f32 power;
+} PuddleRowPlayer;
+
+typedef struct PuddleRowCtrl {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s8 pressed;
+    /* 0x0D */ s8 tick;
+    /* 0x0E */ s8 count;
+    /* 0x0F */ char unk0F[0x2D];
+    /* 0x3C */ PuddleRowPlayer *player;
+} PuddleRowCtrl;
+
+void func_801094C4_puddle_paddle(void *arg0, PuddleRowCtrl *ctrl) {
+    PuddleRowPlayer *p = ctrl->player;
+    s16 stick;
+    char pad[8]; // unused; needed for the 0x20 stack frame
+
+    p->flags &= ~6;
+    if (p->flags & 0x10) {
+        return;
+    }
+    if (D_80111658_puddle_paddle->state & 2) {
+        if (++ctrl->count >= 7) {
+            ctrl->count = 6;
+            p->flags &= ~8;
+        }
+        if ((u16)D_800CDA7C_main[p->player] & 0x8000) {
+            if (ctrl->pressed == 0) {
+                ctrl->pressed = 1;
+                ctrl->count = 0;
+                p->power += 0.05f;
+                p->flags |= 8;
+                if (p->power > 1.0f) {
+                    p->power = 1.0f;
+                }
+            }
+        } else {
+            ctrl->pressed = 0;
+        }
+        if (ctrl->tick == 0) {
+            ctrl->tick = 1;
+            p->power -= sindf(p->power * 90.0f) * 0.025f;
+            if (p->power < 0.0f) {
+                p->power = 0.0f;
+            }
+        } else {
+            ctrl->tick = 0;
+        }
+        stick = D_800CBB6E_main[p->player];
+        if ((D_800CBB6E_main[p->player] == 0) & (D_800D20A1_main[p->player] == 0)) {
+            return;
+        }
+        if (D_800CBB6E_main[p->player] < -7) {
+            p->flags |= 4;
+        } else if (stick >= 8) {
+            p->flags |= 2;
+        }
+    } else {
+        p->flags &= ~8;
+        if (ctrl->tick == 0) {
+            ctrl->tick = 1;
+            p->power -= sindf(p->power * 90.0f) * 0.1f;
+            if (p->power < 0.0f) {
+                p->power = 0.0f;
+            }
+        } else {
+            ctrl->tick = 0;
+        }
+    }
+}
 
 typedef struct PuddleWorkRef {
     /* 0x00 */ char unk00[0x3C];
