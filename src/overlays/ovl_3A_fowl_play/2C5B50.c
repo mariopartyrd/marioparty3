@@ -1860,9 +1860,51 @@ typedef struct FowlPlayDrawCam {
     /* 0x28 */ Vec up;
 } FowlPlayDrawCam;
 
+typedef struct FowlPlayDrawEntry {
+    /* 0x00 */ u32 seg;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ u16 x;
+    /* 0x0A */ u16 y;
+} FowlPlayDrawEntry; // sizeof 0xC
+
+typedef struct FowlPlayDrawModel {
+    /* 0x00 */ FowlPlayDrawEntry *entries;
+    /* 0x04 */ char unk04[0x14];
+    /* 0x18 */ u16 flags;
+} FowlPlayDrawModel;
+
 typedef struct FowlPlayDrawNode {
-    /* 0x00 */ char unk00[0x10];
+    /* 0x00 */ Gfx *gfx;
+    /* 0x04 */ void *vtx;
+    /* 0x08 */ FowlPlayDrawModel *model;
+    /* 0x0C */ char unk0C[4];
     /* 0x10 */ struct FowlPlayDrawNode *next;
+    /* 0x14 */ char unk14[4];
+    /* 0x18 */ u8 nvtx;
+    /* 0x19 */ char unk19;
+    /* 0x1A */ u8 mode;
+    /* 0x1B */ char unk1B[2];
+    /* 0x1D */ u8 r;
+    /* 0x1E */ u8 g;
+    /* 0x1F */ u8 b;
+    /* 0x20 */ union {
+        u16 h;
+        struct {
+            u8 hi;
+            u8 a;
+        } c;
+    } unk20;
+    /* 0x22 */ u16 ngfx;
+    /* 0x24 */ s16 entry;
+    /* 0x26 */ char unk26[2];
+    /* 0x28 */ s32 flags;
+    /* 0x2C */ char unk2C[8];
+    /* 0x34 */ f32 x;
+    /* 0x38 */ f32 y;
+    /* 0x3C */ f32 z;
+    /* 0x40 */ Vec trans;
+    /* 0x4C */ Vec scale;
+    /* 0x58 */ Vec rot;
 } FowlPlayDrawNode;
 
 extern FowlPlayDrawNode *D_8010F370_fowl_play;
@@ -1912,7 +1954,161 @@ void func_8010DC24_fowl_play(Gfx **gfxp, s32 arg1, FowlPlayDrawCam *cam) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010DE4C_fowl_play);
+extern s16 D_8010EB4C_fowl_play[];
+extern s16 D_8010EB54_fowl_play[];
+extern s16 D_8010EB5C_fowl_play[];
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+void func_8008A120_main(f32 (*)[4], f32);
+void func_80018544_main(f32 (*)[4], f32 (*)[4]);
+void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+
+#define PGD_W(a, b)               \
+    {                             \
+        Gfx *_g = (Gfx *)(gfx++); \
+        _g->words.w0 = (a);       \
+        _g->words.w1 = (b);       \
+    }
+
+Gfx *func_8010DE4C_fowl_play(Gfx *gfx, FowlPlayDrawNode *node, void *view, f32 *dirn) {
+    f32 s[4][4];
+    f32 m[4][4];
+    f32 mf[4][4];
+    f32 tmp[4][4];
+    FowlPlayDrawEntry *entry;
+    u8 *vtx;
+    Mtx *mtx;
+    Gfx *dl;
+    u16 mflags;
+    s32 cc;
+    s32 rm;
+
+    entry = &node->model->entries[node->entry];
+    PGD_W(0xE7000000, 0);
+    PGD_W(0xE3001201, D_8010EB54_fowl_play[(node->flags >> 2) & 3]);
+    PGD_W(0xE3001801, D_8010EB4C_fowl_play[(node->flags >> 4) & 3]);
+    PGD_W(0xE2001E01, D_8010EB5C_fowl_play[(node->flags >> 22) & 3]);
+    if (node->flags & 0x10000) {
+        PGD_W(0xD9FFFFFF, 0x20000);
+    } else {
+        PGD_W(0xD9FDFFFF, 0);
+    }
+    mflags = node->model->flags;
+    rm = 0x110000;
+    if (node->flags & 0x8000000) {
+        rm = 0xC8004000;
+    }
+    if (node->flags & 0x1000) {
+        if (mflags & 0x8000) {
+            cc = 0x4850;
+            rm = 0x100000;
+            if (node->unk20.h == 0x100) {
+                PGD_W(0xFCFFFE04, 0xFFFDF3F8);
+            } else {
+                PGD_W(0xFCFF9604, 0xFF11FFFF);
+            }
+        } else if (node->unk20.h == 0x100) {
+            cc = 0x3038;
+            if (node->flags & 0x2000000) {
+                PGD_W(0xFC60FE04, 0x3FFDF3F8);
+            } else {
+                PGD_W(0xFC127E04, 0xFFFFF3F8);
+            }
+        } else {
+            cc = 0x4850;
+            rm = 0x100000;
+            if (node->flags & 0x2000000) {
+                PGD_W(0xFC609604, 0x3F11FFFF);
+            } else {
+                PGD_W(0xFC121604, 0xFF13FFFF);
+            }
+        }
+    } else {
+        cc = 0x2030;
+        if (node->flags & 0x2000000) {
+            PGD_W(0xFC6097FF, 0x3FFDFE38);
+        } else {
+            PGD_W(0xFC1217FF, 0xFFFFFE38);
+        }
+    }
+    switch ((node->flags >> 10) & 3) {
+        case 0:
+            cc |= 0x200;
+            break;
+        case 2:
+            cc |= 0x40;
+            if (node->flags & 0x1000) {
+                cc |= 0x180;
+            }
+        case 1:
+            cc |= 8;
+            break;
+    }
+    if (node->flags & 0x2000) {
+        cc |= 0xC00;
+    }
+    if (node->flags & 0x8000000) {
+        PGD_W(0xD9FFFFFF, 0x10000);
+        PGD_W(0xE200001C, cc | rm | 0xC8000000);
+    } else {
+        PGD_W(0xD9FEFFFF, 0);
+        PGD_W(0xE200001C, cc | rm | 0x0C080000);
+    }
+    PGD_W(0xFA000000, (node->r << 24) | (node->g << 16) | (node->b << 8) | node->unk20.c.a);
+    vtx = D_8010F348_fowl_play;
+    mtx = (Mtx *)(vtx + node->nvtx * 32);
+    dl = (Gfx *)(mtx + 1);
+    D_8010F348_fowl_play = dl + node->ngfx;
+    guMtxIdentF(mf);
+    if (node->flags & 0x4000000) {
+        mf[3][0] = -node->x;
+        mf[3][1] = node->y;
+    } else {
+        mf[3][0] = -entry->x;
+        mf[3][1] = entry->y;
+    }
+    mf[3][2] = node->z;
+    func_8002367C_main(m, view);
+    func_80017C10_main((Mtx *)m, node->trans.x, node->trans.y, node->trans.z);
+    switch (node->mode) {
+        case 0:
+            func_80017D24_main(m, node->rot.x, node->rot.y, node->rot.z);
+            func_80017CD0_main(m, node->scale.x, node->scale.y, node->scale.z);
+            break;
+        case 2:
+            func_80017D24_main(m, node->rot.x, node->rot.y + dirn[1], node->rot.z);
+            func_80017CD0_main(m, node->scale.x, node->scale.y, node->scale.z);
+            break;
+        case 7:
+            func_80017D24_main(m, node->rot.x, node->rot.y, node->rot.z);
+            func_80017CD0_main(m, node->scale.x, node->scale.y, node->scale.z);
+            s[0][0] = node->scale.x;
+            s[1][1] = node->scale.y;
+            s[2][2] = node->scale.z;
+            s[3][3] = 1.0f;
+            s[0][1] = s[0][2] = s[0][3] = s[1][0] = s[1][2] = s[1][3] = s[2][0] = s[2][1] = s[2][3] = s[3][0] = s[3][1] = s[3][2] = 0.0f;
+            func_80018544_main(m, tmp);
+            func_80018044_main(s, tmp, m);
+            break;
+        case 1:
+        case 4:
+            break;
+    }
+    func_8007DE20_main(mf, m, m);
+    guMtxF2L(m, mtx);
+    PGD_W(0xE7000000, 0);
+    PGD_W(0xDA380003, osVirtualToPhysical(mtx));
+    PGD_W(0xE7000000, 0);
+    PGD_W(0xDB060030, entry->seg);
+    PGD_W(0xDB060038, (u32)vtx);
+    PGD_W(0xE7000000, 0);
+    memcpy(vtx, node->vtx, node->nvtx * 32);
+    memcpy(dl, node->gfx, node->ngfx * 8);
+    if (!(node->flags & 0x8000)) {
+        PGD_W(0xDE000000, (u32)dl);
+    }
+    return gfx;
+}
 
 typedef struct FowlPlayAnimData {
     /* 0x00 */ char unk00[0x10];
