@@ -478,7 +478,23 @@ void func_8010C8B0_log_jam(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C8E0_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010CAC0_log_jam);
+void func_8008A070_main(Mtx *);
+void func_80017D24_main(Mtx *, f32, f32, f32);
+void func_80017CD0_main(Mtx *, f32, f32, f32);
+void func_80018044_main(Mtx *, Mtx *, s32);
+void func_8010C8E0_log_jam(s16, s32, Mtx *);
+
+void func_8010CAC0_log_jam(omObjData *obj, s32 arg1, s32 arg2) {
+    Mtx sp10;
+    Mtx sp50;
+
+    func_8008A070_main(&sp10);
+    func_80017C10_main(&sp10, obj->trans.x, obj->trans.y, obj->trans.z);
+    func_80017D24_main(&sp10, obj->rot.x, obj->rot.y, obj->rot.z);
+    func_80017CD0_main(&sp10, obj->scale.x, obj->scale.y, obj->scale.z);
+    func_8010C8E0_log_jam(obj->model[0], arg1, &sp50);
+    func_80018044_main(&sp50, &sp10, arg2);
+}
 
 s32 func_8010CB64_log_jam(HuSprite_Unk84_Struct *arg0, RGBA *arg1) {
     HmfData *temp_s4;
