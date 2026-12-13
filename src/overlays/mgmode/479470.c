@@ -51,7 +51,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114404_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114614_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801146D8_mgmode);
+void func_801146D8_mgmode(void) {
+    s16 i;
+    s16 j;
+    f32 scale;
+
+    for (i = 0; i < 10; i++) {
+        scale = 1.0f - i / 10.0f;
+        for (j = 1; j < 21; j++) {
+            func_80116A48_mgmode(D_801194C0_mgmode, j, scale, scale);
+        }
+        HuPrcVSleep();
+    }
+    for (j = 1; j < 21; j++) {
+        func_801169C8_mgmode(D_801194C0_mgmode, j);
+        func_80116A48_mgmode(D_801194C0_mgmode, j, 1.0f, 1.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114804_mgmode);
 
