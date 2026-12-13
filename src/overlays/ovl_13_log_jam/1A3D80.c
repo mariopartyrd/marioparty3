@@ -477,6 +477,7 @@ typedef struct LogJamFx34 {
 
 extern LogJamWork10 *D_8010E5CC_log_jam;
 extern LogJamFx34 *D_8010E5DC_log_jam;
+extern LogJamFx34 *D_8010E5E4_log_jam;
 void func_8010D950_log_jam(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
 
 extern LogJamColor D_8010DF48_log_jam;
@@ -549,9 +550,35 @@ void func_8010A880_log_jam(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010A9D4_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010ABA4_log_jam);
+extern omObjData *D_8010E5E0_log_jam;
+void func_8010AD04_log_jam(void);
 
-extern LogJamFx34 *D_8010E5E4_log_jam;
+void func_8010ABA4_log_jam(void) {
+    HuSprite_Unk84_Struct *spr;
+    LogJamFx34 *fx;
+    s32 i;
+    HmfModel *model;
+
+    spr = func_80055194_main(D_8010E5CC_log_jam->sprite2 = func_8010A300_log_jam(0x340012));
+    D_8010E5E0_log_jam = omAddObj(0x1E, 0, 0, -1, func_8010AD04_log_jam);
+    D_8010E5E4_log_jam = fx = HuMemAllocTag(0x1A0, 0x7918);
+    for (i = 0; i < 8; i++, fx++) {
+        if (i == 0) {
+            fx->model = func_8010CB64_log_jam(spr, (RGBA *)&D_8010DF48_log_jam);
+        } else {
+            fx->model = func_8010D74C_log_jam(spr, D_8010E5E4_log_jam->model, (RGBA *)&D_8010DF48_log_jam);
+        }
+        fx->active = 0;
+        fx->color = D_8010DF48_log_jam;
+        fx->frame = fx->speed = 0.0f;
+        fx->pos.x = fx->pos.y = fx->pos.z = 0.0f;
+        fx->vel.x = fx->vel.y = fx->vel.z = 0.0f;
+        fx->scale.x = fx->scale.y = fx->scale.z = 0.0f;
+        func_8001C258_main(fx->model, 4, 4);
+        model = &HmfModelData[fx->model];
+        model->unk40 = 0.0f;
+    }
+}
 
 void func_8010AD04_log_jam(void) {
     HuSprite_Unk84_Struct *spr;
