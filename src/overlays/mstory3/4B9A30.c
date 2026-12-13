@@ -1,4 +1,7 @@
 #include "common.h"
+extern s16 D_80115D94_mstory3;
+void func_80114FA4_mstory3();
+
 void func_80110978_mstory3();
 extern Vec D_80115938_mstory3;
 extern Vec D_80115944_mstory3;
@@ -2049,7 +2052,29 @@ void func_80114B00_mstory3(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80114CD8_mstory3);
+void func_80114CD8_mstory3(omObjData *obj) {
+    s16 i;
+    f32 s;
+
+    HuPrcSleep(10);
+    func_8001C258_main(obj->model[1], 4, 0);
+    func_8001C258_main(obj->model[2], 4, 0);
+    func_8001C258_main(obj->model[3], 4, 0);
+    func_8001C258_main(obj->model[4], 4, 0);
+    HuAudFXPlay(0x220);
+    for (i = 0; i < 10; i++) {
+        s = 2.0f * sindf(i * 9.0f);
+        Hu3DModelScaleSet(obj->model[1], s, s, 1.0f);
+        HuPrcVSleep();
+    }
+    HmfModelData[CAST(2).obj->model[1]].pos.x = HmfModelData[CAST(2).obj->model[2]].pos.x = 100.0f;
+    HmfModelData[CAST(3).obj->model[1]].rot.y = 0.0f;
+    HmfModelData[CAST(4).obj->model[1]].rot.y = 0.0f;
+    HmfModelData[CAST(0).obj->model[1]].rot.y = 0.0f;
+    func_8001C624_main(CAST(4).obj->model[1], HmfModelData[CAST(4).obj->motion[4]].unk02, 0, 10, 2);
+    func_80106CF0_mstory3(obj->model[1], D_80115D8E_mstory3, D_80115D94_mstory3);
+    CAST(9).func = (void *)func_80114FA4_mstory3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80114EF8_mstory3);
 
