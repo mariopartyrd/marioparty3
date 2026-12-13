@@ -68,6 +68,10 @@ extern omObjData *D_8010C744_end_of_the_line[];
 void func_8010C574_end_of_the_line(void);
 extern s16 D_8010C5C8_end_of_the_line[];
 
+extern u16 D_8010C756_end_of_the_line;
+extern s16 D_800EB934_minigame;
+void func_8010BE24_end_of_the_line(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 void func_80105E0C_end_of_the_line(omObjData *obj) {
@@ -215,7 +219,45 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AF28_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B064_end_of_the_line);
+typedef struct EotlLeader {
+    /* 0x00 */ char pad0[4];
+    /* 0x04 */ omObjData *obj;
+    /* 0x08 */ char pad8[0x54];
+    /* 0x5C */ u16 state;
+} EotlLeader;
+
+void func_8010B064_end_of_the_line(void) {
+    EotlLeader *work = D_8010C73C_end_of_the_line[D_8010C7D0_end_of_the_line]->data;
+
+    switch (D_8010C756_end_of_the_line) {
+        case 0:
+            if (work->state == 8) {
+                D_8010C756_end_of_the_line = 1;
+                work->obj->func = func_8010BE24_end_of_the_line;
+            }
+            break;
+        case 1:
+            if (work->state == 9) {
+                if (*(u16 *)&D_8010C75C_end_of_the_line == 0) {
+                    func_8010A7D0_end_of_the_line();
+                } else {
+                    func_8010A8B4_end_of_the_line(D_8010C73C_end_of_the_line[0]);
+                    func_8010A8B4_end_of_the_line(D_8010C73C_end_of_the_line[1]);
+                }
+                func_800E6F0C_minigame(4);
+                D_8010C756_end_of_the_line = 2;
+            }
+            break;
+        case 2:
+            break;
+        case 3:
+            if (D_800EB934_minigame == 1) {
+                func_8010A8B4_end_of_the_line(D_8010C73C_end_of_the_line[0]);
+                func_8010A8B4_end_of_the_line(D_8010C73C_end_of_the_line[1]);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B190_end_of_the_line);
 
