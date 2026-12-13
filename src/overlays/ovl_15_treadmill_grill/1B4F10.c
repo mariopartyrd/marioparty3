@@ -164,7 +164,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010AA2C_treadmill_grill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010AB9C_treadmill_grill);
+s32 func_8010AB9C_treadmill_grill(f32 z) {
+    if (z <= 150.0f & z > -150.0f) {
+        return 0;
+    }
+    if (z <= -150.0f & z > -450.0f) {
+        return 1;
+    }
+    if (z <= -450.0f & z > -750.0f) {
+        return 2;
+    }
+    return 3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010ACBC_treadmill_grill);
 
