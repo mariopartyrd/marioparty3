@@ -66,7 +66,133 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB24_inst);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB30_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E4B50", func_8010C124_inst);
+typedef struct InstPageInfo {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 mes;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 endMes;
+} InstPageInfo;
+
+extern InstPageInfo *D_8010DCD0_inst;
+extern s32 D_8010DCCC_inst;
+extern s8 D_8010D411_inst;
+extern s8 D_8010DCD4_inst;
+void func_8010CBB8_inst(u8 arg0);
+void func_8010D1D4_inst(void);
+void func_8010C5C4_inst(void);
+
+void func_8010C124_inst(void) {
+    if (D_8010D409_inst == 1) {
+        return;
+    }
+    if (func_8010C8E0_inst(0x10) != 0) {
+        func_8010D1D4_inst();
+        D_8010DCA4_inst = func_8010C5C4_inst;
+        return;
+    }
+    switch (D_8010DCD4_inst) {
+        case 0:
+            if (func_8010C8E0_inst(1) != 0) {
+                D_8010DCCC_inst = D_8010DCD0_inst->unk0A;
+                if (D_8010DCD0_inst->unk0C < 0) {
+                    func_8010CBB8_inst(1);
+                    D_8010DCD4_inst = 1;
+                } else {
+                    func_8010CBB8_inst(3);
+                    D_8010DCD4_inst = 3;
+                }
+                func_8005B43C_main(D_8010DCA8_inst.window, D_8010DCCC_inst, -1, -1);
+            }
+            break;
+        case 1:
+            if (func_8010C8E0_inst(1) != 0) {
+                D_8010DCCC_inst = D_8010DCD0_inst->endMes;
+                if (D_8010D40A_inst == 4 && D_8010D411_inst != 2) {
+                    D_8010DCCC_inst++;
+                }
+                func_8005B43C_main(D_8010DCA8_inst.window, D_8010DCCC_inst, -1, -1);
+                func_8010CBB8_inst(2);
+                D_8010DCD4_inst = 2;
+            }
+            break;
+        case 3:
+            if (func_8010C8E0_inst(1) != 0) {
+                if (D_8010DCD0_inst->unk0C < 0) {
+                    D_8010DCCC_inst = D_8010DCD0_inst->endMes;
+                    if (D_8010D40A_inst == 4 && D_8010D411_inst != 2) {
+                        D_8010DCCC_inst++;
+                    }
+                    func_8010CBB8_inst(2);
+                    D_8010DCD4_inst = 2;
+                } else {
+                    D_8010DCCC_inst = D_8010DCD0_inst->unk0C;
+                    func_8010CBB8_inst(4);
+                    D_8010DCD4_inst = 4;
+                }
+                func_8005B43C_main(D_8010DCA8_inst.window, D_8010DCCC_inst, -1, -1);
+            }
+            break;
+        case 4:
+            if (func_8010C8E0_inst(1) != 0) {
+                if (D_8010DCD0_inst->unk0E < 0) {
+                    D_8010DCCC_inst = D_8010DCD0_inst->endMes;
+                    if (D_8010D40A_inst == 4 && D_8010D411_inst != 2) {
+                        D_8010DCCC_inst++;
+                    }
+                    func_8010CBB8_inst(2);
+                    D_8010DCD4_inst = 2;
+                } else {
+                    D_8010DCCC_inst = D_8010DCD0_inst->unk0E;
+                    func_8010CBB8_inst(6);
+                    D_8010DCD4_inst = 6;
+                }
+                func_8005B43C_main(D_8010DCA8_inst.window, D_8010DCCC_inst, -1, -1);
+            }
+            break;
+        case 6:
+            if (func_8010C8E0_inst(1) != 0) {
+                if (D_8010DCD0_inst->unk10 < 0) {
+                    D_8010DCCC_inst = D_8010DCD0_inst->endMes;
+                    if (D_8010D40A_inst == 4 && D_8010D411_inst != 2) {
+                        D_8010DCCC_inst++;
+                    }
+                    func_8010CBB8_inst(2);
+                    D_8010DCD4_inst = 2;
+                } else {
+                    D_8010DCCC_inst = D_8010DCD0_inst->unk10;
+                    func_8010CBB8_inst(7);
+                    D_8010DCD4_inst = 7;
+                }
+                func_8005B43C_main(D_8010DCA8_inst.window, D_8010DCCC_inst, -1, -1);
+            }
+            break;
+        case 7:
+            if (func_8010C8E0_inst(1) != 0) {
+                D_8010DCCC_inst = D_8010DCD0_inst->endMes;
+                func_8010CBB8_inst(2);
+                D_8010DCD4_inst = 2;
+                if (D_8010D40A_inst == 4 && D_8010D411_inst != 2) {
+                    D_8010DCCC_inst++;
+                }
+                func_8005B43C_main(D_8010DCA8_inst.window, D_8010DCCC_inst, -1, -1);
+            }
+            break;
+        case 2:
+            if (func_8010C8E0_inst(1) != 0) {
+                D_8010DCCC_inst = D_8010DCD0_inst->mes;
+                if (D_8010D40A_inst == 4 && D_8010D411_inst != 2) {
+                    D_8010DCCC_inst++;
+                }
+                func_8005B43C_main(D_8010DCA8_inst.window, D_8010DCCC_inst, -1, -1);
+                func_8010CBB8_inst(0);
+                D_8010DCD4_inst = 0;
+            }
+            break;
+    }
+}
 
 s32 func_8010C55C_inst(void) {
     s32 result = 0;
@@ -79,13 +205,6 @@ s32 func_8010C55C_inst(void) {
     HuPrcVSleep();
     return result;
 }
-
-typedef struct InstPageInfo {
-    /* 0x00 */ char unk00[8];
-    /* 0x08 */ s16 mes;
-    /* 0x0A */ char unk0A[8];
-    /* 0x12 */ s16 endMes;
-} InstPageInfo;
 
 extern InstPageInfo *D_8010DCD0_inst;
 extern s8 D_8010D406_inst;
