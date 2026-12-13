@@ -84,6 +84,12 @@ extern omObjData *D_80109B5C_bobbing_bow_loons;
 void func_80107368_bobbing_bow_loons(omObjData *);
 extern omObjData *D_80109B34_bobbing_bow_loons;
 
+typedef struct BobOfs {
+    f32 x;
+    f32 y;
+} BobOfs;
+extern omObjData *D_80109B64_bobbing_bow_loons;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -379,7 +385,30 @@ void func_80109568_bobbing_bow_loons(void) {
     omAddPrcObj(func_80109594_bobbing_bow_loons, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80109594_bobbing_bow_loons);
+void func_80109594_bobbing_bow_loons(void) {
+    BobOfs *ofs = D_80109B64_bobbing_bow_loons->data;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 10; i++) {
+        ofs->x += 10.0f;
+        HuPrcVSleep();
+    }
+    func_80107E68_bobbing_bow_loons();
+    HuPrcSleep(20);
+    HuAudFXPlay(0x2A0);
+    for (i = 0; i < 30; i++) {
+        for (j = 0; j < 2; j++) {
+            ofs->y += 8.0f;
+            HuPrcVSleep();
+        }
+        for (j = 0; j < 2; j++) {
+            ofs->y -= 8.0f;
+            HuPrcVSleep();
+        }
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_80109680_bobbing_bow_loons(void) {
     omObjData *obj = omAddObj(255, 1, 0, -1, NULL);
