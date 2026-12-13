@@ -1284,7 +1284,28 @@ void func_8010998C_option(Vec *eye, Vec *at, Vec *up, f32 x, f32 y, f32 z, s32 *
     *outY = sy;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109A0C_option);
+void func_80112028_option(s32, s32, s32);
+void func_80109A0C_option(s32 spr, Vec *from, Vec *to, s32 n) {
+    s32 sx;
+    s32 sy;
+    f32 f[2];
+    f32 g[2];
+    f32 t;
+    s32 i;
+
+    for (i = 0; i <= n; i++) {
+        func_80109908_option(from->x, from->y, from->z, &sx, &sy);
+        f[0] = sx;
+        f[1] = sy;
+        func_80109908_option(to->x, to->y, to->z, &sx, &sy);
+        g[0] = sx;
+        g[1] = sy;
+        t = (1.0f / n) * i;
+        func_80112028_option(spr, t * (g[0] - f[0]) + f[0], t * (g[1] - f[1]) + f[1]);
+        HuPrcVSleep();
+    }
+    func_80112028_option(spr, g[0], g[1]);
+}
 
 void func_80112028_option(s32, s32, s32);
 void func_80109B7C_option(s32 spr, s32 x0, s32 y0, s32 x1, s32 y1, s32 n) {
