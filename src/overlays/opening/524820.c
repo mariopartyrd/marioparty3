@@ -1010,7 +1010,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80114150_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80114250_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeDraw);
+extern Gfx D_80114BE8_opening[];
+
+void opWipeDraw(Gfx **gfx, s32 arg1, s32 arg2) {
+    if (D_80117388_opening[15].u.color[3] != 0) {
+        gSPDisplayList((*gfx)++, D_80114BE8_opening);
+        gDPSetRenderMode((*gfx)++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+        gDPSetCombineMode((*gfx)++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+        gDPSetPrimColor((*gfx)++, 0, 0, D_80117388_opening[15].u.color[0], D_80117388_opening[15].u.color[1],
+                        D_80117388_opening[15].u.color[2], D_80117388_opening[15].u.color[3]);
+        gDPFillRectangle((*gfx)++, 0, 0, 320, 240);
+    }
+}
 
 void opWipeColorSet(s32 index, u8 r, u8 g, u8 b, u8 a) {
     D_80117388_opening[index].u.color[0] = r;
