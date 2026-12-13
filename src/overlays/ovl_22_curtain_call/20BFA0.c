@@ -89,6 +89,15 @@ void func_801066C4_curtain_call(omObjData *, s32);
 extern s16 D_8010CE78_curtain_call[];
 extern void *D_8010CE90_curtain_call[][3];
 
+typedef struct CcSlot84 {
+    omObjData *obj;
+    s16 out;
+    char pad6[0x7E];
+} CcSlot84;
+extern u8 D_8010CE80_curtain_call[];
+extern u8 D_8010CF01_curtain_call;
+extern u8 D_8010CF28_curtain_call[];
+
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
 }
@@ -312,7 +321,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010940
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010954C_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010982C_curtain_call);
+void func_8010982C_curtain_call(void) {
+    CcSlot84 *slot;
+    s8 i;
+    s8 n;
+
+    D_8010CF01_curtain_call = 0;
+    for (i = 0; i < 4; i++) {
+        D_8010CE80_curtain_call[i] = 0;
+    }
+    for (i = 0, n = 0; i < 4; i++) {
+        slot = &D_8010B534_curtain_call[i];
+        if (slot->out == 0) {
+            D_8010CE80_curtain_call[n] = GwPlayer[slot->obj->work[0]].chr;
+            D_8010CF28_curtain_call[n] = ((u8 *)slot->obj->work)[3];
+            n++;
+        } else {
+            D_8010CF01_curtain_call++;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80109920_curtain_call);
 
