@@ -1,4 +1,9 @@
 #include "common.h"
+extern s16 D_8011B940_mgmode[];
+extern u8 D_8011B6B0_mgmode[][25];
+extern s16 D_8011B928_mgmode[];
+extern u16 empstrline;
+
 #define MGS_ABS(x) ((x) < 0 ? -(x) : (x))
 extern s16 D_8011943C_mgmode[][2];
 extern s16 D_8011944C_mgmode[];
@@ -685,7 +690,33 @@ s16 func_8010DAB8_mgmode(s32 arg0) {
     return sel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010E1F0_mgmode);
+void func_8010E1F0_mgmode(void) {
+    s16 list[20];
+    s16 mode;
+    s16 n;
+    s16 i;
+    s16 tmp;
+    s16 k;
+    s16 r;
+
+    mode = D_800D4190_main.event;
+    n = 0;
+    for (i = 0; i < D_8011B940_mgmode[mode]; i++) {
+        if (D_8011B6B0_mgmode[mode][i] != 0xFF) {
+            list[n++] = D_8011B6B0_mgmode[mode][i];
+        }
+    }
+    for (i = 0; i < n * 2; i++) {
+        k = i % n;
+        r = (rand8() * n) >> 8;
+        tmp = list[k];
+        list[k] = list[r];
+        list[r] = tmp;
+    }
+    for (i = 0; i < D_8011B928_mgmode[mode]; i++) {
+        (&empstrline)[4 + i] = list[i];
+    }
+}
 
 void func_8010E40C_mgmode(void) {
     s16 i;
