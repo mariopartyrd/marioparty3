@@ -59,6 +59,14 @@ extern s16 D_8010A2AE_winners_wheel[];
 extern s32 D_8010A28C_winners_wheel[];
 extern omObjData *D_8010A4B4_winners_wheel;
 
+typedef struct WwShadow14 {
+    char pad0[4];
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 scale;
+} WwShadow14;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
@@ -289,7 +297,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109D44_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109E90_winners_wheel);
+void func_80109E90_winners_wheel(omObjData *obj) {
+    WwShadow14 *work = obj->data;
+    f32 height = work->y - -182.0f;
+
+    omSetTra(obj, work->x, work->y, work->z);
+    Hu3DModelPosSet(obj->model[1], work->x, -182.0f, work->z);
+    if (height >= 0.0f) {
+        work->scale = (400.0f - height) / 400.0f * 0.8f;
+    } else {
+        work->scale = 0.0f;
+    }
+    Hu3DModelScaleSet(obj->model[1], work->scale * 1.2f, 1.0f, work->scale * 1.2f);
+}
 
 void func_80109F80_winners_wheel(void) {
     omAddPrcObj(func_80109FAC_winners_wheel, 80, 0, 0);
