@@ -1146,8 +1146,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E370_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010B17C_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010B86C_log_jam);
-
 typedef struct LogJamCamSave {
     /* 0x00 */ Vec center;
     /* 0x0C */ Vec rot;
@@ -1157,6 +1155,79 @@ typedef struct LogJamCamSave {
 } LogJamCamSave; // sizeof 0x24
 
 extern LogJamCamSave D_8010E5E8_log_jam[];
+
+extern s32 D_8010E630_log_jam;
+extern s32 D_8010E634_log_jam;
+extern s32 D_8010E638_log_jam;
+void func_8010C084_log_jam(s32 camIndex);
+f32 func_8010C49C_log_jam(f32 arg0, f32 arg1, f32 arg2);
+f32 func_8010C4B4_log_jam(f32 a, f32 b, f32 c);
+
+void func_8010B86C_log_jam(void) {
+    f32 t;
+
+    if (D_8010E634_log_jam <= 0) {
+        func_8010C084_log_jam(0);
+        D_8010E638_log_jam = 0;
+        return;
+    }
+    if (D_8010E630_log_jam == 0) {
+        Center.x = D_8010E5E8_log_jam[0].center.x;
+        Center.y = D_8010E5E8_log_jam[0].center.y;
+        Center.z = D_8010E5E8_log_jam[0].center.z;
+        CRot.x = D_8010E5E8_log_jam[0].rot.x;
+        CRot.y = D_8010E5E8_log_jam[0].rot.y;
+        CRot.z = D_8010E5E8_log_jam[0].rot.z;
+        CZoom = D_8010E5E8_log_jam[0].zoom;
+        if (CRot.x >= 360.0) {
+            CRot.x -= 360.0;
+        } else if (CRot.x < 0.0) {
+            CRot.x += 360.0;
+        }
+        if (CRot.y >= 360.0) {
+            CRot.y -= 360.0;
+        } else if (CRot.y < 0.0) {
+            CRot.y += 360.0;
+        }
+        if (CRot.z >= 360.0) {
+            CRot.z -= 360.0;
+        } else if (CRot.z < 0.0) {
+            CRot.z += 360.0;
+        }
+        D_8010E634_log_jam = 0;
+    } else {
+        t = (f32)D_8010E630_log_jam / (f32)D_8010E634_log_jam;
+        Center.x = func_8010C49C_log_jam(t, D_8010E5E8_log_jam[0].center.x, D_8010E5E8_log_jam[1].center.x);
+        Center.y = func_8010C49C_log_jam(t, D_8010E5E8_log_jam[0].center.y, D_8010E5E8_log_jam[1].center.y);
+        Center.z = func_8010C49C_log_jam(t, D_8010E5E8_log_jam[0].center.z, D_8010E5E8_log_jam[1].center.z);
+        CRot.x = func_8010C4B4_log_jam(t, D_8010E5E8_log_jam[0].rot.x, D_8010E5E8_log_jam[1].rot.x);
+        CRot.y = func_8010C4B4_log_jam(t, D_8010E5E8_log_jam[0].rot.y, D_8010E5E8_log_jam[1].rot.y);
+        CRot.z = func_8010C4B4_log_jam(t, D_8010E5E8_log_jam[0].rot.z, D_8010E5E8_log_jam[1].rot.z);
+        CZoom = func_8010C49C_log_jam(t, D_8010E5E8_log_jam[0].zoom, D_8010E5E8_log_jam[1].zoom);
+        if (CRot.x >= 360.0) {
+            CRot.x -= 360.0;
+        } else if (CRot.x < 0.0) {
+            CRot.x += 360.0;
+        }
+        if (CRot.y >= 360.0) {
+            CRot.y -= 360.0;
+        } else if (CRot.y < 0.0) {
+            CRot.y += 360.0;
+        }
+        if (CRot.z >= 360.0) {
+            CRot.z -= 360.0;
+        } else if (CRot.z < 0.0) {
+            CRot.z += 360.0;
+        }
+        if (D_8010E630_log_jam > 0) {
+            D_8010E630_log_jam--;
+        } else {
+            D_8010E630_log_jam++;
+        }
+    }
+    D_8010E638_log_jam = 1;
+    func_8010C084_log_jam(0);
+}
 
 void func_8010BCA8_log_jam(s32 index) {
     if (CRot.x >= 360.0) {
@@ -1309,8 +1380,8 @@ f32 func_8010C49C_log_jam(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
 }
 
-void func_8010C4B4_log_jam(f32 a, f32 b, f32 c) {
-    func_8010C2DC_log_jam(c, b, __builtin_fabsf(func_8010C1D8_log_jam(c, b) * a));
+f32 func_8010C4B4_log_jam(f32 a, f32 b, f32 c) {
+    return func_8010C2DC_log_jam(c, b, __builtin_fabsf(func_8010C1D8_log_jam(c, b) * a));
 }
 
 f32 func_8010C514_log_jam(f32 current, f32 target, f32 step) {
