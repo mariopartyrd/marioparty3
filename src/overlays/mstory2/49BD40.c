@@ -392,7 +392,45 @@ void func_80105B60_mstory2(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80105C1C_mstory2);
+extern s32 D_8011BDF4_mstory2[];
+extern void (*D_8011BDE0_mstory2[])(void);
+extern s16 D_8011B944_mstory2;
+extern s16 D_8011C640_mstory2;
+extern s16 D_8011C642_mstory2;
+void func_80105DB4_mstory2(omObjData *obj);
+void func_80105F94_mstory2();
+void func_80105C1C_mstory2(void) {
+    func_800142A0_main(0x20);
+    omInitObjMan(0x20, 0x20);
+    func_801059BC_mstory2();
+    func_80105A64_mstory2();
+    func_80105B44_mstory2();
+    func_80105B60_mstory2();
+    D_8011C640_mstory2 = GwPlayer[0].coin;
+    if (D_8011C640_mstory2 >= 5) {
+        D_8011C640_mstory2 = 4;
+    }
+    omAddObj(0, 0, 0, -1, func_80105DB4_mstory2);
+    omAddObj(0, 0, 0, -1, func_80105F94_mstory2);
+    func_801063B0_mstory2();
+    if (D_8011C640_mstory2 != 0) {
+        if (_CheckFlag(D_8011BDF4_mstory2[D_8011C640_mstory2]) != 0) {
+            D_8011B944_mstory2 = 1;
+        } else {
+            _SetFlag(D_8011BDF4_mstory2[D_8011C640_mstory2]);
+        }
+    }
+    for (D_8011C642_mstory2 = 0; D_8011C642_mstory2 < 4; D_8011C642_mstory2++) {
+        if (CheckControllerRead(D_8011C642_mstory2) != 0) {
+            break;
+        }
+    }
+    if (D_8011C642_mstory2 >= 4) {
+        D_8011C642_mstory2 = 0;
+    }
+    D_8011BDE0_mstory2[D_8011C640_mstory2]();
+    WipeCreateIn(2, 0x10);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BDE0_mstory2);
 
