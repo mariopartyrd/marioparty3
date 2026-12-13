@@ -90,6 +90,9 @@ typedef struct BobOfs {
 } BobOfs;
 extern omObjData *D_80109B64_bobbing_bow_loons;
 
+void func_80017358_main(s16, s32, s16, s32);
+extern s32 D_80109788_bobbing_bow_loons[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -122,7 +125,16 @@ void func_801063F8_bobbing_bow_loons(void) {
     func_80045ED0_main((D_80109768_bobbing_bow_loons[chr] << 16) | 0x6F);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801064C0_bobbing_bow_loons);
+void func_801064C0_bobbing_bow_loons(void) {
+    u8 chr = GwPlayer[D_80109B0C_bobbing_bow_loons].chr;
+
+    func_8001C258_main(D_80109B1C_bobbing_bow_loons->model[0], 4, 4);
+    func_8001C258_main(D_80109B1C_bobbing_bow_loons->model[3], 4, 0);
+    func_8001C624_main(D_80109B1C_bobbing_bow_loons->model[3], HmfModelData[D_80109B1C_bobbing_bow_loons->motion[2]].unk02, 0, 10, 0);
+    func_8001C814_main(D_80109B1C_bobbing_bow_loons->model[3], 2, 2);
+    func_80017358_main(D_80109B1C_bobbing_bow_loons->model[3], D_80109788_bobbing_bow_loons[chr], D_80109B1C_bobbing_bow_loons->model[0], D_80109788_bobbing_bow_loons[chr]);
+    func_8010934C_bobbing_bow_loons();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801065C8_bobbing_bow_loons);
 
