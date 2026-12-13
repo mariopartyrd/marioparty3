@@ -1225,7 +1225,22 @@ void func_801096E4_option(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109730_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109908_option);
+void func_80109730_option(Vec *, Vec *, Vec *, f32, Vec *, f32 *, f32 *);
+
+void func_80109908_option(f32 x, f32 y, f32 z, s32 *outX, s32 *outY) {
+    Vec pos;
+    f32 sx;
+    f32 sy;
+    HuCamera *cam;
+
+    cam = gCameraList;
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+    func_80109730_option(&cam->pos, &cam->at, &cam->up, cam->fov[0], &pos, &sx, &sy);
+    *outX = sx;
+    *outY = sy;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010998C_option);
 
