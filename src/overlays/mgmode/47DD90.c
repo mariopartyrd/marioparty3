@@ -340,7 +340,34 @@ void func_80117DD0_mgmode(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801180A4_mgmode);
+void func_8000BBFC_main(u16, s16);
+
+void func_801180A4_mgmode(void) {
+    s16 prev;
+    s16 i;
+
+    prev = 0;
+    while (TRUE) {
+        HuPrcVSleep();
+        if (prev == D_8011B66E_mgmode) {
+            continue;
+        }
+        if (D_8011B66E_mgmode != 0) {
+            func_8000BB54_main(D_8011B66C_mgmode);
+            for (i = 0; i < 5; i++) {
+                func_8000BBFC_main(D_8011B66C_mgmode, i * 63.75f);
+                HuPrcVSleep();
+            }
+        } else {
+            for (i = 0; i < 5; i++) {
+                func_8000BBFC_main(D_8011B66C_mgmode, 255.0f - i * 63.75f);
+                HuPrcVSleep();
+            }
+            func_8000BB94_main(D_8011B66C_mgmode);
+        }
+        prev = D_8011B66E_mgmode;
+    }
+}
 
 void func_801181F4_mgmode(s16 index) {
     D_8011B664_mgmode = D_8011B670_mgmode[index].unk00;
