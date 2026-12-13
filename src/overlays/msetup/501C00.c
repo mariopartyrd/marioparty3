@@ -85,6 +85,18 @@ extern f32 D_80119414_msetup;
 extern f32 D_8011A940_msetup;
 extern f32 D_8011A93C_msetup;
 
+typedef struct ModelSpec28 {
+    s32 file;
+    s32 attr;
+    s16 unk8;
+    s16 motAttr;
+    char padC[0x1C];
+} ModelSpec28;
+typedef struct ModelInst4 {
+    s16 model;
+    s16 motion;
+} ModelInst4;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801059A0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105C4C_msetup);
@@ -108,7 +120,22 @@ void func_80105F7C_msetup(MsetupPoseWork *work, s16 model) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106030_msetup);
+void func_80106030_msetup(MsetupPoseWork *spec, ModelInst4 *inst, s32 count) {
+    s16 i;
+    s16 model;
+
+    if (spec == NULL || inst == NULL) {
+        return;
+    }
+    for (i = 0; i < count; spec++, i++, inst++) {
+        model = (inst->model = func_8000B108_main(((ModelSpec28 *)spec)->file, ((ModelSpec28 *)spec)->attr));
+        func_80105F7C_msetup(spec, model);
+        inst->motion = HmfModelData[model].unk02;
+        if (inst->motion >= 0) {
+            func_8001C814_main(model, -1, ((ModelSpec28 *)spec)->motAttr);
+        }
+    }
+}
 
 s32 func_8010610C_msetup(u32 seed) {
     u32 hi;
