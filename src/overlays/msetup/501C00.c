@@ -486,7 +486,45 @@ s16 func_801077E0_msetup(s32 cursor) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107840_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107964_msetup);
+extern s16 D_8011A880_msetup;
+void func_8010BE8C_msetup(s16);
+typedef struct MsetupEntry14 {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ char unk04[0x10];
+} MsetupEntry14; // sizeof 0x14
+extern MsetupEntry14 D_8011A9F0_msetup[];
+extern u8 D_8011AA41_msetup;
+extern s16 D_8011A990_msetup;
+
+s16 func_80107964_msetup(s16 sel) {
+    s32 i;
+
+    if (D_8011AA41_msetup != 0) {
+        for (i = 0; i < D_8011A880_msetup; i++) {
+            D_8011A9F0_msetup[i].unk02 = 7;
+        }
+        D_8011A882_msetup = 3;
+        while (TRUE) {
+            HuPrcVSleep();
+            if (D_8011A882_msetup == 0) {
+                break;
+            }
+        }
+    } else {
+        D_8011A990_msetup = 1;
+    }
+    if (D_8011A886_msetup == -1) {
+        HuAudFXPlay(0x2E4);
+        func_8010BE8C_msetup(D_8011A880_msetup);
+    }
+    if (D_8011A886_msetup < 0) {
+        sel--;
+    } else {
+        sel++;
+    }
+    return sel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107A58_msetup);
 
@@ -555,9 +593,6 @@ s16 func_80107E48_msetup(s32 value) {
     }
     return value;
 }
-
-extern s16 D_8011A880_msetup;
-void func_8010BE8C_msetup(s16);
 
 s16 func_80107ECC_msetup(s16 sel) {
     D_8011A886_msetup = 0;
