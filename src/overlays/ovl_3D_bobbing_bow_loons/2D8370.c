@@ -104,6 +104,10 @@ void *HuMemAllocTag(s32 size, s16 tag);
 void func_8001EF6C_main(s16, s16, char *);
 void func_8010817C_bobbing_bow_loons(omObjData *);
 
+void func_800E6F0C_minigame(s32);
+s32 func_80107174_bobbing_bow_loons(void);
+extern s16 D_80109B0E_bobbing_bow_loons;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -350,7 +354,29 @@ void func_8010805C_bobbing_bow_loons(void) {
     func_8001C258_main(obj->model[0], 0x4000, 0x4000);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_8010817C_bobbing_bow_loons);
+void func_8010817C_bobbing_bow_loons(omObjData *obj) {
+    BbHookWork *work = obj->data;
+    s32 hit;
+
+    omSetTra(obj, work->x, work->y, work->z);
+    omSetRot(obj, 0.0f, 0.0f, work->rot);
+    if (work->flags & 1) {
+        work->x -= 23.0f;
+        hit = func_80107174_bobbing_bow_loons();
+        if (hit != -1) {
+            func_800E6F0C_minigame(3);
+            func_801079E8_bobbing_bow_loons(hit);
+            work->flags &= ~1;
+            omVibrate(D_80109B0E_bobbing_bow_loons, 2, 2, 20);
+        } else if (work->x <= -290.0f) {
+            D_80109B04_bobbing_bow_loons = 0;
+            func_800E6F0C_minigame(3);
+            func_80108328_bobbing_bow_loons();
+            work->flags &= ~1;
+            omVibrate(D_80109B0E_bobbing_bow_loons, 20, 0, 20);
+        }
+    }
+}
 
 void func_8010829C_bobbing_bow_loons(void) {
     BobbingBowLoonsTarget *target = D_80109B30_bobbing_bow_loons->data;
