@@ -169,7 +169,98 @@ void func_80105DF8_mpiq(s32 arg0) {
     func_80105E14_mpiq(arg0, 3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105E14_mpiq);
+typedef struct MpiqMotTbl {
+    s32 v[8];
+} MpiqMotTbl;
+
+typedef struct MpiqSetupData {
+    /* 0x000 */ char unk000[0x10C];
+    /* 0x10C */ s16 (*unk10C)(void);
+} MpiqSetupData;
+
+extern s32 D_800A178C_main[][6];
+extern f32 D_8010C6A8_mpiq[];
+extern MpiqMotTbl D_8010C718_mpiq;
+extern MpiqMotTbl D_8010C738_mpiq;
+extern MpiqMotTbl D_8010C758_mpiq;
+extern MpiqMotTbl D_8010C778_mpiq;
+extern MpiqMotTbl D_8010C798_mpiq;
+extern MpiqMotTbl D_8010C7B8_mpiq;
+extern MpiqMotTbl D_8010C7D8_mpiq;
+extern MpiqMotTbl D_8010C7F8_mpiq;
+extern MpiqMotTbl D_8010C818_mpiq;
+extern MpiqMotTbl D_8010C838_mpiq;
+extern MpiqMotTbl D_8010C858_mpiq;
+extern MpiqMotTbl D_8010C878_mpiq;
+extern s32 D_8010C9C8_mpiq[];
+extern s32 D_8010C9E8_mpiq[];
+void func_8010651C_mpiq(omObjData *);
+s16 func_80106658_mpiq(void);
+void func_80012D0C_main(s32, f32, f32 *, f32 *);
+void func_800E149C_minigame(omObjData *, s32, s32);
+
+void func_80105E14_mpiq(s32 arg0, s32 player) {
+    f32 in[2];
+    f32 out[3];
+    MpiqMotTbl t0 = D_8010C718_mpiq;
+    MpiqMotTbl t1 = D_8010C738_mpiq;
+    MpiqMotTbl t2 = D_8010C758_mpiq;
+    MpiqMotTbl t3 = D_8010C778_mpiq;
+    MpiqMotTbl t4 = D_8010C798_mpiq;
+    MpiqMotTbl t5 = D_8010C7B8_mpiq;
+    MpiqMotTbl t6 = D_8010C7D8_mpiq;
+    MpiqMotTbl t7 = D_8010C7F8_mpiq;
+    MpiqMotTbl t8 = D_8010C818_mpiq;
+    MpiqMotTbl t9 = D_8010C838_mpiq;
+    MpiqMotTbl t10 = D_8010C858_mpiq;
+    MpiqMotTbl t11 = D_8010C878_mpiq;
+    omObjData *obj = (omObjData *)arg0;
+    MpiqSetupData *data;
+    s32 chr;
+    s32 m0;
+    s32 m1;
+    s32 k1;
+    s32 k2;
+
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = obj;
+    m0 = D_800A178C_main[GwPlayer[player].chr][0];
+    m1 = D_800A178C_main[GwPlayer[player].chr][1];
+    k1 = 0x20AB9;
+    k2 = 0x20A99;
+    func_800E1BA8_minigame(obj, m0, m1, (u16)player, k1, k2);
+    data = obj->data;
+    chr = GwPlayer[player].chr;
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, t0.v[chr]), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, t1.v[chr]), 1, 0x13);
+    func_800E5A00_minigame(obj, 0x15, func_80017BB8_main(chr, t2.v[chr]), 0, 0);
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, t3.v[chr]), 1, 0x78);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, t4.v[chr]), 1, 0x78);
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, t5.v[chr]), 0, 0);
+    func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(chr, t6.v[chr]), 0, 0);
+    func_800E5A00_minigame(obj, 0x28, func_80017BB8_main(chr, t7.v[chr]), 0, 0);
+    func_800E5A00_minigame(obj, 0x29, func_80017BB8_main(chr, t8.v[chr]), 0, 0);
+    func_800E5A00_minigame(obj, 0x2A, func_80017BB8_main(chr, t9.v[chr]), 0, 0);
+    func_800E5A00_minigame(obj, 0x2B, func_80017BB8_main(chr, t10.v[chr]), 1, 0);
+    func_800E5A00_minigame(obj, 0x21, func_80017BB8_main(chr, t11.v[chr]), 1, 0);
+    in[0] = D_8010C6A8_mpiq[player];
+    in[1] = 180.0f;
+    func_80012D0C_main(0, CZoom, in, out);
+    omSetTra(obj, out[0], 0.0f, 0.0f);
+    obj->trans.x = out[0];
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    obj->rot.y = 180.0f;
+    func_800E149C_minigame(obj, 0, 1);
+    func_800E149C_minigame(obj, 1, 2);
+    func_800E149C_minigame(obj, 2, 2);
+    func_800E149C_minigame(obj, 3, 2);
+    func_800E149C_minigame(obj, 4, 2);
+    func_800E5690_minigame(obj, 0);
+    D_8010C9C8_mpiq[player] = 0;
+    D_8010C9E8_mpiq[player] = 0;
+    data->unk10C = func_80106658_mpiq;
+    obj->func = func_8010651C_mpiq;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010651C_mpiq);
 
