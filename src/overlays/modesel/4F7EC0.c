@@ -2355,7 +2355,36 @@ void func_8010E790_modesel(Process *arg0) {
     func_80013350_main(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010E7B4_modesel);
+extern s32 D_80110B70_modesel[6];
+extern s32 D_80110B98_modesel[4];
+extern s32 D_80110BA8_modesel;
+extern s32 D_80110BBC_modesel[2];
+extern s32 D_80110BC4_modesel;
+
+void func_8010E7B4_modesel(void) {
+    s32 i;
+    s8 n;
+
+    D_80110B70_modesel[0] = D_80110B70_modesel[1] = D_80110B70_modesel[2] = D_80110B70_modesel[3] = D_80110B70_modesel[4] = D_80110B70_modesel[5] = 0;
+    if (func_800465D0_main() == 1) {
+        func_8005086C_main();
+        for (i = 0; i < 4; i++) {
+            D_80110B88_modesel[i] = GwPlayer[i].chr;
+            D_80110B98_modesel[i] = GwPlayer[i].stat & 1;
+        }
+        D_80110BA8_modesel = ((n = GwSystem.current_game_length) < 3) ? n : 3;
+        D_80110BAC_modesel[0] = ((n = GwSystem.current_turn) < 99) ? n : 99;
+        D_80110BAC_modesel[1] = ((n = GwSystem.total_turns) < 99) ? n : 99;
+        func_80050974_main();
+        for (i = 0; i < 2; i++) {
+            D_80110BB4_modesel[i] = GwPlayer[i].chr;
+            D_80110BBC_modesel[i] = GwPlayer[i].stat & 1;
+        }
+        D_80110BC4_modesel = ((n = GwSystem.current_game_length) < 3) ? n : 3;
+        D_80110BC8_modesel[0] = ((n = GwSystem.current_turn) < 99) ? n : 99;
+        D_80110BCC_modesel = ((n = GwSystem.total_turns) < 99) ? n : 99;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010E984_modesel);
 
