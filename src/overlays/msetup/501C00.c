@@ -597,7 +597,66 @@ f32 func_80106FC0_msetup(Vec *v, u32 mask, f32 radius) {
     return ang;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801070FC_msetup);
+typedef struct MsetupScrollWork {
+    /* 0x00 */ f32 a[3];
+    /* 0x0C */ f32 b[3];
+    /* 0x18 */ f32 rot;
+    /* 0x1C */ Vec c[3];
+    /* 0x40 */ Vec d[6];
+} MsetupScrollWork;
+
+void func_801070FC_msetup(omObjData *obj) {
+    MsetupScrollWork *w;
+    Vec *v;
+    f32 y;
+    u16 mdl;
+    s32 i;
+
+    w = obj->data;
+    for (i = 0; i < 3; i++) {
+        mdl = obj->model[4 + i];
+        y = w->a[i];
+        y += 100.0f;
+        if (y >= 4000.0f) {
+            y -= 12000.0f;
+        }
+        Hu3DModelPosSet(mdl, 0.0f, y, 0.0f);
+        Hu3DModelRotSet(mdl, 0.0f, w->rot, 0.0f);
+        w->a[i] = y;
+    }
+    w->rot += 2.0f;
+    for (i = 0; i < 3; i++) {
+        mdl = obj->model[1 + i];
+        y = w->b[i];
+        y += 60.0f;
+        if (y >= 4000.0f) {
+            y -= 12000.0f;
+        }
+        Hu3DModelPosSet(mdl, 0.0f, y, 0.0f);
+        w->b[i] = y;
+    }
+    for (i = 0; i < 3; i++) {
+        mdl = obj->model[7 + i];
+        v = &w->c[i];
+        v->y += 40.0f;
+        if (v->y > 1000.0f) {
+            v->y -= 12000.0f;
+            func_80106FC0_msetup(v, 0xFFF, 900.00006f);
+        }
+        Hu3DModelPosSet(mdl, v->x, v->y, v->z);
+    }
+    for (i = 0; i < 6; i++) {
+        mdl = obj->model[10 + i];
+        v = &w->d[i];
+        v->y += 75.0f;
+        if (v->y > 1000.0f) {
+            v->y -= 12000.0f;
+            y = func_80106FC0_msetup(v, 0xFFF, 906.00006f);
+            Hu3DModelRotSet(mdl, 0.0f, y - 180.0f, 0.0f);
+        }
+        Hu3DModelPosSet(mdl, v->x, v->y, v->z);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107428_msetup);
 
