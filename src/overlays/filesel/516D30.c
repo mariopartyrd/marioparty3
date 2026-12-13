@@ -34,10 +34,22 @@ typedef struct FileSelSummary {
     /* 0x18 */ s32 total;
 } FileSelSummary; // sizeof 0x1C
 
+typedef struct FileSelStory {
+    /* 0x00 */ u8 chapter;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 length;
+    /* 0x10 */ s32 turn;
+    /* 0x14 */ s32 total;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+} FileSelStory; // sizeof 0x20
+
 typedef struct UnkFileSelect {
     u8 unk_00;
     u8 unk_01[0xB];
-    char unk_0C[0x3C];
+    char unk_0C[0x1C];
+    /* 0x28 */ FileSelStory story;
     /* 0x48 */ FileSelSummary summary[2];
     char unk_80[4];
 } UnkFileSelect; // sizeof 0x84
@@ -3452,7 +3464,32 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111B14_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111C30_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111CBC_filesel);
+void func_80111CBC_filesel(s32 arg0) {
+    u8 a;
+    u8 b;
+    s8 n;
+
+    D_801142DC_filesel[arg0].story.chapter = 0;
+    D_801142DC_filesel[arg0].story.unk_04 = 0;
+    D_801142DC_filesel[arg0].story.unk_08 = 0;
+    D_801142DC_filesel[arg0].story.length = 0;
+    D_801142DC_filesel[arg0].story.turn = 99;
+    D_801142DC_filesel[arg0].story.total = 99;
+    D_801142DC_filesel[arg0].story.unk_18 = 0;
+    D_801142DC_filesel[arg0].story.unk_1C = 0;
+    if (_CheckFlag(0x18) != 0) {
+        func_80112758_filesel();
+        D_801142DC_filesel[arg0].story.chapter = GwStory.unk1;
+        D_801142DC_filesel[arg0].story.unk_1C = GwStory.unk0;
+        func_801126C0_filesel(GwStory.unk0, &a, &b);
+        D_801142DC_filesel[arg0].story.unk_04 = b;
+        D_801142DC_filesel[arg0].story.unk_08 = a;
+        D_801142DC_filesel[arg0].story.length = (GwSystem.current_turn < 4) ? GwSystem.current_game_length : 3;
+        D_801142DC_filesel[arg0].story.turn = ((n = GwSystem.current_turn) < 100) ? n : 99;
+        D_801142DC_filesel[arg0].story.total = ((n = GwSystem.total_turns) < 100) ? n : 99;
+        D_801142DC_filesel[arg0].story.unk_18 = GwStory.unk2;
+    }
+}
 
 void func_8005086C_main(void);
 
