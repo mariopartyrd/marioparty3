@@ -18,6 +18,8 @@ extern s32 D_8010FE70_chancetime;
 void func_8010684C_chancetime();
 extern f32 D_8010FAF4_chancetime;
 
+extern f32 D_8010FAFC_chancetime;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4822F0", func_80106320_chancetime);
 
 void func_80106760_chancetime(void) {
@@ -47,7 +49,23 @@ void func_80106770_chancetime(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4822F0", func_8010684C_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4822F0", func_80106A2C_chancetime);
+void func_80106A2C_chancetime(omObjData *obj) {
+    s32 done = 0;
+
+    HuPrcSleep(2);
+    HuAudFXPlay(0x501);
+    do {
+        D_8010FAFC_chancetime += 0.14f;
+        if (D_8010FAFC_chancetime >= 0.7f) {
+            D_8010FAFC_chancetime = 0.7f;
+            done = 1;
+        }
+        Hu3DModelScaleSet(obj->model[3], D_8010FAFC_chancetime, D_8010FAFC_chancetime, D_8010FAFC_chancetime);
+        HuPrcVSleep();
+    } while (done != 1);
+    D_8010FAFC_chancetime = 0.0f;
+    D_801100C4_chancetime = func_80106760_chancetime;
+}
 
 void func_80106B18_chancetime(void) {
     omObjData *obj = D_801100C0_chancetime.obj;
