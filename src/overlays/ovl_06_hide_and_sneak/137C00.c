@@ -136,6 +136,11 @@ void func_80045ED0_main(s32);
 extern s32 D_8010C398_hide_and_sneak[];
 extern s16 D_8010C82A_hide_and_sneak;
 
+extern s16 D_8010C49C_hide_and_sneak[];
+extern s16 D_8010C4A4_hide_and_sneak[][2];
+extern HuSprite_Unk84_Struct *D_8010E198_hide_and_sneak[];
+void func_8010ACC4_hide_and_sneak(Gfx **, s32, s32);
+
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
@@ -638,7 +643,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A
 void func_8010AF98_hide_and_sneak(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010AFA0_hide_and_sneak);
+typedef struct HideSneakHud {
+    /* 0x00 */ s16 sprite;
+    /* 0x02 */ s16 x;
+    /* 0x04 */ s16 y;
+    /* 0x06 */ s16 flag;
+} HideSneakHud;
+extern HideSneakHud D_8010C760_hide_and_sneak[];
+
+void func_8010AFA0_hide_and_sneak(omObjData *obj) {
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8010C760_hide_and_sneak[i].sprite = func_8000B838_main(D_8010C49C_hide_and_sneak[i] | 0x270000);
+        D_8010C760_hide_and_sneak[i].x = D_8010C4A4_hide_and_sneak[i][0];
+        D_8010C760_hide_and_sneak[i].y = D_8010C4A4_hide_and_sneak[i][1];
+        D_8010C760_hide_and_sneak[i].flag = 0;
+        D_8010E198_hide_and_sneak[i] = func_80055194_main(D_8010C760_hide_and_sneak[i].sprite);
+    }
+    func_8001C8A8_main(func_8001AC8C_main(0, func_8010ACC4_hide_and_sneak, 2), 1);
+    obj->func = (void (*)(omObjData *))func_8010AF98_hide_and_sneak;
+}
 
 void func_8010B0D0_hide_and_sneak(void) {
     D_8010CE54_hide_and_sneak = omAddObj(1000, 2, 1, -1, func_8010AFA0_hide_and_sneak);
