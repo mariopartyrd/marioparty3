@@ -159,7 +159,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80106F54_boardr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_801070F8_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80107598_boardresult);
+void func_80107598_boardresult(omObjData *obj) {
+    f32 scale = sinf(obj->rot.x * 0.017453292519943295) * 0.3f + 1.0;
+    BoardResultSprSlot *slots;
+    s32 i;
+
+    for (i = 0; i < obj->work[1]; i++) {
+        slots = D_8010EB88_boardresult;
+        HuSprScaleSet(slots[obj->work[0]].group, i, scale, scale);
+    }
+    obj->rot.x += 30.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_801076A0_boardresult);
 
