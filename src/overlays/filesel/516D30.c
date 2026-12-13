@@ -9,10 +9,21 @@ typedef struct UnkFileSelect2 {
     void *unk_08;
 } UnkFileSelect2;
 
+typedef struct FileSelSummary {
+    /* 0x00 */ s16 unk_00[4];
+    /* 0x08 */ s32 mode;
+    /* 0x0C */ s32 board;
+    /* 0x10 */ s32 length;
+    /* 0x14 */ s32 turn;
+    /* 0x18 */ s32 total;
+} FileSelSummary; // sizeof 0x1C
+
 typedef struct UnkFileSelect {
     u8 unk_00;
     u8 unk_01[0xB];
-    char unk_0C[0x78];
+    char unk_0C[0x3C];
+    /* 0x48 */ FileSelSummary summary[2];
+    char unk_80[4];
 } UnkFileSelect; // sizeof 0x84
 
 typedef struct UnkFileSelect3 {
@@ -2007,7 +2018,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111C30_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111CBC_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111E78_filesel);
+void func_8005086C_main(void);
+
+void func_80111E78_filesel(s32 arg0) {
+    s8 n;
+
+    D_801142DC_filesel[arg0].summary[1].mode = 0;
+    D_801142DC_filesel[arg0].summary[1].board = 0;
+    D_801142DC_filesel[arg0].summary[1].length = 0;
+    D_801142DC_filesel[arg0].summary[1].turn = 0;
+    D_801142DC_filesel[arg0].summary[1].total = 99;
+    if (_CheckFlag(0x16) != 0) {
+        func_8005086C_main();
+        D_801142DC_filesel[arg0].summary[1].unk_00[0] = 0;
+        D_801142DC_filesel[arg0].summary[1].unk_00[1] = 1;
+        D_801142DC_filesel[arg0].summary[1].unk_00[2] = 2;
+        D_801142DC_filesel[arg0].summary[1].unk_00[3] = 3;
+        D_801142DC_filesel[arg0].summary[1].mode = (GwSystem.playMode ^ 1) & 1;
+        D_801142DC_filesel[arg0].summary[1].board = GwSystem.current_board_index;
+        D_801142DC_filesel[arg0].summary[1].length = (GwSystem.current_turn < 4) ? GwSystem.current_game_length : 3;
+        D_801142DC_filesel[arg0].summary[1].turn = ((n = GwSystem.current_turn) < 100) ? n : 99;
+        D_801142DC_filesel[arg0].summary[1].total = ((n = GwSystem.total_turns) < 100) ? n : 99;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111FFC_filesel);
 
