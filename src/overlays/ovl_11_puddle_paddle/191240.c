@@ -1183,7 +1183,38 @@ f32 func_8011059C_puddle_paddle(f32 t, f32 p0, f32 p1, f32 p2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110608_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110714_puddle_paddle);
+void func_80110714_puddle_paddle(s32 arg0) {
+    omObjData *obj = (omObjData *)arg0;
+    HmfModel *model = &HmfModelData[obj->model[0]];
+
+    obj->scale.x = model->scale.x;
+    obj->scale.y = model->scale.y;
+    obj->scale.z = model->scale.z;
+    obj->trans.x = model->pos.x;
+    obj->trans.y = model->pos.y;
+    obj->trans.z = model->pos.z;
+    if (model->rot.x >= 360.0f) {
+        model->rot.x -= 360.0f;
+    }
+    if (model->rot.x < 0.0f) {
+        model->rot.x += 360.0f;
+    }
+    if (model->rot.y >= 360.0f) {
+        model->rot.y -= 360.0f;
+    }
+    if (model->rot.y < 0.0f) {
+        model->rot.y += 360.0f;
+    }
+    if (model->rot.z >= 360.0f) {
+        model->rot.z -= 360.0f;
+    }
+    if (model->rot.z < 0.0f) {
+        model->rot.z += 360.0f;
+    }
+    obj->rot.x = model->rot.x;
+    obj->rot.y = model->rot.y;
+    obj->rot.z = model->rot.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110888_puddle_paddle);
 
