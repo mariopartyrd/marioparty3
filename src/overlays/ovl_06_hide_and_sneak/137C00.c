@@ -116,6 +116,8 @@ void func_8010BD40_hide_and_sneak(omObjData *);
 
 extern s32 D_8010C4BC_hide_and_sneak;
 
+extern s8 D_8010C780_hide_and_sneak;
+
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
@@ -494,7 +496,26 @@ void func_8010B0D0_hide_and_sneak(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B118_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B33C_hide_and_sneak);
+void func_8010B33C_hide_and_sneak(omObjData *obj) {
+    if (D_8010E180_hide_and_sneak >= 3) {
+        if (obj->trans.y > -160.0f) {
+            obj->trans.y -= 4.0f;
+        }
+    } else {
+        switch (D_8010C780_hide_and_sneak) {
+            case 1:
+                if (obj->trans.y > -160.0f) {
+                    obj->trans.y -= 4.0f;
+                }
+                break;
+            case 2:
+                if (obj->trans.y < 0.0f) {
+                    obj->trans.y += 4.0f;
+                }
+                break;
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C670_hide_and_sneak);
 
