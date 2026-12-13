@@ -442,7 +442,19 @@ void func_8010C06C_stardust_battle(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C0C8_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C1F8_stardust_battle);
+void func_8010C1F8_stardust_battle(s32 motion, s32 start, s32 end, s32 attr) {
+    omObjData *obj = D_80114B18_stardust_battle;
+    HmfModel *model;
+
+    if (obj != NULL) {
+        func_80111FEC_stardust_battle(obj);
+        model = &HmfModelData[obj->model[0]];
+        func_8001C5B4_main(obj->model[0], obj->motion[(s16)motion]);
+        model->unk40 = (s16)start;
+        model->unk48 = (s16)end;
+        model->unk03 = attr;
+    }
+}
 
 void func_8010C2CC_stardust_battle(f32 value) {
     omObjData *obj = D_80114B18_stardust_battle;
