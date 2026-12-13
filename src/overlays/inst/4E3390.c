@@ -114,7 +114,30 @@ s8 func_8010B118_inst(void) {
     return D_8010D551_inst;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010B124_inst);
+extern omObjData *D_8010DC90_inst;
+extern s32 D_8010D558_inst;
+void func_8010B2A4_inst(omObjData *obj);
+
+void func_8010B124_inst(void) {
+    omObjData *obj = D_8010DC90_inst;
+    s16 *count;
+    s8 i;
+
+    D_8010D558_inst = 1;
+    count = D_8010D4C0_inst[D_8010D40A_inst].a;
+    for (i = 0; i < *count; i++) {
+        func_8001C814_main(obj->model[i + 5], 1, 0);
+        func_8001C814_main(obj->model[i + 5], 4, 4);
+        func_8001C258_main(obj->model[i + 5], 4, 0);
+    }
+    count = D_8010D4C0_inst[D_8010D40A_inst].b;
+    for (i = 0; i < *count; i++) {
+        func_8001C814_main(obj->model[i + 15], 1, 0);
+        func_8001C814_main(obj->model[i + 15], 4, 4);
+        func_8001C258_main(obj->model[i + 15], 4, 0);
+    }
+    D_8010DC94_inst = (void *)func_8010B2A4_inst;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010B2A4_inst);
 
