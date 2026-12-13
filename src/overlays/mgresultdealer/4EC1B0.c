@@ -55,6 +55,11 @@ typedef struct FallParticleOwner {
     /* 0x58 */ FallParticle *list;
 } FallParticleOwner;
 
+extern Vec D_801098E4_mgresultdealer;
+extern Vec D_801098F0_mgresultdealer;
+extern s8 D_801098E0_mgresultdealer;
+extern f32 D_80109A60_mgresultdealer;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801059A0_mgresultdealer);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80105C88_mgresultdealer);
@@ -99,7 +104,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80106A50_mgr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80106B94_mgresultdealer);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80106CC8_mgresultdealer);
+void func_80106CC8_mgresultdealer(omObjData *obj) {
+    D_801098E4_mgresultdealer.y -= D_80109A60_mgresultdealer;
+    D_80109A60_mgresultdealer += 0.98f;
+    if (D_801098E4_mgresultdealer.y <= 0.0f) {
+        D_801098E4_mgresultdealer.y = 0.0f;
+        D_801098E0_mgresultdealer = 0;
+        D_8010A254_mgresultdealer = func_80106A50_mgresultdealer;
+    }
+    Hu3DModelPosSet(obj->model[2], D_801098E4_mgresultdealer.x, D_801098E4_mgresultdealer.y, D_801098E4_mgresultdealer.z);
+    Hu3DModelRotSet(obj->model[2], D_801098F0_mgresultdealer.x, D_801098F0_mgresultdealer.y, D_801098F0_mgresultdealer.z);
+}
 
 void func_80106D94_mgresultdealer(void) {
 }
