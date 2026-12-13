@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/window.h"
+
 typedef struct MgModeGMes {
     /* 0x00 */ u8 mesNo;
     /* 0x01 */ u8 stat;
@@ -1219,7 +1220,13 @@ void func_80116024_mgmode(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801160A0_mgmode);
+void func_801160A0_mgmode(u16 attr) {
+    s16 i;
+
+    for (i = 0; i < D_8011B810_mgmode.len; i++) {
+        func_80055458_main(D_8011B810_mgmode.strGId[0], i + 1, attr);
+    }
+}
 
 extern s16 D_8011B61C_mgmode;
 extern s16 D_8011B61E_mgmode;
