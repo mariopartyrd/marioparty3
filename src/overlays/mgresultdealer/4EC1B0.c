@@ -68,6 +68,8 @@ extern u16 D_8010A210_mgresultdealer;
 extern s16 D_8010A258_mgresultdealer;
 extern s16 D_8010A264_mgresultdealer;
 
+extern s8 D_801098E1_mgresultdealer;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801059A0_mgresultdealer);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80105C88_mgresultdealer);
@@ -127,7 +129,24 @@ void func_80106CC8_mgresultdealer(omObjData *obj) {
 void func_80106D94_mgresultdealer(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80106D9C_mgresultdealer);
+void func_80106D9C_mgresultdealer(void) {
+    omObjData *obj = D_8010A250_mgresultdealer;
+
+    D_801098E0_mgresultdealer = 1;
+    D_801098E1_mgresultdealer = 0;
+    D_801098E2_mgresultdealer = 0;
+    D_801098E4_mgresultdealer.x = 0.0f;
+    D_801098E4_mgresultdealer.y = 400.0f;
+    D_801098E4_mgresultdealer.z = -55.0f;
+    D_801098F0_mgresultdealer.x = 160.0f;
+    D_801098F0_mgresultdealer.y = 20.0f;
+    D_801098F0_mgresultdealer.z = 0.0f;
+    D_80109A60_mgresultdealer = 0;
+    Hu3DModelPosSet(obj->model[2], D_801098E4_mgresultdealer.x, D_801098E4_mgresultdealer.y, D_801098E4_mgresultdealer.z);
+    Hu3DModelRotSet(obj->model[2], D_801098F0_mgresultdealer.x, D_801098F0_mgresultdealer.y, D_801098F0_mgresultdealer.z);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 0);
+}
 
 s8 func_80106EA0_mgresultdealer(void) {
     return D_801098E2_mgresultdealer;
