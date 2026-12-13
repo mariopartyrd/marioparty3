@@ -64,6 +64,9 @@ s16 func_8000CED8_main(s32, s32);
 void *func_8001D33C_main(s16, char *);
 void func_8002FD8C_main(s16, u8, char *, s32, s32);
 
+void func_80037114_main(s16, f32, f32);
+extern u8 D_80109B04_bobbing_bow_loons;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -195,7 +198,31 @@ void func_80107F68_bobbing_bow_loons(void) {
     omAddPrcObj(func_80107F94_bobbing_bow_loons, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107F94_bobbing_bow_loons);
+void func_80107F94_bobbing_bow_loons(void) {
+    s32 seconds = 10;
+    s32 frames = 30;
+
+    func_80037114_main(GMesCreate(0x1A, 10, 160, 28), 160.0f, 28.0f);
+    while (TRUE) {
+        if (--frames == 0) {
+            frames = 30;
+            seconds--;
+        }
+        func_8003F578_main(seconds);
+        HuPrcVSleep();
+        if (D_80109B04_bobbing_bow_loons == 4) {
+            break;
+        }
+        if (seconds <= 0) {
+            break;
+        }
+    }
+    if (D_80109B04_bobbing_bow_loons == 0) {
+        D_80109B04_bobbing_bow_loons = 2;
+    }
+    func_8003F5C0_main();
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801099A8_bobbing_bow_loons);
 
