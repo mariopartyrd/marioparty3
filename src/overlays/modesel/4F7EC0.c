@@ -689,7 +689,20 @@ void func_801074AC_modesel(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_801074F0_modesel);
+void func_801074F0_modesel(s32 i) {
+    if (*(s32 *)D_80110998_modesel[i].unk_08 == 3) {
+        func_80060EA8_main(D_80110998_modesel[i].unk_00, 1);
+        func_800610E0_main(D_80110998_modesel[i].unk_00);
+    } else {
+        func_8005FE90_main(D_80110998_modesel[i].unk_00);
+        func_8005F364_main(D_80110998_modesel[i].unk_00);
+        D_80110998_modesel[i].unk_00 = -1;
+    }
+    if (D_80110998_modesel[i].unk_04 != 0) {
+        func_80019C00_main(D_80110998_modesel[i].unk_04);
+        D_80110998_modesel[i].unk_04 = 0;
+    }
+}
 
 void func_801075D4_modesel(void) {
     s32 i;
