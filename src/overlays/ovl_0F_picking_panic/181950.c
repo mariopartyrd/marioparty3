@@ -151,7 +151,7 @@ extern PPPlayerWork D_8010EEA0_picking_panic[4];
 extern PPPlayerWork *D_8010EEE0_picking_panic[4];
 extern s32 D_8010EF7C_picking_panic;
 extern u8 D_8010EFBC_picking_panic[];
-extern s16 D_8010EFBE_picking_panic;
+extern u16 D_8010EFBE_picking_panic;
 extern u8 D_8010EFC0_picking_panic[];
 extern u8 D_8010EF15_picking_panic[];
 void func_80106020_picking_panic(omObjData *);
@@ -205,7 +205,156 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E7
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E758_picking_panic);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_80106020_picking_panic);
+typedef struct PPChrTbl {
+    s32 v[8];
+} PPChrTbl;
+
+typedef struct PPHud {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ char unk01[0x11];
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 unk13;
+    /* 0x14 */ char unk14[8];
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s16 unk1E;
+} PPHud;
+
+extern PPChrTbl D_8010E758_picking_panic;
+extern PPHud D_8010E5B6_picking_panic;
+extern u8 D_8010EFA5_picking_panic;
+void func_80045ED0_main(s32);
+void func_80017954_main(s16, s16, s16, s16);
+
+void func_80106020_picking_panic(omObjData *obj) {
+    s32 i;
+    u8 j;
+    PPPlayerWork *p;
+
+    CenterM[0].x = 0.0f;
+    CenterM[0].y = 0.0f;
+    CenterM[0].z = 0.0f;
+    CenterM[1].x = 0.0f;
+    CenterM[1].y = 0.0f;
+    CenterM[1].z = 0.0f;
+    D_8010EFA8_picking_panic++;
+    D_8010EF7C_picking_panic++;
+    func_800E6F40_minigame();
+    switch (D_8010EF80_picking_panic) {
+        case 0:
+            if (D_8010EFA8_picking_panic == 2) {
+                HuAudFXPlay(0x371);
+            }
+            if (func_800E6E8C_minigame() == 1) {
+                D_8010EF80_picking_panic = 1;
+                D_8010EFA8_picking_panic = 0;
+            }
+            break;
+        case 1:
+            if (D_8010EFA8_picking_panic == 0x21 && D_8010EFBE_picking_panic == 0 && D_800D530C_main == 0) {
+                HuAudSeqPlay(0x38);
+            }
+            if (func_800E6E8C_minigame() == 2) {
+                D_8010EF80_picking_panic = 2;
+                D_8010EFA8_picking_panic = 0;
+            }
+            break;
+        case 2:
+            if (D_8010EF14_picking_panic == 5 && func_800E6E8C_minigame() == 3) {
+                if (D_8010EF15_picking_panic[0] == D_8010EF15_picking_panic[1]) {
+                    D_8010EF80_picking_panic = 4;
+                    D_8010EF14_picking_panic = 4;
+                } else {
+                    D_8010EF80_picking_panic = 3;
+                    D_8010EF14_picking_panic = D_8010EF15_picking_panic[0] <= D_8010EF15_picking_panic[1];
+                }
+                D_8010EFA8_picking_panic = 0;
+            }
+            if (D_8010EF80_picking_panic != 3) {
+                break;
+            }
+        case 3:
+            if (D_8010EFA8_picking_panic == 0) {
+                if (func_800E6E8C_minigame() != 3) {
+                    func_800E6F1C_minigame();
+                }
+                D_8010E5B6_picking_panic.unk00 = 1;
+                D_8010E5B6_picking_panic.unk12 = D_8010EEE0_picking_panic[D_8010EF14_picking_panic * 2]->unk00;
+                D_8010E5B6_picking_panic.unk13 = D_8010EEE0_picking_panic[D_8010EF14_picking_panic * 2 + 1]->unk00;
+                GwPlayer[D_8010EEE0_picking_panic[D_8010EF14_picking_panic * 2]->unk00].bonusCoin = 10;
+                GwPlayer[D_8010EEE0_picking_panic[D_8010EF14_picking_panic * 2 + 1]->unk00].bonusCoin = 10;
+            }
+            if (D_8010EFA8_picking_panic == 2) {
+                func_800E6F34_minigame(0x1E);
+            }
+            if (func_800E6E8C_minigame() == 4) {
+                D_8010EF80_picking_panic = 5;
+                D_8010EFA8_picking_panic = 0;
+            }
+            break;
+        case 4:
+            if (D_8010EFA8_picking_panic == 1) {
+                D_8010E5B6_picking_panic.unk00 = 4;
+                D_8010E5B6_picking_panic.unk1C = 0x4B;
+                D_8010E5B6_picking_panic.unk1E = 0x90;
+            }
+            if (func_800E6E8C_minigame() == 4) {
+                D_8010EF80_picking_panic = 6;
+                D_8010EFA8_picking_panic = 0;
+            }
+            break;
+        case 5:
+            if (D_8010EFA8_picking_panic == 0x1F) {
+                for (i = D_8010EF14_picking_panic * 2; i < D_8010EF14_picking_panic * 2 + 2; i++) {
+                    PPChrTbl tbl = D_8010E758_picking_panic;
+
+                    func_80017954_main(D_8010EF00_picking_panic[i]->model[1], 1, tbl.v[D_8010EEE0_picking_panic[i]->unk03], D_8010EEE0_picking_panic[i]->unk08);
+                    func_8001C5B4_main(D_8010EF00_picking_panic[i]->model[1], D_8010EF00_picking_panic[i]->motion[4]);
+                    func_80045ED0_main(D_8010EEE0_picking_panic[i]->unk0C);
+                }
+            }
+        case 6:
+            if (func_800E6E8C_minigame() == 5) {
+                D_8010EF80_picking_panic = 7;
+                D_8010EFA8_picking_panic = 0;
+            }
+            break;
+        case 7:
+            if (D_8010EFA8_picking_panic == 1) {
+                WipeCreateOut(0, 0x14);
+            } else if (D_8010EFA8_picking_panic >= 0x20) {
+                D_8010EFBE_picking_panic = 1;
+            }
+            break;
+    }
+    if (_CheckFlag(0xF) != 0 && D_800D530C_main == 0 && D_8010EFA5_picking_panic == 0 && (u16)D_8010EF80_picking_panic == 2) {
+        for (j = 0; j < 2; j++) {
+            p = D_8010EEE0_picking_panic[j];
+            if (p->unk04 == -1 && (D_800D5558_main[p->unk02] & 0x10)) {
+                D_8010EFA5_picking_panic = 1;
+            }
+        }
+    }
+    if (D_8010EFBE_picking_panic != 0 || D_800D530C_main != 0 || D_8010EFA5_picking_panic != 0) {
+        if (D_800D530C_main != 0 && D_8010EFA5_picking_panic == 0) {
+            D_8010EFA5_picking_panic = 1;
+        }
+        if (D_8010EFA5_picking_panic != 0) {
+            if (D_8010EFA5_picking_panic == 1) {
+                WipeCreateOut(0, 0x14);
+                HuAudSeqFadeOut(0x14);
+                func_8004AB0C_main(0x14);
+            }
+            D_8010EFA5_picking_panic++;
+            if (D_8010EFA5_picking_panic >= 0x19) {
+                HuAudSeqFadeOut(0x1E);
+                omOvlReturnEx(1);
+            }
+        } else {
+            HuAudSeqFadeOut(0x1E);
+            omOvlReturnEx(1);
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E798_picking_panic);
 
