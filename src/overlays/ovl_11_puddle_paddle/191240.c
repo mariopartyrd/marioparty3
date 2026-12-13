@@ -263,7 +263,44 @@ void func_801073AC_puddle_paddle(omObjData *obj) {
     func_80110714_puddle_paddle((s32)obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801073E4_puddle_paddle);
+typedef struct PuddleModelList {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 *models;
+} PuddleModelList;
+
+typedef struct PuddleVec2 {
+    Vec v[2];
+} PuddleVec2;
+
+extern PuddleVec2 D_80111614_puddle_paddle;
+void *func_8010B8B4_puddle_paddle(omObjData *obj, s8 id, s32 arg2, s32 arg3);
+s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+void func_8010A398_puddle_paddle(void);
+void func_80109BD4_puddle_paddle(void);
+void func_8010ABCC_puddle_paddle(void);
+void func_8010A224_puddle_paddle(void);
+void func_80107588_puddle_paddle(omObjData *obj);
+
+void func_801073E4_puddle_paddle(omObjData *obj) {
+    s32 attr = 0x99;
+    PuddleVec2 pos = D_80111614_puddle_paddle;
+    PuddleModelList *list;
+    s16 i;
+
+    obj->work[1] = 7;
+    list = *(PuddleModelList **)func_8010B8B4_puddle_paddle(obj, obj->work[1], 2, 6);
+    for (i = 0; i < 2; i++) {
+        list->models[i] = func_8000B108_main(0x320002, attr);
+        Hu3DModelPosSet(list->models[i], pos.v[i].x, pos.v[i].y, pos.v[i].z);
+    }
+    func_8010BA04_puddle_paddle(obj->work[1], 0xFF, 0, (s32)func_8010A398_puddle_paddle, 0);
+    func_8010BA04_puddle_paddle(obj->work[1], 0xFFF, 0, (s32)func_80109BD4_puddle_paddle, 0);
+    func_8010BA04_puddle_paddle(obj->work[1], 0x1FFF, 0, (s32)func_8010A224_puddle_paddle, 0);
+    func_8010BA04_puddle_paddle(obj->work[1], 0xFFFF, 0, (s32)func_8010ABCC_puddle_paddle, 0);
+    obj->model[0] = list->models[0];
+    func_80110714_puddle_paddle((s32)obj);
+    obj->func = func_80107588_puddle_paddle;
+}
 
 void func_80107588_puddle_paddle(omObjData *obj) {
     func_8010BC14_puddle_paddle((s8)obj->work[1]);
