@@ -8,9 +8,10 @@ s32 func_8010DA84_log_jam(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, 
 typedef struct UnkLogJam0C {
     /* 0x00 */ s16 index;
     /* 0x02 */ s16 group;
-    /* 0x04 */ char unk_04[4];
+    /* 0x04 */ s16 timer;
+    /* 0x06 */ s16 member;
     /* 0x08 */ s16 unk_08;
-    /* 0x0A */ char unk_0A[2];
+    /* 0x0A */ s16 prev;
 } UnkLogJam0C; // sizeof 0xC
 
 extern UnkLogJam0C *D_8010E5D0_log_jam;
@@ -645,7 +646,54 @@ void func_8010A344_log_jam(void) {
     omAddObj(0x1E, 0, 0, -1, (void *)func_8010A4C0_log_jam);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010A4C0_log_jam);
+void func_8010A4C0_log_jam(omObjData *obj) {
+    UnkLogJam0C *p;
+    f32 scale;
+    s32 i;
+    s32 j;
+    s16 value;
+    s32 tens;
+    s16 ones;
+    s32 total;
+
+    for (i = 0, p = D_8010E5D0_log_jam; i < 2; i++, p++) {
+        value = p->unk_08;
+        total = (tens = (s16)(value / 5)) + (s16)(value % 5);
+        if (p->prev != value) {
+            for (j = 0; j < 10; j++) {
+                func_80055458_main(p->group, j, 0x100);
+                HuSprScaleSet(p->group, j, 1.0f, 1.0f);
+            }
+            p->timer = 15;
+            if (total != 0) {
+                p->member = total - 1;
+            }
+        }
+        if (p->timer > 0) {
+            if (p->timer == 1) {
+                scale = 0.0f;
+            } else {
+                scale = p->timer / 15.0f;
+            }
+            func_80055458_main(p->group, p->member, (s32)((1.0f - scale) * 256.0f));
+            HuSprScaleSet(p->group, p->member, scale + 1.0f, scale + 1.0f);
+            p->timer--;
+        }
+        for (j = 0; j < 10; j++) {
+            if (j < tens) {
+                func_80054FF8_main(p->group, j, 1);
+            } else {
+                func_80054FF8_main(p->group, j, 0);
+            }
+            if (j < total) {
+                HuSprAttrReset(p->group, j, 0x8000);
+            } else {
+                HuSprAttrSet(p->group, j, 0x8000);
+            }
+        }
+        p->prev = p->unk_08;
+    }
+}
 
 void func_8010A6FC_log_jam(s16 arg0, s16 arg1) {
     UnkLogJam0C *temp = &D_8010E5D0_log_jam[arg0];
