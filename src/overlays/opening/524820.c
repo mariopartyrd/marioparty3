@@ -154,6 +154,11 @@ void opTitleSprMain(void);
 
 void opDemoEvent(void);
 
+typedef struct OpMtxObj {
+    /* 0x00 */ char unk00[0x58];
+    /* 0x58 */ Mtx mtx;
+} OpMtxObj;
+
 typedef struct OpDemoObj {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s32 time;
@@ -185,6 +190,12 @@ typedef struct OpDemoObj {
             /* 0x10 */ s32 motion;
             /* 0x14 */ s32 altMotion;
         } mot;
+        struct {
+            /* 0x0C */ s32 model;
+            /* 0x10 */ char unk10[0x24];
+            /* 0x34 */ struct OpMtxObj *obj1;
+            /* 0x38 */ struct OpMtxObj *obj2;
+        } pair;
         char unk_0C[0x30];
     } u;
 } OpDemoObj; // sizeof 0x3C
@@ -1080,7 +1091,17 @@ void opDemoStarWaitCreate(s32 index, s32 model, f32 x, f32 y, f32 z, f32 speed, 
     D_80117388_opening[index].maxTime = maxTime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_801134FC_opening);
+void func_80088800_main(Mtx *mtx, f32 x, f32 y, f32 z);
+void func_80017CD0_main(Mtx *mtx, f32 x, f32 y, f32 z);
+
+void func_801134FC_opening(s32 index, Vec *pos1, Vec *pos2, f32 scale, f32 rot) {
+    func_80088800_main(&D_80117388_opening[index].u.pair.obj1->mtx, pos1->x, pos1->y, pos1->z);
+    func_80017CD0_main(&D_80117388_opening[index].u.pair.obj1->mtx, scale, 1.0f, scale);
+    func_800185A4_main(&D_80117388_opening[index].u.pair.obj1->mtx, rot);
+    func_80088800_main(&D_80117388_opening[index].u.pair.obj2->mtx, pos2->x, pos2->y + 4.0f, pos2->z);
+    func_80017CD0_main(&D_80117388_opening[index].u.pair.obj2->mtx, scale, 1.0f, scale);
+    func_800185A4_main(&D_80117388_opening[index].u.pair.obj2->mtx, rot);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8011361C_opening);
 
