@@ -973,7 +973,22 @@ void opDemoOutEffCreate(s32 index, s32 model) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoGuideInEffMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoGuideInEffCreate);
+void opDemoGuideInEffMain(void);
+
+void opDemoGuideInEffCreate(s32 index, s32 model) {
+    Vec pos;
+    s16 sprite;
+
+    opDemoObjCreate(index, opDemoGuideInEffMain);
+    sprite = func_801117D4_opening(0x110012, 0x689);
+    D_80117388_opening[index].u.model = model;
+    D_80117388_opening[index].model = sprite;
+    opModelPosGet(model, &pos.x, &pos.y, &pos.z);
+    pos.y += 60.0f;
+    HuVecCopy3F(&D_80117388_opening[index].pos, &pos);
+    D_80117388_opening[index].scale = 1.0f;
+    D_80117388_opening[index].time = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoStarWaitMain);
 
