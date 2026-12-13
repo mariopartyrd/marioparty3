@@ -15,6 +15,9 @@ typedef struct ChancetimeActor {
 extern ChancetimeActor D_801100C0_chancetime;
 extern s32 D_8010FE70_chancetime;
 
+void func_8010684C_chancetime();
+extern f32 D_8010FAF4_chancetime;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4822F0", func_80106320_chancetime);
 
 void func_80106760_chancetime(void) {
@@ -23,7 +26,24 @@ void func_80106760_chancetime(void) {
 void func_80106768_chancetime(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4822F0", func_80106770_chancetime);
+void func_80106770_chancetime(omObjData *obj) {
+    char done = 0;
+    s16 new_var;
+    if (1) {
+        D_8010FAF4_chancetime -= 25.0f;
+        if (D_8010FAF4_chancetime <= 180.0f) {
+            D_8010FAF4_chancetime = 180.0f;
+            done = 1;
+        }
+        Hu3DModelPosSet(obj->model[1], D_8010FAF4_chancetime, 0.0f, -50.0f);
+        new_var = obj->model[2];
+        Hu3DModelPosSet(new_var, D_8010FAF4_chancetime, -10.0f, -((double)50.0f));
+        if (done == 1) {
+            D_8010FAF4_chancetime = 360.0f;
+            D_801100C4_chancetime = func_8010684C_chancetime;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4822F0", func_8010684C_chancetime);
 
