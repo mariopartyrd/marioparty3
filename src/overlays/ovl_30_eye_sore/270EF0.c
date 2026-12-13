@@ -78,6 +78,8 @@ typedef struct EyeSoreSlot84 {
 extern EyeSoreSlot84 D_8010B204_eye_sore[];
 extern s16 D_8010AC30_eye_sore[];
 
+extern s32 D_8010ACF4_eye_sore;
+
 void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
@@ -309,7 +311,22 @@ void func_8010A3C0_eye_sore(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010A464_eye_sore);
+void func_8010A464_eye_sore(void) {
+    u32 i;
+
+    if (D_8010ACF4_eye_sore == 0) {
+        D_8010ACF4_eye_sore = 1;
+        for (i = 0; i < 4; i++) {
+            CZoomM[i] = 1627.4962f;
+            CRotM[i].x = 317.99966f;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = -45.0f;
+            CenterM[i].z = -85.0f;
+        }
+    }
+}
 
 void func_8010A528_eye_sore(void) {
     osViBlack(0U);
