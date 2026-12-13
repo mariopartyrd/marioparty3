@@ -2282,12 +2282,14 @@ segments:
     bss_size: 0x1F0
     subsegments:
       - [0x4DEB60, c]
+      - [0x4E0630, c]
       - [0x4E1510, c]
       - [0x4E2C50, c]
       - [0x4E3390, c]
       - [0x4E4B50, c]
       - [0x4E65C0, data, 4DEB60] #8010D400
       - [0x4E6780, .rodata, 4DEB60] #8010D5C0
+      - [0x4E6930, .rodata, 4E0630] #8010D770
       - [0x4E6B50, .rodata, 4E1510] #8010D990
       - [0x4E6B70, .rodata, 4E2C50] #8010D9B0
       - [0x4E6B88, .rodata, 4E3390] #8010D9C8

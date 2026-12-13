@@ -442,275 +442,102 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D718_inst);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D724_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80106EB4_inst);
+void func_80106EB4_inst(void) {
+    s32 i;
+    s32 count;
+    s32 a;
+    s32 b;
+    s32 tmp;
+
+    if (D_8010D407_inst == 1) {
+        return;
+    }
+    switch (D_8010D40B_inst) {
+        case 18:
+            if (rand8() & 1) {
+                tmp = D_8010D400_inst[0];
+                D_8010D400_inst[0] = D_8010D400_inst[1];
+                D_8010D400_inst[1] = tmp;
+            }
+            if (rand8() & 1) {
+                tmp = D_8010D400_inst[2];
+                D_8010D400_inst[2] = D_8010D400_inst[3];
+                D_8010D400_inst[3] = tmp;
+            }
+            for (i = 0; i < 4; i++) {
+                GwPlayer[D_8010D400_inst[i]].group = i;
+            }
+            break;
+        case 14:
+            if (rand8() & 1) {
+                tmp = D_8010D400_inst[0];
+                D_8010D400_inst[0] = D_8010D400_inst[1];
+                D_8010D400_inst[1] = tmp;
+            }
+            if (rand8() & 1) {
+                tmp = D_8010D400_inst[2];
+                D_8010D400_inst[2] = D_8010D400_inst[3];
+                D_8010D400_inst[3] = tmp;
+            }
+            for (i = 0; i < 4; i++) {
+                GwPlayer[D_8010D400_inst[i]].group = i;
+            }
+            break;
+        case 13:
+            for (i = 0, count = 0; i < 2; i++) {
+                if (!(GwPlayer[D_8010D400_inst[i]].stat & 1)) {
+                    count++;
+                }
+            }
+            if (count == 1) {
+                if (GwPlayer[D_8010D400_inst[0]].stat & 1) {
+                    tmp = D_8010D400_inst[0];
+                    D_8010D400_inst[0] = D_8010D400_inst[1];
+                    D_8010D400_inst[1] = tmp;
+                }
+            } else if (rand8() & 1) {
+                tmp = D_8010D400_inst[0];
+                D_8010D400_inst[0] = D_8010D400_inst[1];
+                D_8010D400_inst[1] = tmp;
+            }
+            for (i = 0, count = 0; i < 2; i++) {
+                if (!(GwPlayer[D_8010D400_inst[i + 2]].stat & 1)) {
+                    count++;
+                }
+            }
+            if (count == 1) {
+                if (GwPlayer[D_8010D400_inst[2]].stat & 1) {
+                    tmp = D_8010D400_inst[2];
+                    D_8010D400_inst[2] = D_8010D400_inst[3];
+                    D_8010D400_inst[3] = tmp;
+                }
+            } else if (rand8() & 1) {
+                tmp = D_8010D400_inst[2];
+                D_8010D400_inst[2] = D_8010D400_inst[3];
+                D_8010D400_inst[3] = tmp;
+            }
+            for (i = 0; i < 4; i++) {
+                GwPlayer[D_8010D400_inst[i]].group = i;
+            }
+            break;
+        case 6:
+        case 7:
+            for (i = 0; i < 5; i++) {
+                a = rand8() % 3;
+                b = rand8() % 3;
+                if (b == a) {
+                    b++;
+                    b %= 3;
+                }
+                tmp = D_8010D400_inst[a + 1];
+                D_8010D400_inst[a + 1] = D_8010D400_inst[b + 1];
+                D_8010D400_inst[b + 1] = tmp;
+            }
+            for (i = 0; i < 4; i++) {
+                GwPlayer[D_8010D400_inst[i]].group = i;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107308_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107470_inst);
-
-void func_80107938_inst(omObjData *obj) {
-    if (func_8010B10C_inst() == 1) {
-        func_8001C814_main(obj->model[1], 1, 0);
-        func_8001C814_main(obj->model[2], 1, 0);
-        func_8001C258_main(obj->model[1], 4, 0);
-        func_8001C258_main(obj->model[2], 4, 0);
-        D_8010DDDC_inst = (void *)func_801079CC_inst;
-    }
-}
-
-void func_801079CC_inst(omObjData *obj) {
-    func_8001C814_main(obj->model[3], 1, 0);
-    func_8001C258_main(obj->model[3], 4, 0);
-    D_8010DDDC_inst = (void *)func_80107A24_inst;
-}
-
-extern s32 D_8010D508_inst;
-extern f32 D_8010D50C_inst;
-void func_80107E18_inst(void);
-
-void func_80107A24_inst(omObjData *obj) {
-    f32 end;
-    f32 angle;
-    s32 i;
-
-    end = D_800CCF58_main[HmfModelData[obj->model[3]].unk02].unk02 - 25.0f;
-    angle = D_8010D508_inst / end * D_8010D414_inst;
-    HmfModelData[obj->model[1]].rot.x = angle - 90.0f;
-    HmfModelData[obj->model[2]].rot.x = angle;
-    D_8010D50C_inst = 0.15f / end * D_8010D508_inst;
-    for (i = 0; i < 3; i++) {
-        Hu3DModelScaleSet(obj->model[i + 1], D_8010D50C_inst + 0.45f, D_8010D50C_inst + 0.45f, D_8010D50C_inst + 0.45f);
-    }
-    D_8010D508_inst++;
-    if (D_8010D508_inst == end) {
-        D_8010DDDC_inst = func_80107E18_inst;
-        D_8010D50C_inst = 0.0f;
-        D_8010D508_inst = 0;
-    }
-}
-
-void func_80107BE4_inst(void) {
-    D_8010DDDC_inst = (void *)func_80107BF8_inst;
-}
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D770_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D784_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D78C_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D794_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D79C_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D7A4_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D7AC_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D7B0_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D7C4_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D7CC_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D7D4_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D7DC_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D7E4_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D7EC_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D800_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D808_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D810_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D818_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D820_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D828_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D83C_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D844_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D84C_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D854_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D85C_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D864_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D870_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D878_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D880_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D888_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D890_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D89C_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D8B4_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D8BC_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D8C4_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D8CC_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D8D4_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D8DC_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D8E4_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D8EC_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D8F4_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D8FC_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D904_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D90C_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D910_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D954_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D978_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D980_inst);
-
-typedef struct InstScaleNode {
-    /* 0x00 */ char unk00[0x4C];
-    /* 0x4C */ f32 x;
-    /* 0x50 */ char unk50[0x10];
-    /* 0x60 */ f32 y;
-    /* 0x64 */ char unk64[0x10];
-    /* 0x74 */ f32 z;
-} InstScaleNode;
-
-InstScaleNode *func_8001D33C_main(s16, char *);
-extern char D_8010D978_inst[];
-extern char D_8010D980_inst[];
-
-void func_80107BF8_inst(omObjData *obj) {
-    InstScaleNode *nodes[2];
-    f32 scale;
-    s32 i;
-    s32 j;
-
-    nodes[0] = func_8001D33C_main(obj->model[1], D_8010D978_inst);
-    nodes[1] = func_8001D33C_main(obj->model[2], D_8010D980_inst);
-    if (nodes[0] == (InstScaleNode *)-1 || nodes[1] == (InstScaleNode *)-1) {
-        osSyncPrintf("ERROR\n");
-    }
-    for (i = 0; i < 5; i++) {
-        scale = sindf(i * 18.0f) * 0.5f;
-        for (j = 0; j < 2; j++) {
-            nodes[j]->x = scale + 1.0f;
-            nodes[j]->y = scale + 1.0f;
-            nodes[j]->z = scale + 1.0f;
-        }
-        HuPrcVSleep();
-    }
-    for (i = 0; i < 5; i++) {
-        scale = cosdf(i * 18.0f) * 0.5f;
-        if (scale < 0.3f) {
-            scale = 0.3f;
-        }
-        for (j = 0; j < 2; j++) {
-            nodes[j]->x = scale + 1.0f;
-            nodes[j]->y = scale + 1.0f;
-            nodes[j]->z = scale + 1.0f;
-        }
-        HuPrcVSleep();
-    }
-    for (j = 0; j < 2; j++) {
-        nodes[j]->x = 1.3f;
-        nodes[j]->y = 1.3f;
-        nodes[j]->z = 1.3f;
-    }
-    D_8010DDDC_inst = func_80107E18_inst;
-}
-
-void func_80107E18_inst(void) {
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107E20_inst);
-
-void func_80107E98_inst(void) {
-    func_8001C6A8_main(D_8010DDD8_inst->model[0], 0.0f);
-    func_8001C814_main(D_8010DDD8_inst->model[0], 1, 0);
-}
-
-void func_80107EE0_inst(void) {
-    DataClose(D_8010DC18_inst);
-    DataClose(D_8010DC10_inst);
-    DataClose(D_8010DC14_inst);
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107F18_inst);
-
-extern s32 D_8010D510_inst;
-
-void func_80107F98_inst(omObjData *obj) {
-    f32 len = D_800CCF58_main[HmfModelData[obj->model[3]].unk02].unk02 - 25.0f;
-    f32 angle = D_8010D414_inst - D_8010D510_inst / len * D_8010D414_inst;
-
-    HmfModelData[obj->model[1]].rot.x = angle - 90.0f;
-    HmfModelData[obj->model[2]].rot.x = angle;
-    D_8010D510_inst++;
-    if (D_8010D510_inst == len) {
-        D_8010DDDC_inst = (void *)func_80107BF8_inst;
-        D_8010D510_inst = 0;
-    }
-}
-
-s32 func_801080A8_inst(void) {
-    if (HmfModelData[D_8010DDD8_inst->model[0]].unk40 == 0.0f) {
-        return 1;
-    }
-    return 0;
-}
-
-void func_801080FC_inst(void) {
-    omObjData *obj = D_8010DDD8_inst;
-
-    func_8001C814_main(obj->model[0], 1, 0);
-    func_8001C258_main(obj->model[0], 4, 0);
-    func_8001C814_main(obj->model[0], 4, 4);
-}
-
-void func_8010815C_inst(omObjData *obj) {
-    InstScaleNode *nodes[2];
-    f32 end;
-    s32 i;
-
-    end = D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02;
-    func_8001C814_main(obj->model[0], 1, 0);
-    func_8001C258_main(obj->model[0], 4, 0);
-    func_8001C6A8_main(obj->model[0], end);
-    HmfModelData[obj->model[1]].rot.x = D_8010D414_inst - 90.0f;
-    HmfModelData[obj->model[2]].rot.x = D_8010D414_inst;
-    for (i = 0; i < 3; i++) {
-        Hu3DModelScaleSet(obj->model[i + 1], 0.6f, 0.6f, 0.6f);
-        func_8001C258_main(obj->model[i + 1], 4, 0);
-    }
-    nodes[0] = func_8001D33C_main(obj->model[1], D_8010D978_inst);
-    nodes[1] = func_8001D33C_main(obj->model[2], D_8010D980_inst);
-    for (i = 0; i < 2; i++) {
-        nodes[i]->x = 1.3f;
-        nodes[i]->y = 1.3f;
-        nodes[i]->z = 1.3f;
-    }
-    D_8010DDDC_inst = func_80107E18_inst;
-}
