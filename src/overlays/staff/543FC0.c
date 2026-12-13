@@ -135,15 +135,57 @@ void func_80107A9C_staff(StaffSprEntry *entries) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_80107B1C_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_80107BA0_staff);
+typedef struct StaffSparkPos {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+} StaffSparkPos;
 
 typedef struct StaffSprRow {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ StaffSparkPos *pos;
+    /* 0x04 */ f32 *speed;
+    /* 0x08 */ char unk08[4];
     /* 0x0C */ s16 group;
     /* 0x0E */ char unk0E[2];
     /* 0x10 */ s16 count;
     /* 0x12 */ char unk12[2];
 } StaffSprRow; // sizeof 0x14
+
+void func_80107BA0_staff(StaffSprRow *rows) {
+    StaffSprRow *row;
+    s16 i;
+    s16 j;
+    StaffSparkPos *pos;
+    f32 *speed;
+    s16 group;
+    s16 count;
+    s16 x;
+    u32 rand;
+
+    for (i = 0, row = rows; i < 4; i++, row++) {
+        speed = row->speed;
+        group = row->group;
+        pos = row->pos;
+        for (j = 0, count = row->count; j < count; j++, pos++, speed++) {
+            pos->y += *speed;
+            if (pos->y >= 240.0f) {
+                rand = func_8010601C_staff() & 0x7FFFFFFF;
+                if (i == 0) {
+                    x = rand % 160;
+                    rand >>= 5;
+                    x += rand % 160;
+                    pos->x = x;
+                } else {
+                    pos->x = rand % 320;
+                }
+                rand >>= 6;
+                pos->y = -(s32)(rand & 0x1F);
+            }
+            func_80054904_main(group, j, pos->x, pos->y);
+        }
+    }
+}
+
+const s32 pad_80111228_staff[2] = { 0, 0 };
 
 void func_80107DBC_staff(StaffSprRow *rows) {
     StaffSprRow *row;
