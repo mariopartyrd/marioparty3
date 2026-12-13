@@ -588,7 +588,48 @@ void func_80114344_mgmode(void) {
     D_801194C0_mgmode = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114404_mgmode);
+extern s16 D_8011B796_mgmode;
+extern s16 D_8011B794_mgmode;
+extern s16 D_8011B8B8_mgmode[];
+void func_80114804_mgmode(s16, s16, s16);
+void func_80115BB8_mgmode(s16);
+void func_80115A9C_mgmode(s16, s16, s16);
+void func_80116968_mgmode(s32, s32, s32, s32);
+void func_801169A0_mgmode(s32, s32);
+
+void func_80114404_mgmode(void) {
+    s16 bet;
+    s16 mult;
+    s16 i;
+
+    bet = D_800CB894_main;
+    mult = GwPlayer[0].bonusCoin;
+    func_801169A0_mgmode(D_801194C0_mgmode, 1);
+    func_80116968_mgmode(D_801194C0_mgmode, 1, 0xB8, 0x2E);
+    func_801169A0_mgmode(D_801194C0_mgmode, 2);
+    func_80116968_mgmode(D_801194C0_mgmode, 2, 0xB8, 0x62);
+    func_80115A9C_mgmode(0xB8, 0x7A, MGQ_COIN);
+    func_80114804_mgmode(bet, 0, 0);
+    func_80115BB8_mgmode(MGQ_COIN);
+    func_80115CAC_mgmode(MGQ_COIN);
+    HuPrcSleep(10);
+    for (i = 0; i <= mult; i++) {
+        func_80114804_mgmode(bet, i, bet * i);
+        func_80115BB8_mgmode(MGQ_COIN + bet * i);
+        func_80115CAC_mgmode(MGQ_COIN + bet * i);
+        HuAudFXPlay(9);
+        HuPrcSleep(2);
+    }
+    MGQ_COIN += mult * bet;
+    if (mult == 0) {
+        func_8001C624_main(D_8011B8B8_mgmode[0], D_8011B796_mgmode, 0, 8, 0);
+        func_8004AC5C_main(GwPlayer[0].chr + 0x287, 0);
+    } else {
+        func_8001C624_main(D_8011B8B8_mgmode[0], D_8011B794_mgmode, 0, 8, 0);
+        func_8004AC5C_main(GwPlayer[0].chr + 0x275, 0);
+    }
+    func_80114614_mgmode(8);
+}
 
 void func_80114614_mgmode(s16 i) {
     while (func_8001C7D0_main(D_8011B8A8_mgmode[i]) != -1.0f || HmfModelData[D_8011B8A8_mgmode[i]].unk40 < D_800CCF58_main[HmfModelData[D_8011B8A8_mgmode[i]].unk02].unk02) {
