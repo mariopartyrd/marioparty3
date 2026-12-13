@@ -3675,7 +3675,16 @@ void func_80110E70_filesel(s32 index, omObjFunc func) {
     D_80114598_filesel[index].obj = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80110F04_filesel);
+void func_80110F04_filesel(s32 index, f32 x, f32 y, f32 z) {
+    Vec from;
+    Vec to;
+
+    func_80110E70_filesel(index, func_80110D0C_filesel);
+    func_8010642C_filesel(index);
+    func_801065B8_filesel(index, &from.x, &from.y, &from.z);
+    HuVecCopy3F(&from, &D_8011459C_filesel[index].from);
+    HuVecCopyXYZ(&to, x, y, z);
+}
 
 void func_80110FB0_filesel(u32 index) {
     func_80110CC0_filesel(index);
