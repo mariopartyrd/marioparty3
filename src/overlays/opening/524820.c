@@ -1135,15 +1135,37 @@ void opDemoOutEffCreate(s32 index, s32 model) {
     D_80117388_opening[index].time = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoGuideInEffMain);
+void opDemoGuideInEffMain(omObjData *obj) {
+    s8 index = obj->work[0];
+    u16 sprite = D_80117388_opening[index].u.eff.sprite;
+    f32 scale = D_80117388_opening[index].u.eff.scale;
+    Vec pos;
 
-void opDemoGuideInEffMain(void);
+    HuVecCopy3F(&pos, &D_80117388_opening[index].u.eff.pos);
+    if (D_80117388_opening[index].time >= 80) {
+        func_8001ACDC_main(sprite);
+        D_80117388_opening[index].time = 0;
+        opDemoObjKill(index);
+    } else if (D_80117388_opening[index].time >= 50) {
+        D_80117388_opening[index].time++;
+    } else {
+        scale -= 0.14285715f;
+        if (scale <= 0.0f) {
+            scale = 0.0f;
+        }
+        func_80111C88_opening(sprite, pos.x, pos.y + 25.0f, pos.z);
+        D_80117388_opening[index].u.eff.scale = scale;
+        D_80117388_opening[index].time++;
+    }
+}
+
+void opDemoGuideInEffMain(omObjData *obj);
 
 void opDemoGuideInEffCreate(s32 index, s32 model) {
     Vec pos;
     s16 sprite;
 
-    opDemoObjCreate(index, opDemoGuideInEffMain);
+    opDemoObjCreate(index, (void (*)(void))opDemoGuideInEffMain);
     sprite = func_801117D4_opening(0x110012, 0x689);
     D_80117388_opening[index].u.model = model;
     D_80117388_opening[index].u.eff.sprite = sprite;
