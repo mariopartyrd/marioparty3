@@ -60,6 +60,14 @@ extern Vec D_801098F0_mgresultdealer;
 extern s8 D_801098E0_mgresultdealer;
 extern f32 D_80109A60_mgresultdealer;
 
+void func_8000BD94_main(u16, s32, s32);
+void func_8000BDDC_main(u16, s32);
+void func_80108BD4_mgresultdealer(void);
+extern s32 D_80109948_mgresultdealer;
+extern u16 D_8010A210_mgresultdealer;
+extern s16 D_8010A258_mgresultdealer;
+extern s16 D_8010A264_mgresultdealer;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801059A0_mgresultdealer);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80105C88_mgresultdealer);
@@ -246,7 +254,27 @@ void func_80108560_mgresultdealer(u8 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80108570_mgresultdealer);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80108AEC_mgresultdealer);
+void func_80108AEC_mgresultdealer(void) {
+    u16 *new_var;
+    if (D_80109940_mgresultdealer != 0) {
+        if ((++D_80109948_mgresultdealer) >= 15) {
+            D_80109948_mgresultdealer = 0;
+            if ((D_8010A264_mgresultdealer * D_8010A258_mgresultdealer) == 0) {
+                D_80109940_mgresultdealer = 0;
+                D_80109941_mgresultdealer = 1;
+                D_80109948_mgresultdealer = 0;
+                D_8010A244_mgresultdealer = 0;
+                D_8010A260_mgresultdealer = func_80109710_mgresultdealer;
+            } else {
+                new_var = &D_8010A210_mgresultdealer;
+                func_8000BD94_main(*new_var, 0, 0);
+                func_8000BDDC_main(*new_var, 1);
+                func_8000BB54_main(*new_var);
+                D_8010A260_mgresultdealer = func_80108BD4_mgresultdealer;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80108BD4_mgresultdealer);
 
