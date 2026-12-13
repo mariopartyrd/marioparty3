@@ -93,7 +93,8 @@ typedef struct LogJamCpuParams {
 typedef struct LogJamCpuCtx {
     /* 0x00 */ char unk00[8];
     /* 0x08 */ LogJamCpuParams *params;
-    /* 0x0C */ char unk0C[0xA];
+    /* 0x0C */ LogJamCpuParams *params2;
+    /* 0x10 */ char unk10[6];
     /* 0x16 */ s16 forced;
     /* 0x18 */ u16 forcedButton;
 } LogJamCpuCtx;
@@ -251,7 +252,57 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80107080_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80107C84_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108840_log_jam);
+void func_80108840_log_jam(omObjData *obj, LogJamCpuCtx *ctx) {
+    LogJamCpuWork *work = (LogJamCpuWork *)func_8010C588_log_jam(obj);
+    LogJamCpuParams *params = ctx->params2;
+
+    D_800D5558_main[work->pad] = 0;
+    switch (work->state) {
+        case 2:
+            if (work->buttons) {
+                D_800D5558_main[work->pad] |= work->buttons;
+                break;
+            }
+            if (work->timer > work->interval) {
+                if ((u8)(rand8() % 100) < work->level * 13 + 50 || work->streak >= work->maxStreak || params->mode == 0) {
+                    switch ((s16)work->button) {
+                        case 0:
+                            work->buttons |= 0x8000;
+                            break;
+                        case 1:
+                            work->buttons |= 0x4000;
+                            break;
+                        default:
+                            work->buttons |= 0x2000;
+                            break;
+                    }
+                    work->streak = 0;
+                } else {
+                    switch ((s16)work->button) {
+                        case 0:
+                            work->buttons |= 0x2000;
+                            break;
+                        case 1:
+                            work->buttons |= 0x8000;
+                            break;
+                        default:
+                            work->buttons |= 0x4000;
+                            break;
+                    }
+                    work->streak++;
+                }
+                work->timer = 0;
+                work->interval = (u8)(rand8() % 3) + (6 - work->level * 2) * 2;
+            }
+            break;
+        case 1:
+        case 3:
+        case 4:
+            work->buttons = 0;
+            break;
+    }
+    work->timer++;
+}
 
 void func_80108A80_log_jam(omObjData *obj, LogJamCpuCtx *ctx) {
     LogJamCpuWork *work = (LogJamCpuWork *)func_8010C588_log_jam(obj);
