@@ -245,6 +245,7 @@ build/src/6DF70.c.o: OPTFLAGS = -O2
 build/src/89120.c.o: OPTFLAGS = -O2
 build/src/8D790.c.o: OPTFLAGS = -O2
 build/src/8D860.c.o: OPTFLAGS = -O2
+build/src/8E1D0.c.o: OPTFLAGS = -O2
 build/src/8E050.c.o: OPTFLAGS = -O2
 build/src/8B3F0.c.o: OPTFLAGS = -O2
 build/src/890B0.c.o: OPTFLAGS = -O2
