@@ -178,6 +178,15 @@ extern s32 D_80114ABC_stardust_battle;
 extern s32 D_80113DE4_stardust_battle;
 extern s16 D_80113DE6_stardust_battle;
 
+typedef struct StardustFx {
+    s16 active;
+    s16 model[6];
+    char pad0E[0x1A];
+    Vec pos;
+    Vec vel;
+    f32 unk40;
+} StardustFx;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -618,7 +627,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010DE64_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010DF70_stardust_battle);
+void func_8010DF70_stardust_battle(s16 index) {
+    StardustFx *e;
+
+    if (index < D_80114B2C_stardust_battle->count) {
+        e = (StardustFx *)&D_80114B2C_stardust_battle->entries[index];
+        if (e->active != 0) {
+            e->active = 0;
+            e->pos.x = e->vel.x = e->unk40 = 0.0f;
+            func_8001C258_main(e->model[0], 4, 4);
+            func_8001C258_main(e->model[1], 4, 4);
+            func_8001C258_main(e->model[2], 4, 4);
+            func_8001C258_main(e->model[3], 4, 4);
+            func_8001C258_main(e->model[4], 4, 4);
+            func_8001C258_main(e->model[5], 4, 4);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E03C_stardust_battle);
 
