@@ -25,7 +25,7 @@ extern u8 D_800D2008_main;
 
 void func_800E4BA4_minigame(u8);
 
-void func_8010C2DC_log_jam(f32, f32, f32);
+f32 func_8010C2DC_log_jam(f32, f32, f32);
 
 typedef struct LogJamSlot {
     /* 0x00 */ char unk00[8];
@@ -801,7 +801,42 @@ f32 func_8010C1D8_log_jam(f32 a, f32 b) {
     return diff;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C2DC_log_jam);
+double fmod(double, double);
+
+f32 func_8010C2DC_log_jam(f32 a, f32 b, f32 rate) {
+    f32 diff;
+    f32 step;
+
+    if (a >= 360.0) {
+        a -= 360.0;
+    } else if (a < 0.0) {
+        a += 360.0;
+    }
+    if (b >= 360.0) {
+        b -= 360.0;
+    } else if (b < 0.0) {
+        b += 360.0;
+    }
+    diff = fmod(a - b + 360.0, 360.0);
+    if (diff < 180.0) {
+        if (diff <= rate) {
+            step = diff;
+        } else {
+            step = rate;
+        }
+    } else if (360.0 - diff <= rate) {
+        step = -(360.0 - diff);
+    } else {
+        step = -rate;
+    }
+    step += b;
+    if (step >= 360.0) {
+        step -= 360.0;
+    } else if (step < 0.0) {
+        step += 360.0;
+    }
+    return step;
+}
 
 f32 func_8010C49C_log_jam(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
