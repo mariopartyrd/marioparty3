@@ -1105,7 +1105,28 @@ void func_80111C50_mstory3(omObjData *obj) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B9A30", D_801159F8_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80111CB8_mstory3);
+void func_8011268C_mstory3(omObjData *obj);
+void func_80112EF0_mstory3(omObjData *obj);
+extern s16 D_80115D94_mstory3;
+
+void func_80111CB8_mstory3(omObjData *obj) {
+    f32 y;
+    f32 s;
+    s16 i;
+
+    y = HmfModelData[obj->model[1]].pos.y;
+    for (i = 0; i < 10; i++) {
+        s = sindf(i * 15.0) * 100.0f;
+        HmfModelData[obj->model[1]].pos.y = y + s;
+        HuPrcVSleep();
+    }
+    func_80106CF0_mstory3(obj->model[1], D_80115D8E_mstory3, D_80115D94_mstory3);
+    CAST(0).func = func_80110558_mstory3;
+    CAST(4).func = func_8011268C_mstory3;
+    CAST(5).func = func_80112EF0_mstory3;
+    CAST(3).flags = 1;
+    CAST(3).func = func_8010D774_mstory3;
+}
 
 void func_80111DF8_mstory3(omObjData *arg0) {
     func_80107070_mstory3(arg0, &D_80115A10_mstory3, 5);
