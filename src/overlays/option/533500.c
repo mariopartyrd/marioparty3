@@ -269,7 +269,7 @@ extern OptionCameraState D_801146F0_option;
 
 s32 func_800452A0_main(void *, void *);
 
-void func_800078F8_main(s32);
+s32 func_800078F8_main(s32);
 void func_8010FE84_option(omObjData *);
 
 extern Vec D_801139E0_option;
@@ -2277,7 +2277,14 @@ void func_8010FE10_option(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010FE84_option);
+void func_8010FE84_option(omObjData *obj) {
+    if (func_800078F8_main(D_801147E0_option.arg) == 0) {
+        func_80033910_main(HmfModelData[func_80113218_option(2)].hmf);
+        HuAudFXStop((s16)D_801147E0_option.arg);
+        omDelObj(obj);
+        D_801147E0_option.obj = NULL;
+    }
+}
 
 omObjData *func_8010FF0C_option(s32 arg) {
     if (D_801147E0_option.obj != NULL) {
