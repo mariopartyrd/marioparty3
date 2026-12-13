@@ -24,7 +24,12 @@ extern s16 D_801155B0_opening[];
 extern s32 D_80114BE0_opening;
 extern s16 D_801171B0_opening;
 extern u16 D_801171B2_opening;
-extern u16 D_80117752_opening;
+typedef struct {
+    /* 0x00 */ s16 sprite;
+    /* 0x02 */ u16 esprite;
+} OpContError;
+
+extern OpContError D_80117750_opening;
 
 typedef struct UnkOpening0C {
     /* 0x00 */ s16 unk_00;
@@ -969,17 +974,25 @@ void opSleep(s32 arg0) {
     HuPrcSleep(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opContErrorCreate);
+void opContErrorCreate(void) {
+    if (GWContErrorGet() == 0) {
+        D_80117750_opening.sprite = func_8000B838_main(0x100005);
+        D_80117750_opening.esprite = InitEspriteSlot(D_80117750_opening.sprite, 0, 1);
+        func_8000BBD4_main(D_80117750_opening.esprite, 160, 168);
+        func_8000BCC8_main(D_80117750_opening.esprite, 0);
+        func_8000BB94_main(D_80117750_opening.esprite);
+    }
+}
 
 void opContErrorDispOn(void) {
     if (GWContErrorGet() == 0) {
-        func_8000BB54_main(D_80117752_opening);
+        func_8000BB54_main(D_80117750_opening.esprite);
     }
 }
 
 void opContErrorDispOff(void) {
     if (GWContErrorGet() == 0) {
-        func_8000BB94_main(D_80117752_opening);
+        func_8000BB94_main(D_80117750_opening.esprite);
     }
 }
 
