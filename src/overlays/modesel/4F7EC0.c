@@ -3110,7 +3110,60 @@ void func_8010E7B4_modesel(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010E984_modesel);
+void func_8010E984_modesel(void) {
+    s32 x;
+    u16 y;
+    s32 s;
+
+    s = func_800465D0_main();
+    x = 0x40;
+    if (s == 1) {
+        func_80105EA8_modesel(6, 0xD0011);
+        func_8010601C_modesel(6, x, 0x1C);
+        func_80105FB4_modesel(6);
+        func_80055420_main(func_80105D24_modesel(6), 0, 0xFF, 0xFF, 0);
+        func_80105EA8_modesel(7, 0xD0013);
+        func_8010601C_modesel(7, x, 0x1C);
+        func_80105FB4_modesel(7);
+        func_80105EA8_modesel(8, 0xD0014);
+        func_8010601C_modesel(8, x, 0x1C);
+        func_80105FB4_modesel(8);
+        func_80105EA8_modesel(9, 0x1F0004);
+        func_8010601C_modesel(9, x - 0x1A, 0x24);
+    } else {
+        func_80105EA8_modesel(6, 0xD0010);
+        func_8010601C_modesel(6, 0x40, 0x26);
+        func_80105FB4_modesel(6);
+        func_80055420_main(func_80105D24_modesel(6), 0, 0xFF, 0xFF, 0);
+        func_80105EA8_modesel(7, 0xD0012);
+        func_8010601C_modesel(7, 0x40, 0x1C);
+        func_80105FB4_modesel(7);
+        y = 0x2E;
+        switch (GwStory.unk2) {
+            case 0:
+                func_80105EA8_modesel(8, 0xD0014);
+                break;
+            case 1:
+                func_80105EA8_modesel(8, 0xD0015);
+                break;
+            case 2:
+                func_80105EA8_modesel(8, 0xD0016);
+                break;
+            case 3:
+                func_80105EA8_modesel(8, 0xD0017);
+                break;
+            default:
+                func_80105EA8_modesel(8, 0xD0015);
+                break;
+        }
+        func_8010601C_modesel(8, x + 10, y);
+        func_80105FB4_modesel(8);
+        func_80105EA8_modesel(9, 0x1F0004);
+        func_8010601C_modesel(9, x - 0x1A, y);
+        func_801061C8_modesel(9, GwStory.unk1, 0);
+    }
+    func_80105FB4_modesel(9);
+}
 
 void func_8010EBC4_modesel(void) {
     func_80105F20_modesel(6);
