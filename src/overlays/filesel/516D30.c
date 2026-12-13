@@ -3256,7 +3256,25 @@ void func_8010F678_filesel(s32 kind) {
     func_80105FBC_filesel(0xC, x, y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010F760_filesel);
+extern Vec D_801128A4_filesel[];
+
+void func_8010F760_filesel(u32 idx, s32 on) {
+    Vec pos;
+    Vec2f screen;
+    s32 file;
+    s32 x;
+
+    file = on ? 0x1F0020 : 0x1F0021;
+    pos.x = D_801128A4_filesel[idx].x;
+    pos.y = D_801128A4_filesel[idx].y;
+    pos.z = D_801128A4_filesel[idx].z;
+    Hu3DCam3DToScreen(0, &pos, &screen);
+    x = screen.x;
+    func_80105E48_filesel(idx + 0xD, file);
+    func_80106044_filesel(idx + 0xD, 1.0f, 1.0f);
+    func_80106094_filesel(idx + 0xD, 0x100);
+    func_80105FBC_filesel(idx + 0xD, x, 0xB1);
+}
 
 void func_8010F844_filesel(s32 arg0) {
     func_80105F84_filesel(arg0 + 0xD);
