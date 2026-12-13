@@ -1852,7 +1852,18 @@ omObjData *func_8010ABB4_modesel(s32 index) {
     return obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010AC3C_modesel);
+f32 func_8010EC74_modesel(f32, f32);
+
+void func_8010AC3C_modesel(omObjData *obj) {
+    Vec p;
+    Vec pos;
+    Vec target;
+    Vec up;
+
+    func_80106618_modesel(10, &p.x, &p.y, &p.z);
+    func_801089DC_modesel(&pos, &target, &up);
+    func_801064D4_modesel(10, 0.0f, func_8010EC74_modesel(pos.x - p.x, pos.z - p.z), 0.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010ACA8_modesel);
 
