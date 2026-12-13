@@ -46,6 +46,10 @@ typedef struct RiverSlotFull84 {
     Vec unk78;
 } RiverSlotFull84;
 
+void func_80105FA0_river_raiders(omObjData *);
+extern s32 D_8010D3B8_river_raiders[];
+extern f32 D_8010D3C4_river_raiders[];
+
 void func_801059A0_river_raiders(void) {
     func_8010D268_river_raiders();
 }
@@ -127,7 +131,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105E
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105FA0_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801060BC_river_raiders);
+void func_801060BC_river_raiders(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(D_8010D3B8_river_raiders[obj->work[0]], 0x288);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = D_8010D3C4_river_raiders[obj->work[0]];
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    func_8001C258_main(obj->model[0], 4, 0);
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    obj->func = func_80105FA0_river_raiders;
+}
 
 void func_801061A0_river_raiders(void) {
     s16 i;
