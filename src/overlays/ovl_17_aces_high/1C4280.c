@@ -46,6 +46,11 @@ typedef struct AhCamWork {
     f32 rotY;
 } AhCamWork;
 
+typedef struct AhPlaneState {
+    u16 state;
+    u16 camera;
+} AhPlaneState;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
 void func_80105E44_aces_high(omObjData *obj) {
@@ -108,7 +113,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80109928_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80109EEC_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A0F0_aces_high);
+f32 func_8010A0F0_aces_high(omObjData *obj) {
+    AhPlaneState *plane = obj->data;
+    f32 best = 1e7f;
+    f32 dist;
+    omObjData **list;
+    omObjData *other;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        if (i != plane->camera) {
+            list = (omObjData **)D_8010DE70_aces_high[i];
+            for (j = 0; j < 5; j++) {
+                other = list[j];
+                if (other != NULL && ((AhPlaneState *)other->data)->state == 1) {
+                    dist = HuSqrtf((other->trans.x - obj->trans.x) * (other->trans.x - obj->trans.x) +
+                                   (other->trans.y - obj->trans.y) * (other->trans.y - obj->trans.y) +
+                                   (other->trans.z - obj->trans.z) * (other->trans.z - obj->trans.z));
+                    if (dist < best) {
+                        best = dist;
+                    }
+                }
+            }
+        }
+    }
+    return best;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A214_aces_high);
 
