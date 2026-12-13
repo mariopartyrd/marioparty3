@@ -104,6 +104,26 @@ extern s16 D_80111B54_rockin_raceway;
 
 extern void *D_80111C4C_rockin_raceway;
 
+typedef struct RacewayModelSave {
+    u16 unk0;
+    s32 unk4;
+    f32 unk8;
+    f32 unkC;
+    Vec pos;
+    Vec rot;
+    Vec scale;
+} RacewayModelSave;
+typedef struct RacewayModelRef {
+    u16 unk0;
+    s16 model;
+    f32 unk4;
+    f32 unk8;
+    char padC[0x24];
+} RacewayModelRef;
+extern RacewayModelRef *D_80111B5C_rockin_raceway;
+extern RacewayModelSave *D_80111B60_rockin_raceway;
+extern s16 D_80111B64_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -206,7 +226,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801097A0_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801098D8_rockin_raceway);
+void func_801098D8_rockin_raceway(void) {
+    RacewayModelSave *save;
+    RacewayModelRef *ref;
+    HmfModel *model;
+    s32 i;
+
+    if (D_80111B64_rockin_raceway != 0) {
+        save = D_80111B60_rockin_raceway;
+        ref = D_80111B5C_rockin_raceway;
+        for (i = 0; i < 16; i++, ref++, save++) {
+            if (ref->model != -1) {
+                model = &HmfModelData[ref->model];
+                ref->unk0 = save->unk0;
+                model->unk18 = save->unk4;
+                ref->unk4 = save->unk8;
+                ref->unk8 = save->unkC;
+                model->pos.x = save->pos.x;
+                model->pos.y = save->pos.y;
+                model->pos.z = save->pos.z;
+                model->rot.x = save->rot.x;
+                model->rot.y = save->rot.y;
+                model->rot.z = save->rot.z;
+                model->scale.x = save->scale.x;
+                model->scale.y = save->scale.y;
+                model->scale.z = save->scale.z;
+            }
+        }
+        D_80111B64_rockin_raceway = 0;
+    }
+}
 
 void func_801099AC_rockin_raceway(void) {
     omObjData *obj = omAddObj(1, 24, 0, -1, func_80109A04_rockin_raceway);
