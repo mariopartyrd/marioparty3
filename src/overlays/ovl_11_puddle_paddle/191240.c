@@ -469,7 +469,31 @@ s16 func_8010C214_puddle_paddle(s16 dir, s32 file, f32 arg2, s16 id, s32 arg4, s
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C324_puddle_paddle);
+s16 func_8010C324_puddle_paddle(s16 link, f32 arg1, s16 id, s32 arg3) {
+    PuddleModelEntry *entry = D_80111660_puddle_paddle;
+    HmfModel *model;
+    s16 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->active == 0) {
+            entry->model = Hu3DModelLink(link);
+            func_8001C258_main(entry->model, 4, 4);
+            model = &HmfModelData[entry->model];
+            model->unk40 = 0.0f;
+            model->unk44 = 0.0f;
+            if (model->hmf->unk98 != NULL) {
+                model->hmf->unk98->unk08 = 0;
+            }
+            entry->id = id;
+            entry->unk04 = arg3;
+            entry->unk10 = arg1;
+            entry->unk08 = -1;
+            entry->active = 1;
+            break;
+        }
+    }
+    return i;
+}
 
 s16 func_8010C42C_puddle_paddle(s16 id) {
     PuddleModelEntry *entry = D_80111660_puddle_paddle;
