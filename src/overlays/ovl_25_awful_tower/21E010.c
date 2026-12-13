@@ -46,6 +46,11 @@ void func_800E13CC_minigame(omObjData *, f32, f32, f32, f32, f32, f32);
 void func_800E1304_minigame(omObjData *, f32);
 void func_800E1310_minigame(omObjData *, f32);
 
+extern s16 D_8010CB62_awful_tower[][2];
+extern u32 D_8010D3DC_awful_tower;
+extern s16 D_8010D3E4_awful_tower;
+extern s8 D_8010D3FC_awful_tower;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_801059A0_awful_tower);
 
 void func_8010600C_awful_tower(void) {
@@ -122,7 +127,25 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CE10
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106FDC_awful_tower);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80107734_awful_tower);
+void func_80107734_awful_tower(omObjData *obj) {
+    f32 t;
+    f32 sq;
+
+    func_80107858_awful_tower();
+    if (D_8010D3E4_awful_tower == 3) {
+        if (D_8010D3DC_awful_tower == 1) {
+            func_8001C258_main(obj->model[3], 4, 0);
+            func_8001C8A8_main(obj->model[3], D_8010CB62_awful_tower[D_8010D3FC_awful_tower][0]);
+        }
+        if ((D_8010D3DC_awful_tower != 0) & (D_8010D3DC_awful_tower < 46)) {
+            sq = D_8010D3DC_awful_tower / 45.0f;
+            t = 1.0f - sq;
+            sq = t * t;
+            Hu3DModelPosSet(obj->model[3], 0.0f, sq * 700.0f + 4430.0, 300.0f);
+        }
+    }
+    func_80049F98_main();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CE40_awful_tower);
 
