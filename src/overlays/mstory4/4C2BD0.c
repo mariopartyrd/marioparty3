@@ -155,13 +155,54 @@ void func_8010ACF4_mstory4();
 void func_8010A480_mstory4();
 extern u16 D_8011228C_mstory4;
 
+extern s32 D_80111AC8_mstory4;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C18_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80105C90_mstory4);
+void func_80105C90_mstory4(void) {
+    s32 state = D_80111AC0_mstory4;
+    s32 btn;
+
+    switch (state) {
+        case 0:
+            HuAudSeqPlay(0x26);
+            state++;
+            break;
+        case 1:
+            state += WipeStatGet() == 0;
+            break;
+        case 2:
+            if (D_80111AC8_mstory4 == 1) {
+                btn = D_800D5558_main[D_80112124_mstory4] & 0x1000;
+                state += btn != 0;
+            }
+            break;
+        case 3:
+            if (GwPlayer[0].coin == 0) {
+                WipeCreateOut(2, 20);
+            } else {
+                WipeCreateOut(11, 20);
+            }
+            state++;
+            break;
+        case 4:
+            if (WipeStatGet() == 0) {
+                if (D_80111AC4_mstory4 == 1) {
+                    MBDBackKill();
+                    MBDBackClose();
+                }
+                func_8005F524_main();
+                func_80050064_main(1);
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+    D_80111AC0_mstory4 = state;
+}
 
 void func_80105DA8_mstory4(omObjData *obj) {
     if (D_800D530C_main == 1) {
