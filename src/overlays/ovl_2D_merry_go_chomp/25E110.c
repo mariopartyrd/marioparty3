@@ -213,7 +213,35 @@ void func_80105DA0_merry_go_chomp(omObjData *obj, u16 motion, s16 start, s16 end
     func_8001C624_main(obj->model[0], HmfModelData[obj->motion[motion]].unk02, start, end, attr);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80105E0C_merry_go_chomp);
+void func_80105E0C_merry_go_chomp(f32 x0, f32 z0, f32 x1, f32 z1, f32 *outX, f32 *outZ, f32 *outAngle, f32 maxSpeed) {
+    f32 dx = x0 - x1;
+    f32 dz = z0 - z1;
+    f32 dist = sqrtf(dx * dx + dz * dz);
+    f32 scale;
+
+    if (dist == 0.0f) {
+        *outX = 0.0f;
+        *outZ = 0.0f;
+        return;
+    }
+    if (dist <= maxSpeed) {
+        *outX = dx;
+        *outZ = dz;
+    } else {
+        scale = dist / maxSpeed;
+        if (dx != 0.0f) {
+            *outX = dx / scale;
+        } else {
+            *outX = 0.0f;
+        }
+        if (dz != 0.0f) {
+            *outZ = dz / scale;
+        } else {
+            *outZ = 0.0f;
+        }
+    }
+    *outAngle = atan2df(dx, dz);
+}
 
 s32 func_80105F40_merry_go_chomp(omObjData *obj, f32 target) {
     f32 cur = obj->rot.y;
