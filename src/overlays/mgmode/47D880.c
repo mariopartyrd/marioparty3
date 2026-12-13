@@ -51,7 +51,36 @@ void func_8011667C_mgmode(MgmodeModelPose *poses) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116794_mgmode);
+typedef struct MgmodeSprSrc {
+    /* 0x00 */ s32 id;
+    /* 0x04 */ u16 attr;
+    /* 0x06 */ s16 x;
+    /* 0x08 */ s16 y;
+    /* 0x0A */ s16 pad;
+} MgmodeSprSrc; // sizeof 0xC
+
+s32 func_80116794_mgmode(MgmodeSprSrc *src) {
+    MgmodeSprEntry *e;
+    s16 n;
+    s16 i;
+    u16 slot;
+
+    for (n = 0; n < 64; n++) {
+        if (src[n].id == -1) {
+            break;
+        }
+    }
+    e = HuMemAllocTag((n + 1) * 4, 0x7918);
+    for (i = 0; i < n; i++, src++) {
+        e[i].unk_00 = func_8000B838_main(src->id);
+        slot = e[i].unk_02 = InitEspriteSlot(e[i].unk_00, 0, 1);
+        func_8000BBD4_main(slot, src->x, src->y);
+        func_8000BC88_main(slot, 0xFFFF);
+        func_8000BC48_main(slot, src->attr);
+    }
+    e[i].unk_00 = -1;
+    return (s32)e;
+}
 
 void func_801168E0_mgmode(MgmodeSprEntry *entries) {
     MgmodeSprEntry *entry = entries;
