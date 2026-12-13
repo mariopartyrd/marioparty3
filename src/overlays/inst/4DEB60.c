@@ -416,7 +416,22 @@ void func_80108808_inst(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80108870_inst);
+extern s32 D_8010D524_inst;
+void func_80108954_inst(omObjData *obj);
+
+void func_80108870_inst(omObjData *obj) {
+    D_8010D524_inst++;
+    obj->trans.y = sindf(D_8010D524_inst * 5) * 200.0f + -148.0f;
+    if (D_8010D524_inst > 16) {
+        obj->trans.y = 52.0f;
+        D_8010D524_inst = 0;
+        func_8001C5B4_main(obj->model[0], obj->motion[2]);
+        func_8001C814_main(obj->model[0], 2, 0);
+        HuPrcSleep(10);
+        HuAudFXPlay(0x2A7);
+        D_8010DDE4_inst = func_80108954_inst;
+    }
+}
 
 void func_8010C848_inst(void);
 void func_80108A10_inst(void);
