@@ -599,7 +599,65 @@ void func_80107E1C_puddle_paddle(PuddleObjModelRef *ref, PuddleTurnWork *work) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80108178_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80108368_puddle_paddle);
+extern s16 D_80111234_puddle_paddle;
+void func_80108E2C_puddle_paddle(s16 index, s16 type, f32 angle, f32 pitch, s16 model);
+s16 func_8010910C_puddle_paddle(s16 kind);
+
+void func_80108368_puddle_paddle(PuddleObjModelRef *ref) {
+    omObjData *obj = ref->obj;
+    f32 angles[6];
+    s16 count;
+    s16 i;
+    s16 j;
+    s16 kind;
+    s16 type;
+    s16 retry;
+    f32 angle;
+    f32 speed;
+    f32 y;
+
+    if (D_80111658_puddle_paddle->unk40 == 0) {
+        return;
+    }
+    y = HmfModelData[obj->model[0]].unk40;
+    if ((y >= 30.0f) & (y <= 35.0f)) {
+        D_80111658_puddle_paddle->unk40 = 0;
+        count = rand16() % 3 + 2;
+        for (i = 0; i < count; i++) {
+            if (D_80111234_puddle_paddle < 11) {
+                kind = rand16() % 101;
+            } else {
+                kind = 65;
+            }
+            speed = rand16() % 41 + 30;
+            do {
+                if (i == 0) {
+                    angle = angles[i] = HmfModelData[ref->model[0]].rot.y;
+                } else {
+                    angle = angles[i] = rand16() % 360;
+                }
+                retry = FALSE;
+                for (j = 0; j < i; j++) {
+                    if (i != j) {
+                        if (((angles[i] - angles[j] > 0.0f) ? (angles[i] - angles[j]) : -(angles[i] - angles[j])) < 45.0f) {
+                            retry = TRUE;
+                        }
+                    }
+                }
+            } while (retry);
+            type = 0;
+            if (kind < 61) {
+                D_80111234_puddle_paddle++;
+            } else if (kind < 71) {
+                D_80111234_puddle_paddle = 0;
+                type = 1;
+            } else if (kind < 101) {
+                type = 2;
+            }
+            func_80108E2C_puddle_paddle(func_8010910C_puddle_paddle(type), type, angle, speed, ref->model[0]);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801087DC_puddle_paddle);
 
