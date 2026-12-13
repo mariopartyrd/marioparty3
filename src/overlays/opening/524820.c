@@ -192,7 +192,11 @@ typedef struct OpDemoObj {
         } mot;
         struct {
             /* 0x0C */ s32 model;
-            /* 0x10 */ char unk10[0x24];
+            /* 0x10 */ char unk10[4];
+            /* 0x14 */ f32 angle;
+            /* 0x18 */ f32 height;
+            /* 0x1C */ char unk1C[0xC];
+            /* 0x28 */ Vec pos;
             /* 0x34 */ struct OpMtxObj *obj1;
             /* 0x38 */ struct OpMtxObj *obj2;
         } pair;
@@ -1103,7 +1107,27 @@ void func_801134FC_opening(s32 index, Vec *pos1, Vec *pos2, f32 scale, f32 rot) 
     func_800185A4_main(&D_80117388_opening[index].u.pair.obj2->mtx, rot);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8011361C_opening);
+void func_8011361C_opening(omObjData *obj) {
+    s8 index = obj->work[0];
+    f32 step;
+    f32 angle;
+    f32 offset;
+    Vec pos1;
+    Vec pos2;
+
+    step = 1.0f / D_80117388_opening[index].maxTime;
+    angle = step * 360.0f + D_80117388_opening[index].u.pair.angle;
+    if (angle > 360.0f) {
+        angle -= 360.0f;
+    }
+    D_80117388_opening[index].u.pair.angle = angle;
+    offset = sindf(angle) * D_80117388_opening[index].u.pair.height;
+    HuVecCopy3F(&pos1, &D_80117388_opening[index].u.pair.pos);
+    pos1.y += offset;
+    HuVecCopy3F(&pos2, &D_80117388_opening[index].u.pair.pos);
+    pos2.y = 0;
+    func_801134FC_opening(index, &pos1, &pos2, 1.0f, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8011373C_opening);
 
