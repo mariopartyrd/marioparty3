@@ -28,6 +28,9 @@ void func_8010951C_hey_batter_batter(omObjData *obj);
 void func_801070D8_hey_batter_batter(omObjData *);
 extern omObjData *D_80109EF4_hey_batter_batter;
 
+extern s16 D_80109F00_hey_batter_batter[];
+extern s16 D_80109F0C_hey_batter_batter[];
+
 void func_801059A0_hey_batter_batter(void) {
     func_801059BC_hey_batter_batter();
 }
@@ -104,7 +107,22 @@ void func_80106CBC_hey_batter_batter(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106CE4_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106FA8_hey_batter_batter);
+void func_80106FA8_hey_batter_batter(void) {
+    s16 i;
+    u16 index;
+    s16 *timer;
+    f32 scale;
+
+    for (i = 0; i < 5; i++) {
+        index = D_80109F00_hey_batter_batter[i];
+        timer = &D_80109F0C_hey_batter_batter[i];
+        scale = sindf(2.0f * *timer);
+        HmfModelData[(s16)index].scale.x = HmfModelData[(s16)index].scale.y = HmfModelData[(s16)index].scale.z = scale * 0.5f + 2.0f;
+        if ((*timer)++ >= 180.0f) {
+            *timer = 0;
+        }
+    }
+}
 
 void func_801070D8_hey_batter_batter(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x5D0001, 0x2A9);
