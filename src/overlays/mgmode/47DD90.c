@@ -377,7 +377,53 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182DC_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118624_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118678_mgmode);
+typedef struct MgModeFxWork {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ char unk0C[0x10];
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+} MgModeFxWork;
+extern s32 D_8011A3E4_mgmode[];
+extern s16 D_8011A3F4_mgmode;
+extern s16 D_8011B678_mgmode[][4];
+s16 HmfAnimRead(HmfData *, s32, char *);
+void func_80013390_main(s16, s32, s32, void (*)(s16));
+void func_801188BC_mgmode(omObjData *);
+void func_80118B8C_mgmode(s16);
+
+s16 func_80118678_mgmode(f32 x, f32 y, f32 z, f32 w) {
+    s16 i;
+    s16 model;
+    s16 anim;
+    MgModeFxWork *work;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        model = func_8000B108_main(D_8011A3E4_mgmode[i], 0x2A9);
+        D_8011B678_mgmode[D_8011A3F4_mgmode][i] = model;
+        anim = HmfAnimRead(HmfModelData[model].hmf, 0xB0048, "e268p01_I8");
+        func_8001C8A8_main(model, 2);
+        func_8003302C_main(anim, i * 2);
+        Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+        func_8001C2FC_main(model, 0x20000, 0x20000);
+        func_8001C448_main(model);
+        func_8001C954_main(model);
+        func_8001C514_main(model);
+        func_80013390_main(model, -1, 0, func_80118B8C_mgmode);
+        work = (MgModeFxWork *)HmfModelData[model].unkBC;
+        work->unk1C = x;
+        work->unk20 = y;
+        work->unk24 = z;
+        work->unk08 = w;
+        func_8001C258_main(model, 4, 4);
+    }
+    obj = omAddObj(10, 10, 10, -1, func_801188BC_mgmode);
+    obj->work[0] = D_8011A3F4_mgmode;
+    D_8011A3F4_mgmode++;
+    return obj->work[0];
+}
 
 void func_80118888_mgmode(s16 arg0) {
     D_8011A3F8_mgmode[arg0] = 1;
