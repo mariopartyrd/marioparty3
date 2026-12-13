@@ -418,7 +418,20 @@ void func_80108808_inst(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80108870_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80108954_inst);
+void func_8010C848_inst(void);
+void func_80108A10_inst(void);
+
+void func_80108954_inst(omObjData *obj) {
+    s16 model = obj->model[0];
+    f32 frame = HmfModelData[model].unk40;
+
+    if (frame >= D_800CCF58_main[HmfModelData[model].unk02].unk02) {
+        func_8001C5B4_main(model, obj->motion[3]);
+        func_8001C814_main(obj->model[0], 2, 2);
+        func_8010C848_inst();
+        D_8010DDE4_inst = (void (*)(omObjData *))func_80108A10_inst;
+    }
+}
 
 void func_80108A10_inst(void) {
 }
