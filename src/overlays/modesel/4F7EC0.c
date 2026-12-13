@@ -1403,7 +1403,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_801094F0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_801096D4_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80109968_modesel);
+extern Vec D_80110C2C_modesel;
+void func_801096D4_modesel(omObjData *);
+void func_8010E138_modesel(s32, f32 *, f32 *, f32 *);
+
+omObjData *func_80109968_modesel(s32 arg0, s32 arg1) {
+    Vec pos;
+    Vec target;
+    Vec up;
+    omObjData *obj;
+
+    if (D_80110C10_modesel.obj != NULL) {
+        omDelObj(D_80110C10_modesel.obj);
+    }
+    obj = omAddObj(6, 0, 0, -1, func_801096D4_modesel);
+    obj->work[0] = 0;
+    obj->work[1] = 0;
+    D_80110C10_modesel.obj = obj;
+    D_80110C10_modesel.unk4 = 0;
+    D_80110C10_modesel.unk8 = arg1;
+    D_80110C10_modesel.unkC = arg0;
+    func_801089DC_modesel(&pos, &target, &up);
+    HuVecCopy3F(&D_80110C10_modesel.from, &target);
+    if (arg0 < 0) {
+        target.x = 0.0f;
+    } else {
+        func_8010E138_modesel(arg0, &target.x, &target.y, &target.z);
+    }
+    HuVecCopyXYZ(&D_80110C2C_modesel, target.x, target.y, target.z);
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80109A58_modesel);
 
