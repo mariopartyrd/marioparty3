@@ -200,7 +200,20 @@ void func_80107C48_bobbing_bow_loons(void) {
     omAddPrcObj(func_80107C74_bobbing_bow_loons, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107C74_bobbing_bow_loons);
+void func_80107C74_bobbing_bow_loons(void) {
+    s32 i;
+
+    for (i = 0; i < 30; i++) {
+        CZoom += 16.666666f;
+        Center.x += -6.6666665f;
+        Center.y += -2.6666667f;
+        HuPrcVSleep();
+    }
+    CZoom = 1500.0f;
+    Center.x = 0.0f;
+    Center.y = 0.0f;
+    omDelPrcObj(NULL);
+}
 
 void func_80107D4C_bobbing_bow_loons(void) {
     omAddPrcObj(func_80107D78_bobbing_bow_loons, 80, 0, 0);
