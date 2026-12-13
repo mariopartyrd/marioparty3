@@ -430,19 +430,46 @@ void func_8010C11C_puddle_paddle(s16 id) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C16C_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C214_puddle_paddle);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C324_puddle_paddle);
-
 typedef struct PuddleModelEntry {
     /* 0x00 */ s8 active;
-    /* 0x01 */ char unk01[7];
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ s32 unk04;
     /* 0x08 */ s8 unk08;
     /* 0x09 */ char unk09;
     /* 0x0A */ s16 id;
     /* 0x0C */ s16 model;
-    /* 0x0E */ char unk0E[0x1A];
+    /* 0x0E */ char unk0E[2];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ char unk14[0x14];
 } PuddleModelEntry; // sizeof 0x28
+
+s16 func_8010C214_puddle_paddle(s16 dir, s32 file, f32 arg2, s16 id, s32 arg4, s32 arg5) {
+    PuddleModelEntry *entry = D_80111660_puddle_paddle;
+    HmfModel *model;
+    s16 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->active == 0) {
+            entry->model = func_8000B108_main((dir << 16) | file, arg5);
+            func_8001C258_main(entry->model, 4, 4);
+            model = &HmfModelData[entry->model];
+            model->unk40 = 0.0f;
+            model->unk44 = 0.0f;
+            if (model->hmf->unk98 != NULL) {
+                model->hmf->unk98->unk08 = 0;
+            }
+            entry->id = id;
+            entry->unk04 = arg4;
+            entry->unk10 = arg2;
+            entry->unk08 = -1;
+            entry->active = 1;
+            break;
+        }
+    }
+    return i;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C324_puddle_paddle);
 
 s16 func_8010C42C_puddle_paddle(s16 id) {
     PuddleModelEntry *entry = D_80111660_puddle_paddle;
