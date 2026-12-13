@@ -2996,7 +2996,23 @@ void func_8010E5B8_modesel(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010E5F0_modesel);
+void func_8010E5F0_modesel(omObjData *obj) {
+    s32 idx;
+    s32 i;
+    f32 t;
+
+    idx = obj->work[0];
+    i = idx;
+    t = (f32)D_80110CF0_modesel[idx].unk00 / D_80110CF0_modesel[idx].unk04;
+    if (D_80110CF0_modesel[idx].unk00 <= D_80110CF0_modesel[idx].unk04 - 1) {
+        func_8010E3A4_modesel(idx, t);
+        D_80110CF0_modesel[idx].unk00++;
+    } else {
+        func_8010E3A4_modesel(idx, t);
+        func_8010E558_modesel(i);
+        D_80110CF0_modesel[idx].unk00 = 0;
+    }
+}
 
 void func_8010E5F0_modesel(omObjData *);
 
