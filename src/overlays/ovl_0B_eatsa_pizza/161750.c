@@ -145,7 +145,118 @@ void func_80105FF0_eatsa_pizza(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80106084_eatsa_pizza);
+typedef struct PizzaSetupCursor {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ f32 prevX;
+    /* 0x10 */ f32 prevY;
+    /* 0x14 */ f32 angle;
+    /* 0x18 */ f32 comAngle;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ s16 col;
+    /* 0x22 */ s16 row;
+    /* 0x24 */ s16 prevCol;
+    /* 0x26 */ s16 prevRow;
+    /* 0x28 */ s16 unk28;
+    /* 0x2A */ s16 unk2A;
+    /* 0x2C */ u32 unk2C;
+    /* 0x30 */ u8 player;
+    /* 0x31 */ u8 dif;
+    /* 0x32 */ u8 side;
+    /* 0x33 */ u8 slot;
+    /* 0x34 */ u8 unk34;
+    /* 0x35 */ u8 com;
+    /* 0x36 */ u8 unk36;
+    /* 0x37 */ u8 unk37;
+} PizzaSetupCursor;
+
+typedef struct PizzaSetupWork {
+    /* 0x000 */ char unk00[0x3C];
+    /* 0x03C */ f32 angle;
+    /* 0x040 */ char unk40[0x6C];
+    /* 0x0AC */ f32 unkAC;
+    /* 0x0B0 */ char unkB0[0xA8];
+    /* 0x158 */ PizzaSetupCursor *cursor;
+} PizzaSetupWork;
+
+typedef struct PizzaPos {
+    s16 x;
+    s16 y;
+    s16 z;
+} PizzaPos;
+
+extern s32 D_800A178C_main[][6];
+extern u8 D_80109101_eatsa_pizza[][2];
+extern u8 D_80109108_eatsa_pizza;
+extern u8 D_8010910C_eatsa_pizza[];
+extern PizzaPos D_80109110_eatsa_pizza[];
+extern f32 D_80109128_eatsa_pizza[];
+extern PizzaSetupCursor *D_80109268_eatsa_pizza[][2];
+void func_80106504_eatsa_pizza(omObjData *, s32, s32, s32, s32);
+void func_8010679C_eatsa_pizza(omObjData *obj);
+
+void func_80106084_eatsa_pizza(omObjData *obj) {
+    PizzaSetupWork *data;
+    PizzaSetupCursor *c;
+    u8 player;
+    u8 group;
+    s8 chr;
+    s32 m0;
+    s32 m1;
+
+    player = D_80109101_eatsa_pizza[D_80109108_eatsa_pizza][0];
+    group = GwPlayer[player].group;
+    chr = GwPlayer[player].chr;
+    m0 = D_800A178C_main[chr][0];
+    m1 = D_800A178C_main[chr][1];
+    func_800E19F0_minigame(1);
+    func_80106504_eatsa_pizza(obj, m0, m1, player, 0x2D9);
+    data = obj->data;
+    obj->trans.x = D_80109110_eatsa_pizza[group * 2 + D_8010910C_eatsa_pizza[group]].x;
+    obj->trans.y = D_80109110_eatsa_pizza[group * 2 + D_8010910C_eatsa_pizza[group]].y;
+    obj->trans.z = D_80109110_eatsa_pizza[group * 2 + D_8010910C_eatsa_pizza[group]].z;
+    obj->rot.x = 90.0f;
+    obj->rot.z = D_80109128_eatsa_pizza[group * 2 + D_8010910C_eatsa_pizza[group]];
+    data->angle = obj->rot.z + 180.0;
+    obj->scale.x = obj->scale.y = obj->scale.z = data->unkAC * 0.15;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    c = data->cursor;
+    c->player = player;
+    c->side = group;
+    c->slot = D_8010910C_eatsa_pizza[group];
+    c->comAngle = c->angle = data->angle;
+    c->com = GwPlayer[player].stat & 1;
+    c->dif = GwPlayer[player].cpu_difficulty;
+    c->unk2C = m0 | 0x4E;
+    c->unk34 = 0;
+    c->unk36 = 0;
+    c->unk1C = 11.0f;
+    c->x = obj->trans.x;
+    c->y = obj->trans.y;
+    c->z = obj->trans.z;
+    c->prevCol = c->prevRow = -1;
+    c->unk28 = 8;
+    c->unk2A = 0;
+    D_80109268_eatsa_pizza[group][D_8010910C_eatsa_pizza[group]] = c;
+    obj->model[3] = func_8000B108_main(3, 0x2DD);
+    obj->model[4] = func_8000B108_main(4, 0x2DD);
+    obj->model[6] = func_8000B108_main(5, 0x2DD);
+    obj->model[5] = func_8000B108_main(6, 0x2DD);
+    obj->model[7] = func_8000B108_main(8, 0x2DD);
+    obj->model[8] = func_8000B108_main(7, 0x2DD);
+    obj->func = func_8010679C_eatsa_pizza;
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 0x10, func_80017BB8_main(chr, 0x3E), 1, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x4E), 2, 0x78);
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x3A), 2, 0x3C);
+    func_800E5690_minigame(obj, 0);
+    D_80109108_eatsa_pizza++;
+    D_8010910C_eatsa_pizza[group]++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80106504_eatsa_pizza);
 
