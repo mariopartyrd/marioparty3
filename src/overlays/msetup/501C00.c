@@ -184,7 +184,27 @@ void func_80105E90_msetup(MsetupMdlPose *p) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105F7C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106030_msetup);
+typedef struct MsetupMdlSlot {
+    /* 0x00 */ s16 mdl;
+    /* 0x02 */ s16 attr;
+} MsetupMdlSlot;
+
+void func_80106030_msetup(MsetupMdlPose *p, MsetupMdlSlot *out, s32 n) {
+    s16 i;
+    s16 m;
+
+    if (p == NULL || out == NULL) {
+        return;
+    }
+    for (i = 0; i < n; p++, i++, out++) {
+        m = out->mdl = func_8000B108_main(p->dataNum, p->attr);
+        func_80105F7C_msetup(p, m);
+        out->attr = HmfModelData[m].unk02;
+        if (out->attr >= 0) {
+            func_8001C814_main(m, -1, p->unk0A);
+        }
+    }
+}
 
 s32 func_8010610C_msetup(u32 seed) {
     u32 hi;
