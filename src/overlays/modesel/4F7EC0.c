@@ -2059,7 +2059,17 @@ void func_8010B940_modesel(s32 idx, f32 speed) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010B9C4_modesel);
+Process *func_8010B9C4_modesel(void) {
+    s16 model;
+
+    model = func_8010648C_modesel((omovlevtno != 1) ? 0xB : 0xD);
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    func_80013320_main(model, 0);
+    func_8001C6A8_main(model, 0.0f);
+    func_8001C814_main(model, 1, 1);
+    func_80108AE0_modesel(&D_80110BE8_modesel[0], &D_80110BE8_modesel[1], &D_80110BE8_modesel[2]);
+    return omAddPrcObj(func_801088AC_modesel, 0x5000, 0x2000, 0);
+}
 
 u32 func_8010BA70_modesel(void) {
     s32 sel;
