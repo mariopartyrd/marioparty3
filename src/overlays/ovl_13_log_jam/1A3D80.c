@@ -216,7 +216,97 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80106190_log
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E1F0_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801065E8_log_jam);
+typedef struct LogJamPlayerWork {
+    /* 0x00 */ void *unk00;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ char unk08[8];
+    /* 0x10 */ s16 side;
+    /* 0x12 */ s16 score;
+    /* 0x14 */ char unk14[2];
+    /* 0x16 */ s16 entry;
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s16 frame;
+    /* 0x1C */ s16 model;
+    /* 0x1E */ char unk1E[2];
+    /* 0x20 */ s16 timer;
+    /* 0x22 */ char unk22[2];
+    /* 0x24 */ Vec pos;
+    /* 0x30 */ f32 rotX;
+    /* 0x34 */ f32 rotY;
+    /* 0x38 */ char unk38[4];
+    /* 0x3C */ f32 velY;
+    /* 0x40 */ f32 rotXVel;
+    /* 0x44 */ f32 rotYVel;
+} LogJamPlayerWork;
+
+extern Vec D_8010DF30_log_jam[];
+extern Vec D_8010E1F0_log_jam;
+u8 func_800E6E8C_minigame(void);
+extern LogJamColor D_8010DF4C_log_jam;
+void func_80107080_log_jam(void *, LogJamPlayerWork *);
+void func_80107C84_log_jam(void *, LogJamPlayerWork *);
+LogJamEntry78 *func_8010910C_log_jam(s16 index);
+s32 func_8010A9D4_log_jam(Vec *pos, Vec *vel, Vec *scale, f32 speed, RGBA *color);
+void func_8010A6FC_log_jam(s16 arg0, s16 arg1);
+f32 func_8010C514_log_jam(f32 current, f32 target, f32 step);
+void func_8008A070_main(Mtx *);
+void func_80017D24_main(Mtx *, f32, f32, f32);
+
+void func_801065E8_log_jam(omObjData *obj) {
+    Vec pos;
+    Vec scale = D_8010E1F0_log_jam;
+    LogJamPlayerWork *work;
+    LogJamEntry78 *entry;
+    s16 done = FALSE;
+
+    work = (LogJamPlayerWork *)func_8010C588_log_jam(obj);
+    func_80107080_log_jam(work->unk00, work);
+    func_80107C84_log_jam(work->unk04, work);
+    if (work->score >= 30) {
+        work->score = 29;
+    }
+    func_8010A6FC_log_jam(work->side, work->score);
+    if (func_800E6E8C_minigame() == 3 && work->entry != -1) {
+        entry = func_8010910C_log_jam(work->entry);
+        pos.x = entry->pos.x;
+        pos.z = entry->pos.z;
+        pos.y = entry->pos.y + 40.0000005960464478;
+        func_8010A9D4_log_jam(&pos, NULL, &scale, 1.0f, (RGBA *)&D_8010DF4C_log_jam);
+        func_8010925C_log_jam(work->entry);
+        work->entry = work->unk18 = -1;
+    }
+    if (work->model != -1) {
+        work->rotX += work->rotXVel;
+        work->rotY += work->rotYVel;
+        work->pos.y += work->velY;
+        work->velY -= 1.63330007f;
+        work->pos.x = func_8010C514_log_jam(D_8010DF30_log_jam[(s16)(work->side ^ 1)].x, work->pos.x, 7.0f);
+        work->pos.z = func_8010C514_log_jam(D_8010DF30_log_jam[(s16)(work->side ^ 1)].z, work->pos.z, 7.0f);
+        if (work->pos.y < 184.000003337860107 && work->velY <= 0.0f) {
+            done = TRUE;
+            work->rotX = -225.0f;
+            work->pos.y = 184.0f;
+        }
+        Hu3DModelPosSet(work->model, work->pos.x, work->pos.y, work->pos.z);
+        Hu3DModelRotSet(work->model, 0.0f, work->rotY, 0.0f);
+        if (work->timer >= 0) {
+            pos.x = work->pos.x;
+            pos.z = work->pos.z;
+            pos.y = work->pos.y - 50.0;
+            func_8010A9D4_log_jam(&pos, NULL, &scale, 1.0f, (RGBA *)&D_8010DF4C_log_jam);
+            func_8001C258_main(work->model, 4, 4);
+            done = TRUE;
+        }
+        func_8008A070_main((Mtx *)HmfModelData[work->model].mtx);
+        func_80017C10_main((Mtx *)HmfModelData[work->model].mtx, 0.0f, -50.0f, 0.0f);
+        func_80017D24_main((Mtx *)HmfModelData[work->model].mtx, work->rotX, 0.0f, 0.0f);
+        work->timer++;
+        if (done) {
+            work->model = -1;
+        }
+    }
+    work->frame++;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E218_log_jam);
 
