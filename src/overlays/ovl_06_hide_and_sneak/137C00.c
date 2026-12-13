@@ -122,6 +122,11 @@ void func_8001E888_main(s16, s32, f32, s32, s32, s32, s32);
 extern s32 D_8010C47C_hide_and_sneak[];
 extern s32 D_8010C48C_hide_and_sneak[];
 
+void func_80107638_hide_and_sneak(omObjData *);
+extern omObjData *D_8010C824_hide_and_sneak;
+extern u8 D_8010E1A8_hide_and_sneak;
+extern u8 D_8010E186_hide_and_sneak;
+
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
@@ -276,7 +281,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80107638_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801078E4_hide_and_sneak);
+void func_801078E4_hide_and_sneak(void) {
+    omObjData *obj;
+    u16 type;
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            break;
+        }
+    }
+    switch (i) {
+        case 1:
+            type = 1;
+            break;
+        case 2:
+            type = 2;
+            break;
+        case 3:
+            type = 3;
+            break;
+        case 0:
+        default:
+            type = 0;
+            break;
+    }
+    obj = omAddObj(0x2BC, 3, 10, -1, func_80107638_hide_and_sneak);
+    obj->work[0] = type;
+    D_8010C824_hide_and_sneak = obj;
+    D_8010E1A8_hide_and_sneak = ((u8 *)obj->work)[3];
+    D_8010E186_hide_and_sneak = GwPlayer[obj->work[0]].chr;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801079E8_hide_and_sneak);
 
