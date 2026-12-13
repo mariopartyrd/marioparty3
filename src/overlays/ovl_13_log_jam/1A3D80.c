@@ -481,7 +481,30 @@ u32 func_8010C588_log_jam(omObjData *obj) {
     return color.rgba;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C5DC_log_jam);
+typedef struct LogJamMotionInfo {
+    /* 0x00 */ u16 flags;
+    /* 0x02 */ u16 frame;
+    /* 0x04 */ char unk04[8];
+} LogJamMotionInfo;
+
+typedef struct LogJamObjData {
+    /* 0x00 */ char unk00[0xE8];
+    /* 0xE8 */ LogJamMotionInfo *motions;
+} LogJamObjData;
+
+void func_8010C5DC_log_jam(omObjData *obj, s16 motion, s32 arg2) {
+    HmfModel *model = &HmfModelData[obj->model[0]];
+    LogJamMotionInfo *info;
+
+    func_8001C624_main(obj->model[0], obj->motion[motion], 0, arg2, 0);
+    info = &((LogJamObjData *)obj->data)->motions[motion];
+    if (info->flags & 1) {
+        model->unk05 = 2;
+    } else {
+        model->unk05 = 0;
+    }
+    model->unk54 = info->frame;
+}
 
 void func_8010C6A4_log_jam(omObjData *obj, s16 motion, s16 value) {
     HmfModel *model = &HmfModelData[obj->model[0]];
