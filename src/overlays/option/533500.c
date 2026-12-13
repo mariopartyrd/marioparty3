@@ -1248,7 +1248,119 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_80113BCC_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109D04_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109EF4_option);
+extern Vec D_8011376C_option;
+extern Vec D_80113778_option;
+extern Vec D_80113784_option;
+extern Vec D_80113790_option;
+extern Vec D_8011379C_option[];
+extern Vec D_801137B4_option[];
+extern Vec D_801137CC_option[];
+extern Vec D_801137E4_option[];
+void func_80109908_option(f32, f32, f32, s32 *, s32 *);
+void func_8010998C_option(Vec *, Vec *, Vec *, f32, f32, f32, s32 *, s32 *);
+
+s32 func_80109EF4_option(s32 state, s32 btn) {
+    Vec base;
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
+
+    base = D_80113A98_option;
+    switch (state) {
+        case 0:
+            if (btn & 0x200) {
+                state = 1;
+                func_80107758_option(&D_801137CC_option[0], &D_801137CC_option[1], 7);
+                func_80113368_option(0, &x, &y);
+                func_8010998C_option(&D_801137CC_option[0], &D_801137CC_option[1], &base, D_80113778_option.x, D_80113778_option.y, D_80113778_option.z, &w, &h);
+                func_80109B7C_option(0, x, y, w, h, 7);
+                func_80113408_option(0, 0x4E01);
+            } else if (btn & 0x100) {
+                state = 2;
+                func_80107758_option(&D_801137E4_option[0], &D_801137E4_option[1], 7);
+                func_80113368_option(0, &x, &y);
+                func_8010998C_option(&D_801137E4_option[0], &D_801137E4_option[1], &base, D_80113784_option.x, D_80113784_option.y, D_80113784_option.z, &w, &h);
+                func_80109B7C_option(0, x, y, w, h, 7);
+                func_80113408_option(0, 0x4E01);
+            }
+            break;
+        case 1:
+            if (btn & 0x200) {
+                state = 3;
+                func_80107758_option(&D_801137B4_option[0], &D_801137B4_option[1], 0x14);
+                func_801133A0_option(0);
+                func_80113440_option(0);
+                HuPrcSleep(0x14);
+                func_80109908_option(D_80113790_option.x, D_80113790_option.y, D_80113790_option.z, &x, &y);
+                func_80112028_option(0, x, y);
+                func_80113258_option(0);
+                func_80113384_option(0);
+                func_80113424_option(0);
+                func_80113408_option(0, 0x4E03);
+            } else if (btn & 0x100) {
+                state = 0;
+                func_80107758_option(&D_8011379C_option[0], &D_8011379C_option[1], 7);
+                func_80113368_option(0, &x, &y);
+                func_8010998C_option(&D_8011379C_option[0], &D_8011379C_option[1], &base, D_8011376C_option.x, D_8011376C_option.y, D_8011376C_option.z, &w, &h);
+                func_80109B7C_option(0, x, y, w, h, 7);
+                func_80113408_option(0, 0x4E02);
+            }
+            break;
+        case 2:
+            if (btn & 0x200) {
+                state = 0;
+                func_80107758_option(&D_8011379C_option[0], &D_8011379C_option[1], 7);
+                func_80113368_option(0, &x, &y);
+                func_8010998C_option(&D_8011379C_option[0], &D_8011379C_option[1], &base, D_8011376C_option.x, D_8011376C_option.y, D_8011376C_option.z, &w, &h);
+                func_80109B7C_option(0, x, y, w, h, 7);
+                func_80113408_option(0, 0x4E02);
+            } else if (btn & 0x100) {
+                state = 3;
+                func_80107758_option(&D_801137B4_option[0], &D_801137B4_option[1], 0x14);
+                func_801133A0_option(0);
+                func_80113440_option(0);
+                HuPrcSleep(0x14);
+                func_80109908_option(D_80113790_option.x, D_80113790_option.y, D_80113790_option.z, &x, &y);
+                func_80112028_option(0, x, y);
+                func_80113258_option(0);
+                func_80113384_option(0);
+                func_80113424_option(0);
+                func_80113408_option(0, 0x4E03);
+            }
+            break;
+        case 3:
+            if (btn & 0x200) {
+                state = 2;
+                func_80107758_option(&D_801137E4_option[0], &D_801137E4_option[1], 0x14);
+                func_801133A0_option(0);
+                func_80113440_option(0);
+                func_8011323C_option(0);
+                HuPrcSleep(0x14);
+                func_80109908_option(D_80113784_option.x, D_80113784_option.y, D_80113784_option.z, &x, &y);
+                func_80112028_option(0, x, y);
+                func_80113384_option(0);
+                func_80113424_option(0);
+                func_80113408_option(0, 0x4E01);
+            } else if (btn & 0x100) {
+                state = 1;
+                func_80107758_option(&D_801137CC_option[0], &D_801137CC_option[1], 0x14);
+                func_801133A0_option(0);
+                func_80113440_option(0);
+                func_8011323C_option(0);
+                HuPrcSleep(0x14);
+                func_80109908_option(D_80113778_option.x, D_80113778_option.y, D_80113778_option.z, &x, &y);
+                func_80112028_option(0, x, y);
+                func_80113384_option(0);
+                func_80113424_option(0);
+                func_80113408_option(0, 0x4E01);
+            }
+            break;
+        case 4:
+            break;
+    }
+    return state;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010A3E8_option);
 
