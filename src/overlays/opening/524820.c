@@ -1056,7 +1056,55 @@ void func_80112120_opening(s16 model) {
     bc->unk02++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opTitleSetup);
+extern Vec D_80114D84_opening;
+extern Vec D_80114D90_opening;
+void func_8000BEAC_main(u16, s32, s32, s32);
+
+void opTitleSetup(void) {
+    Vec pos;
+    Vec target;
+    u16 id;
+
+    func_801061F0_opening();
+    func_80110F48_opening();
+    opContErrorCreate();
+    func_80112944_opening();
+    pos = D_80114D84_opening;
+    target = D_80114D90_opening;
+    func_80110FB0_opening(&pos, &target);
+    opSprBGCreate(0, 0x100000);
+    opSprPosSet(0, 160, 120);
+    func_8000BCC8_main(opEspIdGet(0), 9);
+    opSprBGDispOn(0);
+    opSprBGCreate(1, 0x100001);
+    opSprPosSet(1, 160, 120);
+    func_8000BCC8_main(opEspIdGet(1), 11);
+    opSprBGDispOn(1);
+    opSprBGCreate(2, 0x100002);
+    opSprPosSet(2, 160, 71);
+    opSprAttrSet(2, 8);
+    opSprAlphaSet(2, 255);
+    func_8000BCC8_main(opEspIdGet(2), 8);
+    opSprBGCreate(3, 0x100005);
+    opSprPosSet(3, 160, 71);
+    opSprAttrSet(3, 8);
+    opSprAlphaSet(3, 255);
+    id = opEspIdGet(3);
+    func_8000BEAC_main(id, 255, 255, 255);
+    func_8000BCC8_main(id, 9);
+    opSprBGCreate(4, 0x100003);
+    opSprPosSet(4, 158, 197);
+    opSprAttrSet(4, 8);
+    opSprAlphaSet(4, 255);
+    func_8000BCC8_main(opEspIdGet(4), 8);
+    opSprBGCreate(5, 0x100004);
+    opSprPosSet(5, 158, 197);
+    opSprAttrSet(5, 0x1008);
+    opSprAlphaSet(5, 255);
+    id = opEspIdGet(5);
+    func_8000BEAC_main(id, 0, 6, 115);
+    func_8000BCC8_main(id, 9);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opTitleSprMain);
 
