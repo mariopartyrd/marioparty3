@@ -112,7 +112,157 @@ extern Vec D_80110FA0_staff[];
 
 s32 func_8010601C_staff(void);
 u32 func_80106044_staff(u32 arg0);
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_80106E20_staff);
+typedef struct StaffMes {
+    /* 0x00 */ char unk00[0x20];
+    /* 0x20 */ s16 group[0x2C];
+} StaffMes; // sizeof 0x78
+
+extern s32 D_80110560_staff[];
+extern s16 D_80111530_staff;
+extern s16 D_80110530_staff;
+void func_8010609C_staff(s32 *);
+void func_8010B514_staff(s32, s32);
+void func_8010B794_staff(s16 type);
+void func_80107EB8_staff(void);
+void func_801095E4_staff(void);
+void func_8010BF84_staff(void);
+void func_80109264_staff(void);
+void func_80107508_staff(void);
+void func_8010D1E8_staff(void);
+void func_8010D998_staff(void);
+
+void func_80106E20_staff(void) {
+    StaffMes mes;
+    s16 flag[7];
+    s16 grp;
+    s16 t;
+    s32 i;
+
+    D_800CD280_main = 1;
+    func_8010609C_staff(D_80110560_staff);
+    func_8010B514_staff(0, 6);
+    func_8010B514_staff(1, 12);
+    flag[0] = 0;
+    omAddPrcObj(func_80107EB8_staff, 0x4200, 0x800, 0)->user_data = &flag[0];
+    flag[1] = 0;
+    omAddPrcObj(func_801095E4_staff, 0x4000, 0, 0)->user_data = &flag[1];
+    flag[2] = 0;
+    omAddPrcObj(func_8010BF84_staff, 0x4000, 0, 0)->user_data = &flag[2];
+    flag[3] = 0;
+    omAddPrcObj(func_80109264_staff, 0x4000, 0, 0)->user_data = &flag[3];
+    flag[4] = 0;
+    omAddPrcObj(func_80107508_staff, 0x1000, 0, 0)->user_data = &flag[4];
+    grp = mes.group[func_8003A308_main((char *)&mes, "MARIO PARTY 3 STAFF", 0, -1, -1)];
+    func_80054904_main(grp, 0, 160, 120);
+    for (i = 1; i < 20; i++) {
+        func_80055458_main(grp, i, 0);
+        HuSprAttrSet(grp, i, 0x8000);
+    }
+    WipeCreateIn(D_80111530_staff, 16);
+    while (WipeStatGet()) {
+        HuPrcVSleep();
+    }
+    HuAudSeqPlay(6);
+    flag[4] = 1;
+    for (t = 30; t != 0; t--) {
+        HuPrcVSleep();
+    }
+    for (i = 1; i < 20; i++) {
+        HuSprAttrReset(grp, i, 0x8000);
+    }
+    for (t = 0x40; t <= 0x100; t += 0x40) {
+        for (i = 1; i < 20; i++) {
+            func_80055458_main(grp, i, t);
+        }
+        HuPrcVSleep();
+    }
+    flag[4] = 2;
+    for (t = 180; t != 0; t--) {
+        HuPrcVSleep();
+    }
+    for (t = 0xF0; t >= 0; t -= 0x10) {
+        for (i = 1; i < 20; i++) {
+            func_80055458_main(grp, i, t);
+        }
+        HuPrcVSleep();
+    }
+    func_8003B128_main((char *)&mes);
+    flag[0] = 2;
+    HuPrcVSleep();
+    flag[3] = 1;
+    while (flag[3] >= 0) {
+        HuPrcVSleep();
+    }
+    flag[1] = 1;
+    flag[0] = 1;
+    for (t = 120; t != 0; t--) {
+        HuPrcVSleep();
+    }
+    flag[2] = 1;
+    while (flag[2] != 0) {
+        HuPrcVSleep();
+    }
+    flag[1] = 2;
+    HuAudFXPlay(0x229);
+    HuAudSeqFadeOut(240);
+    for (t = 75; t != 0; t--) {
+        HuPrcVSleep();
+    }
+    WipeColorSet(0, 0, 0);
+    WipeCreateOut(11, 4);
+    while (WipeStatGet()) {
+        HuPrcVSleep();
+    }
+    func_8010B794_staff(0);
+    func_8010B794_staff(1);
+    flag[1] = -1;
+    flag[0] = -1;
+    HuPrcSleep(2);
+    flag[5] = 1;
+    omAddPrcObj(func_8010D1E8_staff, 0x4000, 0x1800, 0)->user_data = &flag[5];
+    while (flag[5] != 0) {
+        HuPrcVSleep();
+    }
+    HuAudSeqPlay(0x4E);
+    WipeCreateIn(11, 4);
+    while (WipeStatGet()) {
+        HuPrcVSleep();
+    }
+    for (t = 180; t != 0; t--) {
+        HuPrcVSleep();
+    }
+    HuAudSeqFadeOut(0x4A);
+    WipeCreateOut(11, 0x18);
+    while (WipeStatGet()) {
+        HuPrcVSleep();
+    }
+    flag[5] = -1;
+    flag[6] = 1;
+    omAddPrcObj(func_8010D998_staff, 0x4000, 0x1000, 0)->user_data = &flag[6];
+    while (flag[6] != 0) {
+        HuPrcVSleep();
+    }
+    WipeCreateIn(11, 0x18);
+    while (WipeStatGet()) {
+        HuPrcVSleep();
+    }
+    flag[6] = 1;
+    HuAudFXPlay(0x22A);
+    while (flag[6] != 0) {
+        HuPrcVSleep();
+    }
+    while (1) {
+        if ((D_800D5558_main[0] & 0xD000) || (D_800D5558_main[1] & 0xD000) || (D_800D5558_main[2] & 0xD000) ||
+            (D_800D5558_main[3] & 0xD000)) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    D_80110530_staff = 1;
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 void func_8010DEE4_staff(UnkStaff_2 *arg0, f32 x, f32 y, f32 z);
 void func_8010DEF4_staff(UnkStaff_2 *arg0, f32 x, f32 y, f32 z);
