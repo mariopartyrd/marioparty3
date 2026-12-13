@@ -113,7 +113,36 @@ extern Vec D_80110FA0_staff[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
+extern s16 D_80111510_staff;
+extern s16 D_80111512_staff;
+extern s16 D_8011155C_staff;
+extern u16 D_80110530_staff;
+extern s16 D_80111530_staff;
+extern s16 D_8011154C_staff;
+void func_80105CB4_staff(omObjData *);
+
+void func_80105BD4_staff(omObjData *obj) {
+    if (D_80111512_staff == 0 && (D_800D5558_main[D_80111510_staff] & 0x1000)) {
+        D_8011155C_staff = 0;
+        D_80110530_staff = 1;
+    }
+    if (D_80110530_staff == 0) {
+        if (D_800D530C_main != 0) {
+            goto end;
+        }
+        return;
+    }
+    if (D_80110530_staff != 1) {
+        D_80110530_staff--;
+        return;
+    }
+end:
+    if (D_80111530_staff >= 0) {
+        WipeCreateOut(D_80111530_staff, D_8011154C_staff);
+    }
+    HuAudSeqFadeOut(15);
+    obj->func = func_80105CB4_staff;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105CB4_staff);
 
