@@ -1166,7 +1166,104 @@ s16 func_80112E08_msetup(s16 sel, s16 *btnPrev, MsCurWork *w) {
     return sel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80112F5C_msetup);
+typedef struct MsetupSel5 {
+    /* 0x00 */ u8 pad[4];
+    /* 0x04 */ u8 chr[4];
+    /* 0x08 */ u8 com[4];
+    /* 0x0C */ u8 unk0C[4];
+    /* 0x10 */ u8 first;
+    /* 0x11 */ u8 count;
+} MsetupSel5;
+extern MsetupSel5 D_8011AA30_msetupSel;
+void func_8010B968_msetup(u32, s8);
+
+s16 func_80112F5C_msetup(s16 mode, u16 max, s16 *btnPrev, MsCurWork *w) {
+    s16 order[4];
+    s16 c;
+    s16 cnt;
+    s16 i;
+    s16 last;
+    s16 sel;
+    s32 btn;
+    s32 msg;
+    s32 j;
+    s16 k;
+
+    c = D_8011AA30_msetupSel.first;
+    cnt = D_8011AA30_msetupSel.count;
+    for (i = 0; c < 4; i++, c++) {
+        order[i] = c;
+    }
+    i = 0;
+    last = -1;
+    w->time = 0;
+    sel = D_8011AA30_msetupSel.com[order[0]];
+    w->cursor = sel;
+    HuPrcVSleep();
+    HuPrcVSleep();
+    w->time = 4;
+    w->cmd = 1;
+    func_8010D684_msetup(D_8011A948_msetup, btnPrev);
+    while (TRUE) {
+        if (last != i) {
+            if (mode) {
+                func_8010B968_msetup(D_8011AA30_msetupSel.chr[order[i]] + 0x1C00, 0);
+                msg = 0x1518;
+            } else {
+                msg = 0x1517;
+            }
+            last = i;
+            func_8010B82C_msetup(msg);
+            sel = D_8011AA30_msetupSel.com[order[i]];
+        }
+        btn = func_8010D684_msetup(D_8011A948_msetup, btnPrev);
+        if (btn & 0x900) {
+            sel++;
+            if (sel >= (s16)max) {
+                sel = max - 1;
+            }
+        } else if (btn & 0x600) {
+            sel--;
+            if (sel < 0) {
+                sel = 0;
+            }
+        }
+        if (sel != w->cursor) {
+            HuAudFXPlay(1);
+            w->cursor = sel;
+        }
+        if (btn & 0x4000) {
+            HuAudFXPlay(4);
+            if (mode == 0 || --i < 0) {
+                sel = -1;
+                break;
+            }
+            D_8011A9F0_msetup[order[i]].unk02 = 6;
+        }
+        if (btn & 0x8000) {
+            HuAudFXPlay(2);
+            if (mode) {
+                k = order[i];
+                D_8011AA30_msetupSel.com[k] = sel;
+                D_8011A9F0_msetup[k].unk02 = 5;
+                i++;
+                if (i >= cnt) {
+                    break;
+                }
+            } else {
+                for (j = 0; j < cnt; j++) {
+                    k = order[j];
+                    D_8011AA30_msetupSel.com[k] = sel;
+                    D_8011A9F0_msetup[k].unk02 = 5;
+                }
+                break;
+            }
+        }
+        HuPrcVSleep();
+    }
+    w->cmd = 2;
+    return sel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801132C4_msetup);
 
