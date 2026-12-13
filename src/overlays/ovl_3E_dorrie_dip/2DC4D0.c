@@ -91,6 +91,8 @@ void func_80017D24_main(f32 (*)[4], f32, f32, f32);
 void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
 void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 
+extern f32 D_8010A244_dorrie_dip;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 void func_80105B44_dorrie_dip(f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f32 z) {
@@ -275,7 +277,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010872C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108800_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010898C_dorrie_dip);
+void func_8010898C_dorrie_dip(omObjData *obj) {
+    D_8010A22C_dorrie_dip = sindf(D_8010A244_dorrie_dip) * 10.0f - 10.0f;
+    D_8010A244_dorrie_dip += 5.0f;
+    if (D_8010A244_dorrie_dip >= 360.0f) {
+        D_8010A244_dorrie_dip -= 360.0f;
+    }
+    HmfModelData[obj->model[1]].pos.y = D_8010A22C_dorrie_dip;
+    HmfModelData[obj->model[3]].pos.y = D_8010A22C_dorrie_dip + 5.0f;
+}
 
 void func_80108A74_dorrie_dip(s16 model, char *name, s16 part, Vec *out) {
     f32 xform[4][4];
