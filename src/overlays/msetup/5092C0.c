@@ -1600,7 +1600,99 @@ s32 func_80113ED4_msetup(UnkStarLift *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801145D0_msetup);
+extern s32 D_80119EFC_msetup[];
+extern s32 D_80119F14_msetup[];
+
+s32 func_801145D0_msetup(UnkStarLift *arg0) {
+    Array2D sp20;
+    s32 *mainFSArray;
+    f32 var_f20;
+    void *temp_v0_4;
+    s16 backgroundEspriteSlot;
+    s16 var_s6;
+    s32 var_fp;
+    s32 *boardDescriptionId;
+    u8 curBoardIndex;
+    s16 temp;
+    s32 i;
+    f32 tempFloat;
+
+    boardDescriptionId = NULL;
+    mainFSArray = NULL;
+    curBoardIndex = D_8011AA45_msetup;
+    arg0->unk4 = 0;
+    var_fp = 70;
+    tempFloat = 1.0f;
+    switch (D_8011A938_msetup) {
+        case 2:
+            boardDescriptionId = D_80119EFC_msetup;
+            mainFSArray = D_80119E94_msetup;
+            tempFloat = 1.0f;
+            var_fp = 74;
+            break;
+        case 3:
+            boardDescriptionId = D_80119F14_msetup;
+            mainFSArray = D_80119EAC_msetup;
+            tempFloat = 1.0f;
+            var_fp = 74;
+            break;
+    }
+    func_8010B998_msetup();
+    func_8010E4BC_msetup(&sp20, 2, 0);
+    func_8010E4D8_msetup(sp20, 2);
+    temp = sp20[0][12];
+    HuAudFXPlay(0x2D9);
+    func_8010E8C8_msetup(&sp20, 2, 0xF, 720.0f, 565.0f, 0.1f, 1.0f, 1);
+    func_8001C258_main(sp20[1][12], 4, 4);
+    for (var_f20 = 0.0f; var_f20 < 180.0f; var_f20 += (180.0f / 7.0f)) {
+        Hu3DModelRotSet(temp, 0, var_f20, 0);
+        HuPrcVSleep();
+    }
+    Hu3DModelRotSet(temp, 0, 180.0f, 0);
+    for (var_f20 = 1.0f; var_f20 < 2.5f; var_f20 += (3.0f / 14.0f)) {
+        Hu3DModelScaleSet(temp, var_f20, var_f20, var_f20);
+        HuPrcVSleep();
+    }
+    Hu3DModelScaleSet(temp, 2.5f, 2.5f, 2.5f);
+    temp_v0_4 = DataReadTemp(mainFSArray[curBoardIndex]);
+    var_s6 = func_80055810_main(temp_v0_4);
+    DataCloseTemp(temp_v0_4);
+    backgroundEspriteSlot = InitEspriteSlot(var_s6, 0, 1);
+    func_8000BC48_main(backgroundEspriteSlot, 0x1000);
+    func_8000BCC8_main(backgroundEspriteSlot, 1);
+    func_8000BBD4_main(backgroundEspriteSlot, 0xA0, var_fp);
+    func_8000BE5C_main(backgroundEspriteSlot, tempFloat, tempFloat);
+    for (i = 0; i < 255; i += (255 / 7)) {
+        func_8000BBFC_main(backgroundEspriteSlot, i);
+        HuPrcVSleep();
+    }
+    func_8000BBFC_main(backgroundEspriteSlot, 0xFF);
+    func_8010B82C_msetup(boardDescriptionId[curBoardIndex]);
+    func_8010B858_msetup();
+    for (i = 255; i > 0; i -= (255 / 7)) {
+        func_8000BBFC_main(backgroundEspriteSlot, i);
+        HuPrcVSleep();
+    }
+    for (var_f20 = 2.5f; var_f20 > 1.0f; var_f20 += -(3.0f / 14.0f)) {
+        Hu3DModelScaleSet(temp, var_f20, var_f20, var_f20);
+        HuPrcVSleep();
+    }
+    Hu3DModelScaleSet(temp, 1.0f, 1.0f, 1.0f);
+    for (var_f20 = 180.0f; var_f20 < 360.0f; var_f20 += (180.0f / 7.0f)) {
+        Hu3DModelRotSet(temp, 0, var_f20, 0);
+        HuPrcVSleep();
+    }
+    Hu3DModelRotSet(temp, 0, 0.0f, 0);
+    func_8001C258_main(sp20[1][12], 4, 0);
+    HuAudFXPlay(0x2DA);
+    func_8010E8C8_msetup(&sp20, 2, 7, 360.0f, 400.0f, 1.0f, 0.1f, 1);
+    for (i = 0; i < 2; i++) {
+        func_8001ACDC_main(sp20[i][12]);
+    }
+    func_8000C184_main(backgroundEspriteSlot);
+    HuSprKill(var_s6);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80114AA0_msetup);
 
