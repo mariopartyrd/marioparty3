@@ -30,6 +30,12 @@ extern Vec D_8010C788_end_of_the_line[];
 
 extern Vec D_8010C7B8_end_of_the_line[];
 
+typedef struct EotlWork5C {
+    char pad[0x58];
+    f32 angle;
+    s16 state;
+} EotlWork5C;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80105E0C_end_of_the_line);
@@ -62,7 +68,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010A434_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010A708_end_of_the_line);
+void func_8010A708_end_of_the_line(omObjData *obj) {
+    EotlWork5C *work = obj->data;
+
+    work->angle -= 5.0f;
+    if (work->angle < 65.0f) {
+        work->angle = 65.0f;
+        func_8001C624_main(obj->model[2], HmfModelData[obj->motion[0]].unk02, 0, 6, 2);
+        work->state = 9;
+        obj->func = NULL;
+    }
+    Hu3DModelRotSet(obj->model[2], 0.0f, work->angle, 0.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010A7D0_end_of_the_line);
 
