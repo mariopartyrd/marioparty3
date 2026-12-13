@@ -43,6 +43,17 @@ extern s16 D_8010AACA_chip_shot_challenge;
 extern s16 D_8010AACE_chip_shot_challenge;
 extern s16 D_8010AAD2_chip_shot_challenge;
 
+typedef struct Vec4f {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+} Vec4f;
+typedef struct ChipShotWork4C {
+    /* 0x00 */ char unk00[0x48];
+    /* 0x48 */ f32 unk48;
+} ChipShotWork4C;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801059A0_chip_shot_challenge);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80105DE0_chip_shot_challenge);
@@ -180,7 +191,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801094D8_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80109AD0_chip_shot_challenge);
+void func_80109AD0_chip_shot_challenge(omObjData *obj, f32 x, f32 y, f32 z) {
+    f32 new_var2;
+    Vec4f sp10;
+    ChipShotWork4C *new_var;
+    if (x) {
+        new_var = (ChipShotWork4C *)obj->data;
+        sp10.x = x;
+        sp10.y = y;
+        sp10.z = z;
+        new_var2 = new_var->unk48;
+        sp10.w = new_var2;
+        func_80109B24_chip_shot_challenge();
+        func_80109DE0_chip_shot_challenge(obj, &sp10);
+    } else {
+        new_var = (ChipShotWork4C *)obj->data;
+        sp10.x = x;
+        sp10.y = y;
+        sp10.z = z;
+        new_var2 = new_var->unk48;
+        sp10.w = new_var2;
+        func_80109B24_chip_shot_challenge();
+        func_80109DE0_chip_shot_challenge(obj, &sp10);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80109B24_chip_shot_challenge);
 
