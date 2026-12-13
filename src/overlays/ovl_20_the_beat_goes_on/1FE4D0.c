@@ -283,4 +283,21 @@ void func_8010C14C_the_beat_goes_on(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010C1A4_the_beat_goes_on);
+Vec *func_8010C1A4_the_beat_goes_on(Vec *out, Vec *a, Vec *b) {
+    Vec d;
+    f32 len;
+
+    d.x = b->x - a->x;
+    d.y = b->y - a->y;
+    d.z = b->z - a->z;
+    len = HuSqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+    if (len == 0.0f) {
+        d.x = d.y = d.z = 0.0f;
+    } else {
+        d.x /= len;
+        d.y /= len;
+        d.z /= len;
+    }
+    *out = d;
+    return out;
+}
