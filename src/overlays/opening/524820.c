@@ -10,7 +10,15 @@ void opContErrorCreate(void);
 extern Vec D_80114BB8_opening;
 extern Vec D_80114BC4_opening;
 extern RectF D_80114BD0_opening;
-extern s32 D_80117338_opening;
+typedef struct {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+} OpUnkTask;
+
+extern OpUnkTask D_80117338_opening;
 extern s32 D_80114EA4_opening;
 extern s16 D_801155B0_opening[];
 extern s32 D_80114BE0_opening;
@@ -694,14 +702,22 @@ void opDemoEventKill(void) {
 }
 
 void func_80110B90_opening(void) {
-    D_80117338_opening = 0;
+    D_80117338_opening.obj = NULL;
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110B9C_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110C04_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110D8C_opening);
+void func_80110C04_opening(omObjData *obj);
+
+void func_80110D8C_opening(s32 arg0, s32 arg1) {
+    D_80117338_opening.unk08 = 0;
+    D_80117338_opening.unk0C = arg0;
+    D_80117338_opening.unk04 = arg1;
+    D_80117338_opening.unk10 = 1;
+    D_80117338_opening.obj = omAddObj(6, 0, 0, -1, func_80110C04_opening);
+}
 
 void opDemoCharCreate(s32 index, s32 dataNum, f32 x, f32 y, f32 z) {
     opModelCreate(index, dataNum, 0x6A9);
