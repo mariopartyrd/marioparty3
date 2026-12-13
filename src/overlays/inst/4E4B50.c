@@ -22,7 +22,7 @@ typedef struct InstSpriteTable {
     /* 0x5C */ f32 y;
 } InstSpriteTable;
 extern InstSpriteTable D_8010DCE0_inst;
-extern void (*D_8010DCA4_inst)(void);
+extern void (*D_8010DCA4_inst)();
 void func_8010BE78_inst(void);
 extern InstSpriteTable D_8010DD58_inst;
 u16 func_8010C8E0_inst(s32);
@@ -38,7 +38,104 @@ typedef struct InstModelGroup {
 extern s8 D_8010D40A_inst;
 extern InstModelGroup D_8010D4C0_inst[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E4B50", func_8010B990_inst);
+typedef struct InstPageInfo {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 mes;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 endMes;
+} InstPageInfo;
+
+typedef struct InstWindowObj {
+    /* 0x00 */ char unk00[0x29];
+    /* 0x29 */ u8 unk29;
+} InstWindowObj;
+
+extern omObjData *D_8010DCA0_inst;
+extern InstPageInfo *D_8010DCD0_inst;
+extern InstPageInfo D_800A6D40_main[];
+extern u16 D_8010DCC0_inst[2];
+extern u16 D_8010DCC4_inst[3];
+extern s32 D_8010DAF8_inst[];
+extern u16 D_800CC698_main;
+extern s32 D_8010DCCC_inst;
+extern s8 D_8010D411_inst;
+extern s8 D_8010D40B_inst;
+extern s8 D_8010DCD4_inst;
+void func_8010CDE4_inst(s32 mes, s16 x, s16 y);
+void func_8010CF14_inst(void);
+void func_8010CFF4_inst(void);
+void func_8010CC14_inst(void);
+void func_8010C8B4_inst(void);
+void func_8010BE28_inst(void);
+InstWindowObj *func_8005BA28_main(s16 window);
+void func_8000BD94_main(u16, u16, u16);
+
+void func_8010B990_inst(void) {
+    omObjData *obj;
+    s32 digits[3];
+    s32 coins;
+    s32 sprite;
+    s32 i;
+
+    obj = omAddObj(0x14, 5, 0, -1, NULL);
+    D_8010DCA0_inst = obj;
+    D_8010DCD0_inst = &D_800A6D40_main[D_8010D40B_inst];
+    D_8010DCC0_inst[0] = InitEspriteSlot(func_8000B838_main(0x170008), 0, 1);
+    func_8000BC48_main(D_8010DCC0_inst[0], 0x1000);
+    func_8000BBFC_main(D_8010DCC0_inst[0], 0xFF);
+    func_8000BBD4_main(D_8010DCC0_inst[0], 0xA0, -0x64);
+    func_8010CDE4_inst(D_8010D40B_inst + 0x4700, 0xA0, -0x64);
+    func_8010CF14_inst();
+    func_8010CFF4_inst();
+    if (D_8010D40A_inst == 3) {
+        D_8010DCC0_inst[1] = InitEspriteSlot(func_8000B838_main(0x17000E), 0, 1);
+        func_8000BC48_main(D_8010DCC0_inst[1], 0x1000);
+        func_8000BBFC_main(D_8010DCC0_inst[1], 0xFF);
+        func_8000BBD4_main(D_8010DCC0_inst[1], 0xA0, -0x4E);
+        coins = D_800CC698_main;
+        sprite = func_8000B838_main(0x1300CF);
+        if (coins > 999) {
+            coins = 999;
+        } else if (coins < 0) {
+            coins = 0;
+        }
+        digits[0] = coins / 100 % 10;
+        digits[1] = coins / 10 % 10;
+        digits[2] = coins % 10;
+        for (i = 0; i < 3; i++) {
+            D_8010DCC4_inst[i] = InitEspriteSlot(sprite, 0, 0);
+            func_8000BBD4_main(D_8010DCC4_inst[i], D_8010DAF8_inst[i], -0x4E);
+            func_8000BD94_main(D_8010DCC4_inst[i], digits[i], 0);
+        }
+    }
+    D_8010DCA8_inst.window = func_80060880_main(0x48, 0xBC, 7);
+    func_8005C060_main(D_8010DCA8_inst.window, 2, 0, 0xFF, 0xFF);
+    func_8005C060_main(D_8010DCA8_inst.window, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(D_8010DCA8_inst.window, 6, 0xFF, 0xFF, 0x40);
+    func_8005BA28_main(D_8010DCA8_inst.window)->unk29 = 1;
+    func_8010CC14_inst();
+    D_8010DCA8_inst.hidden[0] = func_8005B7B8_main(D_8010DCA8_inst.window, 0x17000B, 0x3C, -0x21, 0);
+    D_8010DCA8_inst.hidden[1] = func_8005B7B8_main(D_8010DCA8_inst.window, 0x170009, 0x94, -0x21, 0);
+    D_8010DCA8_inst.hidden[2] = func_8005B7B8_main(D_8010DCA8_inst.window, 0x17000A, 0xC8, -0x21, 0);
+    D_8010DCA8_inst.shown[0] = func_8005B7B8_main(D_8010DCA8_inst.window, 0x17000D, 0x3C, -0x21, 0);
+    D_8010DCA8_inst.shown[1] = func_8005B7B8_main(D_8010DCA8_inst.window, 0x17000F, 0xC8, -0x21, 0);
+    D_8010DCA8_inst.choice = func_8005B7B8_main(D_8010DCA8_inst.window, 0x17000C, 0x26, -0x21, 0);
+    D_8010DCD4_inst = 0;
+    D_8010DCCC_inst = D_8010DCD0_inst->mes;
+    if (D_8010D40A_inst == 4 && D_8010D411_inst != 2) {
+        D_8010DCCC_inst++;
+    }
+    func_8005B43C_main(D_8010DCA8_inst.window, D_8010DCCC_inst, -1, -1);
+    omPrcSetDestructor(NULL, func_8010C8B4_inst);
+    D_8010DCA4_inst = func_8010BE28_inst;
+    while (TRUE) {
+        D_8010DCA4_inst(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010BE28_inst(void) {
     if (D_8010D408_inst == 1) {
@@ -65,16 +162,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB1C_inst);
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB24_inst);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB30_inst);
-
-typedef struct InstPageInfo {
-    /* 0x00 */ char unk00[8];
-    /* 0x08 */ s16 mes;
-    /* 0x0A */ s16 unk0A;
-    /* 0x0C */ s16 unk0C;
-    /* 0x0E */ s16 unk0E;
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ s16 endMes;
-} InstPageInfo;
 
 extern InstPageInfo *D_8010DCD0_inst;
 extern s32 D_8010DCCC_inst;
