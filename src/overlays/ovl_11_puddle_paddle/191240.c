@@ -130,7 +130,9 @@ typedef struct PuddleWork44 {
     /* 0x04 */ f32 timer;
     /* 0x08 */ char unk08[0x30];
     /* 0x38 */ void *unk38;
-    /* 0x3C */ char unk3C[8];
+    /* 0x3C */ char unk3C[4];
+    /* 0x40 */ s16 unk40;
+    /* 0x42 */ char unk42[2];
 } PuddleWork44; // sizeof 0x44
 
 extern PuddleWork44 *D_80111658_puddle_paddle;
@@ -529,7 +531,71 @@ void func_80107DB0_puddle_paddle(omObjData *obj, PuddleExitWork *work) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107E1C_puddle_paddle);
+typedef struct PuddleObjModelRef {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 *model;
+} PuddleObjModelRef;
+
+typedef struct PuddleTurnWork {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s8 turning;
+    /* 0x0D */ char unk0D[0xF];
+    /* 0x1C */ s16 done;
+    /* 0x1E */ char unk1E[0xE];
+    /* 0x2C */ f32 target;
+} PuddleTurnWork;
+
+void func_80110BBC_puddle_paddle(f32 *a, f32 *b);
+
+void func_80107E1C_puddle_paddle(PuddleObjModelRef *ref, PuddleTurnWork *work) {
+    HmfModel *model = &HmfModelData[ref->model[0]];
+    f32 cur;
+    f32 target;
+
+    if (D_80111658_puddle_paddle->state & 1) {
+        return;
+    }
+    if (D_80111658_puddle_paddle->unk40 != 0) {
+        return;
+    }
+    if (D_80111658_puddle_paddle->state & 4) {
+        if (work->done != 0) {
+            return;
+        }
+        cur = model->rot.y;
+        target = 0.0f;
+        func_80110BBC_puddle_paddle(&cur, &target);
+        if (model->rot.y >= 360.0f) {
+            model->rot.y -= 360.0f;
+        } else if (model->rot.y < 0.0f) {
+            model->rot.y += 360.0f;
+        }
+        if ((model->rot.y > 0.0f) ? (model->rot.y <= 2.0f) : (-model->rot.y <= 2.0f)) {
+            work->done = 1;
+        }
+        if (cur - target > 0.0f) {
+            model->rot.y -= 2.0f;
+        } else if (cur - target < 0.0f) {
+            model->rot.y += 2.0f;
+        }
+    } else {
+        if (work->turning == 0) {
+            work->turning = 1;
+            work->target = rand16() % 361;
+        }
+        cur = model->rot.y;
+        target = work->target;
+        func_80110BBC_puddle_paddle(&cur, &target);
+        if ((model->rot.y - work->target > 0.0f) ? (model->rot.y - work->target < 5.0f) : (-(model->rot.y - work->target) < 5.0f)) {
+            work->turning = 0;
+        }
+        if (cur - target > 0.0f) {
+            model->rot.y -= 1.0f;
+        } else if (cur - target < 0.0f) {
+            model->rot.y += 1.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80108178_puddle_paddle);
 
