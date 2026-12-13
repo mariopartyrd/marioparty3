@@ -27,6 +27,15 @@ extern f32 D_801097E0_dizzy_dinghies;
 
 extern s32 D_801097D4_dizzy_dinghies;
 
+typedef struct DinghyHist {
+    f32 x;
+    f32 y;
+    f32 z;
+} DinghyHist;
+extern Vec D_80109788_dizzy_dinghies;
+extern s32 D_80109E30_dizzy_dinghies;
+extern DinghyHist D_8010A028_dizzy_dinghies[20];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801059A0_dizzy_dinghies);
 
 void func_80105CAC_dizzy_dinghies(void) {
@@ -106,7 +115,22 @@ s32 func_80108488_dizzy_dinghies(s32 unused, s16 value) {
     return sum / 20;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108514_dizzy_dinghies);
+void func_80108514_dizzy_dinghies(s32 arg0, s32 arg1, Vec *out) {
+    s32 i;
+
+    out->x = out->y = out->z = 0.0f;
+    D_8010A028_dizzy_dinghies[D_80109E30_dizzy_dinghies].x = D_80109788_dizzy_dinghies.x;
+    D_8010A028_dizzy_dinghies[D_80109E30_dizzy_dinghies].z = D_80109788_dizzy_dinghies.z;
+    if (++D_80109E30_dizzy_dinghies >= 20) {
+        D_80109E30_dizzy_dinghies = 0;
+    }
+    for (i = 0; i < 20; i++) {
+        out->x += D_8010A028_dizzy_dinghies[i].x;
+        out->z += D_8010A028_dizzy_dinghies[i].z;
+    }
+    out->x /= 20.0f;
+    out->z /= 20.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801085F4_dizzy_dinghies);
 
