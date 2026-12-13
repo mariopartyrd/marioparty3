@@ -1,6 +1,14 @@
 #include "common.h"
 
-extern omObjData *D_80115298_mstory5;
+typedef struct MsObjSlot5 {
+    omObjData *obj;
+    void (*func)();
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+} MsObjSlot5;
+extern MsObjSlot5 D_80115298_mstory5[];
 
 extern s16 D_801154D8_mstory5;
 void func_80110208_mstory5(void);
@@ -1988,7 +1996,7 @@ void func_8010CBE0_mstory5(void) {
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010CBE8_mstory5);
 
 void func_8010CFE4_mstory5(void) {
-    omObjData *obj = D_80115298_mstory5;
+    omObjData *obj = D_80115298_mstory5[0].obj;
     s16 m[2];
 
     m[0] = obj->model[1];
@@ -2013,7 +2021,7 @@ void func_8010D214_mstory5(void) {
 }
 
 void func_8010D230_mstory5(void) {
-    omObjData *obj = D_80115298_mstory5;
+    omObjData *obj = D_80115298_mstory5[0].obj;
     s16 m[2];
 
     m[0] = obj->model[1];
@@ -2041,7 +2049,7 @@ void func_8010D47C_mstory5(void) {
 }
 
 void func_8010D484_mstory5(omObjData *obj) {
-    omObjData *o = D_80115298_mstory5;
+    omObjData *o = D_80115298_mstory5[0].obj;
     s16 model = o->model[1];
     Vec pos;
 
@@ -2071,7 +2079,6 @@ void func_8010DADC_mstory5(omObjData *obj) {
 }
 
 extern s32 D_80114774_mstory5;
-extern omObjData *D_80115298_mstory5;
 
 void func_8010DB30_mstory5(void) {
     f32 angle = 0.0f;
@@ -2081,7 +2088,7 @@ void func_8010DB30_mstory5(void) {
     f32 y;
 
     if (D_80114774_mstory5 != 0) {
-        obj = D_80115298_mstory5;
+        obj = D_80115298_mstory5[0].obj;
         pos.y = HmfModelData[obj->model[1]].pos.y;
         while (TRUE) {
             model = (u16)obj->model[1];
@@ -2148,7 +2155,54 @@ void func_8010DC78_mstory5(void) {
 void func_8010DE7C_mstory5(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010DE84_mstory5);
+extern Vec D_80114778_mstory5[];
+extern Vec D_801147A8_mstory5[];
+void func_8010DE84_mstory5(omObjData *obj) {
+    Vec pos;
+    SplinePath *path[2];
+    f32 t;
+    f32 rot;
+    omObjData *bank;
+    s32 i;
+
+    path[0] = (SplinePath *)func_80107850_mstory5(D_80114778_mstory5, 0);
+    path[1] = (SplinePath *)func_80107850_mstory5(D_801147A8_mstory5, 0);
+    func_8001C258_main(obj->model[1], 4, 0);
+    func_8001C258_main(D_80115366_mstory5, 4, 0);
+    func_800138EC_main(D_80115366_mstory5, 1, 1);
+    HuAudFXPlay(0x215);
+    for (i = 0; i < 50; i++) {
+        t = i * 0.02f;
+        func_80107B54_mstory5(path[0], t * t, &pos);
+        Hu3DModelPosSet(obj->model[1], pos.x, pos.y, pos.z);
+        func_8000CFA4_main(D_80115366_mstory5, pos.x, pos.y - 40.0f, pos.z);
+        HuPrcVSleep();
+    }
+    HuPrcSleep(40);
+    bank = D_80115298_mstory5[0].obj;
+    func_8001C624_main(bank->model[1], HmfModelData[bank->motion[3]].unk02, 0, 10, 0);
+    HuPrcSleep(20);
+    D_80115298_mstory5[1].unk8 |= 2;
+    HuAudFXPlay(0x218);
+    func_8001C624_main(bank->model[1], HmfModelData[bank->motion[0]].unk02, 0, 10, 2);
+    rot = 0.0f;
+    for (i = 0; i < 120; i++) {
+        t = i * (1.0f / 120.0f);
+        func_80107B54_mstory5(path[1], t * t, &pos);
+        rot -= 24.0f;
+        Hu3DModelPosSet(obj->model[1], pos.x, pos.y, pos.z);
+        Hu3DModelRotSet(obj->model[1], 0.0f, rot, 0.0f);
+        func_8000CFA4_main(D_80115366_mstory5, pos.x, pos.y - 40.0f, pos.z);
+        HuPrcVSleep();
+    }
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_800138EC_main(D_80115366_mstory5, 1, 0);
+    HuAudFXPlay(0x21A);
+    func_801083FC_mstory5((UnkBufferHeader *)path[0]);
+    func_801083FC_mstory5((UnkBufferHeader *)path[1]);
+    D_801152B0_mstory5.unk8 = 1;
+    D_801152B0_mstory5.func = func_801085D8_mstory5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010E1A0_mstory5);
 
