@@ -742,7 +742,32 @@ void func_80114614_mgmode(s16 i) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801146D8_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114804_mgmode);
+void func_80116AA8_mgmode(s32, s16, s32);
+
+void func_80114804_mgmode(s16 a, s16 b, s16 c) {
+    s16 i;
+
+    if (c >= 10000) {
+        c = 9999;
+    }
+    func_80115CDC_mgmode(D_801194C0_mgmode, 3, a, 3);
+    for (i = 0; i < 3; i++) {
+        func_80116968_mgmode(D_801194C0_mgmode, (s16)(i + 3), (s16)(i * 16 + 104), 70);
+    }
+    func_80115CDC_mgmode(D_801194C0_mgmode, 8, b, 2);
+    for (i = 0; i < 2; i++) {
+        func_80116968_mgmode(D_801194C0_mgmode, (s16)(i + 8), (s16)(i * 16 + 168), 70);
+    }
+    func_80115CDC_mgmode(D_801194C0_mgmode, 11, c, 4);
+    for (i = 0; i < 4; i++) {
+        func_80116968_mgmode(D_801194C0_mgmode, (s16)(i + 11), (s16)(i * 16 + 216), 70);
+    }
+    func_801169A0_mgmode(D_801194C0_mgmode, 7);
+    func_80116968_mgmode(D_801194C0_mgmode, 7, 152, 70);
+    func_801169A0_mgmode(D_801194C0_mgmode, 10);
+    func_80116AA8_mgmode(D_801194C0_mgmode, 10, 3);
+    func_80116968_mgmode(D_801194C0_mgmode, 10, 200, 70);
+}
 
 typedef struct MgModeTblEntry {
     s32 unk_00;
