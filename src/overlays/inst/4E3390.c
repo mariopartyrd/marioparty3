@@ -160,7 +160,39 @@ void func_8010C8D0_inst(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010C8E0_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010CA74_inst);
+extern s8 D_8010D400_inst[7];
+extern s8 D_8010D40A_inst;
+
+u16 func_8010CA74_inst(u16 arg0, s16 arg1) {
+    u8 found = 0;
+    u16 ret = 0;
+    s8 i = 0;
+
+    switch (D_8010D40A_inst) {
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            found = GwPlayer[D_8010D400_inst[0]].stat & 1;
+            break;
+        case 4:
+            if ((GwPlayer[D_8010D400_inst[0]].stat & 1) && (GwPlayer[D_8010D400_inst[1]].stat & 1)) {
+                found = 1;
+            }
+            break;
+    }
+    for (i = 0; i < 4; i++) {
+        if (!(GwPlayer[i].stat & 1)) {
+            break;
+        }
+    }
+    if ((i < 4) & !found) {
+        ret = func_8010C8E0_inst(arg0);
+    } else if (arg1 == 0) {
+        ret = 1;
+    }
+    return ret;
+}
 
 void func_8010CBB8_inst(u8 arg0) {
     TextWindow *window = &D_800CC69C_main[D_8010DCA8_inst.window];
