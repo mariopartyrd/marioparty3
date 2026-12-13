@@ -335,7 +335,45 @@ void func_8010D59C_mstory3(UnkBufferHeader *arg0) {
     HuMemFree(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010D5CC_mstory3);
+extern s16 D_80115DB0_mstory3;
+extern s16 D_80115D8C_mstory3;
+void func_80105F54_mstory3(void);
+void func_8010F660_mstory3();
+void func_80110CB4_mstory3();
+void func_801110B4_mstory3();
+void func_80111764_mstory3();
+void func_801122C4_mstory3();
+void func_80112B88_mstory3();
+void func_801134E0_mstory3();
+void func_80113968_mstory3();
+void func_80113BB0_mstory3();
+void func_80114B00_mstory3();
+void func_8010D97C_mstory3();
+void func_8011249C_mstory3();
+void func_801149D0_mstory3();
+void func_8010D77C_mstory3();
+
+void func_8010D5CC_mstory3(void) {
+    D_80115DB0_mstory3 = GwStory.unk1;
+    func_80105F54_mstory3();
+    D_80115D8C_mstory3 = func_8000B108_main(9, 0x2B9);
+    omAddPrcObj(func_8010F660_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80110CB4_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_801110B4_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80111764_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_801122C4_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80112B88_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_801134E0_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80113968_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80113BB0_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_80114B00_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010D97C_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8011249C_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_801149D0_mstory3, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010D77C_mstory3, 0x1001, 0x800, 0);
+    HuPrcVSleep();
+    func_8001C258_main(D_80115D8C_mstory3, 4, 4);
+}
 
 void func_8010D774_mstory3(void) {
 }
