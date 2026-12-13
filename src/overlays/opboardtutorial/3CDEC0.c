@@ -198,7 +198,100 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80106254_op
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801062E8_opboardtutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801063A4_opboardtutorial);
+extern GW_PLAYER *D_80107788_opboardtutorial[4];
+extern Object *D_80107798_opboardtutorial;
+extern u32 *D_80107720_opboardtutorial[];
+extern Vec D_80107600_opboardtutorial[4];
+extern Vec D_801075D0_opboardtutorial;
+void MBPlayerModelCreate(s16 playerNo, u32 *arg1, s32 arg2);
+Object *MBModelFileCreate(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u32 *arg4);
+void MBModelTempAllocFree(Object *arg0);
+void MBModelDispOff(Object *arg0);
+void MBModelKill(Object *arg0);
+void MBBackTPLvlSet(u8 arg0);
+void func_800138EC_main(s16, s32, s32);
+void func_801062E8_opboardtutorial(omObjData *obj);
+
+void func_801063A4_opboardtutorial(void) {
+    Object *ring;
+    omObjData *obj;
+    s16 cam;
+    s32 i;
+    f32 s;
+    f32 scale;
+
+    for (i = 0; i < 4; i++) {
+        D_80107788_opboardtutorial[i] = MBPlayerGet(i);
+        MBPlayerModelCreate(i, D_80107720_opboardtutorial[GwPlayer[i].chr], 2);
+        HuVecCopy3F(&D_80107788_opboardtutorial[i]->player_obj->coords, &D_80107600_opboardtutorial[i]);
+        MBModelTempAllocFree(D_80107788_opboardtutorial[i]->player_obj);
+        D_80107788_opboardtutorial[i]->stat |= 4;
+    }
+    D_80107798_opboardtutorial = MBModelFileCreate(0x1301FE, -1, 1.0f, 0.0f, NULL);
+    ring = MBModelFileCreate(0x1301FD, -1, 1.0f, 0.0f, NULL);
+    HuVecCopy3F(&D_80107798_opboardtutorial->coords, &D_801075D0_opboardtutorial);
+    HuVecCopy3F(&ring->coords, &D_801075D0_opboardtutorial);
+    ring->coords.y = 0.0f;
+    HuVecCopyXYZ(&ring->scale, ring->coords.y, ring->coords.y, ring->coords.y);
+    cam = func_8000CED8_main(0xB0004, 0x6A9);
+    func_8000CD00_main(cam, 2.0f, 20.0f, 1.0f);
+    func_8000D018_main(cam, 40.0f);
+    func_800138EC_main(cam, 1, 0);
+    MBBackTPLvlSet(0x80);
+    WipeCreateIn(2, 0x10);
+    HuPrcSleep(17);
+    for (i = 0x80; i < 0x100; i += 8) {
+        MBBackTPLvlSet(i);
+        HuPrcVSleep();
+    }
+    MBBackTPLvlSet(0xFF);
+    HuAudFXPlay(0x2ED);
+    while (D_80107798_opboardtutorial->coords.y >= 10.0f) {
+        D_80107798_opboardtutorial->coords.y -= 3.0f;
+        for (i = 0; i < 4; i++) {
+            D_80107788_opboardtutorial[i]->player_obj->coords.y -= 3.0f;
+        }
+        s = 1.0f - D_80107798_opboardtutorial->coords.y / 250.0f;
+        HuVecCopyXYZ(&ring->scale, s, s, s);
+        HuPrcVSleep();
+    }
+    obj = omAddObj(0x1000, 0, 0, -1, func_801062E8_opboardtutorial);
+    obj->rot.x = 180.0f;
+    obj->rot.y = 5.0f;
+    obj->rot.z = D_80107798_opboardtutorial->coords.y;
+    HuPrcSleep(30);
+    func_8000CFA4_main(cam, D_80107798_opboardtutorial->coords.x, D_80107798_opboardtutorial->coords.y + 40.0f, D_80107798_opboardtutorial->coords.z);
+    func_800138EC_main(cam, 0, 1);
+    HuAudFXPlay(0x2E4);
+    HuPrcSleep(30);
+    for (scale = 1.0f; scale >= 0.0f; scale -= 0.1f) {
+        for (i = 0; i < 4; i++) {
+            HuVecCopyXYZ(&D_80107788_opboardtutorial[i]->player_obj->scale, scale, 1.0f, scale);
+        }
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 4; i++) {
+        MBModelDispOff(D_80107788_opboardtutorial[i]->player_obj);
+    }
+    func_800138EC_main(cam, 1, 0);
+    HuPrcSleep(20);
+    for (i = 0, scale = 1.0f; scale < 10.0f; i++) {
+        HuVecCopyXYZ(&D_80107798_opboardtutorial->scale, scale, scale, scale);
+        HuPrcVSleep();
+        if (i == 5) {
+            WipeColorSet(0xFF, 0xFF, 0xFF);
+            WipeCreateOut(0xB, 0x10);
+        }
+        scale += 0.5f;
+    }
+    while (WipeStatGet()) {
+        HuPrcVSleep();
+    }
+    func_8000D044_main(cam);
+    MBModelKill(D_80107798_opboardtutorial);
+    MBModelKill(ring);
+    omDelObj(obj);
+}
 
 typedef struct OpBoardTutWork {
     /* 0x00 */ char unk00[0x34];
