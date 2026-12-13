@@ -182,7 +182,15 @@ void func_80107A58_duelresult(void) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107AF4_duelresult);
+void func_80107AF4_duelresult(omObjData *obj) {
+    f32 scale = sinf(obj->rot.x * 0.017453292519943295) * 0.2f + 0.5;
+
+    HuVecCopyXYZ((Vec *)(D_8010D914_duelresult[obj->work[0]] + 0x24), scale, scale, scale);
+    obj->rot.x += 30.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107BC0_duelresult);
 
