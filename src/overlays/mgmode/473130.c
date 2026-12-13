@@ -826,6 +826,13 @@ void func_80111ED8_mgmode(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80111F9C_mgmode);
+void func_80111F9C_mgmode(void) {
+    s16 i;
+
+    for (i = 0; i < 6; i++) {
+        func_80116A48_mgmode(D_8011B450_mgmode, (s16)(((u16 *)&omobjlast)[4] + 1), 0.7f, (1.0f - i / 5.0f) * 0.7f);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80112060_mgmode);
