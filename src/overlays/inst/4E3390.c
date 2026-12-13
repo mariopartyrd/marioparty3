@@ -2,7 +2,13 @@
 extern s8 D_8010D550_inst;
 extern s8 D_8010D551_inst;
 extern s8 D_8010D5B0_inst;
-extern s16 D_8010DCA8_inst;
+typedef struct {
+    /* 0x00 */ s16 window;
+    /* 0x02 */ char pad02[0xA];
+    /* 0x0C */ s16 choice;
+} InstWindowInfo;
+
+extern InstWindowInfo D_8010DCA8_inst;
 extern s8 D_8010D408_inst;
 extern s32 D_8010D440_inst;
 extern void (*D_8010DC94_inst)(void);
@@ -135,13 +141,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010C5C4_inst);
 void func_8010C848_inst(void) {
     if (D_8010D408_inst == 0) {
         HuAudFXPlay(0x11D);
-        func_80060C14_main(D_8010DCA8_inst, 0);
+        func_80060C14_main(D_8010DCA8_inst.window, 0);
         D_8010D440_inst = 1;
     }
 }
 
 void func_8010C890_inst(void) {
-    func_80060EA8_main(D_8010DCA8_inst, 1);
+    func_80060EA8_main(D_8010DCA8_inst.window, 1);
 }
 
 void func_8010C8B4_inst(void) {
@@ -156,7 +162,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010C8E0_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010CA74_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010CBB8_inst);
+void func_8010CBB8_inst(u8 arg0) {
+    TextWindow *window = &D_800CC69C_main[D_8010DCA8_inst.window];
+
+    func_80055024_main(window->unk_6C, D_8010DCA8_inst.choice, window->unk_6E[D_8010DCA8_inst.choice], arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010CC14_inst);
 
