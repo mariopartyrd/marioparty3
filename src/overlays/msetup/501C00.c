@@ -516,7 +516,65 @@ void func_801068F4_msetup(MsetupCamKey *keys, f32 speed, void (*cb)(s16, s16, s1
     D_800CB99C_main = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106DF8_msetup);
+typedef struct MsetupSel {
+    /* 0x00 */ u8 pad[4];
+    /* 0x04 */ u8 chr[4];
+    /* 0x08 */ u8 unk08[4];
+    /* 0x0C */ u8 unk0C[4];
+    /* 0x10 */ u8 unk10;
+    /* 0x11 */ u8 unk11;
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 unk13;
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ u8 unk16;
+    /* 0x17 */ u8 unk17;
+} MsetupSel;
+extern MsetupSel D_8011AA30_msetupSel;
+
+void func_80106DF8_msetup(void) {
+    s16 i;
+    s16 j;
+    s16 k;
+    s16 n;
+
+    for (i = 0; i < 4; i++) {
+        D_8011AA30_msetupSel.pad[i] = 0xFF;
+        D_8011AA30_msetupSel.chr[i] = i;
+        D_8011AA30_msetupSel.unk08[i] = 0xFF;
+        D_8011AA30_msetupSel.unk0C[i] = 0;
+    }
+    for (i = 0, n = 0; i < 4; i++) {
+        if (CheckControllerRead(i)) {
+            D_8011AA30_msetupSel.pad[n] = i;
+            n++;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (D_8011AA30_msetupSel.pad[i] == 0xFF) {
+            for (j = 0; j < 4; j++) {
+                for (k = 0; k < 4; k++) {
+                    if (D_8011AA30_msetupSel.pad[k] == j) {
+                        break;
+                    }
+                }
+                if (k == 4) {
+                    break;
+                }
+            }
+            D_8011AA30_msetupSel.pad[i] = j;
+        }
+    }
+    D_8011AA30_msetupSel.unk12 = 0;
+    D_8011AA30_msetupSel.unk16 = 0;
+    D_8011AA30_msetupSel.unk13 = 0;
+    D_8011AA30_msetupSel.unk14 = n;
+    D_8011AA30_msetupSel.unk10 = 0;
+    D_8011AA30_msetupSel.unk11 = 4;
+    D_8011AA30_msetupSel.unk15 = 0;
+    D_8011AA30_msetupSel.unk17 = 0;
+    D_8011A948_msetup = D_8011AA30_msetupSel.pad[0];
+}
 
 extern s16 D_8011AA4A_msetup;
 

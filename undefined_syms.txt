@@ -36,3 +36,4 @@ D_8010C311_the_beat_goes_on = 0x8010C311;
 D_8010C6DB_etch_n_catch = 0x8010C6DB;
 D_8011B810_mgmode = 0x8011B810;
 D_8011A880_msetupStep = 0x8011A880;
+D_8011AA30_msetupSel = 0x8011AA30;
