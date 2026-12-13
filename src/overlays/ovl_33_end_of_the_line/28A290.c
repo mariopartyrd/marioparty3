@@ -36,9 +36,46 @@ typedef struct EotlWork5C {
     s16 state;
 } EotlWork5C;
 
+extern s32 D_8010C730_end_of_the_line;
+extern s32 D_8010C734_end_of_the_line;
+extern s16 D_8010C758_end_of_the_line;
+extern s16 D_8010C75A_end_of_the_line;
+extern s16 D_8010C75C_end_of_the_line;
+extern s16 D_8010C75E_end_of_the_line[2];
+extern s16 D_8010C762_end_of_the_line;
+extern s16 D_8010C764_end_of_the_line;
+extern s16 D_8010C766_end_of_the_line;
+extern s16 D_8010C782_end_of_the_line[2];
+extern s16 D_8010C7D0_end_of_the_line;
+void func_80105E88_end_of_the_line(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80105E0C_end_of_the_line);
+void func_80105E0C_end_of_the_line(omObjData *obj) {
+    s16 *p;
+    s16(*new_var)[2];
+    int new_var3;
+    unsigned short new_var2;
+    D_8010C734_end_of_the_line = 0;
+    new_var2 = 0;
+    D_8010C730_end_of_the_line = new_var2;
+    D_8010C7D0_end_of_the_line = -1;
+    D_8010C75A_end_of_the_line = new_var2;
+    D_8010C75C_end_of_the_line = new_var2;
+    D_8010C758_end_of_the_line = new_var2;
+    D_8010C766_end_of_the_line = new_var2;
+    new_var = &D_8010C75E_end_of_the_line;
+    new_var3 = 1;
+    p = *new_var;
+    p[new_var3] = new_var2;
+    p[new_var2] = new_var2;
+    D_8010C762_end_of_the_line = -new_var3;
+    D_8010C764_end_of_the_line = -new_var3;
+    p = D_8010C782_end_of_the_line;
+    p[new_var3] = -new_var3;
+    p[new_var2] = -new_var3;
+    obj->func = func_80105E88_end_of_the_line;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80105E88_end_of_the_line);
 
