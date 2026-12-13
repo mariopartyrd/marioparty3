@@ -93,6 +93,15 @@ typedef struct ParasolSpin5C {
     s32 timer;
 } ParasolSpin5C;
 
+typedef struct ParasolInput5C {
+    char pad0[0x14];
+    s32 flags;
+    char pad18[0xC];
+    s32 player;
+} ParasolInput5C;
+void func_80106788_parasol_plummet(omObjData *);
+s32 func_801076D4_parasol_plummet();
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -148,7 +157,28 @@ void func_801069E4_parasol_plummet(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80106AB4_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80106CDC_parasol_plummet);
+void func_80106CDC_parasol_plummet(omObjData *obj) {
+    ParasolInput5C *work = obj->data;
+    s32 player;
+    s32 pressed;
+
+    if (work->flags & 1) {
+        player = work->player;
+        if (GwPlayer[player].stat & 1) {
+            pressed = func_801076D4_parasol_plummet() & 0x8000;
+        } else {
+            pressed = D_800D5558_main[GwPlayer[work->player].pad];
+            pressed = pressed & 0x8000;
+        }
+        if (pressed != 0) {
+            if (work->flags & 4) {
+                func_80106788_parasol_plummet(obj);
+            } else {
+                func_8010687C_parasol_plummet(obj);
+            }
+        }
+    }
+}
 
 void func_80106DB0_parasol_plummet(omObjData *obj) {
     ParasolPlummetSpeed *work = obj->data;
