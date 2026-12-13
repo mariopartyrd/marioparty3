@@ -282,7 +282,44 @@ void func_8010E044_msetup(omObjData *obj, s16 index, s16 value, f32 x, f32 y, f3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010E09C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010E21C_msetup);
+typedef struct MsetupCursorBC {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ char unk14[8];
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+} MsetupCursorBC;
+void *HuMemAllocTag(s32, s32);
+s16 func_8000CBA0_main(s32, s32);
+void func_8010E09C_msetup(omObjData *);
+extern omObjData *D_80119AF0_msetup;
+
+omObjData *func_8010E21C_msetup(void) {
+    omObjData *obj;
+    void *w;
+    s16 mdl;
+    MsetupCursorBC *bc;
+
+    D_80119AF0_msetup = obj = omAddObj(0x17D0, 1, 0, -1, func_8010E09C_msetup);
+    if (obj == NULL) {
+        return NULL;
+    }
+    omSetStatBit(obj, 0x100);
+    w = HuMemAllocTag(0x3C, 0x7918);
+    memset(w, 0, 0x3C);
+    obj->data = w;
+    mdl = obj->model[0] = func_8000CBA0_main(0x110012, 0x289);
+    bc = (MsetupCursorBC *)HmfModelData[mdl].unkBC;
+    bc->unk1C = bc->unk20 = bc->unk24 = 0.0f;
+    bc->unk10 = 100.0f;
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->work[0] = 0;
+    obj->work[1] = 0;
+    obj->work[2] = 0xFF;
+    obj->work[3] = 0;
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010E32C_msetup);
 
