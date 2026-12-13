@@ -2752,7 +2752,36 @@ void func_8010DD54_filesel(void) {
     func_80105EC0_filesel(0x1A);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010DDC0_filesel);
+void func_8010DDC0_filesel(s32 file) {
+    func_80105F84_filesel(0x14);
+    if (_CheckFlag(0x18) == 0) {
+        func_80105FA0_filesel(0x15);
+        func_80105FA0_filesel(0x16);
+        func_80105FA0_filesel(0x17);
+        func_80105FA0_filesel(0x18);
+        func_80105F84_filesel(0x19);
+        func_80105FA0_filesel(0x1A);
+        func_80105FA0_filesel(0x1B);
+        func_80105FA0_filesel(0x1C);
+        func_80105FA0_filesel(0x1D);
+        func_80105FA0_filesel(0x1E);
+    } else {
+        func_80105F84_filesel(0x15);
+        func_80105F84_filesel(0x16);
+        func_80105F84_filesel(0x17);
+        func_80105F84_filesel(0x18);
+        func_80105F84_filesel(0x19);
+        if (_CheckFlag(0x28) != 0) {
+            func_80105F84_filesel(0x1E);
+            func_80105F84_filesel(0x1C);
+            func_80105F84_filesel(0x1D);
+            func_80105F84_filesel(0x1A);
+            if (D_801142DC_filesel[file].story.turn / 10 != 0) {
+                func_80105F84_filesel(0x1B);
+            }
+        }
+    }
+}
 
 void func_8010DEEC_filesel(void) {
     func_80105FA0_filesel(0x14);
