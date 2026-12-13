@@ -541,7 +541,77 @@ INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010AA90_chancet
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010B030_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010B124_chancetime);
+extern void (*D_801100BC_chancetime)(void);
+void func_8010B124_chancetime(omObjData *obj) {
+    s16 model;
+    omObjData *cast;
+    Vec pos;
+    f32 y;
+    f32 vy;
+    s32 i;
+    s32 j;
+
+    model = D_801100D4_chancetime.obj->model[3];
+    cast = D_801100D4_chancetime.obj;
+    HuPrcSleep(5);
+    HuPrcSleep(4);
+    y = HmfModelData[model].pos.y;
+    for (j = 0; j < 3; j++) {
+        func_8001C624_main(model, HmfModelData[cast->motion[12]].unk02, 0, 10, 0);
+        for (i = 0; i < 9; i++) {
+            HmfModelData[model].pos.y = y + sindf(i * 20.0f) * 50.0f;
+            HuPrcVSleep();
+        }
+    }
+    HmfModelData[model].pos.y = y;
+    func_8001C624_main(obj->model[1], HmfModelData[cast->motion[0]].unk02, 0, 10, 2);
+    HuPrcSleep(1);
+    for (j = 0; j < 1; j++) {
+        for (i = 0; i < 2; i++) {
+            func_8001C624_main(model, HmfModelData[cast->motion[5]].unk02, 0, 10, 0);
+            func_8001C92C_main(model, 1.5f);
+            func_8010B7A0_chancetime(model);
+        }
+        func_8001C624_main(model, HmfModelData[cast->motion[6]].unk02, 0, 10, 0);
+        func_8001C92C_main(model, 1.5f);
+        func_8010B7A0_chancetime(model);
+        func_8001C624_main(model, HmfModelData[cast->motion[7]].unk02, 0, 10, 0);
+        func_8001C92C_main(model, 1.5f);
+        func_8010B7A0_chancetime(model);
+    }
+    HuPrcSleep(1);
+    func_8001C624_main(model, HmfModelData[cast->motion[10]].unk02, 0, 10, 0);
+    HuPrcSleep(42);
+    func_8001C624_main(obj->model[1], HmfModelData[cast->motion[12]].unk02, 0, 10, 0);
+    pos.x = HmfModelData[model].pos.x;
+    pos.y = HmfModelData[model].pos.y;
+    pos.z = HmfModelData[model].pos.z;
+    vy = 20.0f;
+    while (TRUE) {
+        HmfModelData[model].pos.y += vy;
+        HmfModelData[model].pos.z += 10.0f;
+        if (HmfModelData[model].pos.z >= -250.0f) {
+            HmfModelData[obj->model[2]].pos.x = HmfModelData[model].pos.x;
+            HmfModelData[obj->model[2]].pos.y = 0.0f;
+            HmfModelData[obj->model[2]].pos.z = HmfModelData[model].pos.z;
+            func_8001C258_main(obj->model[2], 4, 0);
+        }
+        if (HmfModelData[model].pos.y <= 0.0f) {
+            break;
+        }
+        vy -= 3.0f;
+        HuPrcVSleep();
+    }
+    HmfModelData[model].pos.y = 0.0f;
+    HmfModelData[obj->model[2]].pos.x = HmfModelData[model].pos.x;
+    HmfModelData[obj->model[2]].pos.y = 0.0f;
+    HmfModelData[obj->model[2]].pos.z = HmfModelData[model].pos.z;
+    func_8001C624_main(model, HmfModelData[cast->motion[1]].unk02, 0, 10, 2);
+    func_8010BC88_chancetime(obj, 400.0f, 0.0f, 300.0f, 10);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    D_801100BC_chancetime = func_80107A80_chancetime;
+}
 
 s32 func_8010B6F4_chancetime(s16 model) {
     f32 frame = func_8001C7D0_main(model);
