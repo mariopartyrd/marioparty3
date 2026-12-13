@@ -36,6 +36,21 @@ typedef struct ResultParticleOwner {
     /* 0x58 */ ResultParticle *list;
 } ResultParticleOwner;
 
+typedef struct Particle30 {
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ char unk03[5];
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ Vec vel;
+} Particle30; // sizeof 0x30
+typedef struct ParticleOwner {
+    /* 0x00 */ char unk00[0x58];
+    /* 0x58 */ Particle30 *list;
+} ParticleOwner;
+
 void func_8010BD30_boardresult(s32 arg0) {
     Process *process = omAddPrcObj(func_8010BE14_boardresult, 0x3F00, 0x2000, 0);
     BoardResultFadeWork *work = HuMemAllocTag(sizeof(BoardResultFadeWork), 0x7918);
@@ -103,7 +118,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010BE14_boardr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010CEF4_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010D28C_boardresult);
+Particle30 *func_8010D28C_boardresult(s16 model, f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, u8 r, u8 g, u8 b) {
+    s16 new_var;
+    HmfData *hmf = HmfModelData[model].hmf;
+    Particle30 *p = ((ParticleOwner *)HmfModelData[model].unkBC)->list;
+    s16 i;
+    new_var = hmf->unk1A;
+    for (i = 0; i < new_var; i++, p++) {
+        if (p->life <= 0.0f) {
+            p->pos.x = x;
+            p->pos.y = y;
+            p->pos.z = z;
+            p->vel.x = vx;
+            p->vel.y = vy;
+            p->vel.z = vz;
+            p->r = r;
+            p->g = g;
+            p->b = b;
+            p->life = 2.0f;
+            break;
+        }
+    }
+
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010D36C_boardresult);
 
