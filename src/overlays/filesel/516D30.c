@@ -1589,7 +1589,38 @@ void func_8010A028_filesel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010A680_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010A7D8_filesel);
+extern f32 D_800A0A7C_main;
+
+void func_8010A7D8_filesel(s16 model) {
+    f32 t;
+    f32 rot;
+    f32 scale;
+
+    func_8001C2FC_main(model, 0x22000, 0x20000);
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    HuPrcVSleep();
+    t = 0.0f;
+    rot = 0.0f;
+    scale = 1.0f;
+    while (TRUE) {
+        if (t > 1.0f) {
+            break;
+        }
+        D_800A0A7C_main = rot;
+        func_8001D558_main(model, t, scale, 2);
+        rot += 46.0f;
+        if (rot > 360.0f) {
+            rot -= 360.0f;
+        }
+        t += 0.1f;
+        scale += ((10.0f - scale) / 67.0f) * 4.0f;
+        HuPrcVSleep();
+    }
+    func_8001C258_main(model, 4, 4);
+    func_8001ACDC_main(model);
+    HuPrcSleep(3);
+}
 
 void func_8010A978_filesel(s32 index) {
     if (index >= 6) {
