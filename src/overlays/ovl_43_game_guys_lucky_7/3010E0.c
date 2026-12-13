@@ -76,6 +76,10 @@ extern s16 D_8010D76E_game_guys_lucky_7;
 
 extern f32 D_8010D74C_game_guys_lucky_7;
 
+extern u16 D_8010D1E6_game_guys_lucky_7;
+extern u16 D_8010D1E8_game_guys_lucky_7;
+extern s16 D_8010D6EC_game_guys_lucky_7[];
+
 void func_801059A0_game_guys_lucky_7(void) {
     func_80105A28_game_guys_lucky_7();
 }
@@ -226,7 +230,30 @@ void func_80108374_game_guys_lucky_7(void) {
     func_801085D4_game_guys_lucky_7();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_801083A0_game_guys_lucky_7);
+void func_801083A0_game_guys_lucky_7(void) {
+    if (D_8010D1E6_game_guys_lucky_7 >= 10) {
+        switch (D_8010D1E8_game_guys_lucky_7) {
+            case 0:
+                func_8000BB54_main(D_8010D6EC_game_guys_lucky_7[0]);
+                func_8000BB94_main(D_8010D6EC_game_guys_lucky_7[1]);
+                D_8010D1E8_game_guys_lucky_7++;
+                break;
+            case 1:
+                func_8000BB94_main(D_8010D6EC_game_guys_lucky_7[0]);
+                func_8000BB54_main(D_8010D6EC_game_guys_lucky_7[1]);
+                D_8010D1E8_game_guys_lucky_7++;
+                break;
+            case 2:
+                func_8000BB94_main(D_8010D6EC_game_guys_lucky_7[0]);
+                func_8000BB94_main(D_8010D6EC_game_guys_lucky_7[1]);
+                D_8010D1E8_game_guys_lucky_7 = 0;
+                break;
+        }
+        D_8010D1E6_game_guys_lucky_7 = 0;
+    } else {
+        D_8010D1E6_game_guys_lucky_7++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80108498_game_guys_lucky_7);
 
