@@ -190,6 +190,16 @@ void func_8010AA78_snowball_summit(omObjData *);
 void func_8010AE74_snowball_summit(omObjData *);
 void func_8010B01C_snowball_summit(omObjData *);
 
+typedef struct SnowBall18 {
+    s32 unk0;
+    s32 unk4;
+    s32 type;
+    f32 angle;
+    f32 speed;
+    omObjData *obj;
+} SnowBall18;
+void func_801070F4_snowball_summit(omObjData *);
+
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
@@ -357,7 +367,25 @@ void func_8010705C_snowball_summit(omObjData *obj, s32 type, f32 speed, f32 angl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801070F4_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107230_snowball_summit);
+void func_80107230_snowball_summit(omObjData *obj) {
+    SnowBall18 *ball;
+
+    obj->model[0] = func_8000B108_main(0x490009, 0x289);
+    func_8001FA68_main(obj->model[0]);
+    func_8001F9E4_main(obj->model[0], 0xFF);
+    func_8001C258_main(obj->model[0], 4, 4);
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = func_801070F4_snowball_summit;
+    ball = (SnowBall18 *)&D_80110048_snowball_summit[obj->work[0]];
+    ball->unk0 = 0;
+    ball->unk4 = 0xFF;
+    ball->type = 0;
+    ball->angle = 1.6f;
+    ball->speed = 0.0f;
+    ball->obj = obj;
+}
 
 void func_80107330_snowball_summit(void) {
     s32 i;
