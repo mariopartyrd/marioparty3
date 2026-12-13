@@ -68,7 +68,40 @@ void func_8010AC30_inst(omObjData *obj) {
     D_8010DC94_inst = (void *)func_8010AD78_inst;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010AD78_inst);
+void func_8010B038_inst(void);
+extern f32 D_8010D414_inst;
+extern s32 D_8010D59C_inst;
+void func_8008A120_main(f32 *, f32);
+void func_8002367C_main(f32 *, f32 *);
+void func_80018044_main(f32 *, f32 *, f32 *);
+
+void func_8010AD78_inst(omObjData *obj) {
+    f32 rot[16];
+    f32 tmp[16];
+    f32 len;
+    s16 *count;
+    s8 i;
+
+    len = D_800CCF58_main[HmfModelData[obj->model[5]].unk02].unk02 - 20.0f;
+    count = D_8010D4C0_inst[D_8010D40A_inst].a;
+    for (i = 0; i < *count; i++) {
+        func_8008A120_main(rot, 1.0f / len * D_8010D414_inst);
+        func_8002367C_main(tmp, HmfModelData[obj->model[i + 1]].mtx);
+        func_80018044_main(rot, tmp, HmfModelData[obj->model[i + 1]].mtx);
+    }
+    count = D_8010D4C0_inst[D_8010D40A_inst].b;
+    for (i = 0; i < *count; i++) {
+        func_8008A120_main(rot, 1.0f / len * D_8010D414_inst);
+        func_8002367C_main(tmp, HmfModelData[obj->model[i + 10]].mtx);
+        func_80018044_main(rot, tmp, HmfModelData[obj->model[i + 10]].mtx);
+    }
+    D_8010D59C_inst++;
+    if (len <= D_8010D59C_inst) {
+        D_8010DC94_inst = (void *)func_8010B038_inst;
+        D_8010D551_inst = 1;
+        D_8010D59C_inst = 0;
+    }
+}
 
 void func_8010B038_inst(void) {
 }
