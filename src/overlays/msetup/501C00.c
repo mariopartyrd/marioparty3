@@ -981,7 +981,111 @@ void func_80107F88_msetup(s32 arg0, s32 arg1, s16 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107FB4_msetup);
+extern s32 D_80119424_msetup[];
+extern MsetupCamSet D_80119580_msetup;
+extern MsetupCamKey D_801195A0_msetup[];
+extern MsetupCamKey D_801196C0_msetup[];
+extern MsetupCamKey D_801197BC_msetup[];
+void func_80117820_msetup(void);
+void func_8010B1F4_msetup(void);
+extern s32 D_80119434_msetup[];
+s32 func_8010F2BC_msetup(void);
+
+void func_80107FB4_msetup(void) {
+    s16 state[2];
+    Process *proc;
+    s16 i;
+    s32 j;
+
+    D_8011A880_msetup = 4;
+    _ClearFlag(0);
+    Hu3DModelPosSet(func_8000B108_main(D_80119424_msetup[2], 0x2B9), 0.0f, -37.5f, 100.0f);
+    func_80107428_msetup();
+    proc = omAddPrcObj(func_80117820_msetup, 0xBB8, 0x1000, 0);
+    memset(&D_8011A880_msetupStep.step, 0, 6);
+    D_8011A880_msetupStep.result = -1;
+    proc->user_data = &D_8011A880_msetupStep.step;
+    D_80119420_msetup = func_8010F2BC_msetup();
+    proc = omAddPrcObj(func_8010B1F4_msetup, 0x3E8, 0x600, 0);
+    memset(state, 0, 4);
+    proc->user_data = state;
+    func_80106260_msetup(&D_80119580_msetup);
+    HuPrcVSleep();
+    WipeCreateIn(D_8011AA48_msetup, 0x10);
+    HuAudFXPlay(0x2D8);
+    func_801068F4_msetup(D_801195A0_msetup, 22.0f, (void (*)(s16, s16, s16))func_80107F88_msetup);
+    D_8011AA4A_msetup = 1;
+    state[0] = 1;
+    while (state[0] == 1) {
+        HuPrcVSleep();
+    }
+    D_8011A990_msetup = 1;
+    func_8010B9B8_msetup(0x4000, 0x4000);
+    if (_CheckFlag(0x1A) == 0) {
+        _SetFlag(0x1A);
+        func_8010B82C_msetup(0x1500);
+        func_8010B858_msetup();
+    }
+    func_8010B82C_msetup(0x1502);
+    func_8010B858_msetup();
+    i = 0;
+    do {
+        i = ((s16(*)(s16))D_80119434_msetup[i])(i);
+    } while (i >= 0);
+    func_8010F2F4_msetup(D_80119420_msetup, 8);
+    D_8011A990_msetup = 0;
+    if (i < -1) {
+        for (j = 0; j < D_8011A880_msetup; j++) {
+            D_8011A9F0_msetup[j].unk02 = 0xC;
+        }
+        HuPrcVSleep();
+        for (j = 0; j < D_8011A880_msetup; j++) {
+            D_8011A9F0_msetup[j].unk02 = 0x10;
+        }
+        HuAudSeqFadeOut(0x186);
+        D_80119412_msetup = 1;
+        HuAudFXPlay(0x2DF);
+        func_801068F4_msetup(D_801197BC_msetup, 22.0f, NULL);
+        GwSystem.current_board_index = D_8011AA30_msetupSel.unk15;
+        GwSystem.total_turns = D_8011AA30_msetupSel.unk12;
+        GwSystem.current_game_length = D_8011AA30_msetupSel.unk16;
+        for (j = 0; j < D_8011A880_msetup; j++) {
+            GwPlayer[j].chr = D_8011AA30_msetupSel.chr[j];
+            GwPlayer[j].star = D_8011AA30_msetupSel.unk0C[j];
+            GwPlayer[j].coin = 0;
+            GwPlayer[j].pad = D_8011AA30_msetupSel.pad[j];
+            if (D_8011AA30_msetupSel.unk08[j] < 4) {
+                GwPlayer[j].cpu_difficulty = D_8011AA30_msetupSel.unk08[j];
+                GwPlayer[j].stat = 1;
+            } else {
+                GwPlayer[j].cpu_difficulty = 1;
+                GwPlayer[j].stat = 0;
+            }
+        }
+        if (D_8011AA30_msetupSel.unk13) {
+            _SetFlag(0x1B);
+        } else {
+            _ClearFlag(0x1B);
+        }
+        if (D_8011AA30_msetupSel.unk17) {
+            _SetFlag(0x20);
+        } else {
+            _ClearFlag(0x20);
+        }
+        D_8011A944_msetup = 4;
+        D_8011AA4C_msetup = 0x47;
+        D_8011A946_msetup = 0;
+    } else {
+        D_80119410_msetup = 0x4B;
+        HuAudFXPlay(0x2EC);
+        func_801068F4_msetup(D_801196C0_msetup, 25.0f, NULL);
+    }
+    func_8010F2F4_msetup(D_80119420_msetup, 0xFF);
+    D_80119410_msetup = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 s16 func_80108464_msetup(s32 cursor) {
     D_8011A882_msetup = 9;
@@ -1318,15 +1422,6 @@ s16 func_8010A2B0_msetup(s16 sel) {
     }
     return sel;
 }
-
-extern s32 D_80119424_msetup[];
-extern MsetupCamSet D_80119580_msetup;
-extern MsetupCamKey D_801195A0_msetup[];
-extern MsetupCamKey D_801196C0_msetup[];
-extern MsetupCamKey D_801197BC_msetup[];
-void func_80117820_msetup(void);
-void func_8010B1F4_msetup(void);
-void func_80107F88_msetup(s32 arg0, s32 arg1, s16 arg2);
 
 void func_8010A35C_msetup(s32 *tbl) {
     s16 state[2];
