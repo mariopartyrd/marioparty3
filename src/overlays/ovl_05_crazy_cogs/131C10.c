@@ -70,6 +70,8 @@ typedef struct CogsSlotFull84 {
     Vec unk78;
 } CogsSlotFull84;
 
+void func_801067AC_crazy_cogs(omObjData *);
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -216,7 +218,18 @@ void func_80106770_crazy_cogs(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801067AC_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010683C_crazy_cogs);
+void func_8010683C_crazy_cogs(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x260003, 0xB9);
+    obj->model[1] = func_8000B108_main(0x260006, 0xB9);
+    obj->trans.x = 580.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = -450.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    obj->func = func_801067AC_crazy_cogs;
+}
 
 void func_80106910_crazy_cogs(void) {
     D_8010BAF8_crazy_cogs = omAddObj(1100, 2, 0, -1, func_8010683C_crazy_cogs);
