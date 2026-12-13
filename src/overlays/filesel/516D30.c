@@ -3594,7 +3594,26 @@ void func_80111FFC_filesel(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80112184_filesel);
+void func_80112184_filesel(u32 file) {
+    s32 i;
+
+    D_801142DC_filesel[file].unk_00 = GwCommon.unk_00;
+    if (D_801142DC_filesel[file].unk_00 == 0x91) {
+        for (i = 0; i < 10; i += 2) {
+            D_801142DC_filesel[file].unk_01[i] = (&GwCommon.flag[9])[i];
+            D_801142DC_filesel[file].unk_01[i + 1] = (&GwCommon.flag[10])[i];
+        }
+        if ((D_801142DC_filesel[file].unk_01[0] | D_801142DC_filesel[file].unk_01[1]) == 0) {
+            D_801142DC_filesel[file].unk_00 = 0;
+        }
+    } else {
+        D_801142DC_filesel[file].unk_01[1] = 0;
+        D_801142DC_filesel[file].unk_01[0] = 0;
+    }
+    func_80111CBC_filesel(file);
+    func_80111E78_filesel(file);
+    func_80111FFC_filesel(file);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_801122B0_filesel);
 
