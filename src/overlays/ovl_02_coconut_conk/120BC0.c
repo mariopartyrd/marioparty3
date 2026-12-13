@@ -502,7 +502,113 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801095C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80109940_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80109DEC_coconut_conk);
+typedef struct CoconutSetupData {
+    /* 0x00 */ char unk00[0xEC];
+    /* 0xEC */ s32 unkEC;
+} CoconutSetupData;
+
+extern s32 D_800A178C_main[][6];
+extern s32 D_800EBE24_minigame;
+extern u8 D_8010B1C9_coconut_conk[];
+extern u8 D_8010CBBB_coconut_conk;
+extern s16 D_8010CBBC_coconut_conk;
+extern u8 D_8010CBBE_coconut_conk;
+void func_80109940_coconut_conk(omObjData *);
+void func_800E5978_minigame(omObjData *, s32, s32, s32, s32);
+void func_800E149C_minigame(omObjData *, s32, s32);
+
+void func_80109DEC_coconut_conk(omObjData *obj) {
+    u16 chr;
+    u8 r;
+    s32 m0;
+    s32 m1;
+
+    chr = GwPlayer[obj->work[0]].chr;
+    if (GwPlayer[obj->work[0]].stat & 1) {
+        D_8010CBBB_coconut_conk++;
+        switch (GwPlayer[obj->work[0]].cpu_difficulty) {
+            case 0:
+                if (D_8010CBBC_coconut_conk > 0x3C) {
+                    D_8010CBBC_coconut_conk = 0x3C;
+                }
+                break;
+            case 1:
+                if (D_8010CBBC_coconut_conk > 0x1E) {
+                    D_8010CBBC_coconut_conk = 0x1E;
+                }
+                break;
+            case 2:
+                if (D_8010CBBC_coconut_conk > 0xF) {
+                    D_8010CBBC_coconut_conk = 0xF;
+                }
+                break;
+            case 3:
+                if (D_8010CBBC_coconut_conk > 0xA) {
+                    D_8010CBBC_coconut_conk = 0xA;
+                }
+                break;
+        }
+    }
+    m0 = D_800A178C_main[chr][0];
+    m1 = D_800A178C_main[chr][1];
+    func_800E18D8_minigame();
+    func_800E1BA8_minigame(obj, m0, m1, (u16)obj->work[0], 0x2B9, 0x2A9);
+    ((CoconutSetupData *)obj->data)->unkEC = 0;
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C258_main(obj->model[1], 0x60, 0x20);
+    func_8001C258_main(obj->model[1], 0x180, 0x80);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    obj->model[7] = func_8000B108_main(8, 0x2BD);
+    obj->model[6] = func_8000B108_main(5, 0x2BD);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5A00_minigame(obj, 8, func_80017BB8_main(chr, 6), 1, 0x1B);
+    func_800E5A00_minigame(obj, 0x12, func_80017BB8_main(chr, 0xF), 2, 0);
+    func_800E5978_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 1, 0x78);
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x36), 1, 0x3E7);
+    func_800E5690_minigame(obj, 0);
+    D_800EBE24_minigame = 1;
+    r = rand8() % 3;
+    while (TRUE) {
+        if (r != D_8010B1C9_coconut_conk[0] && r != D_8010B1C9_coconut_conk[1]) {
+            D_8010B1C9_coconut_conk[D_8010CBBE_coconut_conk] = r;
+            D_8010CBBE_coconut_conk++;
+            switch (r) {
+                case 0:
+                    obj->trans.x = -300.0f;
+                    break;
+                case 1:
+                    obj->trans.x = 0.0f;
+                    break;
+                case 2:
+                    obj->trans.x = 300.0f;
+                    break;
+            }
+            break;
+        }
+        r++;
+        if (r >= 3) {
+            r = 0;
+        }
+    }
+    obj->trans.y = 512.0f;
+    obj->trans.z = -225.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[7], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[6], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C8A8_main(obj->model[0], 2);
+    func_8001C8A8_main(obj->model[1], 2);
+    func_8001C8A8_main(obj->model[7], 2);
+    func_8001C8A8_main(obj->model[6], 2);
+    func_800E149C_minigame(obj, 0, 2);
+    func_80105B04_coconut_conk(obj->work[0]);
+    obj->func = func_80109940_coconut_conk;
+}
 
 void func_8010A344_coconut_conk(void) {
     u16 type = 0;
