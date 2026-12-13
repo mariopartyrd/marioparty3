@@ -1159,7 +1159,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801145D0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80114AA0_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801150A0_msetup);
+s16 func_801150A0_msetup(s16 pad) {
+    u8 sx;
+    u8 sy;
+    f32 ang;
+    s16 dir;
+
+    sx = D_800CBB6E_main[pad];
+    sy = D_800D20A1_main[pad];
+    dir = 0;
+    if ((u8)(sx + 30) < 61 && (u8)(sy + 30) < 61) {
+        return -1;
+    }
+    ang = atan2df((s8)sx, (s8)sy);
+    if (ang < 0.0f) {
+        ang += 360.0f;
+    }
+    if ((ang >= 0.0f) & (ang < 90.0f)) {
+        dir = 0;
+    } else if ((ang >= 90.0f) & (ang < 180.0f)) {
+        dir = 1;
+    } else if ((ang >= 180.0f) & (ang < 270.0f)) {
+        dir = 2;
+    } else if ((ang >= 270.0f) & (ang < 360.0f)) {
+        dir = 3;
+    }
+    return dir;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801152C4_msetup);
 
