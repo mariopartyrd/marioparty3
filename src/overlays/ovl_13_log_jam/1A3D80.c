@@ -57,15 +57,17 @@ void func_8010C7F8_log_jam(omObjData *);
 
 typedef struct LogJamEntry78 {
     /* 0x00 */ char unk00[2];
-    /* 0x02 */ s16 model;
-    /* 0x04 */ char unk04[4];
+    /* 0x02 */ s16 model[3];
     /* 0x08 */ s16 active;
     /* 0x0A */ s16 row;
     /* 0x0C */ s16 unk0C;
     /* 0x0E */ s16 unk0E;
     /* 0x10 */ Vec pos;
     /* 0x1C */ Vec scale;
-    /* 0x28 */ char unk28[0x50];
+    /* 0x28 */ Vec unk28;
+    /* 0x34 */ char unk34[0x20];
+    /* 0x54 */ char unk54[0x20];
+    /* 0x74 */ s32 unk74;
 } LogJamEntry78; // sizeof 0x78
 extern LogJamEntry78 *D_8010E5C4_log_jam;
 
@@ -280,9 +282,9 @@ s16 func_80109044_log_jam(s16 row, s16 col) {
     }
     for (i = 0, entry = D_8010E5C4_log_jam; i < 32; i++, entry++) {
         if (entry->active == 0) {
-            entry->model = func_80109A7C_log_jam(row, col);
-            if (entry->model != -1) {
-                func_8001C258_main(entry->model, 4, 0);
+            entry->model[0] = func_80109A7C_log_jam(row, col);
+            if (entry->model[0] != -1) {
+                func_8001C258_main(entry->model[0], 4, 0);
             }
             entry->active = 1;
             entry->row = row;
@@ -343,7 +345,29 @@ void func_801091DC_log_jam(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010925C_log_jam);
+void func_8010925C_log_jam(s16 index) {
+    LogJamEntry78 *entry;
+    s32 i;
+
+    if (D_8010E5C4_log_jam != NULL) {
+        entry = &D_8010E5C4_log_jam[index];
+        if (entry->active != 0) {
+            for (i = 0; i < 3; i++) {
+                if (entry->model[i] != -1) {
+                    func_8001ACDC_main(entry->model[i]);
+                    entry->model[i] = -1;
+                }
+            }
+            entry->row = entry->unk0C = entry->unk0E = entry->active = 0;
+            entry->pos.x = entry->pos.y = entry->pos.z = 0.0f;
+            entry->scale.x = entry->scale.y = entry->scale.z = 0.0f;
+            entry->unk28.x = entry->unk28.y = entry->unk28.z = 0.0f;
+            memset(entry->unk34, 0, sizeof(entry->unk34));
+            memset(entry->unk54, 0, sizeof(entry->unk54));
+            entry->unk74 = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109350_log_jam);
 
