@@ -167,6 +167,14 @@ typedef struct StormLink28 {
 void func_801066F4_storm_chasers(omObjData *);
 extern f32 D_8010C8E0_storm_chasers[][5];
 
+void func_800335BC_main(char *, void *);
+void func_801075F8_storm_chasers(omObjData *);
+extern omObjData *D_8010CCD8_storm_chasers;
+extern u8 D_8010CF1C_storm_chasers[];
+extern s32 D_8010CF24_storm_chasers;
+extern f32 D_8010CF28_storm_chasers;
+extern omObjData *D_8010CF2C_storm_chasers;
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -294,7 +302,29 @@ void func_801075C4_storm_chasers(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801075F8_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801077A0_storm_chasers);
+void func_801077A0_storm_chasers(omObjData *obj) {
+    s32 none;
+
+    if (D_8010CCC0_storm_chasers != (none = -1)) {
+        obj->model[0] = func_8000B108_main(0x500007, 0x289);
+        func_8001C954_main(obj->model[0]);
+        func_8001FA68_main(obj->model[0]);
+        func_8001F9E4_main(obj->model[0], 0xFF);
+        func_8001C258_main(obj->model[0], 4, 0);
+        do {
+            func_800335BC_main("247_ame_IA44", D_8010CF1C_storm_chasers);
+            obj->trans.x = D_8010CCD8_storm_chasers->trans.x;
+        } while (0);
+        obj->trans.y = 0.0f;
+        obj->trans.z = D_8010CCD8_storm_chasers->trans.z;
+        func_8001C8A8_main(obj->model[0], 1);
+        obj->func = func_801075F8_storm_chasers;
+        D_8010CF20_storm_chasers = 0;
+        D_8010CF24_storm_chasers = 0;
+        D_8010CF28_storm_chasers = 255.0f;
+        D_8010CF2C_storm_chasers = obj;
+    }
+}
 
 void func_801078A0_storm_chasers(void) {
     omSetStatBit(omAddObj(180, 1, 0, -1, func_801077A0_storm_chasers), 0xA0);
