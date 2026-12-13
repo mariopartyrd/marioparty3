@@ -180,6 +180,11 @@ typedef struct OpDemoObj {
             /* 0x1C */ Vec end;
             /* 0x28 */ Vec unk28;
         } move;
+        struct {
+            /* 0x0C */ s32 model;
+            /* 0x10 */ s32 motion;
+            /* 0x14 */ s32 altMotion;
+        } mot;
         char unk_0C[0x30];
     } u;
 } OpDemoObj; // sizeof 0x3C
@@ -964,7 +969,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoObjCreate);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112A74_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112BA0_opening);
+void func_80112A74_opening(void);
+
+void func_80112BA0_opening(s32 index, s32 model, s32 motion, s32 altMotion, s32 time, s32 maxTime) {
+    opDemoObjCreate(index, func_80112A74_opening);
+    D_80117388_opening[index].u.mot.model = model;
+    D_80117388_opening[index].u.mot.motion = motion;
+    D_80117388_opening[index].u.mot.altMotion = altMotion;
+    D_80117388_opening[index].maxTime = maxTime;
+    D_80117388_opening[index].time = time;
+    if (time >= 0) {
+        opMotionSet(model, motion, 0);
+        opMotionTimeSet(model, time);
+    } else {
+        opMotionSet(model, altMotion, 2);
+        opMotionTimeSet(model, 0);
+    }
+}
 
 void func_80112C8C_opening(omObjData *obj) {
     s8 index = obj->work[0];
