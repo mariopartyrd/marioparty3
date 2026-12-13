@@ -76,6 +76,20 @@ typedef struct FbNode {
 FbNode *func_8001D33C_main(s16, char *);
 extern char D_8010D2D8_fridged_bridges[];
 
+typedef struct FbScroll {
+    f32 u;
+    f32 v;
+} FbScroll;
+typedef struct FbScrollStep {
+    u16 a;
+    u16 b;
+} FbScrollStep;
+void func_8001E888_main(s16, f32, f32, u16, s32, s32, s32);
+extern u8 D_800D6A90_main;
+extern s32 D_8010CF94_fridged_bridges[];
+extern FbScrollStep D_8010D368_fridged_bridges[];
+extern FbScroll D_8010D378_fridged_bridges[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 void func_80105F00_fridged_bridges(omObjData *obj) {
@@ -98,7 +112,18 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801061C4_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801062F8_fridged_bridges);
+void func_801062F8_fridged_bridges(omObjData *obj) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+            D_8010D378_fridged_bridges[i].u += 0.1f;
+            D_8010D378_fridged_bridges[i].v += 0.1f;
+        }
+        func_8001E888_main(obj->model[i + 4], D_8010D378_fridged_bridges[i].u, D_8010D378_fridged_bridges[i].v,
+                           D_8010D368_fridged_bridges[i].a, D_8010D368_fridged_bridges[i].b, D_8010CF94_fridged_bridges[i], 0);
+    }
+}
 
 void func_8010641C_fridged_bridges(s32 arg0) {
     func_8010648C_fridged_bridges(arg0, 0);
