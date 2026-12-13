@@ -974,7 +974,17 @@ void func_80108824_mgmode(s32 arg0) {
     func_80061388_main(D_8011B6A8_mgmode);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80108C88_mgmode);
+extern s32 D_800D20AC_main;
+
+void func_80108C88_mgmode(void) {
+    func_8005FFA8_main(D_8011B6A0_mgmode);
+    func_80108DDC_mgmode(((u8 *)&D_800D20AC_main)[4]);
+    func_8011822C_mgmode(D_80119158_mgmode);
+    func_801181F4_mgmode(0);
+    func_801182B4_mgmode(1);
+    func_8005B43C_main(D_8011B6A8_mgmode, 0x5702, -1, -1);
+    func_80061388_main(D_8011B6A8_mgmode);
+}
 
 extern s32 D_80119190_mgmode[];
 extern s32 D_801191E4_mgmode[];
