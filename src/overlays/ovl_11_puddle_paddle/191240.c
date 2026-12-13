@@ -659,8 +659,6 @@ void func_80108368_puddle_paddle(PuddleObjModelRef *ref) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801087DC_puddle_paddle);
-
 typedef struct PuddleSlot34 {
     /* 0x00 */ s16 type;
     /* 0x02 */ s16 model;
@@ -671,10 +669,120 @@ typedef struct PuddleSlot34 {
     /* 0x18 */ s16 timer;
     /* 0x1A */ s16 life;
     /* 0x1C */ s16 unk1C;
-    /* 0x1E */ char unk1E[0xA];
+    /* 0x1E */ char unk1E[6];
+    /* 0x24 */ f32 angle;
     /* 0x28 */ f32 spin;
     /* 0x2C */ char unk2C[8];
 } PuddleSlot34; // sizeof 0x34
+
+void func_80108D10_puddle_paddle(void);
+s16 func_8010C42C_puddle_paddle(s16 id);
+s32 func_8010C4D0_puddle_paddle(s32 index, f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 scale, f32 speed);
+void func_80088910_main(f32 *, f32, f32, f32);
+
+void func_801087DC_puddle_paddle(PuddleObjRef *ref, PuddleTimerWork *work) {
+    PuddleSlot34 *slot = D_80111658_puddle_paddle->unk38;
+    HmfModel *model;
+    s16 index;
+    s16 i;
+    f32 t;
+
+    for (i = 0; i < 16; i++, slot++) {
+        if (slot->active == 0) {
+            continue;
+        }
+        model = &HmfModelData[slot->model];
+        model->rot.x = CRot.x;
+        model->rot.y = CRot.y;
+        if (slot->type == 2) {
+            slot->angle += slot->spin;
+            if (slot->angle > 360.0f) {
+                slot->angle -= 360.0f;
+            }
+            if (slot->angle < 0.0f) {
+                slot->angle += 360.0f;
+            }
+            func_80088910_main(HmfModelData[slot->model].mtx, 0.0f, 0.0f, slot->angle);
+        }
+        if (D_80111658_puddle_paddle->state & 4) {
+            func_8010BA04_puddle_paddle((s8)ref->obj->work[1], 0xFFF, 0, (s32)func_80108D10_puddle_paddle, 0);
+            func_8010BAA8_puddle_paddle((s8)ref->obj->work[1], work);
+            return;
+        }
+        switch (slot->active) {
+            case 1:
+                model->pos.x += slot->vel.x;
+                model->pos.y += slot->vel.y;
+                model->pos.z += slot->vel.z;
+                slot->vel.y = slot->startVelY - ++slot->timer * 2.45f;
+                if (model->pos.y < 170.0f) {
+                    index = func_8010C42C_puddle_paddle(0);
+                    if (index != -1) {
+                        func_8010C4D0_puddle_paddle(index, model->pos.x, 170.0f, model->pos.z, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+                    }
+                    if (slot->type != 2) {
+                        slot->active = 2;
+                        slot->timer = 0;
+                        slot->vel.y *= 0.25f;
+                    } else {
+                        slot->timer = 0;
+                        slot->unk1C = 3;
+                        slot->active = 4;
+                        slot->vel.y = 2.45f;
+                    }
+                    switch (slot->type) {
+                        case 0:
+                            HuAudFXPlay(0x376);
+                            break;
+                        case 1:
+                            HuAudFXPlay(0x377);
+                            break;
+                        case 2:
+                            HuAudFXPlay(0x37A);
+                            break;
+                    }
+                }
+                break;
+            case 2:
+                model->pos.y += slot->vel.y;
+                slot->vel.y += 2.45f;
+                if (model->pos.y >= 170.0f) {
+                    slot->active = 3;
+                    slot->vel.y = model->pos.y;
+                }
+                break;
+            case 3:
+                t = slot->timer / 50.0f;
+                if (t > 1.0f) {
+                    t = 1.0f;
+                }
+                model->pos.y = sindf(t * 180.0f) * 20.0f * 5.0f * 0.4f + slot->vel.y;
+                if (++slot->timer > 50) {
+                    slot->timer = 0;
+                }
+                if (++slot->unk1C > slot->life) {
+                    slot->timer = 0;
+                    slot->unk1C = 3;
+                    slot->active = 4;
+                    slot->vel.y = 2.45f * 1.5f;
+                }
+                break;
+            case 4:
+                if (++slot->timer < slot->unk1C) {
+                    func_8001C258_main(slot->model, 4, 4);
+                } else {
+                    slot->timer = 0;
+                    func_8001C258_main(slot->model, 4, 0);
+                }
+                model->pos.y -= slot->vel.y;
+                if (model->pos.y < 0.0f) {
+                    slot->active = 0;
+                    func_8001C258_main(slot->model, 4, 4);
+                }
+                break;
+        }
+    }
+}
 
 s16 func_8010C98C_puddle_paddle(s16 id);
 void func_8010CA30_puddle_paddle(s16 index, f32 x, f32 y, f32 z);
