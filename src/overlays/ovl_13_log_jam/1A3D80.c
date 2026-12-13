@@ -121,7 +121,22 @@ void func_801060C4_log_jam(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801060E8_log_jam);
+extern s32 D_8010DF90_log_jam;
+extern s16 D_8010DF92_log_jam[];
+
+void func_801060E8_log_jam(omObjData *obj) {
+    if (D_8010DF90_log_jam != 0) {
+        if (D_8010DF90_log_jam == 1) {
+            obj->func = (omObjFunc)func_801060C4_log_jam;
+        }
+        D_8010DF90_log_jam--;
+    } else if (D_800D530C_main == 1 && WipeStatGet() == 0) {
+        D_8010DF90_log_jam = 16;
+        WipeCreateOut(0, D_8010DF92_log_jam[0]);
+        HuAudSeqFadeOut(D_8010DF92_log_jam[0]);
+        func_8004AB0C_main(D_8010DF92_log_jam[0]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80106190_log_jam);
 
