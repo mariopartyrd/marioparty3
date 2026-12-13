@@ -626,7 +626,56 @@ void func_8010778C_option(Vec *pos, Vec *target, s32 time) {
     D_80114764_option = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_801077BC_option);
+void func_801077BC_option(omObjData *obj) {
+    Vec eye;
+    Vec at;
+    Vec up;
+    Vec p0;
+    Vec p1;
+    Vec dir;
+    Vec t0;
+    Vec t1;
+    Vec d0;
+    Vec d1;
+    f32 t;
+    f32 s;
+    f32 l0;
+    f32 len;
+
+    len = (f32)D_80114728_option.time / (f32)D_80114728_option.duration;
+    if (len < 0.0f) {
+        len = 0.0f;
+    }
+    t = len;
+    if (len > 1.0f) {
+        t = 1.0f;
+    }
+    HuVecCopy3F(&p0, &D_80114728_option.pos);
+    HuVecCopy3F(&p1, &D_80114728_option.pos2);
+    HuVecCopyXYZ(&eye, (p1.x - p0.x) * t + p0.x, (p1.y - p0.y) * t + p0.y, (p1.z - p0.z) * t + p0.z);
+    HuVecCopy3F(&t0, &D_80114728_option.target);
+    HuVecCopy3F(&t1, &D_80114728_option.target2);
+    HuVecCopyXYZ(&at, (t1.x - t0.x) * t + t0.x, (t1.y - t0.y) * t + t0.y, (t1.z - t0.z) * t + t0.z);
+    HuVecCopyXYZ(&d0, t0.x - p0.x, 0.0f, t0.z - p0.z);
+    HuVecCopyXYZ(&d1, t1.x - p1.x, 0.0f, t1.z - p1.z);
+    s = sindf(t * 90.0f);
+    if (D_80114764_option != 0) {
+        func_80107B80_option(&d0, &d1, s, &dir);
+    } else {
+        func_80107D64_option(&d0, &d1, s, &dir);
+    }
+    l0 = HuVecGetLength3F(&d0);
+    len = (HuVecGetLength3F(&d1) - l0) * s + l0;
+    HuVecCopyXYZ(&at, len * dir.x + eye.x, (t1.y - t0.y) * t + t0.y, len * dir.z + eye.z);
+    if (D_80114728_option.time > D_80114728_option.duration) {
+        omDelObj(obj);
+        func_80106508_option(&D_80114728_option.pos2, &D_80114728_option.target2, &up);
+        D_80114728_option.obj = NULL;
+    } else {
+        D_80114728_option.time++;
+        func_80106508_option(&eye, &at, &up);
+    }
+}
 
 omObjData *func_80107AD4_option(Vec *pos, Vec *target, s32 time) {
     omObjData *obj = func_80106F88_option(pos, target, time);
