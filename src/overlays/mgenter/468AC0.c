@@ -147,7 +147,71 @@ void func_80106710_mgenter(u8 *str) {
     *str = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_8010677C_mgenter);
+s32 strlen(char *);
+extern s16 D_80109B2C_mgenter;
+extern s16 D_80109B30_mgenter;
+
+void func_8010677C_mgenter(void) {
+    MgEnterMes mes[3];
+    u8 buf[32];
+    u8 *str;
+    u8 c;
+    s16 cur;
+    s16 len;
+    s16 n;
+    s16 sel;
+    s16 i;
+    s16 j;
+    f32 x;
+
+    cur = D_80109B2C_mgenter;
+    for (i = 0; i < 3; i++) {
+        str = func_800364DC_main(i + 0x4608);
+        len = strlen((char *)str);
+        n = 0;
+        for (j = 0; j <= len; j++) {
+            c = str[j];
+            if (c < 0x30 && c != 0x20) {
+                continue;
+            }
+            buf[n++] = c;
+        }
+        buf[n] = 0;
+        sel = func_8003A308_main((char *)&mes[i], (char *)buf, 0, -1, -1);
+        func_80054904_main(mes[i].group[sel], 0, -340, 52);
+        mes[i].len = n;
+        func_800365E8_main(str);
+    }
+    while (TRUE) {
+        if (D_80109B24_mgenter == 0) {
+            for (i = 0; i < 11; i++) {
+                x = sindf(i * 9.0f) * 160.0f;
+                func_80054904_main(mes[cur].group[sel], 0, x, 52);
+                HuPrcVSleep();
+            }
+        }
+        if (D_80109B30_mgenter != 0) {
+            for (i = 1; i < 6; i++) {
+                x = (1.0f - cosdf(i * 18.0f)) * 240.0f * D_80109B30_mgenter + 160.0f;
+                func_80054904_main(mes[cur].group[sel], 0, x, 52);
+                HuPrcVSleep();
+            }
+            cur += D_80109B30_mgenter;
+            if (cur >= 3) {
+                cur = 0;
+            }
+            if (cur < 0) {
+                cur = 2;
+            }
+            for (i = 1; i < 6; i++) {
+                x = -(1.0f - sindf(i * 18.0f)) * 240.0f * D_80109B30_mgenter + 160.0f;
+                func_80054904_main(mes[cur].group[sel], 0, x, 52);
+                HuPrcVSleep();
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgenter/468AC0", D_80109AC0_mgenter);
 
