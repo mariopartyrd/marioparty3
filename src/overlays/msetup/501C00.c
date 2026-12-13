@@ -97,6 +97,8 @@ typedef struct ModelInst4 {
     s16 motion;
 } ModelInst4;
 
+void func_8010BC18_msetup(s32, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801059A0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105C4C_msetup);
@@ -487,7 +489,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80109F04_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80109F7C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010A10C_msetup);
+s16 func_8010A10C_msetup(s16 arg0) {
+    s32 i;
+
+    if (D_8011AA41_msetup != 0) {
+        for (i = 0; i < (s16)D_8011A880_msetup; i++) {
+            D_8011A9F2_msetup[i].unk0 = 7;
+        }
+        D_8011A882_msetup = 3;
+        do {
+            HuPrcVSleep();
+        } while (D_8011A882_msetup != 0);
+    } else {
+        D_8011A990_msetup = 1;
+    }
+    if (D_8011A886_msetup == -1) {
+        HuAudFXPlay(0x2E4);
+        func_8010BC18_msetup(1, D_8011A880_msetup);
+    }
+    if (D_8011A886_msetup < 0) {
+        arg0--;
+    } else {
+        arg0++;
+    }
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010A204_msetup);
 
