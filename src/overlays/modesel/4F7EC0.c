@@ -21,7 +21,7 @@ typedef struct ModeselMotion {
 } ModeselMotion;
 ModeselMotion *func_8001D33C_main(s16, char *);
 void func_80088800_main(f32 (*)[4], f32, f32, f32);
-void func_80109CEC_modesel(s32);
+omObjData *func_80109CEC_modesel(s32);
 void func_8010B75C_modesel(s32, f32, f32, f32, f32);
 void func_8010B804_modesel(s32, s32);
 typedef struct ModeselStar {
@@ -1605,7 +1605,24 @@ void func_80109C8C_modesel(s32 index) {
     D_80110C70_modesel[index].obj = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80109CEC_modesel);
+void func_80109BC0_modesel(omObjData *);
+
+omObjData *func_80109CEC_modesel(s32 idx) {
+    omObjData *obj;
+    s32 i;
+
+    i = idx - 7;
+    if (D_80110C70_modesel[i].obj != NULL) {
+        func_80109C8C_modesel(idx);
+    }
+    obj = omAddObj(6, 0, 0, -1, func_80109BC0_modesel);
+    D_80110C70_modesel[i].obj = obj;
+    obj->work[0] = idx;
+    obj->work[1] = rand8() & 0xFF;
+    D_80110C68_modesel[i].unk00 = 0;
+    D_80110C68_modesel[i].unk04 = 0;
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80109DB8_modesel);
 
