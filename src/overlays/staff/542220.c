@@ -144,7 +144,41 @@ end:
     obj->func = func_80105CB4_staff;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105CB4_staff);
+extern s16 D_80111516_staff;
+extern s16 D_80111532_staff;
+
+void func_80105CB4_staff(omObjData *obj) {
+    s32 stat;
+
+    if (WipeStatGet() != 0) {
+        return;
+    }
+    func_8005F524_main();
+    stat = 0x14;
+    switch (D_8011155C_staff) {
+        case 0:
+        default:
+            if (D_80111512_staff != 0) {
+                omovlhisidx = -1;
+                omOvlCallEx(0x58, 0, 0x84);
+            } else {
+                omOvlReturnEx(1);
+            }
+            break;
+        case 2:
+            omOvlCallEx(D_80111516_staff, D_80111532_staff, stat);
+            break;
+        case 1:
+            omOvlGotoEx(D_80111516_staff, D_80111532_staff, stat);
+            break;
+        case 3:
+            omOvlGotoEx(D_80111516_staff, D_80111532_staff, 0x4090);
+            break;
+        case 4:
+            omOvlGotoEx(D_80111516_staff, D_80111532_staff, 0x92);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105DB8_staff);
 
