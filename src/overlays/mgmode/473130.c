@@ -732,7 +732,37 @@ void func_8010E40C_mgmode(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010E494_mgmode);
+void func_8010E494_mgmode(s16 mode) {
+    Vec pos[4];
+    s16 grp[4];
+    s16 n;
+    s16 i;
+    s16 k;
+    s16 g;
+
+    n = (mode != 4) ? 4 : 2;
+    for (i = 0; i < n; i++) {
+        grp[i] = D_800D1720_main[0x800 + i];
+    }
+    g = k = 0;
+    for (g = k = 0; g < n || k < n; g++) {
+        for (i = 0; i < n; i++) {
+            if (g == grp[i]) {
+                pos[i].x = k * 80 - 122;
+                pos[i].y = 26.0f;
+                pos[i].z = -312.0f;
+                grp[i] = -1;
+                k++;
+            }
+        }
+    }
+    for (i = 0; i < n; i++) {
+        func_8001C258_main(D_8011B8B6_mgmode[i], 4, 0);
+        Hu3DModelPosSet(D_8011B8B6_mgmode[i], pos[i].x, pos[i].y, pos[i].z);
+        func_8001C258_main(D_8011B8E8_mgmode[i], 4, 0);
+        Hu3DModelPosSet(D_8011B8E8_mgmode[i], pos[i].x, pos[i].y, pos[i].z);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010E6F0_mgmode);
 
