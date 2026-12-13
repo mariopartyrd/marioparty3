@@ -408,7 +408,50 @@ void func_80113204_mgmode(void) {
     func_8001C258_main(D_8011B8B0_mgmode[14], 4, 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801134C0_mgmode);
+extern u16 empstrline;
+extern s16 D_801195BC_mgmode[];
+extern u8 D_801195C4_mgmode[];
+extern u8 D_801195C8_mgmode[];
+#define MGQ_LIST ((s16 *)&empstrline + 4)
+
+void func_801134C0_mgmode(void) {
+    u8 cnt[4] = { 0, 0, 0, 0 };
+    s16 i;
+    s16 tries;
+    s16 r;
+
+    tries = 0;
+    do {
+        for (i = 0; i < 4; i++) {
+            cnt[i] = 0;
+        }
+        r = (u8)(rand8() & 3);
+        MGQ_LIST[0] = r;
+        cnt[r]++;
+        for (i = 1; i < 8; i++) {
+            do {
+                r = (u8)(rand8() & 3);
+            } while (MGQ_LIST[i - 1] == r);
+            cnt[r]++;
+            if (D_801195C4_mgmode[r] < cnt[r]) {
+                break;
+            }
+            MGQ_LIST[i] = r;
+        }
+        if (i == 8 && MGQ_LIST[0] != MGQ_LIST[7]) {
+            break;
+        }
+        tries++;
+    } while (tries < 100);
+    if (tries == 100) {
+        for (i = 0; i < 8; i++) {
+            MGQ_LIST[i] = D_801195C8_mgmode[i];
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        MGQ_LIST[i] = D_801195BC_mgmode[MGQ_LIST[i]];
+    }
+}
 
 extern s16 D_800D1F2C_main;
 extern s32 D_800CE298_main;
@@ -955,8 +998,6 @@ void func_80115C5C_mgmode(s32 arg0) {
 void func_80115CAC_mgmode(s16 arg0) {
     func_80115CDC_mgmode(D_801195D0_mgmode, 2, arg0, 4);
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/479470", D_8011A688_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115CDC_mgmode);
 
