@@ -5,7 +5,11 @@ void func_800138EC_main(s16, s32, s32);
 s32 func_80013928_main(s16);
 void func_80013954_main(s16, s32);
 void func_8010F04C_staff(s16, u32);
-void func_8010F3E4_staff(s16, f32, f32, f32, f32, f32, f32, s32, s32, s32);
+typedef struct StaffParticle {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk8;
+} StaffParticle;
+StaffParticle *func_8010F3E4_staff(s16, f32, f32, f32, f32, f32, f32, s32, s32, s32);
 void func_8010F4C4_staff(s16);
 void func_8010F9D4_staff(s16);
 
@@ -1842,7 +1846,131 @@ void func_8010FB28_staff(void) {
     work->unk_20 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010FB88_staff);
+typedef struct StaffColor {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} StaffColor;
+extern StaffColor D_801111E0_staff[];
+
+void func_8010FB88_staff(void) {
+    s16 rot[2];
+    Vec pos[2];
+    Vec prev[2];
+    f32 angle[2];
+    f32 tilt[2];
+    StaffResultWork *work;
+    StaffResultBC *bc;
+    HmfData *hmf;
+    HmfModelData_Unk64_Unk60_Unk54_Struct *p;
+    StaffParticle *part;
+    s16 model;
+    s16 i;
+    s16 j;
+    s16 n;
+    s16 c;
+    f32 s;
+    f32 t;
+    f32 a;
+    f32 tc;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+    f32 ox;
+    f32 oy;
+    f32 oz;
+
+    work = HuPrcCurrentGet()->user_data;
+    model = func_8000B108_main(0xB0034, 0x6A8);
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    hmf = HmfModelData[model].hmf;
+    for (i = 0; i < hmf->unk10; i++) {
+        n = hmf->unk60[i].unk22;
+        p = hmf->unk60[i].unk54;
+        for (j = 0; j < n; j++, p++) {
+            p->unk00 |= 0x80;
+        }
+    }
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_80013390_main(model, -1, 0, func_8010F4C4_staff);
+    func_800138EC_main(model, 8, 8);
+    bc = (StaffResultBC *)HmfModelData[model].unkBC;
+    func_8001C258_main(model, 4, 4);
+    func_8001C258_main(model, 4, 0);
+    func_80013954_main(model, 0);
+    bc->unk18 = func_8010F9D4_staff;
+    func_800138EC_main(model, 2, 0);
+    work->unk_30 = work->unk_18;
+    pos[0].x = sindf(0.0f) * 150.0f + work->unk_30.x;
+    pos[0].y = work->unk_30.y;
+    pos[0].z = cosdf(0.0f) * 150.0f + work->unk_30.z;
+    prev[0] = pos[0];
+    tilt[0] = angle[0] = 0.0f;
+    rot[0] = 0;
+    pos[1].x = sindf(180.0f) * 150.0f + work->unk_30.x;
+    pos[1].y = work->unk_30.y;
+    pos[1].z = cosdf(180.0f) * 150.0f + work->unk_30.z;
+    prev[1] = pos[1];
+    tilt[1] = angle[1] = 180.0f;
+    rot[1] = 180;
+    while (TRUE) {
+        HuPrcVSleep();
+        for (j = 0; j < 2; j++) {
+            prev[j] = pos[j];
+            dx = sindf(rot[j]) * 150.0f;
+            dz = cosdf(rot[j]) * 150.0f;
+            t = sindf(tilt[j]) * 10.0f;
+            pos[j].x = dx * cosdf(t) + work->unk_30.x;
+            pos[j].y = dx * -sindf(t) + work->unk_30.y;
+            pos[j].z = dz + work->unk_30.z;
+            rot[j] += 5;
+            if (rot[j] > 360) {
+                rot[j] -= 360;
+            }
+            angle[j] += 20.0f;
+            if (angle[j] > 360.0f) {
+                angle[j] -= 360.0f;
+            }
+            tilt[j] += 1.0f;
+            if (tilt[j] > 360.0f) {
+                tilt[j] -= 360.0f;
+            }
+            dx = prev[j].x - pos[j].x;
+            dy = prev[j].y - pos[j].y;
+            dz = prev[j].z - pos[j].z;
+            len = HuSqrtf(dx * dx + dy * dy + dz * dz);
+            if (len == 0.0f) {
+                continue;
+            }
+            dx /= len;
+            dy /= len;
+            dz /= len;
+            t = angle[j];
+            ox = dx * dy * (1.0f - cosdf(t)) - dz * sindf(t);
+            oy = dy * dy + (1.0f - dy * dy) * cosdf(t);
+            oz = dy * dz * (1.0f - cosdf(t)) + dx * sindf(t);
+            ox = (dx * 0.7f + ox * 0.3f) * len * 0.7f;
+            oy = (dy * 0.7f + oy * 0.3f) * len * 0.7f;
+            oz = (dz * 0.7f + oz * 0.3f) * len * 0.7f;
+            c = rand8() & 3;
+            part = func_8010F3E4_staff(model, pos[j].x, pos[j].y, pos[j].z, ox, oy, oz, D_801111E0_staff[c].r, D_801111E0_staff[c].g, D_801111E0_staff[c].b);
+            part->unk8 = 1.0f;
+            ox = -(dx * dy * (1.0f - cosdf(t)) - dz * sindf(t));
+            oy = -(dy * dy + (1.0f - dy * dy) * cosdf(t));
+            oz = -(dy * dz * (1.0f - cosdf(t)) + dx * sindf(t));
+            ox = (dx * 0.7f + ox * 0.3f) * len * 0.7f;
+            oy = (dy * 0.7f + oy * 0.3f) * len * 0.7f;
+            oz = (dz * 0.7f + oz * 0.3f) * len * 0.7f;
+            c = rand8() & 3;
+            part = func_8010F3E4_staff(model, pos[j].x, pos[j].y, pos[j].z, ox, oy, oz, D_801111E0_staff[c].r, D_801111E0_staff[c].g, D_801111E0_staff[c].b);
+            part->unk8 = 1.0f;
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/staff/543FC0", D_80111430_staff);
 
