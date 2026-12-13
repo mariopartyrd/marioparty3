@@ -173,7 +173,45 @@ void func_8010B124_inst(void) {
     D_8010DC94_inst = (void *)func_8010B2A4_inst;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010B2A4_inst);
+extern s32 D_8010D5A0_inst;
+void func_801080FC_inst(void);
+void func_8010A750_inst(void);
+
+void func_8010B2A4_inst(omObjData *obj) {
+    f32 rot[16];
+    f32 tmp[16];
+    f32 len;
+    s16 *count;
+    s8 i;
+
+    len = D_800CCF58_main[HmfModelData[obj->model[5]].unk02].unk02 - 20.0f;
+    count = D_8010D4C0_inst[D_8010D40A_inst].a;
+    for (i = 0; i < *count; i++) {
+        func_8008A120_main(rot, 1.0f / len * D_8010D414_inst);
+        func_8002367C_main(tmp, HmfModelData[obj->model[i + 1]].mtx);
+        func_80018044_main(rot, tmp, HmfModelData[obj->model[i + 1]].mtx);
+    }
+    count = D_8010D4C0_inst[D_8010D40A_inst].b;
+    for (i = 0; i < *count; i++) {
+        func_8008A120_main(rot, 1.0f / len * D_8010D414_inst);
+        func_8002367C_main(tmp, HmfModelData[obj->model[i + 10]].mtx);
+        func_80018044_main(rot, tmp, HmfModelData[obj->model[i + 10]].mtx);
+    }
+    D_8010D5A0_inst++;
+    if (D_8010D5A0_inst == len) {
+        count = D_8010D4C0_inst[D_8010D40A_inst].a;
+        for (i = 0; i < *count; i++) {
+            func_8001C258_main(obj->model[i + 5], 4, 4);
+        }
+        count = D_8010D4C0_inst[D_8010D40A_inst].b;
+        for (i = 0; i < *count; i++) {
+            func_8001C258_main(obj->model[i + 15], 4, 4);
+        }
+        func_801080FC_inst();
+        D_8010DC94_inst = (void *)func_8010A750_inst;
+        D_8010D5A0_inst = 0;
+    }
+}
 
 void func_8010B628_inst(omObjData *obj) {
     f32 rot[16];
