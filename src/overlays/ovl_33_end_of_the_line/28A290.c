@@ -65,6 +65,9 @@ typedef struct EolCart3C {
 } EolCart3C;
 extern omObjData *D_8010C744_end_of_the_line[];
 
+void func_8010C574_end_of_the_line(void);
+extern s16 D_8010C5C8_end_of_the_line[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 void func_80105E0C_end_of_the_line(omObjData *obj) {
@@ -305,7 +308,16 @@ void func_8010C3F4_end_of_the_line(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010C47C_end_of_the_line);
+void func_8010C47C_end_of_the_line(omObjData *obj) {
+    u16 idx = *(u16 *)obj->data;
+
+    omSetTra(D_8010C74C_end_of_the_line[idx], obj->trans.x + 150.0f, obj->trans.y + 50.0f, obj->trans.z + 100.0f);
+    omSetSca(D_8010C74C_end_of_the_line[idx], 3.0f, 3.0f, 3.0f);
+    func_8001C258_main(D_8010C74C_end_of_the_line[idx]->model[0], 4, 0);
+    func_8001C8A8_main(D_8010C74C_end_of_the_line[idx]->model[0], D_8010C5C8_end_of_the_line[idx]);
+    func_8001C814_main(D_8010C74C_end_of_the_line[idx]->model[0], 2, 2);
+    D_8010C74C_end_of_the_line[idx]->func = (void (*)(omObjData *))func_8010C574_end_of_the_line;
+}
 
 void func_8010C574_end_of_the_line(void) {
 }
