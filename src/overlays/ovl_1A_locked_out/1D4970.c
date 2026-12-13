@@ -52,6 +52,13 @@ void func_800E1310_minigame(omObjData *, f32);
 void func_800E131C_minigame(omObjData *, f32);
 void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
 
+void func_800E1490_minigame(s32);
+void func_80106134_locked_out(omObjData *);
+u32 func_80109D70_locked_out(void);
+void func_80106424_locked_out(omObjData *);
+extern s16 D_8010A674_locked_out;
+extern s16 D_8010A67A_locked_out;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801059A0_locked_out);
 
 void func_80105B38_locked_out(omObjData *obj) {
@@ -108,7 +115,18 @@ void func_80105F74_locked_out(f32 x, f32 y, f32 dist, Vec *out) {
     out->z = mf[3][2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106040_locked_out);
+void func_80106040_locked_out(void) {
+    omObjData *obj;
+
+    D_800EBE28_minigame = 0;
+    func_800E1490_minigame(0);
+    D_8010A67A_locked_out = (f32)(s32)func_80109D70_locked_out() * 1.52587890625e-05 * 3.0;
+    obj = omAddObj(5, 8, 0, -1, func_80106134_locked_out);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    obj = omAddObj(5, 1, 0, -1, func_80106424_locked_out);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    D_8010A674_locked_out = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106134_locked_out);
 
