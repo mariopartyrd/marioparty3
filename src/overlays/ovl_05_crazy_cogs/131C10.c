@@ -77,6 +77,11 @@ void func_8010694C_crazy_cogs(omObjData *);
 f32 func_80105BD0_crazy_cogs(omObjData *);
 extern s8 D_8010B996_crazy_cogs;
 
+void func_801074A0_crazy_cogs(omObjData *);
+extern omObjData *D_8010BC00_crazy_cogs;
+extern u8 D_8010DE64_crazy_cogs;
+extern u8 D_8010DE69_crazy_cogs;
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -277,7 +282,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010728C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801074A0_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80107778_crazy_cogs);
+void func_80107778_crazy_cogs(void) {
+    omObjData *obj;
+    u16 type;
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            break;
+        }
+    }
+    switch (i) {
+        case 1:
+            type = 1;
+            break;
+        case 2:
+            type = 2;
+            break;
+        case 3:
+            type = 3;
+            break;
+        case 0:
+        default:
+            type = 0;
+            break;
+    }
+    obj = omAddObj(0x2BC, 3, 4, -1, func_801074A0_crazy_cogs);
+    obj->work[0] = type;
+    D_8010BC00_crazy_cogs = obj;
+    D_8010DE64_crazy_cogs = ((u8 *)obj->work)[3];
+    D_8010DE69_crazy_cogs = GwPlayer[obj->work[0]].chr;
+}
 
 void func_8010787C_crazy_cogs(void) {
 }
