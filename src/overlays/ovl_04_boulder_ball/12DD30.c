@@ -18,6 +18,20 @@ extern Vec D_80109720_boulder_ball;
 
 extern Vec D_80109738_boulder_ball;
 
+typedef struct BbInput {
+    char pad0[0x57];
+    s8 pad;
+    char pad58;
+    s8 player;
+} BbInput;
+s32 func_800E6E8C_minigame(void *);
+void func_800E6F0C_minigame(s32);
+extern s32 D_8010975C_boulder_ball;
+extern u16 D_8010988E_boulder_ball;
+extern u16 D_80109892_boulder_ball;
+extern u8 D_80109897_boulder_ball;
+extern u8 D_8010989B_boulder_ball;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801059A0_boulder_ball);
 
 void func_80105E74_boulder_ball(void) {
@@ -40,7 +54,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80106DA
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_8010707C_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107194_boulder_ball);
+s32 func_80107194_boulder_ball(omObjData *obj) {
+    BbInput *work = obj->data;
+
+    if (GwPlayer[work->player].stat & 1) {
+        D_800D5558_main[work->pad] = D_80109892_boulder_ball;
+        D_800CDA7C_main[work->pad] = D_8010988E_boulder_ball;
+        D_800CBB6E_main[work->pad] = D_80109897_boulder_ball;
+        D_800D20A1_main[work->pad] = D_8010989B_boulder_ball;
+    }
+    if ((u8)func_800E6E8C_minigame(work) == 2 && obj->trans.z <= -600.0f) {
+        func_800E6F0C_minigame(3);
+        D_8010975C_boulder_ball = 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107298_boulder_ball);
 
