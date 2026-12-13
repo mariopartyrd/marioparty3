@@ -2949,7 +2949,24 @@ void func_8010E5B8_modesel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010E5F0_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010E6D8_modesel);
+void func_8010E5F0_modesel(omObjData *);
+
+void func_8010E6D8_modesel(s32 idx) {
+    omObjData *obj;
+
+    if (D_80110CF8_modesel[idx].obj == NULL) {
+        obj = omAddObj(6, 0, 0, -1, func_8010E5F0_modesel);
+        obj->work[0] = idx;
+        D_80110CF8_modesel[idx].obj = obj;
+        if (idx < 10) {
+            if (idx >= 7) {
+                ((s32 *)&D_80110CF8_modesel[idx])[-1] = 45;
+                return;
+            }
+        }
+        ((s32 *)&D_80110CF8_modesel[idx])[-1] = 20;
+    }
+}
 
 void func_8010E790_modesel(Process *arg0) {
     omDelPrcObj(arg0);
