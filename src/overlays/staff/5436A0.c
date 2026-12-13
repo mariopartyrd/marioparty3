@@ -408,9 +408,10 @@ typedef struct StaffActor {
     /* 0x00 */ char unk00[0x1C];
     /* 0x1C */ s16 model;
     /* 0x1E */ s16 mot;
-    /* 0x20 */ char unk20[2];
+    /* 0x20 */ s16 unk20;
     /* 0x22 */ StaffVec16 pos;
-    /* 0x28 */ char unk28[0xA];
+    /* 0x28 */ s16 unk28[4];
+    /* 0x30 */ s16 unk30;
     /* 0x32 */ s16 anim;
     /* 0x34 */ u16 unk34;
     /* 0x36 */ char unk36[4];
@@ -463,11 +464,98 @@ StaffActorDef *func_80109D74_staff(StaffActor *actor, StaffActorDef *def) {
     return def;
 }
 
+StaffActorDef *func_80109F34_staff(StaffActor *actor, StaffActorDef *def);
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_80109F34_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010A848_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010B1E0_staff);
+void func_8010A848_staff(void);
+typedef struct StaffActorWork {
+    /* 0x00 */ StaffActor *actors;
+    /* 0x04 */ s16 state;
+    /* 0x06 */ char unk06[6];
+} StaffActorWork; // sizeof 0xC
+extern StaffActorDef D_80110704_staff[];
+
+void func_8010B1E0_staff(void) {
+    StaffActor actors[3];
+    StaffActorWork *work;
+    Process *proc;
+    StaffActorDef *def;
+    StaffActor *actor;
+    s16 state;
+    s32 i;
+
+    work = HuMemAllocTag(sizeof(StaffActorWork), 0x7918);
+    memset(work, 0, sizeof(StaffActorWork));
+    state = 0;
+    HuPrcCurrentGet()->user_data = work;
+    proc = omAddPrcObj(func_8010A848_staff, 0x4000, 0x800, 0);
+    proc->user_data = actors;
+    work->actors = actors;
+    def = func_80109D74_staff(actors, D_80110704_staff);
+    while (state >= 0) {
+        if (state != work->state) {
+            switch (work->state) {
+                case 0:
+                    state = work->state;
+                    break;
+                case 1:
+                    state = -1;
+                    continue;
+                default:
+                    state = work->state;
+                    break;
+            }
+        }
+        for (actor = actors, i = 0; i < 3; i++, actor++) {
+            if (actor->unk3A != 0 && (actor->unk3A & 4)) {
+                def = func_80109F34_staff(actor, def);
+            }
+        }
+        HuPrcVSleep();
+    }
+    omDelPrcObj(proc);
+    for (actor = actors, i = 0; i < 3; i++, actor++) {
+        if (actor->unk3A == 0) {
+            continue;
+        }
+        actor->unk3A = 0;
+        switch ((s16)actor->unk34) {
+            case 7:
+                for (i = 0; i < 4; i++) {
+                    func_8001ACDC_main(actor->unk28[i]);
+                }
+                func_80033354_main(actor->unk20);
+                func_80033354_main(actor->unk30);
+                break;
+            case 4:
+            case 8:
+            case 10:
+                func_8001ACDC_main(actor->unk28[0]);
+                break;
+            case 12:
+                func_80046558_main(actor->model);
+                break;
+        }
+        if (actor->anim >= 0) {
+            func_80033354_main(actor->anim);
+        }
+        if (actor->model >= 0) {
+            func_8001ACDC_main(actor->model);
+        }
+        if (actor->mot >= 0) {
+            func_8001ACDC_main(actor->mot);
+        }
+        actor->model = -1;
+        actor->mot = -1;
+    }
+    HuMemFree(work);
+    omDelPrcObj(NULL);
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 void func_8010B430_staff(s16 group, s16 member, s16 dx, s16 dy) {
     HuSprGrp *grp = HuSprGrpData[group];
