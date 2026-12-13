@@ -2228,7 +2228,123 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112DBC_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010C9B4_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010CCA8_filesel);
+typedef struct FileSelPts {
+    f32 x0;
+    f32 y0;
+    f32 x1;
+    f32 y1;
+} FileSelPts;
+extern FileSelPts D_80112DF8_filesel;
+extern char D_80112A64_filesel[];
+
+s32 func_8010CCA8_filesel(void) {
+    FileSelPts pts;
+    s32 x;
+    s32 y;
+    s32 tx;
+    s32 ty;
+    s32 ret;
+    s32 btn;
+    s32 sel;
+    s32 timer;
+    s32 i;
+    s32 pad;
+    s32 res;
+    f32 t;
+    s16 *win;
+
+    timer = 0;
+    pts = D_80112DF8_filesel;
+    sel = 1;
+    func_80105FBC_filesel(0x12, pts.x1, pts.y1);
+    func_80105F24_filesel(0x12);
+    func_801076D0_filesel(4, 0x2A0E);
+    while (TRUE) {
+        HuPrcVSleep();
+        btn = D_800D1244_main;
+        pad = func_80111B14_filesel(0);
+        if (pad != -1) {
+            btn |= pad;
+        }
+        if (D_800D5558_main[0] & 0x4000) {
+            ret = -1;
+            break;
+        }
+        if (D_800D5558_main[0] & 0x8000) {
+            func_80105FA0_filesel(0x12);
+            if (sel == 0) {
+                HuAudFXPlay(3);
+                if (_CheckFlag(0x18)) {
+                    func_801076D0_filesel(4, 0x2A0F);
+                    func_8010782C_filesel(4);
+                    res = ((s32(*)(s32, s16, s32))func_801077D8_filesel)(4, 0, 0);
+                    if (res == 0) {
+                        ret = 1;
+                        break;
+                    }
+                    if (res == 1) {
+                        func_801076D0_filesel(4, 0x2A10);
+                        func_8010782C_filesel(4);
+                        if (((s32(*)(s32, s16, s32))func_801077D8_filesel)(4, 0, 0) == 0) {
+                            win = &D_80114188_filesel;
+                            func_801076D0_filesel(4, (u32)D_80112A64_filesel);
+                            HuPrcVSleep();
+                            func_8005B63C_main(*win, 0x11, 0);
+                            func_801076D0_filesel(4, 0x2A18);
+                            func_8010782C_filesel(4);
+                            func_801076D0_filesel(4, 0x2A19);
+                            func_8010782C_filesel(4);
+                            ret = (((s32(*)(s32, s16, s32))func_801077D8_filesel)(4, 1, 0) != 0) ? -1 : 2;
+                            func_8005B63C_main(*win, -1, 0x11);
+                            break;
+                        }
+                    }
+                } else {
+                    ret = 2;
+                    break;
+                }
+                func_801076D0_filesel(4, 0x2A0D);
+                func_80105F84_filesel(0x12);
+            } else {
+                HuAudFXPlay(3);
+                ret = 0;
+                break;
+            }
+        } else if (btn & 0x300) {
+            sel = !(btn & 0x200);
+            if (sel == 0) {
+                func_80106014_filesel(0x12, &x, &y);
+                tx = pts.x0;
+                ty = pts.y0;
+                for (i = 0; i < 5; i++) {
+                    t = i * 0.25f;
+                    func_80105FBC_filesel(0x12, x + t * (tx - x), y + t * (ty - y));
+                    HuPrcVSleep();
+                }
+                func_80105FBC_filesel(0x12, pts.x0, pts.y0);
+                func_801076D0_filesel(4, 0x2A0D);
+            } else {
+                func_80106014_filesel(0x12, &x, &y);
+                tx = pts.x1;
+                ty = pts.y1;
+                for (i = 0; i < 5; i++) {
+                    t = i * 0.25f;
+                    func_80105FBC_filesel(0x12, x + t * (tx - x), y + t * (ty - y));
+                    HuPrcVSleep();
+                }
+                func_80105FBC_filesel(0x12, pts.x1, pts.y1);
+                func_801076D0_filesel(4, 0x2A0E);
+            }
+        }
+        func_8010AB58_filesel(0x12, -(timer / 8));
+        timer = (timer < 20) ? timer + 1 : 0;
+    }
+    func_80105F54_filesel(0x12);
+    func_80108D74_filesel();
+    func_8010DEEC_filesel();
+    func_8010E1B4_filesel();
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010D13C_filesel);
 
