@@ -643,7 +643,60 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114804_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801149F4_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114C80_mgmode);
+void func_80115BB8_mgmode(s16);
+void func_80115A9C_mgmode(s16, s16, s16);
+
+s16 func_80114C80_mgmode(void) {
+    s16 n;
+    s16 d;
+
+    n = 0;
+    func_80115A9C_mgmode(0xB8, 0x7E, 0);
+    while (TRUE) {
+        HuPrcVSleep();
+        if ((D_800D5558_main[D_8011B808_mgmode] & 0x8000) && n != 0) {
+            HuAudFXPlay(0x247);
+            break;
+        }
+        if (D_800D5558_main[D_8011B808_mgmode] & 0x4000) {
+            HuAudFXPlay(4);
+            n = -1;
+            break;
+        }
+        if (D_800D0590_main[D_8011B808_mgmode] & 0x200) {
+            d = 10;
+        } else if (D_800D0590_main[D_8011B808_mgmode] & 0x100) {
+            d = -10;
+        } else if (D_800D0590_main[D_8011B808_mgmode] & 0x800) {
+            d = 1;
+        } else if (D_800D0590_main[D_8011B808_mgmode] & 0x400) {
+            d = -1;
+        } else {
+            d = 0;
+        }
+        if (d != 0) {
+            HuAudFXPlay(0x246);
+        }
+        if ((n == MGQ_COIN || n == 100) && d > 0) {
+            n = 0;
+        } else if (n + d >= 100 || MGQ_COIN < n + d) {
+            n = MGQ_COIN;
+            if (n > 100) {
+                n = 100;
+            }
+        } else if (n + d < 0) {
+            n = MGQ_COIN;
+            if (n > 100) {
+                n = 100;
+            }
+        } else {
+            n += d;
+        }
+        func_80115BB8_mgmode(n);
+        func_80115CAC_mgmode(MGQ_COIN - n);
+    }
+    return n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114EBC_mgmode);
 
