@@ -148,6 +148,16 @@ typedef struct StormPlayer58b {
 } StormPlayer58b;
 extern s32 D_8010CAAC_storm_chasers;
 
+typedef struct StormSpin40 {
+    char pad0[0x3C];
+    f32 spin;
+} StormSpin40;
+typedef struct StormPlayerC {
+    char pad0[0xC];
+    s32 chr;
+    char pad10[0x48];
+} StormPlayerC;
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -394,7 +404,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010A2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010AC7C_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010AD68_storm_chasers);
+void func_8010AD68_storm_chasers(omObjData *obj) {
+    StormPlayerC *player = (StormPlayerC *)&D_8010CD80_storm_chasers[obj->work[0]];
+    StormSpin40 *data = obj->data;
+    f32 spin;
+
+    if (data->spin != 0.0f) {
+        if (data->spin + D_8010C8E4_storm_chasers[player->chr][1] >= 360.0f) {
+            spin = data->spin + D_8010C8E4_storm_chasers[player->chr][1] - 360.0f;
+        } else {
+            spin = data->spin + D_8010C8E4_storm_chasers[player->chr][1];
+            if (spin < 0.0f) {
+                spin += 360.0f;
+            }
+        }
+        data->spin = spin;
+    }
+}
 
 void func_8010AE4C_storm_chasers(omObjData *obj) {
     s32 index = obj->work[0];
