@@ -175,7 +175,53 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801061C4_opduel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106294_opduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106350_opduel);
+extern UnkBoard4 *D_8010921C_opduel;
+extern UnkBoard4 *D_80109220_opduel;
+extern OpDuelS6 D_80109490_opduel;
+extern OpDuelS6 D_801094A8_opduel;
+
+void func_80106350_opduel(void) {
+    OpDuelS6 logos = D_80109490_opduel;
+    OpDuelS6 names = D_801094A8_opduel;
+    void *data;
+    f32 scale;
+    f32 angle;
+
+    HuPrcSleep(10);
+    D_8010921C_opduel = func_800F4528_name_81(1, 0);
+    data = DataRead(logos.v[D_80109570_opduel]);
+    D_8010921C_opduel->unk_0C[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_8010921C_opduel->unk_0A, 0, D_8010921C_opduel->unk_0C[0], 0);
+    HuSprPriSet(D_8010921C_opduel->unk_0A, 0, 10);
+    HuSprAttrSet(D_8010921C_opduel->unk_0A, 0, 0);
+    func_80054904_main(D_8010921C_opduel->unk_0A, 0, 160, 100);
+    HuSprScaleSet(D_8010921C_opduel->unk_0A, 0, 0.0f, 0.0f);
+    scale = 0.5f;
+    for (angle = 0.0f; angle <= 720.0f; angle += 45.0f) {
+        HuSprScaleSet(D_8010921C_opduel->unk_0A, 0, sindf(angle) * scale + 1.0f, sindf(angle) * scale + 1.0f);
+        scale -= 0.03125f;
+        if (scale < 0.0f) {
+            scale = 0.0f;
+        }
+        HuPrcVSleep();
+    }
+    HuPrcSleep(20);
+    HuSprScaleSet(D_8010921C_opduel->unk_0A, 0, 1.0f, 1.0f);
+    D_80109220_opduel = func_800F4528_name_81(1, 0);
+    data = DataRead(names.v[D_80109570_opduel]);
+    D_80109220_opduel->unk_0C[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_80109220_opduel->unk_0A, 0, D_80109220_opduel->unk_0C[0], 0);
+    HuSprPriSet(D_80109220_opduel->unk_0A, 0, 9);
+    HuSprAttrSet(D_80109220_opduel->unk_0A, 0, 0);
+    func_80054904_main(D_80109220_opduel->unk_0A, 0, 160, 130);
+    HuPrcSleep(75);
+    func_800F4584_name_81(D_80109220_opduel);
+    func_800F4584_name_81(D_8010921C_opduel);
+    D_80109220_opduel = NULL;
+    D_8010921C_opduel = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801066B8_opduel);
 
