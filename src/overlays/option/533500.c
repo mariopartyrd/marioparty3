@@ -242,6 +242,15 @@ typedef struct OptionObjSlot {
 
 extern OptionObjSlot D_801147B0_option[2];
 
+typedef struct OptionModelTurn {
+    /* 0x00 */ Vec unk00;
+    /* 0x0C */ Vec unk0C;
+    /* 0x18 */ Vec unk18;
+    /* 0x24 */ s32 model;
+    /* 0x28 */ omObjData *obj; // same as D_801147B0_option[].obj
+} OptionModelTurn;             // sizeof 0x2C
+extern OptionModelTurn D_80114788_option[2];
+
 void func_80012E54_main(s32);
 
 typedef struct OptionPair {
@@ -2298,7 +2307,18 @@ f32 func_8010F914_option(f32 arg0, f32 arg1) {
     return -(atan2df(arg1, arg0) - 90.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010F94C_option);
+void func_8010F94C_option(void) {
+    s32 i;
+
+    i = 0;
+    do {
+        HuVecCopyXYZ(&D_80114788_option[i].unk00, 0.0f, 0.0f, 0.0f);
+        HuVecCopyXYZ(&D_80114788_option[i].unk0C, 0.0f, 0.0f, 0.0f);
+        HuVecCopyXYZ(&D_80114788_option[i].unk18, 0.0f, 0.0f, 0.0f);
+        D_80114788_option[i].obj = NULL;
+        i++;
+    } while (i < 2);
+}
 
 void func_8010FA28_option(void) {
     s32 i;
