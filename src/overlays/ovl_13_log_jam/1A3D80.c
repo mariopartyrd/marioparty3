@@ -454,7 +454,143 @@ void func_801065E8_log_jam(omObjData *obj) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E218_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80106968_log_jam);
+typedef struct LogJamPlayerSetup {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 side;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 state;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 anims;
+    /* 0x18 */ s16 player;
+    /* 0x1A */ s16 pad;
+    /* 0x1C */ s16 chr;
+    /* 0x1E */ s16 stat;
+    /* 0x20 */ s16 level;
+    /* 0x22 */ s16 unk22;
+    /* 0x24 */ s16 unk24;
+    /* 0x26 */ s16 unk26;
+    /* 0x28 */ s16 timer;
+    /* 0x2A */ s16 interval;
+    /* 0x2C */ s16 buttons;
+    /* 0x2E */ s16 streak;
+    /* 0x30 */ s16 maxStreak;
+    /* 0x32 */ s16 motion;
+    /* 0x34 */ s16 unk34;
+} LogJamPlayerSetup;
+
+typedef struct LogJamMgObjData {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ u16 flags;
+    /* 0x52 */ char unk52[0x9A];
+    /* 0xEC */ s32 unkEC;
+} LogJamMgObjData;
+
+extern s32 D_800A178C_main[][6];
+extern s32 D_8010DFD4_log_jam[];
+extern s32 D_8010DFF4_log_jam[];
+extern char D_8010E218_log_jam[];
+void func_800E1BA8_minigame(omObjData *, u32, s32, u16, s32, s32);
+void func_800E5A00_minigame(omObjData *, u16, s32, s32, u16);
+void func_8001EF6C_main(s16, s16, char *);
+s16 func_80109A7C_log_jam(s16 row, s16 col);
+void func_8010C714_log_jam(omObjData *, s16, s32);
+void func_80106F48_log_jam(omObjData *obj);
+
+void func_80106968_log_jam(omObjData *obj) {
+    LogJamPlayerSetup *work;
+    LogJamMgObjData *data;
+    s16 chr;
+    s16 player;
+    s32 model;
+    s32 motion;
+    s32 k;
+    s16 i;
+
+    work = (LogJamPlayerSetup *)func_8010C588_log_jam(obj);
+    player = work->player;
+    work->chr = chr = GwPlayer[player].chr;
+    work->pad = GwPlayer[player].pad;
+    work->stat = GwPlayer[player].stat & 1;
+    work->level = GwPlayer[player].cpu_difficulty;
+    model = D_800A178C_main[chr][0];
+    motion = D_800A178C_main[chr][2];
+    func_800E1BA8_minigame(obj, model, motion, player, 0x6A9, 0x299);
+    data = obj->data;
+    data->flags &= ~1;
+    data->unkEC = 0;
+    if (work->side == 1) {
+        obj->model[2] = func_8000B108_main(0x340000, 0xB9);
+        func_8001C258_main(obj->model[2], 0x4000, 0x4000);
+        func_8001EF6C_main(obj->model[2], obj->model[0], D_8010E218_log_jam);
+        for (i = 0; i < 3; i++) {
+            obj->model[i + 3] = func_80109A7C_log_jam(i, 0);
+            func_8001C258_main(obj->model[i + 3], 4, 4);
+            func_8001C258_main(obj->model[i + 3], 0x4000, 0x4000);
+            func_8001EF6C_main(obj->model[i + 3], obj->model[2], "m219-item-f");
+        }
+    } else {
+        for (i = 0; i < 3; i++) {
+            obj->model[i + 3] = func_80109A7C_log_jam(i, 0);
+            func_8001C258_main(obj->model[i + 3], 4, 4);
+            func_8001C258_main(obj->model[i + 3], 0x4000, 0x4000);
+            func_8001EF6C_main(obj->model[i + 3], obj->model[0], D_8010E218_log_jam);
+        }
+    }
+    obj->model[6] = func_8000B108_main(8, 0x68D);
+    Hu3DModelScaleSet(obj->model[6], 0.5f, 0.5f, 0.5f);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 6), 1, 0x1B);
+    if (work->side == 1) {
+        func_800E5A00_minigame(obj, 3, func_80017BB8_main(chr, 0x74), 0, 0x14);
+        func_800E5A00_minigame(obj, 4, func_80017BB8_main(chr, 0x75), 0, 0xA);
+        func_800E5A00_minigame(obj, 5, func_80017BB8_main(chr, 0x81), 0, 8);
+        func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 0x76), 1, 0);
+    } else {
+        func_800E5A00_minigame(obj, 7, func_80017BB8_main(chr, 0x77), 0, 0x1E);
+        func_800E5A00_minigame(obj, 8, func_80017BB8_main(chr, 0x78), 0, 0x28);
+    }
+    if (chr == 5) {
+        func_800E5A00_minigame(obj, 9, func_80017BB8_main(chr, 0x31), 1, 0x78);
+        work->anims = D_8010DFD4_log_jam[chr] | 0x31;
+    } else if (chr == 1 || chr == 6) {
+        func_800E5A00_minigame(obj, 9, func_80017BB8_main(chr, D_8010DFF4_log_jam[0]), 1, 0x78);
+        work->anims = D_8010DFD4_log_jam[chr] | D_8010DFF4_log_jam[0];
+    } else {
+        k = rand8() & 1;
+        func_800E5A00_minigame(obj, 9, func_80017BB8_main(chr, D_8010DFF4_log_jam[k]), 1, 0x78);
+        work->anims = D_8010DFD4_log_jam[chr] | D_8010DFF4_log_jam[k];
+    }
+    func_800E5A00_minigame(obj, 0xA, func_80017BB8_main(chr, D_8010DFF4_log_jam[2]), 1, 0x78);
+    work->unk06 = -1;
+    work->unk0C = 0;
+    work->unk0A = 0;
+    work->unk22 = -1;
+    work->unk24 = -1;
+    work->unk26 = -1;
+    work->unk10 = 0;
+    work->unk0E = 0;
+    work->timer = 0;
+    work->interval = 10;
+    work->buttons = 0;
+    work->streak = 0;
+    work->maxStreak = 4 - work->level;
+    if (work->side == 0) {
+        work->state = 0;
+        func_8010C5DC_log_jam(obj, 0, 5);
+        work->motion = 0;
+    } else {
+        work->state = 5;
+        func_8010C714_log_jam(obj, 4, 7);
+        work->motion = 4;
+    }
+    work->unk34 = 0;
+    obj->func = (omObjFunc)func_80106F48_log_jam;
+}
 
 void func_80106F48_log_jam(omObjData *obj) {
     LogJamWorkC *work = (LogJamWorkC *)func_8010C588_log_jam(obj);
