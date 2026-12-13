@@ -1,5 +1,6 @@
 #include "common.h"
 #include "overlays/minigame.h"
+
 void func_8000B710_main(s32);
 s16 func_8000D658_main(s32, s32);
 void func_80021BE0_main(void *, s32);
@@ -174,7 +175,194 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CD34
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CD54_awful_tower);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_801061FC_awful_tower);
+typedef struct AwtEntry {
+    /* 0x00 */ s8 chr;
+    /* 0x01 */ s8 player;
+    /* 0x02 */ char unk02[6];
+    /* 0x08 */ s32 unk08;
+} AwtEntry;
+
+typedef struct AwtHud {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ char unk01[0x11];
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ char unk13[0xB];
+    /* 0x1E */ s16 unk1E;
+} AwtHud;
+
+typedef struct AwtTblA {
+    u8 v[8];
+} AwtTblA;
+
+typedef struct AwtTblB {
+    s32 v[8];
+} AwtTblB;
+
+typedef struct AwtTblC {
+    s32 v[2][8];
+} AwtTblC;
+
+typedef struct AwtMot {
+    s16 unk0;
+    s16 unk2;
+} AwtMot;
+
+extern AwtTblA D_8010CD2C_awful_tower;
+extern AwtTblB D_8010CD34_awful_tower;
+extern AwtTblC D_8010CD54_awful_tower;
+extern AwtEntry *D_8010D308_awful_tower[];
+extern AwtHud D_8010CB76_awful_tower;
+extern s16 D_8010CB92_awful_tower;
+extern s16 D_8010CB62_awful_tower[][2];
+extern u16 D_8010D3D8_awful_tower;
+extern AwtMot D_8010D3EC_awful_tower;
+extern u8 D_8010D3FD_awful_tower;
+extern u8 D_8010D3FE_awful_tower;
+extern s32 D_800A178C_main[][6];
+void func_80045ED0_main(s32);
+void func_80017954_main(s16, s16, s16, s16);
+
+void func_801061FC_awful_tower(void) {
+    AwtTblA a = D_8010CD2C_awful_tower;
+    AwtTblB b = D_8010CD34_awful_tower;
+    AwtTblC c = D_8010CD54_awful_tower;
+    s8 chr;
+    s16 i;
+
+    D_8010D3DC_awful_tower++;
+    switch (D_8010D3E4_awful_tower) {
+        case 0:
+            if (D_8010D3DC_awful_tower == 0x33 && D_8010D3D8_awful_tower == 0 && D_800D530C_main == 0) {
+                HuAudSeqPlay(0x33);
+            }
+            break;
+        case 3:
+            if (D_8010D3FE_awful_tower >= 0x14) {
+                func_800E6F1C_minigame();
+            }
+            break;
+    }
+    func_800E6F40_minigame();
+    switch (D_8010D3E4_awful_tower) {
+        case 0:
+            if (func_800E6E8C_minigame() == 1) {
+                D_8010D3E4_awful_tower = 1;
+                D_8010D3DC_awful_tower = 0;
+            }
+            break;
+        case 1:
+            if (func_800E6E8C_minigame() == 2) {
+                D_8010D3E4_awful_tower = 2;
+                D_8010D3DC_awful_tower = 0;
+            }
+            break;
+        case 2:
+            if (D_8010D3FC_awful_tower == 5) {
+                if (func_800E6E8C_minigame() == 3) {
+                    if (D_8010D3FC_awful_tower == 5) {
+                        D_8010D3E4_awful_tower = 6;
+                        D_8010D3FC_awful_tower = 4;
+                    } else {
+                        D_8010D3E4_awful_tower = 3;
+                    }
+                    D_8010D3DC_awful_tower = 0;
+                }
+            } else {
+                D_8010D3E4_awful_tower = 3;
+                D_8010D3DC_awful_tower = 0;
+            }
+            if (D_8010D3E4_awful_tower != 3) {
+                break;
+            }
+        case 3:
+            if (D_8010D3DC_awful_tower == 0) {
+                D_8010CB92_awful_tower = 0xD2;
+                if (func_800E6E8C_minigame() != 3) {
+                    func_800E6F1C_minigame();
+                }
+                D_8010CB76_awful_tower.unk00 = 0;
+                D_8010CB76_awful_tower.unk12 = D_8010D308_awful_tower[D_8010D3FC_awful_tower]->player;
+                GwPlayer[D_8010D308_awful_tower[D_8010D3FC_awful_tower]->player].bonusCoin = 10;
+            }
+            if (D_8010D3DC_awful_tower == 2) {
+                func_800E6F34_minigame(0x1E);
+            }
+            if (func_800E6E8C_minigame() == 4) {
+                D_8010D3E4_awful_tower = 4;
+                D_8010D3DC_awful_tower = 0;
+            }
+            break;
+        case 6:
+            if (D_8010D3DC_awful_tower == 1) {
+                D_8010CB76_awful_tower.unk00 = 4;
+                D_8010CB76_awful_tower.unk1E = 0x90;
+            }
+            if (func_800E6E8C_minigame() == 4) {
+                D_8010D3E4_awful_tower = 5;
+                D_8010D3DC_awful_tower = 0;
+            }
+            break;
+        case 4:
+            if (D_8010D3DC_awful_tower == 1) {
+                chr = D_8010D308_awful_tower[D_8010D3FC_awful_tower]->chr;
+                D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][2], 0x4AD);
+                D_8010D3EC_awful_tower.unk0 = func_80017790_main(D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9], 1, a.v[chr], (b.v[chr] << 16) | c.v[0][chr]);
+                D_8010D3EC_awful_tower.unk2 = ((s16(*)(s32))func_80017AD8_main)((b.v[chr] << 16) | c.v[1][chr]);
+                func_8001C514_main(D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9]);
+                func_8001C8A8_main(D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9], D_8010CB62_awful_tower[D_8010D3FC_awful_tower][0]);
+                func_8001C258_main(D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[0], 4, 4);
+                func_8001C258_main(D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9], 4, 0);
+                func_8001C6A8_main(D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9], HmfModelData[D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[0]].unk40);
+                func_8001C814_main(D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9], 2, 2);
+                HmfModelData[D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9]].pos.x = D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->trans.x;
+                HmfModelData[D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9]].pos.y = D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->trans.y;
+                HmfModelData[D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9]].pos.z = D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->trans.z;
+            }
+            if (D_8010D3DC_awful_tower < 16) {
+                Hu3DModelRotSet(D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9], 0.0f, D_8010D3DC_awful_tower / 15.0f * 90.0f + -90.0f, 0.0f);
+            }
+            if (D_8010D3DC_awful_tower == 0x1E) {
+                func_8001C5B4_main(D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9], D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[10]);
+                func_8001C814_main(D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9], 2, 0);
+                func_80017954_main(D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->model[9], 1, a.v[D_8010D308_awful_tower[D_8010D3FC_awful_tower]->chr], D_8010D3EC_awful_tower.unk2);
+                func_80045ED0_main(D_8010D308_awful_tower[D_8010D3FC_awful_tower]->unk08);
+            }
+        case 5:
+            if (D_8010D3E4_awful_tower == 5 && D_8010D3DC_awful_tower == 1) {
+                for (i = 0; i < 4; i++) {
+                    func_800E5690_minigame(D_8010D3A8_awful_tower[i], 0xE);
+                }
+            }
+            if (func_800E6E8C_minigame() == 5) {
+                D_8010D3E4_awful_tower = 7;
+                D_8010D3DC_awful_tower = 0;
+            }
+            break;
+        case 7:
+            if (D_8010D3DC_awful_tower == 1) {
+                WipeCreateOut(0, 0x14);
+            } else if (D_8010D3DC_awful_tower >= 0x20) {
+                D_8010D3D8_awful_tower = 1;
+            }
+            break;
+    }
+    if (D_8010D3D8_awful_tower != 0 || D_800D530C_main != 0) {
+        if (D_800D530C_main != 0) {
+            if (D_8010D3FD_awful_tower == 0) {
+                WipeCreateOut(0, 0x14);
+                HuAudSeqFadeOut(0x14);
+                func_8004AB0C_main(0x14);
+            }
+            D_8010D3FD_awful_tower++;
+            if (D_8010D3FD_awful_tower >= 0x19) {
+                omOvlReturnEx(1);
+            }
+        } else {
+            HuAudSeqFadeOut(0x1E);
+            omOvlReturnEx(1);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106A9C_awful_tower);
 
