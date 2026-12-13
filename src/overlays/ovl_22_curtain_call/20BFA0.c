@@ -75,6 +75,17 @@ void func_8010A734_curtain_call(void);
 void func_801084A0_curtain_call(void);
 void func_8010A948_curtain_call(omObjData *);
 
+typedef struct CurtainSlot84 {
+    char pad0[4];
+    s16 unk4;
+    char pad6[0x10];
+    s16 unk16;
+    char pad18[0x6C];
+} CurtainSlot84;
+extern CurtainSlot84 D_8010B534_curtain_call[];
+void func_80106988_curtain_call(omObjData *, s32);
+void func_801066C4_curtain_call(omObjData *, s32);
+
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
 }
@@ -224,7 +235,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801067A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80106988_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80106AB4_curtain_call);
+void func_80106AB4_curtain_call(omObjData *obj) {
+    CurtainSlot84 *slot;
+
+    if ((s8)D_8010CF32_curtain_call < 5) {
+        func_80106988_curtain_call(obj, 3);
+        return;
+    }
+    slot = &D_8010B534_curtain_call[obj->work[0]];
+    if (slot->unk4 != 0) {
+        func_80106988_curtain_call(obj, 5);
+        if (slot->unk16 == 0) {
+            slot->unk16++;
+            func_801066C4_curtain_call(obj, 2);
+        }
+    } else {
+        func_80106988_curtain_call(obj, 4);
+        if (slot->unk16 == 0) {
+            slot->unk16++;
+            func_801066C4_curtain_call(obj, 1);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80106B78_curtain_call);
 
