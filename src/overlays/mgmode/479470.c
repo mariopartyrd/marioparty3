@@ -1,5 +1,25 @@
 #include "common.h"
 #include "game/window.h"
+typedef struct MgModeGMes {
+    /* 0x00 */ u8 mesNo;
+    /* 0x01 */ u8 stat;
+    /* 0x02 */ s8 unk02;
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 len;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s16 strGId[16];
+    /* 0x40 */ s16 strSprId[16];
+} MgModeGMes; // GAMEMES from gamemes.c
+extern MgModeGMes D_8011B810_mgmode;
+void GMesSprKill(MgModeGMes *);
 
 typedef struct MgModeMdlSlot {
     s32 mdl;
@@ -1178,30 +1198,15 @@ void func_80115E20_mgmode(void) {
     D_801195D0_mgmode = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115E4C_mgmode);
+void func_80115E4C_mgmode(void) {
+    s16 i;
+
+    for (i = 0; i < 16; i++) {
+        D_8011B810_mgmode.strSprId[i] = D_8011B810_mgmode.strGId[i] = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115E9C_mgmode);
-
-typedef struct MgModeGMes {
-    /* 0x00 */ u8 mesNo;
-    /* 0x01 */ u8 stat;
-    /* 0x02 */ s8 unk02;
-    /* 0x03 */ u8 unk03;
-    /* 0x04 */ s16 unk04;
-    /* 0x06 */ s16 unk06;
-    /* 0x08 */ s16 len;
-    /* 0x0A */ s16 unk0A;
-    /* 0x0C */ s16 unk0C;
-    /* 0x0E */ s16 unk0E;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ char unk18[4];
-    /* 0x1C */ s32 unk1C;
-    /* 0x20 */ s16 strGId[16];
-    /* 0x40 */ s16 strSprId[16];
-} MgModeGMes; // GAMEMES from gamemes.c
-extern MgModeGMes D_8011B810_mgmode;
-void GMesSprKill(MgModeGMes *);
 
 void func_80116024_mgmode(void) {
     s16 i;
