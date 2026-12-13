@@ -944,7 +944,37 @@ s32 func_80111C88_opening(s16 model, f32 x, f32 y, f32 z) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111DDC_opening);
+extern Vec D_80117378_opening;
+
+s32 func_80111DDC_opening(s16 model, f32 x, f32 y, f32 z, f32 height) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    OpSwirlWork *work;
+    OpSwirlParticle *particle;
+    s16 i;
+
+    D_80117378_opening.x = x;
+    D_80117378_opening.y = x;
+    D_80117378_opening.z = x;
+    work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    particle = work->particles;
+    work->center.x = x;
+    work->center.y = y;
+    work->center.z = z;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        if (particle->riseAngle >= 180.0f) {
+            particle->riseAngle = 0.0f;
+            particle->angleSpeed = sindf(func_80111C30_opening(360));
+            particle->yScale = sindf(func_80111C30_opening(360));
+            particle->xzScale = sindf(func_80111C30_opening(360));
+            particle->pos.x = work->center.x;
+            particle->pos.z = work->center.z;
+            particle->pos.y = work->center.y;
+            particle->height = height;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_80111F58_opening(s16 model) {
     HmfData *hmf = HmfModelData[model].hmf;
