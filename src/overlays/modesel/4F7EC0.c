@@ -2026,7 +2026,14 @@ void func_8010B75C_modesel(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     func_8010B824_modesel(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010B790_modesel);
+void func_8010B790_modesel(s32 idx, f32 x, f32 y, f32 z, f32 h) {
+    s32 i = idx - 7;
+
+    D_80110B18_modesel[i].x = x;
+    D_80110B18_modesel[i].y = y;
+    D_80110B18_modesel[i].z = z;
+    D_80110B18_modesel[i].h = (h < 0.0f) ? 0.0f : h;
+}
 
 void func_8010B804_modesel(s32 arg0, s32 arg1) {
     D_80110B30_modesel[arg0 - 7].unk_00.i = arg1;
