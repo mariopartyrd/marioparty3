@@ -47,6 +47,16 @@ extern s32 D_80119510_msetup;
 void func_8010A35C_msetup(s32 *);
 
 extern s16 D_8011A882_msetup;
+typedef struct MsetupBoardSel {
+    /* 0x00 */ u8 chr;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05[7];
+    /* 0x0C */ u8 unk0C;
+    /* 0x0D */ u8 unk0D;
+} MsetupBoardSel;
+extern MsetupBoardSel D_8011AA34_msetup;
+void func_8010B968_msetup(u32, s8);
 extern s16 D_8011A886_msetup;
 
 extern s8 D_8011AA43_msetup;
@@ -520,7 +530,17 @@ s16 func_80109EA0_msetup(s16 sel) {
     return sel + 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80109F04_msetup);
+s16 func_80109F04_msetup(s16 sel) {
+    if (D_8011A886_msetup < 0) {
+        return sel - 1;
+    }
+    func_8010B968_msetup(D_8011AA34_msetup.chr + 0x1C00, 0);
+    func_8010B82C_msetup(0x4A00);
+    func_8010B858_msetup();
+    func_8010B82C_msetup(0x4A02);
+    func_8010B858_msetup();
+    return sel + 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80109F7C_msetup);
 
@@ -581,15 +601,6 @@ void func_8010A780_msetup(void) {
     func_8010A35C_msetup(&D_80119510_msetup);
 }
 
-typedef struct MsetupBoardSel {
-    /* 0x00 */ u8 chr;
-    /* 0x01 */ char unk01[3];
-    /* 0x04 */ u8 unk04;
-    /* 0x05 */ char unk05[7];
-    /* 0x0C */ u8 unk0C;
-    /* 0x0D */ u8 unk0D;
-} MsetupBoardSel;
-extern MsetupBoardSel D_8011AA34_msetup;
 extern s32 D_80119524_msetup;
 
 void func_8010A7A0_msetup(void) {
