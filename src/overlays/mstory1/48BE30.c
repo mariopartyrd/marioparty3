@@ -174,7 +174,39 @@ extern s32 D_801158B4_mstory1;
 extern s8 D_80114A88_mstory1;
 void func_80050064_main(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48BE30", func_80105C90_mstory1);
+void func_80105C90_mstory1(omObjData *obj) {
+    s32 next = D_80114A80_mstory1;
+
+    switch (next) {
+        case 0:
+            HuAudSeqPlay(0x26);
+            next++;
+            break;
+        case 1:
+            next += WipeStatGet() == 0;
+            break;
+        case 2:
+            if (D_80114A84_mstory1 == 1) {
+                if (D_800D5558_main[D_801158B4_mstory1] & 0x1000) {
+                    next++;
+                }
+            }
+            break;
+        case 3:
+            WipeCreateOut(2, 0x14);
+            HuAudSeqFadeOut(0x1E);
+            next++;
+            break;
+        case 4:
+            if (WipeStatGet() == 0) {
+                func_8005F524_main();
+                func_80050064_main(1);
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+    D_80114A80_mstory1 = next;
+}
 
 void func_80105D80_mstory1(omObjData *obj) {
     if (D_800D530C_main == 1) {
