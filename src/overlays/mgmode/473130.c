@@ -1,4 +1,6 @@
 #include "common.h"
+void func_80116A48_mgmode(s32, s32, f32, f32);
+
 extern s16 D_800D1F2C_main;
 extern s16 D_800D4194_main;
 extern s16 D_800CE29C_main;
@@ -493,7 +495,25 @@ void func_8010D308_mgmode(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010D3B0_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010D98C_mgmode);
+void func_8010D98C_mgmode(void) {
+    s16 t;
+    s16 i;
+    s16 k;
+
+    for (t = 1; t < 15; t++) {
+        for (i = 0; i < 3; i++) {
+            k = t - (2 - i) * 3;
+            if (k >= 0) {
+                if (k >= 9) {
+                    func_801169C8_mgmode(D_8011B450_mgmode, i + 1);
+                } else {
+                    func_80116A48_mgmode(D_8011B450_mgmode, (s16)(i + 1), 1.0f, cosdf(k / 8.0f * 90.0f));
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 s16 func_8010DAB8_mgmode(s32 arg0) {
     s16 i;
