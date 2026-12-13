@@ -1743,7 +1743,43 @@ void func_8010A2E8_modesel(omObjData *obj) {
     obj->work[1] = cnt;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010A420_modesel);
+void func_8010A420_modesel(omObjData *obj) {
+    Vec pos;
+    Vec dst;
+    Vec cur;
+    s32 idx;
+    s32 cnt;
+    f32 t;
+    f32 c;
+    f32 k;
+
+    idx = obj->work[0];
+    cnt = obj->work[1];
+    t = cnt * (1.0f / 255.0f);
+    c = (t < 1.0) ? t : 1.0f;
+    k = c * -5.0f * (c - 1.2f);
+    pos.x = D_8010F2CC_modesel[idx - 7].x;
+    pos.y = D_8010F2CC_modesel[idx - 7].y;
+    pos.z = D_8010F2CC_modesel[idx - 7].z;
+    HuVecCopyXYZ(&dst, 0.0f, 200.0f, 300.0f);
+    cur.x = (dst.x - pos.x) * t + pos.x;
+    cur.y = (dst.y - pos.y) * k + pos.y;
+    cur.z = (dst.z - pos.z) * t + pos.z;
+    func_8010653C_modesel(idx, 0.0f, 0.0f, 0.0f);
+    func_8010B790_modesel(idx, cur.x, cur.y, cur.z, (cur.y + 20.0f) - 12.0f);
+    func_8010B940_modesel(idx, 35.5f);
+    func_8010B824_modesel(idx);
+    cnt += 12;
+    if (cnt >= 256) {
+        obj->work[1] = 0;
+        D_8010F2CC_modesel[idx - 7].x = cur.x;
+        D_8010F2CC_modesel[idx - 7].y = cur.y;
+        D_8010F2CC_modesel[idx - 7].z = cur.z;
+        obj->func = func_8010A2E8_modesel;
+    } else {
+        obj->work[1] = cnt;
+    }
+}
 
 void func_8010A62C_modesel(s32 arg0) {
     omObjData *obj = omAddObj(6, 0, 0, -1, func_8010A420_modesel);
