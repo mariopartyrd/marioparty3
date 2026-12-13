@@ -86,6 +86,12 @@ void func_8010C588_spotlight_swim(omObjData *obj);
 void func_8010CA08_spotlight_swim(void);
 void func_80105A3C_spotlight_swim(void);
 
+void func_80108AD8_spotlight_swim(omObjData *);
+extern omObjData *D_8010D348_spotlight_swim;
+extern u8 D_8010D3CD_spotlight_swim;
+extern u8 D_8010D44C_spotlight_swim;
+extern omObjData *D_8010D588_spotlight_swim;
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -272,7 +278,38 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80108
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80108AD8_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109088_spotlight_swim);
+void func_80109088_spotlight_swim(void) {
+    omObjData *obj;
+    u16 type;
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            break;
+        }
+    }
+    switch (i) {
+        case 1:
+            type = 1;
+            break;
+        case 2:
+            type = 2;
+            break;
+        case 3:
+            type = 3;
+            break;
+        case 0:
+        default:
+            type = 0;
+            break;
+    }
+    obj = omAddObj(0x2BC, 9, 10, -1, func_80108AD8_spotlight_swim);
+    D_8010D348_spotlight_swim = obj;
+    obj->work[0] = type;
+    D_8010D588_spotlight_swim = obj;
+    D_8010D3CD_spotlight_swim = ((u8 *)obj->work)[3];
+    D_8010D44C_spotlight_swim = GwPlayer[obj->work[0]].chr;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109194_spotlight_swim);
 
