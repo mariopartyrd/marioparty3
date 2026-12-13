@@ -807,7 +807,23 @@ void func_80114614_mgmode(s16 i) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801146D8_mgmode);
+void func_801146D8_mgmode(void) {
+    s16 i;
+    s16 j;
+    f32 s;
+
+    for (i = 0; i < 10; i++) {
+        s = 1.0f - i / 10.0f;
+        for (j = 1; j < 21; j++) {
+            func_80116A48_mgmode(D_801194C0_mgmode, j, s, s);
+        }
+        HuPrcVSleep();
+    }
+    for (j = 1; j < 21; j++) {
+        func_801169C8_mgmode(D_801194C0_mgmode, j);
+        func_80116A48_mgmode(D_801194C0_mgmode, j, 1.0f, 1.0f);
+    }
+}
 
 void func_80116AA8_mgmode(s32, s16, s32);
 
