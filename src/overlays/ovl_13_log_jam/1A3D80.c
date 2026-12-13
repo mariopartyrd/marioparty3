@@ -157,7 +157,22 @@ void func_80106F48_log_jam(omObjData *obj) {
     func_8010C8B0_log_jam(obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80106FAC_log_jam);
+extern omObjData *D_800EC598_minigame[];
+extern s32 D_8010E004_log_jam[];
+
+void func_80106FAC_log_jam(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            if (D_800EC598_minigame[i]->model[D_8010E004_log_jam[j]] != -1) {
+                func_8001ACDC_main(D_800EC598_minigame[i]->model[D_8010E004_log_jam[j]]);
+                D_800EC598_minigame[i]->model[D_8010E004_log_jam[j]] = -1;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80107080_log_jam);
 
