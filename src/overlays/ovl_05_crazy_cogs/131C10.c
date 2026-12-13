@@ -366,7 +366,84 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80108464_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801087B8_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80108B0C_crazy_cogs);
+typedef struct CogsSlotSetup {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x10];
+    /* 0x14 */ s16 level;
+    /* 0x16 */ char unk16[0x6E];
+} CogsSlotSetup;
+
+typedef struct CogsObjData {
+    /* 0x00 */ char unk00[0xEC];
+    /* 0xEC */ s32 unkEC;
+} CogsObjData;
+
+extern s32 D_800A178C_main[][6];
+extern s32 D_800EBE24_minigame;
+extern u8 D_8010DE70_crazy_cogs[][6];
+void func_801087B8_crazy_cogs(omObjData *);
+
+void func_80108B0C_crazy_cogs(omObjData *obj) {
+    u8 *flags;
+    CogsSlotSetup *slot;
+    s32 m0;
+    s32 m1;
+    u16 chr;
+
+    flags = D_8010DE70_crazy_cogs[obj->work[1]];
+    slot = (CogsSlotSetup *)&D_8010BC84_crazy_cogs[obj->work[1]];
+    chr = GwPlayer[obj->work[0]].chr;
+    m0 = D_800A178C_main[chr][0];
+    m1 = D_800A178C_main[chr][1];
+    func_800E18D8_minigame();
+    func_800E1BA8_minigame(obj, m0, m1, (u16)obj->work[0], 0x299, 0x289);
+    ((CogsObjData *)obj->data)->unkEC = 0;
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C258_main(obj->model[1], 0x60, 0x20);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    obj->model[3] = func_8000B108_main(3, 0x2BD);
+    obj->model[4] = func_8000B108_main(4, 0x2BD);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 0x12, func_80017BB8_main(chr, 0xF), 2, 0);
+    func_800E5978_minigame(obj, 3, func_80017BB8_main(chr, 0x1D), 1, 0);
+    func_800E5978_minigame(obj, 4, func_80017BB8_main(chr, 0x1E), 1, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x30), 1, 0x78);
+    func_800E5690_minigame(obj, 0);
+    D_800EBE24_minigame = 1;
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    func_8001C8A8_main(obj->model[3], 1);
+    func_8001C8A8_main(obj->model[4], 1);
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C258_main(obj->model[1], 4, 4);
+    obj->trans.x = 700.0f;
+    obj->trans.y = 28.0f;
+    obj->trans.z = 700.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    flags[0] = flags[1] = flags[2] = 0;
+    flags[3] = flags[4] = flags[5] = 0;
+    switch (GwPlayer[obj->work[0]].cpu_difficulty) {
+        case 0:
+            slot->level = 0;
+            break;
+        case 1:
+            slot->level = 0x21;
+            break;
+        case 2:
+            slot->level = 0x42;
+            break;
+        case 3:
+            slot->level = 0x64;
+            break;
+    }
+    obj->work[3] = GwPlayer[obj->work[0]].pad;
+    obj->work[2] = 0;
+    obj->func = func_801087B8_crazy_cogs;
+}
 
 void func_80108EE8_crazy_cogs(void) {
     s16 k = 0;
