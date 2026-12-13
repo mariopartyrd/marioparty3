@@ -258,7 +258,40 @@ void func_8010B820_puddle_paddle(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010B8B4_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BA04_puddle_paddle);
+typedef struct PuddleBufEntry {
+    /* 0x00 */ s8 active;
+    /* 0x01 */ char unk01;
+    /* 0x02 */ s16 index;
+    /* 0x04 */ s8 unk04;
+    /* 0x05 */ u8 unk05;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ char unk0C[0x30];
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ s32 unk40;
+} PuddleBufEntry; // sizeof 0x44
+
+s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
+    PuddlePaddleBuf *entry = &D_8011166C_puddle_paddle[id];
+    PuddleBufEntry *buf = entry->buf;
+    s16 count = entry->count;
+    s16 i;
+
+    for (i = 0; i < count; i++, buf++) {
+        if (buf->active == 0) {
+            buf->active = 1;
+            buf->unk08 = arg1;
+            buf->index = i;
+            buf->unk05 = arg4;
+            buf->unk04 = 0;
+            buf->unk3C = arg2;
+            buf->unk40 = arg3;
+            break;
+        }
+    }
+    entry->dirty = 1;
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BAA8_puddle_paddle);
 
