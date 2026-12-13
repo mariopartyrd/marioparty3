@@ -1466,7 +1466,49 @@ f32 func_801094A8_modesel(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_801094F0_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_801096D4_modesel);
+extern Vec D_80110C2C_modesel;
+void func_801094F0_modesel(Vec *, Vec *, f32, Vec *);
+
+void func_801096D4_modesel(omObjData *obj) {
+    Vec pos;
+    Vec target;
+    Vec up;
+    Vec dir;
+    Vec from;
+    Vec to;
+    Vec va;
+    Vec vb;
+    f32 t;
+    f32 r;
+    f32 s;
+    f32 len;
+    f32 la;
+
+    t = (f32)D_80110C10_modesel.unk4 / (f32)D_80110C10_modesel.unk8;
+    if (t < 0.0f) {
+        t = 0.0f;
+    }
+    r = (t > 1.0f) ? 1.0f : t;
+    func_801089DC_modesel(&pos, &target, &up);
+    HuVecCopy3F(&from, &D_80110C10_modesel.from);
+    HuVecCopy3F(&to, &D_80110C2C_modesel);
+    HuVecCopyXYZ(&target, (to.x - from.x) * r + from.x, (to.y - from.y) * r + from.y, (to.z - from.z) * r + from.z);
+    HuVecCopyXYZ(&va, from.x - pos.x, 0.0f, from.z - pos.z);
+    HuVecCopyXYZ(&vb, to.x - pos.x, 0.0f, to.z - pos.z);
+    s = sindf(r * 90.0f);
+    func_801094F0_modesel(&va, &vb, s, &dir);
+    la = HuVecGetLength3F(&va);
+    t = (HuVecGetLength3F(&vb) - la) * s + la;
+    HuVecCopyXYZ(&target, t * dir.x + pos.x, (to.y - from.y) + from.y, t * dir.z + pos.z);
+    if (D_80110C10_modesel.unk4 > D_80110C10_modesel.unk8) {
+        omDelObj(obj);
+        func_80108A34_modesel(&pos, (Vec *)(&D_80110C10_modesel + 1), &up);
+        D_80110C10_modesel.obj = NULL;
+    } else {
+        D_80110C10_modesel.unk4++;
+        func_80108A34_modesel(&pos, &target, &up);
+    }
+}
 
 extern Vec D_80110C2C_modesel;
 void func_801096D4_modesel(omObjData *);
