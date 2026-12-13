@@ -861,7 +861,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_801088DC_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80108A94_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80108C34_filesel);
+void func_80108C34_filesel(void) {
+    Vec from;
+    Vec to;
+    Vec pos;
+    f32 t;
+    s32 i;
+
+    func_80107670_filesel(4);
+    for (i = 0; i < 11; i++) {
+        t = i * 0.1f;
+        if (t > 1.0f) {
+            t = 1.0f;
+        }
+        HuVecCopyXYZ(&from, 160.0f, 288.0f, 0.0f);
+        HuVecCopyXYZ(&to, 160.0f, 192.0f, 0.0f);
+        pos.x = (to.x - from.x) * t + from.x;
+        pos.y = (to.y - from.y) * t + from.y;
+        func_80107608_filesel(4, 160.0f, (96.0f - t * 96.0f) + 208.0f);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80108D74_filesel);
 
