@@ -178,7 +178,164 @@ void func_801060F8_hyper_hydrants(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80106238_hyper_hydrants);
+typedef struct HydrantSetupEnt {
+    /* 0x00 */ f32 sin1;
+    /* 0x04 */ f32 cos1;
+    /* 0x08 */ f32 sin2;
+    /* 0x0C */ f32 cos2;
+    /* 0x10 */ u8 unk10;
+    /* 0x11 */ char unk11;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ char unk14[4];
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s16 unk1A;
+    /* 0x1C */ u8 unk1C;
+    /* 0x1D */ char unk1D;
+    /* 0x1E */ s16 unk1E;
+} HydrantSetupEnt;
+
+typedef struct HydrantSetupWork {
+    /* 0x000 */ char unk000[0x59];
+    /* 0x059 */ s8 player;
+    /* 0x05A */ char unk05A[0xFE];
+    /* 0x158 */ HydrantSetupEnt *unk158;
+} HydrantSetupWork;
+
+extern s32 D_800A178C_main[][6];
+extern Vec D_8010BDE0_hyper_hydrants;
+extern Vec D_8010BDEC_hyper_hydrants;
+extern Vec D_8010BDF8_hyper_hydrants;
+extern Vec D_8010BE04_hyper_hydrants;
+extern s8 D_8010BE35_hyper_hydrants;
+extern u8 D_8010BF40_hyper_hydrants;
+extern u8 D_8010BFA8_hyper_hydrants;
+extern u8 D_8010BFA9_hyper_hydrants;
+extern u8 D_8010BFAA_hyper_hydrants;
+extern u8 D_8010BFAB_hyper_hydrants;
+extern s16 D_8010C022_hyper_hydrants;
+extern s16 D_8010C024_hyper_hydrants;
+void func_80106A50_hyper_hydrants(omObjData *);
+s16 func_8010BC80_hyper_hydrants(s16 fx, s16 right, s8 positional, s16 player);
+void func_8001F6BC_main(s16, s32, s32, s32, s32);
+void func_8001F6F8_main(s16, s32, s32, s32, s32);
+
+void func_80106238_hyper_hydrants(omObjData *obj) {
+    HydrantSetupWork *data;
+    HydrantSetupEnt *e;
+    s8 chr;
+    u32 m0;
+    s32 m1;
+
+    chr = GwPlayer[D_8010BE35_hyper_hydrants].chr;
+    m0 = D_800A178C_main[chr][0];
+    m1 = D_800A178C_main[chr][1];
+    func_800E19F0_minigame(1);
+    func_800E1BA8_minigame(obj, m0, m1, (u16)D_8010BE35_hyper_hydrants, 0xAC9, 0xAD9);
+    data = obj->data;
+    obj->rot.x = obj->rot.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    data->unk158 = HuMemAllocTag(0x20, 0x7918);
+    memset(obj->data, 0, 0x20);
+    e = data->unk158;
+    e->unk18 = 0;
+    e->unk1A = 0;
+    e->unk10 = 0;
+    e->unk12 = 0x4000;
+    e->unk1E = 0;
+    e->unk1C = 0;
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 0x14));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x7B));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0x2F));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x36));
+    if (D_8010BE35_hyper_hydrants == 0) {
+        D_8010BF40_hyper_hydrants = (rand8() & 0xFF) * 5U >> 7;
+    }
+    switch (GwPlayer[data->player].group) {
+        case 0:
+            obj->trans.x = D_8010BDE0_hyper_hydrants.x;
+            obj->trans.y = D_8010BDE0_hyper_hydrants.y;
+            obj->trans.z = D_8010BDE0_hyper_hydrants.z;
+            D_8010BFAA_hyper_hydrants = data->player;
+            obj->rot.y = 180.0f;
+            obj->model[2] = func_8000B108_main(0x2F0004, 0xA99);
+            Hu3DModelRotSet(obj->model[2], obj->rot.x, obj->rot.y, obj->rot.z);
+            func_8001C624_main(obj->model[0], HmfModelData[obj->motion[2]].unk02, 0, 1, 2);
+            Hu3DModelPosSet(obj->model[2], obj->trans.x, 0.0f, obj->trans.z);
+            func_8001C8A8_main(obj->model[0], 1);
+            func_8001C8A8_main(obj->model[1], 1);
+            func_8001C8A8_main(obj->model[2], 1);
+            func_8004AAD0_main(D_8010C022_hyper_hydrants = func_8010BC80_hyper_hydrants(0x369, 0, 1, data->player), 0);
+            break;
+        case 1:
+            obj->trans.x = D_8010BDEC_hyper_hydrants.x;
+            obj->trans.y = D_8010BDEC_hyper_hydrants.y;
+            obj->trans.z = D_8010BDEC_hyper_hydrants.z;
+            D_8010BFA8_hyper_hydrants = data->player;
+            obj->rot.y = 0.0f;
+            obj->model[2] = func_8000B108_main(0x2F0005, 0xA89);
+            func_8001C258_main(obj->model[2], 0x10000, 0x10000);
+            func_8001F6BC_main(obj->model[2], 0, 0, 0, 0);
+            func_8001F6F8_main(obj->model[2], 0x10, 0x10, 0x10, 0);
+            func_8001C624_main(obj->model[0], HmfModelData[obj->motion[1]].unk02, 0, 1, 2);
+            if ((m0 >> 16) == 6) {
+                obj->trans.z -= 48.7f;
+                Hu3DModelPosSet(obj->model[2], obj->trans.x, 0.0f, obj->trans.z + 48.7f);
+            } else {
+                Hu3DModelPosSet(obj->model[2], obj->trans.x, 0.0f, obj->trans.z);
+            }
+            func_8001C8A8_main(obj->model[0], 1);
+            func_8001C8A8_main(obj->model[1], 1);
+            func_8001C8A8_main(obj->model[2], 1);
+            break;
+        case 2:
+            obj->trans.x = D_8010BDF8_hyper_hydrants.x;
+            obj->trans.y = D_8010BDF8_hyper_hydrants.y;
+            obj->trans.z = D_8010BDF8_hyper_hydrants.z;
+            D_8010BFAB_hyper_hydrants = data->player;
+            obj->rot.y = 180.0f;
+            obj->model[2] = func_8000B108_main(0x2F0006, 0xA99);
+            Hu3DModelRotSet(obj->model[2], obj->rot.x, obj->rot.y, obj->rot.z);
+            func_8001C624_main(obj->model[0], HmfModelData[obj->motion[2]].unk02, 0, 1, 2);
+            Hu3DModelPosSet(obj->model[2], obj->trans.x, 0.0f, obj->trans.z);
+            func_8001C8A8_main(obj->model[0], 2);
+            func_8001C8A8_main(obj->model[1], 2);
+            func_8001C8A8_main(obj->model[2], 2);
+            func_8004AAD0_main(D_8010C024_hyper_hydrants = func_8010BC80_hyper_hydrants(0x369, 1, 1, data->player), 0);
+            break;
+        case 3:
+            obj->trans.x = D_8010BE04_hyper_hydrants.x;
+            obj->trans.y = D_8010BE04_hyper_hydrants.y;
+            obj->trans.z = D_8010BE04_hyper_hydrants.z;
+            D_8010BFA9_hyper_hydrants = data->player;
+            obj->rot.y = 0.0f;
+            obj->model[2] = func_8000B108_main(0x2F0007, 0xA89);
+            func_8001C258_main(obj->model[2], 0x10000, 0x10000);
+            func_8001F6BC_main(obj->model[2], 0, 0, 0, 0);
+            func_8001F6F8_main(obj->model[2], 0x10, 0x10, 0x10, 0);
+            func_8001C624_main(obj->model[0], HmfModelData[obj->motion[1]].unk02, 0, 1, 2);
+            if ((m0 >> 16) == 6) {
+                obj->trans.z -= 48.7f;
+                Hu3DModelPosSet(obj->model[2], obj->trans.x, 0.0f, obj->trans.z + 48.7f);
+            } else {
+                Hu3DModelPosSet(obj->model[2], obj->trans.x, 0.0f, obj->trans.z);
+            }
+            func_8001C8A8_main(obj->model[0], 2);
+            func_8001C8A8_main(obj->model[1], 2);
+            func_8001C8A8_main(obj->model[2], 2);
+            break;
+    }
+    e->sin1 = sindf(obj->rot.y - 40.0f);
+    e->cos1 = cosdf(obj->rot.y - 40.0f);
+    e->sin2 = sindf(obj->rot.y - 140.0f);
+    e->cos2 = cosdf(obj->rot.y - 140.0f);
+    func_8001C814_main(obj->model[0], 1, 1);
+    func_8001C6A8_main(obj->model[2], 0);
+    obj->func = func_80106A50_hyper_hydrants;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
+    D_8010BE35_hyper_hydrants++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80106A50_hyper_hydrants);
 
