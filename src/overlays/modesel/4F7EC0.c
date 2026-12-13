@@ -1,4 +1,16 @@
 #include "common.h"
+typedef struct ModeselMotion {
+    char unk_00[0x58];
+    f32 mtx[4][4];
+} ModeselMotion;
+ModeselMotion *func_8001D33C_main(s16, char *);
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+void func_80109CEC_modesel(s32);
+void func_8010B75C_modesel(s32, f32, f32, f32, f32);
+void func_8010B804_modesel(s32, s32);
+extern ModeselMotion *D_80110B18_modesel[3][7];
+extern ModeselMotion *D_80110BD4_modesel;
+
 extern s32 D_80110B88_modesel[];
 extern s32 D_80110BAC_modesel[2];
 extern s32 D_80110BB4_modesel[];
@@ -153,7 +165,7 @@ typedef struct ModeselObjC {
 
 extern ModeselObjC D_80110CF8_modesel[];
 
-void func_8010B790_modesel(s32, s32, s32, s32, f32);
+void func_8010B790_modesel(s32, f32, f32, f32, f32);
 void func_8010B824_modesel(s32);
 
 void func_80107CEC_modesel(void);
@@ -1568,21 +1580,116 @@ omObjData *func_8010AF18_modesel(void) {
     return obj;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7EC0", D_8010F4C8_modesel);
+void func_8010AF90_modesel(void) {
+    s16 model;
+    s32 i;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7EC0", D_8010F4D0_modesel);
+    func_80106280_modesel(0, 0xD0000, 0x2002A9);
+    func_8010653C_modesel(0, 0.0f, 0.0f, 0.0f);
+    func_801065B0_modesel(0, 1.0f, 1.0f, 1.0f);
+    func_801068AC_modesel(0, 0);
+    func_8010677C_modesel(0, 1);
+    func_80106280_modesel(1, 0xD0001, 0x229);
+    func_8010653C_modesel(1, 0.0f, 0.0f, 0.0f);
+    func_801065B0_modesel(1, 1.0f, 1.0f, 1.0f);
+    func_801068AC_modesel(1, 0);
+    func_8010677C_modesel(1, 1);
+    func_80106280_modesel(2, 0xD0002, 0x6A9);
+    func_8010653C_modesel(2, 0.0f, 0.0f, -585.0f);
+    func_801065B0_modesel(2, 1.0f, 1.0f, 1.0f);
+    func_801068AC_modesel(2, 0);
+    func_8010677C_modesel(2, 1);
+    {
+        char *names[] = { "mario", "luigi", "peach", "yoshi", "wario", "donkey" };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7EC0", D_8010F4D8_modesel);
+        model = func_8010648C_modesel(2);
+        for (i = 0; i < 6; i++) {
+            if (func_800E905C_minigame(i) < 0) {
+                func_80088800_main(func_8001D33C_main(model, names[i])->mtx, 0.0f, -4000.0f, 0.0f);
+            }
+        }
+    }
+    {
+        Vec pos;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7EC0", D_8010F4E0_modesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7EC0", D_8010F4E8_modesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7EC0", D_8010F4F0_modesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7EC0", D_8010F4F8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010AF90_modesel);
+        HuVecCopyXYZ(&pos, 0.0f, 0.0f, -200.0f);
+        pos.z = pos.z - 8.0f - 2.5f;
+        func_80106280_modesel(3, 0xD0003, 0x7A9);
+        func_8010653C_modesel(3, pos.x, pos.y, pos.z);
+    }
+    func_801065B0_modesel(3, 1.0f, 1.0f, 1.0f);
+    func_801068AC_modesel(3, 0);
+    func_8010677C_modesel(3, 1);
+    func_80106280_modesel(4, 0xD0004, 0xAA9);
+    func_8010653C_modesel(4, 0.0f, 0.0f, 0.0f);
+    func_801065B0_modesel(4, 1.0f, 1.0f, 1.0f);
+    func_801068AC_modesel(4, 0);
+    func_8010677C_modesel(4, 1);
+    func_80106280_modesel(5, 0xD0005, 0x6A9);
+    func_8010653C_modesel(5, 325.0f, 9.5f, 45.0f);
+    func_801065B0_modesel(5, 1.0f, 1.0f, 1.0f);
+    func_801068AC_modesel(5, 0);
+    func_8010677C_modesel(5, 1);
+    D_80110BD4_modesel = func_8001D33C_main(func_8010648C_modesel(5), "taiho");
+    func_8010631C_modesel(0x11, 0xD000B, -1);
+    func_80106280_modesel(0x12, 0xD000C, 0xAA9);
+    func_8010653C_modesel(0x12, 275.0f, 97.0f, 122.5f);
+    func_801065B0_modesel(0x12, 1.0f, 1.0f, 1.0f);
+    func_801068AC_modesel(0x12, 0);
+    func_8010677C_modesel(0x12, 2);
+    func_801066FC_modesel(0x12);
+    func_80106280_modesel(7, 0xD0007, 0xAA9);
+    func_8010653C_modesel(7, 250.0f, 25.0f, 355.0f);
+    func_801065B0_modesel(7, 1.0f, 1.0f, 1.0f);
+    func_8010677C_modesel(7, 1);
+    func_80109CEC_modesel(7);
+    model = func_8010648C_modesel(7);
+    D_80110B18_modesel[0][0] = func_8001D33C_main(model, "star_red");
+    D_80110B18_modesel[0][1] = func_8001D33C_main(model, "red_kage");
+    func_8010B804_modesel(7, 0);
+    func_8010B75C_modesel(7, 0.0f, 16.0f, 0.0f, 20.0f);
+    func_80106280_modesel(8, 0xD0008, 0xAA9);
+    func_8010653C_modesel(8, -250.0f, 25.0f, 355.0f);
+    func_801065B0_modesel(8, 1.0f, 1.0f, 1.0f);
+    func_8010677C_modesel(8, 1);
+    func_80109CEC_modesel(8);
+    model = func_8010648C_modesel(8);
+    D_80110B18_modesel[1][0] = func_8001D33C_main(model, "star_blue");
+    D_80110B18_modesel[1][1] = func_8001D33C_main(model, "blue_kage");
+    func_8010B804_modesel(8, 0);
+    func_8010B75C_modesel(8, 0.0f, 0.0f, 16.0f, 20.0f);
+    func_80106280_modesel(9, 0xD0009, 0x6A9);
+    func_8010653C_modesel(9, 0.0f, 25.0f, 70.0f);
+    func_801065B0_modesel(9, 1.0f, 1.0f, 1.0f);
+    func_8010677C_modesel(9, 1);
+    func_80109CEC_modesel(9);
+    model = func_8010648C_modesel(9);
+    D_80110B18_modesel[2][0] = func_8001D33C_main(model, "star_yellow");
+    D_80110B18_modesel[2][1] = func_8001D33C_main(model, "yellow_kage");
+    func_8010B75C_modesel(9, 0.0f, 0.0f, 16.0f, 20.0f);
+    func_80106280_modesel(0xA, 0xA0122, 0xAA9);
+    if (GwStory.unk0 == 0xC && func_800465D0_main() == 0) {
+        func_8010653C_modesel(0xA, -300.0f, 225.0f, 300.0f);
+        func_8010673C_modesel(0xA);
+    } else {
+        func_8010653C_modesel(0xA, 0.0f, -75.0f, 300.0f);
+        func_801066FC_modesel(0xA);
+    }
+    func_801065B0_modesel(0xA, 1.0f, 1.0f, 1.0f);
+    func_801068AC_modesel(0xA, 0);
+    func_800461B4_main(func_8010648C_modesel(0xA));
+    func_8010631C_modesel(0x13, 0xA0125, 0);
+    func_8010631C_modesel(0x14, 0xA0123, 0);
+    func_80106280_modesel(0xB, 0xD000D, 0x200009);
+    func_801068AC_modesel(0xB, 0);
+    func_8010677C_modesel(0xB, 1);
+    func_80106280_modesel(0xC, 0xD000E, 0x2002B9);
+    func_801068AC_modesel(0xC, 0);
+    func_8010677C_modesel(0xC, 1);
+    func_80106280_modesel(0xD, 0xD000F, 0x2002B9);
+    func_801068AC_modesel(0xD, 0);
+    func_8010677C_modesel(0xD, 1);
+}
 
 void func_8010B6B0_modesel(void) {
     func_801063A4_modesel(0);
@@ -1604,7 +1711,7 @@ void func_8010B6B0_modesel(void) {
     func_801063A4_modesel(12);
 }
 
-void func_8010B75C_modesel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
+void func_8010B75C_modesel(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     func_8010B790_modesel(arg0, arg1, arg2, arg3, arg4);
     func_8010B824_modesel(arg0);
 }
