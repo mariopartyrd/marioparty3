@@ -93,6 +93,9 @@ void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 
 extern f32 D_8010A244_dorrie_dip;
 
+extern s32 D_8010A220_dorrie_dip;
+void func_80106668_dorrie_dip(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 void func_80105B44_dorrie_dip(f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f32 z) {
@@ -135,7 +138,33 @@ void func_801064FC_dorrie_dip(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106538_dorrie_dip);
+typedef struct DorrieDipWork {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ char unk04[0xC];
+    /* 0x10 */ s32 unk10;
+} DorrieDipWork;
+
+void func_80106538_dorrie_dip(void) {
+    omObjData *obj;
+    DorrieDipWork *work;
+
+    obj = omAddObj(0xFF, 1, 5, -1, func_80106668_dorrie_dip);
+    obj->data = HuMemAllocTag(sizeof(DorrieDipWork), 31000);
+    D_8010A238_dorrie_dip = obj;
+    work = obj->data;
+    obj->model[0] = func_8000B108_main(0x5F0005, 0x699);
+    func_8000B460_main(obj, 0, 0x5F0006);
+    func_8000B460_main(obj, 1, 0x5F0007);
+    func_8000B460_main(obj, 2, 0x5F0008);
+    func_8000B460_main(obj, 3, 0x5F0009);
+    func_8000B460_main(obj, 4, 0x5F000A);
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    work->unk00 = 0;
+    work->unk10 = 0;
+    D_8010A220_dorrie_dip = -1;
+    omSetRot(obj, 0.0f, 270.0f, 0.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106668_dorrie_dip);
 
