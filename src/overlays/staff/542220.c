@@ -440,15 +440,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B514_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B794_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B8C0_staff);
-
 typedef struct StaffSprSlot {
     /* 0x00 */ s16 group;
     /* 0x02 */ char unk02[4];
-    /* 0x06 */ s16 active;
+    /* 0x06 */ s16 count;
 } StaffSprSlot;
 extern StaffSprSlot *D_801114C8_staff;
 extern StaffSprSlot *D_80111508_staff;
+
+void func_8010B8C0_staff(s16 type, s16 index, s16 show) {
+    StaffSprSlot *entry;
+    s16 group;
+    s16 count;
+    s32 i;
+
+    switch (type) {
+        case 0:
+        default:
+            entry = &D_801114C8_staff[index];
+            break;
+        case 1:
+            entry = &D_80111508_staff[index];
+            break;
+    }
+    count = entry->count;
+    if (count != 0) {
+        group = entry->group;
+        if (show) {
+            for (i = 0; i < count; i++) {
+                HuSprAttrReset(group, i, 0x8000);
+            }
+        } else {
+            for (i = 0; i < count; i++) {
+                HuSprAttrSet(group, i, 0x8000);
+            }
+        }
+    }
+}
 
 void func_8010B9BC_staff(s16 type, s16 index, s16 x, s16 y) {
     StaffSprSlot *entry;
@@ -462,7 +490,7 @@ void func_8010B9BC_staff(s16 type, s16 index, s16 x, s16 y) {
             entry = &D_80111508_staff[index];
             break;
     }
-    if (entry->active != 0) {
+    if (entry->count != 0) {
         func_80054904_main(entry->group, 0, x, y);
     }
 }
