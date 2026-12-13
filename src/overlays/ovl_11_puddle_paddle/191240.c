@@ -142,7 +142,15 @@ void func_80106958_puddle_paddle(s32 arg0) {
     func_80110714_puddle_paddle(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106988_puddle_paddle);
+void func_801069FC_puddle_paddle(omObjData *obj);
+
+void func_80106988_puddle_paddle(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x320001, 0x20099);
+    Hu3DModelPosSet(obj->model[0], 0.0f, 200.0f, 0.0f);
+    func_8001C954_main(obj->model[0]);
+    func_80110714_puddle_paddle((s32)obj);
+    obj->func = func_801069FC_puddle_paddle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801069FC_puddle_paddle);
 
