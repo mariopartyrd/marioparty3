@@ -5,7 +5,7 @@ s32 func_8010CD00_modesel(s32, s32);
 s32 func_8010D8DC_modesel(s32, s32);
 void func_8010DC6C_modesel(s32);
 void func_8010E6D8_modesel(s32);
-void func_80109E90_modesel(s32);
+omObjData *func_80109E90_modesel(s32);
 
 typedef struct ModeselMotion {
     /* 0x00 */ char unk_00[0x1C];
@@ -1597,7 +1597,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80109CEC_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80109DB8_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80109E90_modesel);
+void func_80109DB8_modesel(omObjData *);
+
+omObjData *func_80109E90_modesel(s32 idx) {
+    omObjData *obj;
+    s32 i;
+    f32 s;
+
+    i = idx - 7;
+    obj = D_80110C70_modesel[i].obj;
+    if (obj != NULL) {
+        s = (s32)obj->work[1] * 1.4117647f;
+        s = sindf(s);
+        HuVecCopyXYZ((Vec *)D_80110C70_modesel[i].unk_04, 0.0f, s * 8.0f + 8.0f + 8.0f, 0.0f);
+        omDelObj(D_80110C70_modesel[i].obj);
+    } else {
+        HuVecCopyXYZ((Vec *)D_80110C70_modesel[i].unk_04, 0.0f, 0.0f, 0.0f);
+    }
+    D_80110C70_modesel[i].obj = omAddObj(6, 0, 0, -1, func_80109DB8_modesel);
+    ((s32 *)&D_80110C70_modesel[i])[-1] = 0;
+    obj->work[0] = idx;
+    return obj;
+}
 
 void func_80109FCC_modesel(omObjData *obj) {
     s32 index = obj->work[0];
