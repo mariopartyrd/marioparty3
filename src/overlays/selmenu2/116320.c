@@ -298,7 +298,20 @@ void func_80108910_selmenu2(u16 x, u16 y, char *str, u16 color, u16 shadow) {
     print8(x, y, str);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80108990_selmenu2);
+extern s16 D_80109B00_selmenu2;
+extern s16 D_80109B02_selmenu2;
+extern u8 D_80108BE1_selmenu2[][16];
+extern u8 D_801090D0_selmenu2[][16];
+
+void func_80108990_selmenu2(void) {
+    u8 *groups = D_801090D0_selmenu2[D_80108BE1_selmenu2[D_80109B00_selmenu2 * 10 + D_80109B02_selmenu2][0]];
+    GW_PLAYER *player = D_80109B20_selmenu2;
+
+    (player++)->group = groups[0];
+    (player++)->group = groups[1];
+    (player++)->group = groups[2];
+    player->group = groups[3];
+}
 
 void func_80108A04_selmenu2(void) {
     GW_PLAYER *src;
