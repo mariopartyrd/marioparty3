@@ -163,7 +163,10 @@ typedef struct OpDemoObj {
         s32 model;
     } u;
     /* 0x10 */ s16 model;
-    /* 0x12 */ char unk_12[0x2A];
+    /* 0x12 */ char unk_12[2];
+    /* 0x14 */ Vec pos;
+    /* 0x20 */ f32 scale;
+    /* 0x24 */ char unk_24[0x18];
 } OpDemoObj; // sizeof 0x3C
 
 extern OpDemoObj D_80117388_opening[];
@@ -950,7 +953,23 @@ void func_80112D30_opening(s32 index, s32 model, s32 time, s32 maxTime) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoOutEffMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoOutEffCreate);
+void opDemoOutEffMain(void);
+s16 func_801117D4_opening(s32 file, s32 count);
+
+void opDemoOutEffCreate(s32 index, s32 model) {
+    Vec pos;
+    s16 sprite;
+
+    opDemoObjCreate(index, opDemoOutEffMain);
+    sprite = func_801117D4_opening(0x110012, 0x689);
+    D_80117388_opening[index].u.model = model;
+    D_80117388_opening[index].model = sprite;
+    opModelPosGet(model, &pos.x, &pos.y, &pos.z);
+    pos.y += 60.0f;
+    HuVecCopy3F(&D_80117388_opening[index].pos, &pos);
+    D_80117388_opening[index].scale = 1.0f;
+    D_80117388_opening[index].time = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoGuideInEffMain);
 
