@@ -16,7 +16,7 @@ extern u8 *D_8011B3E0_mgmode;
 extern s8 D_8011B3E6_mgmode[];
 s32 func_80116794_mgmode(MgTeamSpr *);
 void func_8010A62C_mgmode(s16, s16);
-void func_8010A824_mgmode(s16, s16);
+void func_8010A824_mgmode(s32, s16);
 
 extern u8 D_8011A46C_mgmode[];
 extern char D_8011A708_mgmode[];
@@ -1404,7 +1404,16 @@ void func_8010A62C_mgmode(s16 x, s16 y) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010A824_mgmode);
+void func_8010A824_mgmode(s32 x, s16 y) {
+    s32 dx;
+    u16 *p;
+
+    p = (u16 *)D_8011B3E0_mgmode;
+    dx = x - 84;
+    func_80116968_mgmode(D_8011B3EC_mgmode, 18, (s16)(p[4] + dx), y);
+    func_80116968_mgmode(D_8011B3EC_mgmode, 8, (s16)(((u16 *)D_8011B3E0_mgmode)[0] + x - 112), y);
+    func_80116968_mgmode(D_8011B3EC_mgmode, 9, (s16)(((u16 *)D_8011B3E0_mgmode)[3] + x - 56), y);
+}
 
 void func_8010A8E4_mgmode(s32 arg0) {
     s16 i;
