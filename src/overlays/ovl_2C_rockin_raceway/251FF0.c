@@ -124,6 +124,8 @@ extern RacewayModelRef *D_80111B5C_rockin_raceway;
 extern RacewayModelSave *D_80111B60_rockin_raceway;
 extern s16 D_80111B64_rockin_raceway;
 
+extern omObjData *D_80111B4C_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -210,7 +212,36 @@ void func_80108ED4_rockin_raceway(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108F8C_rockin_raceway);
+void func_80108F8C_rockin_raceway(f32 x, f32 y, f32 z) {
+    HmfModel *m;
+    omObjData *new_var2;
+    omObjData *new_var3;
+    s16 model;
+    s32 i;
+    HmfModel *new_var;
+    new_var3 = (new_var2 = D_80111B4C_rockin_raceway);
+    i = 1;
+    do {
+        model = new_var3->model[i];
+        if (model != (-1)) {
+            m = &HmfModelData[model];
+            if (m->unk18 & 4) {
+                m->pos.x = x;
+                m->pos.y = y;
+                m->pos.z = z;
+                m->rot.x = CRot.x;
+                m->rot.y = CRot.y;
+                new_var = m;
+                m->rot.z = CRot.z;
+                m->unk18 &= ~4;
+                m->unk40 = 0.0f;
+                new_var->unk44 = 1.5f;
+                return;
+            }
+        }
+        i++;
+    } while (i < 13);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109044_rockin_raceway);
 
