@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_8011522C_mstory3();
 
 extern Vec D_801159BC_mstory3;
@@ -2322,7 +2323,14 @@ void func_80114CD8_mstory3(omObjData *obj) {
     CAST(9).func = (void *)func_80114FA4_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80114EF8_mstory3);
+void func_80114EF8_mstory3(omObjData *obj) {
+    func_8001C258_main(obj->model[1], 4, 4);
+    HuPrcSleep(30);
+    func_8001C92C_main(CAST(2).obj->model[1], 1.0f);
+    func_8001C624_main(CAST(2).obj->model[1], HmfModelData[CAST(2).obj->motion[0]].unk02, 0, 10, 2);
+    CAST(9).flags = 1;
+    CAST(9).func = (void *)func_8010D774_mstory3;
+}
 
 void func_80114FA4_mstory3(omObjData *obj) {
     s16 i;
