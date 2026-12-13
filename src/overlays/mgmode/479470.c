@@ -1131,7 +1131,20 @@ void func_80115848_mgmode(void) {
     func_8001C258_main(shadow, 4, 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115A9C_mgmode);
+void func_80115A9C_mgmode(s16 x, s16 y, s16 val) {
+    s16 i;
+    s16 x0;
+
+    x0 = x - 40;
+    func_80116968_mgmode(D_801194C0_mgmode, 15, x0, y);
+    func_801169A0_mgmode(D_801194C0_mgmode, 15);
+    func_80116968_mgmode(D_801194C0_mgmode, 16, (s16)(x - 24), y);
+    func_801169A0_mgmode(D_801194C0_mgmode, 16);
+    for (i = 0; i < 4; i++) {
+        func_80116968_mgmode(D_801194C0_mgmode, (s16)(i + 17), (s16)(x0 + (s16)(i * 16 + 32)), y);
+    }
+    func_80115BB8_mgmode(val);
+}
 
 void func_80115BB8_mgmode(s16 arg0) {
     func_80115CDC_mgmode(D_801194C0_mgmode, 0x11, arg0, 4);
