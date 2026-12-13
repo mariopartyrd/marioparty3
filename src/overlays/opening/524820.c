@@ -837,7 +837,19 @@ f32 func_801111AC_opening(f32 current, f32 target, f32 step) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8011124C_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111490_opening);
+f32 func_80111490_opening(f32 current, f32 x, f32 z, f32 rate) {
+    f32 diff = func_80111164_opening(0.0f, 0.0f, x, z);
+
+    if (diff < 0.0f) {
+        diff += 360.0f;
+    }
+    diff -= current;
+    diff = (diff < 0.0f) ? diff + 360.0f : diff;
+    if (diff > 180.0f) {
+        return -(360.0f - diff) * rate + current;
+    }
+    return diff * rate + current;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111580_opening);
 
