@@ -1393,7 +1393,41 @@ void func_801139B0_opening(s32 index, s32 model, Vec *from, Vec *pos, s32 arg4, 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80113AE8_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80113E8C_opening);
+void func_80113E8C_opening(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.move.model;
+    s32 time = D_80117388_opening[index].time;
+    f32 t = 1.0f / D_80117388_opening[index].maxTime * D_80117388_opening[index].time;
+    Vec start;
+    Vec end;
+    Vec pos;
+    f32 a;
+    f32 angle;
+    f32 c;
+
+    time++;
+    if (t < 1.0f) {
+        HuVecCopyXYZ(&start, D_80117388_opening[index].u.move.start.x, D_80117388_opening[index].u.move.start.y, D_80117388_opening[index].u.move.start.z);
+        HuVecCopyXYZ(&end, D_80117388_opening[index].u.move.end.x, D_80117388_opening[index].u.move.end.y, D_80117388_opening[index].u.move.end.z);
+        a = D_80117388_opening[index].u.move.unk28.x;
+        angle = D_80117388_opening[index].u.move.unk28.y;
+        c = D_80117388_opening[index].u.move.unk28.z;
+        pos.x = (end.x - start.x) * t + start.x;
+        pos.y = (end.y - start.y) * t + start.y;
+        pos.z = (end.z - start.z) * t + start.z;
+        angle = (angle + 13.99f < 360.0f) ? angle + 13.99f : angle - 360.0f + 13.99f;
+        pos.y += (sindf(angle) + 1.0f) * 20.0f;
+        opModelPosSet(model, pos.x, pos.y, pos.z);
+        opModelRotSet(model, 0.0f, func_80111164_opening(pos.x, pos.z, end.x, end.z), 0.0f);
+        D_80117388_opening[index].time = time;
+        D_80117388_opening[index].u.move.unk28.x = a;
+        D_80117388_opening[index].u.move.unk28.y = angle;
+        D_80117388_opening[index].u.move.unk28.z = c;
+    } else {
+        opDemoObjKill(index);
+    }
+    D_80117388_opening[index].time = time;
+}
 
 void func_80113E8C_opening(omObjData *obj);
 
