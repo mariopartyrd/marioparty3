@@ -294,7 +294,15 @@ void func_8010F2BC_msetup(void) {
     omAddPrcObj(func_8010EB94_msetup, 0x3F00, 0x600, 0)->user_data = D_8011A8B0_msetup;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010F2F4_msetup);
+s16 func_8010F2F4_msetup(Process *process, s16 val) {
+    s16 *w = process->user_data;
+
+    if (val == 0) {
+        return *w;
+    }
+    *w = val;
+    return val;
+}
 
 void func_8010F320_msetup(Process *process, s32 slot, s16 arg2, s16 arg3) {
     MsetupSlotWork *work = process->user_data;
