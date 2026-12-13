@@ -155,18 +155,33 @@ void opTitleSprMain(void);
 void opDemoEvent(void);
 
 typedef struct OpDemoObj {
-    /* 0x00 */ s32 active;
+    /* 0x00 */ omObjData *obj;
     /* 0x04 */ s32 time;
     /* 0x08 */ s32 maxTime;
     /* 0x0C */ union {
         u8 color[4];
         s32 model;
+        struct {
+            /* 0x0C */ s32 model;
+            /* 0x10 */ s16 sprite;
+            /* 0x12 */ char unk_12[2];
+            /* 0x14 */ Vec pos;
+            /* 0x20 */ f32 scale;
+        } eff;
+        struct {
+            /* 0x0C */ s32 model;
+            /* 0x10 */ Vec pos;
+            /* 0x1C */ f32 speed;
+            /* 0x20 */ f32 angle;
+        } star;
+        struct {
+            /* 0x0C */ s32 model;
+            /* 0x10 */ Vec start;
+            /* 0x1C */ Vec end;
+            /* 0x28 */ Vec unk28;
+        } move;
+        char unk_0C[0x30];
     } u;
-    /* 0x10 */ s16 model;
-    /* 0x12 */ char unk_12[2];
-    /* 0x14 */ Vec pos;
-    /* 0x20 */ f32 scale;
-    /* 0x24 */ char unk_24[0x18];
 } OpDemoObj; // sizeof 0x3C
 
 extern OpDemoObj D_80117388_opening[];
@@ -931,7 +946,7 @@ void func_80112944_opening(void) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        D_80117388_opening[i].active = 0;
+        D_80117388_opening[i].obj = NULL;
     }
 }
 
@@ -988,11 +1003,11 @@ void opDemoOutEffCreate(s32 index, s32 model) {
     opDemoObjCreate(index, opDemoOutEffMain);
     sprite = func_801117D4_opening(0x110012, 0x689);
     D_80117388_opening[index].u.model = model;
-    D_80117388_opening[index].model = sprite;
+    D_80117388_opening[index].u.eff.sprite = sprite;
     opModelPosGet(model, &pos.x, &pos.y, &pos.z);
     pos.y += 60.0f;
-    HuVecCopy3F(&D_80117388_opening[index].pos, &pos);
-    D_80117388_opening[index].scale = 1.0f;
+    HuVecCopy3F(&D_80117388_opening[index].u.eff.pos, &pos);
+    D_80117388_opening[index].u.eff.scale = 1.0f;
     D_80117388_opening[index].time = 0;
 }
 
@@ -1007,11 +1022,11 @@ void opDemoGuideInEffCreate(s32 index, s32 model) {
     opDemoObjCreate(index, opDemoGuideInEffMain);
     sprite = func_801117D4_opening(0x110012, 0x689);
     D_80117388_opening[index].u.model = model;
-    D_80117388_opening[index].model = sprite;
+    D_80117388_opening[index].u.eff.sprite = sprite;
     opModelPosGet(model, &pos.x, &pos.y, &pos.z);
     pos.y += 60.0f;
-    HuVecCopy3F(&D_80117388_opening[index].pos, &pos);
-    D_80117388_opening[index].scale = 1.0f;
+    HuVecCopy3F(&D_80117388_opening[index].u.eff.pos, &pos);
+    D_80117388_opening[index].u.eff.scale = 1.0f;
     D_80117388_opening[index].time = 0;
 }
 
@@ -1022,9 +1037,9 @@ void opDemoStarWaitMain(void);
 void opDemoStarWaitCreate(s32 index, s32 model, f32 x, f32 y, f32 z, f32 speed, s32 maxTime) {
     opDemoObjCreate(index, opDemoStarWaitMain);
     D_80117388_opening[index].u.model = model;
-    HuVecCopyXYZ((Vec *)&D_80117388_opening[index].model, x, y, z);
-    D_80117388_opening[index].pos.z = speed;
-    D_80117388_opening[index].scale = 0;
+    HuVecCopyXYZ(&D_80117388_opening[index].u.star.pos, x, y, z);
+    D_80117388_opening[index].u.star.speed = speed;
+    D_80117388_opening[index].u.star.angle = 0;
     D_80117388_opening[index].time = 0;
     D_80117388_opening[index].maxTime = maxTime;
 }
@@ -1041,7 +1056,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80113AE8_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80113E8C_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80114150_opening);
+void func_80113E8C_opening(omObjData *obj);
+
+void func_80114150_opening(s32 index, f32 x, f32 y, f32 z, s32 maxTime) {
+    Vec pos;
+
+    opModelPosGet(D_80117388_opening[index].u.model, &pos.x, &pos.y, &pos.z);
+    HuVecCopy3F(&D_80117388_opening[index].u.move.start, &pos);
+    HuVecCopyXYZ(&D_80117388_opening[index].u.move.end, x, y, z);
+    D_80117388_opening[index].u.move.unk28.x = 0;
+    D_80117388_opening[index].u.move.unk28.y = 0;
+    D_80117388_opening[index].u.move.unk28.z = 0;
+    D_80117388_opening[index].obj->func = func_80113E8C_opening;
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = maxTime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80114250_opening);
 
@@ -1070,8 +1099,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeInMain);
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeOutMain);
 
 void opWipeKill(s32 index) {
-    if (D_80117388_opening[index].active != 0) {
-        func_8001ACDC_main(D_80117388_opening[index].model);
+    if (D_80117388_opening[index].obj != NULL) {
+        func_8001ACDC_main(D_80117388_opening[index].u.eff.sprite);
         opDemoObjKill(index);
     }
 }
@@ -1083,7 +1112,7 @@ void opWipeDraw(Gfx **gfx, s32 arg1, s32 arg2);
 void opWipeInCreate(s32 index, s32 maxTime) {
     opWipeKill(index);
     opDemoObjCreate(index, opWipeInMain);
-    D_80117388_opening[index].model = func_8001AC8C_main(0, opWipeDraw, 6);
+    D_80117388_opening[index].u.eff.sprite = func_8001AC8C_main(0, opWipeDraw, 6);
     opWipeColorSet(index, 0, 0, 0, 255);
     D_80117388_opening[index].time = 0;
     D_80117388_opening[index].maxTime = maxTime;
@@ -1096,7 +1125,7 @@ void opWipeDraw(Gfx **gfx, s32 arg1, s32 arg2);
 void opWipeOutCreate(s32 index, s32 maxTime) {
     opWipeKill(index);
     opDemoObjCreate(index, opWipeOutMain);
-    D_80117388_opening[index].model = func_8001AC8C_main(0, opWipeDraw, 6);
+    D_80117388_opening[index].u.eff.sprite = func_8001AC8C_main(0, opWipeDraw, 6);
     opWipeColorSet(index, 0, 0, 0, 255);
     D_80117388_opening[index].time = 0;
     D_80117388_opening[index].maxTime = maxTime;
