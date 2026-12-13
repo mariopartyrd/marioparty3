@@ -239,7 +239,27 @@ void func_801063F4_inst(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D658_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80106418_inst);
+extern u32 D_8010D4AC_inst;
+
+s32 func_80106418_inst(Vec *eyeFrom, Vec *eyeTo, Vec *atFrom, Vec *atTo, s32 frames) {
+    s32 done;
+
+    D_8010D418_inst.x = (eyeTo->x - eyeFrom->x) * sindf(D_8010D4AC_inst * (90.0f / frames)) + eyeFrom->x;
+    D_8010D418_inst.y = (eyeTo->y - eyeFrom->y) * sindf(D_8010D4AC_inst * (90.0f / frames)) + eyeFrom->y;
+    D_8010D418_inst.z = (eyeTo->z - eyeFrom->z) * sindf(D_8010D4AC_inst * (90.0f / frames)) + eyeFrom->z;
+    D_8010D424_inst.x = (atTo->x - atFrom->x) * sindf(D_8010D4AC_inst * (90.0f / frames)) + atFrom->x;
+    D_8010D424_inst.y = (atTo->y - atFrom->y) * sindf(D_8010D4AC_inst * (90.0f / frames)) + atFrom->y;
+    D_8010D424_inst.z = (atTo->z - atFrom->z) * sindf(D_8010D4AC_inst * (90.0f / frames)) + atFrom->z;
+    D_8010D430_inst.x = 0.0f;
+    D_8010D430_inst.y = 1.0f;
+    D_8010D430_inst.z = -1e-6f;
+    done = FALSE;
+    if (++D_8010D4AC_inst > frames) {
+        D_8010D4AC_inst = 0;
+        done = TRUE;
+    }
+    return done;
+}
 
 void func_8010674C_inst(omObjData *obj) {
     D_800CE17C_main[0] = D_8010D418_inst.x;
