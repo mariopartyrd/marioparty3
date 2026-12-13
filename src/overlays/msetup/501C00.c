@@ -151,11 +151,36 @@ void func_801059A0_msetup(void) {
     D_8011A93A_msetup = 20;
 }
 
+typedef struct MsetupMdlPose {
+    /* 0x00 */ s32 dataNum;
+    /* 0x04 */ s32 attr;
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ s32 mode;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec rot;
+} MsetupMdlPose; // sizeof 0x28
+void func_80105F7C_msetup(MsetupMdlPose *, s16);
+extern s16 D_8011A950_msetup[];
+extern s16 D_8011A9A0_msetup[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105C4C_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105DB4_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105E90_msetup);
+void func_80105E90_msetup(MsetupMdlPose *p) {
+    s16 i;
+    s16 m;
+
+    for (i = 0; p->dataNum != -1; i++, p++) {
+        m = D_8011A950_msetup[i] = func_8000B108_main(p->dataNum, p->attr);
+        func_80105F7C_msetup(p, m);
+        D_8011A9A0_msetup[i] = HmfModelData[m].unk02;
+        if (D_8011A9A0_msetup[i] != -1) {
+            func_8001C814_main(m, -1, p->unk0A);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105F7C_msetup);
 
