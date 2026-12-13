@@ -1,4 +1,9 @@
 #include "common.h"
+void func_80118624_mgmode(s16, s16);
+extern s16 D_8011B78C_mgmode;
+extern s16 D_8011B796_mgmode[];
+extern s16 D_8011B8E8_mgmode[];
+
 extern s16 D_8011B940_mgmode[];
 extern u8 D_8011B6B0_mgmode[][25];
 extern s16 D_8011B928_mgmode[];
@@ -730,7 +735,58 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010E494_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010E6F0_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010EE84_mgmode);
+void func_8010EE84_mgmode(s16 arg0) {
+    Vec pos[4];
+    Vec d[4];
+    f32 rot[4];
+    s16 n;
+    s16 i;
+    s16 t;
+    f32 f;
+    s16 *eff;
+
+    n = 2;
+    if (arg0 != 4) {
+        n = 4;
+    }
+    for (i = 0; i < n; i++) {
+        pos[i].x = HmfModelData[D_8011B8B6_mgmode[i]].pos.x;
+        pos[i].y = HmfModelData[D_8011B8B6_mgmode[i]].pos.y;
+        pos[i].z = HmfModelData[D_8011B8B6_mgmode[i]].pos.z;
+        d[i].x = 400.0f - pos[i].x;
+        d[i].z = 900.0f - pos[i].z;
+        func_8001C258_main(D_8011B8B6_mgmode[i], 4, 0);
+        func_8001C624_main(D_8011B8B6_mgmode[i], D_8011B796_mgmode[i], 0, 8, 2);
+        rot[i] = atan2df(d[i].x, d[i].z);
+    }
+    for (t = 0; t < 9; t++) {
+        f = t / 8.0f;
+        for (i = 0; i < n; i++) {
+            Hu3DModelRotSet(D_8011B8B6_mgmode[i], 0.0f, f * rot[i], 0.0f);
+        }
+        HuPrcVSleep();
+    }
+    eff = D_8011B8E8_mgmode;
+    for (t = 0; t < 31; t++) {
+        if (t == 10) {
+            func_8001C624_main(D_8011B8B0_mgmode, D_8011B78C_mgmode, 0, 8, 2);
+        }
+        f = 1.0f - sindf(t / 30.0f * 90.0f + 90.0f);
+        for (i = 0; i < n; i++) {
+            Hu3DModelPosSet(D_8011B8B6_mgmode[i], pos[i].x + f * d[i].x, pos[i].y, pos[i].z + f * d[i].z);
+            func_80118624_mgmode(eff[i], D_8011B8B6_mgmode[i]);
+            if (t < 25 && (s16)(t % 5) == 0) {
+                func_8004AC5C_main(GwPlayer[i].chr + 0x29, i);
+            }
+        }
+        HuPrcVSleep();
+    }
+    for (i = 0; i < n; i++) {
+        func_8001C258_main(D_8011B8B6_mgmode[i], 4, 4);
+        func_8001C258_main(D_8011B8E8_mgmode[i], 4, 4);
+    }
+    func_8001C624_main(D_8011B8B0_mgmode, D_8011B788_mgmode, 0, 8, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010F348_mgmode);
 
