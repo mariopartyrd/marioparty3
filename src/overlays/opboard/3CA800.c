@@ -207,7 +207,120 @@ void func_80106388_opboard(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_801066F0_opboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80106CFC_opboard);
+#include "../ovl_80_shared_board/EE660.h"
+#include "../ovl_80_shared_board/101840.h"
+#include "../ovl_80_shared_board/106A50.h"
+#include "../ovl_80_shared_board/113520.h"
+#include "../ovl_80_shared_board/ECA50.h"
+#include "../ovl_80_shared_board/F5B90.h"
+#include "../ovl_80_shared_board/FFB10.h"
+extern s32 D_80100D90_shared_board;
+extern GW_PLAYER *D_80109068_opboard[4];
+extern s32 mbCharNameMesTbl[];
+void *func_800E210C_minigame(s32, s32, s32);
+void func_80106014_opboard(void);
+
+void func_80106CFC_opboard(void) {
+    s32 val[4];
+    s32 cnt[4];
+    s32 wait[4];
+    s32 order[4];
+    void *win;
+    s32 i;
+    s32 j;
+
+    func_800DB5DC_shared_board();
+    func_800DB56C_shared_board();
+    for (i = 0; i < 4; i++) {
+        if (i != 0) {
+            D_80100D90_shared_board = 0;
+        }
+        func_800DC128_shared_board(i);
+        func_800DB6A8_shared_board(i);
+    }
+    func_800DCCE0_shared_board();
+    HuPrcSleep(20);
+    win = func_800E210C_minigame(2, 0xBE, 1);
+    for (i = 0; i < 4; i++) {
+        val[i] = 1;
+        cnt[i] = 0;
+        wait[i] = rand8() % 30 + 5;
+    }
+    while (1) {
+        for (i = 0; i < 4; i++) {
+            wait[i]--;
+            if (val[i] == 1) {
+                if ((GwPlayer[i].stat & 1) ? wait[i] <= 0 : (D_800C9520_main[GwPlayer[i].pad] & 0x8000)) {
+                    val[i] = 2;
+                    MBMotionSet(D_80109068_opboard[i]->player_obj, 2, 0);
+                    func_800EE884_shared_board(D_80109068_opboard[i]->player_obj, -1, 2);
+                }
+            } else if (val[i] == 2) {
+                if (++cnt[i] == 5) {
+                    func_800DCBCC_shared_board(i);
+                    val[i] = 0;
+                }
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            if (val[i] != 0) {
+                break;
+            }
+        }
+        if (i == 4) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    MBHelpWinKill(win);
+    HuPrcSleep(20);
+    for (i = 0; i < 4; i++) {
+        val[i] = func_800DCD9C_shared_board(i);
+        order[i] = i;
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = i; j < 4; j++) {
+            if (val[i] < val[j]) {
+                s32 tmp = val[i];
+                val[i] = val[j];
+                val[j] = tmp;
+                tmp = order[i];
+                order[i] = order[j];
+                order[j] = tmp;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        GwPlayer[order[i]].turn = i;
+        func_800DBE6C_shared_board(i);
+    }
+    func_80106014_opboard();
+    func_800F453C_shared_board();
+    D_80108D70_opboard = 1;
+    for (i = 0; i < 4; i++) {
+        MBStatusDispSideSet(i, 1);
+    }
+    HuPrcSleep(5);
+    for (i = 0; i < 4; i++) {
+        s32 mes[4] = { 0x1812, 0x1813, 0x1814, 0x1815 };
+
+        MBMotionShiftSet(D_80108F1C_opboard, 0, 0, 5, 2);
+        func_800EC92C_shared_board(-1, mes[i], mbCharNameMesTbl[GwPlayer[i].chr], 0, 0, 0, 0);
+        MBDlgWinClose();
+        MBDlgWinKill();
+        MBMotionShiftSet(D_80108F1C_opboard, -1, 0, 5, 2);
+        func_8004ACE0_main(0x274, i);
+        func_800EE94C_shared_board(D_80109068_opboard[i]->player_obj, 3, 0);
+        func_800EE884_shared_board(D_80109068_opboard[i]->player_obj, -1, 2);
+        func_800DBEC0_shared_board(order[i]);
+        MBStatusDispMoveSet(i + 10);
+        while (func_800F5278_shared_board()) {
+            HuPrcVSleep();
+        }
+        MBPlayerVibrate(i, 3);
+        HuPrcSleep(20);
+    }
+}
 
 void func_801071F4_opboard(omObjData *obj) {
     D_80108F1C_opboard->velocity.x = sindf(obj->rot.x) * 20.0f + obj->rot.y;
@@ -386,8 +499,6 @@ void func_80107580_opboard(SplinePath *sp, f32 t, Vec *out) {
     }
     out->z = func_80018ACC_main(p, k, t);
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/opboard/3CA800", D_80108FB0_opboard);
 
 void func_80107E28_opboard(UnkBufferHeader *arg0) {
     HuMemFree(arg0->unk_0C);
