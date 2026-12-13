@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct Unk {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ char unk_02[2];
@@ -3325,7 +3326,60 @@ void func_80110DB0_mstory4(f32 x, f32 y, f32 z, s16 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110E3C_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80111430_mstory4);
+void func_80111430_mstory4(s16 model, f32 x, f32 y, f32 z, s16 count, s32 random) {
+    f32 step = 360.0f / count;
+    HmfData *hmf = HmfModelData[model].hmf;
+    PtclEnt *ent = ((PtclWork *)HmfModelData[model].unkBC)->entries;
+    u16 n = hmf->unk1A;
+    f32 ax;
+    f32 ay;
+    f32 az;
+    f32 len;
+    f32 ang;
+    s16 frame;
+    s16 i;
+    s16 j;
+
+    if (random) {
+        while (TRUE) {
+            ax = (rand8() & 0xFF) - 0x80;
+            ay = (rand8() & 0xFF) - 0x80;
+            az = (rand8() & 0xFF) - 0x80;
+            len = ax * ax + ay * ay + az * az;
+            if (len != 0.0f) {
+                break;
+            }
+        }
+    } else {
+        ax = 0.0f;
+        ay = 0.0f;
+        az = 1.0f;
+        len = 1.0f;
+    }
+    len = HuSqrtf(len);
+    ax /= len;
+    ay /= len;
+    az /= len;
+    frame = (u8)(rand8() & 3);
+    for (i = 0, j = 0; j < (s16)n; j++, ent++) {
+        if (ent->scale <= 0.0f) {
+            ent->pos.x = x;
+            ent->pos.y = y;
+            ent->pos.z = z;
+            ang = step * i;
+            ent->vel.x = ax * ay * (1.0f - cosdf(ang)) - az * sindf(ang);
+            ent->vel.y = ay * ay + (1.0f - ay * ay) * cosdf(ang);
+            ent->vel.z = ay * az * (1.0f - cosdf(ang)) + ax * sindf(ang);
+            ent->frame = frame;
+            ent->anim = 0.0f;
+            ent->scale = 1.0f;
+            ent->life = 20.0f;
+            if (++i >= count) {
+                break;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80111740_mstory4);
 
