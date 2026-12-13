@@ -305,7 +305,67 @@ void func_80112CF4_mgmode(void) {
     func_80113204_mgmode();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80112F98_mgmode);
+extern s16 D_800D1F2C_main;
+extern s32 D_800CE298_main;
+extern s16 D_800CE29C_main;
+extern s16 D_800D1FE0_main;
+extern s16 D_800CB894_main;
+void func_801134C0_mgmode(void);
+void func_80115C5C_mgmode(s32);
+extern s16 D_8011B95A_mgmode;
+extern s16 D_8011B950_mgmode;
+s16 func_801149F4_mgmode(void);
+s16 func_80114C80_mgmode(void);
+
+void func_80112F98_mgmode(void) {
+    s16 i;
+
+    D_800D1FE0_main = 10;
+    D_800D1F2C_main = 0;
+    func_801134C0_mgmode();
+    func_80115C5C_mgmode(D_800D1FE0_main);
+    HuPrcVSleep();
+    func_801141EC_mgmode(1);
+    func_8005B43C_main(D_8011B6A8_mgmode, 0x5808, -1, -1);
+    func_80061388_main(D_8011B6A8_mgmode);
+    D_800CE29C_main = func_801149F4_mgmode();
+    func_8005B6BC_main(D_8011B6A8_mgmode, D_800CE29C_main + 0x4700, 0);
+    func_8005B43C_main(D_8011B6A8_mgmode, 0x580A, -1, -1);
+    while (func_8005E0C0_main(D_8011B6A8_mgmode) != 0) {
+        HuPrcVSleep();
+    }
+    func_8005B43C_main(D_8011B6A8_mgmode, 0x580B, -1, -1);
+    D_800CB894_main = -1;
+    do {
+        D_800CB894_main = func_80114C80_mgmode();
+        if (D_800CB894_main < 0) {
+            func_8005B43C_main(D_8011B6A8_mgmode, 0x5813, -1, -1);
+            while (func_8005E0C0_main(D_8011B6A8_mgmode) != 0) {
+                HuPrcVSleep();
+            }
+            if ((s16)func_8005E1D8_main(D_8011B6A8_mgmode, 0, 0) == 0) {
+                return;
+            }
+            func_8005B43C_main(D_8011B6A8_mgmode, 0x580B, -1, -1);
+        }
+    } while (D_800CB894_main < 0);
+    D_800D1FE0_main -= D_800CB894_main;
+    GwPlayer[0].gameCoin = D_800CB894_main;
+    GwPlayer[0].group = 0;
+    for (i = 1; i < 4; i++) {
+        GwPlayer[i].group = 1;
+    }
+    _SetFlag(0xD);
+    GwSystem.minigame_index = ((u8 *)&D_800CE298_main)[5] + 1;
+    omOvlHisChg(0, 0x69, 5, 0x84);
+    D_80118EB1_mgmode = 1;
+    D_8011B95A_mgmode = 0x70;
+    D_8011B950_mgmode = 0;
+    D_80118EB4_mgmode = 2;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 extern s16 D_8011B8B0_mgmode[];
 extern s16 D_801194C4_mgmode;
