@@ -928,7 +928,16 @@ void func_8010FEF8_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FF28_pump_pump_away);
+void func_8010FF28_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot34 *slots = D_80111978_pump_pump_away;
+    PumpPumpAwaySlot34 *new_var;
+    new_var = &slots[1];
+    if ((D_8011199C_pump_pump_away != 0) && ((*new_var).unk_24 != 0)) {
+        D_80113530_pump_pump_away = 1;
+        D_801116F8_pump_pump_away = 1;
+        obj->func = func_8010FEF8_pump_pump_away;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010FF70_pump_pump_away);
 
