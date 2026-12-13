@@ -1,4 +1,6 @@
 #include "common.h"
+extern Vec D_80114C90_mstory5;
+
 extern Vec D_80114F78_mstory5;
 extern Vec D_80114F84_mstory5;
 extern Vec D_80114F90_mstory5;
@@ -2544,7 +2546,29 @@ void func_8010E8C0_mstory5(void) {
     D_801152E4_mstory5 = func_801085D8_mstory5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010EA34_mstory5);
+void func_8010EA34_mstory5(omObjData *obj) {
+    u16 model = obj->model[1];
+    Vec pos;
+    Vec rot;
+    s16 i;
+    f32 y;
+
+    rot = D_80114C90_mstory5;
+    pos.x = HmfModelData[(s16)model].pos.x;
+    pos.y = HmfModelData[(s16)model].pos.y;
+    pos.z = HmfModelData[(s16)model].pos.z;
+    func_801068E4_mstory5(model, D_80115380_mstory5, D_8011537A_mstory5);
+    for (i = 0; i < 13; i++) {
+        y = sindf(i * 12.000001f) * 80.0f;
+        HmfModelData[(s16)model].pos.y = y + pos.y;
+        HuPrcVSleep();
+    }
+    HuPrcSleep(10);
+    func_80107080_mstory5(obj, &rot, 5);
+    func_801068E4_mstory5(model, D_80115380_mstory5, D_80115372_mstory5);
+    D_801151F0_mstory5[1].flags |= 2;
+    D_801151F0_mstory5[1].func = (void (*)(void))func_8010E538_mstory5;
+}
 
 extern Vec D_80114C9C_mstory5;
 extern s16 D_80115386_mstory5[];
