@@ -140,6 +140,31 @@ s16 func_8010BC80_hyper_hydrants(s16 fx, s16 right, s8 positional, s16 player) {
     return id;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010BD14_hyper_hydrants);
+void func_8010BD14_hyper_hydrants(Vec *out, Vec *from, Vec *to) {
+    f32 len;
+    float new_var;
+    if (from) {
+        out->x = to->x - from->x;
+        out->y = to->y - from->y;
+        out->z = to->z - from->z;
+        new_var = (out->x * out->x) + (out->y * out->y);
+        len = HuSqrtf(new_var + (out->z * out->z));
+    } else {
+        out->x = to->x - from->x;
+        out->y = to->y - from->y;
+        out->z = to->z - from->z;
+        new_var = (out->x * out->x) + (out->y * out->y);
+        len = HuSqrtf(new_var + (out->z * out->z));
+    }
+    if (len != 0.0f) {
+        out->x /= len;
+        if (1) {
+        }
+        out->y /= len;
+        out->z /= len;
+        return;
+    }
+    out->x = (out->y = (out->z = 0.0f));
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", D_8010BF30_hyper_hydrants);
