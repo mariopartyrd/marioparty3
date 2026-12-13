@@ -2924,7 +2924,33 @@ void func_8010E250_filesel(Vec *center, Vec *rot, f32 zoom, Vec *pos, Vec *at, V
     up->z = FS_ROT_Z(dx, dy, dz, rz, ux, uy, uz);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010E740_filesel);
+extern s32 D_80114500_filesel;
+extern Vec D_801144D4_filesel;
+extern Vec D_801144E0_filesel;
+extern Vec D_801144EC_filesel;
+extern f32 D_801144F8_filesel;
+extern f32 D_801144FC_filesel;
+extern f32 D_801128A0_filesel;
+
+void func_8010E740_filesel(s32 mode) {
+    D_80114500_filesel = mode;
+    CRot.x = 0.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 200.0f;
+    Center.z = 0.0f;
+    CZoom = 3000.0f;
+    D_801144F8_filesel = 80.0f;
+    D_801144FC_filesel = 8000.0f;
+    D_801128A0_filesel = 20.0f;
+    HuVecCopyXYZ(&D_801144D4_filesel, 10.0f, CRot.x, CRot.x);
+    HuVecCopyXYZ(&D_801144E0_filesel, 0.0f, 0.0f, 0.0f);
+    HuVecCopyXYZ(&D_801144EC_filesel, 0.0f, 1.0f, 0.0f);
+    Hu3DCamSetPerspective(0, D_801128A0_filesel, D_801144F8_filesel, D_801144FC_filesel);
+    Hu3DCamSetPositionOrientation(0, &D_801144D4_filesel, &D_801144E0_filesel, &D_801144EC_filesel);
+    Hu3DCamUpdateMtx(0);
+}
 
 #define FC_ROT_X(x, y, z, a, vx, vy, vz) \
     ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) + (vy) * ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) + (vz) * ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)))
