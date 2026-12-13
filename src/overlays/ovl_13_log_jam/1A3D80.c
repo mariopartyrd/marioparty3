@@ -462,7 +462,11 @@ void func_8010C6A4_log_jam(omObjData *obj, s16 motion, s16 value) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C714_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C7D0_log_jam);
+void func_8010C7D0_log_jam(omObjData *obj) {
+    HmfModel *model = &HmfModelData[obj->model[0]];
+
+    model->unk44 = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C7F8_log_jam);
 
