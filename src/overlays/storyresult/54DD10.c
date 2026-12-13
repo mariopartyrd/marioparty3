@@ -56,11 +56,44 @@ typedef struct ModelInst4 {
     s16 motion;
 } ModelInst4;
 
+extern s16 D_8010ABE2_storyresult;
+extern s16 D_8010AC30_storyresult;
+extern s16 D_8010AC32_storyresult;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801059A0_storyresult);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105C30_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105CF8_storyresult);
+void func_80105CF8_storyresult(void) {
+    s32 stat;
+
+    if (WipeStatGet() == 0) {
+        if (D_8010A912_storyresult != 0) {
+            MBDBackKill();
+            MBDBackClose();
+        }
+        func_8005F524_main();
+        stat = 0x14;
+        switch (D_8010ABE2_storyresult) {
+            case 0:
+            default:
+                omOvlReturnEx(1);
+                break;
+            case 2:
+                omOvlCallEx(D_8010AC32_storyresult, D_8010AC30_storyresult, stat);
+                break;
+            case 1:
+                omOvlGotoEx(D_8010AC32_storyresult, D_8010AC30_storyresult, stat);
+                break;
+            case 3:
+                omOvlGotoEx(D_8010AC32_storyresult, D_8010AC30_storyresult, 0x4090);
+                break;
+            case 4:
+                omOvlGotoEx(D_8010AC32_storyresult, D_8010AC30_storyresult, 0x92);
+                break;
+        }
+    }
+}
 
 void func_80105DEC_storyresult(StoryresultPoseWork *work, s16 model) {
     switch (work->mode) {
