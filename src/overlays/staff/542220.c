@@ -45,14 +45,22 @@ typedef struct UnkStaff_2 {
     /* 0x18 */ Vec unk_18;
 } UnkStaff_2;
 
-void func_80105E6C_staff(void *, s16 *, s32);
+typedef struct StaffModelDef {
+    /* 0x00 */ s32 dir;
+    /* 0x04 */ s32 file;
+    /* 0x08 */ char unk08[2];
+    /* 0x0A */ s16 motion;
+    /* 0x0C */ char unk0C[0x1C];
+} StaffModelDef; // sizeof 0x28
+
+void func_80105E6C_staff(StaffModelDef *, s16 *, s32);
 void func_8010C680_staff(s16 *, s32 *, f32 *, void *);
 void func_8010C8F4_staff(UnkStaff_1 *);
 void func_8010CD74_staff(UnkStaff_1 *);
 void func_8010CFD4_staff(UnkStaff *);
 extern f32 D_80110534_staff;
 extern s8 D_80110538_staff;
-extern char D_80110FF4_staff[]; // unk type
+extern StaffModelDef D_80110FF4_staff[];
 extern Vec D_80111534_staff;
 extern Vec D_80111540_staff;
 extern f32 D_80111560_staff;
@@ -111,7 +119,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105CB4_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105DB8_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105E6C_staff);
+void func_80105DB8_staff(StaffModelDef *def, s16 model);
+
+void func_80105E6C_staff(StaffModelDef *def, s16 *slot, s32 count) {
+    s16 model;
+    s16 i;
+
+    if (def == NULL || slot == NULL) {
+        return;
+    }
+    for (i = 0; i < count; def++, i++, slot += 2) {
+        model = slot[0] = func_8000B108_main(def->dir, def->file);
+        func_80105DB8_staff(def, model);
+        slot[1] = HmfModelData[model].unk02;
+        if (slot[1] >= 0) {
+            func_8001C814_main(model, -1, def->motion);
+        }
+    }
+}
 
 s32 func_80105F48_staff(u32 seed) {
     u32 hi;
