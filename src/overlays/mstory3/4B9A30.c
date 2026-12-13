@@ -1131,7 +1131,23 @@ void func_80111F5C_mstory3(omObjData *obj) {
     D_80115CF0_mstory3 = (void *)func_8010D774_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80111FA4_mstory3);
+extern Vec D_80115A34_mstory3;
+extern Vec D_80115A40_mstory3;
+void func_80111FA4_mstory3(omObjData *obj) {
+    if (D_80115CB0_mstory3[3].flags == 0) {
+        func_80107070_mstory3(obj, &D_80115A34_mstory3, 10);
+        D_80115CB0_mstory3[3].flags = 1;
+        D_80115CB0_mstory3[3].func = func_8010D774_mstory3;
+    } else if (D_80115CB0_mstory3[3].flags == 1) {
+        func_80107070_mstory3(obj, &D_80115A40_mstory3, 10);
+        D_80115CB0_mstory3[3].flags = 2;
+        D_80115CB0_mstory3[3].func = func_8010D774_mstory3;
+    } else if (D_80115CB0_mstory3[3].flags == 2) {
+        func_80107070_mstory3(obj, &D_80115A34_mstory3, 10);
+        D_80115CB0_mstory3[3].flags = 0;
+        D_80115CB0_mstory3[3].func = func_8010D774_mstory3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8011204C_mstory3);
 
