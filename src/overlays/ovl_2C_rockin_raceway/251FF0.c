@@ -136,6 +136,22 @@ typedef struct RrSave30 {
 } RrSave30;
 extern RrSave30 *D_80111B50_rockin_raceway;
 
+typedef struct RrRacer70 {
+    char pad0[2];
+    u16 unk02;
+    char pad4[0x24];
+    f32 unk28;
+    char pad2C[2];
+    s16 unk2E;
+    char pad30[0x40];
+} RrRacer70;
+void func_8010AAAC_rockin_raceway(s16, s16, u16);
+extern s32 D_80111AD0_rockin_raceway;
+extern s32 D_80111AD8_rockin_raceway;
+extern s32 D_80111ADC_rockin_raceway;
+extern RrRacer70 *D_80111B30_rockin_raceway;
+extern s16 D_80111B74_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -375,7 +391,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A5E4_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A990_rockin_raceway);
+void func_8010A990_rockin_raceway(void) {
+    s32 i;
+    RrRacer70 *racer;
+
+    if (D_80111AD8_rockin_raceway == 5) {
+        if (D_80111ADC_rockin_raceway > 0 || D_80111AD0_rockin_raceway >= 2) {
+            HuSprAttrReset(D_80111B74_rockin_raceway, 0, 0x8000);
+        } else {
+            HuSprAttrSet(D_80111B74_rockin_raceway, 0, 0x8000);
+        }
+    } else {
+        HuSprAttrSet(D_80111B74_rockin_raceway, 0, 0x8000);
+    }
+    if (D_80111AD8_rockin_raceway < 3) {
+        for (i = 0, racer = D_80111B30_rockin_raceway; i < 4; i++, racer++) {
+            func_8010AAAC_rockin_raceway(racer->unk2E, racer->unk28 * 100.0f, racer->unk02);
+        }
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        func_8010AAAC_rockin_raceway(i, 0, 0xFFFF);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010AAAC_rockin_raceway);
 
