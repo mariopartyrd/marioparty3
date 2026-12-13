@@ -203,7 +203,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D0C8_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D234_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D4DC_msetup);
+s16 func_8010D234_msetup(MsCurPos *, u8 *, s16, s16, s16, s16);
+
+s16 func_8010D4DC_msetup(MsCurPos *pos, u8 *buf, s32 a2, s16 a3, s16 pad, s16 btn) {
+    s16 dx;
+    s16 dy;
+
+    dx = -D_800CBB6E_main[pad];
+    dy = D_800D20A1_main[pad];
+    if (btn & 0x200) {
+        if (dx < 30) {
+            dx = 100;
+        }
+    } else if (btn & 0x100) {
+        if (dx > -30) {
+            dx = -100;
+        }
+    }
+    if (btn & 0x800) {
+        if (dy < 30) {
+            dy = 100;
+        }
+    } else if (btn & 0x400) {
+        if (dy > -30) {
+            dy = -100;
+        }
+    }
+    return func_8010D234_msetup(pos, buf, a2, a3, dx, dy);
+}
 
 s16 func_8010D5EC_msetup(s16 pad) {
     u16 buttons = D_800CDA7C_main[pad];
