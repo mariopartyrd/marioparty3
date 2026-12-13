@@ -1030,12 +1030,27 @@ void opDemoGuideInEffCreate(s32 index, s32 model) {
     D_80117388_opening[index].time = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoStarWaitMain);
+void opDemoStarWaitMain(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.model;
+    f32 step;
+    f32 angle;
+    f32 offset;
+    Vec pos;
 
-void opDemoStarWaitMain(void);
+    step = 1.0f / D_80117388_opening[index].maxTime;
+    angle = step * 360.0f + D_80117388_opening[index].u.star.angle;
+    if (angle > 360.0f) {
+        angle -= 360.0f;
+    }
+    D_80117388_opening[index].u.star.angle = angle;
+    offset = sindf(angle) * D_80117388_opening[index].u.star.speed;
+    HuVecCopy3F(&pos, &D_80117388_opening[index].u.star.pos);
+    opModelPosSet(model, pos.x, offset + pos.y, pos.z);
+}
 
 void opDemoStarWaitCreate(s32 index, s32 model, f32 x, f32 y, f32 z, f32 speed, s32 maxTime) {
-    opDemoObjCreate(index, opDemoStarWaitMain);
+    opDemoObjCreate(index, (void (*)(void))opDemoStarWaitMain);
     D_80117388_opening[index].u.model = model;
     HuVecCopyXYZ(&D_80117388_opening[index].u.star.pos, x, y, z);
     D_80117388_opening[index].u.star.speed = speed;
