@@ -300,7 +300,58 @@ void func_80108D50_log_jam(void) {
     omSetStatBit(D_8010E5C0_log_jam, 0xA0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108E54_log_jam);
+extern u8 D_800D6A90_main;
+
+void func_80108E54_log_jam(omObjData *obj) {
+    LogJamEntry78 *entry;
+    s32 i;
+    s32 j;
+
+    for (i = 0, entry = D_8010E5C4_log_jam; i < 32; i++, entry++) {
+        if (entry->active == 0) {
+            continue;
+        }
+        switch (entry->unk0C) {
+            case 0:
+                break;
+            case 1:
+                if ((entry->unk0E & 1) || func_80049F98_main() + D_800D6A90_main != 0) {
+                    for (j = 0; j < 3; j++) {
+                        if (entry->model[j] != -1) {
+                            func_8001C258_main(entry->model[j], 4, 0);
+                        }
+                    }
+                } else {
+                    for (j = 0; j < 3; j++) {
+                        if (entry->model[j] != -1) {
+                            func_8001C258_main(entry->model[j], 4, 4);
+                        }
+                    }
+                }
+                if (entry->unk0E >= 30.0f) {
+                    entry->unk0E = 0;
+                    entry->unk0C++;
+                }
+                break;
+            default:
+                func_8010925C_log_jam(entry->id);
+                continue;
+        }
+        if (entry->unk74 != NULL && func_80049F98_main() + D_800D6A90_main == 0) {
+            entry->unk74(entry);
+        }
+        if (entry->active == 0) {
+            continue;
+        }
+        if (entry->model[0] != -1) {
+            Hu3DModelPosSet(entry->model[0], entry->pos.x, entry->pos.y, entry->pos.z);
+            Hu3DModelRotSet(entry->model[0], entry->scale.x, entry->scale.y, entry->scale.z);
+        }
+        if (func_80049F98_main() + D_800D6A90_main == 0) {
+            entry->unk0E++;
+        }
+    }
+}
 
 s16 func_80109A7C_log_jam(s16 row, s16 col);
 
