@@ -199,7 +199,45 @@ void func_8010D094_msetup(MsetupMenu *menu, s16 i) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D0C8_msetup);
+typedef struct MsetupTexEnt {
+    /* 0x00 */ char name[0x22];
+    /* 0x22 */ u16 hash;
+    /* 0x24 */ char unk24[0x10];
+} MsetupTexEnt; // sizeof 0x34
+extern MsetupTexEnt *D_800D1FCC_main;
+s16 func_80011460_main(char *);
+s32 strcmp(const char *, const char *);
+void osSyncPrintf(const char *, ...);
+
+s16 func_8010D0C8_msetup(s16 mdl, char *name) {
+    HmfData *hmf;
+    MsetupTexEnt *found;
+    s32 i;
+    s16 hash;
+
+    hmf = HmfModelData[mdl].hmf;
+    hash = func_80011460_main(name);
+    found = NULL;
+    for (i = 0; i < 128; i++) {
+        if (D_800D1FCC_main[i].hash == hash && strcmp(D_800D1FCC_main[i].name, name) == 0) {
+            found = &D_800D1FCC_main[i];
+            break;
+        }
+    }
+    if (i == 128 || found == NULL) {
+        osSyncPrintf("Can't Find TextureName! mSetupGetMpAttrIdx\n");
+        return -1;
+    }
+    for (i = 0; i < hmf->unk12; i++) {
+        if ((void *)hmf->unk84[i].unkC == found) {
+            break;
+        }
+    }
+    if (i >= hmf->unk12) {
+        i = -1;
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D234_msetup);
 
