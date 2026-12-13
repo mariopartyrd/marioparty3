@@ -2,12 +2,14 @@
 
 typedef struct UnkPuddlePaddle {
     /* 0x00 */ char pad00[8];
-    /* 0x08 */ u8 unk_08;
+    /* 0x08 */ s8 unk_08;
     /* 0x09 */ char pad09[1];
-    /* 0x0A */ s16 unk_0A;
+    /* 0x0A */ u16 unk_0A;
     /* 0x0C */ s16 unk_0C;
     /* 0x0E */ s16 unk_0E;
-} UnkPuddlePaddle; // size >= 0x10
+    /* 0x10 */ char pad10[0x48];
+    /* 0x58 */ s16 unk_58;
+} UnkPuddlePaddle; // size >= 0x5A
 
 void func_801059BC_puddle_paddle(void);
 
@@ -288,7 +290,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801091
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801094C4_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80109718_puddle_paddle);
+typedef struct PuddleObjRef {
+    /* 0x00 */ omObjData *obj;
+} PuddleObjRef;
+
+typedef struct PuddleWorkRef {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ UnkPuddlePaddle *work;
+} PuddleWorkRef;
+
+void func_80109718_puddle_paddle(PuddleObjRef *ref, PuddleWorkRef *arg1) {
+    UnkPuddlePaddle *work = arg1->work;
+    omObjData *obj = ref->obj;
+    HmfModel *model = &HmfModelData[obj->model[0]];
+
+    if (work->unk_58 != 1) {
+        if (D_800CCF58_main[model->unk02].unk02 - 1 <= model->unk40) {
+            work->unk_08 = 1;
+        }
+        if (work->unk_08 != 0) {
+            func_800E5690_minigame(obj, work->unk_0A);
+            work->unk_08 = 0;
+            if (work->unk_58 == -1) {
+                work->unk_58 = 1;
+            }
+            if (work->unk_0E != -1) {
+                work->unk_0A = work->unk_0E;
+                work->unk_0E = -1;
+            }
+        }
+    }
+}
 
 void func_80109804_puddle_paddle(UnkPuddlePaddle *arg0, s16 arg1, u8 arg2) {
     arg0->unk_08 = arg2;
