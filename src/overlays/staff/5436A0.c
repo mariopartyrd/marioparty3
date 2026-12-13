@@ -1058,7 +1058,104 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010D450_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010D580_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010D998_staff);
+void func_8000BC48_main(u16, s32);
+void func_8010D450_staff(s16 model, Vec *pos);
+void func_8010D580_staff(s16 model, s16 shadow, Vec *pos);
+extern Vec D_80110FDC_staff;
+extern s32 D_80110FE8_staff[3];
+
+void func_8010D998_staff(void) {
+    Vec pos;
+    Vec pos2;
+    s16 sprs[3];
+    s16 *state;
+    u16 spr;
+    u16 mot;
+    s16 model;
+    s16 shadow;
+    s16 grp;
+    s16 cur;
+    s16 alpha;
+    s32 step;
+    s32 x;
+    s32 i;
+
+    state = HuPrcCurrentGet()->user_data;
+    HmfLightDirSet(1, -21.0f, 235.0f, 181.0f);
+    spr = InitEspriteSlot(func_8000B838_main(0x160024), 0, 0);
+    func_8000BC48_main(spr, 0x4000);
+    func_8000BBD4_main(spr, 160, 120);
+    func_8000BCC8_main(spr, 0xFFF0);
+    D_80110538_staff = 1;
+    D_80111540_staff.x = -300.578f;
+    D_80111540_staff.y = 542.5f;
+    D_80111540_staff.z = 595.0f;
+    D_80111534_staff.x = 10.3905f;
+    D_80111534_staff.y = 0.0f;
+    D_80111534_staff.z = 48.0235f;
+    D_80110534_staff = 32.0f;
+    Hu3DCamSetPerspective(0, D_80110534_staff, D_80111564_staff, D_80111560_staff);
+    mot = func_8000B13C_main(0xA007D);
+    model = func_8000B108_main(0xA0075, 0x2A9);
+    func_8001C514_main(model);
+    Hu3DModelScaleSet(model, 0.6f, 0.6f, 0.6f);
+    HuPrcVSleep();
+    func_8001C5B4_main(model, mot);
+    func_8001C814_main(model, 2, 2);
+    shadow = func_8000B108_main(9, 0x299);
+    func_8001C258_main(model, 4, 0);
+    func_8001C258_main(shadow, 4, 0);
+    pos = D_80110FDC_staff;
+    Hu3DModelPosSet(model, pos.x, pos.y + 22.0f, pos.z);
+    func_8010D450_staff(shadow, &pos);
+    for (i = 0; i < 3; i++) {
+        sprs[i] = func_8000B838_main(D_80110FE8_staff[i]);
+    }
+    grp = HuSprGrpCreate(3, 0);
+    for (x = 268, i = 0; i < 3; i++, x += 12) {
+        func_80055458_main(grp, i, 0);
+        HuSprAttrReset(grp, i, 0xFFFF);
+        HuSprAttrSet(grp, i, 0x9000);
+        HuSprScaleSet(grp, i, 1.0f, 1.0f);
+        func_80055024_main(grp, i, sprs[i], 0);
+        func_800550F4_main(grp, i, 0);
+        HuSprPriSet(grp, i, 400);
+        func_80054904_main(grp, i, x, 214);
+    }
+    *state = 0;
+    cur = 0;
+    while (TRUE) {
+        if (cur != *state) {
+            if (*state == 1) {
+                func_8001C258_main(model, 4, 0);
+                func_8001C258_main(shadow, 4, 0);
+            }
+            cur = *state;
+        }
+        if (cur == 1) {
+            func_8010D580_staff(model, shadow, &pos);
+            for (i = 0; i < 3; i++) {
+                HuSprAttrReset(grp, i, 0x8000);
+                func_80055458_main(grp, i, 0);
+            }
+            alpha = 0;
+            step = 2;
+            do {
+                alpha += step;
+                if (alpha >= 0x100) {
+                    alpha = 0x100;
+                    step = 0;
+                }
+                for (i = 0; i < 3; i++) {
+                    func_80055458_main(grp, i, alpha);
+                }
+                HuPrcVSleep();
+            } while (step != 0);
+            *state = 0;
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_8010DE50_staff(s32 arg0) {
     Process *process = omAddPrcObj(func_8010DF34_staff, 0x3F00, 0x2000, 0);
