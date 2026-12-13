@@ -12,7 +12,7 @@ typedef struct {
 extern InstWindowInfo D_8010DCA8_inst;
 extern s8 D_8010D408_inst;
 extern s32 D_8010D440_inst;
-extern void (*D_8010DC94_inst)(void);
+extern void (*D_8010DC94_inst)();
 void func_8010AC30_inst(omObjData *obj);
 typedef struct InstSpriteTable {
     /* 0x00 */ s16 index;
@@ -30,7 +30,93 @@ void func_8010D044_inst(void);
 void func_8010C124_inst(void);
 extern s8 D_8010D409_inst;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010A1D0_inst);
+typedef struct InstModelGroup {
+    /* 0x00 */ s16 *a;
+    /* 0x04 */ s16 *b;
+} InstModelGroup;
+
+extern s8 D_8010D40A_inst;
+extern InstModelGroup D_8010D4C0_inst[];
+
+extern omObjData *D_8010DC90_inst;
+extern s16 D_8010DC98_inst[];
+extern s8 D_8010D400_inst[];
+extern s8 D_8010D40C_inst[];
+extern u8 D_8010D554_inst[];
+extern s32 D_8010D57C_inst[];
+extern s32 D_8010D55C_inst[];
+extern s32 D_8010D58C_inst[];
+extern s32 D_8010D9C8_inst[];
+extern s32 D_8010D9E8_inst[];
+void func_8010B040_inst(void);
+u16 func_8000B0D4_main(s32, s32);
+void func_80017358_main(s16, s32, s16, s32);
+void func_8010A750_inst(void);
+
+void func_8010A1D0_inst(void) {
+    omObjData *obj;
+    s16 *count;
+    s32 i;
+    s32 player;
+
+    obj = omAddObj(0x15, 0x1E, 1, -1, NULL);
+    D_8010DC90_inst = obj;
+    func_8010B040_inst();
+    count = D_8010D4C0_inst[D_8010D40A_inst].a;
+    for (i = 0; i < *count; i++) {
+        obj->model[i + 1] = func_8000B0D4_main(D_8010D57C_inst[D_8010D554_inst[i]], 0x1AB9);
+    }
+    obj->model[5] = func_8000B0D4_main(0x170036, 0x16B9);
+    for (i = 1; i < *count; i++) {
+        obj->model[i + 5] = Hu3DModelLink(obj->model[5]);
+    }
+    for (i = 0; i < *count; i++) {
+        player = D_8010D400_inst[i];
+        D_8010DC98_inst[i] = func_8000B0D4_main(D_8010D9C8_inst[GwPlayer[player].chr], 0x1AB9);
+        func_80017358_main(D_8010DC98_inst[i], D_8010D55C_inst[GwPlayer[player].chr], obj->model[i + 1], D_8010D58C_inst[D_8010D554_inst[i]]);
+        func_8001C258_main(D_8010DC98_inst[i], 4, 4);
+        func_8001C6A8_main(obj->model[i + 1], 0.0f);
+        func_8001C814_main(obj->model[i + 1], 2, 0);
+    }
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    for (i = 0; i < *count; i++) {
+        Hu3DModelPosSet(obj->model[i + 1], 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[i + 1], 0.5f, 0.5f, 0.5f);
+        func_8001C258_main(obj->model[i + 1], 4, 0);
+        func_8001C814_main(obj->model[i + 1], 1, 1);
+        Hu3DModelPosSet(obj->model[i + 5], 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[i + 5], 0.5f, 0.5f, 0.5f);
+        func_8001C258_main(obj->model[i + 5], 4, 4);
+        func_8001C814_main(obj->model[i + 5], 1, 1);
+    }
+    count = D_8010D4C0_inst[D_8010D40A_inst].b;
+    for (i = 0; i < *count; i++) {
+        obj->model[i + 10] = func_8000B0D4_main(D_8010D9E8_inst[D_8010D40C_inst[i]], 0x1AB9);
+    }
+    if (*count > 0) {
+        obj->model[15] = func_8000B0D4_main(0x170037, 0x16B9);
+        for (i = 1; i < *count; i++) {
+            obj->model[i + 15] = Hu3DModelLink(obj->model[15]);
+        }
+    }
+    for (i = 0; i < *count; i++) {
+        Hu3DModelPosSet(obj->model[i + 10], 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[i + 10], 0.5f, 0.5f, 0.5f);
+        func_8001C258_main(obj->model[i + 10], 4, 0);
+        func_8001C814_main(obj->model[i + 10], 1, 1);
+        Hu3DModelPosSet(obj->model[i + 15], 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[i + 15], 0.5f, 0.5f, 0.5f);
+        func_8001C258_main(obj->model[i + 15], 4, 4);
+        func_8001C814_main(obj->model[i + 15], 1, 1);
+    }
+    D_8010DC94_inst = (void *)func_8010A750_inst;
+    while (TRUE) {
+        D_8010DC94_inst(obj);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010A750_inst);
 
@@ -40,13 +126,6 @@ void func_8010AC04_inst(void) {
     }
 }
 
-typedef struct InstModelGroup {
-    /* 0x00 */ s16 *a;
-    /* 0x04 */ s16 *b;
-} InstModelGroup;
-
-extern s8 D_8010D40A_inst;
-extern InstModelGroup D_8010D4C0_inst[];
 void func_8010AD78_inst(omObjData *obj);
 
 void func_8010AC30_inst(omObjData *obj) {
