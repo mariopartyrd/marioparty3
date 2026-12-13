@@ -89,6 +89,17 @@ extern s32 D_8010DFF0_slot_synch;
 void func_8010BB90_slot_synch(s32);
 void func_8010B754_slot_synch(omObjData *);
 
+typedef struct UnkSlotSynch3CF {
+    /* 0x00 */ char unk_00[0xA];
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ char unk_0E[0xE];
+    /* 0x1C */ f32 unk_1C;
+} UnkSlotSynch3CF;
+extern s32 D_8010DF50_slot_synch;
+f32 func_8010C384_slot_synch(f32, f32, f32);
+s32 func_80108A7C_slot_synch(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
 void func_80105B98_slot_synch(omObjData *obj) {
@@ -167,7 +178,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108428_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108848_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801089F8_slot_synch);
+void func_801089F8_slot_synch(s16 index) {
+    float new_var;
+    UnkSlotSynch3CF *slot = (UnkSlotSynch3CF *)(&D_8010DF7C_slot_synch[index]);
+    if (((s16)func_80108A7C_slot_synch(index)) != 0) {
+        new_var = ((f32)D_8010DF50_slot_synch) / 900;
+        slot->unk_1C = func_8010C384_slot_synch(new_var, 30.0f, 14.0f);
+        slot->unk_0C = 1;
+        slot->unk_0A = 0;
+    }
+}
 
 s32 func_80108A7C_slot_synch(s16 index) {
     UnkSlotSynch3C *slot = &D_8010DF7C_slot_synch[index];
