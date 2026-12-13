@@ -1,4 +1,22 @@
 #include "common.h"
+typedef struct MgTeamSpr {
+    s32 id;
+    u16 attr;
+    s16 x;
+    s16 y;
+    s16 pad;
+} MgTeamSpr;
+extern s8 D_801192FC_mgmode[];
+extern s8 D_80119310_mgmode[];
+extern u8 D_80119320_mgmode[];
+extern u8 D_8011932C_mgmode[];
+extern MgTeamSpr D_8011988C_mgmode[];
+extern u8 *D_8011B3E0_mgmode;
+extern s8 D_8011B3E6_mgmode[];
+s32 func_80116794_mgmode(MgTeamSpr *);
+void func_8010A62C_mgmode(s16, s16);
+void func_8010A824_mgmode(s16, s16);
+
 extern u8 D_8011A46C_mgmode[];
 extern char D_8011A708_mgmode[];
 extern u8 D_8011A808_mgmode[];
@@ -1013,7 +1031,95 @@ void func_80109C10_mgmode(s16 mode, s16 slot) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80109DBC_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010A148_mgmode);
+s16 func_8010A148_mgmode(s16 arg0) {
+    s8 *list;
+    s16 i;
+    s16 sel;
+    s16 wait;
+    s8 stick;
+    s16 ret = 1;
+
+    if (arg0 == 2) {
+        D_8011B3E0_mgmode = D_80119320_mgmode;
+    } else {
+        D_8011B3E0_mgmode = D_8011932C_mgmode;
+    }
+    if (arg0 == 2) {
+        list = D_801192FC_mgmode;
+    } else {
+        list = D_80119310_mgmode;
+    }
+    for (i = 0; i < 4; i++) {
+        D_8011B3E6_mgmode[i] = i;
+    }
+    D_8011B3E4_mgmode = func_80061188_main(-1, 50, 100, 220, 80, 0);
+    func_8005FE54_main(D_8011B3E4_mgmode, 1 << D_8011B808_mgmode);
+    func_8005B43C_main(D_8011B3E4_mgmode, 0x5729, -2, -1);
+    func_80061388_main(D_8011B3E4_mgmode);
+    for (i = 0; i < 4; i++) {
+        D_8011988C_mgmode[i].id = (GwPlayer[i].chr + 0x36) | 0x130000;
+    }
+    D_8011988C_mgmode[4].id = 0x120012;
+    if (arg0 == 1) {
+        D_8011988C_mgmode[5].id = 0x120012;
+    } else {
+        D_8011988C_mgmode[5].id = 0x120011;
+    }
+    sel = 0;
+    D_8011B3EC_mgmode = func_80116794_mgmode(D_8011988C_mgmode);
+    func_8010A62C_mgmode(160, 134);
+    func_8010A824_mgmode(160, 134);
+    wait = 0;
+    while (TRUE) {
+        HuPrcVSleep();
+        if (wait != 0) {
+            wait--;
+        }
+        func_80118D0C_mgmode();
+        stick = D_800CBB6E_main[D_8011B808_mgmode];
+        if (((stick >= 0) ? stick : -D_800CBB6E_main[D_8011B808_mgmode]) >= 31 && wait == 0) {
+            HuAudFXPlay(1);
+            if (D_800CBB6E_main[D_8011B808_mgmode] >= 31) {
+                sel++;
+                if (list[sel * 4] == -1) {
+                    sel = 0;
+                }
+            } else {
+                sel--;
+                if (sel < 0) {
+                    for (i = 0; list[i * 4] != -1; i++) {
+                    }
+                    sel = i - 1;
+                }
+            }
+            for (i = 0; i < 4; i++) {
+                D_8011B3E6_mgmode[i] = list[sel * 4 + i];
+            }
+            func_8010A62C_mgmode(160, 134);
+            wait = 10;
+            continue;
+        }
+        if (D_800D5558_main[D_8011B808_mgmode] & 0x8000) {
+            HuAudFXPlay(2);
+            if (arg0 == 2) {
+                for (i = 0; i < 4; i++) {
+                    GwPlayer[D_8011B3E6_mgmode[i]].group = D_800CB8B1_main[D_8011B3E6_mgmode[i]] = (i != 0);
+                }
+            } else {
+                for (i = 0; i < 4; i++) {
+                    GwPlayer[D_8011B3E6_mgmode[i]].group = D_800CB8B1_main[D_8011B3E6_mgmode[i]] = (i >= 2);
+                }
+            }
+            break;
+        }
+        if (D_800D5558_main[D_8011B808_mgmode] & 0x4000) {
+            HuAudFXPlay(4);
+            ret = 0;
+            break;
+        }
+    }
+    return ret;
+}
 
 void func_8010A5F0_mgmode(void) {
     func_801168E0_mgmode(D_8011B3EC_mgmode);
