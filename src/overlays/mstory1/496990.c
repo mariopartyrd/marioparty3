@@ -696,7 +696,25 @@ void func_80112644_mstory1(omObjData *obj) {
     D_80115B70_mstory1[1].func = (void (*)(void))func_80111218_mstory1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_80112984_mstory1);
+extern Vec D_80115714_mstory1;
+extern Vec D_80115720_mstory1;
+extern Vec D_8011572C_mstory1;
+extern Vec D_80115738_mstory1;
+
+void func_80112984_mstory1(omObjData *obj) {
+    func_8010704C_mstory1(obj, &D_8011572C_mstory1, 20);
+    func_80106B14_mstory1(obj, &D_80115714_mstory1, 20);
+    func_8010704C_mstory1(obj, &D_80115738_mstory1, 10);
+    while (!(D_80115B70_mstory1[3].flags & 1)) {
+        HuPrcVSleep();
+    }
+    HuPrcSleep(20);
+    func_8010704C_mstory1(obj, &D_8011572C_mstory1, 10);
+    func_80106B14_mstory1(obj, &D_80115720_mstory1, 30);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    D_80115B70_mstory1[1].func = func_80111218_mstory1;
+}
 
 void func_80112A68_mstory1(omObjData *obj) {
     s16 model = obj->model[1];
