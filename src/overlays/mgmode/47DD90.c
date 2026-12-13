@@ -583,4 +583,33 @@ void func_80118CD8_mgmode(void) {
     _SetFlag(0x1C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118D0C_mgmode);
+extern s16 D_8011B808_mgmode;
+
+void func_80118D0C_mgmode(void) {
+    f32 x;
+    f32 y;
+    f32 len;
+
+    y = 0.0f;
+    x = 0.0f;
+    if (D_800CDA7C_main[D_8011B808_mgmode] & 0x200) {
+        x = -1.0f;
+    }
+    if (D_800CDA7C_main[D_8011B808_mgmode] & 0x100) {
+        x += 1.0f;
+    }
+    if (D_800CDA7C_main[D_8011B808_mgmode] & 0x800) {
+        y += 1.0f;
+    }
+    if (D_800CDA7C_main[D_8011B808_mgmode] & 0x400) {
+        y += -1.0f;
+    }
+    if ((x == 0.0f) & (y == 0.0f)) {
+        return;
+    }
+    {
+        len = HuSqrtf(x * x + y * y);
+        D_800CBB6E_main[D_8011B808_mgmode] = x / len * 50.0f;
+        D_800D20A1_main[D_8011B808_mgmode] = y / len * 50.0f;
+    }
+}
