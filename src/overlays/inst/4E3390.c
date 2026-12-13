@@ -4,7 +4,8 @@ extern s8 D_8010D551_inst;
 extern s8 D_8010D5B0_inst;
 typedef struct {
     /* 0x00 */ s16 window;
-    /* 0x02 */ char pad02[0xA];
+    /* 0x02 */ s16 hidden[3];
+    /* 0x08 */ s16 shown[2];
     /* 0x0C */ s16 choice;
 } InstWindowInfo;
 
@@ -290,6 +291,41 @@ void func_8010CFF4_inst(void) {
     func_80054904_main(D_8010DD58_inst.groups[D_8010DD58_inst.index], 0, 512, 512);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010D044_inst);
+typedef struct InstPageInfo {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 mes;
+} InstPageInfo;
+
+extern InstPageInfo *D_8010DCD0_inst;
+extern s32 D_8010DCCC_inst;
+extern s8 D_8010D411_inst;
+extern s8 D_8010DCD4_inst;
+extern s8 D_8010D5B1_inst;
+
+void func_8010D044_inst(void) {
+    TextWindow *window = &D_800CC69C_main[D_8010DCA8_inst.window];
+    s8 i;
+
+    if (D_8010D409_inst != 1) {
+        func_8010CFF4_inst();
+        HuSprAttrReset(window->unk_6C, D_8010DCA8_inst.choice, 0x8000);
+        for (i = 0; i < 3; i++) {
+            if (i != 1) {
+                HuSprAttrReset(window->unk_6C, D_8010DCA8_inst.hidden[i], 0x8000);
+            }
+        }
+        for (i = 0; i < 2; i++) {
+            HuSprAttrSet(window->unk_6C, D_8010DCA8_inst.shown[i], 0x8000);
+        }
+        D_8010DCCC_inst = D_8010DCD0_inst->mes;
+        if (D_8010D40A_inst == 4 && D_8010D411_inst != 2) {
+            D_8010DCCC_inst++;
+        }
+        func_8005B43C_main(D_8010DCA8_inst.window, D_8010DCCC_inst, -1, -1);
+        func_8010CBB8_inst(0);
+        D_8010DCD4_inst = 0;
+        D_8010D5B1_inst = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010D1D4_inst);
