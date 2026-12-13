@@ -196,14 +196,17 @@ typedef struct PuddlePlayer5C {
     /* 0x00 */ s16 player;
     /* 0x02 */ char unk02[2];
     /* 0x04 */ s32 flags;
-    /* 0x08 */ char unk08[8];
+    /* 0x08 */ char unk08[6];
+    /* 0x0E */ s16 unk0E;
     /* 0x10 */ s8 blink;
     /* 0x11 */ s8 timer;
     /* 0x12 */ char unk12[0x3E];
     /* 0x50 */ s16 team;
     /* 0x52 */ s16 unk52;
     /* 0x54 */ s16 unk54;
-    /* 0x56 */ char unk56[6];
+    /* 0x56 */ s16 active;
+    /* 0x58 */ s16 unk58;
+    /* 0x5A */ char unk5A[2];
 } PuddlePlayer5C; // sizeof 0x5C
 
 extern omObjData *D_800EC598_minigame[];
@@ -467,7 +470,50 @@ void func_801079D4_puddle_paddle(PuddleObjRef *ref, PuddleTimerWork *work) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107B2C_puddle_paddle);
+extern s16 D_80111232_puddle_paddle;
+void func_80107DB0_puddle_paddle(omObjData *obj, PuddleExitWork *work);
+void func_80109804_puddle_paddle(UnkPuddlePaddle *arg0, s16 arg1, u8 arg2);
+
+void func_80107B2C_puddle_paddle(PuddleObjRef *ref, PuddleTimerWork *work) {
+    s16 hit[2];
+    s16 i;
+    s16 j;
+
+    if (GMesStatGet() == 0) {
+        D_80111232_puddle_paddle = 1;
+    }
+    if (D_80111232_puddle_paddle == 0) {
+        return;
+    }
+    switch ((s16)++work->timer) {
+        case 15:
+            hit[1] = 0;
+            hit[0] = 0;
+            for (i = 0; i < 2; i++) {
+                for (j = 0; j < 2; j++) {
+                    if (((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j]].active != 0) {
+                        func_80109804_puddle_paddle((UnkPuddlePaddle *)&((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j]], 0xD, 1);
+                        func_8004AC98_main(GwPlayer[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j]].chr + 0x290, ((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j]);
+                        ((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j]].unk58 = -1;
+                        ((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j]].unk0E = -1;
+                        hit[i] = 1;
+                    }
+                }
+            }
+            if (hit[0] && hit[1]) {
+                HuAudSeqPlay(0x66);
+            } else if (hit[0] || hit[1]) {
+                HuAudSeqPlay(0x65);
+            } else {
+                HuAudSeqPlay(0x6C);
+            }
+            break;
+        case 140:
+            func_8010BA04_puddle_paddle((s8)ref->obj->work[1], 0, 0, (s32)func_80107DB0_puddle_paddle, 0);
+            func_8010BAA8_puddle_paddle((s8)ref->obj->work[1], work);
+            break;
+    }
+}
 
 void func_80107DB0_puddle_paddle(omObjData *obj, PuddleExitWork *work) {
     switch (work->state) {
