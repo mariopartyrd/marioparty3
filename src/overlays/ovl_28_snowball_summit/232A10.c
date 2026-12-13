@@ -82,7 +82,9 @@ extern SnowballSummitSlot8 D_801101C8_snowball_summit[4];
 
 typedef struct SnowballSummitSlot10 {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ char unk_04[0xC];
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ omObjData *obj;
 } SnowballSummitSlot10; // sizeof 0x10
 
 extern SnowballSummitSlot10 D_80110250_snowball_summit[4];
@@ -204,6 +206,8 @@ void func_801070F4_snowball_summit(omObjData *);
 
 void func_8010BEE8_snowball_summit(omObjData *);
 extern u16 D_8010F8AE_snowball_summit;
+
+extern u16 D_8010F8B0_snowball_summit;
 
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
@@ -647,7 +651,29 @@ void func_8010C10C_snowball_summit(void) {
 void func_8010C168_snowball_summit(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C170_snowball_summit);
+void func_8010C170_snowball_summit(omObjData *obj) {
+    SnowballSummitSlot9C *slot;
+    SnowballSummitSlot10 *entry;
+
+    if (obj->work[0] == 0) {
+        obj->model[0] = D_8010F8B0_snowball_summit = func_8000B108_main(0x49000B, 0x1699);
+    } else {
+        obj->model[0] = Hu3DModelLink(D_8010F8B0_snowball_summit);
+    }
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C814_main(obj->model[0], 2, 2);
+    slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+    obj->trans.x = slot->pos.x;
+    obj->trans.y = slot->pos.y + 20.0f;
+    obj->trans.z = slot->pos.z;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = (void (*)(omObjData *))func_8010C168_snowball_summit;
+    entry = &D_80110250_snowball_summit[obj->work[0]];
+    entry->unk_00 = 0;
+    entry->unk4 = 0;
+    entry->unk8 = -1;
+    entry->obj = obj;
+}
 
 void func_8010C288_snowball_summit(void) {
     s32 i;
