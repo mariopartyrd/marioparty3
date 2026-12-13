@@ -106,6 +106,12 @@ extern f32 D_8010D8A0_crowd_cover;
 
 extern s16 D_8010CFB8_crowd_cover[];
 
+void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
+void func_8002367C_main(f32 (*)[4], void *);
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
 
 void func_80105B58_crowd_cover(omObjData *obj) {
@@ -287,7 +293,24 @@ f32 func_80108FDC_crowd_cover(Vec *a, Vec *b) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80109044_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801090CC_crowd_cover);
+void func_801090CC_crowd_cover(s16 model, char *name, s16 part, Vec *out) {
+    f32 xform[4][4];
+    f32 world[4][4];
+    f32 local[4][4];
+    HmfModel *m;
+    f32(*lp)[4];
+
+    func_80016B00_main(model, part, name, lp = local);
+    m = &HmfModelData[model];
+    func_8002367C_main(xform, m->mtx);
+    func_80017C10_main((Mtx *)xform, m->pos.x, m->pos.y, m->pos.z);
+    func_80017D24_main(xform, m->rot.x, m->rot.y, m->rot.z);
+    func_80017CD0_main(xform, m->scale.x, m->scale.y, m->scale.z);
+    func_80018044_main(lp, xform, world);
+    out->x = world[0][0] + world[1][0] + world[2][0] + world[3][0];
+    out->y = world[0][1] + world[1][1] + world[2][1] + world[3][1];
+    out->z = world[0][2] + world[1][2] + world[2][2] + world[3][2];
+}
 
 s16 func_801091FC_crowd_cover(s32 arg0) {
     s16 temp_s0;
