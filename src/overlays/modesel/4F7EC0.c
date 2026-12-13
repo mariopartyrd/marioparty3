@@ -2147,7 +2147,139 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010CC38_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010CD00_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010D8DC_modesel);
+void func_8010DE88_modesel(s32);
+
+s32 func_8010D8DC_modesel(s32 cur, s32 btn) {
+    s32 next;
+    s32 story;
+    s32 i;
+    s32 mode;
+
+    next = cur;
+    mode = func_800465D0_main();
+    story = 0;
+    if (mode == 1) {
+        if (_CheckFlag(0x16) || _CheckFlag(0x17)) {
+            story = 1;
+        }
+    } else {
+        story = _CheckFlag(0x28);
+    }
+    switch (cur) {
+        case 0:
+        case 1:
+        case 2:
+            if (btn & 0x200) {
+                do {
+                    D_80110BD8_modesel = (D_80110BD8_modesel - 1 < 0) ? 5 : D_80110BD8_modesel - 1;
+                } while (func_800E905C_minigame(D_80110BDA_modesel) < 0);
+            } else if (btn & 0x100) {
+                do {
+                    D_80110BD8_modesel = (D_80110BD8_modesel + 1 < 6) ? D_80110BD8_modesel + 1 : 0;
+                } while (func_800E905C_minigame(D_80110BDA_modesel) < 0);
+            } else if (btn & 0x400) {
+                next = 3;
+            }
+            break;
+        case 3:
+            if (btn & 0x800) {
+                for (i = 0; i < 6; i++) {
+                    if (func_800E905C_minigame(i) >= 0) {
+                        next = 2;
+                    }
+                }
+            } else if (btn & 0x200) {
+                next = 8;
+                if (func_800465D0_main() == 0) {
+                    next = (GwStory.unk0 == 12) ? 10 : 8;
+                }
+            } else if (btn & 0x100) {
+                next = story ? 5 : 7;
+            } else if (btn & 0x400) {
+                next = 9;
+            }
+            break;
+        case 4:
+        case 5:
+            if (btn & 0x800) {
+                next = 3;
+            } else if (btn & 0x200) {
+                next = 9;
+            } else if (btn & 0x400) {
+                next = 7;
+            }
+            break;
+        case 6:
+        case 7:
+            if (btn & 0x800) {
+                if (story) {
+                    next = 5;
+                } else {
+                    next = 9;
+                }
+            } else if (btn & 0x200) {
+                next = 10;
+                if (func_800465D0_main() == 0) {
+                    next = (GwStory.unk0 != 12) ? 10 : 8;
+                }
+            }
+            break;
+        case 8:
+            if (btn & 0x800) {
+                next = 9;
+                if (func_800465D0_main() == 0 && GwStory.unk0 == 12) {
+                    next = 10;
+                }
+            } else if (btn & 0x100) {
+                next = 10;
+                if (func_800465D0_main() == 0 && GwStory.unk0 == 12) {
+                    next = 7;
+                }
+            }
+            break;
+        case 9:
+            if (btn & 0x800) {
+                next = 3;
+            } else if (btn & 0x200) {
+                next = 8;
+                if (func_800465D0_main() == 0) {
+                    next = (GwStory.unk0 == 12) ? 10 : 8;
+                }
+            } else if (btn & 0x400) {
+                next = 10;
+                if (func_800465D0_main() == 0) {
+                    next = (GwStory.unk0 != 12) ? 10 : 8;
+                }
+            } else if (btn & 0x100) {
+                next = story ? 5 : 7;
+            }
+            break;
+        case 10:
+            if (func_800465D0_main() == 0 && GwStory.unk0 == 12) {
+                if (btn & 0x800) {
+                    next = 9;
+                } else if (btn & 0x200) {
+                } else if (btn & 0x400) {
+                    next = 8;
+                } else if (btn & 0x100) {
+                    next = 9;
+                }
+            } else {
+                if (btn & 0x800) {
+                    next = 9;
+                } else if (btn & 0x200) {
+                    next = 8;
+                } else if (btn & 0x400) {
+                } else if (btn & 0x100) {
+                    next = 7;
+                }
+            }
+            break;
+    }
+    func_8010DE88_modesel(next);
+    func_8010DC6C_modesel(next);
+    return next;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010DC6C_modesel);
 
