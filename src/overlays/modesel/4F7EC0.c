@@ -1,4 +1,5 @@
 #include "common.h"
+
 s32 func_80109A58_modesel(s32);
 s32 func_8010CD00_modesel(s32, s32);
 s32 func_8010D8DC_modesel(s32, s32);
@@ -382,7 +383,7 @@ void func_801060A4_modesel(s32 arg0, f32 x, f32 y) {
     func_8000BE5C_main(D_8010F710_modesel[arg0].unk_00, x, y);
 }
 
-void func_801060F4_modesel(s32 arg0, s16 arg1) {
+void func_801060F4_modesel(s32 arg0, u16 arg1) {
     func_8000BBFC_main(D_8010F710_modesel[arg0].unk_00, arg1);
 }
 
@@ -2274,7 +2275,90 @@ void func_8010ED00_modesel(void) {
     omAddObj(6, 0, 0, -1, func_8010ECAC_modesel);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010ED3C_modesel);
+extern s16 D_801109A4_modesel[];
+
+void func_8010ED3C_modesel(void) {
+    u16 spr;
+    s32 i;
+
+    func_80105EA8_modesel(3, 0x140064);
+    func_8010601C_modesel(3, 0xA0, 0x78);
+    func_801060A4_modesel(3, 10.0f, 8.0f);
+    func_801060F4_modesel(3, 0);
+    func_80105FB4_modesel(3);
+    spr = func_80105D24_modesel(3);
+    func_8000BEAC_main(spr, 0, 0, 0);
+    func_8000BCC8_main(spr, 0x4BA);
+    func_80105EA8_modesel(2, 0xD0018);
+    func_8010601C_modesel(2, 0xA0, 0x78);
+    func_801060A4_modesel(2, 1.0f, 1.0f);
+    func_80105FB4_modesel(2);
+    spr = func_80105D24_modesel(2);
+    func_8000BEAC_main(spr, 0, 0, 0);
+    func_8000BCC8_main(spr, 0xB);
+    func_80105EA8_modesel(4, 0x150003);
+    func_8010601C_modesel(4, 0x1C, 0x78);
+    func_80105FB4_modesel(4);
+    func_80105EA8_modesel(5, 0x150003);
+    func_8010601C_modesel(5, 0x124, 0x78);
+    func_80105FB4_modesel(5);
+    func_8000BC48_main(func_80105D24_modesel(5), 1);
+    func_80106000_modesel(1);
+    func_80107700_modesel(0);
+    i = 0;
+    func_8010EC40_modesel();
+    func_80105F84_modesel(3);
+    func_80105F84_modesel(2);
+    func_80105FB4_modesel(4);
+    func_80105F84_modesel(5);
+    do {
+        func_801060F4_modesel(2, (u16)(i * 36.57143f));
+        if (i * 36.57143f < 128.0f) {
+            func_801060F4_modesel(3, i * 36.57143f);
+        } else {
+            func_801060F4_modesel(3, 128);
+        }
+        i++;
+        HuPrcVSleep();
+    } while (i < 8);
+    func_801060F4_modesel(2, 0x100);
+    func_801060F4_modesel(3, 0x80);
+    func_80106BA0_modesel(1, 0x5F01, 0, 0x10, 0x130, 0xD0, 0);
+    func_8005C154_main(D_801109A4_modesel[0], 0x40, 0x40, 0x40);
+    func_8005C060_main(D_801109A4_modesel[0], 4, 0, 0xFF, 0);
+    func_8005C060_main(D_801109A4_modesel[0], 6, 0xFF, 0xFF, 0x80);
+    while (TRUE) {
+        if (D_800D5558_main[0] & 0x4000) {
+            break;
+        }
+        if (D_800C9520_main[0] & 0x200) {
+            func_80105FB4_modesel(4);
+            func_80105F84_modesel(5);
+            func_80107730_modesel(1, 0x5F01);
+        } else if (D_800D5546_main[0] & 0x100) {
+            func_80105F84_modesel(4);
+            func_80105FB4_modesel(5);
+            func_80107730_modesel(1, 0x5F02);
+        }
+        HuPrcVSleep();
+    }
+    func_801074F0_modesel(1);
+    for (i = 0; i < 7; i++) {
+        func_801060F4_modesel(2, (u16)((7 - i) * 36.428574f));
+        HuPrcVSleep();
+    }
+    func_80105FB4_modesel(2);
+    func_80105FB4_modesel(3);
+    func_80105FB4_modesel(4);
+    func_80105FB4_modesel(5);
+    func_80105F20_modesel(3);
+    func_80105F20_modesel(2);
+    func_80105F20_modesel(4);
+    func_80105F20_modesel(5);
+    func_80105FE4_modesel(1);
+    func_801076D0_modesel(0);
+    func_8010EBF8_modesel();
+}
 
 void func_8010F1F4_modesel(void) {
 }
