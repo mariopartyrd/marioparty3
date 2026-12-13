@@ -226,7 +226,87 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", D_80107740_op
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", D_80107744_opboardtutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80106F40_opboardtutorial);
+void MBBackLoad(s32);
+extern Object *D_80107764_opboardtutorial;
+extern Vec D_801075C4_opboardtutorial;
+extern s16 D_80107770_opboardtutorial[7];
+extern Object *D_80107798_opboardtutorial;
+extern Vec D_801075F4_opboardtutorial;
+extern Vec D_80107630_opboardtutorial[4];
+extern GW_PLAYER *D_80107788_opboardtutorial[4];
+void func_80105C7C_opboardtutorial(s16, f32, f32, f32);
+void func_80106990_opboardtutorial(void);
+
+void func_80106F40_opboardtutorial(void) {
+    s16 swirl[4];
+    s32 i;
+    s32 j;
+    f32 scale;
+
+    MBBackKill();
+    MBBackLoad(0x16);
+    func_800E9344_shared_board(1000.0f, 10000.0f);
+    D_80107764_opboardtutorial = MBModelCreate(0x3B, NULL);
+    HuVecCopy3F(&D_80107764_opboardtutorial->coords, &D_801075C4_opboardtutorial);
+    HuVecCopyXYZ(&D_80107764_opboardtutorial->scale, 0.9f, 0.9f, 0.9f);
+    D_80107764_opboardtutorial->rot.x = sindf(10.0f);
+    D_80107764_opboardtutorial->rot.z = cosdf(10.0f);
+    D_80107764_opboardtutorial->flags |= 1;
+    D_80107768_opboardtutorial = func_80060880_main(0x4B, 0xC5, 0x10);
+    func_8005BDFC_main(D_80107768_opboardtutorial, 0);
+    D_80107770_opboardtutorial[0] = func_80105FA8_opboardtutorial(D_80107764_opboardtutorial->omObj1->model[0], 0xA007E, "c204n_0_DEF");
+    D_80107770_opboardtutorial[1] = func_80106184_opboardtutorial(0xA007F);
+    D_80107770_opboardtutorial[2] = func_80106184_opboardtutorial(0xA0080);
+    D_80107770_opboardtutorial[3] = func_80106184_opboardtutorial(0xA0081);
+    D_80107770_opboardtutorial[4] = func_80106184_opboardtutorial(0xA0082);
+    D_80107770_opboardtutorial[5] = func_80106184_opboardtutorial(0xA0083);
+    D_80107770_opboardtutorial[6] = func_80106184_opboardtutorial(0xA0084);
+    func_801060B4_opboardtutorial(D_80107764_opboardtutorial->omObj1->model[0], D_80107770_opboardtutorial[0]);
+    D_80107798_opboardtutorial = MBModelCreate(0x3A, NULL);
+    func_800461B4_main(D_80107798_opboardtutorial->omObj1->model[0]);
+    HuVecCopy3F(&D_80107798_opboardtutorial->coords, &D_801075F4_opboardtutorial);
+    D_80107798_opboardtutorial->velocity.x = 1000.0f;
+    for (j = 0; j < 4; j++) {
+        HuVecCopy3F(&D_80107788_opboardtutorial[j]->player_obj->coords, &D_80107630_opboardtutorial[j]);
+        swirl[j] = func_80105AFC_opboardtutorial(0xB0004, 0x689);
+    }
+    WipeColorSet(0xFF, 0xFF, 0xFF);
+    WipeCreateIn(0xB, 0x10);
+    while (WipeStatGet()) {
+        HuPrcVSleep();
+    }
+    HuAudFXPlay(0x2DB);
+    for (i = 0; i < 20; i++) {
+        for (j = 0; j < 4; j++) {
+            func_80105C7C_opboardtutorial(swirl[j], D_80107788_opboardtutorial[j]->player_obj->coords.x,
+                                          D_80107788_opboardtutorial[j]->player_obj->coords.y + 50.0f,
+                                          D_80107788_opboardtutorial[j]->player_obj->coords.z);
+        }
+        HuPrcVSleep();
+    }
+    for (scale = 0.0f; scale <= 1.0f; scale += 0.1f) {
+        for (j = 0; j < 4; j++) {
+            MBModelDispOn(D_80107788_opboardtutorial[j]->player_obj);
+            HuVecCopyXYZ(&D_80107788_opboardtutorial[j]->player_obj->scale, scale, 1.0f, scale);
+        }
+        HuPrcVSleep();
+    }
+    for (j = 0; j < 4; j++) {
+        HuVecCopyXYZ(&D_80107788_opboardtutorial[j]->player_obj->scale, 1.0f, 1.0f, 1.0f);
+    }
+    HuPrcSleep(20);
+    HuAudSeqPlay(0xB);
+    func_8005B43C_main(D_80107768_opboardtutorial, 0x1600, -1, -1);
+    func_80060C14_main(D_80107768_opboardtutorial, 1);
+    func_800EE614_shared_board(D_80107768_opboardtutorial);
+    func_80060EA8_main(D_80107768_opboardtutorial, 1);
+    func_80106990_opboardtutorial();
+    func_8005B43C_main(D_80107768_opboardtutorial, 0x1607, -1, -1);
+    func_80060C14_main(D_80107768_opboardtutorial, 1);
+    func_800EE614_shared_board(D_80107768_opboardtutorial);
+    func_80060EA8_main(D_80107768_opboardtutorial, 1);
+    func_800610E0_main(D_80107768_opboardtutorial);
+}
 
 void func_80107408_opboardtutorial(void) {
     func_801063A4_opboardtutorial();
