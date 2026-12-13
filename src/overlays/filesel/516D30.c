@@ -1975,7 +1975,65 @@ void func_80110320_filesel(s32 index, s32 arg1) {
     D_80114508_filesel[index].unk_04 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_801103A0_filesel);
+extern Vec D_8011297C_filesel[];
+
+void func_801103A0_filesel(omObjData *obj) {
+    Vec from;
+    Vec to;
+    Vec pos;
+    Vec rot;
+    f32 max;
+    f32 cur;
+    f32 t;
+    f32 scale;
+    f32 d;
+    f32 k;
+    f32 spin;
+    f32 lo;
+    f32 hi;
+    u32 idx;
+    s32 idx2;
+
+    lo = 0.48f;
+    idx = obj->work[0];
+    max = D_80114508_filesel[idx].unk_08;
+    cur = D_80114508_filesel[idx].unk_04;
+    HuVecCopy3F(&from, &D_8011297C_filesel[idx]);
+    HuVecCopyXYZ(&to, -400.0f, 340.0f, 0.0f);
+    t = 1.0f - cur / max;
+    if (t < 0.0f) {
+        t = 0.0f;
+    }
+    hi = 0.8f;
+    scale = lo + (hi - lo) * (1.0f - t);
+    func_80106550_filesel(idx, scale, scale, scale);
+    idx2 = idx + 3;
+    func_80106550_filesel(idx2, scale, scale, scale);
+    d = t - hi;
+    k = d * -1.6666666f * d + 1.0666666242811431;
+    pos.x = (to.x - from.x) * t + from.x;
+    pos.y = (to.y - from.y) * k + from.y;
+    pos.z = (to.z - from.z) * t + from.z;
+    func_801064DC_filesel(idx, pos.x, pos.y, pos.z);
+    func_801064DC_filesel(idx2, pos.x, pos.y, pos.z);
+    rot.x = rot.y = rot.z = 0.0f;
+    spin = t * 3.0f;
+    rot.y = (spin - (s32)spin) * 360.0f;
+    func_80106474_filesel(idx, rot.x, rot.y, rot.z);
+    func_80106474_filesel(idx2, rot.x, rot.y, rot.z);
+    if (max <= cur) {
+        func_801064DC_filesel(idx, from.x, from.y, from.z);
+        func_801064DC_filesel(idx2, from.x, from.y, from.z);
+        func_80106550_filesel(idx, hi, hi, hi);
+        func_80106550_filesel(idx2, hi, hi, hi);
+        func_80106474_filesel(idx, 0.0f, 0.0f, 0.0f);
+        func_80106474_filesel(idx2, 0.0f, 0.0f, 0.0f);
+        omDelObj(obj);
+        return;
+    }
+    cur += 1.0f;
+    D_80114508_filesel[idx].unk_04 = cur;
+}
 
 void func_801106FC_filesel(s32 index) {
     omDelObj(D_80114508_filesel[index].obj);
