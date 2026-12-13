@@ -47,6 +47,8 @@ void func_800E1468_minigame(omObjData *);
 void func_800E147C_minigame(omObjData *);
 extern f32 D_800EB73C_minigame;
 
+void func_80106410_boulder_ball(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801059A0_boulder_ball);
 
 void func_80105E74_boulder_ball(void) {
@@ -61,7 +63,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801060D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80106410_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80106B58_boulder_ball);
+void func_80106B58_boulder_ball(omObjData *obj) {
+    MgWorkB4 *work;
+
+    D_800EB73C_minigame = 15.0f;
+    obj->model[0] = func_8000B0A0_main(0x250000, 0x6B9);
+    obj->model[1] = func_8000B0A0_main(0x250003, 0xAB9);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    work = HuMemAllocTag(0xB4, 0x7918);
+    obj->data = work;
+    memset(work, 0, 0xB4);
+    obj->func = func_80106410_boulder_ball;
+    work->unk03 = 1;
+    func_800E147C_minigame(obj);
+    func_800E1370_minigame(obj, 1, 0);
+    func_800E1304_minigame(obj, 0.2f);
+    func_800E1310_minigame(obj, D_800EB73C_minigame);
+    func_800E131C_minigame(obj, 22.5f);
+    func_800E1468_minigame(obj);
+    work->unk04 = 0;
+    omSetStatBit(obj, 0xA0);
+}
 
 void func_80106C8C_boulder_ball(omObjData *obj) {
     MgWorkB4 *work;
