@@ -47,7 +47,11 @@ typedef struct PuddlePaddleBuf {
 extern PuddlePaddleBuf *D_8011166C_puddle_paddle;
 
 typedef struct PuddleEntry24 {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ s8 active;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ s32 flags;
+    /* 0x08 */ s16 id;
+    /* 0x0A */ char unk0A[2];
     /* 0x0C */ s16 model;
     /* 0x0E */ char unk0E[0x16];
 } PuddleEntry24;
@@ -386,7 +390,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C6
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C804_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C98C_puddle_paddle);
+s16 func_8010C98C_puddle_paddle(s16 id) {
+    PuddleEntry24 *entry = D_80111668_puddle_paddle;
+    s16 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->active != 0 && entry->id == id && (HmfModelData[entry->model].unk18 & 4) && (entry->flags & 8)) {
+            break;
+        }
+    }
+    if (i == 16) {
+        return -1;
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CA30_puddle_paddle);
 
