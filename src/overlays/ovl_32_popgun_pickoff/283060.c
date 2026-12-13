@@ -102,6 +102,13 @@ void func_80017D24_main(f32 (*)[4], f32, f32, f32);
 void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
 void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 
+s16 func_80109108_popgun_pickoff(s32);
+void func_800E18D8_minigame(void);
+void func_80107B20_popgun_pickoff(omObjData *);
+extern u16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+extern s16 D_8010CBD4_popgun_pickoff[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801059A0_popgun_pickoff);
 
 void func_80105AFC_popgun_pickoff(omObjData *obj) {
@@ -187,7 +194,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010704C_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80107A54_popgun_pickoff);
+void func_80107A54_popgun_pickoff(void) {
+    s32 i;
+
+    func_800E18D8_minigame();
+    D_8010CBD4_popgun_pickoff[0] = func_80109108_popgun_pickoff(0x530002);
+    D_8010CBD4_popgun_pickoff[1] = func_80109108_popgun_pickoff(0x530003);
+    D_8010CBD4_popgun_pickoff[8] = func_80109108_popgun_pickoff(0x530006);
+    D_800EC280_minigame = 0;
+    for (i = 0; i < 2; i++) {
+        D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(2, 11, 50, -1, func_80107B20_popgun_pickoff);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010CA78_popgun_pickoff);
 
