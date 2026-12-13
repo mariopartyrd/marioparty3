@@ -345,7 +345,46 @@ void func_8010E044_msetup(omObjData *obj, s16 index, s16 value, f32 x, f32 y, f3
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010E09C_msetup);
+extern f32 D_80119AF4_msetup;
+extern f32 D_80119AF8_msetup;
+extern f32 D_80119AFC_msetup;
+void func_8000CD74_main(s16, f32, f32, f32);
+
+void func_8010E09C_msetup(omObjData *obj) {
+    s16 new_var;
+    s32 mdl;
+    MsetupPosWork *w;
+    s32 i;
+    s32 v;
+    s16 new_var2;
+    Vec *p;
+    f32 dx;
+    f32 dz;
+    s32 pad[2];
+    mdl = obj->model[0];
+    new_var2 = mdl;
+    if (obj->work[1] != obj->work[2]) {
+        func_8000CD00_main(new_var2, D_80119AF4_msetup, D_80119AF8_msetup, D_80119AFC_msetup);
+        obj->work[2] = obj->work[1];
+    }
+    w = obj->data;
+    switch (obj->work[0]) {
+        case 0:
+            break;
+
+        case 1:
+            for (i = 0; i < w->count; i++) {
+                new_var = w->value[i];
+                v = new_var;
+                p = &w->pos[i];
+                dx = ((rand8() * v) / 256) - (v / 2);
+                dz = ((rand8() * v) / 256) - (v / 2);
+                func_8000CD74_main(new_var2, dx + p->x, p->y, dz + p->z);
+            }
+
+            break;
+    }
+}
 
 typedef struct MsetupCursorBC {
     /* 0x00 */ char unk00[0x10];
