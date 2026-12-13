@@ -535,7 +535,129 @@ void func_80106A38_pump_pump_away(void) {
     omAddObj(260, 1, 0, -1, func_801069D0_pump_pump_away);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80106A6C_pump_pump_away);
+typedef struct PumpSkyColor {
+    /* 0x00 */ s32 r;
+    /* 0x04 */ s32 g;
+    /* 0x08 */ s32 b;
+} PumpSkyColor;
+
+typedef struct PumpSkyScroll {
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u16 unk2;
+} PumpSkyScroll;
+
+extern PumpSkyColor D_80110EB8_pump_pump_away[];
+extern f32 D_801116E0_pump_pump_away;
+extern f32 D_80111990_pump_pump_away;
+extern f32 D_801116E4_pump_pump_away;
+extern s32 D_801135E4_pump_pump_away;
+extern PumpSkyScroll D_80113548_pump_pump_away;
+extern u8 D_800D2008_main;
+extern u8 D_800D6A90_main;
+void func_8001E888_main(s16, f32, f32, s32, s32, char *, s32);
+
+#define PPA_VTXCNT(h) (*(s16 *)&(h)->unk16[2])
+
+void func_80106A6C_pump_pump_away(omObjData *obj) {
+    Vtx *v;
+    u32 i;
+    PumpPumpAwaySlot34 *first;
+    PumpPumpAwaySlot34 *second;
+    f32 h;
+    f32 d;
+    f32 fr;
+    s32 lvl;
+    s32 pad[2];
+    HmfData *hmf;
+
+    hmf = HmfModelData[obj->model[0]].hmf;
+    v = hmf->unk44[D_800D2008_main];
+    switch (D_801116F4_pump_pump_away) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            i = 0;
+            if (PPA_VTXCNT(hmf) != 0) {
+            loop0:
+                if (i == 1 || i == 2) {
+                    v->v.cn[0] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].r;
+                    v->v.cn[1] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].g;
+                    v->v.cn[2] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].b;
+                } else {
+                    v->v.cn[0] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].r;
+                    v->v.cn[1] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].g;
+                    v->v.cn[2] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].b;
+                }
+                i++;
+                v++;
+                if (i < PPA_VTXCNT(hmf))
+                    goto loop0;
+            }
+            break;
+        case 4:
+            func_8001C258_main(obj->model[0], 4, 0);
+            func_8001C258_main(obj->model[1], 4, 4);
+            first = &D_80111978_pump_pump_away[0];
+            second = &D_80111978_pump_pump_away[1];
+            if (D_80111990_pump_pump_away > second->unk_18) {
+                h = D_80111990_pump_pump_away;
+            } else {
+                h = second->unk_18;
+            }
+            lvl = h * 0.01;
+            D_801135E4_pump_pump_away = lvl * 0.01;
+            if ((func_80049F98_main() & 0xFFFF) + D_800D6A90_main == 0) {
+                if (first->unk_18 - second->unk_18 > 0.0f) {
+                    D_801116E0_pump_pump_away = first->unk_18 * 1.25e-05;
+                    D_801116E4_pump_pump_away -= first->unk_20 * 0.08;
+                } else {
+                    D_801116E0_pump_pump_away = second->unk_18 * 1.25e-05;
+                    D_801116E4_pump_pump_away -= second->unk_20 * 0.08;
+                }
+            }
+            for (i = 0; i < PPA_VTXCNT(hmf); i++, v++) {
+                if (i == 1 || i == 2) {
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].r - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].r;
+                    fr = (D_801135E4_pump_pump_away + 1) * 100 - lvl;
+                    d = d * (fr * 0.01);
+                    v->v.cn[0] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].r - d;
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].g - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].g;
+                    fr = (D_801135E4_pump_pump_away + 1) * 100 - lvl;
+                    d = d * (fr * 0.01);
+                    v->v.cn[1] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].g - d;
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].b - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].b;
+                    fr = (D_801135E4_pump_pump_away + 1) * 100 - lvl;
+                    d = d * (fr * 0.01);
+                    v->v.cn[2] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].b - d;
+                } else {
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].r - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].r;
+                    fr = (D_801135E4_pump_pump_away + 2) * 100 - (h + 10000.0f) * 0.01;
+                    d = d * (fr * 0.01);
+                    v->v.cn[0] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].r - d;
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].g - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].g;
+                    fr = (D_801135E4_pump_pump_away + 2) * 100 - (h + 10000.0f) * 0.01;
+                    d = d * (fr * 0.01);
+                    v->v.cn[1] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].g - d;
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].b - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].b;
+                    fr = (D_801135E4_pump_pump_away + 2) * 100 - (h + 10000.0f) * 0.01;
+                    d = d * (fr * 0.01);
+                    v->v.cn[2] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].b - d;
+                }
+            }
+        case 5:
+            func_8001E888_main(obj->model[0], D_801116E4_pump_pump_away, D_801116E4_pump_pump_away, D_80113548_pump_pump_away.unk0, D_80113548_pump_pump_away.unk2, "dammy_0-sky_b_2", 0);
+            break;
+        case 6:
+            if (D_80113530_pump_pump_away < 2) {
+                break;
+            }
+        case 7:
+            func_8001C258_main(obj->model[0], 4, 4);
+            func_8001C258_main(obj->model[1], 4, 0);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80107338_pump_pump_away);
 
