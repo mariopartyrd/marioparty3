@@ -58,6 +58,9 @@ typedef struct FridgeData {
     u16 state;
 } FridgeData;
 
+void func_8010BFD0_fridged_bridges(s32, u16, f32, f32, f32);
+extern s16 D_8010D19C_fridged_bridges;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 void func_80105F00_fridged_bridges(omObjData *obj) {
@@ -182,7 +185,26 @@ void func_80108648_fridged_bridges(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108720_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108B08_fridged_bridges);
+void func_80108B08_fridged_bridges(omObjData *obj) {
+    if (obj->work[0] == 0) {
+        if (obj->work[1] == 0) {
+            func_8010BFD0_fridged_bridges(0, ((u16 *)obj->work)[5], obj->trans.x, -100.0f, obj->trans.z);
+            obj->work[1] = 1;
+            if (D_8010D19C_fridged_bridges == 0) {
+                HuAudFXPlay(0x42C);
+                D_8010D19C_fridged_bridges = 1;
+            }
+        }
+        if (obj->trans.y < -120.0f) {
+            func_8001C258_main(obj->model[0], 4, 4);
+            omDelObj(obj);
+            return;
+        }
+        obj->trans.y -= 8.0f;
+        return;
+    }
+    obj->work[0]--;
+}
 
 void func_80108BEC_fridged_bridges(omObjData *obj) {
     s32 *flags = func_80047DBC_main(1);
