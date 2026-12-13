@@ -166,7 +166,36 @@ extern s16 D_8011A9A0_msetup[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105C4C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105DB4_msetup);
+extern s16 D_8011AA4C_msetup;
+extern s16 D_8011A946_msetup;
+
+void func_80105DB4_msetup(void) {
+    s32 stat;
+
+    if (WipeStatGet() == 0) {
+        func_8005F524_main();
+        func_8010ACB0_msetup();
+        stat = 20;
+        switch (D_8011A944_msetup) {
+            case 0:
+            default:
+                omOvlReturnEx(1);
+                break;
+            case 2:
+                omOvlCallEx(D_8011AA4C_msetup, D_8011A946_msetup, stat);
+                break;
+            case 1:
+                omOvlGotoEx(D_8011AA4C_msetup, D_8011A946_msetup, stat);
+                break;
+            case 3:
+                omOvlGotoEx(D_8011AA4C_msetup, D_8011A946_msetup, 0x4090);
+                break;
+            case 4:
+                omOvlGotoEx(D_8011AA4C_msetup, D_8011A946_msetup, 0x92);
+                break;
+        }
+    }
+}
 
 void func_80105E90_msetup(MsetupMdlPose *p) {
     s16 i;
