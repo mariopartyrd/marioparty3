@@ -149,6 +149,9 @@ s16 func_8000CBA0_main(s32, s32);
 void func_8010E09C_msetup(omObjData *);
 extern omObjData *D_80119AF0_msetup;
 
+f32 func_80054B1C_main(s16, s16, s16, s32, f32, f32);
+extern s16 D_800D418E_main;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -763,7 +766,16 @@ s32 func_80117818_msetup(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80117820_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80117910_msetup);
+void func_80117910_msetup(s16 group, s16 member, s16 camIndex, s32 arg3, f32 x, f32 y, f32 scale) {
+    HuSprite *sprite = HuSprGrpData[group]->members[member];
+    HuCamera *camera = &gCameraList[camIndex];
+    f32 depth = func_80054B1C_main(group, member, camIndex, arg3, x, y);
+
+    if (depth != 0.0) {
+        sprite->unk_60 = camera->viewports[D_800D418E_main].vp.vscale[0] * scale / 4.0 / depth / 1.3333334f;
+        sprite->unk_64 = camera->viewports[D_800D418E_main].vp.vscale[1] * scale / 4.0 / depth;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80117A3C_msetup);
 
