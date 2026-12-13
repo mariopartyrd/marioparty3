@@ -34,6 +34,12 @@ void func_800F7108_shared_board(void);
 void func_80107178_last5(void);
 extern u8 D_80107550_last5;
 
+typedef struct L5Spr {
+    char pad0[0xA];
+    s16 group;
+} L5Spr;
+extern L5Spr *D_80107578_last5;
+
 void func_801059A0_last5(void) {
     s32 i;
 
@@ -69,7 +75,21 @@ void func_80105C9C_last5(s16 arg0) {
     func_8005F364_main(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105CD4_last5);
+void func_80105CD4_last5(omObjData *obj) {
+    f32 scale;
+
+    obj->work[0]++;
+    obj->rot.x += 30.0f;
+    obj->scale.x = scale = sindf(obj->rot.x) + 1.0f;
+    HuSprScaleSet(D_80107578_last5->group, 1, scale, scale);
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+    if (obj->work[0] >= 21) {
+        func_80055458_main(D_80107578_last5->group, 0, (31 - obj->work[0]) * 25);
+        func_80055458_main(D_80107578_last5->group, 1, (31 - obj->work[0]) * 25);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105DEC_last5);
 
