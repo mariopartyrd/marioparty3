@@ -1,4 +1,5 @@
 #include "common.h"
+extern Vec D_801147F0_mstory5;
 
 extern Vec D_80114C90_mstory5;
 
@@ -1596,7 +1597,7 @@ extern s16 D_80115372_mstory5;
 extern s16 D_80115376_mstory5;
 extern s16 D_8011537E_mstory5;
 extern s16 D_80115380_mstory5;
-void func_8010E1A0_mstory5(void);
+void func_8010E1A0_mstory5();
 void func_8010E6B4_mstory5();
 void func_8010EBCC_mstory5(void);
 void func_8010EDFC_mstory5();
@@ -2456,7 +2457,41 @@ void func_8010DE84_mstory5(omObjData *obj) {
     D_801152B0_mstory5.func = func_801085D8_mstory5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010E1A0_mstory5);
+void func_8010E1A0_mstory5(omObjData *obj) {
+    PathInfo *path;
+    Vec pos;
+    f32 t;
+    s32 i;
+
+    path = func_80107850_mstory5(&D_801147F0_mstory5, 0);
+    func_8001C258_main(obj->model[2], 4, 0);
+    func_800138EC_main(D_80115366_mstory5, 1, 1);
+    HuAudFXPlay(0x215);
+    for (i = 0; i < 50; i++) {
+        t = i * 0.02f;
+        func_80107B54_mstory5((SplinePath *)path, t * t, &pos);
+        pos.x += -100.0f;
+        Hu3DModelPosSet(obj->model[2], pos.x, pos.y, pos.z);
+        func_8000CFA4_main(D_80115366_mstory5, pos.x, pos.y - 40.0f, pos.z);
+        HuPrcVSleep();
+    }
+    while (!(D_801151F0_mstory5[8].flags & 0x10)) {
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 50; i++) {
+        t = 1.0f - i * 0.02f;
+        func_80107B54_mstory5((SplinePath *)path, t * t, &pos);
+        pos.x += -100.0f;
+        Hu3DModelPosSet(obj->model[2], pos.x, pos.y, pos.z);
+        func_8000CFA4_main(D_80115366_mstory5, pos.x, pos.y - 40.0f, pos.z);
+        HuPrcVSleep();
+    }
+    func_8001C258_main(obj->model[2], 4, 4);
+    func_800138EC_main(D_80115366_mstory5, 1, 0);
+    func_801083FC_mstory5((UnkBufferHeader *)path);
+    D_801151F0_mstory5[8].flags = 8;
+    D_801151F0_mstory5[8].func = func_801085D8_mstory5;
+}
 
 void func_8010E3F0_mstory5(omObjData *arg0, omObjData *arg1) {
     s16 models[2];
