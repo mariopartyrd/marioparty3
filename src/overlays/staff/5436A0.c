@@ -387,10 +387,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_801095E4_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010992C_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010998C_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_80109D08_staff);
-
 typedef struct StaffVec16 {
     s16 x;
     s16 y;
@@ -406,7 +402,8 @@ typedef struct StaffActorDef {
     /* 0x16 */ s16 anim;
 } StaffActorDef; // sizeof 0x18
 typedef struct StaffActor {
-    /* 0x00 */ char unk00[0x1C];
+    /* 0x00 */ Vec unk00;
+    /* 0x0C */ char unk0C[0x10];
     /* 0x1C */ s16 model;
     /* 0x1E */ s16 mot;
     /* 0x20 */ s16 unk20;
@@ -415,9 +412,83 @@ typedef struct StaffActor {
     /* 0x30 */ s16 unk30;
     /* 0x32 */ s16 anim;
     /* 0x34 */ u16 unk34;
-    /* 0x36 */ char unk36[4];
+    /* 0x36 */ s16 unk36;
+    /* 0x38 */ char unk38[2];
     /* 0x3A */ s16 unk3A;
 } StaffActor; // sizeof 0x3C
+typedef struct StaffActorWork {
+    /* 0x00 */ StaffActor *actors;
+    /* 0x04 */ s16 state;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ s16 next;
+    /* 0x0A */ char unk0A[2];
+} StaffActorWork; // sizeof 0xC
+extern s16 D_8011066C_staff[4];
+
+s16 func_8010998C_staff(Process *proc, s16 *model, s16 *mot, Vec *pos) {
+    StaffActorWork *work = proc->user_data;
+    s16 index = work->next;
+    StaffActor *actor = &work->actors[index];
+    f32 x;
+    f32 y;
+    f32 z;
+    s16 part;
+    s32 i;
+
+    if (actor->unk3A == 0) {
+        *model = -1;
+        *mot = -1;
+        return -1;
+    }
+    actor->unk3A |= 2;
+    *model = actor->model;
+    *mot = actor->mot;
+    actor->unk00 = *pos;
+    x = pos->x + actor->pos.x;
+    y = pos->y + actor->pos.y;
+    z = pos->z + actor->pos.z;
+    switch ((s16)actor->unk34) {
+        case 4:
+            Hu3DModelPosSet(actor->model, x - actor->unk36, y, z);
+            func_8001C258_main(actor->model, 4, 0);
+            Hu3DModelPosSet(actor->unk28[0], x + actor->unk36, y, z);
+            func_8001C258_main(actor->unk28[0], 4, 0);
+            break;
+        case 7:
+            Hu3DModelPosSet(actor->model, x, y, z);
+            func_8001C258_main(actor->model, 4, 0);
+            for (i = 0; i < 4; i++) {
+                part = actor->unk28[i];
+                Hu3DModelPosSet(part, x + D_8011066C_staff[i], y, z);
+                func_8001C258_main(part, 4, 0);
+            }
+            break;
+        case 8:
+            Hu3DModelPosSet(actor->model, x - actor->unk36, y, z);
+            func_8001C258_main(actor->model, 4, 0);
+            Hu3DModelPosSet(actor->unk28[0], x + actor->unk36, y, z);
+            func_8001C258_main(actor->unk28[0], 4, 0);
+            break;
+        case 10:
+            Hu3DModelPosSet(actor->model, x - actor->unk36, y, z);
+            func_8001C258_main(actor->model, 4, 0);
+            Hu3DModelPosSet(actor->unk28[0], x + actor->unk36, y, z);
+            func_8001C258_main(actor->unk28[0], 4, 0);
+            break;
+        case 0:
+        default:
+            Hu3DModelPosSet(actor->model, x, y, z);
+            func_8001C258_main(actor->model, 4, 0);
+            break;
+    }
+    if (++work->next >= 3) {
+        work->next = 0;
+    }
+    return index;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_80109D08_staff);
+
 typedef struct StaffAnimDef {
     /* 0x00 */ s32 file;
     /* 0x04 */ char *name;
@@ -471,11 +542,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_80109F34_staff);
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010A848_staff);
 
 void func_8010A848_staff(void);
-typedef struct StaffActorWork {
-    /* 0x00 */ StaffActor *actors;
-    /* 0x04 */ s16 state;
-    /* 0x06 */ char unk06[6];
-} StaffActorWork; // sizeof 0xC
 extern StaffActorDef D_80110704_staff[];
 
 void func_8010B1E0_staff(void) {
