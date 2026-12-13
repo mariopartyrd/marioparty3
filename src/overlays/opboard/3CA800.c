@@ -558,7 +558,19 @@ void func_80107E58_opboard(void) {
     func_8000D044_main(D_80108F2C_opboard);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboard/3CA800", func_80108B3C_opboard);
+extern Process *D_80108F30_opboard;
+void func_801066F0_opboard(void);
+
+void func_80108B3C_opboard(void) {
+    D_80108F30_opboard = omAddPrcObj(func_801066F0_opboard, 0x300, 0x2000, 0);
+    HuPrcChildLink(HuPrcCurrentGet(), D_80108F30_opboard);
+    HuPrcChildWait();
+    func_80107E58_opboard();
+    D_800D530C_main = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80108BB0_opboard(void) {
     if (WipeStatGet() == 0) {
