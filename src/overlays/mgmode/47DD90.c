@@ -373,7 +373,52 @@ void func_801182C0_mgmode(s16 arg0) {
     D_8011B630_mgmode[arg0] = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182DC_mgmode);
+s16 func_801182DC_mgmode(s16 dx, s16 dy) {
+    f32 dir[32][2];
+    f32 dist[32];
+    s16 i;
+    s16 best;
+    f32 x;
+    f32 y;
+    f32 d;
+    f32 nx;
+    f32 ny;
+    f32 min;
+
+    for (i = 0; (s16)D_8011B670_mgmode[i].unk00 != -1 || (s16)D_8011B670_mgmode[i].unk02 != -1; i++) {
+        if (i == D_8011B66A_mgmode || D_8011B630_mgmode[i] != 0) {
+            dist[i] = -1.0f;
+        } else {
+            x = (s16)D_8011B670_mgmode[D_8011B66A_mgmode].unk00 - (s16)D_8011B670_mgmode[i].unk00;
+            y = (s16)D_8011B670_mgmode[D_8011B66A_mgmode].unk02 - (s16)D_8011B670_mgmode[i].unk02;
+            dist[i] = HuSqrtf(x * x + y * y);
+            d = dist[i];
+            dir[i][0] = x / d;
+            dir[i][1] = y / d;
+        }
+    }
+    d = HuSqrtf(dx * dx + dy * dy);
+    nx = dx / d;
+    ny = dy / d;
+    for (i = 0; (s16)D_8011B670_mgmode[i].unk00 != -1 || (s16)D_8011B670_mgmode[i].unk02 != -1; i++) {
+        if (!(dist[i] < 0.0f)) {
+            x = nx - dir[i][0];
+            y = ny - dir[i][1];
+            if (HuSqrtf(x * x + y * y) > 0.5f) {
+                dist[i] = -1.0f;
+            }
+        }
+    }
+    min = 100000.0f;
+    best = -1;
+    for (i = 0; (s16)D_8011B670_mgmode[i].unk00 != -1 || (s16)D_8011B670_mgmode[i].unk02 != -1; i++) {
+        if (!(dist[i] < 0.0f) && dist[i] < min) {
+            min = dist[i];
+            best = i;
+        }
+    }
+    return best;
+}
 
 void func_80118624_mgmode(s16 dst, s16 src) {
     HmfModelData[dst].pos.x = HmfModelData[src].pos.x;
