@@ -187,6 +187,9 @@ typedef struct StardustFx {
     f32 unk40;
 } StardustFx;
 
+extern s16 *D_80114AC8_stardust_battle;
+void func_8010C44C_stardust_battle(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -261,7 +264,29 @@ void func_80106B60_stardust_battle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106C30_stardust_battle);
+void func_80106C30_stardust_battle(void) {
+    switch (D_80114ABC_stardust_battle) {
+        case 0:
+            D_80114AC8_stardust_battle[2] = 14;
+            D_80114AA4_stardust_battle = 0;
+            D_80114ABC_stardust_battle++;
+            break;
+        case 1:
+            if ((s16)func_8010C508_stardust_battle() == 14) {
+                func_8010C44C_stardust_battle();
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+        case 2:
+            if (D_80114AA4_stardust_battle >= 30.0f) {
+                D_80114AB8_stardust_battle = 0x40;
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106D0C_stardust_battle);
 
