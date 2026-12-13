@@ -1,4 +1,6 @@
 #include "common.h"
+extern s16 D_8011B8C6_mgmode;
+extern u8 D_80118EB0_mgmode;
 
 extern char D_8011A430_mgmode[];
 u16 GWMgRecordGet(s16);
@@ -995,7 +997,95 @@ void func_8010AFEC_mgmode(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010B574_mgmode);
+void func_8010B574_mgmode(void) {
+    char buf[0x100];
+    HmfModel *hmf;
+    f32 spd;
+    f32 rx;
+    f32 ry;
+    f32 dx;
+    f32 dz;
+    f32 len;
+    f32 s;
+
+    hmf = &HmfModelData[D_8011B8C6_mgmode];
+    if (D_800D5558_main[1] & 0x10) {
+        D_80118EB0_mgmode ^= 1;
+        if (D_80118EB0_mgmode != 0) {
+            osSyncPrintf("\t{\n\t{%4.1f,%4.1f,%4.1f},\n", CRot.x, CRot.y, CRot.z);
+            osSyncPrintf("\t{%4.1f,%4.1f,%4.1f},\n", Center.x, Center.y, Center.z);
+            osSyncPrintf("\t%4.1f,%4.1f\n\t},\n", CZoom, D_8011B6A4_mgmode);
+            osSyncPrintf("HMF>%4.1f,%4.1f,%4.1f\n", hmf->rot.x, hmf->rot.y, hmf->rot.z);
+        }
+    }
+    if (D_800CDA7C_main[1] & 0x1000) {
+        func_80116E24_mgmode(D_8011B958_mgmode);
+    }
+    if (D_800CDA7C_main[1] & 8) {
+        CZoom = (D_800CDA7C_main[1] & 0x2000) ? CZoom + 30.0f : CZoom + 10.0f;
+    }
+    if ((D_800CDA7C_main[1] & 4) && CZoom - 10.0f != 0.0f) {
+        CZoom = (D_800CDA7C_main[1] & 0x2000) ? CZoom - 30.0f : CZoom - 10.0f;
+    }
+    if (D_800CDA7C_main[1] & 2) {
+        D_8011B6A4_mgmode += 1.0f;
+    }
+    if (D_800CDA7C_main[1] & 1) {
+        D_8011B6A4_mgmode -= 1.0f;
+    }
+    Hu3DCamSetPerspective(0, D_8011B6A4_mgmode, D_8011B804_mgmode, D_8011B888_mgmode);
+    rx = D_8011B898_mgmode.x;
+    ry = D_8011B898_mgmode.y;
+    spd = (D_800CDA7C_main[1] & 0x2000) ? 5.0f : 2.0f;
+    ry += (-D_800CBB6E_main[1] / 30) * spd;
+    if (ry >= 360.0f) {
+        ry -= 360.0f;
+    } else if (ry < 0.0f) {
+        ry += 360.0f;
+    }
+    D_8011B898_mgmode.y = ry;
+    rx += (s8)(D_800D20A1_main[1] / 30) * spd;
+    if (rx >= 360.0f) {
+        rx -= 360.0f;
+    } else if (rx < 0.0f) {
+        rx += 360.0f;
+    }
+    D_8011B898_mgmode.x = rx;
+    CRot.x = (s16)D_8011B898_mgmode.x;
+    CRot.y = (s16)D_8011B898_mgmode.y;
+    spd = (D_800CDA7C_main[1] & 0x2000) ? 10.0f : 2.0f;
+    if (D_800CDA7C_main[1] & 0x800) {
+        Center.x += sindf(ry) * sindf(rx) * -spd;
+        Center.y += cosdf(rx) * -spd;
+        Center.z += cosdf(ry) * sindf(rx) * -spd;
+    } else if (D_800CDA7C_main[1] & 0x400) {
+        Center.x += sindf(ry) * sindf(rx) * spd;
+        Center.y += cosdf(rx) * spd;
+        Center.z += cosdf(ry) * sindf(rx) * spd;
+    } else if (D_800CDA7C_main[1] & 0x200) {
+        rx = gCameraList->pos.z - Center.z;
+        s = -(gCameraList->pos.x - Center.x);
+        len = 1.0f / HuSqrtf(rx * rx + s * s);
+        Center.x += rx * len * spd;
+        Center.y += 0.0f;
+        Center.z += s * len * spd;
+    } else if (D_800CDA7C_main[1] & 0x100) {
+        rx = -(gCameraList->pos.z - Center.z);
+        s = gCameraList->pos.x - Center.x;
+        len = 1.0f / HuSqrtf(rx * rx + s * s);
+        Center.x += rx * len * spd;
+        Center.y += 0.0f;
+        Center.z += s * len * spd;
+    }
+    if (D_80118EB0_mgmode != 0) {
+        sprintf(buf, "CROT %4.1f,%4.1f,%4.1f", CRot.x, CRot.y, CRot.z);
+        print8(0x20, 0xB4, buf);
+        sprintf(buf, "INT %4.1f,%4.1f,%4.1f", Center.x, Center.y, Center.z);
+        print8(0x20, 0xBE, buf);
+        sprintf(buf, "CZOOM %4.1f  FOVY %4.1f", CZoom, D_8011B6A4_mgmode);
+        print8(0x20, 0xC8, buf);
+    }
+}
 
 void func_8010BD28_mgmode(omObjData *obj) {
     if (D_80118EB1_mgmode != 0 || D_800D530C_main != 0) {
