@@ -1005,7 +1005,17 @@ void opDemoGuideInEffCreate(s32 index, s32 model) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoStarWaitMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoStarWaitCreate);
+void opDemoStarWaitMain(void);
+
+void opDemoStarWaitCreate(s32 index, s32 model, f32 x, f32 y, f32 z, f32 speed, s32 maxTime) {
+    opDemoObjCreate(index, opDemoStarWaitMain);
+    D_80117388_opening[index].u.model = model;
+    HuVecCopyXYZ((Vec *)&D_80117388_opening[index].model, x, y, z);
+    D_80117388_opening[index].pos.z = speed;
+    D_80117388_opening[index].scale = 0;
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = maxTime;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_801134FC_opening);
 
