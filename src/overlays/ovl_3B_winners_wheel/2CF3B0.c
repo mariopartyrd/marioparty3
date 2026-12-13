@@ -67,6 +67,13 @@ typedef struct WwShadow14 {
     f32 scale;
 } WwShadow14;
 
+typedef struct WwPos {
+    s32 unk0;
+    f32 x;
+    f32 y;
+    f32 z;
+} WwPos;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
@@ -293,7 +300,27 @@ void func_80109BF0_winners_wheel(void) {
     omAddPrcObj(func_80109C1C_winners_wheel, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109C1C_winners_wheel);
+void func_80109C1C_winners_wheel(void) {
+    WwPos *work = D_8010A4A8_winners_wheel->data;
+    s32 i;
+    f32 t;
+    omObjData *target;
+
+    func_8001C258_main(D_8010A4A8_winners_wheel->model[0], 4, 0);
+    HuPrcSleep(30);
+    HuAudFXPlay(0x19);
+    for (i = 0; i < 31; i++) {
+        target = D_8010A4B4_winners_wheel;
+        t = i;
+        work->x = t * target->trans.x / 30.0f;
+        work->y = t * 90.0f / 30.0f + sindf(t * 6.0f) * 100.0f;
+        work->z = t * D_8010A4B4_winners_wheel->trans.z / 30.0f;
+        HuPrcVSleep();
+    }
+    func_80109B90_winners_wheel();
+    HuAudFXPlay(0x4CE);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109D44_winners_wheel);
 
