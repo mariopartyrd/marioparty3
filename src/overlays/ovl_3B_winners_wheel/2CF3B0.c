@@ -52,6 +52,13 @@ void func_80105C5C_winners_wheel(omObjData *);
 extern s32 D_8010A480_winners_wheel;
 extern omObjData *D_8010A4A0_winners_wheel;
 
+void func_80045ED0_main(s32);
+extern s32 D_8010A48C_winners_wheel;
+extern s16 D_8010A4AE_winners_wheel;
+extern s16 D_8010A2AE_winners_wheel[];
+extern s32 D_8010A28C_winners_wheel[];
+extern omObjData *D_8010A4B4_winners_wheel;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801059A0_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105AB0_winners_wheel);
@@ -145,7 +152,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80106D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80106EB0_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80106F54_winners_wheel);
+void func_80106F54_winners_wheel(void) {
+    u8 chr = GwPlayer[D_8010A48C_winners_wheel].chr;
+
+    func_8001C624_main(D_8010A4B4_winners_wheel->model[0], HmfModelData[D_8010A4B4_winners_wheel->motion[2]].unk02, 0, 10, 0);
+    func_80017954_main(D_8010A4B4_winners_wheel->model[0], 1, D_8010A2AE_winners_wheel[chr * 2], D_8010A4AE_winners_wheel);
+    func_80045ED0_main((D_8010A28C_winners_wheel[chr] << 16) | 0x2F);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_8010701C_winners_wheel);
 
