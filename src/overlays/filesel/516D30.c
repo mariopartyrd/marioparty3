@@ -465,7 +465,52 @@ u32 func_80106AD8_filesel(u32 data) {
     return data;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80106B40_filesel);
+s16 func_80106D8C_filesel(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s16 func_80106ED8_filesel(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s16 func_80107040_filesel(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s16 func_801071E8_filesel(s32 arg0, s16 arg1, s16 arg2);
+s16 func_801072B4_filesel(s32 arg0, s16 arg1, s16 arg2);
+s16 func_80107380_filesel(s32 arg0, s16 arg1, s16 arg2);
+typedef s16 (*FileselDraw6)(u32, s16, s16, s16, s16, s16);
+typedef s16 (*FileselDraw4)(u32, s16, s16, s16);
+void func_80106B40_filesel(s32 idx, u32 data, s16 x, s16 y, s16 w, s16 h, s16 type) {
+    u32 ptr;
+    s16 id;
+
+    switch (type) {
+        case 1:
+            ptr = func_80106AD8_filesel(data);
+            id = ((FileselDraw6)func_80106ED8_filesel)(ptr, x, y, w, h, type);
+            break;
+        case 2:
+            ptr = func_80106AD8_filesel(data);
+            id = ((FileselDraw6)func_80107040_filesel)(ptr, x, y, w, h, type);
+            break;
+        case 3:
+            ptr = func_80106AD8_filesel(data);
+            id = ((FileselDraw4)func_801071E8_filesel)(ptr, x, y, type);
+            break;
+        case 4:
+            do {
+                ptr = func_80106AD8_filesel(data);
+                id = ((FileselDraw4)func_801072B4_filesel)(ptr, x, y, type);
+            } while (0);
+            break;
+        case 5:
+            ptr = func_80106AD8_filesel(data);
+            id = ((FileselDraw4)func_80107380_filesel)(ptr, x, y, type);
+            break;
+        case 0:
+        default:
+            ptr = func_80106AD8_filesel(data);
+            id = ((FileselDraw6)func_80106D8C_filesel)(ptr, x, y, w, h, type);
+            break;
+    }
+    if (ptr > 0x80000000) {
+        D_80114158_filesel[idx].unk_04 = ptr;
+    }
+    D_80114158_filesel[idx].unk_00 = id;
+}
 
 s16 func_80106D8C_filesel(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s16 temp_v0;
