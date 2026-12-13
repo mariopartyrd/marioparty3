@@ -1271,7 +1271,33 @@ void func_80110A8C_puddle_paddle(Vec from, Vec to, f32 *out) {
     *out = angle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110BBC_puddle_paddle);
+void func_80110BBC_puddle_paddle(f32 *a, f32 *b) {
+    f32 diff;
+
+    while (*b < 0.0f) {
+        *b += 360.0f;
+    }
+    while (*b >= 360.0f) {
+        *b -= 360.0f;
+    }
+    while (*a < 0.0f) {
+        *a += 360.0f;
+    }
+    while (*a >= 360.0f) {
+        *a -= 360.0f;
+    }
+    diff = *b - *a;
+    if (!(diff > 0.0f)) {
+        diff = -diff;
+    }
+    if (diff > 180.0f) {
+        if (*a < *b) {
+            *b -= 360.0f;
+        } else {
+            *a -= 360.0f;
+        }
+    }
+}
 
 void func_80110D3C_puddle_paddle(HuMtx4F mtx) {
     f32 *elems = (f32 *)mtx;
