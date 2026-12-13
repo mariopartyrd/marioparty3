@@ -27,7 +27,30 @@ void func_800EE2C0_shared_board(s16);
 
 extern omObjData *D_8010757C_last5;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801059A0_last5);
+void func_801072FC_last5(omObjData *);
+void func_800D95C4_shared_board(f32);
+void func_800F453C_shared_board(void);
+void func_800F7108_shared_board(void);
+void func_80107178_last5(void);
+extern u8 D_80107550_last5;
+
+void func_801059A0_last5(void) {
+    s32 i;
+
+    D_80107550_last5 = GwSystem.current_board_index;
+    omInitObjMan(50, 50);
+    func_801073B0_last5();
+    func_80107358_last5();
+    func_800D95C4_shared_board(1000.0f);
+    func_8005A6B0_main();
+    func_800F453C_shared_board();
+    func_800F7108_shared_board();
+    for (i = 0; i < 4; i++) {
+        MBStatusPosSet(i, 30, -50);
+    }
+    omAddPrcObj(func_80107178_last5, 0x300, 0x2000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_801072FC_last5);
+}
 
 s16 func_80105A68_last5(Last5Size *size, s16 x, s16 y) {
     return func_80061188_main(-1, x, y, size->w, size->h, 0);
