@@ -21,6 +21,11 @@ extern s16 D_8010C148_hand_line_sinker[2][6];
 extern s32 D_8010C160_hand_line_sinker[6];
 void func_8001C2FC_main(s16 arg0, s32 arg1, s32 arg2);
 
+typedef struct HlsFollow {
+    omObjData *target;
+    Vec ofs;
+} HlsFollow;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801059A0_hand_line_sinker);
 
 void func_80105CF0_hand_line_sinker(omObjData *obj) {
@@ -176,7 +181,18 @@ void func_8010A5F0_hand_line_sinker(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010A6D0_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010A904_hand_line_sinker);
+void func_8010A904_hand_line_sinker(omObjData *obj) {
+    HlsFollow *work = obj->data;
+
+    if (work->target != NULL) {
+        omSetTra(obj, work->target->trans.x + work->ofs.x, work->target->trans.y + work->ofs.y, work->target->trans.z + work->ofs.z);
+    }
+    if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= HmfModelData[obj->model[0]].unk40) {
+        func_8001C258_main(obj->model[0], 4, 4);
+        D_8010C160_hand_line_sinker[obj->work[0]] = NULL;
+        omDelObj(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010A9F8_hand_line_sinker);
 
