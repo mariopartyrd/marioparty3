@@ -658,7 +658,85 @@ void func_801070FC_msetup(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107428_msetup);
+extern omObjData *D_80119430_msetup;
+void *HuMemAllocTag(s32, s32);
+
+omObjData *func_80107428_msetup(void) {
+    omObjData *obj;
+    MsetupScrollWork *w;
+    Vec *v;
+    f32 y;
+    s16 base;
+    s16 mdl;
+    s32 i;
+
+    D_8011AA4A_msetup = 0;
+    D_80119430_msetup = obj = omAddObj(0x17D0, 0x10, 0, -1, func_801070FC_msetup);
+    if (obj == NULL) {
+        return NULL;
+    }
+    obj->model[0] = -1;
+    w = HuMemAllocTag(0x88, 0x7918);
+    memset(w, 0, 0x88);
+    obj->data = w;
+    y = 0.0f;
+    base = -1;
+    for (i = 0; i < 3; i++) {
+        if (base < 0) {
+            base = mdl = func_8000B108_main(0x140000, 0x2B9);
+        } else {
+            mdl = Hu3DModelLink(base);
+        }
+        obj->model[4 + i] = mdl;
+        Hu3DModelPosSet(mdl, 0.0f, y, 0.0f);
+        Hu3DModelScaleSet(mdl, 1.2f, 2.0f, 1.2f);
+        w->a[i] = y;
+        y -= 4000.0f;
+    }
+    w->rot = 0.0f;
+    y = w->rot;
+    base = -1;
+    for (i = 0; i < 3; i++) {
+        if (base < 0) {
+            base = mdl = func_8000B108_main(0x140004, 0x299);
+        } else {
+            mdl = Hu3DModelLink(base);
+        }
+        obj->model[1 + i] = mdl;
+        Hu3DModelPosSet(mdl, 0.0f, y, 0.0f);
+        Hu3DModelScaleSet(mdl, 1.2f, 2.0f, 1.2f);
+        w->b[i] = y;
+        y -= 4000.0f;
+    }
+    base = -1;
+    for (i = 0; i < 3; i++) {
+        if (base < 0) {
+            base = mdl = func_8000B108_main(0x140002, 0x299);
+        } else {
+            mdl = Hu3DModelLink(base);
+        }
+        obj->model[7 + i] = mdl;
+        v = &w->c[i];
+        v->y = 0.0f;
+        func_80106FC0_msetup(v, 0x1FFF, 900.00006f);
+        Hu3DModelPosSet(mdl, v->x, v->y, v->z);
+    }
+    base = -1;
+    for (i = 0; i < 6; i++) {
+        if (base < 0) {
+            base = mdl = func_8000B108_main(0x140005, 0x299);
+        } else {
+            mdl = Hu3DModelLink(base);
+        }
+        obj->model[10 + i] = mdl;
+        v = &w->d[i];
+        v->y = 0.0f;
+        y = func_80106FC0_msetup(v, 0x1FFF, 906.00006f);
+        Hu3DModelPosSet(mdl, v->x, v->y, v->z);
+        Hu3DModelRotSet(mdl, 0.0f, y - 180.0f, 0.0f);
+    }
+    return obj;
+}
 
 s16 func_801077E0_msetup(s32 cursor) {
     D_8011A882_msetup = 1;
