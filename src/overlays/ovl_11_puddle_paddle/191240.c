@@ -1776,15 +1776,85 @@ s32 func_8010F9FC_puddle_paddle(PuddleCollider *col, PuddleMover *m) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010FBD4_puddle_paddle);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010FEC0_puddle_paddle);
-
 typedef struct PuddlePlane {
-    /* 0x00 */ char unk00[0xC8];
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ char unk04[0xC4];
     /* 0xC8 */ Vec normal;
     /* 0xD4 */ f32 dist;
 } PuddlePlane;
+
+f32 func_801101E0_puddle_paddle(PuddlePlane *plane, Vec *pos);
+s16 func_8010FEC0_puddle_paddle(PuddlePlane *plane, Vec *pos);
+
+s16 func_8010FBD4_puddle_paddle(PuddlePlane *plane, PuddleMover *m) {
+    Vec n;
+    Vec pos;
+    Vec vel;
+    Vec next;
+    Vec hit;
+    f32 d;
+    f32 side;
+    f32 dist;
+    s16 result;
+    f32 radius;
+
+    n.x = plane->normal.x;
+    n.y = plane->normal.y;
+    n.z = plane->normal.z;
+    d = -plane->dist;
+    pos.x = m->pos.x;
+    pos.y = m->pos.y;
+    pos.z = m->pos.z;
+    vel.x = m->vel.x;
+    vel.y = m->vel.y;
+    vel.z = m->vel.z;
+    if (!(plane->flags & 0x20)) {
+        side = n.x * pos.x + n.y * pos.y + n.z * pos.z + d;
+        if (side < 0.0f) {
+            return 0;
+        }
+    }
+    next.x = pos.x + vel.x;
+    next.y = pos.y + vel.y;
+    next.z = pos.z + vel.z;
+    if (!(plane->flags & 0x20)) {
+        side = n.x * next.x + n.y * next.y + n.z * next.z + d;
+        dist = func_801101E0_puddle_paddle(plane, &next);
+        if (side > 0.0f) {
+            radius = m->radius;
+            if ((dist > 0.0f) ? (radius <= dist) : (radius <= -dist)) {
+                return 0;
+            }
+        }
+    } else {
+        dist = func_801101E0_puddle_paddle(plane, &next);
+        radius = m->radius;
+        if ((dist > 0.0f) ? (radius <= dist) : (radius <= -dist)) {
+            return 0;
+        }
+    }
+    hit.x = -n.x * dist + next.x;
+    hit.y = -n.y * dist + next.y;
+    hit.z = -n.z * dist + next.z;
+    result = func_8010FEC0_puddle_paddle(plane, &hit);
+    if (result != 0) {
+        if (plane->flags & 0x10) {
+            return 1;
+        }
+        next.x = n.x * m->radius * 1.01f + hit.x;
+        next.y = n.y * m->radius * 1.01f + hit.y;
+        next.z = n.z * m->radius * 1.01f + hit.z;
+        vel.x = next.x - pos.x;
+        vel.y = next.y - pos.y;
+        vel.z = next.z - pos.z;
+        m->vel.x = vel.x;
+        m->vel.y = vel.y;
+        m->vel.z = vel.z;
+    }
+    return result;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010FEC0_puddle_paddle);
 
 f32 func_801101E0_puddle_paddle(PuddlePlane *plane, Vec *pos) {
     f32 x = pos->x;
