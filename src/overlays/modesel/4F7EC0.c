@@ -1,6 +1,21 @@
 #include "common.h"
+s32 func_80109A58_modesel(s32);
+s32 func_8010CD00_modesel(s32, s32);
+s32 func_8010D8DC_modesel(s32, s32);
+void func_8010DC6C_modesel(s32);
+void func_8010E6D8_modesel(s32);
+void func_80109E90_modesel(s32);
+
 typedef struct ModeselMotion {
-    char unk_00[0x58];
+    /* 0x00 */ char unk_00[0x1C];
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ char unk_28[0x18];
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char unk_4C[0xC];
     f32 mtx[4][4];
 } ModeselMotion;
 ModeselMotion *func_8001D33C_main(s16, char *);
@@ -784,8 +799,8 @@ void func_801077FC_modesel(s32 arg0, s8 arg1, s32 arg2) {
     func_800601BC_main(D_80110998_modesel[arg0].unk_00, arg2, arg1);
 }
 
-void func_80107838_modesel(s32 arg0, s16 arg1, s32 arg2) {
-    func_8005E1D8_main(D_80110998_modesel[arg0].unk_00, arg1, arg2);
+s32 func_80107838_modesel(s32 arg0, s16 arg1, s32 arg2) {
+    return func_8005E1D8_main(D_80110998_modesel[arg0].unk_00, arg1, arg2);
 }
 
 s16 func_80107870_modesel(s32 arg0) {
@@ -1728,7 +1743,183 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010B940_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010B9C4_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010BA70_modesel);
+u32 func_8010BA70_modesel(void) {
+    s32 sel;
+    s32 ret;
+    s32 btn;
+    s16 mdl;
+    u32 mes;
+
+    sel = 10;
+    if (func_800465D0_main() == 1) {
+        if (_CheckFlag(0x16) == 0 && _CheckFlag(0x17) == 0) {
+            func_80107730_modesel(0, 0x3124);
+        } else {
+            sel = 5;
+            func_80107730_modesel(0, 0x3106);
+        }
+    } else if (_CheckFlag(0x28) != 0) {
+        sel = 5;
+        func_80107730_modesel(0, 0x3106);
+    } else if (GwStory.unk0 != 12) {
+        sel = 7;
+        func_801077FC_modesel(0, 0, func_8010F204_modesel(GwStory.unk0) + 0x3127);
+        func_80107730_modesel(0, 0x3135);
+        if (GwSystem.playMode & 1) {
+            sel = 8;
+        }
+    }
+    func_8010DF70_modesel();
+    func_8010DFD0_modesel(sel);
+    omDelPrcObj(D_80110BE0_modesel);
+    D_80110BE0_modesel = func_8010899C_modesel();
+    func_80013350_main(0);
+    func_80109188_modesel(sel, 7);
+    while (TRUE) {
+        btn = D_800D5558_main[0];
+        btn |= func_80109A58_modesel(0);
+        if (btn & 0x8000) {
+            ret = func_8010CD00_modesel(sel, btn);
+            if (ret >= 0) {
+                break;
+            }
+        } else if (btn & 0xF00) {
+            ret = func_8010D8DC_modesel(sel, btn);
+            if (ret >= 0) {
+                sel = ret;
+            }
+        } else if (btn & 0x4000) {
+            func_80105FB4_modesel(1);
+            func_80109188_modesel(10, 8);
+            HuPrcSleep(8);
+            func_801074F0_modesel(0);
+            func_801067C0_modesel(10, 19, 8, 8, 2);
+            func_80106BA0_modesel(0, 0x3115, 160, D_8010F296_modesel + 4, 0, 0, 3);
+            func_8010788C_modesel(0);
+            btn = func_80107838_modesel(0, 1, 0);
+            func_801067C0_modesel(10, 20, 8, 8, 2);
+            if (btn == 0) {
+                ret = 16;
+                HuPrcVSleep();
+                func_80107730_modesel(0, 0x3116);
+                func_8010788C_modesel(0);
+                break;
+            }
+            if (func_800465D0_main() == 1) {
+                func_8005F698_main(-0x8000, 0, 0, 0, 1);
+                func_80107730_modesel(0, 0x3101);
+            } else if (GwStory.unk0 == 12) {
+                func_80107730_modesel(0, 0x3136);
+            } else {
+                func_801077FC_modesel(0, 0, func_8010F204_modesel(GwStory.unk0) + 0x3127);
+                func_80107730_modesel(0, 0x3134);
+            }
+            func_8010788C_modesel(0);
+            func_8010DC6C_modesel(sel);
+            func_80109188_modesel(sel, 8);
+            HuPrcSleep(8);
+            func_80105F84_modesel(1);
+        }
+        func_8010DFD0_modesel(sel);
+        func_8010E6D8_modesel(sel);
+        HuPrcVSleep();
+    }
+    switch (ret) {
+        case 0:
+            func_80105FB4_modesel(1);
+        case 16:
+            break;
+        case 1:
+            func_80105FB4_modesel(1);
+            func_80107700_modesel(0);
+            func_8010EC40_modesel();
+            func_80109188_modesel(-1, 20);
+            func_80109E90_modesel(9);
+            if (GwStory.unk0 != 12 || func_800465D0_main() != 0) {
+                func_8010ABB4_modesel(10);
+            }
+            HuPrcSleep(20);
+            mdl = func_8010648C_modesel(12);
+            func_80013320_main(mdl, 0);
+            func_8001C6A8_main(mdl, 2.0f);
+            func_8001C92C_main(mdl, 0.7f);
+            func_8001C814_main(mdl, 3, 0);
+            HuPrcSleep(20);
+            HuAudFXPlay(0x2E1);
+            func_80106830_modesel(3, 3);
+            HuPrcSleep(30);
+            break;
+        case 4:
+        case 6:
+        case 7:
+        case 9:
+        case 10:
+        case 13:
+            func_80105FB4_modesel(1);
+            func_80107700_modesel(0);
+            func_8010EC40_modesel();
+            func_8010E558_modesel(sel);
+            HuAudFXPlay(0x2E0);
+            func_8010A62C_modesel(sel);
+            func_80109188_modesel(-1, 20);
+            omDelObj(D_80110BD0_modesel);
+            if (GwStory.unk0 != 12 || func_800465D0_main() != 0) {
+                D_80110BD0_modesel = func_8010ABB4_modesel(10);
+            }
+            HuPrcSleep(20);
+            mdl = func_8010648C_modesel(11);
+            func_80013320_main(mdl, 0);
+            func_8001C6A8_main(mdl, 0.0f);
+            func_8001C92C_main(mdl, 0.7f);
+            func_8001C814_main(mdl, 3, 0);
+            HuPrcSleep(50);
+            func_8010ED00_modesel();
+            break;
+        case 5:
+        case 8:
+        case 11:
+            func_8010E558_modesel(5);
+            D_80110BD4_modesel->unk48 = D_80110BD4_modesel->unk24 = 1.0f;
+            D_80110BD4_modesel->unk44 = D_80110BD4_modesel->unk20 = 1.0f;
+            D_80110BD4_modesel->unk40 = D_80110BD4_modesel->unk1C = 1.0f;
+            HuPrcSleep(8);
+            func_80106A38_modesel(5, 17, 0);
+            func_801068AC_modesel(18, 0);
+            func_8010677C_modesel(18, 0);
+            func_8010673C_modesel(18);
+            func_80109154_modesel();
+            HuPrcSleep(4);
+            HuAudFXPlay(0x2FA);
+            func_80109444_modesel();
+            func_80106910_modesel(18);
+            HuPrcSleep(24);
+            func_80109408_modesel();
+            break;
+        case 14:
+            func_80105FB4_modesel(1);
+            func_80107700_modesel(0);
+            func_8010EC40_modesel();
+            func_8010E558_modesel(sel);
+            omDelObj(D_80110BD0_modesel);
+            func_8010AF18_modesel();
+            func_80109188_modesel(-1, 20);
+            HuPrcSleep(20);
+            mdl = func_8010648C_modesel(11);
+            func_80013320_main(mdl, 0);
+            func_8001C6A8_main(mdl, 0.0f);
+            func_8001C92C_main(mdl, 0.7f);
+            func_8001C814_main(mdl, 3, 0);
+            HuPrcSleep(50);
+            func_8010ED00_modesel();
+            break;
+        default:
+            while (TRUE) {
+                HuPrcVSleep();
+            }
+    }
+    func_8010DFB4_modesel();
+    return ret;
+}
 
 s32 func_8010C094_modesel(void) {
     s32 i;
