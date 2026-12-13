@@ -326,7 +326,39 @@ void func_801075B8_puddle_paddle(void) {
     func_8010BAA8_puddle_paddle(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107638_puddle_paddle);
+typedef struct PuddleTeam64 {
+    /* 0x00 */ char unk00[0x22];
+    /* 0x22 */ s16 player[2];
+    /* 0x26 */ s16 tensSprite;
+    /* 0x28 */ s16 onesSprite;
+    /* 0x2A */ s16 score;
+    /* 0x2C */ char unk2C[0x38];
+} PuddleTeam64; // sizeof 0x64
+
+void func_80107638_puddle_paddle(void) {
+    s16 i;
+    s16 score;
+    s16 ones;
+    s16 tens;
+
+    for (i = 0; i < 2; i++) {
+        score = ((PuddleTeam64 *)D_80111650_puddle_paddle)[i].score;
+        if (score < 100) {
+            ones = score % 10;
+            tens = score * 0.1f;
+            if (tens != 0) {
+                func_8010C088_puddle_paddle(((PuddleTeam64 *)D_80111650_puddle_paddle)[i].tensSprite, (s16)(i * 160 + 104), 32);
+            } else {
+                func_8010C11C_puddle_paddle(((PuddleTeam64 *)D_80111650_puddle_paddle)[i].tensSprite);
+            }
+            func_80054FF8_main(D_80111664_puddle_paddle[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].tensSprite].sprite, 0, tens);
+            func_80054FF8_main(D_80111664_puddle_paddle[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].onesSprite].sprite, 0, ones);
+        } else {
+            func_80054FF8_main(D_80111664_puddle_paddle[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].tensSprite].sprite, 0, 9);
+            func_80054FF8_main(D_80111664_puddle_paddle[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].onesSprite].sprite, 0, 9);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010788C_puddle_paddle);
 
@@ -513,12 +545,6 @@ void func_80109814_puddle_paddle(UnkPuddlePaddle *arg0, s16 arg1) {
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010981C_puddle_paddle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80109BD4_puddle_paddle);
-
-typedef struct PuddleTeam64 {
-    /* 0x00 */ char unk00[0x22];
-    /* 0x22 */ s16 player[2];
-    /* 0x26 */ char unk26[0x3E];
-} PuddleTeam64; // sizeof 0x64
 
 typedef struct PuddlePlayer5C {
     /* 0x00 */ char unk00[4];
