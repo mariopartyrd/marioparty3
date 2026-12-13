@@ -397,7 +397,58 @@ s16 func_8010B588_msetup(s32 dirAndFile) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B5D0_msetup);
+extern s16 D_8011A892_msetup[2];
+extern s16 D_8011A990_msetup;
+void func_8006105C_main(s16, s32);
+void func_8005C060_main(s16, s32, s32, s32, s32);
+
+void func_8010B5D0_msetup(void) {
+    s16 win;
+    s16 prev;
+
+    win = func_80060880_main(0xFA, 0xCC, 8);
+    func_8005FE54_main(win, 1 << D_8011A948_msetup);
+    func_8006105C_main(win, 0xE0);
+    func_8005C060_main(win, 2, 0xFF, 0x40, 0x40);
+    func_8005C060_main(win, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(win, 6, 0xFF, 0xFF, 0x40);
+    D_8011A890_msetup = D_8011A892_msetup[0] = win;
+    win = func_80060880_main(0xFA, 0xCC, 0x12);
+    func_8005FE54_main(win, 1 << D_8011A948_msetup);
+    func_8006105C_main(win, 0xE0);
+    func_8005C060_main(win, 2, 0xFF, 0x40, 0x40);
+    func_8005C060_main(win, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(win, 6, 0xFF, 0xFF, 0x40);
+    D_8011A892_msetup[1] = win;
+    D_8011A990_msetup = 0;
+    prev = 0;
+loop: {
+    if (prev != D_8011A990_msetup) {
+        switch (D_8011A990_msetup) {
+            case 0:
+                func_80060EA8_main(D_8011A890_msetup, 1);
+                break;
+            case 1:
+                win = D_8011A890_msetup;
+                D_8011A890_msetup = D_8011A892_msetup[0];
+                goto show;
+            case 2:
+                win = D_8011A890_msetup;
+                D_8011A890_msetup = D_8011A892_msetup[1];
+            show:
+                if (prev != 0) {
+                    func_80060EA8_main(win, 1);
+                }
+                func_8005D294_main(D_8011A890_msetup);
+                func_80060C14_main(D_8011A890_msetup, 1);
+                break;
+        }
+        prev = D_8011A990_msetup;
+    }
+    HuPrcVSleep();
+}
+    goto loop;
+}
 
 void func_8010B82C_msetup(s32 arg0) {
     func_8005B43C_main(D_8011A890_msetup, arg0, -1, -1);
