@@ -2206,7 +2206,32 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_80114C9C_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_80114CA8_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010F14C_mstory5);
+void func_8010F14C_mstory5(s32 idx, s32 se) {
+    if (D_801151F0_mstory5[idx].unk0C == 0) {
+        D_801151F0_mstory5[idx].unk0C = 1;
+        D_801151F0_mstory5[idx].unk10 = se;
+        switch (idx) {
+            case 0:
+                D_801151F0_mstory5[idx].unk14 = CharFXPlay(se, GwStory.unk1);
+                break;
+            case 2:
+                if (func_80106B30_mstory5(0) == 0) {
+                    D_801151F0_mstory5[idx].unk14 = CharFXPlay(se, 0);
+                } else {
+                    D_801151F0_mstory5[idx].unk14 = CharFXPlay(se, 1);
+                }
+                break;
+            case 3:
+                D_801151F0_mstory5[idx].unk14 = CharFXPlay(se, 7);
+                break;
+            case 1:
+            case 4:
+            case 5:
+            case 6:
+                break;
+        }
+    }
+}
 
 typedef struct StorySound {
     /* 0x00 */ s32 active;
