@@ -461,6 +461,7 @@ void func_8010A6FC_log_jam(s16 arg0, s16 arg1) {
 typedef struct LogJamWork10 {
     /* 0x00 */ char unk00[0xC];
     /* 0x0C */ s16 sprite;
+    /* 0x0E */ s16 sprite2;
 } LogJamWork10;
 
 typedef struct LogJamFx34 {
@@ -550,7 +551,41 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010A9D4_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010ABA4_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010AD04_log_jam);
+extern LogJamFx34 *D_8010E5E4_log_jam;
+
+void func_8010AD04_log_jam(void) {
+    HuSprite_Unk84_Struct *spr;
+    LogJamFx34 *fx;
+    HmfModel *model;
+    s32 i = 0;
+
+    spr = func_80055194_main(D_8010E5CC_log_jam->sprite2);
+    for (fx = D_8010E5E4_log_jam; i < 8; i++, fx++) {
+        if (fx->active == 0) {
+            continue;
+        }
+        model = &HmfModelData[fx->model];
+        if (model->unk18 & 4) {
+            continue;
+        }
+        fx->pos.x += fx->vel.x;
+        fx->pos.y += fx->vel.y;
+        fx->pos.z += fx->vel.z;
+        model->pos.x = fx->pos.x;
+        model->pos.y = fx->pos.y;
+        model->pos.z = fx->pos.z;
+        model->scale.x = fx->scale.x;
+        model->scale.y = fx->scale.y;
+        model->scale.z = fx->scale.z;
+        func_8010D950_log_jam(fx->model, spr, (s32)fx->frame, (RGBA *)&fx->color);
+        fx->frame += fx->speed;
+        if ((s32)fx->frame >= spr->unk10) {
+            fx->active = 0;
+            fx->frame = 0.0f;
+            model->unk18 |= 4;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010AE58_log_jam);
 
