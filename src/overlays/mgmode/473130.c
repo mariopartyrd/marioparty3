@@ -1091,7 +1091,27 @@ s32 func_8010F648_mgmode(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80110420_mgmode);
+s16 func_80110420_mgmode(s16 mg) {
+    s16 i;
+
+    D_8011B434_mgmode = 0;
+    if (D_800A6D44_main[mg].minigameType != 3) {
+        for (i = 0; i < 4; i++) {
+            if (GwPlayer[i].bonusCoin + GwPlayer[i].gameCoin >= 10) {
+                D_8011B430_mgmode[D_8011B434_mgmode] = i;
+                D_8011B434_mgmode++;
+            }
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            if (GwPlayer[i].bonusCoin == 0) {
+                D_8011B430_mgmode[D_8011B434_mgmode] = i;
+                D_8011B434_mgmode++;
+            }
+        }
+    }
+    return D_8011B434_mgmode;
+}
 
 extern s16 D_8011B484_mgmode;
 extern s16 D_8011B488_mgmode[];
