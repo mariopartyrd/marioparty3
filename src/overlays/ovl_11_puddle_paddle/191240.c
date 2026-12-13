@@ -249,15 +249,45 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801083
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801087DC_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80108D10_puddle_paddle);
+typedef struct PuddleSlot34 {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 model;
+    /* 0x04 */ u8 active;
+    /* 0x05 */ char unk05[0x13];
+    /* 0x18 */ s16 timer;
+    /* 0x1A */ char unk1A[0x1A];
+} PuddleSlot34; // sizeof 0x34
+
+s16 func_8010C98C_puddle_paddle(s16 id);
+void func_8010CA30_puddle_paddle(s16 index, f32 x, f32 y, f32 z);
+
+void func_80108D10_puddle_paddle(void) {
+    PuddleSlot34 *slot = D_80111658_puddle_paddle->unk38;
+    HmfModel *model;
+    s16 index;
+    s16 i;
+
+    for (i = 0; i < 16; i++, slot++) {
+        if (slot->active != 0) {
+            model = &HmfModelData[slot->model];
+            if (slot->active == 5) {
+                if (++slot->timer >= 6) {
+                    func_8001C258_main(slot->model, 4, 4);
+                    slot->active = 0;
+                }
+            } else {
+                slot->active = 5;
+                slot->timer = 0;
+                index = func_8010C98C_puddle_paddle(0);
+                if (index != -1) {
+                    func_8010CA30_puddle_paddle(index, model->pos.x, model->pos.y - 20.0f, model->pos.z);
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80108E2C_puddle_paddle);
-
-typedef struct PuddleSlot34 {
-    /* 0x00 */ char unk00[4];
-    /* 0x04 */ u8 active;
-    /* 0x05 */ char unk05[0x2F];
-} PuddleSlot34; // sizeof 0x34
 
 s16 func_8010910C_puddle_paddle(s16 kind) {
     s16 end = 0;
