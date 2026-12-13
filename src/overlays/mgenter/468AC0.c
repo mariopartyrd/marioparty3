@@ -223,7 +223,20 @@ void func_80106BD0_mgenter(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_801079B4_mgenter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80107E5C_mgenter);
+void func_80107E5C_mgenter(s16 win, s16 num, u8 *buf) {
+    s16 i;
+
+    sprintf((char *)buf, "%04d", num);
+    if (buf[0] == '0') {
+        buf[0] = 0x1A;
+    }
+    for (i = 0; i < 4; i++) {
+        if (buf[i] >= '0' && buf[i] <= '9') {
+            buf[i] += 0x70;
+        }
+    }
+    func_8005B6BC_main(win, (u32)buf, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80107F0C_mgenter);
 
