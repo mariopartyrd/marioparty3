@@ -49,6 +49,14 @@ extern s16 D_8010C782_end_of_the_line[2];
 extern s16 D_8010C7D0_end_of_the_line;
 void func_80105E88_end_of_the_line(omObjData *);
 
+typedef struct EolRider {
+    char pad0[2];
+    u16 player;
+} EolRider;
+extern omObjData *D_8010C73C_end_of_the_line[];
+extern u8 D_8010C5B8_end_of_the_line;
+extern s32 D_800A178C_main[][6];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 void func_80105E0C_end_of_the_line(omObjData *obj) {
@@ -118,7 +126,15 @@ void func_8010A708_end_of_the_line(omObjData *obj) {
     Hu3DModelRotSet(obj->model[2], 0.0f, work->angle, 0.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010A7D0_end_of_the_line);
+void func_8010A7D0_end_of_the_line(void) {
+    omObjData *obj = D_8010C73C_end_of_the_line[D_8010C7D0_end_of_the_line];
+    EolRider *rider = obj->data;
+
+    D_8010C5B8_end_of_the_line = rider->player;
+    GwPlayer[rider->player].bonusCoin = 10;
+    func_8001C624_main(obj->model[2], HmfModelData[obj->motion[2]].unk02, 0, 6, 0);
+    func_80045F1C_main(D_800A178C_main[GwPlayer[rider->player].chr][0] | 0x2F, -1, 0);
+}
 
 void func_8010A8B4_end_of_the_line(omObjData *obj) {
     func_8001C624_main(obj->model[2], HmfModelData[obj->motion[3]].unk02, 0, 6, 0);
