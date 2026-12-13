@@ -73,4 +73,29 @@ void func_801096EC_mgenter(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/46BB50", func_80109820_mgenter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/46BB50", func_801098D8_mgenter);
+extern s16 D_80109B74_mgenter;
+
+void func_801098D8_mgenter(void) {
+    f32 y = 0.0f;
+    f32 x = 0.0f;
+    f32 len;
+
+    if (D_800CDA7C_main[D_80109B74_mgenter] & 0x200) {
+        x -= 1.0f;
+    }
+    if (D_800CDA7C_main[D_80109B74_mgenter] & 0x100) {
+        x += 1.0f;
+    }
+    if (D_800CDA7C_main[D_80109B74_mgenter] & 0x800) {
+        y += 1.0f;
+    }
+    if (D_800CDA7C_main[D_80109B74_mgenter] & 0x400) {
+        y += -1.0f;
+    }
+    if (x == 0.0f && y == 0.0f) {
+        return;
+    }
+    len = HuSqrtf(x * x + y * y);
+    D_800CBB6E_main[D_80109B74_mgenter] = x / len * 50.0f;
+    D_800D20A1_main[D_80109B74_mgenter] = y / len * 50.0f;
+}
