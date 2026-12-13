@@ -336,7 +336,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C324_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C42C_puddle_paddle);
+typedef struct PuddleModelEntry {
+    /* 0x00 */ s8 active;
+    /* 0x01 */ char unk01[7];
+    /* 0x08 */ s8 unk08;
+    /* 0x09 */ char unk09;
+    /* 0x0A */ s16 id;
+    /* 0x0C */ s16 model;
+    /* 0x0E */ char unk0E[0x1A];
+} PuddleModelEntry; // sizeof 0x28
+
+s16 func_8010C42C_puddle_paddle(s16 id) {
+    PuddleModelEntry *entry = D_80111660_puddle_paddle;
+    s16 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->active != 0 && entry->id == id && (HmfModelData[entry->model].unk18 & 4) && entry->unk08 == -1) {
+            break;
+        }
+    }
+    if (i == 16) {
+        return -1;
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C4D0_puddle_paddle);
 
