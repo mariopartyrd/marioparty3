@@ -193,14 +193,17 @@ typedef struct PuddleTeam64 {
 } PuddleTeam64; // sizeof 0x64
 
 typedef struct PuddlePlayer5C {
-    /* 0x00 */ char unk00[4];
+    /* 0x00 */ s16 player;
+    /* 0x02 */ char unk02[2];
     /* 0x04 */ s32 flags;
     /* 0x08 */ char unk08[8];
     /* 0x10 */ s8 blink;
     /* 0x11 */ s8 timer;
     /* 0x12 */ char unk12[0x3E];
     /* 0x50 */ s16 team;
-    /* 0x52 */ char unk52[0xA];
+    /* 0x52 */ s16 unk52;
+    /* 0x54 */ s16 unk54;
+    /* 0x56 */ char unk56[6];
 } PuddlePlayer5C; // sizeof 0x5C
 
 extern omObjData *D_800EC598_minigame[];
@@ -555,7 +558,70 @@ s16 func_8010910C_puddle_paddle(s16 kind) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801091F8_puddle_paddle);
+typedef struct PuddleCpuCtrl {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s8 init;
+    /* 0x05 */ char unk05[7];
+    /* 0x0C */ s8 min;
+    /* 0x0D */ s8 max;
+    /* 0x0E */ char unk0E[0xE];
+    /* 0x1C */ s16 timer;
+    /* 0x1E */ s16 wait;
+    /* 0x20 */ char unk20[0x1C];
+    /* 0x3C */ PuddlePlayer5C *player;
+} PuddleCpuCtrl;
+
+void func_801091F8_puddle_paddle(PuddleObjRef *ref, PuddleCpuCtrl *ctrl) {
+    omObjData *obj = ref->obj;
+    PuddlePlayer5C *p[2];
+    s32 r;
+
+    if (!(D_80111658_puddle_paddle->state & 2)) {
+        return;
+    }
+    p[0] = ctrl->player;
+    p[1] = &((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[p[0]->team].leader];
+    if (ctrl->init == 0) {
+        switch (GwPlayer[obj->work[0]].cpu_difficulty) {
+            case 0:
+                ctrl->min = 4;
+                ctrl->max = 8;
+                p[0]->unk52 = 20;
+                p[0]->unk54 = 15;
+                break;
+            case 1:
+                ctrl->min = 4;
+                ctrl->max = 7;
+                p[0]->unk52 = 30;
+                p[0]->unk54 = 13;
+                break;
+            case 2:
+                ctrl->min = 3;
+                ctrl->max = 6;
+                p[0]->unk52 = 40;
+                p[0]->unk54 = 11;
+                break;
+            case 3:
+                ctrl->min = 3;
+                ctrl->max = 5;
+                p[0]->unk52 = 99;
+                p[0]->unk54 = 9;
+                break;
+        }
+        ctrl->init = 1;
+    }
+    D_800CBB6E_main[p[0]->player] = 0;
+    D_800D20A1_main[p[0]->player] = 0;
+    D_800CDA7C_main[p[0]->player] = 0;
+    if (obj->work[0] == ((PuddleTeam64 *)D_80111650_puddle_paddle)[p[0]->team].leader || (p[1]->flags & 8)) {
+        if (++ctrl->timer > ctrl->wait) {
+            ctrl->timer = 0;
+            r = (rand8() << 8) | rand8();
+            ctrl->wait = r % (ctrl->max - ctrl->min + 1) + ctrl->min;
+            ((u16 *)D_800CDA7C_main)[p[0]->player] = 0x8000;
+        }
+    }
+}
 
 typedef struct PuddleRowPlayer {
     /* 0x00 */ s16 player;
