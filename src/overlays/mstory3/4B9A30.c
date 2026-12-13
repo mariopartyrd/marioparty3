@@ -1,4 +1,6 @@
 #include "common.h"
+void func_80110F04_mstory3();
+void func_80112650_mstory3();
 
 extern s16 D_80115D96_mstory3;
 
@@ -1860,7 +1862,28 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B9A30", D_80115A94_mstory3);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B9A30", D_80115AA0_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80112DA0_mstory3);
+const Vec D_80115AAC_mstory3[10] = { { -350.0f, 0.0f, 480.0f } };
+
+void func_80112DA0_mstory3(omObjData *obj) {
+    func_8001C258_main(obj->model[1], 4, 0);
+    func_8001C258_main(obj->model[2], 4, 0);
+    CAST(0).func = (void *)func_80110474_mstory3;
+    CAST(4).func = (void *)func_80112650_mstory3;
+    CAST(1).func = (void *)func_80110F04_mstory3;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_80106DC4_mstory3(obj, D_80115AAC_mstory3, 60);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    while (TRUE) {
+        if (CAST(4).flags == 1) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    CAST(4).flags = 0;
+    CAST(1).func = (void *)func_8010D774_mstory3;
+    CAST(5).flags = 1;
+    CAST(5).func = (void *)func_8010D774_mstory3;
+}
 
 void func_80112EF0_mstory3(omObjData *obj) {
     HuPrcSleep(10);
