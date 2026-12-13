@@ -184,7 +184,7 @@ typedef struct FileselCursor {
     /* 0x0C */ s32 unk0C;
 } FileselCursor;
 extern FileselCursor D_8011447C_filesel;
-void func_8010B5D4_filesel(s32, s32, s32, s16 *, s16 *);
+s32 func_8010B5D4_filesel(s32, s32, s32, s16 *, s16 *);
 
 typedef struct FileselSlot5C {
     /* 0x00 */ s32 unk00;
@@ -2023,7 +2023,45 @@ void func_8010B598_filesel(void *dst) {
     bcopy(D_80114490_filesel, dst, 0x20);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010B5D4_filesel);
+s32 func_8010B5D4_filesel(s32 kind, s32 col, s32 row, s16 *outX, s16 *outY) {
+    s32 x;
+    s32 y;
+
+    x = 47;
+    y = 103;
+    switch (kind) {
+        case 4:
+        case 5:
+            x += 5;
+            y += 12;
+            if (col >= 10) {
+                x += 5;
+            }
+            if (col >= 11) {
+                if (col < 15) {
+                    x += (col - 10) * 2;
+                } else {
+                    x += 10;
+                }
+            }
+            x += col * 12;
+            y += row * 13;
+            break;
+        case 6:
+            x += 42;
+            y += 12;
+            x += col * 12;
+            y += row * 13;
+            break;
+        default:
+            x = 0;
+            y = 0;
+            break;
+    }
+    *outX = x;
+    *outY = y;
+    return 0;
+}
 
 void func_8010B684_filesel(s32 selected) {
     if (selected != -1) {
