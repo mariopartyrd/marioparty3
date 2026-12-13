@@ -157,6 +157,11 @@ extern u16 D_8011228C_mstory4;
 
 extern s32 D_80111AC8_mstory4;
 
+extern s32 D_801120D4_mstory4[];
+extern s16 D_801120F4_mstory4[][2];
+extern s16 D_80112114_mstory4[];
+extern s16 D_801123A6_mstory4[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -1112,7 +1117,16 @@ void func_8010FC98_mstory4(void) {
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010FC98_mstory4);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110270_mstory4);
+void func_80110270_mstory4(void) {
+    s8 chr = GwStory.unk1;
+    s8 i;
+
+    D_801123A6_mstory4[0] = InitEspriteSlot(func_8000B838_main(D_801120D4_mstory4[chr]), 0, 0);
+    D_801123A6_mstory4[1] = InitEspriteSlot(func_8000B838_main(0x1D001E), 0, 0);
+    for (i = 0; i < 2; i++) {
+        func_8000BBD4_main(D_801123A6_mstory4[i], D_801120F4_mstory4[chr][i] + D_80112114_mstory4[i] / 2, 0xC2);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110394_mstory4);
 
