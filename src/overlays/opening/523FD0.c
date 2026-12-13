@@ -235,7 +235,67 @@ Process *func_80105F68_opening(void) {
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/523FD0", opTitleMain);
+s32 opBtnStartCheck(void);
+s32 opDemoEndGet(void);
+
+void opTitleMain(void) {
+    Process *cur;
+    Process *child;
+    s32 i;
+
+    func_8001F38C_main(0, 0x40, 0x40);
+    i = 0;
+    opTitleSetup();
+    cur = HuPrcCurrentGet();
+    child = func_80105F68_opening();
+    WipeColorSet(0xFF, 0xFF, 0xFF);
+    WipeCreateIn(0xB, 0x10);
+    HuPrcSleep(0x10);
+    HuPrcSleep(0x3C);
+    do {
+        HuPrcVSleep();
+        if (opBtnStartCheck()) {
+            WipeCreateOut(0xB, 0x14);
+            HuAudSeqFadeOut(0x14);
+            do {
+                HuPrcVSleep();
+            } while (WipeStatGet());
+            if (HuPrcChildGet(cur)) {
+                omDelPrcObj(child);
+            }
+            opTitleKill();
+            func_8005F524_main();
+            omOvlKill();
+            omOvlGotoEx(0x79, 0, 0x91);
+            omDelPrcObj(NULL);
+            while (1) {
+                HuPrcVSleep();
+            }
+        }
+        if (!HuPrcChildGet(cur) || opDemoEndGet() || i >= 0x1519) {
+            do {
+            } while (0);
+            break;
+        }
+        i++;
+    } while (1);
+    WipeCreateOut(0xB, 0x14);
+    HuAudSeqFadeOut(0x14);
+    do {
+        HuPrcVSleep();
+    } while (WipeStatGet());
+    if (HuPrcChildGet(cur)) {
+        omDelPrcObj(child);
+    }
+    opTitleKill();
+    func_8005F524_main();
+    omOvlKill();
+    omOvlGotoEx(0x58, 1, 0x90);
+    omDelPrcObj(NULL);
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 s32 opBtnStartCheck(void) {
     if (GWContErrorGet() == 1) {
