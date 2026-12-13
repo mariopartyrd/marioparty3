@@ -126,6 +126,16 @@ extern s16 D_80111B64_rockin_raceway;
 
 extern omObjData *D_80111B4C_rockin_raceway;
 
+typedef struct RrSave30 {
+    s32 attr;
+    f32 unk4;
+    f32 unk8;
+    Vec pos;
+    Vec rot;
+    Vec scale;
+} RrSave30;
+extern RrSave30 *D_80111B50_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -243,7 +253,37 @@ void func_80108F8C_rockin_raceway(f32 x, f32 y, f32 z) {
     } while (i < 13);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109044_rockin_raceway);
+void func_80109044_rockin_raceway(void) {
+    omObjData *obj = D_80111B4C_rockin_raceway;
+    RrSave30 *save = D_80111B50_rockin_raceway;
+    HmfModel *model;
+    s16 id;
+    s32 i;
+
+    if (D_80111B54_rockin_raceway == 0) {
+        for (i = 1; i < 13; i++, save++) {
+            id = obj->model[i];
+            if (id != -1) {
+                model = &HmfModelData[id];
+                save->attr = model->unk18;
+                save->unk4 = model->unk40;
+                save->unk8 = model->unk44;
+                save->pos.x = model->pos.x;
+                save->pos.y = model->pos.y;
+                save->pos.z = model->pos.z;
+                save->rot.x = model->rot.x;
+                save->rot.y = model->rot.y;
+                save->rot.z = model->rot.z;
+                save->scale.x = model->scale.x;
+                save->scale.y = model->scale.y;
+                save->scale.z = model->scale.z;
+                model->unk18 |= 4;
+                model->unk40 = model->unk44 = 0.0f;
+            }
+        }
+        D_80111B54_rockin_raceway = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109134_rockin_raceway);
 
