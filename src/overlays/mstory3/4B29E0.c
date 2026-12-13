@@ -249,7 +249,28 @@ void func_80105F2C_mstory3(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105F54_mstory3);
+extern s16 D_80115B90_mstory3;
+extern s16 D_80115B92_mstory3;
+typedef struct {
+    s16 v[4];
+} func_80105F54_mstory3S4;
+typedef struct {
+    func_80105F54_mstory3S4 a;
+    func_80105F54_mstory3S4 b;
+} func_80105F54_mstory3S8;
+extern func_80105F54_mstory3S4 D_80115500_mstory3;
+extern func_80105F54_mstory3S4 D_80115508_mstory3;
+void func_80105F54_mstory3(void) {
+    func_80105F54_mstory3S8 t;
+
+    t.a = D_80115500_mstory3;
+    t.b = D_80115508_mstory3;
+    D_80115B92_mstory3 = func_80060880_main(0xA0, 0xC2, 0x14);
+    t.a.v[D_80115B90_mstory3] = -1;
+    func_8005B63C_main(D_80115B92_mstory3, 2, 0);
+    func_8005FE54_main(D_80115B92_mstory3, t.b.v[D_80115B90_mstory3]);
+    func_8005F744_main(t.a.v[0], t.a.v[1], t.a.v[2], t.a.v[3]);
+}
 
 void func_8010603C_mstory3(void) {
     func_8005D294_main(D_80115B92_mstory3);
