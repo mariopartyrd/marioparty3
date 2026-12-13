@@ -17,7 +17,6 @@ extern s32 D_80114BE0_opening;
 extern s16 D_801171B0_opening;
 extern u16 D_801171B2_opening;
 extern u16 D_80117752_opening;
-extern omObjData *D_80117374_opening;
 
 typedef struct UnkOpening0C {
     /* 0x00 */ s16 unk_00;
@@ -115,7 +114,14 @@ void func_80107140_opening(s32, s32, s32, s32, s32, s32, s32);
 
 void opEspCreate(s32, s16);
 
-extern Vec D_80117350_opening[3];
+typedef struct {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec target;
+    /* 0x18 */ Vec up;
+    /* 0x24 */ omObjData *obj;
+} OpCamera;
+
+extern OpCamera D_80117350_opening;
 
 void opDemoObjKill(s32);
 
@@ -715,24 +721,29 @@ void opDemoSprKill(void) {
     opSprKillAll();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110F48_opening);
+void func_80110F48_opening(void) {
+    D_80117350_opening.obj = NULL;
+    HuVecCopyXYZ(&D_80117350_opening.pos, 350.0f, 190.0f, 3770.0f);
+    HuVecCopyXYZ(&D_80117350_opening.target, -1000.0f, 130.0f, 450.0f);
+    HuVecCopyXYZ(&D_80117350_opening.up, 0.0f, 1.0f, 0.0f);
+}
 
 void func_80110FB0_opening(Vec *pos, Vec *target) {
     func_80111028_opening();
-    HuVecCopy3F(&D_80117350_opening[0], pos);
-    HuVecCopy3F(&D_80117350_opening[1], target);
-    D_80117374_opening = omAddObj(6, 0, 0, -1, func_80111090_opening);
+    HuVecCopy3F(&D_80117350_opening.pos, pos);
+    HuVecCopy3F(&D_80117350_opening.target, target);
+    D_80117350_opening.obj = omAddObj(6, 0, 0, -1, func_80111090_opening);
 }
 
 void func_80111028_opening(void) {
-    if (D_80117374_opening != NULL) {
-        omDelObj(D_80117374_opening);
+    if (D_80117350_opening.obj != NULL) {
+        omDelObj(D_80117350_opening.obj);
     }
-    D_80117374_opening = NULL;
+    D_80117350_opening.obj = NULL;
 }
 
 void func_8011105C_opening(void) {
-    Hu3DCamSetPositionOrientation(0, &D_80117350_opening[0], &D_80117350_opening[1], &D_80117350_opening[2]);
+    Hu3DCamSetPositionOrientation(0, &D_80117350_opening.pos, &D_80117350_opening.target, &D_80117350_opening.up);
     Hu3DCamUpdateMtx(0);
 }
 
@@ -741,17 +752,17 @@ void func_80111090_opening(void) {
 }
 
 void func_801110AC_opening(f32 *posX, f32 *posY, f32 *posZ, f32 *targetX, f32 *targetY, f32 *targetZ) {
-    *posX = D_80117350_opening[0].x;
-    *posY = D_80117350_opening[0].y;
-    *posZ = D_80117350_opening[0].z;
-    *targetX = D_80117350_opening[1].x;
-    *targetY = D_80117350_opening[1].y;
-    *targetZ = D_80117350_opening[1].z;
+    *posX = D_80117350_opening.pos.x;
+    *posY = D_80117350_opening.pos.y;
+    *posZ = D_80117350_opening.pos.z;
+    *targetX = D_80117350_opening.target.x;
+    *targetY = D_80117350_opening.target.y;
+    *targetZ = D_80117350_opening.target.z;
 }
 
 void func_801110F0_opening(f32 posX, f32 posY, f32 posZ, f32 targetX, f32 targetY, f32 targetZ) {
-    HuVecCopyXYZ(&D_80117350_opening[0], posX, posY, posZ);
-    HuVecCopyXYZ(&D_80117350_opening[1], targetX, targetY, targetZ);
+    HuVecCopyXYZ(&D_80117350_opening.pos, posX, posY, posZ);
+    HuVecCopyXYZ(&D_80117350_opening.target, targetX, targetY, targetZ);
 }
 
 f32 func_80111164_opening(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
