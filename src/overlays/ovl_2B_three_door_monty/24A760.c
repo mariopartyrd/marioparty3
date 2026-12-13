@@ -197,7 +197,73 @@ void func_80105BB4_three_door_monty(f32 x0, f32 z0, f32 x1, f32 z1) {
     osSyncPrintf("Rot  = %f\n", 360.0f - rot);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80105CBC_three_door_monty);
+void func_80105CBC_three_door_monty(s32 arg0) {
+    s16 no = arg0;
+    s16 i;
+
+    if ((u16)arg0 >= 4) {
+        osSyncPrintf("\n ConNo False! \n");
+        return;
+    }
+    if (D_800CDA7C_main[no] & 0x400) {
+        for (i = 0; i < 3; i++) {
+            CRotM[i].x = func_801059BC_three_door_monty(CRotM[i].x, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x800) {
+        for (i = 0; i < 3; i++) {
+            CRotM[i].x = func_801059BC_three_door_monty(CRotM[i].x, -1.0f);
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x200) {
+        for (i = 0; i < 3; i++) {
+            CRotM[i].y = func_801059BC_three_door_monty(CRotM[i].y, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x100) {
+        for (i = 0; i < 3; i++) {
+            CRotM[i].y = func_801059BC_three_door_monty(CRotM[i].y, -1.0f);
+        }
+    }
+    if ((u16)D_800CDA7C_main[no] & 0x8000) {
+        for (i = 0; i < 3; i++) {
+            CZoomM[i] += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x4000) {
+        for (i = 0; i < 3; i++) {
+            CZoomM[i] -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 2) {
+        for (i = 0; i < 3; i++) {
+            CenterM[i].x -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 1) {
+        for (i = 0; i < 3; i++) {
+            CenterM[i].x += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 8) {
+        for (i = 0; i < 3; i++) {
+            CenterM[i].y += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 4) {
+        for (i = 0; i < 3; i++) {
+            CenterM[i].y -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x2000) {
+        osSyncPrintf("\n");
+        for (i = 0; i < 3; i++) {
+            osSyncPrintf("CameraNo / %d   Zoom / %f\n", i, CZoomM[i]);
+            osSyncPrintf("Rot:   X / %f   Y / %f   Z / %f\n", CRotM[i].x, CRotM[i].y, CRotM[i].z);
+            osSyncPrintf("Center:   X / %f   Y / %f   Z / %f\n", CenterM[i].x, CenterM[i].y, CenterM[i].z);
+        }
+    }
+}
 
 void func_801062E8_three_door_monty(u8 arg0) {
     D_8010EC30_three_door_monty = arg0;
