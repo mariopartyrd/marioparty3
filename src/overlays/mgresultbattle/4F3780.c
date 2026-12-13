@@ -35,6 +35,14 @@ extern u16 D_80108F38_mgresultbattle[][3];
 
 extern omObjData *D_80108F7C_mgresultbattle;
 
+typedef struct MrbPair8 {
+    omObjData *obj;
+    s32 unk4;
+} MrbPair8;
+void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
+extern Vec D_801089D0_mgresultbattle[];
+extern MrbPair8 D_80108F50_mgresultbattle[];
+
 void func_801059A0_mgresultbattle(void) {
     s16 var_a0_2;
     s16 var_a1;
@@ -250,7 +258,18 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108A00_mgr
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108A10_mgresultbattle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107F9C_mgresultbattle);
+void func_80107F9C_mgresultbattle(omObjData *obj) {
+    f32 mtx[4][4];
+    s16 model;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        model = obj->model[i + 1];
+        func_80016B00_main(model, HmfModelData[model].unk40, "chara", mtx);
+        Hu3DModelPosSet(D_80108F50_mgresultbattle[i].obj->model[1], mtx[3][0] + D_801089D0_mgresultbattle[i].x,
+                        mtx[3][1] + D_801089D0_mgresultbattle[i].y, mtx[3][2] + D_801089D0_mgresultbattle[i].z);
+    }
+}
 
 void func_801080A0_mgresultbattle(void) {
     omObjData *obj = D_80108F7C_mgresultbattle;
