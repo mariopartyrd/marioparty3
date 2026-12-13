@@ -1371,7 +1371,25 @@ void func_8010A5F0_mgmode(void) {
     func_8005F364_main(D_8011B3E4_mgmode);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010A62C_mgmode);
+void func_80116968_mgmode(s32, s16, s32, s32);
+void func_801169A0_mgmode(s32, s16);
+void func_801169C8_mgmode(s32, s16);
+
+void func_8010A62C_mgmode(s16 x, s16 y) {
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        func_80116968_mgmode(D_8011B3EC_mgmode, D_8011B3E6_mgmode[i], (s16)(x + ((s16 *)D_8011B3E0_mgmode)[i] - 84), y);
+        func_80116968_mgmode(D_8011B3EC_mgmode, D_8011B3E6_mgmode[i] + 10, (s16)(x + ((s16 *)D_8011B3E0_mgmode)[i] - 84), (s16)(y + 30));
+        func_80116968_mgmode(D_8011B3EC_mgmode, i + 4, (s16)(x + ((s16 *)D_8011B3E0_mgmode)[i] - 84), y);
+        if (GwPlayer[D_8011B3E6_mgmode[i]].stat & 1) {
+            func_801169A0_mgmode(D_8011B3EC_mgmode, i + 14);
+            func_80116968_mgmode(D_8011B3EC_mgmode, i + 14, (s16)(x + ((s16 *)D_8011B3E0_mgmode)[i] - 84), (s16)(y + 14));
+        } else {
+            func_801169C8_mgmode(D_8011B3EC_mgmode, i + 14);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010A824_mgmode);
 
