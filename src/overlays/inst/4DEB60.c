@@ -165,7 +165,50 @@ void func_801059A0_inst(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80105D9C_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_801061EC_inst);
+typedef struct MinigameOvlEntry {
+    /* 0x00 */ s32 overlay;
+    /* 0x04 */ char unk04[0x10];
+} MinigameOvlEntry; // sizeof 0x14
+
+extern MinigameOvlEntry D_800A6D40_main[];
+extern s8 D_8010D5B1_inst;
+
+void func_801061EC_inst(void) {
+    s32 unused[6];
+
+    omOvlCallEx(D_800A6D40_main[D_8010D40B_inst].overlay, 0, 0x14);
+    if (D_8010D5B1_inst == 1) {
+        _SetFlag(0xF);
+    } else if (_CheckFlag(0xD) != 0) {
+        goto back;
+    } else {
+        switch (D_8010D40A_inst) {
+            case 6:
+                omOvlHisChg(1, 0x72, 0, 0x14);
+                break;
+            case 4:
+                if (!(GwSystem.playMode & 2)) {
+                    goto back;
+                }
+                omOvlHisChg(1, 0x73, 0, 0x4010);
+                break;
+            case 3:
+                omOvlHisChg(1, 0x74, 0, 0x12);
+                break;
+            case 5:
+            case 7:
+            case 8:
+            back:
+                if (omovlhisidx > 0) {
+                    omovlhisidx--;
+                }
+                break;
+            default:
+                omOvlHisChg(1, 0x71, 0, 0x12);
+                break;
+        }
+    }
+}
 
 void func_80106310_inst(omObjData *arg0) {
     if (D_800D530C_main == 1) {
