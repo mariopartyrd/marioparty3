@@ -734,7 +734,37 @@ u16 func_801078F4_filesel(s32 arg0) {
     return D_800D5558_main[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80107AA8_filesel);
+void func_80107AA8_filesel(void) {
+    s16 i;
+    s16 n;
+    s16 c;
+    s16 j;
+
+    for (i = 0; i < 4; i++) {
+        GwPlayer[i].pad = 0xFF;
+    }
+    for (i = 0, n = 0; i < 4; i++) {
+        if (CheckControllerRead(i) != 0) {
+            GwPlayer[n].pad = i;
+            n++;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].pad == 0xFF) {
+            for (c = 0; c < 4; c++) {
+                for (j = 0; j < 4; j++) {
+                    if (GwPlayer[j].pad == c) {
+                        break;
+                    }
+                }
+                if (j == 4) {
+                    break;
+                }
+            }
+            GwPlayer[i].pad = c;
+        }
+    }
+}
 
 void func_80107C50_filesel(void) {
     if (*D_800D5558_main & 0x4000) {
