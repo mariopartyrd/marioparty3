@@ -335,7 +335,9 @@ typedef struct MStory1Cast {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ void (*func)(void);
     /* 0x08 */ s32 flags;
-    /* 0x0C */ char unk0C[0xC];
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
 } MStory1Cast; // sizeof 0x18
 extern MStory1Cast D_80115A30_mstory1[];
 extern s32 D_800A178C_main[][6];
@@ -354,7 +356,7 @@ void func_8010CAE0_mstory1(void) {
     obj = omAddObj(0x14, 6, 0x10, -1, NULL);
     D_80115A30_mstory1[0].obj = obj;
     D_80115A30_mstory1[0].flags = 0;
-    *(s32 *)D_80115A30_mstory1[0].unk0C = 0;
+    D_80115A30_mstory1[0].unk0C = 0;
     chr = GwStory.unk1;
     obj->model[1] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][2], 0x2A9);
     obj->model[2] = Hu3DModelLink(D_80115B50_mstory1);
@@ -1428,7 +1430,29 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/492250", D_80115460_mstory1);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/492250", D_80115470_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_80110248_mstory1);
+void func_80110248_mstory1(s32 idx, s32 se) {
+    if (D_80115A30_mstory1[idx].unk0C == 0) {
+        D_80115A30_mstory1[idx].unk0C = 1;
+        D_80115A30_mstory1[idx].unk10 = se;
+        switch (idx) {
+            case 0:
+                D_80115A30_mstory1[idx].unk14 = CharFXPlay(se, GwStory.unk1);
+                break;
+            case 2:
+                if (func_80106AFC_mstory1(3) == 0) {
+                    D_80115A30_mstory1[idx].unk14 = CharFXPlay(se, 3);
+                } else {
+                    D_80115A30_mstory1[idx].unk14 = CharFXPlay(se, 1);
+                }
+                break;
+            case 1:
+            case 3:
+            case 4:
+            case 5:
+                break;
+        }
+    }
+}
 
 typedef struct StorySound {
     /* 0x00 */ s32 active;
