@@ -1391,7 +1391,36 @@ void func_801139B0_opening(s32 index, s32 model, Vec *from, Vec *pos, s32 arg4, 
     func_8011373C_opening(D_80117388_opening[index].obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80113AE8_opening);
+void func_80113AE8_opening(omObjData *obj) {
+    Vec cur;
+    Vec next;
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.move.model;
+    s32 time = D_80117388_opening[index].time;
+    f32 angleX = D_80117388_opening[index].u.move.unk28.x;
+    f32 angleY = D_80117388_opening[index].u.move.unk28.y;
+    f32 angleZ = D_80117388_opening[index].u.move.unk28.z;
+
+    cur.x = sindf(angleX) * 65.0f + D_80117388_opening[index].u.move.start.x;
+    cur.y = (sindf(angleY) + 1.0f) * 20.0f + D_80117388_opening[index].u.move.start.y;
+    cur.z = cosdf(angleZ) * 11.0f + D_80117388_opening[index].u.move.start.z;
+    angleX = (angleX + 1.45f < 360.0f) ? angleX + 1.45f : angleX - 360.0f + 1.45f;
+    angleY = (angleY + 13.99f < 360.0f) ? angleY + 13.99f : angleY - 360.0f + 13.99f;
+    angleZ = (angleZ + 0.8f < 360.0f) ? angleZ + 0.8f : angleZ - 360.0f + 0.8f;
+    next.x = D_80117388_opening[index].u.move.start.x + sindf(angleX) * 65.0f;
+    next.y = (sindf(angleY) + 1.0f) * 20.0f + D_80117388_opening[index].u.move.start.y;
+    next.z = cosdf(angleZ) * 11.0f + D_80117388_opening[index].u.move.start.z;
+    opModelPosSet(model, next.x, next.y, next.z);
+    opModelRotSet(model, 0.0f, func_80111164_opening(cur.x, cur.z, next.x, next.z), 0.0f);
+    time++;
+    if (time > 256) {
+        time = 0;
+    }
+    D_80117388_opening[index].time = time;
+    D_80117388_opening[index].u.move.unk28.x = angleX + (rand8() & 7) * 0.3f;
+    D_80117388_opening[index].u.move.unk28.y = angleY + (rand8() & 3) * 0.3f;
+    D_80117388_opening[index].u.move.unk28.z = angleZ;
+}
 
 void func_80113E8C_opening(omObjData *obj) {
     s8 index = obj->work[0];
