@@ -1,5 +1,7 @@
 #include "common.h"
 #include "game/vibrator.h"
+void func_8000BEAC_main(u16, s32, s32, s32);
+
 extern s32 D_80114470_filesel;
 void func_80112508_filesel(s32, u8 *);
 void func_8010B554_filesel(u8 *src);
@@ -1792,7 +1794,122 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010CCA8_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010D13C_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010D660_filesel);
+void func_8010D660_filesel(s32 arg0) {
+    s32 x;
+    s32 y;
+    s32 v;
+
+    x = 0xF0;
+    y = 0x68;
+    func_80105E48_filesel(0x1F, 0x1F0002);
+    func_80105FBC_filesel(0x1F, x, y);
+    func_80105F54_filesel(0x1F);
+    func_80105E48_filesel(0x20, 0x1F000C);
+    func_80106134_filesel(0x20, 5);
+    func_80105FBC_filesel(0x20, x, y - 21);
+    func_80106168_filesel(0x20, 0, 0);
+    func_80105F54_filesel(0x20);
+    func_8000BEAC_main(func_80105CC4_filesel(0x20), 0, 0xFF, 0xFF);
+    func_80105D70_filesel(0x28, 0x20);
+    func_80106134_filesel(0x28, 5);
+    func_80105FBC_filesel(0x28, x, y + 22);
+    func_80106168_filesel(0x28, 1, 0);
+    func_80105F54_filesel(0x28);
+    func_8000BEAC_main(func_80105CC4_filesel(0x28), 0xFF, 0x40, 0x40);
+    func_80105E48_filesel(0x21, 0x1F000B);
+    func_80106134_filesel(0x21, 5);
+    func_80105FBC_filesel(0x21, x, y - 11);
+    func_80106168_filesel(0x21, D_801142DC_filesel[arg0].summary[1].board, 0);
+    func_80105F54_filesel(0x21);
+    func_80105E48_filesel(0x29, 0x1F000A);
+    func_80106134_filesel(0x29, 5);
+    func_80105FBC_filesel(0x29, x, y + 32);
+    func_80106168_filesel(0x29, D_801142DC_filesel[arg0].summary[0].board, 0);
+    func_80105F54_filesel(0x29);
+    if (_CheckFlag(0x16) == 0) {
+        func_80105E48_filesel(0x22, 0x1F0009);
+        func_80106134_filesel(0x22, 5);
+        func_80105FBC_filesel(0x22, x, y - 1);
+    } else {
+        func_80105E48_filesel(0x22, 0x1F0006);
+        func_80106134_filesel(0x22, 5);
+        func_80105FBC_filesel(0x22, x - 20, y + 5);
+    }
+    func_80105F54_filesel(0x22);
+    func_80105E48_filesel(0x23, 0x1F0007);
+    func_80106134_filesel(0x23, 5);
+    func_80105FBC_filesel(0x23, x + 8, y + 5);
+    v = D_801142DC_filesel[arg0].summary[1].turn % 10;
+    func_80106168_filesel(0x23, v, 0);
+    func_80105F54_filesel(0x23);
+    func_80105D70_filesel(0x24, 0x23);
+    func_80106134_filesel(0x24, 5);
+    func_80105FBC_filesel(0x24, x, y + 5);
+    v = D_801142DC_filesel[arg0].summary[1].turn / 10;
+    func_80106168_filesel(0x24, v, 0);
+    func_80105F54_filesel(0x24);
+    func_80105D70_filesel(0x25, 0x23);
+    func_80106134_filesel(0x25, 5);
+    func_80105FBC_filesel(0x25, x + 32, y + 5);
+    v = D_801142DC_filesel[arg0].summary[1].total % 10;
+    func_80106168_filesel(0x25, v, 0);
+    func_80105F54_filesel(0x25);
+    func_80105D70_filesel(0x26, 0x23);
+    func_80106134_filesel(0x26, 5);
+    func_80105FBC_filesel(0x26, x + 24, y + 5);
+    v = D_801142DC_filesel[arg0].summary[1].total / 10;
+    func_80106168_filesel(0x26, v, 0);
+    func_80105F54_filesel(0x26);
+    func_80105E48_filesel(0x27, 0x1F0028);
+    func_80105FBC_filesel(0x27, x + 16, y + 5);
+    func_8000BEAC_main(func_80105CC4_filesel(0x27), 0, 0xFF, 0);
+    func_80106134_filesel(0x27, 5);
+    func_80105F54_filesel(0x27);
+    if (_CheckFlag(0x17) == 0) {
+        func_80105E48_filesel(0x2A, 0x1F0009);
+        func_80106134_filesel(0x2A, 5);
+        func_80105FBC_filesel(0x2A, x, y + 42);
+    } else {
+        func_80105E48_filesel(0x2A, 0x1F0006);
+        func_80106134_filesel(0x2A, 5);
+        func_80105FBC_filesel(0x2A, x - 16, y + 48);
+    }
+    func_80105F54_filesel(0x2A);
+    func_80105E48_filesel(0x2B, 0x1F0007);
+    func_80106134_filesel(0x2B, 5);
+    func_80105FBC_filesel(0x2B, x + 8, y + 48);
+    v = D_801142DC_filesel[arg0].summary[0].turn % 10;
+    func_80106168_filesel(0x2B, v, 0);
+    func_80105F54_filesel(0x2B);
+    func_80105D70_filesel(0x2C, 0x2B);
+    func_80106134_filesel(0x2C, 5);
+    func_80105FBC_filesel(0x2C, x, y + 48);
+    v = D_801142DC_filesel[arg0].summary[0].turn / 10;
+    func_80106168_filesel(0x2C, v, 0);
+    func_80105F54_filesel(0x2C);
+    func_80105D70_filesel(0x2D, 0x2B);
+    func_80106134_filesel(0x2D, 5);
+    func_80105FBC_filesel(0x2D, x + 32, y + 48);
+    v = D_801142DC_filesel[arg0].summary[0].total % 10;
+    func_80106168_filesel(0x2D, v, 0);
+    func_80105F54_filesel(0x2D);
+    func_80105D70_filesel(0x2E, 0x2B);
+    func_80106134_filesel(0x2E, 5);
+    func_80105FBC_filesel(0x2E, x + 24, y + 48);
+    v = D_801142DC_filesel[arg0].summary[0].total / 10;
+    func_80106168_filesel(0x2E, v, 0);
+    func_80105F54_filesel(0x2E);
+    if (D_801142DC_filesel[arg0].summary[0].total != 20) {
+        func_80105E48_filesel(0x2F, 0x1F0027);
+        func_80105FBC_filesel(0x2F, x, y + 44);
+    } else {
+        func_80105E48_filesel(0x2F, 0x1F0028);
+        func_80105FBC_filesel(0x2F, x + 16, y + 48);
+    }
+    func_8000BEAC_main(func_80105CC4_filesel(0x2F), 0, 0xFF, 0);
+    func_80106134_filesel(0x2F, 5);
+    func_80105F54_filesel(0x2F);
+}
 
 void func_8010DD54_filesel(void) {
     func_80105EC0_filesel(0x14);
