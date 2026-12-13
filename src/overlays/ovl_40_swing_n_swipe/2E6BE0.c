@@ -10,13 +10,30 @@ s32 func_8000B13C_main(void);
 
 void func_80106704_swing_n_swipe(void);
 
+void func_80105CDC_swing_n_swipe(void);
+void func_8010B840_swing_n_swipe(s32, s32, s32, s32, s32);
+void func_80106764_swing_n_swipe(omObjData *);
+void func_80107CEC_swing_n_swipe(omObjData *);
+void func_8010A0E4_swing_n_swipe(omObjData *);
+void func_8010B100_swing_n_swipe(omObjData *);
+void func_80105EE0_swing_n_swipe(omObjData *);
+extern omObjData *D_8010C140_swing_n_swipe;
+
 void func_801059A0_swing_n_swipe(void) {
     func_801059BC_swing_n_swipe();
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801059BC_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80105C08_swing_n_swipe);
+void func_80105C08_swing_n_swipe(omObjData *obj) {
+    func_80105CDC_swing_n_swipe();
+    func_8010B840_swing_n_swipe(0x610000, 0x4000, 10, 160, 120);
+    D_8010C140_swing_n_swipe = omAddObj(10, 20, 20, -1, func_80106764_swing_n_swipe);
+    omAddObj(20, 20, 20, -1, func_80107CEC_swing_n_swipe);
+    omAddObj(30, 20, 20, -1, func_8010A0E4_swing_n_swipe);
+    omAddObj(40, 20, 20, -1, func_8010B100_swing_n_swipe);
+    obj->func = func_80105EE0_swing_n_swipe;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80105CDC_swing_n_swipe);
 
