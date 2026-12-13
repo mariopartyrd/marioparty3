@@ -350,7 +350,16 @@ void opMotionCreate(s32 index, s32 dataNum, s32 motion) {
     DataClose(data);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opModelKill);
+void opModelKill(s32 index) {
+    if (D_80115630_opening[index].unk_00 != -1) {
+        func_8001ACDC_main(D_80115630_opening[index].unk_00);
+        D_80115630_opening[index].unk_00 = -1;
+    }
+    if (D_80115630_opening[index].unk_02 != -1) {
+        func_8002D4B8_main(D_80115630_opening[index].unk_02);
+        D_80115630_opening[index].unk_02 = -1;
+    }
+}
 
 void opModelKillAll(void) {
     s32 i;
