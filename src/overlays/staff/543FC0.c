@@ -1288,7 +1288,54 @@ void func_8010CD74_staff(UnkStaff_1 *actors) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010CFD4_staff);
+typedef struct StaffStatueDef {
+    /* 0x00 */ s32 file;
+    /* 0x04 */ s32 motFile;
+    /* 0x08 */ s32 animFile;
+    /* 0x0C */ char *animName;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec rot;
+} StaffStatueDef;
+extern StaffStatueDef D_80111094_staff[];
+
+void func_8010CFD4_staff(UnkStaff *arg0) {
+    StaffStatueDef *def = D_80111094_staff;
+    UnkStaff *work = arg0;
+    void *data;
+    s16 shadow = -1;
+    s16 model;
+    s16 temp;
+    s32 i;
+
+    for (i = 0; i < 8; i++, work++, def++) {
+        work->unk_18 = model = Hu3DModelCreate(DataReadTemp(def->file), 0x2A9);
+        data = DataReadTemp(def->animFile);
+        work->unk_1C = HmfAnimCreate(HmfModelData[model].hmf, data, 0, def->animName);
+        HuMemMemoryFreePerm(data);
+        func_8001C448_main(model);
+        func_8001C514_main(model);
+        work->unk_1A = Hu3DModelCreate(DataReadTemp(def->motFile), 0x1D);
+        func_8001C5B4_main(model, work->unk_1A);
+        func_8001C814_main(model, -1, 2);
+        Hu3DModelScaleSet(model, 1.0f, 1.0f, 1.0f);
+        work->pos = def->pos;
+        Hu3DModelPosSet(model, work->pos.x, work->pos.y, work->pos.z);
+        work->rot = def->rot;
+        Hu3DModelRotSet(model, def->rot.x, def->rot.y, def->rot.z);
+        work->unk_1E = -1;
+        if (i != 0) {
+            if (shadow < 0) {
+                shadow = Hu3DModelCreate(DataReadTemp(9), 0x299);
+                temp = shadow;
+            } else {
+                temp = Hu3DModelLink(shadow);
+            }
+            work->unk_1E = temp;
+            Hu3DModelPosSet(temp, work->pos.x, 0.0f, work->pos.z);
+            Hu3DModelScaleSet(temp, 1.2f, 1.2f, 1.2f);
+        }
+    }
+}
 
 void func_8010D1E8_staff(void) {
     s16 sp10[3][2];
