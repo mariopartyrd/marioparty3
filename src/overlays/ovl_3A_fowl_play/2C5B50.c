@@ -296,7 +296,148 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", D_8010ED88_f
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", D_8010ED90_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80107A4C_fowl_play);
+typedef struct FowlSetupIdx {
+    u8 v[8];
+} FowlSetupIdx;
+
+typedef struct FowlSetupMot {
+    s32 v[3][8];
+} FowlSetupMot;
+
+typedef struct FowlSetupEnt {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ char unk0C[0x10];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ u8 unk20;
+    /* 0x21 */ u8 unk21;
+    /* 0x22 */ s8 unk22;
+    /* 0x23 */ u8 unk23;
+    /* 0x24 */ u8 unk24;
+    /* 0x25 */ u8 unk25;
+    /* 0x26 */ u8 unk26;
+} FowlSetupEnt;
+
+typedef struct FowlSetupWork {
+    /* 0x000 */ char unk000[0x24];
+    /* 0x024 */ omObjData *unk24;
+    /* 0x028 */ char unk028[0x14];
+    /* 0x03C */ f32 unk3C;
+    /* 0x040 */ char unk040[8];
+    /* 0x048 */ f32 unk48;
+    /* 0x04C */ char unk04C[4];
+    /* 0x050 */ u16 unk50;
+    /* 0x052 */ char unk052[0x9A];
+    /* 0x0EC */ s32 unkEC;
+    /* 0x0F0 */ char unk0F0[0x68];
+    /* 0x158 */ FowlSetupEnt *unk158;
+} FowlSetupWork;
+
+extern s32 D_800A178C_main[][6];
+extern u8 D_8010E87C_fowl_play;
+extern Vec D_8010E884_fowl_play[];
+extern f32 D_8010E8B4_fowl_play[];
+extern FowlSetupIdx D_8010ED88_fowl_play;
+extern FowlSetupMot D_8010ED90_fowl_play;
+extern omObjData *D_8010F294_fowl_play[];
+void func_80108298_fowl_play(omObjData *);
+void func_800E149C_minigame(omObjData *, s32, s32);
+
+void func_80107A4C_fowl_play(omObjData *obj) {
+    FowlSetupIdx idx = D_8010ED88_fowl_play;
+    FowlSetupMot mot = D_8010ED90_fowl_play;
+    FowlSetupWork *data;
+    FowlSetupEnt *e;
+    s32 i;
+    u8 player;
+    s8 chr;
+    u32 m0;
+    u32 m1;
+
+    for (i = 0; i < 4; i++) {
+        player = i;
+        if (D_8010E87C_fowl_play == GwPlayer[i].group) {
+            break;
+        }
+    }
+    player = i;
+    chr = GwPlayer[player].chr;
+    m0 = D_800A178C_main[chr][0];
+    m1 = D_800A178C_main[chr][1];
+    func_800E1BA8_minigame(obj, m0, m1, player, 0x2D9, 0x2D9);
+    data = obj->data;
+    data->unk50 &= ~1;
+    data->unkEC = 0;
+    obj->trans.x = D_8010E884_fowl_play[D_8010E87C_fowl_play].x;
+    obj->trans.y = D_8010E884_fowl_play[D_8010E87C_fowl_play].y;
+    obj->trans.z = D_8010E884_fowl_play[D_8010E87C_fowl_play].z;
+    data->unk3C = D_8010E8B4_fowl_play[D_8010E87C_fowl_play];
+    switch (m0 >> 16) {
+        case 6:
+            data->unk48 *= 1.25f;
+            break;
+        case 4:
+            data->unk48 *= 1.1f;
+            break;
+        case 5:
+            data->unk48 *= 1.2f;
+            break;
+    }
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    obj->trans.x = D_8010E884_fowl_play[D_8010E87C_fowl_play].x;
+    obj->trans.y = D_8010E884_fowl_play[D_8010E87C_fowl_play].y;
+    obj->trans.z = D_8010E884_fowl_play[D_8010E87C_fowl_play].z;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    data->unk158 = HuMemAllocTag(0x4C, 0x7918);
+    memset(data->unk158, 0, 0x4C);
+    e = data->unk158;
+    e->unk20 = player;
+    e->unk21 = D_8010E87C_fowl_play;
+    e->unk22 = chr;
+    e->unk25 = GwPlayer[player].stat & 1;
+    e->unk23 = GwPlayer[player].cpu_difficulty;
+    e->unk1C = m0 | 0x9A;
+    e->unk24 = 0;
+    e->x = obj->trans.x;
+    e->y = obj->trans.y;
+    e->z = obj->trans.z;
+    e->unk26 = 0;
+    ((FowlSetupWork *)D_8010F294_fowl_play[D_8010E87C_fowl_play]->data)->unk24 = obj;
+    func_800E149C_minigame(obj, 0, 2);
+    data->unk50 |= 0x8200;
+    obj->func = func_80108298_fowl_play;
+    func_8001C8A8_main(obj->model[0], 3);
+    func_8001C8A8_main(obj->model[1], 3);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 0x11, func_80017BB8_main(chr, 0xE), 0, 0);
+    func_800E5A00_minigame(obj, 0x20, func_80017BB8_main(chr, 0x22), 0, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5A00_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0x13);
+    func_800E5A00_minigame(obj, 5, func_80017BB8_main(chr, 0x99), 0, 0);
+    func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(chr, 0x96), 1, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x9A), 1, 0x3C);
+    switch (m0 >> 16) {
+        case 3:
+        case 4:
+        case 5:
+            func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x39), 1, 0x3C);
+            break;
+        case 2:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x3A), 1, 0x3C);
+            break;
+    }
+    func_800E5690_minigame(obj, 0);
+    D_8010E87C_fowl_play++;
+}
 
 typedef struct FowlPlayInitMot {
     /* 0x00 */ s16 unk0;
