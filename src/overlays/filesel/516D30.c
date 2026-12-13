@@ -12,7 +12,7 @@ void func_80112184_filesel(u32);
 void func_8000BEAC_main(u16, s32, s32, s32);
 
 extern s32 D_80114470_filesel;
-void func_80112508_filesel(s32, u8 *);
+s32 func_80112508_filesel(s32, u8 *);
 void func_8010B554_filesel(u8 *src);
 void func_8010B598_filesel(void *dst);
 s32 func_8010C9B4_filesel(s32);
@@ -3962,7 +3962,20 @@ s32 func_80112494_filesel(s32 arg0, u8 *arg1) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80112508_filesel);
+s32 func_80112508_filesel(s32 file, u8 *out) {
+    s32 i;
+
+    for (i = 0; i < 10; i += 2) {
+        if ((u16)(D_801142DC_filesel[file].unk_01[i] << 8 | D_801142DC_filesel[file].unk_01[i + 1]) == 0) {
+            break;
+        }
+        out[i] = D_801142DC_filesel[file].unk_01[i];
+        out[i + 1] = D_801142DC_filesel[file].unk_01[i + 1];
+    }
+    out[i] = 0;
+    out[i + 1] = 0;
+    return i;
+}
 
 extern s8 D_800D09A9_main;
 
