@@ -981,7 +981,20 @@ s16 func_80114C80_mgmode(void) {
     return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114EBC_mgmode);
+void func_80114EBC_mgmode(void) {
+    s16 i;
+    s16 a;
+
+    for (i = 0; i < 10; i++) {
+        a = (1.0f - i / 10.0f) * 255.0f;
+        func_8000BBFC_main(D_801194C4_mgmode, a);
+        func_801160A0_mgmode(a);
+        HuPrcVSleep();
+    }
+    func_80116024_mgmode();
+    func_80116D4C_mgmode();
+    D_801194C4_mgmode = -1;
+}
 
 extern s16 D_8011B8B8_mgmode[];
 extern s16 D_8011B794_mgmode;
