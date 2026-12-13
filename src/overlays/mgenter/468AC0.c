@@ -278,7 +278,69 @@ void func_80108560_mgenter(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     D_80109B20_mgenter = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80108590_mgenter);
+extern s16 D_80109B22_mgenter;
+
+void func_80108590_mgenter(void) {
+    s8 cur = 0;
+    s16 active = 0;
+    u16 spr1;
+    u16 spr2;
+    s16 alpha;
+    s16 prev;
+    s16 delta;
+    s16 id1;
+    s16 id2;
+
+    D_80109B22_mgenter = 0;
+    D_80109B20_mgenter = 0;
+    id1 = func_8000B838_main(0x140012);
+    id2 = func_8000B838_main(0x140013);
+    spr1 = InitEspriteSlot(id1, 0, 1);
+    spr2 = InitEspriteSlot(id2, 0, 1);
+    func_8000BCC8_main(spr1, 0x4800);
+    func_8000BCC8_main(spr2, 0x4800);
+    func_8000BBD4_main(spr1, 160, 120);
+    func_8000BBD4_main(spr2, 160, 120);
+    func_8000BB94_main(spr1);
+    func_8000BB94_main(spr2);
+    alpha = 0;
+    delta = 0;
+    while (1) {
+        HuPrcVSleep();
+        if (cur != D_80109B22_mgenter) {
+            cur = D_80109B22_mgenter;
+            active = 1;
+            delta = (D_80109B22_mgenter != 0) ? 63 : -63;
+        }
+        if (active) {
+            prev = alpha;
+            alpha += delta;
+            if (alpha >= 255) {
+                active = 0;
+                alpha = 255;
+            } else if (alpha <= 0) {
+                active = 0;
+                alpha = 0;
+            }
+            if (alpha != 0) {
+                if (prev == 0) {
+                    func_8000BB54_main(spr1);
+                    func_8000BB54_main(spr2);
+                }
+                func_8000BBFC_main(spr1, alpha);
+                func_8000BBFC_main(spr2, alpha);
+            } else {
+                func_8000BB94_main(spr1);
+                func_8000BB94_main(spr2);
+            }
+        }
+        if (D_80109B20_mgenter != 0) {
+            func_8000BBD4_main(spr1, D_80109B34_mgenter, D_80109B38_mgenter);
+            func_8000BBD4_main(spr2, D_80109B36_mgenter, D_80109B3A_mgenter);
+            D_80109B20_mgenter = 0;
+        }
+    }
+}
 
 extern s16 D_80109B2A_mgenter;
 
