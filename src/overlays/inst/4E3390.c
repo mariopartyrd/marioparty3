@@ -12,7 +12,7 @@ extern InstWindowInfo D_8010DCA8_inst;
 extern s8 D_8010D408_inst;
 extern s32 D_8010D440_inst;
 extern void (*D_8010DC94_inst)(void);
-void func_8010AC30_inst(void);
+void func_8010AC30_inst(omObjData *obj);
 typedef struct InstSpriteTable {
     /* 0x00 */ s16 index;
     /* 0x02 */ char unk02[0x16];
@@ -35,11 +35,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010A750_inst);
 
 void func_8010AC04_inst(void) {
     if (D_8010D550_inst == 1) {
-        D_8010DC94_inst = func_8010AC30_inst;
+        D_8010DC94_inst = (void *)func_8010AC30_inst;
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010AC30_inst);
+typedef struct InstModelGroup {
+    /* 0x00 */ s16 *a;
+    /* 0x04 */ s16 *b;
+} InstModelGroup;
+
+extern s8 D_8010D40A_inst;
+extern InstModelGroup D_8010D4C0_inst[];
+void func_8010AD78_inst(omObjData *obj);
+
+void func_8010AC30_inst(omObjData *obj) {
+    s16 *count;
+    s32 i;
+
+    count = D_8010D4C0_inst[D_8010D40A_inst].a;
+    for (i = 0; i < *count; i++) {
+        func_8001C258_main(obj->model[i + 5], 4, 0);
+        func_8001C6A8_main(obj->model[i + 5], 0);
+        func_8001C814_main(obj->model[i + 5], 1, 0);
+    }
+    count = D_8010D4C0_inst[D_8010D40A_inst].b;
+    for (i = 0; i < *count; i++) {
+        func_8001C258_main(obj->model[i + 15], 4, 0);
+        func_8001C6A8_main(obj->model[i + 15], 0);
+        func_8001C814_main(obj->model[i + 15], 1, 0);
+    }
+    D_8010DC94_inst = (void *)func_8010AD78_inst;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010AD78_inst);
 
