@@ -3835,7 +3835,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111A08_filesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111B14_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111C30_filesel);
+void func_801122B0_filesel(s32);
+extern s8 D_800D09A9_main;
+
+void func_80111C30_filesel(void) {
+    u32 i;
+
+    *(s32 *)D_801142DC_filesel[2].unk_80 = 0;
+    for (i = 0; (s32)i < 3; i++) {
+        SLCurBoxNoSet(i);
+        func_80050800_main();
+        if (GwCommon.unk_00 == 0x91 && (u8)D_800D09A9_main == i) {
+            *(s32 *)D_801142DC_filesel[2].unk_80 = i;
+        }
+        func_801122B0_filesel(i);
+        func_80112184_filesel(i);
+    }
+}
 
 void func_80111CBC_filesel(s32 arg0) {
     u8 a;
