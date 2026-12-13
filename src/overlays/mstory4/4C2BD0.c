@@ -1,4 +1,6 @@
 #include "common.h"
+extern s32 D_801122B4_mstory4;
+
 extern s32 D_80112008_mstory4[];
 
 extern Vec D_80111F1C_mstory4;
@@ -3021,7 +3023,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80111430_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80111740_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801118F8_mstory4);
+void func_801118F8_mstory4(s32 arg0, s32 arg1) {
+    if (D_801122AC_mstory4[arg0].active == 0) {
+        D_801122AC_mstory4[arg0].active = 1;
+        *(s32 *)D_801122AC_mstory4[arg0].unk04 = arg1;
+        if (arg0 == 0) {
+            D_801122B4_mstory4 = CharFXPlay(arg1, GwStory.unk1);
+        }
+    }
+}
 
 void func_8011196C_mstory4(s32 index) {
     if (D_801122AC_mstory4[index].active == 1) {
