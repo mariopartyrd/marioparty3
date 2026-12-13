@@ -70,7 +70,7 @@ void func_8010B998_msetup();
 s32 func_8010D684_msetup(s16, s16 *);
 void func_8010DDD8_msetup(void *);
 omObjData *func_8010DE38_msetup(s32, s32, s32);
-void func_8010E4BC_msetup(Array2D *, s32, s32);
+void func_8010E4BC_msetup(Array2D *, s32, f32);
 void func_8010E4D8_msetup(s16 (*)[18], s32);
 void func_8010E8C8_msetup(Array2D *, s32, s32, f32, f32, f32, f32, s32);
 void func_8010F320_msetup(Process *, s32, s16, s16);
@@ -386,11 +386,51 @@ omObjData *func_8010E21C_msetup(void) {
     return obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010E32C_msetup);
+typedef struct MsetupRing {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ s16 mdl;
+    /* 0x1A */ char unk1A[6];
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ char unk22[2];
+} MsetupRing; // sizeof 0x24
+extern Vec D_80119B20_msetup;
 
-void func_8010E32C_msetup(Array2D *, s32, s32, s32);
+void func_8010E32C_msetup(void *arg, s32 n, f32 rotY, s32 link) {
+    MsetupRing *r;
+    Vec *rot;
+    s16 base;
+    u16 mdl;
+    s32 i;
 
-void func_8010E4BC_msetup(Array2D *arg0, s32 arg1, s32 arg2) {
+    base = -1;
+    for (i = 0; i < n; i++) {
+        if (base < 0 || link == 0) {
+            mdl = base = func_8000B108_main(0x140003, 0x2A9);
+        } else {
+            mdl = Hu3DModelLink(base);
+        }
+        ((MsetupRing *)arg)[i].mdl = mdl;
+        ((MsetupRing *)arg)[i].unk20 = 0;
+        r = &((MsetupRing *)arg)[i];
+        rot = &r->rot;
+        r->rot.x = r->rot.z = 0.0f;
+        if (i != 0) {
+            r->rot.y = rotY + 180.0f;
+        } else {
+            rot->y = rotY;
+        }
+        Hu3DModelRotSet(mdl, rot->x, rot->y, rot->z);
+        r->pos = D_80119B20_msetup;
+        Hu3DModelPosSet(mdl, r->pos.x, r->pos.y, r->pos.z);
+        Hu3DModelScaleSet(mdl, 0.1f, 0.1f, 0.1f);
+        HuPrcVSleep();
+    }
+}
+
+void func_8010E32C_msetup(void *, s32, f32, s32);
+
+void func_8010E4BC_msetup(Array2D *arg0, s32 arg1, f32 arg2) {
     func_8010E32C_msetup(arg0, arg1, arg2, 1);
 }
 
