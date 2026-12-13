@@ -278,7 +278,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010932C_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109468_spotlight_swim);
+void func_80109468_spotlight_swim(omObjData *obj, f32 x, f32 y) {
+    if (x + 3.0f < obj->trans.x) {
+        D_800CBB6E_main[obj->work[3]] = -10;
+    }
+    if (obj->trans.x < x - 3.0f) {
+        D_800CBB6E_main[obj->work[3]] = 10;
+    }
+    if (y + 3.0f < obj->trans.y) {
+        D_800D20A1_main[obj->work[3]] = 10;
+    }
+    if (obj->trans.y < y - 3.0f) {
+        D_800D20A1_main[obj->work[3]] = -10;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109558_spotlight_swim);
 
