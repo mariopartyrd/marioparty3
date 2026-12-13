@@ -52,6 +52,12 @@ typedef struct FridgedBobWork {
 
 extern f32 D_8010DA00_fridged_bridges[][2];
 
+typedef struct FridgeData {
+    s16 unk0;
+    s16 player;
+    u16 state;
+} FridgeData;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 void func_80105F00_fridged_bridges(omObjData *obj) {
@@ -152,7 +158,27 @@ void func_801084E0_fridged_bridges(omObjData *obj) {
     Hu3DModelRotSet(D_8010DA70_fridged_bridges->model[player * 5], obj->rot.x, obj->rot.y, obj->rot.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108648_fridged_bridges);
+void func_80108648_fridged_bridges(omObjData *obj) {
+    FridgeData *data = obj->data;
+    s16 motion;
+
+    if (GwPlayer[data->player].chr == 5) {
+        switch (data->state) {
+            case 0:
+                motion = obj->motion[0];
+                break;
+            case 1:
+                motion = obj->motion[1];
+                break;
+            case 2:
+                motion = obj->motion[2];
+                break;
+        }
+        func_8001C5B4_main(obj->model[0], motion);
+    } else {
+        HmfModelData[obj->model[0]].unk06 = 0xFF;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108720_fridged_bridges);
 
