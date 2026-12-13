@@ -81,6 +81,9 @@ typedef struct BowLoonPop {
 } BowLoonPop;
 extern omObjData *D_80109B5C_bobbing_bow_loons;
 
+void func_80107368_bobbing_bow_loons(omObjData *);
+extern omObjData *D_80109B34_bobbing_bow_loons;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -172,7 +175,19 @@ void func_80107130_bobbing_bow_loons(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107174_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_8010728C_bobbing_bow_loons);
+void func_8010728C_bobbing_bow_loons(void) {
+    omObjData *obj;
+    s32 i;
+
+    obj = omAddObj(80, 7, 0, -1, func_80107368_bobbing_bow_loons);
+    obj->data = HuMemAllocTag(0x54, 0x7918);
+    D_80109B34_bobbing_bow_loons = obj;
+    obj->model[0] = func_8000B108_main(0x5E0006, 0x4B9);
+    for (i = 1; i < 7; i++) {
+        obj->model[i] = Hu3DModelLink(obj->model[0]);
+    }
+    HmfModelData[obj->model[5]].scale.y = 1.2f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107368_bobbing_bow_loons);
 
