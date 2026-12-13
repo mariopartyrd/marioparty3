@@ -379,7 +379,70 @@ void func_80105EB8_option(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80105F08_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80105FF8_option);
+typedef struct OptionUpCam {
+    char unk00[8];
+    Vec pos;
+    Vec at;
+} OptionUpCam;
+
+extern s16 D_80114724_option;
+#define OQ_ROT_X(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) + (vy) * ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) + (vz) * ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)))
+#define OQ_ROT_Y(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (y) * (1.0f - cosdf(a)) + (z) * sindf(a)) + (vy) * ((y) * (y) + (1.0f - (y) * (y)) * cosdf(a)) + (vz) * ((y) * (z) * (1.0f - cosdf(a)) - (x) * sindf(a)))
+#define OQ_ROT_Z(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (z) * (1.0f - cosdf(a)) - (y) * sindf(a)) + (vy) * ((y) * (z) * (1.0f - cosdf(a)) + (x) * sindf(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * cosdf(a)))
+
+s32 func_80105FF8_option(Vec *pos, Vec *at, Vec *up) {
+    HmfData *hmf;
+    OptionUpCam *cam;
+    s16 *flag;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+    f32 cx;
+    f32 cy;
+    f32 cz;
+    f32 a;
+
+    flag = &D_80114724_option;
+    if (*flag == -1) {
+        HuVecCopy3F(pos, (Vec *)((u8 *)flag - 0x30));
+        HuVecCopy3F(at, (Vec *)((u8 *)flag - 0x24));
+        HuVecCopy3F(up, (Vec *)((u8 *)flag - 0x18));
+        return 0;
+    }
+    hmf = HmfModelData[gCameraList->unk4].hmf;
+    if (hmf == NULL || *(OptionUpCam **)((u8 *)hmf + 0xBC) == NULL) {
+        while (TRUE) {
+            HuPrcVSleep();
+        }
+    }
+    cam = *(OptionUpCam **)((u8 *)hmf + 0xBC);
+    pos->x = cam->pos.x;
+    pos->y = cam->pos.y;
+    pos->z = cam->pos.z;
+    at->x = cam->at.x;
+    at->y = cam->at.y;
+    at->z = cam->at.z;
+    a = -90.0f;
+    dx = at->x - pos->x;
+    dy = at->y - pos->y;
+    dz = at->z - pos->z;
+    len = dx * dx + dy * dy;
+    len = HuSqrtf(len + dz * dz);
+    dx /= len;
+    dy /= len;
+    dz /= len;
+    cx = dy * dz - dz * (dy + 1.0f);
+    cy = dz * dx - dx * dz;
+    cz = dx * (dy + 1.0f) - dy * dx;
+    up->x = OQ_ROT_X(dx, dy, dz, a, cx, cy, cz);
+    up->y = OQ_ROT_Y(dx, dy, dz, a, cx, cy, cz);
+    up->z = OQ_ROT_Z(dx, dy, dz, a, cx, cy, cz);
+    return 1;
+}
 
 #define OP_ROT_X(x, y, z, a, vx, vy, vz) \
     ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) + (vy) * ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) + (vz) * ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)))
