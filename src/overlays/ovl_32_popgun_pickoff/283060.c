@@ -444,7 +444,138 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010C
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010CB10_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80107B20_popgun_pickoff);
+typedef struct PopColTbl {
+    s16 v[8][3];
+} PopColTbl;
+
+typedef struct PopIdx8 {
+    u8 v[8];
+} PopIdx8;
+
+typedef struct PopMot3 {
+    s32 v[3][8];
+} PopMot3;
+
+typedef struct PopSetupEnt {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ char unk0C[8];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ char unk22[2];
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ u8 unk28;
+    /* 0x29 */ u8 unk29;
+    /* 0x2A */ u8 unk2A;
+    /* 0x2B */ u8 unk2B;
+    /* 0x2C */ u8 unk2C;
+    /* 0x2D */ u8 unk2D;
+    /* 0x2E */ u8 unk2E;
+    /* 0x2F */ u8 unk2F;
+    /* 0x30 */ u8 unk30;
+    /* 0x31 */ u8 unk31;
+    /* 0x32 */ u8 unk32;
+    /* 0x33 */ u8 unk33;
+} PopSetupEnt;
+
+typedef struct PopSetupWork {
+    /* 0x000 */ char unk000[0x3C];
+    /* 0x03C */ f32 unk3C;
+    /* 0x040 */ char unk040[0x6C];
+    /* 0x0AC */ f32 unkAC;
+    /* 0x0B0 */ char unk0B0[0xA8];
+    /* 0x158 */ PopSetupEnt *unk158;
+} PopSetupWork;
+
+extern s32 D_800A178C_main[][6];
+extern u8 D_8010C5B0_popgun_pickoff;
+extern s16 D_8010C5B8_popgun_pickoff[][3];
+extern f32 D_8010C5D0_popgun_pickoff[];
+extern PopColTbl D_8010CA78_popgun_pickoff;
+extern PopIdx8 D_8010CAA8_popgun_pickoff;
+extern PopMot3 D_8010CAB0_popgun_pickoff;
+extern char D_8010CB10_popgun_pickoff[];
+void func_801080DC_popgun_pickoff(omObjData *obj, u32 dataNum, u32 dataNum2, u16 player, u16 attr);
+void func_80108398_popgun_pickoff(omObjData *);
+s16 func_80109150_popgun_pickoff(s16 sprite, s16 count);
+void func_8001EF6C_main(s16, s16, char *);
+
+void func_80107B20_popgun_pickoff(omObjData *obj) {
+    PopColTbl col = D_8010CA78_popgun_pickoff;
+    PopIdx8 idx = D_8010CAA8_popgun_pickoff;
+    PopMot3 mot = D_8010CAB0_popgun_pickoff;
+    PopSetupWork *data;
+    PopSetupEnt *e;
+    s32 i;
+    u8 player;
+    s8 chr;
+    u32 m0;
+    u32 m2;
+
+    for (i = 0; i < 4; i++) {
+        if (D_8010C5B0_popgun_pickoff == GwPlayer[i].group) {
+            break;
+        }
+    }
+    player = i;
+    chr = GwPlayer[player].chr;
+    m0 = D_800A178C_main[chr][0];
+    m2 = D_800A178C_main[chr][2];
+    func_800E19F0_minigame(1);
+    func_801080DC_popgun_pickoff(obj, m0, m2, player, 0x2C9);
+    data = obj->data;
+    obj->trans.x = D_8010C5B8_popgun_pickoff[D_8010C5B0_popgun_pickoff][0];
+    obj->trans.y = D_8010C5B8_popgun_pickoff[D_8010C5B0_popgun_pickoff][1];
+    obj->trans.z = D_8010C5B8_popgun_pickoff[D_8010C5B0_popgun_pickoff][2];
+    obj->rot.y = D_8010C5D0_popgun_pickoff[D_8010C5B0_popgun_pickoff];
+    data->unk3C = obj->rot.y + 180.0;
+    obj->scale.x = obj->scale.y = obj->scale.z = data->unkAC;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y - 5.0, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    e = data->unk158;
+    e->unk28 = i;
+    e->unk29 = chr;
+    e->unk2A = D_8010C5B0_popgun_pickoff;
+    e->unk18 = e->unk14 = data->unk3C;
+    e->unk2D = GwPlayer[player].stat & 1;
+    e->unk2E = 0;
+    e->unk2B = GwPlayer[player].cpu_difficulty;
+    e->unk24 = m0 | 0x2F;
+    e->unk2C = 0;
+    e->unk1C = 11.0f;
+    e->x = obj->trans.x;
+    e->y = obj->trans.y;
+    e->z = obj->trans.z;
+    e->unk20 = 0;
+    e->unk2F = func_80109150_popgun_pickoff(D_8010CBD4_popgun_pickoff[0], 1);
+    HuSprAttrSet(e->unk2F, 0, 0x9008);
+    func_80055484_main(e->unk2F, 0, col.v[chr][0], col.v[chr][1], col.v[chr][2], 0x100);
+    e->unk33 = func_80017790_main(obj->model[0], 2, idx.v[chr], m0 | mot.v[2][chr]);
+    e->unk31 = func_80017AD8_main(m0 | mot.v[0][chr]);
+    e->unk32 = func_80017AD8_main(m0 | mot.v[1][chr]);
+    func_8001C514_main(obj->model[0]);
+    if (D_8010C5B0_popgun_pickoff == 0) {
+        obj->model[2] = func_8000B108_main(0x530008, 0x2C9);
+    } else {
+        obj->model[2] = func_8000B108_main(0x530008, 0x2C9);
+        func_800552DC_main(e->unk2F, 0, 45.0f);
+    }
+    func_8001EF6C_main(obj->model[2], obj->model[0], D_8010CB10_popgun_pickoff);
+    func_8001C258_main(obj->model[2], 0x4000, 0x4000);
+    obj->func = func_80108398_popgun_pickoff;
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0x4B), 1, 0);
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, 0x4C), 2, 0);
+    func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(chr, 0x4D), 0, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 2, 0x78);
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x36), 2, 0x78);
+    func_800E5690_minigame(obj, 0);
+    D_8010C5B0_popgun_pickoff++;
+}
 
 typedef struct PopgunPickoffInitMot {
     /* 0x00 */ s16 unk0;
