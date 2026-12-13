@@ -1351,7 +1351,34 @@ void func_801096E4_option(s32 arg0) {
     func_80112028_option(arg0, D_80114778_option.unk00, D_80114778_option.unk04);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109730_option);
+void func_80109730_option(Vec *eye, Vec *at, Vec *up, f32 fov, Vec *p, f32 *sx, f32 *sy) {
+    f32 m[4][4];
+    f32 a;
+    f32 b;
+    f32 dz;
+    f32 s;
+    f32 cx;
+    f32 cy;
+    f32 cz;
+
+    guLookAtF(m, eye->x, eye->y, eye->z, at->x, at->y, at->z, up->x, up->y, up->z);
+    a = p->x;
+    b = p->y;
+    dz = p->z;
+    a -= eye->x;
+    b -= eye->y;
+    dz -= eye->z;
+    cx = a * m[0][0] + b * m[1][0] + dz * m[2][0];
+    cy = a * m[0][1] + b * m[1][1] + dz * m[2][1];
+    cz = a * m[0][2] + b * m[1][2] + dz * m[2][2];
+    fov = fov / 2.0f;
+    b = sindf(fov);
+    a = b / cosdf(fov) * cz * 1.3333334f;
+    s = sindf(fov);
+    b = s / cosdf(fov) * cz;
+    *sx = cx * (160.0f / -a) + 160.0f;
+    *sy = cy * (120.0f / b) + 120.0f;
+}
 
 void func_80109730_option(Vec *, Vec *, Vec *, f32, Vec *, f32 *, f32 *);
 
