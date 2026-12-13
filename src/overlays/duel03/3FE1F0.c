@@ -230,6 +230,12 @@ void func_80116000_duel03(s32);
 extern u8 D_80117A74_duel03[];
 extern u8 D_80117914_duel03[];
 
+typedef struct Duel03Tbl4 {
+    s32 v[4];
+} Duel03Tbl4;
+extern Duel03Tbl4 D_80117BF0_duel03;
+extern s16 D_80117470_duel03[];
+
 void func_801059D0_duel03(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -744,7 +750,18 @@ void func_8010E908_duel03(void) {
     func_8001C92C_main(D_801180F0_duel03->omObj1->model[0], 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010E958_duel03);
+void func_8010E958_duel03(s16 index) {
+    Duel03Tbl4 ids = D_80117BF0_duel03;
+    s32 *slot;
+    Object *obj;
+    if ((*(&D_801180F8_duel03[index])) == 0) {
+        obj = func_800D8010_name_81((u8)ids.v[index], 0);
+        func_800D8944_name_81(obj);
+        *(&D_801180F8_duel03[index]) = (s32)obj;
+        obj->flags |= 2;
+        HuVecCopy3F(&obj->coords, &MBDMasuGet(D_80117470_duel03[index])->coords);
+    }
+}
 
 void func_8010EA1C_duel03(void) {
     s32 i;
