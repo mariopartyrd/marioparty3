@@ -95,7 +95,38 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_8010634
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106584_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801067CC_all_fired_up);
+typedef struct AllFiredUpFlame {
+    /* 0x00 */ s8 count;
+    /* 0x04 */ f32 speed;
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ char unk0C[0x2C];
+    /* 0x38 */ u8 landed;
+} AllFiredUpFlame;
+
+void func_801067CC_all_fired_up(omObjData *obj) {
+    AllFiredUpFlame *work = obj->data;
+
+    if (work->count < 15) {
+        if (func_800E6E9C_minigame() >= 16) {
+            obj->trans.y -= work->speed + 15.0f;
+            work->speed += 3.0f;
+            if (obj->trans.y < 0.0f) {
+                obj->trans.y = 0.0f;
+                if (work->landed == 0) {
+                    if (!(work->count & 1)) {
+                        HuAudFXPlay(0x441);
+                    }
+                    work->landed = 1;
+                }
+            }
+            work->scale += 0.05f;
+            if (work->scale > 1.0f) {
+                work->scale = 1.0f;
+            }
+        }
+        Hu3DModelScaleSet(obj->model[1], work->scale, work->scale, work->scale);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801068F8_all_fired_up);
 
