@@ -1,4 +1,9 @@
 #include "common.h"
+extern Vec D_80114F78_mstory5;
+extern Vec D_80114F84_mstory5;
+extern Vec D_80114F90_mstory5;
+extern Vec D_80114F9C_mstory5;
+
 extern Vec D_80114FC0_mstory5;
 extern Vec D_80114FD8_mstory5;
 extern Vec D_80114FE4_mstory5;
@@ -3399,7 +3404,21 @@ void func_80111820_mstory5(omObjData *obj) {
     D_801153A0_mstory5[1].func = (void (*)(void))func_80110200_mstory5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80111B60_mstory5);
+void func_80111B60_mstory5(omObjData *obj) {
+    func_80107080_mstory5(obj, &D_80114F9C_mstory5, 20);
+    func_80106B48_mstory5(obj, &D_80114F78_mstory5, 20);
+    while (!(D_801153A0_mstory5[3].flags & 2)) {
+        HuPrcVSleep();
+    }
+    func_80106B64_mstory5(obj, &D_80114F90_mstory5, 30, 0);
+    while (!(D_801153A0_mstory5[3].flags & 1)) {
+        HuPrcVSleep();
+    }
+    func_80106B48_mstory5(obj, &D_80114F84_mstory5, 30);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    D_801153A0_mstory5[1].func = func_80110200_mstory5;
+}
 
 void func_80111C48_mstory5(omObjData *obj) {
     s16 model = obj->model[1];
