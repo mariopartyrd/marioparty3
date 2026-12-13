@@ -1224,7 +1224,41 @@ void func_80111FA4_mstory3(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8011204C_mstory3);
+void func_80111CB8_mstory3();
+void func_8011204C_mstory3(omObjData *obj) {
+    f32 y;
+    f32 s;
+    s16 i;
+
+    if (CAST(3).flags == 0) {
+        HuPrcSleep(30);
+    }
+    y = HmfModelData[obj->model[1]].rot.y;
+    for (i = 0; i < 10; i++) {
+        s = sindf(i * 9.0f) * 120.0f;
+        HmfModelData[obj->model[1]].rot.y = y + s;
+        HuPrcVSleep();
+    }
+    y = HmfModelData[obj->model[1]].rot.y;
+    for (i = 0; i < 15; i++) {
+        s = sindf(i * 4.5f) * 240.0f;
+        HmfModelData[obj->model[1]].rot.y = y - s;
+        HuPrcVSleep();
+    }
+    y = HmfModelData[obj->model[1]].rot.y;
+    for (i = 0; i < 10; i++) {
+        s = sindf(i * 9.0f) * 120.0f;
+        HmfModelData[obj->model[1]].rot.y = y + s;
+        HuPrcVSleep();
+    }
+    if (CAST(3).flags == 0) {
+        CAST(3).flags = 0;
+        CAST(3).func = func_80111CB8_mstory3;
+    } else {
+        CAST(3).flags = 0;
+        CAST(3).func = func_8010D774_mstory3;
+    }
+}
 
 void func_801122BC_mstory3(void) {
 }
