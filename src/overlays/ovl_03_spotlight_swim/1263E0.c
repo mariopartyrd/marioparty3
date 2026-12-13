@@ -178,7 +178,25 @@ void func_80105D4C_spotlight_swim(omObjData *obj, u16 motion, s16 start, s16 end
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105DC8_spotlight_swim);
+s32 func_80105DC8_spotlight_swim(omObjData *obj) {
+    f32 angle = obj->rot.y;
+
+    if (angle != 0.0f) {
+        if (angle < 180.0f) {
+            obj->rot.y = func_801059BC_spotlight_swim(angle, -7.0f);
+            if (obj->rot.y > 350.0f) {
+                obj->rot.y = 0.0f;
+            }
+        } else {
+            obj->rot.y = func_801059BC_spotlight_swim(angle, 7.0f);
+            if (obj->rot.y < 10.0f) {
+                obj->rot.y = 0.0f;
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80105E9C_spotlight_swim);
 
