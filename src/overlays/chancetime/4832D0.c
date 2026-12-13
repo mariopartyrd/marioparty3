@@ -55,7 +55,7 @@ void func_80107B18_chancetime(void);
 
 extern s32 D_8010FB08_chancetime;
 
-void func_80107D60_chancetime(void);
+void func_80107D60_chancetime();
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107300_chancetime);
 

@@ -7,7 +7,7 @@ extern void (*D_801100C4_chancetime)();
 
 void func_80106BEC_chancetime();
 
-void func_80106770_chancetime(void);
+void func_80106770_chancetime();
 typedef struct ChancetimeActor {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ void (*func)(void);
