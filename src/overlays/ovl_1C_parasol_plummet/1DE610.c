@@ -112,6 +112,17 @@ typedef struct ParasolChute28 {
 } ParasolChute28;
 s32 func_800E6E8C_minigame();
 
+void *HuMemAllocTag(s32 size, s16 tag);
+typedef struct PpWork24 {
+    char pad0[0x18];
+    s32 index;
+    char pad1C[4];
+    s16 unk20;
+    char pad22[2];
+} PpWork24;
+void func_801093D4_parasol_plummet(omObjData *);
+extern omObjData *D_8010AC80_parasol_plummet[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -379,7 +390,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801090A8_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801092B0_parasol_plummet);
+void func_801092B0_parasol_plummet(s32 index) {
+    omObjData *obj;
+    PpWork24 *work;
+
+    obj = omAddObj(10, 1, 2, -1, func_801093D4_parasol_plummet);
+    obj->data = work = HuMemAllocTag(sizeof(PpWork24), 0x7918);
+    obj->model[0] = func_8000B108_main(0xA0117, 0x6DD);
+    func_8000B460_main(obj, 0, 0xA0118);
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    func_8000B460_main(obj, 1, 0xA0119);
+    omSetTra(obj, 0.0f, 0.0f, 0.0f);
+    omSetRot(obj, 0.0f, 0.0f, 0.0f);
+    omSetSca(obj, 1.0f, 1.0f, 1.0f);
+    D_8010AC80_parasol_plummet[index] = obj;
+    work->unk20 = 0;
+    work->index = index;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801093D4_parasol_plummet);
 
