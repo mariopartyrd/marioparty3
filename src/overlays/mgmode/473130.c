@@ -1345,4 +1345,38 @@ void func_80111F9C_mgmode(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80112060_mgmode);
+void func_80118888_mgmode(s16);
+void func_801188A4_mgmode(s16);
+
+void func_80112060_mgmode(s32 on) {
+    s16 grp[4];
+    s16 i;
+    s16 j;
+    s16 g;
+    s16 k;
+
+    for (i = 0; i < 4; i++) {
+        grp[i] = D_800D1720_main[0x800 + i];
+    }
+    k = 0;
+    for (g = 0; g < 4; g++) {
+        for (i = 0; i < 4; i++) {
+            if (g == grp[i]) {
+                for (j = 0; j < D_8011B434_mgmode; j++) {
+                    if (D_8011B430_mgmode[j] == i) {
+                        break;
+                    }
+                }
+                if (j != D_8011B434_mgmode) {
+                    if (on) {
+                        func_80118888_mgmode(k);
+                    } else {
+                        func_801188A4_mgmode(k);
+                    }
+                    grp[i] = -1;
+                }
+                k++;
+            }
+        }
+    }
+}
