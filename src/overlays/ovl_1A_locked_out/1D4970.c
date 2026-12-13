@@ -518,7 +518,147 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", D_8010A298_
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", D_8010A2A0_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801071D8_locked_out);
+typedef struct LockedSetupMot {
+    s32 v[3][8];
+} LockedSetupMot;
+
+typedef struct LockedSetupEnt {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ char unk0C[0x10];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ u8 unk20;
+    /* 0x21 */ s8 unk21;
+    /* 0x22 */ u8 unk22;
+    /* 0x23 */ u8 unk23;
+    /* 0x24 */ u8 unk24;
+    /* 0x25 */ u8 unk25;
+    /* 0x26 */ u8 unk26;
+    /* 0x27 */ u8 unk27;
+    /* 0x28 */ u8 unk28;
+    /* 0x29 */ u8 unk29;
+    /* 0x2A */ u8 unk2A;
+    /* 0x2B */ u8 unk2B;
+} LockedSetupEnt;
+
+typedef struct LockedSetupWork {
+    /* 0x000 */ char unk000[0x3C];
+    /* 0x03C */ f32 unk3C;
+    /* 0x040 */ char unk040[8];
+    /* 0x048 */ f32 unk48;
+    /* 0x04C */ char unk04C[4];
+    /* 0x050 */ u16 unk50;
+    /* 0x052 */ char unk052[0x9A];
+    /* 0x0EC */ s32 unkEC;
+    /* 0x0F0 */ char unk0F0[0x68];
+    /* 0x158 */ LockedSetupEnt *unk158;
+} LockedSetupWork;
+
+extern s32 D_800A178C_main[][6];
+extern u8 D_8010A179_locked_out[];
+extern Vec D_8010A184_locked_out[];
+extern f32 D_8010A1B4_locked_out[];
+extern LockedSetupMot D_8010A2A0_locked_out;
+void func_80107ABC_locked_out(omObjData *obj);
+void func_800E149C_minigame(omObjData *, s32, s32);
+
+void func_801071D8_locked_out(omObjData *obj) {
+    LockedOutTbl idx = D_8010A298_locked_out;
+    LockedSetupMot mot = D_8010A2A0_locked_out;
+    LockedSetupWork *data;
+    LockedSetupEnt *e;
+    u8 player;
+    s8 chr;
+    u32 m0;
+    u32 m2;
+    u32 m1;
+
+    player = D_8010A179_locked_out[D_8010A180_locked_out * 2];
+    chr = GwPlayer[player].chr;
+    m0 = D_800A178C_main[chr][0];
+    m1 = D_800A178C_main[chr][1];
+    m2 = D_800A178C_main[chr][2];
+    func_800E1BA8_minigame(obj, m0, m1, player, 0x2D9, 0x2D9);
+    obj->model[9] = func_8000B108_main(m0 | m2, 0x2ED);
+    data = obj->data;
+    data->unk50 &= ~1;
+    data->unkEC = 0;
+    obj->trans.x = D_8010A184_locked_out[D_8010A180_locked_out].x;
+    obj->trans.y = D_8010A184_locked_out[D_8010A180_locked_out].y;
+    obj->trans.z = D_8010A184_locked_out[D_8010A180_locked_out].z;
+    data->unk3C = D_8010A1B4_locked_out[D_8010A180_locked_out];
+    switch (m0 >> 16) {
+        case 6:
+            data->unk48 *= 1.25f;
+            break;
+        case 4:
+            data->unk48 *= 1.1f;
+            break;
+        case 5:
+            data->unk48 *= 1.2f;
+            break;
+    }
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    obj->trans.x = D_8010A184_locked_out[D_8010A180_locked_out].x;
+    obj->trans.y = D_8010A184_locked_out[D_8010A180_locked_out].y;
+    obj->trans.z = D_8010A184_locked_out[D_8010A180_locked_out].z;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    data->unk158 = HuMemAllocTag(0x4C, 0x7918);
+    memset(data->unk158, 0, 0x4C);
+    e = data->unk158;
+    e->unk20 = player;
+    e->unk21 = chr;
+    e->unk27 = GwPlayer[player].stat & 1;
+    e->unk22 = GwPlayer[player].cpu_difficulty;
+    e->unk1C = m0 | 0x2F;
+    e->unk23 = 0;
+    e->unk24 = 0;
+    e->x = obj->trans.x;
+    e->y = obj->trans.y;
+    e->z = obj->trans.z;
+    e->unk25 = 0;
+    e->unk28 = 0;
+    e->unk2B = func_80017790_main(obj->model[9], 2, idx.v[chr], m0 | mot.v[2][chr]);
+    e->unk29 = func_80017AD8_main(m0 | mot.v[0][chr]);
+    e->unk2A = func_80017AD8_main(m0 | mot.v[1][chr]);
+    func_8001C514_main(obj->model[9]);
+    func_800E149C_minigame(obj, 0, 2);
+    data->unk50 |= 0x8000;
+    obj->func = func_80107ABC_locked_out;
+    obj->model[3] = func_8000B108_main(3, 0x2DD);
+    obj->model[6] = func_8000B108_main(5, 0x2DD);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 5, func_80017BB8_main(chr, 3), 0, 0);
+    func_800E5A00_minigame(obj, 0x11, func_80017BB8_main(chr, 0xE), 0, 0);
+    func_800E5A00_minigame(obj, 0x20, func_80017BB8_main(chr, 0x22), 0, 0);
+    func_800E5A00_minigame(obj, 0x1E, func_80017BB8_main(chr, 0x20), 2, 0);
+    func_800E5A00_minigame(obj, 0x1F, func_80017BB8_main(chr, 0x21), 2, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 1, 0x78);
+    func_800E5A00_minigame(obj, 0xF, func_80017BB8_main(chr, 0x38), 1, 0x64);
+    switch (m0 >> 16) {
+        case 2:
+        case 5:
+        case 7:
+            func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x39), 1, 0x3C);
+            break;
+        case 3:
+        case 4:
+        case 6:
+        case 8:
+        case 9:
+            func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x3A), 1, 0x3C);
+            break;
+    }
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, 0x8D), 1, 0);
+    func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(chr, 0x8E), 0, 0);
+    func_800E5690_minigame(obj, 0);
+    D_8010A180_locked_out++;
+}
 
 typedef struct LockedOutInitMot {
     /* 0x00 */ s16 unk0;
