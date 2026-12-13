@@ -307,7 +307,46 @@ void func_80112CF4_mgmode(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80112F98_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80113204_mgmode);
+extern s16 D_8011B8B0_mgmode[];
+extern s16 D_801194C4_mgmode;
+extern s16 D_8011B78E_mgmode;
+void func_80116024_mgmode(void);
+void func_80115BE8_mgmode(void);
+void func_80116D4C_mgmode(void);
+void func_80114344_mgmode(void);
+void func_80115E20_mgmode(void);
+
+void func_80113204_mgmode(void) {
+    s16 i;
+    f32 t;
+    f32 r;
+
+    func_80061A5C_main(D_8011B6A8_mgmode, 0);
+    func_80116024_mgmode();
+    func_80115BE8_mgmode();
+    func_80116D4C_mgmode();
+    D_801194C4_mgmode = -1;
+    func_80114344_mgmode();
+    func_80115E20_mgmode();
+    HuAudFXPlay(0x519);
+    func_8001C624_main(D_8011B8B0_mgmode[0], D_8011B78E_mgmode, 0, 8, 0);
+    r = 144.0f;
+    for (i = 0; i < 9; i++) {
+        if (i < 6) {
+            Hu3DModelScaleSet(D_8011B8B0_mgmode[14], 1.0f, cosdf(i / 5.0f * 90.0f), 1.0f);
+        }
+        t = i / 8.0f * 90.0f;
+        HmfModelData[D_8011B8B0_mgmode[0]].pos.x = cosdf(t) * r + -352.0;
+        HmfModelData[D_8011B8B0_mgmode[0]].pos.y = sindf(t) * 100.0f + 63.75f;
+        HmfModelData[D_8011B8B0_mgmode[0]].rot.y = -sindf(t) * 100.0f + 15.0f;
+        HuPrcVSleep();
+    }
+    Hu3DModelPosSet(D_8011B8B0_mgmode[0], -436.0f, 0.0f, 92.0f);
+    HmfModelData[D_8011B8B0_mgmode[0]].rot.y = 100.0f;
+    func_8001C624_main(D_8011B8B0_mgmode[0], D_8011B788_mgmode, 0, 8, 0);
+    func_80116ED4_mgmode(2, 20, 1, -1);
+    func_8001C258_main(D_8011B8B0_mgmode[14], 4, 4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801134C0_mgmode);
 
@@ -323,7 +362,7 @@ extern u16 D_800A6D46_main[];
 extern s16 D_8011B8B0_mgmode[];
 extern s8 D_80118EB1_mgmode;
 extern s16 D_80118EB4_mgmode;
-extern u16 D_801194C4_mgmode;
+extern s16 D_801194C4_mgmode;
 extern s32 D_801194C8_mgmode;
 extern s32 D_801194CC_mgmode;
 extern s16 D_8011B6A8_mgmode;
