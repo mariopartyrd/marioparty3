@@ -1,4 +1,14 @@
 #include "common.h"
+#define MGS_ABS(x) ((x) < 0 ? -(x) : (x))
+extern s16 D_8011943C_mgmode[][2];
+extern s16 D_8011944C_mgmode[];
+extern s16 omobjlast;
+void func_80116968_mgmode(s32, s16, s32, s32);
+void func_801169A0_mgmode(s32, s16);
+void func_80116A48_mgmode(s32, s32, f32, f32);
+s16 func_801182DC_mgmode(s16, s8);
+void func_80118D0C_mgmode(void);
+
 void func_80116A48_mgmode(s32, s32, f32, f32);
 
 extern s16 D_800D1F2C_main;
@@ -493,7 +503,84 @@ void func_8010D308_mgmode(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010D3B0_mgmode);
+s16 func_8010D3B0_mgmode(s32 arg0) {
+    s16 i;
+    s16 t;
+    s16 k;
+    s16 sel;
+    s16 r;
+    f32 dy;
+
+    if (arg0 != 0) {
+        for (t = 1; t < 6; t++) {
+            func_80116A48_mgmode(D_8011B450_mgmode, (s16)((&omobjlast)[4] + 1), 1.0f, cosdf(t / 5.0f * 90.0f));
+            HuPrcVSleep();
+        }
+        func_801169C8_mgmode(D_8011B450_mgmode, (&omobjlast)[4] + 1);
+    }
+    func_8005B43C_main(D_8011B6A8_mgmode, 0x5608, -1, -1);
+    while (func_8005E0C0_main(D_8011B6A8_mgmode) != 0) {
+        HuPrcVSleep();
+    }
+    func_80116968_mgmode(D_8011B450_mgmode, 1, 180, 91);
+    func_80116968_mgmode(D_8011B450_mgmode, 2, 180, 121);
+    func_80116968_mgmode(D_8011B450_mgmode, 3, 180, 151);
+    for (t = 1; t < 15; t++) {
+        for (i = 0; i < 3; i++) {
+            k = t - i * 3;
+            if (k < 0) {
+                func_801169C8_mgmode(D_8011B450_mgmode, i + 1);
+            } else if (k < 9) {
+                func_801169A0_mgmode(D_8011B450_mgmode, i + 1);
+                func_80116A48_mgmode(D_8011B450_mgmode, (s16)(i + 1), 1.0f, sindf(k / 8.0f * 90.0f));
+            }
+        }
+        HuPrcVSleep();
+    }
+    sel = 0;
+    func_8011822C_mgmode(D_8011943C_mgmode);
+    func_801181F4_mgmode(0);
+    func_8011829C_mgmode(5);
+    func_801182B4_mgmode(1);
+    while (TRUE) {
+        HuPrcVSleep();
+        func_80118D0C_mgmode();
+        if (MGS_ABS(D_800CBB6E_main[D_8011B808_mgmode]) >= 31 || MGS_ABS(D_800D20A1_main[D_8011B808_mgmode]) >= 31) {
+            r = func_801182DC_mgmode(-D_800CBB6E_main[D_8011B808_mgmode], D_800D20A1_main[D_8011B808_mgmode]);
+            if (r != -1) {
+                HuAudFXPlay(1);
+                func_801182A8_mgmode(r);
+                HuPrcSleep(5);
+                sel = r;
+            }
+        } else if (D_800D5558_main[D_8011B808_mgmode] & 0x8000) {
+            HuAudFXPlay(2);
+            dy = 47 - D_8011944C_mgmode[sel];
+            for (t = 1; t < 6; t++) {
+                for (i = 0; i < 3; i++) {
+                    if (i == sel) {
+                        func_80116968_mgmode(D_8011B450_mgmode, sel + 1, 180, (s16)(s32)(D_8011944C_mgmode[i] + dy * sindf(t / 5.0f * 90.0f)));
+                    } else {
+                        func_80116A48_mgmode(D_8011B450_mgmode, (s16)(i + 1), 1.0f, cosdf(t / 5.0f * 90.0f));
+                    }
+                }
+                HuPrcVSleep();
+            }
+            func_801169C8_mgmode(D_8011B450_mgmode, 1);
+            func_801169C8_mgmode(D_8011B450_mgmode, 2);
+            func_801169C8_mgmode(D_8011B450_mgmode, 3);
+            func_801169A0_mgmode(D_8011B450_mgmode, sel + 1);
+            break;
+        } else if (D_800D5558_main[D_8011B808_mgmode] & 0x4000) {
+            HuAudFXPlay(4);
+            sel = -1;
+            break;
+        }
+    }
+    func_801182B4_mgmode(0);
+    HuPrcSleep(5);
+    return sel;
+}
 
 void func_8010D98C_mgmode(void) {
     s16 t;
