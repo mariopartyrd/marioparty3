@@ -215,6 +215,17 @@ extern s16 D_800EC1B8_minigame;
 extern s16 D_800EC280_minigame;
 extern s16 D_8010F870_snowball_summit;
 
+typedef struct SsSlot1CView {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    f32 unkC;
+    f32 unk10;
+    char pad14[4];
+    omObjData *obj;
+} SsSlot1CView;
+void func_8010742C_snowball_summit(omObjData *);
+
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
@@ -414,7 +425,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010742C_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801075E0_snowball_summit);
+void func_801075E0_snowball_summit(omObjData *obj) {
+    SsSlot1CView *slot;
+
+    obj->model[0] = func_8000B108_main(0x49000A, 0x1689);
+    func_8001FA68_main(obj->model[0]);
+    func_8001F9E4_main(obj->model[0], 0xFF);
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C814_main(obj->model[0], 1, 1);
+    func_8001C6A8_main(obj->model[0], 0.0f);
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 0.7f;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = func_8010742C_snowball_summit;
+    slot = (SsSlot1CView *)&D_8010F8D8_snowball_summit[obj->work[0]];
+    slot->unk0 = 0;
+    slot->unk4 = 450;
+    slot->unk8 = 0;
+    slot->unkC = 0.7f;
+    slot->unk10 = 0.0f;
+    slot->obj = obj;
+}
 
 void func_80107700_snowball_summit(void) {
     s32 i;
