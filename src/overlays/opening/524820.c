@@ -794,7 +794,21 @@ f32 func_80111164_opening(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     return -(atan2df(arg3 - arg1, arg2 - arg0) - 90.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_801111AC_opening);
+f32 func_801111AC_opening(f32 current, f32 target, f32 step) {
+    f32 diff = target - current;
+
+    diff = (diff < 0.0f) ? diff + 360.0f : diff;
+    if (diff > 180.0f) {
+        if (diff > 360.0f - step) {
+            return target;
+        }
+        return current - step;
+    }
+    if (diff < step) {
+        return target;
+    }
+    return current + step;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8011124C_opening);
 
