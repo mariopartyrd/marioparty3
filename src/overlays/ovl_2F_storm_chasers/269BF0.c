@@ -158,6 +158,15 @@ typedef struct StormPlayerC {
     char pad10[0x48];
 } StormPlayerC;
 
+typedef struct StormLink28 {
+    char pad0[4];
+    s32 active;
+    char pad8[0x1C];
+    omObjData *obj;
+} StormLink28;
+void func_801066F4_storm_chasers(omObjData *);
+extern f32 D_8010C8E0_storm_chasers[][5];
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -402,7 +411,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010A0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010A260_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010AC7C_storm_chasers);
+void func_8010AC7C_storm_chasers(omObjData *obj) {
+    s32 idx = obj->work[0];
+    StormPlayerC *player = (StormPlayerC *)&D_8010CD80_storm_chasers[idx];
+    StormSpin40 *data = obj->data;
+    StormLink28 *link = (StormLink28 *)&D_8010CCE0_storm_chasers[idx];
+
+    if (link->active != 0) {
+        HmfModelData[obj->model[0]].unk06 = 0xFF;
+        func_8001C258_main(link->obj->model[0], 0x4000, 0);
+        link->active = 0;
+        func_801066F4_storm_chasers(obj);
+    }
+    data->spin = D_8010C8E0_storm_chasers[player->chr][0];
+}
 
 void func_8010AD68_storm_chasers(omObjData *obj) {
     StormPlayerC *player = (StormPlayerC *)&D_8010CD80_storm_chasers[obj->work[0]];
