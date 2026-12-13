@@ -239,7 +239,54 @@ s16 func_8010D0C8_msetup(s16 mdl, char *name) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D234_msetup);
+s16 func_8010D234_msetup(MsCurPos *pos, u8 *used, s16 n, s16 cur, s16 dx, s16 dy) {
+    f32 cx;
+    f32 cy;
+    f32 len;
+    f32 best;
+    f32 vx;
+    f32 vy;
+    f32 d;
+    f32 nx;
+    f32 ny;
+    f32 ux;
+    f32 uy;
+    s16 sel;
+    s16 i;
+
+    cx = pos[cur].x;
+    cy = pos[cur].y;
+    len = HuSqrtf(dx * dx + dy * dy);
+    if (len == 0.0f) {
+        return cur;
+    }
+    ux = dx / len;
+    uy = dy / len;
+    best = 100000.0f;
+    sel = -1;
+    for (i = 0; i < n; i++) {
+        if (i == cur || used[i] != 0) {
+            continue;
+        }
+        vx = cx - pos[i].x;
+        vy = cy - pos[i].y;
+        d = HuSqrtf(vx * vx + vy * vy);
+        if (d != 0.0f) {
+            nx = vx / d;
+            ny = vy / d;
+        } else {
+            nx = ny = 0.0f;
+        }
+        vx = ux - nx;
+        vy = uy - ny;
+        ny = vx * vx + vy * vy;
+        if (!(ny > 0.25f) && d < best) {
+            best = d;
+            sel = i;
+        }
+    }
+    return sel;
+}
 
 s16 func_8010D234_msetup(MsCurPos *, u8 *, s16, s16, s16, s16);
 
