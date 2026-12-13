@@ -32,7 +32,18 @@ extern s8 D_8010D409_inst;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109A90_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109E94_inst);
+extern s8 D_8010D40A_inst;
+extern void (*D_8010DDD4_inst)(omObjData *);
+void func_80109F50_inst(omObjData *obj);
+
+void func_80109E94_inst(omObjData *obj) {
+    obj->trans.x = (D_8010D40A_inst == 3) ? -86.0f : -91.0f;
+    obj->trans.y = (D_8010D40A_inst == 3) ? -150.0f : -164.0f;
+    obj->trans.z = 210.0f;
+    obj->rot.x = -20.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    D_8010DDD4_inst = func_80109F50_inst;
+}
 
 extern s32 D_8010D540_inst;
 extern void (*D_8010DDD4_inst)(omObjData *);
