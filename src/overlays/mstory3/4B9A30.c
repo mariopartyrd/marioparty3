@@ -2065,7 +2065,16 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B9A30", D_80115B48_mstory3);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory3/4B9A30", D_80115B54_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80113AA8_mstory3);
+const Vec D_80115B60_mstory3 = { -400.0f, 0.0f, 700.0f };
+
+void func_80113AA8_mstory3(omObjData *obj) {
+    func_80106DC4_mstory3(obj, &D_80115B60_mstory3, 60);
+    Hu3DModelPosSet(obj->model[1], -500.0f, 0.0f, 480.0f);
+    Hu3DModelPosSet(obj->model[2], -500.0f, 0.0f, 480.0f);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 90.0f, 0.0f);
+    CAST(7).flags = 1;
+    CAST(7).func = (void *)func_8010D774_mstory3;
+}
 
 void func_80113B3C_mstory3(omObjData *obj) {
     func_8001C624_main(obj->model[1], HmfModelData[D_80115D28_mstory3.obj->motion[3]].unk02, 0, 10, 2);
