@@ -1,4 +1,5 @@
 #include "common.h"
+extern s32 D_80112008_mstory4[];
 
 extern Vec D_80111F1C_mstory4;
 
@@ -2519,7 +2520,18 @@ void func_8010EDA0_mstory4(void) {
     HuSprKill(D_80112352_mstory4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010EE3C_mstory4);
+void func_8010EE3C_mstory4(void) {
+    s32 i;
+    s16 spr;
+
+    for (i = 0; i < 8; i++) {
+        D_80112358_mstory4[i] = spr = func_8000B838_main(D_80112008_mstory4[i]);
+        D_80112368_mstory4[i] = InitEspriteSlot(spr, 0, 0);
+        func_8000BBD4_main(D_80112368_mstory4[i], 160, 120);
+        func_8000BC48_main(D_80112368_mstory4[i], 0x4000);
+        func_8000BB94_main(D_80112368_mstory4[i]);
+    }
+}
 
 void func_8010EF00_mstory4(s32 arg0) {
     func_8000BB54_main(D_80112368_mstory4[arg0]);
