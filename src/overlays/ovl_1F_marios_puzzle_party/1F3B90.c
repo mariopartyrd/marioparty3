@@ -23,6 +23,25 @@ extern s32 D_801160E8_marios_puzzle_party;
 
 extern s32 D_801161B8_marios_puzzle_party[];
 
+typedef struct MpCellView {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 state;
+} MpCellView;
+typedef struct MpPieceArgs {
+    s32 board;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 state;
+    s32 unk18;
+} MpPieceArgs;
+void func_80105D50_marios_puzzle_party(s32, s32, s32, s32, s32);
+void func_80108C80_marios_puzzle_party();
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801059A0_marios_puzzle_party);
 
 void func_80105C98_marios_puzzle_party(void) {
@@ -138,7 +157,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801098A0_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80109C04_marios_puzzle_party);
+void func_80109C04_marios_puzzle_party(s32 board, s32 arg1, s32 arg2, s32 row, s32 col, s32 arg5) {
+    MpCellView *cell;
+    Process *process;
+    MpPieceArgs *args;
+
+    func_80105D50_marios_puzzle_party(board, arg1, arg2, row, col);
+    cell = (MpCellView *)&D_801102E0_marios_puzzle_party[board][row][col];
+    if ((cell->state == 1) | (cell->state == 3)) {
+        process = omAddPrcObj(func_80108C80_marios_puzzle_party, 0x4001, 0x800, 0);
+        HuPrcChildLink(HuPrcCurrentGet(), process);
+        args = HuMemAlloc(sizeof(MpPieceArgs));
+        process->user_data = args;
+        args->board = board;
+        args->unk4 = cell->unk0;
+        args->unk8 = cell->unk4;
+        args->unkC = cell->unk8;
+        args->unk10 = cell->unkC;
+        args->state = cell->state;
+        args->unk18 = arg5;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80109D24_marios_puzzle_party);
 
