@@ -474,6 +474,8 @@ extern void *D_8011BC24_w04;
 extern s16 D_8011C120_w04[3];
 extern s32 D_8011C134_w04;
 
+extern s16 D_8011B9BC_w04[];
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -1383,7 +1385,17 @@ void func_8010873C_w04(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801087CC_w04);
+void func_801087CC_w04(s32 idx) {
+    omObjData **slot;
+    Object *obj;
+    if ((*(idx + D_8011E09C_w04)) == 0) {
+        obj = MBModelFileCreate(0x130177, 0, 3.0f, 0.0f, 0);
+        MBModelTempAllocFree(obj);
+        *(idx + D_8011E09C_w04) = (omObjData *)obj;
+        obj->flags |= 2;
+        HuVecCopy3F(&obj->coords, &MBMasuGet(D_8011B9BC_w04[idx])->coords);
+    }
+}
 
 void func_8010886C_w04(void) {
     s32 i;
