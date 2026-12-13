@@ -627,7 +627,20 @@ void func_8010744C_filesel(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80107490_filesel);
+void func_80107490_filesel(s32 i) {
+    if ((s32)D_80114158_filesel[i].unk_08 == 3) {
+        func_80060EA8_main(D_80114158_filesel[i].unk_00, 1);
+        func_800610E0_main(D_80114158_filesel[i].unk_00);
+    } else {
+        func_8005FE90_main(D_80114158_filesel[i].unk_00);
+        func_8005F364_main(D_80114158_filesel[i].unk_00);
+        D_80114158_filesel[i].unk_00 = -1;
+    }
+    if (D_80114158_filesel[i].unk_04 != 0) {
+        func_80019C00_main(D_80114158_filesel[i].unk_04);
+        D_80114158_filesel[i].unk_04 = 0;
+    }
+}
 
 void func_80107574_filesel(void) {
     s32 i;
