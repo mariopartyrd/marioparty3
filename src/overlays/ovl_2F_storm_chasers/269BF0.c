@@ -121,6 +121,18 @@ typedef struct StormPlayer58 {
 } StormPlayer58;
 extern f32 D_8010C8E4_storm_chasers[][5];
 
+extern s32 D_800A178C_main[][6];
+void func_80045ED0_main(s32);
+typedef struct StormHit58 {
+    char pad0[0x18];
+    s32 unk18;
+    char pad1C[0x3C];
+} StormHit58;
+typedef struct StormData40 {
+    char pad0[0x3C];
+    s32 unk3C;
+} StormData40;
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -354,7 +366,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010AC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010AD68_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010AE4C_storm_chasers);
+void func_8010AE4C_storm_chasers(omObjData *obj) {
+    s32 index = obj->work[0];
+    StormHit58 *slot = (StormHit58 *)&D_8010CD80_storm_chasers[index];
+    StormData40 *data = obj->data;
+    s32 voice = D_800A178C_main[GwPlayer[index].chr][0];
+
+    if (slot->unk18 == 1) {
+        func_800E5690_minigame(obj, 13);
+        func_80045ED0_main(voice | 0x2F);
+        slot->unk18 = 2;
+    } else if (slot->unk18 == 0) {
+        func_800E5690_minigame(obj, 14);
+        slot->unk18 = 2;
+    }
+    data->unk3C = 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", D_8010CC30_storm_chasers);
 
