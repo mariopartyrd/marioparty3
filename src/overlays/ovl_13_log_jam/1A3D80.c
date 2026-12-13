@@ -1561,7 +1561,125 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010B04C_log
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E370_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010B17C_log_jam);
+typedef struct LogJamCamTest {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ char unk1C[8];
+} LogJamCamTest;
+
+extern LogJamCamTest D_8010E370_log_jam;
+extern s32 D_8010E094_log_jam;
+extern s32 D_8010E098_log_jam;
+extern s32 D_8010E09C_log_jam;
+extern char D_800D5218_main[];
+extern s32 fontcolor;
+void func_8010BE94_log_jam(f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 zoom, s32 time);
+
+void func_8010B17C_log_jam(void) {
+    LogJamCamTest cam = D_8010E370_log_jam;
+    f32 speed = 1.0f;
+
+    switch (D_8010E094_log_jam) {
+        case 1:
+            if ((u16)D_800CDA7C_main[0] & 0x8000) {
+                speed = 8.0f;
+            }
+            if (D_800CDA7C_main[0] & 0x4000) {
+                speed = 0.5f;
+            }
+            if (D_800D5558_main[0] & 0x1000) {
+                Center.x = 0.0f;
+                Center.y = 191.2f;
+                Center.z = 0.2f;
+                CRot.x = -14.5f;
+                CRot.y = 0.0f;
+                CRot.z = 0.0f;
+                CZoom = 1069.0f;
+            } else {
+                cam.rot.x = (f32)D_800D20A1_main[0] * 0.125 * speed;
+                cam.rot.y = (f32)D_800CBB6E_main[0] * 0.125 * speed;
+                if (D_800CDA7C_main[0] & 0x200) {
+                    cam.pos.x = speed * 2.0;
+                }
+                if (D_800CDA7C_main[0] & 0x100) {
+                    cam.pos.x = -(speed * 2.0);
+                }
+                if (D_800CDA7C_main[0] & 0x800) {
+                    cam.pos.z = -(speed * 2.0);
+                }
+                if (D_800CDA7C_main[0] & 0x400) {
+                    cam.pos.z = speed * 2.0;
+                }
+                if (D_800CDA7C_main[0] & 0x8) {
+                    cam.pos.y = speed * 2.0;
+                }
+                if (D_800CDA7C_main[0] & 0x4) {
+                    cam.pos.y = -(speed * 2.0);
+                }
+                if (D_800CDA7C_main[0] & 0x1) {
+                    cam.zoom = speed * 2.0;
+                }
+                if (D_800CDA7C_main[0] & 0x2) {
+                    cam.zoom = -(speed * 2.0);
+                }
+                cam.pos.x += Center.x;
+                cam.pos.y += Center.y;
+                cam.pos.z += Center.z;
+                cam.rot.x += CRot.x;
+                cam.rot.y += CRot.y;
+                cam.rot.z += CRot.z;
+                cam.zoom += CZoom;
+                func_8010BE94_log_jam(cam.pos.x, cam.pos.y, cam.pos.z, cam.rot.x, cam.rot.y, cam.rot.z, cam.zoom, 1);
+            }
+            sprintf(D_800D5218_main, "CAMERA TEST_MODE");
+            print8(D_8010E098_log_jam + 20, D_8010E09C_log_jam + 80, D_800D5218_main);
+            sprintf(D_800D5218_main, " CENTER X>%3.3f Y>%3.3f Z>%3.3f ", Center.x, Center.y, Center.z);
+            print8(D_8010E098_log_jam + 20, D_8010E09C_log_jam + 88, D_800D5218_main);
+            sprintf(D_800D5218_main, " ROT    X>%3.3f Y>%3.3f Z>%3.3f ", CRot.x, CRot.y, CRot.z);
+            print8(D_8010E098_log_jam + 20, D_8010E09C_log_jam + 96, D_800D5218_main);
+            sprintf(D_800D5218_main, " ZOOM   %3.3f ", CZoom);
+            print8(D_8010E098_log_jam + 20, D_8010E09C_log_jam + 104, D_800D5218_main);
+            break;
+        case 2:
+            if ((D_800CDA7C_main[0] & 0x100) || (D_800CDA7C_main[0] & 0x1)) {
+                D_8010E098_log_jam++;
+            }
+            if (D_800CDA7C_main[0] & 0x202) {
+                D_8010E098_log_jam--;
+            }
+            if (D_800CDA7C_main[0] & 0x404) {
+                D_8010E09C_log_jam++;
+            }
+            if (D_800CDA7C_main[0] & 0x808) {
+                D_8010E09C_log_jam--;
+            }
+            fontcolor = 8;
+            sprintf(D_800D5218_main, "CAMERA TEST_MODE ");
+            print8(D_8010E098_log_jam + 20, D_8010E09C_log_jam + 80, D_800D5218_main);
+            sprintf(D_800D5218_main, " CENTER X>%3.3f Y>%3.3f Z>%3.3f ", Center.x, Center.y, Center.z);
+            print8(D_8010E098_log_jam + 20, D_8010E09C_log_jam + 88, D_800D5218_main);
+            sprintf(D_800D5218_main, " ROT    X>%3.3f Y>%3.3f Z>%3.3f ", CRot.x, CRot.y, CRot.z);
+            print8(D_8010E098_log_jam + 20, D_8010E09C_log_jam + 96, D_800D5218_main);
+            sprintf(D_800D5218_main, " ZOOM   %3.3f ", CZoom);
+            print8(D_8010E098_log_jam + 20, D_8010E09C_log_jam + 104, D_800D5218_main);
+            break;
+        case 3:
+            D_8010E094_log_jam = 0;
+            break;
+    }
+    if (D_800D5558_main[0] & 0x10) {
+        if (D_8010E094_log_jam == 1) {
+            osSyncPrintf("CAMERA TEST_MODE \n");
+            osSyncPrintf(" CENTER X>%3.3f Y>%3.3f Z>%3.3f \n", Center.x, Center.y, Center.z);
+            osSyncPrintf(" ROT    X>%3.3f Y>%3.3f Z>%3.3f \n", CRot.x, CRot.y, CRot.z);
+            osSyncPrintf(" ZOOM   %3.3f \n\n", CZoom);
+        }
+        if (D_8010E094_log_jam++ > 3) {
+            D_8010E094_log_jam = 0;
+        }
+    }
+}
 
 typedef struct LogJamCamSave {
     /* 0x00 */ Vec center;
