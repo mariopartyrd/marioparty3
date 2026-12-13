@@ -1657,8 +1657,6 @@ void func_8010F4E8_puddle_paddle(PuddleTrail *trail, s32 length, f32 arg2, s16 a
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F580_puddle_paddle);
-
 typedef struct PuddleCollider {
     /* 0x00 */ s32 flags;
     /* 0x04 */ char unk04[0x8C];
@@ -1667,16 +1665,98 @@ typedef struct PuddleCollider {
     /* 0xC4 */ f32 height;
     /* 0xC8 */ char unkC8[0x14];
     /* 0xDC */ f32 radius;
-} PuddleCollider;
+    /* 0xE0 */ char unkE0[4];
+} PuddleCollider; // sizeof 0xE4
 
 typedef struct PuddleMover {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ s16 *list;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk0A[2];
     /* 0x0C */ Vec pos;
     /* 0x18 */ Vec vel;
     /* 0x24 */ f32 radius;
+    /* 0x28 */ s16 model;
+    /* 0x2A */ s16 hitPlane;
+    /* 0x2C */ s16 hitPoly;
+    /* 0x2E */ s16 hitBox;
+    /* 0x30 */ s16 hitCylinder;
 } PuddleMover;
 
-s32 func_8010F80C_puddle_paddle(PuddleCollider *col, PuddleMover *m) {
+struct PuddlePlane;
+struct PuddlePoly;
+
+extern PuddleCollider *D_80111670_puddle_paddle;
+s16 func_8010F80C_puddle_paddle(PuddleCollider *col, PuddleMover *m);
+s16 func_8010F9FC_puddle_paddle(PuddleCollider *col, PuddleMover *m);
+s16 func_8010FBD4_puddle_paddle(struct PuddlePlane *plane, PuddleMover *m);
+s16 func_80110284_puddle_paddle(struct PuddlePoly *p, Object *m);
+
+void func_8010F580_puddle_paddle(PuddleMover *m) {
+    PuddleCollider *col;
+    s16 id;
+    s16 i;
+
+    m->hitCylinder = 0;
+    m->hitPlane = 0;
+    m->hitPoly = 0;
+    m->hitBox = 0;
+    m->flags &= ~1;
+    if (m->model != -1) {
+        m->pos.x = HmfModelData[m->model].pos.x;
+        m->pos.y = HmfModelData[m->model].pos.y;
+        m->pos.z = HmfModelData[m->model].pos.z;
+    }
+    for (i = 1; i < m->count; i++) {
+        id = m->list[i];
+        if (id == -1) {
+            continue;
+        }
+        col = &D_80111670_puddle_paddle[id];
+        if (col->flags & 1) {
+            continue;
+        }
+        if (col->flags & 0x400) {
+            if (func_8010F80C_puddle_paddle(col, m)) {
+                if (col->flags & 0x80) {
+                    m->flags |= 1;
+                } else {
+                    m->hitCylinder = i;
+                }
+            }
+        } else if (col->flags & 0x200) {
+            if (func_8010F9FC_puddle_paddle(col, m)) {
+                if (col->flags & 0x80) {
+                    m->flags |= 1;
+                } else {
+                    m->hitBox = i;
+                }
+            }
+        } else if (col->flags & 0x100) {
+            if (func_8010FBD4_puddle_paddle((struct PuddlePlane *)col, m)) {
+                m->hitPlane = i;
+            }
+        } else {
+            if (func_80110284_puddle_paddle((struct PuddlePoly *)col, (Object *)m)) {
+                if (col->flags & 0x80) {
+                    m->flags |= 1;
+                } else {
+                    m->hitPoly = i;
+                }
+            }
+        }
+    }
+    m->pos.x += m->vel.x;
+    m->pos.y += m->vel.y;
+    m->pos.z += m->vel.z;
+    if (m->model != -1) {
+        HmfModelData[m->model].pos.x = m->pos.x;
+        HmfModelData[m->model].pos.y = m->pos.y;
+        HmfModelData[m->model].pos.z = m->pos.z;
+    }
+}
+
+s16 func_8010F80C_puddle_paddle(PuddleCollider *col, PuddleMover *m) {
     f32 range[2];
     Vec pos;
     Vec vel;
@@ -1729,7 +1809,7 @@ s32 func_8010F80C_puddle_paddle(PuddleCollider *col, PuddleMover *m) {
     return 1;
 }
 
-s32 func_8010F9FC_puddle_paddle(PuddleCollider *col, PuddleMover *m) {
+s16 func_8010F9FC_puddle_paddle(PuddleCollider *col, PuddleMover *m) {
     Vec pos;
     Vec vel;
     Vec next;
@@ -1941,7 +2021,7 @@ typedef struct PuddlePoly {
 
 f32 func_801104C8_puddle_paddle(Object *obj, Vec *a, Vec *b);
 
-s32 func_80110284_puddle_paddle(PuddlePoly *p, Object *m) {
+s16 func_80110284_puddle_paddle(PuddlePoly *p, Object *m) {
     f32 side;
     f32 d;
     s16 i;
