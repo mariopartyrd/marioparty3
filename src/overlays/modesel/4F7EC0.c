@@ -24,7 +24,16 @@ void func_80088800_main(f32 (*)[4], f32, f32, f32);
 void func_80109CEC_modesel(s32);
 void func_8010B75C_modesel(s32, f32, f32, f32, f32);
 void func_8010B804_modesel(s32, s32);
-extern ModeselMotion *D_80110B18_modesel[3][7];
+typedef struct ModeselStar {
+    /* 0x00 */ ModeselMotion *star;
+    /* 0x04 */ ModeselMotion *kage;
+    /* 0x08 */ f32 x;
+    /* 0x0C */ f32 y;
+    /* 0x10 */ f32 z;
+    /* 0x14 */ f32 h;
+    /* 0x18 */ f32 rot; // also D_80110B30_modesel[].unk_00
+} ModeselStar;          // sizeof 0x1C
+extern ModeselStar D_80110B18_modesel[3];
 extern ModeselMotion *D_80110BD4_modesel;
 
 extern s32 D_80110B88_modesel[];
@@ -1898,8 +1907,8 @@ void func_8010AF90_modesel(void) {
     func_8010677C_modesel(7, 1);
     func_80109CEC_modesel(7);
     model = func_8010648C_modesel(7);
-    D_80110B18_modesel[0][0] = func_8001D33C_main(model, "star_red");
-    D_80110B18_modesel[0][1] = func_8001D33C_main(model, "red_kage");
+    D_80110B18_modesel[0].star = func_8001D33C_main(model, "star_red");
+    D_80110B18_modesel[0].kage = func_8001D33C_main(model, "red_kage");
     func_8010B804_modesel(7, 0);
     func_8010B75C_modesel(7, 0.0f, 16.0f, 0.0f, 20.0f);
     func_80106280_modesel(8, 0xD0008, 0xAA9);
@@ -1908,8 +1917,8 @@ void func_8010AF90_modesel(void) {
     func_8010677C_modesel(8, 1);
     func_80109CEC_modesel(8);
     model = func_8010648C_modesel(8);
-    D_80110B18_modesel[1][0] = func_8001D33C_main(model, "star_blue");
-    D_80110B18_modesel[1][1] = func_8001D33C_main(model, "blue_kage");
+    D_80110B18_modesel[1].star = func_8001D33C_main(model, "star_blue");
+    D_80110B18_modesel[1].kage = func_8001D33C_main(model, "blue_kage");
     func_8010B804_modesel(8, 0);
     func_8010B75C_modesel(8, 0.0f, 0.0f, 16.0f, 20.0f);
     func_80106280_modesel(9, 0xD0009, 0x6A9);
@@ -1918,8 +1927,8 @@ void func_8010AF90_modesel(void) {
     func_8010677C_modesel(9, 1);
     func_80109CEC_modesel(9);
     model = func_8010648C_modesel(9);
-    D_80110B18_modesel[2][0] = func_8001D33C_main(model, "star_yellow");
-    D_80110B18_modesel[2][1] = func_8001D33C_main(model, "yellow_kage");
+    D_80110B18_modesel[2].star = func_8001D33C_main(model, "star_yellow");
+    D_80110B18_modesel[2].kage = func_8001D33C_main(model, "yellow_kage");
     func_8010B75C_modesel(9, 0.0f, 0.0f, 16.0f, 20.0f);
     func_80106280_modesel(0xA, 0xA0122, 0xAA9);
     if (GwStory.unk0 == 0xC && func_800465D0_main() == 0) {
@@ -1976,7 +1985,17 @@ void func_8010B804_modesel(s32 arg0, s32 arg1) {
     D_80110B30_modesel[arg0 - 7].unk_00.i = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010B824_modesel);
+void func_8010B824_modesel(s32 idx) {
+    s32 i;
+    f32 y;
+
+    i = idx - 7;
+    func_80088800_main(D_80110B18_modesel[i].star->mtx, D_80110B18_modesel[i].x, D_80110B18_modesel[i].y, D_80110B18_modesel[i].z);
+    func_800185A4_main((Mtx *)D_80110B18_modesel[i].star->mtx, D_80110B30_modesel[i].unk_00.f);
+    y = (D_80110B18_modesel[i].y > 8.0f) ? 4.0f : -200.0f;
+    func_80088800_main(D_80110B18_modesel[i].kage->mtx, D_80110B18_modesel[i].x, y, D_80110B18_modesel[i].z);
+    func_800185A4_main((Mtx *)D_80110B18_modesel[i].kage->mtx, D_80110B30_modesel[i].unk_00.f);
+}
 
 void func_8010B940_modesel(s32 idx, f32 speed) {
     s32 i;
