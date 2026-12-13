@@ -492,12 +492,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801083
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801087DC_puddle_paddle);
 
 typedef struct PuddleSlot34 {
-    /* 0x00 */ char unk00[2];
+    /* 0x00 */ s16 type;
     /* 0x02 */ s16 model;
     /* 0x04 */ u8 active;
-    /* 0x05 */ char unk05[0x13];
+    /* 0x05 */ char unk05[3];
+    /* 0x08 */ Vec vel;
+    /* 0x14 */ f32 startVelY;
     /* 0x18 */ s16 timer;
-    /* 0x1A */ char unk1A[0x1A];
+    /* 0x1A */ s16 life;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ char unk1E[0xA];
+    /* 0x28 */ f32 spin;
+    /* 0x2C */ char unk2C[8];
 } PuddleSlot34; // sizeof 0x34
 
 s16 func_8010C98C_puddle_paddle(s16 id);
@@ -529,7 +535,44 @@ void func_80108D10_puddle_paddle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80108E2C_puddle_paddle);
+void func_80108E2C_puddle_paddle(s16 index, s16 type, f32 angle, f32 pitch, s16 model) {
+    PuddleSlot34 *slot;
+    f32 speed;
+    f32 dx;
+    f32 dz;
+
+    if (index == -1) {
+        return;
+    }
+    slot = &((PuddleSlot34 *)D_80111658_puddle_paddle->unk38)[index];
+    speed = ((((rand8() << 8) | rand8()) % 6) + 20) * 0.01f;
+    slot->vel.x = sindf(angle) * 20.0f * 5.0f * speed;
+    slot->vel.z = cosdf(angle) * 20.0f * 5.0f * speed;
+    slot->startVelY = slot->vel.y = sindf(pitch) * 20.0f * 5.0f * 0.3f;
+    slot->type = type;
+    slot->active = 1;
+    slot->timer = 0;
+    slot->unk1C = 0;
+    switch (type) {
+        case 0:
+            slot->life = 250;
+            break;
+        case 1:
+            slot->life = 150;
+            break;
+        case 2:
+            if (angle < 180.0f) {
+                slot->spin = -20.0f;
+            } else {
+                slot->spin = 20.0f;
+            }
+            break;
+    }
+    dx = sindf(HmfModelData[model].rot.y) * 75.0f;
+    dz = cosdf(HmfModelData[model].rot.y) * 75.0f;
+    func_8001C258_main(slot->model, 4, 0);
+    Hu3DModelPosSet(slot->model, dx + HmfModelData[model].pos.x, HmfModelData[model].pos.y + 50.0f, dz + HmfModelData[model].pos.z);
+}
 
 s16 func_8010910C_puddle_paddle(s16 kind) {
     s16 end = 0;
