@@ -842,7 +842,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010FB
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010FEC0_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801101E0_puddle_paddle);
+typedef struct PuddlePlane {
+    /* 0x00 */ char unk00[0xC8];
+    /* 0xC8 */ Vec normal;
+    /* 0xD4 */ f32 dist;
+} PuddlePlane;
+
+f32 func_801101E0_puddle_paddle(PuddlePlane *plane, Vec *pos) {
+    f32 x = pos->x;
+    f32 y = pos->y;
+    f32 z = pos->z;
+    Vec n;
+    f32 len;
+
+    n.x = plane->normal.x;
+    n.y = plane->normal.y;
+    n.z = plane->normal.z;
+    len = HuSqrtf(n.x * n.x + n.y * n.y + n.z * n.z);
+    return (x * n.x + y * n.y + z * n.z - plane->dist) / len;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110284_puddle_paddle);
 
