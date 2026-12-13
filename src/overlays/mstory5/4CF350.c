@@ -3547,4 +3547,33 @@ void func_80114560_mstory5(s32 index) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801145DC_mstory5);
+void func_801145DC_mstory5(void) {
+    s32 i;
+    s32 se;
+
+    while (TRUE) {
+        for (i = 0; i < 8; i++) {
+            if (D_801153A0_mstory5[i].unk0C == 1 && HmfModelData[D_801153A0_mstory5[i].obj->model[1]].unk40 == 0.0f) {
+                se = D_801153A0_mstory5[i].unk10;
+                switch (i) {
+                    case 0:
+                        D_801153A0_mstory5[i].unk14 = CharFXPlay(se, GwStory.unk1);
+                        break;
+                    case 2:
+                        if (func_80106B30_mstory5(2) == 0) {
+                            D_801153A0_mstory5[i].unk14 = CharFXPlay(se, 2);
+                        } else {
+                            D_801153A0_mstory5[i].unk14 = CharFXPlay(se, 1);
+                        }
+                        break;
+                    case 1:
+                    case 3:
+                    case 4:
+                    case 5:
+                        break;
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
