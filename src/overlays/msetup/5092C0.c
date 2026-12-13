@@ -315,7 +315,53 @@ void func_8010DDD8_msetup(void *arg0) {
     omDelObj(obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010DE38_msetup);
+typedef struct MsetupGaugeWork {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 x0;
+    /* 0x0A */ s16 y0;
+    /* 0x0C */ s16 x1;
+    /* 0x0E */ s16 y1;
+} MsetupGaugeWork; // sizeof 0x10
+void func_8010DAC4_msetup(omObjData *);
+void *HuMemAllocTag(s32, s32);
+
+omObjData *func_8010DE38_msetup(s32 x0, s32 x1, s32 y) {
+    omObjData *obj;
+    MsetupGaugeWork *w;
+    s16 file;
+    u16 spr;
+    s16 i;
+
+    obj = omAddObj(0x17D0, 4, 0, -1, func_8010DAC4_msetup);
+    if (obj == NULL) {
+        return NULL;
+    }
+    omSetStatBit(obj, 0x100);
+    w = HuMemAllocTag(0x10, 0x7918);
+    memset(w, 0, 0x10);
+    obj->data = w;
+    file = func_8000B838_main(0x140012);
+    i = InitEspriteSlot(file, 0, 1);
+    spr = obj->model[0] = i;
+    obj->model[2] = file;
+    func_8000BCC8_main(spr, 0x4800);
+    func_8000BBD4_main(spr, x0, y);
+    func_8000BB94_main(spr);
+    w->x0 = x0;
+    w->y0 = y;
+    file = func_8000B838_main(0x140013);
+    spr = obj->model[1] = InitEspriteSlot(file, 0, 1);
+    obj->model[3] = file;
+    func_8000BCC8_main(spr, 0x4800);
+    func_8000BBD4_main(spr, x1, y);
+    func_8000BB94_main(spr);
+    w->x1 = x1;
+    w->y1 = y;
+    for (i = 0; i < 4; i++) {
+        obj->work[i] = 0;
+    }
+    return obj;
+}
 
 s16 func_8010E00C_msetup(omObjData *obj, s16 value) {
     MSetupE00CWork *work;
