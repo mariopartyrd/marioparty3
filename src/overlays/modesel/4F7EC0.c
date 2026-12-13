@@ -2327,7 +2327,75 @@ s32 func_8010D8DC_modesel(s32 cur, s32 btn) {
     return next;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010DC6C_modesel);
+extern s32 D_8010F2F0_modesel[];
+
+void func_8010DC6C_modesel(s32 mode) {
+    s32 n;
+    s32 rank;
+
+    switch (mode) {
+        case 0:
+        case 1:
+        case 2:
+            n = func_800E905C_minigame(D_80110BDA_modesel);
+            if (n >= 0) {
+                rank = 4;
+                if (n < 5) {
+                    rank = n;
+                }
+            } else {
+                rank = 0;
+            }
+            n = rank;
+            func_80107730_modesel(0, 0x3114);
+            func_801077FC_modesel(0, 0, D_8010F2F0_modesel[n]);
+            func_801077FC_modesel(0, 1, D_80110BD8_modesel + 0x1C00);
+            break;
+        case 3:
+            func_80107730_modesel(0, 0x3107);
+            break;
+        case 4:
+        case 5:
+            func_80107730_modesel(0, 0x3106);
+            break;
+        case 7:
+            if (func_800465D0_main() == 1) {
+                func_80107730_modesel(0, 0x3104);
+            } else if ((GwSystem.playMode & 2) && GwStory.unk0 != 0xC) {
+                func_801077FC_modesel(0, 0, func_8010F204_modesel(GwStory.unk0) + 0x3127);
+                func_80107730_modesel(0, 0x3135);
+            } else {
+                func_80107730_modesel(0, 0x3104);
+            }
+            break;
+        case 8:
+            if (func_800465D0_main() == 1) {
+                func_80107730_modesel(0, 0x3103);
+            } else if ((GwSystem.playMode & 1) && GwStory.unk0 != 0xC) {
+                func_801077FC_modesel(0, 0, func_8010F204_modesel(GwStory.unk0) + 0x3127);
+                func_80107730_modesel(0, 0x3135);
+            } else {
+                func_80107730_modesel(0, 0x3103);
+            }
+            break;
+        case 9:
+            if (func_800465D0_main() == 0) {
+                func_80107730_modesel(0, 0x313E);
+            } else {
+                func_80107730_modesel(0, 0x3105);
+            }
+            break;
+        case 10:
+            if (func_800465D0_main() == 0 && GwStory.unk0 == 0xC) {
+                func_80107730_modesel(0, 0x3119);
+            } else if (func_800465D0_main() == 0) {
+                func_80107730_modesel(0, 0x3122);
+            } else {
+                func_80107730_modesel(0, 0x3124);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010DE88_modesel);
 
