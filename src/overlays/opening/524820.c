@@ -1342,7 +1342,34 @@ void func_8011361C_opening(omObjData *obj) {
     func_801134FC_opening(index, &pos1, &pos2, 1.0f, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8011373C_opening);
+void func_8011373C_opening(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.pair.model;
+    Vec start;
+    Vec end;
+    Vec pos;
+    Vec pos1;
+    Vec pos2;
+    f32 t;
+
+    HuVecCopy3F(&start, &D_80117388_opening[index].u.pair.from);
+    HuVecCopy3F(&end, &D_80117388_opening[index].u.pair.pos);
+    t = 1.0f / D_80117388_opening[index].maxTime * D_80117388_opening[index].time;
+    HuVecCopyXYZ(&pos, t * (end.x - start.x) + start.x,
+                 t * (end.y - start.y) + start.y + (0.25 - (t - 0.5f) * (t - 0.5f)) * 4.0 * 5.0 * 20.0,
+                 t * (end.z - start.z) + start.z);
+    HuVecCopy3F(&start, &D_80117388_opening[index].u.pair.from);
+    opModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    HuVecCopyXYZ(&pos1, pos.x, pos.y, pos.z);
+    HuVecCopyXYZ(&pos2, pos.x, 0.0f, pos.z);
+    func_801134FC_opening(index, &pos1, &pos2, t * 0.8 + 0.2f, 0.0f);
+    if (D_80117388_opening[index].time >= D_80117388_opening[index].maxTime) {
+        D_80117388_opening[index].time = 0;
+        obj->func = func_8011361C_opening;
+    } else {
+        D_80117388_opening[index].time++;
+    }
+}
 
 void func_8011373C_opening(omObjData *obj);
 OpMtxObj *func_8001D33C_main(s16 model, s32 arg1);
