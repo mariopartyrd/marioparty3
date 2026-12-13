@@ -954,7 +954,29 @@ void func_80111F58_opening(s16 model) {
     work->frame++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112120_opening);
+void func_80112120_opening(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    HmfModelData_UnkBC_Struct *bc = HmfModelData[model].unkBC;
+    HmfModelData_UnkBC_Unk58_Struct *particle = bc->unk58;
+    s16 count = hmf->unk1A;
+    f32 alpha;
+    s16 i;
+
+    for (i = 0; i < count; i++, particle++) {
+        if (particle->unk04 < 180.0f) {
+            particle->unk0C += particle->unk24 * 3.0f;
+            particle->unk10 = particle->unk10 + particle->unk28 * 3.0f - 1.0f;
+            particle->unk14 += particle->unk2C * 3.0f;
+            alpha = (particle->unk08 - 0.2f > 0.0f) ? particle->unk08 - 0.4f : 0.0f;
+            particle->unk08 = alpha;
+            if (alpha <= 0.0f) {
+                particle->unk08 = 0.0f;
+                particle->unk04 = 180.0f;
+            }
+        }
+    }
+    bc->unk02++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opTitleSetup);
 
