@@ -381,7 +381,42 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80105F08_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80105FF8_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80106508_option);
+#define OP_ROT_X(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) + (vy) * ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) + (vz) * ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)))
+#define OP_ROT_Y(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (y) * (1.0f - cosdf(a)) + (z) * sindf(a)) + (vy) * ((y) * (y) + (1.0f - (y) * (y)) * cosdf(a)) + (vz) * ((y) * (z) * (1.0f - cosdf(a)) - (x) * sindf(a)))
+#define OP_ROT_Z(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (z) * (1.0f - cosdf(a)) - (y) * sindf(a)) + (vy) * ((y) * (z) * (1.0f - cosdf(a)) + (x) * sindf(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * cosdf(a)))
+
+void func_80106508_option(Vec *pos, Vec *at, Vec *up) {
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+    f32 cx;
+    f32 cy;
+    f32 cz;
+    f32 a;
+
+    a = -90.0f;
+    dx = at->x - pos->x;
+    dy = at->y - pos->y;
+    dz = at->z - pos->z;
+    len = dx * dx + dy * dy;
+    len = HuSqrtf(len + dz * dz);
+    dx /= len;
+    dy /= len;
+    dz /= len;
+    cx = dy * dz - dz * (dy + 1.0f);
+    cy = dz * dx - dx * dz;
+    cz = dx * (dy + 1.0f) - dy * dx;
+    up->x = OP_ROT_X(dx, dy, dz, a, cx, cy, cz);
+    up->y = OP_ROT_Y(dx, dy, dz, a, cx, cy, cz);
+    up->z = OP_ROT_Z(dx, dy, dz, a, cx, cy, cz);
+    HuVecCopy3F(&D_801146F4_option[0], pos);
+    HuVecCopy3F(&D_801146F4_option[1], at);
+    HuVecCopy3F(&D_801146F4_option[2], up);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80106998_option);
 
