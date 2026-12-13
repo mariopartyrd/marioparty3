@@ -2036,4 +2036,33 @@ void func_8010BBEC_mstory1(s32 index) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48BE30", func_8010BC68_mstory1);
+void func_8010BC68_mstory1(void) {
+    s32 i;
+    s32 se;
+
+    while (TRUE) {
+        for (i = 0; i < 8; i++) {
+            if (D_801158F0_mstory1[i].unkC == 1 && HmfModelData[D_801158F0_mstory1[i].obj->model[1]].unk40 == 0.0f) {
+                se = D_801158F0_mstory1[i].unk10;
+                switch (i) {
+                    case 0:
+                        D_801158F0_mstory1[i].unk14 = CharFXPlay(se, GwStory.unk1);
+                        break;
+                    case 2:
+                        if (func_80106AFC_mstory1(4) == 0) {
+                            D_801158F0_mstory1[i].unk14 = CharFXPlay(se, 4);
+                        } else {
+                            D_801158F0_mstory1[i].unk14 = CharFXPlay(se, 1);
+                        }
+                        break;
+                    case 1:
+                    case 3:
+                    case 4:
+                    case 5:
+                        break;
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
