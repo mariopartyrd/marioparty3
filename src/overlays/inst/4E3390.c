@@ -170,7 +170,18 @@ void func_8010CBB8_inst(u8 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010CC14_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E3390", func_8010CDE4_inst);
+s16 func_8003A37C_main(void *gMes, const char *arg1, u8 arg2, s16 arg3, s16 arg4);
+
+void func_8010CDE4_inst(s32 mes, s16 x, s16 y) {
+    char *str = func_800364DC_main(mes);
+
+    D_8010DCE0_inst.index = -1;
+    D_8010DCE0_inst.index = func_8003A37C_main((u8 *)&D_8010DCE0_inst - 8, str + 1, 0, -1, -1);
+    D_8010DCE0_inst.x = x;
+    D_8010DCE0_inst.y = y;
+    func_80054904_main(D_8010DCE0_inst.groups[D_8010DCE0_inst.index], 0, D_8010DCE0_inst.x, D_8010DCE0_inst.y);
+    func_800365E8_main(str);
+}
 
 void func_8010CED0_inst(s16 x, s16 y) {
     func_80054904_main(D_8010DCE0_inst.groups[D_8010DCE0_inst.index], 0, x, y);
