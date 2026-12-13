@@ -89,7 +89,189 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_801
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_80110E60_ridiculous_relay);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_80105F48_ridiculous_relay);
+typedef struct RelayTeamEntry {
+    /* 0x00 */ s8 player;
+    /* 0x01 */ char unk01;
+    /* 0x02 */ s8 pad;
+    /* 0x03 */ char unk03;
+    /* 0x04 */ s8 unk04;
+    /* 0x05 */ char unk05[3];
+    /* 0x08 */ s32 unk08;
+} RelayTeamEntry;
+
+typedef struct RelayHud {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ char unk01[0x11];
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 unk13;
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ char unk15[7];
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s16 unk1E;
+} RelayHud;
+
+extern RelayTeamEntry *D_80111970_ridiculous_relay[4];
+extern s8 D_801119C0_ridiculous_relay;
+extern s32 D_801119C8_ridiculous_relay;
+extern u16 D_801119CC_ridiculous_relay;
+extern s32 D_801119D4_ridiculous_relay;
+extern s16 D_801119D8_ridiculous_relay;
+extern u8 D_801119DA_ridiculous_relay;
+extern s32 D_80111A30_ridiculous_relay[3];
+extern RelayHud D_80110CB6_ridiculous_relay;
+void func_80045ED0_main(s32);
+
+void func_80105F48_ridiculous_relay(void) {
+    s32 i;
+    u8 j;
+    RelayTeamEntry *p;
+
+    D_801119D4_ridiculous_relay++;
+    D_801119C8_ridiculous_relay++;
+    if (D_801119D8_ridiculous_relay == 1 && D_801119D4_ridiculous_relay == 0x1F && D_801119CC_ridiculous_relay == 0 && D_800D530C_main == 0) {
+        HuAudSeqPlay(0x32);
+    }
+    func_800E6F40_minigame();
+    switch (D_801119D8_ridiculous_relay) {
+        case 0:
+            if (D_801119D4_ridiculous_relay == 1 && D_801119CC_ridiculous_relay == 0 && D_800D530C_main == 0) {
+                D_80111A30_ridiculous_relay[0] = HuAudFXPlay(0x32D);
+                D_80111A30_ridiculous_relay[1] = HuAudFXPlay(0x32E);
+            }
+            if (func_800E6E8C_minigame() == 1) {
+                D_801119D8_ridiculous_relay = 1;
+                D_801119D4_ridiculous_relay = 0;
+            }
+            break;
+        case 1:
+            if (func_800E6E8C_minigame() == 2) {
+                D_801119D8_ridiculous_relay = 2;
+                D_801119D4_ridiculous_relay = 0;
+            }
+            break;
+        case 2:
+            if (D_801119C0_ridiculous_relay == 5) {
+                if (func_800E6E8C_minigame() == 3) {
+                    if (D_801119C0_ridiculous_relay == 5) {
+                        D_801119D8_ridiculous_relay = 5;
+                        D_801119C0_ridiculous_relay = 4;
+                    } else {
+                        D_801119D8_ridiculous_relay = 3;
+                    }
+                    D_801119D4_ridiculous_relay = 0;
+                }
+            } else {
+                D_801119D8_ridiculous_relay = 3;
+                D_801119D4_ridiculous_relay = 0;
+            }
+            if (D_801119D8_ridiculous_relay != 3) {
+                break;
+            }
+        case 3:
+            if (D_801119D4_ridiculous_relay == 0) {
+                if (func_800E6E8C_minigame() != 3) {
+                    func_800E6F1C_minigame();
+                }
+                if (D_80111A30_ridiculous_relay[2] != -1) {
+                    HuAudFXStop((s16)D_80111A30_ridiculous_relay[2]);
+                    D_80111A30_ridiculous_relay[2] = -1;
+                }
+                if (D_801119C0_ridiculous_relay == 0) {
+                    D_80110CB6_ridiculous_relay.unk00 = 0;
+                    D_80110CB6_ridiculous_relay.unk12 = D_80111970_ridiculous_relay[0]->player;
+                    GwPlayer[D_80111970_ridiculous_relay[0]->player].bonusCoin = 10;
+                } else {
+                    D_80110CB6_ridiculous_relay.unk00 = 2;
+                    D_80110CB6_ridiculous_relay.unk12 = D_80111970_ridiculous_relay[3]->player;
+                    D_80110CB6_ridiculous_relay.unk13 = D_80111970_ridiculous_relay[1]->player;
+                    D_80110CB6_ridiculous_relay.unk14 = D_80111970_ridiculous_relay[2]->player;
+                    GwPlayer[D_80111970_ridiculous_relay[1]->player].bonusCoin = 10;
+                    GwPlayer[D_80111970_ridiculous_relay[2]->player].bonusCoin = 10;
+                    GwPlayer[D_80111970_ridiculous_relay[3]->player].bonusCoin = 10;
+                }
+            }
+            if (D_801119D4_ridiculous_relay == 2) {
+                func_800E6F34_minigame(0x1E);
+            }
+            if (D_801119D4_ridiculous_relay == 0xF) {
+                for (i = 0; i < 3; i++) {
+                    if (D_80111A30_ridiculous_relay[i] != -1) {
+                        func_8004AEF0_main(D_80111A30_ridiculous_relay[i], 0xF);
+                        D_80111A30_ridiculous_relay[i] = -1;
+                    }
+                }
+            }
+            if (func_800E6E8C_minigame() == 4) {
+                D_801119D8_ridiculous_relay = 4;
+                D_801119D4_ridiculous_relay = 0;
+            }
+            break;
+        case 5:
+            if (D_801119D4_ridiculous_relay == 1) {
+                D_80110CB6_ridiculous_relay.unk00 = 4;
+                D_80110CB6_ridiculous_relay.unk1C = 0x4B;
+                D_80110CB6_ridiculous_relay.unk1E = 0x90;
+            }
+            if (func_800E6E8C_minigame() == 4) {
+                D_801119D8_ridiculous_relay = 6;
+                D_801119D4_ridiculous_relay = 0;
+            }
+            break;
+        case 4:
+            if (D_801119D4_ridiculous_relay == 0x1E) {
+                if (D_801119C0_ridiculous_relay == 0) {
+                    func_8001C5B4_main(D_80111A20_ridiculous_relay[0]->model[0], D_80111A20_ridiculous_relay[0]->motion[3]);
+                    func_8001C814_main(D_80111A20_ridiculous_relay[0]->model[0], 3, 0);
+                    func_80045ED0_main(D_80111970_ridiculous_relay[0]->unk08);
+                } else if (D_801119C0_ridiculous_relay == 1) {
+                    func_8001C5B4_main(D_80111A20_ridiculous_relay[3]->model[0], D_80111A20_ridiculous_relay[3]->motion[3]);
+                    func_8001C814_main(D_80111A20_ridiculous_relay[3]->model[0], 3, 0);
+                    func_80045ED0_main(D_80111970_ridiculous_relay[3]->unk08);
+                }
+            }
+        case 6:
+            if (func_800E6E8C_minigame() == 5) {
+                D_801119D8_ridiculous_relay = 7;
+                D_801119D4_ridiculous_relay = 0;
+            }
+            break;
+        case 7:
+            if (D_801119D4_ridiculous_relay == 1) {
+                WipeCreateOut(0, 0x14);
+            } else if (D_801119D4_ridiculous_relay >= 0x20) {
+                D_801119CC_ridiculous_relay = 1;
+            }
+            break;
+    }
+    if (_CheckFlag(0xF) != 0 && D_800D530C_main == 0 && D_801119DA_ridiculous_relay == 0 && (u16)D_801119D8_ridiculous_relay == 2) {
+        for (j = 0; j < 2; j++) {
+            p = D_80111970_ridiculous_relay[j];
+            if (p->unk04 == -1 && (D_800D5558_main[p->pad] & 0x10)) {
+                D_801119DA_ridiculous_relay = 1;
+            }
+        }
+    }
+    if (D_801119CC_ridiculous_relay != 0 || D_800D530C_main != 0 || D_801119DA_ridiculous_relay != 0) {
+        if (D_800D530C_main != 0 && D_801119DA_ridiculous_relay == 0) {
+            D_801119DA_ridiculous_relay = 1;
+        }
+        if (D_801119DA_ridiculous_relay != 0) {
+            if (D_801119DA_ridiculous_relay == 1) {
+                WipeCreateOut(0, 0x14);
+                HuAudSeqFadeOut(0x14);
+                func_8004AB0C_main(0x14);
+            }
+            D_801119DA_ridiculous_relay++;
+            if (D_801119DA_ridiculous_relay >= 0x19) {
+                HuAudSeqFadeOut(0x1E);
+                omOvlReturnEx(1);
+            }
+        } else {
+            HuAudSeqFadeOut(0x1E);
+            omOvlReturnEx(1);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_80106610_ridiculous_relay);
 
