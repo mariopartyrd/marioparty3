@@ -70,6 +70,13 @@ typedef struct CheepCheepChaseUnk1E {
     /* 0x1E */ s16 unk1E;
 } CheepCheepChaseUnk1E;
 
+extern CheepChaseSlot10 *D_8010E394_cheep_cheep_chase;
+typedef struct CheepSizes8 {
+    s8 v[8];
+} CheepSizes8;
+extern CheepSizes8 D_8010E350_cheep_cheep_chase;
+void func_8010D62C_cheep_cheep_chase(CheepChaseSlot10 *, s16);
+
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
 }
@@ -306,7 +313,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D198_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D560_cheep_cheep_chase);
+void func_8010D560_cheep_cheep_chase(void) {
+    CheepSizes8 sizes = D_8010E350_cheep_cheep_chase;
+    CheepChaseSlot10 *slots;
+    s16 i;
+
+    slots = HuMemAllocTag(0x3C0, 0x7918);
+    D_8010E394_cheep_cheep_chase = slots;
+    memset(slots, 0, 0x3C0);
+    D_8010E398_cheep_cheep_chase = HuMemAllocTag(0x80, 0x7918);
+    for (i = 0; i < 8; i++) {
+        func_8010D62C_cheep_cheep_chase(&D_8010E398_cheep_cheep_chase[i], sizes.v[i]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D62C_cheep_cheep_chase);
 
