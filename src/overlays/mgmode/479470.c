@@ -695,7 +695,47 @@ void func_801152C0_mgmode(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115590_mgmode);
+extern s16 D_8011B792_mgmode;
+void func_80118624_mgmode(s16, s16);
+
+void func_80115590_mgmode(void) {
+    u16 shadow;
+    s16 model;
+    s16 i;
+    f32 dx;
+    f32 dz;
+    f32 rot;
+    f32 t;
+    f32 ex;
+
+    model = D_8011B8B8_mgmode[0];
+    shadow = D_8011B8B8_mgmode[9];
+    dx = 198.0f;
+    dz = 210.0f;
+    func_8001C258_main(model, 4, 0);
+    func_8001C258_main(shadow, 4, 0);
+    func_8001F304_main(model, D_8011B792_mgmode);
+    func_8001C814_main(model, 2, 2);
+    rot = atan2df(dx, dz) + 180.0f;
+    Hu3DModelPosSet(model, 200.0f, 0.0f, -122.0f);
+    Hu3DModelRotSet(model, 0.0f, rot, 0.0f);
+    for (i = 0; i < 16; i++) {
+        t = 1.0f - i / 15.0f;
+        ex = 2.0f;
+        Hu3DModelPosSet(model, dx * t + ex, 0.0f, dz * t + -332.0f);
+        func_80118624_mgmode(shadow, model);
+        if (i < 12 && i % 5 == 0) {
+            func_8004AC5C_main(GwPlayer[0].chr + 0x29, 0);
+        }
+        HuPrcVSleep();
+    }
+    func_8001C624_main(model, D_8011B790_mgmode, 0, 8, 2);
+    for (i = 0; i < 9; i++) {
+        t = 1.0f - i / 8.0f;
+        HmfModelData[model].rot.y = t * rot;
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115848_mgmode);
 
