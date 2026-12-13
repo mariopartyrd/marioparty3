@@ -162,7 +162,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80106EF8_duelres
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010709C_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010753C_duelresult);
+void func_8010753C_duelresult(omObjData *obj) {
+    f32 scale = sinf(obj->rot.x * 0.017453292519943295) * 0.3f + 1.0;
+    DuelResultSprSlot *slots;
+    s32 i;
+
+    for (i = 0; i < obj->work[1]; i++) {
+        slots = D_8010D900_duelresult;
+        HuSprScaleSet(slots[obj->work[0]].group, i, scale, scale);
+    }
+    obj->rot.x += 30.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107644_duelresult);
 
