@@ -501,7 +501,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114048_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801141EC_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114344_mgmode);
+void func_80116A48_mgmode(s32, s32, f32, f32);
+
+void func_80114344_mgmode(void) {
+    f32 s;
+    s16 i;
+
+    HuAudFXPlay(0x244);
+    for (i = 0; i < 11; i++) {
+        s = cosdf(i / 10.0f * 90.0f);
+        func_80116A48_mgmode(D_801194C0_mgmode, 0, s, s);
+        HuPrcVSleep();
+    }
+    func_801168E0_mgmode(D_801194C0_mgmode);
+    D_801194C0_mgmode = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114404_mgmode);
 
