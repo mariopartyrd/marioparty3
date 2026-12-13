@@ -2606,7 +2606,44 @@ void func_8010DC6C_modesel(s32 mode) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010DE88_modesel);
+void func_8010E280_modesel(s32, s32);
+
+void func_8010DE88_modesel(s32 sel) {
+    switch (sel) {
+        case 0:
+        case 1:
+        case 2:
+            func_800E905C_minigame(D_80110BDA_modesel);
+            func_8010E280_modesel(1, 2);
+            break;
+        case 3:
+            func_80109188_modesel(3, 8);
+            func_8010E280_modesel(1, 3);
+            break;
+        case 4:
+        case 5:
+            func_80109188_modesel(5, 8);
+            func_8010E280_modesel(1, 5);
+            break;
+        case 7:
+            func_80109188_modesel(7, 8);
+            func_8010E280_modesel(1, 7);
+            break;
+        case 8:
+            func_80109188_modesel(8, 8);
+            func_8010E280_modesel(1, 8);
+            break;
+        case 9:
+            func_80109188_modesel(9, 8);
+            func_8010E280_modesel(1, 9);
+            break;
+        case 10:
+            func_800465D0_main();
+            func_80109188_modesel(10, 8);
+            func_8010E280_modesel(1, 10);
+            break;
+    }
+}
 
 void func_8010DF70_modesel(void) {
     func_80105EA8_modesel(1, 0x88);
