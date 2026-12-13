@@ -35,7 +35,7 @@ typedef struct UnkOpening0C {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ char unk_02[2];
     /* 0x04 */ s32 unk_04;
-    /* 0x08 */ char unk_08[4];
+    /* 0x08 */ s32 unk_08;
 } UnkOpening0C; // sizeof 0xC
 
 typedef struct UnkOpening1C {
@@ -609,7 +609,20 @@ void func_80107A4C_opening(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80107A90_opening);
+void func_80107A90_opening(s32 index) {
+    if (D_801171B8_opening[index].unk_08 == 3) {
+        func_80060EA8_main(D_801171B8_opening[index].unk_00, 1);
+        func_800610E0_main(D_801171B8_opening[index].unk_00);
+    } else {
+        func_8005FE90_main(D_801171B8_opening[index].unk_00);
+        func_8005F364_main(D_801171B8_opening[index].unk_00);
+        D_801171B8_opening[index].unk_00 = -1;
+    }
+    if (D_801171B8_opening[index].unk_04 != 0) {
+        func_80019C00_main((void *)D_801171B8_opening[index].unk_04);
+        D_801171B8_opening[index].unk_04 = 0;
+    }
+}
 
 void func_80107B74_opening(void) {
     s32 i;
