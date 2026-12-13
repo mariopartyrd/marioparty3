@@ -122,7 +122,67 @@ extern Gfx D_8010E190_log_jam[];
 extern s16 D_800CDD6A_main;
 extern HmfModel *HmfModelData;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_801059A0_log_jam);
+typedef struct LogJamWork10 {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ s16 digits;
+    /* 0x08 */ char unk08[4];
+    /* 0x0C */ s16 sprite;
+    /* 0x0E */ s16 sprite2;
+} LogJamWork10;
+
+extern LogJamWork10 *D_8010E5CC_log_jam;
+
+typedef struct LogJamMgInfo {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ s8 unk01;
+    /* 0x02 */ char unk02[0x26];
+} LogJamMgInfo; // sizeof 0x28
+
+extern u16 D_800EC280_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s32 D_8010E598_log_jam;
+extern s32 D_8010E59C_log_jam;
+extern s32 D_8010E5A0_log_jam;
+extern s32 D_8010E5A4_log_jam;
+extern s32 D_8010E5A8_log_jam;
+extern s16 D_8010E5BC_log_jam;
+extern omObjData *D_8010E590_log_jam;
+extern LogJamMgInfo D_8010E640_log_jam;
+void func_80105B9C_log_jam(omObjData *obj);
+void func_800E5EA0_minigame(LogJamMgInfo *);
+s16 func_8000B638_main(void);
+
+void func_801059A0_log_jam(void) {
+    u8 cam;
+
+    Hu3DAnimInit(0x32);
+    omInitObjMan(0x32, 0);
+    func_8004A208_main();
+    func_800142A0_main(0x10);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -56.0f, 50.0f, 56.0f);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 30.0f, 80.0f, 4000.0f);
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    D_800EC1B8_minigame = 0;
+    D_8010E5A0_log_jam = 900;
+    D_8010E59C_log_jam = 0;
+    D_8010E598_log_jam = 0;
+    D_8010E5A4_log_jam = -1;
+    D_8010E5A8_log_jam = 0;
+    D_8010E5BC_log_jam = -1;
+    D_8010E5CC_log_jam = HuMemAllocTag(0x40, 0x7918);
+    D_8010E590_log_jam = omAddObj(0x20, 0, 0, -1, func_80105B9C_log_jam);
+    memset(&D_8010E640_log_jam, 0, sizeof(D_8010E640_log_jam));
+    D_8010E640_log_jam.unk01 = 4;
+    func_800E5EA0_minigame(&D_8010E640_log_jam);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
 
@@ -551,15 +611,6 @@ s32 func_8010A300_log_jam(s32 arg0) {
     return temp_s1 & 0xFFFF;
 }
 
-typedef struct LogJamWork10 {
-    /* 0x00 */ char unk00[6];
-    /* 0x06 */ s16 digits;
-    /* 0x08 */ char unk08[4];
-    /* 0x0C */ s16 sprite;
-    /* 0x0E */ s16 sprite2;
-} LogJamWork10;
-
-extern LogJamWork10 *D_8010E5CC_log_jam;
 extern s16 D_8010E090_log_jam[];
 s32 func_8010A300_log_jam(s32 arg0);
 void func_8010A4C0_log_jam(omObjData *obj);
