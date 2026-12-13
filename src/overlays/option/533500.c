@@ -1873,7 +1873,32 @@ s32 func_8010BACC_option(s32 sel) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010BFA4_option);
+void func_8010BFA4_option(s32 mode) {
+    s32 x;
+    s32 y;
+    Vec *p;
+
+    x = 0xA0;
+    y = 0x78;
+    switch (mode) {
+        case 1:
+            p = &D_8011388C_option;
+            break;
+        case 2:
+            p = &D_80113898_option;
+            break;
+        case 3:
+            p = &D_801138A4_option;
+            break;
+        case 0:
+        default:
+            goto end;
+    }
+    func_80109908_option(p->x, p->y, p->z, &x, &y);
+end:
+    func_801096B8_option(0, x, y);
+    func_801096E4_option(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010C04C_option);
 
