@@ -1166,7 +1166,22 @@ void func_80114150_opening(s32 index, f32 x, f32 y, f32 z, s32 maxTime) {
     D_80117388_opening[index].maxTime = maxTime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80114250_opening);
+void func_80113AE8_opening(omObjData *obj);
+
+void func_80114250_opening(s32 index, s32 model, f32 x, f32 y, f32 z) {
+    opDemoObjCreate(index, (void (*)(void))func_80113AE8_opening);
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = 20;
+    D_80117388_opening[index].u.move.model = model;
+    D_80117388_opening[index].u.move.unk28.x = D_80117388_opening[index].u.move.unk28.y =
+        D_80117388_opening[index].u.move.unk28.z = 0.0f;
+    D_80117388_opening[index].u.move.unk28.x = rand8();
+    D_80117388_opening[index].u.move.unk28.y = rand8();
+    D_80117388_opening[index].u.move.start.x = x;
+    D_80117388_opening[index].u.move.start.y = y;
+    D_80117388_opening[index].u.move.start.z = z;
+    func_80113AE8_opening(D_80117388_opening[index].obj);
+}
 
 extern Gfx D_80114BE8_opening[];
 
