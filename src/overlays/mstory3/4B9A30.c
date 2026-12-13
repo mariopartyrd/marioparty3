@@ -1,4 +1,6 @@
 #include "common.h"
+extern s16 D_80115D96_mstory3;
+
 extern Vec D_80115478_mstory3[];
 
 extern Vec D_80115400_mstory3[];
@@ -2178,7 +2180,17 @@ void func_8011475C_mstory3(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80114920_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_801149D0_mstory3);
+void func_801149D0_mstory3(void) {
+    while (TRUE) {
+        if (D_80115D96_mstory3 == 1) {
+            HmfModelData[CAST(8).obj->model[2]].rot.y += 12.0f;
+            HmfModelData[CAST(8).obj->model[7]].pos.x = HmfModelData[CAST(8).obj->model[4]].pos.x;
+            HmfModelData[CAST(8).obj->model[7]].pos.y = -85.8f;
+            HmfModelData[CAST(8).obj->model[7]].pos.z = HmfModelData[CAST(8).obj->model[4]].pos.z;
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80114AF8_mstory3(void) {
 }
