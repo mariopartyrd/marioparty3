@@ -365,7 +365,19 @@ void func_80105D74_option(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80105DA0_option);
+void func_80105D74_option(void);
+
+void func_80105DA0_option(s16 model, f32 fov) {
+    if (D_801146F0_option.unk00 != 0) {
+        func_80105E40_option();
+    }
+    func_80013320_main(model, 0);
+    D_801146F0_option.unk34 = model;
+    D_801146F0_option.unk28 = fov;
+    Hu3DCamSetPerspective(0, fov, D_801146F0_option.unk2C, D_801146F0_option.unk30);
+    func_80012E54_main(0);
+    D_801146F0_option.unk00 = (s32)omAddPrcObj(func_80105D74_option, 0x5000, 0x2000, 0);
+}
 
 void func_80105E40_option(void) {
     if (D_801146F0_option.unk00 != 0) {
