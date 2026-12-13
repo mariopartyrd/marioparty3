@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct MsCurItem {
     /* 0x0 */ s16 spr;
     /* 0x2 */ s16 on;
@@ -173,7 +174,24 @@ extern TextWindow *D_800CC69C_main;
 
 extern s8 D_800CBB6E_main[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D060_msetup);
+typedef struct MsetupMenuEnt {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ s8 unk03;
+    /* 0x04 */ char unk04[5];
+    /* 0x09 */ u8 unk09;
+    /* 0x0A */ char unk0A[6];
+} MsetupMenuEnt; // sizeof 0x10
+
+typedef struct MsetupMenu {
+    /* 0x00 */ char unk00[0x84];
+    /* 0x84 */ MsetupMenuEnt *ents;
+} MsetupMenu;
+
+void func_8010D060_msetup(MsetupMenu *menu, s16 i) {
+    if (menu->ents[i].unk03 != -1) {
+        menu->ents[i].unk09 |= 0x80;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D094_msetup);
 
