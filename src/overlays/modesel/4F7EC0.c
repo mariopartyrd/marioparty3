@@ -2418,7 +2418,60 @@ void func_8010DFD0_modesel(s32 arg0) {
     func_8010601C_modesel(1, x, y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010E000_modesel);
+extern Vec D_8010F304_modesel[];
+
+void func_8010E000_modesel(s32 sel, s32 *outX, s32 *outY) {
+    Vec pos;
+    Vec2f screen;
+    s32 idx;
+
+    idx = 0;
+    switch (sel) {
+        case 0:
+        case 1:
+        case 2:
+            idx = D_80110BD8_modesel + 8;
+            break;
+        case 3:
+            idx = 3;
+            break;
+        case 4:
+        case 5:
+        case 6:
+            idx = 4;
+            break;
+        case 7:
+            idx = 0;
+            break;
+        case 8:
+            idx = 1;
+            break;
+        case 9:
+            idx = 2;
+            break;
+        case 10:
+            if (func_800465D0_main() == 0) {
+                idx = (GwStory.unk0 == 0xC) ? 7 : 6;
+            } else {
+                idx = 6;
+            }
+            break;
+        case 14:
+            *outX = 0x70;
+            *outY = 0x3C;
+            return;
+        case 15:
+            *outX = 0x110;
+            *outY = 0x3C;
+            return;
+    }
+    pos.x = D_8010F304_modesel[idx].x;
+    pos.y = D_8010F304_modesel[idx].y;
+    pos.z = D_8010F304_modesel[idx].z;
+    Hu3DCam3DToScreen(0, &pos, &screen);
+    *outX = screen.x;
+    *outY = screen.y;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010E138_modesel);
 
