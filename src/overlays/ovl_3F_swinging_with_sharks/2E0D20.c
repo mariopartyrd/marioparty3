@@ -54,6 +54,17 @@ extern s16 D_8010B93C_swinging_with_sharks;
 extern s16 D_8010BAF8_swinging_with_sharks[];
 extern u16 D_8010BB20_swinging_with_sharks[];
 
+typedef struct SharksPoseView {
+    s32 file;
+    s32 attr;
+    s16 unk8;
+    s16 motAttr;
+    Vec pos;
+    Vec rot;
+} SharksPoseView;
+extern s16 D_8010B948_swinging_with_sharks[];
+extern s16 D_8010B9DC_swinging_with_sharks;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801059A0_swinging_with_sharks);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B770_swinging_with_sharks);
@@ -166,7 +177,24 @@ void func_80109730_swinging_with_sharks(SharksModelPose *poses, s16 index, s16 m
     Hu3DModelRotSet(model, pose->rot.x, pose->rot.y, pose->rot.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_8010979C_swinging_with_sharks);
+void func_8010979C_swinging_with_sharks(SharksModelPose *poses) {
+    SharksPoseView *pose = (SharksPoseView *)poses;
+    s16 model;
+    s16 i;
+
+    for (i = 0; pose->file != -1; pose++, i++) {
+        if ((pose->file & 0xFFFF0000) == 0xFFFF0000) {
+            pose->file = func_80017BB8_main(D_8010B9DC_swinging_with_sharks, (s16)pose->file);
+        }
+        model = func_8000B108_main(pose->file, pose->attr | 0x288);
+        (&D_8010B8E0_swinging_with_sharks)[i] = model;
+        func_80109730_swinging_with_sharks(poses, i, model);
+        D_8010B948_swinging_with_sharks[i] = HmfModelData[model].unk02;
+        if (D_8010B948_swinging_with_sharks[i] != -1) {
+            func_8001C814_main(model, -1, pose->motAttr);
+        }
+    }
+}
 
 void func_801098C0_swinging_with_sharks(omObjData *obj) {
     if (D_8010ACE1_swinging_with_sharks != 0 || D_800D530C_main != 0) {
