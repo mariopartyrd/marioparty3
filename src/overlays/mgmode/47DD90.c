@@ -250,7 +250,47 @@ void func_801177BC_mgmode(Vec *arg0, Vec *arg1) {
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801177BC_mgmode);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801178E0_mgmode);
+#define MM_ROT_X(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) + (vy) * ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) + (vz) * ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)))
+#define MM_ROT_Y(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (y) * (1.0f - cosdf(a)) + (z) * sindf(a)) + (vy) * ((y) * (y) + (1.0f - (y) * (y)) * cosdf(a)) + (vz) * ((y) * (z) * (1.0f - cosdf(a)) - (x) * sindf(a)))
+#define MM_ROT_Z(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (z) * (1.0f - cosdf(a)) - (y) * sindf(a)) + (vy) * ((y) * (z) * (1.0f - cosdf(a)) + (x) * sindf(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * cosdf(a)))
+
+void func_801178E0_mgmode(Vec *center, Vec *rot, f32 zoom, Vec *pos, Vec *at, Vec *up) {
+    f32 rx;
+    f32 ry;
+    f32 rz;
+    f32 ux;
+    f32 uy;
+    f32 uz;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+
+    rx = rot->x;
+    ry = rot->y;
+    rz = rot->z;
+    pos->x = sindf(ry) * cosdf(rx) * zoom + center->x;
+    pos->y = -sindf(rx) * zoom + center->y;
+    pos->z = cosdf(ry) * cosdf(rx) * zoom + center->z;
+    *at = *center;
+    ux = sindf(ry) * sindf(rx);
+    uy = cosdf(rx);
+    uz = cosdf(ry) * sindf(rx);
+    dx = at->x - pos->x;
+    dy = at->y - pos->y;
+    dz = at->z - pos->z;
+    len = dx * dx + dy * dy;
+    len = HuSqrtf(len + dz * dz);
+    dx /= len;
+    dy /= len;
+    dz /= len;
+    up->x = MM_ROT_X(dx, dy, dz, rz, ux, uy, uz);
+    up->y = MM_ROT_Y(dx, dy, dz, rz, ux, uy, uz);
+    up->z = MM_ROT_Z(dx, dy, dz, rz, ux, uy, uz);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80117DD0_mgmode);
 
