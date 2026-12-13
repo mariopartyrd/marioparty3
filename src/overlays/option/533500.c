@@ -1967,7 +1967,7 @@ void func_8010C3E4_option(s32, s16, s16);
 void func_8010D5B0_option(s32, s16, s16);
 s16 func_80113218_option(s32);
 
-s32 func_8010BACC_option(s32 sel) {
+s32 func_8010BACC_option(s32 sel, s32 btn) {
     Vec pos;
     Vec target;
     s16 model;
@@ -2075,7 +2075,7 @@ s32 func_8010BACC_option(s32 sel) {
     return ret;
 }
 
-void func_8010BFA4_option(s32 mode) {
+void func_8010BFA4_option(s32 mode, s32 btn) {
     s32 x;
     s32 y;
     Vec *p;
@@ -2102,7 +2102,66 @@ end:
     func_801096E4_option(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010C04C_option);
+s32 func_801130E8_option(s32);
+extern Vec D_801136AC_option[];
+
+s32 func_8010C04C_option(void) {
+    s32 x;
+    s32 y;
+    s32 btn;
+    s32 sel;
+    s32 ret;
+
+    func_801133BC_option(0, 0x4E0D);
+    func_80113490_option(0);
+    func_80113408_option(0, 0x4E10);
+    sel = 1;
+    func_80107758_option(&D_8011367C_option[0], &D_8011367C_option[1], 20);
+    HuPrcSleep(20);
+    func_80109908_option(D_8011388C_option.x, D_8011388C_option.y, D_8011388C_option.z, &x, &y);
+    func_80112028_option(0, x, y);
+    func_80113384_option(0);
+    func_8010BFA4_option(1, 0);
+    while (TRUE) {
+        btn = D_800D5558_main[0];
+        btn |= func_801130E8_option(0);
+        if (btn & 0x8000) {
+            ret = func_8010BACC_option(sel, btn);
+            if (ret != -1) {
+                sel = ret;
+                break;
+            }
+        } else if (btn & 0xF00) {
+            sel = func_8010B68C_option(sel, btn);
+        } else if (btn & 0x4000) {
+            func_801133A0_option(0);
+            func_80113440_option(0);
+            if (sel >= 0) {
+                if (sel < 3) {
+                    Vec pos;
+                    Vec at;
+
+                    sel = 3;
+                    HuVecCopy3F(&pos, &D_801136AC_option[0]);
+                    HuVecCopy3F(&at, &D_801136AC_option[1]);
+                    func_80107758_option(&pos, &at, 20);
+                    HuPrcSleep(20);
+                } else {
+                    sel = 3;
+                }
+            } else {
+                sel = 3;
+            }
+            func_80113424_option(0);
+            func_80113408_option(0, 0x4E12);
+            func_80113384_option(0);
+        }
+        func_8010BFA4_option(sel, btn);
+        HuPrcVSleep();
+    }
+    func_801133EC_option(0);
+    return sel;
+}
 
 s32 func_8010C04C_option(void);
 void func_80112B08_option(void);
