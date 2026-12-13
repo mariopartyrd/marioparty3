@@ -2034,7 +2034,16 @@ void func_80113800_mstory3(omObjData *obj) {
     D_80115D2C_mstory3 = func_80113874_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80113874_mstory3);
+void func_80113874_mstory3(void) {
+    omObjData *a = CAST(6).obj;
+    omObjData *b = CAST(7).obj;
+    omObjData *d = CAST(5).obj;
+
+    HmfModelData[a->model[2]].pos.x = HmfModelData[a->model[1]].pos.x += 10.0f;
+    HmfModelData[b->model[2]].pos.x = HmfModelData[b->model[1]].pos.x += 10.0f;
+    HmfModelData[d->model[1]].pos.x += 10.0f;
+    HmfModelData[d->model[2]].pos.x += 10.0f;
+}
 
 void func_80113960_mstory3(void) {
 }
