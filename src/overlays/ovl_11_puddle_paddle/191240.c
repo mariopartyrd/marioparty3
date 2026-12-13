@@ -183,7 +183,9 @@ void func_80105CE0_puddle_paddle(void) {
 }
 
 typedef struct PuddleTeam64 {
-    /* 0x00 */ char unk00[0x20];
+    /* 0x00 */ char unk00[0x18];
+    /* 0x18 */ f32 angle;
+    /* 0x1C */ char unk1C[4];
     /* 0x20 */ s8 count;
     /* 0x21 */ char unk21;
     /* 0x22 */ s16 player[2];
@@ -196,13 +198,15 @@ typedef struct PuddleTeam64 {
 
 typedef struct PuddlePlayer5C {
     /* 0x00 */ s16 player;
-    /* 0x02 */ char unk02[2];
+    /* 0x02 */ s16 chr;
     /* 0x04 */ s32 flags;
     /* 0x08 */ char unk08[6];
     /* 0x0E */ s16 unk0E;
     /* 0x10 */ s8 blink;
     /* 0x11 */ s8 timer;
-    /* 0x12 */ char unk12[0x3E];
+    /* 0x12 */ char unk12[0x36];
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char unk4C[4];
     /* 0x50 */ s16 team;
     /* 0x52 */ s16 unk52;
     /* 0x54 */ s16 unk54;
@@ -335,7 +339,98 @@ void func_80106B6C_puddle_paddle(s16 src, s16 dst, u16 id) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106CE4_puddle_paddle);
+typedef struct PuddleVec2 {
+    Vec v[2];
+} PuddleVec2;
+
+extern PuddleVec2 D_80111614_puddle_paddle;
+
+typedef struct PuddleFileList {
+    s32 file[8];
+} PuddleFileList;
+
+typedef struct PuddleNameTable {
+    char name[8][2][32];
+} PuddleNameTable;
+
+typedef struct PuddleMgSetup {
+    /* 0x00 */ char unk00[0x57];
+    /* 0x57 */ s8 player;
+} PuddleMgSetup;
+
+extern PuddleFileList D_801113D4_puddle_paddle;
+extern PuddleFileList D_801113F4_puddle_paddle;
+extern PuddleNameTable D_80111414_puddle_paddle;
+extern u16 D_8011122C_puddle_paddle;
+extern u16 D_800EC280_minigame;
+extern s32 D_800A178C_main[][6];
+s16 func_8002C834_main(HmfData *, char *);
+void func_80106B6C_puddle_paddle(s16 src, s16 dst, u16 id);
+void func_80109804_puddle_paddle(UnkPuddlePaddle *arg0, s16 arg1, u8 arg2);
+void func_801094C4_puddle_paddle();
+void func_80109718_puddle_paddle();
+void func_801073AC_puddle_paddle(omObjData *obj);
+
+void func_80106CE4_puddle_paddle(omObjData *obj) {
+    PuddleFileList files = D_801113D4_puddle_paddle;
+    PuddleFileList files2 = D_801113F4_puddle_paddle;
+    s32 attr = 0x2B9;
+    PuddleNameTable names = D_80111414_puddle_paddle;
+    f32 ang[2] = { 0.0f, 180.0f };
+    PuddleVec2 pos = D_80111614_puddle_paddle;
+    f32 x;
+    PuddlePlayer5C *pl;
+    s16 id;
+    f32 angle;
+    s32 model;
+    s32 motion;
+
+    obj->work[0] = D_800EC280_minigame;
+    obj->work[1] = D_800EC280_minigame + 3;
+    pl = &((PuddlePlayer5C *)D_80111654_puddle_paddle)[obj->work[0]];
+    pl->chr = GwPlayer[obj->work[0]].chr;
+    model = D_800A178C_main[pl->chr][0];
+    motion = D_800A178C_main[pl->chr][1];
+    func_800E1BA8_minigame(obj, model, motion, (u16)obj->work[0], attr, attr);
+    obj->model[9] = id = func_8000B108_main(files.file[pl->chr] | 0x320000, attr);
+    D_8011122C_puddle_paddle = func_8002C834_main(HmfModelData[obj->model[0]].hmf, names.name[pl->chr][0]);
+    func_80106B6C_puddle_paddle(id, obj->model[0], D_8011122C_puddle_paddle);
+    obj->model[10] = id = func_8000B108_main(files2.file[pl->chr] | 0x320000, attr);
+    D_8011122C_puddle_paddle = func_8002C834_main(HmfModelData[obj->model[0]].hmf, names.name[pl->chr][1]);
+    func_80106B6C_puddle_paddle(id, obj->model[0], D_8011122C_puddle_paddle);
+    obj->trans.z = 200.0f;
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(pl->chr, 0x98), 0, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(pl->chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(pl->chr, 0x9E), 1, 0);
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(pl->chr, 0x37), 1, 999);
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(pl->chr, 0x92), 0, 0);
+    func_800E5A00_minigame(obj, 0x28, func_80017BB8_main(pl->chr, 0x93), 0, 0);
+    func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(pl->chr, 0x94), 0, 0);
+    func_800E5A00_minigame(obj, 0x29, func_80017BB8_main(pl->chr, 0x95), 0, 0);
+    func_80109804_puddle_paddle((UnkPuddlePaddle *)pl, 0, 1);
+    func_800E5690_minigame(obj, 0);
+    pl->unk0E = -1;
+    pl->unk48 = ang[pl->blink];
+    angle = pl->unk48 + ((PuddleTeam64 *)D_80111650_puddle_paddle)[pl->team].angle;
+    if (angle > 360.0f) {
+        angle -= 360.0f;
+    }
+    x = pos.v[pl->team].x + sindf(angle) * 20.0f * 5.0f * 0.7f;
+    Hu3DModelPosSet(obj->model[0], x,
+                    pos.v[pl->team].y + 37.0f,
+                    pos.v[pl->team].z + cosdf(angle) * 20.0f * 5.0f * 0.7f);
+    pl->player = ((PuddleMgSetup *)obj->data)->player;
+    pl->flags = 1;
+    pl->active = 0;
+    pl->unk58 = 0;
+    obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    D_800EC280_minigame++;
+    func_8010B8B4_puddle_paddle(obj, obj->work[1], 0, 4);
+    func_8010BA04_puddle_paddle(obj->work[1], 0xF, (s32)pl, (s32)func_801094C4_puddle_paddle, 0);
+    func_8010BA04_puddle_paddle(obj->work[1], 0xFFFF, (s32)pl, (s32)func_80109718_puddle_paddle, 0);
+    obj->func = func_801073AC_puddle_paddle;
+}
 
 void func_801073AC_puddle_paddle(omObjData *obj) {
     func_8010BC14_puddle_paddle((s8)obj->work[1]);
@@ -348,11 +443,6 @@ typedef struct PuddleModelList {
     /* 0x04 */ s16 *models;
 } PuddleModelList;
 
-typedef struct PuddleVec2 {
-    Vec v[2];
-} PuddleVec2;
-
-extern PuddleVec2 D_80111614_puddle_paddle;
 void *func_8010B8B4_puddle_paddle(omObjData *obj, s8 id, s32 arg2, s32 arg3);
 s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, s8 arg4);
 void func_8010A398_puddle_paddle(void);
