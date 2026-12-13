@@ -1,4 +1,14 @@
 #include "common.h"
+typedef struct Unk {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s16 (*unk_04)[2];
+} Unk; // sizeof 0x8
+extern const Unk D_80112088_mstory4[6];
+extern const s32 D_801120B8_mstory4[];
+extern s16 D_80112378_mstory4[];
+extern s16 D_801123A4_mstory4;
+extern s16 D_80112326_mstory4;
 
 extern Vec D_80111DDC_mstory4;
 extern Vec D_80111DF4_mstory4;
@@ -2845,7 +2855,68 @@ void func_8010F588_mstory4(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010F660_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010F910_mstory4);
+void func_8010F910_mstory4(void) {
+    omObjData *obj;
+    void *data;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    obj = D_801122B8_mstory4;
+    data = DataRead(0x1D001D);
+    k = 0;
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < D_80112088_mstory4[i].unk_00; j++) {
+            D_801123A4_mstory4 = func_80055810_main(data);
+            D_80112378_mstory4[k] = InitEspriteSlot(D_801123A4_mstory4, 0, 1);
+            func_8000BBD4_main(D_80112378_mstory4[k], D_80112088_mstory4[i].unk_04[j][0], D_80112088_mstory4[i].unk_04[j][1]);
+            func_8000BC48_main(D_80112378_mstory4[k], 0x1000);
+            func_8000BEAC_main(D_80112378_mstory4[k], 0xFF, 0xFF, 0xDC);
+            func_8000BC48_main(D_80112378_mstory4[k], 8);
+            func_8000BBFC_main(D_80112378_mstory4[k], 0xFF);
+            func_8000BB94_main(D_80112378_mstory4[k]);
+            k++;
+        }
+    }
+    HuMemMemoryFreePerm(data);
+    func_8001C258_main(obj->model[6], 4, 4);
+    func_8010EF28_mstory4(0);
+    func_8010EF00_mstory4(1);
+    D_80111AD0_mstory4.x = 0.0f;
+    D_80111AD0_mstory4.y = 40.0f;
+    D_80111AD0_mstory4.z = 310.0f;
+    D_80111ADC_mstory4.x = 0.0f;
+    D_80111ADC_mstory4.y = -270.0f;
+    D_80111ADC_mstory4.z = -180.0f;
+    HuPrcVSleep();
+    HuPrcSleep(90);
+    func_800138EC_main(D_80112326_mstory4, 1, 0);
+    HuPrcSleep(10);
+    HuAudFXPlay(0x24E);
+    for (j = 1; j < 7; j++) {
+        func_8010EF00_mstory4(j + 1);
+        func_8010EF50_mstory4(j + 1, 0);
+        for (i = 0; i < D_801120B8_mstory4[j]; i++) {
+            func_8010EF50_mstory4(j + 1, 256.0f / D_801120B8_mstory4[j] * i);
+            HuPrcVSleep();
+        }
+        func_8010EF28_mstory4(j);
+        func_8010EF50_mstory4(j + 1, 0x100);
+    }
+    HuAudFXPlay(0x227);
+    k = 0;
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < D_80112088_mstory4[i].unk_00; j++) {
+            func_8000BD94_main(D_80112378_mstory4[k], 0, 0);
+            func_8000BDDC_main(D_80112378_mstory4[k], 1);
+            func_8000BB54_main(D_80112378_mstory4[k]);
+            HuPrcSleep(1);
+            k++;
+        }
+    }
+    func_8010F010_mstory4();
+    HuPrcSleep(129);
+}
 
 void func_8000BB94_main(u16);           /* extern */
 void func_8000BD94_main(u16, s32, s32); /* extern */
@@ -2877,10 +2948,7 @@ extern Vec D_80111AD0_mstory4;
 extern Vec D_80111ADC_mstory4;
 extern s32 D_80111B8C_mstory4;
 
-typedef struct Unk {
-    s16 unk_00;
-    char unk_02[6];
-} Unk; // sizeof 0x8
+// Unk is defined near the top of the file
 
 extern const Unk D_80112088_mstory4[6];
 
