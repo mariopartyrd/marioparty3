@@ -1207,7 +1207,33 @@ void func_80115E4C_mgmode(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115E9C_mgmode);
+extern u8 D_8011B510_mgmode[];
+void func_8003A37C_main(MgModeGMes *, u8 *, s32, s32, s32);
+
+void func_80115E9C_mgmode(s32 mes, s32 x, s32 y) {
+    u8 *str;
+    s16 len;
+    s16 i;
+    s16 n;
+
+    str = func_800364DC_main((void *)mes);
+    len = strlen(str);
+    n = 0;
+    for (i = 0; i <= len; i++) {
+        if (str[i] >= '0') {
+            D_8011B510_mgmode[n++] = str[i];
+        }
+    }
+    D_8011B510_mgmode[n] = 0;
+    func_800365E8_main(str);
+    D_8011B810_mgmode.len = n;
+    func_8003A37C_main(&D_8011B810_mgmode, D_8011B510_mgmode, 0, -1, -1);
+    for (i = 0; i < D_8011B810_mgmode.len; i++) {
+        HuSprPriSet(D_8011B810_mgmode.strGId[0], i + 1, 10);
+        HuSprScaleSet(D_8011B810_mgmode.strGId[0], i + 1, 0.7f, 1.0f);
+    }
+    func_80054904_main(D_8011B810_mgmode.strGId[0], 0, x, y);
+}
 
 void func_80116024_mgmode(void) {
     s16 i;
