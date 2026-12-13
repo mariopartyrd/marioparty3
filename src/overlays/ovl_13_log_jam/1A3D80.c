@@ -364,7 +364,7 @@ typedef struct LogJamPlayerWork {
     /* 0x00 */ void *unk00;
     /* 0x04 */ void *unk04;
     /* 0x08 */ void *unk08;
-    /* 0x0C */ char unk0C[4];
+    /* 0x0C */ void *unk0C;
     /* 0x10 */ s16 side;
     /* 0x12 */ s16 score;
     /* 0x14 */ char unk14[2];
@@ -388,7 +388,7 @@ extern Vec D_8010DF30_log_jam[];
 extern Vec D_8010E1F0_log_jam;
 u8 func_800E6E8C_minigame(void);
 extern LogJamColor D_8010DF4C_log_jam;
-void func_80107080_log_jam(void *, LogJamPlayerWork *);
+void func_80107080_log_jam(omObjData *, LogJamPlayerWork *);
 void func_80107C84_log_jam(omObjData *, LogJamPlayerWork *);
 LogJamEntry78 *func_8010910C_log_jam(s16 index);
 s32 func_8010A9D4_log_jam(Vec *pos, Vec *vel, Vec *scale, f32 speed, RGBA *color);
@@ -619,8 +619,6 @@ void func_80106FAC_log_jam(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80107080_log_jam);
-
 typedef struct LogJamJumpWork {
     /* 0x00 */ s16 side;
     /* 0x02 */ char unk02[4];
@@ -661,6 +659,244 @@ void func_8010C6A4_log_jam(omObjData *obj, s16 motion, s16 value);
 void func_8010C7D0_log_jam(omObjData *obj);
 void func_8010CAC0_log_jam(omObjData *obj, s32 arg1, s32 arg2);
 void func_800E4C88_minigame(omObjData *, s32, f32, f32, f32, f32, s32);
+
+extern Vec D_8010DEC0_log_jam[];
+extern f32 D_8010DF20_log_jam[];
+extern f32 D_8010E010_log_jam[];
+void func_80108840_log_jam(omObjData *obj, LogJamCpuCtx *ctx);
+f32 func_8010C4B4_log_jam(f32 a, f32 b, f32 c);
+s32 func_8010AE58_log_jam(Vec *pos, Vec *vel, Vec *scale, f32 speed, RGBA *color);
+
+void func_80107080_log_jam(omObjData *obj, LogJamPlayerWork *pw) {
+    f32 mtx[4][4];
+    Vec scale = D_8010E1F0_log_jam;
+    Vec pos;
+    f32 t = 0.0f;
+    LogJamJumpWork *work = (LogJamJumpWork *)func_8010C588_log_jam(obj);
+    HmfModel *model = &HmfModelData[obj->model[0]];
+    LogJamJumpWork *partner = pw->unk0C;
+    s32 pressed;
+
+    if (work->isCpu != 0) {
+        func_80108840_log_jam(obj, (LogJamCpuCtx *)pw);
+    }
+    if (func_800E6E8C_minigame() == 3 && work->state < 13) {
+        work->state = 13;
+        work->timer = 0;
+    }
+    if (*(s32 *)&work->state != 0x10000 && work->state < 13) {
+        obj->rot.y = func_8010C2DC_log_jam(D_8010DF20_log_jam[work->side], obj->rot.y, 10.0f);
+    }
+    switch (work->state) {
+        case 0:
+            if (work->timer >= 3.0f && func_800E6E8C_minigame() == 2) {
+                func_8010C5DC_log_jam(obj, 7, 5);
+                func_8004AC98_main(0x38A, work->player);
+                work->state = 1;
+                work->unk0A = 0;
+                work->timer = 0;
+            }
+            break;
+        case 1:
+            if (work->unk0A == 0) {
+                t = work->timer / 14.0f;
+                if (t < 0.0f) {
+                    t = 0.0f;
+                } else if (t > 1.0f) {
+                    t = 1.0f;
+                }
+                obj->rot.y = func_8010C4B4_log_jam(D_8010DF20_log_jam[work->side], 0.0f, t);
+                if (model->unk04 == 0xFF && model->unk40 >= 14.0f && model->unk02 == obj->motion[7]) {
+                    work->button = (u8)(rand8() % 3);
+                    func_8001C258_main(obj->model[work->button + 3], 4, 0);
+                    work->unk0A++;
+                    work->timer = 0;
+                }
+            } else {
+                if (model->unk04 == 0xFF && model->unk40 >= 29.0f && model->unk02 == obj->motion[7]) {
+                    work->state = 2;
+                    work->unk0A = 0;
+                    work->timer = 0;
+                }
+            }
+            break;
+        case 2:
+            if ((D_800D5558_main[work->pad] & 0xE000) && pw->entry == -1 && partner->entry == -1 && (partner->state == 6 || partner->state == 7)) {
+                switch (D_800D5558_main[work->pad]) {
+                    case 0x8000:
+                        pressed = 0;
+                        break;
+                    case 0x4000:
+                        pressed = 1;
+                        break;
+                    case 0x2000:
+                        pressed = 2;
+                        break;
+                    default:
+                        pressed = 3;
+                        break;
+                }
+                if (pressed == work->button) {
+                    func_8010C5DC_log_jam(obj, 8, 5);
+                    work->state = 3;
+                } else {
+                    func_8010C714_log_jam(obj, 8, 0);
+                    model->unk40 = 0.0f;
+                    model->unk44 = 0.0f;
+                    omVibrate(work->player, 2, 3, 10);
+                    work->state = 4;
+                }
+                work->unk0A = 0;
+                work->timer = 0;
+            }
+            break;
+        case 4:
+            if (work->unk0A == 0) {
+                model->unk40 += 2.0f;
+                if (model->unk40 >= 10.0f) {
+                    pos.x = obj->trans.x;
+                    pos.y = obj->trans.y + D_8010E010_log_jam[work->chr];
+                    pos.z = obj->trans.z;
+                    func_8010AE58_log_jam(&pos, NULL, NULL, 1.0f, NULL);
+                    work->unk0A++;
+                }
+            } else if (!(work->unk0A & 1)) {
+                model->unk40 += 2.0f;
+                if (model->unk40 >= 6.0f) {
+                    work->unk0A++;
+                }
+            } else {
+                model->unk40 -= 2.0f;
+                if (model->unk40 <= 0.0f) {
+                    if (work->unk0A == 1 || work->unk0A == 5 || work->unk0A == 9) {
+                        pos.x = obj->trans.x;
+                        pos.y = obj->trans.y + D_8010E010_log_jam[work->chr];
+                        pos.z = obj->trans.z;
+                        func_8010AE58_log_jam(&pos, NULL, NULL, 1.0f, NULL);
+                    }
+                    work->unk0A++;
+                }
+            }
+            if (work->unk0A >= 9) {
+                func_8010C7D0_log_jam(obj);
+                model->unk40 = 0.0f;
+                work->state = 2;
+                work->unk0A = 0;
+                work->timer = 0;
+            }
+            break;
+        case 3:
+            if (work->unk0A == 0) {
+                if (model->unk04 == 0xFF && model->unk02 == obj->motion[8]) {
+                    t = model->unk40 / 20.0f;
+                }
+                if (t < 0.0f) {
+                    t = 0.0f;
+                } else if (t > 1.0f) {
+                    t = 1.0f;
+                }
+                obj->trans.x = func_8010C49C_log_jam(t, D_8010DE90_log_jam[work->side].x, D_8010DEC0_log_jam[work->side].x);
+                obj->trans.z = func_8010C49C_log_jam(t, D_8010DE90_log_jam[work->side].z, D_8010DEC0_log_jam[work->side].z);
+                if (model->unk04 == 0xFF && model->unk40 >= 19.0f && model->unk02 == obj->motion[8]) {
+                    func_8001C258_main(obj->model[work->button + 3], 4, 4);
+                    work->entry = func_80109044_log_jam(work->button, 0);
+                    func_80109140_log_jam(work->entry, D_8010DF30_log_jam[pw->side].x, D_8010DF30_log_jam[pw->side].y, D_8010DF30_log_jam[pw->side].z);
+                    func_80109190_log_jam(work->entry, 0.0f, 0.0f, 0.0f);
+                    pw->entry = work->entry;
+                    pw->unk18 = work->button;
+                    pw->frame = 0;
+                    work->button = -1;
+                    work->entry = -1;
+                    omVibrate(work->player, 10, 0, 10);
+                    work->unk0A++;
+                    work->timer = 0;
+                }
+            } else {
+                if (model->unk04 == 0xFF && model->unk02 == obj->motion[8]) {
+                    t = (model->unk40 - 19.0f) / 20.0f;
+                }
+                if (t < 0.0f) {
+                    t = 0.0f;
+                } else if (t > 1.0f) {
+                    t = 1.0f;
+                }
+                obj->trans.x = func_8010C49C_log_jam(t, D_8010DEC0_log_jam[work->side].x, D_8010DE90_log_jam[work->side].x);
+                obj->trans.z = func_8010C49C_log_jam(t, D_8010DEC0_log_jam[work->side].z, D_8010DE90_log_jam[work->side].z);
+                if (model->unk04 == 0xFF && model->unk40 >= 39.0f && model->unk02 == obj->motion[8]) {
+                    func_8010C5DC_log_jam(obj, 0, 5);
+                    work->state = 0;
+                    work->unk0A = 0;
+                    work->timer = 0;
+                }
+            }
+            break;
+        case 13:
+            if (work->button != -1) {
+                func_8001C258_main(obj->model[work->button + 3], 4, 4);
+                func_8010CAC0_log_jam(obj, (s32)D_8010E218_log_jam, (s32)mtx);
+                func_8010A9D4_log_jam((Vec *)mtx[3], NULL, &scale, 1.0f, (RGBA *)&D_8010DF4C_log_jam);
+                work->button = -1;
+                work->entry = -1;
+            }
+            func_8010C5DC_log_jam(obj, 0, 5);
+            work->state = 14;
+        case 14:
+            obj->rot.y = func_8010C2DC_log_jam(0.0f, obj->rot.y, 10.0f);
+            obj->trans.x = func_8010C514_log_jam(D_8010DE90_log_jam[work->side].x, obj->trans.x, 10.0f);
+            obj->trans.z = func_8010C514_log_jam(D_8010DE90_log_jam[work->side].z, obj->trans.z, 10.0f);
+            if (func_800E6E8C_minigame() == 4) {
+                func_8010C5DC_log_jam(obj, 1, 5);
+                work->velY = 32.0f;
+                work->duration = func_80108D1C_log_jam(32.0f, 1.6333001f);
+                work->state = 15;
+                work->timer = 0;
+            }
+            break;
+        case 15:
+            t = (f32)work->timer / (f32)work->duration;
+            if (t > 1.0f) {
+                t = 1.0f;
+            } else if (t < 0.0f) {
+                t = 0.0f;
+            }
+            if (work->timer == 6) {
+                func_8010C5DC_log_jam(obj, 2, 6);
+            } else if (work->timer == work->duration - 10) {
+                func_8010C5DC_log_jam(obj, 1, 7);
+            }
+            obj->trans.x = func_8010C49C_log_jam(t, D_8010DE90_log_jam[work->side].x, D_8010DEF0_log_jam[work->side].x);
+            obj->trans.z = func_8010C49C_log_jam(t, D_8010DE90_log_jam[work->side].z, D_8010DEF0_log_jam[work->side].z);
+            obj->trans.y += work->velY;
+            work->velY -= 1.6333001f;
+            if (obj->trans.y <= 0.0f) {
+                func_8010C5DC_log_jam(obj, 0, 5);
+                obj->trans.y = 0.0f;
+                work->state = 16;
+                work->timer = 0;
+            }
+            break;
+        case 16:
+            work->state = 17;
+            work->timer = 0;
+            break;
+        case 17:
+            if (work->result != -1) {
+                switch (work->result) {
+                    case 0:
+                        func_8010C5DC_log_jam(obj, 9, 5);
+                        func_80017790_main(obj->model[0], 2, work->chr, D_8010DF50_log_jam[work->chr]);
+                        func_80045F1C_main(work->unk14, -1, work->player);
+                        break;
+                    case 1:
+                        func_8010C5DC_log_jam(obj, 10, 5);
+                        func_80017790_main(obj->model[0], 2, work->chr, D_8010DF70_log_jam[work->chr]);
+                        break;
+                }
+                work->result = -1;
+            }
+            break;
+    }
+}
 
 void func_80107C84_log_jam(omObjData *obj, LogJamPlayerWork *pw) {
     f32 mtx[4][4];
