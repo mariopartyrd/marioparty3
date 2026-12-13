@@ -33,3 +33,4 @@ D_800D1F28_main = 0x800D1F28;
 D_8010F590_toadstool_titan = 0x8010F590;
 D_8010AAB9_tidal_toss = 0x8010AAB9;
 D_8010C311_the_beat_goes_on = 0x8010C311;
+D_8010C6DB_etch_n_catch = 0x8010C6DB;

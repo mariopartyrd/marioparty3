@@ -239,7 +239,173 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80105D5
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80105ED4_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80106334_etch_n_catch);
+typedef struct EtchStartTbl {
+    Vec v[2];
+} EtchStartTbl;
+
+typedef struct EtchSetupPad {
+    /* 0x00 */ u8 mask;
+    /* 0x01 */ u8 kind;
+    /* 0x02 */ u8 color;
+    /* 0x03 */ char unk03;
+    /* 0x04 */ s16 x;
+    /* 0x06 */ s16 y;
+    /* 0x08 */ s16 px;
+    /* 0x0A */ s16 py;
+    /* 0x0C */ void *head;
+    /* 0x10 */ s16 sfx;
+    /* 0x12 */ u8 sfxOn;
+    /* 0x13 */ char unk13;
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ char unk16;
+    /* 0x17 */ u8 unk17;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ s16 unk1C;
+} EtchSetupPad;
+
+typedef struct EtchCursorSlot {
+    /* 0x00 */ s16 a;
+    /* 0x02 */ s16 b;
+    /* 0x04 */ char unk04[0x18];
+} EtchCursorSlot;
+
+extern s32 D_800A178C_main[][6];
+extern EtchCursorSlot D_800EB784_minigame[];
+extern s8 D_8010C6D9_etch_n_catch;
+extern s8 D_8010C6DA_etch_n_catch;
+extern s8 D_8010C6DB_etch_n_catch;
+extern EtchStartTbl D_8010C740_etch_n_catch;
+extern EtchStartTbl D_8010C758_etch_n_catch;
+extern EtchStartTbl D_8010C770_etch_n_catch;
+extern EtchStartTbl D_8010C788_etch_n_catch;
+extern u8 D_8010C830_etch_n_catch;
+extern s16 D_80111390_etch_n_catch[][3];
+void func_80106A64_etch_n_catch(omObjData *obj);
+void func_80108B20_etch_n_catch(EtchNCatchWork *arg0);
+s16 func_8000B0D4_main(s32, s32);
+void func_800E149C_minigame(omObjData *, s32, s32);
+
+void func_80106334_etch_n_catch(omObjData *obj) {
+    EtchStartTbl t0 = D_8010C740_etch_n_catch;
+    EtchStartTbl t1 = D_8010C758_etch_n_catch;
+    EtchStartTbl t2 = D_8010C770_etch_n_catch;
+    EtchStartTbl t3 = D_8010C788_etch_n_catch;
+    EtchMgWork *data;
+    EtchSetupPad *pad;
+    s8 chr;
+    s32 m0;
+    s32 m1;
+    s32 i;
+    f32 s;
+    f32 c;
+    u8 mask;
+
+    chr = GwPlayer[D_8010C6D9_etch_n_catch].chr;
+    m0 = D_800A178C_main[chr][0];
+    m1 = D_800A178C_main[chr][1];
+    func_800E19F0_minigame(1);
+    func_800E1BA8_minigame(obj, m0, m1, (u16)D_8010C6D9_etch_n_catch, 0xAA9, 0xAB9);
+    data = obj->data;
+    D_800EB784_minigame[data->player].a = -1;
+    D_800EB784_minigame[data->player].b = -1;
+    data->rot = 0.0f;
+    D_8010C868_etch_n_catch[D_8010C6D9_etch_n_catch] = (EtchPad *)(pad = HuMemAllocTag(0x20, 0x7918));
+    memset(pad, 0, 0x20);
+    func_80108B20_etch_n_catch((EtchNCatchWork *)pad);
+    obj->rot.y = 0.0f;
+    obj->rot.x = obj->rot.z = obj->rot.y;
+    obj->scale.x = obj->scale.y = obj->scale.z = 0.75f;
+    if (D_8010C6D9_etch_n_catch == 0) {
+        D_8010C830_etch_n_catch = (rand8() & 0xFF) * 5U >> 7;
+    }
+    switch (GwPlayer[data->player].group) {
+        case 0:
+            if (!(D_8010C830_etch_n_catch & 1)) {
+                obj->trans.x = t0.v[D_8010C6DA_etch_n_catch].x;
+                obj->trans.y = t0.v[D_8010C6DA_etch_n_catch].y;
+                obj->trans.z = t0.v[D_8010C6DA_etch_n_catch].z;
+            } else {
+                obj->trans.x = t1.v[D_8010C6DA_etch_n_catch].x;
+                obj->trans.y = t1.v[D_8010C6DA_etch_n_catch].y;
+                obj->trans.z = t1.v[D_8010C6DA_etch_n_catch].z;
+            }
+            pad->color = 8;
+            pad->kind = 3;
+            if (D_8010C6DA_etch_n_catch == 0) {
+                pad->mask = 1;
+            } else {
+                pad->mask = 2;
+            }
+            func_800E149C_minigame(obj, 0, 2);
+            func_800E149C_minigame(obj, 1, 1);
+            D_8010C6DA_etch_n_catch++;
+            pad->py = 0;
+            break;
+        case 1:
+            if (!(D_8010C830_etch_n_catch & 1)) {
+                obj->trans.x = t2.v[D_8010C6DB_etch_n_catch].x;
+                obj->trans.y = t2.v[D_8010C6DB_etch_n_catch].y;
+                obj->trans.z = t2.v[D_8010C6DB_etch_n_catch].z;
+            } else {
+                obj->trans.x = t3.v[D_8010C6DB_etch_n_catch].x;
+                obj->trans.y = t3.v[D_8010C6DB_etch_n_catch].y;
+                obj->trans.z = t3.v[D_8010C6DB_etch_n_catch].z;
+            }
+            pad->color = 1;
+            pad->kind = 0xC;
+            if (D_8010C6DB_etch_n_catch == 0) {
+                pad->mask = 4;
+            } else {
+                pad->mask = 8;
+            }
+            func_800E149C_minigame(obj, 0, 1);
+            func_800E149C_minigame(obj, 1, 2);
+            D_8010C6DB_etch_n_catch++;
+            pad->py = 0;
+            break;
+        default:
+            pad->py = 0;
+            break;
+    }
+    pad->px = 0;
+    pad->unk14 = 0;
+    pad->unk18 = 0;
+    pad->unk17 = 0;
+    pad->unk1C = 0;
+    pad->sfxOn = 0;
+    pad->sfx = 0;
+    obj->func = func_80106A64_etch_n_catch;
+    s = sindf(data->rot) * 65.0f * 0.75f;
+    c = cosdf(data->rot) * 65.0f * 0.75f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x - s, 0.0f, obj->trans.z - c);
+    Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
+    if (pad->color == 8) {
+        obj->model[2] = func_8000B108_main(0x330000, 0xAB9);
+    } else {
+        obj->model[2] = func_8000B108_main(0x330001, 0xAB9);
+    }
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C814_main(obj->model[2], 2, 1);
+    obj->model[3] = func_8000B108_main(3, 0x89D);
+    obj->model[4] = func_8000B108_main(4, 0x89D);
+    for (i = 0; i < 3; i++) {
+        if (i == 0 && data->player == 0) {
+            D_80111390_etch_n_catch[0][0] = func_8000B0D4_main(0x330006, 0x28D);
+        } else {
+            D_80111390_etch_n_catch[data->player][i] = Hu3DModelLink(D_80111390_etch_n_catch[0][0]);
+        }
+        func_8001C814_main(D_80111390_etch_n_catch[data->player][i], 2, 2);
+        func_8001FA68_main(D_80111390_etch_n_catch[data->player][i]);
+    }
+    func_800E1328_minigame(obj, 46.875f);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0x47), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 0x48), 1, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 1, 0x78);
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x36), 1, 0x78);
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5690_minigame(obj, 0);
+    D_8010C6D9_etch_n_catch++;
+}
 
 void func_80106A64_etch_n_catch(omObjData *obj) {
     EtchNode *nodes[32];
