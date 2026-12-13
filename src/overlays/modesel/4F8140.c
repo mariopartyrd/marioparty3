@@ -188,6 +188,8 @@ extern Vec D_80110CBC_modesel;
 
 void func_8010A84C_modesel(omObjData *);
 
+void func_80019C00_main(s32);
+
 void func_80105C50_modesel(void) {
     func_80105C7C_modesel();
     func_80106234_modesel();
@@ -610,7 +612,22 @@ void func_80107700_modesel(s32 arg0) {
     func_8005FE90_main(D_80110998_modesel[arg0].unk_00);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_80107730_modesel);
+void func_80107730_modesel(s32 arg0, u32 arg1) {
+    u32 temp_v0;
+
+    func_8005D294_main(D_80110998_modesel[arg0].unk_00);
+    if (D_80110998_modesel[arg0].unk_04 != 0) {
+        func_80019C00_main(D_80110998_modesel[arg0].unk_04);
+        D_80110998_modesel[arg0].unk_04 = 0;
+    }
+
+    temp_v0 = func_80106B38_modesel(arg1);
+    // pointer check
+    if (temp_v0 > 0x80000000U) {
+        D_80110998_modesel[arg0].unk_04 = temp_v0;
+    }
+    func_8005B43C_main(D_80110998_modesel[arg0].unk_00, temp_v0, -1, -1);
+}
 
 void func_801077FC_modesel(s32 arg0, s8 arg1, s32 arg2) {
     func_800601BC_main(D_80110998_modesel[arg0].unk_00, arg2, arg1);
