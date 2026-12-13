@@ -459,7 +459,12 @@ void func_8010975C_mstory5(omObjData *arg0) {
     D_801151F4_mstory5 = func_801085D8_mstory5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80109790_mstory5);
+void func_80109790_mstory5(void) {
+    omObjData **objs = &D_801151F0_mstory5;
+    omObjData **new_var;
+    new_var = &objs[18];
+    func_8010E3F0_mstory5(objs[0], *new_var);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_80114A3C_mstory5);
 
