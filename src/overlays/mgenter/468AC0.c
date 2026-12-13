@@ -641,7 +641,80 @@ void func_80107E5C_mgenter(s16 win, s16 num, u8 *buf) {
     func_8005B6BC_main(win, (u32)buf, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80107F0C_mgenter);
+extern f32 D_80109AA0_mgenter;
+void func_8000BE5C_main(u16, f32, f32);
+
+void func_80107F0C_mgenter(void) {
+    u16 spr;
+    s16 i;
+    f32 s;
+    f32 x;
+
+    D_80109B24_mgenter = -1;
+    spr = func_801095F4_mgenter();
+    func_801096EC_mgenter((s16)((D_800A6D46_main[D_80109B2A_mgenter][0] & 0x7FF) + D_80109B2C_mgenter * 2));
+    func_8000BB94_main(spr);
+    D_80109B26_mgenter = -1;
+    while (1) {
+        switch (D_80109B26_mgenter) {
+            case 0:
+                func_8000BB54_main(spr);
+                for (i = 0; i < 11; i++) {
+                    x = sindf(i * 9.0f) * 240.0f - 80.0f;
+                    func_8000BBD4_main(spr, x, D_80109AA0_mgenter);
+                    HuPrcVSleep();
+                }
+                D_80109B26_mgenter = -1;
+                break;
+            case 1:
+                for (i = 1; i < 11; i++) {
+                    s = sindf(i * 9.0f);
+                    D_80109AA0_mgenter = 115.0f - s * 35.0f;
+                    func_8000BBD4_main(spr, 160, D_80109AA0_mgenter);
+                    func_8000BE5C_main(spr, 1.0f - s * 0.2f, 1.0f - s * 0.2f);
+                    s = 1.0f - s;
+                    func_8001EF24_main((s16)(970.0f - s * 100.0f), (s16)(975.0f - s * 100.0f), 0xFF, 0xFF, 0xFF);
+                    HuPrcVSleep();
+                }
+                D_80109B26_mgenter = -1;
+                break;
+            case 2:
+                for (i = 1; i < 11; i++) {
+                    s = 1.0f - sindf(i * 9.0f);
+                    D_80109AA0_mgenter = 115.0f - s * 35.0f;
+                    func_8000BBD4_main(spr, 160, D_80109AA0_mgenter);
+                    func_8000BE5C_main(spr, 1.0f - s * 0.2f, 1.0f - s * 0.2f);
+                    s = 1.0f - s;
+                    func_8001EF24_main((s16)(970.0f - s * 100.0f), (s16)(975.0f - s * 100.0f), 0xFF, 0xFF, 0xFF);
+                    HuPrcVSleep();
+                }
+                D_80109B26_mgenter = -1;
+                break;
+        }
+        if (D_80109B30_mgenter != 0) {
+            for (i = 1; i < 6; i++) {
+                x = (1.0f - cosdf(i * 18.0f)) * 240.0f * D_80109B30_mgenter + 160.0f;
+                func_8000BBD4_main(spr, x, D_80109AA0_mgenter);
+                HuPrcVSleep();
+            }
+            D_80109B2C_mgenter += D_80109B30_mgenter;
+            if (D_80109B2C_mgenter >= D_80109B2E_mgenter) {
+                D_80109B2C_mgenter = 0;
+            }
+            if (D_80109B2C_mgenter < 0) {
+                D_80109B2C_mgenter = D_80109B2E_mgenter - 1;
+            }
+            func_801096EC_mgenter((s16)((D_800A6D46_main[D_80109B2A_mgenter][0] & 0x7FF) + D_80109B2C_mgenter * 2));
+            for (i = 1; i < 6; i++) {
+                x = -(1.0f - sindf(i * 18.0f)) * 240.0f * D_80109B30_mgenter + 160.0f;
+                func_8000BBD4_main(spr, x, D_80109AA0_mgenter);
+                HuPrcVSleep();
+            }
+            D_80109B30_mgenter = 0;
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80108560_mgenter(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     D_80109B34_mgenter = arg0;
