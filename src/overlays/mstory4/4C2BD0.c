@@ -1,4 +1,25 @@
 #include "common.h"
+typedef struct PtclEnt {
+    /* 0x00 */ u8 r, g, b, a;
+    /* 0x04 */ f32 life;
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ f32 frame;
+    /* 0x28 */ f32 anim;
+    /* 0x2C */ char unk2C[4];
+} PtclEnt; // sizeof 0x30
+typedef struct PtclWork {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 tick;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ f32 decay;
+    /* 0x0C */ f32 decayDiv;
+    /* 0x10 */ char unk10[0x48];
+    /* 0x58 */ PtclEnt *entries;
+} PtclWork;
+extern u8 D_80111BFC_mstory4[];
 
 extern s32 D_801122B4_mstory4;
 
@@ -2964,7 +2985,27 @@ s16 func_801108FC_mstory4(s32 arg0, s32 arg1) {
     return modelId;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801109EC_mstory4);
+void func_801109EC_mstory4(s16 model) {
+    ParticleHmf *hmf = (ParticleHmf *)HmfModelData[model].hmf;
+    PtclWork *work = (PtclWork *)HmfModelData[model].unkBC;
+    PtclEnt *ent = work->entries;
+    s16 n = hmf->count;
+    s16 i;
+
+    for (i = 0; i < n; i++, ent++) {
+        if (ent->life > 0.0f) {
+            ent->pos.x = ent->pos.x * 0.04f + ent->vel.x + ent->pos.x;
+            ent->pos.y += ent->vel.y;
+            ent->pos.z = ent->pos.z * 0.04f + ent->vel.z + ent->pos.z;
+            ent->life -= work->decay / work->decayDiv;
+            if (ent->life <= 0.0f) {
+                ent->life = 0.0f;
+            }
+            ent->scale = (D_80111BFC_mstory4[(work->tick + i) & 3] * 0.15f + 1.0f) * ent->life;
+        }
+    }
+    work->tick++;
+}
 
 s16 func_80110B4C_mstory4(s32 arg0, s32 arg1) {
     s16 temp_v0;
