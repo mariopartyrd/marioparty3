@@ -263,6 +263,9 @@ void func_80109C30_pump_pump_away(omObjData *);
 
 extern s32 D_8011199C_pump_pump_away;
 
+void func_801099D4_pump_pump_away(omObjData *);
+extern omObjData *D_80113524_pump_pump_away;
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -577,7 +580,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801099D4_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80109A50_pump_pump_away);
+void func_80109A50_pump_pump_away(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x2E001B, 0x1689);
+    func_8000B460_main(obj, 0, 0x2E001C);
+    func_8000B460_main(obj, 1, 0x2E001D);
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C6A8_main(obj->model[0], 0.0f);
+    func_8001C814_main(obj->model[0], 1, 1);
+    func_8001C258_main(obj->model[0], 4, 4);
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->func = func_801099D4_pump_pump_away;
+    D_80113518_pump_pump_away = 0;
+    D_8011351C_pump_pump_away = -1;
+    *(f32 *)&D_80113520_pump_pump_away = 180.0f;
+    D_80113524_pump_pump_away = obj;
+}
 
 void func_80109B48_pump_pump_away(void) {
     omAddObj(740, 1, 2, -1, func_80109A50_pump_pump_away)->work[0] = 0;
