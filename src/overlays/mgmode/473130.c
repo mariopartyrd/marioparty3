@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_80118624_mgmode(s16, s16);
 extern s16 D_8011B78C_mgmode;
 extern s16 D_8011B796_mgmode[];
@@ -1293,7 +1294,38 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80111380_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80111B08_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80111BB0_mgmode);
+void func_80111BB0_mgmode(void) {
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 28; i++) {
+        func_8000BE5C_main(D_8011B488_mgmode[i], 0.0f, 0.0f);
+    }
+    for (i = 0; i < 4; i++) {
+        func_80116A78_mgmode(D_8011B480_mgmode, i + 5, 0);
+    }
+    for (j = 0; j < 6; j++) {
+        for (i = 0; i < 4; i++) {
+            func_80116A78_mgmode(D_8011B480_mgmode, i + 5, (1.0 - j / 5.0) * 255.0);
+        }
+        for (i = 0; i < 28; i++) {
+            func_8000BE5C_main(D_8011B488_mgmode[i], 1.0 - j / 5.0, 1.0 - j / 5.0);
+        }
+        HuPrcVSleep();
+    }
+    for (j = 0; j < 6; j++) {
+        for (i = 0; i < 4; i++) {
+            func_80116A78_mgmode(D_8011B480_mgmode, i + 1, (1.0 - j / 5.0) * 255.0);
+        }
+        func_80116A78_mgmode(D_8011B480_mgmode, 0, (1.0 - j / 5.0) * 192.0);
+        HuPrcVSleep();
+    }
+    func_801168E0_mgmode(D_8011B480_mgmode);
+    for (i = 0; i < 28; i++) {
+        func_8000C184_main(D_8011B488_mgmode[i]);
+    }
+    HuSprKill(D_8011B484_mgmode);
+}
 
 void func_80111ED8_mgmode(void) {
     s16 i;
