@@ -327,7 +327,25 @@ void func_8010F320_msetup(Process *process, s32 slot, s16 arg2, s16 arg3) {
     work->unk14[(s16)slot] = arg3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010F33C_msetup);
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+
+void func_8010F33C_msetup(s16 mdl, Vec *out, f32 (*hook)[4]) {
+    f32 mtx[4][4];
+    f32 res[4][4];
+    HmfModel *m;
+
+    m = &HmfModelData[mdl];
+    func_80088800_main(mtx, m->pos.x, m->pos.y, m->pos.z);
+    func_80017D24_main(mtx, m->rot.x, m->rot.y, m->rot.z);
+    func_80017CD0_main(mtx, m->scale.x, m->scale.y, m->scale.z);
+    func_80018044_main(hook, mtx, res);
+    out->x = res[0][0] + res[1][0] + res[2][0] + res[3][0];
+    out->y = res[0][1] + res[1][1] + res[2][1] + res[3][1];
+    out->z = res[0][2] + res[1][2] + res[2][2] + res[3][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010F43C_msetup);
 
