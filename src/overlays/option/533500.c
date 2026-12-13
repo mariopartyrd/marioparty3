@@ -2350,7 +2350,25 @@ void func_8010FA28_option(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010FA7C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010FB40_option);
+void func_8010FA7C_option(omObjData *);
+
+void func_8010FB40_option(s32 i, s32 model) {
+    f32 x;
+    f32 y;
+    f32 z;
+    omObjData *obj;
+
+    if (D_80114788_option[i].obj != NULL) {
+        omDelObj(D_80114788_option[i].obj);
+    }
+    func_80113274_option(model, &x, &y, &z);
+    HuVecCopyXYZ(&D_80114788_option[i].unk0C, 0.0f, 0.0f, 0.0f);
+    HuVecCopyXYZ(&D_80114788_option[i].unk18, x, y, z);
+    D_80114788_option[i].model = model;
+    obj = omAddObj(6, 0, 0, -1, func_8010FA7C_option);
+    D_80114788_option[i].obj = obj;
+    obj->work[0] = i;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_80113D78_option);
 
