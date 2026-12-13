@@ -1688,7 +1688,117 @@ s32 func_8010B68C_option(s32 state, s32 btn) {
     return state;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010BACC_option);
+void func_8010C3E4_option(s32, s16, s16);
+void func_8010D5B0_option(s32, s16, s16);
+s16 func_80113218_option(s32);
+
+s32 func_8010BACC_option(s32 sel) {
+    Vec pos;
+    Vec target;
+    s16 model;
+    s32 ret;
+    s32 res;
+
+    ret = -1;
+    switch (sel) {
+        case 0:
+            break;
+        case 1:
+            func_801133A0_option(0);
+            HuAudFXPlay(0x2E6);
+            func_80113338_option(8, 0xC, 0, 8, 2);
+            func_801132E4_option(4, 0);
+            func_801132C8_option(4, 7);
+            func_80113300_option(4);
+            func_80113408_option(0, 0x4E11);
+            res = func_8011345C_option(0);
+            if (res == 0) {
+                HuVecCopyXYZ(&pos, -195.0f, 160.0f, -595.0f);
+                HuVecCopyXYZ(&target, -195.0f, 160.0f, -680.0f);
+                func_80106F88_option(&pos, &target, 0x14);
+                func_80113440_option(0);
+                HuPrcSleep(0x14);
+                func_8010C3E4_option(0xE002E, 0xA0, 0x78);
+            } else if (res == 1) {
+                HuVecCopyXYZ(&pos, -195.0f, 160.0f, -595.0f);
+                HuVecCopyXYZ(&target, -195.0f, 160.0f, -680.0f);
+                func_80106F88_option(&pos, &target, 0x14);
+                func_80113440_option(0);
+                HuPrcSleep(0x14);
+                func_8010D5B0_option(0xE002E, 0xA0, 0x78);
+            }
+            func_80113408_option(0, 0x4E10);
+            func_80106F88_option(&D_8011367C_option[0], &D_8011367C_option[1], 0x1E);
+            func_80113338_option(8, 0xA, 0, 8, 2);
+            func_801132C8_option(4, 7);
+            func_801132AC_option(4, 4);
+            HuPrcSleep(0x1E);
+            model = func_80113218_option(4);
+            while (HmfModelData[model].unk40 != 0.0f) {
+                HuPrcVSleep();
+            }
+            func_80113424_option(0);
+            func_80113384_option(0);
+            break;
+        case 2:
+            func_801133A0_option(0);
+            HuAudFXPlay(0x2E6);
+            func_80113338_option(9, 0xC, 0, 8, 2);
+            func_801132E4_option(5, 0);
+            func_801132C8_option(5, 7);
+            func_80113300_option(5);
+            func_80113408_option(0, 0x4E0F);
+            if (func_8011345C_option(0) == 0) {
+                HuVecCopyXYZ(&pos, 195.0f, 160.0f, -595.0f);
+                HuVecCopyXYZ(&target, 195.0f, 160.0f, -665.0f);
+                func_80106F88_option(&pos, &target, 0x14);
+                func_80113440_option(0);
+                HuPrcSleep(0x14);
+                func_80107F50_option(0xE002D, 0xA0, 0x78);
+            }
+            func_80113408_option(0, 0x4E0E);
+            func_80106F88_option(&D_80113694_option[0], &D_80113694_option[1], 0x1E);
+            func_80113338_option(9, 0xB, 0, 8, 2);
+            func_801132C8_option(5, 7);
+            func_801132AC_option(5, 4);
+            HuPrcSleep(0x1E);
+            model = func_80113218_option(5);
+            while (HmfModelData[model].unk40 != 0.0f) {
+                HuPrcVSleep();
+            }
+            func_80113424_option(0);
+            func_80113384_option(0);
+            break;
+        case 3:
+            func_801133A0_option(0);
+            func_80113408_option(0, 0x4E13);
+            if (func_8011345C_option(0) == 0) {
+                ret = 3;
+            } else {
+                switch (sel) {
+                    case 0:
+                        break;
+                    case 1:
+                        func_80113408_option(0, 0x4E10);
+                        break;
+                    case 2:
+                        func_80113408_option(0, 0x4E0E);
+                        break;
+                    case 3:
+                        func_80113408_option(0, 0x4E12);
+                        break;
+                }
+                func_80113384_option(0);
+                ret = -1;
+            }
+            break;
+        case 9:
+        default:
+            ret = 4;
+            break;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010BFA4_option);
 
