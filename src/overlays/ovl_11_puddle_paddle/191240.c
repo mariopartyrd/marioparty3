@@ -103,7 +103,26 @@ void func_801059A0_puddle_paddle(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801059BC_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105B94_puddle_paddle);
+typedef struct PuddleWork44 {
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ void *unk38;
+    /* 0x3C */ char unk3C[8];
+} PuddleWork44; // sizeof 0x44
+
+extern PuddleWork44 *D_80111658_puddle_paddle;
+extern void *D_80111654_puddle_paddle;
+extern void *D_80111650_puddle_paddle;
+
+void func_80105B94_puddle_paddle(void) {
+    D_80111658_puddle_paddle = HuMemAllocTag(sizeof(PuddleWork44), 0x7918);
+    memset(D_80111658_puddle_paddle, 0, sizeof(PuddleWork44));
+    D_80111658_puddle_paddle->unk38 = HuMemAllocTag(0x340, 0x7918);
+    memset(D_80111658_puddle_paddle->unk38, 0, 0x340);
+    D_80111654_puddle_paddle = HuMemAllocTag(0x170, 0x7918);
+    memset(D_80111654_puddle_paddle, 0, 0x170);
+    D_80111650_puddle_paddle = HuMemAllocTag(0xC8, 0x7918);
+    memset(D_80111650_puddle_paddle, 0, 0xC8);
+}
 
 void func_80105C3C_puddle_paddle(omObjData *obj) {
     if (D_800D530C_main == 1) {
