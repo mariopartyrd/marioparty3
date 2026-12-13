@@ -3361,7 +3361,46 @@ void func_8011139C_filesel(s32 index) {
     D_80114598_filesel[index].obj = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_801113E8_filesel);
+typedef struct FileselPath {
+    /* 0x00 */ Vec from;
+    /* 0x0C */ Vec to;
+    /* 0x18 */ char unk18[0x44];
+} FileselPath; // sizeof 0x5C
+void func_801113E8_filesel(omObjData *obj) {
+    Vec from;
+    Vec to;
+    Vec pos;
+    f32 scale;
+    f32 rate;
+    f32 t;
+    f32 h;
+    s32 idx;
+    s32 cnt;
+
+    idx = obj->work[0];
+    cnt = D_801145E8_filesel[idx].unk00;
+    rate = (f32)cnt / (f32)D_801145E8_filesel[idx].unk08;
+    t = rate;
+    if (rate > 1.0f) {
+        t = 1.0f;
+    }
+    h = (((t - 0.2f) * -1.6666666f * (t - 0.2f)) + 1.0666666f) - (-t + 1.0f);
+    HuVecCopy3F(&from, &((FileselPath *)D_80114598_filesel[0].unk_04)[idx].from);
+    HuVecCopy3F(&to, &((FileselPath *)D_80114598_filesel[0].unk_04)[idx].to);
+    HuVecCopyXYZ(&pos, (to.x - from.x) * t + from.x,
+                 (to.y - from.y) * t + h * 400.0f + from.y,
+                 (to.z - from.z) * t + from.z);
+    func_801064DC_filesel(idx, pos.x, pos.y, pos.z);
+    func_801064DC_filesel(idx + 3, pos.x, pos.y, pos.z);
+    scale = (t * 0.7f + 0.3f) * 0.8f;
+    func_80106550_filesel(idx, scale, scale, scale);
+    func_80106550_filesel(idx + 3, scale, scale, scale);
+    cnt++;
+    D_801145E8_filesel[idx].unk00 = cnt;
+    if (rate > 1.0f) {
+        func_8011139C_filesel(idx);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111660_filesel);
 
