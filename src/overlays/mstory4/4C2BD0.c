@@ -1,4 +1,6 @@
 #include "common.h"
+extern Vec D_80111F80_mstory4;
+extern void (*D_801122D4_mstory4)(void);
 
 typedef struct PtclEnt {
     /* 0x00 */ u8 r, g, b, a;
@@ -2332,7 +2334,50 @@ void func_8010CAE8_mstory4(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111F80_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010CAF0_mstory4);
+void func_8010CAF0_mstory4(omObjData *obj) {
+    s16 m[2];
+    Vec pos;
+    Vec ofs;
+    f32 t;
+    f32 s;
+    f32 c;
+    f32 sc;
+    f32 rz;
+    s32 i;
+
+    m[0] = obj->model[1];
+    m[1] = obj->model[2];
+    pos.x = HmfModelData[m[0]].pos.x;
+    pos.y = HmfModelData[m[0]].pos.y;
+    pos.z = HmfModelData[m[0]].pos.z;
+    ofs.x = 0.0f;
+    ofs.y = 0.0f;
+    ofs.z = 0.0f;
+    sc = rz = ofs.x;
+    D_80111B84_mstory4 = 1;
+    for (i = 0; i < 20; i++) {
+        t = i * 4.5f;
+        s = sindf(t);
+        ofs.x = s * D_80111F80_mstory4.x;
+        ofs.y = s * D_80111F80_mstory4.y;
+        ofs.z = s * D_80111F80_mstory4.z;
+        Hu3DModelPosSet(m[0], pos.x + ofs.x, pos.y + ofs.y, pos.z + ofs.z);
+        Hu3DModelPosSet(m[1], pos.x + ofs.x, 0.0f, pos.z + ofs.z);
+        c = cosdf(t) * 2.0f;
+        Hu3DModelScaleSet(m[0], c, c, c);
+        sc -= 0.2;
+        if (sc < 0.0f) {
+            sc = 0.0f;
+        }
+        Hu3DModelScaleSet(m[1], sc, sc, sc);
+        rz += 0.5f;
+        Hu3DModelRotSet(m[0], 0.0f, 0.0f, rz);
+        HuPrcVSleep();
+    }
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    D_801122D4_mstory4 = func_8010BAF0_mstory4;
+}
 
 void func_8010CD40_mstory4(void) {
     f32 angle = 0.0f;
