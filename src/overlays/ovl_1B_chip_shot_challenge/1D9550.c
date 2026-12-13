@@ -37,6 +37,12 @@ typedef struct FallParticleOwner {
     /* 0x58 */ FallParticle *list;
 } FallParticleOwner;
 
+extern s16 D_8010AAC2_chip_shot_challenge;
+extern s16 D_8010AAC6_chip_shot_challenge;
+extern s16 D_8010AACA_chip_shot_challenge;
+extern s16 D_8010AACE_chip_shot_challenge;
+extern s16 D_8010AAD2_chip_shot_challenge;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801059A0_chip_shot_challenge);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80105DE0_chip_shot_challenge);
@@ -109,7 +115,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107E94_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_8010802C_chip_shot_challenge);
+void func_8010802C_chip_shot_challenge(void) {
+    s16 *spr = &D_8010AAC2_chip_shot_challenge;
+
+    HuSprAttrSet(*spr, 0, 0x8000);
+    HuSprAttrSet(*spr, 1, 0x8000);
+    HuSprAttrSet(*spr, 2, 0x8000);
+    HuSprAttrSet(*spr, 3, 0x8000);
+    spr = &D_8010AAC6_chip_shot_challenge;
+    HuSprAttrSet(*spr, 0, 0x8000);
+    HuSprAttrSet(*spr, 1, 0x8000);
+    func_8001C258_main(D_8010AACE_chip_shot_challenge, 4, 4);
+    func_8001C258_main(D_8010AACA_chip_shot_challenge, 4, 4);
+    if ((u32)(func_800E6E8C_minigame() & 0xFF) >= 2) {
+        func_8001C258_main(D_8010AAD2_chip_shot_challenge, 4, 4);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80108108_chip_shot_challenge);
 
