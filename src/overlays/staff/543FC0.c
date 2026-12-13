@@ -850,7 +850,247 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/staff/543FC0", D_801113E4_staff);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/staff/543FC0", D_801113F0_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010BF84_staff);
+typedef struct StaffCredit {
+    /* 0x00 */ s8 type;
+    /* 0x01 */ s8 delay;
+    /* 0x02 */ u16 id;
+} StaffCredit;
+
+typedef struct StaffScroll {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ s16 x;
+    /* 0x0E */ s16 y;
+    /* 0x10 */ s16 name;
+    /* 0x12 */ s16 title;
+    /* 0x14 */ s16 espr;
+    /* 0x16 */ s16 model;
+    /* 0x18 */ s16 mot;
+    /* 0x1A */ s16 link;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s16 type;
+} StaffScroll; // sizeof 0x20
+
+extern StaffCredit *D_80110F04_staff[];
+extern s32 D_80110B80_staff[];
+void func_8010BA30_staff(s16 type, s16 index, s32 id, s16 x, s16 y);
+void func_8010992C_staff(Process *proc, s16 model);
+void func_80109D08_staff(Process *proc, s16 model, Vec *pos);
+
+void func_8010BF84_staff(void) {
+    StaffScroll work[12];
+    s16 links[16];
+    s16 sprs[1];
+    s16 esprs[1];
+    StaffScroll *w;
+    StaffCredit *entry;
+    Process *proc;
+    s16 *procData;
+    s16 *state;
+    s16 cur;
+    s16 wait;
+    s16 group;
+    s16 count;
+    s16 linkIdx;
+    s16 nameIdx;
+    s16 titleIdx;
+    s16 m;
+    s16 mdl;
+    s16 done;
+    s32 i;
+
+    state = HuPrcCurrentGet()->user_data;
+    proc = omAddPrcObj(func_8010B1E0_staff, 0x4000, 0x1000, 0);
+    HuPrcVSleep();
+    procData = proc->user_data;
+    for (w = work, i = 0; i < 12; i++, w++) {
+        w->type = 0;
+        w->model = -1;
+        w->mot = -1;
+        w->name = -1;
+        w->title = -1;
+        w->espr = -1;
+        w->link = -1;
+        w->unk1C = -1;
+    }
+    m = -1;
+    for (i = 0; i < 3; i++) {
+        if (m < 0) {
+            mdl = func_8000B108_main(0x160025, 0x2B9);
+            m = mdl;
+        } else {
+            mdl = Hu3DModelLink(m);
+        }
+        links[i] = mdl;
+        func_8001C258_main(mdl, 4, 4);
+    }
+    for (i = 0; i < 1; i++) {
+        sprs[i] = func_8000B838_main(D_80110B80_staff[i]);
+        esprs[i] = InitEspriteSlot(sprs[i], 0, 0);
+        func_8000BB94_main(esprs[i]);
+    }
+    linkIdx = 0;
+    nameIdx = 0;
+    titleIdx = 0;
+    cur = 0;
+    do {
+        if (cur != *state) {
+            switch (*state) {
+                case 0:
+                    break;
+                case 1:
+                    wait = 1;
+                    entry = D_80110F04_staff[0];
+                    group = 1;
+                    break;
+            }
+            cur = *state;
+        }
+        if (cur == 1) {
+            if (group >= 0) {
+                if (--wait == 0) {
+                    if (entry->type == -1) {
+                        entry = D_80110F04_staff[group];
+                        group++;
+                        if (entry == NULL) {
+                            group = -1;
+                        }
+                        wait += 127;
+                    } else {
+                        for (i = 0, w = work; i < 12; i++, w++) {
+                            if (w->type == 0) {
+                                break;
+                            }
+                        }
+                        if (i < 12) {
+                            w->x = 160;
+                            w->y = 320;
+                            w->pos.x = 0.0f;
+                            w->pos.y = -480.0f;
+                            w->pos.z = 380.0f;
+                            w->type = entry->type;
+                            switch (w->type) {
+                                case 1:
+                                    func_8010BA30_staff(1, titleIdx, entry->id, w->x, w->y);
+                                    w->title = titleIdx;
+                                    titleIdx++;
+                                    if (titleIdx >= 12) {
+                                        titleIdx = 0;
+                                    }
+                                    break;
+                                case 4:
+                                    w->link = links[linkIdx];
+                                    func_8001C258_main(w->link, 4, 0);
+                                    Hu3DModelPosSet(w->link, w->pos.x, w->pos.y, w->pos.z);
+                                    func_8010998C_staff(proc, &w->model, &w->mot, &w->pos);
+                                    linkIdx++;
+                                    if (linkIdx >= 3) {
+                                        linkIdx = 0;
+                                    }
+                                case 3:
+                                    func_8010BA30_staff(0, nameIdx, entry->id, w->x, w->y);
+                                    w->name = nameIdx;
+                                    nameIdx++;
+                                    if (nameIdx >= 6) {
+                                        nameIdx = 0;
+                                    }
+                                    wait += 22;
+                                    break;
+                                case 2:
+                                    w->espr = esprs[entry->id];
+                                    func_8000BB54_main(w->espr);
+                                    break;
+                            }
+                            wait += entry->delay;
+                            entry++;
+                            if (w->type == 1 && entry->type >= 3) {
+                                wait += 22;
+                            }
+                            wait += 30;
+                        } else {
+                            wait = 1;
+                        }
+                    }
+                }
+            }
+            for (w = work, i = 0, count = 0; i < 12; i++, w++) {
+                if (w->type == 0) {
+                    continue;
+                }
+                count++;
+                done = 0;
+                w->y--;
+                if (w->type == 4) {
+                    done = w->y < -63;
+                } else if (w->y < -15) {
+                    done++;
+                }
+                if (done) {
+                    w->type = 0;
+                    if (w->model >= 0) {
+                        func_8001C258_main(w->model, 4, 4);
+                        func_8010992C_staff(proc, w->model);
+                    }
+                    w->model = -1;
+                    w->mot = -1;
+                    if (w->title >= 0) {
+                        func_8010B8C0_staff(1, w->title, 0);
+                        w->title = -1;
+                    }
+                    if (w->espr >= 0) {
+                        func_8000BB94_main(w->espr);
+                        w->espr = -1;
+                    }
+                    if (w->name >= 0) {
+                        func_8010B8C0_staff(0, w->name, 0);
+                        w->name = -1;
+                    }
+                    if (w->link >= 0) {
+                        func_8001C258_main(w->link, 4, 4);
+                        w->link = -1;
+                    }
+                } else {
+                    switch (w->type) {
+                        case 1:
+                            if (w->title >= 0) {
+                                func_8010B9BC_staff(1, w->title, w->x, w->y);
+                            }
+                            break;
+                        case 4:
+                            w->pos.y = 288.0 - w->y * 2.4;
+                            Hu3DModelPosSet(w->link, w->pos.x, w->pos.y, w->pos.z);
+                            if (w->model >= 0) {
+                                func_80109D08_staff(proc, w->model, &w->pos);
+                            }
+                        case 3:
+                            func_8010B9BC_staff(0, w->name, w->x, w->y);
+                            break;
+                        case 2:
+                            func_8000BBD4_main(w->espr, w->x, w->y);
+                            break;
+                    }
+                }
+            }
+            if (count == 0 && group < 0) {
+                *state = -1;
+            }
+        }
+        HuPrcVSleep();
+    } while (cur >= 0);
+    procData[2] = 1;
+    for (i = 0; i < 3; i++) {
+        func_8001ACDC_main(links[i]);
+    }
+    for (i = 0; i < 1; i++) {
+        func_8000C184_main(esprs[i]);
+        HuSprKill(sprs[i]);
+    }
+    HuPrcVSleep();
+    *state = 0;
+    omDelPrcObj(NULL);
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 void func_8010C680_staff(s16 *state, f32 *angle, f32 *rotY, UnkStaff *statue) {
     Vec buf;
