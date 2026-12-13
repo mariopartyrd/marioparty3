@@ -3462,7 +3462,22 @@ void func_801113E8_filesel(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111660_filesel);
+extern FileselPath D_8011459C_filesel[];
+void func_80111660_filesel(s32 from, s32 to, s32 dur) {
+    Vec pts[3] = {
+        { -400.0f, 0.0f, 0.0f },
+        { 0.0f, 0.0f, 0.0f },
+        { 400.0f, 0.0f, 0.0f },
+    };
+
+    func_80110E70_filesel(to, func_801113E8_filesel);
+    func_8010642C_filesel(to);
+    HuVecCopy3F(&D_8011459C_filesel[to].from, &pts[from]);
+    D_8011459C_filesel[to].from.y += 100.0f;
+    HuVecCopy3F(&D_8011459C_filesel[to].to, &pts[to]);
+    D_801145E8_filesel[to].unk00 = 0;
+    D_801145E8_filesel[to].unk08 = dur;
+}
 
 typedef struct FileselCamAnim {
     /* 0x00 */ Vec center;
@@ -3703,5 +3718,3 @@ void func_80112758_filesel(void) {
         _SetFlag(0x28);
     }
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112E68_filesel);
