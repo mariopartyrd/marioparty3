@@ -193,7 +193,11 @@ void func_8010D060_msetup(MsetupMenu *menu, s16 i) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D094_msetup);
+void func_8010D094_msetup(MsetupMenu *menu, s16 i) {
+    if (menu->ents[i].unk03 != -1) {
+        menu->ents[i].unk09 &= 0x7F;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D0C8_msetup);
 
