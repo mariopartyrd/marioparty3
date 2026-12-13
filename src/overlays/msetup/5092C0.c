@@ -781,7 +781,49 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/5092C0", D_8011A7AC_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80112804_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80112E08_msetup);
+extern s32 D_80119E18_msetup[];
+
+s16 func_80112E08_msetup(s16 sel, s16 *btnPrev, MsCurWork *w) {
+    s16 last;
+    s32 btn;
+
+    func_8010B82C_msetup(0x1514);
+    last = -1;
+    func_8010B858_msetup();
+    w->cursor = sel;
+    HuPrcVSleep();
+    w->time = 4;
+    w->cmd = 1;
+    func_8010D684_msetup(D_8011A948_msetup, btnPrev);
+    while (TRUE) {
+        if (last != sel) {
+            last = sel;
+            func_8010B82C_msetup(D_80119E18_msetup[sel]);
+        }
+        btn = func_8010D684_msetup(D_8011A948_msetup, btnPrev);
+        if (btn & 0x900) {
+            sel = 0;
+        } else if (btn & 0x600) {
+            sel = 1;
+        }
+        if (sel != w->cursor) {
+            HuAudFXPlay(1);
+            w->cursor = sel;
+        }
+        if (btn & 0x4000) {
+            HuAudFXPlay(4);
+            sel = -1;
+            break;
+        }
+        if (btn & 0x8000) {
+            HuAudFXPlay(2);
+            break;
+        }
+        HuPrcVSleep();
+    }
+    w->cmd = 2;
+    return sel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80112F5C_msetup);
 
