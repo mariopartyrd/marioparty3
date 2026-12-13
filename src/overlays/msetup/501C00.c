@@ -51,12 +51,24 @@ typedef struct MsetupBoardSel {
     /* 0x00 */ u8 chr;
     /* 0x01 */ char unk01[3];
     /* 0x04 */ u8 unk04;
-    /* 0x05 */ char unk05[7];
+    /* 0x05 */ char unk05[3];
+    /* 0x08 */ u8 unk08[4];
     /* 0x0C */ u8 unk0C;
     /* 0x0D */ u8 unk0D;
 } MsetupBoardSel;
 extern MsetupBoardSel D_8011AA34_msetup;
 void func_8010B968_msetup(u32, s8);
+extern s16 D_8011A880_msetup;
+void func_8010BE8C_msetup(s16);
+typedef struct MsetupEntry14 {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ char unk04[0x10];
+} MsetupEntry14; // sizeof 0x14
+extern MsetupEntry14 D_8011A9F0_msetup[];
+extern u8 D_8011AA41_msetup;
+extern s16 D_8011A990_msetup;
+void func_8010BBF4_msetup(s16);
 extern s16 D_8011A886_msetup;
 
 extern s8 D_8011AA43_msetup;
@@ -484,18 +496,37 @@ s16 func_801077E0_msetup(s32 cursor) {
     return cursor;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107840_msetup);
+s16 func_80107840_msetup(s16 sel) {
+    s32 i;
 
-extern s16 D_8011A880_msetup;
-void func_8010BE8C_msetup(s16);
-typedef struct MsetupEntry14 {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ char unk04[0x10];
-} MsetupEntry14; // sizeof 0x14
-extern MsetupEntry14 D_8011A9F0_msetup[];
-extern u8 D_8011AA41_msetup;
-extern s16 D_8011A990_msetup;
+    D_8011A882_msetup = 2;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A882_msetup != 0);
+    if (D_8011A886_msetup != -1) {
+        D_8011A990_msetup = 0;
+        for (i = 7; i != 0; i--) {
+            HuPrcVSleep();
+        }
+        func_8010BBF4_msetup(D_8011A880_msetup);
+        for (i = 4; i != 0; i--) {
+            HuPrcVSleep();
+        }
+        HuAudFXPlay(0x2DB);
+        for (i = 0; i < D_8011A880_msetup; i++) {
+            D_8011A9F0_msetup[i].unk02 = 1;
+        }
+        while (D_8011A9F0_msetup[3].unk02 != 0) {
+            HuPrcVSleep();
+        }
+    }
+    if (D_8011A886_msetup < 0) {
+        sel--;
+    } else {
+        sel++;
+    }
+    return sel;
+}
 
 s16 func_80107964_msetup(s16 sel) {
     s32 i;
@@ -637,8 +668,6 @@ s16 func_80108464_msetup(s32 cursor) {
     }
     return cursor;
 }
-
-void func_8010BBF4_msetup(s16);
 
 s16 func_801084C4_msetup(s16 sel) {
     s32 i;
