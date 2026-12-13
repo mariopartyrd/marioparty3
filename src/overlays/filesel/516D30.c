@@ -1846,7 +1846,23 @@ void func_8010AB1C_filesel(s32 arg0, u32 arg1) {
 void func_8010AB58_filesel(s32 arg0, u32 arg1) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010AB60_filesel);
+void func_8010AB60_filesel(s32 obj, u32 idx) {
+    s32 tx;
+    s32 ty;
+    s32 sx;
+    s32 sy;
+    f32 t;
+    s32 i;
+
+    func_8010A9B4_filesel(obj, idx, &tx, &ty);
+    func_80106014_filesel(obj, &sx, &sy);
+    for (i = 0; i < 5; i++) {
+        t = i * 0.25f;
+        func_80105FBC_filesel(obj, sx + t * (tx - sx), sy + t * (ty - sy));
+        HuPrcVSleep();
+    }
+    func_80105FBC_filesel(obj, tx, ty);
+}
 
 s32 func_8010AC58_filesel(s32 arg0) {
     Vec2f pos = { 39.0f, 95.0f };
