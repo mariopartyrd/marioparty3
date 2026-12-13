@@ -31,6 +31,12 @@ typedef struct CosmicCoasterLapWork {
 } CosmicCoasterLapWork;
 extern omObjData *D_8010C3B0_cosmic_coaster[];
 
+typedef struct CcDepth {
+    char pad0[8];
+    f32 z;
+} CcDepth;
+extern omObjData *D_8010C3C4_cosmic_coaster;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801059A0_cosmic_coaster);
 
 void func_80105D80_cosmic_coaster(omObjData *obj) {
@@ -125,7 +131,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010A244_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010A434_cosmic_coaster);
+void func_8010A434_cosmic_coaster(omObjData *obj) {
+    u32 *work = obj->work;
+    CcDepth *depth = D_8010C3B0_cosmic_coaster[work[2]]->data;
+
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, depth->z - obj->trans.z);
+    obj->motion = NULL;
+    if (HmfModelData[obj->model[0]].unk40 >= D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02) {
+        func_8001ACDC_main(obj->model[0]);
+        D_8010C3C4_cosmic_coaster->model[obj->work[0]] = -1;
+        omDelObj(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010A528_cosmic_coaster);
 
