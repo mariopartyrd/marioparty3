@@ -18,7 +18,28 @@ typedef struct MppPieceGroup {
 } MppPieceGroup; // sizeof 0xC
 extern MppPieceGroup *D_801168B0_marios_puzzle_party;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_8010F570_marios_puzzle_party);
+void func_8010F810_marios_puzzle_party(omObjData *);
+extern u8 D_800D2008_main;
+extern s16 D_801168B4_marios_puzzle_party;
+extern Gfx *D_801168B8_marios_puzzle_party[];
+
+void func_8010F570_marios_puzzle_party(s16 count) {
+    Gfx *dl;
+    omObjData *obj;
+    s16 i;
+
+    D_801168B0_marios_puzzle_party = HuMemAllocTag(count * 12, 0x7918);
+    D_801168B4_marios_puzzle_party = 0;
+    for (i = 0; i < 3; i++) {
+        dl = HuMemAllocTag(0x3E80, 0x7918);
+        D_801168B8_marios_puzzle_party[i] = dl;
+        gSPEndDisplayList(dl);
+    }
+    obj = omAddObj(2000, 0, 0, -1, func_8010F810_marios_puzzle_party);
+    D_801168C4_marios_puzzle_party = obj;
+    omSetStatBit(obj, 0xA0);
+    D_801168B6_marios_puzzle_party = func_8001A894_main(0, D_801168B8_marios_puzzle_party[D_800D2008_main], 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1FD760", func_8010F678_marios_puzzle_party);
 
