@@ -100,6 +100,25 @@ extern s32 D_8010DF50_slot_synch;
 f32 func_8010C384_slot_synch(f32, f32, f32);
 s32 func_80108A7C_slot_synch(s16);
 
+typedef struct SsReel58 {
+    char pad0[4];
+    s16 model[4];
+    struct {
+        s16 a;
+        s16 b;
+        s16 c;
+    } snd[4];
+    s16 unk24;
+    char pad26[0x32];
+} SsReel58;
+typedef struct SsState18 {
+    char pad0[0x14];
+    s32 unk14;
+} SsState18;
+void HuMemFree(void *);
+extern SsState18 *D_8010DF84_slot_synch;
+extern SsReel58 *D_8010DF88_slot_synch;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
 void func_80105B98_slot_synch(omObjData *obj) {
@@ -242,7 +261,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80109FA4_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A178_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A1D0_slot_synch);
+void func_8010A1D0_slot_synch(void) {
+    SsReel58 *reel = D_8010DF88_slot_synch;
+    s32 i;
+    s32 j;
+
+    if (reel != NULL) {
+        for (i = 0; i < 5; i++, reel++) {
+            for (j = 0; j < 4; j++) {
+                HmfModelData[reel->model[j]].unk02 = 0xFF;
+                func_8001ACDC_main(reel->model[j]);
+                func_8002D4B8_main(reel->snd[j].a);
+                func_8002D4B8_main(reel->snd[j].b);
+                func_8002D4B8_main(reel->snd[j].c);
+            }
+            func_8001ACDC_main(reel->unk24);
+        }
+        HuMemFree(D_8010DF88_slot_synch);
+        D_8010DF88_slot_synch = NULL;
+        D_8010DF84_slot_synch->unk14 = 0;
+    }
+}
 
 s32 func_8010A2C4_slot_synch(s32 arg0) {
     s16 temp_s1;
