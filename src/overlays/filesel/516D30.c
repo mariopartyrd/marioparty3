@@ -1579,7 +1579,105 @@ void func_8010E250_filesel(Vec *center, Vec *rot, f32 zoom, Vec *pos, Vec *at, V
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010E740_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010E864_filesel);
+#define FC_ROT_X(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) + (vy) * ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) + (vz) * ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)))
+#define FC_ROT_Y(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (y) * (1.0f - cosdf(a)) + (z) * sindf(a)) + (vy) * ((y) * (y) + (1.0f - (y) * (y)) * cosdf(a)) + (vz) * ((y) * (z) * (1.0f - cosdf(a)) - (x) * sindf(a)))
+#define FC_ROT_Z(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (z) * (1.0f - cosdf(a)) - (y) * sindf(a)) + (vy) * ((y) * (z) * (1.0f - cosdf(a)) + (x) * sindf(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * cosdf(a)))
+
+extern s32 D_80114500_filesel;
+extern Vec D_80112EA0_filesel;
+extern Vec D_80112EAC_filesel;
+extern Vec D_80112EB8_filesel;
+extern Vec D_801144D4_filesel;
+extern Vec D_801144E0_filesel;
+extern Vec D_801144EC_filesel;
+
+void func_8010E864_filesel(void) {
+    f32 rx;
+    f32 ry;
+    f32 rz;
+    f32 ux;
+    f32 uy;
+    f32 uz;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+
+    while (TRUE) {
+        if (D_80114500_filesel == -1 || D_80114500_filesel == 0) {
+            if (D_80114500_filesel == 0) {
+                if ((u16)D_800CDA7C_main[0] & 0x2000) {
+                    CZoom += D_800D20A1_main[0];
+                    if (CZoom < 100.0f) {
+                        CZoom = 100.0f;
+                    } else if (CZoom > 8000.0f) {
+                        CZoom = 8000.0f;
+                    }
+                } else {
+                    CRot.x += D_800D20A1_main[0] * 0.1f;
+                    if (CRot.x < 0.0f) {
+                        CRot.x += 360.0f;
+                    } else if (CRot.x >= 360.0f) {
+                        CRot.x -= 360.0f;
+                    }
+                    CRot.y += D_800CBB6E_main[0] * 0.1f;
+                    if (CRot.y < 0.0f) {
+                        CRot.y += 360.0f;
+                    } else if (CRot.y >= 360.0f) {
+                        CRot.y -= 360.0f;
+                    }
+                }
+            }
+            rx = CRot.x;
+            ry = CRot.y;
+            rz = CRot.z;
+            D_80112EA0_filesel.x = sindf(ry) * cosdf(rx) * CZoom + Center.x;
+            D_80112EA0_filesel.y = -sindf(rx) * CZoom + Center.y;
+            D_80112EA0_filesel.z = cosdf(ry) * cosdf(rx) * CZoom + Center.z;
+            D_80112EAC_filesel.x = Center.x;
+            D_80112EAC_filesel.y = Center.y;
+            D_80112EAC_filesel.z = Center.z;
+            ux = sindf(ry) * sindf(rx);
+            uy = cosdf(rx);
+            uz = cosdf(ry) * sindf(rx);
+            dx = D_80112EAC_filesel.x - D_80112EA0_filesel.x;
+            dy = D_80112EAC_filesel.y - D_80112EA0_filesel.y;
+            dz = D_80112EAC_filesel.z - D_80112EA0_filesel.z;
+            len = dx * dx + dy * dy;
+            len = HuSqrtf(len + dz * dz);
+            dx /= len;
+            dy /= len;
+            dz /= len;
+            D_80112EB8_filesel.x = FC_ROT_X(dx, dy, dz, rz, ux, uy, uz);
+            D_80112EB8_filesel.y = FC_ROT_Y(dx, dy, dz, rz, ux, uy, uz);
+            D_80112EB8_filesel.z = FC_ROT_Z(dx, dy, dz, rz, ux, uy, uz);
+        } else {
+            if (D_80114500_filesel != 1) {
+                D_801144D4_filesel.y += D_800D20A1_main[0];
+                if (D_801144D4_filesel.z < -2000.0f) {
+                    D_801144D4_filesel.z = -2000.0f;
+                } else if (D_801144D4_filesel.z > 2000.0f) {
+                    D_801144D4_filesel.z = 2000.0f;
+                }
+                D_801144D4_filesel.x += D_800CBB6E_main[0];
+                if (D_801144D4_filesel.x < -2000.0f) {
+                    D_801144D4_filesel.x = -2000.0f;
+                } else if (D_801144D4_filesel.x > 2000.0f) {
+                    D_801144D4_filesel.x = 2000.0f;
+                }
+            }
+            HuVecCopy3F(&D_80112EA0_filesel, &D_801144D4_filesel);
+            HuVecCopy3F(&D_80112EAC_filesel, &D_801144E0_filesel);
+            HuVecCopy3F(&D_80112EB8_filesel, &D_801144EC_filesel);
+        }
+        Hu3DCamSetPositionOrientation(0, &D_80112EA0_filesel, &D_80112EAC_filesel, &D_80112EB8_filesel);
+        Hu3DCamUpdateMtx(0);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010F10C_filesel(void) {
     omDelPrcObj(D_80114504_filesel);
