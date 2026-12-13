@@ -1268,7 +1268,74 @@ void func_80108B58_option(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109504_option);
+s32 func_800465E8_main(void);
+void func_800465F4_main(s32);
+void func_8010A3E8_option(s32, s32);
+s32 func_801130E8_option(s32);
+s32 func_80109D04_option(s32, s32);
+s32 func_80109EF4_option(s32, s32);
+omObjData *func_80107758_option(Vec *, Vec *, s32);
+void func_80109908_option(f32, f32, f32, s32 *, s32 *);
+extern Vec D_80113514_option[];
+
+u32 func_80109504_option(void) {
+    Vec pos;
+    s32 x;
+    s32 y;
+    s32 btn;
+    s32 sel;
+    s32 ret;
+    Vec *p;
+
+    sel = 0;
+    if (func_800465E8_main() != 0) {
+        func_800465F4_main(1);
+        func_801133BC_option(0, 0x4E00);
+        func_80113490_option(0);
+        func_80113408_option(0, 0x4E02);
+    } else {
+        func_801133BC_option(0, 0x4E02);
+    }
+    func_80113384_option(0);
+    func_8010A3E8_option(sel, 0);
+    p = D_80113514_option;
+    while (TRUE) {
+        btn = D_800D5558_main[0];
+        btn |= func_801130E8_option(0);
+        if (btn & 0x8000) {
+            ret = func_80109D04_option(sel, btn);
+            if (ret != -1) {
+                sel = ret;
+                break;
+            }
+        } else if (btn & 0xF00) {
+            sel = func_80109EF4_option(sel, btn);
+        } else if (btn & 0x4000) {
+            func_801133A0_option(0);
+            func_80113440_option(0);
+            if (sel == 2) {
+                goto copy;
+            }
+            if (sel < 3) {
+                if (sel >= 0) {
+                copy:
+                    HuVecCopy3F(&pos, p);
+                    func_80107758_option(p - 1, &pos, 30);
+                    HuPrcSleep(30);
+                }
+            }
+            sel = 3;
+            func_80109908_option(0.0f, 100.0f, 1275.0f, &x, &y);
+            func_80112028_option(0, x, y);
+            func_80113424_option(0);
+            func_80113408_option(0, 0x4E03);
+            func_80113384_option(0);
+        }
+        HuPrcVSleep();
+    }
+    func_801133EC_option(0);
+    return sel;
+}
 
 void func_801096B8_option(s32 arg0, s32 arg1, s32 arg2) {
     D_80114778_option.unk00 = arg1;
@@ -1550,7 +1617,7 @@ s32 func_80109EF4_option(s32 state, s32 btn) {
     return state;
 }
 
-void func_8010A3E8_option(s32 sel) {
+void func_8010A3E8_option(s32 sel, s32 unused) {
     s32 x;
     s32 y;
     s32 i;
