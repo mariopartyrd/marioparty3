@@ -428,7 +428,122 @@ void func_80106850_inst(Vec *arg0, Vec *arg1) {
     D_8010D414_inst = 90.0f - atan2df(arg0->y - arg1->y, arg0->z - arg1->z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80106898_inst);
+extern s8 D_8010D40C_inst[];
+extern u8 D_8010D4B0_inst[];
+extern u8 D_8010D4B8_inst[];
+extern u8 D_8010D6B0_inst[][5];
+extern s8 D_8010D6D8_inst[][3];
+extern u8 D_8010D6E4_inst[][5];
+extern s8 D_8010D70C_inst[][3];
+extern s8 D_8010D718_inst[];
+extern s8 D_8010D71D_inst[];
+extern s8 D_8010D724_inst[];
+extern u16 D_800A11D0_main[];
+extern s16 D_800A11DC_main[];
+s32 BoardGetTurnTier(s32);
+s32 BoardPlayerRankCalc(s32);
+
+void func_80106898_inst(void) {
+    u8 weights[8];
+    s8 used[8];
+    u8 *items;
+    s8 i;
+    s8 j;
+    s8 tier, tier2;
+    s8 rank, rank2;
+    s8 total;
+    s8 sum;
+    s8 found;
+    u8 r;
+    u16 ofs;
+    s8 w;
+    s8 item;
+
+    if (D_8010D40A_inst != 5) {
+        return;
+    }
+    if (_CheckFlag(0x1C)) {
+        ofs = (u8)(rand8() & 3);
+        if (rand8() & 1) {
+            for (i = 0; i < 5; i++) {
+                D_8010D40C_inst[i] = D_8010D4B0_inst[i + ofs];
+            }
+        } else {
+            for (i = 0; i < 5; i++) {
+                D_8010D40C_inst[i] = D_8010D4B8_inst[i + ofs];
+            }
+        }
+        for (i = 0; i < 5; i++) {
+            D_800A11D0_main[i] = D_8010D40C_inst[i];
+        }
+        return;
+    }
+    if (D_8010D407_inst == 0) {
+        for (i = 0; i < 8; i++) {
+            used[i] = 0;
+        }
+        tier2 = tier = BoardGetTurnTier(-1);
+        rank2 = rank = BoardPlayerRankCalc(D_8010D400_inst[0]);
+        if ((u8)(rand8() % 3) == 0) {
+            items = D_8010D4B0_inst;
+            w = D_8010D6D8_inst[rank][tier];
+            for (i = 0; i < 8; i++) {
+                weights[i] = D_8010D6B0_inst[i][w];
+            }
+        } else {
+            items = D_8010D4B8_inst;
+            w = D_8010D70C_inst[rank2][tier2];
+            for (i = 0; i < 8; i++) {
+                weights[i] = D_8010D6E4_inst[i][w];
+            }
+        }
+        total = 100;
+        for (j = 0; j < 5; j++) {
+            r = rand8() % (total + 1);
+            sum = 0;
+            for (i = 0; i < 8; i++) {
+                if (used[i] == 0) {
+                    sum += weights[i];
+                    if (sum >= r) {
+                        used[i] = 1;
+                        total -= weights[i];
+                        D_8010D40C_inst[j] = items[i];
+                        break;
+                    }
+                }
+            }
+        }
+        for (i = 0; i < 5; i++) {
+            D_800A11D0_main[i] = D_8010D40C_inst[i];
+        }
+        item = D_8010D724_inst[GwPlayer[D_8010D400_inst[0]].chr];
+        found = -1;
+        for (i = 0; i < 5; i++) {
+            if (item == D_800A11D0_main[i]) {
+                found = i;
+                break;
+            }
+        }
+        if (found >= 0) {
+            for (i = 0, j = 0; i < 5; i++) {
+                if (i == found) {
+                    D_800A11DC_main[i] = D_8010D71D_inst[4];
+                } else {
+                    D_800A11DC_main[i] = D_8010D71D_inst[j];
+                    j++;
+                }
+            }
+        } else {
+            for (i = 0; i < 5; i++) {
+                D_800A11DC_main[i] = D_8010D718_inst[i];
+            }
+        }
+    } else {
+        for (i = 0; i < 5; i++) {
+            D_8010D40C_inst[i] = D_800A11D0_main[i];
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D6B0_inst);
 
