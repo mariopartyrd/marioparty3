@@ -204,8 +204,6 @@ extern s8 D_800CBB6E_main[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
-
 typedef struct MsetupAnimSlot {
     /* 0x00 */ s16 link;
     /* 0x02 */ s16 anim;
@@ -216,6 +214,43 @@ typedef struct MsetupMdlSlot {
     /* 0x00 */ s16 mdl;
     /* 0x02 */ s16 attr;
 } MsetupMdlSlot;
+
+extern omObjData *D_80119AF0_msetup;
+s16 func_8010E00C_msetup(omObjData *obj, s16 value);
+void func_8010ACC0_msetup(s16, s16);
+void func_8010B4B8_msetup(s16 model, s16 *index, s16 motion);
+
+void func_8010AF40_msetup(MsetupMdlSlot *slots, MsetupAnimSlot *anim, s16 *motion) {
+    u16 m0;
+    u16 m3;
+
+    m0 = slots[0].mdl;
+    m3 = slots[3].mdl;
+    D_80119AF0_msetup->work[0] = 1;
+    D_80119AF0_msetup->work[1] = 1;
+    func_8010E00C_msetup(D_80119AF0_msetup, 2);
+    func_8001C258_main(m0, 4, 0);
+    func_8001C258_main(m3, 4, 0);
+    func_8010ACC0_msetup(m0, m3);
+    D_80119AF0_msetup->work[0] = 0;
+    HuAudFXPlay(0x135);
+    func_8001C814_main(m0, 2, 0);
+    while (HmfModelData[(s16)m0].unk40 < 40.0) {
+        HuPrcVSleep();
+    }
+    func_8001C5B4_main(m0, slots[2].mdl);
+    while (HmfModelData[(s16)m0].unk40 < 45.0) {
+        HuPrcVSleep();
+    }
+    HuAudFXPlay(0x2A8);
+    func_8010B4B8_msetup(m0, &anim->link, *motion);
+    while (HmfModelData[(s16)m0].unk40 < 80.0) {
+        HuPrcVSleep();
+    }
+    func_8001F304_main(m0, slots[0].attr);
+    func_8001C814_main(m0, 2, 2);
+}
+
 extern s32 D_801198C4_msetup[];
 void func_80106030_msetup(void *, MsetupMdlSlot *, s32);
 void func_8010AF40_msetup(MsetupMdlSlot *, MsetupAnimSlot *, s16 *);
