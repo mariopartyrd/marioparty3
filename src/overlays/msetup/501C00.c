@@ -505,7 +505,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80109F7C_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010A10C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010A204_msetup);
+extern s16 D_8011A880_msetup;
+void func_8010BE8C_msetup(s16);
+
+s16 func_8010A204_msetup(s16 sel) {
+    D_8011A886_msetup = 0;
+    func_8010B82C_msetup(0x4919);
+    if (func_8010B858_msetup() == 0) {
+        func_8010B82C_msetup(0x491B);
+        func_8010B858_msetup();
+        sel = -2;
+        HuAudFXPlay(0x2A6);
+    } else {
+        func_8010B82C_msetup(0x491A);
+        if (func_8010B858_msetup() == 0) {
+            HuAudFXPlay(0x2E4);
+            func_8010BE8C_msetup(D_8011A880_msetup);
+            sel = 1;
+        } else {
+            D_8011A886_msetup = -1;
+            sel--;
+        }
+    }
+    return sel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_8010A2B0_msetup);
 
