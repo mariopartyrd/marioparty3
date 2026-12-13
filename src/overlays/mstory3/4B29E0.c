@@ -219,7 +219,44 @@ void func_80105B60_mstory3(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105C1C_mstory3);
+void func_80105D98_mstory3(omObjData *obj);
+void func_80105F2C_mstory3();
+extern s32 D_801154F8_mstory3[];
+extern void (*D_801154F0_mstory3[])(void);
+extern s16 D_80115284_mstory3;
+extern s16 D_80115B90_mstory3;
+void func_80105C1C_mstory3(void) {
+    s16 n;
+
+    func_800142A0_main(0x20);
+    omInitObjMan(0x20, 0x20);
+    func_801059BC_mstory3();
+    func_80105A64_mstory3();
+    func_80105B44_mstory3();
+    func_80105B60_mstory3();
+    n = GwPlayer[0].coin;
+    if (GwPlayer[0].coin >= 2) {
+        n = 1;
+    }
+    omAddObj(0, 0, 0, -1, func_80105D98_mstory3);
+    omAddObj(0, 0, 0, -1, func_80105F2C_mstory3);
+    func_80106340_mstory3();
+    if (_CheckFlag(D_801154F8_mstory3[n]) != 0) {
+        D_80115284_mstory3 = 1;
+    } else {
+        _SetFlag(D_801154F8_mstory3[n]);
+    }
+    for (D_80115B90_mstory3 = 0; D_80115B90_mstory3 < 4; D_80115B90_mstory3++) {
+        if (CheckControllerRead(D_80115B90_mstory3) != 0) {
+            break;
+        }
+    }
+    if (D_80115B90_mstory3 >= 4) {
+        D_80115B90_mstory3 = 0;
+    }
+    D_801154F0_mstory3[n]();
+    WipeCreateIn(2, 0x10);
+}
 
 extern s16 D_80115284_mstory3;
 extern s16 D_80115286_mstory3;
