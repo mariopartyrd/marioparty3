@@ -692,7 +692,41 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C664_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C804_puddle_paddle);
+s16 func_8010CE74_puddle_paddle(HuSprite_Unk84_Struct *arg0, f32 arg1);
+s16 func_8010D5E4_puddle_paddle(HuSprite_Unk84_Struct *arg0, f32 arg1);
+
+s16 func_8010C804_puddle_paddle(s32 dir, s32 file, s16 delay, s16 id, s32 flags) {
+    PuddleEntry24 *entry = D_80111668_puddle_paddle;
+    s16 sprite;
+    s16 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->active == 0) {
+            sprite = func_8000B838_main((dir << 16) | file);
+            entry->sprite = sprite;
+            if (flags & 1) {
+                entry->model = func_8010D5E4_puddle_paddle(func_80055194_main(sprite), 1.0f);
+            } else {
+                entry->model = func_8010CE74_puddle_paddle(func_80055194_main(sprite), 1.0f);
+            }
+            if (flags & 8) {
+                func_8001C258_main(entry->model, 4, 4);
+            }
+            entry->px = &HmfModelData[entry->model].pos.x;
+            entry->py = &HmfModelData[entry->model].pos.y;
+            entry->pz = &HmfModelData[entry->model].pos.z;
+            entry->id = id;
+            entry->flags = flags;
+            entry->frames = func_80055194_main(sprite)->unk10;
+            entry->frame = 0;
+            entry->timer = 0;
+            entry->delay = delay;
+            entry->active = 1;
+            break;
+        }
+    }
+    return i;
+}
 
 s16 func_8010C98C_puddle_paddle(s16 id) {
     PuddleEntry24 *entry = D_80111668_puddle_paddle;
