@@ -206,13 +206,67 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B1F4_msetup);
-
 typedef struct MsetupAnimSlot {
     /* 0x00 */ s16 link;
     /* 0x02 */ s16 anim;
     /* 0x04 */ s16 motion;
 } MsetupAnimSlot;
+
+typedef struct MsetupMdlSlot {
+    /* 0x00 */ s16 mdl;
+    /* 0x02 */ s16 attr;
+} MsetupMdlSlot;
+extern s32 D_801198C4_msetup[];
+void func_80106030_msetup(void *, MsetupMdlSlot *, s32);
+void func_8010AF40_msetup(MsetupMdlSlot *, MsetupAnimSlot *, s16 *);
+void func_8010B5D0_msetup(void);
+void func_8001F304_main(s16, s16);
+s16 func_8010B388_msetup(s16 model, MsetupAnimSlot *slot, s32 dataNum, char *name);
+void func_8010B4B8_msetup(s16 model, s16 *index, s16 motion);
+
+void func_8010B1F4_msetup(void) {
+    s16 *state;
+    MsetupMdlSlot slots[4];
+    MsetupAnimSlot anim;
+    s16 motion;
+    s16 cur;
+    s16 m3;
+    u16 m0;
+    state = HuPrcCurrentGet()->user_data;
+    omAddPrcObj(func_8010B5D0_msetup, 0x3F00, 0x800, 0);
+    func_80106030_msetup(D_801198C4_msetup, slots, 4);
+    m0 = slots[0].mdl;
+    m3 = slots[3].mdl;
+    Hu3DModelScaleSet(m3, 0.6f, 1.0f, 0.6f);
+    func_8001F304_main(m0, slots[1].attr);
+    func_8001C814_main(m0, 2, 2);
+    anim.link = -1;
+    motion = func_8010B388_msetup(m0, &anim, 0xA007E, "c204n_0_DEF");
+    func_8010B4B8_msetup(m0, &anim.link, -1);
+    cur = 0;
+    while (1) {
+        if (cur != (*state)) {
+            cur = *state;
+        }
+        switch (cur) {
+            case 0:
+                break;
+
+            case 1:
+                func_8010AF40_msetup(slots, &anim, &motion);
+                *state = 0;
+                break;
+
+            case 2:
+                func_8001C258_main(m0, 4, 4);
+                func_8001C258_main(m3, 4, 4);
+                *state = 0;
+                break;
+        }
+
+        HuPrcVSleep();
+    }
+}
 
 s16 func_8010B388_msetup(s16 model, MsetupAnimSlot *slot, s32 dataNum, char *name) {
     void *data;
