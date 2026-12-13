@@ -27,7 +27,9 @@ typedef struct MStory5Cast {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ void (*func)(void);
     /* 0x08 */ s32 flags;
-    /* 0x0C */ char unk0C[0xC];
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
 } MStory5Cast; // sizeof 0x18
 
 f32 func_80018ACC_main(f32 *, f32 *, f32);
@@ -946,7 +948,7 @@ void func_801085E0_mstory5(void) {
     obj = omAddObj(0x14, 6, 0x10, -1, NULL);
     D_801151F0_mstory5[0].obj = obj;
     D_801151F0_mstory5[0].flags = 0;
-    *(s32 *)D_801151F0_mstory5[0].unk0C = 0;
+    D_801151F0_mstory5[0].unk0C = 0;
     chr = GwStory.unk1;
     obj->model[1] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][2], 0x2A9);
     obj->model[2] = Hu3DModelLink(D_80115364_mstory5);
@@ -2516,7 +2518,7 @@ void func_80110208_mstory5(void) {
     obj = omAddObj(0x14, 6, 0x10, -1, NULL);
     D_801153A0_mstory5[0].obj = obj;
     D_801153A0_mstory5[0].flags = 0;
-    *(s32 *)D_801153A0_mstory5[0].unk0C = 0;
+    D_801153A0_mstory5[0].unk0C = 0;
     chr = GwStory.unk1;
     obj->model[1] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][2], 0x2A9);
     obj->model[2] = Hu3DModelLink(D_801154D8_mstory5);
@@ -3071,7 +3073,7 @@ void func_8011275C_mstory5(void) {
 
     D_801153A0_mstory5[3].obj = obj;
     D_801153A0_mstory5[3].flags = 0;
-    *(s32 *)D_801153A0_mstory5[3].unk0C = 0;
+    D_801153A0_mstory5[3].unk0C = 0;
     obj->model[1] = func_8000B108_main(0xA002F, 0x2B9);
     obj->model[2] = Hu3DModelLink(D_801154D8_mstory5);
     Hu3DModelScaleSet(obj->model[2], 3.0f, 1.0f, 3.0f);
@@ -3477,7 +3479,29 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_80115134_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_8011514C_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8011447C_mstory5);
+void func_8011447C_mstory5(s32 idx, s32 se) {
+    if (D_801153A0_mstory5[idx].unk0C == 0) {
+        D_801153A0_mstory5[idx].unk0C = 1;
+        D_801153A0_mstory5[idx].unk10 = se;
+        switch (idx) {
+            case 0:
+                D_801153A0_mstory5[idx].unk14 = CharFXPlay(se, GwStory.unk1);
+                break;
+            case 2:
+                if (func_80106B30_mstory5(2) == 0) {
+                    D_801153A0_mstory5[idx].unk14 = CharFXPlay(se, 2);
+                } else {
+                    D_801153A0_mstory5[idx].unk14 = CharFXPlay(se, 1);
+                }
+                break;
+            case 1:
+            case 3:
+            case 4:
+            case 5:
+                break;
+        }
+    }
+}
 
 extern StorySound D_801153AC_mstory5[];
 
