@@ -1,5 +1,13 @@
 #include "common.h"
 #include "game/vibrator.h"
+s32 func_80109904_filesel(s32);
+omObjData *func_8010FBE0_filesel(s32, s32);
+void func_8004FCF0_main(void);
+u32 func_8010846C_filesel(void);
+void func_8010F678_filesel(s32);
+void func_8010F760_filesel(u32, s32);
+void func_80112184_filesel(u32);
+
 void func_8000BEAC_main(u16, s32, s32, s32);
 
 extern s32 D_80114470_filesel;
@@ -974,7 +982,171 @@ void func_80108D74_filesel(void) {
     func_801076A0_filesel(4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80108EB8_filesel);
+s32 func_80108EB8_filesel(void) {
+    Vec pos;
+    Vec2f screen;
+    Vec p;
+    s16 spr[2];
+    u32 file;
+    s32 idx;
+    s32 k;
+    s32 sx;
+    s32 i;
+    u8 alpha;
+
+    HuVecCopyXYZ(&pos, -400.0f, 0.0f, 0.0f);
+    Hu3DCam3DToScreen(0, &pos, &screen);
+    sx = screen.x - 31.0f;
+    func_8005BA90_main(func_80107810_filesel(1), sx, 0xA8);
+    func_80105FBC_filesel(0xD, sx + 31, 0xB1);
+    HuVecCopyXYZ(&pos, 0.0f, 0.0f, 0.0f);
+    Hu3DCam3DToScreen(0, &pos, &screen);
+    sx = screen.x - 31.0f;
+    func_8005BA90_main(func_80107810_filesel(2), sx, 0xA8);
+    func_80105FBC_filesel(0xE, sx + 31, 0xB1);
+    HuVecCopyXYZ(&pos, 400.0f, 0.0f, 0.0f);
+    Hu3DCam3DToScreen(0, &pos, &screen);
+    sx = screen.x - 31.0f;
+    func_8005BA90_main(func_80107810_filesel(3), sx, 0xA8);
+    func_80105FBC_filesel(0xF, sx + 31, 0xB1);
+    func_8010F844_filesel(0);
+    func_8010F844_filesel(1);
+    func_8010F844_filesel(2);
+    func_801075D8_filesel(1, 1.0f, 1.0f);
+    func_801075D8_filesel(2, 1.0f, 1.0f);
+    func_801075D8_filesel(3, 1.0f, 1.0f);
+    func_80107670_filesel(4);
+    file = func_8010846C_filesel();
+    HuPrcVSleep();
+    idx = file;
+    k = file;
+    if (D_801142DC_filesel[file].unk_00 != 0x91 || (D_801142DC_filesel[file].unk_01[0] | D_801142DC_filesel[file].unk_01[1]) == 0) {
+        func_80108D74_filesel();
+        func_80108A94_filesel();
+        func_80105FA0_filesel(0xC);
+        func_8010F874_filesel(0);
+        func_8010F874_filesel(1);
+        func_8010F874_filesel(2);
+        for (i = 0; i < 3; i++) {
+            if (idx != i) {
+                func_8010F874_filesel(i);
+                func_8010FF48_filesel(i, 0x10);
+            }
+        }
+        HuAudFXPlay(0x2F2);
+        func_80110320_filesel(idx, 0x20);
+        HuAudFXPlay(0x2F0);
+        HuPrcSleep(0x10);
+        for (i = 0; i < 3; i++) {
+            if (idx != i) {
+                func_8010669C_filesel(i);
+                func_8010669C_filesel(i + 3);
+            }
+        }
+        HuPrcSleep(0x10);
+        func_80107670_filesel(0);
+        func_8010F65C_filesel();
+        func_8010F678_filesel(4);
+        if (func_80109904_filesel(idx) != 0) {
+            func_801076A0_filesel(0);
+            func_8010F65C_filesel();
+            func_80107670_filesel(4);
+            func_80107608_filesel(4, 160.0f, 208.0f);
+            func_801076D0_filesel(4, 0x2A14);
+            HuPrcSleep(3);
+            SLCurBoxNoSet(idx);
+            func_8004FCF0_main();
+            func_80112584_filesel(idx);
+            func_80112184_filesel(idx);
+            func_801076A0_filesel(4);
+            HuPrcSleep(3);
+            func_801065B8_filesel(idx, &p.x, &p.y, &p.z);
+            func_80106220_filesel(6, 0x1F002B, 0x6A9);
+            func_80106220_filesel(7, 0x1F002C, 0x6A9);
+            func_801064DC_filesel(6, p.x, p.y, p.z);
+            func_80106550_filesel(6, 0.48f, 0.48f, 0.48f);
+            func_801064DC_filesel(7, p.x, p.y, p.z);
+            func_80106550_filesel(7, 0.48f, 0.48f, 0.48f);
+            func_8010669C_filesel(idx);
+            func_8010669C_filesel(idx + 3);
+            func_80106344_filesel(idx);
+            func_80106220_filesel(k, 0x1F002A, 0x6A9);
+            func_801064DC_filesel(idx, p.x, p.y, p.z);
+            func_80106550_filesel(idx, 0.48f, 0.48f, 0.48f);
+            func_8010684C_filesel(idx, 0);
+            func_8010671C_filesel(idx, 1);
+            func_8010669C_filesel(idx);
+            spr[0] = func_8010642C_filesel(6);
+            spr[1] = func_8010642C_filesel(7);
+            func_8001FA68_main(spr[0]);
+            func_8001FA68_main(spr[1]);
+            func_801066DC_filesel(6);
+            func_8010669C_filesel(7);
+            for (i = 0, alpha = 0xFF; i < 16; i++) {
+                func_8001F9E4_main(spr[0], alpha);
+                alpha -= 16;
+                HuPrcVSleep();
+            }
+            func_8010669C_filesel(6);
+            func_801066DC_filesel(7);
+            for (i = 0, alpha = 0xFF; i < 16; i++) {
+                func_8001F9E4_main(spr[1], 0xFF - alpha);
+                alpha -= 16;
+                HuPrcVSleep();
+            }
+            func_8001F9E4_main(spr[1], 0xFF);
+            func_801066DC_filesel(idx);
+            func_801066DC_filesel(idx + 3);
+            func_80106344_filesel(6);
+            func_80106344_filesel(7);
+            func_80105EC0_filesel(idx + 13);
+            func_8010F760_filesel(idx, 1);
+            func_80105FA0_filesel(idx + 13);
+            return file;
+        } else {
+            func_801076A0_filesel(0);
+            func_8010F65C_filesel();
+            func_8011072C_filesel(idx, 0x20);
+            HuAudFXPlay(0x2F1);
+            HuPrcSleep(0x10);
+            for (i = 0; i < 3; i++) {
+                if (idx != i) {
+                    func_8010FBE0_filesel(i, 0x10);
+                }
+            }
+            for (i = 0; i < 3; i++) {
+                if (idx != i) {
+                    func_801066DC_filesel(i);
+                    func_801066DC_filesel(i + 3);
+                }
+            }
+            HuPrcSleep(0x10);
+            for (i = 0; i < 3; i++) {
+                func_8010F844_filesel(i);
+            }
+            func_8010F678_filesel(0);
+            func_801076D0_filesel(4, 0x2A00);
+            func_801088DC_filesel();
+            func_80108C34_filesel();
+            return -1;
+        }
+    } else {
+        SLCurBoxNoSet(idx);
+        func_80050800_main();
+        func_80112184_filesel(idx);
+        func_80108D74_filesel();
+        func_80108A94_filesel();
+        for (i = 0; i < 3; i++) {
+            if (idx != i) {
+                func_8010F874_filesel(i);
+                func_8010FF48_filesel(i, 0x10);
+            }
+        }
+        HuAudFXPlay(0x2F2);
+        HuPrcSleep(0x10);
+        return file;
+    }
+}
 
 #define CLAMP_BELOW(val, limit) ((val) < (limit) ? (val) : 0)
 
