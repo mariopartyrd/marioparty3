@@ -71,7 +71,7 @@ s32 func_8010D684_msetup(s16, s16 *);
 void func_8010DDD8_msetup(void *);
 omObjData *func_8010DE38_msetup(s32, s32, s32);
 void func_8010E4BC_msetup(Array2D *, s32, s32);
-void func_8010E4D8_msetup(Array2D *, s32);
+void func_8010E4D8_msetup(s16 (*)[18], s32);
 void func_8010E8C8_msetup(Array2D *, s32, s32, f32, f32, f32, f32, s32);
 void func_8010F320_msetup(Process *, s32, s16, s16);
 extern s32 D_80119420_msetup;
@@ -292,7 +292,13 @@ void func_8010E4BC_msetup(Array2D *arg0, s32 arg1, s32 arg2) {
     func_8010E32C_msetup(arg0, arg1, arg2, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010E4D8_msetup);
+void func_8010E4D8_msetup(s16 (*row)[18], s32 n) {
+    s32 i;
+
+    for (i = 0; i < n; i++, row++) {
+        func_8001C514_main((*row)[12]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010E52C_msetup);
 
@@ -780,7 +786,7 @@ s32 func_80113ED4_msetup(UnkStarLift *arg0) {
 
     func_8010B998_msetup();
     func_8010E4BC_msetup(&sp20, 2, 0);
-    func_8010E4D8_msetup(&sp20, 2);
+    func_8010E4D8_msetup(sp20, 2);
     temp = sp20[0][12];
     temp_s5 = func_8010DE38_msetup(0x40, 0x100, 0x48);
     func_8010B82C_msetup(boardDescriptionId[6]);
