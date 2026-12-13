@@ -331,7 +331,16 @@ void func_801062BC_filesel(s32 index, s32 dataNum, s32 motion) {
     DataClose(data);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80106344_filesel);
+void func_80106344_filesel(s32 i) {
+    if (D_80113650_filesel[i].unk_00 != -1) {
+        func_8001ACDC_main(D_80113650_filesel[i].unk_00);
+        D_80113650_filesel[i].unk_00 = -1;
+    }
+    if (D_80113650_filesel[i].unk_02 != -1) {
+        func_8002D4B8_main(D_80113650_filesel[i].unk_02);
+        D_80113650_filesel[i].unk_02 = -1;
+    }
+}
 
 void func_801063F4_filesel(void) {
     s32 i;
