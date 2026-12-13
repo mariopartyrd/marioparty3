@@ -37,11 +37,19 @@ typedef struct PuddlePaddleSprite {
 
 extern PuddlePaddleSprite *D_80111664_puddle_paddle;
 
+typedef struct PuddleSortNode {
+    /* 0x00 */ u32 key;
+    /* 0x04 */ s16 next;
+    /* 0x06 */ s16 prev;
+    /* 0x08 */ s16 index;
+} PuddleSortNode; // sizeof 0xC
+
 typedef struct PuddlePaddleBuf {
     /* 0x00 */ char unk_00[4];
     /* 0x04 */ void *buf;
     /* 0x08 */ s16 count;
-    /* 0x0A */ char unk_0A[6];
+    /* 0x0A */ char unk_0A[2];
+    /* 0x0C */ PuddleSortNode *nodes;
     /* 0x10 */ u8 dirty;
     /* 0x11 */ char unk_11[3];
 } PuddlePaddleBuf; // sizeof 0x14
@@ -619,7 +627,51 @@ void func_8010BBB4_puddle_paddle(s8 id) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BC14_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BD18_puddle_paddle);
+void func_8010BD18_puddle_paddle(PuddlePaddleBuf *pb) {
+    PuddleSortNode *nodes = pb->nodes;
+    PuddleBufEntry *e = pb->buf;
+    s16 n;
+    s16 last;
+    s16 i;
+    s16 j;
+    s16 prev;
+    s16 found;
+
+    nodes[0].next = -1;
+    n = 1;
+    last = 0;
+    for (i = 0; i < pb->count; i++, e++) {
+        if (e->active == 0) {
+            continue;
+        }
+        prev = last;
+        found = 0;
+        j = 0;
+        while (nodes[j].next != -1) {
+            j = nodes[j].next;
+            if (e->unk08 < nodes[j].key) {
+                prev = j;
+                found = 1;
+                break;
+            }
+        }
+        nodes[n].index = i;
+        nodes[n].key = e->unk08;
+        if (found) {
+            nodes[n].next = nodes[nodes[prev].prev].next;
+            nodes[n].prev = nodes[prev].prev;
+            nodes[nodes[prev].prev].next = n;
+            nodes[nodes[n].next].prev = n;
+        } else {
+            nodes[n].next = nodes[prev].next;
+            nodes[n].prev = prev;
+            nodes[prev].next = n;
+            last = n;
+        }
+        n++;
+    }
+    pb->dirty = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BEE8_puddle_paddle);
 
