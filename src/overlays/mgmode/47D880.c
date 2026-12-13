@@ -14,7 +14,10 @@ void func_8000BE5C_main(u16, f32, f32);
 void func_8000BBFC_main(u16, s16);
 
 typedef struct MgmodeModelPose {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ s32 dataNum;
+    /* 0x04 */ s32 attr;
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
     /* 0x0C */ Vec pos;
     /* 0x18 */ Vec rot;
 } MgmodeModelPose; // sizeof 0x24
@@ -28,7 +31,25 @@ void func_80116610_mgmode(MgmodeModelPose *poses, s16 index, s16 model) {
     Hu3DModelRotSet(model, pose->rot.x, pose->rot.y, pose->rot.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_8011667C_mgmode);
+extern s16 D_8011B8A8_mgmode[];
+extern s16 D_8011B780_mgmode[];
+
+void func_8011667C_mgmode(MgmodeModelPose *poses) {
+    MgmodeModelPose *p;
+    s16 i;
+    s16 model;
+
+    p = poses;
+    for (i = 0; p->dataNum != -1; i++, p++) {
+        model = D_8011B8A8_mgmode[i] = func_8000B108_main(p->dataNum, p->attr | 0x288);
+        func_8001C8A8_main(model, 1);
+        func_80116610_mgmode(poses, i, model);
+        D_8011B780_mgmode[i] = HmfModelData[model].unk02;
+        if (D_8011B780_mgmode[i] != -1) {
+            func_8001C814_main(model, -1, p->unk0A);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116794_mgmode);
 
