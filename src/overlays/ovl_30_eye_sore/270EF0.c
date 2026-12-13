@@ -89,6 +89,14 @@ extern s16 D_800EC1B8_minigame;
 extern s16 D_800EC280_minigame;
 extern s16 D_8010AF0C_eye_sore;
 
+typedef struct MotionCtl {
+    omObjData *obj;
+    s16 unk4;
+    s16 motion;
+} MotionCtl;
+void func_80045ED0_main(s32);
+extern s32 D_8010AC10_eye_sore[];
+
 void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
@@ -262,7 +270,37 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010AE10_ey
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010AE1C_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_801063E8_eye_sore);
+void func_801063E8_eye_sore(omObjData *obj, s8 motion) {
+    u32 index = obj->work[0];
+    s8 chr = GwPlayer[index].chr;
+    MotionCtl *ctl = (MotionCtl *)&D_8010B204_eye_sore[index];
+    s16 attr;
+
+    if (ctl->motion != motion) {
+        switch (motion) {
+            case 4:
+            case 7:
+            case 8:
+                attr = 0;
+                break;
+            default:
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 5:
+            case 6:
+                attr = 2;
+                break;
+        }
+        func_8001C92C_main(obj->model[0], 1.0f);
+        func_80105DA0_eye_sore(obj, motion, 0, 10, attr);
+        ctl->motion = motion;
+        if (motion == 7) {
+            func_80045ED0_main((D_8010AC10_eye_sore[chr] << 16) | 0x2F);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80106510_eye_sore);
 
