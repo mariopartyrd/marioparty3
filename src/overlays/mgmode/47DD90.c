@@ -375,7 +375,11 @@ void func_801182C0_mgmode(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182DC_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118624_mgmode);
+void func_80118624_mgmode(s16 dst, s16 src) {
+    HmfModelData[dst].pos.x = HmfModelData[src].pos.x;
+    HmfModelData[dst].pos.y = HmfModelData[src].pos.y;
+    HmfModelData[dst].pos.z = HmfModelData[src].pos.z;
+}
 
 typedef struct MgModeFxWork {
     /* 0x00 */ char unk00[8];
