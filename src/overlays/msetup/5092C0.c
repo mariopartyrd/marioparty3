@@ -223,7 +223,17 @@ s16 func_8010D5EC_msetup(s16 pad) {
     return buttons;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D684_msetup);
+s32 func_8010D684_msetup(s16 pad, s16 *prev) {
+    u16 old;
+    s16 cur;
+
+    old = *prev;
+    cur = func_8010D5EC_msetup(pad);
+    old &= cur;
+    old ^= cur;
+    *prev = cur;
+    return (s16)old;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010D6D0_msetup);
 
