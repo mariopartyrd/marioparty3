@@ -54,6 +54,22 @@ extern CrazyCogsObjSlot84 D_8010C338_crazy_cogs[];
 void func_80109F64_crazy_cogs(omObjData *);
 extern CrazyCogsObjSlot84 D_8010BE10_crazy_cogs[];
 
+typedef struct CogsSlotFull84 {
+    omObjData *obj;
+    s16 unk4[10];
+    s32 unk18[10];
+    s16 unk40;
+    s16 unk42;
+    Vec unk44;
+    Vec unk50;
+    Vec unk5C;
+    f32 unk68;
+    f32 unk6C;
+    f32 unk70;
+    f32 unk74;
+    Vec unk78;
+} CogsSlotFull84;
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -69,7 +85,44 @@ f32 func_801059BC_crazy_cogs(f32 angle, f32 delta) {
     return angle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80105A3C_crazy_cogs);
+void func_80105A3C_crazy_cogs(void) {
+    CogsSlotFull84 *p;
+    u32 i;
+
+    for (i = 0, p = (CogsSlotFull84 *)&D_8010B9F0_crazy_cogs; i < 70; i++, p++) {
+        p->obj = NULL;
+        p->unk4[0] = 0;
+        p->unk4[1] = 0;
+        p->unk4[2] = 0;
+        p->unk4[3] = 0;
+        p->unk4[4] = 0;
+        p->unk4[5] = 0;
+        p->unk4[6] = 0;
+        p->unk4[7] = 0;
+        p->unk4[8] = 0;
+        p->unk4[9] = 0;
+        p->unk18[0] = 0;
+        p->unk18[1] = 0;
+        p->unk18[2] = 0;
+        p->unk18[3] = 0;
+        p->unk18[4] = 0;
+        p->unk18[5] = 0;
+        p->unk18[6] = 0;
+        p->unk18[7] = 0;
+        p->unk18[8] = 0;
+        p->unk18[9] = 0;
+        p->unk40 = -1;
+        p->unk42 = -1;
+        p->unk44.x = p->unk44.y = p->unk44.z = 0.0f;
+        p->unk50.x = p->unk50.y = p->unk50.z = 0.0f;
+        p->unk5C.x = p->unk5C.y = p->unk5C.z = 0.0f;
+        p->unk68 = 0.0f;
+        p->unk6C = 0.0f;
+        p->unk70 = 0.0f;
+        p->unk74 = 0.0f;
+        p->unk78.x = p->unk78.y = p->unk78.z = 0.0f;
+    }
+}
 
 void func_80105B04_crazy_cogs(s32 arg0) {
     D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
