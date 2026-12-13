@@ -73,6 +73,9 @@ extern Object *D_8010BA30_w10;
 extern Vec D_8010B818_w10[];
 extern Vec D_8010B854_w10[];
 
+extern Object *D_8010BA90_w10;
+extern s32 D_8010BA94_w10;
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -382,7 +385,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107F0C_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801084CC_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80108F28_w10);
+void func_80108F28_w10(void) {
+    Object *obj;
+
+    D_8010BA94_w10 = 0;
+    obj = MBModelCreate(0x4E, NULL);
+    D_8010BA90_w10 = obj;
+    MBModelTempAllocFree(obj);
+    HuVecCopy3F(&obj->coords, &MBMasuGet(0x2E)->coords);
+    HuVecCopyXYZ(&obj->rot, 0.0f, 0.0f, -1.0f);
+    obj->velocity.x = 15.0f;
+    while (D_8010BA94_w10 == 0) {
+        HuPrcVSleep();
+    }
+    while (D_8010BA94_w10 != 0) {
+        obj->omObj1->rot.z -= 15.0f;
+        if (obj->omObj1->rot.z < 0.0f) {
+            obj->omObj1->rot.z += 360.0f;
+        }
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80109050_w10);
 
