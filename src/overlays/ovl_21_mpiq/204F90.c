@@ -73,6 +73,14 @@ extern u16 D_8010C9E0_mpiq;
 s32 func_8000B638_main(void);
 extern s32 D_8010C9B4_mpiq;
 
+typedef struct MpiqData10 {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} MpiqData10;
+extern f32 D_8010CAAC_mpiq[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
@@ -167,7 +175,28 @@ void func_80107168_mpiq(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010720C_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010747C_mpiq);
+void func_8010747C_mpiq(omObjData *obj) {
+    s32 i;
+    s32 *flags;
+    MpiqData10 *data;
+    for (i = 0; i < 4; i++) {
+        if (obj == D_8010CA80_mpiq[i]) {
+            break;
+        }
+    }
+
+    ;
+    if ((*(&D_8010CA90_mpiq[i])) & 1) {
+        obj->trans.y += 4.7f;
+        data = D_8010CAC0_mpiq[i]->data;
+        data->unk4 += 4.7f;
+        if (obj->trans.y >= D_8010CAAC_mpiq[D_8010CAA0_mpiq[i]]) {
+            obj->trans.y = D_8010CAAC_mpiq[D_8010CAA0_mpiq[i]];
+            data->unkC = data->unk4;
+            *(&D_8010CA90_mpiq[i]) &= ~1;
+        }
+    }
+}
 
 void func_80107558_mpiq(s32 index, s32 value) {
     D_8010CAA0_mpiq[index] = value;
