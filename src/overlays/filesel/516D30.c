@@ -3197,7 +3197,48 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112DF8_filesel);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112E08_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010F678_filesel);
+void func_8010F678_filesel(s32 kind) {
+    s32 file;
+    s32 x;
+    s32 y;
+
+    switch (kind) {
+        case 0:
+            file = 0x1F001C;
+            x = 0x5B;
+            y = 0x21;
+            break;
+        case 1:
+            file = 0x1F001D;
+            x = 0x5E;
+            y = 0x21;
+            break;
+        case 2:
+            file = 0x1F001E;
+            x = 0x36;
+            y = 0x21;
+            break;
+        case 3:
+            file = 0x1F001F;
+            x = 0x3F;
+            y = 0x21;
+            break;
+        case 4:
+            file = 0x1F0022;
+            x = 0x79;
+            y = 0x1E;
+            break;
+        default:
+            file = 0;
+            y = 0;
+            x = 0;
+            break;
+    }
+    func_80105E7C_filesel(0xC, file);
+    func_80106044_filesel(0xC, 1.0f, 1.0f);
+    func_80106094_filesel(0xC, 0x100);
+    func_80105FBC_filesel(0xC, x, y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010F760_filesel);
 
