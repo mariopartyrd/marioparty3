@@ -3809,7 +3809,24 @@ void func_8010F490_w04(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8010F6F4_w04);
+Process *func_8010F6F4_w04(s32 spriteGroup, s16 startX, s16 startY, s16 endX, s16 endY, s16 duration) {
+    Process *process;
+    WarpBlockSwapWork *work;
+
+    process = omAddPrcObj(func_8010F490_w04, 0x4002, 0, 0x40);
+    work = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = work;
+    work->startX = startX;
+    work->startY = startY;
+    work->endX = endX;
+    work->endY = endY;
+    if (duration == -1) {
+        duration = 25;
+    }
+    work->duration = duration;
+    work->spriteGroup = spriteGroup;
+    return process;
+}
 
 void func_8010F7C4_w04(void) {
     GW_SYSTEM *system = &GwSystem;
