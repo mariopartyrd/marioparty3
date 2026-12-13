@@ -638,7 +638,20 @@ s16 func_80107298_mgmode(void) {
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80107610_mgmode);
+void func_80107610_mgmode(void) {
+    s32 t;
+
+    t = 0;
+    Hu3DModelScaleSet(D_8011B8A8_mgmode[5], 0.5f, 0.5f, 0.5f);
+    while (TRUE) {
+        HuPrcVSleep();
+        HmfModelData[D_8011B8A8_mgmode[5]].pos.y = sindf(t) * 20.0f;
+        t += 2;
+        if (t >= 360 + 1) {
+            t -= 360;
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A430_mgmode);
 
