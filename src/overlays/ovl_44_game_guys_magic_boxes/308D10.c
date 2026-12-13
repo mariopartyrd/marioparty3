@@ -81,6 +81,16 @@ void func_8000BF00_main(u16, s32);
 void func_8000BE5C_main(u16, f32, f32);
 void func_8000BBFC_main(u16, s16);
 
+void func_80109984_game_guys_magic_boxes(void);
+typedef struct MbCoins {
+    s16 v[3];
+} MbCoins;
+extern MbCoins D_8010C5A0_game_guys_magic_boxes;
+extern u8 D_8010C750_game_guys_magic_boxes[];
+extern u8 D_8010C9E2_game_guys_magic_boxes;
+extern u8 D_8010C9E7_game_guys_magic_boxes;
+extern u16 D_8010CA0A_game_guys_magic_boxes;
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -219,7 +229,20 @@ void func_8010982C_game_guys_magic_boxes(omObjData *obj) {
     Hu3DModelPosSet(obj->model[1], D_8010C9BC_game_guys_magic_boxes.x, D_8010C9BC_game_guys_magic_boxes.y, D_8010C9BC_game_guys_magic_boxes.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109884_game_guys_magic_boxes);
+void func_80109884_game_guys_magic_boxes(omObjData *obj) {
+    MbCoins coins = D_8010C5A0_game_guys_magic_boxes;
+
+    GwPlayer[D_8010C750_game_guys_magic_boxes[0]].gameCoin = D_8010CA0A_game_guys_magic_boxes;
+    if (D_8010C9E2_game_guys_magic_boxes == 1) {
+        GwPlayer[D_8010C750_game_guys_magic_boxes[0]].bonusCoin = coins.v[D_8010C9E7_game_guys_magic_boxes];
+    } else {
+        GwPlayer[D_8010C750_game_guys_magic_boxes[0]].bonusCoin = 0;
+    }
+    WipeCreateOut(0, 20);
+    HuAudSeqFadeOut(30);
+    func_8004AB0C_main(30);
+    obj->func = (void (*)(omObjData *))func_80109984_game_guys_magic_boxes;
+}
 
 void func_80109984_game_guys_magic_boxes(void) {
     if (WipeStatGet() != 1) {
