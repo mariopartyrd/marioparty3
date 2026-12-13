@@ -190,6 +190,9 @@ typedef struct StardustFx {
 extern s16 *D_80114AC8_stardust_battle;
 void func_8010C44C_stardust_battle(void);
 
+s16 func_8000D550_main(s16, f32, f32, f32);
+void func_8010DF70_stardust_battle(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -715,7 +718,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010EA04_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010ED7C_stardust_battle);
+void func_8010ED7C_stardust_battle(void) {
+    StardustEffectList *list = D_80114B2C_stardust_battle;
+    StardustEffect *e;
+    StardustEffectList *new_var2;
+    int new_var;
+    new_var = D_80114B2C_stardust_battle != 0;
+    if (new_var) {
+        do {
+        } while (0);
+        new_var2 = list;
+        for (e = list->entries, new_var = 0; new_var < new_var2->count; new_var++, e++) {
+            if (e->active != 0) {
+                Hu3DModelScaleSet(func_8000D550_main(D_80114B54_stardust_battle, e->pos.x, e->pos.y, e->pos.z), 2.0f, 2.0f, 2.0f);
+                func_8010DF70_stardust_battle(new_var);
+            }
+        }
+    }
+}
 
 s32 func_8010EE38_stardust_battle(s32 arg0) {
     s16 temp_s1;
