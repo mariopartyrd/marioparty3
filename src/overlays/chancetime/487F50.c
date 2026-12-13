@@ -28,6 +28,19 @@ extern s8 D_8010FB80_chancetime;
 extern void (*D_801100CC_chancetime)(void);
 void func_8010C610_chancetime(void);
 
+typedef struct ChFlag28 {
+    u8 flag;
+    char pad1[0x27];
+} ChFlag28;
+extern s32 D_8010FBF0_chancetime;
+extern s32 D_8010FBF4_chancetime;
+extern s32 D_8010FBF8_chancetime;
+extern s32 D_8010FBFC_chancetime;
+extern ChFlag28 D_8010FED0_chancetime[];
+extern s16 D_8010FF4A_chancetime;
+extern s16 D_8010FF4E_chancetime;
+extern s16 D_8010FF52_chancetime;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010BF80_chancetime);
 
 void func_8010C5F4_chancetime(s32 arg0) {
@@ -63,7 +76,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010D320_chancet
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010D6A4_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010D92C_chancetime);
+void func_8010D92C_chancetime(s8 index) {
+    switch (D_8010FBF0_chancetime) {
+        case 1:
+            if (D_8010FBF4_chancetime == 1) {
+                HuAudFXStop(D_8010FF4A_chancetime);
+            }
+            HuAudFXPlay(0x4FC);
+            break;
+        case 2:
+            if (D_8010FBF8_chancetime == 1) {
+                HuAudFXStop(D_8010FF4E_chancetime);
+            }
+            HuAudFXPlay(0x4FD);
+            break;
+        case 3:
+            if (D_8010FBFC_chancetime == 1) {
+                HuAudFXStop(D_8010FF52_chancetime);
+            }
+            HuAudFXPlay(0x4FE);
+            break;
+    }
+    D_8010FED0_chancetime[index].flag = 1;
+}
 
 void func_8010DA24_chancetime(void) {
     s32 i;
