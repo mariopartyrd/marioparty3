@@ -50,6 +50,10 @@ void func_800DD530_minigame(omObjData *, WaterWhirledHitSphere *, s32);
 extern omObjData *D_800EC598_minigame[];
 extern s32 D_8010A280_water_whirled;
 
+extern Vec D_8010A1A0_water_whirled[];
+extern s32 D_8010A3AC_water_whirled[];
+extern Vec D_8010A880_water_whirled[][20];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
 
 void func_80105D64_water_whirled(void) {
@@ -141,7 +145,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801078
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80107D18_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80107DD4_water_whirled);
+void func_80107DD4_water_whirled(s32 index, s32 unused, Vec *out) {
+    s32 i;
+
+    out->x = out->y = out->z = 0.0f;
+    D_8010A880_water_whirled[index][D_8010A3AC_water_whirled[index]].x = D_8010A1A0_water_whirled[index].x;
+    D_8010A880_water_whirled[index][D_8010A3AC_water_whirled[index]].z = D_8010A1A0_water_whirled[index].z;
+    if (++D_8010A3AC_water_whirled[index] >= 20) {
+        D_8010A3AC_water_whirled[index] = 0;
+    }
+    for (i = 0; i < 20; i++) {
+        out->x += D_8010A880_water_whirled[index][i].x;
+        out->z += D_8010A880_water_whirled[index][i].z;
+    }
+    out->x /= 20.0f;
+    out->z /= 20.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80107F08_water_whirled);
 
