@@ -1778,9 +1778,13 @@ s32 func_8010F9FC_puddle_paddle(PuddleCollider *col, PuddleMover *m) {
 
 typedef struct PuddlePlane {
     /* 0x00 */ u32 flags;
-    /* 0x04 */ char unk04[0xC4];
+    /* 0x04 */ char unk04[0x8C];
+    /* 0x90 */ Vec pts[4];
+    /* 0xC0 */ s16 count;
+    /* 0xC2 */ char unkC2[6];
     /* 0xC8 */ Vec normal;
     /* 0xD4 */ f32 dist;
+    /* 0xD8 */ s8 axis;
 } PuddlePlane;
 
 f32 func_801101E0_puddle_paddle(PuddlePlane *plane, Vec *pos);
@@ -1854,7 +1858,64 @@ s16 func_8010FBD4_puddle_paddle(PuddlePlane *plane, PuddleMover *m) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010FEC0_puddle_paddle);
+s16 func_8010FEC0_puddle_paddle(PuddlePlane *p, Vec *pos) {
+    Vec e;
+    Vec d;
+    s16 i;
+    s16 next;
+    f32 cross;
+
+    switch (p->axis) {
+        case 0:
+            for (i = 0; i < p->count; i++) {
+                next = i + 1;
+                if (next == p->count) {
+                    next = 0;
+                }
+                e.y = p->pts[next].y - p->pts[i].y;
+                e.z = p->pts[next].z - p->pts[i].z;
+                d.y = pos->y - p->pts[i].y;
+                d.z = pos->z - p->pts[i].z;
+                cross = (e.y * d.z - e.z * d.y);
+                if (cross * p->normal.x < 0.0f) {
+                    return 0;
+                }
+            }
+            return 1;
+        case 1:
+            for (i = 0; i < p->count; i++) {
+                next = i + 1;
+                if (next == p->count) {
+                    next = 0;
+                }
+                e.x = p->pts[next].x - p->pts[i].x;
+                e.z = p->pts[next].z - p->pts[i].z;
+                d.x = pos->x - p->pts[i].x;
+                d.z = pos->z - p->pts[i].z;
+                cross = (e.z * d.x - e.x * d.z);
+                if (cross * p->normal.y < 0.0f) {
+                    return 0;
+                }
+            }
+        case 2:
+            for (i = 0; i < p->count; i++) {
+                next = i + 1;
+                if (next == p->count) {
+                    next = 0;
+                }
+                e.x = p->pts[next].x - p->pts[i].x;
+                e.y = p->pts[next].y - p->pts[i].y;
+                d.x = pos->x - p->pts[i].x;
+                d.y = pos->y - p->pts[i].y;
+                cross = (e.x * d.y - e.y * d.x);
+                if (cross * p->normal.z < 0.0f) {
+                    return 0;
+                }
+            }
+            break;
+    }
+    return 1;
+}
 
 f32 func_801101E0_puddle_paddle(PuddlePlane *plane, Vec *pos) {
     f32 x = pos->x;
