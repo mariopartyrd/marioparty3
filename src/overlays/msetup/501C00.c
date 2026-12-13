@@ -766,7 +766,36 @@ s16 func_801085D4_msetup(s16 sel) {
     return sel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801086C8_msetup);
+s16 func_801086C8_msetup(s16 sel) {
+    s32 i;
+
+    for (i = 0; i < D_8011A880_msetup; i++) {
+        D_8011A9F0_msetup[i].unk02 = 14;
+    }
+    D_8011A880_msetupStep.step = 11;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A880_msetupStep.step != 0);
+    if (D_8011A880_msetupStep.result == 0) {
+        D_8011A880_msetupStep.step = 10;
+        do {
+            HuPrcVSleep();
+        } while (D_8011A880_msetupStep.step != 0);
+        if (D_8011A880_msetupStep.result >= 0) {
+            sel++;
+        }
+    } else {
+        for (i = 0; i < D_8011A880_msetup; i++) {
+            D_8011AA34_msetup.unk08[i] = 5;
+        }
+        if (D_8011A880_msetupStep.result < 0) {
+            sel--;
+        } else {
+            sel++;
+        }
+    }
+    return sel;
+}
 
 s16 func_801087F4_msetup(s16 sel) {
     s32 i;
