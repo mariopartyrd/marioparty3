@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern Vec D_80111F1C_mstory4;
 
 extern s32 D_801120D4_mstory4[];
@@ -2593,7 +2594,22 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80112008_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010F1F4_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010F588_mstory4);
+void func_8010F588_mstory4(void) {
+    omObjData *obj;
+
+    obj = D_801122B8_mstory4;
+    func_8010EF00_mstory4(1);
+    D_80111AD0_mstory4.x = 1720.0f;
+    D_80111AD0_mstory4.y = 4000.0f;
+    D_80111AD0_mstory4.z = 4000.0f;
+    D_80111ADC_mstory4.x = 140.0f;
+    D_80111ADC_mstory4.y = 1000.0f;
+    D_80111ADC_mstory4.z = 500.0f;
+    HuPrcVSleep();
+    Hu3DModelPosSet(obj->model[6], 0.0f, 0.0f, 0.0f);
+    HuAudFXPlay(0x225);
+    func_8010E7C0_mstory4(obj, 0.0f, 3000.0f, 0.0f, 100, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010F660_mstory4);
 
