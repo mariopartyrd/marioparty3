@@ -137,6 +137,18 @@ extern HmfModel *HmfModelData;
 void func_80033910_main(HmfData *);
 void func_80033970_main(HmfData *);
 
+typedef struct MsetupCam {
+    char pad0[0x10];
+    f32 unk10;
+    char pad14[8];
+    f32 unk1C;
+    f32 unk20;
+    f32 unk24;
+} MsetupCam;
+s16 func_8000CBA0_main(s32, s32);
+void func_8010E09C_msetup(omObjData *);
+extern omObjData *D_80119AF0_msetup;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -360,7 +372,37 @@ void func_8010E044_msetup(omObjData *obj, s16 index, s16 value, f32 x, f32 y, f3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010E09C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010E21C_msetup);
+omObjData *func_8010E21C_msetup(void) {
+    MsetupCam *cam;
+    omObjData *obj;
+    void *work;
+    s16 model;
+
+    obj = omAddObj(0x17D0, 1, 0, -1, func_8010E09C_msetup);
+    D_80119AF0_msetup = obj;
+    if (obj == NULL) {
+        return NULL;
+    }
+    {
+        omSetStatBit(obj, 0x100);
+        work = HuMemAllocTag(0x3C, 0x7918);
+        memset(work, 0, 0x3C);
+        obj->data = work;
+        model = func_8000CBA0_main(0x110012, 0x289);
+        obj->model[0] = model;
+        cam = (MsetupCam *)HmfModelData[model].unkBC;
+        cam->unk1C = cam->unk20 = cam->unk24 = 0.0f;
+        cam->unk10 = 100.0f;
+        obj->trans.z = 0.0f;
+        obj->trans.y = 0.0f;
+        obj->trans.x = 0.0f;
+        obj->work[0] = 0;
+        obj->work[1] = 0;
+        obj->work[2] = 0xFF;
+        obj->work[3] = 0;
+    }
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010E32C_msetup);
 
