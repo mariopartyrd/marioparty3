@@ -3449,7 +3449,49 @@ void func_801113E8_filesel(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111660_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111790_filesel);
+typedef struct FileselCamAnim {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ s32 cnt;
+    /* 0x20 */ s32 dur;
+} FileselCamAnim;
+extern FileselCamAnim D_801146B0_filesel;
+
+void func_80111790_filesel(omObjData *obj) {
+    Vec center;
+    Vec rot;
+    Vec pos;
+    Vec at;
+    Vec up;
+    f32 dur;
+    f32 cnt;
+    f32 t;
+    f32 zoom;
+
+    dur = D_801146B0_filesel.dur;
+    cnt = D_801146B0_filesel.cnt;
+    HuVecCopy3F(&center, &D_801146B0_filesel.center);
+    HuVecCopy3F(&rot, &D_801146B0_filesel.rot);
+    t = cnt / dur;
+    if (t > 1.0f) {
+        t = 1.0f;
+    }
+    rot.x = t * -88.0f;
+    zoom = ((1.0f - t) * 0.75f + 0.25f) * 3000.0f;
+    HuVecCopy3F(&D_801146B0_filesel.center, &center);
+    HuVecCopy3F(&D_801146B0_filesel.rot, &rot);
+    D_801146B0_filesel.zoom = zoom;
+    func_8010E250_filesel(&center, &rot, zoom, &pos, &at, &up);
+    Hu3DCamSetPositionOrientation(0, &pos, &at, &up);
+    Hu3DCamUpdateMtx(0);
+    if (cnt == dur) {
+        omDelObj(obj);
+        return;
+    }
+    cnt += 1.0f;
+    D_801146B0_filesel.cnt = cnt;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111944_filesel);
 
