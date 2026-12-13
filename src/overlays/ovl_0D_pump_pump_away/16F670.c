@@ -266,6 +266,15 @@ extern s32 D_8011199C_pump_pump_away;
 void func_801099D4_pump_pump_away(omObjData *);
 extern omObjData *D_80113524_pump_pump_away;
 
+typedef struct PumpSlotHead {
+    s32 id;
+    s32 unk4;
+    s32 unk8;
+} PumpSlotHead;
+void func_80109E98_pump_pump_away(omObjData *);
+void func_8010A150_pump_pump_away(omObjData *);
+void func_8010AF70_pump_pump_away(omObjData *);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -700,7 +709,37 @@ void func_8010AED4_pump_pump_away(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010AF70_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010B274_pump_pump_away);
+void func_8010B274_pump_pump_away(omObjData *obj) {
+    PumpSlotHead *slot = (PumpSlotHead *)&D_80111978_pump_pump_away[obj->work[0]];
+
+    if (slot->id != -1) {
+        switch (D_801116F4_pump_pump_away) {
+            case 0:
+            case 1:
+                func_8001C6A8_main(obj->model[0], 0.0f);
+                func_8001C814_main(obj->model[0], 1, 1);
+                break;
+            case 2:
+                func_80109E98_pump_pump_away(obj);
+                break;
+            case 3:
+                func_8010A150_pump_pump_away(obj);
+                break;
+            case 4:
+            case 5:
+            case 6:
+                func_8010AE40_pump_pump_away(obj);
+                break;
+            case 7:
+                if (slot->unk8 == 0) {
+                    func_8010AED4_pump_pump_away(obj);
+                } else {
+                    func_8010AF70_pump_pump_away(obj);
+                }
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010B370_pump_pump_away);
 
