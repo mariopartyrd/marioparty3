@@ -250,7 +250,38 @@ void func_80108560_mgenter(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80108590_mgenter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_801087C0_mgenter);
+extern s16 D_80109B2A_mgenter;
+
+void func_801087C0_mgenter(void) {
+    s16 type = D_800A6D44_main[D_80109B2A_mgenter].minigameType;
+    s16 i;
+
+    if (type == 1 || type == 2) {
+        for (i = 0; i < 4; i++) {
+            if (GwPlayer[i].group >= 2) {
+                break;
+            }
+        }
+        if (i == 4) {
+            return;
+        }
+        if (type == 2) {
+            for (i = 0; i < 4; i++) {
+                if (GwPlayer[i].group != 0) {
+                    GwPlayer[i].group = 1;
+                }
+            }
+        } else {
+            for (i = 0; i < 4; i++) {
+                if (GwPlayer[i].group < 2) {
+                    GwPlayer[i].group = 0;
+                } else {
+                    GwPlayer[i].group = 1;
+                }
+            }
+        }
+    }
+}
 
 void func_80108934_mgenter(omObjData *obj) {
     if (D_80109AA4_mgenter != 0 || D_800D530C_main != 0) {
