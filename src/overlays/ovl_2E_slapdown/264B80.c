@@ -85,6 +85,25 @@ f32 func_801059BC_slapdown(f32, f32);
 
 extern s32 D_8010A888_slapdown;
 
+void func_80107DCC_slapdown(void);
+void func_80108E44_slapdown(void);
+void func_80109EE8_slapdown(omObjData *);
+extern s16 D_8010AA10_slapdown;
+extern s16 D_8010AA14_slapdown;
+extern s16 D_8010AA30_slapdown;
+extern s16 D_8010AA32_slapdown;
+extern s16 D_8010AA6C_slapdown;
+extern s16 D_8010AA70_slapdown;
+extern s16 D_8010AA72_slapdown;
+extern s16 D_8010AA74_slapdown;
+extern s16 D_8010AA76_slapdown;
+extern s16 D_8010AA98_slapdown;
+extern s16 D_8010AA9A_slapdown;
+extern s16 D_8010AAA0_slapdown;
+extern s16 D_8010AA16_slapdown[];
+extern s32 D_8010AA4C_slapdown;
+extern s8 D_8010AA50_slapdown;
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -346,7 +365,36 @@ void func_80109E90_slapdown(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109EE8_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010A2B8_slapdown);
+void func_8010A2B8_slapdown(omObjData *obj) {
+    s16 i;
+
+    WipeCreateIn(0xFF, 16);
+    func_80109D54_slapdown();
+    func_801066A4_slapdown();
+    func_80108340_slapdown();
+    func_80108E44_slapdown();
+    func_80107DCC_slapdown();
+    func_80109640_slapdown();
+    D_8010AA74_slapdown = 0;
+    D_8010AA6E_slapdown = 0;
+    D_8010AA50_slapdown = 0;
+    D_8010AA70_slapdown = 0;
+    D_8010AA10_slapdown = 0;
+    D_8010AA30_slapdown = 0;
+    D_8010AA72_slapdown = 0;
+    D_8010AAA0_slapdown = 0;
+    D_8010AA9A_slapdown = 0;
+    D_8010AA32_slapdown = 0;
+    D_8010AA98_slapdown = 0;
+    D_8010AA4C_slapdown = 0;
+    D_8010AA6C_slapdown = 0;
+    D_8010AA14_slapdown = -1;
+    for (i = 0; i < 4; i++) {
+        D_8010AA16_slapdown[i] = -1;
+    }
+    D_8010AA76_slapdown = 0;
+    obj->func = func_80109EE8_slapdown;
+}
 
 void func_8010A3D8_slapdown(void) {
 }
