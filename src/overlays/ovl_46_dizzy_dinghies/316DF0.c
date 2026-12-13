@@ -25,6 +25,8 @@ extern omObjData *D_800EC598_minigame[];
 extern f32 D_801097B0_dizzy_dinghies;
 extern f32 D_801097E0_dizzy_dinghies;
 
+extern s32 D_801097D4_dizzy_dinghies;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801059A0_dizzy_dinghies);
 
 void func_80105CAC_dizzy_dinghies(void) {
@@ -56,7 +58,20 @@ f32 func_80105D90_dizzy_dinghies(f32 arg0, f32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105EB4_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80106494_dizzy_dinghies);
+void func_80106494_dizzy_dinghies(void) {
+    omObjData *obj;
+
+    if (D_801097D4_dizzy_dinghies == 1) {
+        obj = D_800EC598_minigame[0];
+        Center.x -= (Center.x - obj->trans.x) * 0.25f;
+        Center.z -= (Center.z - obj->trans.z) * 0.25f;
+        Center.y -= (Center.y - obj->trans.y) * 0.25f;
+        CZoom *= 0.95f;
+        if (CZoom < 2000.0f) {
+            CZoom = 2000.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_8010655C_dizzy_dinghies);
 
