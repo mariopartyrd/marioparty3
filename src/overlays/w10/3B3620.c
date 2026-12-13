@@ -61,6 +61,10 @@ void MBGuidePosSet(UnkMBGuideData *arg0, s16 arg1, s16 arg2);
 void MBMotionSet(Object *, s32, s32);
 u16 MBMotionCheck(Object *);
 
+Process *MBCameraZoomMotStart(f32);
+void func_800DCD64_shared_board(s8, s16);
+Process *func_800DD6C4_shared_board(s8);
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -213,7 +217,27 @@ void func_80106838_w10(void) {
     HuPrcChildWait();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010687C_w10);
+void func_8010687C_w10(s16 arg0) {
+    Process *new_var;
+    Process *self;
+    Process *child;
+    if (self || GwSystem.current_player_index) {
+        func_800DCD64_shared_board(GwSystem.current_player_index, arg0);
+        new_var = HuPrcCurrentGet();
+        self = new_var;
+    } else {
+        func_800DCD64_shared_board(GwSystem.current_player_index, arg0);
+        new_var = HuPrcCurrentGet();
+        self = new_var;
+    }
+    do {
+        HuPrcChildLink(self, MBCameraZoomMotStart(1.3f));
+        child = func_800DD6C4_shared_board(GwSystem.current_player_index);
+        HuPrcChildWait();
+        HuPrcChildLink(self, child);
+    } while (0);
+    HuPrcChildWait();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106908_w10);
 
