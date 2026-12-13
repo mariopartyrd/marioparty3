@@ -16,6 +16,8 @@ extern u16 D_801097C6_boulder_ball;
 
 extern Vec D_80109720_boulder_ball;
 
+extern Vec D_80109738_boulder_ball;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801059A0_boulder_ball);
 
 void func_80105E74_boulder_ball(void) {
@@ -68,7 +70,18 @@ void func_80107A20_boulder_ball(omObjData *obj) {
     D_801097C4_boulder_ball++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107B0C_boulder_ball);
+void func_80107B0C_boulder_ball(omObjData *obj) {
+    if (GwPlayer[D_801097C4_boulder_ball].group == 0) {
+        D_801097C4_boulder_ball++;
+    }
+    func_80106DAC_boulder_ball(obj, D_800A178C_main[GwPlayer[D_801097C4_boulder_ball].chr][0],
+                               D_800A178C_main[GwPlayer[D_801097C4_boulder_ball].chr][2], D_801097C6_boulder_ball);
+    D_801097A4_boulder_ball[D_801097C4_boulder_ball] = D_80109738_boulder_ball.x + 80.0f;
+    obj->trans.x = D_80109738_boulder_ball.x;
+    obj->trans.y = D_80109738_boulder_ball.y;
+    obj->trans.z = D_80109738_boulder_ball.z;
+    D_801097C4_boulder_ball++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107C08_boulder_ball);
 
