@@ -744,7 +744,58 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801146D8_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114804_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801149F4_mgmode);
+typedef struct MgModeTblEntry {
+    s32 unk_00;
+    u8 type;
+    u8 unk_05;
+    u16 flags;
+    char unk_08[0xC];
+} MgModeTblEntry;
+extern MgModeTblEntry D_800A6D40_main[];
+void func_8000BBFC_main(u16, s16);
+
+s16 func_801149F4_mgmode(void) {
+    s16 i;
+    s16 r;
+    s16 prev;
+    s16 mg;
+
+    if (D_801194C4_mgmode == -1) {
+        D_801194C4_mgmode = func_80116B20_mgmode();
+        func_8000BCC8_main(D_801194C4_mgmode, 15);
+        func_8000BC48_main(D_801194C4_mgmode, 0x5008);
+        func_8000BBD4_main(D_801194C4_mgmode, 0xB8, 0x84);
+        for (i = 0; i < 10; i++) {
+            func_8000BBFC_main(D_801194C4_mgmode, i / 10.0f * 255.0f);
+            HuPrcVSleep();
+        }
+    }
+    prev = -1;
+    r = (u8)(rand8() & 3);
+    func_80116C18_mgmode(D_800A6D40_main[D_801195BC_mgmode[r]].flags & 0x7FF);
+    func_80115E9C_mgmode(D_801195BC_mgmode[r] + 0x4700, 0xB8, 0x3E);
+    for (i = 0; i < 30; i++) {
+        HuPrcVSleep();
+        if (r == prev) {
+            do {
+                r = (u8)(rand8() & 3);
+            } while (r == prev);
+        }
+        prev = r;
+        func_80116024_mgmode();
+        func_80116C18_mgmode(D_800A6D40_main[D_801195BC_mgmode[r]].flags & 0x7FF);
+        func_80115E9C_mgmode(D_801195BC_mgmode[r] + 0x4700, 0xB8, 0x3E);
+        HuAudFXPlay(0x104);
+    }
+    HuPrcVSleep();
+    mg = (&empstrline)[4 + D_800D1F2C_main];
+    func_80116024_mgmode();
+    func_80116C18_mgmode(D_800A6D40_main[mg].flags & 0x7FF);
+    func_80115E9C_mgmode(mg + 0x4700, 0xB8, 0x3E);
+    HuPrcVSleep();
+    HuAudFXPlay(0x105);
+    return mg;
+}
 
 void func_80115BB8_mgmode(s16);
 void func_80115A9C_mgmode(s16, s16, s16);
