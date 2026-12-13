@@ -759,7 +759,41 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010B17C_log
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010B86C_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010BCA8_log_jam);
+typedef struct LogJamCamSave {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+} LogJamCamSave; // sizeof 0x24
+
+extern LogJamCamSave D_8010E5E8_log_jam[];
+
+void func_8010BCA8_log_jam(s32 index) {
+    if (CRot.x >= 360.0) {
+        CRot.x -= 360.0;
+    } else if (CRot.x < 0.0) {
+        CRot.x += 360.0;
+    }
+    if (CRot.y >= 360.0) {
+        CRot.y -= 360.0;
+    } else if (CRot.y < 0.0) {
+        CRot.y += 360.0;
+    }
+    if (CRot.z >= 360.0) {
+        CRot.z -= 360.0;
+    } else if (CRot.z < 0.0) {
+        CRot.z += 360.0;
+    }
+    D_8010E5E8_log_jam[index].center.x = Center.x;
+    D_8010E5E8_log_jam[index].center.y = Center.y;
+    D_8010E5E8_log_jam[index].center.z = Center.z;
+    D_8010E5E8_log_jam[index].rot.x = CRot.x;
+    D_8010E5E8_log_jam[index].rot.y = CRot.y;
+    D_8010E5E8_log_jam[index].rot.z = CRot.z;
+    D_8010E5E8_log_jam[index].zoom = CZoom;
+    D_8010E5E8_log_jam[index].unk1C = D_8010E5E8_log_jam[index].unk20 = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010BE94_log_jam);
 
