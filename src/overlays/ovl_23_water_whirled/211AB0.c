@@ -47,6 +47,9 @@ void func_80108898_water_whirled(omObjData *, WaterWhirledHitSphere *);
 void func_801089C0_water_whirled(omObjData *, f32, f32);
 void func_800DD530_minigame(omObjData *, WaterWhirledHitSphere *, s32);
 
+extern omObjData *D_800EC598_minigame[];
+extern s32 D_8010A280_water_whirled;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
 
 void func_80105D64_water_whirled(void) {
@@ -95,7 +98,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801063
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80106680_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010698C_water_whirled);
+void func_8010698C_water_whirled(void) {
+    omObjData *obj;
+
+    if (D_8010A280_water_whirled != -1) {
+        obj = D_800EC598_minigame[D_8010A280_water_whirled];
+        Center.x -= (Center.x - obj->trans.x) * 0.25f;
+        Center.z -= (Center.z - obj->trans.z) * 0.25f;
+        Center.y -= (Center.y - obj->trans.y) * 0.25f;
+        CZoom *= 0.95f;
+        if (CZoom < 2000.0f) {
+            CZoom = 2000.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80106A58_water_whirled);
 
