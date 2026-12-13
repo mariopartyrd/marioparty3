@@ -188,7 +188,140 @@ void func_801059A0_log_jam(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105C10_log_jam);
+typedef struct LogJamMember {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ s16 win;
+    /* 0x08 */ char unk08[0x10];
+    /* 0x18 */ s16 player;
+    /* 0x1A */ char unk1A[2];
+    /* 0x1C */ s16 name;
+} LogJamMember;
+
+typedef struct LogJamTeam {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ LogJamMember *a;
+    /* 0x0C */ LogJamMember *b;
+    /* 0x10 */ char unk10[2];
+    /* 0x12 */ s16 score;
+} LogJamTeam;
+
+extern omObjData *D_8010E5B0_log_jam[];
+void func_800E6F0C_minigame(s32);
+s16 func_80108CE0_log_jam(s16 value);
+void func_801091DC_log_jam(void);
+void func_80106FAC_log_jam(void);
+void func_80109AD8_log_jam(void);
+void func_801060C4_log_jam(void);
+void func_801060E8_log_jam(omObjData *obj);
+
+void func_80105C10_log_jam(omObjData *obj) {
+    LogJamTeam *team1;
+    LogJamTeam *team2;
+
+    switch (D_8010E5A4_log_jam) {
+        case -1:
+            if (D_8010E59C_log_jam >= 2) {
+                WipeCreateIn(0xFF, 0x10);
+                D_8010E5A4_log_jam = 0;
+                D_8010E59C_log_jam = 0;
+            }
+            break;
+        case 0:
+            if (WipeStatGet() == 0) {
+                GMesCreate(5);
+                HuAudFXPlay(0xE);
+                D_8010E5A4_log_jam++;
+                D_8010E59C_log_jam = 0;
+            }
+            break;
+        case 1:
+            if (D_8010E59C_log_jam == 30) {
+                HuAudSeqPlay(0x2E);
+            }
+            if (GMesStatGet() == 0) {
+                GMesCreate(0x1A, (D_8010E5A0_log_jam + 29) / 30, 0x9C, 0x20);
+                func_800E6F0C_minigame(2);
+                D_8010E5A4_log_jam++;
+            }
+            break;
+        case 2:
+            func_8003F578_main((D_8010E5A0_log_jam-- + 28) / 30);
+            if (D_8010E5A0_log_jam <= 0) {
+                func_8003F5C0_main();
+                GMesCreate(0x10);
+                func_800E6F0C_minigame(3);
+                HuAudSeqFadeOut(0x78);
+                D_8010E5A0_log_jam = 0;
+                D_8010E59C_log_jam = 0;
+                D_8010E5A4_log_jam++;
+            }
+            break;
+        case 3:
+            if (func_80108CE0_log_jam(0xE) && GMesStatGet() == 0) {
+                func_800E6F0C_minigame(4);
+                func_801091DC_log_jam();
+                func_80106FAC_log_jam();
+                func_80109AD8_log_jam();
+                D_8010E59C_log_jam = 0;
+                D_8010E5A4_log_jam++;
+            }
+            break;
+        case 4:
+            if (func_80108CE0_log_jam(0x11)) {
+                team1 = (LogJamTeam *)func_8010C588_log_jam(D_8010E5B0_log_jam[0]);
+                team2 = (LogJamTeam *)func_8010C588_log_jam(D_8010E5B0_log_jam[1]);
+                if (team1->score > team2->score) {
+                    GMesCreate(0x1E, team1->a->name, team1->b->name);
+                    GwPlayer[team1->a->player].bonusCoin += 10;
+                    GwPlayer[team1->b->player].bonusCoin += 10;
+                    team1->a->win = team1->b->win = 0;
+                    team2->a->win = team2->b->win = 1;
+                    HuAudSeqPlay(0x66);
+                    D_8010E5A8_log_jam = 0x8C;
+                } else if (team1->score < team2->score) {
+                    GMesCreate(0x1E, team2->a->name, team2->b->name);
+                    GwPlayer[team2->a->player].bonusCoin += 10;
+                    GwPlayer[team2->b->player].bonusCoin += 10;
+                    team1->a->win = team1->b->win = 1;
+                    team2->a->win = team2->b->win = 0;
+                    HuAudSeqPlay(0x66);
+                    D_8010E5A8_log_jam = 0x8C;
+                } else {
+                    GMesCreate(0x20);
+                    team1->a->win = team1->b->win = 1;
+                    team2->a->win = team2->b->win = 1;
+                    HuAudSeqPlay(0x6C);
+                    D_8010E5A8_log_jam = 0x90;
+                }
+                D_8010E59C_log_jam = 0;
+                D_8010E5A4_log_jam++;
+            }
+            break;
+        case 5:
+            if (GMesStatGet() == 0) {
+                D_8010E59C_log_jam = 0;
+                D_8010E5A4_log_jam++;
+            }
+            break;
+        case 6:
+            if (D_8010E59C_log_jam >= 16) {
+                WipeCreateOut(0, 0x10);
+                HuAudSeqFadeOut(0x10);
+                func_8004AB0C_main(0x10);
+                D_8010E59C_log_jam = 0;
+                D_8010E5A4_log_jam++;
+            }
+            break;
+        default:
+            if (WipeStatGet() == 0) {
+                obj->func = (omObjFunc)func_801060C4_log_jam;
+            }
+            break;
+    }
+    func_801060E8_log_jam(obj);
+    D_8010E598_log_jam++;
+    D_8010E59C_log_jam++;
+}
 
 void func_801060C4_log_jam(void) {
     func_8004A950_main();
@@ -451,7 +584,7 @@ void func_80108A80_log_jam(omObjData *obj, LogJamCpuCtx *ctx) {
     work->timer++;
 }
 
-s32 func_80108CE0_log_jam(s16 value) {
+s16 func_80108CE0_log_jam(s16 value) {
     s32 i;
     LogJamSlot *slot;
 
