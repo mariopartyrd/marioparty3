@@ -427,6 +427,8 @@ void func_80107D54_w03(s16);
 extern s16 D_8011C1D8_w03[];
 extern s32 D_8011EAC0_w03;
 
+extern s16 D_8011C130_w03[];
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -435,7 +437,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801059F8_w03);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80105B44_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80105C50_w03);
+void func_80105C50_w03(void) {
+    s32 i;
+    GW_SYSTEM *system = &GwSystem;
+
+    for (i = 0; i < 8; i++) {
+        GWBoardFlagSet(D_8011C130_w03[i]);
+    }
+    MBMasuTypeSet(D_8011C140_w03[system->star_spawn_indices[system->current_star_spawn]], 14);
+    GWBoardFlagClear(D_8011C130_w03[system->star_spawn_indices[system->current_star_spawn]]);
+    if (GwSystem.boardData.halfWordBytes[0] != -1) {
+        MBMasuTypeSet(D_8011C140_w03[GwSystem.boardData.halfWordBytes[0]], 14);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80105D20_w03);
 
