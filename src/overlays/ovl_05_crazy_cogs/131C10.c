@@ -74,6 +74,9 @@ void func_801067AC_crazy_cogs(omObjData *);
 
 void func_8010694C_crazy_cogs(omObjData *);
 
+f32 func_80105BD0_crazy_cogs(omObjData *);
+extern s8 D_8010B996_crazy_cogs;
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -323,7 +326,17 @@ void func_801091F4_crazy_cogs(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80109298_crazy_cogs);
+void func_80109298_crazy_cogs(omObjData *src) {
+    omObjData *obj = D_8010C338_crazy_cogs[D_8010B996_crazy_cogs].obj;
+
+    HuAudFXPlay(0x321);
+    obj->trans.x = src->trans.x;
+    obj->trans.y = func_80105BD0_crazy_cogs(src) + src->trans.y + 70.0f;
+    obj->trans.z = src->trans.z + 70.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C6A8_main(obj->model[0], 0.0f);
+    D_8010B996_crazy_cogs = (D_8010B996_crazy_cogs + 1) % 5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80109388_crazy_cogs);
 
