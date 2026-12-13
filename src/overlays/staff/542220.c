@@ -182,8 +182,8 @@ s32 func_80105F48_staff(u32 seed) {
     return seed - lo * 16807;
 }
 
-void func_8010601C_staff(void) {
-    D_8011053C_staff = func_80105F48_staff(D_8011053C_staff);
+s32 func_8010601C_staff(void) {
+    return D_8011053C_staff = func_80105F48_staff(D_8011053C_staff);
 }
 
 u32 func_80106044_staff(u32 arg0) {
@@ -235,7 +235,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107B1C_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107BA0_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107DBC_staff);
+typedef struct StaffSprRow {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s16 group;
+    /* 0x0E */ char unk0E[2];
+    /* 0x10 */ s16 count;
+    /* 0x12 */ char unk12[2];
+} StaffSprRow; // sizeof 0x14
+
+void func_80107DBC_staff(StaffSprRow *rows) {
+    StaffSprRow *row;
+    u32 bits = 0;
+    s16 left = 0;
+    s16 i;
+    s16 j;
+    u16 attr;
+    u32 nibble;
+    s16 group;
+    s16 count;
+
+    for (i = 0, row = rows; i < 4; i++, row++) {
+        group = row->group;
+        count = row->count;
+        for (j = 0; j < count; j++) {
+            if ((left -= 4) < 0) {
+                left = 31;
+                bits = func_8010601C_staff();
+            }
+            nibble = bits & 0xF;
+            bits >>= 4;
+            attr = 0x100;
+            if (nibble == 0) {
+                attr = 0xB4;
+            }
+            func_80055458_main(group, j, attr);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107EB8_staff);
 
