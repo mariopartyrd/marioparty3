@@ -1268,7 +1268,23 @@ void opWipeColorSet(s32 index, u8 r, u8 g, u8 b, u8 a) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeInMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeOutMain);
+void opWipeOutMain(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 time = D_80117388_opening[index].time;
+    s32 maxTime = D_80117388_opening[index].maxTime;
+    u8 r = D_80117388_opening[index].u.color[0];
+    u8 g = D_80117388_opening[index].u.color[2];
+    u8 b = D_80117388_opening[index].u.color[1];
+    f32 t;
+
+    if (time >= maxTime) {
+        t = 1.0f;
+    } else {
+        t = 1.0f / maxTime * time;
+        D_80117388_opening[index].time++;
+    }
+    opWipeColorSet(index, r, g, b, t * 255.0f);
+}
 
 void opWipeKill(s32 index) {
     if (D_80117388_opening[index].obj != NULL) {
@@ -1290,13 +1306,13 @@ void opWipeInCreate(s32 index, s32 maxTime) {
     D_80117388_opening[index].maxTime = maxTime;
 }
 
-void opWipeOutMain(void);
+void opWipeOutMain(omObjData *obj);
 void opDemoObjCreate(s32 index, void (*func)(void));
 void opWipeDraw(Gfx **gfx, s32 arg1, s32 arg2);
 
 void opWipeOutCreate(s32 index, s32 maxTime) {
     opWipeKill(index);
-    opDemoObjCreate(index, opWipeOutMain);
+    opDemoObjCreate(index, (void (*)(void))opWipeOutMain);
     D_80117388_opening[index].u.eff.sprite = func_8001AC8C_main(0, opWipeDraw, 6);
     opWipeColorSet(index, 0, 0, 0, 255);
     D_80117388_opening[index].time = 0;
