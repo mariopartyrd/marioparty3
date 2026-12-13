@@ -283,7 +283,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801069
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106A70_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106B18_pipe_cleaners);
+void func_80106B18_pipe_cleaners(omObjData *obj, PipeCleanersPipe *p) {
+    p->x = -60.0f;
+    p->y = 150.0f;
+    p->z = 0.0f;
+    p->rot = 0.0f;
+    func_8001C258_main(((PipeCleanersActor *)p)->obj->model[2], 0x4000, 0);
+    Hu3DModelPosSet(obj->model[2], p->x, p->y, p->z);
+    Hu3DModelRotSet(obj->model[2], p->rot, 0.0f, 0.0f);
+    func_80106A70_pipe_cleaners(((PipeCleanersActor *)p)->obj, 7);
+    func_8001C814_main(((PipeCleanersActor *)p)->obj->model[0], 2, 2);
+    func_8001C6A8_main(obj->model[0], 0.0f);
+    ((PipeCleanersActor *)p)->state = 7;
+    p->state = 1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", D_8010A134_pipe_cleaners);
 
