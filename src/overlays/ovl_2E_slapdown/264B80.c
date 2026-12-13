@@ -104,6 +104,8 @@ extern s16 D_8010AA16_slapdown[];
 extern s32 D_8010AA4C_slapdown;
 extern s8 D_8010AA50_slapdown;
 
+void func_801080FC_slapdown(omObjData *);
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -270,7 +272,19 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", D_8010A984_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801080FC_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010820C_slapdown);
+void func_8010820C_slapdown(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x4F0019, 0x2A9);
+    D_8010AA58_slapdown[0] = DataRead(0x4F0011);
+    D_8010AA58_slapdown[1] = DataRead(0x4F0012);
+    D_8010AA58_slapdown[2] = DataRead(0x4F0013);
+    D_8010AA58_slapdown[3] = DataRead(0x4F0014);
+    D_8010AA58_slapdown[4] = DataRead(0x4F0015);
+    D_8010AA12_slapdown = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010AA58_slapdown[0], 0, "s246_19_DEF");
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    D_8010AA72_slapdown = rand8() % 5;
+    obj->func = func_801080FC_slapdown;
+}
 
 void func_80108340_slapdown(void) {
     omObjData *obj = omAddObj(150, 1, 0, -1, func_8010820C_slapdown);
