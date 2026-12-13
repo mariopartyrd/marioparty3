@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern Vec D_80111DDC_mstory4;
 extern Vec D_80111DF4_mstory4;
 extern Vec D_80111E0C_mstory4;
@@ -2758,7 +2759,72 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111FF8_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80112008_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010F1F4_mstory4);
+const char D_80112028_mstory4[16] = "POSX   :[%f]";
+const char D_80112038_mstory4[16] = "POSY   :[%f]";
+const char D_80112048_mstory4[16] = "POSZ   :[%f]";
+const char D_80112058_mstory4[16] = "INTERX :[%f]";
+const char D_80112068_mstory4[16] = "INTERY :[%f]";
+const char D_80112078_mstory4[16] = "INTERZ :[%f]";
+
+void func_8010F1F4_mstory4(void) {
+    while (TRUE) {
+        if (D_800CDA7C_main[0] & 0x2000) {
+            if (D_800CDA7C_main[0] & 0x100) {
+                D_80111AD0_mstory4.x -= 10.0f;
+            }
+            if (D_800CDA7C_main[0] & 0x200) {
+                D_80111AD0_mstory4.x += 10.0f;
+            }
+        } else {
+            if (D_800CDA7C_main[0] & 0x800) {
+                D_80111AD0_mstory4.z -= 10.0f;
+            }
+            if (D_800CDA7C_main[0] & 0x400) {
+                D_80111AD0_mstory4.z += 10.0f;
+            }
+            if (D_800CDA7C_main[0] & 0x100) {
+                D_80111AD0_mstory4.y -= 10.0f;
+            }
+            if (D_800CDA7C_main[0] & 0x200) {
+                D_80111AD0_mstory4.y += 10.0f;
+            }
+        }
+        if (D_800CDA7C_main[0] & 0x2000) {
+            if (D_800CDA7C_main[0] & 1) {
+                D_80111ADC_mstory4.x -= 10.0f;
+            }
+            if (D_800CDA7C_main[0] & 2) {
+                D_80111ADC_mstory4.x += 10.0f;
+            }
+        } else {
+            if (D_800CDA7C_main[0] & 8) {
+                D_80111ADC_mstory4.z -= 10.0f;
+            }
+            if (D_800CDA7C_main[0] & 4) {
+                D_80111ADC_mstory4.z += 10.0f;
+            }
+            if (D_800CDA7C_main[0] & 1) {
+                D_80111ADC_mstory4.y -= 10.0f;
+            }
+            if (D_800CDA7C_main[0] & 2) {
+                D_80111ADC_mstory4.y += 10.0f;
+            }
+        }
+        sprintf(D_800D5218_main, D_80112028_mstory4, D_80111AD0_mstory4.x);
+        print8(24, 128, D_800D5218_main);
+        sprintf(D_800D5218_main, D_80112038_mstory4, D_80111AD0_mstory4.y);
+        print8(24, 136, D_800D5218_main);
+        sprintf(D_800D5218_main, D_80112048_mstory4, D_80111AD0_mstory4.z);
+        print8(24, 144, D_800D5218_main);
+        sprintf(D_800D5218_main, D_80112058_mstory4, D_80111ADC_mstory4.x);
+        print8(24, 160, D_800D5218_main);
+        sprintf(D_800D5218_main, D_80112068_mstory4, D_80111ADC_mstory4.y);
+        print8(24, 168, D_800D5218_main);
+        sprintf(D_800D5218_main, D_80112078_mstory4, D_80111ADC_mstory4.z);
+        print8(24, 176, D_800D5218_main);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010F588_mstory4(void) {
     omObjData *obj;
