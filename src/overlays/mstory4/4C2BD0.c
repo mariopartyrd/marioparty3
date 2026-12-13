@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct PtclEnt {
     /* 0x00 */ u8 r, g, b, a;
     /* 0x04 */ f32 life;
@@ -2249,7 +2250,34 @@ void func_8010C554_mstory4(omObjData *obj) {
     D_801122BC_mstory4 = func_8010BAF0_mstory4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010C590_mstory4);
+void func_8010C590_mstory4(omObjData *obj) {
+    Vec pos;
+    s32 i;
+    f32 s;
+
+    func_80107480_mstory4(obj, 0.0f, 360.0f, 0.0f, 10);
+    HmfModelData[obj->model[1]].rot.y = 0.0f;
+    pos.x = HmfModelData[obj->model[1]].pos.x;
+    pos.y = HmfModelData[obj->model[1]].pos.y;
+    pos.z = HmfModelData[obj->model[1]].pos.z;
+    func_8010724C_mstory4(obj, pos.x, pos.y - 50.0f, pos.z, 20, 0);
+    pos.x = HmfModelData[obj->model[1]].pos.x;
+    pos.y = HmfModelData[obj->model[1]].pos.y + 80.0f;
+    pos.z = HmfModelData[obj->model[1]].pos.z;
+    func_8001C258_main(obj->model[5], 4, 0);
+    Hu3DModelPosSet(obj->model[5], pos.x, pos.y, pos.z);
+    Hu3DModelPosSet(obj->model[6], pos.x, pos.y, pos.z);
+    HuAudFXPlay(0x222);
+    for (i = 0; i < 10; i++) {
+        Hu3DModelPosSet(obj->model[5], pos.x, pos.y, pos.z);
+        Hu3DModelPosSet(obj->model[6], pos.x, pos.y, pos.z);
+        s = 2.0f * sindf(i * 9.0f);
+        Hu3DModelScaleSet(obj->model[5], s, s, 1.0f);
+        HuPrcVSleep();
+    }
+    Hu3DModelScaleSet(obj->model[5], 2.0f, 2.0f, 2.0f);
+    D_801122BC_mstory4 = func_8010BAF0_mstory4;
+}
 
 void func_8010C7F8_mstory4(omObjData *obj) {
     func_80107480_mstory4(obj, 10.0f, -30.0f, 0.0f, 10);
