@@ -133,6 +133,21 @@ typedef struct StormData40 {
     s32 unk3C;
 } StormData40;
 
+typedef struct StormSfx28 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    char padC[0x14];
+    s16 sfx;
+    char pad22[6];
+} StormSfx28;
+typedef struct StormPlayer58b {
+    char pad0[0x1C];
+    s32 state;
+    char pad20[0x38];
+} StormPlayer58b;
+extern s32 D_8010CAAC_storm_chasers;
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -328,7 +343,22 @@ void func_801083A8_storm_chasers(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80108478_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801085E4_storm_chasers);
+void func_801085E4_storm_chasers(omObjData *obj) {
+    s32 index = obj->work[0];
+    StormSfx28 *slot = (StormSfx28 *)&D_8010CCE0_storm_chasers[index];
+    StormPlayer58b *player = (StormPlayer58b *)&D_8010CD80_storm_chasers[index];
+
+    if (D_8010CAAC_storm_chasers == 1 && player->state == 0 && slot->sfx == -1) {
+        slot->sfx = HuAudFXPlay(0x484);
+    }
+    if (player->state != 3) {
+        func_8001C814_main(obj->model[0], 1, 0);
+        slot->unk0 = 11;
+    } else {
+        slot->unk0 = 12;
+        slot->unk8 = 2;
+    }
+}
 
 void func_801086C4_storm_chasers(omObjData *obj) {
     StormChasersSlot28 *slot = &D_8010CCE0_storm_chasers[obj->work[0]];
