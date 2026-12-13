@@ -80,6 +80,9 @@ extern s16 D_8010AC30_eye_sore[];
 
 extern s32 D_8010ACF4_eye_sore;
 
+extern s32 D_8010CC18_eye_sore[4][2];
+extern s16 D_8010AF22_eye_sore[4];
+
 void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
@@ -333,7 +336,20 @@ void func_8010A528_eye_sore(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010A54C_eye_sore);
+void func_8010A54C_eye_sore(omObjData *obj) {
+    s8 i;
+    s8 j;
+
+    if (WipeStatGet() == 0) {
+        for (i = 0; i < 4; i++) {
+            for (j = 0; j < 2; j++) {
+                DataClose(D_8010CC18_eye_sore[i][j]);
+            }
+            func_80033354_main(D_8010AF22_eye_sore[i]);
+        }
+        obj->func = (void (*)(omObjData *))func_8010A528_eye_sore;
+    }
+}
 
 void func_8010A62C_eye_sore(omObjData *obj) {
     if (D_800D530C_main == 1) {
