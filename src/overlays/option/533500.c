@@ -1330,7 +1330,193 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010E7FC_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010E8E0_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010F138_option);
+typedef struct SoundTestEntry {
+    /* 0x00 */ s32 msg;
+    /* 0x04 */ s16 fx;
+} SoundTestEntry; // sizeof 0x8
+typedef struct SoundTestPage {
+    /* 0x00 */ s32 title;
+    /* 0x04 */ SoundTestEntry entry[9];
+} SoundTestPage; // sizeof 0x4C
+typedef struct MusicTestTable {
+    SoundTestPage page[12];
+} MusicTestTable;
+extern const MusicTestTable D_8011421C_option;
+extern u16 D_800D1244_main;
+void func_8010E7FC_option(s32, s32, s32, s32, s32);
+s32 func_80110018_option(void);
+s32 func_80113204_option(s32 arg0);
+s16 func_80113218_option(s32 arg0);
+
+void func_8010F138_option(void) {
+    s16 win[13];
+    MusicTestTable tbl;
+    s16 titleWin;
+    s32 page;
+    s32 row;
+    s32 prev;
+    s32 timer;
+    s32 btn;
+    s32 i;
+
+    tbl = D_8011421C_option;
+    func_801132E4_option(3, 0);
+    func_8011331C_option(3, 14, 0);
+    func_801132C8_option(3, 7);
+    row = 0;
+    page = 0;
+    func_80112028_option(2, 230, 116);
+    func_80113384_option(2);
+    func_80112028_option(1, 170, 40);
+    func_80113384_option(1);
+    titleWin = func_80061188_main(-1, 164, 28, 120, 20, 0);
+    func_8005BEE0_main(titleWin, 0);
+    func_8005C154_main(titleWin, 192, 192, 192);
+    func_8005FBF8_main(titleWin, 255, 255, 255);
+    func_8005C060_main(titleWin, 0, 0, 0, 0);
+    func_8005C02C_main(titleWin, 0);
+    func_8005B43C_main(titleWin, 0x5D01, -1, -1);
+    func_8005FFA8_main(titleWin);
+    if (func_80110018_option() != 0) {
+        tbl.page[2].entry[1].msg = 0x5D15;
+        tbl.page[2].entry[1].fx = 0x4C;
+    }
+    if (_CheckFlag(0x1D) != 0) {
+        tbl.page[2].entry[2].msg = 0x5D16;
+        tbl.page[2].entry[2].fx = 0x4D;
+    }
+    if (_CheckFlag(0x31) != 0) {
+        tbl.page[3].entry[5].msg = 0x5D1C;
+        tbl.page[3].entry[5].fx = 0x1D;
+    }
+    if (_CheckFlag(0x30) != 0) {
+        tbl.page[4].entry[2].msg = 0x5D1F;
+        tbl.page[4].entry[2].fx = 0x20;
+    }
+    if (_CheckFlag(0x1E) != 0) {
+        tbl.page[8].entry[7].msg = 0x5D3C;
+        tbl.page[8].entry[7].fx = 0x41;
+        tbl.page[10].entry[0].msg = 0x5D44;
+        tbl.page[10].entry[0].fx = 0x28;
+        tbl.page[10].entry[1].msg = 0x5D45;
+        tbl.page[10].entry[1].fx = 0x29;
+        tbl.page[10].entry[2].msg = 0x5D46;
+        tbl.page[10].entry[2].fx = 0x2A;
+        tbl.page[10].entry[3].msg = 0x5D47;
+        tbl.page[10].entry[3].fx = 6;
+    }
+    for (i = 0; i < 9; i++) {
+        win[i] = func_80061188_main(-1, 180, (i + 1) * 14 + 28, 118, 20, 0);
+        func_8005BEE0_main(win[i], 0);
+        func_8005C154_main(win[i], 192, 192, 192);
+        func_8005FBF8_main(win[i], 255, 255, 255);
+        func_8005C060_main(win[i], 0, 0, 0, 0);
+        func_8005C02C_main(win[i], 0);
+        if (tbl.page[page].entry[i].msg != -1) {
+            func_8005B43C_main(win[i], tbl.page[page].entry[i].msg, -1, -1);
+        } else {
+            func_8005D294_main(win[i]);
+        }
+        func_8005FFA8_main(win[i]);
+    }
+    win[10] = func_80061188_main(-1, 176, 190, 120, 44, 0);
+    func_8005BEE0_main(win[10], 0);
+    func_8005C154_main(win[10], 192, 192, 192);
+    func_8005FBF8_main(win[10], 255, 255, 255);
+    func_8005C060_main(win[10], 0, 0, 0, 0);
+    func_8005C02C_main(win[10], 0);
+    func_8005B43C_main(win[10], 0x5D00, -1, -1);
+    timer = 0;
+    func_8005FFA8_main(win[10]);
+    while (TRUE) {
+        HuPrcVSleep();
+        btn = D_800D1244_main;
+        btn |= func_80113204_option(0);
+        btn = (btn & ~0xC000) | (D_800D5558_main[0] & 0xC000);
+        if (btn & 0x4000) {
+            func_80033910_main(HmfModelData[func_80113218_option(3)].hmf);
+            break;
+        }
+        if (btn & 0x8000) {
+            func_8004A950_main();
+            if (tbl.page[page].entry[row].fx != -1) {
+                HuAudSeqPlay(tbl.page[page].entry[row].fx);
+            }
+            func_80033970_main(HmfModelData[func_80113218_option(3)].hmf);
+        } else if (btn & 0x300) {
+            if (btn & 0x200) {
+                page--;
+            } else {
+                page++;
+            }
+            if (page >= 12) {
+                page = 0;
+            }
+            if (page < 0) {
+                page = 11;
+            }
+            if (page == 10) {
+                if (_CheckFlag(0x1E) == 0) {
+                    page = (btn & 0x200) ? 9 : 11;
+                }
+            }
+            func_8005B43C_main(titleWin, tbl.page[page].title, -1, -1);
+            for (i = 0; i < 9; i++) {
+                if (tbl.page[page].entry[i].msg != -1) {
+                    func_8005B43C_main(win[i], tbl.page[page].entry[i].msg, -1, -1);
+                } else {
+                    func_8005D294_main(win[i]);
+                }
+            }
+            while (TRUE) {
+                if (tbl.page[page].entry[row].fx != -1) {
+                    break;
+                }
+                row--;
+                if (row >= 9) {
+                    row = 0;
+                }
+                if (row < 0) {
+                    row = 8;
+                }
+            }
+        } else if (btn & 0xC00) {
+            prev = row;
+            do {
+                if (btn & 0x800) {
+                    row--;
+                } else {
+                    row++;
+                }
+                if (row >= 9) {
+                    row = 0;
+                }
+                if (row < 0) {
+                    row = 8;
+                }
+            } while (tbl.page[page].entry[row].fx == -1);
+            func_8010E7FC_option(170, (prev + 1) * 14 + 40, 170, (row + 1) * 14 + 40, 4);
+        }
+        timer = (timer < 11) ? timer + 1 : 0;
+        func_8010E77C_option(170, (row + 1) * 14 + 40, timer);
+    }
+    func_8005FE90_main(titleWin);
+    func_8005F364_main(titleWin);
+    for (i = 0; i < 9; i++) {
+        func_8005FE90_main(win[i]);
+    }
+    for (i = 0; i < 9; i++) {
+        func_8005F364_main(win[i]);
+    }
+    func_8005FE90_main(win[10]);
+    func_8005F364_main(win[10]);
+    HuAudFXPlay(0x2F9);
+    func_8011331C_option(3, 16, 1);
+    func_801132E4_option(3, 40);
+    HuPrcSleep(3);
+    func_801133A0_option(1);
+    func_801133A0_option(2);
+}
 
 f32 func_8010F914_option(f32 arg0, f32 arg1) {
     return -(atan2df(arg1, arg0) - 90.0f);
@@ -2131,8 +2317,8 @@ void func_801130CC_option(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_801130E8_option);
 
-u16 func_80113204_option(s32 arg0) {
-    return D_800D0590_main[arg0];
+s32 func_80113204_option(s32 arg0) {
+    return (u16)D_800D0590_main[arg0];
 }
 
 s16 func_80113218_option(s32 arg0) {
