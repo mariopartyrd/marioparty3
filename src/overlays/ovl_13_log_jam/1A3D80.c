@@ -846,7 +846,51 @@ void func_8010BCA8_log_jam(s32 index) {
     D_8010E5E8_log_jam[index].unk1C = D_8010E5E8_log_jam[index].unk20 = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010BE94_log_jam);
+extern s32 D_8010E630_log_jam;
+extern s32 D_8010E634_log_jam;
+
+void func_8010BE94_log_jam(f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 zoom, s32 time) {
+    if (time > 0) {
+        D_8010E630_log_jam = time - 1;
+        D_8010E634_log_jam = time;
+        if (x != 65535.0f) {
+            D_8010E5E8_log_jam[0].center.x = x;
+        } else {
+            D_8010E5E8_log_jam[0].center.x = Center.x;
+        }
+        if (y != 65535.0f) {
+            D_8010E5E8_log_jam[0].center.y = y;
+        } else {
+            D_8010E5E8_log_jam[0].center.y = Center.y;
+        }
+        if (z != 65535.0f) {
+            D_8010E5E8_log_jam[0].center.z = z;
+        } else {
+            D_8010E5E8_log_jam[0].center.z = Center.z;
+        }
+        if (rx != 65535.0f) {
+            D_8010E5E8_log_jam[0].rot.x = rx;
+        } else {
+            D_8010E5E8_log_jam[0].rot.x = CRot.x;
+        }
+        if (ry != 65535.0f) {
+            D_8010E5E8_log_jam[0].rot.y = ry;
+        } else {
+            D_8010E5E8_log_jam[0].rot.y = CRot.y;
+        }
+        if (rz != 65535.0f) {
+            D_8010E5E8_log_jam[0].rot.z = rz;
+        } else {
+            D_8010E5E8_log_jam[0].rot.z = CRot.z;
+        }
+        if (zoom != 65535.0f) {
+            D_8010E5E8_log_jam[0].zoom = zoom;
+        } else {
+            D_8010E5E8_log_jam[0].zoom = CZoom;
+        }
+        func_8010BCA8_log_jam(1);
+    }
+}
 
 void func_8010C084_log_jam(s32 camIndex) {
     HuCamera *camera = &gCameraList[camIndex];
