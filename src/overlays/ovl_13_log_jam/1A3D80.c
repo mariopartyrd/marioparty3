@@ -955,7 +955,53 @@ void func_8010C8B0_log_jam(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C8E0_log_jam);
+extern void *D_800D1358_main;
+extern void *D_800D04B4_main;
+extern s16 D_800CD1B0_main;
+extern f32 D_800D5A00_main[][4][4];
+extern s16 D_800D138A_main;
+s32 func_8002C834_main(HmfData *, s32);
+void func_8002DFF8_main(HmfData *, f32, D_800CCF58_main_Struct *, s32);
+void func_8002EAC0_main(HmfData *, f32, f32);
+void func_80016C2C_main(HmfData *, s16, s16);
+
+void func_8010C8E0_log_jam(s16 index, s32 arg1, Mtx *mtx) {
+    HmfModel *model = &HmfModelData[index];
+    HmfData *hmf = model->hmf;
+    s32 idx = func_8002C834_main(hmf, arg1);
+    D_800CCF58_main_Struct *s = &D_800CCF58_main[HmfModelData[index].unk02];
+    s16 buf[4];
+
+    D_800D1358_main = mtx;
+    D_800D04B4_main = buf;
+    D_800CD1B0_main = 0;
+    if (model->unk06 != 0xFF) {
+        hmf->unk94 = (void *)&D_800CCF58_main[model->unk06];
+        hmf->unkAC = model->unk58;
+    } else {
+        hmf->unk94 = NULL;
+    }
+    if (model->unk04 != 0xFF && model->unk0C != 0) {
+        hmf->unk90 = (void *)&D_800CCF58_main[model->unk04];
+        hmf->unkA4 = model->unk4C;
+        hmf->unkA8 = (f32)model->unk0E / (f32)model->unk0C;
+    } else {
+        hmf->unk90 = NULL;
+    }
+    guMtxIdentF(D_800D5A00_main[0]);
+    func_8002DFF8_main(hmf, model->unk40, s, 1);
+    if (hmf->unk90 != NULL) {
+        func_8002EAC0_main(hmf, hmf->unkA4, hmf->unkA8);
+    }
+    if (hmf->unk94 != NULL) {
+        func_8002DFF8_main(hmf, hmf->unkAC, (D_800CCF58_main_Struct *)hmf->unk94, 0);
+    }
+    D_800D138A_main = 0;
+    func_80016C2C_main(hmf, 0, idx);
+    if (D_800CD1B0_main >= 2) {
+        osSyncPrintf("Mtx Made Over\n");
+    }
+}
 
 void func_8008A070_main(Mtx *);
 void func_80017D24_main(Mtx *, f32, f32, f32);
