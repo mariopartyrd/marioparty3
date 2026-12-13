@@ -168,6 +168,13 @@ void func_8010A690_stardust_battle(omObjData *);
 void func_80108EC4_stardust_battle(s16, s32, f32, s32, s32, s32);
 extern u8 D_800D6A90_main;
 
+s32 func_8010C508_stardust_battle(void);
+void func_8010C498_stardust_battle(void);
+void func_80107F34_stardust_battle(f32);
+extern s32 D_80114AA4_stardust_battle;
+extern s32 D_80114AB8_stardust_battle;
+extern s32 D_80114ABC_stardust_battle;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -203,7 +210,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106A3C_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106B60_stardust_battle);
+void func_80106B60_stardust_battle(void) {
+    switch (D_80114ABC_stardust_battle) {
+        case 0:
+            func_80107F34_stardust_battle(5.0f);
+            if ((s16)func_8010C508_stardust_battle() == 14) {
+                func_8010C498_stardust_battle();
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+        case 1:
+            func_80107F34_stardust_battle(5.0f);
+            if (D_80114AA4_stardust_battle >= 150.0f) {
+                D_80114AB8_stardust_battle = 0x40;
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106C30_stardust_battle);
 
