@@ -1299,7 +1299,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/option/533500", D_80113BCC_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109D04_option);
 
-extern Vec D_8011376C_option;
+extern Vec D_8011376C_option[];
 extern Vec D_80113778_option;
 extern Vec D_80113784_option;
 extern Vec D_80113790_option;
@@ -1353,7 +1353,7 @@ s32 func_80109EF4_option(s32 state, s32 btn) {
                 state = 0;
                 func_80107758_option(&D_8011379C_option[0], &D_8011379C_option[1], 7);
                 func_80113368_option(0, &x, &y);
-                func_8010998C_option(&D_8011379C_option[0], &D_8011379C_option[1], &base, D_8011376C_option.x, D_8011376C_option.y, D_8011376C_option.z, &w, &h);
+                func_8010998C_option(&D_8011379C_option[0], &D_8011379C_option[1], &base, D_8011376C_option[0].x, D_8011376C_option[0].y, D_8011376C_option[0].z, &w, &h);
                 func_80109B7C_option(0, x, y, w, h, 7);
                 func_80113408_option(0, 0x4E02);
             }
@@ -1363,7 +1363,7 @@ s32 func_80109EF4_option(s32 state, s32 btn) {
                 state = 0;
                 func_80107758_option(&D_8011379C_option[0], &D_8011379C_option[1], 7);
                 func_80113368_option(0, &x, &y);
-                func_8010998C_option(&D_8011379C_option[0], &D_8011379C_option[1], &base, D_8011376C_option.x, D_8011376C_option.y, D_8011376C_option.z, &w, &h);
+                func_8010998C_option(&D_8011379C_option[0], &D_8011379C_option[1], &base, D_8011376C_option[0].x, D_8011376C_option[0].y, D_8011376C_option[0].z, &w, &h);
                 func_80109B7C_option(0, x, y, w, h, 7);
                 func_80113408_option(0, 0x4E02);
             } else if (btn & 0x100) {
@@ -1413,7 +1413,29 @@ s32 func_80109EF4_option(s32 state, s32 btn) {
     return state;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010A3E8_option);
+void func_8010A3E8_option(s32 sel) {
+    s32 x;
+    s32 y;
+    s32 i;
+
+    i = 0;
+    switch (sel) {
+        case 0:
+            i = 0;
+            break;
+        case 1:
+            i = 1;
+            break;
+        case 2:
+            i = 2;
+            break;
+        case 3:
+            i = 3;
+            break;
+    }
+    func_80109908_option(D_8011376C_option[i].x, D_8011376C_option[i].y, D_8011376C_option[i].z, &x, &y);
+    func_80112028_option(0, x, y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010A498_option);
 
