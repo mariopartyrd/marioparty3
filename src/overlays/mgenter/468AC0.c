@@ -30,7 +30,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80105CD8_mgenter);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80106294_mgenter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80106568_mgenter);
+typedef struct MgEnterMes {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 len;
+    /* 0x0A */ char unk0A[0x16];
+    /* 0x20 */ s16 group[0x2A];
+} MgEnterMes; // sizeof 0x74
+
+extern s16 D_80109B24_mgenter;
+extern s16 D_80109B2A_mgenter;
+extern s16 D_80109B2E_mgenter;
+void func_80106710_mgenter(u8 *str);
+
+void func_80106568_mgenter(void) {
+    MgEnterMes mes;
+    u8 *str;
+    s16 sel;
+    s16 i;
+    f32 y;
+
+    str = func_800364DC_main(D_80109B2A_mgenter + 0x4700);
+    func_80106710_mgenter(str);
+    sel = func_8003A308_main((char *)&mes, (char *)str, 0, -1, -1);
+    func_80054904_main(mes.group[sel], 0, 0, -100);
+    func_800365E8_main(str);
+    D_80109B24_mgenter = -1;
+    y = (D_80109B2E_mgenter != 1) ? 28.0f : 44.0f;
+    while (TRUE) {
+        if (D_80109B24_mgenter == 0) {
+            for (i = 0; i < 11; i++) {
+                func_80054904_main(mes.group[sel], 0, sindf(i * 9.0f) * 160.0f, y);
+                HuPrcVSleep();
+            }
+            D_80109B24_mgenter = -1;
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80106710_mgenter(u8 *str) {
     u8 *src = str;
@@ -51,12 +87,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mgenter/468AC0", D_80109AC0_mgenter);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgenter/468AC0", D_80109AC4_mgenter);
 
-typedef struct MgEnterMes {
-    /* 0x00 */ char unk00[8];
-    /* 0x08 */ s16 len;
-    /* 0x0A */ char unk0A[0x16];
-    /* 0x20 */ s16 group[0x2A];
-} MgEnterMes; // sizeof 0x74
 typedef struct MgEnterHmfPart {
     /* 0x00 */ char unk00[0x24];
     /* 0x24 */ s16 unk24;
