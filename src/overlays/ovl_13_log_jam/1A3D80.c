@@ -800,7 +800,60 @@ void func_8010AD04_log_jam(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010AE58_log_jam);
+s32 func_8010AE58_log_jam(Vec *pos, Vec *vel, Vec *scale, f32 speed, RGBA *color) {
+    HuSprite_Unk84_Struct *spr;
+    LogJamFx34 *fx;
+    HmfModel *model;
+    s32 i;
+
+    spr = func_80055194_main(D_8010E5CC_log_jam->sprite2);
+    for (i = 0, fx = D_8010E5E4_log_jam; i < 8; i++, fx++) {
+        if (fx->active != 0) {
+            continue;
+        }
+        fx->active = 1;
+        model = &HmfModelData[fx->model];
+        if (pos != NULL) {
+            fx->pos.x = pos->x;
+            fx->pos.y = pos->y;
+            fx->pos.z = pos->z;
+        } else {
+            fx->pos.x = fx->pos.y = fx->pos.z = 0.0f;
+        }
+        if (vel != NULL) {
+            fx->vel.x = vel->x;
+            fx->vel.y = vel->y;
+            fx->vel.z = vel->z;
+        } else {
+            fx->vel.x = fx->vel.y = fx->vel.z = 0.0f;
+        }
+        if (scale != NULL) {
+            fx->scale.x = scale->x;
+            fx->scale.y = scale->y;
+            fx->scale.z = scale->z;
+        } else {
+            fx->scale.x = fx->scale.y = fx->scale.z = 1.0f;
+        }
+        if (color != NULL) {
+            *(RGBA *)&fx->color = *color;
+        } else {
+            memset(&fx->color, 0xFF, sizeof(fx->color));
+        }
+        fx->speed = speed;
+        fx->frame = 0.0f;
+        func_8010D950_log_jam(fx->model, spr, 0, (RGBA *)&fx->color);
+        func_8001C258_main(fx->model, 4, 0);
+        model->unk40 = 0.0f;
+        model->pos.x = fx->pos.x;
+        model->pos.y = fx->pos.y;
+        model->pos.z = fx->pos.z;
+        model->scale.x = fx->scale.x;
+        model->scale.y = fx->scale.y;
+        model->scale.z = fx->scale.z;
+        return i;
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010B04C_log_jam);
 
