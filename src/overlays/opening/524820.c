@@ -156,7 +156,8 @@ void opDemoEvent(void);
 
 typedef struct OpDemoObj {
     /* 0x00 */ s32 active;
-    /* 0x04 */ char unk_04[8];
+    /* 0x04 */ s32 time;
+    /* 0x08 */ s32 maxTime;
     /* 0x0C */ u8 color[4];
     /* 0x10 */ s16 model;
     /* 0x12 */ char unk_12[0x2A];
@@ -948,17 +949,39 @@ void opWipeKill(s32 index) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeInCreate);
+void opWipeInMain(void);
+void opDemoObjCreate(s32 index, void (*func)(void));
+void opWipeDraw(Gfx **gfx, s32 arg1, s32 arg2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeOutCreate);
+void opWipeInCreate(s32 index, s32 maxTime) {
+    opWipeKill(index);
+    opDemoObjCreate(index, opWipeInMain);
+    D_80117388_opening[index].model = func_8001AC8C_main(0, opWipeDraw, 6);
+    opWipeColorSet(index, 0, 0, 0, 255);
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = maxTime;
+}
 
-void opWipeWhiteInCreate(s32 arg0) {
-    opWipeInCreate(arg0);
+void opWipeOutMain(void);
+void opDemoObjCreate(s32 index, void (*func)(void));
+void opWipeDraw(Gfx **gfx, s32 arg1, s32 arg2);
+
+void opWipeOutCreate(s32 index, s32 maxTime) {
+    opWipeKill(index);
+    opDemoObjCreate(index, opWipeOutMain);
+    D_80117388_opening[index].model = func_8001AC8C_main(0, opWipeDraw, 6);
+    opWipeColorSet(index, 0, 0, 0, 255);
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = maxTime;
+}
+
+void opWipeWhiteInCreate(s32 arg0, s32 arg1) {
+    opWipeInCreate(arg0, arg1);
     opWipeColorSet(arg0, 255, 255, 255, 255);
 }
 
-void opWipeWhiteOutCreate(s32 arg0) {
-    opWipeOutCreate(arg0);
+void opWipeWhiteOutCreate(s32 arg0, s32 arg1) {
+    opWipeOutCreate(arg0, arg1);
     opWipeColorSet(arg0, 255, 255, 255, 255);
 }
 
