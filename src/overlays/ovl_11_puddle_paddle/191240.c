@@ -53,9 +53,17 @@ typedef struct PuddleEntry24 {
     /* 0x01 */ char unk01[3];
     /* 0x04 */ s32 flags;
     /* 0x08 */ s16 id;
-    /* 0x0A */ char unk0A[2];
+    /* 0x0A */ u8 sprite;
+    /* 0x0B */ char unk0B;
     /* 0x0C */ s16 model;
-    /* 0x0E */ char unk0E[0x16];
+    /* 0x0E */ s16 frames;
+    /* 0x10 */ s16 frame;
+    /* 0x12 */ s16 timer;
+    /* 0x14 */ s16 delay;
+    /* 0x16 */ char unk16[2];
+    /* 0x18 */ f32 *px;
+    /* 0x1C */ f32 *py;
+    /* 0x20 */ f32 *pz;
 } PuddleEntry24;
 extern PuddleEntry24 *D_80111668_puddle_paddle;
 
@@ -719,7 +727,51 @@ HmfModel *func_8010CC9C_puddle_paddle(s16 index) {
     return &HmfModelData[D_80111668_puddle_paddle[index].model];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CCF0_puddle_paddle);
+void func_8010EDE8_puddle_paddle(u16 model, HuSprite_Unk84_Struct *spr, u16 frame);
+
+void func_8010CCF0_puddle_paddle(void) {
+    PuddleEntry24 *entry = D_80111668_puddle_paddle;
+    HmfModel *model;
+    s32 flags;
+    s16 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->active == 0) {
+            continue;
+        }
+        flags = entry->flags;
+        if (flags & 8) {
+            continue;
+        }
+        model = &HmfModelData[entry->model];
+        if (flags & 0x10) {
+            model->pos.x = *entry->px;
+            model->pos.y = *entry->py;
+            model->pos.z = *entry->pz;
+        }
+        model->rot.x = CRot.x;
+        model->rot.y = CRot.y;
+        if (!(entry->flags & 1)) {
+            continue;
+        }
+        if (!(entry->flags & 2)) {
+            continue;
+        }
+        if (++entry->timer > entry->delay) {
+            entry->timer = 0;
+            func_8010EDE8_puddle_paddle(entry->model, func_80055194_main(entry->sprite), entry->frame);
+            if (++entry->frame >= entry->frames) {
+                if (entry->flags & 4) {
+                    entry->frame = 0;
+                } else {
+                    entry->frame = 0;
+                    entry->flags |= 8;
+                    func_8001C258_main(entry->model, 4, 4);
+                }
+            }
+        }
+    }
+}
 
 s16 func_8010CE74_puddle_paddle(HuSprite_Unk84_Struct *arg0, f32 arg1) {
     HmfData *temp_s6;
