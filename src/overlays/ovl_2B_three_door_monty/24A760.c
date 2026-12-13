@@ -85,6 +85,8 @@ void func_80105A74_three_door_monty(void);
 
 f32 func_801059BC_three_door_monty(f32, f32);
 
+extern s32 D_8010CDCC_three_door_monty;
+
 void func_801059A0_three_door_monty(void) {
     func_8010CBBC_three_door_monty();
 }
@@ -315,7 +317,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010BE64_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010C1B4_three_door_monty);
+void func_8010C1B4_three_door_monty(void) {
+    u32 i;
+
+    if (D_8010CDCC_three_door_monty == 0) {
+        D_8010CDCC_three_door_monty = 1;
+        for (i = 0; i < 2; i++) {
+            CZoomM[i] = 1641.4171f;
+            CRotM[i].x = 322.53763f;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = 150.0f;
+            CenterM[i].z = -290.0f;
+        }
+        CZoomM[2] = 1641.4171f;
+        CRotM[2].x = 342.44815f;
+        CRotM[2].y = 0.0f;
+        CRotM[2].z = 0.0f;
+        CenterM[2].x = 0.0f;
+        CenterM[2].y = 240.0f;
+        CenterM[2].z = -220.0f;
+    }
+}
 
 void func_8010C2DC_three_door_monty(omObjData *obj) {
     s16 i;
