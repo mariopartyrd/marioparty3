@@ -126,6 +126,21 @@ typedef struct StaffCamKey {
 } StaffCamKey;
 extern Vec D_80111550_staff;
 
+typedef struct Particle30 {
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ char unk03[5];
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ Vec vel;
+} Particle30; // sizeof 0x30
+typedef struct ParticleOwner {
+    /* 0x00 */ char unk00[0x58];
+    /* 0x58 */ Particle30 *list;
+} ParticleOwner;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
@@ -567,7 +582,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DF34_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F04C_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F3E4_staff);
+Particle30 *func_8010F3E4_staff(s16 model, f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, u8 r, u8 g, u8 b) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    Particle30 *p = ((ParticleOwner *)HmfModelData[model].unkBC)->list;
+    s16 new_var;
+    s16 i;
+    new_var = hmf->unk1A;
+    for (i = 0; i < new_var; i++, p++) {
+        if (p->life <= 0.0f) {
+            p->pos.x = x;
+            p->pos.y = y;
+            p->pos.z = z;
+            p->vel.x = vx;
+            p->vel.y = vy;
+            p->vel.z = vz;
+            p->r = r;
+            p->g = g;
+            p->b = b;
+            p->life = 2.0f;
+            break;
+        }
+    }
+
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F4C4_staff);
 
