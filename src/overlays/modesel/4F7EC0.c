@@ -527,7 +527,52 @@ void *func_80106B38_modesel(void *data) {
     return data;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_80106BA0_modesel);
+s16 func_80106DEC_modesel(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s16 func_80106F38_modesel(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s16 func_801070A0_modesel(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s16 func_80107248_modesel(s32 arg0, s16 arg1, s16 arg2);
+s16 func_80107314_modesel(s32 arg0, s16 arg1, s16 arg2);
+s16 func_801073E0_modesel(s32 arg0, s16 arg1, s16 arg2);
+typedef s16 (*ModeselDraw6)(u32, s16, s16, s16, s16, s16);
+typedef s16 (*ModeselDraw4)(u32, s16, s16, s16);
+void func_80106BA0_modesel(s32 idx, u32 data, s16 x, s16 y, s16 w, s16 h, s16 type) {
+    u32 ptr;
+    s16 id;
+
+    switch (type) {
+        case 1:
+            ptr = func_80106B38_modesel(data);
+            id = ((ModeselDraw6)func_80106F38_modesel)(ptr, x, y, w, h, type);
+            break;
+        case 2:
+            ptr = func_80106B38_modesel(data);
+            id = ((ModeselDraw6)func_801070A0_modesel)(ptr, x, y, w, h, type);
+            break;
+        case 3:
+            ptr = func_80106B38_modesel(data);
+            id = ((ModeselDraw4)func_80107248_modesel)(ptr, x, y, type);
+            break;
+        case 4:
+            do {
+                ptr = func_80106B38_modesel(data);
+                id = ((ModeselDraw4)func_80107314_modesel)(ptr, x, y, type);
+            } while (0);
+            break;
+        case 5:
+            ptr = func_80106B38_modesel(data);
+            id = ((ModeselDraw4)func_801073E0_modesel)(ptr, x, y, type);
+            break;
+        case 0:
+        default:
+            ptr = func_80106B38_modesel(data);
+            id = ((ModeselDraw6)func_80106DEC_modesel)(ptr, x, y, w, h, type);
+            break;
+    }
+    if (ptr > 0x80000000) {
+        D_80110998_modesel[idx].unk_04 = ptr;
+    }
+    D_80110998_modesel[idx].unk_00 = id;
+}
 
 s16 func_80106DEC_modesel(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s16 temp_v0;
@@ -777,7 +822,7 @@ Process *func_8010B9C4_modesel(void);
 void func_8010EC40_modesel(void);
 omObjData *func_8010AA48_modesel(s32);
 omObjData *func_8010A9B8_modesel(s32);
-void func_80106BA0_modesel(s32, s32, s32, s16, s32, s32, s32);
+void func_80106BA0_modesel(s32, u32, s16, s16, s16, s16, s16);
 void func_8010788C_modesel(s32);
 void func_801077FC_modesel(s32, s8, s32);
 void func_80107730_modesel(s32, u32);
