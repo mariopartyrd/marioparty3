@@ -22,7 +22,7 @@ extern u8 D_8011A46C_mgmode[];
 extern char D_8011A708_mgmode[];
 extern u8 D_8011A808_mgmode[];
 extern s16 D_8011B8B4_mgmode;
-void func_80108DDC_mgmode(s32);
+void func_80108DDC_mgmode(s16);
 void func_80107D0C_mgmode(s32, s16, s16);
 
 typedef struct MgModeTblEntry {
@@ -978,7 +978,63 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80108C88_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80108CF4_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80108DDC_mgmode);
+extern u8 D_80119170_mgmode[];
+void func_80108CF4_mgmode(s16);
+void func_801090C4_mgmode(s16);
+s16 func_801182DC_mgmode(s16, s8);
+void func_80118D0C_mgmode(void);
+extern s32 D_801191E4_mgmode[];
+
+void func_80108DDC_mgmode(s16 sel) {
+    s16 r;
+
+    func_80108CF4_mgmode(sel);
+    while (WipeStatGet() != 0) {
+        HuPrcVSleep();
+    }
+    func_8011822C_mgmode(D_80119170_mgmode);
+    func_801181F4_mgmode(sel);
+    func_8011829C_mgmode(5);
+    func_801182B4_mgmode(1);
+    HuPrcSleep(5);
+    while (TRUE) {
+        HuPrcVSleep();
+        func_80118D0C_mgmode();
+        if ((D_800CBB6E_main[D_8011B808_mgmode] < 0 ? -D_800CBB6E_main[D_8011B808_mgmode] : D_800CBB6E_main[D_8011B808_mgmode]) >= 31 || (D_800D20A1_main[D_8011B808_mgmode] < 0 ? -D_800D20A1_main[D_8011B808_mgmode] : D_800D20A1_main[D_8011B808_mgmode]) >= 31) {
+            r = func_801182DC_mgmode(-D_800CBB6E_main[D_8011B808_mgmode], D_800D20A1_main[D_8011B808_mgmode]);
+            if (r != -1) {
+                HuAudFXPlay(1);
+                func_801182A8_mgmode(r);
+                HuPrcSleep(5);
+                func_80108CF4_mgmode(r);
+                sel = r;
+            }
+            continue;
+        }
+        if ((D_800D5558_main[D_8011B808_mgmode] & 0x8000) && D_8011B928_mgmode[D_801191E4_mgmode[sel]] != 0) {
+            HuAudFXPlay(2);
+            func_801182B4_mgmode(0);
+            func_80061A5C_main(D_8011B6A0_mgmode, 0);
+            func_80116ED4_mgmode((s16)(sel + 7), 15, 1, -1);
+            func_801090C4_mgmode(sel);
+            func_80116ED4_mgmode(2, 15, 1, -1);
+            func_8011822C_mgmode(D_80119170_mgmode);
+            func_801181F4_mgmode(sel);
+            func_8011829C_mgmode(5);
+            func_801182B4_mgmode(1);
+            func_80108CF4_mgmode(sel);
+            func_80061388_main(D_8011B6A0_mgmode);
+            continue;
+        }
+        if (D_800D5558_main[D_8011B808_mgmode] & 0x4000) {
+            break;
+        }
+    }
+    HuAudFXPlay(4);
+    func_801182B4_mgmode(0);
+    func_80061A5C_main(D_8011B6A0_mgmode, 0);
+    func_80116ED4_mgmode(1, 10, 1, -1);
+}
 
 extern s16 D_801191E6_mgmode[][2];
 extern s16 D_8011B940_mgmode[];
