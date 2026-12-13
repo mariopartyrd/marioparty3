@@ -219,7 +219,7 @@ extern s32 D_80114764_option;
 
 void func_801077BC_option(omObjData *);
 
-void func_801110C0_option(s32, s32, s32, s32, s32, s32, s32);
+void func_801110C0_option(s32, u32, s16, s16, s16, s16, s16);
 
 extern s32 D_801147E8_option;
 void func_8010FF88_option(omObjData *);
@@ -1530,7 +1530,52 @@ void *func_80111058_option(void *data) {
     return data;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_801110C0_option);
+s16 func_8011130C_option(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s16 func_80111458_option(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s16 func_801115C0_option(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s16 func_80111768_option(s32 arg0, s16 arg1, s16 arg2);
+s16 func_80111834_option(s32 arg0, s16 arg1, s16 arg2);
+s16 func_80111900_option(s32 arg0, s16 arg1, s16 arg2);
+typedef s16 (*OptionDraw6)(u32, s16, s16, s16, s16, s16);
+typedef s16 (*OptionDraw4)(u32, s16, s16, s16);
+void func_801110C0_option(s32 idx, u32 data, s16 x, s16 y, s16 w, s16 h, s16 type) {
+    u32 ptr;
+    s16 id;
+
+    switch (type) {
+        case 1:
+            ptr = func_80111058_option(data);
+            id = ((OptionDraw6)func_80111458_option)(ptr, x, y, w, h, type);
+            break;
+        case 2:
+            ptr = func_80111058_option(data);
+            id = ((OptionDraw6)func_801115C0_option)(ptr, x, y, w, h, type);
+            break;
+        case 3:
+            ptr = func_80111058_option(data);
+            id = ((OptionDraw4)func_80111768_option)(ptr, x, y, type);
+            break;
+        case 4:
+            do {
+                ptr = func_80111058_option(data);
+                id = ((OptionDraw4)func_80111834_option)(ptr, x, y, type);
+            } while (0);
+            break;
+        case 5:
+            ptr = func_80111058_option(data);
+            id = ((OptionDraw4)func_80111900_option)(ptr, x, y, type);
+            break;
+        case 0:
+        default:
+            ptr = func_80111058_option(data);
+            id = ((OptionDraw6)func_8011130C_option)(ptr, x, y, w, h, type);
+            break;
+    }
+    if (ptr > 0x80000000) {
+        D_80115A78_option[idx].unk_04 = ptr;
+    }
+    D_80115A78_option[idx].unk_00 = id;
+}
 
 s16 func_8011130C_option(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s16 temp_v0;
