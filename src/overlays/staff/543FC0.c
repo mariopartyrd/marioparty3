@@ -1131,7 +1131,85 @@ void func_8010D1E8_staff(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010D450_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010D580_staff);
+extern s16 D_80111510_staff;
+
+void func_8010D580_staff(s16 model, s16 shadow, Vec *posIn) {
+    Vec pos;
+    f32 rx;
+    f32 ry;
+    f32 *rp;
+    f32 rz;
+    f32 angle;
+    f32 vel;
+    f32 rem;
+    s32 r;
+    s32 i;
+
+    rz = 0.0f;
+    ry = 0.0f;
+    rx = 0.0f;
+    r = func_8010601C_staff();
+    i = r & 0xF;
+    if (i >= 10) {
+        rz = -90.0f;
+        rp = &ry;
+    } else {
+        rp = &rx;
+    }
+    r >>= 4;
+    i = (r & 3) * 90;
+    angle = i;
+    vel = 0.0f;
+    i = 0;
+    pos = *posIn;
+    do {
+        angle -= 10.0f;
+        if (angle < 0.0f) {
+            angle += 360.0f;
+        }
+        vel += 2.0f;
+        pos.y -= vel;
+        if (pos.y <= 0.0f) {
+            pos.y = 0.0f;
+            vel *= -0.5;
+            RepeatVibrator(D_80111510_staff, 5, 0, 5);
+            i++;
+        }
+        pos.z -= 8.0f;
+        Hu3DModelPosSet(model, pos.x, pos.y + 22.0f, pos.z);
+        *rp = angle;
+        Hu3DModelRotSet(model, rx, ry, rz);
+        func_8010D450_staff(shadow, &pos);
+        HuPrcVSleep();
+    } while (i < 2);
+    i = angle;
+    rem = i % 90;
+    if (rem >= 10.0f) {
+        r = i = (s32)rem / 10;
+        vel = pos.y / r;
+        for (; r != 0; r--) {
+            angle -= 10.0f;
+            pos.y -= vel;
+            pos.z -= 8.0f;
+            Hu3DModelPosSet(model, pos.x, pos.y + 22.0f, pos.z);
+            *rp = angle;
+            Hu3DModelRotSet(model, rx, ry, rz);
+            func_8010D450_staff(shadow, &pos);
+            HuPrcVSleep();
+        }
+    }
+    pos.y = 0.0f;
+    Hu3DModelPosSet(model, pos.x, 22.0f, pos.z);
+    *rp -= 8.0f;
+    Hu3DModelRotSet(model, rx, ry, rz);
+    HuPrcVSleep();
+    *rp += 12.0f;
+    Hu3DModelRotSet(model, rx, ry, rz);
+    HuPrcVSleep();
+    *rp -= 4.0f;
+    Hu3DModelRotSet(model, rx, ry, rz);
+    HuPrcVSleep();
+}
 
 void func_8000BC48_main(u16, s32);
 void func_8010D450_staff(s16 model, Vec *pos);
