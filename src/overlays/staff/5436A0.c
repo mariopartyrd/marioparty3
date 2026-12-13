@@ -381,7 +381,91 @@ void func_801091CC_staff(Vec *out, Vec *center, f32 angle) {
     out->z = center->z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_80109264_staff);
+extern s32 D_801105F0_staff[2];
+extern Vec D_801105F8_staff[2];
+extern f32 D_80110610_staff[2];
+
+void func_80109264_staff(void) {
+    f32 rot = 0.0f;
+    s16 *state = HuPrcCurrentGet()->user_data;
+    f32 angle[2];
+    f32 speed[2];
+    Vec pos;
+    s16 model[2];
+    s16 m;
+    s16 cur;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        m = func_8000B108_main(D_801105F0_staff[i], 0x2A9);
+        model[i] = m;
+        func_8001C814_main(m, -1, 2);
+        angle[i] = 270.0f;
+        func_801091CC_staff(&pos, &D_801105F8_staff[i], angle[i]);
+        Hu3DModelPosSet(m, pos.x, pos.y, pos.z);
+    }
+    func_800461B4_main(m);
+    cur = 0;
+    speed[0] = speed[1] = 0.0f;
+    while (cur >= 0) {
+        if (cur != *state) {
+            switch (*state) {
+                case 0:
+                    break;
+                case 1:
+                    speed[1] = -3.0f;
+                    break;
+                case 2:
+                    speed[0] = 3.0f;
+                    break;
+                case 3:
+                    cur = -1;
+                    continue;
+            }
+            cur = *state;
+        }
+        for (i = 0; i < 2; i++) {
+            if (speed[i] == 0.0f) {
+                continue;
+            }
+            angle[i] += speed[i];
+            m = 0;
+            if (speed[i] < 0.0f) {
+                if (angle[i] <= D_80110610_staff[i]) {
+                    m = 1;
+                }
+            } else if (angle[i] >= D_80110610_staff[i]) {
+                m++;
+            }
+            if (m) {
+                angle[i] = D_80110610_staff[i];
+                speed[i] = 0.0f;
+                (*state)++;
+            }
+            func_801091CC_staff(&pos, &D_801105F8_staff[i], angle[i]);
+            Hu3DModelPosSet(model[i], pos.x, pos.y, pos.z);
+            switch (i) {
+                case 0:
+                    rot = angle[i];
+                    break;
+                case 1:
+                    rot = angle[i] - 180.0f;
+                    break;
+            }
+            Hu3DModelRotSet(model[i], 0.0f, 0.0f, rot);
+        }
+        HuPrcVSleep();
+    }
+    func_80046558_main(model[1]);
+    func_8001ACDC_main(model[0]);
+    func_8001ACDC_main(model[1]);
+    HuPrcVSleep();
+    *state = -1;
+    omDelPrcObj(NULL);
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_801095E4_staff);
 
