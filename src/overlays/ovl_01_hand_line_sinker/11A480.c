@@ -116,7 +116,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80108F44_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801092B8_hand_line_sinker);
+f32 func_801092B8_hand_line_sinker(s8 x, s8 y) {
+    f32 fx;
+    f32 fy;
+    f32 angle;
+    f32 mag;
+
+    if ((x == 0) & (y == 0)) {
+        return 0.0f;
+    }
+    fy = y;
+    fx = x;
+    angle = atan2df(fy, fx);
+    mag = fabs(fx * cosdf(angle)) + fabs(fy * sindf(angle));
+    if (mag > 70.0f) {
+        mag = 70.0f;
+    }
+    return mag;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801093A4_hand_line_sinker);
 
