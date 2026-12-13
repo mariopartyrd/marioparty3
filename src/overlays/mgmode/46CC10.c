@@ -1,4 +1,23 @@
 #include "common.h"
+typedef struct MgModeTblEntry {
+    s32 unk_00;
+    u8 type;
+    u8 unk_05;
+    u16 flags;
+    char unk_08[0xC];
+} MgModeTblEntry;
+extern MgModeTblEntry D_800A6D40_main[];
+extern u8 D_8011A8C8_mgmode[8][20];
+extern u8 D_8011A968_mgmode[8];
+extern u8 D_8011A970_mgmode[8][20];
+extern u8 D_8011AA10_mgmode[8];
+extern u8 D_8011B75F_mgmode;
+extern u8 D_8011B760_mgmode;
+extern u8 D_8011B761_mgmode;
+extern u16 D_8011B77A_mgmode;
+extern u16 D_8011B80A_mgmode;
+extern s16 D_8011B94E_mgmode;
+
 extern s16 D_8011B8C6_mgmode;
 extern u8 D_80118EB0_mgmode;
 
@@ -928,7 +947,82 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010A62C_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010A824_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010A8E4_mgmode);
+void func_8010A8E4_mgmode(s32 arg0) {
+    s16 i;
+    s16 type;
+    s16 n;
+
+    D_8011B77A_mgmode = 0;
+    D_8011B80A_mgmode = 0;
+    for (i = 0; i < 8; i++) {
+        D_8011B940_mgmode[i] = D_8011B928_mgmode[i] = D_8011A968_mgmode[i] = D_8011AA10_mgmode[i] = 0;
+    }
+    for (i = 0; i < 0x47; i++) {
+        type = D_800A6D44_main[i].minigameType;
+        if (D_800A6D40_main[i].unk_00 == 0x70 || D_800A6D40_main[i].unk_00 == -1) {
+            continue;
+        }
+        if (arg0 != 0 && (i == 0x1B || i == 8 || i == 0x10)) {
+            continue;
+        }
+        if (GWMgUnlockCheck(i) != 0) {
+            D_8011B928_mgmode[type]++;
+            D_8011B80A_mgmode++;
+            if (D_800A6D40_main[i].flags >> 15) {
+                D_8011A8C8_mgmode[type][D_8011A968_mgmode[type]] = i;
+                D_8011A968_mgmode[type]++;
+            } else {
+                D_8011A970_mgmode[type][D_8011AA10_mgmode[type]] = i;
+                D_8011AA10_mgmode[type]++;
+            }
+            D_8011B6B0_mgmode[type][D_8011B940_mgmode[type]] = i;
+        } else {
+            if (D_800A6D40_main[i].flags >> 15) {
+                D_8011A8C8_mgmode[type][D_8011A968_mgmode[type]] = 0xFF;
+                D_8011A968_mgmode[type]++;
+            } else {
+                D_8011A970_mgmode[type][D_8011AA10_mgmode[type]] = 0xFF;
+                D_8011AA10_mgmode[type]++;
+            }
+            D_8011B6B0_mgmode[type][D_8011B940_mgmode[type]] = 0xFF;
+        }
+        D_8011B940_mgmode[type]++;
+        D_8011B77A_mgmode++;
+    }
+    for (type = 0; type < 7; type++) {
+        n = 0;
+        for (i = 0; i < D_8011A968_mgmode[type]; i++) {
+            D_8011B6B0_mgmode[type][n++] = D_8011A8C8_mgmode[type][i];
+        }
+        for (i = 0; i < D_8011AA10_mgmode[type]; i++) {
+            D_8011B6B0_mgmode[type][n++] = D_8011A970_mgmode[type][i];
+        }
+    }
+    D_8011B94E_mgmode = 3;
+    D_8011B928_mgmode[7] = 0;
+    if (_CheckFlag(0x1E)) {
+        D_8011B75F_mgmode = 0x41;
+        D_8011B928_mgmode[7]++;
+        D_8011B80A_mgmode++;
+    } else {
+        D_8011B75F_mgmode = 0xFF;
+    }
+    if (D_8011B928_mgmode[0] >= 20 && D_8011B928_mgmode[1] >= 10 && D_8011B928_mgmode[2] >= 10 &&
+        D_8011B928_mgmode[3] >= 8 && D_8011B928_mgmode[4] >= 10 && D_8011B928_mgmode[5] >= 6) {
+        D_8011B760_mgmode = 0x46;
+        D_8011B928_mgmode[7]++;
+        D_8011B80A_mgmode++;
+    } else {
+        D_8011B760_mgmode = 0xFF;
+    }
+    if (_CheckFlag(0x1F)) {
+        D_8011B761_mgmode = 0x47;
+        D_8011B928_mgmode[7]++;
+        D_8011B80A_mgmode++;
+    } else {
+        D_8011B761_mgmode = 0xFF;
+    }
+}
 
 void func_8010AF78_mgmode(Gfx **gfx) {
     if (D_8011B884_mgmode != 0) {
