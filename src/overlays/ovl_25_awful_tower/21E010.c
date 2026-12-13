@@ -548,7 +548,71 @@ void func_80107858_awful_tower(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80108880_awful_tower);
+typedef struct AwtObjData {
+    /* 0x00 */ char unk00[0x4C];
+    /* 0x4C */ f32 unk4C;
+    /* 0x50 */ u16 unk50;
+    /* 0x52 */ char unk52[7];
+    /* 0x59 */ u8 player;
+    /* 0x5A */ char unk5A[0x5A];
+    /* 0xB4 */ f32 unkB4;
+} AwtObjData;
+
+extern s16 D_8010CB60_awful_tower[][2];
+void func_800E149C_minigame(omObjData *, u8, s32);
+
+void func_80108880_awful_tower(omObjData *obj, s32 arg1, s32 arg2, u16 idx, f32 x, f32 y, f32 z) {
+    AwtTblB tbl = D_8010CD34_awful_tower;
+    AwtObjData *data;
+    AwtEntry *e;
+    s32 k1;
+    s32 k2;
+    u16 chr;
+    s16 *cb;
+    s32 i;
+
+    k1 = 0x4B9;
+    k2 = 0x49D;
+    chr = D_8010D308_awful_tower[idx]->chr;
+    func_800E18D8_minigame();
+    func_800E1BA8_minigame(obj, arg1, arg2, (u16)D_8010D308_awful_tower[idx]->player, k1, k2);
+    func_8001C8A8_main(obj->model[0], (cb = D_8010CB60_awful_tower[idx])[1]);
+    data = obj->data;
+    data->player = D_8010D308_awful_tower[idx]->player;
+    data->unk50 |= 0x400;
+    data->unk4C = 1.0f;
+    data->unkB4 = 1.0f;
+    obj->model[6] = func_8000B108_main(5, 0x80D);
+    func_8001C8A8_main(obj->model[6], cb[1]);
+    func_8001C8A8_main(obj->model[9], cb[1]);
+    e = D_8010D308_awful_tower[idx];
+    e->unk08 = (rand8() & 1) ? 0x2F : 0x30;
+    obj->model[10] = func_8000B108_main(func_80017BB8_main(chr, (s16)D_8010D308_awful_tower[idx]->unk08), k1 | 4);
+    D_8010D308_awful_tower[idx]->unk08 |= tbl.v[chr] << 16;
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5A00_minigame(obj, 0x11, func_80017BB8_main(chr, 0xE), 1, 0xF);
+    func_800E5978_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0);
+    func_800E5978_minigame(obj, 0x1E, func_80017BB8_main(chr, 0x20), 2, 0);
+    func_800E5978_minigame(obj, 0x1F, func_80017BB8_main(chr, 0x21), 2, 0);
+    func_800E5978_minigame(obj, 0x20, func_80017BB8_main(chr, 0x22), 0, 0);
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x3A), 1, 0x78);
+    obj->trans.x = x;
+    obj->trans.y = y;
+    obj->trans.z = z;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    i = 0;
+    do {
+        i++;
+        func_800E149C_minigame(obj, i, 1);
+    } while (i < 12);
+    func_800E149C_minigame(obj, 0, 2);
+    func_800E149C_minigame(obj, idx * 3 + 1, 2);
+    func_800E149C_minigame(obj, idx * 3 + 2, 2);
+    func_800E149C_minigame(obj, idx * 3 + 3, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80108CCC_awful_tower);
 
