@@ -26,6 +26,15 @@ typedef struct HlsFollow {
     Vec ofs;
 } HlsFollow;
 
+typedef struct HlsSound {
+    char pad0[0xC];
+    f32 x;
+    f32 y;
+    f32 z;
+    char pad18[0x1B4];
+    s16 sfx;
+} HlsSound;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801059A0_hand_line_sinker);
 
 void func_80105CF0_hand_line_sinker(omObjData *obj) {
@@ -202,6 +211,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010AD7C_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010B0FC_hand_line_sinker);
+void func_8010B0FC_hand_line_sinker(omObjData *obj, f32 base) {
+    HlsSound *work = obj->data;
+    f32 dx = obj->trans.x - work->x;
+    f32 dxsq = dx * dx;
+    f32 dz = obj->trans.z - work->z;
+    f32 t;
+    f32 vol;
+
+    t = 1.0f - 2.0f * (HuSqrtf(dxsq + dz * dz) / 730.0f);
+    if (t < 0.0f) {
+        t = 0.0f;
+    }
+    vol = base + (127.0f - base) * t;
+    if (vol > 127.0f) {
+        vol = 127.0f;
+    }
+    if (work->sfx >= 0) {
+        func_8004AAD0_main(work->sfx, (s8)vol);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010B1E4_hand_line_sinker);
