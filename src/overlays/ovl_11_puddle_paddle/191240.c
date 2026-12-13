@@ -158,7 +158,10 @@ void func_801073AC_puddle_paddle(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801073E4_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107588_puddle_paddle);
+void func_80107588_puddle_paddle(omObjData *obj) {
+    func_8010BC14_puddle_paddle((s8)obj->work[1]);
+    func_80110714_puddle_paddle((s32)obj);
+}
 
 void func_801075B8_puddle_paddle(void) {
     Center.x = 0.0f;
