@@ -216,7 +216,36 @@ void func_801069FC_puddle_paddle(omObjData *obj) {
     func_80110714_puddle_paddle((s32)obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106B6C_puddle_paddle);
+void func_80106B6C_puddle_paddle(s16 src, s16 dst, u16 id) {
+    HmfData *hmf = HmfModelData[dst].hmf;
+    HmfData *srcHmf = HmfModelData[src].hmf;
+    HmfData_Unk68_Entry *entry68;
+    HmfData_Unk80_Entry *entry;
+    s16 none = 0;
+    s16 i;
+    s16 j;
+
+    if (hmf->unk80 == (HmfData_Unk80_Entry *)-1) {
+        for (i = 0; i < hmf->unk64; i++) {
+            entry68 = &hmf->unk68[i];
+            if (entry68->unk00 == id) {
+                entry68->unk48 = srcHmf;
+                entry68->unk00 = none;
+            }
+        }
+    } else {
+        for (i = 0; i < hmf->unk16; i++) {
+            entry = &hmf->unk80[i];
+            for (j = 0; j < entry->unk00; j++) {
+                if (entry->unk50[j] == id) {
+                    entry->unk54 = srcHmf;
+                    entry->unk50[j] = none;
+                    break;
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106CE4_puddle_paddle);
 
