@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern Vec D_801159BC_mstory3;
 extern Vec D_801159C8_mstory3;
 extern Vec D_801159D4_mstory3;
@@ -1327,7 +1328,16 @@ void func_80110E30_mstory3(omObjData *obj) {
     CAST(1).func = func_8010D774_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80110F04_mstory3);
+void func_80110F04_mstory3(void) {
+    Vec pos;
+
+    pos.x = HmfModelData[CAST(8).obj->model[2]].pos.x;
+    pos.y = HmfModelData[CAST(8).obj->model[2]].pos.y;
+    pos.z = HmfModelData[CAST(8).obj->model[2]].pos.z;
+    pos.x += 0.5f;
+    Hu3DModelPosSet(CAST(8).obj->model[2], pos.x, pos.y, pos.z);
+    func_8000CFA4_main(CAST(8).obj->model[5], pos.x, pos.y - 40.0f, pos.z);
+}
 
 void func_801061C4_mstory3(void);
 void func_80106220_mstory3(void);
