@@ -429,6 +429,9 @@ extern s32 D_8011EAC0_w03;
 
 extern s16 D_8011C130_w03[];
 
+void func_8001E888_main(s16, f32, f32, s32, s32, char *, s32);
+extern Object *D_8011EB30_w03;
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -6314,7 +6317,22 @@ void func_80117D38_w03(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801183E0_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80118E3C_w03);
+void func_80118E3C_w03(omObjData *obj) {
+    func_8001E888_main(D_8011EB30_w03->omObj1->model[0], 0.0f, obj->trans.x, 64, 64, "R3-cyl4", 0);
+    obj->trans.x += 1.0f;
+    if (obj->trans.x >= 64.0f) {
+        obj->trans.x -= 64.0f;
+    }
+    if (obj->trans.y >= 64.0f) {
+        obj->trans.y -= 64.0f;
+    }
+    if (obj->trans.x <= -64.0f) {
+        obj->trans.x += 64.0f;
+    }
+    if (obj->trans.y <= -64.0f) {
+        obj->trans.y += 64.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80118F64_w03);
 
