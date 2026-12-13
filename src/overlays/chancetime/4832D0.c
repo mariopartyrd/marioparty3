@@ -47,7 +47,7 @@ void func_80033910_main(HmfData *);
 void func_80033970_main(HmfData *);
 extern MotionLinkWork *D_800D1714_main;
 
-extern omObjData *D_801100D4_chancetime;
+extern omObjData *D_801100D4_chancetime[];
 
 s32 func_8010B6F4_chancetime(s16 model);
 
@@ -246,7 +246,7 @@ s32 func_8010BF3C_chancetime(void) {
 }
 
 void func_8010BF48_chancetime(void) {
-    omObjData *obj = D_801100D4_chancetime;
+    omObjData *obj = D_801100D4_chancetime[0];
 
     func_8010BC10_chancetime(obj, 0.0f, 45.0f, 0.0f, 10);
 }
