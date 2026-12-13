@@ -152,6 +152,9 @@ extern s32 D_80111ADC_rockin_raceway;
 extern RrRacer70 *D_80111B30_rockin_raceway;
 extern s16 D_80111B74_rockin_raceway;
 
+extern s16 D_80111BD4_rockin_raceway;
+extern s16 D_80111BD6_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -213,7 +216,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108864_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108A80_rockin_raceway);
+typedef struct RockinPickup {
+    /* 0x00 */ u16 active;
+    /* 0x02 */ s16 model0;
+    /* 0x04 */ s16 model1;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ u16 type;
+    /* 0x0A */ u16 item;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[0xC];
+} RockinPickup;
+extern RockinPickup *D_80111B48_rockin_raceway;
+
+s32 func_80108A80_rockin_raceway(Vec *pos) {
+    s32 i;
+    RockinPickup *p;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+
+    i = 0;
+    p = D_80111B48_rockin_raceway;
+    for (; i < 8; i++, p++) {
+        if (p->active != 0) {
+            dx = p->pos.x - pos->x;
+            dy = p->pos.y - pos->y;
+            dz = p->pos.z - pos->z;
+            if (dx * dx + dy * dy + dz * dz < 3600.0002861023004) {
+                func_8001C258_main(p->model0, 4, 4);
+                func_8001C258_main(p->model1, 4, 4);
+                p->active = 0;
+                if (D_80111BD4_rockin_raceway == -1 && D_80111BD6_rockin_raceway == D_80111BD4_rockin_raceway && p->type == 30) {
+                    D_80111BD6_rockin_raceway = 4;
+                }
+                break;
+            }
+        }
+    }
+    if (i < 8) {
+        return p->item;
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108BAC_rockin_raceway);
 
