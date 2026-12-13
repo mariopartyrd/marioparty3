@@ -1146,4 +1146,12 @@ void func_80111038_puddle_paddle(f32 x, f32 y, f32 z, f32 rotX, f32 rotY, f32 ro
     func_80110EEC_puddle_paddle(rot, trans, out);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801110F0_puddle_paddle);
+void func_801110F0_puddle_paddle(Vec *in, s16 count, HuMtx4F mtx, Vec *out) {
+    s16 i;
+
+    for (i = 0; i < count; i++) {
+        out[i].x = (mtx[3][0] + in[i].x) * mtx[0][0] + (mtx[3][1] + in[i].y) * mtx[1][0] + (mtx[3][2] + in[i].z) * mtx[2][0];
+        out[i].y = (mtx[3][0] + in[i].x) * mtx[0][1] + (mtx[3][1] + in[i].y) * mtx[1][1] + (mtx[3][2] + in[i].z) * mtx[2][1];
+        out[i].z = (mtx[3][0] + in[i].x) * mtx[0][2] + (mtx[3][1] + in[i].y) * mtx[1][2] + (mtx[3][2] + in[i].z) * mtx[2][2];
+    }
+}
