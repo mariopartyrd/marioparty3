@@ -130,7 +130,8 @@ typedef struct PuddleWork44 {
     /* 0x04 */ f32 timer;
     /* 0x08 */ char unk08[0x30];
     /* 0x38 */ void *unk38;
-    /* 0x3C */ char unk3C[4];
+    /* 0x3C */ s16 unk3C;
+    /* 0x3E */ char unk3E[2];
     /* 0x40 */ s16 unk40;
     /* 0x42 */ char unk42[2];
 } PuddleWork44; // sizeof 0x44
@@ -266,7 +267,152 @@ void func_80106028_puddle_paddle(omObjData *obj) {
     func_8010CCF0_puddle_paddle();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106064_puddle_paddle);
+typedef struct PuddleSlot34 {
+    /* 0x00 */ s16 type;
+    /* 0x02 */ s16 model;
+    /* 0x04 */ u8 active;
+    /* 0x05 */ char unk05[3];
+    /* 0x08 */ Vec vel;
+    /* 0x14 */ f32 startVelY;
+    /* 0x18 */ s16 timer;
+    /* 0x1A */ s16 life;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ char unk1E[2];
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 angle;
+    /* 0x28 */ f32 spin;
+    /* 0x2C */ char unk2C[8];
+} PuddleSlot34; // sizeof 0x34
+
+typedef struct PuddleModelList {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 *models;
+} PuddleModelList;
+
+typedef struct PuddleChrFiles {
+    s32 file[8];
+} PuddleChrFiles;
+
+typedef struct PuddleDataFiles {
+    s32 file[3];
+} PuddleDataFiles;
+
+typedef struct PuddleKindTable {
+    s16 v[3];
+} PuddleKindTable;
+
+typedef struct PuddleSprModel24 {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ char unk02[0x22];
+} PuddleSprModel24;
+
+extern PuddleChrFiles D_80111398_puddle_paddle;
+extern PuddleDataFiles D_801113B8_puddle_paddle;
+extern PuddleKindTable D_801113C4_puddle_paddle;
+extern PuddleKindTable D_801113CC_puddle_paddle;
+extern PuddleSprModel24 *D_800CBB60_main;
+u16 func_80014618_main(s16 arg0, u16 arg1);
+s16 func_8000D658_main(s32 arg0, s16 arg1);
+s16 func_8010BEE8_puddle_paddle(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_8010C088_puddle_paddle(s16 id, s32 x, s32 y);
+s16 func_8010C214_puddle_paddle(s16 dir, s32 file, f32 arg2, s16 id, s32 arg4, s32 arg5);
+s16 func_8010C804_puddle_paddle(s32 dir, s32 file, s16 delay, s16 id, s32 flags);
+void func_80107E1C_puddle_paddle();
+void func_80108178_puddle_paddle();
+void func_80108368_puddle_paddle();
+void func_801087DC_puddle_paddle();
+void func_80106958_puddle_paddle(s32 arg0);
+
+void func_80106064_puddle_paddle(omObjData *obj) {
+    PuddleChrFiles chrFiles = D_80111398_puddle_paddle;
+    PuddleDataFiles dataFiles = D_801113B8_puddle_paddle;
+    PuddleKindTable counts = D_801113C4_puddle_paddle;
+    PuddleKindTable kinds = D_801113CC_puddle_paddle;
+    PuddleModelList *list;
+    PuddleSlot34 *slot;
+    void *data;
+    s16 sprModel;
+    s16 model;
+    s16 base;
+    s16 i;
+    s16 j;
+    s16 id;
+
+    obj->work[1] = 2;
+    list = *(PuddleModelList **)func_8010B8B4_puddle_paddle(obj, obj->work[1], 6, 6);
+    list->models[0] = func_8000B108_main(0xA0117, 0x2D9);
+    list->models[1] = func_8000B108_main(0x320000, 0x2D9);
+    list->models[2] = func_8000B108_main(9, 0x2D9);
+    func_8000B460_main(obj, 0, 0xA0118);
+    func_8000B460_main(obj, 1, 0xA0119);
+    func_8001C5B4_main(list->models[0], obj->motion[0]);
+    func_8001C814_main(list->models[0], 2, 2);
+    Hu3DModelScaleSet(list->models[1], 0.8f, 0.8f, 0.8f);
+    Hu3DModelScaleSet(list->models[0], 1.2f, 1.2f, 1.2f);
+    Hu3DModelPosSet(list->models[0], 0.0f, 325.0f, 0.0f);
+    Hu3DModelScaleSet(list->models[2], 1.2f, 1.2f, 1.2f);
+    Hu3DModelPosSet(list->models[2], 0.0f, 320.0f, 0.0f);
+    D_80111658_puddle_paddle->unk3C = func_8000D658_main(0x6A9, 4);
+
+    sprModel = 0;
+    base = 0;
+    for (i = 0; i < 3; i++) {
+        for (j = base; j < base + counts.v[i]; j++) {
+            ((PuddleSlot34 *)D_80111658_puddle_paddle->unk38)[j].type = kinds.v[i];
+            ((PuddleSlot34 *)D_80111658_puddle_paddle->unk38)[j].unk20 = 50.0f;
+            if (j == base) {
+                data = DataRead(dataFiles.file[i]);
+                model = sprModel = HmfSprModelCreate(data, 0x9D, 0);
+                DataClose(data);
+            } else {
+                model = func_80014618_main(sprModel, 0);
+            }
+            ((PuddleSlot34 *)D_80111658_puddle_paddle->unk38)[j].model = D_800CBB60_main[model].model;
+            Hu3DModelScaleSet(D_800CBB60_main[model].model, 3.0f, 3.0f, 1.0f);
+        }
+        base += counts.v[i];
+    }
+    for (i = 0; i < 14; i++) {
+        func_8010C214_puddle_paddle(50, 3, 1.0f, 0, 0, 0x499);
+    }
+    for (i = 0; i < 2; i++) {
+        func_8010C214_puddle_paddle(0, 8, 1.0f, 1, 0, 0x499);
+    }
+    for (i = 0; i < 16; i++) {
+        id = func_8010C804_puddle_paddle(50, 22, 0, 0, 11);
+        Hu3DModelScaleSet(D_80111668_puddle_paddle[id].model, 1.5f, 1.5f, 1.5f);
+    }
+    id = func_8010BEE8_puddle_paddle(0xFFF, 50, 21, 0, 0x1000);
+    func_80055458_main(D_80111664_puddle_paddle[id].sprite, 0, 200);
+    func_8010C088_puddle_paddle(id, 76, 32);
+    id = func_8010BEE8_puddle_paddle(0xFFF, 50, 21, 0, 0x1000);
+    func_80055458_main(D_80111664_puddle_paddle[id].sprite, 0, 200);
+    func_8010C088_puddle_paddle(id, 236, 32);
+    func_8010C088_puddle_paddle(func_8010BEE8_puddle_paddle(0xFF, 33, 26, 0, 0), 76, 32);
+    func_8010C088_puddle_paddle(func_8010BEE8_puddle_paddle(0xFF, 33, 26, 0, 0), 236, 32);
+    func_8010C088_puddle_paddle(func_8010BEE8_puddle_paddle(0xFF, 33, 27, 0, 0), 92, 32);
+    func_8010C088_puddle_paddle(func_8010BEE8_puddle_paddle(0xFF, 33, 27, 0, 0), 252, 32);
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            func_8010C088_puddle_paddle(
+                func_8010BEE8_puddle_paddle(0xEF, 33, chrFiles.file[GwPlayer[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j]].chr], 0, 0),
+                (s16)(i * 160 + 40 + j * 18), 32);
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        ((PuddleTeam64 *)D_80111650_puddle_paddle)[i].tensSprite = model = func_8010BEE8_puddle_paddle(0xEF, 0, 49, 0, 0);
+        func_8010C088_puddle_paddle(model, (s16)(i * 160 + 104), 32);
+        ((PuddleTeam64 *)D_80111650_puddle_paddle)[i].onesSprite = model = func_8010BEE8_puddle_paddle(0xEF, 0, 49, 0, 0);
+        func_8010C088_puddle_paddle(model, (s16)(i * 160 + 116), 32);
+    }
+    func_8010BA04_puddle_paddle(obj->work[1], 0xF, 0, (s32)func_80107E1C_puddle_paddle, 0);
+    func_8010BA04_puddle_paddle(obj->work[1], 0xFF, 0, (s32)func_80108178_puddle_paddle, 0);
+    func_8010BA04_puddle_paddle(obj->work[1], 0x1FF, 0, (s32)func_80108368_puddle_paddle, 0);
+    func_8010BA04_puddle_paddle(obj->work[1], 0xFFF, 0, (s32)func_801087DC_puddle_paddle, 0);
+    obj->model[0] = list->models[0];
+    func_80110714_puddle_paddle((s32)obj);
+    obj->func = (omObjFunc)func_80106958_puddle_paddle;
+}
 
 void func_80106958_puddle_paddle(s32 arg0) {
     func_8010BC14_puddle_paddle(2);
@@ -437,11 +583,6 @@ void func_801073AC_puddle_paddle(omObjData *obj) {
     func_800E4E30_minigame(obj);
     func_80110714_puddle_paddle((s32)obj);
 }
-
-typedef struct PuddleModelList {
-    /* 0x00 */ char unk00[4];
-    /* 0x04 */ s16 *models;
-} PuddleModelList;
 
 void *func_8010B8B4_puddle_paddle(omObjData *obj, s8 id, s32 arg2, s32 arg3);
 s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, s8 arg4);
@@ -748,22 +889,6 @@ void func_80108368_puddle_paddle(PuddleObjModelRef *ref) {
         }
     }
 }
-
-typedef struct PuddleSlot34 {
-    /* 0x00 */ s16 type;
-    /* 0x02 */ s16 model;
-    /* 0x04 */ u8 active;
-    /* 0x05 */ char unk05[3];
-    /* 0x08 */ Vec vel;
-    /* 0x14 */ f32 startVelY;
-    /* 0x18 */ s16 timer;
-    /* 0x1A */ s16 life;
-    /* 0x1C */ s16 unk1C;
-    /* 0x1E */ char unk1E[6];
-    /* 0x24 */ f32 angle;
-    /* 0x28 */ f32 spin;
-    /* 0x2C */ char unk2C[8];
-} PuddleSlot34; // sizeof 0x34
 
 void func_80108D10_puddle_paddle(void);
 s16 func_8010C42C_puddle_paddle(s16 id);
