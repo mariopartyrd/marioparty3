@@ -211,7 +211,47 @@ s16 func_8010CAF0_msetup(s32 arg0, s32 arg1) {
     return model;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/508D50", func_8010CC70_msetup);
+typedef struct MsetupBCPart {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ char unk20[4];
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ char unk28[8];
+} MsetupBCPart; // sizeof 0x30
+
+typedef struct MsetupBC {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[0x40];
+    /* 0x58 */ MsetupBCPart *parts;
+} MsetupBC;
+
+void func_8010CC70_msetup(s16 mdl, f32 a, f32 b, f32 c, f32 d) {
+    HmfData *hmf;
+    MsetupBC *bc;
+    MsetupBCPart *p;
+    s16 i;
+    f32 sz;
+    f32 sy;
+
+    hmf = HmfModelData[mdl].hmf;
+    bc = (MsetupBC *)HmfModelData[mdl].unkBC;
+    p = bc->parts;
+
+    bc->unk08 = a;
+    bc->unk0C = b;
+    bc->unk10 = c;
+    bc->unk14 = d;
+    sz = (c - c / 10.0f) / a;
+    sy = b / a;
+    for (i = 0; i < hmf->unk1A; i++, p++) {
+        p->unk1C = sz;
+        p->unk24 = sy;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/508D50", func_8010CD14_msetup);
 
