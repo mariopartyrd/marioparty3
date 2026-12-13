@@ -35,7 +35,7 @@ extern s8 D_8010D4A8_inst;
 
 extern omObjData *D_8010DDD8_inst;
 
-void func_80107A24_inst(void);
+void func_80107A24_inst(omObjData *obj);
 
 extern f32 D_800CE17C_main[];
 extern f32 D_800D5210_main;
@@ -301,10 +301,33 @@ void func_80107938_inst(omObjData *obj) {
 void func_801079CC_inst(omObjData *obj) {
     func_8001C814_main(obj->model[3], 1, 0);
     func_8001C258_main(obj->model[3], 4, 0);
-    D_8010DDDC_inst = func_80107A24_inst;
+    D_8010DDDC_inst = (void *)func_80107A24_inst;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107A24_inst);
+extern s32 D_8010D508_inst;
+extern f32 D_8010D50C_inst;
+void func_80107E18_inst(void);
+
+void func_80107A24_inst(omObjData *obj) {
+    f32 end;
+    f32 angle;
+    s32 i;
+
+    end = D_800CCF58_main[HmfModelData[obj->model[3]].unk02].unk02 - 25.0f;
+    angle = D_8010D508_inst / end * D_8010D414_inst;
+    HmfModelData[obj->model[1]].rot.x = angle - 90.0f;
+    HmfModelData[obj->model[2]].rot.x = angle;
+    D_8010D50C_inst = 0.15f / end * D_8010D508_inst;
+    for (i = 0; i < 3; i++) {
+        Hu3DModelScaleSet(obj->model[i + 1], D_8010D50C_inst + 0.45f, D_8010D50C_inst + 0.45f, D_8010D50C_inst + 0.45f);
+    }
+    D_8010D508_inst++;
+    if (D_8010D508_inst == end) {
+        D_8010DDDC_inst = func_80107E18_inst;
+        D_8010D50C_inst = 0.0f;
+        D_8010D508_inst = 0;
+    }
+}
 
 void func_80107BE4_inst(void) {
     D_8010DDDC_inst = func_80107BF8_inst;
