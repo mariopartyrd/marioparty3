@@ -919,7 +919,30 @@ u32 func_80111C30_opening(u32 arg0) {
     return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111C88_opening);
+s32 func_80111C88_opening(s16 model, f32 x, f32 y, f32 z) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    OpSwirlWork *work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    OpSwirlParticle *particle = work->particles;
+    f32 angle;
+    s16 i;
+
+    work->center.x = x;
+    work->center.y = y;
+    work->center.z = z;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        if (particle->riseAngle >= 180.0f) {
+            particle->angle = func_80111C30_opening(360);
+            particle->radius = work->maxRadius / 10.0f;
+            angle = (f32)func_80111C30_opening(150) - 75.0f;
+            particle->yScale = sindf(angle);
+            particle->xzScale = cosdf(angle);
+            particle->height = 0.0f;
+            particle->riseAngle = 0.0f;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111DDC_opening);
 
