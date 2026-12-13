@@ -28,6 +28,13 @@ void func_8010B38C_hyper_hydrants(void);
 
 void func_8004AE00_main(s16, s16);
 
+typedef struct HhSpray18 {
+    char pad0[3];
+    s8 state;
+    char pad4[0x10];
+    f32 angle;
+} HhSpray18;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801059A0_hyper_hydrants);
 
 void func_80105CB4_hyper_hydrants(MinigameSetupInfo *info) {
@@ -85,7 +92,23 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", D_8010B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801091B0_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80109484_hyper_hydrants);
+void func_80109484_hyper_hydrants(omObjData *obj) {
+    HhSpray18 *work = obj->data;
+
+    if (work->state == 1) {
+        if (work->angle < 1080.0f) {
+            obj->trans.y = sindf(work->angle) * 50.0f + 0.0f;
+            work->angle += 45.0f;
+            if ((s32)work->angle == (s32)work->angle / 180 * 180) {
+                work->angle += 180.0f;
+            }
+        } else {
+            obj->trans.y = 0.0f;
+            work->angle = 0.0f;
+            work->state = 2;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80109588_hyper_hydrants);
 
