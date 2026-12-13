@@ -12,7 +12,7 @@ extern Vec D_80114BC4_opening;
 extern RectF D_80114BD0_opening;
 typedef struct {
     /* 0x00 */ omObjData *obj;
-    /* 0x04 */ s32 unk04;
+    /* 0x04 */ f32 unk04;
     /* 0x08 */ s32 unk08;
     /* 0x0C */ s32 unk0C;
     /* 0x10 */ s32 unk10;
@@ -776,11 +776,36 @@ void func_80110B90_opening(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110B9C_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110C04_opening);
+void MBCameraOffsetSet(s16 arg0, s16 arg1);
+
+void func_80110C04_opening(omObjData *obj) {
+    f32 shake;
+    f32 offset;
+    Vec at;
+
+    D_80117338_opening.unk10 = ~D_80117338_opening.unk10;
+    if (D_80117338_opening.unk10 != 0) {
+        shake = rand8();
+    } else {
+        shake = -(f32)rand8();
+    }
+    shake *= 0.003921569f;
+    shake *= (1.0f - D_80117338_opening.unk08 * 0.125f) * 0.8f + 0.2f;
+    offset = shake * D_80117338_opening.unk04;
+    HuVecCopy3F(&at, &D_80114BC4_opening);
+    at.y = offset + offset + at.y;
+    CameraViewportSet(0, &D_80114BB8_opening, &at);
+    MBCameraOffsetSet(0, -offset);
+    if (++D_80117338_opening.unk08 > D_80117338_opening.unk0C) {
+        CameraViewportSet(0, &D_80114BB8_opening, &D_80114BC4_opening);
+        MBCameraOffsetSet(0, 0);
+        func_80110B9C_opening();
+    }
+}
 
 void func_80110C04_opening(omObjData *obj);
 
-void func_80110D8C_opening(s32 arg0, s32 arg1) {
+void func_80110D8C_opening(s32 arg0, f32 arg1) {
     D_80117338_opening.unk08 = 0;
     D_80117338_opening.unk0C = arg0;
     D_80117338_opening.unk04 = arg1;
