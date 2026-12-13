@@ -1,4 +1,6 @@
 #include "common.h"
+extern s16 D_80115C9C_mstory3[];
+extern s16 D_80115CA2_mstory3[];
 
 extern Vec D_801154A8_mstory3[];
 extern s16 D_80115D96_mstory3;
@@ -2158,7 +2160,26 @@ void func_80114CD8_mstory3(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80114EF8_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80114FA4_mstory3);
+void func_80114FA4_mstory3(omObjData *obj) {
+    s16 i;
+    f32 a;
+
+    for (i = 2; i < 5; i++) {
+        if (D_80115C9C_mstory3[i] == 0) {
+            if ((u8)(rand8() % 7) == 0) {
+                a = (u8)(rand8() % 200) - 10.0f;
+                Hu3DModelPosSet(obj->model[i], cosdf(a) * 175.0f, sindf(a) * 175.0f, 500.0f);
+                func_8001C5B4_main(obj->model[i], obj->motion[1]);
+                D_80115C9C_mstory3[i] = 1;
+                D_80115CA2_mstory3[i] = 10;
+            }
+        } else {
+            if (--D_80115CA2_mstory3[i] <= 0) {
+                D_80115C9C_mstory3[i] = 0;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8011517C_mstory3);
 
