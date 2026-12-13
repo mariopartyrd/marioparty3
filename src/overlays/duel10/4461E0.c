@@ -184,6 +184,10 @@ extern s32 D_80114AA0_duel10;
 extern s32 D_80114AB0_duel10;
 void func_8011450C_duel10(void);
 
+Process *MBDCameraZoomMotStart(f32);
+void func_800DC07C_name_81(s8, s16);
+Process *func_800DC324_name_81(s8);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -498,7 +502,21 @@ void func_8010E338_duel10(void) {
     HuPrcChildWait();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E37C_duel10);
+void func_8010E37C_duel10(s16 arg0) {
+    Process *self;
+    Process *child;
+    func_800DC07C_name_81(GwSystem.current_player_index, arg0);
+    self = HuPrcCurrentGet();
+    if (1) {
+        HuPrcChildLink(self, MBDCameraZoomMotStart(1.7f));
+        do {
+        } while (0);
+        child = func_800DC324_name_81(GwSystem.current_player_index);
+        HuPrcChildWait();
+        HuPrcChildLink(self, child);
+    }
+    HuPrcChildWait();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E408_duel10);
 
