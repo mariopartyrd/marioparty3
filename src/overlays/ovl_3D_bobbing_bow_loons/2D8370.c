@@ -93,6 +93,17 @@ extern omObjData *D_80109B64_bobbing_bow_loons;
 void func_80017358_main(s16, s32, s16, s32);
 extern s32 D_80109788_bobbing_bow_loons[];
 
+typedef struct BbHookWork {
+    u32 flags;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 rot;
+} BbHookWork;
+void *HuMemAllocTag(s32 size, s16 tag);
+void func_8001EF6C_main(s16, s16, char *);
+void func_8010817C_bobbing_bow_loons(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -319,7 +330,25 @@ void func_80107F94_bobbing_bow_loons(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801099A8_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_8010805C_bobbing_bow_loons);
+void func_8010805C_bobbing_bow_loons(void) {
+    omObjData *obj;
+    BbHookWork *work;
+    BobbingBowLoonsPlayerWork *player;
+
+    obj = D_80109B30_bobbing_bow_loons = omAddObj(0xFF, 1, 0, -1, func_8010817C_bobbing_bow_loons);
+    obj->data = work = HuMemAllocTag(sizeof(BbHookWork), 0x7918);
+    player = D_80109B1C_bobbing_bow_loons->data;
+    obj->model[0] = func_8000B108_main(0x5E0005, 0x699);
+    work->flags = 0;
+    work->x = 0.0f;
+    work->y = 50.0f;
+    work->z = player->pos.z;
+    work->rot = 270.0f;
+    omSetTra(obj, work->x, work->y, work->z);
+    omSetRot(obj, 0.0f, 0.0f, work->rot);
+    func_8001EF6C_main(obj->model[0], D_80109B1C_bobbing_bow_loons->model[0], "item_hook");
+    func_8001C258_main(obj->model[0], 0x4000, 0x4000);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_8010817C_bobbing_bow_loons);
 
