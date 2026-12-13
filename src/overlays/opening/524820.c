@@ -912,7 +912,18 @@ void func_80112C8C_opening(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112D30_opening);
+void func_80112D30_opening(s32 index, s32 model, s32 time, s32 maxTime) {
+    opDemoObjCreate(index, (void (*)(void))func_80112C8C_opening);
+    D_80117388_opening[index].u.model = model;
+    D_80117388_opening[index].time = time;
+    D_80117388_opening[index].maxTime = maxTime;
+    func_80106DD0_opening(model, 3);
+    if (time > 0) {
+        opMotionTimeSet(model, time);
+    } else {
+        opMotionTimeSet(model, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoOutEffMain);
 
