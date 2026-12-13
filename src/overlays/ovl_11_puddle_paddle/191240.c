@@ -1504,7 +1504,60 @@ f32 func_801101E0_puddle_paddle(PuddlePlane *plane, Vec *pos) {
     return (x * n.x + y * n.y + z * n.z - plane->dist) / len;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110284_puddle_paddle);
+typedef struct PuddlePoly {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ char unk04[0x8C];
+    /* 0x90 */ Vec pts[4];
+    /* 0xC0 */ s16 count;
+    /* 0xC4 */ f32 height;
+} PuddlePoly;
+
+f32 func_801104C8_puddle_paddle(Object *obj, Vec *a, Vec *b);
+
+s32 func_80110284_puddle_paddle(PuddlePoly *p, Object *m) {
+    f32 side;
+    f32 d;
+    s16 i;
+    s16 next;
+
+    if (!(p->flags & 2) && m->coords.y > p->height) {
+        return 0;
+    }
+    side = func_801104C8_puddle_paddle(m, &p->pts[0], &p->pts[1]);
+    if (side == 0.0f) {
+        return 0;
+    }
+    if (side > 0.0f) {
+        for (i = 1; i < p->count; i++) {
+            next = i + 1;
+            if (next == p->count) {
+                next = 0;
+            }
+            d = func_801104C8_puddle_paddle(m, &p->pts[i], &p->pts[next]);
+            if (d == 0.0f) {
+                return 1;
+            }
+            if (d < 0.0f) {
+                return 0;
+            }
+        }
+    } else {
+        for (i = 1; i < p->count; i++) {
+            next = i + 1;
+            if (next == p->count) {
+                next = 0;
+            }
+            d = func_801104C8_puddle_paddle(m, &p->pts[i], &p->pts[next]);
+            if (d == 0.0f) {
+                return 1;
+            }
+            if (d > 0.0f) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 f32 func_801104C8_puddle_paddle(Object *obj, Vec *a, Vec *b) {
     Vec origin;
