@@ -233,7 +233,7 @@ extern ModeselEntryC D_80110CF0_modesel[21];
 
 void func_8010A674_modesel(omObjData *);
 extern Vec D_80110CB0_modesel;
-extern s32 D_80110CD4_modesel;
+extern f32 D_80110CD4_modesel;
 
 void func_8010ADC8_modesel(omObjData *);
 extern Vec D_80110CD8_modesel;
@@ -1818,7 +1818,48 @@ void func_8010A62C_modesel(s32 arg0) {
     obj->work[1] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010A674_modesel);
+f32 func_8010EC74_modesel(f32, f32);
+
+void func_8010A674_modesel(omObjData *obj) {
+    Vec cur;
+    Vec base;
+    Vec pos;
+    Vec target;
+    Vec up;
+    f32 px;
+    f32 py;
+    f32 pz;
+    s32 idx;
+    s32 t;
+    f32 s;
+    f32 d;
+    f32 rot;
+
+    idx = obj->work[0];
+    t = obj->work[1];
+    d = t;
+    s = sindf(d * 1.4117647f);
+    HuVecCopy3F(&base, &D_80110CB0_modesel);
+    HuVecCopyXYZ(&cur, base.x, s * 5.0f * 5.0f + base.y, base.z);
+    func_8010653C_modesel(idx, cur.x, cur.y, cur.z);
+    t++;
+    func_801089DC_modesel(&pos, &target, &up);
+    func_80106618_modesel(10, &px, &py, &pz);
+    rot = D_80110CD4_modesel;
+    d = func_8010EC74_modesel(pos.x - px, pos.z - pz);
+    d -= rot;
+    if (d < -2.0f) {
+        rot -= 2.0f;
+    }
+    rot = (rot < 0.0f) ? rot + 360.0f : rot;
+    if (d > 2.0f) {
+        rot += 2.0f;
+    }
+    rot = (rot > 360.0f) ? rot - 360.0f : rot;
+    D_80110CD4_modesel = rot;
+    func_801064D4_modesel(10, 0.0f, rot, 0.0f);
+    obj->work[1] = t;
+}
 
 void func_8010A84C_modesel(omObjData *obj) {
     Vec cur;
