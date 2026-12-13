@@ -936,7 +936,64 @@ void func_8010AF78_mgmode(Gfx **gfx) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010AFEC_mgmode);
+#define MG_ROT_X(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) + (vy) * ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) + (vz) * ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)))
+#define MG_ROT_Y(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (y) * (1.0f - cosdf(a)) + (z) * sindf(a)) + (vy) * ((y) * (y) + (1.0f - (y) * (y)) * cosdf(a)) + (vz) * ((y) * (z) * (1.0f - cosdf(a)) - (x) * sindf(a)))
+#define MG_ROT_Z(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (z) * (1.0f - cosdf(a)) - (y) * sindf(a)) + (vy) * ((y) * (z) * (1.0f - cosdf(a)) + (x) * sindf(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * cosdf(a)))
+
+extern f32 D_8011B6A4_mgmode;
+extern f32 D_8011B804_mgmode;
+extern f32 D_8011B888_mgmode;
+
+void func_8010AFEC_mgmode(void) {
+    Vec pos;
+    Vec at;
+    Vec up;
+    f32 rx;
+    f32 ry;
+    f32 rz;
+    f32 ux;
+    f32 uy;
+    f32 uz;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+
+    while (TRUE) {
+        rx = CRot.x;
+        ry = CRot.y;
+        rz = CRot.z;
+        pos.x = sindf(ry) * cosdf(rx) * CZoom + Center.x;
+        pos.y = -sindf(rx) * CZoom + Center.y;
+        pos.z = cosdf(ry) * cosdf(rx) * CZoom + Center.z;
+        at.x = Center.x;
+        at.y = Center.y;
+        at.z = Center.z;
+        ux = sindf(ry) * sindf(rx);
+        uy = cosdf(rx);
+        uz = cosdf(ry) * sindf(rx);
+        dx = at.x - pos.x;
+        dy = at.y - pos.y;
+        dz = at.z - pos.z;
+        len = HuSqrtf(dx * dx + dy * dy + dz * dz);
+        dx /= len;
+        dy /= len;
+        dz /= len;
+        up.x = MG_ROT_X(dx, dy, dz, rz, ux, uy, uz);
+        up.y = MG_ROT_Y(dx, dy, dz, rz, ux, uy, uz);
+        up.z = MG_ROT_Z(dx, dy, dz, rz, ux, uy, uz);
+        Hu3DCamSetPerspective(0, D_8011B6A4_mgmode, D_8011B804_mgmode, D_8011B888_mgmode);
+        Hu3DCamSetPositionOrientation(0, &pos, &at, &up);
+        Hu3DCamUpdateMtx(0);
+        Hu3DCamSetPerspective(1, D_8011B6A4_mgmode, D_8011B804_mgmode, D_8011B888_mgmode);
+        Hu3DCamSetPositionOrientation(1, &pos, &at, &up);
+        Hu3DCamUpdateMtx(1);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010B574_mgmode);
 
