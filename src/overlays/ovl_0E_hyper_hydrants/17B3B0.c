@@ -93,7 +93,16 @@ void func_80105EB0_hyper_hydrants(s32 arg0) {
     Hu3DCamUpdateMtx(cam);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80105FC8_hyper_hydrants);
+void func_80105FC8_hyper_hydrants(void) {
+    func_8000B5F0_main(2);
+    func_8000B710_main(2);
+    ScissorSet(0, 0.0f, 0.0f, 160.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 320.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 35.883f, 80.0f, 8000.0f);
+    ScissorSet(1, 160.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 960.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(1, 35.883f, 80.0f, 8000.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801060F8_hyper_hydrants);
 
