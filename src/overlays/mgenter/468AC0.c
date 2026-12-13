@@ -28,7 +28,75 @@ void func_80105C60_mgenter(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80105CD8_mgenter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_80106294_mgenter);
+extern s16 D_80109B24_mgenter;
+extern s16 D_80109B2A_mgenter;
+extern s16 D_800A11E6_main;
+extern u16 D_800A6D46_main[][10];
+extern s16 D_80109B74_mgenter;
+extern s16 D_80109B76_mgenter;
+extern s16 D_80109B7C_mgenter;
+extern s16 D_80109B98_mgenter;
+void func_80106568_mgenter(void);
+u16 func_801095F4_mgenter(void);
+void func_801096EC_mgenter(s32);
+void func_801087C0_mgenter(void);
+s16 func_800341C0_main(s32);
+
+void func_80106294_mgenter(void) {
+    s16 size[2];
+    u16 spr;
+    s16 win;
+    s16 i;
+    s16 btn;
+
+    D_800A11E6_main = -1;
+    omAddPrcObj(func_80106568_mgenter, 0x3F00, 0x800, 0);
+    spr = func_801095F4_mgenter();
+    func_801096EC_mgenter(D_800A6D46_main[D_80109B2A_mgenter][0] & 0x7FF);
+    func_8000BBD4_main(spr, 0, -100);
+    while (WipeStatGet()) {
+        HuPrcVSleep();
+    }
+    D_80109B24_mgenter = 0;
+    for (i = 0; i < 11; i++) {
+        func_8000BBD4_main(spr, sindf(i * 9.0f) * 240.0f - 80.0f, 115);
+        HuPrcVSleep();
+    }
+    func_80060394_main(1, size, 0x4607);
+    win = func_80061188_main(-1, (320 - size[0]) / 2, 180, size[0], size[1], 0);
+    func_8005BDFC_main(win, 0);
+    func_80061388_main(win);
+    func_8005B43C_main(win, 0x4607, -1, -1);
+    while (func_8005E0C0_main(win) != 0) {
+        HuPrcVSleep();
+    }
+    while (1) {
+        btn = D_800D5558_main[D_80109B74_mgenter];
+        if (btn & 0x8000) {
+            HuAudFXPlay(2);
+            break;
+        }
+        if (btn & 0x4000) {
+            HuAudFXPlay(4);
+            D_80109B7C_mgenter = 0;
+            D_80109AA4_mgenter = 1;
+            D_80109AA6_mgenter = 1;
+            while (1) {
+                HuPrcVSleep();
+            }
+        }
+        HuPrcVSleep();
+    }
+    func_801087C0_mgenter();
+    func_8005F364_main(win);
+    D_80109B7C_mgenter = 2;
+    D_80109B76_mgenter = func_800341C0_main(GwSystem.minigame_index);
+    D_80109B98_mgenter = 0;
+    D_80109AA4_mgenter = 1;
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 typedef struct MgEnterMes {
     /* 0x00 */ char unk00[8];
@@ -37,8 +105,6 @@ typedef struct MgEnterMes {
     /* 0x20 */ s16 group[0x2A];
 } MgEnterMes; // sizeof 0x74
 
-extern s16 D_80109B24_mgenter;
-extern s16 D_80109B2A_mgenter;
 extern s16 D_80109B2E_mgenter;
 void func_80106710_mgenter(u8 *str);
 
@@ -341,8 +407,6 @@ void func_80108590_mgenter(void) {
         }
     }
 }
-
-extern s16 D_80109B2A_mgenter;
 
 void func_801087C0_mgenter(void) {
     s16 type = D_800A6D44_main[D_80109B2A_mgenter].minigameType;
