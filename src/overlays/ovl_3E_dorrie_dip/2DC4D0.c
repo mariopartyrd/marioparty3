@@ -325,7 +325,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010930C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109520_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801095FC_dorrie_dip);
+void func_801095FC_dorrie_dip(omObjData *obj) {
+    s32 *flags = obj->data;
+    s32 i;
+
+    for (i = 0; i < 9; i++) {
+        if (flags[i] & 1) {
+            if (D_800CCF58_main[HmfModelData[obj->model[i]].unk02].unk02 <= HmfModelData[obj->model[i]].unk40) {
+                func_8001C258_main(obj->model[i], 4, 4);
+                flags[i] &= ~1;
+            }
+        }
+    }
+}
 
 void func_801096F0_dorrie_dip(void) {
     omAddPrcObj(func_80109738_dorrie_dip, 80, 0, 0);
