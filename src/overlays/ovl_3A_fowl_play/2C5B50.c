@@ -521,7 +521,65 @@ void func_80109424_fowl_play(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801094A4_fowl_play);
+extern s16 D_8010F238_fowl_play;
+s16 func_8000B0D4_main(s32, s32);
+s16 func_8010C1F4_fowl_play(s16 index, s32 flags);
+void func_8010D148_fowl_play(s16 id, s32 value);
+void func_8010CFDC_fowl_play(s16 id, f32 x, f32 y, f32 z);
+void func_8010CE44_fowl_play(s16 id, f32 value);
+void func_80109844_fowl_play(omObjData *obj);
+
+void func_801094A4_fowl_play(omObjData *obj) {
+    func_800E1BA8_minigame_ObjData *data;
+    FowlWork *w;
+    FowlTrail *e;
+    s32 id;
+    s32 i;
+
+    data = obj->data = HuMemAllocTag(0x15C, 0x7918);
+    memset(data, 0, 0x15C);
+    data->unkE8 = HuMemAllocTag(obj->mtncnt * 0xC, 0x7918);
+    memset(data->unkE8, 0, obj->mtncnt * 0xC);
+    data->unk52 = 0;
+    data->unkD0 = 0xFFFF;
+    w = HuMemAllocTag(0x2B8, 0x7918);
+    data->unk158 = w;
+    memset(w, 0, 0x2B8);
+    w->state = 0;
+    w->unk1 = 0;
+    w->vx = w->unk28 = w->vz = 0.0f;
+    w->angle = w->target = (f32)(s32)(func_8010A9A0_fowl_play() - 0x8000) * (1.0 / 32768) * 180.0;
+    w->unkC = 20.0f;
+    w->unk4 = w->unk6 = 0;
+    w->unk2 = 0;
+    obj->model[0] = func_8000B108_main(0x5B0006, 0x2D9);
+    obj->model[1] = func_8000B0D4_main(9, 0x2D9);
+    D_8010F238_fowl_play = func_8010B2C4_fowl_play(0xB);
+    for (i = 0; i < 8; i++) {
+        w->ids[i] = id = func_8010C1F4_fowl_play(D_8010F238_fowl_play, 0x20009000);
+        func_8010D148_fowl_play(id, 2);
+        func_8010D2A4_fowl_play(id, -1, -0x3A, 0x69, 0xE0);
+        func_8010CFDC_fowl_play(id, 1.2f, 1.2f, 1.2f);
+        func_8010CE44_fowl_play(id, 0.5f);
+    }
+    Hu3DModelScaleSet(obj->model[1], 0.75f, 0.75f, 0.75f);
+    func_800E5A00_minigame(obj, 0, 0x5B0007, 1, 0);
+    func_800E5A00_minigame(obj, 1, 0x5B0008, 1, 0);
+    func_800E5A00_minigame(obj, 2, 0x5B0009, 1, 0);
+    func_800E5690_minigame(obj, 0);
+    obj->func = func_80109844_fowl_play;
+    obj->trans.x = (f32)(s32)(func_8010A9A0_fowl_play() - 0x8000) * (1.0 / 32768) * 40.0;
+    obj->trans.z = (f32)(s32)(func_8010A9A0_fowl_play() - 0x8000) * (1.0 / 32768) * 40.0;
+    for (i = 0; i < 32; i++) {
+        w->trail[i].id = func_8010C1F4_fowl_play(D_8010F234_fowl_play, 0x10009000);
+        func_8010D148_fowl_play(w->trail[i].id, 0);
+        func_8010CFDC_fowl_play(w->trail[i].id, 2.0f, 2.0f, 2.0f);
+        w->trail[i].timer = 0;
+        w->trail[i].x = w->trail[i].y = w->trail[i].z = 0.0f;
+        w->trail[i].rot = 0.0f;
+    }
+    D_8010F2A0_fowl_play++;
+}
 
 void func_80109844_fowl_play(omObjData *obj) {
     Vec v;
