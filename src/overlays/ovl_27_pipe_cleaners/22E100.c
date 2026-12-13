@@ -126,6 +126,8 @@ typedef struct PipeCleanersPipe {
     f32 z;
 } PipeCleanersPipe;
 
+extern s32 D_8010A034_pipe_cleaners;
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -420,7 +422,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801092
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801093A4_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801096C0_pipe_cleaners);
+void func_801096C0_pipe_cleaners(void) {
+    u32 i;
+
+    if (D_8010A034_pipe_cleaners == 0) {
+        D_8010A034_pipe_cleaners = 1;
+        for (i = 0; i < 4; i++) {
+            CZoomM[i] = 1500.0f;
+            CRotM[i].x = 357.631f;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = 160.0f;
+            CenterM[i].z = -30.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80109784_pipe_cleaners);
 
