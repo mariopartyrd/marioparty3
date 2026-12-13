@@ -142,6 +142,8 @@ void MBDBackKill(void);
 void MBDBackClose(void);
 void func_80050064_main(s32);
 
+extern s32 D_80112008_mstory4[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -807,7 +809,20 @@ void func_8010EDA0_mstory4(void) {
     HuSprKill(D_80112352_mstory4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010EE3C_mstory4);
+void func_8010EE3C_mstory4(void) {
+    u16 *esprite;
+    s16 sprite;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        sprite = func_8000B838_main(D_80112008_mstory4[i]);
+        D_80112358_mstory4[i] = sprite;
+        *(esprite = &D_80112368_mstory4[i]) = InitEspriteSlot(sprite, 0, 0);
+        func_8000BBD4_main(*esprite, 160, 120);
+        func_8000BC48_main(*esprite, 0x4000);
+        func_8000BB94_main(*esprite);
+    }
+}
 
 void func_8010EF00_mstory4(s32 arg0) {
     func_8000BB54_main(D_80112368_mstory4[arg0]);
