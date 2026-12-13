@@ -381,7 +381,101 @@ void func_80106BD0_mgenter(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_801079B4_mgenter);
+extern s16 D_800CB890_main[];
+
+void func_801079B4_mgenter(void) {
+    s16 size[2];
+    u8 buf[16];
+    u16 spr;
+    s16 win1;
+    s16 win2;
+    s16 num;
+    s16 d;
+    s16 i;
+    u16 btn;
+    s32 wrap;
+
+    D_800A11E6_main = -1;
+    omAddPrcObj(func_80106568_mgenter, 0x3F00, 0x800, 0);
+    spr = func_801095F4_mgenter();
+    func_801096EC_mgenter(D_800A6D46_main[D_80109B2A_mgenter][0] & 0x7FF);
+    func_8000BBD4_main(spr, 0, -100);
+    while (WipeStatGet()) {
+        HuPrcVSleep();
+    }
+    D_80109B24_mgenter = 0;
+    for (i = 0; i < 11; i++) {
+        func_8000BBD4_main(spr, sindf(i * 9.0f) * 240.0f - 80.0f, 100);
+        HuPrcVSleep();
+    }
+    func_80060394_main(1, size, 0x4601);
+    win1 = func_80061188_main(-1, (320 - size[0]) / 2, 180, size[0], size[1], 0);
+    for (i = 0; i < 4; i++) {
+        buf[i] = 0xA0;
+    }
+    buf[i] = 0;
+    func_8006022C_main((u32)buf, 0);
+    func_80060394_main(1, size, 0x4602);
+    win2 = func_80061188_main(-1, (320 - size[0]) / 2, 155, size[0], size[1], 0);
+    func_8005BDFC_main(win1, 0);
+    func_80061388_main(win1);
+    func_8005B43C_main(win1, 0x4601, -1, -1);
+    num = 100;
+    func_80107E5C_mgenter(win2, 100, buf);
+    func_8005B43C_main(win2, 0x4602, -1, -1);
+    while (func_8005E0C0_main(win2)) {
+        HuPrcVSleep();
+    }
+    func_80061388_main(win2);
+    while (TRUE) {
+        btn = D_800D0590_main[D_80109B74_mgenter];
+        if (btn & 0x800) {
+            d = 100;
+        } else {
+            d = (btn & 0x400) ? -100 : 0;
+        }
+        wrap = num == 1000;
+        if (wrap && d > 0) {
+            num = 100;
+        } else if (num + d >= 1000) {
+            num = 1000;
+        } else if (num + d < 100) {
+            num = 1000;
+        } else {
+            num += d;
+        }
+        if (d != 0) {
+            func_80107E5C_mgenter(win2, num, buf);
+            func_8005B43C_main(win2, 0x4602, -1, -1);
+        }
+        btn = D_800D5558_main[D_80109B74_mgenter];
+        if ((s16)D_800D5558_main[D_80109B74_mgenter] & 0x8000) {
+            HuAudFXPlay(2);
+            D_800CB890_main[2] = num;
+            break;
+        }
+        if (btn & 0x4000) {
+            HuAudFXPlay(4);
+            D_80109B7C_mgenter = 0;
+            D_80109AA4_mgenter = 1;
+            D_80109AA6_mgenter = 1;
+            while (TRUE) {
+                HuPrcVSleep();
+            }
+        }
+        HuPrcVSleep();
+    }
+    func_801087C0_mgenter();
+    func_8005F364_main(win1);
+    func_8005F364_main(win2);
+    D_80109B7C_mgenter = 2;
+    D_80109B76_mgenter = func_800341C0_main(GwSystem.minigame_index);
+    D_80109B98_mgenter = 0;
+    D_80109AA4_mgenter = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80107E5C_mgenter(s16 win, s16 num, u8 *buf) {
     s16 i;
