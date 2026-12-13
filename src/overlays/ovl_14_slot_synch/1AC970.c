@@ -149,7 +149,87 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801060A4_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010614C_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106560_slot_synch);
+typedef struct SlotPlayerWork {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ s16 player;
+    /* 0x1E */ s16 pad;
+    /* 0x20 */ s16 chr;
+    /* 0x22 */ s16 com;
+    /* 0x24 */ s16 dif;
+    /* 0x26 */ s16 unk26;
+    /* 0x28 */ s16 unk28;
+    /* 0x2A */ s16 unk2A;
+    /* 0x2C */ s16 unk2C;
+} SlotPlayerWork;
+
+u32 func_8010C428_slot_synch(omObjData *);
+void func_800E149C_minigame(omObjData *, s32, s32);
+void func_80106E8C_slot_synch(omObjData *);
+extern s32 D_800A178C_main[][6];
+extern s32 D_8010D8EC_slot_synch[];
+extern s32 D_8010D90C_slot_synch[];
+
+void func_80106560_slot_synch(omObjData *obj) {
+    SlotPlayerWork *work;
+    func_800E1BA8_minigame_ObjData *data;
+    s32 *p;
+    s32 *q;
+    s32 r;
+    s16 chr;
+    s16 player;
+    s32 m0;
+    s32 m2;
+
+    work = (SlotPlayerWork *)func_8010C428_slot_synch(obj);
+    player = work->player;
+    chr = GwPlayer[player].chr;
+    work->chr = chr;
+    work->pad = GwPlayer[player].pad;
+    work->com = GwPlayer[player].stat & 1;
+    work->dif = GwPlayer[player].cpu_difficulty;
+    work->unk26 = 0;
+    work->unk28 = 0;
+    work->unk2A = 0;
+    work->unk2C = -1;
+    m0 = D_800A178C_main[chr][0];
+    m2 = D_800A178C_main[chr][2];
+    func_800E1BA8_minigame(obj, m0, m2, player, 0x2A9, 0x299);
+    data = obj->data;
+    data->unk50 &= ~1;
+    *(s32 *)data->unkEC = 0;
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5A00_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0);
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, 0x33), 1, 0x3C);
+    func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(chr, 0x3A), 1, 0x3C);
+    if (chr != 5) {
+        r = rand8() & 1;
+        q = D_8010D90C_slot_synch;
+        p = &q[r];
+        func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, (s16)*p), 1, 0x78);
+        work->unk18 = D_8010D8EC_slot_synch[chr] | *p;
+    } else {
+        func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, (s16)D_8010D90C_slot_synch[1]), 1, 0x78);
+        work->unk18 = D_8010D8EC_slot_synch[chr] | D_8010D90C_slot_synch[1];
+    }
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, (s16)D_8010D90C_slot_synch[2]), 1, 0x78);
+    func_800E5690_minigame(obj, 0);
+    func_800E149C_minigame(obj, 0, 2);
+    work->unk04 = -1;
+    work->unk0A = 0;
+    work->unk08 = 0;
+    work->unk0C = work->unk10 = work->unk14 = 0.0f;
+    obj->func = func_80106E8C_slot_synch;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106878_slot_synch);
 
