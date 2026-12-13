@@ -108,6 +108,11 @@ extern s16 D_8010B2B6_coconut_conk;
 extern f32 D_8010B2B8_coconut_conk;
 extern f32 D_8010B2BC_coconut_conk;
 
+typedef struct CoconutAnim {
+    char pad0[4];
+    s16 state;
+} CoconutAnim;
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -279,7 +284,22 @@ void func_801066A4_coconut_conk(void) {
     D_8010B1F0_coconut_conk[5].obj = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801066E4_coconut_conk);
+void func_801066E4_coconut_conk(omObjData *obj) {
+    CoconutAnim *slot = (CoconutAnim *)&D_8010B508_coconut_conk[obj->work[0]];
+
+    switch (slot->state) {
+        case 0:
+            func_8001C6A8_main(obj->model[0], 0.0f);
+            func_8001C92C_main(obj->model[0], 0.0f);
+            break;
+        case 1:
+            func_8001C92C_main(obj->model[0], 1.0f);
+            if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 == HmfModelData[obj->model[0]].unk40) {
+                slot->state = 0;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801067E0_coconut_conk);
 
