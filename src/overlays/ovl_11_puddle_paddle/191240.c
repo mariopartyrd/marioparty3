@@ -188,7 +188,8 @@ typedef struct PuddleTeam64 {
     /* 0x26 */ s16 tensSprite;
     /* 0x28 */ s16 onesSprite;
     /* 0x2A */ s16 score;
-    /* 0x2C */ char unk2C[0x38];
+    /* 0x2C */ s16 leader;
+    /* 0x2E */ char unk2E[0x36];
 } PuddleTeam64; // sizeof 0x64
 
 typedef struct PuddlePlayer5C {
@@ -213,7 +214,7 @@ void func_801075B8_puddle_paddle(void);
 void func_801079D4_puddle_paddle();
 void func_80107638_puddle_paddle(void);
 void *func_8010B8B4_puddle_paddle(omObjData *obj, s8 id, s32 arg2, s32 arg3);
-s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, s8 arg4);
 
 void func_80105DBC_puddle_paddle(omObjData *obj) {
     PuddleTeam64 *team;
@@ -345,7 +346,7 @@ typedef struct PuddleVec2 {
 
 extern PuddleVec2 D_80111614_puddle_paddle;
 void *func_8010B8B4_puddle_paddle(omObjData *obj, s8 id, s32 arg2, s32 arg3);
-s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, s8 arg4);
 void func_8010A398_puddle_paddle(void);
 void func_80109BD4_puddle_paddle(void);
 void func_8010ABCC_puddle_paddle(void);
@@ -429,7 +430,7 @@ extern s16 D_8011122E_puddle_paddle;
 extern s16 D_80111230_puddle_paddle;
 void func_8010788C_puddle_paddle();
 void func_8010B574_puddle_paddle(void);
-s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, s8 arg4);
 
 void func_801079D4_puddle_paddle(PuddleObjRef *ref, PuddleTimerWork *work) {
     s32 stat;
@@ -710,7 +711,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010A3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010ABCC_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010B574_puddle_paddle);
+void func_801091F8_puddle_paddle();
+void func_8010981C_puddle_paddle();
+
+void func_8010B574_puddle_paddle(void) {
+    PuddleTeam64 *team = D_80111650_puddle_paddle;
+    s16 isCpu[2];
+    s16 level[2];
+    s16 i;
+    s16 j;
+    s16 player;
+
+    for (i = 0; i < 2; i++, team++) {
+        isCpu[0] = GwPlayer[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[0]].stat & 1;
+        isCpu[1] = GwPlayer[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[1]].stat & 1;
+        if (isCpu[0] && isCpu[1]) {
+            level[0] = GwPlayer[team->player[0]].cpu_difficulty;
+            level[1] = GwPlayer[team->player[1]].cpu_difficulty;
+            if (level[1] < level[0]) {
+                team->leader = team->player[0];
+            } else {
+                team->leader = team->player[1];
+            }
+            for (j = 0; j < 2; j++) {
+                player = team->player[j];
+                func_8010BA04_puddle_paddle(player + 3, 0, (s32) & ((PuddlePlayer5C *)D_80111654_puddle_paddle)[player], (s32)func_801091F8_puddle_paddle, 0);
+            }
+            func_8010BA04_puddle_paddle(7, 0, (s32) & ((PuddleTeam64 *)D_80111650_puddle_paddle)[i], (s32)func_8010981C_puddle_paddle, i);
+        } else if (isCpu[0] || isCpu[1]) {
+            if (isCpu[0]) {
+                team->leader = team->player[1];
+            } else {
+                team->leader = team->player[0];
+            }
+            for (j = 0; j < 2; j++) {
+                player = team->player[j];
+                if (player != team->leader) {
+                    func_8010BA04_puddle_paddle(player + 3, 0, (s32) & ((PuddlePlayer5C *)D_80111654_puddle_paddle)[player], (s32)func_801091F8_puddle_paddle, 0);
+                }
+            }
+        }
+    }
+}
 
 void func_8010B820_puddle_paddle(void) {
     D_80111664_puddle_paddle = HuMemAllocTag(20 * sizeof(PuddlePaddleSprite), 0x7918);
@@ -737,7 +779,7 @@ typedef struct PuddleBufEntry {
     /* 0x40 */ s32 unk40;
 } PuddleBufEntry; // sizeof 0x44
 
-s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
+s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, s8 arg4) {
     PuddlePaddleBuf *entry = &D_8011166C_puddle_paddle[id];
     PuddleBufEntry *buf = entry->buf;
     s16 count = entry->count;
