@@ -259,6 +259,8 @@ extern s32 D_80111708_pump_pump_away;
 
 void func_8010CBF0_pump_pump_away(void);
 
+void func_80109C30_pump_pump_away(omObjData *);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -600,7 +602,22 @@ void func_80109B80_pump_pump_away(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80109C30_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80109D74_pump_pump_away);
+void func_80109D74_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot *slot;
+
+    obj->model[0] = func_8000B108_main(0x2E0013, 0x289);
+    func_8001FA68_main(obj->model[0]);
+    func_8001F9E4_main(obj->model[0], 0xFF);
+    func_8001C258_main(obj->model[0], 4, 4);
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    obj->func = func_80109C30_pump_pump_away;
+    slot = &D_801117E0_pump_pump_away[obj->work[0]];
+    slot->unk_00 = 0;
+    slot->unk_04 = 0xFF;
+    *(f32 *)&slot->unk_08 = 0.0f;
+    slot->unk_0C = obj;
+}
 
 void func_80109E3C_pump_pump_away(void) {
     s32 i;
