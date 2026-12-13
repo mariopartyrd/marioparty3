@@ -212,11 +212,16 @@ s16 func_8010CAF0_msetup(s32 arg0, s32 arg1) {
 }
 
 typedef struct MsetupBCPart {
-    /* 0x00 */ char unk00[0x1C];
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ char unk0C[0xC];
+    /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C;
-    /* 0x20 */ char unk20[4];
+    /* 0x20 */ f32 unk20;
     /* 0x24 */ f32 unk24;
-    /* 0x28 */ char unk28[8];
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
 } MsetupBCPart; // sizeof 0x30
 
 typedef struct MsetupBC {
@@ -225,7 +230,11 @@ typedef struct MsetupBC {
     /* 0x0C */ f32 unk0C;
     /* 0x10 */ f32 unk10;
     /* 0x14 */ f32 unk14;
-    /* 0x18 */ char unk18[0x40];
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ char unk28[0x30];
     /* 0x58 */ MsetupBCPart *parts;
 } MsetupBC;
 
@@ -253,7 +262,39 @@ void func_8010CC70_msetup(s16 mdl, f32 a, f32 b, f32 c, f32 d) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/508D50", func_8010CD14_msetup);
+u32 func_80106208_msetup(u32);
+
+s32 func_8010CD14_msetup(s16 mdl, f32 x, f32 y, f32 z) {
+    HmfData *hmf;
+    MsetupBC *bc;
+    MsetupBCPart *p;
+    s16 i;
+    f32 ang;
+
+    hmf = HmfModelData[mdl].hmf;
+    bc = (MsetupBC *)HmfModelData[mdl].unkBC;
+    p = bc->parts;
+    bc->unk1C = x;
+    bc->unk20 = y;
+    bc->unk24 = z;
+    for (i = 0; i < hmf->unk1A; i++, p++) {
+        if (p->unk04 >= 180.0f) {
+            p->unk18 = func_80106208_msetup(360);
+            p->unk20 = bc->unk10 / 10.0f;
+            ang = func_80106208_msetup(150);
+            ang -= 75.0f;
+            if (ang < 0.0f) {
+                ang += 360.0f;
+            }
+            p->unk28 = sindf(ang);
+            p->unk2C = cosdf(ang);
+            p->unk08 = 0;
+            p->unk04 = 0.0f;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 typedef struct MsetupSwirlParticle {
     /* 0x00 */ char unk00[4];
