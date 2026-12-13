@@ -66,7 +66,32 @@ void func_80105D44_hyper_hydrants(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80105D68_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80105EB0_hyper_hydrants);
+void func_80105EB0_hyper_hydrants(s32 arg0) {
+    s8 cam = arg0;
+    Vec pos;
+    Vec target;
+    Vec up;
+
+    if (cam == 0) {
+        pos.x = -850.0f;
+    } else {
+        pos.x = 850.0f;
+    }
+    pos.y = 1046.895f;
+    pos.z = 570.285f;
+    if (cam == 0) {
+        target.x = -850.0f;
+    } else {
+        target.x = 850.0f;
+    }
+    target.y = 0.0f;
+    target.z = -375.0f;
+    up.x = 0.0f;
+    up.y = 1050.25f;
+    up.z = 566.575f;
+    Hu3DCamSetPositionOrientation(cam, &pos, &target, &up);
+    Hu3DCamUpdateMtx(cam);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80105FC8_hyper_hydrants);
 
