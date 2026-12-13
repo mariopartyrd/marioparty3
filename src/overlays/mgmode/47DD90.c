@@ -292,7 +292,53 @@ void func_801178E0_mgmode(Vec *center, Vec *rot, f32 zoom, Vec *pos, Vec *at, Ve
     up->z = MM_ROT_Z(dx, dy, dz, rz, ux, uy, uz);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80117DD0_mgmode);
+extern s16 D_8011B66C_mgmode;
+void func_801180A4_mgmode(void);
+
+void func_80117DD0_mgmode(void) {
+    s16 prev;
+    s16 i;
+    s16 x0;
+    s16 dx;
+    s16 y0;
+    s16 dy;
+    f32 s;
+
+    prev = -1;
+    D_8011B66E_mgmode = 0;
+    D_8011B66C_mgmode = InitEspriteSlot(func_8000B838_main(0x11000E), 0, 1);
+    func_8000BCC8_main(D_8011B66C_mgmode, 1);
+    func_8000BBD4_main(D_8011B66C_mgmode, 0xA0, 0x78);
+    func_8000BB94_main(D_8011B66C_mgmode);
+    D_8011B664_mgmode = 0xA0;
+    D_8011B666_mgmode = 0x78;
+    D_8011B668_mgmode = 10;
+    omAddPrcObj(func_801180A4_mgmode, 0x3F00, 0x800, 0);
+    while (TRUE) {
+        HuPrcVSleep();
+        if (D_8011B66E_mgmode != 0) {
+            if (prev != D_8011B66A_mgmode && D_8011B66A_mgmode != -1) {
+                if ((s16)D_8011B670_mgmode[D_8011B66A_mgmode].unk00 != (s16)D_8011B664_mgmode || (s16)D_8011B670_mgmode[D_8011B66A_mgmode].unk02 != (s16)D_8011B666_mgmode) {
+                    x0 = D_8011B664_mgmode;
+                    y0 = D_8011B666_mgmode;
+                    dx = D_8011B670_mgmode[D_8011B66A_mgmode].unk00 - D_8011B664_mgmode;
+                    dy = D_8011B670_mgmode[D_8011B66A_mgmode].unk02 - D_8011B666_mgmode;
+                    for (i = 1; i <= D_8011B668_mgmode; i++) {
+                        s = sindf(90.0f / D_8011B668_mgmode * i);
+                        D_8011B664_mgmode = (s16)(x0 + dx * s);
+                        D_8011B666_mgmode = (s16)(y0 + dy * s);
+                        func_8000BBD4_main(D_8011B66C_mgmode, D_8011B664_mgmode, D_8011B666_mgmode);
+                        HuPrcVSleep();
+                    }
+                }
+                prev = D_8011B66A_mgmode;
+            }
+        } else {
+            prev = D_8011B66A_mgmode;
+        }
+        func_8000BBD4_main(D_8011B66C_mgmode, D_8011B664_mgmode, D_8011B666_mgmode);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801180A4_mgmode);
 
