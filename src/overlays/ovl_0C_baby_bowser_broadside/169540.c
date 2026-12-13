@@ -130,6 +130,8 @@ typedef struct BroadsideEntry1C {
     /* 0x0E */ char unk0E[0xE];
 } BroadsideEntry1C;
 
+#define VECMagXZ(a) sqrtf(((a)->x * (a)->x) + ((a)->z * (a)->z))
+
 void func_80109ED0_baby_bowser_broadside(void) {
     D_80110018_baby_bowser_broadside = HuMemAllocTag(14 * sizeof(BabyBowserBroadsideSprite), 0x7918);
     memset(D_80110018_baby_bowser_broadside, 0, 14 * sizeof(BabyBowserBroadsideSprite));
@@ -901,7 +903,30 @@ void func_8010F250_baby_bowser_broadside(omObjData *object) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F3C4_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F5C8_baby_bowser_broadside);
+void func_8010F5C8_baby_bowser_broadside(Vec from, Vec to, f32 *out) {
+    Vec direction;
+    f32 fullRot = 360.0f;
+    f32 pitch;
+    f32 yaw;
+
+    direction.x = to.x - from.x;
+    direction.y = to.y - from.y;
+    direction.z = to.z - from.z;
+    pitch = atan2df(direction.y, VECMagXZ(&direction));
+    if (pitch < 0.0f) {
+        pitch += fullRot;
+    } else if (pitch >= fullRot) {
+        pitch -= fullRot;
+    }
+    *(out++) = pitch;
+    yaw = atan2df(direction.x, direction.z);
+    if (yaw < 0.0f) {
+        yaw += fullRot;
+    } else if (yaw >= fullRot) {
+        yaw -= fullRot;
+    }
+    *(out++) = yaw;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F6F8_baby_bowser_broadside);
 
