@@ -2042,7 +2042,27 @@ void func_80111E78_filesel(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111FFC_filesel);
+void func_80111FFC_filesel(s32 arg0) {
+    s8 n;
+
+    D_801142DC_filesel[arg0].summary[0].mode = 0;
+    D_801142DC_filesel[arg0].summary[0].board = 0;
+    D_801142DC_filesel[arg0].summary[0].length = 0;
+    D_801142DC_filesel[arg0].summary[0].turn = 0;
+    D_801142DC_filesel[arg0].summary[0].total = 99;
+    if (_CheckFlag(0x17) != 0) {
+        func_80050974_main();
+        D_801142DC_filesel[arg0].summary[0].unk_00[0] = 0;
+        D_801142DC_filesel[arg0].summary[0].unk_00[1] = 1;
+        D_801142DC_filesel[arg0].summary[0].unk_00[2] = 2;
+        D_801142DC_filesel[arg0].summary[0].unk_00[3] = 3;
+        D_801142DC_filesel[arg0].summary[0].mode = (((u8)GwSystem.playMode >> 1) ^ 1) & 1;
+        D_801142DC_filesel[arg0].summary[0].board = GwSystem.current_board_index;
+        D_801142DC_filesel[arg0].summary[0].length = (GwSystem.current_turn < 4) ? GwSystem.current_game_length : 3;
+        D_801142DC_filesel[arg0].summary[0].turn = ((n = GwSystem.current_turn) < 100) ? n : 99;
+        D_801142DC_filesel[arg0].summary[0].total = ((n = GwSystem.total_turns) < 100) ? n : 99;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80112184_filesel);
 
