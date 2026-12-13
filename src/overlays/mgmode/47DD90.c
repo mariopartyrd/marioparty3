@@ -437,7 +437,24 @@ void func_801188A4_mgmode(s16 arg0) {
     D_8011A3F8_mgmode[arg0] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801188BC_mgmode);
+extern s16 D_8011B698_mgmode[];
+void func_801189C4_mgmode(s16);
+
+void func_801188BC_mgmode(omObjData *obj) {
+    s16 id;
+    s16 i;
+
+    id = obj->work[0];
+    if (D_8011A3F8_mgmode[id] != 0) {
+        for (i = 0; i < 4; i++) {
+            func_8001C258_main(D_8011B678_mgmode[id][i], 4, 0);
+            if (((D_8011B698_mgmode[id] + i) & 3) == 0) {
+                func_801189C4_mgmode(D_8011B678_mgmode[id][i]);
+            }
+        }
+        D_8011B698_mgmode[id]++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801189C4_mgmode);
 
