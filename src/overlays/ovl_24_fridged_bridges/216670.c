@@ -61,6 +61,21 @@ typedef struct FridgeData {
 void func_8010BFD0_fridged_bridges(s32, u16, f32, f32, f32);
 extern s16 D_8010D19C_fridged_bridges;
 
+typedef struct FbIce {
+    char pad0[2];
+    s16 player;
+    char pad4[0x24];
+    u16 state;
+    char pad2A[0x1A];
+    f32 scale;
+} FbIce;
+typedef struct FbNode {
+    char pad0[0x40];
+    Vec scale;
+} FbNode;
+FbNode *func_8001D33C_main(s16, char *);
+extern char D_8010D2D8_fridged_bridges[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 void func_80105F00_fridged_bridges(omObjData *obj) {
@@ -125,7 +140,25 @@ void func_801075A4_fridged_bridges(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801075AC_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010775C_fridged_bridges);
+void func_8010775C_fridged_bridges(omObjData *obj) {
+    FbIce *work = obj->data;
+    FbNode *node;
+
+    if (work->state == 1) {
+        node = func_8001D33C_main(obj->model[0], D_8010D2D8_fridged_bridges);
+        work->scale -= 0.1f;
+        node->scale.x = work->scale;
+        node->scale.y = work->scale;
+        node->scale.z = work->scale;
+        if (!(work->scale <= 0.0f)) {
+            return;
+        }
+        func_8001C258_main(D_8010DA70_fridged_bridges->model[work->player * 5], 0x4004, 4);
+        func_80108648_fridged_bridges(obj);
+    }
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[6]].unk02, 0, 6, 0);
+    obj->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80107870_fridged_bridges);
 
