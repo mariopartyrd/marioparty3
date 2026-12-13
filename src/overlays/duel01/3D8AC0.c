@@ -148,6 +148,14 @@ extern f32 D_801194A4_duel01;
 
 extern f32 D_8011872C_duel01;
 
+SpaceData *MBDMasuGet(s16);
+typedef struct DuelCameraPoints {
+    Vec center;
+    Vec at;
+    Vec pos;
+} DuelCameraPoints;
+void func_800E27D4_name_81(s32, Vec *, Vec *, Vec *);
+
 void func_801059D0_duel01(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -1119,6 +1127,26 @@ void func_80118320_duel01(s8 *link, s8 *idx) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80118328_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80118414_duel01);
+void func_80118414_duel01(void) {
+    s8 link[2];
+    s8 player = GwSystem.current_player_index ^ 1;
+    GW_PLAYER *gwPlayer = MBDGetPlayerStruct(player);
+    SpaceData *spaceA;
+    DuelCameraPoints cam;
+
+    func_800E9F4C_name_81(0x1E, &link[0], &link[1]);
+    func_800ECD0C_name_81(player, link[0], link[1]);
+    gwPlayer->rev = 0;
+    gwPlayer->nnlink = -2;
+    gwPlayer->nnidx = -2;
+    spaceA = MBDMasuGet(0x1E);
+    HuVecAdd(&cam.center, &spaceA->coords, &MBDMasuGet(0x1D)->coords);
+    HuVecMulScalar(&cam.center, 0.5f, &cam.center);
+    HuVecCopy3F(&cam.at, &cam.center);
+    cam.at.x -= 12.0f;
+    HuVecCopy3F(&cam.pos, &cam.center);
+    cam.pos.x += 12.0f;
+    func_800E27D4_name_81(player, &cam.center, &cam.at, &cam.pos);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80118530_duel01);
