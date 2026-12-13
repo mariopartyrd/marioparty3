@@ -331,7 +331,9 @@ typedef struct MStory1Cast {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ void (*func)(void);
     /* 0x08 */ s32 flags;
-    /* 0x0C */ char unk0C[0xC];
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
 } MStory1Cast; // sizeof 0x18
 extern MStory1Cast D_80115B70_mstory1[];
 
@@ -1349,7 +1351,29 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/496990", D_80115840_mstory1);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/496990", D_80115854_mstory1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_801147D0_mstory1);
+void func_801147D0_mstory1(s32 idx, s32 se) {
+    if (D_80115B70_mstory1[idx].unk0C == 0) {
+        D_80115B70_mstory1[idx].unk0C = 1;
+        D_80115B70_mstory1[idx].unk10 = se;
+        switch (idx) {
+            case 0:
+                D_80115B70_mstory1[idx].unk14 = CharFXPlay(se, GwStory.unk1);
+                break;
+            case 2:
+                if (func_80106AFC_mstory1(5) == 0) {
+                    D_80115B70_mstory1[idx].unk14 = CharFXPlay(se, 5);
+                } else {
+                    D_80115B70_mstory1[idx].unk14 = CharFXPlay(se, 1);
+                }
+                break;
+            case 1:
+            case 3:
+            case 4:
+            case 5:
+                break;
+        }
+    }
+}
 
 typedef struct StorySound {
     /* 0x00 */ s32 active;
