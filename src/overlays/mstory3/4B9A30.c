@@ -1,4 +1,6 @@
 #include "common.h"
+void func_80114EF8_mstory3();
+
 extern s16 D_80115D94_mstory3;
 void func_80114FA4_mstory3();
 
@@ -1888,7 +1890,30 @@ void func_8011315C_mstory3(omObjData *obj) {
     D_80115D18_mstory3 = (void *)func_8010D774_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8011322C_mstory3);
+void func_8011322C_mstory3(s32 arg0) {
+    s16 i;
+    f32 t;
+    HmfModel *m;
+
+    CAST(9).func = (void *)func_8010D774_mstory3;
+    HmfModelData[CAST(5).obj->model[2]].pos.x = HmfModelData[CAST(5).obj->model[1]].pos.x = -380.0f;
+    func_8001C624_main(CAST(5).obj->model[1], HmfModelData[CAST(5).obj->motion[5]].unk02, 0, 10, 2);
+    HmfModelData[CAST(2).obj->model[1]].pos.x = HmfModelData[CAST(2).obj->model[2]].pos.x = 100.0f;
+    func_8001C5B4_main(CAST(2).obj->model[1], CAST(2).obj->motion[3]);
+    func_8001C92C_main(CAST(2).obj->model[1], 0.0f);
+    func_8001C6A8_main(CAST(2).obj->model[1], 19.0f);
+    HuAudFXPlay(0x29D);
+    for (i = 0; i < 30; i++) {
+        t = i * 3.0f;
+        HmfModelData[CAST(5).obj->model[1]].pos.x = sindf(t) * -300.0f + -80.0f;
+        HmfModelData[CAST(5).obj->model[2]].pos.x = sindf(t) * -175.0f + -80.0f;
+        m = &HmfModelData[CAST(5).obj->model[2]];
+        m->scale.x = m->scale.z = 5.0f;
+        HuPrcVSleep();
+    }
+    CAST(9).func = (void *)func_80114EF8_mstory3;
+    CAST(5).func = (void *)func_8010D774_mstory3;
+}
 
 void func_801134D8_mstory3(void) {
 }
