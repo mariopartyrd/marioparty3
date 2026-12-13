@@ -1738,7 +1738,11 @@ void func_801125F8_mstory3(omObjData *obj) {
     CAST(4).func = (void *)func_8010D774_mstory3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80112650_mstory3);
+void func_80112650_mstory3(omObjData *obj) {
+    func_801074D8_mstory3(obj, 2.0f, 60);
+    CAST(4).flags = 1;
+    CAST(4).func = (void *)func_8010D774_mstory3;
+}
 
 void func_8011268C_mstory3(omObjData *obj) {
     HuPrcSleep(10);
