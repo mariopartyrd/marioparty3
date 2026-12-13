@@ -1,4 +1,37 @@
 #include "common.h"
+extern s16 D_800D1F2C_main;
+extern s16 D_800D4194_main;
+extern s16 D_800CE29C_main;
+extern s16 D_800CB890_main[];
+extern s16 omobjlast;
+extern s16 D_8011B928_mgmode[];
+extern struct MgModeSpr D_80119EB0_mgmode;
+extern s16 D_80119340_mgmode;
+extern s16 D_800D03FC[];
+extern u8 D_800D1720_main[];
+extern s16 D_8011B950_mgmode;
+extern s16 D_8011B95A_mgmode;
+extern u8 D_80118EB1_mgmode;
+extern u16 D_80118EB4_mgmode;
+s32 func_80116794_mgmode(struct MgModeSpr *);
+void func_80116968_mgmode(s32, s16, s32, s32);
+void func_801169A0_mgmode(s32, s16);
+void func_801169F0_mgmode(s32, s16, s32);
+void func_80116A48_mgmode(s32, s32, f32, f32);
+void func_80116D4C_mgmode(void);
+void func_8010D308_mgmode(void);
+void func_801168E0_mgmode(s32);
+void func_8010EE84_mgmode(s16);
+s16 func_8010F348_mgmode(s16);
+s16 func_8010A148_mgmode(s16);
+void func_8010A5F0_mgmode(void);
+s16 func_8010D3B0_mgmode(s32);
+void func_8010D98C_mgmode(void);
+s16 func_8010DAB8_mgmode(s32);
+void func_8010E1F0_mgmode(void);
+void func_8010E40C_mgmode(void);
+void func_8010E6F0_mgmode(s16);
+
 #define MGS_ABS(x) ((x) < 0 ? -(x) : (x))
 typedef struct MgModeXY {
     s16 x;
@@ -297,7 +330,152 @@ void func_8010BEC0_mgmode(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010CB20_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010CBFC_mgmode);
+void func_8010CBFC_mgmode(void) {
+    s16 i;
+    s16 state;
+    s32 back;
+    s16 r;
+    f32 t;
+    f32 s;
+    f32 c;
+
+    HuPrcSleep(3);
+    D_8011B450_mgmode = func_80116794_mgmode(&D_80119EB0_mgmode);
+    func_80116968_mgmode(D_8011B450_mgmode, 0, 180, 110);
+    for (i = 0; i < 9; i++) {
+        func_801169C8_mgmode(D_8011B450_mgmode, i);
+        func_801169F0_mgmode(D_8011B450_mgmode, i, 0x4000);
+    }
+    HuAudFXPlay(0x243);
+    HuPrcSleep(5);
+    func_801169A0_mgmode(D_8011B450_mgmode, 0);
+    for (i = 0; i < 11; i++) {
+        t = i / 10.0f;
+        s = sindf(t * 90.0f);
+        c = cosdf(t * 270.0f + 90.0f);
+        if (c < 0.0f) {
+            c = -c;
+        }
+        func_80116A48_mgmode(D_8011B450_mgmode, 0, s, c);
+        HuPrcVSleep();
+    }
+    for (i = 0, D_8011B454_mgmode = 0; i < 5; i++) {
+        if (D_8011B928_mgmode[i] >= 3) {
+            D_8011B458_mgmode[D_8011B454_mgmode] = i;
+            D_8011B454_mgmode++;
+        }
+    }
+    D_800D1F2C_main = 0;
+    state = 0;
+    back = 0;
+    while (state != 4) {
+        switch (state) {
+            case 0:
+                (&omobjlast)[4] = func_8010D3B0_mgmode(back);
+                if ((&omobjlast)[4] == -1) {
+                    state = 4;
+                    func_8010D98C_mgmode();
+                } else {
+                    back = 0;
+                    state++;
+                }
+                break;
+            case 1:
+                r = func_8010DAB8_mgmode(back);
+                if (r == -1) {
+                    back = 1;
+                    func_8010E40C_mgmode();
+                    state--;
+                } else {
+                    D_800D4194_main = D_8011B458_mgmode[r];
+                    if (D_800D4194_main != 1 && D_800D4194_main != 2) {
+                        for (i = 0; i < 4; i++) {
+                            GwPlayer[i].group = i;
+                        }
+                        state++;
+                    }
+                    state++;
+                }
+                break;
+            case 2:
+                func_8005B43C_main(D_8011B6A8_mgmode, 0x560A, -1, -1);
+                while (func_8005E0C0_main(D_8011B6A8_mgmode) != 0) {
+                    HuPrcVSleep();
+                }
+                r = func_8010A148_mgmode(D_800D4194_main);
+                func_8010A5F0_mgmode();
+                if (r == 0) {
+                    back = 1;
+                    state--;
+                } else {
+                    state++;
+                }
+                break;
+            case 3:
+                for (i = 0; i < 4; i++) {
+                    D_800D1720_main[0x800 + i] = GwPlayer[i].group;
+                }
+                func_8010E6F0_mgmode(D_800D4194_main);
+                func_8010E1F0_mgmode();
+                func_8005B43C_main(D_8011B6A8_mgmode, 0x560B, -1, -1);
+                while (func_8005E0C0_main(D_8011B6A8_mgmode) != 0) {
+                    HuPrcVSleep();
+                }
+                D_800CE29C_main = func_8010F348_mgmode(D_800D4194_main);
+                HuPrcSleep(20);
+                func_8005B6BC_main(D_8011B6A8_mgmode, D_800CE29C_main + 0x4700, 0);
+                func_8005B43C_main(D_8011B6A8_mgmode, 0x560D, -1, -1);
+                while (func_8005E0C0_main(D_8011B6A8_mgmode) != 0) {
+                    HuPrcVSleep();
+                }
+                func_8005B43C_main(D_8011B6A8_mgmode, 0x560E, -1, -1);
+                while (func_8005E0C0_main(D_8011B6A8_mgmode) != 0) {
+                    HuPrcVSleep();
+                }
+                r = func_8005E1D8_main(D_8011B6A8_mgmode, 0, 0);
+                if (r == -1) {
+                    func_8010EE84_mgmode(D_800D4194_main);
+                    func_80116D4C_mgmode();
+                    D_80119340_mgmode = -1;
+                    state -= 2;
+                    if (D_800D4194_main == 1 || D_800D4194_main == 2) {
+                        state++;
+                    }
+                    break;
+                }
+                if (r == 0) {
+                    GwSystem.show_minigame_explanations = 1;
+                } else {
+                    GwSystem.show_minigame_explanations = 0;
+                }
+                _SetFlag(0xD);
+                for (i = 0; i < 4; i++) {
+                    D_800D03FC[i + 1] = 0;
+                }
+                GwSystem.minigame_index = D_800CE29C_main + 1;
+                D_800CB890_main[2] = 100;
+                omOvlHisChg(0, 0x69, 4, 0x84);
+                D_80118EB1_mgmode = 1;
+                D_8011B95A_mgmode = 0x70;
+                D_8011B950_mgmode = 0;
+                D_80118EB4_mgmode = 2;
+                if (D_800D4194_main == 0 || D_800D4194_main == 3) {
+                    for (i = 0; i < 4; i++) {
+                        GwPlayer[i].star = D_800D03FC[i + 1];
+                        GwPlayer[i].coin = rand8() & 0xF;
+                    }
+                }
+                while (TRUE) {
+                    HuPrcVSleep();
+                }
+        }
+    }
+    func_8010D308_mgmode();
+    func_80116D4C_mgmode();
+    D_80119340_mgmode = -1;
+    func_801182B4_mgmode(0);
+    func_801168E0_mgmode(D_8011B450_mgmode);
+}
 
 void func_80116A48_mgmode(s32, s32, f32, f32);
 
