@@ -92,7 +92,7 @@ typedef struct DorrieDipFishWork {
 extern omObjData *D_8010A23C_dorrie_dip;
 
 extern s32 D_8010A1FC_dorrie_dip;
-void func_80106E14_dorrie_dip(s32, s32);
+void func_80106E14_dorrie_dip(omObjData *, s32);
 
 extern omObjData *D_8010A238_dorrie_dip;
 typedef struct DorrieDipFlags {
@@ -228,7 +228,74 @@ void func_80106DB8_dorrie_dip(s32 arg0) {
     func_80106E14_dorrie_dip(arg0, D_8010A1FC_dorrie_dip);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106E14_dorrie_dip);
+typedef struct DorrieMotTbl {
+    s32 v[8];
+} DorrieMotTbl;
+
+typedef struct DorrieSetupData {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 unk3C;
+} DorrieSetupData;
+
+extern s32 D_800A178C_main[][6];
+extern DorrieMotTbl D_8010A094_dorrie_dip;
+extern DorrieMotTbl D_8010A0B4_dorrie_dip;
+extern DorrieMotTbl D_8010A0D4_dorrie_dip;
+extern DorrieMotTbl D_8010A0F4_dorrie_dip;
+extern DorrieMotTbl D_8010A114_dorrie_dip;
+extern DorrieMotTbl D_8010A134_dorrie_dip;
+extern DorrieMotTbl D_8010A154_dorrie_dip;
+extern DorrieMotTbl D_8010A174_dorrie_dip;
+extern s32 D_8010A240_dorrie_dip;
+extern omObjData *D_800EC598_minigame[];
+void func_80107360_dorrie_dip(omObjData *);
+void func_800E149C_minigame(omObjData *, s32, s32);
+
+void func_80106E14_dorrie_dip(omObjData *obj, s32 player) {
+    DorrieMotTbl t0 = D_8010A094_dorrie_dip;
+    DorrieMotTbl t1 = D_8010A0B4_dorrie_dip;
+    DorrieMotTbl t2 = D_8010A0D4_dorrie_dip;
+    DorrieMotTbl t3 = D_8010A0F4_dorrie_dip;
+    DorrieMotTbl t4 = D_8010A114_dorrie_dip;
+    DorrieMotTbl t5 = D_8010A134_dorrie_dip;
+    DorrieMotTbl t6 = D_8010A154_dorrie_dip;
+    DorrieMotTbl t7 = D_8010A174_dorrie_dip;
+    DorrieSetupData *data;
+    s32 chr;
+    s32 m0;
+    s32 m3;
+
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = obj;
+    chr = GwPlayer[player].chr;
+    m0 = D_800A178C_main[chr][0];
+    m3 = D_800A178C_main[chr][3];
+    func_800E1BA8_minigame(obj, m0, m3, (u16)player, 0x20A99, 0x20A99);
+    data = obj->data;
+    obj->model[3] = func_8000B108_main(3, 0x6DD);
+    obj->model[4] = func_8000B108_main(4, 0x6DD);
+    obj->model[6] = func_8000B108_main(5, 0x6DD);
+    obj->model[5] = func_8000B108_main(6, 0x6DD);
+    obj->model[7] = func_8000B108_main(8, 0x6DD);
+    obj->model[8] = func_8000B108_main(7, 0x6DD);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, t0.v[chr]), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, t1.v[chr]), 1, 0x13);
+    func_800E5A00_minigame(obj, 0x15, func_80017BB8_main(chr, t2.v[chr]), 0, 0);
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, t3.v[chr]), 1, 0x78);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, t4.v[chr]), 1, 0x78);
+    func_800E5A00_minigame(obj, 0x12, func_80017BB8_main(chr, t5.v[chr]), 2, 0);
+    func_800E5A00_minigame(obj, 8, func_80017BB8_main(chr, t6.v[chr]), 1, 0x1D);
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, t7.v[chr]), 0, 0);
+    omSetTra(obj, 50.0f, 133.0f, 0.0f);
+    data->unk3C = 270.0f;
+    func_800E149C_minigame(obj, 0, 2);
+    func_800E149C_minigame(obj, 1, 2);
+    func_800E149C_minigame(obj, 2, 2);
+    func_800E149C_minigame(obj, 3, 2);
+    func_800E149C_minigame(obj, 4, 2);
+    func_800E5690_minigame(obj, 0);
+    D_8010A240_dorrie_dip = 0;
+    obj->func = func_80107360_dorrie_dip;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107360_dorrie_dip);
 
