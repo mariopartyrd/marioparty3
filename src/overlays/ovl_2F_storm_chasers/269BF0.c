@@ -179,6 +179,19 @@ void func_8010B1B0_storm_chasers(omObjData *);
 extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
 
+typedef struct ScSlot58View {
+    s32 unk0;
+    char pad4[0x40];
+    omObjData *obj;
+    char pad48[0x10];
+} ScSlot58View;
+typedef struct ScSlotCView {
+    s32 unk0;
+    s32 unk4;
+    omObjData *obj;
+} ScSlotCView;
+void func_80106794_storm_chasers(omObjData *);
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -282,7 +295,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801066
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80106794_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801068C8_storm_chasers);
+void func_801068C8_storm_chasers(omObjData *obj) {
+    ScSlot58View *src;
+    ScSlotCView *slot;
+
+    obj->model[0] = func_8000B108_main(0x50000D, 0x289);
+    func_8001FA68_main(obj->model[0]);
+    func_8001F9E4_main(obj->model[0], 0xFF);
+    func_8001C258_main(obj->model[0], 4, 4);
+    src = (ScSlot58View *)&D_8010CD80_storm_chasers[obj->work[0]];
+    obj->trans.x = src->obj->trans.x;
+    obj->trans.y = 100.0f;
+    obj->trans.z = src->obj->trans.z + 80.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    func_8001C8A8_main(obj->model[0], 1);
+    obj->func = func_80106794_storm_chasers;
+    slot = (ScSlotCView *)&D_8010CF38_storm_chasers[obj->work[0]];
+    slot->unk0 = 0;
+    slot->unk4 = 0xFF;
+    slot->obj = obj;
+}
 
 void func_801069EC_storm_chasers(void) {
     s32 i;
