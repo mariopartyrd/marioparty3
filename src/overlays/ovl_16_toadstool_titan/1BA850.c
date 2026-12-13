@@ -113,7 +113,8 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010
 typedef struct TitanPlayerEntry {
     /* 0x00 */ s8 chr;
     /* 0x01 */ s8 player;
-    /* 0x02 */ char unk02[6];
+    /* 0x02 */ char unk02[4];
+    /* 0x06 */ s16 unk06;
     /* 0x08 */ s16 unk08;
     /* 0x0A */ char unk0A[2];
     /* 0x0C */ s32 unk0C;
@@ -392,14 +393,58 @@ void func_8010B510_toadstool_titan(omObjData *obj) {
     Hu3DCamUpdateMtx(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_8010B658_toadstool_titan);
+typedef struct TitanMotTbl {
+    s32 v[2][8];
+} TitanMotTbl;
+
+typedef struct TitanSetupWork {
+    /* 0x00 */ char unk00[0x59];
+    /* 0x59 */ s8 player;
+} TitanSetupWork;
+
+extern TitanChrTbl D_8010F218_toadstool_titan;
+extern TitanMotTbl D_8010F238_toadstool_titan;
+void func_800E18D8_minigame(void);
+void func_800E5978_minigame(omObjData *, s32, s32, s32, s32);
+void func_800E149C_minigame(omObjData *, s32, s32);
+void func_80033910_main(void *);
+
+void func_8010B658_toadstool_titan(omObjData *obj, s32 a, s32 b, u16 n, f32 x, f32 y, f32 z) {
+    TitanChrTbl t0 = D_8010F218_toadstool_titan;
+    TitanChrTbl t1 = D_8010EECC_toadstool_titan;
+    TitanMotTbl t2 = D_8010F238_toadstool_titan;
+    TitanPlayerEntry *e;
+    u16 chr;
+    s32 k1;
+    s32 k2;
+
+    k1 = 0x4A9;
+    k2 = 0x99;
+    chr = D_8010F568_toadstool_titan[n]->chr;
+    func_800E18D8_minigame();
+    func_800E1BA8_minigame(obj, a, b, (u16)D_8010F568_toadstool_titan[n]->player, k1, k2);
+    omSetTra(obj, x, y, z);
+    Hu3DModelPosSet(obj->model[1], x, 0.0f, z);
+    ((TitanSetupWork *)obj->data)->player = D_8010F568_toadstool_titan[n]->player;
+    e = D_8010F568_toadstool_titan[n];
+    e->unk0C = (rand8() & 1) ? 0x2F : 0x30;
+    D_8010F568_toadstool_titan[n]->unk0C |= t0.v[chr] << 16;
+    D_8010F568_toadstool_titan[n]->unk06 = func_80017790_main(obj->model[0], 1, t1.v[chr], (t0.v[chr] << 16) | t2.v[0][chr]);
+    D_8010F568_toadstool_titan[n]->unk08 = ((s16(*)(s32))func_80017AD8_main)((t0.v[chr] << 16) | t2.v[1][chr]);
+    func_80033910_main(HmfModelData[obj->model[0]].hmf);
+    func_8001C514_main(obj->model[0]);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5978_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0);
+    func_800E149C_minigame(obj, 0, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_8010B99C_toadstool_titan);
 
 extern s32 D_800A178C_main[][6];
 extern s8 *D_8010F56C_toadstool_titan;
 extern u8 D_8010F669_toadstool_titan;
-void func_8010B658_toadstool_titan(omObjData *, s32, s32, s32, f32, f32, f32);
+void func_8010B658_toadstool_titan(omObjData *, s32, s32, u16, f32, f32, f32);
 void func_8010BD2C_toadstool_titan(omObjData *);
 
 void func_8010BA80_toadstool_titan(omObjData *obj) {
