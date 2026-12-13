@@ -208,6 +208,8 @@ extern StardustCam38 *D_80114B10_stardust_battle;
 void func_80108C14_stardust_battle(omObjData *);
 void func_800E1490_minigame(u8);
 
+extern s32 D_80114AAC_stardust_battle;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -259,7 +261,40 @@ void func_801065D8_stardust_battle(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106690_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106A3C_stardust_battle);
+void func_80106A3C_stardust_battle(void) {
+    switch (D_80114ABC_stardust_battle) {
+        case 0:
+            if ((s16)func_8010C508_stardust_battle() == 14) {
+                D_80114AC8_stardust_battle[2] = 14;
+                func_8010C44C_stardust_battle();
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+        case 1:
+            if (D_80114AA4_stardust_battle >= 15.0f) {
+                GMesCreate(0x1D);
+                HuAudSeqPlay(0x6B);
+                D_80114AAC_stardust_battle = 0x84;
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+        case 2:
+            if (GMesStatGet() == 0) {
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+        case 3:
+            if (D_80114AA4_stardust_battle >= 15) {
+                D_80114AB8_stardust_battle = 0x20;
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+    }
+}
 
 void func_80106B60_stardust_battle(void) {
     switch (D_80114ABC_stardust_battle) {
