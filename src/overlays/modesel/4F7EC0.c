@@ -67,7 +67,10 @@ typedef struct UnkModeSel2 {
 } UnkModeSel2; // sizeof 0xC
 
 typedef struct UnkModeSel3 {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ union {
+        s32 i;
+        f32 f;
+    } unk_00; // s32 flag or f32 rotation
     /* 0x04 */ char unk_04[0x18];
 } UnkModeSel3; // sizeof 0x1C
 
@@ -1970,12 +1973,25 @@ void func_8010B75C_modesel(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010B790_modesel);
 
 void func_8010B804_modesel(s32 arg0, s32 arg1) {
-    D_80110B30_modesel[arg0 - 7].unk_00 = arg1;
+    D_80110B30_modesel[arg0 - 7].unk_00.i = arg1;
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010B824_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010B940_modesel);
+void func_8010B940_modesel(s32 idx, f32 speed) {
+    s32 i;
+    f32 rot;
+
+    i = idx - 7;
+    if (speed > 360.0f) {
+        speed = 360.0f;
+    }
+    rot = speed + D_80110B30_modesel[i].unk_00.f;
+    D_80110B30_modesel[i].unk_00.f = rot;
+    if (rot > 360.0f) {
+        D_80110B30_modesel[i].unk_00.f = rot - 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7EC0", func_8010B9C4_modesel);
 
