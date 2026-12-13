@@ -296,7 +296,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AAB8_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AB40_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AC04_fowl_play);
+f32 func_8010AC04_fowl_play(Vec *a, Vec *b, Vec *dir) {
+    f32 len;
+    f32 t;
+    float new_var;
+    new_var = b->x - a->x;
+    t = new_var * dir->x;
+    t += (b->y - a->y) * dir->y;
+    t += (b->z - a->z) * dir->z;
+    len = -(((dir->x * dir->x) + (dir->y * dir->y)) + (dir->z * dir->z));
+    if (len != 0.0f) {
+        t /= len;
+    }
+    return t;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AC88_fowl_play);
 
