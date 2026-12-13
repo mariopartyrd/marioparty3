@@ -367,7 +367,20 @@ void func_80105D74_option(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80105DA0_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80105E40_option);
+void func_80105E40_option(void) {
+    if (D_801146F0_option.unk00 != 0) {
+        omDelPrcObj((Process *)D_801146F0_option.unk00);
+    } else {
+        while (TRUE) {
+            HuPrcVSleep();
+        }
+    }
+    if (D_801146F0_option.unk34 != -1) {
+        func_80013350_main(0);
+        D_801146F0_option.unk34 = -1;
+    }
+    D_801146F0_option.unk00 = 0;
+}
 
 void func_80105EB8_option(void) {
     while (TRUE) {
