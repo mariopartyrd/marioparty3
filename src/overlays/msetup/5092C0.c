@@ -574,7 +574,80 @@ void func_8010E4D8_msetup(s16 (*row)[18], s32 n) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010E52C_msetup);
+typedef struct MsetupRingGoal {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 rotY;
+} MsetupRingGoal;
+
+void func_8010E52C_msetup(MsetupRing *ring, MsetupRingGoal *goal, s16 n, s16 steps, s16 *mdls, s16 cnt, f32 scale0, f32 scale1) {
+    MsetupRing *r;
+    Vec p;
+    f32 t;
+    f32 a;
+    f32 rot;
+    f32 dScale;
+    s16 mdl;
+    s32 i;
+    s32 j;
+    s32 k;
+    Vec *rv;
+    MsetupRingGoal *g;
+
+    dScale = scale1 - scale0;
+    for (j = 0; j < steps; j++) {
+        t = (f32)j / steps;
+        for (i = 0; i < n; i++) {
+            if (ring[i].unk20 & 1) {
+                continue;
+            }
+            mdl = ring[i].mdl;
+            r = &ring[i];
+            g = &goal[i];
+            p.x = (g->pos.x - r->pos.x) * t;
+            p.y = (g->pos.y - r->pos.y) * t;
+            p.z = (g->pos.z - r->pos.z) * t;
+            p.x += r->pos.x;
+            p.y += r->pos.y;
+            p.z += r->pos.z;
+            rv = &r->rot;
+            if (r->rot.y > 180.0f) {
+                a = r->rot.y - 360.0f;
+                rot = (g->rotY - a) * t + a;
+            } else {
+                rot = (goal[i].rotY - rv->y) * t + rv->y;
+            }
+            Hu3DModelRotSet(mdl, rv->x, rot, rv->z);
+            Hu3DModelPosSet(mdl, p.x, p.y, p.z);
+        }
+        a = scale0 + t * dScale;
+        if (mdls != NULL) {
+            for (k = 0; k < cnt; k++) {
+                if (mdls[k] >= 0) {
+                    Hu3DModelScaleSet(mdls[k], a, a, a);
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+    for (i = 0; i < n; i++) {
+        if (ring[i].unk20 & 1) {
+            continue;
+        }
+        mdl = ring[i].mdl;
+        r = &ring[i];
+        r->pos = goal[i].pos;
+        r->rot.y = goal[i].rotY;
+        Hu3DModelPosSet(mdl, r->pos.x, r->pos.y, r->pos.z);
+        Hu3DModelRotSet(mdl, r->rot.x, r->rot.y, r->rot.z);
+    }
+    if (mdls != NULL) {
+        for (k = 0; k < cnt; k++) {
+            if (mdls[k] >= 0) {
+                Hu3DModelScaleSet(mdls[k], scale1, scale1, scale1);
+            }
+        }
+    }
+}
 
 void func_8010E8C8_msetup(void *arg, s16 n, s16 steps, f32 rotY, f32 posY, f32 scale0, f32 scale1, s16 cnt) {
     MsetupRing *r;
