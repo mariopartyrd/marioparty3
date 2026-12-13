@@ -651,7 +651,52 @@ void func_80109B34_log_jam(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109B8C_log_jam);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010A0B0_log_jam);
+typedef struct LogJamCloud {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 group;
+    /* 0x04 */ s16 angle;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ f32 x;
+    /* 0x10 */ f32 y;
+    /* 0x14 */ f32 scaleX;
+    /* 0x18 */ f32 scaleY;
+    /* 0x1C */ f32 speed;
+    /* 0x20 */ char unk20[4];
+} LogJamCloud; // sizeof 0x24
+
+extern LogJamCloud *D_8010E5D4_log_jam;
+
+void func_8010A0B0_log_jam(omObjData *obj) {
+    LogJamCloud *cloud;
+    HuSprite *spr;
+    f32 wave;
+    s16 i;
+
+    for (i = 0, cloud = D_8010E5D4_log_jam; i < 5; i++, cloud++) {
+        wave = sindf(cloud->angle);
+        cloud->x += cloud->speed * ((f32)(u8)(rand8() % 100) * 0.01 * 0.4f + 0.6f);
+        cloud->scaleX = cloud->scale + 0.075f + wave * 0.075f;
+        cloud->scaleY = cloud->scale + 0.075f - wave * 0.075f;
+        if (cloud->x <= -64.0f) {
+            cloud->x += 416.0f;
+        } else if (cloud->x > 384.0f) {
+            cloud->x -= 320.0f;
+        }
+        HuSprScaleSet(cloud->group, 0, cloud->scaleX, cloud->scaleY);
+        HuSprScaleSet(cloud->group, 1, cloud->scaleX, cloud->scaleY);
+        spr = HuSprGet(cloud->group, 0);
+        spr->unk_48 = cloud->x;
+        spr->unk_4C = cloud->y;
+        spr = HuSprGet(cloud->group, 1);
+        spr->unk_48 = cloud->x;
+        spr->unk_4C = cloud->y;
+        cloud->angle += (u8)(rand8() % 7) + 2;
+        if (cloud->angle >= 360) {
+            cloud->angle -= 360;
+        }
+    }
+}
 
 s32 func_8010A300_log_jam(s32 arg0) {
     s16 temp_s1;
