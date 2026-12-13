@@ -453,7 +453,94 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80108198_the_beat_goes_on);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80108324_the_beat_goes_on);
+typedef struct BeatSetupData {
+    /* 0x000 */ char unk000[0x5A];
+    /* 0x05A */ u8 unk5A;
+    /* 0x05B */ u8 unk5B;
+    /* 0x05C */ char unk05C[0x8C];
+    /* 0x0E8 */ void *unkE8;
+    /* 0x0EC */ char unk0EC[0x6C];
+    /* 0x158 */ BeatGoesOnTimer *unk158;
+} BeatSetupData;
+
+typedef struct BeatPosTbl {
+    Vec v[4];
+} BeatPosTbl;
+
+extern s32 D_800A178C_main[][6];
+extern u8 D_8010C284_the_beat_goes_on[][4];
+extern BeatPosTbl D_8010C3B8_the_beat_goes_on;
+extern s8 D_8010C311_the_beat_goes_on;
+extern s8 D_8010C46A_the_beat_goes_on;
+extern s16 D_8010C46C_the_beat_goes_on;
+extern s16 D_8010C4F6_the_beat_goes_on;
+extern s16 D_8010C4F8_the_beat_goes_on;
+extern s16 D_8010C4FA_the_beat_goes_on;
+void func_80108810_the_beat_goes_on(omObjData *obj);
+
+void func_80108324_the_beat_goes_on(omObjData *obj) {
+    BeatPosTbl tbl = D_8010C3B8_the_beat_goes_on;
+    BeatSetupData *data;
+    BeatGoesOnTimer *t;
+    s8 chr;
+    s32 m0;
+    s32 m3;
+
+    chr = GwPlayer[D_8010C311_the_beat_goes_on].chr;
+    m0 = D_800A178C_main[chr][0];
+    m3 = D_800A178C_main[chr][3];
+    func_800E19F0_minigame(1);
+    func_800E1BA8_minigame(obj, m0, m3, (u16)D_8010C311_the_beat_goes_on, 0x2C9, 0x2D9);
+    data = obj->data;
+    data->unkE8 = HuMemAllocTag(obj->mtncnt * 0xC, 0x7918);
+    data->unk5A = obj->model[0];
+    data->unk5B = 1;
+    data->unk158 = HuMemAllocTag(8, 0x7918);
+    memset(data->unk158, 0, 8);
+    t = data->unk158;
+    obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+    obj->work[0] = 0;
+    D_8010C46A_the_beat_goes_on = D_8010C284_the_beat_goes_on[(u8)D_8010C4EA_the_beat_goes_on][D_8010C311_the_beat_goes_on];
+    obj->trans.x = tbl.v[D_8010C46A_the_beat_goes_on].x;
+    obj->trans.y = tbl.v[D_8010C46A_the_beat_goes_on].y;
+    obj->trans.z = tbl.v[D_8010C46A_the_beat_goes_on].z;
+    t->unk04 = D_8010C46A_the_beat_goes_on * 90.0f;
+    t->unk00 = 0;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
+    if (D_8010C311_the_beat_goes_on == 0) {
+        D_8010C46C_the_beat_goes_on = obj->model[2] = func_8000B108_main(0x410006, 0x2D9);
+    } else {
+        obj->model[2] = Hu3DModelLink(D_8010C46C_the_beat_goes_on);
+    }
+    obj->model[3] = Hu3DModelLink(D_8010C4F6_the_beat_goes_on);
+    obj->model[4] = Hu3DModelLink(D_8010C4F8_the_beat_goes_on);
+    obj->model[5] = Hu3DModelLink(D_8010C4FA_the_beat_goes_on);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[3], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[4], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[5], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C814_main(obj->model[3], 2, 1);
+    func_8001C814_main(obj->model[4], 2, 1);
+    func_8001C814_main(obj->model[5], 2, 1);
+    func_8000B460_main(obj, 8, 0x410009);
+    obj->work[2] = 0;
+    obj->model[6] = func_8000B108_main(0x41000B, 0x81D);
+    Hu3DModelScaleSet(obj->model[6], 1.5f, 1.0f, 1.0f);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0x55));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 0x2F));
+    func_8000B460_main(obj, 7, func_80017BB8_main(chr, 0x33));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x3A));
+    func_8000B460_main(obj, 9, func_80017BB8_main(chr, 0x36));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0x56));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x57));
+    func_8000B460_main(obj, 5, func_80017BB8_main(chr, 0x58));
+    func_8000B460_main(obj, 6, func_80017BB8_main(chr, 0x1A));
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[0]].unk02, 0, 0x1E, 2);
+    obj->work[1] = 0;
+    obj->func = func_80108810_the_beat_goes_on;
+    D_8010C311_the_beat_goes_on++;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", D_8010C3B8_the_beat_goes_on);
 
