@@ -7,6 +7,13 @@ typedef struct BoulderBallWork {
     /* 0x78 */ s32 timer;
 } BoulderBallWork;
 
+void func_80106DAC_boulder_ball(omObjData *, s32, s32, u16);
+extern s32 D_800A178C_main[][6];
+extern Vec D_8010972C_boulder_ball;
+extern f32 D_801097A4_boulder_ball[];
+extern s32 D_801097C4_boulder_ball;
+extern u16 D_801097C6_boulder_ball;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801059A0_boulder_ball);
 
 void func_80105E74_boulder_ball(void) {
@@ -35,7 +42,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_8010729
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107924_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107A20_boulder_ball);
+void func_80107A20_boulder_ball(omObjData *obj) {
+    if (GwPlayer[D_801097C4_boulder_ball].group == 0) {
+        D_801097C4_boulder_ball++;
+    }
+    func_80106DAC_boulder_ball(obj, D_800A178C_main[GwPlayer[D_801097C4_boulder_ball].chr][0],
+                               D_800A178C_main[GwPlayer[D_801097C4_boulder_ball].chr][2], D_801097C6_boulder_ball);
+    D_801097A4_boulder_ball[D_801097C4_boulder_ball] = D_8010972C_boulder_ball.x;
+    obj->trans.x = D_8010972C_boulder_ball.x;
+    obj->trans.y = D_8010972C_boulder_ball.y;
+    obj->trans.z = D_8010972C_boulder_ball.z;
+    D_801097C4_boulder_ball++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107B0C_boulder_ball);
 
