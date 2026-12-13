@@ -432,7 +432,52 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801098
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80109BD4_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010A224_puddle_paddle);
+typedef struct PuddleTeam64 {
+    /* 0x00 */ char unk00[0x22];
+    /* 0x22 */ s16 player[2];
+    /* 0x26 */ char unk26[0x3E];
+} PuddleTeam64; // sizeof 0x64
+
+typedef struct PuddlePlayer5C {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s32 flags;
+    /* 0x08 */ char unk08[8];
+    /* 0x10 */ s8 blink;
+    /* 0x11 */ s8 timer;
+    /* 0x12 */ char unk12[0x4A];
+} PuddlePlayer5C; // sizeof 0x5C
+
+extern omObjData *D_800EC598_minigame[];
+
+void func_8010A224_puddle_paddle(void) {
+    PuddleTeam64 *team = D_80111650_puddle_paddle;
+    PuddlePlayer5C *player;
+    omObjData *obj;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 2; i++, team++) {
+        for (j = 0; j < 2; j++) {
+            player = &((PuddlePlayer5C *)D_80111654_puddle_paddle)[team->player[j]];
+            obj = D_800EC598_minigame[team->player[j]];
+            if (!(player->flags & 0x10)) {
+                continue;
+            }
+            if (++player->blink < 3) {
+                func_8001C258_main(obj->model[0], 4, 0);
+            } else {
+                player->blink = 0;
+                func_8001C258_main(obj->model[0], 4, 4);
+            }
+            if (++player->timer >= 21) {
+                func_8001C258_main(obj->model[0], 4, 0);
+                player->flags &= ~0x10;
+                player->timer = 0;
+                player->blink = 0;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010A398_puddle_paddle);
 
