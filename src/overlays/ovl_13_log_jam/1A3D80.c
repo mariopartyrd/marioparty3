@@ -56,7 +56,7 @@ u32 func_8010C588_log_jam(omObjData *);
 void func_8010C7F8_log_jam(omObjData *);
 
 typedef struct LogJamEntry78 {
-    /* 0x00 */ char unk00[2];
+    /* 0x00 */ s16 id;
     /* 0x02 */ s16 model[3];
     /* 0x08 */ s16 active;
     /* 0x0A */ s16 row;
@@ -267,7 +267,32 @@ s16 func_80108D1C_log_jam(f32 speed, f32 decel) {
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108D50_log_jam);
+void func_80108E54_log_jam(omObjData *obj);
+
+void func_80108D50_log_jam(void) {
+    LogJamEntry78 *entry;
+    s32 i;
+
+    entry = D_8010E5C4_log_jam = HuMemAllocTag(32 * sizeof(LogJamEntry78), 0x7918);
+    for (i = 0; i < 32; i++, entry++) {
+        entry->id = i;
+        entry->model[0] = -1;
+        entry->model[1] = -1;
+        entry->model[2] = -1;
+        entry->active = 0;
+        entry->row = 0;
+        entry->unk0C = 0;
+        entry->unk0E = 0;
+        entry->pos.x = entry->pos.y = entry->pos.z = 0.0f;
+        entry->scale.x = entry->scale.y = entry->scale.z = 0.0f;
+        entry->unk28.x = entry->unk28.y = entry->unk28.z = 0.0f;
+        memset(entry->unk34, 0, sizeof(entry->unk34));
+        memset(entry->unk54, 0, sizeof(entry->unk54));
+        entry->unk74 = 0;
+    }
+    D_8010E5C0_log_jam = omAddObj(0x18, 0, 0, -1, func_80108E54_log_jam);
+    omSetStatBit(D_8010E5C0_log_jam, 0xA0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80108E54_log_jam);
 
