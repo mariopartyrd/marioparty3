@@ -133,7 +133,40 @@ void func_8010673C_swing_n_swipe(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80106764_swing_n_swipe);
+extern s32 D_800A178C_main[][6];
+extern u16 D_8010C166_swing_n_swipe;
+void func_8001EF6C_main(s16, s16, char *);
+void func_801069CC_swing_n_swipe(omObjData *);
+
+void func_80106764_swing_n_swipe(omObjData *obj) {
+    s32 chr;
+    u16 m;
+    s32 m0;
+    s32 m1;
+
+    func_800E18D8_minigame();
+    chr = GwPlayer[D_8010C144_swing_n_swipe].chr;
+    m0 = D_800A178C_main[chr][0];
+    m1 = D_800A178C_main[chr][1];
+    func_800E1BA8_minigame(obj, m0, m1, (u16)D_8010C144_swing_n_swipe, 0x2B9, 0x2B9);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 4, func_80017BB8_main(chr, 0x18), 1, 0);
+    func_800E5A00_minigame(obj, 3, func_80017BB8_main(chr, 4), 0, 0);
+    func_800E5A00_minigame(obj, 5, func_80017BB8_main(chr, 0x91), 0, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 0x35), 0, 0);
+    func_800E5A00_minigame(obj, 7, func_80017BB8_main(chr, 0x38), 0, 0);
+    func_800E5690_minigame(obj, 4);
+    omSetTra(obj, 0.0f, 0.0f, 1500.0f);
+    obj->model[1] = func_8000B108_main(9, 0x2B9);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], 1.5f, 1.0f, 1.5f);
+    D_8010C166_swing_n_swipe = m = func_8000B108_main(0x610002, 0x2B9);
+    func_8001C258_main(m, 0x4000, 0x4000);
+    func_8001EF6C_main(D_8010C166_swing_n_swipe, obj->model[0], "item_hook");
+    obj->func = func_801069CC_swing_n_swipe;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801069CC_swing_n_swipe);
 
