@@ -127,6 +127,15 @@ extern omObjData *D_8010C824_hide_and_sneak;
 extern u8 D_8010E1A8_hide_and_sneak;
 extern u8 D_8010E186_hide_and_sneak;
 
+typedef struct HsCtl {
+    omObjData *obj;
+    s16 unk4;
+    s16 motion;
+} HsCtl;
+void func_80045ED0_main(s32);
+extern s32 D_8010C398_hide_and_sneak[];
+extern s16 D_8010C82A_hide_and_sneak;
+
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
@@ -273,7 +282,33 @@ void func_80106960_hide_and_sneak(void) {
     D_8010C7A0_hide_and_sneak[0].obj = omAddObj(500, 4, 2, -1, func_80106738_hide_and_sneak);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010699C_hide_and_sneak);
+void func_8010699C_hide_and_sneak(omObjData *obj, s8 motion) {
+    HsCtl *ctl = (HsCtl *)&D_8010C824_hide_and_sneak;
+    s16 attr = 0;
+
+    if (D_8010C82A_hide_and_sneak != motion) {
+        switch (motion) {
+            case 0:
+            case 1:
+            case 3:
+                attr = 2;
+                break;
+            case 2:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+                attr = 0;
+                break;
+        }
+        func_8001C92C_main(obj->model[0], 1.0f);
+        func_801065B0_hide_and_sneak(obj, motion, 0, 10, attr);
+        if (motion == 6) {
+            func_80045ED0_main((D_8010C398_hide_and_sneak[GwPlayer[obj->work[0]].chr] << 16) | 0x30);
+        }
+        ctl->motion = motion;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80106ABC_hide_and_sneak);
 
