@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern s32 D_801122B4_mstory4;
 
 extern s32 D_80112008_mstory4[];
@@ -143,7 +144,15 @@ typedef struct UnkModel {
     /* 0x18 */ omObjData *obj2;
 } UnkModel; // sizeof 0x1C
 
-extern UnkModel D_801122A0_mstory4;
+typedef struct MStory4SeCast {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(void);
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 active;
+    /* 0x10 */ s32 seNo;
+    /* 0x14 */ s32 fxId;
+} MStory4SeCast; // sizeof 0x18
+extern MStory4SeCast D_801122A0_mstory4[];
 
 extern s16 D_80112248_mstory4;
 extern s16 D_80112242_mstory4;
@@ -2119,9 +2128,9 @@ void func_8010BAF8_mstory4(void) {
     s16 chr;
 
     obj = omAddObj(0x14, 6, 0x10, -1, NULL);
-    D_801122A0_mstory4.obj = obj;
-    *(s32 *)&D_801122A0_mstory4.unk_04[4] = 0;
-    *(s32 *)&D_801122A0_mstory4.unk_04[8] = 0;
+    D_801122A0_mstory4[0].obj = obj;
+    D_801122A0_mstory4[0].unk08 = 0;
+    D_801122A0_mstory4[0].active = 0;
     chr = GwStory.unk1;
     obj->model[1] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][2], 0x2A9);
     obj->model[2] = Hu3DModelLink(D_80112324_mstory4);
@@ -2578,14 +2587,14 @@ void func_8010F0A0_mstory4(void) {
 }
 
 void func_8010F0E0_mstory4(void) {
-    omObjData *obj = D_801122A0_mstory4.obj;
+    omObjData *obj = D_801122A0_mstory4[0].obj;
 
     func_8001C258_main(obj->model[1], 4, 4);
     func_8001C258_main(obj->model[2], 4, 4);
 }
 
 void func_8010F12C_mstory4(void) {
-    omObjData *obj = D_801122A0_mstory4.obj;
+    omObjData *obj = D_801122A0_mstory4[0].obj;
 
     func_8001C258_main(obj->model[1], 4, 0);
     func_8001C258_main(obj->model[2], 4, 0);
@@ -2679,8 +2688,8 @@ void func_8010FC98_mstory4(void) {
     s32 n;
     s32 k;
 
-    obj = D_801122A0_mstory4.obj;
-    obj2 = D_801122A0_mstory4.obj2;
+    obj = D_801122A0_mstory4[0].obj;
+    obj2 = D_801122A0_mstory4[1].obj;
     model = obj->model[1];
     Hu3DCamSetPerspective(0, 40.0f, 80.0f, 8000.0f);
     D_80111AD0_mstory4.x = 0.0f;
@@ -3042,7 +3051,22 @@ void func_8011196C_mstory4(s32 index) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801119C0_mstory4);
+void func_801119C0_mstory4(void) {
+    s32 i;
+    s32 se;
+
+    while (TRUE) {
+        for (i = 0; i < 3; i++) {
+            if (D_801122A0_mstory4[i].active == 1 && HmfModelData[D_801122A0_mstory4[i].obj->model[1]].unk40 == 0.0f) {
+                se = D_801122A0_mstory4[i].seNo;
+                if (i == 0) {
+                    D_801122B4_mstory4 = CharFXPlay(se, GwStory.unk1);
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80112088_mstory4);
 
