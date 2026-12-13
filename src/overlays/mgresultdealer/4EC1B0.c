@@ -202,7 +202,18 @@ s8 func_80108034_mgresultdealer(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80108040_mgresultdealer);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80108194_mgresultdealer);
+void func_80108194_mgresultdealer(void) {
+    float new_var;
+    if (D_80109930_mgresultdealer != 0) {
+        new_var = 8.5f;
+        func_80108560_mgresultdealer((u8)((u32)(new_var * D_80109934_mgresultdealer)));
+        if ((++D_80109934_mgresultdealer) >= 30) {
+            func_80108560_mgresultdealer(0xFF);
+            D_80109931_mgresultdealer = 1;
+            D_80109930_mgresultdealer = 0;
+        }
+    }
+}
 
 void func_80108258_mgresultdealer(void) {
 }
