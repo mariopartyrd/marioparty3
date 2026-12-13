@@ -177,6 +177,19 @@ typedef struct SnowSlot9C {
 void func_80045ED0_main(s32);
 extern s32 D_800A178C_main[][6];
 
+typedef struct SnowSlotB {
+    s32 id;
+    s32 state;
+    s32 unk8;
+    char padC[0x30];
+    s32 unk3C;
+    char pad40[0x5C];
+} SnowSlotB;
+void func_8010811C_snowball_summit(omObjData *);
+void func_8010AA78_snowball_summit(omObjData *);
+void func_8010AE74_snowball_summit(omObjData *);
+void func_8010B01C_snowball_summit(omObjData *);
+
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
@@ -477,7 +490,37 @@ void func_8010B158_snowball_summit(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B250_snowball_summit);
+void func_8010B250_snowball_summit(omObjData *obj) {
+    SnowSlotB *slot = (SnowSlotB *)&D_8010F9B8_snowball_summit[obj->work[0]];
+
+    if (slot->id != -1) {
+        switch (D_8010F880_snowball_summit) {
+            case 2:
+                if (slot->unk8 != 0) {
+                    func_8010811C_snowball_summit(obj);
+                }
+                if (slot->unk3C == 0) {
+                    func_8010AA78_snowball_summit(obj);
+                } else {
+                    func_8010AE74_snowball_summit(obj);
+                }
+                break;
+            case 3:
+                func_80105B9C_snowball_summit(obj->work[0]);
+                func_8010B01C_snowball_summit(obj);
+                break;
+            case 4:
+                func_80105B9C_snowball_summit(obj->work[0]);
+                func_8010B158_snowball_summit(obj);
+                break;
+            case 0:
+            case 1:
+            case 5:
+                func_80105B9C_snowball_summit(obj->work[0]);
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B34C_snowball_summit);
 
