@@ -133,9 +133,12 @@ extern s16 D_800CDD6A_main;
 extern HmfModel *HmfModelData;
 
 typedef struct LogJamWork10 {
-    /* 0x00 */ char unk00[6];
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
     /* 0x06 */ s16 digits;
-    /* 0x08 */ char unk08[4];
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
     /* 0x0C */ s16 sprite;
     /* 0x0E */ s16 sprite2;
 } LogJamWork10;
@@ -937,8 +940,6 @@ void func_80109B34_log_jam(void) {
     D_800EC1C0_minigame[D_800EBE28_minigame++] = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80109B8C_log_jam);
-
 typedef struct LogJamCloud {
     /* 0x00 */ s16 unk00;
     /* 0x02 */ s16 group;
@@ -950,10 +951,92 @@ typedef struct LogJamCloud {
     /* 0x14 */ f32 scaleX;
     /* 0x18 */ f32 scaleY;
     /* 0x1C */ f32 speed;
-    /* 0x20 */ char unk20[4];
+    /* 0x20 */ s32 unk20;
 } LogJamCloud; // sizeof 0x24
 
 extern LogJamCloud *D_8010E5D4_log_jam;
+
+typedef struct LogJamXY {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+} LogJamXY;
+
+extern f32 D_8010E07C_log_jam[];
+extern LogJamXY D_8010E054_log_jam[];
+s32 func_8010A300_log_jam(s32 arg0);
+void func_8010A0B0_log_jam(omObjData *obj);
+
+void func_80109B8C_log_jam(omObjData *obj) {
+    LogJamCloud *cloud;
+    s16 model;
+    s16 grp;
+    s16 i;
+    s16 j;
+
+    model = func_8000B108_main(0x340001, 0xA9);
+    obj->model[1] = model;
+    Hu3DModelPosSet(model, -100.0f, 0.0f, 115.0f);
+    model = Hu3DModelLink(model);
+    obj->model[2] = model;
+    Hu3DModelPosSet(model, 100.0f, 0.0f, 115.0f);
+    model = func_8000B108_main(0x340002, 0x89);
+    obj->model[3] = model;
+    Hu3DModelPosSet(model, -230.0f, 0.0f, 195.0f);
+    model = Hu3DModelLink(model);
+    obj->model[4] = model;
+    Hu3DModelPosSet(model, 230.0f, 0.0f, 195.0f);
+    D_8010E5CC_log_jam->unk00 = func_8010A300_log_jam(0x34000C);
+    grp = HuSprGrpCreate(3, 0);
+    func_80055024_main(grp, 0, D_8010E5CC_log_jam->unk00, 0);
+    func_80054904_main(grp, 0, 160, 120);
+    func_800550F4_main(grp, 0, 0);
+    func_80054FF8_main(grp, 0, 0);
+    HuSprAttrSet(grp, 0, 0x4000580C);
+    HuSprPriSet(grp, 0, 0xFF00);
+    func_80055024_main(grp, 1, D_8010E5CC_log_jam->unk08 = func_8010A300_log_jam(0x340010), 0);
+    func_80054904_main(grp, 1, 0, 40);
+    func_800550F4_main(grp, 1, 0);
+    func_80054FF8_main(grp, 1, 0);
+    HuSprAttrSet(grp, 1, 0x4000580C);
+    HuSprPriSet(grp, 1, 0xFF01);
+    func_80055458_main(grp, 1, 200);
+    func_80055024_main(grp, 2, D_8010E5CC_log_jam->unk02 = func_8010A300_log_jam(0x34000D), 0);
+    func_80054904_main(grp, 2, 0, 0);
+    func_800550F4_main(grp, 2, 0);
+    func_80054FF8_main(grp, 2, 0);
+    HuSprAttrSet(grp, 2, 0x403C);
+    HuSprPriSet(grp, 2, 0xFFFF);
+    D_8010E5CC_log_jam->unk04 = func_8010A300_log_jam(0x34000E);
+    D_8010E5CC_log_jam->unk0A = func_8010A300_log_jam(0x340011);
+    D_8010E5D4_log_jam = HuMemAllocTag(0xB4, 0x7918);
+    cloud = D_8010E5D4_log_jam;
+    for (i = 0; i < 5; i++, cloud++) {
+        cloud->unk00 = i;
+        cloud->group = HuSprGrpCreate(2, 0);
+        cloud->angle = rand8() % 360;
+        cloud->scale = D_8010E07C_log_jam[i];
+        cloud->x = D_8010E054_log_jam[i].x;
+        cloud->y = D_8010E054_log_jam[i].y;
+        cloud->scaleX = cloud->scaleY = 1.0f;
+        cloud->speed = -0.5f;
+        cloud->unk20 = 0;
+        for (j = 0; j < 2; j++) {
+            if (j == 0) {
+                func_80055024_main(cloud->group, 0, D_8010E5CC_log_jam->unk04, 0);
+            } else {
+                func_80055024_main(cloud->group, j, D_8010E5CC_log_jam->unk0A, 0);
+                func_80055458_main(cloud->group, j, 0xBE);
+            }
+            func_800550F4_main(cloud->group, j, 0);
+            func_80054FF8_main(cloud->group, j, 0);
+            HuSprAttrSet(cloud->group, j, 0x2000583C);
+            func_80054904_main(cloud->group, j, cloud->x, cloud->y);
+            HuSprScaleSet(cloud->group, j, cloud->scaleX, cloud->scaleY);
+            HuSprPriSet(cloud->group, j, i * 2 + j - 0xF1);
+        }
+    }
+    obj->func = (omObjFunc)func_8010A0B0_log_jam;
+}
 
 void func_8010A0B0_log_jam(omObjData *obj) {
     LogJamCloud *cloud;
