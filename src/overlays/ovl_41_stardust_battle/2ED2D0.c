@@ -193,6 +193,21 @@ void func_8010C44C_stardust_battle(void);
 s16 func_8000D550_main(s16, f32, f32, f32);
 void func_8010DF70_stardust_battle(s16);
 
+typedef struct StardustCam38 {
+    s16 unk0;
+    char pad2[0x1E];
+    s16 unk20;
+    char pad22[2];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+} StardustCam38;
+extern StardustCam38 *D_80114B10_stardust_battle;
+void func_80108C14_stardust_battle(omObjData *);
+void func_800E1490_minigame(u8);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -377,7 +392,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108AC4_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108B34_stardust_battle);
+void func_80108B34_stardust_battle(void) {
+    StardustCam38 *work;
+    omObjData *obj;
+
+    work = HuMemAllocTag(0x38, 0x7918);
+    D_80114B10_stardust_battle = work;
+    memset(work, 0, 0x38);
+    work->unk0 = -1;
+    work->unk20 = 0;
+    work->unk24 = 0;
+    work->unk28 = 0;
+    work->unk30 = 0;
+    work->unk34 = 0;
+    obj = omAddObj(3, 8, 0, -1, func_80108C14_stardust_battle);
+    D_800EC1C0_minigame[D_800EBE28_minigame] = obj;
+    omSetStatBit(obj, 0xA0);
+    func_80111FC0_stardust_battle(D_800EC1C0_minigame[D_800EBE28_minigame], (u32)work);
+    D_800EBE28_minigame++;
+    func_800E1490_minigame(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108C14_stardust_battle);
 
