@@ -190,7 +190,7 @@ void func_80107490_filesel(s32);
 
 s32 func_800452A0_main(void *, void *);
 
-void func_80111144_filesel(void);
+void func_80111144_filesel(omObjData *);
 
 extern Process *D_80114468_filesel;
 extern omObjData *D_8011446C_filesel;
@@ -3346,7 +3346,40 @@ void func_801110F0_filesel(u32 index) {
     func_8010642C_filesel(index);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111144_filesel);
+void func_80111144_filesel(omObjData *obj) {
+    f32 fade;
+    f32 sx;
+    f32 sy;
+    f32 tmp;
+    u32 idx;
+    s32 cnt;
+    s32 ang;
+    s32 dur;
+
+    idx = obj->work[0];
+    obj = (omObjData *)idx;
+    ang = D_801145E8_filesel[idx].unk04;
+    cnt = D_801145E8_filesel[idx].unk00;
+    dur = D_801145E8_filesel[idx].unk08;
+    tmp = 1.0f - cnt * 0.022222223f;
+    fade = (tmp < 0.0f) ? 0.0f : tmp;
+    ang += 27;
+    if (ang > 360.0f) {
+        ang -= 360.0f;
+    }
+    sx = 0.0f;
+    sy = 0.0f;
+    if (cnt >= dur) {
+        func_80110FB0_filesel((u32)obj);
+    } else {
+        sx = sindf(ang) * 0.3f * fade;
+        sy = 1.0f / (sx + 1.0f) - 1.0f;
+    }
+    D_801145E8_filesel[idx].unk04 = ang;
+    D_801145E8_filesel[idx].unk00 = cnt + 1;
+    func_80106550_filesel(idx, sx + 0.8f, sy + 0.8f, sx + 0.8f);
+    func_80106550_filesel(idx + 3, sx + 0.8f, sy + 0.8f, sx + 0.8f);
+}
 
 void func_8011132C_filesel(u32 index) {
     func_80110E70_filesel(index, func_80111144_filesel);
