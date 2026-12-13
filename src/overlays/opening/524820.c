@@ -158,7 +158,10 @@ typedef struct OpDemoObj {
     /* 0x00 */ s32 active;
     /* 0x04 */ s32 time;
     /* 0x08 */ s32 maxTime;
-    /* 0x0C */ u8 color[4];
+    /* 0x0C */ union {
+        u8 color[4];
+        s32 model;
+    } u;
     /* 0x10 */ s16 model;
     /* 0x12 */ char unk_12[0x2A];
 } OpDemoObj; // sizeof 0x3C
@@ -897,7 +900,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112A74_opening);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112BA0_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112C8C_opening);
+void func_80112C8C_opening(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.model;
+
+    if (D_80117388_opening[index].time >= D_80117388_opening[index].maxTime) {
+        opMotionTimeSet(model, 0);
+        D_80117388_opening[index].time = 0;
+    } else {
+        D_80117388_opening[index].time++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112D30_opening);
 
@@ -932,10 +945,10 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80114250_opening);
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeDraw);
 
 void opWipeColorSet(s32 index, u8 r, u8 g, u8 b, u8 a) {
-    D_80117388_opening[index].color[0] = r;
-    D_80117388_opening[index].color[2] = b;
-    D_80117388_opening[index].color[1] = g;
-    D_80117388_opening[index].color[3] = a;
+    D_80117388_opening[index].u.color[0] = r;
+    D_80117388_opening[index].u.color[2] = b;
+    D_80117388_opening[index].u.color[1] = g;
+    D_80117388_opening[index].u.color[3] = a;
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeInMain);
