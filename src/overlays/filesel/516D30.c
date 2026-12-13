@@ -3370,7 +3370,33 @@ void func_80110CC0_filesel(s32 index) {
     D_80114598_filesel[index].obj = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80110D0C_filesel);
+typedef struct FileselPath {
+    /* 0x00 */ Vec from;
+    /* 0x0C */ Vec to;
+    /* 0x18 */ char unk18[0x44];
+} FileselPath; // sizeof 0x5C
+extern FileselPath D_8011459C_filesel[];
+
+void func_80110D0C_filesel(omObjData *obj) {
+    Vec from;
+    Vec to;
+    Vec pos;
+    f32 rate;
+    f32 t;
+    s32 idx;
+
+    idx = obj->work[0];
+    obj = (omObjData *)idx;
+    rate = (f32)D_801145E8_filesel[idx].unk00 / (f32)D_801145E8_filesel[idx].unk08;
+    t = (rate > 1.0f) ? 1.0f : rate;
+    HuVecCopy3F(&from, &D_8011459C_filesel[idx].from);
+    HuVecCopy3F(&to, &D_8011459C_filesel[idx].to);
+    HuVecCopyXYZ(&pos, (to.x - from.x) * t + from.x, (to.y - from.y) * t + from.y, (to.z - from.z) * t + from.z);
+    func_801064DC_filesel((s32)obj, pos.x, pos.y, pos.z);
+    if (t > 1.0f) {
+        func_80110CC0_filesel(idx);
+    }
+}
 
 void func_80110E70_filesel(s32 index, omObjFunc func) {
     omObjData *obj;
@@ -3462,11 +3488,6 @@ void func_8011139C_filesel(s32 index) {
     D_80114598_filesel[index].obj = NULL;
 }
 
-typedef struct FileselPath {
-    /* 0x00 */ Vec from;
-    /* 0x0C */ Vec to;
-    /* 0x18 */ char unk18[0x44];
-} FileselPath; // sizeof 0x5C
 void func_801113E8_filesel(omObjData *obj) {
     Vec from;
     Vec to;
@@ -3503,7 +3524,6 @@ void func_801113E8_filesel(omObjData *obj) {
     }
 }
 
-extern FileselPath D_8011459C_filesel[];
 void func_80111660_filesel(s32 from, s32 to, s32 dur) {
     Vec pts[3] = {
         { -400.0f, 0.0f, 0.0f },
