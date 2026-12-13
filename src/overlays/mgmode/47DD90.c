@@ -456,8 +456,6 @@ void func_801188BC_mgmode(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801189C4_mgmode);
-
 typedef struct MgModeSpark {
     /* 0x00 */ char unk00[4];
     /* 0x04 */ f32 scale;
@@ -474,6 +472,33 @@ typedef struct MgModeSparkState {
     /* 0x06 */ char unk06[0x52];
     /* 0x58 */ MgModeSpark *sparks;
 } MgModeSparkState;
+
+void func_801189C4_mgmode(s16 model) {
+    HmfData *hmf;
+    MgModeFxWork *w;
+    MgModeSpark *p;
+    s16 i;
+    s16 r;
+    s16 n;
+
+    hmf = HmfModelData[model].hmf;
+    w = (MgModeFxWork *)HmfModelData[model].unkBC;
+    p = ((MgModeSparkState *)w)->sparks;
+    r = w->unk08;
+    n = hmf->unk1A;
+    for (i = 0; i < n; i++, p++) {
+        if (p->pos.y <= 0.0f) {
+            p->pos.x = (((rand8() << 1) * r) >> 8) + w->unk1C - r;
+            p->pos.y = w->unk20;
+            p->pos.z = (((rand8() << 1) * r) >> 8) + w->unk24 - r;
+            p->vel.x = (s32)((rand8() * 5u >> 7) - 5) / 2;
+            p->vel.y = 0.0f;
+            p->vel.z = (s32)((rand8() * 5u >> 7) - 5) / 2;
+            p->alpha = 2.0f;
+            return;
+        }
+    }
+}
 
 void func_80118B8C_mgmode(s16 modelId) {
     MgModeSparkState *st;
