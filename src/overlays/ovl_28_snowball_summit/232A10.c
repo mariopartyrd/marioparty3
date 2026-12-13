@@ -167,6 +167,16 @@ extern s32 D_8010F5C8_snowball_summit;
 
 extern s16 D_801101F0_snowball_summit;
 
+typedef struct SnowSlot9C {
+    char pad0[4];
+    s32 state;
+    char pad8[0x34];
+    s32 unk3C;
+    char pad40[0x5C];
+} SnowSlot9C;
+void func_80045ED0_main(s32);
+extern s32 D_800A178C_main[][6];
+
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
@@ -450,7 +460,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B01C_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B158_snowball_summit);
+void func_8010B158_snowball_summit(omObjData *obj) {
+    u32 idx = obj->work[0];
+    SnowSlot9C *slot = (SnowSlot9C *)&D_8010F9B8_snowball_summit[idx];
+    s32 voice = D_800A178C_main[GwPlayer[idx].chr][0];
+
+    if (D_80110044_snowball_summit != 0) {
+        if (slot->unk3C == 0 && slot->state != 9) {
+            func_80107CA4_snowball_summit(obj, 9);
+            func_8001C814_main(obj->model[0], 2, 0);
+            func_80045ED0_main(voice | 0x2F);
+        }
+    } else if (slot->state != 10) {
+        func_80107CA4_snowball_summit(obj, 10);
+        func_8001C814_main(obj->model[0], 2, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B250_snowball_summit);
 
