@@ -83,7 +83,7 @@ typedef struct CurtainSlot84 {
     char pad18[0x6C];
 } CurtainSlot84;
 extern CurtainSlot84 D_8010B534_curtain_call[];
-void func_80106988_curtain_call(omObjData *, s32);
+void func_80106988_curtain_call(omObjData *, s8);
 void func_801066C4_curtain_call(omObjData *, s32);
 
 extern s16 D_8010CE78_curtain_call[];
@@ -97,6 +97,9 @@ typedef struct CcSlot84 {
 extern u8 D_8010CE80_curtain_call[];
 extern u8 D_8010CF01_curtain_call;
 extern u8 D_8010CF28_curtain_call[];
+
+void func_80045ED0_main(s32);
+extern s32 D_8010B0C0_curtain_call[];
 
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
@@ -245,7 +248,42 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B38
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801067A8_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80106988_curtain_call);
+typedef struct CurtainMotionCtl {
+    omObjData *obj;
+    s16 unk4;
+    s16 motion;
+} CurtainMotionCtl;
+
+void func_80106988_curtain_call(omObjData *obj, s8 motion) {
+    u32 index = obj->work[0];
+    s8 chr = GwPlayer[index].chr;
+    CurtainMotionCtl *ctl = (CurtainMotionCtl *)&D_8010B534_curtain_call[index];
+    s8 attr = 0;
+
+    if (ctl->motion != motion) {
+        switch (motion) {
+            case 4:
+            case 5:
+            case 6:
+            case 8:
+                attr = 0;
+                break;
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 7:
+                attr = 2;
+                break;
+        }
+        func_8001C92C_main(obj->model[0], 1.0f);
+        func_80105C3C_curtain_call(obj, motion, 0, 10, attr);
+        ctl->motion = motion;
+        if (motion == 4) {
+            func_80045ED0_main((D_8010B0C0_curtain_call[chr] << 16) | 0x2F);
+        }
+    }
+}
 
 void func_80106AB4_curtain_call(omObjData *obj) {
     CurtainSlot84 *slot;
