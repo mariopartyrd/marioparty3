@@ -28,6 +28,17 @@ extern omObjData *D_8010DE80_aces_high;
 extern u16 D_8010DF20_aces_high;
 void func_8010CA6C_aces_high(omObjData *);
 
+typedef struct AcesHigh74 {
+    char pad[0x54];
+    s32 unk54;
+} AcesHigh74;
+typedef struct AcesHighWork74 {
+    char pad[0x74];
+    AcesHigh74 *unk74;
+} AcesHighWork74;
+extern s32 *D_8010DE70_aces_high[];
+void func_80047E90_main(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
 void func_80105E44_aces_high(omObjData *obj) {
@@ -142,7 +153,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B760_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B9F4_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010BCC4_aces_high);
+void func_8010BCC4_aces_high(void) {
+    s32 *list;
+    AcesHighWork74 *new_var;
+    s32 i;
+    s32 j;
+    for (i = 0; i < 4; i++) {
+        list = D_8010DE70_aces_high[i];
+        for (j = 0; j < 5; j++) {
+            if (list[j] != 0) {
+                func_80047E90_main(list[j], 1);
+            }
+        }
+
+        new_var = (AcesHighWork74 *)D_8010DE68_aces_high[i]->data;
+        for (j = 0; j < 4; j++) {
+            new_var->unk74->unk54 = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010BD84_aces_high);
 
