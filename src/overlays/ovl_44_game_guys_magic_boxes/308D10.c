@@ -64,6 +64,23 @@ extern u8 D_8010C250_game_guys_magic_boxes;
 extern u8 D_8010C9CA_game_guys_magic_boxes;
 extern s16 D_8010C9CC_game_guys_magic_boxes;
 
+typedef struct MagicSpr {
+    u16 id;
+    u16 unk2;
+    s16 unk4;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+    char padE[2];
+    s32 unk10;
+    f32 sx;
+    f32 sy;
+} MagicSpr;
+void func_8000BF00_main(u16, s32);
+void func_8000BE5C_main(u16, f32, f32);
+void func_8000BBFC_main(u16, s16);
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -262,7 +279,18 @@ void func_80109CFC_game_guys_magic_boxes(MagicBoxesShape *shape, s16 arg1, s16 a
     shape->unk18 = arg9;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109D3C_game_guys_magic_boxes);
+void func_80109D3C_game_guys_magic_boxes(MagicSpr *spr, u8 show) {
+    func_8000BCC8_main(spr->id, spr->unk2);
+    func_8000BBFC_main(spr->id, spr->unk4);
+    func_8000BBD4_main(spr->id, spr->x + spr->w / 2, spr->y + spr->h / 2);
+    func_8000BF00_main(spr->id, spr->unk10);
+    func_8000BE5C_main(spr->id, spr->sx, spr->sy);
+    if (show == 1) {
+        func_8000BB54_main(spr->id);
+    } else {
+        func_8000BB94_main(spr->id);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80109E1C_game_guys_magic_boxes);
 
