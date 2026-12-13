@@ -968,6 +968,17 @@ void func_80110FA0_puddle_paddle(f32 mtx[4][4], f32 *out) {
     *out = mtx[3][0] * mtx[0][2] + mtx[3][1] * mtx[1][2] + mtx[3][2] * mtx[2][2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80111038_puddle_paddle);
+void func_80111038_puddle_paddle(f32 x, f32 y, f32 z, f32 rotX, f32 rotY, f32 rotZ, HuMtx4F out) {
+    HuMtx4F trans;
+    HuMtx4F mtxX;
+    HuMtx4F mtxY;
+    HuMtx4F rot;
+
+    func_80110DC4_puddle_paddle(trans, x, y, z);
+    func_80110E1C_puddle_paddle(mtxX, rotX);
+    func_80110E84_puddle_paddle(mtxY, rotY);
+    func_80110EEC_puddle_paddle(mtxX, mtxY, rot);
+    func_80110EEC_puddle_paddle(rot, trans, out);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801110F0_puddle_paddle);
