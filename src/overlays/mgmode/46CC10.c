@@ -60,7 +60,7 @@ extern Vec D_8011AA80_mgmode[][25];
 
 void func_8010BD98_mgmode(omObjData *);
 extern u8 D_80118EB1_mgmode;
-extern u16 D_80118EB4_mgmode;
+extern s16 D_80118EB4_mgmode;
 
 extern s16 D_8011B884_mgmode;
 extern Gfx D_80119290_mgmode[];
@@ -1637,4 +1637,30 @@ void func_8010BD28_mgmode(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_8010BD98_mgmode);
+void func_8010BD98_mgmode(omObjData *obj) {
+    if (WipeStatGet() != 0) {
+        return;
+    }
+    func_8005F524_main();
+    if (D_80118EB2_mgmode != 0) {
+        func_80118CD8_mgmode();
+    }
+    func_80116D4C_mgmode();
+    D_80118EB4_mgmode &= 0xF;
+    _ClearFlag(0x1C);
+    if (D_80118EB4_mgmode == 0) {
+        omOvlReturnEx(1);
+    } else if (D_80118EB4_mgmode == 2) {
+        if (D_8011B95A_mgmode == 0x68) {
+            _SetFlag(0x1C);
+        }
+        if (D_8011B95A_mgmode == 0x70) {
+            _SetFlag(0x1C);
+            omOvlCallEx(D_8011B95A_mgmode, D_8011B950_mgmode, 0x82);
+        } else {
+            omOvlCallEx(D_8011B95A_mgmode, D_8011B950_mgmode, 0x84);
+        }
+    } else {
+        omOvlGotoEx(D_8011B95A_mgmode, D_8011B950_mgmode, 0x82);
+    }
+}
