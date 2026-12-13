@@ -121,7 +121,7 @@ s16 func_80055810_main(void *); /* extern */
 
 s32 func_80113ED4_msetup(UnkStarLift *arg0);
 
-void func_8010BA6C_msetup(s32, s32);
+void func_8010BA6C_msetup(s16, s16);
 
 void func_8010BC18_msetup(s32, s32);
 
@@ -365,7 +365,51 @@ s16 func_8010BA3C_msetup(void) {
     return D_800CC69C_main[D_8011A890_msetup].unkA8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BA6C_msetup);
+typedef struct MsetupDrop {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ s16 idx;
+    /* 0x12 */ s16 state;
+} MsetupDrop; // sizeof 0x14
+extern MsetupDrop D_8011A9E0_msetupDrop[];
+extern Vec D_80119A0C_msetup[];
+extern Vec D_80119A3C_msetup[];
+extern f32 D_80119A54_msetup[];
+extern f32 D_80119A64_msetup[];
+extern s16 D_80119A6C_msetup[];
+extern Process *D_8011A898_msetup[];
+void func_8010BEF8_msetup(void);
+
+void func_8010BA6C_msetup(s16 start, s16 end) {
+    Vec *pos;
+    f32 *val;
+    s32 i;
+    s16 wait;
+    Vec *v;
+    Process *proc;
+
+    if (end != 2) {
+        pos = D_80119A0C_msetup;
+        val = D_80119A54_msetup;
+    } else {
+        pos = D_80119A3C_msetup;
+        val = D_80119A64_msetup;
+    }
+    wait = D_80119A6C_msetup[D_8011A938_msetup];
+    for (i = start; i < end; i++) {
+        D_8011A9E0_msetupDrop[i].state = 0;
+        D_8011A9E0_msetupDrop[i].idx = i;
+        D_8011A9E0_msetupDrop[i].pos = pos[i];
+        v = &D_8011A9E0_msetupDrop[i].pos;
+        D_8011A9E0_msetupDrop[i].unk0C = val[i];
+        proc = omAddPrcObj(func_8010BEF8_msetup, 0x4000, 0xC00, 0);
+        D_8011A898_msetup[i] = proc;
+        proc->user_data = v;
+        if (wait != 0) {
+            HuPrcSleep(wait);
+        }
+    }
+}
 
 void func_8010BBF4_msetup(s16 arg0) {
     func_8010BA6C_msetup(0, arg0);
