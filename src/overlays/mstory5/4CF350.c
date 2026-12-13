@@ -3832,7 +3832,85 @@ void func_80111FE8_mstory5(omObjData *obj) {
     D_801153D4_mstory5 = func_80110200_mstory5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80112104_mstory5);
+typedef struct MStory5Spark {
+    /* 0x00 */ f32 t;
+    /* 0x04 */ Vec pos;
+    /* 0x10 */ Vec vel;
+} MStory5Spark; // sizeof 0x1C
+extern MStory5Spark D_801154F8_mstory5[16];
+extern omObjData *D_80115460_mstory5;
+typedef struct SprModelEntry {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ u8 pad[0x22];
+} SprModelEntry;
+extern SprModelEntry *D_800CBB60_main;
+s32 func_80014618_main(s16, s32);
+void func_80014794_main(s16, s32);
+void func_800147FC_main(s16, s32, s32, s32);
+
+void func_80112104_mstory5(void) {
+    omObjData *obj;
+    void *data;
+    s32 base;
+    s32 r;
+    s16 spr;
+    s16 model;
+    s32 i;
+    f32 s;
+
+    obj = omAddObj(0x14, 0x14, 1, -1, NULL);
+    D_80115460_mstory5 = obj;
+    for (i = 0; i < 16; i++) {
+        if (i == 0) {
+            data = DataRead(0x1D0036);
+            r = HmfSprModelCreate(data, 0xA89, 8);
+            base = r;
+            DataClose(data);
+        } else {
+            r = func_80014618_main(base, 8);
+        }
+        spr = r;
+        func_800147FC_main(spr, 0xF0, 0x40, 8);
+        func_80014794_main(spr, 0x80);
+        model = D_800CBB60_main[spr].model;
+        Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+        Hu3DModelRotSet(model, 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(model, 0.0f, 0.0f, 0.0f);
+        func_8001C2FC_main(model, 0x70000000, 0x70000000);
+        func_8001C814_main(model, 2, 2);
+        func_8001C258_main(model, 4, 4);
+        obj->model[i + 1] = model;
+        D_801154F8_mstory5[i].t = -10.0f;
+        D_801154F8_mstory5[i].pos.x = 0.0f;
+        D_801154F8_mstory5[i].pos.y = 0.0f;
+        D_801154F8_mstory5[i].pos.z = 0.0f;
+        D_801154F8_mstory5[i].vel.x = 0.0f;
+        D_801154F8_mstory5[i].vel.y = 0.0f;
+        D_801154F8_mstory5[i].vel.z = 0.0f;
+    }
+    D_80115464_mstory5 = func_80110200_mstory5;
+    while (TRUE) {
+        ((void (*)(omObjData *))D_80115464_mstory5)(obj);
+        for (i = 0; i < 16; i++) {
+            if (D_801154F8_mstory5[i].t < 0.0f) {
+                continue;
+            }
+            func_8001C258_main(obj->model[i + 1], 4, 0);
+            s = D_801154F8_mstory5[i].t / 40.0f * 3.0f + 1.0f;
+            Hu3DModelScaleSet(obj->model[i + 1], s, s, s);
+            Hu3DModelPosSet(obj->model[i + 1], D_801154F8_mstory5[i].pos.x, D_801154F8_mstory5[i].pos.y, D_801154F8_mstory5[i].pos.z);
+            D_801154F8_mstory5[i].pos.x += D_801154F8_mstory5[i].vel.x;
+            D_801154F8_mstory5[i].pos.y += D_801154F8_mstory5[i].vel.y;
+            D_801154F8_mstory5[i].pos.z += D_801154F8_mstory5[i].vel.z;
+            D_801154F8_mstory5[i].t++;
+            if (D_801154F8_mstory5[i].t >= 40.0f) {
+                func_8001C258_main(obj->model[i + 1], 4, 4);
+                D_801154F8_mstory5[i].t = -10.0f;
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80112514_mstory5);
 
