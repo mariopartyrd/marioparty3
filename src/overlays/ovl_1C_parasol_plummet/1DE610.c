@@ -84,6 +84,15 @@ typedef struct ParasolWork5C {
     s32 unk48;
 } ParasolWork5C;
 
+typedef struct ParasolSpin5C {
+    char pad0[0xC];
+    f32 spin;
+    char pad10[4];
+    s32 flags;
+    char pad18[0x28];
+    s32 timer;
+} ParasolSpin5C;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -115,7 +124,27 @@ void func_8010687C_parasol_plummet(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010693C_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801069E4_parasol_plummet);
+void func_801069E4_parasol_plummet(omObjData *obj) {
+    ParasolSpin5C *work = obj->data;
+    s32 flags = work->flags;
+
+    if (!(flags & 2)) {
+        return;
+    }
+    if (flags & 0x40) {
+        return;
+    }
+    work->spin += 30.0f;
+    if (work->spin >= 360.0f) {
+        work->spin -= 360.0f;
+    }
+    if (--work->timer == 0) {
+        work->flags = (work->flags | 1) & ~2;
+        func_8001C5B4_main(obj->model[0], obj->motion[1]);
+        func_8001C814_main(obj->model[0], 2, 2);
+        work->spin = 0.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80106AB4_parasol_plummet);
 
