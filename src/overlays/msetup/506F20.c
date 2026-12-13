@@ -202,7 +202,52 @@ extern TextWindow *D_800CC69C_main;
 
 extern s8 D_800CBB6E_main[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
+void func_8010E044_msetup(omObjData *obj, s16 index, s16 value, f32 x, f32 y, f32 z);
+extern omObjData *D_80119AF0_msetup;
+
+void func_8010ACC0_msetup(s16 m0, s16 m3) {
+    f32 ang;
+    f32 t;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 s;
+    f32 r;
+    s32 i;
+    f32 dAng;
+    f32 dY;
+    f32 dT;
+
+    ang = 330.0f;
+    dAng = -4.0f;
+    t = 0.0f;
+    dT = 5.625f;
+    y = 260.0f;
+    dY = -18.571428f;
+    x = -86.0f;
+    z = 617.0f;
+    for (i = 0; i < 15; i++) {
+        Hu3DModelPosSet(m0, x, y, z);
+        Hu3DModelPosSet(m3, x, 0.0f, z);
+        r = y + 100.0f;
+        func_8010E044_msetup(D_80119AF0_msetup, 0, 100, x, r, z);
+        func_8010E044_msetup(D_80119AF0_msetup, 1, 100, x, r, z);
+        r = (1.0 - y * 0.009) * 0.6;
+        if (r < 0.0f) {
+            r = 0.0f;
+        }
+        Hu3DModelScaleSet(m3, r, 1.0f, r);
+        ang += dAng;
+        y += dY;
+        t += dT;
+        r = 500.0f - sindf(t) * 500.0f;
+        x = r * sindf(ang) + 194.0f;
+        z = r * cosdf(ang) + 197.0f;
+        HuPrcVSleep();
+    }
+    Hu3DModelPosSet(m0, 194.0f, 0.0f, 197.0f);
+    Hu3DModelPosSet(m3, 194.0f, 0.0f, 197.0f);
+}
 
 typedef struct MsetupAnimSlot {
     /* 0x00 */ s16 link;
