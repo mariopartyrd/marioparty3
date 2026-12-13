@@ -19,7 +19,8 @@ typedef struct SplinePath {
 f32 func_80018ACC_main(f32 *, f32 *, f32);
 
 typedef struct UnkStaff {
-    char unk_00[0x18];
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec rot;
     s16 unk_18;
     s16 unk_1A;
     s16 unk_1C;
@@ -54,7 +55,7 @@ typedef struct StaffModelDef {
 } StaffModelDef; // sizeof 0x28
 
 void func_80105E6C_staff(StaffModelDef *, s16 *, s32);
-void func_8010C680_staff(s16 *, s32 *, f32 *, void *);
+void func_8010C680_staff(s16 *, f32 *, f32 *, UnkStaff *);
 void func_8010C8F4_staff(UnkStaff_1 *);
 void func_8010CD74_staff(UnkStaff_1 *);
 void func_8010CFD4_staff(UnkStaff *);
@@ -723,7 +724,57 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/staff/5436A0", D_801113F0_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010BF84_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010C680_staff);
+void func_8010C680_staff(s16 *state, f32 *angle, f32 *rotY, UnkStaff *statue) {
+    Vec buf;
+    Vec *pos = &buf;
+    f32 c;
+    f32 rot;
+
+    *pos = statue->pos;
+
+    switch (*state) {
+        case 0:
+            pos->x += 6.2666669f;
+            if (pos->x >= 260.0f) {
+                (*state)++;
+                *angle = 0.0f;
+            }
+            break;
+        case 1:
+            *angle += 12.0f;
+            if (*angle >= 180.0f) {
+                *angle = 180.0f;
+                (*state)++;
+            }
+            c = cosdf(*angle) * 6.2666669f;
+            pos->x += c;
+            rot = 90.0f - *angle;
+            *rotY = rot;
+            break;
+        case 2:
+            pos->x -= 6.2666669f;
+            if (pos->x <= -680.0f) {
+                (*state)++;
+                *angle = 0.0f;
+            }
+            break;
+        case 3:
+            *angle += 12.0f;
+            if (*angle >= 180.0f) {
+                *angle = 180.0f;
+                *state = 0;
+            }
+            c = cosdf(*angle) * -6.2666669f;
+            pos->x += c;
+            rot = *angle + -90.0f;
+            *rotY = rot;
+            break;
+    }
+    statue->pos.x = pos->x;
+    Hu3DModelPosSet(statue->unk_18, pos->x, pos->y, pos->z);
+    Hu3DModelPosSet(statue->unk_1E, pos->x, 0.0f, pos->z);
+    Hu3DModelRotSet(statue->unk_18, statue->rot.x, *rotY - 8.0f, statue->rot.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_8010C8F4_staff);
 
@@ -779,7 +830,7 @@ void func_8010D1E8_staff(void) {
     UnkStaff sp20[8];
     UnkStaff_1 sp120[3];
     s16 sp1A8;
-    s32 sp1AC;
+    f32 sp1AC;
     f32 sp1B0;
     s16 var_v0;
     s16 *temp_s2;
@@ -810,7 +861,7 @@ void func_8010D1E8_staff(void) {
     *temp_s2 = 0;
     sp1A8 = 0;
     sp1B0 = 90.0f;
-    sp1AC = 0;
+    sp1AC = 0.0f;
     for (var_s0 = 0; var_s0 >= 0;) {
         if (var_s0 != *temp_s2) {
             if (*temp_s2 == -1) {
