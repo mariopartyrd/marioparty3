@@ -1708,7 +1708,107 @@ s32 func_8010A498_option(void) {
     return sel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010A66C_option);
+s32 func_8010A498_option(void);
+void func_80112A44_option(void);
+void func_8010FFDC_option(void);
+extern Vec D_801137FC_option;
+extern Vec D_80113808_option;
+extern Vec D_80113814_option;
+extern Vec D_80113820_option;
+
+void func_8010A66C_option(void) {
+    Vec pos;
+    Vec at;
+    s32 sel;
+    s32 ret;
+
+    func_8001F38C_main(0, 0x40, 0x40);
+    func_801123D8_option();
+    HuAudSeqPlay(0x4A);
+    WipeCreateIn(11, 16);
+    HuPrcSleep(16);
+    sel = func_8010A498_option();
+    func_801133A0_option(0);
+    switch (sel) {
+        case 4:
+            HuVecCopy3F(&pos, &D_801137FC_option);
+            HuVecCopy3F(&at, &D_80113808_option);
+            pos.z -= 200.0f;
+            func_80106F88_option(&pos, &at, 20);
+            HuPrcSleep(20);
+            HuAudFXPlay(0x2EB);
+            func_801132AC_option(1, 0);
+            func_801132E4_option(1, 0);
+            func_80113300_option(1);
+            pos.z += 200.0f;
+            func_80106F88_option(&pos, &at, 20);
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            ret = sel;
+            func_8010FFDC_option();
+            WipeColorSet(255, 255, 255);
+            WipeCreateOut(11, 20);
+            HuAudSeqFadeOut(20);
+            HuPrcSleep(20);
+            break;
+        case 5:
+            HuVecCopy3F(&pos, &D_80113814_option);
+            HuVecCopy3F(&at, &D_80113820_option);
+            pos.z -= 200.0f;
+            func_80106F88_option(&pos, &at, 20);
+            HuPrcSleep(20);
+            HuAudFXPlay(0x2EB);
+            func_801132AC_option(1, 0);
+            func_8011331C_option(1, 12, 0);
+            func_801132E4_option(1, 0);
+            func_80113300_option(1);
+            pos.z += 200.0f;
+            func_80106F88_option(&pos, &at, 20);
+            ret = sel;
+            func_8010FFDC_option();
+            WipeColorSet(255, 255, 255);
+            WipeCreateOut(11, 20);
+            HuAudSeqFadeOut(20);
+            HuPrcSleep(20);
+            break;
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        default:
+            sel = 9;
+            break;
+    }
+    ret = sel;
+    func_80112A44_option();
+    func_8005F524_main();
+    omOvlKill();
+    switch (ret) {
+        case 4:
+            omOvlGotoEx(0x7B, 1, 0x91);
+            break;
+        case 5:
+            omOvlGotoEx(0x7B, 2, 0x91);
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        default:
+            omOvlReturnEx(1);
+            break;
+    }
+    omDelPrcObj(D_80114770_option);
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_8010A8DC_option(s32 mode, s32 *x, s32 *y) {
     s32 posX = 160;
