@@ -398,7 +398,35 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BDE0_mstory2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49BD40", D_8011BDF4_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_80105DB4_mstory2);
+extern s16 D_8011B944_mstory2;
+extern s16 D_8011C642_mstory2;
+void func_80105DB4_mstory2(omObjData *obj) {
+    s16 next = D_8011B946_mstory2;
+
+    switch (D_8011B946_mstory2) {
+        case 0:
+            HuAudSeqPlay(D_8011C640_mstory2 == 0 ? 0x2C : 0x26);
+            next++;
+            break;
+        case 1:
+            if (WipeStatGet() == 0) {
+                next++;
+            }
+            break;
+        case 2:
+            if (D_8011C640_mstory2 != 0 && D_8011B944_mstory2 == 1 && (D_800D5558_main[D_8011C642_mstory2] & 0x1000)) {
+                next++;
+            }
+            break;
+        case 4:
+            D_8011B948_mstory2 = 1;
+        case 3:
+        default:
+            obj->func = func_80105F4C_mstory2;
+            break;
+    }
+    D_8011B946_mstory2 = next;
+}
 
 void func_80105EA4_mstory2(void) {
     D_8011B946_mstory2 = 3;
