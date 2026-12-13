@@ -81,9 +81,42 @@ typedef struct MpiqData10 {
 } MpiqData10;
 extern f32 D_8010CAAC_mpiq[];
 
+void func_8004AD70_main(void);
+s32 func_800E6F40_minigame(omObjData *);
+void func_80105D60_mpiq(void);
+extern u8 D_8010C686_mpiq[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
+void func_80105C60_mpiq(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        func_8004AD70_main();
+        HuAudSeqFadeOut(30);
+        WipeCreateOut(0, 20);
+    }
+    switch ((u8)func_800E6F40_minigame(obj)) {
+        case 3:
+            if (D_8010C9D8_mpiq != -1) {
+                D_8010C686_mpiq[0] = 0;
+                D_8010C686_mpiq[0x12] = D_8010C9D8_mpiq;
+            } else {
+                D_8010C686_mpiq[0] = 4;
+            }
+            break;
+        case 5:
+            if (D_8010C9D8_mpiq != -1) {
+                GwPlayer[D_8010C9D8_mpiq].bonusCoin += 10;
+            }
+            WipeCreateOut(0, 20);
+            obj->func = (void (*)(omObjData *))func_80105D60_mpiq;
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+            break;
+    }
+}
 
 void func_80105D60_mpiq(void) {
     if (WipeStatGet() == 0) {
