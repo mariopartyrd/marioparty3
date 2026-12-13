@@ -95,6 +95,9 @@ void func_8010AB54_mstory3(void);
 
 extern s16 D_80115DC0_mstory3[];
 
+extern s16 D_80115284_mstory3;
+extern s16 D_80115B90_mstory3;
+
 void func_801059A0_mstory3(void) {
     func_80105C1C_mstory3();
 }
@@ -152,7 +155,36 @@ void func_80105B60_mstory3(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105C1C_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_80105D98_mstory3);
+void func_80105D98_mstory3(omObjData *obj) {
+    s16 state = D_80115286_mstory3;
+
+    switch (D_80115286_mstory3) {
+        case 0:
+            HuAudSeqPlay(0x26);
+            state++;
+            break;
+        case 1:
+            if (WipeStatGet() == 0) {
+                state++;
+            }
+            break;
+        case 2:
+            if (D_80115284_mstory3 == 1) {
+                if (D_800D5558_main[D_80115B90_mstory3] & 0x1000) {
+                    state++;
+                }
+            }
+            break;
+        case 3:
+            obj->func = func_80105EE4_mstory3;
+            state++;
+            break;
+        default:
+            obj->func = func_80105EE4_mstory3;
+            break;
+    }
+    D_80115286_mstory3 = state;
+}
 
 void func_80105E8C_mstory3(void) {
     D_80115286_mstory3 = 3;
