@@ -1365,7 +1365,70 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F5
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F80C_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F9FC_puddle_paddle);
+typedef struct PuddleCollider {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ char unk04[0x8C];
+    /* 0x90 */ Vec pos;
+    /* 0x9C */ char unk9C[0x28];
+    /* 0xC4 */ f32 height;
+    /* 0xC8 */ char unkC8[0x14];
+    /* 0xDC */ f32 radius;
+} PuddleCollider;
+
+typedef struct PuddleMover {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ f32 radius;
+} PuddleMover;
+
+s32 func_8010F9FC_puddle_paddle(PuddleCollider *col, PuddleMover *m) {
+    Vec pos;
+    Vec vel;
+    Vec next;
+    Vec diff;
+    f32 dist;
+
+    pos.x = m->pos.x;
+    pos.y = m->pos.y;
+    pos.z = m->pos.z;
+    vel.x = m->vel.x;
+    vel.y = m->vel.y;
+    vel.z = m->vel.z;
+    next.x = pos.x + vel.x;
+    next.y = pos.y + vel.y;
+    next.z = pos.z + vel.z;
+    diff.x = col->pos.x - next.x;
+    diff.y = col->pos.y - next.y;
+    diff.z = col->pos.z - next.z;
+    dist = HuSqrtf(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+    if (!(dist <= m->radius + col->radius)) {
+        return 0;
+    }
+    if (col->flags & 0x10) {
+        return 1;
+    }
+    if (dist != 0.0f) {
+        diff.x /= dist;
+        diff.x = (m->radius + col->radius) * diff.x;
+        diff.y /= dist;
+        diff.y = (m->radius + col->radius) * diff.y;
+        diff.z /= dist;
+        diff.z = (m->radius + col->radius) * diff.z;
+    }
+    next.x = col->pos.x - diff.x;
+    next.y = col->pos.y - diff.y;
+    next.z = col->pos.z - diff.z;
+    do {
+    } while (0);
+    vel.x = next.x - pos.x;
+    vel.y = next.y - pos.y;
+    vel.z = next.z - pos.z;
+    m->vel.x = vel.x;
+    m->vel.y = vel.y;
+    m->vel.z = vel.z;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010FBD4_puddle_paddle);
 
