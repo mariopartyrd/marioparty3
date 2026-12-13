@@ -1,4 +1,7 @@
 #include "common.h"
+extern Vec D_80115400_mstory3[];
+extern Vec D_80115430_mstory3[];
+
 extern s16 D_80115C9C_mstory3[];
 extern s16 D_80115CA2_mstory3[];
 
@@ -2032,7 +2035,56 @@ void func_80113BB0_mstory3(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80113E68_mstory3);
+void func_80113E68_mstory3(omObjData *obj) {
+    Vec pos;
+    PathInfo *path[2];
+    s16 i;
+    f32 t;
+    HmfModel *m;
+
+    path[0] = func_8010C9F0_mstory3(D_80115400_mstory3, 0);
+    path[1] = func_8010C9F0_mstory3(D_80115430_mstory3, 0);
+    func_8001C258_main(obj->model[1], 4, 0);
+    func_8001C258_main(obj->model[3], 4, 0);
+    func_800138EC_main(obj->model[3], 1, 1);
+    HuAudFXPlay(0x215);
+    for (i = 0; i < 50; i++) {
+        if (i == 20) {
+            func_8001C624_main(CAST(0).obj->model[1], HmfModelData[CAST(0).obj->motion[12]].unk02, 0, 10, 2);
+        }
+        t = i * 0.02f;
+        func_8010CCF4_mstory3((SplinePath *)path[0], t * t, &pos);
+        Hu3DModelPosSet(obj->model[1], pos.x, pos.y, pos.z);
+        func_8000CFA4_main(CAST(8).obj->model[3], pos.x, pos.y - 40.0f, pos.z);
+        HuPrcVSleep();
+    }
+    HuPrcSleep(40);
+    func_8001C624_main(CAST(4).obj->model[1], HmfModelData[CAST(4).obj->motion[2]].unk02, 0, 10, 0);
+    HuPrcSleep(20);
+    CAST(8).flags = 1;
+    func_8001C624_main(CAST(4).obj->model[1], HmfModelData[CAST(4).obj->motion[0]].unk02, 0, 10, 0);
+    HuAudFXPlay(0x218);
+    for (i = 0; i < 120; i++) {
+        t = i * (1.0f / 120.0f);
+        func_8010CCF4_mstory3((SplinePath *)path[1], t * t, &pos);
+        Hu3DModelPosSet(obj->model[1], pos.x, pos.y, pos.z);
+        func_8000CFA4_main(CAST(8).obj->model[3], pos.x, pos.y - 40.0f, pos.z);
+        HmfModelData[obj->model[1]].rot.y += 24.0f;
+        m = &HmfModelData[obj->model[1]];
+        if (m->rot.y >= 360.0f) {
+            m->rot.y -= 360.0f;
+        }
+        HuPrcVSleep();
+    }
+    HuAudFXPlay(0x21A);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[3], 4, 4);
+    func_800138EC_main(obj->model[3], 1, 0);
+    func_8010D59C_mstory3((UnkBufferHeader *)path[0]);
+    func_8010D59C_mstory3((UnkBufferHeader *)path[1]);
+    CAST(8).flags = 2;
+    CAST(8).func = (void *)func_8010D774_mstory3;
+}
 
 void func_80114260_mstory3(void) {
     func_80107674_mstory3((s32)CAST(5).obj, (s32)CAST(0).obj);
