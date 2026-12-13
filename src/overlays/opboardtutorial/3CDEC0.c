@@ -200,7 +200,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801062E8_op
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801063A4_opboardtutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801068E4_opboardtutorial);
+typedef struct OpBoardTutWork {
+    /* 0x00 */ char unk00[0x34];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 unk38;
+} OpBoardTutWork;
+extern s16 D_80107768_opboardtutorial;
+
+void func_801068E4_opboardtutorial(OpBoardTutWork *work) {
+    HuPrcSleep(5);
+    work->unk34 = 20.0f;
+    work->unk38 = -2.5f;
+    HuPrcSleep(10);
+    work->unk34 = 0.0f;
+    work->unk38 = 0.0f;
+    func_800610E0_main(D_80107768_opboardtutorial);
+    D_80107768_opboardtutorial = func_80060880_main(0x4B, 0x9F, 0x10);
+    func_8005C060_main(D_80107768_opboardtutorial, 4, 0, 0xE0, 0xE0);
+    func_8005BDFC_main(D_80107768_opboardtutorial, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80106990_opboardtutorial);
 
