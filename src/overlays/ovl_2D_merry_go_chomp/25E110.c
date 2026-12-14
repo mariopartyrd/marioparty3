@@ -114,6 +114,9 @@ typedef struct MotionCtl {
 void func_80045ED0_main(s32);
 extern s32 D_8010C140_merry_go_chomp[];
 
+extern f32 D_8010CD04_merry_go_chomp;
+extern f32 D_8010CD08_merry_go_chomp;
+
 void func_801059A0_merry_go_chomp(void) {
     func_8010C030_merry_go_chomp();
 }
@@ -301,7 +304,22 @@ void func_801064A0_merry_go_chomp(void) {
 void func_801064E0_merry_go_chomp(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801064E8_merry_go_chomp);
+void func_801064E8_merry_go_chomp(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x4E0004, 0x2B9);
+    obj->model[1] = func_8000B108_main(0x4E0005, 0x2B9);
+    obj->model[2] = func_8000B108_main(0x4E0002, 0x2B9);
+    obj->trans.x = -500.0f;
+    D_8010CD04_merry_go_chomp = obj->trans.y = 0.0f;
+    obj->trans.z = -400.0f;
+    D_8010CD08_merry_go_chomp = -225.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, D_8010CD04_merry_go_chomp, D_8010CD08_merry_go_chomp);
+    Hu3DModelPosSet(obj->model[2], 0.0f, 0.0f, 0.0f);
+    func_8001C8A8_main(obj->model[0], 2);
+    func_8001C8A8_main(obj->model[1], 2);
+    func_8001C8A8_main(obj->model[2], 2);
+    obj->func = (void (*)(omObjData *))func_801064E0_merry_go_chomp;
+}
 
 void func_8010662C_merry_go_chomp(void) {
     D_8010CCBC_merry_go_chomp = omAddObj(700, 4, 1, -1, func_801064E8_merry_go_chomp);
