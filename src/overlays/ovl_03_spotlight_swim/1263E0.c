@@ -96,6 +96,8 @@ extern f32 D_8010D380_spotlight_swim[];
 extern f32 D_8010D38C_spotlight_swim[];
 extern s8 D_8010D39B_spotlight_swim[];
 
+void func_8010A328_spotlight_swim(omObjData *);
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -368,7 +370,46 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010A328_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010A670_spotlight_swim);
+typedef struct SpotlightSwimPlayerSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 index;
+    /* 0x06 */ char pad06[0x7E];
+} SpotlightSwimPlayerSlot;
+extern SpotlightSwimPlayerSlot D_8010D798_spotlight_swim[];
+
+void func_8010A670_spotlight_swim(void) {
+    SpotlightSwimPlayerSlot *slot;
+    omObjData *obj;
+    u8 type = 0;
+    s32 count = 0;
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group != 0) {
+            switch (i) {
+                case 0:
+                    type = 0;
+                    break;
+                case 1:
+                    type = 1;
+                    break;
+                case 2:
+                    type = 2;
+                    break;
+                case 3:
+                    type = 3;
+                    break;
+            }
+            slot = &D_8010D798_spotlight_swim[count];
+            obj = omAddObj(0x384, 8, 7, -1, func_8010A328_spotlight_swim);
+            obj->work[0] = type;
+            slot->obj = obj;
+            slot->index = count;
+            obj->work[1] = slot->index;
+            count++;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010A7AC_spotlight_swim);
 
