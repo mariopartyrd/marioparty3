@@ -273,7 +273,39 @@ void func_80106910_mgresultbattle(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80106918_mgresultbattle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_801069FC_mgresultbattle);
+extern void (*D_80108F54_mgresultbattle)();
+
+void func_801069FC_mgresultbattle(omObjData *obj) {
+    s32 pressed;
+    s32 t;
+    s32 i;
+
+    HuPrcSleep(5);
+    while (!(func_8001C7D0_main(obj->model[1]) < 0.0f)) {
+        HuPrcVSleep();
+    }
+    while (TRUE) {
+        if (D_800CCF58_main[HmfModelData[obj->model[1]].unk02].unk02 <= HmfModelData[obj->model[1]].unk40) {
+            pressed = 0;
+            for (t = 0; t < 40; t++) {
+                for (i = 0; i < 4; i++) {
+                    if (!(GwPlayer[i].stat & 1) && (D_800D5558_main[GwPlayer[i].pad] & 0x8000)) {
+                        pressed = 1;
+                        break;
+                    }
+                }
+                if (pressed == 1) {
+                    break;
+                }
+                HuPrcVSleep();
+            }
+            D_801088D0_mgresultbattle = 4;
+            break;
+        }
+        HuPrcVSleep();
+    }
+    D_80108F54_mgresultbattle = func_80106910_mgresultbattle;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108908_mgresultbattle);
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108920_mgresultbattle);
