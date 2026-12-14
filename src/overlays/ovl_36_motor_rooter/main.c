@@ -31,7 +31,11 @@ enum {
 
 typedef struct {
     /* 0x00 */ omObjData *unk00;
-    /* 0x04 */ char unk04[0x86];
+    /* 0x04 */ char unk04[0x48];
+    /* 0x4C */ s16 unk4C[10];
+    /* 0x60 */ s16 unk60[10];
+    /* 0x74 */ s16 unk74[10];
+    /* 0x88 */ char unk88[2];
     /* 0x8A */ s16 unk8A;
     /* 0x8C */ omObjData *unk8C;
     /* 0x90 */ char unk90[0x64];
@@ -102,6 +106,8 @@ typedef struct MotorRooterExitWork {
     /* 0x00 */ char unk00[4];
     /* 0x04 */ s8 state;
 } MotorRooterExitWork;
+
+extern u16 D_801137D2_motor_rooter;
 
 void m254_OverlayMain(void) {
     m254_InitEnvironment();
@@ -387,7 +393,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010D03C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010D0AC_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010D1A8_motor_rooter);
+void func_8010D1A8_motor_rooter(s16 x, s32 lane) {
+    u16 n = D_801137D2_motor_rooter;
+    s16 y;
+
+    if (x >= D_801137CC_motor_rooter) {
+        return;
+    }
+    if ((s16)n < 10) {
+        m254_minigame->views[0].unk4C[(s16)n] = m254_minigame->views[1].unk4C[(s16)n] = x;
+        y = lane + 4;
+        while (y < 0) {
+            y += 8;
+        }
+        while (y >= 8) {
+            y -= 8;
+        }
+        m254_minigame->views[0].unk60[(s16)n] = m254_minigame->views[1].unk60[(s16)n] = y;
+        m254_minigame->views[0].unk74[(s16)n] = m254_minigame->views[1].unk74[(s16)n] = ((rand8() << 8) | rand8()) % 3 + 1;
+        D_801137D2_motor_rooter++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010D2E4_motor_rooter);
 
