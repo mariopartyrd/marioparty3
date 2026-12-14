@@ -106,6 +106,15 @@ extern s16 D_8010D364_spotlight_swim;
 extern s8 D_8010D366_spotlight_swim;
 extern s8 D_8010D3AC_spotlight_swim;
 
+typedef struct SpotlightSwimTimer {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ u16 count;
+    /* 0x06 */ u16 tick;
+} SpotlightSwimTimer;
+extern f32 D_8010D338_spotlight_swim[];
+extern u16 D_8010D508_spotlight_swim;
+extern u16 D_8010D50A_spotlight_swim;
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -233,7 +242,37 @@ void func_801061A0_spotlight_swim(void) {
     D_8010D480_spotlight_swim[0].obj = omAddObj(500, 1, 0, -1, func_80106150_spotlight_swim);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_801061DC_spotlight_swim);
+void func_801061DC_spotlight_swim(omObjData *obj) {
+    SpotlightSwimTimer *timer = (SpotlightSwimTimer *)&D_8010D504_spotlight_swim;
+
+    D_8010D50A_spotlight_swim++;
+    if ((s16)D_8010D50A_spotlight_swim >= 30) {
+        D_8010D508_spotlight_swim++;
+        D_8010D50A_spotlight_swim = 0;
+    }
+    switch (timer->count & 1) {
+        case 0:
+            obj->trans.y += 0.5f;
+            obj->trans.z -= 0.5f;
+            if (D_8010D343_spotlight_swim != 7) {
+                D_8010D338_spotlight_swim[0] += 0.5f;
+                D_8010D348_spotlight_swim->trans.z -= 0.5f;
+            }
+            break;
+        case 1:
+            obj->trans.y -= 0.5f;
+            obj->trans.z += 0.5f;
+            if (D_8010D343_spotlight_swim != 7) {
+                D_8010D338_spotlight_swim[0] -= 0.5f;
+                D_8010D348_spotlight_swim->trans.z += 0.5f;
+            }
+            break;
+    }
+    obj->trans.x -= 4.0f;
+    if (obj->trans.x == -254.0f) {
+        obj->trans.x = 250.0f;
+    }
+}
 
 void func_80106350_spotlight_swim(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x240001, 0xA9);
