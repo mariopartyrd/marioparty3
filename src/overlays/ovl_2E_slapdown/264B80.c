@@ -106,6 +106,12 @@ extern s8 D_8010AA50_slapdown;
 
 void func_801080FC_slapdown(omObjData *);
 
+extern s16 D_800EC1B8_minigame;
+extern u16 D_800EC280_minigame;
+extern s16 D_800EBE28_minigame;
+void func_8010A3E0_slapdown(void);
+extern const s16 D_8010AA08_slapdown[];
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -415,6 +421,28 @@ void func_8010A3D8_slapdown(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010A3E0_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010A550_slapdown);
+void func_8010A550_slapdown(void) {
+    Hu3DAnimInit(50);
+    func_800142A0_main(50);
+    omInitObjMan(60, 0);
+    func_8004A208_main();
+    func_8010A3E0_slapdown();
+    HmfLightMaxSet(1);
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, -41.0f, 70.0f, 87.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -41.0f, 70.0f, 87.0f);
+    HmfLightColorSet(2, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(2, -41.0f, 70.0f, 87.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(D_8010AA08_slapdown, 0);
+    func_80045010_main(D_8010AA08_slapdown, 1);
+    omAddObj(1000, 0, 0, -1, func_8010A2B8_slapdown);
+    omAddObj(1000, 0, 0, -1, func_80109E90_slapdown);
+    func_80105A74_slapdown();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", D_8010AA08_slapdown);
