@@ -169,7 +169,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105C30_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105CF8_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105DEC_storyresult);
+typedef struct StoryMdlDef {
+    /* 0x00 */ s32 file;
+    /* 0x04 */ s32 attr;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ s16 motAttr;
+    /* 0x0C */ u32 mode;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec rot;
+} StoryMdlDef; /* size = 0x28 */
+
+typedef struct StoryMdl {
+    /* 0x00 */ s16 mdl;
+    /* 0x02 */ s16 mot;
+} StoryMdl;
+
+void func_80105DEC_storyresult(StoryMdlDef *def, s16 mdl) {
+    switch (def->mode) {
+        case 0:
+            break;
+        case 1:
+            Hu3DModelPosSet(mdl, def->pos.x, def->pos.y, def->pos.z);
+            Hu3DModelRotSet(mdl, def->rot.x, def->rot.y, def->rot.z);
+            break;
+        case 2:
+            Hu3DModelPosSet(mdl, def->pos.x * 5.0f, def->pos.y * 5.0f, def->pos.z * 5.0f);
+            Hu3DModelRotSet(mdl, def->rot.x, def->rot.y, def->rot.z);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105EA0_storyresult);
 
