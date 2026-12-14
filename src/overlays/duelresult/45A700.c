@@ -5,7 +5,7 @@ void func_800138EC_main(s16, s32, s32);
 s32 func_80013928_main(s16);
 void func_80013954_main(s16, s32);
 void func_8010BDA4_duelresult(s16, u32);
-void func_8010C13C_duelresult(s16, f32, f32, f32, f32, f32, f32, s32, s32, s32);
+struct DuelResultParticle *func_8010C13C_duelresult(s16, f32, f32, f32, f32, f32, f32, u8, u8, u8);
 void func_8010C21C_duelresult(s16);
 void func_8010C72C_duelresult(s16);
 
@@ -279,7 +279,32 @@ void func_8010ACC4_duelresult(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010BDA4_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010C13C_duelresult);
+DuelResultParticle *func_8010C13C_duelresult(s16 model, f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, u8 r, u8 g, u8 b) {
+    HmfData *h;
+    DuelResultParticle *p;
+    s16 i;
+    s16 cnt;
+
+    h = HmfModelData[model].hmf;
+    p = ((DuelResultBC *)HmfModelData[model].unkBC)->unk58;
+    cnt = h->unk1A;
+    for (i = 0; i < cnt; i++, p++) {
+        if (p->unk08 <= 0.0f) {
+            p->unk0C = x;
+            p->unk10 = y;
+            p->unk14 = z;
+            p->unk24 = vx;
+            p->unk28 = vy;
+            p->unk2C = vz;
+            p->r = r;
+            p->g = g;
+            p->b = b;
+            p->unk08 = 2.0f;
+            break;
+        }
+    }
+    return p;
+}
 
 void func_8010C21C_duelresult(s16 model) {
     HmfData *h;
