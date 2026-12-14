@@ -3391,7 +3391,57 @@ omObjData *func_8010FBE0_filesel(s32 index, s32 arg1) {
     return obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010FC58_filesel);
+extern Vec D_80112910_filesel[][2];
+void func_8010FC58_filesel(omObjData *obj) {
+    Vec pos;
+    Vec rot;
+    Vec *from;
+    Vec *to;
+    f32 max;
+    f32 cur;
+    f32 t;
+    f32 s;
+    f32 scale;
+    f32 spin;
+    u32 idx;
+    u32 tmp;
+    s32 idx2;
+
+    tmp = obj->work[0];
+    idx = tmp;
+    from = &D_80112910_filesel[idx][0];
+    to = &D_80112910_filesel[idx][1];
+    max = obj->work[1];
+    cur = obj->work[2];
+    t = cur / max;
+    t = 1.0f - t;
+    if (t < 0.0f) {
+        t = 0.0f;
+    }
+    s = t * 0.9f + 0.1f;
+    scale = s * 0.8f;
+    func_80106550_filesel(idx, scale, scale, scale);
+    idx2 = idx + 3;
+    func_80106550_filesel(idx2, scale, scale, scale);
+    s = t * 0.9f + 0.1f;
+    pos.x = (to->x - from->x) * s + from->x;
+    pos.y = (to->y - from->y) * s + from->y;
+    pos.z = (to->z - from->z) * s + from->z;
+    func_801064DC_filesel(idx, pos.x, pos.y, pos.z);
+    func_801064DC_filesel(idx2, pos.x, pos.y, pos.z);
+    rot.x = rot.y = rot.z = 0.0f;
+    spin = t * 3.0f;
+    rot.y = (spin - (s32)spin) * 360.0f;
+    func_80106474_filesel(idx, rot.x, rot.y, rot.z);
+    if (cur == max) {
+        omDelObj(obj);
+        func_8010669C_filesel(idx);
+        func_8010669C_filesel(idx2);
+        return;
+    }
+    cur += 1.0f;
+    obj->work[2] = cur;
+}
 
 void func_8010FF48_filesel(s32 arg0, s32 arg1) {
     omObjData *obj = omAddObj(6, 0, 0, -1, func_8010FC58_filesel);
