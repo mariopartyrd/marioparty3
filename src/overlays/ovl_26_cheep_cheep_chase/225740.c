@@ -29,7 +29,8 @@ extern CheepCheepChaseSprite *D_8010E390_cheep_cheep_chase;
 typedef struct CheepChaseWork40 {
     /* 0x00 */ s8 unk00;
     /* 0x01 */ s8 unk01;
-    /* 0x02 */ char unk02[6];
+    /* 0x02 */ char unk02[2];
+    /* 0x04 */ s32 unk04;
     /* 0x08 */ s16 model;
     /* 0x0A */ s8 unk0A;
     /* 0x0B */ u8 unk0B;
@@ -39,7 +40,8 @@ typedef struct CheepChaseWork40 {
     /* 0x1E */ s16 unk1E;
     /* 0x20 */ char unk20[0xC];
     /* 0x2C */ f32 endFrame;
-    /* 0x30 */ char unk30[0x10];
+    /* 0x30 */ char unk30[0xC];
+    /* 0x3C */ void (*func)(struct CheepChaseWork40 *);
 } CheepChaseWork40; // sizeof 0x40
 typedef struct CheepChaseSlot10 {
     /* 0x00 */ char unk00[5];
@@ -61,7 +63,7 @@ typedef struct CheepChaseList {
 void func_8001CF1C_main(HmfData *, HmfData *, f32, s16, s16, s32);
 
 void func_801080C8_cheep_cheep_chase(CheepChaseWork40 *);
-void func_8010D6F4_cheep_cheep_chase(s32, s32, s32, s32, s32, void (*)(CheepChaseWork40 *), s32, s32);
+s16 func_8010D6F4_cheep_cheep_chase(s8, s8, s16, s8, s32, void (*)(CheepChaseWork40 *), u8, u8);
 
 typedef struct CheepModelSlot10 {
     /* 0x00 */ s16 model;
@@ -469,7 +471,40 @@ void func_8010D560_cheep_cheep_chase(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D62C_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D6F4_cheep_cheep_chase);
+s16 func_8010D6F4_cheep_cheep_chase(s8 index, s8 bucket, s16 model, s8 unk01, s32 unk04, void (*func)(CheepChaseWork40 *), u8 keep, u8 call) {
+    CheepChaseList *list = (CheepChaseList *)D_8010E398_cheep_cheep_chase + index;
+    CheepChaseWork40 *node;
+    s16 count;
+    s16 i;
+
+    node = list->nodes;
+    i = 0;
+    count = list->count;
+    for (; i < count; i++, node++) {
+        if (node->unk00 == 0) {
+            node->unk00 = 1;
+            if (bucket >= 10) {
+                bucket = 9;
+            }
+            node->unk0A = bucket;
+            node->model = model;
+            node->unk01 = unk01;
+            node->unk04 = unk04;
+            node->func = func;
+            break;
+        }
+    }
+    if (call) {
+        node->func(node);
+    }
+    if (keep) {
+        func_8010D9E8_cheep_cheep_chase(list);
+        list->unk05 = 0;
+    } else {
+        list->unk05 = 1;
+    }
+    return i;
+}
 
 void func_8010D7F4_cheep_cheep_chase(s8 index, CheepChaseWork40 *work) {
     u8 saved = work->unk0B;
