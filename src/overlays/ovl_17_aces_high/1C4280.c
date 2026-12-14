@@ -51,6 +51,14 @@ typedef struct AhPlaneState {
     u16 camera;
 } AhPlaneState;
 
+void func_80047C0C_main(u16, s32);
+s32 *func_80047DBC_main(s16);
+void func_8010B760_aces_high(omObjData *obj);
+extern omObjData *D_8010DE6C_aces_high;
+extern s32 D_8010DC90_aces_high[];
+extern s16 D_8010DED0_aces_high[];
+extern s16 D_8010DEF8_aces_high[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
 void func_80105E44_aces_high(omObjData *obj) {
@@ -198,7 +206,22 @@ void func_8010B4BC_aces_high(omObjData *obj) {
     D_8010DEC0_aces_high.z = cosdf(ry) * sindf(rx);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B618_aces_high);
+void func_8010B618_aces_high(void) {
+    s32 i;
+
+    D_8010DE6C_aces_high = omAddObj(28, 4, 0, -1, func_8010B760_aces_high);
+    for (i = 0; i < 4; i++) {
+        D_8010DE6C_aces_high->model[i] = func_8000B108_main(D_8010DC90_aces_high[GwPlayer[i].chr], 0xADD);
+    }
+    for (i = 0; i < 20; i++) {
+        D_8010DED0_aces_high[i] = 0;
+        D_8010DEF8_aces_high[i] = func_8000B108_main(0x380020, 0xADD);
+    }
+    for (i = 0; i < 4; i++) {
+        func_80047C0C_main(i + 1, 5);
+        D_8010DE70_aces_high[i] = func_80047DBC_main(i + 1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B760_aces_high);
 
