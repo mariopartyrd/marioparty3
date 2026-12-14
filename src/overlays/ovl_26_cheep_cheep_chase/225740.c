@@ -36,7 +36,8 @@ typedef struct CheepChaseWork40 {
     /* 0x0C */ s8 counter;
     /* 0x0D */ char unk0D[0xF];
     /* 0x1C */ s16 timer;
-    /* 0x1E */ char unk1E[0xE];
+    /* 0x1E */ s16 unk1E;
+    /* 0x20 */ char unk20[0xC];
     /* 0x2C */ f32 endFrame;
     /* 0x30 */ char unk30[0x10];
 } CheepChaseWork40; // sizeof 0x40
@@ -89,6 +90,8 @@ void func_8010D62C_cheep_cheep_chase(CheepChaseSlot10 *, s16);
 
 void func_801094C0_cheep_cheep_chase(omObjData *, s32);
 void func_80106AA0_cheep_cheep_chase(omObjData *);
+
+extern u8 D_800D6A90_main;
 
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
@@ -346,7 +349,38 @@ void func_8010C8EC_cheep_cheep_chase(s16 dst, s16 src, f32 rate, s32 start, s32 
     func_8001CF1C_main(dstHmf, srcHmf, rate, start, end, flags);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010C988_cheep_cheep_chase);
+void func_8010C988_cheep_cheep_chase(CheepChaseWork40 *work) {
+    switch (work->unk01) {
+        case 0:
+            work->counter = 0;
+            work->endFrame = 0.0f;
+            work->unk01 = 1;
+            break;
+        case 1:
+            switch (work->counter) {
+                case 0:
+                    if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+                        work->endFrame += 0.1f;
+                    }
+                    if (work->endFrame >= 1.0f) {
+                        work->counter = 1;
+                    }
+                    break;
+                case 1:
+                    if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+                        work->endFrame -= 0.1f;
+                    }
+                    if (work->endFrame <= 0.0f) {
+                        work->counter = 0;
+                    }
+                    break;
+            }
+            break;
+        case 2:
+            break;
+    }
+    func_8010C8EC_cheep_cheep_chase(work->timer, work->unk1E, work->endFrame, 0, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010CAD4_cheep_cheep_chase);
 
