@@ -324,7 +324,47 @@ void func_801085E8_storyresult(s16 group, s16 index, s16 spr, s16 prio, s16 x, s
     func_80054904_main(group, index, x, y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54F360", func_801086E4_storyresult);
+extern StoryResultPos D_8010AB34_storyresult[];
+extern u8 D_8010AB6C_storyresult[];
+extern u8 D_8010AB74_storyresult[];
+
+s16 func_801086E4_storyresult(u8 *marks, s16 second, s16 start, s16 end, StoryResultEnt *a, StoryResultEnt *b, StoryResultWork *w) {
+    u8 *order;
+    u16 grp;
+    u16 *spr;
+    u16 s;
+    s16 x;
+    s16 y;
+    u16 x0;
+    u16 y0;
+    s32 i;
+    s16 ret;
+    s16 m;
+
+    order = (second) ? D_8010AB74_storyresult : D_8010AB6C_storyresult;
+    grp = w->grp;
+    spr = (u16 *)w->spr;
+    x0 = w->arg->x;
+    y0 = w->arg->y;
+    ret = -1;
+    for (i = start; i < end; i++, order++, b++, a++) {
+        m = marks[*order] - 1;
+        if (m < 0) {
+            ret = i;
+            break;
+        }
+        a->state = 1;
+        a->unkA = 1;
+        s = spr[(s16)m];
+        b->pos = D_8010AB34_storyresult[i];
+        x = x0 + b->pos.x;
+        y = y0 + b->pos.y;
+        func_801085E8_storyresult(grp, i + 0x10, s, 0x4B0, x, y);
+        b->state = 1;
+        b->unkA = 1;
+    }
+    return ret;
+}
 
 s16 func_80108884_storyresult(StoryResultWork *w) {
     u8 cnt[4];
