@@ -78,7 +78,7 @@ f32 func_80105BD0_crazy_cogs(omObjData *);
 extern s8 D_8010B996_crazy_cogs;
 
 void func_801074A0_crazy_cogs(omObjData *);
-extern omObjData *D_8010BC00_crazy_cogs;
+extern CogsSlotFull84 D_8010BC00_crazy_cogs;
 extern u8 D_8010DE64_crazy_cogs;
 extern u8 D_8010DE69_crazy_cogs;
 
@@ -90,6 +90,9 @@ void func_800E5EA0_minigame(void *);
 extern u8 D_8010B830_crazy_cogs[];
 void func_8010B46C_crazy_cogs(omObjData *obj);
 void func_8010B570_crazy_cogs(void);
+
+extern s8 D_8010DE68_crazy_cogs;
+extern s16 D_8010B860_crazy_cogs[];
 
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
@@ -283,7 +286,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80106B24_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80106D54_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80106F54_crazy_cogs);
+void func_80106F54_crazy_cogs(void) {
+    CogsSlotFull84 *ai = &D_8010BC00_crazy_cogs;
+    s8 cog = D_8010B9B0_crazy_cogs[D_8010B990_crazy_cogs];
+
+    switch (cog) {
+        case -1:
+            break;
+        case 4:
+        case 5:
+        case 6:
+            D_8010DE68_crazy_cogs = 1;
+            return;
+    }
+    if (++ai->unk4[1] >= ai->unk4[2]) {
+        ai->unk4[1] = 0;
+        ai->unk4[2] = D_8010B860_crazy_cogs[func_80105B7C_crazy_cogs(5)];
+        ai->unk4[3] = func_80105B7C_crazy_cogs(2);
+    }
+    if (D_8010B9A6_crazy_cogs > D_8010DEB4_crazy_cogs) {
+        switch (ai->unk4[3]) {
+            case 0:
+                func_80106AEC_crazy_cogs(1);
+                break;
+            case 1:
+                func_80106AEC_crazy_cogs(2);
+                break;
+        }
+    } else {
+        D_8010B9A6_crazy_cogs++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80107078_crazy_cogs);
 
@@ -318,7 +351,7 @@ void func_80107778_crazy_cogs(void) {
     }
     obj = omAddObj(0x2BC, 3, 4, -1, func_801074A0_crazy_cogs);
     obj->work[0] = type;
-    D_8010BC00_crazy_cogs = obj;
+    D_8010BC00_crazy_cogs.obj = obj;
     D_8010DE64_crazy_cogs = ((u8 *)obj->work)[3];
     D_8010DE69_crazy_cogs = GwPlayer[obj->work[0]].chr;
 }
