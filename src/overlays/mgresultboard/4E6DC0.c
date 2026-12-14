@@ -622,7 +622,31 @@ void func_80107650_mgresultboard(s32 i) {
     func_8001C8A8_main(obj->model[i * 3 + 31], 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E6DC0", func_80107800_mgresultboard);
+void func_80107800_mgresultboard(s32 i) {
+    omObjData *obj;
+
+    obj = D_8010AFE0_mgresultboard;
+    func_8001C8A8_main(obj->model[i + 1], 2);
+    func_8001C8A8_main(obj->model[i + 5], 2);
+    obj = (omObjData *)D_8010AFA8_mgresultboard;
+    func_8001C8A8_main(obj->model[i + 1], 2);
+    func_8001C8A8_main(obj->model[i + 5], 2);
+    obj = D_8010AFA0_mgresultboard;
+    func_8001C8A8_main(obj->model[i + 1], 2);
+    obj = D_8010AF98_mgresultboard;
+    func_8001C8A8_main(obj->model[i + 1], 2);
+    obj = (omObjData *)D_8010AEA0_mgresultboard.unk_00;
+    func_8001C8A8_main(obj->model[i * 2 + 1], 2);
+    func_8001C8A8_main(obj->model[i * 2 + 2], 2);
+    func_8001C8A8_main(obj->model[i * 2 + 21], 2);
+    func_8001C8A8_main(obj->model[i * 2 + 22], 2);
+    func_8001C8A8_main(obj->model[i * 3 + 9], 2);
+    func_8001C8A8_main(obj->model[i * 3 + 10], 2);
+    func_8001C8A8_main(obj->model[i * 3 + 11], 2);
+    func_8001C8A8_main(obj->model[i * 3 + 29], 2);
+    func_8001C8A8_main(obj->model[i * 3 + 30], 2);
+    func_8001C8A8_main(obj->model[i * 3 + 31], 2);
+}
 
 extern s32 D_8010AB00_mgresultboard;
 extern s32 D_8010AB04_mgresultboard;
