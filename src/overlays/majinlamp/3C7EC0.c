@@ -41,6 +41,9 @@ extern s16 D_801080EC_majinlamp;
 extern f32 D_801080F0_majinlamp;
 extern Object *D_8010832C_majinlamp;
 
+void func_80107EA0_majinlamp(void);
+extern Process *D_801082E0_majinlamp;
+
 void func_801059A0_majinlamp(void) {
     D_8010833C_majinlamp = GwSystem.current_player_index;
     omInitObjMan(0x50, 0x50);
@@ -157,7 +160,23 @@ void func_80107EA0_majinlamp(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80107F54_majinlamp);
+void func_80107F54_majinlamp(void) {
+    Hu3DCamInit(2);
+    D_801082E0_majinlamp = omAddPrcObj(func_80107EA0_majinlamp, 0x1001, 0, 0);
+    omPrcSetStatBit(D_801082E0_majinlamp, 0x80);
+    HuVecCopyXYZ(&D_801082E4_majinlamp, 0.0f, 0.0f, 5000.0f);
+    HuVecCopyXYZ(&D_801082F0_majinlamp, 0.0f, 0.0f, 0.0f);
+    HuVecCopyXYZ(&D_801082FC_majinlamp, 0.0f, 1.0f, 0.0f);
+    Hu3DCamSetPerspective(0, D_801080D0_majinlamp, D_801080D4_majinlamp, D_801080D8_majinlamp);
+    Hu3DCamSetPositionOrientation(0, &D_801082E4_majinlamp, &D_801082F0_majinlamp, &D_801082FC_majinlamp);
+    Hu3DCamUpdateMtx(0);
+    HuVecCopyXYZ(&D_80108308_majinlamp, 0.0f, 0.0f, 5000.0f);
+    HuVecCopyXYZ(&D_80108314_majinlamp, 0.0f, 0.0f, 0.0f);
+    HuVecCopyXYZ(&D_80108320_majinlamp, 0.0f, 1.0f, 0.0f);
+    Hu3DCamSetPerspective(1, D_801080DC_majinlamp, D_801080E0_majinlamp, D_801080E4_majinlamp);
+    Hu3DCamSetPositionOrientation(1, &D_80108308_majinlamp, &D_80108314_majinlamp, &D_80108320_majinlamp);
+    Hu3DCamUpdateMtx(1);
+}
 
 void func_801080C4_majinlamp(void) {
 }
