@@ -285,6 +285,21 @@ s32 func_800E4A90_minigame(omObjData *);
 s32 func_800E5798_minigame(omObjData *, u16);
 f32 func_80111B28_stardust_battle(f32 a, f32 b);
 
+typedef struct StardustStickWork {
+    /* 0x00 */ char unk00[0xA];
+    /* 0x0A */ s16 frame;
+    /* 0x0C */ s16 moving;
+    /* 0x0E */ s16 moveTime;
+    /* 0x10 */ char unk10[0x12];
+    /* 0x22 */ s16 pad;
+    /* 0x24 */ char unk24[0xC];
+    /* 0x30 */ f32 speed;
+} StardustStickWork;
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+extern s16 D_80114B14_stardust_battle;
+void func_8010A04C_stardust_battle(f32 x, f32 z, f32 radius, f32 height, s32 arg4, s32 arg5);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -509,7 +524,47 @@ void func_80108454_stardust_battle(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801084B0_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801086E8_stardust_battle);
+void func_801086E8_stardust_battle(omObjData *obj) {
+    StardustStickWork *work = (StardustStickWork *)func_80111FEC_stardust_battle(obj);
+    s32 x, y;
+    s32 pad;
+
+    if (obj->trans.y == 0.0f) {
+        pad = work->pad;
+        x = D_800CBB6E_main[pad];
+        if (x < 0) {
+            x = -x;
+        }
+        if (x >= 17) {
+            work->moving = 1;
+        } else {
+            y = D_800D20A1_main[pad];
+            if (y < 0) {
+                y = -y;
+            }
+            if (y < 17) {
+                work->moving = 0;
+            } else {
+                work->moving = 1;
+            }
+        }
+    } else {
+        work->moving = 0;
+    }
+    if (work->moving != 0) {
+        work->moveTime++;
+    } else {
+        work->moveTime = 0;
+    }
+    if (D_80114B14_stardust_battle != 1) {
+        if ((obj->trans.y != 0.0f || !(work->speed > 0.0f)) && work->moving != 0 && work->moveTime == 20) {
+            work->moveTime = 0;
+        }
+        if (!(work->frame & 0xF)) {
+            func_8010A04C_stardust_battle(D_80114B18_stardust_battle->trans.x, D_80114B18_stardust_battle->trans.z, 37.5f, 7.5000005f, 0, 0);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010882C_stardust_battle);
 
