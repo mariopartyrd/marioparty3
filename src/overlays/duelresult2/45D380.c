@@ -519,7 +519,21 @@ void func_80108240_duelresult2(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801083FC_duelresult2);
+typedef struct DuelResult2MsgTbl {
+    s32 v[10];
+} DuelResult2MsgTbl;
+extern DuelResult2MsgTbl D_80108D80_duelresult2;
+extern s32 D_80108C34_duelresult2;
+extern s32 D_80108C38_duelresult2;
+void func_801083FC_duelresult2(void) {
+    DuelResult2MsgTbl msg;
+
+    msg = D_80108D80_duelresult2;
+    func_8005D294_main(D_80108DC0_duelresult2->amount);
+    func_8005B43C_main(D_80108DC0_duelresult2->amount, msg.v[D_80108C34_duelresult2 + D_80108C38_duelresult2], -1, -1);
+    func_80105B98_boardresult2(*D_80108DC0_duelresult2->obj->omObj1->model,
+                               D_80108E28_duelresult2.v[D_80108DE8_duelresult2[D_80108C34_duelresult2 + D_80108C38_duelresult2]]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801084F4_duelresult2);
 
