@@ -213,6 +213,10 @@ void func_800E1304_minigame(omObjData *, f32);
 void func_800E1310_minigame(omObjData *, f32);
 void func_800E1404_minigame(omObjData *, f32, f32);
 
+extern s32 D_8010CCC4_storm_chasers;
+extern s32 D_8010CCC8_storm_chasers;
+extern s32 D_8010CCCC_storm_chasers;
+
 void func_801059A0_storm_chasers(void) {
     func_8010C780_storm_chasers();
 }
@@ -368,7 +372,25 @@ void func_801069EC_storm_chasers(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80106A48_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80106F98_storm_chasers);
+void func_80106F98_storm_chasers(omObjData *obj) {
+    f32 scale;
+
+    D_8010CCC4_storm_chasers = 0;
+    D_8010CCC8_storm_chasers = 0;
+    D_8010CCCC_storm_chasers = 0;
+    if (D_8010CF28_storm_chasers > 0.0f) {
+        return;
+    }
+    obj->trans.y += 20.0f;
+    if (obj->trans.y > 1000.0f) {
+        obj->trans.y = 1000.0f;
+        func_8001C258_main(obj->model[0], 4, 4);
+        func_8001C258_main(obj->model[1], 4, 4);
+    } else {
+        scale = (1000.0f - obj->trans.y) / 800.0f * 1.3;
+        Hu3DModelScaleSet(obj->model[1], scale, scale, scale);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801070A8_storm_chasers);
 
