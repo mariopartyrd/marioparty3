@@ -162,6 +162,9 @@ extern s16 D_801120F4_mstory4[][2];
 extern s16 D_80112114_mstory4[];
 extern s16 D_801123A6_mstory4[];
 
+void func_801118F8_mstory4(s32, s32);
+void func_8011196C_mstory4(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -735,7 +738,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010BAF8_mstory4);
 void func_8010BF3C_mstory4(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010BF44_mstory4);
+void func_8010BF44_mstory4(omObjData *obj) {
+    s16 model = obj->model[1];
+    Vec pos;
+
+    pos.x = HmfModelData[model].pos.x;
+    pos.y = HmfModelData[model].pos.y;
+    pos.z = HmfModelData[model].pos.z;
+    HuPrcSleep(30);
+    func_8001C624_main(model, HmfModelData[obj->motion[6]].unk02, 0, 10, 2);
+    func_801118F8_mstory4(0, 0x1F);
+    func_8010724C_mstory4(obj, pos.x, pos.y, pos.z + 50.0f, 15, 0);
+    func_8011196C_mstory4(0);
+    func_8001C624_main(model, HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    D_801122A4_mstory4 = func_8010BAF0_mstory4;
+}
 
 void func_8010C080_mstory4(omObjData *obj) {
     func_80107480_mstory4(obj, 0.0f, 180.0f, 0.0f, 40);
