@@ -134,7 +134,7 @@ typedef struct SnowballSummitBall {
 } SnowballSummitBall;
 f32 func_8010610C_snowball_summit(f32, f32);
 
-void func_80105D64_snowball_summit(s32 *, Vec *, s32);
+void func_80105D64_snowball_summit();
 
 extern s16 D_80110030_snowball_summit;
 s16 func_8000CBA0_main(s32, s32);
@@ -147,7 +147,7 @@ void func_8010EEEC_snowball_summit(omObjData *);
 void func_8010C890_snowball_summit(omObjData *);
 void func_8010F1B8_snowball_summit(void);
 
-extern s16 D_8010F888_snowball_summit;
+extern u16 D_8010F888_snowball_summit;
 extern s32 D_80110044_snowball_summit;
 extern s32 D_80110248_snowball_summit;
 extern s32 D_801101E8_snowball_summit;
@@ -896,7 +896,32 @@ void func_8010C850_snowball_summit(omObjData *obj) {
     D_8010F884_snowball_summit = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C890_snowball_summit);
+void func_8010C890_snowball_summit(omObjData *obj) {
+    Vec target;
+    Vec eye;
+    Vec cam;
+    u32 i;
+
+    if (D_8010F888_snowball_summit == 0) {
+        D_8010F888_snowball_summit = 1;
+        eye.x = 1975.0f;
+        eye.y = 0.0f;
+        eye.z = 2700.0f;
+        target.x = -40.0f;
+        target.y = 0.0f;
+        target.z = 45.0f;
+        func_80105D64_snowball_summit(&target, &eye, &cam);
+        for (i = 0; i < 2; i++) {
+            CZoomM[i] = cam.x;
+            CRotM[i].x = 360.0f - cam.z;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = target.x;
+            CenterM[i].z = target.z;
+        }
+    }
+}
 
 void func_8010C9B4_snowball_summit(void) {
     osViBlack(0U);
