@@ -44,6 +44,10 @@ typedef struct TreadmillHmfView {
 extern f32 D_8010AF8C_treadmill_grill[];
 extern f32 D_8010AF9C_treadmill_grill[];
 
+extern s32 D_8010B224_treadmill_grill[];
+extern f32 D_8010B234_treadmill_grill[];
+extern s16 D_8010B24C_treadmill_grill[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801059A0_treadmill_grill);
 
 void func_80106008_treadmill_grill(void) {
@@ -200,7 +204,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80109FA8_treadmill_grill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010A548_treadmill_grill);
+void func_8010A548_treadmill_grill(void) {
+    s32 i;
+    s32 speed;
+    f32 target;
+    f32 *speeds;
+
+    HuAudFXPlay(0x39C);
+    for (i = 0; i < 4; i++) {
+        speeds = D_8010B1B4_treadmill_grill;
+        do {
+            speed = (u8)(rand8() % 6);
+            target = D_8010B234_treadmill_grill[speed];
+        } while (speeds[i] == target * 0.5f);
+        D_8010B17C_treadmill_grill[i] = (target - speeds[i]) / 20.0f;
+        D_8010B1C4_treadmill_grill[i] = (target - speeds[i]) / 20.0f;
+        if (D_8010B224_treadmill_grill[i] >= 0) {
+            HuAudFXPitchSet((s16)D_8010B224_treadmill_grill[i], D_8010B24C_treadmill_grill[speed]);
+        }
+    }
+    D_8010B1D8_treadmill_grill = 20;
+    D_8010B1D4_treadmill_grill = 0;
+}
 
 void func_8010A6A4_treadmill_grill(void) {
     s32 i;
