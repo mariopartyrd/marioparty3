@@ -63,7 +63,7 @@ typedef struct BroadsideMover {
     /* 0x1C */ f32 *rotZ;
     /* 0x20 */ char unk20[0x40];
     /* 0x60 */ Vec points[8];
-    /* 0xC0 */ u16 count;
+    /* 0xC0 */ s16 count;
     /* 0xC2 */ char unkC2[2];
     /* 0xC4 */ f32 speed;
     /* 0xC8 */ Vec dir;
@@ -913,7 +913,37 @@ s16 func_8010DB38_baby_bowser_broadside(s16 model, Vec *points, s16 count, f32 u
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DC88_baby_bowser_broadside);
+s16 func_8010DC88_baby_bowser_broadside(s16 parent, u32 flags) {
+    BroadsideMover *mover = D_80110020_baby_bowser_broadside;
+    BroadsideMover *src = &D_80110020_baby_bowser_broadside[parent];
+    s16 i;
+
+    for (i = 0; i < 12; i++, mover++) {
+        if (mover->active == 0) {
+            mover->parent = parent;
+            mover->x = src->x;
+            mover->y = src->y;
+            mover->z = src->z;
+            mover->rotX = src->rotX;
+            mover->rotY = src->rotY;
+            mover->rotZ = src->rotZ;
+            memcpy(mover->points, src->points, src->count * sizeof(Vec));
+            mover->unkDC = src->unkDC;
+            mover->speed = src->speed;
+            mover->count = src->count;
+            if ((flags & 0x700) <= 0x100) {
+                mover->dir = src->dir;
+                mover->flags = flags | 0x40;
+            } else {
+                flags &= ~4;
+                mover->flags = flags | 0x40;
+            }
+            mover->active = 1;
+            break;
+        }
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DDDC_baby_bowser_broadside);
 
