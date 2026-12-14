@@ -156,6 +156,14 @@ extern s16 D_80111B74_rockin_raceway;
 extern s16 D_80111BD4_rockin_raceway;
 extern s16 D_80111BD6_rockin_raceway;
 
+typedef struct RacewayCamStart {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+} RacewayCamStart;
+extern RacewayCamStart D_80111350_rockin_raceway;
+extern s16 D_80111C2E_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -501,7 +509,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B5DC_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B774_rockin_raceway);
+void func_8010B774_rockin_raceway(void) {
+    HuCamera *cam;
+    s32 i;
+
+    Center.x = D_80111350_rockin_raceway.center.x;
+    Center.y = D_80111350_rockin_raceway.center.y;
+    Center.z = D_80111350_rockin_raceway.center.z;
+    CRot.x = D_80111350_rockin_raceway.rot.x;
+    CRot.y = D_80111350_rockin_raceway.rot.y;
+    CRot.z = D_80111350_rockin_raceway.rot.z;
+    CZoom = D_80111350_rockin_raceway.zoom;
+    func_8010C5E0_rockin_raceway(0);
+    func_8010C5E0_rockin_raceway(1);
+    D_80111C2E_rockin_raceway = 0;
+    D_80111C2C_rockin_raceway = 0;
+    D_80111C2A_rockin_raceway = 0;
+    D_80111C28_rockin_raceway = 0;
+    D_80111BD8_rockin_raceway = omAddObj(0x1F, 0, 0, -1, func_8010C0D8_rockin_raceway);
+    cam = gCameraList;
+    for (i = 1; i < D_800D1FF0_main; i++) {
+        cam->viewports[i].vp.vscale[0] = cam->viewports[0].vp.vscale[0];
+        cam->viewports[i].vp.vscale[1] = cam->viewports[0].vp.vscale[1];
+        cam->viewports[i].vp.vscale[2] = cam->viewports[0].vp.vscale[2];
+        cam->viewports[i].vp.vtrans[0] = cam->viewports[0].vp.vtrans[0];
+        cam->viewports[i].vp.vtrans[1] = cam->viewports[0].vp.vtrans[1];
+        cam->viewports[i].vp.vtrans[2] = cam->viewports[0].vp.vtrans[2];
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", D_80111838_rockin_raceway);
 
