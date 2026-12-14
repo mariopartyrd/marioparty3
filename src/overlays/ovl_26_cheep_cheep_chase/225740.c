@@ -120,6 +120,8 @@ typedef struct CheepFishAnim {
 
 void func_801067B0_cheep_cheep_chase(omObjData *obj);
 
+void func_801091FC_cheep_cheep_chase(u8);
+
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
 }
@@ -297,7 +299,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80108C98_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80108F78_cheep_cheep_chase);
+void func_80108F78_cheep_cheep_chase(CheepChaseWork40 *work) {
+    CheepModelSlot10 *slot;
+    HmfModel *model;
+    s16 i;
+
+    slot = *(CheepModelSlot10 **)D_8010E360_cheep_cheep_chase + 1;
+    switch (work->unk01) {
+        case 0:
+            work->counter = 5;
+            work->unk01 = 1;
+            break;
+        case 1:
+            for (i = 1; i < 6; i++, slot++) {
+                model = &HmfModelData[slot->model];
+                if (Center.z - 700.0f <= model->pos.z) {
+                    func_8001C258_main(slot->model, 4, 0);
+                }
+                if (Center.z + 1700.0f <= model->pos.z) {
+                    func_8001C258_main(slot->model, 4, 4);
+                    if (i >= 2 && work->counter < 7) {
+                        func_801091FC_cheep_cheep_chase(work->counter++);
+                    }
+                }
+            }
+            break;
+        case 2:
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801090E0_cheep_cheep_chase);
 
