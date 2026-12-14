@@ -68,7 +68,11 @@ extern MerryGoChompPathPoint D_8010C420_merry_go_chomp[];
 
 typedef struct MerryGoChompEntry84 {
     /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0xA];
+    /* 0x04 */ char unk04[2];
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ char unk08[2];
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ char unk0C[2];
     /* 0x0E */ s16 unkE;
     /* 0x10 */ char unk10[0x74];
 } MerryGoChompEntry84; // sizeof 0x84
@@ -88,7 +92,7 @@ extern s8 D_8010DEDC_merry_go_chomp;
 extern s16 D_8010C410_merry_go_chomp;
 extern s16 D_8010C4B2_merry_go_chomp;
 extern s16 D_8010C4C4_merry_go_chomp;
-extern s32 D_8010DED4_merry_go_chomp;
+extern f32 D_8010DED4_merry_go_chomp;
 void func_80109420_merry_go_chomp(void);
 void func_8010BC30_merry_go_chomp(omObjData *);
 
@@ -116,6 +120,8 @@ extern s32 D_8010C140_merry_go_chomp[];
 
 extern f32 D_8010CD04_merry_go_chomp;
 extern f32 D_8010CD08_merry_go_chomp;
+
+extern f32 D_8010C1D8_merry_go_chomp[][5];
 
 void func_801059A0_merry_go_chomp(void) {
     func_8010C030_merry_go_chomp();
@@ -383,7 +389,23 @@ void func_80106B9C_merry_go_chomp(omObjData *obj, s8 motion) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106CC4_merry_go_chomp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80107664_merry_go_chomp);
+void func_80107664_merry_go_chomp(omObjData *obj) {
+    MerryGoChompEntry84 *entry = &D_8010C794_merry_go_chomp[obj->work[0]];
+    omObjData *center = D_8010C794_merry_go_chomp[20].obj;
+    MerryGoChompPathPoint *point = &D_8010C420_merry_go_chomp[obj->work[0]];
+    f32 angle;
+
+    angle = func_801059BC_merry_go_chomp(center->rot.y, -D_8010C1D8_merry_go_chomp[D_8010C4CE_merry_go_chomp][entry->unkA]);
+    angle = func_801059BC_merry_go_chomp(angle, -(D_8010DED4_merry_go_chomp * 15.0f));
+    point->x = sindf(angle) * 180.0f;
+    point->z = cosdf(angle) * 180.0f;
+    point->x = (point->x - obj->trans.x) / 15.0f;
+    point->z = (point->z - obj->trans.z) / 15.0f;
+    point->rotY = atan2df(point->x, point->z);
+    func_80105D38_merry_go_chomp(obj, 6, 0);
+    func_8001C92C_main(obj->model[0], 1.5f);
+    entry->unk6 = 6;
+}
 
 void func_801077D0_merry_go_chomp(omObjData *obj) {
     MerryGoChompPathPoint *point = &D_8010C420_merry_go_chomp[obj->work[0]];
@@ -490,7 +512,7 @@ void func_8010BDE8_merry_go_chomp(omObjData *obj) {
     D_8010DEDC_merry_go_chomp = 0;
     D_8010C4B2_merry_go_chomp = 0;
     D_8010C4CE_merry_go_chomp = 0;
-    D_8010DED4_merry_go_chomp = 0;
+    D_8010DED4_merry_go_chomp = 0.0f;
     D_8010C410_merry_go_chomp = -1;
     D_8010C4C4_merry_go_chomp = -1;
     D_8010DED8_merry_go_chomp = 0;
