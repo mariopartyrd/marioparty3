@@ -200,7 +200,27 @@ u32 func_80106078_storyresult(u32 arg0) {
     return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801060D0_storyresult);
+typedef struct StoryCamDef {
+    /* 0x00 */ Vec rot;
+    /* 0x0C */ Vec center;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 fov;
+} StoryCamDef;
+
+void func_801060D0_storyresult(Vec *arg) {
+    StoryCamDef *c = (StoryCamDef *)arg;
+    f32 fov;
+
+    CRot = c->rot;
+    D_8010AC0C_storyresult = CRot;
+    Center = c->center;
+    CZoom = c->zoom;
+    fov = c->fov;
+    if (fov != D_8010A918_storyresult) {
+        D_8010A918_storyresult = fov;
+        Hu3DCamSetPerspective(0, fov, D_8010AC24_storyresult, D_8010AC2C_storyresult);
+    }
+}
 
 extern s8 D_8010A91C_storyresult;
 extern Vec D_8010AC00_storyresult;
