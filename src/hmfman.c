@@ -1540,7 +1540,24 @@ void func_8001FBBC_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001FBFC_main);
+void func_8001FBFC_main(s16 arg0, f32 x, f32 y, f32 z) {
+    HmfModel *other;
+    f32 mag;
+
+    if (HmfModelData[arg0].unkB4 != NULL) {
+        other = HmfModelData[arg0].unkB4;
+        mag = HuSqrtf(x * x + y * y + z * z);
+        if (mag != 0.0f) {
+            other->unk04 = (s32)(x / mag * 120.0f);
+            other->unk05 = (s32)(y / mag * 120.0f);
+            other->unk06 = (s32)(z / mag * 120.0f);
+        } else {
+            other->unk04 = 0;
+            other->unk05 = 120;
+            other->unk06 = 0;
+        }
+    }
+}
 
 void func_8001FD08_main(s16 arg0) {
     HmfData *hmf = HmfModelData[arg0].hmf;
