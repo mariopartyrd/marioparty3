@@ -35,6 +35,12 @@ extern Vec D_80108308_majinlamp;
 extern Vec D_80108314_majinlamp;
 extern Vec D_80108320_majinlamp;
 
+extern s16 D_801080E8_majinlamp;
+extern s16 D_801080EA_majinlamp;
+extern s16 D_801080EC_majinlamp;
+extern f32 D_801080F0_majinlamp;
+extern Object *D_8010832C_majinlamp;
+
 void func_801059A0_majinlamp(void) {
     D_8010833C_majinlamp = GwSystem.current_player_index;
     omInitObjMan(0x50, 0x50);
@@ -69,7 +75,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801069B8_majinlam
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80106BB0_majinlamp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80106D3C_majinlamp);
+typedef struct MajinLampHolder {
+    /* 0x00 */ char pad0[0x24];
+    /* 0x24 */ Object *model;
+} MajinLampHolder;
+extern MajinLampHolder *D_80108334_majinlamp;
+
+typedef struct MajinLampBob {
+    /* 0x00 */ char pad0[0x28];
+    /* 0x28 */ f32 angle;
+} MajinLampBob;
+
+void func_80106D3C_majinlamp(MajinLampBob *bob) {
+    if (D_801080EC_majinlamp != 0) {
+        D_8010832C_majinlamp->velocity.x = sindf(bob->angle) * 30.0f;
+        bob->angle += 2.0f;
+        if (bob->angle >= 360.0f) {
+            bob->angle -= 360.0f;
+        }
+    }
+    if (D_801080E8_majinlamp != 0) {
+        D_80108334_majinlamp->model->velocity.x = D_801080F0_majinlamp * D_8010832C_majinlamp->scale.x + D_8010832C_majinlamp->velocity.x;
+        HuVecCopy3F(&D_80108334_majinlamp->model->coords, &D_8010832C_majinlamp->coords);
+        HuVecCopy3F(&D_80108334_majinlamp->model->scale, &D_8010832C_majinlamp->scale);
+    }
+    if (D_801080EA_majinlamp != 0) {
+        D_80108334_majinlamp->model->rot.x = D_8010832C_majinlamp->rot.x;
+        D_80108334_majinlamp->model->rot.z = D_8010832C_majinlamp->rot.z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80106E74_majinlamp);
 
