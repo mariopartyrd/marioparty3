@@ -319,9 +319,9 @@ void func_800F6848_shared_board(s32 playerNo, s32 arg1, f32 *arg2, f32 *arg3);
 
 typedef struct W02ModelWork {
     /* 0x00 */ char unk00[0x1C];
-    /* 0x1C */ s32 unk1C;
-    /* 0x20 */ s32 unk20;
-    /* 0x24 */ s32 unk24;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
 } W02ModelWork;
 
 extern s32 D_8011D95C_w02;
@@ -473,6 +473,12 @@ extern s16 D_8011C744_w02[][2];
 extern s16 D_8011C73C_w02[][2];
 
 void MBModelDispOn(Object *);
+
+void func_80013390_main(s16, s32, s32, void *);
+void func_80119408_w02(s16, f32, f32);
+void func_80119680_w02();
+void func_80119360_w02(void);
+void func_80119438_w02(s16, f32, f32, f32);
 
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
@@ -6732,7 +6738,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80117E70_w02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80118480_w02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119244_w02);
+void func_80119244_w02(void) {
+    SpaceData *space = MBMasuGet(0x78);
+    s16 model;
+
+    model = func_8000B108_main(0xB0033, 0xAA9);
+    D_8011ED00_w02 = model;
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    func_8001C8A8_main(model, 1);
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_80013390_main(model, -1, 0, func_80119680_w02);
+    func_80119438_w02(model, space->coords.x + 142.0f, space->coords.y, space->coords.z);
+    func_80119408_w02(model, 1.0f, 1000.0f);
+    D_8011D958_w02 = 0;
+    D_8011ED04_w02 = omAddObj(2000, 10, 10, -1, (omObjFunc)func_80119360_w02);
+}
 
 void func_80119360_w02(void) {
     s32 i;
@@ -6759,7 +6782,7 @@ void func_801193DC_w02(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119408_w02);
 
-void func_80119438_w02(s16 model, s32 a, s32 b, s32 c) {
+void func_80119438_w02(s16 model, f32 a, f32 b, f32 c) {
     W02ModelWork *work = (W02ModelWork *)HmfModelData[model].unkBC;
 
     work->unk1C = a;
