@@ -46,6 +46,19 @@ void func_8010DD70_mstory1(void);
 void func_80110248_mstory1(u32, s32);
 void func_8011032C_mstory1(u32);
 
+void func_80106984_mstory1(void);
+extern u16 D_80115B50_mstory1;
+void func_8010CAE0_mstory1(void);
+void func_8010DA38_mstory1(void);
+void func_8010E29C_mstory1(void);
+void func_8010E5FC_mstory1(void);
+void func_8010EC30_mstory1(void);
+void func_8010F244_mstory1(void);
+void func_8010F850_mstory1(void);
+void func_8010FAF8_mstory1(void);
+void func_8010FC24_mstory1(void);
+void func_801103A8_mstory1(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010BDC0_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C0C4_mstory1);
@@ -55,7 +68,22 @@ void func_8010C96C_mstory1(UnkBufferHeader *arg0) {
     HuMemFree(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C99C_mstory1);
+void func_8010C99C_mstory1(void) {
+    func_80106984_mstory1();
+    D_80115B50_mstory1 = func_8000B108_main(9, 0x2B9);
+    omAddPrcObj(func_8010CAE0_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010DA38_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010E29C_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010E5FC_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010EC30_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010F244_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010F850_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010FAF8_mstory1, 0x1001, 0x800, 0);
+    omAddPrcObj(func_8010FC24_mstory1, 0x384, 0x800, 0);
+    omAddPrcObj(func_801103A8_mstory1, 0x384, 0x800, 0);
+    HuPrcVSleep();
+    func_8001C258_main(D_80115B50_mstory1, 4, 4);
+}
 
 void func_8010CAD8_mstory1(void) {
 }
