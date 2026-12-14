@@ -1677,7 +1677,90 @@ s16 func_8003AE44_main(s16 arg0) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003AE9C_main);
+extern s16 D_800B1A88_main[];
+extern s16 D_800B1AC0_main[];
+extern s16 D_800B1AF8_main[];
+extern volatile u8 D_800A13B0_main[];
+
+s16 func_8003AE9C_main(u8 c, s32 flag) {
+    s16 *p;
+    s32 file;
+    s32 idx;
+    void *data;
+    s16 ret;
+
+    idx = 0;
+    switch (c) {
+        case 0x7D:
+            idx = 6;
+            break;
+        case 0x82:
+            idx = 10;
+            break;
+        case 0x85:
+            idx = 7;
+            break;
+        case 0xC2:
+        case 0xC4:
+            idx = 1;
+            break;
+        case 0xC6:
+            idx = 8;
+            break;
+        case 0x5C:
+            idx = 5;
+            break;
+        case 0x84:
+            idx = 2;
+            break;
+        case 0xC3:
+            idx = 3;
+            break;
+        case 0xC5:
+            idx = 3;
+            break;
+        case 0xC7:
+            idx = 8;
+            break;
+        case 0x3D:
+            idx = 4;
+            break;
+    }
+    if ((u8)(c - 'A') < 26) {
+        if (flag & 1) {
+            file = c - 'A' + 0xC003F;
+            p = &D_800B1AF8_main[c - 'A'];
+        } else {
+            file = c - 'A' + 0xC0000;
+            p = &D_800B1AC0_main[c - 'A'];
+        }
+    } else if ((u8)(c - 'a') < 26) {
+        file = c - 'a' + 0xC0025;
+        p = &D_800B1A88_main[c - 'a'];
+    } else if ((u8)(c + 0x70) < 0x20 || (u8)(c + 0x30) < 0x20) {
+        for (idx = 0; idx < 36; idx++) {
+            if (c == D_800A13B0_main[idx]) {
+                break;
+            }
+        }
+        file = idx + 0xC0061;
+        p = &D_800B1B70_main[idx];
+    } else if (flag & 1) {
+        file = idx + 0xC0059;
+        p = &D_800B1B50_main[idx];
+    } else {
+        file = idx + 0xC001A;
+        p = &D_800B1B30_main[idx];
+    }
+    if (*p != -1) {
+        return *p;
+    }
+    data = DataReadTemp(file);
+    ret = func_80055810_main(data);
+    *p = ret;
+    DataCloseTemp(data);
+    return ret;
+}
 
 void func_8003B128_main(GAMEMES *gMes) {
     GMesSprKill(gMes);
