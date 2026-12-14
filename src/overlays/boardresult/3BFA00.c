@@ -5,7 +5,7 @@ void func_800138EC_main(s16, s32, s32);
 s32 func_80013928_main(s16);
 void func_80013954_main(s16, s32);
 void func_8010CEF4_boardresult(s16, u32);
-void func_8010D28C_boardresult(s16, f32, f32, f32, f32, f32, f32, s32, s32, s32);
+struct BoardResultParticle *func_8010D28C_boardresult(s16, f32, f32, f32, f32, f32, f32, u8, u8, u8);
 void func_8010D36C_boardresult(s16);
 void func_8010D87C_boardresult(s16);
 
@@ -289,7 +289,32 @@ void func_8010BE14_boardresult(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010CEF4_boardresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010D28C_boardresult);
+BoardResultParticle *func_8010D28C_boardresult(s16 model, f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, u8 r, u8 g, u8 b) {
+    HmfData *h;
+    BoardResultParticle *p;
+    s16 i;
+    s16 cnt;
+
+    h = HmfModelData[model].hmf;
+    p = ((BoardResultBC *)HmfModelData[model].unkBC)->unk58;
+    cnt = h->unk1A;
+    for (i = 0; i < cnt; i++, p++) {
+        if (p->unk08 <= 0.0f) {
+            p->unk0C = x;
+            p->unk10 = y;
+            p->unk14 = z;
+            p->unk24 = vx;
+            p->unk28 = vy;
+            p->unk2C = vz;
+            p->r = r;
+            p->g = g;
+            p->b = b;
+            p->unk08 = 2.0f;
+            break;
+        }
+    }
+    return p;
+}
 
 void func_8010D36C_boardresult(s16 model) {
     HmfData *h;
