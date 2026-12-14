@@ -93,6 +93,17 @@ void func_80106AA0_cheep_cheep_chase(omObjData *);
 
 extern u8 D_800D6A90_main;
 
+typedef struct CheepPlayerAnim {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ s8 updateAnimation;
+    /* 0x11 */ char unk11;
+    /* 0x12 */ s16 state;
+    /* 0x14 */ char unk14[0x14];
+} CheepPlayerAnim; // sizeof 0x28
+extern CheepPlayerAnim *D_8010E364_cheep_cheep_chase;
+extern omObjData *D_800EC598_minigame[];
+void func_800E5690_minigame(omObjData *, u16);
+
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
 }
@@ -320,7 +331,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010B33C_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010B52C_cheep_cheep_chase);
+void func_8010B52C_cheep_cheep_chase(CheepChaseWork40 *work) {
+    HmfModel *model = &HmfModelData[work->model];
+    omObjData *object = D_800EC598_minigame[work->timer];
+    CheepPlayerAnim *anim = &D_8010E364_cheep_cheep_chase[work->timer];
+
+    switch (work->unk01) {
+        case 0:
+            anim->updateAnimation = FALSE;
+            work->unk01 = 1;
+            break;
+        case 1:
+            if (D_800CCF58_main[HmfModelData[work->model].unk02].unk02 - 1 <= model->unk40) {
+                anim->updateAnimation = TRUE;
+            }
+            if (anim->updateAnimation) {
+                func_800E5690_minigame(object, anim->state);
+                anim->updateAnimation = FALSE;
+            }
+            break;
+        case 2:
+            break;
+    }
+}
 
 void func_8010B63C_cheep_cheep_chase(UnkCheepCheepChase *arg0, s16 arg1, u8 arg2) {
     arg0->unk_10 = arg2;
