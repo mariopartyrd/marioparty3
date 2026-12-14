@@ -125,6 +125,19 @@ extern omObjData *D_8010AC80_parasol_plummet[];
 
 extern u8 D_8010AC66_parasol_plummet;
 
+typedef struct ParasolTimerHud {
+    /* 0x00 */ f32 x[2];
+    /* 0x08 */ s16 file;
+    /* 0x0A */ s16 sprite[2];
+    /* 0x0E */ char pad0E[6];
+} ParasolTimerHud; // size 0x14
+void func_8000BC48_main(u16, u16);
+void func_8000BE5C_main(u16, f32, f32);
+extern s32 D_8010AC68_parasol_plummet;
+extern omObjData *D_8010AC6C_parasol_plummet;
+void func_801083F8_parasol_plummet(void);
+void func_801082CC_parasol_plummet(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -392,7 +405,28 @@ void func_8010803C_parasol_plummet(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80108178_parasol_plummet);
+void func_80108178_parasol_plummet(omObjData *obj) {
+    ParasolTimerHud *hud;
+    s32 i;
+
+    obj->data = HuMemAllocTag(sizeof(ParasolTimerHud), 0x7918);
+    D_8010AC6C_parasol_plummet = obj;
+    hud = obj->data;
+    hud->x[0] = 120.0f;
+    hud->x[1] = 359.0f;
+    hud->file = func_8000B838_main(0x3D0002);
+    for (i = 0; i < 2; i++) {
+        hud->sprite[i] = InitEspriteSlot(hud->file, 0, 1);
+        func_8000BC48_main(hud->sprite[i], 0x4008);
+        func_8000BBD4_main(hud->sprite[i], 160, hud->x[i]);
+        func_8000BB54_main(hud->sprite[i]);
+        func_8000BE5C_main(hud->sprite[i], 1.0f, 1.0f);
+        func_8000BCC8_main(hud->sprite[i], 0xFF);
+    }
+    D_8010AC68_parasol_plummet = 0;
+    omAddPrcObj(func_801083F8_parasol_plummet, 0x50, 0x2000, 0);
+    obj->func = func_801082CC_parasol_plummet;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801082CC_parasol_plummet);
 
