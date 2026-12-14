@@ -565,7 +565,167 @@ void func_801083FC_duelresult2(void) {
                                D_80108E28_duelresult2.v[D_80108DE8_duelresult2[D_80108C34_duelresult2 + D_80108C38_duelresult2]]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801084F4_duelresult2);
+extern BoardResultSprites *D_80108DB0_duelresult2;
+extern s32 D_80108C34_duelresult2;
+extern s32 D_80108C38_duelresult2;
+s32 func_800F37B8_name_81(s16);
+s32 func_800E172C_name_81(s32, s32, s32, s32);
+void func_800E1854_minigame(s32);
+void func_800F4584_name_81(BoardResultSprites *);
+void func_80106F7C_duelresult2(void);
+void func_80108240_duelresult2(void);
+void func_801083FC_duelresult2(void);
+void func_80105CB0_duelresult2(void);
+void func_80107454_duelresult2(void);
+void func_8010809C_duelresult2(void);
+void func_80106974_duelresult2(void);
+void func_801068BC_duelresult2(void);
+void func_80106848_duelresult2(void);
+void func_80107FEC_duelresult2(void);
+void func_801084F4_duelresult2(void) {
+    void *data;
+    s32 i;
+    s32 allCom;
+    s32 timer;
+    s32 mode;
+    s32 win1;
+    s32 win2;
+    s32 oldRow;
+    s32 oldPage;
+
+    win1 = 0;
+    win2 = 0;
+    D_80108DB0_duelresult2 = func_800F4528_name_81(6, 0);
+    data = DataRead(0x13002F);
+    D_80108DB0_duelresult2->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    for (i = 0; i < 6; i++) {
+        func_80055024_main(D_80108DB0_duelresult2->group, i, D_80108DB0_duelresult2->sprites[0], 0);
+        HuSprPriSet(D_80108DB0_duelresult2->group, i, 200);
+        HuSprAttrSet(D_80108DB0_duelresult2->group, i, 0x4000);
+        func_80054904_main(D_80108DB0_duelresult2->group, i, (i / 2) * 128 + 64, (i & 1) * 128 + 64);
+    }
+    mode = 0;
+    func_80105CB0_duelresult2();
+    func_80107454_duelresult2();
+    func_801083FC_duelresult2();
+    func_8010809C_duelresult2();
+    func_80106974_duelresult2();
+    WipeCreateIn(2, 16);
+    while (WipeStatGet() != 0) {
+        HuPrcVSleep();
+    }
+    allCom = 0;
+    for (i = 0; i < 2; i++) {
+        if (func_800F37B8_name_81(i) == 0) {
+            break;
+        }
+    }
+    if (i == 2) {
+        allCom = 1;
+    }
+    timer = 60;
+    while (TRUE) {
+        if (allCom) {
+            if (--timer == 0) {
+                break;
+            }
+            if (win1 == 0) {
+                win1 = func_800E172C_name_81(0x16, 0x3C, 0xCF, 1);
+            }
+            if (win2 == 0) {
+                win2 = func_800E172C_name_81(0x17, 0xC8, 0xCF, 1);
+            }
+        } else {
+            for (i = 0; i < 2; i++) {
+                if (func_800F37B8_name_81(i) != 0) {
+                    continue;
+                }
+                if (mode == 0) {
+                    if (win1 == 0) {
+                        win1 = func_800E172C_name_81(0x16, 0x3C, 0xCF, 1);
+                    }
+                    if (win2 == 0) {
+                        win2 = func_800E172C_name_81(0x17, 0xC8, 0xCF, 1);
+                    }
+                    if (D_800C9520_main[GwPlayer[i].pad] & 0x1000) {
+                        mode = 1;
+                        func_801068BC_duelresult2();
+                        func_80108240_duelresult2();
+                        if (win1 != 0) {
+                            func_800E1854_minigame(win1);
+                            win1 = 0;
+                        }
+                        if (win2 != 0) {
+                            func_800E1854_minigame(win2);
+                            win2 = 0;
+                        }
+                    } else if (D_800C9520_main[GwPlayer[i].pad] & 0x8000) {
+                        goto end;
+                    }
+                } else {
+                    oldRow = D_80108C38_duelresult2;
+                    oldPage = D_80108C34_duelresult2;
+                    if (D_800C9520_main[GwPlayer[i].pad] & 0x1000) {
+                        mode = 0;
+                        func_8010809C_duelresult2();
+                        func_80106974_duelresult2();
+                    } else if (D_800D0590_main[GwPlayer[i].pad] & 0x100) {
+                        if (++D_80108C38_duelresult2 >= 4) {
+                            D_80108C38_duelresult2 = 3;
+                            if (++D_80108C34_duelresult2 >= 7) {
+                                D_80108C34_duelresult2 = 6;
+                            }
+                        }
+                    } else if (D_800D0590_main[GwPlayer[i].pad] & 0x200) {
+                        if (--D_80108C38_duelresult2 < 0) {
+                            D_80108C38_duelresult2 = 0;
+                            if (--D_80108C34_duelresult2 < 0) {
+                                D_80108C34_duelresult2 = 0;
+                            }
+                        }
+                    }
+                    if (D_80108C38_duelresult2 != oldRow || D_80108C34_duelresult2 != oldPage) {
+                        func_801083FC_duelresult2();
+                        func_80106F7C_duelresult2();
+                    }
+                }
+            }
+            if (mode == 1) {
+                if (D_80108C34_duelresult2 == 0 && D_80108C38_duelresult2 == 0) {
+                    HuSprAttrSet(D_80108DD8_duelresult2->group, 0, 0x8000);
+                } else {
+                    HuSprAttrReset(D_80108DD8_duelresult2->group, 0, 0x8000);
+                }
+                if (D_80108C34_duelresult2 == 6 && D_80108C38_duelresult2 == 3) {
+                    HuSprAttrSet(D_80108DD8_duelresult2->group, 1, 0x8000);
+                } else {
+                    HuSprAttrReset(D_80108DD8_duelresult2->group, 1, 0x8000);
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+end:
+    if (win1 != 0) {
+        func_800E1854_minigame(win1);
+    }
+    if (win2 != 0) {
+        func_800E1854_minigame(win2);
+    }
+    if (!(GwSystem.playMode & 4) || kakusiMasuItemHis[2] == -1 || (GwPlayer[kakusiMasuItemHis[0]].stat & 1)) {
+        HuAudSeqFadeOut(60);
+    }
+    WipeCreateOut(0, 20);
+    HuPrcSleep(20);
+    func_80106848_duelresult2();
+    func_80107FEC_duelresult2();
+    func_800F4584_name_81(D_80108DB0_duelresult2);
+    D_800D530C_main = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80108B38_duelresult2(omObjData *arg0) {
     if (WipeStatGet() == 0) {
