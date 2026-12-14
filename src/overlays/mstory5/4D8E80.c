@@ -1,4 +1,5 @@
 #include "common.h"
+
 void func_8010F41C_mstory5();
 extern Vec D_801147F0_mstory5;
 extern Vec D_80114C90_mstory5;
@@ -1294,7 +1295,46 @@ void func_80112104_mstory5(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4D8E80", func_80112514_mstory5);
+extern s32 D_80114820_mstory5;
+extern omObjData *D_801153E8_mstory5;
+void func_80112514_mstory5(void) {
+    omObjData *obj;
+    HmfModel *m;
+    Vec pos;
+    Vec rot;
+    Vec off;
+    s32 i;
+    s16 mdl;
+
+    if (D_80114820_mstory5 >= 3) {
+        D_80114820_mstory5 = 0;
+        obj = D_801153E8_mstory5;
+        mdl = obj->model[1];
+        pos.x = HmfModelData[mdl].pos.x;
+        pos.y = HmfModelData[mdl].pos.y;
+        pos.z = HmfModelData[mdl].pos.z;
+        rot.x = HmfModelData[mdl].rot.x;
+        rot.y = HmfModelData[mdl].rot.y;
+        rot.z = HmfModelData[mdl].rot.z;
+        for (i = 0; i < 16; i++) {
+            if (D_801154F8_mstory5[i].t < 0.0f) {
+                off.x = 0.0f;
+                off.y = 150.0f;
+                off.z = 300.0f;
+                D_801154F8_mstory5[i].pos.x = cosdf(rot.y) * off.x + pos.x - sindf(rot.y) * off.z;
+                D_801154F8_mstory5[i].pos.y = pos.y + off.y;
+                D_801154F8_mstory5[i].pos.z = sindf(rot.y) * off.x + pos.z + cosdf(rot.y) * off.z;
+                D_801154F8_mstory5[i].vel.x = sindf(rot.y) * 5.0f;
+                D_801154F8_mstory5[i].vel.y = cosdf(120.0f) * 5.0f;
+                D_801154F8_mstory5[i].vel.z = cosdf(rot.y) * 5.0f;
+                D_801154F8_mstory5[i].t = 0.0f;
+                func_8001C258_main(obj->model[i + 1], 4, 0);
+                break;
+            }
+        }
+    }
+    D_80114820_mstory5++;
+}
 
 extern Vec D_80114D44_mstory5;
 extern Vec D_8011549C_mstory5;
