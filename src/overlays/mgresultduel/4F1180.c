@@ -251,7 +251,51 @@ void func_80107AF4_mgresultduel(void) {
 void func_80107AFC_mgresultduel(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F1180", func_80107B04_mgresultduel);
+typedef struct MrdCoin {
+    /* 0x00 */ u8 active;
+    /* 0x04 */ s32 timer;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 vel;
+} MrdCoin;
+extern MrdCoin D_80108F38_mgresultduel[];
+extern omObjData *D_8010931C_mgresultduel;
+extern s32 D_80108E80_mgresultduel;
+extern s32 D_80108E84_mgresultduel;
+extern s32 D_80108E88_mgresultduel;
+extern s32 D_80108E8C_mgresultduel;
+extern s32 D_80108E90_mgresultduel;
+extern s32 D_80108E94_mgresultduel;
+
+void func_80107B04_mgresultduel(s32 n) {
+    omObjData *obj;
+    s8 i;
+
+    obj = D_8010931C_mgresultduel;
+    if (n <= 0) {
+        return;
+    }
+    n = (n > 50) ? 50 : n;
+    D_80108E84_mgresultduel = n;
+    D_80108E88_mgresultduel = 0;
+    D_80108E80_mgresultduel = 0;
+    D_80108E8C_mgresultduel = 0;
+    if (n <= 100) {
+        D_80108E90_mgresultduel = n;
+    } else {
+        D_80108E90_mgresultduel = 100;
+    }
+    D_80108E94_mgresultduel = 4;
+    for (i = 0; i < 20; i++) {
+        D_80108F38_mgresultduel[i].active = 0;
+        D_80108F38_mgresultduel[i].timer = 0;
+        D_80108F38_mgresultduel[i].unk8 = D_80108F38_mgresultduel[i].unkC = D_80108F38_mgresultduel[i].unk10 = 0.0f;
+        D_80108F38_mgresultduel[i].vel = -10.0f;
+        func_8001C258_main(obj->model[i + 1], 4, 4);
+        Hu3DModelPosSet(obj->model[i + 1], 0.0f, 400.0f, 0.0f);
+    }
+}
 
 void func_80107C74_mgresultduel(s32 arg0, u8 arg1) {
     D_801092F8_mgresultduel = arg1;
