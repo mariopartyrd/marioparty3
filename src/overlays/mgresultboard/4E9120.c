@@ -325,7 +325,80 @@ void func_80108BC4_mgresultboard(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108C60_mgresultboard);
+extern s16 D_8010AE72_mgresultboard;
+extern s16 D_8010AE76_mgresultboard;
+void func_80109F30_mgresultboard(s16 model, s16 index, s16 motion);
+
+void func_80108C60_mgresultboard(omObjData *obj) {
+    s16 model;
+    s16 a;
+    s16 b;
+    s16 tmp;
+    f32 cur;
+    f32 len;
+    s8 i;
+    s8 j;
+
+    for (j = 0; j < 4; j++) {
+        for (i = 0; i < 5; i++) {
+            b = D_8010AEA8_mgresultboard[j][i].unk08;
+            a = D_8010AEA8_mgresultboard[j][i].unk06;
+            model = obj->model[a + 1];
+            cur = HmfModelData[model].unk40;
+            len = D_800CCF58_main[HmfModelData[model].unk02].unk02;
+            switch ((s8)D_8010AEA8_mgresultboard[j][i].active) {
+                case 1:
+                    if (a >= 0) {
+                        func_8001C814_main(model, 1, 0);
+                        func_8001C258_main(obj->model[a + 1], 4, 0);
+                        func_8001C92C_main(obj->model[a + 1], D_8010AAF4_mgresultboard);
+                    }
+                    if (b >= 0) {
+                        func_8001C814_main(obj->model[b + 1], 1, 0);
+                        func_8001C258_main(obj->model[b + 1], 4, 0);
+                        func_8001C92C_main(obj->model[b + 1], D_8010AAF4_mgresultboard);
+                    }
+                    if (D_8010AEA8_mgresultboard[j][i].timer >= 0) {
+                        if (cur >= len) {
+                            func_80032FF8_main((s16)D_8010ADD0_mgresultboard[b], D_8010AEA8_mgresultboard[j][i].timer);
+                            D_8010AEA8_mgresultboard[j][i].value = D_8010AEA8_mgresultboard[j][i].timer;
+                            D_8010AEA8_mgresultboard[j][i].timer = -1;
+                            if (a >= 0) {
+                                func_8001C6A8_main(obj->model[a + 1], 0.0f);
+                            }
+                            if (b >= 0) {
+                                func_8001C6A8_main(obj->model[b + 1], 20.0f);
+                            }
+                            tmp = D_8010AEA8_mgresultboard[j][i].unk06;
+                            D_8010AEA8_mgresultboard[j][i].unk06 = D_8010AEA8_mgresultboard[j][i].unk08;
+                            D_8010AEA8_mgresultboard[j][i].unk08 = tmp;
+                            if (D_8010AEA8_mgresultboard[j][i].unk0A == 0) {
+                                func_80109F30_mgresultboard(obj->model[b + 1], D_8010ADD0_mgresultboard[b], D_8010AE72_mgresultboard);
+                            } else {
+                                func_80109F30_mgresultboard(obj->model[b + 1], D_8010ADD0_mgresultboard[b], D_8010AE76_mgresultboard);
+                            }
+                        }
+                        break;
+                    }
+                    D_8010AEA8_mgresultboard[j][i].active = 0;
+                case 0:
+                    if (cur >= len) {
+                        if (b >= 0) {
+                            func_8001C6A8_main(obj->model[b + 1], 20.0f);
+                            func_8001C814_main(obj->model[b + 1], 1, 1);
+                            func_8001C258_main(obj->model[b + 1], 4, 4);
+                        }
+                        if (a >= 0) {
+                            func_80032FF8_main((s16)D_8010ADD0_mgresultboard[a], D_8010AEA8_mgresultboard[j][i].value);
+                            func_8001C6A8_main(obj->model[a + 1], len);
+                            func_8001C814_main(obj->model[a + 1], 1, 1);
+                        }
+                    }
+                    break;
+            }
+        }
+    }
+}
 
 void func_8010913C_mgresultboard(void) {
 }
