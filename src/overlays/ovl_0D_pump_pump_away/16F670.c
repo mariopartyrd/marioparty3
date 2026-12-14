@@ -714,7 +714,34 @@ void func_8010A3F0_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010A468_pump_pump_away);
+void func_8010A468_pump_pump_away(void) {
+    PumpPumpAwaySlot *slot;
+    PumpPumpAwaySlot14 *slot14;
+    PumpPumpAwayGauge *gauge;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        slot = &D_80113418_pump_pump_away[i];
+        slot->unk_0C = 1;
+    }
+    D_801135E0_pump_pump_away = 1;
+    for (i = 0; i < 4; i++) {
+        slot14 = &D_80111920_pump_pump_away[i];
+        slot14->unk_04 = 1;
+    }
+    for (i = 0; i < 4; i++) {
+        slot = &D_801135E8_pump_pump_away[i];
+        slot->unk_04 = 1;
+    }
+    for (i = 0; i < 6; i++) {
+        gauge = &D_80111710_pump_pump_away[i];
+        gauge->unk_04 = 1;
+    }
+    for (i = 0; i < 6; i++) {
+        gauge = &D_801119E8_pump_pump_away[i];
+        gauge->unk_04 = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010A570_pump_pump_away);
 
