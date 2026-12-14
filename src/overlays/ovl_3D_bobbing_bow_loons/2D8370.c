@@ -108,6 +108,12 @@ void func_800E6F0C_minigame(s32);
 s32 func_80107174_bobbing_bow_loons(void);
 extern s16 D_80109B0E_bobbing_bow_loons;
 
+typedef struct BowLoonsPartPos {
+    /* 0x00 */ f32 x[5];
+    /* 0x14 */ f32 y[5];
+    /* 0x28 */ f32 z[5];
+} BowLoonsPartPos;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801059A0_bobbing_bow_loons);
 
 void func_80105AE8_bobbing_bow_loons(void) {
@@ -431,7 +437,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80109044_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801090EC_bobbing_bow_loons);
+void func_801090EC_bobbing_bow_loons(omObjData *obj) {
+    BowLoonsPartPos *pos = obj->data;
+    s32 i;
+
+    omSetTra(obj, pos->x[0], pos->y[0], pos->z[0]);
+    for (i = 1; i < 5; i++) {
+        Hu3DModelPosSet(obj->model[i], pos->x[i], pos->y[i], pos->z[i]);
+    }
+    if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= HmfModelData[obj->model[0]].unk40) {
+        for (i = 0; i < 5; i++) {
+            func_8001C258_main(obj->model[i], 4, 4);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801091FC_bobbing_bow_loons);
 
