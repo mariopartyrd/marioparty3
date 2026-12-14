@@ -218,6 +218,17 @@ void func_8010FE84_option(omObjData *);
 
 void func_80112028_option(s32, s32, s32);
 
+typedef struct OptionOrbit {
+    /* 0x00 */ Vec from;
+    /* 0x0C */ Vec to;
+    /* 0x18 */ s32 target;
+    /* 0x1C */ omObjData *obj;
+    /* 0x20 */ char unk20[0xC];
+} OptionOrbit; // sizeof 0x2C
+extern OptionOrbit D_80114794_option[];
+void func_8010FA7C_option(omObjData *obj);
+void func_80113274_option(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
@@ -562,7 +573,21 @@ void func_8010FA28_option(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FA7C_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FB40_option);
+void func_8010FB40_option(s32 index, s32 target) {
+    f32 x, y, z;
+    omObjData *obj;
+
+    if (D_801147B0_option[index].obj != NULL) {
+        omDelObj(D_801147B0_option[index].obj);
+    }
+    func_80113274_option(target, &x, &y, &z);
+    HuVecCopyXYZ(&D_80114794_option[index].from, 0.0f, 0.0f, 0.0f);
+    HuVecCopyXYZ(&D_80114794_option[index].to, x, y, z);
+    D_80114794_option[index].target = target;
+    obj = omAddObj(6, 0, 0, -1, func_8010FA7C_option);
+    D_80114794_option[index].obj = obj;
+    obj->work[0] = index;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113D78_option);
 
