@@ -141,6 +141,9 @@ extern s16 D_8010C4A4_hide_and_sneak[][2];
 extern HuSprite_Unk84_Struct *D_8010E198_hide_and_sneak[];
 void func_8010ACC4_hide_and_sneak(Gfx **, s32, s32);
 
+extern s16 D_8010C474_hide_and_sneak[];
+void func_8010A88C_hide_and_sneak(omObjData *);
+
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
@@ -616,7 +619,23 @@ s32 func_8010A824_hide_and_sneak(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A88C_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010AAC8_hide_and_sneak);
+void func_8010AAC8_hide_and_sneak(omObjData *obj) {
+    s8 i = obj->work[0];
+    HideSneakEntry84 *entry = &D_8010CA34_hide_and_sneak[i];
+
+    obj->model[0] = func_8000B108_main(D_8010C474_hide_and_sneak[i] | 0x270000, 0x1689);
+    obj->trans.z = -10.0f;
+    if (i == 1) {
+        obj->trans.x = -10.0f;
+    }
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C954_main(obj->model[0]);
+    entry->unk04 = -0x40;
+    func_8010A6BC_hide_and_sneak(obj);
+    D_8010E182_hide_and_sneak[i] = 1;
+    func_8001C8A8_main(obj->model[0], 1);
+    obj->func = func_8010A88C_hide_and_sneak;
+}
 
 void func_8010ABC8_hide_and_sneak(void) {
     omObjData *obj;
