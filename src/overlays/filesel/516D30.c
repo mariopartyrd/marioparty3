@@ -126,7 +126,9 @@ void func_80112630_filesel(omObjData *);
 
 typedef struct FileselObjSlot {
     /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk_04[0x58];
+    /* 0x04 */ Vec pos;
+    /* 0x10 */ Vec target;
+    /* 0x1C */ char unk_1C[0x40];
 } FileselObjSlot; // sizeof 0x5C
 
 extern FileselObjSlot D_80114598_filesel[];
@@ -195,6 +197,12 @@ extern f32 D_801128A0_filesel;
 extern Vec D_801144D4_filesel;
 extern Vec D_801144E0_filesel;
 extern Vec D_801144EC_filesel;
+
+void func_801113E8_filesel(omObjData *);
+typedef struct FileselVec3 {
+    Vec v[3];
+} FileselVec3;
+extern FileselVec3 D_80112E68_filesel;
 
 void func_80105BF0_filesel(void) {
     func_80105C1C_filesel();
@@ -1471,7 +1479,17 @@ void func_8011139C_filesel(s32 index) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_801113E8_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111660_filesel);
+void func_80111660_filesel(s32 from, s32 index, s32 arg2) {
+    FileselVec3 table = D_80112E68_filesel;
+
+    func_80110E70_filesel(index, func_801113E8_filesel);
+    func_8010642C_filesel(index);
+    HuVecCopy3F(&D_80114598_filesel[index].pos, &table.v[from]);
+    D_80114598_filesel[index].pos.y += 100.0f;
+    HuVecCopy3F(&D_80114598_filesel[index].target, &table.v[index]);
+    D_801145E8_filesel[index].unk00 = 0;
+    D_801145E8_filesel[index].unk08 = arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111790_filesel);
 
