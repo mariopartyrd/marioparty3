@@ -413,7 +413,217 @@ void func_80107204_storyresult(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54F360", func_80107920_storyresult);
+extern u16 D_8010A9D8_storyresult[];
+void func_8000BC48_main(u16, s32);
+void func_8000BCC8_main(u16, s32);
+void func_8000BBD4_main(u16, s16, s16);
+void func_8000BBFC_main(u16, s32);
+Process *func_8010A4A4_storyresult(s16, s16);
+s32 func_8010A558_storyresult(Process *);
+
+void func_80107920_storyresult(void) {
+    s16 arrows[2];
+    StoryResultPos pos[2];
+    s16 *out;
+    s16 fadeSpr;
+    s16 arrowSpr;
+    StoryResultArg *arg;
+    Process *prc;
+    s16 fade;
+    s16 win;
+    s16 i;
+    s16 side;
+    s16 t;
+    s16 dt;
+    s16 n;
+    s32 ok;
+    f32 f;
+
+    out = HuPrcCurrentGet()->user_data;
+    fadeSpr = func_8000B838_main(0x150001);
+    fade = InitEspriteSlot(fadeSpr, 0, 1);
+    func_8000BCC8_main(fade, 0x258);
+    func_8000BBD4_main(fade, 0xA0, 0xCC);
+    func_8000BBFC_main(fade, 0);
+    func_8000BB94_main(fade);
+    win = func_8005A968_main(0x30, 0xBB, 0xE0, 0x2A, 0, 12);
+    func_8005BDFC_main(win, 0);
+    func_8005BEE0_main(win, 0);
+    func_8005BE30_main(win, 1);
+    func_8005C060_main(win, 2, 0xFF, 0x40, 0x40);
+    func_8005C060_main(win, 5, 0, 0xB0, 0xC0);
+    func_8005C060_main(win, 4, 0x60, 0xFF, 0x40);
+    func_8005C060_main(win, 6, 0xFF, 0xFF, 0x40);
+    func_8005C154_main(win, 0x40, 0x40, 0x40);
+    func_8005FBF8_main(win, 0, 0, 0);
+    func_8005C02C_main(win, 7);
+    func_8005BF70_main(win, 0xFF);
+    pos[0].x = 0x19;
+    pos[1].x = 0x127;
+    pos[1].y = 0x82;
+    pos[0].y = 0x82;
+    arrowSpr = func_8000B838_main(0x150003);
+    for (i = 0; i < 2; i++) {
+        arrows[i] = InitEspriteSlot(arrowSpr, 0, 1);
+        func_8000BCC8_main(arrows[i], 0x64);
+        func_8000BBD4_main(arrows[i], pos[i].x, pos[i].y);
+        func_8000BBFC_main(arrows[i], 0);
+        func_8000BB94_main(arrows[i]);
+    }
+    func_8000BC48_main(arrows[1], 1);
+    prc = func_8010A4A4_storyresult(1, -1);
+    if (prc == NULL) {
+        *out = -3;
+        while (TRUE) {
+            HuPrcVSleep();
+        }
+    }
+    arg = prc->user_data;
+    HuPrcVSleep();
+    arg->state = 1;
+    func_8000BB54_main(fade);
+    func_8000BB54_main(arrows[0]);
+    func_8000BB54_main(arrows[1]);
+    for (i = 0; i < 0x101; i += 0x24) {
+        func_8000BBFC_main(fade, i);
+        func_8000BBFC_main(arrows[0], i);
+        func_8000BBFC_main(arrows[1], i);
+        HuPrcVSleep();
+    }
+    func_8005B43C_main(win, 0x6128, -1, -1);
+    side = 0;
+    HuPrcVSleep();
+    t = 0;
+    dt = 0;
+    while (TRUE) {
+        if (D_800D5558_main[*(s16 *)&D_8010ABE0_storyresult] & 0x8000) {
+            HuAudFXPlay(2);
+            break;
+        }
+        if (arg->state == 0) {
+            if ((D_800D5558_main[*(s16 *)&D_8010ABE0_storyresult] & 0x100) || D_800CBB6E_main[*(s16 *)&D_8010ABE0_storyresult] >= 31) {
+                HuAudFXPlay(1);
+                arg->state = 3;
+                t = 180;
+                dt = -22;
+                side = 1;
+            } else if ((D_800D5558_main[*(s16 *)&D_8010ABE0_storyresult] & 0x200) || D_800CBB6E_main[*(s16 *)&D_8010ABE0_storyresult] < -30) {
+                HuAudFXPlay(1);
+                arg->state = 4;
+                t = 180;
+                dt = 22;
+                side = 0;
+            }
+        }
+        if (dt != 0) {
+            t += dt;
+            if (t < 0 || t > 360) {
+                dt = 0;
+                func_8000BBD4_main(arrows[0], pos[0].x, pos[0].y);
+                func_8000BBD4_main(arrows[1], pos[1].x, pos[1].y);
+            } else {
+                f = sindf(t) * 8.0f;
+                func_8000BBD4_main(arrows[side], pos[side].x + f, pos[side].y);
+            }
+        }
+        HuPrcVSleep();
+    }
+    func_8005D294_main(win);
+    for (i = 0x100; i >= 0; i -= 0x24) {
+        func_8000BBFC_main(arrows[0], i);
+        func_8000BBFC_main(arrows[1], i);
+        HuPrcVSleep();
+    }
+    func_8000BB94_main(arrows[0]);
+    func_8000BB94_main(arrows[1]);
+    if (GwStory.unk2 >= 2) {
+        _SetFlag(0x2D);
+    }
+    _ClearFlag(0x28);
+    _ClearFlag(0x18);
+    while (TRUE) {
+        arg->state = 10;
+        do {
+            HuPrcVSleep();
+        } while (arg->state != 0);
+        func_8005B43C_main(win, 0x6127, -1, -1);
+        while (func_8005E0C0_main(win) != 0) {
+            HuPrcVSleep();
+        }
+        if (func_8005E1D8_main(win, 0, 0) == 0) {
+            ok = 1;
+            n = func_801070D8_storyresult();
+            if (n != 0) {
+                if (n >= 13) {
+                    func_8005B43C_main(win, 0x612D, -1, -1);
+                    while (func_8005E0C0_main(win) != 0) {
+                        HuPrcVSleep();
+                    }
+                    arg->state = 9;
+                    do {
+                        HuPrcVSleep();
+                    } while (arg->state != 0);
+                    func_8005B43C_main(win, 0x612E, -1, -1);
+                } else {
+                    arg->state = 9;
+                    do {
+                        HuPrcVSleep();
+                    } while (arg->state != 0);
+                    func_8005B43C_main(win, 0x6129, -1, -1);
+                }
+                while (func_8005E0C0_main(win) != 0) {
+                    HuPrcVSleep();
+                }
+                if (func_8005E1D8_main(win, 0, 0) != 0) {
+                    ok = 0;
+                }
+            }
+            func_8005D294_main(win);
+            if (ok) {
+                func_8005B43C_main(win, 0x612C, -1, -1);
+                HuPrcVSleep();
+                if (GwStory.unk1 < 6) {
+                    _SetFlag(D_8010A9D8_storyresult[GwStory.unk1]);
+                }
+                func_80107140_storyresult();
+                arg->state = 10;
+                func_8005B43C_main(win, 0x612A, -1, -1);
+                while (func_8005E0C0_main(win) != 0) {
+                    HuPrcVSleep();
+                }
+                func_8005D294_main(win);
+                break;
+            }
+            continue;
+        }
+        func_8005D294_main(win);
+        break;
+    }
+    D_8010ABE2_storyresult = 3;
+    D_8010AC32_storyresult = 0x7C;
+    D_8010AC30_storyresult = 6;
+    *out = -1;
+    arg->state = 2;
+    for (i = 0x100; i >= 0; i -= 0x24) {
+        func_8000BBFC_main(fade, i);
+        HuPrcVSleep();
+    }
+    func_8000BB94_main(fade);
+    while (arg->state != 0) {
+        HuPrcVSleep();
+    }
+    func_8010A558_storyresult(prc);
+    func_8000C184_main(fade);
+    func_8000C184_main(arrows[0]);
+    func_8000C184_main(arrows[1]);
+    HuSprKill(fadeSpr);
+    HuSprKill(arrowSpr);
+    func_8005F364_main(win);
+    *out = -3;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 extern u16 D_8010ABE0_storyresult;
 void func_80107920_storyresult(void);
