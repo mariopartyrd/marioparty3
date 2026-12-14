@@ -2880,7 +2880,50 @@ void func_8010E000_modesel(s32 sel, s32 *outX, s32 *outY) {
     *outY = screen.y;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010E138_modesel);
+void func_8010E138_modesel(s32 sel, f32 *x, f32 *y, f32 *z) {
+    s32 idx;
+    s32 ret;
+
+    idx = 0;
+    switch (sel) {
+        case 0:
+        case 1:
+        case 2:
+            idx = 5;
+            break;
+        case 3:
+            idx = 3;
+            break;
+        case 4:
+        case 5:
+        case 6:
+            idx = 4;
+            break;
+        case 7:
+            idx = 0;
+            break;
+        case 8:
+            idx = 1;
+            break;
+        case 9:
+            idx = 2;
+            break;
+        case 10:
+            ret = func_800465D0_main();
+            idx = 2;
+            if (ret == 0) {
+                idx = (GwStory.unk0 == 0xC) ? 7 : 2;
+            }
+            break;
+        default:
+            break;
+        case 15:
+            break;
+    }
+    *x = D_8010F304_modesel[idx].x;
+    *y = D_8010F304_modesel[idx].y;
+    *z = D_8010F304_modesel[idx].z;
+}
 
 void func_8010E22C_modesel(s32 index, s32 offsetY) {
     s32 x;
