@@ -111,6 +111,9 @@ extern s16 D_8010CA14_game_guys_magic_boxes;
 
 extern u8 D_8010CA00_game_guys_magic_boxes;
 
+void func_80109658_game_guys_magic_boxes(omObjData *);
+extern s8 D_8010C9C9_game_guys_magic_boxes;
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -190,7 +193,24 @@ void func_80106A2C_game_guys_magic_boxes(omObjData *obj) {
     obj->func = func_80109600_game_guys_magic_boxes;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80106B50_game_guys_magic_boxes);
+void func_80106B50_game_guys_magic_boxes(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0xA00EE, 0x2B9);
+    func_8001C92C_main(obj->model[0], 1.0f);
+    omSetTra(obj, D_8010C9BC_game_guys_magic_boxes.x, D_8010C9BC_game_guys_magic_boxes.y, D_8010C9BC_game_guys_magic_boxes.z);
+    omSetRot(obj, 0.0f, 0.0f, 0.0f);
+    omSetSca(obj, 1.0f, 1.0f, 1.0f);
+    func_8000B460_main(obj, 0, 0xA00EE);
+    func_8000B460_main(obj, 1, 0xA00F4);
+    func_8000B460_main(obj, 2, 0xA00F5);
+    func_8000B460_main(obj, 3, 0xA00FD);
+    func_8000B460_main(obj, 4, 0xA00FE);
+    D_8010C9C9_game_guys_magic_boxes = 1;
+    obj->model[1] = func_8000B108_main(9, 0x2B9);
+    Hu3DModelPosSet(obj->model[1], 150.0f, -700.0f, -1500.0f);
+    Hu3DModelRotSet(obj->model[1], -15.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(obj->model[1], 1.0f, 1.0f, 1.0f);
+    obj->func = func_80109658_game_guys_magic_boxes;
+}
 
 void func_80106CB8_game_guys_magic_boxes(omObjData *obj) {
     obj->model[0] = Hu3DModelLink(D_8010CA10_game_guys_magic_boxes);
