@@ -199,7 +199,27 @@ void func_80105DEC_storyresult(StoryMdlDef *def, s16 mdl) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105EA0_storyresult);
+void func_80105EA0_storyresult(StoryMdlDef *def, StoryMdl *out, s32 n) {
+    s16 i;
+    s16 mdl;
+    s32 mot;
+
+    if (def == NULL || out == NULL) {
+        return;
+    }
+    for (i = 0; i < n; i++) {
+        out->mdl = func_8000B108_main(def->file, def->attr);
+        mdl = out->mdl;
+        func_80105DEC_storyresult(def, mdl);
+        mot = HmfModelData[mdl].unk02;
+        out->mot = mot;
+        if (mot >= 0) {
+            func_8001C814_main(mdl, -1, def->motAttr);
+        }
+        def++;
+        out++;
+    }
+}
 
 s32 func_80105F7C_storyresult(u32 seed) {
     u32 hi;
