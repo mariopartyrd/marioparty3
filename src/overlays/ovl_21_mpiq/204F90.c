@@ -40,7 +40,8 @@ void func_8001C258_main(s16, s32, s32);
 s32 print8(u16 x, u16 y, char *src);
 
 typedef struct MpiqPlayerWork {
-    /* 0x00 */ char unk00[0x38];
+    /* 0x00 */ char unk00[0x28];
+    /* 0x28 */ f32 scale[4];
     /* 0x38 */ s32 unk38;
     /* 0x3C */ u32 flags;
     /* 0x40 */ s32 unk40;
@@ -351,7 +352,31 @@ void func_8010811C_mpiq(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108178_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108494_mpiq);
+void func_80108494_mpiq(omObjData *obj) {
+    MpiqPlayerWork *work;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (obj == D_8010CAD8_mpiq[i]) {
+            break;
+        }
+    }
+    work = obj->data;
+    for (i = 0; i < 3; i++) {
+        HmfModelData[obj->model[i + 1]].scale.y = work->scale[i];
+    }
+    if (work->flags & 1) {
+        work->scale[work->unk38] += 0.2f;
+        HmfModelData[obj->model[4]].pos.y = D_8010CA80_mpiq[D_8010C9BC_mpiq]->trans.y;
+        if (work->scale[work->unk38] >= 2.0f) {
+            work->scale[work->unk38] = 2.0f;
+        }
+        if (!(D_8010CA90_mpiq[work->unk40] & 1)) {
+            work->unk38++;
+            work->flags &= ~1;
+        }
+    }
+}
 
 void func_801085F4_mpiq(s32 player) {
     MpiqPlayerWork *work = D_8010CAD8_mpiq[player]->data;
