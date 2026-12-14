@@ -59,6 +59,12 @@ extern s32 D_8010DC90_aces_high[];
 extern s16 D_8010DED0_aces_high[];
 extern s16 D_8010DEF8_aces_high[];
 
+typedef struct AhCamFollow {
+    /* 0x00 */ char pad0[2];
+    /* 0x02 */ u16 cam;
+    /* 0x04 */ omObjData *target;
+} AhCamFollow;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
 void func_80105E44_aces_high(omObjData *obj) {
@@ -153,7 +159,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A214_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A51C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A884_aces_high);
+void func_8010A884_aces_high(omObjData *obj) {
+    AhCamFollow *work = obj->data;
+    f32 rx = CRotM[work->cam].x;
+    f32 ry = CRotM[work->cam].y;
+
+    work->target->trans.x = CenterM[work->cam].x + sindf(ry) * cosdf(rx) * CZoomM[work->cam];
+    work->target->trans.y = CenterM[work->cam].y + -sindf(rx) * CZoomM[work->cam];
+    work->target->trans.z = CenterM[work->cam].z + cosdf(ry) * cosdf(rx) * CZoomM[work->cam];
+}
 
 void func_8010A9D4_aces_high(omObjData *obj) {
     omObjData *plane = (omObjData *)obj->work[1];
