@@ -51,7 +51,28 @@ typedef struct BroadsideTask {
     /* 0x00 */ char unk00[0x40];
     /* 0x40 */ void (*func)(void);
 } BroadsideTask;
-extern void *D_80110020_baby_bowser_broadside;
+typedef struct BroadsideMover {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ s8 active;
+    /* 0x05 */ char unk05[3];
+    /* 0x08 */ f32 *x;
+    /* 0x0C */ f32 *y;
+    /* 0x10 */ f32 *z;
+    /* 0x14 */ f32 *rotX;
+    /* 0x18 */ f32 *rotY;
+    /* 0x1C */ f32 *rotZ;
+    /* 0x20 */ char unk20[0x40];
+    /* 0x60 */ Vec points[8];
+    /* 0xC0 */ u16 count;
+    /* 0xC2 */ char unkC2[2];
+    /* 0xC4 */ f32 speed;
+    /* 0xC8 */ Vec dir;
+    /* 0xD4 */ char unkD4[8];
+    /* 0xDC */ f32 unkDC;
+    /* 0xE0 */ s16 parent;
+    /* 0xE2 */ char unkE2[2];
+} BroadsideMover; // sizeof 0xE4
+extern BroadsideMover *D_80110020_baby_bowser_broadside;
 void func_8010DE70_baby_bowser_broadside(void);
 
 void func_8010F878_baby_bowser_broadside(HuMtx4F);
@@ -136,6 +157,9 @@ typedef struct BroadsideEntry1C {
 #define VECMagXZ(a) sqrtf(((a)->x * (a)->x) + ((a)->z * (a)->z))
 
 void func_8010A3C8_baby_bowser_broadside(FuncGroup *group);
+
+void *memcpy(void *, const void *, unsigned int);
+void func_8010F3C4_baby_bowser_broadside(Vec *points, Vec *dir);
 
 void func_80109ED0_baby_bowser_broadside(void) {
     D_80110018_baby_bowser_broadside = HuMemAllocTag(14 * sizeof(BabyBowserBroadsideSprite), 0x7918);
@@ -855,7 +879,39 @@ void func_8010DAE8_baby_bowser_broadside(s32 arg0, BroadsideTask *task) {
     task->func = func_8010DE70_baby_bowser_broadside;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DB38_baby_bowser_broadside);
+s16 func_8010DB38_baby_bowser_broadside(s16 model, Vec *points, s16 count, f32 unkDC, f32 speed, u32 flags) {
+    BroadsideMover *mover = D_80110020_baby_bowser_broadside;
+    HmfModel *hmf;
+    s16 i;
+
+    for (i = 0; i < 12; i++, mover++) {
+        if (mover->active == 0) {
+            if (model != -1) {
+                hmf = &HmfModelData[model];
+                mover->x = &hmf->pos.x;
+                mover->y = &hmf->pos.y;
+                mover->z = &hmf->pos.z;
+                mover->rotX = &hmf->rot.x;
+                mover->rotY = &hmf->rot.y;
+                mover->rotZ = &hmf->rot.z;
+            }
+            memcpy(mover->points, points, count * sizeof(Vec));
+            mover->unkDC = unkDC;
+            mover->speed = speed;
+            mover->count = count;
+            if ((flags & 0x700) <= 0x100) {
+                func_8010F3C4_baby_bowser_broadside(mover->points, &mover->dir);
+                mover->flags = flags;
+            } else {
+                flags &= ~4;
+                mover->flags = flags;
+            }
+            mover->active = 1;
+            break;
+        }
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DC88_baby_bowser_broadside);
 
