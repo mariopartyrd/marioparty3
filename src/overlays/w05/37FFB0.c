@@ -6573,7 +6573,33 @@ void func_80118BBC_w05(void) {
     func_800E6FBC_shared_board();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80118CF8_w05);
+void func_80118CF8_w05(void) {
+    s32 side = (s32)HuPrcCurrentGet()->user_data;
+    Object *model = MBModelCreate(0x4D, NULL);
+
+    MBModelTempAllocFree(model);
+    HuVecCopy3F(&model->coords, &MBMasuGet(0x62)->coords);
+    model->velocity.x = 150.0f;
+    switch (side) {
+        case 0:
+            model->coords.z -= 30.0f;
+            HuPrcSleep(2);
+            break;
+        case 1:
+            model->coords.x += 20.0f;
+            model->coords.z += 30.0f;
+            break;
+        default:
+            model->coords.x -= 15.0f;
+            model->coords.z += 40.0f;
+            HuPrcSleep(5);
+            break;
+    }
+    func_800EE688_shared_board(model, 0.0f, -1.0f);
+    func_800EE6C0_shared_board(model);
+    MBModelKill(model);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80118E2C_w05);
 
