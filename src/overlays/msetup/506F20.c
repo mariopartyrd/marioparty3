@@ -157,6 +157,14 @@ void func_80017D24_main(f32 (*)[4], f32, f32, f32);
 void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
 void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 
+typedef struct MsetupYesNo {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s16 cursor;
+    /* 0x0E */ s16 state;
+    /* 0x10 */ s16 anim;
+} MsetupYesNo;
+extern s32 D_80119E18_msetup[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -525,7 +533,47 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/506F20", D_8011A7AC_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80112804_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80112E08_msetup);
+s16 func_80112E08_msetup(s16 cursor, s16 *padState, MsetupYesNo *menu) {
+    s16 prev;
+    s32 btn;
+
+    func_8010B82C_msetup(0x1514);
+    prev = -1;
+    func_8010B858_msetup();
+    menu->cursor = cursor;
+    HuPrcVSleep();
+    menu->anim = 4;
+    menu->state = 1;
+    func_8010D684_msetup(D_8011A948_msetup, padState);
+    while (1) {
+        if (prev != cursor) {
+            prev = cursor;
+            func_8010B82C_msetup(D_80119E18_msetup[cursor]);
+        }
+        btn = func_8010D684_msetup(D_8011A948_msetup, padState);
+        if (btn & (U_JPAD | R_JPAD)) {
+            cursor = 0;
+        } else if (btn & (D_JPAD | L_JPAD)) {
+            cursor = 1;
+        }
+        if (cursor != menu->cursor) {
+            HuAudFXPlay(1);
+            menu->cursor = cursor;
+        }
+        if (btn & B_BUTTON) {
+            HuAudFXPlay(4);
+            cursor = -1;
+            break;
+        }
+        if (btn & A_BUTTON) {
+            HuAudFXPlay(2);
+            break;
+        }
+        HuPrcVSleep();
+    }
+    menu->state = 2;
+    return cursor;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80112F5C_msetup);
 
