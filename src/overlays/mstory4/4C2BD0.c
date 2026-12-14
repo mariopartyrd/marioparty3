@@ -1,4 +1,5 @@
 #include "common.h"
+f32 func_8001C7D0_main(s16);
 
 typedef struct Unk {
     /* 0x00 */ s16 unk_00;
@@ -853,7 +854,19 @@ void func_801074AC_mstory4(s16 model) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801074F8_mstory4);
+s32 func_801074F8_mstory4(s16 model) {
+    s32 ret;
+    f32 r;
+
+    r = func_8001C7D0_main(model);
+    ret = 0;
+    if (r == -1.0f) {
+        if (D_800CCF58_main[HmfModelData[model].unk02].unk02 <= HmfModelData[model].unk40) {
+            ret = -1;
+        }
+    }
+    return ret;
+}
 
 typedef struct PathSeg {
     f32 start;
