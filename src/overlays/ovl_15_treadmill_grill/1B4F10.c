@@ -18,6 +18,11 @@ extern s32 D_8010B1D8_treadmill_grill;
 extern s32 D_8010B1DC_treadmill_grill;
 extern s32 D_8010B258_treadmill_grill;
 
+extern omObjData *D_800EC1C0_minigame[];
+u8 func_800E6E8C_minigame(void);
+extern f32 D_8010AFAC_treadmill_grill;
+extern Vec D_8010B378_treadmill_grill[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801059A0_treadmill_grill);
 
 void func_80106008_treadmill_grill(void) {
@@ -143,7 +148,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80108DE0_treadmill_grill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80108FCC_treadmill_grill);
+typedef struct TreadmillPoseWork {
+    /* 0x00 */ char pad00[0x56];
+    /* 0x56 */ u16 index;
+} TreadmillPoseWork;
+
+void func_80108FCC_treadmill_grill(omObjData *obj) {
+    omObjData *player = D_800EC1C0_minigame[1];
+    TreadmillPoseWork *work = obj->data;
+    f32 scale;
+
+    if (func_800E6E8C_minigame() == 2) {
+        obj->trans.x = D_8010B378_treadmill_grill[work->index].x;
+        obj->trans.y = D_8010B378_treadmill_grill[work->index].y;
+        obj->trans.z = D_8010B378_treadmill_grill[work->index].z;
+        obj->rot.y = atan2df(player->trans.x - obj->trans.x, player->trans.z - obj->trans.z);
+        scale = sindf(D_8010AFAC_treadmill_grill * 5.0f + work->index * 30) * 0.3f + 2.2f;
+        obj->scale.x = obj->scale.y = obj->scale.z = scale;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80109108_treadmill_grill);
 
