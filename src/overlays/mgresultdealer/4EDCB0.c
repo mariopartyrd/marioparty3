@@ -404,7 +404,92 @@ void func_80108560_mgresultdealer(u8 arg0) {
     D_8010993A_mgresultdealer = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80108570_mgresultdealer);
+extern u16 D_8010A210_mgresultdealer[];
+extern s16 D_8010A258_mgresultdealer;
+extern s16 D_8010A264_mgresultdealer;
+extern omObjData *D_8010A25C_mgresultdealer;
+void func_8000BD94_main(u16, s32, s32);
+void func_8000BDDC_main(u16, s32);
+void func_8000BBFC_main(u16, s32);
+void func_8000BD08_main(u16, f32);
+void func_80108AEC_mgresultdealer(void);
+void func_801090AC_mgresultdealer(void);
+
+void func_80108570_mgresultdealer(void) {
+    omObjData *obj;
+    s16 x;
+    s16 digit;
+    s16 sign;
+    s8 i;
+
+    obj = omAddObj(20, 0, 0, -1, NULL);
+    D_8010A25C_mgresultdealer = obj;
+    D_8010A210_mgresultdealer[1] = D_8010A264_mgresultdealer / 100 % 10;
+    D_8010A210_mgresultdealer[2] = D_8010A264_mgresultdealer / 10 % 10;
+    D_8010A210_mgresultdealer[3] = D_8010A264_mgresultdealer % 10;
+    D_8010A210_mgresultdealer[8] = D_8010A258_mgresultdealer / 100 % 10;
+    D_8010A210_mgresultdealer[9] = D_8010A258_mgresultdealer / 10 % 10;
+    D_8010A210_mgresultdealer[10] = D_8010A258_mgresultdealer % 10;
+    D_8010A210_mgresultdealer[15] = 0;
+    D_8010A210_mgresultdealer[16] = 0;
+    D_8010A210_mgresultdealer[17] = 0;
+    digit = func_8000B838_main(0x190005);
+    D_8010A210_mgresultdealer[22] = InitEspriteSlot(digit, 0, 1);
+    func_8000BBFC_main(D_8010A210_mgresultdealer[22], 0x7F);
+    func_8000BBD4_main(D_8010A210_mgresultdealer[22], 0xA9, 0x60);
+    func_8000BB94_main(D_8010A210_mgresultdealer[22]);
+    x = 0x5C;
+    digit = func_8000B838_main(0x190004);
+    D_8010A210_mgresultdealer[21] = InitEspriteSlot(digit, 0, 1);
+    func_8000BBD4_main(D_8010A210_mgresultdealer[21], 0xA3, 0x5A);
+    func_8000BB94_main(D_8010A210_mgresultdealer[21]);
+    digit = func_8000B838_main(0x190009);
+    D_8010A210_mgresultdealer[0] = InitEspriteSlot(digit, 0, 1);
+    func_8000BBD4_main(D_8010A210_mgresultdealer[0], 0x4C, 0x5A);
+    func_8000BD94_main(D_8010A210_mgresultdealer[0], 0, 0);
+    func_8000BD08_main(D_8010A210_mgresultdealer[0], 2.0f);
+    func_8000BDDC_main(D_8010A210_mgresultdealer[0], 0);
+    func_8000BB94_main(D_8010A210_mgresultdealer[0]);
+    digit = func_8000B838_main(0xC0086);
+    for (i = 0; i < 3; i++) {
+        D_8010A210_mgresultdealer[i + 4] = InitEspriteSlot(digit, 0, 0);
+        func_8000BBD4_main(D_8010A210_mgresultdealer[i + 4], x, 0x5A);
+        func_8000BD94_main(D_8010A210_mgresultdealer[i + 4], D_8010A210_mgresultdealer[i + 1], 0);
+        func_8000BB94_main(D_8010A210_mgresultdealer[i + 4]);
+        x += 16;
+    }
+    sign = func_8000B838_main(0xC008C);
+    D_8010A210_mgresultdealer[7] = InitEspriteSlot(sign, 0, 0);
+    func_8000BBD4_main(D_8010A210_mgresultdealer[7], x, 0x5A);
+    func_8000BD94_main(D_8010A210_mgresultdealer[7], 0, 0);
+    func_8000BB94_main(D_8010A210_mgresultdealer[7]);
+    x += 16;
+    for (i = 0; i < 3; i++) {
+        D_8010A210_mgresultdealer[i + 11] = InitEspriteSlot(digit, 0, 0);
+        func_8000BBD4_main(D_8010A210_mgresultdealer[i + 11], x, 0x5A);
+        func_8000BD94_main(D_8010A210_mgresultdealer[i + 11], D_8010A210_mgresultdealer[i + 8], 0);
+        func_8000BB94_main(D_8010A210_mgresultdealer[i + 11]);
+        x += 16;
+    }
+    D_8010A210_mgresultdealer[14] = InitEspriteSlot(sign, 0, 0);
+    func_8000BBD4_main(D_8010A210_mgresultdealer[14], x, 0x5A);
+    func_8000BD94_main(D_8010A210_mgresultdealer[14], 3, 0);
+    func_8000BB94_main(D_8010A210_mgresultdealer[14]);
+    x += 16;
+    for (i = 0; i < 3; i++) {
+        D_8010A210_mgresultdealer[i + 18] = InitEspriteSlot(digit, 0, 0);
+        func_8000BBD4_main(D_8010A210_mgresultdealer[i + 18], x, 0x5A);
+        func_8000BD94_main(D_8010A210_mgresultdealer[i + 18], D_8010A210_mgresultdealer[i + 15], 0);
+        func_8000BB94_main(D_8010A210_mgresultdealer[i + 18]);
+        x += 16;
+    }
+    omPrcSetDestructor(0, func_801090AC_mgresultdealer);
+    D_8010A260_mgresultdealer = func_80108AEC_mgresultdealer;
+    while (TRUE) {
+        ((void (*)(omObjData *))D_8010A260_mgresultdealer)(obj);
+        HuPrcVSleep();
+    }
+}
 
 extern s32 D_80109948_mgresultdealer;
 extern u16 D_8010A210_mgresultdealer[];
