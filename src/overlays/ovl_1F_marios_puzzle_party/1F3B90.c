@@ -50,6 +50,15 @@ extern s32 D_80116108_marios_puzzle_party[];
 extern s32 D_80116138_marios_puzzle_party[];
 extern s32 D_80116148_marios_puzzle_party[];
 
+extern s16 D_800CDA7C_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+typedef struct PuzzleCpuInput {
+    /* 0x00 */ u16 btn;
+    /* 0x02 */ char unk02[0x42];
+} PuzzleCpuInput; // sizeof 0x44
+extern PuzzleCpuInput D_80114E20_marios_puzzle_party[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801059A0_marios_puzzle_party);
 
 void func_80105C98_marios_puzzle_party(void) {
@@ -102,7 +111,26 @@ void func_80105D50_marios_puzzle_party(s32 board, s32 type, s32 kind, s32 row, s
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80105E88_marios_puzzle_party);
+u16 func_80105E88_marios_puzzle_party(s32 player) {
+    u16 btn;
+
+    if (!(GwPlayer[player].stat & 1)) {
+        btn = D_800CDA7C_main[GwPlayer[player].pad];
+        btn &= 0xF0FF;
+        if (D_800CBB6E_main[GwPlayer[player].pad] > 30.0f) {
+            btn |= 0x100;
+        }
+        if (D_800CBB6E_main[GwPlayer[player].pad] < -30.0f) {
+            btn |= 0x200;
+        }
+        if (D_800D20A1_main[GwPlayer[player].pad] < -30.0f) {
+            btn |= 0x400;
+        }
+    } else {
+        btn = D_80114E20_marios_puzzle_party[player].btn;
+    }
+    return btn;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80105FCC_marios_puzzle_party);
 
