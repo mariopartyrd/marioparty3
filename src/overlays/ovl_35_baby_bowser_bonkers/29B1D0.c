@@ -96,6 +96,9 @@ extern s32 D_8010BD00_baby_bowser_bonkers;
 void func_8010AB14_baby_bowser_bonkers(s32);
 void func_8010A6D8_baby_bowser_bonkers(omObjData *);
 
+s16 func_80108454_baby_bowser_bonkers();
+void func_80108E90_baby_bowser_bonkers();
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801059A0_baby_bowser_bonkers);
 
 void func_80105BB0_baby_bowser_bonkers(omObjData *obj) {
@@ -191,7 +194,50 @@ void func_80108160_baby_bowser_bonkers(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801081C0_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010831C_baby_bowser_bonkers);
+typedef struct BonkersUpd {
+    /* 0x00 */ char pad0[2];
+    /* 0x02 */ s16 model;
+    /* 0x04 */ s16 active;
+    /* 0x06 */ char pad6[2];
+    /* 0x08 */ s16 target;
+    /* 0x0A */ u16 timer;
+    /* 0x0C */ char padC[0xC];
+    /* 0x18 */ f32 base;
+    /* 0x1C */ f32 offset;
+    /* 0x20 */ char pad20[8];
+    /* 0x28 */ void (*prev)();
+    /* 0x2C */ void (*func)();
+} BonkersUpd;
+
+void func_8010831C_baby_bowser_bonkers(void) {
+    BonkersUpd *e = (BonkersUpd *)D_8010BC60_baby_bowser_bonkers;
+    HmfModel *m;
+    s32 i;
+
+    for (i = 0; i < 14; i++, e++) {
+        m = &HmfModelData[e->model];
+        if (e->func != NULL) {
+            e->func(e);
+        }
+        m->pos.y = e->offset + e->base;
+        if (e->active != 0) {
+            e->target = func_80108454_baby_bowser_bonkers(e);
+            if (e->target != -1) {
+                HuAudFXPlay(0x4AD);
+                e->func = func_80108E90_baby_bowser_bonkers;
+            }
+        }
+        if (m->unk44 < 0.0f && m->unk40 + m->unk44 <= 0.0f) {
+            m->unk44 = 0.0f;
+        }
+        if (e->prev == e->func) {
+            e->timer++;
+        } else {
+            e->prev = e->func;
+            e->timer = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108454_baby_bowser_bonkers);
 
