@@ -111,6 +111,8 @@ extern s16 D_8010CBD4_popgun_pickoff[];
 
 extern s16 D_8010CC00_popgun_pickoff[];
 
+extern s16 D_8010CBE0_popgun_pickoff[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801059A0_popgun_pickoff);
 
 void func_80105AFC_popgun_pickoff(omObjData *obj) {
@@ -190,7 +192,27 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801060E8_popgun_pickoff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_801068D0_popgun_pickoff);
+u8 func_801068D0_popgun_pickoff(s16 x, s16 y) {
+    s16 grp = HuSprGrpCreate(3, 2);
+    u8 g = grp;
+
+    func_80055024_main(g, 0, D_8010CBE0_popgun_pickoff[0], 0);
+    func_80055024_main(g, 1, D_8010CBE0_popgun_pickoff[0], 0);
+    func_80055024_main(g, 2, D_8010CBE0_popgun_pickoff[1], 0);
+    HuSprAttrSet(g, 0, 0x1000);
+    HuSprAttrSet(g, 1, 0x1000);
+    HuSprAttrSet(g, 2, 0x1000);
+    func_800550F4_main(g, 0, 0);
+    func_800550F4_main(g, 1, 0);
+    func_800550F4_main(g, 2, 0);
+    func_80054904_main(g, 0, x, y);
+    func_80054904_main(g, 1, 12, 0);
+    func_80054904_main(g, 2, -12, 0);
+    func_80054FF8_main(g, 0, 1);
+    func_80054FF8_main(g, 1, 0);
+    func_80054FF8_main(g, 2, 4);
+    return grp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80106A44_popgun_pickoff);
 
