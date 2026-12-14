@@ -415,7 +415,41 @@ void func_801077D0_merry_go_chomp(omObjData *obj) {
     obj->rot.y = point->rotY;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80107818_merry_go_chomp);
+void func_80107818_merry_go_chomp(omObjData *obj, f32 *x, f32 *z, f32 dist) {
+    f32 angle = obj->rot.y;
+    s16 quadrant = 0;
+
+    if (angle >= 90.0f) {
+        quadrant = 1;
+    }
+    if (angle >= 180.0f) {
+        quadrant++;
+    }
+    if (angle >= 270.0f) {
+        quadrant++;
+    }
+    switch (quadrant) {
+        case 0:
+            *x = angle * dist;
+            *z = (90.0f - angle) * dist;
+            break;
+        case 1:
+            angle -= 90.0f;
+            *x = (90.0f - angle) * dist;
+            *z = -(angle * dist);
+            break;
+        case 2:
+            angle -= 180.0f;
+            *x = -(angle * dist);
+            *z = -(90.0f - angle) * dist;
+            break;
+        case 3:
+            angle -= 270.0f;
+            *x = -(90.0f - angle) * dist;
+            *z = angle * dist;
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80107980_merry_go_chomp);
 
