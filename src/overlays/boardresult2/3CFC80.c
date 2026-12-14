@@ -269,7 +269,22 @@ void func_80106924_boardresult2(void) {
     func_800F4584_name_81(D_801099C4_boardresult2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801069A4_boardresult2);
+void func_801069A4_boardresult2(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        HuSprAttrSet(D_801099A4_boardresult2->group, i, 0x8000);
+    }
+    HuSprAttrSet(D_801099A8_boardresult2->group, 0, 0x8000);
+    for (j = 0; j < 4; j++) {
+        for (i = 0; i < 10; i++) {
+            HuSprAttrSet(D_801099B0_boardresult2[j]->group, i, 0x8000);
+        }
+    }
+    HuSprAttrSet(D_801099C0_boardresult2->group, 0, 0x8000);
+    HuSprAttrSet(D_801099C4_boardresult2->group, 0, 0x8000);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80106A9C_boardresult2);
 
