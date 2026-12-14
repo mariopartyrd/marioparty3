@@ -63,6 +63,8 @@ extern char D_8010FC8C_chancetime[];
 
 void func_80107F58_chancetime(void);
 
+extern f32 D_8010FB7C_chancetime;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107300_chancetime);
 
 void func_80107A80_chancetime(void) {
@@ -125,7 +127,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010827C_chancet
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108414_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108578_chancetime);
+void func_80108578_chancetime(omObjData *obj) {
+    Hu3DModelPosSet(obj->model[1], -200.0f, sindf(D_8010FB7C_chancetime * 36.0f) * 20.0f, -50.0f);
+    Hu3DModelPosSet(obj->model[3], 200.0f, sindf(D_8010FB7C_chancetime * 36.0f) * 20.0f, -50.0f);
+    D_8010FB7C_chancetime += 1.0f;
+    if (D_8010FB7C_chancetime >= 5.0f) {
+        D_8010FB7C_chancetime = 0.0f;
+        Hu3DModelPosSet(obj->model[1], -200.0f, 0.0f, -50.0f);
+        Hu3DModelPosSet(obj->model[3], 200.0f, 0.0f, -50.0f);
+        Hu3DModelPosSet(obj->model[2], -200.0f, 0.0f, -50.0f);
+        Hu3DModelPosSet(obj->model[4], 200.0f, 0.0f, -50.0f);
+        D_8010FB00_chancetime = 0;
+        D_8010FB04_chancetime = 1;
+        D_801100D8_chancetime = func_80107A80_chancetime;
+    }
+}
 
 void func_801086DC_chancetime(void) {
     D_801100D8_chancetime = func_80107A98_chancetime;
