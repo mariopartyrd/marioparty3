@@ -82,6 +82,15 @@ typedef struct EotlCartSe {
     /* 0x88 */ s16 vol;
 } EotlCartSe;
 
+typedef struct EolFadeData {
+    /* 0x00 */ u16 index;
+    /* 0x02 */ char unk02[0x1E];
+    /* 0x20 */ omObjData *fadeObj;
+} EolFadeData;
+void func_8010AA1C_end_of_the_line(omObjData *obj);
+extern f32 D_8010C5CC_end_of_the_line;
+extern f32 D_8010C5D0_end_of_the_line[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 void func_80105E0C_end_of_the_line(omObjData *obj) {
@@ -183,7 +192,22 @@ void func_8010A8B4_end_of_the_line(omObjData *obj) {
     func_800E6F0C_minigame(4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010A91C_end_of_the_line);
+void func_8010A91C_end_of_the_line(omObjData *obj, s32 speed) {
+    EolFadeData *fade = obj->data;
+    EotlSpriteData *data;
+
+    if (fade->fadeObj == NULL) {
+        fade->fadeObj = omAddObj(0x28, 0, 0, -1, func_8010AA1C_end_of_the_line);
+        fade->fadeObj->work[0] = fade->index;
+        fade->fadeObj->work[1] = 1;
+        fade->fadeObj->work[2] = 0;
+        fade->fadeObj->work[3] = speed;
+        data = D_8010C738_end_of_the_line->data;
+        func_8000BB54_main(data->sprA[fade->index]);
+        func_8000BBFC_main(data->sprA[fade->index], (s16)fade->fadeObj->work[2]);
+        func_8000BBD4_main(data->sprA[fade->index], D_8010C5D0_end_of_the_line[fade->index] + D_8010C5CC_end_of_the_line, 120);
+    }
+}
 
 void func_8010AA1C_end_of_the_line(omObjData *obj) {
     EotlSpriteData *data = D_8010C738_end_of_the_line->data;
