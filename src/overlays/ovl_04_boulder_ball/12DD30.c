@@ -49,6 +49,13 @@ extern f32 D_800EB73C_minigame;
 
 void func_80106410_boulder_ball(omObjData *);
 
+typedef struct BbRankView {
+    /* 0x00 */ char pad0[0x56];
+    /* 0x56 */ u16 slot;
+} BbRankView;
+extern s32 D_80109700_boulder_ball[];
+u16 func_800E6E9C_minigame(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801059A0_boulder_ball);
 
 void func_80105E74_boulder_ball(void) {
@@ -197,7 +204,40 @@ s32 func_80108CF4_boulder_ball(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80108CFC_boulder_ball);
+void func_80108CFC_boulder_ball(omObjData *obj) {
+    s32 slot = ((BbRankView *)obj->data)->slot;
+    s32 i;
+    f32 max;
+    s32 num;
+    f32 val;
+
+    if (D_80109700_boulder_ball[slot] >= 4) {
+        return;
+    }
+    if (D_80109700_boulder_ball[slot] > 0) {
+        num = func_800E6E9C_minigame();
+        switch (num) {
+            case 1:
+            case 6:
+                max = 0.0f;
+                for (i = 0; i < 4; i++) {
+                    val = HmfModelData[obj->model[i + 2]].unk40;
+                    if (val == 0.0f) {
+                        slot = i;
+                        break;
+                    }
+                    if (max < val) {
+                        max = val;
+                        slot = i;
+                    }
+                }
+                Hu3DModelPosSet(obj->model[slot + 2], obj->trans.x, num * 10.0f + obj->trans.y, obj->trans.z);
+                func_8001C6A8_main(obj->model[slot + 2], 0.0f);
+                func_8001C258_main(obj->model[slot + 2], 4, 0);
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80108E5C_boulder_ball);
 
