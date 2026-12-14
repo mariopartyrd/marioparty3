@@ -1475,6 +1475,7 @@ typedef struct MsetupSel5 {
     /* 0x0C */ u8 unk0C[4];
     /* 0x10 */ u8 first;
     /* 0x11 */ u8 count;
+    /* 0x12 */ u8 unk12;
 } MsetupSel5;
 extern MsetupSel5 D_8011AA30_msetupSel;
 void func_8010B968_msetup(u32, s8);
@@ -2178,7 +2179,221 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/5092C0", D_8011A7F8_msetup);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/5092C0", D_8011A800_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80115EE0_msetup);
+typedef struct MsetupBoardPick {
+    /* 0x00 */ u8 board;
+    /* 0x01 */ u8 pad[3];
+    /* 0x04 */ s8 mode;
+} MsetupBoardPick;
+
+extern MsetupBoardPick D_8011AA42_msetup;
+extern u8 D_80119F6D_msetup[][2];
+extern s16 D_80119F78_msetup[];
+extern char D_8011A7E0_msetup[];
+extern char D_8011A7E8_msetup[];
+extern char D_8011A7F0_msetup[];
+extern char D_8011A7F8_msetup[];
+extern char D_8011A800_msetup[];
+extern s32 D_8011A908_msetup;
+s16 func_801152C4_msetup(s16, s16, f32 (*)[4], s16 *, s32);
+s16 func_801157B8_msetup(s16, s16, s16 *, s16, MsetupRing *, omObjData *);
+s16 func_80115A9C_msetup(s16, s16, f32 (*)[4], s16 *, s32);
+
+s16 func_80115EE0_msetup(s32 work) {
+    UnkStarLift *arg0 = (UnkStarLift *)work;
+    MsetupRing ring[2];
+    Vec pos;
+    Vec rot;
+    f32 mtx[4][4];
+    s16 btnPrev;
+    s16 mdl;
+    u16 anim;
+    omObjData *gauge;
+    s32 msg;
+    s32 i;
+    s16 state;
+    s16 sel;
+    s16 ret;
+    f32 r;
+    s16 m0;
+    MsetupBoardPick *p;
+    s16 m1;
+    s16 m2;
+    s16 a;
+    f32 step;
+    Vec *rp;
+
+    arg0->unk4 = 0;
+    func_8010B998_msetup();
+    func_8010E4BC_msetup((Array2D *)ring, 2, 0.0f);
+    func_8010E4D8_msetup((s16(*)[18])ring, 2);
+    mdl = func_8000B108_main(0x140008, 0x2A9);
+    m0 = mdl;
+    anim = HmfAnimRead(HmfModelData[mdl].hmf, 0x140024, "uramen_CIDX");
+    func_8001C448_main(mdl);
+    rot.x = rot.y = rot.z = 0.0f;
+    Hu3DModelRotSet(mdl, rot.x, rot.y, rot.z);
+    pos = D_80119B20_msetup;
+    Hu3DModelPosSet(mdl, pos.x, pos.y, pos.z);
+    Hu3DModelScaleSet(mdl, 0.1f, 0.1f, 0.1f);
+    func_8002367C_main(mtx, (f32(*)[4])(func_8001D33C_main(mdl, D_8011A7F8_msetup) + 0x58));
+    msg = 0;
+    switch (D_8011A938_msetup) {
+        case 0:
+            func_80017CD0_main((f32(*)[4])(func_8001D33C_main(m0, D_8011A800_msetup) + 0x58), 0.0f, 0.0f, 0.0f);
+            msg = 0x1524;
+            break;
+        case 1:
+            func_80017CD0_main((f32(*)[4])(func_8001D33C_main(m0, D_8011A7E0_msetup) + 0x58), 0.0f, 0.0f, 0.0f);
+            func_80017CD0_main((f32(*)[4])(func_8001D33C_main(m0, D_8011A7E8_msetup) + 0x58), 0.0f, 0.0f, 0.0f);
+            func_80017CD0_main((f32(*)[4])(func_8001D33C_main(m0, D_8011A7F0_msetup) + 0x58), 0.0f, 0.0f, 0.0f);
+            msg = 0x242E;
+            break;
+    }
+    gauge = func_8010DE38_msetup(0x60, 0xE0, 0x48);
+    func_8010B82C_msetup(msg);
+    i = 0;
+    func_8010B858_msetup();
+    HuAudFXPlay(0x2D9);
+    func_8010E8C8_msetup(ring, 2, 0xF, 720.0f, 565.0f, 0.1f, 1.5f, 1);
+    ring[0].pos.z -= 1.5f;
+    ring[1].pos.z -= 1.5f;
+    m1 = ring[1].mdl;
+    Hu3DModelPosSet(m1, ring[1].pos.x, ring[1].pos.y, ring[1].pos.z);
+    func_8001C258_main(m1, 4, 4);
+    m0 = ring[0].mdl;
+    Hu3DModelPosSet(m0, ring[0].pos.x, ring[0].pos.y, ring[0].pos.z);
+    pos.y += 565.0f;
+    Hu3DModelPosSet(mdl, pos.x, pos.y, pos.z);
+    rot.y = 180.0f;
+    Hu3DModelScaleSet(mdl, 1.5f, 1.5f, 1.5f);
+    rp = &ring[0].rot;
+    step = 180.0f / 7.0f;
+    for (; i < 7; i++) {
+        rot.y += step;
+        if (rot.y > 360.0f) {
+            rot.y -= 360.0f;
+        }
+        Hu3DModelRotSet(mdl, rot.x, rot.y, rot.z);
+        rp->y += step;
+        if (rp->y > 360.0f) {
+            rp->y -= 360.0f;
+        }
+        Hu3DModelRotSet(m0, rp->x, rp->y, rp->z);
+        HuPrcVSleep();
+    }
+    rot.y = 0.0f;
+    Hu3DModelRotSet(mdl, rot.x, rot.y, rot.z);
+    func_8001C258_main(m0, 4, 4);
+    state = 0;
+    switch (D_8011A938_msetup) {
+        case 0:
+            state = 0;
+            break;
+        case 1:
+            state = 2;
+            break;
+    }
+    sel = 0;
+    D_8011A908_msetup = 0;
+    func_8010D684_msetup(D_8011A948_msetup, &btnPrev);
+    do {
+        func_8010D684_msetup(D_8011A948_msetup, &btnPrev);
+        switch (state) {
+            case 0:
+                sel = func_801152C4_msetup(mdl, anim, mtx, &btnPrev, sel);
+                if (sel < 0) {
+                    arg0->unk4 = -1;
+                } else if (sel < 3) {
+                    D_8011AA42_msetup.board = D_80119F6D_msetup[sel][0];
+                    D_8011AA42_msetup.mode = sel;
+                    sel = -1;
+                } else {
+                    sel = 0;
+                    state++;
+                }
+                break;
+            case 1:
+                gauge->work[0] = 1;
+                gauge->work[1] = 0x24;
+                sel = func_801157B8_msetup(mdl, anim, &btnPrev, sel, ring, gauge);
+                if (sel < 0) {
+                    sel = 3;
+                    state--;
+                } else {
+                    D_8011AA42_msetup.board = ((u8 *)D_80119F78_msetup)[sel * 2 + 1];
+                    D_8011AA42_msetup.mode = 3;
+                    sel = -1;
+                }
+                gauge->work[0] = 2;
+                gauge->work[1] = 0x24;
+                break;
+            case 2:
+                sel = func_80115A9C_msetup(mdl, anim, mtx, &btnPrev, sel);
+                if (sel < 0) {
+                    arg0->unk4 = -1;
+                } else if (sel < 2) {
+                    D_8011AA30_msetupSel.unk12 = (sel == 0) ? 0x14 : 0xFF;
+                    sel = -1;
+                } else {
+                    arg0->unk4 = -1;
+                    sel = -1;
+                }
+                break;
+        }
+        HuPrcVSleep();
+    } while (sel >= 0);
+    func_8010B998_msetup();
+    m0 = m1 = ring[1].mdl;
+    func_8001C258_main(m1, 4, 0);
+    Hu3DModelRotSet(m1, 0.0f, 180.0f, 0.0f);
+    for (r = 0.0f; r < 180.0f; r += 180.0f / 7.0f) {
+        Hu3DModelRotSet(mdl, 0.0f, r, 0.0f);
+        Hu3DModelRotSet(ring[0].mdl, 0.0f, r, 0.0f);
+        Hu3DModelRotSet(m0, 0.0f, r + 180.0f, 0.0f);
+        HuPrcVSleep();
+    }
+    func_8001C258_main(ring[0].mdl, 4, 0);
+    func_8001C258_main(mdl, 4, 4);
+    ring[0].rot.y = 0.0f;
+    ring[1].rot.y = 180.0f;
+    ring[0].pos.z += 1.5f;
+    ring[1].pos.z += 1.5f;
+    HuAudFXPlay(0x2DA);
+    func_8010E8C8_msetup(ring, 2, 7, 360.0f, 400.0f, 1.5f, 0.1f, 2);
+    func_8010DDD8_msetup(gauge);
+    for (i = 0; i < 2; i++) {
+        func_8001ACDC_main(ring[i].mdl);
+    }
+    if (arg0->unk4 >= 0) {
+        switch (D_8011A938_msetup) {
+            case 0:
+                for (i = 0; i < 9; i++) {
+                    if (D_8011AA42_msetup.board == D_80119F78_msetup[i]) {
+                        break;
+                    }
+                }
+                if (i >= 9) {
+                    i = 0;
+                }
+                break;
+            case 1:
+                i = 2;
+                if (D_8011AA42_msetup.board == 0xFF) {
+                    i = 9;
+                }
+                break;
+        }
+        a = anim;
+        func_80032FF8_main(a, i);
+        func_8010F320_msetup((Process *)D_80119420_msetup, 1, mdl, a);
+    } else {
+        if ((s16)anim >= 0) {
+            func_80033430_main(anim);
+        }
+        func_8001ACDC_main(mdl);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801167B8_msetup);
 
