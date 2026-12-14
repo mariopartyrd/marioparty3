@@ -278,8 +278,6 @@ void func_8010705C_mgresultdealer(void) {
     D_8010990C_mgresultdealer++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801070EC_mgresultdealer);
-
 typedef struct MgResultDealerSpark {
     /* 0x00 */ char unk00[4];
     /* 0x04 */ f32 scale;
@@ -296,6 +294,29 @@ typedef struct MgResultDealerSparkState {
     /* 0x06 */ char unk06[0x52];
     /* 0x58 */ MgResultDealerSpark *sparks;
 } MgResultDealerSparkState;
+
+void func_801070EC_mgresultdealer(s16 model) {
+    MgResultDealerSpark *p;
+    HmfData *hmf;
+    s16 n;
+    s16 i;
+
+    hmf = HmfModelData[model].hmf;
+    p = ((MgResultDealerSparkState *)HmfModelData[model].unkBC)->sparks;
+    n = hmf->unk1A;
+    for (i = 0; i < n; i++, p++) {
+        if (p->pos.y <= 0.0f) {
+            p->pos.x = (100.0f - (u8)(rand8() % 200)) * 2.0f;
+            p->pos.y = 500.0f;
+            p->pos.z = (rand8() * 125 >> 5) - 500;
+            p->vel.x = ((s32)((u32)(rand8() * 5) >> 7) - 5) / 2.0f;
+            p->vel.y = 0.0f;
+            p->vel.z = ((s32)((u32)(rand8() * 5) >> 7) - 5) / 2.0f;
+            p->alpha = 3.0f;
+            return;
+        }
+    }
+}
 
 void func_801072A8_mgresultdealer(s16 modelId) {
     MgResultDealerSparkState *st;
