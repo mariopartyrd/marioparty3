@@ -12,7 +12,7 @@ void func_80106278_mgresultduel(void);
 extern void (*D_8010933C_mgresultduel)(void);
 void func_80108318_mgresultduel(void);
 extern void (*D_80109320_mgresultduel)(void);
-void func_80108820_mgresultduel(void);
+void func_80108820_mgresultduel();
 extern void (*D_80109328_mgresultduel)(void);
 void func_80108E2C_mgresultduel();
 void func_80106744_mgresultduel(void);
@@ -488,7 +488,88 @@ void func_801084B0_mgresultduel(void) {
 void func_80108818_mgresultduel(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F1180", func_80108820_mgresultduel);
+extern f32 D_80108ED4_mgresultduel[5][3];
+extern f32 D_80108F10_mgresultduel[];
+extern f32 D_80108F18_mgresultduel[];
+extern s16 D_80109306_mgresultduel;
+f32 func_80018ACC_main(f32 *, f32 *, f32);
+void func_8010654C_mgresultduel(void);
+
+void func_80108820_mgresultduel(omObjData *obj) {
+    f32 pts[4];
+    f32 pos[3];
+    omObjData *other;
+    s32 seg;
+    u8 flag;
+    f32 t;
+    f32 x;
+    f32 z;
+    f32 d;
+    s8 i;
+    s8 j;
+
+    other = D_80109338_mgresultduel.unk_00;
+    flag = 0;
+    x = 700.0f;
+    z = 1600.0f;
+    Hu3DModelPosSet(obj->model[1], x, 300.0f, z);
+    seg = 0;
+    Hu3DModelPosSet(obj->model[2], x, -0.5f, z);
+    HuPrcVSleep();
+    t = 0.0f;
+    while (TRUE) {
+        for (i = 0; i < 3; i++) {
+            for (j = 0; j < 4; j++) {
+                pts[j] = D_80108ED4_mgresultduel[j + seg][i];
+            }
+            pos[i] = func_80018ACC_main(pts, &D_80108F10_mgresultduel[seg], t);
+        }
+        t += 1.0f;
+        if (D_80108F18_mgresultduel[seg] <= t) {
+            seg++;
+            if (seg + 3 >= 5) {
+                break;
+            }
+        }
+        Hu3DModelPosSet(obj->model[1], pos[0], pos[1], pos[2]);
+        Hu3DModelPosSet(obj->model[2], pos[0], -0.5f, pos[2]);
+        HuPrcVSleep();
+    }
+    x = pos[0];
+    z = pos[2];
+    Hu3DModelPosSet(obj->model[1], x, pos[1], z);
+    Hu3DModelPosSet(obj->model[2], x, -0.5f, z);
+    func_80108D30_mgresultduel(obj->model[1], D_8010930C_mgresultduel, D_80109306_mgresultduel);
+    HuPrcSleep(12);
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[3]].unk02, 0, 10, 0);
+    for (i = 0; i < 6; i++) {
+        d = sindf(i * 15.0f) * 120.0f;
+        Hu3DModelPosSet(obj->model[1], x, pos[1] - d, z);
+        if (i >= 2 && !flag) {
+            flag = 1;
+            func_8010654C_mgresultduel();
+        }
+        HuPrcVSleep();
+    }
+    HuPrcSleep(2);
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[0]].unk02, 0, 30, 2);
+    for (i = 0; i < 12; i++) {
+        d = cosdf(i * 7.5f) * 120.0f;
+        Hu3DModelPosSet(obj->model[1], x, pos[1] - d, z);
+        HuPrcVSleep();
+    }
+    x = HmfModelData[other->model[1]].pos.x;
+    z = HmfModelData[other->model[1]].pos.z;
+    Hu3DModelPosSet(obj->model[1], x, pos[1], z);
+    Hu3DModelPosSet(obj->model[2], x, -0.5f, z);
+    HuPrcVSleep();
+    for (i = 0; i < 10; i++) {
+        d = sindf(i * 9.0f) * 50.0f;
+        Hu3DModelPosSet(obj->model[1], x, d + pos[1], z);
+        HuPrcVSleep();
+    }
+    D_80109328_mgresultduel = func_80108818_mgresultduel;
+}
 
 void func_80108D28_mgresultduel(void) {
 }
