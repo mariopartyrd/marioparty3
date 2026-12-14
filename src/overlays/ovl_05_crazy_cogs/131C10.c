@@ -94,6 +94,8 @@ void func_8010B570_crazy_cogs(void);
 extern s8 D_8010DE68_crazy_cogs;
 extern s16 D_8010B860_crazy_cogs[];
 
+extern s8 D_8010B9A1_crazy_cogs;
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -447,7 +449,27 @@ void func_8010A4A4_crazy_cogs(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010A548_crazy_cogs);
+void func_8010A548_crazy_cogs(CogsSlotFull84 *slot) {
+    if (slot->obj->work[0] >= 4) {
+        D_8010DE22_crazy_cogs++;
+        switch (D_8010B9A1_crazy_cogs) {
+            case 0:
+                return;
+            case 1:
+                if (D_8010DE22_crazy_cogs % 3 != 1) {
+                    return;
+                }
+                break;
+            case 2:
+                if (D_8010DE22_crazy_cogs % 3 == 1) {
+                    return;
+                }
+                break;
+        }
+        D_8010B9B0_crazy_cogs[D_8010B9E2_crazy_cogs] = slot->obj->work[0];
+        D_8010B9E2_crazy_cogs++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010A67C_crazy_cogs);
 
