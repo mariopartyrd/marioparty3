@@ -3005,4 +3005,40 @@ void func_8010FFDC_option(void) {
     omAddObj(6, 0, 0, -1, func_8010FF88_option);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80110018_option);
+typedef struct OptMgEntry {
+    /* 0x00 */ s32 id;
+    /* 0x04 */ u8 type;
+    /* 0x05 */ char unk_05[0xF];
+} OptMgEntry;
+extern OptMgEntry D_800A6D40_main[];
+
+s32 func_80110018_option(void) {
+    s16 cnt[9];
+    s16 i;
+    s32 id;
+    s16 type;
+
+    for (i = 0; i < 9; i++) {
+        cnt[i] = 0;
+    }
+    for (i = 0; i < 0x47; i++) {
+        type = D_800A6D40_main[i].type;
+        id = D_800A6D40_main[i].id;
+        if ((id == 0x70) | (id == -1)) {
+            continue;
+        }
+        if ((i == 0x1B) | (i == 8)) {
+            continue;
+        }
+        if (i == 0x10) {
+            continue;
+        }
+        if (type < 5 && GWMgUnlockCheck(i)) {
+            cnt[type]++;
+            if (cnt[type] >= 3) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
