@@ -271,7 +271,31 @@ void func_80106908_mgresultbattle(void) {
 void func_80106910_mgresultbattle(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80106918_mgresultbattle);
+extern void (*D_80108F54_mgresultbattle)();
+void func_801069FC_mgresultbattle(omObjData *obj);
+void func_8001C624_main(s16, s16, s16, s16, s16);
+
+void func_80106918_mgresultbattle(void) {
+    s16 coin;
+    omObjData *obj;
+    s32 i;
+    s32 m;
+    s32 p;
+
+    for (i = 0; i < 4; i++) {
+        obj = D_80108F50_mgresultbattle[i].obj;
+        p = (s8)D_80108F8C_mgresultbattle[i];
+        coin = GwPlayer[p].gameCoin;
+        m = 1;
+        if (coin > 0) {
+            func_8004ACE0_main(0x274, p);
+        } else {
+            m = 2;
+        }
+        func_8001C624_main(obj->model[1], HmfModelData[obj->motion[m]].unk02, 0, 20, 0);
+    }
+    D_80108F54_mgresultbattle = func_801069FC_mgresultbattle;
+}
 
 extern void (*D_80108F54_mgresultbattle)();
 
