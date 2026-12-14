@@ -41,6 +41,16 @@ extern s16 D_8010FF4A_chancetime;
 extern s16 D_8010FF4E_chancetime;
 extern s16 D_8010FF52_chancetime;
 
+typedef struct ChanceTimePos {
+    /* 0x00 */ u16 x;
+    /* 0x02 */ u16 y;
+} ChanceTimePos;
+extern ChanceTimePos D_8010FB84_chancetime;
+extern f32 D_8010FB88_chancetime;
+extern s32 D_8010FB8C_chancetime;
+extern u16 D_8010FE9A_chancetime;
+s32 func_8010872C_chancetime(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010BF80_chancetime);
 
 void func_8010C5F4_chancetime(s32 arg0) {
@@ -49,7 +59,21 @@ void func_8010C5F4_chancetime(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010C610_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010C870_chancetime);
+void func_8010C870_chancetime(void) {
+    D_8010FB84_chancetime.x = 74;
+    D_8010FB84_chancetime.y = 25;
+    func_8000BBD4_main(D_8010FE9A_chancetime, 161, 71);
+    func_8000BBD4_main(D_8010FE94_chancetime[0], D_8010FB84_chancetime.x + 51, D_8010FB84_chancetime.y + 46);
+    func_8000BBD4_main(D_8010FE94_chancetime[1], D_8010FB84_chancetime.x + 124, D_8010FB84_chancetime.y + 46);
+    func_8000BBD4_main(D_8010FE94_chancetime[2], D_8010FB84_chancetime.x + 87, D_8010FB84_chancetime.y + 116);
+    if (func_8010872C_chancetime() == 1) {
+        D_8010FB88_chancetime = 600.0f;
+        D_8010FB8C_chancetime = 0;
+        D_8010FB80_chancetime = 0;
+        D_8010FB81_chancetime = 1;
+        D_801100CC_chancetime = (void (*)(void))func_8010C5F4_chancetime;
+    }
+}
 
 void func_8010C98C_chancetime(void) {
 }
