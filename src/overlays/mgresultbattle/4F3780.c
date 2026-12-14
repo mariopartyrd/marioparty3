@@ -99,7 +99,60 @@ void func_801059A0_mgresultbattle(void) {
     WipeCreateIn(0xFF, 0x10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80105CAC_mgresultbattle);
+extern s8 D_801088D0_mgresultbattle;
+extern s32 D_801088D4_mgresultbattle;
+void func_801075FC_mgresultbattle(void);
+void MBPlayerCoinAdd(s32, s32);
+
+void func_80105CAC_mgresultbattle(omObjData *obj) {
+    s32 step;
+    s32 i;
+    s32 coin;
+    s16 v;
+
+    step = D_801088D0_mgresultbattle;
+    switch (step) {
+        case 0:
+            HuAudSeqPlay(0x15);
+            D_801088D4_mgresultbattle = 0;
+            step++;
+            break;
+        case 1:
+            step++;
+            break;
+        case 2:
+            if (D_801088D4_mgresultbattle++ >= 6) {
+                func_801075FC_mgresultbattle();
+                D_801088D4_mgresultbattle = 0;
+                step++;
+            }
+            break;
+        case 4:
+            for (i = 0; i < 4; i++) {
+                coin = GwPlayer[i].coin + GwPlayer[i].gameCoin;
+                v = 999;
+                if (coin < 1000) {
+                    v = coin;
+                }
+                GwPlayer[i].coin = v;
+                MBPlayerCoinAdd(i, 0);
+            }
+            WipeCreateOut(0, 20);
+            HuAudSeqFadeOut(30);
+            func_8004AB0C_main(30);
+            step++;
+            break;
+        case 5:
+            if (WipeStatGet() == 0) {
+                func_80037258_main();
+                MBBackKill();
+                MBBackClose();
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+    D_801088D0_mgresultbattle = step;
+}
 
 void func_80105E0C_mgresultbattle(void) {
     CZoom = 2300.0f;
