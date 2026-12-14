@@ -141,6 +141,20 @@ void *func_80055194_main(s16 arg0);
 extern s16 D_80113498_motor_rooter;
 void func_80109134_motor_rooter(MotorRooterExitWork *work);
 
+typedef struct MotorRooterEngine {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ u32 flags;
+    /* 0x0C */ char unk0C[4];
+    /* 0x10 */ f32 speed;
+    /* 0x14 */ s8 gear;
+    /* 0x15 */ char unk15[0x13];
+    /* 0x28 */ s16 gearState[18];
+    /* 0x4C */ s16 timer;
+} MotorRooterEngine;
+extern s16 D_801137D8_motor_rooter;
+extern s16 D_8011345A_motor_rooter[];
+extern s16 D_8011349E_motor_rooter[];
+
 void m254_OverlayMain(void) {
     m254_InitEnvironment();
 }
@@ -482,7 +496,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010B394_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010B970_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010BB78_motor_rooter);
+void func_8010BB78_motor_rooter(FuncContext *ctx) {
+    MotorRooterEngine *engine = ctx->data;
+
+    if (engine->flags & 0x11) {
+        return;
+    }
+    if (engine->flags & 0x100) {
+        if (engine->speed < 20.0f) {
+            engine->speed += engine->speed;
+            if (engine->speed > 20.0f) {
+                engine->speed = 20.0f;
+            }
+        } else {
+            HuAudFXPitchSet(D_801137D8_motor_rooter, D_8011345A_motor_rooter[engine->gear]);
+            engine->flags &= ~0x100;
+        }
+    } else {
+        engine->timer++;
+        if (engine->timer > D_8011349E_motor_rooter[engine->gear]) {
+            engine->timer = 0;
+            if (engine->gear - 1 > 0) {
+                engine->gear--;
+                engine->gearState[engine->gear] = 2;
+                engine->speed -= 4.0f;
+            }
+            func_8004AAD0_main(D_801137D8_motor_rooter, 0x40);
+            HuAudFXPitchSet(D_801137D8_motor_rooter, D_8011345A_motor_rooter[engine->gear]);
+        }
+    }
+}
 
 void func_8010BCD0_motor_rooter(FuncContext *ctx) {
     MotorAnimData *data = ctx->data;
