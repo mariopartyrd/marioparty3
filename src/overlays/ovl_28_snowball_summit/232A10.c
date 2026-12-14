@@ -39,7 +39,13 @@ typedef struct SnowballSummitSlot9C {
     /* 0x18 */ f32 unk18;
     /* 0x1C */ char unk_1C[0x14];
     /* 0x30 */ Vec pos;
-    /* 0x3C */ char unk_3C[0x3C];
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ char unk_40[0x10];
+    /* 0x50 */ f32 radius;
+    /* 0x54 */ f32 height;
+    /* 0x58 */ s32 hit;
+    /* 0x5C */ s32 hits[4];
+    /* 0x6C */ char unk_6C[0xC];
     /* 0x78 */ omObjData *obj;
     /* 0x7C */ char unk_7C[0x20];
 } SnowballSummitSlot9C; // sizeof 0x9C
@@ -501,17 +507,17 @@ void func_801078D4_snowball_summit(void) {
     omAddObj(990, 1, 0, -1, func_80107860_snowball_summit);
 }
 
-void func_80107908_snowball_summit(f32 x, f32 z, s32 arg2, s32 arg3, s32 arg4) {
-    s32 ivec[3];
+void func_80107908_snowball_summit(f32 x, f32 z, f32 x2, f32 z2, Vec *out) {
+    Vec target;
     Vec fvec;
 
     fvec.x = x;
     fvec.y = 0.0f;
     fvec.z = z;
-    ivec[0] = arg2;
-    ivec[1] = 0;
-    ivec[2] = arg3;
-    func_80105D64_snowball_summit(ivec, &fvec, arg4);
+    target.x = x2;
+    target.y = 0.0f;
+    target.z = z2;
+    func_80105D64_snowball_summit(&target, &fvec, out);
 }
 
 void func_80107944_snowball_summit(f32 x, f32 y, f32 z, f32 rotX, f32 rotY, f32 rotZ, s32 arg6) {
@@ -1006,7 +1012,36 @@ void func_8010CA70_snowball_summit(void) {
     D_8010F884_snowball_summit = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CA98_snowball_summit);
+s32 func_8010CA98_snowball_summit(SnowballSummitSlot9C *self) {
+    SnowballSummitSlot9C *other;
+    Vec dist;
+    f32 range;
+    f32 d;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (self->obj->work[0] == i || self->hits[i] != 0) {
+            continue;
+        }
+        other = &D_8010F9B8_snowball_summit[i];
+        if (other->unk_00 == -1) {
+            continue;
+        }
+        func_80107908_snowball_summit(self->pos.x, self->pos.z, other->pos.x, other->pos.z, &dist);
+        range = self->radius + other->radius;
+        d = dist.x;
+        if (d < 0.0f) {
+            d = -d;
+        }
+        if (d < range && self->pos.y <= other->height && self->unk3C == 0) {
+            self->hits[i] = 1;
+            self->hit = 1;
+            other->hits[self->obj->work[0]] = 1;
+            other->hit = 1;
+        }
+    }
+    return self->hit != 0;
+}
 
 s32 func_8010CC00_snowball_summit(SnowballSummitBall *ball) {
     SnowballSummitTarget *target = ball->target;
