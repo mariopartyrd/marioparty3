@@ -92,6 +92,15 @@ extern s32 D_800EBE24_minigame;
 extern u8 D_8010A260_winners_wheel[];
 extern s16 D_8010A466_winners_wheel;
 
+typedef struct WwHostWork {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ Vec pos;
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s32 unk14;
+} WwHostWork; // sizeof 0x18
+extern omObjData *D_8010A4C4_winners_wheel;
+void func_80109E90_winners_wheel(omObjData *);
+
 void func_801059A0_winners_wheel(void) {
     omInitObjMan(30, 10);
     Hu3DAnimInit(16);
@@ -365,7 +374,29 @@ void func_80109C1C_winners_wheel(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109D44_winners_wheel);
+void func_80109D44_winners_wheel(void) {
+    omObjData *obj;
+    WwHostWork *work;
+
+    obj = omAddObj(0xFF, 2, 2, -1, func_80109E90_winners_wheel);
+    obj->data = HuMemAllocTag(sizeof(WwHostWork), 31000);
+    D_8010A4C4_winners_wheel = obj;
+    work = obj->data;
+    obj->model[0] = func_8000B108_main(0xA00EE, 0x69D);
+    obj->model[1] = func_8000B108_main(9, 0x4AD);
+    work->pos.x = 0.0f;
+    work->pos.y = -182.0f;
+    work->pos.z = -190.0f;
+    work->flags = 0;
+    work->unk14 = 0;
+    omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
+    omSetSca(obj, 0.8f, 0.8f, 0.8f);
+    func_8000B460_main(obj, 0, 0xA00EF);
+    func_8000B460_main(obj, 1, 0xA00F0);
+    func_8000B460_main(obj, 2, 0xA00F6);
+    func_8001C5B4_main(obj->model[0], obj->motion[4]);
+    func_8001C814_main(obj->model[0], 2, 2);
+}
 
 void func_80109E90_winners_wheel(omObjData *obj) {
     WwShadow14 *work = obj->data;
