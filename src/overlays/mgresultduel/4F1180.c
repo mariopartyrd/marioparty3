@@ -1,6 +1,7 @@
 #include "common.h"
 #include "game/object.h"
 #include "../ovl_81_name/ovl_81.h"
+
 typedef struct UnkOmData {
     omObjData *unk_00;
     void (*objFunc)(omObjData *); // func pointer
@@ -13,7 +14,7 @@ void func_80108318_mgresultduel(void);
 extern void (*D_80109320_mgresultduel)(void);
 void func_80108820_mgresultduel(void);
 extern void (*D_80109328_mgresultduel)(void);
-void func_80108E2C_mgresultduel(void);
+void func_80108E2C_mgresultduel();
 void func_80106744_mgresultduel(void);
 void func_80106574_mgresultduel(void);
 void func_80106054_mgresultduel(void);
@@ -272,7 +273,13 @@ void func_80108E18_mgresultduel(void) {
     D_80109328_mgresultduel = func_80108E2C_mgresultduel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F1180", func_80108E2C_mgresultduel);
+extern s16 D_8010930A_mgresultduel;
+extern s16 D_8010930C_mgresultduel;
+
+void func_80108E2C_mgresultduel(omObjData *obj) {
+    func_80108D30_mgresultduel(obj->model[1], D_8010930C_mgresultduel, D_8010930A_mgresultduel);
+    D_80109328_mgresultduel = func_80108818_mgresultduel;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F1180", D_80108ED4_mgresultduel);
 
