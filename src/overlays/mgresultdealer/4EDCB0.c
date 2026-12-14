@@ -434,7 +434,73 @@ void func_80108AEC_mgresultdealer(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80108BD4_mgresultdealer);
+extern s32 D_8010994C_mgresultdealer;
+void func_80109044_mgresultdealer(void);
+
+void func_80108BD4_mgresultdealer(void) {
+    s32 total;
+    s32 t;
+    s16 n;
+    s8 i;
+
+    if (D_80109940_mgresultdealer != 0) {
+        total = D_8010A264_mgresultdealer * D_8010A258_mgresultdealer;
+        if (total < 1000) {
+            t = total;
+        } else {
+            t = 999;
+        }
+        total = t;
+        n = total / 28.0f * D_80109944_mgresultdealer;
+        D_8010A210_mgresultdealer[15] = n / 100 % 10;
+        D_8010A210_mgresultdealer[16] = n / 10 % 10;
+        D_8010A210_mgresultdealer[17] = n % 10;
+        for (i = 0; i < 3; i++) {
+            func_8000BDDC_main(D_8010A210_mgresultdealer[i + 18], 1);
+            func_8000BD94_main(D_8010A210_mgresultdealer[i + 18], D_8010A210_mgresultdealer[i + 15], 0);
+        }
+        if (n < 10) {
+            func_8000BB94_main(D_8010A210_mgresultdealer[18]);
+            func_8000BB94_main(D_8010A210_mgresultdealer[19]);
+        } else if (n < 100) {
+            func_8000BB94_main(D_8010A210_mgresultdealer[18]);
+            func_8000BB54_main(D_8010A210_mgresultdealer[19]);
+        } else {
+            func_8000BB54_main(D_8010A210_mgresultdealer[18]);
+            func_8000BB54_main(D_8010A210_mgresultdealer[19]);
+        }
+        func_8000BB54_main(D_8010A210_mgresultdealer[20]);
+        if (D_8010994C_mgresultdealer < n) {
+            HuAudFXPlay(9);
+            D_8010994C_mgresultdealer = n;
+        }
+        if (++D_80109944_mgresultdealer >= 28) {
+            HuAudFXPlay(9);
+            n = total;
+            D_8010A210_mgresultdealer[15] = n / 100 % 10;
+            D_8010A210_mgresultdealer[16] = n / 10 % 10;
+            D_8010A210_mgresultdealer[17] = n % 10;
+            for (i = 0; i < 3; i++) {
+                func_8000BDDC_main(D_8010A210_mgresultdealer[i + 18], 1);
+                func_8000BD94_main(D_8010A210_mgresultdealer[i + 18], D_8010A210_mgresultdealer[i + 15], 0);
+            }
+            if (n < 10) {
+                func_8000BB94_main(D_8010A210_mgresultdealer[18]);
+                func_8000BB94_main(D_8010A210_mgresultdealer[19]);
+            } else if (n < 100) {
+                func_8000BB94_main(D_8010A210_mgresultdealer[18]);
+                func_8000BB54_main(D_8010A210_mgresultdealer[19]);
+            } else {
+                func_8000BB54_main(D_8010A210_mgresultdealer[18]);
+                func_8000BB54_main(D_8010A210_mgresultdealer[19]);
+            }
+            func_8000BB54_main(D_8010A210_mgresultdealer[20]);
+            func_8000BDDC_main(D_8010A210_mgresultdealer[0], 0);
+            D_8010994C_mgresultdealer = 0;
+            D_8010A260_mgresultdealer = func_80109044_mgresultdealer;
+        }
+    }
+}
 
 void func_80109044_mgresultdealer(void) {
     if (D_80109940_mgresultdealer != 0) {
