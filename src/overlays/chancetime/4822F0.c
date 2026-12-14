@@ -23,6 +23,8 @@ extern f32 D_8010FAFC_chancetime;
 extern s8 D_801100D0_chancetime[];
 extern s16 D_8010FE7C_chancetime;
 
+extern s16 D_8010FE7E_chancetime;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4822F0", func_80106320_chancetime);
 
 void func_80106760_chancetime(void) {
@@ -114,6 +116,21 @@ void func_80106F10_chancetime(void) {
     } while (frame < end);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4822F0", func_8010705C_chancetime);
+void func_8010705C_chancetime(void) {
+    omObjData *obj = D_801100C0_chancetime.obj;
+    f32 frame;
+    f32 end;
+
+    HuAudFXPlay(0x503);
+    CharFXPlay(0x26B, GwPlayer[D_801100D0_chancetime[0]].chr);
+    func_80017954_main(obj->model[1], 2, GwPlayer[D_801100D0_chancetime[0]].chr, D_8010FE7E_chancetime);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[3]].unk02, 0, 30, 0);
+    HuPrcSleep(30);
+    do {
+        frame = HmfModelData[obj->model[1]].unk40;
+        end = D_800CCF58_main[HmfModelData[obj->model[1]].unk02].unk02;
+        HuPrcVSleep();
+    } while (frame < end);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4822F0", func_801071A8_chancetime);
