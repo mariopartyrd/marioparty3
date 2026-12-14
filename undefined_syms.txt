@@ -40,3 +40,4 @@ D_8011AA30_msetupSel = 0x8011AA30;
 D_8011A9E0_msetupDrop = 0x8011A9E0;
 D_80109302_mgresultduel = 0x80109302;
 D_8010ADD2_mgresultboard = 0x8010ADD2;
+D_80109A72_mgresultdealer = 0x80109A72;
