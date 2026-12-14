@@ -221,10 +221,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108578_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108760_rockin_raceway);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108864_rockin_raceway);
-
 typedef struct RockinPickup {
     /* 0x00 */ u16 active;
     /* 0x02 */ s16 model0;
@@ -233,9 +229,47 @@ typedef struct RockinPickup {
     /* 0x08 */ u16 type;
     /* 0x0A */ u16 item;
     /* 0x0C */ Vec pos;
-    /* 0x18 */ char unk18[0xC];
+    /* 0x18 */ Vec vel;
 } RockinPickup;
 extern RockinPickup *D_80111B48_rockin_raceway;
+
+s32 func_80108760_rockin_raceway(Vec *pos, s32 hasVel, u16 type) {
+    s32 i;
+    RockinPickup *p;
+
+    i = 0;
+    p = D_80111B48_rockin_raceway;
+    for (; i < 8; i++, p++) {
+        if (p->active == 0) {
+            break;
+        }
+    }
+    if (i >= 8) {
+        return -1;
+    }
+    p->active = 1;
+    p->type = type;
+    p->item = 0;
+    if (pos != NULL) {
+        p->pos.x = pos->x;
+        p->pos.y = pos->y;
+        p->pos.z = pos->z;
+    } else {
+        p->pos.x = p->pos.y = p->pos.z = 0.0f;
+    }
+    if (hasVel) {
+        p->vel.x = pos->x;
+        p->vel.y = pos->y;
+        p->vel.z = pos->z;
+    } else {
+        p->vel.x = p->vel.y = p->vel.z = 0.0f;
+    }
+    Hu3DModelPosSet(p->model0, p->pos.x, p->pos.y, p->pos.z);
+    Hu3DModelPosSet(p->model1, p->pos.x, p->pos.y, p->pos.z);
+    return i;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108864_rockin_raceway);
 
 s32 func_80108A80_rockin_raceway(Vec *pos) {
     s32 i;
