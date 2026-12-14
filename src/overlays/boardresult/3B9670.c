@@ -636,7 +636,63 @@ void func_80107AB4_boardresult(void) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80107B50_boardresult);
+void func_80107B50_boardresult(void) {
+    s32 d[2];
+    Vec pos;
+    Vec2f scr;
+    void *data;
+    s32 i;
+    s32 j;
+    s32 n;
+    s32 c;
+
+    data = DataRead(0x1301C5);
+    D_8010EB98_boardresult = func_80055810_main(data);
+    DataClose(data);
+    for (i = 0; i < 4; i++) {
+        *(s32 *)&(D_8010EB88_boardresult + i)[0] = HuSprGrpCreate(2, 5);
+        c = GwPlayer[i].star;
+        if (c >= 10) {
+            n = 2;
+            c %= 100;
+            d[0] = c / 10;
+            c -= d[0] * 10;
+            d[1] = c;
+        } else {
+            n = 1;
+            d[0] = c;
+        }
+        for (j = 0; j < n; j++) {
+            func_80055024_main((D_8010EB88_boardresult + i)[0].group, j, D_8010EB9A_boardresult, 0);
+            func_800550F4_main((D_8010EB88_boardresult + i)[0].group, j, 1);
+            func_80055140_main((D_8010EB88_boardresult + i)[0].group, j, d[j], 0);
+            HuSprPriSet((D_8010EB88_boardresult + i)[0].group, j, 0x4790);
+            HuSprAttrSet((D_8010EB88_boardresult + i)[0].group, j, 0x1000);
+            func_80055420_main((D_8010EB88_boardresult + i)[0].group, j, 0xFF, 0xFF, 0);
+            if (j == 0) {
+                pos.x = GwPlayer[i].player_obj->coords.x;
+                pos.y = GwPlayer[i].player_obj->coords.y + 280.0f;
+                pos.z = GwPlayer[i].player_obj->coords.z;
+                MBDCamera3Dto2D(&pos, &scr);
+                func_80054904_main((D_8010EB88_boardresult + i)[0].group, 0, scr.x - (n - 1) * 7, scr.y);
+            } else {
+                func_80054904_main((D_8010EB88_boardresult + i)[0].group, j, j * 14, 0);
+            }
+        }
+        c = GwPlayer[i].star;
+        for (j = 0; j < 4; j++) {
+            if (j != i && c < GwPlayer[j].star) {
+                c = GwPlayer[j].star;
+            }
+        }
+        if (c == GwPlayer[i].star) {
+            D_8010E8EC_boardresult[i] = omAddObj(0x1000, 0, 0, -1, func_80107598_boardresult);
+            D_8010E8EC_boardresult[i]->work[0] = i;
+            D_8010E8EC_boardresult[i]->work[1] = n;
+            D_8010E8EC_boardresult[i]->rot.x = 0.0f;
+        }
+    }
+}
 
 void func_80107EE8_boardresult(void) {
     s32 i = 0;
