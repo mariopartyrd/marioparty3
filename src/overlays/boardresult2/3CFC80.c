@@ -546,7 +546,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801085F8_board
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_8010879C_boardresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108958_boardresult2);
+typedef struct BoardResult2MsgTbl {
+    s32 v[13];
+} BoardResult2MsgTbl;
+extern BoardResult2MsgTbl D_8010996C_boardresult2;
+extern s32 D_801097B0_boardresult2;
+extern s32 D_801097B4_boardresult2;
+
+void func_80108958_boardresult2(void) {
+    BoardResult2MsgTbl msg;
+
+    msg = D_8010996C_boardresult2;
+    func_8005D294_main(D_801099C8_boardresult2->amount);
+    func_8005B43C_main(D_801099C8_boardresult2->amount, msg.v[D_801097B0_boardresult2 + D_801097B4_boardresult2], -1, -1);
+    func_80105B98_boardresult2(*D_801099C8_boardresult2->obj->omObj1->model,
+                               D_80109A38_boardresult2.v[D_801099F8_boardresult2[D_801097B0_boardresult2 + D_801097B4_boardresult2]]);
+}
 
 void func_80108A48_boardresult2(void) {
     s32 i;
