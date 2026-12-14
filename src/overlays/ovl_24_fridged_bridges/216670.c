@@ -302,7 +302,22 @@ void func_80108BEC_fridged_bridges(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108C60_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108EBC_fridged_bridges);
+void func_80108EBC_fridged_bridges(omObjData *obj) {
+    FridgedPlayerData *player = ((omObjData *)obj->work[0])->data;
+    u16 model = D_8010DA70_fridged_bridges->model[player->player * 5];
+    f32 *scale;
+
+    obj->trans.y -= 10.0f;
+    Hu3DModelPosSet(model, obj->trans.x, obj->trans.y, obj->trans.z);
+    scale = (f32 *)&obj->work[2];
+    *scale -= 0.04f;
+    if (*scale <= 0.0f) {
+        func_8001C258_main(model, 4, 4);
+        omDelObj(obj);
+    } else {
+        Hu3DModelScaleSet(model, *scale, *scale, *scale);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108FBC_fridged_bridges);
 
