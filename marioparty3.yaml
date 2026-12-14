@@ -2465,8 +2465,10 @@ segments:
     subsegments:
       - [0x5334D0, c]
       - [0x533500, c]
+      - [0x53DCA0, c]
       - [0x540FE0, data, 5334D0] #801134B0
       - [0x541550, .rodata, 533500] #80113A20
+      - [0x542130, .rodata, 53DCA0] #80114600
       - {0x542220, type: bss, vram: 0x801146F0, name: option_bss}
 
   - type: code
