@@ -1,4 +1,5 @@
 #include "common.h"
+
 s32 func_80109A58_modesel(s32);
 s32 func_8010CD00_modesel(s32, s32);
 s32 func_8010D8DC_modesel(s32, s32);
@@ -2507,7 +2508,38 @@ void func_8010CB34_modesel(void) {
     func_80105F20_modesel(10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010CC38_modesel);
+s32 func_8010CC38_modesel(void) {
+    s32 x;
+    s32 y;
+    s32 sel;
+    s32 btn;
+
+    func_8010C094_modesel();
+    sel = 0xE;
+    func_8010C874_modesel();
+    func_8010E000_modesel(0xE, &x, &y);
+    while (TRUE) {
+        func_8010601C_modesel(1, x, y);
+        HuPrcVSleep();
+        btn = D_800D5558_main[0];
+        btn |= func_80109A58_modesel(0);
+        if (btn & 0x8000) {
+            break;
+        }
+        if (btn & 0x4000) {
+            sel = -1;
+            break;
+        }
+        if (btn & 0xF00) {
+            sel = (sel == 0xE) ? 0xF : 0xE;
+            func_8010E280_modesel(1, sel);
+        }
+        func_8010E000_modesel(sel, &x, &y);
+    }
+    func_8010CA30_modesel();
+    func_8010CB34_modesel();
+    return sel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010CD00_modesel);
 
