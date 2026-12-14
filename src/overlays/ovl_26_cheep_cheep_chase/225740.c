@@ -104,6 +104,17 @@ extern CheepPlayerAnim *D_8010E364_cheep_cheep_chase;
 extern omObjData *D_800EC598_minigame[];
 void func_800E5690_minigame(omObjData *, u16);
 
+typedef struct CheepFishAnim {
+    /* 0x00 */ s8 active;
+    /* 0x01 */ char unk01[7];
+    /* 0x08 */ s8 state;
+    /* 0x09 */ char unk09;
+    /* 0x0A */ s16 model;
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ f32 timer;
+    /* 0x14 */ f32 delay;
+} CheepFishAnim; // sizeof 0x18
+
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
 }
@@ -496,7 +507,41 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DC7C_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010DDF4_cheep_cheep_chase);
+void func_8010DDF4_cheep_cheep_chase(void) {
+    CheepFishAnim *anim;
+    HmfModel *model;
+    HmfModelData_Unk64_Unk98_Struct *motion;
+    f32 timer;
+    s16 i;
+
+    anim = (CheepFishAnim *)D_8010E394_cheep_cheep_chase;
+    for (i = 0; i < 40; i++, anim++) {
+        if (anim->active == 0 || anim->state == -1) {
+            continue;
+        }
+        model = &HmfModelData[anim->model];
+        if (anim->state != 0) {
+            if (D_800CCF58_main[model->unk02].unk02 <= model->unk40) {
+                func_8001C258_main(anim->model, 4, 4);
+                model->unk40 = 0.0f;
+                model->unk44 = 0.0f;
+                motion = model->hmf->unk98;
+                if (motion != NULL) {
+                    motion->unk08 = 0;
+                }
+                anim->state = -1;
+            }
+        } else {
+            timer = anim->timer;
+            anim->timer = timer + 1.0f;
+            if (anim->delay <= timer) {
+                func_8001C258_main(anim->model, 4, 0);
+                anim->state = 1;
+                model->unk44 = anim->speed;
+            }
+        }
+    }
+}
 
 u8 func_8010DF48_cheep_cheep_chase(f32 *out, u8 *timer, f32 start, f32 end, f32 duration) {
     f32 t = *timer / duration;
