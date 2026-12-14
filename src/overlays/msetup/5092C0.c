@@ -2115,4 +2115,27 @@ s32 func_80117818_msetup(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80117820_msetup);
+extern MsCurItem D_8011A8E0_msetup[];
+extern s16 (*D_80119FF0_msetup[])(s16 *);
+
+void func_80117820_msetup(void) {
+    s16 *w;
+    s16 i;
+
+    w = HuPrcCurrentGet()->user_data;
+    for (i = 0; i < 4; i++) {
+        D_8011A8E0_msetup[i].spr = -1;
+        D_8011A8E0_msetup[i].on = -1;
+        D_8011A8E0_msetup[i].off = -1;
+        D_8011A8E0_msetup[i].state = -1;
+    }
+    func_8010E21C_msetup();
+    i = 0;
+    while (TRUE) {
+        if (i != *w) {
+            i = (u16)*w < 14 ? *w : 0;
+        }
+        *w = D_80119FF0_msetup[i](w);
+        HuPrcVSleep();
+    }
+}
