@@ -102,6 +102,8 @@ extern s16 D_8010B9A4_crazy_cogs;
 extern CrazyCogsObjSlot84 D_8010C020_crazy_cogs;
 extern CrazyCogsObjSlot84 *D_8010DEB0_crazy_cogs;
 
+void func_80088800_main(f32 *mtx, f32 x, f32 y, f32 z);
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -396,7 +398,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80108EE8_
 void func_80109084_crazy_cogs(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010908C_crazy_cogs);
+void func_8010908C_crazy_cogs(omObjData *obj) {
+    obj->model[0] = func_8000B0A0_main(0x260008, 0x89);
+    func_8001C2FC_main(obj->model[0], 0x80000000, 0);
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    func_80088800_main(HmfModelData[obj->model[0]].mtx, 0.0f, 0.0f, 0.0f);
+    obj->trans.x = obj->trans.z = obj->trans.y = 1000.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->scale.x = obj->scale.y = obj->scale.z = 2.0f;
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    obj->rot.x = 290.0f;
+    obj->rot.y = obj->rot.z = 0.0f;
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    func_8001C92C_main(obj->model[0], 2.0f);
+    func_8001C8A8_main(obj->model[0], 1);
+    obj->func = (void (*)(omObjData *))func_80109084_crazy_cogs;
+}
 
 void func_801091F4_crazy_cogs(void) {
     s8 i;
