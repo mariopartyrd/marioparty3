@@ -151,6 +151,9 @@ extern f32 D_80109F80_pipe_cleaners[][5];
 
 void func_80107598_pipe_cleaners(omObjData *);
 
+extern s32 D_8010A928_pipe_cleaners[];
+extern omObjData *D_8010AB28_pipe_cleaners;
+
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
 }
@@ -263,7 +266,23 @@ void func_80106078_pipe_cleaners(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801060D4_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801060FC_pipe_cleaners);
+void func_801060FC_pipe_cleaners(omObjData *obj) {
+    s32 *state = &D_8010A928_pipe_cleaners[obj->work[0]];
+
+    if (*state != 0) {
+        if (*state == 1) {
+            func_8001C258_main(obj->model[0], 4, 0);
+            func_8001C5B4_main(obj->model[0], D_8010AB28_pipe_cleaners->motion[0]);
+            func_8001C814_main(obj->model[0], 2, 2);
+            func_8001C6A8_main(obj->model[0], 0.0f);
+            *state = 2;
+        } else if (HmfModelData[obj->model[0]].unk40 == 0.0f) {
+            func_8001C258_main(obj->model[0], 4, 4);
+            func_8001C814_main(obj->model[0], 1, 1);
+            *state = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106204_pipe_cleaners);
 
