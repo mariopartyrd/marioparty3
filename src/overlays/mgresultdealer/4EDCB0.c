@@ -206,7 +206,20 @@ s32 func_801090F4_mgresultdealer(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80109100_mgresultdealer);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_801093A0_mgresultdealer);
+void func_801093A0_mgresultdealer(void) {
+    s8 i;
+
+    func_8000BB94_main(D_8010A210_mgresultdealer[21]);
+    func_8000BB94_main(D_8010A210_mgresultdealer[22]);
+    func_8000BB94_main(D_8010A210_mgresultdealer[0]);
+    func_8000BB94_main(D_8010A210_mgresultdealer[7]);
+    func_8000BB94_main(D_8010A210_mgresultdealer[14]);
+    for (i = 0; i < 3; i++) {
+        func_8000BB94_main(D_8010A210_mgresultdealer[i + 4]);
+        func_8000BB94_main(D_8010A210_mgresultdealer[i + 11]);
+        func_8000BB94_main(D_8010A210_mgresultdealer[i + 18]);
+    }
+}
 
 s8 func_80109478_mgresultdealer(void) {
     return D_80109941_mgresultdealer;
