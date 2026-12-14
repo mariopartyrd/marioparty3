@@ -141,7 +141,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106B74_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106C58_game_guys_roulette);
+void func_80106C58_game_guys_roulette(omObjData *obj) {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    obj->model[0] = func_8000B108_main(0x63000B, 0x2B9);
+    obj->model[1] = func_8000B108_main(0x63000C, 0x2B9);
+    x = cosdf(270.0f) * 85.0f;
+    y = cosdf(15.0f) * 100.0f - sindf(270.0f) * 85.0f * sindf(15.0f);
+    z = sindf(15.0f) * 100.0f + sindf(270.0f) * 85.0f * cosdf(15.0f);
+    omSetTra(obj, x, y + 100.0f, z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->func = NULL;
+}
 
 void func_80106DD8_game_guys_roulette(omObjData *arg0) {
     *arg0->model = func_8000B108_main(0x630014, 0x2B9);
