@@ -65,6 +65,11 @@ void func_80050064_main(s32);
 extern s32 D_8010D290_duelresult;
 void func_8005F524_main(void);
 
+s32 func_800EFE20_name_81(f32);
+void func_8010AC84_duelresult(s32, f32, f32, f32);
+void func_8010AC74_duelresult(s32, f32, f32, f32);
+void func_8010AC94_duelresult(s32, s16);
+
 void func_801059A0_duelresult(void) {
     s32 i;
     u32 j;
@@ -243,7 +248,20 @@ s32 func_80108138_duelresult(void) {
     return i == 6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80108174_duelresult);
+void func_80108174_duelresult(s32 id, s32 index) {
+    s32 x;
+    s32 y;
+    s32 z;
+
+    x = func_800EFE20_name_81(256.0f) - 128;
+    y = -func_800EFE20_name_81(256.0f) - 500;
+    func_8010AC84_duelresult(id, x, y, 0.0f);
+    x = func_800EFE20_name_81(100.0f) + index * 500 - 550;
+    y = func_800EFE20_name_81(64.0f) + 218;
+    z = func_800EFE20_name_81(500.0f) - 500;
+    func_8010AC74_duelresult(id, x, y, z);
+    func_8010AC94_duelresult(id, func_800EFE20_name_81(60.0f) + 30);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_801082C0_duelresult);
 
