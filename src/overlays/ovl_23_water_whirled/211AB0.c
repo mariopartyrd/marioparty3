@@ -57,6 +57,11 @@ extern Vec D_8010A880_water_whirled[][20];
 extern u16 D_800EC280_minigame;
 void func_800DFCDC_minigame(f32, f32, f32);
 
+extern s32 D_8010AC48_water_whirled[4];
+extern s32 D_8010AC58_water_whirled[4];
+extern s32 D_8010AC68_water_whirled[4];
+extern s32 D_8010AC78_water_whirled[4];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
 
 void func_80105D64_water_whirled(void) {
@@ -283,7 +288,22 @@ void func_80108B98_water_whirled(omObjData *obj, f32 x, f32 y, f32 z) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80108DF8_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80109340_water_whirled);
+void func_80109340_water_whirled(s16 index, u16 digit) {
+    u16 spr = D_8010AC48_water_whirled[index];
+
+    func_8000BB54_main(D_8010AC68_water_whirled[index]);
+    HuSprAttrReset(spr, 0, 0x8000);
+    func_80055140_main(spr, 0, digit, 0);
+    func_800550F4_main(spr, 0, 1);
+    HuSprAttrReset(spr, 1, 0x8000);
+    func_80055140_main(spr, 1, 10, 0);
+    func_800550F4_main(spr, 1, 1);
+    HuSprAttrReset(spr, 2, 0x8000);
+    func_80055140_main(spr, 2, 5, 0);
+    func_800550F4_main(spr, 2, 1);
+    func_8000BB94_main(D_8010AC58_water_whirled[index]);
+    func_8000BB94_main(D_8010AC78_water_whirled[index]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80109458_water_whirled);
 
