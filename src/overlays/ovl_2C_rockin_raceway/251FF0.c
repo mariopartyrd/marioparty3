@@ -190,8 +190,14 @@ typedef struct RacewaySpinState {
     /* 0x38 */ f32 target;
     /* 0x3C */ char unk3C[4];
     /* 0x40 */ f32 angle;
+    /* 0x44 */ char unk44[0x14];
+    /* 0x58 */ Vec pos;
+    /* 0x64 */ char unk64[4];
+    /* 0x68 */ f32 yaw;
 } RacewaySpinState;
 void func_801096A0_rockin_raceway(RacewaySpinState *state);
+
+void func_801094EC_rockin_raceway(Vec *, Vec *, Vec *, f32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
@@ -529,7 +535,20 @@ void func_80109384_rockin_raceway(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801094EC_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801096A0_rockin_raceway);
+void func_801096A0_rockin_raceway(RacewaySpinState *state) {
+    Vec pos;
+    Vec dir;
+    Vec scale;
+
+    pos.x = state->pos.x;
+    pos.z = state->pos.z;
+    pos.y = state->pos.y + 20.0000002980232239;
+    dir.x = -(sindf(state->yaw + state->angle) * 100.0 * 0.100000001490116119);
+    dir.z = -(cosdf(state->yaw + state->angle) * 100.0 * 0.100000001490116119);
+    dir.y = 1.0f;
+    scale.x = scale.y = scale.z = 0.25f;
+    func_801094EC_rockin_raceway(&pos, &dir, &scale, 1.0f);
+}
 
 void func_801097A0_rockin_raceway(void) {
     RacewayModelSave *save;
