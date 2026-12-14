@@ -109,6 +109,22 @@ typedef struct MotorRooterExitWork {
 
 extern u16 D_801137D2_motor_rooter;
 
+typedef struct MotorAnimData {
+    /* 0x00 */ omObjData *object;
+    /* 0x04 */ char unk04[0x2E];
+    /* 0x32 */ s8 updateAnimation;
+    /* 0x33 */ char unk33;
+    /* 0x34 */ s16 state;
+} MotorAnimData;
+extern s32 D_800A178C_main[][6];
+typedef struct MotorMotionInfo {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ char unk04[0x14];
+} MotorMotionInfo; // sizeof 0x18
+extern MotorMotionInfo *D_800CCF58_main;
+omObjData *func_80045F1C_main(u32, s16, s16);
+
 void m254_OverlayMain(void) {
     m254_InitEnvironment();
 }
@@ -370,7 +386,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010B970_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010BB78_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010BCD0_motor_rooter);
+void func_8010BCD0_motor_rooter(FuncContext *ctx) {
+    MotorAnimData *data = ctx->data;
+    omObjData *object = data->object;
+    HmfModel *model = &HmfModelData[object->model[0]];
+
+    if (D_800CCF58_main[model->unk02].unk02 - 1 <= model->unk40) {
+        data->updateAnimation = TRUE;
+    }
+    if (data->updateAnimation) {
+        func_800E5690_minigame(object, data->state);
+        data->updateAnimation = FALSE;
+        if (data->state == 13) {
+            func_80045F1C_main(D_800A178C_main[GwPlayer[m254_playerId[object->work[0]]].chr][0] | 0x2F, -1, 0);
+        }
+    }
+}
 
 void func_8010BDE4_motor_rooter(func_8010BDE4_motor_rooter_Struct *arg0, s16 arg1, u8 arg2) {
     arg0->unk32 = arg2;
