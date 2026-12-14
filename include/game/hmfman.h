@@ -105,7 +105,8 @@ typedef struct {
     /* 0xAC */ f32 unkAC;
     /* 0xB0 */ char unkB0[4];
     /* 0xB4 */ s32 unkB4;
-    /* 0xB8 */ char unkB8[8];
+    /* 0xB8 */ char unkB8[4];
+    /* 0xBC */ void* unkBC; // camera data
     /* 0xC0 */ void* unkC0; // light data only?
     /* 0xC4 */ char unkC4[4];
     /* 0xC8 */ s32 unkC8;
