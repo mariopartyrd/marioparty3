@@ -4,7 +4,7 @@ extern s16 D_8010D772_game_guys_lucky_7;
 extern s16 D_8010D774_game_guys_lucky_7;
 extern s16 D_8010D776_game_guys_lucky_7;
 extern s16 D_8010D778_game_guys_lucky_7;
-extern s16 D_8010D77A_game_guys_lucky_7;
+extern u16 D_8010D77A_game_guys_lucky_7;
 extern f32 D_8010D75C_game_guys_lucky_7;
 extern f32 D_8010D760_game_guys_lucky_7;
 extern f32 D_8010D764_game_guys_lucky_7;
@@ -96,6 +96,14 @@ void func_8000BE5C_main(u16, f32, f32);
 extern u16 D_8010D6F0_game_guys_lucky_7[];
 extern f32 D_8010D6FC_game_guys_lucky_7[];
 extern f32 D_8010D700_game_guys_lucky_7[];
+
+typedef struct Lucky7Game {
+    /* 0x00 */ u16 player;
+    /* 0x02 */ char unk02[0xA];
+    /* 0x0C */ u16 coins;
+} Lucky7Game;
+extern Lucky7Game D_8010D6DC_game_guys_lucky_7;
+void func_80107EEC_game_guys_lucky_7(void);
 
 void func_801059A0_game_guys_lucky_7(void) {
     func_80105A28_game_guys_lucky_7();
@@ -213,7 +221,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80107AC4_game_guys_lucky_7);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80107DE4_game_guys_lucky_7);
+void func_80107DE4_game_guys_lucky_7(omObjData *obj) {
+    GwPlayer[D_8010D6DC_game_guys_lucky_7.player].gameCoin = D_8010D6DC_game_guys_lucky_7.coins;
+    if (D_8010D77A_game_guys_lucky_7 == 0) {
+        GwPlayer[D_8010D6DC_game_guys_lucky_7.player].bonusCoin = 0;
+    } else if (D_8010D77A_game_guys_lucky_7 == 1) {
+        if ((u16)D_8010D776_game_guys_lucky_7 == 7) {
+            GwPlayer[D_8010D6DC_game_guys_lucky_7.player].bonusCoin = 10;
+        } else {
+            GwPlayer[D_8010D6DC_game_guys_lucky_7.player].bonusCoin = 2;
+        }
+    }
+    WipeCreateOut(0, 20);
+    HuAudSeqFadeOut(30);
+    func_8004AB0C_main(30);
+    obj->func = (omObjFunc)func_80107EEC_game_guys_lucky_7;
+}
 
 void func_80107EEC_game_guys_lucky_7(void) {
     if (WipeStatGet() != 1) {
