@@ -1,6 +1,13 @@
 #include "common.h"
 
-extern s32 D_80110C10_modesel;
+typedef struct ModeselCamera {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 target;
+    /* 0x0C */ s32 index;
+    /* 0x10 */ Vec from;
+} ModeselCamera;
+extern ModeselCamera D_80110C10_modesel;
 extern s16 D_8010FE10_modesel[];
 extern u8 D_8010F2A0_modesel[];
 extern u8 D_8010F2B0_modesel[];
@@ -198,6 +205,10 @@ void func_8010B940_modesel(s32, f32);
 
 extern s32 D_80110BD8_modesel;
 extern Vec D_8010F304_modesel[];
+
+extern Vec D_80110C2C_modesel;
+void func_80108FD0_modesel(omObjData *obj);
+void func_8010E138_modesel(s32 index, f32 *x, f32 *y, f32 *z);
 
 void func_80105C50_modesel(void) {
     func_80105C7C_modesel();
@@ -738,19 +749,45 @@ void func_80108F8C_modesel(Vec *arg0, Vec *arg1, Vec *arg2) {
 }
 
 void func_80108FC4_modesel(void) {
-    D_80110C10_modesel = 0;
+    D_80110C10_modesel.obj = NULL;
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_80108FD0_modesel);
 
 void func_80109154_modesel(void) {
-    if (D_80110C10_modesel != 0) {
-        omDelObj((omObjData *)D_80110C10_modesel);
+    if (D_80110C10_modesel.obj != NULL) {
+        omDelObj(D_80110C10_modesel.obj);
     }
-    D_80110C10_modesel = 0;
+    D_80110C10_modesel.obj = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_80109188_modesel);
+omObjData *func_80109188_modesel(s32 index, s32 target) {
+    Vec pos, at, up;
+    Vec dest;
+    omObjData *obj;
+
+    if (D_80110C10_modesel.obj != NULL) {
+        omDelObj(D_80110C10_modesel.obj);
+    }
+    obj = omAddObj(6, 0, 0, -1, func_80108FD0_modesel);
+    obj->work[0] = 0;
+    obj->work[1] = 0;
+    D_80110C10_modesel.obj = obj;
+    D_80110C10_modesel.unk04 = 0;
+    D_80110C10_modesel.target = target;
+    D_80110C10_modesel.index = index;
+    func_801089DC_modesel(&pos, &at, &up);
+    HuVecCopyXYZ(&D_80110C10_modesel.from, at.x, at.y, at.z);
+    if (index < 0) {
+        dest.x = 0.0f;
+    } else {
+        func_8010E138_modesel(index, &dest.x, &dest.y, &dest.z);
+    }
+    dest.y = at.y;
+    dest.z = at.z;
+    HuVecCopyXYZ(&D_80110C2C_modesel, dest.x, dest.y, dest.z);
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_80109290_modesel);
 
