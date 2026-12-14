@@ -146,6 +146,10 @@ void func_80113E58_mstory5(void);
 void func_801145DC_mstory5(void);
 extern u16 D_801154D8_mstory5;
 
+extern s16 D_8011537A_mstory5;
+extern s16 D_80115380_mstory5;
+void func_801068E4_mstory5(s16, s16, s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -528,7 +532,26 @@ void func_80109E70_mstory5(omObjData *obj) {
     D_8011520C_mstory5 = func_801085D8_mstory5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80109F48_mstory5);
+void func_80109F48_mstory5(omObjData *obj) {
+    Vec cur;
+    Vec saved;
+    s16 model = obj->model[1];
+    s32 i;
+
+    saved.x = HmfModelData[model].pos.x;
+    saved.y = HmfModelData[model].pos.y;
+    saved.z = HmfModelData[model].pos.z;
+    cur.y = HmfModelData[model].pos.y;
+    for (i = 0; i < 12; i++) {
+        cur.x = HmfModelData[model].pos.x;
+        cur.z = HmfModelData[model].pos.z;
+        Hu3DModelPosSet(model, cur.x, sindf(i * 15.0f) * 80.0f + cur.y, cur.z);
+        HuPrcVSleep();
+    }
+    Hu3DModelPosSet(model, saved.x, saved.y, saved.z);
+    func_801068E4_mstory5(obj->model[1], D_80115380_mstory5, D_8011537A_mstory5);
+    D_8011520C_mstory5 = func_801085D8_mstory5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010A0A8_mstory5);
 
