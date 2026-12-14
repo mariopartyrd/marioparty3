@@ -75,6 +75,19 @@ void func_801097AC_thwomp_pull(omObjData *, s32);
 
 void func_8010AF88_thwomp_pull(omObjData *);
 
+typedef struct ThwompPullUnk98 {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+} ThwompPullUnk98;
+
+typedef struct ThwompFileList {
+    /* 0x00 */ s32 file[10];
+} ThwompFileList;
+extern ThwompFileList D_8010F080_thwomp_pull;
+extern s16 D_8010F550_thwomp_pull[];
+extern s16 D_8010F590_thwomp_pull[];
+void func_80106E78_thwomp_pull(void);
+
 void func_80105D3C_thwomp_pull(omObjData *);
 void func_80106D5C_thwomp_pull(omObjData *);
 void func_8010974C_thwomp_pull(omObjData *);
@@ -379,7 +392,17 @@ void func_80105F14_thwomp_pull(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_80106D5C_thwomp_pull);
+void func_80106D5C_thwomp_pull(omObjData *obj) {
+    ThwompFileList files = D_8010F080_thwomp_pull;
+    s16 i;
+
+    for (i = 0; i < 10; i++) {
+        D_8010F550_thwomp_pull[i] = func_8000B838_main(files.file[i]);
+        D_8010F590_thwomp_pull[i] = InitEspriteSlot(D_8010F550_thwomp_pull[i], 0, 0);
+        func_8000BB94_main(D_8010F590_thwomp_pull[i]);
+    }
+    obj->func = func_80106E78_thwomp_pull;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F080_thwomp_pull);
 
@@ -615,7 +638,13 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F1F0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_801097AC_thwomp_pull);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_8010AF18_thwomp_pull);
+void func_8010AF18_thwomp_pull(s16 model, s16 frame) {
+    HmfModel *m = &HmfModelData[model];
+    f32 time = frame;
+
+    func_8001C6A8_main(model, time);
+    ((ThwompPullUnk98 *)m->hmf->unk98)->unk08 = time;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F238_thwomp_pull);
 

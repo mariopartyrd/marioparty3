@@ -351,6 +351,61 @@ extern s32 D_80117450_duel03[];
 extern Process *D_801180E4_duel03;
 void func_8010DB30_duel03(void);
 
+extern GW_SYSTEM GwSystem;
+void func_800E94D0_name_81(void);
+void func_800E9564_name_81(void);
+void func_800E9B10_name_81(s32, s32);
+void func_800E9D9C_name_81(void);
+void func_800EA760_name_81(void);
+void func_800ECD0C_name_81(s32, s8, s8);
+
+void func_8010DDF0_duel03(void);
+extern Process *D_80117464_duel03;
+extern f32 D_801180EC_duel03;
+
+void func_8010E3FC_duel03(void);
+extern Process *D_8011746C_duel03;
+extern f32 D_801180F4_duel03;
+
+s16 MBDMasuLinkMasuIdGet(u16, u16);
+
+extern f32 D_8011744C_duel03;
+
+void func_800D6CA0_name_81(void *);
+s32 func_800D7250_name_81(void *, s32);
+s32 func_800D742C_name_81(void *, s16, s32);
+s32 func_800D7518_name_81(void *);
+void *func_800D76A0_name_81(s16, void *);
+s16 func_800D97B0_name_81(void *);
+void func_80116000_duel03(s16);
+extern u8 D_80117A44_duel03[];
+extern u8 D_80117734_duel03[];
+
+void func_80116000_duel03(s16);
+extern u8 D_80117A5C_duel03[];
+extern u8 D_80117824_duel03[];
+
+void func_80116000_duel03(s16);
+extern u8 D_80117A74_duel03[];
+extern u8 D_80117914_duel03[];
+
+typedef struct Duel03Tbl4 {
+    s32 v[4];
+} Duel03Tbl4;
+extern Duel03Tbl4 D_80117BF0_duel03;
+extern s16 D_80117470_duel03[];
+
+typedef struct DuelCameraPoints {
+    Vec center;
+    Vec at;
+    Vec pos;
+} DuelCameraPoints;
+void func_800E27D4_name_81(s32, Vec *, Vec *, Vec *);
+
+void func_800ECD88_name_81(s32, s32, s32);
+extern u8 D_80117A8C_duel03[];
+extern u8 D_80117A04_duel03[];
+
 void func_801059D0_duel03(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -3024,7 +3079,18 @@ void func_8010E908_duel03(void) {
     func_8001C92C_main(D_801180F0_duel03->omObj1->model[0], 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8010E958_duel03);
+void func_8010E958_duel03(s16 index) {
+    Duel03Tbl4 ids = D_80117BF0_duel03;
+    s32 *slot;
+    Object *obj;
+    if ((*(&D_801180F8_duel03[index])) == 0) {
+        obj = func_800D8010_name_81((u8)ids.v[index], 0);
+        func_800D8944_name_81(obj);
+        *(&D_801180F8_duel03[index]) = (s32)obj;
+        obj->flags |= 2;
+        HuVecCopy3F(&obj->coords, &MBDMasuGet(D_80117470_duel03[index])->coords);
+    }
+}
 
 void func_8010EA1C_duel03(void) {
     s32 i;
@@ -4602,13 +4668,122 @@ void func_80116000_duel03(s16 space) {
     func_800F75EC_name_81(-1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80116C54_duel03);
+void func_80116C54_duel03(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    void *win;
+    s32 result;
+    s32 n;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80116D84_duel03);
+    if (MBDMasuLinkMasuIdGet(player->blink, player->bidx) != 6) {
+        func_800F38DC_name_81(-1, -1, 2);
+        HuPrcVSleep();
+        func_80105A58_duel03();
+        win = func_800D76A0_name_81(GwSystem.current_player_index, &D_80117A44_duel03);
+        func_800D742C_name_81(win, GwSystem.current_player_index, 0);
+        if (func_800F37B8_name_81(-1) != 0) {
+            n = func_800D97B0_name_81(&D_80117734_duel03);
+            for (i = 0; i < n; i++) {
+                func_800D7250_name_81(win, -2);
+            }
+            func_800D7250_name_81(win, -4);
+        }
+        result = func_800D7518_name_81(win);
+        func_800D6CA0_name_81(win);
+        func_80105B10_duel03();
+        if (result != 0) {
+            func_80116000_duel03(0x19);
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80116EB4_duel03);
+void func_80116D84_duel03(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    void *win;
+    s32 result;
+    s32 n;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_80116FE4_duel03);
+    if (MBDMasuLinkMasuIdGet(player->blink, player->bidx) != 2) {
+        func_800F38DC_name_81(-1, -1, 2);
+        HuPrcVSleep();
+        func_80105A58_duel03();
+        win = func_800D76A0_name_81(GwSystem.current_player_index, &D_80117A5C_duel03);
+        func_800D742C_name_81(win, GwSystem.current_player_index, 0);
+        if (func_800F37B8_name_81(-1) != 0) {
+            n = func_800D97B0_name_81(&D_80117824_duel03);
+            for (i = 0; i < n; i++) {
+                func_800D7250_name_81(win, -2);
+            }
+            func_800D7250_name_81(win, -4);
+        }
+        result = func_800D7518_name_81(win);
+        func_800D6CA0_name_81(win);
+        func_80105B10_duel03();
+        if (result != 0) {
+            func_80116000_duel03(0x1B);
+        }
+    }
+}
+
+void func_80116EB4_duel03(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    void *win;
+    s32 result;
+    s32 n;
+    s32 i;
+
+    if (MBDMasuLinkMasuIdGet(player->blink, player->bidx) != 0xF) {
+        func_800F38DC_name_81(-1, -1, 2);
+        HuPrcVSleep();
+        func_80105A58_duel03();
+        win = func_800D76A0_name_81(GwSystem.current_player_index, &D_80117A74_duel03);
+        func_800D742C_name_81(win, GwSystem.current_player_index, 0);
+        if (func_800F37B8_name_81(-1) != 0) {
+            n = func_800D97B0_name_81(&D_80117914_duel03);
+            for (i = 0; i < n; i++) {
+                func_800D7250_name_81(win, -2);
+            }
+            func_800D7250_name_81(win, -4);
+        }
+        result = func_800D7518_name_81(win);
+        func_800D6CA0_name_81(win);
+        func_80105B10_duel03();
+        if (result != 0) {
+            func_80116000_duel03(0x20);
+        }
+    }
+}
+
+void func_80116FE4_duel03(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    void *win;
+    s32 result;
+    s32 n;
+    s32 i;
+
+    if (MBDMasuLinkMasuIdGet(player->blink, player->bidx) != 11) {
+        func_800F38DC_name_81(-1, -1, 2);
+        func_800ECD88_name_81(-1, 0, 0);
+        HuPrcVSleep();
+        func_80105A58_duel03();
+        win = func_800D76A0_name_81(GwSystem.current_player_index, &D_80117A8C_duel03);
+        func_800D742C_name_81(win, GwSystem.current_player_index, 0);
+        if (func_800F37B8_name_81(-1) != 0) {
+            n = func_800D97B0_name_81(&D_80117A04_duel03);
+            for (i = 0; i < n; i++) {
+                func_800D7250_name_81(win, -2);
+            }
+            func_800D7250_name_81(win, -4);
+        }
+        result = func_800D7518_name_81(win);
+        func_800D6CA0_name_81(win);
+        func_80105B10_duel03();
+        if (result != 0) {
+            func_80116000_duel03(0x21);
+        }
+    }
+}
 
 s16 MBDMasuLinkMasuIdGet(u16, u16);
 void func_80117124_duel03(void) {
@@ -4653,11 +4828,6 @@ s32 func_80117264_duel03(void) {
     return -1;
 }
 
-typedef struct DuelCameraPoints {
-    /* 0x00 */ Vec center;
-    /* 0x0C */ Vec at;
-    /* 0x18 */ Vec pos;
-} DuelCameraPoints;
 GW_PLAYER *MBDGetPlayerStruct(s32);
 void func_800ECD0C_name_81(s32, s8, s8);
 void func_800E27D4_name_81(s32, Vec *, Vec *, Vec *);
