@@ -410,7 +410,24 @@ void func_80106A24_duelresult(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80106C4C_duelresult);
+void func_80106C4C_duelresult(omObjData *obj) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        D_8010D8C8_duelresult[i]->rot.x = sindf(obj->rot.x);
+        D_8010D8C8_duelresult[i]->rot.z = cosdf(obj->rot.x);
+    }
+    if (obj->work[0] == 0) {
+        obj->rot.x += 20.0f;
+        if (obj->rot.x >= 360.0f) {
+            obj->rot.x -= 360.0f;
+        }
+    } else if (obj->rot.x < 360.0f) {
+        obj->rot.x += 20.0f;
+    } else {
+        obj->rot.x = 360.0f;
+    }
+}
 
 void func_80106D48_duelresult(omObjData *obj) {
     Object *o;
