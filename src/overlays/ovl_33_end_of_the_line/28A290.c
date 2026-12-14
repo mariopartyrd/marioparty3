@@ -72,6 +72,16 @@ extern u16 D_8010C756_end_of_the_line;
 extern s16 D_800EB934_minigame;
 void func_8010BE24_end_of_the_line(omObjData *);
 
+void func_80007D2C_main(s16, s32);
+void func_800E6F0C_minigame(s32);
+extern s16 D_8010C626_end_of_the_line[][12];
+extern u16 D_8010C754_end_of_the_line;
+typedef struct EotlCartSe {
+    /* 0x00 */ char unk00[0x86];
+    /* 0x86 */ s16 se;
+    /* 0x88 */ s16 vol;
+} EotlCartSe;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 void func_80105E0C_end_of_the_line(omObjData *obj) {
@@ -217,7 +227,38 @@ void func_8010AC34_end_of_the_line(EndOfTheLineSeArgs *args) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AC80_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AF28_end_of_the_line);
+void func_8010AF28_end_of_the_line(omObjData *obj) {
+    EotlCartSe *cart;
+    s32 i;
+
+    switch (D_8010C754_end_of_the_line) {
+        case 0:
+            WipeCreateIn(0xFF, 0x10);
+            D_8010C754_end_of_the_line = 1;
+            break;
+        case 1:
+            if (WipeStatGet() != 0) {
+                break;
+            }
+            obj->work[1] = 1;
+            if (obj->work[0] == 1) {
+                omDelObj(obj);
+                D_8010C730_end_of_the_line = 0;
+                func_800E6F0C_minigame(1);
+            }
+            for (i = 0; i < 2; i++) {
+                cart = D_8010C73C_end_of_the_line[i]->data;
+                if (cart->se == -1) {
+                    cart->se = HuAudFXPlay(D_8010C626_end_of_the_line[i][0]);
+                    cart->vol = 0x48;
+                    func_8004AAD0_main(cart->se, 0x48);
+                    HuAudFXPitchSet(cart->se, 0x258);
+                    func_80007D2C_main(cart->se, 0x16);
+                }
+            }
+            break;
+    }
+}
 
 typedef struct EotlLeader {
     /* 0x00 */ char pad0[4];
