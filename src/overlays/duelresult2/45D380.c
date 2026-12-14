@@ -461,7 +461,32 @@ void func_80107FEC_duelresult2(void) {
     func_800E4E64_name_81(D_80108DC0_duelresult2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_8010809C_duelresult2);
+void func_8010809C_duelresult2(void) {
+    s32 i;
+    s32 j;
+
+    HuSprAttrSet(D_80108DC4_duelresult2->group, 0, 0x8000);
+    HuSprAttrSet(D_80108DC8_duelresult2->group, 0, 0x8000);
+    HuSprAttrSet(D_80108DC8_duelresult2->group, 1, 0x8000);
+    HuSprAttrSet(D_80108DCC_duelresult2->group, 0, 0x8000);
+    for (j = 0; j < 2; j++) {
+        for (i = 0; i < 10; i++) {
+            HuSprAttrSet(D_80108DD0_duelresult2[j]->group, i, 0x8000);
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        HuSprAttrSet(D_80108DD8_duelresult2->group, i, 0x8000);
+    }
+    for (i = 0; i < 10; i++) {
+        HuSprAttrSet(D_80108DDC_duelresult2->group, i, 0x8000);
+    }
+    for (i = 0; i < 64; i++) {
+        HuSprAttrSet(D_80108DE0_duelresult2->group, i, 0x8000);
+    }
+    HuSprAttrSet(D_80108DE4_duelresult2->group, 0, 0x8000);
+    func_800D8F0C_name_81(D_80108DC0_duelresult2->obj);
+    func_8005FE90_main(D_80108DC0_duelresult2->amount);
+}
 
 extern s32 D_80108C34_duelresult2;
 extern s32 D_80108C38_duelresult2;
