@@ -17,7 +17,7 @@ typedef struct UnkOmData {
 
 extern UnkOmData D_80109338_mgresultduel;
 extern s8 D_80108E78_mgresultduel;
-void func_80106278_mgresultduel(void);
+void func_80106278_mgresultduel(omObjData *obj);
 extern void (*D_8010933C_mgresultduel)(void);
 void func_80108318_mgresultduel(void);
 extern void (*D_80109320_mgresultduel)(void);
@@ -293,13 +293,42 @@ void func_80106080_mgresultduel(void) {
 void func_80106270_mgresultduel(omObjData *arg0) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106278_mgresultduel);
+void func_801074DC_mgresultduel(s8);
+void func_80107C74_mgresultduel(s32, s8);
+
+void func_80106278_mgresultduel(omObjData *obj) {
+    s8 i;
+    f32 sc;
+
+    sc = 0.9f;
+    Hu3DModelScaleSet(obj->model[1], sc, sc, sc);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 30, 2);
+    func_80106850_mgresultduel(obj, HmfModelData[obj->motion[1]].unk02);
+    HuAudFXPlay(0x20F);
+    for (i = 0; i < 4; i++) {
+        Hu3DModelScaleSet(obj->model[1], 0.9f, 0.9f - sindf(i * 22.5f) * 0.24f, 0.9f);
+        HuPrcVSleep();
+    }
+    HuPrcSleep(2);
+    for (i = 0; i < 4; i++) {
+        Hu3DModelScaleSet(obj->model[1], 0.9f, 0.9f - cosdf(i * 22.5f) * 0.24f, 0.9f);
+        HuPrcVSleep();
+    }
+    Hu3DModelScaleSet(obj->model[1], 0.9f, 0.9f, 0.9f);
+    HuAudFXPlay(0x20D);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[3]].unk02, 0, 30, 2);
+    func_80106850_mgresultduel(obj, HmfModelData[obj->motion[3]].unk02);
+    func_8001C92C_main(obj->model[1], 2.0f);
+    func_801074DC_mgresultduel(D_80109318_mgresultduel);
+    func_80107C74_mgresultduel(D_80109314_mgresultduel, D_80109318_mgresultduel);
+    D_8010933C_mgresultduel = (void (*)(void))func_80106270_mgresultduel;
+}
 
 void func_80106544_mgresultduel(omObjData *arg0) {
 }
 
 void func_8010654C_mgresultduel(void) {
-    D_8010933C_mgresultduel = func_80106278_mgresultduel;
+    D_8010933C_mgresultduel = (void (*)(void))func_80106278_mgresultduel;
 }
 
 void func_80106560_mgresultduel(void) {
