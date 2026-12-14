@@ -104,6 +104,8 @@ void func_8010BBF4_msetup(s16);
 
 extern s16 D_8011AA4A_msetup;
 
+void func_8010B9B8_msetup(s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801059A0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105C4C_msetup);
@@ -287,7 +289,38 @@ s16 func_80107964_msetup(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107A58_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80107B8C_msetup);
+s16 func_80107B8C_msetup(s16 index) {
+    s32 i;
+
+    for (i = 0; i < D_8011A880_msetup; i++) {
+        D_8011A9F2_msetup[i].unk0 = 12;
+    }
+    D_8011A990_msetup = 2;
+    HuPrcVSleep();
+    func_8010B9B8_msetup(0x4000, 0x4000);
+    D_8011A882_msetup = 8;
+    do {
+        HuPrcVSleep();
+    } while (D_8011A882_msetup != 0);
+    if (D_8011A886_msetup < 0) {
+        func_8010F2F4_msetup(D_80119420_msetup, 0xFF);
+    } else {
+        func_8010F2F4_msetup(D_80119420_msetup, 1);
+    }
+    D_8011A990_msetup = 1;
+    HuPrcVSleep();
+    func_8010B9B8_msetup(0x4000, 0x4000);
+    for (i = 0; i < D_8011A880_msetup; i++) {
+        D_8011A9F2_msetup[i].unk0 = 11;
+    }
+    HuPrcVSleep();
+    if (D_8011A886_msetup < 0) {
+        index--;
+    } else {
+        index++;
+    }
+    return index;
+}
 
 s16 func_80107CF4_msetup(s32 cursor) {
     D_8011A882_msetup = 5;
