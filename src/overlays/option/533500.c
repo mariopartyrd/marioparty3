@@ -2450,7 +2450,11 @@ void func_8010E7FC_option(s32 x0, s32 y0, s32 x1, s32 y1, s32 n) {
         HuPrcVSleep();
         t = (f32)i / (f32)n;
         func_80112028_option(1, (s32)(dx * t + x0), (s32)(dy * t + y0));
-    } while (i != n && (i++, TRUE));
+        if (i == n) {
+            break;
+        }
+        i++;
+    } while (TRUE);
 }
 
 typedef struct SoundTestEntry {
