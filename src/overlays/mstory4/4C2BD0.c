@@ -168,6 +168,25 @@ void func_8011196C_mstory4(s32);
 extern s32 D_80111B88_mstory4;
 extern s32 D_80111B8C_mstory4;
 
+typedef struct MStory4Particle {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 life;
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ char unk24[0xC];
+} MStory4Particle; // sizeof 0x30
+typedef struct MStory4ParticleWork {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 frame;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ f32 fade;
+    /* 0x0C */ f32 fadeTime;
+    /* 0x10 */ char unk10[0x48];
+    /* 0x58 */ MStory4Particle *particles;
+} MStory4ParticleWork;
+extern u8 D_80111BFC_mstory4[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -1207,7 +1226,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110888_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801108FC_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801109EC_mstory4);
+void func_801109EC_mstory4(s16 model) {
+    s16 count = HmfModelData[model].hmf->unk1A;
+    MStory4ParticleWork *work = (MStory4ParticleWork *)HmfModelData[model].unkBC;
+    MStory4Particle *p = work->particles;
+    s16 i;
+
+    for (i = 0; i < count; i++, p++) {
+        if (p->life > 0.0f) {
+            p->pos.x = p->pos.x * 0.04f + p->vel.x + p->pos.x;
+            p->pos.y += p->vel.y;
+            p->pos.z = p->pos.z * 0.04f + p->vel.z + p->pos.z;
+            p->life -= work->fade / work->fadeTime;
+            if (p->life <= 0.0f) {
+                p->life = 0.0f;
+            }
+            p->scale = (D_80111BFC_mstory4[(work->frame + i) & 3] * 0.15f + 1.0f) * p->life;
+        }
+    }
+    work->frame++;
+}
 
 s16 func_80110B4C_mstory4(s32 arg0, s32 arg1) {
     s16 temp_v0;
