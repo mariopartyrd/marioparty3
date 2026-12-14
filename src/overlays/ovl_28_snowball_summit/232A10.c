@@ -35,7 +35,9 @@ void func_8010C4F4_snowball_summit();
 typedef struct SnowballSummitSlot9C {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
-    /* 0x08 */ char unk_08[0x28];
+    /* 0x08 */ char unk_08[0x10];
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ char unk_1C[0x14];
     /* 0x30 */ Vec pos;
     /* 0x3C */ char unk_3C[0x3C];
     /* 0x78 */ omObjData *obj;
@@ -227,6 +229,12 @@ typedef struct SsSlot1CView {
 void func_8010742C_snowball_summit(omObjData *);
 
 void func_8000CD74_main(s16, f32, f32, f32);
+
+typedef struct SnowballTurn {
+    /* 0x00 */ f32 unk00;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 angle;
+} SnowballTurn;
 
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
@@ -526,7 +534,33 @@ s32 func_80107988_snowball_summit(f32 from, f32 to, f32 range) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107A18_snowball_summit);
+void func_80107A18_snowball_summit(omObjData *obj, SnowballTurn turn, f32 step) {
+    SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+    s32 dir = func_80107988_snowball_summit(obj->rot.y, turn.angle, step);
+    f32 angle;
+
+    switch (slot->unk_04) {
+        case 0:
+        case 1:
+        case 3:
+        case 4:
+            if (dir != 0) {
+                if (step * dir + obj->rot.y >= 360.0f) {
+                    angle = step * dir + obj->rot.y - 360.0f;
+                } else {
+                    angle = obj->rot.y + step * dir;
+                    if (angle < 0.0f) {
+                        angle += 360.0f;
+                    }
+                }
+                obj->rot.y = angle;
+            } else {
+                obj->rot.y = turn.angle;
+            }
+            break;
+    }
+    slot->unk18 = obj->rot.y;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107B58_snowball_summit);
 
