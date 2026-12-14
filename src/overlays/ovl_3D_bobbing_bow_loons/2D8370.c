@@ -133,6 +133,18 @@ extern s32 D_800EBE24_minigame;
 extern u8 D_80109720_bobbing_bow_loons[];
 extern s16 D_80109B06_bobbing_bow_loons;
 
+typedef struct BblBalloons {
+    /* 0x00 */ u32 flags[5];
+    /* 0x14 */ f32 x[5];
+    /* 0x28 */ f32 y[5];
+    /* 0x3C */ f32 z[5];
+} BblBalloons;
+typedef struct BblBalloonFx {
+    /* 0x00 */ f32 x[5];
+    /* 0x14 */ f32 y[5];
+    /* 0x28 */ f32 z[5];
+} BblBalloonFx;
+
 void func_801059A0_bobbing_bow_loons(void) {
     omInitObjMan(30, 10);
     Hu3DAnimInit(16);
@@ -500,7 +512,23 @@ void func_801090EC_bobbing_bow_loons(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801091FC_bobbing_bow_loons);
+void func_801091FC_bobbing_bow_loons(void) {
+    BblBalloonFx *fx = D_80109B60_bobbing_bow_loons->data;
+    BblBalloons *balloons = D_80109B2C_bobbing_bow_loons->data;
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        func_8001C258_main(D_80109B2C_bobbing_bow_loons->model[i], 4, 4);
+        func_8001C258_main(D_80109B34_bobbing_bow_loons->model[i], 4, 4);
+        func_8001C258_main(D_80109B38_bobbing_bow_loons->model[i], 4, 4);
+        fx->x[i] = balloons->x[i];
+        fx->y[i] = balloons->y[i] + 50.0f;
+        fx->z[i] = balloons->z[i] + 2.0f;
+        balloons->flags[i] &= ~1;
+        balloons->y[i] = -1000.0f;
+        func_8001C258_main(D_80109B60_bobbing_bow_loons->model[i], 4, 0);
+    }
+}
 
 void func_8010934C_bobbing_bow_loons(void) {
     BobbingBowLoonsCamWork *cam = D_80109B60_bobbing_bow_loons->data;
