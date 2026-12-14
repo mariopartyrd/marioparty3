@@ -14,6 +14,11 @@ extern void func_80106334_meschk(omObjData *data);
 extern void func_80106390_meschk(omObjData *data);
 extern void func_801063BC_meschk(void);
 
+s32 func_80016784_main(s32, s32);
+void func_80016FB4_main(s32, s32, s16);
+void func_80017320_main(s32);
+extern D_800CCF58_main_Struct *D_800CCF58_main;
+
 void func_801059A0_meschk() {
     omObjData *temp_v0;
 
@@ -71,7 +76,34 @@ void func_80106390_meschk(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/meschk/4F69F0", func_801063BC_meschk);
+void func_801063BC_meschk(void) {
+    u16 model;
+    s16 motion;
+    s32 anim;
+    s16 frame;
+
+    model = func_8000B108_main(0x700A0, 0x2A9);
+    motion = func_8000B108_main(0x70001, 8);
+    func_8001C5B4_main(model, motion);
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 100.0f);
+    anim = func_80016784_main((s16)model, 2);
+    frame = 0;
+    while (TRUE) {
+        HuPrcVSleep();
+        if (D_80106500_meschk != 0) {
+            break;
+        }
+        func_80016FB4_main((s16)model, anim, frame);
+        if (frame >= D_800CCF58_main[HmfModelData[motion].unk02].unk02) {
+            frame = 0;
+        }
+        frame += 2;
+    }
+    func_80017320_main(anim);
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_801069E0_meschk);
 
