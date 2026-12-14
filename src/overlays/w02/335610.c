@@ -1584,7 +1584,18 @@ void func_80108E1C_w02(void) {
     func_80115FEC_w02(D_8011D2B0_w02, D_8011D2B8_w02, D_8011CFA0_w02);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108E4C_w02);
+void func_80108E4C_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if ((player->rev & 0x80) && mbWalkNum != 0 && MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x67) {
+        func_80108E1C_w02();
+    } else if ((player->rev & 0x80) && MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x67) {
+        MBMoveBackMasuSet(-1, 0, 16);
+        MBMoveNextMasuSet(-1, 0, 14);
+    } else if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x67) {
+        MBMoveBackMasuSet(-1, 0, 14);
+    }
+}
 
 void func_80108F8C_w02(void) {
     GW_PLAYER *player = MBPlayerGet(-1);
