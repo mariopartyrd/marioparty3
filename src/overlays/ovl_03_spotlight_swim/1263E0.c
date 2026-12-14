@@ -337,7 +337,36 @@ void func_80109088_spotlight_swim(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109194_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010932C_spotlight_swim);
+typedef struct SpotlightWander {
+    /* 0x00 */ s8 level;
+    /* 0x01 */ u8 pad1;
+    /* 0x02 */ s8 timerX;
+    /* 0x03 */ s8 limitX;
+    /* 0x04 */ s8 stickX;
+    /* 0x05 */ s8 timerY;
+    /* 0x06 */ s8 limitY;
+    /* 0x07 */ s8 stickY;
+} SpotlightWander;
+extern SpotlightWander D_8010D308_spotlight_swim[];
+
+void func_8010932C_spotlight_swim(omObjData *obj) {
+    SpotlightWander *w = &D_8010D308_spotlight_swim[obj->work[1]];
+
+    if (++w->timerX >= w->limitX) {
+        w->timerX = 0;
+        w->limitX = func_80105C8C_spotlight_swim(20) + 20;
+        w->stickX = func_80105C8C_spotlight_swim(2) == 0 ? -10 : 10;
+        w->stickX = func_80105C8C_spotlight_swim(w->level + 4) != 0 ? w->stickX : 0;
+    }
+    if (++w->timerY >= w->limitY) {
+        w->timerY = 0;
+        w->limitY = func_80105C8C_spotlight_swim(20) + 20;
+        w->stickY = func_80105C8C_spotlight_swim(2) == 0 ? -10 : 10;
+        w->stickY = func_80105C8C_spotlight_swim(w->level + 4) != 0 ? w->stickY : 0;
+    }
+    D_800CBB6E_main[obj->work[3]] = w->stickX;
+    D_800D20A1_main[obj->work[3]] = w->stickY;
+}
 
 void func_80109468_spotlight_swim(omObjData *obj, f32 x, f32 y) {
     if (x + 3.0f < obj->trans.x) {
