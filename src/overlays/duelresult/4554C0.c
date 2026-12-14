@@ -495,7 +495,21 @@ void func_8010709C_duelresult(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010753C_duelresult);
+void func_8010753C_duelresult(omObjData *obj) {
+    f32 s;
+    s32 i;
+    DuelResultSprSlot *slot;
+
+    s = sinf(obj->rot.x * 0.017453292519943295) * 0.3f + 1.0;
+    for (i = 0; i < obj->work[1]; i++) {
+        slot = D_8010D900_duelresult;
+        HuSprScaleSet(slot[obj->work[0]].group, i, s, s);
+    }
+    obj->rot.x += 30.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 extern s32 D_8010D910_duelresult;
 void MBDCamera3Dto2D(Vec *, Vec2f *);
