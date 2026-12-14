@@ -288,6 +288,12 @@ extern s16 D_8011C9F0_mstory2;
 extern s16 D_8011C9F6_mstory2;
 extern s16 D_8011C9F8_mstory2;
 
+extern StoryObjState D_8011C6D0_mstory2;
+extern Vec D_8011C728_mstory2;
+extern Vec D_8011BE98_mstory2;
+void func_800138EC_main(s32, s32, s32);
+void func_8010C508_mstory2(void);
+
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
 }
@@ -887,7 +893,28 @@ void func_8010C348_mstory2(omObjData *arg0) {
     D_8011C6C0_mstory2 = func_8010889C_mstory2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8010C398_mstory2);
+void func_8010C398_mstory2(void) {
+    omObjData *obj = omAddObj(20, 20, 20, -1, NULL);
+
+    D_8011C6D0_mstory2.obj = obj;
+    D_8011C6D0_mstory2.unk_08 = 0;
+    D_8011C6D0_mstory2.func = (void (*)(omObjData *))func_8010889C_mstory2;
+    obj->model[1] = func_8000B108_main(0x1D0003, 0x20299);
+    obj->model[2] = func_8000CED8_main(0xB0004, 0x6A9);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C814_main(obj->model[1], 2, 2);
+    D_8011C728_mstory2 = D_8011BE98_mstory2;
+    Hu3DModelPosSet(obj->model[1], D_8011C728_mstory2.x, D_8011C728_mstory2.y, D_8011C728_mstory2.z);
+    func_8000CD00_main(obj->model[2], 4.0f, 20.0f, 4.0f);
+    func_8000D018_main(obj->model[2], 60.0f);
+    func_800138EC_main(obj->model[2], 1, 0);
+    func_8001C258_main(obj->model[2], 4, 4);
+    omPrcSetDestructor(NULL, func_8010C508_mstory2);
+    while (TRUE) {
+        D_8011C6D0_mstory2.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010C508_mstory2(void) {
 }
