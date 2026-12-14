@@ -38,6 +38,12 @@ extern u16 D_8010C1C0_swing_n_swipe[];
 extern u16 D_8010C1CC_swing_n_swipe[];
 extern s16 D_8010C1D0_swing_n_swipe[];
 
+typedef struct SwingPost {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ s16 unk02;
+} SwingPost;
+extern SwingPost D_8010C170_swing_n_swipe[];
+
 void func_801059A0_swing_n_swipe(void) {
     func_801059BC_swing_n_swipe();
 }
@@ -203,6 +209,23 @@ s16 func_8010B8EC_swing_n_swipe(s32 id) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B920_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010BA40_swing_n_swipe);
+s32 func_8010BA40_swing_n_swipe(s16 index) {
+    omObjData *obj = D_8010C140_swing_n_swipe;
+    f32 x;
+    f32 z;
+    f32 dx;
+    f32 dz;
+
+    x = HmfModelData[D_8010C170_swing_n_swipe[index].model].pos.x + cosdf(HmfModelData[D_8010C170_swing_n_swipe[index].model].rot.y - 90.0f) * 50.0f;
+    z = HmfModelData[D_8010C170_swing_n_swipe[index].model].pos.z - sindf(HmfModelData[D_8010C170_swing_n_swipe[index].model].rot.y - 90.0f) * 50.0f;
+    dx = obj->trans.x;
+    dz = obj->trans.z;
+    dx -= x;
+    dz -= z;
+    if (HuSqrtf(dx * dx + dz * dz) < 150.0f) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010BB88_swing_n_swipe);
