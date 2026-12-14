@@ -37,7 +37,11 @@ typedef struct StardustUnk {
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ char unk_0C[0x18];
+    /* 0x0C */ char unk_0C[0xC];
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ char unk_22[2];
     /* 0x24 */ void *unk_24;
     /* 0x28 */ void *unk_28;
     /* 0x2C */ char unk_2C[4];
@@ -54,7 +58,7 @@ void func_8010C1F8_stardust_battle(s32, s32, s32, s32);
 
 void func_8010A5A4_stardust_battle(void *);
 
-void func_80111C2C_stardust_battle(f32, f32, f32);
+f32 func_80111C2C_stardust_battle(f32, f32, f32);
 
 extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
@@ -62,7 +66,7 @@ void func_801081FC_stardust_battle(void);
 
 extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
-void func_801082C4_stardust_battle(void);
+void func_801082C4_stardust_battle();
 
 void func_80108120_stardust_battle(void);
 
@@ -272,6 +276,15 @@ void func_8010F73C_stardust_battle(omObjData *obj);
 extern omObjData *D_80114B48_stardust_battle;
 extern RGBA D_80113CF4_stardust_battle;
 
+typedef struct StardustCatchWork {
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 height;
+    /* 0x3C */ f32 angle;
+} StardustCatchWork;
+s32 func_800E4A90_minigame(omObjData *);
+s32 func_800E5798_minigame(omObjData *, u16);
+f32 func_80111B28_stardust_battle(f32 a, f32 b);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -453,7 +466,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801081FC_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801082C4_stardust_battle);
+void func_801082C4_stardust_battle(omObjData *obj) {
+    StardustUnk *unk = func_80111FEC_stardust_battle(D_800EC598_minigame[0]);
+    StardustCatchWork *work = obj->data;
+
+    if (unk->unk_04 != -1 && work->height == 1000.0f && !(func_800E4A90_minigame(obj) & 0x8C00)) {
+        if (unk->unk_04 == 13) {
+            if (func_80111B28_stardust_battle(0.0f, work->angle) < 5.0f) {
+                work->angle = 0.0f;
+            } else {
+                work->angle = func_80111C2C_stardust_battle(0.0f, work->angle, 5.0f);
+                return;
+            }
+        }
+        HmfModelData[obj->model[0]].unk06 = 0xFF;
+        func_800E5798_minigame(obj, unk->unk_04);
+        func_80045F1C_main((unk->unk_04 == 13) ? unk->unk18 : unk->unk1C, -1, unk->unk20);
+        unk->unk_04 = -1;
+    }
+}
 
 void func_80108404_stardust_battle(void) {
     D_800EB744_minigame = 1.47f;
