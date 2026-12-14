@@ -38,8 +38,8 @@ extern f32 D_8010B9D0_swinging_with_sharks;
 extern s16 D_8010B9E0_swinging_with_sharks;
 void func_801076DC_swinging_with_sharks(omObjData *);
 
-extern u16 D_8010B480_swinging_with_sharks;
-extern u16 D_8010BB50_swinging_with_sharks;
+extern s16 D_8010B480_swinging_with_sharks;
+extern s16 D_8010BB50_swinging_with_sharks;
 extern Vec D_8010BB54_swinging_with_sharks;
 extern Vec D_8010BB60_swinging_with_sharks;
 extern Vec D_8010BB6C_swinging_with_sharks;
@@ -133,7 +133,21 @@ void func_801088F0_swinging_with_sharks(f32 x, f32 y, f32 z, f32 rx, f32 ry, f32
     D_8010B480_swinging_with_sharks = time;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801089A4_swinging_with_sharks);
+void func_801089A4_swinging_with_sharks(void) {
+    f32 t;
+
+    if (D_8010B480_swinging_with_sharks != 0) {
+        D_8010B480_swinging_with_sharks--;
+        t = sindf((1.0f - (f32)D_8010B480_swinging_with_sharks / D_8010BB50_swinging_with_sharks) * 90.0f);
+        CRot.x = (-D_8010BB84_swinging_with_sharks.x + D_8010BB54_swinging_with_sharks.x) * t + D_8010BB84_swinging_with_sharks.x;
+        CRot.y = (-D_8010BB84_swinging_with_sharks.y + D_8010BB54_swinging_with_sharks.y) * t + D_8010BB84_swinging_with_sharks.y;
+        CRot.z = (-D_8010BB84_swinging_with_sharks.z + D_8010BB54_swinging_with_sharks.z) * t + D_8010BB84_swinging_with_sharks.z;
+        Center.x = (-D_8010BB6C_swinging_with_sharks.x + D_8010BB60_swinging_with_sharks.x) * t + D_8010BB6C_swinging_with_sharks.x;
+        Center.y = (-D_8010BB6C_swinging_with_sharks.y + D_8010BB60_swinging_with_sharks.y) * t + D_8010BB6C_swinging_with_sharks.y;
+        Center.z = (-D_8010BB6C_swinging_with_sharks.z + D_8010BB60_swinging_with_sharks.z) * t + D_8010BB6C_swinging_with_sharks.z;
+        CZoom = (-D_8010BBA0_swinging_with_sharks + D_8010BBA4_swinging_with_sharks) * t + D_8010BBA0_swinging_with_sharks;
+    }
+}
 
 void func_80108B24_swinging_with_sharks(void) {
     func_8001C954_main(D_8010B8E0_swinging_with_sharks);
