@@ -101,7 +101,33 @@ void func_80108560_mgresultdealer(u8 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80108570_mgresultdealer);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80108AEC_mgresultdealer);
+extern s32 D_80109948_mgresultdealer;
+extern u16 D_8010A210_mgresultdealer[];
+extern s16 D_8010A258_mgresultdealer;
+extern s16 D_8010A264_mgresultdealer;
+void func_8000BD94_main(u16, s32, s32);
+void func_8000BDDC_main(u16, s32);
+void func_80108BD4_mgresultdealer(void);
+
+void func_80108AEC_mgresultdealer(void) {
+    if (D_80109940_mgresultdealer != 0) {
+        if (++D_80109948_mgresultdealer >= 15) {
+            D_80109948_mgresultdealer = 0;
+            if (D_8010A264_mgresultdealer * D_8010A258_mgresultdealer == 0) {
+                D_80109940_mgresultdealer = 0;
+                D_80109941_mgresultdealer = 1;
+                D_80109948_mgresultdealer = 0;
+                D_8010A244_mgresultdealer = 0;
+                D_8010A260_mgresultdealer = func_80109710_mgresultdealer;
+            } else {
+                func_8000BD94_main(D_8010A210_mgresultdealer[0], 0, 0);
+                func_8000BDDC_main(D_8010A210_mgresultdealer[0], 1);
+                func_8000BB54_main(D_8010A210_mgresultdealer[0]);
+                D_8010A260_mgresultdealer = func_80108BD4_mgresultdealer;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80108BD4_mgresultdealer);
 
