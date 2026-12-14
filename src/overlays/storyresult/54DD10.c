@@ -440,7 +440,24 @@ s16 func_801070D8_storyresult(void) {
     return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80107140_storyresult);
+void func_80107140_storyresult(void) {
+    s16 c;
+    s32 i;
+
+    c = GwStory.unk1;
+    GwStory.unk58[c] = GwStory.unkF;
+    for (i = 0; i < 12; i++) {
+        GwStory.unk10[c][i] = GwStory.unk3[i];
+    }
+    GwStory.unk5E[c] = GwStory.unk2;
+    _ClearFlag(0x28);
+    if (_CheckFlag(0x20) != 0) {
+        _SetFlag(0x29);
+    } else {
+        _ClearFlag(0x29);
+    }
+    func_80050614_main(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80107204_storyresult);
 
