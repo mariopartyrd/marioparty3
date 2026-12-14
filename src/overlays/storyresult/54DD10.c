@@ -512,7 +512,65 @@ void func_80106780_storyresult(StoryResultCamKey *keys, f32 speed, void (*cb)(s1
     D_800CB99C_main = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106C84_storyresult);
+typedef struct StoryMgSetup {
+    /* 0x00 */ u8 order[4];
+    /* 0x04 */ s8 slot[4];
+    /* 0x08 */ u8 team[4];
+    /* 0x0C */ u8 flag[4];
+    /* 0x10 */ u8 unk10;
+    /* 0x11 */ u8 unk11;
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 unk13;
+    /* 0x14 */ u8 humans;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ u8 unk16;
+} StoryMgSetup;
+
+extern StoryMgSetup D_8010ABE8_storyresult;
+extern u16 D_8010ABE0_storyresult;
+
+void func_80106C84_storyresult(void) {
+    s16 i;
+    s16 n;
+    s16 c;
+    s16 j;
+
+    for (i = 0; i < 4; i++) {
+        D_8010ABE8_storyresult.order[i] = 0xFF;
+        D_8010ABE8_storyresult.slot[i] = i;
+        D_8010ABE8_storyresult.team[i] = 0xFF;
+        D_8010ABE8_storyresult.flag[i] = 0;
+    }
+    for (i = 0, n = 0; i < 4; i++) {
+        if (CheckControllerRead(i) != 0) {
+            D_8010ABE8_storyresult.order[n] = i;
+            n++;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (D_8010ABE8_storyresult.order[i] == 0xFF) {
+            for (c = 0; c < 4; c++) {
+                for (j = 0; j < 4; j++) {
+                    if (D_8010ABE8_storyresult.order[j] == c) {
+                        break;
+                    }
+                }
+                if (j == 4) {
+                    break;
+                }
+            }
+            D_8010ABE8_storyresult.order[i] = c;
+        }
+    }
+    D_8010ABE8_storyresult.unk12 = 0;
+    D_8010ABE8_storyresult.unk16 = 0;
+    D_8010ABE8_storyresult.unk13 = 0;
+    D_8010ABE8_storyresult.humans = n;
+    D_8010ABE8_storyresult.unk10 = 0;
+    D_8010ABE8_storyresult.unk11 = 4;
+    D_8010ABE8_storyresult.unk15 = 0;
+    D_8010ABE0_storyresult = D_8010ABE8_storyresult.order[0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106E48_storyresult);
 
