@@ -186,6 +186,14 @@ typedef struct FileselColorPair {
 } FileselColorPair;
 extern FileselColorPair D_801129A4_filesel[];
 
+extern s32 D_80114500_filesel;
+extern f32 D_801144F8_filesel;
+extern f32 D_801144FC_filesel;
+extern f32 D_801128A0_filesel;
+extern Vec D_801144D4_filesel;
+extern Vec D_801144E0_filesel;
+extern Vec D_801144EC_filesel;
+
 void func_80105BF0_filesel(void) {
     func_80105C1C_filesel();
     func_801061D4_filesel();
@@ -1238,7 +1246,25 @@ void func_8010E1B4_filesel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010E250_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010E740_filesel);
+void func_8010E740_filesel(s32 arg0) {
+    D_80114500_filesel = arg0;
+    CRot.x = 0.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 200.0f;
+    Center.z = 0.0f;
+    CZoom = 3000.0f;
+    D_801144F8_filesel = 80.0f;
+    D_801144FC_filesel = 8000.0f;
+    D_801128A0_filesel = 20.0f;
+    HuVecCopyXYZ(&D_801144D4_filesel, 10.0f, 0.0f, 0.0f);
+    HuVecCopyXYZ(&D_801144E0_filesel, 0.0f, 0.0f, 0.0f);
+    HuVecCopyXYZ(&D_801144EC_filesel, 0.0f, 1.0f, 0.0f);
+    Hu3DCamSetPerspective(0, D_801128A0_filesel, D_801144F8_filesel, D_801144FC_filesel);
+    Hu3DCamSetPositionOrientation(0, &D_801144D4_filesel, &D_801144E0_filesel, &D_801144EC_filesel);
+    Hu3DCamUpdateMtx(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010E864_filesel);
 
