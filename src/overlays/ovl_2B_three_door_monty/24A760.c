@@ -204,7 +204,41 @@ void func_80106390_three_door_monty(omObjData *obj, s16 motion, s16 attr, s16 fl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010642C_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010658C_three_door_monty);
+void func_8010658C_three_door_monty(omObjData *obj, f32 *x, f32 *z, f32 dist) {
+    f32 angle = obj->rot.y;
+    s16 quadrant = 0;
+
+    if (angle >= 90.0f) {
+        quadrant = 1;
+    }
+    if (angle >= 180.0f) {
+        quadrant++;
+    }
+    if (angle >= 270.0f) {
+        quadrant++;
+    }
+    switch (quadrant) {
+        case 0:
+            *x = angle * dist;
+            *z = (90.0f - angle) * dist;
+            break;
+        case 1:
+            angle -= 90.0f;
+            *x = (90.0f - angle) * dist;
+            *z = -(angle * dist);
+            break;
+        case 2:
+            angle -= 180.0f;
+            *x = -(angle * dist);
+            *z = -(90.0f - angle) * dist;
+            break;
+        case 3:
+            angle -= 270.0f;
+            *x = -(90.0f - angle) * dist;
+            *z = angle * dist;
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801066F4_three_door_monty);
 
