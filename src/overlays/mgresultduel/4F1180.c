@@ -59,7 +59,7 @@ void func_80106CA0_mgresultduel();
 void func_80107244_mgresultduel();
 void func_80106B70_mgresultduel();
 void func_80107178_mgresultduel();
-void func_80107654_mgresultduel(void);
+void func_80107654_mgresultduel();
 void func_8001C624_main(s16, s16, s16, s16, s16);
 extern s32 D_800A178C_main[][6];
 extern s8 D_80109310_mgresultduel;
@@ -209,7 +209,23 @@ void func_80107618_mgresultduel(void) {
     D_80109330_mgresultduel = func_80107244_mgresultduel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F1180", func_80107654_mgresultduel);
+void func_80107654_mgresultduel(omObjData *obj) {
+    s16 i;
+    f32 cur;
+    f32 end;
+
+    i = obj->model[1];
+    cur = HmfModelData[i].unk40;
+    end = D_800CCF58_main[HmfModelData[i].unk02].unk02;
+    while (end <= cur) {
+        HuPrcVSleep();
+    }
+    HuPrcSleep(10);
+    func_80108304_mgresultduel();
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F1180", func_80107710_mgresultduel);
 
