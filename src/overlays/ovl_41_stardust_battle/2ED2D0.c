@@ -165,7 +165,7 @@ typedef struct StardustWorkG {
 s16 func_8002C834_main(HmfData *, char *);
 void func_8010A690_stardust_battle(omObjData *);
 
-void func_80108EC4_stardust_battle(s16, s32, f32, s32, s32, s32);
+void func_80108EC4_stardust_battle(s16, f32, f32, s32, s32, s32);
 extern u8 D_800D6A90_main;
 
 s32 func_8010C508_stardust_battle(void);
@@ -228,6 +228,19 @@ typedef struct StardustWorkFly {
     /* 0x34 */ Vec target;
     /* 0x40 */ Vec start;
 } StardustWorkFly;
+
+typedef struct StardustScroll {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 tex0;
+    /* 0x04 */ s16 tex1;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ f32 u0;
+    /* 0x0C */ f32 v0;
+    /* 0x10 */ f32 u1;
+    /* 0x14 */ f32 v1;
+    /* 0x18 */ char unk18[0x18];
+    /* 0x30 */ void (*func)(omObjData *);
+} StardustScroll;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
@@ -469,7 +482,25 @@ void func_80108B34_stardust_battle(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108C14_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108D84_stardust_battle);
+void func_80108D84_stardust_battle(omObjData *obj) {
+    StardustScroll *work = (StardustScroll *)func_80111FEC_stardust_battle(obj);
+
+    if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+        work->v0 += 2.0f;
+        if (work->v0 >= 64.0f) {
+            work->v0 -= 128.0f;
+        }
+        work->u1 -= 0.25f;
+        if (work->u1 <= -32.0f) {
+            work->u1 += 64.0f;
+        }
+    }
+    func_80108EC4_stardust_battle(obj->model[2], work->u0, work->v0, 0x40, 0x40, work->tex0);
+    func_80108EC4_stardust_battle(obj->model[2], work->u1, work->v1, 0x20, 0x20, work->tex1);
+    if (work->func != NULL) {
+        work->func(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108EC4_stardust_battle);
 
@@ -563,7 +594,7 @@ void func_8010A690_stardust_battle(omObjData *obj) {
             *scroll -= 128.0f;
         }
     }
-    func_80108EC4_stardust_battle(obj->model[0], *(s32 *)&work->unk_0C[0xC], *(f32 *)&work->unk_0C[0x10], 0x40, 0x40, *(s16 *)work->unk_2C);
+    func_80108EC4_stardust_battle(obj->model[0], *(f32 *)&work->unk_0C[0xC], *(f32 *)&work->unk_0C[0x10], 0x40, 0x40, *(s16 *)work->unk_2C);
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010A74C_stardust_battle);
