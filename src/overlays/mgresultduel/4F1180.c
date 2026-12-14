@@ -22,8 +22,8 @@ void func_80106544_mgresultduel(omObjData *);
 void func_80106270_mgresultduel(omObjData *);
 extern void (*D_80109344_mgresultduel)();
 extern void (*D_80109330_mgresultduel)();
-void func_80106D0C_mgresultduel();
-void func_801072A8_mgresultduel();
+void func_80106D0C_mgresultduel(omObjData *obj);
+void func_801072A8_mgresultduel(omObjData *obj);
 typedef struct UnkBufferHeader {
     /* 0x00 */ char unk_00[0xC];
     /* 0x0C */ void *unk_0C;
@@ -125,7 +125,37 @@ void func_80106CA0_mgresultduel(omObjData *obj) {
 void func_80106D04_mgresultduel(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F1180", func_80106D0C_mgresultduel);
+extern s8 D_80109318_mgresultduel;
+void func_80108E04_mgresultduel(void);
+void func_80107618_mgresultduel(void);
+
+void func_80106D0C_mgresultduel(omObjData *obj) {
+    f32 x;
+    f32 r;
+
+    Hu3DModelRotSet(obj->model[1], 0.0f, 90.0f, 0.0f);
+    func_8001C5B4_main(obj->model[1], obj->motion[1]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    for (x = 0.0f; x < 240.0f; x += 16.0f) {
+        Hu3DModelPosSet(obj->model[1], x + -460.0f, 0.0f, 2300.0f);
+        Hu3DModelPosSet(obj->model[2], x + -460.0f, -5.0f, 2300.0f);
+        HuPrcVSleep();
+    }
+    Hu3DModelPosSet(obj->model[1], r = -220.0f, 0.0f, 2300.0f);
+    Hu3DModelPosSet(obj->model[2], r, -5.0f, 2300.0f);
+    for (r = 90.0f; r >= 0.0f; r -= 8.0f) {
+        Hu3DModelRotSet(obj->model[1], 0.0f, r, 0.0f);
+        HuPrcVSleep();
+    }
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 30, 2);
+    D_80109344_mgresultduel = func_80106B68_mgresultduel;
+    if (D_80109318_mgresultduel != 2) {
+        func_80108E04_mgresultduel();
+    } else {
+        func_80107618_mgresultduel();
+    }
+}
 
 extern s32 D_800A178C_main[][6];
 extern s8 D_80109311_mgresultduel;
