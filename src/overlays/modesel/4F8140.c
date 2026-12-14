@@ -139,7 +139,7 @@ typedef struct ModeselObjC {
 
 extern ModeselObjC D_80110CF8_modesel[];
 
-void func_8010B790_modesel(s32, s32, s32, s32, f32);
+void func_8010B790_modesel(s32, f32, f32, f32, f32);
 void func_8010B824_modesel(s32);
 
 void func_80107CEC_modesel(void);
@@ -189,6 +189,10 @@ extern Vec D_80110CBC_modesel;
 void func_8010A84C_modesel(omObjData *);
 
 void func_80019C00_main(s32);
+
+void func_8010A068_modesel(omObjData *);
+void func_8010B804_modesel(s32, s32);
+extern Vec D_8010F2CC_modesel[];
 
 void func_80105C50_modesel(void) {
     func_80105C7C_modesel();
@@ -818,7 +822,31 @@ void func_8010A020_modesel(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010A068_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010A1C4_modesel);
+void func_8010A1C4_modesel(omObjData *obj) {
+    s32 id = obj->work[0];
+    s32 timer = obj->work[1];
+    Vec pos;
+    f32 y;
+
+    pos.x = D_8010F2CC_modesel[id - 7].x;
+    pos.y = D_8010F2CC_modesel[id - 7].y;
+    pos.z = D_8010F2CC_modesel[id - 7].z;
+    func_8010653C_modesel(id, 0.0f, 0.0f, 0.0f);
+    y = pos.y + 20.0f - 12.0f;
+    if (y < 0.0f) {
+        y = 0.0f;
+    }
+    func_8010B790_modesel(id, pos.x, pos.y, pos.z, y);
+    func_8010B804_modesel(id, 0);
+    func_8010B824_modesel(id);
+    timer++;
+    if (timer >= 21) {
+        HuAudFXPlay(0x2E2);
+        obj->func = func_8010A068_modesel;
+        obj->work[1] = 0;
+    }
+    obj->work[1] = timer;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010A2E8_modesel);
 
@@ -913,7 +941,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010AF90_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010B6B0_modesel);
 
-void func_8010B75C_modesel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
+void func_8010B75C_modesel(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     func_8010B790_modesel(arg0, arg1, arg2, arg3, arg4);
     func_8010B824_modesel(arg0);
 }
