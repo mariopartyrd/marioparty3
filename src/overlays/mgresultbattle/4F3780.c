@@ -23,7 +23,7 @@ extern s32 D_80108908_mgresultbattle[];
 void func_80107610_mgresultbattle(void);
 extern void (*D_80108F94_mgresultbattle)(void);
 void func_801082C0_mgresultbattle(void);
-extern void (*D_80108F88_mgresultbattle)(void);
+extern void (*D_80108F88_mgresultbattle)();
 extern s8 D_801088D8_mgresultbattle;
 
 extern s32 D_801088E0_mgresultbattle[4];
@@ -42,6 +42,10 @@ typedef struct MrbPair8 {
 void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
 extern Vec D_801089D0_mgresultbattle[];
 extern MrbPair8 D_80108F50_mgresultbattle[];
+
+extern omObjData *D_80108F84_mgresultbattle;
+void func_8010829C_mgresultbattle(void);
+void func_801082A4_mgresultbattle(void);
 
 void func_801059A0_mgresultbattle(void) {
     s16 var_a0_2;
@@ -282,7 +286,33 @@ void func_801080A0_mgresultbattle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80108130_mgresultbattle);
+void func_80108130_mgresultbattle(void) {
+    omObjData *obj;
+    s16 file;
+    s32 i;
+    s32 j;
+
+    obj = omAddObj(0x14, 0, 0, -1, NULL);
+    D_80108F84_mgresultbattle = obj;
+    file = func_8000B838_main(0x1B0006);
+    for (j = 0; j < 4; j++) {
+        D_80108F30_mgresultbattle[j] = InitEspriteSlot(file, 0, 0);
+        func_8000BB94_main(D_80108F30_mgresultbattle[j]);
+    }
+    file = func_8000B838_main(0x1B0007);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            D_80108F38_mgresultbattle[i][j] = InitEspriteSlot(file, 0, 0);
+            func_8000BB94_main(D_80108F38_mgresultbattle[i][j]);
+        }
+    }
+    omPrcSetDestructor(NULL, func_801082A4_mgresultbattle);
+    D_80108F88_mgresultbattle = func_8010829C_mgresultbattle;
+    while (1) {
+        D_80108F88_mgresultbattle(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010829C_mgresultbattle(void) {
 }
