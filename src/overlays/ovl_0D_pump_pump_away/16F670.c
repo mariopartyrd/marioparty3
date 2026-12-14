@@ -101,12 +101,12 @@ extern s16 D_801116EE_pump_pump_away;
 
 typedef struct PumpPumpAwaySlot38 {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ omObjData *unk_04;
     /* 0x08 */ s32 unk_08;
     /* 0x0C */ s32 unk_0C;
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ s32 unk_14;
-    /* 0x18 */ char unk_18[0x4];
+    /* 0x18 */ s32 unk_18;
     /* 0x1C */ s32 unk_1C;
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ s32 unk_24;
@@ -119,7 +119,9 @@ extern PumpPumpAwaySlot38 D_80113438_pump_pump_away[4];
 
 typedef struct PumpPumpAwaySlot10 {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ char unk_04[0xC];
+    /* 0x04 */ s32 timer;
+    /* 0x08 */ s32 toggle;
+    /* 0x0C */ s32 player;
 } PumpPumpAwaySlot10; // sizeof 0x10
 
 extern PumpPumpAwaySlot10 D_80113570_pump_pump_away[2];
@@ -281,6 +283,8 @@ extern f32 D_801116E0_pump_pump_away;
 extern f32 D_801116E4_pump_pump_away;
 extern s32 D_801135E4_pump_pump_away;
 void func_80106A6C_pump_pump_away(omObjData *);
+
+void func_80034048_main(s16, s16);
 
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
@@ -511,7 +515,24 @@ void func_801078EC_pump_pump_away(omObjData *src) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80107964_pump_pump_away);
+void func_80107964_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot10 *slot = &D_80113570_pump_pump_away[obj->work[0]];
+    PumpPumpAwaySlot38 *player = &D_80113438_pump_pump_away[slot->player];
+
+    func_8001C6A8_main(obj->model[0], HmfModelData[player->unk_04->model[0]].unk40);
+    if (player->unk_18 != 0 && HmfModelData[obj->model[0]].unk40 <= 6.0f) {
+        if (slot->timer != 0) {
+            slot->timer--;
+            return;
+        }
+        slot->toggle ^= 1;
+        slot->timer = 1;
+        func_80034048_main(obj->work[1], slot->toggle);
+    } else {
+        slot->timer = 0;
+        func_80034048_main(obj->work[1], 0);
+    }
+}
 
 void func_80107A8C_pump_pump_away(omObjData *obj) {
     PumpPumpAwaySlot10 *slot = &D_80113570_pump_pump_away[obj->work[0]];
