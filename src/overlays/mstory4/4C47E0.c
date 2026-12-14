@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct Unk {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ char unk_02[2];
@@ -634,8 +635,6 @@ void func_80108288_mstory4(void) {
 
 void func_801086EC_mstory4(void) {
 }
-
-
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C47E0", D_80111C70_mstory4);
 
@@ -1366,8 +1365,27 @@ void func_8010AC84_mstory4(s32 index) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C47E0", func_8010ACF4_mstory4);
+void func_8010ACF4_mstory4(void) {
+    s32 i;
+    s32 se;
 
+    while (TRUE) {
+        for (i = 0; i < 5; i++) {
+            if (D_801121C0_mstory4[i].unkC == 1 && HmfModelData[D_801121C0_mstory4[i].obj->model[1]].unk40 == 0.0f) {
+                se = D_801121C0_mstory4[i].unk10;
+                switch (i) {
+                    case 0:
+                        D_801121C0_mstory4[i].unk14 = CharFXPlay(se, GwStory.unk1);
+                        break;
+                    case 2:
+                        D_801121C0_mstory4[i].unk14 = CharFXPlay(se, 6);
+                        break;
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C47E0", D_80111ECC_mstory4);
 
