@@ -102,6 +102,9 @@ typedef struct TdmDoorPos {
 } TdmDoorPos;
 extern TdmDoorPos D_8010CD40_three_door_monty[];
 
+extern volatile f32 D_8010D698_three_door_monty;
+void func_8010916C_three_door_monty(omObjData *);
+
 void func_801059A0_three_door_monty(void) {
     func_8010CBBC_three_door_monty();
 }
@@ -329,7 +332,27 @@ void func_801090C8_three_door_monty(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010916C_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80109594_three_door_monty);
+void func_80109594_three_door_monty(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x4C000E, 0x2A9);
+    D_8010D238_three_door_monty[0] = DataRead(0x4C0000);
+    D_8010D238_three_door_monty[1] = DataRead(0x4C0001);
+    D_8010D238_three_door_monty[2] = DataRead(0x4C0002);
+    D_8010EC3E_three_door_monty = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010D238_three_door_monty[0], 0, D_8010CEFC_three_door_monty);
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    func_8001C6A8_main(obj->model[0], 0.0f);
+    func_8001C92C_main(obj->model[0], 0.0f);
+    func_8001C258_main(obj->model[0], 4, 4);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 450.0f;
+    obj->trans.z = 0.0f;
+    D_8010D698_three_door_monty = 0.1f;
+    obj->scale.x = 0.1f;
+    obj->scale.y = D_8010D698_three_door_monty;
+    obj->scale.z = 1.0f;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = func_8010916C_three_door_monty;
+}
 
 void func_801096FC_three_door_monty(void) {
     omObjData *obj = omAddObj(200, 5, 10, -1, func_80109594_three_door_monty);
