@@ -862,7 +862,34 @@ void func_8010A020_modesel(s32 arg0) {
     obj->work[1] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010A068_modesel);
+void func_8010A068_modesel(omObjData *obj) {
+    s32 id = obj->work[0];
+    s32 timer = obj->work[1];
+    f32 rate = timer * (1.0f / 255.0f);
+    Vec pos;
+    f32 y;
+
+    pos.x = D_8010F2CC_modesel[id - 7].x;
+    pos.y = D_8010F2CC_modesel[id - 7].y;
+    pos.z = D_8010F2CC_modesel[id - 7].z;
+    pos.y -= rate * 400.0f;
+    func_8010653C_modesel(id, 0.0f, 0.0f, 0.0f);
+    y = pos.y + 20.0f - 12.0f;
+    if (y < 0.0f) {
+        y = 0.0f;
+    }
+    func_8010B790_modesel(id, pos.x, pos.y, pos.z, y);
+    func_8010B804_modesel(id, 0);
+    func_8010B824_modesel(id);
+    timer += 20;
+    if (timer != 100) {
+        if (timer >= 256) {
+            omDelObj(obj);
+            func_801066FC_modesel(id);
+        }
+    }
+    obj->work[1] = timer;
+}
 
 void func_8010A1C4_modesel(omObjData *obj) {
     s32 id = obj->work[0];
