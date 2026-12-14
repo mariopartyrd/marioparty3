@@ -1932,7 +1932,184 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80115EE0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801167B8_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80116FE0_msetup);
+void func_80032FC0_main(s16, s32, s32);
+u16 HmfAnimRead(void *, s32, char *);
+extern s16 D_80119FE4_msetup[];
+
+s16 func_80116FE0_msetup(s32 work) {
+    UnkStarLift *arg0 = (UnkStarLift *)work;
+    MsetupRing ring[2];
+    s16 btnPrev;
+    s16 mdl;
+    u16 anim;
+    s16 last;
+    s16 a;
+    s16 sel;
+    s16 pl;
+    s16 old;
+    s32 dir;
+    s32 i;
+    s32 btn;
+    f32 r;
+    f32 step;
+    omObjData *gauge;
+
+    arg0->unk4 = 0;
+    for (sel = 0; sel < 5; sel++) {
+        if ((s16)D_8011AA30_msetupSel.unk0C[0] == D_80119FE4_msetup[sel]) {
+            break;
+        }
+    }
+    if (sel >= 5) {
+        sel = 0;
+    }
+    pl = 0;
+    func_8010B998_msetup();
+    func_8010E4BC_msetup((Array2D *)ring, 2, 0.0f);
+    func_8010E4D8_msetup((s16(*)[18])ring, 2);
+    mdl = func_8000B108_main(0x14000A, 0x2A9);
+    anim = HmfAnimRead(HmfModelData[mdl].hmf, 0x140034, "sitagocoro_DEF");
+    func_8001C448_main(mdl);
+    func_8001C514_main(mdl);
+    a = anim;
+    func_80032FC0_main(a, 1, 1);
+    func_80032FF8_main(a, sel);
+    func_8001C258_main(mdl, 4, 4);
+    gauge = func_8010DE38_msetup(0x60, 0xE0, 0x48);
+    HuAudFXPlay(0x2D9);
+    func_8010E8C8_msetup(ring, 2, 0xF, 720.0f, 565.0f, 0.1f, 1.0f, 1);
+    gauge->work[0] = 1;
+    gauge->work[1] = 0x24;
+    func_8001C258_main(ring[1].mdl, 4, 4);
+    Hu3DModelPosSet(mdl, D_80119B20_msetup.x, D_80119B20_msetup.y + 565.0f, D_80119B20_msetup.z + 0.5f);
+    Hu3DModelRotSet(mdl, 0.0f, 180.0f, 0.0f);
+    func_8001C258_main(mdl, 4, 0);
+    for (r = 0.0f; r < 180.0f; r += 180.0f / 7.0f) {
+        Hu3DModelRotSet(ring[0].mdl, 0.0f, r, 0.0f);
+        Hu3DModelRotSet(mdl, 0.0f, r + 180.0f, 0.0f);
+        HuPrcVSleep();
+    }
+    Hu3DModelRotSet(mdl, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(ring[0].mdl, 0.0f, 180.0f, 0.0f);
+    old = sel;
+    last = -1;
+    func_8010D684_msetup(D_8011A948_msetup, &btnPrev);
+    while (1) {
+        if (last != pl) {
+            func_8010B968_msetup(D_8011AA30_msetupSel.chr[pl] + 0x1C00, 0);
+            func_8010B82C_msetup(0x2413);
+            last = pl;
+        }
+        btn = func_8010D684_msetup(D_8011A948_msetup, &btnPrev);
+        if (btn & 0x8000) {
+            HuAudFXPlay(2);
+            D_8011AA30_msetupSel.unk0C[pl] = D_80119FE4_msetup[sel];
+            D_8011A9F0_msetup[pl].unk02 = 0xD;
+            pl++;
+            if (pl >= 2) {
+                arg0->unk4 = 0;
+                break;
+            }
+            i = D_8011AA30_msetupSel.unk0C[pl];
+            for (sel = 0; sel < 5; sel++) {
+                if (i == D_80119FE4_msetup[sel]) {
+                    break;
+                }
+            }
+            if (sel >= 5) {
+                sel = 0;
+            }
+        } else if (btn & 0x4000) {
+            HuAudFXPlay(4);
+            pl--;
+            if (pl < 0) {
+                arg0->unk4 = -1;
+                break;
+            }
+            D_8011A9F0_msetup[pl].unk02 = 0xE;
+            i = D_8011AA30_msetupSel.unk0C[pl];
+            for (sel = 0; sel < 5; sel++) {
+                if (i == D_80119FE4_msetup[sel]) {
+                    break;
+                }
+            }
+            if (sel >= 5) {
+                sel = 0;
+            }
+        }
+        i = 0;
+        if (btn & 0x900) {
+            sel++;
+            if (sel >= 5) {
+                sel = 0;
+            }
+            gauge->work[0] = 4;
+        } else if (btn & 0x600) {
+            sel--;
+            if (sel < 0) {
+                sel = 4;
+            }
+            gauge->work[0] = 3;
+            i = 1;
+        }
+        if (old != sel) {
+            HuAudFXPlay(1);
+            dir = i;
+            step = 45.0f;
+            i = 4;
+            if (dir) {
+                step = -45.0f;
+            }
+            r = 0.0f;
+            do {
+                r += step;
+                if (r < 0.0f) {
+                    r += 360.0f;
+                }
+                Hu3DModelRotSet(mdl, 0.0f, r, 0.0f);
+                Hu3DModelRotSet(ring[0].mdl, 0.0f, r + 180.0f, 0.0f);
+                HuPrcVSleep();
+            } while (--i != 0);
+            func_80032FF8_main((s16)anim, sel);
+            i = 4;
+            r = 180.0f;
+            do {
+                r += step;
+                if (r >= 360.0f) {
+                    r -= 360.0f;
+                }
+                Hu3DModelRotSet(mdl, 0.0f, r, 0.0f);
+                Hu3DModelRotSet(ring[0].mdl, 0.0f, r + 180.0f, 0.0f);
+                HuPrcVSleep();
+            } while (--i != 0);
+            old = sel;
+        }
+        HuPrcVSleep();
+    }
+    gauge->work[0] = 2;
+    gauge->work[1] = 0x11;
+    for (r = 0.0f; r < 180.0f; r += 180.0f / 7.0f) {
+        Hu3DModelRotSet(mdl, 0.0f, r, 0.0f);
+        Hu3DModelRotSet(ring[0].mdl, 0.0f, r + 180.0f, 0.0f);
+        HuPrcVSleep();
+    }
+    func_8001C258_main(ring[1].mdl, 4, 0);
+    Hu3DModelRotSet(ring[1].mdl, 0.0f, 0.0f, 0.0f);
+    func_8001C258_main(mdl, 4, 4);
+    HuAudFXPlay(0x2DA);
+    func_8010E8C8_msetup(ring, 2, 7, 360.0f, 400.0f, 1.0f, 0.1f, 2);
+    func_8010DDD8_msetup(gauge);
+    if ((s16)anim >= 0) {
+        func_80033430_main(anim);
+    }
+    if (mdl >= 0) {
+        func_8001ACDC_main(mdl);
+    }
+    for (i = 0; i < 2; i++) {
+        func_8001ACDC_main(ring[i].mdl);
+    }
+    return 0;
+}
 
 s32 func_80117818_msetup(void) {
     return 0;
