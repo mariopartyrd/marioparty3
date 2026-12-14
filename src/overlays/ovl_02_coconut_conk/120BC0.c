@@ -147,6 +147,10 @@ extern u8 D_8010AFF0_coconut_conk[];
 void func_800E5EA0_minigame(void *);
 void func_8010AC90_coconut_conk(void);
 
+extern CoconutConkObjSlot D_8010BD48_coconut_conk[];
+void func_80109DEC_coconut_conk(omObjData *);
+extern omObjData *D_800EC598_minigame[];
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -511,7 +515,42 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010994
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80109DEC_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010A344_coconut_conk);
+void func_8010A344_coconut_conk(void) {
+    omObjData *obj;
+    CoconutConkObjSlot *slot;
+    u16 player = 0;
+    s32 count = 0;
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            continue;
+        }
+        switch (i) {
+            case 0:
+                player = 0;
+                break;
+            case 1:
+                player = 1;
+                break;
+            case 2:
+                player = 2;
+                break;
+            case 3:
+                player = 3;
+                break;
+        }
+        slot = &D_8010BD48_coconut_conk[count];
+        obj = omAddObj(0x28A, 9, 60, -1, func_80109DEC_coconut_conk);
+        obj->work[0] = player;
+        obj->work[3] = GwPlayer[player].pad;
+        slot->obj = obj;
+        obj->work[1] = count;
+        count++;
+        D_800EC598_minigame[(u16)D_800EC280_minigame] = obj;
+        D_800EC280_minigame++;
+    }
+}
 
 void func_8010A4AC_coconut_conk(void) {
     u32 i;
