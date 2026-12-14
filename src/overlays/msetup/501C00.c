@@ -264,7 +264,20 @@ void func_80105E90_msetup(MsetupMdlPose *p) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105F7C_msetup);
+void func_80105F7C_msetup(MsetupMdlPose *def, s16 mdl) {
+    switch ((u32)def->mode) {
+        case 0:
+            break;
+        case 1:
+            Hu3DModelPosSet(mdl, def->pos.x, def->pos.y, def->pos.z);
+            Hu3DModelRotSet(mdl, def->rot.x, def->rot.y, def->rot.z);
+            break;
+        case 2:
+            Hu3DModelPosSet(mdl, def->pos.x * 5.0f, def->pos.y * 5.0f, def->pos.z * 5.0f);
+            Hu3DModelRotSet(mdl, def->rot.x, def->rot.y, def->rot.z);
+            break;
+    }
+}
 
 typedef struct MsetupMdlSlot {
     /* 0x00 */ s16 mdl;
