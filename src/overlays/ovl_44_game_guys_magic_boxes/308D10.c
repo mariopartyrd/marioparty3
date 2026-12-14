@@ -58,7 +58,7 @@ typedef struct MagicBoxesProc {
     /* 0x84 */ s32 **unk84;
 } MagicBoxesProc;
 extern MagicBoxesProc *D_8010C9EC_game_guys_magic_boxes;
-extern s32 D_8010C9F4_game_guys_magic_boxes;
+extern s32 D_8010C9F4_game_guys_magic_boxes[];
 
 extern u8 D_8010C250_game_guys_magic_boxes;
 extern u8 D_8010C9CA_game_guys_magic_boxes;
@@ -108,6 +108,8 @@ extern s16 D_8010C9F0_game_guys_magic_boxes;
 
 extern s16 D_8010C1E8_game_guys_magic_boxes[];
 extern s16 D_8010CA14_game_guys_magic_boxes;
+
+extern u8 D_8010CA00_game_guys_magic_boxes;
 
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
@@ -401,10 +403,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_8010A1B0_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_8010A388_game_guys_magic_boxes);
+void func_8010A388_game_guys_magic_boxes(s16 x, s16 y, s16 r) {
+    s16 i;
+    s16 j;
+    u8 *p;
+
+    for (j = y - r; j < y + r; j++) {
+        p = (x - r) / 2 + (u8 *)D_8010C9F4_game_guys_magic_boxes[D_8010CA00_game_guys_magic_boxes] + j * 160;
+        for (i = x - r; i < x + r + 1; i += 2) {
+            if (i >= 0 && i < 320 && j >= 0 && j < 240) {
+                *p = 0;
+            }
+            p++;
+        }
+    }
+}
 
 void func_8010A4CC_game_guys_magic_boxes(void) {
-    **D_8010C9EC_game_guys_magic_boxes->unk84 = D_8010C9F4_game_guys_magic_boxes;
+    **D_8010C9EC_game_guys_magic_boxes->unk84 = D_8010C9F4_game_guys_magic_boxes[0];
 }
 
 s16 func_8010A4EC_game_guys_magic_boxes(s16 arg0, s16 arg1, s16 arg2) {
