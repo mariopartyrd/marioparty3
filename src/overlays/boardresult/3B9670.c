@@ -452,7 +452,18 @@ void func_80106CA8_boardresult(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80106DA4_boardresult);
+void func_80106DA4_boardresult(omObjData *obj) {
+    Object *o;
+
+    o = D_8010EB60_boardresult[obj->work[1]];
+    obj->work[0]++;
+    o->coords.x += sindf(obj->work[0] * 180.0f / obj->work[2]) * -700.0f;
+    o->coords.y += sindf(obj->work[0] * 180.0f / obj->work[2]) * 0.0f;
+    o->coords.z += sindf(obj->work[0] * 180.0f / obj->work[2]) * 0.0f;
+    if (obj->work[0] == obj->work[2]) {
+        omDelObj(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80106F54_boardresult);
 
