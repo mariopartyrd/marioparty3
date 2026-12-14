@@ -226,6 +226,8 @@ typedef struct SsSlot1CView {
 } SsSlot1CView;
 void func_8010742C_snowball_summit(omObjData *);
 
+void func_8000CD74_main(s16, f32, f32, f32);
+
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
@@ -455,7 +457,20 @@ void func_80107700_snowball_summit(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010775C_snowball_summit);
+void func_8010775C_snowball_summit(omObjData *obj) {
+    s16 *model = &D_80110030_snowball_summit;
+    s32 i;
+    f32 x;
+    f32 z;
+
+    for (i = 0; i < 4; i++) {
+        do {
+            x = ((rand8() & 0xFF) - 0x80) * 12;
+            z = i * 3 * 240 - 700;
+        } while (!(x * x + z * z < 1e8f));
+        func_8000CD74_main(*model, x, i * 180 + 1000, z);
+    }
+}
 
 void func_80107860_snowball_summit(omObjData *obj) {
     s16 *model = &D_80110030_snowball_summit;
