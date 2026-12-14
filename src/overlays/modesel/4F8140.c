@@ -1033,7 +1033,24 @@ void func_8010E22C_modesel(s32 index, s32 offsetY) {
     func_8010601C_modesel(index, x, y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010E280_modesel);
+void func_8010E280_modesel(s32 index, s32 target) {
+    s32 tx;
+    s32 ty;
+    s32 sx;
+    s32 sy;
+    s32 i;
+    f32 t;
+
+    func_8010E000_modesel(target, &tx, &ty);
+    func_80106074_modesel(index, &sx, &sy);
+    for (i = 0; i < 8; i++) {
+        t = i * 0.14285715f;
+        func_8010E000_modesel(target, &tx, &ty);
+        func_8010601C_modesel(index, sx + t * (tx - sx), sy + t * (ty - sy));
+        HuPrcVSleep();
+    }
+    func_8010601C_modesel(index, tx, ty);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010E3A4_modesel);
 
