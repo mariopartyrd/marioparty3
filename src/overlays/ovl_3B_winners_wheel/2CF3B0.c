@@ -112,6 +112,14 @@ typedef struct WwSpinStop {
 } WwSpinStop;
 extern s16 D_8010A494_winners_wheel;
 
+typedef struct WwSeatWork {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ Vec pos;
+    /* 0x10 */ f32 angle;
+    /* 0x14 */ f32 rotX;
+} WwSeatWork;
+extern s16 D_8010A48E_winners_wheel;
+
 void func_801059A0_winners_wheel(void) {
     omInitObjMan(30, 10);
     Hu3DAnimInit(16);
@@ -370,7 +378,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801095
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_8010985C_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109A18_winners_wheel);
+void func_80109A18_winners_wheel(omObjData *obj) {
+    WwSeatWork *work = obj->data;
+
+    omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
+    omSetRot(obj, work->rotX, 0.0f, 0.0f);
+    if (work->flags & 1) {
+        work->angle += 5.0f;
+        if (work->angle >= 360.0f) {
+            work->angle -= 360.0f;
+        }
+        work->pos.y = sindf(work->angle) * 10.0f + 90.0f;
+    }
+    if (work->rotX >= 270.0f) {
+        func_8001C258_main(obj->model[0], 4, 0);
+    }
+    if (work->rotX == 270.0f) {
+        omVibrate(D_8010A48E_winners_wheel, 2, 2, 20);
+        HuAudFXPlay(0x10);
+    }
+    if (work->flags & 2) {
+        func_8000CFA4_main(D_8010A488_winners_wheel, work->pos.x, work->pos.y, work->pos.z - 2.0f);
+    }
+}
 
 void func_80109B90_winners_wheel(void) {
     s32 *flags = D_8010A4A8_winners_wheel->data;
