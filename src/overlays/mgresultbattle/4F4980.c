@@ -81,6 +81,7 @@ s16 func_80014618_main(s16, s32);
 void func_8001C2FC_main(s16, s32, s32);
 void func_80106E98_mgresultbattle(void);
 void func_80106ED0_mgresultbattle(omObjData *);
+void func_80014714_main(s16, s32);
 
 void func_80106BA0_mgresultbattle(void) {
     omObjData *obj;
@@ -136,7 +137,48 @@ void func_80106EA0_mgresultbattle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F4980", func_80106ED0_mgresultbattle);
+void func_80106ED0_mgresultbattle(omObjData *obj) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 40; i++) {
+        switch (D_80108A30_mgresultbattle[i].state) {
+            case 1:
+                break;
+            case 4:
+                if (--D_80108A30_mgresultbattle[i].delay > 0) {
+                    break;
+                }
+                D_80108A30_mgresultbattle[i].state = 2;
+            case 2:
+                Hu3DModelScaleSet(obj->model[i + 1], 1.5f, 1.5f, 1.5f);
+                func_8001C258_main(obj->model[i + 1], 4, 0);
+                Hu3DModelPosSet(obj->model[i + 1], D_80108A30_mgresultbattle[i].pos.x, D_80108A30_mgresultbattle[i].pos.y, D_80108A30_mgresultbattle[i].pos.z);
+                D_80108A30_mgresultbattle[i].pos.y -= D_80108A30_mgresultbattle[i].unk18;
+                D_80108A30_mgresultbattle[i].unk18 += 4.0f;
+                if (D_80108A30_mgresultbattle[i].pos.y <= D_80108A30_mgresultbattle[i].speed) {
+                    HuAudFXPlay(0x106);
+                    for (j = 0; j < 4; j++) {
+                        if (!(GwPlayer[(s8)D_80108F8C_mgresultbattle[j]].stat & 1) && D_801088E0_mgresultbattle[j] == 0) {
+                            if (((D_801089D0_mgresultbattle[j].x - D_80108A30_mgresultbattle[i].pos.x) > 0.0f
+                                     ? (D_801089D0_mgresultbattle[j].x - D_80108A30_mgresultbattle[i].pos.x)
+                                     : -(D_801089D0_mgresultbattle[j].x - D_80108A30_mgresultbattle[i].pos.x)) < 100.0f) {
+                                omVibrate((s8)D_80108F8C_mgresultbattle[j], 5, 0, 5);
+                                D_801088E0_mgresultbattle[j] = 1;
+                                break;
+                            }
+                        }
+                    }
+                    D_80108A30_mgresultbattle[i].state = 1;
+                    func_8001C258_main(obj->model[i + 1], 4, 4);
+                    func_80014714_main(D_80108A30_mgresultbattle[i].sprB, 0);
+                    Hu3DModelPosSet(obj->model[i + 41], D_80108A30_mgresultbattle[i].pos.x, D_80108A30_mgresultbattle[i].speed, D_80108A30_mgresultbattle[i].pos.z);
+                    func_8001C258_main(obj->model[i + 41], 4, 0);
+                }
+                break;
+        }
+    }
+}
 
 void func_80107260_mgresultbattle(f32 x, f32 y, f32 z, s32 n, f32 speed) {
     s32 cnt;
