@@ -67,7 +67,7 @@ s16 func_8010A370_storyresult(s16);
 void func_8005BF70_main(s16, s16);
 
 void func_801060D0_storyresult(Vec *);
-void func_8010818C_storyresult(s16 *, s32);
+Process *func_8010818C_storyresult(s16 *, s16);
 extern s16 D_8010A910_storyresult;
 extern s16 D_8010A912_storyresult;
 extern s16 D_8010A914_storyresult;
@@ -446,7 +446,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80107204_storyr
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80107920_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010818C_storyresult);
+extern u16 D_8010ABE0_storyresult;
+void func_80107920_storyresult(void);
+
+Process *func_8010818C_storyresult(s16 *out, s16 player) {
+    s32 c;
+    Process *prc;
+
+    c = func_8010A370_storyresult(player);
+    if (c < 0) {
+        *out = -1;
+        return NULL;
+    }
+    if (c >= 4) {
+        _SetFlag(0x1D);
+    }
+    _SetFlag(0x1E);
+    *out = player;
+    D_800EBAF0_minigame = D_8010ABE0_storyresult;
+    prc = omAddPrcObj(func_80107920_storyresult, 0x4000, 0x800, 0);
+    prc->user_data = out;
+    return prc;
+}
 
 void func_8010822C_storyresult(void) {
     s16 sp10;
