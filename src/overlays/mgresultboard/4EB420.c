@@ -34,7 +34,70 @@ s32 func_8010A454_mgresultboard(s32, s8, s8);
 void func_80109744_mgresultboard(omObjData *, s8, s16);
 void func_80109DAC_mgresultboard(omObjData *, s8, s16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4EB420", func_8010A000_mgresultboard);
+extern Vec D_8010AC60_mgresultboard[4];
+const char D_8010AD80_mgresultboard[] = "y004_010_DEF";
+extern s32 D_8010AE80_mgresultboard[8];
+extern s32 D_8010AAF8_mgresultboard;
+extern omObjData *D_8010AFE0_mgresultboard;
+extern void (*D_8010AFE4_mgresultboard)(omObjData *);
+void func_80032FC0_main(s16, s32, s32);
+void func_8010A334_mgresultboard(omObjData *);
+void func_8010A350_mgresultboard(void);
+void func_8010A358_mgresultboard(void);
+void func_8010A3E4_mgresultboard(s32);
+
+void func_8010A000_mgresultboard(void) {
+    omObjData *obj;
+    u8 *mdl;
+    void *data;
+    s32 anim;
+    s32 i;
+
+    anim = 0;
+    obj = omAddObj(20, 12, 0, -1, NULL);
+    D_8010AFE0_mgresultboard = obj;
+    mdl = DataRead(0x180003);
+    for (i = 0; i < 8; i++) {
+        obj->model[i + 1] = Hu3DModelCreate(mdl, 0x2A0);
+        func_8001C814_main(obj->model[i + 1], 2, 0);
+        func_8001C814_main(obj->model[i + 1], 1, 0);
+        func_8001C8A8_main(obj->model[i + 1], 2);
+        Hu3DModelPosSet(obj->model[i + 1], D_8010AC60_mgresultboard[i & 3].x, D_8010AC60_mgresultboard[i & 3].y, D_8010AC60_mgresultboard[i & 3].z);
+        if (i == 0) {
+            data = DataRead(0x180007);
+            anim = (s16)HmfAnimCreate(HmfModelData[obj->model[1]].hmf, data, 0, D_8010AD80_mgresultboard);
+            D_8010AE80_mgresultboard[0] = anim;
+            HuMemMemoryFreePerm(data);
+        } else {
+            D_8010AE80_mgresultboard[i] = func_80032694_main(HmfModelData[obj->model[i + 1]].hmf, anim, 0, D_8010AD80_mgresultboard);
+        }
+        func_80032FC0_main(D_8010AE80_mgresultboard[i], 1, 1);
+        func_8001C448_main(obj->model[i + 1]);
+        func_8001C514_main(obj->model[i + 1]);
+        if (i < 4) {
+            func_8001C6A8_main(obj->model[i + 1], 40.0f);
+            func_80032FF8_main((s16)D_8010AE80_mgresultboard[i], D_8010B048_mgresultboard[i].unk_01);
+        } else {
+            func_8001C6A8_main(obj->model[i + 1], 20.0f);
+            func_80032FF8_main((s16)D_8010AE80_mgresultboard[i], rand8() & 3);
+        }
+    }
+    HuMemMemoryFreePerm(mdl);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    func_8010A358_mgresultboard();
+    omPrcSetDestructor(0, func_8010A350_mgresultboard);
+    while (D_8010AAF8_mgresultboard == 0) {
+        HuPrcVSleep();
+    }
+    func_8010A3E4_mgresultboard((s32)obj);
+    D_8010AFE4_mgresultboard = func_8010A334_mgresultboard;
+    while (TRUE) {
+        D_8010AFE4_mgresultboard(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010A334_mgresultboard(omObjData *arg0) {
     func_8010A4A0_mgresultboard(arg0);
