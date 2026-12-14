@@ -52,6 +52,11 @@ extern s16 D_8010EB9A_boardresult;
 
 extern omObjData *D_8010EB60_boardresult[];
 
+s32 func_800EFE20_name_81(f32);
+void func_8010BDD4_boardresult(s32, f32, f32, f32);
+void func_8010BDC4_boardresult(s32, f32, f32, f32);
+void func_8010BDE4_boardresult(s32, s16);
+
 void func_801059A0_boardresult(void) {
     s32 i;
     u32 j;
@@ -227,7 +232,20 @@ s32 func_80109320_boardresult(void) {
     return i == 6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_8010935C_boardresult);
+void func_8010935C_boardresult(s32 id, s32 index) {
+    s32 x;
+    s32 y;
+    s32 z;
+
+    x = func_800EFE20_name_81(256.0f) - 128;
+    y = -func_800EFE20_name_81(256.0f) - 500;
+    func_8010BDD4_boardresult(id, x, y, 0.0f);
+    x = func_800EFE20_name_81(100.0f) + index * 500 - 550;
+    y = func_800EFE20_name_81(64.0f) + 218;
+    z = func_800EFE20_name_81(500.0f) - 500;
+    func_8010BDC4_boardresult(id, x, y, z);
+    func_8010BDE4_boardresult(id, func_800EFE20_name_81(60.0f) + 30);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_801094A8_boardresult);
 
