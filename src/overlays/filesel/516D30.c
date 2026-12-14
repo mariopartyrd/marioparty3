@@ -12,7 +12,9 @@ typedef struct UnkFileSelect2 {
 typedef struct UnkFileSelect {
     u8 unk_00;
     u8 unk_01[0xB];
-    char unk_0C[0x78];
+    char unk_0C[0x2C];
+    s32 unk_38;
+    char unk_3C[0x48];
 } UnkFileSelect; // sizeof 0x84
 
 typedef struct UnkFileSelect3 {
@@ -1186,7 +1188,36 @@ void func_8010DD54_filesel(void) {
     func_80105EC0_filesel(0x1A);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010DDC0_filesel);
+void func_8010DDC0_filesel(s32 file) {
+    func_80105F84_filesel(0x14);
+    if (!_CheckFlag(0x18)) {
+        func_80105FA0_filesel(0x15);
+        func_80105FA0_filesel(0x16);
+        func_80105FA0_filesel(0x17);
+        func_80105FA0_filesel(0x18);
+        func_80105F84_filesel(0x19);
+        func_80105FA0_filesel(0x1A);
+        func_80105FA0_filesel(0x1B);
+        func_80105FA0_filesel(0x1C);
+        func_80105FA0_filesel(0x1D);
+        func_80105FA0_filesel(0x1E);
+    } else {
+        func_80105F84_filesel(0x15);
+        func_80105F84_filesel(0x16);
+        func_80105F84_filesel(0x17);
+        func_80105F84_filesel(0x18);
+        func_80105F84_filesel(0x19);
+        if (_CheckFlag(0x28)) {
+            func_80105F84_filesel(0x1E);
+            func_80105F84_filesel(0x1C);
+            func_80105F84_filesel(0x1D);
+            func_80105F84_filesel(0x1A);
+            if (D_801142DC_filesel[file].unk_38 / 10 != 0) {
+                func_80105F84_filesel(0x1B);
+            }
+        }
+    }
+}
 
 void func_8010DEEC_filesel(void) {
     func_80105FA0_filesel(0x14);
