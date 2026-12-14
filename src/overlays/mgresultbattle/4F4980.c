@@ -58,7 +58,72 @@ void func_80106910_mgresultbattle(void);
 
 extern const char D_801089B4_mgresultbattle[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F4980", func_80106BA0_mgresultbattle);
+typedef struct MrbSpark {
+    /* 0x00 */ u8 state;
+    /* 0x02 */ u16 sprA;
+    /* 0x04 */ u16 sprB;
+    /* 0x08 */ s32 delay;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 speed;
+} MrbSpark;
+extern MrbSpark D_80108A30_mgresultbattle[40];
+
+typedef struct MrbSprModelEntry {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ u8 pad[0x22];
+} MrbSprModelEntry;
+
+extern MrbSprModelEntry *D_800CBB60_main;
+extern omObjData *D_80108F74_mgresultbattle;
+extern void (*D_80108F78_mgresultbattle)(omObjData *);
+s16 func_80014618_main(s16, s32);
+void func_8001C2FC_main(s16, s32, s32);
+void func_80106E98_mgresultbattle(void);
+void func_80106ED0_mgresultbattle(omObjData *);
+
+void func_80106BA0_mgresultbattle(void) {
+    omObjData *obj;
+    void *data;
+    u16 sprA;
+    u16 sprB;
+    s32 i;
+
+    obj = omAddObj(0x14, 0x58, 8, -1, NULL);
+    D_80108F74_mgresultbattle = obj;
+    data = DataRead(0x210026);
+    sprA = HmfSprModelCreate(data, 0x2BD, 8);
+    DataClose(data);
+    func_8001C2FC_main(D_800CBB60_main[sprA].model, 0x70000000, 0x70000000);
+    data = DataRead(0xC);
+    sprB = HmfSprModelCreate(data, 0x2BD, 8);
+    DataClose(data);
+    func_8001C2FC_main(D_800CBB60_main[sprB].model, 0x70000000, 0x70000000);
+    for (i = 0; i < 40; i++) {
+        D_80108A30_mgresultbattle[i].state = 1;
+        D_80108A30_mgresultbattle[i].sprA = func_80014618_main(sprA, 8);
+        D_80108A30_mgresultbattle[i].sprB = func_80014618_main(sprB, 8);
+        D_80108A30_mgresultbattle[i].delay = 0;
+        D_80108A30_mgresultbattle[i].unk18 = 0.0f;
+        D_80108A30_mgresultbattle[i].speed = 0.0f;
+        obj->model[i + 1] = D_800CBB60_main[D_80108A30_mgresultbattle[i].sprA].model;
+        func_8001C92C_main(obj->model[i + 1], 2.0f);
+        Hu3DModelScaleSet(D_800CBB60_main[i + 1].model, 3.0f, 3.0f, 3.0f);
+        func_8001C258_main(obj->model[i + 1], 4, 4);
+        obj->model[i + 41] = D_800CBB60_main[D_80108A30_mgresultbattle[i].sprB].model;
+        Hu3DModelScaleSet(D_800CBB60_main[i + 41].model, 3.0f, 3.0f, 3.0f);
+    }
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    omPrcSetDestructor(0, func_80106E98_mgresultbattle);
+    D_80108F78_mgresultbattle = func_80106ED0_mgresultbattle;
+    while (1) {
+        D_80108F78_mgresultbattle(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80106E98_mgresultbattle(void) {
 }
@@ -72,16 +137,6 @@ void func_80106EA0_mgresultbattle(void) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F4980", func_80106ED0_mgresultbattle);
-
-typedef struct MrbSpark {
-    /* 0x00 */ u8 state;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 delay;
-    /* 0x0C */ Vec pos;
-    /* 0x18 */ f32 unk18;
-    /* 0x1C */ f32 speed;
-} MrbSpark;
-extern MrbSpark D_80108A30_mgresultbattle[40];
 
 void func_80107260_mgresultbattle(f32 x, f32 y, f32 z, s32 n, f32 speed) {
     s32 cnt;
