@@ -403,7 +403,27 @@ s16 func_80106FF0_storyresult(void) {
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80107030_storyresult);
+void func_80050614_main(s32);
+
+void func_80107030_storyresult(void) {
+    s32 i;
+
+    GwStory.unk_64[0] = GwStory.unk0;
+    GwStory.unk_64[1] = GwStory.unk1;
+    GwStory.unk_64[2] = GwStory.unk2;
+    GwStory.unk_64[15] = GwStory.unkF;
+    for (i = 0; i < 12; i++) {
+        GwStory.unk_64[i + 3] = GwStory.unk3[i];
+    }
+    _ClearFlag(0x28);
+    _SetFlag(0x18);
+    if (_CheckFlag(0x20) != 0) {
+        _SetFlag(0x29);
+    } else {
+        _ClearFlag(0x29);
+    }
+    func_80050614_main(1);
+}
 
 s16 func_801070D8_storyresult(void) {
     s16 c;
