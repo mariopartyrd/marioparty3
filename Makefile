@@ -371,6 +371,7 @@ NOP_OBJECTS := \
 	build/src/overlays/mstory1/496990.c.o \
 	build/src/overlays/mstory1/492250.c.o \
 	build/src/overlays/mstory1/48BE30.c.o \
+	build/src/overlays/mstory1/48D950.c.o \
 	build/src/overlays/duel10/4461E0.c.o \
 	build/src/overlays/duel06/436E50.c.o \
 	build/src/overlays/duel05/426450.c.o \
