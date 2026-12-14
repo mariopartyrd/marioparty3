@@ -35,6 +35,7 @@ void func_80032FC0_main(s16, s32, s32);
 
 #include "game/board.h"
 
+
 typedef struct BoardResultSprites {
     /* 0x00 */ char unk00[0xA];
     /* 0x0A */ s16 group;
@@ -434,9 +435,127 @@ s32 func_80106A2C_duelresult2(s32 kind) {
     return mask;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult2/45D380", D_80108CC8_duelresult2);
+extern BoardResultSprites *D_80108DDC_duelresult2;
+extern BoardResultSprites *D_80108DE0_duelresult2;
+extern BoardResultSprites *D_80108DE4_duelresult2;
+extern s32 D_80108C34_duelresult2;
+extern s32 D_80108C38_duelresult2;
+s32 func_80106A2C_duelresult2(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80106F7C_duelresult2);
+void func_80106F7C_duelresult2(void) {
+    u8 buf[8];
+    s32 offs[5] = { 0, -30, -25, -20, -15 };
+    GW_PLAYER *pl;
+    s32 i;
+    s32 k;
+    s32 p;
+    s32 j;
+    s32 digits;
+    s32 val;
+    s32 mask;
+
+    for (i = 0; i < 10; i++) {
+        HuSprAttrSet(D_80108DDC_duelresult2->group, i, 0x8000);
+    }
+    for (i = D_80108C34_duelresult2, k = 0; i < D_80108C34_duelresult2 + 4; i++, k++) {
+        HuSprAttrReset(D_80108DDC_duelresult2->group, i, 0x8000);
+        func_80054904_main(D_80108DDC_duelresult2->group, i, k * 44 + 145, 73);
+    }
+    for (i = 0; i < 64; i++) {
+        HuSprAttrSet(D_80108DE0_duelresult2->group, i, 0x8000);
+    }
+    for (i = D_80108C34_duelresult2, k = 0; i < D_80108C34_duelresult2 + 4; i++, k++) {
+        for (p = 0; p < 2; p++) {
+            pl = MBDGetPlayerStruct(p);
+            mask = func_80106A2C_duelresult2(i);
+            digits = 1;
+            val = 1;
+            switch (i) {
+            case 0:
+                val = pl->star;
+                digits = 2;
+                break;
+            case 1:
+                val = pl->coin;
+                digits = 3;
+                break;
+            case 2:
+                val = pl->gamePrize;
+                if (val >= 1000) {
+                    val = 999;
+                }
+                digits = 3;
+                break;
+            case 3:
+                val = pl->coinPrize;
+                digits = 3;
+                break;
+            case 4:
+                val = (&GwSystem.slow_dice_flags)[p];
+                if (val >= 100) {
+                    val = 99;
+                }
+                digits = 2;
+                break;
+            case 5:
+                val = (&GwSystem.boardData.halfWordBytes[2])[p];
+                if (val >= 100) {
+                    val = 99;
+                }
+                digits = 2;
+                break;
+            case 6:
+                val = (&GwSystem.boardData.halfWordBytes[8])[p];
+                if (val >= 100) {
+                    val = 99;
+                }
+                digits = 2;
+                break;
+            case 7:
+                val = (&GwSystem.wackyWatchUsedState)[p];
+                if (val >= 100) {
+                    val = 99;
+                }
+                digits = 2;
+                break;
+            case 8:
+                val = (&GwSystem.boardData.halfWordBytes[4])[p];
+                if (val >= 100) {
+                    val = 99;
+                }
+                digits = 2;
+                break;
+            case 9:
+                val = (&GwSystem.boardData.halfWordBytes[6])[p];
+                if (val >= 100) {
+                    val = 99;
+                }
+                digits = 2;
+                break;
+            }
+            if (val < 0) {
+                val = 0;
+            }
+            sprintf((char *)buf, "%4d", val);
+            for (j = 0; j < 4; j++) {
+                if (buf[j] == ' ') {
+                    HuSprAttrSet(D_80108DE0_duelresult2->group, k * 16 + p * 4 + j, 0x8000);
+                } else {
+                    if (mask & (1 << p)) {
+                        func_80055024_main(D_80108DE0_duelresult2->group, k * 16 + p * 4 + j, D_80108DE0_duelresult2->sprites[1], 0);
+                    } else {
+                        func_80055024_main(D_80108DE0_duelresult2->group, k * 16 + p * 4 + j, D_80108DE0_duelresult2->sprites[0], 0);
+                    }
+                    HuSprAttrReset(D_80108DE0_duelresult2->group, k * 16 + p * 4 + j, 0x8000);
+                    func_80054904_main(D_80108DE0_duelresult2->group, k * 16 + p * 4 + j, k * 44 + (s16)(j * 10 + 145) + offs[digits], p * 26 + 99);
+                    func_80055140_main(D_80108DE0_duelresult2->group, k * 16 + p * 4 + j, buf[j] - '0', 0);
+                    func_800550F4_main(D_80108DE0_duelresult2->group, k * 16 + p * 4 + j, 1);
+                }
+            }
+        }
+    }
+    func_80054904_main(D_80108DE4_duelresult2->group, 0, D_80108C38_duelresult2 * 44 + 146, 100);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult2/45D380", D_80108D08_duelresult2);
 

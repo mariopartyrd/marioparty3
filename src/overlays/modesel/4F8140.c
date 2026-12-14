@@ -60,7 +60,9 @@ typedef struct UnkModeSel1 {
     /* 0x08 */ s32 y;
     /* 0x0C */ f32 scaleX;
     /* 0x10 */ f32 scaleY;
-    /* 0x14 */ char unk_14[8];
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ u8 unk_18;
+    /* 0x19 */ char unk_19[3];
 } UnkModeSel1; // sizeof 0x1C
 typedef struct UnkModeSel2 {
     /* 0x00 */ s16 unk_00;

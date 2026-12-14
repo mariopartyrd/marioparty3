@@ -14,7 +14,9 @@ typedef struct ResultFadeWork {
     s32 unk_18;
     f32 unk_1C;
     s32 unk_20;
-    char unk_24[0x28];
+    char unk_24[0xC];
+    Vec unk_30;
+    char unk_3C[0x10];
 } ResultFadeWork;
 void func_8010DA30_boardresult(void);
 
