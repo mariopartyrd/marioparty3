@@ -3,7 +3,7 @@
 extern s8 D_801098E2_mgresultdealer;
 extern s8 D_80109911_mgresultdealer;
 extern s8 D_80109931_mgresultdealer;
-extern u8 D_80109938_mgresultdealer;
+extern s8 D_80109938_mgresultdealer;
 extern s32 D_8010A240_mgresultdealer;
 extern s32 D_8010A244_mgresultdealer;
 extern s8 D_80109941_mgresultdealer;
@@ -182,7 +182,33 @@ s8 func_8010829C_mgresultdealer(void) {
     return D_80109931_mgresultdealer;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_801082A8_mgresultdealer);
+void func_801082A8_mgresultdealer(Gfx **gfx, s32 arg1, s32 arg2) {
+    Gfx *g;
+    s32 i;
+    s32 alpha;
+
+    if (D_80109938_mgresultdealer != 0) {
+        alpha = D_8010993A_mgresultdealer;
+        g = *gfx;
+        gDPPipeSync(g++);
+        gDPSetCycleType(g++, G_CYC_1CYCLE);
+        gSPClearGeometryMode(g++, 0x3F0604);
+        gSPSetGeometryMode(g++, 0x200404);
+        gDPSetTexturePersp(g++, G_TP_NONE);
+        gDPSetPrimColor(g++, 0, 0, 0, 0, 0, alpha);
+        gDPSetRenderMode(g++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+        gDPSetCombine(g++, 0x119623, 0xFF2FFFFF);
+        gDPSetTextureLUT(g++, G_TT_NONE);
+        for (i = 0; i < 240; i += 10) {
+            gDPLoadTextureTile_4b(g++, D_8010A20C_mgresultdealer, G_IM_FMT_I, 320, 240, 0, i, 319, i + 9, 0,
+                                  G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK,
+                                  G_TX_NOLOD, G_TX_NOLOD);
+            gDPSetTileSize(g++, G_TX_RENDERTILE, 0, 0, 320 << 2, 10 << 2);
+            gSPTextureRectangle(g++, 0, i << 2, 320 << 2, (i + 10) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+        }
+        *gfx = g;
+    }
+}
 
 void func_80108544_mgresultdealer(void) {
     D_80109938_mgresultdealer = 1;
