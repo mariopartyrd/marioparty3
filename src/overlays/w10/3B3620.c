@@ -76,6 +76,17 @@ extern Vec D_8010B854_w10[];
 extern Object *D_8010BA90_w10;
 extern s32 D_8010BA94_w10;
 
+void MBMoveNextMasuSet(s16 playerNo, s16 arg1, s16 arg2);
+s32 MBPlayerComCheck(s16 playerNo);
+void MBPlayerMotionSet(s32 playerNo, s16 arg1, u16 arg2);
+void func_800D6CA0_shared_board(void *arg0);
+s32 func_800D7250_shared_board(void *arg0, s32 arg1);
+s32 func_800D742C_shared_board(void *arg0, s16 playerNo, s32 arg2);
+s32 func_800D7518_shared_board(void *arg0);
+void *func_800D76A0_shared_board(s16 arg0, s16 *arg1);
+extern s16 D_8010B890_w10[];
+extern s16 D_8010B898_w10[];
+
 void func_801059D0_w10(void) {
     GwSystem.current_board_index = 6;
     omInitObjMan(0xA, 0);
@@ -152,7 +163,33 @@ void func_80105DC4_w10(void) {
 void func_80105E08_w10(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105E10_w10);
+void func_80105E10_w10(void) {
+    void *win;
+    s32 sel;
+    s32 i;
+    s32 count;
+
+    MBPlayerMotionSet(-1, -1, 2);
+    func_80105DC4_w10();
+    win = func_800D76A0_shared_board(-1, D_8010B890_w10);
+    func_800D742C_shared_board(win, -1, 0);
+    if (MBPlayerComCheck(-1)) {
+        count = D_8010B898_w10[GwSystem.boardData.halfWordBytes[0]++];
+        for (i = 0; i < count; i++) {
+            func_800D7250_shared_board(win, -2);
+        }
+        func_800D7250_shared_board(win, -4);
+    }
+    sel = func_800D7518_shared_board(win);
+    func_800D6CA0_shared_board(win);
+    func_80105E08_w10();
+    if (sel == 0) {
+        MBMoveNextMasuSet(-1, 1, 0);
+    } else {
+        MBMoveNextMasuSet(-1, 2, 0);
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_80105F20_w10(void) {
     s32 i;
