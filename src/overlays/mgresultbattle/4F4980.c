@@ -248,7 +248,99 @@ void func_801075FC_mgresultbattle(void) {
     D_80108F94_mgresultbattle = func_80107610_mgresultbattle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F4980", func_80107610_mgresultbattle);
+extern s32 D_80108F70_mgresultbattle;
+extern s32 D_801089C0_mgresultbattle[];
+void func_80107B5C_mgresultbattle(f32 x, f32 y, f32 z);
+void func_80107BDC_mgresultbattle(f32 rotZ);
+void func_80107C44_mgresultbattle(void);
+void func_801082AC_mgresultbattle(void);
+
+void func_80107610_mgresultbattle(void) {
+    s32 weight[4];
+    Vec2f p;
+    f32 ang;
+    f32 t;
+    f32 sway;
+    s32 n;
+    s32 i;
+    s32 sum;
+    s32 r;
+    s32 coins;
+
+    n = 3;
+    func_80107C44_mgresultbattle();
+    sway = 0.0f;
+    HuAudFXPlay(0x25B);
+    t = 0.0f;
+    func_80106EA0_mgresultbattle();
+    for (i = 0; i < 60; i++) {
+        ang = t * 2.6666667f + 10.0f;
+        t += 1.0f;
+        p.x = cosdf(ang) * 750.0f;
+        p.y = -sindf(ang) * 400.0f;
+        func_80107B5C_mgresultbattle(p.x + 0.0f, p.y + 950.0f, 0.0f);
+        func_80107BDC_mgresultbattle(sindf(sway) * 25.0f);
+        sway += 1.5f;
+        if (n >= 0 && p.x + 0.0f <= D_801089D0_mgresultbattle[n].x) {
+            coins = GwPlayer[(s8)D_80108F8C_mgresultbattle[n]].gameCoin;
+            if (coins > 0) {
+                if (coins > 10) {
+                    coins = 10;
+                }
+                func_80107260_mgresultbattle(D_801089D0_mgresultbattle[n].x, p.y + 950.0f + 0.0f, 0.0f, coins,
+                                             HmfModelData[D_80108F50_mgresultbattle[n].obj->model[1]].pos.y + 160.0f);
+            }
+            n--;
+        }
+        HuPrcVSleep();
+    }
+    sway = 0.0f;
+    if (D_80108F70_mgresultbattle > 0) {
+        HuPrcSleep(30);
+        sum = 0;
+        func_80106EA0_mgresultbattle();
+        for (i = 0; i < 4; i++) {
+            weight[i] = D_801089C0_mgresultbattle[GwPlayer[i].bonusCoin];
+            sum += weight[i];
+        }
+        r = ((rand8() << 8) | rand8()) % sum + 1;
+        sum = 0;
+        n = 4;
+        for (i = 0; i < 4; i++) {
+            sum += weight[i];
+            if (sum >= r) {
+                n = i;
+                break;
+            }
+        }
+        GwPlayer[(s8)D_80108F8C_mgresultbattle[n]].gameCoin += D_80108F70_mgresultbattle;
+        t = 0.0f;
+        for (i = 0; i < 40; i++) {
+            ang = t * 4.0f + 10.0f;
+            t += 1.0f;
+            p.x = -cosdf(ang) * 750.0f;
+            p.y = -sindf(ang) * 400.0f;
+            func_80107B5C_mgresultbattle(p.x + 0.0f, p.y + 950.0f, 0.0f);
+            func_80107BDC_mgresultbattle(-sindf(sway) * 25.0f);
+            sway += 1.5f;
+            if (n >= 0 && p.x + 0.0f >= D_801089D0_mgresultbattle[n].x) {
+                coins = D_80108F70_mgresultbattle;
+                if (coins > 0) {
+                    if (coins > 10) {
+                        coins = 10;
+                    }
+                    func_80107260_mgresultbattle(D_801089D0_mgresultbattle[n].x, p.y + 950.0f + 0.0f, 0.0f, coins,
+                                                 HmfModelData[D_80108F50_mgresultbattle[n].obj->model[1]].pos.y + 160.0f);
+                }
+                n = -1;
+            }
+            HuPrcVSleep();
+        }
+    }
+    func_80107CA4_mgresultbattle();
+    func_801082AC_mgresultbattle();
+    D_80108F90_mgresultbattle.func = func_801075F4_mgresultbattle;
+}
 
 void func_80107B5C_mgresultbattle(f32 x, f32 y, f32 z) {
     omObjData *obj = D_80108F90_mgresultbattle.obj;
