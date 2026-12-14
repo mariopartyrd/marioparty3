@@ -242,6 +242,11 @@ typedef struct StardustScroll {
     /* 0x30 */ void (*func)(omObjData *);
 } StardustScroll;
 
+typedef struct StardustReflect {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 rotY;
+} StardustReflect;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -455,7 +460,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 void func_801089B4_stardust_battle(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801089BC_stardust_battle);
+void func_801089BC_stardust_battle(omObjData *obj) {
+    StardustReflect *work;
+    HmfModel *src;
+    HmfModel *dst;
+
+    if (obj->model[10] != -1) {
+        func_80111FEC_stardust_battle(obj);
+        work = obj->data;
+        src = &HmfModelData[obj->model[0]];
+        dst = &HmfModelData[obj->model[10]];
+        Hu3DModelPosSet(obj->model[10], obj->trans.x, -obj->trans.y, obj->trans.z);
+        Hu3DModelRotSet(obj->model[10], obj->rot.x, work->rotY, obj->rot.z);
+        dst->unk02 = src->unk02;
+        dst->unk40 = src->unk40;
+        dst->unk44 = 0.0f;
+        dst->unk04 = src->unk04;
+        dst->unk4C = src->unk4C;
+        dst->unk50 = 0.0f;
+        dst->unk06 = src->unk06;
+        dst->unk58 = src->unk58;
+        dst->unk5C = 0.0f;
+        dst->unk0C = src->unk0C;
+        dst->unk0E = src->unk0E;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108AC4_stardust_battle);
 
