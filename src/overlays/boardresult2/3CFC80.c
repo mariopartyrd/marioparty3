@@ -571,7 +571,37 @@ void func_801085F8_boardresult2(void) {
     func_8005FE90_main(D_801099C8_boardresult2->amount);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_8010879C_boardresult2);
+extern s32 D_801097B0_boardresult2;
+extern s32 D_801097B4_boardresult2;
+void func_800D8E88_name_81(Object *);
+
+void func_8010879C_boardresult2(void) {
+    s32 j;
+    s32 i;
+
+    HuSprAttrReset(D_801099CC_boardresult2->group, 0, 0x8000);
+    HuSprAttrReset(D_801099D0_boardresult2->group, 0, 0x8000);
+    HuSprAttrReset(D_801099D0_boardresult2->group, 1, 0x8000);
+    HuSprAttrReset(D_801099D4_boardresult2->group, 0, 0x8000);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 10; j++) {
+            HuSprAttrReset(D_801099D8_boardresult2[i]->group, j, 0x8000);
+        }
+    }
+    for (j = 0; j < 2; j++) {
+        HuSprAttrReset(D_801099E8_boardresult2->group, j, 0x8000);
+    }
+    func_801074B4_boardresult2();
+    HuSprAttrReset(D_801099F4_boardresult2->group, 0, 0x8000);
+    func_800D8E88_name_81(D_801099C8_boardresult2->obj);
+    func_8005FFA8_main(D_801099C8_boardresult2->amount);
+    if (D_801097B0_boardresult2 == 0 && D_801097B4_boardresult2 == 0) {
+        HuSprAttrSet(D_801099E8_boardresult2->group, 0, 0x8000);
+    }
+    if (D_801097B0_boardresult2 == 9 && D_801097B4_boardresult2 == 3) {
+        HuSprAttrSet(D_801099E8_boardresult2->group, 1, 0x8000);
+    }
+}
 
 typedef struct BoardResult2MsgTbl {
     s32 v[13];
