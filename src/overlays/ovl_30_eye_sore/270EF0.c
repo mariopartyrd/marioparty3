@@ -97,6 +97,24 @@ typedef struct MotionCtl {
 void func_80045ED0_main(s32);
 extern s32 D_8010AC10_eye_sore[];
 
+typedef struct EyeSoreLid18 {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ s8 state;
+    /* 0x07 */ char unk07[0x11];
+} EyeSoreLid18; // sizeof 0x18
+typedef struct EyeSoreBlink54 {
+    /* 0x00 */ char unk00[0xD];
+    /* 0x0D */ s8 level;
+    /* 0x0E */ s8 timer;
+    /* 0x0F */ char unk0F[0x45];
+} EyeSoreBlink54; // sizeof 0x54
+typedef struct EyeSoreBlinkOwner {
+    /* 0x00 */ char unk00[0x4E];
+    /* 0x4E */ s16 player;
+} EyeSoreBlinkOwner;
+extern EyeSoreLid18 D_8010C938_eye_sore[];
+extern EyeSoreBlink54 D_8010CA60_eye_sore[];
+
 void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
@@ -332,7 +350,34 @@ void func_801063E8_eye_sore(omObjData *obj, s8 motion) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80106510_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80106718_eye_sore);
+void func_80106718_eye_sore(EyeSoreBlinkOwner *owner) {
+    EyeSoreBlink54 *blink = &D_8010CA60_eye_sore[owner->player];
+    s16 lid = owner->player * 2;
+    EyeSoreLid18 *upper = &D_8010C938_eye_sore[lid];
+    EyeSoreLid18 *lower = &D_8010C938_eye_sore[lid + 1];
+
+    if (blink->level < 12) {
+        switch (blink->timer) {
+            case 0:
+                upper->state = 1;
+                break;
+            case 5:
+                if (blink->level < 7) {
+                    lower->state = 1;
+                }
+                break;
+            case 60:
+                upper->state = 5;
+                break;
+            case 65:
+                if (blink->level < 7) {
+                    lower->state = 5;
+                }
+                break;
+        }
+        blink->timer = (blink->timer + 1) % 90;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010683C_eye_sore);
 
