@@ -217,6 +217,18 @@ extern s32 D_80114BAC_stardust_battle;
 extern s32 D_80114BB0_stardust_battle;
 extern s32 D_80114BB4_stardust_battle;
 
+typedef struct StardustWorkFly {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ char unk_06[0x1E];
+    /* 0x24 */ s16 timer;
+    /* 0x26 */ s16 frames;
+    /* 0x28 */ char unk_28[0xC];
+    /* 0x34 */ Vec target;
+    /* 0x40 */ Vec start;
+} StardustWorkFly;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -574,7 +586,32 @@ void func_8010C06C_stardust_battle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C0C8_stardust_battle);
+void func_8010C0C8_stardust_battle(void) {
+    StardustWorkFly *work;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+
+    if (D_80114B18_stardust_battle != NULL) {
+        work = (StardustWorkFly *)func_80111FEC_stardust_battle(D_80114B18_stardust_battle);
+        work->start.x = D_80114B18_stardust_battle->trans.x;
+        work->start.y = D_80114B18_stardust_battle->trans.y;
+        work->start.z = D_80114B18_stardust_battle->trans.z;
+        work->target.x = Center.x;
+        work->target.y = 450.0f;
+        work->target.z = Center.z + 200.0;
+        dx = work->target.x - work->start.x;
+        dy = work->target.y - work->start.y;
+        dz = work->target.z - work->start.z;
+        work->frames = sqrtf(dx * dx + dy * dy + dz * dz) / 15.0000005960464478;
+        if (work->frames == 0) {
+            work->frames = 1;
+        }
+        work->timer = 0;
+        work->unk_00 = 0;
+        work->unk_04 = 13;
+    }
+}
 
 void func_8010C1F8_stardust_battle(s32 motion, s32 start, s32 end, s32 attr) {
     omObjData *obj = D_80114B18_stardust_battle;
