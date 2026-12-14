@@ -68,7 +68,7 @@ void func_8005BF70_main(s16, s16);
 
 void func_801060D0_storyresult(Vec *);
 Process *func_8010818C_storyresult(s16 *, s16);
-extern s16 D_8010A910_storyresult;
+extern u16 D_8010A910_storyresult;
 extern s16 D_8010A912_storyresult;
 extern s16 D_8010A914_storyresult;
 extern Vec D_8010AB9C_storyresult[];
@@ -165,7 +165,31 @@ void func_801059A0_storyresult(void) {
     D_8010AC28_storyresult = 20;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105C30_storyresult);
+void func_80105CF8_storyresult(omObjData *);
+
+void func_80105C30_storyresult(omObjData *obj) {
+    if (D_8010A910_storyresult == 0) {
+        if (D_800D530C_main != 0) {
+            goto wipe;
+        }
+    } else if (D_8010A910_storyresult != 1) {
+        D_8010A910_storyresult--;
+    } else {
+    wipe:
+        if (D_8010AC2A_storyresult >= 0) {
+            WipeCreateOut(D_8010AC2A_storyresult, D_8010AC28_storyresult);
+        }
+        switch (D_8010A914_storyresult) {
+            case 1:
+                HuAudSeqFadeOut(30);
+                break;
+            case 2:
+                HuAudSeqFadeOut(81);
+                break;
+        }
+        obj->func = func_80105CF8_storyresult;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80105CF8_storyresult);
 
