@@ -147,6 +147,11 @@ extern omObjData *D_8010DF94_slot_synch;
 extern RGBA D_8010D868_slot_synch;
 void func_8010D2AC_slot_synch(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
 
+s32 func_8010A2C4_slot_synch(s32 arg0);
+s32 func_8010C4C0_slot_synch(HuSprite_Unk84_Struct *arg0, RGBA *arg1);
+s16 func_8010D0A8_slot_synch(HuSprite_Unk84_Struct *, u16, RGBA *);
+void func_8010AC14_slot_synch(omObjData *obj);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
 void func_80105B98_slot_synch(omObjData *obj) {
@@ -364,7 +369,35 @@ void func_8010AA9C_slot_synch(s16 arg0, s16 arg1) {
     temp->unk_0C = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AAB8_slot_synch);
+void func_8010AAB8_slot_synch(void) {
+    HuSprite_Unk84_Struct *spr;
+    HmfModel *hmf;
+    SlotSynchSpark *spark;
+    s16 sprite;
+    s32 i;
+
+    sprite = func_8010A2C4_slot_synch(11);
+    D_8010DF8C_slot_synch->sprite = sprite;
+    spr = func_80055194_main(sprite);
+    D_8010DF94_slot_synch = omAddObj(30, 0, 0, -1, func_8010AC14_slot_synch);
+    D_8010DF98_slot_synch = spark = HuMemAllocTag(0x1A0, 31000);
+    for (i = 0; i < 8; i++, spark++) {
+        if (i == 0) {
+            spark->model = func_8010C4C0_slot_synch(spr, &D_8010D868_slot_synch);
+        } else {
+            spark->model = func_8010D0A8_slot_synch(spr, D_8010DF98_slot_synch->model, &D_8010D868_slot_synch);
+        }
+        spark->active = 0;
+        *(u32 *)&spark->color = *(u32 *)&D_8010D868_slot_synch;
+        spark->frame = spark->speed = 0.0f;
+        spark->pos.x = spark->pos.y = spark->pos.z = 0.0f;
+        spark->vel.x = spark->vel.y = spark->vel.z = 0.0f;
+        spark->scale.x = spark->scale.y = spark->scale.z = 0.0f;
+        func_8001C258_main(spark->model, 4, 4);
+        hmf = &HmfModelData[spark->model];
+        hmf->unk40 = 0.0f;
+    }
+}
 
 void func_8010AC14_slot_synch(omObjData *obj) {
     HuSprite_Unk84_Struct *spr;
