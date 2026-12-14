@@ -433,7 +433,24 @@ void func_80106A80_boardresult(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80106CA8_boardresult);
+void func_80106CA8_boardresult(omObjData *obj) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8010EB60_boardresult[i]->rot.x = sindf(obj->rot.x);
+        D_8010EB60_boardresult[i]->rot.z = cosdf(obj->rot.x);
+    }
+    if (obj->work[0] == 0) {
+        obj->rot.x += 20.0f;
+        if (obj->rot.x >= 360.0f) {
+            obj->rot.x -= 360.0f;
+        }
+    } else if (obj->rot.x < 360.0f) {
+        obj->rot.x += 20.0f;
+    } else {
+        obj->rot.x = 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80106DA4_boardresult);
 
