@@ -623,7 +623,26 @@ void func_801079B0_mgresultboard(s32 arg0) {
     D_8010AB0C_mgresultboard = 0x14;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E6DC0", func_80107A58_mgresultboard);
+void func_80107A58_mgresultboard(void) {
+    s32 i;
+    s32 *flag;
+
+    if (D_8010AAF4_mgresultboard == 4.0f) {
+        D_8010AB0C_mgresultboard = 0;
+    }
+    if (D_8010AB0C_mgresultboard > 0) {
+        D_8010AB0C_mgresultboard--;
+    } else {
+        for (i = 0; i < 3; i++) {
+            flag = &(&D_8010AB00_mgresultboard)[i];
+            if (*flag == 1) {
+                HuAudFXStop((&D_8010AD96_mgresultboard)[i]);
+                *flag = 0;
+                HuAudFXPlay(0x15F);
+            }
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultboard/4E6DC0", D_8010AD0C_mgresultboard);
 
