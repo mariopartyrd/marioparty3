@@ -4,7 +4,22 @@ extern s16 D_8011A948_msetup;
 void func_8000BC48_main(u16, s32);
 void func_80118D48_msetup(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/513B70", func_80117910_msetup);
+f32 func_80054B1C_main(s16, s16, s16, s32, f32, f32);
+extern s16 D_800D418E_main;
+
+void func_80117910_msetup(s16 grp, s16 mem, s16 cam, s32 a3, f32 x, f32 y, f32 z) {
+    HuSprite *spr;
+    HuCamera *c;
+    f64 d;
+
+    spr = HuSprGrpData[grp]->members[mem];
+    c = &gCameraList[cam];
+    d = func_80054B1C_main(grp, mem, cam, a3, x, y);
+    if (d != 0.0) {
+        spr->unk_60 = c->viewports[D_800D418E_main].vp.vscale[0] * z / 4.0 / d / 1.3333333730697632;
+        spr->unk_64 = c->viewports[D_800D418E_main].vp.vscale[1] * z / 4.0 / d;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/513B70", func_80117A3C_msetup);
 
