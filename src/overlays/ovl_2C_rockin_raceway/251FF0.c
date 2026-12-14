@@ -50,7 +50,8 @@ typedef union RockinRacewayColor {
 
 extern omObjData *D_800EC1C0_minigame[];
 typedef struct RockinRacewaySprites {
-    /* 0x00 */ char unk00[6];
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
     /* 0x06 */ s16 unk06;
     /* 0x08 */ s16 unk08;
 } RockinRacewaySprites;
@@ -119,7 +120,9 @@ typedef struct RacewayModelRef {
     s16 model;
     f32 unk4;
     f32 unk8;
-    char padC[0x24];
+    Vec pos;
+    Vec vel;
+    Vec scale;
 } RacewayModelRef;
 extern RacewayModelRef *D_80111B5C_rockin_raceway;
 extern RacewayModelSave *D_80111B60_rockin_raceway;
@@ -165,6 +168,9 @@ extern RacewayCamStart D_80111350_rockin_raceway;
 extern s16 D_80111C2E_rockin_raceway;
 
 void func_80108ED4_rockin_raceway(omObjData *obj);
+
+void func_8010FA78_rockin_raceway(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
+extern RGBA D_801114D4_rockin_raceway;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
@@ -413,7 +419,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109208_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109384_rockin_raceway);
+void func_80109384_rockin_raceway(omObjData *obj) {
+    HuSprite_Unk84_Struct *spr;
+    RacewayModelRef *spark;
+    HmfModel *hmf;
+    s32 i;
+
+    if (D_80111B64_rockin_raceway != 0) {
+        return;
+    }
+    spr = func_80055194_main(D_80111B68_rockin_raceway->unk04);
+    spark = D_80111B5C_rockin_raceway;
+    for (i = 0; i < 16; i++, spark++) {
+        if (spark->unk0 == 0) {
+            continue;
+        }
+        hmf = &HmfModelData[spark->model];
+        if (hmf->unk18 & 4) {
+            continue;
+        }
+        spark->pos.x += spark->vel.x;
+        spark->pos.y += spark->vel.y;
+        spark->pos.z += spark->vel.z;
+        hmf->pos.x = spark->pos.x;
+        hmf->pos.y = spark->pos.y;
+        hmf->pos.z = spark->pos.z;
+        hmf->scale.x = spark->scale.x;
+        hmf->scale.y = spark->scale.y;
+        hmf->scale.z = spark->scale.z;
+        func_8010FA78_rockin_raceway(spark->model, spr, (s32)spark->unk4, &D_801114D4_rockin_raceway);
+        spark->unk4 += spark->unk8;
+        if ((s32)spark->unk4 >= spr->unk10) {
+            spark->unk0 = 0;
+            spark->unk4 = 0.0f;
+            hmf->unk18 |= 4;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801094EC_rockin_raceway);
 
