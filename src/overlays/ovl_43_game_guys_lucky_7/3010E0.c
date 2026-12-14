@@ -108,6 +108,17 @@ void func_80107EEC_game_guys_lucky_7(void);
 extern s16 D_8010D188_game_guys_lucky_7[];
 extern s16 D_8010D802_game_guys_lucky_7;
 
+typedef struct Lucky7SpriteDef {
+    /* 0x0 */ s32 file;
+    /* 0x4 */ s32 x;
+    /* 0x8 */ s32 y;
+} Lucky7SpriteDef;
+typedef struct Lucky7SpriteTable {
+    Lucky7SpriteDef entries[5];
+} Lucky7SpriteTable;
+extern const Lucky7SpriteTable D_8010D488_game_guys_lucky_7;
+extern u16 D_8010D71C_game_guys_lucky_7[];
+
 void func_801059A0_game_guys_lucky_7(void) {
     func_80105A28_game_guys_lucky_7();
 }
@@ -277,7 +288,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_801080E8_game_guys_lucky_7);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010826C_game_guys_lucky_7);
+void func_8010826C_game_guys_lucky_7(void) {
+    Lucky7SpriteTable defs = D_8010D488_game_guys_lucky_7;
+    u16 i;
+
+    for (i = 0; i < 5; i++) {
+        D_8010D71C_game_guys_lucky_7[i] = InitEspriteSlot(func_8000B838_main(defs.entries[i].file), 0, 0);
+        func_8000BCC8_main(D_8010D71C_game_guys_lucky_7[i], 0x2BC);
+        func_8000BBD4_main(D_8010D71C_game_guys_lucky_7[i], defs.entries[i].x, defs.entries[i].y);
+    }
+}
 
 void func_80108374_game_guys_lucky_7(void) {
     func_801083A0_game_guys_lucky_7();
