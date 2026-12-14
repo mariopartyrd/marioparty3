@@ -1,4 +1,7 @@
 #include "common.h"
+extern s32 D_80115244_mstory5;
+extern s16 D_8011524E_mstory5;
+void func_8004AAD0_main(s16, s8);
 
 void func_8010F41C_mstory5();
 
@@ -2995,4 +2998,20 @@ void func_8010F2BC_mstory5(void) {
 /* Unreferenced zero rodata that follows this function's jump table in the original. */
 const s32 D_80114D14_mstory5[3] = { 0, 0, 0 };
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010F41C_mstory5);
+void func_8010F41C_mstory5(void) {
+    f32 vol;
+    f32 step;
+    s32 i;
+
+    step = 0.35f;
+    vol = 0.0f;
+    if (D_80115244_mstory5 == 1) {
+        for (i = 0; i < 180; i++) {
+            func_8004AAD0_main(D_8011524E_mstory5, (s32)vol + 0x40);
+            vol += step;
+            HuPrcVSleep();
+        }
+        func_8004AAD0_main(D_8011524E_mstory5, 0x7F);
+    }
+    D_801152E4_mstory5 = func_801085D8_mstory5;
+}
