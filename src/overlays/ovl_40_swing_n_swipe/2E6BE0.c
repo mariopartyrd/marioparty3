@@ -6,7 +6,7 @@ extern u16 D_800D530C_main;
 
 void func_801066BC_swing_n_swipe(omObjData *);
 
-s32 func_8000B13C_main(void);
+s32 func_8000B13C_main(s32);
 
 void func_80106704_swing_n_swipe(void);
 
@@ -31,6 +31,12 @@ extern s16 D_8010BD46_swing_n_swipe;
 extern s16 D_8010C146_swing_n_swipe;
 extern s16 D_8010C148_swing_n_swipe;
 extern s16 D_8010C154_swing_n_swipe;
+
+void func_8010B23C_swing_n_swipe(omObjData *);
+s16 func_8010B8EC_swing_n_swipe(s32);
+extern u16 D_8010C1C0_swing_n_swipe[];
+extern u16 D_8010C1CC_swing_n_swipe[];
+extern s16 D_8010C1D0_swing_n_swipe[];
 
 void func_801059A0_swing_n_swipe(void) {
     func_801059BC_swing_n_swipe();
@@ -164,14 +170,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010AA
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B01C_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B100_swing_n_swipe);
+void func_8010B100_swing_n_swipe(omObjData *obj) {
+    s16 i;
+
+    for (i = 0; i < 5; i++) {
+        D_8010C1C0_swing_n_swipe[i] = func_8000B108_main(0x610005, 0x2B9);
+        Hu3DModelScaleSet(D_8010C1C0_swing_n_swipe[i], 1.5f, 1.5f, 1.0f);
+        func_8001C8A8_main(D_8010C1C0_swing_n_swipe[i], 0);
+    }
+    D_8010C1D0_swing_n_swipe[0] = func_8010B8EC_swing_n_swipe(0x610005);
+    D_8010C1CC_swing_n_swipe[0] = func_8000B108_main(0xB0006, 0x2B9);
+    D_8010C1D0_swing_n_swipe[1] = func_8010B8EC_swing_n_swipe(0xB0006);
+    func_8001C8A8_main(D_8010C1CC_swing_n_swipe[0], 0);
+    D_8010C1CC_swing_n_swipe[1] = func_8000B108_main(0x610004, 0x2B9);
+    D_8010C1D0_swing_n_swipe[2] = func_8010B8EC_swing_n_swipe(0x610004);
+    func_8001C8A8_main(D_8010C1CC_swing_n_swipe[1], 0);
+    obj->func = func_8010B23C_swing_n_swipe;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B23C_swing_n_swipe);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B840_swing_n_swipe);
 
-s16 func_8010B8EC_swing_n_swipe(void) {
-    s32 ret = func_8000B13C_main();
+s16 func_8010B8EC_swing_n_swipe(s32 id) {
+    s32 ret = func_8000B13C_main(id);
 
     if ((s16)ret < 0) {
         ret = -1;
