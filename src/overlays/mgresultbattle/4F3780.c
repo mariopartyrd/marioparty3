@@ -290,7 +290,36 @@ void func_80106EA0_mgresultbattle(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80106ED0_mgresultbattle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107260_mgresultbattle);
+typedef struct MrbSpark {
+    /* 0x00 */ u8 state;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ s32 delay;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 speed;
+} MrbSpark;
+extern MrbSpark D_80108A30_mgresultbattle[40];
+
+void func_80107260_mgresultbattle(f32 x, f32 y, f32 z, s32 n, f32 speed) {
+    s32 cnt;
+    s32 i;
+
+    cnt = 0;
+    for (i = 0; i < 40; i++) {
+        if (D_80108A30_mgresultbattle[i].state == 1) {
+            D_80108A30_mgresultbattle[i].state = 4;
+            D_80108A30_mgresultbattle[i].delay = cnt++;
+            D_80108A30_mgresultbattle[i].pos.x = x + (u8)(rand8() % 50);
+            D_80108A30_mgresultbattle[i].pos.y = y;
+            D_80108A30_mgresultbattle[i].pos.z = z + (u8)(rand8() % 50);
+            D_80108A30_mgresultbattle[i].unk18 = 0.0f;
+            D_80108A30_mgresultbattle[i].speed = speed;
+        }
+        if (cnt >= n) {
+            break;
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108908_mgresultbattle);
 
