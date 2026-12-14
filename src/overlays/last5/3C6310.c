@@ -40,6 +40,12 @@ typedef struct L5Spr {
 } L5Spr;
 extern L5Spr *D_80107578_last5;
 
+void func_80106100_last5(void);
+void func_80106768_last5(void);
+extern s32 D_80107558_last5[];
+s32 MBRand(f32);
+s32 BoardPlayerRankCalc(s32 player);
+
 void func_801059A0_last5(void) {
     s32 i;
 
@@ -129,7 +135,37 @@ void func_801066E0_last5(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80106768_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80107178_last5);
+void func_80107178_last5(void) {
+    s32 i;
+    s32 rank;
+    s32 count;
+
+    for (i = 0; i < 4; i++) {
+        D_80107558_last5[i] = BoardPlayerRankCalc(i);
+    }
+    for (rank = 0; rank < 4; rank++) {
+        for (count = 0, i = 0; i < 4; i++) {
+            if (D_80107558_last5[i] == rank) {
+                count++;
+                if (count >= 2) {
+                    D_80107558_last5[i] = rank + count - 1;
+                }
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        D_80107568_last5[D_80107558_last5[i]] = i;
+    }
+    if (MBRand(3.0f) == 0) {
+        func_80106100_last5();
+    } else {
+        func_80106768_last5();
+    }
+    D_800D530C_main = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_801072B0_last5(void) {
     if (WipeStatGet() == 0) {
