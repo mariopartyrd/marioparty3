@@ -513,7 +513,21 @@ void func_801070F8_boardresult(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80107598_boardresult);
+void func_80107598_boardresult(omObjData *obj) {
+    f32 s;
+    s32 i;
+    BoardResultSprSlot *slot;
+
+    s = sinf(obj->rot.x * 0.017453292519943295) * 0.3f + 1.0;
+    for (i = 0; i < obj->work[1]; i++) {
+        slot = D_8010EB88_boardresult;
+        HuSprScaleSet(slot[obj->work[0]].group, i, s, s);
+    }
+    obj->rot.x += 30.0f;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 extern s32 D_8010EB98_boardresult;
 void MBDCamera3Dto2D(Vec *, Vec2f *);
