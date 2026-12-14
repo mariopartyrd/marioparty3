@@ -95,10 +95,16 @@ void func_800E1310_minigame(omObjData *, f32);
 
 typedef struct StardustEffect {
     /* 0x00 */ s16 active;
-    /* 0x02 */ char unk02[0x26];
+    /* 0x02 */ s16 model[7];
+    /* 0x10 */ s16 curModel;
+    /* 0x12 */ char unk12[2];
+    /* 0x14 */ s16 timer;
+    /* 0x16 */ s16 state;
+    /* 0x18 */ char unk18[0x10];
     /* 0x28 */ Vec pos;
     /* 0x34 */ Vec vel;
-    /* 0x40 */ char unk40[0x3C];
+    /* 0x40 */ Vec spin;
+    /* 0x4C */ char unk4C[0x30];
 } StardustEffect; // sizeof 0x7C
 typedef struct StardustEffectList {
     /* 0x00 */ char unk00[8];
@@ -975,7 +981,26 @@ StardustEffect *func_8010E300_stardust_battle(s16 index) {
     return effect->active ? effect : NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E35C_stardust_battle);
+void func_8010E35C_stardust_battle(s16 index) {
+    StardustEffect *effect;
+
+    if (index < D_80114B2C_stardust_battle->count) {
+        effect = &D_80114B2C_stardust_battle->entries[index];
+        if (effect->active != 0) {
+            if (effect->state == 4) {
+                effect->state = 5;
+                effect->timer = 0;
+                guMtxIdentF((void *)HmfModelData[effect->model[effect->curModel]].mtx);
+                func_8004ACE0_main(0xAF, 0);
+                effect->spin.x = sindf(effect->vel.y) * 31.9999992847442627;
+                effect->spin.z = cosdf(effect->vel.y) * 31.9999992847442627;
+                effect->spin.y = 10.0f;
+            } else {
+                func_8010DF70_stardust_battle(index);
+            }
+        }
+    }
+}
 
 void func_8010E46C_stardust_battle(s16 index, f32 x, f32 y, f32 z) {
     StardustEffect *effect;
