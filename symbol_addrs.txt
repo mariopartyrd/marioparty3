@@ -1624,3 +1624,4 @@ D_800C9500_main = 0x800C9500; //size:0x4
 
 D_8010B018_mgresultboard = 0x8010B018; //size:0x30 segment:mgresultboard
 D_8010B048_mgresultboard = 0x8010B048; //size:0x30 segment:mgresultboard
+D_8011BE68_mstory2 = 0x8011BE68; // rom:0x4B2208 type:f32 size:0xC
