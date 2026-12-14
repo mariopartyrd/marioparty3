@@ -152,6 +152,11 @@ extern omObjData *D_80119AF0_msetup;
 f32 func_80054B1C_main(s16, s16, s16, s32, f32, f32);
 extern s16 D_800D418E_main;
 
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -445,7 +450,20 @@ void func_8010F320_msetup(Process *process, s32 slot, s16 arg2, s16 arg3) {
     work->unk14[(s16)slot] = arg3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010F33C_msetup);
+void func_8010F33C_msetup(s16 model, Vec *out, f32 (*mtx)[4]) {
+    f32 xform[4][4];
+    f32 world[4][4];
+    HmfModel *m;
+
+    m = &HmfModelData[model];
+    func_80088800_main(xform, m->pos.x, m->pos.y, m->pos.z);
+    func_80017D24_main(xform, m->rot.x, m->rot.y, m->rot.z);
+    func_80017CD0_main(xform, m->scale.x, m->scale.y, m->scale.z);
+    func_80018044_main(mtx, xform, world);
+    out->x = world[0][0] + world[1][0] + world[2][0] + world[3][0];
+    out->y = world[0][1] + world[1][1] + world[2][1] + world[3][1];
+    out->z = world[0][2] + world[1][2] + world[2][2] + world[3][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010F43C_msetup);
 
