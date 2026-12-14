@@ -123,6 +123,8 @@ typedef struct PpWork24 {
 void func_801093D4_parasol_plummet(omObjData *);
 extern omObjData *D_8010AC80_parasol_plummet[];
 
+extern u8 D_8010AC66_parasol_plummet;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -353,7 +355,42 @@ void func_80107E6C_parasol_plummet(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010803C_parasol_plummet);
+typedef struct ParasolIntroCam {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ f32 angle;
+    /* 0x10 */ s32 flags;
+} ParasolIntroCam;
+
+void func_8010803C_parasol_plummet(void) {
+    omObjData *obj = D_8010ABCC_parasol_plummet;
+    ParasolIntroCam *cam = obj->data;
+    s32 i;
+
+    cam->flags |= 1;
+    HuPrcSleep(120);
+    func_8001C814_main(obj->model[0], 4, 4);
+    cam->flags &= ~1;
+    while (D_8010AC66_parasol_plummet != 3) {
+        HuPrcVSleep();
+    }
+    func_8001C814_main(obj->model[0], 4, 0);
+    cam->x = 0.0f;
+    cam->y = -2000.0f;
+    cam->z = 0.0f;
+    cam->angle = 0.0f;
+    cam->flags |= 2;
+    cam->angle = 270.0f;
+    for (i = 0; i < 90; i++) {
+        cam->angle += 1.0f;
+        HuPrcVSleep();
+    }
+    cam->flags = (cam->flags & ~2) | 4;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80108178_parasol_plummet);
 
