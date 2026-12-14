@@ -2201,21 +2201,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112D1C_filesel);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112D38_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010B998_filesel);
-
-void func_8010BDC4_filesel(void) {
-    s16 x;
-    s16 y;
-
-    func_8010B5D4_filesel(D_8011447C_filesel.unk00, D_8011447C_filesel.unk08, D_8011447C_filesel.unk0C, &x, &y);
-    func_80105FBC_filesel(0x11, x, y);
-    func_80105F24_filesel(0x11);
-}
-
-void func_8010BE14_filesel(void) {
-    func_80105F54_filesel(0x11);
-}
-
 typedef struct FileselNameState {
     /* 0x00 */ s32 active;
     /* 0x04 */ s32 mode;
@@ -2230,6 +2215,165 @@ typedef struct FileselNameState {
 extern s32 D_80114470_filesel;
 extern FileselNameState D_80114478_filesel;
 void func_8010B6F4_filesel(s32);
+s32 func_801125E8_filesel(u8 *);
+
+s32 func_8010B998_filesel(s32 btn) {
+    s32 n;
+
+    if (btn & 0x1000) {
+        D_80114478_filesel.active = 1;
+        D_80114478_filesel.next = 11;
+        func_8010BE14_filesel();
+        func_8010B6F4_filesel(D_80114478_filesel.next);
+        return 0;
+    }
+    if (D_800D5558_main[0] & 0x8000) {
+        switch (D_80114478_filesel.next) {
+            case 7:
+            case 8:
+                HuAudFXPlay(1);
+                D_80114478_filesel.mode = 6;
+                break;
+            case 9:
+                HuAudFXPlay(1);
+                D_80114478_filesel.mode = 6;
+                if (D_80114478_filesel.col >= 13) {
+                    D_80114478_filesel.col = 12;
+                }
+                break;
+            case 10:
+                D_80114478_filesel.name[D_80114478_filesel.len] = 0;
+                if (D_80114478_filesel.len > 0) {
+                    HuAudFXPlay(0x2EF);
+                    D_80114478_filesel.len--;
+                } else {
+                    HuAudFXPlay(5);
+                }
+                D_80114478_filesel.name[D_80114478_filesel.len] = 0;
+                func_801076D0_filesel(10, (u32)D_80114478_filesel.name);
+                func_8010A978_filesel(D_80114478_filesel.len + 1);
+                break;
+            case 11:
+                HuAudFXPlay(2);
+                if ((((u16)D_80114478_filesel.name[0] << 8) | (u16)D_80114478_filesel.name[1]) & 0xFFFF) {
+                    return 11;
+                }
+                bcopy(&D_80114478_filesel.name[16], D_80114478_filesel.name, 0x20);
+                func_801076D0_filesel(10, (u32)D_80114478_filesel.name);
+                n = func_801125E8_filesel((u8 *)D_80114478_filesel.name);
+                D_80114478_filesel.name[n] = 0;
+                D_80114478_filesel.len = n;
+                func_8010A978_filesel(n + 1);
+                break;
+        }
+        func_8010B6F4_filesel(D_80114478_filesel.next);
+        func_8010B684_filesel(D_80114478_filesel.mode);
+        return 0;
+    }
+    if (D_800D5558_main[0] & 0x4000) {
+        D_80114478_filesel.name[D_80114478_filesel.len] = 0;
+        if (D_80114478_filesel.len > 0) {
+            HuAudFXPlay(0x2EF);
+            D_80114478_filesel.len--;
+            D_80114478_filesel.name[D_80114478_filesel.len] = 0;
+            func_801076D0_filesel(10, (u32)D_80114478_filesel.name);
+            func_8010A978_filesel(D_80114478_filesel.len + 1);
+        } else {
+            if (D_80114478_filesel.next == 11) {
+                return -1;
+            }
+            HuAudFXPlay(1);
+            D_80114478_filesel.next = 11;
+            func_8010BE14_filesel();
+            func_8010B6F4_filesel(D_80114478_filesel.next);
+        }
+        func_8010B684_filesel(D_80114478_filesel.mode);
+        return 0;
+    }
+    if (btn & 0x800) {
+        D_80114478_filesel.active = 0;
+        func_8010B6F4_filesel(-1);
+        D_80114478_filesel.row = 4;
+        func_8010BDC4_filesel();
+        return 0;
+    }
+    if (btn & 0x400) {
+        D_80114478_filesel.active = 0;
+        func_8010B6F4_filesel(-1);
+        D_80114478_filesel.row = 0;
+        func_8010BDC4_filesel();
+        return 0;
+    }
+    if (btn & 0x200) {
+        HuAudFXPlay(1);
+        switch (D_80114478_filesel.next) {
+            case 10:
+                D_80114478_filesel.next = 11;
+                break;
+            case 11:
+                D_80114478_filesel.next = 10;
+                break;
+        }
+        func_8010B6F4_filesel(D_80114478_filesel.next);
+        return 0;
+    }
+    if (btn & 0x100) {
+        HuAudFXPlay(1);
+        switch (D_80114478_filesel.next) {
+            case 10:
+                D_80114478_filesel.next = 11;
+                break;
+            case 11:
+                D_80114478_filesel.next = 10;
+                break;
+        }
+        func_8010B6F4_filesel(D_80114478_filesel.next);
+    } else if (btn & 0x2000) {
+        HuAudFXPlay(1);
+        switch (D_80114478_filesel.mode) {
+            case 5:
+                D_80114478_filesel.mode = 6;
+                break;
+            case 4:
+                D_80114478_filesel.mode = 6;
+                break;
+            case 6:
+                D_80114478_filesel.mode = 6;
+                break;
+        }
+        func_8010B684_filesel(D_80114478_filesel.mode);
+    } else if (btn & 0x10) {
+        HuAudFXPlay(1);
+        switch (D_80114478_filesel.mode) {
+            case 5:
+                D_80114478_filesel.mode = 6;
+                break;
+            case 4:
+                D_80114478_filesel.mode = 6;
+                break;
+            case 6:
+                D_80114478_filesel.mode = 6;
+                break;
+        }
+        func_8010B684_filesel(D_80114478_filesel.mode);
+    }
+    return 0;
+}
+
+void func_8010BDC4_filesel(void) {
+    s16 x;
+    s16 y;
+
+    func_8010B5D4_filesel(D_8011447C_filesel.unk00, D_8011447C_filesel.unk08, D_8011447C_filesel.unk0C, &x, &y);
+    func_80105FBC_filesel(0x11, x, y);
+    func_80105F24_filesel(0x11);
+}
+
+void func_8010BE14_filesel(void) {
+    func_80105F54_filesel(0x11);
+}
+
+/* FileselNameState moved above func_8010B998_filesel */
 
 s32 func_8010BE30_filesel(s32 btn) {
     s32 m;
