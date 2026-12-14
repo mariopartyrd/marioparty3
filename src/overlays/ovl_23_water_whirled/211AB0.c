@@ -54,6 +54,9 @@ extern Vec D_8010A1A0_water_whirled[];
 extern s32 D_8010A3AC_water_whirled[];
 extern Vec D_8010A880_water_whirled[][20];
 
+extern u16 D_800EC280_minigame;
+void func_800DFCDC_minigame(f32, f32, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
 
 void func_80105D64_water_whirled(void) {
@@ -214,7 +217,31 @@ void func_801086A0_water_whirled(omObjData *obj, f32 x, f32 z) {
     obj->rot.z = data->tilt.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80108898_water_whirled);
+void func_80108898_water_whirled(omObjData *obj, WaterWhirledHitSphere *sphere) {
+    WaterWhirledPlayerWork *work = obj->data;
+    WaterWhirledPlayerWork *other;
+    omObjData *target;
+    f32 x = sphere->pos.x;
+    f32 z = sphere->pos.z;
+    f32 dx;
+    f32 dz;
+    f32 dist;
+    s32 i;
+
+    for (i = 0; i < D_800EC280_minigame; i++) {
+        target = D_800EC598_minigame[i];
+        other = target->data;
+        if (work != other) {
+            dx = target->trans.x - (x + D_800EBE2C_minigame);
+            dz = target->trans.z - (z + D_800EC5D8_minigame);
+            dist = HuSqrtf(dx * dx + dz * dz) - (other->size + work->size);
+            if (dist < 0.0f) {
+                func_800DFCDC_minigame(dx, dz, dist);
+                work->unk54 = i;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801089C0_water_whirled);
 
