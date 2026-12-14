@@ -31,6 +31,9 @@ extern omObjData *D_800EC1C0_minigame[];
 
 void func_800E3628_minigame(s16, s32);
 
+extern omObjData *D_800EBE70_minigame[];
+extern s32 D_80108634_ice_rink_risk;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801059A0_ice_rink_risk);
 
 void func_80105E34_ice_rink_risk(void) {
@@ -45,7 +48,22 @@ void func_80105E60_ice_rink_risk(void) {
     HuAudFXPlay(0x3D3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80105EA4_ice_rink_risk);
+void func_80105EA4_ice_rink_risk(void) {
+    omObjData *obj;
+    s32 i;
+
+    for (i = 0; i < D_801085F8_ice_rink_risk; i++) {
+        obj = D_800EBE70_minigame[i];
+        func_8001C258_main(obj->model[2], 4, 0);
+        func_8001C6A8_main(obj->model[2], 0.0f);
+        Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y, obj->trans.z);
+        Hu3DModelScaleSet(obj->model[2], 1.2f, 1.2f, 1.2f);
+        func_8001C258_main(obj->model[0], 4, 4);
+        func_8001C258_main(obj->model[1], 4, 4);
+        obj->func = NULL;
+    }
+    D_80108634_ice_rink_risk = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80105FAC_ice_rink_risk);
 
