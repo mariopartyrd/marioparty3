@@ -23,6 +23,15 @@ void func_800E4E30_minigame(omObjData *);
 extern s16 D_8010C144_swing_n_swipe;
 extern s16 D_8010C168_swing_n_swipe;
 
+void func_80106AD0_swing_n_swipe(void);
+void func_80108158_swing_n_swipe(void);
+void func_8010A3FC_swing_n_swipe(void);
+extern s16 D_8010BD44_swing_n_swipe;
+extern s16 D_8010BD46_swing_n_swipe;
+extern s16 D_8010C146_swing_n_swipe;
+extern s16 D_8010C148_swing_n_swipe;
+extern s16 D_8010C154_swing_n_swipe;
+
 void func_801059A0_swing_n_swipe(void) {
     func_801059BC_swing_n_swipe();
 }
@@ -43,7 +52,46 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80105C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80105EE0_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80106154_swing_n_swipe);
+void func_80106154_swing_n_swipe(omObjData *obj) {
+    switch (D_8010BD44_swing_n_swipe) {
+        case 0:
+            if (WipeStatGet() == 1) {
+                return;
+            }
+            HuAudSeqPlay(0x44);
+            D_8010BD44_swing_n_swipe++;
+            break;
+        case 1:
+            D_8010C154_swing_n_swipe = 1;
+            if (D_8010BD46_swing_n_swipe++ >= 30) {
+                D_8010BD46_swing_n_swipe = 0;
+                D_8010BD44_swing_n_swipe++;
+            }
+            break;
+        case 2:
+            D_8010C148_swing_n_swipe = 1;
+            D_8010BD44_swing_n_swipe++;
+            break;
+        case 3:
+            if (D_8010BD46_swing_n_swipe++ >= 60) {
+                D_8010BD46_swing_n_swipe = 0;
+                D_8010BD44_swing_n_swipe++;
+            }
+            break;
+        case 4:
+            D_8010C146_swing_n_swipe = 1;
+            D_8010BD44_swing_n_swipe++;
+            break;
+        case 5:
+            if (D_8010C146_swing_n_swipe == 0) {
+                obj->func = func_80105EE0_swing_n_swipe;
+            }
+            break;
+    }
+    func_80106AD0_swing_n_swipe();
+    func_80108158_swing_n_swipe();
+    func_8010A3FC_swing_n_swipe();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80106290_swing_n_swipe);
 

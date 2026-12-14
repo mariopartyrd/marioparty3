@@ -3,6 +3,7 @@ osRomBase = 0x80000308;
 
 D_801155E0_vine_with_me = 0x801155E0;
 D_801155E4_vine_with_me = 0x801155E4;
+D_8010BD46_swing_n_swipe = 0x8010BD46;
 D_8011564A_vine_with_me = 0x8011564A;
 D_8011564C_vine_with_me = 0x8011564C;
 D_8011565C_vine_with_me = 0x8011565C;
