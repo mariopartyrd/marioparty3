@@ -25,7 +25,7 @@ void func_80108820_mgresultduel(void);
 extern void (*D_80109328_mgresultduel)(void);
 void func_80108E2C_mgresultduel(void);
 void func_80106744_mgresultduel();
-void func_80106574_mgresultduel(void);
+void func_80106574_mgresultduel(omObjData *obj);
 void func_80106054_mgresultduel(void);
 void func_80106544_mgresultduel(omObjData *);
 void func_80106270_mgresultduel(omObjData *);
@@ -306,7 +306,19 @@ void func_80106560_mgresultduel(void) {
     D_8010933C_mgresultduel = func_80106574_mgresultduel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106574_mgresultduel);
+void func_80106574_mgresultduel(omObjData *obj) {
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[3]].unk02, 0, 30, 0);
+    func_8001C814_main(obj->model[1], 2, 0);
+    func_8001C814_main(obj->model[1], 4, 4);
+    func_80106850_mgresultduel(obj, HmfModelData[obj->motion[3]].unk02);
+    func_8001C92C_main(obj->model[1], 1.0f);
+    while (HmfModelData[obj->model[1]].unk40 > 0.0f) {
+        HuPrcVSleep();
+    }
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[4]].unk02, 0, 30, 2);
+    func_80106850_mgresultduel(obj, HmfModelData[obj->motion[4]].unk02);
+    D_8010933C_mgresultduel = (void (*)(void))func_80106270_mgresultduel;
+}
 
 void func_80106730_mgresultduel(void) {
     D_8010933C_mgresultduel = func_80106744_mgresultduel;
