@@ -1,4 +1,6 @@
 #include "common.h"
+extern u8 D_80111C04_mstory4[];
+
 typedef struct Unk {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ char unk_02[2];
@@ -776,9 +778,6 @@ void func_8010C080_mstory4(omObjData *obj) {
     func_80107480_mstory4(obj, 0.0f, 180.0f, 0.0f, 40);
     D_801122A4_mstory4 = func_8010BAF0_mstory4;
 }
-
-
-
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C8050", D_80111F10_mstory4);
 
@@ -1938,7 +1937,45 @@ void func_80111430_mstory4(s16 model, f32 x, f32 y, f32 z, s16 count, s32 random
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C8050", func_80111740_mstory4);
+void func_80111740_mstory4(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    PtclWork *work = (PtclWork *)HmfModelData[model].unkBC;
+    PtclEnt *ent;
+    u16 n;
+    s16 i;
+    s16 k;
+    f32 vx, vy, vz;
+
+    if (work->unk00 == -1) {
+        n = hmf->unk1A;
+    } else {
+        n = hmf->unk60[work->unk00].unk2E;
+    }
+    ent = work->entries;
+    if (work->tick >= 50) {
+        if (!(work->flags & 1)) {
+            return;
+        }
+        work->tick = 0;
+    }
+    for (i = 0; i < (s16)n; i++, ent++) {
+        if (ent->scale > 0.0f) {
+            k = (s16)ent->frame;
+            ent->anim += 1.0f;
+            ent->r = D_80111C04_mstory4[k * 3 + 0];
+            ent->g = D_80111C04_mstory4[k * 3 + 1];
+            ent->b = D_80111C04_mstory4[k * 3 + 2];
+            vx = ent->vel.x * ent->life;
+            vy = ent->vel.y * ent->life;
+            vz = ent->vel.z * ent->life;
+            ent->pos.x += vx;
+            ent->pos.y += vy;
+            ent->pos.z += vz;
+            ent->life *= 0.9f;
+            ent->scale -= 0.05f;
+        }
+    }
+}
 
 void func_801118F8_mstory4(s32 arg0, s32 arg1) {
     if (D_801122AC_mstory4[arg0].active == 0) {
