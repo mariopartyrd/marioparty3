@@ -122,12 +122,15 @@ typedef struct {
 
 typedef struct BroadsideEntry1C {
     /* 0x00 */ s8 unk00;
-    /* 0x01 */ char unk01[7];
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ s32 unk04;
     /* 0x08 */ s8 unk08;
     /* 0x09 */ char unk09;
     /* 0x0A */ s16 unk0A;
     /* 0x0C */ s16 unk0C;
-    /* 0x0E */ char unk0E[0xE];
+    /* 0x0E */ char unk0E[2];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ char unk14[8];
 } BroadsideEntry1C;
 
 #define VECMagXZ(a) sqrtf(((a)->x * (a)->x) + ((a)->z * (a)->z))
@@ -269,7 +272,31 @@ void func_8010A81C_baby_bowser_broadside(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A8C4_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A9D4_baby_bowser_broadside);
+s16 func_8010A9D4_baby_bowser_broadside(s16 model, f32 arg1, s16 arg2, s32 arg3) {
+    BroadsideEntry1C *entry = D_8011001C_baby_bowser_broadside;
+    HmfModel *m;
+    s16 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->unk00 == 0) {
+            entry->unk0C = Hu3DModelLink(model);
+            func_8001C258_main(entry->unk0C, 4, 4);
+            m = &HmfModelData[entry->unk0C];
+            m->unk40 = 0.0f;
+            m->unk44 = 0.0f;
+            if (m->hmf->unk98 != NULL) {
+                m->hmf->unk98->unk08 = 0;
+            }
+            entry->unk0A = arg2;
+            entry->unk04 = arg3;
+            entry->unk10 = arg1;
+            entry->unk08 = -1;
+            entry->unk00 = 1;
+            break;
+        }
+    }
+    return i;
+}
 
 s32 func_8010AADC_baby_bowser_broadside(s16 model) {
     BroadsideEntry1C *entry = D_8011001C_baby_bowser_broadside;
