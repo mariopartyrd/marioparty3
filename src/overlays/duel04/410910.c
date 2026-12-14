@@ -5,7 +5,7 @@ extern omObjData *D_8011B4FC_duel04;
 extern void *D_80119CE0_duel04;
 extern s16 D_80119CE4_duel04;
 
-extern s32 D_8011B518_duel04;
+extern Object *D_8011B518_duel04;
 extern Vec D_80105540_name_81;
 
 void func_800FC8C4_name_81(Vec *);
@@ -205,6 +205,9 @@ extern f32 D_8011B50C_duel04;
 void func_8010E408_duel04(void);
 extern Process *D_80119CDC_duel04;
 extern f32 D_8011B514_duel04;
+
+void func_800DD41C_name_81(Vec *);
+void func_800DD554_name_81(void);
 
 void func_801059D0_duel04(void) {
     mbCameraBtnF = 1;
@@ -683,7 +686,24 @@ void func_8010EA94_duel04(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010EAF0_duel04);
+void func_8010EAF0_duel04(void) {
+    f32 t;
+    s32 i;
+
+    func_8001C814_main(D_8011B518_duel04->omObj1->model[0], 1, 2);
+    func_80032FF8_main(D_80119CE4_duel04, 1);
+    func_8001C448_main(D_8011B518_duel04->omObj1->model[0]);
+    func_800DD41C_name_81(&D_8011B518_duel04->coords);
+    for (i = 0, t = 0.0f; t <= 1.0f; i++) {
+        func_8001C92C_main(D_8011B518_duel04->omObj1->model[0], t);
+        HuPrcVSleep();
+        if (i == 10) {
+            func_800DD554_name_81();
+        }
+        t += 0.05f;
+    }
+    func_8001C92C_main(D_8011B518_duel04->omObj1->model[0], 1.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_8010EC0C_duel04);
 
