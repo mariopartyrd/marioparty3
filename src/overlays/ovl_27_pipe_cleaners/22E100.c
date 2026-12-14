@@ -294,7 +294,22 @@ void func_8010638C_pipe_cleaners(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801063E8_pipe_cleaners);
+void func_801063E8_pipe_cleaners(omObjData *obj, s32 dir) {
+    dir &= 3;
+    if (dir == 0) {
+        D_800D5558_main[GwPlayer[obj->work[0]].pad] = 0x4000;
+        D_800D20A1_main[GwPlayer[obj->work[0]].pad] = 60;
+    } else if (dir == 1) {
+        D_800D5558_main[GwPlayer[obj->work[0]].pad] = 0x8000;
+        D_800D20A1_main[GwPlayer[obj->work[0]].pad] = 60;
+    } else if (dir == 2) {
+        D_800D5558_main[GwPlayer[obj->work[0]].pad] = 0x4000;
+        D_800D20A1_main[GwPlayer[obj->work[0]].pad] = -60;
+    } else if (dir == 3) {
+        D_800D5558_main[GwPlayer[obj->work[0]].pad] = 0x8000;
+        D_800D20A1_main[GwPlayer[obj->work[0]].pad] = -60;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106540_pipe_cleaners);
 
