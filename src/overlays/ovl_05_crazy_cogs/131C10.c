@@ -104,6 +104,23 @@ extern CrazyCogsObjSlot84 *D_8010DEB0_crazy_cogs;
 
 void func_80088800_main(f32 *mtx, f32 x, f32 y, f32 z);
 
+typedef struct CrazyCogsPlayerWork {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05[0xAF];
+} CrazyCogsPlayerWork; // sizeof 0xB4
+extern s16 D_8010BA30_crazy_cogs;
+extern s16 D_8010BA32_crazy_cogs;
+extern f32 D_8010BA34_crazy_cogs;
+extern f32 D_8010BA38_crazy_cogs;
+extern omObjData *D_800EC1C0_minigame[];
+void func_8000BC48_main(u16, s32);
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E1404_minigame(omObjData *, f32, f32);
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -217,7 +234,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801061CC_
 void func_80106268_crazy_cogs(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80106270_crazy_cogs);
+void func_80106270_crazy_cogs(omObjData *obj) {
+    CrazyCogsPlayerWork *work;
+
+    D_8010BA34_crazy_cogs = 160.0f;
+    D_8010BA38_crazy_cogs = 120.0f;
+    D_8010BA30_crazy_cogs = func_8000B838_main(0x260000);
+    D_8010BA32_crazy_cogs = InitEspriteSlot(D_8010BA30_crazy_cogs, 0, 0);
+    func_8000BC48_main(D_8010BA32_crazy_cogs, 0x5000);
+    func_8000BBD4_main(D_8010BA32_crazy_cogs, D_8010BA34_crazy_cogs, D_8010BA38_crazy_cogs);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    work = HuMemAllocTag(sizeof(CrazyCogsPlayerWork), 31000);
+    obj->data = work;
+    memset(work, 0, sizeof(CrazyCogsPlayerWork));
+    work->unk03 = 1;
+    work->unk04 = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.5f);
+    func_800E1310_minigame(obj, 10.0f);
+    func_800E1404_minigame(D_800EC1C0_minigame[0], 0.0f, 360.0f);
+    obj->model[0] = -1;
+    obj->func = (void (*)(omObjData *))func_80106268_crazy_cogs;
+}
 
 void func_801063DC_crazy_cogs(void) {
     D_8010B9F0_crazy_cogs = omAddObj(500, 1, 0, -1, func_80106270_crazy_cogs);
