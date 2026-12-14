@@ -242,7 +242,30 @@ void func_80106EC0_mgresultdealer(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", D_801099A8_mgresultdealer);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80106EEC_mgresultdealer);
+extern s32 D_801098FC_mgresultdealer[];
+s16 HmfAnimRead(HmfData *, s32, char *);
+void func_80013390_main(s16, s32, s32, void (*)(s16));
+void func_801072A8_mgresultdealer(s16);
+void func_8010705C_mgresultdealer(void);
+
+void func_80106EEC_mgresultdealer(void) {
+    s16 i;
+    s16 model;
+
+    for (i = 0; i < 4; i++) {
+        model = func_8000B108_main(D_801098FC_mgresultdealer[i], 0x2A9);
+        D_801099F8_mgresultdealer[i] = model;
+        func_8003302C_main(HmfAnimRead(HmfModelData[model].hmf, 0xB0048, "e268p01_I8"), i * 2);
+        Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+        func_8001C2FC_main(model, 0x20000, 0x20000);
+        func_8001C448_main(model);
+        func_8001C954_main(model);
+        func_8001C514_main(model);
+        func_80013390_main(model, -1, 0, func_801072A8_mgresultdealer);
+        func_8001C8A8_main(model, 2);
+    }
+    omAddObj(10, 10, 10, -1, (void (*)(omObjData *))func_8010705C_mgresultdealer);
+}
 
 void func_8010705C_mgresultdealer(void) {
     s16 i;
