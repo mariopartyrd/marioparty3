@@ -65,6 +65,12 @@ void func_8010CF00_river_raiders(omObjData *obj);
 void func_8010D0F8_river_raiders(void);
 extern const s16 D_8010D9BC_river_raiders[];
 
+typedef struct RiverRaidersState {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 steer;
+    /* 0x06 */ s16 timer;
+} RiverRaidersState;
+
 void func_801059A0_river_raiders(void) {
     func_8010D268_river_raiders();
 }
@@ -233,7 +239,31 @@ void func_8010716C_river_raiders(s32 arg0) {
     func_80106AF8_river_raiders(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80107188_river_raiders);
+void func_80107188_river_raiders(omObjData *obj) {
+    RiverRaidersState *state = (RiverRaidersState *)&D_8010DE94_river_raiders;
+    u16 player = obj->work[0];
+
+    state->steer = 0;
+    state->timer--;
+    if (state->timer <= 0) {
+        state->timer = 0;
+    }
+    if ((u16)(state->timer % 3) < 2) {
+        func_8001C258_main(obj->model[5], 4, 0);
+        func_8001C258_main(obj->model[1], 4, 0);
+    } else {
+        func_8001C258_main(obj->model[5], 4, 4);
+        func_8001C258_main(obj->model[1], 4, 4);
+    }
+    if (state->timer < 31) {
+        if (D_800CBB6E_main[GwPlayer[player].pad] < -29) {
+            state->steer = 1;
+        }
+        if (D_800CBB6E_main[GwPlayer[player].pad] >= 30) {
+            state->steer = 2;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801072FC_river_raiders);
 
