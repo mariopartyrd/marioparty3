@@ -360,6 +360,7 @@ NOP_OBJECTS := \
 	build/src/overlays/mstory3/4B29E0.c.o \
 	build/src/overlays/mstory2/49BD40.c.o \
 	build/src/overlays/mstory2/49DF30.c.o \
+	build/src/overlays/mstory2/4A7540.c.o \
 	build/src/overlays/mstory2/4AC200.c.o \
 	build/src/overlays/duel02/3EC590.c.o \
 	build/src/overlays/ovl_34_bowser_toss/291020.c.o \

@@ -2219,12 +2219,14 @@ segments:
     exclusive_ram_id: minigame # ovl_6C
     bss_size: 0x450
     subsegments:
-      - [0x49BD40, c] # TODO: split at 4A7540 and 4B0E80? Having issues with rodata.
+      - [0x49BD40, c] # TODO: split at 4B0E80? Its .text padding needs 16-byte alignment, but the segment rodata at 0x4B2208 is only 8-aligned.
       - [0x49DF30, c]
+      - [0x4A7540, c]
       - [0x4AC200, c]
       - [0x4B1CC0, data, 49BD40] #8011B920
       - [0x4B2180, .rodata, 49BD40] #8011BDE0
       - [0x4B2208, .rodata, 49DF30] #8011BE68
+      - [0x4B25E0, .rodata, 4A7540] #8011C240
       - [0x4B2790, .rodata, 4AC200] #8011C3F0
       - {0x4B29E0, type: bss, vram: 0x8011C640, name: mstory2_bss}
 
