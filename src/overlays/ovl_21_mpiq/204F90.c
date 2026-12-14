@@ -93,6 +93,8 @@ extern u16 D_8010C9C0_mpiq;
 extern s32 D_8010C9E8_mpiq[];
 void func_800DDD94_minigame(omObjData *);
 
+void func_801069F8_mpiq(s32 player);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 void func_80105C60_mpiq(omObjData *obj) {
@@ -432,7 +434,22 @@ void func_80108A3C_mpiq(f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108B74_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108D10_mpiq);
+void func_80108D10_mpiq(void) {
+    s32 i;
+
+    while (TRUE) {
+        for (i = 0; i < 4; i++) {
+            if (GwPlayer[i].stat & 1) {
+                D_800CDA7C_main[GwPlayer[i].pad] &= 0x1FFF;
+                D_800D5558_main[GwPlayer[i].pad] &= 0x1FFF;
+            }
+            if ((func_800E6E8C_minigame() & 0xFF) == 2 && (GwPlayer[i].stat & 1)) {
+                func_801069F8_mpiq(i);
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108E20_mpiq);
 
