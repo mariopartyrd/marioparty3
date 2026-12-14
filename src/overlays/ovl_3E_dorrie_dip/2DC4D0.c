@@ -96,6 +96,22 @@ extern f32 D_8010A244_dorrie_dip;
 extern s32 D_8010A220_dorrie_dip;
 void func_80106668_dorrie_dip(omObjData *);
 
+typedef struct DorriePlayerWork {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ u16 unk50;
+    /* 0x52 */ char unk52[5];
+    /* 0x57 */ s8 pad;
+    /* 0x58 */ char unk58;
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char unk5A[2];
+    /* 0x5C */ s32 unk5C;
+    /* 0x60 */ s32 unk60;
+} DorriePlayerWork;
+extern u8 D_8010A1F8_dorrie_dip;
+extern s32 D_8010A240_dorrie_dip;
+void func_80109F00_dorrie_dip(void);
+void func_800DDD94_minigame(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 void func_80105B44_dorrie_dip(f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f32 z) {
@@ -195,7 +211,32 @@ void func_80106DB8_dorrie_dip(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106E14_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107360_dorrie_dip);
+void func_80107360_dorrie_dip(omObjData *obj) {
+    DorriePlayerWork *work = obj->data;
+    f32 x = obj->trans.x;
+    f32 z = obj->trans.z;
+
+    D_800CBB6E_main[work->pad] = 0;
+    D_800D20A1_main[work->pad] = 0;
+    if (GwPlayer[work->player].stat & 1) {
+        D_800CDA7C_main[work->pad] = 0;
+        D_800D5558_main[work->pad] = 0;
+    }
+    if ((func_800E6E8C_minigame() & 0xFF) == 2 && (GwPlayer[work->player].stat & 1)) {
+        func_80109F00_dorrie_dip();
+    }
+    func_800DDD94_minigame(obj);
+    if (work->unk5C == 0x200) {
+        D_8010A1F8_dorrie_dip = 3;
+        if (work->unk5C == 0x200 && work->unk50 == 0x80 && !(D_8010A240_dorrie_dip & 1)) {
+            D_8010A240_dorrie_dip |= 1;
+            func_80106BC0_dorrie_dip();
+        }
+    }
+    work->unk60 = 0;
+    obj->trans.x = x;
+    obj->trans.z = z;
+}
 
 void func_801074CC_dorrie_dip(void) {
     omAddPrcObj(func_801074F8_dorrie_dip, 80, 0, 0);
