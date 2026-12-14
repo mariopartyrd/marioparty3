@@ -2437,7 +2437,21 @@ void func_8010E77C_option(s32 x, s32 arg1, s32 angle) {
     func_80112028_option(1, (s32)(x + sindf(angle * 18) * 4.0f) - 2, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010E7FC_option);
+void func_8010E7FC_option(s32 x0, s32 y0, s32 x1, s32 y1, s32 n) {
+    s32 i;
+    s32 dx;
+    s32 dy;
+    f32 t;
+
+    i = 0;
+    dx = x1 - x0;
+    dy = y1 - y0;
+    do {
+        HuPrcVSleep();
+        t = (f32)i / (f32)n;
+        func_80112028_option(1, (s32)(dx * t + x0), (s32)(dy * t + y0));
+    } while (i != n && (i++, TRUE));
+}
 
 typedef struct SoundTestEntry {
     /* 0x00 */ s32 msg;
