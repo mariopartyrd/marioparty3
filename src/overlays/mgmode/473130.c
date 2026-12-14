@@ -7,6 +7,9 @@ extern s16 D_8011B458_mgmode[];
 
 void func_80116A48_mgmode(s32, s16, f32, f32);
 
+extern s8 D_8011B430_mgmode[];
+extern u8 D_8011B434_mgmode;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010BEC0_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010CB20_mgmode);
@@ -59,7 +62,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010F348_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010F648_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80110420_mgmode);
+u8 func_80110420_mgmode(s16 index) {
+    s16 i;
+
+    D_8011B434_mgmode = 0;
+    if (D_800A6D44_main[index].minigameType != 3) {
+        for (i = 0; i < 4; i++) {
+            if (GwPlayer[i].bonusCoin + GwPlayer[i].gameCoin >= 10) {
+                D_8011B430_mgmode[D_8011B434_mgmode] = i;
+                D_8011B434_mgmode++;
+            }
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            if (GwPlayer[i].bonusCoin == 0) {
+                D_8011B430_mgmode[D_8011B434_mgmode] = i;
+                D_8011B434_mgmode++;
+            }
+        }
+    }
+    return D_8011B434_mgmode;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80110554_mgmode);
 
