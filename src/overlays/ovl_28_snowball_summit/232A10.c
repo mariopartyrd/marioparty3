@@ -63,7 +63,9 @@ typedef struct SnowballSummitSlot40 {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ char unk_04[0xC];
     /* 0x10 */ u32 unk_10;
-    /* 0x14 */ char unk_14[0x2C];
+    /* 0x14 */ char unk_14[4];
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ char unk_1C[0x24];
 } SnowballSummitSlot40; // sizeof 0x40
 
 extern SnowballSummitSlot40 D_8010FC30_snowball_summit[16];
@@ -235,6 +237,12 @@ typedef struct SnowballTurn {
     /* 0x04 */ f32 unk04;
     /* 0x08 */ f32 angle;
 } SnowballTurn;
+
+void func_8010DB10_snowball_summit(SnowballSummitSlot40 *ball);
+void func_8010DD00_snowball_summit(SnowballSummitSlot40 *ball);
+void func_8010DFD0_snowball_summit(SnowballSummitSlot40 *ball);
+void func_8010E2F4_snowball_summit(SnowballSummitSlot40 *ball);
+void func_8010E824_snowball_summit(SnowballSummitSlot40 *ball);
 
 void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
@@ -1052,7 +1060,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010E824_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010EA68_snowball_summit);
+void func_8010EA68_snowball_summit(void) {
+    SnowballSummitSlot40 *slot;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        slot = &D_8010FC30_snowball_summit[i];
+        if (slot->unk_00 > 0 && slot->unk_18 == 0) {
+            if (slot->unk_10 != -1) {
+                func_8010DD00_snowball_summit(slot);
+            } else {
+                func_8010DFD0_snowball_summit(slot);
+            }
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        slot = &D_8010FC30_snowball_summit[i];
+        if (slot->unk_00 > 0 && slot->unk_18 == 0) {
+            func_8010DB10_snowball_summit(slot);
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        slot = &D_8010FC30_snowball_summit[i];
+        if (slot->unk_00 > 0 && slot->unk_18 == 0) {
+            func_8010E824_snowball_summit(slot);
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        slot = &D_8010FC30_snowball_summit[i];
+        if (slot->unk_00 > 0 && slot->unk_00 < 20 && slot->unk_18 == 1) {
+            func_8010E2F4_snowball_summit(slot);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010EBC0_snowball_summit);
 
