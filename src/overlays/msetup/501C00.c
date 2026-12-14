@@ -102,6 +102,8 @@ void func_8010BC18_msetup(s32, s16);
 extern s16 D_8011AA2E_msetup;
 void func_8010BBF4_msetup(s16);
 
+extern s16 D_8011AA4A_msetup;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801059A0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105C4C_msetup);
@@ -157,8 +159,8 @@ s32 func_8010610C_msetup(u32 seed) {
     return seed - lo * 16807;
 }
 
-void func_801061E0_msetup(void) {
-    D_8011941C_msetup = func_8010610C_msetup(D_8011941C_msetup);
+s32 func_801061E0_msetup(void) {
+    return D_8011941C_msetup = func_8010610C_msetup(D_8011941C_msetup);
 }
 
 u32 func_80106208_msetup(u32 arg0) {
@@ -189,7 +191,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801068F4_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106DF8_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80106FC0_msetup);
+f32 func_80106FC0_msetup(Vec *pos, u32 mask, f32 radius) {
+    u32 r;
+    f32 angle;
+
+    r = func_801061E0_msetup() & mask;
+    pos->y -= r;
+    r = func_801061E0_msetup() & 0x7FFFFFFF;
+    if (D_8011AA4A_msetup != 0) {
+        r %= 120;
+        r += 120;
+    } else {
+        r %= 360;
+    }
+    angle = r;
+    pos->x = radius * sindf(angle);
+    pos->z = radius * cosdf(angle);
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801070FC_msetup);
 
