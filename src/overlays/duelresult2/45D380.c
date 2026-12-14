@@ -300,7 +300,139 @@ void func_80106974_duelresult2(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80106A2C_duelresult2);
+s32 func_80106A2C_duelresult2(s32 kind) {
+    s32 mask;
+    s32 i;
+    s32 best;
+
+    mask = 0;
+    switch (kind) {
+        case 0:
+            for (i = 0, best = -100000; i < 2; i++) {
+                if (best < GwPlayer[i].star) {
+                    best = GwPlayer[i].star;
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                if (GwPlayer[i].star == best) {
+                    mask |= 1 << i;
+                }
+            }
+            break;
+        case 1:
+            for (i = 0, best = -100000; i < 2; i++) {
+                if (best < GwPlayer[i].coin) {
+                    best = GwPlayer[i].coin;
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                if (GwPlayer[i].coin == best) {
+                    mask |= 1 << i;
+                }
+            }
+            break;
+        case 2:
+            for (i = 0, best = -100000; i < 2; i++) {
+                if (best < GwPlayer[i].gamePrize) {
+                    best = GwPlayer[i].gamePrize;
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                if (GwPlayer[i].gamePrize == best) {
+                    mask |= 1 << i;
+                }
+            }
+            break;
+        case 3:
+            for (i = 0, best = -100000; i < 2; i++) {
+                if (best < GwPlayer[i].coinPrize) {
+                    best = GwPlayer[i].coinPrize;
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                if (GwPlayer[i].coinPrize == best) {
+                    mask |= 1 << i;
+                }
+            }
+            break;
+        case 4:
+            for (i = 0, best = -100000; i < 2; i++) {
+                if (best < (&GwSystem.slow_dice_flags)[i]) {
+                    best = (&GwSystem.slow_dice_flags)[i];
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                if ((&GwSystem.slow_dice_flags)[i] == best) {
+                    mask |= 1 << i;
+                }
+            }
+            break;
+        case 5:
+            for (i = 0, best = -100000; i < 2; i++) {
+                if (best < (&GwSystem.boardData.halfWordBytes[2])[i]) {
+                    best = (&GwSystem.boardData.halfWordBytes[2])[i];
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                if ((&GwSystem.boardData.halfWordBytes[2])[i] == best) {
+                    mask |= 1 << i;
+                }
+            }
+            break;
+        case 6:
+            for (i = 0, best = -100000; i < 2; i++) {
+                if (best < (&GwSystem.boardData.halfWordBytes[8])[i]) {
+                    best = (&GwSystem.boardData.halfWordBytes[8])[i];
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                if ((&GwSystem.boardData.halfWordBytes[8])[i] == best) {
+                    mask |= 1 << i;
+                }
+            }
+            break;
+        case 7:
+            for (i = 0, best = -100000; i < 2; i++) {
+                if (best < (&GwSystem.wackyWatchUsedState)[i]) {
+                    best = (&GwSystem.wackyWatchUsedState)[i];
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                if ((&GwSystem.wackyWatchUsedState)[i] == best) {
+                    mask |= 1 << i;
+                }
+            }
+            break;
+        case 8:
+            for (i = 0, best = -100000; i < 2; i++) {
+                if (best < (&GwSystem.boardData.halfWordBytes[4])[i]) {
+                    best = (&GwSystem.boardData.halfWordBytes[4])[i];
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                if ((&GwSystem.boardData.halfWordBytes[4])[i] == best) {
+                    mask |= 1 << i;
+                }
+            }
+            break;
+        case 9:
+            for (i = 0, best = -100000; i < 2; i++) {
+                if (best < (&GwSystem.boardData.halfWordBytes[6])[i]) {
+                    best = (&GwSystem.boardData.halfWordBytes[6])[i];
+                }
+            }
+            for (i = 0; i < 2; i++) {
+                if ((&GwSystem.boardData.halfWordBytes[6])[i] == best) {
+                    mask |= 1 << i;
+                }
+            }
+            break;
+    }
+    if ((mask ^ 3) == 0) {
+        return 0;
+    }
+    return mask;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult2/45D380", D_80108CC8_duelresult2);
 
