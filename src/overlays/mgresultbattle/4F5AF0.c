@@ -198,7 +198,34 @@ void func_801082C0_mgresultbattle(void) {
     D_80108F88_mgresultbattle = func_8010829C_mgresultbattle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F5AF0", func_80108510_mgresultbattle);
+void func_8000BD50_main(u16, s16);
+
+void func_80108510_mgresultbattle(s16 player, s16 x, s16 y) {
+    s32 coin = GwPlayer[(s8)D_80108F8C_mgresultbattle[player]].gameCoin;
+
+    if (coin < 10) {
+        func_8000BB54_main(D_80108F38_mgresultbattle[player][0]);
+        func_8000BB54_main(D_80108F38_mgresultbattle[player][1]);
+        func_8000BBD4_main(D_80108F38_mgresultbattle[player][0], x - 6, y - 18);
+        func_8000BBD4_main(D_80108F38_mgresultbattle[player][1], x + 4, y - 18);
+        func_8000BD50_main(D_80108F38_mgresultbattle[player][0], 11);
+        func_8000BD50_main(D_80108F38_mgresultbattle[player][1], coin % 10);
+    } else {
+        func_8000BB54_main(D_80108F38_mgresultbattle[player][0]);
+        func_8000BB54_main(D_80108F38_mgresultbattle[player][1]);
+        func_8000BB54_main(D_80108F38_mgresultbattle[player][2]);
+        func_8000BBD4_main(D_80108F38_mgresultbattle[player][0], x - 11, y - 18);
+        func_8000BBD4_main(D_80108F38_mgresultbattle[player][1], x - 1, y - 18);
+        func_8000BBD4_main(D_80108F38_mgresultbattle[player][2], x + 9, y - 18);
+        if (coin < 100) {
+            func_8000BD50_main(D_80108F38_mgresultbattle[player][0], 11);
+        } else {
+            func_8000BD50_main(D_80108F38_mgresultbattle[player][0], coin / 100 % 10);
+        }
+        func_8000BD50_main(D_80108F38_mgresultbattle[player][1], coin / 10 % 10);
+        func_8000BD50_main(D_80108F38_mgresultbattle[player][2], coin % 10);
+    }
+}
 
 void func_80108858_mgresultbattle(s16 index) {
     func_8000BB94_main(D_80108F30_mgresultbattle[index]);
