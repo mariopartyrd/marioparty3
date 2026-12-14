@@ -144,6 +144,9 @@ void func_8010ACC4_hide_and_sneak(Gfx **, s32, s32);
 extern s16 D_8010C474_hide_and_sneak[];
 void func_8010A88C_hide_and_sneak(omObjData *);
 
+extern f32 D_8010C3E4_hide_and_sneak[];
+extern f32 D_8010C3F4_hide_and_sneak[];
+
 void func_801059A0_hide_and_sneak(void) {
     func_8010C220_hide_and_sneak();
 }
@@ -356,7 +359,19 @@ void func_801078E4_hide_and_sneak(void) {
     D_8010E186_hide_and_sneak = GwPlayer[obj->work[0]].chr;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801079E8_hide_and_sneak);
+void func_801079E8_hide_and_sneak(omObjData *obj) {
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        if (D_8010E182_hide_and_sneak[i] != 0) {
+            if (D_8010C3E4_hide_and_sneak[i] - 150.0f < obj->trans.x && obj->trans.x < D_8010C3E4_hide_and_sneak[i] + 150.0f && D_8010C3F4_hide_and_sneak[i] - 20.0f < obj->trans.z && obj->trans.z < D_8010C3F4_hide_and_sneak[i] + 100.0f) {
+                func_8001C258_main(obj->model[0], 4, 4);
+                return;
+            }
+            func_8001C258_main(obj->model[0], 4, 0);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80107B30_hide_and_sneak);
 
