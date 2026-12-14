@@ -247,7 +247,25 @@ void func_801177BC_mgmode(Vec *arg0, Vec *arg1) {
     Center = *arg1;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801177BC_mgmode);
+void func_801177BC_mgmode(Vec *eye, Vec *at) {
+    f32 dx;
+    f32 dz;
+    f32 dy;
+    f32 yaw;
+    f32 len;
+
+    dx = eye->x - at->x;
+    dy = eye->y - at->y;
+    dz = eye->z - at->z;
+    CZoom = HuSqrtf(dx * dx + dy * dy + dz * dz);
+    yaw = atan2df(dz, dx);
+    CRot.y = -(yaw - 90.0f);
+    yaw = -yaw;
+    len = dx * cosdf(yaw) + dz * -sindf(yaw);
+    CRot.x = -atan2df(dy, len);
+    CRot.z = 0.0f;
+    Center = *at;
+}
 #endif
 
 #define MM_ROT_X(x, y, z, a, vx, vy, vz) \
