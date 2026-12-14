@@ -99,6 +99,18 @@ void func_8010D98C_stacked_deck(omObjData *);
 extern s16 D_8011028C_stacked_deck;
 void func_8010DC2C_stacked_deck(omObjData *);
 
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_800EBE28_minigame;
+void func_800E5EA0_minigame(void *);
+void func_8010ED44_stacked_deck(omObjData *obj);
+void func_8010EFC4_stacked_deck(void);
+extern const s16 D_8010F6E8_stacked_deck[];
+extern u8 D_8010F334_stacked_deck[];
+
 void func_801059A0_stacked_deck(void) {
     func_8010F134_stacked_deck();
 }
@@ -395,6 +407,29 @@ void func_8010EFBC_stacked_deck(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010EFC4_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010F134_stacked_deck);
+void func_8010F134_stacked_deck(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x32);
+    omInitObjMan(0x32, 0);
+    func_8004A208_main();
+    func_8010EFC4_stacked_deck();
+    HmfLightMaxSet(1);
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, 0.0f, 90.0f, 560.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, 0.0f, 90.0f, 560.0f);
+    HmfLightColorSet(2, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(2, 0.0f, 90.0f, 560.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(D_8010F6E8_stacked_deck, 0);
+    func_80045010_main(D_8010F6E8_stacked_deck, 1);
+    omAddObj(0x3E8, 0, 0, -1, func_8010ED44_stacked_deck);
+    omAddObj(0x3E8, 0, 0, -1, func_8010E734_stacked_deck);
+    func_80105A74_stacked_deck();
+    func_800E5EA0_minigame(D_8010F334_stacked_deck);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", D_8010F6E8_stacked_deck);
