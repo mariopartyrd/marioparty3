@@ -1198,7 +1198,43 @@ void func_8010A938_duelresult(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010A978_duelresult);
+void func_8010AB1C_duelresult(void);
+void func_8010ABB0_duelresult(void);
+void GWPlayNumInc(s32);
+void GWCharPlayNumInc(s32, u8);
+extern s16 kakusiMasuItemHis[];
+void func_80050064_main(s32);
+void func_80050200_main(s32);
+
+void func_8010A978_duelresult(void) {
+    if (WipeStatGet() != 0) {
+        return;
+    }
+    func_8010ABB0_duelresult();
+    func_8010AB1C_duelresult();
+    if (D_8010D290_duelresult == 0) {
+        func_8005F524_main();
+    }
+    if (!(GwSystem.playMode & 4)) {
+        GWPlayNumInc(-1);
+        if (kakusiMasuItemHis[2] == 0) {
+            GWCharPlayNumInc(-1, GwPlayer[kakusiMasuItemHis[0]].chr);
+        }
+    }
+    if (GwSystem.playMode & 4) {
+        if (_CheckFlag(0) != 0) {
+            _ClearFlag(0);
+            _ClearFlag(0x28);
+        }
+    } else if (_CheckFlag(0) != 0) {
+        _ClearFlag(0);
+        _ClearFlag(0x17);
+        func_80050200_main(1);
+    } else {
+        func_80050064_main(1);
+    }
+    omOvlGotoEx(0x63, 0, 0x4190);
+}
 
 void func_8010AA9C_duelresult(omObjData *obj) {
     if (D_800D530C_main != 0) {
