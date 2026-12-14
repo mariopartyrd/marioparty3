@@ -151,7 +151,8 @@ typedef struct BroadsideEntry1C {
     /* 0x0C */ s16 unk0C;
     /* 0x0E */ char unk0E[2];
     /* 0x10 */ f32 unk10;
-    /* 0x14 */ char unk14[8];
+    /* 0x14 */ f32 timer;
+    /* 0x18 */ f32 delay;
 } BroadsideEntry1C;
 
 #define VECMagXZ(a) sqrtf(((a)->x * (a)->x) + ((a)->z * (a)->z))
@@ -382,7 +383,35 @@ found:
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010AB80_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010ACF8_baby_bowser_broadside);
+void func_8010ACF8_baby_bowser_broadside(void) {
+    BroadsideEntry1C *entry = D_8011001C_baby_bowser_broadside;
+    HmfModel *m;
+    s16 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->unk00 == 0 || entry->unk08 == -1) {
+            continue;
+        }
+        m = &HmfModelData[entry->unk0C];
+        if (entry->unk08 != 0) {
+            if (D_800CCF58_main[m->unk02].unk02 <= m->unk40) {
+                m->unk40 = 0.0f;
+                if (m->hmf->unk98 != NULL) {
+                    m->hmf->unk98->unk08 = 0;
+                }
+                if (!(entry->unk04 & 1)) {
+                    func_8001C258_main(entry->unk0C, 4, 4);
+                    entry->unk08 = -1;
+                    m->unk44 = 0.0f;
+                }
+            }
+        } else if (entry->delay <= entry->timer++) {
+            func_8001C258_main(entry->unk0C, 4, 0);
+            entry->unk08 = 1;
+            m->unk44 = entry->unk10;
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", D_8010FFE0_baby_bowser_broadside);
 
