@@ -135,6 +135,8 @@ typedef struct BroadsideEntry1C {
 
 #define VECMagXZ(a) sqrtf(((a)->x * (a)->x) + ((a)->z * (a)->z))
 
+void func_8010A3C8_baby_bowser_broadside(FuncGroup *group);
+
 void func_80109ED0_baby_bowser_broadside(void) {
     D_80110018_baby_bowser_broadside = HuMemAllocTag(14 * sizeof(BabyBowserBroadsideSprite), 0x7918);
     memset(D_80110018_baby_bowser_broadside, 0, 14 * sizeof(BabyBowserBroadsideSprite));
@@ -195,7 +197,23 @@ void func_8010A264_baby_bowser_broadside(s8 id) {
     entry->dirty = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A2C4_baby_bowser_broadside);
+void func_8010A2C4_baby_bowser_broadside(s8 id) {
+    FuncGroup *group = (FuncGroup *)&D_80110014_baby_bowser_broadside[id];
+    FuncContext *ctx;
+    s8 i;
+
+    if (group->sort) {
+        func_8010A3C8_baby_bowser_broadside(group);
+    }
+    i = 0;
+    while (group->order[i].next != -1) {
+        i = group->order[i].next;
+        ctx = &group->funcCtx[group->order[i].id];
+        if (ctx->set) {
+            ctx->func(group->groupCtx, ctx);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A3C8_baby_bowser_broadside);
 
