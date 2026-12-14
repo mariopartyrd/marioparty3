@@ -352,7 +352,44 @@ void func_80106DA4_pipe_cleaners(PipeCleanersActor *actor) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106E10_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106FD8_pipe_cleaners);
+void func_80106FD8_pipe_cleaners(omObjData *obj, u16 kind, f32 dist, s32 level) {
+    f32 base = 1.0f;
+    f32 div = 1.0f;
+
+    if (level < 3) {
+        div = 40.0f;
+        base = 0.5f;
+    } else {
+        switch (kind) {
+            case 0:
+            case 2:
+            case 7:
+                div = 50.0f;
+                base = 0.6f;
+                break;
+            case 5:
+                if (level == 3) {
+                    case 1:
+                    case 4:
+                    case 6:
+                        div = 0.0f;
+                        base = 1.0f;
+                } else {
+                    case 3:
+                        div = 100.0f;
+                        base = 0.8f;
+                }
+                break;
+        }
+    }
+    if (div == 0.0f) {
+        Hu3DModelScaleSet(obj->model[1], base, 1.0f, base);
+    } else if (dist < 20.0f) {
+        Hu3DModelScaleSet(obj->model[1], base + (20.0f - dist) / div, 1.0f, base + (20.0f - dist) / div);
+    } else {
+        Hu3DModelScaleSet(obj->model[1], base + (dist - 20.0f) / div, 1.0f, base + (dist - 20.0f) / div);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80107114_pipe_cleaners);
 
