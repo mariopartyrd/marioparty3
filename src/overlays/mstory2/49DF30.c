@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u8 D_8011C75D_mstory2;
 extern s16 D_8011C75A_mstory2;
 extern s16 D_8011C75C_mstory2;
@@ -690,10 +691,6 @@ void func_80108AB0_mstory2(omObjData *obj) {
     func_801070D8_mstory2(D_8011C680_mstory2[2].obj, &pos.v[3], 10);
     D_8011C680_mstory2[5].func = func_80108C40_mstory2;
 }
-
-
-
-
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49DF30", D_8011BE68_mstory2);
 
@@ -2760,7 +2757,8 @@ void func_80111024_mstory2(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49DF30", func_80111194_mstory2);
+void func_80111194_mstory2(void) {
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/49DF30", D_8011C204_mstory2);
 
