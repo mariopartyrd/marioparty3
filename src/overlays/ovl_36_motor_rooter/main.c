@@ -125,6 +125,19 @@ typedef struct MotorMotionInfo {
 extern MotorMotionInfo *D_800CCF58_main;
 omObjData *func_80045F1C_main(u32, s16, s16);
 
+typedef struct MotorRooterReels {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 sprite[21];
+    /* 0x2E */ char unk2E[0x18];
+    /* 0x46 */ s16 frame[3];
+} MotorRooterReels;
+typedef struct MotorRooterReelOwner {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ MotorRooterReels *reels;
+} MotorRooterReelOwner;
+void func_801107FC_motor_rooter(u16 modelId, void *arg1, u16 arg2);
+void *func_80055194_main(s16 arg0);
+
 void m254_OverlayMain(void) {
     m254_InitEnvironment();
 }
@@ -401,7 +414,19 @@ void func_80109134_motor_rooter(MotorRooterExitWork *work) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_801091A0_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010961C_motor_rooter);
+void func_8010961C_motor_rooter(MotorRooterReelOwner *owner) {
+    MotorRooterReels *reels = owner->reels;
+    omObjData *obj = reels->obj;
+    s16 row;
+    s16 col;
+
+    for (row = 0; row < 3; row++) {
+        for (col = 0; col < 7; col++) {
+            func_801107FC_motor_rooter(obj->model[row * 7 + col], func_80055194_main(reels->sprite[row * 7 + col]), reels->frame[row]);
+        }
+        reels->frame[row] = (reels->frame[row] + 1 >= 5) ? 0 : reels->frame[row] + 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010972C_motor_rooter);
 
