@@ -40,7 +40,7 @@ extern s16 D_801099F8_mgresultdealer[];
 void func_801070EC_mgresultdealer(s16);
 
 typedef struct MrdlCoinFall {
-    /* 0x00 */ s8 active;
+    /* 0x00 */ u8 active;
     /* 0x02 */ u16 spr;
     /* 0x04 */ s32 timer;
     /* 0x08 */ Vec pos;
@@ -49,8 +49,23 @@ typedef struct MrdlCoinFall {
 
 typedef struct MrdlSprModelEntry {
     /* 0x00 */ u16 model;
-    /* 0x02 */ u8 pad[0x22];
+    /* 0x02 */ u16 data;
+    /* 0x04 */ s16 frame;
+    /* 0x06 */ s16 anim;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ u8 pad[0x1A];
 } MrdlSprModelEntry;
+
+typedef struct MrdlSprAnim {
+    /* 0x00 */ s16 frames;
+    /* 0x02 */ s16 pad[3];
+} MrdlSprAnim;
+
+typedef struct MrdlSprData {
+    /* 0x00 */ u8 pad[0x10];
+    /* 0x10 */ MrdlSprAnim *anims;
+    /* 0x14 */ u8 pad2[4];
+} MrdlSprData;
 
 extern MrdlSprModelEntry *D_800CBB60_main;
 extern u16 D_80109A70_mgresultdealer;
@@ -115,7 +130,107 @@ void func_801074A0_mgresultdealer(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80107888_mgresultdealer);
+extern MrdlSprData *D_800D408C_main;
+extern s32 D_80109914_mgresultdealer;
+extern s32 D_80109918_mgresultdealer;
+extern s32 D_8010991C_mgresultdealer;
+extern s32 D_80109920_mgresultdealer;
+extern s32 D_80109924_mgresultdealer;
+extern s32 D_80109928_mgresultdealer;
+extern s32 D_8010992C_mgresultdealer;
+void func_80014714_main(s16, s32);
+
+void func_80107888_mgresultdealer(omObjData *obj) {
+    MrdlSprModelEntry *spr;
+    MrdlSprAnim *anim;
+    MrdlSprData *sd;
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 max;
+    s32 t;
+    s16 cnt;
+    u8 more;
+    s8 n;
+    s8 i;
+
+    if (D_80109910_mgresultdealer == 0) {
+        return;
+    }
+    t = D_8010991C_mgresultdealer < D_80109920_mgresultdealer;
+    more = t;
+    if (t == 1) {
+        n = 0;
+        for (i = 0; i < 40; i++) {
+            if (D_80109A78_mgresultdealer[i].active != 0) {
+                continue;
+            }
+            if (D_80109914_mgresultdealer % D_80109924_mgresultdealer != 0) {
+                continue;
+            }
+            spr = &D_800CBB60_main[D_80109A78_mgresultdealer[i].spr];
+            sd = &D_800D408C_main[spr->data];
+            anim = &sd->anims[spr->anim];
+            func_8001C258_main(obj->model[i + 1], 4, 0);
+            if (D_80109918_mgresultdealer >= 20) {
+                max = (rand8() & 1) + 1;
+            } else {
+                max = 1;
+            }
+            Hu3DModelPosSet(obj->model[i + 1], 0.0f, 400.0f, 0.0f);
+            D_80109A78_mgresultdealer[i].pos.x = (u8)(rand8() % 60) - 30;
+            D_80109A78_mgresultdealer[i].pos.y = 400.0f;
+            D_80109A78_mgresultdealer[i].pos.z = (u8)(rand8() % 60) - 30;
+            D_80109A78_mgresultdealer[i].active = 1;
+            D_80109A78_mgresultdealer[i].bounce = 0.98f;
+            spr->frame = (u8)rand8() % anim->frames;
+            spr->unk8 = 0;
+            D_8010991C_mgresultdealer++;
+            if (D_8010991C_mgresultdealer >= D_80109920_mgresultdealer) {
+                break;
+            }
+            if (++n >= max) {
+                break;
+            }
+        }
+    }
+    cnt = 0;
+    for (i = 0; i < 40; i++) {
+        if (D_80109A78_mgresultdealer[i].active == 1) {
+            x = D_80109A78_mgresultdealer[i].pos.x;
+            y = D_80109A78_mgresultdealer[i].pos.y;
+            z = D_80109A78_mgresultdealer[i].pos.z;
+            Hu3DModelPosSet(obj->model[i + 1], x, y, z);
+            D_80109A78_mgresultdealer[i].pos.y -= D_80109A78_mgresultdealer[i].bounce;
+            D_80109A78_mgresultdealer[i].bounce += 0.98f;
+            D_80109A78_mgresultdealer[i].timer++;
+            if (y <= 152.5f) {
+                D_80109A78_mgresultdealer[i].active = 0;
+                func_8001C258_main(obj->model[i + 1], 4, 4);
+                func_8001C258_main(obj->model[i + 41], 4, 0);
+                Hu3DModelPosSet(obj->model[i + 41], x, y, z);
+                func_8001C6A8_main(obj->model[i + 41], 0.0f);
+                func_80014714_main(D_80109E38_mgresultdealer[i].spr, 0);
+                HuAudFXPlay(9);
+                if (D_8010992C_mgresultdealer == 0) {
+                    if (!(GwPlayer[D_8010A266_mgresultdealer].stat & 1)) {
+                        omVibrate(D_8010A266_mgresultdealer, 5, 0, 5);
+                    }
+                    D_8010992C_mgresultdealer = 1;
+                }
+            }
+            cnt++;
+        }
+    }
+    if (cnt == 0 && more != 1) {
+        if (D_80109928_mgresultdealer == 0) {
+            HuAudFXPlay(0x517);
+            D_80109928_mgresultdealer = 1;
+        }
+        D_80109911_mgresultdealer = 1;
+    }
+    D_80109914_mgresultdealer++;
+}
 
 void func_80107E3C_mgresultdealer(void) {
 }
