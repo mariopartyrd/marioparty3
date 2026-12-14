@@ -90,6 +90,13 @@ extern s32 D_8010CF94_fridged_bridges[];
 extern FbScrollStep D_8010D368_fridged_bridges[];
 extern FbScroll D_8010D378_fridged_bridges[];
 
+void func_800335BC_main(void *, void *);
+void func_8010B164_fridged_bridges(void);
+void func_801062F8_fridged_bridges(omObjData *obj);
+extern s16 D_8010CF48_fridged_bridges[];
+extern s32 D_8010CF54_fridged_bridges[];
+extern s32 D_8010CF64_fridged_bridges[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
 void func_80105F00_fridged_bridges(omObjData *obj) {
@@ -110,7 +117,22 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010D2A4_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801061C4_fridged_bridges);
+void func_801061C4_fridged_bridges(omObjData *obj) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        obj->model[i] = func_8000B108_main(D_8010CF54_fridged_bridges[i], 0x699);
+        obj->model[i + 4] = func_8000B108_main(D_8010CF64_fridged_bridges[i], 0x689);
+        func_8001C8A8_main(obj->model[i], D_8010CF48_fridged_bridges[i]);
+        func_8001C8A8_main(obj->model[i + 4], D_8010CF48_fridged_bridges[i]);
+        D_8010D378_fridged_bridges[i].u = 0.0f;
+        D_8010D378_fridged_bridges[i].v = 0.0f;
+        func_800335BC_main("sea_01_DEF", &D_8010D368_fridged_bridges[i]);
+        func_8001C954_main(obj->model[i + 4]);
+    }
+    func_8010B164_fridged_bridges();
+    obj->func = func_801062F8_fridged_bridges;
+}
 
 void func_801062F8_fridged_bridges(omObjData *obj) {
     s32 i;
