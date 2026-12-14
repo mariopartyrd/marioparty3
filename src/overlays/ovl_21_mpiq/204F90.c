@@ -95,6 +95,14 @@ void func_800DDD94_minigame(omObjData *);
 
 void func_801069F8_mpiq(s32 player);
 
+typedef struct MpiqCpuPress {
+    /* 0x00 */ s32 jumpDelay;
+    /* 0x04 */ s32 pressDelay;
+    /* 0x08 */ u16 button;
+    /* 0x0A */ char unk0A[2];
+} MpiqCpuPress;
+extern MpiqCpuPress D_8010CA08_mpiq[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 void func_80105C60_mpiq(omObjData *obj) {
@@ -190,7 +198,26 @@ s16 func_80106658_mpiq(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106664_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801069F8_mpiq);
+void func_801069F8_mpiq(s32 player) {
+    MpiqInputWork *work = D_800EC598_minigame[player]->data;
+
+    if (D_8010C9E8_mpiq[player] & 1) {
+        return;
+    }
+    if (D_8010C9C2_mpiq == 0 && D_8010CA08_mpiq[player].jumpDelay != 0) {
+        D_8010CA08_mpiq[player].jumpDelay--;
+        if (D_8010CA08_mpiq[player].jumpDelay == 0) {
+            D_800CDA7C_main[work->pad] |= 0x8000;
+            D_800D5558_main[work->pad] |= 0x8000;
+        }
+    } else if (player == D_8010C9BC_mpiq && D_8010CA08_mpiq[player].pressDelay != 0) {
+        D_8010CA08_mpiq[player].pressDelay--;
+        if (D_8010CA08_mpiq[player].pressDelay == 0) {
+            D_800CDA7C_main[work->pad] |= D_8010CA08_mpiq[player].button;
+            D_800D5558_main[work->pad] |= D_8010CA08_mpiq[player].button;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106B5C_mpiq);
 
