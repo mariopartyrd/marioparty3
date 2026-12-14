@@ -867,7 +867,28 @@ void func_80108378_boardresult(s16 cam) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80109128_boardresult);
+extern f32 D_8010EBB8_boardresult[6];
+
+void func_80109128_boardresult(void) {
+    Object *o;
+    s32 i;
+
+    while (1) {
+        for (i = 0; i < 6; i++) {
+            o = D_8010EB48_boardresult[i];
+            HuVecCopyXYZ(&o->coords, o->coords.x, o->coords.y - (D_8010E90C_boardresult + D_8010EBB8_boardresult[i]), o->coords.z);
+            if (D_8010EB48_boardresult[i]->coords.y <= -1000.0f) {
+                HuVecCopyXYZ(&D_8010EB48_boardresult[i]->coords, (func_800EFE20_name_81(300.0f) - 150) * 5.0f, (func_800EFE20_name_81(200.0f) + 250) * 5.0f, (300 - i * 50) * 5.0f);
+                D_8010EBB8_boardresult[i] = func_800EFE20_name_81(D_8010E90C_boardresult / 2.0f) - D_8010E90C_boardresult / 4.0f;
+                if (D_8010E908_boardresult != 0) {
+                    func_800D8F0C_name_81(D_8010EB48_boardresult[i]);
+                    D_8010E910_boardresult[i] = 1;
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 s32 func_80109320_boardresult(void) {
     s32 i;
