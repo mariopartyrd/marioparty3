@@ -572,4 +572,48 @@ void func_80106C84_storyresult(void) {
     D_8010ABE0_storyresult = D_8010ABE8_storyresult.order[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80106E48_storyresult);
+extern u16 kakusiMasuItemHis[];
+extern s8 D_800CE20A_main;
+
+s16 func_80106E48_storyresult(void) {
+    s16 r;
+    s16 i;
+    u16 p;
+
+    r = 0;
+    switch (D_8010A924_storyresult[GwStory.unk0]) {
+        case 0:
+            if ((p = kakusiMasuItemHis[0]) < 6 && GwStory.unk1 == GwPlayer[(s16)p].chr) {
+                r++;
+            }
+            break;
+        case 1:
+            if (((s16 *)kakusiMasuItemHis)[2] == 0) {
+                if ((p = kakusiMasuItemHis[0]) < 6 && GwStory.unk1 == GwPlayer[(s16)p].chr) {
+                    r++;
+                }
+            }
+            break;
+        case 2:
+            for (i = 0; i < 2; i++) {
+                if (GwPlayer[i].chr == GwStory.unk1) {
+                    break;
+                }
+            }
+            if (i < 2 && GwPlayer[i].bonusCoin >= 0) {
+                r++;
+            }
+            break;
+        default:
+            r++;
+            break;
+    }
+    if (r == 0) {
+        D_8010ABE2_storyresult = 1;
+        D_8010AC32_storyresult = 0x75;
+        D_8010AC30_storyresult = 0;
+        D_800CE20A_main = 15;
+        omOvlGotoEx(0x75, 0, 0x14);
+    }
+    return r;
+}
