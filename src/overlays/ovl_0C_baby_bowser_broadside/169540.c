@@ -996,4 +996,12 @@ void func_8010FB74_baby_bowser_broadside(f32 x, f32 y, f32 z, f32 rx, f32 ry, f3
     func_8010FA28_baby_bowser_broadside(tmp, trans, (f32 *)out);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010FC2C_baby_bowser_broadside);
+void func_8010FC2C_baby_bowser_broadside(Vec *in, s16 count, f32 mtx[4][4], Vec *out) {
+    s16 i;
+
+    for (i = 0; i < count; i++) {
+        out[i].x = (mtx[3][0] + in[i].x) * mtx[0][0] + (mtx[3][1] + in[i].y) * mtx[1][0] + (mtx[3][2] + in[i].z) * mtx[2][0];
+        out[i].y = (mtx[3][0] + in[i].x) * mtx[0][1] + (mtx[3][1] + in[i].y) * mtx[1][1] + (mtx[3][2] + in[i].z) * mtx[2][1];
+        out[i].z = (mtx[3][0] + in[i].x) * mtx[0][2] + (mtx[3][1] + in[i].y) * mtx[1][2] + (mtx[3][2] + in[i].z) * mtx[2][2];
+    }
+}
