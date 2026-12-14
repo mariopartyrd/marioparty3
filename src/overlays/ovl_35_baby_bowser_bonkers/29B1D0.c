@@ -418,7 +418,32 @@ s32 func_8010943C_baby_bowser_bonkers(BonkersEntry **entries, s32 max, s32 playe
     return ids[rand8() % count];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010958C_baby_bowser_bonkers);
+s32 func_8010958C_baby_bowser_bonkers(BonkersEntry **entries, s32 max, s32 player) {
+    s32 ids[16];
+    s32 zone;
+    s32 i;
+    s32 count;
+    HmfModel *model;
+
+    zone = func_801080D0_baby_bowser_bonkers(D_800EC598_minigame[player]->trans.x, D_800EC598_minigame[player]->trans.z);
+    for (i = 0, count = 0; i < 14; i++) {
+        model = &HmfModelData[entries[i]->model];
+        if (entries[i]->unk04 == 0) {
+            continue;
+        }
+        if (func_801080D0_baby_bowser_bonkers(model->pos.x, model->pos.z) == zone) {
+            continue;
+        }
+        ids[count++] = entries[i]->id;
+        if (count >= max) {
+            break;
+        }
+    }
+    if (count == 0) {
+        return -1;
+    }
+    return ids[rand8() % count];
+}
 
 s32 func_801096D0_baby_bowser_bonkers(void) {
     s32 i;
