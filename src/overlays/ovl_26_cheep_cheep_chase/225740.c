@@ -29,13 +29,16 @@ extern CheepCheepChaseSprite *D_8010E390_cheep_cheep_chase;
 typedef struct CheepChaseWork40 {
     /* 0x00 */ s8 unk00;
     /* 0x01 */ s8 unk01;
-    /* 0x02 */ char unk02[8];
+    /* 0x02 */ char unk02[6];
+    /* 0x08 */ s16 model;
     /* 0x0A */ s8 unk0A;
     /* 0x0B */ u8 unk0B;
     /* 0x0C */ s8 counter;
     /* 0x0D */ char unk0D[0xF];
     /* 0x1C */ s16 timer;
-    /* 0x1E */ char unk1E[0x22];
+    /* 0x1E */ char unk1E[0xE];
+    /* 0x2C */ f32 endFrame;
+    /* 0x30 */ char unk30[0x10];
 } CheepChaseWork40; // sizeof 0x40
 typedef struct CheepChaseSlot10 {
     /* 0x00 */ char unk00[5];
@@ -254,7 +257,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801091FC_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801092B8_cheep_cheep_chase);
+void func_801092B8_cheep_cheep_chase(CheepChaseWork40 *work) {
+    HmfModel *m = &HmfModelData[work->model];
+
+    switch (work->unk01) {
+        case 0:
+            HuAudFXPlay(0x435);
+            work->endFrame = D_800CCF58_main[HmfModelData[work->model].unk02].unk02 - 1.0f;
+            m->unk44 = 1.0f;
+            work->unk01 = 1;
+            break;
+        case 1:
+            if (HmfModelData[work->model].unk40 >= work->endFrame) {
+                func_8010D7F4_cheep_cheep_chase(2, work);
+            }
+            break;
+    }
+}
 
 void func_801093CC_cheep_cheep_chase(s16 model) {
     Hu3DModelPosSet(model, 0.0f, 110.0f, -250.0 - D_8010E360_cheep_cheep_chase->unk14 * 500.0);
