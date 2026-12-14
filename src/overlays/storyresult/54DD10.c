@@ -1065,7 +1065,23 @@ void func_80108F0C_storyresult(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A370_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A4A4_storyresult);
+Process *func_8010A4A4_storyresult(s16 mode, s16 player) {
+    StoryResultArg *arg;
+    Process *prc;
+
+    if ((mode == 0 || mode == 1) && func_8010A370_storyresult(player) < 0) {
+        return NULL;
+    }
+    arg = HuMemAllocTag(0xC, 0x7918);
+    memset(arg, 0, 0xC);
+    arg->x = 0xA0;
+    arg->y = 0x78;
+    arg->mode = mode;
+    arg->player = player;
+    prc = omAddPrcObj(func_80108F0C_storyresult, 0x4000, 0x1000, 0);
+    prc->user_data = arg;
+    return prc;
+}
 
 s32 func_8010A558_storyresult(Process *process) {
     StoryResultPrcData *data;
