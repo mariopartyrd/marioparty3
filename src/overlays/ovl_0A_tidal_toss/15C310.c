@@ -37,7 +37,35 @@ void func_80106480_tidal_toss(omObjData *);
 void func_80106514_tidal_toss(omObjData *);
 extern s16 D_8010AF40_tidal_toss;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801059A0_tidal_toss);
+void func_80021BE0_main(void *, s32);
+extern u8 D_800EBEB0_minigame[];
+s32 func_8000B638_main(void);
+void func_800E1804_minigame(void);
+extern D_80111B50_vine_with_me_Struct D_8010AEB0_tidal_toss;
+
+void func_801059A0_tidal_toss(void) {
+    omObjData *obj;
+    u8 cam;
+
+    Hu3DAnimInit(3);
+    func_80021BE0_main(D_800EBEB0_minigame, 64);
+    omInitObjMan(16, 0);
+    func_8004A208_main();
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutView);
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 45.0f, 80.0f, 8000.0f);
+    func_800E1804_minigame();
+    func_80105B04_tidal_toss(obj);
+    func_8010600C_tidal_toss();
+    memset(&D_8010AEB0_tidal_toss, 0, 0x28);
+    D_8010AEB0_tidal_toss.unk01 = 4;
+    func_800E5EA0_minigame(&D_8010AEB0_tidal_toss);
+    func_801085A4_tidal_toss();
+}
 
 void func_80105B04_tidal_toss(omObjData *obj) {
     HuCamera *camera;
