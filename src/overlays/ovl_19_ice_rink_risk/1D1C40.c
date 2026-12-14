@@ -29,6 +29,8 @@ typedef struct IceRinkF24Player {
 } IceRinkF24Player;
 extern omObjData *D_800EC1C0_minigame[];
 
+void func_800E3628_minigame(s16, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801059A0_ice_rink_risk);
 
 void func_80105E34_ice_rink_risk(void) {
@@ -97,7 +99,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107D14_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107DEC_ice_rink_risk);
+void func_80107DEC_ice_rink_risk(omObjData *obj, f32 x, f32 y, f32 z, f32 ground, s32 arg5) {
+    IceRinkF24Work *work = obj->data;
+    f32 scale = 1.0f;
+    f32 dy;
+
+    if (obj->model[1] != 0) {
+        dy = y - ground;
+        if (dy != 0.0f) {
+            if (dy > 900.0f) {
+                scale = 0.1f;
+            } else {
+                scale = 1.0f - fabsf(dy) / 1000.0f;
+            }
+            *(s8 *)&work->unk53 = -1;
+        }
+        Hu3DModelPosSet(obj->model[1], x, ground + 5.0f, z);
+        Hu3DModelScaleSet(obj->model[1], scale, 1.0f, scale);
+        func_800E3628_minigame(obj->model[1], arg5);
+        func_8001C258_main(obj->model[1], 4, 0);
+    }
+}
 
 f32 func_80107F24_ice_rink_risk(omObjData *obj, s32 unused, Vec *dir) {
     IceRinkF24Work *work = obj->data;
