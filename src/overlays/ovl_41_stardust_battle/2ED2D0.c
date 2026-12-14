@@ -210,6 +210,13 @@ void func_800E1490_minigame(u8);
 
 extern s32 D_80114AAC_stardust_battle;
 
+void func_80111004_stardust_battle(omObjData *);
+void func_801115F8_stardust_battle(s32);
+extern s32 D_80114BA8_stardust_battle;
+extern s32 D_80114BAC_stardust_battle;
+extern s32 D_80114BB0_stardust_battle;
+extern s32 D_80114BB4_stardust_battle;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -878,7 +885,34 @@ void func_801107C4_stardust_battle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801107E4_stardust_battle);
+void func_801107E4_stardust_battle(void) {
+    HuCamera *cam;
+    s32 i;
+
+    Center.x = 0.0f;
+    Center.y = 126.8f;
+    Center.z = -0.0f;
+    CRot.x = 330.505f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    CZoom = 2062.0f;
+    func_801115F8_stardust_battle(0);
+    func_801115F8_stardust_battle(1);
+    D_80114BB0_stardust_battle = 0;
+    D_80114BAC_stardust_battle = 0;
+    D_80114BA8_stardust_battle = 0;
+    D_80114BB4_stardust_battle = 0;
+    omAddObj(0x1F, 0, 0, -1, func_80111004_stardust_battle);
+    cam = gCameraList;
+    for (i = 1; i < D_800D1FF0_main; i++) {
+        cam->viewports[i].vp.vscale[0] = cam->viewports[0].vp.vscale[0];
+        cam->viewports[i].vp.vscale[1] = cam->viewports[0].vp.vscale[1];
+        cam->viewports[i].vp.vscale[2] = cam->viewports[0].vp.vscale[2];
+        cam->viewports[i].vp.vtrans[0] = cam->viewports[0].vp.vtrans[0];
+        cam->viewports[i].vp.vtrans[1] = cam->viewports[0].vp.vtrans[1];
+        cam->viewports[i].vp.vtrans[2] = cam->viewports[0].vp.vtrans[2];
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_801146FC_stardust_battle);
 
