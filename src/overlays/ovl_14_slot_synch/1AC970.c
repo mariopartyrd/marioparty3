@@ -127,6 +127,26 @@ typedef struct SsReelAngle {
 } SsReelAngle;
 s16 func_80108C88_slot_synch(s16, s16);
 
+typedef struct SlotSynchSpark {
+    /* 0x00 */ u16 active;
+    /* 0x02 */ s16 model;
+    /* 0x04 */ RGBA color;
+    /* 0x08 */ f32 frame;
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec vel;
+    /* 0x28 */ Vec scale;
+} SlotSynchSpark;
+typedef struct SlotSynchSprRef {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 sprite;
+} SlotSynchSprRef;
+extern SlotSynchSpark *D_8010DF98_slot_synch;
+extern SlotSynchSprRef *D_8010DF8C_slot_synch;
+extern omObjData *D_8010DF94_slot_synch;
+extern RGBA D_8010D868_slot_synch;
+void func_8010D2AC_slot_synch(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
 
 void func_80105B98_slot_synch(omObjData *obj) {
@@ -346,7 +366,40 @@ void func_8010AA9C_slot_synch(s16 arg0, s16 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AAB8_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AC14_slot_synch);
+void func_8010AC14_slot_synch(omObjData *obj) {
+    HuSprite_Unk84_Struct *spr;
+    SlotSynchSpark *spark;
+    HmfModel *hmf;
+    s32 i;
+
+    spr = func_80055194_main(D_8010DF8C_slot_synch->sprite);
+    spark = D_8010DF98_slot_synch;
+    for (i = 0; i < 8; i++, spark++) {
+        if (spark->active == 0) {
+            continue;
+        }
+        hmf = &HmfModelData[spark->model];
+        if (hmf->unk18 & 4) {
+            continue;
+        }
+        spark->pos.x += spark->vel.x;
+        spark->pos.y += spark->vel.y;
+        spark->pos.z += spark->vel.z;
+        hmf->pos.x = spark->pos.x;
+        hmf->pos.y = spark->pos.y;
+        hmf->pos.z = spark->pos.z;
+        hmf->scale.x = spark->scale.x;
+        hmf->scale.y = spark->scale.y;
+        hmf->scale.z = spark->scale.z;
+        func_8010D2AC_slot_synch(spark->model, spr, (s32)spark->frame, &spark->color);
+        spark->frame += spark->speed;
+        if ((s32)spark->frame >= spr->unk10) {
+            spark->active = 0;
+            spark->frame = 0.0f;
+            hmf->unk18 |= 4;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AD68_slot_synch);
 
