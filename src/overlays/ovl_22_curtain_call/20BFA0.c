@@ -101,6 +101,10 @@ extern u8 D_8010CF28_curtain_call[];
 void func_80045ED0_main(s32);
 extern s32 D_8010B0C0_curtain_call[];
 
+extern s16 D_8010B0E0_curtain_call[];
+extern s16 D_8010B0E4_curtain_call[];
+extern s8 D_8010CE8B_curtain_call[];
+
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
 }
@@ -189,7 +193,33 @@ s32 func_80105CB8_curtain_call(omObjData *obj, f32 target) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80105D14_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801062EC_curtain_call);
+void func_801062EC_curtain_call(void) {
+    u16 win;
+
+    win = func_80060880_main(0xAF, 0x5C, 10);
+
+    func_80060C14_main(win, 1);
+    func_8005B6BC_main(win, D_8010B0E4_curtain_call[D_8010CE8B_curtain_call[0]], 0);
+    func_8005B43C_main(win, D_8010B0E0_curtain_call[D_8010CE8B_curtain_call[-1]], -1, -1);
+    while (TRUE) {
+        if (func_8005E0C0_main(win) == 0) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    while (TRUE) {
+        if (D_8010CEC1_curtain_call == 4) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    func_80060EA8_main(win, 1);
+    func_800610E0_main(win);
+    func_8005F524_main();
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80106408_curtain_call(void) {
     D_800D6A58_main = 1;
