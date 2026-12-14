@@ -79,11 +79,11 @@ void func_801068C8_storm_chasers(omObjData *);
 
 void func_80107F70_storm_chasers(omObjData *);
 
-void func_80105D64_storm_chasers(s32 *, Vec *, s32);
+void func_80105D64_storm_chasers();
 
 void func_801077A0_storm_chasers(omObjData *);
 
-extern s16 D_8010CCA8_storm_chasers;
+extern u16 D_8010CCA8_storm_chasers;
 extern s32 D_8010CF18_storm_chasers;
 
 void func_80108C64_storm_chasers(omObjData *);
@@ -725,7 +725,32 @@ void func_8010C0E0_storm_chasers(omObjData *obj) {
     D_8010CCA4_storm_chasers = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C120_storm_chasers);
+void func_8010C120_storm_chasers(omObjData *obj) {
+    Vec target;
+    Vec eye;
+    Vec cam;
+    u32 i;
+
+    if (D_8010CCA8_storm_chasers == 0) {
+        D_8010CCA8_storm_chasers = 1;
+        eye.x = 1280.0f;
+        eye.y = 0.0f;
+        eye.z = 1900.0f;
+        target.x = 70.0f;
+        target.y = 0.0f;
+        target.z = 20.0f;
+        func_80105D64_storm_chasers(&target, &eye, &cam);
+        for (i = 0; i < 2; i++) {
+            CZoomM[i] = cam.x;
+            CRotM[i].x = 360.0f - cam.z;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = target.x;
+            CenterM[i].z = target.z;
+        }
+    }
+}
 
 void func_8010C240_storm_chasers(void) {
     osViBlack(0U);
