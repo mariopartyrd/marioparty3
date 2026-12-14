@@ -326,7 +326,58 @@ void func_801085E8_storyresult(s16 group, s16 index, s16 spr, s16 prio, s16 x, s
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54F360", func_801086E4_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54F360", func_80108884_storyresult);
+s16 func_80108884_storyresult(StoryResultWork *w) {
+    u8 cnt[4];
+    u8 *marks;
+    u8 rank;
+    s32 i;
+    s16 k;
+    s16 n;
+    s16 y;
+    s16 grp;
+    u16 x;
+    u16 x0;
+    s16 c;
+
+    for (i = 0; i < 4; i++) {
+        cnt[i] = 0;
+    }
+    if (w->player < 0) {
+        rank = GwStory.unkF;
+        marks = GwStory.unk3;
+    } else {
+        rank = GwStory.unk58[w->player];
+        marks = GwStory.unk10[w->player];
+    }
+    if (rank != 0) {
+        cnt[rank - 1]++;
+    }
+    for (i = 0; i < 12; i++, marks++) {
+        if (*marks != 0) {
+            cnt[*marks - 1]++;
+        }
+    }
+    y = w->arg->y - 8;
+    x0 = w->arg->x - 54;
+    n = 0;
+    grp = w->grp2;
+    for (k = 3; k >= 0; k--, y += 14) {
+        x = x0;
+        c = cnt[k];
+        for (i = 0; i < c; i++, x += 12) {
+            func_80054904_main(grp, n, x, y);
+            func_80055458_main(grp, n, 0);
+            HuSprAttrReset(grp, n, 0x8000);
+            n++;
+        }
+    }
+    for (k = n; k < 13; k++) {
+        HuSprAttrSet(grp, k, 0x8000);
+    }
+    w->winFlag[5] = 1;
+    w->fade2 = 1;
+    return 0;
+}
 
 s16 func_80108AC0_storyresult(s32 arg0, u8 rank, u8 *marks) {
     StoryResultWork *w;
