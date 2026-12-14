@@ -62,6 +62,8 @@ extern s32 D_8010AC58_water_whirled[4];
 extern s32 D_8010AC68_water_whirled[4];
 extern s32 D_8010AC78_water_whirled[4];
 
+extern s32 D_8010A3EC_water_whirled[4];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
 
 void func_80105D64_water_whirled(void) {
@@ -305,7 +307,24 @@ void func_80109340_water_whirled(s16 index, u16 digit) {
     func_8000BB94_main(D_8010AC78_water_whirled[index]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80109458_water_whirled);
+void func_80109458_water_whirled(s16 index) {
+    s16 spr = D_8010AC48_water_whirled[index];
+
+    func_8000BB94_main(D_8010AC68_water_whirled[index]);
+    HuSprAttrSet(spr, 0, 0x8000);
+    HuSprAttrSet(spr, 1, 0x8000);
+    HuSprAttrSet(spr, 2, 0x8000);
+    if (D_8010A3EC_water_whirled[index] >= 0) {
+        func_8000BB54_main(D_8010AC58_water_whirled[index]);
+        if (D_8010A3EC_water_whirled[index] >= 4) {
+            D_8010A3EC_water_whirled[index] = -4;
+        }
+    } else {
+        func_8000BB94_main(D_8010AC58_water_whirled[index]);
+    }
+    D_8010A3EC_water_whirled[index]++;
+    func_8000BB94_main(D_8010AC78_water_whirled[index]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010956C_water_whirled);
 
