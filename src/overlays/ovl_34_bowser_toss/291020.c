@@ -111,6 +111,25 @@ typedef struct BowserTossInit {
 void func_8010882C_bowser_toss(omObjData *);
 extern omObjData *D_8010FB88_bowser_toss;
 
+typedef struct BowserTossSpark {
+    /* 0x00 */ u16 active;
+    /* 0x02 */ s16 model;
+    /* 0x04 */ f32 frame;
+    /* 0x08 */ f32 speed;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ Vec scale;
+} BowserTossSpark;
+typedef struct BowserTossSprRef {
+    /* 0x00 */ char unk00[0xA];
+    /* 0x0A */ s16 sprite;
+} BowserTossSprRef;
+void func_8010EC10_bowser_toss(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
+extern BowserTossSpark *D_8010FB94_bowser_toss;
+extern BowserTossSprRef *D_8010FB98_bowser_toss;
+extern omObjData *D_8010FB90_bowser_toss;
+extern RGBA D_8010F150_bowser_toss;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
 void func_80105C80_bowser_toss(omObjData *obj) {
@@ -240,7 +259,40 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80109F68
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A028_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A17C_bowser_toss);
+void func_8010A17C_bowser_toss(omObjData *obj) {
+    HuSprite_Unk84_Struct *spr;
+    BowserTossSpark *spark;
+    HmfModel *hmf;
+    s32 i;
+
+    spr = func_80055194_main(D_8010FB98_bowser_toss->sprite);
+    spark = D_8010FB94_bowser_toss;
+    for (i = 0; i < 32; i++, spark++) {
+        if (spark->active == 0) {
+            continue;
+        }
+        hmf = &HmfModelData[spark->model];
+        if (hmf->unk18 & 4) {
+            continue;
+        }
+        spark->pos.x += spark->vel.x;
+        spark->pos.y += spark->vel.y;
+        spark->pos.z += spark->vel.z;
+        hmf->pos.x = spark->pos.x;
+        hmf->pos.y = spark->pos.y;
+        hmf->pos.z = spark->pos.z;
+        hmf->scale.x = spark->scale.x;
+        hmf->scale.y = spark->scale.y;
+        hmf->scale.z = spark->scale.z;
+        func_8010EC10_bowser_toss(spark->model, spr, (s32)spark->frame, &D_8010F150_bowser_toss);
+        spark->frame += spark->speed;
+        if ((s32)spark->frame >= spr->unk10) {
+            spark->active = 0;
+            spark->frame = 0.0f;
+            hmf->unk18 |= 4;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A2D4_bowser_toss);
 
