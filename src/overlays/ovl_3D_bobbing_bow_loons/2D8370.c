@@ -145,6 +145,12 @@ typedef struct BblBalloonFx {
     /* 0x28 */ f32 z[5];
 } BblBalloonFx;
 
+typedef struct BblClouds {
+    /* 0x00 */ f32 x[8];
+    /* 0x20 */ f32 y[8];
+    /* 0x40 */ f32 z[8];
+} BblClouds;
+
 void func_801059A0_bobbing_bow_loons(void) {
     omInitObjMan(30, 10);
     Hu3DAnimInit(16);
@@ -219,7 +225,31 @@ void func_801064C0_bobbing_bow_loons(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801065C8_bobbing_bow_loons);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801068B0_bobbing_bow_loons);
+void func_801068B0_bobbing_bow_loons(omObjData *obj) {
+    BblClouds *clouds = obj->data;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (i == 0) {
+            omSetTra(obj, clouds->x[i], clouds->y[i], clouds->z[i]);
+        } else {
+            Hu3DModelPosSet(obj->model[i], clouds->x[i], clouds->y[i], clouds->z[i]);
+        }
+    }
+    clouds->x[0] += -3.0f;
+    clouds->x[1] += -3.0f;
+    clouds->x[2] += -1.0f;
+    clouds->x[3] += -1.0f;
+    clouds->x[4] += -3.0f;
+    clouds->x[5] += -3.0f;
+    clouds->x[6] += -1.0f;
+    clouds->x[7] += -1.0f;
+    for (i = 0; i < 8; i++) {
+        if (clouds->x[i] <= -1000.0f) {
+            clouds->x[i] += 2000.0f;
+        }
+    }
+}
 
 void func_80106A00_bobbing_bow_loons(void) {
     if (WipeStatGet() == 0) {
