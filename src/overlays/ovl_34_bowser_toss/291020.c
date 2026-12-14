@@ -130,6 +130,11 @@ extern BowserTossSprRef *D_8010FB98_bowser_toss;
 extern omObjData *D_8010FB90_bowser_toss;
 extern RGBA D_8010F150_bowser_toss;
 
+s32 func_8010AD54_bowser_toss(s32 arg0);
+s32 func_8010DDFC_bowser_toss(HuSprite_Unk84_Struct *arg0, RGBA *arg1, u8 arg2);
+void func_8010A17C_bowser_toss(omObjData *);
+s16 func_8010EA0C_bowser_toss(HuSprite_Unk84_Struct *, u16, RGBA *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
 void func_80105C80_bowser_toss(omObjData *obj) {
@@ -257,7 +262,34 @@ s32 func_80109F20_bowser_toss(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80109F68_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A028_bowser_toss);
+void func_8010A028_bowser_toss(void) {
+    HuSprite_Unk84_Struct *spr;
+    HmfModel *hmf;
+    BowserTossSpark *spark;
+    s16 sprite;
+    s32 i;
+
+    sprite = func_8010AD54_bowser_toss(11);
+    D_8010FB98_bowser_toss->sprite = sprite;
+    spr = func_80055194_main(sprite);
+    D_8010FB90_bowser_toss = omAddObj(30, 0, 0, -1, func_8010A17C_bowser_toss);
+    D_8010FB94_bowser_toss = spark = HuMemAllocTag(0x600, 31000);
+    for (i = 0; i < 32; i++, spark++) {
+        if (i == 0) {
+            spark->model = func_8010DDFC_bowser_toss(spr, &D_8010F150_bowser_toss, 0);
+        } else {
+            spark->model = func_8010EA0C_bowser_toss(spr, D_8010FB94_bowser_toss->model, &D_8010F150_bowser_toss);
+        }
+        spark->active = 0;
+        spark->frame = spark->speed = 0.0f;
+        spark->pos.x = spark->pos.y = spark->pos.z = 0.0f;
+        spark->vel.x = spark->vel.y = spark->vel.z = 0.0f;
+        spark->scale.x = spark->scale.y = spark->scale.z = 0.0f;
+        func_8001C258_main(spark->model, 4, 4);
+        hmf = &HmfModelData[spark->model];
+        hmf->unk40 = 0.0f;
+    }
+}
 
 void func_8010A17C_bowser_toss(omObjData *obj) {
     HuSprite_Unk84_Struct *spr;
