@@ -31,7 +31,7 @@ extern MgResultBoardSlot D_8010AEA8_mgresultboard[][5];
 extern UnkTemp D_8010B048_mgresultboard[4];
 s32 func_8010A454_mgresultboard(s32, s8, s8);
 
-void func_80109744_mgresultboard(omObjData *, s8, s16);
+s32 func_80109744_mgresultboard(omObjData *, s8, s16);
 void func_80109DAC_mgresultboard(omObjData *, s8, s16);
 
 typedef struct MotionLinkWork {
@@ -142,7 +142,28 @@ s32 func_801096E0_mgresultboard(omObjData *obj, s8 row) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109744_mgresultboard);
+s32 func_80109744_mgresultboard(omObjData *obj, s8 row, s16 value) {
+    s16 digits[2];
+    s8 i;
+
+    if (value >= 100) {
+        value = 99;
+    }
+    if (value < 0) {
+        value = 0;
+    }
+    digits[0] = value / 10 % 10;
+    digits[1] = value % 10;
+    if (digits[0] == 0) {
+        digits[0] = 11;
+    }
+    for (i = 0; i < 2; i++) {
+        D_8010AEA8_mgresultboard[row][i].value = digits[i];
+        D_8010AEA8_mgresultboard[row][i].timer = -1;
+        D_8010AEA8_mgresultboard[row][i].active = 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109878_mgresultboard);
 

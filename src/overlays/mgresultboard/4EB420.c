@@ -31,7 +31,7 @@ extern MgResultBoardSlot D_8010AEA8_mgresultboard[][5];
 extern UnkTemp D_8010B048_mgresultboard[4];
 s32 func_8010A454_mgresultboard(s32, s8, s8);
 
-void func_80109744_mgresultboard(omObjData *, s8, s16);
+s32 func_80109744_mgresultboard(omObjData *, s8, s16);
 void func_80109DAC_mgresultboard(omObjData *, s8, s16);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultboard/4EB420", D_8010AD58_mgresultboard);
