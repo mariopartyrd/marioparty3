@@ -311,6 +311,8 @@ extern s32 D_80113EF0_stardust_battle[];
 extern s32 D_80113EFC_stardust_battle[];
 void func_8010FBCC_stardust_battle(omObjData *);
 
+s16 func_8010DADC_stardust_battle(Vec *, Vec *, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -948,7 +950,14 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_8011
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010DADC_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010DE64_stardust_battle);
+s16 func_8010DE64_stardust_battle(Vec *pos, f32 speed) {
+    Vec target;
+
+    target.x = pos->x + 400.0;
+    target.z = pos->z + (0.5 - (f32)(u8)(rand8() % 100) * 0.01) * 100.0 * 5.0;
+    target.y = pos->y + 600.0;
+    return func_8010DADC_stardust_battle(&target, pos, speed);
+}
 
 void func_8010DF70_stardust_battle(s16 index) {
     StardustFx *e;
