@@ -79,6 +79,7 @@ extern CheepCheepChaseUnk14 *D_8010E360_cheep_cheep_chase;
 typedef struct CheepCheepChaseUnk1E {
     /* 0x00 */ char unk00[0x1E];
     /* 0x1E */ s16 unk1E;
+    /* 0x20 */ f32 unk20;
 } CheepCheepChaseUnk1E;
 
 extern CheepChaseSlot10 *D_8010E394_cheep_cheep_chase;
@@ -114,6 +115,8 @@ typedef struct CheepFishAnim {
     /* 0x10 */ f32 timer;
     /* 0x14 */ f32 delay;
 } CheepFishAnim; // sizeof 0x18
+
+void func_801067B0_cheep_cheep_chase(omObjData *obj);
 
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
@@ -179,7 +182,23 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80106484_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010665C_cheep_cheep_chase);
+void func_8010665C_cheep_cheep_chase(omObjData *obj) {
+    u16 i;
+
+    obj->model[0] = func_8000B108_main(0x470009, 0x9D);
+    for (i = 1; i < 3; i++) {
+        obj->model[i] = Hu3DModelLink(obj->model[0]);
+    }
+    obj->trans.x = -325.0f;
+    obj->trans.y = 200.0f;
+    obj->trans.z = -800.0f;
+    ((CheepCheepChaseUnk1E *)D_8010E360_cheep_cheep_chase)->unk1E++;
+    for (i = 1; i < 3; i++) {
+        func_80109444_cheep_cheep_chase(obj->model[i]);
+    }
+    ((CheepCheepChaseUnk1E *)D_8010E360_cheep_cheep_chase)->unk20 = D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02;
+    obj->func = func_801067B0_cheep_cheep_chase;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_801067B0_cheep_cheep_chase);
 
