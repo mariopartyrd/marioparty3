@@ -164,6 +164,8 @@ typedef struct RacewayCamStart {
 extern RacewayCamStart D_80111350_rockin_raceway;
 extern s16 D_80111C2E_rockin_raceway;
 
+void func_80108ED4_rockin_raceway(omObjData *obj);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -304,7 +306,26 @@ s32 func_80108A80_rockin_raceway(Vec *pos) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108BAC_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108D84_rockin_raceway);
+void func_80108D84_rockin_raceway(void) {
+    omObjData *obj;
+    HmfModel *hmf;
+    s32 i;
+
+    D_80111B4C_rockin_raceway = obj = omAddObj(29, 13, 0, -1, func_80108ED4_rockin_raceway);
+    obj->model[0] = -1;
+    for (i = 1; i < 13; i++) {
+        obj->model[i] = func_8000B108_main(0x1001F, 0x899);
+        func_8001C2FC_main(obj->model[i], 0x600, 0x400);
+        Hu3DModelScaleSet(obj->model[i], 1.0f, 1.0f, 1.0f);
+        hmf = &HmfModelData[obj->model[i]];
+        hmf->unk40 = 0.0f;
+        hmf->unk44 = 1.0f;
+        func_8001C258_main(obj->model[i], 4, 4);
+    }
+    D_80111B50_rockin_raceway = HuMemAllocTag(0x240, 31000);
+    memset(D_80111B50_rockin_raceway, 0, 0x240);
+    D_80111B54_rockin_raceway = 0;
+}
 
 void func_80108ED4_rockin_raceway(omObjData *obj) {
     HmfModel *m;
