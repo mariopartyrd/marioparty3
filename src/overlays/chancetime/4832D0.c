@@ -71,6 +71,14 @@ void func_80107C84_chancetime();
 void func_80107C84_chancetime();
 extern f32 D_8010FB64_chancetime;
 
+typedef struct ChanceDoorProc {
+    /* 0x0 */ omObjData *obj;
+    /* 0x4 */ void (*step)(omObjData *);
+} ChanceDoorProc;
+extern ChanceDoorProc D_80110088_chancetime[];
+extern Vec D_8010FB18_chancetime;
+void func_8010963C_chancetime(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107300_chancetime);
 
 void func_80107A80_chancetime(void) {
@@ -239,7 +247,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108CDC_chancet
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80108EDC_chancetime);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_801094CC_chancetime);
+void func_801094CC_chancetime(void) {
+    omObjData *obj;
+    omObjData *main;
+    omObjData *base;
+
+    obj = omAddObj(0x14, 4, 0, -1, NULL);
+    D_80110088_chancetime[1].obj = obj;
+    main = D_801100D4_chancetime[0];
+    base = D_80110088_chancetime[0].obj;
+    obj->model[1] = Hu3DModelLink(base->model[1]);
+    Hu3DModelPosSet(obj->model[1], D_8010FB18_chancetime.x, D_8010FB18_chancetime.y, D_8010FB18_chancetime.z);
+    func_8001C8A8_main(obj->model[1], 2);
+    obj->model[2] = Hu3DModelLink(base->model[2]);
+    Hu3DModelPosSet(obj->model[2], D_8010FB18_chancetime.x, D_8010FB18_chancetime.y, D_8010FB18_chancetime.z);
+    func_8001C8A8_main(obj->model[2], 2);
+    func_8001C624_main(obj->model[1], HmfModelData[main->motion[0]].unk02, 0, 10, 2);
+    func_8001C258_main(obj->model[2], 4, 0);
+    D_80110088_chancetime[1].step = func_8010963C_chancetime;
+    while (1) {
+        D_80110088_chancetime[1].step(obj);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010963C_chancetime);
 
