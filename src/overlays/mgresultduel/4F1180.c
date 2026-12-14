@@ -62,7 +62,7 @@ void func_80107178_mgresultduel();
 void func_80107654_mgresultduel();
 void func_8001C624_main(s16, s16, s16, s16, s16);
 extern s32 D_800A178C_main[][6];
-extern s8 D_80109310_mgresultduel;
+extern s8 D_80109310_mgresultduel[];
 extern UnkOmData D_80109340_mgresultduel;
 void func_80106D04_mgresultduel(void);
 void func_80106B68_mgresultduel(void);
@@ -73,7 +73,7 @@ void func_80106930_mgresultduel(void) {
 
     obj = omAddObj(0x14, 5, 8, -1, NULL);
     D_80109340_mgresultduel.unk_00 = obj;
-    chr = GwPlayer[D_80109310_mgresultduel].chr;
+    chr = GwPlayer[D_80109310_mgresultduel[0]].chr;
     obj->model[1] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][3], 0x2B9);
     func_8001C814_main(obj->model[1], 2, 2);
     Hu3DModelPosSet(obj->model[1], -460.0f, 0.0f, 2300.0f);
@@ -201,7 +201,23 @@ void func_801074DC_mgresultduel(s8 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F1180", func_8010751C_mgresultduel);
+void func_8004AE00_main(s16, s32);
+
+void func_8010751C_mgresultduel(s8 who) {
+    HuPrcSleep(2);
+    if (who == -1) {
+        func_8004AE00_main(func_8004ACE0_main(0x28F, D_80109310_mgresultduel[0]), 0x20);
+        func_8004AE00_main(func_8004ACE0_main(0x26B, D_80109310_mgresultduel[1]), 0x60);
+        D_80109344_mgresultduel = func_80106BD8_mgresultduel;
+        D_80109330_mgresultduel = func_80107244_mgresultduel;
+    } else {
+        func_8004AE00_main(func_8004ACE0_main(0x26B, D_80109310_mgresultduel[0]), 0x20);
+        func_8004AE00_main(func_8004ACE0_main(0x28F, D_80109310_mgresultduel[1]), 0x60);
+        D_80109344_mgresultduel = func_80106C3C_mgresultduel;
+        D_80109330_mgresultduel = func_801071E0_mgresultduel;
+    }
+    func_80108E18_mgresultduel();
+}
 
 void func_80107618_mgresultduel(void) {
     HuPrcSleep(2);
