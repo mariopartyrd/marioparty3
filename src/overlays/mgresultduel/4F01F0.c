@@ -189,7 +189,52 @@ done:
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F01F0", D_80108EA0_mgresultduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80105E90_mgresultduel);
+extern s8 D_80108E70_mgresultduel;
+extern s32 D_80108E74_mgresultduel;
+void func_801074B8_mgresultduel(void);
+
+void func_80105E90_mgresultduel(omObjData *obj) {
+    s32 step;
+    s16 p;
+
+    step = D_80108E70_mgresultduel;
+    switch (step) {
+        case 0:
+            HuAudSeqPlay(0x16);
+            D_80108E74_mgresultduel = 0;
+            step++;
+            break;
+        case 1:
+            step += ++D_80108E74_mgresultduel >= 20;
+            break;
+        case 2:
+            func_801074B8_mgresultduel();
+            step++;
+            break;
+        case 4:
+            if (D_80109318_mgresultduel != 2) {
+                if (D_80109318_mgresultduel == -1) {
+                    p = D_80109310_mgresultduel[0];
+                } else {
+                    p = D_80109310_mgresultduel[1];
+                }
+                GwPlayer[p].gameCoin = 0;
+                GwPlayer[p].bonusCoin = 0;
+            }
+            WipeCreateOut(0, 20);
+            HuAudSeqFadeOut(30);
+            func_8004AB0C_main(30);
+            step++;
+            break;
+        case 5:
+            if (WipeStatGet() == 0) {
+                func_80106054_mgresultduel();
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+    D_80108E70_mgresultduel = step;
+}
 
 void func_80105FD4_mgresultduel(void) {
     if (D_800D530C_main == 1) {
