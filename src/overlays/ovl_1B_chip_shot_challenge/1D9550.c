@@ -54,6 +54,32 @@ typedef struct ChipShotWork4C {
     /* 0x48 */ f32 unk48;
 } ChipShotWork4C;
 
+typedef struct ChipShotBallWork {
+    /* 0x00 */ char unk00[0x34];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char unk4C[4];
+    /* 0x50 */ s16 unk50;
+    /* 0x52 */ u8 unk52;
+    /* 0x53 */ u8 unk53;
+    /* 0x54 */ u8 unk54;
+    /* 0x55 */ char unk55[0x1F];
+    /* 0x74 */ f32 unk74;
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ s32 unk7C;
+    /* 0x80 */ char unk80[4];
+    /* 0x84 */ s32 unk84[9];
+    /* 0xA8 */ char unkA8[4];
+} ChipShotBallWork; // sizeof 0xAC
+s16 func_8000B0D4_main(s32, s32);
+void func_800E3584_minigame(s16);
+void func_800E149C_minigame(omObjData *, s32, s32);
+void func_801094D8_chip_shot_challenge(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801059A0_chip_shot_challenge);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80105DE0_chip_shot_challenge);
@@ -143,7 +169,36 @@ void func_8010802C_chip_shot_challenge(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80108108_chip_shot_challenge);
+void func_80108108_chip_shot_challenge(omObjData *obj) {
+    ChipShotBallWork *work;
+    s32 i;
+
+    obj->data = HuMemAllocTag(sizeof(ChipShotBallWork), 31000);
+    memset(obj->data, 0, sizeof(ChipShotBallWork));
+    work = obj->data;
+    obj->model[0] = func_8000B0A0_main(0x3C0008, 0xAB9);
+    obj->model[1] = func_8000B0D4_main(9, 0xAB9);
+    func_800E3584_minigame(obj->model[1]);
+    work->unk44 = 0.3f;
+    work->unk48 = 60.0f;
+    work->unk34 = 50.0f;
+    work->unk3C = 0;
+    work->unk78 = 0;
+    work->unk52 = 7;
+    work->unk7C = 0;
+    work->unk50 = 0;
+    work->unk40 = 0;
+    work->unk38 = 1000.0f;
+    work->unk74 = 0.5f;
+    work->unk54 = 1;
+    for (i = 0; i < 9; i++) {
+        work->unk84[i] = 0;
+    }
+    func_800E149C_minigame(obj, 0, 2);
+    obj->scale.x = obj->scale.y = obj->scale.z = 0.5f;
+    Hu3DModelScaleSet(obj->model[1], 0.4f, 0.4f, 0.4f);
+    obj->func = func_801094D8_chip_shot_challenge;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80108274_chip_shot_challenge);
 
