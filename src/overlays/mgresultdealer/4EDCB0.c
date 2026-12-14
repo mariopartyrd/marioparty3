@@ -46,7 +46,61 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80107888_mgr
 void func_80107E3C_mgresultdealer(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80107E44_mgresultdealer);
+typedef struct MrdlCoinFall {
+    /* 0x00 */ s8 active;
+    /* 0x04 */ s32 timer;
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ f32 bounce;
+} MrdlCoinFall; // sizeof 0x18
+
+extern s8 D_80109910_mgresultdealer;
+extern s32 D_80109914_mgresultdealer;
+extern s32 D_80109918_mgresultdealer;
+extern s32 D_8010991C_mgresultdealer;
+extern s32 D_80109920_mgresultdealer;
+extern s32 D_80109924_mgresultdealer;
+extern MrdlCoinFall D_80109A78_mgresultdealer[];
+extern omObjData *D_8010A274_mgresultdealer;
+
+void func_80107E44_mgresultdealer(s32 coins) {
+    omObjData *obj;
+    s32 n;
+    s8 i;
+
+    obj = D_8010A274_mgresultdealer;
+    if (coins > 0) {
+        n = 999;
+        if (coins < 1000) {
+            n = coins;
+        }
+        coins = n;
+        D_80109918_mgresultdealer = coins;
+        D_8010991C_mgresultdealer = 0;
+        D_80109914_mgresultdealer = 0;
+        if (coins <= 50) {
+            D_80109920_mgresultdealer = n;
+        } else {
+            D_80109920_mgresultdealer = 50;
+        }
+        if (coins > 40) {
+            D_80109924_mgresultdealer = 100 / (D_80109920_mgresultdealer + 1);
+        } else if (coins > 20) {
+            D_80109924_mgresultdealer = 80 / (D_80109920_mgresultdealer + 1);
+        } else {
+            D_80109924_mgresultdealer = 60 / (D_80109920_mgresultdealer + 1);
+        }
+        for (i = 0; i < 40; i++) {
+            D_80109A78_mgresultdealer[i].active = 0;
+            D_80109A78_mgresultdealer[i].timer = 0;
+            D_80109A78_mgresultdealer[i].pos.x = D_80109A78_mgresultdealer[i].pos.y = D_80109A78_mgresultdealer[i].pos.z = 0.0f;
+            D_80109A78_mgresultdealer[i].bounce = 0.98f;
+            func_8001C258_main(obj->model[i + 1], 4, 4);
+            Hu3DModelPosSet(obj->model[i + 1], 0.0f, 400.0f, 0.0f);
+        }
+        D_80109910_mgresultdealer = 1;
+        D_80109911_mgresultdealer = 0;
+    }
+}
 
 s8 func_80108034_mgresultdealer(void) {
     return D_80109911_mgresultdealer;
