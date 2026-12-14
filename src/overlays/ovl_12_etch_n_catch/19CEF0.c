@@ -60,6 +60,18 @@ typedef struct EtchWorkB4 {
 void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
 void func_800E1468_minigame(omObjData *);
 
+typedef struct EtchPenWork {
+    /* 0x00 */ u8 side;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ u8 unk02;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+} EtchPenWork; // sizeof 0xC
+extern f32 D_8010C6B0_etch_n_catch;
+extern f32 D_8010C6B8_etch_n_catch;
+extern u8 D_8010C840_etch_n_catch;
+void func_8010B3B4_etch_n_catch(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801059A0_etch_n_catch);
 
 void func_80105CD0_etch_n_catch(MinigameSetupInfo *info) {
@@ -227,7 +239,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010AFB
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010B154_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010B24C_etch_n_catch);
+void func_8010B24C_etch_n_catch(omObjData *obj) {
+    EtchPenWork *work;
+
+    obj->data = HuMemAllocTag(sizeof(EtchPenWork), 0x7918);
+    memset(obj->data, 0, sizeof(EtchPenWork));
+    work = obj->data;
+    work->unk01 = 0;
+    work->side = D_8010C840_etch_n_catch;
+    work->unk04 = 0;
+    work->unk08 = 0;
+    work->unk02 = 0;
+    obj->work[0] = 0;
+    switch (work->side) {
+        case 0:
+            obj->trans.x = D_8010C6B0_etch_n_catch;
+            break;
+        case 1:
+            obj->trans.x = -D_8010C6B0_etch_n_catch;
+            break;
+    }
+    obj->trans.y = 800.0f;
+    obj->trans.z = D_8010C6B8_etch_n_catch;
+    obj->model[0] = func_8000B108_main(0x330002, 0x8B9);
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->model[1] = func_8000B108_main(0x330008, 0x89D);
+    obj->model[2] = func_8000B108_main(9, 0x8B9);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, 0.0f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[2], 0.0f, 0.0f, 0.0f);
+    obj->func = func_8010B3B4_etch_n_catch;
+    D_8010C840_etch_n_catch++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010B3B4_etch_n_catch);
 
