@@ -596,7 +596,32 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E6DC0", func_80107650_mgre
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E6DC0", func_80107800_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E6DC0", func_801079B0_mgresultboard);
+extern s32 D_8010AB00_mgresultboard;
+extern s32 D_8010AB04_mgresultboard;
+extern s32 D_8010AB0C_mgresultboard;
+extern s16 D_8010AD96_mgresultboard;
+extern s16 D_8010AD98_mgresultboard;
+
+void func_801079B0_mgresultboard(s32 arg0) {
+    s32 *flag;
+
+    if (arg0 > 0) {
+        if (D_8010AAF4_mgresultboard == 4.0f) {
+            flag = &D_8010AB00_mgresultboard;
+            if (*flag == 0) {
+                D_8010AD96_mgresultboard = HuAudFXPlay(0x11E);
+                *flag = 1;
+            }
+        } else {
+            flag = &D_8010AB04_mgresultboard;
+            if (*flag == 0) {
+                D_8010AD98_mgresultboard = HuAudFXPlay(0x11F);
+                *flag = 1;
+            }
+        }
+    }
+    D_8010AB0C_mgresultboard = 0x14;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E6DC0", func_80107A58_mgresultboard);
 
