@@ -1043,7 +1043,43 @@ s32 func_8010A558_storyresult(Process *process) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54F360", func_8010A5C4_storyresult);
+s32 func_8010A5C4_storyresult(s16 p) {
+    s16 my;
+    s16 max;
+    s32 i;
+
+    s32 ret;
+    s16 myCoin;
+    u32 better;
+
+    my = GwPlayer[p].star;
+    max = 0;
+    for (i = 0; i < 4; i++) {
+        if (i != p && max < GwPlayer[i].star) {
+            max = GwPlayer[i].star;
+        }
+    }
+    i = my - max;
+    if (i >= 2) {
+        ret = 4;
+    } else if (i == 1) {
+        ret = 3;
+    } else {
+        myCoin = GwPlayer[p].coin;
+        max = 0;
+        for (i = 0; i < 4; i++) {
+            if (i != p && GwPlayer[i].star >= my && max < GwPlayer[i].coin) {
+                max = GwPlayer[i].coin;
+            }
+        }
+        better = myCoin > max;
+        ret = 1;
+        if (better) {
+            ret = 2;
+        }
+    }
+    return ret;
+}
 
 s16 func_8010A738_storyresult(s16 p) {
     s32 d;
