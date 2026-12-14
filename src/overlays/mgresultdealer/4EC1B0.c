@@ -102,7 +102,148 @@ void func_801059A0_mgresultdealer(void) {
     WipeCreateIn(0xFF, 0x10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80105C88_mgresultdealer);
+extern s8 D_801098C0_mgresultdealer;
+extern s32 D_801098CC_mgresultdealer;
+void func_80106D9C_mgresultdealer(void);
+s8 func_80106EA0_mgresultdealer(void);
+void func_80106EAC_mgresultdealer(void);
+void func_801073F4_mgresultdealer(void);
+void func_80107448_mgresultdealer(void);
+void func_80107E44_mgresultdealer(s32 coins);
+s8 func_80108034_mgresultdealer(void);
+void func_80108260_mgresultdealer(void);
+s8 func_8010829C_mgresultdealer(void);
+void func_801090B4_mgresultdealer(void);
+s32 func_801090E8_mgresultdealer(void);
+s32 func_801090F4_mgresultdealer(void);
+s8 func_80109478_mgresultdealer(void);
+
+void func_80105C88_mgresultdealer(omObjData *object) {
+    omObjData *obj;
+
+    s32 step;
+    f32 cur;
+
+    obj = D_8010A250_mgresultdealer;
+    step = D_801098C0_mgresultdealer;
+    switch (step) {
+        case 0:
+            if ((s16)D_8010A264_mgresultdealer * (s16)D_8010A258_mgresultdealer > 0) {
+                HuAudSeqPlay(0x46);
+            } else {
+                HuAudSeqPlay(0x47);
+            }
+            D_801098CC_mgresultdealer = 0;
+            step++;
+            break;
+        case 1:
+            step += ++D_801098CC_mgresultdealer >= 21;
+            break;
+        case 2:
+            step++;
+            func_801090B4_mgresultdealer();
+            break;
+        case 3:
+            step += func_801090E8_mgresultdealer() != 0;
+            break;
+        case 4:
+            if (func_80109478_mgresultdealer() == 1) {
+                D_801098CC_mgresultdealer = 0;
+                step++;
+            }
+            break;
+        case 5:
+            step += func_801090F4_mgresultdealer() != 0;
+            break;
+        case 6:
+            if (++D_801098CC_mgresultdealer > 0) {
+                step++;
+                if ((s16)D_8010A264_mgresultdealer * (s16)D_8010A258_mgresultdealer <= 0) {
+                    step = 11;
+                }
+            }
+            break;
+        case 7:
+            step++;
+            func_80107E44_mgresultdealer((s16)D_8010A264_mgresultdealer * (s16)D_8010A258_mgresultdealer);
+            func_8001C624_main(obj->model[0], HmfModelData[obj->motion[3]].unk02, 0, 30, 2);
+            break;
+        case 8:
+            step += func_80108034_mgresultdealer() == 1;
+            break;
+        case 9:
+            func_801073F4_mgresultdealer();
+            func_8001C624_main(obj->model[0], HmfModelData[obj->motion[1]].unk02, 0, 30, 0);
+            func_8004ACE0_main(0x274, D_8010A266_mgresultdealer);
+            HuAudFXPlay(0x516);
+            if ((s16)D_8010A264_mgresultdealer * (s16)D_8010A258_mgresultdealer >= 100) {
+                func_8001C258_main(obj->model[4], 4, 0);
+                func_8001C258_main(obj->model[5], 4, 0);
+                func_8001C258_main(obj->model[6], 4, 0);
+            } else if ((s16)D_8010A264_mgresultdealer * (s16)D_8010A258_mgresultdealer >= 50) {
+                func_8001C258_main(obj->model[4], 4, 0);
+                func_8001C258_main(obj->model[6], 4, 0);
+            } else {
+                func_8001C258_main(obj->model[5], 4, 0);
+            }
+            step++;
+            func_80106EAC_mgresultdealer();
+            break;
+        case 10:
+            cur = HmfModelData[obj->model[0]].unk40;
+            if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= cur) {
+                D_801098CC_mgresultdealer = 0;
+                step = 15;
+            }
+            break;
+        case 11:
+            step++;
+            func_80108260_mgresultdealer();
+            break;
+        case 12:
+            if (func_8010829C_mgresultdealer() == 1) {
+                step++;
+                func_80106D9C_mgresultdealer();
+            }
+            break;
+        case 13:
+            if (func_80106EA0_mgresultdealer() == 1) {
+                if (!(GwPlayer[D_8010A266_mgresultdealer].stat & 1)) {
+                    omVibrate(D_8010A266_mgresultdealer, 20, 0, 20);
+                }
+                step++;
+                func_80107448_mgresultdealer();
+                func_8001C624_main(obj->model[0], HmfModelData[obj->motion[2]].unk02, 0, 30, 0);
+                func_8004ACE0_main(0x26B, D_8010A266_mgresultdealer);
+            }
+            break;
+        case 14:
+            cur = HmfModelData[obj->model[0]].unk40;
+            if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= cur) {
+                D_801098CC_mgresultdealer = 0;
+                step++;
+            }
+            break;
+        case 15:
+            step += ++D_801098CC_mgresultdealer >= 15;
+            break;
+        case 16:
+            D_8010A264_mgresultdealer = 0;
+            D_8010A258_mgresultdealer = 0;
+            WipeCreateOut(0, 20);
+            HuAudSeqFadeOut(30);
+            func_8004AB0C_main(30);
+            step++;
+            break;
+        case 17:
+            if (WipeStatGet() == 0) {
+                func_80037258_main();
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+    D_801098C0_mgresultdealer = step;
+}
 
 void func_801061C8_mgresultdealer(void) {
     s16 model = func_8000B108_main(0x190002, 0x2002B9);
