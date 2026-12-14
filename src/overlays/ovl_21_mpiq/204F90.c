@@ -89,6 +89,9 @@ extern u8 D_8010C686_mpiq[];
 extern s32 D_8010C9BC_mpiq;
 extern u16 D_8010C9C0_mpiq;
 
+extern s32 D_8010C9E8_mpiq[];
+void func_800DDD94_minigame(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 void func_80105C60_mpiq(omObjData *obj) {
@@ -148,7 +151,35 @@ void func_80105DF8_mpiq(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105E14_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010651C_mpiq);
+typedef struct MpiqInputWork {
+    /* 0x00 */ char pad00[0x57];
+    /* 0x57 */ s8 pad;
+    /* 0x58 */ char pad58;
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char pad5A[6];
+    /* 0x60 */ s32 unk60;
+} MpiqInputWork;
+
+void func_8010651C_mpiq(omObjData *obj) {
+    MpiqInputWork *work = obj->data;
+    f32 x = obj->trans.x;
+    f32 z = obj->trans.z;
+
+    D_800CBB6E_main[work->pad] = 0;
+    D_800D20A1_main[work->pad] = 0;
+    if (D_8010C9E8_mpiq[work->player] & 1) {
+        D_800CDA7C_main[work->pad] = 0;
+        D_800D5558_main[work->pad] = 0;
+    }
+    if (D_8010C9C2_mpiq == 1 && !(GwPlayer[work->player].stat & 1)) {
+        D_800CDA7C_main[work->pad] &= 0x7FFF;
+        D_800D5558_main[work->pad] &= 0x7FFF;
+    }
+    func_800DDD94_minigame(obj);
+    work->unk60 = 0;
+    obj->trans.x = x;
+    obj->trans.z = z;
+}
 
 s16 func_80106658_mpiq(void) {
     return D_8010C9C2_mpiq;
