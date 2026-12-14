@@ -425,7 +425,18 @@ void func_80106D48_duelresult(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80106EF8_duelresult);
+void func_80106EF8_duelresult(omObjData *obj) {
+    Object *o;
+
+    o = D_8010D8E0_duelresult;
+    obj->work[0]++;
+    o->coords.x += sindf(obj->work[0] * 180.0f / obj->work[2]) * 700.0f;
+    o->coords.y += sindf(obj->work[0] * 180.0f / obj->work[2]) * 0.0f;
+    o->coords.z += sindf(obj->work[0] * 180.0f / obj->work[2]) * 0.0f;
+    if (obj->work[0] == obj->work[2]) {
+        omDelObj(obj);
+    }
+}
 
 void func_8010709C_duelresult(void) {
     s32 i;
