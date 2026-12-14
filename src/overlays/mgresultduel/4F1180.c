@@ -213,7 +213,28 @@ void func_80107244_mgresultduel(omObjData *obj) {
     D_80109330_mgresultduel = func_80107170_mgresultduel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F1180", func_801072A8_mgresultduel);
+void func_801072A8_mgresultduel(omObjData *obj) {
+    f32 x;
+    f32 r;
+
+    Hu3DModelRotSet(obj->model[1], 0.0f, -90.0f, 0.0f);
+    func_8001C5B4_main(obj->model[1], obj->motion[1]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    for (x = 0.0f; x < 240.0f; x += 16.0f) {
+        Hu3DModelPosSet(obj->model[1], 460.0f - x, 0.0f, 2300.0f);
+        Hu3DModelPosSet(obj->model[2], 460.0f - x, -5.0f, 2300.0f);
+        HuPrcVSleep();
+    }
+    Hu3DModelPosSet(obj->model[1], r = 220.0f, 0.0f, 2300.0f);
+    Hu3DModelPosSet(obj->model[2], r, -5.0f, 2300.0f);
+    for (r = 90.0f; r >= 0.0f; r -= 8.0f) {
+        Hu3DModelRotSet(obj->model[1], 0.0f, -r, 0.0f);
+        HuPrcVSleep();
+    }
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 30, 2);
+    D_80109330_mgresultduel = func_80107170_mgresultduel;
+}
 
 void func_801074B0_mgresultduel(void) {
 }
