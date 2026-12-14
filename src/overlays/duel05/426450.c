@@ -201,6 +201,18 @@ typedef struct DuelCameraPoints {
 void func_800ECD0C_name_81(s32, s32, s32);
 void func_800E27D4_name_81(s32, Vec *, Vec *, Vec *);
 
+s16 MBDMasuLinkMasuIdGet(u16, u16);
+void func_800D6CA0_name_81(void *);
+s32 func_800D7250_name_81(void *, s32);
+s32 func_800D742C_name_81(void *, s16, s32);
+s32 func_800D7518_name_81(void *);
+void *func_800D76A0_name_81(s16, void *);
+s16 func_800D97B0_name_81(void *);
+s32 func_800F37B8_name_81(s16 playerIndex);
+void func_800ED788_name_81(s8);
+extern u8 D_80115A18_duel05[];
+extern u8 D_80115B80_duel05[];
+
 void func_801059D0_duel05(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -1024,7 +1036,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80113C7C_duel05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80114428_duel05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80114BD4_duel05);
+void func_80114BD4_duel05(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    void *win;
+    s32 result;
+    s32 n;
+    s32 i;
+
+    if (MBDMasuLinkMasuIdGet(player->blink, player->bidx) != 0x12) {
+        func_800F38DC_name_81(-1, -1, 2);
+        func_800ECD88_name_81(-1, 2, 0);
+        HuPrcVSleep();
+        func_80105A58_duel05();
+        win = func_800D76A0_name_81(GwSystem.current_player_index, &D_80115B80_duel05);
+        func_800D742C_name_81(win, GwSystem.current_player_index, 0);
+        if (func_800F37B8_name_81(-1) != 0) {
+            n = func_800D97B0_name_81(&D_80115A18_duel05);
+            for (i = 0; i < n; i++) {
+                func_800D7250_name_81(win, -2);
+            }
+            func_800D7250_name_81(win, -4);
+        }
+        result = func_800D7518_name_81(win);
+        func_800D6CA0_name_81(win);
+        func_80105B10_duel05();
+        if (result != 0) {
+            func_800ECD88_name_81(-1, 1, 0);
+            func_800ED788_name_81(GwSystem.current_player_index);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80114D24_duel05);
 
