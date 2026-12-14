@@ -225,9 +225,41 @@ s8 func_80109478_mgresultdealer(void) {
     return D_80109941_mgresultdealer;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80109484_mgresultdealer);
-
 void func_8000BE5C_main(u16, f32, f32);
+
+void func_80109484_mgresultdealer(void) {
+    f32 s;
+    s32 t;
+    s32 i;
+
+    s = 0.0f;
+    for (t = 0; t < 10; t++) {
+        func_8000BE5C_main(D_8010A210_mgresultdealer[21], 1.0f, s);
+        func_8000BE5C_main(D_8010A210_mgresultdealer[22], 1.0f, s);
+        func_8000BE5C_main(D_8010A210_mgresultdealer[0], 1.0f, s);
+        func_8000BE5C_main(D_8010A210_mgresultdealer[7], 1.0f, s);
+        func_8000BE5C_main(D_8010A210_mgresultdealer[14], 1.0f, s);
+        for (i = 0; i < 3; i++) {
+            func_8000BE5C_main(D_8010A210_mgresultdealer[i + 4], 1.0f, s);
+            func_8000BE5C_main(D_8010A210_mgresultdealer[i + 11], 1.0f, s);
+            func_8000BE5C_main(D_8010A210_mgresultdealer[i + 18], 1.0f, s);
+        }
+        s = sindf(t * 9.0f) * 1.1f;
+        HuPrcVSleep();
+    }
+    func_8000BE5C_main(D_8010A210_mgresultdealer[21], 1.0f, 1.0f);
+    func_8000BE5C_main(D_8010A210_mgresultdealer[22], 1.0f, 1.0f);
+    func_8000BE5C_main(D_8010A210_mgresultdealer[0], 1.0f, 1.0f);
+    func_8000BE5C_main(D_8010A210_mgresultdealer[7], 1.0f, 1.0f);
+    func_8000BE5C_main(D_8010A210_mgresultdealer[14], 1.0f, 1.0f);
+    for (i = 0; i < 3; i++) {
+        func_8000BE5C_main(D_8010A210_mgresultdealer[i + 4], 1.0f, 1.0f);
+        func_8000BE5C_main(D_8010A210_mgresultdealer[i + 11], 1.0f, 1.0f);
+        func_8000BE5C_main(D_8010A210_mgresultdealer[i + 18], 1.0f, 1.0f);
+    }
+    D_8010A240_mgresultdealer = 1;
+    D_8010A260_mgresultdealer = func_80108AEC_mgresultdealer;
+}
 
 void func_80109710_mgresultdealer(void) {
     f32 s;
