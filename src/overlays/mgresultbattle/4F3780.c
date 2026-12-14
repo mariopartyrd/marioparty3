@@ -216,7 +216,133 @@ void func_80105F78_mgresultbattle(Gfx **dl, s32 arg1, s32 arg2) {
     *dl = gfx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_801060A4_mgresultbattle);
+extern u16 D_800CC698_main;
+extern f32 D_80108920_mgresultbattle[][4];
+extern s8 D_801089A0_mgresultbattle[];
+extern s32 D_80108F70_mgresultbattle;
+
+void func_801060A4_mgresultbattle(void) {
+    s32 sorted[4];
+    s32 order[4];
+    s8 cnt[4];
+    s32 i;
+    s32 r;
+    s32 n;
+    s32 sum;
+    s32 kind;
+    s32 total;
+    s32 p;
+    s8 div;
+
+    for (i = 0, r = 0; i < 4; i++) {
+        r += GwPlayer[i].bonusCoin >= 3;
+    }
+    if (r >= 4) {
+        D_80108F70_mgresultbattle = 0;
+        for (i = 0; i < 4; i++) {
+            GwPlayer[i].gameCoin = 0;
+            GwPlayer[i].coin += GwPlayer[i].checkCoin;
+        }
+        return;
+    }
+    sum = 0;
+    n = 0;
+    for (r = 0; r < 4; r++) {
+        for (i = 0; i < 4; i++) {
+            if (r == GwPlayer[i].bonusCoin) {
+                n++;
+                order[i] = sum;
+            }
+        }
+        sum += n;
+        n = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        GwPlayer[i].bonusCoin = order[i];
+    }
+    for (i = 0; i < 4; i++) {
+        cnt[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        cnt[GwPlayer[i].bonusCoin]++;
+    }
+    kind = 0;
+    if (cnt[0] == 1 && cnt[1] == 1 && cnt[2] == 1 && cnt[3] == 1) {
+        kind = 0;
+    } else if (cnt[0] == 2 && cnt[2] == 2) {
+        kind = 2;
+    } else if (cnt[0] == 2) {
+        kind = 1;
+    } else if (cnt[0] == 3) {
+        kind = 3;
+    } else if (cnt[1] == 2) {
+        kind = 4;
+    } else if (cnt[1] == 3) {
+        kind = 5;
+    } else if (cnt[2] == 2) {
+        kind = 6;
+    } else if (cnt[0] == 4) {
+        kind = 7;
+    }
+    total = 0;
+    div = D_801089A0_mgresultbattle[kind];
+    for (i = 0; i < 4; i++) {
+        if (div == 0) {
+            GwPlayer[i].gameCoin = D_800CC698_main * D_80108920_mgresultbattle[kind][GwPlayer[i].bonusCoin];
+        } else if (D_80108920_mgresultbattle[kind][GwPlayer[i].bonusCoin] != 0.0f) {
+            GwPlayer[i].gameCoin = D_800CC698_main / D_80108920_mgresultbattle[kind][GwPlayer[i].bonusCoin];
+        } else {
+            GwPlayer[i].gameCoin = 0;
+        }
+        total += GwPlayer[i].gameCoin;
+    }
+    D_80108F70_mgresultbattle = D_800CC698_main - total;
+    switch (kind) {
+        case 4:
+            if (D_80108F70_mgresultbattle == 2) {
+                for (i = 0; i < 4; i++) {
+                    if (GwPlayer[i].bonusCoin == 1) {
+                        GwPlayer[i].gameCoin += 1;
+                    }
+                }
+                D_80108F70_mgresultbattle = 0;
+            }
+            break;
+        case 5:
+            if (D_80108F70_mgresultbattle == 3) {
+                for (i = 0; i < 4; i++) {
+                    if (GwPlayer[i].bonusCoin == 1) {
+                        GwPlayer[i].gameCoin += 1;
+                    }
+                }
+                D_80108F70_mgresultbattle = 0;
+            }
+            break;
+        case 6:
+            if (D_80108F70_mgresultbattle == 2) {
+                for (i = 0; i < 4; i++) {
+                    if (GwPlayer[i].bonusCoin == 0) {
+                        GwPlayer[i].gameCoin += 2;
+                        break;
+                    }
+                }
+                D_80108F70_mgresultbattle = 0;
+            }
+            break;
+    }
+    n = 0;
+    for (i = 0; i < 4; i++) {
+        for (r = 0; r < 4; r++) {
+            p = (s8)D_80108F8C_mgresultbattle[r];
+            if (i == GwPlayer[p].bonusCoin) {
+                sorted[n++] = p;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        D_80108F8C_mgresultbattle[i] = sorted[i];
+    }
+}
 
 typedef struct MRBPlayerObj {
     omObjData *obj;
