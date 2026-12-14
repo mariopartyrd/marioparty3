@@ -58,6 +58,13 @@ typedef struct BntHop {
 void func_80106854_bounce_n_trounce(omObjData *);
 extern omObjData *D_8010AED0_bounce_n_trounce;
 
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+extern u16 D_800D5558_main[];
+u8 func_800E6E8C_minigame(void);
+void func_80109018_bounce_n_trounce(omObjData *, s8 *, s8 *, u16 *);
+void func_80107EDC_bounce_n_trounce(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801059A0_bounce_n_trounce);
 
 void func_80105C84_bounce_n_trounce(omObjData *obj) {
@@ -115,7 +122,38 @@ void func_801068F4_bounce_n_trounce(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801069F0_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80106F78_bounce_n_trounce);
+void func_80106F78_bounce_n_trounce(omObjData *obj) {
+    u16 *work = obj->data;
+    s8 stickX;
+    s8 stickY;
+    u16 buttons;
+    u16 pad;
+
+    pad = GwPlayer[work[0]].pad;
+    if (work[1] == 3) {
+        return;
+    }
+    if (GwPlayer[work[0]].stat & 1) {
+        func_80109018_bounce_n_trounce(obj, &stickX, &stickY, &buttons);
+    } else {
+        stickX = D_800CBB6E_main[pad];
+        stickY = D_800D20A1_main[pad];
+        buttons = D_800D5558_main[pad];
+    }
+    if (func_800E6E8C_minigame() == 0 || func_800E6E8C_minigame() == 1 || func_800E6E8C_minigame() == 3) {
+        stickY = 0;
+        stickX = 0;
+        buttons = 0;
+    }
+    if (work[1] == 2 || work[1] == 3) {
+        stickY = 0;
+        stickX = 0;
+        buttons = 0;
+        func_80107EDC_bounce_n_trounce(obj);
+        return;
+    }
+    func_80107114_bounce_n_trounce(obj, stickX, stickY, buttons);
+}
 
 void func_801070CC_bounce_n_trounce(omObjData *obj) {
     u16 *work = obj->data;
