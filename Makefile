@@ -365,6 +365,8 @@ NOP_OBJECTS := \
 	build/src/overlays/mstory5/4CF350.c.o \
 	build/src/overlays/mstory5/4D8E80.c.o \
 	build/src/overlays/mstory4/4C2BD0.c.o \
+	build/src/overlays/mstory4/4C47E0.c.o \
+	build/src/overlays/mstory4/4C8050.c.o \
 	build/src/overlays/mstory1/496990.c.o \
 	build/src/overlays/mstory1/492250.c.o \
 	build/src/overlays/mstory1/48BE30.c.o \
