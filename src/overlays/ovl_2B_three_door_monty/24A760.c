@@ -96,6 +96,12 @@ extern HuSprite_Unk84_Struct *D_8010D24C_three_door_monty;
 extern HuSprite_Unk84_Struct *D_8010EC34_three_door_monty;
 extern HuSprite_Unk84_Struct *D_8010EC28_three_door_monty[2];
 
+typedef struct TdmDoorPos {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 z;
+} TdmDoorPos;
+extern TdmDoorPos D_8010CD40_three_door_monty[];
+
 void func_801059A0_three_door_monty(void) {
     func_8010CBBC_three_door_monty();
 }
@@ -331,7 +337,36 @@ void func_8010973C_three_door_monty(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80109890_three_door_monty);
+void func_80109890_three_door_monty(omObjData *obj) {
+    ThreeDoorMontyObjSlot84 *slot = &D_8010D704_three_door_monty[obj->work[0]];
+
+    switch (obj->work[0]) {
+        case 0:
+            obj->model[0] = func_8000B108_main(0x4C000C, 0x2B9);
+            break;
+        case 1:
+            obj->model[0] = func_8000B108_main(0x4C000B, 0x2B9);
+            break;
+        case 2:
+            obj->model[0] = func_8000B108_main(0x4C000A, 0x2B9);
+            break;
+    }
+    obj->trans.x = D_8010CD40_three_door_monty[obj->work[0]].x;
+    obj->trans.y = 0.0f;
+    obj->trans.z = D_8010CD40_three_door_monty[obj->work[0]].z;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->rot.x = 0.0f;
+    obj->rot.y = 0.0f;
+    obj->rot.z = 0.0f;
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    obj->scale.x = 1.0f;
+    obj->scale.y = 1.0f;
+    obj->scale.z = 1.0f;
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    func_8001C8A8_main(obj->model[0], 2);
+    slot->state = 1;
+    obj->func = func_8010973C_three_door_monty;
+}
 
 void func_801099EC_three_door_monty(void) {
     s16 i;
