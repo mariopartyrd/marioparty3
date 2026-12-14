@@ -628,7 +628,24 @@ void func_80107AF4_duelresult(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107BC0_duelresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107E7C_duelresult);
+extern void *D_8010D91C_duelresult[2];
+extern s32 D_8010D924_duelresult[2];
+void func_80033430_main(s16);
+
+void func_80107E7C_duelresult(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        func_80033430_main(D_8010D924_duelresult[i]);
+        DataClose(D_8010D91C_duelresult[i]);
+        func_800D8F3C_name_81(D_8010D914_duelresult[i]);
+        if (D_8010D668_duelresult[i] != NULL) {
+            omDelObj(D_8010D668_duelresult[i]);
+            D_8010D668_duelresult[i] = NULL;
+        }
+    }
+    HuPrcVSleep();
+}
 
 extern f32 D_8010D930_duelresult[6];
 s32 func_800EFE20_name_81(f32);
