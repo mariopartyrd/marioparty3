@@ -710,7 +710,66 @@ void func_80107EE8_boardresult(void) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3B9670", func_80107F84_boardresult);
+extern Object *D_8010EBA0_boardresult[4];
+extern s16 D_8010EBB0_boardresult[4];
+void func_800EFA8C_name_81(Object *, s32, s32);
+
+void func_80107F84_boardresult(u8 *flags) {
+    s32 y;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (flags[i] != 0) {
+            GwPlayer[i].star++;
+            if (GwPlayer[i].star >= 100) {
+                GwPlayer[i].star = 99;
+            }
+            func_800EFA8C_name_81(GwPlayer[i].player_obj, 1, 0);
+            func_8004ACE0_main(0x274, i);
+            func_800138EC_main(D_8010EBB0_boardresult[i], 0, 1);
+            y = 800;
+            do {
+                func_800D8E88_name_81(D_8010EBA0_boardresult[i]);
+                HuVecCopyXYZ(&D_8010EBA0_boardresult[i]->scale, 0.75f, 0.75f, 0.75f);
+                HuVecCopyXYZ(&D_8010EBA0_boardresult[i]->coords, GwPlayer[i].player_obj->coords.x, y + GwPlayer[i].player_obj->coords.y, GwPlayer[i].player_obj->coords.z - 50.0f);
+                D_8010EBA0_boardresult[i]->rot.x = sindf(y * 2 - 160);
+                D_8010EBA0_boardresult[i]->rot.z = cosdf(y * 2 - 160);
+                func_8000CFA4_main(D_8010EBB0_boardresult[i], D_8010EBA0_boardresult[i]->coords.x, D_8010EBA0_boardresult[i]->coords.y - 20.0f, D_8010EBA0_boardresult[i]->coords.z);
+                if (y == 650) {
+                    HuAudFXPlay(0x176);
+                }
+                y -= 15;
+                HuPrcVSleep();
+            } while (y >= 250);
+            func_800138EC_main(D_8010EBB0_boardresult[i], 1, 0);
+        }
+    }
+    for (y = 0; y < 4; y++) {
+        if (flags[y] != 0) {
+            func_800EFABC_name_81(GwPlayer[y].player_obj);
+        }
+    }
+    HuPrcSleep(10);
+    HuAudFXPlay(0x171);
+    do {
+        for (i = 0; i < 4; i++) {
+            D_8010EBA0_boardresult[i]->scale.x -= 0.1f;
+            D_8010EBA0_boardresult[i]->scale.y -= 0.1f;
+            D_8010EBA0_boardresult[i]->scale.z -= 0.1f;
+            D_8010EBA0_boardresult[i]->coords.y -= 20.0f;
+        }
+        HuPrcVSleep();
+    } while (!(D_8010EBA0_boardresult[0]->scale.x <= 0.05f));
+    for (i = 0; i < 4; i++) {
+        func_800D8F0C_name_81(D_8010EBA0_boardresult[i]);
+        HuVecCopyXYZ(&D_8010EBA0_boardresult[i]->scale, 0.75f, 0.75f, 0.75f);
+    }
+    for (y = 0; y < 4; y++) {
+        if (flags[y] != 0) {
+            func_800EFA8C_name_81(GwPlayer[y].player_obj, -1, 2);
+        }
+    }
+}
 
 extern Object *D_8010EBA0_boardresult[4];
 extern s16 D_8010EBB0_boardresult[4];
