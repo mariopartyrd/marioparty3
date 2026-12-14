@@ -1532,7 +1532,25 @@ omObjData *func_80109CEC_modesel(s32 idx) {
     return obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_80109DB8_modesel);
+void func_80109DB8_modesel(omObjData *obj) {
+    s32 idx;
+    s32 cnt;
+    s32 i;
+    f32 s;
+    f32 t;
+
+    idx = obj->work[0];
+    i = idx - 7;
+    cnt = obj->work[1];
+    t = cnt * 0.1f;
+    t = 1.0f - t;
+    s = (t < 0.0f) ? 0.0f : t;
+    func_8010B75C_modesel(idx, 0.0f, (((Vec *)D_80110C70_modesel[i].unk_04)->y - 10.0f) * s + 10.0f, 0.0f, 0.0f);
+    if (cnt < 10) {
+        cnt++;
+    }
+    obj->work[1] = cnt;
+}
 
 void func_80109DB8_modesel(omObjData *);
 
