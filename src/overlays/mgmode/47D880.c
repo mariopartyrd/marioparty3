@@ -21,6 +21,13 @@ typedef struct MgmodeModelPose {
 
 void func_8000C184_main(u16);
 
+typedef struct MgmodeSprDef {
+    /* 0x00 */ s32 file;
+    /* 0x04 */ u16 attr;
+    /* 0x06 */ s16 x;
+    /* 0x08 */ s16 y;
+} MgmodeSprDef; // sizeof 0xC
+
 void func_80116610_mgmode(MgmodeModelPose *poses, s16 index, s16 model) {
     MgmodeModelPose *pose = &poses[index];
 
@@ -30,7 +37,28 @@ void func_80116610_mgmode(MgmodeModelPose *poses, s16 index, s16 model) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_8011667C_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116794_mgmode);
+MgmodeSprEntry *func_80116794_mgmode(MgmodeSprDef *defs) {
+    MgmodeSprEntry *entries;
+    s16 count;
+    s16 i;
+    u16 slot;
+
+    for (count = 0; count < 64; count++) {
+        if (defs[count].file == -1) {
+            break;
+        }
+    }
+    entries = HuMemAllocTag((count + 1) * sizeof(MgmodeSprEntry), 31000);
+    for (i = 0; i < count; i++, defs++) {
+        entries[i].unk_00 = func_8000B838_main(defs->file);
+        entries[i].unk_02 = slot = InitEspriteSlot(entries[i].unk_00, 0, 1);
+        func_8000BBD4_main(slot, defs->x, defs->y);
+        func_8000BC88_main(slot, 0xFFFF);
+        func_8000BC48_main(slot, defs->attr);
+    }
+    entries[i].unk_00 = -1;
+    return entries;
+}
 
 void func_801168E0_mgmode(MgmodeSprEntry *entries) {
     MgmodeSprEntry *entry = entries;
