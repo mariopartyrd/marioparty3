@@ -120,6 +120,23 @@ extern f32 D_8010B4A4_coconut_conk;
 extern omObjData *D_8010BCC4_coconut_conk;
 void func_801089DC_coconut_conk(omObjData *);
 
+void func_8010A344_coconut_conk(void);
+void func_8010A668_coconut_conk(omObjData *);
+void func_800E6F0C_minigame(s32);
+extern s16 D_8010B1C0_coconut_conk;
+extern s16 D_8010B1C2_coconut_conk;
+extern u8 D_8010B1C9_coconut_conk[];
+extern s8 D_8010B1CC_coconut_conk;
+extern s8 D_8010B1DE_coconut_conk;
+extern s16 D_8010B1E0_coconut_conk;
+extern s16 D_8010B1E6_coconut_conk;
+extern s16 D_8010CBB8_coconut_conk;
+extern s8 D_8010CBBA_coconut_conk;
+extern s8 D_8010CBBB_coconut_conk;
+extern s16 D_8010CBBC_coconut_conk;
+extern s8 D_8010CBBE_coconut_conk;
+extern s16 D_8010CBC0_coconut_conk;
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -513,7 +530,39 @@ void func_8010A610_coconut_conk(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010A668_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010AB4C_coconut_conk);
+void func_8010AB4C_coconut_conk(omObjData *obj) {
+    s16 i;
+
+    func_800E6F0C_minigame(2);
+    WipeCreateIn(0xFF, 0x10);
+    D_8010B1E0_coconut_conk = 0;
+    D_8010B1C8_coconut_conk = 0;
+    D_8010CBBA_coconut_conk = 100;
+    for (i = 0; i < 3; i++) {
+        D_8010B1C9_coconut_conk[i] = 5;
+    }
+    D_8010CBBE_coconut_conk = 0;
+    D_8010B1C0_coconut_conk = 0;
+    D_8010CBBB_coconut_conk = 0;
+    D_8010CBBC_coconut_conk = 500;
+    D_8010B1CC_coconut_conk = 0;
+    D_8010B1DE_coconut_conk = 0;
+    D_8010CBC0_coconut_conk = -1;
+    D_8010B1E6_coconut_conk = -400;
+    D_8010B1C2_coconut_conk = 0;
+    D_8010CBB8_coconut_conk = 0;
+    func_80105D58_coconut_conk();
+    func_801061AC_coconut_conk();
+    func_80106294_coconut_conk();
+    func_8010641C_coconut_conk();
+    func_801066A4_coconut_conk();
+    func_80108FA0_coconut_conk();
+    func_8010A344_coconut_conk();
+    func_80106E80_coconut_conk();
+    func_80106924_coconut_conk();
+    func_8010A4AC_coconut_conk();
+    obj->func = func_8010A668_coconut_conk;
+}
 
 void func_8010AC88_coconut_conk(void) {
 }
