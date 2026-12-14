@@ -40,6 +40,15 @@ extern Vec D_80109740_dizzy_dinghies[];
 extern s32 D_801097EC_dizzy_dinghies;
 extern f32 D_80109D80_dizzy_dinghies;
 
+typedef struct DinghyGate {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec front;
+    /* 0x18 */ Vec side;
+} DinghyGate; // sizeof 0x24
+extern DinghyGate D_80109E44_dizzy_dinghies[];
+extern s32 D_80109E40_dizzy_dinghies;
+void func_800E6F0C_minigame(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801059A0_dizzy_dinghies);
 
 void func_80105CAC_dizzy_dinghies(void) {
@@ -210,7 +219,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80109420_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801095D4_dizzy_dinghies);
+void func_801095D4_dizzy_dinghies(omObjData *obj) {
+    Vec normal;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s32 passed;
+
+    func_80108E30_dizzy_dinghies(&D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].pos,
+                                 &D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].front,
+                                 &D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].side, &normal);
+    dx = obj->trans.x - D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].pos.x;
+    dy = obj->trans.y - D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].pos.y;
+    dz = obj->trans.z - D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].pos.z;
+    passed = dx * normal.x + dy * normal.y + dz * normal.z >= 0.0f;
+    if (HuSqrtf(dx * dx + dz * dz) > 1400.0f) {
+        passed = 0;
+    }
+    if (passed == 1 && (func_800E6E8C_minigame() & 0xFF) == 2) {
+        func_800E6F0C_minigame(3);
+        D_801097D4_dizzy_dinghies = passed;
+        D_80109E40_dizzy_dinghies = HuAudFXPlay(0x425);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", D_80109EF0_dizzy_dinghies);
 
