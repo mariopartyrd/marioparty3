@@ -29,11 +29,15 @@ void func_8010ACF8_baby_bowser_broadside(void);
 void func_8010B3B4_baby_bowser_broadside(void);
 
 typedef struct BroadsideCannon {
-    /* 0x00 */ char unk00[0x18];
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ char unk08[0x10];
     /* 0x18 */ s16 unk18;
     /* 0x1A */ char unk1A[0xE];
     /* 0x28 */ s32 unk28;
-    /* 0x2C */ char unk2C[0x26];
+    /* 0x2C */ char unk2C[0xC];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ char unk3C[0x16];
     /* 0x52 */ u8 unk52;
     /* 0x53 */ char unk53[5];
     /* 0x58 */ f32 dirX;
@@ -84,6 +88,11 @@ typedef struct BroadsideFuncCtx {
 extern s32 D_800A178C_main[][6];
 omObjData *func_80045ED0_main(u32);
 void func_800E5690_minigame(omObjData *, u16);
+
+typedef struct BroadsideModelGroup {
+    /* 0x00 */ omObjData *object;
+    /* 0x04 */ s16 *modelIds;
+} BroadsideModelGroup;
 
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
@@ -232,7 +241,25 @@ void func_801081A4_baby_bowser_broadside(omObjData *obj, BroadsideExitWork *work
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108210_baby_bowser_broadside);
+void func_80108210_baby_bowser_broadside(BroadsideModelGroup *group) {
+    HmfModel *model = &HmfModelData[group->modelIds[0]];
+
+    if (D_80110008_baby_bowser_broadside->unk04 < 600.0f) {
+        model->rot.y -= D_80110008_baby_bowser_broadside->unk38;
+        if (model->rot.y < 0.0f) {
+            model->rot.y += 360.0f;
+        } else if (model->rot.y >= 360.0f) {
+            model->rot.y -= 360.0f;
+        }
+    }
+    model = &HmfModelData[group->modelIds[2]];
+    model->rot.y += D_80110008_baby_bowser_broadside->unk38;
+    if (model->rot.y < 0.0f) {
+        model->rot.y += 360.0f;
+    } else if (model->rot.y >= 360.0f) {
+        model->rot.y -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108350_baby_bowser_broadside);
 
