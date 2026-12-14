@@ -84,7 +84,26 @@ void func_80105CD0_etch_n_catch(MinigameSetupInfo *info) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80105D5C_etch_n_catch);
+void func_80105D5C_etch_n_catch(void) {
+    s32 cam;
+    HuCamera *camera;
+
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(cam, 27.211f, 80.0f, 8000.0f);
+    camera = &gCameraList[cam];
+    camera->pos.x = -1.965f;
+    camera->pos.y = 1392.72f;
+    camera->pos.z = 1374.455f;
+    camera->at.x = -1.965f;
+    camera->at.y = 60.495f;
+    camera->at.z = 20.66f;
+    camera->up.x = 0.0f;
+    camera->up.y = 0.5f;
+    camera->up.z = -0.8660254f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80105ED4_etch_n_catch);
 
