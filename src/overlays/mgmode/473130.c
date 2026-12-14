@@ -834,7 +834,61 @@ void func_8010EE84_mgmode(s16 arg0) {
     func_8001C624_main(D_8011B8B0_mgmode, D_8011B788_mgmode, 0, 8, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010F348_mgmode);
+extern s16 D_800D1F2C_main;
+extern u16 D_800A6D46_main[];
+extern s16 D_80119340_mgmode;
+u16 func_80116B20_mgmode(void);
+void func_80116C18_mgmode(s32);
+void func_8000BC48_main(u16, s32);
+void func_8000BBFC_main(u16, s16);
+
+s16 func_8010F348_mgmode(s16 mode) {
+    u16 *tbl;
+    s16 list[32];
+    s16 i;
+    s16 cnt;
+    s16 prev;
+    s16 sel;
+
+    if (D_80119340_mgmode == -1) {
+        D_80119340_mgmode = func_80116B20_mgmode();
+        func_8000BC48_main(D_80119340_mgmode, 0x4008);
+        func_8000BBD4_main(D_80119340_mgmode, 180, 134);
+        for (i = 0; i < 10; i++) {
+            func_8000BBFC_main(D_80119340_mgmode, i / 10.0f * 255.0f);
+            HuPrcVSleep();
+        }
+    }
+    cnt = 0;
+    for (i = 0; i < D_8011B940_mgmode[mode]; i++) {
+        if (D_8011B6B0_mgmode[mode][i] != 0xFF) {
+            list[cnt++] = D_8011B6B0_mgmode[mode][i];
+        }
+    }
+    prev = -1;
+    sel = (rand8() * cnt) >> 8;
+    func_80116C18_mgmode(D_800A6D46_main[list[sel] * 10] & 0x7FF);
+    for (i = 0; i < 30; i++) {
+        HuPrcVSleep();
+        if (sel == prev) {
+            do {
+                sel = (rand8() * cnt) >> 8;
+            } while (sel == prev);
+            prev = sel;
+        } else {
+            prev = sel;
+        }
+        tbl = &D_800A6D46_main[list[sel] * 10];
+        func_80116C18_mgmode(*tbl & 0x7FF);
+        HuAudFXPlay(0x104);
+    }
+    HuPrcVSleep();
+    prev = (&empstrline)[4 + D_800D1F2C_main];
+    func_80116C18_mgmode(D_800A6D46_main[prev * 10] & 0x7FF);
+    HuPrcVSleep();
+    HuAudFXPlay(0x105);
+    return prev;
+}
 
 extern s16 D_800D1F2C_main;
 extern s16 D_800D4194_main;
