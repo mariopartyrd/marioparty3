@@ -44,6 +44,12 @@ void func_80108C80_marios_puzzle_party();
 
 s32 func_80106A44_marios_puzzle_party(s32, s32, s32, s32, s32);
 
+void func_80107224_marios_puzzle_party(s32, s32, s32);
+void func_80107880_marios_puzzle_party(s32, s32, s32, s32, s32);
+extern s32 D_80116108_marios_puzzle_party[];
+extern s32 D_80116138_marios_puzzle_party[];
+extern s32 D_80116148_marios_puzzle_party[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801059A0_marios_puzzle_party);
 
 void func_80105C98_marios_puzzle_party(void) {
@@ -159,7 +165,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107880_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107BB0_marios_puzzle_party);
+void func_80107BB0_marios_puzzle_party(s32 player) {
+    MarioPuzzlePiece *piece;
+    s32 i;
+
+    for (i = 0; i < D_801163E8_marios_puzzle_party; i++) {
+        piece = &D_801163F0_marios_puzzle_party[i];
+        func_80107224_marios_puzzle_party(player, piece->x, piece->y);
+        D_80116148_marios_puzzle_party[player] += 1 + D_80116108_marios_puzzle_party[player];
+        D_80116138_marios_puzzle_party[player] += 1 + D_80116108_marios_puzzle_party[player];
+        func_80107880_marios_puzzle_party(player, piece->x, piece->y, 6, piece->type);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107CBC_marios_puzzle_party);
 
