@@ -265,6 +265,13 @@ typedef struct StardustSprRef {
 extern StardustSpark *D_80114B4C_stardust_battle;
 extern StardustSprRef *D_80114B30_stardust_battle;
 
+s32 func_8010EE38_stardust_battle(s32 arg0);
+s32 func_80112980_stardust_battle(HuSprite_Unk84_Struct *arg0, RGBA *arg1);
+s16 func_80113568_stardust_battle(HuSprite_Unk84_Struct *, u16, RGBA *);
+void func_8010F73C_stardust_battle(omObjData *obj);
+extern omObjData *D_80114B48_stardust_battle;
+extern RGBA D_80113CF4_stardust_battle;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -954,7 +961,35 @@ void func_8010F5B0_stardust_battle(s16 index) {
     D_80114B44_stardust_battle[index].unk_06 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010F5E0_stardust_battle);
+void func_8010F5E0_stardust_battle(void) {
+    HuSprite_Unk84_Struct *spr;
+    HmfModel *hmf;
+    StardustSpark *spark;
+    s16 sprite;
+    s32 i;
+
+    sprite = func_8010EE38_stardust_battle(11);
+    D_80114B30_stardust_battle->sprite = sprite;
+    spr = func_80055194_main(sprite);
+    D_80114B48_stardust_battle = omAddObj(30, 0, 0, -1, func_8010F73C_stardust_battle);
+    D_80114B4C_stardust_battle = spark = HuMemAllocTag(0xD0, 31000);
+    for (i = 0; i < 4; i++, spark++) {
+        if (i == 0) {
+            spark->model = func_80112980_stardust_battle(spr, &D_80113CF4_stardust_battle);
+        } else {
+            spark->model = func_80113568_stardust_battle(spr, D_80114B4C_stardust_battle->model, &D_80113CF4_stardust_battle);
+        }
+        spark->active = 0;
+        *(u32 *)&spark->color = *(u32 *)&D_80113CF4_stardust_battle;
+        spark->frame = spark->speed = 0.0f;
+        spark->pos.x = spark->pos.y = spark->pos.z = 0.0f;
+        spark->vel.x = spark->vel.y = spark->vel.z = 0.0f;
+        spark->scale.x = spark->scale.y = spark->scale.z = 0.0f;
+        func_8001C258_main(spark->model, 4, 4);
+        hmf = &HmfModelData[spark->model];
+        hmf->unk40 = 0.0f;
+    }
+}
 
 void func_8010F73C_stardust_battle(omObjData *obj) {
     HuSprite_Unk84_Struct *spr;
