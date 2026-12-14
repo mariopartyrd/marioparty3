@@ -37,6 +37,15 @@ typedef struct CcDepth {
 } CcDepth;
 extern omObjData *D_8010C3C4_cosmic_coaster;
 
+void func_80047C0C_main(s32, s32);
+extern s32 D_8010BEE0_cosmic_coaster[];
+extern s32 D_8010BF0C_cosmic_coaster[];
+extern s16 D_8010C390_cosmic_coaster[2];
+extern s16 D_8010C394_cosmic_coaster[2];
+extern s16 D_8010C398_cosmic_coaster[];
+void func_80109A38_cosmic_coaster(omObjData *);
+void func_8010ABE0_cosmic_coaster(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801059A0_cosmic_coaster);
 
 void func_80105D80_cosmic_coaster(omObjData *obj) {
@@ -121,7 +130,24 @@ void func_80109900_cosmic_coaster(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010991C_cosmic_coaster);
+void func_8010991C_cosmic_coaster(omObjData *obj) {
+    s32 i;
+
+    func_80047C0C_main(0, 55);
+    func_80047C0C_main(1, 55);
+    for (i = 0; i < 55; i++) {
+        obj->model[i] = -1;
+    }
+    for (i = 0; i < 2; i++) {
+        D_8010C390_cosmic_coaster[i] = 0;
+        D_8010C394_cosmic_coaster[i] = 0;
+    }
+    for (i = 0; i < 11; i++) {
+        D_8010C398_cosmic_coaster[i] = func_8000B108_main(D_8010BEE0_cosmic_coaster[i], D_8010BF0C_cosmic_coaster[i] | 4);
+    }
+    func_8010ABE0_cosmic_coaster();
+    obj->func = func_80109A38_cosmic_coaster;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80109A38_cosmic_coaster);
 
