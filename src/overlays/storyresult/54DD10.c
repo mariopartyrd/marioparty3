@@ -1211,7 +1211,28 @@ s32 func_8010A558_storyresult(Process *process) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A5C4_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A738_storyresult);
+s16 func_8010A738_storyresult(s16 p) {
+    s32 d;
+    s16 r;
+    s8 mine;
+    s8 other;
+    s32 o;
+
+    mine = GwPlayer[p].star;
+    o = p == 0;
+    other = GwPlayer[o].star;
+    d = mine - other;
+    if (d >= 3) {
+        r = 4;
+    } else if (d == 2) {
+        r = 3;
+    } else if (d == 1) {
+        r = 2;
+    } else {
+        r = 1;
+    }
+    return r;
+}
 
 s32 func_8010A7B0_storyresult(s16 player) {
     s16 index = GwPlayer[player].bonusCoin;
