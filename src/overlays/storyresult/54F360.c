@@ -1154,4 +1154,40 @@ s32 func_8010A7B0_storyresult(s16 player) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54F360", func_8010A7EC_storyresult);
+s32 func_8010A5C4_storyresult(s16 p);
+
+s16 func_8010A7EC_storyresult(void) {
+    s16 mode;
+    s16 n;
+    s16 chr;
+    s16 i;
+    s16 ret;
+
+    mode = D_8010A924_storyresult[GwStory.unk0];
+    n = 4;
+    if (mode != 0) {
+        n = 2;
+    }
+    chr = GwStory.unk1;
+    for (i = 0; i < n; i++) {
+        if (GwPlayer[i].chr == chr) {
+            break;
+        }
+    }
+    if (i >= n) {
+        return 0;
+    }
+    ret = 0;
+    switch (mode) {
+        case 0:
+            ret = func_8010A5C4_storyresult(i);
+            break;
+        case 1:
+            ret = func_8010A738_storyresult(i);
+            break;
+        case 2:
+            ret = func_8010A7B0_storyresult(i);
+            break;
+    }
+    return ret;
+}
