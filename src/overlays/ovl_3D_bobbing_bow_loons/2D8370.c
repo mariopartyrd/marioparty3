@@ -20,7 +20,9 @@ extern omObjData *D_80109B58_bobbing_bow_loons;
 
 typedef struct BobbingBowLoonsWork {
     /* 0x00 */ u32 flags[5];
-    /* 0x14 */ char unk14[0x64];
+    /* 0x14 */ f32 x[5];
+    /* 0x28 */ f32 y[5];
+    /* 0x3C */ char unk3C[0x3C];
     /* 0x78 */ s32 unk78;
 } BobbingBowLoonsWork;
 extern omObjData *D_80109B2C_bobbing_bow_loons;
@@ -157,6 +159,8 @@ typedef struct BblShadows {
     /* 0x38 */ f32 z[7];
 } BblShadows;
 extern f32 D_80109748_bobbing_bow_loons[];
+
+void func_8004AE00_main(s16, s16);
 
 void func_801059A0_bobbing_bow_loons(void) {
     omInitObjMan(30, 10);
@@ -309,7 +313,30 @@ void func_80107130_bobbing_bow_loons(void) {
     work->unk78 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107174_bobbing_bow_loons);
+s32 func_80107174_bobbing_bow_loons(void) {
+    s32 hit = -1;
+    BobbingBowLoonsWork *work = D_80109B2C_bobbing_bow_loons->data;
+    BobbingBowLoonsTarget *target = D_80109B30_bobbing_bow_loons->data;
+    f32 x = target->x - 25.0f;
+    f32 y = target->y - 100.0f;
+    s32 i;
+    s16 fx;
+
+    for (i = 0; i < 5; i++) {
+        f32 tx = work->x[i];
+        f32 ty = work->y[i] - 50.0f;
+
+        if (fabs(x - tx) < 50.0 && fabs(y - ty) < 50.0) {
+            hit = i;
+            fx = HuAudFXPlay(0x4DC);
+            if (fx >= 0) {
+                func_8004AE00_main(fx, i * 10 + 44);
+            }
+            return hit;
+        }
+    }
+    return hit;
+}
 
 void func_8010728C_bobbing_bow_loons(void) {
     omObjData *obj;
