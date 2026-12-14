@@ -44,7 +44,7 @@ extern MgResultBoardSlot D_8010AEA8_mgresultboard[][5];
 extern UnkTemp D_8010B048_mgresultboard[4];
 s32 func_8010A454_mgresultboard(s32, s8, s8);
 
-void func_80109744_mgresultboard(omObjData *, s8, s16);
+s32 func_80109744_mgresultboard(omObjData *, s8, s16);
 void func_80109DAC_mgresultboard(omObjData *, s8, s16);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80107D00_mgresultboard);
@@ -149,7 +149,28 @@ s32 func_801096E0_mgresultboard(omObjData *obj, s8 row) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109744_mgresultboard);
+s32 func_80109744_mgresultboard(omObjData *obj, s8 row, s16 n) {
+    s16 d[2];
+    s8 i;
+
+    if (n >= 100) {
+        n = 99;
+    }
+    if (n < 0) {
+        n = 0;
+    }
+    d[0] = (n / 10) % 10;
+    d[1] = n % 10;
+    if (d[0] == 0) {
+        d[0] = 11;
+    }
+    for (i = 0; i < 2; i++) {
+        D_8010AEA8_mgresultboard[row][i].value = d[i];
+        D_8010AEA8_mgresultboard[row][i].timer = -1;
+        D_8010AEA8_mgresultboard[row][i].active = 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109878_mgresultboard);
 
