@@ -74,6 +74,19 @@ void func_80106CC8_mgresultdealer(omObjData *obj);
 
 void func_80106B94_mgresultdealer(omObjData *obj);
 
+typedef struct MgResultDealerProc {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*objFunc)(omObjData *);
+} MgResultDealerProc;
+extern MgResultDealerProc D_8010A26C_mgresultdealer;
+extern s16 D_8010A200_mgresultdealer;
+extern s32 D_8010A204_mgresultdealer;
+extern HuSprite *D_8010A208_mgresultdealer;
+extern void *D_8010A20C_mgresultdealer;
+void func_801082A8_mgresultdealer(Gfx **, s32, s32);
+void func_80108194_mgresultdealer();
+void func_80108258_mgresultdealer(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801059A0_mgresultdealer);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80105C88_mgresultdealer);
@@ -263,7 +276,35 @@ s8 func_80108034_mgresultdealer(void) {
     return D_80109911_mgresultdealer;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80108040_mgresultdealer);
+void func_80108040_mgresultdealer(void) {
+    omObjData *obj;
+    s16 file;
+    s16 group;
+    HuSprite *sprite;
+
+    obj = omAddObj(0x14, 1, 0, -1, NULL);
+    D_8010A26C_mgresultdealer.obj = obj;
+    file = func_8000B838_main(0x190001);
+    D_8010A204_mgresultdealer = file;
+    group = HuSprGrpCreate(1, 0);
+    HuSprAttrSet(group, 0, 0x8000);
+    func_80055024_main(group, 0, file, 0);
+    sprite = HuSprGet(group, 0);
+    D_8010A208_mgresultdealer = sprite;
+    D_8010A20C_mgresultdealer = sprite->unk_84->unk00->unk00;
+    D_8010A200_mgresultdealer = func_8001AC8C_main(0, func_801082A8_mgresultdealer, 2);
+    func_8001C8A8_main(D_8010A200_mgresultdealer, 1);
+    D_80109930_mgresultdealer = 0;
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    omPrcSetDestructor(0, func_80108258_mgresultdealer);
+    D_8010A26C_mgresultdealer.objFunc = func_80108194_mgresultdealer;
+    while (1) {
+        D_8010A26C_mgresultdealer.objFunc(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80108194_mgresultdealer(void) {
     float new_var;
