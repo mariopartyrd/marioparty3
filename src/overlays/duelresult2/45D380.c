@@ -266,7 +266,22 @@ void func_80106848_duelresult2(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801068BC_duelresult2);
+extern BoardResultSprites *D_80108DBC_duelresult2;
+
+void func_801068BC_duelresult2(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 11; j++) {
+            HuSprAttrSet(D_80108DB4_duelresult2[i]->group, j, 0x8000);
+        }
+    }
+    HuSprAttrSet(D_80108DBC_duelresult2->group, 0, 0x8000);
+    if (D_80108C30_duelresult2 != NULL) {
+        HuSprAttrSet(D_80108C30_duelresult2->group, 0, 0x8000);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80106974_duelresult2);
 
