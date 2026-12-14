@@ -87,6 +87,13 @@ f32 func_801059BC_three_door_monty(f32, f32);
 
 extern s32 D_8010CDCC_three_door_monty;
 
+void func_80106868_three_door_monty(Gfx **, s32, s32);
+void func_80106B98_three_door_monty(Gfx **, s32, s32);
+void func_80106EDC_three_door_monty(Gfx **, s32, s32);
+extern HuSprite_Unk84_Struct *D_8010D24C_three_door_monty;
+extern HuSprite_Unk84_Struct *D_8010EC34_three_door_monty;
+extern HuSprite_Unk84_Struct *D_8010EC28_three_door_monty[2];
+
 void func_801059A0_three_door_monty(void) {
     func_8010CBBC_three_door_monty();
 }
@@ -215,7 +222,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801
 void func_801071F4_three_door_monty(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801071FC_three_door_monty);
+void func_801071FC_three_door_monty(omObjData *obj) {
+    D_8010EC34_three_door_monty = func_80055194_main(func_8000B838_main(0x4C0004));
+    func_8001C8A8_main(func_8001AC8C_main(0, func_80106B98_three_door_monty, 2), 2);
+    D_8010D24C_three_door_monty = func_80055194_main(func_8000B838_main(0x4C0003));
+    func_8001C8A8_main(func_8001AC8C_main(0, func_80106868_three_door_monty, 2), 1);
+    D_8010EC28_three_door_monty[0] = func_80055194_main(func_8000B838_main(0x4C0005));
+    D_8010EC28_three_door_monty[1] = func_80055194_main(func_8000B838_main(0x4C0006));
+    func_8001C8A8_main(func_8001AC8C_main(0, func_80106EDC_three_door_monty, 2), 2);
+    obj->model[0] = func_8000B108_main(0x4C000F, 0x289);
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = (void (*)(omObjData *))func_801071F4_three_door_monty;
+}
 
 void func_80107344_three_door_monty(void) {
     omObjData *obj = omAddObj(50, 5, 10, -1, func_801071FC_three_door_monty);
