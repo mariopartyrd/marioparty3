@@ -52,7 +52,50 @@ s8 func_80108034_mgresultdealer(void) {
     return D_80109911_mgresultdealer;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80108040_mgresultdealer);
+typedef struct MrdlObjProc {
+    omObjData *obj;
+    void (*func)(omObjData *);
+} MrdlObjProc;
+extern MrdlObjProc D_8010A26C_mgresultdealer;
+extern s16 D_8010A200_mgresultdealer;
+extern s32 D_8010A204_mgresultdealer;
+extern HuSprite *D_8010A208_mgresultdealer;
+extern void *D_8010A20C_mgresultdealer;
+void func_801082A8_mgresultdealer(Gfx **, s32, s32);
+void func_80108194_mgresultdealer();
+void func_80108258_mgresultdealer(void);
+
+void func_80108040_mgresultdealer(void) {
+    omObjData *obj;
+    s16 sprite;
+    s16 group;
+    HuSprite *spr;
+    s16 model;
+
+    obj = omAddObj(20, 1, 0, -1, NULL);
+    D_8010A26C_mgresultdealer.obj = obj;
+    sprite = func_8000B838_main(0x190001);
+    D_8010A204_mgresultdealer = sprite;
+    group = HuSprGrpCreate(1, 0);
+    HuSprAttrSet(group, 0, 0x8000);
+    func_80055024_main(group, 0, sprite, 0);
+    spr = HuSprGet(group, 0);
+    D_8010A208_mgresultdealer = spr;
+    D_8010A20C_mgresultdealer = spr->unk_84->unk00->unk00;
+    model = func_8001AC8C_main(0, func_801082A8_mgresultdealer, 2);
+    D_8010A200_mgresultdealer = model;
+    func_8001C8A8_main(model, 1);
+    D_80109930_mgresultdealer = 0;
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    omPrcSetDestructor(0, func_80108258_mgresultdealer);
+    D_8010A26C_mgresultdealer.func = func_80108194_mgresultdealer;
+    while (TRUE) {
+        D_8010A26C_mgresultdealer.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80108560_mgresultdealer(u8);
 
