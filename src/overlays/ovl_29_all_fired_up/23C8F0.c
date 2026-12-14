@@ -44,6 +44,16 @@ extern omObjData *D_800EC598_minigame[];
 
 extern s8 D_80109C54_all_fired_up;
 
+typedef struct AllFiredUpFacing {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ f32 rotY;
+} AllFiredUpFacing;
+typedef struct AllFiredUpPlayerView {
+    /* 0x000 */ char unk00[0x158];
+    /* 0x158 */ AllFiredUpFacing *facing;
+} AllFiredUpPlayerView;
+extern s8 D_80109C59_all_fired_up;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801059A0_all_fired_up);
 
 void func_80105C54_all_fired_up(MinigameSetupInfo *info) {
@@ -241,6 +251,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_8010895
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80108AA0_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80109660_all_fired_up);
+void func_80109660_all_fired_up(omObjData *obj, f32 dist, s8 near) {
+    AllFiredUpFacing *facing = ((AllFiredUpPlayerView *)obj->data)->facing;
+
+    if (D_80109C59_all_fired_up != 0) {
+        if (near == 0) {
+            if (dist > 600.0f) {
+                facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) - 60.0f;
+            } else {
+                facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) - 90.0f;
+            }
+        } else {
+            facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) + 90.0f;
+        }
+    } else {
+        if (near != 0) {
+            facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) - 90.0f;
+        } else if (dist > 600.0f) {
+            facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) + 60.0f;
+        } else {
+            facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) + 90.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801097B0_all_fired_up);
