@@ -52,6 +52,17 @@ typedef struct CosmicCoasterSpin {
     /* 0x08 */ f32 z;
 } CosmicCoasterSpin;
 
+typedef struct CcSpeedMeter {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ u16 needle[2];
+    /* 0x0C */ u16 marks[2][2];
+    /* 0x14 */ char unk14[8];
+    /* 0x1C */ f32 angle[2];
+} CcSpeedMeter;
+extern omObjData *D_8010C3C0_cosmic_coaster;
+extern f32 D_8010BB38_cosmic_coaster[];
+void func_80106530_cosmic_coaster(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801059A0_cosmic_coaster);
 
 void func_80105D80_cosmic_coaster(omObjData *obj) {
@@ -65,7 +76,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80105
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80105FEC_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801063CC_cosmic_coaster);
+void func_801063CC_cosmic_coaster(void) {
+    CcSpeedMeter *meter = D_8010C3C0_cosmic_coaster->data;
+    CosmicCoasterWork *work;
+    s16 x;
+    s32 y;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        work = D_8010C3B0_cosmic_coaster[i]->data;
+        meter->angle[i] += D_8010BB38_cosmic_coaster[i] / 1.08f;
+        func_80106530_cosmic_coaster(i);
+        x = i * 18 + 151;
+        y = 204.0f - work->unk08 / 63000.0f * 164.0f;
+        func_8000BBD4_main(meter->needle[i], x, y);
+        func_8000BBD4_main(meter->marks[i][0], x, y - 8);
+        func_8000BBD4_main(meter->marks[i][1], x, y + 8);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80106530_cosmic_coaster);
 
