@@ -3994,7 +3994,47 @@ void func_80112184_filesel(u32 file) {
     func_80111FFC_filesel(file);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_801122B0_filesel);
+extern u8 D_800D20EC_main;
+extern UnkFileSelect D_801142D8_filesel[];
+void func_801122B0_filesel(s32 file) {
+    s32 i;
+    s32 mask;
+
+    for (i = 0; i < 0x10; i++) {
+        D_801142DC_filesel[file].unk_01[i] = 0;
+    }
+    switch (file) {
+        case 0:
+            mask = 1;
+            break;
+        case 1:
+            mask = 2;
+            break;
+        case 2:
+            mask = 4;
+            break;
+        default:
+            mask = 7;
+            break;
+    }
+    if ((*(s32 *)&D_801142D8_filesel[file] = (D_800D20EC_main & mask) != 0)) {
+        for (i = 0; i < 10; i++) {
+            D_801142DC_filesel[file].unk_01[i] = 0;
+        }
+    } else {
+        for (i = 0; i < 10; i += 2) {
+            if ((u16)((&GwCommon.flag[9])[i] << 8 | (&GwCommon.flag[10])[i]) == 0) {
+                break;
+            }
+            D_801142DC_filesel[file].unk_01[i] = (&GwCommon.flag[9])[i];
+            D_801142DC_filesel[file].unk_01[i + 1] = (&GwCommon.flag[10])[i];
+        }
+        D_801142DC_filesel[file].unk_01[i] = D_801142DC_filesel[file].unk_01[i + 1] = 0;
+    }
+    if ((u16)(D_801142DC_filesel[file].unk_01[0] << 8 | D_801142DC_filesel[file].unk_01[1]) == 0) {
+        bzero(D_801142DC_filesel[file].unk_01, 0x20);
+    }
+}
 
 s32 func_80112494_filesel(s32 arg0, u8 *arg1) {
     s32 i;
