@@ -111,7 +111,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010633
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80106A64_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80107D38_etch_n_catch);
+s32 func_80107D38_etch_n_catch(f32 x, f32 z, u8 *work) {
+    if (work[1] == 3) {
+        if (((x < -80.0f) & (x > -450.0f)) && ((z < 300.0f) & (z > -400.0f))) {
+            return 0;
+        }
+        return 1;
+    }
+    if (((x > 80.0f) & (x < 450.0f)) && ((z < 300.0f) & (z > -400.0f))) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80107EA4_etch_n_catch);
 
