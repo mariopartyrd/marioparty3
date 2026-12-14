@@ -46,6 +46,12 @@ extern s16 D_8010C398_cosmic_coaster[];
 void func_80109A38_cosmic_coaster(omObjData *);
 void func_8010ABE0_cosmic_coaster(void);
 
+typedef struct CosmicCoasterSpin {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+} CosmicCoasterSpin;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801059A0_cosmic_coaster);
 
 void func_80105D80_cosmic_coaster(omObjData *obj) {
@@ -189,7 +195,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010ABE0_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010AF04_cosmic_coaster);
+void func_8010AF04_cosmic_coaster(omObjData *obj) {
+    CosmicCoasterSpin *spin = HuMemAllocTag(sizeof(CosmicCoasterSpin), 31000);
+
+    obj->data = spin;
+    spin->x = ((u8)(rand8() % 35) + 5) / 10.0f;
+    spin->y = ((u8)(rand8() % 35) + 5) / 10.0f;
+    spin->z = ((u8)(rand8() % 35) + 5) / 10.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010B04C_cosmic_coaster);
 
