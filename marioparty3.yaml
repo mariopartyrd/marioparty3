@@ -2342,6 +2342,7 @@ segments:
     bss_size: 0x570
     subsegments:
       - [0x4F3780, c]
+      - [0x4F4980, c]
       - [0x4F5AF0, c]
       - [0x4F66B0, data, 4F3780] #801088D0
       - [0x4F66D0, .rodata, 4F3780] #801088F0
