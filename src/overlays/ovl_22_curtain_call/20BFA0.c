@@ -111,6 +111,9 @@ extern s16 D_800EC1B8_minigame;
 extern s16 D_800EC280_minigame;
 extern s16 D_800EBE28_minigame;
 
+extern s8 D_8010CF38_curtain_call;
+extern u16 D_8010CE84_curtain_call;
+
 void func_801059A0_curtain_call(void) {
     func_8010AF78_curtain_call();
 }
@@ -391,7 +394,30 @@ void func_801093C4_curtain_call(void) {
     D_8010BB64_curtain_call = omAddObj(900, 1, 1, -1, func_801092F0_curtain_call);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80109400_curtain_call);
+void func_80109400_curtain_call(void) {
+    s8 i;
+    s8 timer = D_8010CF38_curtain_call;
+
+    for (i = 0; i < 6; i++) {
+        switch (timer) {
+            case 0:
+                func_80105C3C_curtain_call(D_8010CECC_curtain_call[i].obj, 1, 0, 5, 2);
+                break;
+            case 25:
+                func_80105C3C_curtain_call(D_8010CECC_curtain_call[i].obj, 2, 0, 5, 2);
+                break;
+            case 50:
+                func_80105C3C_curtain_call(D_8010CECC_curtain_call[i].obj, 0, 0, 5, 2);
+                break;
+        }
+    }
+    if (timer == 50) {
+        D_8010CE84_curtain_call++;
+        D_8010CF38_curtain_call = 0;
+    } else {
+        D_8010CF38_curtain_call++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_8010954C_curtain_call);
 
