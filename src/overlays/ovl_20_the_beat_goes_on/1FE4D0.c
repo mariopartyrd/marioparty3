@@ -192,7 +192,31 @@ void func_80105F60_the_beat_goes_on(f32 frames) {
     func_80054904_main(D_8010C4F4_the_beat_goes_on, 0, 160, screen.y + -50.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801060B0_the_beat_goes_on);
+void func_801060B0_the_beat_goes_on(f32 frames) {
+    f32 zoomStep = 1140.0f;
+    f32 centerStep = 240.0f;
+    f32 rotStep = 10.0f;
+    Vec pos;
+    Vec2f screen;
+
+    CZoom += zoomStep / frames;
+    if (CZoom > 2200.0f) {
+        CZoom = 2200.0f;
+    }
+    Center.z += centerStep / frames;
+    if (Center.z > 380.0f) {
+        Center.z = 380.0f;
+    }
+    CRot.x += rotStep / frames;
+    if (CRot.x > -30.0f) {
+        CRot.x = -30.0f;
+    }
+    pos.x = 0.0f;
+    pos.y = -100.0f;
+    pos.z = -1794.6355f;
+    func_80012B14_main(0, &pos, &screen);
+    func_80054904_main(D_8010C4F4_the_beat_goes_on, 0, 160, screen.y + -50.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80106204_the_beat_goes_on);
 
