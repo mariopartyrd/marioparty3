@@ -290,7 +290,28 @@ void func_80106B7C_motor_rooter(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_80106BAC_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_801070CC_motor_rooter);
+void func_801070CC_motor_rooter(omObjData *obj) {
+    m254_UpdateFuncGroup(obj->work[0] + 4);
+    func_800E4E30_minigame(obj);
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+    if (obj->rot.x < 0.0f) {
+        obj->rot.x += 360.0f;
+    }
+    if (obj->rot.y >= 360.0f) {
+        obj->rot.y -= 360.0f;
+    }
+    if (obj->rot.y < 0.0f) {
+        obj->rot.y += 360.0f;
+    }
+    if (obj->rot.z >= 360.0f) {
+        obj->rot.z -= 360.0f;
+    }
+    if (obj->rot.z < 0.0f) {
+        obj->rot.z += 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_80107210_motor_rooter);
 
