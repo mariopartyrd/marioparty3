@@ -151,7 +151,33 @@ void func_80109144_mgresultboard(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_801092E0_mgresultboard);
+s32 func_801092E0_mgresultboard(omObjData *obj, s8 row, s16 n) {
+    s16 d[2];
+    s8 i;
+
+    if (D_8010AEA8_mgresultboard[row][0].timer >= 0) {
+        return 0;
+    }
+    if (n >= 100) {
+        n = 99;
+    }
+    if (n < 0) {
+        n = 0;
+    }
+    d[0] = (n / 10) % 10;
+    d[1] = n % 10;
+    if (d[0] == 0) {
+        d[0] = 11;
+    }
+    for (i = 0; i < 2; i++) {
+        D_8010AEA8_mgresultboard[row][i].timer = d[i];
+        if (D_8010AEA8_mgresultboard[row][i].unk08 >= 0) {
+            func_8001C258_main(obj->model[D_8010AEA8_mgresultboard[row][i].unk08 + 1], 4, 0);
+        }
+        D_8010AEA8_mgresultboard[row][i].active = 1;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109498_mgresultboard);
 
