@@ -11,7 +11,7 @@ extern UnkBabyBowserBonkers *D_8010BCAC_baby_bowser_bonkers;
 void func_8010B148_baby_bowser_bonkers(f32, f32, f32);
 
 typedef struct BonkersEntry {
-    /* 0x00 */ char unk00[2];
+    /* 0x00 */ s16 id;
     /* 0x02 */ s16 model;
     /* 0x04 */ s16 unk04;
     /* 0x06 */ s16 unk06;
@@ -120,6 +120,8 @@ extern BonkersPlayer50 *D_8010BC58_baby_bowser_bonkers;
 extern s16 *D_8010BCA8_baby_bowser_bonkers;
 void func_80109990_baby_bowser_bonkers(omObjData *obj);
 void func_80109BFC_baby_bowser_bonkers(s32 index, s32 chr);
+
+extern omObjData *D_800EC598_minigame[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801059A0_baby_bowser_bonkers);
 
@@ -389,7 +391,32 @@ s32 func_801093D4_baby_bowser_bonkers(s32 index) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010943C_baby_bowser_bonkers);
+s32 func_8010943C_baby_bowser_bonkers(BonkersEntry **entries, s32 max, s32 player) {
+    s32 ids[16];
+    s32 zone;
+    s32 i;
+    s32 count;
+    HmfModel *model;
+
+    zone = func_801080D0_baby_bowser_bonkers(D_800EC598_minigame[player]->trans.x, D_800EC598_minigame[player]->trans.z);
+    for (i = 0, count = 0; i < 14; i++) {
+        model = &HmfModelData[entries[i]->model];
+        if (func_80109388_baby_bowser_bonkers(entries[i], 9) == 0) {
+            continue;
+        }
+        if (func_801080D0_baby_bowser_bonkers(model->pos.x, model->pos.z) == zone) {
+            continue;
+        }
+        ids[count++] = entries[i]->id;
+        if (count >= max) {
+            break;
+        }
+    }
+    if (count == 0) {
+        return -1;
+    }
+    return ids[rand8() % count];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010958C_baby_bowser_bonkers);
 
