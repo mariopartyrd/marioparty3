@@ -341,11 +341,117 @@ s32 func_80106B94_boardresult2(u32 arg0) {
     return mask;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_80109864_boardresult2);
+extern s32 D_801097B0_boardresult2;
+extern BoardResultSprites *D_801099EC_boardresult2;
+extern BoardResultSprites *D_801099F0_boardresult2;
+extern BoardResultSprites *D_801099F4_boardresult2;
+GW_PLAYER *MBDGetPlayerStruct(s32);
+extern s32 D_801097B4_boardresult2;
+void func_801074B4_boardresult2(void) {
+    u8 buf[8];
+    s32 offs[5] = { 0, -30, -25, -20, -15 };
+    GW_PLAYER *pl;
+    s32 i;
+    s32 k;
+    s32 p;
+    s32 j;
+    s32 digits;
+    s32 val;
+    s32 mask;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801074B4_boardresult2);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_80109880_boardresult2);
+    for (i = 0; i < 13; i++) {
+        HuSprAttrSet(D_801099EC_boardresult2->group, i, 0x8000);
+    }
+    for (i = D_801097B0_boardresult2, k = 0; i < D_801097B0_boardresult2 + 4; i++, k++) {
+        HuSprAttrReset(D_801099EC_boardresult2->group, i, 0x8000);
+        func_80054904_main(D_801099EC_boardresult2->group, i, k * 44 + 145, 52);
+    }
+    for (i = 0; i < 64; i++) {
+        HuSprAttrSet(D_801099F0_boardresult2->group, i, 0x8000);
+    }
+    for (i = D_801097B0_boardresult2, k = 0; i < D_801097B0_boardresult2 + 4; i++, k++) {
+        for (p = 0; p < 4; p++) {
+            pl = MBDGetPlayerStruct(kakusiMasuItemHis[p]);
+            digits = 1;
+            mask = func_80106B94_boardresult2(i);
+            val = 1;
+            switch (i) {
+                case 0:
+                    val = pl->star;
+                    digits = 2;
+                    break;
+                case 1:
+                    val = pl->coin;
+                    digits = 3;
+                    break;
+                case 2:
+                    val = pl->gamePrize;
+                    if (val >= 1000) {
+                        val = 999;
+                    }
+                    digits = 3;
+                    break;
+                case 3:
+                    val = pl->coinPrize;
+                    digits = 3;
+                    break;
+                case 4:
+                    val = pl->stats.prize.bluePrize;
+                    digits = 2;
+                    break;
+                case 5:
+                    val = pl->stats.prize.redPrize;
+                    digits = 2;
+                    break;
+                case 6:
+                    val = pl->stats.prize.hatenaPrize;
+                    digits = 2;
+                    break;
+                case 7:
+                    val = pl->stats.prize.eventPrize;
+                    digits = 2;
+                    break;
+                case 8:
+                    val = pl->stats.prize.kupaPrize;
+                    digits = 2;
+                    break;
+                case 9:
+                    val = pl->stats.prize.battlePrize;
+                    digits = 2;
+                    break;
+                case 10:
+                    val = pl->stats.prize.itemPrize;
+                    digits = 2;
+                    break;
+                case 11:
+                    val = pl->stats.prize.bankPrize;
+                    digits = 2;
+                    break;
+                case 12:
+                    val = pl->stats.prize.gamblePrize;
+                    digits = 2;
+                    break;
+            }
+            sprintf((char *)buf, "%4d", val);
+            for (j = 0; j < 4; j++) {
+                if (buf[j] == ' ') {
+                    HuSprAttrSet(D_801099F0_boardresult2->group, k * 16 + p * 4 + j, 0x8000);
+                    continue;
+                }
+                if (mask & (1 << p)) {
+                    func_80055024_main(D_801099F0_boardresult2->group, k * 16 + p * 4 + j, D_801099F0_boardresult2->sprites[1], 0);
+                } else {
+                    func_80055024_main(D_801099F0_boardresult2->group, k * 16 + p * 4 + j, D_801099F0_boardresult2->sprites[0], 0);
+                }
+                HuSprAttrReset(D_801099F0_boardresult2->group, k * 16 + p * 4 + j, 0x8000);
+                func_80054904_main(D_801099F0_boardresult2->group, k * 16 + p * 4 + j, k * 44 + (s16)(j * 10 + 145) + offs[digits], p * 22 + 73);
+                func_80055140_main(D_801099F0_boardresult2->group, k * 16 + p * 4 + j, buf[j] - '0', 0);
+                func_800550F4_main(D_801099F0_boardresult2->group, k * 16 + p * 4 + j, 1);
+            }
+        }
+    }
+    func_80054904_main(D_801099F4_boardresult2->group, 0, D_801097B4_boardresult2 * 44 + 146, 96);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_801098B4_boardresult2);
 
