@@ -23,6 +23,9 @@ extern s16 D_8011B61C_mgmode;
 extern s16 D_8011B61E_mgmode;
 void func_80116260_mgmode(void);
 
+extern u8 D_8011A2C4_mgmode[];
+void func_80116AEC_mgmode(s32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80112200_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80112CF4_mgmode);
@@ -37,7 +40,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801136EC_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80114048_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_801141EC_mgmode);
+void func_801141EC_mgmode(s32 animate) {
+    s16 i;
+    f32 t;
+    f32 x;
+    f32 y;
+
+    if (D_801194C0_mgmode != -1) {
+        return;
+    }
+    D_801194C0_mgmode = func_80116794_mgmode(D_8011A2C4_mgmode);
+    if (animate != 0) {
+        HuAudFXPlay(0x243);
+        func_80116A48_mgmode(D_801194C0_mgmode, 0, 0.0f, 0.0f);
+        HuPrcSleep(5);
+        for (i = 0; i < 11; i++) {
+            t = i / 10.0f;
+            x = sindf(t * 90.0f);
+            y = cosdf(t * 270.0f + 90.0f);
+            if (y < 0.0f) {
+                y = -y;
+            }
+            func_80116A48_mgmode(D_801194C0_mgmode, 0, x, y);
+            HuPrcVSleep();
+        }
+    }
+    func_80116AEC_mgmode(D_801194C0_mgmode, 0, 20);
+}
 
 void func_80114344_mgmode(void) {
     f32 scale;
