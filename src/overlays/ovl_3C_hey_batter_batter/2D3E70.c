@@ -6,7 +6,7 @@ extern u16 D_800D530C_main;
 
 void func_80106C24_hey_batter_batter(omObjData *);
 
-s32 func_8000B13C_main(void);
+s32 func_8000B13C_main(s32);
 
 void func_800557A0_main(void);
 
@@ -30,6 +30,11 @@ extern omObjData *D_80109EF4_hey_batter_batter;
 
 extern s16 D_80109F00_hey_batter_batter[];
 extern s16 D_80109F0C_hey_batter_batter[];
+
+void func_80109630_hey_batter_batter(omObjData *);
+s16 func_80109B24_hey_batter_batter(s32);
+extern s16 D_80109EE6_hey_batter_batter[2];
+extern s16 D_80109EEA_hey_batter_batter[2];
 
 void func_801059A0_hey_batter_batter(void) {
     func_801059BC_hey_batter_batter();
@@ -143,7 +148,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80108D90_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_8010951C_hey_batter_batter);
+void func_8010951C_hey_batter_batter(omObjData *obj) {
+    s16 i;
+
+    obj->model[0] = func_8000B108_main(0xB0006, 0x6A9);
+    func_8001C8A8_main(obj->model[0], 0);
+    for (i = 1; i < 6; i++) {
+        obj->model[i] = func_8000B108_main(0x5D0008, 0x6A9);
+        func_8001C8A8_main(obj->model[i], 0);
+    }
+    obj->model[6] = func_8000B108_main(0xB0006, 0x6A9);
+    func_8001C8A8_main(obj->model[6], 0);
+    D_80109EE6_hey_batter_batter[0] = func_80109B24_hey_batter_batter(0xB0006);
+    D_80109EE6_hey_batter_batter[1] = func_80109B24_hey_batter_batter(0x5D0008);
+    D_80109EEA_hey_batter_batter[0] = 0;
+    D_80109EEA_hey_batter_batter[1] = 0;
+    obj->func = func_80109630_hey_batter_batter;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80109630_hey_batter_batter);
 
@@ -151,8 +172,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80109A78_hey_batter_batter);
 
-s16 func_80109B24_hey_batter_batter(void) {
-    s32 ret = func_8000B13C_main();
+s16 func_80109B24_hey_batter_batter(s32 file) {
+    s32 ret = func_8000B13C_main(file);
 
     if ((s16)ret < 0) {
         ret = -1;
