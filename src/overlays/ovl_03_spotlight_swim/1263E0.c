@@ -73,7 +73,8 @@ void func_801061DC_spotlight_swim(omObjData *);
 void func_8010AAB8_spotlight_swim(omObjData *);
 typedef struct SpotlightSwimObjSlot84 {
     /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0x80];
+    /* 0x04 */ s16 index;
+    /* 0x06 */ char unk06[0x7E];
 } SpotlightSwimObjSlot84; // sizeof 0x84
 extern SpotlightSwimObjSlot84 D_8010D924_spotlight_swim[];
 
@@ -114,6 +115,11 @@ typedef struct SpotlightSwimTimer {
 extern f32 D_8010D338_spotlight_swim[];
 extern u16 D_8010D508_spotlight_swim;
 extern u16 D_8010D50A_spotlight_swim;
+
+extern SpotlightSwimObjSlot84 D_8010D60C_spotlight_swim[];
+extern u8 D_8010D320_spotlight_swim[];
+extern u8 D_8010D340_spotlight_swim[];
+void func_80109C1C_spotlight_swim(omObjData *obj);
 
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
@@ -440,7 +446,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109C1C_spotlight_swim);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109E08_spotlight_swim);
+void func_80109E08_spotlight_swim(void) {
+    SpotlightSwimObjSlot84 *slot;
+    omObjData *obj;
+    u16 player = 0;
+    s32 n = 0;
+    s16 i;
+    u8 group;
+
+    for (i = 0; i < 4; i++) {
+        group = GwPlayer[i].group;
+        if (group != 0) {
+            switch (i) {
+                case 0:
+                    player = 0;
+                    break;
+                case 1:
+                    player = 1;
+                    break;
+                case 2:
+                    player = 2;
+                    break;
+                case 3:
+                    player = 3;
+                    break;
+            }
+            slot = &D_8010D60C_spotlight_swim[n];
+            obj = omAddObj(0x320, 4, 1, -1, func_80109C1C_spotlight_swim);
+            obj->work[0] = player;
+            slot->obj = obj;
+            slot->index = n;
+            obj->work[1] = slot->index;
+            D_8010D320_spotlight_swim[n] = obj->work[0];
+            D_8010D340_spotlight_swim[n] = GwPlayer[obj->work[0]].chr;
+            n++;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109F60_spotlight_swim);
 
