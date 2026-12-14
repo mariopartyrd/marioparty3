@@ -16,7 +16,7 @@ extern void (*D_80109320_mgresultduel)(void);
 void func_80108820_mgresultduel(void);
 extern void (*D_80109328_mgresultduel)(void);
 void func_80108E2C_mgresultduel(void);
-void func_80106744_mgresultduel(void);
+void func_80106744_mgresultduel();
 void func_80106574_mgresultduel(void);
 void func_80106054_mgresultduel(void);
 void func_80106544_mgresultduel(omObjData *);
@@ -74,6 +74,14 @@ void func_80107178_mgresultduel();
 
 void func_80107654_mgresultduel(void);
 void func_8001C624_main(s16, s16, s16, s16, s16);
+
+typedef struct MgResultDuelMotion {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ f32 frame;
+} MgResultDuelMotion;
+MgResultDuelMotion *func_8001D33C_main(s16, char *);
+extern char D_80108EC0_mgresultduel[];
+extern s8 D_80108E70_mgresultduel;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801059A0_mgresultduel);
 
@@ -157,7 +165,22 @@ void func_80106730_mgresultduel(void) {
     D_8010933C_mgresultduel = func_80106744_mgresultduel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106744_mgresultduel);
+void func_80106744_mgresultduel(omObjData *obj) {
+    MgResultDuelMotion *motion = func_8001D33C_main(obj->model[1], D_80108EC0_mgresultduel);
+    f32 ofs;
+
+    motion->frame = (GwSystem.bank_coins - 5) * 60;
+    if (GwSystem.bank_coins == 0) {
+        for (ofs = 0.0f; ofs >= -60.0f; ofs -= 2.0f) {
+            motion->frame = (GwSystem.bank_coins - 5) * 60 + ofs;
+            HuPrcVSleep();
+        }
+        GwSystem.bank_coins = 5;
+        HuPrcSleep(10);
+    }
+    D_80108E70_mgresultduel = 4;
+    D_8010933C_mgresultduel = (void (*)(void))func_80106270_mgresultduel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106850_mgresultduel);
 
