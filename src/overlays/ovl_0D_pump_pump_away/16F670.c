@@ -110,7 +110,8 @@ typedef struct PumpPumpAwaySlot38 {
     /* 0x1C */ s32 unk_1C;
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ s32 unk_24;
-    /* 0x28 */ char unk_28[0x8];
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ char unk_2C[0x4];
     /* 0x30 */ s32 unk_30;
     /* 0x34 */ char unk_34[0x4];
 } PumpPumpAwaySlot38; // sizeof 0x38
@@ -832,7 +833,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010B898_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010BC14_pump_pump_away);
+void func_8010BC14_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot38 *player = &D_80113438_pump_pump_away[obj->work[0]];
+
+    if (player->unk_28 != 0) {
+        if (player->unk_18 != 0) {
+            func_8001C814_main(obj->model[0], 1, 0);
+            func_8001C814_main(obj->model[0], 4, 4);
+        } else {
+            func_8001C814_main(obj->model[0], 1, 0);
+            func_8001C814_main(obj->model[0], 4, 0);
+        }
+    } else if (player->unk_18 != 0) {
+        if (HmfModelData[obj->model[0]].unk40 <= 2.0f) {
+            func_8001C814_main(obj->model[0], 1, 1);
+        }
+    } else {
+        s16 model = obj->model[0];
+
+        if (D_800CCF58_main[HmfModelData[model].unk02].unk02 - 2 <= HmfModelData[model].unk40) {
+            func_8001C814_main(model, 1, 1);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010BD80_pump_pump_away);
 
