@@ -270,7 +270,31 @@ void func_8010A81C_baby_bowser_broadside(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A8C4_baby_bowser_broadside);
+s16 func_8010A8C4_baby_bowser_broadside(s32 dir, s32 file, f32 arg2, s16 arg3, s32 arg4, s32 arg5) {
+    BroadsideEntry1C *entry = D_8011001C_baby_bowser_broadside;
+    HmfModel *m;
+    s16 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->unk00 == 0) {
+            entry->unk0C = func_8000B108_main((dir << 16) | file, arg5);
+            func_8001C258_main(entry->unk0C, 4, 4);
+            m = &HmfModelData[entry->unk0C];
+            m->unk40 = 0.0f;
+            m->unk44 = 0.0f;
+            if (m->hmf->unk98 != NULL) {
+                m->hmf->unk98->unk08 = 0;
+            }
+            entry->unk0A = arg3;
+            entry->unk04 = arg4;
+            entry->unk10 = arg2;
+            entry->unk08 = -1;
+            entry->unk00 = 1;
+            break;
+        }
+    }
+    return i;
+}
 
 s16 func_8010A9D4_baby_bowser_broadside(s16 model, f32 arg1, s16 arg2, s32 arg3) {
     BroadsideEntry1C *entry = D_8011001C_baby_bowser_broadside;
