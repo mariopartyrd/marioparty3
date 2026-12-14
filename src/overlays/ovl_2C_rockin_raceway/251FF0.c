@@ -172,6 +172,12 @@ void func_80108ED4_rockin_raceway(omObjData *obj);
 void func_8010FA78_rockin_raceway(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
 extern RGBA D_801114D4_rockin_raceway;
 
+s32 func_8010A4C0_rockin_raceway(s32 arg0);
+s32 func_8010EC8C_rockin_raceway(HuSprite_Unk84_Struct *arg0, RGBA *arg1);
+s16 func_8010F874_rockin_raceway(HuSprite_Unk84_Struct *, u16, RGBA *);
+void func_80109384_rockin_raceway(omObjData *obj);
+extern omObjData *D_80111B58_rockin_raceway;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -417,7 +423,37 @@ void func_80109044_rockin_raceway(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109134_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109208_rockin_raceway);
+void func_80109208_rockin_raceway(void) {
+    HuSprite_Unk84_Struct *spr;
+    HmfModel *hmf;
+    RacewayModelRef *spark;
+    s16 sprite;
+    s32 i;
+
+    sprite = func_8010A4C0_rockin_raceway(11);
+    D_80111B68_rockin_raceway->unk04 = sprite;
+    spr = func_80055194_main(sprite);
+    D_80111B58_rockin_raceway = omAddObj(28, 0, 0, -1, func_80109384_rockin_raceway);
+    D_80111B5C_rockin_raceway = spark = HuMemAllocTag(0x300, 31000);
+    for (i = 0; i < 16; i++, spark++) {
+        if (i == 0) {
+            spark->model = func_8010EC8C_rockin_raceway(spr, &D_801114D4_rockin_raceway);
+        } else {
+            spark->model = func_8010F874_rockin_raceway(spr, D_80111B5C_rockin_raceway->model, &D_801114D4_rockin_raceway);
+        }
+        spark->unk0 = 0;
+        spark->unk4 = spark->unk8 = 0.0f;
+        spark->pos.x = spark->pos.y = spark->pos.z = 0.0f;
+        spark->vel.x = spark->vel.y = spark->vel.z = 0.0f;
+        spark->scale.x = spark->scale.y = spark->scale.z = 0.0f;
+        func_8001C258_main(spark->model, 4, 4);
+        hmf = &HmfModelData[spark->model];
+        hmf->unk40 = 0.0f;
+    }
+    D_80111B60_rockin_raceway = HuMemAllocTag(0x340, 31000);
+    memset(D_80111B60_rockin_raceway, 0, 0x340);
+    D_80111B64_rockin_raceway = 0;
+}
 
 void func_80109384_rockin_raceway(omObjData *obj) {
     HuSprite_Unk84_Struct *spr;
