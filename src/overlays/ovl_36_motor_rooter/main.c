@@ -138,6 +138,9 @@ typedef struct MotorRooterReelOwner {
 void func_801107FC_motor_rooter(u16 modelId, void *arg1, u16 arg2);
 void *func_80055194_main(s16 arg0);
 
+extern s16 D_80113498_motor_rooter;
+void func_80109134_motor_rooter(MotorRooterExitWork *work);
+
 void m254_OverlayMain(void) {
     m254_InitEnvironment();
 }
@@ -396,7 +399,40 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_80108BF0_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_80108E6C_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_80108FDC_motor_rooter);
+void func_80108FDC_motor_rooter(FuncContext *ctx) {
+    s16 count;
+
+    if (D_80113498_motor_rooter >= 2) {
+        if (GMesStatGet() == 0) {
+            D_80113498_motor_rooter = 3;
+        }
+        if (D_80113498_motor_rooter == 3) {
+            if (++ctx->work.s16[0] >= 15) {
+                m254_ResetFunc(1, ctx);
+                m254_SetFunc(1, 0, -1, NULL, (void (*)(FuncContext *))func_80109134_motor_rooter, 0, TRUE);
+            }
+        }
+    } else if (D_80113498_motor_rooter == 1) {
+        count = ctx->work.s16[0]++;
+        if (count == 15) {
+            GMesCreate(0x20);
+            HuAudSeqPlay(0x6C);
+        }
+        if (GMesStatGet() != 0) {
+            ctx->work.s16[0] = 0;
+            D_80113498_motor_rooter = 2;
+        }
+    } else {
+        count = ctx->work.s16[0]++;
+        if (count == 0) {
+            HuAudSeqFadeOut(120);
+            GMesCreate(0x11);
+        } else if (GMesStatGet() == 0) {
+            ctx->work.s16[0] = 0;
+            D_80113498_motor_rooter = 1;
+        }
+    }
+}
 
 void func_80109134_motor_rooter(MotorRooterExitWork *work) {
     switch (work->state) {
