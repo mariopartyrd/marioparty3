@@ -294,7 +294,79 @@ void func_80107654_mgresultduel(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F1180", func_80107710_mgresultduel);
+typedef struct MrdCoin {
+    /* 0x00 */ u8 active;
+    /* 0x02 */ u16 spr;
+    /* 0x04 */ s32 timer;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 vel;
+} MrdCoin;
+
+typedef struct MrdSprModelEntry {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ u8 pad[0x22];
+} MrdSprModelEntry;
+
+extern MrdSprModelEntry *D_800CBB60_main;
+extern u16 D_80108F30_mgresultduel;
+extern u16 D_80108F32_mgresultduel;
+extern MrdCoin D_80108F38_mgresultduel[];
+extern MrdCoin D_80109118_mgresultduel[];
+extern omObjData *D_8010931C_mgresultduel;
+s16 func_80014618_main(s16, s32);
+void func_8001C2FC_main(s16, s32, s32);
+void func_80107AF4_mgresultduel(void);
+void func_80107AFC_mgresultduel(void);
+
+void func_80107710_mgresultduel(void) {
+    omObjData *obj;
+    void *data;
+    s8 i;
+
+    obj = omAddObj(20, 42, 0, -1, NULL);
+    D_8010931C_mgresultduel = obj;
+    data = DataRead(0x210026);
+    D_80108F30_mgresultduel = HmfSprModelCreate(data, 0x2BD, 8);
+    DataClose(data);
+    func_8001C2FC_main(D_800CBB60_main[D_80108F30_mgresultduel].model, 0x70000000, 0x70000000);
+    for (i = 0; i < 20; i++) {
+        D_80108F38_mgresultduel[i].active = 0;
+        D_80108F38_mgresultduel[i].spr = func_80014618_main(D_80108F30_mgresultduel, 8);
+        D_80108F38_mgresultduel[i].timer = 0;
+        obj->model[i + 1] = D_800CBB60_main[D_80108F38_mgresultduel[i].spr].model;
+        Hu3DModelPosSet(obj->model[i + 1], 0.0f, 400.0f, 0.0f);
+        func_8001C8A8_main(obj->model[i + 1], 1);
+        func_8001C92C_main(obj->model[i + 1], 2.0f);
+        Hu3DModelScaleSet(D_800CBB60_main[i + 1].model, 1.5f, 1.5f, 1.5f);
+    }
+    data = DataRead(0xC);
+    D_80108F32_mgresultduel = HmfSprModelCreate(data, 0x2BD, 8);
+    DataClose(data);
+    func_8001C2FC_main(D_800CBB60_main[D_80108F32_mgresultduel].model, 0x70000000, 0x70000000);
+    Hu3DModelScaleSet(D_800CBB60_main[D_80108F32_mgresultduel].model, 1.0f, 1.0f, 1.0f);
+    for (i = 0; i < 20; i++) {
+        D_80109118_mgresultduel[i].active = 0;
+        D_80109118_mgresultduel[i].spr = func_80014618_main(D_80108F32_mgresultduel, 8);
+        D_80109118_mgresultduel[i].timer = 0;
+        obj->model[i + 21] = D_800CBB60_main[D_80109118_mgresultduel[i].spr].model;
+        Hu3DModelPosSet(obj->model[i + 21], 0.0f, 400.0f, 0.0f);
+        func_8001C8A8_main(obj->model[i + 21], 1);
+        func_8001C92C_main(obj->model[i + 21], 1.0f);
+        Hu3DModelScaleSet(D_800CBB60_main[i + 21].model, 3.0f, 3.0f, 3.0f);
+    }
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    omPrcSetDestructor(0, func_80107AFC_mgresultduel);
+    D_80109320_mgresultduel = func_80107AF4_mgresultduel;
+    while (TRUE) {
+        ((void (*)(omObjData *))D_80109320_mgresultduel)(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80107AF4_mgresultduel(void) {
 }
@@ -302,15 +374,6 @@ void func_80107AF4_mgresultduel(void) {
 void func_80107AFC_mgresultduel(void) {
 }
 
-typedef struct MrdCoin {
-    /* 0x00 */ u8 active;
-    /* 0x04 */ s32 timer;
-    /* 0x08 */ f32 unk8;
-    /* 0x0C */ f32 unkC;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 vel;
-} MrdCoin;
-extern MrdCoin D_80108F38_mgresultduel[];
 extern omObjData *D_8010931C_mgresultduel;
 extern s32 D_80108E80_mgresultduel;
 extern s32 D_80108E84_mgresultduel;
