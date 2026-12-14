@@ -67,6 +67,24 @@ void func_8000B5F0_main(u8 arg0);
 s32 func_8000B638_main(void);
 void func_800142A0_main(s32);
 
+typedef struct BroadsideAnimData {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s8 updateAnimation;
+    /* 0x09 */ char unk09;
+    /* 0x0A */ s16 state;
+    /* 0x0C */ s16 nextState;
+} BroadsideAnimData;
+typedef struct BroadsideFuncGroup {
+    /* 0x00 */ omObjData *object;
+} BroadsideFuncGroup;
+typedef struct BroadsideFuncCtx {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ BroadsideAnimData *data;
+} BroadsideFuncCtx;
+extern s32 D_800A178C_main[][6];
+omObjData *func_80045ED0_main(u32);
+void func_800E5690_minigame(omObjData *, u16);
+
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
 }
@@ -266,7 +284,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80109D2C_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80109D94_baby_bowser_broadside);
+void func_80109D94_baby_bowser_broadside(BroadsideFuncGroup *groupCtx, BroadsideFuncCtx *ctx) {
+    BroadsideAnimData *data = ctx->data;
+    omObjData *object = groupCtx->object;
+    HmfModel *model = &HmfModelData[object->model[0]];
+
+    if (D_800CCF58_main[model->unk02].unk02 - 1 <= model->unk40) {
+        data->updateAnimation = TRUE;
+    }
+    if (data->updateAnimation) {
+        func_800E5690_minigame(object, data->state);
+        if (data->state == 13) {
+            func_80045ED0_main(D_800A178C_main[GwPlayer[object->work[0]].chr][0] | 0x2F);
+        }
+        data->updateAnimation = FALSE;
+        if (data->nextState != -1) {
+            data->state = data->nextState;
+            data->nextState = -1;
+        }
+    }
+}
 
 void func_80109EB0_baby_bowser_broadside(unk_80109EBC *arg0, s16 arg1, u8 arg2) {
     arg0->unk_08 = arg2;
