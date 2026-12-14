@@ -65,6 +65,9 @@ void func_801189C4_mgmode(s16);
 extern s16 D_8011B678_mgmode[][4];
 extern s16 D_8011B698_mgmode[];
 
+extern u16 D_8011B66C_mgmode;
+void func_8000BBFC_main(u16, s16);
+
 s16 func_80116B20_mgmode(void) {
     s16 sprGrp;
     s16 i;
@@ -270,7 +273,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801178E0_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80117DD0_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801180A4_mgmode);
+void func_801180A4_mgmode(void) {
+    s16 shown = 0;
+    s16 i;
+
+    while (TRUE) {
+        HuPrcVSleep();
+        if (shown == D_8011B66E_mgmode) {
+            continue;
+        }
+        if (D_8011B66E_mgmode != 0) {
+            func_8000BB54_main(D_8011B66C_mgmode);
+            for (i = 0; i < 5; i++) {
+                func_8000BBFC_main(D_8011B66C_mgmode, i * 63.75f);
+                HuPrcVSleep();
+            }
+        } else {
+            for (i = 0; i < 5; i++) {
+                func_8000BBFC_main(D_8011B66C_mgmode, 255.0f - i * 63.75f);
+                HuPrcVSleep();
+            }
+            func_8000BB94_main(D_8011B66C_mgmode);
+        }
+        shown = D_8011B66E_mgmode;
+    }
+}
 
 void func_801181F4_mgmode(s16 index) {
     D_8011B664_mgmode = D_8011B670_mgmode[index].unk00;
