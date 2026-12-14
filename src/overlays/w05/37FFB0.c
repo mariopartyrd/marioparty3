@@ -507,6 +507,10 @@ extern void *D_8011DA28_w05[];
 
 void func_80118BBC_w05();
 
+extern s32 D_8011D0CC_w05;
+void func_800E6FBC_shared_board(void);
+void func_800E6FCC_shared_board(void);
+
 s16 func_801059D0_w05(void) {
     return D_8011D080_w05[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -6540,7 +6544,34 @@ void func_80118464_w05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801184C0_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80118BBC_w05);
+void func_80118BBC_w05(void) {
+    Vec pos;
+    GW_PLAYER *player;
+    SpaceData *space;
+
+    player = MBPlayerGet(-1);
+    HuPrcSleep(0x14);
+    func_800E6FCC_shared_board();
+    space = MBMasuGet(0x62);
+    HuVecCopy3F(&pos, &player->player_obj->coords);
+    MBCameraFocusModeSet(4);
+    MBCameraFocusVecSet(&pos);
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&pos, &space->coords, &pos, 0xA));
+    HuPrcChildWait();
+    MBCameraFocusModeSet(2);
+    MBCameraFocusStaticPosSet(&pos);
+    D_8011D0CC_w05 = 1;
+    while (D_8011D0CC_w05 != 0) {
+        HuPrcVSleep();
+    }
+    MBDlgResultWinExec(0xC00);
+    MBCameraFocusModeSet(4);
+    MBCameraFocusVecSet(&pos);
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&pos, &player->player_obj->coords, &pos, 0xA));
+    HuPrcChildWait();
+    MBCameraFocusModeSet(1);
+    func_800E6FBC_shared_board();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80118CF8_w05);
 
