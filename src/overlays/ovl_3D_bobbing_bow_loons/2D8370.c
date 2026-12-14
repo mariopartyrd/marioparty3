@@ -151,6 +151,13 @@ typedef struct BblClouds {
     /* 0x40 */ f32 z[8];
 } BblClouds;
 
+typedef struct BblShadows {
+    /* 0x00 */ f32 x[7];
+    /* 0x1C */ f32 y[7];
+    /* 0x38 */ f32 z[7];
+} BblShadows;
+extern f32 D_80109748_bobbing_bow_loons[];
+
 void func_801059A0_bobbing_bow_loons(void) {
     omInitObjMan(30, 10);
     Hu3DAnimInit(16);
@@ -318,7 +325,26 @@ void func_8010728C_bobbing_bow_loons(void) {
     HmfModelData[obj->model[5]].scale.y = 1.2f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_80107368_bobbing_bow_loons);
+void func_80107368_bobbing_bow_loons(omObjData *obj) {
+    BblShadows *shadows = obj->data;
+    BblBalloons *balloons = D_80109B2C_bobbing_bow_loons->data;
+    BobbingBowLoonsPlayerWork *player = D_80109B1C_bobbing_bow_loons->data;
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        shadows->x[i] = balloons->x[i];
+        shadows->y[i] = balloons->y[i] - 100.0f;
+        shadows->z[i] = balloons->z[i] - 2.0f;
+    }
+    shadows->x[5] = player->pos.x + D_80109748_bobbing_bow_loons[GwPlayer[D_80109B0C_bobbing_bow_loons].chr];
+    shadows->y[5] = player->pos.y + 42.0f;
+    shadows->z[5] = player->pos.z - 2.0f;
+    omSetTra(obj, shadows->x[0], shadows->y[0], shadows->z[0]);
+    for (i = 1; i < 7; i++) {
+        Hu3DModelPosSet(obj->model[i], shadows->x[i], shadows->y[i], shadows->z[i]);
+    }
+    func_8001C258_main(obj->model[6], 4, 4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", func_801074CC_bobbing_bow_loons);
 
