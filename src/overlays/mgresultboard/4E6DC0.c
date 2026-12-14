@@ -625,14 +625,6 @@ void func_801079B0_mgresultboard(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E6DC0", func_80107A58_mgresultboard);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E6DC0", func_80107B40_mgresultboard);
-
-void func_80107CEC_mgresultboard(void) {
-}
-
-void func_80107CF4_mgresultboard(void) {
-}
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultboard/4E6DC0", D_8010AD0C_mgresultboard);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultboard/4E6DC0", D_8010AD24_mgresultboard);
