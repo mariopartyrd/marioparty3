@@ -1220,7 +1220,26 @@ void func_80110500_mstory4(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110528_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110724_mstory4);
+s32 func_80110724_mstory4(s16 model, f32 x, f32 y, f32 z) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    MStory4ParticleWork *work = (MStory4ParticleWork *)HmfModelData[model].unkBC;
+    MStory4Particle *p = work->particles;
+    s16 i;
+    f32 life;
+
+    for (i = 0; i < hmf->unk1A; i++, p++) {
+        if (p->life <= 0.0f) {
+            p->pos.x = x;
+            p->pos.y = y;
+            p->pos.z = z;
+            life = work->fade * 0.7f + work->fade * 0.3f * (((u8)(rand8() % 10) + 1) * 0.1f);
+            p->scale = life;
+            p->life = life;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_80110888_mstory4);
 
