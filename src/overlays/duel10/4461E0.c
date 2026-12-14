@@ -203,6 +203,8 @@ typedef struct Duel10Vec3 {
 } Duel10Vec3;
 extern Duel10Vec3 D_80114C80_duel10;
 
+void func_800ECF1C_name_81(s32, Vec *, Vec *);
+
 void func_801059D0_duel10(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -937,7 +939,26 @@ void func_801136B4_duel10(s32 arg0) {
     func_800F5E2C_name_81(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_801136F0_duel10);
+void func_801136F0_duel10(s32 player, s32 side) {
+    Vec left;
+    Vec right;
+    Vec pos;
+    Duel10Vec3 dirs;
+    GW_PLAYER *gp;
+    s32 i;
+
+    gp = MBDGetPlayerStruct(player);
+    func_800ECF1C_name_81(player, &left, &right);
+    HuVecAdd(&left, &gp->player_obj->coords, &left);
+    HuVecAdd(&right, &gp->player_obj->coords, &right);
+    HuVecCopy3F(&pos, (side == 0) ? &left : &right);
+    pos.y += 2.0f;
+    dirs = D_80114C80_duel10;
+    for (i = 0; i < 3; i++) {
+        HuPrcChildLink(HuPrcCurrentGet(), func_800DCE40_name_81(0x4E, &pos, &dirs.v[i], 3.0f));
+    }
+    HuAudFXPlay(0x1CB);
+}
 
 void func_80113840_duel10(s32 player, s32 space, s32 arg2) {
     Vec pos;
