@@ -84,6 +84,18 @@ f32 func_801059BC_stacked_deck(f32, f32);
 
 extern s32 D_8010F35C_stacked_deck;
 
+typedef struct StackedSpr24 {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ char unk02[0x22];
+} StackedSpr24;
+extern StackedSpr24 *D_800CBB60_main;
+void func_800146DC_main(s16, s32, s32);
+void func_80014714_main(s16, s32);
+void func_80014794_main(s16, s32);
+void func_800147FC_main(s16, s32, s32, s32);
+extern s16 D_80110208_stacked_deck;
+void func_8010D98C_stacked_deck(omObjData *);
+
 void func_801059A0_stacked_deck(void) {
     func_8010F134_stacked_deck();
 }
@@ -274,7 +286,23 @@ void func_8010D8E8_stacked_deck(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010D98C_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DAE4_stacked_deck);
+void func_8010DAE4_stacked_deck(omObjData *obj) {
+    void *data;
+    s32 spr;
+
+    data = DataRead(0xB);
+    spr = HmfSprModelCreate(data, 0x2A0, 8);
+    DataClose(data);
+    obj->model[0] = D_800CBB60_main[(u16)spr].model;
+    D_80110208_stacked_deck = spr;
+    func_800146DC_main(spr, 1, 1);
+    func_800147FC_main(D_80110208_stacked_deck, 200, 200, 200);
+    func_80014794_main(D_80110208_stacked_deck, 0xFF);
+    func_80014714_main(D_80110208_stacked_deck, 0xE);
+    obj->scale.x = obj->scale.y = obj->scale.z = 10.0f;
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    obj->func = func_8010D98C_stacked_deck;
+}
 
 void func_8010DBF4_stacked_deck(void) {
     omAddObj(580, 1, 0, -1, func_8010DAE4_stacked_deck)->work[0] = 0;
