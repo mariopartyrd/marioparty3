@@ -42,6 +42,8 @@ typedef struct AllFiredUpPlayerData {
 extern s16 D_801099C0_all_fired_up[];
 extern omObjData *D_800EC598_minigame[];
 
+extern s8 D_80109C54_all_fired_up;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801059A0_all_fired_up);
 
 void func_80105C54_all_fired_up(MinigameSetupInfo *info) {
@@ -150,7 +152,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106F0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106FAC_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80107440_all_fired_up);
+typedef struct AllFiredUpDrift {
+    /* 0x00 */ s8 count;
+    /* 0x01 */ char unk01[0x7];
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ char unk0C[0x20];
+    /* 0x2C */ Vec target;
+} AllFiredUpDrift;
+
+void func_80107440_all_fired_up(omObjData *obj) {
+    AllFiredUpDrift *work = obj->data;
+
+    if (D_801099C9_all_fired_up >= work->count) {
+        switch (D_80109C54_all_fired_up) {
+            case 0:
+            case 1:
+                obj->trans.x += (work->target.x - 0.0f) / 30.0f;
+                obj->trans.z += (work->target.z - 0.0f) / 30.0f;
+                break;
+            case 2:
+                obj->trans.x += (work->target.x - 0.0f) / 30.0f;
+                obj->trans.y += (work->target.y - 0.0f) / 30.0f;
+                obj->trans.z += (work->target.z - 0.0f) / 30.0f;
+                Hu3DModelScaleSet(obj->model[1], work->scale, work->scale, work->scale);
+                break;
+        }
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80107578_all_fired_up);
 
