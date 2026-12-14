@@ -405,7 +405,20 @@ s16 func_80106FF0_storyresult(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80107030_storyresult);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_801070D8_storyresult);
+s16 func_801070D8_storyresult(void) {
+    s16 c;
+    s16 n;
+    s32 i;
+
+    c = GwStory.unk1;
+    n = GwStory.unk58[c] != 0;
+    for (i = 0; i < 12; i++) {
+        if (GwStory.unk10[c][i] != 0) {
+            n++;
+        }
+    }
+    return n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_80107140_storyresult);
 
