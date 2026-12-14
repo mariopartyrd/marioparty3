@@ -106,7 +106,10 @@ typedef struct EyeSoreBlink54 {
     /* 0x00 */ char unk00[0xD];
     /* 0x0D */ s8 level;
     /* 0x0E */ s8 timer;
-    /* 0x0F */ char unk0F[0x45];
+    /* 0x0F */ char unk0F[3];
+    /* 0x12 */ s8 unk12;
+    /* 0x13 */ s8 unk13;
+    /* 0x14 */ char unk14[0x40];
 } EyeSoreBlink54; // sizeof 0x54
 typedef struct EyeSoreBlinkOwner {
     /* 0x00 */ char unk00[0x4E];
@@ -395,7 +398,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80108AAC_ey
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80108BBC_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80108D3C_eye_sore);
+void func_80108D3C_eye_sore(void) {
+    EyeSoreBlink54 *a;
+    EyeSoreBlink54 *b;
+    s8 delay = 3;
+    s16 changed = 0;
+    s8 i;
+    s8 j;
+
+    do {
+        changed = 0;
+        for (i = 0; i < 4; i++) {
+            a = &D_8010CA60_eye_sore[i];
+            for (j = 0; j < 4; j++) {
+                if (i == j) {
+                    continue;
+                }
+                b = &D_8010CA60_eye_sore[j];
+                if (a->unk13 == -1 || a->unk13 != b->unk13) {
+                    continue;
+                }
+                if (func_80105CE4_eye_sore(2) != 0) {
+                    a->unk13++;
+                    a->unk12 = delay;
+                } else {
+                    b->unk13++;
+                    b->unk12 = delay;
+                }
+                delay += 3;
+                changed = 1;
+            }
+        }
+    } while (changed);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80108E8C_eye_sore);
 
