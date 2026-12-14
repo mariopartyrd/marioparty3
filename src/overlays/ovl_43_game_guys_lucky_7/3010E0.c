@@ -105,6 +105,9 @@ typedef struct Lucky7Game {
 extern Lucky7Game D_8010D6DC_game_guys_lucky_7;
 void func_80107EEC_game_guys_lucky_7(void);
 
+extern s16 D_8010D188_game_guys_lucky_7[];
+extern s16 D_8010D802_game_guys_lucky_7;
+
 void func_801059A0_game_guys_lucky_7(void) {
     func_80105A28_game_guys_lucky_7();
 }
@@ -469,7 +472,36 @@ void func_8010ADB8_game_guys_lucky_7(s16 arg0) {
     func_800610E0_main(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010ADF8_game_guys_lucky_7);
+void func_8010ADF8_game_guys_lucky_7(s16 win, s16 pad, s16 mode) {
+    s16 i;
+
+    func_8005F904_main();
+    while (TRUE) {
+        if (func_8005E0C0_main(win) == 0) {
+            break;
+        }
+        switch (mode) {
+            case 0:
+                if (D_800D5558_main[pad] & 0x8000) {
+                    func_8005F744_main(-0x8000, -0x8000, -0x8000, -0x8000);
+                }
+                break;
+            case 1:
+                for (i = 0; i < 10; i++) {
+                    func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, D_8010D188_game_guys_lucky_7[D_8010D802_game_guys_lucky_7]);
+                }
+                while (TRUE) {
+                    if (func_8005E0C0_main(win) == 0) {
+                        break;
+                    }
+                    HuPrcVSleep();
+                }
+                break;
+        }
+        HuPrcVSleep();
+    }
+    func_8005F904_main();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010AF44_game_guys_lucky_7);
 
