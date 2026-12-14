@@ -120,6 +120,15 @@ typedef struct WwSeatWork {
 } WwSeatWork;
 extern s16 D_8010A48E_winners_wheel;
 
+typedef struct WwWheelWork {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+} WwWheelWork; // sizeof 0x14
+void func_80106514_winners_wheel(omObjData *);
+
 void func_801059A0_winners_wheel(void) {
     omInitObjMan(30, 10);
     Hu3DAnimInit(16);
@@ -210,7 +219,30 @@ void func_80105FB0_winners_wheel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105FE4_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801063B0_winners_wheel);
+void func_801063B0_winners_wheel(void) {
+    omObjData *obj;
+    WwWheelWork *work;
+
+    obj = omAddObj(0xFF, 3, 0, -1, func_80106514_winners_wheel);
+    obj->data = HuMemAllocTag(sizeof(WwWheelWork), 0x7918);
+    D_8010A49C_winners_wheel = obj;
+    work = obj->data;
+    obj->model[0] = func_8000B108_main(0x5C0001, 0x6B9);
+    obj->model[1] = func_8000B108_main(0x5C0002, 0x6B9);
+    obj->model[2] = func_8000B108_main(0x5C0004, 0xA99);
+    obj->func = func_80106514_winners_wheel;
+    work->flags = 0;
+    work->unk04 = 0;
+    work->unk0C = 0;
+    work->unk10 = 0;
+    work->scale = 0.93f;
+    omSetTra(obj, 0.0f, 0.0f, 0.0f);
+    omSetSca(obj, work->scale, work->scale, 1.0f);
+    Hu3DModelPosSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    Hu3DModelPosSet(obj->model[2], 0.0f, 0.0f, 10.0f);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 180.0f, 180.0f);
+    Hu3DModelRotSet(obj->model[2], 0.0f, 0.0f, 0.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80106514_winners_wheel);
 
