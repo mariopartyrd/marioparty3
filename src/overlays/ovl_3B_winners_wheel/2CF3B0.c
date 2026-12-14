@@ -101,6 +101,17 @@ typedef struct WwHostWork {
 extern omObjData *D_8010A4C4_winners_wheel;
 void func_80109E90_winners_wheel(omObjData *);
 
+typedef struct WwSpinStop {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ f32 rotY;
+    /* 0x08 */ char unk08[0x8C];
+    /* 0x94 */ f32 speed;
+    /* 0x98 */ f32 target;
+    /* 0x9C */ s32 laps;
+    /* 0xA0 */ s32 result;
+} WwSpinStop;
+extern s16 D_8010A494_winners_wheel;
+
 void func_801059A0_winners_wheel(void) {
     omInitObjMan(30, 10);
     Hu3DAnimInit(16);
@@ -299,7 +310,34 @@ void func_80108E80_winners_wheel(void) {
     D_8010A48A_winners_wheel = HuAudFXPlay(0x4C7);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80108F04_winners_wheel);
+void func_80108F04_winners_wheel(s32 result) {
+    WwSpinStop *work = D_8010A4C0_winners_wheel->data;
+    s32 r;
+    f32 extra;
+
+    work->flags |= 4;
+    work->result = result;
+    r = (u8)(rand8() % 20);
+    if (r < 3) {
+        extra = 4.0f;
+    } else if (r < 6) {
+        extra = 8.0f;
+    } else {
+        extra = 6.0f;
+    }
+    extra -= 4.0f;
+    work->target = work->rotY - extra * 20.0f;
+    work->laps = 2;
+    if (extra == 0.0f) {
+        work->laps = 1;
+    }
+    if (work->target < 0.0f) {
+        work->target += 360.0f;
+    }
+    work->speed = 4.0f;
+    HuAudFXStop(D_8010A48A_winners_wheel);
+    D_8010A494_winners_wheel = HuAudFXPlay(0x4CB);
+}
 
 void func_80109050_winners_wheel(void) {
     omAddPrcObj(func_8010907C_winners_wheel, 80, 0, 0);
