@@ -300,6 +300,11 @@ extern s8 D_800D20A1_main[];
 extern s16 D_80114B14_stardust_battle;
 void func_8010A04C_stardust_battle(f32 x, f32 z, f32 radius, f32 height, s32 arg4, s32 arg5);
 
+extern omObjData *D_80114B50_stardust_battle;
+extern s32 D_80113EF0_stardust_battle[];
+extern s32 D_80113EFC_stardust_battle[];
+void func_8010FBCC_stardust_battle(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -1114,7 +1119,32 @@ void func_8010F73C_stardust_battle(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010F890_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010FA60_stardust_battle);
+void func_8010FA60_stardust_battle(void) {
+    omObjData *obj;
+    HmfModel *model;
+    s32 count = 8;
+    s32 i;
+    s32 type;
+
+    obj = D_80114B50_stardust_battle = omAddObj(0x1E, count, 0, -1, func_8010FBCC_stardust_battle);
+    obj->work[0] = 0;
+    obj->work[1] = 2;
+    obj->work[2] = 4;
+    obj->work[3] = 0xFF;
+    for (i = 0, type = 0; i < count; i++) {
+        if (i >= obj->work[type + 1]) {
+            type++;
+        }
+        obj->model[i] = func_8000B0A0_main(D_80113EF0_stardust_battle[type], D_80113EFC_stardust_battle[i / 16] | 0x99);
+        func_8001C258_main(obj->model[i], 4, 4);
+        model = &HmfModelData[obj->model[i]];
+        model->unk40 = 0.0f;
+        model->unk44 = 0.0f;
+        if (model->hmf->unk98 != NULL) {
+            model->hmf->unk98->unk08 = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010FBCC_stardust_battle);
 
