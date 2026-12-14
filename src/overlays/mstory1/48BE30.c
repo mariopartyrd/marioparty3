@@ -638,7 +638,17 @@ s32 func_8010726C_mstory1(s16 model) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/48BE30", func_80107318_mstory1);
+void func_80107318_mstory1(omObjData *obj, f32 speed, s16 frames) {
+    f32 dx = speed * sindf(HmfModelData[obj->model[1]].rot.y);
+    f32 dz = speed * cosdf(HmfModelData[obj->model[1]].rot.y);
+    f32 i;
+
+    for (i = 0.0f; i < frames; i += 1.0f) {
+        HmfModelData[obj->model[2]].pos.x = HmfModelData[obj->model[1]].pos.x += dx;
+        HmfModelData[obj->model[2]].pos.z = HmfModelData[obj->model[1]].pos.z += dz;
+        HuPrcVSleep();
+    }
+}
 
 typedef struct PathSeg {
     f32 start;
