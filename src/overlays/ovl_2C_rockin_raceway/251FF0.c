@@ -30,7 +30,7 @@ extern s16 D_80111C2C_rockin_raceway;
 void func_8010C5E0_rockin_raceway(s32);
 void func_8010C0D8_rockin_raceway(omObjData *);
 
-void func_8010E608_rockin_raceway(f32, f32, f32);
+f32 func_8010E608_rockin_raceway(f32, f32, f32);
 
 typedef struct RaceTrackEntry {
     /* 0x00 */ char unk00[0x20];
@@ -178,6 +178,21 @@ s16 func_8010F874_rockin_raceway(HuSprite_Unk84_Struct *, u16, RGBA *);
 void func_80109384_rockin_raceway(omObjData *obj);
 extern omObjData *D_80111B58_rockin_raceway;
 
+f32 func_8010E504_rockin_raceway(f32 a, f32 b);
+typedef struct RacewaySpinState {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ char unk04[0x20];
+    /* 0x24 */ s32 spinning;
+    /* 0x28 */ f32 progress;
+    /* 0x2C */ char unk2C[8];
+    /* 0x34 */ u32 frame;
+    /* 0x38 */ f32 target;
+    /* 0x3C */ char unk3C[4];
+    /* 0x40 */ f32 angle;
+} RacewaySpinState;
+void func_801096A0_rockin_raceway(RacewaySpinState *state);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
 void func_80105C24_rockin_raceway(omObjData *obj) {
@@ -223,7 +238,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80107
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80107A38_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80107BFC_rockin_raceway);
+void func_80107BFC_rockin_raceway(RacewaySpinState *state) {
+    state->target = 0.0f;
+    if (state->progress >= 0.975f) {
+        state->angle = func_8010E608_rockin_raceway(state->target, state->angle, 30.0f);
+        if (func_8010E504_rockin_raceway(0.0f, state->angle) < 0.5f) {
+            state->spinning = 0;
+            state->angle = 0.0f;
+            state->unk02 = 0;
+        }
+    } else {
+        state->angle += 30.0f;
+        if (state->angle >= 360.0f) {
+            state->angle -= 360.0f;
+        }
+        if (state->frame & 3) {
+            func_801096A0_rockin_raceway(state);
+        }
+        state->progress += 0.025f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80107D04_rockin_raceway);
 
