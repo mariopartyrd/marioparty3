@@ -70,7 +70,8 @@ extern char D_8010F42C_stacked_deck[];
 void func_8010C188_stacked_deck(omObjData *);
 typedef struct StackedDeckObjSlot84 {
     /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0x80];
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ char unk06[0x7E];
 } StackedDeckObjSlot84; // sizeof 0x84
 extern StackedDeckObjSlot84 D_8010FA48_stacked_deck[];
 
@@ -90,7 +91,7 @@ typedef struct StackedSpr24 {
 } StackedSpr24;
 extern StackedSpr24 *D_800CBB60_main;
 void func_800146DC_main(s16, s32, s32);
-void func_80014714_main(s16, s32);
+void func_80014714_main(s16, u16);
 void func_80014794_main(s16, s32);
 void func_800147FC_main(s16, s32, s32, s32);
 extern s16 D_80110208_stacked_deck;
@@ -110,6 +111,16 @@ void func_8010ED44_stacked_deck(omObjData *obj);
 void func_8010EFC4_stacked_deck(void);
 extern const s16 D_8010F6E8_stacked_deck[];
 extern u8 D_8010F334_stacked_deck[];
+
+typedef struct StackedDeckShine {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 sprite;
+    /* 0x06 */ char unk06[0x12];
+    /* 0x18 */ f32 frame;
+} StackedDeckShine;
+extern StackedDeckShine D_80110204_stacked_deck;
+extern s16 D_80111170_stacked_deck;
+u16 func_8001476C_main(s16);
 
 void func_801059A0_stacked_deck(void) {
     func_8010F134_stacked_deck();
@@ -299,7 +310,39 @@ void func_8010D8E8_stacked_deck(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010D98C_stacked_deck);
+void func_8010D98C_stacked_deck(omObjData *obj) {
+    StackedDeckShine *shine = &D_80110204_stacked_deck;
+    StackedDeckObjSlot84 *slot;
+    omObjData *card;
+    s16 i;
+
+    switch (D_80111170_stacked_deck) {
+        case 0:
+            break;
+        case 1:
+            for (i = 0; i < 12; i++) {
+                slot = &D_8010FA48_stacked_deck[i];
+                card = slot->obj;
+                if (slot->unk4 == 1) {
+                    break;
+                }
+            }
+            obj->trans.x = card->trans.x;
+            obj->trans.y = -50.0f;
+            obj->trans.z = card->trans.z + 150.0f;
+            Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+            D_80111170_stacked_deck = 2;
+            break;
+        case 2:
+            shine->frame += 0.7f;
+            func_80014714_main(shine->sprite, (s32)shine->frame);
+            if (func_8001476C_main(shine->sprite) >= 14) {
+                D_80111170_stacked_deck = 0;
+                shine->frame = 0.0f;
+            }
+            break;
+    }
+}
 
 void func_8010DAE4_stacked_deck(omObjData *obj) {
     void *data;
