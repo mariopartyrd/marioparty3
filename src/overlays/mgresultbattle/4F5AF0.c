@@ -165,7 +165,38 @@ void func_801082AC_mgresultbattle(void) {
     D_80108F88_mgresultbattle = func_801082C0_mgresultbattle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F5AF0", func_801082C0_mgresultbattle);
+void func_8000BE5C_main(u16, f32, f32);
+void func_80108510_mgresultbattle(s16, s16, s16);
+void func_80106918_mgresultbattle(void);
+
+void func_801082C0_mgresultbattle(void) {
+    Vec pos;
+    Vec2f scr;
+    Vec2f spot[4];
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        pos.x = HmfModelData[D_80108F50_mgresultbattle[i].obj->model[1]].pos.x;
+        pos.y = HmfModelData[D_80108F50_mgresultbattle[i].obj->model[1]].pos.y;
+        pos.z = HmfModelData[D_80108F50_mgresultbattle[i].obj->model[1]].pos.z;
+        Hu3DCam3DToScreen(0, &pos, &scr);
+        func_8000BBD4_main(D_80108F30_mgresultbattle[i], scr.x, (s32)scr.y - 48);
+        func_8000BB54_main(D_80108F30_mgresultbattle[i]);
+        func_8000BE5C_main(D_80108F30_mgresultbattle[i], 0.0f, 0.0f);
+        spot[i] = scr;
+    }
+    for (i = 0; i < 20; i++) {
+        sindf(i * 4.5f);
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 4; i++) {
+        func_8000BE5C_main(D_80108F30_mgresultbattle[i], 1.0f, 1.0f);
+        func_80108510_mgresultbattle(i, spot[i].x, (s32)spot[i].y - 48);
+    }
+    func_80106918_mgresultbattle();
+    HuPrcSleep(50);
+    D_80108F88_mgresultbattle = func_8010829C_mgresultbattle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F5AF0", func_80108510_mgresultbattle);
 
