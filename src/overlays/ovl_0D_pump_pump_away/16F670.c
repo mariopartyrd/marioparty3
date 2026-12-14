@@ -293,6 +293,9 @@ extern s16 D_800EBE28_minigame;
 void func_80110BB8_pump_pump_away(void);
 extern const s16 D_801116D8_pump_pump_away[];
 
+extern u16 D_80111114_pump_pump_away;
+void func_80105EE4_pump_pump_away(Vec *, Vec *, Vec *);
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -973,7 +976,32 @@ void func_8010F8A4_pump_pump_away(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010F900_pump_pump_away);
+void func_8010F900_pump_pump_away(omObjData *obj) {
+    Vec target;
+    Vec eye;
+    Vec cam;
+    u32 i;
+
+    if (D_80111114_pump_pump_away == 0) {
+        D_80111114_pump_pump_away = 1;
+        eye.x = 650.0f;
+        eye.y = 0.0f;
+        eye.z = 2600.0f;
+        target.x = 65.0f;
+        target.y = 0.0f;
+        target.z = -500.0f;
+        func_80105EE4_pump_pump_away(&target, &eye, &cam);
+        for (i = 0; i < 1; i++) {
+            CZoomM[i] = cam.x;
+            CRotM[i].x = 360.0f - cam.z;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = target.x;
+            CenterM[i].z = target.z;
+        }
+    }
+}
 
 void func_8010FA20_pump_pump_away(void) {
 }
