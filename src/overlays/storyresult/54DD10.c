@@ -1205,7 +1205,55 @@ void func_80108F0C_storyresult(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54DD10", func_8010A370_storyresult);
+extern u8 D_8010AB7C_storyresult[];
+extern u8 D_8010AB84_storyresult[];
+extern u8 D_8010AB8C_storyresult[];
+
+s16 func_8010A370_storyresult(s16 player) {
+    u8 *rank;
+    u8 *marks;
+    s16 sum;
+    s32 i;
+    s16 j;
+
+    if (player >= 6) {
+        return -1;
+    }
+    if (player < 0) {
+        if (player == -2) {
+            rank = (u8 *)&GwStory.unk_64[15];
+            marks = (u8 *)&GwStory.unk_64[3];
+        } else {
+            rank = &GwStory.unkF;
+            marks = GwStory.unk3;
+        }
+    } else {
+        rank = &GwStory.unk58[player];
+        marks = GwStory.unk10[player];
+    }
+    if (*rank == 0) {
+        return -1;
+    }
+    if (*rank > 4) {
+        *rank = 4;
+    }
+    sum = D_8010AB84_storyresult[*rank];
+    for (i = 0; i < 12; i++, marks++) {
+        if (*marks == 0) {
+            return -1;
+        }
+        if (*marks > 4) {
+            *marks = 4;
+        }
+        sum += D_8010AB7C_storyresult[*marks];
+    }
+    for (j = 0; j < 4; j++) {
+        if (sum < D_8010AB8C_storyresult[j]) {
+            break;
+        }
+    }
+    return j;
+}
 
 Process *func_8010A4A4_storyresult(s16 mode, s16 player) {
     StoryResultArg *arg;
