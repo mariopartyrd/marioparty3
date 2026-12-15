@@ -215,7 +215,74 @@ void func_80108124_cosmic_coaster(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010812C_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801083D0_cosmic_coaster);
+typedef struct CcAiWork {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 player[2];
+    /* 0x06 */ char unk06[0xA];
+    /* 0x10 */ f32 pos[2];
+    /* 0x18 */ char unk18[0x24];
+    /* 0x3C */ f32 target[2];
+    /* 0x44 */ char unk44[0xC];
+    /* 0x50 */ u16 unk50;
+} CcAiWork;
+
+void func_801083D0_cosmic_coaster(omObjData *obj, s16 idx, s8 *out, s8 speed) {
+    CcAiWork *work = obj->data;
+    f32 margin;
+    f32 diff;
+
+    *out = 0;
+    if (work->target[idx] == 100000.0f) {
+        return;
+    }
+    if (work->unk50 == 1) {
+        speed = 70;
+        margin = 4.0f;
+    } else {
+        switch (GwPlayer[work->player[idx]].cpu_difficulty) {
+            case 0:
+                speed = rand8() % 13 + 58;
+                margin = 2.0f;
+                break;
+            case 1:
+                speed = rand8() % 10 + 62;
+                margin = 2.0f;
+                break;
+            case 2:
+                speed = (rand8() & 7) + 66;
+                margin = 3.0f;
+                break;
+            case 3:
+                speed = 70;
+                margin = 4.0f;
+                break;
+        }
+    }
+    if (speed > 70) {
+        speed = 70;
+    }
+    if (work->pos[idx] > work->target[idx]) {
+        diff = work->pos[idx] - work->target[idx];
+        if (diff > 10.0f) {
+            *out = -speed;
+        } else if (!(diff < margin)) {
+            *out = -speed / 2;
+        } else {
+            work->target[idx] = 100000.0f;
+        }
+    } else if (work->pos[idx] < work->target[idx]) {
+        diff = work->pos[idx] - work->target[idx];
+        if (diff < -10.0f) {
+            *out = speed;
+        } else if (!(diff < -margin)) {
+            *out = speed / 2;
+        } else {
+            work->target[idx] = 100000.0f;
+        }
+    } else {
+        work->target[idx] = 100000.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010869C_cosmic_coaster);
 
