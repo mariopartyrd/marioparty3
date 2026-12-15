@@ -133,7 +133,53 @@ void func_80105CBC_bounce_n_trounce(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80105E4C_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80106268_bounce_n_trounce);
+extern s16 D_8010ACE4_bounce_n_trounce[];
+extern u16 D_8010ACF6_bounce_n_trounce;
+extern u16 D_8010ACF8_bounce_n_trounce;
+extern omObjData **D_8010AED8_bounce_n_trounce;
+void func_80106764_bounce_n_trounce(omObjData *obj);
+
+void func_80106268_bounce_n_trounce(omObjData *obj) {
+    s16 free[9];
+    s16 count;
+    s32 i;
+    s16 cell;
+    BntHop *hop;
+
+    if (func_800E6E8C_minigame() != 2 || obj->work[0] == 0) {
+        return;
+    }
+    if (D_8010ACF6_bounce_n_trounce != 0) {
+        D_8010ACF6_bounce_n_trounce--;
+        return;
+    }
+    if (D_8010ACF8_bounce_n_trounce != 0) {
+        D_8010ACF8_bounce_n_trounce--;
+        return;
+    }
+    D_8010ACF8_bounce_n_trounce = 60;
+    count = 0;
+    for (i = 0; i < 9; i++) {
+        if (D_8010ACE4_bounce_n_trounce[i] == 0) {
+            free[count++] = i;
+        }
+    }
+    if (count == 0) {
+        return;
+    }
+    if (count == 1) {
+        cell = free[0];
+    } else {
+        cell = free[(rand8() & 0xFF) % count];
+    }
+    D_8010ACE4_bounce_n_trounce[cell] = 1;
+    hop = D_8010AED8_bounce_n_trounce[cell]->data;
+    hop->state = 1;
+    hop->y = -15.0f;
+    hop->timer = 40;
+    HuAudFXPlay(0x3D1);
+    D_8010AED8_bounce_n_trounce[cell]->func = func_80106764_bounce_n_trounce;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80106434_bounce_n_trounce);
 
