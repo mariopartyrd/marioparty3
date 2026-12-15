@@ -56,7 +56,7 @@ void func_8010D7F4_cheep_cheep_chase(s8, CheepChaseWork40 *);
 typedef struct CheepChaseList {
     /* 0x00 */ CheepChaseWork40 *nodes;
     /* 0x04 */ s8 count;
-    /* 0x05 */ s8 unk05;
+    /* 0x05 */ u8 unk05;
     /* 0x06 */ s8 heads[10];
 } CheepChaseList;
 
@@ -127,6 +127,8 @@ void func_801067B0_cheep_cheep_chase(omObjData *obj);
 void func_801091FC_cheep_cheep_chase(u8);
 
 void func_8010D198_cheep_cheep_chase(CheepChaseWork40 *);
+
+void func_8010D9E8_cheep_cheep_chase(CheepChaseList *);
 
 void func_801059A0_cheep_cheep_chase(void) {
     func_801059BC_cheep_cheep_chase();
@@ -234,7 +236,23 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80106E80_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010732C_cheep_cheep_chase);
+void func_8010732C_cheep_cheep_chase(omObjData *obj) {
+    CheepChaseList *list = (CheepChaseList *)D_8010E398_cheep_cheep_chase + (obj->work[0] + 4);
+    CheepChaseWork40 *nodes = list->nodes;
+    s8 i;
+    s8 j;
+
+    if (list->unk05) {
+        func_8010D9E8_cheep_cheep_chase(list);
+    }
+    for (i = 0; i < 10; i++) {
+        for (j = list->heads[i]; j != -1; j = list->nodes[j].unk0B) {
+            list->nodes[j].timer = obj->work[0];
+            list->nodes[j].func(&nodes[j]);
+        }
+    }
+    func_800E4E30_minigame(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80107440_cheep_cheep_chase);
 
