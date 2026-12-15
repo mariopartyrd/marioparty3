@@ -142,7 +142,75 @@ s32 func_8010DDFC_bowser_toss(HuSprite_Unk84_Struct *arg0, RGBA *arg1, u8 arg2);
 void func_8010A17C_bowser_toss(omObjData *);
 s32 func_8010EA0C_bowser_toss(HuSprite_Unk84_Struct *, u16, RGBA *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
+extern s16 D_800EC1B8_minigame;
+extern const s16 D_8010F530_bowser_toss[];
+extern const s16 D_8010F53C_bowser_toss[];
+extern omObjData *D_8010FB50_bowser_toss;
+extern s32 D_8010FB58_bowser_toss;
+extern s32 D_8010FB5C_bowser_toss;
+extern s32 D_8010FB60_bowser_toss;
+extern s32 D_8010FB64_bowser_toss;
+extern s32 D_8010FB68_bowser_toss;
+extern s32 D_8010FB6C_bowser_toss;
+extern s16 D_8010FB72_bowser_toss;
+extern s16 D_8010FB78_bowser_toss;
+extern s32 D_8010FB7C_bowser_toss;
+extern s32 D_8010FB80_bowser_toss;
+extern s32 D_8010FB84_bowser_toss;
+extern u8 D_8010FBB8_bowser_toss[];
+extern u16 D_800EC280_minigame;
+void func_800E5EA0_minigame(void *);
+u16 GWMgRecordGet(s32);
+void func_8000B710_main(s32);
+void func_80105C80_bowser_toss(omObjData *obj);
+
+void func_801059A0_bowser_toss(void) {
+    omObjData *obj;
+    s32 i;
+
+    Hu3DAnimInit(50);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    func_800142A0_main(16);
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    omSetStatBit(obj, 0xA0);
+    obj->work[0] = 2;
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -56.0f, 50.0f, 56.0f);
+    func_8000B5F0_main(2);
+    func_8000B710_main(2);
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 120.0f);
+    ScissorSet(1, 0.0f, 121.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 240.0f, 511.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 640.0f, 720.0f, 511.0f);
+    for (i = 0; i < 2; i++) {
+        Hu3DCamSetPerspective(i, 45.0f, 80.0f, 4000.0f);
+    }
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    D_800EC1B8_minigame = 0;
+    D_8010FB60_bowser_toss = 300;
+    D_8010FB5C_bowser_toss = 0;
+    D_8010FB58_bowser_toss = 0;
+    D_8010FB64_bowser_toss = 0;
+    D_8010FB68_bowser_toss = 0;
+    D_8010FB6C_bowser_toss = 0;
+    D_8010FB78_bowser_toss = -1;
+    D_8010FB7C_bowser_toss = 0;
+    D_8010FB70_bowser_toss = -1;
+    D_8010FB84_bowser_toss = -1;
+    D_8010FB80_bowser_toss = GWMgRecordGet(4);
+    D_8010FB72_bowser_toss = 0;
+    D_8010FB50_bowser_toss = omAddObj(0x40, 0, 0, -1, func_80105C80_bowser_toss);
+    memset(D_8010FBB8_bowser_toss, 0, 0x28);
+    D_8010FBB8_bowser_toss[1] = 4;
+    func_800E5EA0_minigame(D_8010FBB8_bowser_toss);
+    D_8010FB98_bowser_toss = HuMemAllocTag(0x20, 0x7918);
+    memset(D_8010FB98_bowser_toss, 0, 0x20);
+    func_80045010_main(D_8010F530_bowser_toss, 1);
+    func_80045010_main(D_8010F53C_bowser_toss, 1);
+}
 
 void func_80105C80_bowser_toss(omObjData *obj) {
     obj->func = func_80105CEC_bowser_toss;
