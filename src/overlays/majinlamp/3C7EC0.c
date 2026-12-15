@@ -183,7 +183,37 @@ omObjData *func_80106634_majinlamp(s32 target, Vec *pos, s32 time, Vec *rot) {
     return obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801067EC_majinlamp);
+void func_801067EC_majinlamp(omObjData *obj) {
+    Object *target = obj->data;
+
+    obj->work[1]--;
+    if (target == NULL) {
+        if (obj->work[1] == 0) {
+            GwPlayer[obj->work[0]].player_obj->rot.x = obj->rot.x;
+            GwPlayer[obj->work[0]].player_obj->rot.y = obj->rot.y;
+            GwPlayer[obj->work[0]].player_obj->rot.z = obj->rot.z;
+            omDelObj(obj);
+            return;
+        }
+        obj->scale.y += obj->scale.x;
+        GwPlayer[obj->work[0]].player_obj->rot.x = sinf(obj->scale.y * (M_PI / 180.0));
+        GwPlayer[obj->work[0]].player_obj->rot.y = 0.0f;
+        GwPlayer[obj->work[0]].player_obj->rot.z = cosf(obj->scale.y * (M_PI / 180.0));
+    } else {
+        if (obj->work[1] == 0) {
+            target->rot.x = obj->rot.x;
+            target->rot.y = obj->rot.y;
+            target->rot.z = obj->rot.z;
+            obj->data = NULL;
+            omDelObj(obj);
+            return;
+        }
+        obj->scale.y += obj->scale.x;
+        target->rot.x = sinf(obj->scale.y * (M_PI / 180.0));
+        target->rot.y = 0.0f;
+        target->rot.z = cosf(obj->scale.y * (M_PI / 180.0));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801069B8_majinlamp);
 
