@@ -79,7 +79,10 @@ typedef struct DuelObjWork {
     /* 0x000 */ char unk_00[0x180];
     /* 0x180 */ s16 unk_180[16];
     /* 0x1A0 */ s16 unk_1A0[16];
-} DuelObjWork;
+    /* 0x1C0 */ s16 unk_1C0[16];
+    /* 0x1E0 */ s16 unk_1E0;
+    /* 0x1E2 */ char unk_1E2[0x82];
+} DuelObjWork; // sizeof 0x264
 
 void func_80016638_main(s16);
 void func_800166D0_main(void);
@@ -221,6 +224,17 @@ s16 MBDMasuLinkMasuIdGet(u16, u16);
 extern s16 D_801165E0_duel02[];
 extern Vec D_801165E4_duel02[];
 extern s32 D_801165FC_duel02;
+
+typedef struct DuelSpr24 {
+    u16 model;
+    char unk02[0x22];
+} DuelSpr24;
+extern DuelSpr24 *D_800CBB60_main;
+s16 func_80014618_main(s16, s32);
+void func_800146DC_main(s16, s32, s32);
+void func_800147FC_main(s16, s32, s32, s32);
+void func_80014794_main(s16, s32);
+void func_8010B134_duel02(omObjData *);
 
 void func_801059D0_duel02(void) {
     mbCameraBtnF = 1;
@@ -451,7 +465,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010AAB4_duel02);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010AD4C_duel02);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010AFB8_duel02);
+void func_8010AFB8_duel02(void) {
+    DuelObjWork *work;
+    void *data;
+    s32 i;
+
+    func_800142A0_main(0x1A);
+    D_8011761C_duel02 = omAddObj(0x1F4, 0, 0, -1, func_8010B134_duel02);
+    work = D_8011761C_duel02->data = HuMemAllocTag(sizeof(DuelObjWork), 0x7918);
+    data = DataRead(0xB0047);
+    for (i = 0; i < 16; i++) {
+        if (i == 0) {
+            work->unk_1A0[0] = HmfSprModelCreate(data, 0x1A0D, 8);
+        } else {
+            work->unk_1A0[i] = func_80014618_main(work->unk_1A0[0], 8);
+        }
+        func_800146DC_main(work->unk_1A0[i], 6, 0x180);
+        work->unk_1C0[i] = D_800CBB60_main[work->unk_1A0[i]].model;
+        func_800147FC_main(work->unk_1A0[i], 0xFF, 0x40, 8);
+        func_80014794_main(work->unk_1A0[i], 0xC8);
+        func_8001C2FC_main(work->unk_1C0[i], 0x70000000, 0x70000000);
+    }
+    DataClose(data);
+    for (i = 0; i < 16; i++) {
+        work->unk_180[i] = 0;
+    }
+    D_8011761C_duel02->work[0] = 0;
+    work->unk_1E0 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010B134_duel02);
 
