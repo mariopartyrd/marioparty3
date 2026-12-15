@@ -240,7 +240,106 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801096
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801096BC_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801098AC_water_whirled);
+typedef struct WwCpuWork {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ char unk44[0x15];
+    /* 0x59 */ s8 unk59;
+} WwCpuWork;
+extern f32 D_8010A3FC_water_whirled[];
+extern f32 D_8010A40C_water_whirled[];
+extern f32 D_8010A41C_water_whirled[];
+extern f32 D_8010A860_water_whirled[2];
+extern s32 D_8010AC40_water_whirled;
+extern s32 D_8010AC44_water_whirled;
+s32 func_800E6E8C_minigame();
+s32 func_8010960C_water_whirled(omObjData *);
+f32 func_800E2ED4_minigame(f32, f32, f32, f32);
+
+void func_801098AC_water_whirled(omObjData *obj) {
+    WwCpuWork *work;
+    s32 player;
+    s32 go;
+    s32 sel;
+    f32 rot;
+    f32 a;
+    f32 dx;
+    f32 dz;
+    f32 angle;
+    f32 dist;
+
+    work = obj->data;
+    player = work->unk59;
+    if ((u8)func_800E6E8C_minigame() != 2 || (GwPlayer[player].stat & 1)) {
+        D_8010AC40_water_whirled = 0;
+        D_8010AC44_water_whirled = 0;
+        sel = func_8010960C_water_whirled(obj);
+        go = 1;
+        switch (sel) {
+            case 0:
+                D_8010A860_water_whirled[0] = obj->trans.x + 100.0f;
+                D_8010A860_water_whirled[1] = obj->trans.z - 50.0f;
+                if (D_8010A860_water_whirled[1] < D_8010A3FC_water_whirled[player] + 400.0f) {
+                    D_8010A860_water_whirled[1] = D_8010A3FC_water_whirled[player] + 400.0f;
+                }
+                D_8010A40C_water_whirled[player] = (rand8() & 0xFF) * D_8010A41C_water_whirled[GwPlayer[player].cpu_difficulty];
+                break;
+            case 1:
+                dx = obj->trans.x - 700.0f;
+                dz = obj->trans.z;
+                angle = atan2df(dx, dz);
+                dist = HuSqrtf(dx * dx + dz * dz) - 150.0f + D_8010A40C_water_whirled[player];
+                D_8010A860_water_whirled[0] = sindf(angle + 15.0f) * dist + 700.0f;
+                D_8010A860_water_whirled[1] = cosdf(angle + 15.0f) * dist;
+                if (obj->trans.x < 800.0f && obj->trans.z > 0.0f && work->unk40 > 20.0f) {
+                    go = 0;
+                }
+                D_8010A3FC_water_whirled[player] = (rand8() & 0xFF) * D_8010A41C_water_whirled[GwPlayer[player].cpu_difficulty];
+                break;
+            case 2:
+                D_8010A860_water_whirled[0] = obj->trans.x - 100.0f;
+                D_8010A860_water_whirled[1] = obj->trans.z + 50.0f;
+                if (D_8010A860_water_whirled[1] > D_8010A3FC_water_whirled[player] + -400.0f) {
+                    D_8010A860_water_whirled[1] = D_8010A3FC_water_whirled[player] + -400.0f;
+                }
+                D_8010A40C_water_whirled[player] = (rand8() & 0xFF) * D_8010A41C_water_whirled[GwPlayer[player].cpu_difficulty];
+                break;
+            case 3:
+                dx = obj->trans.x + 700.0f;
+                dz = obj->trans.z;
+                angle = atan2df(dx, dz);
+                dist = HuSqrtf(dx * dx + dz * dz) - 150.0f + D_8010A40C_water_whirled[player];
+                D_8010A860_water_whirled[0] = sindf(angle + 15.0f) * dist + -700.0f;
+                D_8010A860_water_whirled[1] = cosdf(angle + 15.0f) * dist;
+                if (obj->trans.x > -800.0f && obj->trans.z < 0.0f && work->unk40 > 20.0f) {
+                    go = 0;
+                }
+                D_8010A3FC_water_whirled[player] = (rand8() & 0xFF) * D_8010A41C_water_whirled[GwPlayer[player].cpu_difficulty];
+                break;
+        }
+        angle = work->unk3C - 90.0f;
+        dx = D_8010A860_water_whirled[0] - obj->trans.x;
+        dz = D_8010A860_water_whirled[1] - obj->trans.z;
+        D_8010AC44_water_whirled = (s8)(func_800E2ED4_minigame(dx, dz, sindf(angle), cosdf(angle)) * 120.0f);
+        rot = work->unk3C;
+        dx = D_8010A860_water_whirled[0];
+        dz = D_8010A860_water_whirled[1];
+        dx -= obj->trans.x;
+        dz -= obj->trans.z;
+        a = sindf(rot);
+        rot = cosdf(rot);
+        if (func_800E2ED4_minigame(dx, dz, a, rot) < 0.0f) {
+            D_8010AC44_water_whirled = 60;
+        } else if (go == 1) {
+            D_8010AC40_water_whirled |= 0x8000;
+        } else if (D_8010AC44_water_whirled > 0) {
+            D_8010AC44_water_whirled = 60;
+        } else {
+            D_8010AC44_water_whirled = -60;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80109E2C_water_whirled);
 
