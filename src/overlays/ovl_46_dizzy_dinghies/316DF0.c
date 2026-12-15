@@ -107,7 +107,82 @@ f32 func_80105D90_dizzy_dinghies(f32 arg0, f32 arg1) {
     return (temp_f24 + (sindf((f32)((f64)((D_801097C4_dizzy_dinghies / D_801097C8_dizzy_dinghies) - (HuSqrtf((temp_f22 * temp_f22) + (temp_f20 * temp_f20)) / D_801097CC_dizzy_dinghies)) * 6.283185307179586)) * D_801097D0_dizzy_dinghies)) / 2.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105EB4_dizzy_dinghies);
+extern u8 D_800D2008_main;
+extern u8 D_800D6A90_main;
+extern s32 D_801097D8_dizzy_dinghies;
+extern s32 D_801097DC_dizzy_dinghies;
+void func_8001E65C_main(s16, s32, s32, s32, s32);
+
+void func_80105EB4_dizzy_dinghies(omObjData *obj) {
+    HmfData *hmf;
+    Vtx *dst;
+    Vtx *src;
+    f32 baseX;
+    f32 baseZ;
+    f32 x;
+    f32 z;
+    f32 h;
+    s32 i;
+
+    baseX = D_800EC598_minigame[0]->trans.x;
+    baseZ = D_800EC598_minigame[0]->trans.z;
+    hmf = HmfModelData[obj->model[1]].hmf;
+    dst = hmf->unk44[D_800D2008_main];
+    src = hmf->unk40;
+    for (i = 0; i < hmf->unk18; i++, dst++, src++) {
+        x = src->v.ob[0] + baseX;
+        z = src->v.ob[2] + baseZ;
+        h = sindf((D_801097B4_dizzy_dinghies / D_801097B8_dizzy_dinghies - HuSqrtf(x * x + z * z) / D_801097BC_dizzy_dinghies) * 6.283185307179586) * D_801097C0_dizzy_dinghies;
+        x += 8000.0f;
+        z += 5000.0f;
+        h = (h + sindf((D_801097C4_dizzy_dinghies / D_801097C8_dizzy_dinghies - HuSqrtf(x * x + z * z) / D_801097CC_dizzy_dinghies) * 6.283185307179586) * D_801097D0_dizzy_dinghies) / 2.0f;
+        dst->v.ob[1] = h;
+        if (h > 0.0) {
+            h = 256.0f - h;
+            dst->v.cn[0] = 0xAA;
+            dst->v.cn[1] = 0xAA;
+            dst->v.cn[2] = h;
+        } else {
+            h = 175.0f - h;
+            if (h > 255.0f) {
+                h = 255.0f;
+            }
+            dst->v.cn[0] = h;
+            dst->v.cn[1] = h;
+            dst->v.cn[2] = 0xFF;
+        }
+    }
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        D_801097B4_dizzy_dinghies += 0.11f;
+        D_801097C4_dizzy_dinghies += 0.09f;
+        Hu3DModelPosSet(obj->model[1], baseX, 0.0f, baseZ);
+    }
+    func_8001E65C_main(obj->model[1], D_801097D8_dizzy_dinghies, D_801097DC_dizzy_dinghies, 32, 32);
+    if (D_800CDA7C_main[1] & 8) {
+        D_801097B8_dizzy_dinghies += 0.001f;
+    }
+    if (D_800CDA7C_main[1] & 4) {
+        D_801097B8_dizzy_dinghies -= 0.001f;
+    }
+    if (D_801097B8_dizzy_dinghies < 0.01f) {
+        D_801097B8_dizzy_dinghies = 0.01f;
+    }
+    if (D_800CDA7C_main[1] & 1) {
+        D_801097BC_dizzy_dinghies += 0.1f;
+    }
+    if (D_800CDA7C_main[1] & 2) {
+        D_801097BC_dizzy_dinghies -= 0.1f;
+    }
+    if (D_800CDA7C_main[1] & 0x10) {
+        D_801097C0_dizzy_dinghies -= 0.1f;
+    }
+    if (D_800CDA7C_main[1] & 0x20) {
+        D_801097C0_dizzy_dinghies += 0.1f;
+    }
+    D_801097C8_dizzy_dinghies = D_801097B8_dizzy_dinghies - 0.3f;
+    D_801097CC_dizzy_dinghies = D_801097BC_dizzy_dinghies - 5.0f;
+    D_801097D0_dizzy_dinghies = D_801097C0_dizzy_dinghies - 20.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80106494_dizzy_dinghies);
 
