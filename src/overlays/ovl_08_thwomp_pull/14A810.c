@@ -64,7 +64,7 @@ extern s32 D_8010F5AC_thwomp_pull[2];
 
 extern f32 D_8010F534_thwomp_pull[2];
 extern s32 D_8010F53C_thwomp_pull;
-extern u8 D_8010F564_thwomp_pull;
+extern u8 D_8010F564_thwomp_pull[];
 extern u8 D_8010F565_thwomp_pull;
 extern s8 D_8010F566_thwomp_pull;
 extern omObjData *D_8010F568_thwomp_pull[];
@@ -162,7 +162,42 @@ void func_801059A0_thwomp_pull(void) {
     func_800E5EA0_minigame(&D_8010ED60_thwomp_pull);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_80105D3C_thwomp_pull);
+extern f32 D_8010F520_thwomp_pull[4];
+extern ThwompPlayer D_8010F4B8_thwomp_pull[4];
+extern u8 D_8010F5B4_thwomp_pull[];
+void func_801089B4_thwomp_pull(Gfx **, s32, s32);
+void func_80105F14_thwomp_pull(void);
+
+void func_80105D3C_thwomp_pull(omObjData *obj) {
+    s32 i;
+    s32 group;
+
+    D_8010F570_thwomp_pull = 0;
+    D_8010F530_thwomp_pull = 0;
+    D_8010F5A4_thwomp_pull = 0;
+    D_8010F53C_thwomp_pull = 0;
+    D_8010F566_thwomp_pull = 5;
+    D_8010F5A8_thwomp_pull = 0;
+    D_8010F588_thwomp_pull = D_8010F520_thwomp_pull[0] = D_8010F520_thwomp_pull[1] = D_8010F520_thwomp_pull[2] =
+        D_8010F520_thwomp_pull[3] = 0.0f;
+    D_8010F564_thwomp_pull[0] = D_8010F564_thwomp_pull[1] = 0;
+    for (i = 0; i < 4; i++) {
+        D_8010F4F8_thwomp_pull[i] = &D_8010F4B8_thwomp_pull[i];
+        bzero(D_8010F4F8_thwomp_pull[i], sizeof(ThwompPlayer));
+    }
+    for (i = 0; i < 4; i++) {
+        group = GwPlayer[i].group;
+        group = (group == 3) ? 1 : ((group == 1) ? 3 : group);
+        D_8010F5B4_thwomp_pull[i] = group;
+        D_8010F4F8_thwomp_pull[group]->unk00 = i;
+        D_8010F4F8_thwomp_pull[group]->unk02 = GwPlayer[i].pad;
+        D_8010F4F8_thwomp_pull[group]->unk03 = GwPlayer[i].chr;
+        D_8010F4F8_thwomp_pull[group]->unk01 = group;
+        D_8010F4F8_thwomp_pull[group]->unk04 = (GwPlayer[i].stat & 1) ? GwPlayer[i].cpu_difficulty : -1;
+    }
+    func_8001AC8C_main(0, func_801089B4_thwomp_pull, 2);
+    obj->func = (void (*)(omObjData *))func_80105F14_thwomp_pull;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010EFD0_thwomp_pull);
 
@@ -591,9 +626,9 @@ void func_80106E78_thwomp_pull(void) {
         func_80107FF4_thwomp_pull(x0, y0, x1, y1);
     }
     if (!func_80049F98_main()) {
-        n = D_8010F564_thwomp_pull;
+        n = D_8010F564_thwomp_pull[0];
         D_8010F534_thwomp_pull[0] = ((n & 1) ? -n : n) * 0.5;
-        q = &D_8010F564_thwomp_pull;
+        q = &D_8010F564_thwomp_pull[0];
         c = *q;
         if (c != 0) {
             c--;
