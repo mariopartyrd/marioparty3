@@ -23,3 +23,4 @@ D_8010BF84_silly_screws = 0x8010BF84;
 D_80109C42_hey_batter_batter = 0x80109C42;
 D_80108580_ice_rink_risk = 0x80108580;
 D_8010BB5E_cosmic_coaster = 0x8010BB5E;
+D_80109C4A_hey_batter_batter = 0x80109C4A;

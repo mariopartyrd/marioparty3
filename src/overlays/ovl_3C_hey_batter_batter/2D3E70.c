@@ -298,7 +298,66 @@ void func_80106744_hey_batter_batter(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106928_hey_batter_batter);
+extern s16 D_80109C48_hey_batter_batter;
+extern s16 D_80109C4A_hey_batter_batter;
+extern Vec D_80109B64_hey_batter_batter[];
+extern Vec D_80109B94_hey_batter_batter;
+extern Vec D_80109BC4_hey_batter_batter;
+extern Vec D_80109BDC_hey_batter_batter;
+extern s16 D_80109ED2_hey_batter_batter;
+extern s16 D_80109EFC_hey_batter_batter;
+extern s16 D_80109EFE_hey_batter_batter;
+extern s16 D_80109ED4_hey_batter_batter;
+extern s16 D_80109EDA_hey_batter_batter;
+extern s16 D_80109EEE_hey_batter_batter;
+void func_801098DC_hey_batter_batter(f32 zoom0, Vec rot0, Vec center0, f32 zoom1, Vec rot1, Vec center1, f32 duration, f32 time);
+void func_80106048_hey_batter_batter(omObjData *obj);
+
+void func_80106928_hey_batter_batter(omObjData *obj) {
+    switch (D_80109C48_hey_batter_batter) {
+        case 0:
+            switch (D_80109ED4_hey_batter_batter) {
+                case 1:
+                    D_80109EE0_hey_batter_batter = 0;
+                    break;
+                case 2:
+                    D_80109EE0_hey_batter_batter = 1;
+                    break;
+            }
+            D_80109C48_hey_batter_batter++;
+            break;
+        case 1:
+            if (D_80109EE0_hey_batter_batter == 0) {
+                D_80109EEE_hey_batter_batter = 3;
+                func_801098DC_hey_batter_batter(D_80109EB4_hey_batter_batter.zoom, D_80109B64_hey_batter_batter[0], D_80109B94_hey_batter_batter, D_80109EB4_hey_batter_batter.zoom, D_80109BC4_hey_batter_batter, D_80109BDC_hey_batter_batter, 30.0f, D_80109C4A_hey_batter_batter);
+                if (sindf(D_80109C4A_hey_batter_batter * 3.0f) >= 1.0f) {
+                    D_80109C48_hey_batter_batter++;
+                    D_80109C4A_hey_batter_batter = 0;
+                } else {
+                    D_80109C4A_hey_batter_batter++;
+                }
+            } else if (D_80109EE0_hey_batter_batter == 1) {
+                D_80109C48_hey_batter_batter++;
+            }
+            break;
+        case 2:
+            if (D_80109EE0_hey_batter_batter == 1) {
+                func_80017954_main(D_80109EF4_hey_batter_batter->model[0], 1, GwPlayer[(s16)D_80109ED0_hey_batter_batter].chr, D_80109EFE_hey_batter_batter);
+                D_80109ED2_hey_batter_batter = 3;
+                D_80109EDA_hey_batter_batter = 1;
+                HuAudFXPlay(0x4D8);
+            } else if (D_80109EE0_hey_batter_batter == 0) {
+                func_80017954_main(D_80109EF4_hey_batter_batter->model[0], 1, GwPlayer[(s16)D_80109ED0_hey_batter_batter].chr, D_80109EFC_hey_batter_batter);
+                D_80109ED2_hey_batter_batter = 2;
+                D_80109EDA_hey_batter_batter = 2;
+            }
+            D_80109C48_hey_batter_batter++;
+            break;
+        case 3:
+            obj->func = func_80106048_hey_batter_batter;
+            break;
+    }
+}
 
 void func_80106C24_hey_batter_batter(omObjData *obj) {
     WipeCreateOut(0, 20);
