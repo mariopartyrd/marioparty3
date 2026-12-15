@@ -746,7 +746,59 @@ void func_8010A458_hyper_hydrants(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010A68C_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010AB34_hyper_hydrants);
+extern Vec *D_8010BFB0_hyper_hydrants[2][6];
+extern Vec D_8010C028_hyper_hydrants[2];
+
+void func_8010AB34_hyper_hydrants(omObjData *obj) {
+    omObjData *player;
+    HydrantSetupEnt *ent;
+    Vec step;
+    f32 px;
+    f32 pz;
+    s32 side;
+    s32 i;
+    s32 idx;
+
+    switch (func_800E6E8C_minigame()) {
+        case 0:
+        case 1:
+            break;
+        case 2:
+            side = 1;
+            if (obj->work[0] == 0) {
+                idx = D_8010BFAA_hyper_hydrants;
+                side = 0;
+            } else {
+                idx = D_8010BFAB_hyper_hydrants;
+            }
+            player = D_800EC598_minigame[idx];
+            ent = ((HydrantSetupWork *)player->data)->unk158;
+            px = player->trans.x + ent->sin2 * 60.0f;
+            pz = player->trans.z + ent->cos2 * 60.0f;
+            step.x = ((D_8010C028_hyper_hydrants[side].x - px > 0.0f) ? D_8010C028_hyper_hydrants[side].x - px : 0.0f - (D_8010C028_hyper_hydrants[side].x - px)) / 5.0f;
+            step.y = -8.5f;
+            step.z = ((D_8010C028_hyper_hydrants[side].z - pz > 0.0f) ? D_8010C028_hyper_hydrants[side].z - pz : 0.0f - (D_8010C028_hyper_hydrants[side].z - pz)) / 5.0f;
+            for (i = 0; i < 6; i++) {
+                D_8010BFB0_hyper_hydrants[side][i]->x = px + i * step.x;
+                D_8010BFB0_hyper_hydrants[side][i]->y = i * step.y + 80.0f;
+                D_8010BFB0_hyper_hydrants[side][i]->z = pz + i * step.z;
+                if (i == 0) {
+                    obj->trans.x = D_8010BFB0_hyper_hydrants[side][i]->x;
+                    obj->trans.y = D_8010BFB0_hyper_hydrants[side][i]->y;
+                    obj->trans.z = D_8010BFB0_hyper_hydrants[side][i]->z;
+                }
+                Hu3DModelPosSet(obj->model[i], D_8010BFB0_hyper_hydrants[side][i]->x, D_8010BFB0_hyper_hydrants[side][i]->y, D_8010BFB0_hyper_hydrants[side][i]->z);
+            }
+            break;
+        case 3:
+        case 4:
+        case 5:
+            for (i = 0; i < 6; i++) {
+                func_8001C258_main(obj->model[i], 4, 4);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010AE08_hyper_hydrants);
 
