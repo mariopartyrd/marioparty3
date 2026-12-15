@@ -535,7 +535,71 @@ void func_80108F34_hyper_hydrants(omObjData *obj) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", D_8010BEF0_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801091B0_hyper_hydrants);
+void func_80109484_hyper_hydrants(omObjData *obj);
+
+void func_801091B0_hyper_hydrants(omObjData *obj) {
+    HhTankWork *work = obj->data;
+    HhTankWork *other;
+    Vec pos;
+    f32 out[2];
+
+    switch (func_800E6E8C_minigame()) {
+        case 0:
+            if (work->side == 0) {
+                pos.x = obj->trans.x + 50.0f;
+                pos.y = obj->trans.y + 120.0f;
+                pos.z = obj->trans.z;
+                func_80012B14_main(0, &pos, (Vec *)out);
+                D_8010BFA0_hyper_hydrants = out[0];
+                D_8010BFA4_hyper_hydrants = out[1];
+                if (work->unk3 == 0) {
+                    obj->trans.y -= 40.0f;
+                    if (obj->trans.y < 0.0f) {
+                        func_8010BC80_hyper_hydrants(0x366, 0, 1, 0);
+                        work->unk3 = 1;
+                        omVibrate(0, 10, 0, 10);
+                        omVibrate(1, 10, 0, 10);
+                        omVibrate(2, 10, 0, 10);
+                        omVibrate(3, 10, 0, 10);
+                    }
+                } else if (work->unk3 == 1) {
+                    func_80109484_hyper_hydrants(obj);
+                }
+                work->unkC += 0.5f;
+                if (work->unkC > obj->scale.x / 2.0f) {
+                    work->unkC = obj->scale.x / 2.0f;
+                }
+            } else {
+                other = D_8010BFE0_hyper_hydrants->data;
+                obj->trans.y = D_8010BFE0_hyper_hydrants->trans.y;
+                work->unkC = other->unkC;
+                work->unk3 = other->unk3;
+                if (work->unk3 == 0 && obj->trans.y < 0.0f) {
+                    func_8010BC80_hyper_hydrants(0x366, 1, 1, 1);
+                }
+            }
+            Hu3DModelScaleSet(obj->model[1], work->unkC, work->unkC, work->unkC);
+            break;
+        case 1:
+            obj->trans.y = 0.0f;
+            work->unk3 = 0;
+            break;
+        case 2:
+            func_80109484_hyper_hydrants(obj);
+            break;
+        case 3:
+        case 4:
+        case 5:
+            obj->scale.x -= 0.4f;
+            if (obj->scale.x < 0.0f) {
+                obj->scale.x = 0.0f;
+            }
+            obj->scale.y = obj->scale.z = obj->scale.x;
+            work->unkC = obj->scale.x / 2.0f;
+            Hu3DModelScaleSet(obj->model[1], work->unkC, work->unkC, work->unkC);
+            break;
+    }
+}
 
 void func_80109484_hyper_hydrants(omObjData *obj) {
     HhSpray18 *work = obj->data;
