@@ -701,7 +701,68 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", D_8010F998
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010C570_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010CDB8_bowser_toss);
+void func_8010D43C_bowser_toss(s32 camIndex);
+f32 func_8010D8A0_bowser_toss(f32 arg0, f32 arg1, f32 arg2);
+f32 func_8010D8B8_bowser_toss(f32 a, f32 b, f32 c);
+
+void func_8010CDB8_bowser_toss(omObjData *obj) {
+    BowserTossCamTrack *track;
+    Vec *center;
+    Vec *rot;
+    f32 t;
+    s32 i;
+
+    for (i = 0, track = D_8010FBA4_bowser_toss; i < 2; i++, track++) {
+        center = &CenterM[i];
+        rot = &CRotM[i];
+        if (track->duration <= 0) {
+            func_8010D43C_bowser_toss(i);
+            track->unk_50 = 0;
+            continue;
+        }
+        if (track->time == 0) {
+            center->x = track->keys[0].center.x;
+            center->y = track->keys[0].center.y;
+            center->z = track->keys[0].center.z;
+            rot->x = track->keys[0].rot.x;
+            rot->y = track->keys[0].rot.y;
+            rot->z = track->keys[0].rot.z;
+            CZoomM[i] = track->keys[0].zoom;
+            track->duration = 0;
+        } else {
+            t = 1.0f - (f32)track->time / (f32)track->duration;
+            center->x = func_8010D8A0_bowser_toss(t, track->keys[1].center.x, track->keys[0].center.x);
+            center->y = func_8010D8A0_bowser_toss(t, track->keys[1].center.y, track->keys[0].center.y);
+            center->z = func_8010D8A0_bowser_toss(t, track->keys[1].center.z, track->keys[0].center.z);
+            rot->x = func_8010D8B8_bowser_toss(t, track->keys[1].rot.x, track->keys[0].rot.x);
+            rot->y = func_8010D8B8_bowser_toss(t, track->keys[1].rot.y, track->keys[0].rot.y);
+            rot->z = func_8010D8B8_bowser_toss(t, track->keys[1].rot.z, track->keys[0].rot.z);
+            CZoomM[i] = func_8010D8A0_bowser_toss(t, track->keys[1].zoom, track->keys[0].zoom);
+            if (track->time > 0) {
+                track->time--;
+            } else {
+                track->time++;
+            }
+        }
+        if (rot->x >= 360.0) {
+            rot->x -= 360.0;
+        } else if (rot->x < 0.0) {
+            rot->x += 360.0;
+        }
+        if (rot->y >= 360.0) {
+            rot->y -= 360.0;
+        } else if (rot->y < 0.0) {
+            rot->y += 360.0;
+        }
+        if (rot->z >= 360.0) {
+            rot->z -= 360.0;
+        } else if (rot->z < 0.0) {
+            rot->z += 360.0;
+        }
+        track->unk_50 = 1;
+        func_8010D43C_bowser_toss(i);
+    }
+}
 
 void func_8010D080_bowser_toss(s32 cam, s32 index) {
     BowserTossCamTrack *track = &D_8010FBA4_bowser_toss[cam];
@@ -859,8 +920,8 @@ f32 func_8010D8A0_bowser_toss(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
 }
 
-void func_8010D8B8_bowser_toss(f32 a, f32 b, f32 c) {
-    func_8010D6E0_bowser_toss(c, b, __builtin_fabsf(func_8010D5DC_bowser_toss(c, b) * a));
+f32 func_8010D8B8_bowser_toss(f32 a, f32 b, f32 c) {
+    return func_8010D6E0_bowser_toss(c, b, __builtin_fabsf(func_8010D5DC_bowser_toss(c, b) * a));
 }
 
 void func_8010D918_bowser_toss(f32 *from, f32 *to, f32 *out, f32 t) {
