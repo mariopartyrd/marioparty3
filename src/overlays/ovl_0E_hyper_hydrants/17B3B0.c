@@ -281,10 +281,10 @@ extern Vec D_8010BDF8_hyper_hydrants;
 extern Vec D_8010BE04_hyper_hydrants;
 extern s8 D_8010BE35_hyper_hydrants;
 extern u8 D_8010BF40_hyper_hydrants;
-extern u8 D_8010BFA8_hyper_hydrants;
-extern u8 D_8010BFA9_hyper_hydrants;
-extern u8 D_8010BFAA_hyper_hydrants;
-extern u8 D_8010BFAB_hyper_hydrants;
+extern s8 D_8010BFA8_hyper_hydrants;
+extern s8 D_8010BFA9_hyper_hydrants;
+extern s8 D_8010BFAA_hyper_hydrants;
+extern s8 D_8010BFAB_hyper_hydrants;
 extern s16 D_8010C022_hyper_hydrants;
 extern s16 D_8010C024_hyper_hydrants;
 void func_80106A50_hyper_hydrants(omObjData *);
@@ -424,8 +424,6 @@ typedef struct HhModelUnkBC {
     /* 0x08 */ f32 unk8;
 } HhModelUnkBC;
 extern s8 D_8010BF46_hyper_hydrants;
-extern u8 D_8010BFAA_hyper_hydrants;
-extern u8 D_8010BFAB_hyper_hydrants;
 void func_80107A90_hyper_hydrants(omObjData *);
 void func_80108788_hyper_hydrants(void);
 void func_80013390_main(s16, s32, s32, void (*)(void));
@@ -563,7 +561,60 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010A2D4_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010A458_hyper_hydrants);
+extern u8 D_8010BE24_hyper_hydrants;
+extern u8 D_8010BE25_hyper_hydrants;
+
+void func_8010A458_hyper_hydrants(omObjData *obj) {
+    HhPlayerWork *work = obj->data;
+
+    switch (work->unk1) {
+        case 3:
+            if (obj->scale.x <= 1.25f) {
+                obj->scale.x = obj->scale.y = obj->scale.z = work->size = 1.25f;
+                work->unk4 = 0;
+                work->unk1--;
+            } else {
+                obj->scale.x -= 0.05f;
+                obj->scale.y = obj->scale.z = work->size = obj->scale.x;
+            }
+            break;
+        case 2:
+            if (obj->scale.x <= 1.0f) {
+                obj->scale.x = obj->scale.y = obj->scale.z = work->size = 1.0f;
+                work->unk4 = 0;
+                work->unk1--;
+            } else {
+                obj->scale.x -= 0.05f;
+                obj->scale.y = obj->scale.z = work->size = obj->scale.x;
+            }
+            break;
+        case 1:
+            if (obj->scale.x <= 0.0f) {
+                obj->trans.z = (&D_8010BFE0_hyper_hydrants)[work->player]->trans.z;
+                obj->scale.x = obj->scale.y = obj->scale.z = work->size = work->unk10 = 0.0f;
+                work->unk4 = 0;
+                work->unk1--;
+                if (work->player == 0) {
+                    D_8010BE24_hyper_hydrants++;
+                    func_8010BC80_hyper_hydrants(0x364, work->player, 1, D_8010BFAA_hyper_hydrants);
+                } else {
+                    D_8010BE25_hyper_hydrants++;
+                    func_8010BC80_hyper_hydrants(0x364, work->player, 1, D_8010BFAB_hyper_hydrants);
+                }
+                if (work->player == 0) {
+                    omVibrate(D_8010BFA8_hyper_hydrants, 2, 3, 10);
+                    omVibrate(D_8010BFAA_hyper_hydrants, 2, 3, 10);
+                } else {
+                    omVibrate(D_8010BFA9_hyper_hydrants, 2, 3, 10);
+                    omVibrate(D_8010BFAB_hyper_hydrants, 2, 3, 10);
+                }
+            } else {
+                obj->scale.x -= 0.1f;
+                obj->scale.y = obj->scale.z = work->size = obj->scale.x;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010A68C_hyper_hydrants);
 
