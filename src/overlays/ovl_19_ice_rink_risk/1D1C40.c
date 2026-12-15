@@ -168,8 +168,6 @@ void func_80106554_ice_rink_risk(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106710_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106A60_ice_rink_risk);
-
 typedef struct IceRinkSkaterWork {
     /* 0x00 */ char unk00[0x38];
     /* 0x38 */ f32 speed;
@@ -182,6 +180,53 @@ typedef struct IceRinkSkaterWork {
     /* 0x58 */ char unk58;
     /* 0x59 */ s8 player;
 } IceRinkSkaterWork;
+
+extern s32 D_801085FC_ice_rink_risk[];
+extern s32 D_8010864C_ice_rink_risk[];
+extern f32 D_800EB744_minigame;
+extern f32 D_800EB760_minigame;
+u8 func_800E6E8C_minigame(void);
+s32 func_800E5798_minigame(omObjData *, u16);
+void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, s32, s32);
+void func_800202FC_main(Vec *);
+void func_80106C54_ice_rink_risk(omObjData *);
+
+s32 func_80106A60_ice_rink_risk(omObjData *obj, omObjData *other) {
+    IceRinkSkaterWork *work = obj->data;
+    f32 x;
+    f32 y;
+    f32 z;
+    Vec dir;
+    f32 dist;
+
+    if (func_800E6E8C_minigame() == 2) {
+        x = obj->trans.x;
+        y = obj->trans.y;
+        z = obj->trans.z;
+        dir.x = x - other->trans.x;
+        dir.y = obj->trans.y - other->trans.y;
+        dir.z = obj->trans.z - other->trans.z;
+        dist = HuSqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) * 0.5f;
+        func_800202FC_main(&dir);
+        x += dist * dir.x;
+        y += dist * dir.y;
+        z += dist * dir.z;
+        func_8004AC98_main(0x3D4, work->player);
+        func_8004ACE0_main(0x286, work->player);
+        func_800E5798_minigame(obj, 0x26);
+        work->speed = -D_800EB744_minigame;
+        work->angle = atan2df(obj->trans.x, obj->trans.z);
+        work->unk40 = D_800EB760_minigame * 0.8f;
+        func_8001C258_main(obj->model[1], 4, 4);
+        func_800E4C88_minigame(obj, 7, x, y, z, 0, 0);
+        D_801085FC_ice_rink_risk[work->player] = 0;
+        obj->func = func_80106C54_ice_rink_risk;
+        work->flags |= 0x400;
+        D_8010864C_ice_rink_risk[work->player] = 1;
+        omVibrate(work->player, 2, 2, 20);
+    }
+    return 1;
+}
 
 extern s32 D_8010863C_ice_rink_risk[];
 extern f32 D_800EB744_minigame;
