@@ -137,7 +137,7 @@ extern RGBA D_8010F150_bowser_toss;
 s32 func_8010AD54_bowser_toss(s32 arg0);
 s32 func_8010DDFC_bowser_toss(HuSprite_Unk84_Struct *arg0, RGBA *arg1, u8 arg2);
 void func_8010A17C_bowser_toss(omObjData *);
-s16 func_8010EA0C_bowser_toss(HuSprite_Unk84_Struct *, u16, RGBA *);
+s32 func_8010EA0C_bowser_toss(HuSprite_Unk84_Struct *, u16, RGBA *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
@@ -893,7 +893,33 @@ s32 func_8010DDFC_bowser_toss(HuSprite_Unk84_Struct *arg0, RGBA *arg1, u8 arg2) 
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010EA0C_bowser_toss);
+s32 func_8010EA0C_bowser_toss(HuSprite_Unk84_Struct *arg0, u16 arg1, RGBA *arg2) {
+    HmfModel *model = &HmfModelData[arg1];
+    HmfData *src = model->hmf;
+    s32 id = func_8001A894_main(model->unk18, NULL, 4);
+    HmfData *dst = HmfModelData[id].hmf;
+    Gfx *gfx;
+    s32 i;
+
+    dst->unk60->unk50 = src->unk60->unk50;
+    HuMemFree(dst->unk3C);
+    dst->unk3C = HuMemAllocTag(0x18, D_800CDD6A_main);
+    dst->unk3C->unk10 = src->unk3C->unk10;
+    dst->unk3C->unk14 = src->unk3C->unk14;
+    for (i = 0; i < D_800D1FF0_main; i++) {
+        gfx = dst->unk3C->unk00[i + 1] = HuMemAllocTag(0x100, dst->unk0E);
+        gDPPipeSync(gfx++);
+        gSPSegment(gfx++, 0x02, osVirtualToPhysical(arg0->unk00->unk00));
+        gSPDisplayList(gfx++, osVirtualToPhysical(dst->unk3C->unk10));
+        gDPSetPrimColor(gfx++, 0, 0, arg2->r, arg2->g, arg2->b, arg2->a);
+        gDPPipeSync(gfx++);
+        gSPDisplayList(gfx++, osVirtualToPhysical(dst->unk3C->unk14));
+        gDPPipeSync(gfx++);
+        gSPEndDisplayList(gfx++);
+    }
+    dst->unk3C->unk00[0] = dst->unk3C->unk00[D_800D2008_main + 1];
+    return id;
+}
 
 void func_8010EC10_bowser_toss(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3) {
     HmfModel *model = &HmfModelData[modelId];
