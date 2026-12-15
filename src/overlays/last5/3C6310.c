@@ -37,6 +37,7 @@ extern u8 D_80107550_last5;
 typedef struct L5Spr {
     char pad0[0xA];
     s16 group;
+    s16 *sprites;
 } L5Spr;
 extern L5Spr *D_80107578_last5;
 
@@ -137,7 +138,34 @@ void func_80105CD4_last5(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105DEC_last5);
+L5Spr *func_800F2C48_shared_board(s16, s16);
+void func_800F2CA4_shared_board(L5Spr *);
+
+void func_80105DEC_last5(void) {
+    void *data;
+    omObjData *obj;
+
+    D_80107578_last5 = func_800F2C48_shared_board(2, 0);
+    data = DataRead(0x1301DE);
+    D_80107578_last5->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_80107578_last5->group, 0, D_80107578_last5->sprites[0], 0);
+    HuSprPriSet(D_80107578_last5->group, 0, 0x11);
+    HuSprAttrSet(D_80107578_last5->group, 0, 0x1000);
+    func_80054904_main(D_80107578_last5->group, 0, 160, 100);
+    data = DataRead(0x1301DF);
+    D_80107578_last5->sprites[1] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_80107578_last5->group, 1, D_80107578_last5->sprites[1], 3);
+    HuSprPriSet(D_80107578_last5->group, 1, 0x10);
+    HuSprAttrSet(D_80107578_last5->group, 1, 0x1000);
+    func_80054904_main(D_80107578_last5->group, 1, 160, 100);
+    obj = omAddObj(0x1000, 0, 0, -1, func_80105CD4_last5);
+    HuPrcSleep(30);
+    omDelObj(obj);
+    func_800F2CA4_shared_board(D_80107578_last5);
+    HuPrcSleep(10);
+}
 
 void func_80105F9C_last5(void) {
     s32 angle = 0;
