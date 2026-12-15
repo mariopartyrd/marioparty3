@@ -579,7 +579,42 @@ s32 func_801086E4_koopa(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801087F0_koopa);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80108A2C_koopa);
+void func_801087F0_koopa(void);
+
+s32 func_80108A2C_koopa(void) {
+    s32 total = 0;
+    s32 i;
+
+    for (i = 0; i < MB_MAX_PLAYERS; i++) {
+        total += GwPlayer[i].coin;
+    }
+    if (total < 4) {
+        MBWinOpen(0x4220);
+        func_800EC3C0_shared_board(D_801094F4_koopa);
+        func_800EC3E4_shared_board();
+        HuAudFXPlay(0x29E);
+        MBMotionShiftSet(D_801094F8_koopa, 4, 0, 20, 0);
+        MBModelMotionWait(D_801094F8_koopa);
+        MBMotionShiftSet(D_801094F8_koopa, 7, 0, 5, 2);
+        HuPrcSleep(10);
+        return 1;
+    }
+    MBWinOpen(0x421F);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    MBStatusDispMoveSet(0);
+    HuPrcSleep(20);
+    HuPrcChildLink(HuPrcCurrentGet(), omAddPrcObj(func_801087F0_koopa, 0x300, 0x2000, 0));
+    func_80108360_koopa(0xB0039);
+    HuPrcChildWait();
+    MBWinOpen(0x4221);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    MBWinOpen(0x420F);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    return 0;
+}
 
 void MBVecDirGet(Vec *arg0, Vec *arg1, Vec *arg2);
 Process *MBPlayerPosMoveCreate(Vec *arg0, Vec *arg1, Vec *outVec, s32 interpolationTime);
