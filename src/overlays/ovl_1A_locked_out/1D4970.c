@@ -1085,7 +1085,43 @@ void func_80109110_locked_out(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109264_locked_out);
+typedef struct LockedOutPos9 {
+    Vec v[9];
+} LockedOutPos9;
+typedef struct LockedOutDoorWork {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ char pad3;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ char pad8[0xC];
+    /* 0x14 */ s32 unk14;
+} LockedOutDoorWork;
+extern LockedOutPos9 D_8010A468_locked_out;
+void func_80109444_locked_out(omObjData *);
+s16 func_8000B0D4_main(s32, s32);
+
+void func_80109264_locked_out(omObjData *obj) {
+    LockedOutPos9 pos = D_8010A468_locked_out;
+    LockedOutDoorWork *work;
+
+    obj->data = work = HuMemAllocTag(sizeof(LockedOutDoorWork), 0x7918);
+    memset(work, 0, sizeof(LockedOutDoorWork));
+    work->unk0 = 0;
+    work->unk2 = D_8010A678_locked_out % 3;
+    work->unk4 = 20.0f;
+    work->unk14 = 0;
+    work->unk1 = 0;
+    obj->model[0] = func_8000B108_main((work->unk2 + 7) | 0x3B0000, 0x2D9);
+    obj->model[1] = func_8000B0D4_main(9, 0x2D9);
+    Hu3DModelScaleSet(obj->model[1], 0.75f, 0.75f, 0.75f);
+    obj->trans.x = pos.v[D_8010A704_locked_out[D_8010A678_locked_out]].x;
+    obj->trans.y = pos.v[D_8010A704_locked_out[D_8010A678_locked_out]].y;
+    obj->trans.z = pos.v[D_8010A704_locked_out[D_8010A678_locked_out]].z;
+    obj->rot.x = -90.0f;
+    obj->func = func_80109444_locked_out;
+    D_8010A678_locked_out++;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", D_8010A468_locked_out);
 
