@@ -87,7 +87,7 @@ typedef struct BowserTossCamTrack {
     /* 0x00 */ BowserTossCamKey keys[2];
     /* 0x48 */ s32 time;
     /* 0x4C */ s32 duration;
-    /* 0x50 */ char unk_50[4];
+    /* 0x50 */ s32 unk_50;
 } BowserTossCamTrack; // sizeof 0x54
 extern BowserTossCamTrack *D_8010FBA4_bowser_toss;
 
@@ -651,7 +651,51 @@ s32 func_8010C2A4_bowser_toss(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010C2DC_bowser_toss);
+extern Vec D_8010FBA8_bowser_toss;
+void func_8010CDB8_bowser_toss(omObjData *);
+void func_8010D080_bowser_toss(s32 cam, s32 index);
+
+void func_8010C2DC_bowser_toss(void) {
+    BowserTossCamTrack *track;
+    HuCamera *camera;
+    s32 i;
+    s32 j;
+
+    D_8010FBA4_bowser_toss = HuMemAllocTag(0xA8, 0x7918);
+    memset(D_8010FBA4_bowser_toss, 0, 0xA8);
+    Center.x = 0.0f;
+    Center.y = 212.0f;
+    Center.z = 0.0f;
+    CRot.x = 1.01f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    CZoom = 1222.0f;
+    D_8010FBA8_bowser_toss.x = 0.0f;
+    D_8010FBA8_bowser_toss.y = 162.0f;
+    D_8010FBA8_bowser_toss.z = 0.0f;
+    for (i = 0, track = D_8010FBA4_bowser_toss; i < 2; i++, track++) {
+        CenterM[i].x = Center.x;
+        CenterM[i].y = Center.y;
+        CenterM[i].z = Center.z;
+        CRotM[i].x = CRot.x;
+        CRotM[i].y = CRot.y;
+        CRotM[i].z = CRot.z;
+        CZoomM[i] = CZoom;
+        func_8010D080_bowser_toss(i, 0);
+        func_8010D080_bowser_toss(i, 1);
+        track->time = track->duration = track->unk_50 = 0;
+        camera = &gCameraList[i];
+        for (j = 0; j < D_800D1FF0_main; j++) {
+            camera->viewports[j].vp.vscale[0] = camera->screenScale.x;
+            camera->viewports[j].vp.vscale[1] = camera->screenScale.y;
+            camera->viewports[j].vp.vscale[2] = camera->screenScale.z;
+            camera->viewports[j].vp.vtrans[0] = camera->screenPos.x;
+            camera->viewports[j].vp.vtrans[1] = camera->screenPos.y;
+            camera->viewports[j].vp.vtrans[2] = camera->screenPos.z;
+        }
+    }
+    omAddObj(0x1F, 0, 0, -1, func_8010CDB8_bowser_toss);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", D_8010F998_bowser_toss);
 
