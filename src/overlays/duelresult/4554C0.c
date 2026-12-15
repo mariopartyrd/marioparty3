@@ -53,7 +53,7 @@ extern GW_SYSTEM GwSystem;
 
 extern Object *D_8010D8C8_duelresult[];
 
-extern s32 D_8010D914_duelresult[];
+extern Object *D_8010D914_duelresult[];
 extern void *D_8010D91C_duelresult[];
 extern s32 D_8010D924_duelresult[];
 
@@ -261,14 +261,40 @@ void func_80107A58_duelresult(void) {
 void func_80107AF4_duelresult(omObjData *obj) {
     f32 scale = sinf(obj->rot.x * 0.017453292519943295) * 0.2f + 0.5;
 
-    HuVecCopyXYZ((Vec *)(D_8010D914_duelresult[obj->work[0]] + 0x24), scale, scale, scale);
+    HuVecCopyXYZ(&D_8010D914_duelresult[obj->work[0]]->scale, scale, scale, scale);
     obj->rot.x += 30.0f;
     if (obj->rot.x >= 360.0f) {
         obj->rot.x -= 360.0f;
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107BC0_duelresult);
+void func_80107AF4_duelresult(omObjData *obj);
+
+void func_80107BC0_duelresult(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        D_8010D914_duelresult[i] = func_800D8314_name_81(0x14000A, -1, 1.0f, 0.0f, NULL);
+        if (GwPlayer[i].star == 0) {
+            D_8010D91C_duelresult[i] = DataRead(0x130135);
+            D_8010D924_duelresult[i] = (s16)HmfAnimCreate(HmfModelData[D_8010D914_duelresult[i]->omObj1->model[0]].hmf, D_8010D91C_duelresult[i], 0, "sitagocoro_DEF");
+        } else {
+            D_8010D91C_duelresult[i] = DataRead(0x140034);
+            D_8010D924_duelresult[i] = (s16)HmfAnimCreate(HmfModelData[D_8010D914_duelresult[i]->omObj1->model[0]].hmf, D_8010D91C_duelresult[i], (s16)(GwPlayer[i].star - 1), "sitagocoro_DEF");
+        }
+        func_8001C448_main(D_8010D914_duelresult[i]->omObj1->model[0]);
+        HuVecCopy3F(&D_8010D914_duelresult[i]->coords, &GwPlayer[i].player_obj->coords);
+        D_8010D914_duelresult[i]->velocity.x = 280.0f;
+        HuVecCopyXYZ(&D_8010D914_duelresult[i]->scale, 0.5f, 0.5f, 0.5f);
+    }
+    if (GwPlayer[0].star > GwPlayer[1].star) {
+        D_8010D668_duelresult[0] = omAddObj(0x1000, 0, 0, -1, func_80107AF4_duelresult);
+        D_8010D668_duelresult[0]->work[0] = 0;
+    } else if (GwPlayer[1].star > GwPlayer[0].star) {
+        D_8010D668_duelresult[0] = omAddObj(0x1000, 0, 0, -1, func_80107AF4_duelresult);
+        D_8010D668_duelresult[0]->work[0] = 1;
+    }
+}
 
 void func_80107E7C_duelresult(void) {
     s32 i;
