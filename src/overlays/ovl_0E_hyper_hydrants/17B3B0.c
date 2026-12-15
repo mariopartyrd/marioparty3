@@ -1116,7 +1116,101 @@ void func_8010AB34_hyper_hydrants(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010AE08_hyper_hydrants);
+typedef struct HhUiWork {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ s8 unk3;
+    /* 0x04 */ s8 unk4;
+    /* 0x05 */ char unk05[3];
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ char unk0C[0xA8];
+} HhUiWork;
+extern s16 D_8010BF52_hyper_hydrants;
+extern s16 D_8010BF54_hyper_hydrants;
+extern s16 D_8010BF56_hyper_hydrants;
+extern s16 D_8010BF58_hyper_hydrants;
+extern s16 D_8010BF88_hyper_hydrants;
+extern s16 D_8010BF8A_hyper_hydrants[2];
+extern s16 D_8010BF8E_hyper_hydrants;
+extern s16 D_8010BF90_hyper_hydrants;
+extern u8 *D_8010BF94_hyper_hydrants[2];
+void func_8010B2FC_hyper_hydrants(void);
+void func_800E1370_minigame(omObjData *, s32, f32);
+
+void func_8010AE08_hyper_hydrants(omObjData *obj) {
+    HuSprite *spr[2];
+    HhUiWork *work;
+    u8 *src;
+    u8 *dst;
+    f32 x;
+    f32 y;
+    f32 dx;
+    f32 dy;
+    f32 dist;
+    f32 scale;
+    s32 i;
+
+    obj->func = (void (*)(omObjData *))func_8010B2FC_hyper_hydrants;
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    D_8010BF56_hyper_hydrants = func_8000B838_main(0x2F0009);
+    func_80055024_main(D_8010BF58_hyper_hydrants = HuSprGrpCreate(1, 0), 0, D_8010BF56_hyper_hydrants, 0);
+    HuSprPriSet(D_8010BF58_hyper_hydrants, 0, 0x10);
+    HuSprAttrReset(D_8010BF58_hyper_hydrants, 0, 0xFFFF);
+    HuSprAttrSet(D_8010BF58_hyper_hydrants, 0, 0x1000);
+    func_80054904_main(D_8010BF58_hyper_hydrants, 0, 160, 120);
+    for (i = 0; i < 2; i++) {
+        D_8010BF52_hyper_hydrants = func_8000B838_main(0x2F0000);
+        func_80055024_main(D_8010BF88_hyper_hydrants = HuSprGrpCreate(1, 0), 0, D_8010BF52_hyper_hydrants, 0);
+        HuSprAttrReset(D_8010BF88_hyper_hydrants, 0, 0xFFFF);
+        if (i == 0) {
+            HuSprAttrSet(D_8010BF88_hyper_hydrants, 0, 0x5000);
+            func_80054904_main(D_8010BF88_hyper_hydrants, 0, 80, 120);
+        } else {
+            HuSprAttrSet(D_8010BF88_hyper_hydrants, 0, 0x5001);
+            func_80054904_main(D_8010BF88_hyper_hydrants, 0, 240, 120);
+        }
+    }
+    obj->data = work = HuMemAllocTag(sizeof(HhUiWork), 0x7918);
+    memset(work, 0, sizeof(HhUiWork));
+    work->unk3 = 1;
+    work->unk4 = 0;
+    work->unk8 = 0.5f;
+    func_800E1370_minigame(obj, 2, 0.0f);
+    for (i = 0; i < 2; i++) {
+        D_8010BF54_hyper_hydrants = func_8000B838_main(0x2F0001);
+        func_80055024_main(D_8010BF8A_hyper_hydrants[i] = HuSprGrpCreate(1, 0), 0, D_8010BF54_hyper_hydrants, 0);
+        HuSprPriSet(D_8010BF58_hyper_hydrants, 0, 0x20);
+        HuSprAttrReset(D_8010BF8A_hyper_hydrants[i], 0, 0xFFFF);
+        if (i == 0) {
+            HuSprAttrSet(D_8010BF8A_hyper_hydrants[0], 0, 0x1000);
+            func_80054904_main(D_8010BF8A_hyper_hydrants[0], 0, 80, 120);
+        } else {
+            HuSprAttrSet(D_8010BF8A_hyper_hydrants[i], 0, 0x1001);
+            func_80054904_main(D_8010BF8A_hyper_hydrants[i], 0, 240, 120);
+        }
+        spr[i] = HuSprGet(D_8010BF8A_hyper_hydrants[i], 0);
+        D_8010BF94_hyper_hydrants[i] = spr[i]->unk_84->unk00->unk00;
+    }
+    D_8010BF8E_hyper_hydrants = spr[0]->unk_84->unk14;
+    D_8010BF90_hyper_hydrants = spr[0]->unk_84->unk16;
+    D_8010BF9C_hyper_hydrants = 35;
+    scale = 35.0f / 255.0f;
+    src = D_8010BF94_hyper_hydrants[0];
+    dst = D_8010BF94_hyper_hydrants[1];
+    for (y = 0.0f; y < D_8010BF90_hyper_hydrants; y += 1.0f) {
+        for (x = 0.0f; x < D_8010BF8E_hyper_hydrants; x += 1.0f, src++, dst++) {
+            dx = x - D_8010BFA0_hyper_hydrants;
+            dy = y - D_8010BFA4_hyper_hydrants;
+            dist = HuSqrtf(dx * dx + dy * dy);
+            if (dist > D_8010BF9C_hyper_hydrants) {
+                *src = *dst = 0xFF;
+            } else {
+                *src = *dst = dist / scale;
+            }
+        }
+    }
+    func_80055458_main(D_8010BF8A_hyper_hydrants[0], 0, 0xF0);
+    func_80055458_main(D_8010BF8A_hyper_hydrants[1], 0, 0xF0);
+}
 
 void func_8010B2FC_hyper_hydrants(void) {
     if (func_800E6E8C_minigame() == 0) {
@@ -1132,9 +1226,6 @@ void func_8010B2FC_hyper_hydrants(void) {
 }
 
 extern s8 D_8010BE6A_hyper_hydrants;
-extern s16 D_8010BF8E_hyper_hydrants;
-extern s16 D_8010BF90_hyper_hydrants;
-extern u8 *D_8010BF94_hyper_hydrants[2];
 
 void func_8010B38C_hyper_hydrants(void) {
     HhTankWork *work = D_8010BFE0_hyper_hydrants->data;
