@@ -331,7 +331,69 @@ void func_801076EC_ice_rink_risk(omObjData *obj) {
     obj->trans.z = D_80108574_ice_rink_risk.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107760_ice_rink_risk);
+typedef struct IceRinkCoinWork {
+    /* 0x00 */ char unk00[0x34];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ char unk38[4];
+    /* 0x3C */ f32 angle;
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char unk4C[4];
+    /* 0x50 */ u16 flags;
+    /* 0x52 */ u8 unk52;
+    /* 0x53 */ char unk53;
+    /* 0x54 */ u8 unk54;
+    /* 0x55 */ char unk55;
+    /* 0x56 */ u16 slot;
+    /* 0x58 */ char unk58[0x1C];
+    /* 0x74 */ f32 unk74;
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ s32 unk7C;
+    /* 0x80 */ char unk80[4];
+    /* 0x84 */ s32 unk84[9];
+} IceRinkCoinWork;
+extern Vec D_80108580_ice_rink_risk[];
+extern s32 D_80108684_ice_rink_risk;
+s16 func_8000B0D4_main(s32, s32);
+void func_800E149C_minigame(omObjData *, s32, s32);
+void func_800E3584_minigame(s16);
+void func_8010796C_ice_rink_risk(omObjData *);
+
+void func_80107760_ice_rink_risk(omObjData *obj) {
+    IceRinkCoinWork *work;
+    s32 i;
+
+    obj->data = HuMemAllocTag(0xAC, 0x7918);
+    memset(obj->data, 0, 0xAC);
+    work = obj->data;
+    obj->model[0] = func_8000B0A0_main(0x3A0000, 0x899);
+    obj->model[1] = func_8000B0D4_main(9, 0xADD);
+    obj->model[2] = func_8000B108_main(0x3A0002, 0xADD);
+    func_800E3584_minigame(obj->model[1]);
+    obj->func = func_8010796C_ice_rink_risk;
+    work->unk44 = 0.3f;
+    work->unk48 = 60.0f;
+    work->unk34 = 50.0f;
+    work->angle = (rand8() & 0xFF) * (360.0f / 255.0f);
+    work->unk78 = 0;
+    work->unk52 = 7;
+    work->unk7C = 0;
+    work->flags = 0;
+    work->unk40 = 11.0f;
+    work->unk74 = 0.5f;
+    work->slot = D_80108684_ice_rink_risk;
+    work->unk54 = 1;
+    for (i = 0; i < 9; i++) {
+        work->unk84[i] = 0;
+    }
+    func_800E149C_minigame(obj, 0, 2);
+    obj->trans.x = (rand8() & 0xFF) >> 2;
+    obj->trans.y = D_80108580_ice_rink_risk[D_80108684_ice_rink_risk].y;
+    obj->trans.z = (rand8() & 0xFF) >> 2;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.2f;
+    D_80108684_ice_rink_risk++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_8010796C_ice_rink_risk);
 
