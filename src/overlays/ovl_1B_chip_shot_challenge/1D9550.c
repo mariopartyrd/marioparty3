@@ -49,6 +49,7 @@ typedef struct Vec4f {
     f32 z;
     f32 w;
 } Vec4f;
+f32 func_80109DE0_chip_shot_challenge(omObjData *, Vec4f *);
 typedef struct ChipShotWork4C {
     /* 0x00 */ char unk00[0x48];
     /* 0x48 */ f32 unk48;
@@ -79,6 +80,11 @@ s16 func_8000B0D4_main(s32, s32);
 void func_800E3584_minigame(s16);
 void func_800E149C_minigame(omObjData *, s32, s32);
 void func_801094D8_chip_shot_challenge(omObjData *);
+
+extern const Vec D_8010AA2C_chip_shot_challenge;
+f32 func_8010A04C_chip_shot_challenge(Vec4f *, Vec *);
+void func_8010A3DC_chip_shot_challenge(omObjData *, Vec *);
+void func_80109EF0_chip_shot_challenge(omObjData *, f32, f32, f32, f32, Vec *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801059A0_chip_shot_challenge);
 
@@ -273,7 +279,23 @@ void func_80109AD0_chip_shot_challenge(omObjData *obj, f32 x, f32 y, f32 z) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80109B24_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80109DE0_chip_shot_challenge);
+f32 func_80109DE0_chip_shot_challenge(omObjData *obj, Vec4f *pos) {
+    ChipShotBallWork *work = obj->data;
+    Vec up = D_8010AA2C_chip_shot_challenge;
+    f32 y = pos->y;
+    f32 ground = func_8010A04C_chip_shot_challenge(pos, &up);
+    f32 height = ground;
+
+    if (ground < y - work->unk34 || y + work->unk34 <= ground) {
+        if (work->unk38 == 1000.0f) {
+            work->unk38 = 0.0f;
+        }
+        height = y;
+    }
+    func_8010A3DC_chip_shot_challenge(obj, &up);
+    func_80109EF0_chip_shot_challenge(obj, pos->x, height, pos->z, ground, &up);
+    return height;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", D_8010AA2C_chip_shot_challenge);
 
