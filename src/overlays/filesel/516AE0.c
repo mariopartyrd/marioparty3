@@ -188,4 +188,8 @@ extern FileselColorPair D_801129A4_filesel[];
 
 extern s32 D_80112E90_filesel;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516AE0", func_801059A0_filesel);
+extern OvlEntrypoint D_801127A0_filesel;
+
+void func_801059A0_filesel(void) {
+    ovlEventCall(&D_801127A0_filesel, omovlevtno);
+}
