@@ -229,4 +229,8 @@ extern OptionOrbit D_80114794_option[];
 void func_8010FA7C_option(omObjData *obj);
 void func_80113274_option(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
+extern OvlEntrypoint D_801134B0_option;
+
+void func_801059A0_option(void) {
+    ovlEventCall(&D_801134B0_option, omovlevtno);
+}
