@@ -980,7 +980,58 @@ void func_8010B658_hyper_hydrants(omObjData *obj) {
     obj->func = func_8010B8B0_hyper_hydrants;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010B8B0_hyper_hydrants);
+void func_8000BD50_main(u16, s16);
+
+void func_8010B8B0_hyper_hydrants(omObjData *obj) {
+    s32 state = func_800E6E8C_minigame();
+    s32 i;
+    s32 j;
+
+    switch (state) {
+        case 2:
+        case 3:
+            if ((s8)D_8010BE24_hyper_hydrants < 10) {
+                func_8000BB54_main(D_8010C01A_hyper_hydrants[0][0]);
+                func_8000BD50_main(D_8010C01A_hyper_hydrants[0][0], (s8)((s8)D_8010BE24_hyper_hydrants % 10));
+                func_8000BBD4_main(D_8010C01A_hyper_hydrants[0][0], D_8010BE14_hyper_hydrants[0][0].x, D_8010BE14_hyper_hydrants[0][0].y);
+                func_8000BB94_main(D_8010C01A_hyper_hydrants[0][1]);
+            } else {
+                func_8000BB54_main(D_8010C01A_hyper_hydrants[0][0]);
+                func_8000BD50_main(D_8010C01A_hyper_hydrants[0][0], (s8)((s8)D_8010BE24_hyper_hydrants / 10));
+                func_8000BBD4_main(D_8010C01A_hyper_hydrants[0][0], D_8010BE14_hyper_hydrants[0][0].x, D_8010BE14_hyper_hydrants[0][0].y);
+                func_8000BB54_main(D_8010C01A_hyper_hydrants[0][1]);
+                func_8000BD50_main(D_8010C01A_hyper_hydrants[0][1], (s8)((s8)D_8010BE24_hyper_hydrants % 10));
+                func_8000BBD4_main(D_8010C01A_hyper_hydrants[0][1], D_8010BE14_hyper_hydrants[0][1].x, D_8010BE14_hyper_hydrants[0][1].y);
+            }
+            if ((s8)D_8010BE25_hyper_hydrants < 10) {
+                func_8000BB54_main(D_8010C01A_hyper_hydrants[1][0]);
+                func_8000BD50_main(D_8010C01A_hyper_hydrants[1][0], (s8)((s8)D_8010BE25_hyper_hydrants % 10));
+                func_8000BBD4_main(D_8010C01A_hyper_hydrants[1][0], D_8010BE14_hyper_hydrants[1][0].x, D_8010BE14_hyper_hydrants[1][0].y);
+                func_8000BB94_main(D_8010C01A_hyper_hydrants[1][1]);
+            } else {
+                func_8000BB54_main(D_8010C01A_hyper_hydrants[1][0]);
+                func_8000BD50_main(D_8010C01A_hyper_hydrants[1][0], (s8)((s8)D_8010BE25_hyper_hydrants / 10));
+                func_8000BBD4_main(D_8010C01A_hyper_hydrants[1][0], D_8010BE14_hyper_hydrants[1][0].x, D_8010BE14_hyper_hydrants[1][0].y);
+                func_8000BB54_main(D_8010C01A_hyper_hydrants[1][1]);
+                func_8000BD50_main(D_8010C01A_hyper_hydrants[1][1], (s8)((s8)D_8010BE25_hyper_hydrants % 10));
+                func_8000BBD4_main(D_8010C01A_hyper_hydrants[1][1], D_8010BE14_hyper_hydrants[1][1].x, D_8010BE14_hyper_hydrants[1][1].y);
+            }
+            for (i = 0; i < 2; i++) {
+                func_8000BB54_main(D_8010C012_hyper_hydrants[i]);
+                func_8000BB54_main(D_8010C016_hyper_hydrants[i]);
+            }
+            break;
+        default:
+            for (i = 0; i < 2; i++) {
+                func_8000BB94_main(D_8010C012_hyper_hydrants[i]);
+                func_8000BB94_main(D_8010C016_hyper_hydrants[i]);
+                for (j = 0; j < 2; j++) {
+                    func_8000BB94_main(D_8010C01A_hyper_hydrants[i][j]);
+                }
+            }
+            break;
+    }
+}
 
 s16 func_8010BC80_hyper_hydrants(s16 fx, s16 right, s8 positional, s16 player) {
     s16 id;
