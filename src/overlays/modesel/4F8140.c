@@ -169,7 +169,7 @@ extern Process *D_80110BDC_modesel;
 
 extern omObjData *D_80110C38_modesel;
 
-void func_8010AC3C_modesel(omObjData *);
+void func_8010AC3C_modesel();
 void func_8010ACA8_modesel(omObjData *);
 
 void func_801074F0_modesel(s32);
@@ -196,7 +196,7 @@ extern Vec D_80110CB0_modesel;
 extern s32 D_80110CD4_modesel;
 
 void func_8010ADC8_modesel(omObjData *);
-extern Vec D_80110CD8_modesel;
+extern Vec D_80110CD8_modesel[2];
 extern Vec D_80110CE4_modesel;
 
 typedef struct ModeselModelSlot {
@@ -1045,12 +1045,35 @@ void func_8010AD74_modesel(omObjData *obj) {
     obj->work[0] = frame;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010ADC8_modesel);
+void func_8010ADC8_modesel(omObjData *obj) {
+    s32 frame = obj->work[0];
+    Vec pos;
+    f32 t;
+    f32 ty;
+
+    t = frame * (1.0f / 255.0f);
+    if (t < 1.0) {
+        ty = t;
+    } else {
+        ty = 1.0f;
+    }
+    pos.x = (D_80110CD8_modesel[1].x - D_80110CD8_modesel[0].x) * t + D_80110CD8_modesel[0].x;
+    pos.y = (D_80110CD8_modesel[1].y - D_80110CD8_modesel[0].y) * ty + (1.0f - (ty - 0.5f) * 4.0f * (ty - 0.5f)) * 80.0f + D_80110CD8_modesel[0].y;
+    pos.z = (D_80110CD8_modesel[1].z - D_80110CD8_modesel[0].z) * t + D_80110CD8_modesel[0].z;
+    func_8010653C_modesel(10, pos.x, pos.y, pos.z);
+    func_8010AC3C_modesel();
+    frame += 12;
+    if (frame >= 256) {
+        obj->func = func_8010AD74_modesel;
+        frame = 0;
+    }
+    obj->work[0] = frame;
+}
 
 omObjData *func_8010AF18_modesel(void) {
     omObjData *obj = omAddObj(6, 0, 0, -1, func_8010ADC8_modesel);
 
-    func_80106618_modesel(10, &D_80110CD8_modesel.x, &D_80110CD8_modesel.y, &D_80110CD8_modesel.z);
+    func_80106618_modesel(10, &D_80110CD8_modesel[0].x, &D_80110CD8_modesel[0].y, &D_80110CD8_modesel[0].z);
     HuVecCopyXYZ(&D_80110CE4_modesel, 0.0f, 200.0f, 300.0f);
     obj->work[0] = 0;
     return obj;
