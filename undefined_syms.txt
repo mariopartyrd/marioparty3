@@ -42,3 +42,5 @@ D_80109302_mgresultduel = 0x80109302;
 D_8010ADD2_mgresultboard = 0x8010ADD2;
 D_80109A72_mgresultdealer = 0x80109A72;
 D_80108F32_mgresultduel = 0x80108F32;
+D_8010A055_picture_imperfect = 0x8010A055;
+D_8010A056_picture_imperfect = 0x8010A056;
