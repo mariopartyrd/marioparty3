@@ -779,7 +779,108 @@ void func_8010E494_mgmode(s16 mode) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_8010E6F0_mgmode);
+void func_8002FD8C_main(s16, u8, char *, s32, s32);
+extern s16 D_8011B78E_mgmode[][4];
+typedef struct MgModeBone {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[0x20];
+    /* 0x38 */ f32 unk38;
+} MgModeBone;
+
+void func_8010E6F0_mgmode(s16 arg0) {
+    Vec pos[4];
+    Vec d[4];
+    s16 grp[4];
+    f32 rot[4];
+    s16 n;
+    s16 i;
+    s16 t;
+    s16 g;
+    s16 k;
+    s16 model;
+    f32 f;
+    s16 *eff;
+    s16 *mdl;
+    s16 *fx;
+    f32 ang;
+    MgModeBone *bone;
+
+    ang = 0.0f;
+    n = (arg0 != 4) ? 4 : 2;
+    for (i = 0; i < n; i++) {
+        grp[i] = D_800D1720_main[0x800 + i];
+    }
+    g = k = 0;
+    for (g = k = 0; g < n || k < n; g++) {
+        for (i = 0; i < n; i++) {
+            if (g == grp[i]) {
+                pos[i].x = k * 80 - 122;
+                pos[i].y = 26.0f;
+                pos[i].z = -312.0f;
+                grp[i] = -1;
+                k++;
+            }
+        }
+    }
+    for (i = 0; i < n; i++) {
+        d[i].x = 400.0f - pos[i].x;
+        d[i].z = 900.0f - pos[i].z;
+        mdl = D_8011B8B6_mgmode;
+        fx = D_8011B8E8_mgmode;
+        func_8001C258_main(mdl[i], 4, 0);
+        func_8001F304_main(mdl[i], D_8011B796_mgmode[i]);
+        func_8001C814_main(mdl[i], 2, 2);
+        func_8001C258_main(fx[i], 4, 0);
+        rot[i] = atan2df(d[i].x, d[i].z) + 180.0f;
+        Hu3DModelRotSet(mdl[i], 0.0f, rot[i], 0.0f);
+    }
+    model = D_8011B8B0_mgmode;
+    func_8002FD8C_main(model, HmfModelData[model].unk02, "c100_1-atama", 0x4C, 0x46);
+    bone = (MgModeBone *)func_8001D33C_main(model, "c100_1-atama");
+    eff = D_8011B8E8_mgmode;
+    for (t = 0; t < 31; t++) {
+        f = 1.0f - sindf(t * 3.0f);
+        for (i = 0; i < n; i++) {
+            Hu3DModelPosSet(D_8011B8B6_mgmode[i], pos[i].x + f * d[i].x, pos[i].y, pos[i].z + f * d[i].x);
+            func_80118624_mgmode(eff[i], D_8011B8B6_mgmode[i]);
+            if (t < 25 && (s16)(t % 5) == 0) {
+                func_8004AC5C_main(GwPlayer[i].chr + 0x29, i);
+            }
+        }
+        if (t < 10) {
+            ang = (atan2df(HmfModelData[D_8011B8B6_mgmode[0]].pos.x - HmfModelData[D_8011B8B6_mgmode[-3]].pos.x,
+                           HmfModelData[D_8011B8B6_mgmode[0]].pos.z - HmfModelData[D_8011B8B6_mgmode[-3]].pos.z) -
+                   HmfModelData[D_8011B8B6_mgmode[-3]].rot.y) *
+                  (t / 10.0f);
+        } else if (t < 20) {
+            ang = atan2df(HmfModelData[D_8011B8B6_mgmode[0]].pos.x - HmfModelData[D_8011B8B6_mgmode[-3]].pos.x,
+                          HmfModelData[D_8011B8B6_mgmode[0]].pos.z - HmfModelData[D_8011B8B6_mgmode[-3]].pos.z) -
+                  HmfModelData[D_8011B8B6_mgmode[-3]].rot.y;
+        } else {
+            ang -= 5.0f;
+        }
+        bone->unk38 = ang;
+        bone->unk14 = ang;
+        HuPrcVSleep();
+    }
+    for (i = 0; i < n; i++) {
+        func_8001C624_main(D_8011B8B6_mgmode[i], D_8011B78E_mgmode[0][i], 0, 8, 2);
+    }
+    for (t = 0; t < 9; t++) {
+        f = 1.0f - t / 8.0f;
+        for (i = 0; i < n; i++) {
+            Hu3DModelRotSet(D_8011B8B6_mgmode[i], 0.0f, f * rot[i], 0.0f);
+        }
+        ang -= 5.0f;
+        if (ang < 0.0f) {
+            ang = 0.0f;
+        }
+        bone->unk38 = ang;
+        bone->unk14 = ang;
+        HuPrcVSleep();
+    }
+}
 
 void func_8010EE84_mgmode(s16 arg0) {
     Vec pos[4];
