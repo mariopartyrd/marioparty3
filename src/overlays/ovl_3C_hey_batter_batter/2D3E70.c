@@ -184,7 +184,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_801098DC_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80109A78_hey_batter_batter);
+void func_8000BC48_main(u16, u16);
+
+s16 func_80109A78_hey_batter_batter(s32 file, u16 attr, u16 prio, s16 x, s16 y) {
+    s16 id = InitEspriteSlot(func_8000B838_main(file), 0, 0);
+
+    func_8000BC48_main(id, attr);
+    func_8000BCC8_main(id, prio);
+    func_8000BBD4_main(id, x, y);
+    return id;
+}
 
 s16 func_80109B24_hey_batter_batter(s32 file) {
     s32 ret = func_8000B13C_main(file);
