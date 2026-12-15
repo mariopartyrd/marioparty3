@@ -271,7 +271,13 @@ void func_80106078_pipe_cleaners(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801060D4_pipe_cleaners);
+void func_801060D4_pipe_cleaners(s32 i) {
+    s32 *state = &D_8010A928_pipe_cleaners[i];
+
+    if (*state == 0) {
+        *state = 1;
+    }
+}
 
 void func_801060FC_pipe_cleaners(omObjData *obj) {
     s32 *state = &D_8010A928_pipe_cleaners[obj->work[0]];
