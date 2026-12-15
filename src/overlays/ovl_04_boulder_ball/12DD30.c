@@ -56,6 +56,16 @@ typedef struct BbRankView {
 extern s32 D_80109700_boulder_ball[];
 u16 func_800E6E9C_minigame(void);
 
+typedef struct BbHitWork {
+    /* 0x00 */ char pad0[0x59];
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char pad5A[0x64];
+    /* 0xBE */ u16 hitTimer;
+} BbHitWork;
+extern u16 D_800EC288_minigame;
+void func_800E561C_minigame(omObjData *, u8);
+void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801059A0_boulder_ball);
 
 void func_80105E74_boulder_ball(void) {
@@ -123,7 +133,30 @@ void func_80106C8C_boulder_ball(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80106DAC_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_8010707C_boulder_ball);
+s32 func_8010707C_boulder_ball(omObjData *obj) {
+    BbHitWork *work = obj->data;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    if ((u8)func_800E6E8C_minigame(obj) == 2) {
+        if (work->hitTimer != 0) {
+            D_800EC288_minigame++;
+        } else {
+            x = obj->trans.x;
+            y = obj->trans.y;
+            z = obj->trans.z;
+            func_8004AC98_main(GwPlayer[work->player].chr + 0x287, work->player);
+            func_8004AC98_main(0x320, work->player);
+            func_800E561C_minigame(obj, 1);
+            func_800E5690_minigame(obj, 0);
+            func_800E4C88_minigame(obj, 7, x, y, z, 0, 0);
+            work->hitTimer = 105;
+            omVibrate(work->player, 20, 0, 20);
+        }
+    }
+    return 1;
+}
 
 s32 func_80107194_boulder_ball(omObjData *obj) {
     BbInput *work = obj->data;
