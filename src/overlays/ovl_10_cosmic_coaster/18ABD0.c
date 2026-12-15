@@ -310,7 +310,41 @@ void func_8010A434_cosmic_coaster(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010A528_cosmic_coaster);
+extern s16 D_8010C39E_cosmic_coaster;
+extern s16 D_8010C3AC_cosmic_coaster;
+void func_8010A744_cosmic_coaster(omObjData *obj);
+
+void func_8010A528_cosmic_coaster(omObjData *obj) {
+    CcDepth *depth = D_8010C3B0_cosmic_coaster[obj->work[2]]->data;
+    s16 slot;
+
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, depth->z - obj->trans.z);
+    obj->motion = NULL;
+    if (obj->unk10 == 1) {
+        func_8010B5C4_cosmic_coaster((s32)obj);
+        func_8001ACDC_main(obj->model[0]);
+        slot = obj->work[0];
+        obj->model[0] = D_8010C3C4_cosmic_coaster->model[slot] = Hu3DModelLink(obj->trans.x > 0.0f ? D_8010C39E_cosmic_coaster : D_8010C3AC_cosmic_coaster);
+        if (obj->work[2] == 0) {
+            func_8001C8A8_main(obj->model[0], 1);
+        } else {
+            func_8001C8A8_main(obj->model[0], 2);
+        }
+        obj->work[1] = 2;
+        obj->func = func_8010A744_cosmic_coaster;
+        func_8001FB34_main(obj->model[0], 1);
+        func_8001FBBC_main(obj->model[0], 0, 0, 0);
+        func_8001FBFC_main(obj->model[0], 0.0f, -127.0f, 0.0f);
+        func_8001C258_main(obj->model[0], 4, 0);
+        Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, depth->z - obj->trans.z);
+        return;
+    }
+    if (depth->z - obj->trans.z >= 3300.0f) {
+        func_8001ACDC_main(obj->model[0]);
+        D_8010C3C4_cosmic_coaster->model[obj->work[0]] = -1;
+        omDelObj(obj);
+    }
+}
 
 void func_8010A744_cosmic_coaster(omObjData *obj) {
     u32 *work = obj->work;
