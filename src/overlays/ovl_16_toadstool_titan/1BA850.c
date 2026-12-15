@@ -407,11 +407,49 @@ void func_80106984_toadstool_titan(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EF10_toadstool_titan);
+typedef struct TitanBoardWork {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ s8 unk3;
+    /* 0x04 */ s8 unk4;
+    /* 0x05 */ char unk05[0xAF];
+} TitanBoardWork;
+extern u8 D_8010EDA0_toadstool_titan;
+extern u8 D_8010F650_toadstool_titan[];
+void func_800E13CC_minigame(omObjData *, f32, f32, f32, f32, f32, f32);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EF34_toadstool_titan);
+void func_801069DC_toadstool_titan(omObjData *obj) {
+    f32 posX[9] = { 0.0f, 110.0f, 250.0f, 250.0f, 110.0f, -110.0f, -250.0f, -250.0f, -110.0f };
+    f32 posZ[9] = { 0.0f, -230.0f, -110.0f, 110.0f, 240.0f, 240.0f, 110.0f, -110.0f, -230.0f };
+    TitanBoardWork *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_801069DC_toadstool_titan);
+    if (D_8010EDA0_toadstool_titan == 0) {
+        obj->model[0] = func_8000B108_main(0x370000, 0xBD);
+    } else {
+        obj->model[0] = Hu3DModelLink(D_8010F5D0_toadstool_titan[0]->model[0]);
+    }
+    omSetTra(obj, posX[D_8010EDA0_toadstool_titan] * 1.11, 375.0f, posZ[D_8010EDA0_toadstool_titan] * 1.11 + 20.0);
+    omSetSca(obj, 0.6666667f, 0.6666667f, 0.6666667f);
+    if (D_8010EDA0_toadstool_titan == 0) {
+        obj->model[1] = func_8000B108_main(0x370001, 0xBD);
+    } else {
+        obj->model[1] = Hu3DModelLink(D_8010F5D0_toadstool_titan[0]->model[1]);
+    }
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], 0.6666667f, 0.6666667f, 0.6666667f);
+    work = obj->data = HuMemAllocTag(sizeof(TitanBoardWork), 0x7918);
+    memset(work, 0, sizeof(TitanBoardWork));
+    work->unk3 = 1;
+    func_800E13CC_minigame(obj, 50.0f, 100.0f, -60.0f, -60.0f, 60.0f,
+                           (D_8010EDA0_toadstool_titan == 4 || D_8010EDA0_toadstool_titan == 5) ? 120.0f : 60.0f);
+    func_800E1304_minigame(obj, 1.0f);
+    func_800E1310_minigame(obj, 6.0f);
+    work->unk4 = D_8010EDA0_toadstool_titan + 1;
+    D_8010F650_toadstool_titan[D_8010EDA0_toadstool_titan] = 0;
+    D_8010EDA0_toadstool_titan++;
+    obj->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_80106C98_toadstool_titan);
 
