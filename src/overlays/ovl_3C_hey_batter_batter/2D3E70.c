@@ -60,7 +60,32 @@ void func_80105A4C_hey_batter_batter(void) {
     HmfLightColorSet(2, 0xFFU, 0xFFU, 0xFFU);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80105AB8_hey_batter_batter);
+typedef struct HeyBatterCam {
+    /* 0x00 */ f32 zoom;
+    /* 0x04 */ Vec rot;
+    /* 0x10 */ Vec center;
+} HeyBatterCam;
+extern HeyBatterCam D_80109EB4_hey_batter_batter;
+
+void func_80105AB8_hey_batter_batter(void) {
+    s16 camIndex;
+
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    func_8000B5F0_main(1);
+    camIndex = func_8000B638_main();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(camIndex, 45.0f, 80.0f, 8000.0f);
+    D_80109EB4_hey_batter_batter.zoom = CZoom = 1065.0f;
+    CRot.x = -15.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    D_80109EB4_hey_batter_batter.rot = CRot;
+    Center.x = 0.0f;
+    Center.y = 175.0f;
+    Center.z = -200.0f;
+    D_80109EB4_hey_batter_batter.center = Center;
+}
 
 extern u16 D_80109ED0_hey_batter_batter;
 
