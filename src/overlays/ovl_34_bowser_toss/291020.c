@@ -23,9 +23,12 @@ extern BowserTossUnk *D_8010FBA0_bowser_toss;
 f32 func_8010D6E0_bowser_toss(f32, f32, f32);
 
 typedef struct BowserTossEntry {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ s16 index;
+    /* 0x02 */ char unk02[0xA];
     /* 0x0C */ s16 unk0C;
-    /* 0x0E */ char unk0E[0x4E];
+    /* 0x0E */ char unk0E[0xA];
+    /* 0x18 */ s16 player;
+    /* 0x1A */ char unk1A[0x42];
 } BowserTossEntry;
 extern BowserTossEntry *D_8010FB74_bowser_toss;
 
@@ -185,7 +188,56 @@ void func_801064C0_bowser_toss(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80106568_bowser_toss);
+extern s32 D_8010F1B0_bowser_toss[4];
+extern Vec D_8010F198_bowser_toss[];
+extern u16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+void func_800E18D8_minigame(void);
+void func_800E19F0_minigame(s8);
+void func_801067B0_bowser_toss(omObjData *);
+void func_8010D960_bowser_toss(omObjData *arg0, u32 color);
+
+void func_80106568_bowser_toss(void) {
+    s32 chosen[2];
+    BowserTossEntry *entry;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 used;
+    s32 min;
+
+    chosen[0] = -1;
+    chosen[1] = -1;
+    entry = D_8010FB74_bowser_toss = HuMemAllocTag(0xB8, 0x7918);
+    memset(entry, 0, 0xB8);
+    for (i = 0; i < 2; i++) {
+        for (j = 0, min = 99; j < 4; j++) {
+            used = 0;
+            for (k = 0; k < i; k++) {
+                if (chosen[k] == D_8010F1B0_bowser_toss[j]) {
+                    used = 1;
+                }
+            }
+            if (used == 0 && GwPlayer[D_8010F1B0_bowser_toss[j]].group < min) {
+                min = GwPlayer[D_8010F1B0_bowser_toss[j]].group;
+                D_8010FB74_bowser_toss[i].player = D_8010F1B0_bowser_toss[j];
+            }
+        }
+        chosen[i] = D_8010FB74_bowser_toss[i].player;
+    }
+    func_800E19F0_minigame(1);
+    func_800E18D8_minigame();
+    for (i = 0; i < 2; i++, entry++) {
+        entry->index = i;
+        D_800EC598_minigame[D_800EC280_minigame] = omAddObj(i + 16, 11, 60, -1, func_801067B0_bowser_toss);
+        D_800EC598_minigame[D_800EC280_minigame]->trans.x = D_8010F198_bowser_toss[i].x;
+        D_800EC598_minigame[D_800EC280_minigame]->trans.y = D_8010F198_bowser_toss[i].y;
+        D_800EC598_minigame[D_800EC280_minigame]->trans.z = D_8010F198_bowser_toss[i].z;
+        D_800EC598_minigame[D_800EC280_minigame]->rot.y = 90.0f;
+        func_8010D960_bowser_toss(D_800EC598_minigame[D_800EC280_minigame], (u32)entry);
+        D_800EC280_minigame++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801067B0_bowser_toss);
 
