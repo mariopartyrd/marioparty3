@@ -61,7 +61,8 @@ void func_801103A8_mstory1(void);
 
 typedef struct MStory1BSoundSlot {
     /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[8];
+    /* 0x04 */ void (*func)(omObjData *);
+    /* 0x08 */ s32 unk08;
     /* 0x0C */ s32 active;
     /* 0x10 */ s32 seNo;
     /* 0x14 */ s32 handle;
@@ -119,6 +120,17 @@ extern Vec D_80115B14_mstory1;
 extern Vec D_801150E4_mstory1;
 void func_8010E80C_mstory1(void);
 
+extern s32 D_80115120_mstory1[];
+extern s32 D_80115140_mstory1[];
+extern s32 D_80115160_mstory1[];
+extern s32 D_80115180_mstory1[];
+extern s16 D_80115B54_mstory1[];
+extern Vec D_80115AF0_mstory1;
+extern Vec D_801150C0_mstory1;
+extern s32 D_800A178C_main[][6];
+extern void (*D_80115A34_mstory1)(void);
+void func_8010CEF0_mstory1(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010BDC0_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C0C4_mstory1);
@@ -148,7 +160,59 @@ void func_8010C99C_mstory1(void) {
 void func_8010CAD8_mstory1(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010CAE0_mstory1);
+void func_8010CAE0_mstory1(void) {
+    omObjData *obj;
+    s16 chr;
+
+    obj = omAddObj(0x14, 6, 16, -1, NULL);
+    D_80115A30_mstory1[0].obj = obj;
+    D_80115A30_mstory1[0].unk08 = 0;
+    D_80115A30_mstory1[0].active = 0;
+    chr = GwStory.unk1;
+    obj->model[1] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][2], 0x2A9);
+    obj->model[2] = Hu3DModelLink(D_80115B50_mstory1);
+    if (GwStory.unk1 == 5) {
+        Hu3DModelScaleSet(obj->model[2], 1.5f, 1.0f, 1.5f);
+    }
+    obj->model[3] = func_8000B108_main(0x1D000A, 0x2B9);
+    func_8001C258_main(obj->model[3], 4, 4);
+    obj->model[4] = func_8000B108_main(0x83, 0x2B9);
+    func_8001C258_main(obj->model[4], 4, 4);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 0x9C));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x2F));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 1));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x21));
+    func_8000B460_main(obj, 5, D_80115120_mstory1[chr]);
+    func_8000B460_main(obj, 6, D_80115140_mstory1[chr]);
+    func_8000B460_main(obj, 7, D_80115160_mstory1[chr]);
+    func_8000B460_main(obj, 8, func_80017BB8_main(chr, 0x33));
+    func_8000B460_main(obj, 9, D_80115180_mstory1[chr]);
+    func_8000B460_main(obj, 10, func_80017BB8_main(chr, 0x9B));
+    D_80115B54_mstory1[0] = func_80017790_main(obj->model[1], 2, chr, func_80017BB8_main(chr, 0xA4));
+    D_80115B54_mstory1[1] = ((s16(*)(s32))func_80017AD8_main)(func_80017BB8_main(chr, 0xAA));
+    D_80115B54_mstory1[2] = ((s16(*)(s32))func_80017AD8_main)(func_80017BB8_main(chr, 0xA5));
+    D_80115B54_mstory1[3] = ((s16(*)(s32))func_80017AD8_main)(func_80017BB8_main(chr, 0xA9));
+    func_8001C514_main(obj->model[1]);
+    func_80017954_main(obj->model[1], 2, GwStory.unk1, D_80115B54_mstory1[0]);
+    func_8001C5B4_main(obj->model[1], obj->motion[0]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 120.0f, 0.0f);
+    D_80115AF0_mstory1 = D_801150C0_mstory1;
+    Hu3DModelPosSet(obj->model[1], D_80115AF0_mstory1.x, D_80115AF0_mstory1.y, D_80115AF0_mstory1.z);
+    Hu3DModelPosSet(obj->model[2], D_80115AF0_mstory1.x, -5.0f, D_80115AF0_mstory1.z);
+    Hu3DModelPosSet(obj->model[4], D_80115AF0_mstory1.x, D_80115AF0_mstory1.y, D_80115AF0_mstory1.z);
+    omPrcSetDestructor(NULL, func_8010CEF0_mstory1);
+    D_80115A34_mstory1 = func_8010CAD8_mstory1;
+    while (TRUE) {
+        ((void (*)(omObjData *))D_80115A34_mstory1)(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010CEF0_mstory1(void) {
 }
