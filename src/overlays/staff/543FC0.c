@@ -491,7 +491,111 @@ void func_80109264_staff(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_801095E4_staff);
+extern s32 D_80110618_staff[];
+extern s32 D_80110648_staff[];
+SplinePath *func_801085F0_staff(void *, s32);
+
+void func_801095E4_staff(void) {
+    f32 t;
+    s16 *state = HuPrcCurrentGet()->user_data;
+    s16 cur;
+    s16 model;
+    SplinePath *path;
+    SplinePath *path2;
+    Vec pos;
+    f32 angle;
+    f32 speed;
+    f32 target;
+    f32 rotSpeed;
+    f32 rot;
+    s32 done;
+
+    model = func_8000B108_main(0xA015F, 0x2A9);
+    func_8001C814_main(model, -1, 2);
+    path = func_801085F0_staff(D_80110618_staff, 0);
+    path2 = func_801085F0_staff(D_80110648_staff, 0);
+    func_801088F4_staff(path, 0.0f, &pos);
+    Hu3DModelPosSet(model, pos.x, pos.y, pos.z);
+    cur = 0;
+    angle = 0.0f;
+    speed = angle;
+    target = angle;
+    rotSpeed = target;
+    rot = target;
+    while (cur >= 0) {
+        if (cur != *state) {
+            switch (*state) {
+                case 0:
+                    break;
+                case -1:
+                    cur = -1;
+                    continue;
+                case 1:
+                    if (path != NULL) {
+                        angle = 180.0f;
+                        speed = 0.75f;
+                        target = 8.0f;
+                        rot = 0.0f;
+                        rotSpeed = 0.033333335f;
+                    }
+                    break;
+                case 2:
+                    if (path == NULL && path2 != NULL) {
+                        path = path2;
+                        angle = 180.0f;
+                        speed = 2.0f;
+                        target = 0.0f;
+                        rot = 8.0f;
+                        rotSpeed = -0.08888889f;
+                        path2 = NULL;
+                    }
+                    break;
+            }
+            cur = *state;
+        }
+        if (speed != 0.0f) {
+            angle += speed;
+            done = 0;
+            if (angle >= 360.0f) {
+                angle = 0.0f;
+                speed = angle;
+                done = 1;
+            }
+            t = cosdf(angle);
+            t += 1.0f;
+            func_801088F4_staff(path, t * 0.5f, &pos);
+            Hu3DModelPosSet(model, pos.x, pos.y, pos.z);
+            if (done) {
+                func_8010919C_staff((UnkBufferHeader *)path);
+                path = NULL;
+                *state = 0;
+            }
+        }
+        if (rotSpeed != 0.0f) {
+            rot += rotSpeed;
+            done = 0;
+            if (rotSpeed < 0.0f) {
+                if (rot <= target) {
+                    done = 1;
+                }
+            } else if (rot >= target) {
+                done++;
+            }
+            if (done) {
+                rotSpeed = 0.0f;
+                rot = target;
+            }
+            Hu3DModelRotSet(model, 0.0f, rot, 0.0f);
+        }
+        HuPrcVSleep();
+    }
+    func_8001ACDC_main(model);
+    *state = 0;
+    omDelPrcObj(NULL);
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010992C_staff);
 
