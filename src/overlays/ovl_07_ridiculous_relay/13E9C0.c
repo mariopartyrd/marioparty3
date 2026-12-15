@@ -85,10 +85,6 @@ void func_801059A0_ridiculous_relay(void) {
     func_800E5EA0_minigame(&D_80110CB0_ridiculous_relay);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_80105D40_ridiculous_relay);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_80110E60_ridiculous_relay);
-
 typedef struct RelayTeamEntry {
     /* 0x00 */ s8 player;
     /* 0x01 */ char unk01;
@@ -98,6 +94,63 @@ typedef struct RelayTeamEntry {
     /* 0x05 */ char unk05[3];
     /* 0x08 */ s32 unk08;
 } RelayTeamEntry;
+extern RelayTeamEntry *D_80111970_ridiculous_relay[4];
+extern s8 D_801119C0_ridiculous_relay;
+extern s32 D_801119C8_ridiculous_relay;
+extern u16 D_801119CC_ridiculous_relay;
+extern s32 D_801119D4_ridiculous_relay;
+extern s16 D_801119D8_ridiculous_relay;
+extern u8 D_801119DA_ridiculous_relay;
+extern s32 D_80111A30_ridiculous_relay[3];
+extern RelayTeamEntry D_80111940_ridiculous_relay[4];
+extern u8 D_801119B8_ridiculous_relay[];
+extern f32 D_8011199C_ridiculous_relay[2];
+extern f32 D_801119A8_ridiculous_relay[4];
+extern f32 D_80111980_ridiculous_relay[7];
+extern f32 D_801119C4_ridiculous_relay;
+extern f32 D_801119D0_ridiculous_relay;
+extern f32 D_801119DC_ridiculous_relay;
+extern f32 D_80111A50_ridiculous_relay;
+void func_80108DE8_ridiculous_relay(Gfx **, s32, s32);
+void func_80105F48_ridiculous_relay(void);
+
+void func_80105D40_ridiculous_relay(omObjData *obj) {
+    s32 i;
+    u8 group;
+
+    D_801119CC_ridiculous_relay = 0;
+    D_801119D8_ridiculous_relay = 0;
+    D_801119D4_ridiculous_relay = 0;
+    D_801119C8_ridiculous_relay = 0;
+    D_801119C0_ridiculous_relay = 5;
+    D_801119DA_ridiculous_relay = 0;
+    D_801119D0_ridiculous_relay = D_801119DC_ridiculous_relay = D_80111A50_ridiculous_relay = D_801119C4_ridiculous_relay =
+        D_8011199C_ridiculous_relay[0] = D_8011199C_ridiculous_relay[1] = 0.0f;
+    D_801119A8_ridiculous_relay[0] = D_801119A8_ridiculous_relay[1] = D_801119A8_ridiculous_relay[2] =
+        D_801119A8_ridiculous_relay[3] = 0.0f;
+    D_80111980_ridiculous_relay[0] = D_80111980_ridiculous_relay[1] = D_80111980_ridiculous_relay[2] =
+        D_80111980_ridiculous_relay[3] = D_80111980_ridiculous_relay[4] = D_80111980_ridiculous_relay[5] =
+            D_80111980_ridiculous_relay[6] = 0.0f;
+    D_80111A30_ridiculous_relay[0] = D_80111A30_ridiculous_relay[1] = D_80111A30_ridiculous_relay[2] = -1;
+    for (i = 0; i < 4; i++) {
+        D_80111970_ridiculous_relay[i] = &D_80111940_ridiculous_relay[i];
+        bzero(D_80111970_ridiculous_relay[i], sizeof(RelayTeamEntry));
+    }
+    for (i = 0; i < 4; i++) {
+        D_801119B8_ridiculous_relay[i] = group = GwPlayer[i].group;
+        D_80111970_ridiculous_relay[group]->player = i;
+        D_80111970_ridiculous_relay[group]->pad = GwPlayer[i].pad;
+        D_80111970_ridiculous_relay[group]->unk03 = GwPlayer[i].chr;
+        D_80111970_ridiculous_relay[group]->unk01 = group;
+        D_80111970_ridiculous_relay[group]->unk04 = (GwPlayer[i].stat & 1) ? GwPlayer[i].cpu_difficulty : -1;
+    }
+    func_8001AC8C_main(0, func_80108DE8_ridiculous_relay, 2);
+    obj->func = (void (*)(omObjData *))func_80105F48_ridiculous_relay;
+}
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_80110E60_ridiculous_relay);
+
+/* RelayTeamEntry is defined above func_80105D40_ridiculous_relay */
 
 typedef struct RelayHud {
     /* 0x00 */ u8 unk00;
