@@ -98,6 +98,8 @@ extern MgCamDef D_80111340_messy_memory[];
 
 void func_8010D55C_messy_memory(omObjData *);
 
+void func_8010E29C_messy_memory(omObjData *);
+
 void func_801059A0_messy_memory(void) {
     func_80110EC4_messy_memory();
 }
@@ -295,7 +297,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010DA6
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010E29C_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010E500_messy_memory);
+void func_8010E500_messy_memory(void) {
+    MgPoolWork *slot;
+    omObjData *obj;
+    s16 row;
+    s16 col;
+    s16 k;
+
+    for (row = 0; row < 5; row++) {
+        for (col = 0; col < 10; col++) {
+            slot = &D_80111700_messy_memory[col + 86 + row * 10];
+            obj = omAddObj(400, 0, 0, -1, func_8010E29C_messy_memory);
+            for (k = 0; k < 10; k++) {
+                if (col % 10 == k) {
+                    obj->work[0] = col;
+                }
+            }
+            slot->obj = obj;
+            obj->work[1] = row;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010E654_messy_memory);
 
