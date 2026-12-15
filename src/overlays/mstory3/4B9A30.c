@@ -125,6 +125,18 @@ extern char D_8011588C_mstory3[];
 extern void (*D_80115CDC_mstory3)(void);
 void func_801110AC_mstory3(void);
 
+typedef struct MStory3HostTbl4 {
+    s32 v[8][4];
+} MStory3HostTbl4;
+extern MStory3HostTbl4 D_80115800_mstory3;
+extern MStory3HostSlot D_80115CB0_mstory3;
+extern s16 D_80115DB0_mstory3;
+extern s32 D_800A178C_main[][6];
+extern char *D_801153E0_mstory3[];
+extern s16 D_80115D98_mstory3[];
+extern s16 D_80115DA2_mstory3;
+void func_8010F658_mstory3(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010C9F0_mstory3);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010CCF4_mstory3);
@@ -166,7 +178,77 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010EBE4_mstory3);
 void func_8010F658_mstory3(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010F660_mstory3);
+void func_8010F660_mstory3(void) {
+    MStory3HostTbl4 tbl = D_80115800_mstory3;
+    omObjData *obj;
+    void *data;
+    s32 chr;
+
+    obj = omAddObj(0x14, 20, 20, -1, NULL);
+    D_80115CB0_mstory3.obj = obj;
+    D_80115CB0_mstory3.unk08 = 0;
+    D_80115CB0_mstory3.func = (void (*)(omObjData *))func_8010D774_mstory3;
+    D_80115CB0_mstory3.unk0C = 0;
+    D_80115CB0_mstory3.unk10 = 31;
+    chr = D_80115DB0_mstory3;
+    obj->model[1] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][2], 0x2A9);
+    obj->model[2] = Hu3DModelLink(D_80115D8C_mstory3);
+    obj->model[3] = func_8000B108_main(0x1D000A, 0x2B9);
+    obj->model[4] = func_8000B108_main(0x83, 0x2B9);
+    func_8001C258_main(obj->model[3], 4, 4);
+    func_8001C258_main(obj->model[4], 4, 4);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 1));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 2));
+    func_8000B460_main(obj, 3, tbl.v[chr][1] | 0x1D0000);
+    func_8000B460_main(obj, 4, tbl.v[chr][0] | 0x1D0000);
+    func_8000B460_main(obj, 5, tbl.v[chr][2] | 0x1D0000);
+    func_8000B460_main(obj, 6, tbl.v[chr][3] | 0x1D0000);
+    func_8000B460_main(obj, 7, func_80017BB8_main(chr, 0x2F));
+    func_8000B460_main(obj, 8, func_80017BB8_main(chr, 0x21));
+    func_8000B460_main(obj, 9, func_80017BB8_main(chr, 0x72));
+    func_8000B460_main(obj, 10, func_80017BB8_main(chr, 0x6C));
+    func_8000B460_main(obj, 11, func_80017BB8_main(chr, 0x33));
+    func_8000B460_main(obj, 12, func_80017BB8_main(chr, 0x9B));
+    func_8000B460_main(obj, 13, func_80017BB8_main(chr, 0x9C));
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    if (D_80115DB0_mstory3 == 5) {
+        Hu3DModelScaleSet(obj->model[2], 1.5f, 1.0f, 1.5f);
+    }
+    Hu3DModelPosSet(obj->model[1], -120.0f, 0.0f, 480.0f);
+    Hu3DModelPosSet(obj->model[2], -120.0f, -5.0f, 480.0f);
+    Hu3DModelPosSet(obj->model[4], -120.0f, 0.0f, 480.0f);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 120.0f, 0.0f);
+    data = DataRead(func_80017BB8_main(chr, 0xA4));
+    D_80115D98_mstory3[0] = HmfAnimCreate(HmfModelData[obj->model[1]].hmf, data, 0, D_801153E0_mstory3[chr]);
+    HuMemMemoryFreePerm(data);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80032FC0_main(D_80115D98_mstory3[0], 1, 0);
+    func_80032FF8_main(D_80115D98_mstory3[0], 0);
+    D_80115DA2_mstory3 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_80115D98_mstory3[0], 0, D_801153E0_mstory3[chr]);
+    data = DataRead(func_80017BB8_main(chr, 0xA9));
+    D_80115D98_mstory3[1] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    D_80115DA2_mstory3 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_80115D98_mstory3[0], 0, D_801153E0_mstory3[chr]);
+    data = DataRead(func_80017BB8_main(chr, 0xAA));
+    D_80115D98_mstory3[2] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    D_80115DA2_mstory3 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_80115D98_mstory3[0], 0, D_801153E0_mstory3[chr]);
+    data = DataRead(func_80017BB8_main(chr, 0xA5));
+    D_80115D98_mstory3[3] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    D_80115DA2_mstory3 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_80115D98_mstory3[0], 0, D_801153E0_mstory3[chr]);
+    data = DataRead(func_80017BB8_main(chr, 0xA6));
+    D_80115D98_mstory3[4] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    func_80106CF0_mstory3(obj->model[1], D_80115DA2_mstory3, D_80115D98_mstory3[0]);
+    omPrcSetDestructor(NULL, func_8010F658_mstory3);
+    while (TRUE) {
+        ((void (*)(omObjData *))D_80115CB4_mstory3)(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010FCA4_mstory3(omObjData *obj) {
     func_8001C624_main(obj->model[1], HmfModelData[obj->motion[6]].unk02, 0, 10, 0);
