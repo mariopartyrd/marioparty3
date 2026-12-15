@@ -124,6 +124,14 @@ void func_80017D24_main(f32 (*)[4], f32, f32, f32);
 void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
 void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 
+typedef struct FowlPlaySegment {
+    /* 0x00 */ Vec start;
+    /* 0x0C */ Vec end;
+} FowlPlaySegment; // sizeof 0x18
+extern FowlPlaySegment D_8010E7B4_fowl_play[];
+f32 func_8010AC88_fowl_play(Vec *, Vec *, Vec *, Vec *);
+void func_8010AB40_fowl_play(Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801059A0_fowl_play);
 
 void func_80105BEC_fowl_play(omObjData *obj) {
@@ -218,7 +226,29 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", D_8010EC28_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80106BD0_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801070FC_fowl_play);
+void func_801070FC_fowl_play(omObjData *obj, f32 dist) {
+    Vec closest;
+    Vec dir;
+    s32 i;
+
+    if (!(obj->trans.y >= 30.0)) {
+        dist = dist + 20.0;
+        if (obj->trans.y > 20.0) {
+            dist = dist * ((30.0 - obj->trans.y) / 10.0);
+        }
+        for (i = 0; i < 8; i++) {
+            if (func_8010AC88_fowl_play(&obj->trans, &D_8010E7B4_fowl_play[i].start, &D_8010E7B4_fowl_play[i].end, &closest) >= dist) {
+                continue;
+            }
+            dir.x = obj->trans.x - closest.x;
+            dir.y = 0.0f;
+            dir.z = obj->trans.z - closest.z;
+            func_8010AB40_fowl_play(&dir);
+            obj->trans.x = dist * dir.x + closest.x;
+            obj->trans.z = dist * dir.z + closest.z;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010724C_fowl_play);
 
