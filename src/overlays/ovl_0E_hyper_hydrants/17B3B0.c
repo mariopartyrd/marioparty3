@@ -463,7 +463,73 @@ void func_801078B8_hyper_hydrants(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80107A90_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801083A8_hyper_hydrants);
+#define RANDF(n) (rf = (rand8() * (n)) >> 8)
+typedef struct HhEmitParam {
+    /* 0x00 */ s16 spread;
+    /* 0x04 */ f32 angle;
+    /* 0x08 */ f32 speed;
+} HhEmitParam;
+typedef struct HhParticle {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 size;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ Vec vel;
+} HhParticle;
+typedef struct HhParticleSys {
+    /* 0x00 */ char unk00[0x58];
+    /* 0x58 */ HhParticle *particles;
+} HhParticleSys;
+
+void func_801083A8_hyper_hydrants(s16 model, Vec *pos, HhEmitParam *param, s8 n) {
+    HmfData *hmf;
+    HhParticleSys *sys;
+    HhParticle *p;
+    Vec dir;
+    s16 count;
+    s16 half;
+    s16 i;
+    f32 angle;
+    f32 speed;
+    f32 r;
+    f32 rf;
+    s32 size;
+
+    hmf = HmfModelData[model].hmf;
+    sys = HmfModelData[model].unkBC;
+    count = hmf->unk1A;
+    half = param->spread / 2;
+    angle = param->angle - half;
+    speed = param->speed + (s32)((u32)(rand8() * 5) >> 7) * 0.1f;
+    dir.x = sindf(angle + RANDF(param->spread)) * speed;
+    RANDF(param->spread);
+    dir.y = sindf(-half + rf) * speed;
+    dir.z = cosdf(angle + RANDF(param->spread)) * speed;
+    p = sys->particles;
+    for (i = 0; i < count; i++, p++) {
+        if (p->pos.y <= 0.0f) {
+            p->vel = dir;
+            r = (s32)((u32)(rand8() * 5) >> 7) * 0.1f;
+            p->pos.x = r * dir.x + pos->x;
+            p->pos.y = r * dir.y + pos->y;
+            p->pos.z = r * dir.z + pos->z;
+            if (param->spread > 20) {
+                size = rand8() & 7;
+            } else {
+                size = rand8() % 3;
+            }
+            p->size = size + 2;
+            if (--n == 0) {
+                break;
+            }
+            speed = param->speed + (s32)((u32)(rand8() * 5) >> 7) * 0.1f;
+            dir.x = sindf(angle + RANDF(param->spread)) * speed;
+            RANDF(param->spread);
+            dir.y = sindf(-half + rf) * speed;
+            dir.z = cosdf(angle + RANDF(param->spread)) * speed;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80108788_hyper_hydrants);
 
