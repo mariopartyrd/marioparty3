@@ -326,7 +326,16 @@ void func_80109458_water_whirled(s16 index) {
     func_8000BB94_main(D_8010AC78_water_whirled[index]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010956C_water_whirled);
+void func_8010956C_water_whirled(s16 index) {
+    s16 spr = D_8010AC48_water_whirled[index];
+
+    func_8000BB94_main(D_8010AC68_water_whirled[index]);
+    HuSprAttrSet(spr, 0, 0x8000);
+    HuSprAttrSet(spr, 1, 0x8000);
+    HuSprAttrSet(spr, 2, 0x8000);
+    func_8000BB94_main(D_8010AC58_water_whirled[index]);
+    func_8000BB54_main(D_8010AC78_water_whirled[index]);
+}
 
 s32 func_8010960C_water_whirled(omObjData *obj) {
     f32 x = obj->trans.x;
