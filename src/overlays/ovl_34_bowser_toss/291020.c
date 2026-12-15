@@ -121,7 +121,9 @@ typedef struct BowserTossSpark {
     /* 0x24 */ Vec scale;
 } BowserTossSpark;
 typedef struct BowserTossSprRef {
-    /* 0x00 */ char unk00[0xA];
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 gauge[3];
+    /* 0x08 */ char unk08[2];
     /* 0x0A */ s16 sprite;
 } BowserTossSprRef;
 void func_8010EC10_bowser_toss(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
@@ -407,7 +409,37 @@ s32 func_8010AD54_bowser_toss(s32 arg0) {
     return temp_s1 & 0xFFFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010AD98_bowser_toss);
+typedef struct BowserTossGaugeRect {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ u16 w;
+    /* 0x06 */ u16 h;
+} BowserTossGaugeRect;
+extern BowserTossGaugeRect D_8010F33C_bowser_toss[2];
+extern s16 D_8010FB9C_bowser_toss[2];
+void func_800555E8_main(s16, s16, u16, u16, u16, u16);
+
+void func_8010AD98_bowser_toss(void) {
+    s32 i;
+    s32 j;
+    s32 group;
+
+    D_8010FB98_bowser_toss->gauge[0] = func_8010AD54_bowser_toss(0x550007);
+    D_8010FB98_bowser_toss->gauge[1] = func_8010AD54_bowser_toss(0x550008);
+    D_8010FB98_bowser_toss->gauge[2] = func_8010AD54_bowser_toss(0x550009);
+    for (i = 0; i < 2; i++) {
+        D_8010FB9C_bowser_toss[i] = group = HuSprGrpCreate(4, 0);
+        for (j = 0; j < 4; j++) {
+            func_80055024_main(group, j, D_8010FB98_bowser_toss->gauge[0], 0);
+            func_80054904_main(group, j, D_8010F33C_bowser_toss[i].x, D_8010F33C_bowser_toss[i].y);
+            func_800550F4_main(group, j, 0);
+            func_80054FF8_main(group, j, 0);
+            HuSprAttrSet(group, j, 0x483C);
+            func_800555E8_main(group, j, D_8010F33C_bowser_toss[i].x, D_8010F33C_bowser_toss[i].y,
+                               D_8010F33C_bowser_toss[i].w, D_8010F33C_bowser_toss[i].h);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010AF38_bowser_toss);
 
