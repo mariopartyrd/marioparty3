@@ -72,6 +72,22 @@ typedef struct MStory1CSoundSlot {
 } MStory1CSoundSlot; // sizeof 0x18
 extern MStory1CSoundSlot D_80115B70_mstory1[];
 
+typedef struct MStory1LampSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(omObjData *);
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+} MStory1LampSlot;
+extern MStory1LampSlot D_80115C18_mstory1;
+extern s32 D_80115854_mstory1;
+extern Vec D_80115C84_mstory1;
+extern Vec D_80115524_mstory1;
+extern s16 D_80115C92_mstory1;
+s16 func_8000CED8_main(s32, s32);
+void func_800138EC_main(s32, s32, s32);
+void func_80114364_mstory1(void);
+void func_80111218_mstory1(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_80110500_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_80110804_mstory1);
@@ -369,7 +385,33 @@ void func_80114084_mstory1(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/496990", func_801141B0_mstory1);
+void func_801141B0_mstory1(void) {
+    omObjData *obj = omAddObj(0x14, 8, 0, -1, NULL);
+
+    D_80115C18_mstory1.obj = obj;
+    D_80115C18_mstory1.unk08 = 0;
+    obj->model[1] = func_8000B108_main(D_80115854_mstory1, 0x20299);
+    func_8001C814_main(obj->model[1], 2, 2);
+    func_8001C258_main(obj->model[1], 4, 4);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    D_80115C84_mstory1 = D_80115524_mstory1;
+    Hu3DModelPosSet(obj->model[1], D_80115C84_mstory1.x, D_80115C84_mstory1.y, D_80115C84_mstory1.z);
+    D_80115C92_mstory1 = func_8000CED8_main(0xB0004, 0x6A9);
+    func_8000CD00_main(D_80115C92_mstory1, 4.0f, 20.0f, 4.0f);
+    func_8000D018_main(D_80115C92_mstory1, 60.0f);
+    func_800138EC_main(D_80115C92_mstory1, 1, 0);
+    func_8001C258_main(D_80115C92_mstory1, 4, 4);
+    omPrcSetDestructor(NULL, func_80114364_mstory1);
+    D_80115C18_mstory1.func = (void (*)(omObjData *))func_80111218_mstory1;
+    while (TRUE) {
+        D_80115C18_mstory1.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80114364_mstory1(void) {
 }
