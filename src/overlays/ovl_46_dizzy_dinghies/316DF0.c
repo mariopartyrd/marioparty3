@@ -194,7 +194,105 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80106DF4_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107098_dizzy_dinghies);
+typedef struct BoatInitWork {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+} BoatInitWork;
+extern s32 D_80109D84_dizzy_dinghies[][3];
+extern s32 D_80109DA8_dizzy_dinghies[][3];
+extern Vec D_80109740_dizzy_dinghies[];
+s16 func_8000B13C_main(s32);
+void func_8001FB34_main(s16, s32);
+void func_8001FBFC_main(s16, f32, f32, f32);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1370_minigame(omObjData *, s32, s32);
+void func_800E147C_minigame(omObjData *);
+void func_80106DF4_dizzy_dinghies(omObjData *);
+
+void func_80107098_dizzy_dinghies(omObjData *obj) {
+    BoatInitWork *work;
+    s16 mot;
+
+    obj->model[0] = func_8000B0A0_main((D_801097EC_dizzy_dinghies + 3) | 0x670000, 0x4B9);
+    obj->model[1] = func_8000B0A0_main(0x670006, 0x4A9);
+    obj->model[2] = func_8000B0A0_main(0x670007, 0x8C9);
+    obj->model[3] = func_8000B0A0_main(0xA0089, 0x8C9);
+    obj->model[9] = func_8000B0A0_main(D_80109D84_dizzy_dinghies[D_801097EC_dizzy_dinghies][0], 0x4DD);
+    obj->model[10] = Hu3DModelLink(obj->model[9]);
+    obj->model[11] = Hu3DModelLink(obj->model[9]);
+    obj->model[12] = Hu3DModelLink(obj->model[9]);
+    mot = func_8000B13C_main(D_80109DA8_dizzy_dinghies[D_801097EC_dizzy_dinghies][0]);
+    func_8001C5B4_main(obj->model[9], mot);
+    func_8001C5B4_main(obj->model[10], mot);
+    func_8001C5B4_main(obj->model[11], mot);
+    func_8001C5B4_main(obj->model[12], mot);
+    func_8001C814_main(obj->model[9], 2, 2);
+    func_8001C814_main(obj->model[10], 2, 2);
+    func_8001C814_main(obj->model[11], 2, 2);
+    func_8001C814_main(obj->model[12], 2, 2);
+    obj->model[19] = func_8000B0A0_main(D_80109D84_dizzy_dinghies[D_801097EC_dizzy_dinghies][1], 0x4DD);
+    obj->model[20] = Hu3DModelLink(obj->model[19]);
+    obj->model[21] = Hu3DModelLink(obj->model[19]);
+    obj->model[22] = Hu3DModelLink(obj->model[19]);
+    mot = func_8000B13C_main(D_80109DA8_dizzy_dinghies[D_801097EC_dizzy_dinghies][1]);
+    func_8001C5B4_main(obj->model[19], mot);
+    func_8001C5B4_main(obj->model[20], mot);
+    func_8001C5B4_main(obj->model[21], mot);
+    func_8001C5B4_main(obj->model[22], mot);
+    func_8001C814_main(obj->model[19], 2, 2);
+    func_8001C814_main(obj->model[20], 2, 2);
+    func_8001C814_main(obj->model[21], 2, 2);
+    func_8001C814_main(obj->model[22], 2, 2);
+    obj->model[29] = func_8000B0A0_main(D_80109D84_dizzy_dinghies[D_801097EC_dizzy_dinghies][2], 0x4DD);
+    obj->model[30] = Hu3DModelLink(obj->model[29]);
+    obj->model[31] = Hu3DModelLink(obj->model[29]);
+    obj->model[32] = Hu3DModelLink(obj->model[29]);
+    mot = func_8000B13C_main(D_80109DA8_dizzy_dinghies[D_801097EC_dizzy_dinghies][2]);
+    func_8001C5B4_main(obj->model[29], mot);
+    func_8001C5B4_main(obj->model[30], mot);
+    func_8001C5B4_main(obj->model[31], mot);
+    func_8001C5B4_main(obj->model[32], mot);
+    func_8001C814_main(obj->model[29], 2, 2);
+    func_8001C814_main(obj->model[30], 2, 2);
+    func_8001C814_main(obj->model[31], 2, 2);
+    func_8001C814_main(obj->model[32], 2, 2);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    work = obj->data = HuMemAllocTag(0xB4, 0x7918);
+    memset(work, 0, 0xB4);
+    obj->func = func_80106DF4_dizzy_dinghies;
+    work->unk03 = 1;
+    Center.x = -224.0f;
+    Center.y = 300.0f;
+    Center.z = 300.0f;
+    CRot.x = 330.0f;
+    CRot.y = 5.0f;
+    CZoom = 4500.0f;
+    func_800E147C_minigame(obj);
+    func_800E1370_minigame(obj, 1, 0);
+    func_800E1304_minigame(obj, 0.2f);
+    func_800E1310_minigame(obj, D_800EB73C_minigame);
+    func_800E131C_minigame(obj, 25.0f);
+    work->unk04 = 0;
+    func_8001FB34_main(obj->model[1], 1);
+    func_8001FBFC_main(obj->model[1], -66.0f, -99.0f, -9.0f);
+    func_8001C2FC_main(obj->model[1], 0x20000, 0x20000);
+    func_8001C448_main(obj->model[1]);
+    func_8001C954_main(obj->model[1]);
+    omSetStatBit(obj, 0xA0);
+    Hu3DModelPosSet(obj->model[2], D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].x + 500.0f, D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].y + 500.0f, D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].z);
+    Hu3DModelPosSet(obj->model[3], D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].x + 500.0f, D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].y + 500.0f, D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].z);
+    Hu3DModelScaleSet(obj->model[2], 2.0f, 2.0f, 2.0f);
+    Hu3DModelScaleSet(obj->model[3], 2.0f, 2.0f, 2.0f);
+    func_8001C814_main(obj->model[2], 1, 1);
+    func_8001C814_main(obj->model[3], 2, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107738_dizzy_dinghies);
 
