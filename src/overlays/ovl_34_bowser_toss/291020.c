@@ -162,7 +162,24 @@ void func_8010649C_bowser_toss(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801064C0_bowser_toss);
+extern s32 D_8010F194_bowser_toss;
+extern s16 D_8010F196_bowser_toss[];
+
+void func_801064C0_bowser_toss(omObjData *obj) {
+    if (D_8010F194_bowser_toss != 0) {
+        if (D_8010F194_bowser_toss == 1) {
+            obj->func = (void (*)(omObjData *))func_8010649C_bowser_toss;
+        }
+        D_8010F194_bowser_toss--;
+        return;
+    }
+    if (D_800D530C_main == 1 && WipeStatGet() == 0) {
+        D_8010F194_bowser_toss = 16;
+        WipeCreateOut(0, D_8010F196_bowser_toss[0]);
+        HuAudSeqFadeOut(D_8010F196_bowser_toss[0]);
+        func_8004AB0C_main(D_8010F196_bowser_toss[0]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80106568_bowser_toss);
 
