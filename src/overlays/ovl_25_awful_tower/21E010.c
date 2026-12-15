@@ -577,19 +577,90 @@ s16 func_80106F58_awful_tower(s32 dataNum, s16 *out) {
     return D_800CBB60_main[(u16)spr].unk0;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CDC0_awful_tower);
+typedef struct AwtBlockWork {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s8 unk4;
+} AwtBlockWork;
+extern s16 D_8010D3B8_awful_tower[];
+extern s16 D_8010D348_awful_tower[][3];
+extern s16 D_8010CB60_awful_tower[][2];
+void func_80107734_awful_tower(omObjData *);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CDD0_awful_tower);
+void func_80106FDC_awful_tower(omObjData *obj) {
+    s32 files[4] = { 0x0046000A, 0x0046000B, 0x0046000C, 0x0046000D };
+    s16 i;
+    s16 j;
+    s16 k;
+    s16 *cb;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CDDC_awful_tower);
+    for (i = 0; i < 4; i++) {
+        D_8010D3B8_awful_tower[i] = func_8000B838_main(files[i]);
+        D_8010D3D0_awful_tower[i] = InitEspriteSlot(D_8010D3B8_awful_tower[i] = func_8000B838_main(files[i]), 0, 0);
+        func_8000BB94_main(D_8010D3D0_awful_tower[i]);
+    }
+    for (j = 0; j < 3; j++) {
+        for (i = 0; i < 4; i++) {
+            s32 base[3] = { 8, 12, 16 };
+            s32 file[3] = { 7, 8, 9 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CDE8_awful_tower);
+            obj->model[i + base[j]] = func_80106F58_awful_tower(file[j] | 0x460000, &D_8010D348_awful_tower[i][j]);
+            func_8001C258_main(obj->model[i + base[j]], 4, 4);
+            func_8001C8A8_main(obj->model[i + base[j]], *D_8010CB62_awful_tower[i]);
+            if (j < 2) {
+                Hu3DModelScaleSet(obj->model[i + base[j]], 6.0525f, 6.0525f, 6.0525f);
+            } else {
+                Hu3DModelScaleSet(obj->model[i + base[j]], 3.02625f, 3.02625f, 3.02625f);
+            }
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        f32 xs[5] = { 1.0f, -1.0f, 1.0f, -1.0f, 0.25f };
+        f32 ys[5] = { 13.5f, 8.5f, 24.0f, 34.0f, 40.5f };
+        AwfulTowerCoinWork *work = D_8010D390_awful_tower[i]->data;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CDFC_awful_tower);
+        D_8010D390_awful_tower[i]->trans.x = xs[i] * 150.0f;
+        D_8010D390_awful_tower[i]->trans.y = ys[i] * 100.0f + 50.0f;
+        D_8010D390_awful_tower[i]->trans.z = 0.0f;
+        work->unk56 = i;
+        func_8001C258_main(D_8010D390_awful_tower[i]->model[0], 4, 0);
+    }
+    for (i = 0; i < 3; i++) {
+        s32 bodies[3] = { 2, 3, 4 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CE10_awful_tower);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106FDC_awful_tower);
+        obj->model[i] = func_8000B108_main(bodies[i] | 0x460000, 0x4BD);
+    }
+    obj->model[20] = func_8000B108_main(0x460005, 0x4BD);
+    func_8001C8A8_main(obj->model[20], 0);
+    Hu3DModelScaleSet(obj->model[20], 0.666666f, 0.666666f, 0.666666f);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            ((AwtBlockWork *)D_8010D360_awful_tower[i][j]->data)->unk4 = j + i * 3 + 1;
+            for (k = 0; k < 3; k++) {
+                cb = D_8010CB60_awful_tower[i];
+                D_8010D360_awful_tower[i][j]->model[k + 1] = Hu3DModelLink(D_8010D3E8_awful_tower->model[j]);
+                func_8001C258_main(D_8010D360_awful_tower[i][j]->model[k + 1], 4, 4);
+                Hu3DModelScaleSet(D_8010D360_awful_tower[i][j]->model[k + 1], 0.666666f, 0.666666f, 0.666666f);
+                func_8001C8A8_main(D_8010D360_awful_tower[i][j]->model[k + 1], cb[1]);
+            }
+        }
+    }
+    obj->model[3] = func_8000B108_main(0xA011A, 0x4BD);
+    func_8001C814_main(obj->model[3], 2, 2);
+    Hu3DModelPosSet(obj->model[3], 0.0f, 4500.0f, 300.0f);
+    Hu3DModelScaleSet(obj->model[3], 0.5f, 0.5f, 0.5f);
+    for (i = 0; i < 4; i++) {
+        if (i == 0 || i == 3) {
+            obj->model[i + 4] = func_8000B108_main((i == 3) ? 0x460001 : 0x460000, 0x4B9);
+        } else {
+            obj->model[i + 4] = Hu3DModelLink(obj->model[4]);
+        }
+        func_8001C8A8_main(obj->model[i + 4], 0xF);
+        func_8001C814_main(obj->model[i + 4], 1, 1);
+        Hu3DModelPosSet(obj->model[i + 4], 0.0f, i * 1120.0 - 9.0, -300.0f);
+        Hu3DModelScaleSet(obj->model[i + 4], 0.75f, 0.75f, 0.75f);
+    }
+    obj->func = func_80107734_awful_tower;
+}
 
 void func_80107734_awful_tower(omObjData *obj) {
     f32 t;
