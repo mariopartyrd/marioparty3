@@ -86,7 +86,54 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106C54_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106E20_ice_rink_risk);
+typedef struct IceRinkSkaterWork {
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 speed;
+    /* 0x3C */ f32 angle;
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ char unk44[0xC];
+    /* 0x50 */ u16 flags;
+    /* 0x52 */ char unk52[5];
+    /* 0x57 */ s8 pad;
+    /* 0x58 */ char unk58;
+    /* 0x59 */ s8 player;
+} IceRinkSkaterWork;
+extern u16 D_801086EA_ice_rink_risk;
+extern u16 D_801086EE_ice_rink_risk;
+extern u8 D_801086F3_ice_rink_risk;
+extern u8 D_801086F7_ice_rink_risk;
+extern s32 D_801085FC_ice_rink_risk[];
+extern s32 D_8010864C_ice_rink_risk[];
+extern f32 D_800EB744_minigame;
+extern f32 D_800EB760_minigame;
+s32 func_800E5798_minigame(omObjData *, u16);
+void func_80106C54_ice_rink_risk(omObjData *);
+
+s32 func_80106E20_ice_rink_risk(omObjData *obj) {
+    IceRinkSkaterWork *work = obj->data;
+
+    if (GwPlayer[work->player].stat & 1) {
+        D_800D5558_main[work->pad] = D_801086EE_ice_rink_risk;
+        D_800CDA7C_main[work->pad] = D_801086EA_ice_rink_risk;
+        D_800CBB6E_main[work->pad] = D_801086F3_ice_rink_risk;
+        D_800D20A1_main[work->pad] = D_801086F7_ice_rink_risk;
+    }
+    if (obj->trans.y < -2000.0f) {
+        obj->func = NULL;
+        func_8001C258_main(obj->model[0], 4, 4);
+    }
+    if (D_8010864C_ice_rink_risk[work->player] == 1) {
+        func_800E5798_minigame(obj, 0x26);
+        work->speed = -D_800EB744_minigame;
+        work->angle = atan2df(obj->trans.x, obj->trans.z);
+        work->unk40 = D_800EB760_minigame * 0.8f;
+        func_8001C258_main(obj->model[1], 4, 4);
+        D_801085FC_ice_rink_risk[work->player] = 0;
+        obj->func = func_80106C54_ice_rink_risk;
+        work->flags |= 0x400;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106FC0_ice_rink_risk);
 
