@@ -103,6 +103,11 @@ typedef struct MpiqCpuPress {
 } MpiqCpuPress;
 extern MpiqCpuPress D_8010CA08_mpiq[];
 
+typedef struct MpiqHeightTable {
+    /* 0x00 */ f32 height[8];
+} MpiqHeightTable;
+extern const MpiqHeightTable D_8010C8E4_mpiq;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
 void func_80105C60_mpiq(omObjData *obj) {
@@ -367,7 +372,24 @@ void func_80107F28_mpiq(void) {
 void func_80107FC4_mpiq(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107FCC_mpiq);
+void func_80107FCC_mpiq(s32 player) {
+    MpiqHeightTable heights = D_8010C8E4_mpiq;
+    omObjData *playerObj = D_800EC598_minigame[player];
+    s32 chr = GwPlayer[player].chr;
+    f32 x = playerObj->trans.x;
+    f32 y = playerObj->trans.y + heights.height[chr];
+    f32 z = playerObj->trans.z;
+    MpiqTimerWork *work = D_8010CAD4_mpiq->data;
+
+    work->flags |= 1;
+    if (work->timer == 0) {
+        func_8001C258_main(D_8010CAD4_mpiq->model[0], 4, 0);
+        func_8001C6A8_main(D_8010CAD4_mpiq->model[0], 0.0f);
+        func_8001C814_main(D_8010CAD4_mpiq->model[0], 2, 2);
+    }
+    omSetTra(D_8010CAD4_mpiq, x, y, z);
+    work->timer++;
+}
 
 void func_8010811C_mpiq(void) {
     omObjData *obj = D_8010CAD4_mpiq;
