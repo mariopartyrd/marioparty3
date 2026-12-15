@@ -337,7 +337,64 @@ void func_80108174_duelresult(s32 id, s32 index) {
     func_8010AC94_duelresult(id, func_800EFE20_name_81(60.0f) + 30);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_801082C0_duelresult);
+extern s32 D_8010D698_duelresult[];
+s32 func_8010ABE0_duelresult(s32);
+void func_8010AC6C_duelresult(s32, s32);
+void func_8010AC9C_duelresult(s32, s32, s32);
+s32 func_8010ACB4_duelresult(s32);
+void func_8010ACBC_duelresult(s32, s32);
+
+void func_801082C0_duelresult(void) {
+    s32 ids[3];
+    s32 i;
+    s32 done;
+
+    for (i = 0; i < 3; i++) {
+        ids[i] = func_8010ABE0_duelresult(D_8010D698_duelresult[GwPlayer[kakusiMasuItemHis[0]].chr]);
+        func_80108174_duelresult(ids[i], i);
+        func_8010AC9C_duelresult(ids[i], 2, 2);
+    }
+    while (TRUE) {
+        for (i = 0; i < 3; i++) {
+            if ((func_8010ACB4_duelresult(ids[i]) & 1) && (rand8() & 0xFF) < 32) {
+                while (TRUE) {
+                    for (i = 0, done = 0; i < 3; i++) {
+                        func_8010AC9C_duelresult(ids[i], 2, 0);
+                        done += func_8010ACB4_duelresult(ids[i]) & 1;
+                    }
+                    if (done >= 3) {
+                        break;
+                    }
+                    HuPrcVSleep();
+                }
+                func_80108174_duelresult(ids[0], 0);
+                func_8010AC74_duelresult(ids[0], 0.0f, 250.0f, 1500.0f);
+                func_8010AC9C_duelresult(ids[0], 1, 0);
+                func_8010AC6C_duelresult(ids[0], 0xB0046);
+                func_8010ACBC_duelresult(ids[0], 120);
+                while (TRUE) {
+                    for (i = 0, done = 0; i < 3; i++) {
+                        func_8010AC9C_duelresult(ids[i], 2, 0);
+                        done += func_8010ACB4_duelresult(ids[i]) & 1;
+                    }
+                    if (done >= 3) {
+                        break;
+                    }
+                    HuPrcVSleep();
+                }
+                for (i = 0; i < 3; i++) {
+                    func_8010AC9C_duelresult(ids[i], 3, 2);
+                    func_8010AC6C_duelresult(ids[i], D_8010D698_duelresult[GwPlayer[kakusiMasuItemHis[0]].chr]);
+                }
+                func_8010ACBC_duelresult(ids[0], 60);
+                func_80108174_duelresult(ids[0], 0);
+                break;
+            }
+            func_80108174_duelresult(ids[i], i);
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult/4554C0", D_8010D7F0_duelresult);
 
