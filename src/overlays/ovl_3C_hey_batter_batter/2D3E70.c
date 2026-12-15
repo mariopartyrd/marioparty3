@@ -207,7 +207,20 @@ void func_8010951C_hey_batter_batter(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80109630_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_801098DC_hey_batter_batter);
+void func_801098DC_hey_batter_batter(f32 zoom0, Vec rot0, Vec center0, f32 zoom1, Vec rot1, Vec center1, f32 duration, f32 time) {
+    f32 angle = 90.0f / duration * time;
+
+    CZoom = zoom0 - sindf(angle) * (zoom0 - zoom1);
+    CRot.x = rot0.x - sindf(angle) * (rot0.x - rot1.x);
+    CRot.y = rot0.y - sindf(angle) * (rot0.y - rot1.y);
+    CRot.z = rot0.z - sindf(angle) * (rot0.z - rot1.z);
+    Center.x = center0.x - sindf(angle) * (center0.x - center1.x);
+    Center.y = center0.y - sindf(angle) * (center0.y - center1.y);
+    Center.z = center0.z - sindf(angle) * (center0.z - center1.z);
+    D_80109EB4_hey_batter_batter.zoom = CZoom;
+    D_80109EB4_hey_batter_batter.rot = CRot;
+    D_80109EB4_hey_batter_batter.center = Center;
+}
 
 void func_8000BC48_main(u16, u16);
 
