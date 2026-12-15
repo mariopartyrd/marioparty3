@@ -150,7 +150,32 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105EAC_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80105FA0_river_raiders);
+void func_80105FA0_river_raiders(omObjData *obj) {
+    RiverRaidersObjSlot84 *prev = &D_8010D9F0_river_raiders[obj->work[0]];
+    omObjData *seg;
+    s16 i;
+
+    obj->trans.z += 17.0f;
+    if (obj->work[0] == 2) {
+        for (i = 0; i < 3; i++) {
+            seg = ((RiverRaidersObjSlot84 *)D_8010D9F0_river_raiders)[i].obj;
+            if (seg->trans.z >= 1875.0f) {
+                switch (i) {
+                    case 0:
+                        prev = &D_8010D9F0_river_raiders[2];
+                        break;
+                    case 1:
+                        prev = &D_8010D9F0_river_raiders[0];
+                        break;
+                    case 2:
+                        prev = &D_8010D9F0_river_raiders[1];
+                        break;
+                }
+                seg->trans.z = prev->obj->trans.z - 1875.0f;
+            }
+        }
+    }
+}
 
 void func_801060BC_river_raiders(omObjData *obj) {
     obj->model[0] = func_8000B108_main(D_8010D3B8_river_raiders[obj->work[0]], 0x288);
