@@ -14,8 +14,7 @@ extern s32 D_8010A930_chip_shot_challenge;
 extern s32 D_8010A934_chip_shot_challenge;
 
 typedef struct ChipShotSlot {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
+    /* 0x00 */ s32 model;
 } ChipShotSlot;
 extern s16 D_8010AAE8_chip_shot_challenge;
 extern ChipShotSlot D_8010AAD8_chip_shot_challenge[];
@@ -86,6 +85,14 @@ f32 func_8010A04C_chip_shot_challenge(Vec4f *, Vec *);
 void func_8010A3DC_chip_shot_challenge(omObjData *, Vec *);
 void func_80109EF0_chip_shot_challenge(omObjData *, f32, f32, f32, f32, Vec *);
 
+typedef struct ChipShotFileTable {
+    s32 file[4];
+} ChipShotFileTable;
+extern const ChipShotFileTable D_8010A9D8_chip_shot_challenge;
+s16 HmfAnimRead(HmfData *, s32, char *);
+void func_80013390_main(s16, s32, s32, void (*)(s16));
+void func_801073D4_chip_shot_challenge(s16);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801059A0_chip_shot_challenge);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80105DE0_chip_shot_challenge);
@@ -104,7 +111,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", D_8010A9D8_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80107048_chip_shot_challenge);
+void func_80107048_chip_shot_challenge(void) {
+    ChipShotFileTable files = D_8010A9D8_chip_shot_challenge;
+    s16 i;
+    s16 model;
+
+    for (i = 0; i < 4; i++) {
+        model = func_8000B108_main(files.file[i], 0xAA9);
+        D_8010AAD8_chip_shot_challenge[i].model = model;
+        func_8003302C_main(HmfAnimRead(HmfModelData[model].hmf, 0xB0048, "e268p01_I8"), i * 2);
+        Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+        func_8001C2FC_main(model, 0x20000, 0x20000);
+        func_8001C448_main(model);
+        func_8001C954_main(model);
+        func_8001C514_main(model);
+        func_80013390_main(model, -1, 0, func_801073D4_chip_shot_challenge);
+    }
+}
 
 void func_801071A8_chip_shot_challenge(void) {
     s16 i = 0;
@@ -112,7 +135,7 @@ void func_801071A8_chip_shot_challenge(void) {
 
     for (; i < 4; i++) {
         if (((D_8010AAE8_chip_shot_challenge + i) & 3) == 0) {
-            func_80107238_chip_shot_challenge(slots[i].unk_02);
+            func_80107238_chip_shot_challenge(slots[i].model);
         }
     }
     D_8010AAE8_chip_shot_challenge++;
