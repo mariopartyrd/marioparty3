@@ -188,7 +188,12 @@ void func_801075F4_baby_bowser_bonkers(omObjData *obj, f32 arg1, f32 arg2) {
     func_80109E98_baby_bowser_bonkers(work->unk0, work->unk2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80107648_baby_bowser_bonkers);
+s32 func_80107648_baby_bowser_bonkers(omObjData *obj) {
+    if (obj->trans.y >= 44.1000009328126907) {
+        return TRUE;
+    }
+    return FALSE;
+}
 
 void func_80107678_baby_bowser_bonkers(omObjData *obj, s16 a, s16 b) {
     HmfModel *first = &HmfModelData[obj->model[a]];
