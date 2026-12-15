@@ -71,7 +71,7 @@ void func_800E5138_minigame(omObjData *);
 void func_8001EED8_main(s16, s16, s32);
 void func_80088910_main(f32 *, f32, f32, f32);
 void func_80108A90_locked_out(omObjData *);
-void func_80109858_locked_out(omObjData *, s32, u8);
+void func_80109858_locked_out(omObjData *, u8, u8);
 
 extern u32 D_8010A1E8_locked_out;
 
@@ -1177,6 +1177,7 @@ typedef struct LockedOutBallWork {
     /* 0x08 */ f32 velX;
     /* 0x0C */ f32 velY;
     /* 0x10 */ f32 velZ;
+    /* 0x14 */ omObjData *holder;
 } LockedOutBallWork;
 
 void func_80109444_locked_out(omObjData *obj) {
@@ -1246,7 +1247,89 @@ void func_80109444_locked_out(omObjData *obj) {
     func_80106FBC_locked_out(obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109858_locked_out);
+void func_80109E88_locked_out(s16 model, char *name, s32 arg2, Vec *out);
+void func_8001EF6C_main(s16, s16, char *);
+
+void func_80109858_locked_out(omObjData *obj, u8 player, u8 grab) {
+    func_800E1BA8_minigame_ObjData *data;
+    LockedSetupEnt *ent;
+    Vec pos;
+    omObjData *other;
+    LockedOutBallWork *self;
+    LockedOutBallWork *ow;
+    f32 radius;
+    f32 dist;
+    f32 angle;
+    f32 a;
+    s32 i;
+
+    self = NULL;
+    if (D_8010A678_locked_out == 0) {
+        return;
+    }
+    if (player) {
+        func_801090FC_locked_out(obj, &data, (s32 *)&ent);
+        radius = data->unk48;
+    } else {
+        self = obj->data;
+        radius = self->unk4;
+        grab = 0;
+    }
+    if (grab && ent->unk25 != 0) {
+        other = D_8010A60C_locked_out[ent->unk25];
+        ow = other->data;
+        func_8001C258_main(other->model[0], 0x4000, 0);
+        ow->velX = sindf(data->unk3C) * 4.0;
+        ow->velY = 15.0f;
+        ow->velZ = cosdf(data->unk3C) * 4.0;
+        func_80109E88_locked_out(obj->model[0], "item_hook", (s16)HmfModelData[obj->model[0]].unk40, &pos);
+        other->trans.x = ow->velX * 20.0f + pos.x;
+        other->trans.y = pos.y + 50.0;
+        other->trans.z = ow->velZ * 20.0f + pos.z;
+        ent->unk25 = 0;
+        if (ow->state != 4) {
+            ow->state = 2;
+        }
+        ow->unk1 = 0;
+        ow->timer = 5;
+        grab = 0;
+    }
+    for (i = 0; i < D_8010A676_locked_out; i++) {
+        other = D_8010A610_locked_out[i];
+        ow = other->data;
+        if (ow == self) {
+            continue;
+        }
+        dist = func_80109E34_locked_out(&obj->trans, &other->trans);
+        if (!(dist < radius + ow->unk4 + 24.0)) {
+            continue;
+        }
+        angle = func_80109DBC_locked_out(other->trans.x - obj->trans.x, other->trans.z - obj->trans.z);
+        if (dist < radius + ow->unk4 && (ow->state != 1 || ow->state != 4)) {
+            a = func_80109DBC_locked_out(obj->trans.x - other->trans.x, obj->trans.z - other->trans.z);
+            other->trans.x = obj->trans.x - (radius + ow->unk4) * sindf(a);
+            other->trans.z = obj->trans.z - (radius + ow->unk4) * cosdf(a);
+        }
+        if (grab && ent->unk25 == 0 && ow->unk1 != 0) {
+            angle -= data->unk3C;
+            while (angle < -180.0) {
+                angle += 360.0;
+            }
+            while (angle > 180.0) {
+                angle -= 360.0;
+            }
+            if (fabs(angle) < 45.0) {
+                func_8001EF6C_main(other->model[0], obj->model[0], "item_hook");
+                func_8001C258_main(other->model[0], 0x4000, 0x4000);
+                func_8004AC5C_main(0x3D6, data->unk59);
+                ent->unk25 = i + 1;
+                ow->state = 1;
+                ow->unk1 = 0;
+                ow->holder = obj;
+            }
+        }
+    }
+}
 
 void func_80109CDC_locked_out(void) {
     s32 i;
