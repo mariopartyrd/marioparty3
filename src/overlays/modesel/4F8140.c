@@ -146,6 +146,21 @@ typedef struct ModeselObjC {
 
 extern ModeselObjC D_80110CF8_modesel[];
 
+typedef struct ModeselXformModel {
+    /* 0x00 */ char unk_00[0x58];
+    /* 0x58 */ f32 mtx[4][4];
+} ModeselXformModel;
+typedef struct ModeselXform1C {
+    /* 0x00 */ ModeselXformModel *main;
+    /* 0x04 */ ModeselXformModel *shadow;
+    /* 0x08 */ f32 x;
+    /* 0x0C */ f32 y;
+    /* 0x10 */ f32 z;
+    /* 0x14 */ f32 scale;
+    /* 0x18 */ f32 rot;
+} ModeselXform1C; // sizeof 0x1C
+extern ModeselXform1C D_80110B18_modesel[];
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
 void func_8010B790_modesel(s32, f32, f32, f32, f32);
 void func_8010B824_modesel(s32);
 
@@ -1070,7 +1085,20 @@ void func_8010B804_modesel(s32 arg0, s32 arg1) {
     D_80110B30_modesel[arg0 - 7].unk_00 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010B824_modesel);
+void func_8010B824_modesel(s32 id) {
+    f32 y;
+
+    id -= 7;
+    func_80088800_main(D_80110B18_modesel[id].main->mtx, D_80110B18_modesel[id].x, D_80110B18_modesel[id].y, D_80110B18_modesel[id].z);
+    func_800185A4_main((Mtx *)D_80110B18_modesel[id].main->mtx, D_80110B18_modesel[id].rot);
+    if (D_80110B18_modesel[id].y > 8.0f) {
+        y = 4.0f;
+    } else {
+        y = -200.0f;
+    }
+    func_80088800_main(D_80110B18_modesel[id].shadow->mtx, D_80110B18_modesel[id].x, y, D_80110B18_modesel[id].z);
+    func_800185A4_main((Mtx *)D_80110B18_modesel[id].shadow->mtx, D_80110B18_modesel[id].rot);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010B940_modesel);
 
