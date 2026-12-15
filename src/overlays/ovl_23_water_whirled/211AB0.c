@@ -153,7 +153,24 @@ void func_801078D4_water_whirled(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801078F0_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80107D18_water_whirled);
+extern s16 D_8010A30C_water_whirled[4][20];
+extern s32 D_8010A3BC_water_whirled[4];
+
+s32 func_80107D18_water_whirled(s32 index, s16 value) {
+    s32 sum;
+    u8 i;
+
+    D_8010A30C_water_whirled[index][D_8010A3BC_water_whirled[index]] = value;
+    D_8010A3BC_water_whirled[index]++;
+    if (D_8010A3BC_water_whirled[index] >= 20) {
+        D_8010A3BC_water_whirled[index] = 0;
+    }
+    sum = 0;
+    for (i = 0; i < 20; i++) {
+        sum += D_8010A30C_water_whirled[index][i];
+    }
+    return sum / 20;
+}
 
 void func_80107DD4_water_whirled(s32 index, s32 unused, Vec *out) {
     s32 i;
