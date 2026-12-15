@@ -117,6 +117,14 @@ extern s16 D_80115C90_mstory3;
 extern s16 D_80115C96_mstory3;
 extern s16 D_80115C98_mstory3;
 
+typedef struct MStory3Step {
+    /* 0x00 */ void (*func)(void);
+    /* 0x04 */ s32 active;
+} MStory3Step;
+extern MStory3Step D_80115BC4_mstory3;
+extern char D_801156C8_mstory3[];
+void func_8001EF6C_main(s16, s16, char *);
+
 void func_801059A0_mstory3(void) {
     func_80105C1C_mstory3();
 }
@@ -503,7 +511,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010A23C_mstory3);
 void func_8010A7C8_mstory3(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010A7D0_mstory3);
+void func_8010A7D0_mstory3(omObjData *obj) {
+    s16 model = obj->model[1];
+
+    HuPrcSleep(20);
+    func_8001C258_main(obj->model[3], 0x4000, 0x4000);
+    func_8001EF6C_main(obj->model[3], obj->model[1], D_801156C8_mstory3);
+    func_8001C258_main(obj->model[3], 4, 0);
+    func_8001C624_main(model, HmfModelData[obj->motion[3]].unk02, 0, 10, 0);
+    func_80107244_mstory3(model);
+    func_8001C624_main(model, HmfModelData[obj->motion[4]].unk02, 0, 10, 0);
+    func_80107244_mstory3(model);
+    D_80115BC4_mstory3.func = func_80108A94_mstory3;
+    D_80115BC4_mstory3.active = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B29E0", func_8010A8EC_mstory3);
 
