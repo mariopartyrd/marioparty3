@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/board.h"
 
 extern u16 D_800D530C_main;
 
@@ -163,7 +164,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult2/45D380", D_80108D48_duelre
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80107454_duelresult2);
 
-extern s32 D_80108DC0_duelresult2;
+extern UnkMBGuideData *D_80108DC0_duelresult2;
 extern void *D_80108DC4_duelresult2;
 extern void *D_80108DC8_duelresult2;
 extern void *D_80108DCC_duelresult2;
@@ -172,7 +173,7 @@ extern void *D_80108DD8_duelresult2;
 extern void *D_80108DDC_duelresult2;
 extern void *D_80108DE0_duelresult2;
 extern void *D_80108DE4_duelresult2;
-void func_800E4E64_name_81(s32);
+void func_800E4E64_name_81(UnkMBGuideData *);
 
 void func_80107FEC_duelresult2(void) {
     s32 i;
@@ -194,7 +195,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_8010809C_duelre
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_80108240_duelresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801083FC_duelresult2);
+extern s32 D_80108C34_duelresult2;
+extern s32 D_80108C38_duelresult2;
+extern s16 D_80108E28_duelresult2[];
+
+void func_801083FC_duelresult2(void) {
+    s32 messages[10] = {
+        0x2800,
+        0x2801,
+        0x2802,
+        0x2803,
+        0x2804,
+        0x2805,
+        0x2806,
+        0x2807,
+        0x2808,
+        0x2809,
+    };
+
+    func_8005D294_main(D_80108DC0_duelresult2->amount);
+    func_8005B43C_main(D_80108DC0_duelresult2->amount, messages[D_80108C34_duelresult2 + D_80108C38_duelresult2], -1, -1);
+    func_80105B98_duelresult2(D_80108DC0_duelresult2->obj->omObj1->model[0],
+                              D_80108E28_duelresult2[D_80108DE8_duelresult2[D_80108C34_duelresult2 + D_80108C38_duelresult2]]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duelresult2/45D380", func_801084F4_duelresult2);
 
@@ -232,5 +255,3 @@ void func_80108BF8_duelresult2(void) {
 
 void func_80108C28_duelresult2(void) {
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult2/45D380", D_80108D80_duelresult2);
