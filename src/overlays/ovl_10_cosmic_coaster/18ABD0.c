@@ -268,7 +268,32 @@ void func_8010AF04_cosmic_coaster(omObjData *obj) {
     spin->z = ((u8)(rand8() % 35) + 5) / 10.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010B04C_cosmic_coaster);
+void func_8010B04C_cosmic_coaster(omObjData *obj) {
+    CcDepth *depth = D_8010C3B0_cosmic_coaster[obj->work[2]]->data;
+    CosmicCoasterSpin *spin;
+
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, depth->z - obj->trans.z);
+    obj->motion = NULL;
+    spin = obj->data;
+    obj->rot.x += spin->x;
+    obj->rot.y += spin->y;
+    obj->rot.z += spin->z;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+    if (obj->rot.y >= 360.0f) {
+        obj->rot.y -= 360.0f;
+    }
+    if (obj->rot.z >= 360.0f) {
+        obj->rot.z -= 360.0f;
+    }
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->trans.z);
+    if (depth->z - obj->trans.z >= 3300.0f) {
+        func_8001ACDC_main(obj->model[0]);
+        D_8010C3C4_cosmic_coaster->model[obj->work[0]] = -1;
+        omDelObj(obj);
+    }
+}
 
 void func_8010B1DC_cosmic_coaster(omObjData *obj) {
     CosmicCoasterWork *work = HuMemAllocTag(sizeof(CosmicCoasterWork), 31000);
