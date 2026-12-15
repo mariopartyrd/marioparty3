@@ -643,7 +643,71 @@ void func_80107820_picture_imperfect(omObjData *obj) {
     func_8001C258_main(obj->model[1], 4, 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_801081E4_picture_imperfect);
+void func_801081E4_picture_imperfect(omObjData *obj) {
+    func_800E1BA8_minigame_ObjData *p = obj->data;
+    PictureImperfectWork *w = (PictureImperfectWork *)p->unk158;
+    s32 a;
+    s32 b;
+    s32 c;
+    u8 r;
+
+    if (w->unk18 != 0) {
+        w->unk18--;
+        return;
+    }
+    switch (GwPlayer[p->unk59].cpu_difficulty) {
+        case 3:
+            a = 9;
+            b = 7;
+            c = 5;
+            break;
+        case 2:
+            a = 30;
+            b = 10;
+            c = 5;
+            break;
+        case 1:
+            a = 75;
+            b = 40;
+            c = 20;
+            break;
+        default:
+            a = 75;
+            b = 40;
+            c = 20;
+            break;
+        case 0:
+            a = 90;
+            b = 70;
+            c = 40;
+            break;
+    }
+    r = (rand8() * 25) >> 6;
+    if (r < c) {
+        if (w->unk1 == 4) {
+            D_800D5558_main[p->unk57] |= 0x8000;
+            w->unk18 = ((rand8() * 15) >> 6) + 30;
+        }
+    } else if (r < b) {
+        if (w->unk1 == 3) {
+            D_800D5558_main[p->unk57] |= 0x8000;
+            w->unk18 = ((rand8() * 15) >> 6) + 30;
+        }
+    } else if (r < a) {
+        if (w->unk1 == 2) {
+            D_800D5558_main[p->unk57] |= 0x8000;
+            w->unk18 = ((rand8() * 15) >> 6) + 30;
+        }
+    } else if (r < b) {
+        if (w->unk1 == 1) {
+            D_800D5558_main[p->unk57] |= 0x8000;
+            w->unk18 = ((rand8() * 15) >> 6) + 30;
+        }
+    } else if (w->unk1 == 0) {
+        D_800D5558_main[p->unk57] |= 0x8000;
+        w->unk18 = ((rand8() * 15) >> 6) + 30;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_801083C0_picture_imperfect);
 
