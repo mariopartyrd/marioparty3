@@ -138,6 +138,15 @@ extern omObjData *D_8010AC6C_parasol_plummet;
 void func_801083F8_parasol_plummet(void);
 void func_801082CC_parasol_plummet(omObjData *);
 
+typedef struct ParasolPush5C {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ char pad0C[8];
+    /* 0x14 */ s32 flags;
+    /* 0x18 */ s32 timer;
+    /* 0x1C */ char pad1C[0x18];
+    /* 0x34 */ f32 push;
+} ParasolPush5C;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
@@ -251,7 +260,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801079D8_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80107A44_parasol_plummet);
+void func_80107A44_parasol_plummet(omObjData *obj) {
+    ParasolPush5C *work = obj->data;
+    Vec2f screen;
+    Vec pos;
+    s32 x;
+
+    if (work->flags & 0x80) {
+        work->pos.x += work->push;
+        pos.x = work->pos.x;
+        pos.y = work->pos.y;
+        pos.z = work->pos.z;
+        Hu3DCam3DToScreen(0, &pos, &screen);
+        x = screen.x;
+        if (x >= 256) {
+            work->pos.x -= work->push;
+        }
+        if (x <= 64) {
+            work->pos.x -= work->push;
+        }
+        work->timer--;
+        if (work->push >= 0.0f) {
+            work->push = work->push - 8.0f;
+        } else {
+            work->push = work->push + 8.0f;
+        }
+        if (work->timer == 0) {
+            work->flags = (work->flags & ~0x80) | 1;
+            work->push = 0.0f;
+        }
+    }
+}
 
 void func_80107B5C_parasol_plummet(omObjData *arg0) {
     func_80107B5C_parasol_plummet_ObjData *temp_data = arg0->data;
