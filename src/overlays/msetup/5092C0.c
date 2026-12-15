@@ -2306,7 +2306,101 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801152C4_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801157B8_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_80115A9C_msetup);
+extern char D_8011A7D8_msetup[];
+extern char D_8011A7F8_msetup[];
+extern char D_8011A800_msetup[];
+extern f32 D_8011A908_msetup;
+extern f32 D_80119F60_msetup[];
+extern s32 D_80119F8C_msetup[];
+
+s16 func_80115A9C_msetup(s16 mdl, s16 anim, f32 (*mtx)[4], s16 *btnPrev, s32 arg4) {
+    s32 obj[2];
+    f32 base[2][4][4];
+    f32(*m)[4];
+    f32 t;
+    f32 rot;
+    f32 target;
+    f32 d;
+    f32 s;
+    s16 cur;
+    s16 prev;
+
+    cur = arg4;
+    obj[0] = func_8001D33C_main(mdl, D_8011A7D8_msetup);
+    func_8002367C_main(base[0], obj[0] + 0x58);
+    obj[1] = func_8001D33C_main(mdl, D_8011A800_msetup);
+    func_8002367C_main(base[1], obj[1] + 0x58);
+    t = 0.0f;
+    rot = D_8011A908_msetup;
+    target = D_80119F60_msetup[(s16)arg4];
+    prev = -1;
+    while (TRUE) {
+        u32 btn;
+        btn = func_8010D684_msetup(D_8011A948_msetup, btnPrev);
+        if (btn & 0x4000) {
+            HuAudFXPlay(4);
+            cur = -1;
+            break;
+        }
+        if (btn & 0x8000) {
+            HuAudFXPlay(0x139);
+            break;
+        }
+        if (btn & 0x900) {
+            if ((s16)cur != 0) {
+                HuAudFXPlay(1);
+            }
+            cur = 0;
+        } else if (btn & 0x600) {
+            if ((s16)cur == 0) {
+                HuAudFXPlay(1);
+            }
+            cur = 1;
+        }
+        if ((s16)prev != (s16)cur) {
+            {
+                s32 v = D_80119F8C_msetup[(s16)cur];
+                func_8010B82C_msetup(v);
+            }
+            D_8011A908_msetup = target = D_80119F60_msetup[(s16)cur];
+            if ((s16)prev >= 0) {
+                m = (f32(*)[4])(obj[(s16)prev] + 0x58);
+                func_8002367C_main(m, base[(s16)prev]);
+                func_80017CD0_main(m, 1.0f, 1.0f, 1.0f);
+            }
+            prev = cur;
+        }
+        if (target != rot) {
+            d = target - rot;
+            s = fabsf(d);
+            if (s > 180.0f) {
+                d = -d;
+            }
+            rot += (d < 0.0f) ? -24.0f : 24.0f;
+            if (rot > 360.0f) {
+                rot -= 360.0f;
+            } else if (rot < 0.0f) {
+                rot += 360.0f;
+            }
+            m = (f32(*)[4])(func_8001D33C_main(mdl, D_8011A7F8_msetup) + 0x58);
+            func_8002367C_main(m, mtx);
+            func_80017D24_main(m, 0.0f, 0.0f, rot);
+        }
+        t += 12.0f;
+        if (t >= 180.0f) {
+            t -= 180.0f;
+        }
+        s = sindf(t) * 0.5f + 1.0f;
+        m = (f32(*)[4])(obj[(s16)cur] + 0x58);
+        func_8002367C_main(m, base[(s16)cur]);
+        func_80017CD0_main(m, s, s, s);
+        HuPrcVSleep();
+    }
+    m = (f32(*)[4])(obj[(s16)prev] + 0x58);
+    func_8002367C_main(m, base[(s16)prev]);
+    func_80017CD0_main(m, 1.0f, 1.0f, 1.0f);
+    return (s16)cur;
+}
 
 void func_80115E78_msetup(s16 index, f32 x, f32 y, f32 z) {
     if (index >= 0 && HmfModelData[index].hmf != NULL) {
@@ -2342,7 +2436,7 @@ extern char D_8011A7E8_msetup[];
 extern char D_8011A7F0_msetup[];
 extern char D_8011A7F8_msetup[];
 extern char D_8011A800_msetup[];
-extern s32 D_8011A908_msetup;
+extern f32 D_8011A908_msetup;
 s16 func_801152C4_msetup(s16, s16, f32 (*)[4], s16 *, s32);
 s16 func_801157B8_msetup(s16, s16, s16 *, s16, MsetupRing *, omObjData *);
 s16 func_80115A9C_msetup(s16, s16, f32 (*)[4], s16 *, s32);
