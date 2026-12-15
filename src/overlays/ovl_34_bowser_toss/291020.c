@@ -277,7 +277,23 @@ s32 func_80109F20_bowser_toss(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80109F68_bowser_toss);
+s16 func_80109F68_bowser_toss(f32 x, f32 y, f32 z, f32 vy) {
+    s16 n = 0;
+    f32 limit;
+
+    if (y > 10.0) {
+        do {
+            y += vy;
+            vy -= 1.95996f;
+            if (vy < -250.0) {
+                vy = -250.0f;
+            }
+            n++;
+            limit = -(fabs(vy) / 250.0 * 100.0);
+        } while (y > limit + 10.0);
+    }
+    return n;
+}
 
 void func_8010A028_bowser_toss(void) {
     HuSprite_Unk84_Struct *spr;
