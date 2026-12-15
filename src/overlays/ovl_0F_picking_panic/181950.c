@@ -58,7 +58,7 @@ void func_80107A48_picking_panic(void);
 
 void func_8010B908_picking_panic(s32, s32);
 
-void func_8010B220_picking_panic(omObjData *, s32);
+void func_8010B220_picking_panic();
 
 void func_8010B8D0_picking_panic(s32);
 
@@ -823,7 +823,70 @@ void func_8010B1F4_picking_panic(omObjData *arg0) {
     arg0->func = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", func_8010B220_picking_panic);
+extern u16 D_8010EFBE_picking_panic;
+
+void func_8010B220_picking_panic(obj, player)
+    omObjData *obj;
+s8 player;
+{
+    s32 dirs[8] = { 2, 3, 7, 4, 5, 6, 8, 9 };
+    s32 bodies[8] = { 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 3 };
+    s32 shadows[8] = { 0xA1, 0xA1, 0xA1, 0xA1, 0xA1, 0xA1, 0xA1, 1 };
+    PPChrTbl tbl = D_8010E758_picking_panic;
+    s32 mots[2][8] = {
+        { 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0x1B },
+        { 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0x1C },
+    };
+    u16 chr;
+    u16 k;
+    u16 m;
+    s16 *mdl;
+
+    chr = D_8010EEE0_picking_panic[player]->unk03;
+    obj->model[0] = func_8000B108_main((dirs[chr] << 16) | bodies[chr], 0x4B9);
+    omSetSca(obj, 1.3f, 1.3f, 1.3f);
+    func_8001C2FC_main(obj->model[0], 0x600, 0x400);
+    func_8001C8A8_main(obj->model[0], (player >= 2) ? 2 : 1);
+    obj->model[1] = func_8000B108_main((dirs[chr] << 16) | shadows[chr], 0x4AD);
+    Hu3DModelScaleSet(obj->model[1], 1.3f, 1.3f, 1.3f);
+    func_8001C2FC_main(obj->model[1], 0x600, 0x400);
+    func_8001C8A8_main(obj->model[1], (player >= 2) ? 2 : 1);
+    D_8010EEE0_picking_panic[player]->unk06 = func_80017790_main(obj->model[1], 1, tbl.v[chr], (dirs[chr] << 16) | mots[0][chr]);
+    D_8010EEE0_picking_panic[player]->unk08 = ((s16(*)(s32))func_80017AD8_main)((dirs[chr] << 16) | mots[1][chr]);
+    func_8001C514_main(obj->model[1]);
+    D_8010EEE0_picking_panic[player]->unk0C = (rand8() & 1) ? 0x2F : 0x30;
+    func_8000B460_main(obj, 0, func_80017BB8_main((s16)chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main((s16)chr, 0x49));
+    func_8000B460_main(obj, 2, func_80017BB8_main((s16)chr, 0x4A));
+    func_8000B460_main(obj, 3, func_80017BB8_main((s16)chr, 0x1F));
+    func_8000B460_main(obj, 4, func_80017BB8_main((s16)chr, (s16)D_8010EEE0_picking_panic[player]->unk0C));
+    D_8010EEE0_picking_panic[player]->unk0C |= dirs[chr] << 16;
+    func_8001C5B4_main(obj->model[0], obj->motion[1]);
+    func_8001C6A8_main(obj->model[0], 12.0f);
+    func_8001C814_main(obj->model[0], 1, 1);
+    func_8001C5B4_main(obj->model[1], obj->motion[1]);
+    func_8001C6A8_main(obj->model[1], 12.0f);
+    func_8001C814_main(obj->model[1], 1, 1);
+    if (player % 2 == 1) {
+        for (k = 0; k < 3; k++) {
+            for (m = 0; m < 4; m++) {
+                mdl = D_8010EF18_picking_panic[player / 2][m][k] = &D_8010EF00_picking_panic[(player & 2) + m % 2]->model[k + ((m >> 1 == 0) ? 2 : 5)];
+                if (player / 2 == 0 && m == 0) {
+                    s32 files[3] = { 2, 3, 4 };
+
+                    *mdl = func_8000B108_main(files[k] | 0x300000, 0x8BD);
+                } else {
+                    *mdl = Hu3DModelLink(D_8010EF00_picking_panic[0]->model[k + 2]);
+                }
+                func_8001C8A8_main(*mdl, (player >= 2) ? 2 : 1);
+                func_8001C2FC_main(*mdl, 0x20000000, 0x20000000);
+                func_8001C258_main(*mdl, 4, 4);
+                Hu3DModelScaleSet(*mdl, 1.3f, 1.3f, 1.3f);
+            }
+        }
+    }
+    D_8010EFBE_picking_panic = 0;
+}
 
 void func_8010B8D0_picking_panic(s32 arg0) {
     func_8010B908_picking_panic(arg0, 0);
@@ -832,16 +895,6 @@ void func_8010B8D0_picking_panic(s32 arg0) {
 void func_8010B8EC_picking_panic(s32 arg0) {
     func_8010B908_picking_panic(arg0, 1);
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E9E0_picking_panic);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010EA00_picking_panic);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010EA20_picking_panic);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010EA40_picking_panic);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010EA80_picking_panic);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010EA8C_picking_panic);
 
