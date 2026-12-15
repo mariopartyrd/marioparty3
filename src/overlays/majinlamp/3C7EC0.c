@@ -215,7 +215,59 @@ void func_801067EC_majinlamp(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801069B8_majinlamp);
+void MBVecDirGet(Vec *arg0, Vec *arg1, Vec *arg2);
+f32 MBVecAngleGet(Vec *arg0);
+
+omObjData *func_801069B8_majinlamp(s32 player, Vec *target, s32 time, Object *model) {
+    Vec dir;
+    omObjData *obj;
+    f32 start;
+    f32 end;
+    s32 i;
+
+    if (model == NULL) {
+        MBVecDirGet(&GwPlayer[player].player_obj->coords, target, &dir);
+    } else {
+        MBVecDirGet(&model->coords, target, &dir);
+    }
+    obj = omAddObj(0x1000, 0, 0, -1, func_801067EC_majinlamp);
+    obj->work[0] = player;
+    obj->work[1] = time;
+    obj->rot.x = dir.x;
+    obj->rot.y = dir.y;
+    obj->rot.z = dir.z;
+    if (model == NULL) {
+        start = MBVecAngleGet(&GwPlayer[player].player_obj->rot);
+        end = MBVecAngleGet(&dir);
+        if (end < start) {
+            if (start - end >= 180.0f) {
+                end += 360.0f;
+            }
+        } else if (end - start >= 180.0f) {
+            start += 360.0f;
+        }
+    } else {
+        start = MBVecAngleGet(&model->rot);
+        end = MBVecAngleGet(&dir);
+        if (end < start) {
+            if (start - end >= 180.0f) {
+                end += 360.0f;
+            }
+        } else if (end - start >= 180.0f) {
+            start += 360.0f;
+        }
+    }
+    obj->scale.y = start;
+    obj->scale.x = (end - start) / time;
+    obj->data = model;
+    for (i = 0; i < 32; i++) {
+        if (D_80108350_majinlamp[i] == NULL) {
+            D_80108350_majinlamp[i] = obj;
+            break;
+        }
+    }
+    return obj;
+}
 
 void func_8001E888_main(s16, s32, f32, s32, s32, char *, s32);
 extern s32 D_80108124_majinlamp;
