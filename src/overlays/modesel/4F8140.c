@@ -1478,7 +1478,32 @@ omObjData *func_80109968_modesel(s32 arg0, s32 arg1) {
     return obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_80109A58_modesel);
+extern s32 D_8010F2C8_modesel;
+
+s32 func_80109A58_modesel(s32 pad) {
+    int sx = D_800CBB6E_main[pad];
+    int sy = D_800D20A1_main[pad];
+    s32 ax;
+    s32 ay;
+    s32 dir;
+
+    if (D_8010F2C8_modesel != 0) {
+        if ((sx == 0) & (sy == 0)) {
+            D_8010F2C8_modesel = 0;
+        }
+        return 0;
+    }
+    if ((sx != 0) | (sy != 0)) {
+        ax = (sx < 0) ? -sx : sx;
+        ay = (sy < 0) ? -sy : sy;
+        D_8010F2C8_modesel = (ay < ax)
+                                 ? ((ay * 2 < ax) ? ((sx < 0) ? 0x200 : 0x100)
+                                                  : ((sy > 0) ? ((sx < 0) ? 0xA00 : 0x900) : ((sx < 0) ? 0x600 : 0x500)))
+                                 : ((ax * 2 < ay) ? ((sy < 0) ? 0x400 : 0x800)
+                                                  : ((sy > 0) ? ((sx < 0) ? 0xA00 : 0x900) : ((sx < 0) ? 0x600 : 0x500)));
+    }
+    return D_8010F2C8_modesel;
+}
 
 void func_80109B74_modesel(void) {
     s32 i;
