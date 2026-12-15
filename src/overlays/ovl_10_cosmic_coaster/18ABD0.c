@@ -72,7 +72,86 @@ void func_80105D80_cosmic_coaster(omObjData *obj) {
     obj->func = func_80105DAC_cosmic_coaster;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80105DAC_cosmic_coaster);
+typedef struct CcCartWork {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 player1;
+    /* 0x04 */ s16 player2;
+    /* 0x06 */ u16 state;
+    /* 0x08 */ f32 z;
+} CcCartWork;
+extern u8 D_8010BB48_cosmic_coaster[2];
+extern u16 D_8010BB5C_cosmic_coaster;
+extern u16 D_8010BB5E_cosmic_coaster;
+extern s16 D_8010C05A_cosmic_coaster;
+u8 func_800E6F40_minigame(void);
+void func_800E6F0C_minigame(s32);
+void func_8004AB0C_main(s32);
+void func_80109900_cosmic_coaster(void);
+void func_8010869C_cosmic_coaster(omObjData *);
+
+void func_80105DAC_cosmic_coaster(omObjData *obj) {
+    CcCartWork *work;
+    CcCartWork *other;
+    s32 mask;
+    s32 i;
+
+    if (D_8010BB5C_cosmic_coaster == 0) {
+        switch (func_800E6F40_minigame()) {
+            case 0:
+                if (D_8010C050_cosmic_coaster == 0) {
+                    D_8010C05A_cosmic_coaster = 0;
+                    D_8010C050_cosmic_coaster = (s32)omAddObj(4, 0, 0, -1, func_8010869C_cosmic_coaster);
+                }
+                break;
+            case 2:
+                mask = 0;
+                for (i = 0; i < 2; i++) {
+                    work = D_8010C3B0_cosmic_coaster[i]->data;
+                    if (work->state == 1) {
+                        mask |= work->state << i;
+                    }
+                }
+                if (mask == 1 || mask == 2) {
+                    D_8010C3BC_cosmic_coaster = mask - 1;
+                } else if (mask == 3) {
+                    work = D_8010C3B0_cosmic_coaster[0]->data;
+                    other = D_8010C3B0_cosmic_coaster[1]->data;
+                    if (work->z > other->z) {
+                        D_8010C3BC_cosmic_coaster = 0;
+                    } else if (work->z < other->z) {
+                        D_8010C3BC_cosmic_coaster = 1;
+                    } else {
+                        D_8010C3BC_cosmic_coaster = rand8() & 1;
+                    }
+                } else {
+                    break;
+                }
+                func_800E6F0C_minigame(3);
+                break;
+            case 1:
+            case 4:
+                break;
+            case 3:
+                work = D_8010C3B0_cosmic_coaster[D_8010C3BC_cosmic_coaster]->data;
+                D_8010BB48_cosmic_coaster[0] = work->player1;
+                D_8010BB48_cosmic_coaster[1] = work->player2;
+                if (D_8010BB5E_cosmic_coaster == 0) {
+                    GwPlayer[work->player1].bonusCoin = 10;
+                    GwPlayer[work->player2].bonusCoin = 10;
+                    D_8010BB5E_cosmic_coaster = 1;
+                }
+                break;
+            case 5:
+                WipeCreateOut(0, 20);
+                D_8010BB5C_cosmic_coaster = 1;
+                break;
+        }
+    } else if (WipeStatGet() == 0) {
+        func_80109900_cosmic_coaster();
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80105FEC_cosmic_coaster);
 
