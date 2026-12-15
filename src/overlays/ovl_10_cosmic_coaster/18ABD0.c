@@ -7,7 +7,7 @@ extern s16 D_8010BB58_cosmic_coaster[];
 extern f32 D_8010BB84_cosmic_coaster[];
 extern s16 D_8010C058_cosmic_coaster;
 
-void func_80106758_cosmic_coaster(s32, s32);
+void func_80106758_cosmic_coaster(omObjData *, s16);
 
 extern s32 D_8010C050_cosmic_coaster;
 extern s32 D_8010C054_cosmic_coaster;
@@ -119,14 +119,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80106
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80106530_cosmic_coaster);
 
 void func_80106720_cosmic_coaster(s32 arg0) {
-    func_80106758_cosmic_coaster(arg0, 0);
+    func_80106758_cosmic_coaster((omObjData *)arg0, 0);
 }
 
 void func_8010673C_cosmic_coaster(s32 arg0) {
-    func_80106758_cosmic_coaster(arg0, 1);
+    func_80106758_cosmic_coaster((omObjData *)arg0, 1);
 }
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80106758_cosmic_coaster);
 
 typedef struct CosmicCoasterRaceData {
     /* 0x00 */ s16 unk0;
@@ -139,9 +137,102 @@ typedef struct CosmicCoasterRaceData {
     /* 0x20 */ u16 timer[2];
     /* 0x24 */ u16 flag[2];
     /* 0x28 */ s16 unk28;
-    /* 0x2A */ char unk2A[0x28];
+    /* 0x2A */ char unk2A[2];
+    /* 0x2C */ f32 unk2C[2];
+    /* 0x34 */ f32 unk34[2];
+    /* 0x3C */ f32 unk3C[2];
+    /* 0x44 */ s32 unk44[2];
+    /* 0x4C */ s16 unk4C[2];
+    /* 0x50 */ s16 unk50;
     /* 0x52 */ s16 unk52;
 } CosmicCoasterRaceData;
+extern s32 D_800A178C_main[][6];
+s16 func_8000B0D4_main(s32, s32);
+s32 func_80017B6C_main(s32, s32, s32);
+void func_8001FB34_main(s16, s32);
+void func_8001FBBC_main(s16, s32, s32, s32);
+void func_8001FBFC_main(s16, f32, f32, f32);
+void func_80106D10_cosmic_coaster(omObjData *);
+
+void func_80106758_cosmic_coaster(omObjData *obj, s16 side) {
+    CosmicCoasterRaceData *data;
+    s16 col;
+    s8 chr;
+    s32 i;
+    s32 n;
+    s32 base;
+
+    col = 2;
+    if (side == 0) {
+        col = 1;
+    }
+    data = obj->data = HuMemAllocTag(0x54, 0x7918);
+    data->unk0 = side;
+    data->unk8 = data->unkC = 0.0f;
+    data->unk6 = 0;
+    data->unk52 = -1;
+    for (n = 0, i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == side) {
+            data->player[n++] = i;
+        }
+    }
+    obj->model[0] = func_8000B108_main(0x310001, 0x206D9);
+    func_8001C8A8_main(obj->model[0], col);
+    obj->model[1] = func_8000B108_main(0x310002, 0x206D9);
+    obj->model[2] = func_8000B108_main(0x310003, 0x206D9);
+    func_8001C8A8_main(obj->model[1], col);
+    func_8001C8A8_main(obj->model[2], col);
+    func_8001FB34_main(obj->model[0], 1);
+    func_8001FBBC_main(obj->model[0], 0, 0, 0);
+    func_8001FBFC_main(obj->model[0], 0.0f, -127.0f, 0.0f);
+    data->unk50 = 0;
+    for (i = 0; i < 2; i++) {
+        if (!(GwPlayer[i].stat & 1)) {
+            data->unk50 = 1;
+        }
+        chr = GwPlayer[data->player[i]].chr;
+        base = D_800A178C_main[chr][0];
+        obj->model[i + 3] = func_8000B108_main(base | D_800A178C_main[chr][1], 0x206D9);
+        obj->model[i + 7] = func_8000B108_main(base | D_800A178C_main[chr][2], 0x206CD);
+        func_80017790_main(obj->model[i + 7], 2, chr, func_80017B6C_main(chr, 2, 1));
+        func_8001C514_main(obj->model[i + 7]);
+        func_8001C8A8_main(obj->model[i + 3], col);
+        func_8001C8A8_main(obj->model[i + 7], col);
+        data->unk2C[i] = 180.0f;
+        Hu3DModelRotSet(obj->model[i + 3], 0.0f, 180.0f, 0.0f);
+        data->unk34[i] = 125.0f;
+        obj->model[i + 5] = func_8000B0D4_main(9, 0x68D);
+        func_8001C8A8_main(obj->model[i + 5], col);
+        func_8000B460_main(obj, i, func_80017BB8_main(chr, 0));
+        func_8000B460_main(obj, i + 2, func_80017BB8_main(chr, 0x53));
+        func_8000B460_main(obj, i + 4, func_80017BB8_main(chr, 0x54));
+        func_8000B460_main(obj, i + 6, func_80017BB8_main(chr, 4));
+        func_8000B460_main(obj, i + 8, func_80017BB8_main(chr, 1));
+        func_8000B460_main(obj, i + 10, func_80017BB8_main(chr, 0x2F));
+        func_8000B460_main(obj, i + 12, func_80017BB8_main(chr, 0x36));
+        func_8001C5B4_main(obj->model[i + 3], obj->motion[i + 2]);
+        func_8001C814_main(obj->model[i + 3], 2, 2);
+        data->pos[i] = 0.0f;
+        data->tilt[i] = 0.0f;
+        data->timer[i] = 0;
+        data->flag[i] = 1;
+        data->unk3C[i] = 100000.0f;
+        data->unk44[i] = 0;
+        data->unk4C[i] = 0;
+        func_8001FB34_main(obj->model[i + 1], 1);
+        func_8001FBBC_main(obj->model[i + 1], 0, 0, 0);
+        func_8001FBFC_main(obj->model[i + 1], 0.0f, -127.0f, 0.0f);
+        func_8001FB34_main(obj->model[i + 3], 1);
+        func_8001FBBC_main(obj->model[i + 3], 0, 0, 0);
+        func_8001FBFC_main(obj->model[i + 3], 0.0f, -127.0f, 0.0f);
+        obj->work[0] = 0;
+    }
+    Hu3DModelPosSet(obj->model[1], data->pos[0], 125.0f, D_8010BB84_cosmic_coaster[0]);
+    Hu3DModelPosSet(obj->model[2], data->pos[1], 125.0f, D_8010BB84_cosmic_coaster[1]);
+    Hu3DModelPosSet(obj->model[3], data->pos[0], data->unk34[0], D_8010BB84_cosmic_coaster[0]);
+    Hu3DModelPosSet(obj->model[4], data->pos[1], data->unk34[1], D_8010BB84_cosmic_coaster[1]);
+    obj->func = func_80106D10_cosmic_coaster;
+}
 
 s16 func_8000D550_main(s16, f32, f32, f32);
 void func_8001FBBC_main(s16, s32, s32, s32);
