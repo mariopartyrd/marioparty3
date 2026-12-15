@@ -262,7 +262,33 @@ void func_80109DB8_bowser_toss(omObjData *obj, f32 rotY, Mtx *mtx) {
     func_80017CD0_main(mtx, obj->scale.x, obj->scale.y, obj->scale.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80109E4C_bowser_toss);
+typedef struct BowserTossMtxAnim {
+    /* 0x00 */ char unk00[0x60];
+    /* 0x60 */ f32 (*frames)[16];
+} BowserTossMtxAnim;
+void func_8010D918_bowser_toss(f32 *from, f32 *to, f32 *out, f32 t);
+
+void func_80109E4C_bowser_toss(BowserTossMtxAnim *anim, f32 *out, f32 time) {
+    s16 from;
+    s16 to;
+    f32 t;
+
+    if ((s16)time >= 29) {
+        to = 29;
+        t = 0.0f;
+        from = 29;
+    } else if ((s16)time <= 0) {
+        to = 0;
+        t = 0.0f;
+        from = 0;
+    } else {
+        to = (s16)time;
+        t = time - to;
+        from = to;
+        to++;
+    }
+    func_8010D918_bowser_toss(anim->frames[from], anim->frames[to], out, t);
+}
 
 s32 func_80109F20_bowser_toss(void) {
     BowserTossPlayer *player;
