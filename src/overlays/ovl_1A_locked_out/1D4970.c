@@ -1063,7 +1063,27 @@ void func_801090FC_locked_out(omObjData *arg0, func_800E1BA8_minigame_ObjData **
     *arg2 = temp_data->unk158;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109110_locked_out);
+extern u8 D_8010A704_locked_out[];
+void func_80109264_locked_out(omObjData *);
+
+void func_80109110_locked_out(void) {
+    s32 i;
+    s16 j;
+    u8 tmp;
+
+    for (i = 0; i < D_8010A676_locked_out; i++) {
+        D_8010A610_locked_out[i] = omAddObj(3, 5, 5, -1, func_80109264_locked_out);
+    }
+    for (i = 0; i < D_8010A676_locked_out; i++) {
+        D_8010A704_locked_out[i] = i;
+    }
+    for (i = D_8010A676_locked_out; i > 0; i--) {
+        j = (f32)(s32)func_80109D70_locked_out() * 1.52587890625e-05 * i;
+        tmp = D_8010A704_locked_out[i - 1];
+        D_8010A704_locked_out[i - 1] = D_8010A704_locked_out[j];
+        D_8010A704_locked_out[j] = tmp;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109264_locked_out);
 
