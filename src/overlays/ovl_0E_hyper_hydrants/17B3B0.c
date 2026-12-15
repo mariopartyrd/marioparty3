@@ -622,7 +622,7 @@ void func_80109484_hyper_hydrants(omObjData *obj) {
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80109588_hyper_hydrants);
 
 typedef struct HhPlayerWork {
-    /* 0x00 */ char pad0;
+    /* 0x00 */ s8 unk0;
     /* 0x01 */ s8 unk1;
     /* 0x02 */ s8 player;
     /* 0x03 */ char pad3;
@@ -632,7 +632,7 @@ typedef struct HhPlayerWork {
     /* 0x07 */ char pad7[5];
     /* 0x0C */ f32 size;
     /* 0x10 */ f32 unk10;
-    /* 0x14 */ char pad14[4];
+    /* 0x14 */ f32 unk14;
     /* 0x18 */ s16 unk18;
     /* 0x1A */ s8 unk1A;
     /* 0x1B */ char pad1B;
@@ -683,7 +683,74 @@ void func_801099A0_hyper_hydrants(omObjData *obj) {
     Hu3DModelScaleSet(obj->model[1], work->size, work->size, work->size);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80109B30_hyper_hydrants);
+void func_80109B30_hyper_hydrants(omObjData *obj) {
+    HhPlayerWork *work = obj->data;
+    s32 angle = 0;
+
+    if ((&D_8010BFE0_hyper_hydrants)[work->player]->trans.y > 0.0f) {
+        return;
+    }
+    if (work->unk14 == 0.0f) {
+        func_8001C258_main(obj->model[0], 4, 0);
+        func_8001C258_main(obj->model[1], 4, 0);
+    } else if (work->unk14 < 720.0f) {
+        angle = (s32)work->unk14 % 360;
+        obj->trans.y = sindf(work->unk14) * 200.0f;
+    } else {
+        obj->trans.y = 0.0f;
+    }
+    switch (work->unk0) {
+        case 0:
+            obj->trans.z += 6.0f;
+            if (work->unk14 < 720.0f) {
+                work->unk14 += 8.0f;
+                if (angle >= 180) {
+                    work->unk14 += 180.0f;
+                }
+            }
+            break;
+        case 1:
+            obj->trans.x -= 1.5f;
+            obj->trans.z += 8.0f;
+            if (work->unk14 < 720.0f) {
+                work->unk14 += 10.0f;
+                if (angle >= 180) {
+                    work->unk14 += 180.0f;
+                }
+            }
+            break;
+        case 2:
+            obj->trans.x += 1.5f;
+            obj->trans.z += 8.0f;
+            if (work->unk14 < 720.0f) {
+                work->unk14 += 10.0f;
+                if (angle >= 180) {
+                    work->unk14 += 180.0f;
+                }
+            }
+            break;
+        case 3:
+            obj->trans.x -= 1.5f;
+            obj->trans.z += 5.0f;
+            if (work->unk14 < 720.0f) {
+                work->unk14 += 6.0f;
+                if (angle >= 180) {
+                    work->unk14 += 180.0f;
+                }
+            }
+            break;
+        default:
+            obj->trans.x += 1.5f;
+            obj->trans.z += 5.0f;
+            if (work->unk14 < 720.0f) {
+                work->unk14 += 6.0f;
+                if (angle >= 180) {
+                    work->unk14 += 180.0f;
+                }
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80109E44_hyper_hydrants);
 
