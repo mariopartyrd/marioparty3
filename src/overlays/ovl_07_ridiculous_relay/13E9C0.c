@@ -273,7 +273,25 @@ void func_80105F48_ridiculous_relay(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_80106610_ridiculous_relay);
+typedef struct RrSprModelEntry {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ u8 pad[0x20];
+} RrSprModelEntry;
+extern RrSprModelEntry *D_800CBB60_main;
+s16 func_800329B4_main(void *);
+
+s16 func_80106610_ridiculous_relay(s32 file, s16 *out, s32 attr) {
+    void *data = DataRead(file);
+    s16 n = func_800329B4_main(data);
+    s16 spr;
+
+    HuMemMemoryFreePerm(data);
+    spr = HmfSprModelCreate((void *)-1, (u16)attr, 0);
+    *out = spr;
+    D_800CBB60_main[(u16)spr].unk02 = n;
+    return D_800CBB60_main[(u16)spr].model;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", func_801066A0_ridiculous_relay);
 
