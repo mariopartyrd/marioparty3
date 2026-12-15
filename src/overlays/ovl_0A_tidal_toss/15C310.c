@@ -91,7 +91,36 @@ void func_80105C00_tidal_toss(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
     out->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80105C80_tidal_toss);
+void func_8002367C_main(HuMtx4F dst, HuMtx4F src);
+
+void func_80105C80_tidal_toss(HuMtx4F src, HuMtx4F out) {
+    HuMtx4F m;
+    f32 c00;
+    f32 c10;
+    f32 c20;
+    f32 det;
+
+    func_8002367C_main(m, src);
+    c00 = m[1][1] * m[2][2] - m[1][2] * m[2][1];
+    c10 = m[1][2] * m[2][0] - m[1][0] * m[2][2];
+    c20 = m[1][0] * m[2][1] - m[1][1] * m[2][0];
+    det = c00 * m[0][0] + c10 * m[0][1] + c20 * m[0][2];
+    if (det != 0.0f) {
+        det = 1.0f / det;
+        out[0][0] = c00 * det;
+        out[1][0] = c10 * det;
+        out[2][0] = c20 * det;
+        out[0][1] = (m[0][2] * m[2][1] - m[0][1] * m[2][2]) * det;
+        out[0][2] = (m[0][1] * m[1][2] - m[0][2] * m[1][1]) * det;
+        out[1][1] = (m[0][0] * m[2][2] - m[0][2] * m[2][0]) * det;
+        out[1][2] = (m[0][2] * m[1][0] - m[0][0] * m[1][2]) * det;
+        out[2][1] = (m[0][1] * m[2][0] - m[0][0] * m[2][1]) * det;
+        out[2][2] = (m[0][0] * m[1][1] - m[0][1] * m[1][0]) * det;
+        out[0][3] = out[1][3] = out[2][3] = 0.0f;
+        out[3][3] = 1.0f;
+        func_80105C00_tidal_toss(out, -m[3][0], -m[3][1], -m[3][2], (Vec *)out[3]);
+    }
+}
 
 void func_80105E70_tidal_toss(Vec *pos, Vec2f *out) {
     f32 mf[4][4];
