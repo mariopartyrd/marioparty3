@@ -20,9 +20,9 @@ typedef struct BounceKnockData {
     /* 0x6C */ f32 friction;
 } BounceKnockData;
 
-extern s16 D_8010AEBC_bounce_n_trounce;
-extern s32 D_8010AEC0_bounce_n_trounce;
-extern s32 D_8010AEC4_bounce_n_trounce;
+extern u16 D_8010AEBC_bounce_n_trounce;
+extern omObjData *D_8010AEC0_bounce_n_trounce;
+extern omObjData *D_8010AEC4_bounce_n_trounce;
 extern s16 D_8010AECC_bounce_n_trounce;
 void func_80105CBC_bounce_n_trounce(omObjData *);
 
@@ -69,13 +69,67 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 
 void func_80105C84_bounce_n_trounce(omObjData *obj) {
     D_8010AEBC_bounce_n_trounce = 4;
-    D_8010AEC4_bounce_n_trounce = 0;
-    D_8010AEC0_bounce_n_trounce = 0;
+    D_8010AEC4_bounce_n_trounce = NULL;
+    D_8010AEC0_bounce_n_trounce = NULL;
     D_8010AECC_bounce_n_trounce = 1;
     obj->func = func_80105CBC_bounce_n_trounce;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80105CBC_bounce_n_trounce);
+extern u16 D_8010ABE8_bounce_n_trounce;
+extern s16 D_8010AEC8_bounce_n_trounce;
+extern s16 D_8010AECA_bounce_n_trounce;
+extern omObjData *D_8010AED4_bounce_n_trounce;
+u8 func_800E6F40_minigame(void);
+void func_800E6F0C_minigame(s32);
+void func_80108940_bounce_n_trounce(void);
+void func_80109AF0_bounce_n_trounce(omObjData *);
+void func_80109F68_bounce_n_trounce(omObjData *);
+void func_8010AB90_bounce_n_trounce(void);
+
+void func_80105CBC_bounce_n_trounce(omObjData *obj) {
+    if (D_8010ABE8_bounce_n_trounce == 0) {
+        switch (func_800E6F40_minigame()) {
+            case 0:
+                if (D_8010AEC0_bounce_n_trounce == NULL) {
+                    D_8010AEC8_bounce_n_trounce = 0;
+                    D_8010AEC0_bounce_n_trounce = omAddObj(4, 0, 0, -1, func_80109AF0_bounce_n_trounce);
+                    D_8010AED4_bounce_n_trounce->work[0] = 1;
+                }
+                break;
+            case 2:
+                func_80108940_bounce_n_trounce();
+                if (D_8010AEBC_bounce_n_trounce == 0) {
+                    D_8010AECC_bounce_n_trounce = 0;
+                    D_8010AED0_bounce_n_trounce->work[0] = 0;
+                    func_800E6F0C_minigame(3);
+                } else if (D_8010AEBC_bounce_n_trounce == 1) {
+                    D_8010AECC_bounce_n_trounce = 0;
+                    D_8010AED0_bounce_n_trounce->work[0] = 0;
+                    func_800E6F0C_minigame(3);
+                }
+                break;
+            case 3:
+                D_8010AED0_bounce_n_trounce->work[0] = 0;
+                func_80108940_bounce_n_trounce();
+                if (D_8010AEC4_bounce_n_trounce == NULL) {
+                    D_8010AECA_bounce_n_trounce = 0;
+                    D_8010AEC4_bounce_n_trounce = omAddObj(4, 0, 0, -1, func_80109F68_bounce_n_trounce);
+                }
+                break;
+            case 4:
+                func_80108940_bounce_n_trounce();
+                break;
+            case 5:
+                WipeCreateOut(0, 20);
+                HuAudSeqFadeOut(30);
+                func_8004AB0C_main(30);
+                D_8010ABE8_bounce_n_trounce = 1;
+                break;
+        }
+    } else if (WipeStatGet() == 0) {
+        func_8010AB90_bounce_n_trounce();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80105E4C_bounce_n_trounce);
 
