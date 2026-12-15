@@ -144,7 +144,44 @@ omObjData *func_80105CA8_majinlamp(s32 player, Vec *pos, s32 time, Object *targe
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105E2C_majinlamp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80106634_majinlamp);
+void func_80105E2C_majinlamp(omObjData *);
+
+omObjData *func_80106634_majinlamp(s32 target, Vec *pos, s32 time, Vec *rot) {
+    s32 player = -1;
+    omObjData *obj = omAddObj(0x1000, 0, 0, -1, func_80105E2C_majinlamp);
+    s32 i;
+
+    if (target >= 0) {
+        player = target;
+        target = 0;
+        obj->work[0] = player;
+    }
+    obj->work[1] = time;
+    obj->work[2] = time;
+    obj->trans.x = pos->x;
+    obj->trans.y = pos->y;
+    obj->trans.z = pos->z;
+    if (target == 0) {
+        obj->scale.x = (pos->x - GwPlayer[player].player_obj->coords.x) / time;
+        obj->scale.y = (pos->y - GwPlayer[player].player_obj->coords.y) / time;
+        obj->scale.z = (pos->z - GwPlayer[player].player_obj->coords.z) / time;
+    } else {
+        obj->scale.x = (pos->x - ((Object *)target)->coords.x) / time;
+        obj->scale.y = (pos->y - ((Object *)target)->coords.y) / time;
+        obj->scale.z = (pos->z - ((Object *)target)->coords.z) / time;
+    }
+    obj->rot.x = rot->x;
+    obj->rot.y = rot->y;
+    obj->rot.z = rot->z;
+    obj->data = (void *)target;
+    for (i = 0; i < 32; i++) {
+        if (D_80108350_majinlamp[i] == NULL) {
+            D_80108350_majinlamp[i] = obj;
+            break;
+        }
+    }
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801067EC_majinlamp);
 
