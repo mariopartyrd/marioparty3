@@ -165,6 +165,19 @@ typedef struct MsetupYesNo {
 } MsetupYesNo;
 extern s32 D_80119E18_msetup[];
 
+typedef struct MSetupMenuEntry {
+    /* 0x00 */ char pad0[3];
+    /* 0x03 */ s8 unk3;
+    /* 0x04 */ char pad4[5];
+    /* 0x09 */ u8 unk9;
+    /* 0x0A */ char padA[6];
+} MSetupMenuEntry; // sizeof 0x10
+
+typedef struct MSetupMenuView {
+    /* 0x00 */ char pad0[0x84];
+    /* 0x84 */ MSetupMenuEntry *entries;
+} MSetupMenuView;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -313,7 +326,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010CD14_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010CE8C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D060_msetup);
+void func_8010D060_msetup(MSetupMenuView *menu, s16 i) {
+    if (menu->entries[i].unk3 != -1) {
+        menu->entries[i].unk9 |= 0x80;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D094_msetup);
 
