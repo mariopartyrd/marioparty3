@@ -121,6 +121,13 @@ extern u8 D_8010D320_spotlight_swim[];
 extern u8 D_8010D340_spotlight_swim[];
 void func_80109C1C_spotlight_swim(omObjData *obj);
 
+typedef struct MgCamDef {
+    /* 0x00 */ f32 scissor[4];
+    /* 0x10 */ f32 viewport[6];
+    /* 0x28 */ f32 fov;
+} MgCamDef; // sizeof 0x2C
+extern MgCamDef D_8010D1D4_spotlight_swim[];
+
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
 }
@@ -651,7 +658,21 @@ void func_8010C900_spotlight_swim(omObjData *obj) {
 void func_8010CA00_spotlight_swim(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010CA08_spotlight_swim);
+void func_8010CA08_spotlight_swim(void) {
+    omObjData *obj;
+    s32 i;
+
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 1;
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    func_8000B710_main(1);
+    for (i = 0; i < 1; i++) {
+        ScissorSet(i, D_8010D1D4_spotlight_swim[i].scissor[0], D_8010D1D4_spotlight_swim[i].scissor[1], D_8010D1D4_spotlight_swim[i].scissor[2], D_8010D1D4_spotlight_swim[i].scissor[3]);
+        ViewportSet(i, D_8010D1D4_spotlight_swim[i].viewport[0], D_8010D1D4_spotlight_swim[i].viewport[1], D_8010D1D4_spotlight_swim[i].viewport[2], D_8010D1D4_spotlight_swim[i].viewport[3], D_8010D1D4_spotlight_swim[i].viewport[4], D_8010D1D4_spotlight_swim[i].viewport[5]);
+        Hu3DCamSetPerspective(i, D_8010D1D4_spotlight_swim[i].fov, 80.0f, 8000.0f);
+    }
+}
 
 void func_8010CB78_spotlight_swim(void) {
     Hu3DAnimInit(0x32);
