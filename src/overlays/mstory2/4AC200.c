@@ -1529,7 +1529,45 @@ void func_8011AC10_mstory2(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011AD8C_mstory2);
+extern s16 D_8011CA76_mstory2;
+void func_8011B464_mstory2(omObjData *);
+void func_80105EB4_mstory2(void);
+
+void func_8011AD8C_mstory2(void) {
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[3]].unk02, 0, 10, 2);
+    func_8001C624_main(D_8011C920_mstory2[12].obj->model[1], HmfModelData[D_8011C920_mstory2[12].obj->motion[0]].unk02, 0, 10, 0);
+    func_80106D58_mstory2(D_8011C920_mstory2[12].obj->model[1], D_8011CA7A_mstory2, D_8011CA76_mstory2);
+    D_8011C920_mstory2[12].func = func_8011B464_mstory2;
+    D_8011C920_mstory2[12].state = 1;
+    func_801060A4_mstory2();
+    func_801060F8_mstory2(0x5A81);
+    func_801060D4_mstory2();
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[0]].unk02, 0, 10, 2);
+    D_8011C920_mstory2[13].state = 1;
+    D_8011C920_mstory2[12].state = 2;
+    HuPrcSleep(20);
+    while (TRUE) {
+        if (D_8011C920_mstory2[12].state == 3) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    while (TRUE) {
+        HmfModelData[D_8011C920_mstory2[12].obj->model[1]].pos.y += 30.0f;
+        HmfModelData[D_8011C920_mstory2[13].obj->model[1]].pos.y += 60.0f;
+        HmfModelData[D_8011C920_mstory2[12].obj->model[2]].scale.x = HmfModelData[D_8011C920_mstory2[12].obj->model[2]].scale.z = HmfModelData[D_8011C920_mstory2[12].obj->model[2]].scale.z - 0.075f;
+        HmfModelData[D_8011C920_mstory2[13].obj->model[2]].scale.x = HmfModelData[D_8011C920_mstory2[13].obj->model[2]].scale.z = HmfModelData[D_8011C920_mstory2[13].obj->model[2]].scale.z - 0.075f;
+        if (HmfModelData[D_8011C920_mstory2[12].obj->model[1]].pos.y >= 500.0f) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    HuPrcVSleep();
+    func_80105EB4_mstory2();
+    D_8011C920_mstory2[13].func = func_8011AB7C_mstory2;
+    D_8011C920_mstory2[12].func = func_8011AB7C_mstory2;
+    D_8011C920_mstory2[14].func = func_8011AB7C_mstory2;
+}
 
 void func_8011B080_mstory2(void) {
     func_80106D58_mstory2(D_8011C920_mstory2[12].obj->model[1], D_8011CA7A_mstory2, D_8011CA78_mstory2);
