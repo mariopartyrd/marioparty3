@@ -213,7 +213,42 @@ void func_80108EC4_dizzy_dinghies(omObjData *obj, f32 x, f32 z) {
     obj->rot.z = data->tilt.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801090BC_dizzy_dinghies);
+typedef struct DinghyBoatWork {
+    /* 0x00 */ char unk00[0x48];
+    /* 0x48 */ f32 radius;
+    /* 0x4C */ char unk4C[0xD];
+    /* 0x59 */ s8 player;
+} DinghyBoatWork;
+extern f32 D_800EBE2C_minigame;
+extern f32 D_800EC5D8_minigame;
+extern Vec D_80109794_dizzy_dinghies;
+extern s32 D_80109E3C_dizzy_dinghies;
+u8 func_800E6E8C_minigame(void);
+
+void func_801090BC_dizzy_dinghies(omObjData *obj, f32 x, f32 z) {
+    DinghyBoatWork *work = obj->data;
+    f32 radius = work->radius;
+    f32 dist = HuSqrtf(D_800EBE2C_minigame * D_800EBE2C_minigame + D_800EC5D8_minigame * D_800EC5D8_minigame);
+
+    if (radius < dist || fabs(D_800EBE2C_minigame) > radius || fabs(D_800EC5D8_minigame) > radius) {
+        D_800EBE2C_minigame = D_80109794_dizzy_dinghies.x - x;
+        D_800EC5D8_minigame = D_80109794_dizzy_dinghies.z - z;
+    }
+    if (func_800E6E8C_minigame() == 2) {
+        if (D_80109E3C_dizzy_dinghies == 0) {
+            if (dist > 0.0f) {
+                if (dist < radius / 3.0f) {
+                    omVibrate(work->player, 2, 3, 10);
+                } else {
+                    omVibrate(work->player, 10, 0, 10);
+                }
+                D_80109E3C_dizzy_dinghies = 10;
+            }
+        } else {
+            D_80109E3C_dizzy_dinghies--;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80109238_dizzy_dinghies);
 
