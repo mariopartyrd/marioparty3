@@ -296,4 +296,10 @@ void func_80107C44_mgresultbattle(void) {
     func_8001C258_main(obj->model[3], 4, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107CA4_mgresultbattle);
+void func_80107CA4_mgresultbattle(void) {
+    omObjData *obj = D_80108F90_mgresultbattle;
+
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    func_8001C258_main(obj->model[3], 4, 4);
+}
