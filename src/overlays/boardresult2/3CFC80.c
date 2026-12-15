@@ -164,7 +164,32 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_8010992C_board
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80107964_boardresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108548_boardresult2);
+extern s32 D_801099C8_boardresult2;
+extern BoardResultSprites *D_801099CC_boardresult2;
+extern BoardResultSprites *D_801099D0_boardresult2;
+extern BoardResultSprites *D_801099D4_boardresult2;
+extern BoardResultSprites *D_801099D8_boardresult2[4];
+extern BoardResultSprites *D_801099E8_boardresult2;
+extern BoardResultSprites *D_801099EC_boardresult2;
+extern BoardResultSprites *D_801099F0_boardresult2;
+extern BoardResultSprites *D_801099F4_boardresult2;
+void func_800E4E64_name_81(s32);
+
+void func_80108548_boardresult2(void) {
+    s32 i;
+
+    func_800F4584_name_81(D_801099CC_boardresult2);
+    func_800F4584_name_81(D_801099D0_boardresult2);
+    func_800F4584_name_81(D_801099D4_boardresult2);
+    for (i = 0; i < 4; i++) {
+        func_800F4584_name_81(D_801099D8_boardresult2[i]);
+    }
+    func_800F4584_name_81(D_801099E8_boardresult2);
+    func_800F4584_name_81(D_801099EC_boardresult2);
+    func_800F4584_name_81(D_801099F0_boardresult2);
+    func_800F4584_name_81(D_801099F4_boardresult2);
+    func_800E4E64_name_81(D_801099C8_boardresult2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801085F8_boardresult2);
 
