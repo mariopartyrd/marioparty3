@@ -480,6 +480,12 @@ void func_80119680_w02();
 void func_80119360_w02(void);
 void func_80119438_w02(s16, f32, f32, f32);
 
+typedef struct W02ModelWork8 {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+} W02ModelWork8;
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -6791,7 +6797,12 @@ void func_801193DC_w02(void) {
     omDelObj(D_8011ED04_w02);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80119408_w02);
+void func_80119408_w02(s16 model, f32 a, f32 b) {
+    W02ModelWork8 *work = (W02ModelWork8 *)HmfModelData[model].unkBC;
+
+    work->unk08 = b;
+    work->unk0C = a;
+}
 
 void func_80119438_w02(s16 model, f32 a, f32 b, f32 c) {
     W02ModelWork *work = (W02ModelWork *)HmfModelData[model].unkBC;
