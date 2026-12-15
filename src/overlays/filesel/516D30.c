@@ -204,6 +204,12 @@ typedef struct FileselVec3 {
 } FileselVec3;
 extern FileselVec3 D_80112E68_filesel;
 
+typedef struct FileselScreenPos {
+    s32 x;
+    s32 y;
+} FileselScreenPos;
+extern FileselScreenPos D_801127BC_filesel[];
+
 void func_80105BF0_filesel(void) {
     func_80105C1C_filesel();
     func_801061D4_filesel();
@@ -993,7 +999,50 @@ void func_8010A978_filesel(s32 index) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112AF0_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_8010A9B4_filesel);
+void func_8010A9B4_filesel(s32 arg0, u32 index, s32 *outX, s32 *outY) {
+    s32 x = D_801127BC_filesel[index].x;
+    s32 y = D_801127BC_filesel[index].y;
+    Vec pos;
+    Vec2f screen;
+
+    switch (index) {
+        case 0:
+        case 1:
+        case 2:
+            func_801065B8_filesel(index, &pos.x, &pos.y, &pos.z);
+            pos.x += 30.0f;
+            pos.y += 300.0f;
+            Hu3DCam3DToScreen(0, &pos, &screen);
+            x = screen.x;
+            y = screen.y;
+            break;
+        case 3:
+        case 4:
+            x = D_801127BC_filesel[index].x;
+            y = D_801127BC_filesel[index].y;
+            break;
+        case 5:
+            HuVecCopyXYZ(&pos, -400.0f, 0.0f, 0.0f);
+            Hu3DCam3DToScreen(0, &pos, &screen);
+            x = screen.x + 31.0f;
+            y = 168;
+            break;
+        case 6:
+            HuVecCopyXYZ(&pos, 0.0f, 0.0f, 0.0f);
+            Hu3DCam3DToScreen(0, &pos, &screen);
+            x = screen.x + 31.0f;
+            y = 168;
+            break;
+        case 7:
+            HuVecCopyXYZ(&pos, 400.0f, 0.0f, 0.0f);
+            Hu3DCam3DToScreen(0, &pos, &screen);
+            x = screen.x + 31.0f;
+            y = 168;
+            break;
+    }
+    *outX = x;
+    *outY = y;
+}
 
 void func_8010AB1C_filesel(s32 arg0, u32 arg1) {
     s32 x;
