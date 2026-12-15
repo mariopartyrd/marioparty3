@@ -59,6 +59,15 @@ void func_8010FAF8_mstory1(void);
 void func_8010FC24_mstory1(void);
 void func_801103A8_mstory1(void);
 
+typedef struct MStory1BSoundSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[8];
+    /* 0x0C */ s32 active;
+    /* 0x10 */ s32 seNo;
+    /* 0x14 */ s32 handle;
+} MStory1BSoundSlot; // sizeof 0x18
+extern MStory1BSoundSlot D_80115A30_mstory1[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010BDC0_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C0C4_mstory1);
@@ -424,4 +433,36 @@ void func_8011032C_mstory1(u32 index) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_801103A8_mstory1);
+void func_801103A8_mstory1(void) {
+    s32 seNo;
+    s32 i;
+
+    while (TRUE) {
+        for (i = 0; i < 8; i++) {
+            if (D_80115A30_mstory1[i].active == 1 && HmfModelData[D_80115A30_mstory1[i].obj->model[1]].unk40 == 0.0f) {
+                seNo = D_80115A30_mstory1[i].seNo;
+                switch (i) {
+                    case 0:
+                        D_80115A30_mstory1[i].handle = CharFXPlay(seNo, GwStory.unk1);
+                        break;
+                    case 1:
+                        break;
+                    case 2:
+                        if (func_80106AFC_mstory1(3) == 0) {
+                            D_80115A30_mstory1[i].handle = CharFXPlay(seNo, 3);
+                        } else {
+                            D_80115A30_mstory1[i].handle = CharFXPlay(seNo, 1);
+                        }
+                        break;
+                    case 3:
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        break;
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
