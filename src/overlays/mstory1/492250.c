@@ -114,6 +114,11 @@ s32 func_80106AFC_mstory1(s32);
 void func_8010E4C4_mstory1(void);
 void func_8010E4CC_mstory1(omObjData *);
 
+extern MStory1ActorSlot D_80115A78_mstory1;
+extern Vec D_80115B14_mstory1;
+extern Vec D_801150E4_mstory1;
+void func_8010E80C_mstory1(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010BDC0_mstory1);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010C0C4_mstory1);
@@ -346,7 +351,38 @@ void func_8010E4CC_mstory1(omObjData *obj) {
     D_80115A64_mstory1 = func_8010CAD8_mstory1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory1/492250", func_8010E5FC_mstory1);
+void func_8010E5FC_mstory1(void) {
+    omObjData *obj = omAddObj(0x14, 4, 8, -1, NULL);
+
+    D_80115A78_mstory1.obj = obj;
+    D_80115A78_mstory1.unk08 = 0;
+    D_80115A78_mstory1.unk0C = 0;
+    obj->model[1] = func_8000B108_main(0xA002F, 0x2B9);
+    obj->model[2] = Hu3DModelLink(D_80115B50_mstory1);
+    Hu3DModelScaleSet(obj->model[2], 3.0f, 1.0f, 3.0f);
+    func_8000B460_main(obj, 0, 0xA0030);
+    func_8000B460_main(obj, 1, 0xA0035);
+    func_8000B460_main(obj, 2, 0xA0032);
+    func_8000B460_main(obj, 3, 0x1D0035);
+    func_8001C5B4_main(obj->model[1], obj->motion[1]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 90.0f, 0.0f);
+    D_80115B14_mstory1 = D_801150E4_mstory1;
+    Hu3DModelPosSet(obj->model[1], D_80115B14_mstory1.x, D_80115B14_mstory1.y, D_80115B14_mstory1.z);
+    Hu3DModelPosSet(obj->model[2], D_80115B14_mstory1.x, -5.0f, D_80115B14_mstory1.z);
+    omPrcSetDestructor(NULL, func_8010E80C_mstory1);
+    D_80115A78_mstory1.func = (void (*)(omObjData *))func_8010CAD8_mstory1;
+    while (TRUE) {
+        D_80115A78_mstory1.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010E80C_mstory1(void) {
 }
