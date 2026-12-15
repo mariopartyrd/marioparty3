@@ -188,7 +188,20 @@ void func_80106BC0_dorrie_dip(void) {
     omAddPrcObj(func_80106BEC_dorrie_dip, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106BEC_dorrie_dip);
+void func_80106BEC_dorrie_dip(void) {
+    DorrieDipFlags *work = D_8010A238_dorrie_dip->data;
+
+    func_8001C624_main(D_8010A238_dorrie_dip->model[0], HmfModelData[D_8010A238_dorrie_dip->motion[1]].unk02, 0, 10, 0);
+    work->flags |= 2;
+    while (HmfModelData[D_8010A238_dorrie_dip->model[0]].unk40 < D_800CCF58_main[HmfModelData[D_8010A238_dorrie_dip->model[0]].unk02].unk02) {
+        HuPrcVSleep();
+    }
+    func_8001C624_main(D_8010A238_dorrie_dip->model[0], HmfModelData[D_8010A238_dorrie_dip->motion[0]].unk02, 0, 10, 0);
+    func_8001C814_main(D_8010A238_dorrie_dip->model[0], 2, 2);
+    work->flags &= ~2;
+    func_800E6F0C_minigame(3);
+    omDelPrcObj(NULL);
+}
 
 void func_80106D50_dorrie_dip(void) {
     omObjData *obj = D_8010A238_dorrie_dip;
