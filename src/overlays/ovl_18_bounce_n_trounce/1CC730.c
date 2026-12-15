@@ -108,7 +108,18 @@ void func_80106764_bounce_n_trounce(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80106854_bounce_n_trounce);
+void func_80106854_bounce_n_trounce(omObjData *obj) {
+    BntHop *work = obj->data;
+
+    obj->trans.y += work->y;
+    work->y *= 1.22f;
+    if (obj->trans.y < -1500.0f) {
+        obj->trans.y = -1500.0f;
+        func_8001C258_main(obj->model[0], 4, 4);
+        work->state = 3;
+        obj->func = NULL;
+    }
+}
 
 void func_801068F4_bounce_n_trounce(omObjData *obj) {
     f32 angle = obj->work[0] / 10.0f;
