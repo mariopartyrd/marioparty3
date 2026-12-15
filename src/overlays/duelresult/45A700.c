@@ -277,7 +277,67 @@ void func_8010ACC4_duelresult(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/45A700", func_8010BDA4_duelresult);
+typedef struct DuelResultTex {
+    /* 0x00 */ u16 *data;
+    /* 0x04 */ s16 w;
+    /* 0x06 */ s16 h;
+} DuelResultTex;
+
+void func_8010BDA4_duelresult(s16 model, u32 file) {
+    HuSprite *sp;
+    u16 *pix;
+    DuelResultParticle *p;
+    s16 spr;
+    s16 grp;
+    s16 w;
+    s16 h;
+    s16 i;
+    s16 x;
+    s16 y;
+    s16 n;
+    s16 cnt;
+    f32 spd;
+    DuelResultBC *bc;
+
+    spr = func_8000B838_main(file);
+    grp = HuSprGrpCreate(1, 0);
+    func_80055024_main(grp, 0, spr, 0);
+    sp = HuSprGet(grp, 0);
+    pix = ((DuelResultTex *)sp->unk_84->unk00)->data;
+    w = ((DuelResultTex *)sp->unk_84->unk00)->w;
+    h = ((DuelResultTex *)sp->unk_84->unk00)->h;
+    for (i = 0, n = 0; i < w * h; i++) {
+        if (*pix++ == 0xFFFF) {
+            n++;
+        }
+    }
+    pix = ((DuelResultTex *)sp->unk_84->unk00)->data;
+    bc = (DuelResultBC *)HmfModelData[model].unkBC;
+    cnt = HmfModelData[model].hmf->unk1A;
+    p = bc->unk58;
+    for (y = 0, n = 0; y < h; y++) {
+        for (x = 0; x < w; x++) {
+            if (*pix++ == 0xFFFF && n < cnt) {
+                p = &bc->unk58[n];
+                p->unk18 = rand8() & 0xF;
+                p->unk24 = (x - w / 2) * 12;
+                p->unk28 = (h / 2 - y) * 12;
+                spd = 3.0f;
+                p->unk2C = 1.0f;
+                p->unk08 = spd;
+                p->unk04 = (s32)((u32)(rand8() * 5) >> 7) * 0.1f + spd;
+                n++;
+                p++;
+            }
+        }
+    }
+    for (i = 0; i < cnt - n; i++) {
+        p->unk08 = p->unk2C = p->unk0C = p->unk10 = p->unk14 = 0.0f;
+        p++;
+    }
+    HuSprGrpKill(grp);
+    HuSprKill(spr);
+}
 
 DuelResultParticle *func_8010C13C_duelresult(s16 model, f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, u8 r, u8 g, u8 b) {
     HmfData *h;
