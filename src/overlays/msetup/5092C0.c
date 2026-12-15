@@ -1480,7 +1480,12 @@ typedef struct MsetupSel5 {
 extern MsetupSel5 D_8011AA30_msetupSel;
 void func_8010B968_msetup(u32, s8);
 
-s16 func_80112F5C_msetup(s16 mode, u16 max, s16 *btnPrev, MsCurWork *w) {
+s16 func_80112F5C_msetup(mode, max, btnPrev, w)
+s16 mode;
+u16 max;
+s16 *btnPrev;
+MsCurWork *w;
+{
     s16 order[4];
     s16 c;
     s16 cnt;
@@ -1568,7 +1573,145 @@ s16 func_80112F5C_msetup(s16 mode, u16 max, s16 *btnPrev, MsCurWork *w) {
     return sel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801132C4_msetup);
+extern s32 D_80119B2C_msetup[];
+extern MsCurPos D_80119DFC_msetup[];
+extern MsCurPos *D_80119E0C_msetup[];
+extern MsetupRingGoal D_80119C48_msetup;
+extern MsetupRingGoal D_80119DC8_msetup;
+extern s16 D_8011A990_msetup;
+extern u8 D_8011AA41_msetup;
+
+s16 func_801132C4_msetup(s32 work) {
+    Process *procs[2];
+    MsetupSlideWork slides[2];
+    MsetupHelpWork help;
+    Array2D rings;
+    s16 mdl;
+    s16 btnPrev;
+    Process *helpPrc;
+    Process *prc;
+    MsetupSlideWork *s;
+    f32 rot;
+    s16 r;
+    s16 sel;
+    s16 state;
+    s32 i;
+    s32 mode;
+
+    ((UnkStarLift *)work)->unk4 = 0;
+    func_8010B998_msetup();
+    func_8010E4BC_msetup(&rings, 2, 90.0f);
+    func_8010E4D8_msetup(rings, 2);
+    mdl = func_8000B108_main(0x140007, 0x289);
+    func_8001C448_main(mdl);
+    func_8001C258_main(mdl, 4, 4);
+    Hu3DModelScaleSet(mdl, 1.0f, 1.0f, 1.0f);
+    Hu3DModelPosSet(mdl, 0.0f, -300.0f, -280.0f);
+    func_8001C814_main(mdl, 1, 1);
+    if (_CheckFlag(0x2D)) {
+        func_8001C6A8_main(mdl, D_800CCF58_main[HmfModelData[mdl].unk02].unk02);
+        mode = 4;
+    } else {
+        func_8001C6A8_main(mdl, 0.0f);
+        mode = 3;
+    }
+    if (D_8011AA41_msetup == 1) {
+        Hu3DModelRotSet(mdl, 180.0f, 0.0f, 0.0f);
+    }
+    help.cmd = 0;
+    help.sel = mdl;
+    help.mode = mode;
+    helpPrc = omAddPrcObj(func_80112804_msetup, 0x3F00, 0x800, 0);
+    helpPrc->user_data = &help;
+    for (i = 0; i < 2; i++) {
+        prc = omAddPrcObj(func_8010D6D0_msetup, 0x3F00, 0x800, 0);
+        procs[i] = prc;
+        s = &slides[i];
+        prc->user_data = s;
+        s->pos.x = 0xA0;
+        s->pos.y = 0x78;
+        if (i == 1 && mode == 4) {
+            s->tbl = D_80119DFC_msetup;
+        } else {
+            s->tbl = D_80119E0C_msetup[i];
+        }
+        s->file = D_80119B2C_msetup[1 - i];
+        s->idx = -1;
+        s->cmd = 0;
+        s->time = 0;
+        s->attr = 0;
+    }
+    HuAudFXPlay(0x2D9);
+    func_8010E8C8_msetup(&rings, 2, 0xF, 720.0f, 565.0f, 0.1f, 1.0f, 1);
+    Hu3DModelPosSet(mdl, 0.0f, 300.0f, -280.0f);
+    D_8011A990_msetup = 1;
+    Hu3DModelScaleSet(mdl, 0.1f, 0.1f, 0.1f);
+    func_8001C258_main(mdl, 4, 0);
+    if (D_8011AA41_msetup == 1) {
+        help.cmd = 3;
+    } else {
+        help.cmd = 1;
+    }
+    func_8010E52C_msetup((MsetupRing *)rings, &D_80119DC8_msetup, 2, 7, &mdl, 1, 0.1f, 1.2f);
+    state = (D_8011AA41_msetup == 1) ? 2 : 1;
+    sel = 0;
+    do {
+        switch (state) {
+            case 1:
+                r = func_80112E08_msetup(sel, &btnPrev, (MsCurWork *)&slides[0]);
+                if (r < 0) {
+                    ((UnkStarLift *)work)->unk4 = -1;
+                    state = -1;
+                } else {
+                    sel = r;
+                    state++;
+                    rot = 0.0f;
+                    help.cmd = 5;
+                    for (i = 0; i < 7; i++) {
+                        rot += 180.0f / 7.0f;
+                        Hu3DModelRotSet(mdl, rot, 0.0f, 0.0f);
+                        HuPrcVSleep();
+                    }
+                }
+                break;
+            case 2:
+                if (func_80112F5C_msetup(sel, mode, &btnPrev, (MsCurWork *)&slides[1]) < 0) {
+                    if (D_8011AA41_msetup == 1) {
+                        ((UnkStarLift *)work)->unk4 = -1;
+                        state = -1;
+                    } else {
+                        state = 1;
+                        rot = 180.0f;
+                        help.cmd = 5;
+                        for (i = 0; i < 7; i++) {
+                            rot -= 180.0f / 7.0f;
+                            Hu3DModelRotSet(mdl, rot, 0.0f, 0.0f);
+                            HuPrcVSleep();
+                        }
+                    }
+                } else {
+                    state = -1;
+                }
+                break;
+        }
+        HuPrcVSleep();
+    } while (state > 0);
+    help.cmd = 6;
+    func_8010E52C_msetup((MsetupRing *)rings, &D_80119C48_msetup, 2, 7, &mdl, 1, 1.1f, 0.0f);
+    slides[0].cmd = -1;
+    slides[1].cmd = -1;
+    help.cmd = 7;
+    HuAudFXPlay(0x2DA);
+    func_8010E8C8_msetup(&rings, 2, 7, 360.0f, 400.0f, 1.0f, 0.1f, 1);
+    omDelPrcObj(helpPrc);
+    omDelPrcObj(procs[0]);
+    omDelPrcObj(procs[1]);
+    for (i = 0; i < 2; i++) {
+        func_8001ACDC_main(rings[i][12]);
+    }
+    func_8001ACDC_main(mdl);
+    return 0;
+}
 
 u16 HmfAnimRead(void *, s32, char *);
 void func_80032FC0_main(s16, s32, s32);
