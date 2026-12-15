@@ -611,7 +611,52 @@ s32 func_801086E4_koopa(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801087F0_koopa);
+void func_801087F0_koopa(void) {
+    s32 avg;
+    s32 maxGain;
+    s32 maxPlayer;
+    s32 i;
+    s32 isMax;
+
+    avg = 0;
+    for (i = 0; i < 4; i++) {
+        avg += GwPlayer[i].coin;
+    }
+    HuAudFXPlay(0x152);
+    avg /= 4;
+    maxGain = 0;
+    maxPlayer = 0;
+    for (i = 0; i < 4; i++) {
+        func_800F5828_shared_board(i);
+        if (maxGain < avg - GwPlayer[i].coin) {
+            maxGain = avg - GwPlayer[i].coin;
+            maxPlayer = i;
+        }
+    }
+    for (i = 0; i < 60; i++) {
+        MBStatusColorSet(0, i % 5);
+        MBStatusColorSet(1, i % 5);
+        MBStatusColorSet(2, i % 5);
+        MBStatusColorSet(3, i % 5);
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 4; i++) {
+        isMax = i == maxPlayer;
+        MBCoinTakeCreateSound(i, -(GwPlayer[i].coin - avg), isMax);
+    }
+    for (i = 0; i < 30; i++) {
+        MBStatusColorSet(0, i % 5);
+        MBStatusColorSet(1, i % 5);
+        MBStatusColorSet(2, i % 5);
+        MBStatusColorSet(3, i % 5);
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 4; i++) {
+        MBStatusColorSet(i, GwPlayer[i].color);
+        func_800F591C_shared_board(i);
+    }
+    omDelPrcObj(0);
+}
 
 void func_801087F0_koopa(void);
 
