@@ -93,9 +93,6 @@ typedef struct HmfUnk98F {
 extern s32 D_800A178C_main[][6];
 void func_80108E8C_awful_tower(omObjData *);
 
-
-
-
 typedef struct AwfulTowerSpr24 {
     /* 0x00 */ s16 unk0;
     /* 0x02 */ s16 unk2;
@@ -399,7 +396,38 @@ void func_801061FC_awful_tower(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106A9C_awful_tower);
+void func_8001FB34_main(s16, s32);
+void func_8001FBBC_main(s16, s32, s32, s32);
+void func_8001FBFC_main(s16, f32, f32, f32);
+void func_800E139C_minigame(omObjData *, f32, f32, f32, f32, f32);
+void func_800E1468_minigame(omObjData *);
+
+void func_80106A9C_awful_tower(omObjData *obj) {
+    AwfulTowerHostWork *work;
+
+    obj->model[0] = -1;
+    obj->model[0] = func_8000B0A0_main(0x460006, 0x499);
+    func_8001C2FC_main(obj->model[0], 0x600, 0);
+    func_8001FB34_main(obj->model[0], 1);
+    func_8001FBBC_main(obj->model[0], 0xFF, 0xFF, 0xFF);
+    func_8001FBFC_main(obj->model[0], 0.0f, 0.0f, 127.0f);
+    obj->trans.y = obj->trans.z = 0.0f;
+    obj->trans.x = 1500.0f;
+    obj->trans.y = -60.0f;
+    obj->trans.z = 300.0f;
+    omSetRot(obj, 90.0f, 0.0f, 0.0f);
+    omSetSca(obj, 1000.0f, 1.0f, 1.0f);
+    work = HuMemAllocTag(sizeof(AwfulTowerHostWork), 0x7918);
+    obj->data = work;
+    memset(work, 0, sizeof(AwfulTowerHostWork));
+    work->unk03 = 1;
+    func_800E139C_minigame(obj, 0.0f, -670.0f, -380.0f, 670.0f, 250.0f);
+    func_800E1304_minigame(obj, 1.0f);
+    func_800E1310_minigame(obj, 6.0f);
+    func_800E1468_minigame(obj);
+    work->unk04 = 0;
+    obj->func = NULL;
+}
 
 s32 func_80106C44_awful_tower(omObjData *src, omObjData *obj) {
     AwfulTowerPlayerWork *work = obj->data;
