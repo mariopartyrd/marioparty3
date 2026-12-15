@@ -51,7 +51,7 @@ extern u32 D_8010D4D4_duelresult[];
 extern s32 *D_8010D628_duelresult[];
 extern GW_SYSTEM GwSystem;
 
-extern omObjData *D_8010D8C8_duelresult[];
+extern Object *D_8010D8C8_duelresult[];
 
 extern s32 D_8010D914_duelresult[];
 extern void *D_8010D91C_duelresult[];
@@ -154,8 +154,8 @@ void func_80106C4C_duelresult(omObjData *obj) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        D_8010D8C8_duelresult[i]->trans.x = sindf(obj->rot.x);
-        D_8010D8C8_duelresult[i]->trans.z = cosdf(obj->rot.x);
+        D_8010D8C8_duelresult[i]->rot.x = sindf(obj->rot.x);
+        D_8010D8C8_duelresult[i]->rot.z = cosdf(obj->rot.x);
     }
     if (obj->work[0] == 0) {
         obj->rot.x += 20.0f;
@@ -169,7 +169,17 @@ void func_80106C4C_duelresult(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80106D48_duelresult);
+void func_80106D48_duelresult(omObjData *obj) {
+    Object *target = D_8010D8C8_duelresult[obj->work[1]];
+
+    obj->work[0]++;
+    target->coords.x += sindf(obj->work[0] * 180.0f / obj->work[2]) * -700.0f;
+    target->coords.y += sindf(obj->work[0] * 180.0f / obj->work[2]) * 0.0f;
+    target->coords.z += sindf(obj->work[0] * 180.0f / obj->work[2]) * 0.0f;
+    if (obj->work[0] == obj->work[2]) {
+        omDelObj(obj);
+    }
+}
 
 extern Object *D_8010D8E0_duelresult;
 
