@@ -467,7 +467,71 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80108
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80108788_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80108F34_hyper_hydrants);
+typedef struct HhTankWork {
+    /* 0x00 */ s8 side;
+    /* 0x01 */ char unk01[2];
+    /* 0x03 */ s8 unk3;
+    /* 0x04 */ char unk04[8];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[8];
+} HhTankWork;
+extern char D_8010BEF0_hyper_hydrants[];
+extern s32 D_8010BF48_hyper_hydrants;
+extern u8 D_8010BF4B_hyper_hydrants;
+extern s32 D_8010BFA0_hyper_hydrants;
+extern s32 D_8010BFA4_hyper_hydrants;
+void func_801091B0_hyper_hydrants(omObjData *);
+void func_80012B14_main(s16 camIndex, Vec *worldPos, Vec *outPos);
+s16 HmfAnimRead(HmfData *, s32, char *);
+
+void func_80108F34_hyper_hydrants(omObjData *obj) {
+    Vec pos;
+    f32 out[2];
+    HhTankWork *work;
+    s16 model;
+
+    obj->func = func_801091B0_hyper_hydrants;
+    work = obj->data = HuMemAllocTag(sizeof(HhTankWork), 0x7918);
+    memset(work, 0, sizeof(HhTankWork));
+    work->side = D_8010BF4B_hyper_hydrants;
+    work->unk3 = 0;
+    work->unk14 = 0;
+    if (work->side == 0) {
+        obj->trans.x = -800.0f;
+    } else {
+        obj->trans.x = 800.0f;
+    }
+    obj->trans.y = 800.0f;
+    obj->trans.z = -700.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 3.0f;
+    pos.x = obj->trans.x;
+    pos.y = obj->trans.y + 200.0f;
+    pos.z = obj->trans.z;
+    if (work->side == 0) {
+        func_80012B14_main(0, &pos, (Vec *)out);
+    } else {
+        func_80012B14_main(1, &pos, (Vec *)out);
+    }
+    D_8010BFA0_hyper_hydrants = out[0];
+    D_8010BFA4_hyper_hydrants = out[1];
+    model = obj->model[0] = func_8000B108_main(0xA008A, 0x289);
+    if (work->side == 0) {
+        HmfAnimRead(HmfModelData[model].hmf, 0xA008C, D_8010BEF0_hyper_hydrants);
+        func_8001C8A8_main(obj->model[0], 1);
+    } else {
+        func_80032694_main(HmfModelData[model].hmf, 0, 0, D_8010BEF0_hyper_hydrants);
+        func_8001C8A8_main(obj->model[0], 2);
+    }
+    func_8001C448_main(model);
+    func_8001C514_main(model);
+    obj->model[1] = func_8000B108_main(0x2F0003, 0x99);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    work->unkC = 0.1f;
+    Hu3DModelScaleSet(obj->model[1], work->unkC, work->unkC, work->unkC);
+    D_8010BF48_hyper_hydrants++;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", D_8010BEF0_hyper_hydrants);
 
