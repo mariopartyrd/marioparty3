@@ -132,8 +132,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801067
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106A60_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106C54_ice_rink_risk);
-
 typedef struct IceRinkSkaterWork {
     /* 0x00 */ char unk00[0x38];
     /* 0x38 */ f32 speed;
@@ -146,6 +144,43 @@ typedef struct IceRinkSkaterWork {
     /* 0x58 */ char unk58;
     /* 0x59 */ s8 player;
 } IceRinkSkaterWork;
+
+extern s32 D_8010863C_ice_rink_risk[];
+extern f32 D_800EB744_minigame;
+extern f32 D_800EB748_minigame;
+extern f32 D_800EB774_minigame;
+
+void func_80106C54_ice_rink_risk(omObjData *obj) {
+    IceRinkSkaterWork *work = obj->data;
+    f32 x = obj->trans.x;
+    f32 y = obj->trans.y;
+    f32 z = obj->trans.z;
+    f32 speed;
+
+    if (D_8010863C_ice_rink_risk[work->player] == 0) {
+        if (work->speed != -D_800EB744_minigame) {
+            work->speed = -D_800EB744_minigame;
+        }
+    }
+    speed = work->speed;
+    if (speed > D_800EB774_minigame) {
+        speed = D_800EB774_minigame;
+    }
+    y += speed * speed * (work->speed >= 0.0f ? -35.0f : 35.0f);
+    work->speed += D_800EB748_minigame * 0.5f;
+    x += sindf(work->angle) * work->unk40;
+    z += cosdf(work->angle) * work->unk40;
+    if (HuSqrtf(x * x + y * y + z * z) > 2000.0f) {
+        obj->func = NULL;
+        func_8001C258_main(obj->model[0], 4, 4);
+    }
+    func_8001C258_main(obj->model[1], 4, 4);
+    D_8010863C_ice_rink_risk[work->player]++;
+    obj->trans.x = x;
+    obj->trans.y = y;
+    obj->trans.z = z;
+}
+
 extern u16 D_801086EA_ice_rink_risk;
 extern u16 D_801086EE_ice_rink_risk;
 extern u8 D_801086F3_ice_rink_risk;
