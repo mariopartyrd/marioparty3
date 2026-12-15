@@ -268,7 +268,9 @@ typedef struct HydrantSetupEnt {
 } HydrantSetupEnt;
 
 typedef struct HydrantSetupWork {
-    /* 0x000 */ char unk000[0x59];
+    /* 0x000 */ char unk000[0x57];
+    /* 0x057 */ s8 unk57;
+    /* 0x058 */ char unk058;
     /* 0x059 */ s8 player;
     /* 0x05A */ char unk05A[0xFE];
     /* 0x158 */ HydrantSetupEnt *unk158;
@@ -410,7 +412,169 @@ void func_80106238_hyper_hydrants(omObjData *obj) {
     D_8010BE35_hyper_hydrants++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80106A50_hyper_hydrants);
+extern s8 D_8010BFAC_hyper_hydrants[];
+extern u8 D_8010BE24_hyper_hydrants;
+extern u8 D_8010BE25_hyper_hydrants;
+extern s16 D_800EB934_minigame;
+s32 func_800E6E9C_minigame();
+void func_80107238_hyper_hydrants(omObjData *obj);
+
+void func_80106A50_hyper_hydrants(omObjData *obj) {
+    HydrantSetupWork *data;
+    HydrantSetupEnt *e;
+    s16 side;
+    s32 n;
+
+    switch (func_800E6E8C_minigame()) {
+        case 0:
+        case 1:
+            func_8001C6A8_main(obj->model[2], HmfModelData[obj->model[0]].unk40);
+            break;
+        case 2:
+            data = obj->data;
+            e = data->unk158;
+            if (data->player == D_8010BFA8_hyper_hydrants || data->player == D_8010BFA9_hyper_hydrants) {
+                func_80107238_hyper_hydrants(obj);
+                break;
+            }
+            if (!(GwPlayer[data->player].stat & 1)) {
+                if (((D_800CBB6E_main[data->unk57] < 0) ? -D_800CBB6E_main[data->unk57] : D_800CBB6E_main[data->unk57]) > 0 && obj->rot.y > 120.0f && obj->rot.y < 240.0f) {
+                    func_8001C814_main(obj->model[0], 1, 2);
+                } else {
+                    func_8001C814_main(obj->model[0], 1, 1);
+                }
+            }
+            e->sin1 = sindf(obj->rot.y - 40.0f);
+            e->cos1 = cosdf(obj->rot.y - 40.0f);
+            e->sin2 = sindf(obj->rot.y - 140.0f);
+            e->cos2 = cosdf(obj->rot.y - 140.0f);
+            side = data->player != D_8010BFAA_hyper_hydrants;
+            switch (D_8010BFAC_hyper_hydrants[side]) {
+                case 0:
+                    func_8004AAD0_main((&D_8010C022_hyper_hydrants)[side], 0);
+                    break;
+                case 1:
+                    func_8004AAD0_main((&D_8010C022_hyper_hydrants)[side], 0x54);
+                    HuAudFXPitchSet((&D_8010C022_hyper_hydrants)[side], -300);
+                    break;
+                case 2:
+                    func_8004AAD0_main((&D_8010C022_hyper_hydrants)[side], 0x5B);
+                    HuAudFXPitchSet((&D_8010C022_hyper_hydrants)[side], -200);
+                    break;
+                case 3:
+                    func_8004AAD0_main((&D_8010C022_hyper_hydrants)[side], 0x62);
+                    HuAudFXPitchSet((&D_8010C022_hyper_hydrants)[side], -100);
+                    break;
+                case 4:
+                    func_8004AAD0_main((&D_8010C022_hyper_hydrants)[side], 0x70);
+                    HuAudFXPitchSet((&D_8010C022_hyper_hydrants)[side], 100);
+                    break;
+                case 5:
+                    func_8004AAD0_main((&D_8010C022_hyper_hydrants)[side], 0x77);
+                    HuAudFXPitchSet((&D_8010C022_hyper_hydrants)[side], 200);
+                    break;
+                default:
+                    func_8004AAD0_main((&D_8010C022_hyper_hydrants)[side], 0x7F);
+                    HuAudFXPitchSet((&D_8010C022_hyper_hydrants)[side], 300);
+                    break;
+            }
+            break;
+        case 3:
+            data = obj->data;
+            if ((u16)func_800E6E9C_minigame() == 0) {
+                side = 0;
+                HuAudFXStop((&D_8010C022_hyper_hydrants)[side]);
+                HuAudFXStop((&D_8010C022_hyper_hydrants)[side + 1]);
+                HuAudFXPlay(0x36B);
+                func_8001C624_main(obj->model[0], HmfModelData[obj->motion[0]].unk02, 0, 0x1E, 2);
+                func_8001C258_main(obj->model[2], 4, 4);
+                switch (GwPlayer[data->player].group) {
+                    case 0:
+                    case 1:
+                        if ((s8)D_8010BE24_hyper_hydrants > (s8)D_8010BE25_hyper_hydrants) {
+                            D_8010BF60_hyper_hydrants.unk_06 = 1;
+                            if (D_8010BF60_hyper_hydrants.unk_18[0] == 0xFF) {
+                                D_8010BF60_hyper_hydrants.unk_18[0] = data->player;
+                            } else {
+                                D_8010BF60_hyper_hydrants.unk_18[1] = data->player;
+                            }
+                        } else if ((s8)D_8010BE24_hyper_hydrants == (s8)D_8010BE25_hyper_hydrants) {
+                            D_8010BF60_hyper_hydrants.unk_06 = 4;
+                        }
+                        break;
+                    case 2:
+                    case 3:
+                        if ((s8)D_8010BE24_hyper_hydrants < (s8)D_8010BE25_hyper_hydrants) {
+                            D_8010BF60_hyper_hydrants.unk_06 = 1;
+                            if (D_8010BF60_hyper_hydrants.unk_18[0] == 0xFF) {
+                                D_8010BF60_hyper_hydrants.unk_18[0] = data->player;
+                            } else {
+                                D_8010BF60_hyper_hydrants.unk_18[1] = data->player;
+                            }
+                        } else if ((s8)D_8010BE24_hyper_hydrants == (s8)D_8010BE25_hyper_hydrants) {
+                            D_8010BF60_hyper_hydrants.unk_06 = 4;
+                        }
+                        break;
+                }
+            }
+            if (((obj->rot.y > 0.0f) ? obj->rot.y : 0.0f - obj->rot.y) > 20.0f) {
+                obj->rot.y -= 20.0f;
+            } else {
+                obj->rot.y = 0.0f;
+            }
+            if (((u32)D_800A178C_main[GwPlayer[data->player].chr][0] >> 16) == 6 && (D_8010BFA8_hyper_hydrants == data->player || D_8010BFA9_hyper_hydrants == data->player)) {
+                obj->trans.z += 5.0f;
+                if (obj->trans.z > 18.7f) {
+                    obj->trans.z = 18.7f;
+                }
+                Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+            }
+            break;
+        case 4:
+            if (D_800EB934_minigame != 0) {
+                data = obj->data;
+                if (data->player == D_8010BF60_hyper_hydrants.unk_18[0] || data->player == D_8010BF60_hyper_hydrants.unk_18[1]) {
+                    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[3]].unk02, 0, 0x1E, 2);
+                    switch (GwPlayer[data->player].chr) {
+                        case 0:
+                        default:
+                            n = 2;
+                            break;
+                        case 1:
+                            n = 3;
+                            break;
+                        case 2:
+                            n = 7;
+                            break;
+                        case 3:
+                            n = 4;
+                            break;
+                        case 4:
+                            n = 5;
+                            break;
+                        case 5:
+                            n = 6;
+                            break;
+                        case 6:
+                            n = 8;
+                            break;
+                        case 7:
+                            n = 9;
+                            break;
+                    }
+                    func_80045ED0_main((n << 16) | 0x2F);
+                    GwPlayer[data->player].bonusCoin += 10;
+                } else {
+                    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[4]].unk02, 0, 0x1E, 2);
+                }
+            } else if (HmfModelData[obj->model[0]].unk40 >= 118.0f) {
+                func_8001C814_main(obj->model[0], 1, 1);
+            }
+            break;
+        case 5:
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80107238_hyper_hydrants);
 
