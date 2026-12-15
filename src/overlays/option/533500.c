@@ -2446,7 +2446,235 @@ void func_8010C224_option(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010C3E4_option);
+extern s32 D_801138C8_option[8];
+extern OptWinRect D_801138EC_option[6];
+extern const OptRecPageMsgs D_80113D78_option;
+void func_8010C3E4_option(s32 arg0, s16 arg1, s16 arg2) {
+    s16 win[12];
+    s16 icon[8];
+    s16 digit[16];
+    s16 spr;
+    s16 esp;
+    s16 cur;
+    s16 iconSpr;
+    s16 digitSpr;
+    s32 sel = 0;
+    OptRecPageMsgs msgs = D_80113D78_option;
+    char buf[8];
+    s32 page;
+    s16 i;
+    s16 j;
+    s16 x;
+    s32 tens;
+    s32 ones;
+    s32 n;
+    s32 btn;
+    f32 f;
+    f32 s;
+    f32 x0;
+    f32 y0;
+
+    page = 0;
+    HuPrcSleep(3);
+    spr = func_8000B838_main(arg0);
+    esp = InitEspriteSlot(spr, 0, 1);
+    func_8000BBD4_main(esp, arg1, arg2);
+    func_8000BCC8_main(esp, 0x8000);
+    func_8000BE5C_main(esp, 0.0f, 0.0f);
+    iconSpr = func_8000B838_main(0x1F0004);
+    for (i = 0; i < 8; i++) {
+        icon[i] = InitEspriteSlot(iconSpr, 0, 1);
+        func_8000BBD4_main(icon[i], arg1 + i * 24 - 84, arg2 + 12);
+        func_8000BCC8_main(icon[i], 0x8000);
+        func_8000BE5C_main(icon[i], 1.0f, 1.0f);
+        func_8000BDDC_main(icon[i], 1);
+        func_8000BD94_main(icon[i], (u16)D_801138C8_option[i], 0);
+        func_8000BB94_main(icon[i]);
+    }
+    digitSpr = func_8000B838_main(0x1F0007);
+    for (i = 0; i < 8; i++) {
+        digit[i * 2] = InitEspriteSlot(digitSpr, 0, 1);
+        digit[i * 2 + 1] = InitEspriteSlot(digitSpr, 0, 1);
+        x = arg1 + (s16)(i * 24 - 96);
+        func_8000BBD4_main(digit[i * 2], x + 8, arg2 + 26);
+        func_8000BBD4_main(digit[i * 2 + 1], x + 16, arg2 + 26);
+        func_8000BCC8_main(digit[i * 2], 0x8000);
+        func_8000BCC8_main(digit[i * 2 + 1], 0x8000);
+        func_8000BE5C_main(digit[i * 2], 1.0f, 1.0f);
+        func_8000BE5C_main(digit[i * 2 + 1], 1.0f, 1.0f);
+        func_8000BDDC_main(digit[i * 2], 1);
+        func_8000BDDC_main(digit[i * 2 + 1], 1);
+        tens = (u8)(GwCommon.unk1F[page].count[D_801138C8_option[i]] / 10);
+        if (tens >= 10) {
+            tens = 9;
+        }
+        ones = (u8)(GwCommon.unk1F[page].count[D_801138C8_option[i]] % 10);
+        func_8000BD94_main(digit[i * 2], (u16)tens, 0);
+        func_8000BD94_main(digit[i * 2 + 1], (u16)ones, 0);
+        func_8000BB94_main(digit[i * 2]);
+        func_8000BB94_main(digit[i * 2 + 1]);
+    }
+    cur = func_80061188_main(-1, 0, 0, 0xD2, 0xE, 1);
+    func_8005FBF8_main(cur, 0xFF, 0xFF, 0xFF);
+    HuAudFXPlay(0x2E7);
+    for (i = 1; i < 11; i++) {
+        f = i;
+        s = cosdf(f * 36.0f) * 0.5f + 0.5f;
+        func_8000BE5C_main(esp, s, sindf(f * 9.0f));
+        HuPrcVSleep();
+    }
+    x0 = arg1 - 104;
+    y0 = arg2 - 71;
+    while (TRUE) {
+        n = 0;
+        win[n] = func_80061188_main(-1, x0 + D_801138EC_option[n].x, y0 + D_801138EC_option[n].y, D_801138EC_option[n].w, D_801138EC_option[n].h, 0);
+        func_8005BEE0_main(win[n], 0);
+        func_8005B43C_main(win[n], 0x5000, -1, -1);
+        n++;
+        win[n] = func_80061188_main(-1, x0 + D_801138EC_option[n].x, y0 + D_801138EC_option[n].y, D_801138EC_option[n].w, D_801138EC_option[n].h, 0);
+        func_8005BEE0_main(win[n], 0);
+        func_8005B43C_main(win[n], msgs.v[page], -1, -1);
+        n++;
+        win[n] = func_80061188_main(-1, x0 + D_801138EC_option[n].x, y0 + D_801138EC_option[n].y, D_801138EC_option[n].w, D_801138EC_option[n].h, 0);
+        func_8005BEE0_main(win[n], 0);
+        tens = GwCommon.unk1F[page].total;
+        if (tens >= 100) {
+            tens = 99;
+        }
+        sprintf(buf, D_80113A50_option, tens);
+        func_8005B6BC_main(win[n], (u32)buf, 0);
+        func_8005B43C_main(win[n], 0x500E, -1, -1);
+        n++;
+        win[n] = func_80061188_main(-1, x0 + D_801138EC_option[n].x, y0 + D_801138EC_option[n].y, D_801138EC_option[n].w, D_801138EC_option[n].h, 0);
+        func_8005BEE0_main(win[n], 0);
+        func_8005B43C_main(win[n], 0x500F, -1, -1);
+        n++;
+        win[n] = func_80061188_main(-1, x0 + D_801138EC_option[n].x, y0 + D_801138EC_option[n].y, D_801138EC_option[n].w, D_801138EC_option[n].h, 0);
+        func_8005BEE0_main(win[n], 0);
+        func_8005B43C_main(win[n], 0x5010, -1, -1);
+        n++;
+        win[n] = func_80061188_main(-1, x0 + D_801138EC_option[n].x, y0 + D_801138EC_option[n].y, D_801138EC_option[n].w, D_801138EC_option[n].h, 0);
+        func_8005BEE0_main(win[n], 0);
+        func_8005B43C_main(win[n], 0x5011, -1, -1);
+        n++;
+        for (i = 0; i < 4; i++) {
+            func_8005FFA8_main(win[i]);
+            func_8005BA90_main(cur, x0 + 104.0f, y0 + D_801138EC_option[i].y + 9.0f);
+            func_8005FFA8_main(cur);
+            HuAudFXPlay(0x2E8);
+            for (j = 1; j < 4; j++) {
+                func_8005BEE0_main(cur, (1.0f - j / 3.0f) * 256.0f);
+                HuPrcVSleep();
+            }
+        }
+        for (i = 0; i < 8; i++) {
+            func_8000BB54_main(icon[i]);
+        }
+        func_8005FFA8_main(cur);
+        HuAudFXPlay(0x2E8);
+        for (j = 1; j < 4; j++) {
+            func_8005BA90_main(cur, arg1, arg2 + 10);
+            func_8005BEE0_main(cur, (1.0f - j / 3.0f) * 256.0f);
+            HuPrcVSleep();
+        }
+        for (i = 0; i < 8; i++) {
+            tens = (u8)(GwCommon.unk1F[page].count[D_801138C8_option[i]] / 10);
+            if (tens >= 10) {
+                tens = 9;
+            }
+            ones = (u8)(GwCommon.unk1F[page].count[D_801138C8_option[i]] % 10);
+            func_8000BD94_main(digit[i * 2], (u16)tens, 0);
+            func_8000BD94_main(digit[i * 2 + 1], (u16)ones, 0);
+            func_8000BDDC_main(digit[i * 2], 1);
+            func_8000BDDC_main(digit[i * 2 + 1], 1);
+            if (tens != 0) {
+                func_8000BB54_main(digit[i * 2]);
+            } else {
+                func_8000BB94_main(digit[i * 2]);
+            }
+            func_8000BB54_main(digit[i * 2 + 1]);
+        }
+        func_8005FFA8_main(cur);
+        HuAudFXPlay(0x2E8);
+        for (j = 1; j < 4; j++) {
+            func_8005BA90_main(cur, arg1, arg2 + 25);
+            func_8005BEE0_main(cur, (1.0f - j / 3.0f) * 256.0f);
+            HuPrcVSleep();
+        }
+        func_8005FE90_main(cur);
+        for (i = 4; i < n; i++) {
+            func_8005FFA8_main(win[i]);
+            func_8005BA90_main(cur, x0 + 104.0f, y0 + D_801138EC_option[i].y + 9.0f);
+            func_8005FFA8_main(cur);
+            HuAudFXPlay(0x2E8);
+            for (j = 1; j < 4; j++) {
+                func_8005BEE0_main(cur, (1.0f - j / 3.0f) * 256.0f);
+                HuPrcVSleep();
+            }
+        }
+        do {
+            HuPrcVSleep();
+            btn = D_800D5558_main[0];
+            btn |= func_801130E8_option(0);
+        } while (!(btn & 0x4300));
+        if (btn & 0x4000) {
+            break;
+        }
+        if (btn & 0x200) {
+            sel = (sel - 1 < 0) ? 5 : sel - 1;
+            if (!_CheckFlag(0x31) && sel == 5) {
+                sel = 4;
+            }
+        }
+        if (btn & 0x100) {
+            sel = (sel + 1 < 6) ? sel + 1 : 0;
+            if (!_CheckFlag(0x31) && sel == 5) {
+                sel = 0;
+            }
+        }
+        page = sel;
+        for (i = 0; i < 8; i++) {
+            func_8000BB94_main(icon[i]);
+            func_8000BB94_main(digit[i * 2]);
+            func_8000BB94_main(digit[i * 2 + 1]);
+        }
+        for (i = 0; i < n; i++) {
+            func_8005FE90_main(win[i]);
+        }
+        for (i = 0; i < n; i++) {
+            func_8005F364_main(win[i]);
+        }
+        HuPrcSleep(3);
+    }
+    HuAudFXPlay(0x2E9);
+    func_8005F364_main(cur);
+    for (i = 0; i < 8; i++) {
+        func_8000BB94_main(icon[i]);
+        func_8000BB94_main(digit[i * 2]);
+        func_8000BB94_main(digit[i * 2 + 1]);
+    }
+    for (i = 0; i < n; i++) {
+        func_8005FE90_main(win[i]);
+    }
+    for (i = 0; i < n; i++) {
+        func_8005F364_main(win[i]);
+    }
+    HuPrcSleep(3);
+    for (i = 1; i < 11; i++) {
+        s = 1.0f - sindf(i * 9.0f);
+        func_8000BE5C_main(esp, s, s);
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 8; i++) {
+        func_8000C184_main(icon[i]);
+        func_8000C184_main(digit[i * 2]);
+        func_8000C184_main(digit[i * 2 + 1]);
+    }
+    HuSprKill(iconSpr);
+    HuSprKill(digitSpr);
+    func_8000C184_main(esp);
+    HuSprKill(spr);
+}
 
 void func_8010D5B0_option(s32 arg0, s16 arg1, s16 arg2) {
     s16 win[12];
