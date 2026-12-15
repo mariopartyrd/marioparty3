@@ -245,7 +245,55 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", D_8010F5A0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80106BC4_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80107E84_bowser_toss);
+typedef struct BowserTossThrower {
+    /* 0x00 */ s16 id;
+    /* 0x02 */ char unk02[6];
+    /* 0x08 */ s32 flags;
+    /* 0x0C */ s16 state;
+    /* 0x0E */ char unk0E[0xC];
+    /* 0x1A */ s16 pad;
+    /* 0x1C */ char unk1C[4];
+    /* 0x20 */ s16 level;
+    /* 0x22 */ char unk22[0x22];
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ char unk48[0xC];
+    /* 0x54 */ f32 power;
+    /* 0x58 */ f32 timing;
+} BowserTossThrower;
+extern f32 D_8010F230_bowser_toss[];
+extern f32 D_8010F240_bowser_toss[];
+extern f32 D_8010F250_bowser_toss[];
+extern f32 D_8010F260_bowser_toss[];
+extern s8 D_800D20A1_main[];
+extern u16 D_800D5558_main[4];
+extern s16 D_800CDA7C_main[];
+f32 func_801080D0_bowser_toss(f32, f32, f32);
+s32 func_80108800_bowser_toss(s16 arg0);
+u32 func_8010D98C_bowser_toss(omObjData *obj);
+
+void func_80107E84_bowser_toss(omObjData *obj) {
+    BowserTossThrower *thrower = (BowserTossThrower *)func_8010D98C_bowser_toss(obj);
+    s16 pad;
+    f32 ratio;
+
+    func_80108800_bowser_toss(thrower->id);
+    pad = thrower->pad;
+    D_800CDA7C_main[pad] = D_800D5558_main[pad] = D_800D20A1_main[pad] = 0;
+    switch (thrower->state) {
+        case 1:
+            thrower->power = D_8010F230_bowser_toss[thrower->level] + D_8010F240_bowser_toss[thrower->level] * (2.0 * (0.5 - (f32)(u8)(rand8() % 100) * 0.01));
+            thrower->timing = func_801080D0_bowser_toss(thrower->power, D_8010F260_bowser_toss[thrower->level] + (f32)(u8)(rand8() % 100) * 0.01 * 1500.0, D_8010F250_bowser_toss[thrower->level]);
+            D_800D5558_main[thrower->pad] |= 0x8000;
+            break;
+        case 2:
+            D_800D20A1_main[thrower->pad] = thrower->power * 60.0f;
+            ratio = thrower->unk44 / 45.0f;
+            if ((thrower->flags & 1) && ratio < thrower->timing) {
+                D_800D5558_main[thrower->pad] |= 0x8000;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801080D0_bowser_toss);
 
