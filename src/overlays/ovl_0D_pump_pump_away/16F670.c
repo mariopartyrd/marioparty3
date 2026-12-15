@@ -296,6 +296,13 @@ extern const s16 D_801116D8_pump_pump_away[];
 extern u16 D_80111114_pump_pump_away;
 void func_80105EE4_pump_pump_away(Vec *, Vec *, Vec *);
 
+typedef struct MgCamDef {
+    /* 0x00 */ f32 scissor[4];
+    /* 0x10 */ f32 viewport[6];
+    /* 0x28 */ f32 fov;
+} MgCamDef; // sizeof 0x2C
+extern MgCamDef D_8011111C_pump_pump_away[];
+
 void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
@@ -1487,7 +1494,21 @@ void func_80110B34_pump_pump_away(omObjData *obj) {
 void func_80110BB0_pump_pump_away(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80110BB8_pump_pump_away);
+void func_80110BB8_pump_pump_away(void) {
+    omObjData *obj;
+    s32 i;
+
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 1;
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    func_8000B710_main(1);
+    for (i = 0; i < 1; i++) {
+        ScissorSet(i, D_8011111C_pump_pump_away[i].scissor[0], D_8011111C_pump_pump_away[i].scissor[1], D_8011111C_pump_pump_away[i].scissor[2], D_8011111C_pump_pump_away[i].scissor[3]);
+        ViewportSet(i, D_8011111C_pump_pump_away[i].viewport[0], D_8011111C_pump_pump_away[i].viewport[1], D_8011111C_pump_pump_away[i].viewport[2], D_8011111C_pump_pump_away[i].viewport[3], D_8011111C_pump_pump_away[i].viewport[4], D_8011111C_pump_pump_away[i].viewport[5]);
+        Hu3DCamSetPerspective(i, D_8011111C_pump_pump_away[i].fov, 80.0f, 8000.0f);
+    }
+}
 
 void func_80110D28_pump_pump_away(void) {
     Hu3DAnimInit(50);
