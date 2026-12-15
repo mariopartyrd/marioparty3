@@ -34,6 +34,15 @@ void func_800E3628_minigame(s16, s32);
 extern omObjData *D_800EBE70_minigame[];
 extern s32 D_80108634_ice_rink_risk;
 
+typedef struct IceRinkBounceWork {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 angle;
+    /* 0x40 */ f32 bounces;
+} IceRinkBounceWork;
+extern s16 D_800EB736_minigame;
+extern Vec D_800EC298_minigame[];
+f32 HuVecDot3F(Vec *, Vec *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801059A0_ice_rink_risk);
 
 void func_80105E34_ice_rink_risk(void) {
@@ -157,6 +166,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80108134_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_8010826C_ice_rink_risk);
+void func_8010826C_ice_rink_risk(omObjData *obj) {
+    IceRinkBounceWork *work;
+    Vec normal;
+    Vec dir;
+    Vec out;
+    f32 dot;
+
+    if (D_800EB736_minigame != 0) {
+        work = obj->data;
+        HuAudFXPlay(0x3D2);
+        normal.x = D_800EC298_minigame[0].x;
+        normal.y = dir.y = 0.0f;
+        normal.z = D_800EC298_minigame[0].z;
+        dir.x = sindf(work->angle + 180.0f);
+        dir.z = cosdf(work->angle + 180.0f);
+        dot = HuVecDot3F(&normal, &dir);
+        normal.x = dot * normal.x;
+        normal.z = dot * normal.z;
+        HuVecSubtract(&out, &normal, &dir);
+        HuVecAdd(&out, &normal, &out);
+        work->angle = atan2df(out.x, out.z);
+        work->bounces += 1.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80108384_ice_rink_risk);
