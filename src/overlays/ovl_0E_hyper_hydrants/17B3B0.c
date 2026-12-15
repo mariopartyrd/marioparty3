@@ -1588,10 +1588,77 @@ void func_8010A458_hyper_hydrants(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010A68C_hyper_hydrants);
-
 extern Vec *D_8010BFB0_hyper_hydrants[2][6];
 extern Vec D_8010C028_hyper_hydrants[2];
+extern s8 D_8010BF50_hyper_hydrants;
+void func_8010AB34_hyper_hydrants(omObjData *obj);
+
+void func_8010A68C_hyper_hydrants(omObjData *obj) {
+    omObjData *player;
+    HydrantSetupEnt *ent;
+    Vec **list;
+    Vec *(*tbl)[6];
+    Vec step;
+    f32 px;
+    f32 pz;
+    s32 side;
+    s32 i;
+    s32 idx;
+
+    obj->func = func_8010AB34_hyper_hydrants;
+    side = 1;
+    if (D_8010BF50_hyper_hydrants == 0) {
+        obj->work[0] = 0;
+        idx = D_8010BFA8_hyper_hydrants;
+        side = 0;
+    } else {
+        obj->work[0] = side;
+        idx = D_8010BFA9_hyper_hydrants;
+    }
+    player = D_800EC598_minigame[idx];
+    D_8010C028_hyper_hydrants[side].x = player->trans.x - 25.0f - 18.75f;
+    D_8010C028_hyper_hydrants[side].y = 37.5f;
+    if (*(u16 *)D_800A178C_main[GwPlayer[((HydrantSetupWork *)player->data)->player].chr] == 6) {
+        D_8010C028_hyper_hydrants[side].z = player->trans.z + 50.0f + 18.75f + 48.7f;
+    } else {
+        D_8010C028_hyper_hydrants[side].z = player->trans.z + 50.0f + 18.75f;
+    }
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.6f;
+    if (obj->work[0] == 0) {
+        idx = D_8010BFAA_hyper_hydrants;
+    } else {
+        idx = D_8010BFAB_hyper_hydrants;
+    }
+    player = D_800EC598_minigame[idx];
+    ent = ((HydrantSetupWork *)player->data)->unk158;
+    px = player->trans.x + ent->sin2 * 60.0f;
+    pz = player->trans.z + ent->cos2 * 60.0f;
+    step.x = ((D_8010C028_hyper_hydrants[side].x - px > 0.0f) ? D_8010C028_hyper_hydrants[side].x - px : 0.0f - (D_8010C028_hyper_hydrants[side].x - px)) / 5.0f;
+    step.y = -8.5f;
+    step.z = ((D_8010C028_hyper_hydrants[side].z - pz > 0.0f) ? D_8010C028_hyper_hydrants[side].z - pz : 0.0f - (D_8010C028_hyper_hydrants[side].z - pz)) / 5.0f;
+    for (i = 0; i < 6; i++) {
+        tbl = D_8010BFB0_hyper_hydrants;
+        list = tbl[side];
+        obj->model[i] = func_8000B108_main(0x2F0008, 0x899);
+        Hu3DModelScaleSet(obj->model[i], obj->scale.x, obj->scale.y, obj->scale.z);
+        list[i] = HuMemAllocTag(0x1C, 0x7918);
+        if (side == 0) {
+            func_8001C8A8_main(obj->model[i], 1);
+        } else {
+            func_8001C8A8_main(obj->model[i], 2);
+        }
+        list[i]->x = px + i * step.x;
+        list[i]->y = i * step.y + 80.0f;
+        list[i]->z = pz + i * step.z;
+        if (i == 0) {
+            obj->trans.x = list[0]->x;
+            obj->trans.y = list[0]->y;
+            obj->trans.z = list[0]->z;
+        }
+        Hu3DModelPosSet(obj->model[i], D_8010BFB0_hyper_hydrants[side][i]->x, D_8010BFB0_hyper_hydrants[side][i]->y, D_8010BFB0_hyper_hydrants[side][i]->z);
+    }
+    D_8010BF50_hyper_hydrants++;
+}
 
 void func_8010AB34_hyper_hydrants(omObjData *obj) {
     omObjData *player;
