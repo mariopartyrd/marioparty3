@@ -323,7 +323,34 @@ void func_80106CBC_hey_batter_batter(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106CE4_hey_batter_batter);
+extern Vec D_80109C4C_hey_batter_batter[];
+s16 func_80109A78_hey_batter_batter(s32 file, u16 attr, u16 prio, s16 x, s16 y);
+void func_80106FA8_hey_batter_batter(void);
+
+void func_80106CE4_hey_batter_batter(omObjData *obj) {
+    s16 i;
+    s16 model;
+
+    func_80109A78_hey_batter_batter(0x5D0000, 0x4000, 1000, 160, 120);
+    for (i = 0; i < 2; i++) {
+        model = func_8000B108_main(0x5D0003, 0x2A9);
+        D_80109F00_hey_batter_batter[i] = model;
+        Hu3DModelPosSet(model, D_80109C4C_hey_batter_batter[i].x, D_80109C4C_hey_batter_batter[i].y, D_80109C4C_hey_batter_batter[i].z);
+        Hu3DModelScaleSet(model, 2.0f, 2.0f, 2.0f);
+        HmfModelData[model].rot.x = 20.0f;
+        D_80109F0C_hey_batter_batter[i] = (u8)(rand8() % 90);
+    }
+    for (; i < 5; i++) {
+        model = func_8000B108_main(0x5D0003, 0x2A9);
+        D_80109F00_hey_batter_batter[i] = model;
+        Hu3DModelPosSet(model, D_80109C4C_hey_batter_batter[i].x, D_80109C4C_hey_batter_batter[i].y, D_80109C4C_hey_batter_batter[i].z);
+        Hu3DModelScaleSet(model, 2.0f, 2.0f, 2.0f);
+        HmfModelData[model].rot.x = 20.0f;
+        HmfModelData[model].rot.y = 90.0f;
+        D_80109F0C_hey_batter_batter[i] = (u8)(rand8() % 90);
+    }
+    obj->func = (void *)func_80106FA8_hey_batter_batter;
+}
 
 void func_80106FA8_hey_batter_batter(void) {
     s16 i;
