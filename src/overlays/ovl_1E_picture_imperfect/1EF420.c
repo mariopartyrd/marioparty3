@@ -759,7 +759,132 @@ void func_801083C0_picture_imperfect(s8 mode) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80108688_picture_imperfect);
+extern u8 D_8010A030_picture_imperfect[][5];
+extern s8 D_80109FFC_picture_imperfect[][5];
+
+void func_80108688_picture_imperfect(omObjData *obj) {
+    func_800E1BA8_minigame_ObjData *p = obj->data;
+    PictureImperfectWork *w = (PictureImperfectWork *)p->unk158;
+    s8 player = p->unk59;
+    s16 speed;
+    s16(*tbl)[5];
+    s8 i;
+    s32 ok;
+
+    switch (w->unk0) {
+        case 0:
+            tbl = D_8010A168_picture_imperfect;
+            switch (D_8010A150_picture_imperfect) {
+                case 0:
+                default:
+                    speed = 10;
+                    break;
+                case 1:
+                    speed = 8;
+                    break;
+                case 2:
+                    speed = 6;
+                    break;
+            }
+            break;
+        case 1:
+            tbl = D_8010A190_picture_imperfect;
+            speed = 2;
+            break;
+        case 2:
+            tbl = D_8010A1B8_picture_imperfect;
+            switch (D_8010A150_picture_imperfect) {
+                case 0:
+                default:
+                    speed = 8;
+                    break;
+                case 1:
+                    speed = 6;
+                    break;
+                case 2:
+                    speed = 4;
+                    break;
+            }
+            break;
+        case 3:
+            tbl = D_8010A1E0_picture_imperfect;
+            speed = (D_8010A150_picture_imperfect == 0) ? 6 : 4;
+            break;
+        case 4:
+            tbl = D_8010A208_picture_imperfect;
+            speed = 4;
+            break;
+        default:
+            if (p->unk38 == 1000.0f) {
+                w->unk6 = 1;
+            }
+            return;
+    }
+    if (func_80049F98_main() + D_800D6A90_main != 0) {
+        for (i = 0; i < 5; i++) {
+            func_8000BB94_main(tbl[player][i]);
+        }
+        return;
+    }
+    w->unk1 = D_8010A030_picture_imperfect[(u8)D_8010A151_picture_imperfect][D_8010A2AC_picture_imperfect[w->unk0]];
+    if (w->unk8 == 0) {
+        w->unk8 = speed;
+    } else {
+        w->unk8--;
+    }
+    for (i = 0; i < 5; i++) {
+        if (w->unk1 == i) {
+            func_8000BB54_main(tbl[player][w->unk1]);
+        } else {
+            func_8000BB94_main(tbl[player][i]);
+        }
+    }
+    if (D_800D5558_main[p->unk57] & 0x8000) {
+        w->unk8 = speed - 2;
+        switch (w->unk1) {
+            case 0:
+                w->unk3 = 10;
+                break;
+            case 1:
+                w->unk3 = 7;
+                break;
+            case 2:
+                w->unk3 = 5;
+                break;
+            case 3:
+                w->unk3 = 3;
+                break;
+            case 4:
+                w->unk3 = 1;
+                break;
+        }
+        w->unk4 += w->unk3;
+        D_80109FFC_picture_imperfect[player][w->unk0] = w->unk1;
+        w->unk1 = (rand8() * 5) >> 8;
+        if (w->unk0 == 0) {
+            w->unk0 = 2;
+        } else if (w->unk0 == 1) {
+            w->unk0 = 10;
+        } else {
+            w->unk0++;
+            switch (D_8010A150_picture_imperfect) {
+                case 0:
+                    ok = w->unk0 < 5;
+                    break;
+                case 1:
+                    ok = w->unk0 < 4;
+                    break;
+                case 2:
+                default:
+                    ok = w->unk0 < 3;
+                    break;
+            }
+            if (!ok) {
+                w->unk0 = 1;
+            }
+        }
+    }
+}
 
 void func_80108A64_picture_imperfect(PictureImperfectWork *w, s8 player) {
     s32 i;
