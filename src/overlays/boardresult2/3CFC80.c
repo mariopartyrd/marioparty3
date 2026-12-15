@@ -302,7 +302,28 @@ void func_80108958_boardresult2(void) {
                                D_80109A38_boardresult2[D_801099F8_boardresult2[D_801097B0_boardresult2 + D_801097B4_boardresult2]]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108A48_boardresult2);
+void func_80108A48_boardresult2(void) {
+    s32 index = *(s32 *)HuPrcCurrentGet()->user_data;
+    f32 angle;
+    f32 amp;
+
+    for (angle = 90.0f; angle < 180.0f; angle += 10.0f) {
+        func_80054904_main(D_801099B0_boardresult2[index]->group, 0, 0x6F, (index * 40 + 69) + sindf(angle) * -(index * 40 + 109));
+        HuPrcVSleep();
+    }
+    amp = -8.0f;
+    HuAudFXPlay(0x178);
+    for (angle = 0.0f; angle <= 1260.0f; angle += 50.0f) {
+        func_80054904_main(D_801099B0_boardresult2[index]->group, 0, 0x6F, (index * 40 + 69) + sindf(angle) * amp);
+        amp += 0.3174603f;
+        if (amp > 0.0f) {
+            amp = 0.0f;
+        }
+        HuPrcVSleep();
+    }
+    func_80054904_main(D_801099B0_boardresult2[index]->group, 0, 0x6F, index * 40 + 69);
+    omDelPrcObj(NULL);
+}
 
 void func_80108C70_boardresult2(void) {
     f32 angle;
