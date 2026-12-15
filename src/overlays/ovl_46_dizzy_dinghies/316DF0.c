@@ -95,7 +95,41 @@ void func_80106494_dizzy_dinghies(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_8010655C_dizzy_dinghies);
+extern f32 D_80109D70_dizzy_dinghies;
+extern f32 D_80109D74_dizzy_dinghies;
+extern f32 D_80109D78_dizzy_dinghies;
+extern f32 D_80109D7C_dizzy_dinghies;
+u16 func_800E6E9C_minigame(void);
+u8 func_800E6E8C_minigame(void);
+
+void func_8010655C_dizzy_dinghies(omObjData *obj) {
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 time;
+
+    x = D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].x + 400.0f + D_80109D70_dizzy_dinghies;
+    y = D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].y + 500.0f;
+    z = D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].z;
+    Hu3DModelPosSet(obj->model[3], x, y, z);
+    Hu3DModelPosSet(obj->model[2], x + cosdf(D_80109D74_dizzy_dinghies + 90.0f) * 77.65f, y + sindf(D_80109D74_dizzy_dinghies + 90.0f) * 77.65f, z + 140.0f);
+    Hu3DModelRotSet(obj->model[3], 0.0f, 0.0f, D_80109D74_dizzy_dinghies);
+    Hu3DModelRotSet(obj->model[2], 0.0f, 0.0f, sindf(D_80109D78_dizzy_dinghies) * D_80109D7C_dizzy_dinghies);
+    D_80109D70_dizzy_dinghies *= 0.9f;
+    if (D_80109D70_dizzy_dinghies > -300.0f) {
+        D_80109D78_dizzy_dinghies += 10.0f;
+        D_80109D7C_dizzy_dinghies *= 0.98f;
+        D_80109D74_dizzy_dinghies *= 0.8f;
+    }
+    time = func_800E6E9C_minigame();
+    if (func_800E6E8C_minigame() == 0) {
+        if (time == 60) {
+            func_8001C814_main(obj->model[2], 1, 0);
+        }
+    } else if (time == 15.0 || time == 45.0) {
+        HuAudFXPlay(0x426);
+    }
+}
 
 void func_80106818_dizzy_dinghies(omObjData *obj) {
     f32 x;
