@@ -178,6 +178,13 @@ void func_800138EC_main(s32, s32, s32);
 void func_80114010_mstory5(void);
 void func_80110200_mstory5(void);
 
+extern MStory5LampSlot D_801152B0_mstory5;
+extern s32 D_80114C78_mstory5[];
+extern Vec D_80115358_mstory5;
+extern Vec D_80114960_mstory5;
+extern s16 D_80115366_mstory5;
+void func_8010DE7C_mstory5(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -743,7 +750,37 @@ void func_8010DADC_mstory5(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010DB30_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010DC78_mstory5);
+void func_8010DC78_mstory5(void) {
+    omObjData *obj = omAddObj(0x14, 8, 0, -1, NULL);
+
+    D_801152B0_mstory5.obj = obj;
+    D_801152B0_mstory5.unk08 = 0;
+    D_801152B0_mstory5.unk0C = 0;
+    obj->model[1] = func_8000B108_main(D_80114C78_mstory5[0], 0x20299);
+    obj->model[2] = func_8000B108_main(D_80114C78_mstory5[1], 0x20299);
+    func_8001C814_main(obj->model[1], 2, 2);
+    func_8001C814_main(obj->model[2], 2, 2);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    D_80115358_mstory5 = D_80114960_mstory5;
+    Hu3DModelPosSet(obj->model[1], D_80115358_mstory5.x, D_80115358_mstory5.y, D_80115358_mstory5.z);
+    D_80115366_mstory5 = func_8000CED8_main(0xB0004, 0x6A9);
+    func_8000CD00_main(D_80115366_mstory5, 4.0f, 20.0f, 4.0f);
+    func_8000D018_main(D_80115366_mstory5, 60.0f);
+    func_800138EC_main(D_80115366_mstory5, 1, 0);
+    func_8001C258_main(D_80115366_mstory5, 4, 4);
+    omPrcSetDestructor(NULL, func_8010DE7C_mstory5);
+    D_801152B0_mstory5.func = (void (*)(omObjData *))func_801085D8_mstory5;
+    while (TRUE) {
+        D_801152B0_mstory5.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010DE7C_mstory5(void) {
 }
