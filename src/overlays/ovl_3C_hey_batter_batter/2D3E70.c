@@ -237,7 +237,49 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80107C48_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80108B48_hey_batter_batter);
+typedef struct HbbSpr24 {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ char unk02[0x22];
+} HbbSpr24;
+typedef struct HbbBaseModels {
+    /* 0x00 */ u16 base;
+    /* 0x02 */ u16 pad;
+} HbbBaseModels;
+extern HbbSpr24 *D_800CBB60_main;
+extern u16 D_800A11D0_main[];
+extern Vec D_80109D04_hey_batter_batter[];
+extern HbbBaseModels D_80109F18_hey_batter_batter[];
+extern u16 D_80109F2C_hey_batter_batter[];
+extern s16 D_80109EEE_hey_batter_batter;
+u16 SprModelRead(s32 arg0, s32 arg1, s32 arg2);
+void func_8001473C_main(s16, u16);
+void func_800138EC_main(s16, s32, s32);
+void func_80108D90_hey_batter_batter(omObjData *);
+
+void func_80108B48_hey_batter_batter(omObjData *obj) {
+    s16 i;
+    s16 spr;
+    u16 model;
+    HbbBaseModels *models;
+
+    for (i = 0; i < 5; i++) {
+        (models = &D_80109F18_hey_batter_batter[i])->base = func_8000B108_main(0x5D0006, 0x6A9);
+        Hu3DModelPosSet(models->base, D_80109D04_hey_batter_batter[i].x, D_80109D04_hey_batter_batter[i].y + 1.0f, D_80109D04_hey_batter_batter[i].z);
+        models->pad = func_8000B108_main(0x5D0007, 0x2A9);
+        Hu3DModelPosSet(models->pad, D_80109D04_hey_batter_batter[i].x, D_80109D04_hey_batter_batter[i].y, D_80109D04_hey_batter_batter[i].z);
+        spr = SprModelRead(0x21002C, 0xA0, 0x10);
+        D_80109F2C_hey_batter_batter[i] = model = D_800CBB60_main[spr].model;
+        func_8001473C_main(spr, D_800A11D0_main[i]);
+        Hu3DModelPosSet(model, D_80109D04_hey_batter_batter[i].x, D_80109D04_hey_batter_batter[i].y + 250.0f, D_80109D04_hey_batter_batter[i].z + 2.0f);
+        Hu3DModelScaleSet(model, 6.0f, 6.0f, 6.0f);
+    }
+    obj->model[2] = func_8000B108_main(9, 0x6A9);
+    func_8001C8A8_main(obj->model[2], 0);
+    obj->model[3] = func_8000CED8_main(0xB0004, 0x6A9);
+    func_800138EC_main(obj->model[3], 1, 0);
+    D_80109EEE_hey_batter_batter = 0;
+    obj->func = func_80108D90_hey_batter_batter;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80108D90_hey_batter_batter);
 
