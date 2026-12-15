@@ -28,6 +28,12 @@ typedef struct {
 #include "game/audio.h"
 #include "game/wipe.h"
 #include "game/gamework_data.h"
+void func_8001FBFC_main(s16, f32, f32, f32);
+void func_8001FBBC_main(s16, s32, s32, s32);
+void func_8001FB34_main(s16, s32);
+s32 func_80016784_main(s32, s32);
+void func_80016FB4_main(s32, s32, s16);
+void func_80033910_main(HmfData *);
 
 // Local initializers whose rodata gcc shares with func_801097AC_thwomp_pull; copied as structs until that function is C.
 typedef struct {
@@ -661,17 +667,241 @@ void func_80109780_thwomp_pull(omObjData *arg0) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F140_thwomp_pull);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F150_thwomp_pull);
+void func_801097AC_thwomp_pull(omObjData *obj, s32 arg1) {
+    s8 side = arg1;
+    s32 dirTbl[8] = { 2, 3, 7, 4, 5, 6, 8, 9 };
+    s32 bodyTbl[8] = { 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 3 };
+    s32 handTbl[8] = { 0xA1, 0xA1, 0xA1, 0xA1, 0xA1, 0xA1, 0xA1, 1 };
+    ThwompS8 motTbl = D_8010F028_thwomp_pull;
+    s32 animTbl[2][8] = {
+        { 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0x1B },
+        { 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0x1C },
+    };
+    s32 attr;
+    u16 i;
+    u16 chr;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F170_thwomp_pull);
+    attr = 0x8B9;
+    for (i = 0; i < ((side != 0) ? 3 : 1); i++) {
+        chr = D_8010F4F8_thwomp_pull[side + i]->unk03;
+        obj->model[i + 1] = func_8000B108_main((dirTbl[chr] << 16) | bodyTbl[chr], attr);
+        func_8001C8A8_main(obj->model[i + 1], (side != 0) ? 2 : 1);
+        obj->model[i + 39] = func_8000B108_main((dirTbl[chr] << 16) | handTbl[chr], 0x8AD);
+        func_8001C8A8_main(obj->model[i + 39], (side != 0) ? 2 : 1);
+        D_8010F4F8_thwomp_pull[side + i]->unk06 = func_80017790_main(obj->model[i + 39], 1, motTbl.v[chr], (dirTbl[chr] << 16) | animTbl[0][chr]);
+        D_8010F4F8_thwomp_pull[side + i]->unk08 = ((s16(*)(s32))func_80017AD8_main)((dirTbl[chr] << 16) | animTbl[1][chr]);
+        func_80033910_main(HmfModelData[obj->model[i + 39]].hmf);
+        func_8001C514_main(obj->model[i + 39]);
+        D_8010F4F8_thwomp_pull[side + i]->unk0C = (rand8() & 1) ? 0x2F : 0x30;
+        func_8000B460_main(obj, i, func_80017BB8_main(chr, 0));
+        func_8000B460_main(obj, i + 3, func_80017BB8_main(chr, 0x84));
+        func_8000B460_main(obj, i + 6, func_80017BB8_main(chr, 0x21));
+        func_8000B460_main(obj, i + 12, func_80017BB8_main(chr, 4));
+        func_8000B460_main(obj, i + 15, func_80017BB8_main(chr, 0x1F));
+        func_8000B460_main(obj, i + 9, func_80017BB8_main(chr, D_8010F4F8_thwomp_pull[side + i]->unk0C));
+        D_8010F4F8_thwomp_pull[side + i]->unk0C |= dirTbl[chr] << 16;
+        D_8010F578_thwomp_pull[side + i] = (side != 0) ? (1 - i) * 125 : 0.0f;
+        D_8010F510_thwomp_pull[side + i] = 25.0f;
+        D_8010F540_thwomp_pull[side + i] = (side != 0) ? -((i % 2) * 20) : 0.0f;
+        Hu3DModelPosSet(obj->model[i + 1], D_8010F578_thwomp_pull[side + i], D_8010F510_thwomp_pull[side + i], D_8010F540_thwomp_pull[side + i]);
+        Hu3DModelRotSet(obj->model[i + 1], 0.0f, 180.0f, 0.0f);
+        func_8001C5B4_main(obj->model[i + 1], obj->motion[i + 3]);
+        func_8001C814_main(obj->model[i + 1], 3, 1);
+        func_8001C5B4_main(obj->model[i + 39], obj->motion[i + 3]);
+        func_8001C2FC_main(obj->model[1], 0x600, 0x400);
+    }
+    attr = 0x8B9;
+    obj->model[7] = func_8000B108_main((side == 0) ? 0x290009 : 0x29000A, attr);
+    func_8001C8A8_main(obj->model[7], (side != 0) ? 2 : 1);
+    Hu3DModelPosSet(obj->model[7], 0.0f, 0.0f, (side != 0) ? -25.0f : 35.0f);
+    Hu3DModelRotSet(obj->model[7], 0.0f, 180.0f, 0.0f);
+    attr = 0xAB9;
+    for (i = 0; i < 3; i++) {
+        obj->model[i + 8] = func_8000B108_main(0x290007, attr);
+        func_8001C8A8_main(obj->model[i + 8], (side != 0) ? 2 : 1);
+        func_8001C814_main(obj->model[i + 8], 3, 1);
+        func_8001FDE8_main(obj->model[i + 8]);
+    }
+    if (side == 0) {
+        func_8000B460_main(obj, 20, 0x290008);
+        func_8001C5B4_main(obj->model[8], obj->motion[20]);
+        D_8010F528_thwomp_pull = func_80016784_main(obj->model[8], 1);
+        func_8001ACDC_main(obj->motion[20]);
+    }
+    for (i = 0; i < 3; i++) {
+        func_8001C5B4_main(obj->model[i + 8], D_8010F568_thwomp_pull[0]->motion[20]);
+    }
+    attr = 0x8B9;
+    for (i = 0; i < 3; i++) {
+        if (side == 0 && i == 0) {
+            obj->model[4] = func_8000B108_main(0x290012, attr);
+        } else {
+            obj->model[i + 4] = Hu3DModelLink(D_8010F568_thwomp_pull[0]->model[4]);
+        }
+        Hu3DModelPosSet(obj->model[i + 4], (1 - i) * (side * 60 + 200), 0.0f, -300.0f);
+        Hu3DModelRotSet(obj->model[i + 4], 0.0f, 180.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[i + 4], side * 0.5 + 1.0, side * 0.5 + 1.0, side * 0.5 + 1.0);
+        func_8001C8A8_main(obj->model[i + 4], (side != 0) ? 2 : 1);
+        func_8001C2FC_main(obj->model[i + 4], 0x600, 0);
+    }
+    attr = 0xABD;
+    for (i = 0; i < 3; i++) {
+        s32 files[2][3] = { { 0x13, 0x14, 0x15 }, { 0x16, 0x17, 0x18 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F190_thwomp_pull);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F1B0_thwomp_pull);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F1F0_thwomp_pull);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_801097AC_thwomp_pull);
+        obj->model[i + 46] = func_8000B108_main(files[side][i] | 0x290000, attr);
+        Hu3DModelPosSet(obj->model[i + 46], (1 - i) * (side * 60 + 200), 0.0f, -300.0f);
+        Hu3DModelRotSet(obj->model[i + 46], -16.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[i + 46], side * 0.5 + 1.0, side * 0.5 + 1.0, side * 0.5 + 1.0);
+        func_8001C8A8_main(obj->model[i + 46], (side != 0) ? 2 : 1);
+        func_8001C2FC_main(obj->model[i + 46], 0x600, 0);
+        func_8001C2FC_main(obj->model[i + 46], 0x70000000, 0x70000000);
+        func_8001FB34_main(obj->model[i + 46], 1);
+        func_8001FBBC_main(obj->model[i + 46], 0xFF, 0xFF, 0xFF);
+        func_8001FBFC_main(obj->model[i + 46], 0.0f, 0.0f, 127.0f);
+    }
+    attr = 0x8BD;
+    for (i = 0; i < 3; i++) {
+        if (side == 0) {
+            obj->model[i + 30] = func_8000B108_main((i == 0) ? 0x29000B : (i == 1) ? 0x29000C
+                                                                                   : 0x29000D,
+                                                    attr);
+        } else {
+            obj->model[i + 30] = Hu3DModelLink(D_8010F568_thwomp_pull[0]->model[i + 30]);
+        }
+        Hu3DModelPosSet(obj->model[i + 30], (1 - i) * 175 + 50 - (i == 2) * ((side == 0) ? 10 : 60), 300.0f, -300.0f);
+        Hu3DModelScaleSet(obj->model[i + 30], 1.6820346f, 1.6820346f, 1.6820346f);
+        func_8001C2FC_main(obj->model[i + 30], 0x70000000, 0x70000000);
+        func_8001C8A8_main(obj->model[i + 30], (side != 0) ? 2 : 1);
+    }
+    if (side >= 0) {
+        obj->model[33] = func_8000B108_main(0x29001C, 0x4DD);
+    } else {
+        obj->model[33] = Hu3DModelLink(D_8010F568_thwomp_pull[0]->model[33]);
+    }
+    func_8001C8A8_main(obj->model[33], (side != 0) ? 2 : 1);
+    Hu3DModelScaleSet(obj->model[33], 4.0f, 4.0f, 4.0f);
+    Hu3DModelRotSet(obj->model[33], 0.0f, 45.0f, 0.0f);
+    func_8001FDE8_main(obj->model[33]);
+    if (side == 0) {
+        func_8000B460_main(obj, 18, 0x29001D);
+        func_8001C5B4_main(obj->model[33], obj->motion[18]);
+        D_8010F5AC_thwomp_pull[0] = func_80016784_main(obj->model[33], 2);
+        func_8001ACDC_main(obj->motion[18]);
+        func_8000B460_main(obj, 19, 0x29001E);
+        func_8001C5B4_main(obj->model[33], obj->motion[19]);
+        D_8010F5AC_thwomp_pull[1] = func_80016784_main(obj->model[33], 2);
+        func_8001ACDC_main(obj->motion[19]);
+    }
+    func_8001C5B4_main(obj->model[33], D_8010F568_thwomp_pull[0]->motion[18]);
+    func_80016FB4_main(obj->model[33], D_8010F5AC_thwomp_pull[0], 0);
+    obj->model[34] = func_8000B108_main(0x29001A, 0x8DD);
+    func_8001C8A8_main(obj->model[34], (side != 0) ? 2 : 1);
+    Hu3DModelScaleSet(obj->model[34], 1.0f, 1.0f, 1.0f);
+    func_8001C814_main(obj->model[34], 3, 1);
+    func_8001C2FC_main(obj->model[34], 0x600, 0x400);
+    obj->model[36] = func_8000B108_main(0x29001B, 0x8CD);
+    func_8001C8A8_main(obj->model[36], (side != 0) ? 2 : 1);
+    Hu3DModelScaleSet(obj->model[36], 2.5f, 2.5f, 2.5f);
+    func_8001C2FC_main(obj->model[36], 0x600, 0x400);
+    for (i = 0; i < 1; i++) {
+        obj->model[35] = func_8000B108_main(0x29001A, 0x8CD);
+        func_8001FA68_main(obj->model[35]);
+        func_8001F9E4_main(obj->model[35], 0xFF);
+        func_8001C8A8_main(obj->model[i + 35], (side != 0) ? 2 : 1);
+        Hu3DModelScaleSet(obj->model[i + 35], 0.25f, 0.25f, 0.25f);
+        func_8001C814_main(obj->model[i + 35], 3, 1);
+        func_8001C2FC_main(obj->model[i + 35], 0x600, 0x400);
+    }
+    obj->model[38] = func_8000B108_main(9, 0x4CD);
+    Hu3DModelScaleSet(obj->model[38], 3.5f, 3.5f, 3.0f);
+    func_8001C8A8_main(obj->model[38], (side != 0) ? 2 : 1);
+    func_8001FA68_main(obj->model[38]);
+    func_8001F9E4_main(obj->model[38], 0x80);
+    for (i = 0; i < side * 2 + 1; i++) {
+        if (i == 0) {
+            obj->model[42] = func_8000B108_main(9, 0x4C9);
+            func_8001FA68_main(obj->model[42]);
+            func_8001F9E4_main(obj->model[42], 0x80);
+            func_8001C8E4_main(obj->model[42], 0x800);
+        } else {
+            obj->model[i + 42] = Hu3DModelLink(obj->model[42]);
+        }
+        Hu3DModelPosSet(obj->model[i + 42], D_8010F578_thwomp_pull[side + i], 28.0f, D_8010F540_thwomp_pull[side + i]);
+        func_8001C8A8_main(obj->model[i + 42], (side != 0) ? 2 : 1);
+    }
+    if (side == 0) {
+        obj->model[22] = func_8000B108_main(0x290003, 0x4BD);
+    } else {
+        obj->model[22] = Hu3DModelLink(D_8010F568_thwomp_pull[0]->model[22]);
+    }
+    func_8001C8A8_main(obj->model[22], (side != 0) ? 2 : 1);
+    func_8001FB34_main(obj->model[22], 1);
+    func_8001FBBC_main(obj->model[22], 0xFF, 0xFF, 0xFF);
+    func_8001FBFC_main(obj->model[22], 0.0f, 0.0f, 127.0f);
+    for (i = 0; i < 4; i++) {
+        if (side == 0 && i == 0) {
+            obj->model[18] = func_8000B108_main(0x290004, 0x4BD);
+        } else {
+            obj->model[i + 18] = Hu3DModelLink(D_8010F568_thwomp_pull[0]->model[18]);
+        }
+        func_8001C8A8_main(obj->model[i + 18], (side != 0) ? 2 : 1);
+        func_8001C2FC_main(obj->model[i + 18], 0x600, 0);
+        func_8001FB34_main(obj->model[i + 18], 1);
+        func_8001FBBC_main(obj->model[i + 18], 0xFF, 0xFF, 0xFF);
+        func_8001FBFC_main(obj->model[i + 18], 0.0f, 0.0f, 127.0f);
+    }
+    if (side == 0) {
+        obj->model[23] = func_8000B108_main(0x290005, 0x4DD);
+    } else {
+        obj->model[23] = Hu3DModelLink(D_8010F568_thwomp_pull[0]->model[23]);
+    }
+    func_8001C8A8_main(obj->model[23], (side != 0) ? 2 : 1);
+    func_8001FB34_main(obj->model[23], 1);
+    func_8001FBBC_main(obj->model[23], 0xFF, 0xFF, 0xFF);
+    func_8001FBFC_main(obj->model[23], 0.0f, 0.0f, 127.0f);
+    attr = 0x41D;
+    for (i = 0; i < 2; i++) {
+        obj->model[i + 24] = func_8000B108_main((side == 0) ? 0x29000E : 0x29000F, attr);
+        func_8001C8A8_main(obj->model[i + 24], (side != 0) ? 2 : 1);
+    }
+    func_8001C258_main(obj->model[24], 4, 0);
+    Hu3DModelPosSet(obj->model[24], 0.0f, 0.0f, -315.0f);
+    obj->model[11] = func_8000B108_main((side == 0) ? 0x290010 : 0x290011, 0x4D9);
+    Hu3DModelPosSet(obj->model[11], 0.0f, 10.0f, 0.0f);
+    Hu3DModelScaleSet(obj->model[11], 1.0f, 1.0f, 12.0f);
+    func_8001C2FC_main(obj->model[11], 0x600, 0);
+    func_8001C8A8_main(obj->model[11], (side != 0) ? 2 : 1);
+    attr = 0x6CD;
+    for (i = 0; i < 3; i++) {
+        obj->model[i + 49] = func_8000B108_main(0x290019, attr);
+        func_8001C8A8_main(obj->model[i + 49], (side != 0) ? 2 : 1);
+        Hu3DModelScaleSet(obj->model[i + 49], side * 0.5 + 1.75, side * 0.5 + 1.75, side * 0.5 + 1.75);
+    }
+    if (side == 0) {
+        obj->model[16] = func_8000B108_main(0x290000, 0x45D);
+    } else {
+        obj->model[16] = Hu3DModelLink(D_8010F568_thwomp_pull[0]->model[16]);
+    }
+    func_8001C8A8_main(obj->model[16], (side != 0) ? 2 : 1);
+    func_8001C2FC_main(obj->model[16], 0x600, 0);
+    for (i = 0; i < 4; i++) {
+        if (side == 0 && i == 0) {
+            obj->model[12] = func_8000B108_main(0x290001, 0x41D);
+        } else {
+            obj->model[i + 12] = Hu3DModelLink(D_8010F568_thwomp_pull[0]->model[12]);
+        }
+        func_8001C8A8_main(obj->model[i + 12], (side != 0) ? 2 : 1);
+        func_8001C2FC_main(obj->model[i + 12], 0x600, 0);
+        func_8001C2FC_main(obj->model[i + 12], 0x600, 0);
+    }
+    if (side == 0) {
+        obj->model[17] = func_8000B108_main(0x290002, 0x45D);
+    } else {
+        obj->model[17] = Hu3DModelLink(D_8010F568_thwomp_pull[0]->model[17]);
+    }
+    func_8001C8A8_main(obj->model[17], (side != 0) ? 2 : 1);
+    func_8001C2FC_main(obj->model[17], 0x600, 0);
+}
 
 void func_8010AF18_thwomp_pull(s16 model, s16 frame) {
     HmfModel *m = &HmfModelData[model];
