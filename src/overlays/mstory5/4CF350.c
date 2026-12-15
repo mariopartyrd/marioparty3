@@ -185,6 +185,19 @@ extern Vec D_80114960_mstory5;
 extern s16 D_80115366_mstory5;
 void func_8010DE7C_mstory5(void);
 
+typedef struct MStory5ActorSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(omObjData *);
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ char unk10[8];
+} MStory5ActorSlot; // sizeof 0x18
+extern MStory5ActorSlot D_80115268_mstory5[];
+extern u16 D_80115364_mstory5;
+extern Vec D_80115340_mstory5;
+extern Vec D_80114948_mstory5;
+void func_8010CBE0_mstory5(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -707,7 +720,35 @@ void func_8010C69C_mstory5(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010C6A4_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010C85C_mstory5);
+void func_8010C85C_mstory5(void) {
+    omObjData *obj = omAddObj(0x14, 4, 8, -1, NULL);
+    omObjData *other;
+
+    D_80115268_mstory5[1].obj = obj;
+    D_80115268_mstory5[1].unk08 = 0;
+    D_80115268_mstory5[1].unk0C = 0;
+    other = D_80115268_mstory5[0].obj;
+    obj->model[1] = Hu3DModelLink(other->model[1]);
+    obj->model[2] = Hu3DModelLink(D_80115364_mstory5);
+    func_8001C5B4_main(obj->model[1], other->motion[1]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 90.0f, 0.0f);
+    D_80115340_mstory5 = D_80114948_mstory5;
+    Hu3DModelPosSet(obj->model[1], D_80115340_mstory5.x, D_80115340_mstory5.y, D_80115340_mstory5.z);
+    Hu3DModelPosSet(obj->model[2], D_80115340_mstory5.x, -5.0f, D_80115340_mstory5.z);
+    omPrcSetDestructor(NULL, func_8010CBE0_mstory5);
+    D_80115268_mstory5[1].func = (void (*)(omObjData *))func_801085D8_mstory5;
+    while (TRUE) {
+        D_80115268_mstory5[1].func(obj);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8010CA04_mstory5);
 
