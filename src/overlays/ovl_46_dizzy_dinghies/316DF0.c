@@ -117,7 +117,86 @@ void func_80106818_dizzy_dinghies(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80106970_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80106DF4_dizzy_dinghies);
+typedef struct DinghyCamWork {
+    /* 0x00 */ char unk00[0x60];
+    /* 0x60 */ f32 camRot;
+} DinghyCamWork;
+extern u8 D_800D6A90_main;
+extern s16 D_800EB934_minigame;
+extern u16 D_800EC280_minigame;
+extern f32 D_80109778_dizzy_dinghies;
+extern s32 D_801097E8_dizzy_dinghies;
+extern u8 D_80109D40_dizzy_dinghies;
+extern s8 D_80109D42_dizzy_dinghies;
+extern u16 D_8010A022_dizzy_dinghies;
+u16 func_800E6E9C_minigame(void);
+u8 func_800E6F40_minigame(void);
+void func_80105EB4_dizzy_dinghies(void);
+void func_8010655C_dizzy_dinghies(omObjData *);
+void func_80106970_dizzy_dinghies(omObjData *);
+
+void func_80106DF4_dizzy_dinghies(omObjData *obj) {
+    s32 time;
+    s32 i;
+
+    func_80105EB4_dizzy_dinghies();
+    if ((u16)func_80049F98_main() + D_800D6A90_main != 0) {
+        return;
+    }
+    time = func_800E6E9C_minigame();
+    switch (func_800E6F40_minigame()) {
+        case 0:
+            if (time == 5) {
+                HuAudFXPlay(0x424);
+                D_801097E8_dizzy_dinghies = func_8004AC98_main(D_8010A022_dizzy_dinghies + 0x428, 0);
+            }
+        case 1:
+            func_8010655C_dizzy_dinghies(obj);
+            break;
+        case 2:
+            if (time == 0) {
+                HuAudFXPlay(0x427);
+            }
+            func_80106818_dizzy_dinghies(obj);
+            break;
+        case 3:
+            if (time == 15.0) {
+                func_8004AEF0_main(D_801097E8_dizzy_dinghies, 30);
+                D_801097E8_dizzy_dinghies = -1;
+            }
+            if (time == 1) {
+                D_80109778_dizzy_dinghies -= 0.025f;
+            }
+            D_801097E0_dizzy_dinghies *= 0.95f;
+            D_80109D42_dizzy_dinghies = 9;
+        case 4:
+            if (D_800EB934_minigame == 1) {
+                if (D_801097D4_dizzy_dinghies == 0) {
+                    HuAudSeqPlay(0x6B);
+                } else if (D_80109D40_dizzy_dinghies == 1) {
+                    HuAudSeqPlay(0x6A);
+                } else {
+                    HuAudSeqPlay(0x65);
+                }
+            }
+            break;
+        case 5:
+            WipeCreateOut(0, 20);
+            obj->func = (void *)func_80105D64_dizzy_dinghies;
+            func_8004AB0C_main(30);
+            break;
+    }
+    for (i = 0; i < D_800EC280_minigame; i++) {
+        ((DinghyCamWork *)D_800EC598_minigame[i]->data)->camRot = CRot.y;
+    }
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+        obj->func = (void *)func_80105D64_dizzy_dinghies;
+    }
+    func_80106970_dizzy_dinghies(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107098_dizzy_dinghies);
 
