@@ -116,7 +116,52 @@ void func_80105CE8_hey_batter_batter(omObjData *obj) {
     obj->func = func_80106048_hey_batter_batter;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80105DE0_hey_batter_batter);
+extern u16 D_800A11DC_main[5];
+extern s16 D_80109ED6_hey_batter_batter;
+extern s16 D_80109EE0_hey_batter_batter;
+extern s16 D_80109EE2_hey_batter_batter;
+extern s16 D_80109EE4_hey_batter_batter;
+
+void func_80105DE0_hey_batter_batter(void) {
+    s16 odds[5];
+    s16 i;
+    s16 roll;
+
+    D_80109EE0_hey_batter_batter = 1;
+    D_80109EE2_hey_batter_batter = 0;
+    D_80109EE4_hey_batter_batter = 0;
+    if (!(GwPlayer[(s16)D_80109ED0_hey_batter_batter].stat & 1)) {
+        return;
+    }
+    odds[0] = D_800A11DC_main[0];
+    for (i = 1; i < 5; i++) {
+        odds[i] = odds[i - 1] + D_800A11DC_main[i];
+    }
+    roll = (u8)(rand8() % 100);
+    for (i = 0; i < 5; i++) {
+        if (roll < odds[i]) {
+            break;
+        }
+    }
+    D_80109ED6_hey_batter_batter = i + 20;
+    if (GwPlayer[(s16)D_80109ED0_hey_batter_batter].cpu_difficulty == 0) {
+        if ((rand8() & 3) == 0) {
+            if ((rand8() & 1) == 0) {
+                D_80109ED6_hey_batter_batter = 19 - (u8)(rand8() % 3);
+            } else {
+                D_80109ED6_hey_batter_batter = (u8)(rand8() % 3) + 25;
+            }
+        }
+    } else if (GwPlayer[(s16)D_80109ED0_hey_batter_batter].cpu_difficulty == 1) {
+        if ((rand8() & 0xF) == 0) {
+            if ((rand8() & 1) == 0) {
+                D_80109ED6_hey_batter_batter = 19 - (rand8() & 1);
+            } else {
+                D_80109ED6_hey_batter_batter = (rand8() & 1) + 25;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106048_hey_batter_batter);
 
