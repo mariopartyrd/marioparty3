@@ -1544,7 +1544,138 @@ s32 func_801099A8_filesel(s32 cur, s32 f0, s32 f1, s32 f2) {
     return cur;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80109B2C_filesel);
+void func_80050DDC_main(s16, s16);
+extern char D_80112AE0_filesel[];
+extern char D_80112AE4_filesel[];
+extern char D_80112AE8_filesel[];
+
+void func_80109B2C_filesel(void) {
+    f32 srcPos[3];
+    f32 dstPos[3];
+    u8 name[32];
+    s32 i;
+    s32 src;
+    s32 dst;
+    s32 alpha;
+    s16 model;
+    s32 n;
+    s32 err;
+
+    err = 0;
+    n = func_80108834_filesel();
+    if (n <= 0) {
+        func_801076D0_filesel(4, 0x2A03);
+        err = 1;
+    } else if (n >= 3) {
+        func_801076D0_filesel(4, 0x2A04);
+        err = 1;
+    }
+    if (err) {
+        func_80108878_filesel();
+        func_8010F65C_filesel();
+        func_8010F678_filesel(0);
+        return;
+    }
+    func_80106168_filesel(2, 2, 0);
+    func_8010F65C_filesel();
+    func_8010F678_filesel(2);
+    for (i = 0; i < 3; i++) {
+        if (D_801142DC_filesel[i].unk_00 == 0x91) {
+            break;
+        }
+    }
+    src = i;
+    func_801076D0_filesel(4, 0x2A02);
+    src = func_801099A8_filesel(src, D_801142DC_filesel[0].unk_00 == 0x91, D_801142DC_filesel[1].unk_00 == 0x91, D_801142DC_filesel[2].unk_00 == 0x91);
+    if (src >= 0) {
+        switch (src) {
+            case 0:
+                func_8010779C_filesel(4, 0, (s32)D_80112AE0_filesel);
+                break;
+            case 1:
+                func_8010779C_filesel(4, 0, (s32)D_80112AE4_filesel);
+                break;
+            case 2:
+                func_8010779C_filesel(4, 0, (s32)D_80112AE8_filesel);
+                break;
+        }
+        for (i = 0; i < 3; i++) {
+            if (D_801142DC_filesel[i].unk_00 != 0x91) {
+                break;
+            }
+        }
+        func_801076D0_filesel(4, 0x2A05);
+        dst = func_801099A8_filesel(i, src != 0 && D_801142DC_filesel[0].unk_00 != 0x91, src != 1 && D_801142DC_filesel[1].unk_00 != 0x91, src != 2 && D_801142DC_filesel[2].unk_00 != 0x91);
+        if (dst >= 0) {
+            func_80107670_filesel(4);
+            func_80107608_filesel(4, 160.0f, 208.0f);
+            func_801076D0_filesel(4, 0x2A16);
+            HuPrcSleep(3);
+            func_80050DDC_main(src, dst);
+            SLCurBoxNoSet(dst);
+            func_80050800_main();
+            func_80112184_filesel(dst);
+            HuPrcSleep(3);
+            func_8010F874_filesel(dst);
+            HuPrcSleep(3);
+            func_8010671C_filesel(src, 0);
+            func_8010684C_filesel(src, 0);
+            HuAudFXPlay(0x2F6);
+            func_801068B0_filesel(src);
+            func_801065B8_filesel(src, &srcPos[0], &srcPos[1], &srcPos[2]);
+            func_801065B8_filesel(dst, &dstPos[0], &dstPos[1], &dstPos[2]);
+            func_80106220_filesel(6, 0x1F002B, 0x6A9);
+            func_801064DC_filesel(6, dstPos[0], dstPos[1], dstPos[2]);
+            func_80106550_filesel(6, 0.8f, 0.8f, 0.8f);
+            func_801066DC_filesel(6);
+            func_80106344_filesel(dst);
+            func_8010669C_filesel(dst + 3);
+            func_80106220_filesel(dst, 0x1F002A, 0x6A9);
+            func_801064DC_filesel(dst, srcPos[0], srcPos[1], srcPos[2]);
+            func_80106550_filesel(dst, 0.8f, 0.8f, 0.8f);
+            func_8010684C_filesel(dst, 0);
+            func_8010671C_filesel(dst, 1);
+            func_8010669C_filesel(dst);
+            model = func_8010642C_filesel(6);
+            func_8001FA68_main(model);
+            for (i = 0, alpha = 0xFF; i < 16; i++) {
+                func_8001F9E4_main(model, alpha);
+                alpha -= 16;
+                HuPrcVSleep();
+            }
+            func_8010669C_filesel(6);
+            func_80106344_filesel(6);
+            func_801066DC_filesel(dst);
+            func_801066DC_filesel(dst + 3);
+            func_80111660_filesel(src, dst, 16);
+            HuPrcSleep(16);
+            func_8010671C_filesel(src, 4);
+            HuAudFXPlay(0x2F7);
+            func_801068B0_filesel(src);
+            HuPrcSleep(3);
+            func_80112508_filesel(dst, name);
+            func_80105EC0_filesel(dst + 13);
+            func_8010F760_filesel(dst, 1);
+            func_801076D0_filesel(dst + 1, (u32)name);
+            func_8010F844_filesel(dst);
+            func_80108878_filesel();
+            func_801076D0_filesel(4, 0x2A06);
+            func_8010F65C_filesel();
+            func_8010F678_filesel(0);
+            return;
+        }
+    }
+    func_8010AB60_filesel(0x12, 3);
+    func_80108878_filesel();
+    func_8010F65C_filesel();
+    func_8010F678_filesel(0);
+    n = func_80108834_filesel();
+    if (n - 1U < 3) {
+        func_801076D0_filesel(4, 0x2A01);
+    } else {
+        func_801076D0_filesel(4, 0x2A03);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112AE0_filesel);
 
