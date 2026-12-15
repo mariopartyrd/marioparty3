@@ -82,7 +82,9 @@ typedef struct BowserTossCamKey {
 
 typedef struct BowserTossCamTrack {
     /* 0x00 */ BowserTossCamKey keys[2];
-    /* 0x48 */ char unk_48[0xC];
+    /* 0x48 */ s32 time;
+    /* 0x4C */ s32 duration;
+    /* 0x50 */ char unk_50[4];
 } BowserTossCamTrack; // sizeof 0x54
 extern BowserTossCamTrack *D_8010FBA4_bowser_toss;
 
@@ -589,7 +591,52 @@ void func_8010D080_bowser_toss(s32 cam, s32 index) {
     key->unk_1C = key->unk_20 = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010D250_bowser_toss);
+void func_8010D250_bowser_toss(s32 cam, f32 cx, f32 cy, f32 cz, f32 rx, f32 ry, f32 rz, f32 zoom, s32 duration) {
+    BowserTossCamTrack *track = &D_8010FBA4_bowser_toss[cam];
+    Vec *center = &CenterM[cam];
+    Vec *rot = &CRotM[cam];
+
+    if (duration > 0) {
+        track->time = duration - 1;
+        track->duration = duration;
+        if (cx != 65535.0f) {
+            track->keys[0].center.x = cx;
+        } else {
+            track->keys[0].center.x = center->x;
+        }
+        if (cy != 65535.0f) {
+            track->keys[0].center.y = cy;
+        } else {
+            track->keys[0].center.y = center->y;
+        }
+        if (cz != 65535.0f) {
+            track->keys[0].center.z = cz;
+        } else {
+            track->keys[0].center.z = center->z;
+        }
+        if (rx != 65535.0f) {
+            track->keys[0].rot.x = rx;
+        } else {
+            track->keys[0].rot.x = rot->x;
+        }
+        if (ry != 65535.0f) {
+            track->keys[0].rot.y = ry;
+        } else {
+            track->keys[0].rot.y = rot->y;
+        }
+        if (rz != 65535.0f) {
+            track->keys[0].rot.z = rz;
+        } else {
+            track->keys[0].rot.z = rot->z;
+        }
+        if (zoom != 65535.0f) {
+            track->keys[0].zoom = zoom;
+        } else {
+            track->keys[0].zoom = CZoomM[cam];
+        }
+        func_8010D080_bowser_toss(cam, 1);
+    }
+}
 
 void func_8010D43C_bowser_toss(s32 camIndex) {
     HuCamera *camera = &gCameraList[camIndex];
