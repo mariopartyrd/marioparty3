@@ -918,13 +918,176 @@ void func_80108A64_picture_imperfect(PictureImperfectWork *w, s8 player) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80108C20_picture_imperfect);
-
 typedef struct PimSprPos {
     s16 x;
     s16 y;
 } PimSprPos;
 extern PimSprPos D_80109FE8_picture_imperfect[];
+extern s8 D_8010A048_picture_imperfect[];
+extern s8 D_8010A111_picture_imperfect;
+extern s8 D_8010A112_picture_imperfect[4];
+extern s8 D_8010A116_picture_imperfect[4];
+void func_8000BEAC_main(u16, u8, u8, u8);
+void func_8000BD50_main(u16, s16);
+void func_8000BBFC_main(u16, s16);
+void func_8000BE5C_main(u16, f32, f32);
+
+void func_80108C20_picture_imperfect(PictureImperfectWork *w, s8 player) {
+    u8 color[3];
+    s32 idx;
+    s32 y;
+    s32 n;
+
+    if (w->unk3 != 0) {
+        switch (w->unk3) {
+            case 1:
+                if (D_8010A116_picture_imperfect[player] != 0) {
+                    color[0] = 0;
+                    color[1] = 0;
+                    color[2] = 0x80;
+                } else {
+                    color[0] = 0;
+                    color[1] = 0;
+                    color[2] = 0xFF;
+                }
+                break;
+            case 3:
+                if (D_8010A116_picture_imperfect[player] != 0) {
+                    color[0] = 0;
+                    color[1] = 0x80;
+                    color[2] = 0x80;
+                } else {
+                    color[0] = 0;
+                    color[1] = 0xFF;
+                    color[2] = 0xFF;
+                }
+                break;
+            case 5:
+                if (D_8010A116_picture_imperfect[player] != 0) {
+                    color[0] = 0;
+                    color[1] = 0x80;
+                    color[2] = 0;
+                } else {
+                    color[0] = 0;
+                    color[1] = 0xFF;
+                    color[2] = 0;
+                }
+                break;
+            case 7:
+                if (D_8010A116_picture_imperfect[player] != 0) {
+                    color[0] = 0x80;
+                    color[1] = 0x40;
+                    color[2] = 0;
+                } else {
+                    color[0] = 0xFF;
+                    color[1] = 0x80;
+                    color[2] = 0;
+                }
+                break;
+            case 10:
+                if (D_8010A116_picture_imperfect[player] != 0) {
+                    color[0] = 0x80;
+                    color[1] = 0;
+                    color[2] = 0;
+                } else {
+                    color[0] = 0xFF;
+                    color[1] = 0;
+                    color[2] = 0;
+                }
+                break;
+        }
+        switch (D_8010A150_picture_imperfect) {
+            case 0:
+                idx = w->unk0 - 1;
+                break;
+            case 1:
+                if (w->unk0 == 1) {
+                    idx = 0;
+                } else if (w->unk0 == 2) {
+                    idx = 1;
+                } else if (w->unk0 == 3) {
+                    idx = 2;
+                } else {
+                    idx = 4;
+                }
+                break;
+            case 2:
+            default:
+                if (w->unk0 == 1) {
+                    idx = 1;
+                } else if (w->unk0 == 2) {
+                    idx = 3;
+                } else {
+                    idx = 4;
+                }
+                break;
+        }
+        y = D_80109FE8_picture_imperfect[player].y + D_8010A048_picture_imperfect[idx];
+        func_8000BEAC_main(D_8010A26E_picture_imperfect[player], color[0], color[1], color[2]);
+        func_8000BE5C_main(D_8010A26E_picture_imperfect[player], w->unkC, w->unkC);
+        func_8000BBFC_main(D_8010A26E_picture_imperfect[player], w->unkA);
+        func_8000BBD4_main(D_8010A26E_picture_imperfect[player], D_80109FE8_picture_imperfect[player].x - 25, y);
+        func_8000BB54_main(D_8010A26E_picture_imperfect[player]);
+        if (w->unk3 == 10) {
+            func_8000BEAC_main(D_8010A276_picture_imperfect[player], color[0], color[1], color[2]);
+            func_8000BE5C_main(D_8010A276_picture_imperfect[player], w->unkC, w->unkC);
+            func_8000BBFC_main(D_8010A276_picture_imperfect[player], w->unkA);
+            func_8000BD50_main(D_8010A276_picture_imperfect[player], (s8)(w->unk3 / 10));
+            func_8000BBD4_main(D_8010A276_picture_imperfect[player], D_80109FE8_picture_imperfect[player].x - 14, y);
+            func_8000BB54_main(D_8010A276_picture_imperfect[player]);
+        } else {
+            func_8000BB94_main(D_8010A276_picture_imperfect[player]);
+        }
+        func_8000BEAC_main(D_8010A27E_picture_imperfect[player], color[0], color[1], color[2]);
+        func_8000BE5C_main(D_8010A27E_picture_imperfect[player], w->unkC, w->unkC);
+        func_8000BBFC_main(D_8010A27E_picture_imperfect[player], w->unkA);
+        func_8000BD50_main(D_8010A27E_picture_imperfect[player], (s8)(w->unk3 % 10));
+        func_8000BBD4_main(D_8010A27E_picture_imperfect[player], D_80109FE8_picture_imperfect[player].x + 2, y);
+        func_8000BB54_main(D_8010A27E_picture_imperfect[player]);
+        func_8000BEAC_main(D_8010A286_picture_imperfect[player], color[0], color[1], color[2]);
+        func_8000BE5C_main(D_8010A286_picture_imperfect[player], w->unkC, w->unkC);
+        func_8000BBFC_main(D_8010A286_picture_imperfect[player], w->unkA);
+        func_8000BBD4_main(D_8010A286_picture_imperfect[player], D_80109FE8_picture_imperfect[player].x + 30, y);
+        func_8000BB54_main(D_8010A286_picture_imperfect[player]);
+        if (D_8010A112_picture_imperfect[player] > 10) {
+            w->unkC += 0.05f;
+            w->unkA -= 10;
+            D_8010A116_picture_imperfect[player] = 0;
+        } else {
+            D_8010A112_picture_imperfect[player]++;
+            D_8010A116_picture_imperfect[player] ^= 1;
+        }
+        if (w->unkA <= 0) {
+            w->unkC = 1.0f;
+            w->unkA = 0xFF;
+            w->unk3 = 0;
+            D_8010A112_picture_imperfect[player] = 0;
+            D_8010A116_picture_imperfect[player] = 0;
+            switch (D_8010A150_picture_imperfect) {
+                case 0:
+                default:
+                    n = 5;
+                    break;
+                case 1:
+                    n = 4;
+                    break;
+                case 2:
+                    n = 3;
+                    break;
+            }
+            D_8010A111_picture_imperfect++;
+            if (n * 4 == D_8010A111_picture_imperfect) {
+                func_800E6F0C_minigame(3);
+            }
+        }
+    } else {
+        func_8000BB94_main(D_8010A26E_picture_imperfect[player]);
+        func_8000BB94_main(D_8010A276_picture_imperfect[player]);
+        func_8000BB94_main(D_8010A27E_picture_imperfect[player]);
+        func_8000BB94_main(D_8010A286_picture_imperfect[player]);
+    }
+}
+
 extern s16 D_8010A11A_picture_imperfect[];
 void func_8000BD50_main(u16, s16);
 
@@ -1076,7 +1239,6 @@ extern u8 D_8010A054_picture_imperfect;
 extern u8 D_8010A055_picture_imperfect;
 extern u8 D_8010A056_picture_imperfect;
 extern s16 D_8010A124_picture_imperfect;
-void func_8000BBFC_main(u16, u8);
 void func_8000BE5C_main(u16, f32, f32);
 
 void func_80109AC4_picture_imperfect(omObjData *obj) {
