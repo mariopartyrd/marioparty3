@@ -451,9 +451,92 @@ void func_801069DC_toadstool_titan(omObjData *obj) {
     obj->func = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_80106C98_toadstool_titan);
+extern s16 D_8010F588_toadstool_titan[];
+extern s16 D_8010F60C_toadstool_titan[];
+void func_800E139C_minigame(omObjData *, f32, f32, f32, f32, f32);
+void func_800E1468_minigame(omObjData *);
+void func_80107360_toadstool_titan(omObjData *);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EF68_toadstool_titan);
+static inline HmfModel *TitanHmf(s16 mdl) {
+    return &HmfModelData[mdl];
+}
+
+void func_80106C98_toadstool_titan(omObjData *obj) {
+    s32 files[1] = { 0x37000C };
+    TitanBoardWork *work;
+    s16 i;
+    f32 scale;
+
+    obj->model[0] = -1;
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    work = obj->data = HuMemAllocTag(sizeof(TitanBoardWork), 0x7918);
+    memset(work, 0, sizeof(TitanBoardWork));
+    work->unk3 = 1;
+    func_800E139C_minigame(obj, 0.0f, -475.0f, -425.0f, 475.0f, 425.0f);
+    func_800E1304_minigame(obj, 1.0f);
+    func_800E1310_minigame(obj, 6.0f);
+    func_800E1468_minigame(obj);
+    work->unk4 = 0;
+    for (i = 0; i < 1; i++) {
+        D_8010F60C_toadstool_titan[i] = func_8000B838_main(files[i]);
+        D_8010F588_toadstool_titan[i] = InitEspriteSlot(D_8010F60C_toadstool_titan[i], 0, 0);
+        func_8000BB94_main(D_8010F588_toadstool_titan[i]);
+    }
+    obj->model[1] = func_8000B108_main(0x370002, 0x4BD);
+    Hu3DModelScaleSet(obj->model[1], 0.6666667f, 0.6666667f, 0.6666667f);
+    Hu3DModelRotSet(obj->model[1], -23.0f, 0.0f, 0.0f);
+    obj->model[3] = func_8000B108_main(0x370003, 0x404AD);
+    func_8001FA68_main(obj->model[3]);
+    for (i = 1; i < 5; i++) {
+        obj->model[i + 3] = Hu3DModelLink(obj->model[3]);
+    }
+    obj->model[2] = func_8000B108_main(0x370003, 0x404AD);
+    func_8001FA68_main(obj->model[2]);
+    for (i = 0; i < 3; i++) {
+        obj->model[i + 26] = func_8000B108_main(0x1001F, 0x8BD);
+        Hu3DModelScaleSet(obj->model[i + 26], 2.5f, 2.5f, 2.5f);
+        func_8001C2FC_main(obj->model[i + 26], 0x70000000, 0x70000000);
+        TitanHmf(obj->model[i + 26])->unk44 = 1.55f;
+    }
+    for (i = 0; i < 14; i++) {
+        s32 tbl[6] = { 4, 5, 6, 7, 8, 9 };
+
+        scale = 0.5f;
+        {
+            if (i < 6) {
+                obj->model[i + 29] = func_8000B108_main(tbl[i % 6] | 0x370000, 0x4BD);
+            } else {
+                obj->model[i + 29] = Hu3DModelLink(obj->model[i % 6 + 29]);
+            }
+            func_8001C2FC_main(obj->model[i + 29], 0x70000000, 0x70000000);
+            if (i == 0) {
+                obj->model[43] = func_8000B108_main(9, 0xBD);
+            } else {
+                obj->model[i + 43] = Hu3DModelLink(obj->model[43]);
+            }
+            Hu3DModelScaleSet(obj->model[i + 29], scale, scale, scale);
+            scale = 0.875f;
+            Hu3DModelScaleSet(obj->model[i + 43], scale, scale, scale);
+        }
+    }
+    for (i = 0; i < 9; i++) {
+        if (i == 0) {
+            obj->model[8] = func_8000B108_main(0x37000A, 0x8BD);
+        } else {
+            obj->model[i + 8] = Hu3DModelLink(obj->model[8]);
+        }
+        Hu3DModelPosSet(obj->model[i + 8], D_8010F5D0_toadstool_titan[i]->trans.x, D_8010F5D0_toadstool_titan[i]->trans.y + 25.0f, D_8010F5D0_toadstool_titan[i]->trans.z + 125.0f);
+        Hu3DModelRotSet(obj->model[i + 8], -23.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[i + 8], 2.5f, 2.5f, 2.5f);
+        obj->model[i + 17] = func_8000B108_main(0x37000B, 0x8BD);
+        Hu3DModelPosSet(obj->model[i + 17], D_8010F5D0_toadstool_titan[i]->trans.x, D_8010F5D0_toadstool_titan[i]->trans.y - 100.0f, D_8010F5D0_toadstool_titan[i]->trans.z);
+        Hu3DModelRotSet(obj->model[i + 17], -23.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[i + 17], 0.75f, 0.75f, 0.75f);
+    }
+    obj->model[57] = func_8000B108_main(0x37000A, 0x8BD);
+    Hu3DModelScaleSet(obj->model[57], 2.0f, 2.0f, 2.0f);
+    obj->func = func_80107360_toadstool_titan;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EF80_toadstool_titan);
 
