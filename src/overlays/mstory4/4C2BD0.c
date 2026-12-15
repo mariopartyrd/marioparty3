@@ -68,7 +68,7 @@ extern s16 D_80112246_mstory4;
 void func_8000BC48_main(u16, u16);
 
 extern s32 D_80111B00_mstory4;
-extern omObjData *D_80112208_mstory4;
+extern struct MStory4LampSlot D_80112208_mstory4;
 
 extern s32 D_80111B80_mstory4;
 extern omObjData *D_801122D0_mstory4;
@@ -202,6 +202,10 @@ s16 func_8000CED8_main(s32, s32);
 void func_800138EC_main(s32, s32, s32);
 void func_8010A764_mstory4(void);
 void func_80108280_mstory4(void);
+
+extern Vec D_80112274_mstory4;
+extern Vec D_80111C94_mstory4;
+void func_8010A3C8_mstory4(void);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
@@ -664,7 +668,38 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111E84_mstory4);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010A064_mstory4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010A1C4_mstory4);
+void func_8010A1C4_mstory4(void) {
+    omObjData *obj = omAddObj(0x14, 4, 8, -1, NULL);
+
+    D_80112208_mstory4.obj = obj;
+    D_80112208_mstory4.unk08 = 0;
+    D_80112208_mstory4.unk0C = 0;
+    obj->model[1] = func_8000B108_main(0xA0122, 0x2A9);
+    Hu3DModelScaleSet(obj->model[1], 2.0f, 2.0f, 2.0f);
+    func_800461B4_main(obj->model[1]);
+    func_8000B460_main(obj, 0, 0xA0123);
+    func_8000B460_main(obj, 1, 0xA0125);
+    func_8000B460_main(obj, 2, 0xA0129);
+    func_8000B460_main(obj, 3, 0xA0127);
+    obj->model[2] = Hu3DModelLink(D_8011228C_mstory4);
+    Hu3DModelScaleSet(obj->model[2], 2.0f, 1.0f, 2.0f);
+    func_8001C814_main(obj->model[1], 2, 2);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 30.0f, 0.0f);
+    D_80112274_mstory4 = D_80111C94_mstory4;
+    Hu3DModelPosSet(obj->model[1], D_80112274_mstory4.x, D_80112274_mstory4.y, D_80112274_mstory4.z);
+    Hu3DModelPosSet(obj->model[2], D_80112274_mstory4.x, -5.0f, D_80112274_mstory4.z);
+    omPrcSetDestructor(NULL, func_8010A3C8_mstory4);
+    D_80112208_mstory4.func = (void (*)(omObjData *))func_80108280_mstory4;
+    D_80111B00_mstory4 = 1;
+    while (TRUE) {
+        ((void (*)(omObjData *))D_8011220C_mstory4)(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010A3C8_mstory4(void) {
 }
@@ -683,7 +718,7 @@ void func_8010A480_mstory4(void) {
     f32 y;
 
     if (D_80111B00_mstory4 != 0) {
-        model = D_80112208_mstory4->model[1];
+        model = D_80112208_mstory4.obj->model[1];
         pos.y = HmfModelData[model].pos.y;
         while (TRUE) {
             pos.x = HmfModelData[model].pos.x;
