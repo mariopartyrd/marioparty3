@@ -78,7 +78,53 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80105F
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106198_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106554_ice_rink_risk);
+typedef struct IceRinkMgWork {
+    char pad0[3];
+    u8 unk03;
+    u8 unk04;
+    char pad5[0xAF];
+} IceRinkMgWork;
+void *HuMemAllocTag(s32 size, s16 tag);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1404_minigame(omObjData *, f32, f32);
+void func_800E1468_minigame(omObjData *);
+void func_800E147C_minigame(omObjData *);
+extern f32 D_800EB73C_minigame;
+void func_80106198_ice_rink_risk(omObjData *);
+
+void func_80106554_ice_rink_risk(omObjData *obj) {
+    IceRinkMgWork *work;
+
+    D_800EB73C_minigame = 20.0f;
+    obj->model[0] = func_8000B0A0_main(0x3A0001, 0x80019);
+    obj->model[1] = func_8000B108_main(8, 0x88D);
+    obj->model[2] = func_8000B108_main(8, 0x88D);
+    obj->model[3] = func_8000B108_main(8, 0x88D);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    work = HuMemAllocTag(0xB4, 0x7918);
+    obj->data = work;
+    memset(work, 0, 0xB4);
+    obj->func = func_80106198_ice_rink_risk;
+    work->unk03 = 1;
+    func_800E147C_minigame(obj);
+    func_800E1404_minigame(obj, 100.0f, 500.0f);
+    func_800E1304_minigame(obj, 0.1f);
+    func_800E1310_minigame(obj, D_800EB73C_minigame);
+    func_800E131C_minigame(obj, 25.0f);
+    func_800E1468_minigame(obj);
+    work->unk04 = 0;
+    obj->scale.x = obj->scale.z = 1.25f;
+    Hu3DModelScaleSet(obj->model[1], 0.75f, 0.75f, 0.75f);
+    Hu3DModelScaleSet(obj->model[2], 0.75f, 0.75f, 0.75f);
+    Hu3DModelScaleSet(obj->model[3], 0.75f, 0.75f, 0.75f);
+    omSetStatBit(obj, 0xA0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106710_ice_rink_risk);
 
