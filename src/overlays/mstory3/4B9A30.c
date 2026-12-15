@@ -65,8 +65,6 @@ void func_80107244_mstory3(s16);
 
 extern Vec D_80115914_mstory3;
 
-extern omObjData *D_80115D50_mstory3;
-
 extern Vec D_80115A7C_mstory3;
 extern Vec D_80115A88_mstory3;
 extern s32 D_80115D08_mstory3[];
@@ -86,7 +84,10 @@ typedef struct MStory3Actor {
     /* 0x08 */ s32 unk08;
 } MStory3Actor;
 extern MStory3Actor D_80115D3C_mstory3;
+extern MStory3Actor D_80115D50_mstory3;
 extern s16 D_80115D8C_mstory3;
+
+extern s16 D_80115D96_mstory3;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8010C9F0_mstory3);
 
@@ -229,12 +230,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80110E30_mstory3);
 void func_80110F04_mstory3(void) {
     Vec pos;
 
-    pos.x = HmfModelData[D_80115D50_mstory3->model[2]].pos.x;
-    pos.y = HmfModelData[D_80115D50_mstory3->model[2]].pos.y;
-    pos.z = HmfModelData[D_80115D50_mstory3->model[2]].pos.z;
+    pos.x = HmfModelData[D_80115D50_mstory3.obj->model[2]].pos.x;
+    pos.y = HmfModelData[D_80115D50_mstory3.obj->model[2]].pos.y;
+    pos.z = HmfModelData[D_80115D50_mstory3.obj->model[2]].pos.z;
     pos.x += 0.5f;
-    Hu3DModelPosSet(D_80115D50_mstory3->model[2], pos.x, pos.y, pos.z);
-    func_8000CFA4_main(D_80115D50_mstory3->model[5], pos.x, pos.y - 40.0f, pos.z);
+    Hu3DModelPosSet(D_80115D50_mstory3.obj->model[2], pos.x, pos.y, pos.z);
+    func_8000CFA4_main(D_80115D50_mstory3.obj->model[5], pos.x, pos.y - 40.0f, pos.z);
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80110FE8_mstory3);
@@ -542,7 +543,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_8011475C_mstory3);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_80114920_mstory3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory3/4B9A30", func_801149D0_mstory3);
+void func_801149D0_mstory3(void) {
+    while (TRUE) {
+        if (D_80115D96_mstory3 == 1) {
+            HmfModelData[D_80115D50_mstory3.obj->model[2]].rot.y += 12.0f;
+            HmfModelData[D_80115D50_mstory3.obj->model[7]].pos.x = HmfModelData[D_80115D50_mstory3.obj->model[4]].pos.x;
+            HmfModelData[D_80115D50_mstory3.obj->model[7]].pos.y = -85.8f;
+            HmfModelData[D_80115D50_mstory3.obj->model[7]].pos.z = HmfModelData[D_80115D50_mstory3.obj->model[4]].pos.z;
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80114AF8_mstory3(void) {
 }
