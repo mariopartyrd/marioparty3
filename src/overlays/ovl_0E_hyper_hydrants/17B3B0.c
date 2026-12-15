@@ -637,7 +637,44 @@ void func_8010B2FC_hyper_hydrants(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010B38C_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010B658_hyper_hydrants);
+typedef struct HhSprPos {
+    s16 x;
+    s16 y;
+} HhSprPos;
+extern s16 D_8010C012_hyper_hydrants[2];
+extern s16 D_8010C016_hyper_hydrants[2];
+extern s16 D_8010C01A_hyper_hydrants[2][2];
+extern HhSprPos D_8010BE14_hyper_hydrants[2][2];
+void func_8010B8B0_hyper_hydrants(omObjData *);
+
+void func_8010B658_hyper_hydrants(omObjData *obj) {
+    HhSprPos pos[2] = { { 0x23, 0x20 }, { 0xFC, 0x20 } };
+    s16 sprite;
+    s16 i;
+    s16 j;
+
+    sprite = func_8000B838_main(0x2F000A);
+    for (i = 0; i < 2; i++) {
+        D_8010C012_hyper_hydrants[i] = InitEspriteSlot(sprite, 0, 1);
+        func_8000BBD4_main(D_8010C012_hyper_hydrants[i], pos[i].x, pos[i].y);
+        func_8000BB94_main(D_8010C012_hyper_hydrants[i]);
+    }
+    sprite = func_8000B838_main(0x21001B);
+    for (i = 0; i < 2; i++) {
+        D_8010C016_hyper_hydrants[i] = InitEspriteSlot(sprite, 0, 1);
+        func_8000BBD4_main(D_8010C016_hyper_hydrants[i], pos[i].x + 12, pos[i].y);
+        func_8000BB94_main(D_8010C016_hyper_hydrants[i]);
+    }
+    sprite = func_8000B838_main(0x31);
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            D_8010C01A_hyper_hydrants[i][j] = InitEspriteSlot(sprite, 0, 1);
+            func_8000BBD4_main(D_8010C01A_hyper_hydrants[i][j], D_8010BE14_hyper_hydrants[i][j].x, D_8010BE14_hyper_hydrants[i][j].y);
+            func_8000BB94_main(D_8010C01A_hyper_hydrants[i][j]);
+        }
+    }
+    obj->func = func_8010B8B0_hyper_hydrants;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010B8B0_hyper_hydrants);
 
@@ -683,5 +720,3 @@ void func_8010BD14_hyper_hydrants(Vec *out, Vec *from, Vec *to) {
     }
     out->x = (out->y = (out->z = 0.0f));
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", D_8010BF30_hyper_hydrants);
