@@ -448,7 +448,67 @@ void func_80109484_hyper_hydrants(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80109588_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801099A0_hyper_hydrants);
+typedef struct HhPlayerWork {
+    /* 0x00 */ char pad0;
+    /* 0x01 */ s8 unk1;
+    /* 0x02 */ s8 player;
+    /* 0x03 */ char pad3;
+    /* 0x04 */ s8 unk4;
+    /* 0x05 */ s8 unk5;
+    /* 0x06 */ s8 unk6;
+    /* 0x07 */ char pad7[5];
+    /* 0x0C */ f32 size;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ char pad14[4];
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s8 unk1A;
+    /* 0x1B */ char pad1B;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s16 unk1E;
+} HhPlayerWork;
+void func_80109B30_hyper_hydrants(omObjData *);
+void func_80109E44_hyper_hydrants(omObjData *);
+void func_8010A458_hyper_hydrants(omObjData *);
+
+void func_801099A0_hyper_hydrants(omObjData *obj) {
+    HhPlayerWork *work = obj->data;
+
+    switch (func_800E6E8C_minigame()) {
+        case 0:
+            func_80109B30_hyper_hydrants(obj);
+            break;
+        case 1:
+            obj->trans.y = 0;
+            break;
+        case 2:
+            func_80109E44_hyper_hydrants(obj);
+            if (work->unk4 == 1) {
+                func_8010A458_hyper_hydrants(obj);
+            }
+            if (work->unk1A == 1) {
+                if (work->unk1E >= 2) {
+                    work->unk1E = 0;
+                    work->unk1A = 0;
+                } else {
+                    if (work->unk1E == 0) {
+                        work->unk1C = func_8010BC80_hyper_hydrants(0x365, work->player, 0, 0);
+                    }
+                    work->unk1E++;
+                }
+            }
+            break;
+        case 3:
+            obj->scale.x -= 0.1f;
+            if (obj->scale.x < 0.0f) {
+                obj->scale.x = 0.0f;
+            }
+            obj->scale.y = obj->scale.z = obj->scale.x;
+            work->size = obj->scale.x / 2.0f;
+            break;
+    }
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], work->size, work->size, work->size);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80109B30_hyper_hydrants);
 
