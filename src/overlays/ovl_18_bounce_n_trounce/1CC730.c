@@ -332,7 +332,52 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010A664_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010A740_bounce_n_trounce);
+typedef struct BntParticle {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 fade;
+    /* 0x08 */ f32 alpha;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ Vec decel;
+} BntParticle; // sizeof 0x30
+typedef struct BntParticleSys {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 time;
+    /* 0x04 */ char unk04[0x54];
+    /* 0x58 */ BntParticle *particles;
+} BntParticleSys;
+extern omObjData **D_8010AED8_bounce_n_trounce;
+s16 func_8010AB1C_bounce_n_trounce(f32 x, f32 z);
+
+void func_8010A740_bounce_n_trounce(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    BntParticleSys *sys = (BntParticleSys *)HmfModelData[model].unkBC;
+    BntParticle *particle = sys->particles;
+    s16 i;
+    s32 cell;
+
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        if (particle->alpha > 0.0f) {
+            particle->pos.x += particle->vel.x;
+            particle->pos.y += particle->vel.y;
+            particle->pos.z += particle->vel.z;
+            particle->vel.x *= particle->decel.x;
+            particle->vel.z *= particle->decel.z;
+            particle->vel.y *= particle->decel.y;
+            particle->alpha += particle->fade;
+            if (particle->alpha < 0.0f) {
+                particle->alpha = 0.0f;
+            }
+            cell = func_8010AB1C_bounce_n_trounce(particle->pos.x, particle->pos.z);
+            if (cell >= 0 && cell < 9) {
+                if (D_8010AED8_bounce_n_trounce[cell]->trans.y > particle->pos.y && D_8010AED8_bounce_n_trounce[cell]->trans.y - 300.0f < particle->pos.y) {
+                    particle->alpha = 0.0f;
+                }
+            }
+        }
+    }
+    sys->time++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010A8F0_bounce_n_trounce);
 
