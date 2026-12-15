@@ -455,7 +455,44 @@ void func_8010951C_hey_batter_batter(omObjData *obj) {
     obj->func = func_80109630_hey_batter_batter;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80109630_hey_batter_batter);
+extern Vec D_80109BF4_hey_batter_batter[];
+extern s16 D_80109EDC_hey_batter_batter;
+
+void func_80109630_hey_batter_batter(omObjData *obj) {
+    s16 i;
+    s16 index = D_80109EF0_hey_batter_batter;
+    HmfModel *model;
+
+    if (D_80109EEA_hey_batter_batter[0] == 1) {
+        for (i = 0; i < 5; i++) {
+            if (i == index) {
+                omSetTra(obj, D_80109BF4_hey_batter_batter[i].x, D_80109BF4_hey_batter_batter[i].y, D_80109BF4_hey_batter_batter[i].z);
+                omSetSca(obj, 3.0f, 3.0f, 3.0f);
+                func_8001C5B4_main(obj->model[0], D_80109EE6_hey_batter_batter[0]);
+                func_8001C8A8_main(obj->model[0], 1);
+            } else {
+                Hu3DModelPosSet(obj->model[i + 1], D_80109BF4_hey_batter_batter[i].x, D_80109BF4_hey_batter_batter[i].y, D_80109BF4_hey_batter_batter[i].z);
+                Hu3DModelScaleSet(obj->model[i + 1], 3.0f, 3.0f, 3.0f);
+                func_8001C5B4_main(obj->model[i + 1], D_80109EE6_hey_batter_batter[1]);
+                func_8001C8A8_main(obj->model[i + 1], 1);
+            }
+        }
+        D_80109EDC_hey_batter_batter = 1;
+        D_80109EEA_hey_batter_batter[0] = 0;
+    }
+    for (i = 0; i < 7; i++) {
+        if (D_800CCF58_main[HmfModelData[obj->model[i]].unk02].unk02 == HmfModelData[obj->model[i]].unk40) {
+            func_8001C8A8_main(obj->model[i], 0);
+        }
+    }
+    if (D_80109EEA_hey_batter_batter[1] == 1) {
+        Hu3DModelPosSet(obj->model[6], -170.0f, 100.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[6], 1.0f, 1.0f, 1.0f);
+        func_8001C5B4_main(obj->model[6], D_80109EE6_hey_batter_batter[0]);
+        func_8001C8A8_main(obj->model[6], 1);
+        D_80109EEA_hey_batter_batter[1] = 0;
+    }
+}
 
 void func_801098DC_hey_batter_batter(f32 zoom0, Vec rot0, Vec center0, f32 zoom1, Vec rot1, Vec center1, f32 duration, f32 time) {
     f32 angle = 90.0f / duration * time;
