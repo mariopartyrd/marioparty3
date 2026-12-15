@@ -142,7 +142,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80108
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80108C9C_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801090C0_cosmic_coaster);
+typedef struct CosmicCoasterStars {
+    /* 0x00 */ u16 sprA[6];
+    /* 0x0C */ u16 sprB[6];
+    /* 0x18 */ s16 timer[2];
+    /* 0x1C */ u16 used[6];
+} CosmicCoasterStars; // sizeof 0x28
+void func_8000BC48_main(u16, u16);
+void func_8000BE5C_main(u16, f32, f32);
+void func_80109290_cosmic_coaster(omObjData *);
+
+void func_801090C0_cosmic_coaster(omObjData *obj) {
+    CosmicCoasterStars *stars;
+    s16 fileA;
+    s16 fileB;
+    s32 i;
+
+    stars = obj->data = HuMemAllocTag(sizeof(CosmicCoasterStars), 31000);
+    fileA = func_8000B838_main(0x310012);
+    fileB = func_8000B838_main(0x310013);
+    for (i = 0; i < 6; i++) {
+        stars->sprA[i] = InitEspriteSlot(fileA, 0, 0);
+        func_8000BCC8_main(stars->sprA[i], 0x815E);
+        func_8000BC48_main(stars->sprA[i], 0x4000);
+        func_8000BE5C_main(stars->sprA[i], 0.5f, 0.5f);
+        func_8000BB94_main(stars->sprA[i]);
+        stars->sprB[i] = InitEspriteSlot(fileB, 0, 0);
+        func_8000BCC8_main(stars->sprB[i], 0x815E);
+        func_8000BC48_main(stars->sprB[i], 0x4000);
+        func_8000BE5C_main(stars->sprB[i], 0.5f, 0.5f);
+        func_8000BB94_main(stars->sprB[i]);
+        stars->used[i] = 0;
+    }
+    for (i = 0; i < 2; i++) {
+        stars->timer[i] = (rand8() & 0xFF) + 120;
+    }
+    obj->func = func_80109290_cosmic_coaster;
+}
 
 s16 func_8010923C_cosmic_coaster(CosmicCoasterSlots *slots) {
     s16 i;
