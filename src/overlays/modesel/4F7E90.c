@@ -188,4 +188,8 @@ extern Vec D_80110CBC_modesel;
 
 void func_8010A84C_modesel(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
+extern OvlEntrypoint D_8010F270_modesel;
+
+void func_801059A0_modesel(void) {
+    ovlEventCall(&D_8010F270_modesel, omovlevtno);
+}
