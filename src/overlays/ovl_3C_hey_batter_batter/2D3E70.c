@@ -122,7 +122,61 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_801062E0_hey_batter_batter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106744_hey_batter_batter);
+extern s16 D_80109C40_hey_batter_batter;
+extern s16 D_80109C42_hey_batter_batter;
+extern s16 D_80109C44_hey_batter_batter;
+extern s16 D_80109C46_hey_batter_batter;
+extern s16 D_80109ED4_hey_batter_batter;
+extern s16 D_80109ED8_hey_batter_batter;
+extern s16 D_80109EDA_hey_batter_batter;
+extern s16 D_80109EDE_hey_batter_batter;
+void func_80037114_main(s16, f32, f32);
+
+void func_80106744_hey_batter_batter(omObjData *obj) {
+    switch (D_80109C40_hey_batter_batter) {
+        case 0:
+            D_80109C42_hey_batter_batter = 0;
+            D_80109C40_hey_batter_batter = 0;
+            D_80109C44_hey_batter_batter = 0;
+            D_80109C46_hey_batter_batter = 91;
+            D_80109C40_hey_batter_batter = 1;
+            break;
+        case 1:
+            if (D_80109C42_hey_batter_batter++ >= 30) {
+                D_80109EDA_hey_batter_batter = 3;
+                D_80109C40_hey_batter_batter++;
+            }
+            break;
+        case 2:
+            HuAudFXPlay(8);
+            D_80109C44_hey_batter_batter = GMesCreate(0x1A, 3, 150, 160);
+            func_80037114_main(D_80109C44_hey_batter_batter, 150.0f, 160.0f);
+            D_80109C40_hey_batter_batter++;
+            break;
+        case 3:
+            if (D_80109C46_hey_batter_batter-- >= 0) {
+                func_8003F578_main((D_80109C46_hey_batter_batter + 29) / 30);
+            } else {
+                func_8003F5C0_main();
+                D_80109EDA_hey_batter_batter = 4;
+                D_80109C40_hey_batter_batter++;
+            }
+            break;
+        case 4:
+            D_80109ED8_hey_batter_batter = 1;
+            D_80109C40_hey_batter_batter++;
+            break;
+        case 5:
+            if (D_80109EDE_hey_batter_batter == 2) {
+                if ((D_80109ED4_hey_batter_batter == 1 && D_80109C42_hey_batter_batter++ >= 30) || D_80109ED4_hey_batter_batter == 2) {
+                    obj->func = func_80106048_hey_batter_batter;
+                }
+            }
+            break;
+        case 6:
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80106928_hey_batter_batter);
 
