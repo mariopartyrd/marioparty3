@@ -84,7 +84,35 @@ void func_80105A50_majinlamp(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105B14_majinlamp);
+void func_80105B14_majinlamp(omObjData *obj) {
+    Object *target = obj->data;
+
+    obj->work[1]--;
+    if (target == NULL) {
+        if (obj->work[1] == 0) {
+            GwPlayer[obj->work[0]].player_obj->coords.x = obj->trans.x;
+            GwPlayer[obj->work[0]].player_obj->coords.y = obj->trans.y;
+            GwPlayer[obj->work[0]].player_obj->coords.z = obj->trans.z;
+            omDelObj(obj);
+            return;
+        }
+        GwPlayer[obj->work[0]].player_obj->coords.x += obj->scale.x;
+        GwPlayer[obj->work[0]].player_obj->coords.y += obj->scale.y;
+        GwPlayer[obj->work[0]].player_obj->coords.z += obj->scale.z;
+        return;
+    }
+    if (obj->work[1] == 0) {
+        target->coords.x = obj->trans.x;
+        target->coords.y = obj->trans.y;
+        target->coords.z = obj->trans.z;
+        obj->data = NULL;
+        omDelObj(obj);
+        return;
+    }
+    target->coords.x += obj->scale.x;
+    target->coords.y += obj->scale.y;
+    target->coords.z += obj->scale.z;
+}
 
 omObjData *func_80105CA8_majinlamp(s32 player, Vec *pos, s32 time, Object *target) {
     omObjData *obj = omAddObj(0x1000, 0, 0, -1, func_80105B14_majinlamp);
