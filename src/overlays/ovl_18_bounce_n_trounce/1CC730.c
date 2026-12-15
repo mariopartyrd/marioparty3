@@ -14,7 +14,9 @@ typedef struct BounceSpeedData {
 } BounceSpeedData;
 
 typedef struct BounceKnockData {
-    /* 0x00 */ char unk00[0x64];
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ u16 state;
+    /* 0x04 */ char unk04[0x60];
     /* 0x64 */ f32 velX;
     /* 0x68 */ f32 velZ;
     /* 0x6C */ f32 friction;
@@ -29,6 +31,10 @@ void func_80105CBC_bounce_n_trounce(omObjData *);
 typedef struct BounceNTrounceWork {
     /* 0x00 */ char unk00[0xE];
     /* 0x0E */ s16 unk0E[4];
+    /* 0x16 */ char unk16[0x42];
+    /* 0x58 */ f32 targetX;
+    /* 0x5C */ f32 targetY;
+    /* 0x60 */ f32 targetZ;
 } BounceNTrounceWork;
 extern omObjData **D_8010AEDC_bounce_n_trounce;
 
@@ -46,6 +52,7 @@ typedef struct BounceTrounceWork48 {
 } BounceTrounceWork48;
 
 void func_80108D28_bounce_n_trounce(omObjData *);
+f32 func_8010AAE0_bounce_n_trounce(f32 x1, f32 z1, f32 x2, f32 z2);
 
 void func_80108CA8_bounce_n_trounce(omObjData *);
 
@@ -345,7 +352,33 @@ void func_80108CA8_bounce_n_trounce(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80108D28_bounce_n_trounce);
+void func_80108D28_bounce_n_trounce(omObjData *obj) {
+    BounceNTrounceWork *work = obj->data;
+    BounceKnockData *knock;
+    omObjData *player;
+    f32 angle;
+    f32 dist;
+    f32 step;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        knock = D_8010AEDC_bounce_n_trounce[i]->data;
+        if (knock->state != 4 && (work->unk0E[i] & 1 || work->unk0E[i] & 2)) {
+            player = D_8010AEDC_bounce_n_trounce[i];
+            angle = atan2df(-player->trans.x, -player->trans.z);
+            knock->velX = sindf(angle) * 6.0f;
+            knock->velZ = cosdf(angle) * 6.0f;
+            knock->friction = 0.9f;
+            dist = func_8010AAE0_bounce_n_trounce(work->targetX, work->targetZ, obj->trans.x, obj->trans.z);
+            step = (dist < 50.0f) ? dist : 50.0f;
+            angle = atan2df(work->targetX - obj->trans.x, work->targetZ - obj->trans.z);
+            obj->trans.x += sindf(angle) * step;
+            obj->trans.z += cosdf(angle) * step;
+            Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+            Hu3DModelPosSet(obj->model[2], obj->trans.x, 1.0f, obj->trans.z);
+        }
+    }
+}
 
 void func_80108EFC_bounce_n_trounce(omObjData *obj) {
     func_8001C258_main(obj->model[4], 4, 0);
