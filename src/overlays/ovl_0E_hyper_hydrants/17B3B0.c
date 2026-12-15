@@ -699,7 +699,64 @@ void func_8010B2FC_hyper_hydrants(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010B38C_hyper_hydrants);
+extern s8 D_8010BE6A_hyper_hydrants;
+extern s16 D_8010BF8E_hyper_hydrants;
+extern s16 D_8010BF90_hyper_hydrants;
+extern u8 *D_8010BF94_hyper_hydrants[2];
+
+void func_8010B38C_hyper_hydrants(void) {
+    HhTankWork *work = D_8010BFE0_hyper_hydrants->data;
+    f32 inner;
+    f32 scale;
+    s32 limit;
+    u8 *src;
+    u8 *dst;
+    s32 x;
+    s32 y;
+    f32 dist;
+    f32 dx;
+    f32 dy;
+    u8 v;
+
+    if (work->unk3 == 2) {
+        D_8010BE6A_hyper_hydrants = 1;
+    }
+    inner = D_8010BF9C_hyper_hydrants * 0.8f;
+    scale = (D_8010BF9C_hyper_hydrants * 0.2f) / 255.0f;
+    limit = D_8010BFA4_hyper_hydrants + D_8010BF9C_hyper_hydrants;
+    src = D_8010BF94_hyper_hydrants[0];
+    dst = D_8010BF94_hyper_hydrants[1];
+    for (y = 0; y < D_8010BF90_hyper_hydrants; y++) {
+        if (work->unk3 == 1) {
+            if (y > D_8010BF90_hyper_hydrants / 2) {
+                break;
+            }
+        } else if (y > limit) {
+            break;
+        }
+        for (x = 0; x < D_8010BF8E_hyper_hydrants; x++, src++, dst++) {
+            if (D_8010BE6A_hyper_hydrants == 0 || *src != 0) {
+                dx = x - D_8010BFA0_hyper_hydrants;
+                dy = y - D_8010BFA4_hyper_hydrants;
+                dist = HuSqrtf(dx * dx + dy * dy);
+                if (dist <= inner) {
+                    if (*src != 0) {
+                        *src = *dst = 0;
+                    }
+                } else if (dist > D_8010BF9C_hyper_hydrants) {
+                    if (~*src & 0xFF) {
+                        *src = *dst = 0xFF;
+                    }
+                } else {
+                    v = (dist - inner) / scale;
+                    if (v != *src) {
+                        *src = *dst = v;
+                    }
+                }
+            }
+        }
+    }
+}
 
 typedef struct HhSprPos {
     s16 x;
