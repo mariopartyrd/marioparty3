@@ -257,7 +257,32 @@ void func_80107E7C_duelresult(void) {
     HuPrcVSleep();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107F3C_duelresult);
+extern Object *D_8010D8B0_duelresult[6];
+extern f32 D_8010D930_duelresult[6];
+extern s32 D_8010D678_duelresult;
+extern f32 D_8010D67C_duelresult;
+void func_800D8F0C_name_81(Object *);
+
+void func_80107F3C_duelresult(void) {
+    s32 i;
+    Object *obj;
+
+    while (TRUE) {
+        for (i = 0; i < 6; i++) {
+            obj = D_8010D8B0_duelresult[i];
+            HuVecCopyXYZ(&obj->coords, obj->coords.x, D_8010D67C_duelresult + D_8010D930_duelresult[i] + obj->coords.y, obj->coords.z);
+            if (D_8010D8B0_duelresult[i]->coords.y >= 1000.0f) {
+                HuVecCopyXYZ(&D_8010D8B0_duelresult[i]->coords, (func_800EFE20_name_81(300.0f) - 150) * 5.0f, -(func_800EFE20_name_81(200.0f) + 250) * 5.0f, (300 - i * 50) * 5.0f);
+                D_8010D930_duelresult[i] = func_800EFE20_name_81(D_8010D67C_duelresult / 2.0f) - D_8010D67C_duelresult / 4.0f;
+                if (D_8010D678_duelresult != 0) {
+                    func_800D8F0C_name_81(D_8010D8B0_duelresult[i]);
+                    D_8010D680_duelresult[i] = 1;
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 s32 func_80108138_duelresult(void) {
     s32 i;
