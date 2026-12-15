@@ -150,6 +150,9 @@ extern s16 D_8011537A_mstory5;
 extern s16 D_80115380_mstory5;
 void func_801068E4_mstory5(s16, s16, s16);
 
+extern void (*D_801153D4_mstory5)(void);
+void func_80111820_mstory5(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -1075,7 +1078,29 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_80114F90_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_80114F9C_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80111FE8_mstory5);
+const Vec D_80114FB4_mstory5 = { 200.0f, 0.0f, 1200.0f };
+
+void func_80111FE8_mstory5(omObjData *obj) {
+    HuPrcSleep(10);
+    if (func_80106B30_mstory5(2) == 0) {
+        CharFXPlay(0x26B, 2);
+    } else {
+        CharFXPlay(0x26B, 1);
+    }
+    HuPrcSleep(20);
+    D_801153BC_mstory5 = func_80111820_mstory5;
+    HuPrcSleep(70);
+    if (func_80106B30_mstory5(2) == 0) {
+        CharFXPlay(0x286, 2);
+    } else {
+        CharFXPlay(0x286, 1);
+    }
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 10, 2);
+    func_80106B48_mstory5(obj, (Vec *)&D_80114FB4_mstory5, 40);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    D_801153D4_mstory5 = func_80110200_mstory5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80112104_mstory5);
 
