@@ -709,7 +709,55 @@ void func_801081E4_picture_imperfect(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_801083C0_picture_imperfect);
+extern u32 D_8010A044_picture_imperfect;
+extern s8 D_8010A2AC_picture_imperfect[5];
+
+void func_801083C0_picture_imperfect(s8 mode) {
+    if (mode == 0) {
+        if (D_8010A044_picture_imperfect % 10 == 9) {
+            if (++D_8010A2AC_picture_imperfect[0] >= 5) {
+                D_8010A2AC_picture_imperfect[0] = 0;
+            }
+            if (D_80109FE0_picture_imperfect == -1 && D_80109FE2_picture_imperfect == 1) {
+                D_80109FE0_picture_imperfect = HuAudFXPlay(0x3F4);
+            }
+        }
+        if (D_8010A044_picture_imperfect % 8 == 7) {
+            if (++D_8010A2AC_picture_imperfect[2] >= 5) {
+                D_8010A2AC_picture_imperfect[2] = 0;
+            }
+            if (D_80109FE0_picture_imperfect == -1 && D_80109FE2_picture_imperfect == 1) {
+                D_80109FE0_picture_imperfect = HuAudFXPlay(0x3F4);
+            }
+        }
+        if (D_8010A044_picture_imperfect % 6 == 5) {
+            if (++D_8010A2AC_picture_imperfect[3] >= 5) {
+                D_8010A2AC_picture_imperfect[3] = 0;
+            }
+            if (D_80109FE0_picture_imperfect == -1 && D_80109FE2_picture_imperfect == 1) {
+                D_80109FE0_picture_imperfect = HuAudFXPlay(0x3F4);
+            }
+        }
+        if (D_8010A044_picture_imperfect % 4 == 3) {
+            if (++D_8010A2AC_picture_imperfect[4] >= 5) {
+                D_8010A2AC_picture_imperfect[4] = 0;
+            }
+            if (D_80109FE0_picture_imperfect == -1 && D_80109FE2_picture_imperfect == 1) {
+                D_80109FE0_picture_imperfect = HuAudFXPlay(0x3F4);
+            }
+        }
+        if (D_8010A044_picture_imperfect % 2 == 1) {
+            if (++D_8010A2AC_picture_imperfect[1] >= 5) {
+                D_8010A2AC_picture_imperfect[1] = 0;
+            }
+            if (D_80109FE0_picture_imperfect == -1 && D_80109FE2_picture_imperfect == 1) {
+                D_80109FE0_picture_imperfect = HuAudFXPlay(0x3F4);
+            }
+        }
+    } else if (mode == 3) {
+        D_8010A044_picture_imperfect++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80108688_picture_imperfect);
 
