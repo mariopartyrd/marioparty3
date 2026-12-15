@@ -834,7 +834,216 @@ void func_8010E8C8_msetup(void *arg, s16 n, s16 steps, f32 rotY, f32 posY, f32 s
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010EB94_msetup);
+typedef struct MsetupLogoWork {
+    /* 0x00 */ s16 cmd;
+    /* 0x02 */ s16 pad;
+    /* 0x04 */ s16 mdl[8];
+    /* 0x14 */ s16 spr[8];
+} MsetupLogoWork;
+extern f32 D_80119B0C_msetup[];
+
+void func_8010EB94_msetup(void) {
+    f32 scale[2];
+    f32 step[2];
+    s16 flag[4];
+    s16 speed[1];
+    s16 alpha[1];
+    MsetupLogoWork *w;
+    s16 *mdl;
+    s16 *spr;
+    s16 prev;
+    s16 id;
+    s16 j;
+    s32 i;
+
+    w = HuPrcCurrentGet()->user_data;
+    mdl = w->mdl;
+    spr = w->spr;
+    for (i = 0; i < 8; i++) {
+        mdl[i] = -1;
+        spr[i] = -1;
+        flag[i] = 0;
+    }
+    for (i = 0; i < 2; i++) {
+        step[i] = 0.0f;
+    }
+    for (i = 0; i < 1; i++) {
+        speed[i] = 0;
+    }
+    w->cmd = 0;
+    prev = 0;
+    while (TRUE) {
+        if (prev != w->cmd) {
+            switch (w->cmd) {
+                case 0:
+                    break;
+                case 1:
+                    if (mdl[0] >= 0 && mdl[2] >= 0) {
+                        scale[0] = 0.0f;
+                        step[0] = 1.0f / 7;
+                        id = mdl[0];
+                        func_8001C258_main(id, 4, 0);
+                        Hu3DModelPosSet(id, 260.0f, 345.0f, -40.0f);
+                        Hu3DModelRotSet(id, 0.0f, 180.0f, 0.0f);
+                        alpha[0] = 0;
+                        speed[0] = 25;
+                        id = mdl[2];
+                        if ((s16)D_8011A938_msetup == 0) {
+                            func_8000BE5C_main(id, 0.8f, 0.8f);
+                        } else if ((s16)D_8011A938_msetup == 1) {
+                            func_8000BE5C_main(id, 0.8f, 0.8f);
+                        }
+                        func_8000BBD4_main(id, 0x107, 0x30);
+                        func_8000BB54_main(id);
+                        flag[0] = 0;
+                        flag[2] = 0;
+                    }
+                    w->cmd = 0;
+                    break;
+                case 3:
+                    flag[0] = 1;
+                    flag[2] = 1;
+                case 2:
+                    if (mdl[0] >= 0 && mdl[2] >= 0) {
+                        step[0] = -1.0f / 7;
+                        alpha[0] = 255;
+                        speed[0] = -36;
+                    }
+                    w->cmd = 0;
+                    break;
+                case 4:
+                    if (mdl[1] >= 0) {
+                        scale[1] = 0.0f;
+                        step[1] = 1.0f / 7;
+                        id = mdl[1];
+                        func_8001C258_main(id, 4, 0);
+                        Hu3DModelPosSet(id, 260.0f, 175.0f, -80.0f);
+                        Hu3DModelRotSet(id, 0.0f, 180.0f, 0.0f);
+                        flag[1] = 0;
+                    }
+                    w->cmd = 0;
+                    break;
+                case 6:
+                    flag[1] = 1;
+                case 5:
+                    if (mdl[1] >= 0) {
+                        step[1] = -1.0f / 7;
+                    }
+                    w->cmd = 0;
+                    break;
+                case 9:
+                    for (i = 0; i < 8; i++) {
+                        if (mdl[i] >= 0) {
+                            flag[i] = 1;
+                        }
+                    }
+                case 8:
+                    for (id = 0, i = 0; i < 2; i++, id++) {
+                        if (mdl[id] >= 0) {
+                            step[i] = -1.0f / 7;
+                        }
+                    }
+                    for (id = 2, i = 0; i < 1; i++, id++) {
+                        if (mdl[id] >= 0) {
+                            speed[i] = -36;
+                        }
+                    }
+                    break;
+                case 0xFF:
+                    for (id = 0, i = 0; i < 2; i++, id++) {
+                        if (spr[id] >= 0) {
+                            func_80033430_main(spr[id]);
+                        }
+                        if (mdl[id] >= 0) {
+                            func_8001ACDC_main(mdl[id]);
+                        }
+                    }
+                    id = 2;
+                    for (i = 0; i < 1; i++) {
+                        if (mdl[id] >= 0) {
+                            func_8000C184_main(mdl[id]);
+                        }
+                        if (spr[id] >= 0) {
+                            HuSprKill(spr[id]);
+                        }
+                    }
+                    for (i = 0; i < 2; i++) {
+                        step[i] = 0.0f;
+                    }
+                    for (i = 0; i < 1; i++) {
+                        speed[i] = 0;
+                    }
+                    w->cmd = 0;
+                    break;
+            }
+            prev = w->cmd;
+        }
+        for (i = 0; i < 2; i++) {
+            if (step[i] == 0.0f) {
+                continue;
+            }
+            {
+                j = i;
+                id = mdl[j];
+                if (id >= 0) {
+                    scale[i] += step[i];
+                    if (D_80119B0C_msetup[j] <= scale[i]) {
+                        scale[i] = D_80119B0C_msetup[j];
+                        step[i] = 0.0f;
+                    } else if (scale[i] <= 0.0f) {
+                        scale[i] = 0.0f;
+                        step[i] = 0.0f;
+                        func_8001C258_main(id, 4, 4);
+                        if (flag[j] != 0) {
+                            if (spr[j] >= 0) {
+                                func_80033430_main(spr[j]);
+                                spr[j] = -1;
+                            }
+                            func_8001ACDC_main(id);
+                            flag[j] = 0;
+                            mdl[j] = -1;
+                            id = -1;
+                        }
+                    }
+                    if (id >= 0) {
+                        Hu3DModelScaleSet(id, scale[i], scale[i], scale[i]);
+                    }
+                }
+            }
+        }
+        for (i = 0; i < 1; i++) {
+            if (speed[i] != 0) {
+                j = i + 2;
+                id = mdl[j];
+                if (id >= 0) {
+                    alpha[i] += speed[i];
+                    if (alpha[i] >= 256) {
+                        alpha[i] = 255;
+                        speed[i] = 0;
+                    } else if (alpha[i] < 0) {
+                        alpha[i] = 0;
+                        speed[i] = 0;
+                        func_8000BB94_main(id);
+                        if (flag[j] != 0) {
+                            func_8000C184_main(id);
+                            if (spr[j] >= 0) {
+                                HuSprKill(spr[j]);
+                                spr[j] = -1;
+                            }
+                            flag[j] = 0;
+                            mdl[j] = -1;
+                            id = -1;
+                        }
+                    }
+                    if (id >= 0) {
+                        func_8000BBFC_main(id, alpha[i]);
+                    }
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_8010F2BC_msetup(void) {
     omAddPrcObj(func_8010EB94_msetup, 0x3F00, 0x600, 0)->user_data = D_8011A8B0_msetup;
