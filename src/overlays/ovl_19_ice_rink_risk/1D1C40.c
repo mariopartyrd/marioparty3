@@ -124,7 +124,32 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801079
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107CB4_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107D14_ice_rink_risk);
+typedef struct IceRinkD14Work {
+    /* 0x00 */ char unk00[0x34];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 unk38;
+} IceRinkD14Work;
+void func_80107DEC_ice_rink_risk(omObjData *obj, f32 x, f32 y, f32 z, f32 ground, s32 arg5);
+f32 func_80107F24_ice_rink_risk(omObjData *obj, s32 unused, Vec *dir);
+
+f32 func_80107D14_ice_rink_risk(omObjData *obj, Vec *pos) {
+    IceRinkD14Work *work = obj->data;
+    f32 y = pos->y;
+    Vec dir;
+    f32 ground;
+    f32 height;
+
+    height = func_80107F24_ice_rink_risk(obj, (s32)pos, &dir);
+    ground = height;
+    if (height < y - work->unk34 || y + work->unk34 <= height) {
+        if (work->unk38 == 1000.0f) {
+            work->unk38 = 0.0f;
+        }
+        height = y;
+    }
+    func_80107DEC_ice_rink_risk(obj, pos->x, height, pos->z, ground, (s32)&dir);
+    return height;
+}
 
 void func_80107DEC_ice_rink_risk(omObjData *obj, f32 x, f32 y, f32 z, f32 ground, s32 arg5) {
     IceRinkF24Work *work = obj->data;
