@@ -96,6 +96,20 @@ extern f32 D_8010C5D0_end_of_the_line[];
 
 void func_8010ABD4_end_of_the_line(omObjData *obj);
 
+typedef struct EotlOrbit {
+    /* 0x00 */ f32 y;
+    /* 0x04 */ f32 z;
+    /* 0x08 */ f32 dy;
+    /* 0x0C */ f32 dz;
+    /* 0x10 */ u16 timer;
+} EotlOrbit;
+typedef struct EotlOrbitWork {
+    /* 0x00 */ u16 index;
+    /* 0x04 */ omObjData *orbitObj;
+} EotlOrbitWork;
+void func_8010937C_end_of_the_line(omObjData *);
+void func_8010B420_end_of_the_line(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801059A0_end_of_the_line);
 
 void func_80105E0C_end_of_the_line(omObjData *obj) {
@@ -363,7 +377,30 @@ void func_8010B234_end_of_the_line(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B300_end_of_the_line);
+void func_8010B300_end_of_the_line(omObjData *obj) {
+    omObjData *parent = (omObjData *)obj->work[0];
+    EotlOrbitWork *work = parent->data;
+    EotlOrbit *orbit = work->orbitObj->data;
+    s32 index = work->index;
+
+    if (obj->work[1] == 1) {
+        if (orbit->timer != 0) {
+            D_8010C738_end_of_the_line->work[0] = 1;
+            parent->func = func_8010937C_end_of_the_line;
+            D_8010C7A0_end_of_the_line[index].x = parent->trans.x;
+            D_8010C7A0_end_of_the_line[index].y = parent->trans.y + 200.0f;
+            D_8010C7A0_end_of_the_line[index].z = parent->trans.z;
+            orbit->y += orbit->dy;
+            orbit->z += orbit->dz;
+            D_8010C788_end_of_the_line[index].y = parent->trans.y + 200.0f + orbit->y;
+            D_8010C788_end_of_the_line[index].z = parent->trans.z + orbit->z;
+            orbit->timer--;
+        } else {
+            work->orbitObj->func = func_8010B420_end_of_the_line;
+            func_8010B420_end_of_the_line(obj);
+        }
+    }
+}
 
 void func_8010B420_end_of_the_line(omObjData *obj) {
     omObjData *parent = (omObjData *)obj->work[0];
