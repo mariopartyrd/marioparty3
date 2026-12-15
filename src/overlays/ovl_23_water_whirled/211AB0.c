@@ -267,7 +267,34 @@ void func_80108898_water_whirled(omObjData *obj, WaterWhirledHitSphere *sphere) 
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801089C0_water_whirled);
+u8 func_800E6E8C_minigame(void);
+extern Vec D_8010A1D0_water_whirled[];
+extern s32 D_8010A29C_water_whirled[];
+
+void func_801089C0_water_whirled(omObjData *obj, f32 x, f32 z) {
+    WaterWhirledPlayerWork *work = obj->data;
+    f32 size = work->size;
+    f32 dist = HuSqrtf(D_800EBE2C_minigame * D_800EBE2C_minigame + D_800EC5D8_minigame * D_800EC5D8_minigame);
+
+    if (size < dist || fabs(D_800EBE2C_minigame) > size || fabs(D_800EC5D8_minigame) > size) {
+        D_800EBE2C_minigame = D_8010A1D0_water_whirled[work->player].x - x;
+        D_800EC5D8_minigame = D_8010A1D0_water_whirled[work->player].z - z;
+    }
+    if (func_800E6E8C_minigame() == 2) {
+        if (D_8010A29C_water_whirled[work->player] == 0) {
+            if (dist > 0.0f) {
+                if (dist < size / 3.0f) {
+                    omVibrate(work->player, 2, 3, 10);
+                } else {
+                    omVibrate(work->player, 10, 0, 10);
+                }
+                D_8010A29C_water_whirled[work->player] = 10;
+            }
+        } else {
+            D_8010A29C_water_whirled[work->player]--;
+        }
+    }
+}
 
 void func_80108B98_water_whirled(omObjData *obj, f32 x, f32 y, f32 z) {
     WaterWhirledPlayerWork *work = obj->data;
