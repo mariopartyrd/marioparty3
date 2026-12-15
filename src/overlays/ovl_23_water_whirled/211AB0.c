@@ -85,7 +85,66 @@ void func_80105D64_water_whirled(void) {
     Hu3DCamSetPositionOrientation(0, &pos, &at, &up);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80105EA0_water_whirled);
+u8 func_800E6E8C_minigame(void);
+extern Vec D_8010A1D0_water_whirled[];
+void func_80012B14_main(s32, Vec *, f32 *);
+
+void func_80105EA0_water_whirled(void) {
+    Vec pos;
+    f32 screen[2];
+    f32 min;
+    f32 max;
+    s32 i;
+
+    if (func_800E6E8C_minigame() != 2) {
+        return;
+    }
+    min = 50000.0f;
+    max = -50000.0f;
+    for (i = 0; i < 4; i++) {
+        if (D_8010A1D0_water_whirled[i].x < min) {
+            min = D_8010A1D0_water_whirled[i].x;
+        }
+        if (max < D_8010A1D0_water_whirled[i].x) {
+            max = D_8010A1D0_water_whirled[i].x;
+        }
+    }
+    Center.x = (min + max) * 0.5f;
+    min = 50000.0f;
+    max = -50000.0f;
+    for (i = 0; i < 4; i++) {
+        if (D_8010A1D0_water_whirled[i].z < min) {
+            min = D_8010A1D0_water_whirled[i].z;
+        }
+        if (max < D_8010A1D0_water_whirled[i].z) {
+            max = D_8010A1D0_water_whirled[i].z;
+        }
+    }
+    Center.z = (min + max) * 0.5f;
+    CZoom = 12000.0f;
+    func_80105D64_water_whirled();
+    max = 0.0f;
+    for (i = 0; i < 4; i++) {
+        pos.x = D_8010A1D0_water_whirled[i].x;
+        pos.y = 0;
+        pos.z = D_8010A1D0_water_whirled[i].z;
+        func_80012B14_main(0, &pos, screen);
+        screen[0] = fabsf(screen[0] - 160.0f);
+        screen[1] = fabsf(screen[1] - 120.0f);
+        screen[0] = (screen[0] + 40.0f) / 160.0f;
+        screen[1] = (screen[1] + 20.0f) / 120.0f;
+        if (max < screen[0]) {
+            max = screen[0];
+        }
+        if (max < screen[1]) {
+            max = screen[1];
+        }
+    }
+    CZoom = max * 12000.0f;
+    if (CZoom < 7000.0f) {
+        CZoom = 7000.0f;
+    }
+}
 
 void func_8010616C_water_whirled(void) {
     if (D_8010A288_water_whirled != 0) {
