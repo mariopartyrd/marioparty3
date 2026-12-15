@@ -11,28 +11,32 @@ typedef struct BounceWork {
     /* 0x0C */ u16 unk0C;
     /* 0x0E */ u16 unk0E[4];
     /* 0x16 */ u16 unk16;
-    /* 0x18 */ char unk18[4];
+    /* 0x18 */ u16 unk18;
     /* 0x1C */ omObjData *unk1C;
     /* 0x20 */ f32 unk20;
     /* 0x24 */ f32 unk24;
     /* 0x28 */ f32 unk28;
     /* 0x2C */ f32 unk2C;
-    /* 0x30 */ char unk30[4];
+    /* 0x30 */ f32 unk30;
     /* 0x34 */ f32 unk34;
     /* 0x38 */ f32 unk38;
     /* 0x3C */ f32 unk3C;
     /* 0x40 */ f32 unk40;
     /* 0x44 */ f32 unk44;
-    /* 0x48 */ char unk48[4];
+    /* 0x48 */ f32 unk48;
     /* 0x4C */ Vec unk4C;
     /* 0x58 */ char unk58[0xC];
     /* 0x64 */ f32 unk64;
     /* 0x68 */ f32 unk68;
     /* 0x6C */ f32 unk6C;
-    /* 0x70 */ char unk70[4];
+    /* 0x70 */ f32 unk70;
     /* 0x74 */ f32 unk74;
     /* 0x78 */ omObjData *unk78;
-    /* 0x7C */ char unk7C[0x26];
+    /* 0x7C */ u16 unk7C;
+    /* 0x7E */ u16 unk7E;
+    /* 0x80 */ char unk80[0x1C];
+    /* 0x9C */ s32 unk9C;
+    /* 0xA0 */ u16 unkA0;
     /* 0xA2 */ u16 unkA2;
     /* 0xA4 */ char unkA4[4];
     /* 0xA8 */ u16 unkA8;
@@ -205,7 +209,138 @@ void func_801068F4_bounce_n_trounce(omObjData *obj) {
     omSetSca(obj, 1.5f - sindf(angle) * 0.5f, 1.5f - sindf(angle) * 0.5f, 1.5f - sindf(angle) * 0.5f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801069F0_bounce_n_trounce);
+typedef struct BounceRibbonPoint {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ char unk24[0xC];
+} BounceRibbonPoint;
+
+typedef struct BounceRibbonBC {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ char unk28[0x30];
+    /* 0x58 */ BounceRibbonPoint *unk58;
+} BounceRibbonBC;
+
+extern s32 D_800A178C_main[][6];
+extern Vec D_8010ACFC_bounce_n_trounce[];
+extern s32 D_8010AD2C_bounce_n_trounce[];
+s16 func_8000B0D4_main(s32, s32);
+void func_80013390_main(s16, s32, s32, void (*)(s16));
+void func_800138EC_main(s16, s32, s32);
+void func_8010A740_bounce_n_trounce(s16);
+void func_8010A8F0_bounce_n_trounce(omObjData *);
+void func_801070CC_bounce_n_trounce(omObjData *);
+
+void func_801069F0_bounce_n_trounce(omObjData *obj) {
+    BounceWork *w;
+    BounceRibbonBC *bc;
+    BounceRibbonPoint *pt;
+    HmfData *hmf;
+    omObjData *sub;
+    s32 mdl0;
+    s32 mdl1;
+    f32 angle;
+    u16 player;
+    s8 chr;
+    s32 i;
+
+    w = obj->data = HuMemAllocTag(0xAC, 0x7918);
+    w->unk00 = obj->work[0];
+    player = w->unk00;
+    w->unk02 = 0;
+    w->unk04 = 2;
+    w->unk20 = 4.0f;
+    w->unk24 = 1.0f;
+    w->unk28 = 1.5f;
+    w->unk30 = w->unk34 = w->unk38 = 0.0f;
+    w->unk08 = 0;
+    w->unk0A = 0;
+    w->unk0C = 0;
+    w->unk18 = 0;
+    w->unk44 = 0.0f;
+    w->unk48 = 0.0f;
+    w->unk06 = 0;
+    w->unk16 = 0;
+    w->unk70 = 40.0f;
+    w->unk74 = 55.0f;
+    w->unk1C = NULL;
+    w->unk7C = 0;
+    w->unk7E = 0;
+    w->unkA0 = 0;
+    w->unk9C = 0;
+    w->unkA2 = 0;
+    w->unk64 = w->unk68 = w->unk6C = 0.0f;
+    for (i = 0; i < 4; i++) {
+        w->unk0E[i] = 0;
+    }
+    chr = GwPlayer[player].chr;
+    mdl0 = D_800A178C_main[chr][0];
+    mdl1 = D_800A178C_main[chr][1];
+    obj->model[0] = func_8000B108_main(D_8010AD2C_bounce_n_trounce[chr], 0x6D9);
+    omSetTra(obj, D_8010ACFC_bounce_n_trounce[D_8010AEE4_bounce_n_trounce[player]].x,
+             D_8010ACFC_bounce_n_trounce[D_8010AEE4_bounce_n_trounce[player]].y,
+             D_8010ACFC_bounce_n_trounce[D_8010AEE4_bounce_n_trounce[player]].z);
+    obj->model[1] = func_8000B108_main(mdl0 | mdl1, 0x206B9);
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->model[2] = func_8000B0D4_main(0, 0xA89);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y + 1.0f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[2], w->unk28, 1.0f, w->unk28);
+    obj->model[3] = func_8000B108_main(0x39000B, 0x68D);
+    obj->model[4] = func_8000B108_main(0x39000C, 0x68D);
+    obj->model[6] = func_8000B108_main(0x82, 0xA8D);
+    Hu3DModelScaleSet(obj->model[3], 1.2f, 1.0f, 1.2f);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0x73));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 1));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0x1F));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x2F));
+    func_8000B460_main(obj, 5, func_80017BB8_main(chr, 0x36));
+    func_8001C5B4_main(obj->model[1], obj->motion[0]);
+    func_8001C814_main(obj->model[1], 3, 1);
+    func_8001C814_main(obj->model[0], 3, 1);
+    angle = atan2df(-obj->trans.x, -obj->trans.z);
+    omSetRot(obj, 0.0f, angle, 0.0f);
+    Hu3DModelRotSet(obj->model[1], 0.0f, angle, 0.0f);
+    obj->model[5] = func_8000B108_main(0x39000F, 0x6A9);
+    Hu3DModelPosSet(obj->model[5], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C2FC_main(obj->model[5], 0x20000, 0x20000);
+    func_8001C448_main(obj->model[5]);
+    func_8001C954_main(obj->model[5]);
+    func_8001C514_main(obj->model[5]);
+    func_80013390_main(obj->model[5], -1, 0, func_8010A740_bounce_n_trounce);
+    hmf = HmfModelData[obj->model[5]].hmf;
+    bc = (BounceRibbonBC *)HmfModelData[obj->model[5]].unkBC;
+    pt = bc->unk58;
+    bc->unk1C = 0;
+    bc->unk20 = 0;
+    bc->unk24 = 0;
+    func_800138EC_main(obj->model[5], 1, 1);
+    for (i = 0; i < hmf->unk1A; i++, pt++) {
+        pt->unk0C = pt->unk10 = pt->unk14 = 0.0f;
+        pt->unk18 = pt->unk1C = pt->unk20 = 0.0f;
+        pt->unk04 = pt->unk08 = 0.0f;
+    }
+    sub = omAddObj(0x3C, 0, 0, -1, func_8010A8F0_bounce_n_trounce);
+    w->unk78 = sub;
+    sub->data = HuMemAllocTag(0xC, 0x7918);
+    sub->work[0] = 0;
+    sub->work[1] = (u32)obj;
+    w->unkA8 = 0;
+    w->unk4C.x = obj->trans.x;
+    w->unk4C.y = obj->trans.y;
+    w->unk4C.z = obj->trans.z;
+    obj->func = func_801070CC_bounce_n_trounce;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80106F78_bounce_n_trounce);
 
