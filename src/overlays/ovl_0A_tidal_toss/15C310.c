@@ -169,7 +169,45 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801065AC_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106D24_tidal_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80108460_tidal_toss);
+typedef struct TidalTossWave {
+    /* 0x00 */ s32 timer;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ u8 type;
+} TidalTossWave; // sizeof 0x14
+extern TidalTossWave D_8010AF48_tidal_toss[8];
+
+void func_80108460_tidal_toss(f32 power) {
+    TidalTossWave *wave = D_8010AF48_tidal_toss;
+    s32 i;
+
+    for (i = 0; i < 8; i++, wave++) {
+        if (wave->type == 0) {
+            wave->timer = 0;
+            if (power <= 150.0) {
+                HuAudFXPlay(0x343);
+                wave->type = 1;
+                wave->unk8 = 20.0f;
+                wave->unk4 = 60.0f;
+                wave->unkC = 16.0f;
+            } else if (power <= 250.0) {
+                HuAudFXPlay(0x346);
+                wave->type = 2;
+                wave->unk8 = 20.0f;
+                wave->unk4 = 120.0f;
+                wave->unkC = 20.0f;
+            } else {
+                HuAudFXPlay(0x345);
+                wave->type = 3;
+                wave->unk8 = 26.0f;
+                wave->unk4 = 240.0f;
+                wave->unkC = 30.0f;
+            }
+            return;
+        }
+    }
+}
 
 void func_801085A4_tidal_toss(void) {
     s32 i;
