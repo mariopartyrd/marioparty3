@@ -187,6 +187,22 @@ typedef struct MStory4ParticleWork {
 } MStory4ParticleWork;
 extern u8 D_80111BFC_mstory4[];
 
+typedef struct MStory4LampSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ void (*func)(omObjData *);
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+} MStory4LampSlot;
+extern MStory4LampSlot D_80112220_mstory4;
+extern s32 D_80111F08_mstory4;
+extern Vec D_80112280_mstory4;
+extern Vec D_80111CA0_mstory4;
+extern s16 D_8011228E_mstory4;
+s16 func_8000CED8_main(s32, s32);
+void func_800138EC_main(s32, s32, s32);
+void func_8010A764_mstory4(void);
+void func_80108280_mstory4(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_801059A0_mstory4);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C10_mstory4);
@@ -681,7 +697,34 @@ void func_8010A480_mstory4(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C2BD0", func_8010A5AC_mstory4);
+void func_8010A5AC_mstory4(void) {
+    omObjData *obj = omAddObj(0x14, 8, 0, -1, NULL);
+
+    D_80112220_mstory4.obj = obj;
+    D_80112220_mstory4.unk08 = 0;
+    D_80112220_mstory4.unk0C = 0;
+    obj->model[1] = func_8000B108_main(D_80111F08_mstory4, 0x20299);
+    func_8001C814_main(obj->model[1], 2, 2);
+    func_8001C258_main(obj->model[1], 4, 4);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    D_80112280_mstory4 = D_80111CA0_mstory4;
+    Hu3DModelPosSet(obj->model[1], D_80112280_mstory4.x, D_80112280_mstory4.y, D_80112280_mstory4.z);
+    D_8011228E_mstory4 = func_8000CED8_main(0xB0004, 0x6A9);
+    func_8000CD00_main(D_8011228E_mstory4, 4.0f, 20.0f, 4.0f);
+    func_8000D018_main(D_8011228E_mstory4, 60.0f);
+    func_800138EC_main(D_8011228E_mstory4, 1, 0);
+    func_8001C258_main(D_8011228E_mstory4, 4, 4);
+    omPrcSetDestructor(NULL, func_8010A764_mstory4);
+    D_80112220_mstory4.func = (void (*)(omObjData *))func_80108280_mstory4;
+    while (TRUE) {
+        D_80112220_mstory4.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8010A764_mstory4(void) {
 }
