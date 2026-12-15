@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/board.h"
 
 extern u16 D_800D530C_main;
 
@@ -185,7 +186,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_8010992C_board
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80107964_boardresult2);
 
-extern s32 D_801099C8_boardresult2;
+extern UnkMBGuideData *D_801099C8_boardresult2;
 extern BoardResultSprites *D_801099CC_boardresult2;
 extern BoardResultSprites *D_801099D0_boardresult2;
 extern BoardResultSprites *D_801099D4_boardresult2;
@@ -194,7 +195,7 @@ extern BoardResultSprites *D_801099E8_boardresult2;
 extern BoardResultSprites *D_801099EC_boardresult2;
 extern BoardResultSprites *D_801099F0_boardresult2;
 extern BoardResultSprites *D_801099F4_boardresult2;
-void func_800E4E64_name_81(s32);
+void func_800E4E64_name_81(UnkMBGuideData *);
 
 void func_80108548_boardresult2(void) {
     s32 i;
@@ -216,7 +217,32 @@ INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_801085F8_board
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_8010879C_boardresult2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108958_boardresult2);
+extern s32 D_801097B0_boardresult2;
+extern s32 D_801097B4_boardresult2;
+extern s16 D_80109A38_boardresult2[];
+
+void func_80108958_boardresult2(void) {
+    s32 messages[13] = {
+        0x1900,
+        0x1901,
+        0x1902,
+        0x1903,
+        0x1904,
+        0x1905,
+        0x1906,
+        0x1907,
+        0x1908,
+        0x1909,
+        0x190A,
+        0x190B,
+        0x190C,
+    };
+
+    func_8005D294_main(D_801099C8_boardresult2->amount);
+    func_8005B43C_main(D_801099C8_boardresult2->amount, messages[D_801097B0_boardresult2 + D_801097B4_boardresult2], -1, -1);
+    func_80105B98_boardresult2(D_801099C8_boardresult2->obj->omObj1->model[0],
+                               D_80109A38_boardresult2[D_801099F8_boardresult2[D_801097B0_boardresult2 + D_801097B4_boardresult2]]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/boardresult2/3CFC80", func_80108A48_boardresult2);
 
@@ -278,5 +304,3 @@ void func_8010976C_boardresult2(void) {
 
 void func_8010979C_boardresult2(void) {
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_8010996C_boardresult2);
