@@ -148,7 +148,35 @@ s16 func_801069DC_duelresult(s32 dirAndFile) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80106A24_duelresult);
+extern Object *D_8010D8B0_duelresult[6];
+void func_8001E888_main(s16, f32, f32, s32, s32, char *, s32);
+
+void func_80106A24_duelresult(omObjData *obj) {
+    func_8001E888_main(D_8010D8B0_duelresult[0]->omObj1->model[0], obj->trans.x, 0.0f, 64, 43, "kumo-endkumo", 0);
+    func_8001E888_main(D_8010D8B0_duelresult[1]->omObj1->model[0], obj->trans.y, 0.0f, 64, 43, "kumo-endkumo", 0);
+    func_8001E888_main(D_8010D8B0_duelresult[2]->omObj1->model[0], obj->trans.z, 0.0f, 64, 43, "kumo-endkumo", 0);
+    obj->trans.x -= 4.0f;
+    obj->trans.y -= 2.0f;
+    obj->trans.z -= 1.0f;
+    if (obj->trans.x >= 64.0f) {
+        obj->trans.x -= 64.0f;
+    }
+    if (obj->trans.y >= 64.0f) {
+        obj->trans.y -= 64.0f;
+    }
+    if (obj->trans.z >= 64.0f) {
+        obj->trans.z -= 64.0f;
+    }
+    if (obj->trans.x <= -64.0f) {
+        obj->trans.x += 64.0f;
+    }
+    if (obj->trans.y <= -64.0f) {
+        obj->trans.y += 64.0f;
+    }
+    if (obj->trans.z <= -64.0f) {
+        obj->trans.z += 64.0f;
+    }
+}
 
 void func_80106C4C_duelresult(omObjData *obj) {
     s32 i;
@@ -257,7 +285,6 @@ void func_80107E7C_duelresult(void) {
     HuPrcVSleep();
 }
 
-extern Object *D_8010D8B0_duelresult[6];
 extern f32 D_8010D930_duelresult[6];
 extern s32 D_8010D678_duelresult;
 extern f32 D_8010D67C_duelresult;
