@@ -197,7 +197,51 @@ void func_8010600C_awful_tower(void) {
     func_80107858_awful_tower();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106028_awful_tower);
+typedef struct AwtEntry {
+    /* 0x00 */ s8 chr;
+    /* 0x01 */ s8 player;
+    /* 0x02 */ char unk02[6];
+    /* 0x08 */ s32 unk08;
+} AwtEntry;
+extern AwtEntry *D_8010D308_awful_tower[];
+extern u16 D_8010D3D8_awful_tower;
+extern u8 D_8010D3FD_awful_tower;
+extern u8 D_8010D3FE_awful_tower;
+extern u8 D_8010D330_awful_tower[][5];
+extern AwtEntry D_8010D2D8_awful_tower[];
+extern u8 D_8010D3CC_awful_tower[];
+void func_801061FC_awful_tower(void);
+
+void func_80106028_awful_tower(omObjData *obj) {
+    s32 i;
+    s32 group;
+
+    D_8010D3D8_awful_tower = 0;
+    D_8010D3E4_awful_tower = 0;
+    D_8010D3DC_awful_tower = 0;
+    D_8010D3FC_awful_tower = 5;
+    D_8010D3FD_awful_tower = 0;
+    D_8010D3FE_awful_tower = 0;
+    D_8010D320_awful_tower[0] = 650.0f;
+    D_8010D320_awful_tower[1] = 650.0f;
+    D_8010D320_awful_tower[2] = 650.0f;
+    D_8010D320_awful_tower[3] = 650.0f;
+    for (i = 0; i < 4; i++) {
+        D_8010D330_awful_tower[i][0] = D_8010D330_awful_tower[i][1] = D_8010D330_awful_tower[i][2] =
+            D_8010D330_awful_tower[i][3] = D_8010D330_awful_tower[i][4] = 1;
+        D_8010D308_awful_tower[i] = &D_8010D2D8_awful_tower[i];
+        bzero(D_8010D308_awful_tower[i], sizeof(AwtEntry));
+    }
+    for (i = 0; i < 4; i++) {
+        group = D_8010D3CC_awful_tower[i] = GwPlayer[i].group;
+        D_8010D308_awful_tower[group]->player = i;
+        D_8010D308_awful_tower[group]->unk02[1] = GwPlayer[i].pad;
+        D_8010D308_awful_tower[group]->chr = GwPlayer[i].chr;
+        D_8010D308_awful_tower[group]->unk02[0] = group;
+        D_8010D308_awful_tower[group]->unk02[2] = (GwPlayer[i].stat & 1) ? GwPlayer[i].cpu_difficulty : -1;
+    }
+    obj->func = (void (*)(omObjData *))func_801061FC_awful_tower;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CCE0_awful_tower);
 
@@ -207,12 +251,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CD34
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CD54_awful_tower);
 
-typedef struct AwtEntry {
-    /* 0x00 */ s8 chr;
-    /* 0x01 */ s8 player;
-    /* 0x02 */ char unk02[6];
-    /* 0x08 */ s32 unk08;
-} AwtEntry;
+/* AwtEntry is defined above func_80106028_awful_tower */
 
 typedef struct AwtHud {
     /* 0x00 */ u8 unk00;
