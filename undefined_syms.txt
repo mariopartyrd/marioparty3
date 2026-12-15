@@ -46,3 +46,6 @@ D_8010A055_picture_imperfect = 0x8010A055;
 D_8010A056_picture_imperfect = 0x8010A056;
 D_8010A111_picture_imperfect = 0x8010A111;
 D_8010A112_picture_imperfect = 0x8010A112;
+D_80110E0F_ridiculous_relay = 0x80110E0F;
+D_80110E11_ridiculous_relay = 0x80110E11;
+D_80110E12_ridiculous_relay = 0x80110E12;
