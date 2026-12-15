@@ -625,7 +625,187 @@ void func_801078B8_hyper_hydrants(omObjData *obj) {
     D_8010BF46_hyper_hydrants++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80107A90_hyper_hydrants);
+extern s8 D_8010BFAE_hyper_hydrants[];
+f32 atan2df(f32, f32);
+typedef struct HhAimParam {
+    /* 0x00 */ s16 spread;
+    /* 0x04 */ f32 angle;
+    /* 0x08 */ f32 speed;
+} HhAimParam;
+struct HhEmitParam;
+void func_801083A8_hyper_hydrants(s16 model, Vec *pos, struct HhEmitParam *param, s8 n);
+
+#define HH_ABS(x) (((x) < 0) ? -(x) : (x))
+
+void func_80107A90_hyper_hydrants(omObjData *obj) {
+    omObjData *player;
+    omObjData *target;
+    HydrantSetupWork *pw;
+    HydrantSetupEnt *e;
+    HhAimParam *p;
+    Vec pos;
+    f32 ang;
+    f32 max;
+    f32 scale;
+    s16 i;
+    s16 best;
+    s16 cnt;
+    s8 side;
+    u8 pl;
+    u8 pad;
+    s8 n;
+    s16 lim;
+
+    if (func_800E6E8C_minigame() != 2) {
+        return;
+    }
+    if (obj->work[0] == 0) {
+        side = 0;
+        if (D_8010BFAC_hyper_hydrants[0] == 0) {
+            return;
+        }
+        pl = D_8010BFAA_hyper_hydrants;
+    } else {
+        side = 1;
+        if (D_8010BFAC_hyper_hydrants[1] == 0) {
+            return;
+        }
+        pl = D_8010BFAB_hyper_hydrants;
+    }
+    player = D_800EC598_minigame[(s8)pl];
+    pw = player->data;
+    e = pw->unk158;
+    pad = pw->unk57;
+    p = obj->data;
+    cnt = 0;
+    if (GwPlayer[(s8)pl].stat & 1) {
+        max = -1000.0f;
+        best = 4;
+        for (i = 0; i < 5; i++) {
+            if (max < D_8010BFE8_hyper_hydrants[side][i]->trans.z) {
+                max = D_8010BFE8_hyper_hydrants[side][i]->trans.z;
+                best = i;
+            }
+            if (D_8010BFE8_hyper_hydrants[side][i]->trans.z >= -250.0f) {
+                cnt++;
+            }
+        }
+        target = D_8010BFE8_hyper_hydrants[side][best];
+        ang = atan2df(target->trans.x - D_800EC598_minigame[(s8)pl]->trans.x,
+                      target->trans.z - D_800EC598_minigame[(s8)pl]->trans.z);
+        while (ang >= 360.0f) {
+            ang -= 360.0f;
+        }
+        while (ang < 0.0f) {
+            ang += 360.0f;
+        }
+        if (HH_ABS((s32)ang - p->angle) > 5.0f) {
+            func_8001C814_main(D_800EC598_minigame[(s8)pl]->model[0], 1, 2);
+            switch (GwPlayer[(s8)pl].cpu_difficulty) {
+                case 3:
+                    if ((s32)ang < p->angle) {
+                        p->angle -= 4.0f;
+                    } else {
+                        p->angle += 4.0f;
+                    }
+                    break;
+                case 2:
+                    if ((rand8() & 0xFF) * 2 >> 8 == 0) {
+                        if ((s32)ang < p->angle) {
+                            p->angle -= 4.0f;
+                        } else {
+                            p->angle += 4.0f;
+                        }
+                    }
+                    break;
+                case 1:
+                default:
+                    if ((rand8() & 0xFF) * 3 >> 8 == 0) {
+                        if ((s32)ang < p->angle) {
+                            p->angle -= 2.0f;
+                        } else {
+                            p->angle += 2.0f;
+                        }
+                    }
+                    break;
+                case 0:
+                    if ((rand8() & 0xFF) * 5 >> 8 == 0) {
+                        if ((s32)ang < p->angle) {
+                            p->angle -= 1.0f;
+                        } else {
+                            p->angle += 1.0f;
+                        }
+                    }
+                    break;
+            }
+        } else {
+            func_8001C814_main(D_800EC598_minigame[(s8)pl]->model[0], 1, 1);
+        }
+        if (p->angle > 240.0f) {
+            p->angle = 240.0f;
+        }
+        if (p->angle < 120.0f) {
+            p->angle = 120.0f;
+        }
+        if (cnt >= 2) {
+            D_800CDA7C_main[(s8)pad] |= 0x8000;
+        } else {
+            D_800CDA7C_main[(s8)pad] &= 0x7FFF;
+        }
+    } else if (HH_ABS(D_800CBB6E_main[(s8)pad]) > 40) {
+        if (D_800CBB6E_main[(s8)pad] < 0) {
+            p->angle += 5.0f;
+            if (p->angle > 240.0f) {
+                p->angle = 240.0f;
+            }
+        } else if (D_800CBB6E_main[(s8)pad] > 0) {
+            p->angle -= 5.0f;
+            if (p->angle < 120.0f) {
+                p->angle = 120.0f;
+            }
+        }
+    } else if (HH_ABS(D_800CBB6E_main[(s8)pad]) > 20) {
+        if (D_800CBB6E_main[(s8)pad] < 0) {
+            p->angle += 2.0f;
+            if (p->angle > 240.0f) {
+                p->angle = 240.0f;
+            }
+        } else if (D_800CBB6E_main[(s8)pad] > 0) {
+            p->angle -= 2.0f;
+            if (p->angle < 120.0f) {
+                p->angle = 120.0f;
+            }
+        }
+    }
+    player->rot.y = p->angle;
+    Hu3DModelRotSet(player->model[2], player->rot.x, player->rot.y, player->rot.z);
+    if ((u16)D_800CDA7C_main[(s8)pad] & 0x8000) {
+        p->spread += 3;
+        lim = D_8010BFAC_hyper_hydrants[side] * 15;
+        if (lim < p->spread) {
+            p->spread = lim;
+        }
+    } else {
+        p->spread -= 3;
+        if (p->spread < 5) {
+            p->spread = 5;
+        }
+    }
+    D_8010BFAE_hyper_hydrants[side] = p->spread;
+    if (p->spread > 50) {
+        pos.x = e->sin1 * 110.0f + player->trans.x;
+        pos.z = e->cos1 * 110.0f + player->trans.z;
+    } else {
+        pos.x = e->sin1 * 55.0f + player->trans.x;
+        pos.z = e->cos1 * 55.0f + player->trans.z;
+    }
+    pos.y = 40.0f;
+    n = 10;
+    if (p->spread > 20) {
+        n = 28;
+    }
+    func_801083A8_hyper_hydrants(obj->model[0], &pos, (struct HhEmitParam *)p, n);
+}
 
 #define RANDF(n) (rf = (rand8() * (n)) >> 8)
 typedef struct HhEmitParam {
