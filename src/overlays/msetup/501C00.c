@@ -106,9 +106,55 @@ extern s16 D_8011AA4A_msetup;
 
 void func_8010B9B8_msetup(s32, s32);
 
+extern s16 D_80119412_msetup;
+extern u8 D_80119419_msetup;
+extern u8 D_8011AA40_msetup;
+extern u8 D_8011AA30_msetup[];
+extern u16 D_80119410_msetup;
+extern s16 D_8011AA48_msetup;
+extern s16 D_8011A93A_msetup;
+extern s16 D_8011A944_msetup;
+void func_80105DB4_msetup(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_801059A0_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105C4C_msetup);
+void func_80105C4C_msetup(omObjData *obj) {
+    s32 i;
+
+    if (D_80119412_msetup != 0) {
+        D_80119419_msetup--;
+        if (D_80119419_msetup == 0) {
+            for (i = 0; i < D_8011AA40_msetup; i++) {
+                RepeatVibrator(D_8011AA30_msetup[i], 5, 0, 5);
+            }
+            D_80119419_msetup = 10;
+        }
+    }
+    if (D_80119410_msetup == 0) {
+        if (D_800D530C_main != 0) {
+            goto start;
+        }
+        return;
+    }
+    if (D_80119410_msetup != 1) {
+        D_80119410_msetup--;
+        return;
+    }
+start:
+    if (D_8011A938_msetup == 4) {
+        WipeColorSet(0xFF, 0xFF, 0xFF);
+        D_8011AA48_msetup = 11;
+    } else {
+        D_8011AA48_msetup = 2;
+    }
+    if (D_8011AA48_msetup >= 0) {
+        WipeCreateOut(D_8011AA48_msetup, D_8011A93A_msetup);
+    }
+    if (D_8011A944_msetup == 0) {
+        HuAudSeqFadeOut(15);
+    }
+    obj->func = func_80105DB4_msetup;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/501C00", func_80105DB4_msetup);
 
