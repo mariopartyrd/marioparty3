@@ -267,7 +267,7 @@ extern s16 D_8011B944_mstory2;
 extern s16 D_8011C642_mstory2;
 
 extern omObjData *D_8011CA10_mstory2;
-extern omObjData *D_8011CA24_mstory2;
+extern struct StoryHostSlot D_8011CA24_mstory2;
 extern void (*D_8011CA28_mstory2[])(void);
 extern s16 D_8011CA78_mstory2;
 extern s16 D_8011CA7A_mstory2;
@@ -405,6 +405,11 @@ void func_801153A8_mstory2(void);
 extern Vec D_8011C9B0_mstory2;
 extern Vec D_8011C438_mstory2;
 void func_8011A02C_mstory2(void);
+
+extern Vec D_8011CA5C_mstory2;
+extern Vec D_8011C618_mstory2;
+void func_8011B818_mstory2(void);
+void func_8011B820_mstory2(void);
 
 void func_801059A0_mstory2(void) {
     func_80105C1C_mstory2();
@@ -2643,14 +2648,14 @@ void func_8011AC10_mstory2(omObjData *obj) {
     func_801060A4_mstory2();
     func_801060F8_mstory2(0x5A7F);
     func_801060D4_mstory2();
-    func_8001C624_main(D_8011CA24_mstory2->model[1], HmfModelData[D_8011CA24_mstory2->motion[0]].unk02, 0, 10, 2);
+    func_8001C624_main(D_8011CA24_mstory2.obj->model[1], HmfModelData[D_8011CA24_mstory2.obj->motion[0]].unk02, 0, 10, 2);
     HuPrcSleep(20);
-    func_8001C624_main(D_8011CA24_mstory2->model[1], HmfModelData[D_8011CA24_mstory2->motion[1]].unk02, 0, 10, 2);
+    func_8001C624_main(D_8011CA24_mstory2.obj->model[1], HmfModelData[D_8011CA24_mstory2.obj->motion[1]].unk02, 0, 10, 2);
     func_801060A4_mstory2();
     func_801060F8_mstory2(0x5A80);
     choice = func_801061BC_mstory2();
     func_801060D4_mstory2();
-    func_8001C624_main(D_8011CA24_mstory2->model[1], HmfModelData[D_8011CA24_mstory2->motion[0]].unk02, 0, 10, 2);
+    func_8001C624_main(D_8011CA24_mstory2.obj->model[1], HmfModelData[D_8011CA24_mstory2.obj->motion[0]].unk02, 0, 10, 2);
     switch (choice) {
         case 0:
             D_8011CA38_mstory2.func = func_8011AD8C_mstory2;
@@ -2666,11 +2671,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8011AD8C_mstory2);
 void func_8011B080_mstory2(void) {
     func_80106D58_mstory2(D_8011CA10_mstory2->model[1], D_8011CA7A_mstory2, D_8011CA78_mstory2);
     HuPrcSleep(20);
-    func_8001C624_main(D_8011CA24_mstory2->model[1], HmfModelData[D_8011CA24_mstory2->motion[2]].unk02, 0, 10, 2);
+    func_8001C624_main(D_8011CA24_mstory2.obj->model[1], HmfModelData[D_8011CA24_mstory2.obj->motion[2]].unk02, 0, 10, 2);
     func_801060A4_mstory2();
     func_801060F8_mstory2(0x5A82);
     func_801060D4_mstory2();
-    func_8001C624_main(D_8011CA24_mstory2->model[1], HmfModelData[D_8011CA24_mstory2->motion[0]].unk02, 0, 10, 2);
+    func_8001C624_main(D_8011CA24_mstory2.obj->model[1], HmfModelData[D_8011CA24_mstory2.obj->motion[0]].unk02, 0, 10, 2);
     HuPrcSleep(30);
     func_80105EA4_mstory2();
     D_8011CA28_mstory2[0] = func_8011AB7C_mstory2;
@@ -2697,7 +2702,32 @@ void func_8011B45C_mstory2(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8011B464_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/49BD40", func_8011B64C_mstory2);
+void func_8011B64C_mstory2(void) {
+    omObjData *obj = omAddObj(0x14, 20, 20, -1, NULL);
+
+    D_8011CA24_mstory2.obj = obj;
+    D_8011CA24_mstory2.unk08 = 0;
+    obj->model[1] = func_8000B108_main(0xA0122, 0x2A9);
+    obj->model[2] = Hu3DModelLink(D_8011CA4C_mstory2);
+    func_800461B4_main(obj->model[1]);
+    func_8000B460_main(obj, 0, 0xA0123);
+    func_8000B460_main(obj, 1, 0xA0129);
+    func_8000B460_main(obj, 2, 0xA0125);
+    func_8000B460_main(obj, 3, 0xA0128);
+    func_8001C5B4_main(obj->model[1], obj->motion[1]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    D_8011CA5C_mstory2 = D_8011C618_mstory2;
+    Hu3DModelPosSet(obj->model[1], D_8011CA5C_mstory2.x, D_8011CA5C_mstory2.y, D_8011CA5C_mstory2.z);
+    Hu3DModelPosSet(obj->model[2], D_8011CA5C_mstory2.x, -5.0f, D_8011CA5C_mstory2.z);
+    Hu3DModelScaleSet(obj->model[1], 2.0f, 2.0f, 2.0f);
+    Hu3DModelScaleSet(obj->model[2], 2.0f, 1.0f, 2.0f);
+    omPrcSetDestructor(NULL, func_8011B818_mstory2);
+    D_8011CA24_mstory2.func = (void (*)(omObjData *))func_8011B820_mstory2;
+    while (TRUE) {
+        ((void (*)(omObjData *))D_8011CA28_mstory2[0])(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8011B818_mstory2(void) {
 }
