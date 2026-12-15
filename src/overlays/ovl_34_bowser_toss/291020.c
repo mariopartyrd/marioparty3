@@ -775,7 +775,40 @@ BowserTossAnimBuf *func_8010D9E0_bowser_toss(s16 model, s16 step, void *motion, 
     return buf;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010DB9C_bowser_toss);
+extern void *D_800D1358_main;
+extern void *D_800D04B4_main;
+extern s16 D_800CD1B0_main;
+extern s16 D_800D138A_main;
+extern f32 D_800D5A00_main[4][4];
+void func_8002DFF8_main(HmfData *, f32, D_800CCF58_main_Struct *, s32);
+void func_80016C2C_main(HmfData *, s32, s16);
+
+void func_8010DB9C_bowser_toss(s16 model, s16 step, BowserTossAnimBuf *buf, s16 count, s16 alt, s16 frame) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    D_800CCF58_main_Struct *main = &D_800CCF58_main[HmfModelData[model].unk02];
+    D_800CCF58_main_Struct *sub = &D_800CCF58_main[HmfModelData[model].unk06];
+    s16 i;
+
+    D_800D1358_main = buf->frameData;
+    D_800D04B4_main = buf->keys;
+    D_800CD1B0_main = 0;
+    guMtxIdentF(D_800D5A00_main);
+    if (alt != 0) {
+        for (i = 0; i < sub->unk02; i += step) {
+            func_8002DFF8_main(hmf, frame, main, 1);
+            func_8002DFF8_main(hmf, i, sub, 0);
+            D_800D138A_main = 0;
+            func_80016C2C_main(hmf, 0, count);
+        }
+    } else {
+        for (i = 0; i < main->unk02; i += step) {
+            func_8002DFF8_main(hmf, i, main, 1);
+            func_8002DFF8_main(hmf, frame, sub, 0);
+            D_800D138A_main = 0;
+            func_80016C2C_main(hmf, 0, count);
+        }
+    }
+}
 
 void func_8010DDC4_bowser_toss(BowserTossBuffers *buffers) {
     HuMemFree(buffers->unk08);
