@@ -87,6 +87,8 @@ void func_801082A8_mgresultdealer(Gfx **, s32, s32);
 void func_80108194_mgresultdealer();
 void func_80108258_mgresultdealer(void);
 
+extern s16 D_80109A6A_mgresultdealer;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_801059A0_mgresultdealer);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80105C88_mgresultdealer);
@@ -261,4 +263,6 @@ void func_801073F4_mgresultdealer(void) {
     func_80017954_main(D_8010A250_mgresultdealer->model[0], 2, GwPlayer[D_8010A266_mgresultdealer].chr, D_80109A68_mgresultdealer);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", func_80107448_mgresultdealer);
+void func_80107448_mgresultdealer(void) {
+    func_80017954_main(D_8010A250_mgresultdealer->model[0], 2, GwPlayer[D_8010A266_mgresultdealer].chr, D_80109A6A_mgresultdealer);
+}
