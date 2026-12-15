@@ -252,7 +252,47 @@ void func_801090BC_dizzy_dinghies(omObjData *obj, f32 x, f32 z) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80109238_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80109420_dizzy_dinghies);
+void func_8000BBFC_main(u16, s32);
+void func_800E9C20_minigame(s32, s32);
+void func_800EA0FC_minigame(s32, s32, s32);
+void func_800E9F40_minigame(s32, s32, s32, s32);
+void func_800EA2A8_minigame(s32);
+extern s32 D_80109770_dizzy_dinghies;
+
+void func_80109420_dizzy_dinghies(omObjData *obj) {
+    s32 pos[4];
+    s16 file;
+    u16 sprite;
+    void *data;
+    s32 i;
+
+    pos[0] = 62;
+    pos[1] = 32;
+    pos[2] = 44;
+    pos[3] = 28;
+    file = func_8000B838_main(0x670008);
+    func_8000B838_main(0x440014);
+    func_8000B838_main(0x440015);
+    data = DataRead(0x440013);
+    func_80055810_main(data);
+    DataClose(data);
+    for (i = 0; i < 1; i++) {
+        sprite = InitEspriteSlot(file, 0, 1);
+        func_8000BB54_main(sprite);
+        func_8000BBD4_main(sprite, pos[0], pos[1]);
+        func_8000BCC8_main(sprite, 0xFFFF);
+        func_8000BBFC_main(sprite, 200);
+        sprite = InitEspriteSlot(func_8000B838_main((GwPlayer[i].chr + 8) | 0x210000), 0, 1);
+        func_8000BB54_main(sprite);
+        func_8000BBD4_main(sprite, pos[2] - 10, pos[3] + 4);
+        func_8000BCC8_main(sprite, 100);
+        func_800E9C20_minigame(1, 5);
+        func_800EA0FC_minigame(0, 0, D_80109770_dizzy_dinghies);
+        func_800E9F40_minigame(0, 44, 27, 0);
+        func_800EA2A8_minigame(0);
+    }
+    obj->func = NULL;
+}
 
 void func_801095D4_dizzy_dinghies(omObjData *obj) {
     Vec normal;
