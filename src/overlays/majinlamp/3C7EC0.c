@@ -8,7 +8,7 @@ void func_80107DD8_majinlamp(omObjData *);
 
 void func_80107E64_majinlamp(void);
 
-extern s32 D_80108350_majinlamp[32];
+extern omObjData *D_80108350_majinlamp[32];
 
 extern s16 D_80108338_majinlamp;
 extern s16 D_8010833A_majinlamp;
@@ -58,11 +58,31 @@ void func_80105A20_majinlamp(void) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
-        D_80108350_majinlamp[i] = 0;
+        D_80108350_majinlamp[i] = NULL;
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105A50_majinlamp);
+void func_80105B14_majinlamp(omObjData *);
+void func_80105E2C_majinlamp(omObjData *);
+void func_801067EC_majinlamp(omObjData *);
+
+void func_80105A50_majinlamp(void) {
+    s32 i;
+
+    for (i = 0; i < 32; i++) {
+        omObjData *obj = D_80108350_majinlamp[i];
+
+        if (obj == NULL) {
+            continue;
+        }
+        if (obj->func == func_80105B14_majinlamp || obj->func == func_80105E2C_majinlamp || obj->func == func_801067EC_majinlamp) {
+            if (D_80108350_majinlamp[i]->stat & 4) {
+                D_80108350_majinlamp[i]->data = NULL;
+                omDelObj(D_80108350_majinlamp[i]);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105B14_majinlamp);
 
