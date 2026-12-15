@@ -557,7 +557,114 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80109
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", D_8010BFE4_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80109BFC_cosmic_coaster);
+typedef struct CoasterSpawn {
+    /* 0x00 */ u16 type;
+    /* 0x04 */ Vec pos;
+} CoasterSpawn;
+extern void (*D_8010BF38_cosmic_coaster[])(omObjData *);
+extern void (*D_8010BF5C_cosmic_coaster[])(omObjData *);
+extern s16 D_8010BF82_cosmic_coaster[];
+extern s16 D_8010C398_cosmic_coaster[];
+void func_8001FB34_main(s16, s32);
+void func_8001FBBC_main(s16, s32, s32, s32);
+void func_8001FBFC_main(s16, f32, f32, f32);
+
+void func_80109BFC_cosmic_coaster(omObjData *obj, s16 side, CoasterSpawn *spawn) {
+    omObjData *child;
+    f32 *data;
+    s32 i;
+    s32 j;
+    s32 k;
+    s16 col;
+
+    for (i = 0; i < 55; i++) {
+        if (obj->model[i] == -1) {
+            break;
+        }
+    }
+    if (i == 55) {
+        osSyncPrintf("obj over\n");
+        return;
+    }
+    data = D_8010C3B0_cosmic_coaster[side]->data;
+    if (spawn->type != 1) {
+        obj->model[i] = Hu3DModelLink(D_8010C398_cosmic_coaster[spawn->type]);
+    } else if (spawn->pos.x < 0.0f) {
+        obj->model[i] = Hu3DModelLink(D_8010C398_cosmic_coaster[9]);
+    } else {
+        obj->model[i] = Hu3DModelLink(D_8010C398_cosmic_coaster[1]);
+    }
+    col = 2;
+    if (side == 0) {
+        col = 1;
+    }
+    if (spawn->type != 6) {
+        child = omAddObj(D_8010BF82_cosmic_coaster[spawn->type * 2], 1, 0, side, D_8010BF38_cosmic_coaster[spawn->type]);
+        omSetStat(child, 0x100);
+        child->model[0] = obj->model[i];
+        child->work[0] = i;
+        child->work[1] = spawn->type;
+        child->work[2] = side;
+    } else {
+        child = omAddObj(D_8010BF82_cosmic_coaster[spawn->type * 2], 3, 0, side, D_8010BF38_cosmic_coaster[spawn->type]);
+        omSetStat(child, 0x100);
+        child->model[0] = obj->model[i];
+        child->work[1] = spawn->type;
+        child->work[2] = side;
+        child->work[3] = -1;
+        for (j = 0; j < 55; j++) {
+            if (obj->model[j] == -1) {
+                break;
+            }
+        }
+        k = 0;
+        if (j != 55) {
+            obj->model[j] = Hu3DModelLink(D_8010C398_cosmic_coaster[7]);
+            child->work[3] &= 0xFFFF;
+            child->model[1] = obj->model[j];
+            child->work[3] |= j << 16;
+        } else {
+            osSyncPrintf("obj over\n");
+        }
+        for (k = 0; k < 55; k++) {
+            if (obj->model[k] == -1) {
+                break;
+            }
+        }
+        if (k != 55) {
+            obj->model[k] = Hu3DModelLink(D_8010C398_cosmic_coaster[8]);
+            child->work[3] &= 0xFFFF0000;
+            child->model[2] = obj->model[k];
+            child->work[3] |= k & 0xFFFF;
+        } else {
+            osSyncPrintf("obj over\n");
+        }
+        func_8001C258_main(obj->model[j], 4, 0);
+        Hu3DModelPosSet(obj->model[j], spawn->pos.x, spawn->pos.y + 400.0f, data[2] - spawn->pos.z * 100.0 - 1185.0);
+        Hu3DModelPosSet(obj->model[k], spawn->pos.x, spawn->pos.y + 400.0f, data[2] - spawn->pos.z * 100.0 - 1185.0);
+        func_8001C8A8_main(obj->model[j], col);
+        func_8001C8A8_main(obj->model[k], col);
+        func_8001FB34_main(obj->model[j], 1);
+        func_8001FBBC_main(obj->model[j], 0, 0, 0);
+        func_8001FBFC_main(obj->model[j], 0.0f, -127.0f, 0.0f);
+        func_8001FB34_main(obj->model[k], 1);
+        func_8001FBBC_main(obj->model[k], 0, 0, 0);
+        func_8001FBFC_main(obj->model[k], 0.0f, -127.0f, 0.0f);
+    }
+    func_8001FB34_main(obj->model[i], 1);
+    func_8001FBBC_main(obj->model[i], 0, 0, 0);
+    func_8001FBFC_main(obj->model[i], 0.0f, -127.0f, 0.0f);
+    func_8001C258_main(obj->model[i], 4, 0);
+    func_8001C814_main(obj->model[i], 2, 2);
+    func_8001C8A8_main(obj->model[i], col);
+    omSetTra(child, spawn->pos.x, spawn->pos.y, spawn->pos.z * 100.0f);
+    Hu3DModelPosSet(child->model[0], obj->trans.x, obj->trans.y, data[2] - obj->trans.z);
+    Hu3DModelRotSet(child->model[0], 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(child->model[0], 1.0f, 1.0f, 1.0f);
+    if (D_8010BF5C_cosmic_coaster[spawn->type] != NULL) {
+        D_8010BF5C_cosmic_coaster[spawn->type](child);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010A244_cosmic_coaster);
 
