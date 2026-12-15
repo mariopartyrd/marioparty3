@@ -263,6 +263,11 @@ s16 func_800329B4_main(void *);
 void func_80032FC0_main(s16, s32, s32);
 void func_80111818_mstory5(void);
 
+extern MStory5ActorSlot D_801153E8_mstory5;
+extern Vec D_8011549C_mstory5;
+extern Vec D_80114D44_mstory5;
+void func_80112994_mstory5(void);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_801059A0_mstory5);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4CF350", D_801148A0_mstory5);
@@ -1469,7 +1474,40 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80112104_mstory5);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_80112514_mstory5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory5/4CF350", func_8011275C_mstory5);
+void func_8011275C_mstory5(void) {
+    omObjData *obj = omAddObj(0x14, 16, 8, -1, NULL);
+
+    D_801153E8_mstory5.obj = obj;
+    D_801153E8_mstory5.unk08 = 0;
+    D_801153E8_mstory5.unk0C = 0;
+    obj->model[1] = func_8000B108_main(0xA002F, 0x2B9);
+    obj->model[2] = Hu3DModelLink(D_801154D8_mstory5);
+    Hu3DModelScaleSet(obj->model[2], 3.0f, 1.0f, 3.0f);
+    func_8000B460_main(obj, 0, 0xA0030);
+    func_8000B460_main(obj, 1, 0xA0035);
+    func_8000B460_main(obj, 2, 0xA0032);
+    func_8000B460_main(obj, 3, 0xA003A);
+    func_8000B460_main(obj, 4, 0xA003B);
+    func_8000B460_main(obj, 5, 0x1D0031);
+    func_8001C5B4_main(obj->model[1], obj->motion[1]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 90.0f, 0.0f);
+    D_8011549C_mstory5 = D_80114D44_mstory5;
+    Hu3DModelPosSet(obj->model[1], D_8011549C_mstory5.x, D_8011549C_mstory5.y, D_8011549C_mstory5.z);
+    Hu3DModelPosSet(obj->model[2], D_8011549C_mstory5.x, -5.0f, D_8011549C_mstory5.z);
+    omPrcSetDestructor(NULL, func_80112994_mstory5);
+    D_801153E8_mstory5.func = (void (*)(omObjData *))func_80110200_mstory5;
+    while (TRUE) {
+        D_801153E8_mstory5.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80112994_mstory5(void) {
 }
