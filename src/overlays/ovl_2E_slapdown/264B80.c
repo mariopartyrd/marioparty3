@@ -112,6 +112,13 @@ extern s16 D_800EBE28_minigame;
 void func_8010A3E0_slapdown(void);
 extern const s16 D_8010AA08_slapdown[];
 
+typedef struct MgCamDef {
+    /* 0x00 */ f32 scissor[4];
+    /* 0x10 */ f32 viewport[6];
+    /* 0x28 */ f32 fov;
+} MgCamDef; // sizeof 0x2C
+extern MgCamDef D_8010A88C_slapdown[];
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -419,7 +426,21 @@ void func_8010A2B8_slapdown(omObjData *obj) {
 void func_8010A3D8_slapdown(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010A3E0_slapdown);
+void func_8010A3E0_slapdown(void) {
+    omObjData *obj;
+    s32 i;
+
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 1;
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    func_8000B710_main(1);
+    for (i = 0; i < 1; i++) {
+        ScissorSet(i, D_8010A88C_slapdown[i].scissor[0], D_8010A88C_slapdown[i].scissor[1], D_8010A88C_slapdown[i].scissor[2], D_8010A88C_slapdown[i].scissor[3]);
+        ViewportSet(i, D_8010A88C_slapdown[i].viewport[0], D_8010A88C_slapdown[i].viewport[1], D_8010A88C_slapdown[i].viewport[2], D_8010A88C_slapdown[i].viewport[3], D_8010A88C_slapdown[i].viewport[4], D_8010A88C_slapdown[i].viewport[5]);
+        Hu3DCamSetPerspective(i, D_8010A88C_slapdown[i].fov, 80.0f, 8000.0f);
+    }
+}
 
 void func_8010A550_slapdown(void) {
     Hu3DAnimInit(50);
