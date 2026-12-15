@@ -441,7 +441,72 @@ s32 func_80106C44_awful_tower(omObjData *src, omObjData *obj) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80106CDC_awful_tower);
+typedef struct AwfulTowerCoinWork {
+    /* 0x00 */ char unk00[0x34];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ char unk38[4];
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ s32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char unk4C[4];
+    /* 0x50 */ s16 unk50;
+    /* 0x52 */ u8 unk52;
+    /* 0x53 */ char unk53;
+    /* 0x54 */ u8 unk54;
+    /* 0x55 */ u8 spr;
+    /* 0x56 */ s16 unk56;
+    /* 0x58 */ f32 unk58;
+    /* 0x5C */ char unk5C[0x1C];
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ s32 unk7C;
+    /* 0x80 */ char unk80[4];
+    /* 0x84 */ s32 unk84[8];
+    /* 0xA4 */ s32 (*hit)(omObjData *, omObjData *);
+    /* 0xA8 */ char unkA8[4];
+} AwfulTowerCoinWork;
+extern s32 D_8010CB98_awful_tower[];
+extern s16 D_8010CB9A_awful_tower;
+void func_800E1594_minigame(omObjData *, s32, s32, s32);
+void func_800E17F4_minigame(omObjData *, f32, f32, f32);
+u8 func_80014618_main(s16, s32);
+
+void func_80106CDC_awful_tower(omObjData *obj) {
+    AwfulTowerCoinWork *work;
+    s16 i;
+    s32 pad[2];
+
+    obj->data = HuMemAllocTag(sizeof(AwfulTowerCoinWork), 0x7918);
+    memset(obj->data, 0, sizeof(AwfulTowerCoinWork));
+    work = obj->data;
+    if (D_8010CB98_awful_tower[0] == -1) {
+        func_800E1594_minigame(obj, 0x210026, 0x41D, 8);
+        D_8010CB98_awful_tower[0] = work->spr;
+    } else {
+        work->spr = func_80014618_main(D_8010CB9A_awful_tower, 8);
+        obj->model[0] = D_800CBB60_main[work->spr].unk0;
+        func_8001C2FC_main(obj->model[0], 0x70000000, 0x70000000);
+    }
+    work->unk44 = 0;
+    work->unk48 = 40.0f;
+    work->unk34 = 50.0f;
+    work->unk3C = 0;
+    work->unk78 = 0;
+    work->unk52 = 3;
+    work->unk7C = 2000;
+    work->unk50 = 0;
+    work->unk40 = 0;
+    work->unk58 = 1.2f;
+    work->unk56 = 0;
+    work->unk54 = 1;
+    for (i = 0; i < 9; i++) {
+        work->unk84[i] = 0;
+    }
+    work->hit = func_80106C44_awful_tower;
+    func_800E17F4_minigame(obj, 3.0f, 3.0f, 3.0f);
+    func_8001C258_main(obj->model[0], 4, 4);
+    obj->func = NULL;
+}
 
 void func_80106E84_awful_tower(omObjData *obj) {
     AwfulTowerHostWork *work;
