@@ -461,7 +461,69 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_80107360_toadstool_titan);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_8010AD8C_toadstool_titan);
+typedef struct TitanSprGrp {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[0x1E];
+} TitanSprGrp;
+extern TitanSprGrp *D_800CD1DC_main;
+extern Gfx *gMainGfxPos;
+extern Gfx D_8010EDF0_toadstool_titan[];
+extern s16 D_8010F588_toadstool_titan[];
+
+void func_8010AD8C_toadstool_titan(s16 x0, s16 y0, s16 x1, s16 y1) {
+    HuSprite *spr;
+    HuSprite_Unk84_Unk00_Struct *img;
+    f32 sx;
+    f32 sy;
+    f32 ox;
+    f32 oy;
+    f32 x;
+    f32 y;
+    f32 x2;
+    f32 y2;
+    s32 dsdx;
+    s32 dtdy;
+    s32 xl;
+    s32 yl;
+    s32 xh;
+    s32 yh;
+    s32 i;
+    s32 j;
+
+    sx = (x1 - x0) / 320.0;
+    ox = x0;
+    dsdx = 1.0 / sx * 1024.0;
+    sy = (y1 - y0) / 240.0;
+    oy = y0;
+    dtdy = 1.0 / sy * 1024.0;
+    gSPDisplayList(gMainGfxPos++, D_8010EDF0_toadstool_titan);
+    gDPSetTextureLUT(gMainGfxPos++, G_TT_RGBA16);
+    spr = HuSprGet(D_800CD1DC_main[D_8010F588_toadstool_titan[0]].unk04, 0);
+    img = &spr->unk_84->unk00[spr->unk_90];
+    gDPLoadTLUT_pal256(gMainGfxPos++, spr->unk_84->unk0C);
+    for (j = 0; j < 6; j++) {
+        y = j * 40;
+        y2 = y + 40.0f + ((j == 5) ? -0.75 : 1.0);
+        for (i = 0; i < 8; i++) {
+            x = i * 40;
+            x2 = x + 40.0f + ((i < 7) ? 1.0f : 0.0f);
+            xl = (sx * x + ox) * 4.0f;
+            yl = (sy * y + oy) * 4.0f;
+            xh = (sx * x2 + ox) * 4.0f;
+            yh = (sy * y2 + oy) * 4.0f;
+            if (xl > 1280 || yl > 960) {
+                continue;
+            }
+            if (xh < 0 || yh < 0) {
+                continue;
+            }
+            gDPLoadTextureTile(gMainGfxPos++, img->unk00, G_IM_FMT_CI, G_IM_SIZ_8b, 320, 240, (s32)x, (s32)y, (s32)x2, (s32)y2, 0,
+                               G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            gSPScisTextureRectangle(gMainGfxPos++, xl, yl, xh, yh, G_TX_RENDERTILE, x * 32.0f, y * 32.0f, dsdx, dtdy);
+        }
+    }
+}
 
 void func_8010B4D4_toadstool_titan(s16 arg0, s16 arg1) {
     func_8001C6A8_main((s32)arg0, (f32)arg1);
