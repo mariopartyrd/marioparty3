@@ -76,7 +76,45 @@ void func_80105EA4_ice_rink_risk(void) {
     D_80108634_ice_rink_risk = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80105FAC_ice_rink_risk);
+typedef struct IceRinkHitPos {
+    /* 0x00 */ s32 hitBy;
+    /* 0x04 */ s32 timer;
+    /* 0x08 */ Vec pos;
+} IceRinkHitPos; // sizeof 0x14
+extern IceRinkHitPos D_801085B0_ice_rink_risk[];
+
+void func_80105FAC_ice_rink_risk(omObjData *obj) {
+    s32 i;
+    s32 j;
+    s32 busy;
+
+    for (i = 0; i < 3; i++) {
+        if (D_801085B0_ice_rink_risk[i].timer == 0) {
+            busy = 0;
+            for (j = 0; j < 3; j++) {
+                if (j != i && D_801085B0_ice_rink_risk[j].hitBy == i) {
+                    if (D_801085B0_ice_rink_risk[i].timer == D_801085B0_ice_rink_risk[j].timer) {
+                        D_801085B0_ice_rink_risk[j].timer = 5;
+                        D_801085B0_ice_rink_risk[j].hitBy = -1;
+                    } else {
+                        busy = 1;
+                    }
+                }
+            }
+            if (busy == 0) {
+                func_8001C258_main(obj->model[i + 1], 4, 0);
+                Hu3DModelPosSet(obj->model[i + 1], D_801085B0_ice_rink_risk[i].pos.x, D_801085B0_ice_rink_risk[i].pos.y, D_801085B0_ice_rink_risk[i].pos.z);
+                func_8001C6A8_main(obj->model[i + 1], 0.0f);
+            }
+            D_801085B0_ice_rink_risk[i].timer++;
+        } else {
+            D_801085B0_ice_rink_risk[i].timer++;
+            if (D_801085B0_ice_rink_risk[i].timer >= 16) {
+                D_801085B0_ice_rink_risk[i].hitBy = -1;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106198_ice_rink_risk);
 
@@ -346,11 +384,6 @@ void func_8010826C_ice_rink_risk(omObjData *obj) {
     }
 }
 
-typedef struct IceRinkHitPos {
-    /* 0x00 */ Vec pos;
-    /* 0x0C */ char unk0C[8];
-} IceRinkHitPos; // sizeof 0x14
-extern IceRinkHitPos D_801085B8_ice_rink_risk[];
 void func_800202FC_main(Vec *);
 
 void func_80108384_ice_rink_risk(omObjData *obj, f32 x, f32 z) {
@@ -376,7 +409,7 @@ void func_80108384_ice_rink_risk(omObjData *obj, f32 x, f32 z) {
     angle = atan2df(out.x, out.z);
     work->angle = angle + ((rand8() & 0xFF) - 128.0f) / 64.0f;
     work->bounces += 1.0f;
-    D_801085B8_ice_rink_risk[work->slot].pos.x = x + obj->trans.x;
-    D_801085B8_ice_rink_risk[work->slot].pos.y = obj->trans.y;
-    D_801085B8_ice_rink_risk[work->slot].pos.z = z + obj->trans.z;
+    D_801085B0_ice_rink_risk[work->slot].pos.x = x + obj->trans.x;
+    D_801085B0_ice_rink_risk[work->slot].pos.y = obj->trans.y;
+    D_801085B0_ice_rink_risk[work->slot].pos.z = z + obj->trans.z;
 }
