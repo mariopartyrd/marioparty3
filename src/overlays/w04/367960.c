@@ -476,6 +476,12 @@ extern s32 D_8011C134_w04;
 
 extern s16 D_8011B9BC_w04[];
 
+s32 MBRand(f32);
+SpaceData *MBMasuGet(s16 arg0);
+extern Object *D_8011E118_w04[];
+extern s16 D_8011C998_w04[];
+extern s16 D_8011C99C_w04[];
+
 s16 func_801059D0_w04(void) {
     return D_8011B780_w04[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -6772,7 +6778,21 @@ void func_80118240_w04(void) {
     omAddPrcObj(func_80117EA8_w04, 4096, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011826C_w04);
+void func_8011826C_w04(omObjData *obj) {
+    s32 i;
+
+    if (obj->work[0] == 0) {
+        for (i = 0; i < 2; i++) {
+            HuVecCopy3F(&D_8011E118_w04[i]->coords, &MBMasuGet(D_8011C998_w04[i])->coords);
+            D_8011E118_w04[i]->coords.x += MBRand(30.0f) / 10.0f - 1.5f;
+        }
+    } else {
+        for (i = 0; i < 2; i++) {
+            HuVecCopy3F(&D_8011E118_w04[i]->coords, &MBMasuGet(D_8011C99C_w04[i])->coords);
+            D_8011E118_w04[i]->coords.x += MBRand(30.0f) / 10.0f - 1.5f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801183D4_w04);
 
