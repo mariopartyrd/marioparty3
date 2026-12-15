@@ -339,7 +339,35 @@ void func_801066BC_storm_chasers(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801066F4_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80106794_storm_chasers);
+void func_80106794_storm_chasers(omObjData *obj) {
+    ScSlotCView *slot = (ScSlotCView *)&D_8010CF38_storm_chasers[obj->work[0]];
+
+    if (slot->unk0 == -1) {
+        return;
+    }
+    switch (slot->unk0) {
+        case 0:
+            break;
+        case 1:
+            func_8001C258_main(obj->model[0], 4, 0);
+            slot->unk0 = 2;
+            break;
+        case 2:
+            slot->unk4 -= 25;
+            if (slot->unk4 > 0) {
+                func_8001F9E4_main(obj->model[0], slot->unk4);
+                obj->scale.x += 0.1;
+                obj->scale.y += 0.1;
+                obj->scale.z += 0.1;
+            } else {
+                func_8001C258_main(obj->model[0], 4, 4);
+                slot->unk4 = 0xFF;
+                slot->unk0 = 0;
+                obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+            }
+            break;
+    }
+}
 
 void func_801068C8_storm_chasers(omObjData *obj) {
     ScSlot58View *src;
