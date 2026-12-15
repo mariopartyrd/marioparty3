@@ -258,7 +258,7 @@ typedef struct HydrantSetupEnt {
     /* 0x0C */ f32 cos2;
     /* 0x10 */ u8 unk10;
     /* 0x11 */ char unk11;
-    /* 0x12 */ s16 unk12;
+    /* 0x12 */ u16 unk12;
     /* 0x14 */ char unk14[4];
     /* 0x18 */ s16 unk18;
     /* 0x1A */ s16 unk1A;
@@ -576,7 +576,153 @@ void func_80106A50_hyper_hydrants(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80107238_hyper_hydrants);
+extern s16 D_8010BF42_hyper_hydrants[];
+
+void func_80107238_hyper_hydrants(omObjData *obj) {
+    HydrantSetupWork *data;
+    HydrantSetupEnt *e;
+    f32 frame;
+    f32 end;
+    s16 side;
+    u16 a;
+    u16 b;
+    s16 fire;
+    s8 r;
+
+    b = 0;
+    data = obj->data;
+    e = data->unk158;
+    frame = HmfModelData[obj->model[0]].unk40;
+    end = D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02;
+    side = (GwPlayer[data->player].group < 2) ^ 1;
+    a = 0;
+    if (GwPlayer[data->player].stat & 1) {
+        if (frame == end || frame == 0.0f) {
+            r = (u32)((rand8() & 0xFF) * 25) >> 6;
+            switch (GwPlayer[data->player].cpu_difficulty) {
+                case 3:
+                    fire = 1;
+                    break;
+                case 2:
+                    fire = r < 90;
+                    break;
+                case 1:
+                default:
+                    fire = r < 40;
+                    break;
+                case 0:
+                    fire = r < 30;
+                    break;
+            }
+            if (D_8010BFAC_hyper_hydrants[side] == 0) {
+                D_8010BFAC_hyper_hydrants[side] = 1;
+                fire = 1;
+            }
+        } else {
+            fire = 0;
+        }
+        if (fire) {
+            if (frame == end) {
+                a = 1;
+            } else if (frame == 0.0f) {
+                b = 1;
+            }
+        }
+    } else {
+        b = D_800D5558_main[data->unk57] >> 15;
+        a = (D_800D5558_main[data->unk57] & 0x6000) != 0;
+    }
+    if (b && a) {
+        if (e->unk12 == 0x8000) {
+            b = 0;
+        } else if (e->unk12 == 0x4000) {
+            a = 0;
+        }
+    } else if (b) {
+        if (e->unk12 == 0x8000) {
+            b = 0;
+        }
+    } else if (a) {
+        if (e->unk12 == 0x4000) {
+            a = 0;
+        }
+    }
+    if (b) {
+        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[1]].unk02, frame, 1, 2);
+        e->unk10 = 1;
+        func_8010BC80_hyper_hydrants(0x368, side, 1, data->player);
+        e->unk12 = 0x8000;
+    } else if (a) {
+        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[1]].unk02, frame, 1, 4);
+        e->unk10 = 2;
+        func_8010BC80_hyper_hydrants(0x367, side, 1, data->player);
+        e->unk12 = 0x4000;
+    }
+    if ((s8)e->unk10 == 1) {
+        if (e->unk18 < 9) {
+            e->unk18++;
+        }
+        if (frame >= end - 2.0f) {
+            func_8001C814_main(obj->model[0], 1, 1);
+            func_8001C814_main(obj->model[2], 1, 1);
+            frame = end;
+            e->unk10 = 0;
+        }
+        D_8010BF42_hyper_hydrants[side] = 0;
+    } else if ((s8)e->unk10 == 2) {
+        end = 0.0f;
+        if (frame == end) {
+            func_8001C814_main(obj->model[0], 1, 1);
+            func_8001C814_main(obj->model[2], 1, 1);
+            frame = end;
+            e->unk10 = 0;
+        } else {
+            e->unk1C = 0;
+        }
+        D_8010BF42_hyper_hydrants[side] = 0;
+    } else {
+        if (e->unk18 == 0) {
+            D_8010BFAC_hyper_hydrants[side] = 0;
+        } else if (e->unk18 < 2) {
+            D_8010BFAC_hyper_hydrants[side] = 1;
+        } else if (e->unk18 < 3) {
+            D_8010BFAC_hyper_hydrants[side] = 2;
+        } else if (e->unk18 < 4) {
+            D_8010BFAC_hyper_hydrants[side] = 3;
+        } else if (e->unk18 < 6) {
+            D_8010BFAC_hyper_hydrants[side] = 4;
+        } else if (e->unk18 < 8) {
+            D_8010BFAC_hyper_hydrants[side] = 5;
+        } else {
+            D_8010BFAC_hyper_hydrants[side] = 6;
+        }
+        if (D_8010BF42_hyper_hydrants[side] >= 2 && e->unk18 > 0) {
+            e->unk18--;
+        }
+        D_8010BF42_hyper_hydrants[side]++;
+    }
+    func_8001C6A8_main(obj->model[0], frame);
+    func_8001C6A8_main(obj->model[2], frame);
+    if (frame == 0.0f) {
+        e->unk1C ^= 1;
+    } else {
+        e->unk1C = 0;
+    }
+    if ((s8)e->unk1C != 0) {
+        func_8001F6BC_main(obj->model[2], 0x40, 0x40, 0x40, 0);
+        func_8001F6F8_main(obj->model[2], 0, 0, 0, 0);
+    } else {
+        func_8001F6BC_main(obj->model[2], 0, 0, 0, 0);
+        func_8001F6F8_main(obj->model[2], 0x10, 0x10, 0x10, 0);
+    }
+    if (e->unk1A >= 31) {
+        D_8010BFAC_hyper_hydrants[side] = ((u8 *)&e->unk18)[1];
+        e->unk1A = 0;
+        e->unk18 = 0;
+    } else {
+        e->unk1A++;
+    }
+}
 
 typedef struct HhSprayWork {
     /* 0x00 */ s16 unk0;
