@@ -414,7 +414,54 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80106
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80107238_hyper_hydrants);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_801078B8_hyper_hydrants);
+typedef struct HhSprayWork {
+    /* 0x00 */ s16 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+} HhSprayWork;
+typedef struct HhModelUnkBC {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk8;
+} HhModelUnkBC;
+extern s8 D_8010BF46_hyper_hydrants;
+extern u8 D_8010BFAA_hyper_hydrants;
+extern u8 D_8010BFAB_hyper_hydrants;
+void func_80107A90_hyper_hydrants(omObjData *);
+void func_80108788_hyper_hydrants(void);
+void func_80013390_main(s16, s32, s32, void (*)(void));
+
+void func_801078B8_hyper_hydrants(omObjData *obj) {
+    omObjData *player;
+    HhSprayWork *work;
+
+    obj->work[0] = D_8010BF46_hyper_hydrants;
+    obj->func = func_80107A90_hyper_hydrants;
+    obj->model[0] = func_8000B108_main(0x2F000B, 0x689);
+    if (D_8010BF46_hyper_hydrants == 0) {
+        player = D_800EC598_minigame[(s8)D_8010BFAA_hyper_hydrants];
+        func_8001C8A8_main(obj->model[0], 1);
+    } else {
+        player = D_800EC598_minigame[(s8)D_8010BFAB_hyper_hydrants];
+        func_8001C8A8_main(obj->model[0], 2);
+    }
+    obj->trans.x = player->trans.x;
+    obj->trans.z = player->trans.z;
+    obj->trans.y = 40.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C2FC_main(obj->model[0], 0x20000, 0x20000);
+    func_8001C448_main(obj->model[0]);
+    func_8001C954_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    func_80013390_main(obj->model[0], -1, 0, func_80108788_hyper_hydrants);
+    work = HuMemAllocTag(sizeof(HhSprayWork), 0x7918);
+    obj->data = work;
+    memset(work, 0, sizeof(HhSprayWork));
+    work->unk0 = 5;
+    work->unk4 = 180.0f;
+    work->unk8 = 50.0f;
+    ((HhModelUnkBC *)HmfModelData[obj->model[0]].unkBC)->unk8 = D_8010BF46_hyper_hydrants;
+    D_8010BF46_hyper_hydrants++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80107A90_hyper_hydrants);
 
