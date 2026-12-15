@@ -133,7 +133,7 @@ typedef struct ParasolTimerHud {
 } ParasolTimerHud; // size 0x14
 void func_8000BC48_main(u16, u16);
 void func_8000BE5C_main(u16, f32, f32);
-extern s32 D_8010AC68_parasol_plummet;
+extern f32 D_8010AC68_parasol_plummet;
 extern omObjData *D_8010AC6C_parasol_plummet;
 void func_801083F8_parasol_plummet(void);
 void func_801082CC_parasol_plummet(omObjData *);
@@ -146,6 +146,19 @@ typedef struct ParasolPush5C {
     /* 0x1C */ char pad1C[0x18];
     /* 0x34 */ f32 push;
 } ParasolPush5C;
+
+typedef struct ParasolCloudWork {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 vy;
+    /* 0x0C */ f32 baseScale;
+    /* 0x10 */ f32 scaleAmp;
+    /* 0x14 */ f32 angle;
+    /* 0x18 */ s32 slot;
+} ParasolCloudWork;
+extern u16 D_8010ACF0_parasol_plummet[];
+extern u8 D_8010ACFC_parasol_plummet[];
+void func_8000BB94_main(u16);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
 
@@ -475,7 +488,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801086F0_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80108878_parasol_plummet);
+void func_8000BBD4_main(u16, s16, s16);
+
+void func_80108878_parasol_plummet(omObjData *obj) {
+    ParasolCloudWork *work = obj->data;
+    f32 scale;
+    s16 x;
+    s16 y;
+
+    x = work->x;
+    y = work->y;
+    func_8000BBD4_main(D_8010ACF0_parasol_plummet[work->slot], x, y);
+    work->y = -5.0f - D_8010AC68_parasol_plummet + work->vy + work->y;
+    work->angle = work->angle + 10.0f;
+    if (work->angle >= 360.0f) {
+        work->angle -= 360.0f;
+    }
+    scale = sindf(work->angle) * work->scaleAmp + work->baseScale;
+    func_8000BE5C_main(D_8010ACF0_parasol_plummet[work->slot], scale, scale);
+    if (work->y <= -40.0f) {
+        func_8000BB94_main(D_8010ACF0_parasol_plummet[work->slot]);
+        D_8010ACFC_parasol_plummet[work->slot] = 0;
+        omDelObj(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801089E0_parasol_plummet);
 
