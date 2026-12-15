@@ -649,7 +649,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80108688_picture_imperfect);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80108A64_picture_imperfect);
+void func_80108A64_picture_imperfect(PictureImperfectWork *w, s8 player) {
+    s32 i;
+
+    switch (w->unk0) {
+        case 0:
+            for (i = 0; i < 5; i++) {
+                func_8000BB94_main(D_8010A168_picture_imperfect[player][i]);
+            }
+            break;
+        case 1:
+            for (i = 0; i < 5; i++) {
+                func_8000BB94_main(D_8010A190_picture_imperfect[player][i]);
+            }
+            break;
+        case 2:
+            for (i = 0; i < 5; i++) {
+                func_8000BB94_main(D_8010A1B8_picture_imperfect[player][i]);
+            }
+            break;
+        case 3:
+            for (i = 0; i < 5; i++) {
+                func_8000BB94_main(D_8010A1E0_picture_imperfect[player][i]);
+            }
+            break;
+        case 4:
+            for (i = 0; i < 5; i++) {
+                func_8000BB94_main(D_8010A208_picture_imperfect[player][i]);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1E_picture_imperfect/1EF420", func_80108C20_picture_imperfect);
 
