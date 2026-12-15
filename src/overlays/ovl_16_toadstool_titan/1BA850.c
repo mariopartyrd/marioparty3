@@ -104,21 +104,87 @@ void func_801059A0_toadstool_titan(void) {
 void func_80105E48_toadstool_titan(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", func_80105E50_toadstool_titan);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EE80_toadstool_titan);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EECC_toadstool_titan);
-
 typedef struct TitanPlayerEntry {
     /* 0x00 */ s8 chr;
     /* 0x01 */ s8 player;
-    /* 0x02 */ char unk02[4];
+    /* 0x02 */ s8 group;
+    /* 0x03 */ s8 pad;
+    /* 0x04 */ s8 difficulty;
+    /* 0x05 */ char unk05;
     /* 0x06 */ s16 unk06;
     /* 0x08 */ s16 unk08;
     /* 0x0A */ char unk0A[2];
     /* 0x0C */ s32 unk0C;
 } TitanPlayerEntry;
+typedef struct TitanMusic {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+} TitanMusic;
+extern u32 D_8010F580_toadstool_titan;
+extern u8 D_8010F584_toadstool_titan;
+extern s16 D_8010F586_toadstool_titan;
+extern s8 D_8010F58A_toadstool_titan;
+extern u16 D_8010F5BC_toadstool_titan;
+extern s16 D_8010F5FC_toadstool_titan;
+extern s32 D_8010F61C_toadstool_titan;
+extern TitanPlayerEntry *D_8010F568_toadstool_titan[];
+extern TitanPlayerEntry D_8010F528_toadstool_titan[4];
+extern s8 D_8010F60E_toadstool_titan;
+extern u8 D_8010F616_toadstool_titan[4];
+extern u8 D_8010F5F4_toadstool_titan;
+extern u8 D_8010F66C_toadstool_titan;
+extern TitanMusic D_8010F614_toadstool_titan;
+extern u8 D_8010F65D_toadstool_titan[4];
+extern u8 D_8010F668_toadstool_titan[4];
+void func_801060AC_toadstool_titan(void);
+
+void func_80105E50_toadstool_titan(omObjData *obj) {
+    s32 i;
+    s32 group;
+
+    D_8010F5BC_toadstool_titan = 0;
+    D_8010F5FC_toadstool_titan = 0;
+    D_8010F580_toadstool_titan = 0;
+    D_8010F58A_toadstool_titan = 5;
+    D_8010F584_toadstool_titan = 0;
+    D_8010F586_toadstool_titan = 0;
+    D_8010F61C_toadstool_titan = 0;
+    D_8010F60E_toadstool_titan = -1;
+    D_8010F616_toadstool_titan[0] = D_8010F616_toadstool_titan[1] = D_8010F616_toadstool_titan[2] = D_8010F616_toadstool_titan[3] = 0;
+    D_8010F5F4_toadstool_titan = 0;
+    D_8010F66C_toadstool_titan = 0;
+    D_8010F614_toadstool_titan.unk00 = D_8010F614_toadstool_titan.unk01 = 0;
+    D_8010F600_toadstool_titan = -1.0f;
+    for (i = 0; i < 4; i++) {
+        D_8010F568_toadstool_titan[i] = &D_8010F528_toadstool_titan[i];
+        bzero(D_8010F568_toadstool_titan[i], sizeof(TitanPlayerEntry));
+    }
+    for (i = 0; i < 4; i++) {
+        group = D_8010F65D_toadstool_titan[i] = GwPlayer[i].group;
+        D_8010F568_toadstool_titan[group]->player = i;
+        D_8010F568_toadstool_titan[group]->pad = GwPlayer[i].pad;
+        D_8010F568_toadstool_titan[group]->chr = GwPlayer[i].chr;
+        D_8010F568_toadstool_titan[group]->group = group;
+        D_8010F568_toadstool_titan[group]->difficulty = (GwPlayer[i].stat & 1) ? GwPlayer[i].cpu_difficulty : -1;
+        D_8010F66C_toadstool_titan += (D_8010F568_toadstool_titan[group]->difficulty == -1);
+    }
+    for (i = 0; i < 4; i++) {
+        D_8010F668_toadstool_titan[i] = rand8() & 3;
+        for (group = 0; group < i; group++) {
+            if (D_8010F668_toadstool_titan[i] == D_8010F668_toadstool_titan[group]) {
+                i--;
+                break;
+            }
+        }
+    }
+    obj->func = (void (*)(omObjData *))func_801060AC_toadstool_titan;
+}
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EE80_toadstool_titan);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EECC_toadstool_titan);
+
+/* TitanPlayerEntry is defined above func_80105E50_toadstool_titan */
 
 typedef struct TitanHud {
     /* 0x00 */ u8 unk00;
@@ -129,10 +195,7 @@ typedef struct TitanHud {
     /* 0x1E */ s16 unk1E;
 } TitanHud;
 
-typedef struct TitanMusic {
-    /* 0x00 */ u8 unk00;
-    /* 0x01 */ u8 unk01;
-} TitanMusic;
+/* TitanMusic is defined above func_80105E50_toadstool_titan */
 
 typedef struct TitanPlayerWork {
     /* 0x00 */ char unk00[0x38];
@@ -440,7 +503,7 @@ void func_8010B658_toadstool_titan(omObjData *obj, s32 a, s32 b, u16 n, f32 x, f
 }
 
 extern s32 D_800A178C_main[][6];
-extern u8 D_8010F668_toadstool_titan;
+/* D_8010F668_toadstool_titan is declared above func_80105E50_toadstool_titan */
 void func_8010B658_toadstool_titan(omObjData *, s32, s32, u16, f32, f32, f32);
 void func_8010BD2C_toadstool_titan(omObjData *);
 
@@ -450,7 +513,7 @@ void func_8010B99C_toadstool_titan(omObjData *obj) {
 
     b = D_800A178C_main[D_8010F568_toadstool_titan[0]->chr][3];
     a = D_800A178C_main[D_8010F568_toadstool_titan[0]->chr][0];
-    func_8010B658_toadstool_titan(obj, a, b, 0, (D_8010F668_toadstool_titan >> 1) ? -400.0f : 400.0f, 800.0f, (D_8010F668_toadstool_titan & 1) ? -350.0f : 350.0f);
+    func_8010B658_toadstool_titan(obj, a, b, 0, (D_8010F668_toadstool_titan[0] >> 1) ? -400.0f : 400.0f, 800.0f, (D_8010F668_toadstool_titan[0] & 1) ? -350.0f : 350.0f);
     obj->func = func_8010BD2C_toadstool_titan;
 }
 
