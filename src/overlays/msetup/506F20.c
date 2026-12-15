@@ -332,7 +332,11 @@ void func_8010D060_msetup(MSetupMenuView *menu, s16 i) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D094_msetup);
+void func_8010D094_msetup(MSetupMenuView *menu, s16 i) {
+    if (menu->entries[i].unk3 != -1) {
+        menu->entries[i].unk9 &= 0x7F;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D0C8_msetup);
 
