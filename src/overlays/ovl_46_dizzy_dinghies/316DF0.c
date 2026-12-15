@@ -202,7 +202,92 @@ void func_80107DE8_dizzy_dinghies(s32 arg0) {
     func_80107738_dizzy_dinghies(arg0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107E04_dizzy_dinghies);
+typedef struct BoatSprayDir {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 z;
+} BoatSprayDir;
+typedef struct BoatRotData {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 rot;
+} BoatRotData;
+extern s32 D_80109E04_dizzy_dinghies;
+extern Vec D_80109F60_dizzy_dinghies[];
+extern f32 D_80109FA8_dizzy_dinghies[];
+extern BoatSprayDir D_80109FC0_dizzy_dinghies[];
+extern f32 D_8010A008_dizzy_dinghies[];
+extern s32 D_8010A020_dizzy_dinghies;
+
+void func_80107E04_dizzy_dinghies(omObjData *obj, f32 speed) {
+    f32 rot;
+    f32 r;
+    f32 angle;
+    f32 a;
+    f32 scale;
+    f32 x1;
+    f32 z1;
+    f32 x2;
+    f32 z2;
+    s32 n;
+    s32 i;
+
+    rot = ((BoatRotData *)obj->data)->rot;
+    n = D_80109E04_dizzy_dinghies + 1;
+    if (n == 6) {
+        n = 0;
+    }
+    D_80109E04_dizzy_dinghies = n;
+    D_8010A008_dizzy_dinghies[n] = 1.0f;
+    D_80109FA8_dizzy_dinghies[n] = speed * 10.0f;
+    r = ((rand8() & 0xFF) - 128) / 4;
+    D_80109F60_dizzy_dinghies[n].x = sindf(rot + 180.0f) * 150.0f + obj->trans.x + sindf(rot + 90.0f) + r;
+    D_80109F60_dizzy_dinghies[n].y = obj->trans.y;
+    D_80109F60_dizzy_dinghies[n].z = cosdf(rot + 180.0f) * 150.0f + obj->trans.z + sindf(rot + 90.0f) + r;
+    r = ((rand8() & 0xFF) - 128) / 4;
+    angle = rot + 180.0f + r;
+    D_80109FC0_dizzy_dinghies[n].x = sindf(angle);
+    D_80109FC0_dizzy_dinghies[n].z = cosdf(angle);
+    if (D_8010A020_dizzy_dinghies == 2) {
+        for (i = 0; i < 6; i++) {
+            if (D_80109FA8_dizzy_dinghies[i] > 0.0f) {
+                a = rot + 90.0f;
+                x1 = sindf(a) * 60.0f;
+                z1 = cosdf(a) * 60.0f;
+                x2 = sindf(a) * -60.0f;
+                z2 = cosdf(a) * -60.0f;
+                D_80109F60_dizzy_dinghies[i].x = D_80109FC0_dizzy_dinghies[i].x * D_80109FA8_dizzy_dinghies[i] * speed + D_80109F60_dizzy_dinghies[i].x;
+                D_80109F60_dizzy_dinghies[i].y -= 20.0f;
+                D_80109F60_dizzy_dinghies[i].z = D_80109FC0_dizzy_dinghies[i].z * D_80109FA8_dizzy_dinghies[i] * speed + D_80109F60_dizzy_dinghies[i].z;
+                D_8010A008_dizzy_dinghies[i] *= 1.3f;
+                scale = speed * D_8010A008_dizzy_dinghies[i];
+                Hu3DModelPosSet(obj->model[i + 1], x1 + D_80109F60_dizzy_dinghies[i].x, D_80109F60_dizzy_dinghies[i].y, z1 + D_80109F60_dizzy_dinghies[i].z);
+                Hu3DModelScaleSet(obj->model[i + 1], scale, scale, scale);
+                func_8001C258_main(obj->model[i + 1], 4, 0);
+                Hu3DModelPosSet(obj->model[i + 7], x2 + D_80109F60_dizzy_dinghies[i].x, D_80109F60_dizzy_dinghies[i].y, z2 + D_80109F60_dizzy_dinghies[i].z);
+                Hu3DModelScaleSet(obj->model[i + 7], scale, scale, scale);
+                func_8001C258_main(obj->model[i + 7], 4, 0);
+            } else {
+                func_8001C258_main(obj->model[i + 1], 4, 4);
+                func_8001C258_main(obj->model[i + 7], 4, 4);
+            }
+        }
+    } else {
+        for (i = 0; i < 6; i++) {
+            if (D_80109FA8_dizzy_dinghies[i] > 0.0f) {
+                D_80109F60_dizzy_dinghies[i].x = D_80109FC0_dizzy_dinghies[i].x * D_80109FA8_dizzy_dinghies[i] * speed + D_80109F60_dizzy_dinghies[i].x;
+                D_80109F60_dizzy_dinghies[i].y -= 20.0f;
+                D_80109F60_dizzy_dinghies[i].z = D_80109FC0_dizzy_dinghies[i].z * D_80109FA8_dizzy_dinghies[i] * speed + D_80109F60_dizzy_dinghies[i].z;
+                Hu3DModelPosSet(obj->model[i + 1], D_80109F60_dizzy_dinghies[i].x, D_80109F60_dizzy_dinghies[i].y, D_80109F60_dizzy_dinghies[i].z);
+                D_8010A008_dizzy_dinghies[i] *= 1.3f;
+                scale = speed * D_8010A008_dizzy_dinghies[i];
+                Hu3DModelScaleSet(obj->model[i + 1], scale, scale, scale);
+                func_8001C258_main(obj->model[i + 1], 4, 0);
+            } else {
+                func_8001C258_main(obj->model[i + 1], 4, 4);
+            }
+        }
+    }
+}
 
 s32 func_80108488_dizzy_dinghies(s32 unused, s16 value) {
     s32 sum = 0;
