@@ -387,7 +387,55 @@ void func_8010A17C_bowser_toss(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A2D4_bowser_toss);
+s32 func_8010A2D4_bowser_toss(Vec *pos, Vec *vel, Vec *scale, f32 speed, u16 layer) {
+    HuSprite_Unk84_Struct *spr = func_80055194_main(D_8010FB98_bowser_toss->sprite);
+    BowserTossSpark *spark;
+    HmfModel *model;
+    s32 i;
+
+    for (i = 0, spark = D_8010FB94_bowser_toss; i < 32; i++, spark++) {
+        if (spark->active != 0) {
+            continue;
+        }
+        spark->active = 1;
+        model = &HmfModelData[spark->model];
+        if (pos != NULL) {
+            spark->pos.x = pos->x;
+            spark->pos.y = pos->y;
+            spark->pos.z = pos->z;
+        } else {
+            spark->pos.x = spark->pos.y = spark->pos.z = 0.0f;
+        }
+        if (vel != NULL) {
+            spark->vel.x = vel->x;
+            spark->vel.y = vel->y;
+            spark->vel.z = vel->z;
+        } else {
+            spark->vel.x = spark->vel.y = spark->vel.z = 0.0f;
+        }
+        if (scale != NULL) {
+            spark->scale.x = scale->x;
+            spark->scale.y = scale->y;
+            spark->scale.z = scale->z;
+        } else {
+            spark->scale.x = spark->scale.y = spark->scale.z = 1.0f;
+        }
+        spark->speed = speed;
+        spark->frame = 0.0f;
+        func_8010EC10_bowser_toss(spark->model, spr, 0, &D_8010F150_bowser_toss);
+        func_8001C258_main(spark->model, 4, 0);
+        func_8001C8A8_main(spark->model, 1 << layer);
+        model->unk40 = 0.0f;
+        model->pos.x = spark->pos.x;
+        model->pos.y = spark->pos.y;
+        model->pos.z = spark->pos.z;
+        model->scale.x = spark->scale.x;
+        model->scale.y = spark->scale.y;
+        model->scale.z = spark->scale.z;
+        return i;
+    }
+    return -1;
+}
 
 void func_8010A4A8_bowser_toss(void) {
     omObjData *obj = omAddObj(32, 28, 0, -1, func_8010A500_bowser_toss);
