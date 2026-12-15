@@ -898,7 +898,110 @@ void func_80109B30_hyper_hydrants(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80109E44_hyper_hydrants);
+extern s8 D_8010BE68_hyper_hydrants[];
+void func_8010A2D4_hyper_hydrants(omObjData *);
+
+void func_80109E44_hyper_hydrants(omObjData *obj) {
+    HhPlayerWork *work = obj->data;
+    Vec pos;
+    Vec2f scr;
+
+    if (work->unk1 == 0) {
+        if ((u16)func_800E6E9C_minigame() % 60 == 0) {
+            if (D_8010BE68_hyper_hydrants[work->player] == 0) {
+                func_8010A2D4_hyper_hydrants(obj);
+                func_8010BC80_hyper_hydrants(0x365, work->player, 0, 0);
+                D_8010BE68_hyper_hydrants[work->player] = 1;
+                ((HhPlayerWork *)(&D_8010BFE0_hyper_hydrants)[work->player]->data)->unk3 = 1;
+            } else {
+                return;
+            }
+        } else {
+            D_8010BE68_hyper_hydrants[work->player] = 0;
+            return;
+        }
+    } else if (work->unk5 == 1) {
+        obj->scale.x += 0.05f;
+        switch (work->unk1) {
+            case 1:
+                if (obj->scale.x > 1.0f) {
+                    obj->scale.x = 1.0f;
+                    work->unk5 = 0;
+                }
+                break;
+            case 2:
+                if (obj->scale.x > 1.25f) {
+                    obj->scale.x = 1.25f;
+                    work->unk5 = 0;
+                }
+                break;
+            case 3:
+                if (obj->scale.x > 1.5f) {
+                    obj->scale.x = 1.5f;
+                    work->unk5 = 0;
+                }
+                break;
+        }
+        obj->scale.y = obj->scale.z = obj->scale.x;
+        work->size = obj->scale.x / 2.0f;
+    }
+    if (work->unk6 == 2) {
+        obj->trans.z += 2.0f;
+        if (obj->trans.z > -500.0f) {
+            work->unk6 = 0;
+        }
+    } else if (work->unkA == 0) {
+        work->unkA = (rand8() >> 5) * 15;
+        if ((rand8() >> 7) == 0) {
+            work->unk6 ^= 1;
+        }
+    } else {
+        work->unkA--;
+        if (work->unk6 == 0) {
+            if (obj->trans.z > -200.0f) {
+                work->unk6 ^= 1;
+            }
+        } else if (work->unk6 == 1) {
+            if (obj->trans.z < -500.0f) {
+                work->unk6 ^= 1;
+            }
+        }
+    }
+    if (work->unk6 == 0) {
+        obj->trans.z += 3.0f;
+    } else if (work->unk6 == 1) {
+        obj->trans.z -= 3.0f;
+    }
+    if (work->unk8 == 0) {
+        work->unk3 ^= 1;
+        work->unk8 = (rand8() >> 5) * 15;
+    } else {
+        work->unk8--;
+        pos.x = obj->trans.x;
+        pos.y = obj->trans.y;
+        pos.z = obj->trans.z;
+        if (work->player == 0) {
+            Hu3DCam3DToScreen(0, &pos, &scr);
+            if (work->unk3 == 0 && scr.x < 119.0f) {
+                work->unk3 ^= 1;
+            } else if (work->unk3 == 1 && scr.x > 225.0f) {
+                work->unk3 ^= 1;
+            }
+        } else {
+            Hu3DCam3DToScreen(1, &pos, &scr);
+            if (work->unk3 == 0 && scr.x < 95.0f) {
+                work->unk3 ^= 1;
+            } else if (work->unk3 == 1 && scr.x > 201.0f) {
+                work->unk3 ^= 1;
+            }
+        }
+    }
+    if (work->unk3 != 0) {
+        obj->trans.x += 4.0f;
+    } else {
+        obj->trans.x -= 4.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_8010A2D4_hyper_hydrants);
 
