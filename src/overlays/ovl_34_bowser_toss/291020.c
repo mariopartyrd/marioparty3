@@ -20,7 +20,7 @@ typedef struct BowserTossUnk {
 } BowserTossUnk; // sizeof 0x10
 extern BowserTossUnk *D_8010FBA0_bowser_toss;
 
-void func_8010D6E0_bowser_toss(f32, f32, f32);
+f32 func_8010D6E0_bowser_toss(f32, f32, f32);
 
 typedef struct BowserTossEntry {
     /* 0x00 */ char unk00[0xC];
@@ -581,7 +581,40 @@ f32 func_8010D5DC_bowser_toss(f32 a, f32 b) {
     return diff;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010D6E0_bowser_toss);
+f32 func_8010D6E0_bowser_toss(f32 target, f32 current, f32 speed) {
+    f32 diff;
+    f32 delta;
+
+    if (target >= 360.0) {
+        target -= 360.0;
+    } else if (target < 0.0) {
+        target += 360.0;
+    }
+    if (current >= 360.0) {
+        current -= 360.0;
+    } else if (current < 0.0) {
+        current += 360.0;
+    }
+    diff = fmod(target - current + 360.0, 360.0);
+    if (diff < 180.0) {
+        if (diff <= speed) {
+            delta = diff;
+        } else {
+            delta = speed;
+        }
+    } else if (360.0 - diff <= speed) {
+        delta = -(360.0 - diff);
+    } else {
+        delta = -speed;
+    }
+    delta += current;
+    if (delta >= 360.0) {
+        delta -= 360.0;
+    } else if (delta < 0.0) {
+        delta += 360.0;
+    }
+    return delta;
+}
 
 f32 func_8010D8A0_bowser_toss(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
