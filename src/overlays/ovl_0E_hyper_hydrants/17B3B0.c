@@ -685,26 +685,106 @@ void func_80109484_hyper_hydrants(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80109588_hyper_hydrants);
-
 typedef struct HhPlayerWork {
     /* 0x00 */ s8 unk0;
     /* 0x01 */ s8 unk1;
     /* 0x02 */ s8 player;
-    /* 0x03 */ char pad3;
+    /* 0x03 */ s8 unk3;
     /* 0x04 */ s8 unk4;
     /* 0x05 */ s8 unk5;
     /* 0x06 */ s8 unk6;
-    /* 0x07 */ char pad7[5];
+    /* 0x07 */ char pad7;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ s16 unkA;
     /* 0x0C */ f32 size;
     /* 0x10 */ f32 unk10;
     /* 0x14 */ f32 unk14;
-    /* 0x18 */ s16 unk18;
+    /* 0x18 */ s8 unk18;
+    /* 0x19 */ s8 unk19;
     /* 0x1A */ s8 unk1A;
     /* 0x1B */ char pad1B;
     /* 0x1C */ s16 unk1C;
     /* 0x1E */ s16 unk1E;
 } HhPlayerWork;
+
+extern s32 D_8010BF4C_hyper_hydrants;
+extern s8 D_8010BE38_hyper_hydrants[][16];
+void func_801099A0_hyper_hydrants(omObjData *);
+
+void func_80109588_hyper_hydrants(omObjData *obj) {
+    HhPlayerWork *work;
+    s16 model;
+
+    obj->func = func_801099A0_hyper_hydrants;
+    work = obj->data = HuMemAllocTag(sizeof(HhPlayerWork), 0x7918);
+    memset(work, 0, sizeof(HhPlayerWork));
+    if (D_8010BF4C_hyper_hydrants < 5) {
+        work->player = 0;
+    } else {
+        work->player = 1;
+    }
+    work->unk0 = D_8010BF4C_hyper_hydrants % 5;
+    work->unk10 = 50.0f;
+    work->unk3 = rand8() >> 7;
+    work->unk4 = 0;
+    work->unk8 = (rand8() >> 5) * 15;
+    work->unk18 = 0;
+    work->unk19 = 0;
+    work->unk14 = 0.0f;
+    work->unk5 = 0;
+    work->unk6 = 2;
+    work->unkA = (rand8() >> 5) * 15;
+    work->unk1A = 0;
+    work->unk1E = 0;
+    obj->trans.x = (&D_8010BFE0_hyper_hydrants)[work->player]->trans.x;
+    obj->trans.z = (&D_8010BFE0_hyper_hydrants)[work->player]->trans.z;
+    obj->trans.y = 0.0f;
+    obj->rot.x = obj->rot.y = obj->rot.z = obj->trans.y;
+    switch (D_8010BE38_hyper_hydrants[D_8010C010_hyper_hydrants][work->unk0]) {
+        case 0:
+            obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+            work->size = 0.5f;
+            work->unk1 = 1;
+            break;
+        case 1:
+            obj->scale.x = obj->scale.y = obj->scale.z = 1.25f;
+            work->size = 0.625f;
+            work->unk1 = 2;
+            break;
+        case 2:
+        default:
+            obj->scale.x = obj->scale.y = obj->scale.z = 1.5f;
+            work->size = 0.75f;
+            work->unk1 = 3;
+            break;
+    }
+    model = obj->model[0] = func_8000B108_main(0x2F0002, 9);
+    if (D_8010BF4C_hyper_hydrants == 0) {
+        HmfAnimRead(HmfModelData[model].hmf, 0xA008C, D_8010BEF0_hyper_hydrants);
+    } else {
+        func_80032694_main(HmfModelData[model].hmf, 0, 0, D_8010BEF0_hyper_hydrants);
+    }
+    func_8001C448_main(model);
+    func_8001C514_main(model);
+    func_8001C258_main(obj->model[0], 4, 4);
+    obj->model[1] = func_8000B108_main(0x2F0003, 0x99);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], work->size, work->size, work->size);
+    func_8001C258_main(obj->model[1], 4, 4);
+    obj->model[2] = func_8000B108_main(0x2F000C, 0xA59);
+    Hu3DModelScaleSet(obj->model[2], 2.0f, 2.0f, 2.0f);
+    if (work->player == 0) {
+        func_8001C8A8_main(obj->model[0], 1);
+        func_8001C8A8_main(obj->model[1], 1);
+        func_8001C8A8_main(obj->model[2], 1);
+    } else {
+        func_8001C8A8_main(obj->model[0], 2);
+        func_8001C8A8_main(obj->model[1], 2);
+        func_8001C8A8_main(obj->model[2], 2);
+    }
+    D_8010BF4C_hyper_hydrants++;
+}
+
 void func_80109B30_hyper_hydrants(omObjData *);
 void func_80109E44_hyper_hydrants(omObjData *);
 void func_8010A458_hyper_hydrants(omObjData *);
