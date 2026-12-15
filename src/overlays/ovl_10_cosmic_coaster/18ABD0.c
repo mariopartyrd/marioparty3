@@ -219,7 +219,40 @@ void func_8010991C_cosmic_coaster(omObjData *obj) {
     obj->func = func_80109A38_cosmic_coaster;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80109A38_cosmic_coaster);
+typedef struct CcSpawnEntry {
+    /* 0x00 */ u16 id;
+    /* 0x02 */ char unk02[0xA];
+    /* 0x0C */ f32 dist;
+} CcSpawnEntry; // sizeof 0x10
+extern CcSpawnEntry D_8010BBD0_cosmic_coaster[];
+extern CcSpawnEntry D_8010C060_cosmic_coaster[];
+void func_80109BFC_cosmic_coaster(omObjData *, s16, CcSpawnEntry *);
+
+void func_80109A38_cosmic_coaster(omObjData *obj) {
+    CcSpawnEntry *entry;
+    f32 limit;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        limit = ((CcDepth *)D_8010C3B0_cosmic_coaster[i]->data)->z + 9000.0f;
+        entry = &D_8010BBD0_cosmic_coaster[(u16)D_8010C390_cosmic_coaster[i]];
+        while (entry->id != 0xFFFF) {
+            if (entry->dist * 100.0f <= limit) {
+                func_80109BFC_cosmic_coaster(obj, i, entry);
+                D_8010C390_cosmic_coaster[i]++;
+            }
+            entry++;
+        }
+        entry = &D_8010C060_cosmic_coaster[(u16)D_8010C394_cosmic_coaster[i]];
+        while (entry->id != 0xFFFF) {
+            if (entry->dist * 100.0f <= limit) {
+                func_80109BFC_cosmic_coaster(obj, i, entry);
+                D_8010C394_cosmic_coaster[i]++;
+            }
+            entry++;
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", D_8010BFE4_cosmic_coaster);
 
