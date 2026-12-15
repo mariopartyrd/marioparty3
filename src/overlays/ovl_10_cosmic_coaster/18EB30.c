@@ -115,7 +115,9 @@ void func_8010991C_cosmic_coaster(omObjData *obj) {
 
 typedef struct CcSpawnEntry {
     /* 0x00 */ u16 id;
-    /* 0x02 */ char unk02[0xA];
+    /* 0x02 */ char unk02[2];
+    /* 0x04 */ f32 x;
+    /* 0x08 */ f32 y;
     /* 0x0C */ f32 dist;
 } CcSpawnEntry; // sizeof 0x10
 extern CcSpawnEntry D_8010BBD0_cosmic_coaster[];
@@ -253,7 +255,33 @@ void func_8010A744_cosmic_coaster(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18EB30", func_8010A838_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18EB30", func_8010ABE0_cosmic_coaster);
+void func_8010ABE0_cosmic_coaster(void) {
+    CcSpawnEntry *entry;
+    f32 angle;
+    f32 radius;
+    f32 x;
+    f32 y;
+    f32 dist;
+    s32 i;
+
+    entry = D_8010C060_cosmic_coaster;
+    dist = (u8)(rand8() % 15) + 17;
+    for (i = 0; i != 50; i++, entry++) {
+        entry->id = 5;
+        entry->dist = dist;
+        angle = (f32)((rand8() * rand8()) % 3600) / 10.0f;
+        radius = (f32)((rand8() * rand8()) % 4500) / 10.0f + 500.0f;
+        x = cosdf(angle) * radius;
+        y = sindf(angle) * radius;
+        entry->x = x;
+        if ((y > 0.0f && y < 800.0f && x > -300.0f && x < 300.0f) || (entry->dist > 625.0f && entry->dist < 685.0f)) {
+            y = 650.0f;
+        }
+        entry->y = y + 150.0f;
+        dist += (u8)(rand8() % 7) + 11.0f;
+    }
+    entry->id = 0xFFFF;
+}
 
 void func_8010AF04_cosmic_coaster(omObjData *obj) {
     CosmicCoasterSpin *spin = HuMemAllocTag(sizeof(CosmicCoasterSpin), 31000);
