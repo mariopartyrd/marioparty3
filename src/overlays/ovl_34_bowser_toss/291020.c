@@ -616,7 +616,36 @@ u32 func_8010D98C_bowser_toss(omObjData *obj) {
     return color.rgba;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010D9E0_bowser_toss);
+typedef struct BowserTossAnimBuf {
+    /* 0x00 */ s16 frames;
+    /* 0x02 */ s16 step;
+    /* 0x04 */ void *keys;
+    /* 0x08 */ void *frameData;
+} BowserTossAnimBuf;
+s16 func_8002C834_main(HmfData *, void *);
+void func_8010DB9C_bowser_toss(s16, s16, BowserTossAnimBuf *, s16, s16, s16);
+
+BowserTossAnimBuf *func_8010D9E0_bowser_toss(s16 model, s16 step, void *motion, s16 alt, s16 arg4) {
+    D_800CCF58_main_Struct *sprite;
+    HmfData *hmf;
+    s16 count;
+    BowserTossAnimBuf *buf;
+
+    if (alt != 0) {
+        sprite = &D_800CCF58_main[HmfModelData[model].unk06];
+    } else {
+        sprite = &D_800CCF58_main[HmfModelData[model].unk02];
+    }
+    hmf = HmfModelData[model].hmf;
+    count = func_8002C834_main(hmf, motion);
+    buf = HuMemAlloc(sizeof(BowserTossAnimBuf));
+    buf->frameData = HuMemAlloc(((sprite->unk02 + step) / step) * 64);
+    buf->keys = HuMemAlloc(hmf->unk16 * 2);
+    buf->frames = sprite->unk02;
+    buf->step = step;
+    func_8010DB9C_bowser_toss(model, step, buf, count, alt, arg4);
+    return buf;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010DB9C_bowser_toss);
 
