@@ -122,7 +122,30 @@ INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801067EC_majinlam
 
 INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801069B8_majinlamp);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80106BB0_majinlamp);
+void func_8001E888_main(s16, s32, f32, s32, s32, char *, s32);
+extern s32 D_80108124_majinlamp;
+extern Object *D_80108330_majinlamp;
+
+void func_80106BB0_majinlamp(omObjData *obj) {
+    func_8001E888_main(D_80108330_majinlamp->omObj1->model[0], 0, obj->trans.x, 64, 64, "bg_in", 0);
+    obj->trans.x += 1.0f;
+    if (D_80108124_majinlamp != 0) {
+        func_8001E888_main(D_80108330_majinlamp->omObj1->model[0], 0, obj->trans.y, 64, 64, "bg_out", 0);
+        obj->trans.y += 1.0f;
+    }
+    if (obj->trans.x >= 64.0f) {
+        obj->trans.x -= 64.0f;
+    }
+    if (obj->trans.y >= 64.0f) {
+        obj->trans.y -= 64.0f;
+    }
+    if (obj->trans.x <= -64.0f) {
+        obj->trans.x += 64.0f;
+    }
+    if (obj->trans.y <= -64.0f) {
+        obj->trans.y += 64.0f;
+    }
+}
 
 typedef struct MajinLampHolder {
     /* 0x00 */ char pad0[0x24];
