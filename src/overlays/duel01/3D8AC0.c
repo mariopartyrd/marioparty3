@@ -292,7 +292,7 @@ void func_800FC59C_name_81(void (*)(void));
 extern event_table_entry D_80118914_duel01[];
 extern event_table_entry D_80118DEC_duel01[];
 void func_8011390C_duel01(void);
-void func_80118328_duel01(void);
+s32 func_80118328_duel01(void);
 
 void func_80118320_duel01(s8 *, s8 *);
 
@@ -4711,7 +4711,36 @@ void func_801182E4_duel01(void) {
 void func_80118320_duel01(s8 *link, s8 *idx) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80118328_duel01);
+GW_PLAYER *MBDGetPlayerStruct(s32);
+
+s32 func_80118328_duel01(void) {
+    s32 link;
+    s32 idx;
+    s32 cur = GwSystem.current_player_index;
+    s32 opp = (cur + 1) & 1;
+    GW_PLAYER *player = MBDGetPlayerStruct(cur);
+    GW_PLAYER *opponent = MBDGetPlayerStruct(opp);
+
+    if ((link = player->nlink) != opponent->clink || (idx = player->nidx) != opponent->cidx) {
+        return -1;
+    }
+    if (link == 2) {
+        if (player->rev & 1) {
+            if (!(opponent->rev & 1) && (idx != 0 || opponent->nlink != 0)) {
+                return 3;
+            }
+        } else {
+            if ((opponent->rev & 1) || (player->nidx == 0 && opponent->nlink == 0)) {
+                return 3;
+            }
+        }
+        return 0;
+    }
+    if (player->rev & 4) {
+        return TRUE;
+    }
+    return FALSE;
+}
 
 typedef struct DuelCameraPoints {
     /* 0x00 */ Vec center;
