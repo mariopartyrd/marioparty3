@@ -916,35 +916,700 @@ void func_80108E1C_awful_tower(omObjData *obj) {
     obj->func = func_80108E8C_awful_tower;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CEE0_awful_tower);
+typedef struct AwtPlWork {
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ char unk44[8];
+    /* 0x4C */ f32 unk4C;
+    /* 0x50 */ char unk50[3];
+    /* 0x53 */ s8 unk53;
+    /* 0x54 */ char unk54[2];
+    /* 0x56 */ s8 unk56;
+    /* 0x57 */ char unk57[2];
+    /* 0x59 */ s8 unk59;
+    /* 0x5A */ char unk5A[0x5A];
+    /* 0xB4 */ f32 unkB4;
+    /* 0xB8 */ char unkB8[0xD];
+    /* 0xC5 */ s8 unkC5;
+} AwtPlWork;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CEF0_awful_tower);
+typedef struct AwtPool {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s16 *unk4;
+} AwtPool;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CF30_awful_tower);
+extern u32 D_8010CBE8_awful_tower;
+extern f32 D_8010CBEC_awful_tower[];
+extern s8 D_8010CBFC_awful_tower[];
+extern s8 D_8010CC00_awful_tower[];
+extern s8 D_8010CC04_awful_tower[];
+extern s8 D_8010CC08_awful_tower[];
+extern u8 D_8010CC0C_awful_tower[];
+extern u8 D_8010CC10_awful_tower[];
+extern u8 D_8010CC14_awful_tower[];
+extern f32 D_8010CC18_awful_tower[];
+extern u8 D_8010CC28_awful_tower[];
+extern f32 D_8010CC2C_awful_tower[];
+extern s8 D_8010CC3C_awful_tower[];
+extern u8 D_8010CC40_awful_tower[];
+extern u8 D_8010CC44_awful_tower;
+extern f32 D_8010CC48_awful_tower;
+extern u8 D_8010CC4C_awful_tower[];
+extern f32 D_8010CC50_awful_tower[];
+extern f32 D_8010CC60_awful_tower[];
+extern u8 D_8010CC70_awful_tower[];
+extern s8 D_8010CC74_awful_tower[];
+extern s8 D_8010CC78_awful_tower[];
+extern s8 D_8010CC7C_awful_tower[];
+extern s8 D_8010CC8F_awful_tower[];
+extern u8 D_8010CCA4_awful_tower[];
+extern f32 D_8010CCA8_awful_tower[];
+extern f32 D_8010CCB4_awful_tower[];
+extern s32 D_8010CB64_awful_tower;
+extern s32 D_8010CB68_awful_tower;
+extern s32 D_8010CB6C_awful_tower;
+extern f32 D_8010D0D0_awful_tower[];
+extern f32 D_8010D110_awful_tower[];
+extern f32 D_8010D150_awful_tower[];
+extern f32 D_8010D160_awful_tower[];
+extern f32 D_8010D170_awful_tower[];
+extern f32 D_8010D180_awful_tower[];
+extern f32 D_8010D190_awful_tower[];
+extern f32 D_8010D1A0_awful_tower[];
+extern f32 D_8010D1B0_awful_tower[];
+extern f32 D_8010D1C0_awful_tower[];
+extern f32 D_8010D1D0_awful_tower[];
+extern f32 D_8010D1E0_awful_tower[];
+extern f32 D_8010D1F0_awful_tower[];
+extern s16 D_800D056A_main[];
+extern s16 D_800D1382_main[];
+extern s16 D_800D1244_main[];
+extern void *D_800D6A00_main[];
+extern f32 D_800EB744_minigame;
+extern f32 D_800EB760_minigame;
+void func_800DDD94_minigame(omObjData *);
+void func_800E19FC_minigame(AwtPlWork *, s32);
+s32 func_800E4A80_minigame(omObjData *);
+void func_800E4C88_minigame(omObjData *, s32, f32, f32, f32, f32, f32);
+s16 func_8000D550_main(s16, f32, f32, f32);
+void func_80014850_main(s16);
+s16 func_8004AC98_main(s16, s16);
+s16 func_8004ACE0_main(s32, s16);
+s32 func_800E5690_minigame(omObjData *, u16);
+#define AWT_ABS(x) ((x) > 0 ? (x) : -(x))
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CF40_awful_tower);
+void func_80108E8C_awful_tower(omObjData *obj) {
+    AwtPlWork *work = obj->data;
+    s16 side = D_8010D3CC_awful_tower[work->unk59];
+    AwtEntry *entry;
+    u16 btn;
+    u16 btn2;
+    u16 btn3;
+    u8 stx;
+    u8 sty;
+    u16 stx2;
+    u16 sty2;
+    u8 saved = 0xFF;
+    u8 sp20[16] = { 0, 2, 1, 1, 0, 0, 2, 1, 2, 2, 1, 0, 1, 2, 2, 0 };
+    f32 sp30[16] = { 45.0f, 250.0f, 615.0f, 950.0f, 1100.0f, 1350.0f, 1600.0f, 1800.0f, 2150.0f, 2450.0f, 2850.0f, 3150.0f, 3400.0f, 3700.0f, 3950.0f, 4500.0f };
+    u8 sp70[16] = { 0, 1, 2, 1, 0, 1, 2, 0, 1, 0, 1, 2, 1, 0, 2, 1 };
+    u8 sp80[7] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
+    f32 sp88[7] = { 32000.0f, 32000.0f, 32000.0f, 32000.0f, 32000.0f, 32000.0f, 32000.0f };
+    u8 spA8[3] = { 0xFF, 0xFF, 0xFF };
+    f32 spB0[3] = { 32000.0f, 32000.0f, 32000.0f };
+    u8 spC0[5];
+    AwtPlWork *w;
+    s32 p;
+    AwtPlWork *w2;
+    s32 i;
+    s32 j;
+    s32 k;
+    f32 d;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CF48_awful_tower);
+    entry = D_8010D308_awful_tower[side];
+    if (D_8010D3E4_awful_tower == 5 && D_8010D3DC_awful_tower == 1) {
+        D_8010CC00_awful_tower[side] = D_8010CBFC_awful_tower[side];
+        work->unk3C = 0.0f;
+    }
+    if (side == 0) {
+        s16 spC8[3] = { 60, 60, 60 };
+        f32 spD0[3];
+        f32 spE0[3] = { 150.0f, 200.0f, 300.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CF64_awful_tower);
+        if (D_8010CBE8_awful_tower == 40) {
+            for (i = 0; i < 15; i++) {
+                D_8010D110_awful_tower[i] = 0.0f;
+            }
+            for (i = 0; i < 55; i++) {
+                D_8010D1F0_awful_tower[i] = -1.0f;
+            }
+        }
+        for (i = 0; i < 3; i++) {
+            spD0[i] = ((D_8010CBE8_awful_tower % spC8[i] < spC8[i] / 2) ? (D_8010CBE8_awful_tower % spC8[i]) * 2.0 : (spC8[i] - D_8010CBE8_awful_tower % spC8[i]) * 2.0) / spC8[i] * spE0[i];
+        }
+        for (i = 0; i < 15; i++) {
+            D_8010D0D0_awful_tower[i] = sp30[i] + (!(i & 1) ? spD0[sp20[i]] : spE0[sp20[i]] - spD0[sp20[i]]);
+            D_8010D110_awful_tower[i] += D_8010D0D0_awful_tower[i];
+        }
+    }
+    {
+        s8 pad = entry->unk02[1];
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CF68_awful_tower);
+        btn = D_800CDA7C_main[pad];
+        btn2 = D_800D5558_main[pad];
+        btn3 = D_800D1244_main[pad];
+        stx = D_800CBB6E_main[pad];
+        sty = D_800D20A1_main[pad];
+        stx2 = D_800D056A_main[pad];
+        sty2 = D_800D1382_main[pad];
+        D_800D1382_main[pad] = 0;
+        D_800D20A1_main[pad] = 0;
+    }
+    if (D_8010CC04_awful_tower[side] != 0 && D_8010D110_awful_tower[D_8010CC04_awful_tower[side]] < 0.0f) {
+        obj->trans.y += D_8010D110_awful_tower[D_8010CC04_awful_tower[side]];
+        D_8010CC28_awful_tower[side] = D_8010CC04_awful_tower[side];
+        if (work->unk38 < 0.0) {
+            work->unk38 = 0.25f;
+        }
+    }
+    if (D_8010CC28_awful_tower[side] != 0 && D_8010CC70_awful_tower[side] == 0) {
+        if (obj->trans.y + 155.0f >= D_8010D0D0_awful_tower[D_8010CC28_awful_tower[side]] - 50.0f) {
+            obj->trans.y = D_8010D0D0_awful_tower[D_8010CC28_awful_tower[side]] + -155.0f - 50.0f;
+        }
+    }
+    for (i = 0; i < 15; i++) {
+        d = D_8010D0D0_awful_tower[i] - D_8010D320_awful_tower[side];
+        if (!(d > 0.0f)) {
+            d = -d;
+        }
+        for (j = 0; j < 7; j++) {
+            if (d < sp88[j]) {
+                for (k = 5; k >= j; k--) {
+                    sp80[k + 1] = sp80[k];
+                    sp88[k + 1] = sp88[k];
+                }
+                sp80[j] = i;
+                sp88[j] = d;
+                break;
+            }
+        }
+    }
+    for (i = 0; i < 7; i++) {
+        f64 dd = D_8010D0D0_awful_tower[sp80[i]] - (obj->trans.y + 75.0);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CF74_awful_tower);
+        if (!(dd > 0.0)) {
+            dd = -dd;
+        }
+        d = dd;
+        for (j = 0; j < 3; j++) {
+            if (d < spB0[j]) {
+                for (k = 2; k >= j; k--) {
+                    spA8[k + 1] = spA8[k];
+                    spB0[k + 1] = spB0[k];
+                }
+                spA8[j] = sp80[i];
+                spB0[j] = d;
+                break;
+            }
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        omSetTra(D_8010D360_awful_tower[side][i], sp70[spA8[i]] * 150 - 150, D_8010D0D0_awful_tower[spA8[i]], 0.0f);
+        if (spA8[i] == 0) {
+            func_800E13CC_minigame(D_8010D360_awful_tower[side][i], 50.0f, 300.0f, -150.0f, -50.0f, 50.0f, 50.0f);
+        } else {
+            func_800E13CC_minigame(D_8010D360_awful_tower[side][i], 50.0f, 100.0f, -50.0f, -50.0f, 50.0f, 50.0f);
+        }
+        for (j = 0; j < 3; j++) {
+            func_8001C258_main(D_8010D360_awful_tower[side][i]->model[j + 1], 4, 4);
+        }
+        if (side == 0) {
+            func_8001C258_main(D_8010D3E8_awful_tower->model[20], 4, 4);
+            func_8001C8A8_main(D_8010D3E8_awful_tower->model[20], 0);
+        }
+    }
+    {
+        u8 spF0[3] = { 0, 0, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CF7C_awful_tower);
+        for (i = 0; i < 7; i++) {
+            j = sp80[i];
+            k = sp20[j];
+            if (spF0[k] < 3) {
+                if (j == 14) {
+                    Hu3DModelPosSet(D_8010D3E8_awful_tower->model[20], sp70[j] * 150 - 150, D_8010D0D0_awful_tower[j], 0.0f);
+                    func_8001C258_main(D_8010D3E8_awful_tower->model[20], 4, 0);
+                    HmfModelData[D_8010D3E8_awful_tower->model[20]].unk01 |= ((s32 *)D_8010CB60_awful_tower)[side];
+                } else {
+                    Hu3DModelPosSet(D_8010D360_awful_tower[side][k]->model[spF0[k] + 1], sp70[j] * 150 - 150, D_8010D0D0_awful_tower[j], 0.0f);
+                    func_8001C258_main(D_8010D360_awful_tower[side][k]->model[spF0[k] + 1], 4, 0);
+                }
+                spF0[k]++;
+            }
+        }
+    }
+    if (D_8010CC18_awful_tower[side] > -1000.0f) {
+        f32 dx;
+        f32 dy;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CF88_awful_tower);
+        D_8010D1B0_awful_tower[side] -= 4.0f;
+        D_8010D190_awful_tower[side] += D_8010D1A0_awful_tower[side];
+        D_8010CC18_awful_tower[side] += D_8010D1B0_awful_tower[side];
+        D_8010D1C0_awful_tower[side] += D_8010D1D0_awful_tower[side];
+        Hu3DModelPosSet(D_8010D3E8_awful_tower->model[side + 16], D_8010D190_awful_tower[side], D_8010CC18_awful_tower[side], 0.0f);
+        Hu3DModelRotSet(D_8010D3E8_awful_tower->model[side + 16], 0.0f, 0.0f, D_8010D1C0_awful_tower[side]);
+        dx = D_8010D190_awful_tower[side] - obj->trans.x;
+        dy = (D_8010CC18_awful_tower[side] - obj->trans.y - 75.0f) / 2.0;
+        if (D_8010D1E0_awful_tower[side] != 0.0f && (D_8010D3E4_awful_tower == 2 || D_8010D3E4_awful_tower == 6) && dx * dx + dy * dy < 3600.0f) {
+            w = obj->data;
+            {
+                f32 a;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CF8C_awful_tower);
+                if (obj->trans.y > 3500.0f) {
+                    a = 90.0f;
+                } else {
+                    a = -90.0f;
+                }
+                w->unk3C = a;
+            }
+            func_800E5690_minigame(obj, 30);
+            if (w->unk38 == 1000.0f) {
+                w->unk40 = -D_800EB760_minigame;
+            } else {
+                w->unk40 = -D_800EB760_minigame;
+                w->unk38 = -D_800EB744_minigame * 0.6f;
+            }
+            func_800E4C88_minigame(obj, 6, (D_8010D190_awful_tower[side] + obj->trans.x) / 2.0, (D_8010CC18_awful_tower[side] + obj->trans.y + 75.0f) / 2.0, 0.0f, 0.0f, 180.0f);
+            func_8004ACE0_main(0x286, w->unk59);
+            func_800E19FC_minigame(w, 8);
+            omVibrate(w->unk59, 2, 2, 20);
+            D_8010D1E0_awful_tower[side] = 0.0f;
+        }
+    }
+    if (HmfModelData[obj->model[6]].unk40 >= 10.0f) {
+        HmfModelData[obj->model[6]].unk40 = 0.0f;
+        func_8001C258_main(obj->model[6], 4, 4);
+    }
+    if (entry->unk02[2] != -1 || (D_8010D3FC_awful_tower == side && D_8010D3E4_awful_tower == 3 && D_8010D3DC_awful_tower >= 50)) {
+        u8 spF8[4] = { 8, 9, 12, 14 };
+        u8 sp100[4] = { 18, 11, 6, 4 };
+        u32 diff;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CF90_awful_tower);
+        if (entry->unk02[2] != -1) {
+            diff = spF8[entry->unk02[2]];
+        } else {
+            diff = 16;
+        }
+        if (D_8010CBE8_awful_tower % 60 == 0) {
+            D_8010CC78_awful_tower[side] = (entry->unk02[2] != -1) ? (u32)rand8() % sp100[entry->unk02[2]] - sp100[entry->unk02[2]] / 2U : 0;
+        }
+        D_800CDA7C_main[entry->unk02[1]] = 0;
+        D_800D5558_main[entry->unk02[1]] = 0;
+        D_800D1244_main[entry->unk02[1]] = 0;
+        D_800CBB6E_main[entry->unk02[1]] = 0;
+        D_800D20A1_main[entry->unk02[1]] = 0;
+        D_800D056A_main[entry->unk02[1]] = 0;
+        D_800D1382_main[entry->unk02[1]] = 0;
+        if (D_8010CC40_awful_tower[side] != 0 && D_8010CBFC_awful_tower[side] != -1 && D_8010CBFC_awful_tower[side] != D_8010CC3C_awful_tower[side] - 1 && D_8010CBFC_awful_tower[side] != D_8010CC3C_awful_tower[side]) {
+            D_8010CC40_awful_tower[side] = 0;
+        }
+        if (D_8010D3E4_awful_tower == 2) {
+            if (D_8010CBE8_awful_tower % 60 == D_8010CC7C_awful_tower[D_8010CBFC_awful_tower[side]] + ((D_8010CBFC_awful_tower[side] % 2) ? 20 : 50) + D_8010CC78_awful_tower[side]) {
+                if ((D_8010CC40_awful_tower[side] == 0 || D_8010CBFC_awful_tower[side] == D_8010CC3C_awful_tower[side]) && D_8010CBFC_awful_tower[side] != -1) {
+                    u8 r;
+                    u8 c;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CF94_awful_tower);
+                    D_8010CCA4_awful_tower[side] = r = ((c = D_8010CCA4_awful_tower[side]) < 5) ? c + 1 : c;
+                }
+            }
+        }
+        if (D_8010D3E4_awful_tower == 2 && ((rand8() & 0xF) < diff || D_8010CCA4_awful_tower[side] >= 5)) {
+            if (D_8010CBE8_awful_tower % 60 == D_8010CC7C_awful_tower[D_8010CBFC_awful_tower[side]] + ((D_8010CBFC_awful_tower[side] % 2) ? 20 : 50) + D_8010CC78_awful_tower[side]) {
+                if ((D_8010CC40_awful_tower[side] == 0 || D_8010CBFC_awful_tower[side] == D_8010CC3C_awful_tower[side]) && D_8010CBFC_awful_tower[side] != -1) {
+                    D_8010CC40_awful_tower[side] = 1;
+                    D_8010CC3C_awful_tower[side] = D_8010CBFC_awful_tower[side] + 1;
+                    D_8010CCA4_awful_tower[side] = 0;
+                }
+            }
+        }
+        if (D_8010D3E4_awful_tower == 3 && (p = D_8010D3FC_awful_tower) == side && D_8010CBE8_awful_tower % 60 == 27 && D_8010D3DC_awful_tower >= 40) {
+            if ((D_8010CC40_awful_tower[p] == 0 || D_8010CBFC_awful_tower[p] == D_8010CC3C_awful_tower[p]) && D_8010CBFC_awful_tower[side] == 15) {
+                D_8010CC40_awful_tower[side] = 1;
+                D_8010CC3C_awful_tower[side] = D_8010CBFC_awful_tower[side] + 1;
+                D_8010CC44_awful_tower = 1;
+                D_8010CC48_awful_tower = obj->trans.x;
+            }
+        }
+        if (D_8010CC40_awful_tower[side] == D_8010CC8F_awful_tower[D_8010CC3C_awful_tower[side]] + 3) {
+            D_800CDA7C_main[entry->unk02[1]] |= 0x8000;
+            D_800D5558_main[entry->unk02[1]] = 0x8000;
+        } else if (D_8010CC40_awful_tower[side] > D_8010CC8F_awful_tower[D_8010CC3C_awful_tower[side]] + 3) {
+            D_800CDA7C_main[entry->unk02[1]] |= 0x8000;
+        }
+        if (D_8010CC40_awful_tower[side] != 0) {
+            f32 dx = (sp70[D_8010CC3C_awful_tower[side] - 1] * 150 - 150) * 1.125 - obj->trans.x;
+            s32 pad = entry->unk02[1];
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CFDC_awful_tower);
+            if (dx > 30.0f) {
+                D_800CBB6E_main[pad] = 60;
+            } else if (dx > 15.0f) {
+                D_800CBB6E_main[pad] = dx / 7.5 - 1.0;
+            } else if (dx < -30.0f) {
+                D_800CBB6E_main[pad] = -60;
+            } else if (dx < -15.0f) {
+                D_800CBB6E_main[pad] = dx / 7.5 + 1.0;
+            } else {
+                D_800CBB6E_main[pad] = 0;
+            }
+            D_800D056A_main[entry->unk02[1]] = D_800CBB6E_main[entry->unk02[1]] * 2;
+            D_8010CC40_awful_tower[side]++;
+            D_8010CC40_awful_tower[side] %= 60;
+            if (D_800CBB6E_main[entry->unk02[1]] == 0 && D_8010CBFC_awful_tower[side] == D_8010CC3C_awful_tower[side]) {
+                D_8010CC40_awful_tower[side] = 0;
+            }
+        }
+        if (D_8010CBFC_awful_tower[side] == 0 && obj->trans.x < -40.0f) {
+            D_8010CC40_awful_tower[side] = 0;
+            D_800CBB6E_main[entry->unk02[1]] = 60;
+            D_800D056A_main[entry->unk02[1]] = D_800CBB6E_main[entry->unk02[1]] * 2;
+        }
+        if (D_8010CBFC_awful_tower[side] == 0 && obj->trans.x > 20.0f) {
+            D_8010CC40_awful_tower[side] = 0;
+            D_800CBB6E_main[entry->unk02[1]] = -60;
+            D_800D056A_main[entry->unk02[1]] = D_800CBB6E_main[entry->unk02[1]] * 2;
+        }
+        if (D_8010D3E4_awful_tower == 3 && D_8010D3FC_awful_tower == side) {
+            saved = D_8010CB70_awful_tower.unk00;
+            D_8010CB70_awful_tower.unk00 = 2;
+            work->unk4C = 0.5f;
+            work->unkB4 = 1.5f;
+        }
+    }
+    if (D_8010D3FC_awful_tower == side && ((D_8010D3E4_awful_tower >= 4 && obj->trans.y >= 4550.0f) || (D_8010D3E4_awful_tower == 3 && D_8010D3DC_awful_tower >= 30))) {
+        omSetTra(D_8010D360_awful_tower[D_8010D3FC_awful_tower][2], 0.0f, 4500.0f, 0.0f);
+        spA8[2] = 15;
+        spB0[2] = 4500.0f;
+    }
+    if (D_8010CBFC_awful_tower[side] == 15 && (D_8010D3E4_awful_tower != 3 || D_8010D3DC_awful_tower < 30)) {
+        D_800CBB6E_main[entry->unk02[1]] = 0;
+        D_800D056A_main[entry->unk02[1]] = 0;
+        D_800CDA7C_main[entry->unk02[1]] &= 0x7FFF;
+        D_800D5558_main[entry->unk02[1]] &= 0x7FFF;
+        D_800D1244_main[entry->unk02[1]] &= 0x7FFF;
+    }
+    if (D_8010CC74_awful_tower[side] != 0) {
+        if (D_8010CC74_awful_tower[side] == ((D_800CBB6E_main[entry->unk02[1]] < 0) ? -1 : (D_800CBB6E_main[entry->unk02[1]] > 0) ? 1
+                                                                                                                                  : 0)) {
+            D_8010CC74_awful_tower[side] = 0;
+            D_800CBB6E_main[entry->unk02[1]] = 0;
+            D_800D056A_main[entry->unk02[1]] = 0;
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        AwfulTowerCoinWork *cw = D_8010D390_awful_tower[i]->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", func_80108E8C_awful_tower);
+        spC0[i] = AWT_ABS(D_8010D390_awful_tower[i]->trans.y - (obj->trans.y + 160.0)) < 200.0;
+        cw->unk54 = D_8010D330_awful_tower[side][i] != 0 && spC0[i] != 0;
+        cw->unk48 = (work->unk38 != 1000.0f) ? 59.0f : 40.0f;
+        if (i == 0 && obj->trans.x > 55.0f && obj->trans.y > 1275.0f && obj->trans.y < 1425.0f && work->unk38 >= 1.0f && work->unk38 < 1000.0f) {
+            cw->unk48 = 90.0f;
+        }
+        if (i == 2 && obj->trans.x > 55.0f && obj->trans.y > 2300.0f && obj->trans.y < 2450.0f && work->unk38 >= 1.0f && work->unk38 < 1000.0f) {
+            cw->unk48 = 90.0f;
+        }
+        if (i == 3 && obj->trans.x < -55.0f && obj->trans.y > 3300.0f && obj->trans.y < 3500.0f && work->unk38 >= 1.0f && work->unk38 < 1000.0f) {
+            cw->unk48 = 90.0f;
+        }
+    }
+    if (D_8010CC28_awful_tower[side] != 0) {
+        D_800CDA7C_main[entry->unk02[1]] &= 0x7FFF;
+    }
+    if (D_8010D3FC_awful_tower >= 4 || (D_8010D3E4_awful_tower != 7 && (D_8010D3E4_awful_tower != 4 || D_8010D3DC_awful_tower < 30))) {
+        func_800DDD94_minigame(obj);
+    }
+    if (D_8010D3E4_awful_tower == 3 && D_8010CC44_awful_tower >= 12) {
+        HuAudFXStop(work->unkC5);
+    }
+    if (D_8010D3E4_awful_tower == 3 && side == D_8010D3FC_awful_tower && D_8010CC44_awful_tower != 0) {
+        f32 sp108[18] = { 1.0f, 1.0f, 1.0f, 0.909788f, 0.819576f, 0.729364f, 0.639153f, 0.548941f, 0.458729f, 0.368517f, 0.278305f, 0.188094f, 0.097882f, 0.00767f, 0.005113f, 0.002557f, 0.0f, 0.0f };
+
+        obj->trans.x = D_8010CC48_awful_tower * sp108[D_8010CC44_awful_tower - 1];
+        D_8010CC44_awful_tower = (D_8010CC44_awful_tower != 18) ? D_8010CC44_awful_tower + 1 : 0;
+    }
+    if (saved != 0xFF) {
+        D_8010CB70_awful_tower.unk00 = saved;
+    }
+    func_8001C258_main(obj->model[1], 4, 4);
+    for (i = 0; i < 3; i++) {
+        if (work->unk38 != 1000.0f && AWT_ABS(obj->trans.x - D_8010D360_awful_tower[side][i]->trans.x) < 110.0f && AWT_ABS(obj->trans.y + 75.0f - D_8010D360_awful_tower[side][i]->trans.y) < 125.0f) {
+            s32 dir = (work->unk3C >= 0.0f && work->unk3C < 180.0f);
+            s32 rel = (D_8010D360_awful_tower[side][i]->trans.x < obj->trans.x);
+
+            if (dir == rel) {
+                D_8010CC74_awful_tower[side] = dir * 2 - 1;
+            }
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        omObjData *coin = D_8010D390_awful_tower[i];
+        AwfulTowerCoinWork *cw = coin->data;
+
+        if (D_8010D330_awful_tower[side][i] != 0 && spC0[i] != 0 && cw->unk54 == 0) {
+            s16 *mdl = ((AwtPool *)D_800D6A00_main[D_8010D2CC_awful_tower[side]])->unk4;
+
+            func_8000D550_main(D_8010D2CC_awful_tower[side], coin->trans.x, coin->trans.y, coin->trans.z);
+            func_8001C8A8_main(mdl[1], D_8010CB62_awful_tower[side][0]);
+            D_8010D330_awful_tower[side][i] = 0;
+        } else if (D_8010D330_awful_tower[side][i] != 0 && AWT_ABS(D_8010D390_awful_tower[i]->trans.y - D_8010D320_awful_tower[side]) > 900.0f) {
+            D_8010D330_awful_tower[side][i] = 2;
+        } else if (D_8010D330_awful_tower[side][i] == 2) {
+            D_8010D330_awful_tower[side][i] = 1;
+        }
+        if (side == 3) {
+            s32 mask = ((D_8010D330_awful_tower[0][i] == 1) ? *(s32 *)D_8010CB60_awful_tower : 0) |
+                       ((D_8010D330_awful_tower[1][i] == 1) ? D_8010CB64_awful_tower : 0) |
+                       ((D_8010D330_awful_tower[2][i] == 1) ? D_8010CB68_awful_tower : 0) |
+                       ((D_8010D330_awful_tower[3][i] == 1) ? D_8010CB6C_awful_tower : 0);
+            func_8001C258_main(D_8010D390_awful_tower[i]->model[0], 4, 0);
+            func_8001C8A8_main(D_8010D390_awful_tower[i]->model[0], mask);
+        }
+    }
+    if (D_8010CC00_awful_tower[side] > 0 && (u16)func_800E4A80_minigame(obj) == 14) {
+        obj->trans.y = D_8010D0D0_awful_tower[D_8010CC00_awful_tower[side] - 1] + 50.0f;
+    }
+    w2 = obj->data;
+    if (w2->unk38 != 1000.0f && w2->unk56 != -1 && w2->unk56 != 0 && D_8010CC08_awful_tower[side] == -1) {
+        func_8004AC98_main((s8)(u8)entry->chr + 0xCB, w2->unk59);
+    }
+    D_8010CC08_awful_tower[side] = (w2->unk56 != 0) ? w2->unk56 - 1 : -1;
+    D_8010CC04_awful_tower[side] = (w2->unk56 != -1 && w2->unk56 != 0) ? spA8[(w2->unk56 - 1) % 3] : 0;
+    if (w2->unk56 >= 0 && w2->unk53 >= 0 && D_8010CC04_awful_tower[side] == spA8[(w2->unk53 - 1) % 3] && D_8010CC04_awful_tower[side] < 15) {
+        D_8010CC04_awful_tower[side]++;
+        D_8010CC70_awful_tower[side] = 1;
+    } else {
+        D_8010CC70_awful_tower[side] = 0;
+    }
+    if (w2->unk38 == 1000.0f) {
+        D_8010CC28_awful_tower[side] = 0;
+    }
+    w2->unk56 = -1;
+    D_8010CBFC_awful_tower[side] = -1;
+    if (w2->unk53 >= 0) {
+        D_8010CBFC_awful_tower[side] = (w2->unk53 != 0) ? spA8[(w2->unk53 - 1) % 3] + 1 : 0;
+        if (D_8010CBFC_awful_tower[side] == 16) {
+            u8 r;
+            u8 c;
+
+            D_8010D3FE_awful_tower = r = ((c = D_8010D3FE_awful_tower) < 255) ? c + 1 : c;
+        }
+        i = (w2->unk53 != 0) ? spA8[(w2->unk53 - 1) % 3] : 0;
+        if (D_8010D3E4_awful_tower == 2 && (D_8010CC0C_awful_tower[side] == 0 || D_8010CC0C_awful_tower[side] == 3) && i % 5 == 2) {
+            if (D_8010CC0C_awful_tower[side] == 0) {
+                D_8010D150_awful_tower[side] = 0.0f;
+                D_8010D170_awful_tower[side] = 0.0f;
+                D_8010D180_awful_tower[side] = -20.0f;
+                D_8010D160_awful_tower[side] = D_8010D320_awful_tower[side] + 900.0f;
+                func_8001C258_main(D_8010D3E8_awful_tower->model[side + 8], 4, 0);
+            }
+            D_8010CC0C_awful_tower[side] = 1;
+            D_8010CC10_awful_tower[side] = i / 5;
+            Hu3DModelScaleSet(D_8010D3E8_awful_tower->model[side + 8], (D_8010CC10_awful_tower[side] != 3) ? -6.0525f : 6.0525f, 6.0525f, 6.0525f);
+            Hu3DModelScaleSet(D_8010D3E8_awful_tower->model[side + 12], (D_8010CC10_awful_tower[side] != 3) ? -6.0525f : 6.0525f, 6.0525f, 6.0525f);
+        }
+        if (D_8010CC0C_awful_tower[side] == 2 && (i % 5 == 0 || i % 5 == 4)) {
+            D_8010CC0C_awful_tower[side] = 3;
+        }
+    }
+    if (obj->trans.x <= -50.0f && obj->trans.y < 15.0f) {
+        obj->trans.x = -40.0f;
+    }
+    if (w2->unk38 != 1000.0) {
+        w2->unk4C = (w2->unk38 < -0.05) ? 0.5f : 1.0f;
+        w2->unkB4 = (w2->unk38 < -0.05) ? 1.5f : 1.0f;
+        D_8010CBEC_awful_tower[side] = obj->trans.x;
+    } else {
+        w2->unk4C = 1.0f;
+        w2->unkB4 = 1.0f;
+        D_8010CBEC_awful_tower[side] = 32000.0f;
+    }
+    if (D_8010CC0C_awful_tower[side] != 0) {
+        f32 ty = 0.0f;
+        f32 tx = 0.0f;
+        f32 sp150[3] = { 1550.0f, 2650.0f, 3850.0f };
+        f32 wav;
+        f32 vx;
+        f32 vy;
+
+        switch (D_8010CC0C_awful_tower[side]) {
+            case 1:
+                tx = (D_8010CC10_awful_tower[side] != 3) ? 100.0f : -100.0f;
+                ty = sp150[D_8010CC10_awful_tower[side]];
+                if (D_8010D3E4_awful_tower != 2) {
+                    D_8010CC0C_awful_tower[side] = 3;
+                } else if (D_8010D160_awful_tower[side] <= ty + 100.0f) {
+                    D_8010CC0C_awful_tower[side] = 2;
+                } else {
+                    break;
+                }
+            case 2:
+                tx = (D_8010CC10_awful_tower[side] != 3) ? 100.0f : -100.0f;
+                ty = sp150[D_8010CC10_awful_tower[side]];
+                i = ((D_8010CC10_awful_tower[side] == 0) ? 33 : (D_8010CC10_awful_tower[side] == 1) ? 10
+                                                                                                    : 41) -
+                    D_8010CC4C_awful_tower[side];
+                {
+                    s32 t = (i < 0) ? i + 60 : i;
+
+                    if (D_8010CBE8_awful_tower % 60 == t && D_8010CC14_awful_tower[side] == 0) {
+                        D_8010CC14_awful_tower[side] = 1;
+                        {
+                            u8 r;
+                            u8 c;
+                            D_8010CC4C_awful_tower[side] = r = ((c = D_8010CC4C_awful_tower[side]) < 30) ? c + 5 : c;
+                        }
+                        func_80014850_main(D_8010D348_awful_tower[side][1]);
+                        func_8001C258_main(D_8010D3E8_awful_tower->model[side + 8], 4, 4);
+                    }
+                }
+                if (D_8010D3E4_awful_tower != 2) {
+                    D_8010CC0C_awful_tower[side] = 3;
+                }
+            case 3:
+                if (D_8010D320_awful_tower[side] + 900.0f <= D_8010D160_awful_tower[side] || D_8010D150_awful_tower[side] >= 700.0f || D_8010D150_awful_tower[side] <= -700.0f) {
+                    D_8010CC14_awful_tower[side] = 0;
+                    D_8010CC0C_awful_tower[side] = 0;
+                    D_8010CC4C_awful_tower[side] = 0;
+                    func_8001C258_main(D_8010D3E8_awful_tower->model[side + 8], 4, 4);
+                    func_8001C258_main(D_8010D3E8_awful_tower->model[side + 12], 4, 4);
+                } else if (D_8010CC0C_awful_tower[side] == 3) {
+                    tx = (D_8010CC10_awful_tower[side] == 2) ? -1000.0f : 1000.0f;
+                    ty = D_8010D320_awful_tower[side] + 1200.0f;
+                }
+                break;
+        }
+        if (D_8010CC0C_awful_tower != 0) {
+            wav = D_8010D1F0_awful_tower[D_8010CBE8_awful_tower % 55];
+            vx = (tx - D_8010D150_awful_tower[side]) / 8.0f;
+            vx = (vx < -22.0f) ? -22.0f : (vx > 22.0f) ? 22.0f
+                                                       : vx;
+            vy = (ty - D_8010D160_awful_tower[side]) / 12.0f;
+            vy = (vy < -27.0f) ? -27.0f : (vy > 27.0f) ? 27.0f
+                                                       : vy;
+            D_8010D170_awful_tower[side] = (vx < D_8010D170_awful_tower[side])
+                                               ? ((D_8010D170_awful_tower[side] - 2.5 < vx) ? vx : D_8010D170_awful_tower[side] - 2.5)
+                                               : ((D_8010D170_awful_tower[side] + 2.5 > vx) ? vx : D_8010D170_awful_tower[side] + 2.5);
+            D_8010D180_awful_tower[side] = (vy < D_8010D180_awful_tower[side])
+                                               ? ((D_8010D180_awful_tower[side] - 2.5 < vy) ? vy : D_8010D180_awful_tower[side] - 2.5)
+                                               : ((D_8010D180_awful_tower[side] + 2.5 > vy) ? vy : D_8010D180_awful_tower[side] + 2.5);
+            D_8010D150_awful_tower[side] += D_8010D170_awful_tower[side];
+            D_8010D160_awful_tower[side] += D_8010D180_awful_tower[side];
+            if (wav == -1.0f) {
+                wav = D_8010D1F0_awful_tower[D_8010CBE8_awful_tower % 55] = cosdf(D_8010CBE8_awful_tower % 55 / 55.0 * 360.0);
+            }
+            Hu3DModelPosSet(D_8010D3E8_awful_tower->model[side + 8], D_8010D150_awful_tower[side], D_8010D160_awful_tower[side] + wav * 15.0f, 0.0f);
+            Hu3DModelPosSet(D_8010D3E8_awful_tower->model[side + 12], D_8010D150_awful_tower[side], D_8010D160_awful_tower[side] + wav * 15.0f, 0.0f);
+            if (D_8010CC14_awful_tower[side] != 0) {
+                if (D_8010CC14_awful_tower[side] == 12) {
+                    D_8010CC14_awful_tower[side] = 0;
+                    func_80014850_main(D_8010D348_awful_tower[side][0]);
+                    func_8001C258_main(D_8010D3E8_awful_tower->model[side + 12], 4, 4);
+                } else {
+                    D_8010CC14_awful_tower[side]++;
+                    if (D_8010CC14_awful_tower[side] == 8 && D_8010CC18_awful_tower[side] <= -1000.0f) {
+                        D_8010D1E0_awful_tower[side] = 1.0f;
+                        D_8010D190_awful_tower[side] = D_8010D150_awful_tower[side];
+                        D_8010CC18_awful_tower[side] = D_8010D160_awful_tower[side];
+                        D_8010D1A0_awful_tower[side] = D_8010CCA8_awful_tower[D_8010CC10_awful_tower[side]];
+                        D_8010D1B0_awful_tower[side] = D_8010CCB4_awful_tower[D_8010CC10_awful_tower[side]];
+                        D_8010D1C0_awful_tower[side] = 0.0f;
+                        D_8010D1D0_awful_tower[side] = (D_8010CC10_awful_tower[side] != 3) ? 23.0f : -23.0f;
+                        func_8001C258_main(D_8010D3E8_awful_tower->model[side + 16], 4, 0);
+                        Hu3DModelPosSet(D_8010D3E8_awful_tower->model[side + 16], D_8010D190_awful_tower[side], D_8010CC18_awful_tower[side], 0.0f);
+                        Hu3DModelRotSet(D_8010D3E8_awful_tower->model[side + 16], 0.0f, 0.0f, D_8010D1C0_awful_tower[side]);
+                    }
+                }
+            }
+        }
+    }
+    if (D_8010CC04_awful_tower[side] != 0) {
+        if (obj->trans.x < 5.0f && obj->trans.x > 0.0f && obj->trans.x - D_8010CC60_awful_tower[side] < -20.0f && D_8010CC60_awful_tower[side] - D_8010CC50_awful_tower[side] > 10.0f) {
+            obj->trans.x = D_8010CC60_awful_tower[side];
+        }
+        if (obj->trans.x > -5.0f && obj->trans.x < 0.0f && obj->trans.x - D_8010CC60_awful_tower[side] > 20.0f && D_8010CC60_awful_tower[side] - D_8010CC50_awful_tower[side] < -10.0f) {
+            obj->trans.x = D_8010CC60_awful_tower[side];
+        }
+    }
+    D_8010CC50_awful_tower[side] = D_8010CC60_awful_tower[side];
+    D_8010CC60_awful_tower[side] = obj->trans.x;
+    obj->trans.x = (obj->trans.x < -175.0f) ? -175.0f : (obj->trans.x > 175.0f) ? 175.0f
+                                                                                : obj->trans.x;
+    if (obj->trans.y > D_8010D320_awful_tower[side]) {
+        D_8010D320_awful_tower[side] = obj->trans.y;
+    }
+    if (obj->trans.y < D_8010D320_awful_tower[side] - 300.0f) {
+        D_8010D320_awful_tower[side] = obj->trans.y + 300.0f;
+    }
+    if (D_8010D320_awful_tower[side] < 650.0f) {
+        D_8010D320_awful_tower[side] = 650.0f;
+    }
+    obj->trans.z = 0.0f;
+    if (D_8010D3E4_awful_tower == 0 && D_8010D3DC_awful_tower <= 90) {
+        if (D_8010D3DC_awful_tower <= 75) {
+            D_8010D320_awful_tower[side] = (1.0f - D_8010D3DC_awful_tower / 75.0f) * 3625.0f + 1025.0f;
+        }
+        if (D_8010D3DC_awful_tower > 75) {
+            f32 q = 1.0f - (D_8010D3DC_awful_tower - 75) / 15.0f;
+
+            D_8010D320_awful_tower[side] = q * 375.0f * q + 650.0f;
+        }
+    }
+    if (D_8010CC18_awful_tower[side] > -1000.0f && (D_8010CC18_awful_tower[side] < D_8010D320_awful_tower[side] - 850.0f || D_8010D320_awful_tower[side] + 850.0f < D_8010CC18_awful_tower[side])) {
+        D_8010CC18_awful_tower[side] = -1000.0f;
+        func_8001C258_main(D_8010D3E8_awful_tower->model[side + 16], 4, 4);
+    }
+    D_800D54FC_main[side][0] = D_8010D320_awful_tower[side];
+    D_800CDA7C_main[entry->unk02[1]] = btn;
+    D_800D5558_main[entry->unk02[1]] = btn2;
+    D_800D1244_main[entry->unk02[1]] = btn3;
+    D_800CBB6E_main[entry->unk02[1]] = stx;
+    D_800D20A1_main[entry->unk02[1]] = sty;
+    D_800D056A_main[entry->unk02[1]] = stx2;
+    D_800D1382_main[entry->unk02[1]] = sty2;
+    if (side == 3) {
+        D_8010CBE8_awful_tower++;
+        for (i = 0; i < 15; i++) {
+            D_8010D110_awful_tower[i] = -D_8010D0D0_awful_tower[i];
+        }
+        if (D_8010D3FC_awful_tower == 5) {
+            s32 best = -1;
+            s32 who = -1;
+
+            for (i = 0; i < 4; i++) {
+                if (D_8010CBFC_awful_tower[i] == 15 && D_8010CC2C_awful_tower[i] <= D_8010D3A8_awful_tower[i]->trans.x) {
+                    j = rand8() & 0xFF;
+                    if (best < j) {
+                        who = i;
+                        best = j;
+                    }
+                }
+            }
+            if (who >= 0) {
+                D_8010D3FC_awful_tower = who;
+                if (D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->trans.x < 105.0) {
+                    D_8010D3A8_awful_tower[D_8010D3FC_awful_tower]->trans.x = 105.0f;
+                }
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            if (D_8010CBFC_awful_tower[i] == 15) {
+                D_8010CC2C_awful_tower[i] = D_8010D3A8_awful_tower[i]->trans.x;
+            } else {
+                D_8010CC2C_awful_tower[i] = 1000.0f;
+            }
+        }
+    }
+}
 
 void func_8010CB1C_awful_tower(s16 model, s16 value) {
     HmfModel *m = &HmfModelData[model];
