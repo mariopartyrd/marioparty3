@@ -239,14 +239,57 @@ void func_80106040_locked_out(void) {
     D_8010A674_locked_out = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106134_locked_out);
-
 typedef struct LockedOutWork {
     /* 0x00 */ char unk00[3];
     /* 0x03 */ u8 unk03;
     /* 0x04 */ u8 unk04;
     /* 0x05 */ char unk05[0xAF];
 } LockedOutWork; // sizeof 0xB4
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
+void func_801064E0_locked_out(omObjData *obj);
+
+void func_80106134_locked_out(omObjData *obj) {
+    LockedOutWork *work = HuMemAllocTag(sizeof(LockedOutWork), 0x7918);
+    s32 i;
+    s32 attr;
+
+    obj->data = work;
+    memset(work, 0, sizeof(LockedOutWork));
+    work->unk03 = 1;
+    work->unk04 = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.5f);
+    func_800E1310_minigame(obj, 10.0f);
+    func_800E139C_minigame(obj, 0, -600.0f, -615.0f, 600.0f, 615.0f);
+    attr = 0x2D9;
+    obj->model[0] = func_8000B108_main(0x3B0000, attr);
+    obj->model[1] = func_8000B108_main(0x3B0003, attr);
+    obj->model[6] = func_8000B108_main(0x3B0010, 0x2DD);
+    obj->model[7] = func_8000B108_main(0x3B0011, 0x2DD);
+    for (i = 0; i < 3; i++) {
+        D_8010A638_locked_out[i].pos.x = D_8010A110_locked_out[i * 3].x;
+        D_8010A638_locked_out[i].pos.y = D_8010A110_locked_out[i * 3].y;
+        D_8010A638_locked_out[i].pos.z = D_8010A110_locked_out[i * 3].z;
+        D_8010A638_locked_out[i].active = 0;
+        D_8010A638_locked_out[i].unk10 = 1;
+        D_8010A638_locked_out[i].unk0D = obj->model[i + 2] = func_8000B108_main((D_8010A67A_locked_out + 4) | 0x3B0000, attr);
+        Hu3DModelPosSet(obj->model[i + 2], D_8010A638_locked_out[i].pos.x, D_8010A638_locked_out[i].pos.y, D_8010A638_locked_out[i].pos.z);
+        func_8001C92C_main(obj->model[i + 2], 0.0f);
+        D_8010A638_locked_out[i].unk0F = func_8000B0A0_main(7, 0x2DD);
+        func_8001C92C_main(D_8010A638_locked_out[i].unk0F, 0.0f);
+        Hu3DModelRotSet(D_8010A638_locked_out[i].unk0F, 90.0f, 0.0f, 0.0f);
+        D_8010A638_locked_out[i].model = Hu3DModelLink(obj->model[6]);
+        func_8001C258_main(D_8010A638_locked_out[i].model, 4, 4);
+        func_8001C92C_main(D_8010A638_locked_out[i].model, 0.0f);
+    }
+    obj->model[5] = func_8000B108_main(0x3B000A, 0x2B9);
+    obj->func = func_801064E0_locked_out;
+}
+
+/* LockedOutWork is defined above func_80106134_locked_out */
 void func_800E131C_minigame(omObjData *, f32);
 void func_800E1304_minigame(omObjData *, f32);
 void func_800E1310_minigame(omObjData *, f32);
