@@ -39,9 +39,9 @@ typedef struct LockedOutPlayer {
     /* 0x28 */ u8 unk28;
     /* 0x29 */ u8 unk29;
     /* 0x2A */ char unk2A[2];
-    /* 0x2C */ s16 unk2C;
-    /* 0x2E */ s16 unk2E;
-    /* 0x30 */ s16 unk30;
+    /* 0x2C */ u16 unk2C;
+    /* 0x2E */ u16 unk2E;
+    /* 0x30 */ u16 unk30;
     /* 0x32 */ s16 unk32;
     /* 0x34 */ char unk34[8];
     /* 0x3C */ s16 unk3C;
@@ -70,7 +70,7 @@ void func_800DDD94_minigame(omObjData *);
 void func_800E5138_minigame(omObjData *);
 void func_8001EED8_main(s16, s16, s32);
 void func_80088910_main(f32 *, f32, f32, f32);
-void func_80108A90_locked_out(omObjData *);
+u16 func_80108A90_locked_out(omObjData *);
 void func_80109858_locked_out(omObjData *, u8, u8);
 
 extern u32 D_8010A1E8_locked_out;
@@ -1097,7 +1097,121 @@ void func_801089F8_locked_out(omObjData *obj, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80108A90_locked_out);
+void func_801090FC_locked_out(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, s32 *arg2);
+typedef struct LockedOutBallWork2 {
+    /* 0x00 */ u8 state;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ u8 unk02;
+    /* 0x03 */ u8 timer;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 velX;
+    /* 0x0C */ f32 velY;
+    /* 0x10 */ f32 velZ;
+    /* 0x14 */ omObjData *holder;
+} LockedOutBallWork2;
+
+#define LO_RAND(n) ((s32)((f32)(s32)func_80109D70_locked_out() * 1.52587890625e-05 * (n)))
+
+u16 func_80108A90_locked_out(omObjData *obj) {
+    func_800E1BA8_minigame_ObjData *data;
+    LockedOutPlayer *p;
+    f32 unused[4][4];
+    omObjData *holder;
+    LockedOutBlock *blk;
+    LockedOutBallWork2 *ball;
+    omObjData *target;
+    f32 angle;
+    s16 pad;
+    u8 idx;
+    s32 i;
+    u16 buttons;
+
+    func_801090FC_locked_out(obj, &data, (s32 *)&p);
+    pad = data->unk57;
+    func_800E4A90_minigame(obj);
+    switch (p->unk28) {
+        case 0:
+            if (p->unk25 != 0) {
+                D_800D5558_main[pad] |= 0x8000;
+            }
+            p->unk2C = 0;
+            p->unk2E = 0;
+            idx = LO_RAND(D_8010A676_locked_out);
+            target = D_8010A610_locked_out[idx];
+            ball = target->data;
+            if (ball->unk02 != D_8010A67A_locked_out) {
+                if (LO_RAND(100.0) < p->unk22 * 5 + 5) {
+                    break;
+                }
+                p->unk2E = 1;
+            }
+            p->unk2C = idx;
+            p->unk28++;
+            break;
+        case 1:
+            target = D_8010A610_locked_out[p->unk2C];
+            ball = target->data;
+            if (p->unk25 != 0) {
+                p->unk28 = 2;
+                break;
+            }
+            if (ball->state == 1) {
+                holder = ball->holder;
+                angle = func_80109DBC_locked_out(holder->trans.x - obj->trans.x, holder->trans.z - obj->trans.z);
+                if (func_80109E34_locked_out(&obj->trans, &holder->trans) < data->unk48 * 2.2 + data->unk64) {
+                    D_800D5558_main[pad] |= 0x4000;
+                }
+                for (i = 0; i < D_8010A678_locked_out; i++) {
+                    ball = D_8010A610_locked_out[i]->data;
+                    if (ball->unk02 == D_8010A67A_locked_out && ball->state == 0) {
+                        break;
+                    }
+                }
+                if (i < D_8010A678_locked_out && LO_RAND(100.0) < p->unk22 * 5 + 5) {
+                    p->unk28 = 0;
+                }
+            } else if (ball->state == 4) {
+                p->unk28 = 0;
+                break;
+            } else {
+                angle = func_80109DBC_locked_out(target->trans.x - obj->trans.x, target->trans.z - obj->trans.z);
+                if (func_80109E34_locked_out(&obj->trans, &target->trans) <= data->unk48 + ball->unk4 + 2.0 && fabs(angle - data->unk3C) < 40.0) {
+                    D_800D5558_main[pad] |= 0x8000;
+                }
+            }
+            goto stick;
+        case 2:
+            if (p->unk25 != p->unk2C + 1) {
+                D_800D5558_main[pad] |= 0x8000;
+                p->unk28 = 1;
+                break;
+            }
+            p->unk30 = LO_RAND((s16)(D_8010A676_locked_out / 3));
+            if (D_8010A638_locked_out[p->unk30].unk10 == 0) {
+                break;
+            }
+            p->unk28++;
+        case 3:
+            if (p->unk25 == 0) {
+                p->unk28 = 1;
+            }
+            blk = &D_8010A638_locked_out[p->unk30];
+            if (blk->unk10 == 0) {
+                p->unk28 = 2;
+            }
+            angle = func_80109DBC_locked_out(blk->pos.x - obj->trans.x, blk->pos.z - obj->trans.z);
+        stick:
+            D_800CBB6E_main[pad] = (p->unk22 * 6.0 + 46.0) * sindf(angle);
+            D_800D20A1_main[pad] = (p->unk22 * 6.0 + 46.0) * -cosdf(angle);
+            break;
+        case 4:
+            break;
+    }
+    if (p->unk2E != 0 && LO_RAND(100.0) < p->unk22 * 5 + 5) {
+        p->unk28 = 0;
+    }
+    return buttons;
+}
 
 void func_801090FC_locked_out(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, s32 *arg2) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
