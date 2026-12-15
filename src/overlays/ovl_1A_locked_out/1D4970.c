@@ -1168,7 +1168,83 @@ void func_80109264_locked_out(omObjData *obj) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", D_8010A468_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109444_locked_out);
+typedef struct LockedOutBallWork {
+    /* 0x00 */ u8 state;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ char unk02;
+    /* 0x03 */ u8 timer;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 velX;
+    /* 0x0C */ f32 velY;
+    /* 0x10 */ f32 velZ;
+} LockedOutBallWork;
+
+void func_80109444_locked_out(omObjData *obj) {
+    LockedOutBallWork *work = obj->data;
+    Vec pos;
+    f32 angle;
+
+    func_8001C258_main(obj->model[1], 4, 0);
+    switch (work->state) {
+        case 0:
+            work->unk1 = 1;
+            break;
+        case 2:
+            work->unk1 = 0;
+            work->timer--;
+            if (work->timer == 0) {
+                work->state = 3;
+            }
+        case 3:
+            work->unk1 = 1;
+            work->velY += -2.0f;
+            obj->trans.x += work->velX;
+            obj->trans.y += work->velY;
+            obj->trans.z += work->velZ;
+            if (obj->trans.y < 50.0) {
+                work->state = 0;
+                obj->trans.y = 50.0f;
+                work->velY = 6.0f;
+            }
+            break;
+        case 1:
+        case 4:
+            func_8001C258_main(obj->model[1], 4, 4);
+            work->unk1 = 0;
+            break;
+    }
+    pos.x = -610.5f;
+    pos.y = 0.0f;
+    pos.z = -607.0f;
+    if (func_80109E34_locked_out(&pos, &obj->trans) <= work->unk4 + 90.0) {
+        angle = func_80109DBC_locked_out(pos.x - obj->trans.x, pos.z - obj->trans.z);
+        obj->trans.x = pos.x - (work->unk4 + 90.0) * sindf(angle);
+        obj->trans.z = pos.z - (work->unk4 + 90.0) * cosdf(angle);
+    }
+    pos.x = 610.5f;
+    pos.y = 0.0f;
+    pos.z = -607.0f;
+    if (func_80109E34_locked_out(&pos, &obj->trans) <= work->unk4 + 80.0) {
+        angle = func_80109DBC_locked_out(pos.x - obj->trans.x, pos.z - obj->trans.z);
+        obj->trans.x = pos.x - (work->unk4 + 90.0) * sindf(angle);
+        obj->trans.z = pos.z - (work->unk4 + 90.0) * cosdf(angle);
+    }
+    if (obj->trans.x < -600.0) {
+        obj->trans.x = -600.0f;
+    }
+    if (obj->trans.x > 600.0) {
+        obj->trans.x = 600.0f;
+    }
+    if (obj->trans.z < -575.0) {
+        obj->trans.z = -575.0f;
+    }
+    if (obj->trans.z > 575.0) {
+        obj->trans.z = 575.0f;
+    }
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 1.0f, obj->trans.z);
+    func_80109858_locked_out(obj, 0, 0);
+    func_80106FBC_locked_out(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109858_locked_out);
 
