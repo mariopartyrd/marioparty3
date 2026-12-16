@@ -4,9 +4,9 @@ void func_80106100_hand_line_sinker(omObjData *, s32);
 
 extern s16 D_8010C0EC_hand_line_sinker;
 extern s16 D_8010C0F0_hand_line_sinker;
-extern s32 D_8010C0F4_hand_line_sinker;
-extern s32 D_8010C0F8_hand_line_sinker;
-extern s16 D_8010C10C_hand_line_sinker;
+extern omObjData *D_8010C0F4_hand_line_sinker;
+extern omObjData *D_8010C0F8_hand_line_sinker;
+extern u16 D_8010C10C_hand_line_sinker;
 void func_80105D28_hand_line_sinker(omObjData *);
 
 extern omObjData **D_8010C100_hand_line_sinker;
@@ -52,7 +52,71 @@ void func_80105CF0_hand_line_sinker(omObjData *obj) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", D_8010BFB0_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80105D28_hand_line_sinker);
+typedef struct HlsRodWork {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ s32 unk1C;
+} HlsRodWork;
+extern u16 D_8010BF60_hand_line_sinker;
+extern s16 D_8010C0EE_hand_line_sinker;
+extern omObjData *D_8010C0FC_hand_line_sinker;
+u8 func_800E6F40_minigame(void);
+void func_800E6F0C_minigame(s32);
+void func_801093A4_hand_line_sinker(omObjData *);
+void func_80109584_hand_line_sinker(omObjData *);
+void func_80109B9C_hand_line_sinker(omObjData *);
+void func_8010BA64_hand_line_sinker(void);
+void func_8010BE6C_hand_line_sinker(s32);
+
+void func_80105D28_hand_line_sinker(omObjData *obj) {
+    HlsRodWork *work;
+
+    if (D_8010BF60_hand_line_sinker == 0) {
+        switch (func_800E6F40_minigame()) {
+            case 0:
+                if (D_8010C0F4_hand_line_sinker == NULL) {
+                    D_8010C0EE_hand_line_sinker = 0;
+                    D_8010C0F4_hand_line_sinker = omAddObj(4, 0, 0, -1, func_801093A4_hand_line_sinker);
+                    HuAudSeqPlay(0);
+                }
+                break;
+            case 1:
+                break;
+            case 2:
+                if (D_8010C10C_hand_line_sinker == 3) {
+                    func_800E6F0C_minigame(3);
+                }
+                break;
+            case 3:
+                if (D_8010C0F8_hand_line_sinker == NULL) {
+                    if (D_8010C10C_hand_line_sinker == 3) {
+                        D_8010C0F8_hand_line_sinker = omAddObj(4, 0, 0, -1, func_80109584_hand_line_sinker);
+                        D_8010C0F8_hand_line_sinker->work[1] = 0;
+                    } else {
+                        D_8010C0F8_hand_line_sinker = omAddObj(4, 0, 0, -1, func_80109B9C_hand_line_sinker);
+                        D_8010C0F8_hand_line_sinker->work[1] = 0;
+                    }
+                    D_8010C0F8_hand_line_sinker->work[0] = 0;
+                } else if (D_8010C0F8_hand_line_sinker->work[0] == 1) {
+                    omDelObj(D_8010C0F8_hand_line_sinker);
+                    func_800E6F0C_minigame(4);
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                WipeCreateOut(0, 20);
+                D_8010BF60_hand_line_sinker = 1;
+                break;
+        }
+    } else if (WipeStatGet() == 0) {
+        work = D_8010C0FC_hand_line_sinker->data;
+        func_8010BE6C_hand_line_sinker(work->unk1C);
+        work->unk1C = 0;
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+        func_8010BA64_hand_line_sinker();
+    }
+}
 
 void func_80105EE8_hand_line_sinker(omObjData *obj) {
     obj->data = HuMemAllocTag(0x24, 0x7918);
