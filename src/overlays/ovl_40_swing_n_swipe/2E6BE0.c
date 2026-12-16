@@ -150,7 +150,56 @@ void func_80106154_swing_n_swipe(omObjData *obj) {
     func_8010A3FC_swing_n_swipe();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80106290_swing_n_swipe);
+extern s16 D_8010BD48_swing_n_swipe;
+extern s16 D_8010C14A_swing_n_swipe[5];
+extern s16 D_8010C156_swing_n_swipe;
+extern s16 D_8010C15A_swing_n_swipe;
+void func_801072D0_swing_n_swipe(void);
+void func_8010897C_swing_n_swipe(void);
+void func_801092B4_swing_n_swipe(void);
+void func_801099E8_swing_n_swipe(void);
+void func_8010A780_swing_n_swipe(void);
+
+void func_80106290_swing_n_swipe(omObjData *obj) {
+    s16 i;
+
+    D_8010BD48_swing_n_swipe--;
+    if (D_8010BD48_swing_n_swipe == 300) {
+        D_8010C148_swing_n_swipe = 2;
+        GMesCreate(0x1A, 10, 160, 56);
+    } else if (D_8010BD48_swing_n_swipe >= 0) {
+        func_8003F578_main((D_8010BD48_swing_n_swipe + 29) / 30);
+        func_801072D0_swing_n_swipe();
+        func_8010897C_swing_n_swipe();
+    } else {
+        D_8010C13C_swing_n_swipe = 1;
+        func_8003F5C0_main();
+        D_8010C156_swing_n_swipe = 1;
+        D_8010C15A_swing_n_swipe = 1;
+        D_8010C146_swing_n_swipe = 0;
+        D_8010C148_swing_n_swipe = 0;
+        HmfModelData[D_8010C140_swing_n_swipe->model[0]].unk06 = 0xFF;
+        func_800E5690_minigame(D_8010C140_swing_n_swipe, 0);
+        for (i = 0; i < 5; i++) {
+            D_8010C14A_swing_n_swipe[i] = 0;
+        }
+        obj->func = func_80105EE0_swing_n_swipe;
+    }
+    if (D_8010C13C_swing_n_swipe == 0) {
+        D_8010C13C_swing_n_swipe = 0;
+        func_8003F5C0_main();
+        D_8010C156_swing_n_swipe = 1;
+        D_8010C146_swing_n_swipe = 0;
+        D_8010C148_swing_n_swipe = 4;
+        for (i = 0; i < 5; i++) {
+            D_8010C14A_swing_n_swipe[i] = 0;
+        }
+        obj->func = func_80105EE0_swing_n_swipe;
+    }
+    func_801092B4_swing_n_swipe();
+    func_801099E8_swing_n_swipe();
+    func_8010A780_swing_n_swipe();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801064A4_swing_n_swipe);
 
