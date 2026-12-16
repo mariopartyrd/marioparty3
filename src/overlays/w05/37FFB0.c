@@ -6709,7 +6709,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011AD34_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011AEA4_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011BB74_w05);
+void func_8011AEA4_w05(void);
+
+void func_8011BB74_w05(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    switch (MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+        case 0x96:
+            if (GwSystem.boardData.halfWordBytes[3] == 0) {
+                func_8011AEA4_w05();
+            }
+            break;
+        case 0x7E:
+            if (GwSystem.boardData.halfWordBytes[3] != 0) {
+                func_8011AEA4_w05();
+            }
+            break;
+        case 0x70:
+            if (GwSystem.boardData.halfWordBytes[4] == 0) {
+                func_8011AEA4_w05();
+            }
+            break;
+        default:
+            if (GwSystem.boardData.halfWordBytes[4] != 0) {
+                func_8011AEA4_w05();
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011BC40_w05);
 
