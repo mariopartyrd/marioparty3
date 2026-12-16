@@ -45,7 +45,83 @@ extern s16 D_800EB736_minigame;
 extern Vec D_800EC298_minigame[];
 f32 HuVecDot3F(Vec *, Vec *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_801059A0_ice_rink_risk);
+s32 func_8000B638_main(void);
+void func_80021BE0_main(void *, s32);
+void func_800E1490_minigame(s32);
+void func_800E1804_minigame(void);
+void func_800E18D8_minigame(void);
+void func_800E19F0_minigame(s32);
+void func_800E5EA0_minigame(void *);
+void func_8000BB54_main(u16);
+void func_8000BBD4_main(u16, s16, s16);
+void func_8000BC48_main(u16, s32);
+void func_8004B760_main(s16, s16, void *, f32, Vec *, Vec *);
+void func_80106554_ice_rink_risk(omObjData *obj);
+void func_80107590_ice_rink_risk(omObjData *obj);
+void func_80107604_ice_rink_risk(omObjData *obj);
+void func_80107678_ice_rink_risk(omObjData *obj);
+void func_801076EC_ice_rink_risk(omObjData *obj);
+void func_80107760_ice_rink_risk(omObjData *obj);
+extern s32 D_800EB77C_minigame;
+extern s16 D_800EB930_minigame;
+extern s16 D_800EB932_minigame;
+extern u16 D_800EBE28_minigame;
+extern u8 D_800EBEB0_minigame[];
+extern u16 D_800EC1B8_minigame;
+extern u16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+extern u8 D_8010860C_ice_rink_risk[];
+extern Vec D_801086D0_ice_rink_risk;
+extern Vec D_801086DC_ice_rink_risk;
+
+void func_801059A0_ice_rink_risk(void) {
+    u8 cam;
+    s16 slot;
+
+    Hu3DAnimInit(50);
+    func_80021BE0_main(D_800EBEB0_minigame, 64);
+    func_800142A0_main(32);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    func_800E1804_minigame();
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 41.539f, 80.0f, 13000.0f);
+    HmfLightDirSet(1, -79.0f, -10.0f, 89.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_800E18D8_minigame();
+    func_800E19F0_minigame(1);
+    D_800EB77C_minigame = 0;
+    func_800E1490_minigame(D_800EBE28_minigame);
+    D_800EC1C0_minigame[D_800EBE28_minigame++] = omAddObj(1, 10, 0, -1, func_80106554_ice_rink_risk);
+    D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(3, 10, 60, -1, func_80107590_ice_rink_risk);
+    D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(3, 10, 60, -1, func_80107604_ice_rink_risk);
+    D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(3, 10, 60, -1, func_80107678_ice_rink_risk);
+    D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(3, 10, 60, -1, func_801076EC_ice_rink_risk);
+    D_800EBE70_minigame[D_800EC1B8_minigame++] = omAddObj(2, 4, 0, -1, func_80107760_ice_rink_risk);
+    D_800EBE70_minigame[D_800EC1B8_minigame++] = omAddObj(2, 4, 0, -1, func_80107760_ice_rink_risk);
+    D_800EBE70_minigame[D_800EC1B8_minigame++] = omAddObj(2, 4, 0, -1, func_80107760_ice_rink_risk);
+    D_801086DC_ice_rink_risk.x = 0.0f;
+    D_801086DC_ice_rink_risk.y = 18.995f;
+    D_801086DC_ice_rink_risk.z = -31.245f;
+    D_801086D0_ice_rink_risk.x = 0.0f;
+    D_801086D0_ice_rink_risk.y = 1100.0f;
+    D_801086D0_ice_rink_risk.z = 710.785f;
+    slot = InitEspriteSlot(func_8000B838_main(0x3A0003), 0, 1);
+    func_8000BB54_main(slot);
+    func_8000BBD4_main(slot, 160, 120);
+    func_8000BC48_main(slot, 0x4000);
+    func_8004B760_main(100, slot, NULL, 41.539f, &D_801086D0_ice_rink_risk, &D_801086DC_ice_rink_risk);
+    CZoom *= 1.25f;
+    WipeCreateIn(0xFF, 16);
+    func_800E5EA0_minigame(D_8010860C_ice_rink_risk);
+    D_800EB930_minigame = 53;
+    D_800EB932_minigame = 20;
+}
 
 void func_80105E34_ice_rink_risk(void) {
     if (WipeStatGet() == 0) {
