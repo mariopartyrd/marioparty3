@@ -240,7 +240,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80106A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801072D0_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80107CEC_swing_n_swipe);
+extern s16 D_8010C184_swing_n_swipe[5];
+void func_80107F00_swing_n_swipe(omObjData *);
+
+void func_80107CEC_swing_n_swipe(omObjData *obj) {
+    s16 i;
+
+    D_8010C170_swing_n_swipe[0].model = func_8000B108_main(0xA0109, 0x2B9);
+    D_8010C170_swing_n_swipe[0].unk02 = func_8000B108_main(9, 0x2B9);
+    for (i = 1; i < 5; i++) {
+        D_8010C170_swing_n_swipe[i].model = Hu3DModelLink(D_8010C170_swing_n_swipe[0].model);
+        D_8010C170_swing_n_swipe[i].unk02 = Hu3DModelLink(D_8010C170_swing_n_swipe[0].unk02);
+    }
+    for (i = 0; i < 5; i++) {
+        func_8001C8A8_main(D_8010C170_swing_n_swipe[i].model, 0);
+        Hu3DModelScaleSet(D_8010C170_swing_n_swipe[i].unk02, 1.5f, 1.0f, 1.5f);
+        func_8001C8A8_main(D_8010C170_swing_n_swipe[i].unk02, 0);
+    }
+    D_8010C184_swing_n_swipe[0] = func_8010B8EC_swing_n_swipe(0xA0102);
+    D_8010C184_swing_n_swipe[1] = func_8010B8EC_swing_n_swipe(0xA0103);
+    D_8010C184_swing_n_swipe[2] = func_8010B8EC_swing_n_swipe(0xA010A);
+    D_8010C184_swing_n_swipe[3] = func_8010B8EC_swing_n_swipe(0xA010B);
+    D_8010C184_swing_n_swipe[4] = func_8010B8EC_swing_n_swipe(0xA010C);
+    for (i = 0; i < 5; i++) {
+        func_8001C624_main(D_8010C170_swing_n_swipe[i].model, HmfModelData[D_8010C184_swing_n_swipe[0]].unk02, 0, 30, 2);
+    }
+    D_8010C148_swing_n_swipe = 0;
+    obj->func = func_80107F00_swing_n_swipe;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80107F00_swing_n_swipe);
 
