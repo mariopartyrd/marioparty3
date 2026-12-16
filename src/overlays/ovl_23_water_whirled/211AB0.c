@@ -64,7 +64,76 @@ extern s32 D_8010AC78_water_whirled[4];
 
 extern s32 D_8010A3EC_water_whirled[4];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
+s32 func_8000B638_main(void);
+void func_80021BE0_main(void *, s32);
+void func_800E1490_minigame(s32);
+void func_800E1804_minigame(void);
+void func_800E18D8_minigame(void);
+void func_800E5EA0_minigame(void *);
+void func_800EA0FC_minigame(s32, s32, f32);
+void func_80105EA0_water_whirled(void);
+void func_801071BC_water_whirled(omObjData *obj);
+void func_80107880_water_whirled(s32 arg0);
+void func_8010789C_water_whirled(s32 arg0);
+void func_801078B8_water_whirled(s32 arg0);
+void func_801078D4_water_whirled(s32 arg0);
+void func_80108DF8_water_whirled(omObjData *);
+extern f32 D_800D5210_main;
+extern f32 D_800EB73C_minigame;
+extern s32 D_800EB77C_minigame;
+extern s16 D_800EB930_minigame;
+extern s16 D_800EB932_minigame;
+extern u16 D_800EBE28_minigame;
+extern u8 D_800EBEB0_minigame[];
+extern s16 D_800EC1B8_minigame;
+extern omObjData *D_800EC1C0_minigame[];
+extern u16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+extern u8 D_8010A2AC_water_whirled[];
+extern f32 D_8010A190_water_whirled[];
+extern Vec D_8010A2D4_water_whirled;
+
+void func_801059A0_water_whirled(void) {
+    u8 cam;
+
+    Hu3DAnimInit(50);
+    func_80021BE0_main(D_800EBEB0_minigame, 64);
+    func_800142A0_main(32);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    func_800E1804_minigame();
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    D_800D5210_main = 30000.0f;
+    Hu3DCamSetPerspective(0, 20.0f, 80.0f, 16000.0f);
+    HmfLightDirSet(1, -35.0f, -114.0f, -3.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_800E18D8_minigame();
+    D_800EB77C_minigame = 0;
+    func_800E1490_minigame(D_800EBE28_minigame);
+    D_800EC1C0_minigame[D_800EBE28_minigame++] = omAddObj(1, 10, 0, -1, func_801071BC_water_whirled);
+    D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(3, 7, 0, -1, (void *)func_80107880_water_whirled);
+    D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(3, 7, 0, -1, (void *)func_8010789C_water_whirled);
+    D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(3, 7, 0, -1, (void *)func_801078B8_water_whirled);
+    D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(3, 7, 0, -1, (void *)func_801078D4_water_whirled);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    omSetStatBit(omAddObj(4, 0, 0, -1, (void *)func_80105EA0_water_whirled), 0xA0);
+    omSetStatBit(omAddObj(100, 0, 0, -1, func_80108DF8_water_whirled), 0xA0);
+    D_800EB73C_minigame = 10.0f;
+    WipeCreateIn(0xFF, 16);
+    func_800E5EA0_minigame(D_8010A2AC_water_whirled);
+    D_800EB930_minigame = 50;
+    D_800EB932_minigame = 60;
+    func_800EA0FC_minigame(0, 0, D_8010A190_water_whirled[0]);
+    func_800EA0FC_minigame(1, 0, D_8010A190_water_whirled[1]);
+    func_800EA0FC_minigame(2, 0, D_8010A190_water_whirled[2]);
+    func_800EA0FC_minigame(3, 0, D_8010A190_water_whirled[3]);
+    HmfLightDirSet(1, D_8010A2D4_water_whirled.x, D_8010A2D4_water_whirled.y, D_8010A2D4_water_whirled.z);
+}
 
 void func_80105D64_water_whirled(void) {
     Vec pos;
