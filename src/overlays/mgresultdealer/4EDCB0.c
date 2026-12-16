@@ -1,0 +1,134 @@
+#include "common.h"
+
+extern s8 D_801098E2_mgresultdealer;
+extern s8 D_80109911_mgresultdealer;
+extern s8 D_80109931_mgresultdealer;
+extern u8 D_80109938_mgresultdealer;
+extern s32 D_8010A240_mgresultdealer;
+extern s32 D_8010A244_mgresultdealer;
+extern s8 D_80109941_mgresultdealer;
+extern s16 D_8010993A_mgresultdealer;
+void func_80106EC0_mgresultdealer(void);
+extern void (*D_8010A254_mgresultdealer)(void);
+extern s8 D_80109930_mgresultdealer;
+extern s32 D_80109934_mgresultdealer;
+extern s8 D_801098D0_mgresultdealer;
+
+void func_80106EEC_mgresultdealer(void);
+void func_80106A50_mgresultdealer(void);
+
+extern s8 D_80109940_mgresultdealer;
+extern s32 D_80109944_mgresultdealer;
+void func_80109100_mgresultdealer(void);
+
+extern omObjData *D_8010A250_mgresultdealer;
+extern s8 D_8010A266_mgresultdealer;
+extern s16 D_80109A68_mgresultdealer;
+
+void func_8000BC48_main(u16, u16);
+
+extern s32 D_80109950_mgresultdealer;
+void func_80109710_mgresultdealer(void);
+extern void (*D_8010A260_mgresultdealer)(void);
+
+void func_80019828_main(s16, s32);
+void func_80013320_main(s16, s32);
+void func_8010630C_mgresultdealer(s16);
+
+extern s16 D_8010990C_mgresultdealer;
+extern s16 D_801099F8_mgresultdealer[];
+void func_801070EC_mgresultdealer(s16);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_801074A0_mgresultdealer);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80107888_mgresultdealer);
+
+void func_80107E3C_mgresultdealer(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80107E44_mgresultdealer);
+
+s8 func_80108034_mgresultdealer(void) {
+    return D_80109911_mgresultdealer;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80108040_mgresultdealer);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80108194_mgresultdealer);
+
+void func_80108258_mgresultdealer(void) {
+}
+
+void func_80108260_mgresultdealer(void) {
+    D_80109930_mgresultdealer = 1;
+    D_80109931_mgresultdealer = 0;
+    D_80109934_mgresultdealer = 0;
+    func_80108544_mgresultdealer();
+    func_80108560_mgresultdealer(0U);
+}
+
+s8 func_8010829C_mgresultdealer(void) {
+    return D_80109931_mgresultdealer;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_801082A8_mgresultdealer);
+
+void func_80108544_mgresultdealer(void) {
+    D_80109938_mgresultdealer = 1;
+}
+
+void func_80108554_mgresultdealer(void) {
+    D_80109938_mgresultdealer = 0;
+}
+
+void func_80108560_mgresultdealer(u8 arg0) {
+    D_8010993A_mgresultdealer = arg0;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80108570_mgresultdealer);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80108AEC_mgresultdealer);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80108BD4_mgresultdealer);
+
+void func_80109044_mgresultdealer(void) {
+    if (D_80109940_mgresultdealer != 0) {
+        if (++D_80109950_mgresultdealer >= 15) {
+            D_80109940_mgresultdealer = 0;
+            D_80109941_mgresultdealer = 1;
+            D_80109950_mgresultdealer = 0;
+            D_8010A244_mgresultdealer = 0;
+            D_8010A260_mgresultdealer = func_80109710_mgresultdealer;
+        }
+    }
+}
+
+void func_801090AC_mgresultdealer(void) {
+}
+
+void func_801090B4_mgresultdealer(void) {
+    D_80109940_mgresultdealer = 1;
+    D_80109941_mgresultdealer = 0;
+    D_80109944_mgresultdealer = 0;
+    func_80109100_mgresultdealer();
+}
+
+s32 func_801090E8_mgresultdealer(void) {
+    return D_8010A240_mgresultdealer;
+}
+
+s32 func_801090F4_mgresultdealer(void) {
+    return D_8010A244_mgresultdealer;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80109100_mgresultdealer);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_801093A0_mgresultdealer);
+
+s8 func_80109478_mgresultdealer(void) {
+    return D_80109941_mgresultdealer;
+}
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80109484_mgresultdealer);
+
+INCLUDE_ASM("asm/nonmatchings/overlays/mgresultdealer/4EDCB0", func_80109710_mgresultdealer);

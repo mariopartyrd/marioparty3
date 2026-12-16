@@ -59,6 +59,10 @@ D_801157C8_mstory1 = 0x801157C8; //rom:0x49BC58 type:f32 size:0xC force_migratio
 //mstory3
 D_80115AAC_mstory3 = 0x80115AAC; //rom:0x4C2AEC type:f32 size:0x78 force_migration:True
 D_80115B60_mstory3 = 0x80115B60; //rom:0x4C2BA0 type:f32 size:0x10 force_migration:True
+D_80115740_mstory3 = 0x80115740; //rom:0x4C2780 type:f32 size:0xC
+D_8011574C_mstory3 = 0x8011574C; //rom:0x4C278C type:f32 size:0xC
+D_80115794_mstory3 = 0x80115794; //rom:0x4C27D4 type:f32 size:0xC
+D_801157DC_mstory3 = 0x801157DC; //rom:0x4C281C type:f32 size:0xC
 
 //mstory4
 D_80111D5C_mstory4 = 0x80111D5C; //rom:0x4CEF8C type:f32 size:0x0C force_migration:True
@@ -1620,3 +1624,10 @@ D_800C9500_main = 0x800C9500; //size:0x4
 
 D_8010B018_mgresultboard = 0x8010B018; //size:0x30 segment:mgresultboard
 D_8010B048_mgresultboard = 0x8010B048; //size:0x30 segment:mgresultboard
+D_800CB8C0_main = 0x800CB8C0; //type:HmfData
+
+// pimgr.c bss: thread structs and their stacks are separate objects.
+D_800C2180_main = 0x800C2180; //size:0x1B0
+D_800C2330_main = 0x800C2330; //size:0x1000
+D_800C3330_main = 0x800C3330; //size:0x1B0
+D_800C34E0_main = 0x800C34E0; //size:0x400

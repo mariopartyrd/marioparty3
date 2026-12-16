@@ -11,8 +11,8 @@ typedef struct {
     /* 0x00 */ void *unk00;
     /* 0x04 */ u16 unk04;
     /* 0x06 */ u16 unk06;
-    /* 0x08 */ s16 unk08;
-    /* 0x0A */ s16 unk0A;
+    /* 0x08 */ u16 unk08;
+    /* 0x0A */ u16 unk0A;
 } HuSprite_Unk84_Unk00_Struct; // Size 0xC
 
 // One frame of a cel animation (built by the cel-anm loader).
@@ -80,15 +80,15 @@ typedef struct HuSprAnmDesc {
 typedef struct HuSprite {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
+    /* 0x04 */ f32 unk_04;
+    /* 0x08 */ f32 unk_08;
     /* 0x0C */ s16 unk_0C;
     /* 0x0E */ s16 unk_0E;
     /* 0x10 */ f32 unk_10;
     /* 0x14 */ u16 prio;
     /* 0x18 */ f32 unk_18;
     /* 0x1C */ f32 unk_1C;
-    /* 0x20 */ s32 unk_20;
+    /* 0x20 */ f32 unk_20;
     /* 0x24 */ s32 unk_24;
     /* 0x28 */ u8 unk_28[4];
     /* 0x2C */ u16 unk_2C;
@@ -103,10 +103,10 @@ typedef struct HuSprite {
     } unk_34;
     /* 0x38 */ u16 unk_38;
     /* 0x3A */ u16 unk_3A;
-    /* 0x3C */ u16 unk_3C;
-    /* 0x3E */ u16 unk_3E;
-    /* 0x40 */ u16 unk_40;
-    /* 0x42 */ u16 unk_42;
+    /* 0x3C */ s16 unk_3C;
+    /* 0x3E */ s16 unk_3E;
+    /* 0x40 */ s16 unk_40;
+    /* 0x42 */ s16 unk_42;
     /* 0x44 */ s32 unk_44;
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
@@ -141,12 +141,12 @@ typedef struct HuSprite {
     /* 0x116 */ s16 unk_116;
     /* 0x118 */ struct HuSprite *unk_118; // next sprite in the priority-sorted draw list
     /* 0x11C */ struct HuSprite *unk_11C; // previous sprite in the priority-sorted draw list
-    /* 0x120 */ void *unk_120;
+    /* 0x120 */ s32 unk_120; // current buffer index
     /* 0x124 */ void *unk_124;
     /* 0x128 */ void *unk_128[3];
     /* 0x134 */ void *unk_134[3];
     /* 0x140 */ Mtx unk_140[3];
-    /* 0x200 */ char unk_200_pad[0x4];
+    /* 0x200 */ s32 unk_200; // previous attr
     /* 0x204 */ u16 unk_204;
     /* 0x206 */ u16 unk_206;
     /* 0x208 */ u16 unk_208;

@@ -1,10 +1,155 @@
 #include "common.h"
+void func_80034998_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_800341D0_main(Gfx **, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+typedef struct MgTexImg {
+    /* 0x00 */ void *unk00;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ u16 unk06;
+    /* 0x08 */ s32 unk08;
+} MgTexImg;
+
+typedef struct MgTexInfo {
+    /* 0x00 */ MgTexImg *unk00;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+    /* 0x0C */ void *unk0C;
+    /* 0x10 */ u16 unk10;
+    /* 0x12 */ u16 unk12;
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ u16 unk18;
+    /* 0x1A */ u16 unk1A;
+} MgTexInfo;
+
+extern s32 D_8010C804_crowd_cover[];
+extern s16 D_8010C814_crowd_cover[];
+extern s16 D_8010C94C_crowd_cover[];
+void func_8010949C_crowd_cover(Gfx **, MgTexImg *, u8, u8, u16, u16, u16, u16, u16, u16, u16, u16, u16, s32);
+void *memcpy(void *, const void *, unsigned int);
+
+typedef struct CrowdCoverEntity {
+    /* 0x00 */ s16 id;
+    /* 0x02 */ s16 model;
+    /* 0x04 */ s16 dir;
+    /* 0x06 */ u8 unk06;
+    /* 0x07 */ u8 unk07;
+    /* 0x08 */ u8 state;
+    /* 0x09 */ u8 timer;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ char unk24[4];
+    /* 0x28 */ f32 velX;
+    /* 0x2C */ char unk2C[4];
+    /* 0x30 */ f32 velZ;
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ char unk40[4];
+} CrowdCoverEntity; // sizeof 0x44
+
+extern CrowdCoverEntity D_8010CFE0_crowd_cover[];
+extern s16 D_8010D866_crowd_cover;
+extern s16 D_8010C6C0_crowd_cover;
+extern s16 D_8010C714_crowd_cover[][13];
+extern D_800CCF58_main_Struct *D_800CCF58_main;
+u32 func_80108F1C_crowd_cover(void);
+f32 func_80108F74_crowd_cover(f32, f32);
+f32 func_80108FDC_crowd_cover(Vec *, Vec *);
+void func_8010AD3C_crowd_cover(s16, s16);
+void func_8010AE5C_crowd_cover(s16, f32, f32, f32);
+void func_8010AF14_crowd_cover(s16, f32, f32, f32);
+void func_8010AFB4_crowd_cover(s16, s32);
+void func_8010B1DC_crowd_cover(s16, s32, s32, s32, u16);
+
+extern u32 D_8010C800_crowd_cover;
+
+void func_80107E40_crowd_cover(omObjData *);
+
+typedef struct MgEntityWork {
+    /* 0x00 */ void *unk_00;
+    /* 0x04 */ Vtx *unk_04;
+    /* 0x08 */ void *unk_08;
+    /* 0x0C */ char unk_0C[8];
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ u8 unk_18;
+    /* 0x19 */ char unk_19;
+    /* 0x1A */ u8 unk_1A;
+    /* 0x1B */ u8 unk_1B;
+    /* 0x1C */ u8 unk_1C;
+    /* 0x1D */ u8 unk_1D;
+    /* 0x1E */ u8 unk_1E;
+    /* 0x1F */ u8 unk_1F;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ u16 unk_22;
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ char unk_26[2];
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ f32 unk_30;
+    /* 0x34 */ f32 unk_34;
+    /* 0x38 */ f32 unk_38;
+    /* 0x3C */ f32 unk_3C;
+    /* 0x40 */ Vec unk_40;
+    /* 0x4C */ Vec unk_4C;
+    /* 0x58 */ Vec unk_58;
+    /* 0x64 */ char unk_64[4];
+} MgEntityWork; // sizeof 0x68
+extern MgEntityWork *D_8010D8EC_crowd_cover;
+
+extern f32 D_8010D8E8_crowd_cover;
+extern f32 D_8010D868_crowd_cover[4][4];
+extern f32 D_8010D8A8_crowd_cover[4][4];
+void func_80105CD4_crowd_cover(f32 (*)[4], f32 (*)[4]);
+
+s32 func_8010980C_crowd_cover(MgEntityWork *);
+
+extern s16 D_800EBE28_minigame;
+extern omObjData *D_800EC1C0_minigame[];
+extern u8 D_800CE20A_main;
+extern s16 D_8010D860_crowd_cover;
+extern s16 D_8010CFD8_crowd_cover;
+void func_80106144_crowd_cover(omObjData *);
+
+extern void *D_800C9530_main[];
+
+void func_800E18D8_minigame(void);
+extern u16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+void func_80106D4C_crowd_cover(omObjData *);
+
+extern s32 D_8010D904_crowd_cover;
+extern void *D_8010D8F0_crowd_cover[];
+void func_8010B228_crowd_cover(s16);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801059A0_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105B58_crowd_cover);
+void func_80105B58_crowd_cover(omObjData *obj) {
+    HuCamera *camera;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105C54_crowd_cover);
+    CZoom = 400.0f;
+    CRot.x = -45.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 200.0f;
+    Center.z = 0.0f;
+    omOutView(obj);
+    camera = gCameraList;
+    D_8010D8E8_crowd_cover = sindf(camera->fov[0] / 2.0) / cosdf(camera->fov[0] / 2.0);
+    guMtxL2F(D_8010D868_crowd_cover, &camera->mtxs[0].lookAtMtx);
+    guMtxL2F(D_8010D8A8_crowd_cover, &camera->mtxs[0].lookAtMtx);
+    func_80105CD4_crowd_cover(D_8010D8A8_crowd_cover, D_8010D8A8_crowd_cover);
+}
+
+void func_80105C54_crowd_cover(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
+    out->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0];
+    out->y = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1];
+    out->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105CD4_crowd_cover);
 
@@ -12,7 +157,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105EC4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80105FD0_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801060C4_crowd_cover);
+void func_801060C4_crowd_cover(void) {
+    D_800EBE28_minigame = 0;
+    func_800E1490_minigame(0);
+    D_8010D860_crowd_cover = D_800CE20A_main;
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 1, 0, -1, func_80106144_crowd_cover);
+    D_8010CFD8_crowd_cover = 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CAF0_crowd_cover);
 
@@ -26,7 +177,15 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CB48
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80106580_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80106CB8_crowd_cover);
+void func_80106CB8_crowd_cover(void) {
+    s32 i;
+
+    func_800E18D8_minigame();
+    D_800EC280_minigame = 0;
+    for (i = 0; i < 2; i++) {
+        D_800EC598_minigame[D_800EC280_minigame++] = omAddObj(2, 11, 50, -1, func_80106D4C_crowd_cover);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CB70_crowd_cover);
 
@@ -52,7 +211,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107C5C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107CE0_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107E0C_crowd_cover);
+void func_80107E0C_crowd_cover(void) {
+    omAddObj(3, 11, 50, -1, func_80107E40_crowd_cover);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CC70_crowd_cover);
 
@@ -62,133 +223,600 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CDEC
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107E40_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80108238_crowd_cover);
+void func_80108238_crowd_cover(omObjData *obj) {
+    CrowdCoverEntity *e;
+    CrowdCoverEntity *o;
+    f32 angle;
+    s16 mdl;
+    s32 frame;
+    s32 i;
+    s32 j;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80108F1C_crowd_cover);
+    e = D_8010CFE0_crowd_cover;
+    for (i = 0; i < D_8010D866_crowd_cover; i++, e++) {
+        e->timer--;
+        switch (e->state) {
+            case 0:
+                e->timer = (s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 10.0) + 15;
+                e->state = 1;
+                e->velX = e->velZ = 0.0f;
+                if (func_80108F1C_crowd_cover() & 1) {
+                    break;
+                }
+                e->dir = (s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 8.0);
+                if (func_80108F1C_crowd_cover() & 1) {
+                    break;
+                }
+            case 2:
+                e->velX = sindf(e->dir * 45.0) * 4.0;
+                e->velZ = cosdf(e->dir * 45.0) * 4.0;
+                e->timer = 20;
+                e->state = 3;
+                break;
+            case 1:
+                e->unk06 = e->dir & 7;
+                if (e->timer == 0) {
+                    e->state = 0;
+                }
+                break;
+            case 3:
+                e->unk0C += 0.5;
+                if (e->timer == 0) {
+                    e->state = 0;
+                }
+                break;
+            case 4:
+                switch (D_8010D860_crowd_cover) {
+                    case 0:
+                        if (e->pos.x >= 0.0) {
+                            e->velX = 8.0f;
+                            e->dir = 2;
+                            if (e->pos.x >= 500.0) {
+                                e->state = 6;
+                            }
+                        } else {
+                            e->velX = -8.0f;
+                            e->dir = 6;
+                            if (e->pos.x <= -500.0) {
+                                e->state = 6;
+                            }
+                        }
+                        e->unk0C += 1.0;
+                        break;
+                    case 1:
+                        e->dir = 8;
+                        e->unk0C += 0.5;
+                        e->unk07 = e->unk0C;
+                        func_8010AF14_crowd_cover(e->id, e->unk0C * 0.1 + 2.5, e->unk0C * 0.1 + 2.5, 1.0f);
+                        if (e->unk07 >= 8) {
+                            func_8010AFB4_crowd_cover(e->id, 0x8000);
+                            func_8001C258_main(e->model, 4, 4);
+                            mdl = e->unk34;
+                            HuAudFXPlay(0x4B7);
+                            func_8001C258_main(mdl, 4, 0);
+                            Hu3DModelPosSet(mdl, e->pos.x, e->pos.y + 40.0, e->pos.z);
+                            Hu3DModelScaleSet(mdl, obj->scale.x, obj->scale.y, obj->scale.z);
+                            func_8001C6A8_main(mdl, 0.0f);
+                            func_8001C92C_main(mdl, 1.5f);
+                            func_8001C814_main(mdl, 1, 0);
+                            e->state = 5;
+                        }
+                        break;
+                    case 2:
+                        e->dir = 0;
+                        e->pos.y += 8.0;
+                        e->unk34 = 0.0f;
+                        e->unk38 += 20.0;
+                        if (e->unk38 >= 360.0) {
+                            e->unk38 -= 360.0;
+                        }
+                        e->unk1C = sindf(e->unk38) * 6.0;
+                        e->timer -= 9;
+                        func_8010B1DC_crowd_cover(e->id, 0, 0, 0, e->timer);
+                        func_8001F9E4_main(e->model, e->timer);
+                        if (e->timer == 0) {
+                            e->state = 6;
+                        }
+                        break;
+                }
+                break;
+            case 5:
+                frame = e->unk34;
+                if (HmfModelData[frame].unk40 >= D_800CCF58_main[HmfModelData[frame].unk02].unk02) {
+                    func_8001ACDC_main(frame);
+                    e->state = 6;
+                }
+                continue;
+            case 6:
+                func_8010AFB4_crowd_cover(e->id, 0x8000);
+                func_8001C258_main(e->model, 4, 4);
+                continue;
+        }
+        e->pos.x += e->velX;
+        e->pos.z += e->velZ;
+        if (e->state < 4) {
+            if (i >= (s16)(D_8010C6C0_crowd_cover / 30)) {
+                e->velX = e->velZ = 0.0f;
+                e->state = 4;
+                e->unk38 = e->unk0C = 0.0f;
+                e->timer = 250;
+            }
+            for (j = 0; j < D_8010D866_crowd_cover; j++) {
+                if (i == j) {
+                    continue;
+                }
+                o = &D_8010CFE0_crowd_cover[j];
+                if (o->state >= 4) {
+                    continue;
+                }
+                if (func_80108FDC_crowd_cover(&e->pos, &o->pos) >= 40.0) {
+                    continue;
+                }
+                angle = func_80108F74_crowd_cover(o->pos.x - e->pos.x, o->pos.z - e->pos.z) + 180.0;
+                e->state = 0;
+                if (angle >= 360.0) {
+                    angle -= 360.0;
+                }
+                e->pos.x = o->pos.x + sindf(angle) * 42.0;
+                e->pos.z = o->pos.z + cosdf(angle) * 42.0;
+            }
+            if (e->pos.x > 200.0) {
+                e->state = func_80108F1C_crowd_cover() & 1;
+                e->dir = (s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 3.0) + 5;
+                e->pos.x = 200.0f;
+            } else if (e->pos.x < -200.0) {
+                e->state = func_80108F1C_crowd_cover() & 1;
+                e->dir = (s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 3.0) + 1;
+                e->pos.x = -200.0f;
+            }
+            if (e->pos.z > -60.0) {
+                e->state = func_80108F1C_crowd_cover() & 1;
+                e->dir = (s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 3.0) + 3;
+                e->pos.z = -60.0f;
+            } else if (e->pos.z < -500.0) {
+                e->state = func_80108F1C_crowd_cover() & 1;
+                e->dir = ((s32)((f32)(s32)func_80108F1C_crowd_cover() * (1.0 / 65536) * 3.0) + 7) & 7;
+                e->pos.z = -500.0f;
+            }
+        }
+        e->unk06 = e->dir;
+        e->unk07 = e->unk0C;
+        frame = D_8010C714_crowd_cover[e->unk06][e->unk07];
+        if (frame == -1) {
+            e->unk07 = 0;
+            e->unk0C = 0.0f;
+            frame = D_8010C714_crowd_cover[e->unk06][e->unk07];
+        }
+        if (D_8010D860_crowd_cover == 2) {
+            e->unk34 += 10.0;
+            if (e->unk34 >= 360.0) {
+                e->unk34 -= 360.0;
+            }
+            e->unk20 = sindf(e->unk34) * 8.0 + 20.0;
+            e->pos.x -= e->velX * 0.5;
+            e->pos.z -= e->velZ * 0.5;
+            frame = e->dir * 4;
+            if (frame != (s32)e->unk3C) {
+                if ((s32)e->unk3C < frame) {
+                    if (frame - (s32)e->unk3C < 16) {
+                        e->unk3C += 1.0;
+                    } else {
+                        e->unk3C -= 1.0;
+                    }
+                } else if (frame < (s32)e->unk3C) {
+                    if (frame - (s32)e->unk3C >= -15) {
+                        e->unk3C -= 1.0;
+                    } else {
+                        e->unk3C += 1.0;
+                    }
+                }
+                if (e->unk3C >= 30.0) {
+                    e->unk3C -= 30.0;
+                } else if (e->unk3C < 0.0) {
+                    e->unk3C += 30.0;
+                }
+                frame = e->unk3C;
+            }
+        }
+        func_8010AE5C_crowd_cover(e->id, e->pos.x + e->unk1C, e->pos.y + e->unk20, e->pos.z);
+        func_8010AD3C_crowd_cover(e->id, frame);
+        Hu3DModelPosSet(e->model, e->pos.x, 0.0f, e->pos.z - 5.0);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80108F74_crowd_cover);
+u32 func_80108F1C_crowd_cover(void) {
+    u32 temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80108FDC_crowd_cover);
+    D_8010C800_crowd_cover = (D_8010C800_crowd_cover * 0x41C64E6D) + 0x3039;
+    temp_v0 = (rand8() & 0xFF) + D_8010C800_crowd_cover;
+    D_8010C800_crowd_cover = temp_v0;
+    return temp_v0 >> 0x10;
+}
+
+f32 func_80108F74_crowd_cover(f32 x, f32 z) {
+    f32 full = 360.0f;
+    f32 angle = atan2df(x, z);
+
+    if (angle < 0.0f) {
+        angle += full;
+    } else if (angle >= full) {
+        angle -= full;
+    }
+    return angle;
+}
+
+f32 func_80108FDC_crowd_cover(Vec *a, Vec *b) {
+    return sqrtf((a->x - b->x) * (a->x - b->x) + (a->y - b->y) * (a->y - b->y) + (a->z - b->z) * (a->z - b->z));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80109044_crowd_cover);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801090CC_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_801091FC_crowd_cover);
+s16 func_801091FC_crowd_cover(s32 arg0) {
+    s16 temp_s0;
+    void *temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80109244_crowd_cover);
+    temp_v0 = DataRead(arg0);
+    temp_s0 = func_80055810_main(temp_v0);
+    DataClose(temp_v0);
+    return temp_s0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010930C_crowd_cover);
+s16 func_80109244_crowd_cover(s16 sprite, s16 count) {
+    s16 group;
+    s32 i;
+
+    if (sprite == -1) {
+        return -1;
+    }
+    group = HuSprGrpCreate(count, 0);
+    if (group == -1) {
+        return -1;
+    }
+    for (i = 0; i < count; i++) {
+        func_80055024_main(group, i, sprite, 0);
+    }
+    return group;
+}
+
+HuSprite_Unk84_Unk00_Struct *func_8010930C_crowd_cover(s16 sprite, s16 index) {
+    return &func_80055194_main(sprite)->unk00[index];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80109354_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010949C_crowd_cover);
+void func_8010949C_crowd_cover(Gfx **gdl, MgTexImg *img, u8 fmt, u8 siz, u16 lines, u16 uls, u16 ult, u16 lrs, u16 lrt, u16 cms, u16 cmt, u16 masks, u16 maskt, s32 mode) {
+    Gfx *gfx = *gdl;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010980C_crowd_cover);
+    switch (mode) {
+        case 0:
+            gDPLoadTextureTile_4b(gfx++, 0x0C000000, fmt, img->unk04, lines, uls, ult, lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0);
+            break;
+        case 1:
+            func_80034998_main(&gfx, (void *)0x0C000000, fmt, img->unk04, lines, uls, ult, lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0);
+            break;
+        case 2:
+            func_800341D0_main(&gfx, (void *)0x0C000000, fmt, siz, img->unk04, img->unk06, uls, ult, lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0);
+            break;
+        case 3:
+            func_8003465C_main(&gfx, (void *)0x0C000000, fmt, siz, img->unk04, lines, uls, ult, lrs, lrt, 0, cms, cmt, masks, maskt, 0, 0);
+            break;
+    }
+    *gdl = gfx;
+}
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CE38_crowd_cover);
+s32 func_8010980C_crowd_cover(MgEntityWork *arg0) {
+    MgTexImg info;
+    Gfx *gfx;
+    Gfx *buf;
+    Gfx *start;
+    MgTexImg *img;
+    s32 fmt;
+    s32 siz;
+    s32 mode;
+    s32 w;
+    u32 lines;
+    u32 n;
+    u32 i;
+    s32 rem;
+    s32 shifts;
+    s32 masks;
+    s32 shiftt;
+    s32 maskt;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CE3C_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", jtbl_8010CE40_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CE60_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CE68_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CE70_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CE78_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CE80_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CE88_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CE90_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CE98_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CEA0_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CEA8_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CEB0_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CEB8_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CEC0_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CEC8_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CED0_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CED8_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CEE0_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CEE8_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CEF0_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CEF8_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CF00_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CF08_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CF10_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CF18_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CF20_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CF28_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CF30_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CF38_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CF40_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CF48_crowd_cover);
+    img = ((MgTexInfo *)arg0->unk_08)->unk00;
+    gfx = buf = HuMemAlloc(0x1000);
+    gSPSegment(gfx++, 0x0C, img->unk00);
+    gSPSegment(gfx++, 0x0E, arg0->unk_04);
+    start = gfx;
+    gDPPipeSync(gfx++);
+    switch (((MgTexInfo *)arg0->unk_08)->unk18) {
+        case 4:
+            siz = 0;
+            if (((MgTexInfo *)arg0->unk_08)->unk1A == 1) {
+                fmt = 3;
+                gDPSetTextureLUT(gfx++, G_TT_NONE);
+            } else {
+                fmt = 2;
+                gDPLoadTLUT_pal16(gfx++, 0, ((MgTexInfo *)arg0->unk_08)->unk0C);
+                gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+            }
+            mode = 0;
+            break;
+        case 8:
+            siz = 1;
+            if (((MgTexInfo *)arg0->unk_08)->unk1A == 1) {
+                fmt = 3;
+                gDPSetTextureLUT(gfx++, G_TT_NONE);
+            } else {
+                fmt = 2;
+                gDPLoadTLUT_pal256(gfx++, ((MgTexInfo *)arg0->unk_08)->unk0C);
+                gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+            }
+            mode = 2;
+            break;
+        case 0x10:
+            siz = 2;
+            fmt = (((MgTexInfo *)arg0->unk_08)->unk1A == 1) ? 3 : 0;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 2;
+            break;
+        case 0x20:
+            siz = 3;
+            fmt = 0;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 2;
+            break;
+        case 0x8004:
+            siz = 0;
+            fmt = 4;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 0;
+            break;
+        case 0x8008:
+            siz = 1;
+            fmt = 4;
+            gDPSetTextureLUT(gfx++, G_TT_NONE);
+            mode = 2;
+            break;
+    }
+    w = ((img->unk04 << siz) >> 4 << 4) >> siz;
+    if (w < img->unk04) {
+        w += 16 >> siz;
+    }
+    switch (fmt) {
+        case 2:
+            if ((0x1000 >> siz) >= img->unk06 * w) {
+                lines = img->unk06;
+            } else {
+                lines = (0x1000 >> siz) / w;
+            }
+            break;
+        case 4:
+            if (img->unk06 * w <= 0x1000) {
+                lines = img->unk06;
+            } else {
+                lines = 0x1000 / w;
+            }
+            break;
+        default:
+            if ((0x2000 >> siz) >= img->unk06 * w) {
+                lines = img->unk06;
+            } else {
+                lines = (0x2000 >> siz) / w;
+            }
+            break;
+    }
+    n = img->unk06 / lines;
+    rem = img->unk06 - n * lines;
+    if (img->unk04 % (16 >> siz) == 0 && (u32)((lines * img->unk04) << siz) <= 0x1000 && (D_8010C814_crowd_cover[img->unk04 >> D_8010C804_crowd_cover[siz]] >= lines || lines == D_8010C94C_crowd_cover[img->unk04 >> D_8010C804_crowd_cover[siz]])) {
+        mode++;
+    }
+    if (arg0->unk_28 & 0xC0000) {
+        masks = arg0->unk_1B;
+        shifts = (arg0->unk_28 >> 18) - 1;
+    } else {
+        masks = 0;
+        shifts = 0;
+    }
+    if (arg0->unk_28 & 0x300000) {
+        maskt = arg0->unk_1C;
+        shiftt = (arg0->unk_28 >> 20) - 1;
+    } else {
+        maskt = 0;
+        shiftt = 0;
+    }
+    gDPPipeSync(gfx++);
+    info = *img;
+    info.unk00 = (void *)0x0C000000;
+    if ((((arg0->unk_28 >> 31) == -1) & (n == 1)) && rem == 0) {
+        func_8010949C_crowd_cover(&gfx, &info, fmt, siz, lines, 0, 0, img->unk04 - 1, img->unk06 - 1, shifts, shiftt, masks, maskt, mode);
+        gSPVertex(gfx++, 0x0E000000, 5, 0);
+        gSP2Triangles(gfx++, 0, 2, 4, 0, 2, 3, 4, 0);
+        gSP2Triangles(gfx++, 0, 4, 1, 0, 4, 3, 1, 0);
+    } else {
+        for (i = 0; i < n; i++) {
+            func_8010949C_crowd_cover(&gfx, &info, fmt, siz, lines, 0, i * lines, img->unk04 - 1, (i + 1) * lines - 1, shifts, shiftt, masks, maskt, mode);
+            gSPVertex(gfx++, 0x0E000000 + i * 32, 4, 0);
+            gSP2Triangles(gfx++, 0, 2, 3, 0, 0, 3, 1, 0);
+        }
+        if (rem != 0) {
+            func_8010949C_crowd_cover(&gfx, &info, fmt, siz, rem, 0, i * lines, img->unk04 - 1, img->unk06 - 1, shifts, shiftt, masks, maskt, mode);
+            gSPVertex(gfx++, 0x0E000000 + i * 32, 4, 0);
+            gSP2Triangles(gfx++, 0, 2, 3, 0, 0, 3, 1, 0);
+        }
+    }
+    gDPPipeSync(gfx++);
+    gSPEndDisplayList(gfx++);
+    arg0->unk_22 = (gfx - start);
+    arg0->unk_00 = HuMemAlloc(arg0->unk_22 * 8);
+    memcpy(arg0->unk_00, start, arg0->unk_22 * 8);
+    HuMemFree(buf);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010A12C_crowd_cover);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010A734_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010ACBC_crowd_cover);
+void func_8010ACBC_crowd_cover(s16 id, s16 index) {
+    MgEntityWork *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AD3C_crowd_cover);
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_08 = D_800C9530_main[index];
+        work->unk_20 = 0x100;
+        work->unk_1D = work->unk_1E = work->unk_1F = 0xFF;
+        work->unk_2C = 0;
+        work->unk_24 = 0;
+        work->unk_30 = 1.0f;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AD7C_crowd_cover);
+void func_8010AD3C_crowd_cover(s16 id, s16 value) {
+    MgEntityWork *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010ADBC_crowd_cover);
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_24 = value;
+        work->unk_2C = 0;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AE1C_crowd_cover);
+void func_8010AD7C_crowd_cover(s16 id, f32 value) {
+    MgEntityWork *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AE5C_crowd_cover);
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_30 = value;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AEAC_crowd_cover);
+void func_8010ADBC_crowd_cover(s16 id, f32 x, f32 y, f32 z) {
+    MgEntityWork *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AF14_crowd_cover);
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_28 |= 0x4000000;
+        work->unk_34 = x;
+        work->unk_38 = y;
+        work->unk_3C = z;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AF64_crowd_cover);
+void func_8010AE1C_crowd_cover(s16 id, f32 value) {
+    MgEntityWork *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AFB4_crowd_cover);
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_3C = value;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010AFF8_crowd_cover);
+void func_8010AE5C_crowd_cover(s16 id, f32 x, f32 y, f32 z) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_40.x = x;
+        work->unk_40.y = y;
+        work->unk_40.z = z;
+    }
+}
+
+void func_8010AEAC_crowd_cover(s16 id, f32 x, f32 y, f32 z) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_40.x += x;
+        work->unk_40.y += y;
+        work->unk_40.z += z;
+    }
+}
+
+void func_8010AF14_crowd_cover(s16 id, f32 x, f32 y, f32 z) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_4C.x = x;
+        work->unk_4C.y = y;
+        work->unk_4C.z = z;
+    }
+}
+
+void func_8010AF64_crowd_cover(s16 id, f32 x, f32 y, f32 z) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_58.x = x;
+        work->unk_58.y = y;
+        work->unk_58.z = z;
+    }
+}
+
+void func_8010AFB4_crowd_cover(s16 id, s32 flag) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_28 |= flag;
+    }
+}
+
+void func_8010AFF8_crowd_cover(s16 id, s32 flag) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_28 &= ~flag;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B040_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B080_crowd_cover);
+void func_8010B080_crowd_cover(s16 id, s32 value) {
+    MgEntityWork *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B0BC_crowd_cover);
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_1A = value;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B0FC_crowd_cover);
+MgEntityWork *func_8010B0BC_crowd_cover(s16 id) {
+    if (id == -1) {
+        return NULL;
+    }
+    return &D_8010D8EC_crowd_cover[id];
+}
+
+void *func_8010B0FC_crowd_cover(s16 id) {
+    MgEntityWork *work;
+
+    if (id == -1) {
+        return NULL;
+    }
+    work = &D_8010D8EC_crowd_cover[id];
+    return work->unk_04;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B140_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B1DC_crowd_cover);
+void func_8010B1DC_crowd_cover(s16 id, s32 r, s32 g, s32 b, u16 a) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_1D = r;
+        work->unk_1E = g;
+        work->unk_1F = b;
+        work->unk_20 = a;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B228_crowd_cover);
 
@@ -198,11 +826,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B408
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B4D8_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B610_crowd_cover);
+void func_8010B610_crowd_cover(s16 id, s32 value) {
+    MgEntityWork *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B64C_crowd_cover);
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_14 = value;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B6BC_crowd_cover);
+void func_8010B64C_crowd_cover(s16 id, u8 a, u8 b, s32 flags) {
+    MgEntityWork *work;
+
+    if (id != -1) {
+        work = &D_8010D8EC_crowd_cover[id];
+        work->unk_1B = a;
+        work->unk_1C = b;
+        work->unk_28 |= flags;
+        HuMemFree(work->unk_00);
+        func_8010980C_crowd_cover(work);
+    }
+}
+
+void func_8010B6BC_crowd_cover(s16 id, s32 shade) {
+    MgEntityWork *entity;
+    s32 i;
+    s32 blue;
+
+    if (id != -1) {
+        entity = &D_8010D8EC_crowd_cover[id];
+        if (shade) {
+            shade = 0;
+            blue = 0x70;
+        } else {
+            shade = -1;
+            blue = -1;
+        }
+        for (i = 0; i < entity->unk_18; i++) {
+            entity->unk_04[i].v.cn[0] = entity->unk_04[i].v.cn[1] = entity->unk_04[i].v.cn[3] = shade;
+            entity->unk_04[i].v.cn[2] = blue;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B754_crowd_cover);
 
@@ -214,4 +879,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010BD74
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010C45C_crowd_cover);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010C61C_crowd_cover);
+void func_8010C61C_crowd_cover(void) {
+    s32 i;
+
+    for (i = 0; i < D_8010D904_crowd_cover; i++) {
+        func_8010B228_crowd_cover(i);
+    }
+    for (i = 0; i < 3; i++) {
+        if (D_8010D8F0_crowd_cover[i] != NULL) {
+            HuMemFree(D_8010D8F0_crowd_cover[i]);
+        }
+    }
+    HuMemFree(D_8010D8EC_crowd_cover);
+}

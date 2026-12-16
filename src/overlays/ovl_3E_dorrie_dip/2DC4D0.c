@@ -1,36 +1,152 @@
 #include "common.h"
 
+typedef struct {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ f32 unk1C;
+} func_80108128_dorrie_dip_ObjData;
+
+extern omObjData *D_8010A234_dorrie_dip;
+
+typedef struct UnkBabyBowserBonkers {
+    /* 0x00 */ char unk_00[0xE];
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ char unk_10[2];
+} UnkBabyBowserBonkers; // sizeof 0x12
+
+extern UnkBabyBowserBonkers *D_8010BCAC_baby_bowser_bonkers;
+
+extern s32 D_8010A250_dorrie_dip;
+
+void func_80107D08_dorrie_dip(void);
+
+void func_80106BEC_dorrie_dip(void);
+
+void func_801074F8_dorrie_dip(void);
+
+void func_80108174_dorrie_dip(void);
+
+void func_801081D4_dorrie_dip(void);
+
+void func_80108484_dorrie_dip(void);
+
+void func_801086A4_dorrie_dip(void);
+
+void func_8010872C_dorrie_dip(void);
+
+void func_801090F0_dorrie_dip(void);
+
+void func_8010930C_dorrie_dip(void);
+
+void func_80109738_dorrie_dip(void);
+
+void func_800557A0_main(void);
+
+typedef struct DorrieDipFishData {
+    /* 0x00 */ f32 x[6];
+    /* 0x18 */ f32 y[6];
+    /* 0x30 */ f32 z[6];
+    /* 0x48 */ char unk48[0x18];
+    /* 0x60 */ s32 flags[6];
+} DorrieDipFishData;
+
+typedef struct DorrieDipAngleData {
+    /* 0x00 */ u32 flags[6];
+    /* 0x18 */ f32 angle[6];
+} DorrieDipAngleData;
+extern omObjData *D_8010A260_dorrie_dip;
+extern omObjData *D_8010A230_dorrie_dip;
+extern f32 D_8010A22C_dorrie_dip;
+
+extern s32 D_8010A200_dorrie_dip;
+void func_80107EE0_dorrie_dip(omObjData *);
+
+typedef struct DorrieDipFishWork {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ f32 dist[5];
+    /* 0x28 */ char unk28[0x14];
+    /* 0x3C */ s32 timer[5];
+    /* 0x50 */ char unk50[0x50];
+    /* 0xA0 */ u32 flags[5];
+} DorrieDipFishWork;
+extern omObjData *D_8010A23C_dorrie_dip;
+
+extern s32 D_8010A1FC_dorrie_dip;
+void func_80106E14_dorrie_dip(s32, s32);
+
+extern omObjData *D_8010A238_dorrie_dip;
+typedef struct DorrieDipFlags {
+    /* 0x00 */ u32 flags;
+} DorrieDipFlags;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801059A0_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105B44_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105C7C_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80105FD0_dorrie_dip);
+void func_80105FD0_dorrie_dip(void) {
+    func_8004AB0C_main(30);
+    if (WipeStatGet() == 0) {
+        func_8005F524_main();
+        GMesClose();
+        func_800557A0_main();
+        omOvlReturnEx(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010601C_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106210_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801064FC_dorrie_dip);
+void func_801064FC_dorrie_dip(void) {
+    DorrieDipAngleData *angles = D_8010A230_dorrie_dip->data;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        angles->flags[i] |= 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106538_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106668_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106BC0_dorrie_dip);
+void func_80106BC0_dorrie_dip(void) {
+    omAddPrcObj(func_80106BEC_dorrie_dip, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106BEC_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106D50_dorrie_dip);
+void func_80106D50_dorrie_dip(void) {
+    omObjData *obj = D_8010A238_dorrie_dip;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106DB8_dorrie_dip);
+    ((DorrieDipFlags *)obj->data)->flags |= 4;
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[2]].unk02, 0, 10, 0);
+}
+
+void func_80106DB8_dorrie_dip(s32 arg0) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            D_8010A1FC_dorrie_dip = i;
+            break;
+        }
+    }
+    func_80106E14_dorrie_dip(arg0, D_8010A1FC_dorrie_dip);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106E14_dorrie_dip);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107360_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801074CC_dorrie_dip);
+void func_801074CC_dorrie_dip(void) {
+    omAddPrcObj(func_801074F8_dorrie_dip, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801074F8_dorrie_dip);
 
@@ -38,23 +154,70 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107690_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801079D4_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107D08_dorrie_dip);
+void func_80107D08_dorrie_dip(void) {
+    DorrieDipFishWork *work = D_8010A23C_dorrie_dip->data;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107D58_dorrie_dip);
+    for (i = 0; i < 5; i++) {
+        work->flags[i] |= 2;
+        work->timer[i] = 0;
+        work->dist[i] = 1500.0f;
+    }
+}
+
+void func_80107D58_dorrie_dip(void) {
+    omObjData *obj = omAddObj(0xFE, 2, 3, -1, func_80107EE0_dorrie_dip);
+    func_80108128_dorrie_dip_ObjData *work;
+    DorrieDipAngleData *angles;
+
+    obj->data = HuMemAllocTag(sizeof(func_80108128_dorrie_dip_ObjData), 0x7918);
+    D_8010A234_dorrie_dip = obj;
+    work = obj->data;
+    angles = D_8010A230_dorrie_dip->data;
+    obj->model[0] = func_8000B108_main(0xA00EE, 0x4B9);
+    obj->model[1] = func_8000B108_main(9, 0x4A9);
+    func_8000B460_main(obj, 0, 0xA00EF);
+    func_8000B460_main(obj, 1, 0xA00F6);
+    func_8000B460_main(obj, 2, 0xA00F1);
+    func_8001C814_main(obj->model[0], 2, 2);
+    work->pos.x = sindf(angles->angle[D_8010A200_dorrie_dip]) * 450.0f;
+    work->pos.y = 1500.0f;
+    work->pos.z = cosdf(angles->angle[D_8010A200_dorrie_dip]) * 450.0f;
+    work->unk1C = 30.0f;
+    work->unk10 = 0;
+    work->unk14 = 0;
+    omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80107EE0_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108128_dorrie_dip);
+void func_80108128_dorrie_dip(void) {
+    func_80108128_dorrie_dip_ObjData *temp_data = D_8010A234_dorrie_dip->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108148_dorrie_dip);
+    temp_data->unk14 |= 1;
+    temp_data->unk0C = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108174_dorrie_dip);
+void func_80108148_dorrie_dip(void) {
+    omAddPrcObj(func_80108174_dorrie_dip, 80, 0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801081A8_dorrie_dip);
+void func_80108174_dorrie_dip(void) {
+    func_80107D08_dorrie_dip();
+    HuPrcSleep(0x1E);
+    func_80108128_dorrie_dip();
+    omDelPrcObj(NULL);
+}
+
+void func_801081A8_dorrie_dip(void) {
+    omAddPrcObj(func_801081D4_dorrie_dip, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801081D4_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108458_dorrie_dip);
+void func_80108458_dorrie_dip(void) {
+    omAddPrcObj(func_80108484_dorrie_dip, 80, 0, 0);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", D_8010A094_dorrie_dip);
 
@@ -76,11 +239,15 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", D_8010A194_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108484_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108678_dorrie_dip);
+void func_80108678_dorrie_dip(void) {
+    omAddPrcObj(func_801086A4_dorrie_dip, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801086A4_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108700_dorrie_dip);
+void func_80108700_dorrie_dip(void) {
+    omAddPrcObj(func_8010872C_dorrie_dip, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010872C_dorrie_dip);
 
@@ -96,11 +263,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108C6C_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108EA0_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801090C4_dorrie_dip);
+void func_801090C4_dorrie_dip(void) {
+    omAddPrcObj(func_801090F0_dorrie_dip, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801090F0_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801092E0_dorrie_dip);
+void func_801092E0_dorrie_dip(void) {
+    omAddPrcObj(func_8010930C_dorrie_dip, 80, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010930C_dorrie_dip);
 
@@ -108,9 +279,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109520_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801095FC_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801096F0_dorrie_dip);
+void func_801096F0_dorrie_dip(void) {
+    omAddPrcObj(func_80109738_dorrie_dip, 80, 0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010971C_dorrie_dip);
+void func_8010971C_dorrie_dip(void) {
+    D_8010A250_dorrie_dip &= ~2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109738_dorrie_dip);
 
@@ -120,6 +295,16 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109B28_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109C14_dorrie_dip);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109E1C_dorrie_dip);
+void func_80109E1C_dorrie_dip(s32 index) {
+    DorrieDipFishData *fish = D_8010A260_dorrie_dip->data;
+    DorrieDipAngleData *angles = D_8010A230_dorrie_dip->data;
+
+    fish->flags[index] |= 1;
+    fish->x[index] = sindf(angles->angle[index]) * 450.0f;
+    fish->y[index] = D_8010A22C_dorrie_dip;
+    fish->z[index] = cosdf(angles->angle[index]) * 450.0f;
+    func_8001C258_main(D_8010A260_dorrie_dip->model[index], 4, 0);
+    func_8001C814_main(D_8010A260_dorrie_dip->model[index], 2, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80109F00_dorrie_dip);

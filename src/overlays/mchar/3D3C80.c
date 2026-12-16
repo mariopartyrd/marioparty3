@@ -1,5 +1,10 @@
 #include "common.h"
 
+extern u16 D_80106E80_mchar;
+void func_80106E54_mchar(void);
+
+extern Vec D_80107A50_mchar;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_801059A0_mchar);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80105B38_mchar);
@@ -328,12 +333,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80105C4C_mchar);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_8010654C_mchar);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80106764_mchar);
+extern s32 D_80107A60_mchar[8][2];
+extern s32 D_80107AA0_mchar[8][2];
+extern s16 D_80107114_mchar;
+extern s16 D_80107118_mchar;
+
+void func_80106764_mchar(s16 arg0) {
+    void *data;
+    s16 i;
+
+    for (i = 0; i < 8; i++) {
+        if (D_80107AA0_mchar[i][1] != -1) {
+            func_8002D4B8_main(D_80107AA0_mchar[i][1]);
+        }
+        D_80107AA0_mchar[i][1] = D_80107AA0_mchar[i][0];
+        data = DataReadTemp(func_80017BB8_main(i, arg0));
+        D_80107AA0_mchar[i][0] = func_8001F1FC_main(data, 0);
+        DataCloseTemp(data);
+    }
+    func_8001C624_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], D_80107AA0_mchar[D_80107114_mchar][0], 0, 10, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80106898_mchar);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80106D7C_mchar);
+void func_80106D7C_mchar(void) {
+    D_80107A50_mchar.x = D_80107A50_mchar.y = D_80107A50_mchar.z = 0.0f;
+    CRot.x = CRot.y = CRot.z = 0.0f;
+    CZoom = 400.0f;
+    Center.x = Center.z = 0.0f;
+    Center.y = 64.0f;
+    gCameraList->fov[0] = 45.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80106DF8_mchar);
+void func_80106DF8_mchar(omObjData *obj) {
+    if (D_80106E80_mchar != 0 || D_800D530C_main != 0) {
+        WipeCreateOut(0, 8);
+        obj->func = (void *)func_80106E54_mchar;
+        HuAudSeqFadeOut(60);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80106E54_mchar);
+void func_80106E54_mchar(void) {
+    if (WipeStatGet() == 0) {
+        omOvlReturnEx(1);
+    }
+}

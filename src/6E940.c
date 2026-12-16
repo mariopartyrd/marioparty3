@@ -1,3 +1,6 @@
 #include "common.h"
+#include "PR/sndp.h"
 
-INCLUDE_ASM("asm/nonmatchings/6E940", func_8006DD40_main);
+void func_8006DD40_main(s16 id) {
+    D_800A2884_main->sndp->target = id;
+}

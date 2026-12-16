@@ -31,7 +31,7 @@ typedef struct UnkBowser2 {
 void func_8005A6B0_main(void);
 void func_80108D2C_koopa(void);
 void func_80109220_koopa(omObjData *);
-s32 func_8010926C_koopa(void);
+void func_8010926C_koopa(void);
 void func_801092D4_koopa(void);
 void func_80107724_koopa(void);
 s32 func_80107A9C_koopa(void);
@@ -142,6 +142,19 @@ s16 D_80109464_koopa[][2] = {
 };
 
 //.text
+void func_801092A0_koopa(void);
+
+void func_800F2A34_shared_board(void);
+void func_800EE740_shared_board(void);
+void func_800F27C4_shared_board(void);
+void MBModelClose(void);
+
+void MBModelInit(void);
+void func_800F26E8_shared_board(void);
+void func_800F2A20_shared_board(void);
+
+void func_80108360_koopa(s32);
+
 void func_801059A0_koopa(void) {
     s32 i;
 
@@ -170,7 +183,250 @@ void func_80105A8C_koopa(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80105AD8_koopa);
+extern u8 D_8010954A_koopa[];
+void *func_800E210C_minigame(s32, s32, s32);
+
+void func_80105AD8_koopa(omObjData *obj) {
+    s16 *p;
+    s32 i;
+    s32 idx = 0;
+    u16 speed;
+
+    switch (obj->work[0]) {
+        case 0:
+            obj->trans.y += 16.0f;
+            for (i = 0; i < 5; i++) {
+                p = D_80109518_koopa[i];
+                func_8005BA90_main(p[0], p[1] + p[3] / 2, p[2] + p[4] / 2 + (s16)obj->trans.y);
+            }
+            if (D_8010955E_koopa != -1) {
+                func_80054904_main(D_8010955E_koopa, 0, D_8010951A_koopa[0] + 0x64, (s32)obj->trans.y + D_8010951A_koopa[1] + 0x32);
+            }
+            if (D_8010955A_koopa != -1) {
+                func_80054904_main(D_8010955A_koopa, 0, D_8010951A_koopa[0] + 0x64, (s32)obj->trans.y + D_8010951A_koopa[1] - 0x1E);
+            }
+            for (i = 0; i < 2; i++) {
+                if (D_80109554_koopa[i] != -1) {
+                    func_80054904_main(D_80109554_koopa[i], 0, D_8010951A_koopa[0] + i * 200, (s32)obj->trans.y + D_8010951A_koopa[1] - 0x28);
+                }
+            }
+            if (obj->trans.y >= 288.0f) {
+                func_80105A8C_koopa();
+                D_80109350_koopa = func_800E210C_minigame(0x17, 0xC8, 1);
+                obj->work[0] = 1;
+                obj->scale.x = 0.5f;
+                obj->scale.z = -1.0f;
+                obj->scale.y = 0.0f;
+                obj->work[1] = 0;
+                obj->work[3] = 0;
+                obj->trans.z = 0.0f;
+                obj->rot.y = D_80109500_koopa;
+                if (D_80109504_koopa != 0) {
+                    for (i = 0; i < 5; i++) {
+                        if (D_8010954A_koopa[i] >= 8) {
+                            idx = i - (s32)obj->rot.y;
+                            break;
+                        }
+                    }
+                    if (idx < 0) {
+                        idx += 5;
+                    } else {
+                        idx %= 5;
+                    }
+                    obj->work[2] = idx;
+                } else {
+                    obj->work[2] = 0;
+                }
+                i = MBRand(100.0f);
+                obj->mdlcnt = (i < 60) ? 20 : (i < 90) ? 14
+                                                       : 8;
+                obj->mtncnt = 0;
+                func_80106FC8_koopa();
+            }
+            break;
+        case 1:
+            if (obj->trans.z == 0.0f) {
+                if (GwPlayer[D_801094F4_koopa].stat & 1) {
+                    obj->trans.z = 1.0f;
+                } else if (D_800C9520_main[GwPlayer[D_801094F4_koopa].pad] & 0x8000) {
+                    obj->trans.z = 1.0f;
+                }
+                if (obj->trans.z == 1.0f && D_80109350_koopa != NULL) {
+                    MBHelpWinKill(D_80109350_koopa);
+                    D_80109350_koopa = NULL;
+                }
+                if (D_80109504_koopa == 0) {
+                    for (i = 0;; i++) {
+                        idx = i + obj->work[1];
+                        if (idx < 0) {
+                            idx += 5;
+                        } else {
+                            idx %= 5;
+                        }
+                        if (D_8010954A_koopa[idx] < 8) {
+                            idx -= (s32)obj->rot.y;
+                            if (idx < 0) {
+                                idx += 5;
+                            } else {
+                                idx %= 5;
+                            }
+                            break;
+                        }
+                    }
+                    obj->work[2] = idx;
+                }
+            }
+            if (obj->mtncnt != 0) {
+                obj->scale.x = obj->mdlcnt / 100.0f;
+            }
+            obj->scale.z += obj->scale.x;
+            if (obj->scale.z >= 1.0f) {
+                if (obj->work[3] != 0 && obj->scale.x <= 0.08f) {
+                    obj->work[3]--;
+                }
+                obj->scale.z -= 1.0f;
+                if (obj->scale.y == 0.0f) {
+                    obj->work[1] = (obj->work[1] + 1) % 5;
+                } else {
+                    obj->work[1]--;
+                    if (obj->work[1] >= 0x80) {
+                        obj->work[1] = 4;
+                    }
+                }
+                func_80105A8C_koopa();
+            }
+            for (i = 0; i < 5; i++) {
+                p = D_80109518_koopa[i];
+                if (i == obj->work[1]) {
+                    func_8005FBF8_main(p[0], 0, 0xC8, 0);
+                    func_8005BEE0_main(p[0], 0x100);
+                    func_8005BE30_main(p[0], 0x2328);
+                } else {
+                    func_8005FBF8_main(p[0], 0x40, 0x40, 0x80);
+                    func_8005BEE0_main(p[0], 0);
+                    func_8005BE30_main(p[0], 0x2710);
+                }
+            }
+            if (obj->trans.z != 0.0f) {
+                if (obj->work[1] == obj->work[2] || obj->scale.x < 1.0f) {
+                    if (obj->mtncnt == 0) {
+                        obj->scale.x -= 0.01f;
+                    }
+                }
+            }
+            if (obj->scale.x <= 0.08f || obj->mtncnt != 0) {
+                if (obj->mtncnt == 0) {
+                    obj->scale.x = 0.08f;
+                }
+                if (obj->work[1] == obj->work[2] && obj->work[3] == 0 && obj->scale.z + obj->scale.x >= 1.0f) {
+                    if ((obj->rot.y > 0.0f ? obj->rot.y : 0.0f - obj->rot.y) <= 0.5f) {
+                        HuAudFXPlay(0x105);
+                        switch (D_8010954A_koopa[obj->work[2]]) {
+                            case 0:
+                            case 2:
+                            case 3:
+                            case 8:
+                            case 9:
+                                MBPlayerVibrate(D_801094F6_koopa, 2);
+                                break;
+                            case 1:
+                                MBPlayerVibrate(0, 2);
+                                MBPlayerVibrate(1, 2);
+                                MBPlayerVibrate(2, 2);
+                                MBPlayerVibrate(3, 2);
+                                break;
+                            case 4:
+                            case 5:
+                                MBPlayerVibrate(0, 3);
+                                MBPlayerVibrate(1, 3);
+                                MBPlayerVibrate(2, 3);
+                                MBPlayerVibrate(3, 3);
+                                break;
+                            case 6:
+                                MBPlayerVibrate(0, 4);
+                                MBPlayerVibrate(1, 4);
+                                MBPlayerVibrate(2, 4);
+                                MBPlayerVibrate(3, 4);
+                                break;
+                            case 7:
+                                MBPlayerVibrate(0, 5);
+                                MBPlayerVibrate(1, 5);
+                                MBPlayerVibrate(2, 5);
+                                MBPlayerVibrate(3, 5);
+                                break;
+                        }
+                        obj->work[0] = 2;
+                        obj->work[3] = 0x3C;
+                        func_8005D294_main(D_80109518_koopa[obj->work[1]][0]);
+                        if (D_8010954A_koopa[obj->work[1]] == 0) {
+                            func_8005B6BC_main(D_80109518_koopa[obj->work[1]][0], (u32)D_80109508_koopa, 0);
+                            func_8006022C_main((u32)D_80109508_koopa, 0);
+                        }
+                        func_8005B43C_main(D_80109518_koopa[obj->work[1]][0], D_80109354_koopa[D_8010954A_koopa[obj->work[1]]], -2, 4);
+                        func_8005C02C_main(D_80109518_koopa[obj->work[1]][0], 1);
+                        func_8005C154_main(D_80109518_koopa[obj->work[1]][0], 0xA0, 0xA0, 0xA0);
+                        func_8005FBF8_main(D_80109518_koopa[obj->work[1]][0], 0xFE, 0xFF, 0xD0);
+                        func_8005BDFC_main(D_80109518_koopa[obj->work[1]][0], 0);
+                    } else {
+                        obj->mtncnt = 1;
+                        if (obj->rot.y >= 0.5f) {
+                            obj->rot.y -= 1.0f;
+                            obj->work[2] = (obj->work[2] + 1) % 5;
+                        } else {
+                            obj->rot.y += 1.0f;
+                            obj->scale.y = 1.0f;
+                            obj->work[2]--;
+                            if (obj->work[2] >= 0x80) {
+                                obj->work[2] = 4;
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        case 2:
+            if (obj->work[3] == 0) {
+                obj->work[0] = 4;
+                func_80106A54_koopa();
+            } else {
+                obj->work[3]--;
+                obj->rot.z += 1.0f;
+                if (obj->rot.z >= 13.0f) {
+                    obj->rot.z -= 13.0f;
+                }
+            }
+            break;
+        case 3:
+            break;
+        case 4:
+            obj->trans.y -= 32.0f;
+            for (i = 0; i < 5; i++) {
+                p = D_80109518_koopa[i];
+                func_8005BA90_main(p[0], p[1] + p[3] / 2, p[2] + p[4] / 2 + (s16)obj->trans.y);
+            }
+            if (D_8010955E_koopa != -1) {
+                func_80054904_main(D_8010955E_koopa, 0, D_8010951A_koopa[0] + 0x64, (s32)obj->trans.y + D_8010951A_koopa[1] + 0x32);
+            }
+            if (D_8010955A_koopa != -1) {
+                func_80054904_main(D_8010955A_koopa, 0, D_8010951A_koopa[0] + 0x64, (s32)obj->trans.y + D_8010951A_koopa[1] - 0x1E);
+            }
+            for (i = 0; i < 2; i++) {
+                if (D_80109554_koopa[i] != -1) {
+                    func_80054904_main(D_80109554_koopa[i], 0, D_8010951A_koopa[0] + i * 200, (s32)obj->trans.y + D_8010951A_koopa[1] - 0x28);
+                }
+            }
+            if (obj->trans.y <= 0.0f) {
+                D_80109568_koopa = D_8010954A_koopa[obj->work[2]];
+                func_80106AB8_koopa();
+            }
+            break;
+    }
+    if (D_80109562_koopa != -1) {
+        for (i = 0; !(obj->rot.z < *(s8 *)D_801093A8_koopa[i]); i++) {
+        }
+        func_80054904_main(D_80109562_koopa, 0, (s8)D_801093A8_koopa[i][1] + 0x32, D_801093A4_koopa + obj->work[1] * 20);
+    }
+}
 
 s32 func_80106968_koopa(void) {
     return D_80109568_koopa;
@@ -497,9 +753,35 @@ INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80107DDC_koopa);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80108360_koopa);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801085E4_koopa);
+s32 func_801085E4_koopa(void) {
+    MBWinOpen(0x4217);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    func_80108360_koopa(0xB0036);
+    MBWinOpen(0x4218);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    MBWinOpen(0x420F);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    func_800E4A94_shared_board();
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80108664_koopa);
+s32 func_80108664_koopa(void) {
+    MBWinOpen(0x421A);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    func_80108360_koopa(0xB0037);
+    MBWinOpen(0x421B);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    MBWinOpen(0x420F);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    func_800E4B18_shared_board();
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801086E4_koopa);
 
@@ -511,13 +793,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80108BB0_koopa);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80108D2C_koopa);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801091C4_koopa);
+void func_801091C4_koopa(void) {
+    if (WipeStatGet() == 0) {
+        func_80109320_koopa();
+        func_801092A0_koopa();
+        func_800F4730_shared_board();
+        func_8005F524_main();
+        func_800EB09C_shared_board();
+        func_800EA694_shared_board();
+        omOvlReturnEx(1);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80109220_koopa);
+void func_80109220_koopa(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        WipeCreateOut(3, 20);
+        HuAudSeqFadeOut(60);
+        obj->func = (void *)func_801091C4_koopa;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_8010926C_koopa);
+void func_8010926C_koopa(void) {
+    MBModelInit();
+    func_800F26E8_shared_board();
+    func_800EE700_shared_board();
+    func_800F2A20_shared_board();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801092A0_koopa);
+void func_801092A0_koopa(void) {
+    func_800F2A34_shared_board();
+    func_800EE740_shared_board();
+    func_800F27C4_shared_board();
+    MBModelClose();
+}
 
 void func_801092D4_koopa(void) {
     Hu3DCamInit(1);

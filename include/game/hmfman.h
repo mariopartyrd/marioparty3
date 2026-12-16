@@ -13,37 +13,94 @@ typedef struct {
 } HmfModelData_Unk64_Unk3C_Struct;
 
 typedef struct {
-    u8 unk00;
-    char unk01[0x33];
-} HmfModelData_Unk64_Unk60_Unk54_Struct;
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ u8 unk02;
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u16 unk04[4];
+    /* 0x0C */ f32 unk0C[4];
+    /* 0x1C */ f32 unk1C[4];
+    /* 0x2C */ u8 unk2C[4];
+    /* 0x30 */ s16 unk30;
+    /* 0x32 */ s16 unk32;
+} HmfModelData_Unk64_Unk60_Unk54_Struct; // size: 0x34
 
 typedef struct {
-    char unk00[0x22];
+    char unk00[0x1C];
+    u8 unk1C;
+    u8 unk1D;
+    char unk1E[2];
+    s16 unk20;
     s16 unk22;
-    char unk24[4];
+    s16 unk24;
+    s16 unk26;
     s16 unk28;
     s16 unk2A;
-    char unk2C[0x24];
+    u16 unk2C;
+    u16 unk2E;
+    char unk30[0x12];
+    s16 unk42;
+    s16 unk44;
+    s16 unk46;
+    s16 unk48;
+    s16 unk4A;
+    s16 unk4C;
+    char unk4E[2];
     s32 unk50;
     HmfModelData_Unk64_Unk60_Unk54_Struct* unk54;
-    char unk58[0x10];
+    void *unk58;
+    s32 unk5C;
+    s32 unk60;
+    char unk64[4];
 } HmfModelData_Unk64_Unk60_Struct;
 
 typedef struct {
-    char unk00[0x18];
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ char unk04[0x14];
 } HmfModelData_Unk64_Unk8C_Struct;
 
 typedef struct {
     char unk00[2];
     s16 unk02;
-    char unk04[4];
-    s32 unk08;
+    s16 unk04;
+    char unk06[2];
+    f32 unk08;
 } HmfModelData_Unk64_Unk98_Struct;
 
 typedef struct {
-    char unk_00[0x30];
-    s32 unk_30;
-} HmfData_Unk84_Entry2;
+    /* 0x00 */ char unk_00[0x1C];
+    /* 0x1C */ u8 unk_1C;
+    /* 0x1D */ u8 unk_1D;
+    /* 0x1E */ u8 unk_1E;
+    /* 0x1F */ u8 unk_1F;
+    /* 0x20 */ char unk_20[2];
+    /* 0x22 */ u16 unk_22;
+    /* 0x24 */ u16 unk_24;
+    /* 0x26 */ u16 unk_26;
+    /* 0x28 */ void *unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+} HmfData_Unk84_Entry2; // size: 0x34
+
+typedef struct {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[0x26];
+    /* 0x28 */ Vec unk28;
+    /* 0x34 */ Vec unk34;
+    /* 0x40 */ Vec unk40;
+    /* 0x4C */ char unk4C[4];
+    /* 0x50 */ s16 *unk50;
+    /* 0x54 */ void *unk54;
+    /* 0x58 */ f32 unk58[4][4];
+} HmfData_Unk80_Entry; // size: 0x98
+
+typedef struct {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[0x46];
+    /* 0x48 */ void *unk48;
+    /* 0x4C */ char unk4C[0x40];
+} HmfData_Unk68_Entry; // size: 0x8C
 
 // New struct for the array at unk84 (0x10 bytes per entry)
 typedef struct {
@@ -55,6 +112,20 @@ typedef struct {
     u8 unkA[2];
     HmfData_Unk84_Entry2* unkC;  // Pointer to something with unk30 field
 } HmfData_Unk84_Entry;
+
+typedef struct {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ u8 unk02;
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ u8 unk05;
+    /* 0x06 */ u8 unk06;
+    /* 0x07 */ u8 unk07;
+    /* 0x08 */ u8 unk08;
+    /* 0x09 */ u8 unk09;
+    /* 0x0A */ u8 unk0A;
+} HmfData_Unk88_Entry; // size: 0xB
 
 typedef struct {
     /* 0x00 */ s8 unk00; // UnkLightData_unk02?
@@ -73,51 +144,85 @@ typedef struct {
     /* 0x01 */ s8 unk01;
     /* 0x02 */ char unk02[8];
     /* 0x0A */ u8 unk0A;
-    /* 0x0B */ s8 unk0B;
+    /* 0x0B */ u8 unk0B;
     /* 0x0C */ s8 unk0C;
     /* 0x0E */ s16 unk0E;
     /* 0x10 */ s16 unk10;
     /* 0x12 */ s16 unk12;  // Changed from char[2] since it's used as s16
     /* 0x14 */ s16 unk14;
-    /* 0x16 */ char unk16[0xA];
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s16 unk1A;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s16 unk1E;
     /* 0x20 */ s16 unk20;
-    /* 0x22 */ char unk22[0x16];
+    /* 0x22 */ char unk22[6];
+    /* 0x28 */ s16 unk28;
+    /* 0x2A */ s16 unk2A;
+    /* 0x2C */ char unk2C[0xC];
     /* 0x38 */ s32 unk38;
     /* 0x3C */ HmfModelData_Unk64_Unk3C_Struct* unk3C;
     /* 0x40 */ void* unk40;
     /* 0x44 */ Vtx* unk44[3];
     /* 0x50 */ void* unk50;
-    /* 0x54 */ char unk54[0xC];
+    /* 0x54 */ void *unk54;
+    /* 0x58 */ char unk58[4];
+    /* 0x5C */ u16 *unk5C;
     /* 0x60 */ HmfModelData_Unk64_Unk60_Struct* unk60;
-    /* 0x64 */ char unk64[0x20];
+    /* 0x64 */ s16 unk64;
+    /* 0x66 */ char unk66[2];
+    /* 0x68 */ HmfData_Unk68_Entry* unk68;
+    /* 0x6C */ char unk6C[0x14];
+    /* 0x80 */ HmfData_Unk80_Entry* unk80;
     /* 0x84 */ HmfData_Unk84_Entry* unk84;  // Array of entries
-    /* 0x88 */ char unk88[4];
+    /* 0x88 */ HmfData_Unk88_Entry* unk88;
     /* 0x8C */ HmfModelData_Unk64_Unk8C_Struct* unk8C;
     /* 0x90 */ HmfModelData_Unk64_Unk8C_Struct* unk90;
     /* 0x94 */ HmfModelData_Unk64_Unk8C_Struct* unk94;
     /* 0x98 */ HmfModelData_Unk64_Unk98_Struct* unk98;
-    /* 0x9C */ char unk9C[4];
-    /* 0xA0 */ s32 unkA0;
+    /* 0x9C */ void *unk9C;
+    /* 0xA0 */ f32 unkA0;
     /* 0xA4 */ f32 unkA4;
     /* 0xA8 */ f32 unkA8;
     /* 0xAC */ f32 unkAC;
-    /* 0xB0 */ char unkB0[4];
+    /* 0xB0 */ void *unkB0;
     /* 0xB4 */ s32 unkB4;
-    /* 0xB8 */ char unkB8[8];
+    /* 0xB8 */ char unkB8[4];
+    /* 0xBC */ void *unkBC;
     /* 0xC0 */ void* unkC0; // light data only?
-    /* 0xC4 */ char unkC4[4];
-    /* 0xC8 */ s32 unkC8;
-    /* 0xCC */ char unkCC[4];
+    /* 0xC4 */ void *unkC4;
+    /* 0xC8 */ u8 *unkC8;
+    /* 0xCC */ Gfx ***unkCC;
     /* 0xD0 */ s32 unkD0;
-    /* 0xD4 */ char unkD4[8];
+    /* 0xD4 */ void (*unkD4)(f32 (*)[4], f32, f32, f32);
+    /* 0xD8 */ void (*unkD8)(f32 (*)[4], f32, f32, f32);
 } HmfData;
 
 typedef struct {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+} HmfModelData_UnkBC_Unk58_Struct; // size: 0x30
+
+typedef struct {
     /* 0x00 */ s16 unk00;
-    /* 0x02 */ char unk02[2];
+    /* 0x02 */ s16 unk02;
     /* 0x04 */ u16 unk04;
-    /* 0x08 */ char unk08[0x10];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ char unk10[8];
     /* 0x18 */ void (*unk18)(s16);
+    /* 0x1C */ char unk1C[0x3C];
+    /* 0x58 */ HmfModelData_UnkBC_Unk58_Struct *unk58;
 } HmfModelData_UnkBC_Struct; // Size unknown
 
 typedef struct HmfModel {
@@ -135,7 +240,8 @@ typedef struct HmfModel {
     /* 0x0C */ s16 unk0C;
     /* 0x0E */ s16 unk0E;
     /* 0x10 */ s16 unk10;
-    /* 0x12 */ char unk12[6];
+    /* 0x12 */ char unk12[2];
+    /* 0x14 */ f32 unk14;
     /* 0x18 */ s32 unk18;
     /* 0x1C */ Vec pos;
     /* 0x28 */ Vec rot;
@@ -150,7 +256,8 @@ typedef struct HmfModel {
     /* 0x5C */ f32 unk5C;
     /* 0x60 */ f32 unk60;
     /* 0x64 */ HmfData* hmf;
-    /* 0x68 */ char unk68[8]; // 68 => 60 has size 0x68
+    /* 0x68 */ HmfData* unk68;
+    /* 0x6C */ HmfData* unk6C;
     /* 0x70 */ void (*unk70)(Gfx**, s32, s32);
     /* 0x74 */ f32 mtx[16];
     /* 0xB4 */ struct HmfModel* unkB4;
@@ -175,14 +282,14 @@ void func_8001C448_main(s16);
 s32 func_8001C514_main(s16);
 void func_8001C5B4_main(s16, s16);
 void func_8001C624_main(s16, s16, s16, s16, s16);
-void func_8001C6A8_main(s32, f32);
+void func_8001C6A8_main(s16, f32);
 f32 func_8001C7D0_main(s16 arg0);
 void func_8001C814_main(s16, s16, s16);
 void func_8001C8A8_main(s16, s16);
 void func_8001C8E4_main(s16, u32);
 void func_8001C92C_main(s16, f32);
-s32 func_8001C954_main(s16);
-void func_8001EF24_main(s32, s32, s32, s32, s32);
+void func_8001C954_main(s16);
+void func_8001EF24_main(s32, s32, s32, s32, u8);
 s32 func_8001F1FC_main(void*, s32);
 void func_8001F304_main(s16, s16);
 void func_8001F38C_main(s32, s32, s32);
