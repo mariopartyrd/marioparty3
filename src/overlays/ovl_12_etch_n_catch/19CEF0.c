@@ -245,7 +245,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010AD6
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C7F0_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010AEE4_etch_n_catch);
+typedef struct EtchFishWork {
+    /* 0x000 */ char unk000[0x15C];
+    /* 0x15C */ s32 timer;
+    /* 0x160 */ u8 sprite;
+    /* 0x161 */ char unk161[3];
+    /* 0x164 */ f32 scale;
+} EtchFishWork;
+extern u16 D_801113E8_etch_n_catch[];
+void func_8000BE5C_main(u16, f32, f32);
+
+void func_8010AEE4_etch_n_catch(EtchFishWork *work) {
+    if (work->timer < 16) {
+        work->scale -= 0.01f;
+    } else if (work->timer < 8) {
+        work->scale += 0.01f;
+    } else if (work->timer < 10) {
+        work->scale -= 0.01;
+    } else {
+        work->scale += 0.01;
+    }
+    func_8000BE5C_main(D_801113E8_etch_n_catch[work->sprite], work->scale, work->scale);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010AFB8_etch_n_catch);
 
