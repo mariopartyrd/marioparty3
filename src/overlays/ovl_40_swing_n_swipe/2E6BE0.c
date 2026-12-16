@@ -252,4 +252,26 @@ s32 func_8010BA40_swing_n_swipe(s16 index) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010BB88_swing_n_swipe);
+s32 func_8010BB88_swing_n_swipe(s16 index) {
+    f32 x;
+    f32 z;
+    f32 dx;
+    f32 dz;
+    s16 i;
+
+    x = HmfModelData[D_8010C170_swing_n_swipe[index].model].pos.x + cosdf(HmfModelData[D_8010C170_swing_n_swipe[index].model].rot.y - 90.0f) * 50.0f;
+    z = HmfModelData[D_8010C170_swing_n_swipe[index].model].pos.z - sindf(HmfModelData[D_8010C170_swing_n_swipe[index].model].rot.y - 90.0f) * 50.0f;
+    for (i = 0; i < 5; i++) {
+        if (index == i) {
+            continue;
+        }
+        dx = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.x;
+        dz = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.z;
+        dx -= x;
+        dz -= z;
+        if (HuSqrtf(dx * dx + dz * dz) < 150.0f) {
+            return 1;
+        }
+    }
+    return 0;
+}
