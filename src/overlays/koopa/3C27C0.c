@@ -390,7 +390,111 @@ s32 func_80107090_koopa(void) {
 const char D_801094C0_koopa[] = "%d";
 const char D_801094C4_koopa[] = "";
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_80107190_koopa);
+extern u8 D_8010954A_koopa[];
+void MBArrayShuffle(u8 *arr, s32 count);
+void func_80105AD8_koopa(omObjData *obj);
+s32 func_80107658_koopa(s32 arg0, s32 arg1);
+
+void func_80107190_koopa(void) {
+    u8 order[8];
+    u8 kind[5];
+    UnkBowser *src = D_8010937C_koopa;
+    s16 *box;
+    s32 r;
+    s32 i;
+
+    i = MBRand(256.0f);
+    if (i < 70) {
+        D_80109500_koopa = 0;
+    } else if (i < 115) {
+        D_80109500_koopa = 1;
+    } else if (i < 160) {
+        D_80109500_koopa = 2;
+    } else if (i < 185) {
+        D_80109500_koopa = 3;
+    } else if (i < 200) {
+        D_80109500_koopa = 4;
+    } else if (i < 225) {
+        D_80109500_koopa = -1;
+    } else if (i < 240) {
+        D_80109500_koopa = -2;
+    } else {
+        D_80109500_koopa = -3;
+    }
+    if (MBRand(70.0f) == 0) {
+        D_80109504_koopa = 1;
+    } else {
+        D_80109504_koopa = 0;
+    }
+    for (i = 0; i < 5; i++) {
+        box = D_80109518_koopa[i];
+        box[1] = src[i].unk_00;
+        box[2] = src[i].unk_02;
+        box[3] = src[i].unk_04;
+        box[4] = src[i].unk_06;
+        box[0] = func_8005A968_main(box[1] + box[3] / 2, box[2] + box[4] / 2, box[3], box[4], 0, 4);
+        func_80060144_main(box[0]);
+        func_8005BCA4_main(box[0], box[3] / 2, box[4] / 2);
+        func_8005BEE0_main(box[0], 0);
+        switch (i) {
+            case 0:
+            case 1:
+                kind[i] = 0;
+                break;
+            case 2:
+                kind[i] = MBRand(2.0f) + 8;
+                break;
+            case 3:
+            case 4:
+            retry:
+                r = MBRand(100.0f);
+                if (r < 20) {
+                    if (i == 4 && kind[3] == 1) {
+                        goto retry;
+                    }
+                    kind[i] = 1;
+                } else if (r < 60) {
+                    if (i == 4 && kind[3] >= 2 && kind[3] < 4) {
+                        goto retry;
+                    }
+                    kind[i] = MBRand(2.0f) + 2;
+                } else if (r < 90) {
+                    if (i == 4 && kind[3] >= 4 && kind[3] < 6) {
+                        goto retry;
+                    }
+                    kind[i] = MBRand(2.0f) + 4;
+                } else {
+                    if (i == 4 && kind[3] >= 6 && kind[3] < 8) {
+                        goto retry;
+                    }
+                    kind[i] = MBRand(2.0f) + 6;
+                    if (kind[i] == 6 && func_80107090_koopa() != 0) {
+                        goto retry;
+                    }
+                }
+                break;
+        }
+    }
+    MBArrayShuffle(order, 4);
+    for (i = 0; i < 5; i++) {
+        D_8010954A_koopa[i] = kind[order[i]];
+    }
+    for (i = 0; i < 5; i++) {
+        box = D_80109518_koopa[i];
+        if (D_8010954A_koopa[i] == 0) {
+            sprintf(D_80109508_koopa, D_801094C0_koopa, func_80107658_koopa(0, D_801094F4_koopa));
+            func_8005B6BC_main(box[0], (u32)D_80109508_koopa, 0);
+            func_8006022C_main((u32)D_80109508_koopa, 0);
+        }
+        func_8005B43C_main(box[0], D_80109354_koopa[D_8010954A_koopa[i]], -2, 4);
+        func_8005BDFC_main(box[0], 0);
+    }
+    D_80109550_koopa = omAddObj(0x8000, 0, 0, -1, func_80105AD8_koopa);
+    D_80109550_koopa->work[0] = 3;
+    D_80109550_koopa->trans.y = 0.0f;
+    D_80109550_koopa->rot.z = 0.0f;
+    func_80106C78_koopa();
+}
 
 void func_80107648_koopa(void) {
     D_80109550_koopa->work[0] = 0;
