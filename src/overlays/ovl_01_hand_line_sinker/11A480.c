@@ -12,8 +12,12 @@ void func_80105D28_hand_line_sinker(omObjData *);
 extern omObjData **D_8010C100_hand_line_sinker;
 
 void func_800335BC_main(char *, void *);
-extern s32 D_8010C104_hand_line_sinker;
-extern s32 D_8010C108_hand_line_sinker;
+typedef struct HlsTexSize {
+    /* 0x00 */ u16 w;
+    /* 0x02 */ u16 h;
+} HlsTexSize;
+extern HlsTexSize D_8010C104_hand_line_sinker;
+extern f32 D_8010C108_hand_line_sinker;
 void func_80105FA4_hand_line_sinker(omObjData *);
 
 extern s32 D_8010BFA0_hand_line_sinker[2];
@@ -58,11 +62,19 @@ void func_80105EE8_hand_line_sinker(omObjData *obj) {
     func_8001C814_main(obj->model[2], 2, 2);
     func_800335BC_main("m201_3mizu_DEF", &D_8010C104_hand_line_sinker);
     func_8001C954_main(obj->model[1]);
-    D_8010C108_hand_line_sinker = 0;
+    D_8010C108_hand_line_sinker = 0.0f;
     obj->func = func_80105FA4_hand_line_sinker;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80105FA4_hand_line_sinker);
+void func_8001E888_main(s16, f32, f32, s32, s32, char *, s32);
+extern u8 D_800D6A90_main;
+
+void func_80105FA4_hand_line_sinker(omObjData *obj) {
+    if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+        D_8010C108_hand_line_sinker += 0.1f;
+    }
+    func_8001E888_main(obj->model[1], D_8010C108_hand_line_sinker, 0.0f, D_8010C104_hand_line_sinker.w, D_8010C104_hand_line_sinker.h, "m201_00-grid6", 0);
+}
 
 void func_80106040_hand_line_sinker(omObjData *obj) {
     obj->trans.z = 5000.0f;
