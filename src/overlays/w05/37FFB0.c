@@ -6733,7 +6733,47 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011A8D8_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011ABEC_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011AD34_w05);
+extern Vec2f D_8011EF38_w05[];
+void func_800ED5E0_shared_board(Vec *, Vec *, Vec *, f32);
+
+s32 func_8011AD34_w05(s32 which) {
+    Vec pos[4];
+    GW_PLAYER *player;
+    SpaceData *space;
+    s32 id;
+    s32 count;
+    s32 i;
+
+    switch (which) {
+        case 0:
+            id = 0x36;
+            space = MBMasuGet(0x36);
+            break;
+        case 1:
+            id = 0x1B;
+            space = MBMasuGet(0x1B);
+            break;
+        case 2:
+            id = 0x43;
+            space = MBMasuGet(0x43);
+            break;
+        default:
+            id = 0x11;
+            space = MBMasuGet(0x11);
+            break;
+    }
+    for (i = 0, count = 0; i < 4; i++) {
+        player = MBPlayerGet(i);
+        if (id == MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+            HuVecCopy3F(&pos[i], &space->coords);
+            pos[i].x += D_8011EF38_w05[count].x;
+            pos[i].z += D_8011EF38_w05[count].y;
+            func_800ED5E0_shared_board(&player->player_obj->coords, &pos[i], &player->player_obj->coords, 2.0f);
+            count++;
+        }
+    }
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011AEA4_w05);
 
