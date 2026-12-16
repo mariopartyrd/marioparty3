@@ -1531,7 +1531,20 @@ void func_80108A8C_w02(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80108AC4_w02);
+extern s16 D_8011D0B8_w02[3][3];
+extern s32 D_8011D0CC_w02[];
+extern void *D_8011CA3C_w02[];
+
+void func_80108AC4_w02(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x26 && !(player->rev & 0x80)) {
+        MBMoveNextMasuSet(-1, 0, 0);
+        player->rev &= ~1;
+    } else {
+        func_80115FEC_w02(D_8011D0B8_w02, D_8011D0CC_w02, D_8011CA3C_w02);
+    }
+}
 
 void func_80108B6C_w02(void) {
     func_80115FEC_w02(D_8011D100_w02, D_8011D114_w02, D_8011CB8C_w02);
