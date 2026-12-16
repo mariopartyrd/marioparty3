@@ -22,7 +22,7 @@ void func_80105FA4_hand_line_sinker(omObjData *);
 
 extern s32 D_8010BFA0_hand_line_sinker[2];
 extern s16 D_8010C148_hand_line_sinker[2][6];
-extern s32 D_8010C160_hand_line_sinker[6];
+extern omObjData *D_8010C160_hand_line_sinker[6];
 void func_8001C2FC_main(s16 arg0, s32 arg1, s32 arg2);
 
 typedef struct HlsFollow {
@@ -344,7 +344,44 @@ void func_8010A5F0_hand_line_sinker(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010A6D0_hand_line_sinker);
+typedef struct HlsAttachWork {
+    /* 0x00 */ omObjData *parent;
+    /* 0x04 */ Vec ofs;
+    /* 0x10 */ Vec rot;
+} HlsAttachWork;
+extern omObjFunc D_8010BFA8_hand_line_sinker[];
+
+void func_8010A6D0_hand_line_sinker(omObjData *parent, u16 type, Vec *ofs, Vec *rot) {
+    HlsAttachWork *work;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        if (D_8010C160_hand_line_sinker[i] == NULL) {
+            break;
+        }
+    }
+    if (i == 6) {
+        return;
+    }
+    D_8010C160_hand_line_sinker[i] = omAddObj(40, 1, 0, -1, D_8010BFA8_hand_line_sinker[type]);
+    D_8010C160_hand_line_sinker[i]->data = HuMemAllocTag(sizeof(HlsAttachWork), 0x7918);
+    work = D_8010C160_hand_line_sinker[i]->data;
+    D_8010C160_hand_line_sinker[i]->work[0] = i;
+    func_8001C258_main(D_8010C148_hand_line_sinker[type][i], 4, 0);
+    D_8010C160_hand_line_sinker[i]->model[0] = D_8010C148_hand_line_sinker[type][i];
+    func_8001C6A8_main(D_8010C160_hand_line_sinker[i]->model[0], 0.0f);
+    work->parent = parent;
+    work->ofs = *ofs;
+    work->rot = *rot;
+    if (parent == NULL) {
+        omSetTra(D_8010C160_hand_line_sinker[i], ofs->x, ofs->y, ofs->z);
+    } else {
+        omSetTra(D_8010C160_hand_line_sinker[i], parent->trans.x + ofs->x, parent->trans.y + ofs->y, parent->trans.z + ofs->z);
+    }
+    omSetRot(D_8010C160_hand_line_sinker[i], rot->x, rot->y, rot->z);
+    Hu3DModelPosSet(D_8010C160_hand_line_sinker[i]->model[0], D_8010C160_hand_line_sinker[i]->trans.x, D_8010C160_hand_line_sinker[i]->trans.y, D_8010C160_hand_line_sinker[i]->trans.z);
+    Hu3DModelRotSet(D_8010C160_hand_line_sinker[i]->model[0], D_8010C160_hand_line_sinker[i]->rot.x, D_8010C160_hand_line_sinker[i]->rot.y, D_8010C160_hand_line_sinker[i]->rot.z);
+}
 
 void func_8010A904_hand_line_sinker(omObjData *obj) {
     HlsFollow *work = obj->data;
