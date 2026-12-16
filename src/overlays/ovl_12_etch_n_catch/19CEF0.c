@@ -241,18 +241,42 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80109EB
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010AB7C_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010AD6C_etch_n_catch);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C7F0_etch_n_catch);
-
 typedef struct EtchFishWork {
     /* 0x000 */ char unk000[0x15C];
     /* 0x15C */ s32 timer;
     /* 0x160 */ u8 sprite;
-    /* 0x161 */ char unk161[3];
+    /* 0x161 */ u8 swingDir;
+    /* 0x162 */ char unk162[2];
     /* 0x164 */ f32 scale;
+    /* 0x168 */ char unk168[8];
+    /* 0x170 */ f32 angle;
+    /* 0x174 */ f32 baseAngle;
 } EtchFishWork;
 extern u16 D_801113E8_etch_n_catch[];
+
+void func_8000BF00_main(u16, f32);
+
+void func_8010AD6C_etch_n_catch(EtchFishWork *work) {
+    f32 diff;
+
+    if (work->swingDir == 0) {
+        work->angle += 2.0f;
+        diff = work->angle - work->baseAngle;
+        if ((diff > 0.0f ? diff : 0.0f - (work->angle - work->baseAngle)) >= 30.0f) {
+            work->swingDir = 1;
+        }
+    } else {
+        work->angle -= 2.0f;
+        diff = work->angle - work->baseAngle;
+        if ((diff > 0.0f ? diff : 0.0f - (work->angle - work->baseAngle)) >= 30.0f) {
+            work->swingDir = 0;
+        }
+    }
+    func_8000BF00_main(D_801113E8_etch_n_catch[work->sprite], work->angle);
+}
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C7F0_etch_n_catch);
+
 void func_8000BE5C_main(u16, f32, f32);
 
 void func_8010AEE4_etch_n_catch(EtchFishWork *work) {
