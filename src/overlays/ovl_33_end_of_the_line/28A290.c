@@ -771,7 +771,71 @@ void func_8010B4EC_end_of_the_line(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B588_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010B640_end_of_the_line);
+extern s16 D_8010C766_end_of_the_line;
+extern f32 D_8010C668_end_of_the_line;
+void func_8000BE5C_main(u16, f32, f32);
+
+void func_8010B640_end_of_the_line(omObjData *obj) {
+    s32 idx;
+    EotlMainWork *main;
+    EndOfTheLineWork *other;
+    EotlRect *scissor;
+    EotlRect *view;
+    s16 w;
+
+    idx = ((EndOfTheLineWork *)((omObjData *)obj->work[0])->data)->index;
+    main = D_8010C738_end_of_the_line->data;
+    other = D_8010C73C_end_of_the_line[idx ^ 1]->data;
+    if (obj->work[2] == 0) {
+        D_8010C766_end_of_the_line = 1;
+        view = &D_8010C610_end_of_the_line[idx];
+        scissor = &D_8010C600_end_of_the_line[idx];
+        if (idx == 0) {
+            D_8010C5CC_end_of_the_line += 4.0f;
+            if (D_8010C5CC_end_of_the_line >= 320.0f) {
+                D_8010C5CC_end_of_the_line = 320.0f;
+                obj->work[2] = 1;
+            }
+            func_8000BBD4_main(main->sprA[idx], D_8010C5CC_end_of_the_line - 160.0f, 120);
+            func_8000BBD4_main(main->sprA[1], D_8010C5CC_end_of_the_line + 160.0f, 120);
+            func_8000BBD4_main(main->sprB[2], D_8010C5CC_end_of_the_line, 120);
+            func_8000BBD4_main(main->se[other->index + 4], D_8010C5D0_end_of_the_line[other->index] + D_8010C5CC_end_of_the_line, 120);
+            func_8000BBD4_main(main->se[other->index + 2], D_8010C5D0_end_of_the_line[other->index] + D_8010C5CC_end_of_the_line, 120);
+            func_8000BBD4_main(main->se[other->index], D_8010C5D0_end_of_the_line[other->index] + D_8010C5CC_end_of_the_line, 120);
+            scissor->x1 = scissor->x1 + 4.0f;
+            ScissorSet(idx, scissor->x0, scissor->y0, scissor->x1, scissor->y1);
+            ScissorSet(1, scissor->x1 + 1, D_8010C600_end_of_the_line[1].y0, D_8010C600_end_of_the_line[1].x1, D_8010C600_end_of_the_line[1].y1);
+            w = view->x1 + (D_8010C5CC_end_of_the_line - 160.0f) * 320.0f / 159.0f;
+            ViewportSet(idx, view->x0, view->y0, 511.0f, w, view->y1, 511.0f);
+        } else {
+            D_8010C5CC_end_of_the_line -= 4.0f;
+            if (D_8010C5CC_end_of_the_line <= 0.0f) {
+                D_8010C5CC_end_of_the_line = 0.0f;
+                obj->work[2] = 1;
+            }
+            func_8000BBD4_main(main->sprA[idx], D_8010C5CC_end_of_the_line + 160.0f, 120);
+            func_8000BBD4_main(main->sprA[0], D_8010C5CC_end_of_the_line - 160.0f, 120);
+            func_8000BBD4_main(main->sprB[2], D_8010C5CC_end_of_the_line, 120);
+            func_8000BBD4_main(main->se[other->index + 4], D_8010C5D0_end_of_the_line[other->index] + D_8010C5CC_end_of_the_line, 120);
+            func_8000BBD4_main(main->se[other->index + 2], D_8010C5D0_end_of_the_line[other->index] + D_8010C5CC_end_of_the_line, 120);
+            func_8000BBD4_main(main->se[other->index], D_8010C5D0_end_of_the_line[other->index] + D_8010C5CC_end_of_the_line, 120);
+            scissor->x0 = scissor->x0 - 4.0f;
+            ScissorSet(idx, scissor->x0, scissor->y0, scissor->x1, scissor->y1);
+            ScissorSet(0, D_8010C600_end_of_the_line[0].x0, D_8010C600_end_of_the_line[0].y0, D_8010C600_end_of_the_line[1].x0 - 1, D_8010C600_end_of_the_line[0].y1);
+            w = view->x1 - (160.0f - D_8010C5CC_end_of_the_line) * 320.0f / 159.0f;
+            ViewportSet(idx, view->x0, view->y0, 511.0f, w, view->y1, 511.0f);
+        }
+    }
+    D_8010C668_end_of_the_line = 1.0f;
+    D_8010C7A0_end_of_the_line[idx].x = 400.0f;
+    D_8010C7A0_end_of_the_line[idx].y = 400.0f;
+    D_8010C7A0_end_of_the_line[idx].z = 0.0f;
+    D_8010C788_end_of_the_line[idx].x = 1660.0f;
+    D_8010C788_end_of_the_line[idx].y = 1030.0f;
+    D_8010C788_end_of_the_line[idx].z = 810.0f;
+    func_8000BE5C_main(main->sprA[idx], 1.0f, 1.0f);
+    Hu3DCamSetPerspective(idx, 33.0f, 80.0f, 20000.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010BE24_end_of_the_line);
 
