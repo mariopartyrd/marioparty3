@@ -6144,7 +6144,33 @@ void func_8011614C_w05(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80116358_w05);
+void func_800DCA64_shared_board(s32);
+void func_800DC128_shared_board(s32);
+void func_80115C28_w05(s32);
+
+void func_80116358_w05(void) {
+    GW_SYSTEM *sys = &GwSystem;
+    GW_PLAYER *player = MBPlayerGet(-1);
+    f32 scale;
+
+    if (player->rev & 8) {
+        func_800DCA64_shared_board(sys->current_player_index);
+        GWBoardFlagSet(0x10);
+        GwSystem.slow_dice_flags &= ~(1 << sys->current_player_index);
+        MBDlgWinExec(-1, 0x4219);
+        if (D_80120870_w05[sys->current_player_index] != NULL) {
+            for (scale = 1.0f; scale >= 0.0f; scale -= 0.08f) {
+                HuVecCopyXYZ(&D_80120870_w05[sys->current_player_index]->scale, scale, scale, scale);
+                HuPrcVSleep();
+            }
+        }
+        func_80115C28_w05(sys->current_player_index);
+        player->rev &= ~0x28;
+        MBPlayerVibrate(-1, 2);
+        func_800DC128_shared_board(sys->current_player_index);
+        HuPrcSleep(15);
+    }
+}
 
 void func_801164B8_w05() {
     void *data;
