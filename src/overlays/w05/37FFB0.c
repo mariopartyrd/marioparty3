@@ -1406,7 +1406,33 @@ void func_80108720_w05(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108798_w05);
+s32 func_80108798_w05(void) {
+    s32 ret = 1;
+    s32 i;
+    s32 item;
+
+    for (i = 0; i < 3; i++) {
+        item = GwPlayer[GwSystem.current_player_index].itemNo[i];
+        switch (GwSystem.boardData.halfWordBytes[2]) {
+            case 0:
+                if (item == 1) {
+                    ret = 0;
+                }
+                break;
+            case 1:
+                if (item == 0) {
+                    ret = 0;
+                }
+                break;
+            case 2:
+                if (item == 2) {
+                    ret = 0;
+                }
+                break;
+        }
+    }
+    return ret;
+}
 
 void func_80108830_w05(s32 masu, s32 nextLink, s32 nextIdx) {
     GW_PLAYER *player = MBPlayerGet(-1);
