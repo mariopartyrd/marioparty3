@@ -231,6 +231,9 @@ void func_80113274_option(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3);
 
 void func_80013350_main(s32);
 
+void func_80033910_main(HmfData *);
+s16 func_80113218_option(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_801059D0_option);
 
 void func_80105C14_option(void) {
@@ -620,7 +623,14 @@ s32 func_8010FE00_option(void) {
     return D_801147E0_option.obj != NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010FE10_option);
+void func_8010FE10_option(void) {
+    if (D_801147E0_option.obj != NULL) {
+        func_80033910_main(HmfModelData[func_80113218_option(2)].hmf);
+        HuAudFXStop((s16)D_801147E0_option.arg);
+        omDelObj(D_801147E0_option.obj);
+        D_801147E0_option.obj = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010FE84_option);
 
