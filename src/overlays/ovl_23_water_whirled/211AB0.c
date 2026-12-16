@@ -246,7 +246,71 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80106A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80106DB8_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801071BC_water_whirled);
+typedef struct WaterWhirledMgWork {
+    char pad0[3];
+    u8 unk03;
+    u8 unk04;
+    char pad5[0xAF];
+} WaterWhirledMgWork;
+void *HuMemAllocTag(s32 size, s16 tag);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1370_minigame(omObjData *, s32, s32);
+void func_800E147C_minigame(omObjData *);
+extern f32 D_800EB73C_minigame;
+void func_80106DB8_water_whirled(omObjData *);
+
+void func_801071BC_water_whirled(omObjData *obj) {
+    WaterWhirledMgWork *work;
+
+    obj->model[0] = func_8000B0A0_main(0x440000, 0x4C9);
+    obj->model[1] = func_8000B0A0_main(0x440001, 0x4C9);
+    obj->model[2] = func_8000B0A0_main(0x440003, 0x8C9);
+    obj->model[3] = Hu3DModelLink(obj->model[2]);
+    obj->model[4] = func_8000B0A0_main(0x440004, 0x8C9);
+    obj->model[5] = Hu3DModelLink(obj->model[4]);
+    obj->model[6] = func_8000B0A0_main(0x440005, 0x8C9);
+    obj->model[7] = Hu3DModelLink(obj->model[6]);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    work = HuMemAllocTag(0xB4, 0x7918);
+    obj->data = work;
+    memset(work, 0, 0xB4);
+    obj->func = func_80106DB8_water_whirled;
+    work->unk03 = 1;
+    CZoom = 12000.0f;
+    CRot.x = 319.0f;
+    CRot.y = 0.0f;
+    Center.x = -224.0f;
+    Center.y = 300.0f;
+    Center.z = 300.0f;
+    func_800E147C_minigame(obj);
+    func_800E1370_minigame(obj, 1, 0);
+    func_800E1304_minigame(obj, 0.2f);
+    func_800E1310_minigame(obj, D_800EB73C_minigame);
+    func_800E131C_minigame(obj, 25.0f);
+    work->unk04 = 0;
+    func_8001C2FC_main(obj->model[1], 0x20000, 0x20000);
+    func_8001C448_main(obj->model[1]);
+    func_8001C954_main(obj->model[1]);
+    Hu3DModelPosSet(obj->model[2], -2400.0f, 0.0f, -1400.0f);
+    Hu3DModelPosSet(obj->model[3], 2700.0f, 0.0f, -900.0f);
+    Hu3DModelPosSet(obj->model[4], 1000.0f, 300.0f, -1950.0f);
+    Hu3DModelPosSet(obj->model[5], -2400.0f, 500.0f, -2000.0f);
+    Hu3DModelPosSet(obj->model[6], -1300.0f, 500.0f, -2050.0f);
+    Hu3DModelPosSet(obj->model[7], 2000.0f, 100.0f, -2500.0f);
+    func_8001C814_main(obj->model[2], 2, 2);
+    func_8001C814_main(obj->model[3], 2, 2);
+    func_8001C814_main(obj->model[4], 2, 2);
+    func_8001C814_main(obj->model[5], 2, 2);
+    func_8001C814_main(obj->model[6], 2, 2);
+    func_8001C814_main(obj->model[7], 2, 2);
+    omSetStatBit(obj, 0xA0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010750C_water_whirled);
 
