@@ -65,7 +65,7 @@ typedef struct MgPoolWork {
     /* 0x12 */ s16 unk_12;
     /* 0x14 */ s16 unk_14;
     /* 0x16 */ s16 unk_16;
-    /* 0x18 */ s32 unk_18;
+    /* 0x18 */ f32 unk_18;
     /* 0x1C */ s32 unk_1C;
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ s32 unk_24;
@@ -287,7 +287,41 @@ void func_8010ACE4_messy_memory(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010AD40_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010B32C_messy_memory);
+typedef struct MessyCardOfs {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+} MessyCardOfs;
+extern MessyCardOfs D_80110FE0_messy_memory[];
+extern s32 D_801111EC_messy_memory[][2];
+extern HuSprite_Unk84_Struct *D_80111660_messy_memory[];
+extern u8 D_80115D72_messy_memory[];
+extern u8 D_80111658_messy_memory[];
+void func_80106800_messy_memory(Gfx **, s32, s32);
+void func_8010AD40_messy_memory(omObjData *);
+
+void func_8010B32C_messy_memory(omObjData *obj) {
+    MgPoolWork *slot;
+    s16 i;
+    s32 chr = GwPlayer[obj->work[0]].chr;
+
+    slot = &D_80111700_messy_memory[obj->work[0]];
+
+    slot->unk_40 = func_8000B838_main(D_801111EC_messy_memory[chr][0]);
+    D_80111660_messy_memory[obj->work[0]] = func_80055194_main(slot->unk_40);
+    for (i = 0; i < 4; i++) {
+        if (obj->work[0] == i) {
+            slot->unk_44.x = D_80110FE0_messy_memory[obj->work[0]].x + 88.0f;
+            slot->unk_44.y = D_80110FE0_messy_memory[obj->work[0]].y + 63.0f;
+        }
+    }
+    slot->unk_5C.x = slot->unk_5C.y = slot->unk_18 = 0.1f;
+    D_80115D72_messy_memory[obj->work[0]] = 0xFF;
+    D_80111658_messy_memory[obj->work[0]] = 0;
+    if (obj->work[0] == 3) {
+        func_8001C8A8_main(func_8001AC8C_main(0, func_80106800_messy_memory, 2), 1);
+    }
+    obj->func = func_8010AD40_messy_memory;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010B4CC_messy_memory);
 
