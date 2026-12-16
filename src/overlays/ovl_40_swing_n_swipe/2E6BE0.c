@@ -201,7 +201,49 @@ void func_80106290_swing_n_swipe(omObjData *obj) {
     func_8010A780_swing_n_swipe();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801064A4_swing_n_swipe);
+extern s32 D_800A178C_main[][6];
+extern s16 D_8010BD4A_swing_n_swipe;
+extern s16 D_8010BD4C_swing_n_swipe;
+void func_8010AA3C_swing_n_swipe(void);
+
+void func_801064A4_swing_n_swipe(omObjData *obj) {
+    s16 i;
+
+    switch (D_8010BD4A_swing_n_swipe) {
+        case 0:
+            if (D_8010C13C_swing_n_swipe == 0) {
+                D_8010C154_swing_n_swipe = 4;
+            } else if (D_8010C13C_swing_n_swipe == 1) {
+                D_8010C146_swing_n_swipe = 3;
+                D_8010C148_swing_n_swipe = 3;
+            }
+            D_8010BD4A_swing_n_swipe++;
+            break;
+        case 1:
+            if (D_8010BD4C_swing_n_swipe++ >= 90) {
+                D_8010BD4A_swing_n_swipe++;
+            }
+            break;
+        case 2:
+            if (D_8010C13C_swing_n_swipe == 0) {
+                func_800E5690_minigame(D_8010C140_swing_n_swipe, 6);
+                func_80045ED0_main(D_800A178C_main[GwPlayer[D_8010C144_swing_n_swipe].chr][0] | 0x35);
+            } else if (D_8010C13C_swing_n_swipe == 1) {
+                HuAudFXPlay(0x4F6);
+                func_800E5690_minigame(D_8010C140_swing_n_swipe, 7);
+                func_80045ED0_main(D_800A178C_main[GwPlayer[D_8010C144_swing_n_swipe].chr][0] | 0x38);
+                for (i = 0; i < 5; i++) {
+                    D_8010C14A_swing_n_swipe[i] = 4;
+                }
+            }
+            obj->func = func_80105EE0_swing_n_swipe;
+            break;
+    }
+    func_80106AD0_swing_n_swipe();
+    func_801092B4_swing_n_swipe();
+    func_801099E8_swing_n_swipe();
+    func_8010AA3C_swing_n_swipe();
+}
 
 void func_801066BC_swing_n_swipe(omObjData *obj) {
     WipeCreateOut(0, 16);
