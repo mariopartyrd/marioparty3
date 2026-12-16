@@ -215,7 +215,38 @@ void func_80105FA0_w10(void) {
     HuPrcChildWait();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105FDC_w10);
+extern s32 D_8010B8C0_w10[];
+
+W10SprWork *func_80105FDC_w10(s16 index, s16 x, s16 y) {
+    W10SprWork *work = HuMemMemoryAllocTemp(sizeof(W10SprWork));
+    void *data;
+
+    work->grpId = HuSprGrpCreate(3, 0);
+    data = DataRead(0x130000);
+    work->sprId[0] = func_80055810_main(data);
+    func_80055024_main(work->grpId, 0, work->sprId[0], 0);
+    HuSprPriSet(work->grpId, 0, 11);
+    HuSprAttrSet(work->grpId, 0, 0x1000);
+    func_80054904_main(work->grpId, 0, x + 5, y);
+    DataClose(data);
+    data = DataRead(0x130001);
+    work->sprId[1] = func_80055810_main(data);
+    func_80055024_main(work->grpId, 1, work->sprId[1], 0);
+    HuSprPriSet(work->grpId, 1, 12);
+    HuSprAttrSet(work->grpId, 1, 0x1000);
+    func_80054904_main(work->grpId, 1, x + 5, y);
+    func_80055458_main(work->grpId, 1, 0xFF);
+    func_80055420_main(work->grpId, 1, 0x1F, 0xB0, 0x3F);
+    DataClose(data);
+    data = DataRead(D_8010B8C0_w10[index]);
+    work->sprId[2] = func_80055810_main(data);
+    func_80055024_main(work->grpId, 2, work->sprId[2], 0);
+    HuSprPriSet(work->grpId, 2, 10);
+    HuSprAttrSet(work->grpId, 2, 0x1000);
+    func_80054904_main(work->grpId, 2, x, y);
+    DataClose(data);
+    return work;
+}
 
 void func_801061E8_w10(W10SprWork *work) {
     HuSprKill(work->sprId[0]);
