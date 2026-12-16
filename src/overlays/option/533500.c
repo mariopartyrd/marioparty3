@@ -234,6 +234,8 @@ void func_80013350_main(s32);
 void func_80033910_main(HmfData *);
 s16 func_80113218_option(s32);
 
+void func_80109730_option(Vec *, Vec *, Vec *, f32, Vec *, f32 *, f32 *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_801059D0_option);
 
 void func_80105C14_option(void) {
@@ -466,7 +468,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109730_option);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109908_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_8010998C_option);
+void func_8010998C_option(Vec *eye, Vec *at, Vec *up, f32 x, f32 y, f32 z, s32 *outX, s32 *outY) {
+    Vec pos;
+    f32 sx;
+    f32 sy;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+    func_80109730_option(eye, at, up, gCameraList->fov[0], &pos, &sx, &sy);
+    *outX = sx;
+    *outY = sy;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80109A0C_option);
 
