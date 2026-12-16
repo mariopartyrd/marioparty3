@@ -363,7 +363,51 @@ void func_80107E84_bowser_toss(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801080D0_bowser_toss);
+extern f32 D_8010F270_bowser_toss[];
+
+f32 func_801080D0_bowser_toss(f32 power, f32 target, f32 fallback) {
+    f32 pos[2];
+    f32 vel[2];
+    f32 angle;
+    f32 speed;
+
+    angle = 360.0f - power * 85.0f;
+    for (speed = 0.5f; speed < 1.0f; speed += 0.01f) {
+        pos[0] = D_8010F270_bowser_toss[0];
+        pos[1] = D_8010F270_bowser_toss[1];
+        vel[0] = fabs(cosdf(angle)) * speed * (0.95f * 80.0);
+        vel[1] = fabs(sindf(angle)) * speed * (0.95f * 80.0);
+        while (pos[1] > 0.0f) {
+            pos[0] += vel[0];
+            pos[1] += vel[1];
+            vel[1] -= 0.65332f;
+            if (vel[1] < -250.0) {
+                vel[1] = -250.0f;
+            }
+        }
+        if (target <= pos[0]) {
+            return speed;
+        }
+    }
+    for (speed = 0.5f; speed > 0.1f; speed -= 0.01f) {
+        pos[0] = D_8010F270_bowser_toss[0];
+        pos[1] = D_8010F270_bowser_toss[1];
+        vel[0] = fabs(cosdf(angle)) * speed * (0.95f * 80.0);
+        vel[1] = fabs(sindf(angle)) * speed * (0.95f * 80.0);
+        while (pos[1] > 0.0f) {
+            pos[0] += vel[0];
+            pos[1] += vel[1];
+            vel[1] -= 0.65332f;
+            if (vel[1] < -250.0) {
+                vel[1] = -250.0f;
+            }
+        }
+        if (target <= pos[0]) {
+            return speed;
+        }
+    }
+    return fallback;
+}
 
 s32 func_8010840C_bowser_toss(void) {
     s32 i;
