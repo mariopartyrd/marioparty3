@@ -70,7 +70,11 @@ typedef struct BeatIconWork {
 } BeatIconWork;
 
 void func_800335BC_main(void *, void *);
-extern s32 D_8010C500_the_beat_goes_on;
+typedef struct BeatTexSize {
+    /* 0x00 */ u16 w;
+    /* 0x02 */ u16 h;
+} BeatTexSize;
+extern BeatTexSize D_8010C500_the_beat_goes_on;
 extern f32 D_8010C504_the_beat_goes_on;
 void func_8010B0E0_the_beat_goes_on(omObjData *);
 
@@ -352,7 +356,15 @@ void func_8010B058_the_beat_goes_on(omObjData *obj) {
     D_8010C504_the_beat_goes_on = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010B0E0_the_beat_goes_on);
+void func_8001E888_main(s16, f32, f32, s32, s32, char *, s32);
+extern u8 D_800D6A90_main;
+
+void func_8010B0E0_the_beat_goes_on(omObjData *obj) {
+    if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+        D_8010C504_the_beat_goes_on += 0.2f;
+    }
+    func_8001E888_main(obj->model[0], 0.0f, D_8010C504_the_beat_goes_on, D_8010C500_the_beat_goes_on.w, D_8010C500_the_beat_goes_on.h, "m232_001c-cube7", 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010B17C_the_beat_goes_on);
 
