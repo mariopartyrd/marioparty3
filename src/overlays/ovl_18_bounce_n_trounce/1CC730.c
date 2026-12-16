@@ -316,7 +316,67 @@ void func_80108454_bounce_n_trounce(omObjData *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010846C_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801085EC_bounce_n_trounce);
+typedef struct BntPushWork {
+    /* 0x00 */ u16 player;
+    /* 0x02 */ char unk02[0xC];
+    /* 0x0E */ u16 hit[4];
+    /* 0x16 */ char unk16[0x5E];
+    /* 0x74 */ f32 radius;
+} BntPushWork;
+f32 HuSqrtf(f32);
+
+void func_801085EC_bounce_n_trounce(omObjData *obj) {
+    BntPushWork *work = obj->data;
+    BntPushWork *otherWork;
+    omObjData *other;
+    f32 dist;
+    f32 minDist;
+    f32 angle;
+    f32 push;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        other = D_8010AEDC_bounce_n_trounce[i];
+        if (obj == other) {
+            continue;
+        }
+        otherWork = other->data;
+        dist = func_8010AAE0_bounce_n_trounce(other->trans.x, other->trans.z, obj->trans.x, obj->trans.z);
+        minDist = HuSqrtf((work->radius + otherWork->radius) * (work->radius + otherWork->radius));
+        if (!(dist < minDist)) {
+            continue;
+        }
+        if (other->trans.y + 180.0f < obj->trans.y || obj->trans.y + 180.0f < other->trans.y) {
+            continue;
+        }
+        if (other->trans.x == obj->trans.x && other->trans.z == obj->trans.z) {
+            rand8();
+            rand8();
+        }
+        angle = -atan2df(other->trans.x - obj->trans.x, -(other->trans.z - obj->trans.z));
+        if (obj->trans.y < other->trans.y + 180.0f && other->trans.y + 180.0f - 40.0f < obj->trans.y) {
+            work->hit[otherWork->player] |= 4;
+            otherWork->hit[work->player] |= 1;
+            push = minDist - dist;
+            obj->trans.x += sindf(angle) * push;
+            obj->trans.z += cosdf(angle) * push;
+            obj->trans.y = other->trans.y + 180.0f + 1.0f;
+        } else if (other->trans.y < obj->trans.y + 180.0f && obj->trans.y + 180.0f < other->trans.y + 40.0f) {
+            work->hit[otherWork->player] |= 1;
+            otherWork->hit[work->player] |= 4;
+            push = minDist - dist;
+            obj->trans.x += sindf(angle) * push;
+            obj->trans.z += cosdf(angle) * push;
+            obj->trans.y = other->trans.y - 180.0f - 1.0f;
+        } else {
+            work->hit[otherWork->player] |= 2;
+            otherWork->hit[work->player] |= 2;
+            push = minDist - dist;
+            obj->trans.x += sindf(angle) * push;
+            obj->trans.z += cosdf(angle) * push;
+        }
+    }
+}
 
 void func_80108940_bounce_n_trounce(void) {
     s32 i;
