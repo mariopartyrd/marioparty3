@@ -310,4 +310,40 @@ void func_80109660_all_fired_up(omObjData *obj, f32 dist, s8 near) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801097B0_all_fired_up);
+typedef struct AllFiredUpGauge {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05[3];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ char unk0C[0xA8];
+} AllFiredUpGauge; // sizeof 0xB4
+
+void func_801097B0_all_fired_up(omObjData *obj) {
+    AllFiredUpGauge *gauge;
+    s16 file1;
+    s16 group1;
+    s16 file2;
+    s16 group2;
+
+    obj->func = NULL;
+    file1 = func_8000B838_main(0x4A0001);
+    group1 = HuSprGrpCreate(1, 0);
+    func_80055024_main(group1, 0, file1, 0);
+    HuSprAttrReset(group1, 0, 0xFFFF);
+    HuSprAttrSet(group1, 0, 0x5000);
+    func_80054904_main(group1, 0, 160, 120);
+    file2 = func_8000B838_main(0x4A0002);
+    group2 = HuSprGrpCreate(1, 0);
+    func_80055024_main(group2, 0, file2, 0);
+    HuSprAttrReset(group2, 0, 0xFFFF);
+    HuSprAttrSet(group2, 0, 0x1000);
+    func_80054904_main(group2, 0, 160, 180);
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->model[0] = func_8000B0A0_main(0x4A0000, 0x29D);
+    obj->data = gauge = HuMemAllocTag(sizeof(AllFiredUpGauge), 31000);
+    memset(gauge, 0, sizeof(AllFiredUpGauge));
+    gauge->unk03 = 1;
+    gauge->unk04 = 0;
+    gauge->unk08 = 0.5f;
+}
