@@ -49,7 +49,8 @@ typedef struct StardustUnk {
     /* 0x34 */ char unk_34[5];
     /* 0x39 */ u8 unk_39;
     /* 0x3A */ s16 unk_3A;
-    /* 0x3C */ char unk_3C[0x30];
+    /* 0x3C */ f32 unk_3C;
+    /* 0x40 */ char unk_40[0x2C];
     /* 0x6C */ void (*unk_6C)(void);
 } StardustUnk;
 extern omObjData *D_80114B18_stardust_battle;
@@ -457,7 +458,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80107E84_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80107F34_stardust_battle);
+void func_80107F34_stardust_battle(f32 speed) {
+    omObjData *player = D_800EC598_minigame[0];
+    StardustUnk *work = player->data;
+
+    work->unk_3C = func_80111C2C_stardust_battle(
+        atan2df(D_80114B18_stardust_battle->trans.x - player->trans.x, D_80114B18_stardust_battle->trans.z - player->trans.z),
+        work->unk_3C, speed);
+}
 
 s32 func_80107FA4_stardust_battle(void) {
     StardustUnk *work;
