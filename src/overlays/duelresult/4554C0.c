@@ -32,12 +32,8 @@ extern u16 D_800D530C_main;
 extern omObjData *D_8010D864_duelresult;
 f32 sindf(f32);
 
-typedef struct DuelResultSprSlot {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 group;
-} DuelResultSprSlot;
 extern omObjData *D_8010D668_duelresult[];
-extern DuelResultSprSlot D_8010D900_duelresult[];
+extern s32 D_8010D900_duelresult[];
 extern s16 D_8010D912_duelresult;
 
 void func_8010AB50_duelresult(void);
@@ -227,12 +223,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010709C_duelres
 
 void func_8010753C_duelresult(omObjData *obj) {
     f32 scale = sinf(obj->rot.x * 0.017453292519943295) * 0.3f + 1.0;
-    DuelResultSprSlot *slots;
+    s32 *slots;
     s32 i;
 
     for (i = 0; i < obj->work[1]; i++) {
         slots = D_8010D900_duelresult;
-        HuSprScaleSet(slots[obj->work[0]].group, i, scale, scale);
+        HuSprScaleSet(slots[obj->work[0]], i, scale, scale);
     }
     obj->rot.x += 30.0f;
     if (obj->rot.x >= 360.0f) {
@@ -240,19 +236,85 @@ void func_8010753C_duelresult(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_80107644_duelresult);
+extern s32 D_8010D910_duelresult;
+
+void func_80107644_duelresult(void) {
+    s32 digits[3];
+    Vec pos;
+    Vec2f screen;
+    void *data;
+    s32 i;
+    s32 count;
+    s32 j;
+    s32 coins;
+    s32 max;
+
+    data = DataRead(0x1301C5);
+    D_8010D910_duelresult = func_80055810_main(data);
+    DataClose(data);
+    for (i = 0; i < 2; i++) {
+        D_8010D900_duelresult[i] = HuSprGrpCreate(3, 5);
+        coins = GwPlayer[i].coin;
+        if (coins >= 100) {
+            count = 3;
+            digits[0] = coins / 100;
+            coins %= 100;
+            digits[1] = coins / 10;
+            coins %= 10;
+            digits[2] = coins;
+        } else if (coins >= 10) {
+            count = 2;
+            coins %= 100;
+            digits[0] = coins / 10;
+            coins %= 10;
+            digits[1] = coins;
+        } else {
+            count = 1;
+            digits[0] = coins;
+        }
+        for (j = 0; j < count; j++) {
+            func_80055024_main(D_8010D900_duelresult[i], j, D_8010D912_duelresult, 0);
+            func_800550F4_main(D_8010D900_duelresult[i], j, 1);
+            func_80055140_main(D_8010D900_duelresult[i], j, digits[j], 0);
+            HuSprPriSet(D_8010D900_duelresult[i], j, 0x4790);
+            HuSprAttrSet(D_8010D900_duelresult[i], j, 0x1000);
+            func_80055420_main(D_8010D900_duelresult[i], j, 0xFF, 0xFF, 0);
+            if (j == 0) {
+                pos.x = GwPlayer[i].player_obj->coords.x;
+                pos.y = GwPlayer[i].player_obj->coords.y + 280.0f;
+                pos.z = GwPlayer[i].player_obj->coords.z;
+                MBDCamera3Dto2D(&pos, &screen);
+                func_80054904_main(D_8010D900_duelresult[i], 0, screen.x - (count - 1) * 7, screen.y);
+            } else {
+                func_80054904_main(D_8010D900_duelresult[i], j, j * 14, 0);
+            }
+        }
+        max = GwPlayer[i].coin;
+        for (j = 0; j < 4; j++) {
+            if (j != i && max < GwPlayer[j].coin) {
+                max = GwPlayer[j].coin;
+            }
+        }
+        if (max == GwPlayer[i].coin) {
+            D_8010D668_duelresult[i] = omAddObj(0x1000, 0, 0, -1, func_8010753C_duelresult);
+            D_8010D668_duelresult[i]->work[0] = i;
+            D_8010D668_duelresult[i]->work[1] = count;
+            D_8010D668_duelresult[i]->rot.x = 0.0f;
+        }
+    }
+}
 
 void func_80107A58_duelresult(void) {
     s32 i = 0;
     omObjData **objs = D_8010D668_duelresult;
-    DuelResultSprSlot *slots = D_8010D900_duelresult;
+    s32 *slots = D_8010D900_duelresult;
 
     for (; i < 2; i++) {
         if (objs[i] != NULL) {
             omDelObj(objs[i]);
             objs[i] = NULL;
         }
-        HuSprGrpKill(slots[i].group);
+        HuSprGrpKill(slots[i]);
     }
     HuSprKill(D_8010D912_duelresult);
     HuPrcVSleep();
