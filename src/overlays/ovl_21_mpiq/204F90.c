@@ -470,7 +470,288 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C8E4_mpiq);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C904_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801096C0_mpiq);
+extern s16 D_8010CBB8_mpiq[];
+extern s32 D_8010CBF8_mpiq;
+extern s32 D_8010CBFC_mpiq[];
+extern s32 D_8010CC04_mpiq;
+u16 GWMgRecordGet(s16);
+s16 func_800E905C_minigame(s16);
+
+s32 func_801096C0_mpiq(s32 arg0, s32 arg1) {
+    s32 vals[6];
+    s32 idxs[6];
+    s32 ret;
+    s32 id;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 cnt;
+    s32 hits;
+    s32 val;
+    s32 tmp;
+
+    ret = 1;
+    if (D_8010C9F8_mpiq != 0) {
+        return 1;
+    }
+    if (arg1 >= 0x24) {
+        if (arg1 >= 0x31 && _CheckFlag(0x1C) != 0) {
+            return 0;
+        }
+        if (arg1 < 0x31) {
+            id = arg1 * 2 + 0x52B8;
+        } else {
+            id = arg1 * 2 + 0x539E;
+        }
+        switch (id) {
+            case 0x5302:
+                cnt = D_8010CBB8_mpiq[arg0] - 0x1C60;
+                val = func_800E905C_minigame(cnt);
+                if (val == -1) {
+                    return 0;
+                }
+                break;
+            case 0x5304:
+                if (GWMgUnlockCheck(0xC) == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x5306:
+                if (GWMgUnlockCheck(0x22) == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x5308:
+                if (GWMgUnlockCheck(0x33) == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x530A:
+                if (GWMgUnlockCheck(0x2B) == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x530C:
+                if (GWMgUnlockCheck(0x46) == 0 || GWMgRecordGet(5) == 1800) {
+                    ret = 0;
+                }
+                break;
+            case 0x530E:
+                if (GWMgUnlockCheck(0x46) == 0 || GWMgRecordGet(6) == 1800) {
+                    ret = 0;
+                }
+                break;
+            case 0x5310:
+                if (GWMgUnlockCheck(0x46) == 0 || GWMgRecordGet(7) == 1800) {
+                    ret = 0;
+                }
+                break;
+            case 0x5312:
+            case 0x5314:
+                for (i = 0; i < 6; i++) {
+                    if (id == 0x5312) {
+                        vals[i] = GwCommon.unk1F[i].total;
+                    } else {
+                        vals[i] = GwCommon.unk55[i].total;
+                    }
+                    idxs[i] = i;
+                }
+                for (i = 0; i < 6; i++) {
+                    for (j = i; j < 6; j++) {
+                        if (vals[j] >= vals[i]) {
+                            tmp = vals[i];
+                            vals[i] = vals[j];
+                            vals[j] = tmp;
+                            tmp = idxs[i];
+                            idxs[i] = idxs[j];
+                            idxs[j] = tmp;
+                        }
+                    }
+                }
+                val = 0;
+                for (i = 0; i < 6; i++) {
+                    val += (vals[i] == vals[0]);
+                }
+                if (val >= 5) {
+                    return 0;
+                }
+                k = 0;
+                if (val != 0) {
+                    k = rand8() % val;
+                }
+                D_8010CBF8_mpiq = idxs[k];
+                for (i = 0; i < 2; i++) {
+                    do {
+                        k = rand8() % (6 - val) + val;
+                        hits = 0;
+                        for (j = 0; j < i + 1; j++) {
+                            hits += (idxs[k] == (&D_8010CBF8_mpiq)[j]);
+                        }
+                    } while (hits != 0);
+                    D_8010CBFC_mpiq[i] = idxs[k];
+                }
+                break;
+            case 0x5316:
+                cnt = 0;
+                for (i = 0; i < 6; i++) {
+                    if (GwCommon.unk1F[i].total != 0) {
+                        vals[cnt++] = i;
+                    }
+                }
+                if (cnt == 0) {
+                    ret = 0;
+                } else {
+                    D_8010CC04_mpiq = vals[rand8() % cnt];
+                }
+                break;
+            case 0x5318:
+                cnt = 0;
+                for (i = 0; i < 6; i++) {
+                    if (GwCommon.unk55[i].total != 0) {
+                        vals[cnt++] = i;
+                    }
+                }
+                if (cnt == 0) {
+                    ret = 0;
+                } else {
+                    D_8010CC04_mpiq = vals[rand8() % cnt];
+                }
+                break;
+            case 0x5404:
+            case 0x5412:
+            case 0x5414:
+                cnt = 0;
+                for (i = 0; i < 4; i++) {
+                    switch (id) {
+                        case 0x5404:
+                            val = GwPlayer[i].gamePrize;
+                            break;
+                        case 0x5412:
+                            val = GwPlayer[i].star;
+                            break;
+                        default:
+                            val = GwPlayer[i].coin;
+                            break;
+                    }
+                    cnt += (val == 0);
+                }
+                if (cnt == 4) {
+                    ret = 0;
+                }
+                break;
+            case 0x5400:
+                cnt = 0;
+                for (i = 0; i < 4; i++) {
+                    cnt += GwPlayer[i].star;
+                }
+                if (cnt == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x5402:
+                cnt = 0;
+                for (i = 0; i < 4; i++) {
+                    cnt += GwPlayer[i].coin;
+                }
+                if (cnt == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x5406:
+                cnt = 0;
+                for (i = 0; i < 4; i++) {
+                    cnt += GwPlayer[i].stats.prize.redPrize;
+                }
+                if (cnt == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x5408:
+                cnt = 0;
+                for (i = 0; i < 4; i++) {
+                    cnt += GwPlayer[i].stats.prize.bluePrize;
+                }
+                if (cnt == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x540A:
+                cnt = 0;
+                for (i = 0; i < 4; i++) {
+                    cnt += GwPlayer[i].stats.prize.hatenaPrize;
+                }
+                if (cnt == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x540C:
+                if (GwSystem.bank_coins == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x541A:
+                cnt = D_8010CBB8_mpiq[arg0] - 0x1C60;
+                for (i = 0; i < 4; i++) {
+                    if (GwPlayer[i].chr == cnt) {
+                        break;
+                    }
+                }
+                if (GwPlayer[i].coin == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x541C:
+                cnt = D_8010CBB8_mpiq[arg0] - 0x1C60;
+                for (i = 0; i < 4; i++) {
+                    if (GwPlayer[i].chr == cnt) {
+                        break;
+                    }
+                }
+                if (GwPlayer[i].star == 0) {
+                    ret = 0;
+                }
+                break;
+
+            case 0x5410:
+                ret = 0;
+                break;
+        }
+    } else {
+        switch (arg1 * 4) {
+            case 0x78:
+                if (GwCommon.unk1F[0].total == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x7C:
+                if (GwCommon.unk1F[1].total == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x80:
+                if (GwCommon.unk1F[2].total == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x84:
+                if (GwCommon.unk1F[3].total == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x88:
+                if (GwCommon.unk1F[4].total == 0) {
+                    ret = 0;
+                }
+                break;
+            case 0x8C:
+                if (GwCommon.unk1F[5].total == 0) {
+                    ret = 0;
+                }
+                break;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010A010_mpiq);
 
