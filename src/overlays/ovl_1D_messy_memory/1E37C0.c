@@ -1613,7 +1613,120 @@ void func_8010D910_messy_memory(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010DA64_messy_memory);
+void func_8000BC88_main(u16, s32);
+void func_8000BE5C_main(u16, f32, f32);
+
+void func_8010DA64_messy_memory(omObjData *obj) {
+    MessyMemoryObjSlot *slot;
+    MessyMemoryObjSlot *cell;
+    s16 i;
+
+    slot = &D_80111700_messy_memory[obj->work[0] + 86 + obj->work[1] * 10];
+    cell = &D_80111700_messy_memory[obj->work[0] + 8 + obj->work[1] * 10];
+    switch (D_80115D8C_messy_memory) {
+        case 3:
+            if (obj->work[1] == 4) {
+                for (i = 0; i < 21; i++) {
+                    if (cell->x == D_80110FF4_messy_memory[i].x + D_80110FE0_messy_memory[obj->work[1]].x && cell->y == D_80110FF4_messy_memory[i].y + D_80110FE0_messy_memory[obj->work[1]].y) {
+                        slot->x = cell->x;
+                        slot->y = cell->y;
+                        func_8000BB54_main(slot->unk42);
+                        func_8000BBD4_main(slot->unk42, slot->x, slot->y + 2.0f);
+                        if (i < 15) {
+                            func_8000BCC8_main(slot->unk42, 0x4444);
+                        } else {
+                            func_8000BCC8_main(slot->unk42, 0x2222);
+                        }
+                    }
+                }
+            }
+            break;
+        case 4:
+            if (obj->work[1] == 4) {
+                func_8000BC88_main(slot->unk42, 0x4000);
+            }
+            break;
+        case 5:
+            if (obj->work[1] == 4) {
+                for (i = 0; i < 20; i++) {
+                    if (cell->x == D_80110FF4_messy_memory[i].x && cell->y == D_80110FF4_messy_memory[i].y) {
+                        D_80115D20_messy_memory[obj->work[0]].x = D_801110A4_messy_memory[i].x * 2.0f;
+                        D_80115D20_messy_memory[obj->work[0]].y = D_801110A4_messy_memory[i].y * 2.0f;
+                    }
+                }
+                slot->x += D_80115D20_messy_memory[obj->work[0]].x;
+                slot->y += D_80115D20_messy_memory[obj->work[0]].y;
+                func_8000BBD4_main(slot->unk42, slot->x, slot->y + 2.0f);
+                slot->unk5C = slot->unk60 = D_8011165C_messy_memory;
+                func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
+                if (slot->unk5C <= 0.01 || slot->unk60 <= 0.01) {
+                    func_8000BB94_main(slot->unk42);
+                }
+            }
+            if (obj->work[1] < 4) {
+                for (i = 0; i < 21; i++) {
+                    if (cell->x == D_80111044_messy_memory[i].x + D_80110FE0_messy_memory[obj->work[1]].x && cell->y == D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[obj->work[1]].y) {
+                        slot->x = cell->x;
+                        slot->y = cell->y;
+                        func_8000BB54_main(slot->unk42);
+                        func_8000BBD4_main(slot->unk42, slot->x, slot->y + 1.0f);
+                        func_8000BB54_main(slot->unk42);
+                        if (i < 15) {
+                            func_8000BCC8_main(slot->unk42, 0xEEEE);
+                        } else {
+                            func_8000BCC8_main(slot->unk42, 0xCCCC);
+                        }
+                    }
+                }
+            }
+            break;
+        case 8:
+            if (obj->work[1] < 4) {
+                for (i = 0; i < 21; i++) {
+                    if (cell->x == D_80111044_messy_memory[i].x + D_80110FE0_messy_memory[obj->work[1]].x && cell->y == D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[obj->work[1]].y) {
+                        slot->x = cell->x;
+                        slot->y = cell->y;
+                        func_8000BB54_main(slot->unk42);
+                        func_8000BBD4_main(slot->unk42, slot->x, slot->y + 1.0f);
+                        func_8000BB54_main(slot->unk42);
+                        if (i < 15) {
+                            func_8000BCC8_main(slot->unk42, 0xEEEE);
+                        } else {
+                            func_8000BCC8_main(slot->unk42, 0xCCCC);
+                        }
+                    }
+                }
+            }
+            break;
+        case 9:
+        case 10:
+        case 11:
+            if (obj->work[1] < 4) {
+                for (i = 0; i < 21; i++) {
+                    if (cell->x == D_80111044_messy_memory[i].x + D_80110FE0_messy_memory[obj->work[1]].x && cell->y == D_80111044_messy_memory[i].y + D_80110FE0_messy_memory[obj->work[1]].y) {
+                        slot->x = cell->x;
+                        slot->y = cell->y;
+                        func_8000BB54_main(slot->unk42);
+                        func_8000BBD4_main(slot->unk42, slot->x, slot->y + 1.0f);
+                        if (i < 15) {
+                            func_8000BCC8_main(slot->unk42, 0xEEEE);
+                        } else {
+                            func_8000BCC8_main(slot->unk42, 0xCCCC);
+                        }
+                    }
+                }
+                if (D_801116B0_messy_memory[obj->work[1] * 10 + obj->work[0]] == 1) {
+                    func_8000BB94_main(slot->unk42);
+                }
+            }
+            break;
+        case 12:
+            if (obj->work[1] < 4) {
+                func_8000BCC8_main(slot->unk42, 0xEEEE);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010E29C_messy_memory);
 
