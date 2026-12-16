@@ -219,7 +219,52 @@ void func_80106EF8_duelresult(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duelresult/4554C0", func_8010709C_duelresult);
+typedef struct DuelResultPlayer {
+    /* 0x00 */ char unk00[0x24];
+    /* 0x24 */ Object *obj;
+} DuelResultPlayer;
+extern DuelResultPlayer *D_8010D8A8_duelresult[];
+extern Vec D_8010D378_duelresult[];
+Process *func_800EBF2C_name_81(Vec *arg0, Vec *arg1, Vec *outVec, s32 interpolationTime);
+void func_800D90D0_name_81(Object *, s16, u16);
+
+void func_8010709C_duelresult(void) {
+    s32 idx = *(s32 *)HuPrcCurrentGet()->user_data;
+    HmfModel *model;
+    f32 angle;
+    s32 ofs;
+
+    HuPrcChildLink(HuPrcCurrentGet(), func_800EBF2C_name_81(&D_8010D8A8_duelresult[idx]->obj->coords, &D_8010D378_duelresult[idx + 2], &D_8010D8A8_duelresult[idx]->obj->coords, 10));
+    func_800D90D0_name_81(D_8010D8A8_duelresult[idx]->obj, 0, 0);
+    for (angle = 90.0f; angle > 0.0f; angle -= 9.0f) {
+        sincosdf(angle, &HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]].mtx[6], &HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]].mtx[5]);
+        HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]].mtx[9] = -HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]].mtx[6];
+        model = &HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]];
+        model->mtx[10] = model->mtx[5];
+        model = &HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]];
+        model->mtx[1] = model->mtx[2] = model->mtx[3] = model->mtx[4] = model->mtx[7] = model->mtx[8] = model->mtx[11] = model->mtx[12] = model->mtx[13] = model->mtx[14] = 0.0f;
+        model = &HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]];
+        model->mtx[0] = model->mtx[15] = 1.0f;
+        HuPrcVSleep();
+    }
+    sincosdf(0.0f, &HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]].mtx[6], &HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]].mtx[5]);
+    HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]].mtx[9] = -HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]].mtx[6];
+    model = &HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]];
+    model->mtx[10] = model->mtx[5];
+    model = &HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]];
+    model->mtx[1] = model->mtx[2] = model->mtx[3] = model->mtx[4] = model->mtx[7] = model->mtx[8] = model->mtx[11] = model->mtx[12] = model->mtx[13] = model->mtx[14] = 0.0f;
+    model = &HmfModelData[D_8010D8C8_duelresult[1 - idx]->omObj1->model[0]];
+    model->mtx[0] = model->mtx[15] = 1.0f;
+    HuAudFXPlay(0x175);
+    for (ofs = 0, angle = 30.0f; angle <= 180.0f; angle += 10.0f) {
+        HuVecCopyXYZ(&D_8010D8A8_duelresult[idx]->obj->coords, D_8010D378_duelresult[idx + 2].x, D_8010D378_duelresult[idx + 2].y - sindf(angle) * 100.0f + ofs, D_8010D378_duelresult[idx + 2].z);
+        HuVecCopyXYZ(&D_8010D8C8_duelresult[1 - idx]->coords, D_8010D378_duelresult[idx + 2].x, D_8010D378_duelresult[idx + 2].y - sindf(angle) * 100.0f + ofs, D_8010D378_duelresult[idx + 2].z);
+        ofs -= 10;
+        HuPrcVSleep();
+    }
+    func_800D90D0_name_81(D_8010D8A8_duelresult[idx]->obj, -1, 2);
+    omDelPrcObj(NULL);
+}
 
 void func_8010753C_duelresult(omObjData *obj) {
     f32 scale = sinf(obj->rot.x * 0.017453292519943295) * 0.3f + 1.0;
