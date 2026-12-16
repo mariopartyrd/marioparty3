@@ -6898,7 +6898,30 @@ void func_8011A858_w04(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011A91C_w04);
+void func_80119FCC_w04(s32, s32);
+
+void func_8011A91C_w04(void) {
+    Vec pos;
+    SpaceData *space = MBMasuGet(D_8011B9BC_w04[0]);
+
+    if (GwSystem.current_turn >= 2) {
+        HuVecCopy3F(&pos, &space->coords);
+        MBCameraFocusModeSet(4);
+        MBCameraFocusVecSet(&pos);
+        HuPrcSleep(2);
+        MBPlayerPosFixSet(0, 1);
+        MBPlayerPosFixSet(1, 1);
+        MBPlayerPosFixSet(2, 1);
+        MBPlayerPosFixSet(3, 1);
+        HuPrcChildLink(HuPrcCurrentGet(), func_800F29EC_shared_board());
+        HuPrcChildWait();
+        func_80119FCC_w04(-1, 1);
+        HuPrcChildLink(HuPrcCurrentGet(), func_800F292C_shared_board());
+        HuPrcChildWait();
+        MBCameraFocusModeSet(1);
+        HuPrcSleep(5);
+    }
+}
 
 void func_8011AA10_w04() {
     Hu3DCamInit(2);
