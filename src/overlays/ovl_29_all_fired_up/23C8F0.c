@@ -182,7 +182,43 @@ void func_80106C68_all_fired_up(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106CDC_all_fired_up);
+typedef struct AllFiredUpWander {
+    /* 0x00 */ s8 count;
+    /* 0x01 */ char unk01[7];
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ f32 angle;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ char unk14[4];
+    /* 0x18 */ f32 speed;
+} AllFiredUpWander;
+
+void func_80106CDC_all_fired_up(omObjData *obj) {
+    AllFiredUpWander *work = obj->data;
+
+    if (D_801099C9_all_fired_up >= work->count) {
+        if (obj->trans.y > 0.0f) {
+            obj->trans.y -= 10.0f;
+            if (obj->trans.y < 0.0f) {
+                obj->trans.y = 0.0f;
+            }
+            work->unk10 = 0;
+            work->scale += 0.1f;
+            if (work->scale > 1.0f) {
+                work->scale = 1.0f;
+            }
+            Hu3DModelScaleSet(obj->model[1], work->scale, work->scale, work->scale);
+        }
+        if (func_800E6E9C_minigame() % 15 == 0) {
+            work->angle = (u8)(rand8() % 180) * 2;
+        }
+        if (HuSqrtf(obj->trans.x * obj->trans.x + obj->trans.z * obj->trans.z) >= 700.0f) {
+            work->angle = atan2df(-obj->trans.x, -obj->trans.z);
+        }
+        obj->trans.x += sindf(work->angle) * 5.0f * work->speed;
+        obj->trans.z += cosdf(work->angle) * 5.0f * work->speed;
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    }
+}
 
 void func_80106F04_all_fired_up(omObjData *obj) {
     AllFiredUpWork *work = obj->data;
