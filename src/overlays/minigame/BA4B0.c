@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct MgBoardPos {
     /* 0x00 */ s16 x;
     /* 0x02 */ s16 y;
@@ -79,7 +80,16 @@ typedef struct MinigameE8F78Data {
     /* 0x04 */ s16 state;
 } MinigameE8F78Data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7930_minigame);
+void func_800E7930_minigame(s16 group, s16 index, s16 spr, s16 prio, s16 x, s16 y) {
+    func_80055458_main(group, index, 0x100);
+    HuSprAttrReset(group, index, 0xFFFF);
+    HuSprAttrSet(group, index, 0x9000);
+    HuSprScaleSet(group, index, 1.0f, 1.0f);
+    func_800550F4_main(group, index, 0);
+    func_80055024_main(group, index, spr, 0);
+    HuSprPriSet(group, index, prio);
+    func_80054904_main(group, index, x, y);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7A2C_minigame);
 

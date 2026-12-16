@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../ovl_81_name/ovl_81.h"
+
 extern Vec D_80108938_opdueltutorial;
 extern Vec D_80108968_opdueltutorial;
 extern Vec D_801089A4_opdueltutorial[2];
@@ -16,7 +17,7 @@ extern Object *D_80108C28_opdueltutorial;
 extern s16 D_80108C2C_opdueltutorial;
 extern s16 D_80108C30_opdueltutorial[7];
 extern u8 D_80101960[];
-void func_80105CD4_opdueltutorial(s16 model, f32 x, f32 y, f32 z);
+s32 func_80105CD4_opdueltutorial(s16 model, f32 x, f32 y, f32 z);
 void func_80106808_opdueltutorial(omObjData *obj);
 void func_8010686C_opdueltutorial(void);
 void func_800138EC_main(s16, s32, s32);
@@ -92,7 +93,48 @@ extern u16 D_800D530C_main;
 
 extern Object *D_80108C1C_opdueltutorial;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_801059A0_opdueltutorial);
+extern u32 D_80108A64_opdueltutorial[];
+extern s32 *D_80108B24_opdueltutorial[];
+extern s8 D_80108C10_opdueltutorial;
+void func_80108774_opdueltutorial(void);
+void func_80108810_opdueltutorial(omObjData *obj);
+void func_80108854_opdueltutorial(void);
+void func_801088C4_opdueltutorial(void);
+
+void func_801059A0_opdueltutorial(void) {
+    GW_PLAYER *player;
+    s32 i;
+    s32 j;
+
+    D_80108C10_opdueltutorial = GwSystem.current_board_index = 6;
+    omInitObjMan(0x32, 0x14);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(2, 0xC8, 0xC8, 0xC8);
+    func_801088C4_opdueltutorial();
+    func_80108854_opdueltutorial();
+    func_800D87DC_name_81(700.0f);
+    func_800D85A8_name_81(1.6f);
+    func_8005A6B0_main();
+    omAddPrcObj(func_80108774_opdueltutorial, 0x300, 0x2000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_80108810_opdueltutorial);
+
+    for (j = 0; j < 2; j++) {
+        player = MBDGetPlayerStruct(j);
+        player->stats.prize.gamblePrize = -1;
+        player->stats.prize.duelNo = -1;
+    }
+
+    for (i = 1; i < 8; i++) {
+        for (j = 0; j < D_80108A64_opdueltutorial[0]; j++) {
+            D_80108B24_opdueltutorial[i][j + 1] = func_80017BB8_main(i, D_80108A64_opdueltutorial[j + 1]);
+        }
+    }
+    GwPlayer[0].stat = 1;
+    GwPlayer[1].stat = 1;
+    GwPlayer[0].chr = 0;
+    GwPlayer[1].chr = 1;
+    func_8004A208_main();
+}
 
 s16 func_80105B54_opdueltutorial(s32 arg0, s32 arg1) {
     s16 model = func_8000B108_main(arg0, arg1);
@@ -131,7 +173,34 @@ s16 func_80105B54_opdueltutorial(s32 arg0, s32 arg1) {
     return model;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80105CD4_opdueltutorial);
+s32 func_80105CD4_opdueltutorial(s16 model, f32 x, f32 y, f32 z) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    OpSwirlWork *work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    OpSwirlParticle *particle = work->particles;
+    f32 a;
+    s16 i;
+
+    work->center.x = x;
+    work->center.y = y;
+    work->center.z = z;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        if (particle->riseAngle >= 180.0f) {
+            particle->angle = func_800EFE20_name_81(360.0f);
+            particle->radius = work->maxRadius / 10.0f;
+            a = func_800EFE20_name_81(150.0f);
+            a -= 75.0f;
+            if (a < 0.0f) {
+                a += 360.0f;
+            }
+            particle->yScale = sindf(a);
+            particle->xzScale = cosdf(a);
+            particle->height = 0;
+            particle->riseAngle = 0.0f;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_80105E38_opdueltutorial(s16 model) {
     HmfData *hmf = HmfModelData[model].hmf;
@@ -205,9 +274,19 @@ s16 func_801061DC_opdueltutorial(s32 dirAndFile) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_80106224_opdueltutorial);
+void func_80106224_opdueltutorial(omObjData *obj) {
+    s32 i;
 
-extern u32 *D_80108B24_opdueltutorial[];
+    D_80108C1C_opdueltutorial->coords.y = sindf(obj->rot.x) * 5.0f + obj->rot.z;
+    for (i = 0; i < 2; i++) {
+        D_80108C14_opdueltutorial[i]->player_obj->coords.y = D_80108C1C_opdueltutorial->coords.y;
+    }
+    obj->rot.x += obj->rot.y;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
+
 extern Vec D_80108974_opdueltutorial[2];
 extern Vec D_80108944_opdueltutorial;
 void func_800F3C98_name_81(s16 playerNo, u32 *arg1, s32 arg2);

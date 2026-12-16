@@ -6,13 +6,20 @@
 
 #define STAR_POSITIONS_TOTAL 8
 
+typedef struct GwRecordPage {
+/* 0x00 */ u8 total;
+/* 0x01 */ u8 count[8];
+} GwRecordPage; // sizeof 0x9
+
 typedef struct GwCommon_s {
 /* 0x00 */ u8 unk_00;
 /* 0x01 */ u8 languageIndex;
 /* 0x02 */ u16 mgRecord[8]; //is this still 8 in length like mp1?
 /* 0x12 */ char unk_12[4];
 /* 0x16 */ u8 mgUnlock[7]; //is this still 7 in length like mp1?
-/* 0x1D */ char unk_1D[0x6E];
+/* 0x1D */ char unk_1D[2];
+/* 0x1F */ GwRecordPage unk1F[6];
+/* 0x55 */ GwRecordPage unk55[6];
 /* 0x8B */ u8 flag[0xC];
 /* 0x97 */ char pad97[7];
 /* 0x9E */ s8 unk9E;

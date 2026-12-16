@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../ovl_81_name/ovl_81.h"
+
 typedef struct OpDuelS6 {
     s32 v[6];
 } OpDuelS6;
@@ -27,7 +28,7 @@ extern GW_PLAYER *D_80109574_opduel[2];
 extern Object *D_8010957C_opduel[2];
 extern u32 D_80101200_shared_board[];
 extern u8 D_80101960[];
-void func_80105CBC_opduel(s16 model, f32 x, f32 y, f32 z);
+s32 func_80105CBC_opduel(s16 model, f32 x, f32 y, f32 z);
 void func_80106CB4_opduel(omObjData *obj);
 void func_800138EC_main(s16, s32, s32);
 OpDuelPart *func_8001D33C_main(s16, char *);
@@ -83,7 +84,43 @@ void func_80105E20_opduel(s16);
 
 extern Object *D_80109208_opduel;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801059A0_opduel);
+extern u32 D_8010934C_opduel[];
+extern s32 *D_8010940C_opduel[];
+void func_80108FDC_opduel(void);
+void func_801090AC_opduel(omObjData *obj);
+void func_801090F8_opduel(void);
+void func_80109158_opduel(void);
+
+void func_801059A0_opduel(void) {
+    GW_PLAYER *player;
+    s32 i;
+    s32 j;
+
+    D_80109570_opduel = GwSystem.current_board_index;
+    omInitObjMan(0x32, 0x14);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(2, 0xC8, 0xC8, 0xC8);
+    func_80109158_opduel();
+    func_801090F8_opduel();
+    func_800D87DC_name_81(700.0f);
+    func_800D85A8_name_81(1.6f);
+    func_8005A6B0_main();
+    omAddPrcObj(func_80108FDC_opduel, 0x300, 0x2000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_801090AC_opduel);
+
+    for (j = 0; j < 2; j++) {
+        player = MBDGetPlayerStruct(j);
+        player->stats.prize.gamblePrize = -1;
+        player->stats.prize.duelNo = -1;
+    }
+
+    for (i = 1; i < 8; i++) {
+        for (j = 0; j < D_8010934C_opduel[0]; j++) {
+            D_8010940C_opduel[i][j + 1] = func_80017BB8_main(i, D_8010934C_opduel[j + 1]);
+        }
+    }
+    func_8004A208_main();
+}
 
 s16 func_80105B3C_opduel(s32 arg0, s32 arg1) {
     s16 model = func_8000B108_main(arg0, arg1);
@@ -122,7 +159,34 @@ s16 func_80105B3C_opduel(s32 arg0, s32 arg1) {
     return model;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80105CBC_opduel);
+s32 func_80105CBC_opduel(s16 model, f32 x, f32 y, f32 z) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    OpSwirlWork *work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    OpSwirlParticle *particle = work->particles;
+    f32 a;
+    s16 i;
+
+    work->center.x = x;
+    work->center.y = y;
+    work->center.z = z;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        if (particle->riseAngle >= 180.0f) {
+            particle->angle = func_800EFE20_name_81(360.0f);
+            particle->radius = work->maxRadius / 10.0f;
+            a = func_800EFE20_name_81(150.0f);
+            a -= 75.0f;
+            if (a < 0.0f) {
+                a += 360.0f;
+            }
+            particle->yScale = sindf(a);
+            particle->xzScale = cosdf(a);
+            particle->height = 0;
+            particle->riseAngle = 0.0f;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_80105E20_opduel(s16 model) {
     HmfData *hmf = HmfModelData[model].hmf;
@@ -169,11 +233,65 @@ void func_80105FE8_opduel(s32 arg0, s32 arg1) {
     HuMemMemoryFreePerm(temp_v0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106070_opduel);
+extern Object *D_8010920C_opduel;
+extern omObjData *D_80109210_opduel;
+extern Process *D_80109218_opduel;
+extern UnkBoard4 *D_8010921C_opduel;
+extern UnkBoard4 *D_80109220_opduel;
+
+void func_80106070_opduel(omObjData *obj) {
+    s32 i;
+
+    if (WipeStatGet() == 0) {
+        if (D_80109214_opduel != -1) {
+            func_8000D044_main(D_80109214_opduel);
+            D_80109214_opduel = -1;
+        }
+        if (D_80109208_opduel != NULL) {
+            func_800D8F3C_name_81(D_80109208_opduel);
+            D_80109208_opduel = NULL;
+        }
+        if (D_8010920C_opduel != NULL) {
+            func_800D8F3C_name_81(D_8010920C_opduel);
+            D_8010920C_opduel = NULL;
+        }
+        if (D_80109210_opduel != NULL) {
+            omDelObj(D_80109210_opduel);
+            D_80109210_opduel = NULL;
+        }
+        if (D_80109218_opduel != NULL) {
+            omDelPrcObj(D_80109218_opduel);
+            D_80109218_opduel = NULL;
+        }
+        if (D_8010921C_opduel != NULL) {
+            func_800F4584_name_81(D_8010921C_opduel);
+            D_8010921C_opduel = NULL;
+        }
+        if (D_80109220_opduel != NULL) {
+            func_800F4584_name_81(D_80109220_opduel);
+            D_80109220_opduel = NULL;
+        }
+        for (i = 0; i < 2; i++) {
+            func_800D8F0C_name_81(D_80109574_opduel[i]->player_obj);
+        }
+        omDelObj(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801061C4_opduel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_80106294_opduel);
+void func_80106294_opduel(omObjData *obj) {
+    s32 i;
+
+    D_80109208_opduel->coords.y = sindf(obj->rot.x) * 5.0f + obj->rot.z;
+    for (i = 0; i < 2; i++) {
+        D_80109574_opduel[i]->player_obj->coords.y = D_80109208_opduel->coords.y;
+    }
+    obj->rot.x += obj->rot.y;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 extern UnkBoard4 *D_8010921C_opduel;
 extern UnkBoard4 *D_80109220_opduel;
@@ -223,7 +341,6 @@ void func_80106350_opduel(void) {
     D_8010921C_opduel = NULL;
 }
 
-extern u32 *D_8010940C_opduel[];
 extern Vec D_8010925C_opduel[2];
 extern Object *D_8010920C_opduel;
 extern Vec D_8010922C_opduel;

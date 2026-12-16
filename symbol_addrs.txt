@@ -1631,3 +1631,4 @@ D_800C2180_main = 0x800C2180; //size:0x1B0
 D_800C2330_main = 0x800C2330; //size:0x1000
 D_800C3330_main = 0x800C3330; //size:0x1B0
 D_800C34E0_main = 0x800C34E0; //size:0x400
+D_8011BE68_mstory2 = 0x8011BE68; // rom:0x4B2208 type:f32 size:0xC

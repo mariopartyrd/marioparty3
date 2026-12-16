@@ -1,5 +1,49 @@
 #include "common.h"
 
+extern Vec D_801136F4_option;
+extern Vec D_80113700_option;
+extern Vec D_8011370C_option;
+extern Vec D_80113718_option;
+extern Vec D_80113724_option;
+extern Vec D_80113730_option;
+extern Vec D_8011373C_option;
+extern Vec D_80113748_option;
+extern Vec D_80113A80_option;
+extern Vec D_80113A8C_option;
+extern Vec D_80113A98_option;
+extern Vec D_80113AA4_option;
+extern Vec D_80113AB0_option;
+extern Vec D_80113ABC_option;
+extern Vec D_80113AC8_option;
+extern Vec D_80113AD4_option;
+extern Vec D_80113AE0_option;
+extern Vec D_80113AEC_option;
+extern Vec D_80113AF8_option;
+extern Vec D_80113B04_option;
+extern Vec D_80113B10_option;
+extern Vec D_80113B1C_option;
+void func_80106508_option(Vec *, Vec *, Vec *);
+void func_8010737C_option(Vec *, Vec *, s32);
+u32 func_80109504_option(void);
+void func_8010FB40_option(s32, s32);
+void func_80112084_option(void);
+void func_80113338_option(s32, s32, s32, s32, s32);
+
+typedef struct OptRecKinds {
+    u8 v[10];
+} OptRecKinds;
+typedef struct OptRecGames {
+    s8 v[10];
+} OptRecGames;
+typedef struct OptRecMsgs {
+    s32 v[10];
+} OptRecMsgs;
+extern OptRecKinds D_80113A08_option;
+extern OptRecGames D_80113A14_option;
+extern OptRecMsgs D_80113A20_option;
+u16 GWMgRecordGet(s16);
+void func_8000BE5C_main(u16, f32, f32);
+
 extern Vec D_80114718_option;
 
 typedef struct OptionObjCtl {
@@ -81,7 +125,7 @@ void func_80110594_option(s32, s32 *, s32 *);
 
 void func_80111A10_option(s32);
 
-void func_80111C50_option(s32);
+void func_80111C50_option(s32, u32);
 
 void func_80111BF0_option(s32);
 
@@ -118,7 +162,7 @@ void func_80111AF4_option(void);
 
 void func_801106B4_option(s32, u16);
 
-void func_80110358_option();
+void func_80110358_option(void);
 void func_80110298_option(s32);
 
 void func_8000BB54_main(u16);
@@ -157,7 +201,7 @@ void func_8000BD94_main(u16, s32, s32);
 
 void func_801108C4_option(s32);
 
-omObjData *func_80106F88_option(void);
+omObjData *func_80106F88_option(Vec *pos, Vec *target, s32 time);
 void func_8010744C_option(omObjData *);
 extern s32 D_80114764_option;
 
@@ -216,21 +260,8 @@ s32 func_800452A0_main(void *, void *);
 void func_800078F8_main(s32);
 void func_8010FE84_option(omObjData *);
 
-void func_80112028_option(s32, s32, s32);
-
-typedef struct OptionOrbit {
-    /* 0x00 */ Vec from;
-    /* 0x0C */ Vec to;
-    /* 0x18 */ s32 target;
-    /* 0x1C */ omObjData *obj;
-    /* 0x20 */ char unk20[0xC];
-} OptionOrbit; // sizeof 0x2C
-extern OptionOrbit D_80114794_option[];
-void func_8010FA7C_option(omObjData *obj);
-void func_80113274_option(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3);
-
-extern OvlEntrypoint D_801134B0_option;
+extern OvlEntrypoint D_801134B0_option[];
 
 void func_801059A0_option(void) {
-    ovlEventCall(&D_801134B0_option, omovlevtno);
+    ovlEventCall(D_801134B0_option, omovlevtno);
 }

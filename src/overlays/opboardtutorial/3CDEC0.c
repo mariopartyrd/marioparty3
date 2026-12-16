@@ -1,5 +1,6 @@
 #include "common.h"
 #include "../ovl_80_shared_board/FA250.h"
+
 extern s16 D_80107784_opboardtutorial;
 
 s32 func_800329B4_main(void *);
@@ -67,7 +68,39 @@ void func_801063A4_opboardtutorial(void);
 void func_80106F40_opboardtutorial(void);
 extern u16 D_800D530C_main;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801059A0_opboardtutorial);
+extern u32 D_80107660_opboardtutorial[];
+extern s32 *D_80107720_opboardtutorial[];
+extern u8 D_80107760_opboardtutorial;
+void func_800D95C4_shared_board(f32);
+void func_80107408_opboardtutorial(void);
+void func_801074A4_opboardtutorial(omObjData *obj);
+void func_801074E8_opboardtutorial(void);
+void func_80107550_opboardtutorial(void);
+
+void func_801059A0_opboardtutorial(void) {
+    s32 i;
+    s32 j;
+
+    D_80107760_opboardtutorial = GwSystem.current_board_index;
+    omInitObjMan(0x32, 0x32);
+    func_80107550_opboardtutorial();
+    func_801074E8_opboardtutorial();
+    func_800D95C4_shared_board(1000.0f);
+    func_8005A6B0_main();
+    omAddPrcObj(func_80107408_opboardtutorial, 0x300, 0x2000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_801074A4_opboardtutorial);
+
+    for (i = 1; i < 8; i++) {
+        for (j = 0; j < D_80107660_opboardtutorial[0]; j++) {
+            D_80107720_opboardtutorial[i][j + 1] = func_80017BB8_main(i, D_80107660_opboardtutorial[j + 1]);
+        }
+    }
+    GwPlayer[0].chr = 3;
+    GwPlayer[1].chr = 2;
+    GwPlayer[2].chr = 0;
+    GwPlayer[3].chr = 4;
+    func_8004A208_main();
+}
 
 s16 func_80105AFC_opboardtutorial(s32 arg0, s32 arg1) {
     s16 model = func_8000B108_main(arg0, arg1);
@@ -106,7 +139,35 @@ s16 func_80105AFC_opboardtutorial(s32 arg0, s32 arg1) {
     return model;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80105C7C_opboardtutorial);
+s32 MBRand(f32);
+s32 func_80105C7C_opboardtutorial(s16 model, f32 x, f32 y, f32 z) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    OpSwirlWork *work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    OpSwirlParticle *particle = work->particles;
+    f32 a;
+    s16 i;
+
+    work->center.x = x;
+    work->center.y = y;
+    work->center.z = z;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        if (particle->riseAngle >= 180.0f) {
+            particle->angle = MBRand(360.0f);
+            particle->radius = work->maxRadius / 10.0f;
+            a = MBRand(150.0f);
+            a -= 75.0f;
+            if (a < 0.0f) {
+                a += 360.0f;
+            }
+            particle->yScale = sindf(a);
+            particle->xzScale = cosdf(a);
+            particle->height = 0;
+            particle->riseAngle = 0.0f;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_80105DE0_opboardtutorial(s16 model) {
     HmfData *hmf = HmfModelData[model].hmf;
@@ -196,11 +257,23 @@ void func_801061CC_opboardtutorial(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_80106254_opboardtutorial);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opboardtutorial/3CDEC0", func_801062E8_opboardtutorial);
+extern GW_PLAYER *D_80107788_opboardtutorial[4];
+extern Object *D_80107798_opboardtutorial;
+void func_801062E8_opboardtutorial(omObjData *obj) {
+    s32 i;
+
+    D_80107798_opboardtutorial->coords.y = sindf(obj->rot.x) * 5.0f + obj->rot.z;
+    for (i = 0; i < 4; i++) {
+        D_80107788_opboardtutorial[i]->player_obj->coords.y = D_80107798_opboardtutorial->coords.y;
+    }
+    obj->rot.x += obj->rot.y;
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+}
 
 extern GW_PLAYER *D_80107788_opboardtutorial[4];
 extern Object *D_80107798_opboardtutorial;
-extern u32 *D_80107720_opboardtutorial[];
 extern Vec D_80107600_opboardtutorial[4];
 extern Vec D_801075D0_opboardtutorial;
 void MBPlayerModelCreate(s16 playerNo, u32 *arg1, s32 arg2);
@@ -465,7 +538,6 @@ extern Object *D_80107798_opboardtutorial;
 extern Vec D_801075F4_opboardtutorial;
 extern Vec D_80107630_opboardtutorial[4];
 extern GW_PLAYER *D_80107788_opboardtutorial[4];
-void func_80105C7C_opboardtutorial(s16, f32, f32, f32);
 void func_80106990_opboardtutorial(void);
 
 void func_80106F40_opboardtutorial(void) {

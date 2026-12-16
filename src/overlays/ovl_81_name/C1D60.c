@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 extern u8 D_80105555_name_81;
 
 extern u8 D_80105555_name_81;
@@ -271,7 +272,37 @@ void func_800DAB1C_name_81(void) {
     D_80105555_name_81 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DABE0_name_81);
+void func_800DABE0_name_81(s32 arg0) {
+    UnkDiceRelated *entry;
+    void *data;
+    s32 i;
+
+    entry = &D_800CDBD0_main[arg0];
+
+    if ((arg0 != 0) && (D_800CDBD0_main[0].unk_14 != -1)) {
+        entry->unk_14 = D_800CDBD0_main[0].unk_14;
+        D_800CDBD0_main[0].unk_0C++;
+    } else {
+        data = DataRead(0x13020D);
+        entry->unk_14 = func_80055810_main(data);
+        entry->unk_0C = 1;
+        DataClose(data);
+    }
+
+    entry->sprites[entry->rollValueIdx] = HuSprGrpCreate(2, 5);
+
+    for (i = 0; i < 2; i++) {
+        func_80055024_main(entry->sprites[entry->rollValueIdx], i, entry->unk_14, 0);
+        HuSprPriSet(entry->sprites[entry->rollValueIdx], i, 0x4000);
+        HuSprAttrSet(entry->sprites[entry->rollValueIdx], i, 0x9000);
+        func_800550B4_main(entry->sprites[entry->rollValueIdx], i, 0.0f);
+        HuSprScaleSet(entry->sprites[entry->rollValueIdx], i, 0.0f, 0.0f);
+        func_80055140_main(entry->sprites[entry->rollValueIdx], i, 0, 0);
+        func_800550F4_main(entry->sprites[entry->rollValueIdx], i, 1);
+    }
+
+    entry->unk_0B = 1;
+}
 
 void func_800DADA0_name_81(s32 arg0) {
     UnkDiceRelated *entry;
@@ -334,7 +365,62 @@ void func_800DADA0_name_81(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB148_name_81);
+s32 func_800DB3E0_name_81(s32);
+
+void func_800DB148_name_81(s32 arg0) {
+    UnkDiceRelated *entry = &D_800CDBD0_main[arg0];
+    s32 i;
+
+    if ((entry->unk_0B == 0)) {
+        if ((entry->rollValueIdx == 0)) {
+            func_800DB3E0_name_81(arg0);
+        }
+    }
+
+    entry->unk_0B = 0;
+
+    if (D_80105554_name_81 == 1) {
+        do {
+            if (entry->predecidedRollValue[entry->rollValueIdx] != 0) {
+                entry->rollValue[entry->rollValueIdx] = entry->predecidedRollValue[entry->rollValueIdx];
+                entry->predecidedRollValue[entry->rollValueIdx] = 0;
+            } else {
+                entry->rollValue[entry->rollValueIdx] = (rand8() % 10) + 1;
+            }
+
+            for (i = 0; i < 5; i++) {
+                if (i == arg0) {
+                    continue;
+                }
+                if (D_800CDBD0_main[i].rollValue[D_800CDBD0_main[i].rollValueIdx] == entry->rollValue[entry->rollValueIdx]) {
+                    break;
+                }
+            }
+        } while (i != 5);
+    } else {
+        switch (entry->unk_0A) {
+            case 0:
+            case 1:
+                if (entry->predecidedRollValue[entry->rollValueIdx] != 0) {
+                    entry->rollValue[entry->rollValueIdx] = entry->predecidedRollValue[entry->rollValueIdx];
+                    entry->predecidedRollValue[entry->rollValueIdx] = 0;
+                } else {
+                    entry->rollValue[entry->rollValueIdx] = (rand8() % 10) + 1;
+                }
+                break;
+            case 2:
+                if (entry->predecidedRollValue[entry->rollValueIdx] != 0) {
+                    entry->rollValue[entry->rollValueIdx] = entry->predecidedRollValue[entry->rollValueIdx];
+                    entry->predecidedRollValue[entry->rollValueIdx] = 0;
+                } else {
+                    entry->rollValue[entry->rollValueIdx] = (rand8() % 3) + 1;
+                }
+                break;
+        }
+    }
+
+    func_800DADA0_name_81(arg0);
+}
 
 void func_800DB38C_name_81(s32 arg0) {
     UnkDiceRelated *temp_s0;
@@ -536,7 +622,44 @@ void func_800DBEB0_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DBEF0_name_81);
+void func_800DBEF0_name_81(s32 arg0) {
+    UnkDiceRelated *entry;
+    s32 count;
+    s32 i;
+
+    entry = &D_800CDBD0_main[arg0];
+
+    if (entry->unk_16 != -1) {
+        entry->dice->work[0] = 2;
+
+        if (D_80105554_name_81 != 2) {
+            func_800DB148_name_81(arg0);
+        }
+
+        if (D_80105554_name_81 == 1) {
+            count = 0;
+            for (i = 0; i < 4; i++) {
+                if (D_800CDBD0_main[i].unk28 != -1) {
+                    count++;
+                }
+            }
+        } else {
+            count = 1;
+        }
+
+        if (count == 1) {
+            HuAudFXStop(entry->unk28);
+        }
+        entry->unk28 = -1;
+        entry->unk2A = 0;
+
+        if (D_80105554_name_81 == 2) {
+            HuAudFXPlay(0x10D);
+        } else {
+            HuAudFXPlay(0x103);
+        }
+    }
+}
 
 void func_800DBFF8_name_81(void) {
     D_80105554_name_81 = 1;
@@ -563,7 +686,60 @@ s32 func_800DC0B4_name_81(s32 arg0) {
     return D_800CDBD0_main[arg0].rollValue[D_800CDBD0_main[arg0].rollValueIdx];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC0EC_name_81);
+typedef struct Name81DiceProc {
+    /* 0x00 */ s32 playerNo;
+    /* 0x04 */ s32 state;
+} Name81DiceProc;
+extern u8 D_80100E20_name_81;
+void func_800DB648_name_81(s32);
+void func_800EF7C8_name_81(Object *, f32, f32);
+void func_800F3880_name_81(s32 arg0, s16 arg1, s32 arg2);
+void func_800F397C_name_81(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4);
+
+void func_800DC0EC_name_81(void) {
+    Name81DiceProc *work;
+    s32 timer;
+
+    work = HuPrcCurrentGet()->user_data;
+    timer = 0;
+
+    while (TRUE) {
+        switch (work->state) {
+            case 0:
+                D_80105710_name_81 = 0;
+                func_800DB648_name_81(work->playerNo);
+                D_80105710_name_81 = 1;
+                work->state++;
+                HuPrcSleep(20);
+                break;
+
+            case 1:
+                if (((GwPlayer[work->playerNo].stat & 1) || (D_800D5558_main[GwPlayer[work->playerNo].pad] & A_BUTTON)) && !(HmfModelData[D_800CDBD0_main[work->playerNo].unk_16].unk18 & 4) && GWBoardFlagCheck(0x11) == 0 && D_80100E20_name_81 == 0) {
+                    work->state++;
+                    func_800F3880_name_81(work->playerNo, 1, 0);
+                    func_800EF7C8_name_81(GwPlayer[work->playerNo].player_obj, 2.0f, -0.3f);
+                    mbCameraBtnF = 0;
+                    D_800D51F8_main = 0;
+                }
+                break;
+
+            case 2:
+                timer++;
+                if (timer >= 5) {
+                    func_800DBEF0_name_81(work->playerNo);
+                    func_800F397C_name_81(work->playerNo, -1, 0, 10, 2);
+                    work->state++;
+                }
+                break;
+
+            case 3:
+                HuPrcSleep(20);
+                omDelPrcObj(NULL);
+                break;
+        }
+        HuPrcVSleep();
+    }
+}
 
 Process *func_800DC324_name_81(s32 playerNo) {
     Process *proc = omAddPrcObj(func_800DC0EC_name_81, 0, 0, 0x40);
@@ -597,7 +773,21 @@ void func_800DC3AC_name_81(s32 arg0) {
     temp_s0->unk2A = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DC410_name_81);
+void func_800DC410_name_81(s32 arg0) {
+    UnkDiceRelated *temp_s0;
+
+    temp_s0 = &D_800CDBD0_main[arg0];
+    if ((temp_s0->unk2A == 1) && (temp_s0->unk_16 != -1)) {
+        if ((temp_s0->dice != NULL) && (temp_s0->dice->work[0] != 2) && (D_80105554_name_81 != 2)) {
+            if (temp_s0->unk_0A == 1) {
+                temp_s0->unk28 = HuAudFXPlay(0x1D5);
+            } else {
+                temp_s0->unk28 = HuAudFXPlay(0x100);
+            }
+        }
+    }
+    temp_s0->unk2A = 0;
+}
 
 void func_800DC4B4_name_81(u8 arg0) {
     D_80105554_name_81 = arg0;

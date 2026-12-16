@@ -1,4 +1,56 @@
 #include "common.h"
+extern Vec D_8011C60C_mstory2;
+extern Vec D_8011CA50_mstory2;
+extern s16 D_8011CA74_mstory2[];
+void func_8011AB7C_mstory2(void);
+void func_8011B45C_mstory2(void);
+
+extern f32 D_8011BDD0_mstory2;
+void func_8011AB7C_mstory2(void);
+
+extern f32 D_8011BDD4_mstory2;
+extern f32 D_8011BDD8_mstory2;
+extern f32 D_8011CA04_mstory2;
+extern s32 D_8011CA2C_mstory2;
+
+extern s16 D_8011CA4C_mstory2;
+void func_8011AB84_mstory2(void);
+void func_8011B198_mstory2();
+void func_8011B64C_mstory2(void);
+
+typedef struct MStoryVec4 {
+    Vec v[4];
+} MStoryVec4;
+extern MStoryVec4 D_8011C468_mstory2;
+extern s16 D_8011C9FC_mstory2;
+void func_801060A4_mstory2(void);
+void func_801060D4_mstory2(void);
+void func_801060F8_mstory2(s32);
+void func_8010614C_mstory2(s32);
+void func_80116F0C_mstory2(void);
+
+extern s16 D_8011C9FA_mstory2;
+extern s16 D_8011C9FC_mstory2;
+extern u16 D_8011C9FE_mstory2;
+void func_80116B74_mstory2(void);
+void func_80116D0C_mstory2(void);
+void func_8011831C_mstory2(void);
+void func_80119234_mstory2(void);
+void func_80119D20_mstory2(void);
+void func_8011A5A0_mstory2(void);
+void func_8011A74C_mstory2(void);
+void func_8011A960_mstory2(void);
+void func_80105FBC_mstory2(void);
+
+s16 func_801061BC_mstory2(void);
+void func_8011AD8C_mstory2(void);
+void func_8011B080_mstory2(void);
+
+void func_80116B6C_mstory2();
+
+extern s16 D_8011CA78_mstory2;
+extern s16 D_8011CA7A_mstory2;
+
 typedef struct SplinePath {
     s16 n;
     s16 flags;
@@ -78,7 +130,7 @@ extern u16 D_8011C9FE_mstory2;
 extern u8 D_8011C9FF_mstory2;
 void func_800138EC_main(s16, s32, s32);
 void func_80107824_mstory2(omObjData *, Vec *, s32, s32);
-struct UnkBufferHeader *func_80115E60_mstory2(Vec *, s32);
+struct UnkBufferHeader *func_80115E60_mstory2(Vec *, s16);
 void func_80116164_mstory2(struct UnkBufferHeader *, f32, Vec *);
 void func_80116A0C_mstory2(struct UnkBufferHeader *);
 void func_80106D58_mstory2(s16, s16, s16);
@@ -168,7 +220,12 @@ extern omObjData *D_8011C79C_mstory2;
 extern s16 D_8011C828_mstory2;
 extern omObjData *D_8011C87C_mstory2;
 extern s16 D_8011C908_mstory2;
-extern omObjData *D_8011C95C_mstory2;
+extern struct {
+    omObjData *obj;
+    void (*func)();
+    s32 unk8;
+    s32 unkC;
+} D_8011C95C_mstory2;
 extern s16 D_8011C9E8_mstory2;
 extern f32 D_800CE17C_main[];
 extern f32 D_800D5210_main;
@@ -218,7 +275,85 @@ extern s16 D_8011C640_mstory2;
 void func_800E989C_minigame(void);
 void func_80050064_main(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80115E60_mstory2);
+typedef struct PathSeg {
+    f32 start;
+    f32 end;
+} PathSeg;
+typedef struct PathInfo {
+    s16 count;
+    s16 flags;
+    s32 unk4;
+    Vec *pts;
+    PathSeg *segs;
+} PathInfo;
+struct UnkBufferHeader *func_80115E60_mstory2(Vec *pts, s16 flags) {
+    PathInfo *info;
+    Vec *a;
+    Vec *b;
+    PathSeg *seg;
+    f32 total;
+    f32 dist;
+    f32 len;
+    f32 end;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s16 count;
+    s16 i;
+
+    info = HuMemAllocTag(sizeof(PathInfo), 0x7918);
+    info->flags = flags;
+    info->pts = pts;
+    a = pts;
+    b = pts + 1;
+    total = 0.0f;
+    count = 0;
+    while (b->x != 9999.0f || b->y != 9999.0f || b->z != 9999.0f) {
+        dx = b->x - a->x;
+        dy = b->y - a->y;
+        dz = b->z - a->z;
+        total += HuSqrtf(dx * dx + dy * dy + dz * dz);
+        count++;
+        b++;
+        a++;
+    }
+    if (flags & 1) {
+        dx = pts->x - a->x;
+        dy = pts->y - a->y;
+        dz = pts->z - a->z;
+        total += HuSqrtf(dx * dx + dy * dy + dz * dz);
+    }
+    count = count + 1;
+    info->count = count;
+    seg = HuMemAllocTag(count * sizeof(PathSeg), 0x7918);
+    info->segs = seg;
+    a = pts;
+    b = pts + 1;
+    dist = 0.0f;
+    i = 0;
+    while (i < count) {
+        dx = b->x - a->x;
+        dy = b->y - a->y;
+        dz = b->z - a->z;
+        if ((flags & 1) && i == count - 1) {
+            dx = pts->x - a->x;
+            dy = pts->y - a->y;
+            dz = pts->z - a->z;
+        }
+        len = HuSqrtf(dx * dx + dy * dy + dz * dz);
+        seg->start = dist / total;
+        seg->end = end = (dist + len) / total;
+        if (end > 1.0f) {
+            seg->end = 1.0001f;
+        }
+        dist += len;
+        i++;
+        a++;
+        b++;
+        seg++;
+    }
+    return (struct UnkBufferHeader *)info;
+}
 
 void func_80116164_mstory2(struct UnkBufferHeader *sp, f32 t, Vec *out) {
     f32 p[4];
@@ -393,12 +528,55 @@ void func_80116A0C_mstory2(UnkBufferHeader *arg0) {
     HuMemFree(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80116A3C_mstory2);
+void func_80116A3C_mstory2(void) {
+
+    D_8011C9FC_mstory2 = GwStory.unk1;
+    if (D_8011C9FC_mstory2 == 2) {
+        D_8011C9FE_mstory2 = 1;
+    } else {
+        D_8011C9FE_mstory2 = 2;
+    }
+    func_80105FBC_mstory2();
+    D_8011C9FA_mstory2 = func_8000B108_main(9, 0x2B9);
+    omAddPrcObj(func_8011831C_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_80119234_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_80119D20_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_8011A5A0_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_8011A960_mstory2, 0x1001, 0x1000, 0);
+    HuPrcVSleep();
+    omAddPrcObj(func_80116D0C_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_8011A74C_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_80116B74_mstory2, 0x1001, 0x1000, 0);
+    func_8001C258_main(D_8011C9FA_mstory2, 4, 4);
+}
 
 void func_80116B6C_mstory2(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80116B74_mstory2);
+extern u8 D_8011C9FD_mstory2;
+extern u8 D_8011C9FF_mstory2;
+void func_80116B74_mstory2(void) {
+    s16 se;
+    f32 z;
+    s32 vol;
+
+    while (TRUE) {
+        if (D_8011C920_mstory2[0].unkC == 1 && HmfModelData[D_8011C920_mstory2[0].obj->model[1]].unk40 == 0.0f) {
+            CharFXPlay(D_8011C920_mstory2[0].unk10, D_8011C9FD_mstory2);
+        }
+        if (D_8011C920_mstory2[1].unkC == 1 && HmfModelData[D_8011C920_mstory2[1].obj->model[1]].unk40 == 0.0f) {
+            se = CharFXPlay(D_8011C920_mstory2[1].unk10, D_8011C9FF_mstory2);
+            z = HmfModelData[D_8011C920_mstory2[1].obj->model[1]].pos.z;
+            if (z <= 0.0f) {
+                vol = z / 15.0f + 127.0f;
+            } else {
+                vol = 127;
+            }
+            func_8004AAD0_main(se, vol);
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80116D0C_mstory2(void) {
     omObjData *obj = omAddObj(20, 0, 0, -1, NULL);
@@ -430,7 +608,26 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C450_mstory2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C468_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80116D80_mstory2);
+void func_80116D80_mstory2(omObjData *obj) {
+    MStoryVec4 pos = D_8011C468_mstory2;
+
+    HuPrcSleep(40);
+    func_801070D8_mstory2(D_8011C920_mstory2[3].obj, &pos.v[0], 10);
+    func_801070D8_mstory2(D_8011C920_mstory2[2].obj, &pos.v[1], 10);
+    HuAudFXPlay(0x159);
+    func_8001C624_main(D_8011C920_mstory2[3].obj->model[1], HmfModelData[D_8011C920_mstory2[3].obj->motion[1]].unk02, 0, 10, 2);
+    func_801060A4_mstory2();
+    if (D_8011C9FC_mstory2 != 2) {
+        func_8010614C_mstory2(0x5A38);
+    } else {
+        func_801060F8_mstory2(0x5B2A);
+    }
+    func_801060D4_mstory2();
+    func_8001C624_main(D_8011C920_mstory2[3].obj->model[1], HmfModelData[D_8011C920_mstory2[3].obj->motion[0]].unk02, 0, 10, 2);
+    func_801070D8_mstory2(D_8011C920_mstory2[3].obj, &pos.v[2], 10);
+    func_801070D8_mstory2(D_8011C920_mstory2[2].obj, &pos.v[3], 10);
+    D_8011C920_mstory2[5].func = func_80116F0C_mstory2;
+}
 
 void func_80116F0C_mstory2(void) {
     s16 j = 0;
@@ -658,12 +855,86 @@ void func_80116F0C_mstory2(void) {
     D_8011C920_mstory2[5].func = func_80116B6C_mstory2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011831C_mstory2);
+typedef struct MsMotTbl {
+    s32 v[8][3];
+} MsMotTbl;
+extern s32 D_800A178C_main[][6];
+extern char *D_8011BDA0_mstory2[];
+extern s16 D_8011C9EA_mstory2[3];
+extern void (*D_8011C924_mstory2)(omObjData *);
+s16 func_800329B4_main(void *);
+void func_80032FC0_main(s16, s32, s32);
+extern s16 D_8011C9F0_mstory2;
+void func_801188A8_mstory2(void);
+void func_8011831C_mstory2(void) {
+    MsMotTbl tbl = { {
+        { 0x40, 0x3E, 0x42 },
+        { 0x4B, 0x48, 0x4D },
+        { 0x54, 0x52, 0x56 },
+        { 0x5D, 0x5B, 0x5F },
+        { 0x67, 0x65, 0x69 },
+        { 0x70, 0x6E, 0x72 },
+        { 0x4B, 0x48, 0x4D },
+        { 0x54, 0x52, 0x56 },
+    } };
+    omObjData *obj;
+    void *data;
+
+    obj = omAddObj(10, 20, 20, -1, NULL);
+    D_8011C920_mstory2[0].obj = obj;
+    D_8011C920_mstory2[0].state = 0;
+    D_8011C920_mstory2[0].func = func_80116B6C_mstory2;
+    D_8011C920_mstory2[0].unkC = 0;
+    D_8011C920_mstory2[0].unk10 = 0x1F;
+    obj->model[1] = func_8000B108_main(D_800A178C_main[D_8011C9FC_mstory2][0] | D_800A178C_main[D_8011C9FC_mstory2][2], 0x2A9);
+    obj->model[2] = Hu3DModelLink(D_8011C9FA_mstory2);
+    obj->model[3] = func_8000B108_main(0x1D000A, 0x2B9);
+    obj->model[4] = func_8000B108_main(0x83, 0x2B9);
+    func_8001C258_main(obj->model[3], 4, 4);
+    func_8001C258_main(obj->model[4], 4, 4);
+    func_8000B460_main(obj, 0, func_80017BB8_main(D_8011C9FC_mstory2, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(D_8011C9FC_mstory2, 1));
+    func_8000B460_main(obj, 2, func_80017BB8_main(D_8011C9FC_mstory2, 2));
+    func_8000B460_main(obj, 3, tbl.v[D_8011C9FC_mstory2][0] | 0x1D0000);
+    func_8000B460_main(obj, 4, tbl.v[D_8011C9FC_mstory2][1] | 0x1D0000);
+    func_8000B460_main(obj, 5, func_80017BB8_main(D_8011C9FC_mstory2, 0x72));
+    func_8000B460_main(obj, 6, func_80017BB8_main(D_8011C9FC_mstory2, 0x21));
+    func_8000B460_main(obj, 7, func_80017BB8_main(D_8011C9FC_mstory2, 0x33));
+    func_8000B460_main(obj, 8, tbl.v[D_8011C9FC_mstory2][2] | 0x1D0000);
+    func_8000B460_main(obj, 9, func_80017BB8_main(D_8011C9FC_mstory2, 0x9B));
+    func_8000B460_main(obj, 10, func_80017BB8_main(D_8011C9FC_mstory2, 0x9C));
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    Hu3DModelPosSet(obj->model[1], -120.0f, 0.0f, 480.0f);
+    Hu3DModelPosSet(obj->model[2], -120.0f, -5.0f, 480.0f);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 162.4f, 0.0f);
+    if (D_8011C9FC_mstory2 == 5) {
+        Hu3DModelScaleSet(obj->model[2], 1.5f, 1.0f, 1.5f);
+    }
+    data = DataRead(func_80017BB8_main(D_8011C9FC_mstory2, 0xA4));
+    D_8011C9EA_mstory2[0] = HmfAnimCreate(HmfModelData[obj->model[1]].hmf, data, 0, D_8011BDA0_mstory2[D_8011C9FC_mstory2]);
+    HuMemMemoryFreePerm(data);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80032FC0_main(D_8011C9EA_mstory2[0], 1, 0);
+    func_80032FF8_main(D_8011C9EA_mstory2[0], 0);
+    D_8011C9F0_mstory2 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_8011C9EA_mstory2[0], 0, D_8011BDA0_mstory2[D_8011C9FC_mstory2]);
+    data = DataRead(func_80017BB8_main(D_8011C9FC_mstory2, 0xA9));
+    D_8011C9EA_mstory2[1] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    D_8011C9F0_mstory2 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_8011C9EA_mstory2[0], 0, D_8011BDA0_mstory2[D_8011C9FC_mstory2]);
+    data = DataRead(func_80017BB8_main(D_8011C9FC_mstory2, 0xAA));
+    D_8011C9EA_mstory2[2] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    func_80106D58_mstory2(obj->model[1], D_8011C9F0_mstory2, D_8011C9EA_mstory2[0]);
+    omPrcSetDestructor(0, func_801188A8_mstory2);
+    while (TRUE) {
+        D_8011C920_mstory2[0].func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_801188A8_mstory2(void) {
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C4E0_mstory2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C540_mstory2);
 
@@ -681,30 +952,260 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C588_mstory2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C594_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_801188B0_mstory2);
+void func_801188B0_mstory2(omObjData *obj) {
+    s16 model = obj->model[1];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_801189CC_mstory2);
+    HuPrcSleep(20);
+    func_8001C258_main(obj->model[3], 0x4000, 0x4000);
+    func_8001EF6C_main(obj->model[3], obj->model[1], "item_hook");
+    func_8001C258_main(obj->model[3], 4, 0);
+    func_8001C624_main(model, HmfModelData[obj->motion[3]].unk02, 0, 10, 0);
+    func_801072AC_mstory2(model);
+    func_8001C624_main(model, HmfModelData[obj->motion[4]].unk02, 0, 10, 0);
+    func_801072AC_mstory2(model);
+    D_8011C920_mstory2[0].func = func_80116B6C_mstory2;
+    D_8011C920_mstory2[0].state = 1;
+}
+
+void func_80118C14_mstory2(s32);
+void func_801189CC_mstory2(omObjData *obj) {
+    s16 model = obj->model[1];
+    f32 frame;
+
+    func_8001C5B4_main(model, obj->motion[4]);
+    func_8001C814_main(model, 4, 4);
+    func_8001C92C_main(model, 2.0f);
+    func_8001C6A8_main(model, D_800CCF58_main[HmfModelData[model].unk02].unk02);
+    do {
+        frame = HmfModelData[model].unk40;
+        HuPrcVSleep();
+    } while (frame > 0.0f);
+    func_8001C5B4_main(model, obj->motion[3]);
+    func_8001C814_main(model, 4, 4);
+    func_8001C6A8_main(model, D_800CCF58_main[HmfModelData[model].unk02].unk02);
+    do {
+        frame = HmfModelData[model].unk40;
+        HuPrcVSleep();
+    } while (frame > 0.0f);
+    func_8001C92C_main(model, 1.0f);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    func_8001C258_main(obj->model[3], 0x4000, 0);
+    func_8001C258_main(obj->model[3], 4, 4);
+    D_8011C920_mstory2[0].func = func_80118C14_mstory2;
+}
 
 void func_80118C14_mstory2(s32 arg0) {
     func_801076DC_mstory2(arg0, D_8011C934_mstory2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80118C34_mstory2);
+extern s16 D_8011C9EE_mstory2;
+extern s16 D_8011C9F0_mstory2;
+extern s16 D_8011C9F6_mstory2;
+extern s16 D_8011C9F8_mstory2;
+void func_801073A4_mstory2(omObjData *obj, f32 height, s32 time);
+void func_80106D58_mstory2(s16, s16, s16);
+void func_80116B6C_mstory2(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80118D9C_mstory2);
+void func_80118C34_mstory2(omObjData *obj) {
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    D_8011C920_mstory2[0].unkC = 1;
+    D_8011C920_mstory2[0].unk10 = 31;
+    func_801073A4_mstory2(obj, 3.5f, 15);
+    func_80106D58_mstory2(obj->model[1], D_8011C9F0_mstory2, D_8011C9EE_mstory2);
+    func_80106D58_mstory2(D_8011C920_mstory2[1].obj->model[1], D_8011C9F8_mstory2, D_8011C9F6_mstory2);
+    D_8011C920_mstory2[0].unkC = 0;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[5]].unk02, 0, 10, 2);
+    func_8001C624_main(D_8011C920_mstory2[1].obj->model[1], HmfModelData[D_8011C920_mstory2[1].obj->motion[4]].unk02, 0, 10, 2);
+    D_8011C920_mstory2[0].func = func_80116B6C_mstory2;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80119008_mstory2);
+extern Vec D_8011C5AC_mstory2;
+void func_80118D9C_mstory2(omObjData *obj) {
+    Vec end = D_8011C5AC_mstory2;
+    Vec start = { HmfModelData[obj->model[1]].pos.x - 5.0f, HmfModelData[obj->model[1]].pos.y, 500.0f };
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80119234_mstory2);
+    func_80106D58_mstory2(obj->model[1], D_8011C9F0_mstory2, D_8011C9EA_mstory2[1]);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    Hu3DModelPosSet(obj->model[4], HmfModelData[obj->model[1]].pos.x, HmfModelData[obj->model[1]].pos.y, HmfModelData[obj->model[1]].pos.z);
+    func_8001C258_main(obj->model[4], 4, 0);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[6]].unk02, 0, 10, 0);
+    func_80106E2C_mstory2(obj, &start, 10);
+    func_801072AC_mstory2(obj->model[1]);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_801070D8_mstory2(obj, &end, 10);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    func_80106D58_mstory2(obj->model[1], D_8011C9F0_mstory2, D_8011C9EA_mstory2[0]);
+    D_8011C920_mstory2[0].func = func_80116B6C_mstory2;
+}
+
+extern s32 D_8011C93C_mstory2;
+void func_8011A4E4_mstory2();
+void func_80119008_mstory2(omObjData *obj) {
+    Vec end = D_8011C5B8_mstory2;
+    Vec start = { HmfModelData[obj->model[1]].pos.x, HmfModelData[obj->model[1]].pos.y, 1200.0f };
+
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_801070D8_mstory2(obj, &end, 10);
+    D_8011C920_mstory2[2].func = func_8011A4E4_mstory2;
+    func_8004AC98_main(D_8011C9FC_mstory2 + 0x275, 0);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[7]].unk02, 0, 10, 0);
+    func_801072AC_mstory2(obj->model[1]);
+    D_8011C920_mstory2[0].state = 10;
+    while (TRUE) {
+        if (D_8011C93C_mstory2 == 10) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    D_8011C920_mstory2[0].unkC = 1;
+    D_8011C920_mstory2[0].unk10 = 0x28;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 10, 2);
+    HuPrcSleep(10);
+    func_80106E2C_mstory2(obj, &start, 60);
+    D_8011C920_mstory2[0].unkC = 0;
+    D_8011C920_mstory2[0].func = func_80116B6C_mstory2;
+}
+
+extern char *D_8011BDC0_mstory2[];
+extern Vec D_8011C42C_mstory2;
+extern Vec D_8011C9A4_mstory2;
+extern s16 D_8011C9F2_mstory2[];
+extern s16 D_8011C9F8_mstory2;
+void func_80119720_mstory2(void);
+void func_80119234_mstory2(void) {
+    s16 chr[2];
+    s32 mot[2];
+    s32 two;
+    s8 alt;
+    s32 id;
+    omObjData *obj;
+    void *data;
+
+    chr[0] = 2;
+    chr[1] = 1;
+    mot[0] = 0x4F;
+    mot[1] = 0x44;
+    two = D_8011C9FC_mstory2 == 2;
+    alt = two;
+    obj = omAddObj(10, 20, 20, -1, NULL);
+    D_8011C920_mstory2[1].obj = obj;
+    D_8011C920_mstory2[1].state = 0;
+    D_8011C920_mstory2[1].func = func_80116B6C_mstory2;
+    D_8011C920_mstory2[1].unkC = 0;
+    D_8011C920_mstory2[1].unk10 = 0x1F;
+    if (!two) {
+        obj->model[1] = func_8000B108_main(0x700A0, 0x2A9);
+    } else {
+        obj->model[1] = func_8000B108_main(0x300A0, 0x2A9);
+    }
+    obj->model[2] = Hu3DModelLink(D_8011C9FA_mstory2);
+    obj->model[3] = func_8000B108_main(0x83, 0x2B9);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    func_8001C258_main(obj->model[3], 4, 4);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr[alt], 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr[alt], 1));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr[alt], 2));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr[alt], 0x13));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr[alt], 0x72));
+    func_8000B460_main(obj, 5, mot[alt] | 0x1D0000);
+    func_8000B460_main(obj, 6, func_80017BB8_main(chr[alt], 0x21));
+    func_8000B460_main(obj, 7, func_80017BB8_main(chr[alt], 0x33));
+    func_8000B460_main(obj, 8, func_80017BB8_main(chr[alt], 0x2F));
+    if (D_8011C9FC_mstory2 == 2) {
+        func_8000B460_main(obj, 9, 0x1D0045);
+    }
+    func_8001C5B4_main(obj->model[1], obj->motion[0]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    D_8011C9A4_mstory2 = D_8011C42C_mstory2;
+    Hu3DModelPosSet(obj->model[1], D_8011C9A4_mstory2.x, D_8011C9A4_mstory2.y, D_8011C9A4_mstory2.z);
+    Hu3DModelPosSet(obj->model[2], D_8011C9A4_mstory2.x, D_8011C9A4_mstory2.y - -5.0f, D_8011C9A4_mstory2.z);
+    Hu3DModelRotSet(obj->model[1], 0.0f, -14.48f, 0.0f);
+    data = DataRead(func_80017BB8_main(chr[alt], 0xA4));
+    D_8011C9F2_mstory2[0] = HmfAnimCreate(HmfModelData[obj->model[1]].hmf, data, 0, D_8011BDC0_mstory2[alt]);
+    HuMemMemoryFreePerm(data);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80032FC0_main(D_8011C9F2_mstory2[0], 1, 0);
+    func_80032FF8_main(D_8011C9F2_mstory2[0], 0);
+    D_8011C9F8_mstory2 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_8011C9F2_mstory2[0], 0, D_8011BDC0_mstory2[alt]);
+    data = DataRead(func_80017BB8_main(chr[alt], 0xA9));
+    D_8011C9F2_mstory2[1] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    D_8011C9F8_mstory2 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_8011C9F2_mstory2[0], 0, D_8011BDC0_mstory2[alt]);
+    data = DataRead(func_80017BB8_main(chr[alt], 0xAA));
+    D_8011C9F2_mstory2[2] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    func_80106D58_mstory2(obj->model[1], D_8011C9F8_mstory2, D_8011C9F2_mstory2[0]);
+    omPrcSetDestructor(0, func_80119720_mstory2);
+    while (TRUE) {
+        D_8011C920_mstory2[1].func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_80119720_mstory2(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80119728_mstory2);
+void func_801073A4_mstory2(omObjData *obj, f32 height, s32 time);
+void func_80118C34_mstory2(omObjData *obj);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80119818_mstory2);
+void func_80119728_mstory2(omObjData *obj) {
+    D_8011C920_mstory2[1].unkC = 1;
+    D_8011C920_mstory2[1].unk10 = 31;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_801073A4_mstory2(obj, 4.5f, 15);
+    D_8011C920_mstory2[1].unkC = 0;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    D_8011C920_mstory2[1].func = func_80116B6C_mstory2;
+    D_8011C920_mstory2[0].func = func_80118C34_mstory2;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80119A84_mstory2);
+extern s16 D_8011C9F2_mstory2[];
+extern Vec D_8011C5C4_mstory2;
+void func_80119818_mstory2(omObjData *obj) {
+    Vec end = D_8011C5C4_mstory2;
+    Vec start = { HmfModelData[obj->model[1]].pos.x + 5.0f, HmfModelData[obj->model[1]].pos.y, 500.0f };
+
+    func_80106D58_mstory2(obj->model[1], D_8011C9F8_mstory2, D_8011C9F2_mstory2[1]);
+    Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+    Hu3DModelPosSet(obj->model[3], HmfModelData[obj->model[1]].pos.x, HmfModelData[obj->model[1]].pos.y, HmfModelData[obj->model[1]].pos.z);
+    func_8001C258_main(obj->model[3], 4, 0);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[6]].unk02, 0, 10, 0);
+    func_80106E2C_mstory2(obj, &start, 10);
+    func_801072AC_mstory2(obj->model[1]);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_801070D8_mstory2(obj, &end, 10);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+    func_80106D58_mstory2(obj->model[1], D_8011C9F8_mstory2, D_8011C9F2_mstory2[0]);
+    D_8011C920_mstory2[1].func = func_80116B6C_mstory2;
+}
+
+extern s32 D_8011C928_mstory2;
+void func_80119A84_mstory2(omObjData *obj) {
+    Vec end = D_8011C5B8_mstory2;
+    Vec start = { HmfModelData[obj->model[1]].pos.x, HmfModelData[obj->model[1]].pos.y, 1200.0f };
+
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[1]].unk02, 0, 10, 2);
+    func_801070D8_mstory2(obj, &end, 10);
+    func_8004AC98_main(D_8011C9FE_mstory2 + 0x275, 1);
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[7]].unk02, 0, 10, 0);
+    func_801072AC_mstory2(obj->model[1]);
+    D_8011C920_mstory2[1].state = 10;
+    while (TRUE) {
+        if (D_8011C928_mstory2 == 10) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    D_8011C920_mstory2[1].unkC = 1;
+    D_8011C920_mstory2[1].unk10 = 0x28;
+    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 10, 2);
+    HuPrcSleep(10);
+    func_80106E2C_mstory2(obj, &start, 60);
+    D_8011C920_mstory2[1].unkC = 0;
+    D_8011C920_mstory2[0].func = func_80116B6C_mstory2;
+}
 
 void func_80119CA0_mstory2(omObjData *obj) {
     omObjData *other = D_8011C934_mstory2;
@@ -720,12 +1221,86 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C5B8_mstory2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C5C4_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_80119D20_mstory2);
+extern Vec D_8011C9B0_mstory2;
+extern Vec D_8011C438_mstory2;
+void func_8011A02C_mstory2(void);
+void func_80119D20_mstory2(void) {
+    omObjData *obj;
+    void *data;
+
+    obj = omAddObj(10, 20, 20, -1, NULL);
+    D_8011C920_mstory2[2].obj = obj;
+    D_8011C920_mstory2[2].state = 0;
+    obj->model[1] = func_8000B108_main(0xA0075, 0x2A9);
+    obj->model[2] = Hu3DModelLink(D_8011C9FA_mstory2);
+    func_8000B460_main(obj, 0, 0xA0076);
+    func_8000B460_main(obj, 1, 0x1D0029);
+    func_8000B460_main(obj, 2, 0x1D002A);
+    func_8001C5B4_main(obj->model[1], obj->motion[0]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    D_8011C9B0_mstory2 = D_8011C438_mstory2;
+    Hu3DModelPosSet(obj->model[1], D_8011C9B0_mstory2.x, D_8011C9B0_mstory2.y, D_8011C9B0_mstory2.z);
+    Hu3DModelPosSet(obj->model[2], D_8011C9B0_mstory2.x, -5.0f, D_8011C9B0_mstory2.z);
+    Hu3DModelRotSet(obj->model[1], 20.0f, 320.0f, 0.0f);
+    data = DataRead(0xA007E);
+    D_8011C9E0_mstory2[0] = HmfAnimCreate(HmfModelData[obj->model[1]].hmf, data, 0, "c204n_0_DEF");
+    HuMemMemoryFreePerm(data);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80032FC0_main(D_8011C9E0_mstory2[0], 1, 0);
+    func_80032FF8_main(D_8011C9E0_mstory2[0], 0);
+    D_8011C9E6_mstory2 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_8011C9E0_mstory2[0], 0, "c204n_0_DEF");
+    data = DataRead(0xA0083);
+    D_8011C9E0_mstory2[1] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    D_8011C9E6_mstory2 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_8011C9E0_mstory2[0], 0, "c204n_0_DEF");
+    data = DataRead(0xA0080);
+    D_8011C9E0_mstory2[2] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    func_80106D58_mstory2(obj->model[1], D_8011C9E6_mstory2, D_8011C9E0_mstory2[0]);
+    omPrcSetDestructor(0, func_8011A02C_mstory2);
+    D_8011C920_mstory2[2].func = func_80116B6C_mstory2;
+    while (TRUE) {
+        D_8011C920_mstory2[2].func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8011A02C_mstory2(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011A034_mstory2);
+extern Vec D_8011C5DC_mstory2;
+void func_8011A24C_mstory2(s32);
+void func_8011A034_mstory2(omObjData *obj) {
+    s16 model = obj->model[1];
+    Vec pos;
+    Vec end = D_8011C5DC_mstory2;
+    s16 i;
+    f32 y;
+    s32 wait;
+
+    pos.x = HmfModelData[model].pos.x;
+    pos.y = HmfModelData[model].pos.y;
+    pos.z = HmfModelData[model].pos.z;
+    func_80106D58_mstory2(model, D_8011C9E6_mstory2, D_8011C9E0_mstory2[1]);
+    for (i = 0; i < 13; i++) {
+        y = sindf(i * 12.000001f) * 80.0f;
+        HmfModelData[model].pos.y = y + pos.y;
+        HuPrcVSleep();
+    }
+    HuPrcSleep(10);
+    func_801070D8_mstory2(obj, &end, 5);
+    func_80106D58_mstory2(model, D_8011C9E6_mstory2, D_8011C9E0_mstory2[0]);
+    func_8001C624_main(D_8011C920_mstory2[1].obj->model[1], HmfModelData[D_8011C920_mstory2[1].obj->motion[8]].unk02, 0, 10, 0);
+    wait = 35;
+    if (D_8011C9FC_mstory2 != 2) {
+        wait = 30;
+    }
+    HuPrcSleep(wait);
+    func_8004AAD0_main(CharFXPlay(0x28F, D_8011C9FF_mstory2), 0x60);
+    D_8011C920_mstory2[2].func = func_8011A24C_mstory2;
+    D_8011C920_mstory2[2].state = 5;
+}
 
 void func_8011A24C_mstory2(s32 arg0) {
     func_801076DC_mstory2(arg0, D_8011C934_mstory2);
@@ -745,22 +1320,86 @@ void func_8011A26C_mstory2(omObjData *arg0) {
     D_8011C94C_mstory2 = func_80116B6C_mstory2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011A32C_mstory2);
+extern Vec D_8011C5E8_mstory2;
+void func_8011A32C_mstory2(omObjData *obj) {
+    s16 model = obj->model[1];
+    Vec pos;
+    Vec end = D_8011C5E8_mstory2;
+    s16 i;
+    f32 y;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011A4E4_mstory2);
+    pos.x = HmfModelData[model].pos.x;
+    pos.y = HmfModelData[model].pos.y;
+    pos.z = HmfModelData[model].pos.z;
+    func_80106D58_mstory2(model, D_8011C9E6_mstory2, D_8011C9E0_mstory2[1]);
+    func_8001C624_main(D_8011C920_mstory2[2].obj->model[1], HmfModelData[D_8011C920_mstory2[2].obj->motion[0]].unk02, 0, 10, 2);
+    for (i = 0; i < 15; i++) {
+        y = sindf(i * 12.000001f) * 80.0f;
+        HmfModelData[model].pos.y = y + pos.y;
+        HuPrcVSleep();
+    }
+    HuPrcSleep(15);
+    func_801070D8_mstory2(obj, &end, 10);
+    D_8011C920_mstory2[2].func = func_80116B6C_mstory2;
+    D_8011C920_mstory2[2].state = 1;
+}
+
+extern Vec D_8011C5F4_mstory2;
+extern s16 D_8011C9E0_mstory2[];
+extern s16 D_8011C9E6_mstory2;
+extern MStory2Cast D_8011C920_mstory2[];
+void func_8011A4E4_mstory2(omObjData *obj) {
+    Vec pos = D_8011C5F4_mstory2;
+
+    func_80106D58_mstory2(obj->model[1], D_8011C9E6_mstory2, D_8011C9E0_mstory2[0]);
+    func_801070D8_mstory2(obj, &pos, 10);
+    while (TRUE) {
+        func_801076DC_mstory2(D_8011C920_mstory2[2].obj, D_8011C920_mstory2[0].obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8011A580_mstory2(s32 arg0) {
     func_801076DC_mstory2(arg0, D_8011C920_mstory2[0].obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011A5A0_mstory2);
+extern Vec D_8011C9BC_mstory2;
+extern Vec D_8011C444_mstory2;
+extern s16 D_8011C9FA_mstory2;
+void func_8011A744_mstory2();
+
+void func_8011A5A0_mstory2(void) {
+    omObjData *obj;
+
+    obj = omAddObj(0xA, 0x14, 0x14, -1, NULL);
+    D_8011C95C_mstory2.obj = obj;
+    D_8011C95C_mstory2.unk8 = 0;
+    obj->model[1] = func_8000B108_main(0xA0122, 0x2A9);
+    obj->model[2] = Hu3DModelLink(D_8011C9FA_mstory2);
+    func_800461B4_main(obj->model[1]);
+    func_8000B460_main(obj, 0, 0xA0123);
+    func_8000B460_main(obj, 1, 0xA0125);
+    func_8001C5B4_main(obj->model[1], obj->motion[0]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    D_8011C9BC_mstory2 = D_8011C444_mstory2;
+    Hu3DModelPosSet(obj->model[1], D_8011C9BC_mstory2.x, D_8011C9BC_mstory2.y, D_8011C9BC_mstory2.z);
+    Hu3DModelPosSet(obj->model[2], D_8011C9BC_mstory2.x, -5.0f, D_8011C9BC_mstory2.z);
+    Hu3DModelScaleSet(obj->model[1], 2.0f, 2.0f, 2.0f);
+    Hu3DModelScaleSet(obj->model[2], 2.0f, 1.0f, 2.0f);
+    omPrcSetDestructor(0, func_8011A744_mstory2);
+    D_8011C95C_mstory2.func = func_80116B6C_mstory2;
+    while (1) {
+        D_8011C95C_mstory2.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8011A744_mstory2(void) {
 }
 
 void func_8011A74C_mstory2(void) {
     f32 angle = 0.0f;
-    omObjData *obj = D_8011C95C_mstory2;
+    omObjData *obj = D_8011C95C_mstory2.obj;
     Vec pos;
     f32 y;
 
@@ -798,11 +1437,52 @@ void func_8011A900_mstory2(void) {
     D_8011C948_mstory2.func = func_80116B6C_mstory2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011A960_mstory2);
+extern struct {
+    omObjData *obj;
+    void (*func)();
+    s32 unk8;
+    s32 unkC;
+} D_8011C970_mstory2;
+extern Vec D_8011C9C8_mstory2;
+extern Vec D_8011C450_mstory2;
+void func_8011AAD0_mstory2();
+
+void func_8011A960_mstory2(void) {
+    omObjData *obj;
+
+    obj = omAddObj(0xA, 0x14, 0x14, -1, NULL);
+    D_8011C970_mstory2.obj = obj;
+    D_8011C970_mstory2.unk8 = 0;
+    D_8011C970_mstory2.func = func_80116B6C_mstory2;
+    obj->model[1] = func_8000B108_main(0x1D0006, 0x20299);
+    obj->model[2] = func_8000CED8_main(0xB0004, 0x6A9);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C814_main(obj->model[1], 2, 2);
+    D_8011C9C8_mstory2 = D_8011C450_mstory2;
+    Hu3DModelPosSet(obj->model[1], D_8011C9C8_mstory2.x, D_8011C9C8_mstory2.y, D_8011C9C8_mstory2.z);
+    func_8000CD00_main(obj->model[2], 4.0f, 20.0f, 4.0f);
+    func_8000D018_main(obj->model[2], 60.0f);
+    func_800138EC_main(obj->model[2], 1, 0);
+    func_8001C258_main(obj->model[2], 4, 4);
+    omPrcSetDestructor(0, &func_8011AAD0_mstory2);
+    while (1) {
+        D_8011C970_mstory2.func(obj);
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011AAD0_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011AAE0_mstory2);
+void func_8011AAE0_mstory2(void) {
+    func_80105FBC_mstory2();
+    D_8011CA4C_mstory2 = func_8000B108_main(9, 0x2B9);
+    omAddPrcObj(func_8011B198_mstory2, 0x1001, 0x1000, 0);
+    omAddPrcObj(func_8011B64C_mstory2, 0x1001, 0x1000, 0);
+    HuPrcVSleep();
+    omAddPrcObj(func_8011AB84_mstory2, 0x1001, 0x1000, 0);
+    HuPrcVSleep();
+    func_8001C258_main(D_8011CA4C_mstory2, 4, 4);
+}
 
 void func_8011AB7C_mstory2(void) {
 }
@@ -823,11 +1503,86 @@ void func_8011AB84_mstory2(void) {
 void func_8011AC08_mstory2(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011AC10_mstory2);
+void func_8011AC10_mstory2(omObjData *obj) {
+    s16 choice;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011AD8C_mstory2);
+    HuPrcSleep(40);
+    HuAudFXPlay(0x159);
+    func_801060A4_mstory2();
+    func_801060F8_mstory2(0x5A7F);
+    func_801060D4_mstory2();
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[0]].unk02, 0, 10, 2);
+    HuPrcSleep(20);
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[1]].unk02, 0, 10, 2);
+    func_801060A4_mstory2();
+    func_801060F8_mstory2(0x5A80);
+    choice = func_801061BC_mstory2();
+    func_801060D4_mstory2();
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[0]].unk02, 0, 10, 2);
+    switch (choice) {
+        case 0:
+            D_8011C920_mstory2[14].func = func_8011AD8C_mstory2;
+            break;
+        case 1:
+            D_8011C920_mstory2[14].func = func_8011B080_mstory2;
+            break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011B080_mstory2);
+extern s16 D_8011CA76_mstory2;
+void func_8011B464_mstory2(omObjData *);
+void func_80105EB4_mstory2(void);
+
+void func_8011AD8C_mstory2(void) {
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[3]].unk02, 0, 10, 2);
+    func_8001C624_main(D_8011C920_mstory2[12].obj->model[1], HmfModelData[D_8011C920_mstory2[12].obj->motion[0]].unk02, 0, 10, 0);
+    func_80106D58_mstory2(D_8011C920_mstory2[12].obj->model[1], D_8011CA7A_mstory2, D_8011CA76_mstory2);
+    D_8011C920_mstory2[12].func = func_8011B464_mstory2;
+    D_8011C920_mstory2[12].state = 1;
+    func_801060A4_mstory2();
+    func_801060F8_mstory2(0x5A81);
+    func_801060D4_mstory2();
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[0]].unk02, 0, 10, 2);
+    D_8011C920_mstory2[13].state = 1;
+    D_8011C920_mstory2[12].state = 2;
+    HuPrcSleep(20);
+    while (TRUE) {
+        if (D_8011C920_mstory2[12].state == 3) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    while (TRUE) {
+        HmfModelData[D_8011C920_mstory2[12].obj->model[1]].pos.y += 30.0f;
+        HmfModelData[D_8011C920_mstory2[13].obj->model[1]].pos.y += 60.0f;
+        HmfModelData[D_8011C920_mstory2[12].obj->model[2]].scale.x = HmfModelData[D_8011C920_mstory2[12].obj->model[2]].scale.z = HmfModelData[D_8011C920_mstory2[12].obj->model[2]].scale.z - 0.075f;
+        HmfModelData[D_8011C920_mstory2[13].obj->model[2]].scale.x = HmfModelData[D_8011C920_mstory2[13].obj->model[2]].scale.z = HmfModelData[D_8011C920_mstory2[13].obj->model[2]].scale.z - 0.075f;
+        if (HmfModelData[D_8011C920_mstory2[12].obj->model[1]].pos.y >= 500.0f) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    HuPrcVSleep();
+    func_80105EB4_mstory2();
+    D_8011C920_mstory2[13].func = func_8011AB7C_mstory2;
+    D_8011C920_mstory2[12].func = func_8011AB7C_mstory2;
+    D_8011C920_mstory2[14].func = func_8011AB7C_mstory2;
+}
+
+void func_8011B080_mstory2(void) {
+    func_80106D58_mstory2(D_8011C920_mstory2[12].obj->model[1], D_8011CA7A_mstory2, D_8011CA78_mstory2);
+    HuPrcSleep(20);
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[2]].unk02, 0, 10, 2);
+    func_801060A4_mstory2();
+    func_801060F8_mstory2(0x5A82);
+    func_801060D4_mstory2();
+    func_8001C624_main(D_8011C920_mstory2[13].obj->model[1], HmfModelData[D_8011C920_mstory2[13].obj->motion[0]].unk02, 0, 10, 2);
+    HuPrcSleep(30);
+    func_80105EA4_mstory2();
+    D_8011C920_mstory2[13].func = func_8011AB7C_mstory2;
+    D_8011C920_mstory2[12].func = func_8011AB7C_mstory2;
+    D_8011C920_mstory2[14].func = func_8011AB7C_mstory2;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C5DC_mstory2);
 
@@ -841,16 +1596,116 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C60C_mstory2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4AC200", D_8011C618_mstory2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011B198_mstory2);
+const char D_8011C630_mstory2[] = "c204n_0_DEF";
+
+void func_8011B198_mstory2(void) {
+    omObjData *obj = omAddObj(0x14, 20, 20, -1, NULL);
+    void *data;
+
+    D_8011C920_mstory2[12].obj = obj;
+    D_8011C920_mstory2[12].state = 0;
+    D_8011C920_mstory2[12].func = func_8011AB7C_mstory2;
+    obj->model[1] = func_8000B108_main(0xA0075, 0x2A9);
+    obj->model[2] = Hu3DModelLink(D_8011CA4C_mstory2);
+    func_8000B460_main(obj, 0, 0xA0076);
+    func_8001C5B4_main(obj->model[1], obj->motion[0]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    D_8011CA50_mstory2 = D_8011C60C_mstory2;
+    Hu3DModelPosSet(obj->model[1], D_8011CA50_mstory2.x, D_8011CA50_mstory2.y, D_8011CA50_mstory2.z);
+    Hu3DModelPosSet(obj->model[2], D_8011CA50_mstory2.x, -5.0f, D_8011CA50_mstory2.z);
+    data = DataRead(0xA0082);
+    D_8011CA74_mstory2[0] = HmfAnimCreate(HmfModelData[obj->model[1]].hmf, data, 0, D_8011C630_mstory2);
+    HuMemMemoryFreePerm(data);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80032FC0_main(D_8011CA74_mstory2[0], 1, 0);
+    func_80032FF8_main(D_8011CA74_mstory2[0], 0);
+    D_8011CA7A_mstory2 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_8011CA74_mstory2[0], 0, D_8011C630_mstory2);
+    data = DataRead(0xA0084);
+    D_8011CA74_mstory2[1] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    D_8011CA7A_mstory2 = func_80032694_main(HmfModelData[obj->model[1]].hmf, D_8011CA74_mstory2[0], 0, D_8011C630_mstory2);
+    data = DataRead(0xA0080);
+    D_8011CA74_mstory2[2] = func_800329B4_main(data);
+    HuMemMemoryFreePerm(data);
+    func_80106D58_mstory2(obj->model[1], D_8011CA7A_mstory2, D_8011CA74_mstory2[0]);
+    omPrcSetDestructor(0, func_8011B45C_mstory2);
+    while (TRUE) {
+        D_8011C920_mstory2[12].func(obj);
+        HuPrcVSleep();
+    }
+}
+
+const char D_8011C63C_mstory2[4] = "";
 
 void func_8011B45C_mstory2(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011B464_mstory2);
+void func_8011B464_mstory2(omObjData *obj) {
+    if (D_8011C920_mstory2[12].state == 1) {
+        HmfModelData[obj->model[1]].pos.y += D_8011BDD0_mstory2 * D_8011BDD0_mstory2 * (D_8011BDD0_mstory2 >= 0.0f ? -8.75f : 8.75f);
+        if (D_8011BDD0_mstory2 > 1.5f) {
+            D_8011BDD0_mstory2 = -1.5f;
+        } else {
+            D_8011BDD0_mstory2 += 0.2f;
+        }
+    } else if (D_8011C920_mstory2[12].state == 2) {
+        HmfModelData[obj->model[1]].pos.y += D_8011BDD0_mstory2 * D_8011BDD0_mstory2 * (D_8011BDD0_mstory2 >= 0.0f ? -8.75f : 8.75f);
+        if (D_8011BDD0_mstory2 > 1.5f) {
+            D_8011BDD0_mstory2 = 0.0f;
+            func_8001C624_main(obj->model[1], HmfModelData[obj->motion[0]].unk02, 0, 10, 2);
+            D_8011C920_mstory2[12].func = func_8011AB7C_mstory2;
+            D_8011C920_mstory2[12].state = 3;
+        } else {
+            D_8011BDD0_mstory2 += 0.2f;
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011B64C_mstory2);
+extern Vec D_8011C618_mstory2;
+extern Vec D_8011CA5C_mstory2;
+extern s16 D_8011CA4C_mstory2;
+void func_8011B818_mstory2(void);
+void func_8011B820_mstory2(omObjData *obj);
+
+void func_8011B64C_mstory2(void) {
+    omObjData *obj = omAddObj(0x14, 20, 20, -1, NULL);
+
+    D_8011C920_mstory2[13].obj = obj;
+    D_8011C920_mstory2[13].state = 0;
+    obj->model[1] = func_8000B108_main(0xA0122, 0x2A9);
+    obj->model[2] = Hu3DModelLink(D_8011CA4C_mstory2);
+    func_800461B4_main(obj->model[1]);
+    func_8000B460_main(obj, 0, 0xA0123);
+    func_8000B460_main(obj, 1, 0xA0129);
+    func_8000B460_main(obj, 2, 0xA0125);
+    func_8000B460_main(obj, 3, 0xA0128);
+    func_8001C5B4_main(obj->model[1], obj->motion[1]);
+    func_8001C814_main(obj->model[1], 2, 2);
+    D_8011CA5C_mstory2 = D_8011C618_mstory2;
+    Hu3DModelPosSet(obj->model[1], D_8011CA5C_mstory2.x, D_8011CA5C_mstory2.y, D_8011CA5C_mstory2.z);
+    Hu3DModelPosSet(obj->model[2], D_8011CA5C_mstory2.x, -5.0f, D_8011CA5C_mstory2.z);
+    Hu3DModelScaleSet(obj->model[1], 2.0f, 2.0f, 2.0f);
+    Hu3DModelScaleSet(obj->model[2], 2.0f, 1.0f, 2.0f);
+    omPrcSetDestructor(0, func_8011B818_mstory2);
+    D_8011C920_mstory2[13].func = func_8011B820_mstory2;
+    while (1) {
+        D_8011C920_mstory2[13].func(obj);
+        HuPrcVSleep();
+    }
+}
 
 void func_8011B818_mstory2(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory2/4AC200", func_8011B820_mstory2);
+void func_8011B820_mstory2(omObjData *obj) {
+    D_8011CA04_mstory2 = HmfModelData[obj->model[1]].pos.y;
+    D_8011BDD8_mstory2 = sindf(D_8011BDD4_mstory2) * 15.0f + 15.0f;
+    D_8011BDD4_mstory2 += 2.0f;
+    if (D_8011BDD4_mstory2 >= 360.0f) {
+        D_8011BDD4_mstory2 -= 360.0f;
+    }
+    if (D_8011CA2C_mstory2 != 1) {
+        Hu3DModelPosSet(obj->model[1], 0.0f, D_8011BDD8_mstory2 + 225.0f, 400.0f);
+    }
+}

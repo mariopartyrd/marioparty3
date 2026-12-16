@@ -1,5 +1,10 @@
 #include "common.h"
 #include "overlays/minigame.h"
+
+void func_80106424_locked_out(omObjData *);
+void func_800E1490_minigame(s32);
+void func_80106134_locked_out(omObjData *obj);
+
 extern s32 D_8010A164_locked_out;
 extern s16 D_8010A166_locked_out;
 extern u16 D_8010A168_locked_out;
@@ -34,9 +39,9 @@ typedef struct LockedOutPlayer {
     /* 0x28 */ u8 unk28;
     /* 0x29 */ u8 unk29;
     /* 0x2A */ char unk2A[2];
-    /* 0x2C */ s16 unk2C;
-    /* 0x2E */ s16 unk2E;
-    /* 0x30 */ s16 unk30;
+    /* 0x2C */ u16 unk2C;
+    /* 0x2E */ u16 unk2E;
+    /* 0x30 */ u16 unk30;
     /* 0x32 */ s16 unk32;
     /* 0x34 */ char unk34[8];
     /* 0x3C */ s16 unk3C;
@@ -65,8 +70,8 @@ void func_800DDD94_minigame(omObjData *);
 void func_800E5138_minigame(omObjData *);
 void func_8001EED8_main(s16, s16, s32);
 void func_80088910_main(f32 *, f32, f32, f32);
-void func_80108A90_locked_out(omObjData *);
-void func_80109858_locked_out(omObjData *, s32, u8);
+u16 func_80108A90_locked_out(omObjData *);
+void func_80109858_locked_out(omObjData *, u8, u8);
 
 extern u32 D_8010A1E8_locked_out;
 
@@ -99,36 +104,43 @@ extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
 void func_801071D8_locked_out(omObjData *);
 
-void func_8007DFE0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
-void func_8007DE20_main(f32 a[4][4], f32 b[4][4], f32 r[4][4]);
+extern u8 D_800EBEB0_minigame[];
+extern D_80111B50_vine_with_me_Struct D_8010A588_locked_out;
+s32 func_8000B638_main(void);
+void func_80021BE0_main(void *, s32);
+void func_800E1804_minigame(void);
+void func_80105B38_locked_out(omObjData *obj);
+void func_80106040_locked_out(void);
+void func_8010713C_locked_out(void);
 
-extern f32 D_8010A6B8_locked_out;
+void func_801059A0_locked_out(void) {
+    omObjData *obj;
+    u8 cam;
 
-void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
-void func_80088800_main(f32 (*)[4], f32, f32, f32);
-void func_80017D24_main(f32 (*)[4], f32, f32, f32);
-void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
-void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
-
-typedef struct LockedOutWorkB4 {
-    u8 unk00[3];
-    u8 unk03;
-    u8 unk04;
-    u8 unk05[0xAF];
-} LockedOutWorkB4;
-void func_800E1304_minigame(omObjData *, f32);
-void func_800E1310_minigame(omObjData *, f32);
-void func_800E131C_minigame(omObjData *, f32);
-void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
-
-void func_800E1490_minigame(s32);
-void func_80106134_locked_out(omObjData *);
-u32 func_80109D70_locked_out(void);
-void func_80106424_locked_out(omObjData *);
-extern s16 D_8010A674_locked_out;
-extern s16 D_8010A67A_locked_out;
-
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801059A0_locked_out);
+    Hu3DAnimInit(2);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    omInitObjMan(0x20, 0);
+    func_8004A208_main();
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutView);
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 45.0f, 80.0f, 8000.0f);
+    func_800E1804_minigame();
+    func_80105B38_locked_out(obj);
+    func_80106040_locked_out();
+    memset(&D_8010A588_locked_out, 0, 0x28);
+    D_8010A588_locked_out.unk01 = 4;
+    func_800E5EA0_minigame(&D_8010A588_locked_out);
+    func_8010713C_locked_out();
+    D_8010A676_locked_out = 9;
+    D_8010A678_locked_out = 0;
+    func_80109110_locked_out();
+    func_8001F38C_main(0, 0, 0);
+    WipeCreateIn(0xFF, 0x10);
+}
 
 void func_80105B38_locked_out(omObjData *obj) {
     HuCamera *camera;
@@ -154,56 +166,140 @@ void func_80105C34_locked_out(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
     out->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80105CB4_locked_out);
+void func_80105CB4_locked_out(HuMtx4F src, HuMtx4F dst) {
+    HuMtx4F m;
+    f32 a;
+    f32 b;
+    f32 c;
+    f32 det;
 
-void func_80105EA4_locked_out(Vec *pos, Vec2f *out) {
-    f32 mf[4][4];
-    f32 z;
-
-    func_8007DFE0_main(mf, pos->x, pos->y, pos->z);
-    func_8007DE20_main(mf, D_8010A680_locked_out, mf);
-    z = fabs(mf[3][2] * D_8010A700_locked_out);
-    if (z != 0.0) {
-        out->x = mf[3][0] * 160.0f / z / 1.3333334f;
-        out->y = -mf[3][1] * 120.0f / z;
+    func_8002367C_main(m, src);
+    a = m[1][1] * m[2][2] - m[1][2] * m[2][1];
+    b = m[1][2] * m[2][0] - m[1][0] * m[2][2];
+    c = m[1][0] * m[2][1] - m[1][1] * m[2][0];
+    det = a * m[0][0] + b * m[0][1] + c * m[0][2];
+    if (det != 0.0f) {
+        det = 1.0f / det;
+        dst[0][0] = a * det;
+        dst[1][0] = b * det;
+        dst[2][0] = c * det;
+        dst[0][1] = (m[0][2] * m[2][1] - m[0][1] * m[2][2]) * det;
+        dst[0][2] = (m[0][1] * m[1][2] - m[0][2] * m[1][1]) * det;
+        dst[1][1] = (m[0][0] * m[2][2] - m[0][2] * m[2][0]) * det;
+        dst[1][2] = (m[0][2] * m[1][0] - m[0][0] * m[1][2]) * det;
+        dst[2][1] = (m[0][1] * m[2][0] - m[0][0] * m[2][1]) * det;
+        dst[2][2] = (m[0][0] * m[1][1] - m[0][1] * m[1][0]) * det;
+        dst[0][3] = dst[1][3] = dst[2][3] = 0.0f;
+        dst[3][3] = 1.0f;
+        func_80105C34_locked_out(dst, -m[3][0], -m[3][1], -m[3][2], (Vec *)dst[3]);
     }
 }
 
-void func_80105F74_locked_out(f32 x, f32 y, f32 dist, Vec *out) {
-    f32 mf[4][4];
-    f32 z = dist + D_8010A6B8_locked_out;
-    f32 t = fabs(z * D_8010A700_locked_out);
-    f32 px = 2.0f * x * t * 1.3333334f;
-    f32 sx = px / 320.0f;
-    f32 py = -((2.0f * y * t) / 240.0f);
+void func_8007DFE0_main(void *, f32, f32, f32);
+void func_8007DE20_main(void *, void *, void *);
 
-    func_8007DFE0_main(mf, sx, py, z);
-    func_8007DE20_main(mf, D_8010A6C0_locked_out, mf);
-    out->x = mf[3][0];
-    out->y = mf[3][1];
-    out->z = mf[3][2];
+void func_80105EA4_locked_out(Vec *in, Vec2f *out) {
+    f32 mtx[4][4];
+    f32 s;
+
+    func_8007DFE0_main(mtx, in->x, in->y, in->z);
+    func_8007DE20_main(mtx, D_8010A680_locked_out, mtx);
+    s = __builtin_fabs(mtx[3][2] * D_8010A700_locked_out);
+    if (s != 0.0) {
+        out->x = mtx[3][0] * 160.0f / s / 1.3333334f;
+        out->y = -mtx[3][1] * 120.0f / s;
+    }
+}
+
+extern f32 D_8010A6B8_locked_out;
+void func_8007DFE0_main(void *, f32, f32, f32);
+void func_8007DE20_main(void *, void *, void *);
+
+void func_80105F74_locked_out(f32 x, f32 y, f32 z, Vec *out) {
+    f32 mtx[4][4];
+    f32 d;
+    f32 s;
+
+    d = z + D_8010A6B8_locked_out;
+    s = __builtin_fabsf(d * D_8010A700_locked_out);
+    x = 2.0f * x * s * 1.3333334f;
+    func_8007DFE0_main(mtx, x / 320.0f, -(2.0f * y * s / 240.0f), d);
+    func_8007DE20_main(mtx, D_8010A6C0_locked_out, mtx);
+    out->x = mtx[3][0];
+    out->y = mtx[3][1];
+    out->z = mtx[3][2];
 }
 
 void func_80106040_locked_out(void) {
-    omObjData *obj;
-
     D_800EBE28_minigame = 0;
     func_800E1490_minigame(0);
     D_8010A67A_locked_out = (f32)(s32)func_80109D70_locked_out() * 1.52587890625e-05 * 3.0;
-    obj = omAddObj(5, 8, 0, -1, func_80106134_locked_out);
-    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
-    obj = omAddObj(5, 1, 0, -1, func_80106424_locked_out);
-    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 8, 0, -1, func_80106134_locked_out);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(5, 1, 0, -1, func_80106424_locked_out);
     D_8010A674_locked_out = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106134_locked_out);
+typedef struct LockedOutWork {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05[0xAF];
+} LockedOutWork; // sizeof 0xB4
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
+void func_801064E0_locked_out(omObjData *obj);
+
+void func_80106134_locked_out(omObjData *obj) {
+    LockedOutWork *work = HuMemAllocTag(sizeof(LockedOutWork), 0x7918);
+    s32 i;
+    s32 attr;
+
+    obj->data = work;
+    memset(work, 0, sizeof(LockedOutWork));
+    work->unk03 = 1;
+    work->unk04 = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.5f);
+    func_800E1310_minigame(obj, 10.0f);
+    func_800E139C_minigame(obj, 0, -600.0f, -615.0f, 600.0f, 615.0f);
+    attr = 0x2D9;
+    obj->model[0] = func_8000B108_main(0x3B0000, attr);
+    obj->model[1] = func_8000B108_main(0x3B0003, attr);
+    obj->model[6] = func_8000B108_main(0x3B0010, 0x2DD);
+    obj->model[7] = func_8000B108_main(0x3B0011, 0x2DD);
+    for (i = 0; i < 3; i++) {
+        D_8010A638_locked_out[i].pos.x = D_8010A110_locked_out[i * 3].x;
+        D_8010A638_locked_out[i].pos.y = D_8010A110_locked_out[i * 3].y;
+        D_8010A638_locked_out[i].pos.z = D_8010A110_locked_out[i * 3].z;
+        D_8010A638_locked_out[i].active = 0;
+        D_8010A638_locked_out[i].unk10 = 1;
+        D_8010A638_locked_out[i].unk0D = obj->model[i + 2] = func_8000B108_main((D_8010A67A_locked_out + 4) | 0x3B0000, attr);
+        Hu3DModelPosSet(obj->model[i + 2], D_8010A638_locked_out[i].pos.x, D_8010A638_locked_out[i].pos.y, D_8010A638_locked_out[i].pos.z);
+        func_8001C92C_main(obj->model[i + 2], 0.0f);
+        D_8010A638_locked_out[i].unk0F = func_8000B0A0_main(7, 0x2DD);
+        func_8001C92C_main(D_8010A638_locked_out[i].unk0F, 0.0f);
+        Hu3DModelRotSet(D_8010A638_locked_out[i].unk0F, 90.0f, 0.0f, 0.0f);
+        D_8010A638_locked_out[i].model = Hu3DModelLink(obj->model[6]);
+        func_8001C258_main(D_8010A638_locked_out[i].model, 4, 4);
+        func_8001C92C_main(D_8010A638_locked_out[i].model, 0.0f);
+    }
+    obj->model[5] = func_8000B108_main(0x3B000A, 0x2B9);
+    obj->func = func_801064E0_locked_out;
+}
+
+/* LockedOutWork is defined above func_80106134_locked_out */
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
 
 void func_80106424_locked_out(omObjData *obj) {
-    LockedOutWorkB4 *work;
+    LockedOutWork *work = HuMemAllocTag(sizeof(LockedOutWork), 0x7918);
 
-    obj->data = work = HuMemAllocTag(0xB4, 0x7918);
-    memset(work, 0, 0xB4);
+    obj->data = work;
+    memset(work, 0, sizeof(LockedOutWork));
     work->unk03 = 1;
     work->unk04 = 0;
     func_800E131C_minigame(obj, 20.0f);
@@ -465,9 +561,231 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", D_8010A298_
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", D_8010A2A0_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801071D8_locked_out);
+typedef struct LockedSetupMot {
+    s32 v[3][8];
+} LockedSetupMot;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80107844_locked_out);
+typedef struct LockedSetupEnt {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ char unk0C[0x10];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ u8 unk20;
+    /* 0x21 */ s8 unk21;
+    /* 0x22 */ u8 unk22;
+    /* 0x23 */ u8 unk23;
+    /* 0x24 */ u8 unk24;
+    /* 0x25 */ u8 unk25;
+    /* 0x26 */ u8 unk26;
+    /* 0x27 */ u8 unk27;
+    /* 0x28 */ u8 unk28;
+    /* 0x29 */ u8 unk29;
+    /* 0x2A */ u8 unk2A;
+    /* 0x2B */ u8 unk2B;
+} LockedSetupEnt;
+
+typedef struct LockedSetupWork {
+    /* 0x000 */ char unk000[0x3C];
+    /* 0x03C */ f32 unk3C;
+    /* 0x040 */ char unk040[8];
+    /* 0x048 */ f32 unk48;
+    /* 0x04C */ char unk04C[4];
+    /* 0x050 */ u16 unk50;
+    /* 0x052 */ char unk052[0x9A];
+    /* 0x0EC */ s32 unkEC;
+    /* 0x0F0 */ char unk0F0[0x68];
+    /* 0x158 */ LockedSetupEnt *unk158;
+} LockedSetupWork;
+
+extern s32 D_800A178C_main[][6];
+extern u8 D_8010A179_locked_out[];
+extern Vec D_8010A184_locked_out[];
+extern f32 D_8010A1B4_locked_out[];
+extern LockedSetupMot D_8010A2A0_locked_out;
+void func_80107ABC_locked_out(omObjData *obj);
+void func_800E149C_minigame(omObjData *, s32, s32);
+
+void func_801071D8_locked_out(omObjData *obj) {
+    LockedOutTbl idx = D_8010A298_locked_out;
+    LockedSetupMot mot = D_8010A2A0_locked_out;
+    LockedSetupWork *data;
+    LockedSetupEnt *e;
+    u8 player;
+    s8 chr;
+    u32 m0;
+    u32 m2;
+    u32 m1;
+
+    player = D_8010A179_locked_out[D_8010A180_locked_out * 2];
+    chr = GwPlayer[player].chr;
+    m0 = D_800A178C_main[chr][0];
+    m1 = D_800A178C_main[chr][1];
+    m2 = D_800A178C_main[chr][2];
+    func_800E1BA8_minigame(obj, m0, m1, player, 0x2D9, 0x2D9);
+    obj->model[9] = func_8000B108_main(m0 | m2, 0x2ED);
+    data = obj->data;
+    data->unk50 &= ~1;
+    data->unkEC = 0;
+    obj->trans.x = D_8010A184_locked_out[D_8010A180_locked_out].x;
+    obj->trans.y = D_8010A184_locked_out[D_8010A180_locked_out].y;
+    obj->trans.z = D_8010A184_locked_out[D_8010A180_locked_out].z;
+    data->unk3C = D_8010A1B4_locked_out[D_8010A180_locked_out];
+    switch (m0 >> 16) {
+        case 6:
+            data->unk48 *= 1.25f;
+            break;
+        case 4:
+            data->unk48 *= 1.1f;
+            break;
+        case 5:
+            data->unk48 *= 1.2f;
+            break;
+    }
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    obj->trans.x = D_8010A184_locked_out[D_8010A180_locked_out].x;
+    obj->trans.y = D_8010A184_locked_out[D_8010A180_locked_out].y;
+    obj->trans.z = D_8010A184_locked_out[D_8010A180_locked_out].z;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    data->unk158 = HuMemAllocTag(0x4C, 0x7918);
+    memset(data->unk158, 0, 0x4C);
+    e = data->unk158;
+    e->unk20 = player;
+    e->unk21 = chr;
+    e->unk27 = GwPlayer[player].stat & 1;
+    e->unk22 = GwPlayer[player].cpu_difficulty;
+    e->unk1C = m0 | 0x2F;
+    e->unk23 = 0;
+    e->unk24 = 0;
+    e->x = obj->trans.x;
+    e->y = obj->trans.y;
+    e->z = obj->trans.z;
+    e->unk25 = 0;
+    e->unk28 = 0;
+    e->unk2B = func_80017790_main(obj->model[9], 2, idx.v[chr], m0 | mot.v[2][chr]);
+    e->unk29 = func_80017AD8_main(m0 | mot.v[0][chr]);
+    e->unk2A = func_80017AD8_main(m0 | mot.v[1][chr]);
+    func_8001C514_main(obj->model[9]);
+    func_800E149C_minigame(obj, 0, 2);
+    data->unk50 |= 0x8000;
+    obj->func = func_80107ABC_locked_out;
+    obj->model[3] = func_8000B108_main(3, 0x2DD);
+    obj->model[6] = func_8000B108_main(5, 0x2DD);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 5, func_80017BB8_main(chr, 3), 0, 0);
+    func_800E5A00_minigame(obj, 0x11, func_80017BB8_main(chr, 0xE), 0, 0);
+    func_800E5A00_minigame(obj, 0x20, func_80017BB8_main(chr, 0x22), 0, 0);
+    func_800E5A00_minigame(obj, 0x1E, func_80017BB8_main(chr, 0x20), 2, 0);
+    func_800E5A00_minigame(obj, 0x1F, func_80017BB8_main(chr, 0x21), 2, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 1, 0x78);
+    func_800E5A00_minigame(obj, 0xF, func_80017BB8_main(chr, 0x38), 1, 0x64);
+    switch (m0 >> 16) {
+        case 2:
+        case 5:
+        case 7:
+            func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x39), 1, 0x3C);
+            break;
+        case 3:
+        case 4:
+        case 6:
+        case 8:
+        case 9:
+            func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x3A), 1, 0x3C);
+            break;
+    }
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, 0x8D), 1, 0);
+    func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(chr, 0x8E), 0, 0);
+    func_800E5690_minigame(obj, 0);
+    D_8010A180_locked_out++;
+}
+
+typedef struct LockedOutInitMot {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ char unk4[8];
+} LockedOutInitMot;
+
+typedef struct LockedOutInitWork {
+    /* 0x000 */ char unk000[0x3C];
+    /* 0x03C */ f32 unk3C;
+    /* 0x040 */ char unk040[0xC];
+    /* 0x04C */ f32 unk4C;
+    /* 0x050 */ char unk050[2];
+    /* 0x052 */ u8 unk52;
+    /* 0x053 */ char unk053[4];
+    /* 0x057 */ u8 unk57;
+    /* 0x058 */ char unk058[1];
+    /* 0x059 */ u8 unk59;
+    /* 0x05A */ char unk05A[0x42];
+    /* 0x09C */ f32 unk9C;
+    /* 0x0A0 */ f32 unkA0;
+    /* 0x0A4 */ f32 unkA4;
+    /* 0x0A8 */ char unk0A8[4];
+    /* 0x0AC */ f32 unkAC;
+    /* 0x0B0 */ char unk0B0[4];
+    /* 0x0B4 */ f32 unkB4;
+    /* 0x0B8 */ char unk0B8[0x14];
+    /* 0x0CC */ f32 unkCC;
+    /* 0x0D0 */ u16 unkD0;
+    /* 0x0D2 */ char unk0D2[0x16];
+    /* 0x0E8 */ LockedOutInitMot *unkE8;
+    /* 0x0EC */ char unk0EC[0x70];
+} LockedOutInitWork; // size 0x15C
+
+void func_800E12EC_minigame(omObjData *, f32);
+void func_800E1328_minigame(omObjData *, f32);
+void func_800E1334_minigame(omObjData *, f32);
+void func_800E1340_minigame(omObjData *, f32);
+
+void func_80107844_locked_out(omObjData *obj, u32 dataNum, u32 dataNum2, u16 player, u16 attr) {
+    LockedOutInitWork *work;
+    s32 i;
+
+    for (i = 0; i < obj->mdlcnt; i++) {
+        obj->model[i] = 0;
+    }
+    obj->data = HuMemAllocTag(sizeof(LockedOutInitWork), 0x7918);
+    memset(obj->data, 0, sizeof(LockedOutInitWork));
+    work = obj->data;
+    work->unkE8 = HuMemAllocTag(obj->mtncnt * sizeof(LockedOutInitMot), 0x7918);
+    memset(work->unkE8, 0, obj->mtncnt * sizeof(LockedOutInitMot));
+    obj->model[0] = func_8000B108_main(dataNum | dataNum2, attr);
+    for (i = 0; i < obj->mtncnt; i++) {
+        obj->motion[i] = -1;
+    }
+    for (i = 0; i < obj->mtncnt; i++) {
+        work->unkE8[i].unk0 = work->unkE8[i].unk2 = 0;
+    }
+    work->unk57 = GwPlayer[player].pad;
+    work->unk52 = 0;
+    work->unkB4 = 1.0f;
+    work->unkD0 = 0xFFFF;
+    work->unk4C = 0.5f;
+    work->unkCC = 1.0f;
+    work->unkA0 = work->unk9C = work->unkA4 = 0.0f;
+    work->unk59 = player;
+    work->unk3C = atan2df(-obj->trans.x, -obj->trans.z);
+    func_800E1328_minigame(obj, 60.0f);
+    func_800E1334_minigame(obj, 150.0f);
+    func_800E1340_minigame(obj, 20.0f);
+    func_800E12EC_minigame(obj, 1000.0f);
+    switch (dataNum >> 16) {
+        case 6:
+            work->unkAC = 0.8f;
+            break;
+        case 5:
+            work->unkAC = 0.9f;
+            break;
+        case 4:
+        default:
+            work->unkAC = 1.0f;
+            break;
+    }
+}
 
 void func_80107ABC_locked_out(omObjData *obj) {
     LockedOutTbl tbl = D_8010A298_locked_out;
@@ -779,7 +1097,121 @@ void func_801089F8_locked_out(omObjData *obj, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80108A90_locked_out);
+void func_801090FC_locked_out(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, s32 *arg2);
+typedef struct LockedOutBallWork2 {
+    /* 0x00 */ u8 state;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ u8 unk02;
+    /* 0x03 */ u8 timer;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 velX;
+    /* 0x0C */ f32 velY;
+    /* 0x10 */ f32 velZ;
+    /* 0x14 */ omObjData *holder;
+} LockedOutBallWork2;
+
+#define LO_RAND(n) ((s32)((f32)(s32)func_80109D70_locked_out() * 1.52587890625e-05 * (n)))
+
+u16 func_80108A90_locked_out(omObjData *obj) {
+    func_800E1BA8_minigame_ObjData *data;
+    LockedOutPlayer *p;
+    f32 unused[4][4];
+    omObjData *holder;
+    LockedOutBlock *blk;
+    LockedOutBallWork2 *ball;
+    omObjData *target;
+    f32 angle;
+    s16 pad;
+    u8 idx;
+    s32 i;
+    u16 buttons;
+
+    func_801090FC_locked_out(obj, &data, (s32 *)&p);
+    pad = data->unk57;
+    func_800E4A90_minigame(obj);
+    switch (p->unk28) {
+        case 0:
+            if (p->unk25 != 0) {
+                D_800D5558_main[pad] |= 0x8000;
+            }
+            p->unk2C = 0;
+            p->unk2E = 0;
+            idx = LO_RAND(D_8010A676_locked_out);
+            target = D_8010A610_locked_out[idx];
+            ball = target->data;
+            if (ball->unk02 != D_8010A67A_locked_out) {
+                if (LO_RAND(100.0) < p->unk22 * 5 + 5) {
+                    break;
+                }
+                p->unk2E = 1;
+            }
+            p->unk2C = idx;
+            p->unk28++;
+            break;
+        case 1:
+            target = D_8010A610_locked_out[p->unk2C];
+            ball = target->data;
+            if (p->unk25 != 0) {
+                p->unk28 = 2;
+                break;
+            }
+            if (ball->state == 1) {
+                holder = ball->holder;
+                angle = func_80109DBC_locked_out(holder->trans.x - obj->trans.x, holder->trans.z - obj->trans.z);
+                if (func_80109E34_locked_out(&obj->trans, &holder->trans) < data->unk48 * 2.2 + data->unk64) {
+                    D_800D5558_main[pad] |= 0x4000;
+                }
+                for (i = 0; i < D_8010A678_locked_out; i++) {
+                    ball = D_8010A610_locked_out[i]->data;
+                    if (ball->unk02 == D_8010A67A_locked_out && ball->state == 0) {
+                        break;
+                    }
+                }
+                if (i < D_8010A678_locked_out && LO_RAND(100.0) < p->unk22 * 5 + 5) {
+                    p->unk28 = 0;
+                }
+            } else if (ball->state == 4) {
+                p->unk28 = 0;
+                break;
+            } else {
+                angle = func_80109DBC_locked_out(target->trans.x - obj->trans.x, target->trans.z - obj->trans.z);
+                if (func_80109E34_locked_out(&obj->trans, &target->trans) <= data->unk48 + ball->unk4 + 2.0 && fabs(angle - data->unk3C) < 40.0) {
+                    D_800D5558_main[pad] |= 0x8000;
+                }
+            }
+            goto stick;
+        case 2:
+            if (p->unk25 != p->unk2C + 1) {
+                D_800D5558_main[pad] |= 0x8000;
+                p->unk28 = 1;
+                break;
+            }
+            p->unk30 = LO_RAND((s16)(D_8010A676_locked_out / 3));
+            if (D_8010A638_locked_out[p->unk30].unk10 == 0) {
+                break;
+            }
+            p->unk28++;
+        case 3:
+            if (p->unk25 == 0) {
+                p->unk28 = 1;
+            }
+            blk = &D_8010A638_locked_out[p->unk30];
+            if (blk->unk10 == 0) {
+                p->unk28 = 2;
+            }
+            angle = func_80109DBC_locked_out(blk->pos.x - obj->trans.x, blk->pos.z - obj->trans.z);
+        stick:
+            D_800CBB6E_main[pad] = (p->unk22 * 6.0 + 46.0) * sindf(angle);
+            D_800D20A1_main[pad] = (p->unk22 * 6.0 + 46.0) * -cosdf(angle);
+            break;
+        case 4:
+            break;
+    }
+    if (p->unk2E != 0 && LO_RAND(100.0) < p->unk22 * 5 + 5) {
+        p->unk28 = 0;
+    }
+    return buttons;
+}
 
 void func_801090FC_locked_out(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, s32 *arg2) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
@@ -788,15 +1220,230 @@ void func_801090FC_locked_out(omObjData *arg0, func_800E1BA8_minigame_ObjData **
     *arg2 = temp_data->unk158;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109110_locked_out);
+extern u8 D_8010A704_locked_out[];
+void func_80109264_locked_out(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109264_locked_out);
+void func_80109110_locked_out(void) {
+    s32 i;
+    s16 j;
+    u8 tmp;
+
+    for (i = 0; i < D_8010A676_locked_out; i++) {
+        D_8010A610_locked_out[i] = omAddObj(3, 5, 5, -1, func_80109264_locked_out);
+    }
+    for (i = 0; i < D_8010A676_locked_out; i++) {
+        D_8010A704_locked_out[i] = i;
+    }
+    for (i = D_8010A676_locked_out; i > 0; i--) {
+        j = (f32)(s32)func_80109D70_locked_out() * 1.52587890625e-05 * i;
+        tmp = D_8010A704_locked_out[i - 1];
+        D_8010A704_locked_out[i - 1] = D_8010A704_locked_out[j];
+        D_8010A704_locked_out[j] = tmp;
+    }
+}
+
+typedef struct LockedOutPos9 {
+    Vec v[9];
+} LockedOutPos9;
+typedef struct LockedOutDoorWork {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ char pad3;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ char pad8[0xC];
+    /* 0x14 */ s32 unk14;
+} LockedOutDoorWork;
+extern LockedOutPos9 D_8010A468_locked_out;
+void func_80109444_locked_out(omObjData *);
+s16 func_8000B0D4_main(s32, s32);
+
+void func_80109264_locked_out(omObjData *obj) {
+    LockedOutPos9 pos = D_8010A468_locked_out;
+    LockedOutDoorWork *work;
+
+    obj->data = work = HuMemAllocTag(sizeof(LockedOutDoorWork), 0x7918);
+    memset(work, 0, sizeof(LockedOutDoorWork));
+    work->unk0 = 0;
+    work->unk2 = D_8010A678_locked_out % 3;
+    work->unk4 = 20.0f;
+    work->unk14 = 0;
+    work->unk1 = 0;
+    obj->model[0] = func_8000B108_main((work->unk2 + 7) | 0x3B0000, 0x2D9);
+    obj->model[1] = func_8000B0D4_main(9, 0x2D9);
+    Hu3DModelScaleSet(obj->model[1], 0.75f, 0.75f, 0.75f);
+    obj->trans.x = pos.v[D_8010A704_locked_out[D_8010A678_locked_out]].x;
+    obj->trans.y = pos.v[D_8010A704_locked_out[D_8010A678_locked_out]].y;
+    obj->trans.z = pos.v[D_8010A704_locked_out[D_8010A678_locked_out]].z;
+    obj->rot.x = -90.0f;
+    obj->func = func_80109444_locked_out;
+    D_8010A678_locked_out++;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", D_8010A468_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109444_locked_out);
+typedef struct LockedOutBallWork {
+    /* 0x00 */ u8 state;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ char unk02;
+    /* 0x03 */ u8 timer;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 velX;
+    /* 0x0C */ f32 velY;
+    /* 0x10 */ f32 velZ;
+    /* 0x14 */ omObjData *holder;
+} LockedOutBallWork;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109858_locked_out);
+void func_80109444_locked_out(omObjData *obj) {
+    LockedOutBallWork *work = obj->data;
+    Vec pos;
+    f32 angle;
+
+    func_8001C258_main(obj->model[1], 4, 0);
+    switch (work->state) {
+        case 0:
+            work->unk1 = 1;
+            break;
+        case 2:
+            work->unk1 = 0;
+            work->timer--;
+            if (work->timer == 0) {
+                work->state = 3;
+            }
+        case 3:
+            work->unk1 = 1;
+            work->velY += -2.0f;
+            obj->trans.x += work->velX;
+            obj->trans.y += work->velY;
+            obj->trans.z += work->velZ;
+            if (obj->trans.y < 50.0) {
+                work->state = 0;
+                obj->trans.y = 50.0f;
+                work->velY = 6.0f;
+            }
+            break;
+        case 1:
+        case 4:
+            func_8001C258_main(obj->model[1], 4, 4);
+            work->unk1 = 0;
+            break;
+    }
+    pos.x = -610.5f;
+    pos.y = 0.0f;
+    pos.z = -607.0f;
+    if (func_80109E34_locked_out(&pos, &obj->trans) <= work->unk4 + 90.0) {
+        angle = func_80109DBC_locked_out(pos.x - obj->trans.x, pos.z - obj->trans.z);
+        obj->trans.x = pos.x - (work->unk4 + 90.0) * sindf(angle);
+        obj->trans.z = pos.z - (work->unk4 + 90.0) * cosdf(angle);
+    }
+    pos.x = 610.5f;
+    pos.y = 0.0f;
+    pos.z = -607.0f;
+    if (func_80109E34_locked_out(&pos, &obj->trans) <= work->unk4 + 80.0) {
+        angle = func_80109DBC_locked_out(pos.x - obj->trans.x, pos.z - obj->trans.z);
+        obj->trans.x = pos.x - (work->unk4 + 90.0) * sindf(angle);
+        obj->trans.z = pos.z - (work->unk4 + 90.0) * cosdf(angle);
+    }
+    if (obj->trans.x < -600.0) {
+        obj->trans.x = -600.0f;
+    }
+    if (obj->trans.x > 600.0) {
+        obj->trans.x = 600.0f;
+    }
+    if (obj->trans.z < -575.0) {
+        obj->trans.z = -575.0f;
+    }
+    if (obj->trans.z > 575.0) {
+        obj->trans.z = 575.0f;
+    }
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 1.0f, obj->trans.z);
+    func_80109858_locked_out(obj, 0, 0);
+    func_80106FBC_locked_out(obj);
+}
+
+void func_80109E88_locked_out(s16 model, char *name, s32 arg2, Vec *out);
+void func_8001EF6C_main(s16, s16, char *);
+
+void func_80109858_locked_out(omObjData *obj, u8 player, u8 grab) {
+    func_800E1BA8_minigame_ObjData *data;
+    LockedSetupEnt *ent;
+    Vec pos;
+    omObjData *other;
+    LockedOutBallWork *self;
+    LockedOutBallWork *ow;
+    f32 radius;
+    f32 dist;
+    f32 angle;
+    f32 a;
+    s32 i;
+
+    self = NULL;
+    if (D_8010A678_locked_out == 0) {
+        return;
+    }
+    if (player) {
+        func_801090FC_locked_out(obj, &data, (s32 *)&ent);
+        radius = data->unk48;
+    } else {
+        self = obj->data;
+        radius = self->unk4;
+        grab = 0;
+    }
+    if (grab && ent->unk25 != 0) {
+        other = D_8010A60C_locked_out[ent->unk25];
+        ow = other->data;
+        func_8001C258_main(other->model[0], 0x4000, 0);
+        ow->velX = sindf(data->unk3C) * 4.0;
+        ow->velY = 15.0f;
+        ow->velZ = cosdf(data->unk3C) * 4.0;
+        func_80109E88_locked_out(obj->model[0], "item_hook", (s16)HmfModelData[obj->model[0]].unk40, &pos);
+        other->trans.x = ow->velX * 20.0f + pos.x;
+        other->trans.y = pos.y + 50.0;
+        other->trans.z = ow->velZ * 20.0f + pos.z;
+        ent->unk25 = 0;
+        if (ow->state != 4) {
+            ow->state = 2;
+        }
+        ow->unk1 = 0;
+        ow->timer = 5;
+        grab = 0;
+    }
+    for (i = 0; i < D_8010A676_locked_out; i++) {
+        other = D_8010A610_locked_out[i];
+        ow = other->data;
+        if (ow == self) {
+            continue;
+        }
+        dist = func_80109E34_locked_out(&obj->trans, &other->trans);
+        if (!(dist < radius + ow->unk4 + 24.0)) {
+            continue;
+        }
+        angle = func_80109DBC_locked_out(other->trans.x - obj->trans.x, other->trans.z - obj->trans.z);
+        if (dist < radius + ow->unk4 && (ow->state != 1 || ow->state != 4)) {
+            a = func_80109DBC_locked_out(obj->trans.x - other->trans.x, obj->trans.z - other->trans.z);
+            other->trans.x = obj->trans.x - (radius + ow->unk4) * sindf(a);
+            other->trans.z = obj->trans.z - (radius + ow->unk4) * cosdf(a);
+        }
+        if (grab && ent->unk25 == 0 && ow->unk1 != 0) {
+            angle -= data->unk3C;
+            while (angle < -180.0) {
+                angle += 360.0;
+            }
+            while (angle > 180.0) {
+                angle -= 360.0;
+            }
+            if (fabs(angle) < 45.0) {
+                func_8001EF6C_main(other->model[0], obj->model[0], "item_hook");
+                func_8001C258_main(other->model[0], 0x4000, 0x4000);
+                func_8004AC5C_main(0x3D6, data->unk59);
+                ent->unk25 = i + 1;
+                ow->state = 1;
+                ow->unk1 = 0;
+                ow->holder = obj;
+            }
+        }
+    }
+}
 
 void func_80109CDC_locked_out(void) {
     s32 i;
@@ -836,22 +1483,27 @@ f32 func_80109E34_locked_out(Vec *a, Vec *b) {
     return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
 }
 
-void func_80109E88_locked_out(s16 model, char *name, s16 part, Vec *out) {
-    f32 xform[4][4];
-    f32 world[4][4];
-    f32 local[4][4];
-    HmfModel *m;
-    f32(*lp)[4];
+void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 
-    func_80016B00_main(model, part, name, lp = local);
+void func_80109E88_locked_out(s16 model, char *name, s32 arg2, Vec *out) {
+    f32 mtx[4][4];
+    f32 res[4][4];
+    f32 hook[4][4];
+    HmfModel *m;
+
+    func_80016B00_main(model, arg2, name, hook);
     m = &HmfModelData[model];
-    func_80088800_main(xform, m->pos.x, m->pos.y, m->pos.z);
-    func_80017D24_main(xform, m->rot.x, m->rot.y, m->rot.z);
-    func_80017CD0_main(xform, m->scale.x, m->scale.y, m->scale.z);
-    func_80018044_main(lp, xform, world);
-    out->x = world[0][0] + world[1][0] + world[2][0] + world[3][0];
-    out->y = world[0][1] + world[1][1] + world[2][1] + world[3][1];
-    out->z = world[0][2] + world[1][2] + world[2][2] + world[3][2];
+    func_80088800_main(mtx, m->pos.x, m->pos.y, m->pos.z);
+    func_80017D24_main(mtx, m->rot.x, m->rot.y, m->rot.z);
+    func_80017CD0_main(mtx, m->scale.x, m->scale.y, m->scale.z);
+    func_80018044_main(hook, mtx, res);
+    out->x = res[0][0] + res[1][0] + res[2][0] + res[3][0];
+    out->y = res[0][1] + res[1][1] + res[2][1] + res[3][1];
+    out->z = res[0][2] + res[1][2] + res[2][2] + res[3][2];
 }
 
 s16 func_80109FAC_locked_out(s32 arg0) {

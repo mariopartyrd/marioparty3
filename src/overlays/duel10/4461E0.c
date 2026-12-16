@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/board.h"
+
 typedef struct DuelItemWindow {
     /* 0x00 */ char unk00[0xA];
     /* 0x0A */ s16 group;
@@ -195,7 +196,7 @@ void func_8010E268_duel10(void);
 void func_8010E37C_duel10(s32);
 void func_8010E408_duel10(s32);
 void func_8010E8F4_duel10(void);
-void func_8010EDF8_duel10(s32, s32);
+void func_8010EDF8_duel10(UnkMBGuideData *, s16);
 void func_8010EEE4_duel10(void);
 void func_80112E74_duel10(s32, s32);
 void func_80113644_duel10(s32, s32, s32);
@@ -221,15 +222,15 @@ typedef void (*PartnerFunc)(s16, s32, Object *, Object *, s32, s32);
 void func_800FAC94_name_81(PartnerFunc *, PartnerFunc *);
 void func_80106894_duel10(s32, s32, Object *, Object *, s32, s32);
 void func_801071F4_duel10(s32, s32, Object *, Object *, s32, s32);
-void func_80107A24_duel10(s16, s32, Object *, Object *, s32, s32);
-void func_80107F28_duel10(s16, s32, Object *, Object *, s32, s32);
+void func_80107A24_duel10(s32, s32, Object *, Object *, s32, s32);
+void func_80107F28_duel10(s32, s32, Object *, Object *, s32, s32);
 void func_801085BC_duel10(s32, s32, Object *, Object *, s32, s32);
 void func_801098F4_duel10(s32, s32, Object *, Object *, s32, s32);
 void func_8010A27C_duel10(s32, s32, Object *, Object *, s32, s32);
 void func_8010B5B8_duel10(s32, s32, Object *, Object *, s32, s32);
 void func_8010BD40_duel10(s32, s32, Object *, Object *, s32, s32);
-void func_8010CED4_duel10(s16, s32, Object *, Object *, s32, s32);
-void func_8010D490_duel10(s16, s32, Object *, Object *, s32, s32);
+void func_8010CED4_duel10(s32, s32, Object *, Object *, s32, s32);
+void func_8010D490_duel10(s32, s32, Object *, Object *, s32, s32);
 
 extern omObjData *D_80114CCC_duel10;
 extern s8 D_80100E20_name_81;
@@ -345,7 +346,7 @@ typedef struct Duel10WindowArgs {
 void func_800EF754_name_81(s32);
 
 Process *func_800E0924_name_81(void);
-extern void *D_80114CEC_duel10;
+extern DuelItemWindow *D_80114CEC_duel10;
 void func_800F4584_name_81(void *);
 void func_800F75EC_name_81(s32);
 extern s32 D_80114A30_duel10;
@@ -411,7 +412,44 @@ void func_80105B64_duel10(void) {
     omOvlGotoEx(0x5A, 0, 0x4190U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80105BA0_duel10);
+void func_80105BA0_duel10(void) {
+    s8 sp10;
+    s8 sp11;
+
+    omInitObjMan(0xA, 0);
+    func_800E94D0_name_81();
+    func_800E9B10_name_81(0x13, 0x247);
+    func_800E9F4C_name_81(0xD, &sp10, &sp11);
+    func_800ECD0C_name_81(0, sp10, sp11);
+    func_800E9F4C_name_81(2, &sp10, &sp11);
+    func_800ECD0C_name_81(1, sp10, sp11);
+    GwPlayer[0].nnlink = -1;
+    GwPlayer[0].nnidx = -1;
+    GwPlayer[1].nnlink = -1;
+    GwPlayer[1].nnidx = -1;
+    GwPlayer[0].stat = 1;
+    GwPlayer[1].stat = 1;
+    GwPlayer[2].stat = 1;
+    GwPlayer[3].stat = 1;
+    GwPlayer[0].chr = 0;
+    GwPlayer[1].chr = 1;
+    GwPlayer[0].pad = 0;
+    GwPlayer[1].pad = 1;
+    GwPlayer[2].pad = 2;
+    GwPlayer[3].pad = 3;
+    GwPlayer[0].coin = 10;
+    GwPlayer[1].coin = 10;
+    GwSystem.current_turn = 1;
+    GwSystem.current_player_index = 0;
+    func_800E9D9C_name_81();
+    func_800E9564_name_81();
+    func_800F8418_name_81(0, 0, 0);
+    func_800F8418_name_81(1, 1, 1);
+    GwSystem.bank_coins = 5;
+    GwSystem.playerIndexVisitingBowser = 0;
+    func_800EA760_name_81();
+    omOvlReturnEx(1);
+}
 
 void func_80105CD0_duel10(s32 arg0, s32 arg1, Vec *arg2) {
     f32 angle;
@@ -422,7 +460,43 @@ void func_80105CD0_duel10(s32 arg0, s32 arg1, Vec *arg2) {
     arg2->z = cosdf(angle);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80105D2C_duel10);
+void MBDCamera3Dto2D(Vec *, f32 *);
+void func_80105D2C_duel10(void) {
+    Vec *src = HuPrcCurrentGet()->user_data;
+    f32 x = src->x;
+    f32 y = src->y;
+    f32 z = src->z;
+    Vec pos;
+    f32 scr[2];
+    DuelItemWindow *win;
+    void *data;
+    f32 amp;
+    s32 i;
+
+    HuPrcSleep(5);
+    HuVecCopyXYZ(&pos, x, y, z);
+    MBDCamera3Dto2D(&pos, scr);
+    win = func_800F4528_name_81(1, 0);
+    data = DataRead(0x1301EC);
+    win->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(win->group, 0, win->sprites[0], 0);
+    HuSprPriSet(win->group, 0, 0x2010);
+    HuSprAttrSet(win->group, 0, 0);
+    func_80054904_main(win->group, 0, scr[0], scr[1]);
+    HuAudFXPlay(0x202);
+    amp = 20.0f;
+    for (i = 0; i < 20; i++) {
+        func_80054904_main(win->group, 0, scr[0], scr[1] - fabs(sindf(i * 20) * amp));
+        amp -= 1.0f;
+        if (amp < 0.0f) {
+            amp = 0.0f;
+        }
+        HuPrcVSleep();
+    }
+    func_800F4584_name_81(win);
+    omDelPrcObj(NULL);
+}
 
 Process *func_80105F1C_duel10(Object *arg0) {
     Process *process = omAddPrcObj(func_80105D2C_duel10, 10, 0, 0x40);
@@ -435,7 +509,46 @@ Process *func_80105F1C_duel10(Object *arg0) {
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80105F8C_duel10);
+extern s32 D_80105620_name_81;
+extern u16 D_80101994_name_81;
+void func_800D7934_name_81(Vec *, f32);
+void func_800FB0B8_name_81(Object *, s32, s32);
+void func_80105F8C_duel10(void) {
+    Process *process = HuPrcCurrentGet();
+    DuelPrcArgs *args = HuPrcCurrentGet()->user_data;
+    GW_PLAYER *player = (GW_PLAYER *)args->unk_00;
+    Object *obj = (Object *)args->unk_04;
+    s32 delay = args->unk_08;
+    s32 wait = args->unk_0C;
+    Vec dest;
+    Vec home;
+
+    if (delay - 5 > 0) {
+        HuPrcSleep(delay - 5);
+    }
+    func_80105F1C_duel10((void *)obj);
+    HuVecSubtract(&dest, &obj->coords, &player->player_obj->coords);
+    if (D_80105620_name_81 == 3 || D_80105620_name_81 == 1) {
+        func_800D7934_name_81(&dest, -90.0f);
+    } else {
+        func_800D7934_name_81(&dest, 90.0f);
+    }
+    HuVecAdd(&dest, &dest, &obj->coords);
+    HuVecCopy3F(&home, &obj->coords);
+    func_800FB0B8_name_81(obj, 3, 0);
+    D_80101994_name_81++;
+    HuPrcChildLink(process, func_800EC1E4_name_81(&obj->coords, (s32)&dest, &obj->coords, 2.0f));
+    HuPrcChildWait();
+    delay = wait;
+    HuPrcSleep(delay);
+    HuPrcChildLink(process, func_800EC1E4_name_81(&obj->coords, (s32)&home, &obj->coords, 2.0f));
+    func_8001C814_main(obj->omObj1->model[0], 0, 4);
+    HuPrcChildWait();
+    func_800EFB00_name_81(obj);
+    func_800D90D0_name_81(obj, -1, 2);
+    D_80101994_name_81--;
+    omDelPrcObj(NULL);
+}
 
 Process *func_8010613C_duel10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Process *process = omAddPrcObj(func_80105F8C_duel10, 10, 0, 0x40);
@@ -523,7 +636,93 @@ Process *func_801064C8_duel10(s32 arg0, s32 arg1) {
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80106534_duel10);
+extern s32 D_80105620_name_81;
+extern Object *D_80114CC0_duel10;
+extern Object *D_80114CC4_duel10;
+void func_80106534_duel10(s32 arg0, s32 arg1) {
+    GW_PLAYER *player = MBDGetPlayerStruct(arg0);
+    Object *partner;
+    Object *obj;
+
+    switch (arg1) {
+        case 0:
+            if (player->stats.prize.gamblePrize == 3) {
+                partner = MBDGetPlayerPartnerRef(arg0, 0);
+                obj = func_800D8010_name_81(0x28, 0);
+                D_80114CC0_duel10 = obj;
+                HuVecCopy3F(&obj->coords, &partner->coords);
+                HuVecCopy3F(&obj->rot, &partner->rot);
+                func_800D8F0C_name_81(partner);
+            }
+            if (player->stats.prize.duelNo == 3) {
+                partner = MBDGetPlayerPartnerRef(arg0, 1);
+                obj = func_800D8010_name_81(0x28, 0);
+                D_80114CC4_duel10 = obj;
+                HuVecCopy3F(&obj->coords, &partner->coords);
+                HuVecCopy3F(&obj->rot, &partner->rot);
+                func_800D8F0C_name_81(partner);
+            }
+            break;
+        case 1:
+            if (player->stats.prize.gamblePrize == 3) {
+                partner = MBDGetPlayerPartnerRef(arg0, 0);
+                func_800D8F3C_name_81(D_80114CC0_duel10);
+                func_800D8E88_name_81(partner);
+            }
+            if (player->stats.prize.duelNo == 3) {
+                partner = MBDGetPlayerPartnerRef(arg0, 1);
+                func_800D8F3C_name_81(D_80114CC4_duel10);
+                func_800D8E88_name_81(partner);
+            }
+            break;
+        case 2:
+            switch (D_80105620_name_81) {
+                case 1:
+                case 3:
+                    if (player->stats.prize.gamblePrize == 3) {
+                        partner = MBDGetPlayerPartnerRef(arg0, 0);
+                        obj = func_800D8010_name_81(0x28, 0);
+                        D_80114CC0_duel10 = obj;
+                        HuVecCopy3F(&obj->coords, &partner->coords);
+                        HuVecCopy3F(&obj->rot, &partner->rot);
+                        func_800D8F0C_name_81(partner);
+                    }
+                    break;
+                case 0:
+                case 2:
+                    if (player->stats.prize.duelNo == 3) {
+                        partner = MBDGetPlayerPartnerRef(arg0, 1);
+                        obj = func_800D8010_name_81(0x28, 0);
+                        D_80114CC4_duel10 = obj;
+                        HuVecCopy3F(&obj->coords, &partner->coords);
+                        HuVecCopy3F(&obj->rot, &partner->rot);
+                        func_800D8F0C_name_81(partner);
+                    }
+                    break;
+            }
+            break;
+        case 3:
+            switch (D_80105620_name_81) {
+                case 1:
+                case 3:
+                    if (player->stats.prize.gamblePrize == 3) {
+                        partner = MBDGetPlayerPartnerRef(arg0, 0);
+                        func_800D8F3C_name_81(D_80114CC0_duel10);
+                        func_800D8E88_name_81(partner);
+                    }
+                    break;
+                case 0:
+                case 2:
+                    if (player->stats.prize.duelNo == 3) {
+                        partner = MBDGetPlayerPartnerRef(arg0, 1);
+                        func_800D8F3C_name_81(D_80114CC4_duel10);
+                        func_800D8E88_name_81(partner);
+                    }
+                    break;
+            }
+            break;
+    }
+}
 
 Object *func_801067AC_duel10(s32 arg0) {
     Object *obj = func_800D8010_name_81(arg0 & 0xFF, 0);
@@ -837,9 +1036,222 @@ void func_801071F4_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114AC0_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80107A24_duel10);
+void func_800F0378_name_81(Object *, char *, s16);
+void func_80107A24_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 arg4, s32 arg5) {
+    Vec target;
+    Vec start;
+    GW_PLAYER *player = MBDGetPlayerStruct(arg1);
+    Process *process = HuPrcCurrentGet();
+    s32 hit[2] = { 0x54, 0x55 };
+    s32 eff[2] = { 0x4E, 0x4A };
+    Vec mid;
+    Object *spark;
+    Object *ghost;
+    Object *hook;
+    Vec *m;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80107F28_duel10);
+    func_800FAD04_name_81(2);
+    spark = func_801067AC_duel10(hit[arg5 - 1]);
+    ghost = func_800D8010_name_81(D_801149F3_duel10[arg5 * 4], 0);
+    func_8001C8E4_main(ghost->omObj1->model[0], 0);
+    func_8001C448_main(ghost->omObj1->model[0]);
+    func_800D8944_name_81(ghost);
+    func_800D8F0C_name_81(ghost);
+    hook = func_800D8010_name_81(0x3F, 0);
+    func_800D8F0C_name_81(hook);
+    func_800F0378_name_81(arg2, "item_hook", hook->omObj1->model[0]);
+    func_800D90D0_name_81(arg2, 0, 2);
+    func_801061C8_duel10(arg2, arg3, player, &target, &start, 6.0f);
+    func_801062AC_duel10();
+    func_801062CC_duel10((s32)arg3, (void *)player, arg4, 3.0f);
+    HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&target, &arg2->coords, 3.0f));
+    func_800D8E88_name_81(ghost);
+    func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
+    HuVecCopy3F(&ghost->coords, &arg2->coords);
+    func_800EB708_name_81((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
+    HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&target, &ghost->coords, 3.0f));
+    HuPrcChildWait();
+    func_800D8F0C_name_81(ghost);
+    func_800D8E88_name_81(hook);
+    if (arg5 == 2) {
+        func_800FAE18_name_81(arg2, 0, 0);
+        HuAudFXPlay(0x1D8);
+        HuPrcSleep(6);
+        func_8001C814_main(arg2->omObj1->model[0], 0, 4);
+        func_800EFB00_name_81(arg2);
+        func_800FAE18_name_81(arg2, 0, 0);
+        HuAudFXPlay(0x1D8);
+        HuPrcSleep(6);
+        func_8001C814_main(arg2->omObj1->model[0], 0, 4);
+        func_800EFB00_name_81(arg2);
+    }
+    func_800FAE18_name_81(arg2, 0, 0);
+    HuAudFXPlay(0x1D8);
+    if (arg4 & 8) {
+        func_8010613C_duel10((s32)player, (s32)arg3, 0, 20);
+    } else {
+        HuPrcSleep(9);
+        HuAudFXPlay(0x1D7);
+        if (arg5 == 2) {
+            HuAudFXPlay(0x1F2);
+        }
+        m = &mid;
+        do {
+            if (arg4 & 1) {
+                HuVecAdd(m, &arg3->coords, &arg2->coords);
+            } else {
+                HuVecAdd(m, &player->player_obj->coords, &arg2->coords);
+            }
+            HuVecMulScalar(m, 0.5f, m);
+            func_800EB804_name_81(spark);
+            func_80106840_duel10(spark, m);
+        } while (0);
+        func_800DCE40_name_81(eff[arg5 - 1], &mid, NULL, 2.0f);
+        func_800FAC1C_name_81((s32 *)&D_80105540_name_81);
+        if (arg4 & 1) {
+            func_800FAB68_name_81(arg3, D_80105550_name_81, 1, D_80105718_name_81 & 8, D_8010571C_name_81);
+        }
+        if (arg4 & 2) {
+            func_800FAB68_name_81(player->player_obj, D_80105558_name_81, 3, D_80105718_name_81 & 1, -1);
+        }
+    }
+    func_800EFABC_name_81(arg2);
+    func_800D8F0C_name_81(hook);
+    func_800EB708_name_81((s32)&arg2->coords, (s32)&start, (void *)&arg2->rot);
+    func_800D90D0_name_81(arg2, 0, 2);
+    HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&start, &arg2->coords, 3.0f));
+    func_800D8E88_name_81(ghost);
+    func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
+    HuVecCopy3F(&ghost->coords, &arg2->coords);
+    func_800EB708_name_81((s32)&ghost->coords, (s32)&start, (void *)&ghost->rot);
+    HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&start, &ghost->coords, 3.0f));
+    HuPrcChildWait();
+    func_800D90D0_name_81(arg2, -1, 2);
+    func_800ED214_name_81(arg0);
+    func_800D8F3C_name_81(hook);
+    func_800D8F3C_name_81(spark);
+    func_800D8F3C_name_81(ghost);
+    func_800FADB4_name_81();
+}
+
+void MBDBackTPLvlSet(s32);
+void func_80107F28_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 arg4, s32 arg5) {
+    Vec target;
+    Vec off;
+    s32 eff[2];
+    Vec mid;
+    GW_PLAYER *player = MBDGetPlayerStruct(arg1);
+    Process *process = HuPrcCurrentGet();
+    Object *flash = NULL;
+    Object *spark;
+    Object *ghost;
+    Object *old;
+    f32 angle;
+
+    eff[0] = 0x4F;
+    eff[1] = 0x52;
+    spark = func_801067AC_duel10(eff[arg5 - 1]);
+    HuVecCopyXYZ(&spark->scale, 2.0f, 2.0f, 2.0f);
+    if (arg5 == 2) {
+        HuPrcVSleep();
+        flash = func_801067AC_duel10(0x5B);
+        HuPrcVSleep();
+    }
+    ghost = func_800D8010_name_81(D_801149F3_duel10[arg5 * 4], 0);
+    func_8001C8E4_main(ghost->omObj1->model[0], 0);
+    func_8001C448_main(ghost->omObj1->model[0]);
+    func_800D8944_name_81(ghost);
+    func_800D8F0C_name_81(ghost);
+    func_800FAD04_name_81(3);
+    if (arg5 == 2) {
+        func_800D8F0C_name_81(arg2);
+        old = arg2;
+        arg2 = func_800D8010_name_81(0x27, 0);
+        HuVecCopy3F(&arg2->coords, &old->coords);
+        HuVecCopy3F(&arg2->rot, &old->rot);
+    }
+    func_800FAE98_name_81(arg2, 0, 0, 5, 2);
+    HuAudFXPlay(0x1DC);
+    HuPrcSleep(20);
+    func_801062AC_duel10();
+    func_801062CC_duel10((s32)arg3, (void *)player, arg4, 2.0f);
+    if (arg3 != NULL) {
+        HuVecCopy3F(&target, &arg3->coords);
+        func_800EB708_name_81((s32)&arg2->coords, (s32)&target, (void *)&arg2->rot);
+        angle = func_800D76D0_name_81(&arg2->rot) + 180.0f;
+        off.x = sindf(angle) * 9.0f;
+        off.y = 0.0f;
+        off.z = cosdf(angle) * 9.0f;
+        HuVecAdd(&target, &target, &off);
+        HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&target, &arg2->coords, 2.0f));
+        func_800D8E88_name_81(ghost);
+        func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
+        HuVecCopy3F(&ghost->coords, &arg2->coords);
+        func_800EB708_name_81((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
+        HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&target, &ghost->coords, 2.0f));
+        HuPrcChildWait();
+        func_800D8F0C_name_81(ghost);
+        HuAudFXPlay(0x256);
+        HuVecCopy3F(&target, &player->player_obj->coords);
+        func_800EB708_name_81((s32)&arg2->coords, (s32)&target, (void *)&arg2->rot);
+        func_800EF7C8_name_81(arg2, 7.5f, -0.825f);
+        HuPrcChildLink(process, ((Process * (*)(Vec *, Vec *, Vec *, s32)) func_800EBF2C_name_81)(&arg2->coords, &target, &arg2->coords, 15));
+        HuPrcChildWait();
+    } else {
+        HuVecCopy3F(&target, &player->player_obj->coords);
+        func_800EB708_name_81((s32)&arg2->coords, (s32)&target, (void *)&arg2->rot);
+        angle = func_800D76D0_name_81(&arg2->rot) + 180.0f;
+        off.x = sindf(angle) * 6.0f / 2.0f;
+        off.y = 0.0f;
+        off.z = cosdf(angle) * 6.0f / 2.0f;
+        HuVecAdd(&target, &target, &off);
+        HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&target, &arg2->coords, 2.0f));
+        func_800D8E88_name_81(ghost);
+        func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
+        HuVecCopy3F(&ghost->coords, &arg2->coords);
+        func_800EB708_name_81((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
+        HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&target, &ghost->coords, 2.0f));
+        HuAudFXPlay(0x256);
+        HuPrcChildWait();
+        func_800D8F0C_name_81(ghost);
+    }
+    func_800D8F0C_name_81(arg2);
+    arg2->coords.y += arg2->velocity.x;
+    HuVecAdd(&mid, &player->player_obj->coords, &arg2->coords);
+    HuVecMulScalar(&mid, 0.5f, &mid);
+    if (arg5 == 2) {
+        func_80106840_duel10(flash, &arg2->coords);
+        func_8001C92C_main(flash->omObj1->model[0], 2.0f);
+        MBDBackTPLvlSet(0xFF);
+        HuPrcVSleep();
+        MBDBackTPLvlSet(0x40);
+        HuPrcVSleep();
+        MBDBackTPLvlSet(0xFF);
+        HuPrcVSleep();
+        func_80106840_duel10(spark, &mid);
+        MBDBackTPLvlSet(0x40);
+        HuPrcVSleep();
+    }
+    if (arg5 == 1) {
+        func_80106840_duel10(spark, &mid);
+        HuAudFXPlay(0x1DD);
+    } else {
+        HuAudFXPlay(0x1DE);
+    }
+    MBDBackTPLvlSet(0xFF);
+    HuPrcVSleep();
+    MBDBackTPLvlSet(0x40);
+    func_800FAC1C_name_81((s32 *)&D_80105540_name_81);
+    func_800FAB68_name_81(player->player_obj, D_80105558_name_81, 3, D_80105718_name_81 & 1, -1);
+    HuPrcSleep(30);
+    if (arg5 == 2) {
+        func_800D8F3C_name_81(arg2);
+        func_800D8F3C_name_81(flash);
+    }
+    func_800D8F3C_name_81(ghost);
+    func_800D8F3C_name_81(spark);
+    func_800FADB4_name_81();
+}
 
 void func_80108510_duel10(s32 arg0, s32 arg1, Object *arg2, s32 arg3, s32 arg4, s32 arg5) {
     func_800FAD04_name_81(5);
@@ -1049,7 +1461,76 @@ void func_801085BC_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80109470_duel10);
+void func_80109470_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 arg4, s32 arg5) {
+    Vec target;
+    Vec start;
+    Vec diff;
+    Vec pos;
+    GW_PLAYER *player = MBDGetPlayerStruct(arg1);
+    Process *process = HuPrcCurrentGet();
+    s32 n;
+    s32 i;
+    f32 s;
+
+    HuAudFXPlay(0x1F4);
+    func_800D90D0_name_81(arg2, 0, 2);
+    func_801061C8_duel10(arg2, arg3, player, &target, &start, 0.0f);
+    HuVecSubtract(&diff, &arg2->coords, &target);
+    func_801062AC_duel10();
+    func_801062CC_duel10((s32)arg3, (void *)player, arg4, 3.0f);
+    target.y -= 5.0f;
+    HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&target, &arg2->coords, 3.0f));
+    n = HuVecGetLength3F(&diff) / 3.0f;
+    arg2->flags |= 1;
+    if (arg4 & 8) {
+        func_8010613C_duel10((s32)player, (s32)arg3, HuVecGetLength3F(&diff) / 3.0f, 20);
+        for (i = 0; i < n; i++) {
+            func_8001F9E4_main(arg2->omObj1->model[0], 255 - i * 128 / n);
+            s = 2.0f * i / n + 1.0f;
+            HuVecCopyXYZ(&arg2->scale, s, s, s);
+            HuPrcVSleep();
+        }
+        for (i = 128; i >= 0; i -= 10) {
+            func_8001F9E4_main(arg2->omObj1->model[0], i);
+            HuPrcVSleep();
+        }
+        func_8001F9E4_main(arg2->omObj1->model[0], 0);
+    } else {
+        for (i = 0; i < n; i++) {
+            func_8001F9E4_main(arg2->omObj1->model[0], 255 - i * 128 / 10);
+            s = 2.0f * i / n + 1.0f;
+            HuVecCopyXYZ(&arg2->scale, s, s, s);
+            HuPrcVSleep();
+        }
+        HuVecCopy3F(&pos, &arg2->coords);
+        pos.y += 10.0f;
+        func_800DCE40_name_81(0x44, &pos, NULL, 1.0f);
+        HuPrcSleep(10);
+        func_800DCE40_name_81(0x44, &pos, NULL, 1.0f);
+        HuPrcSleep(12);
+        for (i = 128; i >= 0; i -= 10) {
+            func_8001F9E4_main(arg2->omObj1->model[0], i);
+            HuPrcVSleep();
+        }
+        func_8001F9E4_main(arg2->omObj1->model[0], 0);
+        func_800FAC1C_name_81((s32 *)&D_80105540_name_81);
+        if (arg4 & 1) {
+            func_800FAB68_name_81(arg3, D_80105550_name_81, 1, D_8010554C_name_81 & 8, D_8010571C_name_81);
+        }
+        if (arg4 & 2) {
+            func_800FAB68_name_81(player->player_obj, D_80105558_name_81, 3, D_8010554C_name_81 & 1, -1);
+        }
+    }
+    if (!(D_80105718_name_81 & 0x10)) {
+        func_800ED214_name_81(arg0);
+        HuVecCopyXYZ(&arg2->scale, 1.0f, 1.0f, 1.0f);
+        for (i = 0; i < 256; i += 10) {
+            func_8001F9E4_main(arg2->omObj1->model[0], i);
+            HuPrcVSleep();
+        }
+        func_8001F9E4_main(arg2->omObj1->model[0], 255);
+    }
+}
 
 #define SHARED_POS (*(Vec *)&D_80105540_name_81)
 #define SET_ALPHA(o, a)                                         \
@@ -1370,13 +1851,202 @@ void func_8010A27C_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     func_800FADB4_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010AB1C_duel10);
+extern char D_801149FC_duel10[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ADB4_duel10);
+void func_8010AB1C_duel10(Object *arg0, s32 arg1) {
+    Object *model;
+    f32 scale;
+    f32 angle;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010B020_duel10);
+    if (arg1 != 0) {
+        D_80114CC8_duel10 = func_800D8010_name_81(8, (s32)D_801149FC_duel10);
+        func_800D8944_name_81(D_80114CC8_duel10);
+        func_800D8F0C_name_81(D_80114CC8_duel10);
+    } else {
+        HuPrcSleep(3);
+    }
+    model = func_800D8010_name_81(0x21, 0);
+    func_8001C258_main(model->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(model->omObj1->model[0], 0x800);
+    func_8001C448_main(model->omObj1->model[0]);
+    HuVecCopy3F(&model->coords, &arg0->coords);
+    model->coords.y += 5.0f;
+    HuAudFXPlay(0x1E3);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010B19C_duel10);
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 10.0f; scale = (f32)((f64)scale + 1.0)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    if (arg1 != 0) {
+        HuVecCopy3F(&D_80114CC8_duel10->coords, &arg0->coords);
+        HuVecCopy3F(&D_80114CC8_duel10->rot, &arg0->rot);
+        func_800D8E88_name_81(D_80114CC8_duel10);
+        func_800D8F0C_name_81(arg0);
+    }
+
+    for (; scale >= 1.0f; scale = (f32)((f64)scale - 1.0)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_800D8F3C_name_81(model);
+}
+
+void func_8010ADB4_duel10(Object *arg0) {
+    Object *model;
+    f32 scale;
+    f32 angle;
+
+    model = func_800D8010_name_81(0x21, 0);
+    func_8001C258_main(model->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(model->omObj1->model[0], 0x800);
+    func_8001C448_main(model->omObj1->model[0]);
+    HuVecCopy3F(&model->coords, &D_80114CC8_duel10->coords);
+    model->coords.y += 5.0f;
+    if (GwSystem.current_board_index == 6) {
+        HuAudFXPlay(0x1E3);
+    }
+
+    angle = 0.0f;
+    for (scale = 1.0f; scale < 10.0f; scale = (f32)((f64)scale + 1.0)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    HuVecCopy3F(&arg0->coords, &D_80114CC8_duel10->coords);
+    HuVecCopy3F(&arg0->rot, &D_80114CC8_duel10->rot);
+    func_800D8F3C_name_81(D_80114CC8_duel10);
+    func_800D8E88_name_81(arg0);
+    arg0->flags &= 0xFFFE;
+
+    for (; scale >= 1.0f; scale = (f32)((f64)scale - 1.0)) {
+        HuVecCopyXYZ(&model->scale, scale, scale, scale);
+        func_8008A430_main(&HmfModelData[model->omObj1->model[0]].mtx, angle);
+        angle += 20.0f;
+        HuPrcVSleep();
+    }
+
+    func_800D8F3C_name_81(model);
+}
+
+typedef struct DuelSmokeWork {
+    /* 0x000 */ Vec pos[16];
+    /* 0x0C0 */ Vec vel[16];
+    /* 0x180 */ s16 active[16];
+    /* 0x1A0 */ s16 sfx[16];
+    /* 0x1C0 */ s16 model[16];
+    /* 0x1E0 */ s16 delay;
+    /* 0x1E4 */ f32 timer[16];
+    /* 0x224 */ f32 scale[16];
+} DuelSmokeWork;
+void func_800146DC_main(s16, s32, s32);
+void func_8010B19C_duel10(omObjData *);
+typedef struct SprModelEntry {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ u8 pad[0x22];
+} SprModelEntry;
+extern SprModelEntry *D_800CBB60_main;
+s16 func_80014618_main(s16, s32);
+void func_80014794_main(s16, s32);
+void func_800147FC_main(s16, s32, s32, s32);
+void func_8010B020_duel10(void) {
+    DuelSmokeWork *w;
+    void *data;
+    s32 i;
+
+    func_800142A0_main(0x1A);
+    D_80114CCC_duel10 = omAddObj(500, 0, 0, -1, func_8010B19C_duel10);
+    w = D_80114CCC_duel10->data = HuMemAllocTag(sizeof(DuelSmokeWork), 0x7918);
+    data = DataRead(0xB0047);
+    for (i = 0; i < 16; i++) {
+        if (i == 0) {
+            w->sfx[i] = HmfSprModelCreate(data, 0x1A0D, 8);
+        } else {
+            w->sfx[i] = func_80014618_main(w->sfx[0], 8);
+        }
+        func_800146DC_main(w->sfx[i], 6, 0x180);
+        w->model[i] = D_800CBB60_main[w->sfx[i]].model;
+        func_800147FC_main(w->sfx[i], 0xFF, 0x40, 8);
+        func_80014794_main(w->sfx[i], 200);
+        func_8001C2FC_main(w->model[i], 0x70000000, 0x70000000);
+    }
+    DataClose(data);
+    for (i = 0; i < 16; i++) {
+        w->active[i] = 0;
+    }
+    D_80114CCC_duel10->work[0] = 0;
+    w->delay = 0;
+}
+
+void func_80014850_main(s16);
+void func_800D7828_name_81(Vec *);
+void func_8010B19C_duel10(omObjData *obj) {
+    DuelSmokeWork *w = obj->data;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        if (w->active[i] != 0) {
+            w->pos[i].x += w->vel[i].x;
+            w->pos[i].y += w->vel[i].y;
+            w->pos[i].z += w->vel[i].z;
+            if (w->pos[i].y < 0.0f) {
+                w->pos[i].y = 0.0f;
+            }
+            Hu3DModelPosSet(w->model[i], w->pos[i].x, w->pos[i].y, w->pos[i].z);
+            w->timer[i] -= 2.0f;
+            if (w->timer[i] <= 0.0f) {
+                w->active[i] = 0;
+                func_8001C258_main(w->model[i], 4, 4);
+                func_800146DC_main(w->sfx[i], 0, 0x80);
+            }
+            w->scale[i] += 0.02f;
+            if (w->scale[i] >= 3.0f) {
+                w->scale[i] = 3.0f;
+            }
+            Hu3DModelScaleSet(w->model[i], w->scale[i], w->scale[i], w->scale[i]);
+        }
+    }
+    if (obj->work[0] == 1) {
+        if (w->delay == 0) {
+            for (i = 0; i < 16; i++) {
+                if (w->active[i] == 0) {
+                    break;
+                }
+            }
+            if (i != 16) {
+                w->active[i] = 1;
+                w->delay = 1;
+                w->vel[i].x = D_80114CC8_duel10->rot.x;
+                w->vel[i].y = -0.8f;
+                w->vel[i].z = D_80114CC8_duel10->rot.z;
+                func_800D7828_name_81(&w->vel[i]);
+                w->vel[i].x = 2.0f * w->vel[i].x;
+                w->vel[i].y = 2.0f * w->vel[i].y;
+                w->vel[i].z = 2.0f * w->vel[i].z;
+                w->pos[i].x = D_80114CC8_duel10->rot.x * 10.0f + D_80114CC8_duel10->coords.x;
+                w->pos[i].z = D_80114CC8_duel10->rot.z * 10.0f + D_80114CC8_duel10->coords.z;
+                w->pos[i].y = D_80114CC8_duel10->coords.y + 6.0f;
+                w->timer[i] = 15.0f;
+                w->scale[i] = 0.1f;
+                func_8001C258_main(w->model[i], 4, 0);
+                func_80014850_main(w->sfx[i]);
+                Hu3DModelPosSet(w->model[i], w->pos[i].x, w->pos[i].y, w->pos[i].z);
+                Hu3DModelScaleSet(w->model[i], w->scale[i], w->scale[i], w->scale[i]);
+                func_8001C8A8_main(w->model[i], 1);
+            }
+        } else {
+            w->delay--;
+        }
+    }
+}
 
 s32 func_8010B4EC_duel10(void) {
     DuelObjWork *work = D_80114CCC_duel10->data;
@@ -1807,9 +2477,264 @@ void func_8010BD40_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     func_800FADB4_name_81();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010CED4_duel10);
+#define F06260Q ((Process * (*)(s32, void *, s32, f32)) func_801062CC_duel10)
+Process *func_800EC36C_name_81(Vec *, Vec *, Vec *, f32);
+void MBDBackTPLvlSet(s32);
+void func_8010CED4_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 arg4, s32 arg5) {
+    Vec target;
+    Vec pos;
+    GW_PLAYER *player = MBDGetPlayerStruct(arg1);
+    Process *process = HuPrcCurrentGet();
+    s32 se;
+    s32 eff[2] = { 0x4D, 0x53 };
+    Object *bolt;
+    Object *bolt2 = 0;
+    Object *fx1 = 0;
+    Object *fx2 = 0;
+    s32 i;
+    s32 t;
+    Vec *p;
+    func_800FAD04_name_81(6);
+    if (arg5 == 2) {
+        fx1 = func_801067AC_duel10(0x4C);
+        HuPrcVSleep();
+        fx2 = func_801067AC_duel10(0x53);
+        HuPrcVSleep();
+    }
+    if (arg3 != 0) {
+        HuVecCopy3F(&target, &arg3->coords);
+    } else {
+        HuVecCopy3F(&target, &player->player_obj->coords);
+    }
+    func_800EB708_name_81((s32)(&arg2->coords), (s32)(&target), (void *)(&arg2->rot));
+    bolt = func_800D8010_name_81(0x58, 0);
+    func_800D8F0C_name_81(bolt);
+    HuPrcVSleep();
+    if (arg5 == 2) {
+        bolt2 = func_800D8010_name_81(0x53, 0);
+        func_800D8F0C_name_81(bolt2);
+        HuPrcVSleep();
+    }
+    HuAudFXPlay(0x2A3);
+    func_800FAE98_name_81(arg2, (s16)(arg5 - 1), 0, 5, 2);
+    t = 15;
+    if (arg5 == 1) {
+        i = 0;
+        t = 7;
+    }
+    p = &bolt->coords;
+    HuPrcSleep(t);
+    func_800D8E88_name_81(bolt);
+    HuVecCopy3F(p, &arg2->coords);
+    bolt->velocity.x = 5.0f;
+    func_800D8F0C_name_81(bolt);
+    func_801062AC_duel10();
+    func_800D8E88_name_81(bolt);
+    HuPrcChildLink(process, func_800EC36C_name_81(p, &target, p, 4.0f));
+    HuPrcChildLink(process, F06260Q((s32)arg3, (void *)player, arg4, 4.0f));
+    HuVecCopy3F(&pos, &arg2->rot);
+    func_800D7828_name_81(&pos);
+    HuVecMulScalar(&pos, 6.0f, &pos);
+    HuVecAdd(&pos, &pos, p);
+    pos.y += 5.0f;
+    func_800DCE40_name_81(0x4E, &pos, 0, 0.5f);
+    if (arg5 == 2) {
+        func_800D8E88_name_81(bolt2);
+        func_8001C258_main(bolt2->omObj1->model[0], 0x180, 0);
+        func_8001C8E4_main(bolt2->omObj1->model[0], 0x800);
+        HuVecCopy3F(&bolt2->coords, p);
+        bolt2->velocity.x = 5.0f;
+        HuPrcChildLink(process, func_800EC36C_name_81(&bolt2->coords, &target, &bolt2->coords, 4.0f));
+        HuAudFXPlay(0x1DA);
+    } else {
+        HuAudFXPlay(0x1D9);
+    }
+    if (arg4 & 8) {
+        func_8010613C_duel10((s32)player, (s32)arg3, 0, 20);
+        HuPrcChildWait();
+        func_800FC888_name_81(3);
+        func_800D8F0C_name_81(bolt);
+        if (arg5 == 2) {
+            func_800D8F0C_name_81(bolt2);
+        }
+    } else {
+        HuPrcChildWait();
+        func_800D8F0C_name_81(bolt);
+        if (arg5 == 2) {
+            func_800D8F0C_name_81(bolt2);
+        }
+        if (arg4 & 1) {
+            HuVecCopy3F(&pos, &arg3->coords);
+        } else {
+            HuVecCopy3F(&pos, &player->player_obj->coords);
+        }
+        pos.y += bolt->velocity.x;
+        if (arg5 == 1) {
+            func_800DCE40_name_81(eff[0], &pos, 0, 2.0f);
+        } else {
+            func_80106840_duel10(fx1, &pos);
+            HuVecCopyXYZ(&fx1->scale, 2.0f, 2.0f, 2.0f);
+            func_80106840_duel10(fx2, &pos);
+            HuVecCopyXYZ(&fx2->scale, 2.0f, 2.0f, 2.0f);
+        }
+        func_800FAC1C_name_81((s32 *)(&D_80105540_name_81));
+        if (arg4 & 1) {
+            func_800FAB68_name_81(arg3, D_80105550_name_81, 1, D_80105718_name_81 & 8, D_8010571C_name_81);
+            if (arg5 == 2) {
+                if (D_80105718_name_81 & 8) {
+                    HuAudFXPlay(0x1EF);
+                } else {
+                    HuAudFXPlay(0x1EE);
+                }
+            } else {
+                HuAudFXPlay((D_80105718_name_81 & 8) ? (0x1CE) : (0x1CD));
+            }
+        }
+        if (arg4 & 2) {
+            func_800FAB68_name_81(player->player_obj, D_80105558_name_81, 3, D_80105718_name_81 & 1, -1);
+            if (arg5 == 2) {
+                if (!(arg4 & 1)) {
+                    if (D_80105718_name_81 & 1) {
+                        HuAudFXPlay(0x1EF);
+                    } else {
+                        HuAudFXPlay(0x1EE);
+                    }
+                }
+            } else if (!(arg4 & 1)) {
+                HuAudFXPlay((D_80105718_name_81 & 1) ? (0x1CE) : (0x1CD));
+            }
+        }
+        if (arg5 == 2) {
+            for (i = 0; i < 3; i++) {
+                MBDBackTPLvlSet(0xFF);
+                HuPrcVSleep();
+                MBDBackTPLvlSet(0x40);
+                HuPrcVSleep();
+            }
+        }
+    }
+    func_800D8F3C_name_81(bolt);
+    func_800D90D0_name_81(arg2, -1, 2);
+    func_800ED214_name_81(arg0);
+    if (arg5 == 2) {
+        HuPrcSleep(30);
+        func_800D8F3C_name_81(fx1);
+        func_800D8F3C_name_81(fx2);
+        func_800D8F3C_name_81(bolt2);
+    }
+    func_800FADB4_name_81();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010D490_duel10);
+void func_8010D490_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 arg4, s32 arg5) {
+    Vec target;
+    Vec start;
+    Vec mid;
+    GW_PLAYER *player = MBDGetPlayerStruct(arg1);
+    Process *process = HuPrcCurrentGet();
+    s32 effect = -1;
+    Object *spark = NULL;
+    Object *ghost;
+
+    if (arg5 == 1) {
+        spark = func_801067AC_duel10(0x45);
+    }
+    ghost = func_800D8010_name_81(D_801149F3_duel10[arg5 * 4], 0);
+    func_8001C8E4_main(ghost->omObj1->model[0], 0);
+    func_8001C448_main(ghost->omObj1->model[0]);
+    func_800D8944_name_81(ghost);
+    func_800D8F0C_name_81(ghost);
+    func_800FAD04_name_81(7);
+    func_800D90D0_name_81(arg2, 0, 2);
+    func_801061C8_duel10(arg2, arg3, player, &target, &start, 7.5f);
+    func_801062AC_duel10();
+    func_801062CC_duel10((s32)arg3, (void *)player, arg4, 3.0f);
+    HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&target, &arg2->coords, 3.0f));
+    func_800D8E88_name_81(ghost);
+    func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
+    HuVecCopy3F(&ghost->coords, &arg2->coords);
+    func_800EB708_name_81((s32)&ghost->coords, (s32)&target, (void *)&ghost->rot);
+    HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&target, &ghost->coords, 3.0f));
+    HuPrcChildWait();
+    func_800D8F0C_name_81(ghost);
+    if (arg5 == 1) {
+        func_800FAE18_name_81(arg2, 0, 2);
+    } else {
+        func_800FAE18_name_81(arg2, 1, 0);
+    }
+    if (arg4 & 8) {
+        if (arg5 == 2) {
+            HuPrcSleep(10);
+        }
+        func_8010613C_duel10((s32)player, (s32)arg3, 0, 30);
+        if (arg5 == 1) {
+            HuPrcSleep(30);
+        } else {
+            func_800EFABC_name_81(arg2);
+        }
+    } else {
+        HuPrcSleep(arg5 == 1 ? 10 : 17);
+        {
+            Vec *m = &mid;
+
+            if (arg4 & 1) {
+                HuVecAdd(&mid, &arg3->coords, &arg2->coords);
+            } else {
+                HuVecAdd(m, &player->player_obj->coords, &arg2->coords);
+            }
+            HuVecMulScalar(m, 0.5f, m);
+            mid.y += 5.0f;
+            if (arg5 == 1) {
+                func_800DCE40_name_81(0x4B, &mid, NULL, 2.0f);
+                func_800EB804_name_81(spark);
+                func_80106840_duel10(spark, &mid);
+            } else {
+                effect = func_800DD1E0_name_81(0xB0024, D_80114AC0_duel10);
+                func_800DD2DC_name_81(effect, &mid);
+                HuAudFXPlay(0x1DB);
+                HuAudFXPlay(0x1F1);
+            }
+        }
+        func_800FAC1C_name_81((s32 *)&D_80105540_name_81);
+        if (arg4 & 1) {
+            func_800FAB68_name_81(arg3, D_80105550_name_81, 1, D_80105718_name_81 & 8, D_8010571C_name_81);
+            HuAudFXPlay((D_80105718_name_81 & 8) ? 0x1CE : 0x1CD);
+        }
+        if (arg4 & 2) {
+            func_800FAB68_name_81(player->player_obj, D_80105558_name_81, 3, D_80105718_name_81 & 1, -1);
+            if (!(arg4 & 1)) {
+                HuAudFXPlay((D_80105718_name_81 & 1) ? 0x1CE : 0x1CD);
+            }
+        }
+        if (arg5 == 2) {
+            func_800EFABC_name_81(arg2);
+        } else {
+            HuPrcSleep(10);
+        }
+    }
+    func_800EB708_name_81((s32)&arg2->coords, (s32)&start, (void *)&arg2->rot);
+    func_800D90D0_name_81(arg2, 0, 2);
+    HuPrcChildLink(process, func_800EC1E4_name_81(&arg2->coords, (s32)&start, &arg2->coords, 3.0f));
+    func_800D8E88_name_81(ghost);
+    func_8001C6A8_main(ghost->omObj1->model[0], 0.0f);
+    HuVecCopy3F(&ghost->coords, &arg2->coords);
+    func_800EB708_name_81((s32)&ghost->coords, (s32)&start, (void *)&ghost->rot);
+    HuPrcChildLink(process, func_800EC1E4_name_81(&ghost->coords, (s32)&start, &ghost->coords, 3.0f));
+    HuPrcChildWait();
+    func_800D90D0_name_81(arg2, -1, 2);
+    func_800ED214_name_81(arg0);
+    func_800D8F3C_name_81(ghost);
+    if (arg5 == 2) {
+        if (effect != -1) {
+            while (func_800DD3B4_name_81(effect) == 0) {
+                HuPrcVSleep();
+            }
+            func_800DD2BC_name_81(effect);
+        }
+    } else {
+        func_800D8F3C_name_81(spark);
+    }
+    func_800FADB4_name_81();
+}
 
 void func_8010D9C8_duel10(void) {
     PartnerFunc funcs[] = {
@@ -1948,7 +2873,23 @@ void func_8010EC60_duel10(void) {
     player->rev = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010ECA0_duel10);
+typedef struct DuelMesWin {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 window;
+} DuelMesWin;
+extern s32 D_80114A3C_duel10;
+
+void func_8010ECA0_duel10(s32 arg0, s32 mesNo) {
+    DuelMesWin *win = (DuelMesWin *)arg0;
+
+    func_8005B43C_main(win->window, mesNo, -1, -1);
+    func_80060C14_main(win->window, 1);
+    func_800EF754_name_81(win->window);
+    D_80114A3C_duel10 = 1;
+    func_80060EA8_main(win->window, 1);
+    func_8005D294_main(win->window);
+    HuPrcVSleep();
+}
 
 void func_8010ED14_duel10(Duel10WindowArgs *args, s32 mesNo) {
     func_8005B43C_main(args->window, mesNo, -1, -1);
@@ -1971,7 +2912,25 @@ void func_8010ED98_duel10(Duel10Actor *actor) {
     func_800D90D0_name_81(actor->obj, -1, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EDF8_duel10);
+void func_8010EDF8_duel10(UnkMBGuideData *arg0, s16 arg1) {
+    s32 i;
+    Object *obj;
+    s16 temp_s2;
+    s16 temp = arg0->spriteGroup;
+
+    obj = arg0->obj;
+    obj->velocity.y = 4.0f;
+    obj->velocity.z = -0.5f;
+    temp_s2 = (arg1 - temp) / 14;
+
+    for (i = 0; i < 14; i++) {
+        temp = arg0->spriteGroup;
+        func_800E4EAC_name_81((s32)arg0, (s16)(temp + temp_s2), 0);
+        HuPrcVSleep();
+    }
+    func_800E4EAC_name_81((s32)arg0, arg1, 0);
+    func_800D90D0_name_81(arg0->obj, -1, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010EEE4_duel10);
 
@@ -2010,11 +2969,68 @@ void func_8010F1A8_duel10(void) {
     func_800EB708_name_81((s32)&start->coords, (s32)&end->coords, &obj->rot);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F258_duel10);
+extern f32 D_80114CE0_duel10;
+void func_8010F258_duel10(void) {
+    s32 angle = *(s32 *)HuPrcCurrentGet()->user_data;
+    f32 a;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F3D4_duel10);
+    while (TRUE) {
+        a = angle;
+        angle += 45;
+        sincosdf(sindf(a) * D_80114CE0_duel10, &HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[1], &HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[0]);
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[4] = -HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[1];
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[5] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[0];
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[2] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[3] =
+            HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[7] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[6] =
+                HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[8] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[9] =
+                    HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[11] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[12] =
+                        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[13] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[14] = 0.0f;
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[10] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[15] = 1.0f;
+        if (angle >= 360) {
+            angle -= 360;
+        }
+        HuPrcVSleep();
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F474_duel10);
+extern Process *D_80114A5C_duel10;
+extern f32 D_80114CE0_duel10;
+void func_8010F258_duel10(void);
+void func_8010F3D4_duel10(Vec *arg0) {
+    Process *process;
+    s32 *angle;
+
+    D_80114CE0_duel10 = 10.0f;
+    process = D_80114A5C_duel10 = omAddPrcObj(func_8010F258_duel10, 10, 0, 0x40);
+    angle = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = angle;
+    if (arg0->x <= D_80114CDC_duel10->coords.x) {
+        *angle = 180;
+    } else {
+        *angle = 0;
+    }
+}
+
+extern Process *D_80114A5C_duel10;
+extern f32 D_80114CE0_duel10;
+void func_8010F474_duel10(void) {
+    if (D_80114A5C_duel10 != NULL) {
+        while (D_80114CE0_duel10 >= 0.0f) {
+            D_80114CE0_duel10 -= 1.0f;
+            HuPrcVSleep();
+        }
+        omDelPrcObj(D_80114A5C_duel10);
+        sincosdf(0.0f, &HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[1], &HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[0]);
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[4] = -HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[1];
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[5] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[0];
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[2] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[3] =
+            HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[7] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[6] =
+                HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[8] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[9] =
+                    HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[11] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[12] =
+                        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[13] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[14] = 0.0f;
+        HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[10] = HmfModelData[D_80114CDC_duel10->omObj1->model[0]].mtx[15] = 1.0f;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114BBC_duel10);
 
@@ -2064,11 +3080,68 @@ void func_8010F7B4_duel10(void) {
     func_800EB708_name_81((s32)&start->coords, (s32)&end->coords, &obj->rot);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F864_duel10);
+extern f32 D_80114CE8_duel10;
+void func_8010F864_duel10(void) {
+    s32 angle = *(s32 *)HuPrcCurrentGet()->user_data;
+    f32 a;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010F9E0_duel10);
+    while (TRUE) {
+        a = angle;
+        angle += 45;
+        sincosdf(sindf(a) * D_80114CE8_duel10, &HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[1], &HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[0]);
+        HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[4] = -HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[1];
+        HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[5] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[0];
+        HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[2] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[3] =
+            HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[7] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[6] =
+                HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[8] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[9] =
+                    HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[11] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[12] =
+                        HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[13] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[14] = 0.0f;
+        HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[10] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[15] = 1.0f;
+        if (angle >= 360) {
+            angle -= 360;
+        }
+        HuPrcVSleep();
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010FA80_duel10);
+extern Process *D_80114A64_duel10;
+extern f32 D_80114CE8_duel10;
+void func_8010F864_duel10(void);
+void func_8010F9E0_duel10(Vec *arg0) {
+    Process *process;
+    s32 *angle;
+
+    D_80114CE8_duel10 = 10.0f;
+    process = D_80114A64_duel10 = omAddPrcObj(func_8010F864_duel10, 10, 0, 0x40);
+    angle = HuMemMemoryAlloc(process->heap, 0x10);
+    process->user_data = angle;
+    if (arg0->x <= D_80114CE4_duel10->coords.x) {
+        *angle = 180;
+    } else {
+        *angle = 0;
+    }
+}
+
+extern Process *D_80114A64_duel10;
+extern f32 D_80114CE8_duel10;
+void func_8010FA80_duel10(void) {
+    if (D_80114A64_duel10 != NULL) {
+        while (D_80114CE8_duel10 >= 0.0f) {
+            D_80114CE8_duel10 -= 1.0f;
+            HuPrcVSleep();
+        }
+        omDelPrcObj(D_80114A64_duel10);
+        sincosdf(0.0f, &HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[1], &HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[0]);
+        HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[4] = -HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[1];
+        HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[5] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[0];
+        HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[2] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[3] =
+            HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[7] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[6] =
+                HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[8] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[9] =
+                    HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[11] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[12] =
+                        HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[13] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[14] = 0.0f;
+        HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[10] = HmfModelData[D_80114CE4_duel10->omObj1->model[0]].mtx[15] = 1.0f;
+    }
+}
 
 void func_8010FC2C_duel10(void) {
     s32 i;
@@ -2797,7 +3870,49 @@ s16 func_80111DC4_duel10(void) {
     return table[player->stats.partners.frontID];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80111E6C_duel10);
+void func_80111E6C_duel10(void) {
+    struct {
+        s32 unk0;
+    } *data;
+    f32 b;
+    f32 a;
+    s32 win;
+    u8 c;
+    s32 t;
+    s16 x;
+    s16 y;
+
+    c = 0x43;
+    data = HuPrcCurrentGet()->user_data;
+    b = 0.0f;
+    a = 90.0f;
+    win = data->unk0;
+    ((void (*)(s16, s32, s32, s32))func_8005FBF8_main)(win, 0x43, 0x80, 1);
+    while (TRUE) {
+        if (D_80114A8C_duel10 != 0) {
+            t = (s16)(sindf(a) * 128.0f);
+            if (t < 0) {
+                t = -t;
+            }
+            x = t;
+            a += 6.0f;
+            if (a > 360.0f) {
+                a -= 360.0f;
+            }
+            t = (s16)(sindf(b) * 64.0f);
+            if (t < 0) {
+                t = -t;
+            }
+            y = t;
+            b += 3.0f;
+            if (b > 360.0f) {
+                b -= 360.0f;
+            }
+            ((void (*)(s16, s32, s32, s32))func_8005FBF8_main)(win, c, x & 0xFF, y & 0xFF);
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80111FDC_duel10(void) {
     DuelSprPos3 pos = D_80114BF0_duel10;
@@ -3089,7 +4204,60 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80113AF4_duel10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_80114140_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8011450C_duel10);
+void func_8011450C_duel10(void) {
+    void *data;
+    s32 angle;
+    s32 offset;
+    s32 i;
+
+    D_80114A30_duel10 = 0;
+    mbItemBtnF = 0;
+    func_800F74E4_name_81(-1);
+    HuAudFXPlay(0x204);
+    D_80114CEC_duel10 = func_800F4528_name_81(2, 2);
+    data = DataRead(0x130103);
+    D_80114CEC_duel10->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_80114CEC_duel10->group, 0, D_80114CEC_duel10->sprites[0], 0);
+    HuSprPriSet(D_80114CEC_duel10->group, 0, 11);
+    HuSprAttrSet(D_80114CEC_duel10->group, 0, 0x1000);
+    func_80054904_main(D_80114CEC_duel10->group, 0, 160, -32);
+    func_800555E8_main(D_80114CEC_duel10->group, 0, 16, 12, 304, 228);
+    data = DataRead(0x130104);
+    D_80114CEC_duel10->sprites[1] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_80114CEC_duel10->group, 1, D_80114CEC_duel10->sprites[1], 0);
+    HuSprPriSet(D_80114CEC_duel10->group, 1, 12);
+    HuSprAttrSet(D_80114CEC_duel10->group, 1, 0x1000);
+    func_80054904_main(D_80114CEC_duel10->group, 1, 0, 0);
+    func_800555E8_main(D_80114CEC_duel10->group, 0, 16, 12, 304, 228);
+    func_80055420_main(D_80114CEC_duel10->group, 1, 0xFB, 0xCB, 0);
+    angle = 90;
+    do {
+        func_80054904_main(D_80114CEC_duel10->group, 0, 160, sindf(angle) * -152.0f + 120.0f);
+        angle += 10;
+        HuPrcVSleep();
+    } while (angle < 180);
+    angle = 0;
+    do {
+        func_80054904_main(D_80114CEC_duel10->group, 0, 160, sindf(angle) * -60.0f + 120.0f);
+        angle += 15;
+        HuPrcVSleep();
+    } while (angle < 180);
+    angle = 0;
+    do {
+        func_80054904_main(D_80114CEC_duel10->group, 0, 160, sindf(angle) * -30.0f + 120.0f);
+        angle += 20;
+        HuPrcVSleep();
+    } while (angle < 180);
+    func_80054904_main(D_80114CEC_duel10->group, 0, 160, 120);
+    offset = 0;
+    for (i = 0; i < 9; i++) {
+        offset += i * 2;
+        func_80054904_main(D_80114CEC_duel10->group, 0, 160, 120 - offset);
+        HuPrcVSleep();
+    }
+}
 
 void func_801148D8_duel10(void) {
     HuPrcChildLink(HuPrcCurrentGet(), func_800E0924_name_81());

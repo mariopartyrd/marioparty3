@@ -2,6 +2,17 @@
 #include "malloc.h"
 #include "mallocblock.h"
 
+#define WRAP180(out, d, a, b)         \
+    if ((d < 0.0 ? -d : d) > 180.0) { \
+        if (a < b) {                  \
+            out = d + 360.0;          \
+        } else {                      \
+            out = d - 360.0;          \
+        }                             \
+    } else {                          \
+        out = d;                      \
+    }
+
 extern u8 D_80105630_name_81;
 extern s32 D_80105444_name_81[];
 
@@ -44,29 +55,6 @@ typedef struct MgmodePair {
 extern MgmodePair *D_8011B670_mgmode;
 extern u16 D_8011B664_mgmode;
 extern u16 D_8011B666_mgmode;
-
-typedef struct FallParticle {
-    /* 0x00 */ char unk00[4];
-    /* 0x04 */ f32 scale;
-    /* 0x08 */ f32 life;
-    /* 0x0C */ Vec pos;
-    /* 0x18 */ Vec vel;
-    /* 0x24 */ Vec rot;
-} FallParticle; // sizeof 0x30
-typedef struct FallParticleOwner {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 init;
-    /* 0x04 */ u16 flags;
-    /* 0x06 */ char unk06[0x52];
-    /* 0x58 */ FallParticle *list;
-} FallParticleOwner;
-
-void func_801189C4_mgmode(s16);
-extern s16 D_8011B678_mgmode[][4];
-extern s16 D_8011B698_mgmode[];
-
-extern u16 D_8011B66C_mgmode;
-void func_8000BBFC_main(u16, s16);
 
 s16 func_80116B20_mgmode(void) {
     s16 sprGrp;
@@ -145,7 +133,6 @@ void func_80116E24_mgmode(s16 arg0) {
     D_8011B958_mgmode = arg0;
 }
 
-#ifdef NON_MATCHING
 void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*callback)(s16 *)) {
     Vec rotDelta;      /* sp10 */
     Vec centerDelta;   /* sp20 */
@@ -161,11 +148,8 @@ void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*call
     f32 zoomStart;     /* f22_2 */
     f32 unkDelta;      /* f28 */
     f32 unkStart;      /* f26 */
-    f64 mag;
-    f64 diff;
-    f64 rate;
+    f64 d;
     s16 i;
-    f32 hundred;
 
     cb = callback;
     rot = D_8011B954_mgmode[presetIdx].rot;
@@ -175,47 +159,47 @@ void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*call
     eye.x = sindf(rot.y) * cosdf(rot.x) * zoom + center.x;
     eye.y = -sindf(rot.x) * zoom + center.y;
     eye.z = cosdf(rot.y) * cosdf(rot.x) * zoom + center.z;
-    hundred = 100.0f;
-    mag = hundred / zoom;
-    center.x = eye.x + (center.x - eye.x) * mag;
-    center.y = eye.y + (center.y - eye.y) * mag;
-    center.z = eye.z + (center.z - eye.z) * mag;
+    d = 100.0f / zoom;
+    center.x = eye.x + (center.x - eye.x) * d;
+    center.y = eye.y + (center.y - eye.y) * d;
+    center.z = eye.z + (center.z - eye.z) * d;
+    zoom = 100.0f;
 
-    diff = rot.x - CRot.x;
-    WRAP180(rotDelta.x, diff, rot.x, CRot.x);
-    diff = rot.y - CRot.y;
-    WRAP180(rotDelta.y, diff, rot.y, CRot.y);
-    diff = rot.z - CRot.z;
-    WRAP180(rotDelta.z, diff, rot.z, CRot.z);
+    d = rot.x - CRot.x;
+    WRAP180(rotDelta.x, d, rot.x, CRot.x);
+    d = rot.y - CRot.y;
+    WRAP180(rotDelta.y, d, rot.y, CRot.y);
+    d = rot.z - CRot.z;
+    WRAP180(rotDelta.z, d, rot.z, CRot.z);
 
     centerDelta.x = center.x - Center.x;
     centerDelta.y = center.y - Center.y;
     centerDelta.z = center.z - Center.z;
-    zoomDelta = hundred - CZoom;
+    zoomDelta = zoom - CZoom;
     unkDelta = D_8011B954_mgmode[presetIdx].unk_1C - D_8011B6A4_mgmode;
     cbArg[1] = duration;
+    unkStart = D_8011B6A4_mgmode;
     centerStart = Center;
     rotStart = CRot;
     zoomStart = CZoom;
-    unkStart = D_8011B6A4_mgmode;
 
     if (easeType == 1 || easeType == 2) {
         for (i = 0; i < duration; i++) {
             if (easeType != 2) {
-                rate = sindf(i * 90.0f / duration);
+                d = sindf(i * 90.0f / duration);
             } else if (i <= duration / 2) {
-                rate = (1.0f - cosdf(i * 180.0f / duration)) * 0.5f;
+                d = (1.0f - cosdf(i * 180.0f / duration)) * 0.5f;
             } else {
-                rate = -cosdf(i * 180.0f / duration) * 0.5f + 0.5f;
+                d = -cosdf(i * 180.0f / duration) * 0.5f + 0.5f;
             }
-            D_8011B898_mgmode.x = CRot.x = rate * rotDelta.x + rotStart.x;
-            D_8011B898_mgmode.y = CRot.y = rate * rotDelta.y + rotStart.y;
-            D_8011B898_mgmode.z = CRot.z = rate * rotDelta.z + rotStart.z;
-            Center.x = rate * centerDelta.x + centerStart.x;
-            Center.y = rate * centerDelta.y + centerStart.y;
-            Center.z = rate * centerDelta.z + centerStart.z;
-            CZoom = rate * zoomDelta + zoomStart;
-            D_8011B6A4_mgmode = rate * unkDelta + unkStart;
+            D_8011B898_mgmode.x = CRot.x = d * rotDelta.x + rotStart.x;
+            D_8011B898_mgmode.y = CRot.y = d * rotDelta.y + rotStart.y;
+            D_8011B898_mgmode.z = CRot.z = d * rotDelta.z + rotStart.z;
+            Center.x = d * centerDelta.x + centerStart.x;
+            Center.y = d * centerDelta.y + centerStart.y;
+            Center.z = d * centerDelta.z + centerStart.z;
+            CZoom = d * zoomDelta + zoomStart;
+            D_8011B6A4_mgmode = d * unkDelta + unkStart;
             if (callback != (void (*)(s16 *))-1) {
                 cbArg[0] = i;
                 cb(cbArg);
@@ -224,14 +208,14 @@ void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*call
         }
     } else {
         for (i = 0; i <= duration; i++) {
-            rate = (1.0f / duration) * i;
-            D_8011B898_mgmode.x = CRot.x = rate * rotDelta.x + rotStart.x;
-            D_8011B898_mgmode.y = CRot.y = rate * rotDelta.y + rotStart.y;
-            D_8011B898_mgmode.z = CRot.z = rate * rotDelta.z + rotStart.z;
-            Center.x = rate * centerDelta.x + centerStart.x;
-            Center.y = rate * centerDelta.y + centerStart.y;
-            Center.z = rate * centerDelta.z + centerStart.z;
-            CZoom = rate * zoomDelta + zoomStart;
+            d = (1.0f / duration) * i;
+            D_8011B898_mgmode.x = CRot.x = d * rotDelta.x + rotStart.x;
+            D_8011B898_mgmode.y = CRot.y = d * rotDelta.y + rotStart.y;
+            D_8011B898_mgmode.z = CRot.z = d * rotDelta.z + rotStart.z;
+            Center.x = d * centerDelta.x + centerStart.x;
+            Center.y = d * centerDelta.y + centerStart.y;
+            Center.z = d * centerDelta.z + centerStart.z;
+            CZoom = d * zoomDelta + zoomStart;
             if (callback != (void (*)(s16 *))-1) {
                 cbArg[0] = i;
                 cb(cbArg);
@@ -241,9 +225,6 @@ void func_80116ED4_mgmode(s16 presetIdx, s16 duration, s16 easeType, void (*call
     }
     func_80116E24_mgmode(presetIdx);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80116ED4_mgmode);
-#endif
 
 #ifdef NON_MATCHING
 f32 atan2df(f32, f32);
@@ -266,20 +247,127 @@ void func_801177BC_mgmode(Vec *arg0, Vec *arg1) {
     Center = *arg1;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801177BC_mgmode);
+void func_801177BC_mgmode(Vec *eye, Vec *at) {
+    f32 dx;
+    f32 dz;
+    f32 dy;
+    f32 yaw;
+    f32 len;
+
+    dx = eye->x - at->x;
+    dy = eye->y - at->y;
+    dz = eye->z - at->z;
+    CZoom = HuSqrtf(dx * dx + dy * dy + dz * dz);
+    yaw = atan2df(dz, dx);
+    CRot.y = -(yaw - 90.0f);
+    yaw = -yaw;
+    len = dx * cosdf(yaw) + dz * -sindf(yaw);
+    CRot.x = -atan2df(dy, len);
+    CRot.z = 0.0f;
+    Center = *at;
+}
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801178E0_mgmode);
+#define MM_ROT_X(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) + (vy) * ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) + (vz) * ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)))
+#define MM_ROT_Y(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (y) * (1.0f - cosdf(a)) + (z) * sindf(a)) + (vy) * ((y) * (y) + (1.0f - (y) * (y)) * cosdf(a)) + (vz) * ((y) * (z) * (1.0f - cosdf(a)) - (x) * sindf(a)))
+#define MM_ROT_Z(x, y, z, a, vx, vy, vz) \
+    ((vx) * ((x) * (z) * (1.0f - cosdf(a)) - (y) * sindf(a)) + (vy) * ((y) * (z) * (1.0f - cosdf(a)) + (x) * sindf(a)) + (vz) * ((z) * (z) + (1.0f - (z) * (z)) * cosdf(a)))
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80117DD0_mgmode);
+void func_801178E0_mgmode(Vec *center, Vec *rot, f32 zoom, Vec *pos, Vec *at, Vec *up) {
+    f32 rx;
+    f32 ry;
+    f32 rz;
+    f32 ux;
+    f32 uy;
+    f32 uz;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
 
-void func_801180A4_mgmode(void) {
-    s16 shown = 0;
+    rx = rot->x;
+    ry = rot->y;
+    rz = rot->z;
+    pos->x = sindf(ry) * cosdf(rx) * zoom + center->x;
+    pos->y = -sindf(rx) * zoom + center->y;
+    pos->z = cosdf(ry) * cosdf(rx) * zoom + center->z;
+    *at = *center;
+    ux = sindf(ry) * sindf(rx);
+    uy = cosdf(rx);
+    uz = cosdf(ry) * sindf(rx);
+    dx = at->x - pos->x;
+    dy = at->y - pos->y;
+    dz = at->z - pos->z;
+    len = dx * dx + dy * dy;
+    len = HuSqrtf(len + dz * dz);
+    dx /= len;
+    dy /= len;
+    dz /= len;
+    up->x = MM_ROT_X(dx, dy, dz, rz, ux, uy, uz);
+    up->y = MM_ROT_Y(dx, dy, dz, rz, ux, uy, uz);
+    up->z = MM_ROT_Z(dx, dy, dz, rz, ux, uy, uz);
+}
+
+extern s16 D_8011B66C_mgmode;
+void func_801180A4_mgmode(void);
+
+void func_80117DD0_mgmode(void) {
+    s16 prev;
     s16 i;
+    s16 x0;
+    s16 dx;
+    s16 y0;
+    s16 dy;
+    f32 s;
 
+    prev = -1;
+    D_8011B66E_mgmode = 0;
+    D_8011B66C_mgmode = InitEspriteSlot(func_8000B838_main(0x11000E), 0, 1);
+    func_8000BCC8_main(D_8011B66C_mgmode, 1);
+    func_8000BBD4_main(D_8011B66C_mgmode, 0xA0, 0x78);
+    func_8000BB94_main(D_8011B66C_mgmode);
+    D_8011B664_mgmode = 0xA0;
+    D_8011B666_mgmode = 0x78;
+    D_8011B668_mgmode = 10;
+    omAddPrcObj(func_801180A4_mgmode, 0x3F00, 0x800, 0);
     while (TRUE) {
         HuPrcVSleep();
-        if (shown == D_8011B66E_mgmode) {
+        if (D_8011B66E_mgmode != 0) {
+            if (prev != D_8011B66A_mgmode && D_8011B66A_mgmode != -1) {
+                if ((s16)D_8011B670_mgmode[D_8011B66A_mgmode].unk00 != (s16)D_8011B664_mgmode || (s16)D_8011B670_mgmode[D_8011B66A_mgmode].unk02 != (s16)D_8011B666_mgmode) {
+                    x0 = D_8011B664_mgmode;
+                    y0 = D_8011B666_mgmode;
+                    dx = D_8011B670_mgmode[D_8011B66A_mgmode].unk00 - D_8011B664_mgmode;
+                    dy = D_8011B670_mgmode[D_8011B66A_mgmode].unk02 - D_8011B666_mgmode;
+                    for (i = 1; i <= D_8011B668_mgmode; i++) {
+                        s = sindf(90.0f / D_8011B668_mgmode * i);
+                        D_8011B664_mgmode = (s16)(x0 + dx * s);
+                        D_8011B666_mgmode = (s16)(y0 + dy * s);
+                        func_8000BBD4_main(D_8011B66C_mgmode, D_8011B664_mgmode, D_8011B666_mgmode);
+                        HuPrcVSleep();
+                    }
+                }
+                prev = D_8011B66A_mgmode;
+            }
+        } else {
+            prev = D_8011B66A_mgmode;
+        }
+        func_8000BBD4_main(D_8011B66C_mgmode, D_8011B664_mgmode, D_8011B666_mgmode);
+    }
+}
+
+void func_8000BBFC_main(u16, s16);
+
+void func_801180A4_mgmode(void) {
+    s16 prev;
+    s16 i;
+
+    prev = 0;
+    while (TRUE) {
+        HuPrcVSleep();
+        if (prev == D_8011B66E_mgmode) {
             continue;
         }
         if (D_8011B66E_mgmode != 0) {
@@ -295,7 +383,7 @@ void func_801180A4_mgmode(void) {
             }
             func_8000BB94_main(D_8011B66C_mgmode);
         }
-        shown = D_8011B66E_mgmode;
+        prev = D_8011B66E_mgmode;
     }
 }
 
@@ -330,7 +418,52 @@ void func_801182C0_mgmode(s16 arg0) {
     D_8011B630_mgmode[arg0] = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182DC_mgmode);
+s16 func_801182DC_mgmode(s16 dx, s16 dy) {
+    f32 dir[32][2];
+    f32 dist[32];
+    s16 i;
+    s16 best;
+    f32 x;
+    f32 y;
+    f32 d;
+    f32 nx;
+    f32 ny;
+    f32 min;
+
+    for (i = 0; (s16)D_8011B670_mgmode[i].unk00 != -1 || (s16)D_8011B670_mgmode[i].unk02 != -1; i++) {
+        if (i == D_8011B66A_mgmode || D_8011B630_mgmode[i] != 0) {
+            dist[i] = -1.0f;
+        } else {
+            x = (s16)D_8011B670_mgmode[D_8011B66A_mgmode].unk00 - (s16)D_8011B670_mgmode[i].unk00;
+            y = (s16)D_8011B670_mgmode[D_8011B66A_mgmode].unk02 - (s16)D_8011B670_mgmode[i].unk02;
+            dist[i] = HuSqrtf(x * x + y * y);
+            d = dist[i];
+            dir[i][0] = x / d;
+            dir[i][1] = y / d;
+        }
+    }
+    d = HuSqrtf(dx * dx + dy * dy);
+    nx = dx / d;
+    ny = dy / d;
+    for (i = 0; (s16)D_8011B670_mgmode[i].unk00 != -1 || (s16)D_8011B670_mgmode[i].unk02 != -1; i++) {
+        if (!(dist[i] < 0.0f)) {
+            x = nx - dir[i][0];
+            y = ny - dir[i][1];
+            if (HuSqrtf(x * x + y * y) > 0.5f) {
+                dist[i] = -1.0f;
+            }
+        }
+    }
+    min = 100000.0f;
+    best = -1;
+    for (i = 0; (s16)D_8011B670_mgmode[i].unk00 != -1 || (s16)D_8011B670_mgmode[i].unk02 != -1; i++) {
+        if (!(dist[i] < 0.0f) && dist[i] < min) {
+            min = dist[i];
+            best = i;
+        }
+    }
+    return best;
+}
 
 void func_80118624_mgmode(s16 dst, s16 src) {
     HmfModelData[dst].pos.x = HmfModelData[src].pos.x;
@@ -338,7 +471,53 @@ void func_80118624_mgmode(s16 dst, s16 src) {
     HmfModelData[dst].pos.z = HmfModelData[src].pos.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118678_mgmode);
+typedef struct MgModeFxWork {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ char unk0C[0x10];
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+} MgModeFxWork;
+extern s32 D_8011A3E4_mgmode[];
+extern s16 D_8011A3F4_mgmode;
+extern s16 D_8011B678_mgmode[][4];
+s16 HmfAnimRead(HmfData *, s32, char *);
+void func_80013390_main(s16, s32, s32, void (*)(s16));
+void func_801188BC_mgmode(omObjData *);
+void func_80118B8C_mgmode(s16);
+
+s16 func_80118678_mgmode(f32 x, f32 y, f32 z, f32 w) {
+    s16 i;
+    s16 model;
+    s16 anim;
+    MgModeFxWork *work;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        model = func_8000B108_main(D_8011A3E4_mgmode[i], 0x2A9);
+        D_8011B678_mgmode[D_8011A3F4_mgmode][i] = model;
+        anim = HmfAnimRead(HmfModelData[model].hmf, 0xB0048, "e268p01_I8");
+        func_8001C8A8_main(model, 2);
+        func_8003302C_main(anim, i * 2);
+        Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+        func_8001C2FC_main(model, 0x20000, 0x20000);
+        func_8001C448_main(model);
+        func_8001C954_main(model);
+        func_8001C514_main(model);
+        func_80013390_main(model, -1, 0, func_80118B8C_mgmode);
+        work = (MgModeFxWork *)HmfModelData[model].unkBC;
+        work->unk1C = x;
+        work->unk20 = y;
+        work->unk24 = z;
+        work->unk08 = w;
+        func_8001C258_main(model, 4, 4);
+    }
+    obj = omAddObj(10, 10, 10, -1, func_801188BC_mgmode);
+    obj->work[0] = D_8011A3F4_mgmode;
+    D_8011A3F4_mgmode++;
+    return obj->work[0];
+}
 
 void func_80118888_mgmode(s16 arg0) {
     D_8011A3F8_mgmode[arg0] = 1;
@@ -348,49 +527,96 @@ void func_801188A4_mgmode(s16 arg0) {
     D_8011A3F8_mgmode[arg0] = 0;
 }
 
+extern s16 D_8011B698_mgmode[];
+void func_801189C4_mgmode(s16);
+
 void func_801188BC_mgmode(omObjData *obj) {
-    s16 idx = ((s16 *)obj->work)[1];
+    s16 id;
     s16 i;
 
-    if (D_8011A3F8_mgmode[idx] != 0) {
+    id = obj->work[0];
+    if (D_8011A3F8_mgmode[id] != 0) {
         for (i = 0; i < 4; i++) {
-            func_8001C258_main(D_8011B678_mgmode[idx][i], 4, 0);
-            if (!((D_8011B698_mgmode[idx] + i) & 3)) {
-                func_801189C4_mgmode(D_8011B678_mgmode[idx][i]);
+            func_8001C258_main(D_8011B678_mgmode[id][i], 4, 0);
+            if (((D_8011B698_mgmode[id] + i) & 3) == 0) {
+                func_801189C4_mgmode(D_8011B678_mgmode[id][i]);
             }
         }
-        D_8011B698_mgmode[idx]++;
+        D_8011B698_mgmode[id]++;
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801189C4_mgmode);
+typedef struct MgModeSpark {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ f32 alpha;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ Vec rot;
+} MgModeSpark; // sizeof 0x30
 
-void func_80118B8C_mgmode(s16 model) {
-    HmfData *hmf = HmfModelData[model].hmf;
-    FallParticleOwner *owner = (FallParticleOwner *)HmfModelData[model].unkBC;
-    u16 count = hmf->unk1A;
-    FallParticle *p;
+typedef struct MgModeSparkState {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 time;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ MgModeSpark *sparks;
+} MgModeSparkState;
+
+void func_801189C4_mgmode(s16 model) {
+    HmfData *hmf;
+    MgModeFxWork *w;
+    MgModeSpark *p;
+    s16 i;
+    s16 r;
+    s16 n;
+
+    hmf = HmfModelData[model].hmf;
+    w = (MgModeFxWork *)HmfModelData[model].unkBC;
+    p = ((MgModeSparkState *)w)->sparks;
+    r = w->unk08;
+    n = hmf->unk1A;
+    for (i = 0; i < n; i++, p++) {
+        if (p->pos.y <= 0.0f) {
+            p->pos.x = (((rand8() << 1) * r) >> 8) + w->unk1C - r;
+            p->pos.y = w->unk20;
+            p->pos.z = (((rand8() << 1) * r) >> 8) + w->unk24 - r;
+            p->vel.x = (s32)((rand8() * 5u >> 7) - 5) / 2;
+            p->vel.y = 0.0f;
+            p->vel.z = (s32)((rand8() * 5u >> 7) - 5) / 2;
+            p->alpha = 2.0f;
+            return;
+        }
+    }
+}
+
+void func_80118B8C_mgmode(s16 modelId) {
+    MgModeSparkState *st;
+    u16 n;
+    HmfData *hmf;
+    MgModeSpark *p;
     s16 i;
 
-    if (owner->init == 0) {
-        owner->flags &= ~4;
-        p = owner->list;
-        for (i = 0; i < (s16)count; i++, p++) {
-            p->pos.x = p->pos.y = p->pos.z = 0.0f;
-            p->rot.x = p->rot.y = p->rot.z = 0.0f;
-            p->life = 0.0f;
+    hmf = HmfModelData[modelId].hmf;
+    st = (MgModeSparkState *)HmfModelData[modelId].unkBC;
+    n = hmf->unk1A;
+    if (st->time == 0) {
+        st->flags &= ~4;
+        p = st->sparks;
+        for (i = 0; i < (s16)n; i++, p++) {
+            p->alpha = p->rot.x = p->rot.y = p->rot.z = p->pos.x = p->pos.y = p->pos.z = 0.0f;
             p->scale = 1.0f;
         }
-        owner->init++;
+        st->time++;
     }
-    p = owner->list;
-    for (i = 0; i < (s16)count; i++, p++) {
+    p = st->sparks;
+    for (i = 0; i < (s16)n; i++, p++) {
         if (p->pos.y > 0.0f) {
             p->pos.x += p->vel.x;
-            p->pos.y = (p->vel.y - 8.0f) + p->pos.y;
+            p->pos.y += p->vel.y - 8.0f;
             p->pos.z += p->vel.z;
         } else {
-            p->life = 0.0f;
+            p->alpha = 0.0f;
         }
     }
 }
@@ -402,4 +628,33 @@ void func_80118CD8_mgmode(void) {
     _SetFlag(0x1C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118D0C_mgmode);
+extern s16 D_8011B808_mgmode;
+
+void func_80118D0C_mgmode(void) {
+    f32 x;
+    f32 y;
+    f32 len;
+
+    y = 0.0f;
+    x = 0.0f;
+    if (D_800CDA7C_main[D_8011B808_mgmode] & 0x200) {
+        x = -1.0f;
+    }
+    if (D_800CDA7C_main[D_8011B808_mgmode] & 0x100) {
+        x += 1.0f;
+    }
+    if (D_800CDA7C_main[D_8011B808_mgmode] & 0x800) {
+        y += 1.0f;
+    }
+    if (D_800CDA7C_main[D_8011B808_mgmode] & 0x400) {
+        y += -1.0f;
+    }
+    if ((x == 0.0f) & (y == 0.0f)) {
+        return;
+    }
+    {
+        len = HuSqrtf(x * x + y * y);
+        D_800CBB6E_main[D_8011B808_mgmode] = x / len * 50.0f;
+        D_800D20A1_main[D_8011B808_mgmode] = y / len * 50.0f;
+    }
+}

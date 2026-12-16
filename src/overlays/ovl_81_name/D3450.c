@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ovl_81.h"
+
 SpaceData *MBDMasuGet(s16 spaceIdx);
 
 typedef struct UnkVecStruct2 {
@@ -156,7 +157,48 @@ void func_800EB804_name_81(Object *obj) {
     obj->omObj1->rot.z = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EB8B0_name_81);
+void func_800EB8B0_name_81(s16 playerNoOne, s16 playerNoTwo) {
+    GW_PLAYER *playerOne = MBDGetPlayerStruct(playerNoOne);
+    GW_PLAYER *playerTwo = MBDGetPlayerStruct(playerNoTwo);
+    u8 prev_clink;
+    u8 prev_cidx;
+    u8 prev_nlink;
+    u8 prev_nidx;
+    u8 prev_blink;
+    u8 prev_bidx;
+    u8 prev_nnlink;
+    u8 prev_nnidx;
+    u8 prev_rev;
+
+    prev_clink = playerOne->clink;
+    playerOne->clink = playerTwo->clink;
+    playerTwo->clink = prev_clink;
+    prev_cidx = playerOne->cidx;
+    playerOne->cidx = playerTwo->cidx;
+    playerTwo->cidx = prev_cidx;
+    prev_nlink = playerOne->nlink;
+    playerOne->nlink = playerTwo->nlink;
+    playerTwo->nlink = prev_nlink;
+    prev_nidx = playerOne->nidx;
+    playerOne->nidx = playerTwo->nidx;
+    playerTwo->nidx = prev_nidx;
+    prev_blink = playerOne->blink;
+    playerOne->blink = playerTwo->blink;
+    playerTwo->blink = prev_blink;
+    prev_bidx = playerOne->bidx;
+    playerOne->bidx = playerTwo->bidx;
+    playerTwo->bidx = prev_bidx;
+    prev_nnlink = playerOne->nnlink;
+    playerOne->nnlink = playerTwo->nnlink;
+    playerTwo->nnlink = prev_nnlink;
+    prev_nnidx = playerOne->nnidx;
+    playerOne->nnidx = playerTwo->nnidx;
+    playerTwo->nnidx = prev_nnidx;
+    prev_rev = playerOne->rev;
+    prev_nnidx = playerTwo->rev;
+    playerOne->rev = prev_nnidx;
+    playerTwo->rev = prev_rev;
+}
 
 s16 func_800EB984_name_81(void) {
     s32 total = 0;
@@ -298,7 +340,26 @@ Process *func_800EBF2C_name_81(Vec *arg0, Vec *arg1, Vec *outVec, s32 interpolat
     return interpolationProcess;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EBFE0_name_81);
+void func_800EBFE0_name_81(s16 arg0, s32 arg1) {
+    Vec sp10;
+    Vec sp20;
+    Vec sp30;
+    GW_PLAYER *player;
+    Process *proc;
+
+    player = MBDGetPlayerStruct(arg0);
+    func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->clink, player->cidx), &sp10);
+    func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), &sp20);
+    if (!(player->rev & 4)) {
+        func_800EB708_name_81(&sp10, &sp20, &sp30);
+    } else {
+        func_800EB708_name_81(&sp20, &sp10, &sp30);
+    }
+    func_800EBC60_name_81(&player->player_obj->rot, &sp30, &player->player_obj->rot, arg1);
+    proc = func_800EBF2C_name_81(&sp10, &sp20, &player->player_obj->coords, arg1);
+    HuPrcChildLink(HuPrcCurrentGet(), proc);
+    HuPrcChildWait();
+}
 
 void func_800EC114_name_81(void) {
 }
@@ -351,7 +412,24 @@ Process *func_800EC36C_name_81(Vec *arg0, Vec *arg1, Vec *out, f32 speed) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC420_name_81);
+void func_800EC420_name_81(s16 arg0, f32 arg1) {
+    Vec sp10;
+    Vec sp20;
+    GW_PLAYER *player;
+    Process *proc;
+
+    player = MBDGetPlayerStruct(arg0);
+    func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->clink, player->cidx), &sp10);
+    func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), &sp20);
+    if (!(player->rev & 4)) {
+        func_800EB708_name_81(&sp10, &sp20, &player->player_obj->rot);
+    } else {
+        func_800EB708_name_81(&sp20, &sp10, &player->player_obj->rot);
+    }
+    proc = func_800EC1E4_name_81(&sp10, &sp20, &player->player_obj->coords, arg1);
+    HuPrcChildLink(HuPrcCurrentGet(), proc);
+    HuPrcChildWait();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC548_name_81);
 
@@ -422,7 +500,22 @@ void func_800ECE10_name_81(void) {
     temp_v0->rev &= 0xFE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECE38_name_81);
+void func_800ECE38_name_81(s32 arg0) {
+    Vec sp10;
+    Vec sp20;
+    GW_PLAYER *player;
+    s16 id;
+
+    player = MBDGetPlayerStruct(arg0);
+    id = MBDMasuLinkMasuIdGet(player->clink, player->cidx);
+    func_800EB680_name_81(arg0, id, &sp10);
+    func_800EB680_name_81(arg0, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), &sp20);
+    if (!(player->rev & 4)) {
+        func_800EB708_name_81(&sp10, &sp20, &player->player_obj->rot);
+    } else {
+        func_800EB708_name_81(&sp20, &sp10, &player->player_obj->rot);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ECF1C_name_81);
 
@@ -577,7 +670,37 @@ void func_800ED788_name_81(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800ED7EC_name_81);
+void func_800ED7EC_name_81(void) {
+    Vec start;
+    Vec mid;
+    Vec end;
+    Vec from;
+    Vec to;
+    Vec dir;
+    s32 *args = HuPrcCurrentGet()->user_data;
+    s16 player = args[0];
+    s32 speed = args[1];
+    GW_PLAYER *gwPlayer = MBDGetPlayerStruct(player);
+    Process *proc;
+    Object *partner;
+    f32 angle;
+
+    func_800EC548_name_81(player, &start, &mid, &end, &dir);
+    func_800EB680_name_81(player, MBDMasuLinkMasuIdGet(gwPlayer->blink, gwPlayer->bidx), &end);
+    proc = HuPrcCurrentGet();
+    partner = MBDGetPlayerPartnerRef(player, 1);
+    func_800EB708_name_81(&end, &start, &dir);
+    angle = func_800D76D0_name_81(&dir) + 180.0f;
+    to.x = sindf(angle) * 12.0f + start.x;
+    to.z = cosdf(angle) * 12.0f + start.z;
+    to.y = start.y;
+    HuVecCopy3F(&from, &partner->coords);
+    HuVecCopy3F(&partner->rot, &dir);
+    HuPrcChildLink(proc, func_800EBF2C_name_81(&from, &to, &partner->coords, speed));
+    func_800EF7C8_name_81(partner, 5.0f, -5.0f / (speed / 2));
+    HuPrcChildWait();
+    omDelPrcObj(NULL);
+}
 
 Process *func_800ED9C4_name_81(s16 arg0, s32 arg1) {
     Process *process = omAddPrcObj(func_800ED7EC_name_81, 0x4003, 0, 0x40);

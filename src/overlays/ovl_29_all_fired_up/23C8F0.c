@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern f32 D_800EB76C_minigame;
 extern s8 D_801099C8_all_fired_up;
 extern f32 D_801099CC_all_fired_up;
@@ -106,7 +107,52 @@ void func_80105CE8_all_fired_up(void) {
     Hu3DCamSetPerspective(temp_v0, 30.0f, 80.0f, 8000.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80105E1C_all_fired_up);
+extern s32 D_801099F8_all_fired_up;
+extern s8 D_801099FC_all_fired_up;
+extern s16 D_800EB930_minigame;
+extern u8 D_800D6A90_main;
+extern u16 D_800A1906_main;
+void func_8004AD70_main(void);
+void func_800E1840_minigame(void);
+void func_800E6F0C_minigame(s32);
+u8 func_800E6F40_minigame(void);
+
+void func_80105E1C_all_fired_up(void) {
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        if (D_801099FC_all_fired_up == 0 && D_800D530C_main == 1) {
+            func_8004AD70_main();
+            if (!(D_800A1906_main & 4)) {
+                HuAudSeqFadeOut(30);
+            } else {
+                func_8004A950_main();
+            }
+            func_800E6F0C_minigame(5);
+            D_801099FC_all_fired_up = 1;
+        }
+        func_800E1840_minigame();
+        switch (func_800E6F40_minigame()) {
+            case 0:
+                D_800EB930_minigame = 0x35;
+                break;
+            case 5:
+                if (D_801099F8_all_fired_up == 0) {
+                    WipeCreateOut(0, 20);
+                } else if (WipeStatGet() == 0 && !(D_800A1906_main & 4)) {
+                    omOvlReturnEx(1);
+                }
+                D_801099F8_all_fired_up++;
+                break;
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80105F5C_all_fired_up);
 
@@ -262,7 +308,72 @@ void func_80107BD4_all_fired_up(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80107DA4_all_fired_up);
+typedef struct AfuSetupWork {
+    /* 0x00 */ f32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s16 unk08;
+    /* 0x0C */ f32 unk0C;
+} AfuSetupWork;
+
+typedef struct AfuSetupData {
+    /* 0x000 */ char unk000[0x158];
+    /* 0x158 */ AfuSetupWork *work;
+} AfuSetupData;
+
+extern s32 D_800A178C_main[][6];
+extern u8 D_80109930_all_fired_up[][4];
+extern Vec D_80109990_all_fired_up[];
+extern s8 D_80109A05_all_fired_up;
+extern s8 D_80109AC5_all_fired_up;
+extern u8 D_80109AF0_all_fired_up;
+void func_800E149C_minigame(omObjData *, s32, s32);
+void func_800E1328_minigame(omObjData *, f32);
+void func_801080C8_all_fired_up(omObjData *);
+
+void func_80107DA4_all_fired_up(omObjData *obj) {
+    AfuSetupData *data;
+    AfuSetupWork *w;
+    s32 m0;
+    s32 m1;
+    s8 chr;
+    f32 f;
+
+    chr = GwPlayer[D_80109A05_all_fired_up].chr;
+    m0 = D_800A178C_main[chr][0];
+    m1 = D_800A178C_main[chr][1];
+    func_800E19F0_minigame(1);
+    func_800E1BA8_minigame(obj, m0, m1, (u16)D_80109A05_all_fired_up, 0x2C9, 0x2D9);
+    data = obj->data;
+    data->work = HuMemAllocTag(0x10, 0x7918);
+    memset(data->work, 0, 0x10);
+    w = data->work;
+    w->unk04 = 0;
+    w->unk00 = 1.0f;
+    w->unk08 = 0;
+    w->unk0C = 0.0f;
+    f = w->unk0C;
+    obj->rot.x = obj->rot.y = obj->rot.z = f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.2f;
+    obj->work[0] = 0;
+    D_80109AC5_all_fired_up = D_80109930_all_fired_up[D_80109AF0_all_fired_up][D_80109A05_all_fired_up];
+    obj->trans.x = D_80109990_all_fired_up[D_80109AC5_all_fired_up].x;
+    obj->trans.y = D_80109990_all_fired_up[D_80109AC5_all_fired_up].y;
+    obj->trans.z = D_80109990_all_fired_up[D_80109AC5_all_fired_up].z;
+    func_800E149C_minigame(obj, 0, 2);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5A00_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0);
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x1A), 1, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 1, 0x78);
+    func_800E5690_minigame(obj, 0);
+    func_800E1328_minigame(obj, 60.0f);
+    obj->func = func_801080C8_all_fired_up;
+    D_80109A05_all_fired_up++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801080C8_all_fired_up);
 
@@ -288,7 +399,39 @@ void func_801085A4_all_fired_up(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80108710_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80108958_all_fired_up);
+typedef struct AfuObjData59 {
+    /* 0x00 */ char unk00[0x59];
+    /* 0x59 */ s8 unk59;
+} AfuObjData59;
+extern s16 D_80109AF2_all_fired_up[];
+extern s32 D_80109A18_all_fired_up[][4];
+extern f32 D_80109A58_all_fired_up[];
+
+void func_80108958_all_fired_up(omObjData *obj) {
+    s32 k;
+    s16 *m;
+    s32 i;
+    f32 sc;
+
+    k = ((AfuObjData59 *)obj->data)->unk59;
+    for (i = 0; i < 4; i++) {
+        if (D_80109A18_all_fired_up[k][i] >= 0) {
+            if (D_80109A18_all_fired_up[k][i] == 0) {
+                m = &D_80109AF2_all_fired_up[i];
+                Hu3DModelPosSet(*m, obj->trans.x, obj->trans.y, obj->trans.z);
+                func_8001C258_main(*m, 4, 0);
+            }
+            if (D_80109A18_all_fired_up[k][i] < 8) {
+                sc = D_80109A58_all_fired_up[D_80109A18_all_fired_up[k][i] / 2];
+                Hu3DModelScaleSet(D_80109AF2_all_fired_up[i], sc, sc, 1.0f);
+            }
+            if (D_80109A18_all_fired_up[k][i] >= 8) {
+                D_80109A18_all_fired_up[k][i] = -1;
+            }
+        }
+        D_80109A18_all_fired_up[k][i]++;
+    }
+}
 
 typedef struct AllFiredUpAIWork {
     /* 0x00 */ char unk00[8];

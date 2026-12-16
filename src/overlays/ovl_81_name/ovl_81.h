@@ -197,7 +197,7 @@ void func_800F8108_name_81(s32 playerIndex);
 void func_800F85A4_name_81(s32 playerIndex, s32 frontOrBackIndex);
 void func_800D90D0_name_81(Object *, s16, u16);
 s16 MBDGetCurrentPlayerIndex(void);
-void func_800D918C_name_81(Object *, s16, s16, s16, s32);
+void func_800D918C_name_81(Object *, s16, s16, s16, u16);
 s32 func_800EFE20_name_81(f32);
 void func_800FB160_name_81(void);
 void func_800D90D0_name_81(Object *, s16, u16);

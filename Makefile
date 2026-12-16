@@ -348,6 +348,7 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_37_silly_screws/main.c.o \
 	build/src/overlays/staff/543FC0.c.o \
 	build/src/sprput.c.o \
+	build/src/overlays/mstory3/4B4DC0.c.o \
 	build/src/overlays/ovl_31_vine_with_me/276470.c.o \
 	build/src/overlays/option/533500.c.o \
 	build/src/overlays/meschk/4F69F0.c.o \
@@ -407,6 +408,7 @@ NOP_OBJECTS := \
 	build/src/overlays/mgresultboard/4E9120.c.o \
 	build/src/overlays/mgresultboard/4EB420.c.o \
 	build/src/overlays/mgresultbattle/4F3780.c.o \
+	build/src/overlays/mgresultbattle/4F5AF0.c.o \
 	build/src/overlays/ovl_20_the_beat_goes_on/1FE4D0.c.o \
 	build/src/overlays/ovl_04_boulder_ball/12DD30.c.o \
 	build/src/overlays/ovl_1B_chip_shot_challenge/1D9550.c.o \
@@ -434,6 +436,8 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_01_hand_line_sinker/11A480.c.o \
 	build/src/overlays/mgmode/47DD90.c.o \
 	build/src/overlays/modesel/4F7E90.c.o \
+	build/src/overlays/modesel/4F7EC0.c.o \
+	build/src/overlays/modesel/4F8140.c.o \
 	build/src/overlays/ovl_81_name/C45D0.c.o \
 	build/src/overlays/ovl_21_mpiq/204F90.c.o \
 	build/src/overlays/ovl_10_cosmic_coaster/18ABD0.c.o \
@@ -441,12 +445,15 @@ NOP_OBJECTS := \
 	build/src/overlays/minigame/B7600.c.o \
 	build/src/overlays/minigame/BC7A0.c.o \
 	build/src/overlays/filesel/516AE0.c.o \
+	build/src/overlays/filesel/516B10.c.o \
+	build/src/overlays/filesel/516D30.c.o \
 	build/src/overlays/ovl_81_name/D1190.c.o \
 	build/src/overlays/ovl_45_game_guys_sweet_surprise/30F940.c.o \
 	build/src/overlays/ovl_42_game_guys_roulette/2FC270.c.o \
 	build/src/overlays/ovl_44_game_guys_magic_boxes/308D10.c.o \
 	build/src/overlays/ovl_43_game_guys_lucky_7/3010E0.c.o \
 	build/src/overlays/option/5334D0.c.o \
+	build/src/overlays/option/533500.c.o \
 	build/src/overlays/w10/3B3620.c.o \
 	build/src/overlays/ovl_81_name/C9330.c.o \
 	build/src/overlays/ovl_81_name/C1D60.c.o \
@@ -466,6 +473,8 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_81_name/CA640.c.o \
 	build/src/overlays/ovl_16_toadstool_titan/1BA850.c.o \
 	build/src/overlays/inst/4DEB60.c.o \
+	build/src/overlays/inst/4E1CB0.c.o \
+	build/src/overlays/inst/4E2670.c.o \
 	build/src/overlays/ovl_81_name/DC4E0.c.o \
 	build/src/overlays/ovl_03_spotlight_swim/1263E0.c.o \
 	build/src/overlays/boardresult2/3CFC80.c.o \
@@ -481,6 +490,7 @@ NOP_OBJECTS := \
 	build/src/overlays/ovl_05_crazy_cogs/131C10.c.o \
 	build/src/overlays/ovl_81_name/D5B20.c.o \
 	build/src/overlays/ovl_81_name/BECB0.c.o \
+	build/src/overlays/ovl_81_name/BF4A0.c.o \
 	build/src/overlays/ovl_3E_dorrie_dip/2DC4D0.c.o \
 	build/src/overlays/last5/3C6310.c.o \
 	build/src/overlays/ovl_0B_eatsa_pizza/161750.c.o \
@@ -495,7 +505,10 @@ NOP_OBJECTS := \
 	build/src/overlays/w05/37FFB0.c.o \
 	build/src/overlays/w02/335610.c.o \
 	build/src/overlays/msetup/506F20.c.o \
+	build/src/overlays/msetup/508D50.c.o \
+	build/src/overlays/msetup/5092C0.c.o \
 	build/src/overlays/opening/523FD0.c.o \
+	build/src/overlays/opening/524000.c.o \
 	build/src/overlays/opening/524820.c.o \
 	build/src/overlays/opdueltutorial/464360.c.o \
 	build/src/overlays/opduel/460790.c.o \
@@ -503,14 +516,20 @@ NOP_OBJECTS := \
 	build/src/overlays/opboard/3CA800.c.o \
 	build/src/overlays/mstory3/4B29E0.c.o \
 	build/src/overlays/mstory2/49BD40.c.o \
+	build/src/overlays/mstory2/49DF30.c.o \
+	build/src/overlays/mstory2/4A7540.c.o \
 	build/src/overlays/mstory2/4AC200.c.o \
 	build/src/overlays/duel02/3EC590.c.o \
 	build/src/overlays/ovl_34_bowser_toss/291020.c.o \
 	build/src/overlays/mstory5/4CF350.c.o \
+	build/src/overlays/mstory5/4D8E80.c.o \
 	build/src/overlays/mstory4/4C2BD0.c.o \
+	build/src/overlays/mstory4/4C47E0.c.o \
+	build/src/overlays/mstory4/4C8050.c.o \
 	build/src/overlays/mstory1/496990.c.o \
 	build/src/overlays/mstory1/492250.c.o \
-	build/src/overlays/mstory1/48C120.c.o \
+	build/src/overlays/mstory1/48BE30.c.o \
+	build/src/overlays/mstory1/48D950.c.o \
 	build/src/overlays/duel10/4461E0.c.o \
 	build/src/overlays/duel06/436E50.c.o \
 	build/src/overlays/duel05/426450.c.o \
