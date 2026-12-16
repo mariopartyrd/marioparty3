@@ -565,7 +565,53 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80109050_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80109444_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010AF68_w10);
+Process *func_800DDDD4_shared_board(s32);
+Process *func_800DE7E4_shared_board(s32);
+Process *func_800DE414_shared_board(s32, s32);
+u8 func_800DE84C_shared_board(void);
+void func_800DE858_shared_board(void);
+void func_800DE868_shared_board(void);
+
+void func_8010AF68_w10(W10Window *win) {
+    GW_SYSTEM *sys = &GwSystem;
+    Process *self = HuPrcCurrentGet();
+    Process *proc;
+
+    HuPrcChildLink(self, MBCameraZoomMotStart(1.6f));
+    proc = func_800DDDD4_shared_board(sys->current_player_index);
+    func_800DE858_shared_board();
+    HuPrcChildWait();
+    func_80106F40_w10(win, 0x1617);
+    func_800DE868_shared_board();
+    while (!func_800DE84C_shared_board()) {
+        HuPrcVSleep();
+    }
+    func_80106FE0_w10((W10WindowArgs *)win);
+    func_800DE868_shared_board();
+    HuPrcChildLink(self, proc);
+    HuPrcChildWait();
+    proc = func_800DE7E4_shared_board(sys->current_player_index);
+    func_800DE858_shared_board();
+    func_800DE868_shared_board();
+    while (!func_800DE84C_shared_board()) {
+        HuPrcVSleep();
+    }
+    HuPrcChildLink(self, proc);
+    HuPrcChildWait();
+    func_80106ED8_w10(win, 0x1618);
+    proc = func_800DE414_shared_board(sys->current_player_index, 0);
+    func_800DE858_shared_board();
+    func_800DE868_shared_board();
+    while (!func_800DE84C_shared_board()) {
+        HuPrcVSleep();
+    }
+    HuPrcChildLink(self, proc);
+    HuPrcChildWait();
+    func_80106ED8_w10(win, 0x1619);
+    HuPrcChildLink(self, MBCameraZoomMotStart(1.3f));
+    HuPrcChildWait();
+    HuPrcSleep(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010B12C_w10);
 
