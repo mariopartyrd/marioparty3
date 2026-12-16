@@ -1588,7 +1588,7 @@ segments:
       - [0x2FF5F0, c]
       - [0x300F10, data, 2FC270] #8010A640
       - [0x301000, .rodata, 2FC270] #8010A730
-      - [0x3010B8, .rodata, 2FF5F0] #8010A7E8
+      - [0x3010C0, .rodata, 2FF5F0] #8010A7F0
       - {0x3010E0, type: bss, vram: 0x8010A810, name: ovl_42_bss}
 
   - type: code
