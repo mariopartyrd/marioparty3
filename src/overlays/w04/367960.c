@@ -6859,7 +6859,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801191B8_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80119FCC_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011A4E0_w04);
+void func_80119FCC_w04(s32, s32);
+
+void func_8011A4E0_w04(s32 index) {
+    Vec pos;
+    SpaceData *space = MBMasuGet(D_8011B9BC_w04[index]);
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    HuVecCopy3F(&pos, &player->player_obj->coords);
+    MBCameraFocusModeSet(4);
+    MBCameraFocusVecSet(&pos);
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&pos, &space->coords, &pos, 15));
+    HuPrcChildWait();
+    func_80119FCC_w04(index, 0);
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&pos, &player->player_obj->coords, &pos, 10));
+    HuPrcChildWait();
+    MBCameraFocusModeSet(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011A5DC_w04);
 
