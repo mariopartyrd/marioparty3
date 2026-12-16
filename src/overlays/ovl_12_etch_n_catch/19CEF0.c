@@ -84,7 +84,7 @@ extern EtchScreenPos D_8010C850_etch_n_catch[];
 extern omObjData *D_8010C860_etch_n_catch[];
 extern u16 D_801113E8_etch_n_catch[];
 extern u8 D_8010C6F8_etch_n_catch[];
-extern u8 D_8010C6AC_etch_n_catch;
+extern s8 D_8010C6AC_etch_n_catch;
 extern u8 D_8010C6AD_etch_n_catch;
 extern D_800CCF58_main_Struct *D_800CCF58_main;
 void func_80012B14_main(s32, Vec *, f32 *);
@@ -1185,7 +1185,146 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010B15
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010B24C_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010B3B4_etch_n_catch);
+typedef struct EtchBallWork {
+    /* 0x00 */ u8 side;
+    /* 0x01 */ u8 started;
+    /* 0x02 */ u8 count;
+    /* 0x03 */ char unk03;
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ f32 speed;
+} EtchBallWork;
+
+extern Vec D_8010C6B0_etch_n_catch[];
+void func_800E4C88_minigame(omObjData *, s32, f32, f32, f32, f32, f32);
+
+void func_8010B3B4_etch_n_catch(omObjData *obj) {
+    omObjData *a = NULL;
+    omObjData *b = NULL;
+    EtchBallWork *data = obj->data;
+    s32 i;
+    u8 r;
+    s16 id;
+
+    switch (obj->work[0]) {
+        case 0:
+            if (data->started != 0 && data->speed == 0.0f) {
+                for (i = 0; i < 4; i++) {
+                    if (data->side == 0 && D_8010C868_etch_n_catch[i]->kind == 3) {
+                        if (a == NULL) {
+                            a = D_800EC598_minigame[i];
+                        } else {
+                            b = D_800EC598_minigame[i];
+                        }
+                    } else if (data->side == 1 && D_8010C868_etch_n_catch[i]->kind == 12) {
+                        if (a == NULL) {
+                            a = D_800EC598_minigame[i];
+                        } else {
+                            b = D_800EC598_minigame[i];
+                        }
+                    }
+                }
+                r = (rand8() * 3) >> 8;
+                switch (data->side) {
+                    case 0:
+                        obj->trans.x = D_8010C6B0_etch_n_catch[r].x;
+                        break;
+                    case 1:
+                        obj->trans.x = -D_8010C6B0_etch_n_catch[r].x;
+                        break;
+                }
+                obj->trans.z = D_8010C6B0_etch_n_catch[r].z;
+                if (ENC_FABS(a->trans.x - obj->trans.x) < 75.0f && ENC_FABS(a->trans.z - obj->trans.z) < 75.0f) {
+                    return;
+                }
+                if (ENC_FABS(b->trans.x - obj->trans.x) < 75.0f && ENC_FABS(b->trans.z - obj->trans.z) < 75.0f) {
+                    return;
+                }
+            } else if (data->started == 0) {
+                data->started = 1;
+            }
+            obj->trans.y -= data->speed + 5.0f;
+            if (obj->trans.y < 0.0f) {
+                obj->trans.y = 0.0f;
+                data->speed = 0.0f;
+                obj->work[0] = 1;
+            } else {
+                data->speed += 5.0f;
+                data->scale += 0.1f;
+                if (data->scale > 1.5f) {
+                    data->scale = 1.5f;
+                }
+                if (data->speed == 45.0f) {
+                    Hu3DModelScaleSet(obj->model[1], 3.6f, 3.6f, 3.6f);
+                    func_800E4C88_minigame(obj, 1, obj->trans.x, 0.0f, obj->trans.z, 0.0f, 0.0f);
+                } else if (data->speed == 50.0f) {
+                    if (data->side == 0) {
+                        id = HuAudFXPlay(0x37B);
+                        func_8004AE00_main(id, 0x20);
+                        if (D_8010C6AC_etch_n_catch == 0) {
+                            func_8004AAD0_main(id, 0x66);
+                        } else {
+                            func_8004AAD0_main(id, 0x7F);
+                        }
+                    } else {
+                        func_8004AE00_main(HuAudFXPlay(0x37C), 0x5F);
+                    }
+                }
+            }
+            Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+            Hu3DModelPosSet(obj->model[2], obj->trans.x, 0.0f, obj->trans.z);
+            Hu3DModelScaleSet(obj->model[2], data->scale, data->scale, data->scale);
+            func_8001C258_main(obj->model[2], 4, 0);
+            break;
+        case 1:
+            if (D_8010C858_etch_n_catch[data->side]->work[0] == 10) {
+                if (data->count >= 5) {
+                    data->count = 0;
+                    D_8010C858_etch_n_catch[data->side]->work[0] = 0;
+                    obj->work[0] = 2;
+                } else {
+                    if (data->count == 0) {
+                        if (data->side == 0) {
+                            for (i = 0; i < 4; i++) {
+                                if (D_8010C868_etch_n_catch[i]->kind == 3) {
+                                    id = ((EtchMgWork *)D_800EC598_minigame[i]->data)->player;
+                                    omVibrate(id, 10, 0, 10);
+                                }
+                            }
+                        } else {
+                            for (i = 0; i < 4; i++) {
+                                if (D_8010C868_etch_n_catch[i]->kind == 12) {
+                                    id = ((EtchMgWork *)D_800EC598_minigame[i]->data)->player;
+                                    omVibrate(id, 10, 0, 10);
+                                }
+                            }
+                        }
+                    }
+                    data->count++;
+                }
+            }
+            break;
+        case 2:
+            obj->trans.y += data->speed + 5.0f;
+            if (obj->trans.y > 800.0f && data->scale == 0.0f) {
+                obj->trans.y = 800.0f;
+                data->speed = 0.0f;
+                obj->work[0] = 3;
+            } else {
+                data->speed += 5.0f;
+                data->scale -= 0.1f;
+                if (data->scale < 0.0f) {
+                    data->scale = 0.0f;
+                }
+            }
+            Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+            Hu3DModelScaleSet(obj->model[2], data->scale, data->scale, data->scale);
+            break;
+        case 3:
+            data->scale = 1.0f;
+            func_8001C258_main(obj->model[2], 4, 4);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010BBE4_etch_n_catch);
 
