@@ -47,6 +47,23 @@ void func_80108898_water_whirled(omObjData *, WaterWhirledHitSphere *);
 void func_801089C0_water_whirled(omObjData *, f32, f32);
 void func_800DD530_minigame(omObjData *, WaterWhirledHitSphere *, s32);
 
+extern omObjData *D_800EC598_minigame[];
+extern s32 D_8010A280_water_whirled;
+
+extern Vec D_8010A1A0_water_whirled[];
+extern s32 D_8010A3AC_water_whirled[];
+extern Vec D_8010A880_water_whirled[][20];
+
+extern u16 D_800EC280_minigame;
+void func_800DFCDC_minigame(f32, f32, f32);
+
+extern s32 D_8010AC48_water_whirled[4];
+extern s32 D_8010AC58_water_whirled[4];
+extern s32 D_8010AC68_water_whirled[4];
+extern s32 D_8010AC78_water_whirled[4];
+
+extern s32 D_8010A3EC_water_whirled[4];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801059A0_water_whirled);
 
 void func_80105D64_water_whirled(void) {
@@ -95,7 +112,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801063
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80106680_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010698C_water_whirled);
+void func_8010698C_water_whirled(void) {
+    omObjData *obj;
+
+    if (D_8010A280_water_whirled != -1) {
+        obj = D_800EC598_minigame[D_8010A280_water_whirled];
+        Center.x -= (Center.x - obj->trans.x) * 0.25f;
+        Center.z -= (Center.z - obj->trans.z) * 0.25f;
+        Center.y -= (Center.y - obj->trans.y) * 0.25f;
+        CZoom *= 0.95f;
+        if (CZoom < 2000.0f) {
+            CZoom = 2000.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80106A58_water_whirled);
 
@@ -125,7 +155,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801078
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80107D18_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80107DD4_water_whirled);
+void func_80107DD4_water_whirled(s32 index, s32 unused, Vec *out) {
+    s32 i;
+
+    out->x = out->y = out->z = 0.0f;
+    D_8010A880_water_whirled[index][D_8010A3AC_water_whirled[index]].x = D_8010A1A0_water_whirled[index].x;
+    D_8010A880_water_whirled[index][D_8010A3AC_water_whirled[index]].z = D_8010A1A0_water_whirled[index].z;
+    if (++D_8010A3AC_water_whirled[index] >= 20) {
+        D_8010A3AC_water_whirled[index] = 0;
+    }
+    for (i = 0; i < 20; i++) {
+        out->x += D_8010A880_water_whirled[index][i].x;
+        out->z += D_8010A880_water_whirled[index][i].z;
+    }
+    out->x /= 20.0f;
+    out->z /= 20.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80107F08_water_whirled);
 
@@ -179,7 +224,31 @@ void func_801086A0_water_whirled(omObjData *obj, f32 x, f32 z) {
     obj->rot.z = data->tilt.z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80108898_water_whirled);
+void func_80108898_water_whirled(omObjData *obj, WaterWhirledHitSphere *sphere) {
+    WaterWhirledPlayerWork *work = obj->data;
+    WaterWhirledPlayerWork *other;
+    omObjData *target;
+    f32 x = sphere->pos.x;
+    f32 z = sphere->pos.z;
+    f32 dx;
+    f32 dz;
+    f32 dist;
+    s32 i;
+
+    for (i = 0; i < D_800EC280_minigame; i++) {
+        target = D_800EC598_minigame[i];
+        other = target->data;
+        if (work != other) {
+            dx = target->trans.x - (x + D_800EBE2C_minigame);
+            dz = target->trans.z - (z + D_800EC5D8_minigame);
+            dist = HuSqrtf(dx * dx + dz * dz) - (other->size + work->size);
+            if (dist < 0.0f) {
+                func_800DFCDC_minigame(dx, dz, dist);
+                work->unk54 = i;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801089C0_water_whirled);
 
@@ -221,13 +290,59 @@ void func_80108B98_water_whirled(omObjData *obj, f32 x, f32 y, f32 z) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80108DF8_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80109340_water_whirled);
+void func_80109340_water_whirled(s16 index, u16 digit) {
+    u16 spr = D_8010AC48_water_whirled[index];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80109458_water_whirled);
+    func_8000BB54_main(D_8010AC68_water_whirled[index]);
+    HuSprAttrReset(spr, 0, 0x8000);
+    func_80055140_main(spr, 0, digit, 0);
+    func_800550F4_main(spr, 0, 1);
+    HuSprAttrReset(spr, 1, 0x8000);
+    func_80055140_main(spr, 1, 10, 0);
+    func_800550F4_main(spr, 1, 1);
+    HuSprAttrReset(spr, 2, 0x8000);
+    func_80055140_main(spr, 2, 5, 0);
+    func_800550F4_main(spr, 2, 1);
+    func_8000BB94_main(D_8010AC58_water_whirled[index]);
+    func_8000BB94_main(D_8010AC78_water_whirled[index]);
+}
+
+void func_80109458_water_whirled(s16 index) {
+    s16 spr = D_8010AC48_water_whirled[index];
+
+    func_8000BB94_main(D_8010AC68_water_whirled[index]);
+    HuSprAttrSet(spr, 0, 0x8000);
+    HuSprAttrSet(spr, 1, 0x8000);
+    HuSprAttrSet(spr, 2, 0x8000);
+    if (D_8010A3EC_water_whirled[index] >= 0) {
+        func_8000BB54_main(D_8010AC58_water_whirled[index]);
+        if (D_8010A3EC_water_whirled[index] >= 4) {
+            D_8010A3EC_water_whirled[index] = -4;
+        }
+    } else {
+        func_8000BB94_main(D_8010AC58_water_whirled[index]);
+    }
+    D_8010A3EC_water_whirled[index]++;
+    func_8000BB94_main(D_8010AC78_water_whirled[index]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010956C_water_whirled);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_8010960C_water_whirled);
+s32 func_8010960C_water_whirled(omObjData *obj) {
+    f32 x = obj->trans.x;
+    f32 z = obj->trans.z;
+
+    if ((x > -550.0f) & (x < 550.0f)) {
+        if (z > 0.0f) {
+            return 0;
+        }
+        return 2;
+    }
+    if (x > 0.0f) {
+        return 1;
+    }
+    return 3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801096BC_water_whirled);
 

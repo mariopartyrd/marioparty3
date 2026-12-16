@@ -155,6 +155,8 @@ void func_800F2A20_shared_board(void);
 
 void func_80108360_koopa(s32);
 
+void MBPlayerMasuSwap(s16 playerNoOne, s16 playerNoTwo);
+
 void func_801059A0_koopa(void) {
     s32 i;
 
@@ -783,7 +785,40 @@ s32 func_80108664_koopa(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801086E4_koopa);
+s32 func_801086E4_koopa(void) {
+    s32 first;
+    s32 second;
+    s32 a;
+    s32 b;
+    s32 i;
+
+    MBWinOpen(0x421D);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    first = 0;
+    func_800EC3E4_shared_board();
+    func_80108360_koopa(0xB0038);
+    second = MBRand(3.0f) + 1;
+    MBPlayerMasuSwap(first, second);
+    b = -1;
+    a = -1;
+    for (i = 0; i < 4; i++) {
+        if ((i != first) & (i != second)) {
+            if (a == -1) {
+                a = i;
+            } else {
+                b = i;
+            }
+        }
+    }
+    MBPlayerMasuSwap(a, b);
+    MBWinOpen(0x421E);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    MBWinOpen(0x420F);
+    func_800EC3C0_shared_board(D_801094F4_koopa);
+    func_800EC3E4_shared_board();
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/koopa/3C27C0", func_801087F0_koopa);
 

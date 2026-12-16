@@ -107,6 +107,51 @@ void func_80033354_main(s16);
 extern void *D_8010AA78_slapdown[];
 extern s16 D_8010AA38_slapdown[];
 
+void func_8010924C_slapdown(omObjData *);
+typedef struct SlapdownObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} SlapdownObjSlot84; // sizeof 0x84
+extern SlapdownObjSlot84 D_8010B26C_slapdown[];
+
+f32 func_801059BC_slapdown(f32, f32);
+
+extern s32 D_8010A888_slapdown;
+
+void func_80107DCC_slapdown(void);
+void func_80108E44_slapdown(void);
+void func_80109EE8_slapdown(omObjData *);
+extern s16 D_8010AA10_slapdown;
+extern s16 D_8010AA14_slapdown;
+extern s16 D_8010AA30_slapdown;
+extern s16 D_8010AA32_slapdown;
+extern s16 D_8010AA6C_slapdown;
+extern s16 D_8010AA70_slapdown;
+extern s16 D_8010AA72_slapdown;
+extern s16 D_8010AA74_slapdown;
+extern s16 D_8010AA76_slapdown;
+extern s16 D_8010AA98_slapdown;
+extern s16 D_8010AA9A_slapdown;
+extern s16 D_8010AAA0_slapdown;
+extern s16 D_8010AA16_slapdown[];
+extern s32 D_8010AA4C_slapdown;
+extern s8 D_8010AA50_slapdown;
+
+void func_801080FC_slapdown(omObjData *);
+
+extern s16 D_800EC1B8_minigame;
+extern u16 D_800EC280_minigame;
+extern s16 D_800EBE28_minigame;
+void func_8010A3E0_slapdown(void);
+extern const s16 D_8010AA08_slapdown[];
+
+typedef struct MgCamDef {
+    /* 0x00 */ f32 scissor[4];
+    /* 0x10 */ f32 viewport[6];
+    /* 0x28 */ f32 fov;
+} MgCamDef; // sizeof 0x2C
+extern MgCamDef D_8010A88C_slapdown[];
+
 void func_801059A0_slapdown(void) {
     func_8010A550_slapdown();
 }
@@ -172,7 +217,19 @@ void func_80105B3C_slapdown(s32 arg0) {
     D_800D20A1_main[GwPlayer[arg0].pad] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80105BB4_slapdown);
+void func_80105BB4_slapdown(f32 x0, f32 z0, f32 x1, f32 z1) {
+    f32 zoom;
+    f32 rot;
+    f32 dx;
+    f32 dz;
+
+    dx = fabs(x0 - x1) * 5.0;
+    dz = fabs(z0 - z1) * 5.0;
+    zoom = sqrtf(dx * dx + dz * dz);
+    rot = func_801059BC_slapdown(atan2df(dx, dz), 0.0f);
+    osSyncPrintf("Zoom = %f\n", zoom);
+    osSyncPrintf("Rot  = %f\n", 360.0f - rot);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80105CBC_slapdown);
 
@@ -562,7 +619,19 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", D_8010A984_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801080FC_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010820C_slapdown);
+void func_8010820C_slapdown(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x4F0019, 0x2A9);
+    D_8010AA58_slapdown[0] = DataRead(0x4F0011);
+    D_8010AA58_slapdown[1] = DataRead(0x4F0012);
+    D_8010AA58_slapdown[2] = DataRead(0x4F0013);
+    D_8010AA58_slapdown[3] = DataRead(0x4F0014);
+    D_8010AA58_slapdown[4] = DataRead(0x4F0015);
+    D_8010AA12_slapdown = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010AA58_slapdown[0], 0, "s246_19_DEF");
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    D_8010AA72_slapdown = rand8() % 5;
+    obj->func = func_801080FC_slapdown;
+}
 
 void func_80108340_slapdown(void) {
     omObjData *obj = omAddObj(150, 1, 0, -1, func_8010820C_slapdown);
@@ -571,7 +640,10 @@ void func_80108340_slapdown(void) {
     D_8010AAB0_slapdown[1].obj = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108380_slapdown);
+void func_80108380_slapdown(omObjData *obj, s32 anim) {
+    func_80033354_main(D_8010AA38_slapdown[obj->work[0]]);
+    D_8010AA38_slapdown[obj->work[0]] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010AA78_slapdown[(s16)anim], 0, D_8010A984_slapdown);
+}
 
 void func_80108420_slapdown(void) {
     s16 i;
@@ -594,13 +666,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108FE4_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010924C_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109640_slapdown);
+void func_80109640_slapdown(void) {
+    s16 i;
+    SlapdownObjSlot84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010B26C_slapdown[i];
+        obj = omAddObj(0x12C, 1, 0, -1, func_8010924C_slapdown);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801096E4_slapdown);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801099C0_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109D54_slapdown);
+void func_80109D54_slapdown(void) {
+    u32 i;
+
+    if (D_8010A888_slapdown == 0) {
+        D_8010A888_slapdown = 1;
+        for (i = 0; i < 1; i++) {
+            CZoomM[i] = 2037.5552f;
+            CRotM[i].x = 311.9663f;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = -42.5f;
+            CenterM[i].z = -160.0f;
+        }
+    }
+}
 
 void func_80109E14_slapdown(void) {
     func_80108064_slapdown();
@@ -628,13 +726,78 @@ void func_80109E90_slapdown(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80109EE8_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010A2B8_slapdown);
+void func_8010A2B8_slapdown(omObjData *obj) {
+    s16 i;
+
+    WipeCreateIn(0xFF, 16);
+    func_80109D54_slapdown();
+    func_801066A4_slapdown();
+    func_80108340_slapdown();
+    func_80108E44_slapdown();
+    func_80107DCC_slapdown();
+    func_80109640_slapdown();
+    D_8010AA74_slapdown = 0;
+    D_8010AA6E_slapdown = 0;
+    D_8010AA50_slapdown = 0;
+    D_8010AA70_slapdown = 0;
+    D_8010AA10_slapdown = 0;
+    D_8010AA30_slapdown = 0;
+    D_8010AA72_slapdown = 0;
+    D_8010AAA0_slapdown = 0;
+    D_8010AA9A_slapdown = 0;
+    D_8010AA32_slapdown = 0;
+    D_8010AA98_slapdown = 0;
+    D_8010AA4C_slapdown = 0;
+    D_8010AA6C_slapdown = 0;
+    D_8010AA14_slapdown = -1;
+    for (i = 0; i < 4; i++) {
+        D_8010AA16_slapdown[i] = -1;
+    }
+    D_8010AA76_slapdown = 0;
+    obj->func = func_80109EE8_slapdown;
+}
 
 void func_8010A3D8_slapdown(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010A3E0_slapdown);
+void func_8010A3E0_slapdown(void) {
+    omObjData *obj;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_8010A550_slapdown);
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 1;
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    func_8000B710_main(1);
+    for (i = 0; i < 1; i++) {
+        ScissorSet(i, D_8010A88C_slapdown[i].scissor[0], D_8010A88C_slapdown[i].scissor[1], D_8010A88C_slapdown[i].scissor[2], D_8010A88C_slapdown[i].scissor[3]);
+        ViewportSet(i, D_8010A88C_slapdown[i].viewport[0], D_8010A88C_slapdown[i].viewport[1], D_8010A88C_slapdown[i].viewport[2], D_8010A88C_slapdown[i].viewport[3], D_8010A88C_slapdown[i].viewport[4], D_8010A88C_slapdown[i].viewport[5]);
+        Hu3DCamSetPerspective(i, D_8010A88C_slapdown[i].fov, 80.0f, 8000.0f);
+    }
+}
+
+void func_8010A550_slapdown(void) {
+    Hu3DAnimInit(50);
+    func_800142A0_main(50);
+    omInitObjMan(60, 0);
+    func_8004A208_main();
+    func_8010A3E0_slapdown();
+    HmfLightMaxSet(1);
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, -41.0f, 70.0f, 87.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -41.0f, 70.0f, 87.0f);
+    HmfLightColorSet(2, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(2, -41.0f, 70.0f, 87.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(D_8010AA08_slapdown, 0);
+    func_80045010_main(D_8010AA08_slapdown, 1);
+    omAddObj(1000, 0, 0, -1, func_8010A2B8_slapdown);
+    omAddObj(1000, 0, 0, -1, func_80109E90_slapdown);
+    func_80105A74_slapdown();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", D_8010AA08_slapdown);

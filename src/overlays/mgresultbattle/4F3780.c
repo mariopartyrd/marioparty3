@@ -23,7 +23,7 @@ extern s32 D_80108908_mgresultbattle[];
 void func_80107610_mgresultbattle(void);
 extern void (*D_80108F94_mgresultbattle)(void);
 void func_801082C0_mgresultbattle(void);
-extern void (*D_80108F88_mgresultbattle)(void);
+extern void (*D_80108F88_mgresultbattle)();
 extern s8 D_801088D8_mgresultbattle;
 
 extern s32 D_801088E0_mgresultbattle[4];
@@ -34,6 +34,22 @@ extern u16 D_80108F30_mgresultbattle[];
 extern u16 D_80108F38_mgresultbattle[][3];
 
 extern omObjData *D_80108F7C_mgresultbattle;
+
+typedef struct MrbPair8 {
+    omObjData *obj;
+    s32 unk4;
+} MrbPair8;
+void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
+extern Vec D_801089D0_mgresultbattle[];
+extern MrbPair8 D_80108F50_mgresultbattle[];
+
+extern omObjData *D_80108F84_mgresultbattle;
+void func_8010829C_mgresultbattle(void);
+void func_801082A4_mgresultbattle(void);
+
+extern s8 D_801088D0_mgresultbattle;
+extern s32 D_801088D4_mgresultbattle;
+void func_801075FC_mgresultbattle(void);
 
 void func_801059A0_mgresultbattle(void) {
     s16 var_a0_2;
@@ -94,7 +110,56 @@ void func_801059A0_mgresultbattle(void) {
     WipeCreateIn(0xFF, 0x10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80105CAC_mgresultbattle);
+void func_80105CAC_mgresultbattle(omObjData *obj) {
+    s32 state = D_801088D0_mgresultbattle;
+    s32 i;
+    s32 coin;
+    s32 sum;
+
+    switch (state) {
+        case 0:
+            HuAudSeqPlay(0x15);
+            D_801088D4_mgresultbattle = 0;
+            state++;
+            break;
+        case 2:
+            if (D_801088D4_mgresultbattle++ < 6) {
+                break;
+            }
+            func_801075FC_mgresultbattle();
+            D_801088D4_mgresultbattle = 0;
+            state++;
+            break;
+        case 1:
+            state++;
+            break;
+        case 4:
+            for (i = 0; i < 4; i++) {
+                sum = GwPlayer[i].coin + GwPlayer[i].gameCoin;
+                if (sum < 1000) {
+                    coin = sum;
+                } else {
+                    coin = 999;
+                }
+                GwPlayer[i].coin = coin;
+                MBPlayerCoinAdd(i, 0);
+            }
+            WipeCreateOut(0, 20);
+            HuAudSeqFadeOut(30);
+            func_8004AB0C_main(30);
+            state++;
+            break;
+        case 5:
+            if (WipeStatGet() == 0) {
+                func_80037258_main();
+                MBBackKill();
+                MBBackClose();
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+    D_801088D0_mgresultbattle = state;
+}
 
 void func_80105E0C_mgresultbattle(void) {
     CZoom = 2300.0f;
@@ -141,7 +206,22 @@ void func_80105F50_mgresultbattle(void) {
     func_8001AC8C_main(0, func_80105F78_mgresultbattle, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80105F78_mgresultbattle);
+void func_80105F78_mgresultbattle(Gfx **gfxp, s32 arg1, s32 arg2) {
+    Gfx *gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, 20, 2, 0x0);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, 19, 1, 0x0);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 127);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_L, 3, 29, 0x5041C8);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFDF6FB);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, 14, 2, 0x0);
+    gDPSetFillColor(gfx++, 0x10001);
+    gDPFillRectangle(gfx++, 0, 0, 319, 239);
+    *gfxp = gfx;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_801060A4_mgresultbattle);
 
@@ -216,57 +296,10 @@ void func_80107C44_mgresultbattle(void) {
     func_8001C258_main(obj->model[3], 4, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107CA4_mgresultbattle);
+void func_80107CA4_mgresultbattle(void) {
+    omObjData *obj = D_80108F90_mgresultbattle;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107D10_mgresultbattle);
-
-void func_80107F94_mgresultbattle(void) {
-}
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_801089C0_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_801089D0_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_801089D4_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_801089D8_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108A00_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108A10_mgresultbattle);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80107F9C_mgresultbattle);
-
-void func_801080A0_mgresultbattle(void) {
-    omObjData *obj = D_80108F7C_mgresultbattle;
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        func_8001C258_main(obj->model[i + 1], 4, 0);
-        func_8001C814_main(obj->model[i + 1], 1, 0);
-        func_8001C6A8_main(obj->model[i + 1], 0);
-    }
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80108130_mgresultbattle);
-
-void func_8010829C_mgresultbattle(void) {
-}
-
-void func_801082A4_mgresultbattle(void) {
-}
-
-void func_801082AC_mgresultbattle(void) {
-    D_80108F88_mgresultbattle = func_801082C0_mgresultbattle;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_801082C0_mgresultbattle);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultbattle/4F3780", func_80108510_mgresultbattle);
-
-void func_80108858_mgresultbattle(s16 index) {
-    func_8000BB94_main(D_80108F30_mgresultbattle[index]);
-    func_8000BB94_main(D_80108F38_mgresultbattle[index][0]);
-    func_8000BB94_main(D_80108F38_mgresultbattle[index][1]);
-    func_8000BB94_main(D_80108F38_mgresultbattle[index][2]);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C258_main(obj->model[2], 4, 4);
+    func_8001C258_main(obj->model[3], 4, 4);
 }

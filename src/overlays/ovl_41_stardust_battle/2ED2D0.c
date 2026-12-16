@@ -1,20 +1,5 @@
 #include "common.h"
 
-extern s16 D_800CDD6A_main;
-extern u8 D_800D1FF0_main;
-extern Gfx D_80114020_stardust_battle[];
-s32 func_801138A0_stardust_battle(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
-
-extern u8 D_800D6A90_main;
-extern s32 D_80113EC4_stardust_battle[];
-void func_8001CAA4_main(s16, s16, f32);
-void func_8008A070_main(f32 *);
-void func_80017D24_main(f32 *, f32, f32, f32);
-void func_8010F890_stardust_battle(Vec *, s32, Vec *, f32, s32 *);
-void func_8010FCBC_stardust_battle(Vec *, s32, f32, s32);
-void func_8010DF70_stardust_battle(s16);
-s16 func_8010929C_stardust_battle(void);
-
 typedef struct {
     /* 0x00 */ char unk00[0x18];
     /* 0x18 */ Vec unk18;
@@ -52,14 +37,20 @@ typedef struct StardustUnk {
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ char unk_0C[0x18];
+    /* 0x0C */ char unk_0C[0xC];
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ char unk_22[2];
     /* 0x24 */ void *unk_24;
     /* 0x28 */ void *unk_28;
     /* 0x2C */ char unk_2C[4];
     /* 0x30 */ s32 unk_30;
-    /* 0x34 */ char unk_34[6];
+    /* 0x34 */ char unk_34[5];
+    /* 0x39 */ u8 unk_39;
     /* 0x3A */ s16 unk_3A;
-    /* 0x3C */ char unk_3C[0x30];
+    /* 0x3C */ f32 unk_3C;
+    /* 0x40 */ char unk_40[0x2C];
     /* 0x6C */ void (*unk_6C)(void);
 } StardustUnk;
 extern omObjData *D_80114B18_stardust_battle;
@@ -69,7 +60,7 @@ void func_8010C1F8_stardust_battle(s32, s32, s32, s32);
 
 void func_8010A5A4_stardust_battle(void *);
 
-void func_80111C2C_stardust_battle(f32, f32, f32);
+f32 func_80111C2C_stardust_battle(f32, f32, f32);
 
 extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
@@ -77,7 +68,7 @@ void func_801081FC_stardust_battle(void);
 
 extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
-void func_801082C4_stardust_battle(void);
+void func_801082C4_stardust_battle();
 
 void func_80108120_stardust_battle(void);
 
@@ -106,31 +97,19 @@ void func_800E1310_minigame(omObjData *, f32);
 
 typedef struct StardustEffect {
     /* 0x00 */ s16 active;
-    /* 0x02 */ s16 models[2];
-    /* 0x06 */ s16 shadows[2];
-    /* 0x0A */ s16 unk0A;
-    /* 0x0C */ s16 unk0C;
-    /* 0x0E */ s16 unk0E;
-    /* 0x10 */ s16 cur;
-    /* 0x12 */ s16 unk12;
+    /* 0x02 */ s16 model[7];
+    /* 0x10 */ s16 curModel;
+    /* 0x12 */ char unk12[2];
     /* 0x14 */ s16 timer;
     /* 0x16 */ s16 state;
-    /* 0x18 */ s16 unk18;
-    /* 0x1A */ char unk1A[2];
-    /* 0x1C */ Vec prev;
+    /* 0x18 */ char unk18[0x10];
     /* 0x28 */ Vec pos;
     /* 0x34 */ Vec vel;
-    /* 0x40 */ Vec speed;
-    /* 0x4C */ char unk4C[0x1C];
-    /* 0x68 */ f32 unk68;
-    /* 0x6C */ f32 unk6C;
-    /* 0x70 */ f32 unk70;
-    /* 0x74 */ f32 unk74;
-    /* 0x78 */ f32 unk78;
+    /* 0x40 */ Vec spin;
+    /* 0x4C */ char unk4C[0x30];
 } StardustEffect; // sizeof 0x7C
 typedef struct StardustEffectList {
-    /* 0x00 */ char unk00[6];
-    /* 0x06 */ s16 unk06;
+    /* 0x00 */ char unk00[8];
     /* 0x08 */ s16 count;
     /* 0x0A */ char unk0A[2];
     /* 0x0C */ StardustEffect *entries;
@@ -173,6 +152,169 @@ extern Gfx D_80114020_stardust_battle[];
 extern s16 D_800CDD6A_main;
 extern HmfModel *HmfModelData;
 
+typedef struct StardustWorkF {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ char unk_06[0x1E];
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ char unk_26[2];
+    /* 0x28 */ f32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ f32 unk_30;
+} StardustWorkF;
+
+typedef struct StardustWorkG {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ char unk_06[0x12];
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ char unk_1C[0x30];
+    /* 0x4C */ Vec unk_4C;
+} StardustWorkG;
+
+s16 func_8002C834_main(HmfData *, char *);
+void func_8010A690_stardust_battle(omObjData *);
+
+void func_80108EC4_stardust_battle(s16, f32, f32, s32, s32, s32);
+extern u8 D_800D6A90_main;
+
+s32 func_8010C508_stardust_battle(void);
+void func_8010C498_stardust_battle(void);
+void func_80107F34_stardust_battle(f32);
+extern s32 D_80114AA4_stardust_battle;
+extern s32 D_80114AB8_stardust_battle;
+extern s32 D_80114ABC_stardust_battle;
+
+extern s32 D_80113DE4_stardust_battle;
+extern s16 D_80113DE6_stardust_battle;
+
+typedef struct StardustFx {
+    s16 active;
+    s16 model[6];
+    char pad0E[0x1A];
+    Vec pos;
+    Vec vel;
+    f32 unk40;
+} StardustFx;
+
+extern s16 *D_80114AC8_stardust_battle;
+void func_8010C44C_stardust_battle(void);
+
+s16 func_8000D550_main(s16, f32, f32, f32);
+void func_8010DF70_stardust_battle(s16);
+
+typedef struct StardustCam38 {
+    s16 unk0;
+    char pad2[0x1E];
+    s16 unk20;
+    char pad22[2];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+} StardustCam38;
+extern StardustCam38 *D_80114B10_stardust_battle;
+void func_80108C14_stardust_battle(omObjData *);
+void func_800E1490_minigame(u8);
+
+extern s32 D_80114AAC_stardust_battle;
+
+void func_80111004_stardust_battle(omObjData *);
+void func_801115F8_stardust_battle(s32);
+extern s32 D_80114BA8_stardust_battle;
+extern s32 D_80114BAC_stardust_battle;
+extern s32 D_80114BB0_stardust_battle;
+extern s32 D_80114BB4_stardust_battle;
+
+typedef struct StardustWorkFly {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ char unk_06[0x1E];
+    /* 0x24 */ s16 timer;
+    /* 0x26 */ s16 frames;
+    /* 0x28 */ char unk_28[0xC];
+    /* 0x34 */ Vec target;
+    /* 0x40 */ Vec start;
+} StardustWorkFly;
+
+typedef struct StardustScroll {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 tex0;
+    /* 0x04 */ s16 tex1;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ f32 u0;
+    /* 0x0C */ f32 v0;
+    /* 0x10 */ f32 u1;
+    /* 0x14 */ f32 v1;
+    /* 0x18 */ char unk18[0x18];
+    /* 0x30 */ void (*func)(omObjData *);
+} StardustScroll;
+
+typedef struct StardustReflect {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 rotY;
+} StardustReflect;
+
+void func_8011376C_stardust_battle(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
+typedef struct StardustSpark {
+    /* 0x00 */ u16 active;
+    /* 0x02 */ s16 model;
+    /* 0x04 */ RGBA color;
+    /* 0x08 */ f32 frame;
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec vel;
+    /* 0x28 */ Vec scale;
+} StardustSpark;
+typedef struct StardustSprRef {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 sprite;
+} StardustSprRef;
+extern StardustSpark *D_80114B4C_stardust_battle;
+extern StardustSprRef *D_80114B30_stardust_battle;
+
+s32 func_8010EE38_stardust_battle(s32 arg0);
+s32 func_80112980_stardust_battle(HuSprite_Unk84_Struct *arg0, RGBA *arg1);
+s16 func_80113568_stardust_battle(HuSprite_Unk84_Struct *, u16, RGBA *);
+void func_8010F73C_stardust_battle(omObjData *obj);
+extern omObjData *D_80114B48_stardust_battle;
+extern RGBA D_80113CF4_stardust_battle;
+
+typedef struct StardustCatchWork {
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 height;
+    /* 0x3C */ f32 angle;
+} StardustCatchWork;
+s32 func_800E4A90_minigame(omObjData *);
+s32 func_800E5798_minigame(omObjData *, u16);
+f32 func_80111B28_stardust_battle(f32 a, f32 b);
+
+typedef struct StardustStickWork {
+    /* 0x00 */ char unk00[0xA];
+    /* 0x0A */ s16 frame;
+    /* 0x0C */ s16 moving;
+    /* 0x0E */ s16 moveTime;
+    /* 0x10 */ char unk10[0x12];
+    /* 0x22 */ s16 pad;
+    /* 0x24 */ char unk24[0xC];
+    /* 0x30 */ f32 speed;
+} StardustStickWork;
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+extern s16 D_80114B14_stardust_battle;
+void func_8010A04C_stardust_battle(f32 x, f32 z, f32 radius, f32 height, s32 arg4, s32 arg5);
+
+extern omObjData *D_80114B50_stardust_battle;
+extern s32 D_80113EF0_stardust_battle[];
+extern s32 D_80113EFC_stardust_battle[];
+void func_8010FBCC_stardust_battle(omObjData *);
+
+s16 func_8010DADC_stardust_battle(Vec *, Vec *, f32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
 
 void func_80105D18_stardust_battle(omObjData *obj) {
@@ -202,15 +344,107 @@ void func_801065B4_stardust_battle(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801065D8_stardust_battle);
+void func_801065D8_stardust_battle(omObjData *obj) {
+    if (D_80113DE4_stardust_battle != 0) {
+        if (D_80113DE4_stardust_battle == 1) {
+            obj->func = (void *)func_801065B4_stardust_battle;
+        }
+        D_80113DE4_stardust_battle--;
+        return;
+    }
+    if (D_800D530C_main == 1 && WipeStatGet() == 0) {
+        s16 *time;
+
+        D_80113DE4_stardust_battle = 16;
+        WipeColorSet(0, 0, 0);
+        time = &D_80113DE6_stardust_battle;
+        WipeCreateOut(0, *time);
+        HuAudSeqFadeOut(*time);
+        func_8004AB0C_main(*time);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106690_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106A3C_stardust_battle);
+void func_80106A3C_stardust_battle(void) {
+    switch (D_80114ABC_stardust_battle) {
+        case 0:
+            if ((s16)func_8010C508_stardust_battle() == 14) {
+                D_80114AC8_stardust_battle[2] = 14;
+                func_8010C44C_stardust_battle();
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+        case 1:
+            if (D_80114AA4_stardust_battle >= 15.0f) {
+                GMesCreate(0x1D);
+                HuAudSeqPlay(0x6B);
+                D_80114AAC_stardust_battle = 0x84;
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+        case 2:
+            if (GMesStatGet() == 0) {
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+        case 3:
+            if (D_80114AA4_stardust_battle >= 15) {
+                D_80114AB8_stardust_battle = 0x20;
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106B60_stardust_battle);
+void func_80106B60_stardust_battle(void) {
+    switch (D_80114ABC_stardust_battle) {
+        case 0:
+            func_80107F34_stardust_battle(5.0f);
+            if ((s16)func_8010C508_stardust_battle() == 14) {
+                func_8010C498_stardust_battle();
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+        case 1:
+            func_80107F34_stardust_battle(5.0f);
+            if (D_80114AA4_stardust_battle >= 150.0f) {
+                D_80114AB8_stardust_battle = 0x40;
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106C30_stardust_battle);
+void func_80106C30_stardust_battle(void) {
+    switch (D_80114ABC_stardust_battle) {
+        case 0:
+            D_80114AC8_stardust_battle[2] = 14;
+            D_80114AA4_stardust_battle = 0;
+            D_80114ABC_stardust_battle++;
+            break;
+        case 1:
+            if ((s16)func_8010C508_stardust_battle() == 14) {
+                func_8010C44C_stardust_battle();
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+        case 2:
+            if (D_80114AA4_stardust_battle >= 30.0f) {
+                D_80114AB8_stardust_battle = 0x40;
+                D_80114AA4_stardust_battle = 0;
+                D_80114ABC_stardust_battle++;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106D0C_stardust_battle);
 
@@ -224,7 +458,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80107E84_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80107F34_stardust_battle);
+void func_80107F34_stardust_battle(f32 speed) {
+    omObjData *player = D_800EC598_minigame[0];
+    StardustUnk *work = player->data;
+
+    work->unk_3C = func_80111C2C_stardust_battle(
+        atan2df(D_80114B18_stardust_battle->trans.x - player->trans.x, D_80114B18_stardust_battle->trans.z - player->trans.z),
+        work->unk_3C, speed);
+}
 
 s32 func_80107FA4_stardust_battle(void) {
     StardustUnk *work;
@@ -262,7 +503,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801081FC_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801082C4_stardust_battle);
+void func_801082C4_stardust_battle(omObjData *obj) {
+    StardustUnk *unk = func_80111FEC_stardust_battle(D_800EC598_minigame[0]);
+    StardustCatchWork *work = obj->data;
+
+    if (unk->unk_04 != -1 && work->height == 1000.0f && !(func_800E4A90_minigame(obj) & 0x8C00)) {
+        if (unk->unk_04 == 13) {
+            if (func_80111B28_stardust_battle(0.0f, work->angle) < 5.0f) {
+                work->angle = 0.0f;
+            } else {
+                work->angle = func_80111C2C_stardust_battle(0.0f, work->angle, 5.0f);
+                return;
+            }
+        }
+        HmfModelData[obj->model[0]].unk06 = 0xFF;
+        func_800E5798_minigame(obj, unk->unk_04);
+        func_80045F1C_main((unk->unk_04 == 13) ? unk->unk18 : unk->unk1C, -1, unk->unk20);
+        unk->unk_04 = -1;
+    }
+}
 
 void func_80108404_stardust_battle(void) {
     D_800EB744_minigame = 1.47f;
@@ -287,22 +546,132 @@ void func_80108454_stardust_battle(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801084B0_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801086E8_stardust_battle);
+void func_801086E8_stardust_battle(omObjData *obj) {
+    StardustStickWork *work = (StardustStickWork *)func_80111FEC_stardust_battle(obj);
+    s32 x, y;
+    s32 pad;
+
+    if (obj->trans.y == 0.0f) {
+        pad = work->pad;
+        x = D_800CBB6E_main[pad];
+        if (x < 0) {
+            x = -x;
+        }
+        if (x >= 17) {
+            work->moving = 1;
+        } else {
+            y = D_800D20A1_main[pad];
+            if (y < 0) {
+                y = -y;
+            }
+            if (y < 17) {
+                work->moving = 0;
+            } else {
+                work->moving = 1;
+            }
+        }
+    } else {
+        work->moving = 0;
+    }
+    if (work->moving != 0) {
+        work->moveTime++;
+    } else {
+        work->moveTime = 0;
+    }
+    if (D_80114B14_stardust_battle != 1) {
+        if ((obj->trans.y != 0.0f || !(work->speed > 0.0f)) && work->moving != 0 && work->moveTime == 20) {
+            work->moveTime = 0;
+        }
+        if (!(work->frame & 0xF)) {
+            func_8010A04C_stardust_battle(D_80114B18_stardust_battle->trans.x, D_80114B18_stardust_battle->trans.z, 37.5f, 7.5000005f, 0, 0);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010882C_stardust_battle);
 
 void func_801089B4_stardust_battle(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801089BC_stardust_battle);
+void func_801089BC_stardust_battle(omObjData *obj) {
+    StardustReflect *work;
+    HmfModel *src;
+    HmfModel *dst;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108AC4_stardust_battle);
+    if (obj->model[10] != -1) {
+        func_80111FEC_stardust_battle(obj);
+        work = obj->data;
+        src = &HmfModelData[obj->model[0]];
+        dst = &HmfModelData[obj->model[10]];
+        Hu3DModelPosSet(obj->model[10], obj->trans.x, -obj->trans.y, obj->trans.z);
+        Hu3DModelRotSet(obj->model[10], obj->rot.x, work->rotY, obj->rot.z);
+        dst->unk02 = src->unk02;
+        dst->unk40 = src->unk40;
+        dst->unk44 = 0.0f;
+        dst->unk04 = src->unk04;
+        dst->unk4C = src->unk4C;
+        dst->unk50 = 0.0f;
+        dst->unk06 = src->unk06;
+        dst->unk58 = src->unk58;
+        dst->unk5C = 0.0f;
+        dst->unk0C = src->unk0C;
+        dst->unk0E = src->unk0E;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108B34_stardust_battle);
+void func_80108AC4_stardust_battle(omObjData *obj) {
+    StardustUnk *work = func_80111FEC_stardust_battle(obj);
+    HmfModel *model = &HmfModelData[obj->model[10]];
+
+    model->unk02 = work->unk_39;
+    model->unk04 = 0xFF;
+    model->unk06 = 0xFF;
+    func_8001ACDC_main(obj->model[10]);
+    obj->model[10] = -1;
+}
+
+void func_80108B34_stardust_battle(void) {
+    StardustCam38 *work;
+    omObjData *obj;
+
+    work = HuMemAllocTag(0x38, 0x7918);
+    D_80114B10_stardust_battle = work;
+    memset(work, 0, 0x38);
+    work->unk0 = -1;
+    work->unk20 = 0;
+    work->unk24 = 0;
+    work->unk28 = 0;
+    work->unk30 = 0;
+    work->unk34 = 0;
+    obj = omAddObj(3, 8, 0, -1, func_80108C14_stardust_battle);
+    D_800EC1C0_minigame[D_800EBE28_minigame] = obj;
+    omSetStatBit(obj, 0xA0);
+    func_80111FC0_stardust_battle(D_800EC1C0_minigame[D_800EBE28_minigame], (u32)work);
+    D_800EBE28_minigame++;
+    func_800E1490_minigame(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108C14_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108D84_stardust_battle);
+void func_80108D84_stardust_battle(omObjData *obj) {
+    StardustScroll *work = (StardustScroll *)func_80111FEC_stardust_battle(obj);
+
+    if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+        work->v0 += 2.0f;
+        if (work->v0 >= 64.0f) {
+            work->v0 -= 128.0f;
+        }
+        work->u1 -= 0.25f;
+        if (work->u1 <= -32.0f) {
+            work->u1 += 64.0f;
+        }
+    }
+    func_80108EC4_stardust_battle(obj->model[2], work->u0, work->v0, 0x40, 0x40, work->tex0);
+    func_80108EC4_stardust_battle(obj->model[2], work->u1, work->v1, 0x20, 0x20, work->tex1);
+    if (work->func != NULL) {
+        work->func(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108EC4_stardust_battle);
 
@@ -373,9 +742,31 @@ void func_8010A5A4_stardust_battle(void *arg0) {
     work->unk_28 = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010A5E0_stardust_battle);
+void func_8010A5E0_stardust_battle(omObjData *obj) {
+    StardustUnk *work = func_80111FEC_stardust_battle(obj);
+    HmfData *hmf = HmfModelData[obj->model[0]].hmf;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010A690_stardust_battle);
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.1f);
+    func_800E1310_minigame(obj, 5.0f);
+    func_8001C954_main(obj->model[0]);
+    *(s16 *)work->unk_2C = func_8002C834_main(hmf, "comet-nagare");
+    work->unk_30 = (s32)func_8010A690_stardust_battle;
+}
+
+void func_8010A690_stardust_battle(omObjData *obj) {
+    StardustUnk *work = func_80111FEC_stardust_battle(obj);
+    f32 *scroll;
+
+    if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+        scroll = (f32 *)&work->unk_0C[0x10];
+        *scroll += 2.0f;
+        if (*scroll >= 64.0f) {
+            *scroll -= 128.0f;
+        }
+    }
+    func_80108EC4_stardust_battle(obj->model[0], *(f32 *)&work->unk_0C[0xC], *(f32 *)&work->unk_0C[0x10], 0x40, 0x40, *(s16 *)work->unk_2C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010A74C_stardust_battle);
 
@@ -383,11 +774,60 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010BFE4_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C06C_stardust_battle);
+void func_8010C06C_stardust_battle(void) {
+    StardustWorkF *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C0C8_stardust_battle);
+    if (D_80114B18_stardust_battle != NULL) {
+        work = (StardustWorkF *)func_80111FEC_stardust_battle(D_80114B18_stardust_battle);
+        work->unk_2C = 0;
+        work->unk_24 = 0;
+        if (work->unk_04 != 7) {
+            work->unk_28 = work->unk_30 = 0.0f;
+            work->unk_04 = 11;
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C1F8_stardust_battle);
+void func_8010C0C8_stardust_battle(void) {
+    StardustWorkFly *work;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+
+    if (D_80114B18_stardust_battle != NULL) {
+        work = (StardustWorkFly *)func_80111FEC_stardust_battle(D_80114B18_stardust_battle);
+        work->start.x = D_80114B18_stardust_battle->trans.x;
+        work->start.y = D_80114B18_stardust_battle->trans.y;
+        work->start.z = D_80114B18_stardust_battle->trans.z;
+        work->target.x = Center.x;
+        work->target.y = 450.0f;
+        work->target.z = Center.z + 200.0;
+        dx = work->target.x - work->start.x;
+        dy = work->target.y - work->start.y;
+        dz = work->target.z - work->start.z;
+        work->frames = sqrtf(dx * dx + dy * dy + dz * dz) / 15.0000005960464478;
+        if (work->frames == 0) {
+            work->frames = 1;
+        }
+        work->timer = 0;
+        work->unk_00 = 0;
+        work->unk_04 = 13;
+    }
+}
+
+void func_8010C1F8_stardust_battle(s32 motion, s32 start, s32 end, s32 attr) {
+    omObjData *obj = D_80114B18_stardust_battle;
+    HmfModel *model;
+
+    if (obj != NULL) {
+        func_80111FEC_stardust_battle(obj);
+        model = &HmfModelData[obj->model[0]];
+        func_8001C5B4_main(obj->model[0], obj->motion[(s16)motion]);
+        model->unk40 = (s16)start;
+        model->unk48 = (s16)end;
+        model->unk03 = attr;
+    }
+}
 
 void func_8010C2CC_stardust_battle(f32 value) {
     omObjData *obj = D_80114B18_stardust_battle;
@@ -452,7 +892,20 @@ void func_8010C44C_stardust_battle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C498_stardust_battle);
+void func_8010C498_stardust_battle(void) {
+    StardustWorkG *work;
+
+    if (D_80114B18_stardust_battle != NULL) {
+        work = (StardustWorkG *)func_80111FEC_stardust_battle(D_80114B18_stardust_battle);
+        work->unk_18 = 0;
+        work->unk_00 = 0;
+        work->unk_04 = 0x11;
+        HuAudFXPlay(0x50B);
+        work->unk_4C.x = D_80114B18_stardust_battle->trans.x;
+        work->unk_4C.y = D_80114B18_stardust_battle->trans.y;
+        work->unk_4C.z = D_80114B18_stardust_battle->trans.z;
+    }
+}
 
 s32 func_8010C508_stardust_battle(void) {
     s32 ret = 0;
@@ -481,206 +934,66 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010CB34_stardust_battle);
 
-void func_8010CE5C_stardust_battle(void) {
-    Vec pos;
-    Vec scl;
-    StardustEffectList *list;
-    StardustEffect *p;
-    s32 mode;
-    f32 ground;
-    f32 scale;
-    f32 t;
-    s32 i;
-    s32 done;
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010CE5C_stardust_battle);
 
-    list = D_80114B2C_stardust_battle;
-    p = list->entries;
-    mode = func_8010929C_stardust_battle();
-    if (mode == 1) {
-        ground = 25.0f;
-    } else {
-        ground = 0.0f;
-    }
-    for (i = 0; i < list->count; i++, p++) {
-        if (p->active == 0) {
-            continue;
-        }
-        if (func_80049F98_main() + D_800D6A90_main != 0) {
-            if (p->unk18 != 0) {
-                func_8001CAA4_main(p->unk0C, list->unk06, p->unk68);
-            }
-            if (p->state == 3) {
-                func_8001C258_main(p->models[p->cur], 4, 0);
-            }
-            continue;
-        }
-        p->prev.x = p->pos.x;
-        p->prev.y = p->pos.y;
-        p->prev.z = p->pos.z;
-        done = 0;
-        switch (p->state) {
-            case 0:
-                p->pos.x += p->speed.x;
-                p->pos.y += p->speed.y;
-                p->pos.z += p->speed.z;
-                scale = sindf(((u16)p->timer & 7) * 51.42857f) * 0.2f;
-                Hu3DModelScaleSet(p->unk0C, scale + 0.75f, scale + 0.75f, scale + 0.75f);
-                if (p->pos.y <= ground) {
-                    t = (ground - p->pos.y) / p->speed.y;
-                    scale = fabsf(t);
-                    p->pos.x -= scale * p->speed.x;
-                    p->pos.z -= scale * p->speed.z;
-                    p->pos.y = ground;
-                    pos.x = p->pos.x;
-                    pos.y = p->pos.y;
-                    pos.z = p->pos.z + 50.0;
-                    scl.x = scl.y = scl.z = 1.2f;
-                    func_8010F890_stardust_battle(&pos, 0, &scl, 1.0f, &D_80113EC4_stardust_battle[mode]);
-                    HuAudFXPlay(0x504);
-                    p->state = 2;
-                    p->timer = 0;
-                }
-                break;
-            case 1:
-                scale = sindf(((u16)p->timer & 7) * 51.42857f) * 0.2f;
-                Hu3DModelScaleSet(p->unk0C, scale + 1.0f, scale + 1.0f, scale + 1.0f);
-                if (p->unk68 < 1.0f) {
-                    p->unk68 += 0.2f;
-                }
-                if (p->unk12 & 1) {
-                    p->pos.x = p->pos.x - fabs(p->pos.y - 0.0f);
-                    p->pos.y = ground;
-                    if (p->unk12 < 2) {
-                        p->state = 2;
-                        p->timer = 0;
-                    }
-                } else {
-                    p->pos.x = p->pos.x + ((f32)(u8)(rand8() % 100) * 0.01 * 0.025f + 0.025f) * 100.0;
-                    p->pos.y = ground + ((f32)(u8)(rand8() % 100) * 0.01 * 0.025f + 0.025f) * 100.0;
-                }
-                p->unk12--;
-                break;
-            case 2:
-                if (p->timer >= 30) {
-                    func_8001C258_main(p->models[1], 4, 0);
-                    p->cur = 1;
-                    p->unk18 = 0;
-                    p->state = 3;
-                    p->timer = 0;
-                    break;
-                }
-                scale = 1.0f - p->timer * 0.033333335f;
-                if (scale < 0.0f) {
-                    scale = 0.5f;
-                } else {
-                    scale = scale * 0.5f + 0.5f;
-                }
-                scale += sindf(((u16)p->timer & 7) * 51.42857f) * 0.2f;
-                Hu3DModelScaleSet(p->unk0C, scale, scale, scale);
-                if (p->unk68 < 1.0f) {
-                    p->unk68 += 0.2f;
-                }
-                if (p->timer >= 15.0f) {
-                    if (p->timer & 1) {
-                        func_8001C258_main(p->models[0], 4, 0);
-                        p->cur = 0;
-                    } else {
-                        func_8001C258_main(p->models[1], 4, 0);
-                        p->cur = 1;
-                    }
-                }
-                break;
-            case 3:
-                if (p->timer >= 60.0f) {
-                    if (p->timer & 1) {
-                        func_8001C258_main(p->models[p->cur], 4, 4);
-                    } else {
-                        func_8001C258_main(p->models[p->cur], 4, 0);
-                    }
-                    if (p->timer >= 90.0f) {
-                        func_8010DF70_stardust_battle(i);
-                        done = 1;
-                    }
-                }
-                break;
-            case 5:
-                p->speed.y -= 2.44995f;
-                p->pos.x += p->speed.x;
-                p->pos.y += p->speed.y;
-                p->pos.z += p->speed.z;
-                if ((p->pos.y < ground && p->pos.x * p->pos.x + p->pos.z * p->pos.z < 330625.0) ||
-                    (p->prev.x * p->prev.x + p->prev.z * p->prev.z < 330625.0 &&
-                     p->pos.x * p->pos.x + p->pos.z * p->pos.z > 330625.0 && p->prev.y < 50.0 &&
-                     p->pos.y < 50.0)) {
-                    pos.x = p->pos.x;
-                    pos.z = p->pos.z;
-                    pos.y = 30.000002f;
-                    func_8010FCBC_stardust_battle(&pos, 0, 1.0f, 1);
-                    func_8010FCBC_stardust_battle(&pos, 0, 1.0f, 2);
-                    func_8010DF70_stardust_battle(i);
-                    done = 1;
-                }
-                break;
-        }
-        if (done) {
-            continue;
-        }
-        func_8001C258_main(p->models[p->cur ^ 1], 4, 4);
-        func_8001C258_main(p->shadows[p->cur ^ 1], 4, 4);
-        Hu3DModelPosSet(p->models[p->cur], p->pos.x, p->pos.y, p->pos.z);
-        Hu3DModelRotSet(p->models[p->cur], p->vel.x, p->vel.y, p->vel.z);
-        if (mode != 2 || p->pos.y <= -50.0 || p->pos.x * p->pos.x + p->pos.z * p->pos.z > 275625.0) {
-            func_8001C258_main(p->shadows[p->cur], 4, 4);
-        } else {
-            func_8001C258_main(p->shadows[p->cur], 4, 0);
-            Hu3DModelPosSet(p->shadows[p->cur], p->pos.x, -p->pos.y, p->pos.z);
-            Hu3DModelRotSet(p->shadows[p->cur], p->vel.x, p->vel.y, p->vel.z);
-        }
-        if (p->unk18 != 0) {
-            func_8001C258_main(p->unk0C, 4, 0);
-            Hu3DModelPosSet(p->unk0C, p->pos.x, p->pos.y + 34.99999940395355224609375, p->pos.z);
-            p->unk78 += 20.0f;
-            if (p->unk78 >= 360.0f) {
-                p->unk74 -= 360.0f;
-            }
-            Hu3DModelRotSet(p->unk0C, p->unk70 + 180.0f, p->unk74, 0.0f);
-            func_8008A070_main(HmfModelData[p->unk0C].mtx);
-            func_80017D24_main(HmfModelData[p->unk0C].mtx, 0.0f, p->unk78, 0.0f);
-            if (p->unk68 > 1.0f) {
-                p->unk68 = 1.0f;
-            } else if (p->unk68 < 0.0f) {
-                p->unk68 = 0.0f;
-            }
-            if (p->unk68 != p->unk6C) {
-                func_8001CAA4_main(p->unk0C, list->unk06, p->unk68);
-            }
-            p->unk6C = p->unk68;
-        } else {
-            func_8001C258_main(p->unk0C, 4, 4);
-        }
-        if (mode != 1 && p->pos.x * p->pos.x + p->pos.z * p->pos.z < 275625.0) {
-            scale = 1.0 - p->pos.y * 0.001;
-            if (scale < 0.2f) {
-                scale = 0.2f;
-            }
-            func_8001C258_main(p->unk0A, 4, 0);
-            Hu3DModelPosSet(p->unk0A, p->pos.x, 0.0f, p->pos.z);
-            Hu3DModelScaleSet(p->unk0A, scale * 0.8f, 1.0f, scale * 0.8f);
-        } else {
-            func_8001C258_main(p->unk0A, 4, 4);
-        }
-        if (p->pos.y < -1000.0) {
-            func_8010DF70_stardust_battle(i);
-        }
-        p->timer++;
-    }
-}
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114528_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_8011452C_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114530_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", jtbl_80114538_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114550_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114558_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114560_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114568_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114570_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114578_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114580_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114588_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114590_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114598_stardust_battle);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_801145A0_stardust_battle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010DADC_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010DE64_stardust_battle);
+s16 func_8010DE64_stardust_battle(Vec *pos, f32 speed) {
+    Vec target;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010DF70_stardust_battle);
+    target.x = pos->x + 400.0;
+    target.z = pos->z + (0.5 - (f32)(u8)(rand8() % 100) * 0.01) * 100.0 * 5.0;
+    target.y = pos->y + 600.0;
+    return func_8010DADC_stardust_battle(&target, pos, speed);
+}
+
+void func_8010DF70_stardust_battle(s16 index) {
+    StardustFx *e;
+
+    if (index < D_80114B2C_stardust_battle->count) {
+        e = (StardustFx *)&D_80114B2C_stardust_battle->entries[index];
+        if (e->active != 0) {
+            e->active = 0;
+            e->pos.x = e->vel.x = e->unk40 = 0.0f;
+            func_8001C258_main(e->model[0], 4, 4);
+            func_8001C258_main(e->model[1], 4, 4);
+            func_8001C258_main(e->model[2], 4, 4);
+            func_8001C258_main(e->model[3], 4, 4);
+            func_8001C258_main(e->model[4], 4, 4);
+            func_8001C258_main(e->model[5], 4, 4);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E03C_stardust_battle);
 
@@ -695,7 +1008,26 @@ StardustEffect *func_8010E300_stardust_battle(s16 index) {
     return effect->active ? effect : NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010E35C_stardust_battle);
+void func_8010E35C_stardust_battle(s16 index) {
+    StardustEffect *effect;
+
+    if (index < D_80114B2C_stardust_battle->count) {
+        effect = &D_80114B2C_stardust_battle->entries[index];
+        if (effect->active != 0) {
+            if (effect->state == 4) {
+                effect->state = 5;
+                effect->timer = 0;
+                guMtxIdentF((void *)HmfModelData[effect->model[effect->curModel]].mtx);
+                func_8004ACE0_main(0xAF, 0);
+                effect->spin.x = sindf(effect->vel.y) * 31.9999992847442627;
+                effect->spin.z = cosdf(effect->vel.y) * 31.9999992847442627;
+                effect->spin.y = 10.0f;
+            } else {
+                func_8010DF70_stardust_battle(index);
+            }
+        }
+    }
+}
 
 void func_8010E46C_stardust_battle(s16 index, f32 x, f32 y, f32 z) {
     StardustEffect *effect;
@@ -727,7 +1059,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010EA04_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010ED7C_stardust_battle);
+void func_8010ED7C_stardust_battle(void) {
+    StardustEffectList *list = D_80114B2C_stardust_battle;
+    StardustEffect *e;
+    StardustEffectList *new_var2;
+    int new_var;
+    new_var = D_80114B2C_stardust_battle != 0;
+    if (new_var) {
+        do {
+        } while (0);
+        new_var2 = list;
+        for (e = list->entries, new_var = 0; new_var < new_var2->count; new_var++, e++) {
+            if (e->active != 0) {
+                Hu3DModelScaleSet(func_8000D550_main(D_80114B54_stardust_battle, e->pos.x, e->pos.y, e->pos.z), 2.0f, 2.0f, 2.0f);
+                func_8010DF70_stardust_battle(new_var);
+            }
+        }
+    }
+}
 
 s32 func_8010EE38_stardust_battle(s32 arg0) {
     s16 temp_s1;
@@ -755,13 +1104,99 @@ void func_8010F5B0_stardust_battle(s16 index) {
     D_80114B44_stardust_battle[index].unk_06 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010F5E0_stardust_battle);
+void func_8010F5E0_stardust_battle(void) {
+    HuSprite_Unk84_Struct *spr;
+    HmfModel *hmf;
+    StardustSpark *spark;
+    s16 sprite;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010F73C_stardust_battle);
+    sprite = func_8010EE38_stardust_battle(11);
+    D_80114B30_stardust_battle->sprite = sprite;
+    spr = func_80055194_main(sprite);
+    D_80114B48_stardust_battle = omAddObj(30, 0, 0, -1, func_8010F73C_stardust_battle);
+    D_80114B4C_stardust_battle = spark = HuMemAllocTag(0xD0, 31000);
+    for (i = 0; i < 4; i++, spark++) {
+        if (i == 0) {
+            spark->model = func_80112980_stardust_battle(spr, &D_80113CF4_stardust_battle);
+        } else {
+            spark->model = func_80113568_stardust_battle(spr, D_80114B4C_stardust_battle->model, &D_80113CF4_stardust_battle);
+        }
+        spark->active = 0;
+        *(u32 *)&spark->color = *(u32 *)&D_80113CF4_stardust_battle;
+        spark->frame = spark->speed = 0.0f;
+        spark->pos.x = spark->pos.y = spark->pos.z = 0.0f;
+        spark->vel.x = spark->vel.y = spark->vel.z = 0.0f;
+        spark->scale.x = spark->scale.y = spark->scale.z = 0.0f;
+        func_8001C258_main(spark->model, 4, 4);
+        hmf = &HmfModelData[spark->model];
+        hmf->unk40 = 0.0f;
+    }
+}
+
+void func_8010F73C_stardust_battle(omObjData *obj) {
+    HuSprite_Unk84_Struct *spr;
+    StardustSpark *spark;
+    HmfModel *hmf;
+    s32 i;
+
+    spr = func_80055194_main(D_80114B30_stardust_battle->sprite);
+    spark = D_80114B4C_stardust_battle;
+    for (i = 0; i < 4; i++, spark++) {
+        if (spark->active == 0) {
+            continue;
+        }
+        hmf = &HmfModelData[spark->model];
+        if (hmf->unk18 & 4) {
+            continue;
+        }
+        spark->pos.x += spark->vel.x;
+        spark->pos.y += spark->vel.y;
+        spark->pos.z += spark->vel.z;
+        hmf->pos.x = spark->pos.x;
+        hmf->pos.y = spark->pos.y;
+        hmf->pos.z = spark->pos.z;
+        hmf->scale.x = spark->scale.x;
+        hmf->scale.y = spark->scale.y;
+        hmf->scale.z = spark->scale.z;
+        func_8011376C_stardust_battle(spark->model, spr, (s32)spark->frame, &spark->color);
+        spark->frame += spark->speed;
+        if ((s32)spark->frame >= spr->unk10) {
+            spark->active = 0;
+            spark->frame = 0.0f;
+            hmf->unk18 |= 4;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010F890_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010FA60_stardust_battle);
+void func_8010FA60_stardust_battle(void) {
+    omObjData *obj;
+    HmfModel *model;
+    s32 count = 8;
+    s32 i;
+    s32 type;
+
+    obj = D_80114B50_stardust_battle = omAddObj(0x1E, count, 0, -1, func_8010FBCC_stardust_battle);
+    obj->work[0] = 0;
+    obj->work[1] = 2;
+    obj->work[2] = 4;
+    obj->work[3] = 0xFF;
+    for (i = 0, type = 0; i < count; i++) {
+        if (i >= obj->work[type + 1]) {
+            type++;
+        }
+        obj->model[i] = func_8000B0A0_main(D_80113EF0_stardust_battle[type], D_80113EFC_stardust_battle[i / 16] | 0x99);
+        func_8001C258_main(obj->model[i], 4, 4);
+        model = &HmfModelData[obj->model[i]];
+        model->unk40 = 0.0f;
+        model->unk44 = 0.0f;
+        if (model->hmf->unk98 != NULL) {
+            model->hmf->unk98->unk08 = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010FBCC_stardust_battle);
 
@@ -801,7 +1236,34 @@ void func_801107C4_stardust_battle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801107E4_stardust_battle);
+void func_801107E4_stardust_battle(void) {
+    HuCamera *cam;
+    s32 i;
+
+    Center.x = 0.0f;
+    Center.y = 126.8f;
+    Center.z = -0.0f;
+    CRot.x = 330.505f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    CZoom = 2062.0f;
+    func_801115F8_stardust_battle(0);
+    func_801115F8_stardust_battle(1);
+    D_80114BB0_stardust_battle = 0;
+    D_80114BAC_stardust_battle = 0;
+    D_80114BA8_stardust_battle = 0;
+    D_80114BB4_stardust_battle = 0;
+    omAddObj(0x1F, 0, 0, -1, func_80111004_stardust_battle);
+    cam = gCameraList;
+    for (i = 1; i < D_800D1FF0_main; i++) {
+        cam->viewports[i].vp.vscale[0] = cam->viewports[0].vp.vscale[0];
+        cam->viewports[i].vp.vscale[1] = cam->viewports[0].vp.vscale[1];
+        cam->viewports[i].vp.vscale[2] = cam->viewports[0].vp.vscale[2];
+        cam->viewports[i].vp.vtrans[0] = cam->viewports[0].vp.vtrans[0];
+        cam->viewports[i].vp.vtrans[1] = cam->viewports[0].vp.vtrans[1];
+        cam->viewports[i].vp.vtrans[2] = cam->viewports[0].vp.vtrans[2];
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_801146FC_stardust_battle);
 

@@ -29,6 +29,43 @@ extern omObjData *D_8010DE80_aces_high;
 extern u16 D_8010DF20_aces_high;
 void func_8010CA6C_aces_high(omObjData *);
 
+typedef struct AcesHigh74 {
+    char pad[0x54];
+    s32 unk54;
+} AcesHigh74;
+typedef struct AcesHighWork74 {
+    char pad[0x74];
+    AcesHigh74 *unk74;
+} AcesHighWork74;
+extern s32 *D_8010DE70_aces_high[];
+void func_80047E90_main(s32, s32);
+
+typedef struct AhCamWork {
+    char pad0[2];
+    u16 cam;
+    char pad4[0x88];
+    f32 rotY;
+} AhCamWork;
+
+typedef struct AhPlaneState {
+    u16 state;
+    u16 camera;
+} AhPlaneState;
+
+void func_80047C0C_main(u16, s32);
+s32 *func_80047DBC_main(s16);
+void func_8010B760_aces_high(omObjData *obj);
+extern omObjData *D_8010DE6C_aces_high;
+extern s32 D_8010DC90_aces_high[];
+extern s16 D_8010DED0_aces_high[];
+extern s16 D_8010DEF8_aces_high[];
+
+typedef struct AhCamFollow {
+    /* 0x00 */ char pad0[2];
+    /* 0x02 */ u16 cam;
+    /* 0x04 */ omObjData *target;
+} AhCamFollow;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801059A0_aces_high);
 
 void func_80105E44_aces_high(omObjData *obj) {
@@ -369,15 +406,62 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80109928_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80109EEC_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A0F0_aces_high);
+f32 func_8010A0F0_aces_high(omObjData *obj) {
+    AhPlaneState *plane = obj->data;
+    f32 best = 1e7f;
+    f32 dist;
+    omObjData **list;
+    omObjData *other;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        if (i != plane->camera) {
+            list = (omObjData **)D_8010DE70_aces_high[i];
+            for (j = 0; j < 5; j++) {
+                other = list[j];
+                if (other != NULL && ((AhPlaneState *)other->data)->state == 1) {
+                    dist = HuSqrtf((other->trans.x - obj->trans.x) * (other->trans.x - obj->trans.x) +
+                                   (other->trans.y - obj->trans.y) * (other->trans.y - obj->trans.y) +
+                                   (other->trans.z - obj->trans.z) * (other->trans.z - obj->trans.z));
+                    if (dist < best) {
+                        best = dist;
+                    }
+                }
+            }
+        }
+    }
+    return best;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A214_aces_high);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A51C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A884_aces_high);
+void func_8010A884_aces_high(omObjData *obj) {
+    AhCamFollow *work = obj->data;
+    f32 rx = CRotM[work->cam].x;
+    f32 ry = CRotM[work->cam].y;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A9D4_aces_high);
+    work->target->trans.x = CenterM[work->cam].x + sindf(ry) * cosdf(rx) * CZoomM[work->cam];
+    work->target->trans.y = CenterM[work->cam].y + -sindf(rx) * CZoomM[work->cam];
+    work->target->trans.z = CenterM[work->cam].z + cosdf(ry) * cosdf(rx) * CZoomM[work->cam];
+}
+
+void func_8010A9D4_aces_high(omObjData *obj) {
+    omObjData *plane = (omObjData *)obj->work[1];
+    AhCamWork *work = plane->data;
+
+    f32 pitch = (plane->trans.y - -250.0f) * 0.08f;
+
+    CRotM[work->cam].x = pitch;
+    CRotM[work->cam].z = 0.0f;
+    CRotM[work->cam].y = work->rotY;
+    CenterM[work->cam].x = plane->trans.x;
+    CenterM[work->cam].y = 0.0f;
+    CenterM[work->cam].z = plane->trans.z;
+    CZoomM[work->cam] = 650.0f;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", D_8010DDA8_aces_high);
 
@@ -415,13 +499,46 @@ void func_8010B4BC_aces_high(omObjData *obj) {
     D_8010DEC0_aces_high.z = cosdf(ry) * sindf(rx);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B618_aces_high);
+void func_8010B618_aces_high(void) {
+    s32 i;
+
+    D_8010DE6C_aces_high = omAddObj(28, 4, 0, -1, func_8010B760_aces_high);
+    for (i = 0; i < 4; i++) {
+        D_8010DE6C_aces_high->model[i] = func_8000B108_main(D_8010DC90_aces_high[GwPlayer[i].chr], 0xADD);
+    }
+    for (i = 0; i < 20; i++) {
+        D_8010DED0_aces_high[i] = 0;
+        D_8010DEF8_aces_high[i] = func_8000B108_main(0x380020, 0xADD);
+    }
+    for (i = 0; i < 4; i++) {
+        func_80047C0C_main(i + 1, 5);
+        D_8010DE70_aces_high[i] = func_80047DBC_main(i + 1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B760_aces_high);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B9F4_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010BCC4_aces_high);
+void func_8010BCC4_aces_high(void) {
+    s32 *list;
+    AcesHighWork74 *new_var;
+    s32 i;
+    s32 j;
+    for (i = 0; i < 4; i++) {
+        list = D_8010DE70_aces_high[i];
+        for (j = 0; j < 5; j++) {
+            if (list[j] != 0) {
+                func_80047E90_main(list[j], 1);
+            }
+        }
+
+        new_var = (AcesHighWork74 *)D_8010DE68_aces_high[i]->data;
+        for (j = 0; j < 4; j++) {
+            new_var->unk74->unk54 = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010BD84_aces_high);
 

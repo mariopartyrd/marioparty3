@@ -23,6 +23,10 @@ extern GW_PLAYER D_80109B20_selmenu2[];
 
 extern s32 fontcolor;
 
+extern u8 D_80108BE0_selmenu2[][16];
+extern s16 D_80109B00_selmenu2;
+extern s16 D_80109B02_selmenu2;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_801059A0_selmenu2);
 
 void func_80105F74_selmenu2(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
@@ -348,7 +352,19 @@ void func_80108718_selmenu2(u16 index) {
     func_8004AAD0_main(HuAudFXPlay(D_801092F0_selmenu2[index].seNo), D_801092F0_selmenu2[index].pitch);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80108764_selmenu2);
+void func_80108764_selmenu2(s32 dir) {
+    s16 col = D_80109B02_selmenu2;
+
+    do {
+        col += dir;
+        if (col >= 10) {
+            col = 0;
+        } else if (col < 0) {
+            col = 9;
+        }
+    } while (D_80108BE0_selmenu2[D_80109B00_selmenu2 * 10 + col][0] == 1);
+    D_80109B02_selmenu2 = col;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_801087E0_selmenu2);
 
@@ -390,6 +406,38 @@ void func_80108A04_selmenu2(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80108A6C_selmenu2);
+void func_80108A6C_selmenu2(void) {
+    u8 groups[4];
+    u8 used[4];
+    s32 i;
+    s32 r;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80108B38_selmenu2);
+    for (i = 0; i < 4; i++) {
+        groups[i] = D_80109B20_selmenu2[i].group;
+        used[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        do {
+            r = rand8() & 3;
+        } while (used[r] == 1);
+        used[r] = 1;
+        D_80109B20_selmenu2[i].group = groups[r];
+    }
+}
+
+void func_80108B38_selmenu2(void) {
+    u8 used[4];
+    s32 i;
+    s32 pad;
+
+    for (i = 0; i < 4; i++) {
+        used[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        do {
+            pad = rand8() & 3;
+        } while (used[pad] == 1);
+        used[pad] = 1;
+        D_80109B20_selmenu2[i].pad = pad;
+    }
+}

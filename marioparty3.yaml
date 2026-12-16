@@ -2311,7 +2311,7 @@ segments:
       - [0x4EBF10, data, 4E6DC0] #8010AAF0
       - [0x4EC0E0, .rodata, 4E6DC0] #8010ACC0
       - [0x4EC160, .rodata, 4E9120] #8010AD40
-      - [0x4EC1A0, .rodata, 4EB420] #8010AD80
+      - [0x4EC178, .rodata, 4EB420] #8010AD58
       - {0x4EC1B0, type: bss, vram: 0x8010AD90, name: mgresultboard_bss}
 
   - type: code
@@ -2337,8 +2337,10 @@ segments:
     bss_size: 0x420
     subsegments:
       - [0x4F01F0, c]
+      - [0x4F1180, c]
       - [0x4F36C0, data, 4F01F0] #80108E70
       - [0x4F36F0, .rodata, 4F01F0] #80108EA0
+      - [0x4F3710, .rodata, 4F1180]
       - {0x4F3780, type: bss, vram: 0x80108F30, name: mgresultduel_bss}
 
   - type: code
@@ -2350,8 +2352,10 @@ segments:
     bss_size: 0x570
     subsegments:
       - [0x4F3780, c]
+      - [0x4F5AF0, c]
       - [0x4F66B0, data, 4F3780] #801088D0
       - [0x4F66D0, .rodata, 4F3780] #801088F0
+      - [0x4F67A0, .rodata, 4F5AF0]
       - {0x4F6810, type: bss, vram: 0x80108A30, name: mgresultbattle_bss}
 
   - type: code
@@ -2388,8 +2392,10 @@ segments:
     bss_size: 0x16E0
     subsegments:
       - [0x4F7E90, c]
+      - [0x4F7EC0, c]
+      - [0x4F8140, c]
       - [0x501760, data, 4F7E90] #8010F270
-      - [0x5018D0, .rodata, 4F7E90] #8010F3E0
+      - [0x5018D0, .rodata, 4F8140] #8010F3E0
       - {0x501C00, type: bss, vram: 0x8010F710, name: modesel_bss}
 
   - type: code
@@ -2416,8 +2422,10 @@ segments:
     bss_size: 0x1850
     subsegments:
       - [0x516AE0, c]
+      - [0x516B10, c]
+      - [0x516D30, c]
       - [0x5238E0, data, 516AE0] #801127A0
-      - [0x523B30, .rodata, 516AE0] #801129F0
+      - [0x523B30, .rodata, 516D30] #801129F0
       - {0x523FD0, type: bss, vram: 0x80112E90, name: filesel_bss}
 
   - type: code
@@ -2444,8 +2452,10 @@ segments:
     bss_size: 0x1510
     subsegments:
       - [0x5334D0, c]
+      - [0x533500, c]
       - [0x540FE0, data, 5334D0] #801134B0
       - [0x541550, .rodata, 5334D0] #80113A20
+      - [0x541550, .rodata, 533500]
       - {0x542220, type: bss, vram: 0x801146F0, name: option_bss}
 
   - type: code

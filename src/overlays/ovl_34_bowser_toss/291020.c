@@ -1,13 +1,5 @@
 #include "common.h"
 
-extern s16 D_8010F378_bowser_toss[][8][2];
-extern s32 D_8010F3D8_bowser_toss[];
-f32 func_8010D8A0_bowser_toss(f32, f32, f32);
-
-extern s16 D_800CDD6A_main;
-extern u8 D_800D1FF0_main;
-extern Gfx D_8010F4F0_bowser_toss[];
-
 extern s32 D_8010FB8C_bowser_toss;
 
 typedef struct {
@@ -94,6 +86,55 @@ typedef struct BowserTossCamTrack {
 } BowserTossCamTrack; // sizeof 0x54
 extern BowserTossCamTrack *D_8010FBA4_bowser_toss;
 
+extern u8 D_800D1FF0_main;
+extern void *HuMemAllocTag(s32 size, s16 tag);
+
+s32 func_8010ED44_bowser_toss(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
+extern Gfx D_8010F4F0_bowser_toss[];
+extern s16 D_800CDD6A_main;
+extern HmfModel *HmfModelData;
+
+typedef struct BowserTossInit {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ char pad04[0xC];
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ s16 unk22;
+    /* 0x24 */ s16 unk24;
+    /* 0x26 */ char pad26[0x36];
+    /* 0x5C */ s32 unk5C;
+    /* 0x60 */ char pad60[4];
+} BowserTossInit;
+void func_8010882C_bowser_toss(omObjData *);
+extern omObjData *D_8010FB88_bowser_toss;
+
+typedef struct BowserTossSpark {
+    /* 0x00 */ u16 active;
+    /* 0x02 */ s16 model;
+    /* 0x04 */ f32 frame;
+    /* 0x08 */ f32 speed;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ Vec scale;
+} BowserTossSpark;
+typedef struct BowserTossSprRef {
+    /* 0x00 */ char unk00[0xA];
+    /* 0x0A */ s16 sprite;
+} BowserTossSprRef;
+void func_8010EC10_bowser_toss(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
+extern BowserTossSpark *D_8010FB94_bowser_toss;
+extern BowserTossSprRef *D_8010FB98_bowser_toss;
+extern omObjData *D_8010FB90_bowser_toss;
+extern RGBA D_8010F150_bowser_toss;
+
+s32 func_8010AD54_bowser_toss(s32 arg0);
+s32 func_8010DDFC_bowser_toss(HuSprite_Unk84_Struct *arg0, RGBA *arg1, u8 arg2);
+void func_8010A17C_bowser_toss(omObjData *);
+s16 func_8010EA0C_bowser_toss(HuSprite_Unk84_Struct *, u16, RGBA *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801059A0_bowser_toss);
 
 void func_80105C80_bowser_toss(omObjData *obj) {
@@ -168,7 +209,25 @@ void func_8010847C_bowser_toss(omObjData *obj, s16 a, s16 b) {
     second->hmf = hmf;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801084DC_bowser_toss);
+void func_801084DC_bowser_toss(void) {
+    BowserTossInit *p;
+    s32 i;
+
+    p = (BowserTossInit *)(D_8010FB8C_bowser_toss = (s32)HuMemAllocTag(0xC8, 0x7918));
+    memset(p, 0, 0xC8);
+    for (i = 0; i < 2; i++, p++) {
+        p->unk00 = 0;
+        p->unk5C = 0;
+        p->unk10 = 0;
+        p->unk14 = 120.0f;
+        p->unk18 = 0;
+        p->unk1C = 0;
+        p->unk20 = -1;
+        p->unk22 = 0;
+        p->unk24 = 0;
+    }
+    D_8010FB88_bowser_toss = omAddObj(0x14, 0, 0, -1, func_8010882C_bowser_toss);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010858C_bowser_toss);
 
@@ -203,9 +262,69 @@ s32 func_80109F20_bowser_toss(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80109F68_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A028_bowser_toss);
+void func_8010A028_bowser_toss(void) {
+    HuSprite_Unk84_Struct *spr;
+    HmfModel *hmf;
+    BowserTossSpark *spark;
+    s16 sprite;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A17C_bowser_toss);
+    sprite = func_8010AD54_bowser_toss(11);
+    D_8010FB98_bowser_toss->sprite = sprite;
+    spr = func_80055194_main(sprite);
+    D_8010FB90_bowser_toss = omAddObj(30, 0, 0, -1, func_8010A17C_bowser_toss);
+    D_8010FB94_bowser_toss = spark = HuMemAllocTag(0x600, 31000);
+    for (i = 0; i < 32; i++, spark++) {
+        if (i == 0) {
+            spark->model = func_8010DDFC_bowser_toss(spr, &D_8010F150_bowser_toss, 0);
+        } else {
+            spark->model = func_8010EA0C_bowser_toss(spr, D_8010FB94_bowser_toss->model, &D_8010F150_bowser_toss);
+        }
+        spark->active = 0;
+        spark->frame = spark->speed = 0.0f;
+        spark->pos.x = spark->pos.y = spark->pos.z = 0.0f;
+        spark->vel.x = spark->vel.y = spark->vel.z = 0.0f;
+        spark->scale.x = spark->scale.y = spark->scale.z = 0.0f;
+        func_8001C258_main(spark->model, 4, 4);
+        hmf = &HmfModelData[spark->model];
+        hmf->unk40 = 0.0f;
+    }
+}
+
+void func_8010A17C_bowser_toss(omObjData *obj) {
+    HuSprite_Unk84_Struct *spr;
+    BowserTossSpark *spark;
+    HmfModel *hmf;
+    s32 i;
+
+    spr = func_80055194_main(D_8010FB98_bowser_toss->sprite);
+    spark = D_8010FB94_bowser_toss;
+    for (i = 0; i < 32; i++, spark++) {
+        if (spark->active == 0) {
+            continue;
+        }
+        hmf = &HmfModelData[spark->model];
+        if (hmf->unk18 & 4) {
+            continue;
+        }
+        spark->pos.x += spark->vel.x;
+        spark->pos.y += spark->vel.y;
+        spark->pos.z += spark->vel.z;
+        hmf->pos.x = spark->pos.x;
+        hmf->pos.y = spark->pos.y;
+        hmf->pos.z = spark->pos.z;
+        hmf->scale.x = spark->scale.x;
+        hmf->scale.y = spark->scale.y;
+        hmf->scale.z = spark->scale.z;
+        func_8010EC10_bowser_toss(spark->model, spr, (s32)spark->frame, &D_8010F150_bowser_toss);
+        spark->frame += spark->speed;
+        if ((s32)spark->frame >= spr->unk10) {
+            spark->active = 0;
+            spark->frame = 0.0f;
+            hmf->unk18 |= 4;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010A2D4_bowser_toss);
 
@@ -235,194 +354,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010AF38
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010B41C_bowser_toss);
 
-void func_8010B7AC_bowser_toss(void) {
-    s32 digits[5];
-    BowserTossUnk *p;
-    BowserTossUnk *other;
-    s32 n;
-    s32 i;
-    s32 done;
-    s32 val;
-    f32 t;
-    f32 s;
-    f32 c;
-    f32 sc;
-    f32 d;
-
-    for (n = 0, p = D_8010FBA0_bowser_toss; n < 3; n++, p++) {
-        done = 0;
-        switch (p->unk_04) {
-            case 1:
-                func_80054904_main(p->unk_00, 6, D_8010F378_bowser_toss[n][6][0], D_8010F378_bowser_toss[n][6][1]);
-                func_80055458_main(p->unk_00, 6, 0);
-                HuSprAttrReset(p->unk_00, 6, 0x8000);
-                p->unk_04 = 2;
-                p->unk_02 = 0;
-                break;
-            case 2:
-                t = p->unk_02 / 15.0f;
-                func_80055458_main(p->unk_00, 6, t * 256.0f);
-                if (p->unk_02 >= 15.0f) {
-                    func_80055458_main(p->unk_00, 6, 0x100);
-                    p->unk_04 = 31;
-                    p->unk_02 = 0;
-                }
-                break;
-            case 3:
-                for (i = 0; i < 6; i++) {
-                    func_80054904_main(p->unk_00, i, D_8010F378_bowser_toss[n][i][0], D_8010F378_bowser_toss[n][i][1]);
-                    HuSprAttrReset(p->unk_00, i, 0x8000);
-                }
-                func_80054904_main(p->unk_00, 7, D_8010F378_bowser_toss[n][7][0], D_8010F378_bowser_toss[n][7][1]);
-                func_80054FF8_main(p->unk_00, 4, 1);
-                func_80054FF8_main(p->unk_00, 5, 0);
-                p->unk_04 = 4;
-                p->unk_02 = 0;
-                break;
-            case 4:
-                p->unk_0C += 333;
-                if (p->unk_08 < p->unk_0C) {
-                    p->unk_0C = p->unk_08;
-                    done = 1;
-                }
-                val = p->unk_0C;
-                for (i = 0; i < 5; i++) {
-                    digits[i] = val / D_8010F3D8_bowser_toss[i];
-                    val -= digits[i] * D_8010F3D8_bowser_toss[i];
-                    if (digits[i] >= 10) {
-                        digits[i] = 9;
-                    } else if (digits[i] < 0) {
-                        digits[i] = 0;
-                    }
-                    if (i == 0) {
-                        if (digits[0] > 0) {
-                            HuSprAttrReset(p->unk_00, 7, 0x8000);
-                        }
-                        func_80054FF8_main(p->unk_00, 7, (s16)digits[i]);
-                    } else {
-                        func_80054FF8_main(p->unk_00, i - 1, (s16)digits[i]);
-                    }
-                }
-                if (done) {
-                    if (D_8010FB70_bowser_toss != -1) {
-                        if (n == 0) {
-                            other = &D_8010FBA0_bowser_toss[1];
-                        } else {
-                            other = &D_8010FBA0_bowser_toss[0];
-                        }
-                        if (other->unk_04 != 3 && other->unk_04 != 4) {
-                            HuAudFXPlay(0x4AC);
-                            D_8010FB70_bowser_toss = -1;
-                        }
-                    }
-                    p->unk_04 = 5;
-                    p->unk_02 = 0;
-                }
-                break;
-            case 5:
-                if (p->unk_02 >= 15.0f) {
-                    p->unk_04 = 31;
-                    p->unk_02 = 0;
-                }
-                break;
-            case 16:
-                for (i = 0; i < 6; i++) {
-                    func_80054904_main(p->unk_00, i, D_8010F378_bowser_toss[n][i][0], D_8010F378_bowser_toss[n][i][1]);
-                    HuSprAttrReset(p->unk_00, i, 0x8000);
-                }
-                func_80054904_main(p->unk_00, 7, D_8010F378_bowser_toss[n][7][0], D_8010F378_bowser_toss[n][7][1]);
-                func_80054FF8_main(p->unk_00, 4, 1);
-                func_80054FF8_main(p->unk_00, 5, 0);
-                val = p->unk_0C;
-                for (i = 0; i < 5; i++) {
-                    digits[i] = val / D_8010F3D8_bowser_toss[i];
-                    val -= digits[i] * D_8010F3D8_bowser_toss[i];
-                    if (digits[i] >= 10) {
-                        digits[i] = 9;
-                    } else if (digits[i] < 0) {
-                        digits[i] = 0;
-                    }
-                    if (i == 0) {
-                        if (digits[0] > 0) {
-                            HuSprAttrReset(p->unk_00, 7, 0x8000);
-                        }
-                        func_80054FF8_main(p->unk_00, 7, (s16)digits[i]);
-                    } else {
-                        func_80054FF8_main(p->unk_00, i - 1, (s16)digits[i]);
-                    }
-                }
-                p->unk_04 = 64;
-                p->unk_02 = 0;
-                break;
-            case 18:
-                val = p->unk_0C;
-                for (i = 0; i < 5; i++) {
-                    digits[i] = val / D_8010F3D8_bowser_toss[i];
-                    val -= digits[i] * D_8010F3D8_bowser_toss[i];
-                    if (digits[i] >= 10) {
-                        digits[i] = 9;
-                    } else if (digits[i] < 0) {
-                        digits[i] = 0;
-                    }
-                    if (i == 0) {
-                        if (digits[0] > 0) {
-                            HuSprAttrReset(p->unk_00, 7, 0x8000);
-                        }
-                        func_80054FF8_main(p->unk_00, 7, (s16)digits[i]);
-                    } else {
-                        func_80054FF8_main(p->unk_00, i - 1, (s16)digits[i]);
-                    }
-                }
-                p->unk_04 = 19;
-                p->unk_02 = 0;
-            case 19:
-                c = 0.0f;
-                for (i = 0; i < 6; i++) {
-                    c += D_8010F378_bowser_toss[n][i][0];
-                }
-                c = (c + D_8010F378_bowser_toss[n][7][0]) / 7.0f;
-                t = p->unk_02 / 15.0f;
-                if (t < 0.0f) {
-                    t = 0.0f;
-                } else if (t > 1.0f) {
-                    t = 1.0f;
-                }
-                s = sindf(t * 180.0f);
-                d = D_8010F378_bowser_toss[n][7][0] - c;
-                func_80054904_main(p->unk_00, 7, c + d * (s + 1.0f), D_8010F378_bowser_toss[n][7][1]);
-                HuSprScaleSet(p->unk_00, i, s * 1.2f + 1.2, s * 1.2f + 1.2);
-                for (i = 0; i < 6; i++) {
-                    d = D_8010F378_bowser_toss[n][i][0] - c;
-                    func_80054904_main(p->unk_00, i, c + d * (s + 1.0f), D_8010F378_bowser_toss[n][i][1]);
-                    if (i < 4) {
-                        HuSprScaleSet(p->unk_00, i, s * 1.2f + 1.2, s * 1.2f + 1.2);
-                    } else {
-                        HuSprScaleSet(p->unk_00, i, s + 1.0, s + 1.0);
-                    }
-                }
-                if (p->unk_02 >= 15.0f) {
-                    p->unk_04 = 64;
-                    p->unk_02 = 0;
-                }
-                break;
-            case 32:
-                t = p->unk_02 / 15.0f;
-                c = func_8010D8A0_bowser_toss(t, 0.0f, 81.0f);
-                s = func_8010D8A0_bowser_toss(t, 0.0f, -35.0f);
-                for (i = 0; i < 8; i++) {
-                    func_80054904_main(p->unk_00, i, D_8010F378_bowser_toss[n][i][0] + (s16)c, D_8010F378_bowser_toss[n][i][1] + (s16)s);
-                }
-                if (p->unk_02 >= 15.0f) {
-                    p->unk_04 = 64;
-                    p->unk_02 = 0;
-                }
-                break;
-            case 64:
-                break;
-        }
-        p->unk_02++;
-    }
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010B7AC_bowser_toss);
 
 void func_8010C1A0_bowser_toss(s16 id, s32 value) {
     BowserTossUnk *entry = &D_8010FBA0_bowser_toss[id];
@@ -602,8 +534,6 @@ void func_8010DDC4_bowser_toss(BowserTossBuffers *buffers) {
     HuMemFree(buffers->unk04);
     HuMemFree(buffers);
 }
-
-s32 func_8010ED44_bowser_toss(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
 
 s32 func_8010DDFC_bowser_toss(HuSprite_Unk84_Struct *arg0, RGBA *arg1, u8 arg2) {
     HmfData *temp_s4;

@@ -27,7 +27,42 @@ void func_800EE2C0_shared_board(s16);
 
 extern omObjData *D_8010757C_last5;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_801059A0_last5);
+void func_801072FC_last5(omObjData *);
+void func_800D95C4_shared_board(f32);
+void func_800F453C_shared_board(void);
+void func_800F7108_shared_board(void);
+void func_80107178_last5(void);
+extern u8 D_80107550_last5;
+
+typedef struct L5Spr {
+    char pad0[0xA];
+    s16 group;
+} L5Spr;
+extern L5Spr *D_80107578_last5;
+
+void func_80106100_last5(void);
+void func_80106768_last5(void);
+extern s32 D_80107558_last5[];
+s32 MBRand(f32);
+s32 BoardPlayerRankCalc(s32 player);
+
+void func_801059A0_last5(void) {
+    s32 i;
+
+    D_80107550_last5 = GwSystem.current_board_index;
+    omInitObjMan(50, 50);
+    func_801073B0_last5();
+    func_80107358_last5();
+    func_800D95C4_shared_board(1000.0f);
+    func_8005A6B0_main();
+    func_800F453C_shared_board();
+    func_800F7108_shared_board();
+    for (i = 0; i < 4; i++) {
+        MBStatusPosSet(i, 30, -50);
+    }
+    omAddPrcObj(func_80107178_last5, 0x300, 0x2000, 0);
+    omAddObj(0x1000, 0, 0, -1, func_801072FC_last5);
+}
 
 s16 func_80105A68_last5(Last5Size *size, s16 x, s16 y) {
     return func_80061188_main(-1, x, y, size->w, size->h, 0);
@@ -46,7 +81,21 @@ void func_80105C9C_last5(s16 arg0) {
     func_8005F364_main(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105CD4_last5);
+void func_80105CD4_last5(omObjData *obj) {
+    f32 scale;
+
+    obj->work[0]++;
+    obj->rot.x += 30.0f;
+    obj->scale.x = scale = sindf(obj->rot.x) + 1.0f;
+    HuSprScaleSet(D_80107578_last5->group, 1, scale, scale);
+    if (obj->rot.x >= 360.0f) {
+        obj->rot.x -= 360.0f;
+    }
+    if (obj->work[0] >= 21) {
+        func_80055458_main(D_80107578_last5->group, 0, (31 - obj->work[0]) * 25);
+        func_80055458_main(D_80107578_last5->group, 1, (31 - obj->work[0]) * 25);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105DEC_last5);
 
@@ -86,7 +135,37 @@ void func_801066E0_last5(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80106768_last5);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80107178_last5);
+void func_80107178_last5(void) {
+    s32 i;
+    s32 rank;
+    s32 count;
+
+    for (i = 0; i < 4; i++) {
+        D_80107558_last5[i] = BoardPlayerRankCalc(i);
+    }
+    for (rank = 0; rank < 4; rank++) {
+        for (count = 0, i = 0; i < 4; i++) {
+            if (D_80107558_last5[i] == rank) {
+                count++;
+                if (count >= 2) {
+                    D_80107558_last5[i] = rank + count - 1;
+                }
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        D_80107568_last5[D_80107558_last5[i]] = i;
+    }
+    if (MBRand(3.0f) == 0) {
+        func_80106100_last5();
+    } else {
+        func_80106768_last5();
+    }
+    D_800D530C_main = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_801072B0_last5(void) {
     if (WipeStatGet() == 0) {

@@ -7,6 +7,65 @@ typedef struct BoulderBallWork {
     /* 0x78 */ s32 timer;
 } BoulderBallWork;
 
+void func_80106DAC_boulder_ball(omObjData *, s32, s32, u16);
+extern s32 D_800A178C_main[][6];
+extern Vec D_8010972C_boulder_ball;
+extern f32 D_801097A4_boulder_ball[];
+extern s32 D_801097C4_boulder_ball;
+extern u16 D_801097C6_boulder_ball;
+
+extern Vec D_80109720_boulder_ball;
+
+extern Vec D_80109738_boulder_ball;
+
+typedef struct BbInput {
+    char pad0[0x57];
+    s8 pad;
+    char pad58;
+    s8 player;
+} BbInput;
+s32 func_800E6E8C_minigame(void *);
+void func_800E6F0C_minigame(s32);
+extern s32 D_8010975C_boulder_ball;
+extern u16 D_8010988E_boulder_ball;
+extern u16 D_80109892_boulder_ball;
+extern u8 D_80109897_boulder_ball;
+extern u8 D_8010989B_boulder_ball;
+
+typedef struct MgWorkB4 {
+    char pad0[3];
+    u8 unk03;
+    u8 unk04;
+    char pad5[0xAF];
+} MgWorkB4;
+void *HuMemAllocTag(s32 size, s16 tag);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E1370_minigame(omObjData *, s32, s32);
+void func_800E1468_minigame(omObjData *);
+void func_800E147C_minigame(omObjData *);
+extern f32 D_800EB73C_minigame;
+
+void func_80106410_boulder_ball(omObjData *);
+
+typedef struct BbRankView {
+    /* 0x00 */ char pad0[0x56];
+    /* 0x56 */ u16 slot;
+} BbRankView;
+extern s32 D_80109700_boulder_ball[];
+u16 func_800E6E9C_minigame(void);
+
+typedef struct BbHitWork {
+    /* 0x00 */ char pad0[0x59];
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char pad5A[0x64];
+    /* 0xBE */ u16 hitTimer;
+} BbHitWork;
+extern u16 D_800EC288_minigame;
+void func_800E561C_minigame(omObjData *, u8);
+void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, s32, s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801059A0_boulder_ball);
 
 void func_80105E74_boulder_ball(void) {
@@ -21,23 +80,140 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801060D
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80106410_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80106B58_boulder_ball);
+void func_80106B58_boulder_ball(omObjData *obj) {
+    MgWorkB4 *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80106C8C_boulder_ball);
+    D_800EB73C_minigame = 15.0f;
+    obj->model[0] = func_8000B0A0_main(0x250000, 0x6B9);
+    obj->model[1] = func_8000B0A0_main(0x250003, 0xAB9);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    work = HuMemAllocTag(0xB4, 0x7918);
+    obj->data = work;
+    memset(work, 0, 0xB4);
+    obj->func = func_80106410_boulder_ball;
+    work->unk03 = 1;
+    func_800E147C_minigame(obj);
+    func_800E1370_minigame(obj, 1, 0);
+    func_800E1304_minigame(obj, 0.2f);
+    func_800E1310_minigame(obj, D_800EB73C_minigame);
+    func_800E131C_minigame(obj, 22.5f);
+    func_800E1468_minigame(obj);
+    work->unk04 = 0;
+    omSetStatBit(obj, 0xA0);
+}
+
+void func_80106C8C_boulder_ball(omObjData *obj) {
+    MgWorkB4 *work;
+
+    D_800EB73C_minigame = 15.0f;
+    obj->model[0] = func_8000B0A0_main(0x250001, 0x29D);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    work = HuMemAllocTag(0xB4, 0x7918);
+    obj->data = work;
+    memset(work, 0, 0xB4);
+    obj->func = NULL;
+    work->unk03 = 1;
+    func_800E147C_minigame(obj);
+    func_800E1370_minigame(obj, 1, 0);
+    func_800E1304_minigame(obj, 0.2f);
+    func_800E1310_minigame(obj, D_800EB73C_minigame);
+    func_800E131C_minigame(obj, 22.5f);
+    func_800E1468_minigame(obj);
+    work->unk04 = 1;
+    omSetStatBit(obj, 0xA0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80106DAC_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_8010707C_boulder_ball);
+s32 func_8010707C_boulder_ball(omObjData *obj) {
+    BbHitWork *work = obj->data;
+    f32 x;
+    f32 y;
+    f32 z;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107194_boulder_ball);
+    if ((u8)func_800E6E8C_minigame(obj) == 2) {
+        if (work->hitTimer != 0) {
+            D_800EC288_minigame++;
+        } else {
+            x = obj->trans.x;
+            y = obj->trans.y;
+            z = obj->trans.z;
+            func_8004AC98_main(GwPlayer[work->player].chr + 0x287, work->player);
+            func_8004AC98_main(0x320, work->player);
+            func_800E561C_minigame(obj, 1);
+            func_800E5690_minigame(obj, 0);
+            func_800E4C88_minigame(obj, 7, x, y, z, 0, 0);
+            work->hitTimer = 105;
+            omVibrate(work->player, 20, 0, 20);
+        }
+    }
+    return 1;
+}
+
+s32 func_80107194_boulder_ball(omObjData *obj) {
+    BbInput *work = obj->data;
+
+    if (GwPlayer[work->player].stat & 1) {
+        D_800D5558_main[work->pad] = D_80109892_boulder_ball;
+        D_800CDA7C_main[work->pad] = D_8010988E_boulder_ball;
+        D_800CBB6E_main[work->pad] = D_80109897_boulder_ball;
+        D_800D20A1_main[work->pad] = D_8010989B_boulder_ball;
+    }
+    if ((u8)func_800E6E8C_minigame(work) == 2 && obj->trans.z <= -600.0f) {
+        func_800E6F0C_minigame(3);
+        D_8010975C_boulder_ball = 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107298_boulder_ball);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107924_boulder_ball);
+void func_80107924_boulder_ball(omObjData *obj) {
+    if (GwPlayer[D_801097C4_boulder_ball].group == 0) {
+        D_801097C4_boulder_ball++;
+    }
+    func_80106DAC_boulder_ball(obj, D_800A178C_main[GwPlayer[D_801097C4_boulder_ball].chr][0],
+                               D_800A178C_main[GwPlayer[D_801097C4_boulder_ball].chr][2], D_801097C6_boulder_ball);
+    D_801097A4_boulder_ball[D_801097C4_boulder_ball] = D_80109720_boulder_ball.x - 80.0f;
+    obj->trans.x = D_80109720_boulder_ball.x;
+    obj->trans.y = D_80109720_boulder_ball.y;
+    obj->trans.z = D_80109720_boulder_ball.z;
+    D_801097C4_boulder_ball++;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107A20_boulder_ball);
+void func_80107A20_boulder_ball(omObjData *obj) {
+    if (GwPlayer[D_801097C4_boulder_ball].group == 0) {
+        D_801097C4_boulder_ball++;
+    }
+    func_80106DAC_boulder_ball(obj, D_800A178C_main[GwPlayer[D_801097C4_boulder_ball].chr][0],
+                               D_800A178C_main[GwPlayer[D_801097C4_boulder_ball].chr][2], D_801097C6_boulder_ball);
+    D_801097A4_boulder_ball[D_801097C4_boulder_ball] = D_8010972C_boulder_ball.x;
+    obj->trans.x = D_8010972C_boulder_ball.x;
+    obj->trans.y = D_8010972C_boulder_ball.y;
+    obj->trans.z = D_8010972C_boulder_ball.z;
+    D_801097C4_boulder_ball++;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107B0C_boulder_ball);
+void func_80107B0C_boulder_ball(omObjData *obj) {
+    if (GwPlayer[D_801097C4_boulder_ball].group == 0) {
+        D_801097C4_boulder_ball++;
+    }
+    func_80106DAC_boulder_ball(obj, D_800A178C_main[GwPlayer[D_801097C4_boulder_ball].chr][0],
+                               D_800A178C_main[GwPlayer[D_801097C4_boulder_ball].chr][2], D_801097C6_boulder_ball);
+    D_801097A4_boulder_ball[D_801097C4_boulder_ball] = D_80109738_boulder_ball.x + 80.0f;
+    obj->trans.x = D_80109738_boulder_ball.x;
+    obj->trans.y = D_80109738_boulder_ball.y;
+    obj->trans.z = D_80109738_boulder_ball.z;
+    D_801097C4_boulder_ball++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107C08_boulder_ball);
 
@@ -61,7 +237,40 @@ s32 func_80108CF4_boulder_ball(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80108CFC_boulder_ball);
+void func_80108CFC_boulder_ball(omObjData *obj) {
+    s32 slot = ((BbRankView *)obj->data)->slot;
+    s32 i;
+    f32 max;
+    s32 num;
+    f32 val;
+
+    if (D_80109700_boulder_ball[slot] >= 4) {
+        return;
+    }
+    if (D_80109700_boulder_ball[slot] > 0) {
+        num = func_800E6E9C_minigame();
+        switch (num) {
+            case 1:
+            case 6:
+                max = 0.0f;
+                for (i = 0; i < 4; i++) {
+                    val = HmfModelData[obj->model[i + 2]].unk40;
+                    if (val == 0.0f) {
+                        slot = i;
+                        break;
+                    }
+                    if (max < val) {
+                        max = val;
+                        slot = i;
+                    }
+                }
+                Hu3DModelPosSet(obj->model[slot + 2], obj->trans.x, num * 10.0f + obj->trans.y, obj->trans.z);
+                func_8001C6A8_main(obj->model[slot + 2], 0.0f);
+                func_8001C258_main(obj->model[slot + 2], 4, 0);
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80108E5C_boulder_ball);
 

@@ -158,6 +158,29 @@ extern void *D_8010C878_etch_n_catch;
 extern void *D_8010C87C_etch_n_catch[];
 extern EtchPad *D_8010C868_etch_n_catch[];
 
+typedef struct EtchWorkB4 {
+    u8 unk00[3];
+    u8 unk03;
+    u8 unk04;
+    u8 unk05[3];
+    f32 unk08;
+    u8 unk0C[0xA8];
+} EtchWorkB4;
+void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
+void func_800E1468_minigame(omObjData *);
+
+typedef struct EtchPenWork {
+    /* 0x00 */ u8 side;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ u8 unk02;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+} EtchPenWork; // sizeof 0xC
+extern f32 D_8010C6B0_etch_n_catch;
+extern f32 D_8010C6B8_etch_n_catch;
+extern u8 D_8010C840_etch_n_catch;
+void func_8010B3B4_etch_n_catch(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801059A0_etch_n_catch);
 
 void func_80105CD0_etch_n_catch(MinigameSetupInfo *info) {
@@ -182,7 +205,26 @@ void func_80105CD0_etch_n_catch(MinigameSetupInfo *info) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80105D5C_etch_n_catch);
+void func_80105D5C_etch_n_catch(void) {
+    s32 cam;
+    HuCamera *camera;
+
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(cam, 27.211f, 80.0f, 8000.0f);
+    camera = &gCameraList[cam];
+    camera->pos.x = -1.965f;
+    camera->pos.y = 1392.72f;
+    camera->pos.z = 1374.455f;
+    camera->at.x = -1.965f;
+    camera->at.y = 60.495f;
+    camera->at.z = 20.66f;
+    camera->up.x = 0.0f;
+    camera->up.y = 0.5f;
+    camera->up.z = -0.8660254f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80105ED4_etch_n_catch);
 
@@ -518,7 +560,18 @@ void func_80106A64_etch_n_catch(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80107D38_etch_n_catch);
+s32 func_80107D38_etch_n_catch(f32 x, f32 z, u8 *work) {
+    if (work[1] == 3) {
+        if (((x < -80.0f) & (x > -450.0f)) && ((z < 300.0f) & (z > -400.0f))) {
+            return 0;
+        }
+        return 1;
+    }
+    if (((x > 80.0f) & (x < 450.0f)) && ((z < 300.0f) & (z > -400.0f))) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80107EA4_etch_n_catch);
 
@@ -585,7 +638,11 @@ s32 func_801090E0_etch_n_catch(s16 arg0, s16 arg1) {
     return (D_8010C846_etch_n_catch * arg1) + D_8010C84C_etch_n_catch + arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80109114_etch_n_catch);
+u8 func_80109114_etch_n_catch(s16 arg0, s16 arg1) {
+    u8 *new_var;
+    new_var = (u8 *)((D_8010C846_etch_n_catch * arg1) + D_8010C84C_etch_n_catch);
+    return new_var[arg0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010914C_etch_n_catch);
 
@@ -837,7 +894,37 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010AFB
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010B154_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010B24C_etch_n_catch);
+void func_8010B24C_etch_n_catch(omObjData *obj) {
+    EtchPenWork *work;
+
+    obj->data = HuMemAllocTag(sizeof(EtchPenWork), 0x7918);
+    memset(obj->data, 0, sizeof(EtchPenWork));
+    work = obj->data;
+    work->unk01 = 0;
+    work->side = D_8010C840_etch_n_catch;
+    work->unk04 = 0;
+    work->unk08 = 0;
+    work->unk02 = 0;
+    obj->work[0] = 0;
+    switch (work->side) {
+        case 0:
+            obj->trans.x = D_8010C6B0_etch_n_catch;
+            break;
+        case 1:
+            obj->trans.x = -D_8010C6B0_etch_n_catch;
+            break;
+    }
+    obj->trans.y = 800.0f;
+    obj->trans.z = D_8010C6B8_etch_n_catch;
+    obj->model[0] = func_8000B108_main(0x330002, 0x8B9);
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->model[1] = func_8000B108_main(0x330008, 0x89D);
+    obj->model[2] = func_8000B108_main(9, 0x8B9);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, 0.0f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[2], 0.0f, 0.0f, 0.0f);
+    obj->func = func_8010B3B4_etch_n_catch;
+    D_8010C840_etch_n_catch++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010B3B4_etch_n_catch);
 
@@ -861,9 +948,33 @@ void func_8010C2F4_etch_n_catch(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010C390_etch_n_catch);
+void func_8010C390_etch_n_catch(omObjData *obj) {
+    EtchWorkB4 *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010C444_etch_n_catch);
+    obj->model[0] = -1;
+    obj->func = NULL;
+    obj->data = work = HuMemAllocTag(0xB4, 0x7918);
+    memset(work, 0, 0xB4);
+    work->unk03 = 1;
+    work->unk04 = 0;
+    work->unk08 = 0.5f;
+    func_800E139C_minigame(obj, 0, -450.0f, -400.0f, -80.0f, 300.0f);
+    func_800E1468_minigame(obj);
+}
+
+void func_8010C444_etch_n_catch(omObjData *obj) {
+    EtchWorkB4 *work;
+
+    obj->model[0] = -1;
+    obj->func = NULL;
+    obj->data = work = HuMemAllocTag(0xB4, 0x7918);
+    memset(work, 0, 0xB4);
+    work->unk03 = 1;
+    work->unk04 = 1;
+    work->unk08 = 0.5f;
+    func_800E139C_minigame(obj, 0, 80.0f, -400.0f, 450.0f, 300.0f);
+    func_800E1468_minigame(obj);
+}
 
 f32 func_8010C4F8_etch_n_catch(f32 angle) {
     while (angle >= 360.0f) {

@@ -6,6 +6,8 @@ extern s16 D_80105712_name_81;
 
 void func_800EB094_name_81(s16 arg0, s32 arg1, s32 arg2);
 
+extern s16 D_8010555C_name_81;
+
 void func_800EAB20_name_81(s16 arg0) {
     if (D_801011D2_name_81 != 0) {
         func_800EF3B4_name_81(arg0);

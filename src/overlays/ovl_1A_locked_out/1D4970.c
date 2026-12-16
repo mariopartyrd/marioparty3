@@ -99,6 +99,35 @@ extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
 void func_801071D8_locked_out(omObjData *);
 
+void func_8007DFE0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
+void func_8007DE20_main(f32 a[4][4], f32 b[4][4], f32 r[4][4]);
+
+extern f32 D_8010A6B8_locked_out;
+
+void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+
+typedef struct LockedOutWorkB4 {
+    u8 unk00[3];
+    u8 unk03;
+    u8 unk04;
+    u8 unk05[0xAF];
+} LockedOutWorkB4;
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E139C_minigame(omObjData *, s32, f32, f32, f32, f32);
+
+void func_800E1490_minigame(s32);
+void func_80106134_locked_out(omObjData *);
+u32 func_80109D70_locked_out(void);
+void func_80106424_locked_out(omObjData *);
+extern s16 D_8010A674_locked_out;
+extern s16 D_8010A67A_locked_out;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_801059A0_locked_out);
 
 void func_80105B38_locked_out(omObjData *obj) {
@@ -127,15 +156,62 @@ void func_80105C34_locked_out(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80105CB4_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80105EA4_locked_out);
+void func_80105EA4_locked_out(Vec *pos, Vec2f *out) {
+    f32 mf[4][4];
+    f32 z;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80105F74_locked_out);
+    func_8007DFE0_main(mf, pos->x, pos->y, pos->z);
+    func_8007DE20_main(mf, D_8010A680_locked_out, mf);
+    z = fabs(mf[3][2] * D_8010A700_locked_out);
+    if (z != 0.0) {
+        out->x = mf[3][0] * 160.0f / z / 1.3333334f;
+        out->y = -mf[3][1] * 120.0f / z;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106040_locked_out);
+void func_80105F74_locked_out(f32 x, f32 y, f32 dist, Vec *out) {
+    f32 mf[4][4];
+    f32 z = dist + D_8010A6B8_locked_out;
+    f32 t = fabs(z * D_8010A700_locked_out);
+    f32 px = 2.0f * x * t * 1.3333334f;
+    f32 sx = px / 320.0f;
+    f32 py = -((2.0f * y * t) / 240.0f);
+
+    func_8007DFE0_main(mf, sx, py, z);
+    func_8007DE20_main(mf, D_8010A6C0_locked_out, mf);
+    out->x = mf[3][0];
+    out->y = mf[3][1];
+    out->z = mf[3][2];
+}
+
+void func_80106040_locked_out(void) {
+    omObjData *obj;
+
+    D_800EBE28_minigame = 0;
+    func_800E1490_minigame(0);
+    D_8010A67A_locked_out = (f32)(s32)func_80109D70_locked_out() * 1.52587890625e-05 * 3.0;
+    obj = omAddObj(5, 8, 0, -1, func_80106134_locked_out);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    obj = omAddObj(5, 1, 0, -1, func_80106424_locked_out);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    D_8010A674_locked_out = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106134_locked_out);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80106424_locked_out);
+void func_80106424_locked_out(omObjData *obj) {
+    LockedOutWorkB4 *work;
+
+    obj->data = work = HuMemAllocTag(0xB4, 0x7918);
+    memset(work, 0, 0xB4);
+    work->unk03 = 1;
+    work->unk04 = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.5f);
+    func_800E1310_minigame(obj, 10.0f);
+    func_800E139C_minigame(obj, 0, -600.0f, -615.0f, 600.0f, 665.0f);
+    obj->func = NULL;
+}
 
 #define LO_PLAYER(i) ((LockedOutPlayer *)((func_800E1BA8_minigame_ObjData *)D_800EC598_minigame[i]->data)->unk158)
 
@@ -760,7 +836,23 @@ f32 func_80109E34_locked_out(Vec *a, Vec *b) {
     return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", func_80109E88_locked_out);
+void func_80109E88_locked_out(s16 model, char *name, s16 part, Vec *out) {
+    f32 xform[4][4];
+    f32 world[4][4];
+    f32 local[4][4];
+    HmfModel *m;
+    f32(*lp)[4];
+
+    func_80016B00_main(model, part, name, lp = local);
+    m = &HmfModelData[model];
+    func_80088800_main(xform, m->pos.x, m->pos.y, m->pos.z);
+    func_80017D24_main(xform, m->rot.x, m->rot.y, m->rot.z);
+    func_80017CD0_main(xform, m->scale.x, m->scale.y, m->scale.z);
+    func_80018044_main(lp, xform, world);
+    out->x = world[0][0] + world[1][0] + world[2][0] + world[3][0];
+    out->y = world[0][1] + world[1][1] + world[2][1] + world[3][1];
+    out->z = world[0][2] + world[1][2] + world[2][2] + world[3][2];
+}
 
 s16 func_80109FAC_locked_out(s32 arg0) {
     s16 temp_s0;

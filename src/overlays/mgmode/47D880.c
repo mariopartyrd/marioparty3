@@ -14,12 +14,25 @@ void func_8000BE5C_main(u16, f32, f32);
 void func_8000BBFC_main(u16, s16);
 
 typedef struct MgmodeModelPose {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ s32 file;
+    /* 0x04 */ s32 attr;
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 motionAttr;
     /* 0x0C */ Vec pos;
     /* 0x18 */ Vec rot;
 } MgmodeModelPose; // sizeof 0x24
 
 void func_8000C184_main(u16);
+
+typedef struct MgmodeSprDef {
+    /* 0x00 */ s32 file;
+    /* 0x04 */ u16 attr;
+    /* 0x06 */ s16 x;
+    /* 0x08 */ s16 y;
+} MgmodeSprDef; // sizeof 0xC
+
+extern s16 D_8011B8A8_mgmode[];
+extern s16 D_8011B780_mgmode[];
 
 void func_80116610_mgmode(MgmodeModelPose *poses, s16 index, s16 model) {
     MgmodeModelPose *pose = &poses[index];
@@ -28,9 +41,45 @@ void func_80116610_mgmode(MgmodeModelPose *poses, s16 index, s16 model) {
     Hu3DModelRotSet(model, pose->rot.x, pose->rot.y, pose->rot.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_8011667C_mgmode);
+void func_8011667C_mgmode(MgmodeModelPose *poses) {
+    MgmodeModelPose *pose = poses;
+    s16 motion;
+    s16 model;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47D880", func_80116794_mgmode);
+    for (i = 0; pose->file != -1; i++, pose++) {
+        model = D_8011B8A8_mgmode[i] = func_8000B108_main(pose->file, pose->attr | 0x288);
+        func_8001C8A8_main(model, 1);
+        func_80116610_mgmode(poses, i, model);
+        motion = D_8011B780_mgmode[i] = HmfModelData[model].unk02;
+        if (motion != -1) {
+            func_8001C814_main(model, -1, pose->motionAttr);
+        }
+    }
+}
+
+MgmodeSprEntry *func_80116794_mgmode(MgmodeSprDef *defs) {
+    MgmodeSprEntry *entries;
+    s16 count;
+    s16 i;
+    u16 slot;
+
+    for (count = 0; count < 64; count++) {
+        if (defs[count].file == -1) {
+            break;
+        }
+    }
+    entries = HuMemAllocTag((count + 1) * sizeof(MgmodeSprEntry), 31000);
+    for (i = 0; i < count; i++, defs++) {
+        entries[i].unk_00 = func_8000B838_main(defs->file);
+        entries[i].unk_02 = slot = InitEspriteSlot(entries[i].unk_00, 0, 1);
+        func_8000BBD4_main(slot, defs->x, defs->y);
+        func_8000BC88_main(slot, 0xFFFF);
+        func_8000BC48_main(slot, defs->attr);
+    }
+    entries[i].unk_00 = -1;
+    return entries;
+}
 
 void func_801168E0_mgmode(MgmodeSprEntry *entries) {
     MgmodeSprEntry *entry = entries;

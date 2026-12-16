@@ -48,6 +48,18 @@ typedef struct AllFiredUpPlayerData {
 extern s16 D_801099C0_all_fired_up[];
 extern omObjData *D_800EC598_minigame[];
 
+extern s8 D_80109C54_all_fired_up;
+
+typedef struct AllFiredUpFacing {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ f32 rotY;
+} AllFiredUpFacing;
+typedef struct AllFiredUpPlayerView {
+    /* 0x000 */ char unk00[0x158];
+    /* 0x158 */ AllFiredUpFacing *facing;
+} AllFiredUpPlayerView;
+extern s8 D_80109C59_all_fired_up;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801059A0_all_fired_up);
 
 void func_80105C54_all_fired_up(MinigameSetupInfo *info) {
@@ -101,7 +113,38 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_8010634
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106584_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801067CC_all_fired_up);
+typedef struct AllFiredUpFlame {
+    /* 0x00 */ s8 count;
+    /* 0x04 */ f32 speed;
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ char unk0C[0x2C];
+    /* 0x38 */ u8 landed;
+} AllFiredUpFlame;
+
+void func_801067CC_all_fired_up(omObjData *obj) {
+    AllFiredUpFlame *work = obj->data;
+
+    if (work->count < 15) {
+        if (func_800E6E9C_minigame() >= 16) {
+            obj->trans.y -= work->speed + 15.0f;
+            work->speed += 3.0f;
+            if (obj->trans.y < 0.0f) {
+                obj->trans.y = 0.0f;
+                if (work->landed == 0) {
+                    if (!(work->count & 1)) {
+                        HuAudFXPlay(0x441);
+                    }
+                    work->landed = 1;
+                }
+            }
+            work->scale += 0.05f;
+            if (work->scale > 1.0f) {
+                work->scale = 1.0f;
+            }
+        }
+        Hu3DModelScaleSet(obj->model[1], work->scale, work->scale, work->scale);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801068F8_all_fired_up);
 
@@ -125,7 +168,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106F0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106FAC_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80107440_all_fired_up);
+typedef struct AllFiredUpDrift {
+    /* 0x00 */ s8 count;
+    /* 0x01 */ char unk01[0x7];
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ char unk0C[0x20];
+    /* 0x2C */ Vec target;
+} AllFiredUpDrift;
+
+void func_80107440_all_fired_up(omObjData *obj) {
+    AllFiredUpDrift *work = obj->data;
+
+    if (D_801099C9_all_fired_up >= work->count) {
+        switch (D_80109C54_all_fired_up) {
+            case 0:
+            case 1:
+                obj->trans.x += (work->target.x - 0.0f) / 30.0f;
+                obj->trans.z += (work->target.z - 0.0f) / 30.0f;
+                break;
+            case 2:
+                obj->trans.x += (work->target.x - 0.0f) / 30.0f;
+                obj->trans.y += (work->target.y - 0.0f) / 30.0f;
+                obj->trans.z += (work->target.z - 0.0f) / 30.0f;
+                Hu3DModelScaleSet(obj->model[1], work->scale, work->scale, work->scale);
+                break;
+        }
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80107578_all_fired_up);
 
@@ -415,6 +485,28 @@ void func_80108AA0_all_fired_up(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80109660_all_fired_up);
+void func_80109660_all_fired_up(omObjData *obj, f32 dist, s8 near) {
+    AllFiredUpFacing *facing = ((AllFiredUpPlayerView *)obj->data)->facing;
+
+    if (D_80109C59_all_fired_up != 0) {
+        if (near == 0) {
+            if (dist > 600.0f) {
+                facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) - 60.0f;
+            } else {
+                facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) - 90.0f;
+            }
+        } else {
+            facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) + 90.0f;
+        }
+    } else {
+        if (near != 0) {
+            facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) - 90.0f;
+        } else if (dist > 600.0f) {
+            facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) + 60.0f;
+        } else {
+            facing->rotY = atan2df(-obj->trans.x, -obj->trans.z) + 90.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801097B0_all_fired_up);

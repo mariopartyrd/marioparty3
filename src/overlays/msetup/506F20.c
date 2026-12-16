@@ -1,14 +1,4 @@
 #include "common.h"
-typedef struct MotionLinkWork {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ char unk_08[2];
-    /* 0x0A */ u8 unk_0A;
-    /* 0x0B */ char unk_0B;
-} MotionLinkWork; // sizeof 0xC
-extern MotionLinkWork *D_800D1714_main;
 
 typedef s16 Array2D[2][18];
 
@@ -132,6 +122,62 @@ extern TextWindow *D_800CC69C_main;
 
 extern s8 D_800CBB6E_main[];
 
+typedef struct MotionLinkWork {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ char unk_08[2];
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ char unk_0B;
+} MotionLinkWork;
+extern MotionLinkWork *D_800D1714_main;
+extern s16 D_8010EB76_boardresult;
+extern HmfModel *HmfModelData;
+void func_80033910_main(HmfData *);
+void func_80033970_main(HmfData *);
+
+typedef struct MsetupCam {
+    char pad0[0x10];
+    f32 unk10;
+    char pad14[8];
+    f32 unk1C;
+    f32 unk20;
+    f32 unk24;
+} MsetupCam;
+s16 func_8000CBA0_main(s32, s32);
+void func_8010E09C_msetup(omObjData *);
+extern omObjData *D_80119AF0_msetup;
+
+f32 func_80054B1C_main(s16, s16, s16, s32, f32, f32);
+extern s16 D_800D418E_main;
+
+void func_80088800_main(f32 (*)[4], f32, f32, f32);
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+
+typedef struct MsetupYesNo {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s16 cursor;
+    /* 0x0E */ s16 state;
+    /* 0x10 */ s16 anim;
+} MsetupYesNo;
+extern s32 D_80119E18_msetup[];
+
+typedef struct MSetupMenuEntry {
+    /* 0x00 */ char pad0[3];
+    /* 0x03 */ s8 unk3;
+    /* 0x04 */ char pad4[5];
+    /* 0x09 */ u8 unk9;
+    /* 0x0A */ char padA[6];
+} MSetupMenuEntry; // sizeof 0x10
+
+typedef struct MSetupMenuView {
+    /* 0x00 */ char pad0[0x84];
+    /* 0x84 */ MSetupMenuEntry *entries;
+} MSetupMenuView;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010ACC0_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010AF40_msetup);
@@ -140,15 +186,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B1F4_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010B388_msetup);
 
-void func_8010B4B8_msetup(s16 model, s16 *index, s16 motion) {
+void func_8010B4B8_msetup(s16 model, s16 *idx, s16 motion) {
     MotionLinkWork *work;
 
-    if (*index >= 0) {
+    if (*idx >= 0) {
         if (motion == -1) {
             func_80033910_main(HmfModelData[model].hmf);
         } else {
             func_80033970_main(HmfModelData[model].hmf);
-            work = &D_800D1714_main[*index];
+            work = &D_800D1714_main[*idx];
             work->unk_00 = motion;
             work->unk_04 = 0;
             work->unk_0A = 0;
@@ -210,7 +256,9 @@ void func_8010BA10_msetup(s32 arg0, s32 arg1) {
     func_8005B63C_main(D_8011A890_msetup, arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BA3C_msetup);
+s16 func_8010BA3C_msetup(void) {
+    return D_800CC69C_main[D_8011A890_msetup].unkA8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010BA6C_msetup);
 
@@ -278,9 +326,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010CD14_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010CE8C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D060_msetup);
+void func_8010D060_msetup(MSetupMenuView *menu, s16 i) {
+    if (menu->entries[i].unk3 != -1) {
+        menu->entries[i].unk9 |= 0x80;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D094_msetup);
+void func_8010D094_msetup(MSetupMenuView *menu, s16 i) {
+    if (menu->entries[i].unk3 != -1) {
+        menu->entries[i].unk9 &= 0x7F;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D0C8_msetup);
 
@@ -306,7 +362,16 @@ s16 func_8010D5EC_msetup(s16 pad) {
     return buttons;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D684_msetup);
+s32 func_8010D684_msetup(s16 pad, s16 *prev) {
+    u16 old = *prev;
+    u16 cur = func_8010D5EC_msetup(pad);
+    s16 ret;
+
+    ret = old & cur;
+    ret ^= cur;
+    *prev = cur;
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010D6D0_msetup);
 
@@ -355,7 +420,37 @@ void func_8010E044_msetup(omObjData *obj, s16 index, s16 value, f32 x, f32 y, f3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010E09C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010E21C_msetup);
+omObjData *func_8010E21C_msetup(void) {
+    MsetupCam *cam;
+    omObjData *obj;
+    void *work;
+    s16 model;
+
+    obj = omAddObj(0x17D0, 1, 0, -1, func_8010E09C_msetup);
+    D_80119AF0_msetup = obj;
+    if (obj == NULL) {
+        return NULL;
+    }
+    {
+        omSetStatBit(obj, 0x100);
+        work = HuMemAllocTag(0x3C, 0x7918);
+        memset(work, 0, 0x3C);
+        obj->data = work;
+        model = func_8000CBA0_main(0x110012, 0x289);
+        obj->model[0] = model;
+        cam = (MsetupCam *)HmfModelData[model].unkBC;
+        cam->unk1C = cam->unk20 = cam->unk24 = 0.0f;
+        cam->unk10 = 100.0f;
+        obj->trans.z = 0.0f;
+        obj->trans.y = 0.0f;
+        obj->trans.x = 0.0f;
+        obj->work[0] = 0;
+        obj->work[1] = 0;
+        obj->work[2] = 0xFF;
+        obj->work[3] = 0;
+    }
+    return obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010E32C_msetup);
 
@@ -377,7 +472,16 @@ void func_8010F2BC_msetup(void) {
     omAddPrcObj(func_8010EB94_msetup, 0x3F00, 0x600, 0)->user_data = D_8011A8B0_msetup;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010F2F4_msetup);
+s16 func_8010F2F4_msetup(Process *process, short value) {
+    s16 *data = process->user_data;
+    if (((s16)value) != 0) {
+        *data = value;
+        if (((!process) && (!process)) && (!process)) {
+        }
+        return value;
+    }
+    return *data;
+}
 
 void func_8010F320_msetup(Process *process, s32 slot, s16 arg2, s16 arg3) {
     MsetupSlotWork *work = process->user_data;
@@ -386,7 +490,20 @@ void func_8010F320_msetup(Process *process, s32 slot, s16 arg2, s16 arg3) {
     work->unk14[(s16)slot] = arg3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010F33C_msetup);
+void func_8010F33C_msetup(s16 model, Vec *out, f32 (*mtx)[4]) {
+    f32 xform[4][4];
+    f32 world[4][4];
+    HmfModel *m;
+
+    m = &HmfModelData[model];
+    func_80088800_main(xform, m->pos.x, m->pos.y, m->pos.z);
+    func_80017D24_main(xform, m->rot.x, m->rot.y, m->rot.z);
+    func_80017CD0_main(xform, m->scale.x, m->scale.y, m->scale.z);
+    func_80018044_main(mtx, xform, world);
+    out->x = world[0][0] + world[1][0] + world[2][0] + world[3][0];
+    out->y = world[0][1] + world[1][1] + world[2][1] + world[3][1];
+    out->z = world[0][2] + world[1][2] + world[2][2] + world[3][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_8010F43C_msetup);
 
@@ -448,7 +565,47 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/506F20", D_8011A7AC_msetup);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80112804_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80112E08_msetup);
+s16 func_80112E08_msetup(s16 cursor, s16 *padState, MsetupYesNo *menu) {
+    s16 prev;
+    s32 btn;
+
+    func_8010B82C_msetup(0x1514);
+    prev = -1;
+    func_8010B858_msetup();
+    menu->cursor = cursor;
+    HuPrcVSleep();
+    menu->anim = 4;
+    menu->state = 1;
+    func_8010D684_msetup(D_8011A948_msetup, padState);
+    while (1) {
+        if (prev != cursor) {
+            prev = cursor;
+            func_8010B82C_msetup(D_80119E18_msetup[cursor]);
+        }
+        btn = func_8010D684_msetup(D_8011A948_msetup, padState);
+        if (btn & (U_JPAD | R_JPAD)) {
+            cursor = 0;
+        } else if (btn & (D_JPAD | L_JPAD)) {
+            cursor = 1;
+        }
+        if (cursor != menu->cursor) {
+            HuAudFXPlay(1);
+            menu->cursor = cursor;
+        }
+        if (btn & B_BUTTON) {
+            HuAudFXPlay(4);
+            cursor = -1;
+            break;
+        }
+        if (btn & A_BUTTON) {
+            HuAudFXPlay(2);
+            break;
+        }
+        HuPrcVSleep();
+    }
+    menu->state = 2;
+    return cursor;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80112F5C_msetup);
 
@@ -707,7 +864,16 @@ s32 func_80117818_msetup(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80117820_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80117910_msetup);
+void func_80117910_msetup(s16 group, s16 member, s16 camIndex, s32 arg3, f32 x, f32 y, f32 scale) {
+    HuSprite *sprite = HuSprGrpData[group]->members[member];
+    HuCamera *camera = &gCameraList[camIndex];
+    f32 depth = func_80054B1C_main(group, member, camIndex, arg3, x, y);
+
+    if (depth != 0.0) {
+        sprite->unk_60 = camera->viewports[D_800D418E_main].vp.vscale[0] * scale / 4.0 / depth / 1.3333334f;
+        sprite->unk_64 = camera->viewports[D_800D418E_main].vp.vscale[1] * scale / 4.0 / depth;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/506F20", func_80117A3C_msetup);
 

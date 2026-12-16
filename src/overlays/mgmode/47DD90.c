@@ -45,6 +45,29 @@ extern MgmodePair *D_8011B670_mgmode;
 extern u16 D_8011B664_mgmode;
 extern u16 D_8011B666_mgmode;
 
+typedef struct FallParticle {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ Vec rot;
+} FallParticle; // sizeof 0x30
+typedef struct FallParticleOwner {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 init;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ FallParticle *list;
+} FallParticleOwner;
+
+void func_801189C4_mgmode(s16);
+extern s16 D_8011B678_mgmode[][4];
+extern s16 D_8011B698_mgmode[];
+
+extern u16 D_8011B66C_mgmode;
+void func_8000BBFC_main(u16, s16);
+
 s16 func_80116B20_mgmode(void) {
     s16 sprGrp;
     s16 i;
@@ -250,7 +273,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801178E0_mgmode);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80117DD0_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801180A4_mgmode);
+void func_801180A4_mgmode(void) {
+    s16 shown = 0;
+    s16 i;
+
+    while (TRUE) {
+        HuPrcVSleep();
+        if (shown == D_8011B66E_mgmode) {
+            continue;
+        }
+        if (D_8011B66E_mgmode != 0) {
+            func_8000BB54_main(D_8011B66C_mgmode);
+            for (i = 0; i < 5; i++) {
+                func_8000BBFC_main(D_8011B66C_mgmode, i * 63.75f);
+                HuPrcVSleep();
+            }
+        } else {
+            for (i = 0; i < 5; i++) {
+                func_8000BBFC_main(D_8011B66C_mgmode, 255.0f - i * 63.75f);
+                HuPrcVSleep();
+            }
+            func_8000BB94_main(D_8011B66C_mgmode);
+        }
+        shown = D_8011B66E_mgmode;
+    }
+}
 
 void func_801181F4_mgmode(s16 index) {
     D_8011B664_mgmode = D_8011B670_mgmode[index].unk00;
@@ -285,7 +332,11 @@ void func_801182C0_mgmode(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801182DC_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118624_mgmode);
+void func_80118624_mgmode(s16 dst, s16 src) {
+    HmfModelData[dst].pos.x = HmfModelData[src].pos.x;
+    HmfModelData[dst].pos.y = HmfModelData[src].pos.y;
+    HmfModelData[dst].pos.z = HmfModelData[src].pos.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118678_mgmode);
 
@@ -297,11 +348,52 @@ void func_801188A4_mgmode(s16 arg0) {
     D_8011A3F8_mgmode[arg0] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801188BC_mgmode);
+void func_801188BC_mgmode(omObjData *obj) {
+    s16 idx = ((s16 *)obj->work)[1];
+    s16 i;
+
+    if (D_8011A3F8_mgmode[idx] != 0) {
+        for (i = 0; i < 4; i++) {
+            func_8001C258_main(D_8011B678_mgmode[idx][i], 4, 0);
+            if (!((D_8011B698_mgmode[idx] + i) & 3)) {
+                func_801189C4_mgmode(D_8011B678_mgmode[idx][i]);
+            }
+        }
+        D_8011B698_mgmode[idx]++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_801189C4_mgmode);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/47DD90", func_80118B8C_mgmode);
+void func_80118B8C_mgmode(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    FallParticleOwner *owner = (FallParticleOwner *)HmfModelData[model].unkBC;
+    u16 count = hmf->unk1A;
+    FallParticle *p;
+    s16 i;
+
+    if (owner->init == 0) {
+        owner->flags &= ~4;
+        p = owner->list;
+        for (i = 0; i < (s16)count; i++, p++) {
+            p->pos.x = p->pos.y = p->pos.z = 0.0f;
+            p->rot.x = p->rot.y = p->rot.z = 0.0f;
+            p->life = 0.0f;
+            p->scale = 1.0f;
+        }
+        owner->init++;
+    }
+    p = owner->list;
+    for (i = 0; i < (s16)count; i++, p++) {
+        if (p->pos.y > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y = (p->vel.y - 8.0f) + p->pos.y;
+            p->pos.z += p->vel.z;
+        } else {
+            p->life = 0.0f;
+        }
+    }
+}
 
 void func_80118CD8_mgmode(void) {
     _ClearFlag(0x1C);

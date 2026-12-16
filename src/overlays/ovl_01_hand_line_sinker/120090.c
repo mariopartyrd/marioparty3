@@ -21,13 +21,51 @@ extern u8 D_800D1FF0_main;
 void func_80019C00_main(void *);
 void func_8001ACDC_main(s16);
 
+typedef struct HandLineCamPose {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+} HandLineCamPose;
+typedef struct HandLineCamWork {
+    /* 0x00 */ HandLineCamPose *pose;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ f32 unk0C;
+} HandLineCamWork; // sizeof 0x10
+void func_8010B750_hand_line_sinker(omObjData *);
+
 void func_8010B5B0_hand_line_sinker(void) {
     func_8000B5F0_main(1);
     func_8000B638_main();
     gCameraList->fov[0] = 40.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/120090", func_8010B5EC_hand_line_sinker);
+void func_8010B5EC_hand_line_sinker(HandLineCamPose *pose, s32 arg1, s16 arg2) {
+    HandLineCamWork *work;
+
+    Center = pose->center;
+    CRot = pose->rot;
+    CZoom = pose->zoom;
+    D_8010C190_hand_line_sinker = omAddObj(40, 0, 0, -1, func_8010B750_hand_line_sinker);
+    D_8010C190_hand_line_sinker->data = work = HuMemAllocTag(sizeof(HandLineCamWork), 31000);
+    work->pose = pose;
+    work->unk04 = arg1;
+    work->unk0A = arg2;
+    work->unk08 = arg2;
+    work->unk0C = 0.0f;
+    Center = pose->center;
+    CRot = pose->rot;
+    CZoom = pose->zoom;
+    D_8010C190_hand_line_sinker->work[0] = 1;
+    D_8010C190_hand_line_sinker->work[1] = 0;
+    D_8010C190_hand_line_sinker->work[2] = 0;
+    if (arg2 >= 0) {
+        D_8010C190_hand_line_sinker->work[3] = 1;
+    } else {
+        D_8010C190_hand_line_sinker->work[3] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/120090", func_8010B750_hand_line_sinker);
 

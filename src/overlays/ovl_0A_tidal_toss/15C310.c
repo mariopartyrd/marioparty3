@@ -27,7 +27,46 @@ void func_80108638_tidal_toss(omObjData *);
 
 void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801059A0_tidal_toss);
+void func_8007DFE0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
+void func_8007DE20_main(f32 a[4][4], f32 b[4][4], f32 r[4][4]);
+
+extern f32 D_8010B090_tidal_toss;
+
+void func_800E1490_minigame(s32);
+void func_80106104_tidal_toss(omObjData *);
+void func_80106480_tidal_toss(omObjData *);
+void func_80106514_tidal_toss(omObjData *);
+extern s16 D_8010AF40_tidal_toss;
+
+void func_80021BE0_main(void *, s32);
+extern u8 D_800EBEB0_minigame[];
+s32 func_8000B638_main(void);
+void func_800E1804_minigame(void);
+extern D_80111B50_vine_with_me_Struct D_8010AEB0_tidal_toss;
+
+void func_801059A0_tidal_toss(void) {
+    omObjData *obj;
+    u8 cam;
+
+    Hu3DAnimInit(3);
+    func_80021BE0_main(D_800EBEB0_minigame, 64);
+    omInitObjMan(16, 0);
+    func_8004A208_main();
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutView);
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 45.0f, 80.0f, 8000.0f);
+    func_800E1804_minigame();
+    func_80105B04_tidal_toss(obj);
+    func_8010600C_tidal_toss();
+    memset(&D_8010AEB0_tidal_toss, 0, 0x28);
+    D_8010AEB0_tidal_toss.unk01 = 4;
+    func_800E5EA0_minigame(&D_8010AEB0_tidal_toss);
+    func_801085A4_tidal_toss();
+}
 
 void func_80105B04_tidal_toss(omObjData *obj) {
     HuCamera *camera;
@@ -55,11 +94,47 @@ void func_80105C00_tidal_toss(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80105C80_tidal_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80105E70_tidal_toss);
+void func_80105E70_tidal_toss(Vec *pos, Vec2f *out) {
+    f32 mf[4][4];
+    f32 z;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80105F40_tidal_toss);
+    func_8007DFE0_main(mf, pos->x, pos->y, pos->z);
+    func_8007DE20_main(mf, D_8010B058_tidal_toss, mf);
+    z = fabs(mf[3][2] * D_8010B0D8_tidal_toss);
+    if (z != 0.0) {
+        out->x = mf[3][0] * 160.0f / z / 1.3333334f;
+        out->y = -mf[3][1] * 120.0f / z;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010600C_tidal_toss);
+void func_80105F40_tidal_toss(f32 x, f32 y, f32 dist, Vec *out) {
+    f32 mf[4][4];
+    f32 z = dist + D_8010B090_tidal_toss;
+    f32 t = fabs(z * D_8010B0D8_tidal_toss);
+    f32 px = 2.0f * x * t * 1.3333334f;
+    f32 sx = px / 320.0f;
+    f32 py = -((2.0f * y * t) / 240.0f);
+
+    func_8007DFE0_main(mf, sx, py, z);
+    func_8007DE20_main(mf, D_8010B098_tidal_toss, mf);
+    out->x = mf[3][0];
+    out->y = mf[3][1];
+    out->z = mf[3][2];
+}
+
+void func_8010600C_tidal_toss(void) {
+    omObjData *obj;
+
+    D_800EBE28_minigame = 0;
+    func_800E1490_minigame(0);
+    obj = omAddObj(5, 1, 0, -1, func_80106104_tidal_toss);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    obj = omAddObj(5, 1, 0, -1, func_80106480_tidal_toss);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    obj = omAddObj(5, 1, 0, -1, func_80106514_tidal_toss);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+    D_8010AF40_tidal_toss = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106104_tidal_toss);
 

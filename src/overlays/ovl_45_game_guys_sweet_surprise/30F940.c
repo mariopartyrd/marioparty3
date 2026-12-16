@@ -51,6 +51,19 @@ void func_8010AC74_game_guys_sweet_surprise(omObjData *);
 
 void func_8010AD04_game_guys_sweet_surprise(omObjData *);
 
+extern s16 D_8010CBB2_game_guys_sweet_surprise;
+extern s16 D_8010CF66_game_guys_sweet_surprise;
+extern s16 D_8010CF68_game_guys_sweet_surprise;
+extern s16 D_8010CF6C_game_guys_sweet_surprise;
+extern s16 D_8010CFF2_game_guys_sweet_surprise;
+extern s16 D_8010CFF4_game_guys_sweet_surprise;
+extern s16 D_8010CFF6_game_guys_sweet_surprise;
+extern s16 D_8010CFF8_game_guys_sweet_surprise;
+void func_8010612C_game_guys_sweet_surprise(omObjData *);
+
+extern s16 D_8010CB70_game_guys_sweet_surprise[];
+extern s16 D_8010D002_game_guys_sweet_surprise;
+
 void func_801059A0_game_guys_sweet_surprise(void) {
     func_80105A28_game_guys_sweet_surprise();
 }
@@ -145,7 +158,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_80106EE4_game_guys_sweet_surprise);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_801071F8_game_guys_sweet_surprise);
+void func_801071F8_game_guys_sweet_surprise(omObjData *obj) {
+    if (D_8010CBB2_game_guys_sweet_surprise == 0) {
+        if (D_8010CF6C_game_guys_sweet_surprise == 0) {
+            D_8010CFF6_game_guys_sweet_surprise = 1;
+            D_8010CFF4_game_guys_sweet_surprise = 1;
+            D_8010CFF8_game_guys_sweet_surprise = 2;
+        } else {
+            D_8010CFF2_game_guys_sweet_surprise = 1;
+            D_8010CFF4_game_guys_sweet_surprise = 2;
+            D_8010CFF8_game_guys_sweet_surprise = 1;
+        }
+        if (D_8010CF68_game_guys_sweet_surprise == D_8010CF6C_game_guys_sweet_surprise) {
+            D_8010CF66_game_guys_sweet_surprise = 1;
+        } else {
+            D_8010CF66_game_guys_sweet_surprise = 0;
+        }
+        HuAudSeqFadeOut(30);
+        obj->func = func_8010612C_game_guys_sweet_surprise;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_801072B4_game_guys_sweet_surprise);
 
@@ -325,7 +357,36 @@ s16 func_8010AE44_game_guys_sweet_surprise(s16 arg0, s16 arg1, s16 arg2) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010AEB8_game_guys_sweet_surprise);
+void func_8010AEB8_game_guys_sweet_surprise(s16 win, s16 pad, s16 mode) {
+    s16 i;
+
+    func_8005F904_main();
+    while (TRUE) {
+        if (func_8005E0C0_main(win) == 0) {
+            break;
+        }
+        switch (mode) {
+            case 0:
+                if (D_800D5558_main[pad] & 0x8000) {
+                    func_8005F744_main(-0x8000, -0x8000, -0x8000, -0x8000);
+                }
+                break;
+            case 1:
+                for (i = 0; i < 10; i++) {
+                    func_8005F698_main(-0x8000, -0x8000, -0x8000, -0x8000, D_8010CB70_game_guys_sweet_surprise[D_8010D002_game_guys_sweet_surprise]);
+                }
+                while (TRUE) {
+                    if (func_8005E0C0_main(win) == 0) {
+                        break;
+                    }
+                    HuPrcVSleep();
+                }
+                break;
+        }
+        HuPrcVSleep();
+    }
+    func_8005F904_main();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010B004_game_guys_sweet_surprise);
 

@@ -17,9 +17,32 @@ typedef struct NameModelWork {
     /* 0x0C */ s32 unk0C;
 } NameModelWork;
 
+void func_800DC800_name_81(void);
+typedef struct Name81DCA64Data {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[8];
+} Name81DCA64Data;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DC800_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCA64_name_81);
+Process *func_800DCA64_name_81(s32 arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
+    Process *proc = omAddPrcObj(func_800DC800_name_81, 0, 0, 0x40);
+    Name81DCA64Data *data = HuMemMemoryAlloc(proc->heap, sizeof(Name81DCA64Data));
+
+    proc->user_data = data;
+    data->unk00 = arg0;
+    data->unk04 = arg1;
+    data->unk08 = arg2;
+    data->unk0C = arg3;
+    data->unk10 = arg4;
+    data->unk14 = 0;
+    return proc;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCB04_name_81);
 

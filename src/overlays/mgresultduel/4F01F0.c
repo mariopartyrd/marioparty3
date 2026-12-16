@@ -16,7 +16,7 @@ extern void (*D_80109320_mgresultduel)(void);
 void func_80108820_mgresultduel(void);
 extern void (*D_80109328_mgresultduel)(void);
 void func_80108E2C_mgresultduel(void);
-void func_80106744_mgresultduel(void);
+void func_80106744_mgresultduel();
 void func_80106574_mgresultduel(void);
 void func_80106054_mgresultduel(void);
 void func_80106544_mgresultduel(omObjData *);
@@ -74,6 +74,29 @@ void func_80107178_mgresultduel();
 
 void func_80107654_mgresultduel(void);
 void func_8001C624_main(s16, s16, s16, s16, s16);
+
+typedef struct MgResultDuelMotion {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ f32 frame;
+} MgResultDuelMotion;
+MgResultDuelMotion *func_8001D33C_main(s16, char *);
+extern char D_80108EC0_mgresultduel[];
+extern s8 D_80108E70_mgresultduel;
+
+typedef struct MgResultDuelCoin {
+    /* 0x00 */ u8 active;
+    /* 0x04 */ s32 timer;
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ f32 velY;
+} MgResultDuelCoin; // sizeof 0x18
+extern MgResultDuelCoin D_80108F38_mgresultduel[];
+extern omObjData *D_8010931C_mgresultduel;
+extern s32 D_80108E80_mgresultduel;
+extern s32 D_80108E84_mgresultduel;
+extern s32 D_80108E88_mgresultduel;
+extern s32 D_80108E8C_mgresultduel;
+extern s32 D_80108E90_mgresultduel;
+extern s32 D_80108E94_mgresultduel;
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801059A0_mgresultduel);
 
@@ -157,154 +180,21 @@ void func_80106730_mgresultduel(void) {
     D_8010933C_mgresultduel = func_80106744_mgresultduel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106744_mgresultduel);
+void func_80106744_mgresultduel(omObjData *obj) {
+    MgResultDuelMotion *motion = func_8001D33C_main(obj->model[1], D_80108EC0_mgresultduel);
+    f32 ofs;
+
+    motion->frame = (GwSystem.bank_coins - 5) * 60;
+    if (GwSystem.bank_coins == 0) {
+        for (ofs = 0.0f; ofs >= -60.0f; ofs -= 2.0f) {
+            motion->frame = (GwSystem.bank_coins - 5) * 60 + ofs;
+            HuPrcVSleep();
+        }
+        GwSystem.bank_coins = 5;
+        HuPrcSleep(10);
+    }
+    D_80108E70_mgresultduel = 4;
+    D_8010933C_mgresultduel = (void (*)(void))func_80106270_mgresultduel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106850_mgresultduel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106930_mgresultduel);
-
-void func_80106B68_mgresultduel(void) {
-}
-
-void func_80106B70_mgresultduel(omObjData *obj) {
-    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[4]].unk02, 0, 30, 2);
-    D_80109344_mgresultduel = func_80106B68_mgresultduel;
-}
-
-void func_80106BD8_mgresultduel(omObjData *obj) {
-    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 30, 0);
-    D_80109344_mgresultduel = func_80107654_mgresultduel;
-}
-
-void func_80106C3C_mgresultduel(omObjData *obj) {
-    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[3]].unk02, 0, 30, 0);
-    D_80109344_mgresultduel = func_80106B68_mgresultduel;
-}
-
-void func_80106CA0_mgresultduel(omObjData *obj) {
-    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[3]].unk02, 0, 30, 0);
-    D_80109344_mgresultduel = func_80107654_mgresultduel;
-}
-
-void func_80106D04_mgresultduel(void) {
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106D0C_mgresultduel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80106F38_mgresultduel);
-
-void func_80107170_mgresultduel(void) {
-}
-
-void func_80107178_mgresultduel(omObjData *obj) {
-    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[4]].unk02, 0, 30, 2);
-    D_80109330_mgresultduel = func_80107170_mgresultduel;
-}
-
-void func_801071E0_mgresultduel(omObjData *obj) {
-    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 30, 0);
-    D_80109330_mgresultduel = func_80107654_mgresultduel;
-}
-
-void func_80107244_mgresultduel(omObjData *obj) {
-    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[3]].unk02, 0, 30, 0);
-    D_80109330_mgresultduel = func_80107170_mgresultduel;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801072A8_mgresultduel);
-
-void func_801074B0_mgresultduel(void) {
-}
-
-void func_801074B8_mgresultduel(void) {
-    D_80109344_mgresultduel = func_80106D0C_mgresultduel;
-    D_80109330_mgresultduel = func_801072A8_mgresultduel;
-}
-
-void func_801074DC_mgresultduel(s8 arg0) {
-    if (arg0 == -1) {
-        D_80109344_mgresultduel = func_80106B70_mgresultduel;
-    } else {
-        D_80109330_mgresultduel = func_80107178_mgresultduel;
-    }
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_8010751C_mgresultduel);
-
-void func_80107618_mgresultduel(void) {
-    HuPrcSleep(2);
-    D_80109344_mgresultduel = func_80106CA0_mgresultduel;
-    D_80109330_mgresultduel = func_80107244_mgresultduel;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80107654_mgresultduel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80107710_mgresultduel);
-
-void func_80107AF4_mgresultduel(void) {
-}
-
-void func_80107AFC_mgresultduel(void) {
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80107B04_mgresultduel);
-
-void func_80107C74_mgresultduel(s32 arg0, u8 arg1) {
-    D_801092F8_mgresultduel = arg1;
-    func_80107B04_mgresultduel(arg0);
-    D_80109320_mgresultduel = func_80107CA4_mgresultduel;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80107CA4_mgresultduel);
-
-void func_80108304_mgresultduel(void) {
-    D_80109320_mgresultduel = func_80108318_mgresultduel;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80108318_mgresultduel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F01F0", D_80108EC0_mgresultduel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_801084B0_mgresultduel);
-
-void func_80108818_mgresultduel(void) {
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80108820_mgresultduel);
-
-void func_80108D28_mgresultduel(void) {
-}
-
-void func_80108D30_mgresultduel(s16 model, s16 index, s16 motion) {
-    MotionLinkWork *work;
-
-    if (index >= 0) {
-        if (motion == -1) {
-            func_80033910_main(HmfModelData[model].hmf);
-        } else {
-            func_80033970_main(HmfModelData[model].hmf);
-            work = &D_800D1714_main[index];
-            work->unk_00 = motion;
-            work->unk_04 = 0;
-            work->unk_0A = 0;
-            work->unk_06 = 0;
-            work->unk_02 = 0;
-        }
-    }
-}
-
-void func_80108E04_mgresultduel(void) {
-    D_80109328_mgresultduel = func_80108820_mgresultduel;
-}
-
-void func_80108E18_mgresultduel(void) {
-    D_80109328_mgresultduel = func_80108E2C_mgresultduel;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F01F0", func_80108E2C_mgresultduel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F01F0", D_80108ED4_mgresultduel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F01F0", D_80108F10_mgresultduel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F01F0", D_80108F18_mgresultduel);

@@ -1,15 +1,4 @@
 #include "common.h"
-extern HmfModel *HmfModelData;
-typedef struct MotionLinkWork {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ char unk_08[2];
-    /* 0x0A */ u8 unk_0A;
-    /* 0x0B */ char unk_0B;
-} MotionLinkWork; // sizeof 0xC
-extern MotionLinkWork *D_800D1714_main;
 
 typedef struct UnkTemp { // is this just a copy of PlayerResult ?
     /* 0x00 */ u8 unk_00;
@@ -42,8 +31,23 @@ extern MgResultBoardSlot D_8010AEA8_mgresultboard[][5];
 extern UnkTemp D_8010B048_mgresultboard[4];
 s32 func_8010A454_mgresultboard(s32, s8, s8);
 
-void func_80109744_mgresultboard(omObjData *, s8, s16);
+s32 func_80109744_mgresultboard(omObjData *, s8, s16);
 void func_80109DAC_mgresultboard(omObjData *, s8, s16);
+
+typedef struct MotionLinkWork {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ char unk_08[2];
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ char unk_0B;
+} MotionLinkWork;
+extern MotionLinkWork *D_800D1714_main;
+extern s16 D_8010EB76_boardresult;
+extern HmfModel *HmfModelData;
+void func_80033910_main(HmfData *);
+void func_80033970_main(HmfData *);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80107D00_mgresultboard);
 
@@ -76,7 +80,19 @@ s32 func_801081F0_mgresultboard(omObjData *obj, s8 index, s8 row, s8 col) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108250_mgresultboard);
+s32 func_80108250_mgresultboard(omObjData *obj, s8 index, s8 row, s8 col) {
+    MgResultBoardSlot *slot;
+
+    if (D_8010AFE8_mgresultboard[index].timer >= 0) {
+        return 0;
+    }
+    D_8010AFE8_mgresultboard[index].timer = row * 3 + col;
+    if (D_8010AFE8_mgresultboard[index].unk08 >= 0) {
+        func_8001C258_main(obj->model[D_8010AFE8_mgresultboard[index].unk08 + 1], 4, 0);
+    }
+    D_8010AFE8_mgresultboard[index].active = 1;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80108330_mgresultboard);
 
@@ -126,7 +142,28 @@ s32 func_801096E0_mgresultboard(omObjData *obj, s8 row) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109744_mgresultboard);
+s32 func_80109744_mgresultboard(omObjData *obj, s8 row, s16 value) {
+    s16 digits[2];
+    s8 i;
+
+    if (value >= 100) {
+        value = 99;
+    }
+    if (value < 0) {
+        value = 0;
+    }
+    digits[0] = value / 10 % 10;
+    digits[1] = value % 10;
+    if (digits[0] == 0) {
+        digits[0] = 11;
+    }
+    for (i = 0; i < 2; i++) {
+        D_8010AEA8_mgresultboard[row][i].value = digits[i];
+        D_8010AEA8_mgresultboard[row][i].timer = -1;
+        D_8010AEA8_mgresultboard[row][i].active = 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109878_mgresultboard);
 
@@ -155,18 +192,16 @@ s32 func_80109D44_mgresultboard(omObjData *obj, s8 row) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E9120", func_80109DAC_mgresultboard);
 
-void func_80109F30_mgresultboard(s16 model, s16 index, s16 motion) {
+void func_80109F30_mgresultboard(s16 model, s16 idx, s16 motion) {
     MotionLinkWork *work;
 
-    if (index >= 0) {
+    if (idx >= 0) {
         if (motion == -1) {
             func_80033910_main(HmfModelData[model].hmf);
         } else {
             func_80033970_main(HmfModelData[model].hmf);
-            work = &D_800D1714_main[index];
+            work = &D_800D1714_main[idx];
             work->unk_00 = motion;
         }
     }
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultboard/4E9120", D_8010AD58_mgresultboard);

@@ -32,6 +32,23 @@ void func_80105BD8_game_guys_roulette(void);
 void func_80105CD0_game_guys_roulette(omObjData *);
 void func_801089EC_game_guys_roulette(omObjData *);
 
+void func_80108D20_game_guys_roulette(s32, s32);
+void func_80105E10_game_guys_roulette(u8 *);
+void func_80105F70_game_guys_roulette(void);
+extern u8 D_8010AAD6_game_guys_roulette[];
+void func_80106428_game_guys_roulette(omObjData *);
+void func_801068E8_game_guys_roulette(omObjData *);
+void func_801069DC_game_guys_roulette(omObjData *);
+void func_80106B74_game_guys_roulette(omObjData *);
+void func_80106C58_game_guys_roulette(omObjData *);
+void func_80106DD8_game_guys_roulette(omObjData *);
+void func_80106EA4_game_guys_roulette(omObjData *);
+extern omObjData *D_8010A910_game_guys_roulette;
+extern omObjData *D_8010A914_game_guys_roulette;
+extern omObjData *D_8010A918_game_guys_roulette;
+extern omObjData *D_8010A91C_game_guys_roulette;
+extern omObjData *D_8010A920_game_guys_roulette;
+
 void func_801059A0_game_guys_roulette(void) {
     func_80105C40_game_guys_roulette();
 }
@@ -88,7 +105,19 @@ void func_80105C40_game_guys_roulette(void) {
     omAddObj(2000, 0, 0, -1, func_801089EC_game_guys_roulette);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105CD0_game_guys_roulette);
+void func_80105CD0_game_guys_roulette(omObjData *obj) {
+    func_80108D20_game_guys_roulette(160, 86);
+    func_80105E10_game_guys_roulette(D_8010AAD6_game_guys_roulette);
+    func_80105F70_game_guys_roulette();
+    D_8010A910_game_guys_roulette = omAddObj(0, 10, 10, -1, func_80106428_game_guys_roulette);
+    D_8010A918_game_guys_roulette = omAddObj(1, 10, 10, -1, func_801068E8_game_guys_roulette);
+    D_8010A914_game_guys_roulette = omAddObj(2, 10, 10, -1, func_801069DC_game_guys_roulette);
+    D_8010A91C_game_guys_roulette = omAddObj(3, 10, 10, -1, func_80106B74_game_guys_roulette);
+    D_8010A920_game_guys_roulette = omAddObj(4, 10, 10, -1, func_80106C58_game_guys_roulette);
+    omAddObj(5, 10, 10, -1, func_80106DD8_game_guys_roulette);
+    WipeCreateIn(0xFF, 16);
+    obj->func = func_80106EA4_game_guys_roulette;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105E10_game_guys_roulette);
 
@@ -112,7 +141,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106B74_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106C58_game_guys_roulette);
+void func_80106C58_game_guys_roulette(omObjData *obj) {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    obj->model[0] = func_8000B108_main(0x63000B, 0x2B9);
+    obj->model[1] = func_8000B108_main(0x63000C, 0x2B9);
+    x = cosdf(270.0f) * 85.0f;
+    y = cosdf(15.0f) * 100.0f - sindf(270.0f) * 85.0f * sindf(15.0f);
+    z = sindf(15.0f) * 100.0f + sindf(270.0f) * 85.0f * cosdf(15.0f);
+    omSetTra(obj, x, y + 100.0f, z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->func = NULL;
+}
 
 void func_80106DD8_game_guys_roulette(omObjData *arg0) {
     *arg0->model = func_8000B108_main(0x630014, 0x2B9);

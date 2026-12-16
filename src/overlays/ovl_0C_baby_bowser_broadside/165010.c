@@ -29,11 +29,15 @@ void func_8010ACF8_baby_bowser_broadside(void);
 void func_8010B3B4_baby_bowser_broadside(void);
 
 typedef struct BroadsideCannon {
-    /* 0x00 */ char unk00[0x18];
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ char unk08[0x10];
     /* 0x18 */ s16 unk18;
     /* 0x1A */ char unk1A[0xE];
     /* 0x28 */ s32 unk28;
-    /* 0x2C */ char unk2C[0x26];
+    /* 0x2C */ char unk2C[0xC];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ char unk3C[0x16];
     /* 0x52 */ u8 unk52;
     /* 0x53 */ char unk53[5];
     /* 0x58 */ f32 dirX;
@@ -51,7 +55,57 @@ typedef struct BroadsideExitWork {
     /* 0x04 */ s8 state;
 } BroadsideExitWork;
 
-void func_8010A158_baby_bowser_broadside(s32);
+void func_8010A158_baby_bowser_broadside();
+
+extern s16 D_8010FEC0_baby_bowser_broadside[];
+extern s16 D_8010FECC_baby_bowser_broadside[];
+extern s16 D_8010FEDC_baby_bowser_broadside[];
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_800EBE28_minigame;
+void func_80105B94_baby_bowser_broadside(void);
+void func_80105F64_baby_bowser_broadside(omObjData *obj);
+void func_80105DE4_baby_bowser_broadside(omObjData *obj);
+void func_8000B5F0_main(u8 arg0);
+s32 func_8000B638_main(void);
+void func_800142A0_main(s32);
+
+typedef struct BroadsideAnimData {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s8 updateAnimation;
+    /* 0x09 */ char unk09;
+    /* 0x0A */ s16 state;
+    /* 0x0C */ s16 nextState;
+} BroadsideAnimData;
+typedef struct BroadsideFuncGroup {
+    /* 0x00 */ omObjData *object;
+} BroadsideFuncGroup;
+typedef struct BroadsideFuncCtx {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ BroadsideAnimData *data;
+} BroadsideFuncCtx;
+extern s32 D_800A178C_main[][6];
+omObjData *func_80045ED0_main(u32);
+void func_800E5690_minigame(omObjData *, u16);
+
+typedef struct BroadsideModelGroup {
+    /* 0x00 */ omObjData *object;
+    /* 0x04 */ s16 *modelIds;
+} BroadsideModelGroup;
+
+typedef struct BroadsideTurnCtx {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s8 started;
+    /* 0x05 */ char unk05[0x17];
+    /* 0x1C */ s16 timer;
+    /* 0x1E */ char unk1E[0xE];
+    /* 0x2C */ f32 startRot;
+    /* 0x30 */ f32 endRot;
+    /* 0x34 */ char unk34[8];
+    /* 0x3C */ unk_80109EBC *anim;
+} BroadsideTurnCtx;
+void func_8010F6F8_baby_bowser_broadside(f32 *, f32 *);
+extern s16 D_8010FD60_baby_bowser_broadside;
 
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
@@ -63,7 +117,33 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", 
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", D_8010FEDC_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801059BC_baby_bowser_broadside);
+void func_801059BC_baby_bowser_broadside(void) {
+    u8 camIndex;
+
+    Hu3DAnimInit(50);
+    func_800142A0_main(0x30);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -56.0f, 50.0f, 56.0f);
+    func_8000B5F0_main(1);
+    camIndex = func_8000B638_main();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 30.0f, 80.0f, 6000.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80109ED0_baby_bowser_broadside();
+    func_80105B94_baby_bowser_broadside();
+    omAddObj(1000, 0, 0, -1, func_80105F64_baby_bowser_broadside);
+    omAddObj(2000, 0, 0, -1, func_80105DE4_baby_bowser_broadside);
+    func_80045010_main(D_8010FEC0_baby_bowser_broadside, 1);
+    func_80045010_main(D_8010FECC_baby_bowser_broadside, 1);
+    func_80045010_main(D_8010FEDC_baby_bowser_broadside, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80105B94_baby_bowser_broadside);
 
@@ -85,7 +165,19 @@ void func_80105E64_baby_bowser_broadside(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80105E88_baby_bowser_broadside);
+void func_80105E88_baby_bowser_broadside(void) {
+    if (CRot.x > 360.0f) {
+        CRot.x -= 360.0f;
+    } else if (CRot.x < 0.0f) {
+        CRot.x += 360.0f;
+    }
+    if (CRot.y > 360.0f) {
+        CRot.y -= 360.0f;
+    } else if (CRot.y < 0.0f) {
+        CRot.y += 360.0f;
+    }
+    func_8010A2C4_baby_bowser_broadside(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80105F64_baby_bowser_broadside);
 
@@ -162,7 +254,25 @@ void func_801081A4_baby_bowser_broadside(omObjData *obj, BroadsideExitWork *work
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108210_baby_bowser_broadside);
+void func_80108210_baby_bowser_broadside(BroadsideModelGroup *group) {
+    HmfModel *model = &HmfModelData[group->modelIds[0]];
+
+    if (D_80110008_baby_bowser_broadside->unk04 < 600.0f) {
+        model->rot.y -= D_80110008_baby_bowser_broadside->unk38;
+        if (model->rot.y < 0.0f) {
+            model->rot.y += 360.0f;
+        } else if (model->rot.y >= 360.0f) {
+            model->rot.y -= 360.0f;
+        }
+    }
+    model = &HmfModelData[group->modelIds[2]];
+    model->rot.y += D_80110008_baby_bowser_broadside->unk38;
+    if (model->rot.y < 0.0f) {
+        model->rot.y += 360.0f;
+    } else if (model->rot.y >= 360.0f) {
+        model->rot.y -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108350_baby_bowser_broadside);
 
@@ -210,11 +320,59 @@ s32 func_80109970_baby_bowser_broadside(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801099D4_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80109BD8_baby_bowser_broadside);
+void func_80109BD8_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTurnCtx *ctx) {
+    unk_80109EBC *anim = ctx->anim;
+    omObjData *obj = group->object;
+    f32 t;
+
+    if (ctx->started == 0) {
+        ctx->timer = 0;
+        ctx->startRot = obj->rot.y;
+        ctx->endRot = 0.0f;
+        func_8010F6F8_baby_bowser_broadside(&ctx->startRot, &ctx->endRot);
+        func_80109EB0_baby_bowser_broadside(anim, 2, 1);
+        anim->unk_0C = -1;
+        ctx->started = 1;
+    }
+    t = ctx->timer / 20.0f;
+    if (t > 1.0f) {
+        t = 1.0f;
+    }
+    obj->rot.y = (ctx->endRot - ctx->startRot) * t + ctx->startRot;
+    ctx->timer++;
+    if (ctx->timer > 20.0f) {
+        func_80109EB0_baby_bowser_broadside(anim, 0, 1);
+        obj->rot.y = 0.0f;
+        ctx->timer = 20;
+        if (D_8010FD60_baby_bowser_broadside != 0) {
+            func_80109EB0_baby_bowser_broadside(anim, 13, 1);
+            func_8010A158_baby_bowser_broadside((s8)obj->work[1], ctx);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80109D2C_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80109D94_baby_bowser_broadside);
+void func_80109D94_baby_bowser_broadside(BroadsideFuncGroup *groupCtx, BroadsideFuncCtx *ctx) {
+    BroadsideAnimData *data = ctx->data;
+    omObjData *object = groupCtx->object;
+    HmfModel *model = &HmfModelData[object->model[0]];
+
+    if (D_800CCF58_main[model->unk02].unk02 - 1 <= model->unk40) {
+        data->updateAnimation = TRUE;
+    }
+    if (data->updateAnimation) {
+        func_800E5690_minigame(object, data->state);
+        if (data->state == 13) {
+            func_80045ED0_main(D_800A178C_main[GwPlayer[object->work[0]].chr][0] | 0x2F);
+        }
+        data->updateAnimation = FALSE;
+        if (data->nextState != -1) {
+            data->state = data->nextState;
+            data->nextState = -1;
+        }
+    }
+}
 
 void func_80109EB0_baby_bowser_broadside(unk_80109EBC *arg0, s16 arg1, u8 arg2) {
     arg0->unk_08 = arg2;

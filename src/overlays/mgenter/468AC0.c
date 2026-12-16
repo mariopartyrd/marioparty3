@@ -11,6 +11,11 @@ extern s16 D_80109AA6_mgenter;
 extern u16 D_800D530C_main;
 void func_801089A0_mgenter(omObjData *);
 
+void func_80109820_mgenter(void);
+extern s16 D_80109B76_mgenter;
+extern s16 D_80109B7C_mgenter;
+extern s16 D_80109B98_mgenter;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_801059D0_mgenter);
 
 extern s16 D_800D1FE0_main;
@@ -829,4 +834,20 @@ void func_80108934_mgenter(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/468AC0", func_801089A0_mgenter);
+void func_801089A0_mgenter(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        func_80109820_mgenter();
+        func_8005F524_main();
+        switch (D_80109B7C_mgenter) {
+            case 0:
+                omOvlReturnEx(1);
+                break;
+            case 2:
+                omOvlCallEx(D_80109B76_mgenter, D_80109B98_mgenter, 0x111);
+                break;
+            case 1:
+                omOvlGotoEx(D_80109B76_mgenter, D_80109B98_mgenter, 0x111);
+                break;
+        }
+    }
+}
