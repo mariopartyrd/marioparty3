@@ -131,6 +131,9 @@ extern MgCamDef D_8010B898_crazy_cogs[];
 
 extern s8 D_8010DE6A_crazy_cogs[];
 
+extern s8 D_8010DE6A_crazy_cogs[];
+extern s16 D_8010B858_crazy_cogs[];
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -288,7 +291,18 @@ void func_80106418_crazy_cogs(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801064AC_crazy_cogs);
+void func_801064AC_crazy_cogs(omObjData *obj) {
+    s8 id = obj->work[0];
+
+    obj->model[0] = func_8000B108_main(D_8010B858_crazy_cogs[id] | 0x260000, 0xB9);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C8A8_main(obj->model[0], 1);
+    D_8010DE6A_crazy_cogs[id] = 0;
+    obj->func = func_80106418_crazy_cogs;
+}
 
 void func_8010654C_crazy_cogs(void) {
     s8 i;
