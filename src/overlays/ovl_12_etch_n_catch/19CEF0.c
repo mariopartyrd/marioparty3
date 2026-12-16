@@ -343,7 +343,22 @@ f32 func_8010C4F8_etch_n_catch(f32 angle) {
     return angle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010C574_etch_n_catch);
+Vec2f *func_8010C574_etch_n_catch(Vec2f *out, s32 x0, s32 y0, s32 x1, s32 y1) {
+    Vec2f dir;
+    f32 len;
+
+    dir.x = x1 - x0;
+    dir.y = y1 - y0;
+    len = HuSqrtf(dir.x * dir.x + dir.y * dir.y);
+    if (len == 0.0f) {
+        dir.x = dir.y = 0.0f;
+    } else {
+        dir.x /= len;
+        dir.y /= len;
+    }
+    *out = dir;
+    return out;
+}
 
 void func_8010C628_etch_n_catch(omObjData *obj, f32 scale) {
     obj->scale.x = obj->scale.y = obj->scale.z = scale;
