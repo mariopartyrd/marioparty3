@@ -60,7 +60,52 @@ void func_80105C08_swing_n_swipe(omObjData *obj) {
     obj->func = func_80105EE0_swing_n_swipe;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80105CDC_swing_n_swipe);
+typedef struct SwingCpuSpeed {
+    s16 v[4];
+} SwingCpuSpeed;
+typedef struct SwingCpuAim {
+    f32 v[4];
+} SwingCpuAim;
+extern u16 D_800A11DC_main[5];
+extern SwingCpuSpeed D_8010BEF8_swing_n_swipe;
+extern SwingCpuAim D_8010BF00_swing_n_swipe;
+extern s16 D_8010C13C_swing_n_swipe;
+extern s16 D_8010C160_swing_n_swipe;
+extern u16 D_8010C162_swing_n_swipe;
+extern s16 D_8010C164_swing_n_swipe;
+
+void func_80105CDC_swing_n_swipe(void) {
+    s16 odds[5];
+    SwingCpuSpeed speed = D_8010BEF8_swing_n_swipe;
+    SwingCpuAim aim = D_8010BF00_swing_n_swipe;
+    s16 i;
+    s16 roll;
+
+    D_8010C13C_swing_n_swipe = 1;
+    GwPlayer[D_8010C144_swing_n_swipe].bonusCoin = -1;
+    if (!(GwPlayer[D_8010C144_swing_n_swipe].stat & 1)) {
+        return;
+    }
+    odds[0] = D_800A11DC_main[0];
+    for (i = 1; i < 5; i++) {
+        odds[i] = odds[i - 1] + D_800A11DC_main[i];
+    }
+    roll = (u8)(rand8() % 100);
+    for (i = 0; i < 5; i++) {
+        if (roll < odds[i]) {
+            break;
+        }
+    }
+    if (i <= 0) {
+        i = 0;
+    }
+    if (i >= 4) {
+        i = 4;
+    }
+    D_8010C160_swing_n_swipe = i;
+    D_8010C162_swing_n_swipe = speed.v[GwPlayer[D_8010C144_swing_n_swipe].cpu_difficulty];
+    D_8010C164_swing_n_swipe = aim.v[GwPlayer[D_8010C144_swing_n_swipe].cpu_difficulty];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80105EE0_swing_n_swipe);
 
