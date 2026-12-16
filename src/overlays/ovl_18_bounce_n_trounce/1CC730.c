@@ -457,13 +457,94 @@ void func_80108F98_bounce_n_trounce(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109018_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109478_bounce_n_trounce);
+typedef struct BntAiWork {
+    /* 0x00 */ u16 player;
+    /* 0x02 */ u16 state;
+    /* 0x04 */ char unk04[0x88];
+    /* 0x8C */ f32 targetX;
+    /* 0x90 */ f32 targetY;
+    /* 0x94 */ f32 targetZ;
+    /* 0x98 */ u16 cell;
+    /* 0x9A */ char unk9A[2];
+    /* 0x9C */ omObjData *target;
+    /* 0xA0 */ u16 action;
+    /* 0xA2 */ char unkA2[4];
+    /* 0xA6 */ s16 wait;
+} BntAiWork;
+extern Vec D_8010ABEC_bounce_n_trounce[];
+extern Vec D_8010ABF0_bounce_n_trounce[];
+extern Vec D_8010ABF4_bounce_n_trounce[];
+void func_80109804_bounce_n_trounce(omObjData *, s32);
+
+void func_80109478_bounce_n_trounce(omObjData *obj) {
+    omObjData *targets[4];
+    s16 cells[9];
+    u16 actions[4][8] = {
+        { 2, 2, 2, 3, 2, 4, 4, 3 },
+        { 2, 3, 2, 3, 2, 3, 4, 3 },
+        { 2, 3, 2, 3, 2, 3, 4, 3 },
+        { 2, 3, 3, 3, 2, 3, 3, 3 },
+    };
+    BntAiWork *work;
+    omObjData *other;
+    s16 count;
+    s32 n;
+    s16 cell;
+    s32 i;
+
+    work = obj->data;
+    work->action = actions[GwPlayer[work->player].cpu_difficulty][rand8() & 7];
+    while (TRUE) {
+        switch (work->action) {
+            case 2:
+                work->wait = (u8)(rand8() % 30) + 20;
+                return;
+            case 3:
+                n = 0;
+                for (i = 0; i < 4; i++) {
+                    if (i != work->player) {
+                        other = D_8010AEDC_bounce_n_trounce[i];
+                        if (((BntAiWork *)other->data)->state < 2) {
+                            targets[n++] = other;
+                        }
+                    }
+                }
+                if (n == 0) {
+                    work->action = 2;
+                    continue;
+                }
+                if (n == 1) {
+                    work->target = targets[0];
+                } else {
+                    work->target = targets[rand8() % n];
+                }
+                func_80109804_bounce_n_trounce(obj, 3);
+                return;
+            case 4:
+                count = 0;
+                for (i = 0; i < 9; i++) {
+                    if (((BntAiWork *)D_8010AED8_bounce_n_trounce[i]->data)->state == 0) {
+                        cells[count++] = i;
+                    }
+                }
+                if (count == 1) {
+                    cell = cells[0];
+                } else {
+                    cell = cells[rand8() % count];
+                }
+                work->target = D_8010AED8_bounce_n_trounce[cell];
+                work->targetX = D_8010ABEC_bounce_n_trounce[cell].x;
+                work->targetY = D_8010ABF0_bounce_n_trounce[cell].x;
+                work->targetZ = D_8010ABF4_bounce_n_trounce[cell].x;
+                work->cell = cell;
+                return;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109804_bounce_n_trounce);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109A00_bounce_n_trounce);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", D_8010AE14_bounce_n_trounce);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109AF0_bounce_n_trounce);
 
