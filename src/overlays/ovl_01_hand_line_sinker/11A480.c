@@ -238,7 +238,34 @@ void func_8010A904_hand_line_sinker(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010A9F8_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010AAEC_hand_line_sinker);
+f32 func_8010ABD4_hand_line_sinker(f32);
+
+f32 func_8010AAEC_hand_line_sinker(f32 x) {
+    f32 y;
+    f32 slope;
+    f32 prev;
+    s32 i;
+
+    for (i = 0;;) {
+        y = func_8010ABD4_hand_line_sinker(x);
+        if (y == 0.0f) {
+            break;
+        }
+        slope = (func_8010ABD4_hand_line_sinker(x + y) - y) / y;
+        if (slope < 1e-10f) {
+            break;
+        }
+        prev = x;
+        x -= y / slope;
+        if (fabs((x - prev) / x) < 1e-6f) {
+            break;
+        }
+        if (++i >= 64) {
+            break;
+        }
+    }
+    return x;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010ABD4_hand_line_sinker);
 
