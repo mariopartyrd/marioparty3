@@ -240,7 +240,82 @@ void func_80106048_hey_batter_batter(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_801062E0_hey_batter_batter);
+extern s16 D_80109C36_hey_batter_batter;
+extern s16 D_80109C38_hey_batter_batter;
+extern f32 D_80109C3C_hey_batter_batter;
+extern Vec D_80109B64_hey_batter_batter[];
+extern Vec D_80109B94_hey_batter_batter[];
+extern s16 D_80109ED2_hey_batter_batter;
+void func_801098DC_hey_batter_batter(f32 zoom0, Vec rot0, Vec center0, f32 zoom1, Vec rot1, Vec center1, f32 duration, f32 time);
+
+void func_801062E0_hey_batter_batter(omObjData *obj) {
+    switch (D_80109C36_hey_batter_batter) {
+        case 0:
+            if (WipeStatGet() != 1) {
+                HuAudSeqPlay(0x44);
+                HuAudFXPlay(0x4D5);
+                D_80109C3C_hey_batter_batter = 0.0f;
+                D_80109C38_hey_batter_batter = 0;
+                D_80109C36_hey_batter_batter = 1;
+            }
+            break;
+        case 1:
+            if (D_80109C38_hey_batter_batter++ >= 5) {
+                D_80109C36_hey_batter_batter++;
+                D_80109C38_hey_batter_batter = 0;
+            }
+            break;
+        case 2:
+            func_801098DC_hey_batter_batter(D_80109EB4_hey_batter_batter.zoom, D_80109B64_hey_batter_batter[0], D_80109B94_hey_batter_batter[0], D_80109EB4_hey_batter_batter.zoom, D_80109B64_hey_batter_batter[1], D_80109B94_hey_batter_batter[1], 20.0f, D_80109C3C_hey_batter_batter);
+            if (sindf(D_80109C3C_hey_batter_batter * 4.5f) >= 1.0f) {
+                D_80109C36_hey_batter_batter++;
+                D_80109C3C_hey_batter_batter = 0.0f;
+                D_80109B60_hey_batter_batter = 2;
+            } else {
+                D_80109C3C_hey_batter_batter += 1.0f;
+            }
+            break;
+        case 3:
+            if (D_80109C38_hey_batter_batter++ >= 30) {
+                D_80109C36_hey_batter_batter++;
+                D_80109C38_hey_batter_batter = 0;
+            }
+            break;
+        case 4:
+            func_801098DC_hey_batter_batter(D_80109EB4_hey_batter_batter.zoom, D_80109B64_hey_batter_batter[1], D_80109B94_hey_batter_batter[1], D_80109EB4_hey_batter_batter.zoom, D_80109B64_hey_batter_batter[3], D_80109B94_hey_batter_batter[3], 20.0f, D_80109C3C_hey_batter_batter);
+            if (sindf(D_80109C3C_hey_batter_batter * 4.5f) >= 1.0f) {
+                D_80109C36_hey_batter_batter++;
+                D_80109C3C_hey_batter_batter = 0.0f;
+            } else {
+                D_80109C3C_hey_batter_batter += 1.0f;
+            }
+            break;
+        case 5:
+            if (D_80109C38_hey_batter_batter++ >= 20) {
+                D_80109C36_hey_batter_batter++;
+                D_80109C38_hey_batter_batter = 0;
+                D_80109ED2_hey_batter_batter = 6;
+            }
+            break;
+        case 6:
+            func_801098DC_hey_batter_batter(D_80109EB4_hey_batter_batter.zoom, D_80109B64_hey_batter_batter[3], D_80109B94_hey_batter_batter[3], D_80109EB4_hey_batter_batter.zoom, D_80109B64_hey_batter_batter[0], D_80109B94_hey_batter_batter[0], 30.0f, D_80109C3C_hey_batter_batter);
+            if (sindf(D_80109C3C_hey_batter_batter * 3.0f) == 1.0f) {
+                D_80109C36_hey_batter_batter++;
+                D_80109C3C_hey_batter_batter = 0.0f;
+            } else {
+                D_80109C3C_hey_batter_batter += 1.0f;
+            }
+            break;
+        case 7:
+            D_80109C3C_hey_batter_batter = 0.0f;
+            D_80109C38_hey_batter_batter = 0;
+            D_80109C36_hey_batter_batter = 0;
+            obj->func = func_80106048_hey_batter_batter;
+            break;
+        case 8:
+            break;
+    }
+}
 
 extern s16 D_80109C40_hey_batter_batter;
 extern s16 D_80109C42_hey_batter_batter;
@@ -300,11 +375,8 @@ void func_80106744_hey_batter_batter(omObjData *obj) {
 
 extern s16 D_80109C48_hey_batter_batter;
 extern s16 D_80109C4A_hey_batter_batter;
-extern Vec D_80109B64_hey_batter_batter[];
-extern Vec D_80109B94_hey_batter_batter;
 extern Vec D_80109BC4_hey_batter_batter;
 extern Vec D_80109BDC_hey_batter_batter;
-extern s16 D_80109ED2_hey_batter_batter;
 extern s16 D_80109EFC_hey_batter_batter;
 extern s16 D_80109EFE_hey_batter_batter;
 extern s16 D_80109ED4_hey_batter_batter;
@@ -329,7 +401,7 @@ void func_80106928_hey_batter_batter(omObjData *obj) {
         case 1:
             if (D_80109EE0_hey_batter_batter == 0) {
                 D_80109EEE_hey_batter_batter = 3;
-                func_801098DC_hey_batter_batter(D_80109EB4_hey_batter_batter.zoom, D_80109B64_hey_batter_batter[0], D_80109B94_hey_batter_batter, D_80109EB4_hey_batter_batter.zoom, D_80109BC4_hey_batter_batter, D_80109BDC_hey_batter_batter, 30.0f, D_80109C4A_hey_batter_batter);
+                func_801098DC_hey_batter_batter(D_80109EB4_hey_batter_batter.zoom, D_80109B64_hey_batter_batter[0], D_80109B94_hey_batter_batter[0], D_80109EB4_hey_batter_batter.zoom, D_80109BC4_hey_batter_batter, D_80109BDC_hey_batter_batter, 30.0f, D_80109C4A_hey_batter_batter);
                 if (sindf(D_80109C4A_hey_batter_batter * 3.0f) >= 1.0f) {
                     D_80109C48_hey_batter_batter++;
                     D_80109C4A_hey_batter_batter = 0;
