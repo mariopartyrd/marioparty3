@@ -28,7 +28,12 @@ extern omObjData *D_80111A9C_messy_memory;
 
 typedef struct MessyMemoryObjSlot {
     /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[0x80];
+    /* 0x04 */ char unk04[0x3C];
+    /* 0x40 */ s16 unk40;
+    /* 0x42 */ s16 unk42;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char unk4C[0x38];
 } MessyMemoryObjSlot; // sizeof 0x84
 extern MessyMemoryObjSlot D_80111910_messy_memory[];
 void func_801063FC_messy_memory(omObjData *);
@@ -213,7 +218,32 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_8011144
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010622C_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801063FC_messy_memory);
+void func_8000BC48_main(u16, s32);
+void func_8010622C_messy_memory(omObjData *);
+
+void func_801063FC_messy_memory(omObjData *obj) {
+    MessyMemoryObjSlot *slot = &D_80111910_messy_memory[obj->work[0]];
+
+    if (obj->work[0] == 0) {
+        slot->unk44 = 160.0f;
+        slot->unk48 = 120.0f;
+        slot->unk40 = func_8000B838_main(0x3E0000);
+        slot->unk42 = InitEspriteSlot(slot->unk40, 0, 0);
+        func_8000BC48_main(slot->unk42, 0x4000);
+        func_8000BBD4_main(slot->unk42, slot->unk44, slot->unk48);
+        func_8000BCC8_main(slot->unk42, 0x5555);
+    }
+    if (obj->work[0] == 1) {
+        slot->unk44 = 160.0f;
+        slot->unk48 = 120.0f;
+        slot->unk40 = func_8000B838_main(0x3E0001);
+        slot->unk42 = InitEspriteSlot(slot->unk40, 0, 0);
+        func_8000BC48_main(slot->unk42, 0x4000);
+        func_8000BBD4_main(slot->unk42, slot->unk44, slot->unk48);
+        func_8000BCC8_main(slot->unk42, 0xFFFF);
+    }
+    obj->func = func_8010622C_messy_memory;
+}
 
 void func_80106588_messy_memory(void) {
     u8 i;
