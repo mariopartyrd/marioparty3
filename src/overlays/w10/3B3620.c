@@ -648,4 +648,60 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010B12C_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010B434_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010B5A4_w10);
+void MBObjectSetup(s32 arg0, s16 arg1, s32 arg2, s32 unused);
+void MBVecDirGet(Vec *arg0, Vec *arg1, Vec *arg2);
+f32 MBVecAngleGet(Vec *arg0);
+void MBMasuArrowAngleAdd(f32 arg0);
+void MBMasuEventTblAdd(void *arg0);
+void MBPlayerPosMasuSet(s16 playerNo, s16 spaceIdx);
+void MBPlayerForwardSet(s16 playerNo);
+s16 MBMasuLinkMasuIdGet(u16 linkIdx, u16 spaceIdx);
+void func_800EBDAC_shared_board(void);
+void func_800E6FBC_shared_board(void);
+void func_800E9730_shared_board(f32 arg0);
+void MBCameraSpeedSet(f32 arg0);
+void func_80109444_w10(void);
+void func_8010B434_w10(void);
+extern s32 D_8010B8B0_w10[];
+
+void func_8010B5A4_w10(void) {
+    Vec dir;
+    SpaceData *space;
+    GW_PLAYER *player;
+    s16 masu;
+    s32 i;
+
+    Hu3DCamInit(2);
+    omInitObjMan(0x50, 0x28);
+    func_8004A208_main();
+    HmfLightMaxSet(1);
+    HmfLightColorSet(0, 0x78, 0x78, 0x78);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -100.0f, 100.0f, 300.0f);
+    MBObjectSetup(0x15, 0x240, 0, 0);
+    space = MBMasuGet(0x2A);
+    MBVecDirGet(&space->coords, &MBMasuGet(0x2B)->coords, &dir);
+    MBMasuArrowAngleAdd(MBVecAngleGet(&dir) + 180.0f);
+    for (i = 0; i < 4; i++) {
+        MBPlayerGet(i)->coin = 10;
+    }
+    func_80105B70_w10();
+    func_80105C28_w10();
+    func_80105D6C_w10();
+    MBMasuEventTblAdd(D_8010B8B0_w10);
+    for (i = 0; i < 4; i++) {
+        player = MBPlayerGet(i);
+        masu = MBMasuLinkMasuIdGet(player->clink, player->cidx);
+        MBPlayerPosMasuSet(i, masu);
+        MBPlayerForwardSet(i);
+    }
+    func_800EBDAC_shared_board();
+    func_800E6FBC_shared_board();
+    func_800E9730_shared_board(1.0f);
+    MBCameraSpeedSet(-1.0f);
+    MBCameraPos3DSet(&MBPlayerGet(-1)->player_obj->coords);
+    omAddPrcObj(func_80109444_w10, 0xEFFF, 0, 0);
+    omAddPrcObj(func_80106574_w10, 0x1005, 0, 0);
+    omPrcSetStatBit(omAddPrcObj(func_8010B434_w10, 0x1005, 0, 0), 0x80);
+    omAddPrcObj(func_80108F28_w10, 0x4800, 0, 0);
+}
