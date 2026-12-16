@@ -1213,7 +1213,23 @@ void func_80107D68_w05(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107DCC_w05);
+extern s16 D_8011D140_w05[];
+void func_80107D68_w05(void);
+void func_80107C40_w05(s16 arg0);
+
+void func_80107DCC_w05(void) {
+    s32 i;
+
+    D_80120740_w05 = NULL;
+    for (i = 0; i < 8; i++) {
+        D_80120748_w05[i] = NULL;
+        D_80120768_w05[i] = NULL;
+        MBKinokoEffKillHookSet(func_80107D68_w05);
+        if (GWBoardFlagCheck(D_8011D140_w05[i]) == 0) {
+            func_80107C40_w05(i);
+        }
+    }
+}
 
 void func_80107E78_w05(s16 arg0) {
     Object *obj;
