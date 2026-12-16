@@ -10,7 +10,8 @@ void func_800E4E30_minigame(omObjData *);
 void func_80088910_main(f32 *, f32, f32, f32);
 
 typedef struct AllFiredUpWork {
-    /* 0x00 */ char unk00[0x20];
+    /* 0x00 */ s8 count;
+    /* 0x01 */ char unk01[0x1F];
     /* 0x20 */ Vec pos;
 } AllFiredUpWork;
 extern s8 D_801099C9_all_fired_up;
@@ -158,7 +159,16 @@ void func_80106C68_all_fired_up(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106CDC_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106F04_all_fired_up);
+void func_80106F04_all_fired_up(omObjData *obj) {
+    AllFiredUpWork *work = obj->data;
+
+    if (D_801099C9_all_fired_up >= work->count) {
+        obj->trans.x += (0.0f - work->pos.x) / 30.0f;
+        obj->trans.y += (0.0f - work->pos.y) / 30.0f;
+        obj->trans.z += (0.0f - work->pos.z) / 30.0f;
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106FAC_all_fired_up);
 
