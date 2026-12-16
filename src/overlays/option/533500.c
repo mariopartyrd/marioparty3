@@ -200,7 +200,7 @@ void func_8010A8DC_option(s32, s32 *, s32 *);
 void func_801096E4_option(s32);
 
 typedef struct OptionCameraState {
-    /* 0x00 */ s32 unk00;
+    /* 0x00 */ Process *unk00;
     /* 0x04 */ char unk04[0x24];
     /* 0x28 */ f32 unk28;
     /* 0x2C */ f32 unk2C;
@@ -228,6 +228,8 @@ typedef struct OptionOrbit {
 extern OptionOrbit D_80114794_option[];
 void func_8010FA7C_option(omObjData *obj);
 void func_80113274_option(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3);
+
+void func_80013350_main(s32);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_801059D0_option);
 
@@ -290,7 +292,20 @@ void func_80105D74_option(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80105DA0_option);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80105E40_option);
+void func_80105E40_option(void) {
+    if (D_801146F0_option.unk00 != NULL) {
+        omDelPrcObj(D_801146F0_option.unk00);
+    } else {
+        while (TRUE) {
+            HuPrcVSleep();
+        }
+    }
+    if (D_801146F0_option.unk34 != -1) {
+        func_80013350_main(0);
+        D_801146F0_option.unk34 = -1;
+    }
+    D_801146F0_option.unk00 = NULL;
+}
 
 void func_80105EB8_option(void) {
     while (TRUE) {
