@@ -165,7 +165,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801084F8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801087DC_eatsa_pizza);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108C50_eatsa_pizza);
+void func_80108C50_eatsa_pizza(void) {
+    HuSprite *sprite;
+    s16 group;
+    s32 i;
+
+    group = D_8010928E_eatsa_pizza;
+    for (i = 0; i < 16; i++) {
+        if (D_80109298_eatsa_pizza[i] != 0) {
+            sprite = HuSprGet(group, i);
+            func_800551AC_main(group, i);
+            if (sprite->unk_8A >= sprite->unk_84->unk10 - 1) {
+                HuSprAttrSet(group, i, 0x8000);
+                D_80109298_eatsa_pizza[i] = 0;
+            }
+        }
+    }
+}
 
 s16 func_80108D1C_eatsa_pizza(s16 sprite, s16 x, s16 y, f32 scale) {
     s32 i;
