@@ -456,7 +456,200 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801078B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80107B8C_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_8010815C_coconut_conk);
+typedef struct CoconutConkState {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ char unkA[0xE];
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+} CoconutConkState;
+
+extern s16 D_8010AF66_coconut_conk;
+extern s32 D_8010AFD0_coconut_conk[];
+extern s16 D_8010B1C2_coconut_conk;
+extern s8 D_8010B1C3_coconut_conk;
+extern u8 D_8010B1CC_coconut_conk;
+extern s16 D_8010B1E0_coconut_conk;
+extern s16 D_8010B1E6_coconut_conk;
+extern s16 D_8010CBB8_coconut_conk;
+extern s8 D_8010CBBA_coconut_conk;
+extern s16 D_8010CBC0_coconut_conk;
+void func_80107690_coconut_conk(omObjData *);
+void func_801076EC_coconut_conk(omObjData *);
+void func_801078BC_coconut_conk(omObjData *);
+void func_80107B8C_coconut_conk(omObjData *);
+void func_8004AE00_main(s16, s16);
+
+void func_8010815C_coconut_conk(omObjData *obj) {
+    CoconutConkState *w;
+    s16 m;
+    s16 rz;
+    s16 prev;
+    s16 v;
+    u16 player;
+
+    w = (CoconutConkState *)&D_8010BCC4_coconut_conk;
+    player = obj->work[0];
+    switch (D_8010B1C8_coconut_conk) {
+        case 1:
+        case 5:
+            break;
+        case 0:
+            switch (w->unk8) {
+                case 0:
+                    w->unk4 = 1;
+                    if (obj->trans.x < 30.0f) {
+                        w->unk8 = 1;
+                    }
+                    break;
+                case 1:
+                    w->unk4 = 2;
+                    if (w->unk18 > 2.5f) {
+                        w->unk8 = 2;
+                    }
+                    break;
+                case 2:
+                    w->unk4 = 0;
+                    rz = obj->rot.z;
+                    if ((rz >= 350.0f || rz <= 5.0f) && obj->trans.x >= -5.0f && obj->trans.x <= 5.0f) {
+                        obj->rot.z = 0.0f;
+                        w->unk4 = 0;
+                        w->unk18 = 0.0f;
+                        w->unk8 = 3;
+                    }
+                    break;
+                case 3:
+                    D_8010CBBA_coconut_conk = 0;
+                    w->unk8 = 0;
+                    break;
+            }
+            func_801076EC_coconut_conk(obj);
+            break;
+        case 2:
+            if (D_8010B1E0_coconut_conk > 0 && D_8010B1CC_coconut_conk == 0) {
+                if (GwPlayer[player].stat & 1) {
+                    func_80107674_coconut_conk((s32)obj);
+                } else {
+                    func_80107690_coconut_conk(obj);
+                }
+                func_801078BC_coconut_conk(obj);
+            }
+            func_80107B8C_coconut_conk(obj);
+            break;
+        case 3:
+            func_80107B8C_coconut_conk(obj);
+            w->unk18 = 0.0f;
+            break;
+        case 4:
+            func_80107B8C_coconut_conk(obj);
+            if (D_8010B1CC_coconut_conk != 0) {
+                break;
+            }
+            switch (w->unk8) {
+                case 0:
+                    func_8001C258_main(obj->model[3], 4, 4);
+                    func_8001C258_main(obj->model[3], 0x4000, 0);
+                    func_8001C92C_main(obj->model[4], 1.0f);
+                    func_8001C258_main(obj->model[4], 4, 0);
+                    Hu3DModelPosSet(obj->model[4], obj->trans.x, obj->trans.y + 20.0f, obj->trans.z);
+                    func_8001C92C_main(obj->model[5], 1.0f);
+                    func_8001C258_main(obj->model[5], 4, 0);
+                    Hu3DModelPosSet(obj->model[5], obj->trans.x, obj->trans.y + 20.0f, obj->trans.z);
+                    func_80105BA4_coconut_conk(obj, 1);
+                    obj->rot.z = 0.0f;
+                    func_8001C5B4_main(obj->model[0], obj->motion[1]);
+                    w->unk1C = 30.0f;
+                    w->unk8 = 1;
+                    break;
+                case 1:
+                    obj->trans.y = func_80105B88_coconut_conk(obj->trans.y, &w->unk1C, 3.0f);
+                    if (obj->trans.y <= 0.0f) {
+                        obj->trans.y = 0.0f;
+                        w->unk8 = 2;
+                        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[2]].unk02, 0, 5, 0);
+                        func_80045ED0_main((D_8010AFD0_coconut_conk[GwPlayer[obj->work[0]].chr] << 16) | 0x2F);
+                    }
+                    w->unk20 -= 9.0f;
+                    if (w->unk20 < 0.0f) {
+                        w->unk20 = 0.0f;
+                    }
+                    func_8001F9E4_main(obj->model[4], w->unk20);
+                    m = obj->model[4];
+                    if (D_800CCF58_main[HmfModelData[m].unk02].unk02 <= HmfModelData[m].unk40) {
+                        func_8001C258_main(m, 4, 4);
+                    }
+                    m = obj->model[5];
+                    if (D_800CCF58_main[HmfModelData[m].unk02].unk02 <= HmfModelData[m].unk40) {
+                        func_8001C258_main(m, 4, 4);
+                    }
+                    break;
+                case 2:
+                    w->unk20 -= 9.0f;
+                    if (w->unk20 < 0.0f) {
+                        w->unk20 = 0.0f;
+                    }
+                    func_8001F9E4_main(obj->model[4], w->unk20);
+                    m = obj->model[4];
+                    if (D_800CCF58_main[HmfModelData[m].unk02].unk02 <= HmfModelData[m].unk40) {
+                        func_8001C258_main(m, 4, 4);
+                    }
+                    m = obj->model[5];
+                    if (D_800CCF58_main[HmfModelData[m].unk02].unk02 <= HmfModelData[m].unk40) {
+                        func_8001C258_main(m, 4, 4);
+                    }
+                    break;
+            }
+            break;
+    }
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    if (++D_8010CBB8_coconut_conk >= 100) {
+        D_8010CBB8_coconut_conk = 0;
+    }
+    prev = D_8010CBC0_coconut_conk;
+    if (prev == -1) {
+        D_8010CBC0_coconut_conk = func_8004AC98_main(D_8010AF66_coconut_conk, obj->work[0]);
+        if (D_8010CBC0_coconut_conk == prev) {
+            return;
+        }
+        D_8010B1E6_coconut_conk = -400;
+        HuAudFXPitchSet(D_8010CBC0_coconut_conk, -400);
+        D_8010B1C2_coconut_conk = 0;
+        func_8004AAD0_main(D_8010CBC0_coconut_conk, D_8010B1C3_coconut_conk);
+        if (D_8010CBC0_coconut_conk == prev) {
+            return;
+        }
+    }
+    if (D_8010B1C8_coconut_conk >= 3) {
+        return;
+    }
+    if (!(D_8010CBB8_coconut_conk & 1)) {
+        D_8010B1E6_coconut_conk = fabs(w->unk18 * 60.0f) + 0.0;
+        if (D_8010B1E6_coconut_conk > 400) {
+            D_8010B1E6_coconut_conk = 400;
+        } else if (D_8010B1E6_coconut_conk < 0) {
+            D_8010B1E6_coconut_conk = 0;
+        }
+        HuAudFXPitchSet(D_8010CBC0_coconut_conk, D_8010B1E6_coconut_conk);
+    } else {
+        D_8010B1C2_coconut_conk = fabs(w->unk18 * 20.0f) + 0.0;
+        if (D_8010B1C2_coconut_conk > 125) {
+            D_8010B1C2_coconut_conk = 125;
+        } else if (D_8010B1C2_coconut_conk < 0) {
+            D_8010B1C2_coconut_conk = 0;
+        }
+        func_8004AAD0_main(D_8010CBC0_coconut_conk, D_8010B1C3_coconut_conk);
+    }
+    v = (obj->trans.x + 450.0f) * 0.143f;
+    if (v < 0) {
+        v = 0;
+    } else if (v >= 128) {
+        v = 127;
+    }
+    func_8004AE00_main(D_8010CBC0_coconut_conk, v);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801089DC_coconut_conk);
 
