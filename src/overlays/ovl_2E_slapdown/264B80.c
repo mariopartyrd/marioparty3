@@ -254,7 +254,32 @@ void func_80106338_slapdown(omObjData *obj, s16 motion, s16 attr, s16 flag, s16 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801063D4_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80106534_slapdown);
+f32 func_80106534_slapdown(f32 cur, f32 target, f32 step) {
+    f32 diff = target - cur;
+    f32 delta;
+
+    if (diff < 0.0f) {
+        diff = -diff;
+    }
+    if (diff < step) {
+        return target;
+    }
+    if (cur < target) {
+        if (diff > 180.0f) {
+            cur = func_801059BC_slapdown(cur, -step);
+        } else {
+            cur = func_801059BC_slapdown(cur, step);
+        }
+    } else if (target < cur) {
+        if (diff > 180.0f) {
+            delta = step;
+        } else {
+            delta = -step;
+        }
+        cur = func_801059BC_slapdown(cur, delta);
+    }
+    return cur;
+}
 
 void func_80106600_slapdown(void) {
 }

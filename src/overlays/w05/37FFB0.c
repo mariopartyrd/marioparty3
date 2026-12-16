@@ -1158,7 +1158,26 @@ void func_80107744_w05(void) {
     omOvlGotoEx(0x47, 0, 0x192U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107780_w05);
+void func_80118464_w05(void);
+
+void func_80107780_w05(void) {
+    omInitObjMan(10, 0);
+    MBMoveMasuSet(0, 0, 0);
+    MBMoveMasuSet(1, 0, 0);
+    MBMoveMasuSet(2, 0, 0);
+    MBMoveMasuSet(3, 0, 0);
+    GWBoardFlagSet(3);
+    func_801059F8_w05();
+    GwSystem.bank_coins = 0;
+    GwSystem.slow_dice_flags = 0;
+    GwSystem.forceShopHost = 0;
+    GwSystem.wackyWatchUsedState = 0;
+    GwSystem.boardData.halfWordBytes[0] = 0;
+    func_80118464_w05();
+    GwSystem.boardData.halfWordBytes[3] = 0;
+    GwSystem.boardData.halfWordBytes[4] = 1;
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010782C_w05);
 
@@ -1213,7 +1232,23 @@ void func_80107D68_w05(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107DCC_w05);
+extern s16 D_8011D140_w05[];
+void func_80107D68_w05(void);
+void func_80107C40_w05(s16 arg0);
+
+void func_80107DCC_w05(void) {
+    s32 i;
+
+    D_80120740_w05 = NULL;
+    for (i = 0; i < 8; i++) {
+        D_80120748_w05[i] = NULL;
+        D_80120768_w05[i] = NULL;
+        MBKinokoEffKillHookSet(func_80107D68_w05);
+        if (GWBoardFlagCheck(D_8011D140_w05[i]) == 0) {
+            func_80107C40_w05(i);
+        }
+    }
+}
 
 void func_80107E78_w05(s16 arg0) {
     Object *obj;
@@ -1406,7 +1441,33 @@ void func_80108720_w05(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80108798_w05);
+s32 func_80108798_w05(void) {
+    s32 ret = 1;
+    s32 i;
+    s32 item;
+
+    for (i = 0; i < 3; i++) {
+        item = GwPlayer[GwSystem.current_player_index].itemNo[i];
+        switch (GwSystem.boardData.halfWordBytes[2]) {
+            case 0:
+                if (item == 1) {
+                    ret = 0;
+                }
+                break;
+            case 1:
+                if (item == 0) {
+                    ret = 0;
+                }
+                break;
+            case 2:
+                if (item == 2) {
+                    ret = 0;
+                }
+                break;
+        }
+    }
+    return ret;
+}
 
 void func_80108830_w05(s32 masu, s32 nextLink, s32 nextIdx) {
     GW_PLAYER *player = MBPlayerGet(-1);
@@ -6603,7 +6664,35 @@ void func_80118CF8_w05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80118E2C_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801191C0_w05);
+extern Object *D_801207C4_w05;
+extern Object *D_801207C8_w05;
+
+void func_801191C0_w05(void) {
+    Object *obj;
+    s16 space;
+
+    obj = MBModelCreate(13, NULL);
+    D_801207C4_w05 = obj;
+    MBModelTempAllocFree(obj);
+    space = 0x97;
+    if (GwSystem.boardData.halfWordBytes[3] != 0) {
+        space = 0x7F;
+    }
+    HuVecCopy3F(&obj->coords, &MBMasuGet(space)->coords);
+    HuVecCopyXYZ(&obj->scale, 1.3f, 1.3f, 1.3f);
+    obj = MBModelCreate(13, NULL);
+    D_801207C8_w05 = obj;
+    MBModelTempAllocFree(obj);
+    space = 0x71;
+    if (GwSystem.boardData.halfWordBytes[4] != 0) {
+        space = 0x85;
+    }
+    HuVecCopy3F(&obj->coords, &MBMasuGet(space)->coords);
+    HuVecCopyXYZ(&obj->scale, 1.3f, 1.3f, 1.3f);
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801192AC_w05);
 
@@ -6648,7 +6737,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011AD34_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011AEA4_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011BB74_w05);
+void func_8011AEA4_w05(void);
+
+void func_8011BB74_w05(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    switch (MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+        case 0x96:
+            if (GwSystem.boardData.halfWordBytes[3] == 0) {
+                func_8011AEA4_w05();
+            }
+            break;
+        case 0x7E:
+            if (GwSystem.boardData.halfWordBytes[3] != 0) {
+                func_8011AEA4_w05();
+            }
+            break;
+        case 0x70:
+            if (GwSystem.boardData.halfWordBytes[4] == 0) {
+                func_8011AEA4_w05();
+            }
+            break;
+        default:
+            if (GwSystem.boardData.halfWordBytes[4] != 0) {
+                func_8011AEA4_w05();
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011BC40_w05);
 

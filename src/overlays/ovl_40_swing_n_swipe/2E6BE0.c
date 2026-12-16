@@ -11,7 +11,7 @@ s32 func_8000B13C_main(s32);
 void func_80106704_swing_n_swipe(void);
 
 void func_80105CDC_swing_n_swipe(void);
-void func_8010B840_swing_n_swipe(s32, s32, s32, s32, s32);
+s16 func_8010B840_swing_n_swipe(s32 file, u16 attr, u16 pri, s16 x, s16 y);
 void func_80106764_swing_n_swipe(omObjData *);
 void func_80107CEC_swing_n_swipe(omObjData *);
 void func_8010A0E4_swing_n_swipe(omObjData *);
@@ -168,7 +168,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A780_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A994_swing_n_swipe);
+typedef struct SwingBallSlot {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ char unk02[6];
+} SwingBallSlot;
+extern u16 D_8010C15E_swing_n_swipe;
+extern SwingBallSlot D_8010C190_swing_n_swipe[];
+
+void func_8010A994_swing_n_swipe(void) {
+    s16 ball = D_8010C15E_swing_n_swipe;
+
+    if (D_8010C154_swing_n_swipe == 3) {
+        HmfModelData[D_8010C190_swing_n_swipe[ball].model].pos.y -= 10.0f;
+        if (HmfModelData[D_8010C190_swing_n_swipe[ball].model].pos.y <= 0.0f) {
+            HmfModelData[D_8010C190_swing_n_swipe[ball].model].pos.y = 0.0f;
+            D_8010C154_swing_n_swipe = 0;
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", D_8010C034_swing_n_swipe);
 
@@ -196,7 +213,14 @@ void func_8010B100_swing_n_swipe(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B23C_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B840_swing_n_swipe);
+s16 func_8010B840_swing_n_swipe(s32 file, u16 attr, u16 pri, s16 x, s16 y) {
+    u16 slot = InitEspriteSlot(func_8000B838_main(file), 0, 0);
+
+    func_8000BC48_main(slot, attr);
+    func_8000BCC8_main(slot, pri);
+    func_8000BBD4_main(slot, x, y);
+    return slot;
+}
 
 s16 func_8010B8EC_swing_n_swipe(s32 id) {
     s32 ret = func_8000B13C_main(id);

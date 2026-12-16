@@ -16,7 +16,8 @@ void func_800E4E30_minigame(omObjData *);
 void func_80088910_main(f32 *, f32, f32, f32);
 
 typedef struct AllFiredUpWork {
-    /* 0x00 */ char unk00[0x20];
+    /* 0x00 */ s8 count;
+    /* 0x01 */ char unk01[0x1F];
     /* 0x20 */ Vec pos;
 } AllFiredUpWork;
 extern s8 D_801099C9_all_fired_up;
@@ -117,7 +118,10 @@ typedef struct AllFiredUpFlame {
     /* 0x00 */ s8 count;
     /* 0x04 */ f32 speed;
     /* 0x08 */ f32 scale;
-    /* 0x0C */ char unk0C[0x2C];
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[0x20];
     /* 0x38 */ u8 landed;
 } AllFiredUpFlame;
 
@@ -148,7 +152,29 @@ void func_801067CC_all_fired_up(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801068F8_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106B7C_all_fired_up);
+void func_80106B7C_all_fired_up(void) {
+    omObjData *first;
+    omObjData *obj;
+    AllFiredUpFlame *src;
+    AllFiredUpFlame *work;
+
+    D_801099C9_all_fired_up++;
+    first = D_80109B00_all_fired_up[0];
+    obj = D_80109B00_all_fired_up[D_801099C9_all_fired_up - 1];
+    src = first->data;
+    work = obj->data;
+    obj->trans.x = first->trans.x;
+    obj->trans.y = first->trans.y;
+    obj->trans.z = first->trans.z;
+    work->scale = src->scale;
+    work->unk0C = src->unk0C;
+    work->unk14 = src->unk14;
+    work->unk10 = src->unk10;
+    func_8001C258_main(obj->model[0], 4, 0);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], work->scale, work->scale, work->scale);
+    func_8001C258_main(obj->model[1], 4, 0);
+}
 
 void func_80106C68_all_fired_up(void) {
     AllFiredUpWork *work;
@@ -164,7 +190,16 @@ void func_80106C68_all_fired_up(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106CDC_all_fired_up);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106F04_all_fired_up);
+void func_80106F04_all_fired_up(omObjData *obj) {
+    AllFiredUpWork *work = obj->data;
+
+    if (D_801099C9_all_fired_up >= work->count) {
+        obj->trans.x += (0.0f - work->pos.x) / 30.0f;
+        obj->trans.y += (0.0f - work->pos.y) / 30.0f;
+        obj->trans.z += (0.0f - work->pos.z) / 30.0f;
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106FAC_all_fired_up);
 

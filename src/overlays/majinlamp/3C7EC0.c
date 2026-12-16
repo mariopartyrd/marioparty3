@@ -8,7 +8,7 @@ void func_80107DD8_majinlamp(omObjData *);
 
 void func_80107E64_majinlamp(void);
 
-extern s32 D_80108350_majinlamp[32];
+extern omObjData *D_80108350_majinlamp[32];
 
 extern s16 D_80108338_majinlamp;
 extern s16 D_8010833A_majinlamp;
@@ -58,15 +58,89 @@ void func_80105A20_majinlamp(void) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
-        D_80108350_majinlamp[i] = 0;
+        D_80108350_majinlamp[i] = NULL;
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105A50_majinlamp);
+void func_80105B14_majinlamp(omObjData *);
+void func_80105E2C_majinlamp(omObjData *);
+void func_801067EC_majinlamp(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105B14_majinlamp);
+void func_80105A50_majinlamp(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80105CA8_majinlamp);
+    for (i = 0; i < 32; i++) {
+        omObjData *obj = D_80108350_majinlamp[i];
+
+        if (obj == NULL) {
+            continue;
+        }
+        if (obj->func == func_80105B14_majinlamp || obj->func == func_80105E2C_majinlamp || obj->func == func_801067EC_majinlamp) {
+            if (D_80108350_majinlamp[i]->stat & 4) {
+                D_80108350_majinlamp[i]->data = NULL;
+                omDelObj(D_80108350_majinlamp[i]);
+            }
+        }
+    }
+}
+
+void func_80105B14_majinlamp(omObjData *obj) {
+    Object *target = obj->data;
+
+    obj->work[1]--;
+    if (target == NULL) {
+        if (obj->work[1] == 0) {
+            GwPlayer[obj->work[0]].player_obj->coords.x = obj->trans.x;
+            GwPlayer[obj->work[0]].player_obj->coords.y = obj->trans.y;
+            GwPlayer[obj->work[0]].player_obj->coords.z = obj->trans.z;
+            omDelObj(obj);
+            return;
+        }
+        GwPlayer[obj->work[0]].player_obj->coords.x += obj->scale.x;
+        GwPlayer[obj->work[0]].player_obj->coords.y += obj->scale.y;
+        GwPlayer[obj->work[0]].player_obj->coords.z += obj->scale.z;
+        return;
+    }
+    if (obj->work[1] == 0) {
+        target->coords.x = obj->trans.x;
+        target->coords.y = obj->trans.y;
+        target->coords.z = obj->trans.z;
+        obj->data = NULL;
+        omDelObj(obj);
+        return;
+    }
+    target->coords.x += obj->scale.x;
+    target->coords.y += obj->scale.y;
+    target->coords.z += obj->scale.z;
+}
+
+omObjData *func_80105CA8_majinlamp(s32 player, Vec *pos, s32 time, Object *target) {
+    omObjData *obj = omAddObj(0x1000, 0, 0, -1, func_80105B14_majinlamp);
+    s32 i;
+
+    obj->work[0] = player;
+    obj->work[1] = time;
+    obj->trans.x = pos->x;
+    obj->trans.y = pos->y;
+    obj->trans.z = pos->z;
+    if (target == NULL) {
+        obj->scale.x = (pos->x - GwPlayer[player].player_obj->coords.x) / time;
+        obj->scale.y = (pos->y - GwPlayer[player].player_obj->coords.y) / time;
+        obj->scale.z = (pos->z - GwPlayer[player].player_obj->coords.z) / time;
+    } else {
+        obj->scale.x = (pos->x - target->coords.x) / time;
+        obj->scale.y = (pos->y - target->coords.y) / time;
+        obj->scale.z = (pos->z - target->coords.z) / time;
+    }
+    obj->data = target;
+    for (i = 0; i < 32; i++) {
+        if (D_80108350_majinlamp[i] == NULL) {
+            D_80108350_majinlamp[i] = obj;
+            break;
+        }
+    }
+    return obj;
+}
 
 #define MJL_ARC(o, f) (sinf((f32)(o)->work[1] * 180.0f / (f32)(o)->work[2] * M_DTOR) * (o)->rot.f - sinf((f32)((o)->work[1] + 1) * 180.0f / (f32)(o)->work[2] * M_DTOR) * (o)->rot.f)
 
@@ -106,13 +180,155 @@ void func_80105E2C_majinlamp(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80106634_majinlamp);
+void func_80105E2C_majinlamp(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801067EC_majinlamp);
+omObjData *func_80106634_majinlamp(s32 target, Vec *pos, s32 time, Vec *rot) {
+    s32 player = -1;
+    omObjData *obj = omAddObj(0x1000, 0, 0, -1, func_80105E2C_majinlamp);
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_801069B8_majinlamp);
+    if (target >= 0) {
+        player = target;
+        target = 0;
+        obj->work[0] = player;
+    }
+    obj->work[1] = time;
+    obj->work[2] = time;
+    obj->trans.x = pos->x;
+    obj->trans.y = pos->y;
+    obj->trans.z = pos->z;
+    if (target == 0) {
+        obj->scale.x = (pos->x - GwPlayer[player].player_obj->coords.x) / time;
+        obj->scale.y = (pos->y - GwPlayer[player].player_obj->coords.y) / time;
+        obj->scale.z = (pos->z - GwPlayer[player].player_obj->coords.z) / time;
+    } else {
+        obj->scale.x = (pos->x - ((Object *)target)->coords.x) / time;
+        obj->scale.y = (pos->y - ((Object *)target)->coords.y) / time;
+        obj->scale.z = (pos->z - ((Object *)target)->coords.z) / time;
+    }
+    obj->rot.x = rot->x;
+    obj->rot.y = rot->y;
+    obj->rot.z = rot->z;
+    obj->data = (void *)target;
+    for (i = 0; i < 32; i++) {
+        if (D_80108350_majinlamp[i] == NULL) {
+            D_80108350_majinlamp[i] = obj;
+            break;
+        }
+    }
+    return obj;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/majinlamp/3C7EC0", func_80106BB0_majinlamp);
+void func_801067EC_majinlamp(omObjData *obj) {
+    Object *target = obj->data;
+
+    obj->work[1]--;
+    if (target == NULL) {
+        if (obj->work[1] == 0) {
+            GwPlayer[obj->work[0]].player_obj->rot.x = obj->rot.x;
+            GwPlayer[obj->work[0]].player_obj->rot.y = obj->rot.y;
+            GwPlayer[obj->work[0]].player_obj->rot.z = obj->rot.z;
+            omDelObj(obj);
+            return;
+        }
+        obj->scale.y += obj->scale.x;
+        GwPlayer[obj->work[0]].player_obj->rot.x = sinf(obj->scale.y * (M_PI / 180.0));
+        GwPlayer[obj->work[0]].player_obj->rot.y = 0.0f;
+        GwPlayer[obj->work[0]].player_obj->rot.z = cosf(obj->scale.y * (M_PI / 180.0));
+    } else {
+        if (obj->work[1] == 0) {
+            target->rot.x = obj->rot.x;
+            target->rot.y = obj->rot.y;
+            target->rot.z = obj->rot.z;
+            obj->data = NULL;
+            omDelObj(obj);
+            return;
+        }
+        obj->scale.y += obj->scale.x;
+        target->rot.x = sinf(obj->scale.y * (M_PI / 180.0));
+        target->rot.y = 0.0f;
+        target->rot.z = cosf(obj->scale.y * (M_PI / 180.0));
+    }
+}
+
+void MBVecDirGet(Vec *arg0, Vec *arg1, Vec *arg2);
+f32 MBVecAngleGet(Vec *arg0);
+
+omObjData *func_801069B8_majinlamp(s32 player, Vec *target, s32 time, Object *model) {
+    Vec dir;
+    omObjData *obj;
+    f32 start;
+    f32 end;
+    s32 i;
+
+    if (model == NULL) {
+        MBVecDirGet(&GwPlayer[player].player_obj->coords, target, &dir);
+    } else {
+        MBVecDirGet(&model->coords, target, &dir);
+    }
+    obj = omAddObj(0x1000, 0, 0, -1, func_801067EC_majinlamp);
+    obj->work[0] = player;
+    obj->work[1] = time;
+    obj->rot.x = dir.x;
+    obj->rot.y = dir.y;
+    obj->rot.z = dir.z;
+    if (model == NULL) {
+        start = MBVecAngleGet(&GwPlayer[player].player_obj->rot);
+        end = MBVecAngleGet(&dir);
+        if (end < start) {
+            if (start - end >= 180.0f) {
+                end += 360.0f;
+            }
+        } else if (end - start >= 180.0f) {
+            start += 360.0f;
+        }
+    } else {
+        start = MBVecAngleGet(&model->rot);
+        end = MBVecAngleGet(&dir);
+        if (end < start) {
+            if (start - end >= 180.0f) {
+                end += 360.0f;
+            }
+        } else if (end - start >= 180.0f) {
+            start += 360.0f;
+        }
+    }
+    obj->scale.y = start;
+    obj->scale.x = (end - start) / time;
+    obj->data = model;
+    for (i = 0; i < 32; i++) {
+        if (D_80108350_majinlamp[i] == NULL) {
+            D_80108350_majinlamp[i] = obj;
+            break;
+        }
+    }
+    return obj;
+}
+
+void func_8001E888_main(s16, s32, f32, s32, s32, char *, s32);
+extern s32 D_80108124_majinlamp;
+extern Object *D_80108330_majinlamp;
+
+void func_80106BB0_majinlamp(omObjData *obj) {
+    func_8001E888_main(D_80108330_majinlamp->omObj1->model[0], 0, obj->trans.x, 64, 64, "bg_in", 0);
+    obj->trans.x += 1.0f;
+    if (D_80108124_majinlamp != 0) {
+        func_8001E888_main(D_80108330_majinlamp->omObj1->model[0], 0, obj->trans.y, 64, 64, "bg_out", 0);
+        obj->trans.y += 1.0f;
+    }
+    if (obj->trans.x >= 64.0f) {
+        obj->trans.x -= 64.0f;
+    }
+    if (obj->trans.y >= 64.0f) {
+        obj->trans.y -= 64.0f;
+    }
+    if (obj->trans.x <= -64.0f) {
+        obj->trans.x += 64.0f;
+    }
+    if (obj->trans.y <= -64.0f) {
+        obj->trans.y += 64.0f;
+    }
+}
 
 typedef struct MajinLampHolder {
     /* 0x00 */ char pad0[0x24];

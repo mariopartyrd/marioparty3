@@ -1131,7 +1131,25 @@ void func_80107744_w04(void) {
     omOvlGotoEx(0x47, 0, 0x192U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80107780_w04);
+void func_80107780_w04(void) {
+    omInitObjMan(10, 0);
+    MBMoveMasuSet(0, 0, 0);
+    MBMoveMasuSet(1, 0, 0);
+    MBMoveMasuSet(2, 0, 0);
+    MBMoveMasuSet(3, 0, 0);
+    GWBoardFlagSet(3);
+    func_801059F8_w04();
+    GwSystem.bank_coins = 0;
+    GwSystem.slow_dice_flags = 0;
+    GwSystem.forceShopHost = 0;
+    GwSystem.wackyWatchUsedState = 0;
+    GwSystem.boardData.halfWordBytes[0] = 1;
+    GwSystem.boardData.halfWordBytes[1] = 1;
+    GwSystem.boardData.halfWordBytes[2] = 1;
+    GwSystem.boardData.halfWordBytes[3] = 0;
+    GwSystem.boardData.halfWordBytes[4] = 0;
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80107828_w04);
 
@@ -1186,7 +1204,22 @@ void func_80107D0C_w04(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80107D70_w04);
+extern s16 D_8011B83C_w04[];
+void func_80107D0C_w04(void);
+
+void func_80107D70_w04(void) {
+    s32 i;
+
+    D_8011DFF0_w04 = NULL;
+    for (i = 0; i < 8; i++) {
+        D_8011DFF8_w04[i] = NULL;
+        D_8011E018_w04[i] = NULL;
+        MBKinokoEffKillHookSet(func_80107D0C_w04);
+        if (GWBoardFlagCheck(D_8011B83C_w04[i]) == 0) {
+            func_80107BE4_w04(i);
+        }
+    }
+}
 
 void func_80107E1C_w04(s16 arg0) {
     Object *obj;
@@ -1434,7 +1467,20 @@ void func_80108934_w04(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801089B0_w04);
+extern s16 D_8011C048_w04[3][3];
+extern s32 D_8011C05C_w04[];
+extern void *D_8011BAEC_w04[];
+
+void func_801089B0_w04(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x5C && !(player->rev & 0x80)) {
+        MBMoveNextMasuSet(-1, 6, 0);
+        player->rev &= ~1;
+    } else {
+        func_80116024_w04(D_8011C048_w04, D_8011C05C_w04, D_8011BAEC_w04);
+    }
+}
 
 void func_80108A58_w04(void) {
     if (MBPlayerGet(-1)->rev & 0x80) {
@@ -1477,7 +1523,20 @@ void func_80108B4C_w04(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80108C00_w04);
+extern s16 D_8011C168_w04[3][3];
+extern s32 D_8011C17C_w04[];
+extern void *D_8011BC84_w04[];
+
+void func_80108C00_w04(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x39 && !(player->rev & 0x80)) {
+        MBMoveNextMasuSet(-1, 1, 0);
+        player->rev &= ~1;
+    } else {
+        func_80116024_w04(D_8011C168_w04, D_8011C17C_w04, D_8011BC84_w04);
+    }
+}
 
 void func_80108CA8_w04(void) {
     if ((MBPlayerGet(-1)->rev & 0x80) && mbWalkNum != 0) {
@@ -6800,7 +6859,23 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801191B8_w04);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_80119FCC_w04);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011A4E0_w04);
+void func_80119FCC_w04(s32, s32);
+
+void func_8011A4E0_w04(s32 index) {
+    Vec pos;
+    SpaceData *space = MBMasuGet(D_8011B9BC_w04[index]);
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    HuVecCopy3F(&pos, &player->player_obj->coords);
+    MBCameraFocusModeSet(4);
+    MBCameraFocusVecSet(&pos);
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&pos, &space->coords, &pos, 15));
+    HuPrcChildWait();
+    func_80119FCC_w04(index, 0);
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&pos, &player->player_obj->coords, &pos, 10));
+    HuPrcChildWait();
+    MBCameraFocusModeSet(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011A5DC_w04);
 
@@ -6839,7 +6914,30 @@ void func_8011A858_w04(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_8011A91C_w04);
+void func_80119FCC_w04(s32, s32);
+
+void func_8011A91C_w04(void) {
+    Vec pos;
+    SpaceData *space = MBMasuGet(D_8011B9BC_w04[0]);
+
+    if (GwSystem.current_turn >= 2) {
+        HuVecCopy3F(&pos, &space->coords);
+        MBCameraFocusModeSet(4);
+        MBCameraFocusVecSet(&pos);
+        HuPrcSleep(2);
+        MBPlayerPosFixSet(0, 1);
+        MBPlayerPosFixSet(1, 1);
+        MBPlayerPosFixSet(2, 1);
+        MBPlayerPosFixSet(3, 1);
+        HuPrcChildLink(HuPrcCurrentGet(), func_800F29EC_shared_board());
+        HuPrcChildWait();
+        func_80119FCC_w04(-1, 1);
+        HuPrcChildLink(HuPrcCurrentGet(), func_800F292C_shared_board());
+        HuPrcChildWait();
+        MBCameraFocusModeSet(1);
+        HuPrcSleep(5);
+    }
+}
 
 void func_8011AA10_w04() {
     Hu3DCamInit(2);

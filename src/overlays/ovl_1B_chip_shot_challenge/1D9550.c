@@ -107,7 +107,9 @@ typedef struct ChipShotBallWork {
     /* 0x52 */ u8 unk52;
     /* 0x53 */ u8 unk53;
     /* 0x54 */ u8 unk54;
-    /* 0x55 */ char unk55[0x1F];
+    /* 0x55 */ char unk55[7];
+    /* 0x5C */ Vec slide;
+    /* 0x68 */ char unk68[0xC];
     /* 0x74 */ f32 unk74;
     /* 0x78 */ s32 unk78;
     /* 0x7C */ s32 unk7C;
@@ -135,7 +137,21 @@ void func_801073D4_chip_shot_challenge(s16);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_801059A0_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80105DE0_chip_shot_challenge);
+s32 func_80105DE0_chip_shot_challenge(s32 player) {
+    s32 score[4];
+    s32 i;
+    s32 rank;
+
+    for (i = 0; i < 4; i++) {
+        score[i] = GwPlayer[i].star * 1000 + GwPlayer[i].coin;
+    }
+    for (i = 0, rank = 0; i < 4; i++) {
+        if (i != player && score[player] < score[i]) {
+            rank++;
+        }
+    }
+    return rank;
+}
 
 void func_80105E8C_chip_shot_challenge(void) {
     if (WipeStatGet() == 0) {
@@ -545,6 +561,21 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_8010A04C_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_8010A3DC_chip_shot_challenge);
+extern f32 D_8010A834_chip_shot_challenge;
+extern s32 D_8010AAA0_chip_shot_challenge;
+
+void func_8010A3DC_chip_shot_challenge(omObjData *obj, Vec *up) {
+    ChipShotBallWork *work = obj->data;
+
+    if (D_8010AAA0_chip_shot_challenge == 1 && work->unk38 == 1000.0f) {
+        work->slide.x = up->x * D_8010A834_chip_shot_challenge;
+        work->slide.y = up->y;
+        work->slide.z = up->z * D_8010A834_chip_shot_challenge;
+    } else {
+        work->slide.x = 0.0f;
+        work->slide.y = 0.0f;
+        work->slide.z = 0.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_8010A454_chip_shot_challenge);

@@ -37,6 +37,7 @@ extern u8 D_80107550_last5;
 typedef struct L5Spr {
     char pad0[0xA];
     s16 group;
+    s16 *sprites;
 } L5Spr;
 extern L5Spr *D_80107578_last5;
 
@@ -74,7 +75,47 @@ void func_80105AAC_last5(s16 window) {
     func_800EE2C0_shared_board(window);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105B04_last5);
+s16 func_80105B04_last5(s32 mess, u32 ins0, u32 ins1, u32 ins2, u32 ins3, u32 ins4, s16 x, s16 y) {
+    Last5Size size;
+    s16 window;
+
+    if (ins0 != 0) {
+        func_8006022C_main(ins0, 0);
+    }
+    if (ins1 != 0) {
+        func_8006022C_main(ins1, 1);
+    }
+    if (ins2 != 0) {
+        func_8006022C_main(ins2, 2);
+    }
+    if (ins3 != 0) {
+        func_8006022C_main(ins3, 3);
+    }
+    if (ins4 != 0) {
+        func_8006022C_main(ins4, 4);
+    }
+    func_80060394_main(1, &size.w, mess);
+    window = func_80105A68_last5(&size, x, y);
+    if (ins0 != 0) {
+        func_8005B6BC_main(window, ins0, 0);
+    }
+    if (ins1 != 0) {
+        func_8005B6BC_main(window, ins1, 1);
+    }
+    if (ins2 != 0) {
+        func_8005B6BC_main(window, ins2, 2);
+    }
+    if (ins3 != 0) {
+        func_8005B6BC_main(window, ins3, 3);
+    }
+    if (ins4 != 0) {
+        func_8005B6BC_main(window, ins4, 4);
+    }
+    func_8005B43C_main(window, mess, -1, -1);
+    func_80061388_main(window);
+    func_800EE2C0_shared_board(window);
+    return window;
+}
 
 void func_80105C9C_last5(s16 arg0) {
     func_80061A5C_main(arg0, 0);
@@ -97,7 +138,34 @@ void func_80105CD4_last5(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/last5/3C6310", func_80105DEC_last5);
+L5Spr *func_800F2C48_shared_board(s16, s16);
+void func_800F2CA4_shared_board(L5Spr *);
+
+void func_80105DEC_last5(void) {
+    void *data;
+    omObjData *obj;
+
+    D_80107578_last5 = func_800F2C48_shared_board(2, 0);
+    data = DataRead(0x1301DE);
+    D_80107578_last5->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_80107578_last5->group, 0, D_80107578_last5->sprites[0], 0);
+    HuSprPriSet(D_80107578_last5->group, 0, 0x11);
+    HuSprAttrSet(D_80107578_last5->group, 0, 0x1000);
+    func_80054904_main(D_80107578_last5->group, 0, 160, 100);
+    data = DataRead(0x1301DF);
+    D_80107578_last5->sprites[1] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(D_80107578_last5->group, 1, D_80107578_last5->sprites[1], 3);
+    HuSprPriSet(D_80107578_last5->group, 1, 0x10);
+    HuSprAttrSet(D_80107578_last5->group, 1, 0x1000);
+    func_80054904_main(D_80107578_last5->group, 1, 160, 100);
+    obj = omAddObj(0x1000, 0, 0, -1, func_80105CD4_last5);
+    HuPrcSleep(30);
+    omDelObj(obj);
+    func_800F2CA4_shared_board(D_80107578_last5);
+    HuPrcSleep(10);
+}
 
 void func_80105F9C_last5(void) {
     s32 angle = 0;
