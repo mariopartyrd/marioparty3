@@ -253,7 +253,66 @@ void func_8010A744_cosmic_coaster(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18EB30", func_8010A838_cosmic_coaster);
+typedef struct CcLitObj {
+    /* 0x00 */ char unk00[0x18];
+    /* 0x18 */ Vec trans;
+    /* 0x24 */ char unk24[0x1C];
+    /* 0x40 */ s16 *model;
+    /* 0x44 */ char unk44[4];
+    /* 0x48 */ f32 nearest;
+    /* 0x4C */ u32 unk4C;
+    /* 0x50 */ u32 state;
+} CcLitObj;
+CcLitObj **func_80047DBC_main(s16);
+void func_8010B5C4_cosmic_coaster(s32 value);
+f32 HuSqrtf(f32);
+
+void func_8010A838_cosmic_coaster(omObjData *obj) {
+    CcDepth *depth = D_8010C3B0_cosmic_coaster[obj->work[2]]->data;
+    CcLitObj **list;
+    CcLitObj *lit;
+    f32 dist;
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    s32 i;
+    u32 r;
+    u32 g;
+    u32 b;
+
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, depth->z - obj->trans.z);
+    omSetSca(obj, 2.5f, 2.5f, 2.5f);
+    Hu3DModelScaleSet(obj->model[0], 2.5f, 2.5f, 2.5f);
+    func_8001FBFC_main(obj->model[0], 69.0f, 69.0f, 69.0f);
+    func_8001FBBC_main(obj->model[0], 255, 255, 255);
+    list = func_80047DBC_main(obj->work[2]);
+    for (i = 0; i < 55; i++) {
+        if (list[i] == NULL) {
+            continue;
+        }
+        lit = list[i];
+        if (lit->state != 4) {
+            dist = HuSqrtf((lit->trans.x - obj->trans.x) * (lit->trans.x - obj->trans.x) + (lit->trans.y - obj->trans.y) * (lit->trans.y - obj->trans.y) + (lit->trans.z - obj->trans.z) * (lit->trans.z - obj->trans.z));
+            if (!(dist > 1600.0f) && !(lit->nearest < dist)) {
+                lit->nearest = dist;
+                nx = (obj->trans.x - lit->trans.x) / dist * 127.0f;
+                ny = (obj->trans.y - lit->trans.y) / dist * 127.0f;
+                nz = (obj->trans.z - lit->trans.z) / dist * 127.0f;
+                r = (1600.0f - dist) * 0.159375f;
+                g = (1600.0f - dist) * 0.159375f;
+                b = (1600.0f - dist) * 0.159375f;
+                HmfLightColorSet(lit->model[0], r, g, b);
+                HmfLightDirSet(lit->model[0], nx, ny, nz);
+            }
+        }
+    }
+    if (depth->z - obj->trans.z >= 5900.0f || obj->unk10 == 1) {
+        func_8010B5C4_cosmic_coaster((s32)obj);
+        func_8001ACDC_main(obj->model[0]);
+        D_8010C3C4_cosmic_coaster->model[obj->work[0]] = -1;
+        omDelObj(obj);
+    }
+}
 
 void func_8010ABE0_cosmic_coaster(void) {
     CcSpawnEntry *entry;
