@@ -136,6 +136,8 @@ extern s16 D_8010B858_crazy_cogs[];
 
 extern f32 D_8010B9A8_crazy_cogs;
 
+extern f32 D_8010DE14_crazy_cogs;
+
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
 }
@@ -370,7 +372,19 @@ void func_80106910_crazy_cogs(void) {
     D_8010BAF8_crazy_cogs = omAddObj(1100, 2, 0, -1, func_8010683C_crazy_cogs);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010694C_crazy_cogs);
+void func_8010694C_crazy_cogs(omObjData *obj) {
+    switch (D_8010DE60_crazy_cogs) {
+        case 1:
+            obj->rot.y = func_801059BC_crazy_cogs(obj->rot.y, -D_8010DE14_crazy_cogs);
+            break;
+        case 2:
+            obj->rot.y = func_801059BC_crazy_cogs(obj->rot.y, D_8010DE14_crazy_cogs);
+            break;
+        case 0:
+            break;
+    }
+    Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
+}
 
 void func_801069DC_crazy_cogs(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x260004, 0xB9);
