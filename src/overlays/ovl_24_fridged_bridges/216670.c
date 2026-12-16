@@ -11,29 +11,41 @@ extern s16 D_8010DA60_fridged_bridges;
 void func_80105F34_fridged_bridges(omObjData *);
 
 typedef struct FridgedPlayerData {
-    /* 0x00 */ s16 state;
+    /* 0x00 */ u16 state;
     /* 0x02 */ s16 player;
-    /* 0x04 */ char unk04[4];
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ s16 unk06;
     /* 0x08 */ f32 unk08;
     /* 0x0C */ f32 unk0C;
-    /* 0x10 */ char unk10[0xE];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ s16 unk1C;
     /* 0x1E */ s16 unk1E;
-    /* 0x20 */ char unk20[2];
+    /* 0x20 */ u16 unk20;
     /* 0x22 */ s16 unk22;
     /* 0x24 */ u16 unk24;
     /* 0x26 */ char unk26[2];
     /* 0x28 */ u16 unk28;
     /* 0x2A */ char unk2A[2];
     /* 0x2C */ omObjData *unk2C;
-    /* 0x30 */ char unk30[0x20];
+    /* 0x30 */ char unk30[4];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ char unk40[8];
+    /* 0x48 */ u16 unk48;
+    /* 0x4A */ u16 unk4A;
+    /* 0x4C */ char unk4C[4];
     /* 0x50 */ f32 unk50;
     /* 0x54 */ char unk54[2];
     /* 0x56 */ u16 bumped;
-    /* 0x58 */ s16 bumpTimer;
+    /* 0x58 */ u16 bumpTimer;
     /* 0x5A */ char unk5A[2];
     /* 0x5C */ f32 unk5C;
-    /* 0x60 */ char unk60[4];
+    /* 0x60 */ f32 unk60;
     /* 0x64 */ f32 unk64;
+    /* 0x68 */ u16 unk68;
 } FridgedPlayerData;
 
 typedef struct FridgedIceWork {
@@ -220,7 +232,189 @@ void func_80106470_fridged_bridges(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010648C_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801068F4_fridged_bridges);
+typedef struct FridgedHit {
+    /* 0x00 */ char unk00[0x20];
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ char unk24[0x14];
+    /* 0x38 */ Vec pos;
+} FridgedHit;
+
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+extern u16 D_8010CFF4_fridged_bridges[];
+s32 func_800E6E8C_minigame();
+void func_80107164_fridged_bridges(omObjData *);
+void func_801079CC_fridged_bridges(omObjData *, s8 *, s8 *);
+s16 func_80108050_fridged_bridges(omObjData *);
+void func_801082D0_fridged_bridges(omObjData *);
+s32 func_80109988_fridged_bridges(omObjData *, FridgedHit *);
+u16 func_8010A0F4_fridged_bridges(omObjData *, f32, f32, f32);
+void func_8010B7CC_fridged_bridges(omObjData *);
+
+void func_801068F4_fridged_bridges(omObjData *obj) {
+    FridgedHit hit;
+    s8 x;
+    s8 y;
+    FridgedPlayerData *d;
+    u16 port;
+    f32 mag;
+    f32 ang;
+    s32 r;
+
+    d = obj->data;
+    port = GwPlayer[d->player].pad;
+    if ((u8)func_800E6E8C_minigame() == 2) {
+        if (!(GwPlayer[d->player].stat & 1)) {
+            x = D_800CBB6E_main[port];
+            y = D_800D20A1_main[port];
+        } else {
+            func_801079CC_fridged_bridges(obj, &x, &y);
+        }
+    } else {
+        x = y = 0;
+    }
+    if (d->bumpTimer != 0) {
+        if (--d->bumpTimer == 0) {
+            d->bumped = 0;
+        }
+    }
+    if (d->state == 0) {
+        x = y = 0;
+    }
+    mag = HuSqrtf(x * x + y * y) * 0.08f;
+    ang = atan2df(x, -y);
+    if (x != 0 || y != 0) {
+        d->unk10 = sindf(ang) * mag;
+        d->unk14 = cosdf(ang) * mag;
+        omSetRot(obj, 0.0f, ang, 0.0f);
+        if (mag > 2.5f) {
+            if (d->unk04 != 2) {
+                if (GwPlayer[d->player].chr == 5 && d->unk28 == 1) {
+                    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[8]].unk02, 0, 6, 2);
+                } else {
+                    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[2]].unk02, 0, 6, 2);
+                }
+                d->unk04 = 2;
+                d->unk48 = 0;
+            }
+            if (d->unk48 == 0) {
+                func_8004ACE0_main(0x28, d->player);
+                d->unk48 = 12;
+            } else {
+                d->unk48--;
+            }
+        } else {
+            if (d->unk04 != 1) {
+                if (GwPlayer[d->player].chr == 5 && d->unk28 == 1) {
+                    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[3]].unk02, 0, 6, 2);
+                } else {
+                    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[1]].unk02, 0, 6, 2);
+                }
+                d->unk04 = 1;
+                d->unk48 = 0;
+            }
+            if (d->unk48 == 0) {
+                func_8004ACE0_main(0x1F, d->player);
+                d->unk48 = 22;
+            } else {
+                d->unk48--;
+            }
+        }
+        d->unk4A = 0;
+    } else {
+        d->unk10 = d->unk14 = 0.0f;
+        if (d->unk04 != 0) {
+            if (GwPlayer[d->player].chr == 5 && d->unk28 == 1) {
+                func_8001C624_main(obj->model[0], HmfModelData[obj->motion[7]].unk02, 0, 6, 2);
+            } else {
+                func_8001C624_main(obj->model[0], HmfModelData[obj->motion[0]].unk02, 0, 6, 2);
+            }
+            d->unk04 = 0;
+        }
+        if (d->unk08 != 0.0f || d->unk0C != 0.0f) {
+            if (d->unk4A == 0) {
+                func_8004ACE0_main(0xD3, d->player);
+                d->unk4A = 11;
+            } else {
+                d->unk4A--;
+            }
+        }
+    }
+    if (fabs(d->unk08) < 0.1f) {
+        d->unk08 = 0.0f;
+    }
+    if (fabs(d->unk0C) < 0.1f) {
+        d->unk0C = 0.0f;
+    }
+    if (d->unk28 != 0) {
+        d->unk10 *= 0.85f;
+        d->unk14 *= 0.85f;
+    }
+    d->unk08 += d->unk10;
+    d->unk0C += d->unk14;
+    mag = HuSqrtf(d->unk08 * d->unk08 + d->unk0C * d->unk0C);
+    if (mag != 0.0f) {
+        d->unk08 /= mag;
+        d->unk0C /= mag;
+        if (mag > 16.0f) {
+            mag = 16.0f;
+        }
+    }
+    d->unk08 = mag * d->unk08;
+    d->unk0C = mag * d->unk0C;
+    if (d->state == 0 || D_8010DA60_fridged_bridges != -1) {
+        d->unk08 = d->unk0C = 0.0f;
+    }
+    if (func_8010A0F4_fridged_bridges(obj, obj->trans.x + d->unk08, obj->trans.y, obj->trans.z + d->unk0C) == 1) {
+        if (d->unk28 == 0) {
+            func_801082D0_fridged_bridges(obj);
+            func_8004AC98_main(0x42D, d->player);
+            d->unk1E = func_80108050_fridged_bridges(obj);
+            d->unk20 = 1;
+            d->unk22 = 1;
+        }
+        d->unk08 = d->unk0C = 0.0f;
+    }
+    func_8010B7CC_fridged_bridges(obj);
+    omSetTra(obj, obj->trans.x + d->unk08, obj->trans.y, obj->trans.z + d->unk0C);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    d->unk08 *= 0.8f;
+    d->unk0C *= 0.8f;
+    hit.pos.x = obj->trans.x;
+    hit.pos.y = obj->trans.y;
+    hit.pos.z = obj->trans.z;
+    r = func_80109988_fridged_bridges(obj, &hit);
+    if (hit.unk20 != -10000.0f) {
+        r = 0;
+    }
+    if ((u16)r >= 6) {
+        d->state = 2;
+        d->unk34 = sindf(ang) * 10.0f;
+        d->unk3C = cosdf(ang) * 10.0f;
+        d->unk38 = -1.2f;
+        d->unk04 = 0;
+        d->unk48 = 0;
+        obj->func = func_80107164_fridged_bridges;
+        d->unk2C->work[0] = 0;
+        func_8001C814_main(obj->model[0], 1, 1);
+    }
+    if (d->unk1C == D_8010CFF4_fridged_bridges[d->unk24] && d->unk28 == 1) {
+        func_801084E0_fridged_bridges(obj);
+        if (d->unk24 != 2) {
+            d->unk22 = -1;
+            d->unk20--;
+        }
+    } else if (d->unk1C == 0x600) {
+        D_8010DA68_fridged_bridges = 1;
+        d->unk06 = 1;
+    }
+    if (d->state != 2) {
+        d->unk68 = d->unk1C;
+        d->unk5C = obj->trans.x;
+        d->unk60 = obj->trans.y;
+        d->unk64 = obj->trans.z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80107164_fridged_bridges);
 
