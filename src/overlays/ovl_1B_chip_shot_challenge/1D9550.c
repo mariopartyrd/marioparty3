@@ -65,7 +65,7 @@ typedef struct ChipShotBallWork {
     /* 0x4C */ char unk4C[4];
     /* 0x50 */ s16 unk50;
     /* 0x52 */ u8 unk52;
-    /* 0x53 */ u8 unk53;
+    /* 0x53 */ s8 unk53;
     /* 0x54 */ u8 unk54;
     /* 0x55 */ char unk55[7];
     /* 0x5C */ Vec slide;
@@ -338,7 +338,28 @@ f32 func_80109DE0_chip_shot_challenge(omObjData *obj, Vec4f *pos) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", D_8010AA2C_chip_shot_challenge);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_80109EF0_chip_shot_challenge);
+void func_80109EF0_chip_shot_challenge(omObjData *obj, f32 x, f32 y, f32 z, f32 groundY, Vec *arg5) {
+    ChipShotBallWork *work = obj->data;
+    f32 scale = 0.5f;
+    f32 height = y - groundY;
+
+    if (groundY == -65536.0f) {
+        func_8001C258_main(obj->model[1], 4, 4);
+    } else {
+        if (height != 0.0f) {
+            if (height > 400.0f) {
+                scale = 0.1f;
+            } else {
+                scale = 0.5 - fabs(height) / 1000.0;
+            }
+            work->unk53 = -1;
+        }
+        Hu3DModelPosSet(obj->model[1], x, groundY + 3.0f, z);
+        Hu3DModelScaleSet(obj->model[1], scale, 0.5f, scale);
+        func_800E3628_minigame(obj->model[1], arg5);
+        func_8001C258_main(obj->model[1], 4, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_8010A04C_chip_shot_challenge);
 
