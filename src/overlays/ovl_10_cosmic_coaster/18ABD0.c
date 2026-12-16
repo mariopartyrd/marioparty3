@@ -135,7 +135,7 @@ void func_80105D80_cosmic_coaster(omObjData *obj) {
 }
 
 typedef struct CcCartWork {
-    /* 0x00 */ char unk00[2];
+    /* 0x00 */ s16 group;
     /* 0x02 */ s16 player1;
     /* 0x04 */ s16 player2;
     /* 0x06 */ u16 state;
@@ -428,7 +428,71 @@ void func_801083D0_cosmic_coaster(omObjData *obj, s16 idx, s8 *out, s8 speed) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_8010869C_cosmic_coaster);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80108C9C_cosmic_coaster);
+typedef struct CcLitObj {
+    /* 0x00 */ char unk00[0x18];
+    /* 0x18 */ Vec trans;
+    /* 0x24 */ char unk24[0x1C];
+    /* 0x40 */ s16 *model;
+    /* 0x44 */ char unk44[0xC];
+    /* 0x50 */ u32 state;
+} CcLitObj;
+CcLitObj **func_80047DBC_main(s16);
+f32 HuSqrtf(f32);
+void func_8001FBBC_main(s16, u8, u8, u8);
+void func_8001FBFC_main(s16, f32, f32, f32);
+
+void func_80108C9C_cosmic_coaster(omObjData *obj) {
+    CcCartWork *work = obj->data;
+    CcLitObj *best = NULL;
+    CcLitObj **list = func_80047DBC_main(work->group);
+    CcLitObj *lit;
+    f32 minDist = 500000.0f;
+    f32 dist;
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    s32 i;
+    u8 r;
+    u8 g;
+    u8 b;
+
+    for (i = 0; i < 55; i++) {
+        if (list[i] == NULL) {
+            continue;
+        }
+        lit = list[i];
+        if (lit->state != 4) {
+            continue;
+        }
+        dist = HuSqrtf((lit->trans.x - obj->trans.x) * (lit->trans.x - obj->trans.x) + (lit->trans.y - obj->trans.y) * (lit->trans.y - obj->trans.y) + (work->z - lit->trans.z - obj->trans.z) * (work->z - lit->trans.z - obj->trans.z));
+        if (dist < minDist) {
+            minDist = dist;
+            best = lit;
+        }
+    }
+    if (best != NULL && minDist <= 1600.0f) {
+        nx = (best->trans.x - obj->trans.x) / minDist * 127.0f;
+        ny = (best->trans.y - obj->trans.y) / minDist * 127.0f;
+        nz = (work->z - best->trans.z - obj->trans.z) / minDist * 127.0f;
+        r = (1600.0f - minDist) * 0.159375f;
+        g = (1600.0f - minDist) * 0.159375f;
+        b = (1600.0f - minDist) * 0.159375f;
+        func_8001FBBC_main(obj->model[0], r, g, b);
+        func_8001FBFC_main(obj->model[0], nx, ny, nz);
+        for (i = 0; i < 2; i++) {
+            func_8001FBBC_main(obj->model[i + 1], r, g, b);
+            func_8001FBFC_main(obj->model[i + 1], nx, ny, nz);
+            func_8001FBBC_main(obj->model[i + 3], r, g, b);
+            func_8001FBFC_main(obj->model[i + 3], nx, ny, nz);
+        }
+    } else {
+        func_8001FBBC_main(obj->model[0], 0, 0, 0);
+        for (i = 0; i < 2; i++) {
+            func_8001FBBC_main(obj->model[i + 1], 0, 0, 0);
+            func_8001FBBC_main(obj->model[i + 3], 0, 0, 0);
+        }
+    }
+}
 
 typedef struct CosmicCoasterStars {
     /* 0x00 */ u16 sprA[6];
