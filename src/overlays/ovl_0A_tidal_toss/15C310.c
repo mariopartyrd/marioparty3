@@ -164,7 +164,88 @@ void func_8010600C_tidal_toss(void) {
     D_8010AF40_tidal_toss = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106104_tidal_toss);
+typedef struct TidalTossCloud {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ f32 posX;
+    /* 0x08 */ f32 posY;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+} TidalTossCloud; // sizeof 0x24
+typedef struct TidalTossWave {
+    /* 0x00 */ f32 timer;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ u8 type;
+} TidalTossWave; // sizeof 0x14
+extern TidalTossWave D_8010AF48_tidal_toss[8];
+typedef struct TidalTossPos2 {
+    s16 x;
+    s16 y;
+} TidalTossPos2;
+extern TidalTossPos2 D_8010AA74_tidal_toss[];
+extern TidalTossPos2 D_8010AA76_tidal_toss[];
+extern f32 D_8010AA80_tidal_toss[];
+extern TidalTossCloud D_8010AFE8_tidal_toss[];
+extern s16 D_8010AED8_tidal_toss;
+extern s16 D_8010AEDA_tidal_toss;
+extern s16 D_8010AEE8_tidal_toss[];
+extern s16 D_8010AEEC_tidal_toss[];
+extern s16 D_8010AF38_tidal_toss;
+extern s16 D_8010AF3A_tidal_toss;
+s16 func_8010A90C_tidal_toss(s32 arg0);
+s16 func_8010A954_tidal_toss(s16 sprite, s16 count);
+u32 func_8010A7F8_tidal_toss(void);
+void func_801065AC_tidal_toss(omObjData *);
+void func_80106D24_tidal_toss(Gfx **, s32, s32);
+
+void func_80106104_tidal_toss(omObjData *obj) {
+    TidalTossWork *work = HuMemAllocTag(sizeof(TidalTossWork), 0x7918);
+    TidalTossWave *wave;
+    TidalTossCloud *cloud;
+    s32 i;
+
+    obj->data = work;
+    memset(work, 0, sizeof(TidalTossWork));
+    work->unk03 = 1;
+    work->unk04 = 0;
+    func_800E131C_minigame(obj, 20.0f);
+    func_800E1304_minigame(obj, 0.5f);
+    func_800E1310_minigame(obj, 10.0f);
+    func_800E1404_minigame(obj, 0.0f, 730.0f);
+    D_8010AED8_tidal_toss = func_8010A90C_tidal_toss(0x2B0000);
+    D_8010AEE8_tidal_toss[0] = func_8010A954_tidal_toss(D_8010AED8_tidal_toss, 1);
+    func_80054904_main(D_8010AEE8_tidal_toss[0], 0, 160, 120);
+    HuSprAttrSet(D_8010AEE8_tidal_toss[0], 0, 0x4000);
+    D_8010AF38_tidal_toss = obj->model[0] = func_8000B108_main(0x2B0003, 0x4002CD);
+    func_8001C954_main(obj->model[0]);
+    obj->model[1] = func_8000B108_main(0x2B0004, 0x2D9);
+    obj->model[2] = func_8001AC8C_main(0x80, func_80106D24_tidal_toss, 2);
+    D_8010AF3A_tidal_toss = func_8010A90C_tidal_toss(0x2B0001);
+    for (i = 0, wave = D_8010AF48_tidal_toss; i < 8; i++, wave++) {
+        wave->type = 0;
+        wave->timer = wave->unk4 = wave->unk8 = wave->unkC = 0.0f;
+    }
+    D_8010AEDA_tidal_toss = func_8010A90C_tidal_toss(0x2B0002);
+    D_8010AEEC_tidal_toss[0] = func_8010A954_tidal_toss(D_8010AEDA_tidal_toss, 3);
+    for (cloud = D_8010AFE8_tidal_toss, i = 0; i < 3; i++, cloud++) {
+        cloud->x = cloud->posX = D_8010AA74_tidal_toss[i].x;
+        cloud->y = cloud->posY = D_8010AA76_tidal_toss[i].x;
+        cloud->unkC = cloud->unk10 = D_8010AA80_tidal_toss[i];
+        cloud->unk14 = (f32)(s32)func_8010A7F8_tidal_toss() * (1.0 / 65536.0) * 360.0;
+        cloud->unk18 = (f32)(s32)func_8010A7F8_tidal_toss() * (1.0 / 65536.0) * 360.0;
+        cloud->unk1C = 2.0 * ((f32)(s32)func_8010A7F8_tidal_toss() * (1.0 / 65536.0)) + 2.0;
+        cloud->unk20 = (f32)(s32)func_8010A7F8_tidal_toss() * (1.0 / 65536.0) * 1.5 + 1.0;
+        HuSprAttrSet(D_8010AEEC_tidal_toss[0], i, 0x20005808);
+        func_80054904_main(D_8010AEEC_tidal_toss[0], i, cloud->x, cloud->y);
+    }
+    obj->func = func_801065AC_tidal_toss;
+}
 
 void func_80106480_tidal_toss(omObjData *obj) {
     TidalTossWork *work = HuMemAllocTag(sizeof(TidalTossWork), 0x7918);
@@ -197,15 +278,6 @@ void func_80106514_tidal_toss(omObjData *obj) {
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801065AC_tidal_toss);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106D24_tidal_toss);
-
-typedef struct TidalTossWave {
-    /* 0x00 */ s32 timer;
-    /* 0x04 */ f32 unk4;
-    /* 0x08 */ f32 unk8;
-    /* 0x0C */ f32 unkC;
-    /* 0x10 */ u8 type;
-} TidalTossWave; // sizeof 0x14
-extern TidalTossWave D_8010AF48_tidal_toss[8];
 
 void func_80108460_tidal_toss(f32 power) {
     TidalTossWave *wave = D_8010AF48_tidal_toss;
