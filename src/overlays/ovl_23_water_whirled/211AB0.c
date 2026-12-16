@@ -440,7 +440,58 @@ void func_801078D4_water_whirled(s32 arg0) {
     func_8010750C_water_whirled(arg0, 3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801078F0_water_whirled);
+typedef struct WaterWhirledSplashData {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 angle;
+    /* 0x40 */ char unk40[0x19];
+    /* 0x59 */ s8 player;
+} WaterWhirledSplashData;
+extern s32 D_8010A2FC_water_whirled[];
+extern Vec D_8010A560_water_whirled[][6];
+extern f32 D_8010A680_water_whirled[][6];
+extern Vec D_8010A6E0_water_whirled[][6];
+extern f32 D_8010A800_water_whirled[][6];
+
+void func_801078F0_water_whirled(omObjData *obj, f32 scale) {
+    WaterWhirledSplashData *data = obj->data;
+    s32 player = data->player;
+    f32 angle = data->angle;
+    f32 ofs;
+    f32 dir;
+    f32 size;
+    s32 idx;
+    s32 i;
+
+    idx = D_8010A2FC_water_whirled[player] + 1;
+    if (idx == 6) {
+        idx = 0;
+    }
+    D_8010A2FC_water_whirled[player] = idx;
+    D_8010A800_water_whirled[player][idx] = 1.0f;
+    D_8010A680_water_whirled[player][idx] = scale * 10.0f;
+    ofs = (rand8() - 128) / 4;
+    D_8010A560_water_whirled[player][idx].x = sindf(angle + 180.0f) * 75.0f + obj->trans.x + sindf(angle + 90.0f) + ofs;
+    D_8010A560_water_whirled[player][idx].y = obj->trans.y;
+    D_8010A560_water_whirled[player][idx].z = cosdf(angle + 180.0f) * 75.0f + obj->trans.z + sindf(angle + 90.0f) + ofs;
+    ofs = (rand8() - 128) / 4;
+    dir = angle + 180.0f + ofs;
+    D_8010A6E0_water_whirled[player][idx].x = sindf(dir);
+    D_8010A6E0_water_whirled[player][idx].z = cosdf(dir);
+    for (i = 0; i < 6; i++) {
+        if (D_8010A680_water_whirled[player][i] > 0.0f) {
+            D_8010A560_water_whirled[player][i].x += D_8010A6E0_water_whirled[player][i].x * D_8010A680_water_whirled[player][i] * scale;
+            D_8010A560_water_whirled[player][i].y -= 20.0f;
+            D_8010A560_water_whirled[player][i].z += D_8010A6E0_water_whirled[player][i].z * D_8010A680_water_whirled[player][i] * scale;
+            Hu3DModelPosSet(obj->model[i + 1], D_8010A560_water_whirled[player][i].x, D_8010A560_water_whirled[player][i].y, D_8010A560_water_whirled[player][i].z);
+            D_8010A800_water_whirled[player][i] *= 1.3f;
+            size = scale * D_8010A800_water_whirled[player][i];
+            Hu3DModelScaleSet(obj->model[i + 1], size, size, size);
+            func_8001C258_main(obj->model[i + 1], 4, 0);
+        } else {
+            func_8001C258_main(obj->model[i + 1], 4, 4);
+        }
+    }
+}
 
 extern s16 D_8010A30C_water_whirled[4][20];
 extern s32 D_8010A3BC_water_whirled[4];
