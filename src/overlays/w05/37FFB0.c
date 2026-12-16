@@ -6664,7 +6664,35 @@ void func_80118CF8_w05(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80118E2C_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801191C0_w05);
+extern Object *D_801207C4_w05;
+extern Object *D_801207C8_w05;
+
+void func_801191C0_w05(void) {
+    Object *obj;
+    s16 space;
+
+    obj = MBModelCreate(13, NULL);
+    D_801207C4_w05 = obj;
+    MBModelTempAllocFree(obj);
+    space = 0x97;
+    if (GwSystem.boardData.halfWordBytes[3] != 0) {
+        space = 0x7F;
+    }
+    HuVecCopy3F(&obj->coords, &MBMasuGet(space)->coords);
+    HuVecCopyXYZ(&obj->scale, 1.3f, 1.3f, 1.3f);
+    obj = MBModelCreate(13, NULL);
+    D_801207C8_w05 = obj;
+    MBModelTempAllocFree(obj);
+    space = 0x71;
+    if (GwSystem.boardData.halfWordBytes[4] != 0) {
+        space = 0x85;
+    }
+    HuVecCopy3F(&obj->coords, &MBMasuGet(space)->coords);
+    HuVecCopyXYZ(&obj->scale, 1.3f, 1.3f, 1.3f);
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801192AC_w05);
 
