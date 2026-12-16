@@ -343,7 +343,32 @@ void func_8010A88C_the_beat_goes_on(s16 button) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010A94C_the_beat_goes_on);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010AD60_the_beat_goes_on);
+extern s8 D_8010C474_the_beat_goes_on;
+
+void func_8010AD60_the_beat_goes_on(s8 *state, f32 frames) {
+    switch (*state) {
+        case 0:
+            func_80105E0C_the_beat_goes_on(frames / 2.0f);
+            if (CZoom == 2200.0f && Center.z == 380.0f && CRot.x == -30.0f) {
+                *state = 1;
+            }
+            break;
+        case 1:
+            if (D_8010C474_the_beat_goes_on > 40) {
+                D_8010C474_the_beat_goes_on = 0;
+                *state = 2;
+            } else {
+                D_8010C474_the_beat_goes_on++;
+            }
+            break;
+        case 2:
+            func_80105F60_the_beat_goes_on(frames / 2.0f);
+            if (CZoom == 700.0f && Center.z == 880.0f && CRot.x == -10.0f) {
+                *state = 3;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010AF10_the_beat_goes_on);
 
