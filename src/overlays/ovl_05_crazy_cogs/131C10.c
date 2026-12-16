@@ -319,7 +319,19 @@ void func_8010654C_crazy_cogs(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801065F0_crazy_cogs);
+void func_801065F0_crazy_cogs(omObjData *obj) {
+    switch (D_8010DE60_crazy_cogs) {
+        case 1:
+            obj->rot.y = func_801059BC_crazy_cogs(obj->rot.y, -3.3f);
+            break;
+        case 2:
+            obj->rot.y = func_801059BC_crazy_cogs(obj->rot.y, 3.3f);
+            break;
+        case 0:
+            break;
+    }
+    Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80106688_crazy_cogs);
 
