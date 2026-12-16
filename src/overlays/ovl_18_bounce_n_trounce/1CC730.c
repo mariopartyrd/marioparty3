@@ -138,7 +138,89 @@ void func_80105CBC_bounce_n_trounce(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80105E4C_bounce_n_trounce);
+typedef struct BntSprSlot {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 group;
+    /* 0x06 */ char unk06[0x1E];
+} BntSprSlot; // sizeof 0x24
+extern BntSprSlot *D_800CD1DC_main;
+extern omObjData **D_8010AED8_bounce_n_trounce;
+extern omObjData **D_8010AEE0_bounce_n_trounce;
+extern Vec D_8010ABEC_bounce_n_trounce[];
+extern Vec D_8010ABF0_bounce_n_trounce[];
+extern Vec D_8010ABF4_bounce_n_trounce[];
+extern Vec D_8010AC58_bounce_n_trounce[];
+extern s32 D_8010ACAC_bounce_n_trounce[];
+extern s32 D_8010ACC8_bounce_n_trounce[];
+extern s16 D_8010ACEC_bounce_n_trounce;
+void func_80047C0C_main(s32, s32);
+omObjData **func_80047DBC_main(s16);
+void func_8004B760_main(s16, s16, void *, f32, Vec *, Vec *);
+void func_8004BCE4_main(void);
+f32 HuSqrtf(f32);
+void func_8010675C_bounce_n_trounce(void);
+void func_801068F4_bounce_n_trounce(omObjData *obj);
+void func_80106268_bounce_n_trounce(omObjData *obj);
+
+void func_80105E4C_bounce_n_trounce(omObjData *obj) {
+    Vec pos;
+    Vec rot;
+    omObjData *child;
+    omObjData *star;
+    BntHop *hop;
+    s32 i;
+    s16 spr;
+    f32 dist;
+
+    func_80047C0C_main(2, 9);
+    D_8010AED8_bounce_n_trounce = func_80047DBC_main(2);
+    func_80047C0C_main(3, 7);
+    D_8010AEE0_bounce_n_trounce = func_80047DBC_main(3);
+    for (i = 0; i < 9; i++) {
+        child = omAddObj(20, 1, 0, 2, (void *)func_8010675C_bounce_n_trounce);
+        hop = child->data = HuMemAllocTag(sizeof(BntHop), 0x7918);
+        hop->unk0 = i;
+        if (i & 1) {
+            if (i == 1) {
+                child->model[0] = func_8000B108_main(0x390001, 0x6B9);
+            } else {
+                child->model[0] = Hu3DModelLink(D_8010AED8_bounce_n_trounce[1]->model[0]);
+            }
+        } else {
+            if (i == 0) {
+                child->model[0] = func_8000B108_main(0x390000, 0x6B9);
+            } else {
+                child->model[0] = Hu3DModelLink(D_8010AED8_bounce_n_trounce[0]->model[0]);
+            }
+        }
+        omSetTra(child, D_8010ABEC_bounce_n_trounce[i].x, D_8010ABF0_bounce_n_trounce[i].x, D_8010ABF4_bounce_n_trounce[i].x);
+        hop->state = 0;
+    }
+    for (i = 0; i < 7; i++) {
+        star = omAddObj(20, 1, 0, 3, func_801068F4_bounce_n_trounce);
+        star->model[0] = func_8000B108_main(D_8010ACAC_bounce_n_trounce[i], 0x6B9);
+        dist = HuSqrtf(D_8010AC58_bounce_n_trounce[i].x * D_8010AC58_bounce_n_trounce[i].x + D_8010AC58_bounce_n_trounce[i].z * D_8010AC58_bounce_n_trounce[i].z);
+        omSetTra(star, cosdf(-45.0f) * D_8010AC58_bounce_n_trounce[i].x - sindf(-45.0f) * D_8010AC58_bounce_n_trounce[i].z, D_8010AC58_bounce_n_trounce[i].y, sindf(-45.0f) * D_8010AC58_bounce_n_trounce[i].x + cosdf(-45.0f) * D_8010AC58_bounce_n_trounce[i].z);
+        omSetRot(star, 0.0f, 45.0f, 0.0f);
+        omSetSca(star, 1.5f, 1.5f, 1.5f);
+        star->work[0] = 0;
+        star->work[1] = D_8010ACC8_bounce_n_trounce[i];
+    }
+    spr = InitEspriteSlot(func_8000B838_main(0x390002), 0, 1);
+    func_8000BB94_main(spr);
+    rot.x = 0.0f;
+    rot.y = 120.0f;
+    rot.z = 0.0f;
+    pos.x = sindf(45.0f) * 2800.0f;
+    pos.y = 1400.0f;
+    pos.z = cosdf(45.0f) * 2800.0f;
+    func_8004B760_main(0x7FDA, D_800CD1DC_main[spr].group, func_8004BCE4_main, 45.0f, &pos, &rot);
+    Hu3DCamSetPerspective(0, 45.0f, 500.0f, 4500.0f);
+    CZoom = 2100.0f;
+    obj->work[0] = 1;
+    D_8010ACEC_bounce_n_trounce = 1;
+    obj->func = func_80106268_bounce_n_trounce;
+}
 
 extern s16 D_8010ACE4_bounce_n_trounce[];
 extern u16 D_8010ACF6_bounce_n_trounce;
