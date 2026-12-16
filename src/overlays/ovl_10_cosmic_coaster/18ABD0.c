@@ -63,7 +63,69 @@ extern omObjData *D_8010C3C0_cosmic_coaster;
 extern f32 D_8010BB38_cosmic_coaster[];
 void func_80106530_cosmic_coaster(s16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_801059A0_cosmic_coaster);
+void func_8000B710_main(s32);
+s16 func_8000D658_main(s32, s32);
+void func_8001766C_main(void);
+void func_80045C2C_main(void);
+void HmfLightStatSet(s32, s32, s32);
+void func_800E5EA0_minigame(void *);
+void func_800EA0FC_minigame(s32, s32, f32);
+void func_80105D80_cosmic_coaster(omObjData *obj);
+void func_80105FEC_cosmic_coaster(omObjData *obj);
+void func_8010991C_cosmic_coaster(omObjData *obj);
+void func_80106720_cosmic_coaster(s32 arg0);
+void func_8010673C_cosmic_coaster(s32 arg0);
+void func_801090C0_cosmic_coaster(omObjData *obj);
+extern s16 D_8010C058_cosmic_coaster;
+extern u8 D_8010BB30_cosmic_coaster[];
+
+void func_801059A0_cosmic_coaster(void) {
+    omObjData *obj;
+    s32 i;
+
+    omInitObjMan(120, 0);
+    func_8004A208_main();
+    func_80045C2C_main();
+    func_8001EF24_main(940, 1000, 0, 12, 55);
+    D_8010C058_cosmic_coaster = func_8000D658_main(0x2A9, 4);
+    func_8000B690_main(2);
+    func_8000B710_main(2);
+    for (i = 0; i < 2; i++) {
+        CZoomM[i] = 1400.0f;
+        CRotM[i].x = -8.0f;
+        CRotM[i].y = 180.0f;
+        CRotM[i].z = 0.0f;
+        CenterM[i].x = 0.0f;
+        CenterM[i].y = 200.0f;
+        CenterM[i].z = 0.0f;
+        Hu3DCamSetPerspective(i, 60.0f, 80.0f, 20000.0f);
+    }
+    ScissorSet(0, 0.0f, 0.0f, 144.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 320.0f, 480.0f, 511.0f);
+    ScissorSet(1, 176.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 960.0f, 480.0f, 511.0f);
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 2;
+    omSetStatBit(obj, 0xA0);
+    HmfLightMaxSet(3);
+    HmfLightColorSet(1, 0x40, 0x40, 0x60);
+    HmfLightDirSet(1, 3.0f, 89.0f, 80.0f);
+    HmfLightStatSet(1, 1, 1);
+    HmfLightColorSet(3, 0, 0, 0);
+    HmfLightDirSet(3, -115.0f, 6.0f, -33.0f);
+    HmfLightStatSet(2, 1, 1);
+    omAddObj(0, 0, 0, -1, func_80105D80_cosmic_coaster);
+    D_8010C3C0_cosmic_coaster = omAddObj(20, 8, 0, -1, func_80105FEC_cosmic_coaster);
+    D_8010C3C4_cosmic_coaster = omAddObj(20, 55, 0, -1, func_8010991C_cosmic_coaster);
+    D_8010C3B0_cosmic_coaster[0] = omAddObj(10, 9, 14, -1, (void *)func_80106720_cosmic_coaster);
+    D_8010C3B0_cosmic_coaster[1] = omAddObj(10, 9, 14, -1, (void *)func_8010673C_cosmic_coaster);
+    omSetStat(D_8010C3C4_cosmic_coaster, 0x100);
+    omAddObj(40, 0, 0, -1, func_801090C0_cosmic_coaster);
+    func_800E5EA0_minigame(D_8010BB30_cosmic_coaster);
+    func_800EA0FC_minigame(0, 0, 130.0f);
+    func_800EA0FC_minigame(1, 0, 130.0f);
+    func_8001766C_main();
+}
 
 void func_80105D80_cosmic_coaster(omObjData *obj) {
     D_8010C054_cosmic_coaster = 0;
