@@ -689,9 +689,118 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B774_rockin_raceway);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", D_80111838_rockin_raceway);
+extern s32 D_801115F0_rockin_raceway;
+extern s32 D_801115F4_rockin_raceway;
+extern s32 D_801115F8_rockin_raceway;
+extern s32 fontcolor;
+extern s32 D_800EBE24_minigame;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B89C_rockin_raceway);
+void func_8010B89C_rockin_raceway(void) {
+    f32 v[9] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+    f32 spd;
+
+    spd = 1.0f;
+    switch (D_801115F0_rockin_raceway) {
+        case 1:
+            if ((u16)D_800CDA7C_main[0] & 0x8000) {
+                spd = 8.0f;
+            }
+            if (D_800CDA7C_main[0] & 0x4000) {
+                spd = 0.5f;
+            }
+            if (D_800D5558_main[0] & 0x1000) {
+                Center.x = 0.0f;
+                Center.y = 191.2f;
+                Center.z = 0.2f;
+                CRot.x = -14.5f;
+                CRot.y = 0.0f;
+                CRot.z = 0.0f;
+                CZoom = 1069.0f;
+            } else {
+                v[3] = (f32)D_800D20A1_main[0] * 0.125 * spd;
+                v[4] = (f32)D_800CBB6E_main[0] * 0.125 * spd;
+                if (D_800CDA7C_main[0] & 0x200) {
+                    v[0] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 0x100) {
+                    v[0] = -(2.0 * spd);
+                }
+                if (D_800CDA7C_main[0] & 0x800) {
+                    v[2] = -(2.0 * spd);
+                }
+                if (D_800CDA7C_main[0] & 0x400) {
+                    v[2] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 8) {
+                    v[1] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 4) {
+                    v[1] = -(2.0 * spd);
+                }
+                if (D_800CDA7C_main[0] & 1) {
+                    v[6] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 2) {
+                    v[6] = -(2.0 * spd);
+                }
+                v[0] += Center.x;
+                v[1] += Center.y;
+                v[2] += Center.z;
+                v[3] += CRot.x;
+                v[4] += CRot.y;
+                v[5] += CRot.z;
+                v[6] += CZoom;
+                func_8010C7CC_rockin_raceway(v[0], v[1], v[2], v[3], v[4], v[5], v[6], 1);
+            }
+            sprintf(D_800D5218_main, "CAMERA TEST_MODE");
+            print8(D_801115F4_rockin_raceway + 20, D_801115F8_rockin_raceway + 80, D_800D5218_main);
+            sprintf(D_800D5218_main, " CENTER X>%3.3f Y>%3.3f Z>%3.3f ", Center.x, Center.y, Center.z);
+            print8(D_801115F4_rockin_raceway + 20, D_801115F8_rockin_raceway + 88, D_800D5218_main);
+            sprintf(D_800D5218_main, " ROT    X>%3.3f Y>%3.3f Z>%3.3f ", CRot.x, CRot.y, CRot.z);
+            print8(D_801115F4_rockin_raceway + 20, D_801115F8_rockin_raceway + 96, D_800D5218_main);
+            sprintf(D_800D5218_main, " ZOOM   %3.3f ", CZoom);
+            print8(D_801115F4_rockin_raceway + 20, D_801115F8_rockin_raceway + 104, D_800D5218_main);
+            D_800EBE24_minigame = 0;
+            break;
+        case 2:
+            if ((D_800CDA7C_main[0] & 0x100) || (D_800CDA7C_main[0] & 1)) {
+                D_801115F4_rockin_raceway++;
+            }
+            if (D_800CDA7C_main[0] & 0x202) {
+                D_801115F4_rockin_raceway--;
+            }
+            if (D_800CDA7C_main[0] & 0x404) {
+                D_801115F8_rockin_raceway++;
+            }
+            if (D_800CDA7C_main[0] & 0x808) {
+                D_801115F8_rockin_raceway--;
+            }
+            fontcolor = 8;
+            sprintf(D_800D5218_main, "CAMERA TEST_MODE ");
+            print8(D_801115F4_rockin_raceway + 20, D_801115F8_rockin_raceway + 80, D_800D5218_main);
+            sprintf(D_800D5218_main, " CENTER X>%3.3f Y>%3.3f Z>%3.3f ", Center.x, Center.y, Center.z);
+            print8(D_801115F4_rockin_raceway + 20, D_801115F8_rockin_raceway + 88, D_800D5218_main);
+            sprintf(D_800D5218_main, " ROT    X>%3.3f Y>%3.3f Z>%3.3f ", CRot.x, CRot.y, CRot.z);
+            print8(D_801115F4_rockin_raceway + 20, D_801115F8_rockin_raceway + 96, D_800D5218_main);
+            sprintf(D_800D5218_main, " ZOOM   %3.3f ", CZoom);
+            print8(D_801115F4_rockin_raceway + 20, D_801115F8_rockin_raceway + 104, D_800D5218_main);
+            break;
+        default:
+            D_800EBE24_minigame = 1;
+            break;
+    }
+    if (D_800D5558_main[0] & 0x10) {
+        if (D_801115F0_rockin_raceway & 1) {
+            osSyncPrintf("CAMERA TEST_MODE \n");
+            osSyncPrintf(" CENTER X>%3.3f Y>%3.3f Z>%3.3f \n", Center.x, Center.y, Center.z);
+            osSyncPrintf(" ROT    X>%3.3f Y>%3.3f Z>%3.3f \n", CRot.x, CRot.y, CRot.z);
+            osSyncPrintf(" ZOOM   %3.3f \n\n", CZoom);
+        }
+        if (++D_801115F0_rockin_raceway >= 3) {
+            D_801115F0_rockin_raceway = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010C0D8_rockin_raceway);
 
