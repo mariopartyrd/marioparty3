@@ -367,10 +367,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 typedef struct BntPlayerWork {
     /* 0x00 */ s16 player;
     /* 0x02 */ u16 state;
-    /* 0x04 */ char unk04[2];
+    /* 0x04 */ u16 kind;
     /* 0x06 */ u16 showMark;
     /* 0x08 */ u16 jumping;
-    /* 0x0A */ char unk0A[0xC];
+    /* 0x0A */ u16 canHit;
+    /* 0x0C */ char unk0C[0xA];
     /* 0x16 */ u16 knocked;
     /* 0x18 */ s16 fellOut;
     /* 0x1A */ char unk1A[0xE];
@@ -856,7 +857,106 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109A00_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109AF0_bounce_n_trounce);
+extern u16 D_8010AD84_bounce_n_trounce;
+extern u16 D_8010AD86_bounce_n_trounce;
+void func_80106F78_bounce_n_trounce(omObjData *obj);
+
+void func_80109AF0_bounce_n_trounce(omObjData *obj) {
+    omObjData *player;
+    BntPlayerWork *work;
+    f32 angle;
+    s32 i;
+
+    switch ((u16)D_8010AEC8_bounce_n_trounce) {
+        case 0:
+            WipeCreateIn(0xFF, 16);
+            D_8010AEC8_bounce_n_trounce = 1;
+            break;
+        case 1:
+            if (WipeStatGet() == 0) {
+                D_8010AEC8_bounce_n_trounce = 2;
+            }
+            break;
+        case 2:
+            player = D_8010AEDC_bounce_n_trounce[0];
+            work = player->data;
+            if (work->kind == 2) {
+                if (++D_8010AD86_bounce_n_trounce == 6) {
+                    D_8010AD84_bounce_n_trounce = 1;
+                }
+            }
+            for (i = 0; i < 4; i++) {
+                player = D_8010AEDC_bounce_n_trounce[i];
+                work = player->data;
+                if (work->kind == 2 && D_8010AD84_bounce_n_trounce == 1) {
+                    D_8010ABE0_bounce_n_trounce[i] |= 0x8000;
+                }
+            }
+            if (D_8010AD84_bounce_n_trounce == 1) {
+                D_8010AEC8_bounce_n_trounce = 3;
+            }
+            break;
+        case 3:
+            if (D_8010AEDC_bounce_n_trounce[0]->trans.y > 500.0f) {
+                for (i = 0; i < 4; i++) {
+                    D_8010ABE0_bounce_n_trounce[i] |= 0x2000;
+                }
+                D_8010AEC8_bounce_n_trounce = 4;
+            }
+            break;
+        case 4:
+            player = D_8010AEDC_bounce_n_trounce[0];
+            work = player->data;
+            if (work->kind == 2) {
+                for (i = 0; i < 4; i++) {
+                    player = D_8010AEDC_bounce_n_trounce[i];
+                    work = player->data;
+                    player->rot.y = atan2df(-player->trans.x, -player->trans.z);
+                    angle = player->rot.y - 180.0f;
+                    work->knockX = sindf(angle) * 30.0f;
+                    work->knockZ = cosdf(angle) * 30.0f;
+                    work->knockDamp = 0.925f;
+                    work->knocked = 1;
+                    work->canHit = 0;
+                    player->func = NULL;
+                    omVibrate(work->player, 2, 2, 20);
+                }
+                D_8010AEC8_bounce_n_trounce = 5;
+            }
+            break;
+        case 5:
+            for (i = 0; i < 4; i++) {
+                player = D_8010AEDC_bounce_n_trounce[i];
+                work = player->data;
+                player->trans.x += work->knockX;
+                player->trans.z += work->knockZ;
+                Hu3DModelPosSet(player->model[1], player->trans.x, player->trans.y, player->trans.z);
+                Hu3DModelPosSet(player->model[2], player->trans.x, player->trans.y + 1.0f, player->trans.z);
+                Hu3DModelRotSet(player->model[1], player->rot.x, player->rot.y, player->rot.z);
+                work->knockX *= work->knockDamp;
+                work->knockZ *= work->knockDamp;
+                if (fabs(work->knockX) < 1.0) {
+                    work->knockX = 0.0f;
+                }
+                if (fabs(work->knockZ) < 1.0) {
+                    work->knockZ = 0.0f;
+                }
+                if (work->knockX == 0.0f && work->knockZ == 0.0f) {
+                    D_8010AEC8_bounce_n_trounce = 6;
+                    HuAudSeqPlay(0x37);
+                }
+            }
+            break;
+        case 6:
+            for (i = 0; i < 4; i++) {
+                D_8010AEDC_bounce_n_trounce[i]->func = func_80106F78_bounce_n_trounce;
+            }
+            omDelObj(obj);
+            D_8010AEC0_bounce_n_trounce = NULL;
+            func_800E6F0C_minigame(1);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109F68_bounce_n_trounce);
 

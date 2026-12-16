@@ -25,3 +25,4 @@ D_80108580_ice_rink_risk = 0x80108580;
 D_8010BB5E_cosmic_coaster = 0x8010BB5E;
 D_80109C4A_hey_batter_batter = 0x80109C4A;
 D_80109C36_hey_batter_batter = 0x80109C36;
+D_8010AD86_bounce_n_trounce = 0x8010AD86;
