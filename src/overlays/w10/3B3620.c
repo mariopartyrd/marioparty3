@@ -332,7 +332,28 @@ void func_8010687C_w10(s16 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106908_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106DEC_w10);
+s16 MBMasuLinkMasuIdGet(u16, u16);
+
+void func_80106DEC_w10(void) {
+    GW_SYSTEM *sys = &GwSystem;
+    GW_PLAYER *player = MBPlayerGet(-1);
+    SpaceData *space = MBMasuGet(MBMasuLinkMasuIdGet(player->clink, player->cidx));
+
+    MBPlayerMasuColorSet(-1, space->space_type);
+    MBStatusColorSet(sys->current_player_index, player->color);
+    switch (space->space_type) {
+        case 1:
+            MBCoinChangeCreate(sys->current_player_index, 3);
+            MBCoinTakeCreate(sys->current_player_index, 3);
+            HuPrcSleep(30);
+            break;
+        case 2:
+            MBCoinChangeCreate(sys->current_player_index, -3);
+            MBCoinTakeCreate(sys->current_player_index, -3);
+            HuPrcSleep(30);
+            break;
+    }
+}
 
 void func_80106ED8_w10(W10Window *win, s32 mesNo) {
     func_8005B43C_main(win->window, mesNo, -1, -1);
