@@ -57,7 +57,7 @@ typedef struct HlsRodWork {
     /* 0x1C */ s32 unk1C;
 } HlsRodWork;
 extern u16 D_8010BF60_hand_line_sinker;
-extern s16 D_8010C0EE_hand_line_sinker;
+extern u16 D_8010C0EE_hand_line_sinker;
 extern omObjData *D_8010C0FC_hand_line_sinker;
 u8 func_800E6F40_minigame(void);
 void func_800E6F0C_minigame(s32);
@@ -246,7 +246,66 @@ f32 func_801092B8_hand_line_sinker(s8 x, s8 y) {
     return mag;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801093A4_hand_line_sinker);
+typedef struct HandLineCamPose {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+} HandLineCamPose;
+typedef struct HlsLureWork {
+    /* 0x00 */ char unk00[0x28];
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ s16 unk2C;
+} HlsLureWork;
+extern HandLineCamPose D_8010BF28_hand_line_sinker;
+extern HandLineCamPose D_8010C110_hand_line_sinker;
+extern omObjData *D_8010C0E0_hand_line_sinker;
+extern omObjData *D_8010C190_hand_line_sinker;
+void func_8010B5EC_hand_line_sinker(HandLineCamPose *, HandLineCamPose *, s16);
+omObjData *func_8010A554_hand_line_sinker(void);
+
+void func_801093A4_hand_line_sinker(omObjData *obj) {
+    omObjData *lure;
+    HlsLureWork *work;
+
+    switch (D_8010C0EE_hand_line_sinker) {
+        case 0:
+            WipeCreateIn(0xFF, 16);
+            D_8010C0E0_hand_line_sinker = lure = func_8010A554_hand_line_sinker();
+            D_8010C110_hand_line_sinker.center.x = lure->trans.x;
+            D_8010C110_hand_line_sinker.center.y = lure->trans.y;
+            D_8010C110_hand_line_sinker.center.z = lure->trans.z;
+            D_8010C110_hand_line_sinker.rot = D_8010BF28_hand_line_sinker.rot;
+            D_8010C110_hand_line_sinker.rot.x = 328.0f;
+            D_8010C110_hand_line_sinker.zoom = 1250.0f;
+            func_8010B5EC_hand_line_sinker(&D_8010C110_hand_line_sinker, &D_8010BF28_hand_line_sinker, 37);
+            D_8010C0EE_hand_line_sinker = 1;
+            break;
+        case 1:
+            if (WipeStatGet() == 0) {
+                work = D_8010C0E0_hand_line_sinker->data;
+                work->unk28 = 60.0f;
+                work->unk2C = 0;
+                D_8010C0EE_hand_line_sinker = 3;
+                HuAudFXPlay(0x305);
+            }
+            break;
+        case 2:
+            if (D_8010C0E0_hand_line_sinker->work[0] == 0) {
+                D_8010C0EE_hand_line_sinker = 3;
+            }
+            break;
+        case 3:
+            D_8010C190_hand_line_sinker->work[1] = 1;
+            if (D_8010C190_hand_line_sinker->work[0] == 0) {
+                func_8001C624_main(D_8010C0FC_hand_line_sinker->model[0], HmfModelData[D_8010C0FC_hand_line_sinker->motion[8]].unk02, 0, 30, 3);
+                omDelObj(D_8010C190_hand_line_sinker);
+                D_8010C190_hand_line_sinker = NULL;
+                omDelObj(D_8010C0F4_hand_line_sinker);
+                func_800E6F0C_minigame(1);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80109584_hand_line_sinker);
 
