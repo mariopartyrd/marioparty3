@@ -404,7 +404,123 @@ void func_80108F08_tidal_toss(omObjData *obj, u32 file, s32 index, u16 player, u
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80109180_tidal_toss);
+typedef struct TidalTossAi {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[8];
+    /* 0x20 */ f32 power;
+    /* 0x24 */ s32 voice;
+    /* 0x28 */ u16 prevInput;
+    /* 0x2A */ u8 thrown;
+    /* 0x2B */ char unk2B[3];
+    /* 0x2E */ u8 level;
+    /* 0x2F */ u8 result;
+    /* 0x30 */ u8 isCpu;
+    /* 0x31 */ char unk31;
+    /* 0x32 */ u16 state;
+    /* 0x34 */ u16 timer;
+    /* 0x36 */ u16 count;
+    /* 0x38 */ u16 unk38;
+    /* 0x3A */ char unk3A[0xA];
+    /* 0x44 */ f32 bob;
+} TidalTossAi;
+s32 func_800E4A90_minigame(omObjData *);
+void func_800DDD94_minigame(omObjData *);
+void func_800E5690_minigame(omObjData *, u16);
+void func_80045ED0_main(s32);
+u16 func_8010A11C_tidal_toss(omObjData *obj);
+u32 func_8010A7F8_tidal_toss(void);
+
+void func_80109180_tidal_toss(omObjData *obj) {
+    func_800E1BA8_minigame_ObjData *work = obj->data;
+    TidalTossAi *ai = (TidalTossAi *)work->unk158;
+    u8 pad = work->unk57;
+    u16 input;
+    f32 y;
+
+    switch (D_8010AF40_tidal_toss) {
+        case 0:
+            ai->bob = 0.0f;
+            ai->count = (s32)((f32)(s32)func_8010A7F8_tidal_toss() * (1.0 / 65536.0) * 12.0);
+            ai->unk38 = 0;
+            break;
+        case 2:
+            if (ai->isCpu != 0) {
+                D_800D20A1_main[pad] = 0;
+                D_800CBB6E_main[pad] = 0;
+                D_800D5558_main[pad] = 0;
+                D_800CDA7C_main[pad] = 0;
+                func_8010A11C_tidal_toss(obj);
+            }
+            break;
+        case 3:
+        case 4:
+            D_800CBB6E_main[pad] = 0;
+            D_800D20A1_main[pad] = -64;
+            D_800D5558_main[pad] = 0;
+            D_800CDA7C_main[pad] = 0;
+            break;
+        case 5:
+            if (ai->result == 1) {
+                func_800E5690_minigame(obj, 13);
+                func_80045ED0_main(ai->voice);
+                GwPlayer[work->unk59].bonusCoin += 10;
+                ai->result++;
+            } else if (ai->result == 0) {
+                func_800E5690_minigame(obj, 14);
+                ai->result--;
+            }
+            break;
+        case 7:
+            return;
+        case 6:
+            if (work != NULL) {
+                HuMemFree((void *)work->unk158);
+                obj->data = NULL;
+                obj->func = NULL;
+            }
+            return;
+    }
+    input = func_800E4A90_minigame(obj);
+    ai->pos.x = obj->trans.x;
+    ai->pos.y = obj->trans.y;
+    ai->pos.z = obj->trans.z;
+    if (input & 0x20) {
+        D_800D20A1_main[pad] = 0;
+        D_800CBB6E_main[pad] = 0;
+    }
+    func_800DDD94_minigame(obj);
+    func_8001C258_main(obj->model[1], 4, 4);
+    if (input & 0x200) {
+        if ((work->unk50 & 0x80) && ai->thrown == 0) {
+            func_80108460_tidal_toss(ai->power);
+            ai->thrown++;
+        }
+        if (!(ai->prevInput & 0x200)) {
+            ai->power = obj->trans.y - 20.0;
+            ai->thrown = 0;
+        }
+    } else if ((ai->prevInput & 0x20) && !(input & 0x20)) {
+        func_80108460_tidal_toss(100.0f);
+        ai->power = 100.0f;
+    }
+    ai->bob += 4.0;
+    if (ai->bob >= 360.0) {
+        ai->bob -= 360.0;
+    }
+    if (ai->power > 20.0 && ai->thrown != 0) {
+        y = 20.0 - ai->power * 0.075;
+        ai->power *= 0.8;
+    } else {
+        y = 20.0 - sindf(ai->bob) * 5.0;
+    }
+    Hu3DModelPosSet(obj->model[9], 0.0f, y, 0.0f);
+    if (!(input & 0x220)) {
+        obj->trans.y = y;
+    }
+    obj->trans.x = obj->trans.z = 0.0f;
+    ai->prevInput = input;
+}
 
 void func_80109584_tidal_toss(omObjData *obj, f32 x, f32 y, f32 z) {
     s32 i;
@@ -419,15 +535,6 @@ void func_80109584_tidal_toss(omObjData *obj, f32 x, f32 y, f32 z) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010961C_tidal_toss);
 
-typedef struct TidalTossAi {
-    /* 0x00 */ char unk00[0x2E];
-    /* 0x2E */ u8 level;
-    /* 0x2F */ char unk2F[3];
-    /* 0x32 */ u16 state;
-    /* 0x34 */ u16 timer;
-    /* 0x36 */ u16 count;
-    /* 0x38 */ u16 unk38;
-} TidalTossAi;
 s32 func_800E4A90_minigame(omObjData *);
 void func_8010A7E4_tidal_toss(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, TidalTossAi **arg2);
 u32 func_8010A7F8_tidal_toss(void);
