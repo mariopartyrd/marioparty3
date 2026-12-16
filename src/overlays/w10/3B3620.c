@@ -245,7 +245,20 @@ void func_8010649C_w10(void) {
     HuSprGrpKill(D_8010BA4C_w10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801064C8_w10);
+extern s16 D_8010BA50_w10;
+extern s16 D_8010BA52_w10;
+
+void func_801064C8_w10(void) {
+    f32 scale;
+
+    for (scale = 1.0f; scale > 0.0f; scale -= 1.0f / 6.0f) {
+        HuSprScaleSet(D_8010BA50_w10, 0, 1.0f, scale);
+        HuPrcVSleep();
+    }
+    HuSprScaleSet(D_8010BA50_w10, 0, 1.0f, 0.0f);
+    HuSprKill(D_8010BA52_w10);
+    HuSprGrpKill(D_8010BA50_w10);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106574_w10);
 
