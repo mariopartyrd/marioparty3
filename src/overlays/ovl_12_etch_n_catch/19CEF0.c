@@ -239,8 +239,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C7B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80109EB8_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010AB7C_etch_n_catch);
-
 typedef struct EtchFishWork {
     /* 0x000 */ char unk000[0x15C];
     /* 0x15C */ s32 timer;
@@ -252,10 +250,28 @@ typedef struct EtchFishWork {
     /* 0x16C */ f32 targetAngle;
     /* 0x170 */ f32 angle;
     /* 0x174 */ f32 baseAngle;
+    /* 0x178 */ Vec splash[5];
+    /* 0x1B4 */ f32 splashDist;
 } EtchFishWork;
 extern u16 D_801113E8_etch_n_catch[];
 
 void func_8000BF00_main(u16, f32);
+
+void func_8001F9E4_main(s16, u8);
+
+void func_8010AB7C_etch_n_catch(omObjData *obj) {
+    EtchFishWork *work = obj->data;
+    s32 i;
+
+    work->splashDist += 7.0f;
+    for (i = 0; i < 5; i++) {
+        Hu3DModelPosSet(obj->model[i + 1], work->splash[i].x * work->splashDist * 1.5f + obj->trans.x, work->splash[i].y * work->splashDist + obj->trans.y, work->splash[i].z * work->splashDist * 1.5f + obj->trans.z);
+        func_8001F9E4_main(obj->model[i + 1], 255.0f - work->splashDist * 8.0f);
+        Hu3DModelScaleSet(obj->model[i + 1], 3.0f, 3.0f, 3.0f);
+        Hu3DModelRotSet(obj->model[i + 1], 0.0f, 90.0f, 0.0f);
+        func_8001C258_main(obj->model[i + 1], 4, 0);
+    }
+}
 
 void func_8010AD6C_etch_n_catch(EtchFishWork *work) {
     f32 diff;
