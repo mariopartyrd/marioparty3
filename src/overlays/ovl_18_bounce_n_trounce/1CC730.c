@@ -537,12 +537,19 @@ void func_80108F98_bounce_n_trounce(omObjData *obj) {
     func_8001C6A8_main(obj->model[6], 0.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109018_bounce_n_trounce);
-
 typedef struct BntAiWork {
     /* 0x00 */ u16 player;
     /* 0x02 */ u16 state;
-    /* 0x04 */ char unk04[0x88];
+    /* 0x04 */ u16 kind;
+    /* 0x06 */ char unk06[4];
+    /* 0x0A */ u16 canHit;
+    /* 0x0C */ char unk0C[0x10];
+    /* 0x1C */ omObjData *attacker;
+    /* 0x20 */ char unk20[0x5E];
+    /* 0x7E */ u16 escaping;
+    /* 0x80 */ f32 destX;
+    /* 0x84 */ f32 destY;
+    /* 0x88 */ f32 destZ;
     /* 0x8C */ f32 targetX;
     /* 0x90 */ f32 targetY;
     /* 0x94 */ f32 targetZ;
@@ -550,12 +557,129 @@ typedef struct BntAiWork {
     /* 0x9A */ char unk9A[2];
     /* 0x9C */ omObjData *target;
     /* 0xA0 */ u16 action;
-    /* 0xA2 */ char unkA2[4];
-    /* 0xA6 */ s16 wait;
+    /* 0xA2 */ u16 mayGiveUp;
+    /* 0xA4 */ u16 nextAction;
+    /* 0xA6 */ u16 wait;
 } BntAiWork;
 extern Vec D_8010ABEC_bounce_n_trounce[];
 extern Vec D_8010ABF0_bounce_n_trounce[];
 extern Vec D_8010ABF4_bounce_n_trounce[];
+extern omObjData **D_8010AED8_bounce_n_trounce;
+u16 func_80109A00_bounce_n_trounce(omObjData *obj);
+void func_80109478_bounce_n_trounce(omObjData *obj);
+
+void func_80109018_bounce_n_trounce(omObjData *obj, s8 *stickX, s8 *stickY, u16 *buttons) {
+    BntAiWork *work = obj->data;
+    BntAiWork *other;
+    u16 cell;
+    u16 chance;
+    f32 dist;
+    f32 angle;
+
+    *stickY = 0;
+    *stickX = 0;
+    *buttons = 0;
+    if (work->attacker != NULL && (((BntAiWork *)work->attacker->data)->state == 1 || ((BntAiWork *)work->attacker->data)->state == 2) && work->escaping == 0) {
+        cell = func_80109A00_bounce_n_trounce(obj);
+        work->escaping = 1;
+        work->action = 1;
+        work->destX = D_8010ABEC_bounce_n_trounce[cell].x;
+        work->destY = D_8010ABF0_bounce_n_trounce[cell].x;
+        work->destZ = D_8010ABF4_bounce_n_trounce[cell].x;
+    }
+    if (work->action == 0) {
+        func_80109478_bounce_n_trounce(obj);
+    }
+    switch (work->action) {
+        case 1:
+            if (func_8010AAE0_bounce_n_trounce(obj->trans.x, obj->trans.z, work->destX, work->destZ) < 60.0f) {
+                work->action = 0;
+                work->escaping = 0;
+                return;
+            }
+            if (work->kind == 2) {
+                *buttons |= 0x8000;
+            }
+            angle = atan2df(work->destZ - obj->trans.z, work->destX - obj->trans.x) + CRot.y;
+            *stickX = cosdf(angle) * 80.0f;
+            *stickY = -sindf(angle) * 80.0f;
+            break;
+        case 2:
+            if (work->wait != 0) {
+                work->action = 0;
+                return;
+            }
+            work->wait--;
+            return;
+        case 3:
+            other = work->target->data;
+            if (work->mayGiveUp == 1) {
+                switch (GwPlayer[work->player].cpu_difficulty) {
+                    case 0:
+                        chance = 100;
+                        break;
+                    case 1:
+                        chance = 50;
+                        break;
+                    case 2:
+                        chance = 30;
+                        break;
+                    case 3:
+                        chance = 10;
+                        break;
+                }
+                if (rand8() < chance) {
+                    work->action = 0;
+                    work->mayGiveUp = 0;
+                }
+            }
+            if (other->attacker == NULL) {
+                work->action = 0;
+                return;
+            }
+            if (other->state == 2 || other->state == 3) {
+                work->action = 0;
+                return;
+            }
+            dist = func_8010AAE0_bounce_n_trounce(work->target->trans.x, work->target->trans.z, obj->trans.x, obj->trans.z);
+            if (dist < 80.0f && work->state != 1) {
+                work->action = 0;
+            }
+            if (dist < 150.0f && work->canHit != 0) {
+                *buttons |= 0x2000;
+            }
+            if (dist < 400.0f && work->kind == 2) {
+                *buttons |= 0x8000;
+            }
+            angle = atan2df(work->target->trans.z - obj->trans.z, work->target->trans.x - obj->trans.x) + CRot.y;
+            *stickX = cosdf(angle) * 80.0f;
+            *stickY = -sindf(angle) * 80.0f;
+            break;
+        case 5:
+            if (func_8010AAE0_bounce_n_trounce(obj->trans.x, obj->trans.z, work->destX, work->destZ) < 100.0f) {
+                work->action = work->nextAction;
+                return;
+            }
+            angle = atan2df(work->destZ - obj->trans.z, work->destX - obj->trans.x) + CRot.y;
+            *stickX = cosdf(angle) * 80.0f;
+            *stickY = -sindf(angle) * 80.0f;
+            break;
+        case 4:
+            if (((BntAiWork *)D_8010AED8_bounce_n_trounce[work->cell]->data)->state != 0) {
+                work->action = 0;
+                return;
+            }
+            if (func_8010AAE0_bounce_n_trounce(obj->trans.x, obj->trans.z, work->targetX, work->targetZ) < 100.0f) {
+                work->action = 0;
+                return;
+            }
+            angle = atan2df(work->targetZ - obj->trans.z, work->targetX - obj->trans.x) + CRot.y;
+            *stickX = cosdf(angle) * 80.0f;
+            *stickY = -sindf(angle) * 80.0f;
+            break;
+    }
+}
+
 void func_80109804_bounce_n_trounce(omObjData *, s32);
 
 void func_80109478_bounce_n_trounce(omObjData *obj) {
