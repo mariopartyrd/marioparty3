@@ -287,14 +287,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A3FC_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A780_swing_n_swipe);
-
 typedef struct SwingBallSlot {
     /* 0x00 */ s16 model;
     /* 0x02 */ char unk02[6];
 } SwingBallSlot;
 extern u16 D_8010C15E_swing_n_swipe;
 extern SwingBallSlot D_8010C190_swing_n_swipe[];
+
+void func_8010A780_swing_n_swipe(void) {
+    s16 i;
+
+    if (D_8010C154_swing_n_swipe == 2) {
+        for (i = 0; i < 5; i++) {
+            HmfModelData[D_8010C190_swing_n_swipe[i].model].pos.x = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.x + cosdf(HmfModelData[D_8010C170_swing_n_swipe[i].model].rot.y + 270.0f) * 50.0f;
+            HmfModelData[D_8010C190_swing_n_swipe[i].model].pos.y = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.y + 140.0f;
+            HmfModelData[D_8010C190_swing_n_swipe[i].model].pos.z = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.z - sindf(HmfModelData[D_8010C170_swing_n_swipe[i].model].rot.y + 270.0f) * 50.0f;
+            HmfModelData[D_8010C190_swing_n_swipe[i].model].rot.y = HmfModelData[D_8010C170_swing_n_swipe[i].model].rot.y;
+        }
+    }
+}
 
 void func_8010A994_swing_n_swipe(void) {
     s16 ball = D_8010C15E_swing_n_swipe;
