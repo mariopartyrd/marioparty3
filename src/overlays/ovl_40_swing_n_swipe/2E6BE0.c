@@ -168,7 +168,24 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A780_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A994_swing_n_swipe);
+typedef struct SwingBallSlot {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ char unk02[6];
+} SwingBallSlot;
+extern u16 D_8010C15E_swing_n_swipe;
+extern SwingBallSlot D_8010C190_swing_n_swipe[];
+
+void func_8010A994_swing_n_swipe(void) {
+    s16 ball = D_8010C15E_swing_n_swipe;
+
+    if (D_8010C154_swing_n_swipe == 3) {
+        HmfModelData[D_8010C190_swing_n_swipe[ball].model].pos.y -= 10.0f;
+        if (HmfModelData[D_8010C190_swing_n_swipe[ball].model].pos.y <= 0.0f) {
+            HmfModelData[D_8010C190_swing_n_swipe[ball].model].pos.y = 0.0f;
+            D_8010C154_swing_n_swipe = 0;
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", D_8010C034_swing_n_swipe);
 
