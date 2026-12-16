@@ -406,7 +406,8 @@ segments:
       - [0x8A830, c, libhmath/vecmags3f]
       - [0x8A860, c, libhmath/vecmag3f]
       - [0x8A890, c, libhmath/vecnorm3f]
-      - [0x8A920, c, libhmath/vecdist]
+      - [0x8A920, c, libhmath/vecdists]
+      - [0x8A960, c, libhmath/vecdist]
       - [0x8A9B0, c, libhmath/vecdot3f]
       - [0x8A9E0, c, libhmath/veccross]
       - [0x8AA30, c, libhmath/veceq]
@@ -530,7 +531,6 @@ segments:
       - [0xA9300, rodata] #nan?
       - [0xA9310, .rodata, 2.0L/libc/xprintf]
       - [0xA9490, .rodata, 2.0L/libc/xldtob]
-      - [0xA94F8, rodata] # zero padding after xldtob rodata
       - [0xA9500, .rodata, 2.0L/rmon/rmonmem]
       - [0xA9510, .rodata, 2.0L/rmon/rmonbrk]
       - [0xA9570, .rodata, libkmc/fmod]
@@ -2282,12 +2282,18 @@ segments:
     bss_size: 0x1F0
     subsegments:
       - [0x4DEB60, c]
+      - [0x4E0630, c]
+      - [0x4E1510, c]
       - [0x4E2C50, c]
       - [0x4E3390, c]
+      - [0x4E4B50, c]
       - [0x4E65C0, data, 4DEB60] #8010D400
       - [0x4E6780, .rodata, 4DEB60] #8010D5C0
+      - [0x4E6930, .rodata, 4E0630] #8010D770
+      - [0x4E6B50, .rodata, 4E1510] #8010D990
       - [0x4E6B70, .rodata, 4E2C50] #8010D9B0
       - [0x4E6B88, .rodata, 4E3390] #8010D9C8
+      - [0x4E6CB8, .rodata, 4E4B50] #8010DAF8
       - {0x4E6DC0, type: bss, vram: 0x8010DC00, name: inst_bss}
 
   - type: code
@@ -2451,8 +2457,12 @@ segments:
     bss_size: 0xE0
     subsegments:
       - [0x542220, c]
+      - [0x5436A0, c]
+      - [0x543FC0, c]
       - [0x54CDB0, data, 542220] #80110530
       - [0x54DA70, .rodata, 542220] #801111F0
+      - [0x54DA88, .rodata, 5436A0] #80111208
+      - [0x54DAA0, .rodata, 543FC0] #80111220
       - {0x54DD10, type: bss, vram: 0x80111490, name: staff_bss}
 
   - type: code

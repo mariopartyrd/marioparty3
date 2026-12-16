@@ -1,12 +1,118 @@
 #include "common.h"
+#include "gcc/string.h"
+#include "xstdio.h"
 
-INCLUDE_RODATA("asm/nonmatchings/2.0L/libc/xldtob", D_800A8890_main);
+#define BUFF_LEN 0x20
+#define NDIG 8
 
-INCLUDE_RODATA("asm/nonmatchings/2.0L/libc/xldtob", D_800A88D8_main);
+short _Ldunscale(short *pex, void *px);
+void _Genld(_Pft *px, char code, unsigned char *p, short nsig, short xexp);
 
-INCLUDE_RODATA("asm/nonmatchings/2.0L/libc/xldtob", D_800A88DC_main);
+static const double pows[] = { 10e0L, 10e1L, 10e3L, 10e7L, 10e15L, 10e31L, 10e63L, 10e127L, 10e255L };
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/libc/xldtob", _Ldtob);
+void _Ldtob(_Pft *px, char code) {
+    char buff[BUFF_LEN];
+    char *p;
+    double ldval;
+    short err;
+    short nsig;
+    short xexp;
+
+    p = buff;
+    ldval = px->v.ld;
+    if (px->prec < 0) {
+        px->prec = 6;
+    } else if (px->prec == 0 && (code == 'g' || code == 'G')) {
+        px->prec = 1;
+    }
+    err = _Ldunscale(&xexp, px);
+    if (err > 0) {
+        memcpy(px->s, err == 2 ? "NaN" : "Inf", px->n1 = 3);
+        return;
+    } else if (err == 0) {
+        nsig = 0;
+        xexp = 0;
+    } else {
+        {
+            int i;
+            int n;
+
+            if (ldval < 0) {
+                ldval = -ldval;
+            }
+            xexp = xexp * 30103 / 100000 - 4;
+            if (xexp < 0) {
+                n = (-xexp + 3) & ~3;
+                xexp = -n;
+                for (i = 0; 0 < n; n >>= 1, ++i) {
+                    if (n & 1) {
+                        ldval *= pows[i];
+                    }
+                }
+            } else if (0 < xexp) {
+                double factor = 1;
+
+                xexp &= ~3;
+                for (n = xexp, i = 0; 0 < n; n >>= 1, ++i) {
+                    if (n & 1) {
+                        factor *= pows[i];
+                    }
+                }
+                ldval /= factor;
+            }
+        }
+        {
+            int gen = px->prec + ((code == 'f') ? 10 + xexp : 6);
+
+            if (19 < gen) {
+                gen = 19;
+            }
+            *p++ = '0';
+            while (0 < gen && 0 < ldval) {
+                int j;
+                long lo = (long)ldval;
+
+                if (0 < (gen -= NDIG)) {
+                    ldval = (ldval - (double)lo) * 1e8;
+                }
+                p += NDIG;
+                for (j = NDIG; 0 < lo && 0 <= --j;) {
+                    ldiv_t qr;
+
+                    qr = ldiv(lo, 10);
+                    *--p = qr.rem + '0', lo = qr.quot;
+                }
+                while (0 <= --j) {
+                    *--p = '0';
+                }
+                p += NDIG;
+            }
+            gen = p - &buff[1];
+            for (p = &buff[1], xexp += NDIG - 1; *p == '0'; ++p) {
+                --gen, --xexp;
+            }
+            nsig = px->prec + ((code == 'f') ? xexp + 1 : ((code == 'e' || code == 'E') ? 1 : 0));
+            if (gen < nsig) {
+                nsig = gen;
+            }
+            if (0 < nsig) {
+                const char drop = (nsig < gen && '5' <= p[nsig]) ? '9' : '0';
+                int n;
+
+                for (n = nsig; p[--n] == drop;) {
+                    --nsig;
+                }
+                if (drop == '9') {
+                    ++p[n];
+                }
+                if (n < 0) {
+                    --p, ++nsig, ++xexp;
+                }
+            }
+        }
+    }
+    _Genld(px, code, (unsigned char *)p, nsig, xexp);
+}
 
 short _Ldunscale(short *pex, void *px) {
     unsigned short *ps = (unsigned short *)px;
@@ -26,9 +132,6 @@ short _Ldunscale(short *pex, void *px) {
         return 0;
     }
 }
-
-#include "gcc/string.h"
-#include "xstdio.h"
 
 void _Genld(_Pft *px, char code, unsigned char *p, short nsig, short xexp) {
     const unsigned char point = '.';
@@ -132,4 +235,3 @@ void _Genld(_Pft *px, char code, unsigned char *p, short nsig, short xexp) {
         }
     }
 }
-

@@ -355,7 +355,6 @@ void func_80022660_main(HmfData *hmf) {
     gMainGfxPos = savedGfx;
 }
 
-
 void func_80022F08_main(HmfData *hmf) {
     s16 flag;
     s16 i;
@@ -982,7 +981,6 @@ void func_80024814_main(HmfData *hmf, s16 idx, UnkHmfDrawArg *arg2) {
     }
 }
 
-
 void func_80024D94_main(s32 arg0, s16 arg1, Mtx *arg2) {
     Mtx sp10;
 
@@ -1184,7 +1182,6 @@ Gfx *func_800250D4_main(s16 camera, Gfx *setup, Gfx *init) {
     }
     return start;
 }
-
 
 typedef struct {
     /* 0x00 */ s16 unk0;
@@ -1394,7 +1391,6 @@ void func_800257BC_main(HmfData *hmf, s16 idx) {
     }
 }
 
-
 extern s32 D_800C9940_main;
 extern u16 D_800D1F78_main;
 extern u16 D_800D1FE2_main;
@@ -1415,7 +1411,14 @@ void func_8002A358_main(HmfData_Unk88_Entry *mat, HmfData_Unk84_Entry *tex, s32 
 void func_8002D094_main(Gfx **gfx, s16 n, u32 color);
 
 #ifndef TEX_MASK
-#define TEX_MASK(n) ((n) < 3 ? 1 : (n) < 5 ? 2 : (n) < 9 ? 3 : (n) < 17 ? 4 : (n) < 33 ? 5 : (n) < 65 ? 6 : (n) < 129 ? 7 : (n) < 257 ? 8 : 9)
+#define TEX_MASK(n) ((n) < 3 ? 1 : (n) < 5 ? 2 \
+                               : (n) < 9   ? 3 \
+                               : (n) < 17  ? 4 \
+                               : (n) < 33  ? 5 \
+                               : (n) < 65  ? 6 \
+                               : (n) < 129 ? 7 \
+                               : (n) < 257 ? 8 \
+                                           : 9)
 #endif
 
 void func_800260F0_main(HmfData *hmf, s32 *flags) {
@@ -1788,7 +1791,6 @@ void func_800260F0_main(HmfData *hmf, s32 *flags) {
     D_800CDD66_main = D_800CE1CE_main;
 }
 
-
 extern s16 D_800CDD66_main;
 
 void func_80029FB4_main(HmfData *hmf, s16 idx) {
@@ -1937,7 +1939,14 @@ extern u32 D_800D1FFC_main;
 extern u32 D_800D6A20_main;
 extern u32 D_800C952C_main;
 
-#define TEX_MASK(n) ((n) < 3 ? 1 : (n) < 5 ? 2 : (n) < 9 ? 3 : (n) < 17 ? 4 : (n) < 33 ? 5 : (n) < 65 ? 6 : (n) < 129 ? 7 : (n) < 257 ? 8 : 9)
+#define TEX_MASK(n) ((n) < 3 ? 1 : (n) < 5 ? 2 \
+                               : (n) < 9   ? 3 \
+                               : (n) < 17  ? 4 \
+                               : (n) < 33  ? 5 \
+                               : (n) < 65  ? 6 \
+                               : (n) < 129 ? 7 \
+                               : (n) < 257 ? 8 \
+                                           : 9)
 
 void func_8002B2AC_main(HmfTexture *tex, u8 cms, u8 cmt) {
 
@@ -1997,8 +2006,6 @@ void func_8002B2AC_main(HmfTexture *tex, u8 cms, u8 cmt) {
         }
     }
 }
-
-
 
 extern Gfx D_800A1118_main[];
 extern u8 *D_800A114C_main[];
@@ -2301,7 +2308,37 @@ void func_8002CDF4_main(UnkStruct_8002CAE4 *arg0, s16 idx) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002D094_main);
+void func_8002D094_main(Gfx **gfx, s16 n, u32 col) {
+    switch (n) {
+        case 0:
+        case 1:
+            gSPLightColor((*gfx)++, LIGHT_1, col);
+            break;
+        case 2:
+            gSPLightColor((*gfx)++, LIGHT_2, col);
+            break;
+        case 3:
+            gSPLightColor((*gfx)++, LIGHT_3, col);
+            break;
+        case 4:
+            gSPLightColor((*gfx)++, LIGHT_4, col);
+            break;
+        case 5:
+            gSPLightColor((*gfx)++, LIGHT_5, col);
+            break;
+        case 6:
+            gSPLightColor((*gfx)++, LIGHT_6, col);
+            break;
+        case 7:
+            gSPLightColor((*gfx)++, LIGHT_7, col);
+            break;
+        default:
+            gSPLightColor((*gfx)++, LIGHT_8, col);
+            break;
+    }
+}
+
+const s32 pad_800A6CC8_main[2] = { 0, 0 };
 
 void func_8002D260_main(void) {
     s16 i;
@@ -2518,7 +2555,6 @@ s32 func_8002D5B0_main(D_800CCF58_main_Struct *esp, s32 arg1) {
     esp->unk00 = k;
     return 1;
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/22EB0", func_8002DA98_main);
 
@@ -2854,7 +2890,6 @@ void func_8002DFF8_main(HmfData *hmf, f32 time, HmfModelData_Unk64_Unk8C_Struct 
     }
 }
 
-
 f32 func_8002E78C_main(UnkAnimKeys *keys, UnkAnimTrack *track, f32 time) {
     f32 *values = &keys->values[track->valueIdx];
     s16 *times;
@@ -2937,7 +2972,6 @@ f32 func_8002E8E8_main(UnkAnimKeys *data, UnkAnimTrack *track, f32 frame) {
     return (h - g + 1.0f) * p0->v + (-h + g) * p1->v + (b - a - a + t) * p0->t0 + (b - a) * p0->t1;
 }
 
-
 void func_8002EAC0_main(HmfData *hmf, f32 time, f32 t) {
     UnkAnimKeys *keys = (UnkAnimKeys *)hmf->unk90;
     UnkAnimTrack *track;
@@ -2956,99 +2990,99 @@ void func_8002EAC0_main(HmfData *hmf, f32 time, f32 t) {
     for (i = 0; i < keys->count; i++) {
         track = keys->tracks[i];
         if (!(track->flags & 0x8000)) {
-        v = track->target & 0x7FFF;
-        if (v == 0x7FFF) {
-            v = 0;
-        }
-        idx = v;
-        if (!(idx & 0x4000) && !(time < keys->times[track->timeIdx])) {
-        c = (track->axis != 'E') ? ((track->axis == 'F') ? 1 : 2) : 0;
-        switch (keys->kinds[i]) {
-            case 'N':
-                switch (track->type) {
-                    case 0x4C:
-                        dst = &((UnkAnimObj *)hmf->unk68)[idx].rot.x + c;
-                        if (track->interp == 'I') {
-                            val = func_8002E78C_main(keys, track, time);
-                        } else {
-                            val = func_8002E8E8_main(keys, track, time);
+            v = track->target & 0x7FFF;
+            if (v == 0x7FFF) {
+                v = 0;
+            }
+            idx = v;
+            if (!(idx & 0x4000) && !(time < keys->times[track->timeIdx])) {
+                c = (track->axis != 'E') ? ((track->axis == 'F') ? 1 : 2) : 0;
+                switch (keys->kinds[i]) {
+                    case 'N':
+                        switch (track->type) {
+                            case 0x4C:
+                                dst = &((UnkAnimObj *)hmf->unk68)[idx].rot.x + c;
+                                if (track->interp == 'I') {
+                                    val = func_8002E78C_main(keys, track, time);
+                                } else {
+                                    val = func_8002E8E8_main(keys, track, time);
+                                }
+                                if (val < -180.0f) {
+                                    val += 360.0f;
+                                }
+                                if (*dst < -180.0f) {
+                                    *dst += 360.0f;
+                                }
+                                if (val > 180.0f) {
+                                    val -= 360.0f;
+                                }
+                                if (*dst > 180.0f) {
+                                    *dst -= 360.0f;
+                                }
+                                *dst = inv * *dst + val * t;
+                                ((UnkAnimObj *)hmf->unk68)[idx].rotDirty |= (1 << c) | 0x40;
+                                break;
+                            case 0x4F:
+                                dst = &((UnkAnimObj *)hmf->unk68)[idx].pos.x + c;
+                                if (track->interp == 'I') {
+                                    val = func_8002E78C_main(keys, track, time);
+                                } else {
+                                    val = func_8002E8E8_main(keys, track, time);
+                                }
+                                *dst = inv * *dst + val * t;
+                                ((UnkAnimObj *)hmf->unk68)[idx].posDirty |= (1 << c) | 0x40;
+                                break;
                         }
-                        if (val < -180.0f) {
-                            val += 360.0f;
-                        }
-                        if (*dst < -180.0f) {
-                            *dst += 360.0f;
-                        }
-                        if (val > 180.0f) {
-                            val -= 360.0f;
-                        }
-                        if (*dst > 180.0f) {
-                            *dst -= 360.0f;
-                        }
-                        *dst = inv * *dst + val * t;
-                        ((UnkAnimObj *)hmf->unk68)[idx].rotDirty |= (1 << c) | 0x40;
                         break;
-                    case 0x4F:
-                        dst = &((UnkAnimObj *)hmf->unk68)[idx].pos.x + c;
-                        if (track->interp == 'I') {
-                            val = func_8002E78C_main(keys, track, time);
-                        } else {
-                            val = func_8002E8E8_main(keys, track, time);
+                    case 0xD:
+                        switch (track->type) {
+                            case 0x17:
+                                dst = &((UnkAnimNode *)hmf->unk80)[idx].pos.x + c;
+                                if (track->interp == 'I') {
+                                    val = func_8002E78C_main(keys, track, time);
+                                } else {
+                                    val = func_8002E8E8_main(keys, track, time);
+                                }
+                                *dst = inv * *dst + val * t;
+                                ((UnkAnimNode *)hmf->unk80)[idx].posDirty |= (1 << c) | 0x40;
+                                break;
+                            case 0x4C:
+                                dst = &((UnkAnimNode *)hmf->unk80)[idx].rot.x + c;
+                                if (track->interp == 'I') {
+                                    val = func_8002E78C_main(keys, track, time);
+                                } else {
+                                    val = func_8002E8E8_main(keys, track, time);
+                                }
+                                if (val < 0.0f) {
+                                    val += 360.0f;
+                                }
+                                if (*dst < 0.0f) {
+                                    *dst += 360.0f;
+                                }
+                                if (val < 180.0f) {
+                                    if (val + 180.0f < *dst) {
+                                        *dst -= 360.0f;
+                                    }
+                                } else if (*dst < val - 180.0f) {
+                                    val -= 360.0f;
+                                }
+                                *dst = inv * *dst + val * t;
+                                ((UnkAnimNode *)hmf->unk80)[idx].rotDirty |= (1 << c) | 0x40;
+                                break;
+                            case 0x1B:
+                                dst = &((UnkAnimNode *)hmf->unk80)[idx].scale.x + c;
+                                if (track->interp == 'I') {
+                                    val = func_8002E78C_main(keys, track, time);
+                                } else {
+                                    val = func_8002E8E8_main(keys, track, time);
+                                }
+                                *dst = inv * *dst + val * t;
+                                ((UnkAnimNode *)hmf->unk80)[idx].scaleDirty |= (1 << c) | 0x40;
+                                break;
                         }
-                        *dst = inv * *dst + val * t;
-                        ((UnkAnimObj *)hmf->unk68)[idx].posDirty |= (1 << c) | 0x40;
                         break;
                 }
-                break;
-            case 0xD:
-                switch (track->type) {
-                    case 0x17:
-                        dst = &((UnkAnimNode *)hmf->unk80)[idx].pos.x + c;
-                        if (track->interp == 'I') {
-                            val = func_8002E78C_main(keys, track, time);
-                        } else {
-                            val = func_8002E8E8_main(keys, track, time);
-                        }
-                        *dst = inv * *dst + val * t;
-                        ((UnkAnimNode *)hmf->unk80)[idx].posDirty |= (1 << c) | 0x40;
-                        break;
-                    case 0x4C:
-                        dst = &((UnkAnimNode *)hmf->unk80)[idx].rot.x + c;
-                        if (track->interp == 'I') {
-                            val = func_8002E78C_main(keys, track, time);
-                        } else {
-                            val = func_8002E8E8_main(keys, track, time);
-                        }
-                        if (val < 0.0f) {
-                            val += 360.0f;
-                        }
-                        if (*dst < 0.0f) {
-                            *dst += 360.0f;
-                        }
-                        if (val < 180.0f) {
-                            if (val + 180.0f < *dst) {
-                                *dst -= 360.0f;
-                            }
-                        } else if (*dst < val - 180.0f) {
-                            val -= 360.0f;
-                        }
-                        *dst = inv * *dst + val * t;
-                        ((UnkAnimNode *)hmf->unk80)[idx].rotDirty |= (1 << c) | 0x40;
-                        break;
-                    case 0x1B:
-                        dst = &((UnkAnimNode *)hmf->unk80)[idx].scale.x + c;
-                        if (track->interp == 'I') {
-                            val = func_8002E78C_main(keys, track, time);
-                        } else {
-                            val = func_8002E8E8_main(keys, track, time);
-                        }
-                        *dst = inv * *dst + val * t;
-                        ((UnkAnimNode *)hmf->unk80)[idx].scaleDirty |= (1 << c) | 0x40;
-                        break;
-                }
-                break;
-        }
-        }
+            }
         }
     }
     if (hmf->unk80 == (HmfData_Unk80_Entry *)-1) {
@@ -3212,7 +3246,6 @@ s32 func_8002F60C_main(HmfData *hmf) {
     }
     return 1;
 }
-
 
 void func_8002FB08_main(HmfData *arg0, f32 arg1) {
     if (!(arg0->unk98->unk02 & 1)) {

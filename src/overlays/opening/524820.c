@@ -10,20 +10,32 @@ void opContErrorCreate(void);
 extern Vec D_80114BB8_opening;
 extern Vec D_80114BC4_opening;
 extern RectF D_80114BD0_opening;
-extern s32 D_80117338_opening;
+typedef struct {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+} OpUnkTask;
+
+extern OpUnkTask D_80117338_opening;
 extern s32 D_80114EA4_opening;
 extern s16 D_801155B0_opening[];
 extern s32 D_80114BE0_opening;
 extern s16 D_801171B0_opening;
 extern u16 D_801171B2_opening;
-extern u16 D_80117752_opening;
-extern omObjData *D_80117374_opening;
+typedef struct {
+    /* 0x00 */ s16 sprite;
+    /* 0x02 */ u16 esprite;
+} OpContError;
+
+extern OpContError D_80117750_opening;
 
 typedef struct UnkOpening0C {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ char unk_02[2];
     /* 0x04 */ s32 unk_04;
-    /* 0x08 */ char unk_08[4];
+    /* 0x08 */ s32 unk_08;
 } UnkOpening0C; // sizeof 0xC
 
 typedef struct UnkOpening1C {
@@ -115,7 +127,14 @@ void func_80107140_opening(s32, s32, s32, s32, s32, s32, s32);
 
 void opEspCreate(s32, s16);
 
-extern Vec D_80117350_opening[3];
+typedef struct {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec target;
+    /* 0x18 */ Vec up;
+    /* 0x24 */ omObjData *obj;
+} OpCamera;
+
+extern OpCamera D_80117350_opening;
 
 void opDemoObjKill(s32);
 
@@ -135,12 +154,54 @@ void opTitleSprMain(void);
 
 void opDemoEvent(void);
 
+typedef struct OpMtxObj {
+    /* 0x00 */ char unk00[0x58];
+    /* 0x58 */ Mtx mtx;
+} OpMtxObj;
+
 typedef struct OpDemoObj {
-    /* 0x00 */ s32 active;
-    /* 0x04 */ char unk_04[8];
-    /* 0x0C */ u8 color[4];
-    /* 0x10 */ s16 model;
-    /* 0x12 */ char unk_12[0x2A];
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s32 time;
+    /* 0x08 */ s32 maxTime;
+    /* 0x0C */ union {
+        u8 color[4];
+        s32 model;
+        struct {
+            /* 0x0C */ s32 model;
+            /* 0x10 */ s16 sprite;
+            /* 0x12 */ char unk_12[2];
+            /* 0x14 */ Vec pos;
+            /* 0x20 */ f32 scale;
+        } eff;
+        struct {
+            /* 0x0C */ s32 model;
+            /* 0x10 */ Vec pos;
+            /* 0x1C */ f32 speed;
+            /* 0x20 */ f32 angle;
+        } star;
+        struct {
+            /* 0x0C */ s32 model;
+            /* 0x10 */ Vec start;
+            /* 0x1C */ Vec end;
+            /* 0x28 */ Vec unk28;
+        } move;
+        struct {
+            /* 0x0C */ s32 model;
+            /* 0x10 */ s32 motion;
+            /* 0x14 */ s32 altMotion;
+        } mot;
+        struct {
+            /* 0x0C */ s32 model;
+            /* 0x10 */ char unk10[4];
+            /* 0x14 */ f32 angle;
+            /* 0x18 */ f32 height;
+            /* 0x1C */ Vec from;
+            /* 0x28 */ Vec pos;
+            /* 0x34 */ struct OpMtxObj *obj1;
+            /* 0x38 */ struct OpMtxObj *obj2;
+        } pair;
+        char unk_0C[0x30];
+    } u;
 } OpDemoObj; // sizeof 0x3C
 
 extern OpDemoObj D_80117388_opening[];
@@ -327,7 +388,16 @@ void opMotionCreate(s32 index, s32 dataNum, s32 motion) {
     DataClose(data);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opModelKill);
+void opModelKill(s32 index) {
+    if (D_80115630_opening[index].unk_00 != -1) {
+        func_8001ACDC_main(D_80115630_opening[index].unk_00);
+        D_80115630_opening[index].unk_00 = -1;
+    }
+    if (D_80115630_opening[index].unk_02 != -1) {
+        func_8002D4B8_main(D_80115630_opening[index].unk_02);
+        D_80115630_opening[index].unk_02 = -1;
+    }
+}
 
 void opModelKillAll(void) {
     s32 i;
@@ -574,7 +644,20 @@ void func_80107A4C_opening(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80107A90_opening);
+void func_80107A90_opening(s32 index) {
+    if (D_801171B8_opening[index].unk_08 == 3) {
+        func_80060EA8_main(D_801171B8_opening[index].unk_00, 1);
+        func_800610E0_main(D_801171B8_opening[index].unk_00);
+    } else {
+        func_8005FE90_main(D_801171B8_opening[index].unk_00);
+        func_8005F364_main(D_801171B8_opening[index].unk_00);
+        D_801171B8_opening[index].unk_00 = -1;
+    }
+    if (D_801171B8_opening[index].unk_04 != 0) {
+        func_80019C00_main((void *)D_801171B8_opening[index].unk_04);
+        D_801171B8_opening[index].unk_04 = 0;
+    }
+}
 
 void func_80107B74_opening(void) {
     s32 i;
@@ -688,14 +771,47 @@ void opDemoEventKill(void) {
 }
 
 void func_80110B90_opening(void) {
-    D_80117338_opening = 0;
+    D_80117338_opening.obj = NULL;
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110B9C_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110C04_opening);
+void MBCameraOffsetSet(s16 arg0, s16 arg1);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110D8C_opening);
+void func_80110C04_opening(omObjData *obj) {
+    f32 shake;
+    f32 offset;
+    Vec at;
+
+    D_80117338_opening.unk10 = ~D_80117338_opening.unk10;
+    if (D_80117338_opening.unk10 != 0) {
+        shake = rand8();
+    } else {
+        shake = -(f32)rand8();
+    }
+    shake *= 0.003921569f;
+    shake *= (1.0f - D_80117338_opening.unk08 * 0.125f) * 0.8f + 0.2f;
+    offset = shake * D_80117338_opening.unk04;
+    HuVecCopy3F(&at, &D_80114BC4_opening);
+    at.y = offset + offset + at.y;
+    CameraViewportSet(0, &D_80114BB8_opening, &at);
+    MBCameraOffsetSet(0, -offset);
+    if (++D_80117338_opening.unk08 > D_80117338_opening.unk0C) {
+        CameraViewportSet(0, &D_80114BB8_opening, &D_80114BC4_opening);
+        MBCameraOffsetSet(0, 0);
+        func_80110B9C_opening();
+    }
+}
+
+void func_80110C04_opening(omObjData *obj);
+
+void func_80110D8C_opening(s32 arg0, f32 arg1) {
+    D_80117338_opening.unk08 = 0;
+    D_80117338_opening.unk0C = arg0;
+    D_80117338_opening.unk04 = arg1;
+    D_80117338_opening.unk10 = 1;
+    D_80117338_opening.obj = omAddObj(6, 0, 0, -1, func_80110C04_opening);
+}
 
 void opDemoCharCreate(s32 index, s32 dataNum, f32 x, f32 y, f32 z) {
     opModelCreate(index, dataNum, 0x6A9);
@@ -715,24 +831,29 @@ void opDemoSprKill(void) {
     opSprKillAll();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80110F48_opening);
+void func_80110F48_opening(void) {
+    D_80117350_opening.obj = NULL;
+    HuVecCopyXYZ(&D_80117350_opening.pos, 350.0f, 190.0f, 3770.0f);
+    HuVecCopyXYZ(&D_80117350_opening.target, -1000.0f, 130.0f, 450.0f);
+    HuVecCopyXYZ(&D_80117350_opening.up, 0.0f, 1.0f, 0.0f);
+}
 
 void func_80110FB0_opening(Vec *pos, Vec *target) {
     func_80111028_opening();
-    HuVecCopy3F(&D_80117350_opening[0], pos);
-    HuVecCopy3F(&D_80117350_opening[1], target);
-    D_80117374_opening = omAddObj(6, 0, 0, -1, func_80111090_opening);
+    HuVecCopy3F(&D_80117350_opening.pos, pos);
+    HuVecCopy3F(&D_80117350_opening.target, target);
+    D_80117350_opening.obj = omAddObj(6, 0, 0, -1, func_80111090_opening);
 }
 
 void func_80111028_opening(void) {
-    if (D_80117374_opening != NULL) {
-        omDelObj(D_80117374_opening);
+    if (D_80117350_opening.obj != NULL) {
+        omDelObj(D_80117350_opening.obj);
     }
-    D_80117374_opening = NULL;
+    D_80117350_opening.obj = NULL;
 }
 
 void func_8011105C_opening(void) {
-    Hu3DCamSetPositionOrientation(0, &D_80117350_opening[0], &D_80117350_opening[1], &D_80117350_opening[2]);
+    Hu3DCamSetPositionOrientation(0, &D_80117350_opening.pos, &D_80117350_opening.target, &D_80117350_opening.up);
     Hu3DCamUpdateMtx(0);
 }
 
@@ -741,28 +862,54 @@ void func_80111090_opening(void) {
 }
 
 void func_801110AC_opening(f32 *posX, f32 *posY, f32 *posZ, f32 *targetX, f32 *targetY, f32 *targetZ) {
-    *posX = D_80117350_opening[0].x;
-    *posY = D_80117350_opening[0].y;
-    *posZ = D_80117350_opening[0].z;
-    *targetX = D_80117350_opening[1].x;
-    *targetY = D_80117350_opening[1].y;
-    *targetZ = D_80117350_opening[1].z;
+    *posX = D_80117350_opening.pos.x;
+    *posY = D_80117350_opening.pos.y;
+    *posZ = D_80117350_opening.pos.z;
+    *targetX = D_80117350_opening.target.x;
+    *targetY = D_80117350_opening.target.y;
+    *targetZ = D_80117350_opening.target.z;
 }
 
 void func_801110F0_opening(f32 posX, f32 posY, f32 posZ, f32 targetX, f32 targetY, f32 targetZ) {
-    HuVecCopyXYZ(&D_80117350_opening[0], posX, posY, posZ);
-    HuVecCopyXYZ(&D_80117350_opening[1], targetX, targetY, targetZ);
+    HuVecCopyXYZ(&D_80117350_opening.pos, posX, posY, posZ);
+    HuVecCopyXYZ(&D_80117350_opening.target, targetX, targetY, targetZ);
 }
 
 f32 func_80111164_opening(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     return -(atan2df(arg3 - arg1, arg2 - arg0) - 90.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_801111AC_opening);
+f32 func_801111AC_opening(f32 current, f32 target, f32 step) {
+    f32 diff = target - current;
+
+    diff = (diff < 0.0f) ? diff + 360.0f : diff;
+    if (diff > 180.0f) {
+        if (diff > 360.0f - step) {
+            return target;
+        }
+        return current - step;
+    }
+    if (diff < step) {
+        return target;
+    }
+    return current + step;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8011124C_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111490_opening);
+f32 func_80111490_opening(f32 current, f32 x, f32 z, f32 rate) {
+    f32 diff = func_80111164_opening(0.0f, 0.0f, x, z);
+
+    if (diff < 0.0f) {
+        diff += 360.0f;
+    }
+    diff -= current;
+    diff = (diff < 0.0f) ? diff + 360.0f : diff;
+    if (diff > 180.0f) {
+        return -(360.0f - diff) * rate + current;
+    }
+    return diff * rate + current;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111580_opening);
 
@@ -797,9 +944,62 @@ u32 func_80111C30_opening(u32 arg0) {
     return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111C88_opening);
+s32 func_80111C88_opening(s16 model, f32 x, f32 y, f32 z) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    OpSwirlWork *work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    OpSwirlParticle *particle = work->particles;
+    f32 angle;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111DDC_opening);
+    work->center.x = x;
+    work->center.y = y;
+    work->center.z = z;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        if (particle->riseAngle >= 180.0f) {
+            particle->angle = func_80111C30_opening(360);
+            particle->radius = work->maxRadius / 10.0f;
+            angle = (f32)func_80111C30_opening(150) - 75.0f;
+            particle->yScale = sindf(angle);
+            particle->xzScale = cosdf(angle);
+            particle->height = 0.0f;
+            particle->riseAngle = 0.0f;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+extern Vec D_80117378_opening;
+
+s32 func_80111DDC_opening(s16 model, f32 x, f32 y, f32 z, f32 height) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    OpSwirlWork *work;
+    OpSwirlParticle *particle;
+    s16 i;
+
+    D_80117378_opening.x = x;
+    D_80117378_opening.y = x;
+    D_80117378_opening.z = x;
+    work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    particle = work->particles;
+    work->center.x = x;
+    work->center.y = y;
+    work->center.z = z;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        if (particle->riseAngle >= 180.0f) {
+            particle->riseAngle = 0.0f;
+            particle->angleSpeed = sindf(func_80111C30_opening(360));
+            particle->yScale = sindf(func_80111C30_opening(360));
+            particle->xzScale = sindf(func_80111C30_opening(360));
+            particle->pos.x = work->center.x;
+            particle->pos.z = work->center.z;
+            particle->pos.y = work->center.y;
+            particle->height = height;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_80111F58_opening(s16 model) {
     HmfData *hmf = HmfModelData[model].hmf;
@@ -832,9 +1032,79 @@ void func_80111F58_opening(s16 model) {
     work->frame++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112120_opening);
+void func_80112120_opening(s16 model) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    HmfModelData_UnkBC_Struct *bc = HmfModelData[model].unkBC;
+    HmfModelData_UnkBC_Unk58_Struct *particle = bc->unk58;
+    s16 count = hmf->unk1A;
+    f32 alpha;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opTitleSetup);
+    for (i = 0; i < count; i++, particle++) {
+        if (particle->unk04 < 180.0f) {
+            particle->unk0C += particle->unk24 * 3.0f;
+            particle->unk10 = particle->unk10 + particle->unk28 * 3.0f - 1.0f;
+            particle->unk14 += particle->unk2C * 3.0f;
+            alpha = (particle->unk08 - 0.2f > 0.0f) ? particle->unk08 - 0.4f : 0.0f;
+            particle->unk08 = alpha;
+            if (alpha <= 0.0f) {
+                particle->unk08 = 0.0f;
+                particle->unk04 = 180.0f;
+            }
+        }
+    }
+    bc->unk02++;
+}
+
+extern Vec D_80114D84_opening;
+extern Vec D_80114D90_opening;
+void func_8000BEAC_main(u16, s32, s32, s32);
+
+void opTitleSetup(void) {
+    Vec pos;
+    Vec target;
+    u16 id;
+
+    func_801061F0_opening();
+    func_80110F48_opening();
+    opContErrorCreate();
+    func_80112944_opening();
+    pos = D_80114D84_opening;
+    target = D_80114D90_opening;
+    func_80110FB0_opening(&pos, &target);
+    opSprBGCreate(0, 0x100000);
+    opSprPosSet(0, 160, 120);
+    func_8000BCC8_main(opEspIdGet(0), 9);
+    opSprBGDispOn(0);
+    opSprBGCreate(1, 0x100001);
+    opSprPosSet(1, 160, 120);
+    func_8000BCC8_main(opEspIdGet(1), 11);
+    opSprBGDispOn(1);
+    opSprBGCreate(2, 0x100002);
+    opSprPosSet(2, 160, 71);
+    opSprAttrSet(2, 8);
+    opSprAlphaSet(2, 255);
+    func_8000BCC8_main(opEspIdGet(2), 8);
+    opSprBGCreate(3, 0x100005);
+    opSprPosSet(3, 160, 71);
+    opSprAttrSet(3, 8);
+    opSprAlphaSet(3, 255);
+    id = opEspIdGet(3);
+    func_8000BEAC_main(id, 255, 255, 255);
+    func_8000BCC8_main(id, 9);
+    opSprBGCreate(4, 0x100003);
+    opSprPosSet(4, 158, 197);
+    opSprAttrSet(4, 8);
+    opSprAlphaSet(4, 255);
+    func_8000BCC8_main(opEspIdGet(4), 8);
+    opSprBGCreate(5, 0x100004);
+    opSprPosSet(5, 158, 197);
+    opSprAttrSet(5, 0x1008);
+    opSprAlphaSet(5, 255);
+    id = opEspIdGet(5);
+    func_8000BEAC_main(id, 0, 6, 115);
+    func_8000BCC8_main(id, 9);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opTitleSprMain);
 
@@ -844,7 +1114,7 @@ void func_80112944_opening(void) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        D_80117388_opening[i].active = 0;
+        D_80117388_opening[i].obj = NULL;
     }
 }
 
@@ -860,73 +1130,465 @@ INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoObjKill);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoObjCreate);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112A74_opening);
+void func_80112A74_opening(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.mot.model;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112BA0_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112C8C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80112D30_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoOutEffMain);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoOutEffCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoGuideInEffMain);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoGuideInEffCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoStarWaitMain);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoStarWaitCreate);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_801134FC_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8011361C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8011373C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_801139B0_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80113AE8_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80113E8C_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80114150_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80114250_opening);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeDraw);
-
-void opWipeColorSet(s32 index, u8 r, u8 g, u8 b, u8 a) {
-    D_80117388_opening[index].color[0] = r;
-    D_80117388_opening[index].color[2] = b;
-    D_80117388_opening[index].color[1] = g;
-    D_80117388_opening[index].color[3] = a;
+    if (D_80117388_opening[index].time < 0) {
+        if (opMotionEndCheck(model)) {
+            opMotionShiftSet(model, D_80117388_opening[index].u.mot.altMotion, 4, 4, 2);
+            D_80117388_opening[index].time = 0;
+        }
+    } else if (D_80117388_opening[index].time >= D_80117388_opening[index].maxTime) {
+        opMotionShiftSet(model, D_80117388_opening[index].u.mot.motion, 4, 4, 0);
+        D_80117388_opening[index].time = -1;
+    } else {
+        D_80117388_opening[index].time++;
+    }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeInMain);
+void func_80112BA0_opening(s32 index, s32 model, s32 motion, s32 altMotion, s32 time, s32 maxTime) {
+    opDemoObjCreate(index, (void (*)(void))func_80112A74_opening);
+    D_80117388_opening[index].u.mot.model = model;
+    D_80117388_opening[index].u.mot.motion = motion;
+    D_80117388_opening[index].u.mot.altMotion = altMotion;
+    D_80117388_opening[index].maxTime = maxTime;
+    D_80117388_opening[index].time = time;
+    if (time >= 0) {
+        opMotionSet(model, motion, 0);
+        opMotionTimeSet(model, time);
+    } else {
+        opMotionSet(model, altMotion, 2);
+        opMotionTimeSet(model, 0);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeOutMain);
+void func_80112C8C_opening(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.model;
+
+    if (D_80117388_opening[index].time >= D_80117388_opening[index].maxTime) {
+        opMotionTimeSet(model, 0);
+        D_80117388_opening[index].time = 0;
+    } else {
+        D_80117388_opening[index].time++;
+    }
+}
+
+void func_80112D30_opening(s32 index, s32 model, s32 time, s32 maxTime) {
+    opDemoObjCreate(index, (void (*)(void))func_80112C8C_opening);
+    D_80117388_opening[index].u.model = model;
+    D_80117388_opening[index].time = time;
+    D_80117388_opening[index].maxTime = maxTime;
+    func_80106DD0_opening(model, 3);
+    if (time > 0) {
+        opMotionTimeSet(model, time);
+    } else {
+        opMotionTimeSet(model, 0);
+    }
+}
+
+void opDemoOutEffMain(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.model;
+    s32 model2 = model + 0x20;
+    u16 sprite = D_80117388_opening[index].u.eff.sprite;
+    f32 scale = D_80117388_opening[index].u.eff.scale;
+    Vec pos;
+
+    HuVecCopy3F(&pos, &D_80117388_opening[index].u.eff.pos);
+    if (D_80117388_opening[index].time >= 40) {
+        func_8001ACDC_main(sprite);
+        D_80117388_opening[index].time = 0;
+        opDemoObjKill(index);
+    } else if (D_80117388_opening[index].time >= 20) {
+        opModelScaleSet(model, 1.0f, 1.0f, 1.0f);
+        opModelScaleSet(model2, 3.0f, 1.0f, 3.0f);
+        opModelDispOff(model);
+        opModelDispOff(model2);
+        D_80117388_opening[index].time++;
+    } else {
+        scale -= 0.14285715f;
+        if (scale <= 0.0f) {
+            scale = 0.0f;
+        }
+        func_80111C88_opening(sprite, pos.x, pos.y, pos.z);
+        opModelScaleSet(model, scale, 1.0f, scale);
+        opModelScaleSet(model2, scale, 1.0f, scale);
+        D_80117388_opening[index].u.eff.scale = scale;
+        D_80117388_opening[index].time++;
+    }
+}
+
+void opDemoOutEffMain(omObjData *obj);
+s16 func_801117D4_opening(s32 file, s32 count);
+
+void opDemoOutEffCreate(s32 index, s32 model) {
+    Vec pos;
+    s16 sprite;
+
+    opDemoObjCreate(index, (void (*)(void))opDemoOutEffMain);
+    sprite = func_801117D4_opening(0x110012, 0x689);
+    D_80117388_opening[index].u.model = model;
+    D_80117388_opening[index].u.eff.sprite = sprite;
+    opModelPosGet(model, &pos.x, &pos.y, &pos.z);
+    pos.y += 60.0f;
+    HuVecCopy3F(&D_80117388_opening[index].u.eff.pos, &pos);
+    D_80117388_opening[index].u.eff.scale = 1.0f;
+    D_80117388_opening[index].time = 0;
+}
+
+void opDemoGuideInEffMain(omObjData *obj) {
+    s8 index = obj->work[0];
+    u16 sprite = D_80117388_opening[index].u.eff.sprite;
+    f32 scale = D_80117388_opening[index].u.eff.scale;
+    Vec pos;
+
+    HuVecCopy3F(&pos, &D_80117388_opening[index].u.eff.pos);
+    if (D_80117388_opening[index].time >= 80) {
+        func_8001ACDC_main(sprite);
+        D_80117388_opening[index].time = 0;
+        opDemoObjKill(index);
+    } else if (D_80117388_opening[index].time >= 50) {
+        D_80117388_opening[index].time++;
+    } else {
+        scale -= 0.14285715f;
+        if (scale <= 0.0f) {
+            scale = 0.0f;
+        }
+        func_80111C88_opening(sprite, pos.x, pos.y + 25.0f, pos.z);
+        D_80117388_opening[index].u.eff.scale = scale;
+        D_80117388_opening[index].time++;
+    }
+}
+
+void opDemoGuideInEffMain(omObjData *obj);
+
+void opDemoGuideInEffCreate(s32 index, s32 model) {
+    Vec pos;
+    s16 sprite;
+
+    opDemoObjCreate(index, (void (*)(void))opDemoGuideInEffMain);
+    sprite = func_801117D4_opening(0x110012, 0x689);
+    D_80117388_opening[index].u.model = model;
+    D_80117388_opening[index].u.eff.sprite = sprite;
+    opModelPosGet(model, &pos.x, &pos.y, &pos.z);
+    pos.y += 60.0f;
+    HuVecCopy3F(&D_80117388_opening[index].u.eff.pos, &pos);
+    D_80117388_opening[index].u.eff.scale = 1.0f;
+    D_80117388_opening[index].time = 0;
+}
+
+void opDemoStarWaitMain(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.model;
+    f32 step;
+    f32 angle;
+    f32 offset;
+    Vec pos;
+
+    step = 1.0f / D_80117388_opening[index].maxTime;
+    angle = step * 360.0f + D_80117388_opening[index].u.star.angle;
+    if (angle > 360.0f) {
+        angle -= 360.0f;
+    }
+    D_80117388_opening[index].u.star.angle = angle;
+    offset = sindf(angle) * D_80117388_opening[index].u.star.speed;
+    HuVecCopy3F(&pos, &D_80117388_opening[index].u.star.pos);
+    opModelPosSet(model, pos.x, offset + pos.y, pos.z);
+}
+
+void opDemoStarWaitCreate(s32 index, s32 model, f32 x, f32 y, f32 z, f32 speed, s32 maxTime) {
+    opDemoObjCreate(index, (void (*)(void))opDemoStarWaitMain);
+    D_80117388_opening[index].u.model = model;
+    HuVecCopyXYZ(&D_80117388_opening[index].u.star.pos, x, y, z);
+    D_80117388_opening[index].u.star.speed = speed;
+    D_80117388_opening[index].u.star.angle = 0;
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = maxTime;
+}
+
+void func_80088800_main(Mtx *mtx, f32 x, f32 y, f32 z);
+void func_80017CD0_main(Mtx *mtx, f32 x, f32 y, f32 z);
+
+void func_801134FC_opening(s32 index, Vec *pos1, Vec *pos2, f32 scale, f32 rot) {
+    func_80088800_main(&D_80117388_opening[index].u.pair.obj1->mtx, pos1->x, pos1->y, pos1->z);
+    func_80017CD0_main(&D_80117388_opening[index].u.pair.obj1->mtx, scale, 1.0f, scale);
+    func_800185A4_main(&D_80117388_opening[index].u.pair.obj1->mtx, rot);
+    func_80088800_main(&D_80117388_opening[index].u.pair.obj2->mtx, pos2->x, pos2->y + 4.0f, pos2->z);
+    func_80017CD0_main(&D_80117388_opening[index].u.pair.obj2->mtx, scale, 1.0f, scale);
+    func_800185A4_main(&D_80117388_opening[index].u.pair.obj2->mtx, rot);
+}
+
+void func_8011361C_opening(omObjData *obj) {
+    s8 index = obj->work[0];
+    f32 step;
+    f32 angle;
+    f32 offset;
+    Vec pos1;
+    Vec pos2;
+
+    step = 1.0f / D_80117388_opening[index].maxTime;
+    angle = step * 360.0f + D_80117388_opening[index].u.pair.angle;
+    if (angle > 360.0f) {
+        angle -= 360.0f;
+    }
+    D_80117388_opening[index].u.pair.angle = angle;
+    offset = sindf(angle) * D_80117388_opening[index].u.pair.height;
+    HuVecCopy3F(&pos1, &D_80117388_opening[index].u.pair.pos);
+    pos1.y += offset;
+    HuVecCopy3F(&pos2, &D_80117388_opening[index].u.pair.pos);
+    pos2.y = 0;
+    func_801134FC_opening(index, &pos1, &pos2, 1.0f, 0);
+}
+
+void func_8011373C_opening(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.pair.model;
+    Vec start;
+    Vec end;
+    Vec pos;
+    Vec pos1;
+    Vec pos2;
+    f32 t;
+
+    HuVecCopy3F(&start, &D_80117388_opening[index].u.pair.from);
+    HuVecCopy3F(&end, &D_80117388_opening[index].u.pair.pos);
+    t = 1.0f / D_80117388_opening[index].maxTime * D_80117388_opening[index].time;
+    HuVecCopyXYZ(&pos, t * (end.x - start.x) + start.x,
+                 t * (end.y - start.y) + start.y + (0.25 - (t - 0.5f) * (t - 0.5f)) * 4.0 * 5.0 * 20.0,
+                 t * (end.z - start.z) + start.z);
+    HuVecCopy3F(&start, &D_80117388_opening[index].u.pair.from);
+    opModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    HuVecCopyXYZ(&pos1, pos.x, pos.y, pos.z);
+    HuVecCopyXYZ(&pos2, pos.x, 0.0f, pos.z);
+    func_801134FC_opening(index, &pos1, &pos2, t * 0.8 + 0.2f, 0.0f);
+    if (D_80117388_opening[index].time >= D_80117388_opening[index].maxTime) {
+        D_80117388_opening[index].time = 0;
+        obj->func = func_8011361C_opening;
+    } else {
+        D_80117388_opening[index].time++;
+    }
+}
+
+void func_8011373C_opening(omObjData *obj);
+OpMtxObj *func_8001D33C_main(s16 model, s32 arg1);
+
+void func_801139B0_opening(s32 index, s32 model, Vec *from, Vec *pos, s32 arg4, s32 arg5) {
+    s16 modelId;
+
+    opDemoObjCreate(index, (void (*)(void))func_8011373C_opening);
+    D_80117388_opening[index].u.pair.model = model;
+    HuVecCopy3F(&D_80117388_opening[index].u.pair.from, from);
+    HuVecCopy3F(&D_80117388_opening[index].u.pair.pos, pos);
+    D_80117388_opening[index].u.pair.height = 12.0f;
+    D_80117388_opening[index].u.pair.angle = 0;
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = 20;
+    modelId = opModelIdGet(model);
+    D_80117388_opening[index].u.pair.obj1 = func_8001D33C_main(modelId, arg4);
+    D_80117388_opening[index].u.pair.obj2 = func_8001D33C_main(modelId, arg5);
+    func_8011373C_opening(D_80117388_opening[index].obj);
+}
+
+void func_80113AE8_opening(omObjData *obj) {
+    Vec cur;
+    Vec next;
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.move.model;
+    s32 time = D_80117388_opening[index].time;
+    f32 angleX = D_80117388_opening[index].u.move.unk28.x;
+    f32 angleY = D_80117388_opening[index].u.move.unk28.y;
+    f32 angleZ = D_80117388_opening[index].u.move.unk28.z;
+
+    cur.x = sindf(angleX) * 65.0f + D_80117388_opening[index].u.move.start.x;
+    cur.y = (sindf(angleY) + 1.0f) * 20.0f + D_80117388_opening[index].u.move.start.y;
+    cur.z = cosdf(angleZ) * 11.0f + D_80117388_opening[index].u.move.start.z;
+    angleX = (angleX + 1.45f < 360.0f) ? angleX + 1.45f : angleX - 360.0f + 1.45f;
+    angleY = (angleY + 13.99f < 360.0f) ? angleY + 13.99f : angleY - 360.0f + 13.99f;
+    angleZ = (angleZ + 0.8f < 360.0f) ? angleZ + 0.8f : angleZ - 360.0f + 0.8f;
+    next.x = D_80117388_opening[index].u.move.start.x + sindf(angleX) * 65.0f;
+    next.y = (sindf(angleY) + 1.0f) * 20.0f + D_80117388_opening[index].u.move.start.y;
+    next.z = cosdf(angleZ) * 11.0f + D_80117388_opening[index].u.move.start.z;
+    opModelPosSet(model, next.x, next.y, next.z);
+    opModelRotSet(model, 0.0f, func_80111164_opening(cur.x, cur.z, next.x, next.z), 0.0f);
+    time++;
+    if (time > 256) {
+        time = 0;
+    }
+    D_80117388_opening[index].time = time;
+    D_80117388_opening[index].u.move.unk28.x = angleX + (rand8() & 7) * 0.3f;
+    D_80117388_opening[index].u.move.unk28.y = angleY + (rand8() & 3) * 0.3f;
+    D_80117388_opening[index].u.move.unk28.z = angleZ;
+}
+
+void func_80113E8C_opening(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 model = D_80117388_opening[index].u.move.model;
+    s32 time = D_80117388_opening[index].time;
+    f32 t = 1.0f / D_80117388_opening[index].maxTime * D_80117388_opening[index].time;
+    Vec start;
+    Vec end;
+    Vec pos;
+    f32 a;
+    f32 angle;
+    f32 c;
+
+    time++;
+    if (t < 1.0f) {
+        HuVecCopyXYZ(&start, D_80117388_opening[index].u.move.start.x, D_80117388_opening[index].u.move.start.y, D_80117388_opening[index].u.move.start.z);
+        HuVecCopyXYZ(&end, D_80117388_opening[index].u.move.end.x, D_80117388_opening[index].u.move.end.y, D_80117388_opening[index].u.move.end.z);
+        a = D_80117388_opening[index].u.move.unk28.x;
+        angle = D_80117388_opening[index].u.move.unk28.y;
+        c = D_80117388_opening[index].u.move.unk28.z;
+        pos.x = (end.x - start.x) * t + start.x;
+        pos.y = (end.y - start.y) * t + start.y;
+        pos.z = (end.z - start.z) * t + start.z;
+        angle = (angle + 13.99f < 360.0f) ? angle + 13.99f : angle - 360.0f + 13.99f;
+        pos.y += (sindf(angle) + 1.0f) * 20.0f;
+        opModelPosSet(model, pos.x, pos.y, pos.z);
+        opModelRotSet(model, 0.0f, func_80111164_opening(pos.x, pos.z, end.x, end.z), 0.0f);
+        D_80117388_opening[index].time = time;
+        D_80117388_opening[index].u.move.unk28.x = a;
+        D_80117388_opening[index].u.move.unk28.y = angle;
+        D_80117388_opening[index].u.move.unk28.z = c;
+    } else {
+        opDemoObjKill(index);
+    }
+    D_80117388_opening[index].time = time;
+}
+
+void func_80113E8C_opening(omObjData *obj);
+
+void func_80114150_opening(s32 index, f32 x, f32 y, f32 z, s32 maxTime) {
+    Vec pos;
+
+    opModelPosGet(D_80117388_opening[index].u.model, &pos.x, &pos.y, &pos.z);
+    HuVecCopy3F(&D_80117388_opening[index].u.move.start, &pos);
+    HuVecCopyXYZ(&D_80117388_opening[index].u.move.end, x, y, z);
+    D_80117388_opening[index].u.move.unk28.x = 0;
+    D_80117388_opening[index].u.move.unk28.y = 0;
+    D_80117388_opening[index].u.move.unk28.z = 0;
+    D_80117388_opening[index].obj->func = func_80113E8C_opening;
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = maxTime;
+}
+
+void func_80113AE8_opening(omObjData *obj);
+
+void func_80114250_opening(s32 index, s32 model, f32 x, f32 y, f32 z) {
+    opDemoObjCreate(index, (void (*)(void))func_80113AE8_opening);
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = 20;
+    D_80117388_opening[index].u.move.model = model;
+    D_80117388_opening[index].u.move.unk28.x = D_80117388_opening[index].u.move.unk28.y =
+        D_80117388_opening[index].u.move.unk28.z = 0.0f;
+    D_80117388_opening[index].u.move.unk28.x = rand8();
+    D_80117388_opening[index].u.move.unk28.y = rand8();
+    D_80117388_opening[index].u.move.start.x = x;
+    D_80117388_opening[index].u.move.start.y = y;
+    D_80117388_opening[index].u.move.start.z = z;
+    func_80113AE8_opening(D_80117388_opening[index].obj);
+}
+
+extern Gfx D_80114BE8_opening[];
+
+void opWipeDraw(Gfx **gfx, s32 arg1, s32 arg2) {
+    if (D_80117388_opening[15].u.color[3] != 0) {
+        gSPDisplayList((*gfx)++, D_80114BE8_opening);
+        gDPSetRenderMode((*gfx)++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+        gDPSetCombineMode((*gfx)++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+        gDPSetPrimColor((*gfx)++, 0, 0, D_80117388_opening[15].u.color[0], D_80117388_opening[15].u.color[1],
+                        D_80117388_opening[15].u.color[2], D_80117388_opening[15].u.color[3]);
+        gDPFillRectangle((*gfx)++, 0, 0, 320, 240);
+    }
+}
+
+void opWipeColorSet(s32 index, u8 r, u8 g, u8 b, u8 a) {
+    D_80117388_opening[index].u.color[0] = r;
+    D_80117388_opening[index].u.color[2] = b;
+    D_80117388_opening[index].u.color[1] = g;
+    D_80117388_opening[index].u.color[3] = a;
+}
+
+void opWipeKill(s32 index);
+void opWipeInMain(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 time = D_80117388_opening[index].time;
+    s32 maxTime = D_80117388_opening[index].maxTime;
+    u8 r = D_80117388_opening[index].u.color[0];
+    u8 g = D_80117388_opening[index].u.color[2];
+    u8 b = D_80117388_opening[index].u.color[1];
+    f32 t;
+
+    if (time >= maxTime) {
+        t = 0.0f;
+        opWipeKill(index);
+    } else {
+        t = 1.0f / maxTime * (maxTime - time);
+        D_80117388_opening[index].time++;
+    }
+    opWipeColorSet(index, r, g, b, t * 255.0f);
+}
+
+void opWipeOutMain(omObjData *obj) {
+    s8 index = obj->work[0];
+    s32 time = D_80117388_opening[index].time;
+    s32 maxTime = D_80117388_opening[index].maxTime;
+    u8 r = D_80117388_opening[index].u.color[0];
+    u8 g = D_80117388_opening[index].u.color[2];
+    u8 b = D_80117388_opening[index].u.color[1];
+    f32 t;
+
+    if (time >= maxTime) {
+        t = 1.0f;
+    } else {
+        t = 1.0f / maxTime * time;
+        D_80117388_opening[index].time++;
+    }
+    opWipeColorSet(index, r, g, b, t * 255.0f);
+}
 
 void opWipeKill(s32 index) {
-    if (D_80117388_opening[index].active != 0) {
-        func_8001ACDC_main(D_80117388_opening[index].model);
+    if (D_80117388_opening[index].obj != NULL) {
+        func_8001ACDC_main(D_80117388_opening[index].u.eff.sprite);
         opDemoObjKill(index);
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeInCreate);
+void opWipeInMain(omObjData *obj);
+void opDemoObjCreate(s32 index, void (*func)(void));
+void opWipeDraw(Gfx **gfx, s32 arg1, s32 arg2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opWipeOutCreate);
+void opWipeInCreate(s32 index, s32 maxTime) {
+    opWipeKill(index);
+    opDemoObjCreate(index, (void (*)(void))opWipeInMain);
+    D_80117388_opening[index].u.eff.sprite = func_8001AC8C_main(0, opWipeDraw, 6);
+    opWipeColorSet(index, 0, 0, 0, 255);
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = maxTime;
+}
 
-void opWipeWhiteInCreate(s32 arg0) {
-    opWipeInCreate(arg0);
+void opWipeOutMain(omObjData *obj);
+void opDemoObjCreate(s32 index, void (*func)(void));
+void opWipeDraw(Gfx **gfx, s32 arg1, s32 arg2);
+
+void opWipeOutCreate(s32 index, s32 maxTime) {
+    opWipeKill(index);
+    opDemoObjCreate(index, (void (*)(void))opWipeOutMain);
+    D_80117388_opening[index].u.eff.sprite = func_8001AC8C_main(0, opWipeDraw, 6);
+    opWipeColorSet(index, 0, 0, 0, 255);
+    D_80117388_opening[index].time = 0;
+    D_80117388_opening[index].maxTime = maxTime;
+}
+
+void opWipeWhiteInCreate(s32 arg0, s32 arg1) {
+    opWipeInCreate(arg0, arg1);
     opWipeColorSet(arg0, 255, 255, 255, 255);
 }
 
-void opWipeWhiteOutCreate(s32 arg0) {
-    opWipeOutCreate(arg0);
+void opWipeWhiteOutCreate(s32 arg0, s32 arg1) {
+    opWipeOutCreate(arg0, arg1);
     opWipeColorSet(arg0, 255, 255, 255, 255);
 }
 
@@ -942,17 +1604,25 @@ void opSleep(s32 arg0) {
     HuPrcSleep(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opContErrorCreate);
+void opContErrorCreate(void) {
+    if (GWContErrorGet() == 0) {
+        D_80117750_opening.sprite = func_8000B838_main(0x100005);
+        D_80117750_opening.esprite = InitEspriteSlot(D_80117750_opening.sprite, 0, 1);
+        func_8000BBD4_main(D_80117750_opening.esprite, 160, 168);
+        func_8000BCC8_main(D_80117750_opening.esprite, 0);
+        func_8000BB94_main(D_80117750_opening.esprite);
+    }
+}
 
 void opContErrorDispOn(void) {
     if (GWContErrorGet() == 0) {
-        func_8000BB54_main(D_80117752_opening);
+        func_8000BB54_main(D_80117750_opening.esprite);
     }
 }
 
 void opContErrorDispOff(void) {
     if (GWContErrorGet() == 0) {
-        func_8000BB94_main(D_80117752_opening);
+        func_8000BB94_main(D_80117750_opening.esprite);
     }
 }
 

@@ -23,7 +23,9 @@ typedef struct Name81Panel {
     /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C;
     /* 0x20 */ f32 unk20;
-    /* 0x24 */ char unk24[0x48];
+    /* 0x24 */ char unk24[0x2C];
+    /* 0x50 */ char unk50[0x1B];
+    /* 0x6B */ s8 unk6B;
 } Name81Panel; // sizeof 0x6C
 extern Name81Panel D_80105630_name_81[];
 extern omObjData *D_80105444_name_81[];
@@ -41,6 +43,8 @@ typedef struct Name81Point {
     /* 0x00 */ s16 x;
     /* 0x02 */ s16 y;
 } Name81Point;
+extern Name81Point D_801015A4_name_81[];
+extern Name81Point D_801015B0_name_81[];
 extern Name81Point D_801014E8_name_81[];
 void func_800F6550_name_81(s32, s16, s16);
 
@@ -132,7 +136,35 @@ void func_800F5E2C_name_81(s32 player) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F5EB0_name_81);
+void func_800F5EB0_name_81(s32 player) {
+    GW_PLAYER *gp = MBDGetPlayerStruct(player);
+    s16 group;
+    s32 i;
+
+    func_800F5E2C_name_81(player);
+    if (gp->stats.partners.backID == -1) {
+        return;
+    }
+    D_80105630_name_81[player].unk6B = -1;
+    func_800F5834_name_81(player, gp->stats.partners.backID, D_80105630_name_81[player].unk50, 0x12);
+    group = D_80105630_name_81[player].group;
+    func_80055140_main(group, 0x17, gp->stats.partners.backHp, 0);
+    func_80055140_main(group, 0x18, gp->stats.partners.backPower, 0);
+    func_80055140_main(group, 0x19, 0xC, 0);
+    if (gp->stats.partners.backCost >= 10) {
+        func_80055140_main(group, 0x1A, (s8)(gp->stats.partners.backCost / 10), 0);
+        func_80055140_main(group, 0x1B, (s8)(gp->stats.partners.backCost % 10), 0);
+        for (i = 0; i < 3; i++) {
+            func_80054904_main(group, i + 0x19, D_801015A4_name_81[i].x, D_801015A4_name_81[i].y);
+        }
+    } else {
+        func_80055140_main(group, 0x1A, gp->stats.partners.backCost, 0);
+        HuSprAttrSet(group, 0x1B, 0x8000);
+        for (i = 0; i < 3; i++) {
+            func_80054904_main(group, i + 0x19, D_801015B0_name_81[i].x, D_801015B0_name_81[i].y);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F6110_name_81);
 

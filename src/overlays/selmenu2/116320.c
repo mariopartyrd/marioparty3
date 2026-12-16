@@ -38,7 +38,68 @@ void func_80105F74_selmenu2(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_8010600C_selmenu2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_801067B4_selmenu2);
+extern s16 D_800A12B0_main;
+extern u8 D_80109C3C_selmenu2[8];
+extern s16 D_80109C78_selmenu2[4];
+extern u8 D_80109C38_selmenu2[4];
+extern s32 D_80109CE8_selmenu2[4];
+extern s16 D_80109B00_selmenu2;
+extern s16 D_80109B02_selmenu2;
+extern s16 D_80109B08_selmenu2[8];
+extern u8 D_80108BE0_selmenu2[][16];
+extern s32 D_80108BE4_selmenu2[][4];
+void func_801087E0_selmenu2(s32);
+void func_80108990_selmenu2(void);
+
+void func_80106A54_selmenu2(omObjData *);
+
+void func_801067B4_selmenu2(omObjData *obj) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 8; i++) {
+        D_80109C3C_selmenu2[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        GwPlayer[i].chr = i;
+        D_80109C78_selmenu2[i] = i;
+        D_80109C38_selmenu2[i] = 0;
+        D_80109CE8_selmenu2[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        if (CheckControllerRead(i)) {
+            D_80109C3C_selmenu2[i] = 1;
+        }
+    }
+    D_80109B00_selmenu2 = -1;
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 10; j++) {
+            if (D_80108BE0_selmenu2[i * 10 + j][0] != 1) {
+                break;
+            }
+        }
+        if (j == 10) {
+            D_80109B08_selmenu2[i] = -1;
+        } else {
+            D_80109B08_selmenu2[i] = j;
+        }
+    }
+    func_801087E0_selmenu2(1);
+    if (D_800A12B0_main != 999) {
+        for (i = 0; i < 80; i++) {
+            if (D_80108BE4_selmenu2[i][0] == D_800A12B0_main) {
+                D_80109B00_selmenu2 = i / 10;
+                D_80109B02_selmenu2 = i % 10;
+                D_80109B08_selmenu2[D_80109B00_selmenu2] = D_80109B02_selmenu2;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        D_80109B20_selmenu2[i] = GwPlayer[i];
+    }
+    func_80108990_selmenu2();
+    obj->func = func_80106A54_selmenu2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80106A54_selmenu2);
 
@@ -298,7 +359,20 @@ void func_80108910_selmenu2(u16 x, u16 y, char *str, u16 color, u16 shadow) {
     print8(x, y, str);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu2/116320", func_80108990_selmenu2);
+extern s16 D_80109B00_selmenu2;
+extern s16 D_80109B02_selmenu2;
+extern u8 D_80108BE1_selmenu2[][16];
+extern u8 D_801090D0_selmenu2[][16];
+
+void func_80108990_selmenu2(void) {
+    u8 *groups = D_801090D0_selmenu2[D_80108BE1_selmenu2[D_80109B00_selmenu2 * 10 + D_80109B02_selmenu2][0]];
+    GW_PLAYER *player = D_80109B20_selmenu2;
+
+    (player++)->group = groups[0];
+    (player++)->group = groups[1];
+    (player++)->group = groups[2];
+    player->group = groups[3];
+}
 
 void func_80108A04_selmenu2(void) {
     GW_PLAYER *src;

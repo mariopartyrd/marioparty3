@@ -225,7 +225,38 @@ void func_80106390_meschk(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/meschk/4F69F0", func_801063BC_meschk);
+void *func_80016784_main(s16, s16);
+void func_80016FB4_main(s16, void *, s16);
+void func_80017320_main(void *);
+
+void func_801063BC_meschk(void) {
+    s16 model;
+    s16 tex;
+    void *mot;
+    s16 frame;
+
+    model = func_8000B108_main(0x700A0, 0x2A9);
+    tex = func_8000B108_main(0x70001, 8);
+    func_8001C5B4_main(model, tex);
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 100.0f);
+    mot = func_80016784_main(model, 2);
+    frame = 0;
+    while (1) {
+        HuPrcVSleep();
+        if (D_80106500_meschk != 0) {
+            break;
+        }
+        func_80016FB4_main(model, mot, frame);
+        if (frame >= D_800CCF58_main[HmfModelData[tex].unk02].unk02) {
+            frame = 0;
+        }
+        frame += 2;
+    }
+    func_80017320_main(mot);
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_801069E0_meschk);
 
