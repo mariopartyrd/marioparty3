@@ -454,7 +454,39 @@ void func_8010714C_w10(UnkMBGuideData *arg0, s16 arg1) {
     MBGuidePosSet(arg0, arg1, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107228_w10);
+void func_80107228_w10(void) {
+    Object **objp = HuPrcCurrentGet()->user_data;
+    s16 request;
+
+    while (TRUE) {
+        HuPrcVSleep();
+        if (D_8010B8FC_w10 == -1) {
+            continue;
+        }
+        if (D_8010B8FC_w10 == -2) {
+            D_8010B8FC_w10 = -1;
+            MBMotionShiftSet(*objp, -1, 0, 10, 0);
+        } else {
+            MBMotionShiftSet(*objp, D_8010B8FC_w10, 0, 10, 0);
+        }
+        request = D_8010B8FC_w10;
+        D_8010B8FC_w10 = -1;
+        while (!MBMotionCheck(*objp) && D_8010B8FC_w10 == -1) {
+            HuPrcVSleep();
+        }
+        switch (request) {
+            case 1:
+                MBMotionSet(*objp, 3, 2);
+                break;
+            case 2:
+                MBMotionSet(*objp, 4, 2);
+                break;
+            default:
+                MBMotionSet(*objp, -1, 2);
+                break;
+        }
+    }
+}
 
 void func_80107344_w10(s16 arg0) {
     D_8010B8FC_w10 = arg0;
