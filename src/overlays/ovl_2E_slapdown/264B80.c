@@ -279,7 +279,23 @@ void func_801066E4_slapdown(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80106780_slapdown);
+typedef struct SlapdownCpuRate {
+    /* 0x00 */ s16 normal;
+    /* 0x02 */ s16 late;
+} SlapdownCpuRate;
+extern SlapdownCpuRate D_8010A760_slapdown[];
+
+void func_80106780_slapdown(omObjData *obj) {
+    if (D_8010AA30_slapdown == 1 && D_8010AA74_slapdown < 50) {
+        if ((rand8() + rand8()) % D_8010A760_slapdown[GwPlayer[obj->work[0]].cpu_difficulty].normal == 0 || D_8010AA74_slapdown < 2) {
+            D_800D5558_main[obj->work[3]] |= 0x8000;
+        }
+    } else {
+        if ((rand8() + rand8()) % D_8010A760_slapdown[GwPlayer[obj->work[0]].cpu_difficulty].late == 0) {
+            D_800D5558_main[obj->work[3]] |= 0x8000;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80106900_slapdown);
 
