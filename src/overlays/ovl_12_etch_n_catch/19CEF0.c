@@ -308,7 +308,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010B3B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010BBE4_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010BD98_etch_n_catch);
+extern u16 D_801113A8_etch_n_catch[2];
+extern s16 D_8010C6A4_etch_n_catch[4];
+extern u8 D_8010C6AC_etch_n_catch;
+extern u8 D_8010C6AD_etch_n_catch;
+void func_8000BD50_main(u16, s8);
+
+void func_8010BD98_etch_n_catch(void) {
+    func_8000BD50_main(D_801113A8_etch_n_catch[0], (s8)D_8010C6AC_etch_n_catch % 10);
+    func_8000BBD4_main(D_801113A8_etch_n_catch[0], D_8010C6A4_etch_n_catch[0], D_8010C6A4_etch_n_catch[1]);
+    func_8000BD50_main(D_801113A8_etch_n_catch[1], (s8)D_8010C6AD_etch_n_catch % 10);
+    func_8000BBD4_main(D_801113A8_etch_n_catch[1], D_8010C6A4_etch_n_catch[2], D_8010C6A4_etch_n_catch[3]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010BE84_etch_n_catch);
 
