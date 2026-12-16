@@ -325,11 +325,192 @@ void func_801094E0_slot_synch(s16 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80109508_slot_synch);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", D_8010DC78_slot_synch);
+typedef struct SlotCoin {
+    /* 0x00 */ u8 active;
+    /* 0x01 */ u8 player;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ u8 unk3;
+    /* 0x04 */ s16 model[4];
+    /* 0x0C */ s16 anim[4][3];
+    /* 0x24 */ s16 shadow;
+    /* 0x26 */ s16 kind;
+    /* 0x28 */ s16 state;
+    /* 0x2A */ s16 timer;
+    /* 0x2C */ f32 vy;
+    /* 0x30 */ f32 speed;
+    /* 0x34 */ Vec pos;
+    /* 0x40 */ Vec rot;
+    /* 0x4C */ Vec scale;
+} SlotCoin; // sizeof 0x58
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", D_8010DC7C_slot_synch);
+extern SlotCoin *D_8010DF88_slot_synch;
+extern s16 D_8010D85C_slot_synch[];
+extern u8 D_8010D864_slot_synch[];
+extern u8 D_8010D868_slot_synch[];
+extern u8 D_8010D86C_slot_synch[];
+extern f32 D_8010DA20_slot_synch[];
+extern s16 D_8010DA32_slot_synch[][2];
+void func_80106D0C_slot_synch(u8, s32);
+void func_8010AD68_slot_synch(Vec *, Vec *, Vec *, f32, void *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80109754_slot_synch);
+void func_80109754_slot_synch(void) {
+    Vec pos;
+    Vec vel;
+    Vec col;
+    SlotCoin *p;
+    f32 sy;
+    HmfModel *hmf;
+    s32 m;
+    f32 a;
+    s32 i;
+    s32 j;
+    f32 base;
+    f32 t;
+
+    if (D_8010DF88_slot_synch == NULL) {
+        return;
+    }
+    p = D_8010DF88_slot_synch;
+
+    for (i = 0; i < 5; i++, p++) {
+        if (p->active == 0) {
+            continue;
+        }
+        if (p->kind != 4) {
+            m = p->model[p->kind];
+        } else {
+            m = p->model[0];
+        }
+        hmf = &HmfModelData[m];
+        switch (p->state) {
+            case 0:
+                p->pos.y += 20.000000298023224;
+                p->scale.x = p->scale.y = p->scale.z = p->pos.y / 255.00000715255737;
+                if (p->pos.y >= 0.0f) {
+                    func_8001C258_main(m, 4, 0);
+                    func_8001C258_main(p->shadow, 4, 0);
+                }
+                if (p->unk3 == 0 && p->pos.y > 204.00000876188287) {
+                    j = 0;
+                    base = (f32)(u8)(rand8() % 100) * 0.01 * 360.0;
+                    for (; j < 4; j++) {
+                        pos.x = p->pos.x;
+                        pos.y = p->pos.y;
+                        pos.z = p->pos.z;
+                        t = j;
+                        t = base + (t = t * 90.0f);
+                        vel.x = sindf(t) * 100.0 * 0.10000000149011612;
+                        vel.z = cosdf(t) * 100.0 * 0.10000000149011612;
+                        vel.y = 10.0f;
+                        col.x = col.y = col.z = 0.5f;
+                        func_8010AD68_slot_synch(&pos, &vel, &col, 1.0f, D_8010D868_slot_synch);
+                    }
+                    HuAudFXPlay(0x390);
+                }
+                if (p->pos.y >= 255.00000715255737) {
+                    func_8004AC98_main(D_8010DA32_slot_synch[p->kind][0], p->player);
+                    if (p->kind == 3) {
+                        func_80106D0C_slot_synch(p->player, 4);
+                    } else {
+                        func_80106D0C_slot_synch(p->player, 3);
+                    }
+                    p->pos.y = 255.0f;
+                    p->vy = 20.0f;
+                    p->timer = 0;
+                    p->state++;
+                }
+                break;
+            case 1:
+                if (hmf->unk44 == 0.0f && p->vy < 0.0f) {
+                    hmf->unk44 = 1.0f;
+                }
+                if (p->player == 0) {
+                    p->pos.x += 1.4999999664723873;
+                } else {
+                    p->pos.x -= 1.4999999664723873;
+                }
+                p->pos.z += 10.000000149011612;
+                p->pos.y += p->vy;
+                p->vy -= 1.6333001f;
+                if (p->pos.y <= 0.0f) {
+                    pos.x = p->pos.x;
+                    pos.y = p->pos.y;
+                    pos.z = p->pos.z;
+                    func_8010AD68_slot_synch(&pos, NULL, NULL, 1.0f, D_8010D864_slot_synch);
+                    func_8001C624_main(m, p->anim[p->kind][0], 0, 5, 2);
+                    func_80106CCC_slot_synch(p->player, D_8010D85C_slot_synch[p->kind]);
+                    p->unk2 = 1;
+                    p->pos.y = 0.0f;
+                    p->timer = 0;
+                    p->state++;
+                }
+                break;
+            case 2:
+                if (p->timer >= 7.5f) {
+                    func_8001C624_main(m, p->anim[p->kind][2], 0, 5, 2);
+                    hmf->unk44 = D_8010DA20_slot_synch[p->kind];
+                    p->speed = 0.0f;
+                    p->timer = 0;
+                    p->state++;
+                }
+                break;
+            case 3:
+                p->speed += 3.5000000000000004;
+                if (p->speed > 15.000000596046448) {
+                    p->speed = 15.000001f;
+                }
+                if (!(p->player & 1)) {
+                    p->pos.x -= p->speed;
+                    a = -90.0f;
+                } else {
+                    p->pos.x += p->speed;
+                    a = 90.0f;
+                }
+                p->rot.y = func_8010C1C4_slot_synch(a, p->rot.y, 15.0f);
+                if (fabs(p->pos.x) >= 600.0) {
+                    p->timer = 0;
+                    goto set40;
+                }
+                break;
+            case 0x10:
+                p->pos.y += 20.000000298023224;
+                if (p->pos.y >= 205.00000715255737) {
+                    pos.x = p->pos.x;
+                    pos.y = p->pos.y;
+                    pos.z = p->pos.z;
+                    vel.x = vel.z = 0.0f;
+                    vel.y = 10.0f;
+                    func_8010AD68_slot_synch(&pos, &vel, NULL, 1.0f, D_8010D86C_slot_synch);
+                    p->pos.y = 255.0f;
+                    p->vy = 20.0f;
+                    func_80106D0C_slot_synch(p->player, 2);
+                    func_80106CCC_slot_synch(p->player, 0);
+                    p->unk2 = 1;
+                    p->timer = 0;
+                set40:
+                    p->state = 0x40;
+                }
+                break;
+            case 0x40:
+                p->active = 0;
+                p->state = 0;
+                p->timer = 0;
+                func_8001C258_main(m, 4, 4);
+                break;
+        }
+        Hu3DModelPosSet(m, p->pos.x, p->pos.y, p->pos.z);
+        Hu3DModelRotSet(m, p->rot.x, p->rot.y, p->rot.z);
+        sy = p->scale.y;
+        Hu3DModelScaleSet(m, p->scale.x, sy, p->scale.z);
+        t = 1.0 - p->pos.y / 765.0000214576721;
+        if (t < 0.5f) {
+            t = 0.5f;
+        }
+        Hu3DModelPosSet(p->shadow, p->pos.x, 0.0f, p->pos.z);
+        Hu3DModelScaleSet(p->shadow, t, 1.0f, t);
+        p->timer++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80109FA4_slot_synch);
 
