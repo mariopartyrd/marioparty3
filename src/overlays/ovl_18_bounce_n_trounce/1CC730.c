@@ -364,7 +364,111 @@ void func_801070CC_bounce_n_trounce(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80107114_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80107EDC_bounce_n_trounce);
+typedef struct BntPlayerWork {
+    /* 0x00 */ s16 player;
+    /* 0x02 */ u16 state;
+    /* 0x04 */ char unk04[2];
+    /* 0x06 */ u16 showMark;
+    /* 0x08 */ u16 jumping;
+    /* 0x0A */ char unk0A[0xC];
+    /* 0x16 */ u16 knocked;
+    /* 0x18 */ s16 fellOut;
+    /* 0x1A */ char unk1A[0xE];
+    /* 0x28 */ f32 shadowScale;
+    /* 0x2C */ f32 jumpSpeed;
+    /* 0x30 */ char unk30[4];
+    /* 0x34 */ f32 velX;
+    /* 0x38 */ f32 velZ;
+    /* 0x3C */ f32 jumpTime;
+    /* 0x40 */ f32 jumpY;
+    /* 0x44 */ f32 spin;
+    /* 0x48 */ char unk48[4];
+    /* 0x4C */ Vec prevPos;
+    /* 0x58 */ char unk58[0xC];
+    /* 0x64 */ f32 knockX;
+    /* 0x68 */ f32 knockZ;
+    /* 0x6C */ f32 knockDamp;
+} BntPlayerWork;
+f32 func_80106434_bounce_n_trounce(omObjData *obj);
+void func_8010846C_bounce_n_trounce(omObjData *obj);
+void func_80012B14_main(s32, Vec *, f32 *);
+
+void func_80107EDC_bounce_n_trounce(omObjData *obj) {
+    BntPlayerWork *work = obj->data;
+    Vec pos;
+    f32 screen[2];
+    f32 rotY = obj->rot.y;
+    f32 floor = func_80106434_bounce_n_trounce(obj);
+
+    if (work->jumping == 1) {
+        if (work->spin != 0.0f) {
+            rotY += work->spin;
+        }
+        work->jumpTime += 1.0f;
+        obj->trans.y = work->jumpSpeed * work->jumpTime + work->jumpY - work->jumpTime * 2.4f * work->jumpTime;
+        if (work->knocked == 1) {
+            obj->trans.x += work->knockX;
+            obj->trans.z += work->knockZ;
+        }
+        obj->trans.x += work->velX;
+        obj->trans.z += work->velZ;
+    }
+    work->knockX *= work->knockDamp;
+    work->knockZ *= work->knockDamp;
+    if (fabs(work->knockX) < 0.01f) {
+        work->knockX = 0.0f;
+    }
+    if (fabs(work->knockZ) < 0.01f) {
+        work->knockZ = 0.0f;
+    }
+    if (work->knockX == 0.0f && work->knockZ == 0.0f) {
+        work->knocked = 0;
+    } else {
+        obj->trans.x += work->knockX;
+        obj->trans.z += work->knockZ;
+    }
+    omSetRot(obj, obj->rot.x, rotY, obj->rot.z);
+    if (obj->rot.y >= 360.0f) {
+        obj->rot.y -= 360.0f;
+    }
+    Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    if (floor == -100000.0f) {
+        func_8001C258_main(obj->model[2], 4, 4);
+    } else {
+        work->shadowScale = 1.5 - fabs(obj->trans.y - floor) / 900.0 * 1.2f;
+        if (work->shadowScale < 0.3f) {
+            work->shadowScale = 0.3f;
+        }
+        func_8001C258_main(obj->model[2], 4, 0);
+        Hu3DModelPosSet(obj->model[2], obj->trans.x, floor + 1.0f, obj->trans.z);
+        Hu3DModelScaleSet(obj->model[2], work->shadowScale, 1.0f, work->shadowScale);
+    }
+    if (work->showMark == 1) {
+        Hu3DModelPosSet(obj->model[3], obj->trans.x, obj->trans.y + 60.0f, obj->trans.z);
+    }
+    func_8010846C_bounce_n_trounce(obj);
+    if (obj->trans.y < -5000.0f) {
+        work->state = 3;
+        func_8001C258_main(obj->model[0], 4, 4);
+        func_8001C258_main(obj->model[2], 4, 4);
+        func_8001C258_main(obj->model[1], 4, 4);
+        work->showMark = 0;
+        func_8001C258_main(obj->model[3], 4, 4);
+        obj->func = NULL;
+    }
+    pos.x = obj->trans.x;
+    pos.y = obj->trans.y;
+    pos.z = obj->trans.z;
+    func_80012B14_main(0, &pos, screen);
+    if (screen[1] > 240.0f && work->fellOut == 0) {
+        work->fellOut = 1;
+        func_8004ACE0_main(0x286, work->player);
+    }
+    work->prevPos.x = obj->trans.x;
+    work->prevPos.y = obj->trans.y;
+    work->prevPos.z = obj->trans.z;
+}
 
 void func_80108350_bounce_n_trounce(omObjData *obj) {
     BounceTrounceWork48 *work = obj->data;
