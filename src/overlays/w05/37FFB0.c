@@ -6724,7 +6724,44 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801192AC_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119610_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119A4C_w05);
+void func_80119A4C_w05(void) {
+    Object *obj;
+    SpaceData *space;
+    f32 angle;
+
+    switch ((s32)HuPrcCurrentGet()->user_data) {
+        case 0:
+            space = MBMasuGet(0x80);
+            obj = D_801207C4_w05;
+            break;
+        case 1:
+            space = MBMasuGet(0x6E);
+            obj = D_801207C4_w05;
+            break;
+        case 2:
+            space = MBMasuGet(0x86);
+            obj = D_801207C8_w05;
+            break;
+        default:
+            space = MBMasuGet(0x72);
+            obj = D_801207C8_w05;
+            break;
+    }
+    angle = 0.0f;
+    while (TRUE) {
+        obj->omObj1->rot.x = sindf(angle) * 5.0f;
+        angle += 45.0f;
+        if (angle < 360.0f) {
+            angle -= 360.0f;
+        }
+        if ((space->coords.x - obj->coords.x < 0.0f ? -(space->coords.x - obj->coords.x) : space->coords.x - obj->coords.x) <= 2.0f) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    obj->omObj1->rot.x = 0.0f;
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119BC4_w05);
 
