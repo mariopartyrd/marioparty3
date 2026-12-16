@@ -122,7 +122,9 @@ INCLUDE_ASM("asm/nonmatchings/window", func_8005B614_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005B63C_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005B68C_main);
+s32 func_8005B68C_main(s16 arg0) {
+    return (s32)D_800CC69C_main[arg0].unk_38;
+}
 
 void func_8005B6BC_main(s16 win_id, u32 arg1, s8 arg2) {
     TextWindow *textWindow = &D_800CC69C_main[win_id];
@@ -226,7 +228,9 @@ INCLUDE_ASM("asm/nonmatchings/window", func_8005C02C_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005C060_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005C154_main);
+void func_8005C154_main(s16 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_8005C060_main(arg0, 0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF);
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005C190_main);
 
@@ -250,9 +254,13 @@ INCLUDE_ASM("asm/nonmatchings/window", func_8005CFE0_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005D294_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005D2D4_main);
+void func_8005D2D4_main(s16 arg0) {
+    func_8005B63C_main(arg0, 0x40000, 0x40000);
+}
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005D2FC_main);
+void func_8005D2FC_main(void) {
+    D_800CD2A4_main = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005D30C_main);
 
@@ -290,7 +298,10 @@ INCLUDE_ASM("asm/nonmatchings/window", func_8005F784_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005F7F4_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005F904_main);
+void func_8005F904_main(void) {
+    D_800D1F34_main = 0;
+    D_800D6A26_main = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8005F918_main);
 
@@ -363,7 +374,9 @@ void func_8006022C_main(u32 str, s16 index) {
 
 INCLUDE_ASM("asm/nonmatchings/window", func_80060290_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8006034C_main);
+void func_8006034C_main(s16 arg0, s16 arg1, s8 arg2) {
+    D_800CC69C_main[arg0].unk_B2[arg1] = arg2;
+}
 
 void func_80060388_main(s8 arg0) {
     D_800D5540_main = arg0;
@@ -447,7 +460,9 @@ INCLUDE_ASM("asm/nonmatchings/window", func_80060EA8_main);
 
 INCLUDE_ASM("asm/nonmatchings/window", func_8006105C_main);
 
-INCLUDE_ASM("asm/nonmatchings/window", func_800610E0_main);
+void func_800610E0_main(s16 arg0) {
+    func_8005F364_main(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/window", func_80061100_main);
 

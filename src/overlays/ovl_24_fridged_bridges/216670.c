@@ -1,8 +1,115 @@
 #include "common.h"
 
+void func_8010648C_fridged_bridges(s32, s32);
+
+void func_80109D6C_fridged_bridges(s32, s32, s32);
+
+extern s32 D_8010D360_fridged_bridges;
+extern s32 D_8010D35C_fridged_bridges;
+extern s16 D_8010DA68_fridged_bridges;
+extern s16 D_8010DA60_fridged_bridges;
+void func_80105F34_fridged_bridges(omObjData *);
+
+typedef struct FridgedPlayerData {
+    /* 0x00 */ s16 state;
+    /* 0x02 */ s16 player;
+    /* 0x04 */ char unk04[0x24];
+    /* 0x28 */ s16 unk28;
+    /* 0x2A */ char unk2A[0x2C];
+    /* 0x56 */ u16 bumped;
+    /* 0x58 */ s16 bumpTimer;
+} FridgedPlayerData;
+extern omObjData *D_8010DA78_fridged_bridges[];
+
+extern omObjData *D_8010DA70_fridged_bridges;
+typedef struct FridgedChildWork {
+    /* 0x00 */ omObjData *parent;
+    /* 0x04 */ s32 timer;
+    /* 0x08 */ f32 speed;
+} FridgedChildWork;
+void func_80108648_fridged_bridges(omObjData *);
+void func_80108C60_fridged_bridges(omObjData *);
+
+typedef struct FridgedBridgesStateWork {
+    /* 0x00 */ u16 state;
+} FridgedBridgesStateWork;
+extern omObjData **D_8010DA64_fridged_bridges;
+
+s32 *func_80047DBC_main(s32);
+void func_80108FBC_fridged_bridges(omObjData *);
+
+typedef struct FridgedCamPos {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 z;
+} FridgedCamPos;
+extern u16 D_8010DA20_fridged_bridges;
+extern FridgedCamPos D_8010D820_fridged_bridges[4][12];
+
+typedef struct FridgedBobWork {
+    /* 0x00 */ char unk00[0x40];
+    /* 0x40 */ f32 angle;
+} FridgedBobWork;
+
+extern f32 D_8010DA00_fridged_bridges[][2];
+
+typedef struct FridgeData {
+    s16 unk0;
+    s16 player;
+    u16 state;
+} FridgeData;
+
+void func_8010BFD0_fridged_bridges(s32, u16, f32, f32, f32);
+extern s16 D_8010D19C_fridged_bridges;
+
+typedef struct FbIce {
+    char pad0[2];
+    s16 player;
+    char pad4[0x24];
+    u16 state;
+    char pad2A[0x1A];
+    f32 scale;
+} FbIce;
+typedef struct FbNode {
+    char pad0[0x40];
+    Vec scale;
+} FbNode;
+FbNode *func_8001D33C_main(s16, char *);
+extern char D_8010D2D8_fridged_bridges[];
+
+typedef struct FbScroll {
+    f32 u;
+    f32 v;
+} FbScroll;
+typedef struct FbScrollStep {
+    u16 a;
+    u16 b;
+} FbScrollStep;
+void func_8001E888_main(s16, f32, f32, u16, s32, s32, s32);
+extern u8 D_800D6A90_main;
+extern s32 D_8010CF94_fridged_bridges[];
+extern FbScrollStep D_8010D368_fridged_bridges[];
+extern FbScroll D_8010D378_fridged_bridges[];
+
+void func_800335BC_main(void *, void *);
+void func_8010B164_fridged_bridges(void);
+void func_801062F8_fridged_bridges(omObjData *obj);
+extern s16 D_8010CF48_fridged_bridges[];
+extern s32 D_8010CF54_fridged_bridges[];
+extern s32 D_8010CF64_fridged_bridges[];
+
+extern FridgedCamPos D_8010CFFC_fridged_bridges[3][12];
+extern FridgedCamPos D_8010D3A0_fridged_bridges[4][3][12];
+extern FridgedCamPos D_8010D11C_fridged_bridges[12];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80105F00_fridged_bridges);
+void func_80105F00_fridged_bridges(omObjData *obj) {
+    D_8010D360_fridged_bridges = 0;
+    D_8010D35C_fridged_bridges = 0;
+    D_8010DA68_fridged_bridges = 0;
+    D_8010DA60_fridged_bridges = -1;
+    obj->func = func_80105F34_fridged_bridges;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80105F34_fridged_bridges);
 
@@ -14,17 +121,51 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010D2A4_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801061C4_fridged_bridges);
+void func_801061C4_fridged_bridges(omObjData *obj) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801062F8_fridged_bridges);
+    for (i = 0; i < 4; i++) {
+        obj->model[i] = func_8000B108_main(D_8010CF54_fridged_bridges[i], 0x699);
+        obj->model[i + 4] = func_8000B108_main(D_8010CF64_fridged_bridges[i], 0x689);
+        func_8001C8A8_main(obj->model[i], D_8010CF48_fridged_bridges[i]);
+        func_8001C8A8_main(obj->model[i + 4], D_8010CF48_fridged_bridges[i]);
+        D_8010D378_fridged_bridges[i].u = 0.0f;
+        D_8010D378_fridged_bridges[i].v = 0.0f;
+        func_800335BC_main("sea_01_DEF", &D_8010D368_fridged_bridges[i]);
+        func_8001C954_main(obj->model[i + 4]);
+    }
+    func_8010B164_fridged_bridges();
+    obj->func = func_801062F8_fridged_bridges;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010641C_fridged_bridges);
+void func_801062F8_fridged_bridges(omObjData *obj) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80106438_fridged_bridges);
+    for (i = 0; i < 4; i++) {
+        if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+            D_8010D378_fridged_bridges[i].u += 0.1f;
+            D_8010D378_fridged_bridges[i].v += 0.1f;
+        }
+        func_8001E888_main(obj->model[i + 4], D_8010D378_fridged_bridges[i].u, D_8010D378_fridged_bridges[i].v,
+                           D_8010D368_fridged_bridges[i].a, D_8010D368_fridged_bridges[i].b, D_8010CF94_fridged_bridges[i], 0);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80106454_fridged_bridges);
+void func_8010641C_fridged_bridges(s32 arg0) {
+    func_8010648C_fridged_bridges(arg0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80106470_fridged_bridges);
+void func_80106438_fridged_bridges(s32 arg0) {
+    func_8010648C_fridged_bridges(arg0, 1);
+}
+
+void func_80106454_fridged_bridges(s32 arg0) {
+    func_8010648C_fridged_bridges(arg0, 2);
+}
+
+void func_80106470_fridged_bridges(s32 arg0) {
+    func_8010648C_fridged_bridges(arg0, 3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010648C_fridged_bridges);
 
@@ -34,16 +175,67 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010733C_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80107510_fridged_bridges);
+void func_80107510_fridged_bridges(omObjData *obj) {
+    FridgedBobWork *work = obj->data;
+
+    obj->trans.y += sindf(work->angle);
+    Hu3DModelPosSet(obj->model[3], obj->trans.x, obj->trans.y, obj->trans.z);
+    work->angle += 5.0f;
+    if (work->angle >= 360.0f) {
+        work->angle -= 360.0f;
+    }
+}
 
 void func_801075A4_fridged_bridges(void) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801075AC_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010775C_fridged_bridges);
+void func_8010775C_fridged_bridges(omObjData *obj) {
+    FbIce *work = obj->data;
+    FbNode *node;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80107870_fridged_bridges);
+    if (work->state == 1) {
+        node = func_8001D33C_main(obj->model[0], D_8010D2D8_fridged_bridges);
+        work->scale -= 0.1f;
+        node->scale.x = work->scale;
+        node->scale.y = work->scale;
+        node->scale.z = work->scale;
+        if (!(work->scale <= 0.0f)) {
+            return;
+        }
+        func_8001C258_main(D_8010DA70_fridged_bridges->model[work->player * 5], 0x4004, 4);
+        func_80108648_fridged_bridges(obj);
+    }
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[6]].unk02, 0, 6, 0);
+    obj->func = NULL;
+}
+
+void func_80107870_fridged_bridges(void) {
+    f32 sign[2][4];
+    s32 i, j, k;
+
+    sign[0][0] = 1.0f;
+    sign[0][1] = -1.0f;
+    sign[0][2] = 1.0f;
+    sign[0][3] = -1.0f;
+    sign[1][0] = 1.0f;
+    sign[1][1] = 1.0f;
+    sign[1][2] = -1.0f;
+    sign[1][3] = -1.0f;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            for (k = 0; k < 12; k++) {
+                D_8010D3A0_fridged_bridges[i][j][k].x = D_8010CFFC_fridged_bridges[j][k].x * sign[0][i];
+                D_8010D3A0_fridged_bridges[i][j][k].z = D_8010CFFC_fridged_bridges[j][k].z * sign[1][i];
+            }
+        }
+        for (k = 0; k < 12; k++) {
+            D_8010D820_fridged_bridges[i][k].x = D_8010D11C_fridged_bridges[k].x * sign[0][i];
+            D_8010D820_fridged_bridges[i][k].z = D_8010D11C_fridged_bridges[k].z * sign[1][i];
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010D2D8_fridged_bridges);
 
@@ -53,23 +245,122 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801082D0_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801084E0_fridged_bridges);
+void func_801084E0_fridged_bridges(omObjData *obj) {
+    FridgedPlayerData *data = obj->data;
+    s16 player = data->player;
+    omObjData *child;
+    FridgedChildWork *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108648_fridged_bridges);
+    data->unk28 = 0;
+    func_8001C258_main(D_8010DA70_fridged_bridges->model[player * 5], 0x4000, 0);
+    func_80108648_fridged_bridges(obj);
+    data->state = 0;
+    child = omAddObj(10, 0, 0, -1, func_80108C60_fridged_bridges);
+    work = OM_GET_WORK_PTR(child, FridgedChildWork);
+    work->parent = obj;
+    work->timer = 0;
+    work->speed = 3.0f;
+    child->trans.x = sindf(obj->rot.y) * 80.0f + obj->trans.x;
+    child->trans.z = cosdf(obj->rot.y) * 80.0f + obj->trans.z;
+    child->trans.y = obj->trans.y + 80.0f;
+    child->rot.y = obj->rot.y;
+    child->rot.x = child->rot.z = 0.0f;
+    Hu3DModelPosSet(D_8010DA70_fridged_bridges->model[player * 5], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(D_8010DA70_fridged_bridges->model[player * 5], obj->rot.x, obj->rot.y, obj->rot.z);
+}
+
+void func_80108648_fridged_bridges(omObjData *obj) {
+    FridgeData *data = obj->data;
+    s16 motion;
+
+    if (GwPlayer[data->player].chr == 5) {
+        switch (data->state) {
+            case 0:
+                motion = obj->motion[0];
+                break;
+            case 1:
+                motion = obj->motion[1];
+                break;
+            case 2:
+                motion = obj->motion[2];
+                break;
+        }
+        func_8001C5B4_main(obj->model[0], motion);
+    } else {
+        HmfModelData[obj->model[0]].unk06 = 0xFF;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108720_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108B08_fridged_bridges);
+void func_80108B08_fridged_bridges(omObjData *obj) {
+    if (obj->work[0] == 0) {
+        if (obj->work[1] == 0) {
+            func_8010BFD0_fridged_bridges(0, ((u16 *)obj->work)[5], obj->trans.x, -100.0f, obj->trans.z);
+            obj->work[1] = 1;
+            if (D_8010D19C_fridged_bridges == 0) {
+                HuAudFXPlay(0x42C);
+                D_8010D19C_fridged_bridges = 1;
+            }
+        }
+        if (obj->trans.y < -120.0f) {
+            func_8001C258_main(obj->model[0], 4, 4);
+            omDelObj(obj);
+            return;
+        }
+        obj->trans.y -= 8.0f;
+        return;
+    }
+    obj->work[0]--;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108BEC_fridged_bridges);
+void func_80108BEC_fridged_bridges(omObjData *obj) {
+    s32 *flags = func_80047DBC_main(1);
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < 12; i++) {
+        count += flags[i] == 0;
+    }
+    if (count == 12) {
+        obj->work[0] = 1;
+        obj->func = func_80108FBC_fridged_bridges;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108C60_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108EBC_fridged_bridges);
+void func_80108EBC_fridged_bridges(omObjData *obj) {
+    FridgedPlayerData *player = ((omObjData *)obj->work[0])->data;
+    u16 model = D_8010DA70_fridged_bridges->model[player->player * 5];
+    f32 *scale;
+
+    obj->trans.y -= 10.0f;
+    Hu3DModelPosSet(model, obj->trans.x, obj->trans.y, obj->trans.z);
+    scale = (f32 *)&obj->work[2];
+    *scale -= 0.04f;
+    if (*scale <= 0.0f) {
+        func_8001C258_main(model, 4, 4);
+        omDelObj(obj);
+    } else {
+        Hu3DModelScaleSet(model, *scale, *scale, *scale);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80108FBC_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109154_fridged_bridges);
+void func_80109154_fridged_bridges(omObjData *obj) {
+    f32 *scale = (f32 *)&obj->work[0];
+
+    *scale += 0.05f;
+    if (*scale >= 1.0f) {
+        *scale = 1.0f;
+    }
+    omSetSca(obj, 1.0f, *scale, 1.0f);
+    if (*scale == 1.0f) {
+        omDelObj(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801091F8_fridged_bridges);
 
@@ -77,21 +368,62 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109988_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109D4C_fridged_bridges);
+void func_80109D4C_fridged_bridges(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_80109D6C_fridged_bridges(arg3, arg1 - 2, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109D6C_fridged_bridges);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109F84_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010A0F4_fridged_bridges);
+s32 func_8010A0F4_fridged_bridges(omObjData *obj, f32 x, f32 y, f32 z) {
+    s32 index = ((u16 *)obj->data)[1];
+    f32 dx;
+    f32 dz;
+    f32 dist;
+
+    if (!(D_8010DA70_fridged_bridges->work[2] & (1 << index))) {
+        return 0;
+    }
+    dx = x - D_8010DA00_fridged_bridges[index][0];
+    dx *= dx;
+    dz = z - D_8010DA00_fridged_bridges[index][1];
+    dz *= dz;
+    dist = HuSqrtf(dx + dz);
+    if (HuSqrtf(6400.0f) < dist) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010A1A4_fridged_bridges);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010A360_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010ADC0_fridged_bridges);
+s32 func_8010ADC0_fridged_bridges(void) {
+    s32 count = 0;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010AE0C_fridged_bridges);
+    for (i = 0; i < 4; i++) {
+        FridgedBridgesStateWork *work = D_8010DA64_fridged_bridges[i]->data;
+
+        if (work->state != 2) {
+            count++;
+        }
+    }
+    return count == 4;
+}
+
+void func_8010AE0C_fridged_bridges(void) {
+    s32 i;
+
+    D_8010DA20_fridged_bridges = 10;
+    for (i = 0; i < 4; i++) {
+        CenterM[i].x = D_8010D820_fridged_bridges[i][D_8010DA20_fridged_bridges].x;
+        CenterM[i].y = 100.0f;
+        CenterM[i].z = D_8010D820_fridged_bridges[i][D_8010DA20_fridged_bridges].z;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010AE98_fridged_bridges);
 
@@ -99,7 +431,31 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010B3EC_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010B7CC_fridged_bridges);
+void func_8010B7CC_fridged_bridges(omObjData *obj) {
+    FridgedPlayerData *data = obj->data;
+    omObjData *other = D_8010DA78_fridged_bridges[data->player];
+    f32 dx = obj->trans.x - other->trans.x;
+    f32 dz;
+    f32 dist;
+    f32 minDist;
+
+    dx = dx * dx;
+    dz = obj->trans.z - other->trans.z;
+    dz = dz * dz;
+    dist = HuSqrtf(dx + dz);
+    minDist = HuSqrtf(12100.0f);
+    if (minDist < dist) {
+        return;
+    }
+    dist = minDist - dist;
+    obj->trans.x = sindf(other->rot.y) * dist + obj->trans.x;
+    obj->trans.z = cosdf(other->rot.y) * dist + obj->trans.z;
+    if (data->bumped == 0) {
+        data->bumped = 1;
+        data->bumpTimer = 20;
+        omVibrate(data->player, 20, 0, 20);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_8010B8CC_fridged_bridges);
 

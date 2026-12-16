@@ -1,362 +1,208 @@
 #include "common.h"
 
+extern s32 D_80110C10_modesel;
+extern s16 D_8010FE10_modesel[];
+extern u8 D_8010F2A0_modesel[];
+extern u8 D_8010F2B0_modesel[];
+extern s16 D_80110990_modesel;
+extern u16 D_80110992_modesel;
+
+typedef struct UnkModeSel1 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 x;
+    /* 0x08 */ s32 y;
+    /* 0x0C */ f32 scaleX;
+    /* 0x10 */ f32 scaleY;
+    /* 0x14 */ char unk_14[8];
+} UnkModeSel1; // sizeof 0x1C
+
+typedef struct UnkModeSel2 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ char unk_08[4];
+} UnkModeSel2; // sizeof 0xC
+
+typedef struct UnkModeSel3 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ char unk_04[0x18];
+} UnkModeSel3; // sizeof 0x1C
+
+typedef struct UnkModeSel4 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s32 pos[3];
+    /* 0x10 */ Vec scale;
+    /* 0x1C */ Vec rot;
+    /* 0x28 */ char unk_28[4];
+} UnkModeSel4; // sizeof 0x2C
+
+extern UnkModeSel1 D_8010F710_modesel[];
+extern UnkModeSel2 D_80110998_modesel[];
+extern UnkModeSel3 D_80110B30_modesel[];
+extern UnkModeSel4 D_8010FE90_modesel[];
+
+void func_80105F84_modesel(s32);
+void func_80105FB4_modesel(s32);
+
+void func_80105F20_modesel(s32);
+
+void func_801059D0_modesel(void);
+void func_80107CB0_modesel(void);
+
+void func_80013350_main(s32);
+
+void func_80105C7C_modesel(void);
+void func_80106234_modesel(void);
+void func_801074AC_modesel(void);
+
+void func_80105DD0_modesel(s32, s32);
+
+void func_8010601C_modesel(s32, s32, s32);
+void func_80106194_modesel(s32, u16);
+
+void func_80105E38_modesel(void);
+void func_80105D78_modesel(s32);
+
+void func_8000BB54_main(u16);
+
+void func_8000BB94_main(u16);
+
+void func_8000BBFC_main(u16, s16);
+
+void func_8000BC48_main(u16, u16);
+
+void func_8000BC88_main(u16, u16);
+
+void func_8001C814_main(s16, s16, s16);
+
+void func_8005FFA8_main(s16);
+
+void func_8005FE90_main(s16);
+
+void func_8000BCC8_main(u16, s32);
+
+void func_8000BBD4_main(u16, s16, s16);
+
+void func_8000BE5C_main(u16, f32, f32);
+
+u16 func_8000B108_main(s32, s32);
+void Hu3DModelPosSet(s16, f32, f32, f32);
+void Hu3DModelRotSet(s16, f32, f32, f32);
+void Hu3DModelScaleSet(s16, f32, f32, f32);
+
+void func_8001C258_main(s16, s32, s32);
+
+void func_8001C624_main(s16, s16, s16, s16, s16);
+
+void func_8001C92C_main(s16, f32);
+
+void func_8000BDDC_main(u16, s32);
+void func_8000BD94_main(u16, s32, s32);
+
+void func_801063A4_modesel(s32);
+
+void func_8010E000_modesel(s32, s32 *, s32 *);
+
+void func_8010E558_modesel(s32);
+
+extern s32 D_80110DEC_modesel;
+void func_8010ECAC_modesel(omObjData *);
+
+extern Vec D_80110BE8_modesel[3];
+
+void func_80109FCC_modesel(omObjData *);
+
+void func_8010A420_modesel(omObjData *);
+
+s32 func_800465D0_main(void);
+
+extern f32 D_8010F2BC_modesel;
+extern f32 D_8010F2C0_modesel;
+extern f32 D_8010F2C4_modesel;
+void func_80108A94_modesel(s32);
+
+void func_80108AE0_modesel(Vec *, Vec *, Vec *);
+
+typedef struct ModeselObj18 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk_04[0x14];
+} ModeselObj18; // sizeof 0x18
+
+extern ModeselObj18 D_80110C70_modesel[];
+
+typedef struct ModeselObjC {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk_04[8];
+} ModeselObjC; // sizeof 0xC
+
+extern ModeselObjC D_80110CF8_modesel[];
+
+void func_8010B790_modesel(s32, s32, s32, s32, f32);
+void func_8010B824_modesel(s32);
+
+void func_80107CEC_modesel(void);
+extern Process *D_80110BDC_modesel;
+
+extern omObjData *D_80110C38_modesel;
+
+void func_8010AC3C_modesel(omObjData *);
+void func_8010ACA8_modesel(omObjData *);
+
+void func_801074F0_modesel(s32);
+
+s32 func_800452A0_main(void *, void *);
+
+typedef struct ModeselEntry18 {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ char unk0C[0xC];
+} ModeselEntry18; // sizeof 0x18
+extern ModeselEntry18 D_80110C68_modesel[3];
+
+typedef struct ModeselEntryC {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+} ModeselEntryC; // sizeof 0xC
+extern ModeselEntryC D_80110CF0_modesel[21];
+
+void func_8010A674_modesel(omObjData *);
+extern Vec D_80110CB0_modesel;
+extern s32 D_80110CD4_modesel;
+
+void func_8010ADC8_modesel(omObjData *);
+extern Vec D_80110CD8_modesel;
+extern Vec D_80110CE4_modesel;
+
+typedef struct ModeselModelSlot {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ char unk_04[0x28];
+} ModeselModelSlot; // sizeof 0x2C
+
+void func_8010AAC0_modesel(omObjData *);
+extern Vec D_80110CBC_modesel;
+
+void func_8010A84C_modesel(omObjData *);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059A0_modesel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801059D0_modesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105BD8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105BFC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105C20_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105C50_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105C7C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105D10_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105D24_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105D40_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105D78_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105DD0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105E38_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105EA8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105EDC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105F20_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105F4C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105F84_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105FB4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80105FE4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106000_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010601C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106074_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801060A4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801060F4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010612C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106160_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106194_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801061C8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106234_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106280_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010631C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801063A4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106454_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010648C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801064B0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801064D4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010653C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801065B0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106618_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010666C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801066B4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801066FC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010673C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010677C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801067C0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106830_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106874_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801068AC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106910_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801069B0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106A38_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106AA8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106B0C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106B38_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106BA0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106DEC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80106F38_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801070A0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107248_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107314_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801073E0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801074AC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801074F0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801075D4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107638_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107668_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801076D0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107700_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107730_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801077FC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107838_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107870_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010788C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801078E0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010791C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107954_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107B08_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107CB0_modesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7E90", D_8010F454_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80107CEC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801088AC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801088F8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010893C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010899C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801089DC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108A34_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108A94_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108AE0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108F8C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108FC4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80108FD0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109154_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109188_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109290_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109408_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109444_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801094A8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801094F0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_801096D4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109968_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109A58_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109B74_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109BC0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109C8C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109CEC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109DB8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109E90_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_80109FCC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A020_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A068_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A1C4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A2E8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A420_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A62C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A674_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A84C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010A9B8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010AA48_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010AAC0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010ABB4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010AC3C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010ACA8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010AD74_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010ADC8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010AF18_modesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7E90", D_8010F4C8_modesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7E90", D_8010F4D0_modesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7E90", D_8010F4D8_modesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7E90", D_8010F4E0_modesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7E90", D_8010F4E8_modesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7E90", D_8010F4F0_modesel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F7E90", D_8010F4F8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010AF90_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B6B0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B75C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B790_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B804_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B824_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B940_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010B9C4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010BA70_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010C094_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010C874_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010CA30_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010CB34_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010CC38_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010CD00_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010D8DC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010DC6C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010DE88_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010DF70_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010DFB4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010DFD0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E000_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E138_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E22C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E280_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E3A4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E50C_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E558_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E5B8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E5F0_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E6D8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E790_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E7B4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010E984_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010EBC4_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010EBF8_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010EC40_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010EC74_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010ECAC_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010ED00_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010ED3C_modesel);
-
-void func_8010F1F4_modesel(void) {
+void func_80105BD8_modesel(void) {
+    func_801059D0_modesel();
+    func_80107CB0_modesel();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010F1FC_modesel);
+void func_80105BFC_modesel(void) {
+    func_801059D0_modesel();
+    func_80107CB0_modesel();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010F204_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010F214_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010F234_modesel);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F7E90", func_8010F258_modesel);
+void func_80105C20_modesel(void) {
+    func_801059D0_modesel();
+    func_80107CB0_modesel();
+}
