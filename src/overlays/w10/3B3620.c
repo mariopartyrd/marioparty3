@@ -260,7 +260,35 @@ void func_801064C8_w10(void) {
     HuSprGrpKill(D_8010BA50_w10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106574_w10);
+extern Vec D_8010BA58_w10;
+void MBCameraPos3DSet(Vec *pos);
+void func_800E6FCC_shared_board(void);
+
+void func_80106574_w10(void) {
+    D_8010BA54_w10 = -1;
+    MBPlayerPosFixSet(0, 1);
+    MBPlayerPosFixSet(1, 1);
+    MBPlayerPosFixSet(2, 1);
+    MBPlayerPosFixSet(3, 1);
+    WipeCreateIn(2, 16);
+    WipeColorSet(255, 255, 255);
+    while (WipeStatGet() != 0) {
+        HuPrcVSleep();
+    }
+    func_800E6FCC_shared_board();
+    while (TRUE) {
+        if (D_8010BA54_w10 < 0) {
+            if (D_8010BA54_w10 == -2) {
+                MBCameraPos3DSet(&D_8010BA58_w10);
+            } else {
+                MBCameraPos3DSet(&MBPlayerGet(-1)->player_obj->coords);
+            }
+        } else {
+            MBCameraPos3DSet(&MBMasuGet(D_8010BA54_w10)->coords);
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_80106670_w10(s16 arg0) {
     D_8010BA54_w10 = arg0;
