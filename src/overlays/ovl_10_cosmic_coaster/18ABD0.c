@@ -215,7 +215,87 @@ void func_80105DAC_cosmic_coaster(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80105FEC_cosmic_coaster);
+typedef struct CcHudWork {
+    /* 0x00 */ s16 frame[2];
+    /* 0x04 */ s16 label[2];
+    /* 0x08 */ s16 bar[2];
+    /* 0x0C */ s16 face[4];
+    /* 0x14 */ s16 title;
+    /* 0x16 */ s16 unk16[2];
+    /* 0x1A */ char unk1A[2];
+    /* 0x1C */ f32 unk1C[2];
+    /* 0x24 */ s16 unk24[2];
+} CcHudWork; // sizeof 0x28
+typedef struct CcCartPlayers {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 player[2];
+} CcCartPlayers;
+extern s32 D_8010BB64_cosmic_coaster[];
+void func_8000BC48_main(u16, u16);
+void func_801063CC_cosmic_coaster(void);
+
+void func_80105FEC_cosmic_coaster(omObjData *obj) {
+    CcHudWork *work;
+    s16 faces[4];
+    s16 frameFile;
+    s16 labelFile;
+    s16 barFile;
+    s16 titleFile;
+    s16 color;
+    s32 i;
+    s32 j;
+    s16 x;
+
+    omSetStat(obj, 0x100);
+    work = obj->data = HuMemAllocTag(sizeof(CcHudWork), 0x7918);
+    frameFile = func_8000B838_main(0x31000E);
+    labelFile = func_8000B838_main(0x31000F);
+    barFile = func_8000B838_main(0x310011);
+    titleFile = func_8000B838_main(0x310010);
+    for (i = 0; i < 4; i++) {
+        faces[i] = func_8000B838_main(D_8010BB64_cosmic_coaster[GwPlayer[((CcCartPlayers *)D_8010C3B0_cosmic_coaster[i / 2]->data)->player[i % 2]].chr]);
+    }
+    work->title = InitEspriteSlot(titleFile, 0, 0);
+    func_8000BBD4_main(work->title, 160, 40);
+    func_8000BCC8_main(work->title, 0x80C8);
+    for (i = 0; i < 2; i++) {
+        color = 2;
+        if (i == 0) {
+            color = 1;
+        }
+        work->frame[i] = InitEspriteSlot(frameFile, 0, 0);
+        func_8000BBD4_main(work->frame[i], i * 160 + 80, 120);
+        func_8000BC48_main(work->frame[i], 0x4000);
+        func_8000BCC8_main(work->frame[i], 0x8190);
+        work->label[i] = InitEspriteSlot(labelFile, 0, 0);
+        func_8000BBD4_main(work->label[i], i * 15 + 153, 120);
+        func_8000BCC8_main(work->label[i], 0x812C);
+        work->bar[i] = InitEspriteSlot(barFile, 0, 0);
+        func_8000BBD4_main(work->bar[i], i * 18 + 151, 204);
+        func_8000BCC8_main(work->bar[i], 0x8064);
+        for (j = 0; j < 2; j++) {
+            work->face[i * 2 + j] = InitEspriteSlot(faces[i * 2 + j], 0, 0);
+            func_8000BCC8_main(work->face[i * 2 + j], 0x8032);
+        }
+        x = i * 18 + 151;
+        func_8000BBD4_main(work->face[0], x, 196);
+        func_8000BBD4_main(work->face[1], x, 196);
+        for (j = 0; j < 4; j++) {
+            if (i == 0 && j == 0) {
+                obj->model[0] = func_8000B108_main(0x310000, 0x20699);
+            } else {
+                obj->model[i * 4 + j] = Hu3DModelLink(obj->model[0]);
+            }
+            func_8001C8A8_main(obj->model[i * 4 + j], color);
+        }
+        work->unk1C[i] = 3300.0f;
+        work->unk16[i] = 0;
+        work->unk24[i] = 0;
+    }
+    func_80106530_cosmic_coaster(0);
+    func_80106530_cosmic_coaster(1);
+    obj->func = (void *)func_801063CC_cosmic_coaster;
+}
 
 void func_801063CC_cosmic_coaster(void) {
     CcSpeedMeter *meter = D_8010C3C0_cosmic_coaster->data;
