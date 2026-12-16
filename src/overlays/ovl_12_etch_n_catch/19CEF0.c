@@ -193,7 +193,19 @@ void func_80108BCC_etch_n_catch(EtchNode **head, EtchNode *node) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80108C08_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80108D84_etch_n_catch);
+void func_80108D84_etch_n_catch(u8 **end) {
+    u8 **list = D_8010C878_etch_n_catch;
+    s32 n = end - list;
+    s32 i;
+    u8 *s;
+
+    for (i = 0; i < n; i++) {
+        s = *list++;
+        if (*s == '!') {
+            *s = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80108DD0_etch_n_catch);
 
