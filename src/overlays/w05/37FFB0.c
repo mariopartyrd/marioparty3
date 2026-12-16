@@ -1158,7 +1158,26 @@ void func_80107744_w05(void) {
     omOvlGotoEx(0x47, 0, 0x192U);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80107780_w05);
+void func_80118464_w05(void);
+
+void func_80107780_w05(void) {
+    omInitObjMan(10, 0);
+    MBMoveMasuSet(0, 0, 0);
+    MBMoveMasuSet(1, 0, 0);
+    MBMoveMasuSet(2, 0, 0);
+    MBMoveMasuSet(3, 0, 0);
+    GWBoardFlagSet(3);
+    func_801059F8_w05();
+    GwSystem.bank_coins = 0;
+    GwSystem.slow_dice_flags = 0;
+    GwSystem.forceShopHost = 0;
+    GwSystem.wackyWatchUsedState = 0;
+    GwSystem.boardData.halfWordBytes[0] = 0;
+    func_80118464_w05();
+    GwSystem.boardData.halfWordBytes[3] = 0;
+    GwSystem.boardData.halfWordBytes[4] = 1;
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8010782C_w05);
 
