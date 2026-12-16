@@ -1529,7 +1529,21 @@ void func_80108870_w02(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_801088EC_w02);
+extern s16 D_8011C8E4_w02[];
+
+void func_801088EC_w02(s16 index) {
+    Object *obj;
+
+    if (D_8011EC80_w02[index] == 0) {
+        obj = MBModelFileCreate(0x13016C, -1, 1.0f, 0.0f, NULL);
+        MBModelTempAllocFree(obj);
+        D_8011EC80_w02[index] = (s32)obj;
+        obj->flags |= 2;
+        HuVecCopy3F(&obj->coords, &MBMasuGet(D_8011C8E4_w02[index])->coords);
+        obj->coords.x -= 4.0f;
+        obj->coords.z -= 2.0f;
+    }
+}
 
 void func_801089C0_w02(void) {
     s32 i;
