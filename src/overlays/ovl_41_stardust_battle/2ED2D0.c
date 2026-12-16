@@ -46,7 +46,8 @@ typedef struct StardustUnk {
     /* 0x28 */ void *unk_28;
     /* 0x2C */ char unk_2C[4];
     /* 0x30 */ s32 unk_30;
-    /* 0x34 */ char unk_34[6];
+    /* 0x34 */ char unk_34[5];
+    /* 0x39 */ u8 unk_39;
     /* 0x3A */ s16 unk_3A;
     /* 0x3C */ char unk_3C[0x30];
     /* 0x6C */ void (*unk_6C)(void);
@@ -610,7 +611,16 @@ void func_801089BC_stardust_battle(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108AC4_stardust_battle);
+void func_80108AC4_stardust_battle(omObjData *obj) {
+    StardustUnk *work = func_80111FEC_stardust_battle(obj);
+    HmfModel *model = &HmfModelData[obj->model[10]];
+
+    model->unk02 = work->unk_39;
+    model->unk04 = 0xFF;
+    model->unk06 = 0xFF;
+    func_8001ACDC_main(obj->model[10]);
+    obj->model[10] = -1;
+}
 
 void func_80108B34_stardust_battle(void) {
     StardustCam38 *work;
