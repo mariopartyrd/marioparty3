@@ -156,7 +156,7 @@ extern s16 D_8010C39C_cosmic_coaster;
 void func_8010B5C4_cosmic_coaster(s32 value);
 void func_8010A434_cosmic_coaster(omObjData *obj);
 void func_8001FB34_main(s16, u8);
-void func_8001FBBC_main(s16, s8, s8, s8);
+void func_8001FBBC_main(s16, u8, u8, u8);
 void func_8001FBFC_main(s16, f32, f32, f32);
 
 void func_8010A244_cosmic_coaster(omObjData *obj) {
@@ -329,7 +329,57 @@ void func_8010B1DC_cosmic_coaster(omObjData *obj) {
     work->unk0C = -5.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18EB30", func_8010B234_cosmic_coaster);
+typedef struct CcCannonWork {
+    /* 0x00 */ f32 angle;
+    /* 0x04 */ char pad4[4];
+    /* 0x08 */ f32 height;
+    /* 0x0C */ f32 speed;
+} CcCannonWork;
+
+void func_8010B234_cosmic_coaster(omObjData *obj) {
+    CcDepth *depth = D_8010C3B0_cosmic_coaster[obj->work[2]]->data;
+    CcCannonWork *work;
+    omObjData *other;
+
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, depth->z - obj->trans.z);
+    obj->motion = NULL;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y + 400.0f, depth->z - obj->trans.z - 1185.0f);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y + 400.0f, depth->z - obj->trans.z - 1185.0f);
+    work = obj->data;
+    if (D_8010C3BC_cosmic_coaster != -1 && D_8010C3BC_cosmic_coaster == obj->work[2]) {
+        func_8001C258_main(obj->model[1], 4, 4);
+        func_8001C258_main(obj->model[2], 4, 0);
+        work->angle += 8.0f;
+        if (work->angle >= 360.0f) {
+            work->angle -= 360.0f;
+        }
+        Hu3DModelRotSet(obj->model[2], 0.0f, 0.0f, sindf(work->angle) * 45.0f);
+        func_8001FBBC_main(obj->model[0], 255, 255, 255);
+        func_8001FBFC_main(obj->model[0], 69.0f, 69.0f, 69.0f);
+        func_8001FBBC_main(obj->model[1], 255, 255, 255);
+        func_8001FBFC_main(obj->model[1], 69.0f, 69.0f, 69.0f);
+        func_8001FBBC_main(obj->model[2], 255, 255, 255);
+        func_8001FBFC_main(obj->model[2], 69.0f, 69.0f, 69.0f);
+    }
+    other = D_8010C3B0_cosmic_coaster[D_8010C3BC_cosmic_coaster ^ 1];
+    if (D_8010C3BC_cosmic_coaster != -1 && other->work[0] != 0 && (D_8010C3BC_cosmic_coaster ^ 1) == obj->work[2]) {
+        if (other->work[1] != 0) {
+            other->work[1]--;
+            return;
+        }
+        work->height += work->speed;
+        work->speed *= 1.45f;
+        work->angle += 8.0f;
+        if (work->height <= 270.0f) {
+            work->height = 270.0f;
+        }
+        if (work->angle > 40.0f) {
+            work->angle = 40.0f;
+        }
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y + work->height, depth->z - obj->trans.z - 1185.0f);
+        Hu3DModelRotSet(obj->model[1], 0.0f, 0.0f, work->angle);
+    }
+}
 
 void func_8010B5C4_cosmic_coaster(s32 value) {
     CosmicCoasterLapWork *work;
