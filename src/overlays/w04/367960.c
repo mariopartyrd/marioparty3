@@ -1434,7 +1434,20 @@ void func_80108934_w04(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w04/367960", func_801089B0_w04);
+extern s16 D_8011C048_w04[3][3];
+extern s32 D_8011C05C_w04[];
+extern void *D_8011BAEC_w04[];
+
+void func_801089B0_w04(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->blink, player->bidx) == 0x5C && !(player->rev & 0x80)) {
+        MBMoveNextMasuSet(-1, 6, 0);
+        player->rev &= ~1;
+    } else {
+        func_80116024_w04(D_8011C048_w04, D_8011C05C_w04, D_8011BAEC_w04);
+    }
+}
 
 void func_80108A58_w04(void) {
     if (MBPlayerGet(-1)->rev & 0x80) {
