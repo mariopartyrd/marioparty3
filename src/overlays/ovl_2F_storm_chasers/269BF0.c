@@ -78,9 +78,14 @@ void func_8010C060_storm_chasers();
 
 typedef struct StormChasersSlot58 {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ char unk_04[0x18];
+    /* 0x04 */ char unk_04[4];
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ char unk_10[0xC];
     /* 0x1C */ s32 unk1C;
-    /* 0x20 */ char unk_20[0x28];
+    /* 0x20 */ char unk_20[0x20];
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ omObjData *unk44;
     /* 0x48 */ f32 unk48;
     /* 0x4C */ s32 unk4C;
     /* 0x50 */ s32 unk50;
@@ -466,7 +471,91 @@ void func_80109170_storm_chasers(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010A070_storm_chasers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010A260_storm_chasers);
+typedef struct StormChasersMot {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ char unk44[0xC];
+    /* 0x50 */ u16 unk50;
+} StormChasersMot;
+
+#define SC_RAND6() ((u8)(rand8() % 6))
+
+extern s32 D_8010C958_storm_chasers;
+extern f32 D_8010C8E0_storm_chasers[];
+extern f32 D_8010C928_storm_chasers[];
+extern f32 D_8010C92C_storm_chasers[];
+
+void func_8010A260_storm_chasers(omObjData *obj) {
+    Vec v;
+    StormChasersSlot58 *slot;
+    StormChasersSlot58 *other;
+    StormChasersMot *mot;
+    s32 i;
+    s32 hit;
+
+    slot = &D_8010CD80_storm_chasers[obj->work[0]];
+    mot = obj->data;
+    if (slot->unk_00 < 20) {
+        slot->unk_00 = 20;
+    }
+    if (D_8010C958_storm_chasers == 0) {
+        mot->unk50 |= 0x400;
+    }
+    switch (slot->unk_00) {
+        case 20:
+            if (slot->unk40 > 0) {
+                slot->unk40--;
+                D_800CBB6E_main[GwPlayer[obj->work[0]].pad] = slot->unk54;
+                D_800D20A1_main[GwPlayer[obj->work[0]].pad] = slot->unk56;
+                return;
+            }
+            i = 0;
+            hit = 0;
+            for (; i < 4; i++) {
+                if (i == obj->work[0]) {
+                    continue;
+                }
+                other = &D_8010CD80_storm_chasers[i];
+                if (other->unk_00 == -1) {
+                    continue;
+                }
+                func_80106184_storm_chasers(other->unk44->trans.x, other->unk44->trans.z, obj->trans.x, obj->trans.z, &v);
+                if (((v.x < 0.0f) ? -v.x : v.x) < 150.0f) {
+                    hit = 1;
+                    break;
+                }
+            }
+            if (hit) {
+                if ((u8)(rand8() % 10)) {
+                    slot->unk54 = D_800CBB6E_main[GwPlayer[obj->work[0]].pad] = sindf(SC_WRAP(v.z + 60.0f)) * 35.0f;
+                    slot->unk56 = D_800D20A1_main[GwPlayer[obj->work[0]].pad] = -(s32)(cosdf(SC_WRAP(v.z + 60.0f)) * 35.0f);
+                } else {
+                    slot->unk54 = D_800CBB6E_main[GwPlayer[obj->work[0]].pad] = sindf(SC_WRAP(v.z + 180.0f)) * 35.0f;
+                    slot->unk56 = D_800D20A1_main[GwPlayer[obj->work[0]].pad] = -(s32)(cosdf(SC_WRAP(v.z + 180.0f)) * 35.0f);
+                }
+                slot->unk40 = 20;
+                return;
+            }
+            func_80106184_storm_chasers(D_8010C928_storm_chasers[slot->unk0C * 3], D_8010C92C_storm_chasers[slot->unk0C * 3], obj->trans.x, obj->trans.z, &v);
+            if (((v.x < 0.0f) ? -v.x : v.x) < 30.0f) {
+                slot->unk_00 = 21;
+                obj->trans.x = D_8010C928_storm_chasers[slot->unk0C * 3];
+                obj->trans.z = D_8010C92C_storm_chasers[slot->unk0C * 3];
+                return;
+            }
+            D_800CBB6E_main[GwPlayer[obj->work[0]].pad] = sindf(SC_WRAP(v.z + SC_RAND6())) * 35.0f;
+            D_800D20A1_main[GwPlayer[obj->work[0]].pad] = -(s32)(cosdf(SC_WRAP(v.z + SC_RAND6())) * 35.0f);
+            break;
+        case 21:
+            if (mot->unk40 <= 0.0f) {
+                slot->unk08 = 1;
+                mot->unk3C = D_8010C8E0_storm_chasers[slot->unk0C * 5];
+                slot->unk_00 = 22;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010AC7C_storm_chasers);
 
