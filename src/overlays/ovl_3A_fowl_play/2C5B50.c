@@ -13,7 +13,7 @@ typedef struct FowlPlayerWork {
     /* 0x36 */ s16 unk36;
 } FowlPlayerWork;
 
-void func_800E4A90_minigame(omObjData *);
+s16 func_800E4A90_minigame(omObjData *);
 f32 sindf(f32);
 f32 cosdf(f32);
 double fabs(double);
@@ -523,7 +523,222 @@ void func_80108020_fowl_play(omObjData *obj, u32 dataNum, u32 dataNum2, u16 play
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80108298_fowl_play);
+typedef struct FowlPlEnt {
+    /* 0x00 */ char pad00[0xC];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ char pad1A[2];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ u8 unk20;
+    /* 0x21 */ u8 unk21;
+    /* 0x22 */ char pad22[2];
+    /* 0x24 */ u8 unk24;
+    /* 0x25 */ u8 unk25;
+    /* 0x26 */ u8 unk26;
+    /* 0x27 */ u8 unk27;
+    /* 0x28 */ char pad28[4];
+    /* 0x2C */ s16 unk2C;
+    /* 0x2E */ s16 unk2E;
+    /* 0x30 */ s16 unk30;
+    /* 0x32 */ s16 unk32;
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ s16 unk36;
+    /* 0x38 */ s16 unk38;
+    /* 0x3A */ s16 unk3A;
+    /* 0x3C */ s16 unk3C;
+    /* 0x3E */ s16 unk3E;
+} FowlPlEnt;
+
+typedef struct FowlPlData {
+    /* 0x000 */ char pad000[0x40];
+    /* 0x040 */ f32 unk40;
+    /* 0x044 */ char pad044[4];
+    /* 0x048 */ f32 unk48;
+    /* 0x04C */ char pad04C[0xB];
+    /* 0x057 */ u8 unk57;
+    /* 0x058 */ char pad058;
+    /* 0x059 */ s8 unk59;
+    /* 0x05A */ char pad05A[0xFE];
+    /* 0x158 */ FowlPlEnt *unk158;
+} FowlPlData;
+
+extern Vec D_800D6AE4_main[];
+extern s16 D_800CDA7C_main[];
+u8 func_8010A738_fowl_play(omObjData *, u8);
+u16 func_80108B08_fowl_play(omObjData *obj);
+void func_800DDD94_minigame(omObjData *);
+void func_8001EED8_main(s16, s16, s32);
+
+void func_80108298_fowl_play(omObjData *obj) {
+    FowlSetupIdx idx = D_8010ED88_fowl_play;
+    Vec tmp;
+    FowlPlData *data;
+    FowlPlEnt *ent;
+    FowlPlData *odata;
+    FowlPlEnt *oent;
+    omObjData *other;
+    u16 *btn;
+    u16 *base;
+    u8 player;
+    s32 hit;
+    s32 i;
+    s16 flags;
+    f32 mag;
+    f32 ang;
+    f32 r;
+    f32 dist;
+
+    data = obj->data;
+    ent = data->unk158;
+    player = data->unk57;
+    hit = 0;
+    if (D_8010F29C_fowl_play != 2) {
+        D_800D20A1_main[player] = 0;
+        D_800CBB6E_main[player] = 0;
+        D_800D5558_main[player] = 0;
+        D_800CDA7C_main[player] = 0;
+    }
+    switch (D_8010F29C_fowl_play) {
+        case 0:
+            ent->unk3E = 0;
+            ent->unk3C = 0;
+            ent->unk34 = 0;
+            ent->unk32 = 0;
+            ent->unk30 = 0;
+            ent->unk2E = 0;
+            ent->unk2C = 0;
+            ent->unk36 = 450;
+            ent->unk26 = 0;
+            ent->unk27 = 0;
+            break;
+        case 1:
+            break;
+        case 2:
+            if (ent->unk25 == 0) {
+                ang = func_8010A9EC_fowl_play(D_800CBB6E_main[player], -D_800D20A1_main[player]) + D_800D6AE4_main[ent->unk21].x;
+                mag = sqrtf(D_800CBB6E_main[player] * D_800CBB6E_main[player] + D_800D20A1_main[player] * D_800D20A1_main[player]);
+                D_800CBB6E_main[player] = mag * sindf(ang);
+                D_800D20A1_main[player] = -mag * cosdf(ang);
+            } else {
+                D_800D20A1_main[player] = 0;
+                D_800CBB6E_main[player] = 0;
+                D_800D5558_main[player] = 0;
+                D_800CDA7C_main[player] = 0;
+                func_80108B08_fowl_play(obj);
+            }
+            break;
+        case 3:
+        case 4:
+        case 5:
+            break;
+        case 6:
+            if (ent->unk24 != 0) {
+                ang = func_8010A9EC_fowl_play(-obj->trans.x, -obj->trans.z);
+                D_800CBB6E_main[player] = sindf(ang) * 18.0;
+                D_800D20A1_main[player] = -cosdf(ang) * 18.0;
+                func_8001C92C_main(obj->model[0], 1.0f);
+            }
+            break;
+        case 7:
+            ent->unk3C = 0;
+            if (ent->unk24 == 1) {
+                GwPlayer[data->unk59].bonusCoin += 10;
+                func_800E5690_minigame(obj, 13);
+                func_80045F1C_main(ent->unk1C, -1, ent->unk21);
+                ent->unk24++;
+            } else if (ent->unk24 == 0) {
+                func_800E5690_minigame(obj, 14);
+                ent->unk24--;
+            }
+            break;
+        case 8:
+            if (data != NULL) {
+                HuMemFree(data->unk158);
+                obj->data = NULL;
+                obj->func = NULL;
+            }
+            return;
+        case 9:
+            return;
+    }
+    base = D_800D5558_main;
+    btn = base + player;
+    flags = func_800E4A90_minigame(obj);
+    ent->pos.x = obj->trans.x;
+    ent->pos.y = obj->trans.y;
+    ent->pos.z = obj->trans.z;
+    if (ent->unk3C != 0) {
+        *btn &= 0xBFFF;
+    } else {
+        HmfModelData[obj->model[0]].unk06 = 0xFF;
+    }
+    func_800DDD94_minigame(obj);
+    if (flags & 0x40) {
+        if (HmfModelData[obj->model[0]].unk40 >= 16.0 && HmfModelData[obj->model[0]].unk40 <= 20.0) {
+            hit = 1;
+        }
+    }
+    if (func_8010A738_fowl_play(obj, hit)) {
+        ent->unk3C = 1;
+        ent->unk24 = 1;
+        func_8004AC5C_main(0x4C0, 2);
+        func_8004AC5C_main(0x4C2, 3);
+        omVibrate(data->unk59, 10, 0, 10);
+        func_8001EED8_main(obj->model[0], obj->motion[39], 0);
+    }
+    for (i = 0; i < 2; i++) {
+        other = D_800EC598_minigame[i];
+        if (obj == other) {
+            continue;
+        }
+        odata = other->data;
+        oent = odata->unk158;
+        if (fabs(obj->trans.y - other->trans.y) > 30.0) {
+            continue;
+        }
+        dist = func_8010AA64_fowl_play(&obj->trans, &other->trans);
+        r = data->unk48 + odata->unk48;
+        if (r < dist) {
+            continue;
+        }
+        if (data->unk40 <= odata->unk40) {
+            ang = func_8010A9EC_fowl_play(other->trans.x - obj->trans.x, other->trans.z - obj->trans.z);
+            other->trans.x = r * sindf(ang) + obj->trans.x;
+            other->trans.z = r * cosdf(ang) + obj->trans.z;
+            if (other->trans.y < 30.0) {
+                tmp.x = oent->pos.x;
+                tmp.y = 0.0f;
+                tmp.z = oent->pos.z;
+                if (func_8010724C_fowl_play(&tmp, &other->trans, odata->unk48)) {
+                    other->trans.x = tmp.x;
+                    other->trans.z = tmp.z;
+                }
+            }
+        } else {
+            ang = func_8010A9EC_fowl_play(obj->trans.x - other->trans.x, obj->trans.z - other->trans.z);
+            obj->trans.x = r * sindf(ang) + other->trans.x;
+            obj->trans.z = r * cosdf(ang) + other->trans.z;
+            if (obj->trans.y < 30.0) {
+                tmp.x = ent->pos.x;
+                tmp.y = 0.0f;
+                tmp.z = ent->pos.z;
+                if (func_8010724C_fowl_play(&tmp, &obj->trans, data->unk48)) {
+                    obj->trans.x = tmp.x;
+                    obj->trans.z = tmp.z;
+                }
+            }
+        }
+    }
+    dist = sqrtf(obj->trans.x * obj->trans.x + obj->trans.z * obj->trans.z);
+    r = 1200.0 - data->unk48 - 10.0;
+    if (r < dist) {
+        ang = func_8010A9EC_fowl_play(obj->trans.x, obj->trans.z);
+        obj->trans.x = r * sindf(ang);
+        obj->trans.z = r * cosdf(ang);
+    }
+    func_801070FC_fowl_play(obj, data->unk48);
+    ent->unk18 = flags;
+}
 
 void func_80108A70_fowl_play(omObjData *obj, f32 x, f32 y, f32 z) {
     s32 i;
