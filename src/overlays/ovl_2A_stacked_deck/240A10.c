@@ -71,7 +71,8 @@ void func_8010C188_stacked_deck(omObjData *);
 typedef struct StackedDeckObjSlot84 {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 unk4;
-    /* 0x06 */ char unk06[0x12];
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ char unk08[0x10];
     /* 0x18 */ s32 unk18;
     /* 0x1C */ char unk1C[0x68];
 } StackedDeckObjSlot84; // sizeof 0x84
@@ -273,7 +274,46 @@ void func_80106738_stacked_deck(void) {
 void func_80106778_stacked_deck(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80106780_stacked_deck);
+typedef struct StackedDeckCpuWork {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ s16 target;
+    /* 0x16 */ s16 hasTarget;
+    /* 0x18 */ char unk18[0x6C];
+} StackedDeckCpuWork; // sizeof 0x84
+extern StackedDeckCpuWork D_8010F838_stacked_deck[];
+void func_801063F4_stacked_deck(f32, f32, f32, f32, f32 *, f32 *, f32);
+
+void func_80106780_stacked_deck(omObjData *obj) {
+    StackedDeckCpuWork *cpu = &D_8010F838_stacked_deck[obj->work[0]];
+    StackedDeckObjSlot84 *slots;
+    omObjData *card;
+    f32 stickX;
+    f32 stickY;
+
+    if (cpu->hasTarget == 0) {
+        cpu->target = (u8)(rand8() % 12);
+        slots = D_8010FA48_stacked_deck;
+        while (TRUE) {
+            if (slots[cpu->target].unk6 == 1) {
+                cpu->hasTarget = 1;
+                return;
+            }
+            if (++cpu->target >= 12) {
+                cpu->target = 0;
+            }
+        }
+    }
+    card = D_8010FA48_stacked_deck[cpu->target].obj;
+    func_801063F4_stacked_deck(card->trans.x, card->trans.z, obj->trans.x, obj->trans.z, &stickX, &stickY, 60.0f);
+    D_800CBB6E_main[obj->work[3]] = stickX;
+    D_800D20A1_main[obj->work[3]] = -stickY;
+    if (card->trans.x - 45.0f <= obj->trans.x && obj->trans.x <= card->trans.x + 45.0f) {
+        if (card->trans.z - 67.5f <= obj->trans.z && obj->trans.z <= card->trans.z + 67.5f) {
+            D_800D5558_main[obj->work[3]] |= 0x8000;
+            D_800D5558_main[obj->work[3]] |= 0x2000;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801069A0_stacked_deck);
 
