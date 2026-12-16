@@ -418,7 +418,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FA3
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FBB0_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FC90_messy_memory);
+void func_8010FC90_messy_memory(void) {
+    u32 i;
+
+    for (i = 0; i < 2; i++) {
+        CZoomM[i] = 495.05002f;
+        CRotM[i].x = 335.14f;
+        CRotM[i].y = 0.0f;
+        CRotM[i].z = 0.0f;
+        CenterM[i].x = 0.0f;
+        CenterM[i].y = 204.0f;
+        CenterM[i].z = -47.0f;
+    }
+}
 
 void func_8010FD3C_messy_memory(void) {
     osViBlack(0U);
