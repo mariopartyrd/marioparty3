@@ -166,7 +166,53 @@ void func_80106554_ice_rink_risk(omObjData *obj) {
     omSetStatBit(obj, 0xA0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106710_ice_rink_risk);
+typedef struct IceRinkSkaterSetup {
+    /* 0x00 */ char unk00[0x59];
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char unk5A[0x92];
+    /* 0xEC */ void *hitFunc;
+} IceRinkSkaterSetup;
+void func_800E1BA8_minigame(omObjData *, u32, s32, u16, s32, s32);
+void func_800E5A00_minigame(omObjData *, u16, s32, s32, u16);
+void func_800E5978_minigame(omObjData *obj, u16 index, s32 dataNum, s16 attr, u16 arg4);
+void func_800E3568_minigame(void *, s32, void *);
+void func_800E149C_minigame(omObjData *, s32, s32);
+s32 func_80106A60_ice_rink_risk(omObjData *obj, omObjData *other);
+s32 func_80106E20_ice_rink_risk(omObjData *obj);
+s32 func_80106FC0_ice_rink_risk(omObjData *obj);
+
+void func_80106710_ice_rink_risk(omObjData *obj, s32 arg1, s32 arg2, s32 arg3) {
+    IceRinkSkaterSetup *work;
+    s32 chr;
+
+    func_800E1BA8_minigame(obj, arg1, arg2, arg3, 0xA99, 0xA99);
+    work = obj->data;
+    chr = GwPlayer[work->player].chr;
+    obj->model[3] = func_8000B108_main(3, 0x88D);
+    obj->model[4] = func_8000B108_main(4, 0x88D);
+    obj->model[5] = func_8000B108_main(6, 0x88D);
+    obj->model[7] = func_8000B108_main(8, 0x88D);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 19);
+    func_800E5A00_minigame(obj, 9, func_80017BB8_main(chr, 7), 1, 39);
+    func_800E5A00_minigame(obj, 17, func_80017BB8_main(chr, 14), 1, 15);
+    func_800E5A00_minigame(obj, 10, func_80017BB8_main(chr, 17), 1, 39);
+    func_800E5A00_minigame(obj, 21, func_80017BB8_main(chr, 31), 0, 0);
+    func_800E5A00_minigame(obj, 3, func_80017BB8_main(chr, 29), 1, 0);
+    func_800E5A00_minigame(obj, 4, func_80017BB8_main(chr, 30), 1, 0);
+    func_800E5A00_minigame(obj, 30, func_80017BB8_main(chr, 32), 2, 0);
+    func_800E5A00_minigame(obj, 31, func_80017BB8_main(chr, 33), 2, 0);
+    func_800E5A00_minigame(obj, 32, func_80017BB8_main(chr, 34), 0, 0);
+    func_800E5A00_minigame(obj, 38, func_80017BB8_main(chr, 26), 1, 0);
+    func_800E5978_minigame(obj, 13, func_80017BB8_main(chr, 47), 1, 120);
+    func_800E5978_minigame(obj, 14, func_80017BB8_main(chr, 54), 1, 120);
+    work->hitFunc = func_80106A60_ice_rink_risk;
+    func_800E149C_minigame(obj, 0, 2);
+    func_800E3568_minigame(work, 0, func_80106FC0_ice_rink_risk);
+    func_800E3568_minigame(work, 1, func_80106E20_ice_rink_risk);
+}
 
 typedef struct IceRinkSkaterWork {
     /* 0x00 */ char unk00[0x38];
