@@ -130,6 +130,11 @@ typedef struct BowserTossSprRef {
     /* 0x02 */ s16 gauge[3];
     /* 0x08 */ char unk08[2];
     /* 0x0A */ s16 sprite;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ s16 unk14;
 } BowserTossSprRef;
 void func_8010EC10_bowser_toss(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
 extern BowserTossSpark *D_8010FB94_bowser_toss;
@@ -705,7 +710,77 @@ void func_8010AD98_bowser_toss(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010AF38_bowser_toss);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010B41C_bowser_toss);
+void func_8010B7AC_bowser_toss(omObjData *);
+
+void func_8010B41C_bowser_toss(void) {
+    HuSprite_Unk84_Struct *spr;
+    BowserTossUnk *entry;
+    s32 i;
+    s32 j;
+
+    D_8010FB98_bowser_toss->unk0C = func_8010AD54_bowser_toss(0x31);
+    D_8010FB98_bowser_toss->unk0E = func_8010AD54_bowser_toss(0x55000B);
+    D_8010FB98_bowser_toss->unk10 = func_8010AD54_bowser_toss(0x55000C);
+    spr = func_80055194_main(D_8010FB98_bowser_toss->unk10);
+    for (i = 0; i < spr->unk10; i++) {
+        spr->unk00[i].unk08 = 8;
+        spr->unk00[i].unk0A = 8;
+    }
+    D_8010FB98_bowser_toss->unk12 = func_8010AD54_bowser_toss(0x32);
+    D_8010FB98_bowser_toss->unk14 = func_8010AD54_bowser_toss(0x55000D);
+    spr = func_80055194_main(D_8010FB98_bowser_toss->unk14);
+    for (i = 0; i < spr->unk10; i++) {
+        spr->unk00[i].unk08 = 8;
+        spr->unk00[i].unk0A = 8;
+    }
+    D_8010FBA0_bowser_toss = HuMemAllocTag(sizeof(BowserTossUnk) * 3, 0x7918);
+    for (i = 0, entry = D_8010FBA0_bowser_toss; i < 3; i++, entry++) {
+        entry->unk_02 = 0;
+        if (i != 2) {
+            entry->unk_04 = 0;
+            entry->unk_08 = entry->unk_0C = 0;
+        } else {
+            entry->unk_04 = 16;
+            entry->unk_08 = entry->unk_0C = D_8010FB80_bowser_toss;
+        }
+        entry->unk_00 = HuSprGrpCreate(8, 0);
+        for (j = 0; j < 8; j++) {
+            switch (j) {
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 7:
+                    if (i != 2) {
+                        func_80055024_main(entry->unk_00, j, D_8010FB98_bowser_toss->unk0C, 0);
+                    } else {
+                        func_80055024_main(entry->unk_00, j, D_8010FB98_bowser_toss->unk12, 0);
+                    }
+                    HuSprScaleSet(entry->unk_00, j, 1.2f, 1.2f);
+                    break;
+                case 4:
+                case 5:
+                    if (i != 2) {
+                        func_80055024_main(entry->unk_00, j, D_8010FB98_bowser_toss->unk10, 0);
+                    } else {
+                        func_80055024_main(entry->unk_00, j, D_8010FB98_bowser_toss->unk14, 0);
+                    }
+                    if (i != 2 && j == 5) {
+                        HuSprScaleSet(entry->unk_00, j, 0.88f, 0.88f);
+                    }
+                    break;
+                default:
+                    func_80055024_main(entry->unk_00, j, D_8010FB98_bowser_toss->unk0E, 0);
+                    HuSprScaleSet(entry->unk_00, j, 0.75f, 0.75f);
+                    break;
+            }
+            func_800550F4_main(entry->unk_00, j, 0);
+            func_80054FF8_main(entry->unk_00, j, 0);
+            HuSprAttrSet(entry->unk_00, j, 0x903C);
+        }
+    }
+    omAddObj(63, 0, 0, -1, func_8010B7AC_bowser_toss);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010B7AC_bowser_toss);
 
