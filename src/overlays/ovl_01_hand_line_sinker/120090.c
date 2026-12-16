@@ -79,7 +79,31 @@ void func_8010BA64_hand_line_sinker(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/120090", func_8010BA80_hand_line_sinker);
+typedef struct HlsBufSet {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ u8 unk02;
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05[3];
+    /* 0x08 */ void *buf200[8];
+    /* 0x28 */ void *buf400[8];
+} HlsBufSet;
+
+HlsBufSet *func_8010BA80_hand_line_sinker(s32 arg0, s32 arg1, s32 arg2) {
+    HlsBufSet *set;
+    s16 i;
+
+    set = HuMemAlloc(sizeof(HlsBufSet));
+    set->model = func_8001A894_main(0x1080, NULL, 4);
+    for (i = 0; i < D_800D1FF0_main; i++) {
+        set->buf200[i] = HuMemAlloc(0x200);
+        set->buf400[i] = HuMemAlloc(0x400);
+    }
+    set->unk02 = arg0;
+    set->unk03 = arg1;
+    set->unk04 = arg2;
+    return set;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/120090", func_8010BB58_hand_line_sinker);
 
