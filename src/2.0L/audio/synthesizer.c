@@ -10,7 +10,10 @@ INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_80078288_main);
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_800782A0_main);
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_800782F4_main);
+void func_800782F4_main(s32 arg0, ALLink *arg1) {
+    alUnlink(arg1);
+    alLink(arg1, arg0 + 0x14);
+}
 
 INCLUDE_ASM("asm/nonmatchings/2.0L/audio/synthesizer", func_80078334_main);
 

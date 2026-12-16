@@ -1,6 +1,44 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_801059A0_mchar);
+extern u16 D_80106E80_mchar;
+void func_80106E54_mchar(void);
+
+extern Vec D_80107A50_mchar;
+
+void func_80105B38_mchar(omObjData *);
+void func_80106898_mchar(omObjData *);
+void func_80106D7C_mchar(void);
+void func_80106DF8_mchar(omObjData *);
+void func_80045C2C_main(void);
+extern u16 omdispinfo;
+extern s16 D_800A1786_main;
+
+void func_801059A0_mchar(void) {
+    Hu3DCamInit(1);
+    Hu3DAnimInit(1);
+    func_800142A0_main(0x19);
+    omInitObjMan(0x33, 0);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    if (omdispinfo != 0) {
+        omdispinfo = 0;
+        func_8004DEC8_main(D_800A1786_main);
+        D_800A1786_main = -1;
+    }
+    omAddObj(0x2710, 0, 0, -1, func_80106DF8_mchar);
+    HmfLightMaxSet(3);
+    HmfLightColorSet(0, 0x78, 0x78, 0x78);
+    HmfLightColorSet(1, 0x40, 0x40, 0x60);
+    HmfLightDirSet(1, -100.0f, 100.0f, 100.0f);
+    HmfLightColorSet(2, 0, 0, 0);
+    HmfLightColorSet(3, 0, 0, 0);
+    func_80106D7C_mchar();
+    omAddObj(0x7D0, 10, 10, -1, func_80105B38_mchar);
+    omAddObj(0x7D0, 0, 0, -1, func_80106898_mchar);
+    WipeCreateIn(0, 0x10);
+    D_800CD280_main = 1;
+    func_8001F38C_main(0xC0, 0xE0, 0xFF);
+    func_80045C2C_main();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80105B38_mchar);
 
@@ -324,7 +362,124 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801078C8_mchar);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801078D4_mchar);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80105C4C_mchar);
+extern u8 D_80106E82_mchar;
+extern s16 D_80106E84_mchar[];
+extern char *D_80106E94_mchar[];
+extern s16 D_80107114_mchar;
+extern s16 D_80107116_mchar;
+extern s16 D_80107118_mchar;
+extern s16 D_8010711A_mchar;
+extern u8 D_8010711C_mchar;
+extern u8 D_8010711D_mchar;
+extern s32 D_80107A60_mchar[][2];
+extern s16 D_80107AA2_mchar[][4];
+extern char D_80107950_mchar[];
+extern s32 fontcolor;
+void func_8010654C_mchar(s16);
+void func_80106764_mchar(s16);
+f32 func_8002FC7C_main(D_800CCF58_main_Struct *, u8, f32, f32, f32);
+void func_80045ED0_main(s32);
+
+void func_80105C4C_mchar(void) {
+    HmfModel *m;
+    HmfModel *dst;
+
+    if (D_8010711D_mchar != 0) {
+        D_8010711D_mchar--;
+        if (D_8010711D_mchar == 0) {
+            func_8010654C_mchar(D_8010711A_mchar);
+            func_8001C258_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], 4, 0);
+            func_8001C814_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], 2, 2);
+        }
+    }
+    if ((u16)D_800D0590_main[0] & 0x8000) {
+        D_80107116_mchar++;
+        if (D_80107116_mchar >= 160) {
+            D_80107116_mchar = 0;
+        }
+        func_80106764_mchar(D_80107116_mchar);
+        func_80045ED0_main((D_80106E84_mchar[D_80107114_mchar] << 16) | D_80107116_mchar);
+    }
+    if ((u16)D_800D0590_main[0] & 0x4000) {
+        D_80107116_mchar--;
+        if (D_80107116_mchar < 0) {
+            D_80107116_mchar = 159;
+        }
+        func_80106764_mchar(D_80107116_mchar);
+        func_80045ED0_main((D_80106E84_mchar[D_80107114_mchar] << 16) | D_80107116_mchar);
+    }
+    if (D_800D5558_main[0] & 0x1000) {
+        D_8010711C_mchar++;
+    }
+    if (D_800D5558_main[0] & 4) {
+        func_8001C258_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], 4, 4);
+        m = &HmfModelData[D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar]];
+        D_80107118_mchar++;
+        if (D_80107118_mchar >= 2) {
+            D_80107118_mchar = 0;
+        }
+        func_8001C258_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], 4, 0);
+        dst = &HmfModelData[D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar]];
+        dst->unk02 = m->unk02;
+        dst->unk40 = m->unk40;
+        dst->unk03 = m->unk03;
+        dst->unk4C = m->unk4C;
+        dst->unk05 = m->unk05;
+        dst->unk04 = m->unk04;
+    }
+    if (D_800D5558_main[0] & 2) {
+        func_8001C258_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], 4, 4);
+        D_80107114_mchar++;
+        if (D_80107114_mchar >= 8) {
+            D_80107114_mchar = 0;
+        }
+        func_8001C258_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], 4, 0);
+        func_8001F304_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], D_80107AA2_mchar[D_80107114_mchar][0]);
+        func_8001C814_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], 2, 2);
+        func_80045ED0_main((D_80106E84_mchar[D_80107114_mchar] << 16) | D_80107116_mchar);
+    }
+    if (D_800D5558_main[0] & 1) {
+        func_8001C258_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], 4, 4);
+        D_80107114_mchar--;
+        if (D_80107114_mchar < 0) {
+            D_80107114_mchar = 7;
+        }
+        func_8001C258_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], 4, 0);
+        func_8001F304_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], D_80107AA2_mchar[D_80107114_mchar][0]);
+        func_8001C814_main(D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar], 2, 2);
+        func_80045ED0_main((D_80106E84_mchar[D_80107114_mchar] << 16) | D_80107116_mchar);
+    }
+    if ((u16)D_800D0590_main[1] & 0xC000) {
+        m = &HmfModelData[D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar]];
+        if ((u16)D_800D0590_main[1] & 0x4000) {
+            m->unk03 |= 4;
+        }
+        m->unk03 &= ~1;
+        m->unk40 = func_8002FC7C_main(&D_800CCF58_main[m->unk02], m->unk03, m->unk40, m->unk48, 2.0f * m->unk44);
+        m->unk4C = func_8002FC7C_main(&D_800CCF58_main[m->unk04], m->unk05, m->unk4C, m->unk54, 2.0f * m->unk50);
+        m->unk03 = (m->unk03 & ~4) | 1;
+    }
+    if (((u16)D_800CDA7C_main[0] & 0x30) == 0x30) {
+        D_80106E80_mchar = 1;
+    }
+    if (D_800D5558_main[1] & 0x1000) {
+        D_80106E82_mchar = !D_80106E82_mchar;
+    }
+    if (D_80106E82_mchar != 0) {
+        m = &HmfModelData[D_80107A60_mchar[D_80107114_mchar][D_80107118_mchar]];
+        fontcolor = 9;
+        sprintf(D_80107950_mchar, "MOTIONNO.%3d <%s>", D_80107116_mchar, D_80106E94_mchar[D_80107116_mchar]);
+        print8(24, 182, D_80107950_mchar);
+        sprintf(D_80107950_mchar, "CENTER:%3.3f,%3.3f,%3.3f", Center.x, Center.y, Center.z);
+        print8(24, 190, D_80107950_mchar);
+        sprintf(D_80107950_mchar, "ROTATE:%3.3f,%3.3f,%3.3f", CRot.x, CRot.y, CRot.z);
+        print8(24, 198, D_80107950_mchar);
+        sprintf(D_80107950_mchar, "ZOOM:  %3.3f", CZoom);
+        print8(24, 206, D_80107950_mchar);
+        sprintf(D_80107950_mchar, "M_TIME:%d", (u16)(u32)m->unk40);
+        print8(24, 214, D_80107950_mchar);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_8010654C_mchar);
 
@@ -332,8 +487,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80106764_mchar);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80106898_mchar);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80106D7C_mchar);
+void func_80106D7C_mchar(void) {
+    D_80107A50_mchar.x = D_80107A50_mchar.y = D_80107A50_mchar.z = 0.0f;
+    CRot.x = CRot.y = CRot.z = 0.0f;
+    CZoom = 400.0f;
+    Center.x = Center.z = 0.0f;
+    Center.y = 64.0f;
+    gCameraList->fov[0] = 45.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80106DF8_mchar);
+void func_80106DF8_mchar(omObjData *obj) {
+    if (D_80106E80_mchar != 0 || D_800D530C_main != 0) {
+        WipeCreateOut(0, 8);
+        obj->func = (void *)func_80106E54_mchar;
+        HuAudSeqFadeOut(60);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar/3D3C80", func_80106E54_mchar);
+void func_80106E54_mchar(void) {
+    if (WipeStatGet() == 0) {
+        omOvlReturnEx(1);
+    }
+}

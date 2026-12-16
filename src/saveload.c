@@ -1,5 +1,7 @@
 #include "common.h"
 
+extern u8 D_800A1E81_main;
+
 INCLUDE_ASM("asm/nonmatchings/saveload", func_8004FCF0_main);
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_8004FDC0_main);
@@ -44,6 +46,8 @@ INCLUDE_ASM("asm/nonmatchings/saveload", func_80050D84_main);
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_80050DDC_main);
 
-INCLUDE_ASM("asm/nonmatchings/saveload", SLCurBoxNoSet);
+void SLCurBoxNoSet(u32 arg0) {
+    D_800A1E81_main = arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/saveload", func_80050E84_main);

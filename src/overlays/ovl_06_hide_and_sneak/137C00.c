@@ -1,45 +1,552 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801059A0_hide_and_sneak);
+void func_8010C0AC_hide_and_sneak(void);
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_8010C754_hide_and_sneak;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801059BC_hide_and_sneak);
+extern s8 D_8010C782_hide_and_sneak;
+extern s8 D_8010E170_hide_and_sneak;
+extern s8 D_8010E174_hide_and_sneak;
+extern s16 D_8010E17A_hide_and_sneak;
+extern s8 D_8010E180_hide_and_sneak;
+extern s8 D_8010E1AC_hide_and_sneak;
+extern s8 D_8010E1AD_hide_and_sneak;
+extern s8 D_8010E1B2_hide_and_sneak;
+extern s8 D_8010E1B3_hide_and_sneak;
+void func_801078E4_hide_and_sneak(void);
+void func_8010A48C_hide_and_sneak(void);
+void func_8010BBBC_hide_and_sneak(void);
+void func_8010BD40_hide_and_sneak(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80105A3C_hide_and_sneak);
+extern s16 D_8010CE58_hide_and_sneak;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80105A74_hide_and_sneak);
+void func_8010C220_hide_and_sneak(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80105B3C_hide_and_sneak);
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80105BB4_hide_and_sneak);
+void func_8010BCB0_hide_and_sneak(omObjData *obj);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80105C98_hide_and_sneak);
+typedef struct CoconutConkWork {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ s16 unk_16;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ s32 unk_38;
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ s16 unk_40;
+    /* 0x42 */ s16 unk_42;
+    /* 0x44 */ Vec unk_44;
+    /* 0x50 */ Vec unk_50;
+    /* 0x5C */ Vec unk_5C;
+    /* 0x68 */ f32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ f32 unk_74;
+    /* 0x78 */ Vec unk_78;
+} CoconutConkWork; // sizeof 0x84
+extern CoconutConkWork D_8010C7A0_hide_and_sneak[50];
+
+void func_80106738_hide_and_sneak(omObjData *);
+
+void func_8010AFA0_hide_and_sneak(omObjData *);
+extern omObjData *D_8010CE54_hide_and_sneak;
+
+typedef struct HideAndSneakSlot {
+    /* 0x00 */ u8 active;
+    /* 0x01 */ s8 unk01;
+    /* 0x02 */ s8 unk02;
+    /* 0x03 */ s8 unk03;
+} HideAndSneakSlot;
+extern HideAndSneakSlot D_8010E188_hide_and_sneak[];
+
+typedef struct HideSneakEntry84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[0x7E];
+} HideSneakEntry84; // sizeof 0x84
+extern HideSneakEntry84 D_8010CA34_hide_and_sneak[];
+extern s8 D_8010E182_hide_and_sneak[];
+
+void func_801059A0_hide_and_sneak(void) {
+    func_8010C220_hide_and_sneak();
+}
+
+f32 func_801059BC_hide_and_sneak(f32 angle, f32 delta) {
+    angle += delta;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    return angle;
+}
+
+s32 func_80105A3C_hide_and_sneak(s32 arg0) {
+    return ((u32)((rand8() & 0xFF) * arg0) >> 8) & 0xFF;
+}
+
+void func_80105A74_hide_and_sneak(void) {
+    CoconutConkWork *work;
+    u32 i;
+
+    for (i = 0, work = D_8010C7A0_hide_and_sneak; i < 50; i++, work++) {
+        work->obj = NULL;
+        work->unk_04 = 0;
+        work->unk_06 = 0;
+        work->unk_08 = 0;
+        work->unk_0A = 0;
+        work->unk_0C = 0;
+        work->unk_0E = 0;
+        work->unk_10 = 0;
+        work->unk_12 = 0;
+        work->unk_14 = 0;
+        work->unk_16 = 0;
+        work->unk_18 = 0;
+        work->unk_1C = 0;
+        work->unk_20 = 0;
+        work->unk_24 = 0;
+        work->unk_28 = 0;
+        work->unk_2C = 0;
+        work->unk_30 = 0;
+        work->unk_34 = 0;
+        work->unk_38 = 0;
+        work->unk_3C = 0;
+        work->unk_40 = -1;
+        work->unk_42 = -1;
+        work->unk_44.x = work->unk_44.y = work->unk_44.z = 0.0f;
+        work->unk_50.x = work->unk_50.y = work->unk_50.z = 0.0f;
+        work->unk_5C.x = work->unk_5C.y = work->unk_5C.z = 0.0f;
+        work->unk_68 = 0.0f;
+        work->unk_6C = 0.0f;
+        work->unk_70 = 0.0f;
+        work->unk_74 = 0.0f;
+        work->unk_78.x = work->unk_78.y = work->unk_78.z = 0.0f;
+    }
+}
+
+void func_80105B3C_hide_and_sneak(s32 arg0) {
+    D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
+    D_800D5558_main[GwPlayer[arg0].pad] = 0;
+    D_800CBB6E_main[GwPlayer[arg0].pad] = 0;
+    D_800D20A1_main[GwPlayer[arg0].pad] = 0;
+}
+
+Gfx **func_80105BB4_hide_and_sneak(Gfx **gfxp) {
+    Gfx *gfx;
+    s32 mode = 0x200404;
+
+    gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, mode);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    *gfxp = gfx;
+    return gfxp;
+}
+
+Gfx **func_80105C98_hide_and_sneak(Gfx **gfxp) {
+    Gfx *gfx;
+    s32 mode = 0x200404;
+
+    gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, mode);
+    gDPSetCombine(gfx++, 0x119623, 0xFF2FFFFF);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetRenderMode(gfx++, 0x504240, 0);
+    *gfxp = gfx;
+    return gfxp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80105D64_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80105D94_hide_and_sneak);
+void func_80105D94_hide_and_sneak(f32 x0, f32 z0, f32 x1, f32 z1) {
+    f32 dx;
+    f32 dz;
+    f32 zoom;
+    f32 rot;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80105EC4_hide_and_sneak);
+    dx = (x0 - x1) * 5.0f;
+    dz = (z0 - z1) * 5.0f;
+    if (dx < 0.0f) {
+        dx = 0.0f - dx;
+    }
+    if (dz < 0.0f) {
+        dz = 0.0f - dz;
+    }
+    zoom = sqrtf(dx * dx + dz * dz);
+    rot = func_801059BC_hide_and_sneak(atan2df(dx, dz), 0.0f);
+    osSyncPrintf("Zoom = %f\n", zoom);
+    osSyncPrintf("Rot  = %f\n", 360.0f - rot);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801064F4_hide_and_sneak);
+extern u16 D_800D5558_main[];
+void func_80105EC4_hide_and_sneak(s32 arg0) {
+    s16 conNo = arg0;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80106548_hide_and_sneak);
+    if ((u16)arg0 >= 4) {
+        osSyncPrintf("\n ConNo False! \n");
+        return;
+    }
+    if (D_800CDA7C_main[conNo] & 0x400) {
+        for (i = 0; i < 2; i++) {
+            CRotM[i].x = func_801059BC_hide_and_sneak(CRotM[i].x, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[GwPlayer[0].pad] & 0x800) {
+        for (i = 0; i < 2; i++) {
+            CRotM[i].x = func_801059BC_hide_and_sneak(CRotM[i].x, -1.0f);
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 0x200) {
+        for (i = 0; i < 2; i++) {
+            CRotM[i].y = func_801059BC_hide_and_sneak(CRotM[i].y, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 0x100) {
+        for (i = 0; i < 2; i++) {
+            CRotM[i].y = func_801059BC_hide_and_sneak(CRotM[i].y, -1.0f);
+        }
+    }
+    if ((u16)D_800CDA7C_main[conNo] & 0x8000) {
+        for (i = 0; i < 2; i++) {
+            CZoomM[i] += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 0x4000) {
+        for (i = 0; i < 2; i++) {
+            CZoomM[i] -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 2) {
+        for (i = 0; i < 2; i++) {
+            CenterM[i].x -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 1) {
+        for (i = 0; i < 2; i++) {
+            CenterM[i].x += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 8) {
+        for (i = 0; i < 2; i++) {
+            CenterM[i].y += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[conNo] & 4) {
+        for (i = 0; i < 2; i++) {
+            CenterM[i].y -= 10.0f;
+        }
+    }
+    if (D_800D5558_main[conNo] & 0x2000) {
+        osSyncPrintf("\n");
+        for (i = 0; i < 2; i++) {
+            osSyncPrintf("CameraNo / %d   Zoom / %f\n", i, CZoomM[i]);
+            osSyncPrintf("Rot:   X / %f   Y / %f   Z / %f\n", CRotM[i].x, CRotM[i].y, CRotM[i].z);
+            osSyncPrintf("Center:   X / %f   Y / %f   Z / %f\n", CenterM[i].x, CenterM[i].y, CenterM[i].z);
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801065B0_hide_and_sneak);
+s32 func_801064F4_hide_and_sneak(s32 arg0) {
+    return (s32)(rand8() & 0xFF) % arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010661C_hide_and_sneak);
+void func_80106548_hide_and_sneak(omObjData *obj, u16 motion, s16 attr) {
+    func_8001C5B4_main(obj->model[0], obj->motion[motion]);
+    func_8001C814_main(obj->model[0], attr, attr);
+}
+
+void func_801065B0_hide_and_sneak(omObjData *obj, u16 motion, s16 start, s16 end, s16 attr) {
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[motion]].unk02, start, end, attr);
+}
+
+s8 func_8010661C_hide_and_sneak(omObjData *obj, f32 target) {
+    f32 cur;
+    f32 diff;
+
+    cur = obj->rot.y;
+    diff = target - cur;
+    if (diff < 0.0f) {
+        diff = 0.0f - diff;
+    }
+    if (diff < 10.0f) {
+        obj->rot.y = target;
+        return 0;
+    }
+    if (cur < target) {
+        if (diff > 180.0f) {
+            obj->rot.y = func_801059BC_hide_and_sneak(obj->rot.y, -10.0f);
+        } else {
+            obj->rot.y = func_801059BC_hide_and_sneak(obj->rot.y, 10.0f);
+        }
+        return 1;
+    }
+    if (target < cur) {
+        if (diff > 180.0f) {
+            obj->rot.y = func_801059BC_hide_and_sneak(obj->rot.y, 10.0f);
+        } else {
+            obj->rot.y = func_801059BC_hide_and_sneak(obj->rot.y, -10.0f);
+        }
+        return 1;
+    }
+    return 0;
+}
 
 void func_80106730_hide_and_sneak(void) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80106738_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80106960_hide_and_sneak);
+void func_80106960_hide_and_sneak(void) {
+    D_8010C7A0_hide_and_sneak[0].obj = omAddObj(500, 4, 2, -1, func_80106738_hide_and_sneak);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010699C_hide_and_sneak);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80106ABC_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80106D10_hide_and_sneak);
+#ifndef ABS
+#define ABS(x) ((x) > 0 ? (x) : -(x))
+#endif
+typedef struct HnsPlayerState {
+    /* 0x00 */ s16 unk0;
+    /* 0x02 */ s16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ s16 unkC;
+} HnsPlayerState;
+extern HnsPlayerState D_8010C824_hide_and_sneak;
+extern s16 D_8010C370_hide_and_sneak[][4];
+extern s8 D_8010C780_hide_and_sneak;
+extern s8 D_8010E169_hide_and_sneak;
+extern u8 D_8010E175_hide_and_sneak[];
+extern s8 D_8010E17C_hide_and_sneak;
+extern CoconutConkWork D_8010CC44_hide_and_sneak[];
+void func_8010699C_hide_and_sneak(omObjData *, s32);
+s8 func_80106ABC_hide_and_sneak(omObjData *);
+
+void func_80106D10_hide_and_sneak(omObjData *obj) {
+    HnsPlayerState *st = &D_8010C824_hide_and_sneak;
+    u16 pad = obj->work[3];
+    s16 pos;
+    s16 i;
+
+    if (D_8010E180_hide_and_sneak != 2) {
+        if (D_8010E180_hide_and_sneak >= 3) {
+            if (D_8010E180_hide_and_sneak >= 5) {
+                if (D_8010E1AD_hide_and_sneak == 3) {
+                    func_8010699C_hide_and_sneak(obj, 6);
+                } else {
+                    func_8010699C_hide_and_sneak(obj, 7);
+                }
+            } else {
+                func_8010699C_hide_and_sneak(obj, 0);
+            }
+        }
+    } else {
+        switch (D_8010C780_hide_and_sneak) {
+            case 0:
+                st->unkA = 0;
+                D_8010E169_hide_and_sneak = 0;
+                D_8010E17C_hide_and_sneak = -1;
+                func_8010699C_hide_and_sneak(obj, 3);
+                break;
+            case 2:
+                if (func_8010661C_hide_and_sneak(obj, 0.0f)) {
+                    func_8010699C_hide_and_sneak(obj, 1);
+                } else {
+                    func_8010699C_hide_and_sneak(obj, 0);
+                }
+                break;
+            case 3:
+                if (D_8010E1AD_hide_and_sneak == 3) {
+                    D_8010C780_hide_and_sneak = 6;
+                    D_8010E174_hide_and_sneak = 2;
+                    D_8010E17A_hide_and_sneak = 0;
+                    break;
+                }
+                st->unkC = func_80106ABC_hide_and_sneak(obj);
+                if (st->unk8 <= 0 && D_800CBB6E_main[(s16)pad] < -10 && -((D_8010C782_hide_and_sneak - 1) * 65) < obj->trans.x) {
+                    st->unk8 = 1;
+                    obj->rot.y = 270.0f;
+                    func_8010699C_hide_and_sneak(obj, 1);
+                }
+                if (st->unk8 >= 0 && D_800CBB6E_main[(s16)pad] > 10 && obj->trans.x < (D_8010C782_hide_and_sneak - 1) * 65) {
+                    st->unk8 = -1;
+                    obj->rot.y = 90.0f;
+                    func_8010699C_hide_and_sneak(obj, 1);
+                }
+                pos = obj->trans.x;
+                if (st->unk8 == 0) {
+                    if ((D_8010C782_hide_and_sneak == 4 && ABS(pos) == 195) ||
+                        (D_8010C782_hide_and_sneak == 3 && ABS(pos) == 130) ||
+                        (D_8010C782_hide_and_sneak == 2 && ABS(pos) == 65) ||
+                        ABS(D_800CBB6E_main[(s16)pad]) < 11) {
+                        if (func_8010661C_hide_and_sneak(obj, 0.0f)) {
+                            func_8010699C_hide_and_sneak(obj, 1);
+                        } else {
+                            func_8010699C_hide_and_sneak(obj, 0);
+                        }
+                    }
+                }
+                for (i = 0; i < 4; i++) {
+                    if (pos == D_8010C370_hide_and_sneak[D_8010C782_hide_and_sneak][i]) {
+                        if ((D_800D5558_main[(s16)pad] & 0x8000) || st->unkC != 0) {
+                            D_8010E17C_hide_and_sneak = D_8010E175_hide_and_sneak[i];
+                            D_8010E170_hide_and_sneak = 1;
+                            st->unk8 = 0;
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 4:
+                if (D_8010E1B2_hide_and_sneak != 0) {
+                    D_8010C780_hide_and_sneak = 5;
+                    break;
+                }
+                st->unk8 = 0;
+                if (D_8010E17C_hide_and_sneak != -1) {
+                    if (st->unkA < 15) {
+                        if (obj->rot.y == 0.0f) {
+                            st->unkA = 15;
+                            break;
+                        }
+                        func_8010661C_hide_and_sneak(obj, 0.0f);
+                        func_8010699C_hide_and_sneak(obj, 1);
+                    } else if (st->unkA == 15) {
+                        func_80106548_hide_and_sneak(obj, 2, 0);
+                        st->unk6 = 2;
+                        func_8001C92C_main(obj->model[0], 0.5f);
+                        func_8001C92C_main(D_8010CC44_hide_and_sneak[D_8010E17C_hide_and_sneak].obj->model[0], 1.0f);
+                    } else if (st->unkA == 20) {
+                        HuAudFXPlay(0x329);
+                    } else if (st->unkA == 24) {
+                        func_8001C92C_main(obj->model[0], -0.5f);
+                    } else if (st->unkA >= 32) {
+                        if (st->unkA < 50) {
+                            if (func_8010661C_hide_and_sneak(obj, 180.0f)) {
+                                func_8010699C_hide_and_sneak(obj, 1);
+                            }
+                        } else if (st->unkA == 50) {
+                            D_8010E1B3_hide_and_sneak = 1;
+                        } else if (st->unkA == 65) {
+                            if (*(s8 *)&D_8010E188_hide_and_sneak[D_8010E17C_hide_and_sneak].active) {
+                                func_8010699C_hide_and_sneak(obj, 4);
+                            } else {
+                                func_8010699C_hide_and_sneak(obj, 5);
+                            }
+                        }
+                    }
+                    if (st->unkA == 95) {
+                        D_8010E170_hide_and_sneak = 1;
+                    }
+                    st->unkA++;
+                } else {
+                    if (func_8010661C_hide_and_sneak(obj, 180.0f)) {
+                        D_8010E1B3_hide_and_sneak = 2;
+                        func_8010699C_hide_and_sneak(obj, 1);
+                    } else {
+                        func_8010699C_hide_and_sneak(obj, 5);
+                    }
+                    if (st->unkA == 70) {
+                        D_8010E170_hide_and_sneak = 1;
+                    }
+                    st->unkA++;
+                }
+                break;
+            case 5:
+                if (obj->trans.x > 0.0f) {
+                    if (func_8010661C_hide_and_sneak(obj, 270.0f)) {
+                        func_8010699C_hide_and_sneak(obj, 1);
+                    } else {
+                        obj->trans.x -= 6.5;
+                    }
+                }
+                if (obj->trans.x < 0.0f) {
+                    if (func_8010661C_hide_and_sneak(obj, 90.0f)) {
+                        func_8010699C_hide_and_sneak(obj, 1);
+                    } else {
+                        obj->trans.x += 6.5;
+                    }
+                }
+                if (obj->trans.x == 0.0f) {
+                    if (D_8010E1AD_hide_and_sneak == 3 || D_8010E1B2_hide_and_sneak != 0 || D_8010E174_hide_and_sneak == 2) {
+                        if (func_8010661C_hide_and_sneak(obj, 0.0f)) {
+                            func_8010699C_hide_and_sneak(obj, 1);
+                        } else {
+                            func_8010699C_hide_and_sneak(obj, 0);
+                            D_8010E170_hide_and_sneak |= 1;
+                        }
+                    } else {
+                        if (func_8010661C_hide_and_sneak(obj, 180.0f)) {
+                            func_8010699C_hide_and_sneak(obj, 1);
+                        } else {
+                            func_8010699C_hide_and_sneak(obj, 0);
+                            D_8010E170_hide_and_sneak |= 1;
+                        }
+                    }
+                }
+                break;
+            case 7:
+                break;
+        }
+        if (st->unk8 > 0) {
+            obj->trans.x -= 6.5;
+            pos = obj->trans.x;
+            for (i = 0; i < D_8010C782_hide_and_sneak; i++) {
+                if (pos == D_8010C370_hide_and_sneak[D_8010C782_hide_and_sneak][i]) {
+                    st->unk8 = 0;
+                    break;
+                }
+            }
+        }
+        if (st->unk8 < 0) {
+            obj->trans.x += 6.5;
+            pos = obj->trans.x;
+            for (i = 0; i < D_8010C782_hide_and_sneak; i++) {
+                if (pos == D_8010C370_hide_and_sneak[D_8010C782_hide_and_sneak][i]) {
+                    st->unk8 = 0;
+                    break;
+                }
+            }
+        }
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80107638_hide_and_sneak);
 
@@ -81,9 +588,296 @@ s32 func_80108BD8_hide_and_sneak(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80108BE0_hide_and_sneak);
+typedef struct HnsAiState {
+    /* 0x00 */ s8 state;
+    /* 0x01 */ s8 unk1;
+    /* 0x02 */ s8 unk2;
+    /* 0x03 */ s8 unk3;
+    /* 0x04 */ s8 unk4;
+    /* 0x05 */ s8 unk5;
+} HnsAiState;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80109578_hide_and_sneak);
+typedef struct HnsAiWork {
+    /* 0x00 */ char unk00[0x12];
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ char unk14[0x70];
+} HnsAiWork; // sizeof 0x84
+
+extern HnsAiState D_8010C788_hide_and_sneak[];
+extern HnsAiWork D_8010C8A8_hide_and_sneak[];
+extern s8 (*D_8010C434_hide_and_sneak[])(omObjData *);
+extern s8 (*D_8010C444_hide_and_sneak[])(omObjData *);
+extern s8 (*D_8010C454_hide_and_sneak[])(omObjData *);
+extern s8 (*D_8010C464_hide_and_sneak[])(omObjData *);
+void func_80107B30_hide_and_sneak(omObjData *);
+void func_801079E8_hide_and_sneak(omObjData *);
+s8 func_80107CF4_hide_and_sneak(omObjData *);
+
+void func_80108BE0_hide_and_sneak(omObjData *obj) {
+    s8 p;
+    HnsAiWork *w;
+    HnsAiState *ai;
+
+    p = obj->work[1];
+    w = &D_8010C8A8_hide_and_sneak[p];
+    ai = &D_8010C788_hide_and_sneak[p];
+    func_80107B30_hide_and_sneak(obj);
+    switch (ai->state) {
+        case 0:
+            if (D_8010E174_hide_and_sneak == 0) {
+                switch (func_80107CF4_hide_and_sneak(obj)) {
+                    case 0:
+                        ai->state = 1;
+                        ai->unk4 = 0;
+                        break;
+                    case 1:
+                        ai->state = 2;
+                        ai->unk4 = 1;
+                        break;
+                    case 2:
+                        ai->state = 3;
+                        ai->unk4 = 2;
+                        break;
+                    case 3:
+                        ai->state = 4;
+                        ai->unk4 = 3;
+                        break;
+                }
+            } else {
+                ai->state = 5;
+            }
+            break;
+        case 1:
+            if (obj->trans.z > -575.0f) {
+                if (obj->trans.x > -220.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -220.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z > -850.0f) {
+                if (obj->trans.x < -30.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -575.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = -30.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z <= -850.0f) {
+                if (obj->trans.x > -400.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->trans.z = -850.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -400.0f;
+                    ai->state = (func_801064F4_hide_and_sneak(2) == 0) ? 7 : 5;
+                }
+            }
+            break;
+        case 2:
+            if (obj->trans.z > -575.0f) {
+                if (obj->trans.x > -220.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -220.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z > -1150.0f) {
+                if (obj->trans.x < -30.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -575.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = -30.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z > -1600.0f) {
+                if (obj->trans.x < 90.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -1150.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = 90.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z <= -1600.0f) {
+                if (obj->trans.x > -250.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->trans.z = -1600.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -250.0f;
+                    ai->state = (func_801064F4_hide_and_sneak(2) == 0) ? 7 : 5;
+                }
+            }
+            break;
+        case 3:
+            if (obj->trans.z > -575.0f) {
+                if (obj->trans.x > -220.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -220.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z <= -575.0f) {
+                if (obj->trans.x < 150.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -575.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = 150.0f;
+                    ai->state = (func_801064F4_hide_and_sneak(2) == 0) ? 7 : 5;
+                }
+            }
+            break;
+        case 4:
+            if (obj->trans.z > -575.0f) {
+                if (obj->trans.x > -220.0f) {
+                    obj->trans.x -= 24.0f;
+                    obj->rot.y = 270.0f;
+                } else {
+                    obj->trans.x = -220.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z > -1150.0f) {
+                if (obj->trans.x < -30.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -575.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = -30.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z > -1350.0f) {
+                if (obj->trans.x < 90.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -1150.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = 90.0f;
+                    obj->trans.z -= 24.0f;
+                    obj->rot.y = 180.0f;
+                }
+            } else if (obj->trans.z <= -1350.0f) {
+                if (obj->trans.x < 475.0f) {
+                    obj->trans.x += 24.0f;
+                    obj->trans.z = -1350.0f;
+                    obj->rot.y = 90.0f;
+                } else {
+                    obj->trans.x = 475.0f;
+                    ai->state = (func_801064F4_hide_and_sneak(2) == 0) ? 7 : 5;
+                }
+            }
+            break;
+        case 5:
+            ai->unk5 = func_80107CF4_hide_and_sneak(obj);
+            ai->unk2 = func_801064F4_hide_and_sneak(2);
+            ai->unk3 = 0;
+            ai->state = 6;
+            ai->unk1 = 0;
+            w->unk12 = 0;
+            break;
+        case 6:
+            switch (ai->unk4) {
+                case 0:
+                    if (D_8010C434_hide_and_sneak[ai->unk5](obj)) {
+                        ai->unk4 = ai->unk5;
+                        ai->state = 7;
+                    }
+                    break;
+                case 1:
+                    if (D_8010C444_hide_and_sneak[ai->unk5](obj)) {
+                        ai->unk4 = ai->unk5;
+                        ai->state = 7;
+                    }
+                    break;
+                case 2:
+                    if (D_8010C454_hide_and_sneak[ai->unk5](obj)) {
+                        ai->unk4 = ai->unk5;
+                        ai->state = 7;
+                    }
+                    break;
+                case 3:
+                    if (D_8010C464_hide_and_sneak[ai->unk5](obj)) {
+                        ai->unk4 = ai->unk5;
+                        ai->state = 7;
+                    }
+                    break;
+            }
+            break;
+        case 7:
+            if (ai->unk2 != 0) {
+                switch (ai->unk3) {
+                    case 0:
+                        obj->trans.x += 24.0f;
+                        obj->rot.y = 90.0f;
+                        if (++w->unk12 >= 17) {
+                            ai->unk3 = 1;
+                        }
+                        break;
+                    case 1:
+                        obj->trans.x -= 24.0f;
+                        obj->rot.y = 270.0f;
+                        if (--w->unk12 <= 0) {
+                            if (func_801064F4_hide_and_sneak(4) <= 0) {
+                                ai->unk3 = 0;
+                                ai->unk2 = 0;
+                            } else {
+                                ai->state = 5;
+                            }
+                        }
+                        break;
+                }
+            } else {
+                switch (ai->unk3) {
+                    case 0:
+                        obj->trans.x -= 24.0f;
+                        obj->rot.y = 270.0f;
+                        if (++w->unk12 >= 17) {
+                            ai->unk3 = 1;
+                        }
+                        break;
+                    case 1:
+                        obj->trans.x += 24.0f;
+                        obj->rot.y = 90.0f;
+                        if (--w->unk12 <= 0) {
+                            if (func_801064F4_hide_and_sneak(4) <= 0) {
+                                ai->unk3 = 0;
+                                ai->unk2 = 1;
+                            } else {
+                                ai->state = 5;
+                            }
+                        }
+                        break;
+                }
+            }
+            break;
+    }
+    func_801079E8_hide_and_sneak(obj);
+}
+
+void func_80109578_hide_and_sneak(void) {
+    s8 i;
+
+    for (i = 0; i < 4; i++) {
+        D_8010E188_hide_and_sneak[i].unk01 = -1;
+        D_8010E188_hide_and_sneak[i].unk02 = -1;
+        D_8010E188_hide_and_sneak[i].unk03 = -1;
+        D_8010E188_hide_and_sneak[i].active = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801095DC_hide_and_sneak);
 
@@ -101,7 +895,22 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A6BC_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A7A4_hide_and_sneak);
+s32 func_8010A7A4_hide_and_sneak(void) {
+    s8 i = 0;
+    s8 empty = 0;
+    s8 found = 0;
+    HideSneakEntry84 *entries = D_8010CA34_hide_and_sneak;
+
+    for (; i < 4; i++) {
+        if (entries[i].unk04 == 0) {
+            empty++;
+        }
+        if (D_8010E182_hide_and_sneak[i] != 0) {
+            found++;
+        }
+    }
+    return empty == found;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A824_hide_and_sneak);
 
@@ -109,11 +918,27 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010AAC8_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010ABC8_hide_and_sneak);
+void func_8010AAC8_hide_and_sneak(omObjData *obj);
+
+void func_8010ABC8_hide_and_sneak(void) {
+    s8 i;
+    HideSneakEntry84 *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010CA34_hide_and_sneak[i];
+        obj = omAddObj(800, 2, 1, -1, func_8010AAC8_hide_and_sneak);
+        obj->work[0] = i;
+        slot->obj = obj;
+        omSetStatBit(obj, 0xA0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010AC78_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010ACB8_hide_and_sneak);
+void func_8010ACB8_hide_and_sneak(void) {
+    D_8010CE58_hide_and_sneak = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010ACC4_hide_and_sneak);
 
@@ -122,7 +947,10 @@ void func_8010AF98_hide_and_sneak(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010AFA0_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B0D0_hide_and_sneak);
+void func_8010B0D0_hide_and_sneak(void) {
+    D_8010CE54_hide_and_sneak = omAddObj(1000, 2, 1, -1, func_8010AFA0_hide_and_sneak);
+    omSetStatBit(D_8010CE54_hide_and_sneak, 0xA0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B118_hide_and_sneak);
 
@@ -146,27 +974,116 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B410_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B55C_hide_and_sneak);
+extern CoconutConkWork D_8010CC44_hide_and_sneak[];
+void func_8010B410_hide_and_sneak(omObjData *obj);
+
+void func_8010B55C_hide_and_sneak(void) {
+    s8 i;
+    CoconutConkWork *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010CC44_hide_and_sneak[i];
+        obj = omAddObj(900, 1, 1, -1, func_8010B410_hide_and_sneak);
+        obj->work[0] = i;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B600_hide_and_sneak);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010BBBC_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010BC8C_hide_and_sneak);
+void func_8010BC8C_hide_and_sneak(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010BCB0_hide_and_sneak);
+void func_8010BCB0_hide_and_sneak(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010BC8C_hide_and_sneak;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010BCE8_hide_and_sneak);
+void func_8010BCE8_hide_and_sneak(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_8010BCB0_hide_and_sneak;
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010BD40_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010BFE8_hide_and_sneak);
+void func_8010BFE8_hide_and_sneak(omObjData *obj) {
+    D_8010E180_hide_and_sneak = 0;
+    D_8010E170_hide_and_sneak = 0;
+    D_8010E17A_hide_and_sneak = 0;
+    D_8010E174_hide_and_sneak = 0;
+    D_8010E1B3_hide_and_sneak = 3;
+    D_8010E1AD_hide_and_sneak = 0;
+    D_8010E1B2_hide_and_sneak = 0;
+    D_8010C782_hide_and_sneak = 4;
+    D_8010E1AC_hide_and_sneak = 0;
+    func_8010BBBC_hide_and_sneak();
+    func_80106960_hide_and_sneak();
+    func_801078E4_hide_and_sneak();
+    func_8010A48C_hide_and_sneak();
+    func_8010ABC8_hide_and_sneak();
+    func_8010B55C_hide_and_sneak();
+    func_8010B0D0_hide_and_sneak();
+    WipeCreateIn(0xFF, 16);
+    obj->func = func_8010BD40_hide_and_sneak;
+}
 
 void func_8010C0A4_hide_and_sneak(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010C0AC_hide_and_sneak);
+typedef struct CamViewDef {
+    /* 0x00 */ f32 scissor[4];
+    /* 0x10 */ f32 viewport[6];
+    /* 0x28 */ f32 fov;
+} CamViewDef; // sizeof 0x2C
+extern CamViewDef D_8010C4C0_hide_and_sneak[];
+void func_8010C0AC_hide_and_sneak(void) {
+    omObjData *obj;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010C220_hide_and_sneak);
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 2;
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(2);
+    func_8000B710_main(2);
+    for (i = 0; i < 2; i++) {
+        ScissorSet(i, D_8010C4C0_hide_and_sneak[i].scissor[0], D_8010C4C0_hide_and_sneak[i].scissor[1], D_8010C4C0_hide_and_sneak[i].scissor[2], D_8010C4C0_hide_and_sneak[i].scissor[3]);
+        ViewportSet(i, D_8010C4C0_hide_and_sneak[i].viewport[0], D_8010C4C0_hide_and_sneak[i].viewport[1], D_8010C4C0_hide_and_sneak[i].viewport[2], D_8010C4C0_hide_and_sneak[i].viewport[3], D_8010C4C0_hide_and_sneak[i].viewport[4], D_8010C4C0_hide_and_sneak[i].viewport[5]);
+        Hu3DCamSetPerspective(i, D_8010C4C0_hide_and_sneak[i].fov, 80.0f, 8000.0f);
+    }
+}
+
+void func_8010C220_hide_and_sneak(void) {
+    Hu3DAnimInit(0x32);
+    func_800142A0_main(0x32);
+    omInitObjMan(0x32, 0);
+    func_8004A208_main();
+    func_8010C0AC_hide_and_sneak();
+    HmfLightMaxSet(1);
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, 0.0f, 0.0f, 100.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, 0.0f, 0.0f, 100.0f);
+    HmfLightColorSet(2, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(2, 0.0f, 0.0f, 100.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(&D_8010C754_hide_and_sneak, 0);
+    func_80045010_main(&D_8010C754_hide_and_sneak, 1);
+    omAddObj(0x5DC, 0, 0, -1, func_8010BFE8_hide_and_sneak);
+    omAddObj(0x5DC, 0, 0, -1, func_8010BCE8_hide_and_sneak);
+    func_80105A74_hide_and_sneak();
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C754_hide_and_sneak);

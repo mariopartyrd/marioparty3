@@ -582,7 +582,11 @@ f32 func_8001F358_main(s16 arg0) {
     return D_800CCF58_main[arg0].unk02;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F38C_main);
+void func_8001F38C_main(s32 arg0, s32 arg1, s32 arg2) {
+    D_800A0540_main = (u8)arg0;
+    D_800A0541_main = (u8)arg1;
+    D_800A0542_main = (u8)arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F3A8_main);
 
@@ -590,27 +594,67 @@ INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F450_main);
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F4BC_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F668_main);
+s32 func_8001F668_main(s16 arg0) {
+    HmfModel *temp_v0;
+
+    temp_v0 = &HmfModelData[arg0];
+    return (s32)temp_v0->hmf == (s32)HmfModelData[temp_v0->unk09].hmf;
+}
 
 void func_8001F6B0_main(s8 arg0) {
     D_800CC0A8_main = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F6BC_main);
+void func_8001F6BC_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4) {
+    HmfData *temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F6F8_main);
+    temp_v0 = HmfModelData[arg0].hmf;
+    temp_v0->unk02[0] = arg1;
+    temp_v0->unk02[1] = arg2;
+    temp_v0->unk02[2] = arg3;
+    temp_v0->unk02[3] = (s8)arg4;
+}
+
+void func_8001F6F8_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4) {
+    HmfData *temp_v0;
+
+    temp_v0 = HmfModelData[arg0].hmf;
+    temp_v0->unk02[4] = arg1;
+    temp_v0->unk02[5] = arg2;
+    temp_v0->unk02[6] = arg3;
+    temp_v0->unk02[7] = (s8)arg4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F734_main);
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F95C_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F974_main);
+void func_8001F974_main(s16 arg0, s16 arg1) {
+    func_8001C5B4_main(arg0, arg1);
+    HmfModelData[arg0].unk08 = HmfModelData[arg1].unk08;
+}
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001F9E4_main);
 
 INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001FA68_main);
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001FB34_main);
+void func_8001FB34_main(s16 arg0, u8 arg1) {
+    HmfModel *temp_s0;
+    HmfModel *temp_v0;
+
+    temp_s0 = &HmfModelData[arg0];
+    if (temp_s0->unkB4 == NULL) {
+        temp_v0 = HuMemAllocTag(0x38, D_800CDD6A_main);
+        temp_s0->unkB4 = temp_v0;
+        temp_v0->unk03 = arg1;
+        temp_v0->unk02 = 0x40;
+        temp_v0->unk01 = 0x40;
+        temp_v0->unk00 = (s8)0x40U;
+        temp_v0->unk06 = 0x64;
+        temp_v0->unk05 = 0x64;
+        temp_v0->unk04 = 0x64;
+    }
+}
 
 void func_8001FBBC_main(s16 arg0, s8 arg1, s8 arg2, s8 arg3) {
     HmfModel *other;

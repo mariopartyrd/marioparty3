@@ -1,461 +1,267 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059A0_option);
+extern Vec D_801136F4_option;
+extern Vec D_80113700_option;
+extern Vec D_8011370C_option;
+extern Vec D_80113718_option;
+extern Vec D_80113724_option;
+extern Vec D_80113730_option;
+extern Vec D_8011373C_option;
+extern Vec D_80113748_option;
+extern Vec D_80113A80_option;
+extern Vec D_80113A8C_option;
+extern Vec D_80113A98_option;
+extern Vec D_80113AA4_option;
+extern Vec D_80113AB0_option;
+extern Vec D_80113ABC_option;
+extern Vec D_80113AC8_option;
+extern Vec D_80113AD4_option;
+extern Vec D_80113AE0_option;
+extern Vec D_80113AEC_option;
+extern Vec D_80113AF8_option;
+extern Vec D_80113B04_option;
+extern Vec D_80113B10_option;
+extern Vec D_80113B1C_option;
+void func_80106508_option(Vec *, Vec *, Vec *);
+void func_8010737C_option(Vec *, Vec *, s32);
+u32 func_80109504_option(void);
+void func_8010FB40_option(s32, s32);
+void func_80112084_option(void);
+void func_80113338_option(s32, s32, s32, s32, s32);
+
+typedef struct OptRecKinds {
+    u8 v[10];
+} OptRecKinds;
+typedef struct OptRecGames {
+    s8 v[10];
+} OptRecGames;
+typedef struct OptRecMsgs {
+    s32 v[10];
+} OptRecMsgs;
+extern OptRecKinds D_80113A08_option;
+extern OptRecGames D_80113A14_option;
+extern OptRecMsgs D_80113A20_option;
+u16 GWMgRecordGet(s16);
+void func_8000BE5C_main(u16, f32, f32);
+
+extern Vec D_80114718_option;
+
+typedef struct OptionObjCtl {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s32 arg;
+} OptionObjCtl;
+
+extern OptionObjCtl D_801147E0_option;
+extern s16 D_80114EF0_option[];
+extern s16 D_80115A70_option;
+extern u16 D_80115A72_option;
+extern omObjData *D_80114728_option;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801059D0_option);
+typedef struct UnkOption0C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ char unk_08[4];
+} UnkOption0C; // sizeof 0xC
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105C14_option);
+typedef struct UnkOption1C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[2];
+    /* 0x04 */ s32 x;
+    /* 0x08 */ s32 y;
+    /* 0x0C */ f32 scaleX;
+    /* 0x10 */ f32 scaleY;
+    /* 0x14 */ char unk_14[8];
+} UnkOption1C; // sizeof 0x1C
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105C38_option);
+extern UnkOption0C D_80115A78_option[];
+extern UnkOption1C D_801147F0_option[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105C5C_option);
+typedef struct UnkOption2C {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s32 pos[3];
+    /* 0x10 */ Vec scale;
+    /* 0x1C */ Vec rot;
+    /* 0x28 */ char unk_28[4];
+} UnkOption2C; // sizeof 0x2C
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105C80_option);
+extern UnkOption2C D_80114F70_option[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105CA4_option);
+s16 func_801109AC_option(s32);
+s16 func_801109D0_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105CC8_option);
+void func_801104A4_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105CEC_option);
+void func_801104D4_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105D10_option);
+void func_8011053C_option(s32, s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105D5C_option);
+void func_80110614_option(s32, u16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105D74_option);
+void func_8011083C_option(s32, s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105DA0_option);
+void func_80110440_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105E40_option);
+void func_80110C5C_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105EB8_option);
+void func_80110C1C_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105F08_option);
+void func_80110B38_option(s32, f32 *, f32 *, f32 *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80105FF8_option);
+void func_801109F4_option(s32, f32, f32, f32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80106508_option);
+void func_80110C9C_option(s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80106998_option);
+void func_80110D50_option(s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80106B78_option);
+void func_80110DCC_option(s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80106BAC_option);
+void func_80110E30_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80106C7C_option);
+void func_80110F58_option(s32, s32, u16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80106F88_option);
+void func_80110594_option(s32, s32 *, s32 *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107058_option);
+void func_80111A10_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010737C_option);
+void func_80111C50_option(s32, u32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010744C_option);
+void func_80111BF0_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107758_option);
+void func_80111C20_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010778C_option);
+void func_80111DAC_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801077BC_option);
+void func_801059D0_option(void);
+void func_80108A68_option(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107AD4_option);
+void func_801059D0_option(void);
+void func_80108AAC_option(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107B08_option);
+void func_801059D0_option(void);
+void func_80108AF0_option(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107B38_option);
+void func_8010F94C_option(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107B80_option);
+void func_80105D10_option(void);
+void func_80110170_option(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107D64_option);
+void func_8011019C_option(void);
+void func_80110754_option(void);
+void func_801119CC_option(void);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113A20_option);
+void func_801102F0_option(s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80107F50_option);
+void func_80111D58_option(s32, s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80108A68_option);
+void func_80105E40_option(void);
+void func_8011046C_option(void);
+void func_80110974_option(void);
+void func_80111AF4_option(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80108AAC_option);
+void func_801106B4_option(s32, u16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80108AF0_option);
+void func_80110358_option(void);
+void func_80110298_option(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80108B34_option);
+void func_8000BB54_main(u16);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113A4C_option);
+void func_8000BB94_main(u16);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113A50_option);
+void func_8000BC48_main(u16, u16);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113A54_option);
+void func_8000BC88_main(u16, u16);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", jtbl_80113A58_option);
+void func_8005FFA8_main(s16);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113A80_option);
+void func_8005FE90_main(s16);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113A8C_option);
+void func_8000BCC8_main(u16, s32);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113A98_option);
+void func_8000BBFC_main(u16, s16);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113AA4_option);
+void func_8000BBD4_main(u16, s16, s16);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113AB0_option);
+void func_8000BE5C_main(u16, f32, f32);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113ABC_option);
+u16 func_8000B108_main(s32, s32);
+void Hu3DModelPosSet(s16, f32, f32, f32);
+void Hu3DModelRotSet(s16, f32, f32, f32);
+void Hu3DModelScaleSet(s16, f32, f32, f32);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113AC8_option);
+void func_8001C258_main(s16, s32, s32);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113AD4_option);
+void func_8001C624_main(s16, s16, s16, s16, s16);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113AE0_option);
+void func_8001C92C_main(s16, f32);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113AEC_option);
+void func_8000BDDC_main(u16, s32);
+void func_8000BD94_main(u16, s32, s32);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113AF8_option);
+void func_801108C4_option(s32);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113B04_option);
+omObjData *func_80106F88_option(Vec *pos, Vec *target, s32 time);
+void func_8010744C_option(omObjData *);
+extern s32 D_80114764_option;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113B10_option);
+void func_801077BC_option(omObjData *);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113B1C_option);
+void func_801110C0_option(s32, s32, s32, s32, s32, s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80108B58_option);
+extern s32 D_801147E8_option;
+void func_8010FF88_option(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109504_option);
+extern Process *D_80114770_option;
+void func_80108B58_option(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801096B8_option);
+extern Process *D_80114770_option;
+void func_8010A66C_option(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801096E4_option);
+extern Process *D_80114770_option;
+void func_8010C224_option(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109730_option);
+extern Vec D_801146F4_option[3];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109908_option);
+typedef struct OptionObjSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk_04[0x28];
+} OptionObjSlot; // sizeof 0x2C
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010998C_option);
+extern OptionObjSlot D_801147B0_option[2];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109A0C_option);
+void func_80012E54_main(s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109B7C_option);
+typedef struct OptionPair {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 counter;
+} OptionPair;
+extern OptionPair D_80114778_option;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109CB0_option);
+void func_8010A8DC_option(s32, s32 *, s32 *);
+void func_801096E4_option(s32);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113B90_option);
+typedef struct OptionCameraState {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ char unk04[0x24];
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ f32 unk30;
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ char unk36[2];
+    /* 0x38 */ s32 unk38;
+} OptionCameraState;
+extern OptionCameraState D_801146F0_option;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113B9C_option);
+s32 func_800452A0_main(void *, void *);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113BA8_option);
+void func_800078F8_main(s32);
+void func_8010FE84_option(omObjData *);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113BB4_option);
+extern OvlEntrypoint D_801134B0_option[];
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113BC0_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113BCC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109D04_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80109EF4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010A3E8_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010A498_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010A66C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010A8DC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010A940_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113CB8_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113CD0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010AF54_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010B654_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010B68C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010BACC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010BFA4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010C04C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010C224_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010C3E4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010D5B0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010E77C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010E7FC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010E8E0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010F138_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010F914_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010F94C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FA28_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FA7C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FB40_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113D78_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113D90_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80113DA8_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_8011421C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FC40_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FDF4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE00_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE10_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FE84_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FF0C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FF88_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8010FFDC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110018_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110170_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011019C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110230_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110244_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110260_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110298_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801102F0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110358_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801103C8_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801103FC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110440_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011046C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801104A4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801104D4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110504_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110520_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011053C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110594_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801105C4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110614_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011064C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110680_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801106B4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801106E8_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110754_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801107A0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011083C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801108C4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110974_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801109AC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801109D0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801109F4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110A5C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110AD0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110B38_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110B8C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110BD4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110C1C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110C5C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110C9C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110CE0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110D50_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110D94_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110DCC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110E30_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110ED0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110F58_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80110FC8_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011102C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111058_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801110C0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011130C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111458_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801115C0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111768_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111834_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111900_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801119CC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111A10_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111AF4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111B58_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111B88_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111BF0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111C20_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111C50_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111D1C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111D58_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111D90_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111DAC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111E00_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111E3C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80111E74_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112028_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112044_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112060_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112084_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011239C_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80114674_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_80114680_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801123D8_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112A44_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112B08_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112E14_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112EB8_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112F48_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112FD8_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80112FF4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113088_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801130CC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801130E8_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113204_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113218_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011323C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113258_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113274_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113290_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801132AC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801132C8_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801132E4_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113300_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011331C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113338_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113368_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113384_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801133A0_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801133BC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_801133EC_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113408_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113424_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113440_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_8011345C_option);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/option/5334D0", func_80113490_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_801146BC_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_801146C8_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_801146D4_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/5334D0", D_801146E0_option);
+void func_801059A0_option(void) {
+    ovlEventCall(D_801134B0_option, omovlevtno);
+}

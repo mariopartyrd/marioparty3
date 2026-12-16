@@ -1,61 +1,334 @@
 #include "common.h"
+#include "game/board.h"
+#include "../ovl_80_shared_board/F5B90.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801059D0_w10);
+extern s32 D_8010B7F8_w10;
+extern s32 D_8010B810_w10;
+extern u32 D_8010B910_w10;
+extern s32 D_8010B918_w10;
+extern s32 D_8010BA20_w10;
+extern Vec D_8010BA58_w10;
+extern UnkMBGuideData *D_8010BA64_w10;
+extern Process *D_8010BA78_w10;
+extern s32 D_8010BA80_w10[4];
+extern Object *D_8010BA90_w10;
+extern s32 D_8010BA94_w10;
+void MBCameraFocusVecSet(Vec *arg0);
+void MBExit(void);
+UnkMBGuideData *MBGuideCreate(u32 *arg0, s32 arg1);
+void MBGuideFaceCreate(Object *arg0, s16 arg1, s16 arg2, s32 arg3);
+void MBGuideFaceSet(Object *arg0, s32 arg1);
+void MBGuideKill(UnkMBGuideData *arg0);
+void MBMgCallClose(void);
+void MBMgCallListCreate(s32 arg0);
+Process *MBMgCallTutorialCreate(void);
+void MBModelDispOn(Object *arg0);
+void MBModelKill(Object *arg0);
+void MBModelTempAllocFree(Object *arg0);
+u16 MBMotionCheck(Object *arg0);
+void MBMotionSet(Object *arg0, s16 arg1, u16 arg2);
+s32 MBStatusDispMoveSet(s32 arg0);
+void MBStatusHideAll(void);
+void MBVecNormalize(Vec *vec);
+void MBVsSprCreate(void);
+void MBVsSprKill(void);
+void func_800D9A40_shared_board(Object *arg0);
+u16 func_800D9E80_shared_board(Object *arg0);
+void func_800E00EC_shared_board(void);
+void func_800E6FCC_shared_board(void);
+Process *func_800ED5E0_shared_board(Vec *arg0, Vec *arg1, Vec *arg2, f32 arg3);
+s32 func_800F5278_shared_board(void);
+void func_800F7108_shared_board(void);
+void func_800F884C_shared_board(void);
+void func_80106230_w10(s32, s32, s32);
+void func_80106314_w10(s32, s32);
+void func_801064C8_w10(void);
+void func_80106774_w10(void);
+void func_8010687C_w10(s32);
+void func_80106908_w10(void);
+void func_80106DEC_w10(void);
+void func_80107444_w10(void);
+void func_80107780_w10(void);
+void func_80107ABC_w10(void);
+void func_80107D64_w10(void);
+void func_80107F0C_w10(void);
+void func_801084CC_w10(void);
+void func_80109050_w10(void);
+void func_8010AF68_w10(UnkMBGuideData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105A0C_w10);
+#define W10_MES(n) func_80106ED8_w10((W10Window *)D_8010BA64_w10, n)
+#define W10_STEP(n)          \
+    func_801061E8_w10(spr);  \
+    func_80106DEC_w10();     \
+    func_80105F64_w10();     \
+    func_80106774_w10();     \
+    func_8010681C_w10(NULL); \
+    func_80105FA0_w10();     \
+    func_80106730_w10();     \
+    func_80106838_w10();     \
+    func_8010687C_w10(n);    \
+    func_80106908_w10();     \
+    HuPrcVSleep()
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105AB8_w10);
+void MBGuidePosSet(UnkMBGuideData *arg0, s16 arg1, s16 arg2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105B70_w10);
+extern s16 D_8010B8FC_w10;
+extern s16 D_8010BA4C_w10;
+extern s16 D_8010BA4E_w10;
+extern s32 D_8010BA24_w10;
+extern Object *D_8010BA2C_w10;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105B90_w10);
+void func_80105AB8_w10(void);
+void func_80105B90_w10(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105C28_w10);
+void func_800FF840_shared_board(Vec *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105C48_w10);
+extern Object *D_8010BA68_w10;
+extern Object *D_8010BA6C_w10;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105D6C_w10);
+extern Object *D_8010BA70_w10;
+extern Object *D_8010BA74_w10;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105DC4_w10);
+GW_PLAYER *MBPlayerGet(s32 playerIndex);
+
+GW_PLAYER *MBPlayerGet(s32 playerIndex);
+void MBStatusColorSet(s32, s32);
+
+typedef struct W10SprWork {
+    /* 0x00 */ s16 grpId;
+    /* 0x02 */ s16 sprId[3];
+} W10SprWork;
+
+s32 MBCameraStopCheck(void);
+void MBCameraSpeedSet(f32);
+
+extern s32 D_8010BA38_w10[2];
+void func_80105C48_w10(s16);
+
+extern s16 D_8010BA54_w10;
+
+typedef struct W10WindowArgs {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 window;
+} W10WindowArgs;
+void func_800EE614_shared_board(s32);
+
+typedef struct W10Window {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s16 window;
+} W10Window;
+
+Object *MBModelCreate(u8, u32 *);
+SpaceData *MBMasuGet(s16);
+void MBModelDispOff(Object *);
+
+void func_801059D0_w10(void) {
+    GwSystem.current_board_index = 6;
+    omInitObjMan(0xA, 0);
+    omOvlGotoEx(0x47, 0, 0x192U);
+}
+
+extern u8 D_8010B7F0_w10[][2];
+
+void func_80105A0C_w10(void) {
+    s32 i;
+    u8 *tbl;
+
+    omInitObjMan(10, 0);
+    MBMoveMasuSet(0, 0, 0);
+    MBMoveMasuSet(1, 0, 0);
+    MBMoveMasuSet(2, 0, 0);
+    MBMoveMasuSet(3, 0, 0);
+    for (i = 0, tbl = D_8010B7F0_w10[0]; i < 4; i++) {
+        MBPlayerGet(i)->chr = tbl[i * 2 + 1];
+    }
+    omOvlReturnEx(1);
+}
+
+extern s32 D_8010BA28_w10;
+s32 func_800EDB98_shared_board(Object *, f32, f32);
+
+void func_80105AB8_w10(void) {
+    Object *obj;
+
+    if (D_8010BA24_w10 == 0) {
+        obj = MBModelCreate(0x3A, NULL);
+        func_800461B4_main(obj->omObj1->model[0]);
+        MBModelTempAllocFree(obj);
+        D_8010BA24_w10 = (s32)obj;
+        obj->flags |= 2;
+        HuVecCopyXYZ(&obj->scale, 0.6f, 0.6f, 0.6f);
+        obj->velocity.x = 10.0f;
+        D_8010BA28_w10 = func_800EDB98_shared_board(obj, 6.0f, 2.0f);
+        HuVecCopy3F(&obj->coords, &MBMasuGet(0x25)->coords);
+    }
+}
+
+void func_80105B70_w10(void) {
+    D_8010BA24_w10 = 0;
+    func_80105AB8_w10();
+}
+
+void func_80105B90_w10(void) {
+    Object *obj;
+
+    if (D_8010BA2C_w10 == NULL) {
+        obj = MBModelCreate(10, NULL);
+        func_8001FA68_main(obj->omObj1->model[0]);
+        func_8001FA68_main(obj->omObj2->model[0]);
+        D_8010BA2C_w10 = obj;
+        obj->flags |= 2;
+        obj->velocity.x = 15.0f;
+        HuVecCopy3F(&obj->coords, &MBMasuGet(0x24)->coords);
+        MBModelDispOff(obj);
+    }
+}
+
+void func_80105C28_w10(void) {
+    D_8010BA2C_w10 = 0;
+    func_80105B90_w10();
+}
+
+extern Object *D_8010BA30_w10;
+extern Vec D_8010B818_w10[];
+extern Vec D_8010B854_w10[];
+Object *MBModelLinkCreate(Object *);
+
+void func_80105C48_w10(s16 arg0) {
+    Object *obj;
+
+    if (D_8010BA38_w10[arg0] != 0) {
+        return;
+    }
+    if (D_8010BA30_w10 == NULL) {
+        obj = MBModelCreate(0x1E, NULL);
+        MBModelTempAllocFree(obj);
+        D_8010BA30_w10 = obj;
+    } else {
+        obj = MBModelLinkCreate(D_8010BA30_w10);
+    }
+    D_8010BA38_w10[arg0] = (s32)obj;
+    obj->flags |= 2;
+    HuVecCopy3F(&obj->coords, &MBMasuGet(0x2F)->coords);
+    HuVecAdd(&obj->coords, &D_8010B818_w10[arg0], &obj->coords);
+    obj->omObj1->rot.x = D_8010B854_w10[arg0].x;
+    obj->omObj1->rot.z = D_8010B854_w10[arg0].z;
+}
+
+void func_80105D6C_w10(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        D_8010BA38_w10[i] = 0;
+        func_80105C48_w10(i);
+    }
+}
+
+void func_80105DC4_w10(void) {
+    while (MBCameraStopCheck() != 0) {
+        HuPrcVSleep();
+    }
+    HuPrcVSleep();
+    HuPrcSleep(3);
+}
 
 void func_80105E08_w10(void) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105E10_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105F20_w10);
+void func_80105F20_w10(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105F64_w10);
+    for (i = 0; i < 4; i++) {
+        MBPlayerGet(i)->stat |= 1;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105FA0_w10);
+void func_80105F64_w10(void) {
+    Process *temp_s0;
+
+    temp_s0 = HuPrcCurrentGet();
+    HuPrcChildLink(temp_s0, func_800F292C_shared_board());
+    HuPrcChildWait();
+}
+
+void func_80105FA0_w10(void) {
+    Process *temp_s0;
+
+    temp_s0 = HuPrcCurrentGet();
+    HuPrcChildLink(temp_s0, func_800F29EC_shared_board());
+    HuPrcChildWait();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80105FDC_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801061E8_w10);
+void func_801061E8_w10(W10SprWork *work) {
+    HuSprKill(work->sprId[0]);
+    HuSprKill(work->sprId[1]);
+    HuSprKill(work->sprId[2]);
+    HuSprGrpKill(work->grpId);
+    HuMemMemoryFreeTemp(work);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106230_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106314_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010649C_w10);
+void func_8010649C_w10(void) {
+    HuSprKill(D_8010BA4E_w10);
+    HuSprGrpKill(D_8010BA4C_w10);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801064C8_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106574_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106670_w10);
+void func_80106670_w10(s16 arg0) {
+    D_8010BA54_w10 = arg0;
+    MBCameraSpeedSet(4.0f);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010669C_w10);
+void func_8010669C_w10(void) {
+    HuPrcSleep(3);
+    while (MBCameraStopCheck() != 0) {
+        HuPrcVSleep();
+    }
+    MBCameraSpeedSet(-1.0f);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801066E8_w10);
+void func_801066E8_w10(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106730_w10);
+    for (i = 0; i < 4; i++) {
+        GW_PLAYER *player = MBPlayerGet(i);
+
+        player->color = 0;
+        player->stat &= ~2;
+    }
+}
+
+void func_80106730_w10(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        MBStatusColorSet(i, MBPlayerGet(i)->color);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106774_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010681C_w10);
+void func_8010681C_w10(Vec *arg0) {
+    func_800FF840_shared_board(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106838_w10);
+void func_80106838_w10(void) {
+    Process *temp_s0;
+
+    temp_s0 = HuPrcCurrentGet();
+    HuPrcChildLink(temp_s0, MBTelopCreate(GwSystem.current_player_index));
+    HuPrcChildWait();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010687C_w10);
 
@@ -63,45 +336,966 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106908_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106DEC_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106ED8_w10);
+void func_80106ED8_w10(W10Window *win, s32 mesNo) {
+    func_8005B43C_main(win->window, mesNo, -1, -1);
+    func_80060C14_main(win->window, 1);
+    func_800EE614_shared_board(win->window);
+    func_80060EA8_main(win->window, 1);
+    func_8005D294_main(win->window);
+    HuPrcVSleep();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106F40_w10);
+void func_80106F40_w10(W10Window *win, s32 mesNo) {
+    func_8005B43C_main(win->window, mesNo, -1, -1);
+    func_80060C14_main(win->window, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106F7C_w10);
+void func_80106F7C_w10(W10WindowArgs *args, s32 mesNo) {
+    func_8005B43C_main(args->window, mesNo, -1, -1);
+    func_80060C14_main(args->window, 1);
+    while (func_8005E0C0_main(args->window) != 0) {
+        HuPrcVSleep();
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106FE0_w10);
+void func_80106FE0_w10(W10WindowArgs *args) {
+    func_800EE614_shared_board(args->window);
+    func_80060EA8_main(args->window, 1);
+    func_8005D294_main(args->window);
+    HuPrcVSleep();
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107028_w10);
+void func_80107028_w10(W10WindowArgs *args, s32 mesNo) {
+    func_8005FE54_main(args->window, 15);
+    func_8005F744_main(-1, -1, -1, -1);
+    func_8005B43C_main(args->window, mesNo, -1, -1);
+    while (func_8005E0C0_main(args->window) != 0) {
+        HuPrcVSleep();
+    }
+    func_8005F904_main();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801070B8_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010714C_w10);
+void func_8010714C_w10(UnkMBGuideData *arg0, s16 arg1) {
+    s32 i;
+    Object *obj;
+    s16 temp_s2;
+    s16 temp = arg0->spriteGroup;
+
+    obj = arg0->obj;
+    obj->velocity.y = 4.0f;
+    obj->velocity.z = -0.5f;
+    temp_s2 = (arg1 - temp) / 14;
+
+    for (i = 0; i < 14; i++) {
+        temp = arg0->spriteGroup;
+        MBGuidePosSet(arg0, (temp + temp_s2), 0);
+        HuPrcVSleep();
+    }
+    MBGuidePosSet(arg0, arg1, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107228_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107344_w10);
+void func_80107344_w10(s16 arg0) {
+    D_8010B8FC_w10 = arg0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107350_w10);
+void func_80107350_w10(omObjData *arg0) {
+    D_8010BA68_w10->coords.y = -sindf(arg0->rot.x) * 3.0f;
+    D_8010BA6C_w10->coords.y = -sindf(arg0->rot.x) * 3.0f;
+    arg0->rot.x += 3.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801073C8_w10);
+void func_801073C8_w10(omObjData *arg0) {
+    D_8010BA70_w10->coords.y = sindf(arg0->rot.x) * 3.0f;
+    D_8010BA74_w10->coords.y = sindf(arg0->rot.x) * 3.0f;
+    arg0->rot.x += 10.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107444_w10);
+void func_80107350_w10(omObjData *arg0);
+Object *MBModelFileCreate(s32, s32, f32, f32, u32 *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107780_w10);
+void func_80107444_w10(void) {
+    s32 *state;
+    GW_PLAYER *player;
+    s32 eff;
+    s32 wait;
+    omObjData *obj;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107ABC_w10);
+    state = HuPrcCurrentGet()->user_data;
+    player = MBPlayerGet(-1);
+    D_8010BA68_w10 = MBModelCreate(9, NULL);
+    D_8010BA6C_w10 = MBModelFileCreate(0x1301C8, -1, 1.0f, 0.0f, NULL);
+    eff = (s16)func_8000CED8_main(0xB0004, 0xAA9);
+    HuAudFXPlay(0x119);
+    func_8001C8A8_main(eff, 1);
+    func_8000CD00_main(eff, 1.0f, 20.0f, 1.0f);
+    func_8000D018_main(eff, 15.0f);
+    MBModelTempAllocFree(D_8010BA68_w10);
+    D_8010BA68_w10->flags |= 1;
+    MBModelTempAllocFree(D_8010BA6C_w10);
+    HuVecCopy3F(&D_8010BA68_w10->coords, &player->player_obj->coords);
+    HuVecCopy3F(&D_8010BA6C_w10->coords, &player->player_obj->coords);
+    D_8010BA68_w10->velocity.x = 120.0f;
+    D_8010BA6C_w10->velocity.x = 120.0f;
+
+    while (D_8010BA68_w10->velocity.x > 50.0f) {
+        func_8000CFA4_main(eff, D_8010BA68_w10->coords.x, D_8010BA68_w10->velocity.x - 10.0f, D_8010BA68_w10->coords.z);
+        HuPrcVSleep();
+        D_8010BA68_w10->velocity.x -= 4.0f;
+        D_8010BA6C_w10->velocity.x -= 4.0f;
+    }
+    obj = omAddObj(0x1F4, 0, 0, -1, func_80107350_w10);
+    obj->rot.x = 180.0f;
+
+    wait = 1;
+    if (state != NULL) {
+        *state = wait;
+    } else {
+        *state = wait;
+    }
+    do {
+        HuPrcVSleep();
+    } while (*state == wait);
+    while (D_8010BA68_w10->velocity.x < 120.0f) {
+        func_8000CFA4_main(eff, D_8010BA68_w10->coords.x, D_8010BA68_w10->velocity.x - 10.0f, D_8010BA68_w10->coords.z);
+        HuPrcVSleep();
+        D_8010BA68_w10->velocity.x += 4.0f;
+        D_8010BA6C_w10->velocity.x += 4.0f;
+    }
+    *state = 3;
+    func_8000D044_main(eff);
+    MBModelKill(D_8010BA68_w10);
+    MBModelKill(D_8010BA6C_w10);
+    omDelObj(obj);
+    omDelPrcObj(NULL);
+}
+
+void func_80107350_w10(omObjData *arg0);
+Object *MBModelFileCreate(s32, s32, f32, f32, u32 *);
+
+void func_80107780_w10(void) {
+    s32 *state;
+    GW_PLAYER *player;
+    s32 eff;
+    s32 wait;
+    omObjData *obj;
+
+    state = HuPrcCurrentGet()->user_data;
+    player = MBPlayerGet(-1);
+    D_8010BA68_w10 = MBModelCreate(0x39, NULL);
+    D_8010BA6C_w10 = MBModelFileCreate(0x130203, -1, 1.0f, 0.0f, NULL);
+    eff = (s16)func_8000CED8_main(0xB0005, 0xAA9);
+    HuAudFXPlay(0x11A);
+    func_8001C8A8_main(eff, 1);
+    func_8000CD00_main(eff, 1.0f, 20.0f, 1.0f);
+    func_8000D018_main(eff, 15.0f);
+    MBModelTempAllocFree(D_8010BA68_w10);
+    D_8010BA68_w10->flags |= 1;
+    MBModelTempAllocFree(D_8010BA6C_w10);
+    HuVecCopy3F(&D_8010BA68_w10->coords, &player->player_obj->coords);
+    HuVecCopy3F(&D_8010BA6C_w10->coords, &player->player_obj->coords);
+    D_8010BA68_w10->velocity.x = 120.0f;
+    D_8010BA6C_w10->velocity.x = 120.0f;
+
+    while (D_8010BA68_w10->velocity.x > 50.0f) {
+        func_8000CFA4_main(eff, D_8010BA68_w10->coords.x, D_8010BA68_w10->velocity.x - 10.0f, D_8010BA68_w10->coords.z);
+        HuPrcVSleep();
+        D_8010BA68_w10->velocity.x -= 4.0f;
+        D_8010BA6C_w10->velocity.x -= 4.0f;
+    }
+    obj = omAddObj(0x1F4, 0, 0, -1, func_80107350_w10);
+    obj->rot.x = 180.0f;
+
+    wait = 1;
+    if (state != NULL) {
+        *state = wait;
+    } else {
+        *state = wait;
+    }
+    do {
+        HuPrcVSleep();
+    } while (*state == wait);
+    while (D_8010BA68_w10->velocity.x < 120.0f) {
+        func_8000CFA4_main(eff, D_8010BA68_w10->coords.x, D_8010BA68_w10->velocity.x - 10.0f, D_8010BA68_w10->coords.z);
+        HuPrcVSleep();
+        D_8010BA68_w10->velocity.x += 4.0f;
+        D_8010BA6C_w10->velocity.x += 4.0f;
+    }
+    *state = 3;
+    func_8000D044_main(eff);
+    MBModelKill(D_8010BA68_w10);
+    MBModelKill(D_8010BA6C_w10);
+    omDelObj(obj);
+    omDelPrcObj(NULL);
+}
+
+void func_80107ABC_w10(void) {
+    s32 *state;
+    GW_PLAYER *player;
+    omObjData *obj;
+    s32 wait;
+
+    state = HuPrcCurrentGet()->user_data;
+    player = MBPlayerGet(-1);
+    D_8010BA70_w10 = MBModelCreate(0xC, NULL);
+    Hu3DModelScaleSet(D_8010BA70_w10->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    func_8001FDE8_main(D_8010BA70_w10->omObj1->model[0]);
+
+    D_8010BA70_w10->flags |= 1;
+    D_8010BA74_w10 = MBModelCreate(0x1F, NULL);
+
+    Hu3DModelScaleSet(D_8010BA74_w10->omObj1->model[0], 0.0f, 0.0f, 0.0f);
+    HuVecCopy3F(&D_8010BA70_w10->coords, &player->player_obj->coords);
+    HuVecCopy3F(&D_8010BA74_w10->coords, &player->player_obj->coords);
+
+    D_8010BA70_w10->velocity.x = 120.0f;
+    D_8010BA74_w10->velocity.x = 122.0f;
+
+    while (D_8010BA70_w10->velocity.x > 30.0f) {
+        HuPrcVSleep();
+        D_8010BA70_w10->velocity.x -= 2.0f;
+        D_8010BA74_w10->velocity.x -= 2.0f;
+    }
+    obj = omAddObj(0x1F4, 0, 0, -1, func_801073C8_w10);
+    obj->rot.x = 180.0f;
+
+    wait = 1;
+    if (state != NULL) {
+        *state = wait;
+    } else {
+        *state = wait;
+    }
+    do {
+        HuPrcVSleep();
+    } while (*state == wait);
+    while (D_8010BA70_w10->velocity.x < 120.0f) {
+        HuPrcVSleep();
+        D_8010BA70_w10->velocity.x += 2.0f;
+        D_8010BA74_w10->velocity.x += 2.0f;
+    }
+    *state = 3;
+    MBModelKill(D_8010BA70_w10);
+    MBModelKill(D_8010BA74_w10);
+    omDelObj(obj);
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107D64_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107F0C_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_801084CC_w10);
+void func_801084CC_w10(void) {
+    s32 spr[3][4];
+    s32 base;
+    s32 num;
+    s32 grp;
+    Process *proc;
+    Unk3 *help;
+    void *data;
+    s32 cgrp;
+    f32 f;
+    f32 angle;
+    f32 step;
+    s32 i;
+    s32 j;
+    s32 count;
+    s32 flag;
+    s32 done;
+    s32 alpha;
+
+    i = 0;
+    proc = HuPrcCurrentGet();
+    data = DataRead(0x1300F7);
+    base = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x1300F8);
+    spr[0][0] = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x1300FB);
+    spr[0][1] = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x1300F9);
+    spr[0][2] = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x1300FA);
+    spr[0][3] = func_80055810_main(data);
+    DataClose(data);
+    data = DataRead(0x1300FC);
+    num = func_80055810_main(data);
+    DataClose(data);
+    do {
+        data = DataRead((GwPlayer[i].chr + 8) | 0x210000);
+        spr[1][i] = func_80055810_main(data);
+        DataClose(data);
+        i++;
+    } while (i < 4);
+
+    grp = HuSprGrpCreate(1, 5);
+    func_80055024_main(grp, 0, base, 0);
+    HuSprAttrReset(grp, 0, 0xFFFF);
+    HuSprAttrSet(grp, 0, 0x1008);
+    HuSprPriSet(grp, 0, 0x1000);
+    func_80054904_main(grp, 0, 0xA0, 0x5A);
+
+    f = 0.0f;
+    step = 30.0f;
+    count = 0;
+    flag = 0;
+    while (TRUE) {
+        if (f >= 90.0f && flag == 0) {
+            flag = 1;
+            count++;
+        }
+        if (f >= 360.0f) {
+            flag = 0;
+            f -= 360.0f;
+        }
+        if (f >= 180.0f && f <= 360.0f) {
+            HuSprAttrSet(grp, 0, 2);
+        } else {
+            HuSprAttrReset(grp, 0, 2);
+        }
+        angle = f;
+        if (f >= 180.0f) {
+            angle = f - 180.0f;
+        }
+        HuSprScaleSet(grp, 0, 1.0f, sindf(angle));
+        if (count >= 2) {
+            break;
+        }
+        HuPrcVSleep();
+        f += step;
+    }
+    HuSprAttrReset(grp, 0, 2);
+    HuSprScaleSet(grp, 0, 1.0f, 1.0f);
+
+    help = func_800E210C_shared_board(0x14, 0xA0, 1);
+    for (i = 0; i < 4; i++) {
+        cgrp = spr[2][i] = HuSprGrpCreate(6, 5);
+        func_80055024_main(cgrp, 0, num, 0);
+        func_800550F4_main(cgrp, 0, 0);
+        HuSprAttrReset(cgrp, 0, 0xFFFF);
+        if (D_8010BA80_w10[i] != 0) {
+            HuSprAttrSet(cgrp, 0, 8);
+        } else {
+            HuSprAttrSet(cgrp, 0, 0x8000);
+        }
+        HuSprPriSet(cgrp, 0, 0x1000);
+        func_800554C4_main(cgrp, 0, -1);
+        func_80055024_main(cgrp, 1, spr[1][i], 0);
+        func_800550F4_main(cgrp, 1, 0);
+        HuSprAttrReset(cgrp, 1, 0xFFFF);
+        if (D_8010BA80_w10[i] != 0) {
+            HuSprAttrSet(cgrp, 1, 8);
+        } else {
+            HuSprAttrSet(cgrp, 1, 0x8000);
+        }
+        HuSprPriSet(cgrp, 1, 0x1000);
+        func_80054904_main(cgrp, 1, 0, -9);
+        func_800554C4_main(cgrp, 1, 0);
+        for (j = 0; j < 4; j++) {
+            func_80055024_main(cgrp, j + 2, spr[0][j], 0);
+            func_800550F4_main(cgrp, j + 2, 1);
+            HuSprAttrReset(cgrp, j + 2, 0xFFFF);
+            if (D_8010BA80_w10[i] == j + 1) {
+                HuSprAttrSet(cgrp, j + 2, 8);
+            } else {
+                HuSprAttrSet(cgrp, j + 2, 0x8000);
+            }
+            HuSprPriSet(cgrp, j + 2, 0x1000);
+            func_80054904_main(cgrp, j + 2, 0, 9);
+            func_800554C4_main(cgrp, j + 2, 0);
+        }
+        func_80054904_main(cgrp, 0, i * 70 + 55, 200);
+    }
+    HuPrcSleep(20);
+
+    f = 90.0f;
+    count = 0;
+    done = 0;
+    flag = 0;
+    alpha = 255;
+    while (TRUE) {
+        if (f >= 360.0f && flag == 0) {
+            flag = 1;
+            count++;
+        }
+        if (f >= 360.0f) {
+            flag = 0;
+            f -= 360.0f;
+        }
+        if (done == 0 && count != 0) {
+            if (f >= 90.0f && f < 180.0f) {
+                done = 1;
+            }
+        }
+        if (done != 0) {
+            alpha -= 21;
+            if (alpha <= 0) {
+                alpha = 0;
+            }
+        }
+        func_80055458_main(grp, 0, alpha);
+        if (count >= 2) {
+            break;
+        }
+        HuPrcVSleep();
+        f += step;
+    }
+    HuSprScaleSet(grp, 0, 1.0f, 0.0f);
+    HuSprGrpKill(grp);
+    HuSprKill(base);
+    proc->user_data = (void *)1;
+
+    i = 0;
+    while (TRUE) {
+        switch (D_8010BA80_w10[i]) {
+            case 0:
+                for (j = 0; j < 6; j++) {
+                    HuSprAttrSet(spr[2][i], j, 0x8000);
+                }
+                break;
+            case 1:
+                for (j = 0; j < 6; j++) {
+                    HuSprAttrReset(spr[2][i], j, 0x8000);
+                }
+                for (j = 0; j < 4; j++) {
+                    HuSprAttrSet(spr[2][i], j + 2, 0x8000);
+                }
+                HuSprAttrReset(spr[2][i], 2, 0x8000);
+                break;
+            case 2:
+                for (j = 0; j < 6; j++) {
+                    HuSprAttrReset(spr[2][i], j, 0x8000);
+                }
+                for (j = 0; j < 4; j++) {
+                    HuSprAttrSet(spr[2][i], j + 2, 0x8000);
+                }
+                HuSprAttrReset(spr[2][i], 3, 0x8000);
+                break;
+            case 3:
+                for (j = 0; j < 6; j++) {
+                    HuSprAttrReset(spr[2][i], j, 0x8000);
+                }
+                for (j = 0; j < 4; j++) {
+                    HuSprAttrSet(spr[2][i], j + 2, 0x8000);
+                }
+                HuSprAttrReset(spr[2][i], 4, 0x8000);
+                break;
+            case 4:
+                for (j = 0; j < 6; j++) {
+                    HuSprAttrReset(spr[2][i], j, 0x8000);
+                }
+                for (j = 0; j < 4; j++) {
+                    HuSprAttrSet(spr[2][i], j + 2, 0x8000);
+                }
+                HuSprAttrReset(spr[2][i], 5, 0x8000);
+                break;
+            default:
+                goto end;
+        }
+        i++;
+        if (i >= 4) {
+            i = 0;
+            HuPrcVSleep();
+        }
+    }
+end:
+    MBHelpWinKill(help);
+    HuSprKill(num);
+    for (i = 0; i < 4; i++) {
+        HuSprKill(spr[0][i]);
+        HuSprKill(spr[1][i]);
+        HuSprGrpKill(spr[2][i]);
+    }
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80108F28_w10);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80109050_w10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80109444_w10);
+W10SprWork *func_80105FDC_w10(s32, s32, s32);
+void func_80109444_w10(void) {
+    s32 flag;
+    Vec *pp;
+    Vec *dp;
+    Process *prc;
+    W10SprWork *spr;
+    SpaceData *from;
+    SpaceData *to;
+    Object *m1;
+    Object *m2;
+    Vec *src;
+    SpaceData *masu;
+    Vec *v;
+    Process *p;
+    s32 *w1;
+    s32 *w2;
+    s32 *w3;
+    f32 t;
+    f32 k;
+    s16 se;
+    s32 i;
+    s32 j;
+
+    prc = HuPrcCurrentGet();
+    GwSystem.boardData.halfWordBytes[0] = 0;
+    func_80105F20_w10();
+    D_8010BA64_w10 = MBGuideCreate(0, 0);
+    func_8005C060_main(D_8010BA64_w10->amount, 4, 0, 0xB0, 0xC0);
+    HuVecCopyXYZ(&D_8010BA64_w10->obj->scale, 1.1f, 1.1f, 1.1f);
+    D_8010BA64_w10->obj->coords.x -= 1.0f;
+    D_8010BA64_w10->obj->coords.y -= 2.0f;
+    MBGuideFaceCreate(D_8010BA64_w10->obj, 2, 0xF, D_8010B7F8_w10);
+    MBGuidePosSet(D_8010BA64_w10, 0x42, 0);
+    func_8005B63C_main(D_8010BA64_w10->amount, 0x40, 0x40);
+    func_801066E8_w10();
+    func_80106730_w10();
+    HuPrcSleep(3);
+    while (WipeStatGet() != 0) {
+        HuPrcVSleep();
+    }
+    HuPrcSleep(3);
+    W10_MES(0x1608);
+    func_80106838_w10();
+    W10_MES(0x1609);
+    func_8010687C_w10(1);
+    W10_MES(0x160A);
+    func_80106908_w10();
+    HuPrcVSleep();
+    W10_MES(0x160B);
+    spr = func_80105FDC_w10(0, 0x64, 0x5A);
+    W10_MES(0x160C);
+    W10_STEP(2);
+    spr = func_80105FDC_w10(1, 0x64, 0x5A);
+    W10_MES(0x160D);
+    func_80107344_w10(-2);
+    W10_STEP(3);
+    spr = func_80105FDC_w10(2, 0x64, 0x5A);
+    W10_MES(0x160E);
+    W10_STEP(5);
+    spr = func_80105FDC_w10(3, 0x64, 0x5A);
+    W10_MES(0x160F);
+    func_801061E8_w10(spr);
+    func_80106DEC_w10();
+    HuPrcSleep(0xA);
+    W10_MES(0x1610);
+    func_80105F64_w10();
+    func_80106774_w10();
+    func_8010681C_w10(NULL);
+    func_80105FA0_w10();
+    func_801066E8_w10();
+    func_80106730_w10();
+    func_80106838_w10();
+    func_8010687C_w10(4);
+    func_80106908_w10();
+    HuPrcVSleep();
+    spr = func_80105FDC_w10(4, 0x64, 0x5A);
+    W10_MES(0x1611);
+    W10_STEP(5);
+    spr = func_80105FDC_w10(5, 0x64, 0x5A);
+    W10_MES(0x1612);
+    flag = 0;
+    omAddPrcObj(func_80107444_w10, 0x4800, 0, 0)->user_data = &flag;
+    do {
+        HuPrcVSleep();
+    } while (flag == 0);
+    W10_MES(0x1613);
+    flag = 2;
+    do {
+        HuPrcVSleep();
+    } while (flag == 2);
+    HuPrcSleep(4);
+    flag = 0;
+    omAddPrcObj(func_80107780_w10, 0x4800, 0, 0)->user_data = &flag;
+    do {
+        HuPrcVSleep();
+    } while (flag == 0);
+    W10_MES(0x1614);
+    flag = 2;
+    do {
+        HuPrcVSleep();
+    } while (flag == 2);
+    W10_STEP(1);
+    spr = func_80105FDC_w10(9, 0x64, 0x5A);
+    flag = 0;
+    omAddPrcObj(func_80107ABC_w10, 0x4800, 0, 0)->user_data = &flag;
+    while (flag == 0) {
+        HuPrcVSleep();
+    }
+    W10_MES(0x1615);
+    flag = 2;
+    do {
+        HuPrcVSleep();
+    } while (flag == 2);
+    W10_STEP(1);
+    spr = func_80105FDC_w10(6, 0x64, 0x5A);
+    flag = 0;
+    omAddPrcObj(func_80107D64_w10, 0x4800, 0, 0)->user_data = &flag;
+    while (flag == 0) {
+        HuPrcVSleep();
+    }
+    W10_MES(0x1616);
+    flag = 2;
+    do {
+        HuPrcVSleep();
+    } while (flag == 2);
+    func_801061E8_w10(spr);
+    func_80106DEC_w10();
+    func_80105F64_w10();
+    func_80106774_w10();
+    func_8010681C_w10(NULL);
+    func_80105FA0_w10();
+    func_80106730_w10();
+    func_80106838_w10();
+    func_8010687C_w10(1);
+    func_80106908_w10();
+    func_8010AF68_w10(D_8010BA64_w10);
+    func_80106DEC_w10();
+    func_800F7108_shared_board();
+    W10_MES(0x161A);
+    MBStatusDispMoveSet(4);
+    func_8010714C_w10(D_8010BA64_w10, -30);
+    while (func_800F5278_shared_board() != 0) {
+        HuPrcVSleep();
+    }
+    W10_MES(0x161B);
+    HuPrcChildLink(prc, MBMgCallTutorialCreate());
+    HuPrcChildWait();
+    MBStatusColorSet(0, 1);
+    MBStatusColorSet(1, 1);
+    MBStatusColorSet(2, 1);
+    MBStatusColorSet(3, 1);
+    HuPrcSleep(0x1E);
+    MBStatusDispMoveSet(2);
+    MBVsSprCreate();
+    while (func_800F5278_shared_board() != 0) {
+        HuPrcVSleep();
+    }
+    W10_MES(0x161C);
+    MBVsSprKill();
+    MBStatusColorSet(0, 2);
+    MBStatusColorSet(1, 1);
+    MBStatusColorSet(2, 2);
+    MBStatusColorSet(3, 1);
+    MBStatusDispMoveSet(2);
+    MBVsSprCreate();
+    while (func_800F5278_shared_board() != 0) {
+        HuPrcVSleep();
+    }
+    W10_MES(0x161D);
+    MBVsSprKill();
+    MBStatusColorSet(0, 1);
+    MBStatusColorSet(1, 2);
+    MBStatusColorSet(2, 2);
+    MBStatusColorSet(3, 2);
+    MBStatusDispMoveSet(2);
+    MBVsSprCreate();
+    while (func_800F5278_shared_board() != 0) {
+        HuPrcVSleep();
+    }
+    W10_MES(0x161E);
+    MBStatusColorSet(0, 2);
+    MBStatusColorSet(1, 1);
+    MBStatusColorSet(2, 1);
+    MBStatusColorSet(3, 1);
+    W10_MES(0x161F);
+    HuPrcSleep(0xF);
+    HuPrcSleep(1);
+    GwSystem.minigame_index = -1;
+    MBMgCallListCreate(-1);
+    W10_MES(0x1620);
+    func_800E00EC_shared_board();
+    MBStatusDispMoveSet(5);
+    while (GwSystem.minigame_index == -1) {
+        HuPrcVSleep();
+    }
+    MBVsSprKill();
+    MBMgCallClose();
+    W10_MES(0x1621);
+    MBStatusHideAll();
+    func_800E6FCC_shared_board();
+    func_8001FDE8_main(MBPlayerGet(0)->player_obj->omObj1->model[0]);
+    func_8001FDE8_main(MBPlayerGet(1)->player_obj->omObj1->model[0]);
+    func_8001FDE8_main(MBPlayerGet(2)->player_obj->omObj1->model[0]);
+    func_8001FDE8_main(MBPlayerGet(3)->player_obj->omObj1->model[0]);
+    func_8010714C_w10(D_8010BA64_w10, 105);
+    W10_MES(0x1622);
+    func_80106670_w10(0x2D);
+    func_8010669C_w10();
+    {
+        Vec dir;
+        Vec pos;
+
+        from = MBMasuGet(0x2D);
+        to = MBMasuGet(0x15);
+        HuAudFXPlay(0x114);
+        m1 = MBModelCreate(0x32, NULL);
+        MBModelTempAllocFree(m1);
+        dp = &dir;
+        HuVecSubtract(dp, &to->coords, &from->coords);
+        MBVecNormalize(dp);
+        HuVecCopy3F(&m1->rot, dp);
+        m1->scale.y = 0.0f;
+        HuVecCopy3F(&m1->coords, &from->coords);
+        MBMotionSet(m1, -1, 1);
+        func_800D9A40_shared_board(m1);
+        m2 = MBModelCreate(0x35, &D_8010B910_w10);
+        MBModelTempAllocFree(m2);
+        HuVecCopy3F(&m2->rot, dp);
+        HuVecCopy3F(&m2->coords, &from->coords);
+        m2->scale.y = m2->scale.x = m2->scale.z = 1.2f;
+        MBModelDispOff(m2);
+        k = 1.0f / sindf(50.0f);
+        for (t = 0.0f; t < 90.0f; t += 11.25f) {
+            m1->scale.y = sindf(t) * k;
+            m1->scale.x = sindf(t) * k * 0.2f + 0.8f;
+            m1->scale.z = sindf(t) * k * 0.2f + 0.8f;
+            HuPrcVSleep();
+        }
+        for (; t > 50.0f; t -= 11.25f) {
+            m1->scale.y = sindf(t) * k;
+            m1->scale.x = sindf(t) * k * 0.2f + 0.8f;
+            m1->scale.z = sindf(t) * k * 0.2f + 0.8f;
+            HuPrcVSleep();
+        }
+        m1->scale.z = m1->scale.x = m1->scale.y = 1.0f;
+        func_800D9A40_shared_board(m2);
+        MBMotionSet(m1, -1, 0);
+        func_8001C92C_main(m1->omObj1->model[0], 1.2f);
+        while (!MBMotionCheck(m1)) {
+            HuPrcVSleep();
+        }
+        HuAudFXPlay(0x259);
+        MBMotionSet(m2, 0, 0);
+        while (!MBMotionCheck(m2)) {
+            HuPrcVSleep();
+        }
+        MBMotionSet(m2, -1, 2);
+        W10_MES(0x1623);
+        HuPrcSleep(0xA);
+        HuAudFXPlay(0x115);
+        MBMotionSet(m1, -1, 4);
+        func_8001C92C_main(m1->omObj1->model[0], 1.2f);
+        func_8001C6A8_main(m1->omObj1->model[0], D_800CCF58_main[HmfModelData[m1->omObj1->model[0]].unk02].unk02);
+        while (!func_800D9E80_shared_board(m1)) {
+            HuPrcVSleep();
+        }
+        MBModelDispOff(m2);
+        k = 1.0f / sindf(50.0f);
+        for (t = 50.0f; t < 90.0f; t += 11.25f) {
+            m1->scale.y = sindf(t) * k;
+            m1->scale.x = sindf(t) * k * 0.2f + 0.8f;
+            m1->scale.z = sindf(t) * k * 0.2f + 0.8f;
+            HuPrcVSleep();
+        }
+        for (t = 90.0f; t > 0.0f; t -= 11.25f) {
+            m1->scale.y = sindf(t) * k;
+            m1->scale.x = sindf(t) * k * 0.2f + 0.8f;
+            m1->scale.z = sindf(t) * k * 0.2f + 0.8f;
+            HuPrcVSleep();
+        }
+        m1->scale.y = 0.0f;
+        m1->scale.x = 0.0f;
+        m1->scale.z = 0.0f;
+        MBModelKill(m1);
+        MBModelKill(m2);
+        func_80106670_w10(0x2A);
+        func_8010669C_w10();
+        W10_MES(0x1624);
+        HuPrcSleep(0xA);
+        flag = 0;
+        D_8010B918_w10 = 0;
+        omAddPrcObj(func_80107F0C_w10, 0x4800, 0, 0)->user_data = &flag;
+        while (flag == 0) {
+            HuPrcVSleep();
+        }
+        func_80106F7C_w10((W10WindowArgs *)D_8010BA64_w10, 0x1625);
+        flag = 2;
+        do {
+            HuPrcVSleep();
+        } while (flag != 3);
+        flag = 0;
+        D_8010B918_w10 = 1;
+        omAddPrcObj(func_80107F0C_w10, 0x4800, 0, 0)->user_data = &flag;
+        while (flag == 0) {
+            HuPrcVSleep();
+        }
+        func_80107028_w10((W10WindowArgs *)D_8010BA64_w10, 0x1626);
+        flag = 2;
+        do {
+            HuPrcVSleep();
+        } while (flag != 3);
+        W10_MES(0x1627);
+        W10_MES(0x1628);
+        func_80106670_w10(0x25);
+        func_8010669C_w10();
+        HuAudFXPlay(0x159);
+        W10_MES(0x1629);
+        HuPrcSleep(0xA);
+        func_80106670_w10(0x24);
+        func_8010669C_w10();
+        HuAudFXPlay(0x125);
+        m2 = MBModelCreate(0x33, NULL);
+        func_8001C448_main(m2->omObj1->model[0]);
+        MBModelTempAllocFree(m2);
+        HuVecCopyXYZ(&m2->rot, 1.0f, 0.0f, 0.0f);
+        m2->scale.y = 0.0f;
+        HuVecCopy3F(&m2->coords, &MBMasuGet(0x24)->coords);
+        MBMotionSet(m2, -1, 1);
+        MBModelDispOn(m2);
+        k = 1.0f / sindf(50.0f);
+        for (t = 0.0f; t < 90.0f; t += 11.25f) {
+            m2->scale.y = sindf(t) * k;
+            m2->scale.x = sindf(t) * k * 0.99f + 0.01f;
+            m2->scale.z = sindf(t) * k * 0.99f + 0.01f;
+            HuPrcVSleep();
+        }
+        for (; t > 50.0f; t -= 11.25f) {
+            m2->scale.y = sindf(t) * k;
+            m2->scale.x = sindf(t) * k * 0.99f + 0.01f;
+            m2->scale.z = sindf(t) * k * 0.99f + 0.01f;
+            HuPrcVSleep();
+        }
+        m2->scale.z = m2->scale.x = m2->scale.y = 1.0f;
+        MBMotionSet(m2, -1, 0);
+        func_8001C92C_main(m2->omObj1->model[0], 1.2f);
+        while (!MBMotionCheck(m2)) {
+            HuPrcVSleep();
+        }
+        HuAudFXPlay(0x257);
+        i = 0;
+        MBModelDispOn(D_8010BA2C_w10);
+        for (; i < 256; i += 12) {
+            func_8001F9E4_main(D_8010BA2C_w10->omObj1->model[0], i);
+            func_8001F9E4_main(D_8010BA2C_w10->omObj2->model[0], i);
+            HuPrcVSleep();
+        }
+        func_8001F9E4_main(D_8010BA2C_w10->omObj1->model[0], 255);
+        func_8001F9E4_main(D_8010BA2C_w10->omObj2->model[0], 255);
+        W10_MES(0x162A);
+        for (i = 255; i >= 0; i -= 12) {
+            func_8001F9E4_main(D_8010BA2C_w10->omObj1->model[0], i);
+            func_8001F9E4_main(D_8010BA2C_w10->omObj2->model[0], i);
+            HuPrcVSleep();
+        }
+        func_8001F9E4_main(D_8010BA2C_w10->omObj1->model[0], 0);
+        func_8001F9E4_main(D_8010BA2C_w10->omObj2->model[0], 0);
+        MBModelDispOff(D_8010BA2C_w10);
+        HuAudFXPlay(0x126);
+        MBMotionSet(m2, -1, 4);
+        func_8001C92C_main(m2->omObj1->model[0], 1.2f);
+        func_8001C6A8_main(m2->omObj1->model[0], D_800CCF58_main[HmfModelData[m2->omObj1->model[0]].unk02].unk02);
+        while (!func_800D9E80_shared_board(m2)) {
+            HuPrcVSleep();
+        }
+        k = 1.0f / sindf(50.0f);
+        for (t = 50.0f; t < 90.0f; t += 11.25f) {
+            m2->scale.y = sindf(t) * k;
+            m2->scale.x = sindf(t) * k * 0.2f + 0.8f;
+            m2->scale.z = sindf(t) * k * 0.2f + 0.8f;
+            HuPrcVSleep();
+        }
+        for (t = 90.0f; t > 0.0f; t -= 11.25f) {
+            m2->scale.y = sindf(t) * k;
+            m2->scale.x = sindf(t) * k * 0.2f + 0.8f;
+            m2->scale.z = sindf(t) * k * 0.2f + 0.8f;
+            HuPrcVSleep();
+        }
+        m2->scale.y = 0.0f;
+        m2->scale.x = 0.0f;
+        m2->scale.z = 0.0f;
+        MBModelKill(m2);
+        func_8010714C_w10(D_8010BA64_w10, -30);
+        func_80106670_w10(0x22);
+        func_8010669C_w10();
+        D_8010BA20_w10 = 1;
+        for (j = 0; j < 4; j++) {
+            D_8010BA80_w10[j] = 0;
+        }
+        D_8010BA78_w10 = omAddPrcObj(func_801084CC_w10, 0x4800, 0, 0);
+        while (D_8010BA78_w10->user_data == NULL) {
+            HuPrcVSleep();
+        }
+        W10_MES(0x162B);
+        W10_MES(0x162C);
+        D_8010BA80_w10[0] = 1;
+        D_8010BA80_w10[1] = 1;
+        D_8010BA80_w10[2] = 1;
+        p = omAddPrcObj(func_80109050_w10, 0x4800, 0, 0x40);
+        w1 = HuMemMemoryAlloc(p->heap, 0x20);
+        p->user_data = w1;
+        w1[0] = 0;
+        w1[1] = 0;
+        w1[2] = 0;
+        w1[3] = 0;
+        p = omAddPrcObj(func_80109050_w10, 0x4800, 0, 0x40);
+        w2 = HuMemMemoryAlloc(p->heap, 0x20);
+        p->user_data = w2;
+        w2[0] = 1;
+        w2[1] = 0;
+        w2[2] = 0;
+        w2[3] = 0;
+        p = omAddPrcObj(func_80109050_w10, 0x4800, 0, 0x40);
+        w3 = HuMemMemoryAlloc(p->heap, 0x20);
+        p->user_data = w3;
+        w3[0] = 2;
+        w3[1] = 0;
+        w3[2] = 1;
+        w3[3] = 0;
+        se = HuAudFXPlay(0x185);
+        D_8010BA94_w10 = 1;
+        masu = MBMasuGet(0x26);
+        pp = &pos;
+        src = &masu->coords;
+        HuVecCopy3F(pp, src);
+        pos.x += 100.0f;
+        v = &D_8010BA90_w10->coords;
+        HuPrcChildLink(HuPrcCurrentGet(), func_800ED5E0_shared_board(v, pp, v, 2.0f));
+        func_80106670_w10(-2);
+        HuVecCopy3F(&D_8010BA58_w10, &MBMasuGet(0x22)->coords);
+        MBCameraFocusVecSet(&D_8010BA58_w10);
+        HuPrcChildLink(HuPrcCurrentGet(), func_800ED5E0_shared_board(&D_8010BA58_w10, src, &D_8010BA58_w10, 2.0f));
+        HuPrcChildWait();
+        func_8004AEF0_main(se, 0x1E);
+        D_8010BA80_w10[0] = -1;
+        D_8010BA20_w10 = 0;
+        func_8010714C_w10(D_8010BA64_w10, 105);
+        W10_MES(0x162D);
+        func_80106314_w10(0xA0, 0x4C);
+        HuPrcSleep(0xA);
+        func_80106230_w10(0, 0xA0, 0x4C);
+        W10_MES(0x162E);
+        func_8010649C_w10();
+        func_80106230_w10(1, 0xA0, 0x4C);
+        W10_MES(0x162F);
+        func_8010649C_w10();
+        func_80106230_w10(2, 0xA0, 0x4C);
+        W10_MES(0x1630);
+        func_8010649C_w10();
+        HuPrcSleep(0xA);
+        func_801064C8_w10();
+        HuPrcSleep(0xA);
+        W10_MES(0x1631);
+        W10_MES(0x1632);
+        MBGuideFaceSet(D_8010BA64_w10->obj, D_8010B810_w10);
+        HuPrcSleep(0x1E);
+        HuAudSeqFadeOut(0x3C);
+        WipeCreateOut(2, 0x10);
+        WipeColorSet(0xFF, 0xFF, 0xFF);
+        HuPrcSleep(0x10);
+        MBGuideKill(D_8010BA64_w10);
+        MBExit();
+        func_800F884C_shared_board();
+        omOvlReturnEx(1);
+        omOvlKill();
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_8010AF68_w10);
 

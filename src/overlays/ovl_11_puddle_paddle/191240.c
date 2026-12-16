@@ -9,27 +9,125 @@ typedef struct UnkPuddlePaddle {
     /* 0x0E */ s16 unk_0E;
 } UnkPuddlePaddle; // size >= 0x10
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801059A0_puddle_paddle);
+void func_801059BC_puddle_paddle(void);
+
+void func_8010BC14_puddle_paddle(s32);
+void func_80110714_puddle_paddle(s32);
+
+extern u8 D_800D2008_main;
+
+typedef struct {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} RGBA;
+
+void func_80105CBC_puddle_paddle(void);
+
+void func_80105C84_puddle_paddle(omObjData *obj);
+
+typedef struct PuddlePaddleSprite {
+    /* 0x00 */ s8 active;
+    /* 0x01 */ u8 sprite;
+    /* 0x02 */ char unk_02[6];
+} PuddlePaddleSprite; // sizeof 0x8
+
+extern PuddlePaddleSprite *D_80111664_puddle_paddle;
+
+typedef struct PuddlePaddleBuf {
+    /* 0x00 */ char unk_00[4];
+    /* 0x04 */ void *buf;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk_0A[6];
+    /* 0x10 */ u8 dirty;
+    /* 0x11 */ char unk_11[3];
+} PuddlePaddleBuf; // sizeof 0x14
+
+extern PuddlePaddleBuf *D_8011166C_puddle_paddle;
+
+typedef struct PuddleEntry24 {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s16 model;
+    /* 0x0E */ char unk0E[0x16];
+} PuddleEntry24;
+extern PuddleEntry24 *D_80111668_puddle_paddle;
+
+void func_80105CE0_puddle_paddle(void);
+void func_8010C16C_puddle_paddle(void);
+void func_8010C664_puddle_paddle(void);
+void func_8010CCF0_puddle_paddle(void);
+
+void func_80110D3C_puddle_paddle(HuMtx4F);
+
+typedef struct PuddlePaddleF410Arg {
+    /* 0x00 */ char unk00[5];
+    /* 0x05 */ s8 index;
+} PuddlePaddleF410Arg;
+void func_8010BAA8_puddle_paddle(s8);
+
+typedef struct PuddleExitWork {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s8 state;
+} PuddleExitWork;
+
+extern void *D_80111660_puddle_paddle;
+
+typedef struct PuddleTrail {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 *buf;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec rot;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ s16 unk28;
+} PuddleTrail;
+
+void func_801059A0_puddle_paddle(void) {
+    func_801059BC_puddle_paddle();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801059BC_puddle_paddle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105B94_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105C3C_puddle_paddle);
+void func_80105C3C_puddle_paddle(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_80105C84_puddle_paddle;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105C84_puddle_paddle);
+void func_80105C84_puddle_paddle(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = (void *)func_80105CBC_puddle_paddle;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105CBC_puddle_paddle);
+void func_80105CBC_puddle_paddle(void) {
+    osViBlack(0U);
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105CE0_puddle_paddle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80105DBC_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106028_puddle_paddle);
+void func_80106028_puddle_paddle(omObjData *obj) {
+    func_8010BC14_puddle_paddle((s8)obj->work[1]);
+    func_80105CE0_puddle_paddle();
+    func_8010C16C_puddle_paddle();
+    func_8010C664_puddle_paddle();
+    func_8010CCF0_puddle_paddle();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106064_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106958_puddle_paddle);
+void func_80106958_puddle_paddle(s32 arg0) {
+    func_8010BC14_puddle_paddle(2);
+    func_80110714_puddle_paddle(arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106988_puddle_paddle);
 
@@ -39,13 +137,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80106CE4_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801073AC_puddle_paddle);
+void func_801073AC_puddle_paddle(omObjData *obj) {
+    func_8010BC14_puddle_paddle((s8)obj->work[1]);
+    func_800E4E30_minigame(obj);
+    func_80110714_puddle_paddle((s32)obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801073E4_puddle_paddle);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107588_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801075B8_puddle_paddle);
+void func_801075B8_puddle_paddle(void) {
+    Center.x = 0.0f;
+    Center.y = 280.0f;
+    Center.z = 102.0f;
+    CRot.x = 321.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    CZoom = 2970.0f;
+    func_8010BAA8_puddle_paddle(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107638_puddle_paddle);
 
@@ -55,7 +166,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801079
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107B2C_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107DB0_puddle_paddle);
+void func_80107DB0_puddle_paddle(omObjData *obj, PuddleExitWork *work) {
+    switch (work->state) {
+        case 0:
+            WipeCreateOut(0, 20);
+            work->state = 1;
+            break;
+        case 1:
+            if (WipeStatGet() == 0) {
+                omOvlReturnEx(1);
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80107E1C_puddle_paddle);
 
@@ -77,7 +200,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801094
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80109718_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80109804_puddle_paddle);
+void func_80109804_puddle_paddle(UnkPuddlePaddle *arg0, s16 arg1, u8 arg2) {
+    arg0->unk_08 = arg2;
+    arg0->unk_0C = arg1;
+    arg0->unk_0A = arg1;
+}
 
 void func_80109814_puddle_paddle(UnkPuddlePaddle *arg0, s16 arg1) {
     arg0->unk_0E = arg1;
@@ -95,7 +222,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010AB
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010B574_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010B820_puddle_paddle);
+void func_8010B820_puddle_paddle(void) {
+    D_80111664_puddle_paddle = HuMemAllocTag(20 * sizeof(PuddlePaddleSprite), 0x7918);
+    memset(D_80111664_puddle_paddle, 0, 20 * sizeof(PuddlePaddleSprite));
+    D_80111660_puddle_paddle = HuMemAllocTag(0x280, 0x7918);
+    memset(D_80111660_puddle_paddle, 0, 0x280);
+    D_80111668_puddle_paddle = HuMemAllocTag(0x240, 0x7918);
+    memset(D_80111668_puddle_paddle, 0, 0x240);
+    D_8011166C_puddle_paddle = HuMemAllocTag(0xA0, 0x7918);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010B8B4_puddle_paddle);
 
@@ -105,7 +240,12 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BA
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BB00_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BBB4_puddle_paddle);
+void func_8010BBB4_puddle_paddle(s8 id) {
+    PuddlePaddleBuf *entry = &D_8011166C_puddle_paddle[id];
+
+    memset(entry->buf, 0, entry->count * 0x44);
+    entry->dirty = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BC14_puddle_paddle);
 
@@ -113,9 +253,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BD
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BEE8_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C088_puddle_paddle);
+void func_8010C088_puddle_paddle(s16 id, s32 x, s32 y) {
+    PuddlePaddleSprite *entry = &D_80111664_puddle_paddle[id];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C11C_puddle_paddle);
+    if (entry->active != 0) {
+        func_80054FF8_main(entry->sprite, 0, 0);
+        HuSprAttrReset(entry->sprite, 0, 0x8000);
+        func_80054904_main(entry->sprite, 0, x, y);
+        entry->active = 2;
+    }
+}
+
+void func_8010C11C_puddle_paddle(s16 id) {
+    PuddlePaddleSprite *entry = &D_80111664_puddle_paddle[id];
+
+    if (entry->active != 0) {
+        HuSprAttrSet(entry->sprite, 0, 0x8000);
+        entry->active = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C16C_puddle_paddle);
 
@@ -137,9 +293,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CA
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CAD4_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CC64_puddle_paddle);
+PuddleEntry24 *func_8010CC64_puddle_paddle(s16 index) {
+    if (index >= 16) {
+        return NULL;
+    }
+    return &D_80111668_puddle_paddle[index];
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CC9C_puddle_paddle);
+HmfModel *func_8010CC9C_puddle_paddle(s16 index) {
+    if (index >= 16) {
+        return NULL;
+    }
+    return &HmfModelData[D_80111668_puddle_paddle[index].model];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CCF0_puddle_paddle);
 
@@ -149,23 +315,71 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010D5
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010E1FC_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010EDE8_puddle_paddle);
+void func_8010EDE8_puddle_paddle(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2) {
+    HmfModel *model = &HmfModelData[modelId];
+    HmfData *temp_s2 = model->hmf;
+    Gfx *temp_s0 = temp_s2->unk3C->unk00[D_800D2008_main + 1];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010EEB8_puddle_paddle);
+    temp_s2->unk3C->unk00[0] = temp_s0;
+    gDPPipeSync(&temp_s0[0]);
+    gSPSegment(&temp_s0[1], 0x02, osVirtualToPhysical(arg1->unk00[arg2].unk00));
+    gSPDisplayList(&temp_s0[2], osVirtualToPhysical(temp_s2->unk3C->unk10));
+    gDPPipeSync(&temp_s0[3]);
+    gSPEndDisplayList(&temp_s0[4]);
+}
+
+void func_8010EEB8_puddle_paddle(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3) {
+    HmfModel *model = &HmfModelData[modelId];
+    HmfData *temp_s3 = model->hmf;
+    HmfModelData_Unk64_Unk3C_Struct *temp_v1 = temp_s3->unk3C;
+    Gfx *temp_s0 = temp_v1->unk00[D_800D2008_main + 1];
+
+    temp_v1->unk00[0] = temp_s0;
+    gDPPipeSync(&temp_s0[0]);
+    gSPSegment(&temp_s0[1], 0x02, osVirtualToPhysical(arg1->unk00[arg2].unk00));
+    gSPDisplayList(&temp_s0[2], osVirtualToPhysical(temp_s3->unk3C->unk10));
+    gDPSetPrimColor(&temp_s0[3], 0, 0, arg3->r, arg3->g, arg3->b, arg3->a);
+    gDPPipeSync(&temp_s0[4]);
+    gSPDisplayList(&temp_s0[5], osVirtualToPhysical(temp_s3->unk3C->unk14));
+    gDPPipeSync(&temp_s0[6]);
+    gSPEndDisplayList(&temp_s0[7]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010EFEC_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F410_puddle_paddle);
+void func_8010F410_puddle_paddle(s32 unused, PuddlePaddleF410Arg *arg) {
+    func_8010BAA8_puddle_paddle(arg->index);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F42C_puddle_paddle);
+s32 func_8010F42C_puddle_paddle(void) {
+    s32 sp0[6];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F43C_puddle_paddle);
+    return 0;
+}
+
+s32 func_8010F43C_puddle_paddle(void) {
+    s32 sp0[6];
+
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F44C_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F4DC_puddle_paddle);
+void func_8010F4DC_puddle_paddle(void) {
+    s32 sp0[8];
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F4E8_puddle_paddle);
+void func_8010F4E8_puddle_paddle(PuddleTrail *trail, s32 length, f32 arg2, s16 arg3) {
+    if (trail != NULL) {
+        trail->count = length + 1;
+        trail->buf = HuMemAllocTag(trail->count * sizeof(s16), 0x7918);
+        memset(trail->buf, -1, trail->count * sizeof(s16));
+        trail->pos.x = trail->pos.y = trail->pos.z = 0.0f;
+        trail->rot.x = trail->rot.y = trail->rot.z = 0.0f;
+        trail->unk24 = arg2;
+        trail->unk28 = arg3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F580_puddle_paddle);
 
@@ -181,11 +395,38 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801101
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110284_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_801104C8_puddle_paddle);
+f32 func_801104C8_puddle_paddle(Object *obj, Vec *a, Vec *b) {
+    Vec origin;
+    Vec da;
+    Vec db;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110524_puddle_paddle);
+    origin.x = obj->coords.x;
+    origin.z = obj->coords.z;
+    da.x = a->x - origin.x;
+    da.z = a->z - origin.z;
+    db.x = b->x - origin.x;
+    db.z = b->z - origin.z;
+    return da.z * db.x - da.x * db.z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8011059C_puddle_paddle);
+u8 func_80110524_puddle_paddle(f32 *out, u8 *timer, f32 start, f32 end, f32 duration) {
+    f32 t = *timer / duration;
+
+    *out = start + (end - start) * t;
+    if (++(*timer) > duration) {
+        *timer = 0;
+        *out = end;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+f32 func_8011059C_puddle_paddle(f32 t, f32 p0, f32 p1, f32 p2) {
+    if (t > 1.0f) {
+        t = 1.0f;
+    }
+    return (1.0f - t) * (1.0f - t) * p0 + 2.0f * (1.0f - t) * t * p1 + t * t * p2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110608_puddle_paddle);
 
@@ -197,17 +438,49 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110BBC_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110D3C_puddle_paddle);
+void func_80110D3C_puddle_paddle(HuMtx4F mtx) {
+    f32 *elems = (f32 *)mtx;
+    s16 i;
+    s16 j;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110DC4_puddle_paddle);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            elems[i * 4 + j] = 0.0f;
+        }
+        elems[i * 5] = 1.0f;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110E1C_puddle_paddle);
+void func_80110DC4_puddle_paddle(HuMtx4F mtx, f32 x, f32 y, f32 z) {
+    func_80110D3C_puddle_paddle(mtx);
+    mtx[3][0] = x;
+    mtx[3][1] = y;
+    mtx[3][2] = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110E84_puddle_paddle);
+void func_80110E1C_puddle_paddle(HuMtx4F mtx, f32 angle) {
+    func_80110D3C_puddle_paddle(mtx);
+    mtx[1][1] = cosdf(angle);
+    mtx[1][2] = sindf(angle);
+    mtx[2][1] = -sindf(angle);
+    mtx[2][2] = cosdf(angle);
+}
+
+void func_80110E84_puddle_paddle(HuMtx4F mtx, f32 angle) {
+    func_80110D3C_puddle_paddle(mtx);
+    mtx[0][0] = cosdf(angle);
+    mtx[0][2] = -sindf(angle);
+    mtx[2][0] = sindf(angle);
+    mtx[2][2] = cosdf(angle);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110EEC_puddle_paddle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110FA0_puddle_paddle);
+void func_80110FA0_puddle_paddle(f32 mtx[4][4], f32 *out) {
+    *out++ = mtx[3][0] * mtx[0][0] + mtx[3][1] * mtx[1][0] + mtx[3][2] * mtx[2][0];
+    *out++ = mtx[3][0] * mtx[0][1] + mtx[3][1] * mtx[1][1] + mtx[3][2] * mtx[2][1];
+    *out = mtx[3][0] * mtx[0][2] + mtx[3][1] * mtx[1][2] + mtx[3][2] * mtx[2][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80111038_puddle_paddle);
 

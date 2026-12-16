@@ -90,7 +90,16 @@ void func_8004CEA4_main() {
     D_800CE194_main->work[0] = D_800D6AB8_main;
 }
 
-INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004CF00_main);
+void func_8004CF00_main(omObjData *arg0) {
+    u32 *temp_v1;
+
+    temp_v1 = arg0->work;
+    if (arg0->work[0] == 0) {
+        D_800D530C_main = 1;
+        return;
+    }
+    *temp_v1 -= 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/4BF40", func_8004CF30_main);
 

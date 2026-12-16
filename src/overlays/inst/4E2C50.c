@@ -1,5 +1,35 @@
 #include "common.h"
 
+extern s8 D_8010D550_inst;
+extern s8 D_8010D551_inst;
+extern s8 D_8010D5B0_inst;
+extern s16 D_8010DCA8_inst;
+extern s8 D_8010D408_inst;
+extern s32 D_8010D440_inst;
+
+extern void (*D_8010DC94_inst)(void);
+
+void func_8010AC30_inst(void);
+
+typedef struct InstSpriteTable {
+    /* 0x00 */ s16 index;
+    /* 0x02 */ char unk02[0x16];
+    /* 0x18 */ s16 groups[0x20];
+    /* 0x58 */ f32 x;
+    /* 0x5C */ f32 y;
+} InstSpriteTable;
+extern InstSpriteTable D_8010DCE0_inst;
+
+extern void (*D_8010DCA4_inst)(void);
+void func_8010BE78_inst(void);
+
+extern InstSpriteTable D_8010DD58_inst;
+
+u16 func_8010C8E0_inst(s32);
+void func_8010D044_inst(void);
+void func_8010C124_inst(void);
+extern s8 D_8010D409_inst;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109A90_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_80109E94_inst);
@@ -10,116 +40,5 @@ INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010A000_inst);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010A0E8_inst);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010A1BC_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010A1D0_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010A750_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010AC04_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010AC30_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010AD78_inst);
-
-void func_8010B038_inst(void) {
+void func_8010A1BC_inst(void) {
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010D9C8_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010D9E8_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DA24_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DA34_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DA44_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DA54_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DA64_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DA74_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DA84_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DA94_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DAA4_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DAB0_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DABC_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DAC8_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010B040_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010B0FC_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010B10C_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010B118_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010B124_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010B2A4_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010B628_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010B990_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010BE28_inst);
-
-void func_8010BE70_inst(void) {
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010BE78_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DAF8_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DB04_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DB10_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DB1C_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DB24_inst);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E2C50", D_8010DB30_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C124_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C55C_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C5C4_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C848_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C890_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C8B4_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C8D0_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010C8E0_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CA74_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CBB8_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CC14_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CDE4_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CED0_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CF14_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CF98_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010CFF4_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010D044_inst);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4E2C50", func_8010D1D4_inst);

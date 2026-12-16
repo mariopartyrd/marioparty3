@@ -23,7 +23,9 @@ typedef struct {
     char unk24[4];
     s16 unk28;
     s16 unk2A;
-    char unk2C[0x24];
+    char unk2C[2];
+    u16 unk2E;
+    char unk30[0x20];
     s32 unk50;
     HmfModelData_Unk64_Unk60_Unk54_Struct* unk54;
     char unk58[0x10];
@@ -79,7 +81,10 @@ typedef struct {
     /* 0x10 */ s16 unk10;
     /* 0x12 */ s16 unk12;  // Changed from char[2] since it's used as s16
     /* 0x14 */ s16 unk14;
-    /* 0x16 */ char unk16[0xA];
+    /* 0x16 */ char unk16[2];
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s16 unk1A;
+    /* 0x1C */ char unk1C[4];
     /* 0x20 */ s16 unk20;
     /* 0x22 */ char unk22[0x16];
     /* 0x38 */ s32 unk38;
@@ -103,7 +108,8 @@ typedef struct {
     /* 0xAC */ f32 unkAC;
     /* 0xB0 */ char unkB0[4];
     /* 0xB4 */ s32 unkB4;
-    /* 0xB8 */ char unkB8[8];
+    /* 0xB8 */ char unkB8[4];
+    /* 0xBC */ void* unkBC; // camera data
     /* 0xC0 */ void* unkC0; // light data only?
     /* 0xC4 */ char unkC4[4];
     /* 0xC8 */ s32 unkC8;

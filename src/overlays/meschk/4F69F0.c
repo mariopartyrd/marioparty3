@@ -1,4 +1,11 @@
 #include "common.h"
+typedef struct MesChkEntry {
+    /* 0x00 */ u8 *name;
+    /* 0x04 */ u32 start;
+    /* 0x08 */ u32 end;
+} MesChkEntry;
+extern MesChkEntry D_80106518_meschk[];
+void func_80060858_main(s16, s32);
 
 extern u16 omdispinfo;
 extern s16 D_800A1786_main;
@@ -55,7 +62,154 @@ void func_80105B50_meschk() {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/meschk/4F69F0", func_80105B8C_meschk);
+void func_80105B8C_meschk(void) {
+    s16 pos[2];
+    s16 win2;
+    s16 win;
+    s16 count;
+    s16 done;
+    MesChkEntry *e;
+    u8 *mes;
+    u8 *p;
+    s16 i;
+    s16 idx;
+    s16 msg;
+    s32 big;
+    s16 noWait;
+
+    for (count = 0; D_80106518_meschk[count].start != 0xFFFF; count++) {
+    }
+    win = func_80061188_main(-1, 60, 20, 200, 20, 0);
+    func_80061388_main(win);
+    idx = 0;
+    done = 0;
+    do {
+        e = &D_80106518_meschk[idx];
+        for (i = 0; i < strlen(e->name); i++) {
+            if (e->name[i] == '.') {
+                e->name[i] = 0x85;
+            }
+            if (e->name[i] == '!') {
+                e->name[i] = 0xC2;
+            }
+            if (e->name[i] == '_' || e->name[i] == '-') {
+                e->name[i] = '=';
+            }
+        }
+        func_8005D294_main(win);
+        func_8005B43C_main(win, (s32)e->name, -1, -1);
+        if (e->end == 0) {
+            e->end = e->start;
+        }
+        func_800604A8_main(pos, e->start, e->end);
+        mes = func_800364DC_main((void *)e->start);
+        for (i = 0, p = mes; i < 5; i++, p++) {
+            if ((p[0] == 0x10 || p[0] == 0x20 || p[0] == 0x1A) &&
+                (p[1] == 0x10 || p[1] == 0x20 || p[1] == 0x1A) &&
+                (p[2] == 0x10 || p[2] == 0x20 || p[2] == 0x1A)) {
+                break;
+            }
+        }
+        func_800365E8_main(mes);
+        if (i == 5) {
+            win2 = func_80061188_main(0, 50, 44, pos[0], pos[1], 0);
+            big = 0;
+        } else {
+            win2 = func_80061188_main(7, 50, 44, pos[0], pos[1], 0);
+            big = 1;
+        }
+        func_80060858_main(win2, 0x3F);
+        func_8005FBF8_main(win2, 0xC0, 0x20, 0xC0);
+        func_80061388_main(win2);
+        msg = e->start;
+        while (msg <= e->end) {
+            func_8005D294_main(win2);
+            mes = func_800364DC_main((void *)msg);
+            p = mes;
+            noWait = 0;
+            while (*p != 0) {
+                if (*p == 0xFF) {
+                    noWait = 1;
+                    break;
+                }
+                p += (*p == 0x18);
+                p++;
+            }
+            p = mes;
+            for (i = 0; i < 5; i++, p++) {
+                if ((p[0] == 0x10 || p[0] == 0x20 || p[0] == 0x1A) &&
+                    (p[1] == 0x10 || p[1] == 0x20 || p[1] == 0x1A) &&
+                    (p[2] == 0x10 || p[2] == 0x20 || p[2] == 0x1A)) {
+                    break;
+                }
+            }
+            if ((big == 1) & (i == 5)) {
+                func_80061934_main(win2, 0);
+                big = 0;
+            } else if ((i != 5) & (big != 1)) {
+                func_80061934_main(win2, 7);
+                big = 1;
+            }
+            func_800365E8_main(mes);
+            func_8005B43C_main(win2, msg, -1, -1);
+            while (func_8005E0C0_main(win2) != 0) {
+                HuPrcVSleep();
+            }
+            if (D_800CC69C_main[win2].unk_30 != 0) {
+                func_8005E1D8_main(win2, 0, 0);
+            } else if (noWait == 0) {
+                while (!(D_800D5558_main[0] & 0xC03F)) {
+                    HuPrcVSleep();
+                }
+            }
+            if ((D_800CC69C_main[win2].unkA8 & 0x4000) || (D_800D5558_main[0] & 0x4000)) {
+                if (e->start < msg) {
+                    msg -= 2;
+                } else {
+                    msg -= 1;
+                }
+            }
+            if ((D_800CC69C_main[win2].unkA8 & 8) || (D_800D5558_main[0] & 8)) {
+                if (idx != 0) {
+                    idx -= 2;
+                } else {
+                    idx -= 1;
+                }
+                break;
+            }
+            if ((D_800CC69C_main[win2].unkA8 & 4) || (D_800D5558_main[0] & 4)) {
+                break;
+            }
+            if ((D_800CC69C_main[win2].unkA8 & 2) || (D_800D5558_main[0] & 2)) {
+                if (idx - 5 >= 0) {
+                    idx -= 6;
+                } else {
+                    idx = -1;
+                }
+                break;
+            }
+            if ((D_800CC69C_main[win2].unkA8 & 1) || (D_800D5558_main[0] & 1)) {
+                if (idx + 5 < count) {
+                    idx += 4;
+                } else {
+                    idx = count - 1;
+                }
+                break;
+            }
+            if ((D_800CDA7C_main[0] & 0x30) == 0x30) {
+                done = 1;
+                break;
+            }
+            msg++;
+        }
+        func_8005F364_main(win2);
+        D_800CC69C_main[win2].unkA8 = 0;
+        idx++;
+        if (idx >= count) {
+            idx--;
+        }
+    } while (done == 0);
+}
 
 void func_80106334_meschk(omObjData *arg0) {
     if ((D_80106500_meschk != 0) || (D_800D530C_main != 0)) {

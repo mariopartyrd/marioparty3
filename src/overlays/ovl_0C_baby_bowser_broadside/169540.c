@@ -1,16 +1,89 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109ED0_baby_bowser_broadside);
+extern u8 D_800D2008_main;
+
+typedef struct {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} RGBA;
+
+typedef struct BabyBowserBroadsideSprite {
+    /* 0x00 */ s8 active;
+    /* 0x01 */ u8 sprite;
+    /* 0x02 */ char unk_02[6];
+} BabyBowserBroadsideSprite; // sizeof 0x8
+
+extern BabyBowserBroadsideSprite *D_80110018_baby_bowser_broadside;
+
+typedef struct BabyBowserBroadsideBuf {
+    /* 0x00 */ char unk_00[4];
+    /* 0x04 */ void *buf;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk_0A[6];
+    /* 0x10 */ u8 dirty;
+    /* 0x11 */ char unk_11[3];
+} BabyBowserBroadsideBuf; // sizeof 0x14
+
+extern BabyBowserBroadsideBuf *D_80110014_baby_bowser_broadside;
+
+typedef struct BroadsideEntry24 {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s16 model;
+    /* 0x0E */ char unk0E[0x16];
+} BroadsideEntry24;
+extern BroadsideEntry24 *D_80110010_baby_bowser_broadside;
+
+typedef struct BroadsideTask {
+    /* 0x00 */ char unk00[0x40];
+    /* 0x40 */ void (*func)(void);
+} BroadsideTask;
+extern void *D_80110020_baby_bowser_broadside;
+void func_8010DE70_baby_bowser_broadside(void);
+
+void func_8010F878_baby_bowser_broadside(HuMtx4F);
+
+extern void *D_8011001C_baby_bowser_broadside;
+
+typedef struct BroadsideTrail {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 *buf;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec rot;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ s16 unk28;
+} BroadsideTrail;
+
+void func_80109ED0_baby_bowser_broadside(void) {
+    D_80110018_baby_bowser_broadside = HuMemAllocTag(14 * sizeof(BabyBowserBroadsideSprite), 0x7918);
+    memset(D_80110018_baby_bowser_broadside, 0, 14 * sizeof(BabyBowserBroadsideSprite));
+    D_8011001C_baby_bowser_broadside = HuMemAllocTag(0x1C0, 0x7918);
+    memset(D_8011001C_baby_bowser_broadside, 0, 0x1C0);
+    D_80110010_baby_bowser_broadside = HuMemAllocTag(8 * sizeof(BroadsideEntry24), 0x7918);
+    memset(D_80110010_baby_bowser_broadside, 0, 8 * sizeof(BroadsideEntry24));
+    D_80110014_baby_bowser_broadside = HuMemAllocTag(7 * sizeof(BabyBowserBroadsideBuf), 0x7918);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_80109F64_baby_bowser_broadside);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A0B4_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A158_baby_bowser_broadside);
+void func_8010A158_baby_bowser_broadside(s8 id, void *buf) {
+    memset(buf, 0, 0x44);
+    D_80110014_baby_bowser_broadside[id].dirty = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A1B0_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A264_baby_bowser_broadside);
+void func_8010A264_baby_bowser_broadside(s8 id) {
+    BabyBowserBroadsideBuf *entry = &D_80110014_baby_bowser_broadside[id];
+
+    memset(entry->buf, 0, entry->count * 0x44);
+    entry->dirty = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A2C4_baby_bowser_broadside);
 
@@ -18,9 +91,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A598_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A738_baby_bowser_broadside);
+void func_8010A738_baby_bowser_broadside(s16 id, s32 x, s32 y) {
+    BabyBowserBroadsideSprite *entry = &D_80110018_baby_bowser_broadside[id];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A7CC_baby_bowser_broadside);
+    if (entry->active != 0) {
+        func_80054FF8_main(entry->sprite, 0, 0);
+        HuSprAttrReset(entry->sprite, 0, 0x8000);
+        func_80054904_main(entry->sprite, 0, x, y);
+        entry->active = 2;
+    }
+}
+
+void func_8010A7CC_baby_bowser_broadside(s16 id) {
+    BabyBowserBroadsideSprite *entry = &D_80110018_baby_bowser_broadside[id];
+
+    if (entry->active != 0) {
+        HuSprAttrSet(entry->sprite, 0, 0x8000);
+        entry->active = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010A81C_baby_bowser_broadside);
 
@@ -42,9 +131,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B198_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B328_baby_bowser_broadside);
+BroadsideEntry24 *func_8010B328_baby_bowser_broadside(s16 index) {
+    if (index >= 8) {
+        return NULL;
+    }
+    return &D_80110010_baby_bowser_broadside[index];
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B360_baby_bowser_broadside);
+HmfModel *func_8010B360_baby_bowser_broadside(s16 index) {
+    if (index >= 8) {
+        return NULL;
+    }
+    return &HmfModelData[D_80110010_baby_bowser_broadside[index].model];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B3B4_baby_bowser_broadside);
 
@@ -54,13 +153,43 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010C8D4_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010D4C0_baby_bowser_broadside);
+void func_8010D4C0_baby_bowser_broadside(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2) {
+    HmfModel *model = &HmfModelData[modelId];
+    HmfData *temp_s2 = model->hmf;
+    Gfx *temp_s0 = temp_s2->unk3C->unk00[D_800D2008_main + 1];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010D590_baby_bowser_broadside);
+    temp_s2->unk3C->unk00[0] = temp_s0;
+    gDPPipeSync(&temp_s0[0]);
+    gSPSegment(&temp_s0[1], 0x02, osVirtualToPhysical(arg1->unk00[arg2].unk00));
+    gSPDisplayList(&temp_s0[2], osVirtualToPhysical(temp_s2->unk3C->unk10));
+    gDPPipeSync(&temp_s0[3]);
+    gSPEndDisplayList(&temp_s0[4]);
+}
+
+void func_8010D590_baby_bowser_broadside(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3) {
+    HmfModel *model = &HmfModelData[modelId];
+    HmfData *temp_s3 = model->hmf;
+    HmfModelData_Unk64_Unk3C_Struct *temp_v1 = temp_s3->unk3C;
+    Gfx *temp_s0 = temp_v1->unk00[D_800D2008_main + 1];
+
+    temp_v1->unk00[0] = temp_s0;
+    gDPPipeSync(&temp_s0[0]);
+    gSPSegment(&temp_s0[1], 0x02, osVirtualToPhysical(arg1->unk00[arg2].unk00));
+    gSPDisplayList(&temp_s0[2], osVirtualToPhysical(temp_s3->unk3C->unk10));
+    gDPSetPrimColor(&temp_s0[3], 0, 0, arg3->r, arg3->g, arg3->b, arg3->a);
+    gDPPipeSync(&temp_s0[4]);
+    gSPDisplayList(&temp_s0[5], osVirtualToPhysical(temp_s3->unk3C->unk14));
+    gDPPipeSync(&temp_s0[6]);
+    gSPEndDisplayList(&temp_s0[7]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010D6C4_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DAE8_baby_bowser_broadside);
+void func_8010DAE8_baby_bowser_broadside(s32 arg0, BroadsideTask *task) {
+    D_80110020_baby_bowser_broadside = HuMemAllocTag(0xAB0, 31000);
+    memset(D_80110020_baby_bowser_broadside, 0, 0xAB0);
+    task->func = func_8010DE70_baby_bowser_broadside;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DB38_baby_bowser_broadside);
 
@@ -70,7 +199,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DE70_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010E018_baby_bowser_broadside);
+void func_8010E018_baby_bowser_broadside(BroadsideTrail *trail, s32 length, f32 arg2, s16 arg3) {
+    if (trail != NULL) {
+        trail->count = length + 1;
+        trail->buf = HuMemAllocTag(trail->count * sizeof(s16), 0x7918);
+        memset(trail->buf, -1, trail->count * sizeof(s16));
+        trail->pos.x = trail->pos.y = trail->pos.z = 0.0f;
+        trail->rot.x = trail->rot.y = trail->rot.z = 0.0f;
+        trail->unk24 = arg2;
+        trail->unk28 = arg3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010E0B0_baby_bowser_broadside);
 
@@ -86,15 +225,72 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010EDC0_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F004_baby_bowser_broadside);
+f32 func_8010F004_baby_bowser_broadside(Object *obj, Vec *a, Vec *b) {
+    Vec origin;
+    Vec da;
+    Vec db;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F060_baby_bowser_broadside);
+    origin.x = obj->coords.x;
+    origin.z = obj->coords.z;
+    da.x = a->x - origin.x;
+    da.z = a->z - origin.z;
+    db.x = b->x - origin.x;
+    db.z = b->z - origin.z;
+    return da.z * db.x - da.x * db.z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F0D8_baby_bowser_broadside);
+u8 func_8010F060_baby_bowser_broadside(f32 *out, u8 *timer, f32 start, f32 end, f32 duration) {
+    f32 t = *timer / duration;
+
+    *out = start + (end - start) * t;
+    if (++(*timer) > duration) {
+        *timer = 0;
+        *out = end;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+f32 func_8010F0D8_baby_bowser_broadside(f32 t, f32 p0, f32 p1, f32 p2) {
+    if (t > 1.0f) {
+        t = 1.0f;
+    }
+    return (1.0f - t) * (1.0f - t) * p0 + 2.0f * (1.0f - t) * t * p1 + t * t * p2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F144_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F250_baby_bowser_broadside);
+void func_8010F250_baby_bowser_broadside(omObjData *object) {
+    HmfModel *model = &HmfModelData[object->model[0]];
+
+    object->scale.x = model->scale.x;
+    object->scale.y = model->scale.y;
+    object->scale.z = model->scale.z;
+    object->trans.x = model->pos.x;
+    object->trans.y = model->pos.y;
+    object->trans.z = model->pos.z;
+    if (model->rot.x >= 360.0f) {
+        model->rot.x -= 360.0f;
+    }
+    if (model->rot.x < 0.0f) {
+        model->rot.x += 360.0f;
+    }
+    if (model->rot.y >= 360.0f) {
+        model->rot.y -= 360.0f;
+    }
+    if (model->rot.y < 0.0f) {
+        model->rot.y += 360.0f;
+    }
+    if (model->rot.z >= 360.0f) {
+        model->rot.z -= 360.0f;
+    }
+    if (model->rot.z < 0.0f) {
+        model->rot.z += 360.0f;
+    }
+    object->rot.x = model->rot.x;
+    object->rot.y = model->rot.y;
+    object->rot.z = model->rot.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F3C4_baby_bowser_broadside);
 
@@ -102,17 +298,49 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F6F8_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F878_baby_bowser_broadside);
+void func_8010F878_baby_bowser_broadside(HuMtx4F mtx) {
+    f32 *elems = (f32 *)mtx;
+    s16 i;
+    s16 j;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F900_baby_bowser_broadside);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            elems[i * 4 + j] = 0.0f;
+        }
+        elems[i * 5] = 1.0f;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F958_baby_bowser_broadside);
+void func_8010F900_baby_bowser_broadside(HuMtx4F mtx, f32 x, f32 y, f32 z) {
+    func_8010F878_baby_bowser_broadside(mtx);
+    mtx[3][0] = x;
+    mtx[3][1] = y;
+    mtx[3][2] = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F9C0_baby_bowser_broadside);
+void func_8010F958_baby_bowser_broadside(HuMtx4F mtx, f32 angle) {
+    func_8010F878_baby_bowser_broadside(mtx);
+    mtx[1][1] = cosdf(angle);
+    mtx[1][2] = sindf(angle);
+    mtx[2][1] = -sindf(angle);
+    mtx[2][2] = cosdf(angle);
+}
+
+void func_8010F9C0_baby_bowser_broadside(HuMtx4F mtx, f32 angle) {
+    func_8010F878_baby_bowser_broadside(mtx);
+    mtx[0][0] = cosdf(angle);
+    mtx[0][2] = -sindf(angle);
+    mtx[2][0] = sindf(angle);
+    mtx[2][2] = cosdf(angle);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010FA28_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010FADC_baby_bowser_broadside);
+void func_8010FADC_baby_bowser_broadside(f32 mtx[4][4], f32 *out) {
+    *out++ = mtx[3][0] * mtx[0][0] + mtx[3][1] * mtx[1][0] + mtx[3][2] * mtx[2][0];
+    *out++ = mtx[3][0] * mtx[0][1] + mtx[3][1] * mtx[1][1] + mtx[3][2] * mtx[2][1];
+    *out = mtx[3][0] * mtx[0][2] + mtx[3][1] * mtx[1][2] + mtx[3][2] * mtx[2][2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010FB74_baby_bowser_broadside);
 

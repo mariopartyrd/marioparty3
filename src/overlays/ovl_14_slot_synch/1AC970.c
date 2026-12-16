@@ -1,24 +1,249 @@
 #include "common.h"
+#include "overlays/minigame.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801059A0_slot_synch);
+extern s16 D_800CDD6A_main;
+extern u8 D_800D1FF0_main;
+extern Gfx D_8010DB60_slot_synch[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80105B98_slot_synch);
+typedef struct UnkSlotSynch20 {
+    /* 0x00 */ char unk_00[0x12];
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ char unk_14[2];
+    /* 0x16 */ u16 unk_16;
+    /* 0x18 */ char unk_18[8];
+} UnkSlotSynch20; // sizeof 0x20
+
+typedef struct UnkSlotSynch10 {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ char unk_0E[2];
+} UnkSlotSynch10; // sizeof 0x10
+
+extern UnkSlotSynch20 *D_8010DF5C_slot_synch;
+extern UnkSlotSynch10 *D_8010DF90_slot_synch;
+
+typedef struct UnkSlotSynch3C {
+    /* 0x00 */ char unk_00[8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ char unk_0E[0x2E];
+} UnkSlotSynch3C; // sizeof 0x3C
+
+typedef struct UnkSlotSynch20b {
+    /* 0x00 */ char unk_00[4];
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ char unk_06[2];
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ char unk_0C[8];
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ char unk_18[8];
+} UnkSlotSynch20b; // sizeof 0x20
+
+extern UnkSlotSynch3C *D_8010DF7C_slot_synch;
+extern UnkSlotSynch20b *D_8010DF80_slot_synch;
+
+typedef struct {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} RGBA;
+extern u8 D_800D2008_main;
+
+f32 func_8010C1C4_slot_synch(f32, f32, f32);
+f32 func_8010C39C_slot_synch(f32 a, f32 b, f32 c);
+
+typedef union SlotSynchColor {
+    struct {
+        u32 r : 8;
+        u32 g : 8;
+        u32 b : 8;
+        u32 a : 8;
+    } c;
+    u32 rgba;
+} SlotSynchColor;
+
+void func_80105C08_slot_synch(omObjData *);
+void func_8010A39C_slot_synch(void);
+void func_80109508_slot_synch(void);
+void func_801075D4_slot_synch(void);
+void func_8010AAB8_slot_synch(void);
+void func_8010614C_slot_synch(void);
+void func_8010AF38_slot_synch(void);
+extern s32 D_8010DF44_slot_synch;
+
+typedef struct SlotSynchBuffer {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[2];
+    /* 0x06 */ s16 count;
+    /* 0x08 */ void *data;
+} SlotSynchBuffer; // sizeof 0xC
+extern SlotSynchBuffer D_8010DF70_slot_synch;
+
+extern omObjData *D_8010DF40_slot_synch;
+extern s32 D_8010DF48_slot_synch;
+extern s32 D_8010DF4C_slot_synch;
+extern s32 D_8010DF50_slot_synch;
+extern s32 D_8010DF54_slot_synch;
+extern s32 D_8010DF58_slot_synch;
+extern s16 D_8010DF64_slot_synch;
+extern void *D_8010DF8C_slot_synch;
+extern D_80111B50_vine_with_me_Struct D_8010DFF8_slot_synch;
+void func_80105B98_slot_synch(omObjData *obj);
+
+void func_801059A0_slot_synch(void) {
+    s32 camIndex;
+
+    Hu3DAnimInit(50);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    func_800142A0_main(0x40);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -56.0f, 50.0f, 56.0f);
+    func_8000B5F0_main(1);
+    camIndex = func_8000B638_main();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 30.0f, 80.0f, 4000.0f);
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    D_800EC1B8_minigame = 0;
+    D_8010DF50_slot_synch = 900;
+    D_8010DF4C_slot_synch = 0;
+    D_8010DF48_slot_synch = 0;
+    D_8010DF54_slot_synch = 0;
+    D_8010DF58_slot_synch = 0;
+    D_8010DF64_slot_synch = -1;
+    D_8010DF8C_slot_synch = HuMemAllocTag(0x40, 31000);
+    D_8010DF40_slot_synch = omAddObj(0x20, 0, 0, -1, func_80105B98_slot_synch);
+    memset(&D_8010DFF8_slot_synch, 0, 0x28);
+    D_8010DFF8_slot_synch.unk01 = 4;
+    func_800E5EA0_minigame(&D_8010DFF8_slot_synch);
+}
+
+void func_80105B98_slot_synch(omObjData *obj) {
+    obj->func = func_80105C08_slot_synch;
+    func_8010A39C_slot_synch();
+    func_80109508_slot_synch();
+    func_801075D4_slot_synch();
+    func_8010AAB8_slot_synch();
+    func_8010614C_slot_synch();
+    func_8010AF38_slot_synch();
+    if (_CheckFlag(10)) {
+        D_8010DF44_slot_synch = 1;
+    }
+    WipeCreateIn(0xFF, 16);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80105C08_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106080_slot_synch);
+void func_80106080_slot_synch(void) {
+    func_8004A950_main();
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801060A4_slot_synch);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010614C_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106560_slot_synch);
+typedef struct SlotPlayerWork {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ s16 player;
+    /* 0x1E */ s16 pad;
+    /* 0x20 */ s16 chr;
+    /* 0x22 */ s16 com;
+    /* 0x24 */ s16 dif;
+    /* 0x26 */ s16 unk26;
+    /* 0x28 */ s16 unk28;
+    /* 0x2A */ s16 unk2A;
+    /* 0x2C */ s16 unk2C;
+} SlotPlayerWork;
+
+u32 func_8010C428_slot_synch(omObjData *);
+void func_800E149C_minigame(omObjData *, s32, s32);
+void func_80106E8C_slot_synch(omObjData *);
+extern s32 D_800A178C_main[][6];
+extern s32 D_8010D8EC_slot_synch[];
+extern s32 D_8010D90C_slot_synch[];
+
+void func_80106560_slot_synch(omObjData *obj) {
+    SlotPlayerWork *work;
+    func_800E1BA8_minigame_ObjData *data;
+    s32 *p;
+    s32 *q;
+    s32 r;
+    s16 chr;
+    s16 player;
+    s32 m0;
+    s32 m2;
+
+    work = (SlotPlayerWork *)func_8010C428_slot_synch(obj);
+    player = work->player;
+    chr = GwPlayer[player].chr;
+    work->chr = chr;
+    work->pad = GwPlayer[player].pad;
+    work->com = GwPlayer[player].stat & 1;
+    work->dif = GwPlayer[player].cpu_difficulty;
+    work->unk26 = 0;
+    work->unk28 = 0;
+    work->unk2A = 0;
+    work->unk2C = -1;
+    m0 = D_800A178C_main[chr][0];
+    m2 = D_800A178C_main[chr][2];
+    func_800E1BA8_minigame(obj, m0, m2, player, 0x2A9, 0x299);
+    data = obj->data;
+    data->unk50 &= ~1;
+    *(s32 *)data->unkEC = 0;
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5A00_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0);
+    func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, 0x33), 1, 0x3C);
+    func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(chr, 0x3A), 1, 0x3C);
+    if (chr != 5) {
+        r = rand8() & 1;
+        q = D_8010D90C_slot_synch;
+        p = &q[r];
+        func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, (s16)*p), 1, 0x78);
+        work->unk18 = D_8010D8EC_slot_synch[chr] | *p;
+    } else {
+        func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, (s16)D_8010D90C_slot_synch[1]), 1, 0x78);
+        work->unk18 = D_8010D8EC_slot_synch[chr] | D_8010D90C_slot_synch[1];
+    }
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, (s16)D_8010D90C_slot_synch[2]), 1, 0x78);
+    func_800E5690_minigame(obj, 0);
+    func_800E149C_minigame(obj, 0, 2);
+    work->unk04 = -1;
+    work->unk0A = 0;
+    work->unk08 = 0;
+    work->unk0C = work->unk10 = work->unk14 = 0.0f;
+    obj->func = func_80106E8C_slot_synch;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106878_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106CCC_slot_synch);
+void func_80106CCC_slot_synch(s16 arg0, s32 arg1) {
+    UnkSlotSynch20 *temp = &D_8010DF5C_slot_synch[arg0];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106CF0_slot_synch);
+    temp->unk_16 += arg1;
+}
+
+s16 func_80106CF0_slot_synch(s16 arg0) {
+    UnkSlotSynch20 *temp = &D_8010DF5C_slot_synch[arg0];
+
+    return temp->unk_12;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80106D0C_slot_synch);
 
@@ -33,7 +258,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80107794_
 void func_80107A80_slot_synch(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80107A88_slot_synch);
+void func_80107A88_slot_synch(void) {
+    memset(&D_8010DF70_slot_synch, 0, sizeof(SlotSynchBuffer));
+    D_8010DF70_slot_synch.count = 0;
+    D_8010DF70_slot_synch.data = HuMemAllocTag(0x420, 31000);
+    memset(D_8010DF70_slot_synch.data, 0, 0x420);
+    D_8010DF70_slot_synch.obj = omAddObj(0x1C, 0, 0, -1, NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80107B00_slot_synch);
 
@@ -51,7 +282,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108848_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801089F8_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108A7C_slot_synch);
+s32 func_80108A7C_slot_synch(s16 index) {
+    UnkSlotSynch3C *slot = &D_8010DF7C_slot_synch[index];
+
+    return slot->unk_0C == 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108AA8_slot_synch);
 
@@ -59,9 +294,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108B74_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108C88_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108CD0_slot_synch);
+void func_80108CD0_slot_synch(s16 index) {
+    UnkSlotSynch3C *slot = &D_8010DF7C_slot_synch[index];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108D14_slot_synch);
+    if (slot->unk_0C != 4 && slot->unk_0C != 5) {
+        slot->unk_0C = 4;
+        slot->unk_0A = 0;
+    }
+}
+
+void func_80108D14_slot_synch(s16 arg0, s16 arg1) {
+    UnkSlotSynch3C *temp = &D_8010DF7C_slot_synch[arg0];
+
+    temp->unk_08 = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80108D3C_slot_synch);
 
@@ -69,7 +315,13 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801091D8_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801092B8_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_801094E0_slot_synch);
+void func_801094E0_slot_synch(s16 arg0, s32 arg1, s32 arg2) {
+    UnkSlotSynch20b *temp = &D_8010DF80_slot_synch[arg0];
+
+    temp->unk_04 = 1;
+    temp->unk_08 = arg1;
+    temp->unk_14 = arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80109508_slot_synch);
 
@@ -85,9 +337,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A178_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A1D0_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A2C4_slot_synch);
+s32 func_8010A2C4_slot_synch(s32 arg0) {
+    s16 temp_s1;
+    void *temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A308_slot_synch);
+    temp_v0 = DataRead(arg0);
+    temp_s1 = func_80055810_main(temp_v0);
+    DataClose(temp_v0);
+    return temp_s1 & 0xFFFF;
+}
+
+void func_8010A308_slot_synch(s16 arg0, s16 arg1, f32 arg2, f32 arg3) {
+    HuSprGrp *temp_s0;
+    HuSprite *temp_v0;
+
+    temp_s0 = HuSprGrpData[arg0];
+    temp_v0 = HuSprGet(arg0, arg1);
+    if ((temp_v0->unk_48 != arg2) || (temp_v0->unk_4C != arg3)) {
+        temp_s0->unk_0C = 1;
+        temp_v0->unk_48 = arg2;
+        temp_v0->unk_4C = arg3;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A39C_slot_synch);
 
@@ -95,7 +366,11 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A480_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A7D0_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AA9C_slot_synch);
+void func_8010AA9C_slot_synch(s16 arg0, s16 arg1) {
+    UnkSlotSynch10 *temp = &D_8010DF90_slot_synch[arg0];
+
+    temp->unk_0C = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AAB8_slot_synch);
 
@@ -105,36 +380,565 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AD68_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010AF38_slot_synch);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", D_8010DD28_slot_synch);
+extern s32 D_8010DA60_slot_synch;
+extern s32 D_8010DA64_slot_synch;
+extern s32 D_8010DA68_slot_synch;
+extern s32 fontcolor;
+void func_8010BD7C_slot_synch(f32, f32, f32, f32, f32, f32, f32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010B064_slot_synch);
+void func_8010B064_slot_synch(void) {
+    f32 v[9] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+    f32 spd;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010B754_slot_synch);
+    spd = 1.0f;
+    switch (D_8010DA60_slot_synch) {
+        case 1:
+            if ((u16)D_800CDA7C_main[0] & 0x8000) {
+                spd = 8.0f;
+            }
+            if (D_800CDA7C_main[0] & 0x4000) {
+                spd = 0.5f;
+            }
+            if (D_800D5558_main[0] & 0x1000) {
+                Center.x = 0.0f;
+                Center.y = 191.2f;
+                Center.z = 0.2f;
+                CRot.x = -14.5f;
+                CRot.y = 0.0f;
+                CRot.z = 0.0f;
+                CZoom = 1069.0f;
+            } else {
+                v[3] = (f32)D_800D20A1_main[0] * 0.125 * spd;
+                v[4] = (f32)D_800CBB6E_main[0] * 0.125 * spd;
+                if (D_800CDA7C_main[0] & 0x200) {
+                    v[0] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 0x100) {
+                    v[0] = -(2.0 * spd);
+                }
+                if (D_800CDA7C_main[0] & 0x800) {
+                    v[2] = -(2.0 * spd);
+                }
+                if (D_800CDA7C_main[0] & 0x400) {
+                    v[2] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 8) {
+                    v[1] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 4) {
+                    v[1] = -(2.0 * spd);
+                }
+                if (D_800CDA7C_main[0] & 1) {
+                    v[6] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 2) {
+                    v[6] = -(2.0 * spd);
+                }
+                v[0] += Center.x;
+                v[1] += Center.y;
+                v[2] += Center.z;
+                v[3] += CRot.x;
+                v[4] += CRot.y;
+                v[5] += CRot.z;
+                v[6] += CZoom;
+                func_8010BD7C_slot_synch(v[0], v[1], v[2], v[3], v[4], v[5], v[6], 1);
+            }
+            sprintf(D_800D5218_main, "CAMERA TEST_MODE");
+            print8(D_8010DA64_slot_synch + 20, D_8010DA68_slot_synch + 80, D_800D5218_main);
+            sprintf(D_800D5218_main, " CENTER X>%3.3f Y>%3.3f Z>%3.3f ", Center.x, Center.y, Center.z);
+            print8(D_8010DA64_slot_synch + 20, D_8010DA68_slot_synch + 88, D_800D5218_main);
+            sprintf(D_800D5218_main, " ROT    X>%3.3f Y>%3.3f Z>%3.3f ", CRot.x, CRot.y, CRot.z);
+            print8(D_8010DA64_slot_synch + 20, D_8010DA68_slot_synch + 96, D_800D5218_main);
+            sprintf(D_800D5218_main, " ZOOM   %3.3f ", CZoom);
+            print8(D_8010DA64_slot_synch + 20, D_8010DA68_slot_synch + 104, D_800D5218_main);
+            break;
+        case 2:
+            if ((D_800CDA7C_main[0] & 0x100) || (D_800CDA7C_main[0] & 1)) {
+                D_8010DA64_slot_synch++;
+            }
+            if (D_800CDA7C_main[0] & 0x202) {
+                D_8010DA64_slot_synch--;
+            }
+            if (D_800CDA7C_main[0] & 0x404) {
+                D_8010DA68_slot_synch++;
+            }
+            if (D_800CDA7C_main[0] & 0x808) {
+                D_8010DA68_slot_synch--;
+            }
+            fontcolor = 8;
+            sprintf(D_800D5218_main, "CAMERA TEST_MODE ");
+            print8(D_8010DA64_slot_synch + 20, D_8010DA68_slot_synch + 80, D_800D5218_main);
+            sprintf(D_800D5218_main, " CENTER X>%3.3f Y>%3.3f Z>%3.3f ", Center.x, Center.y, Center.z);
+            print8(D_8010DA64_slot_synch + 20, D_8010DA68_slot_synch + 88, D_800D5218_main);
+            sprintf(D_800D5218_main, " ROT    X>%3.3f Y>%3.3f Z>%3.3f ", CRot.x, CRot.y, CRot.z);
+            print8(D_8010DA64_slot_synch + 20, D_8010DA68_slot_synch + 96, D_800D5218_main);
+            sprintf(D_800D5218_main, " ZOOM   %3.3f ", CZoom);
+            print8(D_8010DA64_slot_synch + 20, D_8010DA68_slot_synch + 104, D_800D5218_main);
+            break;
+        case 3:
+            D_8010DA60_slot_synch = 0;
+            break;
+    }
+    if (D_800D5558_main[0] & 0x10) {
+        if (D_8010DA60_slot_synch == 1) {
+            osSyncPrintf("CAMERA TEST_MODE \n");
+            osSyncPrintf(" CENTER X>%3.3f Y>%3.3f Z>%3.3f \n", Center.x, Center.y, Center.z);
+            osSyncPrintf(" ROT    X>%3.3f Y>%3.3f Z>%3.3f \n", CRot.x, CRot.y, CRot.z);
+            osSyncPrintf(" ZOOM   %3.3f \n\n", CZoom);
+        }
+        if (D_8010DA60_slot_synch++ >= 4) {
+            D_8010DA60_slot_synch = 0;
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010BB90_slot_synch);
+typedef struct SlotSynchCamKey {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+} SlotSynchCamKey; // sizeof 0x24
+extern SlotSynchCamKey D_8010DFA0_slot_synch[2];
+extern s32 D_8010DFE8_slot_synch;
+extern s32 D_8010DFEC_slot_synch;
+extern s32 D_8010DFF0_slot_synch;
+f32 func_8010C384_slot_synch(f32 arg0, f32 arg1, f32 arg2);
+void func_8010BF6C_slot_synch(s32 camIndex);
+
+void func_8010B754_slot_synch(void) {
+    f32 t;
+
+    if (D_8010DFEC_slot_synch <= 0) {
+        func_8010BF6C_slot_synch(0);
+        D_8010DFF0_slot_synch = 0;
+        return;
+    }
+    if (D_8010DFE8_slot_synch == 0) {
+        Center.x = D_8010DFA0_slot_synch[0].center.x;
+        Center.y = D_8010DFA0_slot_synch[0].center.y;
+        Center.z = D_8010DFA0_slot_synch[0].center.z;
+        CRot.x = D_8010DFA0_slot_synch[0].rot.x;
+        CRot.y = D_8010DFA0_slot_synch[0].rot.y;
+        CRot.z = D_8010DFA0_slot_synch[0].rot.z;
+        CZoom = D_8010DFA0_slot_synch[0].zoom;
+        if (CRot.x >= 360.0) {
+            CRot.x -= 360.0;
+        } else if (CRot.x < 0.0) {
+            CRot.x += 360.0;
+        }
+        if (CRot.y >= 360.0) {
+            CRot.y -= 360.0;
+        } else if (CRot.y < 0.0) {
+            CRot.y += 360.0;
+        }
+        if (CRot.z >= 360.0) {
+            CRot.z -= 360.0;
+        } else if (CRot.z < 0.0) {
+            CRot.z += 360.0;
+        }
+        D_8010DFEC_slot_synch = 0;
+    } else {
+        t = (f32)D_8010DFE8_slot_synch / (f32)D_8010DFEC_slot_synch;
+        Center.x = func_8010C384_slot_synch(t, D_8010DFA0_slot_synch[0].center.x, D_8010DFA0_slot_synch[1].center.x);
+        Center.y = func_8010C384_slot_synch(t, D_8010DFA0_slot_synch[0].center.y, D_8010DFA0_slot_synch[1].center.y);
+        Center.z = func_8010C384_slot_synch(t, D_8010DFA0_slot_synch[0].center.z, D_8010DFA0_slot_synch[1].center.z);
+        CRot.x = func_8010C39C_slot_synch(t, D_8010DFA0_slot_synch[0].rot.x, D_8010DFA0_slot_synch[1].rot.x);
+        CRot.y = func_8010C39C_slot_synch(t, D_8010DFA0_slot_synch[0].rot.y, D_8010DFA0_slot_synch[1].rot.y);
+        CRot.z = func_8010C39C_slot_synch(t, D_8010DFA0_slot_synch[0].rot.z, D_8010DFA0_slot_synch[1].rot.z);
+        CZoom = func_8010C384_slot_synch(t, D_8010DFA0_slot_synch[0].zoom, D_8010DFA0_slot_synch[1].zoom);
+        if (CRot.x >= 360.0) {
+            CRot.x -= 360.0;
+        } else if (CRot.x < 0.0) {
+            CRot.x += 360.0;
+        }
+        if (CRot.y >= 360.0) {
+            CRot.y -= 360.0;
+        } else if (CRot.y < 0.0) {
+            CRot.y += 360.0;
+        }
+        if (CRot.z >= 360.0) {
+            CRot.z -= 360.0;
+        } else if (CRot.z < 0.0) {
+            CRot.z += 360.0;
+        }
+        if (D_8010DFE8_slot_synch > 0) {
+            D_8010DFE8_slot_synch--;
+        } else {
+            D_8010DFE8_slot_synch++;
+        }
+    }
+    D_8010DFF0_slot_synch = 1;
+    func_8010BF6C_slot_synch(0);
+}
+
+void func_8010BB90_slot_synch(s32 i) {
+    if (CRot.x >= 360.0) {
+        CRot.x -= 360.0;
+    } else if (CRot.x < 0.0) {
+        CRot.x += 360.0;
+    }
+    if (CRot.y >= 360.0) {
+        CRot.y -= 360.0;
+    } else if (CRot.y < 0.0) {
+        CRot.y += 360.0;
+    }
+    if (CRot.z >= 360.0) {
+        CRot.z -= 360.0;
+    } else if (CRot.z < 0.0) {
+        CRot.z += 360.0;
+    }
+    D_8010DFA0_slot_synch[i].center.x = Center.x;
+    D_8010DFA0_slot_synch[i].center.y = Center.y;
+    D_8010DFA0_slot_synch[i].center.z = Center.z;
+    D_8010DFA0_slot_synch[i].rot.x = CRot.x;
+    D_8010DFA0_slot_synch[i].rot.y = CRot.y;
+    D_8010DFA0_slot_synch[i].rot.z = CRot.z;
+    D_8010DFA0_slot_synch[i].zoom = CZoom;
+    D_8010DFA0_slot_synch[i].unk1C = D_8010DFA0_slot_synch[i].unk20 = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010BD7C_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010BF6C_slot_synch);
+void func_8010BF6C_slot_synch(s32 camIndex) {
+    HuCamera *camera = &gCameraList[camIndex];
+    f32 rx = CRot.x;
+    f32 ry = CRot.y;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C0C0_slot_synch);
+    camera->pos.x = Center.x + sindf(ry) * cosdf(rx) * CZoom;
+    camera->pos.y = Center.y + -sindf(rx) * CZoom;
+    camera->pos.z = Center.z + cosdf(ry) * cosdf(rx) * CZoom;
+    camera->at.x = Center.x;
+    camera->at.y = Center.y;
+    camera->at.z = Center.z;
+    camera->up.x = sindf(ry) * sindf(rx);
+    camera->up.y = cosdf(rx);
+    camera->up.z = cosdf(ry) * sindf(rx);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C1C4_slot_synch);
+f32 func_8010C0C0_slot_synch(f32 a, f32 b) {
+    f32 diff;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C384_slot_synch);
+    if (a >= 360.0f) {
+        a -= 360.0f;
+    } else if (a < 0.0f) {
+        a += 360.0f;
+    }
+    if (b >= 360.0f) {
+        b -= 360.0f;
+    } else if (b < 0.0f) {
+        b += 360.0f;
+    }
+    diff = a - b;
+    if (diff <= -180.0f) {
+        diff += 360.0f;
+    } else if (diff >= 180.0f) {
+        diff -= 360.0f;
+    }
+    return diff;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C39C_slot_synch);
+f64 fmod(f64, f64);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C3FC_slot_synch);
+f32 func_8010C1C4_slot_synch(f32 a, f32 b, f32 step) {
+    f32 d;
+    f32 r;
+    f64 t;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C428_slot_synch);
+    if (a >= 360.0) {
+        a -= 360.0;
+    } else if (a < 0.0) {
+        a += 360.0;
+    }
+    if (b >= 360.0) {
+        b -= 360.0;
+    } else if (b < 0.0) {
+        b += 360.0;
+    }
+    d = fmod(a - b + 360.0, 360.0);
+    if (d < 180.0) {
+        if (d <= step) {
+            r = d;
+        } else {
+            r = step;
+        }
+    } else {
+        t = 360.0 - d;
+        if (t <= step) {
+            r = -t;
+        } else {
+            r = -step;
+        }
+    }
+    r += b;
+    if (r >= 360.0) {
+        r -= 360.0;
+    } else if (r < 0.0) {
+        r += 360.0;
+    }
+    return r;
+}
+
+f32 func_8010C384_slot_synch(f32 arg0, f32 arg1, f32 arg2) {
+    return arg1 + (arg0 * (arg2 - arg1));
+}
+
+f32 func_8010C39C_slot_synch(f32 a, f32 b, f32 c) {
+    return func_8010C1C4_slot_synch(c, b, __builtin_fabsf(func_8010C0C0_slot_synch(c, b) * a));
+}
+
+void func_8010C3FC_slot_synch(omObjData *arg0, u32 color) {
+    arg0->work[0] = color >> 24;
+    arg0->work[1] = (color >> 16) & 0xFF;
+    arg0->work[2] = (color >> 8) & 0xFF;
+    arg0->work[3] = color & 0xFF;
+}
+
+u32 func_8010C428_slot_synch(omObjData *obj) {
+    SlotSynchColor color;
+
+    color.c.r = obj->work[0];
+    color.c.g = obj->work[1];
+    color.c.b = obj->work[2];
+    color.c.a = obj->work[3];
+    return color.rgba;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C47C_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010C4C0_slot_synch);
+s32 func_8010D3E0_slot_synch(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010D0A8_slot_synch);
+s32 func_8010C4C0_slot_synch(HuSprite_Unk84_Struct *arg0, RGBA *arg1) {
+    HmfData *temp_s4;
+    Gfx *temp_v0_0;
+    Gfx *temp_v0_2;
+    s32 temp_s0;
+    s32 temp_v0;
+    s32 var_a2;
+    s32 var_s1;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010D2AC_slot_synch);
+    temp_v0_0 = temp_v0_2 = HuMemAlloc(0x10000);
+    temp_v0 = func_8001A894_main(0x8C1, temp_v0_0, 4);
+    temp_s4 = HmfModelData[temp_v0].hmf;
+    temp_s4->unk60->unk50 |= 0x01010000;
+    HuMemFree(temp_s4->unk3C);
+    temp_s4->unk3C = HuMemAllocTag(0x18, D_800CDD6A_main);
+    func_8010D3E0_slot_synch(arg0, temp_s4, 1.0f, 0, 0);
+    gSPDisplayList(temp_v0_2++, osVirtualToPhysical(D_8010DB60_slot_synch));
+    gDPPipeSync(temp_v0_2++);
+    gDPSetCycleType(temp_v0_2++, G_CYC_1CYCLE);
+    gDPPipeSync(temp_v0_2++);
+    gSPClearGeometryMode(temp_v0_2++, G_CULL_BOTH | G_LIGHTING);
+    gSPSetGeometryMode(temp_v0_2++, G_ZBUFFER | G_CULL_FRONT | G_TEXTURE_GEN_LINEAR);
+    gDPSetColorDither(temp_v0_2++, G_CD_NOISE);
+    gDPSetTexturePersp(temp_v0_2++, G_TP_NONE);
+    gDPSetTextureFilter(temp_v0_2++, G_TF_BILERP);
+    gDPSetTextureConvert(temp_v0_2++, G_TC_FILT);
+    gDPSetAlphaDither(temp_v0_2++, G_AD_PATTERN);
+    gDPSetAlphaCompare(temp_v0_2++, G_AC_NONE);
+    gDPSetBlendColor(temp_v0_2++, 0x01, 0x01, 0x01, 0x01);
+    gDPPipeSync(temp_v0_2++);
+    gDPSetRenderMode(temp_v0_2++, G_RM_ZB_CLD_SURF, G_RM_NOOP2);
+    if (arg0->unk18 & 0x8000) {
+        gDPSetCombineLERP(temp_v0_2++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
+    } else {
+        gDPSetCombineLERP(temp_v0_2++, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0);
+    }
+    gDPPipeSync(temp_v0_2++);
+    gSPEndDisplayList(temp_v0_2++);
+    temp_s0 = (u32)temp_v0_2 - (u32)temp_v0_0;
+    temp_s4->unk3C->unk10 = HuMemAllocTag(temp_s0, temp_s4->unk0E);
+    bcopy(temp_v0_0, temp_s4->unk3C->unk10, temp_s0);
+    HuMemFree(temp_v0_0);
+    temp_v0_0 = temp_v0_2 = HuMemAlloc(0x10000);
+    gSPTexture(temp_v0_2++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gDPSetTexturePersp(temp_v0_2++, G_TP_PERSP);
+    if (arg0->unk1A >= 2) {
+        gDPSetTextureLUT(temp_v0_2++, G_TT_RGBA16);
+        if (arg0->unk18 == 4) {
+            gDPLoadTLUT_pal16(temp_v0_2++, 0, arg0->unk0C);
+        } else {
+            gDPLoadTLUT_pal256(temp_v0_2++, arg0->unk0C);
+        }
+        gDPPipeSync(temp_v0_2++);
+        var_a2 = 2;
+    } else {
+        gDPSetTextureLUT(temp_v0_2++, G_TT_NONE);
+        gDPPipeSync(temp_v0_2++);
+        var_a2 = (arg0->unk18 & 0x8000) ? 4 : 0;
+    }
+    switch (arg0->unk18 & 0xFFF) {
+        case 4:
+            gDPLoadTextureBlock_4b(temp_v0_2++, 0x02000000, var_a2,
+                                   arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                   G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+        case 8:
+            gDPLoadTextureBlock(temp_v0_2++, 0x02000000, var_a2, G_IM_SIZ_8b,
+                                arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+        case 16:
+            gDPLoadTextureBlock(temp_v0_2++, 0x02000000, var_a2, G_IM_SIZ_16b,
+                                arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+    }
+    gDPPipeSync(temp_v0_2++);
+    gSPSegment(temp_v0_2++, 0x01, osVirtualToPhysical(temp_s4->unk44[0]));
+    gSPVertex(temp_v0_2++, 0x01000000, 4, 0);
+    gSP2Triangles(temp_v0_2++, 0, 1, 2, 0, 1, 3, 2, 0);
+    gSPClearGeometryMode(temp_v0_2++, G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0x0040F9FA);
+    gSPSetGeometryMode(temp_v0_2++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_TEXTURE_GEN_LINEAR);
+    gDPPipeSync(temp_v0_2++);
+    gSPEndDisplayList(temp_v0_2++);
+    temp_s0 = (u32)temp_v0_2 - (u32)temp_v0_0;
+    temp_s4->unk3C->unk14 = HuMemAllocTag(temp_s0, temp_s4->unk0E);
+    bcopy(temp_v0_0, temp_s4->unk3C->unk14, temp_s0);
+    HuMemFree(temp_v0_0);
+    for (var_s1 = 0; var_s1 < D_800D1FF0_main; var_s1++) {
+        temp_v0_2 = temp_s4->unk3C->unk00[var_s1 + 1] = HuMemAllocTag(0x100, temp_s4->unk0E);
+        gDPPipeSync(temp_v0_2++);
+        gSPSegment(temp_v0_2++, 0x02, osVirtualToPhysical(arg0->unk00->unk00));
+        gSPDisplayList(temp_v0_2++, osVirtualToPhysical(temp_s4->unk3C->unk10));
+        gDPSetPrimColor(temp_v0_2++, 0, 0, arg1->r, arg1->g, arg1->b, arg1->a);
+        gDPPipeSync(temp_v0_2++);
+        gSPDisplayList(temp_v0_2++, osVirtualToPhysical(temp_s4->unk3C->unk14));
+        gDPPipeSync(temp_v0_2++);
+        gSPEndDisplayList(temp_v0_2++);
+    }
+    temp_s4->unk3C->unk00[0] = temp_s4->unk3C->unk00[D_800D2008_main + 1];
+    return temp_v0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010D3E0_slot_synch);
+s32 func_8010D0A8_slot_synch(HuSprite_Unk84_Struct *arg0, u16 modelId, RGBA *arg2) {
+    HmfModel *model = &HmfModelData[modelId];
+    HmfData *src = model->hmf;
+    HmfData *dst;
+    Gfx *gfx;
+    s32 id;
+    s32 i;
+
+    id = func_8001A894_main(model->unk18, NULL, 4);
+    dst = HmfModelData[id].hmf;
+    dst->unk60->unk50 = src->unk60->unk50;
+    HuMemFree(dst->unk3C);
+    dst->unk3C = HuMemAllocTag(0x18, D_800CDD6A_main);
+    dst->unk3C->unk10 = src->unk3C->unk10;
+    dst->unk3C->unk14 = src->unk3C->unk14;
+    for (i = 0; i < D_800D1FF0_main; i++) {
+        gfx = dst->unk3C->unk00[i + 1] = HuMemAllocTag(0x100, dst->unk0E);
+        gDPPipeSync(gfx++);
+        gSPSegment(gfx++, 0x02, osVirtualToPhysical(arg0->unk00->unk00));
+        gSPDisplayList(gfx++, osVirtualToPhysical(dst->unk3C->unk10));
+        gDPSetPrimColor(gfx++, 0, 0, arg2->r, arg2->g, arg2->b, arg2->a);
+        gDPPipeSync(gfx++);
+        gSPDisplayList(gfx++, osVirtualToPhysical(dst->unk3C->unk14));
+        gDPPipeSync(gfx++);
+        gSPEndDisplayList(gfx++);
+    }
+    dst->unk3C->unk00[0] = dst->unk3C->unk00[D_800D2008_main + 1];
+    return id;
+}
+
+void func_8010D2AC_slot_synch(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3) {
+    HmfModel *model = &HmfModelData[modelId];
+    HmfData *temp_s3 = model->hmf;
+    HmfModelData_Unk64_Unk3C_Struct *temp_v1 = temp_s3->unk3C;
+    Gfx *temp_s0 = temp_v1->unk00[D_800D2008_main + 1];
+
+    temp_v1->unk00[0] = temp_s0;
+    gDPPipeSync(&temp_s0[0]);
+    gSPSegment(&temp_s0[1], 0x02, osVirtualToPhysical(arg1->unk00[arg2].unk00));
+    gSPDisplayList(&temp_s0[2], osVirtualToPhysical(temp_s3->unk3C->unk10));
+    gDPSetPrimColor(&temp_s0[3], 0, 0, arg3->r, arg3->g, arg3->b, arg3->a);
+    gDPPipeSync(&temp_s0[4]);
+    gSPDisplayList(&temp_s0[5], osVirtualToPhysical(temp_s3->unk3C->unk14));
+    gDPPipeSync(&temp_s0[6]);
+    gSPEndDisplayList(&temp_s0[7]);
+}
+
+s32 func_8010D3E0_slot_synch(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4) {
+    Vtx *temp_s7;
+    Vtx *var_s1;
+    Vtx_t *var_t0;
+    Vtx_t *var_a3;
+    s32 var_a2;
+    s32 temp_s4;
+    s32 temp_a1;
+    s32 sp24;
+    s32 temp_f2;
+    s32 var_s0;
+    s32 var_s2;
+    s32 sp2C;
+    s32 temp_lo;
+    s32 temp_s3;
+    s32 var_s0_2;
+    s32 var_a2_2;
+
+    if (arg0->unk1A >= 2) {
+        var_a2 = 0x800;
+    } else {
+        var_a2 = 0x1000;
+    }
+    temp_s4 = arg0->unk00->unk04;
+    temp_a1 = arg0->unk00->unk06;
+    sp24 = temp_s4 * 100.0 * arg2 / 32.0;
+    temp_f2 = temp_a1 * 100.0 * arg2 / 32.0;
+    if ((arg0->unk18 & 0xFFF) == 4) {
+        var_s0 = ((temp_s4 + 1) & 0xFFFE) * temp_a1 * 4;
+    } else {
+        var_s0 = temp_s4 * temp_a1 * arg0->unk18;
+    }
+    var_s0 = (var_s0 < 0) ? (var_s0 + 7) : var_s0;
+    var_s0 >>= 3;
+    var_s2 = var_s0 / var_a2;
+    if (var_s2 <= 0) {
+        var_s2 = 1;
+    }
+    sp2C = temp_a1 / var_s2;
+    temp_lo = temp_f2 / var_s2;
+    temp_s3 = var_s2 * 4;
+    temp_s7 = var_s1 = HuMemAllocTag(temp_s3 * sizeof(Vtx), arg1->unk0E);
+    memset(temp_s7, 0, temp_s3 * sizeof(Vtx));
+    for (var_s0_2 = 0; var_s0_2 < var_s2; var_s0_2++, var_s1 += 4) {
+        var_s1[0].v.ob[0] = (s32)(sp24 * 0.5);
+        var_s1[0].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * var_s0_2);
+        var_s1[0].v.tc[0] = (temp_s4 - 1) * 64;
+        var_s1[0].v.tc[1] = 0;
+        var_s1[1].v.ob[0] = (s32)(sp24 * 0.5);
+        var_s1[1].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * (var_s0_2 + 1));
+        var_s1[1].v.tc[0] = (temp_s4 - 1) * 64;
+        var_s1[1].v.tc[1] = (sp2C - 1) * 64;
+        var_s1[2].v.ob[0] = (s32) - (sp24 * 0.5);
+        var_s1[2].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * var_s0_2);
+        var_s1[2].v.tc[0] = 0;
+        var_s1[2].v.tc[1] = 0;
+        var_s1[3].v.ob[0] = (s32) - (sp24 * 0.5);
+        var_s1[3].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * (var_s0_2 + 1));
+        var_s1[3].v.tc[0] = 0;
+        var_s1[3].v.tc[1] = (sp2C - 1) * 64;
+        for (var_a2_2 = 0; var_a2_2 < 4; var_a2_2++) {
+            var_s1[var_a2_2].v.ob[0] += arg3;
+            var_s1[var_a2_2].v.ob[1] += arg4;
+            var_s1[var_a2_2].v.ob[2] = 0;
+            var_s1[var_a2_2].v.flag = 0;
+            var_s1[var_a2_2].v.cn[3] = 0xFF;
+            var_s1[var_a2_2].v.cn[0] = var_s1[var_a2_2].v.cn[1] = var_s1[var_a2_2].v.cn[2] = 0;
+        }
+    }
+    var_s1 = temp_s7;
+    for (var_s0_2 = 0; var_s0_2 < D_800D1FF0_main; var_s0_2++) {
+        arg1->unk44[var_s0_2] = HuMemAllocTag(temp_s3 * sizeof(Vtx), arg1->unk0E);
+        var_t0 = &arg1->unk44[var_s0_2]->v;
+        var_a3 = &var_s1->v;
+        for (var_a2_2 = 0; var_a2_2 < temp_s3; var_a2_2++) {
+            *(var_t0++) = *(var_a3++);
+        }
+    }
+    HuMemFree(temp_s7);
+    return var_s2;
+}

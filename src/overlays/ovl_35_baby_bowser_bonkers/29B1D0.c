@@ -1,8 +1,123 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801059A0_baby_bowser_bonkers);
+typedef struct UnkBabyBowserBonkers {
+    /* 0x00 */ char unk_00[0xE];
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ char unk_10[2];
+} UnkBabyBowserBonkers; // sizeof 0x12
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80105BB0_baby_bowser_bonkers);
+extern UnkBabyBowserBonkers *D_8010BCAC_baby_bowser_bonkers;
+
+f32 func_8010B148_baby_bowser_bonkers(f32, f32, f32);
+f32 func_8010B320_baby_bowser_bonkers(f32 a, f32 b, f32 c);
+
+typedef struct BonkersEntry {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 model;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ char unk0C[2];
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ char unk10[8];
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ char unk1C[0x14];
+} BonkersEntry;
+extern BonkersEntry *D_8010BC60_baby_bowser_bonkers;
+
+typedef union BonkersColor {
+    struct {
+        u32 r : 8;
+        u32 g : 8;
+        u32 b : 8;
+        u32 a : 8;
+    } c;
+    u32 rgba;
+} BonkersColor;
+
+void func_80105C0C_baby_bowser_bonkers(omObjData *);
+void func_80107CD8_baby_bowser_bonkers(void);
+void func_80108160_baby_bowser_bonkers(void);
+void func_801063B4_baby_bowser_bonkers(void);
+void func_80109890_baby_bowser_bonkers(void);
+void func_80109EB8_baby_bowser_bonkers(void);
+extern s32 D_8010BC3C_baby_bowser_bonkers;
+
+void func_80107D38_baby_bowser_bonkers(omObjData *);
+void func_800E1490_minigame(u8);
+extern u16 D_800EBE28_minigame;
+extern omObjData *D_800EC1C0_minigame[];
+
+void func_801081C0_baby_bowser_bonkers(omObjData *);
+void func_80109704_baby_bowser_bonkers(void);
+
+typedef struct BonkersMgHeader {
+    /* 0x00 */ u8 unk00;
+    /* 0x01 */ u8 unk01;
+    /* 0x02 */ char unk02[0x26];
+} BonkersMgHeader; // size 0x28
+extern s16 D_800EC280_minigame;
+extern s16 D_800EC1B8_minigame;
+void func_800E5EA0_minigame(BonkersMgHeader *);
+extern omObjData *D_8010BC38_baby_bowser_bonkers;
+extern s32 D_8010BC40_baby_bowser_bonkers;
+extern s32 D_8010BC44_baby_bowser_bonkers;
+extern s32 D_8010BC48_baby_bowser_bonkers;
+extern s32 D_8010BC4C_baby_bowser_bonkers;
+extern s32 D_8010BC50_baby_bowser_bonkers;
+extern s32 D_8010BC54_baby_bowser_bonkers;
+extern s16 D_8010BC5C_baby_bowser_bonkers;
+extern BonkersMgHeader D_8010BD08_baby_bowser_bonkers;
+extern const s16 D_8010B950_baby_bowser_bonkers[];
+extern const s16 D_8010B95C_baby_bowser_bonkers[];
+void func_80105BB0_baby_bowser_bonkers(omObjData *obj);
+
+void func_801059A0_baby_bowser_bonkers(void) {
+    s32 camIndex;
+
+    Hu3DAnimInit(50);
+    omInitObjMan(50, 0);
+    func_8004A208_main();
+    func_800142A0_main(0x10);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -56.0f, 50.0f, 56.0f);
+    func_8000B5F0_main(1);
+    camIndex = func_8000B638_main();
+    ScissorSet(camIndex, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(camIndex, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 30.0f, 80.0f, 4000.0f);
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    D_800EC1B8_minigame = 0;
+    D_8010BC48_baby_bowser_bonkers = 900;
+    D_8010BC44_baby_bowser_bonkers = 0;
+    D_8010BC40_baby_bowser_bonkers = 0;
+    D_8010BC4C_baby_bowser_bonkers = -1;
+    D_8010BC50_baby_bowser_bonkers = 0;
+    D_8010BC54_baby_bowser_bonkers = -1;
+    D_8010BC5C_baby_bowser_bonkers = -1;
+    D_8010BC38_baby_bowser_bonkers = omAddObj(0x20, 0, 0, -1, func_80105BB0_baby_bowser_bonkers);
+    memset(&D_8010BD08_baby_bowser_bonkers, 0, 0x28);
+    D_8010BD08_baby_bowser_bonkers.unk01 = 4;
+    func_800E5EA0_minigame(&D_8010BD08_baby_bowser_bonkers);
+    func_80045010_main(D_8010B950_baby_bowser_bonkers, 1);
+    func_80045010_main(D_8010B95C_baby_bowser_bonkers, 1);
+}
+
+void func_80105BB0_baby_bowser_bonkers(omObjData *obj) {
+    obj->func = func_80105C0C_baby_bowser_bonkers;
+    func_80107CD8_baby_bowser_bonkers();
+    func_80108160_baby_bowser_bonkers();
+    func_801063B4_baby_bowser_bonkers();
+    func_80109890_baby_bowser_bonkers();
+    func_80109EB8_baby_bowser_bonkers();
+    if (_CheckFlag(10)) {
+        D_8010BC3C_baby_bowser_bonkers = 1;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", D_8010B950_baby_bowser_bonkers);
 
@@ -10,7 +125,10 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", D_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80105C0C_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801062E8_baby_bowser_bonkers);
+void func_801062E8_baby_bowser_bonkers(void) {
+    func_8004A950_main();
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010630C_baby_bowser_bonkers);
 
@@ -26,19 +144,52 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80107648_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80107678_baby_bowser_bonkers);
+void func_80107678_baby_bowser_bonkers(omObjData *obj, s16 a, s16 b) {
+    HmfModel *first = &HmfModelData[obj->model[a]];
+    HmfModel *second = &HmfModelData[obj->model[b]];
+    HmfData *hmf = first->hmf;
+
+    first->hmf = second->hmf;
+    second->hmf = hmf;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801076D8_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80107CD8_baby_bowser_bonkers);
+void func_80107CD8_baby_bowser_bonkers(void) {
+    omObjData *obj = omAddObj(1, 16, 0, -1, func_80107D38_baby_bowser_bonkers);
+
+    D_800EC1C0_minigame[D_800EBE28_minigame++] = obj;
+    func_800E1490_minigame(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80107D38_baby_bowser_bonkers);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80107E54_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801080D0_baby_bowser_bonkers);
+s32 func_801080D0_baby_bowser_bonkers(f32 x, f32 z) {
+    if (__builtin_fabs(x) < 200.0 && __builtin_fabs(z) < 200.0) {
+        return 0;
+    }
+    if (x > 0.0f) {
+        if (z > 0.0f) {
+            return 1;
+        }
+        return 2;
+    }
+    if (z > 0.0f) {
+        return 3;
+    }
+    return 4;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108160_baby_bowser_bonkers);
+void func_80108160_baby_bowser_bonkers(void) {
+    BonkersEntry *entries = HuMemAllocTag(0x2A0, 31000);
+
+    D_8010BC60_baby_bowser_bonkers = entries;
+    memset(entries, 0, 0x2A0);
+    omAddObj(2, 8, 0, -1, func_801081C0_baby_bowser_bonkers);
+    func_80109704_baby_bowser_bonkers();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801081C0_baby_bowser_bonkers);
 
@@ -46,7 +197,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108454_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801089CC_baby_bowser_bonkers);
+void func_801089CC_baby_bowser_bonkers(BonkersEntry *entry) {
+    HmfModel *model = &HmfModelData[entry->model];
+
+    entry->unk06 = 0;
+    entry->unk04 = 0;
+    entry->unk08 = -1;
+    entry->unk18 = 0;
+    model->unk18 |= 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80108A0C_baby_bowser_bonkers);
 
@@ -60,23 +219,75 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109080_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010919C_baby_bowser_bonkers);
+BonkersEntry *func_8010919C_baby_bowser_bonkers(s32 index) {
+    if (index >= 14) {
+        return NULL;
+    }
+    if (index < 0) {
+        return NULL;
+    }
+    return &D_8010BC60_baby_bowser_bonkers[index];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801091D4_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109388_baby_bowser_bonkers);
+s32 func_80109388_baby_bowser_bonkers(BonkersEntry *entry, s32 time) {
+    if (entry->unk08 != 0) {
+        switch (entry->unk06) {
+            case 1:
+                return 1;
+            case 2:
+                if (entry->unk0A > entry->unk0E - time) {
+                    return 1;
+                }
+                break;
+        }
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801093D4_baby_bowser_bonkers);
+s32 func_801093D4_baby_bowser_bonkers(s32 index) {
+    BonkersEntry *entry = &D_8010BC60_baby_bowser_bonkers[index];
+
+    if (entry->unk08 != 0) {
+        switch (entry->unk06) {
+            case 1:
+                return entry->unk0E;
+            case 2:
+                return entry->unk0E - entry->unk0A;
+        }
+        return 0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010943C_baby_bowser_bonkers);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010958C_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801096D0_baby_bowser_bonkers);
+s32 func_801096D0_baby_bowser_bonkers(void) {
+    s32 i;
+    BonkersEntry *entry;
+
+    for (i = 0, entry = D_8010BC60_baby_bowser_bonkers; i < 14; i++, entry++) {
+        if (entry->unk06 != 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109704_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010984C_baby_bowser_bonkers);
+s32 func_8010984C_baby_bowser_bonkers(s32 arg0) {
+    s16 temp_s1;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s1 = func_80055810_main(temp_v0);
+    DataClose(temp_v0);
+    return temp_s1 & 0xFFFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109890_baby_bowser_bonkers);
 
@@ -84,30 +295,295 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109BFC_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109E98_baby_bowser_bonkers);
+void func_80109E98_baby_bowser_bonkers(s32 arg0, s16 arg1) {
+    UnkBabyBowserBonkers *temp = &D_8010BCAC_baby_bowser_bonkers[arg0];
+
+    temp->unk_0E = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109EB8_baby_bowser_bonkers);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", D_8010BA00_baby_bowser_bonkers);
+extern s32 D_8010B938_baby_bowser_bonkers;
+extern s32 D_8010B93C_baby_bowser_bonkers;
+extern s32 D_8010B940_baby_bowser_bonkers;
+extern s32 fontcolor;
+void func_8010AD00_baby_bowser_bonkers(f32, f32, f32, f32, f32, f32, f32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_80109FE8_baby_bowser_bonkers);
+void func_80109FE8_baby_bowser_bonkers(void) {
+    f32 v[9] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+    f32 spd;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010A6D8_baby_bowser_bonkers);
+    spd = 1.0f;
+    switch (D_8010B938_baby_bowser_bonkers) {
+        case 1:
+            if ((u16)D_800CDA7C_main[0] & 0x8000) {
+                spd = 8.0f;
+            }
+            if (D_800CDA7C_main[0] & 0x4000) {
+                spd = 0.5f;
+            }
+            if (D_800D5558_main[0] & 0x1000) {
+                Center.x = 0.0f;
+                Center.y = 191.2f;
+                Center.z = 0.2f;
+                CRot.x = -14.5f;
+                CRot.y = 0.0f;
+                CRot.z = 0.0f;
+                CZoom = 1069.0f;
+            } else {
+                v[3] = (f32)D_800D20A1_main[0] * 0.125 * spd;
+                v[4] = (f32)D_800CBB6E_main[0] * 0.125 * spd;
+                if (D_800CDA7C_main[0] & 0x200) {
+                    v[0] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 0x100) {
+                    v[0] = -(2.0 * spd);
+                }
+                if (D_800CDA7C_main[0] & 0x800) {
+                    v[2] = -(2.0 * spd);
+                }
+                if (D_800CDA7C_main[0] & 0x400) {
+                    v[2] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 8) {
+                    v[1] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 4) {
+                    v[1] = -(2.0 * spd);
+                }
+                if (D_800CDA7C_main[0] & 1) {
+                    v[6] = 2.0 * spd;
+                }
+                if (D_800CDA7C_main[0] & 2) {
+                    v[6] = -(2.0 * spd);
+                }
+                v[0] += Center.x;
+                v[1] += Center.y;
+                v[2] += Center.z;
+                v[3] += CRot.x;
+                v[4] += CRot.y;
+                v[5] += CRot.z;
+                v[6] += CZoom;
+                func_8010AD00_baby_bowser_bonkers(v[0], v[1], v[2], v[3], v[4], v[5], v[6], 1);
+            }
+            sprintf(D_800D5218_main, "CAMERA TEST_MODE");
+            print8(D_8010B93C_baby_bowser_bonkers + 20, D_8010B940_baby_bowser_bonkers + 80, D_800D5218_main);
+            sprintf(D_800D5218_main, " CENTER X>%3.3f Y>%3.3f Z>%3.3f ", Center.x, Center.y, Center.z);
+            print8(D_8010B93C_baby_bowser_bonkers + 20, D_8010B940_baby_bowser_bonkers + 88, D_800D5218_main);
+            sprintf(D_800D5218_main, " ROT    X>%3.3f Y>%3.3f Z>%3.3f ", CRot.x, CRot.y, CRot.z);
+            print8(D_8010B93C_baby_bowser_bonkers + 20, D_8010B940_baby_bowser_bonkers + 96, D_800D5218_main);
+            sprintf(D_800D5218_main, " ZOOM   %3.3f ", CZoom);
+            print8(D_8010B93C_baby_bowser_bonkers + 20, D_8010B940_baby_bowser_bonkers + 104, D_800D5218_main);
+            break;
+        case 2:
+            if ((D_800CDA7C_main[0] & 0x100) || (D_800CDA7C_main[0] & 1)) {
+                D_8010B93C_baby_bowser_bonkers++;
+            }
+            if (D_800CDA7C_main[0] & 0x202) {
+                D_8010B93C_baby_bowser_bonkers--;
+            }
+            if (D_800CDA7C_main[0] & 0x404) {
+                D_8010B940_baby_bowser_bonkers++;
+            }
+            if (D_800CDA7C_main[0] & 0x808) {
+                D_8010B940_baby_bowser_bonkers--;
+            }
+            fontcolor = 8;
+            sprintf(D_800D5218_main, "CAMERA TEST_MODE ");
+            print8(D_8010B93C_baby_bowser_bonkers + 20, D_8010B940_baby_bowser_bonkers + 80, D_800D5218_main);
+            sprintf(D_800D5218_main, " CENTER X>%3.3f Y>%3.3f Z>%3.3f ", Center.x, Center.y, Center.z);
+            print8(D_8010B93C_baby_bowser_bonkers + 20, D_8010B940_baby_bowser_bonkers + 88, D_800D5218_main);
+            sprintf(D_800D5218_main, " ROT    X>%3.3f Y>%3.3f Z>%3.3f ", CRot.x, CRot.y, CRot.z);
+            print8(D_8010B93C_baby_bowser_bonkers + 20, D_8010B940_baby_bowser_bonkers + 96, D_800D5218_main);
+            sprintf(D_800D5218_main, " ZOOM   %3.3f ", CZoom);
+            print8(D_8010B93C_baby_bowser_bonkers + 20, D_8010B940_baby_bowser_bonkers + 104, D_800D5218_main);
+            break;
+        case 3:
+            D_8010B938_baby_bowser_bonkers = 0;
+            break;
+    }
+    if (D_800D5558_main[0] & 0x10) {
+        if (D_8010B938_baby_bowser_bonkers == 1) {
+            osSyncPrintf("CAMERA TEST_MODE \n");
+            osSyncPrintf(" CENTER X>%3.3f Y>%3.3f Z>%3.3f \n", Center.x, Center.y, Center.z);
+            osSyncPrintf(" ROT    X>%3.3f Y>%3.3f Z>%3.3f \n", CRot.x, CRot.y, CRot.z);
+            osSyncPrintf(" ZOOM   %3.3f \n\n", CZoom);
+        }
+        if (D_8010B938_baby_bowser_bonkers++ >= 4) {
+            D_8010B938_baby_bowser_bonkers = 0;
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010AB14_baby_bowser_bonkers);
+typedef struct BonkersCamKey {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+} BonkersCamKey; // sizeof 0x24
+extern BonkersCamKey D_8010BCB0_baby_bowser_bonkers[2];
+extern s32 D_8010BCF8_baby_bowser_bonkers;
+extern s32 D_8010BCFC_baby_bowser_bonkers;
+extern s32 D_8010BD00_baby_bowser_bonkers;
+f32 func_8010B308_baby_bowser_bonkers(f32 arg0, f32 arg1, f32 arg2);
+void func_8010AEF0_baby_bowser_bonkers(s32 camIndex);
+
+void func_8010A6D8_baby_bowser_bonkers(void) {
+    f32 t;
+
+    if (D_8010BCFC_baby_bowser_bonkers <= 0) {
+        func_8010AEF0_baby_bowser_bonkers(0);
+        D_8010BD00_baby_bowser_bonkers = 0;
+        return;
+    }
+    if (D_8010BCF8_baby_bowser_bonkers == 0) {
+        Center.x = D_8010BCB0_baby_bowser_bonkers[0].center.x;
+        Center.y = D_8010BCB0_baby_bowser_bonkers[0].center.y;
+        Center.z = D_8010BCB0_baby_bowser_bonkers[0].center.z;
+        CRot.x = D_8010BCB0_baby_bowser_bonkers[0].rot.x;
+        CRot.y = D_8010BCB0_baby_bowser_bonkers[0].rot.y;
+        CRot.z = D_8010BCB0_baby_bowser_bonkers[0].rot.z;
+        CZoom = D_8010BCB0_baby_bowser_bonkers[0].zoom;
+        if (CRot.x >= 360.0) {
+            CRot.x -= 360.0;
+        } else if (CRot.x < 0.0) {
+            CRot.x += 360.0;
+        }
+        if (CRot.y >= 360.0) {
+            CRot.y -= 360.0;
+        } else if (CRot.y < 0.0) {
+            CRot.y += 360.0;
+        }
+        if (CRot.z >= 360.0) {
+            CRot.z -= 360.0;
+        } else if (CRot.z < 0.0) {
+            CRot.z += 360.0;
+        }
+        D_8010BCFC_baby_bowser_bonkers = 0;
+    } else {
+        t = (f32)D_8010BCF8_baby_bowser_bonkers / (f32)D_8010BCFC_baby_bowser_bonkers;
+        Center.x = func_8010B308_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].center.x, D_8010BCB0_baby_bowser_bonkers[1].center.x);
+        Center.y = func_8010B308_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].center.y, D_8010BCB0_baby_bowser_bonkers[1].center.y);
+        Center.z = func_8010B308_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].center.z, D_8010BCB0_baby_bowser_bonkers[1].center.z);
+        CRot.x = func_8010B320_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].rot.x, D_8010BCB0_baby_bowser_bonkers[1].rot.x);
+        CRot.y = func_8010B320_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].rot.y, D_8010BCB0_baby_bowser_bonkers[1].rot.y);
+        CRot.z = func_8010B320_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].rot.z, D_8010BCB0_baby_bowser_bonkers[1].rot.z);
+        CZoom = func_8010B308_baby_bowser_bonkers(t, D_8010BCB0_baby_bowser_bonkers[0].zoom, D_8010BCB0_baby_bowser_bonkers[1].zoom);
+        if (CRot.x >= 360.0) {
+            CRot.x -= 360.0;
+        } else if (CRot.x < 0.0) {
+            CRot.x += 360.0;
+        }
+        if (CRot.y >= 360.0) {
+            CRot.y -= 360.0;
+        } else if (CRot.y < 0.0) {
+            CRot.y += 360.0;
+        }
+        if (CRot.z >= 360.0) {
+            CRot.z -= 360.0;
+        } else if (CRot.z < 0.0) {
+            CRot.z += 360.0;
+        }
+        if (D_8010BCF8_baby_bowser_bonkers > 0) {
+            D_8010BCF8_baby_bowser_bonkers--;
+        } else {
+            D_8010BCF8_baby_bowser_bonkers++;
+        }
+    }
+    D_8010BD00_baby_bowser_bonkers = 1;
+    func_8010AEF0_baby_bowser_bonkers(0);
+}
+
+void func_8010AB14_baby_bowser_bonkers(s32 i) {
+    if (CRot.x >= 360.0) {
+        CRot.x -= 360.0;
+    } else if (CRot.x < 0.0) {
+        CRot.x += 360.0;
+    }
+    if (CRot.y >= 360.0) {
+        CRot.y -= 360.0;
+    } else if (CRot.y < 0.0) {
+        CRot.y += 360.0;
+    }
+    if (CRot.z >= 360.0) {
+        CRot.z -= 360.0;
+    } else if (CRot.z < 0.0) {
+        CRot.z += 360.0;
+    }
+    D_8010BCB0_baby_bowser_bonkers[i].center.x = Center.x;
+    D_8010BCB0_baby_bowser_bonkers[i].center.y = Center.y;
+    D_8010BCB0_baby_bowser_bonkers[i].center.z = Center.z;
+    D_8010BCB0_baby_bowser_bonkers[i].rot.x = CRot.x;
+    D_8010BCB0_baby_bowser_bonkers[i].rot.y = CRot.y;
+    D_8010BCB0_baby_bowser_bonkers[i].rot.z = CRot.z;
+    D_8010BCB0_baby_bowser_bonkers[i].zoom = CZoom;
+    D_8010BCB0_baby_bowser_bonkers[i].unk1C = D_8010BCB0_baby_bowser_bonkers[i].unk20 = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010AD00_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010AEF0_baby_bowser_bonkers);
+void func_8010AEF0_baby_bowser_bonkers(s32 camIndex) {
+    HuCamera *camera = &gCameraList[camIndex];
+    f32 rx = CRot.x;
+    f32 ry = CRot.y;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B044_baby_bowser_bonkers);
+    camera->pos.x = Center.x + sindf(ry) * cosdf(rx) * CZoom;
+    camera->pos.y = Center.y + -sindf(rx) * CZoom;
+    camera->pos.z = Center.z + cosdf(ry) * cosdf(rx) * CZoom;
+    camera->at.x = Center.x;
+    camera->at.y = Center.y;
+    camera->at.z = Center.z;
+    camera->up.x = sindf(ry) * sindf(rx);
+    camera->up.y = cosdf(rx);
+    camera->up.z = cosdf(ry) * sindf(rx);
+}
+
+f32 func_8010B044_baby_bowser_bonkers(f32 a, f32 b) {
+    f32 diff;
+
+    if (a >= 360.0f) {
+        a -= 360.0f;
+    } else if (a < 0.0f) {
+        a += 360.0f;
+    }
+    if (b >= 360.0f) {
+        b -= 360.0f;
+    } else if (b < 0.0f) {
+        b += 360.0f;
+    }
+    diff = a - b;
+    if (diff <= -180.0f) {
+        diff += 360.0f;
+    } else if (diff >= 180.0f) {
+        diff -= 360.0f;
+    }
+    return diff;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B148_baby_bowser_bonkers);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B308_baby_bowser_bonkers);
+f32 func_8010B308_baby_bowser_bonkers(f32 arg0, f32 arg1, f32 arg2) {
+    return arg1 + (arg0 * (arg2 - arg1));
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B320_baby_bowser_bonkers);
+f32 func_8010B320_baby_bowser_bonkers(f32 a, f32 b, f32 c) {
+    return func_8010B148_baby_bowser_bonkers(c, b, __builtin_fabsf(func_8010B044_baby_bowser_bonkers(c, b) * a));
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B380_baby_bowser_bonkers);
+void func_8010B380_baby_bowser_bonkers(omObjData *arg0, u32 color) {
+    arg0->work[0] = color >> 24;
+    arg0->work[1] = (color >> 16) & 0xFF;
+    arg0->work[2] = (color >> 8) & 0xFF;
+    arg0->work[3] = color & 0xFF;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B3AC_baby_bowser_bonkers);
+u32 func_8010B3AC_baby_bowser_bonkers(omObjData *obj) {
+    BonkersColor color;
+
+    color.c.r = obj->work[0];
+    color.c.g = obj->work[1];
+    color.c.b = obj->work[2];
+    color.c.a = obj->work[3];
+    return color.rgba;
+}
