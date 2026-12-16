@@ -53,3 +53,4 @@ D_8010A65E_game_guys_roulette = 0x8010A65E;
 D_8010A65F_game_guys_roulette = 0x8010A65F;
 D_8010A661_game_guys_roulette = 0x8010A661;
 D_8010CC4A_game_guys_sweet_surprise = 0x8010CC4A;
+D_8010BD4E_swing_n_swipe = 0x8010BD4E;
