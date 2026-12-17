@@ -222,7 +222,7 @@ void func_80110574_pump_pump_away(omObjData *);
 extern s32 D_80111118_pump_pump_away;
 void func_8011038C_pump_pump_away(omObjData *);
 
-void func_8010A390_pump_pump_away(void);
+void func_8010A390_pump_pump_away(omObjData *);
 void func_8010AD24_pump_pump_away(omObjData *);
 void func_8010ADA0_pump_pump_away(void);
 
@@ -720,7 +720,15 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010A150_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010A390_pump_pump_away);
+void func_8010A390_pump_pump_away(omObjData *obj) {
+    s32 i = obj->work[0];
+    PumpPumpAwaySlot34 *slot = &D_80111978_pump_pump_away[i];
+
+    D_80113400_pump_pump_away[i].unk_00 = slot->unk_00 = 1;
+    if (obj->work[0] == 0) {
+        HuAudFXPlay(0x35F);
+    }
+}
 
 void func_8010A3F0_pump_pump_away(omObjData *obj) {
     PumpPumpAwaySlot34 *slot = &D_80111978_pump_pump_away[obj->work[0]];
@@ -778,7 +786,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010A
 void func_8010AE40_pump_pump_away(omObjData *obj) {
     switch (D_80111978_pump_pump_away[obj->work[0]].unk_00) {
         case 0:
-            func_8010A390_pump_pump_away();
+            func_8010A390_pump_pump_away(obj);
             break;
         case 1:
             func_8010AD24_pump_pump_away(obj);
