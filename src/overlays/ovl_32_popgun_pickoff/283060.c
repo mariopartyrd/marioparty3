@@ -692,7 +692,14 @@ void func_8010AEF0_popgun_pickoff(s16 id, s32 flag) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_8010AF38_popgun_pickoff);
+s32 func_8010AF38_popgun_pickoff(s16 id) {
+    MgEntityWork *entity;
+
+    if (id != -1) {
+        entity = &D_8010DDD8_popgun_pickoff[id];
+        return entity->unk_28;
+    }
+}
 
 void func_8010AF78_popgun_pickoff(s16 id, s32 value) {
     MgEntityWork *work;
