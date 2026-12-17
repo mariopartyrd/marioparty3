@@ -16,9 +16,9 @@ extern PlayerResult D_8010B048_mgresultboard[4];
 extern s8 D_8010AAFC_mgresultboard;
 
 void func_8000BBFC_main(u16, u8);
-void func_8000BC48_main(u16, u16); 
+void func_8000BC48_main(u16, u16);
 void func_8000BEAC_main(u16, u8, u8, u8);
-void func_8010705C_mgresultboard(Gfx**, s32, s32);
+void func_8010705C_mgresultboard(Gfx **, s32, s32);
 void func_80107B40_mgresultboard(void);
 void func_80107D00_mgresultboard(void);
 void func_80108700_mgresultboard(void);
@@ -53,7 +53,7 @@ typedef struct Unk {
     s32 unk_00;
 } Unk;
 
-extern Unk D_8010AEA0_mgresultboard; //unknown size
+extern Unk D_8010AEA0_mgresultboard; // unknown size
 extern u32 D_8010AAF0_mgresultboard;
 extern f32 D_8010AAF4_mgresultboard;
 extern s32 D_8010AAF8_mgresultboard;
@@ -453,9 +453,9 @@ void func_80105CE8_mgresultboard(omObjData *arg0) {
     D_8010AAF4_mgresultboard = ((buttonPressed & 0x8000) || (cpuCount >= 4)) ? 4.0f : 1.0f;
 }
 
-s32 func_80108250_mgresultboard(s32, s32, s8, s8);  /* extern */
-s32 func_801092E0_mgresultboard(s32, s32, s16);     /* extern */
-s32 func_80109878_mgresultboard(s32, s32, s16);     /* extern */
+s32 func_80108250_mgresultboard(s32, s32, s8, s8); /* extern */
+s32 func_801092E0_mgresultboard(s32, s32, s16);    /* extern */
+s32 func_80109878_mgresultboard(s32, s32, s16);    /* extern */
 extern s32 D_8010AFA8_mgresultboard;
 
 s32 func_80106A80_mgresultboard(s8 arg0) {
@@ -492,7 +492,6 @@ s32 func_80106C80_mgresultboard(s8 arg0) {
     return temp_s3;
 }
 
-
 s32 func_80106D50_mgresultboard(s32 arg0, s32 arg1) {
     if (func_8010A864_mgresultboard(D_8010AFE0_mgresultboard, arg0, arg1) ^ 1) {
         return 0;
@@ -525,11 +524,11 @@ void func_80106DE8_mgresultboard(void) {
         CRotM[i] = CRot;
         CenterM[i] = Center;
         CZoomM[i] = CZoom;
-        Hu3DCamSetPerspective(i, fov, 80.0f, 8000.0f);        
+        Hu3DCamSetPerspective(i, fov, 80.0f, 8000.0f);
     }
 }
 
-void func_80106F40_mgresultboard(omObjData* arg0) {
+void func_80106F40_mgresultboard(omObjData *arg0) {
     if (D_800D530C_main == 1) {
         if (D_8010AAFC_mgresultboard == 0) {
             WipeCreateOut(0, 0x14);
@@ -563,7 +562,22 @@ void func_80107024_mgresultboard(void) {
     func_8001C8A8_main(func_8001AC8C_main(0, func_8010705C_mgresultboard, 2), 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E6DC0", func_8010705C_mgresultboard);
+void func_8010705C_mgresultboard(Gfx **gfxp, s32 arg1, s32 arg2) {
+    Gfx *gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, 20, 2, 0x0);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, 19, 1, 0x0);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 127);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_L, 3, 29, 0x5041C8);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFDF6FB);
+    gSPSetOtherMode(gfx++, G_SETOTHERMODE_H, 14, 2, 0x0);
+    gDPSetFillColor(gfx++, 0x10001);
+    gDPFillRectangle(gfx++, 0, 0, 319, 239);
+    *gfxp = gfx;
+}
 
 void func_80107188_mgresultboard(void) {
     u16 temp_s0;

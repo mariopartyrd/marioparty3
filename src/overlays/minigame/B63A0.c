@@ -1,8 +1,62 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3820_minigame);
+typedef struct MinigameE4510Work {
+    /* 0x000 */ char unk000[0x144];
+    /* 0x144 */ s32 (*callback)(void);
+} MinigameE4510Work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E38A4_minigame);
+typedef struct MinigameCbWork {
+    /* 0x000 */ char unk000[0x140];
+    /* 0x140 */ s32 (*callback)(void);
+} MinigameCbWork;
+void func_800DFF3C_minigame(omObjData *, f32, f32, f32);
+
+typedef struct MinigameCb128Work {
+    /* 0x000 */ char unk000[0x128];
+    /* 0x128 */ s32 (*callback)(void);
+} MinigameCb128Work;
+void func_800DFE44_minigame(omObjData *);
+
+typedef struct MinigameActorWork {
+    /* 0x000 */ char unk000[0x50];
+    /* 0x050 */ u16 flags;
+    /* 0x052 */ char unk052[0xCE];
+    /* 0x120 */ s32 (*callback)(omObjData *, s32);
+} MinigameActorWork;
+void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, s32, s32);
+
+typedef struct MinigameCbPairWork {
+    /* 0x000 */ char unk000[0x38];
+    /* 0x038 */ f32 unk38;
+    /* 0x03C */ char unk03C[0x14];
+    /* 0x050 */ u16 flags;
+    /* 0x052 */ char unk052[0xDA];
+    /* 0x12C */ s32 (*callbackA)(omObjData *);
+    /* 0x130 */ s32 (*callbackB)(omObjData *);
+} MinigameCbPairWork;
+void func_800E3928_minigame(omObjData *);
+
+void func_800E3EA4_minigame(omObjData *);
+
+void func_800E3820_minigame(omObjData *obj, MinigameCbPairWork *work) {
+    if (work->flags & 0x40) {
+        if (work->unk38 == 1000.0f && (work->callbackA == NULL || work->callbackA(obj) != 1)) {
+            func_800E5690_minigame(obj, 0x23);
+        }
+    } else {
+        func_800E3928_minigame(obj);
+    }
+}
+
+void func_800E38A4_minigame(omObjData *obj, MinigameCbPairWork *work) {
+    if (work->flags & 0x40) {
+        if (work->unk38 == 1000.0f && (work->callbackB == NULL || work->callbackB(obj) != 1)) {
+            func_800E5690_minigame(obj, 0x24);
+        }
+    } else {
+        func_800E3EA4_minigame(obj);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3928_minigame);
 
@@ -12,21 +66,50 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3AB8_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3B98_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3CA0_minigame);
+void func_800E3CA0_minigame(omObjData *obj, MinigameActorWork *work, s32 arg2, f32 x, f32 y, f32 z) {
+    if (work->callback == NULL || work->callback(obj, arg2) != 1) {
+        func_800E5690_minigame(obj, 0x12);
+        func_800E4C88_minigame(obj, 8, x, y, z, 0, 0);
+        work->flags &= ~0x80;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3D3C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3E24_minigame);
+void func_800E3E24_minigame(omObjData *obj, f32 x, f32 y, f32 z) {
+    MinigameCbWork *work = obj->data;
+
+    if (work->callback == NULL || work->callback() != 1) {
+        func_800DFF3C_minigame(obj, x, y, z);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3EA4_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3F44_minigame);
+void func_800E3F44_minigame(omObjData *obj, s32 flags, f32 x, f32 y, f32 z) {
+    MinigameCb128Work *work = obj->data;
+
+    if (work->callback == NULL || work->callback() != 1) {
+        if (flags & 0x80) {
+            func_800DFE44_minigame(obj);
+        } else {
+            func_800DFF3C_minigame(obj, x, y, z);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3FD8_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E4248_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E4510_minigame);
+s32 func_800E4510_minigame(omObjData *obj) {
+    MinigameE4510Work *work = obj->data;
+
+    if (work->callback != NULL && work->callback() == 1) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E454C_minigame);
 

@@ -1,6 +1,265 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801059A0_snowball_summit);
+extern s32 D_8010F880_snowball_summit;
+extern s32 D_8010F884_snowball_summit;
+extern s32 fontcolor;
+extern u16 D_801101F2_snowball_summit;
+extern f32 D_801101F4_snowball_summit;
+extern f32 D_801101F8_snowball_summit;
+
+void func_8010F42C_snowball_summit(void);
+
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+
+void func_8010C9E0_snowball_summit(omObjData *obj);
+
+void func_801061DC_snowball_summit(omObjData *);
+
+void func_80106760_snowball_summit(omObjData *);
+
+void func_8010683C_snowball_summit(omObjData *);
+
+void func_801068EC_snowball_summit(omObjData *);
+
+void func_80107860_snowball_summit(omObjData *);
+
+extern s32 D_8010F88C_snowball_summit;
+
+void func_8010C7F0_snowball_summit();
+
+void func_8010C4F4_snowball_summit();
+
+typedef struct SnowballSummitSlot9C {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ char unk_08[0x10];
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ char unk_1C[0x14];
+    /* 0x30 */ Vec pos;
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ char unk_40[0x10];
+    /* 0x50 */ f32 radius;
+    /* 0x54 */ f32 height;
+    /* 0x58 */ s32 hit;
+    /* 0x5C */ s32 hits[4];
+    /* 0x6C */ char unk_6C[0xC];
+    /* 0x78 */ omObjData *obj;
+    /* 0x7C */ char unk_7C[0x20];
+} SnowballSummitSlot9C; // sizeof 0x9C
+
+extern SnowballSummitSlot9C D_8010F9B8_snowball_summit[4];
+
+typedef struct SnowballSummitSlot18 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ char unk_04[4];
+    /* 0x08 */ s32 type;
+    /* 0x0C */ f32 angle;
+    /* 0x10 */ f32 speed;
+    /* 0x14 */ omObjData *obj;
+} SnowballSummitSlot18; // sizeof 0x18
+
+extern SnowballSummitSlot18 D_80110200_snowball_summit[3];
+
+extern SnowballSummitSlot18 D_80110048_snowball_summit[16];
+
+typedef struct SnowballSummitSlot40 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ char unk_04[0xC];
+    /* 0x10 */ u32 unk_10;
+    /* 0x14 */ char unk_14[4];
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ char unk_1C[0x24];
+} SnowballSummitSlot40; // sizeof 0x40
+
+extern SnowballSummitSlot40 D_8010FC30_snowball_summit[16];
+
+typedef struct SnowballSummitSlot1C {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ char unk_04[0x18];
+} SnowballSummitSlot1C; // sizeof 0x1C
+
+extern SnowballSummitSlot1C D_8010F8D8_snowball_summit[8];
+
+typedef struct SnowballSummitSlot8 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ omObjData *obj;
+} SnowballSummitSlot8; // sizeof 0x8
+
+extern SnowballSummitSlot8 D_801101C8_snowball_summit[4];
+
+typedef struct SnowballSummitSlot10 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ omObjData *obj;
+} SnowballSummitSlot10; // sizeof 0x10
+
+extern SnowballSummitSlot10 D_80110250_snowball_summit[4];
+
+void func_8010C6A8_snowball_summit();
+
+void func_80106D58_snowball_summit(omObjData *);
+
+void func_80107230_snowball_summit(omObjData *);
+
+void func_801075E0_snowball_summit(omObjData *);
+
+void func_8010BC7C_snowball_summit(omObjData *);
+
+void func_8010C000_snowball_summit(omObjData *);
+
+void func_8010C170_snowball_summit(omObjData *);
+
+typedef struct SnowballSummitTarget {
+    /* 0x00 */ char unk00[0x18];
+    /* 0x18 */ f32 x;
+    /* 0x1C */ char unk1C[4];
+    /* 0x20 */ f32 z;
+    /* 0x24 */ char unk24[0x2A];
+    /* 0x4E */ s16 sound;
+} SnowballSummitTarget;
+
+typedef struct SnowballSummitBall {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 offsetX;
+    /* 0x24 */ char unk24[4];
+    /* 0x28 */ f32 offsetZ;
+    /* 0x2C */ char unk2C[4];
+    /* 0x30 */ f32 posX;
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 posZ;
+    /* 0x3C */ s32 state;
+    /* 0x40 */ char unk40[0xC];
+    /* 0x4C */ s32 hit;
+    /* 0x50 */ char unk50[0x24];
+    /* 0x74 */ s32 unk74;
+    /* 0x78 */ SnowballSummitTarget *target;
+} SnowballSummitBall;
+f32 func_8010610C_snowball_summit(f32, f32);
+
+void func_80105D64_snowball_summit();
+
+extern s16 D_80110030_snowball_summit;
+s16 func_8000CBA0_main(s32, s32);
+void func_8010775C_snowball_summit(omObjData *);
+
+void func_8010F134_snowball_summit(void);
+void func_8010B8E4_snowball_summit(void);
+
+void func_8010EEEC_snowball_summit(omObjData *);
+void func_8010C890_snowball_summit(omObjData *);
+void func_8010F1B8_snowball_summit(void);
+
+extern u16 D_8010F888_snowball_summit;
+extern s32 D_80110044_snowball_summit;
+extern s32 D_80110248_snowball_summit;
+extern s32 D_801101E8_snowball_summit;
+extern s32 D_8011024C_snowball_summit;
+
+s32 func_8010C36C_snowball_summit(void);
+
+void func_801062E0_snowball_summit(Gfx **, s32, s32);
+extern s32 D_8010F8C0_snowball_summit;
+extern s32 D_8010F8C8_snowball_summit;
+extern s16 D_8010F8CA_snowball_summit;
+extern HuSprite_Unk84_Struct *D_8010F8CC_snowball_summit;
+extern HuSprite_Unk84_Struct *D_8010F8D4_snowball_summit;
+
+void func_8010B34C_snowball_summit(omObjData *);
+
+void func_8010D86C_snowball_summit(void);
+void func_8010EA68_snowball_summit(void);
+void func_8010EBC0_snowball_summit(void);
+extern s32 D_8010F5C8_snowball_summit;
+
+extern s16 D_801101F0_snowball_summit;
+
+typedef struct SnowSlot9C {
+    char pad0[4];
+    s32 state;
+    char pad8[0x34];
+    s32 unk3C;
+    char pad40[0x5C];
+} SnowSlot9C;
+void func_80045ED0_main(s32);
+extern s32 D_800A178C_main[][6];
+
+typedef struct SnowSlotB {
+    s32 id;
+    s32 state;
+    s32 unk8;
+    char padC[0x30];
+    s32 unk3C;
+    char pad40[0x5C];
+} SnowSlotB;
+void func_8010811C_snowball_summit(omObjData *);
+void func_8010AA78_snowball_summit(omObjData *);
+void func_8010AE74_snowball_summit(omObjData *);
+void func_8010B01C_snowball_summit(omObjData *);
+
+typedef struct SnowBall18 {
+    s32 unk0;
+    s32 unk4;
+    s32 type;
+    f32 angle;
+    f32 speed;
+    omObjData *obj;
+} SnowBall18;
+void func_801070F4_snowball_summit(omObjData *);
+
+void func_8010BEE8_snowball_summit(omObjData *);
+extern u16 D_8010F8AE_snowball_summit;
+
+extern u16 D_8010F8B0_snowball_summit;
+
+void func_8010F2B8_snowball_summit(void);
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern s16 D_8010F870_snowball_summit;
+
+typedef struct SsSlot1CView {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    f32 unkC;
+    f32 unk10;
+    char pad14[4];
+    omObjData *obj;
+} SsSlot1CView;
+void func_8010742C_snowball_summit(omObjData *);
+
+void func_8000CD74_main(s16, f32, f32, f32);
+
+typedef struct SnowballTurn {
+    /* 0x00 */ f32 unk00;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 angle;
+} SnowballTurn;
+
+void func_8010DB10_snowball_summit(SnowballSummitSlot40 *ball);
+void func_8010DD00_snowball_summit(SnowballSummitSlot40 *ball);
+void func_8010DFD0_snowball_summit(SnowballSummitSlot40 *ball);
+void func_8010E2F4_snowball_summit(SnowballSummitSlot40 *ball);
+void func_8010E824_snowball_summit(SnowballSummitSlot40 *ball);
+
+typedef struct MgCamDef {
+    /* 0x00 */ f32 scissor[4];
+    /* 0x10 */ f32 viewport[6];
+    /* 0x28 */ f32 fov;
+} MgCamDef; // sizeof 0x2C
+extern MgCamDef D_8010F5CC_snowball_summit[];
+
+void func_801059A0_snowball_summit(void) {
+    func_8010F42C_snowball_summit();
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801059BC_snowball_summit);
 
@@ -8,84 +267,331 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105B6C_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105B9C_snowball_summit);
+void func_80105B9C_snowball_summit(s32 arg0) {
+    D_800CDA7C_main[GwPlayer[arg0].pad] = 0;
+    D_800D5558_main[GwPlayer[arg0].pad] = 0;
+    D_800CBB6E_main[GwPlayer[arg0].pad] = 0;
+    D_800D20A1_main[GwPlayer[arg0].pad] = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105C14_snowball_summit);
+f32 func_80105C14_snowball_summit(f32 x) {
+    s32 region;
+    s32 n;
+    f32 t;
+
+    if (x > 1.0f) {
+        region = 1;
+        x = 1.0f / x;
+    } else if (x < -1.0f) {
+        region = -1;
+        x = 1.0f / x;
+    } else {
+        region = 0;
+    }
+    t = 0.0f;
+    for (n = 6; n > 0; n--) {
+        t = n * n * x * x / (n * 2 + 1 + t);
+    }
+    if (t != -1.0f) {
+        if (region > 0) {
+            return 1.5707963267948966 - x / (t + 1.0f);
+        }
+        if (region < 0) {
+            return -1.5707963267948966 - x / (t + 1.0f);
+        }
+        return x / (t + 1.0f);
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105D64_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801060E0_snowball_summit);
+void func_801060E0_snowball_summit(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
+    fontcolor = arg3 & 0xFFFF;
+    print8(arg0 & 0xFFFF, arg1 & 0xFFFF, arg2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010610C_snowball_summit);
+f32 func_8010610C_snowball_summit(f32 x, f32 z) {
+    f32 angle = atan2df(x, z);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80106184_snowball_summit);
+    if (angle > 360.0) {
+        angle -= 360.0;
+    } else if (angle < 0.0) {
+        angle += 360.0;
+    }
+    return angle;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801061DC_snowball_summit);
+void func_80106184_snowball_summit(void) {
+    func_8000BBD4_main(D_801101F2_snowball_summit, (s16)(s32)D_801101F4_snowball_summit, (s16)(s32)D_801101F8_snowball_summit);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801062AC_snowball_summit);
+void func_801061DC_snowball_summit(omObjData *obj) {
+    s16 sprite;
+
+    D_801101F4_snowball_summit = 160.0f;
+    D_801101F8_snowball_summit = 33.0f;
+    sprite = func_8000B838_main(0x490002);
+    D_801101F0_snowball_summit = sprite;
+    D_801101F2_snowball_summit = InitEspriteSlot(sprite, 0, 0);
+    func_8000BC48_main(D_801101F2_snowball_summit, 0x5000);
+    func_8000BBD4_main(D_801101F2_snowball_summit, (s16)(s32)D_801101F4_snowball_summit, (s16)(s32)D_801101F8_snowball_summit);
+    obj->func = (void (*)(omObjData *))func_80106184_snowball_summit;
+}
+
+void func_801062AC_snowball_summit(void) {
+    omAddObj(150, 1, 0, -1, func_801061DC_snowball_summit);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801062E0_snowball_summit);
 
 void func_80106758_snowball_summit(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80106760_snowball_summit);
+void func_80106760_snowball_summit(omObjData *obj) {
+    D_8010F8CC_snowball_summit = func_80055194_main(func_8000B838_main(0x490000));
+    D_8010F8D4_snowball_summit = func_80055194_main(func_8000B838_main(0x490001));
+    D_8010F8C8_snowball_summit = ((s32(*)(s32, void (*)(Gfx **, s32, s32), u8))func_8001AC8C_main)(0, func_801062E0_snowball_summit, 2);
+    func_8001C8A8_main(D_8010F8CA_snowball_summit, 1);
+    D_8010F8C0_snowball_summit = 0;
+    obj->func = (void (*)(omObjData *))func_80106758_snowball_summit;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801067FC_snowball_summit);
+void func_801067FC_snowball_summit(void) {
+    omAddObj(160, 1, 0, -1, func_80106760_snowball_summit)->work[0] = 0;
+}
 
 void func_80106834_snowball_summit(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010683C_snowball_summit);
+void func_8010683C_snowball_summit(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x490003, 0x2B9);
+    obj->trans.x = obj->trans.z = 0.0f;
+    obj->trans.y = 20.0f;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = func_80106834_snowball_summit;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801068B0_snowball_summit);
+void func_801068B0_snowball_summit(void) {
+    omAddObj(200, 1, 0, -1, func_8010683C_snowball_summit);
+}
 
 void func_801068E4_snowball_summit(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801068EC_snowball_summit);
+void func_801068EC_snowball_summit(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x490006, 0x2B9);
+    func_8001C814_main(obj->model[0], 2, 2);
+    obj->trans.y = obj->trans.x = obj->trans.z = 0.0f;
+    func_8001C8A8_main(obj->model[0], 1);
+    obj->func = func_801068E4_snowball_summit;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80106968_snowball_summit);
+void func_80106968_snowball_summit(void) {
+    omAddObj(170, 1, 1, -1, func_801068EC_snowball_summit);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010699C_snowball_summit);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80106D58_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107000_snowball_summit);
+void func_80107000_snowball_summit(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010705C_snowball_summit);
+    for (i = 0; i < 3; i++) {
+        omAddObj(0xb4, 2, 0, -1, func_80106D58_snowball_summit)->work[0] = i;
+    }
+}
+
+void func_8010705C_snowball_summit(omObjData *obj, s32 type, f32 speed, f32 angle, f32 x, f32 y, f32 z) {
+    s32 i;
+    SnowballSummitSlot18 *slot;
+
+    for (i = 0; i < 16; i++) {
+        slot = &D_80110048_snowball_summit[i];
+        if (slot->unk_00 == 0) {
+            slot->unk_00 = 1;
+            slot->obj->trans.x = x + obj->trans.x;
+            slot->obj->trans.y = y + obj->trans.y;
+            slot->obj->trans.z = z + obj->trans.z;
+            slot->type = type;
+            slot->speed = speed;
+            slot->angle = angle;
+            return;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801070F4_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107230_snowball_summit);
+void func_80107230_snowball_summit(omObjData *obj) {
+    SnowBall18 *ball;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107330_snowball_summit);
+    obj->model[0] = func_8000B108_main(0x490009, 0x289);
+    func_8001FA68_main(obj->model[0]);
+    func_8001F9E4_main(obj->model[0], 0xFF);
+    func_8001C258_main(obj->model[0], 4, 4);
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = func_801070F4_snowball_summit;
+    ball = (SnowBall18 *)&D_80110048_snowball_summit[obj->work[0]];
+    ball->unk0 = 0;
+    ball->unk4 = 0xFF;
+    ball->type = 0;
+    ball->angle = 1.6f;
+    ball->speed = 0.0f;
+    ball->obj = obj;
+}
+
+void func_80107330_snowball_summit(void) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        omAddObj(0x1f4, 1, 0, -1, func_80107230_snowball_summit)->work[0] = i;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010738C_snowball_summit);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010742C_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801075E0_snowball_summit);
+void func_801075E0_snowball_summit(omObjData *obj) {
+    SsSlot1CView *slot;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107700_snowball_summit);
+    obj->model[0] = func_8000B108_main(0x49000A, 0x1689);
+    func_8001FA68_main(obj->model[0]);
+    func_8001F9E4_main(obj->model[0], 0xFF);
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C814_main(obj->model[0], 1, 1);
+    func_8001C6A8_main(obj->model[0], 0.0f);
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 0.7f;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = func_8010742C_snowball_summit;
+    slot = (SsSlot1CView *)&D_8010F8D8_snowball_summit[obj->work[0]];
+    slot->unk0 = 0;
+    slot->unk4 = 450;
+    slot->unk8 = 0;
+    slot->unkC = 0.7f;
+    slot->unk10 = 0.0f;
+    slot->obj = obj;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010775C_snowball_summit);
+void func_80107700_snowball_summit(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107860_snowball_summit);
+    for (i = 0; i < 8; i++) {
+        omAddObj(0x258, 1, 1, -1, func_801075E0_snowball_summit)->work[0] = i;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801078D4_snowball_summit);
+void func_8010775C_snowball_summit(omObjData *obj) {
+    s16 *model = &D_80110030_snowball_summit;
+    s32 i;
+    f32 x;
+    f32 z;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107908_snowball_summit);
+    for (i = 0; i < 4; i++) {
+        do {
+            x = ((rand8() & 0xFF) - 0x80) * 12;
+            z = i * 3 * 240 - 700;
+        } while (!(x * x + z * z < 1e8f));
+        func_8000CD74_main(*model, x, i * 180 + 1000, z);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107944_snowball_summit);
+void func_80107860_snowball_summit(omObjData *obj) {
+    s16 *model = &D_80110030_snowball_summit;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107988_snowball_summit);
+    *model = func_8000CBA0_main(0x49000D, 0x2A9);
+    func_8000CD00_main(*model, 15.0f, 110.0f, 8.0f);
+    func_8001C8A8_main(*model, 2);
+    obj->func = func_8010775C_snowball_summit;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107A18_snowball_summit);
+void func_801078D4_snowball_summit(void) {
+    omAddObj(990, 1, 0, -1, func_80107860_snowball_summit);
+}
+
+void func_80107908_snowball_summit(f32 x, f32 z, f32 x2, f32 z2, Vec *out) {
+    Vec target;
+    Vec fvec;
+
+    fvec.x = x;
+    fvec.y = 0.0f;
+    fvec.z = z;
+    target.x = x2;
+    target.y = 0.0f;
+    target.z = z2;
+    func_80105D64_snowball_summit(&target, &fvec, out);
+}
+
+void func_80107944_snowball_summit(f32 x, f32 y, f32 z, f32 rotX, f32 rotY, f32 rotZ, s32 arg6) {
+    Vec rot;
+    Vec pos;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+    rot.x = rotX;
+    rot.y = rotY;
+    rot.z = rotZ;
+    func_80105D64_snowball_summit((s32 *)&rot, &pos, arg6);
+}
+
+s32 func_80107988_snowball_summit(f32 from, f32 to, f32 range) {
+    f32 diff = to - from;
+
+    if (diff < 0.0f) {
+        diff += 360.0f;
+    }
+    if (diff < range || 360.0f - range < diff) {
+        return 0;
+    }
+    if (diff >= 180.0f) {
+        return -1;
+    }
+    return 1;
+}
+
+void func_80107A18_snowball_summit(omObjData *obj, SnowballTurn turn, f32 step) {
+    SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+    s32 dir = func_80107988_snowball_summit(obj->rot.y, turn.angle, step);
+    f32 angle;
+
+    switch (slot->unk_04) {
+        case 0:
+        case 1:
+        case 3:
+        case 4:
+            if (dir != 0) {
+                if (step * dir + obj->rot.y >= 360.0f) {
+                    angle = step * dir + obj->rot.y - 360.0f;
+                } else {
+                    angle = obj->rot.y + step * dir;
+                    if (angle < 0.0f) {
+                        angle += 360.0f;
+                    }
+                }
+                obj->rot.y = angle;
+            } else {
+                obj->rot.y = turn.angle;
+            }
+            break;
+    }
+    slot->unk18 = obj->rot.y;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107B58_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107CA4_snowball_summit);
+void func_80107CA4_snowball_summit(omObjData *obj, s32 motion) {
+    SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+
+    func_8001C5B4_main(obj->model[0], obj->motion[motion]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    slot->unk_04 = motion;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107D30_snowball_summit);
 
@@ -111,77 +617,468 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B01C_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B158_snowball_summit);
+void func_8010B158_snowball_summit(omObjData *obj) {
+    u32 idx = obj->work[0];
+    SnowSlot9C *slot = (SnowSlot9C *)&D_8010F9B8_snowball_summit[idx];
+    s32 voice = D_800A178C_main[GwPlayer[idx].chr][0];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B250_snowball_summit);
+    if (D_80110044_snowball_summit != 0) {
+        if (slot->unk3C == 0 && slot->state != 9) {
+            func_80107CA4_snowball_summit(obj, 9);
+            func_8001C814_main(obj->model[0], 2, 0);
+            func_80045ED0_main(voice | 0x2F);
+        }
+    } else if (slot->state != 10) {
+        func_80107CA4_snowball_summit(obj, 10);
+        func_8001C814_main(obj->model[0], 2, 0);
+    }
+}
+
+void func_8010B250_snowball_summit(omObjData *obj) {
+    SnowSlotB *slot = (SnowSlotB *)&D_8010F9B8_snowball_summit[obj->work[0]];
+
+    if (slot->id != -1) {
+        switch (D_8010F880_snowball_summit) {
+            case 2:
+                if (slot->unk8 != 0) {
+                    func_8010811C_snowball_summit(obj);
+                }
+                if (slot->unk3C == 0) {
+                    func_8010AA78_snowball_summit(obj);
+                } else {
+                    func_8010AE74_snowball_summit(obj);
+                }
+                break;
+            case 3:
+                func_80105B9C_snowball_summit(obj->work[0]);
+                func_8010B01C_snowball_summit(obj);
+                break;
+            case 4:
+                func_80105B9C_snowball_summit(obj->work[0]);
+                func_8010B158_snowball_summit(obj);
+                break;
+            case 0:
+            case 1:
+            case 5:
+                func_80105B9C_snowball_summit(obj->work[0]);
+                break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B34C_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B8E4_snowball_summit);
+void func_8010B8E4_snowball_summit(void) {
+    omObjData *obj;
+    s32 i;
+    u32 v;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B994_snowball_summit);
+    for (i = 0; i < 4; i++) {
+        obj = omAddObj(0x12C, 9, 0x3C, -1, func_8010B34C_snowball_summit);
+        switch (i) {
+            case 0:
+                v = 0;
+                break;
+            case 1:
+                v = 1;
+                break;
+            case 2:
+                v = 2;
+                break;
+            case 3:
+                v = 3;
+                break;
+            default:
+                v = 0;
+                break;
+        }
+        obj->work[0] = v;
+    }
+}
+
+s32 func_8010B994_snowball_summit(omObjData *obj) {
+    SnowballSummitSlot40 *slot;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        slot = &D_8010FC30_snowball_summit[i];
+        if (slot->unk_00 == 0) {
+            slot->unk_00 = 1;
+            slot->unk_10 = obj->work[0];
+            return i;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B9E4_snowball_summit);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010BC7C_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010BE8C_snowball_summit);
+void func_8010BE8C_snowball_summit(void) {
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010BEE8_snowball_summit);
+    for (i = 0; i < 16; i++) {
+        omAddObj(0x190, 2, 0, -1, func_8010BC7C_snowball_summit)->work[0] = i;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C000_snowball_summit);
+void func_8010BEE8_snowball_summit(omObjData *obj) {
+    s32 idx = obj->work[0];
+    SnowballSummitSlot8 *entry = &D_801101C8_snowball_summit[idx];
+    SnowballSummitSlot9C *slot;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C10C_snowball_summit);
+    if (entry->unk_00 != -1) {
+        slot = &D_8010F9B8_snowball_summit[idx];
+        if (slot->unk_00 == -1) {
+            entry->unk_00 = 0;
+        }
+        switch (entry->unk_00) {
+            case 0:
+                func_8001C258_main(obj->model[0], 4, 4);
+                if (slot->unk_04 == 2) {
+                    entry->unk_00 = 1;
+                }
+                break;
+            case 1:
+                func_8001C258_main(obj->model[0], 4, 0);
+                if (slot->unk_04 != 2) {
+                    entry->unk_00 = 0;
+                }
+                break;
+        }
+        obj->trans.x = slot->pos.x;
+        obj->trans.y = slot->pos.y + 50.0f;
+        obj->trans.z = slot->pos.z;
+        obj->rot.y = slot->obj->rot.y;
+    }
+}
+
+void func_8010C000_snowball_summit(omObjData *obj) {
+    SnowballSummitSlot9C *slot;
+    SnowballSummitSlot8 *entry;
+
+    if (obj->work[0] == 0) {
+        obj->model[0] = D_8010F8AE_snowball_summit = func_8000B108_main(0x49000C, 0x1699);
+    } else {
+        obj->model[0] = Hu3DModelLink(D_8010F8AE_snowball_summit);
+    }
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C814_main(obj->model[0], 2, 2);
+    slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+    obj->trans.x = slot->pos.x;
+    obj->trans.y = slot->pos.y + 40.0f;
+    obj->trans.z = slot->pos.z;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = func_8010BEE8_snowball_summit;
+    entry = &D_801101C8_snowball_summit[obj->work[0]];
+    entry->unk_00 = 0;
+    entry->obj = obj;
+}
+
+void func_8010C10C_snowball_summit(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        omAddObj(0x1fe, 1, 1, -1, func_8010C000_snowball_summit)->work[0] = i;
+    }
+}
 
 void func_8010C168_snowball_summit(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C170_snowball_summit);
+void func_8010C170_snowball_summit(omObjData *obj) {
+    SnowballSummitSlot9C *slot;
+    SnowballSummitSlot10 *entry;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C288_snowball_summit);
+    if (obj->work[0] == 0) {
+        obj->model[0] = D_8010F8B0_snowball_summit = func_8000B108_main(0x49000B, 0x1699);
+    } else {
+        obj->model[0] = Hu3DModelLink(D_8010F8B0_snowball_summit);
+    }
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C814_main(obj->model[0], 2, 2);
+    slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+    obj->trans.x = slot->pos.x;
+    obj->trans.y = slot->pos.y + 20.0f;
+    obj->trans.z = slot->pos.z;
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = (void (*)(omObjData *))func_8010C168_snowball_summit;
+    entry = &D_80110250_snowball_summit[obj->work[0]];
+    entry->unk_00 = 0;
+    entry->unk4 = 0;
+    entry->unk8 = -1;
+    entry->obj = obj;
+}
+
+void func_8010C288_snowball_summit(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        omAddObj(0x208, 1, 1, -1, func_8010C170_snowball_summit)->work[0] = i;
+    }
+}
 
 void func_8010C2E4_snowball_summit(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C2EC_snowball_summit);
+void func_8010C2EC_snowball_summit(omObjData *obj) {
+    if (D_8010F88C_snowball_summit > 0) {
+        D_8010F88C_snowball_summit--;
+    } else {
+        D_8010F884_snowball_summit = 1;
+        obj->func = (void *)func_8010C2E4_snowball_summit;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C328_snowball_summit);
+void func_8010C328_snowball_summit(omObjData *obj) {
+    if (GMesStatGet() & 2) {
+        D_8010F88C_snowball_summit = 20;
+        obj->func = func_8010C2EC_snowball_summit;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C36C_snowball_summit);
+s32 func_8010C36C_snowball_summit(void) {
+    s32 i;
+    s32 count;
+    s32 last;
+    SnowballSummitSlot9C *slots;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C3E4_snowball_summit);
+    for (i = 0, count = 0, last = -1, slots = D_8010F9B8_snowball_summit; i < 4; i++) {
+        if ((u32)slots[i].unk_00 < 90) {
+            count++;
+            last = i;
+        }
+    }
+    if (count == 1) {
+        D_80110044_snowball_summit = 1;
+        return last;
+    }
+    return -1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C46C_snowball_summit);
+void func_8010C3E4_snowball_summit(s32 index) {
+    SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[index];
+
+    GwPlayer[slot->obj->work[0]].bonusCoin = 10;
+    GMesCreate(0x16, GwPlayer[slot->obj->work[0]].chr);
+    HuAudSeqPlay(0x65);
+}
+
+void func_8010C46C_snowball_summit(omObjData *obj) {
+    s32 index;
+
+    if (D_8010F88C_snowball_summit > 0) {
+        D_8010F88C_snowball_summit--;
+    } else {
+        index = func_8010C36C_snowball_summit();
+        if (index == -1) {
+            GMesCreate(0x20);
+            HuAudSeqPlay(0x6C);
+            D_8010F88C_snowball_summit = 0x90;
+        } else {
+            func_8010C3E4_snowball_summit(index);
+        }
+        obj->func = func_8010C328_snowball_summit;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C4F4_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C5C0_snowball_summit);
+void func_8010C5C0_snowball_summit(omObjData *obj) {
+    if (GMesStatGet() == 0) {
+        D_8010F88C_snowball_summit = 15;
+        obj->func = func_8010C4F4_snowball_summit;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C600_snowball_summit);
+void func_8010C600_snowball_summit(omObjData *obj) {
+    GMesCreate(0xE);
+    HuAudSeqFadeOut(120);
+    D_8010F88C_snowball_summit = 75;
+    obj->func = func_8010C5C0_snowball_summit;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C648_snowball_summit);
+s32 func_8010C648_snowball_summit(void) {
+    s32 i;
+    s32 count;
+    SnowballSummitSlot9C *slots;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C6A8_snowball_summit);
+    for (i = 0, count = 0, slots = D_8010F9B8_snowball_summit; i < 4; i++) {
+        count += (u32)slots[i].unk_00 < 90;
+    }
+    if (count == 1) {
+        return 1;
+    }
+    if (count == 0) {
+        return -1;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C7A4_snowball_summit);
+void func_8010C6A8_snowball_summit(omObjData *obj) {
+    s32 time = D_8010F88C_snowball_summit;
+    s32 result;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C7F0_snowball_summit);
+    if (time != 0) {
+        D_8010F88C_snowball_summit = time - 1;
+        func_8003F578_main((time + 28) / 30);
+        result = func_8010C648_snowball_summit();
+        if (result == 1) {
+            func_8003F5C0_main();
+            D_8010F88C_snowball_summit = 90;
+            obj->func = func_8010C600_snowball_summit;
+            D_8010F884_snowball_summit = result;
+            return;
+        }
+        if (result == -1) {
+            func_8003F5C0_main();
+            D_8010F88C_snowball_summit = 90;
+            obj->func = func_8010C600_snowball_summit;
+            HuAudSeqFadeOut(120);
+            D_8010F884_snowball_summit = 1;
+        }
+    } else {
+        func_8003F5C0_main();
+        obj->func = func_8010C600_snowball_summit;
+        HuAudSeqFadeOut(120);
+        D_8010F884_snowball_summit = 1;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C850_snowball_summit);
+void func_8010C7A4_snowball_summit(omObjData *obj) {
+    GMesCreate(0x1A, 60, 160, 28);
+    D_8010F88C_snowball_summit = 1801;
+    obj->func = func_8010C6A8_snowball_summit;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C890_snowball_summit);
+void func_8010C7F0_snowball_summit(omObjData *obj) {
+    if (GMesStatGet() == 0 || (GMesStatGet() & 2)) {
+        obj->func = func_8010C7A4_snowball_summit;
+        D_8010F884_snowball_summit = 1;
+        HuAudSeqPlay(0x30);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C9B4_snowball_summit);
+void func_8010C850_snowball_summit(omObjData *obj) {
+    GMesCreate(3);
+    obj->func = func_8010C7F0_snowball_summit;
+    D_8010F884_snowball_summit = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010C9E0_snowball_summit);
+void func_8010C890_snowball_summit(omObjData *obj) {
+    Vec target;
+    Vec eye;
+    Vec cam;
+    u32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CA18_snowball_summit);
+    if (D_8010F888_snowball_summit == 0) {
+        D_8010F888_snowball_summit = 1;
+        eye.x = 1975.0f;
+        eye.y = 0.0f;
+        eye.z = 2700.0f;
+        target.x = -40.0f;
+        target.y = 0.0f;
+        target.z = 45.0f;
+        func_80105D64_snowball_summit(&target, &eye, &cam);
+        for (i = 0; i < 2; i++) {
+            CZoomM[i] = cam.x;
+            CRotM[i].x = 360.0f - cam.z;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = target.x;
+            CenterM[i].z = target.z;
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CA70_snowball_summit);
+void func_8010C9B4_snowball_summit(void) {
+    osViBlack(0U);
+    HuAudFXStop(-1);
+    omOvlReturnEx(1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CA98_snowball_summit);
+void func_8010C9E0_snowball_summit(omObjData *obj) {
+    if (WipeStatGet() == 0) {
+        obj->func = func_8010C9B4_snowball_summit;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CC00_snowball_summit);
+void func_8010CA18_snowball_summit(omObjData *obj) {
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        obj->func = func_8010C9E0_snowball_summit;
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+    }
+}
+
+void func_8010CA70_snowball_summit(void) {
+    D_8010F880_snowball_summit += D_8010F884_snowball_summit;
+    D_8010F884_snowball_summit = 0;
+}
+
+s32 func_8010CA98_snowball_summit(SnowballSummitSlot9C *self) {
+    SnowballSummitSlot9C *other;
+    Vec dist;
+    f32 range;
+    f32 d;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (self->obj->work[0] == i || self->hits[i] != 0) {
+            continue;
+        }
+        other = &D_8010F9B8_snowball_summit[i];
+        if (other->unk_00 == -1) {
+            continue;
+        }
+        func_80107908_snowball_summit(self->pos.x, self->pos.z, other->pos.x, other->pos.z, &dist);
+        range = self->radius + other->radius;
+        d = dist.x;
+        if (d < 0.0f) {
+            d = -d;
+        }
+        if (d < range && self->pos.y <= other->height && self->unk3C == 0) {
+            self->hits[i] = 1;
+            self->hit = 1;
+            other->hits[self->obj->work[0]] = 1;
+            other->hit = 1;
+        }
+    }
+    return self->hit != 0;
+}
+
+s32 func_8010CC00_snowball_summit(SnowballSummitBall *ball) {
+    SnowballSummitTarget *target = ball->target;
+    f32 dx = target->x + ball->offsetX;
+    f32 dz = target->z + ball->offsetZ;
+    f32 angle;
+    s32 state;
+
+    if (476100.0f < dx * dx + dz * dz) {
+        if (ball->state == 0 || ball->unk74 >= 2) {
+            ball->unk34 = 20.0f;
+            angle = func_8010610C_snowball_summit(ball->posX, ball->posZ);
+            ball->posX = sindf(angle) * 30.0f + ball->posX;
+            ball->posZ = cosdf(angle) * 30.0f + ball->posZ;
+            state = 3;
+        } else {
+            state = 2;
+        }
+        ball->state = state;
+        func_8004ACE0_main(0x286, ball->target->sound);
+        HuAudFXPlay(0x43B);
+        ball->hit = 1;
+        ball->unk1C = 306.38437f;
+        ball->unk14 = 7.0f;
+        ball->unk10 = 2.0f;
+    } else {
+        ball->hit = 0;
+    }
+    return ball->hit;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010CD58_snowball_summit);
 
@@ -205,37 +1102,214 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010E824_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010EA68_snowball_summit);
+void func_8010EA68_snowball_summit(void) {
+    SnowballSummitSlot40 *slot;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        slot = &D_8010FC30_snowball_summit[i];
+        if (slot->unk_00 > 0 && slot->unk_18 == 0) {
+            if (slot->unk_10 != -1) {
+                func_8010DD00_snowball_summit(slot);
+            } else {
+                func_8010DFD0_snowball_summit(slot);
+            }
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        slot = &D_8010FC30_snowball_summit[i];
+        if (slot->unk_00 > 0 && slot->unk_18 == 0) {
+            func_8010DB10_snowball_summit(slot);
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        slot = &D_8010FC30_snowball_summit[i];
+        if (slot->unk_00 > 0 && slot->unk_18 == 0) {
+            func_8010E824_snowball_summit(slot);
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        slot = &D_8010FC30_snowball_summit[i];
+        if (slot->unk_00 > 0 && slot->unk_00 < 20 && slot->unk_18 == 1) {
+            func_8010E2F4_snowball_summit(slot);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010EBC0_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010EEEC_snowball_summit);
+void func_8010EEEC_snowball_summit(omObjData *obj) {
+    func_8010CA70_snowball_summit();
+    switch (D_8010F880_snowball_summit) {
+        case 0:
+        case 4:
+            break;
+        case 1:
+            if (D_8010F5C8_snowball_summit == -1) {
+                D_8010F5C8_snowball_summit = HuAudFXPlay(0x43D);
+            }
+            break;
+        case 2:
+        case 3:
+            func_8010D86C_snowball_summit();
+            func_8010EA68_snowball_summit();
+            func_8010EBC0_snowball_summit();
+            break;
+        case 5:
+            WipeCreateOut(0, 20);
+            obj->func = func_8010C9E0_snowball_summit;
+            break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010EFA0_snowball_summit);
+void func_8010EFA0_snowball_summit(void) {
+    SnowballSummitSlot9C *slot;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010EFE4_snowball_summit);
+    for (i = 0; i < 4; i++) {
+        slot = &D_8010F9B8_snowball_summit[i];
+        slot->unk_00 = -1;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F020_snowball_summit);
+void func_8010EFE4_snowball_summit(void) {
+    SnowballSummitSlot18 *slot;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F05C_snowball_summit);
+    for (i = 0; i < 3; i++) {
+        slot = &D_80110200_snowball_summit[i];
+        slot->unk_00 = -1;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F090_snowball_summit);
+void func_8010F020_snowball_summit(void) {
+    SnowballSummitSlot18 *slot;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F0CC_snowball_summit);
+    for (i = 0; i < 16; i++) {
+        slot = &D_80110048_snowball_summit[i];
+        slot->unk_00 = -1;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F100_snowball_summit);
+void func_8010F05C_snowball_summit(void) {
+    SnowballSummitSlot40 *slot;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F134_snowball_summit);
+    for (i = 0; i < 16; i++) {
+        slot = &D_8010FC30_snowball_summit[i];
+        slot->unk_00 = -1;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F1B8_snowball_summit);
+void func_8010F090_snowball_summit(void) {
+    SnowballSummitSlot1C *slot;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F234_snowball_summit);
+    for (i = 0; i < 8; i++) {
+        slot = &D_8010F8D8_snowball_summit[i];
+        slot->unk_00 = -1;
+    }
+}
+
+void func_8010F0CC_snowball_summit(void) {
+    SnowballSummitSlot8 *slot;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_801101C8_snowball_summit[i];
+        slot->unk_00 = -1;
+    }
+}
+
+void func_8010F100_snowball_summit(void) {
+    SnowballSummitSlot10 *slot;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        slot = &D_80110250_snowball_summit[i];
+        slot->unk_00 = -1;
+    }
+}
+
+void func_8010F134_snowball_summit(void) {
+    D_8010F880_snowball_summit = 0;
+    D_8010F884_snowball_summit = 0;
+    D_8010F888_snowball_summit = 0;
+    D_80110044_snowball_summit = 0;
+    D_80110248_snowball_summit = -1;
+    D_801101E8_snowball_summit = 0;
+    D_8011024C_snowball_summit = 0;
+    func_8010EFA0_snowball_summit();
+    func_8010EFE4_snowball_summit();
+    func_8010F05C_snowball_summit();
+    func_8010F020_snowball_summit();
+    func_8010F0CC_snowball_summit();
+    func_8010F100_snowball_summit();
+    func_8010F090_snowball_summit();
+}
+
+void func_8010F1B8_snowball_summit(void) {
+    func_8010F134_snowball_summit();
+    func_801062AC_snowball_summit();
+    func_801067FC_snowball_summit();
+    func_80106968_snowball_summit();
+    func_80107000_snowball_summit();
+    func_801068B0_snowball_summit();
+    func_8010B8E4_snowball_summit();
+    func_8010BE8C_snowball_summit();
+    func_80107330_snowball_summit();
+    func_8010C10C_snowball_summit();
+    func_8010C288_snowball_summit();
+    func_80107700_snowball_summit();
+    func_801078D4_snowball_summit();
+}
+
+void func_8010F234_snowball_summit(omObjData *obj) {
+    func_8010F1B8_snowball_summit();
+    WipeCreateIn(0xFF, 16);
+    obj->func = func_8010EEEC_snowball_summit;
+    omAddObj(100, 0, 0, -1, func_8010C890_snowball_summit);
+    omAddObj(900, 0, 0, -1, func_8010C850_snowball_summit);
+}
 
 void func_8010F2B0_snowball_summit(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F2B8_snowball_summit);
+void func_8010F2B8_snowball_summit(void) {
+    omObjData *obj;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010F42C_snowball_summit);
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutViewMulti);
+    obj->work[0] = 2;
+    omSetStatBit(obj, 0xA0);
+    func_8000B5F0_main(2);
+    func_8000B710_main(2);
+    for (i = 0; i < 2; i++) {
+        ScissorSet(i, D_8010F5CC_snowball_summit[i].scissor[0], D_8010F5CC_snowball_summit[i].scissor[1], D_8010F5CC_snowball_summit[i].scissor[2], D_8010F5CC_snowball_summit[i].scissor[3]);
+        ViewportSet(i, D_8010F5CC_snowball_summit[i].viewport[0], D_8010F5CC_snowball_summit[i].viewport[1], D_8010F5CC_snowball_summit[i].viewport[2], D_8010F5CC_snowball_summit[i].viewport[3], D_8010F5CC_snowball_summit[i].viewport[4], D_8010F5CC_snowball_summit[i].viewport[5]);
+        Hu3DCamSetPerspective(i, D_8010F5CC_snowball_summit[i].fov, 80.0f, 8000.0f);
+    }
+}
+
+void func_8010F42C_snowball_summit(void) {
+    Hu3DAnimInit(50);
+    func_800142A0_main(50);
+    omInitObjMan(100, 0);
+    func_8004A208_main();
+    func_8010F2B8_snowball_summit();
+    HmfLightMaxSet(2);
+    HmfLightColorSet(0, 0x90, 0x90, 0x90);
+    HmfLightDirSet(0, -215.0f, 295.0f, 470.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -215.0f, 295.0f, 470.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_80045010_main(&D_8010F870_snowball_summit, 0);
+    func_80045010_main(&D_8010F870_snowball_summit, 1);
+    omAddObj(1000, 0, 0, -1, func_8010F234_snowball_summit);
+    omAddObj(1000, 0, 0, -1, func_8010CA18_snowball_summit);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", D_8010F870_snowball_summit);

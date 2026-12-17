@@ -1,34 +1,242 @@
 #include "common.h"
 
+extern s16 D_8010C9C2_mpiq;
+extern s32 D_8010C9D8_mpiq;
+extern s32 fontcolor;
+extern u8 D_800D6A90_main;
+extern s16 D_8010CA00_mpiq;
+extern omObjData *D_8010CAC0_mpiq[];
+
+typedef struct {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ char unk0C[4];
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ char unk14[4];
+    /* 0x18 */ s32 unk18;
+} func_80107C50_mpiq_ObjData;
+
+void func_80105E14_mpiq(s32, s32);
+
+void func_80107168_mpiq(omObjData *);
+
+extern s32 D_8010CA90_mpiq[];
+extern s32 D_8010CAA0_mpiq[];
+
+void func_800557A0_main(void);
+
+extern omObjData *D_800EC598_minigame[];
+extern omObjData *D_8010CA80_mpiq[];
+
+void func_8010C558_mpiq(omObjData *);
+
+typedef struct MpiqTimerWork {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ s32 timer;
+} MpiqTimerWork;
+extern omObjData *D_8010CAD4_mpiq;
+void func_8001C258_main(s16, s32, s32);
+
+s32 print8(u16 x, u16 y, char *src);
+
+typedef struct MpiqPlayerWork {
+    /* 0x00 */ char unk00[0x28];
+    /* 0x28 */ f32 scale[4];
+    /* 0x38 */ s32 unk38;
+    /* 0x3C */ u32 flags;
+    /* 0x40 */ s32 unk40;
+} MpiqPlayerWork;
+extern omObjData *D_8010CAD8_mpiq[];
+
+typedef struct MpiqHostWork {
+    /* 0x00 */ u32 flags;
+} MpiqHostWork;
+extern omObjData *D_8010CAD0_mpiq;
+
+typedef struct MpiqWork {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ s32 flags;
+} MpiqWork;
+extern omObjData *D_8010CA78_mpiq;
+
+void func_80107DE0_mpiq(omObjData *);
+
+void func_80107FC4_mpiq(void);
+void *HuMemAllocTag(s32 size, s16 tag);
+typedef struct MpiqObjData8 {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+} MpiqObjData8;
+
+void func_8000BE5C_main(u16, f32, f32);
+extern u16 D_8010C9E0_mpiq;
+
+s32 func_8000B638_main(void);
+extern s32 D_8010C9B4_mpiq;
+
+typedef struct MpiqData10 {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} MpiqData10;
+extern f32 D_8010CAAC_mpiq[];
+
+void func_8004AD70_main(void);
+s32 func_800E6F40_minigame(omObjData *);
+void func_80105D60_mpiq(void);
+extern u8 D_8010C686_mpiq[];
+
+extern s32 D_8010C9BC_mpiq;
+extern u16 D_8010C9C0_mpiq;
+
+extern s32 D_8010C9E8_mpiq[];
+void func_800DDD94_minigame(omObjData *);
+
+void func_801069F8_mpiq(s32 player);
+
+typedef struct MpiqCpuPress {
+    /* 0x00 */ s32 jumpDelay;
+    /* 0x04 */ s32 pressDelay;
+    /* 0x08 */ u16 button;
+    /* 0x0A */ char unk0A[2];
+} MpiqCpuPress;
+extern MpiqCpuPress D_8010CA08_mpiq[];
+
+typedef struct MpiqHeightTable {
+    /* 0x00 */ f32 height[8];
+} MpiqHeightTable;
+extern const MpiqHeightTable D_8010C8E4_mpiq;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801059A0_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105C60_mpiq);
+void func_80105C60_mpiq(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        func_8004AD70_main();
+        HuAudSeqFadeOut(30);
+        WipeCreateOut(0, 20);
+    }
+    switch ((u8)func_800E6F40_minigame(obj)) {
+        case 3:
+            if (D_8010C9D8_mpiq != -1) {
+                D_8010C686_mpiq[0] = 0;
+                D_8010C686_mpiq[0x12] = D_8010C9D8_mpiq;
+            } else {
+                D_8010C686_mpiq[0] = 4;
+            }
+            break;
+        case 5:
+            if (D_8010C9D8_mpiq != -1) {
+                GwPlayer[D_8010C9D8_mpiq].bonusCoin += 10;
+            }
+            WipeCreateOut(0, 20);
+            obj->func = (void (*)(omObjData *))func_80105D60_mpiq;
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+            break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105D60_mpiq);
+void func_80105D60_mpiq(void) {
+    if (WipeStatGet() == 0) {
+        func_8005F524_main();
+        GMesClose();
+        func_800557A0_main();
+        omOvlReturnEx(1);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105DA4_mpiq);
+void func_80105DA4_mpiq(s32 arg0) {
+    func_80105E14_mpiq(arg0, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105DC0_mpiq);
+void func_80105DC0_mpiq(s32 arg0) {
+    func_80105E14_mpiq(arg0, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105DDC_mpiq);
+void func_80105DDC_mpiq(s32 arg0) {
+    func_80105E14_mpiq(arg0, 2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105DF8_mpiq);
+void func_80105DF8_mpiq(s32 arg0) {
+    func_80105E14_mpiq(arg0, 3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80105E14_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010651C_mpiq);
+typedef struct MpiqInputWork {
+    /* 0x00 */ char pad00[0x57];
+    /* 0x57 */ s8 pad;
+    /* 0x58 */ char pad58;
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char pad5A[6];
+    /* 0x60 */ s32 unk60;
+} MpiqInputWork;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106658_mpiq);
+void func_8010651C_mpiq(omObjData *obj) {
+    MpiqInputWork *work = obj->data;
+    f32 x = obj->trans.x;
+    f32 z = obj->trans.z;
+
+    D_800CBB6E_main[work->pad] = 0;
+    D_800D20A1_main[work->pad] = 0;
+    if (D_8010C9E8_mpiq[work->player] & 1) {
+        D_800CDA7C_main[work->pad] = 0;
+        D_800D5558_main[work->pad] = 0;
+    }
+    if (D_8010C9C2_mpiq == 1 && !(GwPlayer[work->player].stat & 1)) {
+        D_800CDA7C_main[work->pad] &= 0x7FFF;
+        D_800D5558_main[work->pad] &= 0x7FFF;
+    }
+    func_800DDD94_minigame(obj);
+    work->unk60 = 0;
+    obj->trans.x = x;
+    obj->trans.z = z;
+}
+
+s16 func_80106658_mpiq(void) {
+    return D_8010C9C2_mpiq;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106664_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801069F8_mpiq);
+void func_801069F8_mpiq(s32 player) {
+    MpiqInputWork *work = D_800EC598_minigame[player]->data;
+
+    if (D_8010C9E8_mpiq[player] & 1) {
+        return;
+    }
+    if (D_8010C9C2_mpiq == 0 && D_8010CA08_mpiq[player].jumpDelay != 0) {
+        D_8010CA08_mpiq[player].jumpDelay--;
+        if (D_8010CA08_mpiq[player].jumpDelay == 0) {
+            D_800CDA7C_main[work->pad] |= 0x8000;
+            D_800D5558_main[work->pad] |= 0x8000;
+        }
+    } else if (player == D_8010C9BC_mpiq && D_8010CA08_mpiq[player].pressDelay != 0) {
+        D_8010CA08_mpiq[player].pressDelay--;
+        if (D_8010CA08_mpiq[player].pressDelay == 0) {
+            D_800CDA7C_main[work->pad] |= D_8010CA08_mpiq[player].button;
+            D_800D5558_main[work->pad] |= D_8010CA08_mpiq[player].button;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106B5C_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106E98_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107114_mpiq);
+void func_80107114_mpiq(void) {
+    omObjData *obj;
+    s32 *work;
+
+    obj = omAddObj(5, 0, 0, -1, func_80107168_mpiq);
+    work = HuMemAllocTag(4, 0x7918);
+    obj->data = work;
+    *work = 0;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C718_mpiq);
 
@@ -56,58 +264,241 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C878_mpiq);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C898_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107168_mpiq);
+void func_80107168_mpiq(omObjData *obj) {
+    f32 *angle = obj->data;
+    f32 scale = sindf(*angle) * 0.02f + 1.02;
+
+    func_8000BE5C_main(D_8010C9E0_mpiq, scale, scale);
+    *angle += 5.0f;
+    if (*angle >= 360.0f) {
+        *angle -= 360.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010720C_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010747C_mpiq);
+void func_8010747C_mpiq(omObjData *obj) {
+    s32 i;
+    s32 *flags;
+    MpiqData10 *data;
+    for (i = 0; i < 4; i++) {
+        if (obj == D_8010CA80_mpiq[i]) {
+            break;
+        }
+    }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107558_mpiq);
+    ;
+    if ((*(&D_8010CA90_mpiq[i])) & 1) {
+        obj->trans.y += 4.7f;
+        data = D_8010CAC0_mpiq[i]->data;
+        data->unk4 += 4.7f;
+        if (obj->trans.y >= D_8010CAAC_mpiq[D_8010CAA0_mpiq[i]]) {
+            obj->trans.y = D_8010CAAC_mpiq[D_8010CAA0_mpiq[i]];
+            data->unkC = data->unk4;
+            *(&D_8010CA90_mpiq[i]) &= ~1;
+        }
+    }
+}
+
+void func_80107558_mpiq(s32 index, s32 value) {
+    D_8010CAA0_mpiq[index] = value;
+    D_8010CA90_mpiq[index] |= 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107584_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107774_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107C18_mpiq);
+void func_80107C18_mpiq(s32 index) {
+    func_80107C50_mpiq_ObjData *data = D_8010CAC0_mpiq[index]->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107C50_mpiq);
+    data->unk10 |= 1;
+    data->unk08 = 4.0f;
+    data->unk18 = index;
+}
+
+void func_80107C50_mpiq(s32 arg0) {
+    func_80107C50_mpiq_ObjData *temp_data = D_8010CAC0_mpiq[arg0]->data;
+
+    temp_data->unk10 |= 8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107C74_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107D70_mpiq);
+void func_80107D70_mpiq(void) {
+    omObjData *obj = omAddObj(0xFF, 1, 0, -1, func_80107DE0_mpiq);
+    s32 *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107DE0_mpiq);
+    D_8010CAD0_mpiq = obj;
+    work = HuMemAllocTag(4, 0x7918);
+    obj->data = work;
+    *work = 0;
+    obj->model[0] = func_8000B108_main(8, 0x69D);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107E90_mpiq);
+void func_80107DE0_mpiq(omObjData *obj) {
+    s32 *flags = obj->data;
+    s16 model;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107F28_mpiq);
+    if (*flags & 1) {
+        model = obj->model[0];
+        if (D_800CCF58_main[HmfModelData[model].unk02].unk02 <= HmfModelData[model].unk40) {
+            func_8001C258_main(model, 4, 4);
+            *flags &= ~1;
+        }
+    }
+}
+
+void func_80107E90_mpiq(f32 x, f32 y, f32 z) {
+    ((MpiqHostWork *)D_8010CAD0_mpiq->data)->flags |= 1;
+    func_8001C258_main(D_8010CAD0_mpiq->model[0], 4, 0);
+    func_8001C6A8_main(D_8010CAD0_mpiq->model[0], 0.0f);
+    omSetTra(D_8010CAD0_mpiq, x, y, z);
+}
+
+void func_80107F28_mpiq(void) {
+    omObjData *obj = omAddObj(0xFF, 1, 0, -1, (omObjFunc)func_80107FC4_mpiq);
+    MpiqObjData8 *data;
+
+    D_8010CAD4_mpiq = obj;
+    data = HuMemAllocTag(sizeof(MpiqObjData8), 0x7918);
+    obj->data = data;
+    data->unk00 = 0;
+    obj->model[0] = func_8000B108_main(0x230009, 0x69D);
+    Hu3DModelScaleSet(obj->model[0], 1.5f, 1.5f, 1.5f);
+    data->unk04 = 0;
+}
 
 void func_80107FC4_mpiq(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107FCC_mpiq);
+void func_80107FCC_mpiq(s32 player) {
+    MpiqHeightTable heights = D_8010C8E4_mpiq;
+    omObjData *playerObj = D_800EC598_minigame[player];
+    s32 chr = GwPlayer[player].chr;
+    f32 x = playerObj->trans.x;
+    f32 y = playerObj->trans.y + heights.height[chr];
+    f32 z = playerObj->trans.z;
+    MpiqTimerWork *work = D_8010CAD4_mpiq->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010811C_mpiq);
+    work->flags |= 1;
+    if (work->timer == 0) {
+        func_8001C258_main(D_8010CAD4_mpiq->model[0], 4, 0);
+        func_8001C6A8_main(D_8010CAD4_mpiq->model[0], 0.0f);
+        func_8001C814_main(D_8010CAD4_mpiq->model[0], 2, 2);
+    }
+    omSetTra(D_8010CAD4_mpiq, x, y, z);
+    work->timer++;
+}
+
+void func_8010811C_mpiq(void) {
+    omObjData *obj = D_8010CAD4_mpiq;
+    MpiqTimerWork *work = obj->data;
+
+    if (--work->timer == 0) {
+        func_8001C258_main(obj->model[0], 4, 4);
+        work->flags &= ~1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108178_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108494_mpiq);
+void func_80108494_mpiq(omObjData *obj) {
+    MpiqPlayerWork *work;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801085F4_mpiq);
+    for (i = 0; i < 4; i++) {
+        if (obj == D_8010CAD8_mpiq[i]) {
+            break;
+        }
+    }
+    work = obj->data;
+    for (i = 0; i < 3; i++) {
+        HmfModelData[obj->model[i + 1]].scale.y = work->scale[i];
+    }
+    if (work->flags & 1) {
+        work->scale[work->unk38] += 0.2f;
+        HmfModelData[obj->model[4]].pos.y = D_8010CA80_mpiq[D_8010C9BC_mpiq]->trans.y;
+        if (work->scale[work->unk38] >= 2.0f) {
+            work->scale[work->unk38] = 2.0f;
+        }
+        if (!(D_8010CA90_mpiq[work->unk40] & 1)) {
+            work->unk38++;
+            work->flags &= ~1;
+        }
+    }
+}
+
+void func_801085F4_mpiq(s32 player) {
+    MpiqPlayerWork *work = D_8010CAD8_mpiq[player]->data;
+
+    work->flags |= 1;
+    work->unk40 = player;
+    func_8001C258_main(D_8010CAD8_mpiq[player]->model[work->unk38 + 1], 4, 0);
+    func_8004AC5C_main(0x410, player);
+    omVibrate(player, 10, 0, 10);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108688_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801087F8_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801089A4_mpiq);
+void func_801089A4_mpiq(s32 arg0) {
+    MpiqWork *work = D_8010CA78_mpiq->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_801089D0_mpiq);
+    s32 flags = work->flags;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108A3C_mpiq);
+    flags &= ~2;
+    flags &= ~4;
+    work->flags = arg0 | flags;
+}
+
+s32 func_801089D0_mpiq(omObjData *a, omObjData *b) {
+    s32 close = 0;
+    f32 ax = a->trans.x;
+    f32 ay = a->trans.y;
+    f32 bx = b->trans.x;
+    f32 by = b->trans.y;
+
+    if (HuSqrtf((bx - ax) * (bx - ax) + (by - ay) * (by - ay)) < 150.0f) {
+        close = 1;
+    }
+    return close;
+}
+
+void func_80108A3C_mpiq(f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f32 z) {
+    func_8000B5F0_main(1);
+    D_8010C9B4_mpiq = func_8000B638_main();
+    ScissorSet((u8)D_8010C9B4_mpiq, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet((u8)D_8010C9B4_mpiq, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    CZoom = zoom;
+    CRot.x = rotX;
+    CRot.y = rotY;
+    CRot.z = rotZ;
+    Center.x = x;
+    Center.y = y;
+    Center.z = z;
+    Hu3DCamSetPerspective((s16)D_8010C9B4_mpiq, 30.0f, 80.0f, 8000.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108B74_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108D10_mpiq);
+void func_80108D10_mpiq(void) {
+    s32 i;
+
+    while (TRUE) {
+        for (i = 0; i < 4; i++) {
+            if (GwPlayer[i].stat & 1) {
+                D_800CDA7C_main[GwPlayer[i].pad] &= 0x1FFF;
+                D_800D5558_main[GwPlayer[i].pad] &= 0x1FFF;
+            }
+            if ((func_800E6E8C_minigame() & 0xFF) == 2 && (GwPlayer[i].stat & 1)) {
+                func_801069F8_mpiq(i);
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108E20_mpiq);
 
@@ -137,9 +528,56 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010AFAC_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010B0CC_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010B900_mpiq);
+void func_8010B900_mpiq(void) {
+    s32 players[4];
+    s32 count;
+    s32 i;
+    s32 mask;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010BA64_mpiq);
+    while (!(D_8010C9C0_mpiq & 2)) {
+        count = 0;
+        for (i = 0; i < 4; i++) {
+            if (!(D_8010C9E8_mpiq[i] & 1) && (D_800D5558_main[GwPlayer[i].pad] & 0x8000)) {
+                players[count] = i;
+                count++;
+                mask = ~0x10;
+                D_8010C9C0_mpiq &= mask;
+                D_8010C9C0_mpiq |= 4;
+            }
+        }
+        if (count != 0) {
+            D_8010C9BC_mpiq = players[rand8() % count];
+            break;
+        }
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
+
+void func_8010BA64_mpiq(omObjData *obj) {
+    s32 players[4];
+    s32 count;
+    s32 i;
+
+    s32 mask;
+
+    if (!(D_8010C9C0_mpiq & 2)) {
+        count = 0;
+        for (i = 0; i < 4; i++) {
+            mask = ~0x10;
+            if (D_800D5558_main[GwPlayer[i].pad] & 0x8000) {
+                players[count] = i;
+                count++;
+                D_8010C9C0_mpiq = (D_8010C9C0_mpiq & mask) | 4;
+            }
+        }
+        if (count == 0) {
+            return;
+        }
+        D_8010C9BC_mpiq = players[rand8() % count];
+    }
+    omDelObj(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010BB74_mpiq);
 
@@ -149,12 +587,45 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010BD1C_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C2F0_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C4C0_mpiq);
+s32 func_8010C4C0_mpiq(s32 index) {
+    s32 result = 0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C504_mpiq);
+    if (D_800EC598_minigame[index]->trans.y == D_8010CA80_mpiq[index]->trans.y) {
+        result = 1;
+    }
+    return result;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C558_mpiq);
+void func_8010C504_mpiq(void) {
+    omObjData *obj = omAddObj(10, 0, 0, -1, func_8010C558_mpiq);
+    s32 *work = HuMemAllocTag(sizeof(s32), 31000);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C5B8_mpiq);
+    obj->data = work;
+    *work = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C624_mpiq);
+void func_8010C558_mpiq(omObjData *obj) {
+    s32 *timer = obj->data;
+
+    if (++*timer & 0x10) {
+        fontcolor = 15;
+        sprintf(D_800D5218_main, "ENDLESS");
+        print8(232, 16, D_800D5218_main);
+    }
+}
+
+void func_8010C5B8_mpiq(void) {
+    if (((func_80049F98_main() & 0xFFFF) + D_800D6A90_main) != 0) {
+        if (D_8010CA00_mpiq != -1) {
+            func_8005FE90_main(D_8010CA00_mpiq);
+        }
+    } else if (D_8010CA00_mpiq != -1) {
+        func_8005FFA8_main(D_8010CA00_mpiq);
+    }
+}
+
+void func_8010C624_mpiq(void) {
+    fontcolor = 0xF;
+    sprintf(D_800D5218_main, "MOTION ERROR! WINNER=%d\n", D_8010C9D8_mpiq);
+    print8(0x20U, 0xB0U, D_800D5218_main);
+}

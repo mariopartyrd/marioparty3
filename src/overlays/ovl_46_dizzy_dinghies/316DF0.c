@@ -1,20 +1,119 @@
 #include "common.h"
 
+extern f32 D_801097B4_dizzy_dinghies;
+extern f32 D_801097B8_dizzy_dinghies;
+extern f32 D_801097BC_dizzy_dinghies;
+extern f32 D_801097C0_dizzy_dinghies;
+extern f32 D_801097C4_dizzy_dinghies;
+extern f32 D_801097C8_dizzy_dinghies;
+extern f32 D_801097CC_dizzy_dinghies;
+extern f32 D_801097D0_dizzy_dinghies;
+
+void func_80107738_dizzy_dinghies(s32, s32);
+
+typedef struct BoatTiltData {
+    /* 0x00 */ char unk00[0x90];
+    /* 0x90 */ Vec tilt;
+} BoatTiltData;
+void func_80108E30_dizzy_dinghies(Vec *, Vec *, Vec *, Vec *);
+void func_800202FC_main(Vec *);
+
+extern s32 D_80109E34_dizzy_dinghies;
+extern s16 D_80109E08_dizzy_dinghies[];
+
+extern omObjData *D_800EC598_minigame[];
+extern f32 D_801097B0_dizzy_dinghies;
+extern f32 D_801097E0_dizzy_dinghies;
+
+extern s32 D_801097D4_dizzy_dinghies;
+
+typedef struct DinghyHist {
+    f32 x;
+    f32 y;
+    f32 z;
+} DinghyHist;
+extern Vec D_80109788_dizzy_dinghies;
+extern s32 D_80109E30_dizzy_dinghies;
+extern DinghyHist D_8010A028_dizzy_dinghies[20];
+
+extern Vec D_80109740_dizzy_dinghies[];
+extern s32 D_801097EC_dizzy_dinghies;
+extern f32 D_80109D80_dizzy_dinghies;
+
+typedef struct DinghyGate {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec front;
+    /* 0x18 */ Vec side;
+} DinghyGate; // sizeof 0x24
+extern DinghyGate D_80109E44_dizzy_dinghies[];
+extern s32 D_80109E40_dizzy_dinghies;
+void func_800E6F0C_minigame(s32);
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801059A0_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105CAC_dizzy_dinghies);
+void func_80105CAC_dizzy_dinghies(void) {
+    f32 *work = D_800EC598_minigame[0]->data;
+    f32 angle = work[15];
+    f32 dist = D_801097B0_dizzy_dinghies * 100.0f + D_801097E0_dizzy_dinghies + 2.0f * work[16];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105D64_dizzy_dinghies);
+    Center.x = D_800EC598_minigame[0]->trans.x + sindf(angle) * dist;
+    Center.y = 0.0f;
+    Center.z = D_800EC598_minigame[0]->trans.z + cosdf(angle) * dist;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105D90_dizzy_dinghies);
+void func_80105D64_dizzy_dinghies(void) {
+    if (WipeStatGet() == 0) {
+        omOvlReturnEx(1);
+    }
+}
+
+f32 func_80105D90_dizzy_dinghies(f32 arg0, f32 arg1) {
+    f32 temp_f20;
+    f32 temp_f22;
+    f32 temp_f24;
+
+    temp_f24 = sindf((f32)((f64)((D_801097B4_dizzy_dinghies / D_801097B8_dizzy_dinghies) - (HuSqrtf((arg0 * arg0) + (arg1 * arg1)) / D_801097BC_dizzy_dinghies)) * 6.283185307179586)) * D_801097C0_dizzy_dinghies;
+    temp_f22 = arg0 + 8000.0f;
+    temp_f20 = arg1 + 5000.0f;
+    return (temp_f24 + (sindf((f32)((f64)((D_801097C4_dizzy_dinghies / D_801097C8_dizzy_dinghies) - (HuSqrtf((temp_f22 * temp_f22) + (temp_f20 * temp_f20)) / D_801097CC_dizzy_dinghies)) * 6.283185307179586)) * D_801097D0_dizzy_dinghies)) / 2.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105EB4_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80106494_dizzy_dinghies);
+void func_80106494_dizzy_dinghies(void) {
+    omObjData *obj;
+
+    if (D_801097D4_dizzy_dinghies == 1) {
+        obj = D_800EC598_minigame[0];
+        Center.x -= (Center.x - obj->trans.x) * 0.25f;
+        Center.z -= (Center.z - obj->trans.z) * 0.25f;
+        Center.y -= (Center.y - obj->trans.y) * 0.25f;
+        CZoom *= 0.95f;
+        if (CZoom < 2000.0f) {
+            CZoom = 2000.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_8010655C_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80106818_dizzy_dinghies);
+void func_80106818_dizzy_dinghies(omObjData *obj) {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    if (D_80109D80_dizzy_dinghies < 2000.0f) {
+        x = D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].x + 400.0f;
+        y = D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].y + 500.0f + D_80109D80_dizzy_dinghies;
+        z = D_80109740_dizzy_dinghies[D_801097EC_dizzy_dinghies].z;
+        D_80109D80_dizzy_dinghies *= 1.15f;
+        Hu3DModelPosSet(obj->model[3], x, y, z);
+        Hu3DModelPosSet(obj->model[2], x, y + 77.65f, z + 140.0f);
+    } else {
+        func_8001C258_main(obj->model[3], 4, 4);
+        func_8001C258_main(obj->model[2], 4, 4);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80106970_dizzy_dinghies);
 
@@ -24,19 +123,95 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107738_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107DE8_dizzy_dinghies);
+void func_80107DE8_dizzy_dinghies(s32 arg0) {
+    func_80107738_dizzy_dinghies(arg0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80107E04_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108488_dizzy_dinghies);
+s32 func_80108488_dizzy_dinghies(s32 unused, s16 value) {
+    s32 sum = 0;
+    u8 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108514_dizzy_dinghies);
+    D_80109E08_dizzy_dinghies[D_80109E34_dizzy_dinghies] = value;
+    D_80109E34_dizzy_dinghies++;
+    if (D_80109E34_dizzy_dinghies >= 20) {
+        D_80109E34_dizzy_dinghies = 0;
+    }
+    for (i = 0; i < 20; i++) {
+        sum += D_80109E08_dizzy_dinghies[i];
+    }
+    return sum / 20;
+}
+
+void func_80108514_dizzy_dinghies(s32 arg0, s32 arg1, Vec *out) {
+    s32 i;
+
+    out->x = out->y = out->z = 0.0f;
+    D_8010A028_dizzy_dinghies[D_80109E30_dizzy_dinghies].x = D_80109788_dizzy_dinghies.x;
+    D_8010A028_dizzy_dinghies[D_80109E30_dizzy_dinghies].z = D_80109788_dizzy_dinghies.z;
+    if (++D_80109E30_dizzy_dinghies >= 20) {
+        D_80109E30_dizzy_dinghies = 0;
+    }
+    for (i = 0; i < 20; i++) {
+        out->x += D_8010A028_dizzy_dinghies[i].x;
+        out->z += D_8010A028_dizzy_dinghies[i].z;
+    }
+    out->x /= 20.0f;
+    out->z /= 20.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801085F4_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108E30_dizzy_dinghies);
+void func_80108E30_dizzy_dinghies(Vec *a, Vec *b, Vec *c, Vec *out) {
+    f32 abx = b->x - a->x;
+    f32 aby = b->y - a->y;
+    f32 abz = b->z - a->z;
+    f32 acx = c->x - a->x;
+    f32 acy = c->y - a->y;
+    f32 acz = c->z - a->z;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80108EC4_dizzy_dinghies);
+    out->x = aby * acz - abz * acy;
+    out->y = abz * acx - abx * acz;
+    out->z = abx * acy - aby * acx;
+    func_800202FC_main(out);
+}
+
+void func_80108EC4_dizzy_dinghies(omObjData *obj, f32 x, f32 z) {
+    Vec center;
+    Vec front;
+    Vec side;
+    Vec normal;
+    BoatTiltData *data;
+
+    center.x = x;
+    center.y = func_80105D90_dizzy_dinghies(x, z);
+    center.z = z;
+    front.x = x + sindf(0.0f) * 10.0f;
+    front.z = z + cosdf(0.0f) * 10.0f;
+    front.y = func_80105D90_dizzy_dinghies(front.x, front.z);
+    side.x = x + sindf(90.0f) * 10.0f;
+    side.z = z + cosdf(90.0f) * 10.0f;
+    side.y = func_80105D90_dizzy_dinghies(side.x, side.z);
+    func_80108E30_dizzy_dinghies(&center, &front, &side, &normal);
+    normal.y = 0.0f;
+    func_800202FC_main(&normal);
+    data = obj->data;
+    normal.x *= 5.0f;
+    normal.z *= 20.0f;
+    if (data->tilt.x < normal.x) {
+        data->tilt.x += 1.0f;
+    } else if (normal.x < data->tilt.x) {
+        data->tilt.x -= 1.0f;
+    }
+    if (data->tilt.z < normal.z) {
+        data->tilt.z += 1.0f;
+    } else if (normal.z < data->tilt.z) {
+        data->tilt.z -= 1.0f;
+    }
+    obj->rot.x = data->tilt.x;
+    obj->rot.z = data->tilt.z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801090BC_dizzy_dinghies);
 
@@ -44,7 +219,29 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80109
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80109420_dizzy_dinghies);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801095D4_dizzy_dinghies);
+void func_801095D4_dizzy_dinghies(omObjData *obj) {
+    Vec normal;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s32 passed;
+
+    func_80108E30_dizzy_dinghies(&D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].pos,
+                                 &D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].front,
+                                 &D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].side, &normal);
+    dx = obj->trans.x - D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].pos.x;
+    dy = obj->trans.y - D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].pos.y;
+    dz = obj->trans.z - D_80109E44_dizzy_dinghies[D_801097EC_dizzy_dinghies].pos.z;
+    passed = dx * normal.x + dy * normal.y + dz * normal.z >= 0.0f;
+    if (HuSqrtf(dx * dx + dz * dz) > 1400.0f) {
+        passed = 0;
+    }
+    if (passed == 1 && (func_800E6E8C_minigame() & 0xFF) == 2) {
+        func_800E6F0C_minigame(3);
+        D_801097D4_dizzy_dinghies = passed;
+        D_80109E40_dizzy_dinghies = HuAudFXPlay(0x425);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", D_80109EF0_dizzy_dinghies);
 
