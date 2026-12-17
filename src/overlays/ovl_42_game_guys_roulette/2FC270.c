@@ -1,18 +1,123 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801059A0_game_guys_roulette);
+extern u8 D_8010A646_game_guys_roulette;
+extern s8 D_8010AB50_game_guys_roulette;
+extern u16 D_8010A678_game_guys_roulette;
+extern u16 D_8010A65C_game_guys_roulette;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801059BC_game_guys_roulette);
+void func_80105C40_game_guys_roulette(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105A28_game_guys_roulette);
+extern u16 D_800D530C_main;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105A78_game_guys_roulette);
+void func_801088B0_game_guys_roulette(omObjData *);
+
+typedef struct RouletteParams {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ f32 unk_1C;
+} RouletteParams;
+
+void func_80109D14_game_guys_roulette(void);
+
+void func_8000BC48_main(u16, u16);
+
+void func_80105A28_game_guys_roulette(void);
+void func_80105A78_game_guys_roulette(void);
+void func_80105BD8_game_guys_roulette(void);
+void func_80105CD0_game_guys_roulette(omObjData *);
+void func_801089EC_game_guys_roulette(omObjData *);
+
+void func_80108D20_game_guys_roulette(s32, s32);
+void func_80105E10_game_guys_roulette(u8 *);
+void func_80105F70_game_guys_roulette(void);
+extern u8 D_8010AAD6_game_guys_roulette[];
+void func_80106428_game_guys_roulette(omObjData *);
+void func_801068E8_game_guys_roulette(omObjData *);
+void func_801069DC_game_guys_roulette(omObjData *);
+void func_80106B74_game_guys_roulette(omObjData *);
+void func_80106C58_game_guys_roulette(omObjData *);
+void func_80106DD8_game_guys_roulette(omObjData *);
+void func_80106EA4_game_guys_roulette(omObjData *);
+extern omObjData *D_8010A910_game_guys_roulette;
+extern omObjData *D_8010A914_game_guys_roulette;
+extern omObjData *D_8010A918_game_guys_roulette;
+extern omObjData *D_8010A91C_game_guys_roulette;
+extern omObjData *D_8010A920_game_guys_roulette;
+
+void func_801059A0_game_guys_roulette(void) {
+    func_80105C40_game_guys_roulette();
+}
+
+s32 func_801059BC_game_guys_roulette(f32 arg0) { // 800EEF80 in party mode
+    // rand8 returns an unsigned byte
+    u8 randomByte1 = rand8();
+    u8 randomByte2 = rand8();
+    s32 shiftedByte1 = (randomByte1 << 8);
+
+    // Normalize the 16-bit number to the range [0, 1), then multiply by arg0
+    s32 scaledRandom = ((randomByte2 | shiftedByte1) / 65536.0f) * arg0;
+
+    return scaledRandom;
+}
+
+void func_80105A28_game_guys_roulette(void) {
+    HmfLightColorSet(0, 0xFFU, 0xFFU, 0xFFU);
+    HmfLightColorSet(1, 0xFFU, 0xFFU, 0xFFU);
+    HmfLightDirSet(1, 0.0f, 0.0f, 95.0f);
+}
+
+void func_80105A78_game_guys_roulette(void) {
+    s16 temp_v0;
+    u8 temp_s1;
+
+    omSetStatBit(omAddObj(0x7FDA, 0U, 0U, -1, omOutView), 0xA0U);
+    func_8000B5F0_main(1U);
+    temp_v0 = func_8000B638_main();
+    temp_s1 = temp_v0 & 0xFF;
+    ScissorSet(temp_s1, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(temp_s1, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(temp_v0, 19.03f, 80.0f, 8000.0f);
+    CZoom = 1498.69f;
+    CRot.x = 334.75f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 10.82f;
+    Center.z = -505.55f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105BD8_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105C40_game_guys_roulette);
+void func_80105C40_game_guys_roulette(void) {
+    Hu3DAnimInit(32);
+    func_800142A0_main(32);
+    omInitObjMan(32, 32);
+    func_8004A208_main();
+    func_80105A28_game_guys_roulette();
+    func_80105A78_game_guys_roulette();
+    func_80105BD8_game_guys_roulette();
+    omAddObj(1000, 0, 0, -1, func_80105CD0_game_guys_roulette);
+    omAddObj(2000, 0, 0, -1, func_801089EC_game_guys_roulette);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105CD0_game_guys_roulette);
+void func_80105CD0_game_guys_roulette(omObjData *obj) {
+    func_80108D20_game_guys_roulette(160, 86);
+    func_80105E10_game_guys_roulette(D_8010AAD6_game_guys_roulette);
+    func_80105F70_game_guys_roulette();
+    D_8010A910_game_guys_roulette = omAddObj(0, 10, 10, -1, func_80106428_game_guys_roulette);
+    D_8010A918_game_guys_roulette = omAddObj(1, 10, 10, -1, func_801068E8_game_guys_roulette);
+    D_8010A914_game_guys_roulette = omAddObj(2, 10, 10, -1, func_801069DC_game_guys_roulette);
+    D_8010A91C_game_guys_roulette = omAddObj(3, 10, 10, -1, func_80106B74_game_guys_roulette);
+    D_8010A920_game_guys_roulette = omAddObj(4, 10, 10, -1, func_80106C58_game_guys_roulette);
+    omAddObj(5, 10, 10, -1, func_80106DD8_game_guys_roulette);
+    WipeCreateIn(0xFF, 16);
+    obj->func = func_80106EA4_game_guys_roulette;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105E10_game_guys_roulette);
 
@@ -20,19 +125,55 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106428_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801068E8_game_guys_roulette);
+void func_801068E8_game_guys_roulette(omObjData *arg0) {
+    *arg0->model = func_8000B108_main(0xA0063, 0x2B9);
+    omSetTra(arg0, 0.0f, 193.0f, -117.0f);
+    omSetRot(arg0, 0.0f, 0.0f, 0.0f);
+    omSetSca(arg0, 1.0f, 1.0f, 1.0f);
+    func_8000B460_main(arg0, 0U, 0xA0063);
+    func_8000B460_main(arg0, 1U, 0xA0066);
+    func_8000B460_main(arg0, 2U, 0xA0067);
+    func_8001C624_main(*arg0->model, (s16)HmfModelData[*arg0->motion].unk02, 0, 0x1E, (s16)2);
+    arg0->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801069DC_game_guys_roulette);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106B74_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106C58_game_guys_roulette);
+void func_80106C58_game_guys_roulette(omObjData *obj) {
+    f32 x;
+    f32 y;
+    f32 z;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106DD8_game_guys_roulette);
+    obj->model[0] = func_8000B108_main(0x63000B, 0x2B9);
+    obj->model[1] = func_8000B108_main(0x63000C, 0x2B9);
+    x = cosdf(270.0f) * 85.0f;
+    y = cosdf(15.0f) * 100.0f - sindf(270.0f) * 85.0f * sindf(15.0f);
+    z = sindf(15.0f) * 100.0f + sindf(270.0f) * 85.0f * cosdf(15.0f);
+    omSetTra(obj, x, y + 100.0f, z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->func = NULL;
+}
+
+void func_80106DD8_game_guys_roulette(omObjData *arg0) {
+    *arg0->model = func_8000B108_main(0x630014, 0x2B9);
+    omSetTra(arg0, 0.0f, 0.0f, 0.0f);
+    omSetRot(arg0, 0.0f, 0.0f, 0.0f);
+    omSetSca(arg0, 1.0f, 1.0f, 1.0f);
+    func_8000B460_main(arg0, 0U, 0x630014);
+    func_8001C624_main(*arg0->model, (s16)HmfModelData[*arg0->motion].unk02, 0, 0x1E, (s16)2);
+    arg0->func = NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106EA4_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801070C4_game_guys_roulette);
+void func_801070C4_game_guys_roulette(void) {
+    D_8010A646_game_guys_roulette = func_80109078_game_guys_roulette();
+    if (D_8010A646_game_guys_roulette == 1) {
+        D_8010AB50_game_guys_roulette = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80107104_game_guys_roulette);
 
@@ -42,11 +183,164 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80107A00_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80107AA8_game_guys_roulette);
+void func_80107AA8_game_guys_roulette(void) {
+    u16 temp_v0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80107B20_game_guys_roulette);
+    temp_v0 = D_8010A65C_game_guys_roulette + 1;
+    D_8010A65C_game_guys_roulette = temp_v0;
+    if ((s16)temp_v0 == 1) {
+        GMesCreate(9);
+        return;
+    }
+    if (GMesStatGet() == 0) {
+        HuAudSeqFadeOut(0x1E);
+        D_8010AB50_game_guys_roulette = 9;
+        D_8010A65C_game_guys_roulette = 0;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108414_game_guys_roulette);
+extern u8 D_8010A65E_game_guys_roulette;
+extern u8 D_8010A65F_game_guys_roulette;
+extern u8 D_8010A660_game_guys_roulette;
+extern u8 D_8010A661_game_guys_roulette;
+extern f32 D_8010A664_game_guys_roulette;
+extern f32 D_8010A668_game_guys_roulette;
+extern f32 D_8010A66C_game_guys_roulette;
+extern s16 D_8010A670_game_guys_roulette;
+extern u8 D_8010A672_game_guys_roulette;
+extern u16 D_8010A674_game_guys_roulette;
+extern u8 D_8010A676_game_guys_roulette;
+extern omObjData *D_8010A914_game_guys_roulette;
+extern omObjData *D_8010A918_game_guys_roulette;
+extern omObjData *D_8010A920_game_guys_roulette;
+extern f32 D_8010AAE4_game_guys_roulette;
+extern f32 D_8010AAE8_game_guys_roulette;
+extern f32 D_8010AB20_game_guys_roulette[6];
+extern u8 D_8010AB51_game_guys_roulette;
+extern u8 D_8010AB58_game_guys_roulette;
+
+void func_80107B20_game_guys_roulette(void) {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 speed;
+    u8 i;
+
+    if (D_8010A65E_game_guys_roulette < 31) {
+        D_8010A65E_game_guys_roulette++;
+        return;
+    }
+    if (D_8010A65F_game_guys_roulette == 0) {
+        func_8001C5B4_main(D_8010A918_game_guys_roulette->model[0], D_8010A918_game_guys_roulette->motion[1]);
+        D_8010A65F_game_guys_roulette = 1;
+    } else if (D_8010A65F_game_guys_roulette == 1) {
+        if (D_8010A660_game_guys_roulette == 0 && HmfModelData[D_8010A918_game_guys_roulette->model[0]].unk40 >= 30.0f) {
+            D_8010A660_game_guys_roulette = 1;
+        } else if (D_8010A660_game_guys_roulette == 1 && HmfModelData[D_8010A918_game_guys_roulette->model[0]].unk40 >= 64.0f) {
+            ((void (*)(s32, f32))func_8001C6A8_main)(D_8010A918_game_guys_roulette->model[0], 64.0f);
+            D_8010A65E_game_guys_roulette++;
+            if (D_8010A65E_game_guys_roulette >= 40) {
+                HuAudSeqPlay(0x48);
+                func_8001C624_main(D_8010A918_game_guys_roulette->model[0], HmfModelData[D_8010A918_game_guys_roulette->motion[2]].unk02, 0, 30, 2);
+                D_8010A65F_game_guys_roulette = 2;
+            }
+        }
+    }
+    if (D_8010A660_game_guys_roulette != 1) {
+        return;
+    }
+    if (D_8010A661_game_guys_roulette == 0) {
+        D_8010A670_game_guys_roulette = HuAudFXPlay(0x512);
+        D_8010A664_game_guys_roulette += 2.0f;
+        if (D_8010A664_game_guys_roulette >= 10.0f) {
+            D_8010A661_game_guys_roulette = 1;
+        }
+    } else if (D_8010A661_game_guys_roulette == 1) {
+        if (D_8010A668_game_guys_roulette == 0.0f) {
+            D_8010A661_game_guys_roulette = 2;
+            D_8010A664_game_guys_roulette = D_8010AAE4_game_guys_roulette;
+        }
+    } else if (D_8010A661_game_guys_roulette == 2) {
+        D_8010A664_game_guys_roulette -= D_8010AAE8_game_guys_roulette;
+        HuAudFXPitchSet(D_8010A670_game_guys_roulette, (s16)(D_8010A674_game_guys_roulette -= 10));
+        if (D_8010A664_game_guys_roulette <= 0.0f) {
+            HuAudFXStop(D_8010A670_game_guys_roulette);
+            if (D_8010AB58_game_guys_roulette == 1) {
+                HuAudFXPlay(0x514);
+                if (D_8010AB51_game_guys_roulette == 5) {
+                    omVibrate(D_8010AAD6_game_guys_roulette[0], 30, 0, 30);
+                } else {
+                    omVibrate(D_8010AAD6_game_guys_roulette[0], 2, 2, 20);
+                }
+            } else {
+                HuAudFXPlay(0x518);
+            }
+            D_8010A664_game_guys_roulette = 0.0f;
+            func_8001C624_main(D_8010A918_game_guys_roulette->model[0], HmfModelData[D_8010A918_game_guys_roulette->motion[0]].unk02, 0, 30, 2);
+            D_8010AB50_game_guys_roulette = 10;
+        }
+    }
+    x = cosdf(D_8010A668_game_guys_roulette) * 85.0f;
+    y = cosdf(15.0f) * 100.0f - sindf(D_8010A668_game_guys_roulette) * 85.0f * sindf(15.0f);
+    z = sindf(15.0f) * 100.0f + sindf(D_8010A668_game_guys_roulette) * 85.0f * cosdf(15.0f);
+    omSetTra(D_8010A920_game_guys_roulette, x, y + 100.0f, z);
+    omSetRot(D_8010A920_game_guys_roulette, 0.0f, D_8010A66C_game_guys_roulette, 0.0f);
+    Hu3DModelPosSet(D_8010A920_game_guys_roulette->model[1],
+                    HmfModelData[D_8010A920_game_guys_roulette->model[0]].pos.x,
+                    HmfModelData[D_8010A920_game_guys_roulette->model[0]].pos.y,
+                    HmfModelData[D_8010A920_game_guys_roulette->model[0]].pos.z);
+    HmfModelData[D_8010A920_game_guys_roulette->model[1]].rot.y = HmfModelData[D_8010A920_game_guys_roulette->model[0]].rot.y;
+    speed = D_8010A664_game_guys_roulette - 0.5f;
+    if (speed > 0.0f) {
+        D_8010A66C_game_guys_roulette -= speed * 3.0;
+    }
+    D_8010A668_game_guys_roulette += D_8010A664_game_guys_roulette;
+    if (D_8010A668_game_guys_roulette >= 360.0f) {
+        D_8010A668_game_guys_roulette -= 360.0f;
+    }
+    for (i = 1; i < 7; i++) {
+        func_8001C8A8_main(D_8010A914_game_guys_roulette->model[i], 1);
+    }
+    if (D_8010AB20_game_guys_roulette[0] <= D_8010A668_game_guys_roulette && D_8010A668_game_guys_roulette < D_8010AB20_game_guys_roulette[1]) {
+        func_8001C8A8_main(D_8010A914_game_guys_roulette->model[6], 0);
+        D_8010A672_game_guys_roulette = 1;
+    } else if (D_8010AB20_game_guys_roulette[1] <= D_8010A668_game_guys_roulette && D_8010A668_game_guys_roulette < D_8010AB20_game_guys_roulette[2]) {
+        func_8001C8A8_main(D_8010A914_game_guys_roulette->model[3], 0);
+        D_8010A672_game_guys_roulette = 2;
+    } else if ((D_8010AB20_game_guys_roulette[2] <= D_8010A668_game_guys_roulette && D_8010A668_game_guys_roulette < 360.0f) ||
+               (D_8010A668_game_guys_roulette >= 0.0f && D_8010A668_game_guys_roulette < D_8010AB20_game_guys_roulette[3])) {
+        func_8001C8A8_main(D_8010A914_game_guys_roulette->model[5], 0);
+        D_8010A672_game_guys_roulette = 3;
+    } else if (D_8010AB20_game_guys_roulette[3] <= D_8010A668_game_guys_roulette && D_8010A668_game_guys_roulette < D_8010AB20_game_guys_roulette[4]) {
+        func_8001C8A8_main(D_8010A914_game_guys_roulette->model[1], 0);
+        D_8010A672_game_guys_roulette = 4;
+    } else if (D_8010AB20_game_guys_roulette[4] <= D_8010A668_game_guys_roulette && D_8010A668_game_guys_roulette < D_8010AB20_game_guys_roulette[5]) {
+        func_8001C8A8_main(D_8010A914_game_guys_roulette->model[4], 0);
+        D_8010A672_game_guys_roulette = 5;
+    } else if (D_8010AB20_game_guys_roulette[5] <= D_8010A668_game_guys_roulette && D_8010A668_game_guys_roulette < D_8010AB20_game_guys_roulette[0]) {
+        func_8001C8A8_main(D_8010A914_game_guys_roulette->model[2], 0);
+        D_8010A672_game_guys_roulette = 6;
+    }
+    if (D_8010A676_game_guys_roulette != D_8010A672_game_guys_roulette) {
+        HuAudFXPlay(0x513);
+        D_8010A676_game_guys_roulette = D_8010A672_game_guys_roulette;
+    }
+}
+
+void func_80108414_game_guys_roulette(void) {
+    u16 temp_v0;
+
+    temp_v0 = D_8010A678_game_guys_roulette + 1;
+    D_8010A678_game_guys_roulette = temp_v0;
+    if ((s16)temp_v0 == 1) {
+        GMesCreate(0x14);
+        HuAudSeqFadeOut(0x78);
+        return;
+    }
+    if (GMesStatGet() == 0) {
+        D_8010AB50_game_guys_roulette = 0xB;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A770_game_guys_roulette);
 
@@ -72,14 +366,40 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801088B0_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108998_game_guys_roulette);
+void func_80108998_game_guys_roulette(void) {
+    if (WipeStatGet() == 0) {
+        osViBlack(0);
+        func_80109D14_game_guys_roulette();
+        GMesClose();
+        func_8005F524_main();
+        func_800557A0_main();
+        omOvlReturnEx(1);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801089EC_game_guys_roulette);
+void func_801089EC_game_guys_roulette(omObjData *arg0) {
+    if (D_800D530C_main == 1) {
+        arg0->func = func_801088B0_game_guys_roulette;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A14_game_guys_roulette);
+void func_80108A14_game_guys_roulette(u8 *sprite, s32 fileId, u16 attr) {
+    *sprite = InitEspriteSlot((s16)func_8000B838_main(fileId), 0, 1);
+    func_8000BC48_main(*sprite, attr);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A6C_game_guys_roulette);
+void func_80108A6C_game_guys_roulette(RouletteParams *params, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7) {
+    params->unk_04 = arg1;
+    params->unk_08 = arg2;
+    params->unk_0C = arg3;
+    params->unk_10 = arg4;
+    params->unk_14 = arg5;
+    params->unk_18 = arg6;
+    params->unk_1C = arg7;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A9C_game_guys_roulette);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108B44_game_guys_roulette);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A7E8_game_guys_roulette);

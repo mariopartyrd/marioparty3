@@ -1,8 +1,237 @@
 #include "common.h"
 
+extern omObjData *D_80111BD8_rockin_raceway;
+extern omObjData *D_80111C30_rockin_raceway;
+
+extern omObjData *D_80111C30_rockin_raceway;
+extern s16 D_80111C34_rockin_raceway;
+
+void func_8010CE90_rockin_raceway(omObjData *);
+
+typedef struct {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} RGBA;
+extern u8 D_800D2008_main;
+
+typedef struct RacewayEntry644 {
+    /* 0x000 */ char unk000[0x644];
+} RacewayEntry644; // sizeof 0x644
+
+extern RacewayEntry644 *D_80111C50_rockin_raceway;
+extern s32 D_80111C54_rockin_raceway;
+extern s32 D_80111C58_rockin_raceway;
+
+extern s16 D_80111C28_rockin_raceway;
+extern s16 D_80111C2A_rockin_raceway;
+extern s16 D_80111C2C_rockin_raceway;
+void func_8010C5E0_rockin_raceway(s32);
+void func_8010C0D8_rockin_raceway(omObjData *);
+
+f32 func_8010E608_rockin_raceway(f32, f32, f32);
+
+typedef struct RaceTrackEntry {
+    /* 0x00 */ char unk00[0x20];
+    /* 0x20 */ u16 *unk20;
+} RaceTrackEntry;
+extern RaceTrackEntry *D_80111B40_rockin_raceway;
+
+typedef union RockinRacewayColor {
+    struct {
+        u32 r : 8;
+        u32 g : 8;
+        u32 b : 8;
+        u32 a : 8;
+    } c;
+    u32 rgba;
+} RockinRacewayColor;
+
+extern omObjData *D_800EC1C0_minigame[];
+typedef struct RockinRacewaySprites {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ s16 unk08;
+} RockinRacewaySprites;
+extern RockinRacewaySprites *D_80111B68_rockin_raceway;
+void func_80110C38_rockin_raceway(s16 *, void *, s32);
+
+void func_80110D90_rockin_raceway(s16 *, void *, s32);
+
+void func_80109A04_rockin_raceway(omObjData *);
+extern u16 D_800EBE28_minigame;
+
+typedef struct RockinRacewayEntry {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+} RockinRacewayEntry;
+extern RockinRacewayEntry *D_80111BD0_rockin_raceway;
+
+void func_80105CB0_rockin_raceway(omObjData *);
+void func_80109DA8_rockin_raceway(void);
+void func_801099AC_rockin_raceway(void);
+void func_80108D84_rockin_raceway(void);
+void func_80109208_rockin_raceway(void);
+void func_8010A504_rockin_raceway(void);
+void func_8010B124_rockin_raceway(void);
+void func_80106B28_rockin_raceway(void);
+void func_80108578_rockin_raceway(void);
+void func_8010E2E4_rockin_raceway(void);
+void func_8010B774_rockin_raceway(void);
+void func_8010D5B8_rockin_raceway(void);
+extern s32 D_80111AC8_rockin_raceway;
+
+extern u8 D_800D1FF0_main;
+extern void *HuMemAllocTag(s32 size, s16 tag);
+
+s32 func_8010FBAC_rockin_raceway(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4);
+extern Gfx D_801116F0_rockin_raceway[];
+extern s16 D_800CDD6A_main;
+extern HmfModel *HmfModelData;
+
+typedef struct RockinPos58 {
+    char pad[0x58];
+    f32 x;
+    f32 y;
+    f32 z;
+} RockinPos58;
+void func_8010CADC_rockin_raceway(Vec *, f32);
+
+extern s16 D_80111B54_rockin_raceway;
+
+extern void *D_80111C4C_rockin_raceway;
+
+typedef struct RacewayModelSave {
+    u16 unk0;
+    u16 unk2;
+    s32 unk4;
+    f32 unk8;
+    f32 unkC;
+    Vec pos;
+    Vec rot;
+    Vec scale;
+} RacewayModelSave;
+typedef struct RacewayModelRef {
+    u16 unk0;
+    s16 model;
+    f32 unk4;
+    f32 unk8;
+    Vec pos;
+    Vec vel;
+    Vec scale;
+} RacewayModelRef;
+extern RacewayModelRef *D_80111B5C_rockin_raceway;
+extern RacewayModelSave *D_80111B60_rockin_raceway;
+extern s16 D_80111B64_rockin_raceway;
+
+extern omObjData *D_80111B4C_rockin_raceway;
+
+typedef struct RrSave30 {
+    s32 attr;
+    f32 unk4;
+    f32 unk8;
+    Vec pos;
+    Vec rot;
+    Vec scale;
+} RrSave30;
+extern RrSave30 *D_80111B50_rockin_raceway;
+
+typedef struct RrRacer70 {
+    char pad0[2];
+    u16 unk02;
+    char pad4[0x24];
+    f32 unk28;
+    char pad2C[2];
+    s16 unk2E;
+    char pad30[0x40];
+} RrRacer70;
+void func_8010AAAC_rockin_raceway(s16, s16, u16);
+extern s32 D_80111AD0_rockin_raceway;
+extern s32 D_80111AD8_rockin_raceway;
+extern s32 D_80111ADC_rockin_raceway;
+extern RrRacer70 *D_80111B30_rockin_raceway;
+extern s16 D_80111B74_rockin_raceway;
+
+extern s16 D_80111BD4_rockin_raceway;
+extern s16 D_80111BD6_rockin_raceway;
+
+typedef struct RacewayCamStart {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+} RacewayCamStart;
+extern RacewayCamStart D_80111350_rockin_raceway;
+extern s16 D_80111C2E_rockin_raceway;
+
+void func_80108ED4_rockin_raceway(omObjData *obj);
+
+void func_8010FA78_rockin_raceway(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3);
+extern RGBA D_801114D4_rockin_raceway;
+
+s32 func_8010A4C0_rockin_raceway(s32 arg0);
+s32 func_8010EC8C_rockin_raceway(HuSprite_Unk84_Struct *arg0, RGBA *arg1);
+s16 func_8010F874_rockin_raceway(HuSprite_Unk84_Struct *, u16, RGBA *);
+void func_80109384_rockin_raceway(omObjData *obj);
+extern omObjData *D_80111B58_rockin_raceway;
+
+f32 func_8010E504_rockin_raceway(f32 a, f32 b);
+typedef struct RacewaySpinState {
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ char unk04[0x20];
+    /* 0x24 */ s32 spinning;
+    /* 0x28 */ f32 progress;
+    /* 0x2C */ char unk2C[8];
+    /* 0x34 */ u32 frame;
+    /* 0x38 */ f32 target;
+    /* 0x3C */ char unk3C[4];
+    /* 0x40 */ f32 angle;
+    /* 0x44 */ char unk44[0x14];
+    /* 0x58 */ Vec pos;
+    /* 0x64 */ char unk64[4];
+    /* 0x68 */ f32 yaw;
+} RacewaySpinState;
+void func_801096A0_rockin_raceway(RacewaySpinState *state);
+
+void func_801094EC_rockin_raceway(Vec *, Vec *, Vec *, f32);
+
+typedef struct RacewayRacer {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ u16 finished;
+    /* 0x1E */ char unk1E[0x10];
+    /* 0x2E */ u16 course;
+    /* 0x30 */ char unk30[0x1C];
+    /* 0x4C */ u16 lap;
+    /* 0x4E */ char unk4E[6];
+    /* 0x54 */ f32 dist;
+} RacewayRacer;
+u32 func_8010EC38_rockin_raceway(omObjData *);
+extern omObjData *D_800EC598_minigame[];
+extern s32 D_801112C0_rockin_raceway[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801059A0_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80105C24_rockin_raceway);
+void func_80105C24_rockin_raceway(omObjData *obj) {
+    obj->func = func_80105CB0_rockin_raceway;
+    func_80109DA8_rockin_raceway();
+    func_801099AC_rockin_raceway();
+    func_80108D84_rockin_raceway();
+    func_80109208_rockin_raceway();
+    func_8010A504_rockin_raceway();
+    func_8010B124_rockin_raceway();
+    func_80106B28_rockin_raceway();
+    func_80108578_rockin_raceway();
+    func_8010E2E4_rockin_raceway();
+    func_8010B774_rockin_raceway();
+    func_8010D5B8_rockin_raceway();
+    if (_CheckFlag(10)) {
+        D_80111AC8_rockin_raceway = 1;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", D_80111740_rockin_raceway);
 
@@ -10,7 +239,10 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", D_80111
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80105CB0_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80106A5C_rockin_raceway);
+void func_80106A5C_rockin_raceway(void) {
+    func_8004A950_main();
+    omOvlReturnEx(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80106A80_rockin_raceway);
 
@@ -26,7 +258,26 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80107
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80107A38_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80107BFC_rockin_raceway);
+void func_80107BFC_rockin_raceway(RacewaySpinState *state) {
+    state->target = 0.0f;
+    if (state->progress >= 0.975f) {
+        state->angle = func_8010E608_rockin_raceway(state->target, state->angle, 30.0f);
+        if (func_8010E504_rockin_raceway(0.0f, state->angle) < 0.5f) {
+            state->spinning = 0;
+            state->angle = 0.0f;
+            state->unk02 = 0;
+        }
+    } else {
+        state->angle += 30.0f;
+        if (state->angle >= 360.0f) {
+            state->angle -= 360.0f;
+        }
+        if (state->frame & 3) {
+            func_801096A0_rockin_raceway(state);
+        }
+        state->progress += 0.025f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80107D04_rockin_raceway);
 
@@ -34,64 +285,442 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80107
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010803C_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108464_rockin_raceway);
+s32 func_80108464_rockin_raceway(void) {
+    RacewayRacer *racer;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        racer = (RacewayRacer *)func_8010EC38_rockin_raceway(D_800EC598_minigame[i]);
+        if (racer->lap < D_801112C0_rockin_raceway[racer->course] - 1) {
+            continue;
+        }
+        if (D_800EC598_minigame[i]->trans.x + racer->dist >= 340.000009536743164) {
+            break;
+        }
+    }
+    if (i < 4) {
+        for (i = 0; i < 4; i++) {
+            if (((RacewayRacer *)func_8010EC38_rockin_raceway(D_800EC598_minigame[i]))->finished == 0) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108578_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108760_rockin_raceway);
+typedef struct RockinPickup {
+    /* 0x00 */ u16 active;
+    /* 0x02 */ s16 model0;
+    /* 0x04 */ s16 model1;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ u16 type;
+    /* 0x0A */ u16 item;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+} RockinPickup;
+extern RockinPickup *D_80111B48_rockin_raceway;
+
+s32 func_80108760_rockin_raceway(Vec *pos, s32 hasVel, u16 type) {
+    s32 i;
+    RockinPickup *p;
+
+    i = 0;
+    p = D_80111B48_rockin_raceway;
+    for (; i < 8; i++, p++) {
+        if (p->active == 0) {
+            break;
+        }
+    }
+    if (i >= 8) {
+        return -1;
+    }
+    p->active = 1;
+    p->type = type;
+    p->item = 0;
+    if (pos != NULL) {
+        p->pos.x = pos->x;
+        p->pos.y = pos->y;
+        p->pos.z = pos->z;
+    } else {
+        p->pos.x = p->pos.y = p->pos.z = 0.0f;
+    }
+    if (hasVel) {
+        p->vel.x = pos->x;
+        p->vel.y = pos->y;
+        p->vel.z = pos->z;
+    } else {
+        p->vel.x = p->vel.y = p->vel.z = 0.0f;
+    }
+    Hu3DModelPosSet(p->model0, p->pos.x, p->pos.y, p->pos.z);
+    Hu3DModelPosSet(p->model1, p->pos.x, p->pos.y, p->pos.z);
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108864_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108A80_rockin_raceway);
+s32 func_80108A80_rockin_raceway(Vec *pos) {
+    s32 i;
+    RockinPickup *p;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+
+    i = 0;
+    p = D_80111B48_rockin_raceway;
+    for (; i < 8; i++, p++) {
+        if (p->active != 0) {
+            dx = p->pos.x - pos->x;
+            dy = p->pos.y - pos->y;
+            dz = p->pos.z - pos->z;
+            if (dx * dx + dy * dy + dz * dz < 3600.0002861023004) {
+                func_8001C258_main(p->model0, 4, 4);
+                func_8001C258_main(p->model1, 4, 4);
+                p->active = 0;
+                if (D_80111BD4_rockin_raceway == -1 && D_80111BD6_rockin_raceway == D_80111BD4_rockin_raceway && p->type == 30) {
+                    D_80111BD6_rockin_raceway = 4;
+                }
+                break;
+            }
+        }
+    }
+    if (i < 8) {
+        return p->item;
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108BAC_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108D84_rockin_raceway);
+void func_80108D84_rockin_raceway(void) {
+    omObjData *obj;
+    HmfModel *hmf;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108ED4_rockin_raceway);
+    D_80111B4C_rockin_raceway = obj = omAddObj(29, 13, 0, -1, func_80108ED4_rockin_raceway);
+    obj->model[0] = -1;
+    for (i = 1; i < 13; i++) {
+        obj->model[i] = func_8000B108_main(0x1001F, 0x899);
+        func_8001C2FC_main(obj->model[i], 0x600, 0x400);
+        Hu3DModelScaleSet(obj->model[i], 1.0f, 1.0f, 1.0f);
+        hmf = &HmfModelData[obj->model[i]];
+        hmf->unk40 = 0.0f;
+        hmf->unk44 = 1.0f;
+        func_8001C258_main(obj->model[i], 4, 4);
+    }
+    D_80111B50_rockin_raceway = HuMemAllocTag(0x240, 31000);
+    memset(D_80111B50_rockin_raceway, 0, 0x240);
+    D_80111B54_rockin_raceway = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80108F8C_rockin_raceway);
+void func_80108ED4_rockin_raceway(omObjData *obj) {
+    HmfModel *m;
+    s16 model;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109044_rockin_raceway);
+    if (D_80111B54_rockin_raceway == 0) {
+        for (i = 1; i < 13; i++) {
+            model = obj->model[i];
+            if (model != -1) {
+                m = &HmfModelData[model];
+                if (!(m->unk18 & 4) && D_800CCF58_main[m->unk02].unk02 <= m->unk40) {
+                    m->unk18 |= 4;
+                    m->unk40 = 0.0f;
+                }
+            }
+        }
+    }
+}
+
+void func_80108F8C_rockin_raceway(f32 x, f32 y, f32 z) {
+    HmfModel *m;
+    omObjData *new_var2;
+    omObjData *new_var3;
+    s16 model;
+    s32 i;
+    HmfModel *new_var;
+    new_var3 = (new_var2 = D_80111B4C_rockin_raceway);
+    i = 1;
+    do {
+        model = new_var3->model[i];
+        if (model != (-1)) {
+            m = &HmfModelData[model];
+            if (m->unk18 & 4) {
+                m->pos.x = x;
+                m->pos.y = y;
+                m->pos.z = z;
+                m->rot.x = CRot.x;
+                m->rot.y = CRot.y;
+                new_var = m;
+                m->rot.z = CRot.z;
+                m->unk18 &= ~4;
+                m->unk40 = 0.0f;
+                new_var->unk44 = 1.5f;
+                return;
+            }
+        }
+        i++;
+    } while (i < 13);
+}
+
+void func_80109044_rockin_raceway(void) {
+    omObjData *obj = D_80111B4C_rockin_raceway;
+    RrSave30 *save = D_80111B50_rockin_raceway;
+    HmfModel *model;
+    s16 id;
+    s32 i;
+
+    if (D_80111B54_rockin_raceway == 0) {
+        for (i = 1; i < 13; i++, save++) {
+            id = obj->model[i];
+            if (id != -1) {
+                model = &HmfModelData[id];
+                save->attr = model->unk18;
+                save->unk4 = model->unk40;
+                save->unk8 = model->unk44;
+                save->pos.x = model->pos.x;
+                save->pos.y = model->pos.y;
+                save->pos.z = model->pos.z;
+                save->rot.x = model->rot.x;
+                save->rot.y = model->rot.y;
+                save->rot.z = model->rot.z;
+                save->scale.x = model->scale.x;
+                save->scale.y = model->scale.y;
+                save->scale.z = model->scale.z;
+                model->unk18 |= 4;
+                model->unk40 = model->unk44 = 0.0f;
+            }
+        }
+        D_80111B54_rockin_raceway = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109134_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109208_rockin_raceway);
+void func_80109208_rockin_raceway(void) {
+    HuSprite_Unk84_Struct *spr;
+    HmfModel *hmf;
+    RacewayModelRef *spark;
+    s16 sprite;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109384_rockin_raceway);
+    sprite = func_8010A4C0_rockin_raceway(11);
+    D_80111B68_rockin_raceway->unk04 = sprite;
+    spr = func_80055194_main(sprite);
+    D_80111B58_rockin_raceway = omAddObj(28, 0, 0, -1, func_80109384_rockin_raceway);
+    D_80111B5C_rockin_raceway = spark = HuMemAllocTag(0x300, 31000);
+    for (i = 0; i < 16; i++, spark++) {
+        if (i == 0) {
+            spark->model = func_8010EC8C_rockin_raceway(spr, &D_801114D4_rockin_raceway);
+        } else {
+            spark->model = func_8010F874_rockin_raceway(spr, D_80111B5C_rockin_raceway->model, &D_801114D4_rockin_raceway);
+        }
+        spark->unk0 = 0;
+        spark->unk4 = spark->unk8 = 0.0f;
+        spark->pos.x = spark->pos.y = spark->pos.z = 0.0f;
+        spark->vel.x = spark->vel.y = spark->vel.z = 0.0f;
+        spark->scale.x = spark->scale.y = spark->scale.z = 0.0f;
+        func_8001C258_main(spark->model, 4, 4);
+        hmf = &HmfModelData[spark->model];
+        hmf->unk40 = 0.0f;
+    }
+    D_80111B60_rockin_raceway = HuMemAllocTag(0x340, 31000);
+    memset(D_80111B60_rockin_raceway, 0, 0x340);
+    D_80111B64_rockin_raceway = 0;
+}
+
+void func_80109384_rockin_raceway(omObjData *obj) {
+    HuSprite_Unk84_Struct *spr;
+    RacewayModelRef *spark;
+    HmfModel *hmf;
+    s32 i;
+
+    if (D_80111B64_rockin_raceway != 0) {
+        return;
+    }
+    spr = func_80055194_main(D_80111B68_rockin_raceway->unk04);
+    spark = D_80111B5C_rockin_raceway;
+    for (i = 0; i < 16; i++, spark++) {
+        if (spark->unk0 == 0) {
+            continue;
+        }
+        hmf = &HmfModelData[spark->model];
+        if (hmf->unk18 & 4) {
+            continue;
+        }
+        spark->pos.x += spark->vel.x;
+        spark->pos.y += spark->vel.y;
+        spark->pos.z += spark->vel.z;
+        hmf->pos.x = spark->pos.x;
+        hmf->pos.y = spark->pos.y;
+        hmf->pos.z = spark->pos.z;
+        hmf->scale.x = spark->scale.x;
+        hmf->scale.y = spark->scale.y;
+        hmf->scale.z = spark->scale.z;
+        func_8010FA78_rockin_raceway(spark->model, spr, (s32)spark->unk4, &D_801114D4_rockin_raceway);
+        spark->unk4 += spark->unk8;
+        if ((s32)spark->unk4 >= spr->unk10) {
+            spark->unk0 = 0;
+            spark->unk4 = 0.0f;
+            hmf->unk18 |= 4;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801094EC_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801096A0_rockin_raceway);
+void func_801096A0_rockin_raceway(RacewaySpinState *state) {
+    Vec pos;
+    Vec dir;
+    Vec scale;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801097A0_rockin_raceway);
+    pos.x = state->pos.x;
+    pos.z = state->pos.z;
+    pos.y = state->pos.y + 20.0000002980232239;
+    dir.x = -(sindf(state->yaw + state->angle) * 100.0 * 0.100000001490116119);
+    dir.z = -(cosdf(state->yaw + state->angle) * 100.0 * 0.100000001490116119);
+    dir.y = 1.0f;
+    scale.x = scale.y = scale.z = 0.25f;
+    func_801094EC_rockin_raceway(&pos, &dir, &scale, 1.0f);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801098D8_rockin_raceway);
+void func_801097A0_rockin_raceway(void) {
+    RacewayModelSave *save;
+    RacewayModelRef *ref;
+    HmfModel *model;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_801099AC_rockin_raceway);
+    if (D_80111B64_rockin_raceway == 0) {
+        save = D_80111B60_rockin_raceway;
+        ref = D_80111B5C_rockin_raceway;
+        for (i = 0; i < 16; i++, ref++, save++) {
+            if (ref->model != -1) {
+                model = &HmfModelData[ref->model];
+                save->unk0 = ref->unk0;
+                save->unk2 = model->unk40;
+                save->unk4 = model->unk18;
+                save->unk8 = ref->unk4;
+                save->unkC = ref->unk8;
+                save->pos.x = model->pos.x;
+                save->pos.y = model->pos.y;
+                save->pos.z = model->pos.z;
+                save->rot.x = model->rot.x;
+                save->rot.y = model->rot.y;
+                save->rot.z = model->rot.z;
+                save->scale.x = model->scale.x;
+                save->scale.y = model->scale.y;
+                save->scale.z = model->scale.z;
+                ref->unk0 = 0;
+                model->unk18 |= 4;
+                model->unk40 = 0.0f;
+            }
+        }
+        D_80111B64_rockin_raceway = 1;
+    }
+}
+
+void func_801098D8_rockin_raceway(void) {
+    RacewayModelSave *save;
+    RacewayModelRef *ref;
+    HmfModel *model;
+    s32 i;
+
+    if (D_80111B64_rockin_raceway != 0) {
+        save = D_80111B60_rockin_raceway;
+        ref = D_80111B5C_rockin_raceway;
+        for (i = 0; i < 16; i++, ref++, save++) {
+            if (ref->model != -1) {
+                model = &HmfModelData[ref->model];
+                ref->unk0 = save->unk0;
+                model->unk18 = save->unk4;
+                ref->unk4 = save->unk8;
+                ref->unk8 = save->unkC;
+                model->pos.x = save->pos.x;
+                model->pos.y = save->pos.y;
+                model->pos.z = save->pos.z;
+                model->rot.x = save->rot.x;
+                model->rot.y = save->rot.y;
+                model->rot.z = save->rot.z;
+                model->scale.x = save->scale.x;
+                model->scale.y = save->scale.y;
+                model->scale.z = save->scale.z;
+            }
+        }
+        D_80111B64_rockin_raceway = 0;
+    }
+}
+
+void func_801099AC_rockin_raceway(void) {
+    omObjData *obj = omAddObj(1, 24, 0, -1, func_80109A04_rockin_raceway);
+
+    D_800EC1C0_minigame[D_800EBE28_minigame++] = obj;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109A04_rockin_raceway);
 
 void func_80109CF8_rockin_raceway(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109D00_rockin_raceway);
+void func_80109D00_rockin_raceway(s32 arg0) {
+    omObjData *obj = D_800EC1C0_minigame[0];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109D54_rockin_raceway);
+    func_80110C38_rockin_raceway(&obj->model[3], func_80055194_main(D_80111B68_rockin_raceway->unk06), arg0);
+}
+
+void func_80109D54_rockin_raceway(s32 arg0) {
+    omObjData *obj = D_800EC1C0_minigame[0];
+
+    func_80110D90_rockin_raceway(&obj->model[7], func_80055194_main(D_80111B68_rockin_raceway->unk08), arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109DA8_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A258_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A48C_rockin_raceway);
+u16 func_8010A48C_rockin_raceway(u16 track, u16 index) {
+    RaceTrackEntry *entry = &D_80111B40_rockin_raceway[track];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A4C0_rockin_raceway);
+    return entry->unk20[index];
+}
+
+s32 func_8010A4C0_rockin_raceway(s32 arg0) {
+    s16 temp_s1;
+    void *temp_v0;
+
+    temp_v0 = DataRead(arg0);
+    temp_s1 = func_80055810_main(temp_v0);
+    DataClose(temp_v0);
+    return temp_s1 & 0xFFFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A504_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A5E4_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A990_rockin_raceway);
+void func_8010A990_rockin_raceway(void) {
+    s32 i;
+    RrRacer70 *racer;
+
+    if (D_80111AD8_rockin_raceway == 5) {
+        if (D_80111ADC_rockin_raceway > 0 || D_80111AD0_rockin_raceway >= 2) {
+            HuSprAttrReset(D_80111B74_rockin_raceway, 0, 0x8000);
+        } else {
+            HuSprAttrSet(D_80111B74_rockin_raceway, 0, 0x8000);
+        }
+    } else {
+        HuSprAttrSet(D_80111B74_rockin_raceway, 0, 0x8000);
+    }
+    if (D_80111AD8_rockin_raceway < 3) {
+        for (i = 0, racer = D_80111B30_rockin_raceway; i < 4; i++, racer++) {
+            func_8010AAAC_rockin_raceway(racer->unk2E, racer->unk28 * 100.0f, racer->unk02);
+        }
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        func_8010AAAC_rockin_raceway(i, 0, 0xFFFF);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010AAAC_rockin_raceway);
 
@@ -101,7 +730,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B5DC_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B774_rockin_raceway);
+void func_8010B774_rockin_raceway(void) {
+    HuCamera *cam;
+    s32 i;
+
+    Center.x = D_80111350_rockin_raceway.center.x;
+    Center.y = D_80111350_rockin_raceway.center.y;
+    Center.z = D_80111350_rockin_raceway.center.z;
+    CRot.x = D_80111350_rockin_raceway.rot.x;
+    CRot.y = D_80111350_rockin_raceway.rot.y;
+    CRot.z = D_80111350_rockin_raceway.rot.z;
+    CZoom = D_80111350_rockin_raceway.zoom;
+    func_8010C5E0_rockin_raceway(0);
+    func_8010C5E0_rockin_raceway(1);
+    D_80111C2E_rockin_raceway = 0;
+    D_80111C2C_rockin_raceway = 0;
+    D_80111C2A_rockin_raceway = 0;
+    D_80111C28_rockin_raceway = 0;
+    D_80111BD8_rockin_raceway = omAddObj(0x1F, 0, 0, -1, func_8010C0D8_rockin_raceway);
+    cam = gCameraList;
+    for (i = 1; i < D_800D1FF0_main; i++) {
+        cam->viewports[i].vp.vscale[0] = cam->viewports[0].vp.vscale[0];
+        cam->viewports[i].vp.vscale[1] = cam->viewports[0].vp.vscale[1];
+        cam->viewports[i].vp.vscale[2] = cam->viewports[0].vp.vscale[2];
+        cam->viewports[i].vp.vtrans[0] = cam->viewports[0].vp.vtrans[0];
+        cam->viewports[i].vp.vtrans[1] = cam->viewports[0].vp.vtrans[1];
+        cam->viewports[i].vp.vtrans[2] = cam->viewports[0].vp.vtrans[2];
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", D_80111838_rockin_raceway);
 
@@ -113,75 +769,431 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010C7CC_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010C9BC_rockin_raceway);
+void func_8010C9BC_rockin_raceway(void) {
+    D_80111BD8_rockin_raceway->func = NULL;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010C9CC_rockin_raceway);
+void func_8010C9CC_rockin_raceway(void) {
+    func_8010C5E0_rockin_raceway(0);
+    func_8010C5E0_rockin_raceway(1);
+    D_80111C2C_rockin_raceway = 0;
+    D_80111C2A_rockin_raceway = 0;
+    D_80111C28_rockin_raceway = 0;
+    D_80111BD8_rockin_raceway->func = func_8010C0D8_rockin_raceway;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CA1C_rockin_raceway);
+void func_8010CA1C_rockin_raceway(void) {
+    HuCamera *cam;
+    s32 i;
+
+    D_80111C34_rockin_raceway = 0;
+    D_80111C4C_rockin_raceway = HuMemAllocTag(0x100, 0x7918);
+    D_80111C30_rockin_raceway = omAddObj(0x1F, 0, 0, -1, func_8010CE90_rockin_raceway);
+    cam = gCameraList;
+    for (i = 1; i < D_800D1FF0_main; i++) {
+        cam->viewports[i].vp.vscale[0] = cam->viewports[0].vp.vscale[0];
+        cam->viewports[i].vp.vscale[1] = cam->viewports[0].vp.vscale[1];
+        cam->viewports[i].vp.vscale[2] = cam->viewports[0].vp.vscale[2];
+        cam->viewports[i].vp.vtrans[0] = cam->viewports[0].vp.vtrans[0];
+        cam->viewports[i].vp.vtrans[1] = cam->viewports[0].vp.vtrans[1];
+        cam->viewports[i].vp.vtrans[2] = cam->viewports[0].vp.vtrans[2];
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CADC_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CB5C_rockin_raceway);
+void func_8010CB5C_rockin_raceway(RockinPos58 *p, f32 arg1) {
+    Vec v;
+
+    v.x = p->x + 100.0;
+    v.y = p->y + 100.0;
+    v.z = p->z;
+    func_8010CADC_rockin_raceway(&v, arg1);
+    v.x = p->x - 100.0;
+    v.y = p->y - 100.0;
+    v.z = p->z;
+    func_8010CADC_rockin_raceway(&v, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CC10_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010CE90_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D104_rockin_raceway);
+void func_8010D104_rockin_raceway(void) {
+    D_80111C30_rockin_raceway->func = NULL;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D114_rockin_raceway);
+void func_8010D114_rockin_raceway(void) {
+    D_80111C34_rockin_raceway = 0;
+    D_80111C30_rockin_raceway->func = func_8010CE90_rockin_raceway;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D134_rockin_raceway);
+void func_8010D134_rockin_raceway(s32 camIndex) {
+    HuCamera *camera = &gCameraList[camIndex];
+    f32 rx = CRot.x;
+    f32 ry = CRot.y;
+
+    camera->pos.x = Center.x + sindf(ry) * cosdf(rx) * CZoom;
+    camera->pos.y = Center.y + -sindf(rx) * CZoom;
+    camera->pos.z = Center.z + cosdf(ry) * cosdf(rx) * CZoom;
+    camera->at.x = Center.x;
+    camera->at.y = Center.y;
+    camera->at.z = Center.z;
+    camera->up.x = sindf(ry) * sindf(rx);
+    camera->up.y = cosdf(rx);
+    camera->up.z = cosdf(ry) * sindf(rx);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D288_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D5B8_rockin_raceway);
+void func_8010D5B8_rockin_raceway(void) {
+    D_80111C50_rockin_raceway = HuMemAllocTag(0xBBF8, 0x7918);
+    memset(D_80111C50_rockin_raceway, 0, 0xBBF8);
+    D_80111C54_rockin_raceway = 0;
+    D_80111C58_rockin_raceway = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D600_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D944_rockin_raceway);
+RacewayEntry644 *func_8010D944_rockin_raceway(s32 index) {
+    if (index >= D_80111C54_rockin_raceway || index >= 30) {
+        return NULL;
+    }
+    if (D_80111C54_rockin_raceway >= 30) {
+        index += D_80111C58_rockin_raceway;
+    }
+    if (index >= 30) {
+        index -= 30;
+    }
+    return &D_80111C50_rockin_raceway[index];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D9C4_rockin_raceway);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E08C_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E2E4_rockin_raceway);
+void func_8010E2E4_rockin_raceway(void) {
+    RockinRacewayEntry *entry;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E344_rockin_raceway);
+    D_80111BD0_rockin_raceway = HuMemAllocTag(16 * sizeof(RockinRacewayEntry), 31000);
+    entry = D_80111BD0_rockin_raceway;
+    memset(entry, 0, 16 * sizeof(RockinRacewayEntry));
+    for (i = 0; i < 16; i++, entry++) {
+        entry->unk00 = -1;
+    }
+}
+
+s32 func_8010E344_rockin_raceway(s32 a, s32 b, s32 c, s32 d) {
+    RockinRacewayEntry *entry = D_80111BD0_rockin_raceway;
+    s32 i;
+
+    for (i = 0; i < 16; i++, entry++) {
+        if (entry->unk00 == -1) {
+            break;
+        }
+    }
+    if (i >= 16) {
+        return -1;
+    }
+    entry->unk00 = a;
+    entry->unk02 = b;
+    entry->unk04 = c;
+    entry->unk06 = d;
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E39C_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E504_rockin_raceway);
+f32 func_8010E504_rockin_raceway(f32 a, f32 b) {
+    f32 diff;
+
+    if (a >= 360.0f) {
+        a -= 360.0f;
+    } else if (a < 0.0f) {
+        a += 360.0f;
+    }
+    if (b >= 360.0f) {
+        b -= 360.0f;
+    } else if (b < 0.0f) {
+        b += 360.0f;
+    }
+    diff = a - b;
+    if (diff <= -180.0f) {
+        diff += 360.0f;
+    } else if (diff >= 180.0f) {
+        diff -= 360.0f;
+    }
+    return diff;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E608_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E7C8_rockin_raceway);
+f32 func_8010E7C8_rockin_raceway(f32 arg0, f32 arg1, f32 arg2) {
+    return arg1 + (arg0 * (arg2 - arg1));
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E7E0_rockin_raceway);
+void func_8010E7E0_rockin_raceway(f32 a, f32 b, f32 c) {
+    func_8010E608_rockin_raceway(c, b, __builtin_fabsf(func_8010E504_rockin_raceway(c, b) * a));
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E840_rockin_raceway);
+f32 func_8010E840_rockin_raceway(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    f32 temp_f2;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E8A0_rockin_raceway);
+    temp_f2 = (f32)(1.0 - (f64)arg0);
+    return (f32)((f64)(temp_f2 * temp_f2 * arg1) + (2.0 * (f64)(temp_f2 * arg0 * arg2)) + (f64)(arg0 * arg0 * arg3));
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E93C_rockin_raceway);
+void func_8010E8A0_rockin_raceway(f32 t, f32 *p0, f32 *p1, f32 *p2, f32 *out) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        *out++ = func_8010E840_rockin_raceway(t, *p0++, *p1++, *p2++);
+    }
+}
+
+f32 func_8010E93C_rockin_raceway(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    return (f32)(2.0 * ((((f64)arg0 - 1.0) * (f64)arg1) + ((1.0 - (2.0 * (f64)arg0)) * (f64)arg2) + (f64)(arg0 * arg3)));
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010E994_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010EB04_rockin_raceway);
+f32 func_8010EB04_rockin_raceway(f32 x, f32 y) {
+    f32 angle = atan2df(y, x);
+
+    if (angle < 0.0) {
+        angle += 360.0;
+    } else if (angle >= 360.0) {
+        angle -= 360.0;
+    }
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010EB84_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010EC0C_rockin_raceway);
+void func_8010EC0C_rockin_raceway(omObjData *arg0, u32 color) {
+    arg0->work[0] = color >> 24;
+    arg0->work[1] = (color >> 16) & 0xFF;
+    arg0->work[2] = (color >> 8) & 0xFF;
+    arg0->work[3] = color & 0xFF;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010EC38_rockin_raceway);
+u32 func_8010EC38_rockin_raceway(omObjData *obj) {
+    RockinRacewayColor color;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010EC8C_rockin_raceway);
+    color.c.r = obj->work[0];
+    color.c.g = obj->work[1];
+    color.c.b = obj->work[2];
+    color.c.a = obj->work[3];
+    return color.rgba;
+}
+
+s32 func_8010EC8C_rockin_raceway(HuSprite_Unk84_Struct *arg0, RGBA *arg1) {
+    HmfData *temp_s4;
+    Gfx *temp_v0_0;
+    Gfx *temp_v0_2;
+    s32 temp_s0;
+    s32 temp_v0;
+    s32 var_a2;
+    s32 var_s1;
+
+    temp_v0_0 = temp_v0_2 = HuMemAlloc(0x10000);
+    temp_v0 = func_8001A894_main(0x18C1, temp_v0_0, 4);
+    temp_s4 = HmfModelData[temp_v0].hmf;
+    temp_s4->unk60->unk50 |= 0x71010000;
+    HuMemFree(temp_s4->unk3C);
+    temp_s4->unk3C = HuMemAllocTag(0x18, D_800CDD6A_main);
+    func_8010FBAC_rockin_raceway(arg0, temp_s4, 1.0f, 0, 0);
+    gSPDisplayList(temp_v0_2++, osVirtualToPhysical(D_801116F0_rockin_raceway));
+    gDPPipeSync(temp_v0_2++);
+    gDPSetCycleType(temp_v0_2++, G_CYC_1CYCLE);
+    gDPPipeSync(temp_v0_2++);
+    gSPClearGeometryMode(temp_v0_2++, G_CULL_BOTH | G_LIGHTING);
+    gSPSetGeometryMode(temp_v0_2++, G_ZBUFFER | G_TEXTURE_GEN_LINEAR);
+    gDPSetColorDither(temp_v0_2++, G_CD_NOISE);
+    gDPSetTexturePersp(temp_v0_2++, G_TP_NONE);
+    gDPSetTextureFilter(temp_v0_2++, G_TF_BILERP);
+    gDPSetTextureConvert(temp_v0_2++, G_TC_FILT);
+    gDPSetAlphaDither(temp_v0_2++, G_AD_PATTERN);
+    gDPSetAlphaCompare(temp_v0_2++, G_AC_NONE);
+    gDPSetBlendColor(temp_v0_2++, 0x01, 0x01, 0x01, 0x01);
+    gDPPipeSync(temp_v0_2++);
+    gDPSetRenderMode(temp_v0_2++, G_RM_ZB_XLU_SURF, G_RM_NOOP2);
+    if (arg0->unk18 & 0x8000) {
+        gDPSetCombineLERP(temp_v0_2++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
+    } else {
+        gDPSetCombineLERP(temp_v0_2++, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0);
+    }
+    gDPPipeSync(temp_v0_2++);
+    gSPEndDisplayList(temp_v0_2++);
+    temp_s0 = (u32)temp_v0_2 - (u32)temp_v0_0;
+    temp_s4->unk3C->unk10 = HuMemAllocTag(temp_s0, temp_s4->unk0E);
+    bcopy(temp_v0_0, temp_s4->unk3C->unk10, temp_s0);
+    HuMemFree(temp_v0_0);
+    temp_v0_0 = temp_v0_2 = HuMemAlloc(0x10000);
+    gSPTexture(temp_v0_2++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+    gDPSetTexturePersp(temp_v0_2++, G_TP_PERSP);
+    if (arg0->unk1A >= 2) {
+        gDPSetTextureLUT(temp_v0_2++, G_TT_RGBA16);
+        if (arg0->unk18 == 4) {
+            gDPLoadTLUT_pal16(temp_v0_2++, 0, arg0->unk0C);
+        } else {
+            gDPLoadTLUT_pal256(temp_v0_2++, arg0->unk0C);
+        }
+        gDPPipeSync(temp_v0_2++);
+        var_a2 = 2;
+    } else {
+        gDPSetTextureLUT(temp_v0_2++, G_TT_NONE);
+        gDPPipeSync(temp_v0_2++);
+        var_a2 = (arg0->unk18 & 0x8000) ? 4 : 0;
+    }
+    switch (arg0->unk18 & 0xFFF) {
+        case 4:
+            gDPLoadTextureBlock_4b(temp_v0_2++, 0x02000000, var_a2,
+                                   arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                   G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                   G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+        case 8:
+            gDPLoadTextureBlock(temp_v0_2++, 0x02000000, var_a2, G_IM_SIZ_8b,
+                                arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+        case 16:
+            gDPLoadTextureBlock(temp_v0_2++, 0x02000000, var_a2, G_IM_SIZ_16b,
+                                arg0->unk00->unk04, arg0->unk00->unk06, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                                G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            break;
+    }
+    gDPPipeSync(temp_v0_2++);
+    gSPSegment(temp_v0_2++, 0x01, osVirtualToPhysical(temp_s4->unk44[0]));
+    gSPVertex(temp_v0_2++, 0x01000000, 4, 0);
+    gSP2Triangles(temp_v0_2++, 0, 1, 2, 0, 1, 3, 2, 0);
+    gSPClearGeometryMode(temp_v0_2++, G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH | G_CLIPPING | 0x0040F9FA);
+    gSPSetGeometryMode(temp_v0_2++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_TEXTURE_GEN_LINEAR);
+    gDPPipeSync(temp_v0_2++);
+    gSPEndDisplayList(temp_v0_2++);
+    temp_s0 = (u32)temp_v0_2 - (u32)temp_v0_0;
+    temp_s4->unk3C->unk14 = HuMemAllocTag(temp_s0, temp_s4->unk0E);
+    bcopy(temp_v0_0, temp_s4->unk3C->unk14, temp_s0);
+    HuMemFree(temp_v0_0);
+    for (var_s1 = 0; var_s1 < D_800D1FF0_main; var_s1++) {
+        temp_v0_2 = temp_s4->unk3C->unk00[var_s1 + 1] = HuMemAllocTag(0x100, temp_s4->unk0E);
+        gDPPipeSync(temp_v0_2++);
+        gSPSegment(temp_v0_2++, 0x02, osVirtualToPhysical(arg0->unk00->unk00));
+        gSPDisplayList(temp_v0_2++, osVirtualToPhysical(temp_s4->unk3C->unk10));
+        gDPSetPrimColor(temp_v0_2++, 0, 0, arg1->r, arg1->g, arg1->b, arg1->a);
+        gDPPipeSync(temp_v0_2++);
+        gSPDisplayList(temp_v0_2++, osVirtualToPhysical(temp_s4->unk3C->unk14));
+        gDPPipeSync(temp_v0_2++);
+        gSPEndDisplayList(temp_v0_2++);
+    }
+    temp_s4->unk3C->unk00[0] = temp_s4->unk3C->unk00[D_800D2008_main + 1];
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010F874_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010FA78_rockin_raceway);
+void func_8010FA78_rockin_raceway(u16 modelId, HuSprite_Unk84_Struct *arg1, u16 arg2, RGBA *arg3) {
+    HmfModel *model = &HmfModelData[modelId];
+    HmfData *temp_s3 = model->hmf;
+    HmfModelData_Unk64_Unk3C_Struct *temp_v1 = temp_s3->unk3C;
+    Gfx *temp_s0 = temp_v1->unk00[D_800D2008_main + 1];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010FBAC_rockin_raceway);
+    temp_v1->unk00[0] = temp_s0;
+    gDPPipeSync(&temp_s0[0]);
+    gSPSegment(&temp_s0[1], 0x02, osVirtualToPhysical(arg1->unk00[arg2].unk00));
+    gSPDisplayList(&temp_s0[2], osVirtualToPhysical(temp_s3->unk3C->unk10));
+    gDPSetPrimColor(&temp_s0[3], 0, 0, arg3->r, arg3->g, arg3->b, arg3->a);
+    gDPPipeSync(&temp_s0[4]);
+    gSPDisplayList(&temp_s0[5], osVirtualToPhysical(temp_s3->unk3C->unk14));
+    gDPPipeSync(&temp_s0[6]);
+    gSPEndDisplayList(&temp_s0[7]);
+}
+
+s32 func_8010FBAC_rockin_raceway(HuSprite_Unk84_Struct *arg0, HmfData *arg1, f32 arg2, u16 arg3, u16 arg4) {
+    Vtx *temp_s7;
+    Vtx *var_s1;
+    Vtx_t *var_t0;
+    Vtx_t *var_a3;
+    s32 var_a2;
+    s32 temp_s4;
+    s32 temp_a1;
+    s32 sp24;
+    s32 temp_f2;
+    s32 var_s0;
+    s32 var_s2;
+    s32 sp2C;
+    s32 temp_lo;
+    s32 temp_s3;
+    s32 var_s0_2;
+    s32 var_a2_2;
+
+    if (arg0->unk1A >= 2) {
+        var_a2 = 0x800;
+    } else {
+        var_a2 = 0x1000;
+    }
+    temp_s4 = arg0->unk00->unk04;
+    temp_a1 = arg0->unk00->unk06;
+    sp24 = temp_s4 * 100.0 * arg2 / 32.0;
+    temp_f2 = temp_a1 * 100.0 * arg2 / 32.0;
+    if ((arg0->unk18 & 0xFFF) == 4) {
+        var_s0 = ((temp_s4 + 1) & 0xFFFE) * temp_a1 * 4;
+    } else {
+        var_s0 = temp_s4 * temp_a1 * arg0->unk18;
+    }
+    var_s0 = (var_s0 < 0) ? (var_s0 + 7) : var_s0;
+    var_s0 >>= 3;
+    var_s2 = var_s0 / var_a2;
+    if (var_s2 <= 0) {
+        var_s2 = 1;
+    }
+    sp2C = temp_a1 / var_s2;
+    temp_lo = temp_f2 / var_s2;
+    temp_s3 = var_s2 * 4;
+    temp_s7 = var_s1 = HuMemAllocTag(temp_s3 * sizeof(Vtx), arg1->unk0E);
+    memset(temp_s7, 0, temp_s3 * sizeof(Vtx));
+    for (var_s0_2 = 0; var_s0_2 < var_s2; var_s0_2++, var_s1 += 4) {
+        var_s1[0].v.ob[0] = (s32)(sp24 * 0.5);
+        var_s1[0].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * var_s0_2);
+        var_s1[0].v.tc[0] = (temp_s4 - 1) * 64;
+        var_s1[0].v.tc[1] = 0;
+        var_s1[1].v.ob[0] = (s32)(sp24 * 0.5);
+        var_s1[1].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * (var_s0_2 + 1));
+        var_s1[1].v.tc[0] = (temp_s4 - 1) * 64;
+        var_s1[1].v.tc[1] = (sp2C - 1) * 64;
+        var_s1[2].v.ob[0] = (s32) - (sp24 * 0.5);
+        var_s1[2].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * var_s0_2);
+        var_s1[2].v.tc[0] = 0;
+        var_s1[2].v.tc[1] = 0;
+        var_s1[3].v.ob[0] = (s32) - (sp24 * 0.5);
+        var_s1[3].v.ob[1] = (s32)(temp_f2 * 0.5 - temp_lo * (var_s0_2 + 1));
+        var_s1[3].v.tc[0] = 0;
+        var_s1[3].v.tc[1] = (sp2C - 1) * 64;
+        for (var_a2_2 = 0; var_a2_2 < 4; var_a2_2++) {
+            var_s1[var_a2_2].v.ob[0] += arg3;
+            var_s1[var_a2_2].v.ob[1] += arg4;
+            var_s1[var_a2_2].v.ob[2] = 0;
+            var_s1[var_a2_2].v.flag = 0;
+            var_s1[var_a2_2].v.cn[3] = 0xFF;
+            var_s1[var_a2_2].v.cn[0] = var_s1[var_a2_2].v.cn[1] = var_s1[var_a2_2].v.cn[2] = 0;
+        }
+    }
+    var_s1 = temp_s7;
+    for (var_s0_2 = 0; var_s0_2 < D_800D1FF0_main; var_s0_2++) {
+        arg1->unk44[var_s0_2] = HuMemAllocTag(temp_s3 * sizeof(Vtx), arg1->unk0E);
+        var_t0 = &arg1->unk44[var_s0_2]->v;
+        var_a3 = &var_s1->v;
+        for (var_a2_2 = 0; var_a2_2 < temp_s3; var_a2_2++) {
+            *(var_t0++) = *(var_a3++);
+        }
+    }
+    HuMemFree(temp_s7);
+    return var_s2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010FFB8_rockin_raceway);
 

@@ -1,3 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/8D860", func_8008CC60_main);
+void func_80089980_main(Mtx *mf, Mtx *m);
+void func_8008CBF0_main(Mtx *src, Vec *scale, Mtx *dst);
+
+void func_8008CC60_main(Mtx *src, Vec *scale, Mtx *dst) {
+    Mtx mf;
+
+    func_80089980_main(&mf, src);
+    func_8008CBF0_main(&mf, scale, &mf);
+    func_800898F0_main(&mf, dst);
+}

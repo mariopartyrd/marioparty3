@@ -1,5 +1,22 @@
 #include "common.h"
 #include "../ovl_81_name/ovl_81.h"
+void func_80013390_main(s16, s32, s32, void (*)(s16));
+void func_800138EC_main(s16, s32, s32);
+s32 func_80013928_main(s16);
+void func_80013954_main(s16, s32);
+void func_8010F04C_staff(s16, u32);
+void func_8010F3E4_staff(s16, f32, f32, f32, f32, f32, f32, s32, s32, s32);
+void func_8010F4C4_staff(s16);
+void func_8010F9D4_staff(s16);
+
+typedef struct SplinePath {
+    s16 n;
+    s16 flags;
+    s32 unk4;
+    Vec *pos;
+    f32 (*time)[2];
+} SplinePath;
+f32 func_80018ACC_main(f32 *, f32 *, f32);
 
 typedef struct UnkStaff {
     char unk_00[0x18];
@@ -10,15 +27,13 @@ typedef struct UnkStaff {
 } UnkStaff;
 
 typedef struct UnkStaff_1 {
-    /* 0x00 */ char unk_00[0x18];
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ s16 unk_1C;
-    /* 0x1E */ s16 unk_1E;
-    /* 0x20 */ char unk_20[8];
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ Vec unk_18;
+    /* 0x24 */ f32 unk_24;
     /* 0x28 */ s16 unk_28;
-    /* 0x2A */ char unk_2A[2];
-} UnkStaff_1;
+    /* 0x2A */ s16 unk_2A;
+} UnkStaff_1; // sizeof 0x2C
 
 typedef struct UnkStaff_2 {
     /* 0x00 */ s32 unk_00;
@@ -26,284 +41,260 @@ typedef struct UnkStaff_2 {
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ Vec unk_0C;
+    /* 0x18 */ Vec unk_18;
 } UnkStaff_2;
 
-void func_80105E6C_staff(void *, s16 *, s32);
+typedef struct StaffModelDef {
+    /* 0x00 */ s32 dir;
+    /* 0x04 */ s32 file;
+    /* 0x08 */ char unk08[2];
+    /* 0x0A */ s16 motion;
+    /* 0x0C */ char unk0C[0x1C];
+} StaffModelDef; // sizeof 0x28
+
+void func_80105E6C_staff(StaffModelDef *, s16 *, s32);
 void func_8010C680_staff(s16 *, s32 *, f32 *, void *);
 void func_8010C8F4_staff(UnkStaff_1 *);
 void func_8010CD74_staff(UnkStaff_1 *);
 void func_8010CFD4_staff(UnkStaff *);
 extern f32 D_80110534_staff;
 extern s8 D_80110538_staff;
-extern char D_80110FF4_staff[]; // unk type
+extern StaffModelDef D_80110FF4_staff[];
 extern Vec D_80111534_staff;
 extern Vec D_80111540_staff;
 extern f32 D_80111560_staff;
 extern f32 D_80111564_staff;
+extern s32 D_8011053C_staff;
+
+typedef struct UnkBufferHeader {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ void *unk_0C;
+} UnkBufferHeader;
+
+static void func_8010615C_staff(void);
+
+typedef struct ResultFadeWork {
+    char unk_00[0x18];
+    s32 unk_18;
+    f32 unk_1C;
+    s32 unk_20;
+    char unk_24[0x28];
+} ResultFadeWork;
+void func_8010FB88_staff(void);
+
+typedef struct StaffSprEntry {
+    /* 0x00 */ void *unk00;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+    /* 0x0C */ s16 group;
+    /* 0x0E */ s16 sprite;
+    /* 0x10 */ char unk10[4];
+} StaffSprEntry; // sizeof 0x14
+
+typedef struct StaffResultWork {
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ Vec unk_0C;
+    /* 0x18 */ Vec unk_18;
+    /* 0x24 */ Vec unk_24;
+    /* 0x30 */ Vec unk_30;
+    /* 0x3C */ f32 unk_3C;
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
+} StaffResultWork; // sizeof 0x4C
+void func_8010DF34_staff(void);
+
+extern Vec D_80110FA0_staff[];
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105BD4_staff);
+extern s16 D_80111510_staff;
+extern s16 D_80111512_staff;
+extern s16 D_8011155C_staff;
+extern u16 D_80110530_staff;
+extern s16 D_80111530_staff;
+extern s16 D_8011154C_staff;
+void func_80105CB4_staff(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105CB4_staff);
+void func_80105BD4_staff(omObjData *obj) {
+    if (D_80111512_staff == 0 && (D_800D5558_main[D_80111510_staff] & 0x1000)) {
+        D_8011155C_staff = 0;
+        D_80110530_staff = 1;
+    }
+    if (D_80110530_staff == 0) {
+        if (D_800D530C_main != 0) {
+            goto end;
+        }
+        return;
+    }
+    if (D_80110530_staff != 1) {
+        D_80110530_staff--;
+        return;
+    }
+end:
+    if (D_80111530_staff >= 0) {
+        WipeCreateOut(D_80111530_staff, D_8011154C_staff);
+    }
+    HuAudSeqFadeOut(15);
+    obj->func = func_80105CB4_staff;
+}
+
+extern s16 D_80111516_staff;
+extern s16 D_80111532_staff;
+
+void func_80105CB4_staff(omObjData *obj) {
+    s32 stat;
+
+    if (WipeStatGet() != 0) {
+        return;
+    }
+    func_8005F524_main();
+    stat = 0x14;
+    switch (D_8011155C_staff) {
+        case 0:
+        default:
+            if (D_80111512_staff != 0) {
+                omovlhisidx = -1;
+                omOvlCallEx(0x58, 0, 0x84);
+            } else {
+                omOvlReturnEx(1);
+            }
+            break;
+        case 2:
+            omOvlCallEx(D_80111516_staff, D_80111532_staff, stat);
+            break;
+        case 1:
+            omOvlGotoEx(D_80111516_staff, D_80111532_staff, stat);
+            break;
+        case 3:
+            omOvlGotoEx(D_80111516_staff, D_80111532_staff, 0x4090);
+            break;
+        case 4:
+            omOvlGotoEx(D_80111516_staff, D_80111532_staff, 0x92);
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105DB8_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105E6C_staff);
+void func_80105DB8_staff(StaffModelDef *def, s16 model);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105F48_staff);
+void func_80105E6C_staff(StaffModelDef *def, s16 *slot, s32 count) {
+    s16 model;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010601C_staff);
+    if (def == NULL || slot == NULL) {
+        return;
+    }
+    for (i = 0; i < count; def++, i++, slot += 2) {
+        model = slot[0] = func_8000B108_main(def->dir, def->file);
+        func_80105DB8_staff(def, model);
+        slot[1] = HmfModelData[model].unk02;
+        if (slot[1] >= 0) {
+            func_8001C814_main(model, -1, def->motion);
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80106044_staff);
+s32 func_80105F48_staff(u32 seed) {
+    u32 hi;
+    u32 lo;
+
+    if (seed == 0) {
+        seed = rand8();
+        seed ^= osGetCount();
+        seed ^= 0xD826BC89;
+    }
+    hi = seed / 127773;
+    lo = seed % 127773;
+    seed = hi * 2836;
+    return seed - lo * 16807;
+}
+
+s32 func_8010601C_staff(void) {
+    return D_8011053C_staff = func_80105F48_staff(D_8011053C_staff);
+}
+
+u32 func_80106044_staff(u32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_80105F48_staff(D_8011053C_staff);
+    D_8011053C_staff = temp_v0;
+    return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010609C_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010615C_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80106720_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010674C_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80106C50_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80106E20_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801073EC_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107508_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107740_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107A9C_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107B1C_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107BA0_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107DBC_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80107EB8_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801085F0_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801088F4_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010919C_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801091CC_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80109264_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801095E4_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010992C_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010998C_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80109D08_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80109D74_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80109F34_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010A848_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B1E0_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B430_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B4B4_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B514_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B794_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B8C0_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010B9BC_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010BA30_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010BE20_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_8011133C_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111348_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111354_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111360_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_8011136C_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111378_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111384_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111390_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_8011139C_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_801113A8_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_801113B4_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_801113C0_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_801113CC_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_801113D8_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_801113E4_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_801113F0_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010BF84_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010C680_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010C8F4_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010CD74_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010CFD4_staff);
-
-void func_8010D1E8_staff(void) {
-    s16 sp10[3][2];
-    UnkStaff sp20[8];
-    UnkStaff_1 sp120[3];
-    s16 sp1A8;
-    s32 sp1AC;
-    f32 sp1B0;
-    s16 var_v0;
-    s16 *temp_s2;
-    s16 var_s0;
-    s32 i;
-    UnkStaff_1 *temp;
-    UnkStaff *temp2;
-    s16 *temp3;
-
-    temp_s2 = HuPrcCurrentGet()->user_data;
-    HmfLightDirSet(1, 0.0f, 0.0f, 100.0f);
-    func_800E4F50_name_81(hvq_data_ROM_START);
-    MBDBackLoad(0x20);
-    func_800E8180_name_81(1000.0f, 10000.0f);
-    func_800E8110_name_81();
-    D_80110538_staff = 1;
-    D_80111540_staff.x = 350.0f;
-    D_80111540_staff.y = 190.0f;
-    D_80111540_staff.z = 3770.0f;
-    D_80111534_staff.x = -1000.0f;
-    D_80111534_staff.y = 130.0f;
-    D_80111534_staff.z = 450.0f;
-    D_80110534_staff = 40.0f;
-    Hu3DCamSetPerspective(0, 40.0f, D_80111564_staff, D_80111560_staff);
-    func_80105E6C_staff(D_80110FF4_staff, &sp10[0][0], 3);
-    func_8010CFD4_staff(sp20);
-    func_8010CD74_staff(sp120);
-    *temp_s2 = 0;
-    sp1A8 = 0;
-    sp1B0 = 90.0f;
-    sp1AC = 0;
-    for (var_s0 = 0; var_s0 >= 0;) {
-        if (var_s0 != *temp_s2) {
-            if (*temp_s2 == -1) {
-                var_s0 = -1;
-            } else {
-                var_s0 = *temp_s2;
-                func_8010C8F4_staff(sp120);
-                func_8010C680_staff(&sp1A8, &sp1AC, &sp1B0, &sp20[3]);
-                HuPrcVSleep();
-            }
-        } else {
-            func_8010C8F4_staff(sp120);
-            func_8010C680_staff(&sp1A8, &sp1AC, &sp1B0, &sp20[3]);
-            HuPrcVSleep();
-        }
-    }
-
-    // TODO: fix typing of temp3 or sp10
-    for (temp3 = sp10[0], i = 0; i < 3; i++, temp3 += 2) {
-        func_8001ACDC_main(*temp3); //?
-    }
-    for (temp2 = sp20, i = 0; i < 8; i++, temp2++) {
-        func_8001ACDC_main(temp2->unk_18);
-        func_8001ACDC_main(temp2->unk_1A);
-        func_80033354_main(temp2->unk_1C);
-        if (temp2->unk_1E >= 0) {
-            func_8001ACDC_main(temp2->unk_1E);
-        }
-    }
-
-    for (temp = sp120, i = 0; i < 3; i++, temp++) {
-        func_8001ACDC_main(temp->unk_28);
-    }
-
-    MBDBackKill();
-    MBDBackClose();
-    *temp_s2 = 0;
+void func_80106720_staff(void) {
     while (1) {
+        func_8010615C_staff();
         HuPrcVSleep();
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010D450_staff);
+INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010674C_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010D580_staff);
+typedef struct StaffPadSetup {
+    /* 0x00 */ u8 pad[4];
+    /* 0x04 */ u8 player[4];
+    /* 0x08 */ u8 unk08[4];
+    /* 0x0C */ u8 unk0C[4];
+    /* 0x10 */ u8 unk10;
+    /* 0x11 */ u8 unk11;
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 unk13;
+    /* 0x14 */ u8 padCount;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ u8 unk16;
+} StaffPadSetup;
+extern StaffPadSetup D_80111518_staff;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010D998_staff);
+void func_80106C50_staff(void) {
+    s16 i;
+    s16 j;
+    s16 k;
+    s16 n;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DE50_staff);
-
-void func_8010DEDC_staff(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
+    for (i = 0; i < 4; i++) {
+        D_80111518_staff.pad[i] = 0xFF;
+        D_80111518_staff.player[i] = i;
+        D_80111518_staff.unk08[i] = 0xFF;
+        D_80111518_staff.unk0C[i] = 0;
+    }
+    for (i = 0, n = 0; i < 4; i++) {
+        if (CheckControllerRead(i)) {
+            D_80111518_staff.pad[n] = i;
+            n++;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (D_80111518_staff.pad[i] == 0xFF) {
+            for (j = 0; j < 4; j++) {
+                for (k = 0; k < 4; k++) {
+                    if (D_80111518_staff.pad[k] == j) {
+                        break;
+                    }
+                }
+                if (k == 4) {
+                    break;
+                }
+            }
+            D_80111518_staff.pad[i] = j;
+        }
+    }
+    D_80111518_staff.unk12 = 0;
+    D_80111518_staff.unk16 = 0;
+    D_80111518_staff.unk13 = 0;
+    D_80111518_staff.padCount = n;
+    D_80111518_staff.unk10 = 0;
+    D_80111518_staff.unk11 = 4;
+    D_80111518_staff.unk15 = 0;
+    D_80111510_staff = D_80111518_staff.pad[0];
 }
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DEE4_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DEF4_staff);
-
-void func_8010DF04_staff(UnkStaff_2 *arg0, s16 arg1) {
-    arg0->unk_0A = arg1;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DF0C_staff);
-
-s16 func_8010DF24_staff(UnkStaff_2 *arg0) {
-    return arg0->unk_04;
-}
-
-void func_8010DF2C_staff(UnkStaff_2 *arg0, s16 arg1) {
-    arg0->unk_06 = arg1;
-}
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010DF34_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F04C_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F3E4_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F4C4_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010F9D4_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010FB28_staff);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010FB88_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111430_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_8011143C_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111448_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111454_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111460_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_8011146C_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111478_staff);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/542220", D_80111484_staff);

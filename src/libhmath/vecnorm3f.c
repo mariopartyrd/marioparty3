@@ -1,24 +1,19 @@
 #include "common.h"
 #include "math.h"
 
-// https://decomp.me/scratch/6UMIQ
-// the original output has the function prologue near the end rather than the start
-#ifdef NONMATCHING
-void _HuVecNormalize3F(Vec *vec) {
+void HuVecNormalize3F(Vec *vec) {
     f32 x;
     f32 y;
     f32 z;
     f32 invMag;
+    const Vec *src = vec;
 
-    x = vec->x;
-    y = vec->y;
-    z = vec->z;
+    x = src->x;
+    y = src->y;
+    z = src->z;
     invMag = 1.0f / HuSqrtf((x * x) + (y * y) + (z * z));
 
     vec->x = invMag * x;
     vec->y = invMag * y;
     vec->z = invMag * z;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/libhmath/vecnorm3f", HuVecNormalize3F);
-#endif

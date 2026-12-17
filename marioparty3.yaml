@@ -80,7 +80,7 @@ segments:
       - [0xC1F0, c]
       - [0xC3A0, c, esprite]
       - [0xCE10, c, eeprom]
-      - [0xD7A0, asm]
+      - [0xD7A0, c]
       - [0xE560, asm]
       - [0xEFB0, c, stubbed]
       - [0xEFC0, c, gameman]
@@ -165,6 +165,7 @@ segments:
       - [0x6E960, c]
       - [0x6EC30, c, 2.0L/audio/cseq]
       - [0x6F470, c]
+      - [0x6FA30, c]
       - [0x70420, c]
       - [0x70470, c]
       - [0x707B0, c]
@@ -299,6 +300,7 @@ segments:
       - [0x7F330, c, 2.0L/io/pfsselectbank]
       - [0x7F3A0, c, 2.0L/io/contramread]
       - [0x7F590, c, 2.0L/io/contramwrite]
+      - [0x7F7A0, asm] # zero padding after __osContRamWrite
       - [0x7F800, c, 2.0L/os/afterprenmi]
       - [0x7F820, c, 2.0L/os/getmemsize]
       - [0x7F8C0, c, 2.0L/os/initialize]
@@ -404,7 +406,8 @@ segments:
       - [0x8A830, c, libhmath/vecmags3f]
       - [0x8A860, c, libhmath/vecmag3f]
       - [0x8A890, c, libhmath/vecnorm3f]
-      - [0x8A920, c, libhmath/vecdist]
+      - [0x8A920, c, libhmath/vecdists]
+      - [0x8A960, c, libhmath/vecdist]
       - [0x8A9B0, c, libhmath/vecdot3f]
       - [0x8A9E0, c, libhmath/veccross]
       - [0x8AA30, c, libhmath/veceq]
@@ -503,7 +506,9 @@ segments:
       - [0xA8C10, .rodata, 6C3C0]
       - [0xA8C30, .rodata, 6C9F0]
       - [0xA8CE0, .rodata, 6DFD0]
+      - [0xA8D20, .rodata, 2.0L/audio/cseq]
       - [0xA8D40, .rodata, 6F470]
+      - [0xA8D70, .rodata, 6FA30]
       - [0xA8DB0, .rodata, 70C30]
       - [0xA8E10, rodata]
       - [0xA8E90, .rodata, 2.0L/io/devmgr]
@@ -515,13 +520,12 @@ segments:
       - [0xA9070, .rodata, 2.0L/audio/seq]
       - [0xA90A0, .rodata, 77F20]
       - [0xA9100, .rodata, 2.0L/audio/synthesizer]
-      - [0xA9128, .rodata, 2.0L/gu/cosf]
+      - [0xA9120, .rodata, 2.0L/gu/cosf]
       - [0xA9180, .rodata, 2.0L/gu/lookat]
       - [0xA91A0, .rodata, 2.0L/gu/lookathil]
       - [0xA91D0, .rodata, 2.0L/gu/lookatref]
-      - [0xA91D8, .rodata, 2.0L/gu/ortho]
       - [0xA91E0, .rodata, 2.0L/gu/perspective]
-      - [0xA9228, .rodata, 2.0L/gu/sinf]
+      - [0xA9220, .rodata, 2.0L/gu/sinf]
       - [0xA9280, .rodata, 2.0L/io/viswapcontext]
       - [0xA9290, rodata] # exceptasm
       - [0xA9300, rodata] #nan?
@@ -559,6 +563,7 @@ segments:
     vram: 0x800D6B70
     dir: overlays/minigame
     name: minigame
+    subalign: 16 # minigame C rodata needs 16-byte input-section alignment
     exclusive_ram_id: board_code
     bss_size: 0x820
     subsegments:
@@ -591,6 +596,7 @@ segments:
     subsegments:
       - [0xBE940, c]
       - [0xBECB0, c]
+      - [0xBF4A0, c]
       - [0xBFB40, c]
       - [0xC1580, c]
       - [0xC1BA0, c]
@@ -617,7 +623,7 @@ segments:
       - [0xE98E0, .data, E78B0]
       - [0xE98F0, .data, E7AE0] #80101B20
       - [0xE99F0, .data, BE940]
-      - [0xE9A00, .rodata, BECB0]
+      - [0xE9A00, .rodata, BF4A0]
       - [0xE9A18, .rodata, BFB40]
       - [0xE9FD8, .rodata, C1580]
       - [0xEA060, .rodata, C1D60]
@@ -867,6 +873,9 @@ segments:
       - [0x165010, c]
       - [0x169540, c]
       - [0x16F3D0, data, 165010] #8010FD60
+      - [0x16F400, data, 169540] #8010FD90
+      - [0x16F530, .rodata, 165010] #8010FEC0
+      - [0x16F650, .rodata, 169540] #8010FFE0
       - {0x16F670, type: bss, vram: 0x80110000, name: ovl_0C_bss}
 
   - type: code
@@ -916,9 +925,11 @@ segments:
     exclusive_ram_id: minigame # ovl_10
     bss_size: 0x3C0
     subsegments:
-      - [0x18ABD0, c] # File split at 18EB30? Maybe not possible because of rodata.
+      - [0x18ABD0, c]
+      - [0x18EB30, c]
       - [0x190D60, data, 18ABD0] #8010BB30
       - [0x1911E0, .rodata, 18ABD0] #8010BFB0
+      - [0x191220, .rodata, 18EB30] #8010BFF0
       - {0x191240, type: bss, vram: 0x8010C010, name: ovl_10_bss}
 
   - type: code
@@ -1586,7 +1597,7 @@ segments:
       - [0x2FF5F0, c]
       - [0x300F10, data, 2FC270] #8010A640
       - [0x301000, .rodata, 2FC270] #8010A730
-      - [0x3010B8, .rodata, 2FF5F0] #8010A7E8
+      - [0x3010C0, .rodata, 2FF5F0] #8010A7F0
       - {0x3010E0, type: bss, vram: 0x8010A810, name: ovl_42_bss}
 
   - type: code
@@ -1695,7 +1706,7 @@ segments:
       - [0x335610, c]
       - [0x34C270, .data, 3355E0] #8011C630
       - [0x34C2A0, data, 335610] #335610
-      - [0x34E7A0, .rodata, 335610] #8011EB60
+      - [0x34E6B0, .rodata, 335610] #8011EA70
       - {0x34E810, type: bss, vram: 0x8011EBD0, name: w02_bss}
 
   # Spiny Desert
@@ -1731,7 +1742,7 @@ segments:
       - [0x367960, c]
       - [0x37D6A0, .data, 367930] #8011B710
       - [0x37D6D0, data, 367960] #8011B710
-      - [0x37FDD0, .rodata, 367960] #8011DE40
+      - [0x37FD60, .rodata, 367960] #8011DDD0
       - {0x37FF80, type: bss, vram: 0x8011DFF0, name: w04_bss}
 
   # Creepy Cavern
@@ -1749,7 +1760,7 @@ segments:
       - [0x37FFB0, c]
       - [0x3975F0, .data, 37FF80] #8011D010
       - [0x397620, data, 37FFB0]
-      - [0x39AC70, .rodata, 37FFB0] #80120690
+      - [0x39AC00, .rodata, 37FFB0] #80120620
       - {0x39AD20, type: bss, vram: 0x80120740, name: w05_bss}
 
   # Waluigi's Island
@@ -2009,7 +2020,7 @@ segments:
       - [0x410910, c]
       - [0x424BB0, .data, 4108E0] #80119C70
       - [0x424BE0, data, 410910]
-      - [0x426370, .rodata, 410910] #8011B430
+      - [0x425E10, .rodata, 410910] #8011AED0
       - {0x426420, type: bss, vram: 0x8011B4E0, name: duel04_bss}
 
   - type: code
@@ -2023,7 +2034,7 @@ segments:
       - [0x426420, c]
       - [0x426450, c]
       - [0x436100, data, 426420] #80115680
-      - [0x4368F0, .rodata, 426450] #80115E70
+      - [0x436840, .rodata, 426450] #80115DC0
       - {0x436E20, type: bss, vram: 0x801163A0, name: duel05_bss}
 
   - type: code
@@ -2051,7 +2062,7 @@ segments:
       - [0x4461B0, c]
       - [0x4461E0, c]
       - [0x4551C0, data, 4461B0] #801149B0
-      - [0x455380, .rodata, 4461E0] #80114B70
+      - [0x4552D0, .rodata, 4461E0] #80114AC0
       - {0x4554C0, type: bss, vram: 0x80114CB0, name: duel10_bss}
 
   - type: code
@@ -2199,12 +2210,12 @@ segments:
     bss_size: 0x410
     subsegments:
       - [0x48BE30, c]
-      - [0x48C120, c]
+      - [0x48D950, c]
       - [0x492250, c]
       - [0x496990, c]
       - [0x49AF10, data, 48BE30] #80114A80
       - [0x49B0D0, .rodata, 48BE30] #80114C40
-      - [0x49B0E0, .rodata, 48C120] #80114C50
+      - [0x49B140, .rodata, 48D950] #80114CB0
       - [0x49B550, .rodata, 492250] #801150B0
       - [0x49B960, .rodata, 496990] #801154C0
       - {0x49BD40, type: bss, vram: 0x801158B0, name: mstory1_bss}
@@ -2217,9 +2228,15 @@ segments:
     exclusive_ram_id: minigame # ovl_6C
     bss_size: 0x450
     subsegments:
-      - [0x49BD40, c] # TODO: split at 49DF30, 4A7540, 4AC200 and 4B0E80? Having issues with rodata.
+      - [0x49BD40, c] # TODO: split at 4B0E80? Its .text padding needs 16-byte alignment, but the segment rodata at 0x4B2208 is only 8-aligned.
+      - [0x49DF30, c]
+      - [0x4A7540, c]
+      - [0x4AC200, c]
       - [0x4B1CC0, data, 49BD40] #8011B920
       - [0x4B2180, .rodata, 49BD40] #8011BDE0
+      - [0x4B2208, .rodata, 49DF30] #8011BE68
+      - [0x4B25E0, .rodata, 4A7540] #8011C240
+      - [0x4B2790, .rodata, 4AC200] #8011C3F0
       - {0x4B29E0, type: bss, vram: 0x8011C640, name: mstory2_bss}
 
   - type: code
@@ -2231,8 +2248,10 @@ segments:
     bss_size: 0x240
     subsegments:
       - [0x4B29E0, c]
+      - [0x4B4DC0, c]
       - [0x4B9A30, c]
       - [0x4C22A0, data, 4B29E0] #80115260
+      - [0x4C2530, .rodata, 4B4DC0] #801154F0
       - [0x4C28C0, .rodata, 4B9A30] #80115880
       - {0x4C2BD0, type: bss, vram: 0x80115B90, name: mstory3_bss}
 
@@ -2245,8 +2264,12 @@ segments:
     bss_size: 0x2A0
     subsegments:
       - [0x4C2BD0, c]
+      - [0x4C47E0, c]
+      - [0x4C8050, c]
       - [0x4CECF0, data, 4C2BD0] #80111AC0
       - [0x4CEE40, .rodata, 4C2BD0] #80111C10
+      - [0x4CEEA0, .rodata, 4C47E0] #80111C70
+      - [0x4CF140, .rodata, 4C8050] #80111F10
       - {0x4CF350, type: bss, vram: 0x80112120, name: mstory4_bss}
 
   - type: code
@@ -2258,8 +2281,10 @@ segments:
     bss_size: 0x520
     subsegments:
       - [0x4CF350, c]
+      - [0x4D8E80, c]
       - [0x4DE0E0, data, 4CF350] #80114730
       - [0x4DE250, .rodata, 4CF350] #801148A0
+      - [0x4DE6D0, .rodata, 4D8E80] #80114D20
       - {0x4DEB60, type: bss, vram: 0x801151B0, name: mstory5_bss}
 
   - type: code
@@ -2271,10 +2296,18 @@ segments:
     bss_size: 0x1F0
     subsegments:
       - [0x4DEB60, c]
+      - [0x4E0630, c]
+      - [0x4E1510, c]
       - [0x4E2C50, c]
+      - [0x4E3390, c]
+      - [0x4E4B50, c]
       - [0x4E65C0, data, 4DEB60] #8010D400
       - [0x4E6780, .rodata, 4DEB60] #8010D5C0
+      - [0x4E6930, .rodata, 4E0630] #8010D770
+      - [0x4E6B50, .rodata, 4E1510] #8010D990
       - [0x4E6B70, .rodata, 4E2C50] #8010D9B0
+      - [0x4E6B88, .rodata, 4E3390] #8010D9C8
+      - [0x4E6CB8, .rodata, 4E4B50] #8010DAF8
       - {0x4E6DC0, type: bss, vram: 0x8010DC00, name: inst_bss}
 
   - type: code
@@ -2286,11 +2319,14 @@ segments:
     bss_size: 0x2F0
     subsegments:
       - [0x4E6DC0, c]
+      - [0x4E8F60, c]
       - [0x4E9120, c]
+      - [0x4EB420, c]
       - [0x4EBD50, c]
       - [0x4EBF10, data, 4E6DC0] #8010AAF0
       - [0x4EC0E0, .rodata, 4E6DC0] #8010ACC0
       - [0x4EC160, .rodata, 4E9120] #8010AD40
+      - [0x4EC1A0, .rodata, 4EB420] #8010AD80
       - {0x4EC1B0, type: bss, vram: 0x8010AD90, name: mgresultboard_bss}
 
   - type: code
@@ -2302,6 +2338,8 @@ segments:
     bss_size: 0x8A0
     subsegments:
       - [0x4EC1B0, c]
+      - [0x4ECDE0, c]
+      - [0x4EDCB0, c]
       - [0x4F00D0, data, 4EC1B0] #801098C0
       - [0x4F0170, .rodata, 4EC1B0] #80109960
       - {0x4F01F0, type: bss, vram: 0x801099E0, name: mgresultdealer_bss}
@@ -2315,8 +2353,10 @@ segments:
     bss_size: 0x420
     subsegments:
       - [0x4F01F0, c]
+      - [0x4F1180, c]
       - [0x4F36C0, data, 4F01F0] #80108E70
       - [0x4F36F0, .rodata, 4F01F0] #80108EA0
+      - [0x4F3710, .rodata, 4F1180]
       - {0x4F3780, type: bss, vram: 0x80108F30, name: mgresultduel_bss}
 
   - type: code
@@ -2328,8 +2368,11 @@ segments:
     bss_size: 0x570
     subsegments:
       - [0x4F3780, c]
+      - [0x4F4980, c]
+      - [0x4F5AF0, c]
       - [0x4F66B0, data, 4F3780] #801088D0
       - [0x4F66D0, .rodata, 4F3780] #801088F0
+      - [0x4F67A0, .rodata, 4F5AF0]
       - {0x4F6810, type: bss, vram: 0x80108A30, name: mgresultbattle_bss}
 
   - type: code
@@ -2366,8 +2409,10 @@ segments:
     bss_size: 0x16E0
     subsegments:
       - [0x4F7E90, c]
+      - [0x4F7EC0, c]
+      - [0x4F8140, c]
       - [0x501760, data, 4F7E90] #8010F270
-      - [0x5018D0, .rodata, 4F7E90] #8010F3E0
+      - [0x5018D0, .rodata, 4F8140] #8010F3E0
       - {0x501C00, type: bss, vram: 0x8010F710, name: modesel_bss}
 
   - type: code
@@ -2377,12 +2422,19 @@ segments:
     name: msetup
     exclusive_ram_id: minigame # ovl_78
     bss_size: 0x1D0
+    subalign: 16 # 506F20.c/508D50.c .rodata boundary is 16-aligned
     subsegments:
       - [0x501C00, c]
       - [0x506F20, c]
+      - [0x508D50, c]
+      - [0x5092C0, c]
+      - [0x513B70, c]
       - [0x515670, data, 501C00] #80119410
       - [0x5167E0, .rodata, 501C00] #8011A580
       - [0x516830, .rodata, 506F20] #8011A5D0
+      - [0x5168E0, .rodata, 508D50] #8011A680
+      - [0x5168F0, .rodata, 5092C0] #8011A690
+      - [0x516A90, .rodata, 513B70] #8011A830
       - {0x516AE0, type: bss, vram: 0x8011A880, name: msetup_bss}
 
   - type: code
@@ -2394,8 +2446,10 @@ segments:
     bss_size: 0x1850
     subsegments:
       - [0x516AE0, c]
+      - [0x516B10, c]
+      - [0x516D30, c]
       - [0x5238E0, data, 516AE0] #801127A0
-      - [0x523B30, .rodata, 516AE0] #801129F0
+      - [0x523B30, .rodata, 516D30] #801129F0
       - {0x523FD0, type: bss, vram: 0x80112E90, name: filesel_bss}
 
   - type: code
@@ -2407,8 +2461,11 @@ segments:
     bss_size: 0x28C0
     subsegments:
       - [0x523FD0, c]
+      - [0x524000, c]
+      - [0x524820, c]
       - [0x533180, data, 523FD0] #80114B50
-      - [0x5332A0, .rodata, 523FD0] #80114C70
+      - [0x5332A0, .rodata, 524000] #80114C70
+      - [0x5332A8, .rodata, 524820] #80114C78
       - {0x5334D0, type: bss, vram: 0x80114EA0, name: opening_bss}
 
   - type: code
@@ -2420,8 +2477,11 @@ segments:
     bss_size: 0x1510
     subsegments:
       - [0x5334D0, c]
+      - [0x533500, c]
+      - [0x53DCA0, c]
       - [0x540FE0, data, 5334D0] #801134B0
-      - [0x541550, .rodata, 5334D0] #80113A20
+      - [0x541550, .rodata, 533500] #80113A20
+      - [0x542130, .rodata, 53DCA0] #80114600
       - {0x542220, type: bss, vram: 0x801146F0, name: option_bss}
 
   - type: code
@@ -2433,8 +2493,12 @@ segments:
     bss_size: 0xE0
     subsegments:
       - [0x542220, c]
+      - [0x5436A0, c]
+      - [0x543FC0, c]
       - [0x54CDB0, data, 542220] #80110530
       - [0x54DA70, .rodata, 542220] #801111F0
+      - [0x54DA88, .rodata, 5436A0] #80111208
+      - [0x54DAA0, .rodata, 543FC0] #80111220
       - {0x54DD10, type: bss, vram: 0x80111490, name: staff_bss}
 
   - type: code
@@ -2446,6 +2510,7 @@ segments:
     bss_size: 0x60
     subsegments:
       - [0x54DD10, c]
+      - [0x54F360, c]
       - [0x552C80, data, 54DD10] #8010A910
       - [0x552F30, .rodata, 54DD10] #8010ABC0
       - {0x552F50, type: bss, vram: 0x8010ABE0, name: storyresult_bss}
@@ -2468,11 +2533,14 @@ segments:
     vram: 0x801059A0
     dir: overlays/selmenu
     name: selmenu
+    align: 8 # data ends 8-aligned right before .rodata
     exclusive_ram_id: minigame # ovl_7F
     bss_size: 0x220
     subsegments:
       - [0x552F50, c]
       - [0x556240, data, 552F50] #80108C90
+      - [0x5575C8, .rodata, 552F50] #8010A018
+      - [0x557618, rodata] # 8-byte pad after 552F50.c .rodata
       - {0x557620, type: bss, vram: 0x8010A070, name: selmenu_bss}
 
   - [0x557620, bin, unk_557620]

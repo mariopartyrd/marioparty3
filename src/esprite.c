@@ -67,7 +67,38 @@ void func_8000BA00_main() {
     D_800CD1DC_main = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/esprite", func_8000BA30_main);
+void func_8000BA30_main(void) {
+    D_800CD1DC_main_Struct *sprite;
+    s16 gid;
+    s32 i;
+
+    if (D_800CD1DC_main == NULL) {
+        return;
+    }
+    for (i = 0; i < D_800C951C_main; i++) {
+        if (D_800CD1DC_main[i].unk00 & 1) {
+            sprite = &D_800CD1DC_main[i];
+            gid = sprite->unk04;
+            func_80054904_main(gid, 0, sprite->unkA, sprite->unkC);
+            if (sprite->unk00 & 2) {
+                func_80055458_main(gid, 0, sprite->unk1E);
+                sprite->unk1E += sprite->unk20;
+                if (sprite->unk20 > 0) {
+                    if (sprite->unk1E > sprite->unk1C) {
+                        sprite->unk1E = sprite->unk1C;
+                    }
+                } else {
+                    if (sprite->unk1E < sprite->unk1C) {
+                        sprite->unk1E = sprite->unk1C;
+                    }
+                }
+                if (sprite->unk1E == sprite->unk1C) {
+                    sprite->unk00 &= ~2;
+                }
+            }
+        }
+    }
+}
 
 // espDispOn?
 void func_8000BB54_main(u16 arg0) {
@@ -202,7 +233,7 @@ void func_8000BF8C_main(u16 spriteId, s16 arg1) {
     }
 }
 
-s16 InitEspriteSlot(s16 arg0, u16 arg1, u16 arg2) {
+s16 InitEspriteSlot(s16 arg0, s16 arg1, u16 arg2) {
     D_800CD1DC_main_Struct *temp_s0;
     s16 temp_s3;
     s16 temp_v0;

@@ -2,8 +2,10 @@
 #include "gcc/memory.h"
 #include "game/gamework_data.h"
 #include "game/util.h"
+#include "game/hmfman.h"
 #include "mallocblock.h"
 #include "include_asm.h"
+#include "macros.h"
 
 // EXTERN
 
@@ -33,15 +35,99 @@ extern f32 D_800EB774_minigame;
 extern f32 D_800EB778_minigame;
 extern f32 D_800EB77C_minigame;
 extern s16 D_800EB784_minigame[][14];
+extern u8 D_800EB734_minigame;
+extern s32 D_800EB730_minigame;
+extern s32 D_800EBE24_minigame;
 
 void func_800E1160_minigame(omObjData *, s32, s32, s32, s32, f32);
+typedef struct MinigameE1370Work {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ char unk08[0xC];
+    /* 0x14 */ f32 value;
+} MinigameE1370Work;
+
+typedef struct MinigameE12B0Work {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 value;
+} MinigameE12B0Work;
+f32 func_800202A8_main(f32);
+
+typedef struct MinigameE13CCWork {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ u16 flags;
+    /* 0x08 */ char unk08[0xC];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ char unk18[0x80];
+    /* 0x98 */ s32 unk98;
+    /* 0x9C */ char unk9C[4];
+    /* 0xA0 */ s32 unkA0;
+    /* 0xA4 */ Vec unkA4;
+} MinigameE13CCWork;
+
+typedef struct MinigameE2E98Work {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ u16 flags;
+} MinigameE2E98Work;
+
+typedef struct MinigameE1B3CWork {
+    /* 0x00 */ char unk00[0xC5];
+    /* 0xC5 */ s8 seNo;
+} MinigameE1B3CWork;
+extern u16 D_800EC280_minigame;
+extern omObjData *D_800EC598_minigame[];
+
+void func_800202FC_main(Vec *);
+f32 HuVecDot3F(Vec *, Vec *);
+
+typedef struct MinigameE23E0Work {
+    /* 0x00 */ char unk00[0x74];
+    /* 0x74 */ s32 unk74[6];
+} MinigameE23E0Work;
+
+void func_8001F450_main(s16, s16, f32);
+
+void func_800E341C_minigame(void *, f32, f32);
+
+typedef struct MinigameArea {
+    /* 0x00 */ char unk00[0x42];
+    /* 0x42 */ s16 minX;
+    /* 0x44 */ char unk44[2];
+    /* 0x46 */ s16 minZ;
+    /* 0x48 */ s16 maxX;
+    /* 0x4A */ char unk4A[2];
+    /* 0x4C */ s16 maxZ;
+} MinigameArea;
+
+typedef struct MinigameSeWork {
+    /* 0x00 */ char unk00[0x59];
+    /* 0x59 */ s8 unk59;
+    /* 0x5A */ char unk5A[0x6A];
+    /* 0xC4 */ s8 unkC4;
+    /* 0xC5 */ s8 unkC5;
+} MinigameSeWork;
+extern s16 D_800EBE10_minigame[];
+
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1160_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E123C_minigame);
+void func_800E123C_minigame(omObjData *obj, u16 index, s32 dataNum, s32 attr, f32 speed) {
+    s16 model = func_8000B108_main(dataNum, attr);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E12B0_minigame);
+    obj->model[index] = model;
+    func_8001F450_main(obj->model[0], model, speed);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E12E0_minigame);
+void func_800E12B0_minigame(omObjData *obj, f32 value) {
+    MinigameE12B0Work *work = obj->data;
+
+    work->value = func_800202A8_main(value);
+}
+
+void func_800E12E0_minigame(omObjData *arg0, s32 arg1) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    temp_data->unk40 = arg1;
+}
 
 void func_800E12EC_minigame(omObjData *arg0, f32 arg1) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
@@ -55,11 +141,23 @@ void func_800E12F8_minigame(omObjData *arg0, f32 arg1) {
     temp_data->unk44 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1304_minigame);
+void func_800E1304_minigame(omObjData *arg0, s32 arg1) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1310_minigame);
+    temp_data->unk08 = arg1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E131C_minigame);
+void func_800E1310_minigame(omObjData *arg0, s32 arg1) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    temp_data->unk0C = arg1;
+}
+
+void func_800E131C_minigame(omObjData *arg0, s32 arg1) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    temp_data->unk10 = arg1;
+}
 
 void func_800E1328_minigame(omObjData *arg0, f32 arg1) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
@@ -97,29 +195,96 @@ void func_800E1364_minigame(omObjData *arg0, f32 arg1) {
     temp_data->unk70 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1370_minigame);
+void func_800E1370_minigame(omObjData *obj, u8 flags, f32 value) {
+    MinigameE1370Work *work = obj->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E139C_minigame);
+    work->flags |= flags;
+    if (flags & 2) {
+        work->value = value;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E13CC_minigame);
+void func_800E139C_minigame(omObjData *obj, s32 a, s32 b, f32 x, f32 y, f32 z) {
+    MinigameE13CCWork *work = obj->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1404_minigame);
+    work->flags |= 8;
+    work->unk14 = a;
+    work->unkA0 = b;
+    work->unkA4.x = x;
+    work->unkA4.y = y;
+    work->unkA4.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1420_minigame);
+void func_800E13CC_minigame(omObjData *obj, s32 a, s32 b, s32 c, f32 x, f32 y, f32 z) {
+    MinigameE13CCWork *work = obj->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1440_minigame);
+    work->flags |= 0x10;
+    work->unk14 = a;
+    work->unk98 = b;
+    work->unkA0 = c;
+    work->unkA4.x = x;
+    work->unkA4.y = y;
+    work->unkA4.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1454_minigame);
+void func_800E1404_minigame(omObjData *arg0, s32 arg1, f32 arg2) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1468_minigame);
+    temp_data->unk06 |= 0x20;
+    temp_data->unk14 = arg1;
+    temp_data->unk9C = arg2;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E147C_minigame);
+void func_800E1420_minigame(omObjData *arg0, s32 arg1, f32 arg2, f32 arg3) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1490_minigame);
+    temp_data->unk06 |= 0x40;
+    temp_data->unk14 = arg1;
+    temp_data->unk98 = arg2;
+    temp_data->unk9C = arg3;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E149C_minigame);
+void func_800E1440_minigame(omObjData *arg0) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E14B0_minigame);
+    temp_data->unk06 |= 0x80;
+}
+
+void func_800E1454_minigame(omObjData *arg0) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    temp_data->unk06 |= 0x100;
+}
+
+void func_800E1468_minigame(omObjData *arg0) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    temp_data->unk06 |= 0x200;
+}
+
+void func_800E147C_minigame(omObjData *arg0) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    temp_data->unk06 |= 0x400;
+}
+
+void func_800E1490_minigame(u8 arg0) {
+    D_800EB734_minigame = arg0;
+}
+
+void func_800E149C_minigame(omObjData *arg0, u8 arg1, s8 arg2) {
+    func_800E1BA8_minigame_ObjData *temp_data = arg0->data;
+
+    temp_data->unk00[arg1] = arg2;
+}
+
+void func_800E14B0_minigame(omObjData *obj, u8 index, u8 loop) {
+    if (loop == 0) {
+        func_8001C258_main(obj->model[index], 4, 4);
+    } else {
+        func_8001C258_main(obj->model[index], 4, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1510_minigame);
 
@@ -129,25 +294,51 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1610_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1718_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E17D4_minigame);
+void func_800E17D4_minigame(omObjData *arg0, f32 x, f32 y, f32 z) {
+    arg0->trans.x = x;
+    arg0->trans.y = y;
+    arg0->trans.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E17E4_minigame);
+void func_800E17E4_minigame(omObjData *arg0, f32 x, f32 y, f32 z) {
+    arg0->rot.x = x;
+    arg0->rot.y = y;
+    arg0->rot.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E17F4_minigame);
+void func_800E17F4_minigame(omObjData *arg0, f32 x, f32 y, f32 z) {
+    arg0->scale.x = x;
+    arg0->scale.y = y;
+    arg0->scale.z = z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1804_minigame);
+void func_800E1804_minigame(void) {
+    D_800EB730_minigame = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1810_minigame);
+void func_800E1810_minigame(void) {
+    D_800EB730_minigame = 2;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1820_minigame);
+void func_800E1820_minigame(void) {
+    D_800EB730_minigame = 3;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1830_minigame);
+void func_800E1830_minigame(void) {
+    D_800EB730_minigame = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1840_minigame);
+void func_800E1840_minigame(void) {
+    D_800EBE24_minigame = D_800EB730_minigame;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1854_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E18B4_minigame);
+void func_800E18B4_minigame(void) {
+    u8 sp10;
+
+    memset(&sp10, 0, sizeof(sp10));
+}
 
 void func_800E18D8_minigame(void) {
     D_800EB73C_minigame = 15.0f;
@@ -169,17 +360,53 @@ void func_800E18D8_minigame(void) {
     D_800EB73A_minigame = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E19E4_minigame);
+void func_800E19E4_minigame(u8 arg0) {
+    D_800EB73A_minigame = arg0;
+}
 
 void func_800E19F0_minigame(s8 arg0) {
     D_800EB739_minigame = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E19FC_minigame);
+void func_800E19FC_minigame(MinigameSeWork *work, s32 se) {
+    s8 player = work->unk59;
+    s16 id = D_800EB784_minigame[player][se];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1A9C_minigame);
+    if (id >= 0) {
+        if (work->unkC4 != se) {
+            work->unkC5 = func_8004AC98_main(id, player);
+            work->unkC4 = se;
+            D_800EBE10_minigame[work->unk59] = id;
+        }
+    } else {
+        work->unkC4 = -1;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1B3C_minigame);
+void func_800E1A9C_minigame(MinigameSeWork *work, s32 se) {
+    s8 player = work->unk59;
+    s16 id = D_800EB784_minigame[player][se];
+
+    if (id >= 0) {
+        if (work->unkC4 != se) {
+            work->unkC5 = func_8004AC98_main(id, player);
+            work->unkC4 = se;
+            D_800EBE10_minigame[work->unk59] = id;
+        }
+    } else {
+        work->unkC4 = -1;
+    }
+}
+
+void func_800E1B3C_minigame(void) {
+    s32 i;
+
+    for (i = 0; i < D_800EC280_minigame; i++) {
+        MinigameE1B3CWork *work = D_800EC598_minigame[i]->data;
+
+        HuAudFXStop(work->seNo);
+    }
+}
 
 void func_800E1BA8_minigame(omObjData *arg0, u32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5) {
     func_800E1BA8_minigame_ObjData *temp_s0;
@@ -271,7 +498,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2250_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2308_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E23E0_minigame);
+void func_800E23E0_minigame(omObjData *obj) {
+    MinigameE23E0Work *work = obj->data;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        work->unk74[i] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E240C_minigame);
 
@@ -279,21 +513,71 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2780_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E28BC_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2B58_minigame);
+void func_800E2B58_minigame(f32 mtx[4][4], Vec *vec) {
+    f32 x = vec->x;
+    f32 y = vec->y;
+    f32 z = vec->z;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2BD4_minigame);
+    vec->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0];
+    vec->y = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1];
+    vec->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2];
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2C68_minigame);
+void func_800E2BD4_minigame(f32 mtx[4][4], Vec *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+
+    v->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0] + mtx[3][0];
+    v->y = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1] + mtx[3][1];
+    v->z = x * mtx[0][2] + y * mtx[1][2] + z * mtx[2][2] + mtx[3][2];
+}
+
+void func_800E2C68_minigame(f32 mtx[4][4], Vec *vec) {
+    f32 x = vec->x;
+    f32 y = vec->y;
+    f32 z = vec->z;
+
+    vec->y = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1] + mtx[3][1];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2CA4_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2DA4_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2E98_minigame);
+void func_800E2E98_minigame(omObjData *obj) {
+    MinigameE2E98Work *work = obj->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2ED4_minigame);
+    HmfModelData[obj->model[0]].unk06 = 0xFF;
+    work->flags &= ~0x100;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2F40_minigame);
+f32 func_800E2ED4_minigame(f32 ax, f32 az, f32 bx, f32 bz) {
+    Vec a;
+    Vec b;
+
+    a.x = ax;
+    a.y = 0.0f;
+    a.z = az;
+    func_800202FC_main(&a);
+    b.x = bx;
+    b.y = 0.0f;
+    b.z = bz;
+    func_800202FC_main(&b);
+    return HuVecDot3F(&b, &a);
+}
+
+s32 func_800E2F40_minigame(MinigameArea *area, Vec *pos) {
+    f32 minX = area->minX;
+    f32 minZ = area->minZ;
+    f32 maxX = area->maxX;
+    f32 maxZ = area->maxZ;
+
+    if (minX <= pos->x && minZ <= pos->z && pos->x <= maxX && pos->z <= maxZ) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2FD8_minigame);
 
@@ -303,9 +587,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E317C_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E341C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E34D8_minigame);
+void func_800E34D8_minigame(omObjData *a, omObjData *b) {
+    void *bData = b->data;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E3568_minigame);
+    func_800E341C_minigame(a->data, a->trans.x - b->trans.x, a->trans.z - b->trans.z);
+    func_800E341C_minigame(bData, b->trans.x - a->trans.x, b->trans.z - a->trans.z);
+}
+
+void func_800E3568_minigame(func_800E1BA8_minigame_ObjData *arg0, s32 arg1, s32 arg2) {
+    if (arg1 < ARRAY_COUNT(arg0->unk104)) {
+        arg0->unk104[arg1] = arg2;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E3584_minigame);
 

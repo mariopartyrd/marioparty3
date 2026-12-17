@@ -1,3 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/2.0L/audio/cspgetchlvol", alCSPGetChlVol);
+u8 alCSPGetChlVol(ALCSPlayer *seqp, u8 chan) {
+    return seqp->chanState[chan & 0xFF].vol;
+}
