@@ -519,7 +519,26 @@ void func_80107760_ice_rink_risk(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_8010796C_ice_rink_risk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107CB4_ice_rink_risk);
+typedef struct IceRinkPuckWork {
+    /* 0x00 */ char unk00[0x48];
+    /* 0x48 */ f32 unk48;
+} IceRinkPuckWork;
+void func_80107F58_ice_rink_risk(omObjData *, f32, f32, f32);
+void func_80108134_ice_rink_risk(omObjData *, f32 *);
+f32 func_80107D14_ice_rink_risk(omObjData *, Vec *);
+
+void func_80107CB4_ice_rink_risk(omObjData *obj, f32 x, f32 y, f32 z) {
+    IceRinkPuckWork *work = obj->data;
+    f32 v[4];
+
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+    v[3] = work->unk48;
+    func_80107F58_ice_rink_risk(obj, x, y, z);
+    func_80108134_ice_rink_risk(obj, v);
+    func_80107D14_ice_rink_risk(obj, (Vec *)v);
+}
 
 typedef struct IceRinkD14Work {
     /* 0x00 */ char unk00[0x34];
