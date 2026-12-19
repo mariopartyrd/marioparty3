@@ -960,7 +960,28 @@ void func_80109AF0_bounce_n_trounce(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109F68_bounce_n_trounce);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_8010A664_bounce_n_trounce);
+void func_8010A664_bounce_n_trounce(omObjData *obj) {
+    s32 i;
+    f32 maxY;
+
+    if (obj->work[0] != 0) {
+        maxY = 0.0f;
+        for (i = 0; i < 4; i++) {
+            if (maxY < D_8010AEDC_bounce_n_trounce[i]->trans.y) {
+                maxY = D_8010AEDC_bounce_n_trounce[i]->trans.y;
+            }
+        }
+        if (maxY > 300.0f) {
+            maxY -= 300.0f;
+            CZoom = maxY * 700.0f / 700.0f + 2100.0f;
+            if (CZoom > 2800.0f) {
+                CZoom = 2800.0f;
+            }
+        } else {
+            CZoom = 2100.0f;
+        }
+    }
+}
 
 typedef struct BntParticle {
     /* 0x00 */ char unk00[4];
