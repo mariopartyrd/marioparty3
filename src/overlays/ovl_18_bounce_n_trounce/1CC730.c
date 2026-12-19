@@ -72,7 +72,72 @@ u8 func_800E6E8C_minigame(void);
 void func_80109018_bounce_n_trounce(omObjData *, s8 *, s8 *, u16 *);
 void func_80107EDC_bounce_n_trounce(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_801059A0_bounce_n_trounce);
+void HmfLightStatSet(s32, s32, s32);
+void func_8000B638_main(s32);
+void func_80045C2C_main(void);
+void func_80047C0C_main(s32, s32);
+omObjData **func_80047DBC_main(s16);
+void func_800E5EA0_minigame(void *);
+void func_80105C84_bounce_n_trounce(omObjData *obj);
+void func_80105E4C_bounce_n_trounce(omObjData *obj);
+void func_801069F0_bounce_n_trounce(omObjData *obj);
+void func_8010A664_bounce_n_trounce(omObjData *obj);
+extern omObjData *D_8010AED0_bounce_n_trounce;
+extern omObjData *D_8010AED4_bounce_n_trounce;
+extern omObjData **D_8010AEDC_bounce_n_trounce;
+extern s16 D_8010AEE4_bounce_n_trounce[4];
+extern u8 D_8010ABB0_bounce_n_trounce[];
+
+void func_801059A0_bounce_n_trounce(void) {
+    omObjData *obj;
+    s32 i;
+    s32 n;
+    s16 idx;
+    s16 *slot;
+
+    omInitObjMan(40, 0);
+    func_8004A208_main();
+    func_80045C2C_main();
+    func_8000B5F0_main(1);
+    func_8000B638_main(1);
+    Center.x = 0.0f;
+    Center.y = 30.0f;
+    Center.z = 0.0f;
+    CRot.x = -30.0f;
+    CRot.y = 45.0f;
+    CRot.z = 0.0f;
+    CZoom = 2100.0f;
+    ScissorSet(0, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    HmfLightMaxSet(3);
+    HmfLightColorSet(1, 0x40, 0x40, 0x60);
+    HmfLightDirSet(1, 3.0f, 89.0f, 80.0f);
+    HmfLightStatSet(1, 1, 1);
+    HmfLightColorSet(3, 0, 0, 0);
+    HmfLightDirSet(3, -115.0f, 6.0f, -33.0f);
+    HmfLightStatSet(2, 1, 1);
+    omAddObj(0, 0, 0, -1, func_80105C84_bounce_n_trounce);
+    D_8010AED0_bounce_n_trounce = omAddObj(10, 0, 0, -1, func_80105E4C_bounce_n_trounce);
+    D_8010AED4_bounce_n_trounce = obj = omAddObj(50, 0, 0, -1, func_8010A664_bounce_n_trounce);
+    obj->work[0] = 0;
+    func_80047C0C_main(0, 4);
+    D_8010AEDC_bounce_n_trounce = func_80047DBC_main(0);
+    for (i = 0; i < 4; i++) {
+        omAddObj(30, 7, 6, 0, func_801069F0_bounce_n_trounce)->work[0] = i;
+    }
+    for (i = 0; i < 4; i++) {
+        D_8010AEE4_bounce_n_trounce[i] = -1;
+    }
+    for (n = 0; n < 4;) {
+        idx = rand8() & 3;
+        slot = &D_8010AEE4_bounce_n_trounce[idx];
+        if (*slot == -1) {
+            *slot = n;
+            n++;
+        }
+    }
+    func_800E5EA0_minigame(D_8010ABB0_bounce_n_trounce);
+}
 
 void func_80105C84_bounce_n_trounce(omObjData *obj) {
     D_8010AEBC_bounce_n_trounce = 4;
