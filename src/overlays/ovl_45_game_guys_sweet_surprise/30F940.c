@@ -15,7 +15,7 @@ void func_801072B4_game_guys_sweet_surprise(omObjData *);
 void func_800557A0_main(void);
 void func_8010C244_game_guys_sweet_surprise(void);
 
-s16 func_8010AD94_game_guys_sweet_surprise(s32, s32, s32, s32, s32);
+s16 func_8010AD94_game_guys_sweet_surprise(s32, s32, u16, s16, s16);
 extern s16 D_8010CF82_game_guys_sweet_surprise;
 
 extern s16 D_8010CFFC_game_guys_sweet_surprise;
@@ -571,7 +571,16 @@ void func_8010AD04_game_guys_sweet_surprise(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010AD94_game_guys_sweet_surprise);
+void func_8000BC48_main(u16, u16);
+
+s16 func_8010AD94_game_guys_sweet_surprise(s32 file, s32 attr, u16 prio, s16 x, s16 y) {
+    s16 id = InitEspriteSlot(func_8000B838_main(file), 0, 0);
+
+    func_8000BC48_main(id, attr | 8);
+    func_8000BCC8_main(id, prio);
+    func_8000BBD4_main(id, x, y);
+    return id;
+}
 
 s16 func_8010AE44_game_guys_sweet_surprise(s16 arg0, s16 arg1, s16 arg2) {
     s16 temp_v0;
