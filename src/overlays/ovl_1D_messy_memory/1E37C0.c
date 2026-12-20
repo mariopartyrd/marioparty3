@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_8010B32C_messy_memory(omObjData *);
+void func_8010B32C_messy_memory(omObjData *obj);
 
 void func_8010C03C_messy_memory(omObjData *);
 
@@ -11,7 +11,7 @@ extern s16 D_800EC1B8_minigame;
 extern s16 D_800EC280_minigame;
 extern s16 D_801115F4_messy_memory;
 
-void func_8010FA38_messy_memory(omObjData *);
+void func_8010FA38_messy_memory(omObjData *obj);
 
 extern u8 D_80111678_messy_memory[4][10];
 
@@ -81,7 +81,7 @@ typedef struct MessyFadeSlot84 {
 } MessyFadeSlot84; // sizeof 0x84
 
 extern MessyFadeSlot84 D_80113A94_messy_memory[];
-void func_8010F04C_messy_memory();
+void func_8010F04C_messy_memory(omObjData *obj);
 
 void func_80105B88_messy_memory(void);
 
@@ -154,7 +154,7 @@ extern u8 D_80115D90_messy_memory[];
 extern u8 D_80115D9A_messy_memory;
 void func_8000BC88_main(u16, s32);
 void func_8000BE5C_main(u16, f32, f32);
-void func_801063FC_messy_memory(omObjData *);
+void func_801063FC_messy_memory(omObjData *obj);
 
 void func_801059A0_messy_memory(void) {
     func_80110EC4_messy_memory();
@@ -571,7 +571,7 @@ void func_80106C60_messy_memory(omObjData *obj) {
         cur->unk28 = 2.0f;            \
     }
 
-void func_80107C88_messy_memory(omObjData *obj) {
+void func_80107C88_messy_memory(omObjData *obj, s32 player) {
     MessyMemoryObjSlot *cur;
     MessyMemoryObjSlot *cell;
     MessyMemoryObjSlot *cell2;
@@ -1121,7 +1121,25 @@ void func_80107C88_messy_memory(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010ACE4_messy_memory);
+typedef struct MessyMemoryObjWork {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 player;
+} MessyMemoryObjWork;
+
+void func_8010ACE4_messy_memory(omObjData *obj) {
+    MessyMemoryObjWork *work = OM_GET_WORK_PTR(obj, MessyMemoryObjWork);
+    s32 player = work->player;
+    s32 difficulty;
+
+    if (D_80115D8C_messy_memory == 9) {
+        difficulty = GwPlayer[player].cpu_difficulty;
+        if (difficulty < 4) {
+            if (difficulty >= 0) {
+                func_80107C88_messy_memory(obj, player);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010AD40_messy_memory);
 
