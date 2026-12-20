@@ -2810,7 +2810,53 @@ void func_8010DD5C_duel10(Duel10SprWork *work) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010DDA4_duel10);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E0EC_duel10);
+extern u8 D_800CC0BA_main;
+extern u8 D_801149D3_duel10;
+s16 MBDGetCurrentPlayerIndex(void);
+s16 func_8010DDA4_duel10(s32);
+void func_800DC3AC_name_81(s32);
+void func_800DC410_name_81(s32);
+
+void func_8010E0EC_duel10(void) {
+    Vec2f pos;
+    s32 player;
+    s32 i;
+
+    while (1) {
+        HuPrcVSleep();
+        if (WipeStatGet() != 0 || D_800CC0BA_main == 3) {
+            continue;
+        }
+        player = MBDGetCurrentPlayerIndex();
+        for (i = 0; i < 4; i++) {
+            if (!(D_800C9520_main[i] & 0x1000) || D_80114A30_duel10 == 0) {
+                continue;
+            }
+            func_800DC3AC_name_81(player);
+            MBDCameraPos2DGet(&pos);
+            MBDCameraPos2DSet(&pos);
+            D_800CB99C_main = 1;
+            func_80049FB8_main();
+            HmfPauseF = 1;
+            if (func_8010DDA4_duel10(i) != 0) {
+                GwSystem.message_speed = D_801149D3_duel10;
+                HuAudSeqFadeOut(90);
+                WipeCreateOut(0, 16);
+                HuPrcSleep(17);
+                func_800FC4E4_name_81();
+                func_800FC108_name_81();
+                omOvlReturnEx(1);
+                omOvlKill();
+                HuPrcVSleep();
+            }
+            HmfPauseF = 0;
+            func_8004A0E0_main();
+            D_800CB99C_main = 0;
+            func_800DC410_name_81(player);
+            break;
+        }
+    }
+}
 
 void func_8010E258_duel10(void) {
 }
