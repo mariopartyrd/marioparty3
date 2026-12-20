@@ -60,32 +60,32 @@ typedef struct CoconutConkWork {
 extern CoconutConkWork D_80111A30_pump_pump_away[50];
 
 extern s32 D_80113530_pump_pump_away;
-void func_8010FEB4_pump_pump_away(omObjData *);
+void func_8010FEB4_pump_pump_away(omObjData *obj);
 
 extern s32 D_801116FC_pump_pump_away;
-void func_80110034_pump_pump_away(omObjData *);
+void func_80110034_pump_pump_away(omObjData *obj);
 
 void func_8010654C_pump_pump_away(omObjData *);
 
-void func_8010682C_pump_pump_away(omObjData *);
+void func_8010682C_pump_pump_away(omObjData *obj);
 
-void func_801069D0_pump_pump_away(omObjData *);
+void func_801069D0_pump_pump_away(omObjData *obj);
 
 void func_8010780C_pump_pump_away(omObjData *);
 
 void func_80108E74_pump_pump_away(omObjData *);
 
-void func_80109A50_pump_pump_away(omObjData *);
+void func_80109A50_pump_pump_away(omObjData *obj);
 
 void func_8010D1B8_pump_pump_away(omObjData *);
 
 void func_8010D620_pump_pump_away(omObjData *);
 
-void func_8010FC64_pump_pump_away(omObjData *);
+void func_8010FC64_pump_pump_away(omObjData *obj);
 
-void func_801103D8_pump_pump_away();
+void func_801103D8_pump_pump_away(omObjData *obj);
 
-void func_8010FD94_pump_pump_away();
+void func_8010FD94_pump_pump_away(omObjData *obj);
 
 typedef struct PumpPumpAwaySlot {
     /* 0x00 */ s32 unk_00;
@@ -168,7 +168,7 @@ typedef struct PumpPumpAwaySlot14 {
 extern PumpPumpAwaySlot14 D_80111920_pump_pump_away[4];
 extern s16 D_801116EC_pump_pump_away;
 
-void func_801102E4_pump_pump_away(omObjData *);
+void func_801102E4_pump_pump_away(omObjData *obj);
 
 typedef struct PumpPumpAwayGauge {
     /* 0x00 */ s32 unk_00;
@@ -188,7 +188,7 @@ void func_80108358_pump_pump_away(omObjData *);
 
 void func_80109280_pump_pump_away(omObjData *);
 
-void func_80109D74_pump_pump_away(omObjData *);
+void func_80109D74_pump_pump_away(omObjData *obj);
 
 void func_8010B370_pump_pump_away(omObjData *);
 
@@ -202,13 +202,13 @@ void func_8010F024_pump_pump_away(omObjData *);
 
 void func_8010F688_pump_pump_away(omObjData *);
 
-void func_80107338_pump_pump_away(omObjData *);
+void func_80107338_pump_pump_away(omObjData *obj);
 
 void func_801100F0_pump_pump_away(void);
 
-void func_80106724_pump_pump_away(omObjData *);
+void func_80106724_pump_pump_away(omObjData *obj);
 
-void func_801068C8_pump_pump_away(omObjData *);
+void func_801068C8_pump_pump_away(omObjData *obj);
 
 typedef struct PumpPumpAwayMeter {
     /* 0x00 */ s32 unk00;
@@ -221,14 +221,14 @@ typedef struct PumpPumpAwayMeter {
 extern PumpPumpAwayMeter D_80111758_pump_pump_away[2];
 
 void func_80110A78_pump_pump_away(void);
-void func_8010F900_pump_pump_away(omObjData *);
-void func_80110574_pump_pump_away(omObjData *);
+void func_8010F900_pump_pump_away(omObjData *obj);
+void func_80110574_pump_pump_away(omObjData *obj);
 
 extern s32 D_80111118_pump_pump_away;
-void func_8011038C_pump_pump_away(omObjData *);
+void func_8011038C_pump_pump_away(omObjData *obj);
 
-void func_8010A390_pump_pump_away(omObjData *);
-void func_8010AD24_pump_pump_away(omObjData *);
+void func_8010A390_pump_pump_away(omObjData *obj);
+void func_8010AD24_pump_pump_away(omObjData *obj);
 void func_8010ADA0_pump_pump_away(void);
 
 void func_8010FB70_pump_pump_away(omObjData *);
@@ -237,7 +237,7 @@ s32 func_8010FAA8_pump_pump_away(void);
 
 void func_80108FE0_pump_pump_away();
 
-void func_80109B80_pump_pump_away(omObjData *);
+void func_80109B80_pump_pump_away(omObjData *obj);
 
 typedef struct PumpFade {
     s32 state;
@@ -246,7 +246,7 @@ typedef struct PumpFade {
     s32 wait;
 } PumpFade;
 
-void func_80107964_pump_pump_away(omObjData *);
+void func_80107964_pump_pump_away(omObjData *obj);
 
 void func_8010D6F4_pump_pump_away(omObjData *);
 void func_8010D95C_pump_pump_away(omObjData *);
@@ -283,11 +283,15 @@ void func_8010A150_pump_pump_away(omObjData *);
 void func_8010AF70_pump_pump_away(omObjData *);
 
 void func_800335BC_main(char *, void *);
-extern u8 D_80113548_pump_pump_away[];
+typedef struct PumpSkyScroll {
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u16 unk2;
+} PumpSkyScroll;
+extern PumpSkyScroll D_80113548_pump_pump_away;
 extern f32 D_801116E0_pump_pump_away;
 extern f32 D_801116E4_pump_pump_away;
 extern s32 D_801135E4_pump_pump_away;
-void func_80106A6C_pump_pump_away(omObjData *);
+void func_80106A6C_pump_pump_away(omObjData *obj);
 
 void func_80034048_main(s16, s16);
 
@@ -298,7 +302,7 @@ void func_80110BB8_pump_pump_away(void);
 extern const s16 D_801116D8_pump_pump_away[];
 
 extern u16 D_80111114_pump_pump_away;
-void func_80105EE4_pump_pump_away(Vec *, Vec *, Vec *);
+void func_80105EE4_pump_pump_away(Vec *from, Vec *to, Vec *out);
 
 typedef struct MgCamDef {
     /* 0x00 */ f32 scissor[4];
@@ -608,7 +612,117 @@ void func_80106A38_pump_pump_away(void) {
     omAddObj(260, 1, 0, -1, func_801069D0_pump_pump_away);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80106A6C_pump_pump_away);
+typedef struct PumpSkyColor {
+    /* 0x00 */ s32 r;
+    /* 0x04 */ s32 g;
+    /* 0x08 */ s32 b;
+} PumpSkyColor;
+extern PumpSkyColor D_80110EB8_pump_pump_away[];
+extern f32 D_80111990_pump_pump_away;
+extern u8 D_800D2008_main;
+extern u8 D_800D6A90_main;
+void func_8001E888_main(s16, f32, f32, s32, s32, char *, s32);
+
+void func_80106A6C_pump_pump_away(omObjData *obj) {
+    Vtx *v;
+    u32 i;
+    PumpPumpAwaySlot34 *first;
+    PumpPumpAwaySlot34 *second;
+    f32 h;
+    f32 d;
+    f32 fr;
+    s32 lvl;
+    s32 pad[2];
+    HmfData *hmf;
+
+    hmf = HmfModelData[obj->model[0]].hmf;
+    v = hmf->unk44[D_800D2008_main];
+    switch (D_801116F4_pump_pump_away) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            i = 0;
+            if (hmf->unk18 != 0) {
+            loop0:
+                if (i == 1 || i == 2) {
+                    v->v.cn[0] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].r;
+                    v->v.cn[1] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].g;
+                    v->v.cn[2] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].b;
+                } else {
+                    v->v.cn[0] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].r;
+                    v->v.cn[1] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].g;
+                    v->v.cn[2] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].b;
+                }
+                i++;
+                v++;
+                if (i < hmf->unk18)
+                    goto loop0;
+            }
+            break;
+        case 4:
+            func_8001C258_main(obj->model[0], 4, 0);
+            func_8001C258_main(obj->model[1], 4, 4);
+            first = &D_80111978_pump_pump_away[0];
+            second = &D_80111978_pump_pump_away[1];
+            if (D_80111990_pump_pump_away > second->unk_18) {
+                h = D_80111990_pump_pump_away;
+            } else {
+                h = second->unk_18;
+            }
+            lvl = h * 0.01;
+            D_801135E4_pump_pump_away = lvl * 0.01;
+            if ((func_80049F98_main() & 0xFFFF) + D_800D6A90_main == 0) {
+                if (first->unk_18 - second->unk_18 > 0.0f) {
+                    D_801116E0_pump_pump_away = first->unk_18 * 1.25e-05;
+                    D_801116E4_pump_pump_away -= first->unk_20 * 0.08;
+                } else {
+                    D_801116E0_pump_pump_away = second->unk_18 * 1.25e-05;
+                    D_801116E4_pump_pump_away -= second->unk_20 * 0.08;
+                }
+            }
+            for (i = 0; i < hmf->unk18; i++, v++) {
+                if (i == 1 || i == 2) {
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].r - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].r;
+                    fr = (D_801135E4_pump_pump_away + 1) * 100 - lvl;
+                    d = d * (fr * 0.01);
+                    v->v.cn[0] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].r - d;
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].g - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].g;
+                    fr = (D_801135E4_pump_pump_away + 1) * 100 - lvl;
+                    d = d * (fr * 0.01);
+                    v->v.cn[1] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].g - d;
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].b - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away].b;
+                    fr = (D_801135E4_pump_pump_away + 1) * 100 - lvl;
+                    d = d * (fr * 0.01);
+                    v->v.cn[2] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].b - d;
+                } else {
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].r - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].r;
+                    fr = (D_801135E4_pump_pump_away + 2) * 100 - (h + 10000.0f) * 0.01;
+                    d = d * (fr * 0.01);
+                    v->v.cn[0] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].r - d;
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].g - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].g;
+                    fr = (D_801135E4_pump_pump_away + 2) * 100 - (h + 10000.0f) * 0.01;
+                    d = d * (fr * 0.01);
+                    v->v.cn[1] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].g - d;
+                    d = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].b - D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 1].b;
+                    fr = (D_801135E4_pump_pump_away + 2) * 100 - (h + 10000.0f) * 0.01;
+                    d = d * (fr * 0.01);
+                    v->v.cn[2] = D_80110EB8_pump_pump_away[D_801135E4_pump_pump_away + 2].b - d;
+                }
+            }
+        case 5:
+            func_8001E888_main(obj->model[0], D_801116E4_pump_pump_away, D_801116E4_pump_pump_away, D_80113548_pump_pump_away.unk0, D_80113548_pump_pump_away.unk2, "dammy_0-sky_b_2", 0);
+            break;
+        case 6:
+            if (D_80113530_pump_pump_away < 2) {
+                break;
+            }
+        case 7:
+            func_8001C258_main(obj->model[0], 4, 4);
+            func_8001C258_main(obj->model[1], 4, 0);
+            break;
+    }
+}
 
 void func_80107338_pump_pump_away(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x2E0001, 0x289);
@@ -618,7 +732,7 @@ void func_80107338_pump_pump_away(omObjData *obj) {
     func_8001C954_main(obj->model[0]);
     func_8001C258_main(obj->model[0], 4, 4);
     func_8001C258_main(obj->model[1], 4, 0);
-    func_800335BC_main("m213_back_DEF", D_80113548_pump_pump_away);
+    func_800335BC_main("m213_back_DEF", (u8 *)&D_80113548_pump_pump_away);
     obj->trans.x = obj->trans.y = 0.0f;
     obj->trans.z = -1300.0f;
     Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
@@ -936,7 +1050,7 @@ void func_8010A468_pump_pump_away(void) {
 extern s16 D_8011110C_pump_pump_away;
 extern s16 D_8011110E_pump_pump_away;
 extern s32 D_80111110_pump_pump_away;
-void func_8010A3F0_pump_pump_away(omObjData *);
+void func_8010A3F0_pump_pump_away(omObjData *obj);
 void func_8010A468_pump_pump_away(void);
 void func_8004AE00_main(s16, s32);
 

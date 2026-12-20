@@ -759,9 +759,12 @@ typedef struct StaffActorDef {
 } StaffActorDef; // sizeof 0x18
 typedef struct StaffActor {
     /* 0x00 */ Vec unk00;
-    /* 0x0C */ char unk0C[0x10];
-    /* 0x1C */ s16 model;
-    /* 0x1E */ s16 mot;
+    /* 0x0c */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1c */ s16 model;
+    /* 0x1e */ s16 mot;
     /* 0x20 */ s16 unk20;
     /* 0x22 */ StaffVec16 pos;
     /* 0x28 */ s16 unk28[4];
@@ -769,8 +772,8 @@ typedef struct StaffActor {
     /* 0x32 */ s16 anim;
     /* 0x34 */ u16 unk34;
     /* 0x36 */ s16 unk36;
-    /* 0x38 */ char unk38[2];
-    /* 0x3A */ s16 unk3A;
+    /* 0x38 */ s16 timer;
+    /* 0x3a */ s16 unk3A;
 } StaffActor; // sizeof 0x3C
 typedef struct StaffActorWork {
     /* 0x00 */ StaffActor *actors;
@@ -779,7 +782,7 @@ typedef struct StaffActorWork {
     /* 0x08 */ s16 next;
     /* 0x0A */ char unk0A[2];
 } StaffActorWork; // sizeof 0xC
-extern s16 D_8011066C_staff[4];
+extern s16 D_8011066C_staff[];
 
 s16 func_8010998C_staff(Process *proc, s16 *model, s16 *mot, Vec *pos) {
     StaffActorWork *work = proc->user_data;
@@ -907,7 +910,212 @@ StaffActorDef *func_80109D74_staff(StaffActor *actor, StaffActorDef *def) {
 StaffActorDef *func_80109F34_staff(StaffActor *actor, StaffActorDef *def);
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_80109F34_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010A848_staff);
+void func_8010A848_staff(void) {
+    StaffActor *base;
+    StaffActor *a;
+    s32 i;
+    s32 j;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 ang;
+    f32 rot;
+    f32 dx;
+    f32 f;
+    u16 model;
+
+    base = HuPrcCurrentGet()->user_data;
+    while (TRUE) {
+        for (a = base, i = 0; i < 3; i++, a++) {
+            if (a->unk3A != 3) {
+                continue;
+            }
+            x = a->pos.x + a->unk00.x;
+            y = a->pos.y + a->unk00.y;
+            z = a->pos.z + a->unk00.z;
+            model = a->model;
+            switch ((s16)a->unk34) {
+                case 1:
+                    ang = a->unk10;
+                    ang += 2.0f;
+                    if (ang >= 360.0f) {
+                        ang -= 360.0f;
+                        a->unk36 = 0;
+                    }
+                    a->unk10 = ang;
+                    dx = sindf(ang) * 120.0f;
+                    rot = a->unk18;
+                    switch (a->unk36) {
+                        case 0:
+                            if (ang > 60.0f) {
+                                a->unk36++;
+                            }
+                            break;
+                        case 1:
+                            rot -= 6.0f;
+                            if (rot <= -90.0f) {
+                                rot = -90.0f;
+                                a->unk36++;
+                            }
+                            break;
+                        case 2:
+                            if (ang > 240.0f) {
+                                a->unk36++;
+                            }
+                            break;
+                        case 3:
+                            rot += 6.0f;
+                            if (rot >= 90.0f) {
+                                rot = 90.0f;
+                                a->unk36++;
+                            }
+                            break;
+                        case 4:
+                            break;
+                    }
+                    a->unk18 = rot;
+                    if (rot >= 360.0f) {
+                        rot -= 360.0f;
+                    } else if (rot < 0.0f) {
+                        rot += 360.0f;
+                    }
+                    Hu3DModelPosSet(model, dx + x, y, z);
+                    Hu3DModelRotSet(model, 0.0f, rot, 0.0f);
+                    break;
+                case 2:
+                    switch (a->unk36) {
+                        case 0:
+                            ang = a->timer / 15.0f;
+                            a->unk10 += ang;
+                            if (a->timer <= a->unk10) {
+                                a->unk18 = 8.0f;
+                                a->unk36++;
+                            }
+                            break;
+                        case 1:
+                            a->unk18 += 8.0f;
+                            a->unk10 -= a->unk18;
+                            if (a->unk10 <= 0.0f) {
+                                a->unk10 = 0.0f;
+                                a->unk18 = 0.0f;
+                                a->unk36++;
+                            }
+                            break;
+                        case 2:
+                            a->unk18 += 60.0f;
+                            if (a->unk18 >= 180.0f) {
+                                a->unk18 = 0.0f;
+                                a->unk36++;
+                            }
+                            ang = sindf(a->unk18) * 10.0f;
+                            a->unk10 = ang;
+                            break;
+                        case 3:
+                            a->unk18 += 1.0f;
+                            if (a->unk18 > 15.0f) {
+                                a->unk18 = 0.0f;
+                                a->unk36 = 0;
+                            }
+                            break;
+                    }
+                    Hu3DModelPosSet(model, x, y + a->unk10, z);
+                    break;
+                case 4:
+                    Hu3DModelPosSet(model, x - a->unk36, y, z);
+                    Hu3DModelPosSet(a->unk28[0], x + a->unk36, y, z);
+                    break;
+                case 11:
+                    dx = a->unk18;
+                    dx += 4.0f;
+                    if (dx >= 360.0f) {
+                        dx -= 360.0f;
+                    }
+                    a->unk18 = dx;
+                    ang = sindf(dx) * 15.0f;
+                    Hu3DModelPosSet(model, x, ang + y, z);
+                    break;
+                case 5:
+                    ang = a->unk18;
+                    ang += 2.4f;
+                    if (ang >= 360.0f) {
+                        ang -= 360.0f;
+                    }
+                    a->unk18 = ang;
+                    dx = sindf(ang) * 50.0f;
+                    Hu3DModelPosSet(model, dx + x, y, z);
+                    break;
+                case 6:
+                    switch (a->unk36) {
+                        case 0:
+                            if (a->timer == 0) {
+                                j = func_80106044_staff(380) - 190;
+                                a->unkC = j;
+                                Hu3DModelScaleSet(model, 1.0f, 1.0f, 1.0f);
+                                f = 6.0f;
+                                a->unk36++;
+                            } else {
+                                a->timer--;
+                            }
+                            break;
+                        case 1:
+                            a->unk10 += f;
+                            f -= 0.2f;
+                            if (a->unk10 <= 0.0f) {
+                                a->unk10 = 0.0f;
+                                Hu3DModelScaleSet(model, 1.0f, 0.75f, 1.0f);
+                                a->unk36++;
+                            }
+                            break;
+                        case 2:
+                            a->timer = (u8)(rand8() & 0xF) + 15;
+                            a->unk36 = 0;
+                            Hu3DModelScaleSet(model, 1.0f, 0.5f, 1.0f);
+                            break;
+                    }
+                    Hu3DModelPosSet(model, x + a->unkC, y + a->unk10, z);
+                    break;
+                case 7:
+                    Hu3DModelPosSet(model, x, y, z);
+                    for (j = 0; j < 4; j++) {
+                        Hu3DModelPosSet(a->unk28[j], x + D_8011066C_staff[j], y, z);
+                    }
+                    break;
+                case 8:
+                    Hu3DModelPosSet(model, x - a->unk36, y, z);
+                    Hu3DModelPosSet(a->unk28[0], x + a->unk36, y, z);
+                    break;
+                case 10:
+                    Hu3DModelPosSet(model, x - a->unk36, y, z);
+                    Hu3DModelPosSet(a->unk28[0], x + a->unk36, y, z);
+                    break;
+                case 3:
+                    if (a->unk36 == 0) {
+                        a->unkC += 12.0f;
+                        if (a->unkC >= 360.0f) {
+                            a->unkC = 0.0f;
+                            a->unk36 = 30;
+                        }
+                        f = (cosdf(a->unkC) + 1.0f) * 127.0f;
+                        func_8001F9E4_main(model, f);
+                    } else {
+                        func_8001F9E4_main(model, 0xFF);
+                        a->unk36--;
+                    }
+                    a->unk18 += 3.0f;
+                    if (a->unk18 > 360.0f) {
+                        a->unk18 -= 360.0f;
+                    }
+                    f = cosdf(a->unk18) * 60.0f;
+                    Hu3DModelRotSet(model, 0.0f, f, 0.0f);
+                case 0:
+                default:
+                    Hu3DModelPosSet(model, x, y, z);
+                    break;
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 void func_8010A848_staff(void);
 extern StaffActorDef D_80110704_staff[];

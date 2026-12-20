@@ -6,7 +6,7 @@ extern u32 D_8010AAFC_tidal_toss;
 extern f32 D_8010B0D8_tidal_toss;
 extern f32 D_8010B058_tidal_toss[4][4];
 extern f32 D_8010B098_tidal_toss[4][4];
-void func_80105C80_tidal_toss(f32 (*)[4], f32 (*)[4]);
+void func_80105C80_tidal_toss(HuMtx4F src, HuMtx4F out);
 
 typedef struct TidalTossWork {
     /* 0x00 */ char unk00[3];
@@ -22,7 +22,7 @@ void func_800E1404_minigame(omObjData *, f32, f32);
 void func_800E18D8_minigame(void);
 extern u16 D_800EC280_minigame;
 extern omObjData *D_800EC598_minigame[];
-void func_80108638_tidal_toss(omObjData *);
+void func_80108638_tidal_toss(omObjData *obj);
 
 void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, s32, s32);
 
@@ -32,9 +32,9 @@ void func_8007DE20_main(f32 a[4][4], f32 b[4][4], f32 r[4][4]);
 extern f32 D_8010B090_tidal_toss;
 
 void func_800E1490_minigame(s32);
-void func_80106104_tidal_toss(omObjData *);
-void func_80106480_tidal_toss(omObjData *);
-void func_80106514_tidal_toss(omObjData *);
+void func_80106104_tidal_toss(omObjData *obj);
+void func_80106480_tidal_toss(omObjData *obj);
+void func_80106514_tidal_toss(omObjData *obj);
 extern s16 D_8010AF40_tidal_toss;
 
 void func_80021BE0_main(void *, s32);
@@ -164,6 +164,65 @@ void func_8010600C_tidal_toss(void) {
     D_8010AF40_tidal_toss = 0;
 }
 
+typedef struct TidalTossSub {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ char unk1C[8];
+    /* 0x24 */ u32 unk24;
+    /* 0x28 */ u16 unk28;
+    /* 0x2A */ u8 unk2A;
+    /* 0x2B */ char unk2B;
+    /* 0x2C */ u8 unk2C;
+    /* 0x2D */ u8 unk2D;
+    /* 0x2E */ char unk2E;
+    /* 0x2F */ u8 unk2F;
+    /* 0x30 */ u8 unk30;
+    /* 0x31 */ char unk31[0x13];
+    /* 0x44 */ s32 unk44;
+    /* 0x48 */ char unk48[4];
+    /* 0x4C */ f32 unk4C;
+} TidalTossSub;
+typedef struct TidalTossTrail {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ char unk04[8];
+} TidalTossTrail; // sizeof 0xC
+typedef struct TidalTossPlayerWork {
+    /* 0x000 */ char unk000[0x38];
+    /* 0x038 */ f32 unk038;
+    /* 0x03C */ f32 angle;
+    /* 0x040 */ f32 unk040;
+    /* 0x044 */ char unk044[4];
+    /* 0x048 */ f32 unk048;
+    /* 0x04C */ f32 unk04C;
+    /* 0x050 */ char unk050[2];
+    /* 0x052 */ u8 unk052;
+    /* 0x053 */ char unk053[4];
+    /* 0x057 */ u8 pad;
+    /* 0x058 */ char unk058;
+    /* 0x059 */ s8 player;
+    /* 0x05A */ char unk05A[0x42];
+    /* 0x09C */ f32 unk09C;
+    /* 0x0A0 */ f32 unk0A0;
+    /* 0x0A4 */ f32 unk0A4;
+    /* 0x0A8 */ char unk0A8[4];
+    /* 0x0AC */ f32 weight;
+    /* 0x0B0 */ char unk0B0[4];
+    /* 0x0B4 */ f32 unk0B4;
+    /* 0x0B8 */ char unk0B8[6];
+    /* 0x0BE */ u16 unk0BE;
+    /* 0x0C0 */ char unk0C0[0xC];
+    /* 0x0CC */ f32 unk0CC;
+    /* 0x0D0 */ u16 unk0D0;
+    /* 0x0D2 */ char unk0D2[0x16];
+    /* 0x0E8 */ TidalTossTrail *trail;
+    /* 0x0EC */ char unk0EC[0x6C];
+    /* 0x158 */ TidalTossSub *unk158;
+} TidalTossPlayerWork; // sizeof 0x15C
+
 typedef struct TidalTossCloud {
     /* 0x00 */ s16 x;
     /* 0x02 */ s16 y;
@@ -201,7 +260,7 @@ extern s16 D_8010AF3A_tidal_toss;
 s16 func_8010A90C_tidal_toss(s32 arg0);
 s16 func_8010A954_tidal_toss(s16 sprite, s16 count);
 u32 func_8010A7F8_tidal_toss(void);
-void func_801065AC_tidal_toss(omObjData *);
+void func_801065AC_tidal_toss(void);
 void func_80106D24_tidal_toss(Gfx **, s32, s32);
 
 void func_80106104_tidal_toss(omObjData *obj) {
@@ -275,7 +334,171 @@ void func_80106514_tidal_toss(omObjData *obj) {
     obj->func = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_801065AC_tidal_toss);
+extern u8 D_8010AA70_tidal_toss;
+extern s32 D_8010AA8C_tidal_toss;
+extern s16 D_8010AA8E_tidal_toss;
+extern u16 D_8010AA90_tidal_toss;
+extern s32 D_8010AA94_tidal_toss;
+extern s16 D_8010ADE0_tidal_toss;
+extern void *D_8010AF3C_tidal_toss;
+void func_800E6F0C_minigame(s32);
+
+void func_801065AC_tidal_toss(void) {
+    s8 names[4];
+    TidalTossWave *wave;
+    TidalTossCloud *cloud;
+    HuSprite *spr;
+    f32 scaleX;
+    s32 i;
+    s32 n;
+    s32 total;
+    s16 *sprGrp;
+
+    switch (D_8010AF40_tidal_toss) {
+        case 0:
+            func_8001F38C_main(0, 0, 0);
+            WipeCreateIn(0xFF, 0x10);
+            GMesCreate(4);
+            HuAudFXPlay(0x42E);
+            D_8010AA8C_tidal_toss = 45;
+            D_8010AA90_tidal_toss = 900;
+            D_8010AF40_tidal_toss++;
+            D_8010ADE0_tidal_toss = 60;
+        case 1:
+            if (--D_8010ADE0_tidal_toss == -1) {
+                HuAudSeqPlay(0x2F);
+            }
+            if (--D_8010AA8C_tidal_toss == -1) {
+                func_8004AB0C_main(45);
+            }
+            if (GMesStatGet() == 0) {
+                func_800E6F0C_minigame(2);
+                D_8010AF40_tidal_toss++;
+                GMesCreate(0x1A, (D_8010AA90_tidal_toss + 29) / 30, 0xA0, 0x20);
+                HuAudFXPlay(0xE);
+            }
+            break;
+        case 2:
+            total = 0;
+            for (i = 0; i < 4; i++) {
+                if (i != D_8010AA70_tidal_toss) {
+                    total += ((TidalTossPlayerWork *)D_800EC598_minigame[i]->data)->unk158->unk2F;
+                }
+            }
+            if (total == 0) {
+                D_8010AA94_tidal_toss = D_8010AA70_tidal_toss;
+                D_8010AF40_tidal_toss = 3;
+            }
+            D_8010AA90_tidal_toss--;
+            func_8003F578_main((D_8010AA90_tidal_toss + 29) / 30);
+            if (D_8010AA90_tidal_toss == 0) {
+                D_8010AF40_tidal_toss = 3;
+            }
+            break;
+        case 3:
+            if (D_8010AA94_tidal_toss == D_8010AA70_tidal_toss) {
+                ((TidalTossPlayerWork *)D_800EC598_minigame[D_8010AA94_tidal_toss]->data)->unk158->unk2F = 1;
+            } else {
+                for (i = 0; i < 4; i++) {
+                    if (i != D_8010AA70_tidal_toss) {
+                        ((TidalTossPlayerWork *)D_800EC598_minigame[i]->data)->unk158->unk2F = 1;
+                    }
+                }
+            }
+            func_8003F5C0_main();
+            GMesCreate(0xF);
+            HuAudSeqFadeOut(120);
+            D_8010AF40_tidal_toss++;
+            D_8010AA8C_tidal_toss = 15;
+            break;
+        case 4:
+            if (GMesStatGet() == 0) {
+                if (--D_8010AA8C_tidal_toss == 0) {
+                    if (D_8010AA94_tidal_toss == D_8010AA70_tidal_toss) {
+                        GMesCreate(0x16, ((TidalTossPlayerWork *)D_800EC598_minigame[D_8010AA94_tidal_toss]->data)->unk158->unk2C);
+                        HuAudSeqPlay(0x65);
+                    } else {
+                        for (i = 0, n = 0; i < 4; i++) {
+                            if (i != D_8010AA70_tidal_toss) {
+                                names[n] = ((TidalTossPlayerWork *)D_800EC598_minigame[i]->data)->unk158->unk2C;
+                                n++;
+                            }
+                        }
+                        GMesCreate(0x22, names[0], names[1], names[2]);
+                        HuAudSeqPlay(0x66);
+                    }
+                    D_8010AA8C_tidal_toss = 15;
+                    D_8010AF40_tidal_toss++;
+                    func_800E6F0C_minigame(4);
+                }
+            }
+            break;
+        case 5:
+            if (GMesStatGet() == 0) {
+                if (--D_8010AA8C_tidal_toss == 0) {
+                    D_8010AF40_tidal_toss++;
+                }
+            }
+            break;
+        case 6:
+            if (D_8010AA8C_tidal_toss != 0) {
+                if (--D_8010AA8C_tidal_toss == 0) {
+                    D_8010AF40_tidal_toss++;
+                }
+            } else {
+                s16 *fade;
+                func_800E6F0C_minigame(5);
+                D_8010AA8C_tidal_toss = 16;
+                fade = &D_8010AA8E_tidal_toss;
+                WipeCreateOut(0, *fade);
+                HuAudSeqFadeOut(*fade);
+                func_8004AB0C_main(*fade);
+            }
+            break;
+        case 7:
+            HuMemFree(D_8010AF3C_tidal_toss);
+            func_8004A950_main();
+            omOvlReturnEx(1);
+            break;
+    }
+
+    for (wave = D_8010AF48_tidal_toss, i = 0; i < 8; i++, wave++) {
+        if (wave->type != 0) {
+            wave->timer += wave->unk8;
+            if (wave->timer >= 900.0) {
+                wave->type = 0;
+                wave->timer = 0.0f;
+            }
+            if (wave->timer >= 160.0) {
+                wave->unk8 = (1.15 - wave->type * 0.15) * 20.0;
+            }
+        }
+    }
+
+    for (cloud = D_8010AFE8_tidal_toss, i = 0; i < 3; i++, cloud++) {
+        cloud->posX = cloud->x + sindf(cloud->unk14) * 8.0;
+        cloud->posY = cloud->y + sindf(cloud->unk18) * 6.0;
+        cloud->unk14 += cloud->unkC;
+        if (cloud->unk14 >= 360.0) {
+            cloud->unk14 -= 360.0;
+        }
+        cloud->unk18 += cloud->unk10;
+        if (cloud->unk18 >= 360.0) {
+            cloud->unk18 -= 360.0;
+        }
+        sprGrp = &D_8010AEEC_tidal_toss;
+        spr = HuSprGet(*sprGrp, i);
+        spr->unk_48 = cloud->posX;
+        spr->unk_4C = cloud->posY;
+        scaleX = cloud->unkC + sindf(cloud->unk14 * 6.0) * 0.1;
+        HuSprScaleSet(*sprGrp, i, scaleX, cloud->unk10 - sindf(cloud->unk14 * 6.0) * 0.1);
+    }
+
+    if (D_800D530C_main == 1 && WipeStatGet() == 0) {
+        D_8010AF40_tidal_toss = 6;
+        D_8010AA8C_tidal_toss = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_80106D24_tidal_toss);
 
@@ -338,7 +561,8 @@ typedef struct TidalTossSetupSub {
     /* 0x31 */ char unk31[0x33];
 } TidalTossSetupSub; // sizeof 0x64
 typedef struct TidalTossSetupWork {
-    /* 0x000 */ char unk000[0x3C];
+    /* 0x000 */ char unk000[0x38];
+    /* 0x038 */ f32 unk038;
     /* 0x03C */ f32 unk3C;
     /* 0x040 */ char unk040[0x10];
     /* 0x050 */ u16 unk50;
@@ -356,7 +580,6 @@ extern u8 D_8010AAB8_tidal_toss;
 extern u8 D_8010AAB9_tidal_toss;
 extern Vec D_8010AABC_tidal_toss[];
 extern f32 D_8010AAEC_tidal_toss[];
-extern u8 D_8010AA70_tidal_toss;
 extern s32 D_800A178C_main[][6];
 void func_800E149C_minigame(omObjData *, s32, s32);
 void func_800E5978_minigame(omObjData *, s32, s32, s32, s32);
@@ -498,37 +721,6 @@ void func_80108638_tidal_toss(omObjData *obj) {
     D_8010AAB8_tidal_toss++;
 }
 
-typedef struct TidalTossTrail {
-    /* 0x00 */ s16 unk00;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ char unk04[8];
-} TidalTossTrail; // sizeof 0xC
-typedef struct TidalTossPlayerWork {
-    /* 0x000 */ char unk000[0x3C];
-    /* 0x03C */ f32 angle;
-    /* 0x040 */ char unk040[0xC];
-    /* 0x04C */ f32 unk04C;
-    /* 0x050 */ char unk050[2];
-    /* 0x052 */ u8 unk052;
-    /* 0x053 */ char unk053[4];
-    /* 0x057 */ u8 pad;
-    /* 0x058 */ char unk058;
-    /* 0x059 */ s8 player;
-    /* 0x05A */ char unk05A[0x42];
-    /* 0x09C */ f32 unk09C;
-    /* 0x0A0 */ f32 unk0A0;
-    /* 0x0A4 */ f32 unk0A4;
-    /* 0x0A8 */ char unk0A8[4];
-    /* 0x0AC */ f32 weight;
-    /* 0x0B0 */ char unk0B0[4];
-    /* 0x0B4 */ f32 unk0B4;
-    /* 0x0B8 */ char unk0B8[0x14];
-    /* 0x0CC */ f32 unk0CC;
-    /* 0x0D0 */ u16 unk0D0;
-    /* 0x0D2 */ char unk0D2[0x16];
-    /* 0x0E8 */ TidalTossTrail *trail;
-    /* 0x0EC */ char unk0EC[0x70];
-} TidalTossPlayerWork; // sizeof 0x15C
 void func_800E12EC_minigame(omObjData *arg0, f32 arg1);
 void func_800E1328_minigame(omObjData *arg0, f32 arg1);
 void func_800E1334_minigame(omObjData *arg0, f32 arg1);
@@ -708,7 +900,226 @@ void func_80109584_tidal_toss(omObjData *obj, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010961C_tidal_toss);
+void func_800E19FC_minigame(TidalTossPlayerWork *, s32);
+void func_800E5798_minigame(omObjData *, s32);
+void func_8010A490_tidal_toss(omObjData *, f32);
+s32 fmod();
+f32 func_8010A850_tidal_toss(Vec *a, Vec *b);
+f32 func_8010A8A4_tidal_toss(f32 x, f32 z);
+
+void func_8010961C_tidal_toss(omObjData *obj) {
+    TidalTossPlayerWork *work;
+    TidalTossSub *sub;
+    TidalTossWave *wave;
+    TidalTossPlayerWork *otherWork;
+    omObjData *other;
+    u8 player;
+    u16 btn;
+    f64 dist;
+    f64 r;
+    f32 angle;
+    f32 rot;
+    s32 i;
+    s16 model;
+
+    work = obj->data;
+    sub = work->unk158;
+    player = work->pad;
+    btn = func_800E4A90_minigame(obj);
+    sub->unkC = obj->trans.x;
+    sub->unk10 = obj->trans.y;
+    sub->unk14 = obj->trans.z;
+    dist = sqrtf(obj->trans.x * obj->trans.x + obj->trans.z * obj->trans.z);
+    switch (D_8010AF40_tidal_toss) {
+        case 0:
+            sub->unk2F = 1;
+            sub->unk2A = 0;
+            sub->unk44 = 0;
+            sub->unk4C = (s32)((f32)(s32)func_8010A7F8_tidal_toss() * 1.52587890625e-05 * 10.0);
+            break;
+        case 1:
+            break;
+        case 2:
+            if (sub->unk30 != 0) {
+                D_800D20A1_main[player] = 0;
+                D_800CBB6E_main[player] = 0;
+                D_800D5558_main[player] = 0;
+                D_800CDA7C_main[player] = 0;
+                func_8010A490_tidal_toss(obj, dist);
+            }
+            if (work->unk0BE == 0) {
+                for (wave = D_8010AF48_tidal_toss, i = 0; i < 8; i++, wave++) {
+                    if (wave->type == 0) {
+                        continue;
+                    }
+                    if (!(fabsf(wave->timer - dist) <= wave->unk8 * 0.75)) {
+                        continue;
+                    }
+                    if (!(obj->trans.y < wave->unk4)) {
+                        continue;
+                    }
+                    angle = func_8010A8A4_tidal_toss(obj->trans.x, obj->trans.z);
+                    if (angle > 180.0) {
+                        angle -= 360.0f;
+                    }
+                    rot = work->angle;
+                    if (rot > 180.0) {
+                        rot -= 360.0f;
+                    }
+                    if (fabs(rot - angle) < 90.0) {
+                        func_800E5690_minigame(obj, 10);
+                        work->angle = angle;
+                        work->unk040 = wave->unkC;
+                        btn |= 0x800;
+                    } else {
+                        func_800E5690_minigame(obj, 9);
+                        work->angle = angle + 180.0;
+                        work->unk040 = -wave->unkC;
+                        btn |= 0x400;
+                    }
+                    work->unk038 = -0.735f;
+                    work->unk0BE = 94;
+                    func_800E19FC_minigame(work, 8);
+                    switch (wave->type) {
+                        case 1:
+                            omVibrate(work->player, 2, 3, 10);
+                            break;
+                        case 2:
+                            omVibrate(work->player, 10, 0, 10);
+                            break;
+                        case 3:
+                            omVibrate(work->player, 2, 2, 20);
+                            break;
+                    }
+                }
+            }
+            if (obj->trans.y <= 0.0) {
+                obj->trans.x += obj->trans.x * 0.5 / dist;
+                obj->trans.z += obj->trans.z * 0.5 / dist;
+            }
+            break;
+        case 3:
+            if (work->unk0BE != 0) {
+                work->unk0BE = 1;
+            }
+        case 4:
+            D_800CBB6E_main[player] = 0;
+            D_800D20A1_main[player] = -48;
+            D_800D5558_main[player] = 0;
+            D_800CDA7C_main[player] = 0;
+            break;
+        case 5:
+            D_800CBB6E_main[player] = 0;
+            D_800D20A1_main[player] = -48;
+            D_800D5558_main[player] = 0;
+            D_800CDA7C_main[player] = 0;
+            angle = fmod((f64)work->angle, 360.0);
+            if ((angle > 8.0 && angle < 352.0) || (angle < -8.0 && angle > -352.0)) {
+                break;
+            }
+            if (sub->unk2F == 1) {
+                if (sub->unk2A == 0) {
+                    func_800E5798_minigame(obj, 13);
+                    func_80045ED0_main(sub->unk24);
+                }
+                GwPlayer[work->player].bonusCoin += 10;
+                sub->unk2F++;
+            } else if (sub->unk2F == 0) {
+                sub->unk2F--;
+            }
+            break;
+        case 6:
+            if (work != NULL) {
+                HuMemFree(work->unk158);
+                obj->data = NULL;
+                obj->func = NULL;
+            }
+            return;
+        case 7:
+            return;
+    }
+    D_800CBB6E_main[player] = (f32)D_800CBB6E_main[player] * 0.325;
+    D_800D20A1_main[player] = (f32)D_800D20A1_main[player] * 0.325;
+    func_800DDD94_minigame(obj);
+    if (dist <= 190.0) {
+        obj->trans.x = obj->trans.x / dist * 190.0;
+        obj->trans.z = obj->trans.z / dist * 190.0;
+    }
+    if ((btn & 0xC00) && sub->unk2A == 0) {
+        if (690.0 - work->unk048 <= dist && D_8010AF40_tidal_toss == 2) {
+            if (btn & 0x400) {
+                work->unk040 = -24.0f;
+            } else {
+                work->unk040 = 24.0f;
+            }
+            func_800E149C_minigame(obj, 0, 1);
+            func_800E149C_minigame(obj, 2, 2);
+            work->unk038 = -1.0289999f;
+            sub->unk2A = 1;
+            sub->unk2F = 0;
+            func_8004AC5C_main(0x344, work->player);
+            func_8004AC5C_main(sub->unk2C + 0x287, work->player);
+        }
+    } else {
+        if (work->unk040 > 4.0) {
+            work->unk040 = 4.0f;
+        }
+        if (btn & 0x20) {
+            if (!(sub->unk28 & 0x20)) {
+                sub->unk18 = work->unk040;
+            }
+            work->unk040 = sub->unk18;
+        } else if (sub->unk28 & 0x20) {
+            if (dist <= 590.0) {
+                func_80109584_tidal_toss(obj, obj->trans.x, 60.0f, obj->trans.z + 50.0);
+            }
+        }
+    }
+    if (sub->unk2A != 0) {
+        if (work->unk040 > 0.0f) {
+            work->unk040 = 20.0f;
+        } else {
+            work->unk040 = -20.0f;
+        }
+    } else if (690.0 - work->unk048 <= dist) {
+        obj->trans.x = (690.0 - work->unk048) * (obj->trans.x / dist);
+        obj->trans.z = (690.0 - work->unk048) * (obj->trans.z / dist);
+    }
+    for (i = 0; i < 4; i++) {
+        other = D_800EC598_minigame[i];
+        if (obj == other) {
+            continue;
+        }
+        otherWork = other->data;
+        if (otherWork->unk158->unk2D == 0) {
+            continue;
+        }
+        if (fabs(obj->trans.y - other->trans.y) > 30.0) {
+            continue;
+        }
+        dist = func_8010A850_tidal_toss(&obj->trans, &other->trans);
+        r = work->unk048 + otherWork->unk048;
+        if (r < dist) {
+            continue;
+        }
+        if (work->unk040 <= otherWork->unk040) {
+            angle = func_8010A8A4_tidal_toss(other->trans.x - obj->trans.x, other->trans.z - obj->trans.z);
+            other->trans.x = obj->trans.x + r * sindf(angle);
+            other->trans.z = obj->trans.z + r * cosdf(angle);
+        } else {
+            angle = func_8010A8A4_tidal_toss(obj->trans.x - other->trans.x, obj->trans.z - other->trans.z);
+            obj->trans.x = other->trans.x + r * sindf(angle);
+            obj->trans.z = other->trans.z + r * cosdf(angle);
+        }
+    }
+    sub->unk28 = btn;
+    for (i = 9; i < 12; i++) {
+        model = obj->model[i];
+        if (D_800CCF58_main[HmfModelData[model].unk02].unk02 <= HmfModelData[model].unk40) {
+            func_8001C258_main(model, 4, 4);
+        }
+    }
+}
 
 s32 func_800E4A90_minigame(omObjData *);
 void func_8010A7E4_tidal_toss(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, TidalTossAi **arg2);
