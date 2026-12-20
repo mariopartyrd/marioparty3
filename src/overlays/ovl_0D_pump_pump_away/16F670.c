@@ -1,8 +1,13 @@
 #include "common.h"
 
-extern s32 D_80113518_pump_pump_away;
-extern s32 D_8011351C_pump_pump_away;
-extern s32 D_80113520_pump_pump_away;
+typedef struct PumpPumpAwayResult {
+    /* 0x00 */ s32 state;
+    /* 0x04 */ s32 side;
+    /* 0x08 */ f32 angle;
+    /* 0x0C */ omObjData *obj;
+} PumpPumpAwayResult; // sizeof 0x10
+
+extern PumpPumpAwayResult D_80113518_pump_pump_away;
 extern s32 D_801135D8_pump_pump_away;
 extern s16 D_801135DC_pump_pump_away;
 extern s32 D_801135E0_pump_pump_away;
@@ -135,7 +140,7 @@ typedef struct PumpPumpAwaySlot34 {
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ s32 unk_14;
     /* 0x18 */ f32 unk_18;
-    /* 0x1C */ s32 unk_1C;
+    /* 0x1C */ f32 unk_1C;
     /* 0x20 */ f32 unk_20;
     /* 0x24 */ s32 unk_24;
     /* 0x28 */ char unk_28[0x4];
@@ -267,7 +272,6 @@ void func_80109C30_pump_pump_away(omObjData *);
 extern s32 D_8011199C_pump_pump_away;
 
 void func_801099D4_pump_pump_away(omObjData *);
-extern omObjData *D_80113524_pump_pump_away;
 
 typedef struct PumpSlotHead {
     s32 id;
@@ -651,6 +655,8 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80109
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801099D4_pump_pump_away);
 
 void func_80109A50_pump_pump_away(omObjData *obj) {
+    PumpPumpAwayResult *result = &D_80113518_pump_pump_away;
+
     obj->model[0] = func_8000B108_main(0x2E001B, 0x1689);
     func_8000B460_main(obj, 0, 0x2E001C);
     func_8000B460_main(obj, 1, 0x2E001D);
@@ -660,10 +666,10 @@ void func_80109A50_pump_pump_away(omObjData *obj) {
     func_8001C258_main(obj->model[0], 4, 4);
     obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
     obj->func = func_801099D4_pump_pump_away;
-    D_80113518_pump_pump_away = 0;
-    D_8011351C_pump_pump_away = -1;
-    *(f32 *)&D_80113520_pump_pump_away = 180.0f;
-    D_80113524_pump_pump_away = obj;
+    result->state = 0;
+    result->side = -1;
+    result->angle = 180.0f;
+    result->obj = obj;
 }
 
 void func_80109B48_pump_pump_away(void) {
@@ -733,9 +739,9 @@ void func_8010A390_pump_pump_away(omObjData *obj) {
 void func_8010A3F0_pump_pump_away(omObjData *obj) {
     PumpPumpAwaySlot34 *slot = &D_80111978_pump_pump_away[obj->work[0]];
 
-    if (slot->unk_18 - *(f32 *)&slot->unk_1C > 300.0f) {
+    if (slot->unk_18 - slot->unk_1C > 300.0f) {
         func_80109B80_pump_pump_away(obj);
-        *(f32 *)&slot->unk_1C = slot->unk_18;
+        slot->unk_1C = slot->unk_18;
     }
 }
 
@@ -782,7 +788,7 @@ void func_8010A570_pump_pump_away(omObjData *obj) {
     PumpPumpAwaySlot34 *slot = &D_80111978_pump_pump_away[obj->work[0]];
     f32 a;
     s16 snd;
-    f32 *cam;
+    PumpPumpAwayResult *result;
 
     switch (slot->unk_04) {
         case 0:
@@ -864,15 +870,16 @@ void func_8010A570_pump_pump_away(omObjData *obj) {
             }
             if (D_8011110C_pump_pump_away <= 0) {
                 if (D_8011110E_pump_pump_away == 0) {
-                    D_80113518_pump_pump_away = 1;
-                    D_8011351C_pump_pump_away = obj->work[0];
+                    result = &D_80113518_pump_pump_away;
+                    result->state = 1;
+                    result->side = obj->work[0];
                     obj->trans.y -= slot->unk_20 * slot->unk_20;
                     slot->unk_20 = -2.0f;
                     D_8011110E_pump_pump_away = 1;
                 } else {
                     obj->trans.y -= slot->unk_20 * slot->unk_20;
-                    cam = (f32 *)&D_80113518_pump_pump_away;
-                    obj->rot.z = PUMP_WRAP(cam[2] + 180.0f);
+                    result = &D_80113518_pump_pump_away;
+                    obj->rot.z = PUMP_WRAP(result->angle + 180.0f);
                 }
             } else {
                 D_8011110C_pump_pump_away--;
@@ -1475,9 +1482,11 @@ void func_8011078C_pump_pump_away(void) {
 }
 
 void func_801107C4_pump_pump_away(void) {
-    D_80113518_pump_pump_away = -1;
-    D_8011351C_pump_pump_away = -1;
-    D_80113520_pump_pump_away = 0;
+    PumpPumpAwayResult *result = &D_80113518_pump_pump_away;
+
+    result->state = -1;
+    result->side = -1;
+    result->angle = 0;
 }
 
 void func_801107E4_pump_pump_away(void) {
