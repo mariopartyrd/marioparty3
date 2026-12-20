@@ -6794,7 +6794,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011A6E8_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011A8D8_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011ABEC_w05);
+typedef struct W05MasuEventWork {
+    /* 0x00 */ s32 player;
+    /* 0x04 */ s32 arg;
+    /* 0x08 */ s32 order;
+    /* 0x0C */ s32 kind;
+    /* 0x10 */ char unk10[0x10];
+} W05MasuEventWork;
+void func_801192AC_w05(void);
+void func_80119610_w05(void);
+
+void func_8011ABEC_w05(s16 *spaces, s32 kind, s32 mode, s32 arg) {
+    s32 count = 0;
+    GW_PLAYER *player;
+    Process *process;
+    W05MasuEventWork *work;
+    GW_SYSTEM *sys = &GwSystem;
+    s32 i;
+
+    do {
+        for (i = 0; i < 4; i++) {
+            if (i == sys->current_player_index && mode == 0) {
+                continue;
+            }
+            player = MBPlayerGet(i);
+            if (*spaces == MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+                if (mode == 2) {
+                    process = omAddPrcObj(func_80119610_w05, 0x4800, 0, 0x40);
+                } else {
+                    process = omAddPrcObj(func_801192AC_w05, 0x4800, 0, 0x40);
+                }
+                work = HuMemMemoryAlloc(process->heap, sizeof(W05MasuEventWork));
+                process->user_data = work;
+                work->player = i;
+                work->arg = arg;
+                work->order = count;
+                work->kind = kind;
+                count++;
+            }
+        }
+        spaces++;
+    } while (*spaces != -1);
+}
 
 extern Vec2f D_8011EF38_w05[];
 void func_800ED5E0_shared_board(Vec *, Vec *, Vec *, f32);

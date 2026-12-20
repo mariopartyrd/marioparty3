@@ -731,7 +731,33 @@ s16 func_80108D1C_eatsa_pizza(s16 id, s16 x, s16 y, f32 scale) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80108E48_eatsa_pizza);
+typedef struct EatsaPizzaTopping {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ char unk08[0xC];
+    /* 0x14 */ f32 scale;
+} EatsaPizzaTopping;
+extern s16 D_80109284_eatsa_pizza;
+
+s16 func_80108E48_eatsa_pizza(u16 color, EatsaPizzaTopping *topping) {
+    s32 group;
+    s32 member;
+    s32 r;
+    s32 g;
+    s32 b;
+
+    group = D_8010928E_eatsa_pizza;
+    member = func_80108D1C_eatsa_pizza(D_80109284_eatsa_pizza, topping->x + 160.0, (s32)(topping->y + 120.0), topping->scale);
+    if (member == -1) {
+        return -1;
+    }
+    r = (color >> 11) & 0x1F;
+    g = (color >> 6) & 0x1F;
+    b = (color >> 1) & 0x1F;
+    func_80055484_main(group, member, r << 3, g << 3, b << 3, 256);
+    HuSprScaleSet(group, member, 0.75f, 0.75f);
+    return member;
+}
 
 u32 func_80108F4C_eatsa_pizza(void) {
     u32 temp_v0;

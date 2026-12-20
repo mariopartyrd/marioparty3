@@ -59,7 +59,35 @@ s16 func_8000B838_main(s32 arg0) {
     return temp_s0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/esprite", func_8000B880_main);
+typedef struct UnkSprPal {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ u16 *pal;
+    /* 0x10 */ char unk10[0xA];
+    /* 0x1A */ u16 count;
+} UnkSprPal;
+extern UnkSprPal *D_800C9530_main[];
+
+void func_8000B880_main(s16 id, f32 r, f32 g, f32 b) {
+    UnkSprPal *spr = D_800C9530_main[id];
+    u16 *pal = spr->pal;
+    s32 i;
+    u16 cr;
+    u16 cg;
+    u16 cb;
+    u16 ca;
+
+    for (i = 0; i < spr->count; i++, pal++) {
+        cr = *pal >> 11;
+        cg = (*pal >> 6) & 0x1F;
+        cb = (*pal >> 1) & 0x1F;
+        ca = *pal & 1;
+        cr = cr * r;
+        cg = cg * g;
+        cb = cb * b;
+        ca |= (cr << 11) | (cg << 6) | (cb << 1);
+        *pal = ca;
+    }
+}
 
 void func_8000BA00_main() {
     func_80056BAC_main();

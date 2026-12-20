@@ -1471,7 +1471,82 @@ s16 func_8003A37C_main(GAMEMES *gMes, const char *arg1, u8 arg2, s16 arg3, s16 a
 
 INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A3C4_main);
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A81C_main);
+s32 func_8003A9C8_main(u8 *str, s32 flag, s32 *out);
+s16 func_8003AE44_main(s16 arg0);
+s16 func_8003AE9C_main(u8 c, s32 flag);
+extern s16 D_800B1A5C_main;
+extern s16 D_800B1A60_main;
+extern s16 D_800B1A62_main;
+extern s16 D_800B1A64_main;
+extern s16 D_800B1A66_main;
+extern s16 D_800B1A74_main;
+
+u32 func_8003A81C_main(u8 *str, u8 flags) {
+    s32 extra;
+    s32 kind;
+    u8 c;
+    u16 id;
+    s16 *p;
+
+    c = str[0];
+    extra = 0;
+    kind = func_8003A9C8_main(str, 0, &extra);
+    if (kind == 2) {
+        if (flags & 1) {
+            p = &D_800B1A74_main;
+            if (*p == -1) {
+                id = *p = func_8003AE44_main(0x87);
+            } else {
+                id = D_800B1A74_main;
+            }
+        } else {
+            p = &D_800B1A5C_main;
+            if (*p == -1) {
+                id = *p = func_8003AE44_main(0x86);
+            } else {
+                id = D_800B1A5C_main;
+            }
+        }
+    } else if (kind == 4) {
+        p = &D_800B1A60_main;
+        if (*p == -1) {
+            id = *p = func_8003AE44_main(0x88);
+        } else {
+            id = D_800B1A60_main;
+        }
+    } else if (kind == 5) {
+        p = &D_800B1A62_main;
+        if (*p == -1) {
+            id = *p = func_8003AE44_main(0x89);
+        } else {
+            id = D_800B1A62_main;
+        }
+    } else if (kind == 6) {
+        p = &D_800B1A64_main;
+        if (*p == -1) {
+            id = *p = func_8003AE44_main(0x8A);
+        } else {
+            id = D_800B1A64_main;
+        }
+    } else if (kind == 7) {
+        p = &D_800B1A66_main;
+        if (*p == -1) {
+            id = *p = func_8003AE44_main(0x8B);
+        } else {
+            id = D_800B1A66_main;
+        }
+    } else if (kind == 8) {
+        id = func_8003AE9C_main(c, flags);
+    } else if (kind == 0) {
+        id = func_8003AE9C_main(c, flags);
+    } else if (kind == 1) {
+        id = func_8003AE9C_main(c, flags);
+    } else {
+        extra = 0;
+        id = func_8003AE9C_main(c, flags);
+    }
+    return (id << 16) | extra;
+}
 
 extern u8 D_800A136C_main[];
 extern u8 D_800A1334_main[];
@@ -4039,7 +4114,7 @@ s32 func_800448C0_main(GAMEMES *gMes, Gfx **arg1) {
     return ret;
 }
 
-void func_8003A81C_main(u8 *, u8);
+u32 func_8003A81C_main(u8 *, u8);
 s32 func_80045208_main(u8 *dst, u8 *src);
 
 void func_80045010_main(const s16 *str, s32 arg1) {
