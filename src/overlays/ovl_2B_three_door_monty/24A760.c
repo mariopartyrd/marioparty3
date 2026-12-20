@@ -910,11 +910,49 @@ void func_801096FC_three_door_monty(void) {
     D_8010D260_three_door_monty[8].obj = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_8010973C_three_door_monty);
+typedef struct ThreeDoorMontyObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 state;
+    /* 0x06 */ s16 open;
+    /* 0x08 */ char unk08[0x7C];
+} ThreeDoorMontyObjSlot84; // sizeof 0x84
+extern ThreeDoorMontyObjSlot84 D_8010D704_three_door_monty[];
+
+void func_8010973C_three_door_monty(omObjData *obj) {
+    ThreeDoorMontyObjSlot84 *slot = &D_8010D704_three_door_monty[obj->work[0]];
+
+    switch (slot->state) {
+        case 0:
+            slot->state = 1;
+            HuAudFXPlay(0x452);
+            break;
+        case 1:
+            if (obj->trans.y > 0.0f) {
+                obj->trans.y -= 15.0f;
+            }
+            if (obj->trans.y < 0.0f) {
+                obj->trans.y = 0.0f;
+                slot->open = 0;
+            }
+            break;
+        case 5:
+            slot->state = 6;
+            HuAudFXPlay(0x451);
+            break;
+        case 6:
+            if (obj->trans.y < 185.0f) {
+                obj->trans.y += 10.0f;
+            }
+            if (obj->trans.y > 185.0f) {
+                obj->trans.y = 185.0f;
+                slot->open = 1;
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80109890_three_door_monty);
 
-extern CoconutConkWork D_8010D704_three_door_monty[];
 void func_80109890_three_door_monty(omObjData *obj);
 
 void func_801099EC_three_door_monty(void) {

@@ -36,7 +36,104 @@ extern u8 D_80108C90_selmenu[][16];
 extern s16 D_8010A070_selmenu;
 extern s16 D_8010A072_selmenu;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_801059A0_selmenu);
+extern s16 D_8010A1C0_selmenu[];
+extern s16 D_8010A1D0_selmenu[];
+extern s16 D_8010A1E0_selmenu[];
+extern u8 D_8010A200_selmenu;
+extern s32 D_800A178C_main[][6];
+extern s16 D_8010A202_selmenu;
+extern s16 D_8010A204_selmenu;
+extern s16 D_8010A208_selmenu;
+extern s16 D_8010A210_selmenu[];
+extern u32 omprevovl;
+void func_8000B880_main(s16, f32, f32, f32);
+void func_80047C0C_main(s32, s32);
+void func_80105FC8_selmenu(void);
+void func_80106770_selmenu(omObjData *);
+extern s8 D_8010A1F8_selmenu[];
+extern s8 D_8010A1FC_selmenu[];
+extern u16 D_8010A274_selmenu[];
+extern u16 D_8010A27C_selmenu[];
+extern u16 D_8010A284_selmenu[];
+void func_80105F30_selmenu(f32, f32, f32, f32, f32, f32, f32);
+void func_8000BBFC_main(u16, s16);
+void func_8000BC48_main(u16, s32);
+void func_8000BCC8_main(u16, s32);
+void func_8000BE5C_main(u16, f32, f32);
+
+void func_801059A0_selmenu(void) {
+    omObjData *obj;
+    s32 i;
+    u16 slot;
+
+    D_8010A200_selmenu = 0;
+    _SetFlag(0x12);
+    GwSystem.show_minigame_explanations = 0;
+    if (omprevovl < 0x47) {
+        for (i = 0; i < 4; i++) {
+            GwPlayer[i].coin += GwPlayer[i].gameCoin;
+            GwPlayer[i].coin += GwPlayer[i].bonusCoin;
+            if (GwPlayer[i].coin >= 1000) {
+                GwPlayer[i].coin = 999;
+            }
+            if (GwPlayer[i].coin < 0) {
+                GwPlayer[i].coin = 0;
+            }
+            GwPlayer[i].gameCoin = 0;
+            GwPlayer[i].bonusCoin = 0;
+        }
+    }
+    omInitObjMan(50, 0);
+    func_80105F30_selmenu(2300.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    HmfLightMaxSet(1);
+    HmfLightColorSet(0, 0x80, 0x80, 0x80);
+    HmfLightColorSet(1, 0x60, 0x60, 0x10);
+    HmfLightDirSet(1, 100.0f, -100.0f, 100.0f);
+    omAddObj(0x7FDA, 0, 0, -1, omOutView);
+    omAddObj(0, 0, 0, -1, (void (*)(omObjData *))func_80105FC8_selmenu);
+    omAddObj(1, 0, 0, -1, func_80106770_selmenu);
+    func_80047C0C_main(0, 0x20);
+    obj = omAddObj(10, 1, 0x50, -1, NULL);
+    for (i = 0; i < 8; i++) {
+        D_8010A1C0_selmenu[i] = func_8000B108_main(D_800A178C_main[i][0] | D_800A178C_main[i][1], 0x69D);
+        HmfModelData[D_8010A1C0_selmenu[i]].unk03 |= 2;
+        func_8000B460_main(obj, 0, func_80017BB8_main(i, 0));
+        D_8010A1D0_selmenu[i] = obj->motion[0];
+        func_8000B460_main(obj, 1, func_80017BB8_main(i, 0x2F));
+        D_8010A1E0_selmenu[i] = obj->motion[1];
+    }
+    omDelObj(obj);
+    for (i = 0; i < 4; i++) {
+        D_8010A1FC_selmenu[i] = 0;
+        D_8010A1F8_selmenu[i] = 0;
+    }
+    D_8010A202_selmenu = func_8000B838_main(0x10020);
+    func_8000B880_main(D_8010A202_selmenu, 0.3f, 0.3f, 0.3f);
+    for (i = 0; i < 35; i++) {
+        slot = InitEspriteSlot(D_8010A202_selmenu, i % 6, 1);
+        func_8000BB54_main(slot);
+        func_8000BCC8_main(slot, 0xFFFF);
+        func_8000BC48_main(slot, 0x4000);
+        func_8000BBFC_main(slot, 0xFF);
+        func_8000BBD4_main(slot, (i % 7) * 48, (i / 7) * 48);
+    }
+    D_8010A204_selmenu = func_8000B838_main(10);
+    D_8010A206_selmenu = InitEspriteSlot(D_8010A204_selmenu, 0, 1);
+    func_8000BB54_main(D_8010A206_selmenu);
+    func_8000BBD4_main(D_8010A206_selmenu, 0x80, 0x80);
+    func_8000BE5C_main(D_8010A206_selmenu, 0.25f, 0.25f);
+    for (i = 0; i < 40; i++) {
+        D_8010A210_selmenu[i] = -1;
+    }
+    D_8010A208_selmenu = func_8000B838_main(12);
+    for (i = 0; i < 4; i++) {
+        D_8010A27C_selmenu[i] = 0;
+        D_8010A284_selmenu[i] = 0;
+        D_8010A274_selmenu[i] = 0;
+    }
+    WipeCreateIn(0xFF, 16);
+    HuAudSeqPlay((u8)(rand8() % 9));
+}
 
 void func_80105F30_selmenu(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
     func_8000B5F0_main(1U);
@@ -232,7 +329,6 @@ void func_80105FC8_selmenu(void) {
     }
 }
 
-extern s32 omprevovl;
 extern u8 D_8010A1B4_selmenu[8];
 extern s16 D_8010A1F0_selmenu[4];
 extern u8 D_8010A1B0_selmenu[4];

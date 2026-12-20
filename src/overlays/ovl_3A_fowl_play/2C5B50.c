@@ -290,12 +290,29 @@ void func_80106528_fowl_play(HuMtx4F src, HuMtx4F dst) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80106718_fowl_play);
+void func_8007DFE0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
+
+
+void func_80106718_fowl_play(Vec *pos, Vec *out) {
+    f32 mf[4][4];
+    f32 z;
+
+    func_8007DFE0_main(mf, pos->x, pos->y, pos->z);
+    func_8007DE20_main(mf, D_8010F2A8_fowl_play, mf);
+    z = fabs(mf[3][2] * D_8010F328_fowl_play);
+    if (z != 0.0) {
+        out->x = mf[3][0] * 160.0f / z / 1.3333334f;
+        out->y = -mf[3][1] * 120.0f / z;
+    }
+    out->x = out->x + 160.0;
+    out->y = out->y + 120.0;
+    out->z = z;
+}
 
 extern f32 D_8010F2E0_fowl_play;
 extern f32 D_8010F328_fowl_play;
 extern f32 D_8010F2E8_fowl_play[4][4];
-void func_8007DFE0_main(void *, f32, f32, f32);
+
 void func_8007DE20_main(void *, void *, void *);
 
 void func_80106824_fowl_play(f32 x, f32 y, f32 z, Vec *out) {

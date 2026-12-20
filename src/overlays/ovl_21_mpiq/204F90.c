@@ -1005,7 +1005,206 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010AEDC_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010AFAC_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010B0CC_mpiq);
+typedef struct {
+    char unk00[0xC];
+    s32 unkC;
+} MpiqB0Work;
+
+extern s16 D_8010CA4C_mpiq;
+extern s32 D_8010C6B8_mpiq;
+extern s16 D_8010CA38_mpiq[];
+extern u16 D_8010C9DC_mpiq[];
+extern s16 D_800EB934_minigame;
+void func_80106664_mpiq(s32);
+s16 func_8010BB74_mpiq(void);
+s16 func_8010BD1C_mpiq(void);
+void func_8010C2F0_mpiq(void);
+void func_8010BA64_mpiq(omObjData *);
+void func_800E5798_minigame(omObjData *, s32);
+void func_800E58F8_minigame(omObjData *, s32, s32);
+void func_800E6F0C_minigame(s32);
+
+void func_8010B0CC_mpiq(void) {
+    s32 timer[4];
+    omObjData *obj;
+    MpiqB0Work *work;
+    s32 round;
+    s32 i;
+    s32 cnt;
+    s32 hits;
+    s32 want;
+
+    while ((u8)func_800E6E8C_minigame() != 2) {
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 4; i++) {
+        timer[i] = 0;
+    }
+    D_8010C9D8_mpiq = -1;
+    while (1) {
+        for (round = 0; round < 10; round++) {
+            D_8010C9C0_mpiq = 0;
+            D_8010CA4C_mpiq = round;
+            D_8010C6B8_mpiq = -1;
+            for (i = 0; i < 4; i++) {
+                func_80106664_mpiq(i);
+            }
+            func_801089A4_mpiq(4);
+            D_8010CA00_mpiq = func_8010BB74_mpiq();
+            omAddPrcObj(func_8010C2F0_mpiq, 0x4900, 0, 0);
+            HuPrcVSleep();
+            D_8010C9C2_mpiq = 0;
+            omAddObj(6, 0, 0, -1, func_8010BA64_mpiq);
+            while (1) {
+                if (func_8005E0C0_main(D_8010CA00_mpiq) != 0) {
+                    if (D_8010C9C0_mpiq & 4) {
+                        break;
+                    }
+                    HuPrcVSleep();
+                } else {
+                    if (!(D_8010C9C0_mpiq & 4)) {
+                        D_8010C9C0_mpiq |= 0x10;
+                        while (D_8010C9C0_mpiq & 0x10) {
+                            HuPrcVSleep();
+                        }
+                    }
+                    break;
+                }
+            }
+            func_8005F364_main(D_8010CA00_mpiq);
+            D_8010CA00_mpiq = -1;
+            if (D_8010C9C0_mpiq & 4) {
+                func_8004AC5C_main(0x40D, D_8010C9BC_mpiq);
+                func_8004ACE0_main(0xCA, D_8010C9BC_mpiq);
+                D_8010CA00_mpiq = func_8010BD1C_mpiq();
+                func_801089A4_mpiq(2);
+                D_8010C9C0_mpiq |= 0x20;
+                while (D_8010C9C0_mpiq & 0x20) {
+                    HuPrcVSleep();
+                }
+                func_8005F364_main(D_8010CA00_mpiq);
+                D_8010CA00_mpiq = -1;
+                func_80107C50_mpiq(D_8010C9BC_mpiq);
+                obj = D_800EC598_minigame[D_8010C9BC_mpiq];
+                work = D_8010CA78_mpiq->data;
+                if (D_8010C6B8_mpiq == D_8010CA38_mpiq[round]) {
+                    func_8004AC5C_main(0x40E, D_8010C9BC_mpiq);
+                    func_8004ACE0_main(0x274, D_8010C9BC_mpiq);
+                    func_8000BB54_main(D_8010C9DC_mpiq[0]);
+                    func_800E5798_minigame(obj, 0x29);
+                    func_8001C624_main(*D_8010CA78_mpiq->model, HmfModelData[D_8010CA78_mpiq->motion[1]].unk02, 0, 10, 0);
+                    work->unkC |= 1;
+                    HuPrcSleep(30);
+                    if (D_8010C9F8_mpiq == 0) {
+                        func_80107558_mpiq(D_8010C9BC_mpiq, ++D_8010C9C8_mpiq[D_8010C9BC_mpiq]);
+                        func_801085F4_mpiq(D_8010C9BC_mpiq);
+                        HuPrcSleep(30);
+                    }
+                } else {
+                    func_8004AC5C_main(0x40F, D_8010C9BC_mpiq);
+                    func_8004ACE0_main(0x286, D_8010C9BC_mpiq);
+                    func_8000BB54_main(D_8010C9DC_mpiq[1]);
+                    func_800E5798_minigame(obj, 0x2A);
+                    func_8001C624_main(*D_8010CA78_mpiq->model, HmfModelData[D_8010CA78_mpiq->motion[2]].unk02, 0, 10, 0);
+                    work->unkC |= 1;
+                    HuPrcSleep(30);
+                    func_80107C18_mpiq(D_8010C9BC_mpiq);
+                    HuPrcSleep(70);
+                    if (D_8010C6B8_mpiq == -1) {
+                        func_800E58F8_minigame(obj, 0x26, 0);
+                    }
+                    func_800E5798_minigame(obj, 0x2B);
+                    D_8010C9E8_mpiq[D_8010C9BC_mpiq] |= 1;
+                    timer[D_8010C9BC_mpiq] = 2;
+                    HuPrcSleep(20);
+                    func_80107FCC_mpiq(D_8010C9BC_mpiq);
+                }
+                func_8000BB94_main(D_8010C9DC_mpiq[0]);
+                func_8000BB94_main(D_8010C9DC_mpiq[1]);
+            }
+            cnt = 0;
+            for (i = 0; i < 4; i++) {
+                obj = D_800EC598_minigame[i];
+                if (D_8010C9E8_mpiq[i] & 1) {
+                    timer[i]--;
+                    if (round == 9) {
+                        timer[i] = 0;
+                    }
+                    if (timer[i] == 0) {
+                        func_800E5798_minigame(obj, 0x21);
+                        cnt++;
+                        func_8010811C_mpiq();
+                    }
+                }
+            }
+            if (cnt != 0) {
+                HuPrcSleep(30);
+            }
+            for (i = 0; i < 4; i++) {
+                obj = D_800EC598_minigame[i];
+                if ((D_8010C9E8_mpiq[i] & 1) && timer[i] == 0) {
+                    func_800E5798_minigame(obj, 0);
+                    D_8010C9E8_mpiq[i] &= ~1;
+                }
+            }
+            HuPrcSleep(30);
+            for (i = 0; i < 4; i++) {
+                if (D_8010C9C8_mpiq[i] == 3) {
+                    D_8010C9D8_mpiq = i;
+                }
+            }
+            if (D_8010C9D8_mpiq != -1) {
+                break;
+            }
+        }
+        if (D_8010C9F8_mpiq == 0) {
+            break;
+        }
+        D_8010C9FC_mpiq += 10;
+        func_80109414_mpiq();
+    }
+    if (D_8010C9D8_mpiq == -1) {
+        for (round = 0; round < 2; round++) {
+            want = 2 - round;
+            hits = 0;
+            D_8010C9D8_mpiq = -1;
+            for (i = 0; i < 4; i++) {
+                if (D_8010C9C8_mpiq[i] == want) {
+                    hits++;
+                    D_8010C9D8_mpiq = i;
+                }
+            }
+            if (hits == 1) {
+                break;
+            }
+            if (hits >= 2) {
+                D_8010C9D8_mpiq = -1;
+                break;
+            }
+        }
+    }
+    func_800E6F0C_minigame(3);
+    func_80107C74_mpiq();
+    func_801089A4_mpiq(2);
+    for (i = 0; i < 16; i++) {
+        for (round = 0; round < 4; round++) {
+            D_800EC598_minigame[round]->rot.y = i * 12 + 180.0f;
+        }
+        HuPrcVSleep();
+    }
+    while (D_800EB934_minigame != 1) {
+        HuPrcVSleep();
+    }
+    for (round = 0; round < 4; round++) {
+        if (round == D_8010C9D8_mpiq) {
+            func_800E5798_minigame(D_800EC598_minigame[round], 0xD);
+            func_80045ED0_main(D_800A178C_main[GwPlayer[round].chr][0] | 0x2F);
+        } else {
+            func_800E5798_minigame(D_800EC598_minigame[round], 0xE);
+        }
+    }
+    omDelPrcObj(NULL);
+}
 
 void func_8010B900_mpiq(void) {
     s32 players[4];

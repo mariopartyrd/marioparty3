@@ -215,7 +215,56 @@ void func_80106C8C_boulder_ball(omObjData *obj) {
     omSetStatBit(obj, 0xA0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80106DAC_boulder_ball);
+typedef struct BoulderSetupWork {
+    /* 0x00 */ char unk00[0x4C];
+    /* 0x4C */ f32 unk4C;
+    /* 0x50 */ char unk50[0x9];
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char unk5A[0x5A];
+    /* 0xB4 */ f32 unkB4;
+    /* 0xB8 */ char unkB8[0x34];
+    /* 0xEC */ void *unkEC;
+} BoulderSetupWork;
+void func_800E149C_minigame(omObjData *, s32, s32);
+void func_800E3568_minigame(void *, s32, void *);
+s32 func_8010707C_boulder_ball(omObjData *obj);
+s32 func_80107194_boulder_ball(omObjData *obj);
+void func_80107298_boulder_ball(void);
+
+void func_80106DAC_boulder_ball(omObjData *obj, s32 arg1, s32 arg2, u16 arg3) {
+    BoulderSetupWork *work;
+    s32 chr;
+    s32 k1;
+    s32 k2;
+
+    k1 = 0xAC9;
+    k2 = 0xA99;
+    func_800E1BA8_minigame(obj, arg1, arg2, arg3, k1, k2);
+    work = obj->data;
+    chr = GwPlayer[work->player].chr;
+    obj->model[3] = func_8000B108_main(3, 0x88D);
+    obj->model[4] = func_8000B108_main(4, 0x88D);
+    obj->model[5] = func_8000B108_main(6, 0x88D);
+    obj->model[7] = func_8000B108_main(8, 0x88D);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 0x11, func_80017BB8_main(chr, 0xE), 1, 0xF);
+    func_800E5A00_minigame(obj, 3, func_80017BB8_main(chr, 0x1D), 1, 0);
+    func_800E5A00_minigame(obj, 4, func_80017BB8_main(chr, 0x1E), 1, 0);
+    func_800E5A00_minigame(obj, 0x1E, func_80017BB8_main(chr, 0x20), 2, 0);
+    func_800E5A00_minigame(obj, 0x1F, func_80017BB8_main(chr, 0x21), 2, 0);
+    func_800E5A00_minigame(obj, 0x20, func_80017BB8_main(chr, 0x22), 0, 0);
+    func_800E5978_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 1, 0x78);
+    func_800E5978_minigame(obj, 0xE, func_80017BB8_main(chr, 0x36), 1, 0x78);
+    work->unk4C = 0.05f;
+    work->unkB4 = 0.8f;
+    work->unkEC = func_8010707C_boulder_ball;
+    func_800E149C_minigame(obj, 0, 2);
+    func_800E149C_minigame(obj, 1, 1);
+    func_800E3568_minigame(work, 0, func_80107298_boulder_ball);
+    func_800E3568_minigame(work, 1, func_80107194_boulder_ball);
+}
 
 s32 func_8010707C_boulder_ball(omObjData *obj) {
     BbHitWork *work = obj->data;

@@ -8,8 +8,7 @@ typedef struct UnkCheepCheepChase {
 } UnkCheepCheepChase;
 
 void func_801059BC_cheep_cheep_chase(void);
-
-void func_8010D8FC_cheep_cheep_chase(s32);
+void func_8010D8FC_cheep_cheep_chase(s8 groupId);
 
 void func_80105E74_cheep_cheep_chase(void);
 void func_8010DDF4_cheep_cheep_chase(void);
@@ -647,7 +646,23 @@ void func_8010D7F4_cheep_cheep_chase(s8 index, CheepChaseWork40 *work) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D85C_cheep_cheep_chase);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_8010D8FC_cheep_cheep_chase);
+void func_8010D8FC_cheep_cheep_chase(s8 groupId) {
+    CheepChaseList *group = (CheepChaseList *)&D_8010E398_cheep_cheep_chase[groupId];
+    CheepChaseWork40 *ctx = group->nodes;
+    s8 i;
+
+    if (group->unk05) {
+        func_8010D9E8_cheep_cheep_chase(group);
+    }
+    for (i = 0; i < 10; i++) {
+        s8 funcId = group->heads[i];
+
+        while (funcId != -1) {
+            group->nodes[funcId].func(&ctx[funcId]);
+            funcId = group->nodes[funcId].unk0B;
+        }
+    }
+}
 
 void func_8010D9E8_cheep_cheep_chase(CheepChaseList *list) {
     CheepChaseWork40 *node = list->nodes;
