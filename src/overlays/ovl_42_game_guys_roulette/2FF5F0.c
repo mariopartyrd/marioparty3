@@ -252,7 +252,12 @@ s32 func_80109B60_game_guys_roulette(s16 x) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", func_80109D14_game_guys_roulette);
+void func_80109D14_game_guys_roulette(void) {
+    HuSprAttrSet(D_8010AC38_game_guys_roulette.sprite, 0, 0x8000);
+    HuSprAttrSet(D_8010AC20_game_guys_roulette.sprite, 0, 0x8000);
+    *D_8010AC38_game_guys_roulette.win->unk_84[0] = D_8010AC38_game_guys_roulette.values[0];
+    *D_8010AC20_game_guys_roulette.win->unk_84[0] = D_8010AC20_game_guys_roulette.values[0];
+}
 
 s16 func_80109D98_game_guys_roulette(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s16 temp_s1;

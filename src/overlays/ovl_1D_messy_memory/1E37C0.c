@@ -73,7 +73,14 @@ extern s8 D_800D20A1_main[];
 
 void func_8010FD60_messy_memory(omObjData *obj);
 
-extern omObjData *D_80113A94_messy_memory;
+typedef struct MessyFadeSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 fade;
+    /* 0x08 */ char unk08[0x7C];
+} MessyFadeSlot84; // sizeof 0x84
+
+extern MessyFadeSlot84 D_80113A94_messy_memory[];
 void func_8010F04C_messy_memory();
 
 void func_80105B88_messy_memory(void);
@@ -1830,7 +1837,37 @@ void func_8010EE6C_messy_memory(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010EF10_messy_memory);
+extern u8 D_80111675_messy_memory;
+extern s16 D_80115D70_messy_memory;
+void func_8010EF10_messy_memory(omObjData *obj) {
+    MessyFadeSlot84 *slot = &D_80113A94_messy_memory[obj->work[0]];
+    s16 phase;
+
+    if ((phase = D_80115D8C_messy_memory) < 4 && phase > 1) {
+        if (D_80111675_messy_memory == 1) {
+            if (D_80115D70_messy_memory == 0) {
+                HuAudFXPlay(0x3E9);
+                D_80115D70_messy_memory = 1;
+                HuAudFXPlay(0x127);
+            }
+            func_8001C258_main(obj->model[0], 4, 0);
+            func_8001F9E4_main(obj->model[0], slot->fade);
+            slot->fade += 20;
+            if (slot->fade >= 0xFF) {
+                slot->fade = 0xFF;
+            }
+        }
+        if (D_80111675_messy_memory == 2) {
+            func_8001F9E4_main(obj->model[0], slot->fade);
+            slot->fade -= 10;
+            if (slot->fade <= 0) {
+                slot->fade = 0;
+                func_8001C258_main(obj->model[0], 4, 4);
+                D_80111650_messy_memory = 0;
+            }
+        }
+    }
+}
 
 void func_8010EF10_messy_memory(omObjData *obj);
 
@@ -1860,7 +1897,7 @@ void func_8010F15C_messy_memory(void) {
     omObjData *obj = omAddObj(250, 1, 10, -1, func_8010F04C_messy_memory);
 
     obj->work[0] = 0;
-    D_80113A94_messy_memory = obj;
+    D_80113A94_messy_memory[0].obj = obj;
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F19C_messy_memory);

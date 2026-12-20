@@ -252,7 +252,12 @@ s32 func_8010B700_game_guys_magic_boxes(s16 x) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", func_8010B8B4_game_guys_magic_boxes);
+void func_8010B8B4_game_guys_magic_boxes(void) {
+    HuSprAttrSet(D_8010CAF8_game_guys_magic_boxes.sprite, 0, 0x8000);
+    HuSprAttrSet(D_8010CAE0_game_guys_magic_boxes.sprite, 0, 0x8000);
+    *D_8010CAF8_game_guys_magic_boxes.win->unk_84[0] = D_8010CAF8_game_guys_magic_boxes.values[0];
+    *D_8010CAE0_game_guys_magic_boxes.win->unk_84[0] = D_8010CAE0_game_guys_magic_boxes.values[0];
+}
 
 s16 func_8010B938_game_guys_magic_boxes(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s16 temp_s1;
