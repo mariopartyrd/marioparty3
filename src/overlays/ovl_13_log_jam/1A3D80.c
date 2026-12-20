@@ -28,10 +28,39 @@ void func_800E4BA4_minigame(u8);
 
 f32 func_8010C2DC_log_jam(f32, f32, f32);
 
+typedef struct LogJamPlayerWork {
+    /* 0x00 */ void *unk00;
+    /* 0x04 */ void *unk04;
+    /* 0x08 */ void *unk08;
+    /* 0x0C */ void *unk0C;
+    /* 0x10 */ s16 side;
+    /* 0x12 */ s16 score;
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ s16 entry;
+    /* 0x18 */ s16 unk18;
+    /* 0x1A */ s16 frame;
+    /* 0x1C */ s16 model;
+    /* 0x1E */ s16 unk1E;
+    /* 0x20 */ s16 timer;
+    /* 0x22 */ char unk22[2];
+    /* 0x24 */ Vec pos;
+    /* 0x30 */ f32 rotX;
+    /* 0x34 */ f32 rotY;
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 velY;
+    /* 0x40 */ f32 rotXVel;
+    /* 0x44 */ f32 rotYVel;
+} LogJamPlayerWork;
+
 typedef struct LogJamSlot {
-    /* 0x00 */ char unk00[8];
+    /* 0x00 */ s16 index;
+    /* 0x02 */ s16 type;
+    /* 0x04 */ s16 side;
+    /* 0x06 */ char unk06[2];
     /* 0x08 */ s16 unk08;
-    /* 0x0A */ char unk0A[0x2E];
+    /* 0x0A */ char unk0A[0xE];
+    /* 0x18 */ s16 player;
+    /* 0x1A */ char unk1A[0x1E];
 } LogJamSlot;
 extern LogJamSlot *D_8010E5B8_log_jam;
 
@@ -378,33 +407,139 @@ void func_801060E8_log_jam(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80106190_log_jam);
+extern LogJamPlayerWork *D_8010E5AC_log_jam;
+extern s32 D_8010DF94_log_jam[];
+extern s16 D_8010DFA4_log_jam[][2][2];
+extern s16 D_8010DFC4_log_jam[];
+extern s16 D_8010DFCC_log_jam[];
+extern Vec D_8010DE90_log_jam[];
+extern f32 D_8010DF20_log_jam[];
+extern omObjData *D_800EC598_minigame[];
+void func_800E19F0_minigame(s32);
+void func_800E18D8_minigame(void);
+void func_801065E8_log_jam(omObjData *obj);
+void func_80106968_log_jam(omObjData *obj);
+void func_8010C55C_log_jam(omObjData *arg0, u32 color);
+
+void func_80106190_log_jam(void) {
+    s32 team[2][2];
+    LogJamPlayerWork *work;
+    LogJamSlot *slot;
+    omObjData *obj;
+    s32 i;
+    s32 j;
+    s32 r;
+    s32 bad;
+    s32 count0;
+    s32 count1;
+    s32 count2;
+    s32 count3;
+
+    D_8010E5AC_log_jam = HuMemAllocTag(0x90, 0x7918);
+    work = D_8010E5AC_log_jam;
+    memset(work, 0, 0x90);
+    D_8010E5B8_log_jam = HuMemAllocTag(0xE0, 0x7918);
+    memset(D_8010E5B8_log_jam, 0, 0xE0);
+    bad = 0;
+    count3 = 0;
+    count2 = 0;
+    count1 = 0;
+    count0 = 0;
+    for (i = 0; i < 4; i++) {
+        switch (r = GwPlayer[D_8010DF94_log_jam[i]].group) {
+            case 0:
+                if (count0 > 0) {
+                    bad = 1;
+                } else {
+                    team[0][1] = D_8010DF94_log_jam[i];
+                    count0++;
+                }
+                break;
+            case 1:
+                if (count1 > 0) {
+                    bad = 1;
+                } else {
+                    team[0][0] = D_8010DF94_log_jam[i];
+                    count1++;
+                }
+                break;
+            case 2:
+                if (count2 > 0) {
+                    bad = 1;
+                } else {
+                    team[1][0] = D_8010DF94_log_jam[i];
+                    count2++;
+                }
+                break;
+            case 3:
+                if (count3 > 0) {
+                    bad = 1;
+                } else {
+                    team[1][1] = D_8010DF94_log_jam[i];
+                    count3++;
+                }
+                break;
+            default:
+                bad = 1;
+                break;
+        }
+        if (bad) {
+            break;
+        }
+    }
+    if (bad) {
+        r = rand8();
+        r = r & 3;
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < 2; j++) {
+                team[i][j] = D_8010DFA4_log_jam[r][i][j];
+            }
+        }
+    }
+    func_800E19F0_minigame(1);
+    func_800E18D8_minigame();
+    for (i = 0; i < 2; i++, work++) {
+        work->side = i;
+        work->score = 0;
+        work->unk14 = 0;
+        work->entry = -1;
+        work->unk18 = -1;
+        work->frame = 0;
+        work->model = -1;
+        work->unk1E = 0;
+        work->timer = 0;
+        work->pos.x = (work->pos.y = (work->pos.z = 0.0f));
+        work->rotX = (work->rotY = (work->unk38 = 0.0f));
+        work->velY = 0.0f;
+        work->rotXVel = (work->rotYVel = 0.0f);
+        D_8010E5B0_log_jam[i] = omAddObj(i + 16, 0, 0, -1, func_801065E8_log_jam);
+        func_8010C55C_log_jam(D_8010E5B0_log_jam[i], (u32) work);
+        for (j = 0; j < 2; j++) {
+            slot = &D_8010E5B8_log_jam[(i * 2) + j];
+            slot->index = (i * 2) + j;
+            slot->side = i;
+            slot->type = D_8010DFC4_log_jam[slot->index];
+            slot->player = team[i][j];
+            D_800EC598_minigame[D_800EC280_minigame] = omAddObj(D_8010DFCC_log_jam[slot->index], 8, 11, -1, func_80106968_log_jam);
+            obj = D_800EC598_minigame[D_800EC280_minigame];
+            D_800EC280_minigame++;
+            obj->trans.x = D_8010DE90_log_jam[slot->index].x;
+            obj->trans.z = D_8010DE90_log_jam[slot->index].z;
+            obj->rot.y = D_8010DF20_log_jam[slot->index];
+            func_8010C55C_log_jam(obj, (u32) slot);
+            if (slot->type == 0) {
+                (*work).unk00 = obj;
+                work->unk08 = slot;
+            } else {
+                work->unk04 = obj;
+                work->unk0C = slot;
+            }
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E1F0_log_jam);
 
-typedef struct LogJamPlayerWork {
-    /* 0x00 */ void *unk00;
-    /* 0x04 */ void *unk04;
-    /* 0x08 */ void *unk08;
-    /* 0x0C */ void *unk0C;
-    /* 0x10 */ s16 side;
-    /* 0x12 */ s16 score;
-    /* 0x14 */ char unk14[2];
-    /* 0x16 */ s16 entry;
-    /* 0x18 */ s16 unk18;
-    /* 0x1A */ s16 frame;
-    /* 0x1C */ s16 model;
-    /* 0x1E */ char unk1E[2];
-    /* 0x20 */ s16 timer;
-    /* 0x22 */ char unk22[2];
-    /* 0x24 */ Vec pos;
-    /* 0x30 */ f32 rotX;
-    /* 0x34 */ f32 rotY;
-    /* 0x38 */ char unk38[4];
-    /* 0x3C */ f32 velY;
-    /* 0x40 */ f32 rotXVel;
-    /* 0x44 */ f32 rotYVel;
-} LogJamPlayerWork;
 
 extern Vec D_8010DF30_log_jam[];
 extern Vec D_8010E1F0_log_jam;

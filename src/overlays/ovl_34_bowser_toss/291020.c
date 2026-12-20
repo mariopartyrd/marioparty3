@@ -38,10 +38,22 @@ typedef struct BowserTossBuffers {
     /* 0x08 */ void *unk08;
 } BowserTossBuffers;
 
+typedef struct BowserTossAnimBuf {
+    /* 0x00 */ s16 frames;
+    /* 0x02 */ s16 step;
+    /* 0x04 */ void *keys;
+    /* 0x08 */ void *frameData;
+} BowserTossAnimBuf;
+
 typedef struct BowserTossPlayer {
-    /* 0x00 */ char unk00[0xA];
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 hook;
+    /* 0x06 */ s16 rope;
+    /* 0x08 */ s16 ball;
     /* 0x0A */ s16 unk0A;
-    /* 0x0C */ char unk0C[0x58];
+    /* 0x0C */ char unk0C[0x50];
+    /* 0x5C */ BowserTossAnimBuf *anim;
+    /* 0x60 */ void *frames;
 } BowserTossPlayer; // sizeof 0x64
 
 typedef union BowserTossColor {
@@ -467,7 +479,55 @@ void func_801084DC_bowser_toss(void) {
     D_8010FB88_bowser_toss = omAddObj(0x14, 0, 0, -1, func_8010882C_bowser_toss);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_8010858C_bowser_toss);
+BowserTossAnimBuf *func_8010D9E0_bowser_toss(s16 model, s16 step, void *motion, s16 alt, s16 arg4);
+void func_8010DDC4_bowser_toss(BowserTossBuffers *buffers);
+void func_8001EF6C_main(s16, s16, char *);
+
+void func_8010858C_bowser_toss(s16 index) {
+    BowserTossPlayer *player = ((BowserTossPlayer *) D_8010FB8C_bowser_toss) + index;
+    HmfModel *model;
+    u8 saved02;
+    u8 saved06;
+    s32 size;
+    D_800CCF58_main_Struct *motion;
+    s16 bit;
+
+    player->obj = D_800EC598_minigame[index];
+    player->unk0A = 0;
+    func_8010D98C_bowser_toss(player->obj);
+    model = &HmfModelData[player->obj->model[0]];
+    saved02 = model->unk02;
+    saved06 = model->unk06;
+    model->unk02 = player->obj->motion[4];
+    model->unk06 = player->obj->motion[6];
+    player->anim = func_8010D9E0_bowser_toss(player->obj->model[0], 1, "item_hook", 1, 0);
+    model->unk02 = saved02;
+    model->unk06 = saved06;
+    motion = &D_800CCF58_main[player->obj->motion[6]];
+    size = ((s16) (1 + motion->unk02)) * 64;
+    player->frames = HuMemAllocTag(size, 0x7918);
+    memset(player->frames, 0, size);
+    memcpy(player->frames, player->anim->frameData, size);
+    func_8010DDC4_bowser_toss((BowserTossBuffers *) player->anim);
+    player->anim = 0;
+    if (index == 0) {
+        player->hook = func_8000B108_main(0x550000, 0x299);
+        player->rope = func_8000B108_main(0x550005, 0x29D);
+        player->ball = func_8000B108_main(0, 0x299);
+        Hu3DModelScaleSet(player->ball, 1.3f, 1.3f, 1.3f);
+    } else {
+        player->hook = Hu3DModelLink(((BowserTossPlayer *) D_8010FB8C_bowser_toss)->hook);
+        player->rope = Hu3DModelLink(((BowserTossPlayer *) D_8010FB8C_bowser_toss)->rope);
+        player->ball = Hu3DModelLink(((BowserTossPlayer *) D_8010FB8C_bowser_toss)->ball);
+        Hu3DModelScaleSet(player->ball, 1.3f, 1.3f, 1.3f);
+    }
+    func_8001C258_main(player->hook, 0x4000, 0x4000);
+    func_8001EF6C_main(player->hook, player->obj->model[0], "item_hook");
+    bit = 1 << index;
+    func_8001C8A8_main(player->hook, bit);
+    func_8001C8A8_main(player->rope, bit);
+    func_8001C8A8_main(player->ball, bit);
+}
 
 s32 func_80108800_bowser_toss(s16 arg0) {
     return (arg0 * 0x64) + D_8010FB8C_bowser_toss;
@@ -1326,12 +1386,6 @@ u32 func_8010D98C_bowser_toss(omObjData *obj) {
     return color.rgba;
 }
 
-typedef struct BowserTossAnimBuf {
-    /* 0x00 */ s16 frames;
-    /* 0x02 */ s16 step;
-    /* 0x04 */ void *keys;
-    /* 0x08 */ void *frameData;
-} BowserTossAnimBuf;
 s16 func_8002C834_main(HmfData *, void *);
 void func_8010DB9C_bowser_toss(s16, s16, BowserTossAnimBuf *, s16, s16, s16);
 

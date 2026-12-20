@@ -951,7 +951,7 @@ void func_80108D84_etch_n_catch(u8 **end) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80108DD0_etch_n_catch);
 
-s32 func_801090E0_etch_n_catch(s16 arg0, s16 arg1) {
+u8 *func_801090E0_etch_n_catch(s16 arg0, s16 arg1) {
     return (D_8010C846_etch_n_catch * arg1) + D_8010C84C_etch_n_catch + arg0;
 }
 
@@ -961,7 +961,43 @@ u8 func_80109114_etch_n_catch(s16 arg0, s16 arg1) {
     return new_var[arg0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010914C_etch_n_catch);
+void func_8010914C_etch_n_catch(s16 x, s16 y, u8 val) {
+    u8 *cell;
+
+    *func_801090E0_etch_n_catch(x, y) = val;
+    cell = func_801090E0_etch_n_catch(x - 1, y);
+    if (*cell != val) {
+        *cell = val << 1;
+    }
+    cell = func_801090E0_etch_n_catch(x + 1, y);
+    if (*cell != val) {
+        *cell = val << 1;
+    }
+    cell = func_801090E0_etch_n_catch(x, y - 1);
+    if (*cell != val) {
+        *cell = val << 1;
+    }
+    cell = func_801090E0_etch_n_catch(x, y + 1);
+    if (*cell != val) {
+        *cell = val << 1;
+    }
+    cell = func_801090E0_etch_n_catch(x - 1, y - 1);
+    if (*cell != val && *cell != val * 2) {
+        *cell = val << 2;
+    }
+    cell = func_801090E0_etch_n_catch(x - 1, y + 1);
+    if (*cell != val && *cell != val * 2) {
+        *cell = val << 2;
+    }
+    cell = func_801090E0_etch_n_catch(x + 1, y + 1);
+    if (*cell != val && *cell != val * 2) {
+        *cell = val << 2;
+    }
+    cell = func_801090E0_etch_n_catch(x + 1, y - 1);
+    if (*cell != val && *cell != val * 2) {
+        *cell = val << 2;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C740_etch_n_catch);
 
@@ -1313,7 +1349,29 @@ void func_8010AFB8_etch_n_catch(EtchFishWork *work) {
     func_8000BF00_main(D_801113E8_etch_n_catch[work->sprite], work->angle);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010B154_etch_n_catch);
+s32 func_8010B154_etch_n_catch(s16 x, s16 y) {
+    s32 count = 0;
+
+    if (func_80109114_etch_n_catch(x, y)) {
+        return 1;
+    }
+    if (func_80109114_etch_n_catch(x - 1, y)) {
+        count++;
+    }
+    if (func_80109114_etch_n_catch(x + 1, y)) {
+        count++;
+    }
+    if (func_80109114_etch_n_catch(x, y - 1)) {
+        count++;
+    }
+    if (func_80109114_etch_n_catch(x, y + 1)) {
+        count++;
+    }
+    if (count >= 3) {
+        return 1;
+    }
+    return 0;
+}
 
 void func_8010B24C_etch_n_catch(omObjData *obj) {
     EtchPenWork *work;

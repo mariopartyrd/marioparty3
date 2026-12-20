@@ -754,7 +754,7 @@ typedef struct StaffActorDef {
     /* 0x08 */ s32 motFile;
     /* 0x0C */ StaffVec16 pos;
     /* 0x12 */ u16 unk12;
-    /* 0x14 */ char unk14[2];
+    /* 0x14 */ s16 unk14;
     /* 0x16 */ s16 anim;
 } StaffActorDef; // sizeof 0x18
 typedef struct StaffActor {
