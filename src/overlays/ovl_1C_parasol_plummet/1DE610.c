@@ -480,7 +480,23 @@ void func_80108178_parasol_plummet(omObjData *obj) {
     obj->func = func_801082CC_parasol_plummet;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801082CC_parasol_plummet);
+void func_801082CC_parasol_plummet(omObjData *obj) {
+    ParasolTimerHud *hud = obj->data;
+    s16 y;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        y = hud->x[i];
+        func_8000BBD4_main(hud->sprite[i], 160, y);
+        hud->x[i] += D_8010AC68_parasol_plummet;
+        if (D_8010AC68_parasol_plummet < 0.0f && hud->x[i] <= -120.0f) {
+            hud->x[i] += 478.0f;
+        }
+        if (D_8010AC68_parasol_plummet > 0.0f && hud->x[i] >= 360.0f) {
+            hud->x[i] -= 478.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801083F8_parasol_plummet);
 
