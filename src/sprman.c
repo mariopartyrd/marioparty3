@@ -1665,4 +1665,93 @@ void func_80057158_main(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sprman", func_800571C8_main);
+typedef struct UnkSprPalCel {
+    /* 0x00 */ s16 time;
+    /* 0x04 */ UnkSprAnmKey *keys;
+} UnkSprPalCel;
+
+typedef struct UnkSprPalGrp {
+    /* 0x00 */ u16 keyNum;
+    /* 0x02 */ u16 celNum;
+    /* 0x04 */ UnkSprPalCel **cels;
+} UnkSprPalGrp;
+
+typedef struct UnkSprPalDesc {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 grpNum;
+    /* 0x04 */ UnkSprPalGrp **grps;
+    /* 0x08 */ u16 palNum;
+    /* 0x0C */ u16 *pal;
+} UnkSprPalDesc;
+
+typedef struct UnkSprPalWork {
+    /* 0x00 */ UnkSprPalDesc *desc;
+    /* 0x04 */ u16 cel[16];
+    /* 0x24 */ f32 time[16];
+    /* 0x64 */ f32 speed;
+    /* 0x68 */ u16 bufNo;
+    /* 0x6C */ u16 *cur;
+    /* 0x70 */ u16 *buf[3];
+} UnkSprPalWork;
+
+void func_800571C8_main(HuSprAnmDesc **arg0) {
+    UnkSprPalWork *work = (UnkSprPalWork *)arg0;
+    UnkSprPalDesc *desc;
+    UnkSprPalGrp *grp;
+    UnkSprAnmKey *key;
+    s32 changed;
+    s32 i;
+    s32 j;
+    s32 t;
+    UnkSprPalCel *cel;
+
+    changed = 0;
+    desc = work->desc;
+    for (j = 0; j < desc->grpNum; j++) {
+        grp = desc->grps[j];
+        if (grp->keyNum == 0) {
+            continue;
+        }
+        work->time[j] -= work->speed;
+        do {
+            if (work->time[j] <= 0.0f) {
+                work->cel[j]++;
+                if (work->cel[j] >= grp->celNum) {
+                    work->cel[j] = 0;
+                    cel = grp->cels[0];
+                } else {
+                    cel = grp->cels[work->cel[j]];
+                    if (cel->time <= 0) {
+                        work->cel[j] = 0;
+                        cel = grp->cels[0];
+                    }
+                }
+                work->time[j] += cel->time;
+                changed = 1;
+            }
+        } while (work->time[j] < 0.0f);
+    }
+    if (changed) {
+        if (work->buf[work->bufNo] == NULL) {
+            work->buf[work->bufNo] = HuMemAlloc(desc->palNum * 2);
+        }
+        work->cur = work->buf[work->bufNo];
+        bcopy(desc->pal, work->cur, desc->palNum * 2);
+        work->bufNo++;
+        if (work->bufNo >= 3) {
+            work->bufNo = 0;
+        }
+        for (i = 0; i < desc->grpNum; i++) {
+            grp = desc->grps[i];
+            if (grp->keyNum == 0) {
+                continue;
+            }
+            cel = grp->cels[work->cel[i]];
+            key = cel->keys;
+            for (j = 0; j < grp->keyNum; j++) {
+                work->cur[key->unk00] = key->unk02;
+                key++;
+            }
+        }
+    }
+}
