@@ -103,7 +103,10 @@ f32 func_8010C384_slot_synch(f32, f32, f32);
 s32 func_80108A7C_slot_synch(s16);
 
 typedef struct SsReel58 {
-    char pad0[4];
+    u8 unk00;
+    u8 unk01;
+    u8 unk02;
+    char pad3;
     s16 model[4];
     struct {
         s16 a;
@@ -318,7 +321,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80109754_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_80109FA4_slot_synch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010A178_slot_synch);
+s32 func_8010A178_slot_synch(s16 id) {
+    SsReel58 *reel;
+
+    if (D_8010DF88_slot_synch == NULL) {
+        return 1;
+    }
+    reel = &D_8010DF88_slot_synch[id];
+    if (reel->unk00 == 0 || reel->unk02 != 0) {
+        return 1;
+    }
+    return 0;
+}
 
 void func_8010A1D0_slot_synch(void) {
     SsReel58 *reel = D_8010DF88_slot_synch;
