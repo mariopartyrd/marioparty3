@@ -297,7 +297,138 @@ void func_80107188_river_raiders(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_801072FC_river_raiders);
+typedef struct RRState {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 state;
+    /* 0x06 */ s16 count;
+    /* 0x08 */ s16 anim;
+    /* 0x0A */ char unk0A[0xE];
+    /* 0x18 */ f32 speed;
+} RRState;
+
+extern s16 D_8010DE98_river_raiders;
+extern f32 D_8010D9E0_river_raiders[];
+extern s16 D_80110DE0_river_raiders;
+extern s16 D_80110DE4_river_raiders;
+extern f32 D_80110DC8_river_raiders[6];
+
+void func_801072FC_river_raiders(omObjData *obj) {
+    RRState *st = (RRState *)&D_8010DE94_river_raiders;
+
+    switch (D_8010DE98_river_raiders) {
+        case 0:
+            if (obj->rot.z < 20.0f && obj->rot.z > 0.0f) {
+                obj->rot.z = func_801059BC_river_raiders(obj->rot.z, -1.0f);
+            }
+            if (obj->rot.z < 360.0f && obj->rot.z > 340.0f) {
+                obj->rot.z = func_801059BC_river_raiders(obj->rot.z, 1.0f);
+            }
+            if ((s16)obj->rot.z == 0.0f) {
+                obj->rot.z = 0.0f;
+            }
+            if (st->count < 31) {
+                if (st->anim == 1) {
+                    func_8001C624_main(obj->model[5], HmfModelData[obj->motion[0]].unk02, 0, 1, 2);
+                    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 1, 2);
+                    st->anim = 0;
+                }
+            } else {
+                D_80110DE4_river_raiders = -500;
+                if (st->anim == 0) {
+                    func_8001C624_main(obj->model[5], HmfModelData[obj->motion[1]].unk02, 0, 1, 0);
+                    func_8001C624_main(obj->model[1], HmfModelData[obj->motion[3]].unk02, 0, 1, 0);
+                    st->anim = 1;
+                }
+            }
+            if (st->speed < 0.0f) {
+                st->speed += 0.05;
+            }
+            if (st->speed > 0.0f) {
+                st->speed -= 0.05;
+            }
+            if ((s16)st->speed == 0) {
+                st->speed = 0.0f;
+                obj->trans.x = (s16)obj->trans.x;
+            }
+            if (D_8010D9E0_river_raiders[0] < 0.0f) {
+                D_8010D9E0_river_raiders[0] += 1.0f;
+            }
+            if (D_8010D9E0_river_raiders[0] > 0.0f) {
+                D_8010D9E0_river_raiders[0] -= 1.0f;
+            }
+            if ((s16)D_8010D9E0_river_raiders[0] == 0) {
+                D_8010D9E0_river_raiders[0] = 0.0f;
+            }
+            D_80110DE4_river_raiders -= 5;
+            if (D_80110DE4_river_raiders < -300) {
+                D_80110DE4_river_raiders = -300;
+            }
+            break;
+        case 1:
+            if (st->anim == 1) {
+                func_8001C624_main(obj->model[5], HmfModelData[obj->motion[0]].unk02, 0, 1, 2);
+                func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 1, 2);
+                st->anim = 0;
+            }
+            obj->rot.z = func_801059BC_river_raiders(obj->rot.z, 1.0f);
+            if ((s16)obj->rot.z == 20.0f) {
+                obj->rot.z = 19.0f;
+            }
+            if (st->speed > -5.0f) {
+                st->speed -= 0.1f;
+                if (st->speed < -5.0f) {
+                    st->speed = -5.0f;
+                }
+            }
+            D_8010D9E0_river_raiders[0] += 1.0f;
+            if (D_8010D9E0_river_raiders[0] >= 10.0f) {
+                D_8010D9E0_river_raiders[0] = 10.0f;
+            }
+            D_80110DE4_river_raiders += 5;
+            if (D_80110DE4_river_raiders > 0) {
+                D_80110DE4_river_raiders = 0;
+            }
+            break;
+        case 2:
+            if (st->anim == 1) {
+                func_8001C624_main(obj->model[5], HmfModelData[obj->motion[0]].unk02, 0, 1, 2);
+                func_8001C624_main(obj->model[1], HmfModelData[obj->motion[2]].unk02, 0, 1, 2);
+                st->anim = 0;
+            }
+            obj->rot.z = func_801059BC_river_raiders(obj->rot.z, -1.0f);
+            if ((s16)obj->rot.z == 340.0f) {
+                obj->rot.z = 341.0f;
+            }
+            if (st->speed < 5.0f) {
+                st->speed += 0.1f;
+                if (st->speed > 5.0f) {
+                    st->speed = 5.0f;
+                }
+            }
+            D_8010D9E0_river_raiders[0] -= 1.0f;
+            if (D_8010D9E0_river_raiders[0] <= -10.0f) {
+                D_8010D9E0_river_raiders[0] = -10.0f;
+            }
+            D_80110DE4_river_raiders += 5;
+            if (D_80110DE4_river_raiders > 0) {
+                D_80110DE4_river_raiders = 0;
+            }
+            break;
+    }
+    if (obj->trans.x + st->speed + 60.0f >= 580.0f || obj->trans.x + st->speed - 60.0f <= -580.0f) {
+        st->speed = 0.0f;
+    }
+    obj->trans.x += st->speed;
+    if (D_80110DE0_river_raiders != -1) {
+        HuAudFXPitchSet(D_80110DE0_river_raiders, D_80110DE4_river_raiders);
+    }
+    D_80110DC8_river_raiders[0] = obj->trans.x - 450.0f;
+    D_80110DC8_river_raiders[1] = obj->trans.x + 150.0f;
+    D_80110DC8_river_raiders[2] = obj->trans.x - 300.0f;
+    D_80110DC8_river_raiders[3] = obj->trans.x + 300.0f;
+    D_80110DC8_river_raiders[4] = obj->trans.x - 150.0f;
+    D_80110DC8_river_raiders[5] = obj->trans.x + 450.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80107B14_river_raiders);
 
