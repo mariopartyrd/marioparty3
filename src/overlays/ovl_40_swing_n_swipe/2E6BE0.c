@@ -60,7 +60,52 @@ void func_80105C08_swing_n_swipe(omObjData *obj) {
     obj->func = func_80105EE0_swing_n_swipe;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80105CDC_swing_n_swipe);
+typedef struct SwingCpuSpeed {
+    s16 v[4];
+} SwingCpuSpeed;
+typedef struct SwingCpuAim {
+    f32 v[4];
+} SwingCpuAim;
+extern u16 D_800A11DC_main[5];
+extern SwingCpuSpeed D_8010BEF8_swing_n_swipe;
+extern SwingCpuAim D_8010BF00_swing_n_swipe;
+extern s16 D_8010C13C_swing_n_swipe;
+extern s16 D_8010C160_swing_n_swipe;
+extern u16 D_8010C162_swing_n_swipe;
+extern s16 D_8010C164_swing_n_swipe;
+
+void func_80105CDC_swing_n_swipe(void) {
+    s16 odds[5];
+    SwingCpuSpeed speed = D_8010BEF8_swing_n_swipe;
+    SwingCpuAim aim = D_8010BF00_swing_n_swipe;
+    s16 i;
+    s16 roll;
+
+    D_8010C13C_swing_n_swipe = 1;
+    GwPlayer[D_8010C144_swing_n_swipe].bonusCoin = -1;
+    if (!(GwPlayer[D_8010C144_swing_n_swipe].stat & 1)) {
+        return;
+    }
+    odds[0] = D_800A11DC_main[0];
+    for (i = 1; i < 5; i++) {
+        odds[i] = odds[i - 1] + D_800A11DC_main[i];
+    }
+    roll = (u8)(rand8() % 100);
+    for (i = 0; i < 5; i++) {
+        if (roll < odds[i]) {
+            break;
+        }
+    }
+    if (i <= 0) {
+        i = 0;
+    }
+    if (i >= 4) {
+        i = 4;
+    }
+    D_8010C160_swing_n_swipe = i;
+    D_8010C162_swing_n_swipe = speed.v[GwPlayer[D_8010C144_swing_n_swipe].cpu_difficulty];
+    D_8010C164_swing_n_swipe = aim.v[GwPlayer[D_8010C144_swing_n_swipe].cpu_difficulty];
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80105EE0_swing_n_swipe);
 
@@ -105,9 +150,100 @@ void func_80106154_swing_n_swipe(omObjData *obj) {
     func_8010A3FC_swing_n_swipe();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80106290_swing_n_swipe);
+extern s16 D_8010BD48_swing_n_swipe;
+extern s16 D_8010C14A_swing_n_swipe[5];
+extern s16 D_8010C156_swing_n_swipe;
+extern s16 D_8010C15A_swing_n_swipe;
+void func_801072D0_swing_n_swipe(void);
+void func_8010897C_swing_n_swipe(void);
+void func_801092B4_swing_n_swipe(void);
+void func_801099E8_swing_n_swipe(void);
+void func_8010A780_swing_n_swipe(void);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801064A4_swing_n_swipe);
+void func_80106290_swing_n_swipe(omObjData *obj) {
+    s16 i;
+
+    D_8010BD48_swing_n_swipe--;
+    if (D_8010BD48_swing_n_swipe == 300) {
+        D_8010C148_swing_n_swipe = 2;
+        GMesCreate(0x1A, 10, 160, 56);
+    } else if (D_8010BD48_swing_n_swipe >= 0) {
+        func_8003F578_main((D_8010BD48_swing_n_swipe + 29) / 30);
+        func_801072D0_swing_n_swipe();
+        func_8010897C_swing_n_swipe();
+    } else {
+        D_8010C13C_swing_n_swipe = 1;
+        func_8003F5C0_main();
+        D_8010C156_swing_n_swipe = 1;
+        D_8010C15A_swing_n_swipe = 1;
+        D_8010C146_swing_n_swipe = 0;
+        D_8010C148_swing_n_swipe = 0;
+        HmfModelData[D_8010C140_swing_n_swipe->model[0]].unk06 = 0xFF;
+        func_800E5690_minigame(D_8010C140_swing_n_swipe, 0);
+        for (i = 0; i < 5; i++) {
+            D_8010C14A_swing_n_swipe[i] = 0;
+        }
+        obj->func = func_80105EE0_swing_n_swipe;
+    }
+    if (D_8010C13C_swing_n_swipe == 0) {
+        D_8010C13C_swing_n_swipe = 0;
+        func_8003F5C0_main();
+        D_8010C156_swing_n_swipe = 1;
+        D_8010C146_swing_n_swipe = 0;
+        D_8010C148_swing_n_swipe = 4;
+        for (i = 0; i < 5; i++) {
+            D_8010C14A_swing_n_swipe[i] = 0;
+        }
+        obj->func = func_80105EE0_swing_n_swipe;
+    }
+    func_801092B4_swing_n_swipe();
+    func_801099E8_swing_n_swipe();
+    func_8010A780_swing_n_swipe();
+}
+
+extern s32 D_800A178C_main[][6];
+extern s16 D_8010BD4A_swing_n_swipe;
+extern s16 D_8010BD4C_swing_n_swipe;
+void func_8010AA3C_swing_n_swipe(void);
+
+void func_801064A4_swing_n_swipe(omObjData *obj) {
+    s16 i;
+
+    switch (D_8010BD4A_swing_n_swipe) {
+        case 0:
+            if (D_8010C13C_swing_n_swipe == 0) {
+                D_8010C154_swing_n_swipe = 4;
+            } else if (D_8010C13C_swing_n_swipe == 1) {
+                D_8010C146_swing_n_swipe = 3;
+                D_8010C148_swing_n_swipe = 3;
+            }
+            D_8010BD4A_swing_n_swipe++;
+            break;
+        case 1:
+            if (D_8010BD4C_swing_n_swipe++ >= 90) {
+                D_8010BD4A_swing_n_swipe++;
+            }
+            break;
+        case 2:
+            if (D_8010C13C_swing_n_swipe == 0) {
+                func_800E5690_minigame(D_8010C140_swing_n_swipe, 6);
+                func_80045ED0_main(D_800A178C_main[GwPlayer[D_8010C144_swing_n_swipe].chr][0] | 0x35);
+            } else if (D_8010C13C_swing_n_swipe == 1) {
+                HuAudFXPlay(0x4F6);
+                func_800E5690_minigame(D_8010C140_swing_n_swipe, 7);
+                func_80045ED0_main(D_800A178C_main[GwPlayer[D_8010C144_swing_n_swipe].chr][0] | 0x38);
+                for (i = 0; i < 5; i++) {
+                    D_8010C14A_swing_n_swipe[i] = 4;
+                }
+            }
+            obj->func = func_80105EE0_swing_n_swipe;
+            break;
+    }
+    func_80106AD0_swing_n_swipe();
+    func_801092B4_swing_n_swipe();
+    func_801099E8_swing_n_swipe();
+    func_8010AA3C_swing_n_swipe();
+}
 
 void func_801066BC_swing_n_swipe(omObjData *obj) {
     WipeCreateOut(0, 16);
@@ -146,7 +282,34 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80106A
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801072D0_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80107CEC_swing_n_swipe);
+extern s16 D_8010C184_swing_n_swipe[5];
+void func_80107F00_swing_n_swipe(omObjData *);
+
+void func_80107CEC_swing_n_swipe(omObjData *obj) {
+    s16 i;
+
+    D_8010C170_swing_n_swipe[0].model = func_8000B108_main(0xA0109, 0x2B9);
+    D_8010C170_swing_n_swipe[0].unk02 = func_8000B108_main(9, 0x2B9);
+    for (i = 1; i < 5; i++) {
+        D_8010C170_swing_n_swipe[i].model = Hu3DModelLink(D_8010C170_swing_n_swipe[0].model);
+        D_8010C170_swing_n_swipe[i].unk02 = Hu3DModelLink(D_8010C170_swing_n_swipe[0].unk02);
+    }
+    for (i = 0; i < 5; i++) {
+        func_8001C8A8_main(D_8010C170_swing_n_swipe[i].model, 0);
+        Hu3DModelScaleSet(D_8010C170_swing_n_swipe[i].unk02, 1.5f, 1.0f, 1.5f);
+        func_8001C8A8_main(D_8010C170_swing_n_swipe[i].unk02, 0);
+    }
+    D_8010C184_swing_n_swipe[0] = func_8010B8EC_swing_n_swipe(0xA0102);
+    D_8010C184_swing_n_swipe[1] = func_8010B8EC_swing_n_swipe(0xA0103);
+    D_8010C184_swing_n_swipe[2] = func_8010B8EC_swing_n_swipe(0xA010A);
+    D_8010C184_swing_n_swipe[3] = func_8010B8EC_swing_n_swipe(0xA010B);
+    D_8010C184_swing_n_swipe[4] = func_8010B8EC_swing_n_swipe(0xA010C);
+    for (i = 0; i < 5; i++) {
+        func_8001C624_main(D_8010C170_swing_n_swipe[i].model, HmfModelData[D_8010C184_swing_n_swipe[0]].unk02, 0, 30, 2);
+    }
+    D_8010C148_swing_n_swipe = 0;
+    obj->func = func_80107F00_swing_n_swipe;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80107F00_swing_n_swipe);
 
@@ -166,14 +329,25 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A3FC_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A780_swing_n_swipe);
-
 typedef struct SwingBallSlot {
     /* 0x00 */ s16 model;
     /* 0x02 */ char unk02[6];
 } SwingBallSlot;
 extern u16 D_8010C15E_swing_n_swipe;
 extern SwingBallSlot D_8010C190_swing_n_swipe[];
+
+void func_8010A780_swing_n_swipe(void) {
+    s16 i;
+
+    if (D_8010C154_swing_n_swipe == 2) {
+        for (i = 0; i < 5; i++) {
+            HmfModelData[D_8010C190_swing_n_swipe[i].model].pos.x = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.x + cosdf(HmfModelData[D_8010C170_swing_n_swipe[i].model].rot.y + 270.0f) * 50.0f;
+            HmfModelData[D_8010C190_swing_n_swipe[i].model].pos.y = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.y + 140.0f;
+            HmfModelData[D_8010C190_swing_n_swipe[i].model].pos.z = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.z - sindf(HmfModelData[D_8010C170_swing_n_swipe[i].model].rot.y + 270.0f) * 50.0f;
+            HmfModelData[D_8010C190_swing_n_swipe[i].model].rot.y = HmfModelData[D_8010C170_swing_n_swipe[i].model].rot.y;
+        }
+    }
+}
 
 void func_8010A994_swing_n_swipe(void) {
     s16 ball = D_8010C15E_swing_n_swipe;
@@ -252,4 +426,26 @@ s32 func_8010BA40_swing_n_swipe(s16 index) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010BB88_swing_n_swipe);
+s32 func_8010BB88_swing_n_swipe(s16 index) {
+    f32 x;
+    f32 z;
+    f32 dx;
+    f32 dz;
+    s16 i;
+
+    x = HmfModelData[D_8010C170_swing_n_swipe[index].model].pos.x + cosdf(HmfModelData[D_8010C170_swing_n_swipe[index].model].rot.y - 90.0f) * 50.0f;
+    z = HmfModelData[D_8010C170_swing_n_swipe[index].model].pos.z - sindf(HmfModelData[D_8010C170_swing_n_swipe[index].model].rot.y - 90.0f) * 50.0f;
+    for (i = 0; i < 5; i++) {
+        if (index == i) {
+            continue;
+        }
+        dx = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.x;
+        dz = HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.z;
+        dx -= x;
+        dz -= z;
+        if (HuSqrtf(dx * dx + dz * dz) < 150.0f) {
+            return 1;
+        }
+    }
+    return 0;
+}

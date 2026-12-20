@@ -312,7 +312,23 @@ void func_801066E4_slapdown(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80106780_slapdown);
+typedef struct SlapdownCpuRate {
+    /* 0x00 */ s16 normal;
+    /* 0x02 */ s16 late;
+} SlapdownCpuRate;
+extern SlapdownCpuRate D_8010A760_slapdown[];
+
+void func_80106780_slapdown(omObjData *obj) {
+    if (D_8010AA30_slapdown == 1 && D_8010AA74_slapdown < 50) {
+        if ((rand8() + rand8()) % D_8010A760_slapdown[GwPlayer[obj->work[0]].cpu_difficulty].normal == 0 || D_8010AA74_slapdown < 2) {
+            D_800D5558_main[obj->work[3]] |= 0x8000;
+        }
+    } else {
+        if ((rand8() + rand8()) % D_8010A760_slapdown[GwPlayer[obj->work[0]].cpu_difficulty].late == 0) {
+            D_800D5558_main[obj->work[3]] |= 0x8000;
+        }
+    }
+}
 
 void func_80106900_slapdown(omObjData *obj) {
     SlapdownWork *wk[4];
@@ -642,7 +658,55 @@ void func_801080D0_slapdown(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", D_8010A984_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801080FC_slapdown);
+typedef struct SlapdownJudge {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 timer;
+    /* 0x06 */ s16 sound;
+} SlapdownJudge;
+extern SlapdownJudge D_8010AB34_slapdown;
+
+void func_801080FC_slapdown(omObjData *obj) {
+    SlapdownJudge *judge = &D_8010AB34_slapdown;
+
+    switch (D_8010AA6E_slapdown) {
+        case 0:
+            break;
+        case 1:
+            if (judge->timer < 60) {
+                if (judge->sound == 0) {
+                    HuAudFXPlay(0x479);
+                    judge->sound = 1;
+                }
+                judge->timer++;
+                func_80107FDC_slapdown(obj, judge->timer % 5);
+            } else {
+                if (judge->sound == 1) {
+                    HuAudFXPlay(0x47F);
+                    judge->sound = 2;
+                }
+                func_80107FDC_slapdown(obj, D_8010AA72_slapdown);
+                D_8010AA50_slapdown = 1;
+            }
+            break;
+        case 2:
+            break;
+        case 3:
+            break;
+        case 4:
+            break;
+        case 5:
+            break;
+        case 6:
+            break;
+        case 7:
+            break;
+        case 8:
+            break;
+        case 9:
+            break;
+    }
+}
 
 void func_8010820C_slapdown(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x4F0019, 0x2A9);

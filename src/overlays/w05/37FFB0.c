@@ -6144,7 +6144,33 @@ void func_8011614C_w05(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80116358_w05);
+void func_800DCA64_shared_board(s32);
+void func_800DC128_shared_board(s32);
+void func_80115C28_w05(s32);
+
+void func_80116358_w05(void) {
+    GW_SYSTEM *sys = &GwSystem;
+    GW_PLAYER *player = MBPlayerGet(-1);
+    f32 scale;
+
+    if (player->rev & 8) {
+        func_800DCA64_shared_board(sys->current_player_index);
+        GWBoardFlagSet(0x10);
+        GwSystem.slow_dice_flags &= ~(1 << sys->current_player_index);
+        MBDlgWinExec(-1, 0x4219);
+        if (D_80120870_w05[sys->current_player_index] != NULL) {
+            for (scale = 1.0f; scale >= 0.0f; scale -= 0.08f) {
+                HuVecCopyXYZ(&D_80120870_w05[sys->current_player_index]->scale, scale, scale, scale);
+                HuPrcVSleep();
+            }
+        }
+        func_80115C28_w05(sys->current_player_index);
+        player->rev &= ~0x28;
+        MBPlayerVibrate(-1, 2);
+        func_800DC128_shared_board(sys->current_player_index);
+        HuPrcSleep(15);
+    }
+}
 
 void func_801164B8_w05() {
     void *data;
@@ -6698,7 +6724,44 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_801192AC_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119610_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119A4C_w05);
+void func_80119A4C_w05(void) {
+    Object *obj;
+    SpaceData *space;
+    f32 angle;
+
+    switch ((s32)HuPrcCurrentGet()->user_data) {
+        case 0:
+            space = MBMasuGet(0x80);
+            obj = D_801207C4_w05;
+            break;
+        case 1:
+            space = MBMasuGet(0x6E);
+            obj = D_801207C4_w05;
+            break;
+        case 2:
+            space = MBMasuGet(0x86);
+            obj = D_801207C8_w05;
+            break;
+        default:
+            space = MBMasuGet(0x72);
+            obj = D_801207C8_w05;
+            break;
+    }
+    angle = 0.0f;
+    while (TRUE) {
+        obj->omObj1->rot.x = sindf(angle) * 5.0f;
+        angle += 45.0f;
+        if (angle < 360.0f) {
+            angle -= 360.0f;
+        }
+        if ((space->coords.x - obj->coords.x < 0.0f ? -(space->coords.x - obj->coords.x) : space->coords.x - obj->coords.x) <= 2.0f) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    obj->omObj1->rot.x = 0.0f;
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_80119BC4_w05);
 
@@ -6733,7 +6796,47 @@ INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011A8D8_w05);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011ABEC_w05);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011AD34_w05);
+extern Vec2f D_8011EF38_w05[];
+void func_800ED5E0_shared_board(Vec *, Vec *, Vec *, f32);
+
+s32 func_8011AD34_w05(s32 which) {
+    Vec pos[4];
+    GW_PLAYER *player;
+    SpaceData *space;
+    s32 id;
+    s32 count;
+    s32 i;
+
+    switch (which) {
+        case 0:
+            id = 0x36;
+            space = MBMasuGet(0x36);
+            break;
+        case 1:
+            id = 0x1B;
+            space = MBMasuGet(0x1B);
+            break;
+        case 2:
+            id = 0x43;
+            space = MBMasuGet(0x43);
+            break;
+        default:
+            id = 0x11;
+            space = MBMasuGet(0x11);
+            break;
+    }
+    for (i = 0, count = 0; i < 4; i++) {
+        player = MBPlayerGet(i);
+        if (id == MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+            HuVecCopy3F(&pos[i], &space->coords);
+            pos[i].x += D_8011EF38_w05[count].x;
+            pos[i].z += D_8011EF38_w05[count].y;
+            func_800ED5E0_shared_board(&player->player_obj->coords, &pos[i], &player->player_obj->coords, 2.0f);
+            count++;
+        }
+    }
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011AEA4_w05);
 

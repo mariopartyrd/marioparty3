@@ -234,7 +234,43 @@ void func_80106C68_all_fired_up(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106CDC_all_fired_up);
+typedef struct AllFiredUpWander {
+    /* 0x00 */ s8 count;
+    /* 0x01 */ char unk01[7];
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ f32 angle;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ char unk14[4];
+    /* 0x18 */ f32 speed;
+} AllFiredUpWander;
+
+void func_80106CDC_all_fired_up(omObjData *obj) {
+    AllFiredUpWander *work = obj->data;
+
+    if (D_801099C9_all_fired_up >= work->count) {
+        if (obj->trans.y > 0.0f) {
+            obj->trans.y -= 10.0f;
+            if (obj->trans.y < 0.0f) {
+                obj->trans.y = 0.0f;
+            }
+            work->unk10 = 0;
+            work->scale += 0.1f;
+            if (work->scale > 1.0f) {
+                work->scale = 1.0f;
+            }
+            Hu3DModelScaleSet(obj->model[1], work->scale, work->scale, work->scale);
+        }
+        if (func_800E6E9C_minigame() % 15 == 0) {
+            work->angle = (u8)(rand8() % 180) * 2;
+        }
+        if (HuSqrtf(obj->trans.x * obj->trans.x + obj->trans.z * obj->trans.z) >= 700.0f) {
+            work->angle = atan2df(-obj->trans.x, -obj->trans.z);
+        }
+        obj->trans.x += sindf(work->angle) * 5.0f * work->speed;
+        obj->trans.z += cosdf(work->angle) * 5.0f * work->speed;
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    }
+}
 
 void func_80106F04_all_fired_up(omObjData *obj) {
     AllFiredUpWork *work = obj->data;
@@ -687,4 +723,40 @@ void func_80109660_all_fired_up(omObjData *obj, f32 dist, s8 near) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801097B0_all_fired_up);
+typedef struct AllFiredUpGauge {
+    /* 0x00 */ char unk00[3];
+    /* 0x03 */ u8 unk03;
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05[3];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ char unk0C[0xA8];
+} AllFiredUpGauge; // sizeof 0xB4
+
+void func_801097B0_all_fired_up(omObjData *obj) {
+    AllFiredUpGauge *gauge;
+    s16 file1;
+    s16 group1;
+    s16 file2;
+    s16 group2;
+
+    obj->func = NULL;
+    file1 = func_8000B838_main(0x4A0001);
+    group1 = HuSprGrpCreate(1, 0);
+    func_80055024_main(group1, 0, file1, 0);
+    HuSprAttrReset(group1, 0, 0xFFFF);
+    HuSprAttrSet(group1, 0, 0x5000);
+    func_80054904_main(group1, 0, 160, 120);
+    file2 = func_8000B838_main(0x4A0002);
+    group2 = HuSprGrpCreate(1, 0);
+    func_80055024_main(group2, 0, file2, 0);
+    HuSprAttrReset(group2, 0, 0xFFFF);
+    HuSprAttrSet(group2, 0, 0x1000);
+    func_80054904_main(group2, 0, 160, 180);
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    obj->model[0] = func_8000B0A0_main(0x4A0000, 0x29D);
+    obj->data = gauge = HuMemAllocTag(sizeof(AllFiredUpGauge), 31000);
+    memset(gauge, 0, sizeof(AllFiredUpGauge));
+    gauge->unk03 = 1;
+    gauge->unk04 = 0;
+    gauge->unk08 = 0.5f;
+}

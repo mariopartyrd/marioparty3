@@ -27,7 +27,7 @@ typedef struct CoconutConkWork {
     /* 0x12 */ s16 unk_12;
     /* 0x14 */ s16 unk_14;
     /* 0x16 */ s16 unk_16;
-    /* 0x18 */ s32 unk_18;
+    /* 0x18 */ f32 unk_18;
     /* 0x1C */ s32 unk_1C;
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ s32 unk_24;
@@ -102,7 +102,7 @@ typedef struct MessyMemoryObjSlot {
     /* 0x2C */ char unk2C[0xC];
     /* 0x38 */ f32 unk38;
     /* 0x3C */ f32 unk3C;
-    /* 0x40 */ char unk40[2];
+    /* 0x40 */ s16 unk40;
     /* 0x42 */ u16 unk42;
     /* 0x44 */ f32 x;
     /* 0x48 */ f32 y;
@@ -262,7 +262,32 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_8011144
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010622C_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_801063FC_messy_memory);
+void func_8000BC48_main(u16, s32);
+void func_8010622C_messy_memory(omObjData *);
+
+void func_801063FC_messy_memory(omObjData *obj) {
+    MessyMemoryObjSlot *slot = &D_80111910_messy_memory[obj->work[0]];
+
+    if (obj->work[0] == 0) {
+        slot->x = 160.0f;
+        slot->y = 120.0f;
+        slot->unk40 = func_8000B838_main(0x3E0000);
+        slot->unk42 = InitEspriteSlot(slot->unk40, 0, 0);
+        func_8000BC48_main(slot->unk42, 0x4000);
+        func_8000BBD4_main(slot->unk42, slot->x, slot->y);
+        func_8000BCC8_main(slot->unk42, 0x5555);
+    }
+    if (obj->work[0] == 1) {
+        slot->x = 160.0f;
+        slot->y = 120.0f;
+        slot->unk40 = func_8000B838_main(0x3E0001);
+        slot->unk42 = InitEspriteSlot(slot->unk40, 0, 0);
+        func_8000BC48_main(slot->unk42, 0x4000);
+        func_8000BBD4_main(slot->unk42, slot->x, slot->y);
+        func_8000BCC8_main(slot->unk42, 0xFFFF);
+    }
+    obj->func = func_8010622C_messy_memory;
+}
 
 void func_80106588_messy_memory(void) {
     u8 i;
@@ -1093,7 +1118,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010ACE
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010AD40_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010B32C_messy_memory);
+extern s32 D_801111EC_messy_memory[][2];
+extern HuSprite_Unk84_Struct *D_80111660_messy_memory[];
+extern u8 D_80115D72_messy_memory[];
+extern u8 D_80111658_messy_memory[];
+void func_80106800_messy_memory(Gfx **, s32, s32);
+void func_8010AD40_messy_memory(omObjData *);
+
+void func_8010B32C_messy_memory(omObjData *obj) {
+    MessyMemoryObjSlot *slot;
+    s16 i;
+    s32 chr = GwPlayer[obj->work[0]].chr;
+
+    slot = &D_80111700_messy_memory[obj->work[0]];
+
+    slot->unk40 = func_8000B838_main(D_801111EC_messy_memory[chr][0]);
+    D_80111660_messy_memory[obj->work[0]] = func_80055194_main(slot->unk40);
+    for (i = 0; i < 4; i++) {
+        if (obj->work[0] == i) {
+            slot->x = D_80110FE0_messy_memory[obj->work[0]].x + 88.0f;
+            slot->y = D_80110FE0_messy_memory[obj->work[0]].y + 63.0f;
+        }
+    }
+    slot->unk5C = slot->unk60 = slot->unk18 = 0.1f;
+    D_80115D72_messy_memory[obj->work[0]] = 0xFF;
+    D_80111658_messy_memory[obj->work[0]] = 0;
+    if (obj->work[0] == 3) {
+        func_8001C8A8_main(func_8001AC8C_main(0, func_80106800_messy_memory, 2), 1);
+    }
+    obj->func = func_8010AD40_messy_memory;
+}
 
 void func_8010B4CC_messy_memory(void) {
     u16 type;
