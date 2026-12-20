@@ -494,7 +494,154 @@ void func_8010679C_eatsa_pizza(omObjData *obj) {
     func_800E4E30_minigame(obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801070E8_eatsa_pizza);
+extern s16 D_8010927A_eatsa_pizza[];
+extern s16 D_801092C0_eatsa_pizza[][5][7];
+u32 func_80108F4C_eatsa_pizza(void);
+void *func_801090B4_eatsa_pizza(s16, s16);
+void func_801083A8_eatsa_pizza(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, s32 *arg2);
+f32 atan2df(f32 y, f32 x);
+int abs(int);
+
+u16 func_801070E8_eatsa_pizza(omObjData *obj) {
+    PizzaSetupWork *data;
+    PizzaSetupCursor *cur;
+    s16 col;
+    s16 row;
+    s16 bestCol;
+    s16 bestRow;
+    u16 prevCol;
+    u16 prevRow;
+    u16 ret;
+    u16 found;
+    u16 *img;
+    f32 tx;
+    f32 ty;
+    f32 a;
+    f32 dx;
+    f32 dy;
+    f32 d;
+    f32 best;
+    f32 bx;
+    f32 by;
+    s16 x;
+    s16 y;
+    s32 t;
+    s32 i;
+    s32 j;
+    s32 r;
+    s32 m;
+    s16 v;
+
+    found = 0;
+    best = 65536.0f;
+    func_801083A8_eatsa_pizza(obj, (func_800E1BA8_minigame_ObjData **)&data, (s32 *)&cur);
+    ret = ((s32)func_80108F4C_eatsa_pizza() % (9 - cur->dif * 2) == 0) << 15;
+    if (cur->unk2A >= 4) {
+        a = cur->comAngle + 60.0 - (s32)((func_80108F4C_eatsa_pizza() & 1) * 120);
+        if (a > 360.0) {
+            a -= 360.0;
+        }
+        if (a < 0.0) {
+            a += 360.0;
+        }
+        cur->comAngle = a;
+        cur->unk28 = (func_80108F4C_eatsa_pizza() & 7) + 5;
+    }
+    if (data->angle != cur->comAngle) {
+        return ret;
+    }
+    if (--cur->unk28 != 0) {
+        return ret;
+    }
+    if (cur->side != 0) {
+        tx = cur->x;
+    } else {
+        tx = cur->x + 160.0f;
+    }
+    a = data->angle + (f32)(s32)(func_80108F4C_eatsa_pizza() - 0x8000) * (1.0 / 32768.0) * 20.0;
+    tx = tx - (sindf(a) * 4.0);
+    ty = (cur->y + 120.0f) - (cosdf(a) * 4.0);
+    if (cur->prevCol == -1 || cur->prevRow == -1) {
+        cur->prevCol = cur->col;
+        cur->prevRow = cur->row;
+    }
+    col = cur->prevCol;
+    row = cur->prevRow;
+    if (D_801092C0_eatsa_pizza[cur->side][col][row] != 0) {
+        // The do-while is needed to match (register allocation).
+        do {
+            img = func_801090B4_eatsa_pizza(D_8010927A_eatsa_pizza[cur->side], 0);
+            for (j = 0; j < 32; j++) {
+                t = j + 8;
+                y = (row << 5) + t;
+                for (i = 0; i < 32; i++) {
+                    x = (col << 5) + i;
+                    if (img[(u16)(x + y * 160)] & 1) {
+                        dx = tx - x;
+                        dy = ty - y;
+                        d = sqrtf(dx * dx + dy * dy);
+                        if (!(best < d)) {
+                            cur->unk28 = (func_80108F4C_eatsa_pizza() & 3) + 3;
+                            best = d;
+                            bx = x;
+                            by = y;
+                        }
+                    }
+                }
+            }
+        } while (0);
+    } else {
+        r = func_80108F4C_eatsa_pizza() & 1;
+        while ((++r) < 7) {
+            prevCol = D_80109268_eatsa_pizza[cur->side][cur->slot ^ 1]->prevCol;
+            prevRow = D_80109268_eatsa_pizza[cur->side][cur->slot ^ 1]->prevRow;
+            for (i = r; i >= -r; i--) {
+                j = r - abs(i);
+                for (m = 0; m < 2; m++, j = -j) {
+                    x = col - i;
+                    y = row - j;
+                    if (x < 0 || y < 0 || x >= 5 || y >= 7 || (x == (s16)prevCol && y == (s16)prevRow)) {
+                        continue;
+                    }
+                    dx = (tx - (x << 5)) + 16.0f;
+                    dy = (ty - (y << 5)) + 24.0f;
+                    d = sqrtf(dx * dx + dy * dy);
+                    if (!(best < d)) {
+                        v = D_801092C0_eatsa_pizza[cur->side][x][y];
+                        if (v != 0) {
+                            best = d;
+                            found = v;
+                            bestCol = x;
+                            bestRow = y;
+                        }
+                    }
+                }
+            }
+            if (found != 0) {
+                break;
+            }
+        }
+        if (found != 0) {
+            cur->prevCol = bestCol;
+            cur->prevRow = bestRow;
+        } else {
+            cur->prevCol = prevCol;
+            cur->prevRow = prevRow;
+        }
+        bx = (bestCol << 5) + 16;
+        by = (bestRow << 5) + 24;
+        cur->unk28 = (func_80108F4C_eatsa_pizza() & 7) + 5;
+    }
+    a = atan2df(tx - bx, ty - by);
+    if (a > 360.0) {
+        a -= 360.0;
+    }
+    if (a < 0.0) {
+        a += 360.0;
+    }
+    cur->comAngle = a;
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801078C4_eatsa_pizza);
 
