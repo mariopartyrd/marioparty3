@@ -101,4 +101,41 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010C738_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010CDE4_fridged_bridges);
+typedef struct FridgedDrawModel {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ s16 active;
+    /* 0x12 */ char unk12[0x2A];
+    /* 0x3C */ void **dlist;
+    /* 0x40 */ char unk40[0x9C];
+} FridgedDrawModel; // sizeof 0xDC
+
+typedef struct FridgedGfxCmd {
+    /* 0x00 */ u32 w0;
+    /* 0x04 */ void *w1;
+} FridgedGfxCmd;
+
+typedef struct FridgedDrawSet {
+    /* 0x000 */ char unk00[0x18];
+    /* 0x018 */ u16 count[3];
+    /* 0x020 */ FridgedDrawModel model[3];
+    /* 0x2B4 */ char unk2B4[4];
+    /* 0x2B8 */ FridgedGfxCmd gfx[3][100];
+} FridgedDrawSet;
+
+void func_8010CDE4_fridged_bridges(u16 index, FridgedDrawSet *set, FridgedDrawModel *src, u16 part) {
+    FridgedGfxCmd *gfx;
+    u16 i;
+
+    if (set->count[index] == 0) {
+        set->model[index] = *src;
+        *set->model[index].dlist = set->gfx[index];
+        set->model[index].active = 1;
+    }
+    i = index; // the copy is required to match
+    if (set->count[i] == 0) {
+        gfx = set->gfx[i];
+        gfx->w0 = 0xDE000000;
+        gfx->w1 = src->dlist[part];
+        set->count[i]++;
+    }
+}
