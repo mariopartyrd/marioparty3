@@ -482,7 +482,11 @@ void opMotionTimeSet(s32 index, u32 frame) {
     func_8001C6A8_main(D_80115630_opening[index].unk_00, frame);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opMotionEndWait);
+void opMotionEndWait(s32 index) {
+    while (HmfModelData[D_80115630_opening[index].unk_00].unk40 != D_800CCF58_main[HmfModelData[D_80115630_opening[index].unk_00].unk02].unk02) {
+        HuPrcVSleep();
+    }
+}
 
 s32 opMotionEndCheck(s32 index) {
     s16 model = D_80115630_opening[index].unk_00;
@@ -730,7 +734,39 @@ void func_80107EBC_opening(s32 arg0, s16 arg1) {
     func_8005BE30_main(D_801171B8_opening[arg0].unk_00, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80107EF4_opening);
+typedef struct OpeningDebugCam {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ Vec at;
+    /* 0x20 */ Vec up;
+} OpeningDebugCam;
+
+u16 func_80107EF4_opening(s32 arg0) {
+    char buf[256];
+    OpeningDebugCam *cam;
+
+    HuPrcSleep(3);
+    while (TRUE) {
+        if (D_800D5558_main[0] & 0xD010) {
+            sprintf(buf, "\n%d\n", arg0);
+            break;
+        }
+        if (D_800D5558_main[0] & 0x2000) {
+            cam = *(OpeningDebugCam **)((u8 *)HmfModelData[gCameraList->unk4].hmf + 0xBC);
+            sprintf(buf, "POS:%4.2f,%4.2f,%4.2f", cam->pos.x, cam->pos.y, cam->pos.z);
+            print8(16, 180, buf);
+            sprintf(buf, "A T:%4.2f,%4.2f,%4.2f", cam->at.x, cam->at.y, cam->at.z);
+            print8(16, 190, buf);
+            sprintf(buf, "U P:%4.2f,%4.2f,%4.2f", cam->up.x, cam->up.y, cam->up.z);
+            print8(16, 200, buf);
+        } else {
+            sprintf(buf, "%d", arg0);
+            print8(16, 220, buf);
+        }
+        HuPrcVSleep();
+    }
+    return D_800D5558_main[0];
+}
 
 void opDemoEventSetup(void) {
     func_801061F0_opening();
@@ -821,7 +857,12 @@ void opDemoCharCreate(s32 index, s32 dataNum, f32 x, f32 y, f32 z) {
     opMotionFlagSet(index, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opDemoShadowCreate);
+void opDemoShadowCreate(s32 index, f32 x, f32 y, f32 z) {
+    opModelCreate(index, 9, 0x229);
+    opModelPosSet(index, x, y, z);
+    opModelRotSet(index, 0.0f, 0.0f, 0.0f);
+    opModelScaleSet(index, 1.0f, 1.0f, 1.0f);
+}
 
 void opDemoModelKill(void) {
     opModelKillAll();
@@ -913,9 +954,91 @@ f32 func_80111490_opening(f32 current, f32 x, f32 z, f32 rate) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111580_opening);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_801117D4_opening);
+extern Vec D_80117378_opening;
+extern s32 D_80117384_opening;
+void func_80111F58_opening(s16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111984_opening);
+s16 func_801117D4_opening(s32 arg0, s32 arg1) {
+    s16 model;
+    HmfData *hmf;
+    OpSwirlWork *work;
+    OpSwirlParticle *particle;
+    f32 radius;
+    f32 radiusSpeed;
+    f32 angleSpeed;
+    s16 i;
+
+    HuVecCopyXYZ(&D_80117378_opening, 0.0f, 0.0f, 0.0f);
+    D_80117384_opening = 0;
+    model = func_8000B108_main(arg0, arg1);
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_80013390_main(model, -1, 0, func_80111F58_opening);
+    hmf = HmfModelData[model].hmf;
+    work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    particle = work->particles;
+    work->duration = 30.0f;
+    work->totalAngle = 720.0f;
+    work->maxRadius = 80.0f;
+    work->riseSpeed = 5.0f;
+    radius = work->maxRadius / 10.0f;
+    radiusSpeed = (work->maxRadius - radius) / work->duration;
+    angleSpeed = work->totalAngle / work->duration;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        particle->angle = particle->pos.x = particle->pos.y = particle->pos.z = 0.0f;
+        particle->radius = radius;
+        particle->radiusSpeed = radiusSpeed;
+        particle->angleSpeed = angleSpeed;
+        particle->height = particle->xzScale = particle->yScale = 0.0f;
+        particle->riseAngle = 180.0f;
+    }
+    return model;
+}
+
+void func_80112120_opening(s16);
+
+s16 func_80111984_opening(s32 arg0, s32 arg1) {
+    s16 model;
+    HmfData *hmf;
+    OpSwirlWork *work;
+    OpSwirlParticle *particle;
+    f32 radius;
+    f32 radiusSpeed;
+    f32 angleSpeed;
+    s16 i;
+
+    HuVecCopyXYZ(&D_80117378_opening, 0.0f, 0.0f, 0.0f);
+    D_80117384_opening = 0;
+    model = func_8000B108_main(arg0, arg1);
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_80013390_main(model, -1, 0, func_80112120_opening);
+    hmf = HmfModelData[model].hmf;
+    work = (OpSwirlWork *)HmfModelData[model].unkBC;
+    particle = work->particles;
+    work->duration = 30.0f;
+    work->totalAngle = 720.0f;
+    work->maxRadius = 80.0f;
+    work->riseSpeed = 5.0f;
+    radius = work->maxRadius / 10.0f;
+    radiusSpeed = (work->maxRadius - radius) / work->duration;
+    angleSpeed = work->totalAngle / work->duration;
+    for (i = 0; i < hmf->unk1A; i++, particle++) {
+        particle->angle = particle->pos.x = particle->pos.y = particle->pos.z = 0.0f;
+        particle->radius = radius;
+        particle->radiusSpeed = radiusSpeed;
+        particle->angleSpeed = angleSpeed;
+        particle->height = particle->xzScale = particle->yScale = 0.0f;
+        particle->riseAngle = 180.0f;
+    }
+    return model;
+}
 
 s32 func_80111B34_opening(u32 seed) {
     u32 hi;
@@ -1108,7 +1231,18 @@ void opTitleSetup(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opTitleSprMain);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opTitleKill);
+void opTitleKill(void) {
+    opSprKill(5);
+    opSprKill(4);
+    opSprKill(3);
+    opSprKill(2);
+    opSprKill(1);
+    opSprKill(0);
+    opContErrorKill();
+    opDemoObjKillAll();
+    opDemoModelKill();
+    opDemoSprKill();
+}
 
 void func_80112944_opening(void) {
     s32 i;
@@ -1626,4 +1760,16 @@ void opContErrorDispOff(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opContErrorKill);
+extern u16 D_80117752_opening;
+
+void opContErrorKill(void) {
+    u16 *id;
+    s16 *spr;
+
+    if (GWContErrorGet() == 0) {
+        id = &D_80117752_opening;
+        spr = (s16 *)id - 1;
+        func_8000C184_main(*id);
+        HuSprKill(*spr);
+    }
+}

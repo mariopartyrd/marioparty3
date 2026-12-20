@@ -270,9 +270,40 @@ void func_801059A0_snowball_summit(void) {
     func_8010F42C_snowball_summit();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_801059BC_snowball_summit);
+Gfx **func_801059BC_snowball_summit(Gfx **gfxp) {
+    Gfx *gfx;
+    s32 mode = 0x200404;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105AA0_snowball_summit);
+    gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, mode);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    *gfxp = gfx;
+    return gfxp;
+}
+
+Gfx **func_80105AA0_snowball_summit(Gfx **gfxp) {
+    Gfx *gfx;
+    s32 mode = 0x200404;
+
+    gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, mode);
+    gDPSetCombine(gfx++, 0x119623, 0xFF2FFFFF);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetRenderMode(gfx++, 0x504240, 0);
+    *gfxp = gfx;
+    return gfxp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105B6C_snowball_summit);
 
@@ -313,7 +344,63 @@ f32 func_80105C14_snowball_summit(f32 x) {
     return 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105D64_snowball_summit);
+#define SN_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
+#define SN_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
+void func_80105D64_snowball_summit(s32 *arg0, Vec *to, s32 arg2) {
+    Vec *from = (Vec *)arg0;
+    Vec *out = (Vec *)arg2;
+    Vec d;
+    Vec a;
+    Vec b;
+    f32 len;
+    f32 yaw;
+    f32 pitch;
+
+    a.x = from->x;
+    a.y = from->y;
+    a.z = from->z;
+    b.x = to->x;
+    b.y = to->y;
+    b.z = to->z;
+    d.x = b.x - a.x;
+    d.y = b.y - a.y;
+    d.z = b.z - a.z;
+    len = HuSqrtf(d.x * d.x + d.z * d.z);
+    if (SN_IS_ZERO(len)) {
+        len = 0.0f;
+        yaw = 0.0f;
+        if (!(d.y > 0.0001f) && d.y < 0.0001f) {
+            pitch = 0.0f;
+        } else {
+            pitch = 180.0f;
+        }
+    } else {
+        if (d.x != 0.0f && d.z != 0.0f) {
+            yaw = func_80105C14_snowball_summit(d.x / d.z) * 57.29577951308232;
+        } else if (d.z == 0.0f) {
+            yaw = (d.x >= 0.0f) ? 90.0f : 270.0f;
+        } else {
+            yaw = 0.0f;
+        }
+        if (d.z < 0.0f) {
+            yaw -= 180.0f;
+        }
+        if (len != 0.0f && d.y != 0.0f) {
+            pitch = func_80105C14_snowball_summit(d.y / len) * 57.29577951308232;
+        } else {
+            pitch = 0.0f;
+        }
+        yaw = SN_WRAP360(yaw);
+        pitch = SN_WRAP360(pitch + 90.0f);
+    }
+    if (SN_IS_ZERO(pitch)) {
+        pitch = 0.0f;
+    }
+    len = HuSqrtf(d.y * d.y + len * len);
+    out->z = yaw;
+    out->x = len;
+}
 
 void func_801060E0_snowball_summit(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
     fontcolor = arg3 & 0xFFFF;

@@ -49,7 +49,188 @@ void func_80105F30_selmenu(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
     Center.z = arg6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80105FC8_selmenu);
+extern s16 D_800CDA7C_main[];
+extern u16 D_800D5558_main[4];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+extern s8 D_8010A1F8_selmenu[];
+extern s8 D_8010A1FC_selmenu[];
+extern u16 D_8010A274_selmenu[];
+extern u16 D_8010A27C_selmenu[];
+extern u16 D_8010A284_selmenu[];
+
+void func_80105FC8_selmenu(void) {
+    s32 i;
+    s32 t;
+    s8 x;
+    s8 y;
+
+    for (i = 0; i < 4; i++) {
+        D_8010A270_selmenu[i] = 0;
+        if (!CheckControllerRead(i) || WipeStatGet() == 1) {
+            continue;
+        }
+        x = D_800CBB6E_main[i];
+        y = D_800D20A1_main[i];
+        if (D_800D5558_main[i] & 0x808) {
+            D_8010A270_selmenu[i] |= 1;
+        }
+        if (D_800D5558_main[i] & 0x404) {
+            D_8010A270_selmenu[i] |= 2;
+        }
+        if (D_800D5558_main[i] & 0x202) {
+            D_8010A270_selmenu[i] |= 4;
+        }
+        if (D_800D5558_main[i] & 0x101) {
+            D_8010A270_selmenu[i] |= 8;
+        }
+        if (y < -10) {
+            t = D_8010A1FC_selmenu[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_8010A270_selmenu[i] |= 2;
+            }
+        }
+        if (y > 10) {
+            t = D_8010A1FC_selmenu[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_8010A270_selmenu[i] |= 1;
+            }
+        }
+        if (x < -10) {
+            t = D_8010A1F8_selmenu[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_8010A270_selmenu[i] |= 4;
+            }
+        }
+        if (x > 10) {
+            t = D_8010A1F8_selmenu[i];
+            if (t < 0) {
+                t = -t;
+            }
+            if (t < 10) {
+                D_8010A270_selmenu[i] |= 8;
+            }
+        }
+        D_8010A1F8_selmenu[i] = x;
+        D_8010A1FC_selmenu[i] = y;
+        if (D_800D5558_main[i] & 0x2000) {
+            D_8010A270_selmenu[i] |= 0x40;
+        }
+        if ((D_800CDA7C_main[i] & 0x808) || y > 10) {
+            if (D_8010A274_selmenu[i] & 1) {
+                D_8010A27C_selmenu[i]++;
+                if (D_8010A27C_selmenu[i] >= 16) {
+                    D_8010A27C_selmenu[i] = 15;
+                }
+            } else {
+                D_8010A27C_selmenu[i] = 0;
+            }
+            if (D_8010A274_selmenu[i] != 1) {
+                D_8010A284_selmenu[i] = 0;
+                D_8010A27C_selmenu[i] = 0;
+            }
+            D_8010A274_selmenu[i] = 1;
+            if (D_8010A27C_selmenu[i] == 15) {
+                if (D_8010A284_selmenu[i] == 0) {
+                    D_8010A270_selmenu[i] |= 1;
+                    D_8010A284_selmenu[i] = 2;
+                } else {
+                    D_8010A284_selmenu[i]--;
+                }
+            }
+        } else if ((D_800CDA7C_main[i] & 0x404) || y < -10) {
+            if (D_8010A274_selmenu[i] & 2) {
+                D_8010A27C_selmenu[i]++;
+                if (D_8010A27C_selmenu[i] >= 16) {
+                    D_8010A27C_selmenu[i] = 15;
+                }
+            } else {
+                D_8010A27C_selmenu[i] = 0;
+            }
+            if (D_8010A274_selmenu[i] != 2) {
+                D_8010A284_selmenu[i] = 0;
+                D_8010A27C_selmenu[i] = 0;
+            }
+            D_8010A274_selmenu[i] = 2;
+            if (D_8010A27C_selmenu[i] == 15) {
+                if (D_8010A284_selmenu[i] == 0) {
+                    D_8010A270_selmenu[i] |= 2;
+                    D_8010A284_selmenu[i] = 2;
+                } else {
+                    D_8010A284_selmenu[i]--;
+                }
+            }
+        } else if ((D_800CDA7C_main[i] & 0x202) || x < -10) {
+            if (D_8010A274_selmenu[i] & 4) {
+                D_8010A27C_selmenu[i]++;
+                if (D_8010A27C_selmenu[i] >= 16) {
+                    D_8010A27C_selmenu[i] = 15;
+                }
+            } else {
+                D_8010A27C_selmenu[i] = 0;
+            }
+            if (D_8010A274_selmenu[i] != 4) {
+                D_8010A284_selmenu[i] = 0;
+                D_8010A27C_selmenu[i] = 0;
+            }
+            D_8010A274_selmenu[i] = 4;
+            if (D_8010A27C_selmenu[i] == 15) {
+                if (D_8010A284_selmenu[i] == 0) {
+                    D_8010A270_selmenu[i] |= 4;
+                    D_8010A284_selmenu[i] = 2;
+                } else {
+                    D_8010A284_selmenu[i]--;
+                }
+            }
+        } else if ((D_800CDA7C_main[i] & 0x101) || x > 10) {
+            if (D_8010A274_selmenu[i] & 8) {
+                D_8010A27C_selmenu[i]++;
+                if (D_8010A27C_selmenu[i] >= 16) {
+                    D_8010A27C_selmenu[i] = 15;
+                }
+            } else {
+                D_8010A27C_selmenu[i] = 0;
+            }
+            if (D_8010A274_selmenu[i] != 8) {
+                D_8010A284_selmenu[i] = 0;
+                D_8010A27C_selmenu[i] = 0;
+            }
+            D_8010A274_selmenu[i] = 8;
+            if (D_8010A27C_selmenu[i] == 15) {
+                if (D_8010A284_selmenu[i] == 0) {
+                    D_8010A270_selmenu[i] |= 8;
+                    D_8010A284_selmenu[i] = 2;
+                } else {
+                    D_8010A284_selmenu[i]--;
+                }
+            }
+        } else {
+            D_8010A27C_selmenu[i] = 0;
+        }
+        if (D_800D5558_main[i] & 0x8000) {
+            D_8010A270_selmenu[i] |= 0x10;
+        }
+        if (D_800D5558_main[i] & 0x4000) {
+            D_8010A270_selmenu[i] |= 0x20;
+        }
+        if (D_800D5558_main[i] & 0x1000) {
+            D_8010A270_selmenu[i] |= 0x80;
+        }
+        if ((D_800CDA7C_main[i] & 0x30) == 0x30) {
+            omOvlReturnEx(0);
+            return;
+        }
+    }
+}
 
 extern s32 omprevovl;
 extern u8 D_8010A1B4_selmenu[8];

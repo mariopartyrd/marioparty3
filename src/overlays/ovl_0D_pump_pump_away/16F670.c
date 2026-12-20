@@ -311,9 +311,40 @@ void func_801059A0_pump_pump_away(void) {
     func_80110D28_pump_pump_away();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801059BC_pump_pump_away);
+Gfx **func_801059BC_pump_pump_away(Gfx **gfxp) {
+    Gfx *gfx;
+    s32 mode = 0x200404;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105AA0_pump_pump_away);
+    gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, mode);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    *gfxp = gfx;
+    return gfxp;
+}
+
+Gfx **func_80105AA0_pump_pump_away(Gfx **gfxp) {
+    Gfx *gfx;
+    s32 mode = 0x200404;
+
+    gfx = *gfxp;
+
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, mode);
+    gDPSetCombine(gfx++, 0x119623, 0xFF2FFFFF);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetRenderMode(gfx++, 0x504240, 0);
+    *gfxp = gfx;
+    return gfxp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105B6C_pump_pump_away);
 
@@ -408,7 +439,61 @@ f32 func_80105D94_pump_pump_away(f32 x) {
     return 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105EE4_pump_pump_away);
+#define PP_IS_ZERO(x) (((x) <= 0.002f) & ((x) >= -0.002f))
+#define PP_WRAP360(x) ((x) >= 360.0f ? (x) - 360.0f : ((x) < 0.0f ? (x) + 360.0f : (x)))
+
+void func_80105EE4_pump_pump_away(Vec *from, Vec *to, Vec *out) {
+    Vec d;
+    Vec a;
+    Vec b;
+    f32 len;
+    f32 yaw;
+    f32 pitch;
+
+    a.x = from->x;
+    a.y = from->y;
+    a.z = from->z;
+    b.x = to->x;
+    b.y = to->y;
+    b.z = to->z;
+    d.x = b.x - a.x;
+    d.y = b.y - a.y;
+    d.z = b.z - a.z;
+    len = HuSqrtf(d.x * d.x + d.z * d.z);
+    if (PP_IS_ZERO(len)) {
+        len = 0.0f;
+        yaw = 0.0f;
+        if (!(d.y > 0.0001f) && d.y < 0.0001f) {
+            pitch = 0.0f;
+        } else {
+            pitch = 180.0f;
+        }
+    } else {
+        if (d.x != 0.0f && d.z != 0.0f) {
+            yaw = func_80105D94_pump_pump_away(d.x / d.z) * 57.29577951308232;
+        } else if (d.z == 0.0f) {
+            yaw = (d.x >= 0.0f) ? 90.0f : 270.0f;
+        } else {
+            yaw = 0.0f;
+        }
+        if (d.z < 0.0f) {
+            yaw -= 180.0f;
+        }
+        if (len != 0.0f && d.y != 0.0f) {
+            pitch = func_80105D94_pump_pump_away(d.y / len) * 57.29577951308232;
+        } else {
+            pitch = 0.0f;
+        }
+        yaw = PP_WRAP360(yaw);
+        pitch = PP_WRAP360(pitch + 90.0f);
+    }
+    if (PP_IS_ZERO(pitch)) {
+        pitch = 0.0f;
+    }
+    len = HuSqrtf(d.y * d.y + len * len);
+    out->z = yaw;
+    out->x = len;
+}
 
 void func_80106260_pump_pump_away(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
     fontcolor = arg3 & 0xFFFF;
@@ -423,7 +508,44 @@ void func_801066F0_pump_pump_away(void) {
     omAddObj(200, 3, 0, -1, func_8010654C_pump_pump_away);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80106724_pump_pump_away);
+void func_80106724_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot34 *first;
+    PumpPumpAwaySlot34 *second;
+    f32 d;
+
+    switch (D_801116F4_pump_pump_away) {
+        case 4:
+            first = &D_80111978_pump_pump_away[0];
+            second = &D_80111978_pump_pump_away[1];
+            if (first->unk_18 - second->unk_18 > 0.0f) {
+                obj->trans.y -= first->unk_20 * 0.9;
+            } else {
+                obj->trans.y -= second->unk_20 * 0.9;
+            }
+            if (obj->trans.y < -3000.0f) {
+                obj->trans.y = -3000.0f;
+            }
+            break;
+        case 6:
+            if (D_80113530_pump_pump_away < 2) {
+                break;
+            }
+        case 7:
+            obj->trans.x = obj->trans.y = 0.0f;
+            obj->trans.z = -1100.0f;
+            break;
+        case 0:
+            break;
+        case 1:
+            break;
+        case 2:
+            break;
+        case 3:
+            break;
+        case 5:
+            break;
+    }
+}
 
 void func_8010682C_pump_pump_away(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x2E0003, 0x289);
@@ -436,7 +558,44 @@ void func_80106894_pump_pump_away(void) {
     omAddObj(250, 1, 0, -1, func_8010682C_pump_pump_away);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801068C8_pump_pump_away);
+void func_801068C8_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot34 *first;
+    PumpPumpAwaySlot34 *second;
+    f32 d;
+
+    switch (D_801116F4_pump_pump_away) {
+        case 4:
+            first = &D_80111978_pump_pump_away[0];
+            second = &D_80111978_pump_pump_away[1];
+            if (first->unk_18 - second->unk_18 > 0.0f) {
+                obj->trans.y -= first->unk_20 * 0.8;
+            } else {
+                obj->trans.y -= second->unk_20 * 0.8;
+            }
+            if (obj->trans.y < -3000.0f) {
+                obj->trans.y = -3000.0f;
+            }
+            break;
+        case 6:
+            if (D_80113530_pump_pump_away < 2) {
+                break;
+            }
+        case 7:
+            obj->trans.x = obj->trans.y = 0.0f;
+            obj->trans.z = -1290.0f;
+            break;
+        case 0:
+            break;
+        case 1:
+            break;
+        case 2:
+            break;
+        case 3:
+            break;
+        case 5:
+            break;
+    }
+}
 
 void func_801069D0_pump_pump_away(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x2E0004, 0x289);
@@ -1309,7 +1468,17 @@ void func_80110290_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_801102E4_pump_pump_away);
+void func_801102E4_pump_pump_away(omObjData *obj) {
+    if (D_801116FC_pump_pump_away != 0) {
+        func_8003F578_main((D_801116FC_pump_pump_away-- + 28) / 30);
+    } else {
+        func_8003F5C0_main();
+        D_801116FC_pump_pump_away = 90;
+        obj->func = func_80110290_pump_pump_away;
+        D_801116F8_pump_pump_away = 1;
+        D_800D6A58_main = 1;
+    }
+}
 
 void func_8011038C_pump_pump_away(omObjData *obj) {
     GMesCreate(0x1A, 0xA, 0xA0, 0x1C);

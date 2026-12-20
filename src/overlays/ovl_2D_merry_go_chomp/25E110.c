@@ -289,7 +289,34 @@ s32 func_80105F40_merry_go_chomp(omObjData *obj, f32 target) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106054_merry_go_chomp);
+void func_80106054_merry_go_chomp(Gfx **gfxp, s32 arg1, s32 arg2) {
+    Gfx *gfx;
+    s32 i;
+    s32 x;
+    s32 y;
+
+    gfx = *gfxp;
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    gDPLoadTLUT_pal256(gfx++, D_8010C414_merry_go_chomp->unk0C);
+    i = 0;
+    y = 180;
+    x = 0;
+    for (; i < 0x3C; i += 4) {
+        gDPLoadTextureTile(gfx++, D_8010C414_merry_go_chomp->unk08, G_IM_FMT_CI, G_IM_SIZ_8b, 320, 0, 0, i, 320, i + 4, 0,
+                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 320 << 2, 4 << 2);
+        gSPTextureRectangle(gfx++, x << 2, (y + i) << 2, (x + 320) << 2, (y + i + 4) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+    }
+    *gfxp = gfx;
+}
 
 void func_8010637C_merry_go_chomp(void) {
 }
@@ -394,7 +421,128 @@ void func_80106B9C_merry_go_chomp(omObjData *obj, s8 motion) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106CC4_merry_go_chomp);
+extern s8 D_8010DECC_merry_go_chomp[];
+extern s8 D_8010C4BE_merry_go_chomp[4];
+
+s32 func_80106CC4_merry_go_chomp(omObjData *obj) {
+    CoconutConkWork *w;
+    CoconutConkWork *p;
+    s8 sel;
+    f32 rot;
+
+    w = &D_8010C500_merry_go_chomp[obj->work[0] + 5];
+    sel = 99;
+    p = &D_8010C500_merry_go_chomp[25];
+    rot = func_801059BC_merry_go_chomp(p->obj->rot.y, -120.0f);
+    if (!(GwPlayer[obj->work[0]].stat & 1)) {
+        switch (D_8010C4CE_merry_go_chomp) {
+            case 0:
+                if ((rot >= 324.0f) | (rot < 36.0f)) {
+                    sel = 0;
+                }
+                if ((rot >= 36.0f) & (rot < 108.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 108.0f) & (rot < 180.0f)) {
+                    sel = 2;
+                }
+                if ((rot >= 180.0f) & (rot < 252.0f)) {
+                    sel = 3;
+                }
+                if ((rot >= 252.0f) & (rot < 324.0f)) {
+                    sel = 4;
+                }
+                break;
+            case 1:
+                if ((rot >= 315.0f) | (rot < 45.0f)) {
+                    sel = 0;
+                }
+                if ((rot >= 45.0f) & (rot < 135.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 135.0f) & (rot < 225.0f)) {
+                    sel = 2;
+                }
+                if ((rot >= 225.0f) & (rot < 315.0f)) {
+                    sel = 3;
+                }
+                break;
+            case 2:
+                if ((rot >= 300.0f) | (rot < 60.0f)) {
+                    sel = 0;
+                }
+                if ((rot >= 60.0f) & (rot < 180.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 180.0f) & (rot < 300.0f)) {
+                    sel = 2;
+                }
+                break;
+        }
+    } else {
+        switch (D_8010C4CE_merry_go_chomp) {
+            case 0:
+                if ((rot >= 324.0f) | (rot < 36.0f)) {
+                    sel = 0;
+                }
+                if ((rot >= 36.0f) & (rot < 108.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 108.0f) & (rot < 180.0f)) {
+                    sel = 2;
+                }
+                if ((rot >= 180.0f) & (rot < 252.0f)) {
+                    sel = 3;
+                }
+                if ((rot >= 252.0f) & (rot < 324.0f)) {
+                    sel = 4;
+                }
+                break;
+            case 1:
+                if (rot >= 315.0f) {
+                    sel = 0;
+                }
+                if ((rot >= 45.0f) & (rot < 90.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 135.0f) & (rot < 180.0f)) {
+                    sel = 2;
+                }
+                if ((rot >= 225.0f) & (rot < 270.0f)) {
+                    sel = 3;
+                }
+                break;
+            case 2:
+                if (rot >= 300.0f) {
+                    sel = 0;
+                }
+                if ((rot >= 60.0f) & (rot < 120.0f)) {
+                    sel = 1;
+                }
+                if ((rot >= 180.0f) & (rot < 240.0f)) {
+                    sel = 2;
+                }
+                break;
+        }
+        if (sel == 99) {
+            return 0;
+        }
+    }
+    if (!(GwPlayer[obj->work[0]].stat & 1) || D_8010C4B2_merry_go_chomp <= 0) {
+        if (D_8010C4BE_merry_go_chomp[sel] != 0) {
+            w->unk_0A = sel;
+            D_8010DECC_merry_go_chomp[w->unk_0A] = obj->work[0];
+            D_8010C4BE_merry_go_chomp[sel] = 0;
+            return 1;
+        }
+    } else if (w->unk_0C == sel) {
+        w->unk_0A = sel;
+        D_8010DECC_merry_go_chomp[w->unk_0A] = obj->work[0];
+        D_8010C4BE_merry_go_chomp[sel] = 0;
+        return 1;
+    }
+    return 0;
+}
 
 void func_80107664_merry_go_chomp(omObjData *obj) {
     MerryGoChompEntry84 *entry = &D_8010C794_merry_go_chomp[obj->work[0]];
@@ -506,7 +654,232 @@ void func_8010AECC_merry_go_chomp(void) {
     D_8010D478_merry_go_chomp = omAddObj(1000, 1, 1, -1, func_8010AE2C_merry_go_chomp);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010AF08_merry_go_chomp);
+extern f32 D_8010C4B4_merry_go_chomp[2];
+extern s16 D_8010C4CC_merry_go_chomp;
+extern s16 D_8010DEDA_merry_go_chomp;
+extern s8 D_8010DEDD_merry_go_chomp;
+s8 func_80107980_merry_go_chomp(void);
+
+void func_8010AF08_merry_go_chomp(void) {
+    omObjData *obj;
+    s8 r;
+
+    obj = D_8010D1E4_merry_go_chomp;
+    switch (D_8010C4B0_merry_go_chomp) {
+        case 0:
+            GMesCreate(0x1A, 10, 0xA0, 0x1C);
+            D_8010C4B2_merry_go_chomp = 151;
+            if (D_8010C418_merry_go_chomp == D_8010C4CE_merry_go_chomp) {
+                D_8010C4C4_merry_go_chomp = HuAudFXPlay(0x471);
+                D_8010C410_merry_go_chomp = -1;
+                D_8010C418_merry_go_chomp++;
+            }
+            D_8010DED4_merry_go_chomp = 3.0f;
+            D_8010C4B0_merry_go_chomp = 1;
+            break;
+        case 1:
+            if (D_8010C4B2_merry_go_chomp > 0) {
+                D_8010C4B2_merry_go_chomp--;
+                func_8003F578_main((D_8010C4B2_merry_go_chomp + 29) / 30);
+            } else {
+                func_8003F5C0_main();
+            }
+            if (D_8010DEDC_merry_go_chomp != 0) {
+                D_8010DEDC_merry_go_chomp = 0;
+                func_8003F5C0_main();
+                D_8010C4B2_merry_go_chomp = 0;
+                D_8010C4B0_merry_go_chomp = 2;
+            }
+            break;
+        case 2:
+            if (D_8010C4B2_merry_go_chomp < 15) {
+                D_8010C4B2_merry_go_chomp++;
+            } else {
+                D_8010DEDD_merry_go_chomp++;
+                if (D_8010DEDD_merry_go_chomp == 4 - D_8010C4CE_merry_go_chomp) {
+                    D_8010C4B0_merry_go_chomp = 3;
+                    D_8010C4B2_merry_go_chomp = 0;
+                    switch (D_8010C4CE_merry_go_chomp) {
+                        case 0:
+                            D_8010DED8_merry_go_chomp = func_80105CE4_merry_go_chomp(5);
+                            D_8010C4B4_merry_go_chomp[0] = func_801059BC_merry_go_chomp(270.0f, -D_8010DED8_merry_go_chomp * 72);
+                            break;
+                        case 1:
+                            D_8010DED8_merry_go_chomp = func_80105CE4_merry_go_chomp(4);
+                            D_8010C4B4_merry_go_chomp[0] = func_801059BC_merry_go_chomp(270.0f, -D_8010DED8_merry_go_chomp * 90);
+                            break;
+                        case 2:
+                            D_8010DED8_merry_go_chomp = func_80105CE4_merry_go_chomp(3);
+                            D_8010C4B4_merry_go_chomp[0] = func_801059BC_merry_go_chomp(270.0f, -D_8010DED8_merry_go_chomp * 120);
+                            break;
+                    }
+                    D_8010C4B4_merry_go_chomp[0] = func_801059BC_merry_go_chomp(D_8010C4B4_merry_go_chomp[0], -3.0f);
+                    D_8010C4B4_merry_go_chomp[1] = func_801059BC_merry_go_chomp(D_8010C4B4_merry_go_chomp[0], 6.0f);
+                    D_8010C410_merry_go_chomp = HuAudFXPlay(0x472);
+                } else {
+                    D_8010C4B0_merry_go_chomp = 0;
+                }
+            }
+            break;
+        case 3:
+            D_8010DEDA_merry_go_chomp = D_8010DED4_merry_go_chomp * 40.0f;
+            if (D_8010DEDA_merry_go_chomp > 1200) {
+                D_8010DEDA_merry_go_chomp = 1200;
+            }
+            HuAudFXPitchSet(D_8010C4C4_merry_go_chomp, D_8010DEDA_merry_go_chomp);
+            if (D_8010C410_merry_go_chomp > 0) {
+                D_8010C4CC_merry_go_chomp = D_8010DED4_merry_go_chomp * 26.0f;
+                HuAudFXPitchSet(D_8010C410_merry_go_chomp, D_8010DEDA_merry_go_chomp);
+            }
+            if (D_8010C4B2_merry_go_chomp < 54) {
+                D_8010C4B2_merry_go_chomp++;
+                D_8010DED4_merry_go_chomp += 0.5;
+                if (D_8010C4B2_merry_go_chomp == 53) {
+                    obj->rot.y -= 0.5;
+                }
+            } else {
+                D_8010C4B2_merry_go_chomp = 0;
+                D_8010DED4_merry_go_chomp = 30.0f;
+                D_8010C4B0_merry_go_chomp = 4;
+            }
+            break;
+        case 4:
+            D_8010DEDA_merry_go_chomp = D_8010DED4_merry_go_chomp * 40.0f;
+            if (D_8010DEDA_merry_go_chomp > 1200) {
+                D_8010DEDA_merry_go_chomp = 1200;
+            }
+            HuAudFXPitchSet(D_8010C4C4_merry_go_chomp, D_8010DEDA_merry_go_chomp);
+            HuAudFXPitchSet(D_8010C410_merry_go_chomp, D_8010DEDA_merry_go_chomp);
+            D_8010C4B2_merry_go_chomp++;
+            if (D_8010DED4_merry_go_chomp > 3.0f) {
+                D_8010DED4_merry_go_chomp -= 0.2f;
+            } else {
+                D_8010DED4_merry_go_chomp = 3.0f;
+                if ((obj->rot.y >= D_8010C4B4_merry_go_chomp[0] && obj->rot.y <= D_8010C4B4_merry_go_chomp[1]) || (obj->rot.y >= D_8010C4B4_merry_go_chomp[0] && obj->rot.y > 355.0f && D_8010C4B4_merry_go_chomp[1] < 5.0f) || (obj->rot.y < 5.0f && obj->rot.y <= D_8010C4B4_merry_go_chomp[1] && D_8010C4B4_merry_go_chomp[0] > 355.0f)) {
+                    D_8010DED4_merry_go_chomp = 0.0f;
+                    D_8010C4B2_merry_go_chomp = 0;
+                    HuAudFXStop(D_8010C4C4_merry_go_chomp);
+                    HuAudFXStop(D_8010C410_merry_go_chomp);
+                    HuAudFXPlay(0x477);
+                    r = func_80107980_merry_go_chomp();
+                    if (r == -1) {
+                        D_8010C4B2_merry_go_chomp = 0;
+                        D_8010C4B0_merry_go_chomp = 6;
+                    } else {
+                        D_8010DEC8_merry_go_chomp = r;
+                        D_8010C4B0_merry_go_chomp = 5;
+                    }
+                }
+            }
+            break;
+        case 6:
+            if (++D_8010C4B2_merry_go_chomp > 60) {
+                switch (D_8010C4CE_merry_go_chomp) {
+                    case 0:
+                        D_8010DED8_merry_go_chomp = func_80105CE4_merry_go_chomp(4) + 1;
+                        D_8010C4B4_merry_go_chomp[0] = func_801059BC_merry_go_chomp(obj->rot.y, -D_8010DED8_merry_go_chomp * 72);
+                        break;
+                    case 1:
+                        D_8010DED8_merry_go_chomp = func_80105CE4_merry_go_chomp(3) + 1;
+                        D_8010C4B4_merry_go_chomp[0] = func_801059BC_merry_go_chomp(obj->rot.y, -D_8010DED8_merry_go_chomp * 90);
+                        break;
+                    case 2:
+                        D_8010DED8_merry_go_chomp = func_80105CE4_merry_go_chomp(2) + 1;
+                        D_8010C4B4_merry_go_chomp[0] = func_801059BC_merry_go_chomp(obj->rot.y, -D_8010DED8_merry_go_chomp * 120);
+                        break;
+                }
+                D_8010C4B4_merry_go_chomp[0] = func_801059BC_merry_go_chomp(D_8010C4B4_merry_go_chomp[0], -3.0f);
+                D_8010C4B4_merry_go_chomp[1] = func_801059BC_merry_go_chomp(D_8010C4B4_merry_go_chomp[0], 6.0f);
+                D_8010C4B0_merry_go_chomp = 7;
+                D_8010DED4_merry_go_chomp = 3.0f;
+                D_8010C4B2_merry_go_chomp = 0;
+                D_8010C4C4_merry_go_chomp = HuAudFXPlay(0x471);
+                D_8010C410_merry_go_chomp = HuAudFXPlay(0x472);
+            }
+            break;
+        case 7:
+            D_8010DEDA_merry_go_chomp = D_8010DED4_merry_go_chomp * 40.0f;
+            if (D_8010DEDA_merry_go_chomp > 1200) {
+                D_8010DEDA_merry_go_chomp = 1200;
+            }
+            HuAudFXPitchSet(D_8010C4C4_merry_go_chomp, D_8010DEDA_merry_go_chomp);
+            if (D_8010C410_merry_go_chomp > 0) {
+                D_8010C4CC_merry_go_chomp = D_8010DED4_merry_go_chomp * 26.0f;
+                HuAudFXPitchSet(D_8010C410_merry_go_chomp, D_8010DEDA_merry_go_chomp);
+            }
+            if (D_8010C4B2_merry_go_chomp < 54) {
+                D_8010C4B2_merry_go_chomp++;
+                D_8010DED4_merry_go_chomp += 0.5;
+                if (D_8010C4B2_merry_go_chomp == 53) {
+                    obj->rot.y -= 0.5;
+                }
+            } else {
+                D_8010C4B2_merry_go_chomp = 0;
+                D_8010DED4_merry_go_chomp = 30.0f;
+                D_8010C4B0_merry_go_chomp = 4;
+            }
+            break;
+        case 8:
+            D_8010DEDA_merry_go_chomp = D_8010DED4_merry_go_chomp * 40.0f;
+            if (D_8010DEDA_merry_go_chomp > 1200) {
+                D_8010DEDA_merry_go_chomp = 1200;
+            }
+            HuAudFXPitchSet(D_8010C4C4_merry_go_chomp, D_8010DEDA_merry_go_chomp);
+            HuAudFXPitchSet(D_8010C410_merry_go_chomp, D_8010DEDA_merry_go_chomp);
+            D_8010C4B2_merry_go_chomp++;
+            if (D_8010DED4_merry_go_chomp > 3.0f) {
+                D_8010DED4_merry_go_chomp -= 0.2f;
+            } else {
+                D_8010DED4_merry_go_chomp = 3.0f;
+                if ((obj->rot.y >= D_8010C4B4_merry_go_chomp[0] && obj->rot.y <= D_8010C4B4_merry_go_chomp[1]) || (obj->rot.y >= D_8010C4B4_merry_go_chomp[0] && obj->rot.y > 355.0f && D_8010C4B4_merry_go_chomp[1] < 5.0f) || (obj->rot.y < 5.0f && obj->rot.y <= D_8010C4B4_merry_go_chomp[1] && D_8010C4B4_merry_go_chomp[0] > 355.0f)) {
+                    D_8010DED4_merry_go_chomp = 0.0f;
+                    D_8010C4B2_merry_go_chomp = 0;
+                    HuAudFXStop(D_8010C4C4_merry_go_chomp);
+                    HuAudFXStop(D_8010C410_merry_go_chomp);
+                    HuAudFXPlay(0x477);
+                    r = func_80107980_merry_go_chomp();
+                    if (r == -1) {
+                        D_8010C4B2_merry_go_chomp = 0;
+                        D_8010C4B0_merry_go_chomp = 6;
+                    } else {
+                        D_8010DEC8_merry_go_chomp = r;
+                        D_8010C4B0_merry_go_chomp = 5;
+                    }
+                }
+            }
+            break;
+        case 5:
+            if (D_8010C4B2_merry_go_chomp < 80) {
+                D_8010C4B2_merry_go_chomp++;
+            } else {
+                D_8010C4B2_merry_go_chomp = 0;
+                if (D_8010C4CE_merry_go_chomp == 2) {
+                    D_8010C4B0_merry_go_chomp = 10;
+                } else {
+                    D_8010C4B0_merry_go_chomp = 9;
+                }
+            }
+            break;
+        case 9:
+            if (D_8010C4B2_merry_go_chomp < 50) {
+                D_8010C4B2_merry_go_chomp++;
+            }
+            if ((D_8010C4CE_merry_go_chomp == 0 && D_8010DEDC_merry_go_chomp == 15) || (D_8010C4CE_merry_go_chomp == 1 && D_8010DEDC_merry_go_chomp == 11)) {
+                D_8010DEDC_merry_go_chomp = 0;
+                D_8010C4B2_merry_go_chomp = 0;
+                D_8010DEDD_merry_go_chomp = 0;
+                D_8010C4BE_merry_go_chomp[0] = 1;
+                D_8010C4BE_merry_go_chomp[1] = 1;
+                D_8010C4BE_merry_go_chomp[2] = 1;
+                D_8010C4BE_merry_go_chomp[3] = 1;
+                D_8010C4CE_merry_go_chomp++;
+                D_8010C4B0_merry_go_chomp = 0;
+            }
+            break;
+        case 10:
+            break;
+    }
+}
 
 void func_8010BAB8_merry_go_chomp(void) {
     u32 i;

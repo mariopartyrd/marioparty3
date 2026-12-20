@@ -111,7 +111,60 @@ void func_8010DF34_staff(void);
 
 extern Vec D_80110FA0_staff[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_801059A0_staff);
+extern s16 D_80111512_staff;
+extern u16 D_80111514_staff;
+extern s16 D_80111530_staff;
+extern s16 D_8011154C_staff;
+extern s16 D_8011155C_staff;
+extern Vec D_80111550_staff;
+void func_80105BD4_staff(omObjData *);
+void func_80106720_staff(void);
+void func_80106C50_staff(void);
+void func_80106E20_staff(void);
+
+void func_801059A0_staff(void) {
+    Hu3DCamInit(1);
+    Hu3DAnimInit(1);
+    func_800142A0_main(25);
+    omInitObjMan(51, 25);
+    func_8005A6B0_main();
+    func_8004A208_main();
+    D_800CD280_main = 0;
+    D_80111564_staff = 80.0f;
+    D_80111560_staff = 6000.0f;
+    D_80110534_staff = 58.0f;
+    Hu3DCamSetPerspective(0, 58.0f, 80.0f, 6000.0f);
+    D_80111550_staff.x = 0.0f;
+    D_80111550_staff.y = 0.0f;
+    D_80111550_staff.z = 0.0f;
+    CRot.x = 0.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    func_8010615C_staff();
+    omAddObj(10000, 0, 0, -1, func_80105BD4_staff);
+    HmfLightMaxSet(3);
+    HmfLightColorSet(2, 0, 0, 0);
+    HmfLightDirSet(2, 0.0f, 0.0f, 100.0f);
+    HmfLightColorSet(3, 0xF0, 0xF0, 0xF0);
+    HmfLightDirSet(3, 0.0f, 100.0f, 0.0f);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    func_8001F38C_main(0, 0, 0);
+    omPrcSetStatBit(omAddPrcObj(func_80106720_staff, 0x1100, 0x400, 0), 0xA0);
+    D_8011155C_staff = 0;
+    func_80106C50_staff();
+    D_80111514_staff = 0;
+    D_80111512_staff = 0;
+    if (omovlevtno >= 0 && omovlevtno < 6) {
+        D_80111514_staff = omovlevtno;
+    } else if (omovlevtno >= 6) {
+        D_80111514_staff = GwStory.unk1;
+        D_80111512_staff = 1;
+    }
+    omAddPrcObj(func_80106E20_staff, 0x3F00, 0x1000, 0);
+    WipeColorSet(0, 0, 0);
+    D_80111530_staff = 11;
+    D_8011154C_staff = 20;
+}
 
 extern s16 D_80111510_staff;
 extern s16 D_80111512_staff;
@@ -180,9 +233,27 @@ void func_80105CB4_staff(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_80105DB8_staff);
+typedef struct StaffPoseWork {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ u32 mode;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ Vec rot;
+} StaffPoseWork;
 
-void func_80105DB8_staff(StaffModelDef *def, s16 model);
+void func_80105DB8_staff(StaffPoseWork *work, s16 model) {
+    switch (work->mode) {
+        case 1:
+            Hu3DModelPosSet(model, work->pos.x, work->pos.y, work->pos.z);
+            Hu3DModelRotSet(model, work->rot.x, work->rot.y, work->rot.z);
+            break;
+        case 0:
+            break;
+        case 2:
+            Hu3DModelPosSet(model, work->pos.x * 5.0f, work->pos.y * 5.0f, work->pos.z * 5.0f);
+            Hu3DModelRotSet(model, work->rot.x, work->rot.y, work->rot.z);
+            break;
+    }
+}void func_80105DB8_staff(StaffPoseWork *work, s16 model);
 
 void func_80105E6C_staff(StaffModelDef *def, s16 *slot, s32 count) {
     s16 model;
@@ -228,7 +299,27 @@ u32 func_80106044_staff(u32 arg0) {
     return (u32)(temp_v0 & 0x7FFFFFFF) % arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010609C_staff);
+typedef struct StaffCamKey {
+    /* 0x00 */ Vec rot;
+    /* 0x0C */ Vec center;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 fov;
+    /* 0x20 */ f32 t;
+} StaffCamKey; // sizeof 0x24
+
+void func_8010609C_staff(StaffCamKey *key) {
+    f32 fov;
+
+    CRot = key->rot;
+    D_80111550_staff = CRot;
+    Center = key->center;
+    CZoom = key->zoom;
+    fov = key->fov;
+    if (fov != D_80110534_staff) {
+        D_80110534_staff = fov;
+        Hu3DCamSetPerspective(0, fov, D_80111564_staff, D_80111560_staff);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010615C_staff);
 
@@ -239,7 +330,103 @@ void func_80106720_staff(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/542220", func_8010674C_staff);
+void func_8010674C_staff(StaffCamKey *keys, f32 speed, void (*cb)(s16, s16, s16)) {
+    f32 out[10];
+    f32 p[4];
+    f32 k[4];
+    f32 *a;
+    f32 *b;
+    f32 *c;
+    f32 *d;
+    f32 *o;
+    StaffCamKey *key;
+    f32 total;
+    f32 px;
+    f32 py;
+    f32 pz;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+    s16 i;
+    s16 seg;
+    s16 j;
+    void (*f)(s16, s16, s16);
+
+    f = cb;
+    total = px = py = pz = 0.0f;
+    for (i = 0, key = keys; key->zoom != 0.0f; i++, key = &keys[i]) {
+        if (speed != 0.0f) {
+            x = sindf(key->rot.y) * cosdf(key->rot.x) * key->zoom + key->center.x;
+            y = -sindf(key->rot.x) * key->zoom + key->center.y;
+            z = cosdf(key->rot.y) * cosdf(key->rot.x) * key->zoom + key->center.z;
+            if (i > 0) {
+                dx = px - x;
+                dy = py - y;
+                dz = pz - z;
+                dx = dx * dx + dy * dy;
+                len = HuSqrtf(dx + dz * dz);
+                if (len == 0.0f) {
+                    len = speed * 10.0f;
+                }
+                total += len / speed;
+                key->t = total;
+            }
+            px = x;
+            py = y;
+            pz = z;
+        } else {
+            total = key->t;
+        }
+    }
+    total -= 10.0f;
+    for (i = 10, seg = 1; i < total; i++) {
+        if (i > keys[seg + 1].t) {
+            seg++;
+        }
+        k[0] = keys[seg - 1].t;
+        k[1] = keys[seg].t;
+        k[2] = keys[seg + 1].t;
+        k[3] = keys[seg + 2].t;
+        a = (f32 *)&keys[seg - 1];
+        b = (f32 *)&keys[seg];
+        c = (f32 *)&keys[seg + 1];
+        d = (f32 *)&keys[seg + 2];
+        o = out;
+        for (j = 0; j < 8; j++) {
+            p[0] = *a++;
+            p[1] = *b++;
+            p[2] = *c++;
+            p[3] = *d++;
+            *o++ = func_80018ACC_main(p, k, i);
+        }
+        Center.x = out[3];
+        Center.y = out[4];
+        Center.z = out[5];
+        D_80111550_staff.x = CRot.x = out[0];
+        D_80111550_staff.y = CRot.y = out[1];
+        D_80111550_staff.z = CRot.z = out[2];
+        CZoom = out[6];
+        gCameraList->fov[0] = D_80110534_staff = out[7];
+        if (cb != NULL) {
+            f((s32)total, seg, i);
+        }
+        HuPrcVSleep();
+    }
+    seg++;
+    D_80111550_staff.x = CRot.x = keys[seg].rot.x;
+    D_80111550_staff.y = CRot.y = keys[seg].rot.y;
+    D_80111550_staff.z = CRot.z = keys[seg].rot.z;
+    CZoom = keys[seg].zoom;
+    Center.x = keys[seg].center.x;
+    Center.y = keys[seg].center.y;
+    Center.z = keys[seg].center.z;
+    gCameraList->fov[0] = D_80110534_staff = keys[seg].fov;
+    D_800CB99C_main = 0;
+}
 
 typedef struct StaffPadSetup {
     /* 0x00 */ u8 pad[4];

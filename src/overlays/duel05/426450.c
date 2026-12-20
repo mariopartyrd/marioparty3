@@ -4519,7 +4519,17 @@ void func_80114F10_duel05(void) {
     GwSystem.boardData.halfWordBytes[(s16)MBDGetCurrentPlayerIndex()] = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel05/426450", func_80114F68_duel05);
+void func_800F8C68_name_81(s16);
+
+void func_80114F68_duel05(void) {
+    if (GwSystem.current_turn & 1) {
+        func_800ECD88_name_81(-1, 0, 0);
+    } else {
+        func_800ECD88_name_81(-1, 3, 0);
+    }
+    func_8001FDE8_main(*MBDGetPlayerStruct(-1)->player_obj->omObj1->model);
+    func_800F8C68_name_81(MBDGetCurrentPlayerIndex());
+}
 
 void func_80114FD8_duel05(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);

@@ -147,9 +147,26 @@ typedef struct NameScaleArgs {
     /* 0x0C */ f32 start;
 } NameScaleArgs;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDD50_name_81);
+s32 func_800EDD50_name_81(Vec *pos) {
+    Object *obj = func_800D8010_name_81(0x3B, NULL);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDDBC_name_81);
+    D_801011F0_name_81 = (s32)obj;
+    HuVecCopy3F((Vec *)((s32)obj + 0xC), pos);
+    *(u16 *)(D_801011F0_name_81 + 0xA) |= 1;
+    func_800461B4_main(**(s16 **)(*(s32 *)(D_801011F0_name_81 + 0x3C) + 0x40));
+    return D_801011F0_name_81;
+}
+
+extern s16 D_801011F8_name_81;
+
+void func_800EDDBC_name_81(void) {
+    func_80046558_main(**(s16 **)(*(s32 *)(D_801011F0_name_81 + 0x3C) + 0x40));
+    func_800D8F3C_name_81((Object *)D_801011F0_name_81);
+    if (D_801011F8_name_81 != -1) {
+        func_8000D044_main(D_801011F8_name_81);
+        D_801011F8_name_81 = -1;
+    }
+}
 
 void func_800EDE1C_name_81(void) {
     ObjBobArgs *args = HuPrcCurrentGet()->user_data;

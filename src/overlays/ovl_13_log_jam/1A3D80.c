@@ -197,7 +197,29 @@ void func_801059A0_log_jam(void) {
     func_800E5EA0_minigame(&D_8010E640_log_jam);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_80105B9C_log_jam);
+void func_80105C10_log_jam(omObjData *);
+void func_80106190_log_jam(void);
+void func_80108D50_log_jam(void);
+void func_8010A344_log_jam(void);
+void func_8010A724_log_jam(void);
+void func_8010ABA4_log_jam(void);
+void func_8010B04C_log_jam(void);
+extern s32 D_8010E594_log_jam;
+
+void func_80105B9C_log_jam(omObjData *obj) {
+    obj->func = func_80105C10_log_jam;
+    func_80109B34_log_jam();
+    func_8010A344_log_jam();
+    func_8010A724_log_jam();
+    func_8010ABA4_log_jam();
+    func_80109A00_log_jam();
+    func_80106190_log_jam();
+    func_80108D50_log_jam();
+    func_8010B04C_log_jam();
+    if (_CheckFlag(0xA) != 0) {
+        D_8010E594_log_jam = 1;
+    }
+}
 
 typedef struct LogJamMember {
     /* 0x00 */ char unk00[6];
@@ -498,7 +520,7 @@ void func_800E1BA8_minigame(omObjData *, u32, s32, u16, s32, s32);
 void func_800E5A00_minigame(omObjData *, u16, s32, s32, u16);
 void func_8001EF6C_main(s16, s16, char *);
 s16 func_80109A7C_log_jam(s16 row, s16 col);
-void func_8010C714_log_jam(omObjData *, s16, s32);
+void func_8010C714_log_jam(omObjData *obj, s16 index, s16 frame);
 void func_80106F48_log_jam(omObjData *obj);
 
 void func_80106968_log_jam(omObjData *obj) {
@@ -2487,7 +2509,34 @@ void func_8010C6A4_log_jam(omObjData *obj, s16 motion, s16 value) {
     model->unk4C = value;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C714_log_jam);
+typedef struct LogJamKey {
+    u16 flags;
+    u16 len;
+    char pad4[8];
+} LogJamKey;
+typedef struct LogJamMotWork {
+    char pad[0xE8];
+    LogJamKey *keys;
+} LogJamMotWork;
+
+void func_8010C714_log_jam(omObjData *obj, s16 index, s16 frame) {
+    HmfModel *m = &HmfModelData[obj->model[0]];
+    LogJamKey *key;
+
+    m->unk02 = ((u8 *)&obj->motion[index])[1];
+    m->unk44 = 1.0f;
+    m->unk40 = 1.0f;
+    m->unk48 = 1.0f;
+    m->unk04 = 0xFF;
+    m->unk40 = frame;
+    key = &((LogJamMotWork *)obj->data)->keys[index];
+    if (key->flags & 1) {
+        m->unk03 = 2;
+    } else {
+        m->unk03 = 0;
+    }
+    m->unk48 = key->len;
+}
 
 void func_8010C7D0_log_jam(omObjData *obj) {
     HmfModel *model = &HmfModelData[obj->model[0]];
@@ -2495,7 +2544,26 @@ void func_8010C7D0_log_jam(omObjData *obj) {
     model->unk44 = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", func_8010C7F8_log_jam);
+extern s8 HmfPauseF;
+
+void func_8010C7F8_log_jam(omObjData *obj) {
+    f32 frame = 0.0f;
+    HmfModel *m = &HmfModelData[obj->model[0]];
+
+    if (m->unk04 != 0xFF) {
+        if (HmfPauseF == 0) {
+            frame = m->unk0E + 2;
+        }
+        if (m->unk0C <= frame) {
+            m->unk02 = m->unk04;
+            m->unk40 = m->unk4C;
+            m->unk03 = m->unk05;
+            m->unk48 = m->unk54;
+            m->unk04 = 0xFF;
+            m->unk44 = 1.0f;
+        }
+    }
+}
 
 void func_8010C8B0_log_jam(omObjData *obj) {
     if (obj->model[6] != -1) {

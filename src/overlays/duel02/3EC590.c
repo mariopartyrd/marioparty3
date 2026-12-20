@@ -3031,7 +3031,24 @@ void func_8010E908_duel02(void) {
     func_8001C92C_main(D_80117630_duel02->omObj1->model[0], 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010E958_duel02);
+extern s16 D_801165E0_duel02[];
+extern Vec D_801165E4_duel02[];
+extern s32 D_801165FC_duel02;
+
+void func_8010E958_duel02(s16 index) {
+    Object *obj;
+    Object **slot;
+    if ((*(&D_80117638_duel02[(s32)index])) == 0) {
+        obj = func_800D8010_name_81(0x2E, (s32)(&D_801165FC_duel02));
+        func_800D8944_name_81(obj);
+        *(&D_80117638_duel02[(s32)index]) = obj;
+        do {
+            obj->flags |= 2;
+            HuVecCopy3F(&obj->coords, (Vec *)(((u8 *)MBDMasuGet(D_801165E0_duel02[index])) + 8));
+            HuVecCopy3F(&obj->rot, &D_801165E4_duel02[index]);
+        } while (0);
+    }
+}
 
 void func_8010EA10_duel02(void) {
     s32 i;
@@ -4526,9 +4543,29 @@ void func_80115EE4_duel02(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_80116064_duel02);
+void func_80116064_duel02(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 id = MBDMasuLinkMasuIdGet(player->blink, player->bidx);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8011611C_duel02);
+    if (id == MBDMasuLinkMasuIdGet(player->clink, player->cidx + 1)) {
+        func_800E9F4C_name_81(0x1F, &player->nlink, &player->nidx);
+        if (mbWalkNum != 0) {
+            func_8010EB98_duel02(1);
+        }
+    }
+}
+
+void func_8011611C_duel02(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 id = MBDMasuLinkMasuIdGet(player->blink, player->bidx);
+
+    if (id == MBDMasuLinkMasuIdGet(player->clink, player->cidx + 1)) {
+        func_800E9F4C_name_81(0x29, &player->nlink, &player->nidx);
+        if (mbWalkNum != 0) {
+            func_8010EB98_duel02(0);
+        }
+    }
+}
 
 void func_801161D4_duel02(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);

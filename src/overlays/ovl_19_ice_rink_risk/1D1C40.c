@@ -423,7 +423,121 @@ s32 func_80106E20_ice_rink_risk(omObjData *obj) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106FC0_ice_rink_risk);
+typedef struct IceCpuWork {
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ char unk3C[0x1B];
+    /* 0x57 */ s8 pad;
+    /* 0x58 */ char unk58[1];
+    /* 0x59 */ s8 player;
+} IceCpuWork;
+extern s8 D_8010865C_ice_rink_risk[][2];
+extern f32 D_80108664_ice_rink_risk[];
+extern f32 D_80108674_ice_rink_risk[];
+extern s32 D_801086E8_ice_rink_risk;
+extern s32 D_801086EC_ice_rink_risk;
+extern s32 D_801086F0_ice_rink_risk;
+extern s32 D_801086F4_ice_rink_risk;
+
+s32 func_80106FC0_ice_rink_risk(omObjData *obj) {
+    Vec dir;
+    IceCpuWork *work;
+    omObjData *other;
+    s32 player;
+    s32 pad;
+    u8 level;
+    s32 i;
+    s32 near;
+    f32 best;
+    f32 dist;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 angle;
+    f32 d1;
+
+    work = obj->data;
+    player = work->player;
+    pad = work->pad;
+    if ((u8)func_800E6E8C_minigame() != 2 || (GwPlayer[player].stat & 1)) {
+        D_801086EC_ice_rink_risk = D_800D5558_main[pad];
+        D_801086E8_ice_rink_risk = (u16)D_800CDA7C_main[pad];
+        D_801086F0_ice_rink_risk = D_800CBB6E_main[pad];
+        D_801086F4_ice_rink_risk = D_800D20A1_main[pad];
+        D_800D20A1_main[pad] = 0;
+        D_800CBB6E_main[pad] = 0;
+        D_800D5558_main[pad] = 0;
+        D_800CDA7C_main[pad] = 0;
+        level = GwPlayer[work->player].cpu_difficulty;
+        if (work->unk38 != 1000.0f) {
+            D_800CBB6E_main[pad] = D_8010865C_ice_rink_risk[player][0];
+            D_800D20A1_main[pad] = D_8010865C_ice_rink_risk[player][1];
+            D_800CDA7C_main[pad] |= 0x8000;
+        } else {
+            best = 20000.0f;
+            near = -1;
+            for (i = 0; i < D_801085F8_ice_rink_risk; i++) {
+                other = D_800EBE70_minigame[i];
+                dx = obj->trans.x - other->trans.x;
+                dy = obj->trans.y - other->trans.y;
+                dz = obj->trans.z - other->trans.z;
+                dist = HuSqrtf(dx * dx + dy * dy + dz * dz);
+                if (dist < best) {
+                    best = dist;
+                    near = i;
+                }
+            }
+            if (best < D_80108674_ice_rink_risk[level] + 150.0f) {
+                other = D_800EBE70_minigame[near];
+                dir.x = obj->trans.x - other->trans.x;
+                dir.y = 0.0f;
+                dir.z = obj->trans.z - other->trans.z;
+                func_800202FC_main(&dir);
+                D_800CBB6E_main[pad] = dir.x * 60.0f * D_80108664_ice_rink_risk[level];
+                D_800D20A1_main[pad] = dir.z * -60.0f * D_80108664_ice_rink_risk[level];
+                D_800D5558_main[pad] |= 0x8000;
+            } else if (best < 400.0f) {
+                other = D_800EBE70_minigame[near];
+                dx = obj->trans.x;
+                dz = obj->trans.z;
+                dist = HuSqrtf(dx * dx + dz * dz);
+                angle = atan2df(dx, dz);
+                dx = sindf(angle + 10.0f) * dist - other->trans.x;
+                dz = cosdf(angle + 10.0f) * dist - other->trans.z;
+                d1 = HuSqrtf(dx * dx + dz * dz);
+                dx = sindf(angle - 10.0f) * dist - other->trans.x;
+                dz = cosdf(angle - 10.0f) * dist - other->trans.z;
+                if (HuSqrtf(dx * dx + dz * dz) < d1) {
+                    dx = sindf(angle + 10.0f) * dist;
+                    dz = cosdf(angle + 10.0f) * dist;
+                } else {
+                    dx = sindf(angle - 10.0f) * dist;
+                    dz = cosdf(angle - 10.0f) * dist;
+                }
+                dir.x = dx - obj->trans.x;
+                dir.y = 0.0f;
+                dir.z = dz - obj->trans.z;
+                func_800202FC_main(&dir);
+                D_800CBB6E_main[pad] = dir.x * 60.0f * D_80108664_ice_rink_risk[level];
+                D_800D20A1_main[pad] = dir.z * -60.0f * D_80108664_ice_rink_risk[level];
+            } else {
+                dx = obj->trans.x;
+                dz = obj->trans.z;
+                if (HuSqrtf(dx * dx + dz * dz) > 350.0f) {
+                    dir.x = -obj->trans.x;
+                    dir.y = 0.0f;
+                    dir.z = -obj->trans.z;
+                    func_800202FC_main(&dir);
+                    D_800CBB6E_main[pad] = dir.x * 60.0f * D_80108664_ice_rink_risk[level];
+                    D_800D20A1_main[pad] = dir.z * -60.0f * D_80108664_ice_rink_risk[level];
+                }
+            }
+        }
+        D_8010865C_ice_rink_risk[player][0] = D_800CBB6E_main[pad];
+        D_8010865C_ice_rink_risk[player][1] = D_800D20A1_main[pad];
+    }
+    return 1;
+}
 
 void func_80107590_ice_rink_risk(omObjData *obj) {
     func_80106710_ice_rink_risk(obj, D_800A178C_main[GwPlayer[0].chr][0], D_800A178C_main[GwPlayer[0].chr][2], 0);

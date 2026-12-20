@@ -1,6 +1,6 @@
 #include "common.h"
-
-void func_80106DA0_treadmill_grill(omObjData *, s32, s32, s32, s32, f32, f32);
+#include "overlays/minigame.h"
+void func_80106DA0_treadmill_grill(omObjData *obj, s32 arg1, s32 arg2, s32 arg3, f32 x, f32 y, f32 z);
 extern s32 D_800A178C_main[][6];
 extern s32 D_800A1790_main[][6];
 extern Vec D_8010AFB0_treadmill_grill[];
@@ -48,7 +48,78 @@ extern s32 D_8010B224_treadmill_grill[];
 extern f32 D_8010B234_treadmill_grill[];
 extern s16 D_8010B24C_treadmill_grill[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801059A0_treadmill_grill);
+extern f32 D_800EB73C_minigame;
+extern s32 D_800EB77C_minigame;
+extern s16 D_800EB930_minigame;
+extern s16 D_800EB932_minigame;
+extern s16 D_800EBE28_minigame;
+extern omObjData *D_800EBE70_minigame[];
+extern u8 D_800EBEB0_minigame[];
+extern s16 D_800EC1B8_minigame;
+extern omObjData *D_800EC598_minigame[];
+extern u8 D_8010B03C_treadmill_grill[];
+s32 func_8000B638_main(void);
+void func_80021BE0_main(void *, s32);
+void func_800E1490_minigame(u16);
+void func_800E18D8_minigame(void);
+void func_801065DC_treadmill_grill(omObjData *);
+void func_801067A8_treadmill_grill(omObjData *);
+void func_801084B4_treadmill_grill(omObjData *);
+void func_801085D8_treadmill_grill(omObjData *);
+void func_80108730_treadmill_grill(omObjData *);
+void func_80108888_treadmill_grill(omObjData *);
+void func_801089E0_treadmill_grill(void);
+void func_80108DE0_treadmill_grill(omObjData *);
+
+void func_801059A0_treadmill_grill(void) {
+    u8 cam;
+
+    Hu3DAnimInit(50);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(32);
+    omInitObjMan(30, 0);
+    func_8004A208_main();
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 20.0f, 80.0f, 8000.0f);
+    HmfLightDirSet(1, -35.0f, -114.0f, -3.0f);
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_800E18D8_minigame();
+    D_800EB77C_minigame = 0;
+    func_800E19F0_minigame(0);
+    func_800E1490_minigame(D_800EBE28_minigame);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(1, 1, 0, -1, func_801065DC_treadmill_grill);
+    D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = omAddObj(1, 16, 0, -1, func_801067A8_treadmill_grill);
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = omAddObj(3, 16, 60, -1, func_801084B4_treadmill_grill);
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = omAddObj(3, 16, 60, -1, func_801085D8_treadmill_grill);
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = omAddObj(3, 16, 60, -1, func_80108730_treadmill_grill);
+    D_800EC598_minigame[(u16)D_800EC280_minigame++] = omAddObj(3, 16, 60, -1, func_80108888_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    D_800EBE70_minigame[(u16)D_800EC1B8_minigame++] = omAddObj(2, 2, 0, -1, func_80108DE0_treadmill_grill);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    D_800EB73C_minigame = 10.0f;
+    WipeCreateIn(0xFF, 16);
+    func_800E5EA0_minigame((D_80111B50_vine_with_me_Struct *)D_8010B03C_treadmill_grill);
+    D_800EB930_minigame = 53;
+    D_800EB932_minigame = 20;
+    HmfLightDirSet(1, 86.0f, 45.0f, 74.0f);
+    func_801089E0_treadmill_grill();
+}
 
 void func_80106008_treadmill_grill(void) {
     if (WipeStatGet() == 0) {
@@ -79,7 +150,81 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801067A8_treadmill_grill);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80106DA0_treadmill_grill);
+typedef struct TGPlayerWork {
+    /* 0x00 */ char pad00[0x38];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ char pad40[8];
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char pad4C[0xB];
+    /* 0x57 */ s8 unk57;
+    /* 0x58 */ char pad58[1];
+    /* 0x59 */ s8 unk59;
+} TGPlayerWork;
+extern f32 D_800D51FC_main;
+extern f32 D_800D5410_main;
+extern s16 D_8010B0D4_treadmill_grill;
+void func_800E149C_minigame(omObjData *, s32, s32);
+void func_800E3568_minigame(void *, s32, void *);
+void func_80107238_treadmill_grill(omObjData *obj);
+void func_80107454_treadmill_grill(omObjData *obj);
+void func_80107798_treadmill_grill(omObjData *obj);
+
+void func_80106DA0_treadmill_grill(omObjData *obj, s32 arg1, s32 arg2, s32 arg3, f32 x, f32 y, f32 z) {
+    TGPlayerWork *work;
+    s32 chr;
+    s32 i;
+    s32 k;
+
+    k = 0xA99;
+    D_800D51FC_main = 1.0f;
+    D_800D5410_main = 1.0f;
+    func_800E1BA8_minigame(obj, arg1, arg2, arg3, k, k);
+    work = obj->data;
+    chr = GwPlayer[work->unk59].chr;
+    D_800D51FC_main = 1.0f;
+    D_800D5410_main = 1.0f;
+    obj->model[3] = func_8000B108_main(3, 0x89D);
+    obj->model[4] = func_8000B108_main(4, 0x89D);
+    obj->model[6] = func_8000B108_main(5, 0x89D);
+    obj->model[5] = func_8000B108_main(6, 0x89D);
+    obj->model[7] = func_8000B108_main(8, 0x89D);
+    obj->model[8] = func_8000B108_main(7, 0x89D);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 5, func_80017BB8_main(chr, 3), 0, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5A00_minigame(obj, 8, func_80017BB8_main(chr, 6), 1, 0x1B);
+    func_800E5A00_minigame(obj, 0x11, func_80017BB8_main(chr, 0xE), 1, 0xF);
+    func_800E5A00_minigame(obj, 0x20, func_80017BB8_main(chr, 0x22), 0, 0);
+    func_800E5A00_minigame(obj, 0x12, func_80017BB8_main(chr, 0xF), 2, 0);
+    func_800E5A00_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0);
+    func_800E5A00_minigame(obj, 3, func_80017BB8_main(chr, 0x1D), 1, 0);
+    func_800E5A00_minigame(obj, 4, func_80017BB8_main(chr, 0x1E), 1, 0);
+    func_800E5A00_minigame(obj, 0x1E, func_80017BB8_main(chr, 0x20), 2, 0);
+    func_800E5A00_minigame(obj, 0x1F, func_80017BB8_main(chr, 0x21), 2, 0);
+    func_800E5978_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 1, 0x78);
+    func_800E5978_minigame(obj, 0xE, func_80017BB8_main(chr, 0x36), 1, 0x78);
+    func_800E5978_minigame(obj, 0x26, func_80017BB8_main(chr, 0x1A), 1, 0);
+    for (i = 10; i < 14; i++) {
+        if (D_8010B0D4_treadmill_grill < 0) {
+            obj->model[i] = D_8010B0D4_treadmill_grill = func_8000B108_main(0x10014, 0x89D);
+        } else {
+            obj->model[i] = Hu3DModelLink(D_8010B0D4_treadmill_grill);
+        }
+    }
+    obj->trans.x = x;
+    obj->trans.y = y;
+    obj->trans.z = z;
+    work = obj->data;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_800E149C_minigame(obj, 0, 2);
+    func_800E149C_minigame(obj, 1, 2);
+    func_800E3568_minigame(work, 0, func_80107798_treadmill_grill);
+    func_800E3568_minigame(work, 1, func_80107238_treadmill_grill);
+    func_800E3568_minigame(work, 0x14, func_80107454_treadmill_grill);
+}
 
 s32 func_80107230_treadmill_grill(void) {
     return 1;

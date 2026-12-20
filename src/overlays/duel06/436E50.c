@@ -160,8 +160,7 @@ Process *func_800E0924_name_81(void);
 extern void (*D_80114694_duel06[])(void);
 
 #include "game/board.h"
-
-void func_801140A0_duel06(s8);
+void func_801140A0_duel06(s32 player);
 typedef struct Duel06CameraPoints {
     /* 0x00 */ Vec center;
     /* 0x0C */ Vec at;
@@ -4391,7 +4390,8 @@ void func_80113AD4_duel06(void) {
 }
 
 s16 MBDMasuLinkMasuIdGet(u16, u16);
-void func_800E9F4C_name_81(s32, s8 *, s8 *);
+
+void func_800E9F4C_name_81(s32, u8 *, u8 *);
 void func_80113E74_duel06(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);
     s32 id = MBDMasuLinkMasuIdGet(player->blink, player->bidx);
@@ -4441,7 +4441,35 @@ s32 func_80114034_duel06(void) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_801140A0_duel06);
+void func_801140A0_duel06(s32 player) {
+    GW_PLAYER *p = MBDGetPlayerStruct(player);
+    u8 link;
+    u8 idx;
+
+    link = p->nlink;
+    idx = p->nidx;
+    p->nlink = p->blink;
+    p->nidx = p->bidx;
+    p->blink = link;
+    p->bidx = idx;
+    if (GwSystem.boardData.halfWordBytes[0] != 0) {
+        p->rev = 1;
+        func_800E9F4C_name_81(1, &link, &idx);
+        if (p->cidx == (s8)idx) {
+            func_800E9F4C_name_81(19, (u8 *)&p->nnlink, (u8 *)&p->nnidx);
+            return;
+        }
+    } else {
+        p->rev = 0;
+        func_800E9F4C_name_81(18, &link, &idx);
+        if (p->cidx == (s8)idx) {
+            func_800E9F4C_name_81(20, (u8 *)&p->nnlink, (u8 *)&p->nnidx);
+            return;
+        }
+    }
+    p->nnlink = -1;
+    p->nnidx = -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80114174_duel06);
 

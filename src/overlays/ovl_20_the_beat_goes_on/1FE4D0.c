@@ -3,7 +3,18 @@
 extern s8 D_8010C4E9_the_beat_goes_on;
 
 typedef struct BeatGoesOnWork {
-    /* 0x00 */ char unk00[0x16];
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ u8 unk08;
+    /* 0x09 */ u8 unk09;
+    /* 0x0A */ u16 unk0A;
+    /* 0x0C */ u8 unk0C;
+    /* 0x0D */ char unk0D;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ s16 unk14;
     /* 0x16 */ u8 unk16;
     /* 0x17 */ u8 unk17;
     /* 0x18 */ u8 unk18;
@@ -100,7 +111,70 @@ void func_80012B14_main(s16, Vec *, Vec2f *);
 void func_80054904_main(s16 group, s16 member, s16 arg2, s16 arg3);
 extern s16 D_8010C4F4_the_beat_goes_on;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_801059A0_the_beat_goes_on);
+extern s16 D_8010C4EC_the_beat_goes_on[];
+extern omObjData *D_800EC598_minigame[];
+extern omObjData *D_8010C4E0_the_beat_goes_on;
+extern u8 D_800EBEB0_minigame[];
+extern s8 D_8010C4EA_the_beat_goes_on;
+extern s16 D_800EBE28_minigame;
+extern s16 D_800EC1B8_minigame;
+extern s16 D_800EC280_minigame;
+extern BeatGoesOnPlayer D_8010C478_the_beat_goes_on;
+void func_80021BE0_main(void *, s32);
+void func_800E1804_minigame(void);
+void func_80105C68_the_beat_goes_on(BeatGoesOnPlayer *);
+void func_80105CDC_the_beat_goes_on(void);
+void func_80106358_the_beat_goes_on(omObjData *);
+void func_80106708_the_beat_goes_on(omObjData *);
+void func_80107504_the_beat_goes_on(omObjData *);
+void func_80108324_the_beat_goes_on(omObjData *);
+void func_8010B058_the_beat_goes_on(omObjData *);
+void func_8010B17C_the_beat_goes_on(omObjData *);
+
+void func_801059A0_the_beat_goes_on(void) {
+    omObjData *obj;
+    s32 i;
+    u16 model;
+
+    Hu3DAnimInit(32);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(0x40);
+    omInitObjMan(32, 0);
+    func_8004A208_main();
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_800E1804_minigame();
+    func_80105CDC_the_beat_goes_on();
+    func_80105C68_the_beat_goes_on(&D_8010C478_the_beat_goes_on);
+    func_800E5EA0_minigame(&D_8010C478_the_beat_goes_on);
+    HmfLightColorSet(1, 0x40, 0x40, 0x40);
+    HmfLightDirSet(1, 0.0f, 0.0f, 100.0f);
+    omSetStatBit(omAddObj(0, 0, 0, -1, func_80106358_the_beat_goes_on), 0xA0);
+    omSetStatBit(omAddObj(0, 1, 0, -1, func_8010B058_the_beat_goes_on), 0xA0);
+    D_8010C4E0_the_beat_goes_on = omAddObj(0, 4, 5, -1, func_80107504_the_beat_goes_on);
+    model = func_8000B108_main(0x41000A, 0x819);
+    for (i = 0; i < 4; i++) {
+        if (i == 0) {
+            D_8010C4EC_the_beat_goes_on[0] = model;
+        } else {
+            D_8010C4EC_the_beat_goes_on[i] = Hu3DModelLink(model);
+        }
+        func_8001C258_main(D_8010C4EC_the_beat_goes_on[i], 4, 4);
+    }
+    obj = omAddObj(1, 0, 0, -1, func_8010B17C_the_beat_goes_on);
+    D_8010C4E4_the_beat_goes_on = obj;
+    omSetStatBit(obj, 0xA0);
+    D_8010C4EA_the_beat_goes_on = (rand8() & 0xFF) * 3U >> 5;
+    for (i = 0; i < 4; i++) {
+        D_800EC598_minigame[i] = omAddObj(2, 7, 10, -1, func_80108324_the_beat_goes_on);
+    }
+    for (i = 0; i < 5; i++) {
+        omSetStatBit(omAddObj(3, 4, 2, -1, func_80106708_the_beat_goes_on), 0xA0);
+    }
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    WipeCreateIn(0xFF, 16);
+}
 
 void func_80105C68_the_beat_goes_on(BeatGoesOnPlayer *player) {
     s32 i;
@@ -315,7 +389,96 @@ void func_801080DC_the_beat_goes_on(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80108198_the_beat_goes_on);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80108324_the_beat_goes_on);
+typedef struct BeatGoesOnTimer {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ f32 unk04;
+} BeatGoesOnTimer;
+typedef struct BeatSetupData {
+    /* 0x000 */ char unk000[0x5A];
+    /* 0x05A */ u8 unk5A;
+    /* 0x05B */ u8 unk5B;
+    /* 0x05C */ char unk05C[0x8C];
+    /* 0x0E8 */ void *unkE8;
+    /* 0x0EC */ char unk0EC[0x6C];
+    /* 0x158 */ BeatGoesOnTimer *unk158;
+} BeatSetupData;
+typedef struct BeatPosTbl {
+    Vec v[4];
+} BeatPosTbl;
+extern s32 D_800A178C_main[][6];
+extern u8 D_8010C284_the_beat_goes_on[][4];
+extern BeatPosTbl D_8010C3B8_the_beat_goes_on;
+extern s8 D_8010C311_the_beat_goes_on;
+extern s8 D_8010C46A_the_beat_goes_on;
+extern s16 D_8010C46C_the_beat_goes_on;
+extern s16 D_8010C4F6_the_beat_goes_on;
+extern s16 D_8010C4F8_the_beat_goes_on;
+extern s16 D_8010C4FA_the_beat_goes_on;
+void func_80108810_the_beat_goes_on(omObjData *obj);
+
+void func_80108324_the_beat_goes_on(omObjData *obj) {
+    BeatPosTbl tbl = D_8010C3B8_the_beat_goes_on;
+    BeatSetupData *data;
+    BeatGoesOnTimer *t;
+    s8 chr;
+    s32 m0;
+    s32 m3;
+
+    chr = GwPlayer[D_8010C311_the_beat_goes_on].chr;
+    m0 = D_800A178C_main[chr][0];
+    m3 = D_800A178C_main[chr][3];
+    func_800E19F0_minigame(1);
+    func_800E1BA8_minigame(obj, m0, m3, (u16)D_8010C311_the_beat_goes_on, 0x2C9, 0x2D9);
+    data = obj->data;
+    data->unkE8 = HuMemAllocTag(obj->mtncnt * 0xC, 0x7918);
+    data->unk5A = obj->model[0];
+    data->unk5B = 1;
+    data->unk158 = HuMemAllocTag(8, 0x7918);
+    memset(data->unk158, 0, 8);
+    t = data->unk158;
+    obj->rot.x = obj->rot.y = obj->rot.z = 0.0f;
+    obj->work[0] = 0;
+    D_8010C46A_the_beat_goes_on = D_8010C284_the_beat_goes_on[(u8)D_8010C4EA_the_beat_goes_on][D_8010C311_the_beat_goes_on];
+    obj->trans.x = tbl.v[D_8010C46A_the_beat_goes_on].x;
+    obj->trans.y = tbl.v[D_8010C46A_the_beat_goes_on].y;
+    obj->trans.z = tbl.v[D_8010C46A_the_beat_goes_on].z;
+    t->unk04 = D_8010C46A_the_beat_goes_on * 90.0f;
+    t->unk00 = 0;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
+    if (D_8010C311_the_beat_goes_on == 0) {
+        D_8010C46C_the_beat_goes_on = obj->model[2] = func_8000B108_main(0x410006, 0x2D9);
+    } else {
+        obj->model[2] = Hu3DModelLink(D_8010C46C_the_beat_goes_on);
+    }
+    obj->model[3] = Hu3DModelLink(D_8010C4F6_the_beat_goes_on);
+    obj->model[4] = Hu3DModelLink(D_8010C4F8_the_beat_goes_on);
+    obj->model[5] = Hu3DModelLink(D_8010C4FA_the_beat_goes_on);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[3], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[4], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[5], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C814_main(obj->model[3], 2, 1);
+    func_8001C814_main(obj->model[4], 2, 1);
+    func_8001C814_main(obj->model[5], 2, 1);
+    func_8000B460_main(obj, 8, 0x410009);
+    obj->work[2] = 0;
+    obj->model[6] = func_8000B108_main(0x41000B, 0x81D);
+    Hu3DModelScaleSet(obj->model[6], 1.5f, 1.0f, 1.0f);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0x55));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 0x2F));
+    func_8000B460_main(obj, 7, func_80017BB8_main(chr, 0x33));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x3A));
+    func_8000B460_main(obj, 9, func_80017BB8_main(chr, 0x36));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0x56));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x57));
+    func_8000B460_main(obj, 5, func_80017BB8_main(chr, 0x58));
+    func_8000B460_main(obj, 6, func_80017BB8_main(chr, 0x1A));
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[0]].unk02, 0, 0x1E, 2);
+    obj->work[1] = 0;
+    obj->func = func_80108810_the_beat_goes_on;
+    D_8010C311_the_beat_goes_on++;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", D_8010C3B8_the_beat_goes_on);
 
@@ -370,7 +533,40 @@ void func_8010AD60_the_beat_goes_on(s8 *state, f32 frames) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010AF10_the_beat_goes_on);
+typedef struct BeatGoesOnObjData {
+    /* 0x000 */ char unk000[0x59];
+    /* 0x059 */ s8 unk59;
+    /* 0x05A */ char unk05A[0xFE];
+    /* 0x158 */ BeatGoesOnTimer *unk158;
+} BeatGoesOnObjData;
+extern s32 D_8010C328_the_beat_goes_on[][4];
+extern f32 D_8010C368_the_beat_goes_on[];
+
+void func_8010AF10_the_beat_goes_on(omObjData *obj) {
+    s32 k;
+    s16 *m;
+    s32 i;
+    f32 sc;
+
+    k = ((BeatGoesOnObjData *)obj->data)->unk59;
+    for (i = 0; i < 4; i++) {
+        if (D_8010C328_the_beat_goes_on[k][i] >= 0) {
+            if (D_8010C328_the_beat_goes_on[k][i] == 0) {
+                m = &D_8010C4EC_the_beat_goes_on[i];
+                Hu3DModelPosSet(*m, obj->trans.x, obj->trans.y, obj->trans.z);
+                func_8001C258_main(*m, 4, 0);
+            }
+            if (D_8010C328_the_beat_goes_on[k][i] < 8) {
+                sc = D_8010C368_the_beat_goes_on[D_8010C328_the_beat_goes_on[k][i] / 2];
+                Hu3DModelScaleSet(D_8010C4EC_the_beat_goes_on[i], sc, sc, 1.0f);
+            }
+            if (D_8010C328_the_beat_goes_on[k][i] >= 8) {
+                D_8010C328_the_beat_goes_on[k][i] = -1;
+            }
+        }
+        D_8010C328_the_beat_goes_on[k][i]++;
+    }
+}
 
 void func_8010B058_the_beat_goes_on(omObjData *obj) {
     obj->func = func_8010B0E0_the_beat_goes_on;
@@ -393,7 +589,214 @@ void func_8010B0E0_the_beat_goes_on(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010B17C_the_beat_goes_on);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010B6DC_the_beat_goes_on);
+void func_8000BE5C_main(u16, f32, f32);
+extern u16 D_8010C508_the_beat_goes_on[2];
+extern u16 D_8010C50C_the_beat_goes_on;
+extern u16 D_8010C50E_the_beat_goes_on;
+extern u16 D_8010C510_the_beat_goes_on;
+extern u16 D_8010C518_the_beat_goes_on[16];
+extern u16 D_8010C538_the_beat_goes_on[16];
+extern u16 D_8010C558_the_beat_goes_on[16];
+extern u16 D_8010C578_the_beat_goes_on[16];
+extern f32 D_8010C378_the_beat_goes_on;
+extern f32 D_8010C37C_the_beat_goes_on;
+extern f32 D_8010C380_the_beat_goes_on;
+extern s8 D_8010C384_the_beat_goes_on;
+extern s8 D_8010C475_the_beat_goes_on;
+void func_8010C0F4_the_beat_goes_on(s16 *pos);
+
+void func_8010B6DC_the_beat_goes_on(omObjData *obj) {
+    BeatGoesOnWork *work;
+    s16 pos[2];
+    s32 i;
+    s32 j;
+    f32 scale;
+    f32 scale2;
+
+    if (func_80049F98_main() + D_800D6A90_main != 0) {
+        func_8000BB94_main(D_8010C50C_the_beat_goes_on);
+        func_8000BB94_main(D_8010C50E_the_beat_goes_on);
+        func_8000BB94_main(D_8010C510_the_beat_goes_on);
+        for (i = 0; i < 2; i++) {
+            func_8000BB94_main(D_8010C508_the_beat_goes_on[i]);
+        }
+        for (i = 0; i < 15; i++) {
+            func_8000BB94_main(D_8010C518_the_beat_goes_on[i]);
+        }
+        for (j = 0; j < 2; j++) {
+            for (i = 0; i < 8; i++) {
+                func_8000BB94_main(D_8010C538_the_beat_goes_on[j * 8 + i]);
+                func_8000BB94_main(D_8010C558_the_beat_goes_on[j * 8 + i]);
+                func_8000BB94_main(D_8010C578_the_beat_goes_on[j * 8 + i]);
+            }
+        }
+        return;
+    }
+    work = obj->data;
+    func_8000BBD4_main(D_8010C50E_the_beat_goes_on, work->unk0E, work->unk10);
+    for (i = 0; i < 2; i++) {
+        if (work->unk16 == 1) {
+            func_8000BCC8_main(D_8010C508_the_beat_goes_on[i], 0x30);
+            func_8000BB54_main(D_8010C508_the_beat_goes_on[i]);
+        } else {
+            func_8000BB94_main(D_8010C508_the_beat_goes_on[i]);
+        }
+    }
+    if (work->unk17 == 1) {
+        func_8000BB54_main(D_8010C50C_the_beat_goes_on);
+    } else {
+        func_8000BB94_main(D_8010C50C_the_beat_goes_on);
+        D_8010C378_the_beat_goes_on = 20.0f;
+    }
+    if (work->unk18 == 1) {
+        func_8000BB54_main(D_8010C50E_the_beat_goes_on);
+    } else {
+        func_8000BB94_main(D_8010C50E_the_beat_goes_on);
+    }
+    if (work->unk19 == 1) {
+        func_8000BB54_main(D_8010C510_the_beat_goes_on);
+    } else {
+        func_8000BB94_main(D_8010C510_the_beat_goes_on);
+    }
+    for (i = 0; i < 15; i++) {
+        if (work->unk1A[i] == 1) {
+            func_8000BB54_main(D_8010C518_the_beat_goes_on[i]);
+        } else {
+            func_8000BB94_main(D_8010C518_the_beat_goes_on[i]);
+        }
+    }
+    for (j = 0; j < 2; j++) {
+        for (i = 0; i < 8; i++) {
+            if (work->unk2A[j * 8 + i] == 1) {
+                func_8000BB54_main(D_8010C538_the_beat_goes_on[j * 8 + i]);
+            } else {
+                func_8000BB94_main(D_8010C538_the_beat_goes_on[j * 8 + i]);
+            }
+            if (work->unk3A[j * 8 + i] == 1) {
+                func_8000BB54_main(D_8010C558_the_beat_goes_on[j * 8 + i]);
+            } else {
+                func_8000BB94_main(D_8010C558_the_beat_goes_on[j * 8 + i]);
+            }
+            if (work->unk4A[j * 8 + i] == 1) {
+                func_8000BB54_main(D_8010C578_the_beat_goes_on[j * 8 + i]);
+            } else {
+                func_8000BB94_main(D_8010C578_the_beat_goes_on[j * 8 + i]);
+            }
+        }
+    }
+    if (work->unk08 == 0) {
+        D_8010C384_the_beat_goes_on = 90;
+        func_8000BBD4_main(D_8010C50C_the_beat_goes_on, work->unk04, work->unk06);
+        D_8010C380_the_beat_goes_on = 0.0f;
+        func_8000BE5C_main(D_8010C50E_the_beat_goes_on, 1.0f, 1.0f);
+        D_8010C37C_the_beat_goes_on = 0.0f;
+        for (j = 0; j < 2; j++) {
+            for (i = 0; i < 8; i++) {
+                func_8000BE5C_main(D_8010C538_the_beat_goes_on[j * 8 + i], 1.0f, 1.0f);
+                func_8000BE5C_main(D_8010C558_the_beat_goes_on[j * 8 + i], 1.0f, 1.0f);
+                func_8000BE5C_main(D_8010C578_the_beat_goes_on[j * 8 + i], 1.0f, 1.0f);
+            }
+        }
+        for (i = 0; i < 15; i++) {
+            func_8000BE5C_main(D_8010C518_the_beat_goes_on[i], 1.0f, 1.0f);
+        }
+        return;
+    }
+    if (D_8010C4E9_the_beat_goes_on == D_8010C4E8_the_beat_goes_on) {
+        func_8010C0F4_the_beat_goes_on(pos);
+        if (work->unk18 == 1 && (work->unk04 - pos[0] < 0 ? pos[0] - work->unk04 : work->unk04 - pos[0]) <= 0 && pos[1] == work->unk06 && D_8010C384_the_beat_goes_on != 0) {
+            D_8010C384_the_beat_goes_on--;
+            D_8010C380_the_beat_goes_on += 30.0f;
+            if (D_8010C380_the_beat_goes_on >= 180.0f) {
+                D_8010C380_the_beat_goes_on = 0.0f;
+            }
+            scale2 = sindf(D_8010C380_the_beat_goes_on) * 0.5f + 1.0f;
+            func_8000BE5C_main(D_8010C50E_the_beat_goes_on, scale2, scale2);
+            goto moved;
+        }
+    }
+    D_8010C378_the_beat_goes_on += 1.33333f;
+moved:
+    work->unk04 = D_8010C378_the_beat_goes_on;
+    if (work->unk04 >= 280) {
+        if (work->unk06 == 30) {
+            if (D_8010C4E8_the_beat_goes_on + 1 == 8) {
+                work->unk04 = 280;
+                D_8010C378_the_beat_goes_on = 280.0f;
+            } else {
+                work->unk04 = 40;
+                D_8010C378_the_beat_goes_on = 40.0f;
+                if (D_8010C4E8_the_beat_goes_on + 1 >= 9) {
+                    work->unk06 += 20;
+                }
+            }
+        } else {
+            work->unk04 = 280;
+        }
+    }
+    func_8000BBD4_main(D_8010C50C_the_beat_goes_on, work->unk04, work->unk06);
+    if (work->unk0C != 0) {
+        if (D_8010C37C_the_beat_goes_on == 0.0f) {
+            D_8010C475_the_beat_goes_on = D_8010C4E9_the_beat_goes_on;
+        }
+        if (work->unk19 != 0) {
+            D_8010C37C_the_beat_goes_on += 36.0f;
+            if (D_8010C37C_the_beat_goes_on >= 36.0f) {
+                D_8010C37C_the_beat_goes_on = 36.0f;
+                work->unk0C = 0;
+            }
+        } else {
+            D_8010C37C_the_beat_goes_on += 36.0f;
+            if (D_8010C37C_the_beat_goes_on >= 180.0f) {
+                D_8010C37C_the_beat_goes_on = 0.0f;
+                work->unk0C = 0;
+            }
+        }
+        scale = sindf(D_8010C37C_the_beat_goes_on) + 1.0f;
+        switch (work->unk0A) {
+            case 0x8000:
+                if (D_8010C4E0_the_beat_goes_on->work[0] != 6) {
+                    func_8000BE5C_main(D_8010C538_the_beat_goes_on[D_8010C475_the_beat_goes_on - 1], scale, scale);
+                } else {
+                    func_8000BE5C_main(D_8010C538_the_beat_goes_on[D_8010C475_the_beat_goes_on], scale, scale);
+                }
+                break;
+            case 0x4000:
+                if (D_8010C4E0_the_beat_goes_on->work[0] != 6) {
+                    func_8000BE5C_main(D_8010C558_the_beat_goes_on[D_8010C475_the_beat_goes_on - 1], scale, scale);
+                } else {
+                    func_8000BE5C_main(D_8010C558_the_beat_goes_on[D_8010C475_the_beat_goes_on], scale, scale);
+                }
+                break;
+            case 0x2000:
+                if (D_8010C4E0_the_beat_goes_on->work[0] != 6) {
+                    func_8000BE5C_main(D_8010C578_the_beat_goes_on[D_8010C475_the_beat_goes_on - 1], scale, scale);
+                } else {
+                    func_8000BE5C_main(D_8010C578_the_beat_goes_on[D_8010C475_the_beat_goes_on], scale, scale);
+                }
+                break;
+            case 0x800:
+                func_8000BE5C_main(D_8010C518_the_beat_goes_on[D_8010C475_the_beat_goes_on], scale, scale);
+                break;
+            case 0x400:
+                func_8000BE5C_main(D_8010C50E_the_beat_goes_on, scale, scale);
+                break;
+        }
+    }
+    if (D_8010C4E0_the_beat_goes_on->work[0] == 6) {
+        func_8010C0F4_the_beat_goes_on(pos);
+        if ((work->unk04 - pos[0] < 0 ? pos[0] - work->unk04 : work->unk04 - pos[0]) <= 10 && pos[1] == work->unk06) {
+            work->unk09 = 1;
+        } else {
+            work->unk09 = 0;
+        }
+        if (work->unk09 == 1 && work->unk19 == 0) {
+            work->unk12 = pos[0];
+            work->unk14 = pos[1];
+            func_8000BBD4_main(D_8010C510_the_beat_goes_on, work->unk12, work->unk14);
+        }
+    }
+}
 
 void func_8010C0F4_the_beat_goes_on(s16 *pos) {
     if (D_8010C4E9_the_beat_goes_on < 8) {

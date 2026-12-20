@@ -10,7 +10,24 @@ typedef struct StaffParticle {
     /* 0x08 */ f32 unk8;
 } StaffParticle;
 StaffParticle *func_8010F3E4_staff(s16, f32, f32, f32, f32, f32, f32, s32, s32, s32);
-void func_8010F4C4_staff(s16);
+typedef struct StaffResultParticle {
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ u8 a;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+} StaffResultParticle; // sizeof 0x30
+void func_8010F4C4_staff(s16 model);
 void func_8010F9D4_staff(s16);
 
 typedef struct SplinePath {
@@ -133,7 +150,30 @@ void func_80107A9C_staff(StaffSprEntry *entries) {
     HuMemFree(entries);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_80107B1C_staff);
+typedef struct StaffScale14 {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ f32 *dst;
+    /* 0x08 */ f32 *src;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ u16 count;
+} StaffScale14;
+
+void func_80107B1C_staff(StaffScale14 *entry, f32 scale) {
+    s16 i;
+    s16 j;
+    u16 count;
+    f32 *dst;
+    f32 *src;
+
+    for (i = 0; i < 4; i++, entry++) {
+        dst = entry->dst;
+        src = entry->src;
+        count = entry->count;
+        for (j = 0; j < (s16)count; j++, dst++, src++) {
+            *dst = scale * *src;
+        }
+    }
+}
 
 typedef struct StaffSparkPos {
     /* 0x00 */ f32 x;
@@ -219,7 +259,86 @@ void func_80107DBC_staff(StaffSprRow *rows) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_80107EB8_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_801085F0_staff);
+typedef struct PathSeg {
+    f32 start;
+    f32 end;
+} PathSeg;
+typedef struct PathInfo {
+    s16 count;
+    s16 flags;
+    s32 unk4;
+    Vec *pts;
+    PathSeg *segs;
+} PathInfo;
+
+PathInfo *func_801085F0_staff(Vec *pts, s16 flags) {
+    PathInfo *info;
+    Vec *a;
+    Vec *b;
+    PathSeg *seg;
+    f32 total;
+    f32 dist;
+    f32 len;
+    f32 end;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s16 count;
+    s16 i;
+
+    info = HuMemAllocTag(sizeof(PathInfo), 0x7918);
+    info->flags = flags;
+    info->pts = pts;
+    a = pts;
+    b = pts + 1;
+    total = 0.0f;
+    count = 0;
+    while (b->x != 9999.0f || b->y != 9999.0f || b->z != 9999.0f) {
+        dx = b->x - a->x;
+        dy = b->y - a->y;
+        dz = b->z - a->z;
+        total += HuSqrtf(dx * dx + dy * dy + dz * dz);
+        count++;
+        b++;
+        a++;
+    }
+    if (flags & 1) {
+        dx = pts->x - a->x;
+        dy = pts->y - a->y;
+        dz = pts->z - a->z;
+        total += HuSqrtf(dx * dx + dy * dy + dz * dz);
+    }
+    count = count + 1;
+    info->count = count;
+    seg = HuMemAllocTag(count * sizeof(PathSeg), 0x7918);
+    info->segs = seg;
+    a = pts;
+    b = pts + 1;
+    dist = 0.0f;
+    i = 0;
+    while (i < count) {
+        dx = b->x - a->x;
+        dy = b->y - a->y;
+        dz = b->z - a->z;
+        if ((flags & 1) && i == count - 1) {
+            dx = pts->x - a->x;
+            dy = pts->y - a->y;
+            dz = pts->z - a->z;
+        }
+        len = HuSqrtf(dx * dx + dy * dy + dz * dz);
+        seg->start = dist / total;
+        seg->end = end = (dist + len) / total;
+        if (end > 1.0f) {
+            seg->end = 1.0001f;
+        }
+        dist += len;
+        i++;
+        a++;
+        b++;
+        seg++;
+    }
+    return info;
+}
 
 void func_801088F4_staff(SplinePath *sp, f32 t, Vec *out) {
     f32 p[4];
@@ -493,7 +612,7 @@ void func_80109264_staff(void) {
 
 extern s32 D_80110618_staff[];
 extern s32 D_80110648_staff[];
-SplinePath *func_801085F0_staff(void *, s32);
+PathInfo *func_801085F0_staff(Vec *pts, s16 flags);
 
 void func_801095E4_staff(void) {
     f32 t;
@@ -597,7 +716,26 @@ void func_801095E4_staff(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010992C_staff);
+typedef struct StaffEntry3C {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ char unk1E[0x1C];
+    /* 0x3A */ s16 unk3A;
+} StaffEntry3C; // sizeof 0x3C
+
+void func_8010992C_staff(void *arg0, s16 id) {
+    StaffEntry3C *entry = **(StaffEntry3C ***)((u8 *)arg0 + 0x8C);
+    s32 i;
+
+    for (i = 0; i < 3; i++, entry++) {
+        if (entry->unk3A == 3 && entry->unk1C == id) {
+            break;
+        }
+    }
+    if (i < 3) {
+        entry->unk3A |= 4;
+    }
+}
 
 typedef struct StaffVec16 {
     s16 x;
@@ -699,7 +837,19 @@ s16 func_8010998C_staff(Process *proc, s16 *model, s16 *mot, Vec *pos) {
     return index;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_80109D08_staff);
+void func_80109D08_staff(void *arg0, s16 id, Vec *pos) {
+    StaffEntry3C *entry = **(StaffEntry3C ***)((u8 *)arg0 + 0x8C);
+    s32 i;
+
+    for (i = 0; i < 3; i++, entry++) {
+        if (entry->unk3A == 3 && entry->unk1C == id) {
+            break;
+        }
+    }
+    if (i < 3) {
+        *(Vec *)entry = *pos;
+    }
+}
 
 typedef struct StaffAnimDef {
     /* 0x00 */ s32 file;
@@ -966,7 +1116,33 @@ void func_8010B9BC_staff(s16 type, s16 index, s16 x, s16 y) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010BA30_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010BE20_staff);
+void func_8005BF70_main(s16, s32);
+
+void func_8010BE20_staff(s16 *windows, s16 count) {
+    s16 *win = windows;
+    s32 i;
+    s16 id;
+    s16 n;
+
+    n = count;
+    for (i = 0; i < n; i++) {
+        id = func_8005A968_main(-120, -50, 240, 20, 0, 12);
+        *win = id;
+        func_8005BCA4_main(id, 120, 10);
+        func_8005BDFC_main(id, 0);
+        func_8005BEE0_main(id, 0);
+        func_8005C060_main(id, 2, 0xFF, 0, 0);
+        func_8005C060_main(id, 4, 0, 0x90, 0);
+        func_8005C060_main(id, 5, 0, 0xB0, 0xC0);
+        func_8005C060_main(id, 6, 0xFF, 0xAD, 0);
+        func_8005C154_main(id, 0x40, 0x40, 0x40);
+        func_8005FBF8_main(id, 0, 0, 0);
+        func_8005C02C_main(id, 7);
+        func_8005BF70_main(id, 0x100);
+        func_8005FE90_main(id);
+        win++;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/staff/543FC0", D_8011133C_staff);
 
@@ -1023,8 +1199,8 @@ typedef struct StaffScroll {
 extern StaffCredit *D_80110F04_staff[];
 extern s32 D_80110B80_staff[];
 void func_8010BA30_staff(s16 type, s16 index, s32 id, s16 x, s16 y);
-void func_8010992C_staff(Process *proc, s16 model);
-void func_80109D08_staff(Process *proc, s16 model, Vec *pos);
+void func_8010992C_staff(void *arg0, s16 id);
+void func_80109D08_staff(void *arg0, s16 id, Vec *pos);
 
 void func_8010BF84_staff(void) {
     StaffScroll work[12];
@@ -1796,12 +1972,16 @@ s16 func_8010DF24_staff(UnkStaff_2 *arg0) {
 void func_8010DF2C_staff(UnkStaff_2 *arg0, s16 arg1) {
     arg0->unk_06 = arg1;
 }
-
 typedef struct StaffResultBC {
-    /* 0x00 */ char unk00[8];
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ char unk06[2];
     /* 0x08 */ f32 unk8;
     /* 0x0C */ char unk0C[0xC];
     /* 0x18 */ void (*unk18)(s16);
+    /* 0x1C */ char unk1C[0x3C];
+    /* 0x58 */ StaffResultParticle *unk58;
 } StaffResultBC;
 #define ST_ROT_X(x, y, z, a, vx, vy, vz) \
     (((x) * (x) + (1.0f - (x) * (x)) * cosdf(a)) * (vx) + ((x) * (y) * (1.0f - cosdf(a)) - (z) * sindf(a)) * (vy) + ((x) * (z) * (1.0f - cosdf(a)) + (y) * sindf(a)) * (vz))
@@ -1978,9 +2158,156 @@ INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010F04C_staff);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010F3E4_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010F4C4_staff);
+void func_8010F4C4_staff(s16 model) {
+    HmfData *h;
+    StaffResultBC *bc;
+    StaffResultParticle *p;
+    StaffResultParticle *src;
+    StaffResultParticle *dst;
+    f32 a;
+    s16 cnt;
+    s16 i;
+    s16 k;
+    s16 n;
+    u8 r;
+    u8 g;
+    u8 b;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010F9D4_staff);
+    h = HmfModelData[model].hmf;
+    bc = (StaffResultBC *)HmfModelData[model].unkBC;
+    cnt = h->unk1A;
+    if (bc->unk02 == 0) {
+        bc->unk04 &= ~4;
+        p = bc->unk58;
+        for (i = 0; i < cnt; i++, p++) {
+            if (p->unk2C > 0.0f) {
+                p->unk08 = 1.0f;
+            }
+        }
+    }
+    p = bc->unk58;
+    r = rand8() | 0x80;
+    g = rand8() | 0x80;
+    b = rand8() | 0x80;
+    if (bc->unk02 <= bc->unk8) {
+        if (bc->unk02 > 20) {
+            for (k = 0; k < 2; k++) {
+                src = &bc->unk58[(rand8() * cnt) >> 8];
+                if (src->unk2C > 0.0f) {
+                    dst = &bc->unk58[(rand8() * cnt) >> 8];
+                    if (dst->unk2C <= 0.0f) {
+                        dst->unk0C = src->unk0C;
+                        dst->unk10 = src->unk10;
+                        dst->unk14 = src->unk14;
+                        dst->unk08 = 1.0f;
+                    }
+                }
+            }
+        }
+        for (i = 0; i < cnt; i++, p++) {
+            if (p->unk08 > 0.0f) {
+                p->r = r;
+                p->g = g;
+                p->b = b;
+                if (p->unk2C > 0.0f) {
+                    a = bc->unk02 * p->unk04;
+                    if (a > 90.0f) {
+                        a = 90.0f;
+                    }
+                    p->unk0C = sindf(a) * p->unk24;
+                    p->unk10 = sindf(a) * p->unk28;
+                    p->unk14 = 0.0f;
+                    p->unk08 = ((bc->unk02 + i) & 1) * 0.5f + 1.0f;
+                } else {
+                    p->unk10 -= 10.0f;
+                    p->unk08 -= 0.04f;
+                }
+            } else {
+                p->unk08 = 0.0f;
+            }
+        }
+    } else {
+        i = 0;
+        n = 0;
+        for (; i < cnt; i++, p++) {
+            if (p->unk08 > 0.0f) {
+                p->r = r;
+                p->g = g;
+                p->b = b;
+                if (p->unk2C > 0.0f) {
+                    if (p->unk18 <= 0.0f) {
+                        p->unk10 -= p->unk04 * 5.0f;
+                        p->unk08 -= 0.02f;
+                        if (p->unk08 < 0.0f) {
+                            p->unk08 = 0.0f;
+                        }
+                    } else {
+                        p->unk18 -= 1.0f;
+                        p->unk08 = ((bc->unk02 + i) & 1) * 0.5f + 1.0f;
+                    }
+                } else {
+                    p->unk10 -= 10.0f;
+                    p->unk08 -= 0.04f;
+                }
+            } else {
+                p->unk08 = 0.0f;
+                n++;
+            }
+        }
+        if (n >= i) {
+            bc->unk04 |= 2;
+            return;
+        }
+    }
+    bc->unk02++;
+}
+
+typedef struct ResultSparkstaff {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ Vec vel;
+} ResultSparkstaff; // sizeof 0x30
+typedef struct ResultSparkstaffState {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 time;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[0x52];
+    /* 0x58 */ ResultSparkstaff *sparks;
+} ResultSparkstaffState;
+
+void func_8010F9D4_staff(s16 modelId) {
+    ResultSparkstaffState *st;
+    u16 n;
+    HmfData *hmf;
+    ResultSparkstaff *p;
+    s16 i;
+
+    hmf = HmfModelData[modelId].hmf;
+    st = (ResultSparkstaffState *)HmfModelData[modelId].unkBC;
+    n = hmf->unk1A;
+    if (st->time == 0) {
+        st->flags &= ~4;
+        p = st->sparks;
+        for (i = 0; i < (s16)n; i++, p++) {
+            p->life = p->pos.x = p->pos.y = p->pos.z = 0.0f;
+        }
+        st->time++;
+    }
+    p = st->sparks;
+    for (i = 0; i < (s16)n; i++, p++) {
+        if (p->life > 0.0f) {
+            p->pos.x += p->vel.x;
+            p->pos.y += p->vel.y;
+            p->pos.z += p->vel.z;
+            p->pos.y -= 5.0f;
+            p->life -= 0.05f;
+        } else {
+            p->life = 0.0f;
+        }
+    }
+}
 
 void func_8010FB28_staff(void) {
     Process *process = omAddPrcObj(func_8010FB88_staff, 0x3F00, 0x2000, 0);

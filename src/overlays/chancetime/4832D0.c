@@ -62,8 +62,7 @@ typedef struct ChanceCast {
 extern ChanceCast D_801100D4_chancetime;
 
 s32 func_8010B6F4_chancetime(s16 model);
-
-void func_80107B18_chancetime(void);
+void func_80107B18_chancetime(omObjData *obj);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107300_chancetime);
 
@@ -84,9 +83,24 @@ void func_80107A98_chancetime(omObjData *obj) {
     D_801100D8_chancetime = func_80107B18_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107B18_chancetime);
+void func_80107C84_chancetime();
+extern f32 D_8010FB64_chancetime;
 
-void func_80107D60_chancetime(void);
+void func_80107B18_chancetime(omObjData *obj) {
+    D_8010FB64_chancetime += 8.0f;
+    Hu3DModelRotSet(obj->model[1], 0.0f, D_8010FB64_chancetime, 0.0f);
+    Hu3DModelRotSet(obj->model[3], 0.0f, -D_8010FB64_chancetime, 0.0f);
+    if (D_8010FB64_chancetime >= 45.0f) {
+        D_8010FB64_chancetime = 45.0f;
+        Hu3DModelRotSet(obj->model[1], 0.0f, 45.0f, 0.0f);
+        Hu3DModelRotSet(obj->model[3], 0.0f, -D_8010FB64_chancetime, 0.0f);
+        if (D_800CCF58_main[HmfModelData[obj->model[1]].unk02].unk02 <= HmfModelData[obj->model[1]].unk40) {
+            D_801100D8_chancetime = func_80107C84_chancetime;
+            D_8010FB64_chancetime = 0.0f;
+        }
+    }
+}
+void func_80107D60_chancetime(omObjData *obj);
 
 void func_80107C84_chancetime(omObjData *obj) {
     func_8001C624_main(obj->model[1], HmfModelData[obj->motion[3]].unk02, 0, 30, 2);
@@ -96,7 +110,21 @@ void func_80107C84_chancetime(omObjData *obj) {
     D_801100D8_chancetime = func_80107D60_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_80107D60_chancetime);
+void func_8001EF6C_main(s16, s16, char *);
+extern char D_8010FC8C_chancetime[];
+
+void func_80107D60_chancetime(omObjData *obj) {
+    if (func_8001C7D0_main(obj->model[1]) >= 5.0f) {
+        func_8001EF6C_main(obj->model[5], obj->model[1], D_8010FC8C_chancetime);
+        func_8001C258_main(obj->model[5], 4, 0);
+        func_8001C814_main(obj->model[5], 1, 0);
+        func_8001EF6C_main(obj->model[6], obj->model[3], D_8010FC8C_chancetime);
+        func_8001C258_main(obj->model[6], 4, 0);
+        func_8001C814_main(obj->model[6], 1, 0);
+        func_80108738_chancetime(obj);
+        D_801100D8_chancetime = func_80107A80_chancetime;
+    }
+}
 
 void func_80107E40_chancetime(omObjData *obj) {
     func_8001C814_main(obj->model[5], 1, 1);

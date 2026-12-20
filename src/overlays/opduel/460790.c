@@ -278,7 +278,26 @@ void func_80106070_opduel(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opduel/460790", func_801061C4_opduel);
+extern s32 D_80109228_opduel;
+void func_80007EC0_main(s32);
+
+void func_801061C4_opduel(omObjData *obj) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        if (!(GwPlayer[i].stat & 1) && (D_800C9520_main[GwPlayer[i].pad] & 0x1000)) {
+            break;
+        }
+    }
+    if (i != 2) {
+        D_80109228_opduel = 1;
+        WipeColorSet(0xFF, 0xFF, 0xFF);
+        WipeCreateOut(0xB, 0x10);
+        HuAudSeqFadeOut(0x20);
+        func_80007EC0_main(0x20);
+        obj->func = func_80106070_opduel;
+    }
+}
 
 void func_80106294_opduel(omObjData *obj) {
     s32 i;

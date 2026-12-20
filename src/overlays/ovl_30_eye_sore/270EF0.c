@@ -296,7 +296,15 @@ void func_80106210_eye_sore(void) {
     D_8010AF70_eye_sore[0].obj = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80106250_eye_sore);
+extern s32 D_8010AC78_eye_sore[];
+
+void func_80106250_eye_sore(omObjData *obj, u8 anim) {
+    u8 idx = obj->work[0];
+    u8 chr = GwPlayer[idx].chr;
+
+    func_80033354_main(D_8010AF22_eye_sore[idx]);
+    D_8010AF22_eye_sore[idx] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010CC18_eye_sore[idx][anim], 0, D_8010AC78_eye_sore[chr]);
+}
 
 void func_80106328_eye_sore(omObjData *obj, s8 type) {
     EyeSoreSlot84 *slot = &D_8010B204_eye_sore[obj->work[0]];
@@ -389,7 +397,230 @@ void func_80106718_eye_sore(EyeSoreBlinkOwner *owner) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_8010683C_eye_sore);
+#define ABS(x) ((x) > 0 ? (x) : -(x))
+typedef struct EyeSoreAi {
+    /* 0x00 */ s8 unk0;
+    /* 0x01 */ s8 unk1;
+    /* 0x02 */ s8 unk2;
+    /* 0x03 */ char unk3[1];
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ char unkC[1];
+    /* 0x0D */ s8 unkD;
+    /* 0x0E */ char unkE[1];
+    /* 0x0F */ u8 unkF;
+    /* 0x10 */ char unk10[0x14];
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ char unk28[0x20];
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ s8 unk4C;
+    /* 0x4D */ char unk4D[7];
+} EyeSoreAi; // sizeof 0x54
+typedef struct EyeSoreLane {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ f32 unk4;
+    /* 0x08 */ char unk8[0xC];
+} EyeSoreLane; // sizeof 0x14
+typedef struct EyeSoreEye {
+    /* 0x00 */ f32 unk0;
+    /* 0x04 */ s8 unk4;
+    /* 0x05 */ s8 unk5;
+    /* 0x06 */ s8 unk6;
+    /* 0x07 */ char unk7[1];
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ f32 unkC;
+    /* 0x10 */ s8 unk10;
+    /* 0x11 */ s8 unk11;
+    /* 0x12 */ char unk12[6];
+} EyeSoreEye; // sizeof 0x18
+extern EyeSoreLane D_8010CBC0_eye_sore[];
+extern u8 D_8010AC50_eye_sore[];
+extern s8 D_8010AC54_eye_sore[];
+
+void func_8010683C_eye_sore(omObjData *obj) {
+    EyeSoreAi *ai;
+    EyeSoreLane *lane;
+    EyeSoreEye *e;
+    s16 idx;
+    s16 pair;
+    s16 i;
+    s16 hit;
+    f32 turn;
+    f32 speed;
+    f32 base;
+    f32 a;
+    f32 b;
+    f32 diff;
+    f32 adiff;
+    f32 tgt;
+    f32 dist;
+    f32 ang;
+    f32 x;
+    f32 z;
+
+    idx = obj->work[0];
+    pair = idx * 2;
+    turn = -20.0f;
+    ai = &D_8010CA60_eye_sore[idx];
+    lane = &D_8010CBC0_eye_sore[idx];
+    hit = 0;
+    switch (ai->unk1) {
+        case 0:
+            speed = func_80105CE4_eye_sore(7);
+            base = 15.0f;
+            break;
+        case 2:
+            speed = func_80105CE4_eye_sore(7);
+            base = 18.0f;
+            break;
+        case 3:
+            speed = func_80105CE4_eye_sore(5);
+            base = 20.0f;
+            break;
+        case 1:
+        default:
+            speed = func_80105CE4_eye_sore(8);
+            base = 17.0f;
+            break;
+    }
+    speed += base;
+    if (ai->unk2 < 5) {
+        for (i = 0; i < 2; i++) {
+            e = &D_8010C938_eye_sore[pair + i];
+            if (e->unk10 != 0 && e->unk5 == 0) {
+                a = func_801059BC_eye_sore(ai->unk48, -e->unk0);
+                b = func_801059BC_eye_sore(e->unk0, -ai->unk48);
+                if ((a < 90.0f) | (b < 45.0f)) {
+                    ai->unk2 = !(e->unk8 < lane->unk4 + (280.0f - lane->unk4) * 0.5) ? 3 : 4;
+                    hit = 1;
+                }
+                b = (ai->unk24 < 120.0f) ? 50.0f : 25.0f;
+                if (a < b) {
+                    diff = ai->unk24 - e->unk8;
+                    adiff = (diff < 0.0f) ? 0.0f - diff : diff;
+                    if (adiff < e->unkC + 60.0f) {
+                        ai->unk2 = !(e->unk8 < (lane->unk4 + e->unkC) + (280.0f - lane->unk4) * 0.5) ? 7 : 6;
+                        ai->unk4C = pair + i;
+                        break;
+                    }
+                    hit = 1;
+                }
+            }
+        }
+        if (hit == 0 && (ai->unk2 == 3 || ai->unk2 == 4)) {
+            ai->unk2 = 0;
+        }
+    }
+    if (func_80105CE4_eye_sore(30) == 0 && func_80105CE4_eye_sore(24) < D_8010AC54_eye_sore[ai->unk1]) {
+        ai->unk2 = 5;
+    }
+    switch (ai->unk2) {
+        case 0:
+            tgt = D_8010AC50_eye_sore[ai->unk1];
+            if (ai->unk4 < tgt) {
+                ai->unk4 += 15.0f;
+            }
+            if (tgt < ai->unk4) {
+                ai->unk4 -= 15.0f;
+            }
+            b = (s16)(ai->unk4 - tgt);
+            if (ABS((s32)b) < 15) {
+                ai->unk4 = tgt;
+            }
+            if (func_80105CE4_eye_sore(16) < 4 - ai->unk1) {
+                if (func_80105CE4_eye_sore(2) != 0) {
+                    ai->unk2 = 1;
+                    ai->unk8 = func_80105CE4_eye_sore(30) + 30;
+                } else {
+                    ai->unk2 = 2;
+                    ai->unk8 = func_80105CE4_eye_sore(50) + 40;
+                }
+            }
+            break;
+        case 1:
+            tgt = D_8010AC50_eye_sore[ai->unk1] - ai->unk8;
+            if (tgt < ai->unk4) {
+                ai->unk4 -= 15.0f;
+            } else {
+                ai->unk4 = tgt;
+                if (func_80105CE4_eye_sore(10) == 0) {
+                    ai->unk2 = 0;
+                }
+            }
+            break;
+        case 2:
+            tgt = D_8010AC50_eye_sore[ai->unk1] + ai->unk8;
+            if (ai->unk4 < tgt) {
+                ai->unk4 += 15.0f;
+            } else {
+                ai->unk4 = tgt;
+                if (func_80105CE4_eye_sore(10) == 0) {
+                    ai->unk2 = 0;
+                }
+            }
+            break;
+        case 3:
+            tgt = lane->unk4 + 60.0f;
+            if (tgt < ai->unk4) {
+                ai->unk4 -= 20.0f;
+            } else {
+                ai->unk4 = tgt;
+            }
+            break;
+        case 4:
+            tgt = 270.0f;
+            if (ai->unk4 < tgt) {
+                ai->unk4 += 20.0f;
+            } else {
+                ai->unk4 = tgt;
+            }
+            break;
+        case 5:
+            if (55.0f < ai->unk4) {
+                ai->unk4 -= 10.0f;
+            } else {
+                ai->unk4 = 55.0f;
+            }
+            break;
+        case 6:
+            ai->unk4 = 270.0f;
+            if (++ai->unkF >= 5) {
+                ai->unk2 = 8;
+                ai->unkF = 0;
+            }
+            turn = 15.0f;
+            break;
+        case 7:
+            ai->unk4 = lane->unk4 + 60.0f;
+            if (++ai->unkF >= 5) {
+                ai->unk2 = 8;
+                ai->unkF = 0;
+            }
+            turn = 15.0f;
+            break;
+        case 8:
+            speed = 0.0f;
+            e = &D_8010C938_eye_sore[ai->unk4C];
+            if (280.0f - e->unk8 >= 120.0f || e->unk8 - lane->unk4 >= 220.0f || e->unk10 == 0) {
+                ai->unk2 = 0;
+            }
+            break;
+    }
+    tgt = lane->unk4 + ai->unk4;
+    a = func_801059BC_eye_sore(atan2df(obj->trans.x, obj->trans.z), turn);
+    x = sindf(a) * tgt;
+    z = cosdf(a) * tgt;
+    obj->rot.y = func_801059BC_eye_sore(atan2df(x - obj->trans.x, z - obj->trans.z), 0.0f);
+    obj->trans.x += sindf(obj->rot.y) * speed;
+    obj->trans.z += cosdf(obj->rot.y) * speed;
+    if (speed != 0.0f) {
+        func_801063E8_eye_sore(obj, 2);
+        func_80106328_eye_sore(obj, 2);
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    } else {
+        func_801063E8_eye_sore(obj, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_801070CC_eye_sore);
 
@@ -401,7 +632,39 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80107CBC_ey
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80108330_eye_sore);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80108AAC_eye_sore);
+typedef struct EyeSoreSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} EyeSoreSlot; // sizeof 0x84
+void func_80108330_eye_sore(omObjData *);
+
+void func_80108AAC_eye_sore(void) {
+    u16 type = 0;
+    s8 i;
+    omObjData *obj;
+    EyeSoreSlot *slot;
+
+    for (i = 0; i < 4; i++) {
+        switch (i) {
+            case 0:
+                type = 0;
+                break;
+            case 1:
+                type = 1;
+                break;
+            case 2:
+                type = 2;
+                break;
+            case 3:
+                type = 3;
+                break;
+        }
+        slot = &D_8010B204_eye_sore[i];
+        obj = omAddObj(600, 7, 12, -1, func_80108330_eye_sore);
+        obj->work[0] = type;
+        slot->obj = obj;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80108BBC_eye_sore);
 

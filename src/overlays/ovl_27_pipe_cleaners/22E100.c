@@ -327,7 +327,14 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801065
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801066E4_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_8010698C_pipe_cleaners);
+extern s32 D_80109F60_pipe_cleaners[];
+
+void func_8010698C_pipe_cleaners(omObjData *obj, s32 anim) {
+    s8 chr = GwPlayer[obj->work[0]].chr;
+
+    func_80033354_main(D_8010A2E0_pipe_cleaners[obj->work[0]]);
+    D_8010A2E0_pipe_cleaners[obj->work[0]] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010A2B0_pipe_cleaners[obj->work[0]][(u8)anim], 0, D_80109F60_pipe_cleaners[chr]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106A70_pipe_cleaners);
 

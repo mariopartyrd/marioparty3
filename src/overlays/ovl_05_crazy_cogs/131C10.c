@@ -335,7 +335,18 @@ void func_801065F0_crazy_cogs(omObjData *obj) {
     Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80106688_crazy_cogs);
+void func_80106688_crazy_cogs(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x260002, 0xB9);
+    obj->model[1] = func_8000B108_main(0x260005, 0xB9);
+    obj->trans.x = obj->trans.y = obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    obj->func = func_801065F0_crazy_cogs;
+    D_8010B9A8_crazy_cogs = 4.4f;
+    D_8010DE14_crazy_cogs = 6.6000004f;
+}
 
 void func_80106770_crazy_cogs(void) {
     D_8010BA74_crazy_cogs = omAddObj(1000, 2, 0, -1, func_80106688_crazy_cogs);
@@ -508,9 +519,130 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80108464_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801087B8_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80108B0C_crazy_cogs);
+typedef struct CogsSlot {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} CogsSlot; // sizeof 0x84
+extern CogsSlot D_8010BC84_crazy_cogs[];
+typedef struct CogsSlotSetup {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x10];
+    /* 0x14 */ s16 level;
+    /* 0x16 */ char unk16[0x6E];
+} CogsSlotSetup;
+typedef struct CogsObjData {
+    /* 0x00 */ char unk00[0xEC];
+    /* 0xEC */ s32 unkEC;
+} CogsObjData;
+extern s32 D_800A178C_main[][6];
+extern s32 D_800EBE24_minigame;
+extern u8 D_8010DE70_crazy_cogs[][6];
+void func_801087B8_crazy_cogs(omObjData *);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80108EE8_crazy_cogs);
+void func_80108B0C_crazy_cogs(omObjData *obj) {
+    u8 *flags;
+    CogsSlotSetup *slot;
+    s32 m0;
+    s32 m1;
+    u16 chr;
+
+    flags = D_8010DE70_crazy_cogs[obj->work[1]];
+    slot = (CogsSlotSetup *)&D_8010BC84_crazy_cogs[obj->work[1]];
+    chr = GwPlayer[obj->work[0]].chr;
+    m0 = D_800A178C_main[chr][0];
+    m1 = D_800A178C_main[chr][1];
+    func_800E18D8_minigame();
+    func_800E1BA8_minigame(obj, m0, m1, (u16)obj->work[0], 0x299, 0x289);
+    ((CogsObjData *)obj->data)->unkEC = 0;
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C258_main(obj->model[1], 0x60, 0x20);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    obj->model[3] = func_8000B108_main(3, 0x2BD);
+    obj->model[4] = func_8000B108_main(4, 0x2BD);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 0x12, func_80017BB8_main(chr, 0xF), 2, 0);
+    func_800E5978_minigame(obj, 3, func_80017BB8_main(chr, 0x1D), 1, 0);
+    func_800E5978_minigame(obj, 4, func_80017BB8_main(chr, 0x1E), 1, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x30), 1, 0x78);
+    func_800E5690_minigame(obj, 0);
+    D_800EBE24_minigame = 1;
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    func_8001C8A8_main(obj->model[3], 1);
+    func_8001C8A8_main(obj->model[4], 1);
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C258_main(obj->model[1], 4, 4);
+    obj->trans.x = 700.0f;
+    obj->trans.y = 28.0f;
+    obj->trans.z = 700.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    flags[0] = flags[1] = flags[2] = 0;
+    flags[3] = flags[4] = flags[5] = 0;
+    switch (GwPlayer[obj->work[0]].cpu_difficulty) {
+        case 0:
+            slot->level = 0;
+            break;
+        case 1:
+            slot->level = 0x21;
+            break;
+        case 2:
+            slot->level = 0x42;
+            break;
+        case 3:
+            slot->level = 0x64;
+            break;
+    }
+    obj->work[3] = GwPlayer[obj->work[0]].pad;
+    obj->work[2] = 0;
+    obj->func = func_801087B8_crazy_cogs;
+}
+
+extern omObjData *D_800EC598_minigame[];
+extern u8 D_8010B991_crazy_cogs[];
+extern u8 D_8010DE10_crazy_cogs[];
+
+void func_80108EE8_crazy_cogs(void) {
+    s16 k = 0;
+    u16 type = 0;
+    s32 j = 0;
+    s16 i;
+    CogsSlot *slot;
+    omObjData *obj;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group != 0) {
+            switch (i) {
+                case 0:
+                    type = 0;
+                    break;
+                case 1:
+                    type = 1;
+                    break;
+                case 2:
+                    type = 2;
+                    break;
+                case 3:
+                    type = 3;
+                    break;
+            }
+            slot = &D_8010BC84_crazy_cogs[j];
+            obj = omAddObj(900, 9, 60, -1, func_80108B0C_crazy_cogs);
+            obj->work[0] = type;
+            slot->obj = obj;
+            obj->work[1] = j;
+            j++;
+            D_800EC598_minigame[(u16)D_800EC280_minigame] = obj;
+            D_800EC280_minigame++;
+            D_8010B991_crazy_cogs[k] = GwPlayer[obj->work[0]].chr;
+            D_8010DE10_crazy_cogs[k] = obj->work[0];
+            k++;
+        }
+    }
+}
 
 void func_80109084_crazy_cogs(void) {
 }

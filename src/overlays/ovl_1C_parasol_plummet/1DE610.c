@@ -160,7 +160,62 @@ extern u16 D_8010ACF0_parasol_plummet[];
 extern u8 D_8010ACFC_parasol_plummet[];
 void func_8000BB94_main(u16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801059A0_parasol_plummet);
+extern u8 D_800EBEB0_minigame[];
+extern u8 D_8010A8A0_parasol_plummet[];
+extern s8 D_8010AB54_parasol_plummet;
+extern s32 D_8010AB60_parasol_plummet[4];
+extern s16 D_8010ABD0_parasol_plummet;
+extern s32 D_8010AC50_parasol_plummet[4];
+extern s16 D_8010AC64_parasol_plummet;
+s16 func_8000D658_main(s32, s32);
+void func_80021BE0_main(void *, s32);
+void func_800E5EA0_minigame(void *);
+void func_8010A75C_parasol_plummet(f32, f32, f32, f32, f32, f32, f32);
+void func_80105B94_parasol_plummet(omObjData *);
+void func_80105EC0_parasol_plummet(s32);
+void func_80107D30_parasol_plummet(void);
+void func_80108178_parasol_plummet(omObjData *);
+void func_8010856C_parasol_plummet(void);
+void func_801089E0_parasol_plummet(omObjData *);
+void func_80108F6C_parasol_plummet(void);
+void func_80109604_parasol_plummet(void);
+void func_8010A160_parasol_plummet(void);
+
+void func_801059A0_parasol_plummet(void) {
+    omObjData *obj;
+    s32 i;
+
+    omInitObjMan(40, 10);
+    Hu3DAnimInit(16);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(0x40);
+    func_8004A208_main();
+    obj = omAddObj(0x7FDA, 0, 0, -1, omOutView);
+    omSetStatBit(obj, 0xA0);
+    func_8010A75C_parasol_plummet(2500.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    omOutView(obj);
+    func_8001F38C_main(0, 0, 0);
+    func_800E5EA0_minigame(D_8010A8A0_parasol_plummet);
+    WipeCreateIn(0xFF, 16);
+    for (i = 0; i < 4; i++) {
+        D_8010AC50_parasol_plummet[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        D_8010AB60_parasol_plummet[i] = 0;
+        func_80105EC0_parasol_plummet(i);
+    }
+    func_80107D30_parasol_plummet();
+    omAddObj(80, 0, 0, -1, func_80108178_parasol_plummet);
+    omAddObj(80, 0, 0, -1, func_801089E0_parasol_plummet);
+    omAddObj(80, 0, 0, -1, func_80105B94_parasol_plummet);
+    omAddPrcObj(func_8010856C_parasol_plummet, 80, 0x2000, 0);
+    func_80108F6C_parasol_plummet();
+    func_80109604_parasol_plummet();
+    D_8010AB54_parasol_plummet = 0;
+    D_8010ABD0_parasol_plummet = 0;
+    func_8010A160_parasol_plummet();
+    D_8010AC64_parasol_plummet = func_8000D658_main(0x2A9, 4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80105B94_parasol_plummet);
 

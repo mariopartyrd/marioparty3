@@ -200,7 +200,58 @@ void func_801059A0_fowl_play(void) {
     WipeCreateIn(0xFF, 0x10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80105BEC_fowl_play);
+typedef struct FowlCamWork {
+    /* 0x00 */ u8 index;
+    /* 0x01 */ u8 unk01;
+    /* 0x04 */ f32 zoom;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ Vec center;
+    /* 0x18 */ Vec rot;
+    /* 0x24 */ char unk24[4];
+} FowlCamWork; // sizeof 0x28
+extern f32 D_8010F328_fowl_play;
+extern f32 D_8010F2A8_fowl_play[4][4];
+extern f32 D_8010F2E8_fowl_play[4][4];
+void func_80105E4C_fowl_play(omObjData *);
+void func_80106528_fowl_play(f32 (*)[4], f32 (*)[4]);
+
+void func_80105BEC_fowl_play(omObjData *obj) {
+    HuCamera *camera;
+    omObjData *camObj;
+    FowlCamWork *work;
+    s32 i;
+
+    CZoom = 1000.0f;
+    CRot.x = -15.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 160.0f;
+    Center.z = 0.0f;
+    omOutView(obj);
+    camera = gCameraList;
+    D_8010F328_fowl_play = sindf(camera->fov[0] / 2.0) / cosdf(camera->fov[0] / 2.0);
+    guMtxL2F(D_8010F2A8_fowl_play, &camera->mtxs[0].lookAtMtx);
+    guMtxL2F(D_8010F2E8_fowl_play, &camera->mtxs[0].lookAtMtx);
+    func_80106528_fowl_play(D_8010F2E8_fowl_play, D_8010F2E8_fowl_play);
+    for (i = 0; i < 2; i++) {
+        camObj = omAddObj(6, 1, 0, -1, func_80105E4C_fowl_play);
+        D_8010F290_fowl_play[i + 1] = camObj;
+        work = HuMemAllocTag(sizeof(FowlCamWork), 0x7918);
+        camObj->data = work;
+        memset(work, 0, sizeof(FowlCamWork));
+        work->index = i;
+        work->unk08 = 0;
+        work->unk01 = 2;
+        work->center.x = CenterM[i].x = Center.x;
+        work->center.y = CenterM[i].y = Center.y;
+        work->center.z = CenterM[i].z = Center.z;
+        work->rot.x = CRotM[i].x = CRot.x;
+        work->rot.y = CRotM[i].y = 90.0 - i * 180.0;
+        work->rot.z = CRotM[i].z = CRot.z;
+        work->zoom = CZoomM[i] = CZoom;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80105E4C_fowl_play);
 
@@ -275,7 +326,37 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", D_8010EC28_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80106BD0_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_801070FC_fowl_play);
+typedef struct FowlPlaySegment {
+    /* 0x00 */ Vec start;
+    /* 0x0C */ Vec end;
+} FowlPlaySegment; // sizeof 0x18
+extern FowlPlaySegment D_8010E7B4_fowl_play[];
+f32 func_8010AC88_fowl_play(Vec *, Vec *, Vec *, Vec *);
+void func_8010AB40_fowl_play(Vec *);
+
+void func_801070FC_fowl_play(omObjData *obj, f32 dist) {
+    Vec closest;
+    Vec dir;
+    s32 i;
+
+    if (!(obj->trans.y >= 30.0)) {
+        dist = dist + 20.0;
+        if (obj->trans.y > 20.0) {
+            dist = dist * ((30.0 - obj->trans.y) / 10.0);
+        }
+        for (i = 0; i < 8; i++) {
+            if (func_8010AC88_fowl_play(&obj->trans, &D_8010E7B4_fowl_play[i].start, &D_8010E7B4_fowl_play[i].end, &closest) >= dist) {
+                continue;
+            }
+            dir.x = obj->trans.x - closest.x;
+            dir.y = 0.0f;
+            dir.z = obj->trans.z - closest.z;
+            func_8010AB40_fowl_play(&dir);
+            obj->trans.x = dist * dir.x + closest.x;
+            obj->trans.z = dist * dir.z + closest.z;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010724C_fowl_play);
 
@@ -1236,7 +1317,20 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AAB8_f
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AB40_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AC04_fowl_play);
+f32 func_8010AC04_fowl_play(Vec *a, Vec *b, Vec *dir) {
+    f32 len;
+    f32 t;
+    float new_var;
+    new_var = b->x - a->x;
+    t = new_var * dir->x;
+    t += (b->y - a->y) * dir->y;
+    t += (b->z - a->z) * dir->z;
+    len = -(((dir->x * dir->x) + (dir->y * dir->y)) + (dir->z * dir->z));
+    if (len != 0.0f) {
+        t /= len;
+    }
+    return t;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AC88_fowl_play);
 

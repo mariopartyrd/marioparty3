@@ -2430,9 +2430,82 @@ void func_8010D8E8_stacked_deck(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010D98C_stacked_deck);
+typedef struct StackedDeckObjSlot84 {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ char unk06[0x7E];
+} StackedDeckObjSlot84; // sizeof 0x84
+void func_80014714_main(s16, u16);
+typedef struct StackedDeckShine {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 sprite;
+    /* 0x06 */ char unk06[0x12];
+    /* 0x18 */ f32 frame;
+} StackedDeckShine;
+extern StackedDeckShine D_80110204_stacked_deck;
+u16 func_8001476C_main(s16);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DAE4_stacked_deck);
+void func_8010D98C_stacked_deck(omObjData *obj) {
+    StackedDeckShine *shine = &D_80110204_stacked_deck;
+    StackedDeckObjSlot84 *slot;
+    omObjData *card;
+    s16 i;
+
+    switch (D_80111170_stacked_deck) {
+        case 0:
+            break;
+        case 1:
+            for (i = 0; i < 12; i++) {
+                slot = &D_8010FA48_stacked_deck[i];
+                card = slot->obj;
+                if (slot->unk4 == 1) {
+                    break;
+                }
+            }
+            obj->trans.x = card->trans.x;
+            obj->trans.y = -50.0f;
+            obj->trans.z = card->trans.z + 150.0f;
+            Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+            D_80111170_stacked_deck = 2;
+            break;
+        case 2:
+            shine->frame += 0.7f;
+            func_80014714_main(shine->sprite, (s32)shine->frame);
+            if (func_8001476C_main(shine->sprite) >= 14) {
+                D_80111170_stacked_deck = 0;
+                shine->frame = 0.0f;
+            }
+            break;
+    }
+}
+
+typedef struct StackedSpr24 {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ char unk02[0x22];
+} StackedSpr24;
+extern StackedSpr24 *D_800CBB60_main;
+void func_800146DC_main(s16, s32, s32);
+void func_80014794_main(s16, s32);
+void func_800147FC_main(s16, s32, s32, s32);
+extern s16 D_80110208_stacked_deck;
+
+void func_8010DAE4_stacked_deck(omObjData *obj) {
+    void *data;
+    s32 spr;
+
+    data = DataRead(0xB);
+    spr = HmfSprModelCreate(data, 0x2A0, 8);
+    DataClose(data);
+    obj->model[0] = D_800CBB60_main[(u16)spr].model;
+    D_80110208_stacked_deck = spr;
+    func_800146DC_main(spr, 1, 1);
+    func_800147FC_main(D_80110208_stacked_deck, 200, 200, 200);
+    func_80014794_main(D_80110208_stacked_deck, 0xFF);
+    func_80014714_main(D_80110208_stacked_deck, 0xE);
+    obj->scale.x = obj->scale.y = obj->scale.z = 10.0f;
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    obj->func = func_8010D98C_stacked_deck;
+}
 
 void func_8010DBF4_stacked_deck(void) {
     omAddObj(580, 1, 0, -1, func_8010DAE4_stacked_deck)->work[0] = 0;
@@ -2440,7 +2513,26 @@ void func_8010DBF4_stacked_deck(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DC2C_stacked_deck);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DDAC_stacked_deck);
+extern s16 D_8011028C_stacked_deck;
+void func_8010DC2C_stacked_deck(omObjData *);
+
+void func_8010DDAC_stacked_deck(omObjData *obj) {
+    void *data;
+    s32 spr;
+
+    data = DataRead(0x4B0001);
+    spr = HmfSprModelCreate(data, 0x2A0, 8);
+    DataClose(data);
+    obj->model[0] = D_800CBB60_main[(u16)spr].model;
+    D_8011028C_stacked_deck = spr;
+    func_800146DC_main(spr, 2, 0);
+    func_80014714_main(D_8011028C_stacked_deck, 0);
+    func_8001C92C_main(obj->model[0], 3.0f);
+    obj->scale.x = obj->scale.y = obj->scale.z = 5.0f;
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    func_8001C258_main(obj->model[0], 4, 4);
+    obj->func = func_8010DC2C_stacked_deck;
+}
 
 void func_8010DEBC_stacked_deck(void) {
     omAddObj(590, 1, 0, -1, func_8010DDAC_stacked_deck)->work[0] = 0;
@@ -2495,7 +2587,24 @@ void func_8010E4EC_stacked_deck(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E590_stacked_deck);
+extern s32 D_8010F35C_stacked_deck;
+
+void func_8010E590_stacked_deck(void) {
+    u32 i;
+
+    if (D_8010F35C_stacked_deck == 0) {
+        D_8010F35C_stacked_deck = 1;
+        for (i = 0; i < 1; i++) {
+            CZoomM[i] = 2522.7217f;
+            CRotM[i].x = 332.3684f;
+            CRotM[i].y = 0.0f;
+            CRotM[i].z = 0.0f;
+            CenterM[i].x = 0.0f;
+            CenterM[i].y = -200.0f;
+            CenterM[i].z = 75.0f;
+        }
+    }
+}
 
 extern void *D_8010F708_stacked_deck[];
 extern s16 D_80111150_stacked_deck[];

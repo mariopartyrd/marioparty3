@@ -129,7 +129,107 @@ extern FridgedCamPos D_8010CFFC_fridged_bridges[3][12];
 extern FridgedCamPos D_8010D3A0_fridged_bridges[4][3][12];
 extern FridgedCamPos D_8010D11C_fridged_bridges[12];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_801059A0_fridged_bridges);
+void func_80105F00_fridged_bridges(omObjData *);
+typedef struct FBCamBuf {
+    u8 unk[0xC18];
+} FBCamBuf;
+extern f32 D_800CCF98_main[];
+extern f32 D_800D4198_main[];
+extern s16 D_800EB930_minigame;
+extern s16 D_800EB932_minigame;
+extern u8 D_800EBEB0_minigame[];
+extern u8 D_8010CF20_fridged_bridges[];
+extern omObjData *D_8010DA6C_fridged_bridges;
+extern FBCamBuf D_8010DA90_fridged_bridges[];
+void HmfLightStatSet(s32, s32, s32);
+void func_8000B710_main(s32);
+void func_80020E94_main(void *, struct HmfModel *);
+void func_80021BE0_main(void *, s32);
+void func_80045C2C_main(void);
+void func_80047C0C_main(s32, s32);
+void func_800E5EA0_minigame(void *);
+void func_801061C4_fridged_bridges(omObjData *);
+void func_80107870_fridged_bridges(void);
+void func_80108720_fridged_bridges(omObjData *);
+void func_8010BEE8_fridged_bridges(void);
+void func_8010C1D8_fridged_bridges(omObjData *);
+void omSetStat(omObjData *, s32);
+void func_8010641C_fridged_bridges(s32);
+void func_80106438_fridged_bridges(s32);
+void func_80106454_fridged_bridges(s32);
+void func_80106470_fridged_bridges(s32);
+
+void func_801059A0_fridged_bridges(void) {
+    omObjData *obj;
+    s32 i;
+
+    omInitObjMan(60, 0);
+    func_8004A208_main();
+    Hu3DAnimInit(16);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_80045C2C_main();
+    func_8000B690_main(4);
+    func_8000B710_main(4);
+    for (i = 0; i < 4; i++) {
+        CZoomM[i] = 1340.0f;
+        CRotM[i].x = -60.0f;
+        CRotM[i].y = 0.0f;
+        CRotM[i].z = 0.0f;
+        CenterM[i].x = -320.0f;
+        CenterM[i].y = 100.0f;
+        CenterM[i].z = -420.0f;
+        D_800CCF98_main[i] = 5000.0f;
+        D_800D4198_main[i] = 1000.0f;
+        func_80012888_main(i, func_80020E94_main, &D_8010DA90_fridged_bridges[i]);
+    }
+    obj = omAddObj(0x7FDA, 0, 0, -1, func_8010C1D8_fridged_bridges);
+    obj->work[0] = 4;
+    omSetStatBit(obj, 0xA0);
+    ScissorSet(0, 1.0f, 1.0f, 159.0f, 119.0f);
+    ViewportSet(0, 640.0f, 480.0f, 511.0f, 320.0f, 240.0f, 511.0f);
+    ScissorSet(1, 161.0f, 1.0f, 319.0f, 119.0f);
+    ViewportSet(1, 640.0f, 480.0f, 511.0f, 960.0f, 240.0f, 511.0f);
+    ScissorSet(2, 1.0f, 121.0f, 159.0f, 239.0f);
+    ViewportSet(2, 640.0f, 480.0f, 511.0f, 320.0f, 720.0f, 511.0f);
+    ScissorSet(3, 161.0f, 121.0f, 319.0f, 239.0f);
+    ViewportSet(3, 640.0f, 480.0f, 511.0f, 960.0f, 720.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 45.0f, 80.0f, 3000.0f);
+    Hu3DCamSetPerspective(1, 45.0f, 80.0f, 3000.0f);
+    Hu3DCamSetPerspective(2, 45.0f, 80.0f, 3000.0f);
+    Hu3DCamSetPerspective(3, 45.0f, 80.0f, 3000.0f);
+    func_8001F38C_main(0, 0, 0);
+    HmfLightMaxSet(3);
+    HmfLightColorSet(1, 0x40, 0x40, 0x60);
+    HmfLightDirSet(1, 3.0f, 89.0f, 80.0f);
+    HmfLightStatSet(1, 1, 1);
+    HmfLightColorSet(3, 0, 0, 0);
+    HmfLightDirSet(3, -115.0f, 6.0f, -33.0f);
+    HmfLightStatSet(2, 1, 1);
+    omAddObj(0, 0, 0, -1, func_80105F00_fridged_bridges);
+    {
+        omObjData *o = omAddObj(10, 8, 0, -1, func_801061C4_fridged_bridges);
+
+        D_8010DA6C_fridged_bridges = o;
+        omSetStatBit(o, 0xA0);
+    }
+    func_800E5EA0_minigame(D_8010CF20_fridged_bridges);
+    D_800EB930_minigame = 46;
+    D_800EB932_minigame = 30;
+    func_80047C0C_main(0, 4);
+    D_8010DA64_fridged_bridges = func_80047DBC_main(0);
+    omAddObj(20, 6, 9, 0, (void (*)(omObjData *))func_8010641C_fridged_bridges);
+    omAddObj(20, 6, 9, 0, (void (*)(omObjData *))func_80106438_fridged_bridges);
+    omAddObj(20, 6, 9, 0, (void (*)(omObjData *))func_80106454_fridged_bridges);
+    omAddObj(20, 6, 9, 0, (void (*)(omObjData *))func_80106470_fridged_bridges);
+    {
+        omObjData *o = omAddObj(30, 20, 0, -1, func_80108720_fridged_bridges);
+
+        D_8010DA70_fridged_bridges = o;
+        omSetStat(o, 0x100);
+    }
+    func_80107870_fridged_bridges();
+    func_8010BEE8_fridged_bridges();
+}
 
 void func_80105F00_fridged_bridges(omObjData *obj) {
     D_8010D360_fridged_bridges = 0;

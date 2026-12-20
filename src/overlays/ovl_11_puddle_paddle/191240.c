@@ -32,7 +32,9 @@ void func_80105C84_puddle_paddle(omObjData *obj);
 typedef struct PuddlePaddleSprite {
     /* 0x00 */ s8 active;
     /* 0x01 */ u8 sprite;
-    /* 0x02 */ char unk_02[6];
+    /* 0x02 */ u8 unk02;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ s16 unk06;
 } PuddlePaddleSprite; // sizeof 0x8
 
 extern PuddlePaddleSprite *D_80111664_puddle_paddle;
@@ -313,7 +315,7 @@ extern PuddleKindTable D_801113CC_puddle_paddle;
 extern PuddleSprModel24 *D_800CBB60_main;
 u16 func_80014618_main(s16 arg0, u16 arg1);
 s16 func_8000D658_main(s32 arg0, s16 arg1);
-s16 func_8010BEE8_puddle_paddle(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s16 func_8010BEE8_puddle_paddle(u16 prio, s32 dir, s32 file, u16 arg3, s32 attr);
 void func_8010C088_puddle_paddle(s16 id, s32 x, s32 y);
 s16 func_8010C214_puddle_paddle(s16 dir, s32 file, f32 arg2, s16 id, s32 arg4, s32 arg5);
 s16 func_8010C804_puddle_paddle(s32 dir, s32 file, s16 delay, s16 id, s32 flags);
@@ -1462,7 +1464,41 @@ void func_8010BD18_puddle_paddle(PuddlePaddleBuf *pb) {
     pb->dirty = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010BEE8_puddle_paddle);
+void func_8010C11C_puddle_paddle(s16 id);
+
+s16 func_8010BEE8_puddle_paddle(u16 prio, s32 dir, s32 file, u16 arg3, s32 attr) {
+    PuddlePaddleSprite *sprite;
+    HuSprite *temp_v0_2;
+    s16 i;
+
+    sprite = D_80111664_puddle_paddle;
+    for (i = 0; i < 20; i++, sprite++) {
+        if (sprite->active == 0) {
+            sprite->unk02 = func_8000B838_main((dir << 16) | file);
+            sprite->sprite = HuSprGrpCreate(1, 0);
+            sprite->unk06 = 0xFF;
+            HuSprAttrReset(sprite->sprite, 0, -1);
+            func_80055024_main(sprite->sprite, 0, sprite->unk02, 0);
+            HuSprAttrSet(sprite->sprite, 0, attr);
+            func_800550F4_main(sprite->sprite, 0, arg3);
+            HuSprPriSet(sprite->sprite, 0, prio);
+            func_80054FF8_main(sprite->sprite, 0, 0);
+            func_800550B4_main(sprite->sprite, 0, 1.0f);
+            HuSprScaleSet(sprite->sprite, 0, 1.0f, 1.0f);
+            func_80054904_main(sprite->sprite, 0, 100, 100);
+            temp_v0_2 = HuSprGet(sprite->sprite, 0);
+            if (arg3 == 0) {
+                sprite->unk04 = 99;
+            } else {
+                sprite->unk04 = temp_v0_2->unk_84->unk10;
+            }
+            sprite->active = 2;
+            func_8010C11C_puddle_paddle(i);
+            break;
+        }
+    }
+    return i;
+}
 
 void func_8010C088_puddle_paddle(s16 id, s32 x, s32 y) {
     PuddlePaddleSprite *entry = &D_80111664_puddle_paddle[id];
@@ -1484,7 +1520,22 @@ void func_8010C11C_puddle_paddle(s16 id) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010C16C_puddle_paddle);
+void func_8010C16C_puddle_paddle(void) {
+    PuddlePaddleSprite *sprite;
+    s16 i;
+
+    sprite = D_80111664_puddle_paddle;
+    for (i = 0; i < 20; i++, sprite++) {
+        switch (sprite->active) {
+            case 2:
+                if (HuSprGet(sprite->sprite, 0)->unk_90 + 1 >= sprite->unk04) {
+                    HuSprAttrSet(sprite->sprite, 0, 0x8000);
+                    func_80054FF8_main(sprite->sprite, 0, 0);
+                }
+                break;
+        }
+    }
+}
 
 typedef struct PuddleModelEntry {
     /* 0x00 */ s8 active;
@@ -2592,7 +2643,21 @@ f32 func_8011059C_puddle_paddle(f32 t, f32 p0, f32 p1, f32 p2) {
     return (1.0f - t) * (1.0f - t) * p0 + 2.0f * (1.0f - t) * t * p1 + t * t * p2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80110608_puddle_paddle);
+void func_80110608_puddle_paddle(s16 *out, s16 n) {
+    s16 temp;
+    s16 i;
+
+    for (i = 0; i < n; i++) {
+        out[i] = i;
+    }
+    for (i = n - 1; i >= 0; i--) {
+        s16 rand = rand16() % (i + 1);
+
+        temp = out[i];
+        out[i] = out[rand];
+        out[rand] = temp;
+    }
+}
 
 void func_80110714_puddle_paddle(s32 arg0) {
     omObjData *obj = (omObjData *)arg0;

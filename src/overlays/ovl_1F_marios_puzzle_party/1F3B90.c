@@ -59,7 +59,90 @@ typedef struct PuzzleCpuInput {
 } PuzzleCpuInput; // sizeof 0x44
 extern PuzzleCpuInput D_80114E20_marios_puzzle_party[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801059A0_marios_puzzle_party);
+typedef struct PuzzleCursorInit {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+} PuzzleCursorInit;
+typedef struct PuzzleCursorWork {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ char unk14[4];
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ char unk20[4];
+} PuzzleCursorWork;
+extern s16 D_800EB930_minigame;
+extern u8 D_800EBEB0_minigame[];
+extern u8 D_80110140_marios_puzzle_party[];
+extern PuzzleCursorInit D_80110168_marios_puzzle_party[];
+s32 func_8000B638_main();
+void func_80021BE0_main(void *, s32);
+void func_800E1804_minigame(void);
+void func_800E5EA0_minigame(void *);
+void func_80105C98_marios_puzzle_party(void);
+void func_8010AD20_marios_puzzle_party(void);
+void func_8010D490_marios_puzzle_party(void);
+void func_8010D9AC_marios_puzzle_party(void);
+void func_8010DB98_marios_puzzle_party(void);
+void func_8010EF30_marios_puzzle_party(void);
+
+void func_801059A0_marios_puzzle_party(void) {
+    Process *prc;
+    PuzzleCursorWork *work;
+    u8 cam;
+    s32 i;
+
+    Hu3DAnimInit(50);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(32);
+    omInitObjMan(170, 200);
+    func_8004A208_main();
+    func_800E1804_minigame();
+    func_8005A6B0_main();
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 16.0f, 500.0f, 5000.0f);
+    CZoom = 800.0f;
+    CRot.x = 0.0f;
+    CRot.y = 0.0f;
+    CRot.z = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 0.0f;
+    Center.z = 0.0f;
+    omAddPrcObj(func_8010EF30_marios_puzzle_party, 0x4001, 0x800, 0);
+    for (i = 0; i < 4; i++) {
+        D_801163D8_marios_puzzle_party[i] = prc = omAddPrcObj(func_8010AD20_marios_puzzle_party, 0x4001, 0x3000, 0);
+        prc->user_data = (void *)i;
+    }
+    D_80116100_marios_puzzle_party = i;
+    omAddPrcObj(func_8010DB98_marios_puzzle_party, 0x4001, 0x800, 0);
+    for (i = 0; i < 8; i++) {
+        prc = omAddPrcObj(func_8010D490_marios_puzzle_party, 0x4001, 0x800, 0);
+        prc->user_data = work = HuMemAlloc(sizeof(PuzzleCursorWork));
+        work->unk0C = D_80110168_marios_puzzle_party[i].unk08;
+        work->unk10 = D_80110168_marios_puzzle_party[i].unk0C;
+        work->unk18 = D_80110168_marios_puzzle_party[i].unk10;
+        work->unk1C = D_80110168_marios_puzzle_party[i].unk14;
+        work->unk04 = D_80110168_marios_puzzle_party[i].unk00;
+        work->unk08 = D_80110168_marios_puzzle_party[i].unk04;
+    }
+    func_8010604C_marios_puzzle_party();
+    omAddPrcObj(func_80105C98_marios_puzzle_party, 0x4001, 0x800, 0);
+    omPrcSetStatBit(omAddPrcObj(func_8010D9AC_marios_puzzle_party, 0x4001, 0x800, 0), 0xA0);
+    func_800E5EA0_minigame(D_80110140_marios_puzzle_party);
+    D_800EB930_minigame = 56;
+    WipeCreateIn(0xFF, 16);
+}
 
 void func_80105C98_marios_puzzle_party(void) {
     s32 exit = 0;
@@ -169,7 +252,23 @@ s32 func_80107070_marios_puzzle_party(s32 board, s32 row) {
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107108_marios_puzzle_party);
+s32 func_80107108_marios_puzzle_party(s32 board, s32 row) {
+    s32 i;
+    s32 count;
+    MarioPuzzleCell *cell;
+
+    for (i = 1, count = 0; i < 40; i++) {
+        cell = &D_801102E0_marios_puzzle_party[board][row][i];
+        if (cell->state == 0) {
+            break;
+        }
+        if (cell->state == 1) {
+            i++;
+            count++;
+        }
+    }
+    return count;
+}
 
 s32 func_8010718C_marios_puzzle_party(s32 x, s32 y) {
     s32 i;

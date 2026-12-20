@@ -231,7 +231,73 @@ void func_80105BB4_slapdown(f32 x0, f32 z0, f32 x1, f32 z1) {
     osSyncPrintf("Rot  = %f\n", 360.0f - rot);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80105CBC_slapdown);
+void func_80105CBC_slapdown(s32 arg0) {
+    s16 no = arg0;
+    s16 i;
+
+    if ((u16)arg0 >= 4) {
+        osSyncPrintf("\n ConNo False! \n");
+        return;
+    }
+    if (D_800CDA7C_main[no] & 0x400) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].x = func_801059BC_slapdown(CRotM[i].x, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x800) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].x = func_801059BC_slapdown(CRotM[i].x, -1.0f);
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x200) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].y = func_801059BC_slapdown(CRotM[i].y, 1.0f);
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x100) {
+        for (i = 0; i < 1; i++) {
+            CRotM[i].y = func_801059BC_slapdown(CRotM[i].y, -1.0f);
+        }
+    }
+    if ((u16)D_800CDA7C_main[no] & 0x8000) {
+        for (i = 0; i < 1; i++) {
+            CZoomM[i] += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x4000) {
+        for (i = 0; i < 1; i++) {
+            CZoomM[i] -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 2) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].x -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 1) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].x += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 8) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].y += 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 4) {
+        for (i = 0; i < 1; i++) {
+            CenterM[i].y -= 10.0f;
+        }
+    }
+    if (D_800CDA7C_main[no] & 0x2000) {
+        osSyncPrintf("\n");
+        for (i = 0; i < 1; i++) {
+            osSyncPrintf("CameraNo / %d   Zoom / %f\n", i, CZoomM[i]);
+            osSyncPrintf("Rot:   X / %f   Y / %f   Z / %f\n", CRotM[i].x, CRotM[i].y, CRotM[i].z);
+            osSyncPrintf("Center:   X / %f   Y / %f   Z / %f\n", CenterM[i].x, CenterM[i].y, CenterM[i].z);
+        }
+    }
+}
 
 void func_80106290_slapdown(u8 arg0) {
     D_8010AA6E_slapdown = arg0;
@@ -635,7 +701,59 @@ void func_80106900_slapdown(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80107858_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80107DCC_slapdown);
+typedef struct SlapdownPlayer {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ char unk04[0x80];
+} SlapdownPlayer; // sizeof 0x84
+extern SlapdownPlayer D_8010B05C_slapdown[];
+void func_80107858_slapdown(omObjData *);
+
+void func_80107DCC_slapdown(void) {
+    s16 order[4];
+    omObjData *obj;
+    SlapdownPlayer *slot;
+    s32 player;
+    s16 i;
+    s16 j;
+    s16 k;
+
+    for (i = 0; i < 4; i++) {
+        order[i] = i;
+    }
+    for (i = 0; i < 4; i++) {
+        switch (i) {
+            case 0:
+                player = 0;
+                break;
+            case 1:
+                player = 1;
+                break;
+            case 2:
+                player = 2;
+                break;
+            case 3:
+                player = 3;
+                break;
+            default:
+                player = 0;
+                break;
+        }
+        slot = &D_8010B05C_slapdown[i];
+        obj = omAddObj(250, 10, 60, -1, func_80107858_slapdown);
+        obj->work[0] = (u16)player;
+        obj->work[3] = GwPlayer[(u16)player].pad;
+        slot->obj = obj;
+        k = rand8() % (4 - i);
+        obj->work[1] = order[k];
+        order[k] = -1;
+        for (j = 1; j < 4 - i; j++) {
+            if (order[j - 1] == -1) {
+                order[j - 1] = order[j];
+                order[j] = -1;
+            }
+        }
+    }
+}
 
 void func_80107FDC_slapdown(omObjData *obj, s16 index) {
     func_80033354_main(D_8010AA12_slapdown);
