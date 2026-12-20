@@ -266,7 +266,7 @@ void func_801073E4_puddle_paddle(omObjData *obj);
 void func_801075B8_puddle_paddle(void);
 void func_801079D4_puddle_paddle();
 void func_80107638_puddle_paddle(void);
-void *func_8010B8B4_puddle_paddle(omObjData *obj, s8 id, s32 arg2, s32 arg3);
+void *func_8010B8B4_puddle_paddle(omObjData *obj, s8 id, s16 arg2, s16 arg3);
 s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, s8 arg4);
 
 void func_80105DBC_puddle_paddle(omObjData *obj) {
@@ -624,7 +624,7 @@ void func_801073AC_puddle_paddle(omObjData *obj) {
     func_80110714_puddle_paddle((s32)obj);
 }
 
-void *func_8010B8B4_puddle_paddle(omObjData *obj, s8 id, s32 arg2, s32 arg3);
+void *func_8010B8B4_puddle_paddle(omObjData *obj, s8 id, s16 arg2, s16 arg3);
 s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, s8 arg4);
 void func_8010A398_puddle_paddle(void);
 void func_80109BD4_puddle_paddle(void);
@@ -1406,7 +1406,63 @@ void func_8010B820_puddle_paddle(void) {
     D_8011166C_puddle_paddle = HuMemAllocTag(0xA0, 0x7918);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010B8B4_puddle_paddle);
+typedef struct {
+    /* 0x00 */ s8 s8[16];
+    /* 0x10 */ s16 s16[8];
+    /* 0x20 */ f32 f32[4];
+} Work; // Size 0x30
+typedef struct {
+    /* 0x00 */ omObjData *object;
+    /* 0x04 */ s16 *modelIds;
+    /* 0x08 */ s16 maxModels;
+} FuncGroupContext; // Size 0xC
+typedef struct func_context {
+    /* 0x00 */ s8 set;
+    /* 0x02 */ s16 id;
+    /* 0x04 */ s8 state;
+    /* 0x05 */ s8 tag;
+    /* 0x08 */ s32 prio;
+    /* 0x0C */ Work work;
+    /* 0x3C */ void *data;
+    /* 0x40 */ void (*func)(FuncGroupContext *, struct func_context *);
+} FuncContext; // Size 0x44
+typedef struct {
+    /* 0x00 */ u32 prio;
+    /* 0x04 */ s16 next;
+    /* 0x06 */ s16 prev;
+    /* 0x08 */ s16 id;
+} FuncOrder; // Size 0xC
+typedef struct {
+    /* 0x00 */ FuncGroupContext *groupCtx;
+    /* 0x04 */ FuncContext *funcCtx;
+    /* 0x08 */ s16 maxFuncs;
+    /* 0x0C */ FuncOrder *order;
+    /* 0x10 */ s8 sort;
+} FuncGroup; // Size 0x14
+
+void *func_8010B8B4_puddle_paddle(omObjData *object, s8 groupId, s16 maxModels, s16 maxFuncs) {
+    FuncGroup *group;
+
+    if (groupId >= 8) {
+        return NULL;
+    }
+    group = (FuncGroup *)&D_8011166C_puddle_paddle[groupId];
+    if (maxFuncs != 0) {
+        group->funcCtx = HuMemAllocTag(maxFuncs * sizeof(FuncContext), 31000);
+        memset(group->funcCtx, 0, maxFuncs * sizeof(FuncContext));
+        group->order = HuMemAllocTag((maxFuncs + 1) * sizeof(FuncOrder), 31000);
+    }
+    group->maxFuncs = maxFuncs;
+    group->groupCtx = HuMemAllocTag(sizeof(FuncGroupContext), 31000);
+    if (maxModels != 0) {
+        group->groupCtx->modelIds = HuMemAllocTag(maxModels * sizeof(s16), 31000);
+        memset(group->groupCtx->modelIds, 0, maxModels * sizeof(s16));
+    }
+    group->groupCtx->maxModels = maxModels;
+    group->sort = TRUE;
+    group->groupCtx->object = object;
+    return group;
+}
 
 typedef struct PuddleBufEntry {
     /* 0x00 */ s8 active;
@@ -1751,9 +1807,42 @@ s16 func_8010C98C_puddle_paddle(s16 id) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CA30_puddle_paddle);
+void func_8010CA30_puddle_paddle(s16 billId, f32 posX, f32 posY, f32 posZ) {
+    if (billId < 16) {
+        HmfModel *model = &HmfModelData[D_80111668_puddle_paddle[billId].model];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010CAD4_puddle_paddle);
+        model->pos.x = posX;
+        model->pos.y = posY;
+        model->pos.z = posZ;
+        func_8001C258_main(D_80111668_puddle_paddle[billId].model, 4, 0);
+        D_80111668_puddle_paddle[billId].flags &= ~0x18;
+    }
+}
+
+void func_8010CAD4_puddle_paddle(s16 billId, f32 *posX, f32 *posY, f32 *posZ) {
+    if (billId < 16) {
+        HmfModel *model = &HmfModelData[D_80111668_puddle_paddle[billId].model];
+
+        if (posX != NULL) {
+            D_80111668_puddle_paddle[billId].px = posX;
+        } else {
+            D_80111668_puddle_paddle[billId].px = &model->pos.x;
+        }
+        if (posY != NULL) {
+            D_80111668_puddle_paddle[billId].py = posY;
+        } else {
+            D_80111668_puddle_paddle[billId].py = &model->pos.y;
+        }
+        if (posZ != NULL) {
+            D_80111668_puddle_paddle[billId].pz = posZ;
+        } else {
+            D_80111668_puddle_paddle[billId].pz = &model->pos.z;
+        }
+        func_8001C258_main(D_80111668_puddle_paddle[billId].model, 4, 0);
+        D_80111668_puddle_paddle[billId].flags &= ~0x18;
+        D_80111668_puddle_paddle[billId].flags |= 0x10;
+    }
+}
 
 PuddleEntry24 *func_8010CC64_puddle_paddle(s16 index) {
     if (index >= 16) {

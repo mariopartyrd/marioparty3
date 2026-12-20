@@ -15,7 +15,7 @@ typedef struct BoatTiltData {
     /* 0x00 */ char unk00[0x90];
     /* 0x90 */ Vec tilt;
 } BoatTiltData;
-void func_80108E30_dizzy_dinghies(Vec *, Vec *, Vec *, Vec *);
+void func_80108E30_dizzy_dinghies(Vec *a, Vec *b, Vec *c, Vec *out);
 void func_800202FC_main(Vec *);
 
 extern s32 D_80109E34_dizzy_dinghies;
@@ -141,7 +141,82 @@ f32 func_80105D90_dizzy_dinghies(f32 arg0, f32 arg1) {
     return (temp_f24 + (sindf((f32)((f64)((D_801097C4_dizzy_dinghies / D_801097C8_dizzy_dinghies) - (HuSqrtf((temp_f22 * temp_f22) + (temp_f20 * temp_f20)) / D_801097CC_dizzy_dinghies)) * 6.283185307179586)) * D_801097D0_dizzy_dinghies)) / 2.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_80105EB4_dizzy_dinghies);
+extern u8 D_800D6A90_main;
+extern u8 D_800D2008_main;
+extern f32 D_801097D8_dizzy_dinghies;
+extern f32 D_801097DC_dizzy_dinghies;
+void func_8001E65C_main(s16, f32, f32, s32, s32);
+
+void func_80105EB4_dizzy_dinghies(omObjData *obj) {
+    HmfData *hmf;
+    Vtx *dst;
+    Vtx *src;
+    f32 baseX;
+    f32 baseZ;
+    f32 x;
+    f32 z;
+    f32 h;
+    s32 i;
+
+    baseX = D_800EC598_minigame[0]->trans.x;
+    baseZ = D_800EC598_minigame[0]->trans.z;
+    hmf = HmfModelData[obj->model[1]].hmf;
+    dst = hmf->unk44[D_800D2008_main];
+    src = hmf->unk40;
+    for (i = 0; i < hmf->unk18; i++, dst++, src++) {
+        x = src->v.ob[0] + baseX;
+        z = src->v.ob[2] + baseZ;
+        h = sindf((D_801097B4_dizzy_dinghies / D_801097B8_dizzy_dinghies - HuSqrtf(x * x + z * z) / D_801097BC_dizzy_dinghies) * 6.283185307179586) * D_801097C0_dizzy_dinghies;
+        x += 8000.0f;
+        z += 5000.0f;
+        h = (h + sindf((D_801097C4_dizzy_dinghies / D_801097C8_dizzy_dinghies - HuSqrtf(x * x + z * z) / D_801097CC_dizzy_dinghies) * 6.283185307179586) * D_801097D0_dizzy_dinghies) / 2.0f;
+        dst->v.ob[1] = h;
+        if (h > 0.0) {
+            h = 256.0f - h;
+            dst->v.cn[0] = 0xAA;
+            dst->v.cn[1] = 0xAA;
+            dst->v.cn[2] = h;
+        } else {
+            h = 175.0f - h;
+            if (h > 255.0f) {
+                h = 255.0f;
+            }
+            dst->v.cn[0] = h;
+            dst->v.cn[1] = h;
+            dst->v.cn[2] = 0xFF;
+        }
+    }
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        D_801097B4_dizzy_dinghies += 0.11f;
+        D_801097C4_dizzy_dinghies += 0.09f;
+        Hu3DModelPosSet(obj->model[1], baseX, 0.0f, baseZ);
+    }
+    func_8001E65C_main(obj->model[1], D_801097D8_dizzy_dinghies, D_801097DC_dizzy_dinghies, 32, 32);
+    if (D_800CDA7C_main[1] & 8) {
+        D_801097B8_dizzy_dinghies += 0.001f;
+    }
+    if (D_800CDA7C_main[1] & 4) {
+        D_801097B8_dizzy_dinghies -= 0.001f;
+    }
+    if (D_801097B8_dizzy_dinghies < 0.01f) {
+        D_801097B8_dizzy_dinghies = 0.01f;
+    }
+    if (D_800CDA7C_main[1] & 1) {
+        D_801097BC_dizzy_dinghies += 0.1f;
+    }
+    if (D_800CDA7C_main[1] & 2) {
+        D_801097BC_dizzy_dinghies -= 0.1f;
+    }
+    if (D_800CDA7C_main[1] & 0x10) {
+        D_801097C0_dizzy_dinghies -= 0.1f;
+    }
+    if (D_800CDA7C_main[1] & 0x20) {
+        D_801097C0_dizzy_dinghies += 0.1f;
+    }
+    D_801097C8_dizzy_dinghies = D_801097B8_dizzy_dinghies - 0.3f;
+    D_801097CC_dizzy_dinghies = D_801097BC_dizzy_dinghies - 5.0f;
+    D_801097D0_dizzy_dinghies = D_801097C0_dizzy_dinghies - 20.0f;
+}
 
 void func_80106494_dizzy_dinghies(void) {
     omObjData *obj;
@@ -319,7 +394,6 @@ typedef struct DinghyCamWork {
     /* 0x00 */ char unk00[0x60];
     /* 0x60 */ f32 camRot;
 } DinghyCamWork;
-extern u8 D_800D6A90_main;
 extern s16 D_800EB934_minigame;
 extern u16 D_800EC280_minigame;
 extern f32 D_80109778_dizzy_dinghies;
@@ -329,15 +403,15 @@ extern s8 D_80109D42_dizzy_dinghies;
 extern u16 D_8010A022_dizzy_dinghies;
 u16 func_800E6E9C_minigame(void);
 u8 func_800E6F40_minigame(void);
-void func_80105EB4_dizzy_dinghies(void);
-void func_8010655C_dizzy_dinghies(omObjData *);
-void func_80106970_dizzy_dinghies(omObjData *);
+void func_80105EB4_dizzy_dinghies(omObjData *obj);
+void func_8010655C_dizzy_dinghies(omObjData *obj);
+void func_80106970_dizzy_dinghies(omObjData *obj);
 
 void func_80106DF4_dizzy_dinghies(omObjData *obj) {
     s32 time;
     s32 i;
 
-    func_80105EB4_dizzy_dinghies();
+    func_80105EB4_dizzy_dinghies(obj);
     if ((u16)func_80049F98_main() + D_800D6A90_main != 0) {
         return;
     }
@@ -602,7 +676,7 @@ s32 func_80108488_dizzy_dinghies(s32 unused, s16 value) {
     return sum / 20;
 }
 
-void func_80108514_dizzy_dinghies(s32 arg0, s32 arg1, Vec *out) {
+void func_80108514_dizzy_dinghies(s8 arg0, f32 arg1, Vec *out) {
     s32 i;
 
     out->x = out->y = out->z = 0.0f;
@@ -619,7 +693,219 @@ void func_80108514_dizzy_dinghies(s32 arg0, s32 arg1, Vec *out) {
     out->z /= 20.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", func_801085F4_dizzy_dinghies);
+typedef struct BoatMoveWork {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 rot;
+    /* 0x40 */ f32 speed;
+    /* 0x44 */ char unk44[0x13];
+    /* 0x57 */ s8 pad;
+    /* 0x58 */ char unk58[1];
+    /* 0x59 */ s8 player;
+} BoatMoveWork;
+typedef struct BoatHmfScale {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ char unk28[0x18];
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+} BoatHmfScale;
+extern f32 D_800EBE2C_minigame;
+extern f32 D_800EC5D8_minigame;
+extern Vec D_80109794_dizzy_dinghies;
+extern f32 D_80109770_dizzy_dinghies;
+extern Vec D_801097A0_dizzy_dinghies;
+extern f32 D_801097AC_dizzy_dinghies;
+extern f32 D_80109774_dizzy_dinghies;
+extern f32 D_801097E4_dizzy_dinghies;
+extern s16 D_801097EA_dizzy_dinghies;
+extern u8 D_80109F50_dizzy_dinghies[];
+extern s32 D_8010A118_dizzy_dinghies;
+extern u16 D_8010A11A_dizzy_dinghies;
+extern s32 D_8010A11C_dizzy_dinghies;
+extern s16 D_8010A11E_dizzy_dinghies;
+extern u8 D_8010A11F_dizzy_dinghies;
+BoatHmfScale *func_8001D33C_main(s16, void *);
+f32 func_800202A8_main(f32);
+void func_80088910_main(f32 *, f32, f32, f32);
+void func_800E17D4_minigame(omObjData *, f32, f32, f32);
+void func_800E2308_minigame(s16 *, s16 *);
+void func_800EA178_minigame(s32, f32);
+f32 func_80109238_dizzy_dinghies(omObjData *obj, f32 x, f32 y, f32 z);
+void func_80108EC4_dizzy_dinghies(omObjData *obj, f32 x, f32 z);
+void func_801095D4_dizzy_dinghies(omObjData *obj);
+
+void func_801085F4_dizzy_dinghies(omObjData *obj) {
+    Vec move;
+    Vec drift;
+    s16 stickX;
+    s16 stickY;
+    BoatMoveWork *work;
+    BoatHmfScale *hs;
+    s32 player;
+    s32 pad;
+    s32 mode;
+    f32 speed;
+    f32 turn;
+    f32 x;
+    f32 z;
+    f32 y;
+    f32 d;
+    f32 d2;
+    f32 scale;
+    f32 tf;
+    s32 a;
+
+    work = obj->data;
+    D_800EBE2C_minigame = D_800EC5D8_minigame = 0.0f;
+    player = work->player;
+    pad = work->pad;
+    speed = work->speed;
+    D_80109794_dizzy_dinghies.x = x = obj->trans.x;
+    D_80109794_dizzy_dinghies.y = y = obj->trans.y;
+    D_80109794_dizzy_dinghies.z = z = obj->trans.z;
+    D_8010A118_dizzy_dinghies = (u16)D_800CDA7C_main[pad];
+    D_8010A11C_dizzy_dinghies = D_800CBB6E_main[pad];
+    D_800CBB6E_main[pad] = 0;
+    D_800CDA7C_main[pad] = 0;
+    mode = func_800E6E8C_minigame() & 0xFF;
+    if (mode == 2) {
+        stickX = D_8010A11E_dizzy_dinghies;
+        stickY = 0;
+        if (stickX > 60) {
+            stickX = 60;
+        }
+        if (stickY > 60) {
+            stickY = 60;
+        }
+        if (stickX < -60) {
+            stickX = -60;
+        }
+        if (stickY < -60) {
+            stickY = -60;
+        }
+        func_800E2308_minigame(&stickX, &stickY);
+    } else {
+        stickY = 0;
+        stickX = 0;
+        D_8010A118_dizzy_dinghies = 0;
+        if (mode == 3) {
+            if (work->rot > 180.0f) {
+                work->rot += 2.0f;
+                if (work->rot > 360.0f) {
+                    work->rot = 0.0f;
+                }
+            } else {
+                work->rot -= 2.0f;
+                if (work->rot < 0.0f) {
+                    work->rot = 0.0f;
+                }
+            }
+        }
+    }
+    if (D_8010A118_dizzy_dinghies & 0x8000) {
+        if (speed == 0.0f) {
+            speed = 1.0f;
+        }
+        speed *= 1.08f;
+        D_801097B0_dizzy_dinghies *= D_80109774_dizzy_dinghies;
+    } else {
+        speed *= D_80109778_dizzy_dinghies;
+        D_801097B0_dizzy_dinghies *= 0.9f;
+    }
+    tf = func_80108488_dizzy_dinghies(player, stickX);
+    turn = tf / 15.0f;
+    if (speed < 1.0f) {
+        speed = 0.0f;
+    }
+    if (D_80109770_dizzy_dinghies < speed) {
+        speed = D_80109770_dizzy_dinghies;
+    }
+    if (D_801097B0_dizzy_dinghies < 0.05f) {
+        D_801097B0_dizzy_dinghies = 0.05f;
+    }
+    if (D_801097B0_dizzy_dinghies > 1.0f) {
+        D_801097B0_dizzy_dinghies = 1.0f;
+    }
+    if (D_801097E8_dizzy_dinghies != -1) {
+        HuAudFXPitchSet(D_801097EA_dizzy_dinghies, (s16)(D_801097B0_dizzy_dinghies * 400.0f + -400.0f));
+    }
+    work->speed = speed;
+    move.x = sindf(work->rot) * (speed * D_801097B0_dizzy_dinghies);
+    move.y = 0.0f;
+    move.z = cosdf(work->rot) * (speed * D_801097B0_dizzy_dinghies);
+    work->rot = func_800202A8_main(work->rot - turn);
+    func_80108514_dizzy_dinghies(player, speed, &drift);
+    drift.x += move.x;
+    drift.z += move.z;
+    d = HuSqrtf(drift.x * drift.x + drift.z * drift.z);
+    if (speed < d) {
+        d2 = speed / d;
+        drift.x = d2 * drift.x;
+        drift.z = d2 * drift.z;
+    }
+    x += D_801097A0_dizzy_dinghies.x * D_801097AC_dizzy_dinghies + drift.x;
+    z += D_801097A0_dizzy_dinghies.z * D_801097AC_dizzy_dinghies + drift.z;
+    y = func_80109238_dizzy_dinghies(obj, x, 0.0f, z);
+    D_80109788_dizzy_dinghies.x = x - D_80109794_dizzy_dinghies.x;
+    D_80109788_dizzy_dinghies.y = 0.0f;
+    D_80109788_dizzy_dinghies.z = z - D_80109794_dizzy_dinghies.z;
+    x += D_800EBE2C_minigame;
+    z += D_800EC5D8_minigame;
+    D_801097D8_dizzy_dinghies -= (obj->trans.x - x) * 32.0f / 1000.0f;
+    D_801097DC_dizzy_dinghies = (obj->trans.z - z) * 32.0f / 1000.0f + D_801097DC_dizzy_dinghies;
+    func_80108EC4_dizzy_dinghies(obj, x, z);
+    speed = work->speed;
+    func_80088910_main(HmfModelData[obj->model[0]].mtx, 0.0f, work->rot, 0.0f);
+    func_800E17D4_minigame(obj, x, y - 40.0f, z);
+    func_80107E04_dizzy_dinghies(obj, D_801097B0_dizzy_dinghies);
+    if (D_801097AC_dizzy_dinghies != 0.0f) {
+        D_801097AC_dizzy_dinghies *= 0.9f;
+        if (D_801097AC_dizzy_dinghies < 1.0f) {
+            D_801097AC_dizzy_dinghies = 0.0f;
+        }
+    }
+    scale = HmfModelData[obj->model[0]].unk40;
+    a = stickX;
+    if (a < 0) {
+        a = -a;
+    }
+    if (a < 10) {
+        if (scale > 5.0f) {
+            scale *= 0.9f;
+            if (scale < 5.0f) {
+                scale = 5.0f;
+            }
+        } else {
+            scale *= 1.1f;
+            if (scale > 5.0f) {
+                scale = 5.0f;
+            }
+            if (scale < 1.0f) {
+                scale = 1.0f;
+            }
+        }
+    } else {
+        scale -= stickX / 100.0f;
+    }
+    if (scale < 0.0f) {
+        scale = 0.0f;
+    }
+    if (scale > 10.0f) {
+        scale = 10.0f;
+    }
+    func_8001C6A8_main(obj->model[0], scale);
+    func_801095D4_dizzy_dinghies(obj);
+    D_800CDA7C_main[pad] = D_8010A11A_dizzy_dinghies;
+    D_800CBB6E_main[pad] = D_8010A11F_dizzy_dinghies;
+    hs = func_8001D33C_main(obj->model[0], D_80109F50_dizzy_dinghies);
+    if (hs != (BoatHmfScale *)-1) {
+        hs->unk40 = hs->unk44 = hs->unk48 = hs->unk1C = hs->unk20 = hs->unk24 = D_801097E4_dizzy_dinghies;
+    }
+    func_800EA178_minigame(0, speed);
+}
 
 void func_80108E30_dizzy_dinghies(Vec *a, Vec *b, Vec *c, Vec *out) {
     f32 abx = b->x - a->x;
@@ -683,9 +969,6 @@ typedef struct DinghyBoatWork {
     /* 0x55 */ char unk55[4];
     /* 0x59 */ s8 player;
 } DinghyBoatWork;
-extern f32 D_800EBE2C_minigame;
-extern f32 D_800EC5D8_minigame;
-extern Vec D_80109794_dizzy_dinghies;
 extern s32 D_80109E3C_dizzy_dinghies;
 u8 func_800E6E8C_minigame(void);
 
@@ -714,7 +997,6 @@ void func_801090BC_dizzy_dinghies(omObjData *obj, f32 x, f32 z) {
     }
 }
 
-extern f32 D_80109770_dizzy_dinghies;
 typedef struct DinghyHitSphere {
     /* 0x00 */ Vec pos;
     /* 0x0C */ f32 radius;
@@ -722,10 +1004,8 @@ typedef struct DinghyHitSphere {
 void func_800DD530_minigame(omObjData *, DinghyHitSphere *, s32);
 extern f32 D_80109780_dizzy_dinghies;
 extern f32 D_80109784_dizzy_dinghies;
-extern Vec D_801097A0_dizzy_dinghies;
-extern f32 D_801097AC_dizzy_dinghies;
 
-void func_80109238_dizzy_dinghies(omObjData *obj, f32 x, f32 y, f32 z) {
+f32 func_80109238_dizzy_dinghies(omObjData *obj, f32 x, f32 y, f32 z) {
     DinghyBoatWork *work = obj->data;
     f32 offset = work->offset;
     DinghyHitSphere sphere;

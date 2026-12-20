@@ -5,11 +5,17 @@ void func_800138EC_main(s16, s32, s32);
 s32 func_80013928_main(s16);
 void func_80013954_main(s16, s32);
 void func_8010F04C_staff(s16, u32);
-typedef struct StaffParticle {
-    /* 0x00 */ char unk00[8];
-    /* 0x08 */ f32 unk8;
-} StaffParticle;
-StaffParticle *func_8010F3E4_staff(s16, f32, f32, f32, f32, f32, f32, s32, s32, s32);
+typedef struct Particle30 {
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ char unk03[5];
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ Vec vel;
+} Particle30; // sizeof 0x30
+Particle30 *func_8010F3E4_staff(s16 model, f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, u8 r, u8 g, u8 b);
 typedef struct StaffResultParticle {
     /* 0x00 */ u8 r;
     /* 0x01 */ u8 g;
@@ -28,7 +34,7 @@ typedef struct StaffResultParticle {
     /* 0x2C */ f32 unk2C;
 } StaffResultParticle; // sizeof 0x30
 void func_8010F4C4_staff(s16 model);
-void func_8010F9D4_staff(s16);
+void func_8010F9D4_staff(s16 modelId);
 
 typedef struct SplinePath {
     s16 n;
@@ -76,10 +82,10 @@ typedef struct StaffModelDef {
 } StaffModelDef; // sizeof 0x28
 
 void func_80105E6C_staff(StaffModelDef *, s16 *, s32);
-void func_8010C680_staff(s16 *, f32 *, f32 *, UnkStaff *);
-void func_8010C8F4_staff(UnkStaff_1 *);
-void func_8010CD74_staff(UnkStaff_1 *);
-void func_8010CFD4_staff(UnkStaff *);
+void func_8010C680_staff(s16 *state, f32 *angle, f32 *rotY, UnkStaff *statue);
+void func_8010C8F4_staff(UnkStaff_1 *arg0);
+void func_8010CD74_staff(UnkStaff_1 *actors);
+void func_8010CFD4_staff(UnkStaff *arg0);
 extern f32 D_80110534_staff;
 extern s8 D_80110538_staff;
 extern StaffModelDef D_80110FF4_staff[];
@@ -1848,7 +1854,7 @@ void func_8010D580_staff(s16 model, s16 shadow, Vec *posIn) {
 
 void func_8000BC48_main(u16, s32);
 void func_8010D450_staff(s16 model, Vec *pos);
-void func_8010D580_staff(s16 model, s16 shadow, Vec *pos);
+void func_8010D580_staff(s16 model, s16 shadow, Vec *posIn);
 extern Vec D_80110FDC_staff;
 extern s32 D_80110FE8_staff[3];
 
@@ -2178,7 +2184,35 @@ void func_8010DF34_staff(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010F04C_staff);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010F3E4_staff);
+typedef struct ParticleOwner {
+    /* 0x00 */ char unk00[0x58];
+    /* 0x58 */ Particle30 *list;
+} ParticleOwner;
+
+Particle30 *func_8010F3E4_staff(s16 model, f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, u8 r, u8 g, u8 b) {
+    HmfData *hmf = HmfModelData[model].hmf;
+    Particle30 *p = ((ParticleOwner *)HmfModelData[model].unkBC)->list;
+    s16 new_var;
+    s16 i;
+    new_var = hmf->unk1A;
+    for (i = 0; i < new_var; i++, p++) {
+        if (p->life <= 0.0f) {
+            p->pos.x = x;
+            p->pos.y = y;
+            p->pos.z = z;
+            p->vel.x = vx;
+            p->vel.y = vy;
+            p->vel.z = vz;
+            p->r = r;
+            p->g = g;
+            p->b = b;
+            p->life = 2.0f;
+            break;
+        }
+    }
+
+    return p;
+}
 
 void func_8010F4C4_staff(s16 model) {
     HmfData *h;
@@ -2359,7 +2393,7 @@ void func_8010FB88_staff(void) {
     StaffResultBC *bc;
     HmfData *hmf;
     HmfModelData_Unk64_Unk60_Unk54_Struct *p;
-    StaffParticle *part;
+    Particle30 *part;
     s16 model;
     s16 i;
     s16 j;
@@ -2453,7 +2487,7 @@ void func_8010FB88_staff(void) {
             oz = (dz * 0.7f + oz * 0.3f) * len * 0.7f;
             c = rand8() & 3;
             part = func_8010F3E4_staff(model, pos[j].x, pos[j].y, pos[j].z, ox, oy, oz, D_801111E0_staff[c].r, D_801111E0_staff[c].g, D_801111E0_staff[c].b);
-            part->unk8 = 1.0f;
+            part->life = 1.0f;
             ox = -(dx * dy * (1.0f - cosdf(t)) - dz * sindf(t));
             oy = -(dy * dy + (1.0f - dy * dy) * cosdf(t));
             oz = -(dy * dz * (1.0f - cosdf(t)) + dx * sindf(t));
@@ -2462,7 +2496,7 @@ void func_8010FB88_staff(void) {
             oz = (dz * 0.7f + oz * 0.3f) * len * 0.7f;
             c = rand8() & 3;
             part = func_8010F3E4_staff(model, pos[j].x, pos[j].y, pos[j].z, ox, oy, oz, D_801111E0_staff[c].r, D_801111E0_staff[c].g, D_801111E0_staff[c].b);
-            part->unk8 = 1.0f;
+            part->life = 1.0f;
         }
     }
 }
