@@ -1352,7 +1352,14 @@ void func_8010AFF8_crowd_cover(s16 id, s32 flag) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_8010B040_crowd_cover);
+s32 func_8010B040_crowd_cover(s16 id) {
+    MgEntityWork *entity;
+
+    if (id != -1) {
+        entity = &D_8010D8EC_crowd_cover[id];
+        return entity->unk_28;
+    }
+}
 
 void func_8010B080_crowd_cover(s16 id, s32 value) {
     MgEntityWork *work;

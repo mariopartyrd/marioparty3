@@ -1342,7 +1342,13 @@ f32 func_80111EB8_stardust_battle(f32 x, f32 y) {
     return angle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80111F38_stardust_battle);
+void func_80111F38_stardust_battle(Vec *dir, f32 *out) {
+    f32 xz = sqrtf(dir->x * dir->x + dir->z * dir->z);
+
+    *out++ = func_80111EB8_stardust_battle(xz, -dir->y);
+    *out++ = func_80111EB8_stardust_battle(dir->z, dir->x);
+    *out = 0.0f;
+}
 
 void func_80111FC0_stardust_battle(omObjData *arg0, u32 color) {
     arg0->work[0] = color >> 24;
