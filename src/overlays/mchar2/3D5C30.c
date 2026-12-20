@@ -52,7 +52,7 @@ extern s32 D_80106F08_mchar2[8][2];
 extern s16 D_80106DEC_mchar2;
 extern s16 D_80106DF0_mchar2;
 extern s16 D_80106DF2_mchar2;
-void func_80105C90_mchar2(omObjData *obj);
+void func_80105C90_mchar2(void);
 void func_80106428_mchar2(s32 arg0);
 
 void func_80105B7C_mchar2(omObjData *obj) {
@@ -81,7 +81,102 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/mchar2/3D5C30", D_80106E40_mchar2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mchar2/3D5C30", D_80106E4C_mchar2);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar2/3D5C30", func_80105C90_mchar2);
+extern u8 D_80106DB2_mchar2;
+extern s16 D_80106DB4_mchar2[];
+extern char *D_80106DD4_mchar2[];
+extern s16 D_80106DEE_mchar2;
+extern u8 D_80106DF4_mchar2;
+extern u8 D_80106DF5_mchar2;
+extern s16 D_80106F0A_mchar2[][4];
+extern char D_80106F48_mchar2[];
+extern s32 fontcolor;
+f32 func_8002FC7C_main(D_800CCF58_main_Struct *, u8, f32, f32, f32);
+void func_80045ED0_main(s32);
+void func_80106630_mchar2(s32);
+
+void func_80105C90_mchar2(void) {
+    HmfModel *m;
+
+    if (D_80106DF5_mchar2 != 0) {
+        D_80106DF5_mchar2--;
+        if (D_80106DF5_mchar2 == 0) {
+            func_80106428_mchar2(D_80106DF2_mchar2);
+            func_8001C258_main(D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2], 4, 0);
+            func_8001C814_main(D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2], 2, 2);
+        }
+    }
+    if ((u16)D_800D0590_main[0] & 0x8000) {
+        D_80106DEE_mchar2++;
+        if (D_80106DC4_mchar2[D_80106DEE_mchar2] == 0xFFFF) {
+            D_80106DEE_mchar2 = 0;
+        }
+        func_80106630_mchar2((s16)D_80106DC4_mchar2[D_80106DEE_mchar2]);
+    }
+    if (D_800D0590_main[0] & 0x4000) {
+        D_80106DEE_mchar2--;
+        if (D_80106DEE_mchar2 < 0) {
+            D_80106DEE_mchar2 = D_80106EC0_mchar2 - 1;
+        }
+        func_80106630_mchar2((s16)D_80106DC4_mchar2[D_80106DEE_mchar2]);
+    }
+    if (D_800D5558_main[0] & 0x1000) {
+        D_80106DF4_mchar2++;
+    }
+    if (D_800D5558_main[0] & 2) {
+        func_8001C258_main(D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2], 4, 4);
+        D_80106DEC_mchar2++;
+        if (D_80106DEC_mchar2 >= 2) {
+            D_80106DEC_mchar2 = 0;
+        }
+        func_8001C258_main(D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2], 4, 0);
+        func_8001F304_main(D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2], D_80106F0A_mchar2[D_80106DEC_mchar2][0]);
+        func_8001C814_main(D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2], 2, 2);
+        func_80045ED0_main((D_80106DB4_mchar2[D_80106DEC_mchar2] << 16) | D_80106DEE_mchar2);
+    }
+    if (D_800D5558_main[0] & 1) {
+        func_8001C258_main(D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2], 4, 4);
+        D_80106DEC_mchar2--;
+        if (D_80106DEC_mchar2 < 0) {
+            D_80106DEC_mchar2 = 1;
+        }
+        func_8001C258_main(D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2], 4, 0);
+        func_8001F304_main(D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2], D_80106F0A_mchar2[D_80106DEC_mchar2][0]);
+        func_8001C814_main(D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2], 2, 2);
+        func_80045ED0_main((D_80106DB4_mchar2[D_80106DEC_mchar2] << 16) | D_80106DEE_mchar2);
+    }
+    if ((u16)D_800D0590_main[1] & 0xC000) {
+        m = &HmfModelData[D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2]];
+        if ((u16)D_800D0590_main[1] & 0x4000) {
+            m->unk03 |= 4;
+        }
+        m->unk03 &= ~1;
+        m->unk40 = func_8002FC7C_main(&D_800CCF58_main[m->unk02], m->unk03, m->unk40, m->unk48, 2.0f * m->unk44);
+        if (m->unk04 != 0xFF) {
+            m->unk4C = func_8002FC7C_main(&D_800CCF58_main[m->unk04], m->unk05, m->unk4C, m->unk54, 2.0f * m->unk50);
+        }
+        m->unk03 = (m->unk03 & ~4) | 1;
+    }
+    if (((u16)D_800CDA7C_main[0] & 0x30) == 0x30) {
+        D_80106DB0_mchar2 = 1;
+    }
+    if (D_800D5558_main[1] & 0x1000) {
+        D_80106DB2_mchar2 = !D_80106DB2_mchar2;
+    }
+    if (D_80106DB2_mchar2 != 0) {
+        m = &HmfModelData[D_80106EC8_mchar2[D_80106DEC_mchar2][D_80106DF0_mchar2]];
+        fontcolor = 9;
+        sprintf(D_80106F48_mchar2, "MOTIONNO.%3d <%s>", D_80106DEE_mchar2, D_80106DD4_mchar2[D_80106DEE_mchar2]);
+        print8(24, 182, D_80106F48_mchar2);
+        sprintf(D_80106F48_mchar2, "CENTER:%3.3f,%3.3f,%3.3f", Center.x, Center.y, Center.z);
+        print8(24, 190, D_80106F48_mchar2);
+        sprintf(D_80106F48_mchar2, "ROTATE:%3.3f,%3.3f,%3.3f", CRot.x, CRot.y, CRot.z);
+        print8(24, 198, D_80106F48_mchar2);
+        sprintf(D_80106F48_mchar2, "ZOOM:  %3.3f", CZoom);
+        print8(24, 206, D_80106F48_mchar2);
+        sprintf(D_80106F48_mchar2, "M_TIME:%d", (u16)(u32)m->unk40);
+        print8(24, 214, D_80106F48_mchar2);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/mchar2/3D5C30", func_80106428_mchar2);
 
