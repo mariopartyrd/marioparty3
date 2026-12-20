@@ -419,7 +419,56 @@ void func_80106780_stacked_deck(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_801069A0_stacked_deck);
+typedef struct StackedDeckPadWork {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ u16 btnDown;
+    /* 0x52 */ char unk52[0xA];
+    /* 0x5C */ u32 btn;
+} StackedDeckPadWork;
+extern s8 D_80111168_stacked_deck;
+
+void func_801069A0_stacked_deck(omObjData *obj) {
+    StackedDeckSlot *cpu = &D_8010F838_stacked_deck[obj->work[0]];
+    StackedDeckPadWork *pad = obj->data;
+    StackedDeckSlot *slot;
+    omObjData *card;
+    s16 i;
+
+    if (cpu->unk04 == 0 && pad->btn == 0x200 && pad->btnDown == 0x80) {
+        cpu->unk04 = 1;
+        for (i = 0; i < 12; i++) {
+            slot = &D_8010FA48_stacked_deck[i];
+            card = slot->obj;
+            if (card->trans.x - 90.0f < obj->trans.x && obj->trans.x < card->trans.x + 90.0f) {
+                if (card->trans.z - 135.0f < obj->trans.z && obj->trans.z < card->trans.z + 135.0f) {
+                    if (*(s32 *)&slot->unk04 == 1) { // unk04 and unk06 are tested as one word
+                        cpu->target = 0;
+                        cpu->hasTarget = 0;
+                        slot->unk04 = 1;
+                        D_8010F6F0_stacked_deck = card->work[1];
+                        D_80111169_stacked_deck = 6;
+                    }
+                }
+            }
+        }
+    }
+    if (pad->btn != 0x200 && pad->btnDown != 0x80 && obj->trans.y <= 1.0f) {
+        cpu->unk04 = 0;
+        D_80111168_stacked_deck = 0;
+    }
+    if (obj->trans.y > 1.0f) {
+        D_80111168_stacked_deck = 1;
+    }
+    if (obj->trans.z > 800.0f) {
+        obj->trans.z = 800.0f;
+    }
+    if (obj->trans.x < -500.0f) {
+        obj->trans.x = -500.0f;
+    }
+    if (obj->trans.x > 500.0f) {
+        obj->trans.x = 500.0f;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", D_8010F42C_stacked_deck);
 
