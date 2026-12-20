@@ -735,7 +735,7 @@ typedef struct HhModelUnkBC {
 } HhModelUnkBC;
 extern s8 D_8010BF46_hyper_hydrants;
 void func_80107A90_hyper_hydrants(omObjData *);
-void func_80108788_hyper_hydrants(void);
+void func_80108788_hyper_hydrants(s16 model);
 void func_80013390_main(s16, s32, s32, void (*)(void));
 
 void func_801078B8_hyper_hydrants(omObjData *obj) {
@@ -960,14 +960,20 @@ typedef struct HhEmitParam {
     /* 0x08 */ f32 speed;
 } HhEmitParam;
 typedef struct HhParticle {
-    /* 0x00 */ char unk00[8];
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ f32 unk04;
     /* 0x08 */ f32 size;
     /* 0x0C */ Vec pos;
     /* 0x18 */ char unk18[0xC];
     /* 0x24 */ Vec vel;
 } HhParticle;
 typedef struct HhParticleSys {
-    /* 0x00 */ char unk00[0x58];
+    /* 0x00 */ char unk00[2];
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ u16 flags;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ f32 side;
+    /* 0x0C */ char unk0C[0x4C];
     /* 0x58 */ HhParticle *particles;
 } HhParticleSys;
 
@@ -1021,7 +1027,205 @@ void func_801083A8_hyper_hydrants(s16 model, Vec *pos, HhEmitParam *param, s8 n)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", func_80108788_hyper_hydrants);
+typedef struct HhPlayerWork {
+    /* 0x00 */ s8 unk0;
+    /* 0x01 */ s8 unk1;
+    /* 0x02 */ s8 player;
+    /* 0x03 */ s8 unk3;
+    /* 0x04 */ s8 unk4;
+    /* 0x05 */ s8 unk5;
+    /* 0x06 */ s8 unk6;
+    /* 0x07 */ char pad7;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ f32 size;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ s8 unk18;
+    /* 0x19 */ s8 unk19;
+    /* 0x1A */ s8 unk1A;
+    /* 0x1B */ char pad1B;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ s16 unk1E;
+} HhPlayerWork;
+
+void func_800E4C88_minigame(omObjData *, s32, f32, f32, f32, f32, s32);
+
+void func_80108788_hyper_hydrants(s16 model) {
+    HmfData *hmf;
+    HhParticleSys *sys;
+    HhParticle *p;
+    omObjData *o;
+    HhPlayerWork *w;
+    s16 count;
+    s16 i;
+    s16 j;
+    s32 side;
+    s32 pad;
+    f32 floor;
+    f32 z0;
+    f32 z1;
+    f32 oz;
+    f32 dx;
+    s32 lim;
+    s32 a;
+    s32 b;
+
+    hmf = HmfModelData[model].hmf;
+    sys = HmfModelData[model].unkBC;
+    count = hmf->unk1A;
+    side = sys->side;
+    if (sys->unk02 == 0) {
+        sys->flags &= ~4;
+        p = sys->particles;
+        for (i = 0; i < count; i++, p++) {
+            p->size = p->vel.x = p->vel.y = p->vel.z = p->pos.x = p->pos.y = p->pos.z = 0.0f;
+            p->unk04 = 1.0f;
+        }
+        sys->unk02++;
+    }
+    p = sys->particles;
+    if (side == 0) {
+        pad = ((HydrantSetupWork *)D_800EC598_minigame[D_8010BFAA_hyper_hydrants]->data)->unk57;
+    } else {
+        pad = ((HydrantSetupWork *)D_800EC598_minigame[D_8010BFAB_hyper_hydrants]->data)->unk57;
+    }
+    floor = ((u16)D_800CDA7C_main[pad] & 0x8000) ? -250.0f : -500.0f;
+    for (i = 0; i < count; i++, p++) {
+        if (p->pos.y > 0.0f) {
+            if (p->pos.z < floor) {
+                p->pos.y = p->size = 0.0f;
+            } else {
+                z0 = p->pos.z;
+                z1 = z0 + p->vel.z;
+                for (j = 0; j < 5; j++) {
+                    o = D_8010BFE8_hyper_hydrants[side][j];
+                    w = o->data;
+                    if (w->unk10 == 0.0f) {
+                        continue;
+                    }
+                    oz = o->trans.z;
+                    dx = (o->trans.x - p->pos.x > 0.0f) ? o->trans.x - p->pos.x : 0.0f - (o->trans.x - p->pos.x);
+                    if (z1 < z0) {
+                        a = z1 < oz;
+                        b = oz < z0;
+                        if ((a & b) && dx < w->unk10 * o->scale.x) {
+                            if ((u16)D_800CDA7C_main[pad] & 0x8000) {
+                                p->pos.y = p->size = 0.0f;
+                            }
+                            w->unk19 = 1;
+                            break;
+                        }
+                    } else {
+                        a = z0 < oz;
+                        b = oz < z1;
+                        if ((a & b) && dx < w->unk10 * o->scale.x) {
+                            if ((u16)D_800CDA7C_main[pad] & 0x8000) {
+                                p->pos.y = p->size = 0.0f;
+                            }
+                            w->unk19 = 1;
+                            break;
+                        }
+                    }
+                }
+            }
+            p->pos.x += p->vel.x;
+            p->pos.y += p->vel.y - 1.0f;
+            p->pos.z += p->vel.z;
+            switch (D_8010BFAC_hyper_hydrants[side]) {
+                case 0:
+                    p->vel.x = p->vel.y = p->vel.z = p->pos.y = p->size = 0.0f;
+                    break;
+                case 1:
+                    p->vel.x *= 0.6f;
+                    p->vel.y *= 0.6f;
+                    p->vel.z *= 0.6f;
+                    if (D_8010BFAE_hyper_hydrants[side] >= 6) {
+                        p->vel.y -= 75.0f;
+                    } else {
+                        p->vel.y -= 2.5f;
+                    }
+                    break;
+                case 2:
+                    p->vel.x *= 0.7f;
+                    p->vel.y *= 0.7f;
+                    p->vel.z *= 0.7f;
+                    if (D_8010BFAE_hyper_hydrants[side] >= 6) {
+                        p->vel.y -= 52.5f;
+                    } else {
+                        p->vel.y -= 1.75f;
+                    }
+                    break;
+                case 3:
+                    p->vel.x *= 0.8f;
+                    p->vel.y *= 0.8f;
+                    p->vel.z *= 0.8f;
+                    if (D_8010BFAE_hyper_hydrants[side] >= 6) {
+                        p->vel.y -= 45.0f;
+                    } else {
+                        p->vel.y -= 1.5f;
+                    }
+                    break;
+                case 4:
+                    p->vel.x *= 0.8f;
+                    p->vel.y *= 0.8f;
+                    p->vel.z *= 0.8f;
+                    if (D_8010BFAE_hyper_hydrants[side] >= 6) {
+                        p->vel.y -= 30.0f;
+                    } else {
+                        p->vel.y -= 1.0f;
+                    }
+                    break;
+                case 5:
+                    p->vel.x *= 0.9f;
+                    p->vel.y *= 0.9f;
+                    p->vel.z *= 0.9f;
+                    if (D_8010BFAE_hyper_hydrants[side] >= 6) {
+                        p->vel.y -= 15.0f;
+                    } else {
+                        p->vel.y -= 0.5f;
+                    }
+                    break;
+                default:
+                    p->vel.x *= 0.99f;
+                    p->vel.y *= 0.99f;
+                    p->vel.z *= 0.99f;
+                    if (D_8010BFAE_hyper_hydrants[side] >= 6) {
+                        p->vel.y -= 15.0f;
+                    } else {
+                        p->vel.y -= 0.5f;
+                    }
+                    break;
+            }
+        } else {
+            p->size = 0.0f;
+        }
+    }
+    for (j = 0; j < 5; j++) {
+        o = D_8010BFE8_hyper_hydrants[side][j];
+        w = o->data;
+        if (w->unk19 == 1) {
+            if (D_8010BFAC_hyper_hydrants[side] > 0) {
+                func_800E4C88_minigame(o, 2, o->trans.x, 100.0f, o->trans.z + 50.0f, 0, 0);
+                if (w->unk18 == 1) {
+                    w->unk1A = 1;
+                }
+                w->unk18++;
+            }
+            lim = 15;
+            if ((u16)D_800CDA7C_main[pad] & 0x8000) {
+                lim = 30;
+            }
+            if (w->unk4 == 0 && w->unk18 >= lim) {
+                w->unk4 = 1;
+                w->unk18 = 0;
+            }
+            w->unk19 = 0;
+        } else {
+            w->unk18 = 0;
+        }
+    }
+}
 
 typedef struct HhTankWork {
     /* 0x00 */ s8 side;
@@ -1174,28 +1378,6 @@ void func_80109484_hyper_hydrants(omObjData *obj) {
         }
     }
 }
-
-typedef struct HhPlayerWork {
-    /* 0x00 */ s8 unk0;
-    /* 0x01 */ s8 unk1;
-    /* 0x02 */ s8 player;
-    /* 0x03 */ s8 unk3;
-    /* 0x04 */ s8 unk4;
-    /* 0x05 */ s8 unk5;
-    /* 0x06 */ s8 unk6;
-    /* 0x07 */ char pad7;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ f32 size;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ s8 unk18;
-    /* 0x19 */ s8 unk19;
-    /* 0x1A */ s8 unk1A;
-    /* 0x1B */ char pad1B;
-    /* 0x1C */ s16 unk1C;
-    /* 0x1E */ s16 unk1E;
-} HhPlayerWork;
 
 extern s32 D_8010BF4C_hyper_hydrants;
 extern s8 D_8010BE38_hyper_hydrants[][16];
