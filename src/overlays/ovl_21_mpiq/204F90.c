@@ -323,7 +323,31 @@ void func_80107C50_mpiq(s32 arg0) {
     temp_data->unk10 |= 8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107C74_mpiq);
+typedef struct MpiqFlags {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ s32 flags;
+    /* 0x14 */ s32 unk14;
+} MpiqFlags;
+
+void func_80107C74_mpiq(void) {
+    MpiqFlags *work;
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        x = D_8010CAC0_mpiq[i]->trans.x;
+        y = D_8010CAC0_mpiq[i]->trans.y;
+        z = D_8010CAC0_mpiq[i]->trans.z + 200.0f;
+        work = D_8010CAC0_mpiq[i]->data;
+        work->flags |= 0x10;
+        work->unk14 = 15;
+        Hu3DModelPosSet(D_8010CAC0_mpiq[i]->model[2], x, y, z);
+        Hu3DModelScaleSet(D_8010CAC0_mpiq[i]->model[2], 1.0f, 1.0f, 1.0f);
+        func_8001C258_main(D_8010CAC0_mpiq[i]->model[2], 4, 0);
+    }
+}
 
 void func_80107D70_mpiq(void) {
     omObjData *obj = omAddObj(0xFF, 1, 0, -1, func_80107DE0_mpiq);
