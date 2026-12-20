@@ -2293,11 +2293,14 @@ segments:
     dir: overlays/inst
     name: inst
     exclusive_ram_id: minigame # ovl_70
+    subalign: 4 # rodata of 4E1CB0 and 4E2670 is only 4-byte aligned
     bss_size: 0x1F0
     subsegments:
       - [0x4DEB60, c]
       - [0x4E0630, c]
       - [0x4E1510, c]
+      - [0x4E1CB0, c]
+      - [0x4E2670, c]
       - [0x4E2C50, c]
       - [0x4E3390, c]
       - [0x4E4B50, c]
