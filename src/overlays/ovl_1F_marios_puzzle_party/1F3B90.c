@@ -210,7 +210,44 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80108568_marios_puzzle_party);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_801088F4_marios_puzzle_party);
+typedef struct MpDropPair {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ s32 typeA;
+    /* 0x0C */ s32 typeB;
+    /* 0x10 */ char unk10[4];
+    /* 0x14 */ s32 row;
+    /* 0x18 */ s32 col;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ char unk24[8];
+    /* 0x2C */ f32 x;
+    /* 0x30 */ f32 y;
+} MpDropPair;
+
+void func_80108568_marios_puzzle_party(s32 board, s32 arg1);
+
+void func_801088F4_marios_puzzle_party(s32 board, MpDropPair *pair) {
+    MpCellView *cell;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        cell = (MpCellView *)&D_801102E0_marios_puzzle_party[board][pair->row][i + pair->col];
+        cell->unk0 = pair->typeA;
+        cell->unk4 = pair->x;
+        cell->unk8 = pair->y;
+        cell->unkC = pair->unk1C;
+        cell->state = i + 1;
+    }
+    for (i = 0; i < 2; i++) {
+        cell = (MpCellView *)&D_801102E0_marios_puzzle_party[board][pair->row][i + (pair->col + 2)];
+        cell->unk0 = pair->typeB;
+        cell->unk4 = pair->x;
+        cell->unk8 = pair->y - 14.0f;
+        cell->unkC = pair->unk20;
+        cell->state = i + 1;
+    }
+    func_80108568_marios_puzzle_party(board, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80108A50_marios_puzzle_party);
 
