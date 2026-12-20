@@ -40,12 +40,16 @@ typedef struct SnowballSummitSlot9C {
     /* 0x1C */ char unk_1C[0x14];
     /* 0x30 */ Vec pos;
     /* 0x3C */ s32 unk3C;
-    /* 0x40 */ char unk_40[0x10];
+    /* 0x40 */ char unk_40[0x8];
+    /* 0x48 */ s32 unk_48;
+    /* 0x4C */ char unk_4C[0x4];
     /* 0x50 */ f32 radius;
     /* 0x54 */ f32 height;
     /* 0x58 */ s32 hit;
     /* 0x5C */ s32 hits[4];
-    /* 0x6C */ char unk_6C[0xC];
+    /* 0x6C */ char unk_6C[0x4];
+    /* 0x70 */ s32 ball;
+    /* 0x74 */ char unk_74[0x4];
     /* 0x78 */ omObjData *obj;
     /* 0x7C */ char unk_7C[0x20];
 } SnowballSummitSlot9C; // sizeof 0x9C
@@ -638,7 +642,44 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010AE74_snowball_summit);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010B01C_snowball_summit);
+void func_80107D30_snowball_summit(omObjData *, s32, s32, s32);
+
+void func_8010B01C_snowball_summit(omObjData *obj) {
+    SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+    SnowballSummitSlot40 *ball;
+
+    switch (slot->unk3C) {
+        case 0:
+            if (slot->unk_04 != 0) {
+                func_80107D30_snowball_summit(obj, 0, 0, 10);
+                if (slot->ball != -1) {
+                    ball = &D_8010FC30_snowball_summit[slot->ball];
+                    ball->unk_00 = 20;
+                    ball->unk_10 = -1;
+                    slot->unk_48 = 0;
+                    slot->ball = -1;
+                }
+            }
+            break;
+        case 1:
+            if (obj->trans.y == 0.0f && slot->unk_04 != 0) {
+                func_80107D30_snowball_summit(obj, 0, 0, 10);
+                obj->rot.y = 0.0f;
+            } else {
+                func_8010AE74_snowball_summit(obj);
+            }
+            break;
+        case 2:
+            func_8010AE74_snowball_summit(obj);
+            break;
+        case 3:
+            func_8010AE74_snowball_summit(obj);
+            break;
+    }
+    if (slot->unk_04 == 0) {
+        obj->rot.y = 0.0f;
+    }
+}
 
 void func_8010B158_snowball_summit(omObjData *obj) {
     u32 idx = obj->work[0];
