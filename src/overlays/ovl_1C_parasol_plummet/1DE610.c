@@ -557,7 +557,29 @@ void func_801092B0_parasol_plummet(s32 index) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801093D4_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80109604_parasol_plummet);
+extern u8 D_8010ABB8_parasol_plummet[18];
+extern s16 D_8010ABD8_parasol_plummet[58];
+void func_801096BC_parasol_plummet(void);
+void func_80109B38_parasol_plummet(s32);
+
+void func_80109604_parasol_plummet(void) {
+    s32 i;
+
+    for (i = 0; i < 18; i++) {
+        D_8010ABB8_parasol_plummet[i] = 0;
+        func_80109B38_parasol_plummet(i);
+    }
+    omAddPrcObj(func_801096BC_parasol_plummet, 0x50, 0x2000, 0);
+    for (i = 0; i < 58; i++) {
+        if (i < 8) {
+            D_8010ABD8_parasol_plummet[i] = 3;
+        } else if (i < 53) {
+            D_8010ABD8_parasol_plummet[i] = 1;
+        } else {
+            D_8010ABD8_parasol_plummet[i] = 2;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801096BC_parasol_plummet);
 
