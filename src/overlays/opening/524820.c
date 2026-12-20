@@ -952,7 +952,43 @@ f32 func_80111490_opening(f32 current, f32 x, f32 z, f32 rate) {
     return diff * rate + current;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_80111580_opening);
+s16 func_80111984_opening(s32 arg0, s32 arg1);
+s32 func_80111DDC_opening(s16 model, f32 x, f32 y, f32 z, f32 height);
+
+void func_80111580_opening(void) {
+    s16 model1 = func_80111984_opening(0x110012, 0x689);
+    s16 model2 = func_80111984_opening(0x110012, 0x689);
+    Vec pos;
+    f32 t;
+    f32 angle;
+    f32 size;
+    s32 i;
+
+    HuVecCopyXYZ(&pos, 0, 0, 0);
+    for (i = 0; i < 120; i++) {
+        if (i == 90) {
+            func_80107CA0_opening(0);
+        }
+        // Going through t is needed to match (keeps 1.0f in a register).
+        t = 120.0f;
+        t = i * (1.0f / t);
+        HuSqrtf(t);
+        angle = t * 360.0f;
+        t = 1.0f - t;
+        size = t * 8.0f;
+        pos.x = t * 100.0f * sindf(angle);
+        pos.y = 40.0f - pos.x * 0.2f - t * 120.0f * cosdf(angle);
+        pos.z = t * 800.0f * cosdf(angle) + -200.0f;
+        func_80111DDC_opening(model1, pos.x, pos.y, pos.z, size);
+        func_80111DDC_opening(model1, pos.x, pos.y, pos.z, size);
+        func_80111DDC_opening(model2, pos.x, pos.y, pos.z, size);
+        func_80111DDC_opening(model2, pos.x, pos.y, pos.z, size);
+        HuPrcVSleep();
+    }
+    HuPrcSleep(30);
+    func_8001ACDC_main(model1);
+    func_8001ACDC_main(model2);
+}
 
 extern Vec D_80117378_opening;
 extern s32 D_80117384_opening;

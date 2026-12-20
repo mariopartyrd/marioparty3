@@ -373,7 +373,57 @@ void func_80106808_opdueltutorial(omObjData *obj) {
     obj->rot.y += 5.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opdueltutorial/464360", func_8010686C_opdueltutorial);
+void func_8010686C_opdueltutorial(void) {
+    Object *obj;
+    void *data[2];
+    s32 anim;
+    s32 alpha;
+
+    obj = func_800D8314_name_81(0x14000A, -1, 1.0f, 0.0f, 0);
+    alpha = 0xFF;
+    func_8001FA68_main(obj->omObj1->model[0]);
+    func_8001F9E4_main(obj->omObj1->model[0], 0xFF);
+    data[0] = DataRead(0x130135);
+    HmfAnimCreate(HmfModelData[obj->omObj1->model[0]].hmf, data[0], 0, "sitagocoro_DEF");
+    data[1] = DataRead(0x140034);
+    anim = (s16)HmfAnimCreate(HmfModelData[obj->omObj1->model[0]].hmf, data[1], 4, "sitagocoro_DEF");
+    func_8001C448_main(obj->omObj1->model[0]);
+    HuVecCopyXYZ(&obj->coords, 0.0f, 150.0f, 500.0f);
+    HuPrcSleep(15);
+    func_80033430_main(anim);
+    anim = (s16)HmfAnimCreate(HmfModelData[obj->omObj1->model[0]].hmf, data[1], 3, "sitagocoro_DEF");
+    func_8001C448_main(obj->omObj1->model[0]);
+    HuPrcSleep(15);
+    func_80033430_main(anim);
+    anim = (s16)HmfAnimCreate(HmfModelData[obj->omObj1->model[0]].hmf, data[1], 2, "sitagocoro_DEF");
+    func_8001C448_main(obj->omObj1->model[0]);
+    HuPrcSleep(15);
+    func_80033430_main(anim);
+    anim = (s16)HmfAnimCreate(HmfModelData[obj->omObj1->model[0]].hmf, data[1], 1, "sitagocoro_DEF");
+    func_8001C448_main(obj->omObj1->model[0]);
+    HuPrcSleep(15);
+    func_80033430_main(anim);
+    anim = (s16)HmfAnimCreate(HmfModelData[obj->omObj1->model[0]].hmf, data[1], 0, "sitagocoro_DEF");
+    func_8001C448_main(obj->omObj1->model[0]);
+    // The next two lines are needed to match (register allocation).
+    alpha++;
+    alpha--;
+    HuPrcSleep(15);
+    func_80033430_main(anim);
+    anim = (s16)HmfAnimCreate(HmfModelData[obj->omObj1->model[0]].hmf, data[0], 0, "sitagocoro_DEF");
+    func_8001C448_main(obj->omObj1->model[0]);
+    HuPrcSleep(5);
+    do {
+        func_8001F9E4_main(obj->omObj1->model[0], alpha);
+        HuPrcVSleep();
+        alpha -= 10;
+    } while (alpha > 0);
+    func_80033430_main(anim);
+    DataClose(data[0]);
+    DataClose(data[1]);
+    func_800D8F3C_name_81(obj);
+    omDelPrcObj(0);
+}
 
 void func_80106BF0_opdueltutorial(void) {
     Vec rot[2];

@@ -396,7 +396,38 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A7D0_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108480_game_guys_roulette);
+typedef struct RouletteResultState {
+    u16 timer;
+    u8 wait;
+    u8 state;
+} RouletteResultState;
+extern s16 D_8010A67C_game_guys_roulette;
+extern u8 D_8010AAD8_game_guys_roulette;
+extern char D_8010A810_game_guys_roulette[];
+extern char D_8010A7D0_game_guys_roulette[];
+extern char *D_8010A680_game_guys_roulette[];
+void func_800370D0_main(s16, s32);
+
+void func_80108480_game_guys_roulette(void) {
+    if (((RouletteResultState *)&D_8010A678_game_guys_roulette)->state == 0) {
+        func_8004AB0C_main(30);
+        if (D_8010AB58_game_guys_roulette == 1) {
+            HuAudSeqPlay(0x73);
+            D_8010A67C_game_guys_roulette = GMesCreate(0x16, D_8010AAD8_game_guys_roulette);
+            func_800370D0_main(D_8010A67C_game_guys_roulette, 0x78);
+        } else {
+            HuAudSeqPlay(0x71);
+            sprintf(D_8010A810_game_guys_roulette, D_8010A7D0_game_guys_roulette, D_8010A680_game_guys_roulette[D_8010AAD8_game_guys_roulette]);
+            D_8010A67C_game_guys_roulette = GMesCreate(0x19, D_8010A810_game_guys_roulette, 0xA0, 0x78, 1.0, 1.0, 1);
+            func_800370D0_main(D_8010A67C_game_guys_roulette, 0x78);
+        }
+        ((RouletteResultState *)&D_8010A678_game_guys_roulette)->state = 1;
+    } else if (((RouletteResultState *)&D_8010A678_game_guys_roulette)->state == 1) {
+        if (((RouletteResultState *)&D_8010A678_game_guys_roulette)->wait++ >= 0x87) {
+            D_8010AB50_game_guys_roulette = 0xC;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801085A4_game_guys_roulette);
 

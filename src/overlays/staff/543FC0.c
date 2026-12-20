@@ -1742,7 +1742,29 @@ void func_8010D1E8_staff(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010D450_staff);
+void func_8010D450_staff(s16 model, Vec *pos) {
+    f32 y = pos->y;
+    f32 scale;
+    f32 dx;
+    f32 dz;
+
+    scale = 400.0f - y;
+    if (scale < 0.0f) {
+        scale = 0.0f;
+    }
+    scale *= 0.0015f;
+    Hu3DModelScaleSet(model, scale, scale, scale);
+    dx = y * 0.20000000298023224;
+    dz = y * 0.3464000051617622;
+    dx += pos->x;
+    dz += pos->z;
+    Hu3DModelPosSet(model, dx, 0.0f, dz);
+    if (y >= 80.0f) {
+        func_8001C258_main(model, 4, 4);
+    } else {
+        func_8001C258_main(model, 4, 0);
+    }
+}
 
 extern s16 D_80111510_staff;
 

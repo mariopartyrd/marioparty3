@@ -289,4 +289,57 @@ s16 func_8010DF24_staff(UnkStaff_2 *arg0);
 extern s32 D_80110540_staff[];
 extern u16 D_80111514_staff;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/5436A0", func_80107508_staff);
+void func_80107508_staff(void) {
+    UnkStaff_2 *obj[4];
+    s16 timer[3];
+    s16 *flag;
+    s32 i;
+    u16 idx;
+    s32 setNo;
+
+    flag = HuPrcCurrentGet()->user_data;
+    setNo = D_80111514_staff;
+    idx = setNo;
+    if (idx >= 6) {
+        idx = 0;
+    }
+    for (i = 0; i < 3; i++) {
+        obj[i] = func_8010DE50_staff(D_80110540_staff[(s16)idx]);
+        func_801073EC_staff(obj[i], i);
+        func_8010DF0C_staff(obj[i], 1, 1);
+        timer[i] = 0;
+    } while (*flag >= 0) {
+        switch (*flag) {
+            case 0:
+            break;
+            case 1:
+            for (i = 0; i < 3; i++) {
+                timer[i] = 1;
+            }
+            timer[0] = 1;
+            break;
+            case 2:
+            for (i = 0; i < 3; i++) {
+                func_8010DF0C_staff(obj[i], 4, 4);
+            }
+            *flag = -1;
+            break;
+        }
+        if (*flag == 1) {
+            for (i = 0; i < 3; i++) {
+                if (timer[i] != 0) {
+                    if (--timer[i] == 0) {
+                        func_8010DF0C_staff(obj[i], 1, 0);
+                    }
+                } else if (func_8010DF24_staff(obj[i]) & 1) {
+                    timer[i] = (rand8() & 0xF) + 1;
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+    omDelPrcObj(0);
+    while (1) {
+        HuPrcVSleep();
+    }
+}

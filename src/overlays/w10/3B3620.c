@@ -407,7 +407,33 @@ void func_80106730_w10(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80106774_w10);
+void MBPlayerForwardSet(s16 playerNo);
+void MBPlayerPosFixSet(s32 playerNo, s32 arg1);
+void MBCameraZoomSet(f32 zoom);
+
+void func_80106774_w10(void) {
+    GW_PLAYER *player;
+    s32 i;
+    s8 next;
+
+    next = GwSystem.current_player_index + 1;
+    // The do-while is needed to match (keeps the address from being shared).
+    do {
+        do {
+        } while (0);
+        GwSystem.current_player_index = next;
+    } while (0);
+    if (next >= 4) {
+        GwSystem.current_player_index = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        player = MBPlayerGet(i);
+        MBPlayerForwardSet(i);
+        MBMotionSet(player->player_obj, -1, 2);
+        MBPlayerPosFixSet(i, 1);
+    }
+    MBCameraZoomSet(1.0f);
+}
 
 void func_8010681C_w10(Vec *arg0) {
     func_800FF840_shared_board(arg0);
@@ -755,7 +781,35 @@ void func_80107ABC_w10(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107D64_w10);
+void func_80107D64_w10(void) {
+    s32 *state = HuPrcCurrentGet()->user_data;
+    s32 waiting;
+    GW_PLAYER *player = MBPlayerGet(-1);
+    Process *proc;
+
+    D_8010BA68_w10 = MBModelCreate(0x3E, 0);
+    MBModelTempAllocFree(D_8010BA68_w10);
+    HuVecCopy3F(&D_8010BA68_w10->coords, &player->player_obj->coords);
+    D_8010BA68_w10->velocity.x = 100.0f;
+    do {
+        D_8010BA68_w10->velocity.x -= 2.0f;
+        HuPrcVSleep();
+    } while (D_8010BA68_w10->velocity.x >= 30.0f);
+    waiting = 1;
+    proc = func_800EDB98_shared_board(D_8010BA68_w10, 5.0f, 2.0f);
+    *state = waiting;
+    do {
+        HuPrcVSleep();
+    } while (*state == 1);
+    omDelPrcObj(proc);
+    while (D_8010BA68_w10->velocity.x < 100.0f) {
+        D_8010BA68_w10->velocity.x += 2.0f;
+        HuPrcVSleep();
+    }
+    *state = 3;
+    MBModelKill(D_8010BA68_w10);
+    omDelPrcObj(0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w10/3B3620", func_80107F0C_w10);
 

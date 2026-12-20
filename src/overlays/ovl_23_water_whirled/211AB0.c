@@ -672,7 +672,86 @@ void func_80108B98_water_whirled(omObjData *obj, f32 x, f32 y, f32 z) {
     func_801061E4_water_whirled(sphere.pos.x, sphere.pos.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80108DF8_water_whirled);
+void func_8000BBFC_main(u16, s16);
+void func_8000BC48_main(u16, u16);
+void func_8000BE5C_main(u16, f32, f32);
+void func_800E9F40_minigame(s16, s16, s16, s32);
+
+void func_80108DF8_water_whirled(omObjData *obj) {
+    s32 boxPos[4][2] = { { 56, 31 }, { 265, 31 }, { 56, 209 }, { 265, 209 } };
+    s32 iconPos[4][2] = { { 43, 32 }, { 253, 32 }, { 43, 210 }, { 253, 210 } };
+    s16 offSpr;
+    s16 lampSpr;
+    s16 onSpr;
+    s16 boxSpr;
+    s16 grpSpr;
+    s16 grp;
+    s32 x;
+    s32 y;
+    s32 i;
+    s32 j;
+    u16 id;
+    void *data;
+
+    id = InitEspriteSlot(func_8000B838_main(0x440011), 0, 1);
+    func_8000BB54_main(id);
+    func_8000BBD4_main(id, 160, 120);
+    func_8000BC48_main(id, 0x4000);
+    func_8000BE5C_main(id, 2.0f, 2.0f);
+    // The do-while is needed to match (register allocation).
+    do {
+        boxSpr = func_8000B838_main(0x440012);
+    } while (0);
+    lampSpr = func_8000B838_main(0x440014);
+    onSpr = func_8000B838_main(0x440015);
+    offSpr = func_8000B838_main(0x440016);
+    data = DataRead(0x440013);
+    grpSpr = func_80055810_main(data);
+    DataClose(data);
+    for (i = 0; i < 4; i++) {
+        id = InitEspriteSlot(boxSpr, 0, 1);
+        func_8000BB54_main(id);
+        func_8000BBD4_main(id, boxPos[i][0], boxPos[i][1]);
+        func_8000BCC8_main(id, 0xFFFF);
+        func_8000BBFC_main(id, 200);
+        id = InitEspriteSlot(func_8000B838_main((GwPlayer[i].chr + 8) | 0x210000), 0, 1);
+        func_8000BB54_main(id);
+        func_8000BBD4_main(id, iconPos[i][0] - 10, iconPos[i][1] + 4);
+        func_8000BCC8_main(id, 100);
+        D_8010AC68_water_whirled[i] = InitEspriteSlot(lampSpr, 0, 1);
+        func_8000BB54_main(D_8010AC68_water_whirled[i]);
+        func_8000BBD4_main(D_8010AC68_water_whirled[i], iconPos[i][0] + 28, iconPos[i][1] - 9);
+        func_8000BCC8_main(D_8010AC68_water_whirled[i], 100);
+        D_8010AC58_water_whirled[i] = InitEspriteSlot(onSpr, 0, 1);
+        func_8000BB94_main(D_8010AC58_water_whirled[i]);
+        func_8000BBD4_main(D_8010AC58_water_whirled[i], iconPos[i][0] + 13, iconPos[i][1] - 9);
+        func_8000BCC8_main(D_8010AC58_water_whirled[i], 100);
+        D_8010AC78_water_whirled[i] = InitEspriteSlot(offSpr, 0, 1);
+        func_8000BB94_main(D_8010AC78_water_whirled[i]);
+        func_8000BBD4_main(D_8010AC78_water_whirled[i], iconPos[i][0] + 13, iconPos[i][1] - 9);
+        func_8000BCC8_main(D_8010AC78_water_whirled[i], 100);
+        x = iconPos[i][0] - 8;
+        y = iconPos[i][1] - 9;
+        grp = D_8010AC48_water_whirled[i] = HuSprGrpCreate(3, 5);
+        func_80055024_main(grp, 0, grpSpr, 0);
+        HuSprAttrReset(grp, 0, 0xFFFF);
+        HuSprAttrSet(grp, 0, 0x8000);
+        func_80054904_main(grp, 0, x, y);
+        HuSprPriSet(grp, 0, 100);
+        for (x = 8, j = 1; j < 3; j++) {
+            HuSprPriSet(grp, j, 100);
+            func_80055024_main(grp, j, grpSpr, 0);
+            func_80054904_main(grp, j, x, 0);
+            HuSprAttrReset(grp, j, 0xFFFF);
+            HuSprAttrSet(grp, j, 0x8000);
+            x += 8;
+            func_800554C4_main(grp, j, 0);
+        }
+        HuSprAttrReset(grp, 2, 0x8000);
+        func_800E9F40_minigame(i, iconPos[i][0], iconPos[i][1], 0);
+    }
+    obj->func = 0;
+}
 
 void func_80109340_water_whirled(s16 index, u16 digit) {
     u16 spr = D_8010AC48_water_whirled[index];
@@ -842,6 +921,3 @@ void func_801098AC_water_whirled(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80109E2C_water_whirled);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", D_8010A520_water_whirled);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", D_8010A540_water_whirled);
