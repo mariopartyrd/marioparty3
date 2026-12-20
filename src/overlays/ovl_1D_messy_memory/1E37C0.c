@@ -1863,7 +1863,43 @@ void func_8010F644_messy_memory(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010F6E8_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010FA38_messy_memory);
+typedef struct MessyCardPosRow {
+    Vec2f pos[3];
+} MessyCardPosRow;
+extern MessyCardPosRow D_801112B8_messy_memory[];
+void func_8010F6E8_messy_memory(omObjData *);
+
+void func_8010FA38_messy_memory(omObjData *obj) {
+    MessyMemoryObjSlot *slot = &D_80111700_messy_memory[obj->work[0] + 0x4A + obj->work[1] * 3];
+    Vec2f *pos;
+    u8 i;
+
+    switch (obj->work[0]) {
+        case 0:
+        case 1:
+            slot->unk40 = func_8000B838_main(0x2E);
+            slot->unk42 = InitEspriteSlot(slot->unk40, 0, 0);
+            func_8000BC48_main(slot->unk42, 0x1000);
+            func_8000BCC8_main(slot->unk42, 0);
+            break;
+        case 2:
+            slot->unk40 = func_8000B838_main(0x3E0019);
+            slot->unk42 = InitEspriteSlot(slot->unk40, 0, 0);
+            func_8000BC48_main(slot->unk42, 0x1000);
+            func_8000BCC8_main(slot->unk42, 0x500);
+            break;
+    }
+    for (i = 0; i < 3; i++) {
+        if (obj->work[0] == i) {
+            pos = D_801112B8_messy_memory[obj->work[1]].pos;
+            slot->x = pos[i].x;
+            pos = D_801112B8_messy_memory[obj->work[1]].pos; // the second load is required to match
+            slot->y = pos[i].y;
+        }
+    }
+    func_8000BB94_main(slot->unk42);
+    obj->func = func_8010F6E8_messy_memory;
+}
 
 void func_8010FBB0_messy_memory(void) {
     u8 i;
