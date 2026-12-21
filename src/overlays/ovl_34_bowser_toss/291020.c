@@ -324,27 +324,131 @@ void func_80106568_bowser_toss(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_801067B0_bowser_toss);
+typedef struct BowserTossThrower {
+    /* 0x00 */ s16 id;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ s32 flags;
+    /* 0x0C */ s16 state;
+    /* 0x0E */ s16 unk0E;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ char unk12[2];
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ s16 player;
+    /* 0x1A */ s16 pad;
+    /* 0x1C */ s16 chr;
+    /* 0x1E */ s16 isCpu;
+    /* 0x20 */ s16 level;
+    /* 0x22 */ char unk22[2];
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ s16 unk30;
+    /* 0x32 */ s16 unk32;
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ s16 unk3C;
+    /* 0x3E */ char unk3E[2];
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ s16 unk4C;
+    /* 0x4E */ char unk4E[2];
+    /* 0x50 */ s32 unk50;
+    /* 0x54 */ f32 power;
+    /* 0x58 */ f32 timing;
+} BowserTossThrower;
+
+typedef struct BowserTossPlayerData {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ u16 unk50;
+    /* 0x52 */ char unk52[0x9A];
+    /* 0xEC */ s32 unkEC;
+} BowserTossPlayerData;
+extern s32 D_800A178C_main[][6];
+extern s32 D_8010F1C0_bowser_toss[];
+extern f32 D_8010F1E0_bowser_toss[];
+extern f32 D_8010F200_bowser_toss[];
+extern s32 D_8010F220_bowser_toss[];
+extern s32 D_8010F228_bowser_toss[];
+void func_800E1BA8_minigame(omObjData *, s32, s32, u16, s32, s32);
+void func_800E5A00_minigame(omObjData *, s32, s32, s32, s32);
+void func_800E5690_minigame(omObjData *, s32);
+void func_8001EED8_main(s16, s16, s32);
+void func_8010858C_bowser_toss(s16 index);
+s32 func_80108800_bowser_toss(s16 arg0);
+u32 func_8010D98C_bowser_toss(omObjData *obj);
+void func_80106BC4_bowser_toss(omObjData *obj);
+
+void func_801067B0_bowser_toss(omObjData *obj) {
+    BowserTossThrower *thrower = (BowserTossThrower *) func_8010D98C_bowser_toss(obj);
+    BowserTossPlayerData *data;
+    s32 voice;
+    s16 chr;
+    s32 model;
+    s32 kind;
+    s32 motion;
+    f32 f;
+    s16 player = thrower->player;
+
+    thrower->chr = (chr = GwPlayer[player].chr);
+    thrower->pad = GwPlayer[player].pad;
+    thrower->isCpu = GwPlayer[player].stat & 1;
+    thrower->level = GwPlayer[player].cpu_difficulty;
+    model = D_800A178C_main[chr][0];
+    motion = D_800A178C_main[chr][1];
+    kind = D_800A178C_main[chr][2];
+    func_800E1BA8_minigame(obj, model, motion, player, 0x289, 0x299);
+    data = obj->data;
+    data->unk50 &= ~1;
+    data->unkEC = 0;
+    obj->model[3] = func_8000B108_main(3, 0x68D);
+    obj->model[4] = func_8000B108_main(4, 0x68D);
+    obj->model[10] = func_8000B108_main(model | kind, 0x2AD);
+    func_8001C8A8_main(obj->model[0], 1 << thrower->id);
+    func_8001C8A8_main(obj->model[1], 1 << thrower->id);
+    func_8001C8A8_main(obj->model[10], 1 << thrower->id);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 3, func_80017BB8_main(chr, 4), 1, 19);
+    func_800E5A00_minigame(obj, 4, func_80017BB8_main(chr, 0x6D), 1, 0);
+    func_800E5A00_minigame(obj, 5, func_80017BB8_main(chr, 0x64), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 0x65), 1, 30);
+    voice = rand8() & 1;
+    func_800E5A00_minigame(obj, 7, func_80017BB8_main(chr, D_8010F220_bowser_toss[voice]), 1, 120);
+    thrower->unk14 = D_8010F1C0_bowser_toss[chr] | D_8010F220_bowser_toss[voice];
+    func_800E5A00_minigame(obj, 8, func_80017BB8_main(chr, D_8010F228_bowser_toss[rand8() & 1]), 1, 120);
+    func_800E5690_minigame(obj, 5);
+    HmfModelData[obj->model[0]].unk02 = obj->motion[5];
+    func_8001EED8_main(obj->model[0], obj->motion[6], 1);
+    HmfModelData[obj->model[0]].unk5C = 0.0f;
+    HmfModelData[obj->model[0]].unk58 = 0.0f;
+    thrower->unk24 = D_8010F1E0_bowser_toss[chr];
+    thrower->unk28 = D_8010F200_bowser_toss[chr];
+    thrower->unk2C = thrower->unk28 - thrower->unk24;
+    thrower->unk32 = 0;
+    thrower->unk30 = 0;
+    thrower->unk3C = 1;
+    thrower->unk40 = 0;
+    thrower->unk44 = 0.0f;
+    thrower->unk04 = 0.0f;
+    f = thrower->unk34 = thrower->unk38 = thrower->unk04;
+    thrower->unk0E = 0;
+    thrower->unk02 = -1;
+    thrower->flags = 0;
+    thrower->unk50 = 0;
+    thrower->unk48 = f;
+    thrower->state = 0;
+    thrower->unk10 = -1;
+    thrower->unk4C = 0;
+    func_8010858C_bowser_toss(thrower->id);
+    func_80108800_bowser_toss(thrower->id);
+    obj->func = func_80106BC4_bowser_toss;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", D_8010F5A0_bowser_toss);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", func_80106BC4_bowser_toss);
 
-typedef struct BowserTossThrower {
-    /* 0x00 */ s16 id;
-    /* 0x02 */ char unk02[6];
-    /* 0x08 */ s32 flags;
-    /* 0x0C */ s16 state;
-    /* 0x0E */ char unk0E[0xC];
-    /* 0x1A */ s16 pad;
-    /* 0x1C */ char unk1C[4];
-    /* 0x20 */ s16 level;
-    /* 0x22 */ char unk22[0x22];
-    /* 0x44 */ f32 unk44;
-    /* 0x48 */ char unk48[0xC];
-    /* 0x54 */ f32 power;
-    /* 0x58 */ f32 timing;
-} BowserTossThrower;
 extern f32 D_8010F230_bowser_toss[];
 extern f32 D_8010F240_bowser_toss[];
 extern f32 D_8010F250_bowser_toss[];

@@ -94,7 +94,7 @@ typedef struct BeatSlot {
     s16 len;
 } BeatSlot;
 extern BeatSlot D_8010C4A0_the_beat_goes_on[];
-s16 func_80108198_the_beat_goes_on(s32);
+u16 func_80108198_the_beat_goes_on(s8 idx);
 
 typedef struct BeatInputWork {
     char pad0[0x18];
@@ -529,7 +529,45 @@ void func_801080DC_the_beat_goes_on(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80108198_the_beat_goes_on);
+u16 func_80108198_the_beat_goes_on(s8 idx) {
+    u16 prev;
+    u8 r;
+
+    if (idx == 0) {
+        prev = 0;
+    } else {
+        prev = D_8010C4A0_the_beat_goes_on[idx - 1].id;
+    }
+    r = rand8() % 30;
+    if (r < 10) {
+        if (prev != 0x8000) {
+            return 0x8000;
+        }
+        r = rand8() % 20;
+        if (r < 10) {
+            return 0x4000;
+        }
+        return 0x2000;
+    }
+    if (r < 20) {
+        if (prev != 0x4000) {
+            return 0x4000;
+        }
+        r = rand8() % 20;
+        if (r < 10) {
+            return 0x8000;
+        }
+        return 0x2000;
+    }
+    if (prev != 0x2000) {
+        return 0x2000;
+    }
+    r = rand8() % 20;
+    if (r < 10) {
+        return 0x8000;
+    }
+    return 0x4000;
+}
 
 typedef struct BeatGoesOnTimer {
     /* 0x00 */ s32 unk00;
