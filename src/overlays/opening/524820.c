@@ -343,7 +343,7 @@ void opSprScaleSet(s32 arg0, f32 x, f32 y) {
     func_8000BE5C_main(D_80114EB0_opening[arg0].unk_00, x, y);
 }
 
-void opSprAlphaSet(s32 arg0, s16 arg1) {
+void opSprAlphaSet(s32 arg0, u16 arg1) {
     func_8000BBFC_main(D_80114EB0_opening[arg0].unk_00, arg1);
 }
 
@@ -1279,7 +1279,86 @@ void opTitleSetup(void) {
     func_8000BCC8_main(id, 9);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", opTitleSprMain);
+void opContErrorDispOn(void);
+void opContErrorDispOff(void);
+
+void opTitleSprMain(void) {
+    s32 i;
+    f32 alpha;
+    f32 fade;
+    f32 pos;
+    f32 vel;
+    f32 scale;
+
+    opSprBGDispOff(2);
+    opSprBGDispOff(3);
+    opSprBGDispOff(4);
+    opSprBGDispOff(5);
+    HuAudFXPlay(0x240);
+    HuPrcSleep(16);
+    for (i = 0; i < 40; i++) {
+        HuPrcVSleep();
+        alpha = 1.0f - (i * (1.0f / 60.0f));
+        alpha = (alpha < 0.0f) ? 0.0f : alpha;
+        opSprAlphaSet(0, (u8)(alpha * 255.0f));
+    }
+    opSprBGDispOn(2);
+    opSprScaleSet(2, 0.0f, 0.0f);
+    opSprScaleSet(3, 0.0f, 0.0f);
+    pos = -2.0f;
+    vel = 0.0f;
+    HuAudSeqPlay(2);
+    for (i = 40; i < 61; i++) {
+        HuPrcVSleep();
+        alpha = 1.0f - (i * (1.0f / 60.0f));
+        if (alpha < 0.0f) {
+            alpha = 0.0f;
+        }
+        opSprAlphaSet(0, (u8)(alpha * 255.0f));
+        fade = 1.0f - ((i - 40) * 0.05f);
+        if (fade < 0.0f) {
+            fade = 0.0f;
+        }
+        vel += pos * -0.8f;
+        pos += vel;
+        pos *= 0.7f;
+        scale = fade;
+        scale = pos * scale + 1.0f;
+        if (scale < 0.0f) {
+            scale = 0.0f;
+        }
+        opSprScaleSet(2, scale, scale);
+        opSprScaleSet(3, scale, scale);
+    }
+    HuPrcVSleep();
+    opSprScaleSet(2, 1.0f, 1.0f);
+    opSprScaleSet(3, 1.0f, 1.0f);
+    opSprAlphaSet(0, 0);
+    opSprBGDispOn(4);
+    opSprBGDispOn(5);
+    func_80106768_opening(4, 0, 0);
+    func_80106768_opening(5, 0, 0);
+    opSprAlphaSet(4, 0);
+    opSprAlphaSet(5, 0);
+    func_8000BDDC_main(D_80114EB0_opening[4].unk_00, 0);
+    func_8000BDDC_main(D_80114EB0_opening[5].unk_00, 0);
+    for (i = 0; i < 9; i++) {
+        HuPrcVSleep();
+        opSprAlphaSet(4, i * 32);
+        opSprAlphaSet(5, i * 32);
+    }
+    opSprAlphaSet(4, 0x100);
+    opSprAlphaSet(5, 0x100);
+    func_8000BDDC_main(D_80114EB0_opening[4].unk_00, 1);
+    func_8000BDDC_main(D_80114EB0_opening[5].unk_00, 1);
+    opContErrorDispOn();
+    HuPrcSleep(780);
+    opContErrorDispOff();
+    omDelPrcObj(0);
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 void opTitleKill(void) {
     opSprKill(5);
