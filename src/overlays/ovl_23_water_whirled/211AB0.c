@@ -32,6 +32,8 @@ typedef struct WaterWhirledPlayerWork {
     /* 0x54 */ s8 unk54;
     /* 0x55 */ char unk55[4];
     /* 0x59 */ s8 player;
+    /* 0x5A */ char unk5A[6];
+    /* 0x60 */ f32 turn;
 } WaterWhirledPlayerWork;
 
 typedef struct WaterWhirledHitSphere {
@@ -965,13 +967,50 @@ s32 func_8010960C_water_whirled(omObjData *obj) {
     return 3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_801096BC_water_whirled);
+f32 func_800E2ED4_minigame(f32, f32, f32, f32);
+
+void func_801096BC_water_whirled(omObjData *obj) {
+    WaterWhirledPlayerWork *work = obj->data;
+    f32 x = obj->trans.x;
+    f32 z = obj->trans.z;
+    Vec dir;
+    f32 to;
+    f32 from;
+
+    if ((x > -1000.0f) & (x < 1000.0f)) {
+        if (z > 0.0f) {
+            dir.x = 1.0f;
+            dir.y = 0.0f;
+            dir.z = 0.0f;
+        } else {
+            dir.x = -1.0f;
+            dir.y = 0.0f;
+            dir.z = 0.0f;
+        }
+    } else {
+        if (x > 0.0f) {
+            from = atan2df(obj->trans.x - 1000.0f, obj->trans.z);
+            to = 10.0f;
+            to += from;
+            dir.x = sindf(to) - sindf(from);
+            dir.y = 0.0f;
+        } else {
+            from = atan2df(obj->trans.x + 1000.0f, obj->trans.z);
+            to = 10.0f;
+            to += from;
+            dir.x = sindf(to) - sindf(from);
+            dir.y = 0.0f;
+        }
+        dir.z = cosdf(to) - cosdf(from);
+    }
+    from = work->angle;
+    work->turn = func_800E2ED4_minigame(dir.x, dir.z, sindf(from), cosdf(from));
+}
 
 extern f32 D_8010A3FC_water_whirled[];
 extern f32 D_8010A40C_water_whirled[];
 extern f32 D_8010A41C_water_whirled[];
 extern f32 D_8010A860_water_whirled[2];
-f32 func_800E2ED4_minigame(f32, f32, f32, f32);
 
 void func_801098AC_water_whirled(omObjData *obj) {
     WwCpuWork *work;
