@@ -867,7 +867,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_801084BC_sl
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108BAC_slapdown);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108E44_slapdown);
+extern SlapdownObjSlot84 D_8010ABB8_slapdown[];
+void func_80108BAC_slapdown(omObjData *);
+
+void func_80108E44_slapdown(void) {
+    s16 pool[9];
+    SlapdownObjSlot84 *entry;
+    omObjData *obj;
+    s16 i;
+    s16 j;
+    s16 k;
+
+    for (i = 0; i < 9; i++) {
+        pool[i] = i;
+    }
+    for (i = 0; i < 9; i++) {
+        entry = &D_8010ABB8_slapdown[i];
+        obj = omAddObj(200, 1, 0, -1, func_80108BAC_slapdown);
+        obj->work[0] = i;
+        entry->obj = obj;
+        k = rand8() % (9 - i);
+        obj->work[1] = pool[k];
+        pool[k] = -1;
+        for (j = 1; j < (9 - i); j++) {
+            if (pool[j - 1] == (-1)) {
+                pool[j - 1] = pool[j];
+                pool[j] = -1;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", func_80108FE4_slapdown);
 
