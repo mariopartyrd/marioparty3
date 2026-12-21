@@ -1222,11 +1222,10 @@ void func_8010B4B4_staff(s16 group, s16 member, s16 value) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010B514_staff);
-
 typedef struct StaffSprSlot {
     /* 0x00 */ s16 group;
-    /* 0x02 */ char unk02[4];
+    /* 0x02 */ s16 x;
+    /* 0x04 */ s16 y;
     /* 0x06 */ s16 count;
 } StaffSprSlot;
 extern StaffSprSlot *D_801114C8_staff;
@@ -1236,6 +1235,73 @@ extern s16 D_80111490_staff[27];
 extern s16 D_801114D0_staff[28];
 extern u16 D_8011150C_staff;
 extern u16 D_8011150E_staff;
+extern s32 D_80110AA0_staff[];
+extern s32 D_80110B0C_staff[];
+
+void func_8010B514_staff(s16 type, s16 count) {
+    StaffSprSlot *slots;
+    StaffSprSlot *slot;
+    s16 members;
+    s16 *sprites;
+    s32 *files;
+    s16 *p;
+    s16 grp;
+    s16 num;
+    s32 i;
+    s32 j;
+
+    switch (type) {
+    case 0:
+    default:
+        sprites = D_80111490_staff;
+        members = 24;
+        files = D_80110AA0_staff;
+        num = 27;
+        break;
+    case 1:
+        sprites = D_801114D0_staff;
+        members = 28;
+        files = D_80110B0C_staff;
+        num = 28;
+        break;
+    }
+    p = sprites;
+    for (i = 0; i < num; i++) {
+        *p++ = func_8000B838_main(*files++);
+    }
+    slots = HuMemAllocTag(count * sizeof(StaffSprSlot), 0x7918);
+    for (i = 0, slot = slots; i < count; i++, slot++) {
+        slot->x = 160;
+        slot->y = 120;
+        slot->count = 0;
+        slot->group = grp = HuSprGrpCreate(members, 2);
+        for (j = 0; j < members; j++) {
+            func_80055458_main(grp, j, 0x100);
+            HuSprAttrReset(grp, j, 0xFFFF);
+            HuSprAttrSet(grp, j, 0x9000);
+            HuSprScaleSet(grp, j, 1.0f, 1.0f);
+            func_800550F4_main(grp, j, 0);
+            HuSprPriSet(grp, j, 400);
+            func_80055420_main(grp, j, 0xFF, 0xFF, 0xFF);
+            if (j != 0) {
+                func_800554C4_main(grp, j, 0);
+            } else {
+                func_800554C4_main(grp, 0, -1);
+            }
+        }
+    }
+    switch (type) {
+    case 0:
+    default:
+        D_801114C8_staff = slots;
+        D_8011150C_staff = count;
+        break;
+    case 1:
+        D_80111508_staff = slots;
+        D_8011150E_staff = count;
+        break;
+    }
+}
 
 void func_8010B794_staff(s16 type) {
     StaffSprSlot *slots;
