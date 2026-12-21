@@ -77,7 +77,7 @@ extern s32 D_801195D0_mgmode;
 void func_801168E0_mgmode(s32);
 
 extern s32 D_801194C0_mgmode;
-void func_80115CDC_mgmode(s32, s32, s16, s32);
+void func_80115CDC_mgmode(s32, s16, s16, s16);
 
 s32 func_80116794_mgmode(void *);
 extern u8 D_8011A270_mgmode[];
@@ -843,7 +843,7 @@ void func_801146D8_mgmode(void) {
     }
 }
 
-void func_80116AA8_mgmode(s32, s16, s32);
+void func_80116AA8_mgmode(s32, s16, s16);
 
 void func_80114804_mgmode(s16 a, s16 b, s16 c) {
     s16 i;
@@ -1202,7 +1202,28 @@ void func_80115CAC_mgmode(s16 arg0) {
     func_80115CDC_mgmode(D_801195D0_mgmode, 2, arg0, 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/479470", func_80115CDC_mgmode);
+
+void func_80115CDC_mgmode(s32 grp, s16 base, s16 val, s16 n) {
+    char buf[8];
+    s16 off;
+    s16 i;
+    s16 idx;
+
+    if (val >= 10000) {
+        val = 9999;
+    }
+    sprintf(buf, "%4d", val);
+    off = 4 - n;
+    for (i = 0; i < n; i++) {
+        if ((u8)buf[off + i] < '0') {
+            func_801169C8_mgmode(grp, base + i);
+        } else {
+            idx = base + i;
+            func_801169A0_mgmode(grp, idx);
+            func_80116AA8_mgmode(grp, idx, (u8)(buf[off + i] & 0xF));
+        }
+    }
+}
 
 void func_80115E20_mgmode(void) {
     func_801168E0_mgmode(D_801195D0_mgmode);
