@@ -819,4 +819,10 @@ void func_800E14D8_name_81(s32 arg0, s32 arg1) {
     func_800E0E70_name_81(arg0, arg1, -1, -1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C5770", func_800E1504_name_81);
+void func_800E1504_name_81(s32 arg0, s32 arg1, s32 x, s32 y) {
+    D_80102BD4_name_81 = 2;
+    D_80102BD8_name_81[arg0][0] = x;
+    D_80102BD8_name_81[arg0][1] = y;
+    func_800E0E70_name_81(arg0, arg1, x, y);
+}
+

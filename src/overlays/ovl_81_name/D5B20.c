@@ -634,7 +634,25 @@ void func_800EFEAC_name_81(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFEC8_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EFFBC_name_81);
+typedef struct Name81Alloc {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ s16 unk06;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ s32 unk0C;
+} Name81Alloc; // sizeof 0x10
+
+Name81Alloc *func_800EFFBC_name_81(s32 arg0, f32 arg1, s16 arg2, s32 arg3) {
+    Name81Alloc *p = HuMemMemoryAllocPerm(sizeof(Name81Alloc));
+
+    p->unk00 = arg0;
+    p->unk04 = arg2;
+    p->unk06 = 0;
+    p->unk08 = arg1;
+    p->unk0C = arg3;
+    return p;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F001C_name_81);
 

@@ -49,7 +49,18 @@ void func_800E6268_minigame(void) {
     DataClose(temp_v0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E62A8_minigame);
+extern s16 D_800EBDE6_minigame;
+void func_8000B880_main(s16 id, f32 r, f32 g, f32 b);
+
+void func_800E62A8_minigame(void) {
+    void *data;
+
+    data = DataRead(0x31);
+    D_800EBDE6_minigame = func_80055810_main(data);
+    DataClose(data);
+    func_8000B880_main(D_800EBDE6_minigame, 0.0f, 1.0f, 0.0f);
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B8A20", func_800E6300_minigame);
 
