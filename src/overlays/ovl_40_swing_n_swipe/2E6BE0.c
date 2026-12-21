@@ -40,7 +40,9 @@ extern s16 D_8010C1D0_swing_n_swipe[];
 
 typedef struct SwingBallSlot {
     /* 0x00 */ s16 model;
-    /* 0x02 */ char unk02[6];
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 shadow;
+    /* 0x06 */ s16 unk06;
 } SwingBallSlot;
 typedef struct SwingPost {
     /* 0x00 */ s16 model;
@@ -981,7 +983,20 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", D_8010C0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010AA3C_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010B01C_swing_n_swipe);
+void func_8010B01C_swing_n_swipe(void) {
+    HmfModel *model;
+    f32 scale;
+    f32 x;
+    s16 i;
+
+    for (i = 0; i < 5; i++) {
+        x = HmfModelData[D_8010C190_swing_n_swipe[i].model].pos.x;
+        model = &HmfModelData[D_8010C190_swing_n_swipe[i].model];
+        scale = 1.5f - model->pos.y * 0.010714286f;
+        Hu3DModelPosSet(D_8010C190_swing_n_swipe[i].shadow, x, 0.0f, model->pos.z);
+        Hu3DModelScaleSet(D_8010C190_swing_n_swipe[i].shadow, scale, 1.0f, scale);
+    }
+}
 
 void func_8010B100_swing_n_swipe(omObjData *obj) {
     s16 i;
