@@ -313,7 +313,14 @@ Gfx **func_80105AA0_snowball_summit(Gfx **gfxp) {
     return gfxp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80105B6C_snowball_summit);
+Gfx **func_80105B6C_snowball_summit(Gfx **gfx, u8 alpha) {
+    Gfx *g = *gfx;
+
+    gDPSetPrimColor(g++, 0, 0, 255, 255, 255, alpha);
+    *gfx = g;
+    return gfx;
+}
+
 
 void func_80105B9C_snowball_summit(s32 arg0) {
     D_800CDA7C_main[GwPlayer[arg0].pad] = 0;

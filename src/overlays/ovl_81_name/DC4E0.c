@@ -446,7 +446,13 @@ s32 func_800F7394_name_81(s32 arg0) {
     return D_80105444_name_81[arg0] != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F73AC_name_81);
+s32 func_800F73AC_name_81(void) {
+    if (D_80105630_name_81[0].flags & 1) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
 
 void func_800F73C0_name_81(void) {
     s32 i;

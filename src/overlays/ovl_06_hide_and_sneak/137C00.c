@@ -285,7 +285,14 @@ Gfx **func_80105C98_hide_and_sneak(Gfx **gfxp) {
     return gfxp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80105D64_hide_and_sneak);
+Gfx **func_80105D64_hide_and_sneak(Gfx **gfx, u8 alpha) {
+    Gfx *g = *gfx;
+
+    gDPSetPrimColor(g++, 0, 0, 255, 255, 255, alpha);
+    *gfx = g;
+    return gfx;
+}
+
 
 void func_80105D94_hide_and_sneak(f32 x0, f32 z0, f32 x1, f32 z1) {
     f32 zoom;

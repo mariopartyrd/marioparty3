@@ -122,7 +122,10 @@ void func_800E95B0_name_81(s32 arg0, s16 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E95C4_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E9B00_name_81);
+u16 *func_800E9B00_name_81(u16 *base, s32 offset) {
+    return (u16 *)((u8 *)base + *(u16 *)((u8 *)base + offset));
+}
+
 
 s32 func_800E9B10_name_81(s32 arg0, s32 arg1) {
     f32 sp10[3];
