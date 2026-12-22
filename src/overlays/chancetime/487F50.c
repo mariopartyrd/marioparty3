@@ -122,6 +122,32 @@ void func_8010CF78_chancetime(s8);
 void func_8010DAB0_chancetime(void);
 void func_8010C5F4_chancetime(omObjData *);
 
+typedef struct ChancePrize {
+    /* 0x00 */ s16 coin;
+    /* 0x02 */ s16 star;
+} ChancePrize;
+typedef struct ChanceTrade {
+    /* 0x00 */ f32 coin[2];
+    /* 0x08 */ f32 star[2];
+    /* 0x10 */ s32 player[2];
+} ChanceTrade;
+typedef struct ChanceFly {
+    /* 0x00 */ s32 state;
+    /* 0x04 */ s32 timer;
+} ChanceFly;
+extern const ChancePrize D_8010FD68_chancetime[];
+extern ChanceFly D_8010FF60_chancetime[];
+extern s16 D_80110010_chancetime[];
+extern s16 D_80110028_chancetime[];
+extern s8 D_801100D0_chancetime[];
+extern s8 D_801100DD_chancetime[];
+void func_8000BD94_main(u16, s32, s32);
+void func_8000BDDC_main(u16, s32);
+void func_8000BE5C_main(u16, f32, f32);
+void func_8000CD00_main(s16, f32, f32, f32);
+void func_8000CFA4_main(s16, f32, f32, f32);
+void func_800138EC_main(s16, s32, s32);
+
 void func_8010BF80_chancetime(void) {
     omObjData *obj;
     void *data;
@@ -766,7 +792,226 @@ s32 func_8010E4C4_chancetime(void) {
     return D_8010FC18_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/487F50", func_8010E4D0_chancetime);
+void func_8010E4D0_chancetime(omObjData *obj) {
+    ChanceTrade trade;
+    f32 offsetY;
+    u16 isStar;
+    s32 started;
+    s32 finished;
+    s32 interval;
+    s16 coins;
+    s16 stars;
+    f32 step;
+    f32 lost;
+    f32 gained;
+    f32 value;
+    f32 wave;
+    f32 scale;
+    f32 x;
+    f32 y;
+    s32 timer;
+    s32 count;
+    s32 time;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 4; j++) {
+            if (D_801100DD_chancetime[i] == GwPlayer[D_801100D0_chancetime[j]].chr) {
+                trade.player[i] = D_801100D0_chancetime[j];
+                break;
+            }
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        trade.coin[i] = GwPlayer[trade.player[i]].coin;
+        trade.star[i] = GwPlayer[trade.player[i]].star;
+    }
+    // The first two values of count are never used. They have no visible effect, but are needed to match.
+    count = coins = D_8010FD68_chancetime[D_801100DF_chancetime].coin;
+    count = stars = D_8010FD68_chancetime[D_801100DF_chancetime].star;
+    if (coins > 0) {
+        if (GwPlayer[trade.player[0]].coin < coins) {
+            coins = GwPlayer[trade.player[0]].coin;
+        }
+        isStar = 0;
+    } else {
+        if (stars > GwPlayer[trade.player[0]].star) {
+            stars = GwPlayer[trade.player[0]].star;
+        }
+        isStar = 1;
+    }
+    if (isStar == 0) {
+        if (coins <= 0) {
+            return;
+        }
+    } else {
+        if (stars <= 0) {
+            return;
+        }
+    }
+    if (isStar == 0) {
+        offsetY = 0.0f;
+        count = coins;
+        if (count > 20) {
+            count = 20;
+        }
+        step = (f32)coins / count;
+    } else {
+        offsetY = 16.0f;
+        count = stars;
+        if (count > 10) {
+            count = 10;
+        }
+        step = (f32)stars / count;
+    }
+    lost = gained = 0.0f;
+    interval = 20 / count;
+    interval = interval < 5 ? 5 : interval;
+    for (i = 0; i < 20; i++) {
+        D_8010FF60_chancetime[i].state = 0;
+        D_8010FF60_chancetime[i].timer = 0;
+    }
+    timer = 0;
+    started = 0;
+    finished = 0;
+    while (finished < count) {
+        for (i = 0; i < 20; i++) {
+            switch (D_8010FF60_chancetime[i].state) {
+                case 0:
+                    if (timer > interval) {
+                        if (started < count) {
+                            D_8010FF60_chancetime[i].state = 1;
+                            timer = 0;
+                            started++;
+                            if (isStar == 0) {
+                                lost += step;
+                                value = trade.coin[0] - lost;
+                                if (value >= 0.0f) {
+                                    GwPlayer[trade.player[0]].coin = (u32)value;
+                                } else {
+                                    GwPlayer[trade.player[0]].coin = 0;
+                                }
+                                HuAudFXPlay(0x109);
+                            } else {
+                                lost += step;
+                                value = trade.star[0] - lost;
+                                if (value >= 0.0f) {
+                                    GwPlayer[trade.player[0]].star = (u32)value;
+                                } else {
+                                    GwPlayer[trade.player[0]].star = 0;
+                                }
+                            }
+                        }
+                    }
+                    break;
+                case 1:
+                    if (isStar == 0) {
+                        func_8000BB54_main(D_80110028_chancetime[i]);
+                        func_8000BDDC_main(D_80110028_chancetime[i], 1);
+                        func_8000BD94_main(D_80110028_chancetime[i], 0, 0);
+                        func_8000BBD4_main(D_80110028_chancetime[i], 80, 74.0f - offsetY);
+                    } else {
+                        func_8001C258_main(obj->model[i + 1], 4, 0);
+                        func_8001C258_main(D_80110010_chancetime[i], 4, 0);
+                        func_800138EC_main(D_80110010_chancetime[i], 1, 1);
+                        Hu3DModelPosSet(obj->model[i + 1], -170.0f, 375.0f, 0.0f);
+                        func_8000CFA4_main(D_80110010_chancetime[i], -170.0f, 375.0f, 0.0f);
+                    }
+                    D_8010FF60_chancetime[i].timer = 0;
+                    D_8010FF60_chancetime[i].state = 3;
+                    break;
+                case 2:
+                    D_8010FF60_chancetime[i].state = 0;
+                    if (isStar == 0) {
+                        func_8000BB94_main(D_80110028_chancetime[i]);
+                        gained += step;
+                        value = gained + trade.coin[1];
+                        if (value <= 999.0f) {
+                            GwPlayer[trade.player[1]].coin = value;
+                        } else {
+                            GwPlayer[trade.player[1]].coin = 999;
+                        }
+                        HuAudFXPlay(0x106);
+                    } else {
+                        func_8001C258_main(obj->model[i + 1], 4, 4);
+                        func_800138EC_main(D_80110010_chancetime[i], 1, 0);
+                        gained += step;
+                        value = gained + trade.star[1];
+                        if (value <= 99.0f) {
+                            GwPlayer[trade.player[1]].star = value;
+                        } else {
+                            GwPlayer[trade.player[1]].star = 99;
+                        }
+                        HuAudFXPlay(0x11B);
+                    }
+                    finished++;
+                    break;
+                case 3:
+                    time = D_8010FF60_chancetime[i].timer;
+                    if (isStar == 0) {
+                        x = time * 8.5f;
+                        wave = sindf(time * 9.0f);
+                        y = wave * 32.0f;
+                        func_8000BBD4_main(D_80110028_chancetime[i], x + 80.0f, 74.0f - y - offsetY);
+                        scale = wave * 0.5f + 0.5f;
+                        func_8000BE5C_main(D_80110028_chancetime[i], scale, scale);
+                        D_8010FF60_chancetime[i].timer++;
+                        if (time >= 20) {
+                            D_8010FF60_chancetime[i].state = 2;
+                        }
+                    } else {
+                        x = time * 9.25f;
+                        wave = sindf(time * 4.5f);
+                        y = wave * 88.0f;
+                        Hu3DModelPosSet(obj->model[i + 1], x + -170.0f, y + 375.0f, 0.0f);
+                        func_8000CFA4_main(D_80110010_chancetime[i], x + -170.0f, y + 375.0f, 0.0f);
+                        scale = wave * 0.5f + 0.5f;
+                        Hu3DModelScaleSet(obj->model[i + 1], scale, scale, scale);
+                        Hu3DModelRotSet(obj->model[i + 1], 0.0f, time * 15.0f, 0.0f);
+                        scale = wave * 2.0f + 4.0f;
+                        func_8000CD00_main(D_80110010_chancetime[i], scale, 20.0f, scale);
+                        D_8010FF60_chancetime[i].timer++;
+                        if (time >= 40) {
+                            D_8010FF60_chancetime[i].state = 2;
+                        }
+                    }
+                    break;
+            }
+        }
+        timer++;
+        HuPrcVSleep();
+    }
+    if (isStar == 0) {
+        value = trade.coin[0] - coins;
+        if (value >= 0.0f) {
+            GwPlayer[trade.player[0]].coin = value;
+        } else {
+            GwPlayer[trade.player[0]].coin = 0;
+        }
+        value = coins + trade.coin[1];
+        if (value <= 999.0f) {
+            GwPlayer[trade.player[1]].coin = value;
+        } else {
+            GwPlayer[trade.player[1]].coin = 999;
+        }
+    } else {
+        value = trade.star[0] - stars;
+        if (value >= 0.0f) {
+            GwPlayer[trade.player[0]].star = value;
+        } else {
+            GwPlayer[trade.player[0]].star = 0;
+        }
+        value = stars + trade.star[1];
+        if (value <= 99.0f) {
+            GwPlayer[trade.player[1]].star = value;
+        } else {
+            GwPlayer[trade.player[1]].star = 99;
+        }
+    }
+    MBPlayerCoinAdd(trade.player[1], 0);
+    HuPrcSleep(30);
+}
 
 void func_8010F1DC_chancetime(void) {
     D_8010FC10_chancetime = 0;
