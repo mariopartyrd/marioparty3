@@ -535,7 +535,65 @@ void func_80108498_game_guys_lucky_7(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_801085D4_game_guys_lucky_7);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_801087B4_game_guys_lucky_7);
+void func_80108B64_game_guys_lucky_7(omObjData *);
+extern s32 D_800A178C_main[][6];
+extern s16 D_8010D742_game_guys_lucky_7;
+extern u16 D_8010D744_game_guys_lucky_7;
+extern f32 D_8010D750_game_guys_lucky_7;
+
+void func_801087B4_game_guys_lucky_7(omObjData *obj) {
+    s32 model[4];
+    s32 attr = 0x2A9;
+    s32 chr = D_8010D6DC_game_guys_lucky_7.chr;
+    u16 i;
+
+    model[0] = D_800A178C_main[chr][0] | D_800A178C_main[chr][1];
+    model[1] = 9;
+    model[2] = 0x82;
+    model[3] = 0x83;
+    {
+        s32 motion[10] = {
+            func_80017BB8_main(chr, 0),
+            func_80017BB8_main(chr, 1),
+            func_80017BB8_main(chr, 4),
+            func_80017BB8_main(chr, 43),
+            func_80017BB8_main(chr, 31),
+            func_80017BB8_main(chr, 47),
+            func_80017BB8_main(chr, 54),
+            func_80017BB8_main(chr, 41),
+            func_80017BB8_main(chr, 15),
+            func_80017BB8_main(chr, 21),
+        };
+
+        obj->model[0] = func_8000B108_main(model[0], attr);
+        omSetTra(obj, 0.0f, 0.0f, 0.0f);
+        omSetRot(obj, 0.0f, 0.0f, 0.0f);
+        omSetSca(obj, 1.0f, 1.0f, 1.0f);
+        for (i = 0; i < 10; i++) {
+            func_8000B460_main(obj, i, motion[i]);
+        }
+        func_8001C624_main(obj->model[0], HmfModelData[obj->motion[0]].unk02, 0, 4, 2);
+        for (i = 1; i < 4; i++) {
+            obj->model[i] = func_8000B108_main(model[i], attr);
+        }
+        Hu3DModelPosSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+        Hu3DModelRotSet(obj->model[1], 15.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[1], 0.0f, 0.0f, 0.0f);
+        Hu3DModelPosSet(obj->model[2], 0.0f, 0.0f, 0.0f);
+        Hu3DModelRotSet(obj->model[2], 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[2], 1.0f, 1.0f, 1.0f);
+        Hu3DModelPosSet(obj->model[2], 0.0f, 0.0f, 0.0f);
+        Hu3DModelRotSet(obj->model[2], 15.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[2], 1.0f, 1.0f, 1.0f);
+        D_8010D742_game_guys_lucky_7 = 0;
+        D_8010D744_game_guys_lucky_7 = 0;
+        D_8010D746_game_guys_lucky_7 = 0;
+        D_8010D74C_game_guys_lucky_7 = 1340.0f;
+        D_8010D750_game_guys_lucky_7 = 0.0f;
+        D_8010D754_game_guys_lucky_7 = 270.0f;
+        obj->func = func_80108B64_game_guys_lucky_7;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D404_game_guys_lucky_7);
 

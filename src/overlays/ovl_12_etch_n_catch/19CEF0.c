@@ -63,7 +63,6 @@ extern s16 D_800EB932_minigame;
 extern void *D_8010C878_etch_n_catch;
 extern void *D_8010C87C_etch_n_catch[];
 
-
 typedef struct EtchWorkB4 {
     u8 unk00[3];
     u8 unk03;
@@ -939,8 +938,7 @@ s32 func_80108C08_etch_n_catch(EtchPad *pad) {
     s32 i;
 
     count = 0;
-    if (D_8010C868_etch_n_catch[0]->head == NULL && D_8010C868_etch_n_catch[1]->head == NULL
-        && D_8010C868_etch_n_catch[2]->head == NULL && D_8010C868_etch_n_catch[3]->head == NULL) {
+    if (D_8010C868_etch_n_catch[0]->head == NULL && D_8010C868_etch_n_catch[1]->head == NULL && D_8010C868_etch_n_catch[2]->head == NULL && D_8010C868_etch_n_catch[3]->head == NULL) {
         return 0;
     }
     for (i = 0; i < 4; i++) {
@@ -1039,7 +1037,102 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C77
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C788_etch_n_catch);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80109370_etch_n_catch);
+void func_80109370_etch_n_catch(struct EtchNode *node, u8 color) {
+    u8 *near[8];
+    u8 *cell;
+    s32 i;
+    s32 x;
+    s32 y;
+
+    cell = func_801090E0_etch_n_catch(node->x, node->y);
+    if (node->link == NULL && node->parent == NULL) {
+        *cell = 0;
+    }
+    if (node->parent != NULL && node->link != NULL) {
+        node->parent->link = node->link;
+        node->link->parent = node->parent;
+    } else if (node->parent != NULL && node->link == NULL) {
+        node->parent->link = NULL;
+    } else if (node->parent == NULL && node->link != NULL) {
+        node->link->parent = NULL;
+    }
+    for (i = 0; i < 8; i++) {
+        switch (i) {
+            case 0:
+                x = node->x;
+                y = node->y - 1;
+                break;
+            case 1:
+                x = node->x;
+                y = node->y + 1;
+                break;
+            case 2:
+                x = node->x - 1;
+                y = node->y;
+                break;
+            case 3:
+                x = node->x + 1;
+                y = node->y;
+                break;
+            case 4:
+                x = node->x - 1;
+                y = node->y - 1;
+                break;
+            case 5:
+                x = node->x + 1;
+                y = node->y + 1;
+                break;
+            case 6:
+                x = node->x - 1;
+                y = node->y + 1;
+                break;
+            default:
+                x = node->x + 1;
+                y = node->y - 1;
+                break;
+        }
+        cell = func_801090E0_etch_n_catch(x, y);
+        if (node->parent != NULL || node->link != NULL) {
+            switch (i) {
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                    if (*cell != color) {
+                        *cell = color << 1;
+                    }
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                    if (*cell != color && *cell != color * 2) {
+                        *cell = color << 2;
+                    }
+                    break;
+            }
+        }
+        near[0] = func_801090E0_etch_n_catch(x, y + 1);
+        near[1] = func_801090E0_etch_n_catch(x, y - 1);
+        near[2] = func_801090E0_etch_n_catch(x - 1, y);
+        near[3] = func_801090E0_etch_n_catch(x + 1, y);
+        near[4] = func_801090E0_etch_n_catch(x - 1, y - 1);
+        near[5] = func_801090E0_etch_n_catch(x + 1, y + 1);
+        near[6] = func_801090E0_etch_n_catch(x - 1, y + 1);
+        near[7] = func_801090E0_etch_n_catch(x + 1, y - 1);
+        if (*near[0] != color && *near[1] != color && *near[2] != color && *near[3] != color && *near[4] != color && *near[5] != color && *near[6] != color && *near[7] != color) {
+            *cell = 0;
+        } else if (*near[0] == color || *near[1] == color || *near[2] == color || *near[3] == color) {
+            if (*cell != color) {
+                *cell = color << 1;
+            }
+        } else if (*near[4] == color || *near[5] == color || *near[6] == color || *near[7] == color) {
+            if (*cell != color && *cell != color * 2) {
+                *cell = color << 2;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_801097B4_etch_n_catch);
 
@@ -1309,7 +1402,6 @@ void func_80109EB8_etch_n_catch(omObjData *obj) {
             break;
     }
 }
-
 
 void func_8000BF00_main(u16, f32);
 

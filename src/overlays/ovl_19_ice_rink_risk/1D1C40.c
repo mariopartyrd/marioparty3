@@ -192,7 +192,114 @@ void func_80105FAC_ice_rink_risk(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80106198_ice_rink_risk);
+void func_80045ED0_main(s32);
+u16 func_800E6E9C_minigame(void);
+void func_800E6F0C_minigame(s32);
+u8 func_800E6F40_minigame(void);
+s32 func_800E5798_minigame(omObjData *, u16);
+extern u8 D_800D6A90_main;
+extern s16 D_800EB934_minigame;
+extern s32 D_801085FC_ice_rink_risk[];
+extern s8 D_80108612_ice_rink_risk;
+extern s8 D_80108624_ice_rink_risk[];
+extern s32 D_80108638_ice_rink_risk;
+
+typedef struct IceRinkPlayerWork {
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 speed;
+    /* 0x40 */ char unk40[0x19];
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char unk5A[6];
+    /* 0x60 */ f32 rotY;
+} IceRinkPlayerWork;
+
+void func_80106198_ice_rink_risk(omObjData *obj) {
+    IceRinkPlayerWork *work;
+    omObjData *player;
+    s32 alive = 0;
+    s32 i;
+    s32 j;
+    u16 time;
+
+    if (func_80049F98_main() + D_800D6A90_main != 0) {
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        if (D_801085FC_ice_rink_risk[i] == 1) {
+            alive += D_801085FC_ice_rink_risk[i];
+        }
+    }
+    time = func_800E6E9C_minigame();
+    switch (func_800E6F40_minigame()) {
+        case 0:
+            if (time == 5) {
+                HuAudFXPlay(0x3D5);
+            }
+            break;
+        case 2:
+            func_80105FAC_ice_rink_risk(obj);
+            switch (D_80108638_ice_rink_risk) {
+                case 0:
+                case 300:
+                case 600:
+                    func_80105E60_ice_rink_risk();
+                    break;
+            }
+            if (alive < 2) {
+                func_800E6F0C_minigame(3);
+            }
+            D_80108638_ice_rink_risk++;
+            break;
+        case 3:
+            if (D_80108634_ice_rink_risk == 1) {
+                func_80105EA4_ice_rink_risk();
+            }
+            if (alive == 0) {
+                D_80108612_ice_rink_risk = 4;
+            } else {
+                D_80108612_ice_rink_risk = alive - 1;
+                j = 0;
+                for (i = 0; i < 4; i++) {
+                    if (D_801085FC_ice_rink_risk[i] == 1) {
+                        D_80108624_ice_rink_risk[j++] = i;
+                    }
+                }
+            }
+            for (i = 0; i < 4; i++) {
+                if (D_801085FC_ice_rink_risk[i] == 1) {
+                    player = D_800EC598_minigame[i];
+                    ((IceRinkPlayerWork *)player->data)->speed *= 0.8f;
+                }
+            }
+            break;
+        case 4:
+            if (D_800EB934_minigame == 1) {
+                for (i = 0; i < 4; i++) {
+                    if (D_801085FC_ice_rink_risk[i] == 1) {
+                        player = D_800EC598_minigame[i];
+                        work = player->data;
+                        func_800E5798_minigame(player, 13);
+                        GwPlayer[work->player].bonusCoin += 10;
+                        func_80045ED0_main(D_800A178C_main[GwPlayer[work->player].chr][0] | 0x2F);
+                    }
+                }
+            }
+            break;
+        case 5:
+            WipeCreateOut(0, 20);
+            obj->func = func_80105E34_ice_rink_risk;
+            break;
+    }
+    for (i = 0; i < D_800EC280_minigame; i++) {
+        ((IceRinkPlayerWork *)D_800EC598_minigame[i]->data)->rotY = CRot.y;
+    }
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 20);
+        HuAudSeqFadeOut(30);
+        func_8004AB0C_main(30);
+        obj->func = func_80105E34_ice_rink_risk;
+    }
+}
 
 typedef struct IceRinkMgWork {
     char pad0[3];
