@@ -10,6 +10,7 @@ typedef struct {
     Gfx* unk00[4];
     void* unk10;
     void* unk14;
+    void* unk18;
 } HmfModelData_Unk64_Unk3C_Struct;
 
 typedef struct {
