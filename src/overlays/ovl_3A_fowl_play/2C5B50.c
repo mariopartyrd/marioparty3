@@ -524,7 +524,7 @@ typedef struct FowlPlaySegment {
 } FowlPlaySegment; // sizeof 0x18
 extern FowlPlaySegment D_8010E7B4_fowl_play[];
 f32 func_8010AC88_fowl_play(Vec *, Vec *, Vec *, Vec *);
-void func_8010AB40_fowl_play(Vec *);
+f32 func_8010AB40_fowl_play(Vec *);
 
 void func_801070FC_fowl_play(omObjData *obj, f32 dist) {
     Vec closest;
@@ -1686,7 +1686,24 @@ void func_8010AAB8_fowl_play(Vec *dir, f32 *out) {
     *out = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AB40_fowl_play);
+f32 func_8010AB40_fowl_play(Vec *v) {
+    f32 len;
+    f32 inv;
+
+    len = v->x * v->x + v->y * v->y + v->z * v->z;
+    len = sqrtf(len);
+
+    if (len != 0.0f) {
+        inv = 1.0f / len;
+        v->x = inv * v->x;
+        v->y = inv * v->y;
+        v->z = inv * v->z;
+    } else {
+        v->x = v->y = v->z = 0.0f;
+    }
+    return len;
+}
+
 
 f32 func_8010AC04_fowl_play(Vec *a, Vec *b, Vec *dir) {
     f32 len;
@@ -2389,7 +2406,27 @@ void *func_8010D1C4_fowl_play(s16 id) {
     return work->unk_04;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010D208_fowl_play);
+s32 func_8010D208_fowl_play(s16 id, s16 w, s16 h) {
+    MgEntityWork *entity;
+    Vtx *vtx;
+
+    if (id == -1) {
+        return 0;
+    }
+    entity = &D_8010F32C_fowl_play[id];
+    if (entity->unk_18 != 3) {
+        return 0;
+    }
+    entity->unk_28 |= 0x80000000;
+    vtx = entity->unk_04;
+    vtx[4].v.ob[0] = w;
+    vtx[4].v.ob[1] = -h;
+    vtx[4].v.ob[2] = 0;
+    vtx[4].v.tc[0] = w * 64;
+    vtx[4].v.tc[1] = h * 64;
+    return 1;
+}
+
 
 void func_8010D2A4_fowl_play(s16 id, s32 r, s32 g, s32 b, u16 a) {
     MgEntityWork *work;

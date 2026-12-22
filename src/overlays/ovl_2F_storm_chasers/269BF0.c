@@ -1692,7 +1692,34 @@ void func_8010BA00_storm_chasers(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010BD04_storm_chasers);
+void func_8010BA00_storm_chasers(void);
+
+void func_8010BD04_storm_chasers(void) {
+    StormChasersSlot58 *slot;
+    s32 i;
+    s32 done;
+
+    for (i = 0, done = 0; i < 4; i++) {
+        slot = &D_8010CD80_storm_chasers[i];
+        if (slot->unk_00 != -1) {
+            done += (slot->unk14 == 0);
+        }
+    }
+    if (done >= 4) {
+        for (i = 0; i < 4; i++) {
+            slot = &D_8010CD80_storm_chasers[i];
+            if (slot->unk_00 != -1) {
+                GwPlayer[i].bonusCoin = 3;
+                slot->unk1C = 3;
+                D_8010CAAC_storm_chasers = 0;
+            }
+        }
+    } else {
+        func_8010BA00_storm_chasers();
+        D_8010CAAC_storm_chasers = 1;
+    }
+}
+
 
 void func_8010BDF4_storm_chasers(omObjData *obj) {
     s32 i = 0;

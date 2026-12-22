@@ -157,11 +157,17 @@ typedef struct StardustParticle {
     /* 0x02 */ char unk02[0x3A];
 } StardustParticle; // sizeof 0x3C
 
+typedef struct StardustSlot {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 active;
+    /* 0x04 */ Vec pos;
+} StardustSlot; // sizeof 0x10
+
 typedef struct StardustBuffer {
     /* 0x00 */ s16 count;
     /* 0x02 */ s16 capacity;
     /* 0x04 */ s16 unk04;
-    /* 0x08 */ void *data;
+    /* 0x08 */ StardustSlot *data;
 } StardustBuffer; // sizeof 0xC
 extern StardustBuffer *D_80114B20_stardust_battle;
 void func_8010C5A8_stardust_battle(s32, s32);
@@ -2168,7 +2174,31 @@ void func_8010C538_stardust_battle(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010C5A8_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010CA48_stardust_battle);
+extern Vec D_80113EB8_stardust_battle;
+
+Vec *func_8010CA48_stardust_battle(s16 index) {
+    StardustBuffer *buffer = D_80114B20_stardust_battle;
+    StardustSlot *slot;
+
+    if (index >= 32) {
+        index %= 32;
+    }
+    slot = &buffer->data[index];
+    if (buffer->count == 0) {
+        return &D_80113EB8_stardust_battle;
+    }
+    if (slot->unk00 == 0) {
+        index %= buffer->count;
+        slot = &buffer->data[index];
+    }
+    if (slot->active != 0) {
+        slot->pos.x = D_800EC598_minigame[0]->trans.x;
+        slot->pos.z = D_800EC598_minigame[0]->trans.z;
+        slot->pos.y = 0.0f;
+    }
+    return &slot->pos;
+}
+
 
 void func_8010CB34_stardust_battle(void) {
     StardustEffectList *list;
