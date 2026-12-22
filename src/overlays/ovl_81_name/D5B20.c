@@ -35,7 +35,7 @@ void func_800F2238_name_81(GW_PLAYER *arg0, s16 arg1);
 s32 func_800F22E8_name_81(GW_PLAYER *arg0, s16 arg1);
 void func_800F3B54_name_81(s32 player, u8 difficulty);
 
-extern s32 D_801011F0_name_81;
+extern Object *D_801011F0_name_81;
 extern s32 D_800A12C4_main;
 extern s32 D_800A12C0_main;
 extern s32 D_80101220_name_81;
@@ -150,18 +150,18 @@ typedef struct NameScaleArgs {
 s32 func_800EDD50_name_81(Vec *pos) {
     Object *obj = func_800D8010_name_81(0x3B, NULL);
 
-    D_801011F0_name_81 = (s32)obj;
-    HuVecCopy3F((Vec *)((s32)obj + 0xC), pos);
-    *(u16 *)(D_801011F0_name_81 + 0xA) |= 1;
-    func_800461B4_main(**(s16 **)(*(s32 *)(D_801011F0_name_81 + 0x3C) + 0x40));
-    return D_801011F0_name_81;
+    D_801011F0_name_81 = obj;
+    HuVecCopy3F(&obj->coords, pos);
+    D_801011F0_name_81->flags |= 1;
+    func_800461B4_main(D_801011F0_name_81->omObj1->model[0]);
+    return (s32)D_801011F0_name_81;
 }
 
 extern s16 D_801011F8_name_81;
 
 void func_800EDDBC_name_81(void) {
-    func_80046558_main(**(s16 **)(*(s32 *)(D_801011F0_name_81 + 0x3C) + 0x40));
-    func_800D8F3C_name_81((Object *)D_801011F0_name_81);
+    func_80046558_main(D_801011F0_name_81->omObj1->model[0]);
+    func_800D8F3C_name_81(D_801011F0_name_81);
     if (D_801011F8_name_81 != -1) {
         func_8000D044_main(D_801011F8_name_81);
         D_801011F8_name_81 = -1;
@@ -199,7 +199,7 @@ Process *func_800EDEC4_name_81(omObjData *obj, f32 target, f32 speed) {
 }
 
 void func_800EDF48_name_81(void) {
-    D_801011F4_name_81 = func_800EDEC4_name_81(D_801011F0_name_81, 5.0f, 2.0f);
+    D_801011F4_name_81 = func_800EDEC4_name_81((omObjData *)D_801011F0_name_81, 5.0f, 2.0f);
 }
 
 void func_800EDF78_name_81(void) {
@@ -221,7 +221,47 @@ void func_800EE0F4_name_81(s32 arg0) {
     func_800EDFAC_name_81(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EE114_name_81);
+void func_800EE114_name_81(void) {
+    s32 mode = *(s32 *)HuPrcCurrentGet()->user_data;
+    f32 speed;
+    f32 angle;
+    s32 i;
+
+    switch (mode) {
+        case 0:
+            while (D_801011F0_name_81->velocity.x <= 70.0f) {
+                D_801011F0_name_81->velocity.x += 2.0f;
+                HuPrcVSleep();
+            }
+            break;
+        case 1:
+            while (D_801011F0_name_81->velocity.x <= 120.0f) {
+                D_801011F0_name_81->velocity.x += 2.5f;
+                D_801011F0_name_81->coords.x += 2.5f;
+                HuPrcVSleep();
+            }
+            break;
+        case 2:
+            speed = 3.0f;
+            angle = 0.0f;
+            for (i = 0; i < 35; i++) {
+                D_801011F0_name_81->velocity.x += speed;
+                speed -= 0.2f;
+                D_801011F0_name_81->coords.x += 2.0f;
+                if (i > 10) {
+                    sincosdf(angle, &HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[1], &HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[0]);
+                    HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[4] = -HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[1];
+                    HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[5] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[0];
+                    HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[2] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[3] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[7] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[6] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[8] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[9] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[11] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[12] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[13] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[14] = 0.0f;
+                    HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[10] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[15] = 1.0f;
+                    angle -= 3.0f;
+                }
+                HuPrcVSleep();
+            }
+            break;
+    }
+    omDelPrcObj(NULL);
+}
 
 Process *func_800EE40C_name_81(s32 arg0) {
     Process *process;
@@ -234,7 +274,45 @@ Process *func_800EE40C_name_81(s32 arg0) {
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EE468_name_81);
+void func_800EE468_name_81(s32 mode) {
+    f32 speed;
+    f32 angle;
+    s32 i;
+
+    switch (mode) {
+        case 0:
+            while (D_801011F0_name_81->velocity.x <= 70.0f) {
+                D_801011F0_name_81->velocity.x += 4.0f;
+                HuPrcVSleep();
+            }
+            break;
+        case 1:
+            while (D_801011F0_name_81->velocity.x <= 120.0f) {
+                D_801011F0_name_81->velocity.x += 2.5f;
+                D_801011F0_name_81->coords.x += 2.5f;
+                HuPrcVSleep();
+            }
+            break;
+        case 2:
+            speed = 3.0f;
+            angle = 0.0f;
+            for (i = 0; i < 35; i++) {
+                D_801011F0_name_81->velocity.x += speed;
+                speed -= 0.2f;
+                D_801011F0_name_81->coords.x += 2.0f;
+                if (i > 10) {
+                    sincosdf(angle, &HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[1], &HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[0]);
+                    HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[4] = -HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[1];
+                    HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[5] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[0];
+                    HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[2] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[3] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[7] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[6] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[8] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[9] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[11] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[12] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[13] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[14] = 0.0f;
+                    HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[10] = HmfModelData[D_801011F0_name_81->omObj1->model[0]].mtx[15] = 1.0f;
+                    angle -= 3.0f;
+                }
+                HuPrcVSleep();
+            }
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EE74C_name_81);
 
@@ -253,7 +331,7 @@ s32 func_800EEC40_name_81(Vec *pos) {
 
 
 s32 func_800EED24_name_81(void) {
-    return D_801011F0_name_81;
+    return (s32)D_801011F0_name_81;
 }
 
 void func_800EED30_name_81(s32 arg0) {
@@ -570,7 +648,6 @@ s32 func_800EFB3C_name_81(s32 player) {
     return rank;
 }
 
-
 s32 func_800EFBE8_name_81(s32 arg0) {
     return GwPlayer[arg0].star * 1000 + GwPlayer[arg0].coin;
 }
@@ -680,7 +757,6 @@ Name81Alloc *func_800EFFBC_name_81(s32 arg0, f32 arg1, s16 arg2, Vec *arg3) {
     return p;
 }
 
-
 s32 func_800F001C_name_81(Name81Alloc *p) {
     u16 prev;
 
@@ -693,7 +769,6 @@ s32 func_800F001C_name_81(Name81Alloc *p) {
     }
     return TRUE;
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800F008C_name_81);
 
@@ -719,7 +794,6 @@ s16 func_800F03F0_name_81(s16 x, s16 y, s16 w, s16 h) {
     return win;
 }
 
-
 void func_800F0480_name_81(Object *arg0, s16 arg1, s16 arg2, s32 arg3) {
     arg0->omObj1->work[0] = (u8)func_80017790_main(arg0->omObj1->model[0], arg1, arg2, arg3);
     arg0->omObj1->work[1] = (u8)arg1;
@@ -737,7 +811,6 @@ void func_800F04FC_name_81(GW_PLAYER *player, s16 arg1, s16 arg2) {
         obj->omObj1->work[2] = (u8)chr;
     }
 }
-
 
 void func_800F05AC_name_81(void) {
 }
