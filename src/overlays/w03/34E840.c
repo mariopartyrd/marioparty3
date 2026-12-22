@@ -7843,6 +7843,7 @@ void func_8011A704_w03(void) {
     MBStatusHideAll();
     event = D_8011D3F8_w03;
     player = MBPlayerGet(-1);
+    /* The outer loop never repeats, but is needed to match. */
     while (*event != -1) {
         for (; *event != -1; event++) {
             if (MBMasuLinkMasuIdGet(player->clink, player->cidx) == *event) {

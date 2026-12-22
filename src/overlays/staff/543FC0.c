@@ -353,7 +353,7 @@ extern s32 D_801105E0_staff[];
 void func_80107EB8_staff(void) {
     s16 textSpr[3];
     s16 textFile[3];
-    s16 unused[3];
+    s16 unused[3]; /* never used, but needed for the stack layout to match */
     s16 textX[3];
     f32 textY[3];
     s16 dropSpr[2];

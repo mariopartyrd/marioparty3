@@ -1159,6 +1159,7 @@ void func_801088AC_pipe_cleaners(PipeCleanersFade *p, s32 grow) {
 }
 
 void func_80108964_pipe_cleaners(PipeCleanersFade *p, s32 mode) {
+    /* Both arms are the same, which is needed to match. */
     if (mode != 0) {
         p->unk8 -= 0.1;
     } else {
