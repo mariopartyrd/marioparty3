@@ -10,7 +10,7 @@ extern s16 D_8010D228_three_door_monty;
 void func_8010BC08_three_door_monty(omObjData *);
 
 extern s16 D_8010D234_three_door_monty[];
-extern s32 D_8010D8A8_three_door_monty;
+extern f32 D_8010D8A8_three_door_monty;
 void func_80107384_three_door_monty(omObjData *obj);
 
 extern s16 D_8010D230_three_door_monty;
@@ -324,7 +324,35 @@ void func_8010658C_three_door_monty(omObjData *obj, f32 *x, f32 *z, f32 s) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_801066F4_three_door_monty);
+f32 func_801066F4_three_door_monty(f32 cur, f32 target, f32 step) {
+    f32 diff = target - cur;
+
+    if (diff < 0.0f) {
+        diff = -diff;
+    }
+    if (diff < step) {
+        return target;
+    }
+
+    if (cur < target) {
+        if (diff > 180.0f) {
+            cur = func_801059BC_three_door_monty(cur, -step);
+        } else {
+            cur = func_801059BC_three_door_monty(cur, step);
+        }
+        return cur;
+    }
+    if (cur > target) {
+        if (diff > 180.0f) {
+            cur = func_801059BC_three_door_monty(cur, step);
+        } else {
+            cur = func_801059BC_three_door_monty(cur, -step);
+        }
+        return cur;
+    }
+    return 0.0f;
+}
+
 
 f32 func_801067C4_three_door_monty(f32 arg0, f32 *arg1, f32 arg2) {
     f32 temp_f0;
@@ -440,7 +468,24 @@ void func_80107344_three_door_monty(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", D_8010CEFC_three_door_monty);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80107384_three_door_monty);
+typedef struct ThreeDoorScroll {
+    /* 0x00 */ char unk00[0x18];
+    /* 0x18 */ f32 scroll;
+} ThreeDoorScroll;
+extern ThreeDoorScroll D_8010D890_three_door_monty;
+extern u8 D_800D6A90_main;
+u16 func_80049F98_main(void);
+void func_8001E888_main(s16 model, f32 scroll, s32 arg2, u16 arg3, u16 arg4, char *name, s32 arg6);
+
+void func_80107384_three_door_monty(omObjData *obj) {
+    ThreeDoorScroll *scroll = &D_8010D890_three_door_monty;
+
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        D_8010D8A8_three_door_monty += 0.05f;
+    }
+    func_8001E888_main(obj->model[0], scroll->scroll, 0, D_8010D234_three_door_monty[0], D_8010D234_three_door_monty[1], "dammy-castle_ground1_2", 0);
+}
+
 
 void func_8010742C_three_door_monty(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x4C000D, 0x2A9);

@@ -372,7 +372,33 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", D_8010B90C_
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", D_8010B918_crazy_cogs);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801061CC_crazy_cogs);
+extern char D_8010B8F0_crazy_cogs[];
+extern char D_8010B8F8_crazy_cogs[];
+extern char D_8010B904_crazy_cogs[];
+extern char D_8010B90C_crazy_cogs[];
+extern char D_8010B918_crazy_cogs[];
+
+void func_801061CC_crazy_cogs(s16 ch, s16 type) {
+    switch (type) {
+        case 0:
+            osSyncPrintf(D_8010B8F0_crazy_cogs);
+            break;
+        case 1:
+            osSyncPrintf(D_8010B8F8_crazy_cogs);
+            break;
+        case 2:
+            osSyncPrintf(D_8010B904_crazy_cogs);
+            break;
+        case 3:
+            osSyncPrintf(D_8010B90C_crazy_cogs);
+            break;
+        case 4:
+            osSyncPrintf(D_8010B918_crazy_cogs);
+            break;
+    }
+    osSyncPrintf("ch=%d\n", ch);
+}
+
 
 void func_80106268_crazy_cogs(void) {
 }
@@ -1375,7 +1401,20 @@ void func_8010AF58_crazy_cogs(void) {
     D_8010C650_crazy_cogs = omAddObj(1600, 1, 1, -1, func_8010AE08_crazy_cogs);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010AF94_crazy_cogs);
+void func_8010AF94_crazy_cogs(void) {
+    u32 i;
+
+    for (i = 0; i < 2; i++) {
+        CZoomM[i] = 1648.63f;
+        CRotM[i].x = 314.034f;
+        CRotM[i].y = 0.0f;
+        CRotM[i].z = 0.0f;
+        CenterM[i].x = 0.0f;
+        CenterM[i].y = -20.0f;
+        CenterM[i].z = -50.0f;
+    }
+}
+
 
 void func_8010B040_crazy_cogs(void) {
     osViBlack(0U);
