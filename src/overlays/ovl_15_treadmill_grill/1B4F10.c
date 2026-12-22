@@ -1078,7 +1078,7 @@ void func_80109108_treadmill_grill(omObjData *obj) {
     }
 }
 
-void func_801093E0_treadmill_grill(void) {
+void func_801093E0_treadmill_grill(omObjData *obj, s32 lane) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801093E8_treadmill_grill);
@@ -1155,7 +1155,14 @@ void func_8010A754_treadmill_grill(omObjData *obj) {
                            right, 150.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010A9AC_treadmill_grill);
+void func_8010A9AC_treadmill_grill(omObjData *obj) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        func_801093E0_treadmill_grill(obj, i);
+        D_8010B1B4_treadmill_grill[i] += D_8010B1C4_treadmill_grill[i];
+    }
+}
 
 s32 func_8010AA2C_treadmill_grill(f32 x, f32 z) {
     s32 lane = -1;

@@ -650,7 +650,17 @@ void func_80107674_coconut_conk(s32 arg0) {
     func_80106F18_coconut_conk(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80107690_coconut_conk);
+void func_80107690_coconut_conk(omObjData *obj) {
+    CoconutConkState *st = (CoconutConkState *)&D_8010BCC4_coconut_conk;
+
+    st->unk4 = 0;
+    if (D_800CBB6E_main[obj->work[3]] < -29) {
+        st->unk4 = 1;
+    }
+    if (D_800CBB6E_main[obj->work[3]] >= 30) {
+        st->unk4 = 2;
+    }
+}
 
 void func_801076EC_coconut_conk(omObjData *obj) {
     CoconutConkState *st = (CoconutConkState *)&D_8010BCC4_coconut_conk;
