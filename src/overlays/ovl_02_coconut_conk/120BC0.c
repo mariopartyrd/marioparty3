@@ -16,7 +16,7 @@ void func_80111C20_option(s32);
 
 void func_8010AE04_coconut_conk(void);
 
-void func_801069BC_coconut_conk(s32);
+void func_801069BC_coconut_conk(omObjData *);
 
 void func_80106F18_coconut_conk(s32);
 
@@ -491,10 +491,103 @@ void func_80106924_coconut_conk(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801069BC_coconut_conk);
+extern s16 D_8010AF62_coconut_conk;
+extern s16 D_8010AF64_coconut_conk;
+void func_8004AE00_main(s16, s16);
+void func_800E4C88_minigame(omObjData *, s32, f32, f32, f32, f32, f32);
 
-void func_80106D40_coconut_conk(s32 arg0) {
-    func_801069BC_coconut_conk(arg0);
+void func_801069BC_coconut_conk(omObjData *obj) {
+    CoconutConkState *slot = (CoconutConkState *)&D_8010B820_coconut_conk[obj->work[0]];
+    s16 snd;
+    s16 pan;
+
+    switch (slot->unk4) {
+        case 0:
+            func_8001C6A8_main(obj->model[0], 0.0f);
+            func_8001C92C_main(obj->model[0], 0.0f);
+            func_8001C258_main(obj->model[0], 4, 4);
+            break;
+        case 1:
+            func_8001C258_main(obj->model[0], 4, 0);
+            slot->unk6++;
+            obj->trans.y = 422.0f - (slot->unk6 & 1) * 10.0f;
+            if (slot->unk6 > 0) {
+                slot->unk4 = 2;
+                slot->unk6 = 0;
+                obj->trans.y = 422.0f;
+            }
+            break;
+        case 2:
+            obj->trans.y -= slot->unk18;
+            slot->unk18 += 1.5f;
+            obj->trans.z += 4.0f;
+            if (obj->trans.y < 0.0f) {
+                obj->trans.y = 0.0f;
+                slot->unk4 = 3;
+                slot->unk18 = 0.0f;
+                func_800E4C88_minigame(obj, 1, obj->trans.x, obj->trans.y, obj->trans.z, 0.0f, 0.0f);
+            }
+            break;
+        case 3:
+            if (slot->unk6 == 0) {
+                func_8001C92C_main(obj->model[0], 2.0f);
+                snd = HuAudFXPlay(D_8010AF62_coconut_conk);
+                pan = (obj->trans.x + 390.0f) * 0.165f;
+                if (pan < 0) {
+                    pan = 0;
+                } else if (pan > 127) {
+                    pan = 127;
+                }
+                func_8004AE00_main(snd, pan);
+            }
+            slot->unk6++;
+            if ((slot->unk6 & 3) < 3) {
+                func_8001C258_main(obj->model[0], 4, 0);
+            } else {
+                func_8001C258_main(obj->model[0], 4, 4);
+            }
+            if (slot->unk6 >= 16) {
+                D_8010B1DE_coconut_conk--;
+                slot->unk4 = 0;
+                slot->unk6 = 0;
+                obj->trans.z = -200.0f;
+                func_8001C258_main(obj->model[0], 4, 4);
+                func_8001C6A8_main(obj->model[0], 0.0f);
+                func_8001C92C_main(obj->model[0], 0.0f);
+            }
+            break;
+        case 4:
+            if (slot->unk6 == 0) {
+                func_8001C92C_main(obj->model[0], 2.0f);
+                snd = HuAudFXPlay(D_8010AF64_coconut_conk);
+                pan = (obj->trans.x + 390.0f) * 0.165f;
+                if (pan < 0) {
+                    pan = 0;
+                } else if (pan > 127) {
+                    pan = 127;
+                }
+            }
+            slot->unk6++;
+            if ((slot->unk6 & 3) < 3) {
+                func_8001C258_main(obj->model[0], 4, 0);
+            } else {
+                func_8001C258_main(obj->model[0], 4, 4);
+            }
+            if (slot->unk6 >= 16) {
+                D_8010B1DE_coconut_conk--;
+                slot->unk4 = 0;
+                slot->unk6 = 0;
+                obj->trans.z = -200.0f;
+                func_8001C258_main(obj->model[0], 4, 4);
+                func_8001C6A8_main(obj->model[0], 0.0f);
+                func_8001C92C_main(obj->model[0], 0.0f);
+            }
+            break;
+    }
+}
+
+void func_80106D40_coconut_conk(omObjData *obj) {
+    func_801069BC_coconut_conk(obj);
 }
 
 void func_80106D5C_coconut_conk(omObjData *obj) {

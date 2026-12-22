@@ -730,7 +730,86 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80107D2
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801084A0_curtain_call);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_80108670_curtain_call);
+typedef struct CurtainActor {
+    /* 0x00 */ s8 unk00;
+    /* 0x01 */ char unk01[7];
+} CurtainActor;
+
+extern u8 D_800D6A90_main;
+extern s8 D_8010B180_curtain_call[];
+extern f32 D_8010B19C_curtain_call[];
+extern s16 D_8010B200_curtain_call[];
+extern s8 D_8010CEC0_curtain_call;
+extern CurtainActor D_8010CEC9_curtain_call[];
+
+void func_80108670_curtain_call(omObjData *obj) {
+    s8 index = obj->work[0];
+    CurtainSlot84 *slot = &((CurtainSlot84 *)&D_8010B744_curtain_call)[index];
+
+    if (D_8010CF32_curtain_call < 2) {
+        return;
+    }
+    switch (D_8010CEC1_curtain_call) {
+        case 0:
+            slot->unk4 = 0;
+            slot->unk16 = 0;
+            if (index >= 4) {
+                obj->trans.y = 190.0f;
+            } else {
+                obj->trans.y = 125.0f;
+            }
+            slot->scale.x = slot->scale.z = 1.0f;
+            break;
+        case 1:
+            if (func_80049F98_main() + D_800D6A90_main != 0) {
+                func_8001C258_main(obj->model[0], 4, 4);
+                func_8001C258_main(obj->model[1], 4, 4);
+            } else {
+                func_8001C258_main(obj->model[0], 4, 0);
+                func_8001C258_main(obj->model[1], 4, 0);
+            }
+            break;
+        case 2:
+            func_8001C258_main(obj->model[0], 4, 4);
+            func_8001C258_main(obj->model[1], 4, 4);
+            break;
+        case 3:
+            break;
+        case 6:
+            if (D_8010CEC0_curtain_call == D_8010CEC9_curtain_call[index].unk00) {
+                if (D_8010CF32_curtain_call < 3 || (D_8010CF32_curtain_call == 3 && slot->unk4 != 0)) {
+                    obj->trans.y += D_8010B180_curtain_call[slot->unk4];
+                    slot->scale.x = slot->scale.z = D_8010B19C_curtain_call[slot->unk4];
+                    slot->unk4 = (slot->unk4 + 1) % 25;
+                    if (slot->unk16 == 0) {
+                        slot->unk16++;
+                        HuAudFXPlay(D_8010B200_curtain_call[D_8010CEFF_curtain_call]);
+                    }
+                }
+            }
+        case 4:
+        case 5:
+            if (func_80049F98_main() + D_800D6A90_main != 0) {
+                func_8001C258_main(obj->model[0], 4, 4);
+                func_8001C258_main(obj->model[1], 4, 4);
+            } else {
+                func_8001C258_main(obj->model[0], 4, 0);
+                func_8001C258_main(obj->model[1], 4, 0);
+            }
+            break;
+    }
+    if (D_8010CF32_curtain_call >= 4) {
+        if (slot->unk6 > 0) {
+            slot->unk6--;
+        } else {
+            obj->trans.y += D_8010B180_curtain_call[slot->unk4];
+            slot->scale.x = slot->scale.z = D_8010B19C_curtain_call[slot->unk4];
+            slot->unk4 = (slot->unk4 + 1) % 25;
+        }
+    }
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 125.0f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], slot->scale.x, slot->scale.y, slot->scale.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", func_801089FC_curtain_call);
 
