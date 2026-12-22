@@ -982,7 +982,227 @@ StaffActorDef *func_80109D74_staff(StaffActor *actor, StaffActorDef *def) {
 }
 
 StaffActorDef *func_80109F34_staff(StaffActor *actor, StaffActorDef *def);
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_80109F34_staff);
+StaffActorDef *func_80109F34_staff(StaffActor *actor, StaffActorDef *def) {
+    void *data;
+    s16 model;
+    s16 mot;
+    s32 id;
+    s32 child;
+    s16 part;
+    s16 link;
+    s16 hasAnim;
+    s32 i;
+
+    actor->unk3A = 0;
+    switch ((s16)actor->unk34) {
+        case 7:
+            for (i = 0; i < 4; i++) {
+                func_8001ACDC_main(actor->unk28[i]);
+            }
+            func_80033354_main(actor->unk20);
+            func_80033354_main(actor->unk30);
+            break;
+        case 4:
+        case 8:
+        case 10:
+            func_8001ACDC_main(actor->unk28[0]);
+            break;
+        case 12:
+            func_80046558_main(actor->model);
+            break;
+    }
+    if (actor->anim >= 0) {
+        func_80033354_main(actor->anim);
+    }
+    if (actor->model >= 0) {
+        func_8001ACDC_main(actor->model);
+    }
+    if (actor->mot >= 0) {
+        func_8001ACDC_main(actor->mot);
+    }
+    actor->mot = actor->model = -1;
+    HuPrcVSleep();
+    if (def->scale == 0.0f) {
+        return def;
+    }
+    actor->unk34 = def->unk12;
+    hasAnim = FALSE;
+    data = DataRead(def->file);
+    HuPrcVSleep();
+    HuPrcVSleep();
+    model = ((s32(*)(void *, u32))Hu3DModelCreate)(data, 0x2AD);
+    actor->model = model;
+    func_8001C814_main(model, -1, 2);
+    Hu3DModelScaleSet(model, def->scale, def->scale, def->scale);
+    actor->pos = def->pos;
+    HuPrcVSleep();
+    HuPrcVSleep();
+    actor->anim = -1;
+    if (def->anim != 0) {
+        i = def->anim - 1;
+        hasAnim = TRUE;
+        data = DataRead(D_80110674_staff[i].file);
+        HuPrcVSleep();
+        HuPrcVSleep();
+        actor->anim = HmfAnimCreate(HmfModelData[model].hmf, data, 0, D_80110674_staff[i].name);
+        HuMemMemoryFreePerm(data);
+        HuPrcVSleep();
+    }
+    if (def->motFile != 0) {
+        data = DataRead(def->motFile);
+        HuPrcVSleep();
+        HuPrcVSleep();
+        id = ((s32(*)(void *, u32))Hu3DModelCreate)(data, 0x1D);
+        mot = id;
+        HuPrcVSleep();
+        func_8001C5B4_main(model, id);
+        func_8001C814_main(model, -1, 2);
+        actor->mot = mot;
+    }
+    switch ((s16)actor->unk34) {
+        case 1:
+            actor->unk36 = 0;
+            actor->unkC = actor->unk10 = actor->unk14 = 0.0f;
+            actor->unk18 = 90.0f;
+            Hu3DModelRotSet(model, 0.0f, 90.0f, 0.0f);
+            break;
+        case 2:
+            actor->unk36 = 0;
+            actor->timer = def->unk14;
+            actor->unk18 = 0.0f;
+            actor->unkC = actor->unk10 = actor->unk14 = actor->unk18;
+            break;
+        case 3:
+            actor->unk18 = 0.0f;
+            actor->unk36 = 30;
+            actor->unkC = 0.0f;
+            func_8001FA68_main(model);
+            func_8001F9E4_main(model, 255);
+            break;
+        case 4:
+            actor->unk36 = def->unk14;
+            data = DataRead(0xA00C3);
+            HuPrcVSleep();
+            HuPrcVSleep();
+            part = ((s32(*)(void *, u32))Hu3DModelCreate)(data, 0x2AD);
+            actor->unk28[0] = part;
+            Hu3DModelScaleSet(part, def->scale, def->scale, def->scale);
+            func_8001C5B4_main(part, mot);
+            func_8001C814_main(part, -1, 2);
+            HuPrcVSleep();
+            func_8001C514_main(part);
+            HuPrcVSleep();
+            break;
+        case 5:
+        case 11:
+            actor->unk18 = 0.0f;
+            break;
+        case 6:
+            actor->unk18 = actor->unkC = actor->unk10 = actor->unk14 = 0.0f;
+            actor->timer = 0;
+            actor->unk36 = 0;
+            break;
+        case 7:
+            data = DataRead(0xA008C);
+            HuPrcVSleep();
+            HuPrcVSleep();
+            hasAnim = TRUE;
+            actor->unk20 = HmfAnimCreate(HmfModelData[model].hmf, data, 0, "c201n_00_DEF");
+            func_80034048_main(actor->unk20, 5);
+            HuMemMemoryFreePerm(data);
+            HuPrcVSleep();
+            for (i = 0; i < 4; i++) {
+                switch (i) {
+                    case 0:
+                        data = DataRead(def->file);
+                        HuPrcVSleep();
+                        HuPrcVSleep();
+                        link = child = ((s32(*)(void *, u32))Hu3DModelCreate)(data, 0x2AD);
+                        HuPrcVSleep();
+                        data = DataRead(0xA008D);
+                        HuPrcVSleep();
+                        HuPrcVSleep();
+                        actor->unk30 = HmfAnimCreate(HmfModelData[(s16)child].hmf, data, 0, "c201n_00_DEF");
+                        HuMemMemoryFreePerm(data);
+                        HuPrcVSleep();
+                        func_80034048_main(actor->unk30, 8);
+                        func_8001C448_main(child);
+                        func_8001C514_main(child);
+                        break;
+                    case 1:
+                        data = DataRead(def->file);
+                        HuPrcVSleep();
+                        HuPrcVSleep();
+                        link = child = ((s32(*)(void *, u32))Hu3DModelCreate)(data, 0x2AD);
+                        HuPrcVSleep();
+                        data = DataRead(0xA008D);
+                        HuPrcVSleep();
+                        HuPrcVSleep();
+                        actor->anim = HmfAnimCreate(HmfModelData[(s16)child].hmf, data, 0, "c201n_00_DEF");
+                        HuMemMemoryFreePerm(data);
+                        HuPrcVSleep();
+                        func_8001C448_main(child);
+                        func_8001C514_main(child);
+                        break;
+                    case 2:
+                        link = actor->unk28[1];
+                        link = Hu3DModelLink(link);
+                        break;
+                    case 3:
+                        link = actor->unk28[0];
+                        link = Hu3DModelLink(link);
+                        break;
+                }
+                actor->unk28[i] = link;
+                func_8001C814_main(link, -1, 2);
+                Hu3DModelScaleSet(link, def->scale, def->scale, def->scale);
+                HuPrcVSleep();
+            }
+            HuPrcVSleep();
+            HuPrcVSleep();
+            break;
+        case 8:
+            part = Hu3DModelLink(model);
+            actor->unk28[0] = part;
+            actor->unk36 = def->unk14;
+            func_8001C814_main(part, -1, 2);
+            func_8001C6A8_main(part, D_800CCF58_main[HmfModelData[part].unk02].unk02 * 0.5f);
+            Hu3DModelScaleSet(part, def->scale, def->scale, def->scale);
+            Hu3DModelRotSet(model, -15.0f, 80.0f, 0.0f);
+            Hu3DModelRotSet(part, -15.0f, -80.0f, 0.0f);
+            break;
+        case 10:
+            part = Hu3DModelLink(model);
+            actor->unk28[0] = part;
+            actor->unk36 = def->unk14;
+            func_8001C814_main(part, -1, 2);
+            func_8001C6A8_main(part, D_800CCF58_main[HmfModelData[part].unk02].unk02 * 0.5f);
+            Hu3DModelScaleSet(part, def->scale, def->scale, def->scale);
+            Hu3DModelRotSet(model, 0.0f, -30.0f, 0.0f);
+            Hu3DModelRotSet(part, 0.0f, 30.0f, 0.0f);
+            break;
+        case 12:
+            func_800461B4_main(model);
+            break;
+        case 9:
+            Hu3DModelRotSet(model, -30.0f, def->unk14, 0.0f);
+            break;
+        case 0:
+        default:
+            if (def->unk14 != 0) {
+                Hu3DModelRotSet(model, 0.0f, def->unk14, 0.0f);
+            }
+            break;
+    }
+    if (hasAnim) {
+        func_8001C448_main(model);
+    }
+    func_8001C514_main(model);
+    actor->unk3A = 1;
+    def++;
+    HuPrcVSleep();
+    return def;
+}
 
 void func_8010A848_staff(void) {
     StaffActor *base;
