@@ -495,7 +495,6 @@ void func_80106920_merry_go_chomp(omObjData *obj) {
     obj->func = func_80106668_merry_go_chomp;
 }
 
-
 void func_80106AB8_merry_go_chomp(void) {
     D_8010D1E4_merry_go_chomp = omAddObj(600, 5, 1, -1, func_80106920_merry_go_chomp);
 }
@@ -966,7 +965,110 @@ void func_80107E34_merry_go_chomp(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_801084C8_merry_go_chomp);
+void func_801084C8_merry_go_chomp(void) {
+    MerryGoChompPathPoint *point;
+    MerryGoChompPathPoint *other;
+    MerryGoChompEntry84 *entry;
+    MerryGoChompEntry84 *otherEntry;
+    omObjData *obj;
+    omObjData *otherObj;
+    f32 angle;
+    f32 dx;
+    f32 dz;
+    f32 dist;
+    s16 push;
+    s8 again;
+    s8 i;
+    s8 j;
+
+    push = 0;
+    for (i = 0; i < 4; i++) {
+        point = &D_8010C420_merry_go_chomp[i];
+        entry = &D_8010C794_merry_go_chomp[i];
+        obj = entry->obj;
+        if (point->state >= 2 && entry->unk4 == 0) {
+            dist = sqrtf(point->posX * point->posX + point->posZ * point->posZ);
+            if (dist < 350.0f) {
+                angle = func_801059BC_merry_go_chomp(atan2df(point->posX, point->posZ), 0.0f);
+                point->posX = sindf(angle) * 350.0f;
+                point->posZ = cosdf(angle) * 350.0f;
+            }
+        }
+    }
+    do {
+        again = 0;
+        for (i = 0; i < 4; i++) {
+            point = &D_8010C420_merry_go_chomp[i];
+            entry = &D_8010C794_merry_go_chomp[i];
+            obj = entry->obj;
+            if (entry->unk4 != 0 || obj->trans.y > 5.0f) {
+                continue;
+            }
+            for (j = 0; j < 4; j++) {
+                if (i == j) {
+                    continue;
+                }
+                other = &D_8010C420_merry_go_chomp[j];
+                otherEntry = &D_8010C794_merry_go_chomp[j];
+                otherObj = otherEntry->obj;
+                if (otherEntry->unk4 != 0) {
+                    continue;
+                }
+                dx = point->posX - other->posX;
+                dz = point->posZ - other->posZ;
+                if (sqrtf(dx * dx + dz * dz) < 120.0f) {
+                    dx = point->posX - 490.0f;
+                    dz = point->posZ + 20.0f;
+                    dist = sqrtf(dx * dx + dz * dz);
+                    dx = other->posX - 490.0f;
+                    dz = other->posZ + 20.0f;
+                    if (dist < sqrtf(dx * dx + dz * dz)) {
+                        push = 2;
+                    }
+                    if (obj->trans.y > 5.0f && obj->trans.y < 160.0f) {
+                        push = 2;
+                    }
+                    if (otherObj->trans.y > 5.0f && otherObj->trans.y < 160.0f) {
+                        push = 1;
+                    }
+                    if (obj->trans.y > 160.0f) {
+                        push = 0;
+                    }
+                    if (otherObj->trans.y > 160.0f) {
+                        push = 0;
+                    }
+                    switch (push) {
+                        case 0:
+                            break;
+                        case 1:
+                            angle = func_801059BC_merry_go_chomp(atan2df(point->posX - other->posX, point->posZ - other->posZ), 0.0f);
+                            point->posX = sindf(angle) * 121.0f + other->posX;
+                            point->posZ = cosdf(angle) * 121.0f + other->posZ;
+                            again = 1;
+                            point->pushed = 1;
+                            break;
+                        case 2:
+                            angle = func_801059BC_merry_go_chomp(atan2df(other->posX - point->posX, other->posZ - point->posZ), 0.0f);
+                            other->posX = sindf(angle) * 121.0f + point->posX;
+                            other->posZ = cosdf(angle) * 121.0f + point->posZ;
+                            again = 1;
+                            break;
+                    }
+                }
+            }
+        }
+    } while (again != 0);
+    for (i = 0; i < 4; i++) {
+        point = &D_8010C420_merry_go_chomp[i];
+        entry = &D_8010C794_merry_go_chomp[i];
+        obj = entry->obj;
+        if (entry->unk4 == 0 && point->state < 5) {
+            obj->trans.x = point->posX;
+            obj->trans.z = point->posZ;
+            obj->rot.y = point->angle;
+        }
+    }
+}
 
 extern f32 D_8010C174_merry_go_chomp[];
 
