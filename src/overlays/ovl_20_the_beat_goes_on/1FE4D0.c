@@ -66,7 +66,9 @@ typedef struct BeatSprInfo {
     /* 0x02 */ u16 bank;
     /* 0x04 */ s16 frame;
     /* 0x06 */ s16 cel;
-} BeatSprInfo;
+    /* 0x08 */ char unk08[0x1C];
+} BeatSprInfo; // sizeof 0x24
+extern BeatSprInfo *D_800CBB60_main;
 
 typedef struct BeatSprOffset {
     /* 0x00 */ s16 x;
@@ -76,9 +78,12 @@ extern BeatSprOffset D_8010C2F0_the_beat_goes_on[];
 
 typedef struct BeatIconWork {
     /* 0x00 */ Vec pos;
-    /* 0x0C */ char unk0C[0xC];
+    /* 0x0C */ u32 timer;
+    /* 0x10 */ u8 delay;
+    /* 0x14 */ f32 angle;
     /* 0x18 */ BeatSprInfo *info;
-} BeatIconWork;
+    /* 0x1C */ s8 id;
+} BeatIconWork; // sizeof 0x20
 
 void func_800335BC_main(void *, void *);
 typedef struct BeatTexSize {
@@ -139,6 +144,22 @@ typedef struct BeatGoesOnCount {
 void func_80108324_the_beat_goes_on(omObjData *obj);
 void func_8010B058_the_beat_goes_on(omObjData *obj);
 void func_8010B17C_the_beat_goes_on(omObjData *);
+
+extern s16 D_8010C460_the_beat_goes_on;
+extern s16 D_8010C462_the_beat_goes_on;
+extern s16 D_8010C464_the_beat_goes_on;
+extern s16 D_8010C466_the_beat_goes_on;
+extern s16 D_8010C468_the_beat_goes_on;
+s16 SprModelRead(s32, s32, s32);
+s16 func_80014618_main(s16, s32);
+void func_80014714_main(s16, s32);
+void func_80106E40_the_beat_goes_on(omObjData *);
+
+extern s8 D_8010C280_the_beat_goes_on;
+extern u8 D_800D6A90_main;
+void func_80106BE0_the_beat_goes_on(omObjData *obj);
+Vec *func_8010C1A4_the_beat_goes_on(Vec *out, Vec *a, Vec *b);
+#define BG_ANIM_DONE(mdl) (HmfModelData[mdl].unk40 >= D_800CCF58_main[HmfModelData[mdl].unk02].unk02 - 2.0f)
 
 void func_801059A0_the_beat_goes_on(void) {
     omObjData *obj;
@@ -428,7 +449,66 @@ void func_80106358_the_beat_goes_on(omObjData *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80106708_the_beat_goes_on);
+void func_80106708_the_beat_goes_on(omObjData *obj) {
+    BeatIconWork *work;
+    s16 model;
+
+    obj->data = HuMemAllocTag(sizeof(BeatIconWork), 0x7918);
+    memset(obj->data, 0, sizeof(BeatIconWork));
+    work = obj->data;
+    work->id = D_8010C466_the_beat_goes_on;
+    if (work->id == 4) {
+        work->delay = 0;
+    } else if (work->id == 0) {
+        work->delay = 20;
+    } else {
+        work->delay = (rand8() & 0xFF) % 20;
+    }
+    work->angle = 0.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 3.0f;
+    if (D_8010C466_the_beat_goes_on == 0) {
+        model = D_8010C462_the_beat_goes_on = SprModelRead(0x410001, 0, 0x10);
+    } else {
+        model = func_80014618_main(D_8010C462_the_beat_goes_on, 0x10);
+    }
+    func_80014714_main(model, D_8010C466_the_beat_goes_on & 7);
+    work->info = &D_800CBB60_main[model];
+    obj->model[1] = work->info->model;
+    obj->trans.x = sindf(D_8010C466_the_beat_goes_on * 45.0f - 90.0f) * 160.0f;
+    obj->trans.y = 40.0f;
+    obj->trans.z = cosdf(D_8010C466_the_beat_goes_on * 45.0f - 90.0f) * 160.0f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
+    if (D_8010C466_the_beat_goes_on == 0) {
+        model = D_8010C460_the_beat_goes_on = SprModelRead(0x410000, 0, 0x10);
+    } else {
+        model = func_80014618_main(D_8010C460_the_beat_goes_on, 0x10);
+    }
+    obj->model[0] = D_800CBB60_main[model].model;
+    func_8001C258_main(obj->model[0], 4, 4);
+    if (D_8010C466_the_beat_goes_on == 0) {
+        model = D_8010C464_the_beat_goes_on = SprModelRead(0x410002, 0, 0x10);
+    } else {
+        model = func_80014618_main(D_8010C464_the_beat_goes_on, 0x10);
+    }
+    obj->model[2] = D_800CBB60_main[model].model;
+    func_8001C258_main(obj->model[2], 4, 4);
+    model = obj->model[3] = func_8000B108_main(0x410003, 0xAA9);
+    if (D_8010C466_the_beat_goes_on == 0) {
+        D_8010C468_the_beat_goes_on = HmfAnimRead(HmfModelData[model].hmf, 0xA008C, "c201n_00_DEF");
+    } else {
+        func_80032694_main(HmfModelData[model].hmf, D_8010C468_the_beat_goes_on, 0, "c201n_00_DEF");
+        func_80032694_main(HmfModelData[obj->model[3]].hmf, D_8010C468_the_beat_goes_on, 0, "c201n_00_DEF");
+    }
+    func_8001C448_main(model);
+    func_8001C514_main(model);
+    Hu3DModelScaleSet(model, 0.6f, 0.6f, 0.6f);
+    Hu3DModelPosSet(model, (D_8010C466_the_beat_goes_on - 4) * 25 * obj->scale.x, 0.0f, 0.0f);
+    func_8000B460_main(obj, 0, 0x410003);
+    func_8000B460_main(obj, 1, 0x410004);
+    obj->func = func_80106E40_the_beat_goes_on;
+    D_8010C466_the_beat_goes_on++;
+}
 
 void func_80106BE0_the_beat_goes_on(omObjData *obj) {
     BeatIconWork *work = obj->data;
@@ -468,7 +548,102 @@ void func_80106BE0_the_beat_goes_on(omObjData *obj) {
     Hu3DModelRotSet(obj->model[3], CRot.x, CRot.y, CRot.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_80106E40_the_beat_goes_on);
+void func_80106E40_the_beat_goes_on(omObjData *obj) {
+    BeatIconWork *work = obj->data;
+    Vec dir;
+    Vec from;
+    Vec to;
+    s32 i;
+
+    switch ((u8)D_8010C280_the_beat_goes_on) {
+        case 0:
+            Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
+            Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+            func_8001C258_main(obj->model[1], 4, 0);
+            func_8001C258_main(obj->model[0], 4, 4);
+            func_8001C258_main(obj->model[2], 4, 4);
+            func_8001C258_main(obj->model[3], 4, 0);
+            if (BG_ANIM_DONE(obj->model[3])) {
+                func_8001C624_main(obj->model[3], HmfModelData[obj->motion[0]].unk02, 0, 1, 2);
+            }
+            work->timer = 0;
+            func_80106BE0_the_beat_goes_on(obj);
+            break;
+        case 1:
+            Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+            Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+            func_8001C258_main(obj->model[0], 4, 0);
+            func_8001C258_main(obj->model[1], 4, 4);
+            func_8001C258_main(obj->model[2], 4, 4);
+            if (BG_ANIM_DONE(obj->model[3])) {
+                func_8001C624_main(obj->model[3], HmfModelData[obj->motion[0]].unk02, 0, 1, 2);
+            }
+            func_80106BE0_the_beat_goes_on(obj);
+            work->angle = 0.0f;
+            break;
+        case 2:
+            if ((u16)func_80049F98_main() + D_800D6A90_main != 0) {
+                break;
+            }
+            if (work->timer < work->delay) {
+                work->timer++;
+            } else if (work->delay == work->timer) {
+                if (work->id == 4) {
+                    HuAudFXPlay(0x408);
+                }
+                Hu3DModelScaleSet(obj->model[2], obj->scale.x, obj->scale.y, obj->scale.z);
+                Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y, obj->trans.z);
+                func_8001C258_main(obj->model[2], 4, 0);
+                func_8001C258_main(obj->model[0], 4, 4);
+                func_8001C258_main(obj->model[1], 4, 4);
+                func_8001C624_main(obj->model[3], HmfModelData[obj->motion[1]].unk02, 0, 1, 2);
+                work->timer++;
+            } else if (work->timer < work->delay + 28) {
+                if (work->pos.y > -90.0f) {
+                    from.x = work->pos.x;
+                    from.y = work->pos.y;
+                    from.z = work->pos.z;
+                    to.x = 75 - (u8)((rand8() & 0xFF) % 150);
+                    to.y = -100.0f;
+                    to.z = 5 - (u8)((rand8() & 0xFF) % 10) + 600.0f;
+                    func_8010C1A4_the_beat_goes_on(&dir, &from, &to);
+                    work->pos.x = dir.x * 25.0f + work->pos.x;
+                    work->pos.y = dir.y * 25.0f + work->pos.y;
+                    work->pos.z = dir.z * 25.0f + work->pos.z;
+                    Hu3DModelPosSet(obj->model[3], work->pos.x, sindf(work->angle) * 300.0f + work->pos.y, work->pos.z);
+                    work->angle += 8.0f;
+                    if (work->angle >= 180.0f) {
+                        work->angle = 180.0f;
+                    }
+                } else {
+                    func_8001C258_main(obj->model[3], 4, 4);
+                    Hu3DModelPosSet(obj->model[3], work->pos.x, work->pos.y, work->pos.z);
+                }
+                work->timer++;
+            } else if (work->timer == 28) {
+                work->timer = 29;
+                if (work->id == 4) {
+                    for (i = 0; i < 4; i++) {
+                        if (D_800EC598_minigame[i]->work[0] == 5) {
+                            break;
+                        }
+                    }
+                    D_800EC598_minigame[i]->work[0] = 6;
+                }
+            } else if (work->timer > work->delay + 28) {
+                work->pos.y -= 2.0f;
+                Hu3DModelPosSet(obj->model[3], work->pos.x, work->pos.y, work->pos.z);
+                if (work->pos.y < -90.0f && work->id == 0) {
+                    D_8010C280_the_beat_goes_on = 0;
+                    work->timer = 0;
+                    func_80106BE0_the_beat_goes_on(obj);
+                } else {
+                    work->timer++;
+                }
+            }
+            break;
+    }
+}
 
 void func_80107504_the_beat_goes_on(omObjData *obj) {
     BeatGoesOnCount *cnt;
@@ -509,7 +684,6 @@ void func_8010C14C_the_beat_goes_on(void);
 extern u8 D_8010C310_the_beat_goes_on;
 s32 func_800E6E8C_minigame(void);
 void func_8004A950_main(void);
-#define BG_ANIM_DONE(mdl) (HmfModelData[mdl].unk40 >= D_800CCF58_main[HmfModelData[mdl].unk02].unk02 - 2.0f)
 
 void func_8010775C_the_beat_goes_on(omObjData *arg0) {
     BeatGoesOnCount *cnt = arg0->data;
@@ -1399,7 +1573,59 @@ void func_8010A88C_the_beat_goes_on(u16 button) {
     work->held[D_8010C4E9_the_beat_goes_on] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", func_8010A94C_the_beat_goes_on);
+void func_8010A94C_the_beat_goes_on(omObjData *obj, s8 *button) {
+    BeatGoesOnObjData *data = obj->data;
+
+    if (HmfModelData[obj->model[0]].unk40 >= D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 / 2.0f && obj->work[2] == 0) {
+        if (obj->work[0] == 3) {
+            omVibrate(data->unk59, 5, 0, 5);
+        } else if (obj->work[0] == 4) {
+            omVibrate(data->unk59, 10, 0, 10);
+        }
+        switch (*button) {
+            case 1:
+                if (obj->work[1] == 5) {
+                    func_8001C624_main(obj->model[3], HmfModelData[obj->motion[8]].unk02, 0, 1, 2);
+                    func_8001C92C_main(obj->model[3], 1.0f);
+                    obj->work[2] = 1;
+                    HuAudFXPlay(0x405);
+                }
+                break;
+            case 2:
+                if (obj->work[1] == 3) {
+                    func_8001C624_main(obj->model[4], HmfModelData[obj->motion[8]].unk02, 0, 1, 2);
+                    func_8001C92C_main(obj->model[4], 1.0f);
+                    obj->work[2] = 1;
+                    HuAudFXPlay(0x406);
+                }
+                break;
+            case 3:
+                if (obj->work[1] == 4) {
+                    func_8001C624_main(obj->model[5], HmfModelData[obj->motion[8]].unk02, 0, 1, 2);
+                    func_8001C92C_main(obj->model[5], 1.0f);
+                    obj->work[2] = 1;
+                    HuAudFXPlay(0x407);
+                }
+                break;
+        }
+    }
+    if (BG_ANIM_DONE(obj->model[3])) {
+        func_8001C814_main(obj->model[3], 2, 1);
+        func_8001C6A8_main(obj->model[3], 0.0f);
+        *button = 0;
+        obj->work[2] = 0;
+    } else if (BG_ANIM_DONE(obj->model[4])) {
+        func_8001C814_main(obj->model[4], 2, 1);
+        func_8001C6A8_main(obj->model[4], 0.0f);
+        *button = 0;
+        obj->work[2] = 0;
+    } else if (BG_ANIM_DONE(obj->model[5])) {
+        func_8001C814_main(obj->model[5], 2, 1);
+        func_8001C6A8_main(obj->model[5], 0.0f);
+        *button = 0;
+        obj->work[2] = 0;
+    }
+}
 
 extern s8 D_8010C474_the_beat_goes_on;
 
