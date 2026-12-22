@@ -217,6 +217,16 @@ extern s32 D_8010D010_mpiq;
 extern s32 D_8010C6BC_mpiq[];
 extern s16 D_8010C9BE_mpiq;
 
+extern s16 D_8010CA38_mpiq[];
+extern s32 D_8010CA50_mpiq[];
+extern s32 D_8010CB00_mpiq[][4];
+extern s32 D_8010CBCC_mpiq;
+extern s32 D_8010CBD0_mpiq[];
+s32 func_801096C0_mpiq(s32 arg0, s32 arg1);
+void func_8010A010_mpiq(s32 index);
+void func_8010A184_mpiq(s32 index);
+s16 func_8010AB44_mpiq(s32 index, s32 choice);
+
 void func_801059A0_mpiq(void) {
     omObjData *obj;
 
@@ -1274,7 +1284,78 @@ void func_80109018_mpiq(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80109414_mpiq);
+void func_80109414_mpiq(void) {
+    s32 used[64];
+    s32 taken[3];
+    s32 question;
+    s32 choice;
+    s32 mess = 0;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 64; i++) {
+        used[i] = 0;
+    }
+    for (i = 0; i < 10; i++) {
+        D_8010CBA0_mpiq[i] = 0;
+        while (TRUE) {
+            question = rand8() % 64;
+            if (D_8010C9F8_mpiq != 0) {
+                question = D_8010D020_mpiq;
+                if (++D_8010D020_mpiq >= 65) {
+                    D_8010D020_mpiq = 0;
+                }
+            }
+            if (question >= 0x24) {
+                if (question < 0x31) {
+                    mess = (question - 0x24) * 2 + 0x5300;
+                } else {
+                    mess = (question - 0x31) * 2 + 0x5400;
+                }
+                D_8010CA50_mpiq[i] = mess;
+                func_8010A010_mpiq(i);
+            }
+            if (used[question] != 0 || func_801096C0_mpiq(i, question) == 0) {
+                continue;
+            }
+            if (question < 0x24) {
+                mess = question * 4 + 0x5500;
+                D_8010CA50_mpiq[i] = mess;
+                D_8010CBD0_mpiq[i] = 0x5307;
+            }
+            if (D_8010C9F8_mpiq == 0) {
+                used[question]++;
+            }
+            for (j = 0; j < 3; j++) {
+                taken[j] = 0;
+                D_8010CB00_mpiq[i][j] = -1;
+            }
+            if (question >= 0x24) {
+                func_8010A184_mpiq(i);
+            }
+            D_8010CBCC_mpiq = 0;
+            for (j = 0; j < 3; j++) {
+                while (TRUE) {
+                    choice = (u8)((rand8() & 0xFF) % 3);
+                    if (taken[choice] != 0) {
+                        continue;
+                    }
+                    if (question < 0x24) {
+                        D_8010CB00_mpiq[i][j] = mess + 1 + choice;
+                    } else {
+                        D_8010CB00_mpiq[i][j] = func_8010AB44_mpiq(i, choice);
+                    }
+                    if (choice == 0) {
+                        D_8010CA38_mpiq[i] = j;
+                    }
+                    taken[choice]++;
+                    break;
+                }
+            }
+            break;
+        }
+    }
+}
 
 extern s16 D_8010CBB8_mpiq[];
 extern s32 D_8010CBF8_mpiq;
