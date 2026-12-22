@@ -1,6 +1,11 @@
 #include "common.h"
 typedef struct MinigameE04C8Work {
-    /* 0x00 */ char pad00[0x48];
+    /* 0x00 */ char pad00[0x23];
+    /* 0x23 */ u8 unk23;
+    /* 0x24 */ char pad24[0x18];
+    /* 0x3C */ f32 rot;
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ char pad44[4];
     /* 0x48 */ f32 unk48;
     /* 0x4C */ char pad4C[0x14];
     /* 0x60 */ f32 unk60;
@@ -116,7 +121,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D9F3C_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DA054_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DA204_minigame);
+f32 func_800DA204_minigame(f32 x, f32 y, f32 z, MinigameVtx16 *a, MinigameVtx16 *b, Vec *normal) {
+    f32 ax = a->x - x;
+    f32 ay = a->y - y;
+    f32 az = a->z - z;
+    f32 bx = b->x - x;
+    f32 by = b->y - y;
+    f32 bz = b->z - z;
+
+    return (ay * bz - az * by) * normal->x + (az * bx - ax * bz) * normal->y + (ax * by - ay * bx) * normal->z;
+}
+
 
 s32 func_800DA2E0_minigame(Vec *pos, s16 *indices, MinigameVtx16 *verts, Vec *normal) {
     f32 x = pos->x;
@@ -195,7 +210,21 @@ s32 func_800DA540_minigame(Vec *pos, s16 *indices, MinigameVtx16 *verts) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DA768_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DB628_minigame);
+double fabs(double);
+
+void func_800DB628_minigame(omObjData *obj) {
+    MinigameE04C8Work *work = obj->data;
+    f32 max = work->unk48;
+    f32 rot;
+
+    if (HuSqrtf(D_800EBE2C_minigame * D_800EBE2C_minigame + D_800EC5D8_minigame * D_800EC5D8_minigame) > max
+        || fabs(D_800EBE2C_minigame) > max || fabs(D_800EC5D8_minigame) > max) {
+        rot = work->rot;
+        D_800EBE2C_minigame = -sindf(rot) * work->unk40;
+        D_800EC5D8_minigame = -cosdf(rot) * work->unk40;
+    }
+}
+
 
 void func_800DB704_minigame(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_800DA540_minigame((Vec *)arg3, (s16 *)(arg1 - 2), (MinigameVtx16 *)arg2);
@@ -253,7 +282,25 @@ f32 func_800DFD48_minigame(f32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFD9C_minigame);
+extern f32 D_800EB770_minigame;
+s32 func_800E5690_minigame(omObjData *, u16);
+void func_80014850_main(s16);
+void func_800146DC_main(s16, s32, s32);
+void func_800E1810_minigame(void);
+
+void func_800DFD9C_minigame(omObjData *obj, f32 x, f32 y, f32 z) {
+    MinigameE04C8Work *work = obj->data;
+    u8 spr;
+
+    func_800E5690_minigame(obj, 0x10);
+    spr = work->unk23;
+    func_80014850_main(spr);
+    func_800146DC_main(spr, 4, 4);
+    Hu3DModelPosSet(obj->model[2], x, y, z);
+    work->unk40 = D_800EB770_minigame;
+    func_800E1810_minigame();
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFE44_minigame);
 
