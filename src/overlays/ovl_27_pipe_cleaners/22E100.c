@@ -32,7 +32,8 @@ void func_80108194_pipe_cleaners(omObjData *);
 
 typedef struct PipeCleanersModel24 {
     /* 0x00 */ s16 model;
-    /* 0x02 */ char unk02[0x22];
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ char unk04[0x20];
 } PipeCleanersModel24;
 extern s16 D_8010A830_pipe_cleaners[];
 extern PipeCleanersModel24 *D_800CBB60_main;
@@ -280,7 +281,29 @@ void func_80105E94_pipe_cleaners(s32 index) {
 void func_80105EF8_pipe_cleaners(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80105F00_pipe_cleaners);
+s32 func_800329B4_main(void *);
+void func_800147FC_main(s16, s32, s32, s32);
+
+void func_80105F00_pipe_cleaners(omObjData *obj) {
+    s16 *slot = &D_8010A830_pipe_cleaners[obj->work[0]];
+    void *data = DataRead(11);
+    s32 tex = func_800329B4_main(data);
+    s32 id;
+
+    HuMemMemoryFreePerm(data);
+    id = HmfSprModelCreate((void *)-1, 0x2A4, 16);
+    func_800147FC_main(id, 255, 255, 255);
+    func_800146DC_main(id, 1, 1);
+    D_800CBB60_main[(s16)id].unk02 = tex;
+    func_8001C258_main(D_800CBB60_main[(s16)id].model, 4, 4);
+    Hu3DModelPosSet(D_800CBB60_main[(s16)id].model, -60.0f, 180.0f, 0.0f);
+    Hu3DModelScaleSet(D_800CBB60_main[(s16)id].model, 3.0f, 3.0f, 3.0f);
+    func_8001C814_main(D_800CBB60_main[(s16)id].model, 2, 2);
+    func_8001C8A8_main(D_800CBB60_main[(s16)id].model, 1 << obj->work[0]);
+    *slot = id;
+    obj->func = func_80105EF8_pipe_cleaners;
+}
+
 
 void func_80106078_pipe_cleaners(void) {
     s32 i;
