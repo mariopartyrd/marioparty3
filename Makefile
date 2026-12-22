@@ -596,15 +596,17 @@ $(NOP_OBJECTS): $(BUILD_DIR)/%.c.o: $(BUILD_DIR)/%.c.s
 	$(V)export COMPILER_PATH=tools/gcc_2.7.2/$(DETECTED_OS) && $(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 	@$(STRIP) $@ -N dummy-symbol-name
 
-# libm uses IDO 5.3.
-IDO_OBJECTS := $(sort $(filter $(BUILD_DIR)/src/libm/%.c.o,$(OBJECTS)))
+# libm and the libleo boot code use IDO 5.3.
+IDO_OBJECTS := $(sort $(filter $(BUILD_DIR)/src/libm/%.c.o $(BUILD_DIR)/src/72750.c.o,$(OBJECTS)))
+IDO_MIPS := -mips1
+$(BUILD_DIR)/src/72750.c.o: IDO_MIPS := -mips2
 
 # Compile selected .c files with IDO 5.3.
 $(IDO_OBJECTS): $(BUILD_DIR)/%.c.o: %.c
 	@$(PRINT)$(GREEN)Compiling C file: $(ENDGREEN)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
 	@mkdir -p $(dir $@)
 	@$(CC_HOST) $(CFLAGS_CHECK) $(CPPFLAGS) -MMD -MP -MT $@ -MF $@.d $<
-	$(V)$(IDO_CC) -O2 -G0 -mips1 -non_shared -Wab,-r4300_mul $(CPPFLAGS) -c -o $@ $<
+	$(V)$(IDO_CC) -O2 -G0 $(IDO_MIPS) -non_shared -Wab,-r4300_mul $(CPPFLAGS) -c -o $@ $<
 
 # Compile .c files with kmc gcc (use strip to fix objects so that they can be linked with modern gnu ld)
 $(BUILD_DIR)/src/%.c.o: src/%.c
@@ -635,6 +637,7 @@ $(BUILD_DIR)/$(TARGET).elf: $(OBJECTS)
 $(ROM): $(BUILD_DIR)/$(TARGET).elf
 	$(ECHO)$(PRINT)$(GREEN)Creating z64: $(ENDGREEN)$(BLUE)$@$(ENDBLUE)$(ENDLINE)
 	$(V)$(OBJCOPY) $< $@ -O binary
+	$(V)$(PYTHON) tools/leo_encrypt.py $< $@
 	$(V)$(N64CKSUM) $@
 ifeq ($(COMPARE),1)
 	@$(DIFF) $(BASEROM) $(ROM) && printf "OK\n" || (echo 'The build succeeded, but did not match the base ROM. This is expected if you are making changes to the game. To skip this check, use "make COMPARE=0".' && false)

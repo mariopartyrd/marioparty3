@@ -178,7 +178,8 @@ segments:
       - [0x70C30, c]
       - [0x723E0, c]
       - [0x72740, c]
-      - [0x72750, c] #libleo stuff. TODO: figure out what is func_80071C8C_main
+      - [0x72750, c] #libleo boot code, IDO 5.3. func_80071C8C_main is encrypted by tools/leo_encrypt.py
+      - [0x72BD0, asm] #end of the libleo boot code, encrypted with the same key
       - [0x72C20, c, 2.0L/io/conteepwrite]
       - [0x73020, c, 2.0L/io/conteepprobe]
       - [0x730A0, c, 2.0L/io/conteeplongwrite]
