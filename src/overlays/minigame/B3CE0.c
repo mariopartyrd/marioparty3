@@ -355,7 +355,25 @@ void func_800E1594_minigame(omObjData *obj, s32 dataNum, s32 arg2, s32 arg3) {
     func_8001C2FC_main(obj->model[0], 0x70000000, 0x70000000);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1610_minigame);
+
+s16 HmfAnimRead(HmfData *, s32, char *);
+void func_80032FC0_main(s16, s32, s32);
+
+void func_800E1610_minigame(omObjData *obj, u8 index, s32 dataNum, s32 animFile, char *animName, s32 attr) {
+    func_800E1BA8_minigame_ObjData *work = obj->data;
+    HmfModel *model;
+    u8 anim;
+
+    obj->model[index] = func_8000B0D4_main(dataNum, attr);
+    model = &HmfModelData[obj->model[index]];
+    anim = HmfAnimRead(model->hmf, animFile, animName);
+    work->unk21[index] = anim;
+    func_8001C448_main(obj->model[index]);
+    func_80032FC0_main(anim, 1, 1);
+    func_80032FC0_main(anim, 2, 2);
+    Hu3DModelScaleSet(obj->model[index], 2.0f, 2.0f, 2.0f);
+}
+
 
 void func_800146DC_main(s16, s32, s32);
 

@@ -661,7 +661,22 @@ f32 func_800D9F10_minigame(omObjData *obj, f32 value) {
     return result;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800D9F3C_minigame);
+s32 func_800D9F3C_minigame(Vec *pos, s16 *indices, MinigameVtx16 *verts) {
+    Vec normal;
+    f32 x, y, z;
+    MinigameVtx16 *v;
+
+    func_8002038C_main(&verts[indices[1]], &verts[indices[2]], &verts[indices[3]], &normal);
+    v = &verts[indices[1]];
+    x = v->x;
+    y = v->y;
+    z = v->z;
+    x -= pos->x;
+    y -= pos->y;
+    z -= pos->z;
+    return (x * normal.x + y * normal.y + z * normal.z < 0.0f) ? -1 : 1;
+}
+
 
 s32 func_800DA054_minigame(ball, indices, verts)
 MinigameSphere *ball;
@@ -1253,7 +1268,7 @@ typedef struct MinigameBoxWork {
     /* 0x14 */ f32 top;
     /* 0x18 */ char unk18[0x80];
     /* 0x98 */ f32 height;
-    /* 0x9C */ char unk9C[4];
+    /* 0x9C */ f32 radius;
     /* 0xA0 */ f32 x0;
     /* 0xA4 */ f32 z0;
     /* 0xA8 */ f32 x1;
@@ -1328,7 +1343,25 @@ void func_800DC354_minigame(omObjData *obj, f32 *pos, f32 *world) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DC7D8_minigame);
+void func_800DC7D8_minigame(omObjData *obj, f32 *pos) {
+    MinigameBoxWork *work = obj->data;
+    f32 x = pos[0];
+    f32 z = pos[2];
+    f32 depth = work->radius - (HuSqrtf(x * x + z * z) + pos[3]);
+    Vec dir;
+
+    if (depth <= 0.0f) {
+        func_800DFCDC_minigame(x, z, depth);
+        dir.x = x;
+        dir.y = 0.0f;
+        dir.z = z;
+        func_800202FC_main(&dir);
+        func_800E048C_minigame(pos[0] * dir.x, pos[1], pos[2] * dir.z);
+        func_800E0430_minigame(-pos[0], 0.0f, -pos[2]);
+        D_800EB736_minigame++;
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DC8E4_minigame);
 
