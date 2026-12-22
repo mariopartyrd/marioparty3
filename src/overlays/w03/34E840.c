@@ -466,6 +466,8 @@ extern u8 D_8011C9FC_w03[];
 extern u8 D_8011CA44_w03[];
 extern u8 D_8011CA68_w03[];
 
+void MBPlayerSpeedSet(s32, f32);
+
 s16 func_801059D0_w03(void) {
     return D_8011C150_w03[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -7593,7 +7595,46 @@ void func_8011A338_w03(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011A550_w03);
+void func_8011A550_w03(void) {
+    s32 com = 0;
+    s32 playerNo = (s32)HuPrcCurrentGet()->user_data;
+    GW_SYSTEM *system = &GwSystem;
+    GW_PLAYER *player;
+    SpaceData *space;
+    Vec dir;
+    f32 speed;
+
+    if (playerNo >= 4) {
+        com = 1;
+        playerNo -= 4;
+    }
+    player = MBPlayerGet(playerNo);
+    if (com == 0) {
+        space = MBMasuGet(0x80);
+    } else {
+        space = MBMasuGet(0x7F);
+    }
+    MBPlayerMotionSet(-1, 2, 0);
+    func_800EE688_shared_board(player->player_obj, 15.0f, -2.5f);
+    func_800EE6C0_shared_board(player->player_obj);
+    HuVecSubtract(&dir, &player->player_obj->coords, &space->coords);
+    MBVecNormalize(&dir);
+    HuVecCopy3F(&player->player_obj->rot, &dir);
+    func_8004ACE0_main(0x286, playerNo);
+    if (playerNo == system->current_player_index) {
+        MBPlayerMotionSet(-1, 1, 2);
+        MBPlayerSpeedSet(system->current_player_index, 1.5f);
+    } else {
+        MBMotionSet(player->player_obj, 1, 2);
+        func_8001C92C_main(player->player_obj->omObj1->model[0], 1.5f);
+    }
+    for (speed = 1.0f; speed > 0.0f; speed -= 0.1f) {
+        player->player_obj->coords.x += speed * dir.x;
+        player->player_obj->coords.z += speed * dir.z;
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011A704_w03);
 
