@@ -1033,7 +1033,23 @@ void func_8010ACE0_aces_high(omObjData *obj) {
     CRotM[work->cam].x = 90.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010AD4C_aces_high);
+
+void func_8010AE30_aces_high(omObjData *obj);
+
+void func_8010AD4C_aces_high(omObjData *obj) {
+    AhCamFollow *work = obj->data;
+    omObjData *target = work->target;
+
+    target->scale.x = -180.0f;
+    target->trans.x = (-10.0f - CRotM[work->cam].x) / 60.0f;
+    target->trans.y = CRotM[work->cam].x;
+    target->scale.y = -4.5f;
+    target->scale.z = (750.0f - CZoomM[work->cam]) / 60.0f;
+    target->trans.z = CZoomM[work->cam];
+    target->work[2] = 0;
+    target->func = func_8010AE30_aces_high;
+}
+
 
 void func_8010AE30_aces_high(omObjData *obj) {
     omObjData *plane = (omObjData *)obj->work[1];

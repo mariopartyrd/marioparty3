@@ -215,7 +215,22 @@ void func_800E1F94_name_81(void) {
     HuPrcSleep(-1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9690", func_800E1FB8_name_81);
+void func_800E1FB8_name_81(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s16 spr = func_8000CED8_main(0x110012, 0x2A9);
+    s32 i;
+
+    func_8001C8A8_main(spr, 1);
+    func_8000CD00_main(spr, 1.0f, 30.0f, 1.0f);
+    func_8000D018_main(spr, 10.0f);
+    for (i = 0; i < 30; i++) {
+        func_8000CFA4_main(spr, player->player_obj->coords.x, player->player_obj->coords.y + 30.0f, player->player_obj->coords.z);
+        HuPrcVSleep();
+    }
+    func_8000D044_main(spr);
+    omDelPrcObj(NULL);
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9690", func_800E209C_name_81);
 void func_800E209C_name_81(void);

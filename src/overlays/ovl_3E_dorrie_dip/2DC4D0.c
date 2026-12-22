@@ -895,7 +895,32 @@ void func_80108700_dorrie_dip(void) {
     omAddPrcObj(func_8010872C_dorrie_dip, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_8010872C_dorrie_dip);
+void func_80037114_main(s16, f32, f32);
+
+void func_8010872C_dorrie_dip(void) {
+    s32 sec = 10;
+    s32 frames = 30;
+
+    func_80037114_main(GMesCreate(26, 10, 160, 28), 160.0f, 28.0f);
+    do {
+        if (--frames == 0) {
+            frames = 30;
+            sec--;
+        }
+        func_8003F578_main(sec);
+        HuPrcVSleep();
+        if ((func_800E6E8C_minigame() & 0xFF) == 3) {
+            break;
+        }
+    } while (sec > 0);
+    if (D_8010A1F8_dorrie_dip == 0) {
+        D_8010A1F8_dorrie_dip = 2;
+        func_800E6F0C_minigame(3);
+    }
+    func_8003F5C0_main();
+    omDelPrcObj(NULL);
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80108800_dorrie_dip);
 
