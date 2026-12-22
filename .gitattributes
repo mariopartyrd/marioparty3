@@ -1,0 +1,9 @@
+# Leave the build tooling out of GitHub's language bar, so it shows the game code.
+# These lines only affect GitHub's statistics, not the build.
+tools/** linguist-vendored
+.agents/** linguist-vendored
+.claude/** linguist-vendored
+/*.py linguist-vendored
+/*.sh linguist-vendored
+/Makefile linguist-vendored
+/include/*.inc linguist-vendored
