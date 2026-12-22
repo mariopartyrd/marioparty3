@@ -975,7 +975,185 @@ s32 func_80107F80_snowball_summit(SnowballSummitSlot9C *slot) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_8010811C_snowball_summit);
+#define SN_RAND16() (((rand8() & 0xFF) << 8) | (rand8() & 0xFF))
+#define SN_PAD(obj) (GwPlayer[(obj)->work[0]].pad)
+
+void func_8010811C_snowball_summit(omObjData *obj) {
+    SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+    omObjData *target;
+    SnowballSummitSlot40 *ball;
+    SnowballSummitSlot9C *other;
+    Vec dir;
+    f32 angle;
+    f32 turn;
+    f32 range;
+    s32 i;
+
+    func_80105B9C_snowball_summit(obj->work[0]);
+    if (slot->ball != -1 && slot->unk8C == 1) {
+        slot->unk8C = 0;
+        slot->unk94 = sindf(SN_WRAP360(SN_RAND16() % 360)) * 70.0f;
+        slot->unk96 = -(s32)(cosdf(SN_WRAP360(SN_RAND16() % 360)) * 70.0f);
+        D_800CBB6E_main[SN_PAD(obj)] = slot->unk94;
+        D_800D20A1_main[SN_PAD(obj)] = slot->unk96;
+        func_80107DD4_snowball_summit(slot);
+        return;
+    }
+    if (slot->unk8C != 0) {
+        if ((rand8() & 0xFF) < slot->unk7C && (rand8() & 0xFF) < slot->unk7C) {
+            D_800D5558_main[SN_PAD(obj)] |= 0x4000;
+        }
+    }
+    if (slot->unk8C == 0) {
+        range = 590.0f;
+        if (range * range < obj->trans.x * obj->trans.x + obj->trans.z * obj->trans.z) {
+            func_80107DD4_snowball_summit(slot);
+            angle = func_8010610C_snowball_summit(obj->trans.x, obj->trans.z);
+            turn = 180.0 - func_80107F80_snowball_summit(slot) * 0.5;
+            slot->unk94 = sindf(SN_WRAP360(angle + turn + func_80107F80_snowball_summit(slot))) * 70.0f;
+            slot->unk96 = -(s32)(cosdf(SN_WRAP360(angle + turn + func_80107F80_snowball_summit(slot))) * 70.0f);
+            D_800CBB6E_main[SN_PAD(obj)] = slot->unk94;
+            D_800D20A1_main[SN_PAD(obj)] = slot->unk96;
+            return;
+        }
+    }
+    if (slot->ball == -1) {
+        if (slot->unk90 < 30) {
+            for (i = 0; i < 16; i++) {
+                ball = &D_8010FC30_snowball_summit[i];
+                if (ball->unk_00 > 0) {
+                    target = ball->obj;
+                    func_80107908_snowball_summit(obj->trans.x, obj->trans.z, target->trans.x, target->trans.z, &dir);
+                    if (SN_ABS(dir.x) < slot->unk80 && (rand8() & 0xFF) % slot->unk88 != 0) {
+                        slot->unk94 = sindf(SN_WRAP360(dir.z + 70.0f + (u8)rand8() % 60)) * 70.0f;
+                        slot->unk96 = -(s32)(cosdf(SN_WRAP360(dir.z + 70.0f + (u8)rand8() % 60)) * 70.0f);
+                        D_800CBB6E_main[SN_PAD(obj)] = slot->unk94;
+                        D_800D20A1_main[SN_PAD(obj)] = slot->unk96;
+                        slot->unk8C = 0;
+                        func_80107DD4_snowball_summit(slot);
+                        return;
+                    }
+                }
+            }
+        }
+        if (slot->unk8C == 0 && slot->ball == -1 && slot->unk90 == 0 && (rand8() & 0xFF) % slot->unk7C != 0) {
+            slot->unk8C = 1;
+            slot->unk94 = slot->unk96 = D_800CBB6E_main[SN_PAD(obj)] = D_800D20A1_main[SN_PAD(obj)] = 0;
+            D_800D5558_main[SN_PAD(obj)] |= 0x4000;
+            return;
+        }
+    } else {
+        if (slot->unk90 < 30) {
+            for (i = 0; i < 16; i++) {
+                ball = &D_8010FC30_snowball_summit[i];
+                if (ball->unk_00 > 0 && i != slot->ball) {
+                    target = ball->obj;
+                    func_80107908_snowball_summit(obj->trans.x, obj->trans.z, target->trans.x, target->trans.z, &dir);
+                    if (SN_ABS(dir.x) < slot->unk80) {
+                        if ((rand8() & 0xFF) % slot->unk88 != 0) {
+                            if ((rand8() & 0xFF) % slot->unk88 != 0) {
+                                slot->unk94 = sindf(SN_WRAP360(dir.z + 180.0f)) * 70.0f;
+                                slot->unk96 = -(s32)(cosdf(SN_WRAP360(dir.z + 180.0f)) * 70.0f);
+                            } else {
+                                slot->unk94 = sindf(SN_WRAP360(dir.z + 70.0f + (u8)rand8() % 60)) * 70.0f;
+                                slot->unk96 = -(s32)(cosdf(SN_WRAP360(dir.z + 70.0f + (u8)rand8() % 60)) * 70.0f);
+                            }
+                            D_800CBB6E_main[SN_PAD(obj)] = slot->unk94;
+                            D_800D20A1_main[SN_PAD(obj)] = slot->unk96;
+                            func_80107DD4_snowball_summit(slot);
+                            return;
+                        }
+                        slot->unk94 = sindf(SN_WRAP360(dir.z + 180.0f)) * 70.0f;
+                        slot->unk96 = -(s32)(cosdf(SN_WRAP360(dir.z + 180.0f)) * 70.0f);
+                        D_800CBB6E_main[SN_PAD(obj)] = slot->unk94;
+                        D_800D20A1_main[SN_PAD(obj)] = slot->unk96;
+                        func_80107DD4_snowball_summit(slot);
+                        if (func_80107988_snowball_summit(obj->rot.y, SN_WRAP360(dir.z + 180.0f), 20.0f) == 0) {
+                            D_800D5558_main[SN_PAD(obj)] |= 0x8000;
+                            if ((rand8() & 0xFF) % slot->unk88 != 0) {
+                                slot->unk8C = 1;
+                                slot->unk94 = slot->unk96 = D_800CBB6E_main[SN_PAD(obj)] = D_800D20A1_main[SN_PAD(obj)] = 0;
+                                D_800D5558_main[SN_PAD(obj)] |= 0x4000;
+                                slot->unk90 = 0;
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            if (i != obj->work[0]) {
+                other = &D_8010F9B8_snowball_summit[i];
+                if (other->unk_00 >= 0 && other->unk_00 < 90) {
+                    target = other->obj;
+                    func_80107908_snowball_summit(obj->trans.x, obj->trans.z, target->trans.x, target->trans.z, &dir);
+                    if (func_80107988_snowball_summit(obj->rot.y, SN_WRAP360(dir.z + 180.0f), 15.0f) == 0 && slot->unk98 < D_8010FC30_snowball_summit[slot->ball].size && (rand8() & 0xFF) % slot->unk88 != 0) {
+                        D_800D5558_main[SN_PAD(obj)] |= 0x8000;
+                        if ((rand8() & 0xFF) % slot->unk88 != 0) {
+                            slot->unk8C = 1;
+                            slot->unk94 = slot->unk96 = D_800CBB6E_main[SN_PAD(obj)] = D_800D20A1_main[SN_PAD(obj)] = 0;
+                            D_800D5558_main[SN_PAD(obj)] |= 0x4000;
+                            slot->unk90 = 0;
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+        if (slot->unk90 < 30) {
+            for (i = 0; i < 4; i++) {
+                if (i != obj->work[0]) {
+                    other = &D_8010F9B8_snowball_summit[i];
+                    if (other->unk_00 >= 0 && other->unk_00 < 90 && other->unk08 == 0) {
+                        target = other->obj;
+                        if ((rand8() & 0xFF) % slot->unk84 == 0) {
+                            func_80107908_snowball_summit(obj->trans.x, obj->trans.z, target->trans.x, target->trans.z, &dir);
+                            if (SN_ABS(dir.x) < slot->unk80 * 2 && (rand8() & 0xFF) % slot->unk88 == 0) {
+                                slot->unk94 = sindf(SN_WRAP360(dir.z + 180.0f)) * 70.0f;
+                                slot->unk96 = -(s32)(cosdf(SN_WRAP360(dir.z + 180.0f)) * 70.0f);
+                                D_800CBB6E_main[SN_PAD(obj)] = slot->unk94;
+                                D_800D20A1_main[SN_PAD(obj)] = slot->unk96;
+                                func_80107DD4_snowball_summit(slot);
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+            for (i = 0; i < 4; i++) {
+                if (i != obj->work[0]) {
+                    other = &D_8010F9B8_snowball_summit[i];
+                    if (other->unk_00 >= 0 && other->unk_00 < 90) {
+                        target = other->obj;
+                        func_80107908_snowball_summit(obj->trans.x, obj->trans.z, target->trans.x, target->trans.z, &dir);
+                        if (SN_ABS(dir.x) < slot->unk80 * 2) {
+                            slot->unk94 = sindf(SN_WRAP360(dir.z + 180.0f)) * 70.0f;
+                            slot->unk96 = -(s32)(cosdf(SN_WRAP360(dir.z + 180.0f)) * 70.0f);
+                            D_800CBB6E_main[SN_PAD(obj)] = slot->unk94;
+                            D_800D20A1_main[SN_PAD(obj)] = slot->unk96;
+                            func_80107DD4_snowball_summit(slot);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (slot->unk8C == 0) {
+        if (slot->unk90 > 0) {
+            slot->unk90--;
+            D_800CBB6E_main[SN_PAD(obj)] = slot->unk94;
+            D_800D20A1_main[SN_PAD(obj)] = slot->unk96;
+        } else {
+            slot->unk94 = sindf(SN_WRAP360(SN_RAND16() % 360)) * 70.0f;
+            slot->unk96 = -(s32)(cosdf(SN_WRAP360(SN_RAND16() % 360)) * 70.0f);
+            D_800CBB6E_main[SN_PAD(obj)] = slot->unk94;
+            D_800D20A1_main[SN_PAD(obj)] = slot->unk96;
+            func_80107DD4_snowball_summit(slot);
+        }
+    }
+}
 
 void func_8010A0B0_snowball_summit(omObjData *obj) {
     SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];
