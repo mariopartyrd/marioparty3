@@ -4752,7 +4752,76 @@ s32 func_80114030_duel03(void) {
     return turns >= 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8011454C_duel03);
+s32 func_8011454C_duel03(void) {
+    s32 playerNo = (s16)MBDGetCurrentPlayerIndex();
+    s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    GW_PLAYER *opponent = MBDGetPlayerStruct(other);
+    s32 walk = mbWalkNum;
+    s32 hp;
+
+    if (opponent->cidx >= 7 && opponent->cidx <= 13) {
+        if (opponent->stats.partners.frontPower != 0 && player->star == 1 && walk < 3) {
+            return 0;
+        }
+        return 1;
+    }
+    if (opponent->cidx >= 15 && opponent->cidx <= 20) {
+        if (walk < 6 && opponent->cidx == D_80117664_duel03[walk]) {
+            if (opponent->stats.partners.backID == 4 && player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                return 0;
+            }
+            return 1;
+        }
+        if (walk >= 6 || opponent->cidx < D_80117664_duel03[walk]) {
+            hp = player->star;
+            DUEL_INSTANT_KO(player, opponent, 1)
+            if (player->stats.partners.frontID == 10 ? opponent->stats.partners.frontHp + opponent->star <= player->stats.partners.frontPower
+                                                     : opponent->stats.partners.backHp + opponent->star <= player->stats.partners.frontPower) {
+                return 1;
+            }
+            if (opponent->stats.partners.backID == 4) {
+                if (player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                    return 0;
+                }
+                if (player->stats.partners.frontPower > player->stats.partners.frontHp) {
+                    hp -= player->stats.partners.frontPower - player->stats.partners.frontHp;
+                }
+            }
+            if (walk == 3) {
+                if (player->stats.partners.backPower >= opponent->stats.partners.frontHp + opponent->star) {
+                    return 1;
+                }
+                if (opponent->stats.partners.frontID == 4 && player->stats.partners.backPower >= hp + player->stats.partners.backHp) {
+                    return 0;
+                }
+                return 1;
+            }
+            if (GwSystem.current_turn != GwSystem.total_turns || playerNo == 0) {
+                DUEL_INSTANT_KO(opponent, player, 0)
+                if (opponent->stats.partners.frontID == 10) {
+                    return player->stats.partners.frontHp + player->star > opponent->stats.partners.frontPower;
+                }
+                if (opponent->stats.partners.frontPower > player->stats.partners.backHp + player->star) {
+                    return 0;
+                }
+            }
+            if (player->stats.partners.frontPower != 0 || player->stats.partners.backID == 4) {
+                return 1;
+            }
+            if (player->stats.partners.frontPower == 0 && opponent->stats.partners.frontPower != 0) {
+                return 0;
+            }
+            return 1;
+        }
+        return 1;
+    }
+    // Both outcomes are 1 in the original too: this check only shows in the size of the stack frame.
+    if (opponent->stats.partners.frontPower == 0 && walk == 1) {
+        return 1;
+    }
+    return 1;
+}
 
 s32 func_8011485C_duel03(void) {
     s32 playerNo = (s16)MBDGetCurrentPlayerIndex();
@@ -5157,7 +5226,76 @@ s32 func_801152E0_duel03(void) {
     return turns >= 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel03/3FE1F0", func_8011580C_duel03);
+s32 func_8011580C_duel03(void) {
+    s32 playerNo = (s16)MBDGetCurrentPlayerIndex();
+    s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    GW_PLAYER *opponent = MBDGetPlayerStruct(other);
+    s32 walk = mbWalkNum;
+    s32 hp;
+
+    if (opponent->cidx >= 22 && opponent->cidx <= 28) {
+        if (opponent->stats.partners.frontPower != 0 && player->star == 1 && walk < 3) {
+            return 0;
+        }
+        return 1;
+    }
+    if (opponent->cidx >= 0 && opponent->cidx <= 5) {
+        if (walk < 6 && opponent->cidx == D_80117654_duel03[walk]) {
+            if (opponent->stats.partners.backID == 4 && player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                return 0;
+            }
+            return 1;
+        }
+        if (walk >= 6 || opponent->cidx < D_80117654_duel03[walk]) {
+            hp = player->star;
+            DUEL_INSTANT_KO(player, opponent, 1)
+            if (player->stats.partners.frontID == 10 ? opponent->stats.partners.frontHp + opponent->star <= player->stats.partners.frontPower
+                                                     : opponent->stats.partners.backHp + opponent->star <= player->stats.partners.frontPower) {
+                return 1;
+            }
+            if (opponent->stats.partners.backID == 4) {
+                if (player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                    return 0;
+                }
+                if (player->stats.partners.frontPower > player->stats.partners.frontHp) {
+                    hp -= player->stats.partners.frontPower - player->stats.partners.frontHp;
+                }
+            }
+            if (walk == 5) {
+                if (player->stats.partners.backPower >= opponent->stats.partners.frontHp + opponent->star) {
+                    return 1;
+                }
+                if (opponent->stats.partners.frontID == 4 && player->stats.partners.backPower >= hp + player->stats.partners.backHp) {
+                    return 0;
+                }
+                return 1;
+            }
+            if (GwSystem.current_turn != GwSystem.total_turns || playerNo == 0) {
+                DUEL_INSTANT_KO(opponent, player, 0)
+                if (opponent->stats.partners.frontID == 10) {
+                    return player->stats.partners.frontHp + player->star > opponent->stats.partners.frontPower;
+                }
+                if (opponent->stats.partners.frontPower > player->stats.partners.backHp + player->star) {
+                    return 0;
+                }
+            }
+            if (player->stats.partners.frontPower != 0 || player->stats.partners.backID == 4) {
+                return 1;
+            }
+            if (player->stats.partners.frontPower == 0 && opponent->stats.partners.frontPower != 0) {
+                return 0;
+            }
+            return 1;
+        }
+        return 1;
+    }
+    // Both outcomes are 1 in the original too: this check only shows in the size of the stack frame.
+    if (opponent->stats.partners.frontPower == 0 && walk == 1) {
+        return 1;
+    }
+    return 1;
+}
 
 s32 func_80115B18_duel03(void) {
     s32 playerNo = (s16)MBDGetCurrentPlayerIndex();
