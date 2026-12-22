@@ -2511,7 +2511,133 @@ s16 func_801150A0_msetup(s16 pad) {
     return dir;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801152C4_msetup);
+extern char D_8011A7D8_msetup[];
+extern char D_8011A7E0_msetup[];
+extern char D_8011A7E8_msetup[];
+extern char D_8011A7F0_msetup[];
+extern char D_8011A7F8_msetup[];
+extern f32 D_8011A908_msetup;
+extern f32 D_80119F4C_msetup[];
+extern s32 D_80119F3C_msetup[];
+
+s16 func_801152C4_msetup(s16 mdl, s16 anim, f32 (*mtx)[4], s16 *btnPrev, s32 arg4) {
+    s32 obj[4];
+    s8 unused[4];
+    f32 base[4][4][4];
+    f32(*m)[4];
+    f32 t;
+    f32 rot;
+    f32 target;
+    f32 d;
+    f32 s;
+    s16 cur;
+    s16 prev;
+    s16 next;
+    s16 i;
+    s32 dir;
+    s32 pad;
+    s32 part;
+
+    cur = arg4;
+    obj[0] = func_8001D33C_main(mdl, D_8011A7D8_msetup);
+    func_8002367C_main(base[0], obj[0] + 0x58);
+    obj[1] = func_8001D33C_main(mdl, D_8011A7E0_msetup);
+    func_8002367C_main(base[1], obj[1] + 0x58);
+    obj[2] = func_8001D33C_main(mdl, D_8011A7E8_msetup);
+    func_8002367C_main(base[2], obj[2] + 0x58);
+    obj[3] = func_8001D33C_main(mdl, D_8011A7F0_msetup);
+    func_8002367C_main(base[3], obj[3] + 0x58);
+    t = 0.0f;
+    for (i = 0; i < 4; i++) {
+        unused[i] = 0;
+    }
+    rot = D_8011A908_msetup;
+    target = D_80119F4C_msetup[cur];
+    prev = -1;
+    while (TRUE) {
+        u32 btn;
+        pad = D_8011A948_msetup;
+        btn = func_8010D684_msetup(pad, btnPrev);
+        if (btn & 0x4000) {
+            HuAudFXPlay(4);
+            cur = -1;
+            break;
+        }
+        if (btn & 0x8000) {
+            if (cur < 3) {
+                HuAudFXPlay(0x139);
+            } else {
+                HuAudFXPlay(2);
+            }
+            break;
+        }
+        dir = btn >> 8;
+        dir &= 0xF;
+        if (dir != 0) {
+            if (D_800CDA7C_main[D_8011A948_msetup] & 0x300) {
+                if (D_800CDA7C_main[D_8011A948_msetup] & 0x100) {
+                    next = cur + 1;
+                    cur = next < 4 ? next : 0;
+                    HuAudFXPlay(1);
+                } else if (D_800CDA7C_main[D_8011A948_msetup] & 0x200) {
+                    next = cur - 1;
+                    cur = next < 0 ? 3 : next;
+                    HuAudFXPlay(1);
+                }
+            } else {
+                dir = func_801150A0_msetup(D_8011A948_msetup);
+                if (dir >= 0 && cur != dir) {
+                    HuAudFXPlay(1);
+                    cur = dir;
+                }
+            }
+        }
+        if (prev != cur) {
+            func_8010B82C_msetup(D_80119F3C_msetup[cur]);
+            D_8011A908_msetup = target = D_80119F4C_msetup[cur];
+            if (prev >= 0) {
+                m = (f32(*)[4])(obj[prev] + 0x58);
+                func_8002367C_main(m, base[prev]);
+                func_80017CD0_main(m, 1.0f, 1.0f, 1.0f);
+            }
+            prev = cur;
+        }
+        if (target != rot) {
+            d = target - rot;
+            s = fabsf(d);
+            if (s > 180.0f) {
+                d = -d;
+            }
+            if (d < 0.0f) {
+                d = -24.0f;
+            } else {
+                d = 24.0f;
+            }
+            rot += d;
+            if (rot > 360.0f) {
+                rot -= 360.0f;
+            } else if (rot < 0.0f) {
+                rot += 360.0f;
+            }
+            m = (f32(*)[4])(func_8001D33C_main(mdl, D_8011A7F8_msetup) + 0x58);
+            func_8002367C_main(m, mtx);
+            func_80017D24_main(m, 0.0f, 0.0f, rot);
+        }
+        t += 12.0f;
+        if (t >= 180.0f) {
+            t -= 180.0f;
+        }
+        s = sindf(t) * 0.5f + 1.0f;
+        m = (f32(*)[4])(obj[cur] + 0x58);
+        func_8002367C_main(m, base[cur]);
+        func_80017CD0_main(m, s, s, s);
+        HuPrcVSleep();
+    }
+    m = (f32(*)[4])(obj[prev] + 0x58);
+    func_8002367C_main(m, base[prev]);
+    func_80017CD0_main(m, 1.0f, 1.0f, 1.0f);
+    return cur;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_801157B8_msetup);
 
