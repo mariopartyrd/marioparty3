@@ -104,3 +104,4 @@ D_8010C1FE_game_guys_magic_boxes = 0x8010C1FE;
 D_8010C202_game_guys_magic_boxes = 0x8010C202;
 D_8010B76A_swinging_with_sharks = 0x8010B76A;
 D_8010CA28_storm_chasers = 0x8010CA28;
+D_8010C212_game_guys_magic_boxes = 0x8010C212;
