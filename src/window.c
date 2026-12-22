@@ -974,7 +974,90 @@ void func_8005D2FC_main(void) {
     D_800CD2A4_main = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/window", func_8005D30C_main);
+void func_8005D83C_main(s16 id, s16 x, s16 y, s16 w, s16 h);
+
+#define PIXELS(addr) (*(u8 *)(addr))
+
+void func_8005D30C_main(s16 id, u8 ch, u8 color, s16 x, s16 y) {
+    TextWindow *window = &D_800CC69C_main[id];
+    u8 *buf;
+    u8 *src;
+    s32 temp; /* character code, then address of the current pixel pair */
+    s16 width;
+    s16 stride;
+    s16 glyph;
+    u8 bg;
+    u8 bgHi;
+    s16 i;
+    s16 j;
+    s32 rows;
+    s32 rowBytes;
+
+    func_8005DD14_main(id);
+    if (y < 0) {
+        y = 0;
+    }
+    if (x < 0) {
+        x = 0;
+    }
+    buf = func_8005DAA4_main(id);
+    src = (u8 *)D_800D1FE4_main + ((s32 *)D_800D1FE4_main)[2];
+    temp = ch;
+    glyph = temp - 0x30;
+    src += glyph * 60;
+    rows = 12;
+    rowBytes = 5;
+    width = 10;
+    if (gLanguageIndex != LANGUAGE_JAPANESE && !(window->unk_38 & 0x80000)) {
+        width = D_800A2194_main[temp];
+    }
+    window->unk_34 = width;
+    if (((window->unk_38 >> 2) & 1) && ch != 0x80 && ch != 0x81 && color == 0) {
+        func_8005D83C_main(id, x - 1, y - 2, width + (window->unk_29 + 3), 14);
+    }
+    temp = (s32)buf + (x + y * window->unk44) / 2;
+    stride = window->unk44 / 2;
+    bg = window->unk_33 + 1;
+    bgHi = (bg << 4) & 0xF0;
+    color++;
+    if (x & 1) {
+        for (i = 0; i < rows; i++) {
+            for (j = 0; j < width / 2; j++, src++) {
+                if ((*src & 0xF0) == 0xF0) {
+                    PIXELS(temp + j) = (PIXELS(temp + j) & 0xF0) | color;
+                } else if ((PIXELS(temp + j) & 0xF) != 1 && (PIXELS(temp + j) & 0xF) != bg && (*src & 0xF0) && color != 1) {
+                    PIXELS(temp + j) = (PIXELS(temp + j) & 0xF0) | (color + 7);
+                }
+                if ((*src & 0xF) == 0xF) {
+                    PIXELS(temp + j + 1) = (PIXELS(temp + j + 1) & 0xF) | (color << 4);
+                } else if ((PIXELS(temp + j + 1) & 0xF0) != 0x10 && (PIXELS(temp + j + 1) & 0xF0) != bgHi && (*src & 0xF) &&
+                           color != 1) {
+                    PIXELS(temp + j + 1) = (PIXELS(temp + j + 1) & 0xF) | ((color + 7) << 4);
+                }
+            }
+            src += rowBytes - j;
+            temp += stride;
+        }
+    } else {
+        width >>= 1;
+        for (i = 0; i < rows; i++) {
+            for (j = 0; j < width; src++, j++, temp++) {
+                if ((*src & 0xF0) == 0xF0) {
+                    PIXELS(temp) = (PIXELS(temp) & 0xF) | (color << 4);
+                } else if ((PIXELS(temp) & 0xF0) != 0x10 && (PIXELS(temp) & 0xF0) != bgHi && (*src & 0xF0) && color != 1) {
+                    PIXELS(temp) = (PIXELS(temp) & 0xF) | ((color + 7) << 4);
+                }
+                if ((*src & 0xF) == 0xF) {
+                    PIXELS(temp) = (PIXELS(temp) & 0xF0) | color;
+                } else if ((PIXELS(temp) & 0xF) != 1 && (PIXELS(temp) & 0xF) != bg && (*src & 0xF) && color != 1) {
+                    PIXELS(temp) = (PIXELS(temp) & 0xF0) | (color + 7);
+                }
+            }
+            src += rowBytes - j;
+            temp += stride - j;
+        }
+    }
+}
 
 void func_8005D83C_main(s16 id, s16 x, s16 y, s16 w, s16 h) {
     TextWindow *window = &D_800CC69C_main[id];
