@@ -83,6 +83,22 @@ extern s16 D_8011A938_msetup;
 extern s16 D_8011A948_msetup;
 extern u8 D_8011AA45_msetup; // board index chosen
 extern s16 D_8011A890_msetup;
+typedef struct MsetupSel5 {
+    /* 0x00 */ u8 pad[4];
+    /* 0x04 */ u8 chr[4];
+    /* 0x08 */ u8 com[4];
+    /* 0x0C */ u8 unk0C[4];
+    /* 0x10 */ u8 first;
+    /* 0x11 */ u8 count;
+    /* 0x12 */ u8 unk12;
+    /* 0x13 */ u8 unk13;
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ u8 unk16;
+    /* 0x17 */ u8 unk17;
+} MsetupSel5;
+extern MsetupSel5 D_8011AA30_msetupSel;
+
 typedef struct UnkStarLift {
     char unk_00[0x04];
     s16 unk4;
@@ -186,6 +202,18 @@ typedef struct MsetupMenu {
     /* 0x00 */ char unk00[0x84];
     /* 0x84 */ MsetupMenuEnt *ents;
 } MsetupMenu;
+
+extern s16 D_8011A058_msetup[4][4];
+extern s16 D_8011A078_msetup[4][4];
+extern Vec D_8011A028_msetup[];
+
+void func_800332D4_main(s16, f32);
+u16 HmfAnimRead(void *, s32, char *);
+extern s32 D_8011A098_msetup[];
+extern f32 D_8011A0A8_msetup[];
+extern f32 D_8011A0B8_msetup[];
+extern s32 D_80119B34_msetup[];
+extern char D_8011A6D8_msetup[];
 
 void func_8010D060_msetup(MsetupMenu *menu, s16 i) {
     if (menu->ents[i].unk03 != -1) {
@@ -647,7 +675,8 @@ typedef struct MsetupRing {
     /* 0x0C */ Vec rot;
     /* 0x18 */ s16 mdl;
     /* 0x1A */ s16 anim;
-    /* 0x1C */ char unk1C[4];
+    /* 0x1C */ s16 slot;
+    /* 0x1E */ s16 prevSlot;
     /* 0x20 */ s16 unk20;
     /* 0x22 */ char unk22[2];
 } MsetupRing; // sizeof 0x24
@@ -1088,9 +1117,279 @@ void func_8010F33C_msetup(s16 mdl, Vec *out, f32 (*hook)[4]) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010F43C_msetup);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010F4E0_msetup);
+void func_8010F4E0_msetup(MsetupRing *ring, s16 n, s16 row) {
+    Vec pos;
+    s16 *slots[4];
+    Vec *prev;
+    f32 w;
+    s32 i;
+    s32 t;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8010F87C_msetup);
+    if (n == 3) {
+        for (i = 0; i < 4; i++) {
+            slots[i] = D_8011A078_msetup[i];
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            slots[i] = D_8011A058_msetup[i];
+        }
+    }
+    for (i = 0; i < n; i++) {
+        ring[i].slot = slots[row][i];
+    }
+    for (t = 0; t < 15; t++) {
+        w = sindf(t * 6.428571f);
+        for (i = 0; i < n; i++) {
+            prev = &D_8011A028_msetup[ring[i].prevSlot];
+            pos = D_8011A028_msetup[ring[i].slot];
+            pos.x -= prev->x;
+            pos.y -= prev->y;
+            pos.z -= prev->z;
+            pos.x = w * pos.x;
+            pos.y = w * pos.y;
+            pos.z = w * pos.z;
+            pos.x += prev->x;
+            pos.y += prev->y;
+            pos.z += prev->z;
+            Hu3DModelPosSet(ring[i].mdl, pos.x, pos.y, pos.z);
+            if (ring[i].slot == 0) {
+                Hu3DModelRotSet(ring[i].mdl, 0, sindf(t * 6.428571f) * 180.0f, 0);
+            } else if (ring[i].prevSlot == 0) {
+                Hu3DModelRotSet(ring[i].mdl, 0, 180.0f - sindf(t * 6.428571f) * 180.0f, 0);
+            }
+        }
+        HuPrcVSleep();
+    }
+    for (i = 0; i < n; i++) {
+        prev = &D_8011A028_msetup[ring[i].slot];
+        Hu3DModelPosSet(ring[i].mdl, prev->x, prev->y, prev->z);
+        ring[i].pos = *prev;
+        ring[i].prevSlot = ring[i].slot;
+    }
+}
+
+s16 func_8010F87C_msetup(UnkStarLift *arg0) {
+    MsetupRing ring[4];
+    Vec p;
+    s16 *slots[4];
+    s16 prev;
+    omObjData *gauge;
+    MsetupRing *r;
+    Vec *goal;
+    Vec *rot;
+    s16 total;
+    s16 n;
+    s16 row;
+    s16 mdl;
+    s16 j;
+    s16 slot;
+    s16 redraw;
+    s32 btn;
+    s32 i;
+    s32 num;
+    f32 t;
+    f32 rotY;
+
+    gauge = NULL;
+    total = D_8011AA30_msetupSel.unk14;
+    if (arg0->unk4 < 0) {
+        i = D_8011AA30_msetupSel.first;
+        for (row = 0; row < 4; row++) {
+            if (i == D_8011A0B8_msetup[row]) {
+                break;
+            }
+        }
+        row = row < 4 ? row : 0;
+        arg0->unk4 = row;
+    } else {
+        if (arg0->unk4 >= 4) {
+            arg0->unk4 = 0;
+        }
+        row = arg0->unk4;
+    }
+    num = total;
+    if (num < D_8011A0B8_msetup[row]) {
+        for (row = 0; row < 4; row++) {
+            if (num == D_8011A0B8_msetup[row]) {
+                break;
+            }
+        }
+        row = row < 4 ? row : 0;
+        arg0->unk4 = row;
+    }
+    func_8010B998_msetup();
+    n = total;
+    if (n < 2) {
+        n = 2;
+    }
+    for (i = 0; i < n; i++) {
+        mdl = func_8000B108_main(0x140003, 0x2A9);
+        ring[i].mdl = mdl;
+        ring[i].anim = HmfAnimRead(HmfModelData[mdl].hmf, D_8011A098_msetup[i], D_8011A6D8_msetup);
+        func_800332D4_main(ring[i].anim, 0.75f);
+        func_8001C448_main(mdl);
+        func_8001C514_main(mdl);
+        ring[i].unk20 = 0;
+        r = &ring[i];
+        rot = &r->rot;
+        r->rot.x = r->rot.y = r->rot.z = 0.0f;
+        if (i & 1) {
+            r->rot.y = 180.0f;
+        }
+        Hu3DModelRotSet(mdl, rot->x, rot->y, rot->z);
+        r->pos = D_80119B20_msetup;
+        Hu3DModelPosSet(mdl, r->pos.x, r->pos.y, r->pos.z);
+        Hu3DModelScaleSet(mdl, 0.1f, 0.1f, 0.1f);
+        HuPrcVSleep();
+    }
+    if (n == 3) {
+        for (i = 0; i < 4; i++) {
+            slots[i] = D_8011A078_msetup[i];
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            slots[i] = D_8011A058_msetup[i];
+        }
+    }
+    if (total >= 2) {
+        gauge = func_8010DE38_msetup(0x40, 0x100, 0x40);
+    }
+    func_8010B82C_msetup(0x1503);
+    func_8010B858_msetup();
+    HuAudFXPlay(0x2D9);
+    func_8010E8C8_msetup(ring, n, 15, 720.0f, 565.0f, 0.1f, 1.0f, 1);
+    if (total >= 2) {
+        gauge->work[0] = 1;
+        gauge->work[1] = 0x24;
+        for (j = 0; j < 7; j++) {
+            t = j / 7.0f;
+            for (i = 0; i < n; i++) {
+                slot = slots[row][i];
+                r = &ring[i];
+                goal = &D_8011A028_msetup[slot];
+                p.x = (goal->x - r->pos.x) * t;
+                p.y = (goal->y - r->pos.y) * t;
+                p.z = (goal->z - r->pos.z) * t;
+                p.x += r->pos.x;
+                p.y += r->pos.y;
+                p.z += r->pos.z;
+                rotY = (D_8011A0A8_msetup[slot] - r->rot.y) * t;
+                rotY += r->rot.y;
+                mdl = r->mdl;
+                Hu3DModelRotSet(mdl, r->rot.x, rotY, r->rot.z);
+                Hu3DModelPosSet(mdl, p.x, p.y, p.z);
+            }
+            HuPrcVSleep();
+        }
+        for (i = 0; i < n; i++) {
+            slot = slots[row][i];
+            r = &ring[i];
+            r->pos = D_8011A028_msetup[slot];
+            r->rot.y = D_8011A0A8_msetup[slot];
+            mdl = r->mdl;
+            Hu3DModelPosSet(mdl, r->pos.x, r->pos.y, r->pos.z);
+            Hu3DModelRotSet(mdl, r->rot.x, r->rot.y, r->rot.z);
+        }
+    } else {
+        func_8001C258_main(ring[1].mdl, 4, 4);
+        rotY = ring[0].rot.y;
+        t = 180.0f / 7.0f;
+        mdl = ring[0].mdl;
+        for (j = 0; j < 7; j++) {
+            rotY += t;
+            if (rotY > 360.0f) {
+                rotY -= 360.0f;
+            }
+            Hu3DModelRotSet(mdl, 0.0f, rotY, 0.0f);
+            HuPrcVSleep();
+        }
+        ring[0].rot.y = rotY;
+    }
+    for (i = 0; i < n; i++) {
+        ring[i].slot = ring[i].prevSlot = slots[row][i];
+    }
+    redraw = 1;
+    func_8010D684_msetup(D_8011A948_msetup, &prev);
+    while (1) {
+        if (redraw != 0) {
+            func_8010B82C_msetup(D_80119B34_msetup[arg0->unk4]);
+            redraw = 0;
+        }
+        btn = func_8010D684_msetup(D_8011A948_msetup, &prev);
+        if (btn & 0x4000) {
+            HuAudFXPlay(4);
+            func_8010B82C_msetup(0x1501);
+            if (func_8010B858_msetup() == 0) {
+                arg0->unk4 = -1;
+                break;
+            }
+            func_8010B82C_msetup(0x1503);
+            func_8010B858_msetup();
+            redraw = 1;
+            btn = func_8010D684_msetup(D_8011A948_msetup, &prev);
+        } else if (btn & 0x8000) {
+            HuAudFXPlay(2);
+            i = D_8011A0B8_msetup[arg0->unk4];
+            D_8011AA30_msetupSel.first = i;
+            D_8011AA30_msetupSel.count = 4 - i;
+            for (i = 0; i < D_8011AA30_msetupSel.first; i++) {
+                RepeatVibrator(D_8011AA30_msetupSel.pad[i], 10, 0, 10);
+            }
+            break;
+        }
+        if (total >= 2) {
+            if (btn & 0x900) {
+                arg0->unk4++;
+                if (arg0->unk4 >= total) {
+                    arg0->unk4 = 0;
+                }
+                gauge->work[0] = 4;
+            } else if (btn & 0x600) {
+                arg0->unk4--;
+                if (arg0->unk4 < 0) {
+                    arg0->unk4 = total - 1;
+                }
+                gauge->work[0] = 3;
+            }
+        }
+        if (row != arg0->unk4) {
+            HuAudFXPlay(1);
+            func_8010F4E0_msetup(ring, n, arg0->unk4);
+            redraw = 1;
+            row = arg0->unk4;
+        }
+        HuPrcVSleep();
+    }
+    if (total >= 2) {
+        gauge->work[0] = 2;
+        gauge->work[1] = 0x11;
+    } else {
+        rotY = ring[0].rot.y;
+        t = 180.0f / 7.0f;
+        mdl = ring[0].mdl;
+        for (j = 0; j < 7; j++) {
+            rotY += t;
+            if (rotY > 360.0f) {
+                rotY -= 360.0f;
+            }
+            Hu3DModelRotSet(mdl, 0.0f, rotY, 0.0f);
+            HuPrcVSleep();
+        }
+        ring[0].rot.y = rotY;
+        func_8001C258_main(ring[1].mdl, 4, 0);
+    }
+    func_8010B998_msetup();
+    HuAudFXPlay(0x2DA);
+    func_8010E8C8_msetup(ring, n, 7, 360.0f, 400.0f, 1.0f, 0.1f, 4);
+    if (total >= 2) {
+        func_8010DDD8_msetup(gauge);
+    }
+    for (i = 0; i < n; i++) {
+        func_80033430_main(ring[i].anim);
+        func_8001ACDC_main(ring[i].mdl);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/msetup/5092C0", func_8011035C_msetup);
 
@@ -1405,22 +1704,6 @@ void func_80110954_msetup(void) {
         HuPrcVSleep();
     }
 }
-
-typedef struct MsetupSel5 {
-    /* 0x00 */ u8 pad[4];
-    /* 0x04 */ u8 chr[4];
-    /* 0x08 */ u8 com[4];
-    /* 0x0C */ u8 unk0C[4];
-    /* 0x10 */ u8 first;
-    /* 0x11 */ u8 count;
-    /* 0x12 */ u8 unk12;
-    /* 0x13 */ u8 unk13;
-    /* 0x14 */ u8 unk14;
-    /* 0x15 */ u8 unk15;
-    /* 0x16 */ u8 unk16;
-    /* 0x17 */ u8 unk17;
-} MsetupSel5;
-extern MsetupSel5 D_8011AA30_msetupSel;
 
 extern MsetupRingGoal D_80119C28_msetup;
 extern MsetupRingGoal D_80119C48_msetup;
