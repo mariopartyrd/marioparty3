@@ -102,7 +102,7 @@ void func_8010935C_game_guys_magic_boxes(omObjData *);
 extern u8 D_8010C21C_game_guys_magic_boxes;
 extern u16 D_8010C21E_game_guys_magic_boxes;
 extern s16 D_8010C756_game_guys_magic_boxes[];
-extern s8 D_8010C9D9_game_guys_magic_boxes;
+extern u8 D_8010C9D9_game_guys_magic_boxes;
 extern s8 D_8010C9E1_game_guys_magic_boxes;
 extern s16 D_8010C9F0_game_guys_magic_boxes;
 
@@ -531,7 +531,6 @@ void func_80107A3C_game_guys_magic_boxes(void) {
     }
 }
 
-
 void func_80107AE0_game_guys_magic_boxes(void) {
     if (D_8010C1FA_game_guys_magic_boxes == 0) {
         GMesClose();
@@ -742,7 +741,80 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80108C04_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80108D88_game_guys_magic_boxes);
+extern s16 D_8010C248_game_guys_magic_boxes;
+extern u8 D_8010C24A_game_guys_magic_boxes;
+extern MagicSpr D_8010C7BC_game_guys_magic_boxes;
+extern MagicSpr D_8010C7D8_game_guys_magic_boxes;
+extern MagicSpr D_8010C858_game_guys_magic_boxes[][2];
+extern MagicSpr D_8010C938_game_guys_magic_boxes;
+extern MagicSpr D_8010C954_game_guys_magic_boxes;
+extern MagicSpr D_8010C970_game_guys_magic_boxes;
+void func_8000BD50_main(u16, s16);
+void func_80109D3C_game_guys_magic_boxes(MagicSpr *spr, u8 show);
+
+void func_80108D88_game_guys_magic_boxes(void) {
+    s16 *score;
+    s32 x = 0;
+    s16 digit;
+    u8 i;
+
+    if (D_8010C248_game_guys_magic_boxes >= 5) {
+        D_8010C24A_game_guys_magic_boxes++;
+        if (D_8010C24A_game_guys_magic_boxes >= 3) {
+            D_8010C24A_game_guys_magic_boxes = 0;
+        }
+        switch (D_8010C24A_game_guys_magic_boxes) {
+            case 0:
+                func_80109D3C_game_guys_magic_boxes(&D_8010C7BC_game_guys_magic_boxes, 0);
+                func_80109D3C_game_guys_magic_boxes(&D_8010C7D8_game_guys_magic_boxes, 0);
+                break;
+            case 1:
+                func_80109D3C_game_guys_magic_boxes(&D_8010C7BC_game_guys_magic_boxes, 1);
+                func_80109D3C_game_guys_magic_boxes(&D_8010C7D8_game_guys_magic_boxes, 0);
+                break;
+            case 2:
+                func_80109D3C_game_guys_magic_boxes(&D_8010C7BC_game_guys_magic_boxes, 0);
+                func_80109D3C_game_guys_magic_boxes(&D_8010C7D8_game_guys_magic_boxes, 1);
+                break;
+        }
+        D_8010C248_game_guys_magic_boxes = 0;
+    }
+    if (D_8010C9D9_game_guys_magic_boxes != 1 || D_8010C24A_game_guys_magic_boxes != 0) {
+        D_8010C248_game_guys_magic_boxes++;
+    }
+    score = D_8010C756_game_guys_magic_boxes;
+    if (*score >= 999) {
+        *score = 999;
+    } else if (*score <= 0) {
+        *score = 0;
+    }
+    digit = D_8010C756_game_guys_magic_boxes[0] / 100;
+    if (digit == 0) {
+        func_80109D3C_game_guys_magic_boxes(&D_8010C970_game_guys_magic_boxes, 0);
+    } else {
+        func_8000BD50_main(D_8010C970_game_guys_magic_boxes.id, digit);
+        D_8010C970_game_guys_magic_boxes.x = x + 48;
+        func_80109D3C_game_guys_magic_boxes(&D_8010C970_game_guys_magic_boxes, 1);
+        x += 12;
+    }
+    digit = (s16)(D_8010C756_game_guys_magic_boxes[0] % 100) / 10;
+    if (digit == 0 && (s16)(D_8010C756_game_guys_magic_boxes[0] / 100) == 0) {
+        func_80109D3C_game_guys_magic_boxes(&D_8010C954_game_guys_magic_boxes, 0);
+    } else {
+        func_8000BD50_main(D_8010C954_game_guys_magic_boxes.id, digit);
+        D_8010C954_game_guys_magic_boxes.x = x + 48;
+        func_80109D3C_game_guys_magic_boxes(&D_8010C954_game_guys_magic_boxes, 1);
+        x += 12;
+    }
+    func_8000BD50_main(D_8010C938_game_guys_magic_boxes.id, D_8010C756_game_guys_magic_boxes[0] % 10);
+    D_8010C938_game_guys_magic_boxes.x = x + 48;
+    func_80109D3C_game_guys_magic_boxes(&D_8010C938_game_guys_magic_boxes, 1);
+    i = 0;
+    do {
+        func_80109D3C_game_guys_magic_boxes(D_8010C858_game_guys_magic_boxes[i], 1);
+        i++;
+    } while (i <= D_8010C9E7_game_guys_magic_boxes);
+}
 
 void func_801090F0_game_guys_magic_boxes(omObjData *obj) {
     if (D_8010C9D8_game_guys_magic_boxes == 1) {
