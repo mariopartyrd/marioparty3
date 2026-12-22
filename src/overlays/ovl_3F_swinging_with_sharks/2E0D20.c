@@ -961,7 +961,7 @@ f32 func_80109B04_swinging_with_sharks(SharksPathPoint *path, f32 speed) {
 
 f32 func_80018ACC_main(f32 *, f32 *, f32);
 
-void func_80109C90_swinging_with_sharks(f32 (*keys)[7], s16 model, f32 end) {
+void func_80109C90_swinging_with_sharks(SharksPathPoint *keys, s16 model, f32 end) {
     f32 value[4];
     f32 time[4];
     Vec prev;
@@ -979,28 +979,28 @@ void func_80109C90_swinging_with_sharks(f32 (*keys)[7], s16 model, f32 end) {
         limit = end - 10.0f;
         seg = 1;
         for (frame = 10; frame < limit; frame++) {
-            if (frame > keys[seg + 1][6]) {
+            if (frame > keys[seg + 1].dist) {
                 seg++;
             }
             Hu3DModelPosGet(model, &prev);
-            time[0] = keys[seg - 1][6];
-            time[1] = keys[seg][6];
-            time[2] = keys[seg + 1][6];
-            time[3] = keys[seg + 2][6];
-            value[0] = keys[seg - 1][0];
-            value[1] = keys[seg][0];
-            value[2] = keys[seg + 1][0];
-            value[3] = keys[seg + 2][0];
+            time[0] = keys[seg - 1].dist;
+            time[1] = keys[seg].dist;
+            time[2] = keys[seg + 1].dist;
+            time[3] = keys[seg + 2].dist;
+            value[0] = keys[seg - 1].pos.x;
+            value[1] = keys[seg].pos.x;
+            value[2] = keys[seg + 1].pos.x;
+            value[3] = keys[seg + 2].pos.x;
             x = func_80018ACC_main(value, time, frame);
-            value[0] = keys[seg - 1][1];
-            value[1] = keys[seg][1];
-            value[2] = keys[seg + 1][1];
-            value[3] = keys[seg + 2][1];
+            value[0] = keys[seg - 1].pos.y;
+            value[1] = keys[seg].pos.y;
+            value[2] = keys[seg + 1].pos.y;
+            value[3] = keys[seg + 2].pos.y;
             y = func_80018ACC_main(value, time, frame);
-            value[0] = keys[seg - 1][2];
-            value[1] = keys[seg][2];
-            value[2] = keys[seg + 1][2];
-            value[3] = keys[seg + 2][2];
+            value[0] = keys[seg - 1].pos.z;
+            value[1] = keys[seg].pos.z;
+            value[2] = keys[seg + 1].pos.z;
+            value[3] = keys[seg + 2].pos.z;
             z = func_80018ACC_main(value, time, frame);
             Hu3DModelPosSet(model, x, y, z);
             x -= prev.x;
