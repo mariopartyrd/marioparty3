@@ -95,6 +95,24 @@ extern u8 D_8010A2AC_water_whirled[];
 extern f32 D_8010A190_water_whirled[];
 extern Vec D_8010A2D4_water_whirled;
 
+typedef struct WaterWhirledRank {
+    /* 0x00 */ s32 order[4];
+    /* 0x10 */ f32 dist[4];
+} WaterWhirledRank;
+extern s32 D_8010A240_water_whirled[];
+extern f32 D_8010A2E0_water_whirled[];
+f32 func_800202A8_main(f32);
+
+extern u8 D_800D6A90_main;
+extern s16 D_800EB934_minigame;
+extern s32 D_8010A28C_water_whirled[];
+extern s32 D_8010A270_water_whirled[];
+extern s32 D_8010A284_water_whirled;
+u16 func_800E6E9C_minigame(void);
+u8 func_800E6F40_minigame(void);
+void func_800E6F0C_minigame(s32);
+void func_80106A58_water_whirled(void);
+
 void func_801059A0_water_whirled(void) {
     u8 cam;
 
@@ -354,9 +372,167 @@ void func_8010698C_water_whirled(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80106A58_water_whirled);
+void func_80106A58_water_whirled(void) {
+    WaterWhirledRank rank;
+    f32 angle;
+    f32 x;
+    f32 z;
+    f32 tempDist;
+    s32 tempOrder;
+    s32 swapped;
+    s32 i;
+    s32 j;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_23_water_whirled/211AB0", func_80106DB8_water_whirled);
+    for (i = 0; i < 4; i++) {
+        rank.dist[i] = D_8010A240_water_whirled[i] * 1500.0f;
+        x = D_800EC598_minigame[i]->trans.x;
+        z = D_800EC598_minigame[i]->trans.z;
+        if (x > 0.0f) {
+            if (z > 0.0f) {
+                if (x > 1000.0f) {
+                    rank.dist[i] = atan2df(x - 1000.0f, z) / 90.0f * 500.0f + 1000.0f + rank.dist[i];
+                } else {
+                    rank.dist[i] = x + rank.dist[i];
+                }
+            } else {
+                if (x > 1000.0f) {
+                    rank.dist[i] = (atan2df(x - 1000.0f, z) - 90.0f) / 90.0f * 500.0f + rank.dist[i];
+                } else {
+                    rank.dist[i] = 1000.0f - x + 500.0f + rank.dist[i];
+                }
+            }
+        } else {
+            angle = func_800202A8_main(atan2df(x + 1000.0f, z));
+            if (z > 0.0f) {
+                if (x < -1000.0f) {
+                    rank.dist[i] = (angle - 270.0f) / 90.0f * 500.0f + rank.dist[i];
+                } else {
+                    rank.dist[i] = x + 1000.0f + 500.0f + rank.dist[i];
+                }
+            } else {
+                if (x < -1000.0f) {
+                    rank.dist[i] = (angle - 180.0f) / 90.0f * 500.0f + 1000.0f + rank.dist[i];
+                } else {
+                    rank.dist[i] = rank.dist[i] - x;
+                }
+            }
+        }
+        rank.order[i] = i;
+    }
+    do {
+        swapped = 0;
+        for (i = 0; i < 3; i++) {
+            for (j = i + 1; j < 4; j++) {
+                if (j == 4) {
+                    break;
+                }
+                if (rank.dist[i] > rank.dist[j]) {
+                    tempDist = rank.dist[j];
+                    rank.dist[j] = rank.dist[i];
+                    rank.dist[i] = tempDist;
+                    tempOrder = rank.order[j];
+                    rank.order[j] = rank.order[i];
+                    rank.order[i] = tempOrder;
+                    swapped = 1;
+                }
+            }
+        }
+    } while (swapped);
+    for (i = 0; i < 4; i++) {
+        D_8010A190_water_whirled[rank.order[i]] = D_8010A2E0_water_whirled[i];
+    }
+}
+
+void func_80106DB8_water_whirled(omObjData *obj) {
+    s32 time;
+    s32 i;
+
+    func_80106308_water_whirled(obj);
+    if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
+        time = (u16)func_800E6E9C_minigame();
+        switch ((u8)func_800E6F40_minigame()) {
+            case 0:
+                if (time == 1) {
+                    D_8010A28C_water_whirled[0] = (s16)func_8004ACE0_main(0x41A, 0);
+                    D_8010A28C_water_whirled[1] = (s16)func_8004ACE0_main(0x41A, 1);
+                    D_8010A28C_water_whirled[2] = (s16)func_8004ACE0_main(0x41A, 2);
+                    D_8010A28C_water_whirled[3] = (s16)func_8004ACE0_main(0x41A, 3);
+                    HuAudFXPlay(0x424);
+                }
+            case 1:
+                func_80106680_water_whirled();
+                break;
+            case 2:
+                for (i = 0; i < 4; i++) {
+                    if (D_8010A270_water_whirled[i] == 5) {
+                        D_8010A280_water_whirled = i;
+                        func_800E6F0C_minigame(3);
+                        D_8010A2AC_water_whirled[24] = D_8010A280_water_whirled;
+                        D_8010A2AC_water_whirled[6] = 0;
+                        GwPlayer[((WaterWhirledPlayerWork *)D_800EC598_minigame[D_8010A280_water_whirled]->data)->player].bonusCoin += 10;
+                        break;
+                    }
+                }
+                if (D_8010A284_water_whirled != 0) {
+                    D_8010A288_water_whirled += 7;
+                    if (D_8010A288_water_whirled > 110) {
+                        D_8010A288_water_whirled = 110;
+                    }
+                }
+                func_80106A58_water_whirled();
+                break;
+            case 3:
+                if (time == 15.0) {
+                    func_8004AEF0_main((s16)D_8010A28C_water_whirled[0], 30);
+                    func_8004AEF0_main((s16)D_8010A28C_water_whirled[1], 30);
+                    func_8004AEF0_main((s16)D_8010A28C_water_whirled[2], 30);
+                    func_8004AEF0_main((s16)D_8010A28C_water_whirled[3], 30);
+                    D_8010A28C_water_whirled[0] = -1;
+                    D_8010A28C_water_whirled[1] = -1;
+                    D_8010A28C_water_whirled[2] = -1;
+                    D_8010A28C_water_whirled[3] = -1;
+                }
+                if (D_8010A280_water_whirled == -1) {
+                    D_8010A2AC_water_whirled[6] = 4;
+                } else {
+                    D_8010A288_water_whirled += 3;
+                    if (D_8010A288_water_whirled > 127) {
+                        D_8010A288_water_whirled = 127;
+                    }
+                }
+                func_8010698C_water_whirled();
+                break;
+            case 4:
+                if (D_8010A280_water_whirled != -1 && D_800EB934_minigame == 1) {
+                    func_8004AC98_main(GwPlayer[D_8010A280_water_whirled].chr + 0x290, D_8010A280_water_whirled);
+                }
+                if (time >= 150) {
+                    D_8010A288_water_whirled -= 4;
+                    if (D_8010A288_water_whirled < 0) {
+                        D_8010A288_water_whirled = 0;
+                    }
+                }
+                func_8010698C_water_whirled();
+                break;
+            case 5:
+                WipeCreateOut(0, 20);
+                obj->func = (void (*)(omObjData *))func_8010616C_water_whirled;
+                break;
+        }
+        for (i = 0; i < D_800EC280_minigame; i++) {
+            ((WaterWhirledPlayerWork *)D_800EC598_minigame[i]->data)->turn = CRot.y;
+        }
+        if (D_800D530C_main == 1) {
+            WipeCreateOut(0, 20);
+            HuAudSeqFadeOut(30);
+            func_8004AB0C_main(30);
+            obj->func = (void (*)(omObjData *))func_8010616C_water_whirled;
+        }
+        if (D_8010A284_water_whirled != 0) {
+            func_8004AAD0_main(D_8010A286_water_whirled, D_8010A28B_water_whirled);
+        }
+    }
+}
 
 typedef struct WaterWhirledMgWork {
     char pad0[3];
@@ -1201,11 +1377,10 @@ void func_801098AC_water_whirled(omObjData *obj) {
     }
 }
 
-typedef struct WaterWhirledGate
-{
-  Vec a;
-  Vec b;
-  Vec c;
+typedef struct WaterWhirledGate {
+    Vec a;
+    Vec b;
+    Vec c;
 } WaterWhirledGate;
 extern s32 D_8010A240_water_whirled[];
 extern s32 D_8010A270_water_whirled[];
@@ -1235,8 +1410,7 @@ void func_80109E2C_water_whirled(omObjData *obj) {
             if (side == 1) {
                 D_8010A240_water_whirled[player]++;
             }
-        } else
-        if (side == 0) {
+        } else if (side == 0) {
             D_8010A240_water_whirled[player]--;
         }
         if (D_8010A240_water_whirled[player] < 0) {
@@ -1268,11 +1442,9 @@ void func_80109E2C_water_whirled(omObjData *obj) {
     }
     if (D_8010A270_water_whirled[player] >= 5) {
         func_8010956C_water_whirled(player);
-    } else
-    if (work->turn >= 0.0f) {
+    } else if (work->turn >= 0.0f) {
         func_80109340_water_whirled(player, (D_8010A270_water_whirled[player] < 5) ? (D_8010A270_water_whirled[player] + 1) : (5));
     } else {
         func_80109458_water_whirled(player);
     }
 }
-
