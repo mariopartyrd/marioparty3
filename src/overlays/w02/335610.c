@@ -503,6 +503,20 @@ UnkBoard8 *func_800F2C48_shared_board(s16, s16);
 void func_800F2CA4_shared_board(UnkBoard8 *);
 s16 MBPlayerTurnGet(void);
 
+extern s16 D_8011D9A4_w02[20];
+
+// Sets a model's rotation matrix to a turn of "angle" degrees around the Z axis.
+#define MODEL_MTX_ROT_Z(obj, angle)                                                                                       \
+    sincosdf(angle, &HmfModelData[(obj)->omObj1->model[0]].mtx[1], &HmfModelData[(obj)->omObj1->model[0]].mtx[0]);        \
+    HmfModelData[(obj)->omObj1->model[0]].mtx[4] = -HmfModelData[(obj)->omObj1->model[0]].mtx[1];                         \
+    HmfModelData[(obj)->omObj1->model[0]].mtx[5] = HmfModelData[(obj)->omObj1->model[0]].mtx[0];                          \
+    HmfModelData[(obj)->omObj1->model[0]].mtx[2] = HmfModelData[(obj)->omObj1->model[0]].mtx[3] =                         \
+        HmfModelData[(obj)->omObj1->model[0]].mtx[7] = HmfModelData[(obj)->omObj1->model[0]].mtx[6] =                     \
+            HmfModelData[(obj)->omObj1->model[0]].mtx[8] = HmfModelData[(obj)->omObj1->model[0]].mtx[9] =                 \
+                HmfModelData[(obj)->omObj1->model[0]].mtx[11] = HmfModelData[(obj)->omObj1->model[0]].mtx[12] =           \
+                    HmfModelData[(obj)->omObj1->model[0]].mtx[13] = HmfModelData[(obj)->omObj1->model[0]].mtx[14] = 0.0f; \
+    HmfModelData[(obj)->omObj1->model[0]].mtx[10] = HmfModelData[(obj)->omObj1->model[0]].mtx[15] = 1.0f;
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -7615,7 +7629,107 @@ void func_80119DB0_w02(void) {
     D_800A12D8_main = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_8011B038_w02);
+void func_8011B038_w02(s16 masu) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+    SpaceData *space = MBMasuGet(0x72);
+    SpaceData *destSpace;
+    Vec2f scr;
+    Vec focus;
+    Vec target;
+    Object *obj;
+    void *vib;
+    s32 offScreen;
+    s32 dest;
+    s32 i;
+
+    dest = 0;
+    for (i = 0; i < ARRAY_COUNTU(D_8011D9A4_w02); i += 2) {
+        if (D_8011D9A4_w02[i] == masu) {
+            dest = D_8011D9A4_w02[i + 1];
+            break;
+        }
+    }
+    destSpace = MBMasuGet(dest);
+    MBCamera3Dto2D(&space->coords, &scr);
+    if (scr.x >= 24.0f && scr.x <= 296.0f && scr.y >= 12.0f && scr.y <= 228.0f) {
+        offScreen = 0;
+        HuVecCopy3F(&target, &space->coords);
+        HuVecCopy3F(&focus, &player->player_obj->coords);
+        MBCameraFocusModeSet(4);
+        MBCameraFocusVecSet(&focus);
+        HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&focus, &target, &focus, 20));
+        HuPrcChildWait();
+    } else {
+        offScreen = 1;
+        WipeCreateOut(4, 16);
+        while (WipeStatGet() != 0) {
+            HuPrcVSleep();
+        }
+        HuVecCopy3F(&focus, &space->coords);
+        MBCameraFocusModeSet(4);
+        MBCameraFocusVecSet(&focus);
+        func_800E9AF0_shared_board(&focus, 0);
+        HuPrcVSleep();
+        WipeCreateIn(4, 16);
+        while (WipeStatGet() != 0) {
+            HuPrcVSleep();
+        }
+    }
+    MBDlgWinExec(0x3A, 0x500);
+    HuVecAdd(&target, &player->player_obj->coords, &destSpace->coords);
+    HuVecMulScalar(&target, 0.5f, &target);
+    if (offScreen == 0) {
+        HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&focus, &target, &focus, 20));
+        HuPrcChildWait();
+    } else {
+        WipeCreateOut(4, 16);
+        while (WipeStatGet() != 0) {
+            HuPrcVSleep();
+        }
+        HuVecCopy3F(&focus, &target);
+        func_800E9AF0_shared_board(&focus, 0);
+        HuPrcVSleep();
+        WipeCreateIn(4, 16);
+        while (WipeStatGet() != 0) {
+            HuPrcVSleep();
+        }
+    }
+    obj = MBModelFileCreate(0x13016A, -1, 1.0f, 0.0f, NULL);
+    HuVecCopy3F(&obj->coords, &player->player_obj->coords);
+    obj->velocity.x = 150.0f;
+    for (i = 90; i <= 180; i += 3) {
+        obj->velocity.x = sindf(i) * 150.0f;
+        MODEL_MTX_ROT_Z(obj, 180 - i)
+        HuPrcVSleep();
+    }
+    func_800EB24C_shared_board(dest, &player->clink, &player->cidx);
+    MBMoveMasuSet(MBPlayerTurnGet(), player->clink, player->cidx);
+    for (i = 0; i < 4; i++) {
+        if (MBPlayerTurnGet() != i) {
+            MBPlayerPosFixSet(i, 5);
+        }
+    }
+    HuAudFXPlay(0x191);
+    vib = MBPlayerVibrateObjCreate(-1, 2, 5);
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&player->player_obj->coords, &destSpace->coords, &player->player_obj->coords, 18));
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&obj->coords, &destSpace->coords, &obj->coords, 18));
+    for (i = 0; i <= 180; i += 10) {
+        obj->velocity.x = sindf(i) * 50.0f;
+        MODEL_MTX_ROT_Z(obj, -sindf(i) * 30.0f)
+        player->player_obj->velocity.x = sindf(i) * 50.0f;
+        HuPrcVSleep();
+    }
+    MBPlayerVibrateObjKill(vib);
+    player->player_obj->velocity.x = 0.0f;
+    for (i = 0; i <= 90; i += 10) {
+        obj->velocity.x = sindf(i) * 150.0f;
+        MODEL_MTX_ROT_Z(obj, i)
+        HuPrcVSleep();
+    }
+    MBModelKill(obj);
+    MBCameraFocusModeSet(3);
+    HuPrcSleep(5);
+}
 
 void func_8011B8A0_w02(void) {
     GW_PLAYER *player = MBPlayerGet(-1);
