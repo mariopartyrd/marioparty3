@@ -436,6 +436,10 @@ void func_8010AA88_mstory4(omObjData *arg0, omObjData *arg1);
 void func_8010ABD0_mstory4(s32 arg0, s32 arg1);
 void func_8010AC84_mstory4(s32 index);
 
+extern s16 D_80111C00_mstory4;
+void func_80111430_mstory4(s16, f32, f32, f32, s16, s32);
+void func_80111740_mstory4(s16);
+
 PathInfo *func_8010AE20_mstory4(Vec *pts, s16 flags) {
     PathInfo *info;
     Vec *a;
@@ -2197,7 +2201,96 @@ void func_80110DB0_mstory4(f32 x, f32 y, f32 z, s16 arg3) {
     work->unk_00 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mstory4/4C8050", func_80110E3C_mstory4);
+void func_80110E3C_mstory4(void) {
+    MStory4PosWork *work = HuPrcCurrentGet()->user_data;
+    s16 models[3];
+    s16 model;
+    HmfData *hmf;
+    HmfModelData_Unk64_Unk60_Unk54_Struct *face;
+    PtclEnt *ent;
+    s16 num;
+    s16 n;
+    s16 i;
+    s16 j;
+    f32 rangeX;
+    f32 rangeY;
+    f32 rangeZ;
+    f32 t;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    model = func_8000B108_main(0xB0034, 0x28C);
+    models[0] = model;
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    hmf = HmfModelData[model].hmf;
+    for (j = 0; j < hmf->unk10; j++) {
+        num = hmf->unk60[j].unk22;
+        face = hmf->unk60[j].unk54;
+        for (i = 0; i < num; i++, face++) {
+            face->unk00 |= 0x80;
+        }
+    }
+    HuPrcVSleep();
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_80013390_main(model, -1, 0, func_80111740_mstory4);
+    func_800138EC_main(model, 8, 8);
+    func_80013954_main(model, 0);
+    ent = ((PtclWork *)HmfModelData[model].unkBC)->entries;
+    n = hmf->unk1A;
+    for (i = 0; i < n; i++, ent++) {
+        ent->scale = ent->pos.x = ent->pos.y = ent->pos.z = 0.0f;
+    }
+    HuPrcVSleep();
+    models[1] = func_8000B108_main(0xB004B, 0x29D);
+    func_8001C814_main(models[1], 2, 2);
+    Hu3DModelScaleSet(models[1], 0.2f, 0.2f, 0.2f);
+    models[2] = func_8000B108_main(0xB004C, 0x29D);
+    Hu3DModelScaleSet(models[2], 0.4f, 0.4f, 0.4f);
+    HuPrcSleep(work->unk_02);
+    func_8001C258_main(model, 4, 0);
+    while (TRUE) {
+        HuPrcVSleep();
+        rangeX = (rand8() & 0xFF) * 50 >> 8;
+        rangeX = (rangeX + 100.0f) * D_80111C00_mstory4;
+        rangeY = ((rand8() & 0xFF) * 150 >> 8) + 50;
+        rangeZ = (rand8() & 0xFF) * 150 >> 8;
+        rangeX *= 2.0f;
+        rangeY *= 2.0f;
+        rangeZ *= 2.0f;
+        D_80111C00_mstory4 *= -1;
+        func_8001C258_main(models[1], 4, 0);
+        for (i = 0; i < 21; i++) {
+            t = i / 20.0f;
+            x = rangeX * sindf(t * 90.0f) + work->pos.x;
+            y = rangeY * sindf(t * 135.0f + 45.0f) - rangeY * sindf(45.0f) + work->pos.y;
+            z = rangeZ * sindf(t * 90.0f) + work->pos.z;
+            Hu3DModelPosSet(models[1], x, y, z);
+            HuPrcVSleep();
+        }
+        func_8001C258_main(models[1], 4, 4);
+        HuPrcSleep(5);
+        if (rand8() & 3) {
+            func_8001C258_main(models[2], 4, 0);
+            func_8001C6A8_main(models[2], 0.0f);
+            func_8001C92C_main(models[2], 3.0f);
+            Hu3DModelPosSet(models[2], x, y, z);
+            for (i = 0; i < 8; i++) {
+                func_80111430_mstory4(model, x, y, z, n / 8, i & 3);
+                HuPrcVSleep();
+            }
+            func_8001C258_main(models[2], 4, 4);
+        } else {
+            for (i = 0; i < 8; i++) {
+                func_80111430_mstory4(model, x, y, z, n / 8, i & 3);
+                HuPrcVSleep();
+            }
+        }
+        HuPrcSleep(25);
+    }
+}
 
 void func_80111430_mstory4(s16 model, f32 x, f32 y, f32 z, s16 count, s32 random) {
     f32 step = 360.0f / count;
