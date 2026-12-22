@@ -1910,7 +1910,30 @@ void func_8010AC3C_modesel(void) {
     func_801064D4_modesel(10, 0.0f, func_8010EC74_modesel(pos.x - p.x, pos.z - p.z), 0.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_8010ACA8_modesel);
+void func_8010ACA8_modesel(omObjData *obj) {
+    Vec pos;
+    s32 idx = 10;
+    s32 cnt = obj->work[0];
+    f32 h = cnt * (1.0f / 255.0f);
+    f32 ty;
+
+    if (h < 1.0) {
+        ty = h;
+    } else {
+        ty = 1.0f;
+    }
+    pos.x = D_80110CE4_modesel.x;
+    pos.y = D_80110CE4_modesel.y - (h * 400.0f);
+    pos.z = D_80110CE4_modesel.z;
+    func_8010653C_modesel(idx, pos.x, pos.y, pos.z);
+    cnt += 20;
+    func_8010AC3C_modesel();
+    if (cnt >= 256) {
+        omDelObj(obj);
+        func_801066FC_modesel(idx);
+    }
+    obj->work[0] = cnt;
+}
 
 void func_8010AD74_modesel(omObjData *obj) {
     s32 frame = obj->work[0];
