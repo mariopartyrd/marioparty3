@@ -155,9 +155,9 @@ void func_800E6F0C_minigame(s32);
 void func_8000CFA4_main(s16, f32, f32, f32);
 
 typedef struct DorrieDipState {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
+    /* 0x00 */ s32 timer;
+    /* 0x04 */ s32 index;
+    /* 0x08 */ s32 active;
 } DorrieDipState;
 extern u16 D_800A11DC_main[];
 extern DorrieDipState D_8010A254_dorrie_dip;
@@ -1286,9 +1286,9 @@ void func_80109978_dorrie_dip(void) {
             }
             break;
     }
-    D_8010A254_dorrie_dip.unk0 = 8;
-    D_8010A254_dorrie_dip.unk4 = slot;
-    D_8010A254_dorrie_dip.unk8 = 0;
+    D_8010A254_dorrie_dip.timer = 8;
+    D_8010A254_dorrie_dip.index = slot;
+    D_8010A254_dorrie_dip.active = 0;
 }
 
 void func_80109C14_dorrie_dip(omObjData *);
@@ -1352,12 +1352,6 @@ void func_80109E1C_dorrie_dip(s32 index) {
     func_8001C814_main(D_8010A260_dorrie_dip->model[index], 2, 2);
 }
 
-typedef struct DorrieDipCountdown {
-    /* 0x00 */ s32 timer;
-    /* 0x04 */ s32 index;
-    /* 0x08 */ s32 active;
-} DorrieDipCountdown;
-extern DorrieDipCountdown D_8010A254_dorrie_dip;
 
 void func_80109F00_dorrie_dip(void) {
     DorriePlayerWork *work = D_800EC598_minigame[0]->data;
