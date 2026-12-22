@@ -34,3 +34,5 @@ venv/
 .claude/commands/personal/
 .claudeignore
 CLAUDE.local.md
+# local symlink to the shared virtualenv
+venv
