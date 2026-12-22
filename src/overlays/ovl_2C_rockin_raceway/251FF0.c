@@ -387,6 +387,15 @@ void func_8007E040_main(Mtx *m, Mtx *n, Mtx *res);
 
 f32 func_8010E840_rockin_raceway(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
+extern s32 D_801115FC_rockin_raceway;
+extern s32 D_80111AC0_rockin_raceway;
+extern s16 D_80111B3A_rockin_raceway;
+void func_80109D00_rockin_raceway(s32 arg0);
+void func_80109D54_rockin_raceway(s32 arg0);
+void func_8010B5DC_rockin_raceway(s32 *times);
+RacewayEntry644 *func_8010D944_rockin_raceway(s32 index);
+f32 func_8010E7C8_rockin_raceway(f32 arg0, f32 arg1, f32 arg2);
+
 void func_801059A0_rockin_raceway(void) {
     u8 cam;
 
@@ -2980,7 +2989,157 @@ RacewayEntry644 *func_8010D944_rockin_raceway(s32 index) {
     return &D_80111C50_rockin_raceway[index];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010D9C4_rockin_raceway);
+void func_8010D9C4_rockin_raceway(s32 no) {
+    s32 times[2];
+    RacewayEntry644 *entry;
+    RacewayEntry644 *prevEntry;
+    RacewayEntry2C *car;
+    RacewayEntry2C *prev;
+    RacewayEntry2C *prev2;
+    RacewayCourseSave *course;
+    RacewayCourseSave *prevCourse;
+    RacewayModelSave *save;
+    RacewayModelSave *prevSave;
+    RacewayModelRef *spark;
+    HmfModel *model;
+    omObjData *obj;
+    f32 t;
+    s32 i;
+    s32 j;
+
+    if (D_801115FC_rockin_raceway != no) {
+        D_801115FC_rockin_raceway = no;
+        D_80111AC0_rockin_raceway = 0;
+    } else {
+        D_80111AC0_rockin_raceway++;
+    }
+    t = D_80111AC0_rockin_raceway / 4.5f;
+    if (t >= 1.0f) {
+        t = 1.0f;
+    } else if (t <= 0.0f) {
+        t = 0.0f;
+    }
+    entry = func_8010D944_rockin_raceway(no);
+    times[0] = entry->time;
+    times[1] = D_80111AE8_rockin_raceway;
+    func_8010B5DC_rockin_raceway(times);
+    func_80109D00_rockin_raceway((s32)entry->order);
+    func_80109D54_rockin_raceway((s32)times);
+    for (i = 0; i < 4; i++) {
+        car = &entry->unk014[i];
+        obj = D_800EC598_minigame[i];
+        if (no - 1 < 0) {
+            prev = car;
+        } else {
+            prevEntry = func_8010D944_rockin_raceway(no - 1);
+            prev = &prevEntry->unk014[i];
+        }
+        obj->trans.x = func_8010E7C8_rockin_raceway(t, prev->unk00, car->unk00);
+        obj->trans.y = func_8010E7C8_rockin_raceway(t, prev->unk04, car->unk04);
+        obj->trans.z = func_8010E7C8_rockin_raceway(t, prev->unk08, car->unk08);
+        obj->rot.x = func_8010E7E0_rockin_raceway(t, prev->unk0C, car->unk0C);
+        obj->rot.y = func_8010E7E0_rockin_raceway(t, prev->unk10, car->unk10);
+        obj->rot.z = func_8010E7E0_rockin_raceway(t, prev->unk14, car->unk14);
+        obj->scale.x = func_8010E7C8_rockin_raceway(t, prev->scale.x, car->scale.x);
+        obj->scale.y = func_8010E7C8_rockin_raceway(t, prev->scale.y, car->scale.y);
+        obj->scale.z = func_8010E7C8_rockin_raceway(t, prev->scale.z, car->scale.z);
+    }
+    if (D_80111B3A_rockin_raceway != 0) {
+        for (i = 0; i < 4; i++) {
+            for (j = 0; j < 2; j++) {
+                if (no - (j + 1) < 0) {
+                    prev = &entry->unk014[i];
+                } else {
+                    prevEntry = func_8010D944_rockin_raceway(no - (j + 2));
+                    prev = &prevEntry->unk014[i];
+                }
+                if (no - (j + 2) < 0) {
+                    prev2 = prev;
+                } else {
+                    prevEntry = func_8010D944_rockin_raceway(no - (j + 3));
+                    prev2 = &prevEntry->unk014[i];
+                }
+                model = &HmfModelData[D_800EC598_minigame[i]->model[j + 3]];
+                if (D_80111B3C_rockin_raceway[j].entry[i].unk02 != 0) {
+                    if (D_80111B3C_rockin_raceway[j].entry[i].unk00 != 0) {
+                        model->pos.x = D_80111B3C_rockin_raceway[j].entry[i].trans.x;
+                        model->pos.y = D_80111B3C_rockin_raceway[j].entry[i].trans.y;
+                        model->pos.z = D_80111B3C_rockin_raceway[j].entry[i].trans.z;
+                        model->rot.x = D_80111B3C_rockin_raceway[j].entry[i].rot.x;
+                        model->rot.y = D_80111B3C_rockin_raceway[j].entry[i].rot.y;
+                        model->rot.z = D_80111B3C_rockin_raceway[j].entry[i].rot.z;
+                        model->scale.x = D_80111B3C_rockin_raceway[j].entry[i].scale.x;
+                        model->scale.y = D_80111B3C_rockin_raceway[j].entry[i].scale.y;
+                        model->scale.z = D_80111B3C_rockin_raceway[j].entry[i].scale.z;
+                        D_80111B3C_rockin_raceway[j].entry[i].unk00--;
+                    } else {
+                        model->pos.x = func_8010E7C8_rockin_raceway(t, prev2->unk00, prev->unk00);
+                        model->pos.y = func_8010E7C8_rockin_raceway(t, prev2->unk04, prev->unk04);
+                        model->pos.z = func_8010E7C8_rockin_raceway(t, prev2->unk08, prev->unk08);
+                        model->rot.x = func_8010E7E0_rockin_raceway(t, prev2->unk0C, prev->unk0C);
+                        model->rot.y = func_8010E7E0_rockin_raceway(t, prev2->unk10, prev->unk10);
+                        model->rot.z = func_8010E7E0_rockin_raceway(t, prev2->unk14, prev->unk14);
+                        model->scale.x = func_8010E7C8_rockin_raceway(t, prev2->scale.x, prev->scale.x);
+                        model->scale.y = func_8010E7C8_rockin_raceway(t, prev2->scale.y, prev->scale.y);
+                        model->scale.z = func_8010E7C8_rockin_raceway(t, prev2->scale.z, prev->scale.z);
+                    }
+                }
+            }
+        }
+    }
+    if (no - 1 < 0) {
+        prevEntry = entry;
+    } else {
+        prevEntry = func_8010D944_rockin_raceway(no - 1);
+    }
+    course = entry->course;
+    prevCourse = prevEntry->course;
+    for (i = 1; i < 13; i++, course++, prevCourse++) {
+        if (D_80111B4C_rockin_raceway->model[i] != -1) {
+            model = &HmfModelData[D_80111B4C_rockin_raceway->model[i]];
+            model->unk18 = course->unk00;
+            model->unk40 = func_8010E7C8_rockin_raceway(t, prevCourse->time, course->time);
+            model->unk44 = 0.0f;
+            model->pos.x = course->pos.x;
+            model->pos.y = course->pos.y;
+            model->pos.z = course->pos.z;
+            model->rot.x = course->rot.x;
+            model->rot.y = course->rot.y;
+            model->rot.z = course->rot.z;
+            model->scale.x = course->scale.x;
+            model->scale.y = course->scale.y;
+            model->scale.z = course->scale.z;
+        }
+    }
+    save = entry->spark;
+    prevSave = prevEntry->spark;
+    spark = D_80111B5C_rockin_raceway;
+    for (i = 0; i < 16; i++, spark++, save++, prevSave++) {
+        if (spark->model != -1) {
+            model = &HmfModelData[spark->model];
+            spark->unk0 = save->unk0;
+            model->unk18 = save->unk4;
+            spark->unk4 = save->unk8;
+            spark->unk8 = save->unkC;
+            func_8010FA78_rockin_raceway(spark->model, func_80055194_main(D_80111B68_rockin_raceway->unk04), spark->unk4, &D_801114D4_rockin_raceway);
+            if (prevSave->unk0 != 0) {
+                model->pos.x = func_8010E7C8_rockin_raceway(t, prevSave->pos.x, save->pos.x);
+                model->pos.y = func_8010E7C8_rockin_raceway(t, prevSave->pos.y, save->pos.y);
+                model->pos.z = func_8010E7C8_rockin_raceway(t, prevSave->pos.z, save->pos.z);
+            } else {
+                model->pos.x = save->pos.x;
+                model->pos.y = save->pos.y;
+                model->pos.z = save->pos.z;
+            }
+            model->rot.x = save->rot.x;
+            model->rot.y = save->rot.y;
+            model->rot.z = save->rot.z;
+            model->scale.x = save->scale.x;
+            model->scale.y = save->scale.y;
+            model->scale.z = save->scale.z;
+        }
+    }
+}
 
 void func_8010E08C_rockin_raceway(s32 no) {
     RacewayEntry2C *entry;
