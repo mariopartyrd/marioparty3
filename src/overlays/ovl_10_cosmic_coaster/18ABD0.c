@@ -55,8 +55,11 @@ typedef struct CcSpeedMeter {
     /* 0x00 */ char unk00[8];
     /* 0x08 */ u16 needle[2];
     /* 0x0C */ u16 marks[2][2];
-    /* 0x14 */ char unk14[8];
+    /* 0x14 */ char unk14[2];
+    /* 0x16 */ s16 seg[2];
+    /* 0x1A */ char unk1A[2];
     /* 0x1C */ f32 angle[2];
+    /* 0x24 */ u16 count[2];
 } CcSpeedMeter;
 extern omObjData *D_8010C3C0_cosmic_coaster;
 extern f32 D_8010BB38_cosmic_coaster[];
@@ -320,7 +323,34 @@ void func_801063CC_cosmic_coaster(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80106530_cosmic_coaster);
+void func_80106530_cosmic_coaster(s16 lane) {
+    /* the first two reads go through an s32 copy of lane to match */
+    s32 l = lane;
+    CcSpeedMeter *meter = D_8010C3C0_cosmic_coaster->data;
+    s32 seg = meter->seg[l];
+    s32 count = meter->count[l];
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        Hu3DModelPosSet(D_8010C3C0_cosmic_coaster->model[lane * 4 + seg], 0.0f, 0.0f, meter->angle[lane] - i * 3000.0f);
+        if (++count >= 23) {
+            func_8001C258_main(D_8010C3C0_cosmic_coaster->model[lane * 4 + seg], 4, 4);
+        } else {
+            func_8001C258_main(D_8010C3C0_cosmic_coaster->model[lane * 4 + seg], 4, 0);
+        }
+        if (++seg >= 4) {
+            seg -= 4;
+        }
+    }
+    if (meter->angle[lane] >= 6300.0f) {
+        meter->angle[lane] -= 3000.0f;
+        if (++meter->seg[lane] >= 4) {
+            meter->seg[lane] -= 4;
+        }
+        meter->count[lane]++;
+    }
+}
+
 
 void func_80106720_cosmic_coaster(s32 arg0) {
     func_80106758_cosmic_coaster(arg0, 0);
