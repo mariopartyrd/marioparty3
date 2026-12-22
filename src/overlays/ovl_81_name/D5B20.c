@@ -238,7 +238,19 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EE468_name_81
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EE74C_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EEC40_name_81);
+s32 func_800EEC40_name_81(Vec *pos) {
+    D_801011F0_name_81 = (s32)func_800D8010_name_81(0x3E, NULL);
+    func_800D8944_name_81((Object *)D_801011F0_name_81);
+    HuVecCopy3F(&((Object *)D_801011F0_name_81)->coords, pos);
+    ((Object *)D_801011F0_name_81)->velocity.x = 120.0f;
+    do {
+        ((Object *)D_801011F0_name_81)->velocity.x -= 2.5f;
+        HuPrcVSleep();
+    } while (((Object *)D_801011F0_name_81)->velocity.x >= 30.0f);
+    D_801011F4_name_81 = func_800EDEC4_name_81((omObjData *)D_801011F0_name_81, 5.0f, 2.0f);
+    return D_801011F0_name_81;
+}
+
 
 s32 func_800EED24_name_81(void) {
     return D_801011F0_name_81;

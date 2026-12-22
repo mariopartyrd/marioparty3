@@ -46,6 +46,7 @@ void func_80106428_game_guys_roulette(omObjData *);
 void func_801068E8_game_guys_roulette(omObjData *);
 void func_801069DC_game_guys_roulette(omObjData *);
 void func_80106B74_game_guys_roulette(omObjData *);
+extern u8 D_8010AAD8_game_guys_roulette;
 void func_80106C58_game_guys_roulette(omObjData *);
 void func_80106DD8_game_guys_roulette(omObjData *);
 void func_80106EA4_game_guys_roulette(omObjData *);
@@ -297,7 +298,22 @@ void func_801068E8_game_guys_roulette(omObjData *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801069DC_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106B74_game_guys_roulette);
+typedef struct RouletteModelTable {
+    /* 0x00 */ s32 file[8];
+} RouletteModelTable;
+extern RouletteModelTable D_8010A710_game_guys_roulette;
+
+void func_80106B74_game_guys_roulette(omObjData *obj) {
+    RouletteModelTable table = D_8010A710_game_guys_roulette;
+
+    obj->model[0] = func_8000B108_main(table.file[D_8010AAD8_game_guys_roulette] | 0x210000, 0x2B9);
+    omSetTra(obj, 0.0f, 0.0f, 0.0f);
+    omSetRot(obj, 15.0f, 0.0f, 0.0f);
+    omSetSca(obj, 1.0f, 1.0f, 1.0f);
+    func_8001C8A8_main(obj->model[0], 0);
+    obj->func = NULL;
+}
+
 
 void func_80106C58_game_guys_roulette(omObjData *obj) {
     f32 x;
@@ -575,7 +591,6 @@ typedef struct RouletteResultState {
     u8 state;
 } RouletteResultState;
 extern s16 D_8010A67C_game_guys_roulette;
-extern u8 D_8010AAD8_game_guys_roulette;
 extern char D_8010A810_game_guys_roulette[];
 extern char D_8010A7D0_game_guys_roulette[];
 extern char *D_8010A680_game_guys_roulette[];
