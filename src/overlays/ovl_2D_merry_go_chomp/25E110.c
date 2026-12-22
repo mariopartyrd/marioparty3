@@ -140,6 +140,8 @@ typedef struct MerryGoChompPathPoint {
 } MerryGoChompPathPoint; // sizeof 0x24
 extern MerryGoChompPathPoint D_8010C420_merry_go_chomp[];
 
+void func_801090B0_merry_go_chomp(omObjData *);
+
 void func_801059A0_merry_go_chomp(void) {
     func_8010C030_merry_go_chomp();
 }
@@ -853,7 +855,48 @@ void func_801090B0_merry_go_chomp(omObjData *obj) {
     obj->func = func_80108A88_merry_go_chomp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109420_merry_go_chomp);
+void func_80109420_merry_go_chomp(void) {
+    s8 pool[4];
+    MerryGoChompEntry84 *entry;
+    omObjData *obj;
+    u16 player = 0;
+    s8 i;
+    s8 j;
+    s8 k;
+
+    for (i = 0; i < 4; i++) {
+        pool[i] = i;
+    }
+    for (i = 0; i < 4; i++) {
+        switch (i) {
+            case 0:
+                player = 0;
+                break;
+            case 1:
+                player = 1;
+                break;
+            case 2:
+                player = 2;
+                break;
+            case 3:
+                player = 3;
+                break;
+        }
+        entry = &D_8010C794_merry_go_chomp[i];
+        obj = omAddObj(800, 3, 12, -1, func_801090B0_merry_go_chomp);
+        obj->work[0] = player;
+        entry->obj = obj;
+        k = func_80105CE4_merry_go_chomp(4 - i);
+        obj->work[1] = pool[k];
+        pool[k] = -1;
+        for (j = 1; j < 4 - i; j++) {
+            if (pool[j - 1] == -1) {
+                pool[j - 1] = pool[j];
+                pool[j] = -1;
+            }
+        }
+    }
+}
 
 void func_80109604_merry_go_chomp(void) {
     s8 i;
