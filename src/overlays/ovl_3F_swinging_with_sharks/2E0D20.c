@@ -6,7 +6,15 @@ extern s16 D_8010B938_swinging_with_sharks;
 extern s16 D_8010BB48_swinging_with_sharks;
 
 typedef struct SharksMotion {
-    /* 0x00 */ char unk00[0x4C];
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[0x1C];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ char unk3C[0x10];
     /* 0x4C */ f32 mtx[4][4];
 } SharksMotion;
 SharksMotion *func_8001D33C_main(s16, char *);
@@ -125,6 +133,48 @@ extern f32 D_8010B9B0_swinging_with_sharks;
 extern Vec D_8010B9C4_swinging_with_sharks;
 
 extern s16 D_8010B76C_swinging_with_sharks;
+
+typedef struct SharksPathPoint {
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 dist;
+} SharksPathPoint; // sizeof 0x1C
+
+typedef struct SharksSwimmer {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[0xE];
+    /* 0x14 */ Vec pos;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ s16 unk24;
+    /* 0x26 */ char unk26[0xA];
+} SharksSwimmer; // sizeof 0x30
+extern SharksSwimmer D_8010B9F0_swinging_with_sharks[];
+void Hu3DModelPosGet(s16, Vec *);
+s16 HmfAnimRead(HmfData *, s32, char *);
+void func_80032FF8_main(s32, u8);
+s16 func_8000CED8_main(s32, s32);
+void func_800138EC_main(s16, s32, s32);
+
+extern f32 D_8010B860_swinging_with_sharks[4][4];
+void func_8002367C_main(f32 (*dst)[4], f32 (*src)[4]);
+void func_80017C10_main(Mtx *, f32, f32, f32);
+void func_80108E50_swinging_with_sharks(f32 (*mtx)[4], f32 angle);
+
+void func_8002FD8C_main(s16, u8, char *, s32, s32);
+void func_8002FDCC_main(s16, u8, char *, s32, s32);
+
+extern SharksPathPoint *D_8010B760_swinging_with_sharks[];
+extern s16 D_8010B768_swinging_with_sharks;
+extern s16 D_8010BAEC_swinging_with_sharks;
+extern s16 D_8010BAEE_swinging_with_sharks;
+extern s16 D_8010BAF0_swinging_with_sharks[];
+s16 func_8000B13C_main(s32);
+f32 func_80109B04_swinging_with_sharks(SharksPathPoint *, f32);
+void func_80109C90_swinging_with_sharks(SharksPathPoint *, s16, f32);
+
+void func_8001F9E4_main(s16, u8);
 
 void func_801059A0_swinging_with_sharks(void) {
     s32 i;
@@ -554,7 +604,31 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B7C8_swinging_with_sharks);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801077C4_swinging_with_sharks);
+void func_801077C4_swinging_with_sharks(void) {
+    s16 i;
+    s16 *model;
+    s16 *shadow;
+    SharksSwimmer *swimmer;
+
+    for (i = 0; i < 5; i++) {
+        swimmer = &D_8010B9F0_swinging_with_sharks[i];
+        swimmer->model = D_8010B8E0_swinging_with_sharks[i + 3];
+        Hu3DModelPosGet(swimmer->model, &swimmer->pos);
+        swimmer->unk20 = rand8() & 0xF8;
+        swimmer->unk02 = 0;
+        swimmer->unk04 = 30;
+        model = &D_8010B8E0_swinging_with_sharks[i + 8];
+        func_80032FF8_main(HmfAnimRead(HmfModelData[*model].hmf, 0x21002C, "m259_30_000_DEF"), D_800A11D0_main[i]);
+        shadow = &D_8010B8E0_swinging_with_sharks[i + 18];
+        func_8001C448_main(*model);
+        func_8001C514_main(*model);
+        swimmer->unk24 = (u8)(rand8() & 0x3F);
+        func_8001FA68_main(*shadow);
+        func_8001C514_main(*shadow);
+    }
+    D_8010BAE6_swinging_with_sharks = func_8000CED8_main(0xB0004, 0x2A9);
+    func_800138EC_main(D_8010BAE6_swinging_with_sharks, 1, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80107954_swinging_with_sharks);
 
@@ -630,7 +704,28 @@ void func_80108B4C_swinging_with_sharks(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80108C08_swinging_with_sharks);
+void func_80108C08_swinging_with_sharks(f32 angle) {
+    SharksMotion *motion;
+    f32(*mtx)[4];
+    f32(*mtx2)[4];
+    s32 deg;
+
+    if (D_8010B42C_swinging_with_sharks != -1) {
+        deg = (s32)(angle + 360.0f) % 360;
+        if (deg > 180) {
+            deg = 360 - deg;
+        }
+        HuAudFXPitchSet(D_8010B42C_swinging_with_sharks, (s16)(deg * 6.6666665f));
+        func_8004AAD0_main(D_8010B42C_swinging_with_sharks, (s8)(127.0f - deg * 0.35f));
+    }
+    mtx = func_8001D33C_main(D_8010B8E4_swinging_with_sharks[0], D_8010B7C0_swinging_with_sharks)->mtx;
+    func_8002367C_main(mtx, D_8010B860_swinging_with_sharks);
+    func_80108E50_swinging_with_sharks(mtx, angle);
+    motion = func_8001D33C_main(D_8010B8E4_swinging_with_sharks[0], D_8010B7C8_swinging_with_sharks);
+    mtx2 = motion->mtx;
+    func_8002367C_main(mtx2, mtx);
+    func_80017C10_main(mtx2, motion->unk08, motion->unk0C, motion->unk10);
+}
 
 void func_80108DB0_swinging_with_sharks(Vec *arg0) {
     func_80108F20_swinging_with_sharks(D_8010B8E4_swinging_with_sharks[0], arg0,
@@ -810,9 +905,59 @@ void func_80109924_swinging_with_sharks(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80109950_swinging_with_sharks);
+void func_80109950_swinging_with_sharks(void) {
+    s16 model;
+    s16 index;
+    s16 side;
+    f32 total;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_80109B04_swinging_with_sharks);
+    if (D_8010B768_swinging_with_sharks == 0) {
+        model = D_8010BAEC_swinging_with_sharks = func_8000B108_main(0xA0154, 0x299);
+        D_8010BAEE_swinging_with_sharks = func_8000B13C_main(0xA0155);
+    } else {
+        model = Hu3DModelLink(D_8010BAEC_swinging_with_sharks);
+    }
+    func_8001C5B4_main(model, D_8010BAEE_swinging_with_sharks);
+    index = D_8010B768_swinging_with_sharks++;
+    D_8010BAF0_swinging_with_sharks[index] = model;
+    side = index % 2;
+    func_8001C814_main(model, 2, 2);
+    func_8001C6A8_main(model, index * 10);
+    Hu3DModelPosSet(model, 0.0f, -100.0f, 0.0f);
+    Hu3DModelRotSet(model, 0.0f, 90.0f, 0.0f);
+    total = func_80109B04_swinging_with_sharks(D_8010B760_swinging_with_sharks[side], 20.0f);
+    while (TRUE) {
+        func_80109C90_swinging_with_sharks(D_8010B760_swinging_with_sharks[side], model, total);
+        HuPrcVSleep();
+    }
+}
+
+f32 func_80109B04_swinging_with_sharks(SharksPathPoint *path, f32 speed) {
+    SharksPathPoint *prev = NULL;
+    f32 total = 0.0f;
+    SharksPathPoint *p;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+    s16 i;
+
+    for (i = 0, p = path; p->pos.x != 0.0f || p->pos.y != 0.0f || p->pos.z != 0.0f; i++, p = &path[i]) {
+        if (i > 0) {
+            dx = prev->pos.x - p->pos.x;
+            dy = prev->pos.y - p->pos.y;
+            dz = prev->pos.z - p->pos.z;
+            len = HuSqrtf(dx * dx + dy * dy + dz * dz);
+            if (len == 0.0f) {
+                len = speed * 10.0f;
+            }
+            total += len / speed;
+            p->dist = total;
+        }
+        prev = p;
+    }
+    return total;
+}
 
 f32 func_80018ACC_main(f32 *, f32 *, f32);
 
@@ -887,9 +1032,72 @@ void func_80109C90_swinging_with_sharks(f32 (*keys)[7], s16 model, f32 end) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_8010A0C0_swinging_with_sharks);
+void func_8010A0C0_swinging_with_sharks(void) {
+    s16 model = D_8010B8E0_swinging_with_sharks[47];
+    s16 cur = HmfModelData[model].unk02;
+    HmfModel *target;
+    HmfModel *m;
+    SharksMotion *motion;
+    f32 angle;
+    f32 dx;
+    f32 dy;
+    f32 dz;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_8010A260_swinging_with_sharks);
+    if (cur != D_8010B948_swinging_with_sharks[47]) {
+        func_8002FDCC_main(model, HmfModelData[model].unk02, "c162_000-atama", 0x4C, 0x46);
+        return;
+    }
+    target = &HmfModelData[D_8010B8E0_swinging_with_sharks[32]];
+    m = &HmfModelData[model];
+    dx = target->pos.x - m->pos.x;
+    dy = target->pos.y - m->pos.y;
+    dz = target->pos.z - m->pos.z;
+    angle = atan2df(dx, dz);
+    func_8002FD8C_main(model, HmfModelData[model].unk02, "c162_000-atama", 0x4C, 0x46);
+    motion = func_8001D33C_main(model, "c162_000-atama");
+    motion->unk14 = motion->unk38 = angle - m->rot.y;
+    func_8002FD8C_main(model, HmfModelData[model].unk02, "c162_000-atama", 0x4C, 0x45);
+    motion->unk10 = motion->unk34 = -atan2df(dy, dz);
+}
+
+void func_8010A260_swinging_with_sharks(void) {
+    s16 *id = &D_8010B8E0_swinging_with_sharks[33];
+    s16 model = *id--;
+    HmfModel *target = &HmfModelData[*id];
+    s16 alpha;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 len;
+    f32 t;
+    f32 dx;
+    f32 dz;
+
+    if (target->pos.y < 90.0f) {
+        alpha = (target->pos.y - 40.0f) / 50.0f * 102.0f;
+        if (alpha <= 0) {
+            alpha = 0;
+            func_8001C258_main(model, 4, 4);
+        }
+        func_8001F9E4_main(model, alpha);
+    } else {
+        func_8001C258_main(model, 4, 0);
+        func_8001F9E4_main(model, 102);
+    }
+    len = HuSqrtf(-1.3f * -1.3f + -1.0f * -1.0f + -1.3f * -1.3f);
+    x = -1.3f / len;
+    y = -1.0f / len;
+    z = -1.3f / len;
+    t = 1.0f / y;
+    if (t < 0.0f) {
+        t = -t;
+    }
+    x *= t;
+    z *= t;
+    dx = x * target->pos.y + target->pos.x;
+    dz = z * target->pos.y + target->pos.z;
+    Hu3DModelPosSet(model, dx, 0.0f, dz);
+}
 
 void func_8010A41C_swinging_with_sharks(void) {
     s16 *id = &D_8010B93C_swinging_with_sharks;

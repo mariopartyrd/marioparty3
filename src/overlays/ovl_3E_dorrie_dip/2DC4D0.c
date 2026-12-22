@@ -561,7 +561,27 @@ void func_801074CC_dorrie_dip(void) {
     omAddPrcObj(func_801074F8_dorrie_dip, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_801074F8_dorrie_dip);
+void func_801074F8_dorrie_dip(void) {
+    s32 i;
+
+    for (i = 0; i < 30; i++) {
+        CZoom += 34.7f;
+        CRot.x += -1.4466665f;
+        if (CRot.x < 301.6f) {
+            CRot.x = 301.6f;
+        }
+        Center.x += -0.09666667f;
+        Center.y += -3.0466666f;
+        Center.z += 2.7533333f;
+        HuPrcVSleep();
+    }
+    CZoom = 1541.0f;
+    CRot.x = 301.6f;
+    Center.x = -2.9f;
+    Center.y = 98.6f;
+    Center.z = 82.6f;
+    omDelPrcObj(NULL);
+}
 
 typedef struct DorrieDipFileTable {
     /* 0x00 */ s32 file[16];
