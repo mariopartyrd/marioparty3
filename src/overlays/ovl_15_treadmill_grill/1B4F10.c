@@ -57,7 +57,7 @@ extern omObjData *D_800EBE70_minigame[];
 extern u8 D_800EBEB0_minigame[];
 extern s16 D_800EC1B8_minigame;
 extern omObjData *D_800EC598_minigame[];
-extern u8 D_8010B03C_treadmill_grill[];
+extern D_80111B50_vine_with_me_Struct D_8010B03C_treadmill_grill;
 s32 func_8000B638_main(void);
 void func_80021BE0_main(void *, s32);
 void func_800E1490_minigame(u16);
@@ -70,6 +70,110 @@ void func_80108730_treadmill_grill(omObjData *);
 void func_80108888_treadmill_grill(omObjData *);
 void func_801089E0_treadmill_grill(void);
 void func_80108DE0_treadmill_grill(omObjData *);
+
+typedef struct TGPlayerWork {
+    /* 0x00 */ char pad00[0x38];
+    /* 0x38 */ f32 unk38;
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ f32 unk40;
+    /* 0x44 */ char pad44[4];
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char pad4C[4];
+    /* 0x50 */ u16 unk50;
+    /* 0x52 */ char pad52[1];
+    /* 0x53 */ s8 unk53;
+    /* 0x54 */ char pad54[3];
+    /* 0x57 */ s8 unk57;
+    /* 0x58 */ char pad58[1];
+    /* 0x59 */ s8 unk59;
+    /* 0x5A */ char pad5A[6];
+    /* 0x60 */ f32 unk60;
+} TGPlayerWork;
+
+typedef struct TGStageWork {
+    /* 0x00 */ char pad00[0x14];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char pad18[0x88];
+    /* 0xA0 */ f32 unkA0;
+    /* 0xA4 */ f32 unkA4;
+    /* 0xA8 */ f32 unkA8;
+    /* 0xAC */ f32 unkAC;
+} TGStageWork;
+extern u8 D_8010AF84_treadmill_grill[];
+extern Vec D_8010B000_treadmill_grill[];
+extern s32 D_8010B030_treadmill_grill[];
+extern f32 D_8010B0E8_treadmill_grill[];
+extern s32 D_8010B0F8_treadmill_grill[];
+extern s32 D_8010B108_treadmill_grill[];
+extern s32 D_8010B118_treadmill_grill[];
+extern s32 D_8010B2E0_treadmill_grill[][2];
+extern s32 D_8010B300_treadmill_grill;
+extern s32 D_8010B304_treadmill_grill;
+extern s32 D_8010B308_treadmill_grill;
+extern s32 D_8010B30C_treadmill_grill;
+s32 func_8010AA2C_treadmill_grill(f32, f32);
+f32 func_800E2ED4_minigame(f32 ax, f32 az, f32 bx, f32 bz);
+void func_800202FC_main(Vec *);
+
+typedef struct TreadmillPoseWork {
+    /* 0x00 */ char pad00[0x34];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ char pad38[4];
+    /* 0x3C */ f32 unk3C;
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char pad4C[4];
+    /* 0x50 */ u16 unk50;
+    /* 0x52 */ s8 unk52;
+    /* 0x53 */ char pad53[1];
+    /* 0x54 */ s8 unk54;
+    /* 0x55 */ char pad55[1];
+    /* 0x56 */ u16 index;
+    /* 0x58 */ char pad58[0x1C];
+    /* 0x74 */ f32 unk74;
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ s32 unk7C;
+    /* 0x80 */ char pad80[4];
+    /* 0x84 */ s32 unk84[9];
+    /* 0xA8 */ char padA8[4];
+} TreadmillPoseWork; // sizeof 0xAC
+
+typedef struct TreadmillCameraWork {
+    /* 0x00 */ char pad00[3];
+    /* 0x03 */ s8 unk03;
+    /* 0x04 */ s8 unk04;
+    /* 0x05 */ char pad05[0xAF];
+} TreadmillCameraWork; // sizeof 0xB4
+
+extern f32 D_800D51FC_main;
+extern f32 D_800D5410_main;
+extern u8 D_800D6A90_main;
+extern s16 D_800EB934_minigame;
+extern f32 D_800EB744_minigame;
+extern s32 D_8010AF80_treadmill_grill;
+extern s32 D_8010B178_treadmill_grill;
+extern f32 D_8010B25C_treadmill_grill;
+extern f32 D_8010B260_treadmill_grill;
+extern s16 D_8010B310_treadmill_grill[];
+extern Vec D_8010B330_treadmill_grill[];
+s16 HmfAnimRead(HmfData *, s32, char *);
+void func_80045ED0_main(s32);
+void func_800E1304_minigame(omObjData *, f32);
+void func_800E1310_minigame(omObjData *, f32);
+void func_800E131C_minigame(omObjData *, f32);
+void func_800E139C_minigame(omObjData *, f32, f32, f32, f32, f32);
+void func_800E13CC_minigame(omObjData *, f32, f32, f32, f32, f32, f32);
+void func_800E147C_minigame(omObjData *);
+void func_800E149C_minigame(omObjData *, s32, s32);
+s32 func_800E5798_minigame(omObjData *, u16);
+u16 func_800E6E9C_minigame(void);
+void func_800E6F0C_minigame(s32);
+void func_801062DC_treadmill_grill(omObjData *);
+void func_80108FCC_treadmill_grill(omObjData *);
+void func_8010AE6C_treadmill_grill(omObjData *);
+
+void *HuMemAllocTag(s32 size, s16 tag);
 
 void func_801059A0_treadmill_grill(void) {
     u8 cam;
@@ -114,7 +218,7 @@ void func_801059A0_treadmill_grill(void) {
     omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
     D_800EB73C_minigame = 10.0f;
     WipeCreateIn(0xFF, 16);
-    func_800E5EA0_minigame((D_80111B50_vine_with_me_Struct *)D_8010B03C_treadmill_grill);
+    func_800E5EA0_minigame(&D_8010B03C_treadmill_grill);
     D_800EB930_minigame = 53;
     D_800EB932_minigame = 20;
     HmfLightDirSet(1, 86.0f, 45.0f, 74.0f);
@@ -144,24 +248,112 @@ void func_801061E8_treadmill_grill(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801062DC_treadmill_grill);
+void func_801062DC_treadmill_grill(omObjData *obj) {
+    s32 winner = 0;
+    s32 alive;
+    s32 i;
+    omObjData *player;
+    TGPlayerWork *work;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801065DC_treadmill_grill);
+    if (func_80049F98_main() + D_800D6A90_main != 0) {
+        return;
+    }
+    alive = 0;
+    for (i = 0; i < D_800EC280_minigame; i++) {
+        if (D_8010AF84_treadmill_grill[i] == 0) {
+            alive++;
+            winner = i;
+        }
+    }
+    switch (func_800E6F40_minigame()) {
+        case 0:
+            if (func_800E6E9C_minigame() == 10) {
+                HuAudSeqPlay(0);
+            }
+            break;
+        case 2:
+            if (alive < 2) {
+                func_800E6F0C_minigame(3);
+            }
+            break;
+        case 3:
+            if (alive != 1) {
+                D_8010B03C_treadmill_grill.unk06 = 4;
+            } else {
+                D_8010B03C_treadmill_grill.unk18 = winner;
+                D_8010B03C_treadmill_grill.unk06 = 0;
+            }
+            break;
+        case 4:
+            if (D_800EB934_minigame == 1) {
+                if ((u8)D_8010B03C_treadmill_grill.unk06 == 4) {
+                    for (i = 0; i < 4; i++) {
+                        player = D_800EC598_minigame[i];
+                        if (D_8010AF84_treadmill_grill[i] == 0) {
+                            func_800E5798_minigame(player, 0xE);
+                        }
+                    }
+                } else {
+                    player = D_800EC598_minigame[winner];
+                    func_800E5798_minigame(player, 0xD);
+                    work = player->data;
+                    GwPlayer[work->unk59].bonusCoin += 10;
+                    func_80045ED0_main(D_800A178C_main[GwPlayer[work->unk59].chr][0] | 0x2F);
+                }
+            }
+            break;
+        case 5:
+            WipeCreateOut(0, 0x14);
+            obj->func = func_80106008_treadmill_grill;
+            break;
+    }
+    for (i = 0; i < D_800EC280_minigame; i++) {
+        ((TGPlayerWork *)D_800EC598_minigame[i]->data)->unk60 = CRot.y;
+    }
+    if (D_800D530C_main == 1) {
+        WipeCreateOut(0, 0x14);
+        HuAudSeqFadeOut(0x1E);
+        func_8004AB0C_main(0x1E);
+        obj->func = func_80106008_treadmill_grill;
+    }
+    Center.y = 150.0f;
+    Center.z = -350.0f;
+}
+
+void func_801065DC_treadmill_grill(omObjData *obj) {
+    TreadmillCameraWork *work;
+
+    obj->model[0] = func_8000B0A0_main(0x360005, 0xA9);
+    obj->trans.x = 100.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = -1200.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    work = HuMemAllocTag(sizeof(TreadmillCameraWork), 0x7918);
+    obj->data = work;
+    memset(work, 0, sizeof(TreadmillCameraWork));
+    obj->func = func_801062DC_treadmill_grill;
+    work->unk03 = 1;
+    CZoom = 3736.0f;
+    CRot.x = 319.0f;
+    CRot.y = 0.0f;
+    Center.x = 0.0f;
+    Center.y = 50.0f;
+    Center.z = -350.0f;
+    func_800E147C_minigame(obj);
+    func_800E139C_minigame(obj, 0.0f, -1500.0f, -1500.0f, 1500.0f, 1500.0f);
+    func_800E1304_minigame(obj, 0.2f);
+    func_800E1310_minigame(obj, D_800EB73C_minigame);
+    func_800E131C_minigame(obj, 25.0f);
+    work->unk04 = 0;
+    func_8001C2FC_main(obj->model[0], 0x20000, 0x20000);
+    func_8001C448_main(obj->model[0]);
+    func_8001C954_main(obj->model[0]);
+    omSetStatBit(obj, 0xA0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801067A8_treadmill_grill);
 
-typedef struct TGPlayerWork {
-    /* 0x00 */ char pad00[0x38];
-    /* 0x38 */ f32 unk38;
-    /* 0x3C */ f32 unk3C;
-    /* 0x40 */ f32 unk40;
-    /* 0x44 */ char pad44[4];
-    /* 0x48 */ f32 unk48;
-    /* 0x4C */ char pad4C[0xB];
-    /* 0x57 */ s8 unk57;
-    /* 0x58 */ char pad58[1];
-    /* 0x59 */ s8 unk59;
-} TGPlayerWork;
 extern f32 D_800D51FC_main;
 extern f32 D_800D5410_main;
 extern s16 D_8010B0D4_treadmill_grill;
@@ -231,19 +423,49 @@ s32 func_80107230_treadmill_grill(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80107238_treadmill_grill);
+void func_80107238_treadmill_grill(omObjData *obj) {
+    TGPlayerWork *work = obj->data;
+    s32 player = work->unk59;
+    s32 hit = 0;
+    s32 lost;
+    s32 i;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+
+    if (D_8010AF84_treadmill_grill[player] == 0) {
+        for (i = 0; i < 3; i++) {
+            dx = obj->trans.x - D_8010B000_treadmill_grill[i].x;
+            dy = obj->trans.y - D_8010B000_treadmill_grill[i].y;
+            dz = obj->trans.z - D_8010B000_treadmill_grill[i].z;
+            if (HuSqrtf(dx * dx + dy * dy + dz * dz) < work->unk48 + 40.0f) {
+                hit = 1;
+                break;
+            }
+        }
+        lost = work->unk53 == 0;
+        lost |= hit;
+        if (lost) {
+            D_8010AF84_treadmill_grill[player] = 1;
+            func_800E5798_minigame(obj, 0x26);
+            work->unk50 |= 0x400;
+            work->unk38 = -D_800EB744_minigame;
+            func_8001C258_main(obj->model[1], 4, 4);
+            func_8004AC98_main(0x39D, work->unk59);
+            func_8004ACE0_main(0x286, work->unk59);
+            omVibrate(work->unk59, 2, 2, 0x14);
+        }
+    }
+    if (GwPlayer[work->unk59].stat & 1) {
+        D_800D5558_main[work->unk57] = D_8010B304_treadmill_grill;
+        D_800CDA7C_main[work->unk57] = D_8010B300_treadmill_grill;
+        D_800CBB6E_main[work->unk57] = D_8010B308_treadmill_grill;
+        D_800D20A1_main[work->unk57] = D_8010B30C_treadmill_grill;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", D_8010B288_treadmill_grill);
 
-typedef struct TGStageWork {
-    /* 0x00 */ char pad00[0x14];
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ char pad18[0x88];
-    /* 0xA0 */ f32 unkA0;
-    /* 0xA4 */ f32 unkA4;
-    /* 0xA8 */ f32 unkA8;
-    /* 0xAC */ f32 unkAC;
-} TGStageWork;
 extern f32 D_800EB744_minigame;
 extern f32 D_800EB748_minigame;
 extern f32 D_800EB774_minigame;
@@ -327,22 +549,6 @@ void func_80107454_treadmill_grill(omObjData *obj, f32 *x, f32 *y, f32 *z) {
     work->unk38 += D_800EB748_minigame * 0.6f;
     func_80108C64_treadmill_grill(obj, *x, *y, *z);
 }
-
-extern u8 D_8010AF84_treadmill_grill[];
-extern Vec D_8010B000_treadmill_grill[];
-extern s32 D_8010B030_treadmill_grill[];
-extern f32 D_8010B0E8_treadmill_grill[];
-extern s32 D_8010B0F8_treadmill_grill[];
-extern s32 D_8010B108_treadmill_grill[];
-extern s32 D_8010B118_treadmill_grill[];
-extern s32 D_8010B2E0_treadmill_grill[][2];
-extern s32 D_8010B300_treadmill_grill;
-extern s32 D_8010B304_treadmill_grill;
-extern s32 D_8010B308_treadmill_grill;
-extern s32 D_8010B30C_treadmill_grill;
-s32 func_8010AA2C_treadmill_grill(f32, f32);
-f32 func_800E2ED4_minigame(f32 ax, f32 az, f32 bx, f32 bz);
-void func_800202FC_main(Vec *);
 
 void func_80107798_treadmill_grill(omObjData *obj) {
     Vec v;
@@ -683,12 +889,39 @@ void func_80108C64_treadmill_grill(omObjData *obj, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80108DE0_treadmill_grill);
+void func_80108DE0_treadmill_grill(omObjData *obj) {
+    TreadmillPoseWork *work;
+    s32 i;
 
-typedef struct TreadmillPoseWork {
-    /* 0x00 */ char pad00[0x56];
-    /* 0x56 */ u16 index;
-} TreadmillPoseWork;
+    obj->data = HuMemAllocTag(sizeof(TreadmillPoseWork), 0x7918);
+    memset(obj->data, 0, sizeof(TreadmillPoseWork));
+    work = obj->data;
+    obj->model[1] = 0;
+    obj->model[0] = D_8010B310_treadmill_grill[D_8010AF80_treadmill_grill++];
+    obj->func = func_80108FCC_treadmill_grill;
+    work->unk44 = 0.3f;
+    work->unk48 = 60.0f;
+    work->unk34 = 150.0f;
+    work->unk3C = 0.0f;
+    work->unk78 = 0;
+    work->unk52 = 3;
+    work->unk7C = 0;
+    work->unk50 = 0x20;
+    work->unk40 = 0;
+    work->unk74 = 0.8f;
+    work->unk54 = 1;
+    for (i = 0; i < 9; i++) {
+        work->unk84[i] = 0;
+    }
+    work->index = D_8010B178_treadmill_grill;
+    func_800E149C_minigame(obj, 0, 2);
+    func_800E149C_minigame(obj, 1, 2);
+    obj->trans.x = sindf(D_8010B178_treadmill_grill * 36.0f) * 450.0f;
+    obj->trans.y = 500.0f;
+    obj->trans.z = cosdf(D_8010B178_treadmill_grill * 36.0f) * 450.0f + -512.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 0.0f;
+    D_8010B178_treadmill_grill++;
+}
 
 void func_80108FCC_treadmill_grill(omObjData *obj) {
     omObjData *player = D_800EC1C0_minigame[1];
@@ -705,7 +938,52 @@ void func_80108FCC_treadmill_grill(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80109108_treadmill_grill);
+void func_80109108_treadmill_grill(omObjData *obj) {
+    Vec dir;
+    s32 i;
+    s32 n = 0;
+    f32 step;
+    f32 t;
+    f32 dist;
+    f32 width;
+
+    width = 2.0f * (D_8010AF8C_treadmill_grill[0] + 600.0f) + 2000.0f;
+    step = width / ((u16)D_800EC1B8_minigame - 1);
+    D_8010B330_treadmill_grill[0].x = sindf(D_8010AFAC_treadmill_grill) * (step / 2.0f) + obj->trans.x + 0.0f;
+    D_8010B330_treadmill_grill[0].y = 50.0f;
+    D_8010B330_treadmill_grill[0].z = 350.0f;
+    D_8010B330_treadmill_grill[1].x = D_8010AF8C_treadmill_grill[0] / 2.0f + obj->trans.x + 180.0f;
+    D_8010B330_treadmill_grill[1].y = 50.0f;
+    D_8010B330_treadmill_grill[1].z = 350.0f;
+    D_8010B330_treadmill_grill[2].x = D_8010AF8C_treadmill_grill[0] / 2.0f + obj->trans.x + 180.0f;
+    D_8010B330_treadmill_grill[2].y = 50.0f;
+    D_8010B330_treadmill_grill[2].z = -1150.0f;
+    D_8010B330_treadmill_grill[3].x = obj->trans.x - D_8010AF8C_treadmill_grill[0] / 2.0f - 180.0f;
+    D_8010B330_treadmill_grill[3].y = 50.0f;
+    D_8010B330_treadmill_grill[3].z = -1150.0f;
+    D_8010B330_treadmill_grill[4].x = obj->trans.x - D_8010AF8C_treadmill_grill[0] / 2.0f - 180.0f;
+    D_8010B330_treadmill_grill[4].y = 50.0f;
+    D_8010B330_treadmill_grill[4].z = 350.0f;
+    D_8010B330_treadmill_grill[5].x = D_8010B330_treadmill_grill[0].x;
+    D_8010B330_treadmill_grill[5].y = 50.0f;
+    D_8010B330_treadmill_grill[5].z = 350.0f;
+    t = 0.0f;
+    for (i = 0; i < 5; i++) {
+        dir.x = D_8010B330_treadmill_grill[i + 1].x - D_8010B330_treadmill_grill[i].x;
+        dir.y = D_8010B330_treadmill_grill[i + 1].y - D_8010B330_treadmill_grill[i].y;
+        dir.z = D_8010B330_treadmill_grill[i + 1].z - D_8010B330_treadmill_grill[i].z;
+        dist = HuSqrtf(dir.x * dir.x + dir.z * dir.z);
+        func_800202FC_main(&dir);
+        do {
+            D_8010B378_treadmill_grill[n].x = t * dir.x + D_8010B330_treadmill_grill[i].x;
+            D_8010B378_treadmill_grill[n].y = t * dir.y + D_8010B330_treadmill_grill[i].y;
+            D_8010B378_treadmill_grill[n].z = t * dir.z + D_8010B330_treadmill_grill[i].z;
+            t += step;
+            n++;
+        } while (t < dist);
+        t -= dist;
+    }
+}
 
 void func_801093E0_treadmill_grill(void) {
 }
@@ -754,7 +1032,35 @@ void func_8010A6A4_treadmill_grill(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010A754_treadmill_grill);
+void func_8010A754_treadmill_grill(omObjData *obj) {
+    s32 i;
+    f32 left;
+    f32 right;
+
+    for (i = 0; i < 4; i++) {
+        D_8010AF9C_treadmill_grill[i] = D_8010AF8C_treadmill_grill[i];
+        D_8010AF8C_treadmill_grill[i] -= 10.0f;
+    }
+    func_8010AE6C_treadmill_grill(obj);
+    if (D_8010B19C_treadmill_grill == 0) {
+        func_8010A548_treadmill_grill();
+    }
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, -300.0f);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y, -600.0f);
+    Hu3DModelPosSet(obj->model[3], obj->trans.x, obj->trans.y, -900.0f);
+    D_8010B25C_treadmill_grill += 5.5f;
+    D_8010B260_treadmill_grill -= 5.5f;
+    Hu3DModelPosSet(obj->model[4], obj->trans.x, 0.0f, 0.0f);
+    Hu3DModelPosSet(obj->model[5], obj->trans.x + D_8010B25C_treadmill_grill, 150.0f, 165.0f);
+    Hu3DModelPosSet(obj->model[6], obj->trans.x + D_8010B260_treadmill_grill, 150.0f, 165.0f);
+    Hu3DModelPosSet(obj->model[7], obj->trans.x + D_8010B25C_treadmill_grill + 50.0f, 220.0f, 155.0f);
+    Hu3DModelPosSet(obj->model[8], obj->trans.x + D_8010B260_treadmill_grill - 50.0f, 220.0f, 155.0f);
+    left = -D_8010AF8C_treadmill_grill[0] / 2.0f - 50.0f;
+    right = D_8010AF8C_treadmill_grill[0] / 2.0f + 50.0f;
+    func_800E13CC_minigame(obj, 250.0f, 250.0f, left, -1050.0f,
+                           right, 150.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010A9AC_treadmill_grill);
 
