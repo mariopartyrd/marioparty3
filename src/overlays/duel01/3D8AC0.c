@@ -310,6 +310,19 @@ typedef struct DuelSpaces {
 extern const DuelSpaces D_801193E8_duel01;
 extern const DuelSpaces D_80119410_duel01;
 
+s32 func_800FD498_name_81(void);
+
+// Front partner effects that finish off the defender at once: instant KO (3) and the 2-HP attack (8).
+#define DUEL_INSTANT_KO(att, def, ret)                                                               \
+    if ((att)->stats.partners.frontID == 8 && (def)->star < 2) {                                     \
+        return ret;                                                                                  \
+    }                                                                                                \
+    if ((att)->stats.partners.frontID == 3 && (def)->star <= (att)->stats.partners.frontPoweredUp) { \
+        return ret;                                                                                  \
+    }
+#define DUEL_UPKEEP() func_800F8980_name_81(playerNo)
+#define DUEL_COIN() GwPlayer[playerNo].coin
+
 static inline s32 CpuTakesChance(void) {
     s32 ret;
 
@@ -4460,7 +4473,371 @@ void func_8011390C_duel01(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80113CAC_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_801147FC_duel01);
+s32 func_801147FC_duel01(void) {
+    s32 playerNo = (s16)MBDGetCurrentPlayerIndex();
+    s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    GW_PLAYER *opponent = MBDGetPlayerStruct(other);
+    s32 walk = mbWalkNum;
+    DuelSpaces spaces = D_801193E8_duel01;
+    SpaceData *space;
+    s32 turns;
+    s32 turnsNow;
+    s32 hp;
+
+    switch (opponent->clink) {
+        case 0:
+            if (opponent->cidx == walk - 6) {
+                if (opponent->stats.partners.backID == 4 && player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                    return 0;
+                }
+                return 1;
+            }
+            if (opponent->cidx < walk - 6) {
+                hp = player->star;
+                DUEL_INSTANT_KO(player, opponent, 1)
+                if (player->stats.partners.frontID == 10) {
+                    if (opponent->stats.partners.frontHp + opponent->star <= player->stats.partners.frontPower) {
+                        break;
+                    }
+                } else {
+                    if (opponent->stats.partners.backHp + opponent->star <= player->stats.partners.frontPower) {
+                        break;
+                    }
+                }
+                if (opponent->stats.partners.backID == 4) {
+                    if (player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                        return 0;
+                    }
+                    if (player->stats.partners.frontPower > player->stats.partners.frontHp) {
+                        hp -= player->stats.partners.frontPower - player->stats.partners.frontHp;
+                    }
+                }
+                if (walk == 10) {
+                    if (player->stats.partners.backPower >= opponent->stats.partners.frontHp + opponent->star) {
+                        return 1;
+                    }
+                    if (opponent->stats.partners.frontID == 4 && player->stats.partners.backPower >= hp + player->stats.partners.backHp) {
+                        return 0;
+                    }
+                    return 1;
+                }
+                if (GwSystem.current_turn != GwSystem.total_turns || playerNo == 0) {
+                    DUEL_INSTANT_KO(opponent, player, 0)
+                    if (opponent->stats.partners.frontID == 10) {
+                        return player->stats.partners.frontHp + player->star > opponent->stats.partners.frontPower;
+                    }
+                    if (opponent->stats.partners.frontPower > player->stats.partners.backHp + player->star) {
+                        return 0;
+                    }
+                }
+                if (player->stats.partners.frontPower != 0 || player->stats.partners.backID == 4) {
+                    return 1;
+                }
+                return 0;
+            }
+            if (walk == 1) {
+                if (opponent->cidx >= 6) {
+                    if (player->stats.partners.backID == 8 && opponent->star < 2) {
+                        return 0;
+                    }
+                    if (player->stats.partners.backID == 3 && opponent->star <= player->stats.partners.frontPoweredUp) {
+                        return 0;
+                    }
+                    if (player->stats.partners.backID == 10) {
+                        if (opponent->stats.partners.backHp + opponent->star <= player->stats.partners.backPower) {
+                            return 0;
+                        }
+                    } else {
+                        if (player->stats.partners.backPower > opponent->stats.partners.frontHp + opponent->star) {
+                            return 0;
+                        }
+                    }
+                    if (opponent->stats.partners.frontID == 4 && player->stats.partners.backPower >= player->star + player->stats.partners.backHp) {
+                        return 1;
+                    }
+                    return 0;
+                }
+                if (opponent->stats.partners.frontPower == 0) {
+                    return 0;
+                }
+                DUEL_INSTANT_KO(opponent, player, 1)
+                if (opponent->stats.partners.frontID == 10) {
+                    if (player->stats.partners.frontHp + player->star <= opponent->stats.partners.frontPower) {
+                        return 1;
+                    }
+                } else {
+                    if (opponent->stats.partners.frontPower <= player->stats.partners.backHp) {
+                        return 0;
+                    }
+                    if (opponent->stats.partners.frontPower >= player->stats.partners.backHp + player->star) {
+                        return 1;
+                    }
+                }
+                return MBDMasuGet(19)->space_type - 11 == GwPlayer[playerNo].chr;
+            }
+            if (walk == 6 || walk == 7) {
+                return 1;
+            }
+            if (walk == 3) {
+                return func_800EFE20_name_81(100.0f) < 50;
+            }
+            if (walk == 2 && player->stats.partners.frontPoweredUp != 2) {
+                if (DUEL_UPKEEP() == 0) {
+                    turns = 100;
+                } else {
+                    turns = (DUEL_COIN() - 5) / (DUEL_UPKEEP() * 2);
+                }
+                return turns >= 2;
+            }
+            if (walk == 7) {
+                if (DUEL_UPKEEP() == 0) {
+                    turns = 100;
+                } else {
+                    turns = DUEL_COIN() / DUEL_UPKEEP();
+                }
+                if (player->stats.partners.frontPower != 0 && player->stats.partners.backHp != 0 && turns >= 4) {
+                    return 0;
+                }
+                DUEL_INSTANT_KO(opponent, player, 1)
+                if (opponent->stats.partners.frontID == 10) {
+                    if (player->stats.partners.frontHp + player->star <= opponent->stats.partners.frontPower) {
+                        return 1;
+                    }
+                } else {
+                    if (opponent->stats.partners.frontPower >= player->stats.partners.backHp + player->star) {
+                        return 1;
+                    }
+                }
+            }
+            if (DUEL_UPKEEP() == 0) {
+                turns = 100;
+                turnsNow = 100;
+            } else {
+                turns = (DUEL_COIN() - 5) / DUEL_UPKEEP();
+                turnsNow = DUEL_COIN() / DUEL_UPKEEP();
+            }
+            if (turns < 2 && turnsNow >= 2) {
+                return 0;
+            }
+            return 1;
+
+        case 1:
+            if (opponent->cidx == walk - 1) {
+                if (player->stats.partners.frontID == 3) {
+                    return 0;
+                }
+                if (opponent->stats.partners.backID == 4 && player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                    return player->stats.partners.frontPower < opponent->stats.partners.backHp + opponent->star;
+                }
+                return player->stats.partners.frontPower == 0 && walk != 6;
+            }
+            if (opponent->cidx < walk - 1) {
+                hp = player->star;
+                DUEL_INSTANT_KO(player, opponent, 0)
+                if (player->stats.partners.frontID == 10) {
+                    if (opponent->stats.partners.frontHp + opponent->star <= player->stats.partners.frontPower) {
+                        return 0;
+                    }
+                } else {
+                    if (opponent->stats.partners.backHp + opponent->star <= player->stats.partners.frontPower) {
+                        return 0;
+                    }
+                }
+                if (opponent->stats.partners.backID == 4) {
+                    if (player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                        return 1;
+                    }
+                    if (player->stats.partners.frontPower > player->stats.partners.frontHp) {
+                        hp -= player->stats.partners.frontPower - player->stats.partners.frontHp;
+                    }
+                }
+                if (walk == 7) {
+                    if (player->stats.partners.backPower >= opponent->stats.partners.frontHp + opponent->star) {
+                        return 0;
+                    }
+                    if (opponent->stats.partners.frontID == 4 && player->stats.partners.backPower >= hp + player->stats.partners.backHp) {
+                        return 1;
+                    }
+                    return 0;
+                }
+                if (GwSystem.current_turn != GwSystem.total_turns || playerNo == 0) {
+                    DUEL_INSTANT_KO(opponent, player, 1)
+                    if (opponent->stats.partners.frontID == 10) {
+                        return player->stats.partners.frontHp + player->star <= opponent->stats.partners.frontPower;
+                    }
+                    if (opponent->stats.partners.frontPower > player->stats.partners.backHp + player->star) {
+                        return 1;
+                    }
+                }
+                if (player->stats.partners.frontID == 3 || player->stats.partners.frontID == 8) {
+                    return 0;
+                }
+                if (player->stats.partners.frontID == 10) {
+                    if (player->stats.partners.frontPower < opponent->stats.partners.frontHp && opponent->stats.partners.frontPower >= opponent->stats.partners.backHp) {
+                        return 1;
+                    }
+                } else {
+                    if (player->stats.partners.frontPower < opponent->stats.partners.backHp && opponent->stats.partners.frontPower >= opponent->stats.partners.backHp) {
+                        return 1;
+                    }
+                }
+                if (player->stats.partners.frontPower != 0 || player->stats.partners.backID == 4) {
+                    return 0;
+                }
+                return 1;
+            }
+            if (walk == 1) {
+                return 0;
+            }
+            if (opponent->cidx >= 8) {
+                if (opponent->stats.partners.frontID == 3 || opponent->stats.partners.frontPower != 0) {
+                    if (walk == 6) {
+                        if (opponent->stats.partners.frontID == 4 && player->stats.partners.backPower >= player->stats.partners.backHp + player->star) {
+                            return 0;
+                        }
+                        return 1;
+                    }
+                    return 0;
+                }
+                if (walk == 3) {
+                    return func_800EFE20_name_81(100.0f) < 50;
+                }
+                if (walk == 2 && player->stats.partners.frontPoweredUp != 2) {
+                    if (DUEL_UPKEEP() == 0) {
+                        turns = 100;
+                    } else {
+                        turns = (DUEL_COIN() - 5) / (DUEL_UPKEEP() * 2);
+                    }
+                } else {
+                    if (DUEL_UPKEEP() == 0) {
+                        turns = 100;
+                    } else {
+                        turns = (DUEL_COIN() - 5) / DUEL_UPKEEP();
+                    }
+                }
+                return turns > 0;
+            }
+            if (opponent->cidx >= 5) {
+                return walk == 9 || walk == 10;
+            }
+            return 0;
+
+        case 2:
+            if ((opponent->rev & 1) || opponent->nlink == 0) {
+                if (opponent->cidx <= spaces.idx[walk]) {
+                    if (opponent->stats.partners.frontID == 4 && player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                        return player->stats.partners.frontPower >= opponent->stats.partners.frontHp + opponent->star;
+                    }
+                    return 1;
+                }
+                DUEL_INSTANT_KO(opponent, player, 0)
+                if (opponent->stats.partners.frontID == 10) {
+                    if (player->stats.partners.backHp + player->star <= opponent->stats.partners.frontPower) {
+                        return 0;
+                    }
+                }
+                if (!(player->stats.partners.frontHp < opponent->stats.partners.frontPower && player->stats.partners.backHp >= player->stats.partners.frontHp) &&
+                    func_800EFE20_name_81(100.0f) < 50) {
+                    return 1;
+                }
+                return 0;
+            }
+            if (opponent->cidx > spaces.idx[walk]) {
+                if (walk == 2 && player->stats.partners.frontPoweredUp != 2) {
+                    if (DUEL_UPKEEP() == 0) {
+                        turns = 100;
+                    } else {
+                        turns = (DUEL_COIN() - 5) / (DUEL_UPKEEP() * 2);
+                    }
+                    return turns >= 2;
+                }
+                if (walk == 3) {
+                    return func_800EFE20_name_81(100.0f) < 50;
+                }
+                space = MBDMasuGet(19);
+                if (walk == 1) {
+                    if (space->space_type - 11 == GwPlayer[playerNo].chr) {
+                        if (DUEL_UPKEEP() == 0) {
+                            turns = 100;
+                        } else {
+                            turns = (DUEL_COIN() - 5 + func_800FD498_name_81()) / (DUEL_UPKEEP() * 2);
+                        }
+                        return turns >= 2;
+                    }
+                    if (space->space_type == 6) {
+                        if (DUEL_UPKEEP() == 0) {
+                            turns = 100;
+                        } else {
+                            turns = (DUEL_COIN() - 5) / DUEL_UPKEEP();
+                        }
+                        return turns >= 2;
+                    }
+                    if (DUEL_UPKEEP() == 0) {
+                        turns = 100;
+                    } else {
+                        turns = (DUEL_COIN() - 5 - func_800FD498_name_81()) / (DUEL_UPKEEP() * 2);
+                    }
+                    return turns >= 2;
+                }
+                if (DUEL_UPKEEP() == 0) {
+                    turns = 100;
+                } else {
+                    turns = (DUEL_COIN() - 5) / DUEL_UPKEEP();
+                }
+                return turns >= 2;
+            }
+            DUEL_INSTANT_KO(player, opponent, 1)
+            if (player->stats.partners.frontID == 10) {
+                if (opponent->stats.partners.frontHp + opponent->star <= player->stats.partners.frontPower) {
+                    return 1;
+                }
+            } else {
+                if (player->stats.partners.frontPower >= opponent->star + opponent->stats.partners.backHp) {
+                    return 1;
+                }
+            }
+            if (opponent->stats.partners.backID == 4) {
+                if (player->stats.partners.frontPower >= player->stats.partners.frontHp + player->star) {
+                    return 0;
+                }
+                turns = player->stats.partners.frontHp - player->stats.partners.frontPower;
+                if (turns > 0) {
+                    turns = 0;
+                }
+                return player->star + player->stats.partners.backHp - turns > opponent->stats.partners.frontPower;
+            }
+            if (DUEL_UPKEEP() == 0) {
+                turns = 100;
+            } else {
+                turns = (DUEL_COIN() - 5) / DUEL_UPKEEP();
+            }
+            if (walk == 6 && turns >= 2) {
+                return 1;
+            }
+            if (opponent->cidx == spaces.idx[walk]) {
+                if (player->stats.partners.frontPower == 0 && walk == 1) {
+                    return 0;
+                }
+                return 1;
+            }
+            DUEL_INSTANT_KO(opponent, player, 0)
+            if (opponent->stats.partners.frontID == 10) {
+                if (player->stats.partners.frontHp + player->star <= opponent->stats.partners.frontPower) {
+                    return 0;
+                }
+            } else {
+                if (player->star + player->stats.partners.backHp <= opponent->stats.partners.frontPower) {
+                    return 0;
+                }
+            }
+            if (player->stats.partners.frontPower == 0 && opponent->stats.partners.frontPower != 0) {
+                return 0;
+            }
+            return 1;
+    }
+    return 1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_801193E8_duel01);
 
@@ -4493,7 +4870,360 @@ s32 func_80115850_duel01(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_801159F8_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80116484_duel01);
+s32 func_80116484_duel01(void) {
+    s32 playerNo = (s16)MBDGetCurrentPlayerIndex();
+    s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    GW_PLAYER *opponent = MBDGetPlayerStruct(other);
+    s32 walk = mbWalkNum;
+    DuelSpaces spaces = D_80119410_duel01;
+    SpaceData *space;
+    s32 turns;
+    s32 turnsNow;
+    s32 hp;
+
+    switch (opponent->clink) {
+        case 1:
+            if (opponent->cidx == walk - 6) {
+                if (opponent->stats.partners.backID == 4 && player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                    return 0;
+                }
+                return 1;
+            }
+            if (opponent->cidx < walk - 6) {
+                DUEL_INSTANT_KO(player, opponent, 1)
+                if (player->stats.partners.frontID == 10) {
+                    if (opponent->stats.partners.frontHp + opponent->star <= player->stats.partners.frontPower) {
+                        return 1;
+                    }
+                } else {
+                    if (opponent->stats.partners.backHp + opponent->star <= player->stats.partners.frontPower) {
+                        return 1;
+                    }
+                }
+                if (opponent->stats.partners.backID == 4) {
+                    if (player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                        return 0;
+                    }
+                }
+                if (GwSystem.current_turn != GwSystem.total_turns || playerNo == 0) {
+                    DUEL_INSTANT_KO(opponent, player, 0)
+                    if (opponent->stats.partners.frontID == 10) {
+                        return player->stats.partners.frontHp + player->star > opponent->stats.partners.frontPower;
+                    }
+                    if (opponent->stats.partners.frontPower > player->stats.partners.backHp + player->star) {
+                        return 0;
+                    }
+                }
+                if (player->stats.partners.frontPower != 0 || player->stats.partners.backID == 4) {
+                    return 1;
+                }
+                return 0;
+            }
+            if (walk == 1) {
+                if (opponent->cidx >= 6) {
+                    if (player->stats.partners.backID == 8 && opponent->star < 2) {
+                        return 0;
+                    }
+                    if (player->stats.partners.backID == 3 && opponent->star <= player->stats.partners.frontPoweredUp) {
+                        return 0;
+                    }
+                    if (player->stats.partners.backID == 10) {
+                        if (opponent->stats.partners.backHp + opponent->star <= player->stats.partners.backPower) {
+                            return 0;
+                        }
+                    } else {
+                        if (player->stats.partners.backPower > opponent->stats.partners.frontHp + opponent->star) {
+                            return 0;
+                        }
+                    }
+                    if (opponent->stats.partners.frontID == 4 && player->stats.partners.backPower >= player->star + player->stats.partners.backHp) {
+                        return 1;
+                    }
+                    return 0;
+                }
+                if (opponent->stats.partners.frontPower == 0) {
+                    return 0;
+                }
+                DUEL_INSTANT_KO(opponent, player, 1)
+                if (opponent->stats.partners.frontID == 10) {
+                    if (player->stats.partners.frontHp + player->star <= opponent->stats.partners.frontPower) {
+                        return 1;
+                    }
+                } else {
+                    if (opponent->stats.partners.frontPower <= player->stats.partners.backHp) {
+                        return 0;
+                    }
+                    if (opponent->stats.partners.frontPower >= player->stats.partners.backHp + player->star) {
+                        return 1;
+                    }
+                }
+                return MBDMasuGet(15)->space_type - 11 == GwPlayer[playerNo].chr;
+            }
+            if (walk == 3) {
+                return func_800EFE20_name_81(100.0f) < 50;
+            }
+            if (walk == 6) {
+                return 0;
+            }
+            if (walk == 4 && player->stats.partners.frontPoweredUp != 2) {
+                if (DUEL_UPKEEP() == 0) {
+                    turns = 100;
+                } else {
+                    turns = (DUEL_COIN() - 5) / (DUEL_UPKEEP() * 2);
+                }
+                return turns >= 2;
+            }
+            if (walk == 5) {
+                if (DUEL_UPKEEP() == 0) {
+                    turns = 100;
+                } else {
+                    turns = DUEL_COIN() / DUEL_UPKEEP();
+                }
+                if (player->stats.partners.frontPower != 0 && player->stats.partners.backHp != 0 && turns >= 4) {
+                    return 0;
+                }
+                DUEL_INSTANT_KO(opponent, player, 1)
+                if (opponent->stats.partners.frontID == 10) {
+                    if (player->stats.partners.frontHp + player->star <= opponent->stats.partners.frontPower) {
+                        return 1;
+                    }
+                } else {
+                    if (opponent->stats.partners.frontPower >= player->stats.partners.backHp + player->star) {
+                        return 1;
+                    }
+                }
+            }
+            if (DUEL_UPKEEP() == 0) {
+                turns = 100;
+                turnsNow = 100;
+            } else {
+                turns = (DUEL_COIN() - 5) / DUEL_UPKEEP();
+                turnsNow = DUEL_COIN() / DUEL_UPKEEP();
+            }
+            if (turns < 2 && turnsNow >= 2) {
+                return 0;
+            }
+            return 1;
+
+        case 0:
+            if (opponent->cidx == walk - 1) {
+                if (player->stats.partners.frontID == 3) {
+                    return 0;
+                }
+                if (opponent->stats.partners.backID == 4 && player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                    return player->stats.partners.frontPower < opponent->stats.partners.backHp + opponent->star;
+                }
+                return player->stats.partners.frontPower == 0 && walk != 6;
+            }
+            if (opponent->cidx < walk - 1) {
+                hp = player->star;
+                DUEL_INSTANT_KO(player, opponent, 0)
+                if (player->stats.partners.frontID == 10) {
+                    if (opponent->stats.partners.frontHp + opponent->star <= player->stats.partners.frontPower) {
+                        return 0;
+                    }
+                } else {
+                    if (opponent->stats.partners.backHp + opponent->star <= player->stats.partners.frontPower) {
+                        return 0;
+                    }
+                }
+                if (opponent->stats.partners.backID == 4) {
+                    if (player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                        return 1;
+                    }
+                    if (player->stats.partners.frontPower > player->stats.partners.frontHp) {
+                        hp -= player->stats.partners.frontPower - player->stats.partners.frontHp;
+                    }
+                }
+                if (walk == 5) {
+                    if (player->stats.partners.backPower >= opponent->stats.partners.frontHp + opponent->star) {
+                        return 0;
+                    }
+                    if (opponent->stats.partners.frontID == 4 && player->stats.partners.backPower >= hp + player->stats.partners.backHp) {
+                        return 1;
+                    }
+                    return 0;
+                }
+                if (GwSystem.current_turn != GwSystem.total_turns || playerNo == 0) {
+                    DUEL_INSTANT_KO(opponent, player, 1)
+                    if (opponent->stats.partners.frontID == 10) {
+                        return player->stats.partners.frontHp + player->star <= opponent->stats.partners.frontPower;
+                    }
+                    if (opponent->stats.partners.frontPower > player->stats.partners.backHp + player->star) {
+                        return 1;
+                    }
+                }
+                if (player->stats.partners.frontID == 3 || player->stats.partners.frontID == 8) {
+                    return 0;
+                }
+                if (player->stats.partners.frontID == 10) {
+                    if (player->stats.partners.frontPower < opponent->stats.partners.frontHp && opponent->stats.partners.frontPower >= opponent->stats.partners.backHp) {
+                        return 1;
+                    }
+                } else {
+                    if (player->stats.partners.frontPower < opponent->stats.partners.backHp && opponent->stats.partners.frontPower >= opponent->stats.partners.backHp) {
+                        return 1;
+                    }
+                }
+                if (player->stats.partners.frontPower != 0 || player->stats.partners.backID == 4) {
+                    return 0;
+                }
+                return 1;
+            }
+            if (walk == 1) {
+                return 0;
+            }
+            if (opponent->cidx >= 8) {
+                if (opponent->stats.partners.frontPower != 0) {
+                    if (walk == 6) {
+                        if (opponent->stats.partners.frontID == 4) {
+                            if (player->stats.partners.backPower >= player->stats.partners.backHp + player->star) {
+                                return 0;
+                            }
+                        }
+                        return player->stats.partners.backPower != 0;
+                    }
+                    return 0;
+                }
+                if (walk == 3) {
+                    return func_800EFE20_name_81(100.0f) < 50;
+                }
+                if (walk == 2 && player->stats.partners.frontPoweredUp != 2) {
+                    if (DUEL_UPKEEP() == 0) {
+                        turns = 100;
+                    } else {
+                        turns = (DUEL_COIN() - 5) / (DUEL_UPKEEP() * 2);
+                    }
+                } else {
+                    if (DUEL_UPKEEP() == 0) {
+                        turns = 100;
+                    } else {
+                        turns = (DUEL_COIN() - 5) / DUEL_UPKEEP();
+                    }
+                }
+                return turns > 0;
+            }
+            if (opponent->cidx >= 5) {
+                return walk == 9 || walk == 10;
+            }
+            return 0;
+
+        case 2:
+            if (!(opponent->rev & 1) && opponent->nlink != 0) {
+                if (opponent->cidx >= spaces.idx[walk]) {
+                    if (opponent->stats.partners.frontID == 4 && player->stats.partners.frontPower >= player->star + player->stats.partners.frontHp) {
+                        return player->stats.partners.frontPower >= opponent->stats.partners.frontHp + opponent->star;
+                    }
+                    return 1;
+                }
+                DUEL_INSTANT_KO(opponent, player, 0)
+                if (opponent->stats.partners.frontID == 10) {
+                    if (player->stats.partners.backHp + player->star <= opponent->stats.partners.frontPower) {
+                        return 0;
+                    }
+                }
+                if (!(player->stats.partners.frontHp < opponent->stats.partners.frontPower && player->stats.partners.backHp >= player->stats.partners.frontHp) &&
+                    func_800EFE20_name_81(100.0f) < 50) {
+                    return 1;
+                }
+                return 0;
+            }
+            if (opponent->cidx < spaces.idx[walk]) {
+                if (walk == 4 && player->stats.partners.frontPoweredUp != 2) {
+                    if (DUEL_UPKEEP() == 0) {
+                        turns = 100;
+                    } else {
+                        turns = (DUEL_COIN() - 5) / (DUEL_UPKEEP() * 2);
+                    }
+                    return turns >= 2;
+                }
+                if (walk == 3) {
+                    return func_800EFE20_name_81(100.0f) < 50;
+                }
+                space = MBDMasuGet(15);
+                if (walk == 1) {
+                    if (space->space_type - 11 == GwPlayer[playerNo].chr) {
+                        if (DUEL_UPKEEP() == 0) {
+                            turns = 100;
+                        } else {
+                            turns = (DUEL_COIN() - 5 + func_800FD498_name_81()) / (DUEL_UPKEEP() * 2);
+                        }
+                        return turns >= 2;
+                    }
+                    if (space->space_type == 6) {
+                        if (DUEL_UPKEEP() == 0) {
+                            turns = 100;
+                        } else {
+                            turns = (DUEL_COIN() - 5) / DUEL_UPKEEP();
+                        }
+                        return turns >= 2;
+                    }
+                    if (DUEL_UPKEEP() == 0) {
+                        turns = 100;
+                    } else {
+                        turns = (DUEL_COIN() - 5 - func_800FD498_name_81()) / (DUEL_UPKEEP() * 2);
+                    }
+                    return turns >= 2;
+                }
+                if (DUEL_UPKEEP() == 0) {
+                    turns = 100;
+                } else {
+                    turns = (DUEL_COIN() - 5) / DUEL_UPKEEP();
+                }
+                return turns >= 2;
+            }
+            DUEL_INSTANT_KO(player, opponent, 1)
+            if (player->stats.partners.frontID == 10) {
+                if (opponent->stats.partners.frontHp + opponent->star <= player->stats.partners.frontPower) {
+                    return 1;
+                }
+            } else {
+                if (player->stats.partners.frontPower >= opponent->star + opponent->stats.partners.backHp) {
+                    return 1;
+                }
+            }
+            if (opponent->stats.partners.backID == 4) {
+                if (player->stats.partners.frontPower >= player->stats.partners.frontHp + player->star) {
+                    return 0;
+                }
+                turns = player->stats.partners.frontHp - player->stats.partners.frontPower;
+                if (turns > 0) {
+                    turns = 0;
+                }
+                return player->star + player->stats.partners.backHp - turns > opponent->stats.partners.frontPower;
+            }
+            if (DUEL_UPKEEP() == 0) {
+                turns = 100;
+            } else {
+                turns = (DUEL_COIN() - 5) / DUEL_UPKEEP();
+            }
+            if (walk == 6 && turns >= 2) {
+                return 1;
+            }
+            if (opponent->cidx == spaces.idx[walk]) {
+                if (player->stats.partners.frontPower == 0 && walk == 1) {
+                    return 0;
+                }
+                return 1;
+            }
+            DUEL_INSTANT_KO(opponent, player, 0)
+            if (opponent->stats.partners.frontID == 10) {
+                if (player->stats.partners.frontHp + player->star <= opponent->stats.partners.frontPower) {
+                    return 0;
+                }
+            } else {
+                if (player->star + player->stats.partners.backHp <= opponent->stats.partners.frontPower) {
+                    return 0;
+                }
+            }
+            if (player->stats.partners.frontPower == 0 && opponent->stats.partners.frontPower != 0) {
+                return 0;
+            }
+            return 1;
+    }
+    return 1;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_80119410_duel01);
 
