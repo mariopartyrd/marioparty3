@@ -879,7 +879,7 @@ void func_80106C64_w04(void) {
     MBHelpWinKill(D_8011E04C_w04);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w04/367960", D_8011DDD0_w04);
+const u8 D_8011DDD0_w04[] = { 1, 2, 4, 8 };
 
 s32 func_80106CC4_w04(u8 *arg0) {
     s32 var_s2 = 0;
@@ -3815,7 +3815,18 @@ void func_8010ED84_w04(omObjData *arg0) {
     func_8001F9E4_main(obj->omObj1->model[0], temp_s0->unk_0C);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w04/367960", D_8011DDE0_w04);
+const VecTbl8 D_8011DDE0_w04 = {
+    {
+        { 1.0f, 1.0f, 1.0f },
+        { 1.0f, 2.0f, 1.0f },
+        { 0.0f, 2.0f, 1.0f },
+        { -1.0f, 1.0f, 1.0f },
+        { -1.0f, -1.0f, 1.0f },
+        { 0.0f, -1.0f, 1.0f },
+        { -1.0f, 2.0f, 1.0f },
+        { 1.0f, -1.0f, 1.0f },
+    },
+};
 
 void func_8010EE9C_w04(void) {
     Vec pos;
@@ -4226,7 +4237,7 @@ void func_80110244_w04(s32 arg0, s32 arg1, s32 duration, f32 *target, s32 mode) 
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w04/367960", D_8011DE40_w04);
+const f64 D_8011DE40_w04 = 0.3;
 
 void func_801104DC_w04(void) {
     GW_PLAYER *player;

@@ -5,7 +5,7 @@ void func_8010CA48_three_door_monty(void);
 extern s16 D_800EBE28_minigame;
 extern s16 D_800EC1B8_minigame;
 extern s16 D_800EC280_minigame;
-extern s16 D_8010D228_three_door_monty;
+extern const s16 D_8010D228_three_door_monty[];
 
 void func_8010BC08_three_door_monty(omObjData *);
 
@@ -116,7 +116,7 @@ void func_8010742C_three_door_monty(omObjData *);
 extern void *D_8010D238_three_door_monty[3];
 extern s16 D_8010EC3E_three_door_monty;
 
-extern char D_8010CEFC_three_door_monty[];
+extern const char D_8010CEFC_three_door_monty[];
 
 f32 func_80109A90_three_door_monty(s16, f32);
 
@@ -537,7 +537,7 @@ void func_80107344_three_door_monty(void) {
     D_8010D260_three_door_monty[0].obj = obj;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", D_8010CEFC_three_door_monty);
+const char D_8010CEFC_three_door_monty[] = "243_kino_DEF";
 
 typedef struct ThreeDoorScroll {
     /* 0x00 */ char unk00[0x18];
@@ -2339,11 +2339,11 @@ void func_8010CBBC_three_door_monty(void) {
     D_800EC1B8_minigame = 0;
     D_800EC280_minigame = 0;
     D_800EBE28_minigame = 0;
-    func_80045010_main(&D_8010D228_three_door_monty, 0);
-    func_80045010_main(&D_8010D228_three_door_monty, 1);
+    func_80045010_main(D_8010D228_three_door_monty, 0);
+    func_80045010_main(D_8010D228_three_door_monty, 1);
     omAddObj(0x3E8, 0, 0, -1, func_8010C8C0_three_door_monty);
     omAddObj(0x3E8, 0, 0, -1, func_8010C390_three_door_monty);
     func_80105A74_three_door_monty();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", D_8010D228_three_door_monty);
+const s16 D_8010D228_three_door_monty[] = { -32160, -32159, -32158, 0 };

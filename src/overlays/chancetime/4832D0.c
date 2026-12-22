@@ -69,7 +69,7 @@ void func_8000BE5C_main(u16, f32, f32);
 
 extern ChanceCast D_80110088_chancetime[];
 extern Vec D_8010FB0C_chancetime;
-extern char D_8010FC80_chancetime[];
+extern const char D_8010FC80_chancetime[];
 extern void (*D_8011008C_chancetime)(void);
 void func_80032FC0_main(s16, s32, s32);
 void func_80108EDC_chancetime(omObjData *);
@@ -237,7 +237,7 @@ void func_80107C84_chancetime(omObjData *obj) {
 }
 
 void func_8001EF6C_main(s16, s16, char *);
-extern char D_8010FC8C_chancetime[];
+extern const char D_8010FC8C_chancetime[];
 
 void func_80107D60_chancetime(omObjData *obj) {
     if (func_8001C7D0_main(obj->model[1]) >= 5.0f) {
@@ -384,7 +384,7 @@ s32 func_8010872C_chancetime(void) {
 
 void func_80014714_main(s16, s32);
 void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
-extern char D_8010FC8C_chancetime[];
+extern const char D_8010FC8C_chancetime[];
 extern s16 D_8010FE80_chancetime[];
 
 void func_80108738_chancetime(omObjData *obj) {
@@ -1224,6 +1224,6 @@ void func_8010BF48_chancetime(void) {
     func_8010BC10_chancetime(obj, 0.0f, 45.0f, 0.0f, 10);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/4832D0", D_8010FC80_chancetime);
+const char D_8010FC80_chancetime[] = "c160n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/4832D0", D_8010FC8C_chancetime);
+const char D_8010FC8C_chancetime[] = "item_hook";

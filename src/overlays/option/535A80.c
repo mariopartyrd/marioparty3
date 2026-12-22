@@ -22,20 +22,20 @@ extern Vec D_80113724_option;
 extern Vec D_80113730_option;
 extern Vec D_8011373C_option;
 extern Vec D_80113748_option;
-extern Vec D_80113A80_option;
-extern Vec D_80113A8C_option;
-extern Vec D_80113A98_option;
-extern Vec D_80113AA4_option;
-extern Vec D_80113AB0_option;
-extern Vec D_80113ABC_option;
-extern Vec D_80113AC8_option;
-extern Vec D_80113AD4_option;
-extern Vec D_80113AE0_option;
-extern Vec D_80113AEC_option;
-extern Vec D_80113AF8_option;
-extern Vec D_80113B04_option;
-extern Vec D_80113B10_option;
-extern Vec D_80113B1C_option;
+extern const Vec D_80113A80_option;
+extern const Vec D_80113A8C_option;
+extern const Vec D_80113A98_option;
+extern const Vec D_80113AA4_option;
+extern const Vec D_80113AB0_option;
+extern const Vec D_80113ABC_option;
+extern const Vec D_80113AC8_option;
+extern const Vec D_80113AD4_option;
+extern const Vec D_80113AE0_option;
+extern const Vec D_80113AEC_option;
+extern const Vec D_80113AF8_option;
+extern const Vec D_80113B04_option;
+extern const Vec D_80113B10_option;
+extern const Vec D_80113B1C_option;
 void func_80106508_option(Vec *, Vec *, Vec *);
 omObjData *func_8010737C_option(Vec *, Vec *, s32);
 u32 func_80109504_option(void);
@@ -53,7 +53,7 @@ typedef struct OptRecMsgs {
 } OptRecMsgs;
 extern OptRecKinds D_80113A08_option;
 extern OptRecGames D_80113A14_option;
-extern OptRecMsgs D_80113A20_option;
+extern const OptRecMsgs D_80113A20_option;
 u16 GWMgRecordGet(s16);
 void func_8000BE5C_main(u16, f32, f32);
 typedef struct OptionObjCtl {
@@ -114,7 +114,7 @@ omObjData *func_8010737C_option(Vec *pos, Vec *target, s32 time);
 omObjData *func_80107758_option(Vec *pos, Vec *target, s32 time);
 omObjData *func_80107AD4_option(Vec *pos, Vec *target, s32 time);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113A20_option);
+const OptRecMsgs D_80113A20_option = { { 17665, 17666, 17667, 17668, 17669, 17670, 17671, 17672, 17673, 17674 } };
 
 const char D_80113A48_option[] = "%3d";
 const char D_80113A4C_option[] = "%d";
@@ -285,33 +285,33 @@ void func_80108B34_option(void) {
     func_8010FDF4_option();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113A80_option);
+const Vec D_80113A80_option = { 0.0f, 271.19f, 1191.11f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113A8C_option);
+const Vec D_80113A8C_option = { 0.0f, 228.72f, -550.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113A98_option);
+const Vec D_80113A98_option = { 0.0f, 1.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113AA4_option);
+const Vec D_80113AA4_option = { 0.0f, 271.19f, 350.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113AB0_option);
+const Vec D_80113AB0_option = { -535.0f, 228.72f, -550.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113ABC_option);
+const Vec D_80113ABC_option = { 0.0f, 228.72f, 350.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113AC8_option);
+const Vec D_80113AC8_option = { -160.0f, 228.72f, 50.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113AD4_option);
+const Vec D_80113AD4_option = { 450.0f, 228.72f, 1191.11f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113AE0_option);
+const Vec D_80113AE0_option = { 535.0f, 228.72f, -550.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113AEC_option);
+const Vec D_80113AEC_option = { 160.0f, 228.72f, 50.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113AF8_option);
+const Vec D_80113AF8_option = { -450.0f, 228.72f, 1191.11f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113B04_option);
+const Vec D_80113B04_option = { 0.0f, 410.0f, -550.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113B10_option);
+const Vec D_80113B10_option = { 0.0f, 228.72f, 50.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113B1C_option);
+const Vec D_80113B1C_option = { 0.0f, 228.72f, 1191.11f };
 
 void func_80108B58_option(void) {
     Vec pos;
@@ -1836,7 +1836,7 @@ void func_8010C224_option(void) {
 
 extern s32 D_801138C8_option[8];
 extern OptWinRect D_801138EC_option[6];
-extern const OptRecPageMsgs D_80113D78_option;
+const OptRecPageMsgs D_80113D78_option = { { 20482, 20483, 20484, 20485, 20486, 20487 } };
 void func_8010C3E4_option(s32 arg0, s16 arg1, s16 arg2) {
     s16 win[12];
     s16 icon[8];
@@ -2759,13 +2759,395 @@ void func_8010FB40_option(s32 i, s32 model) {
     obj->work[0] = i;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113D78_option);
+const OptRecPageMsgs D_80113D90_option = { { 20488, 20489, 20490, 20491, 20492, 20493 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113D90_option);
+const SoundTestTable D_80113DA8_option = {
+    {
+        {
+            19457,
+            {
+                { 19472, 693 },
+                { 19473, 611 },
+                { 19476, 629 },
+                { 19474, 656 },
+                { 19475, 638 },
+                { 19477, 620 },
+                { 19478, 647 },
+                { 19479, 684 },
+                { -1, -1 },
+            },
+        },
+        {
+            19458,
+            {
+                { 19472, 694 },
+                { 19473, 612 },
+                { 19476, 630 },
+                { 19474, 657 },
+                { 19475, 639 },
+                { 19477, 621 },
+                { 19478, 648 },
+                { 19479, 685 },
+                { -1, -1 },
+            },
+        },
+        {
+            19459,
+            {
+                { 19472, 695 },
+                { 19473, 613 },
+                { 19476, 631 },
+                { 19474, 658 },
+                { 19475, 640 },
+                { 19477, 622 },
+                { 19478, 649 },
+                { 19479, 686 },
+                { -1, -1 },
+            },
+        },
+        {
+            19460,
+            {
+                { 19472, 696 },
+                { 19473, 614 },
+                { 19476, 632 },
+                { 19474, 659 },
+                { 19475, 641 },
+                { 19477, 623 },
+                { 19478, 650 },
+                { 19479, 687 },
+                { -1, -1 },
+            },
+        },
+        {
+            19461,
+            {
+                { 19472, 697 },
+                { 19473, 615 },
+                { 19476, 633 },
+                { 19474, 660 },
+                { 19475, 642 },
+                { 19477, 624 },
+                { 19478, 651 },
+                { 19479, 688 },
+                { -1, -1 },
+            },
+        },
+        {
+            19462,
+            {
+                { 19472, 698 },
+                { 19473, 616 },
+                { 19476, 634 },
+                { 19474, 661 },
+                { 19475, 643 },
+                { 19477, 625 },
+                { 19478, 652 },
+                { 19479, 689 },
+                { -1, -1 },
+            },
+        },
+        {
+            19463,
+            {
+                { 19472, 700 },
+                { 19473, 618 },
+                { 19476, 636 },
+                { 19474, 663 },
+                { 19475, 645 },
+                { 19477, 627 },
+                { 19478, 654 },
+                { 19479, 691 },
+                { -1, -1 },
+            },
+        },
+        {
+            19464,
+            {
+                { 19472, 699 },
+                { 19473, 617 },
+                { 19476, 635 },
+                { 19474, 662 },
+                { 19475, 644 },
+                { 19477, 626 },
+                { 19478, 653 },
+                { 19479, 690 },
+                { -1, -1 },
+            },
+        },
+        {
+            19465,
+            {
+                { 19480, 678 },
+                { 19481, 679 },
+                { 19482, 680 },
+                { 19483, 681 },
+                { 19484, 682 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            19466,
+            {
+                { 19485, 667 },
+                { 19486, 664 },
+                { 19487, 665 },
+                { 19488, 666 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            19467,
+            {
+                { 19489, 668 },
+                { 19490, 669 },
+                { 19491, 670 },
+                { 19492, 671 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            19468,
+            {
+                { 19493, 601 },
+                { 19494, 603 },
+                { 19495, 598 },
+                { 19496, 599 },
+                { 19497, 605 },
+                { 19498, 675 },
+                { 19499, 676 },
+                { 19500, 674 },
+                { -1, -1 },
+            },
+        },
+        {
+            19469,
+            {
+                { 19501, 600 },
+                { 19502, 677 },
+                { 19503, 672 },
+                { 19504, 673 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            19470,
+            {
+                { 19505, 593 },
+                { 19506, 595 },
+                { 19507, 594 },
+                { 19508, 596 },
+                { 19509, 597 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            19471,
+            {
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+    },
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_80113DA8_option);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/535A80", D_8011421C_option);
+const MusicTestTable D_8011421C_option = {
+    {
+        {
+            23809,
+            {
+                { 23823, 3 },
+                { 23824, 9 },
+                { 23825, 11 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            23810,
+            {
+                { 23826, 4 },
+                { 23827, 7 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            23811,
+            {
+                { 23828, 8 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            23812,
+            {
+                { 23831, 24 },
+                { 23832, 25 },
+                { 23833, 26 },
+                { 23834, 27 },
+                { 23835, 28 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            23813,
+            {
+                { 23837, 30 },
+                { 23838, 31 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            23814,
+            {
+                { 23840, 13 },
+                { 23841, 18 },
+                { 23842, 23 },
+                { 23843, 36 },
+                { 23844, 19 },
+                { 23845, 15 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            23815,
+            {
+                { 23846, 16 },
+                { 23847, 62 },
+                { 23848, 20 },
+                { 23849, 21 },
+                { 23850, 22 },
+                { 23851, 70 },
+                { 23852, 71 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            23816,
+            {
+                { 23853, 45 },
+                { 23854, 46 },
+                { 23855, 47 },
+                { 23856, 48 },
+                { 23857, 49 },
+                { 23858, 50 },
+                { 23859, 51 },
+                { 23860, 52 },
+                { -1, -1 },
+            },
+        },
+        {
+            23817,
+            {
+                { 23861, 53 },
+                { 23862, 54 },
+                { 23863, 55 },
+                { 23864, 56 },
+                { 23865, 68 },
+                { 23866, 67 },
+                { 23867, 66 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            23818,
+            {
+                { 23869, 10 },
+                { 23870, 57 },
+                { 23871, 58 },
+                { 23872, 59 },
+                { 23873, 38 },
+                { 23874, 33 },
+                { 23875, 44 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            23819,
+            {
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+        {
+            23820,
+            {
+                { 23880, 60 },
+                { 23881, 61 },
+                { 23882, 72 },
+                { 23883, 69 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+                { -1, -1 },
+            },
+        },
+    },
+};
 
 typedef struct OptionDebugCam {
     /* 0x00 */ char unk00[8];

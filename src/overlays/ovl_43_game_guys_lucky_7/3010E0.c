@@ -331,21 +331,21 @@ void func_80105E34_game_guys_lucky_7(omObjData *obj) {
     obj->func = func_80105F70_game_guys_lucky_7;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D310_game_guys_lucky_7);
+const u32 D_8010D310_game_guys_lucky_7[] = { 0x82638260, 0x82688272, 0x82780000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D31C_game_guys_lucky_7);
+const u32 D_8010D31C_game_guys_lucky_7[] = { 0x82768260, 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D32C_game_guys_lucky_7);
+const u32 D_8010D32C_game_guys_lucky_7[] = { 0x8263826A, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D334_game_guys_lucky_7);
+const u32 D_8010D334_game_guys_lucky_7[] = { 0x82768260, 0x82718268, 0x826E0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D340_game_guys_lucky_7);
+const u32 D_8010D340_game_guys_lucky_7[] = { 0x8278826E, 0x82728267, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D34C_game_guys_lucky_7);
+const u32 D_8010D34C_game_guys_lucky_7[] = { 0x826F8264, 0x82608262, 0x82670000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D358_game_guys_lucky_7);
+const u32 D_8010D358_game_guys_lucky_7[] = { 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D364_game_guys_lucky_7);
+const u32 D_8010D364_game_guys_lucky_7[] = { 0x826C8260, 0x82718268, 0x826E0000 };
 
 void func_80105F70_game_guys_lucky_7(omObjData *obj) {
     switch (D_8010D18E_game_guys_lucky_7) {
@@ -1280,11 +1280,21 @@ void func_801087B4_game_guys_lucky_7(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D404_game_guys_lucky_7);
+const Lucky7BannerTable D_8010D404_game_guys_lucky_7 = { { { 0x640000, 1000, 160, 120 }, { 0x640001, 900, 160, 57 }, { 0x640002, 900, 160, 57 } } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D434_game_guys_lucky_7);
+const Lucky7SpriteTable7 D_8010D434_game_guys_lucky_7 = {
+    {
+        { 0x640003, 225, 202 },
+        { 0x640004, 199, 202 },
+        { 0x640005, 173, 202 },
+        { 0x640006, 147, 202 },
+        { 0x640007, 121, 202 },
+        { 0x640008, 95, 202 },
+        { 0x640009, 68, 200 },
+    },
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D488_game_guys_lucky_7);
+const Lucky7SpriteTable D_8010D488_game_guys_lucky_7 = { { { 0x21001A, 30, 22 }, { 0x21001B, 42, 22 }, { 49, 54, 22 }, { 49, 66, 22 }, { 49, 78, 22 } } };
 
 void func_80045ED0_main(s32);
 extern u16 D_8010D1EA_game_guys_lucky_7;
@@ -1936,11 +1946,11 @@ s16 func_8010B13C_game_guys_lucky_7(s16 window, s16 choice, s16 mode, s16 count)
     return func_8005E1D8_main(window, 1, 1);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D580_game_guys_lucky_7);
+const Lucky7Files D_8010D580_game_guys_lucky_7 = { { 0x64000C, 0x64000D, 0x64000E, 0x64000F, 0x640010, 0x640011 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D598_game_guys_lucky_7);
+const Lucky7Win4 D_8010D598_game_guys_lucky_7 = { { 0, 0, 0, 0 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D5A0_game_guys_lucky_7);
+const Lucky7Win4 D_8010D5A0_game_guys_lucky_7 = { { 1, 2, 4, 8 } };
 
 void func_8010B498_game_guys_lucky_7(void);
 void func_8010B6E0_game_guys_lucky_7(s16 model);

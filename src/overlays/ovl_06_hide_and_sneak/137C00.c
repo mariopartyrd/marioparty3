@@ -2248,21 +2248,21 @@ void func_8010B33C_hide_and_sneak(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C670_hide_and_sneak);
+const char D_8010C670_hide_and_sneak[] = "m206_09-kusa";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C680_hide_and_sneak);
+const char D_8010C680_hide_and_sneak[] = "m206_09-kinokoie";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C694_hide_and_sneak);
+const char D_8010C694_hide_and_sneak[] = "m206_09-ishi";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C6A4_hide_and_sneak);
+const char D_8010C6A4_hide_and_sneak[] = "m206_09-kirikabu";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C6B8_hide_and_sneak);
+const char D_8010C6B8_hide_and_sneak[] = "m206_09-kusa1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C6C8_hide_and_sneak);
+const char D_8010C6C8_hide_and_sneak[] = "m206_09-kinokoie1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C6DC_hide_and_sneak);
+const char D_8010C6DC_hide_and_sneak[] = "m206_09-ishi1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C6EC_hide_and_sneak);
+const char D_8010C6EC_hide_and_sneak[] = "m206_09-kirikabu1";
 
 extern s16 D_8010C4B4_hide_and_sneak[];
 
@@ -2595,4 +2595,4 @@ void func_8010C220_hide_and_sneak(void) {
     func_80105A74_hide_and_sneak();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C754_hide_and_sneak);
+const s16 D_8010C754_hide_and_sneak[] = { -32160, -32159, -32158, 0, 0, 0 };

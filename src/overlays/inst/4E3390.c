@@ -46,8 +46,8 @@ extern u8 D_8010D554_inst[];
 extern s32 D_8010D57C_inst[];
 extern s32 D_8010D55C_inst[];
 extern s32 D_8010D58C_inst[];
-extern s32 D_8010D9C8_inst[];
-extern s32 D_8010D9E8_inst[];
+extern const s32 D_8010D9C8_inst[];
+extern const s32 D_8010D9E8_inst[];
 void func_8010B040_inst(void);
 u16 func_8000B0D4_main(s32, s32);
 void func_80017358_main(s16, s32, s16, s32);
@@ -244,33 +244,36 @@ void func_8010AD78_inst(omObjData *obj) {
 void func_8010B038_inst(void) {
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010D9C8_inst);
+const s32 D_8010D9C8_inst[] = { 0x17002E, 0x17002F, 0x170030, 0x170031, 0x170032, 0x170033, 0x170034, 0x170035 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010D9E8_inst);
+const s32 D_8010D9E8_inst[] = {
+    0x170038, 0x170039, 0x17003A, 0x17003B, 0x17003C, 0x17003D, 0x17003E, 0x17003F, 0x170040, 0x170041,
+    0x170042, 0x170045, 0x170044, 0x170043, 0x170046,
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DA24_inst);
+const char D_8010DA24_inst[] = "y002_13-grid1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DA34_inst);
+const char D_8010DA34_inst[] = "y002_12-grid1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DA44_inst);
+const char D_8010DA44_inst[] = "y002_11-grid1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DA54_inst);
+const char D_8010DA54_inst[] = "y002_10-grid1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DA64_inst);
+const char D_8010DA64_inst[] = "y002_09-grid1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DA74_inst);
+const char D_8010DA74_inst[] = "y002_08-grid1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DA84_inst);
+const char D_8010DA84_inst[] = "y002_07-grid1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DA94_inst);
+const char D_8010DA94_inst[] = "y002_06-grid1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DAA4_inst);
+const char D_8010DAA4_inst[] = "hook_last";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DAB0_inst);
+const char D_8010DAB0_inst[] = "hook_midori";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DABC_inst);
+const char D_8010DABC_inst[] = "hook_aka";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E3390", D_8010DAC8_inst);
+const char D_8010DAC8_inst[] = "hook_ao";
 
 extern u8 D_800CB8B1_main[];
 

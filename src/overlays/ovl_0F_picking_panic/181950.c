@@ -72,7 +72,7 @@ void func_8010B194_picking_panic(omObjData *);
 void func_8010B1C0_picking_panic(omObjData *);
 void func_8010B1F4_picking_panic(omObjData *);
 extern omObjData *D_8010EF00_picking_panic[4];
-extern s16 D_8010E720_picking_panic[];
+extern const s16 D_8010E720_picking_panic[];
 extern D_80111B50_vine_with_me_Struct D_8010E5B0_picking_panic;
 
 void func_801059A0_picking_panic(void) {
@@ -202,9 +202,11 @@ void func_80105D3C_picking_panic(omObjData *obj) {
     obj->func = func_80106020_picking_panic;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E720_picking_panic);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E758_picking_panic);
+const s16 D_8010E720_picking_panic[] = {
+    -32160, -32159, -32158, -32157, -32156, -32155, -32154, -32153, -32152, -32151, -32150, -32149,
+    -32148, -32147, -32146, -32145, -32144, -32143, -32142, -32141, -32140, -32139, -32138, -32137,
+    -32136, -32135, -32439, 0,
+};
 
 typedef struct PPChrTbl {
     s32 v[8];
@@ -220,7 +222,7 @@ typedef struct PPHud {
     /* 0x1E */ s16 unk1E;
 } PPHud;
 
-extern PPChrTbl D_8010E758_picking_panic;
+const PPChrTbl D_8010E758_picking_panic = { { 0, 1, 2, 3, 4, 5, 6, 7 } };
 extern PPHud D_8010E5B6_picking_panic;
 extern u8 D_8010EFA5_picking_panic;
 void func_80045ED0_main(s32);
@@ -719,15 +721,13 @@ void func_80107A48_picking_panic(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0F_picking_panic/181950", D_8010E990_picking_panic);
-
 typedef struct PPRect {
     s32 v[7];
 } PPRect; // 0x1C
 typedef struct PPRects {
     PPRect r[2];
 } PPRects;
-extern PPRects D_8010E990_picking_panic;
+const PPRects D_8010E990_picking_panic = { { { { 23, 39, 25, 36, 20, 42, 1024 } }, { { 129, 145, 131, 142, 126, 148, 1024 } } } };
 extern u8 D_8010E628_picking_panic;
 extern u8 D_8010EF15_picking_panic[];
 extern s16 D_8010EFE0_picking_panic;

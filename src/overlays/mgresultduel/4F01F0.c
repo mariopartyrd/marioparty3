@@ -83,7 +83,7 @@ void func_8001C624_main(s16, s16, s16, s16, s16);
 
 extern s8 D_80109310_mgresultduel[];
 #define MRD_ORD D_80109310_mgresultduel
-extern s16 D_80108EA0_mgresultduel[];
+extern const s16 D_80108EA0_mgresultduel[];
 extern s32 D_80109314_mgresultduel;
 extern s8 D_80109318_mgresultduel;
 extern u8 D_128CC60[];
@@ -185,7 +185,7 @@ done:
     WipeCreateIn(0xFF, 16);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F01F0", D_80108EA0_mgresultduel);
+const s16 D_80108EA0_mgresultduel[] = { 30, 40, 194, 40 };
 
 extern s8 D_80108E70_mgresultduel;
 extern s32 D_80108E74_mgresultduel;

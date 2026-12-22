@@ -84,7 +84,6 @@ void func_801059D0_mgenter(void) {
     HuAudSeqPlay(8);
 }
 
-
 void func_80105C60_mgenter(void) {
     Hu3DCamInit(1);
     Hu3DAnimInit(1);
@@ -416,8 +415,6 @@ void func_8010677C_mgenter(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/mgenter/468AC0", D_80109AC0_mgenter);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgenter/468AC0", D_80109AC4_mgenter);
-
 typedef struct MgEnterHmfPart {
     /* 0x00 */ char unk00[0x24];
     /* 0x24 */ s16 unk24;
@@ -427,7 +424,7 @@ typedef struct MgEnterIds {
     u8 v[3];
 } MgEnterIds;
 extern MgEnterIds D_80109AC0_mgenter;
-extern MgEnterIds D_80109AC4_mgenter;
+const MgEnterIds D_80109AC4_mgenter = { { 0, 2, 1 } };
 s16 func_8002C834_main(HmfData *, char *);
 s32 func_80089750_main(f32);
 
@@ -578,7 +575,6 @@ void func_80106BD0_mgenter(void) {
         HuPrcVSleep();
     }
 }
-
 
 void func_801079B4_mgenter(void) {
     s16 size[2];
@@ -771,7 +767,6 @@ void func_80108560_mgenter(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     D_80109B3A_mgenter = arg3;
     D_80109B20_mgenter = 1;
 }
-
 
 void func_80108590_mgenter(void) {
     s8 cur = 0;

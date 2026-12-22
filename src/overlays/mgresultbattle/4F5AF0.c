@@ -35,9 +35,9 @@ extern u16 D_80108F38_mgresultbattle[][3];
 
 extern omObjData *D_80108F7C_mgresultbattle;
 
-extern s32 D_80108A00_mgresultbattle[];
-extern f32 D_80108A10_mgresultbattle[];
-extern Vec D_801089D0_mgresultbattle[4];
+extern const s32 D_80108A00_mgresultbattle[];
+extern const f32 D_80108A10_mgresultbattle[];
+extern const Vec D_801089D0_mgresultbattle[4];
 extern void (*D_80108F80_mgresultbattle)(omObjData *);
 void func_80107F94_mgresultbattle(void);
 void func_80107F9C_mgresultbattle(omObjData *);
@@ -76,17 +76,13 @@ void func_80107D10_mgresultbattle(void) {
 void func_80107F94_mgresultbattle(void) {
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F5AF0", D_801089C0_mgresultbattle);
+const u32 D_801089C0_mgresultbattle[] = { 10, 20, 30, 40 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F5AF0", D_801089D0_mgresultbattle);
+const Vec D_801089D0_mgresultbattle[4] = { { -450.0f, 0.0f, 0.0f }, { -150.0f, 0.0f, 0.0f }, { 150.0f, 0.0f, 0.0f }, { 450.0f, 0.0f, 0.0f } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F5AF0", D_801089D4_mgresultbattle);
+const s32 D_80108A00_mgresultbattle[] = { 0x1B0001, 0x1B0002, 0x1B0003, 0x1B0004 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F5AF0", D_801089D8_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F5AF0", D_80108A00_mgresultbattle);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F5AF0", D_80108A10_mgresultbattle);
+const f32 D_80108A10_mgresultbattle[] = { 10.0f, 2.0f, -2.0f, -10.0f };
 
 typedef struct MRBPlayerObj {
     omObjData *obj;

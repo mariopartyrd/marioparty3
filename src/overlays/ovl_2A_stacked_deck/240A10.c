@@ -9,7 +9,7 @@ void func_8010EFC4_stacked_deck(void);
 extern s16 D_800EC1B8_minigame;
 extern s16 D_800EC280_minigame;
 extern s32 D_8010F334_stacked_deck;
-extern s16 D_8010F6E8_stacked_deck;
+extern const s16 D_8010F6E8_stacked_deck[];
 
 extern omObjData *D_800EC1C0_minigame[];
 extern u16 D_800EBE28_minigame;
@@ -339,7 +339,7 @@ f32 func_80106338_stacked_deck(f32 arg0, f32 *arg1, f32 arg2) {
 
 extern s16 D_80111150_stacked_deck[];
 extern void *D_8010F708_stacked_deck[];
-extern char D_8010F42C_stacked_deck[];
+extern const char D_8010F42C_stacked_deck[];
 
 void func_80106354_stacked_deck(omObjData *obj, u8 anim) {
     func_80033354_main(D_80111150_stacked_deck[obj->work[0]]);
@@ -531,7 +531,7 @@ void func_801069A0_stacked_deck(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", D_8010F42C_stacked_deck);
+const char D_8010F42C_stacked_deck[] = "card_k_DEF";
 
 void func_80106BC8_stacked_deck(omObjData *obj) {
     f32 sx;
@@ -3355,12 +3355,12 @@ void func_8010F134_stacked_deck(void) {
     D_800EC1B8_minigame = 0;
     D_800EC280_minigame = 0;
     D_800EBE28_minigame = 0;
-    func_80045010_main(&D_8010F6E8_stacked_deck, 0);
-    func_80045010_main(&D_8010F6E8_stacked_deck, 1);
+    func_80045010_main(D_8010F6E8_stacked_deck, 0);
+    func_80045010_main(D_8010F6E8_stacked_deck, 1);
     omAddObj(0x3E8, 0, 0, -1, func_8010ED44_stacked_deck);
     omAddObj(0x3E8, 0, 0, -1, func_8010E734_stacked_deck);
     func_80105A74_stacked_deck();
     func_800E5EA0_minigame(&D_8010F334_stacked_deck);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", D_8010F6E8_stacked_deck);
+const s16 D_8010F6E8_stacked_deck[] = { -32160, -32159, -32158, 0 };

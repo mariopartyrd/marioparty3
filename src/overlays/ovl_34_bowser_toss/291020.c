@@ -333,9 +333,9 @@ void func_80105C80_bowser_toss(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", D_8010F530_bowser_toss);
+const s16 D_8010F530_bowser_toss[] = { -32142, -32141, -32160, -32143, -32141, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_34_bowser_toss/291020", D_8010F53C_bowser_toss);
+const s16 D_8010F53C_bowser_toss[] = { -32155, -32152, -32147, -32152, -32142, -32153, 0, 0, 0, 0 };
 
 void func_80105CEC_bowser_toss(omObjData *obj) {
     switch (D_8010FB64_bowser_toss) {

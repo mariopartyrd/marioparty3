@@ -4,7 +4,7 @@ void func_800E18D8_minigame(void);
 extern u16 D_800EC280_minigame;
 extern s16 D_8010CBD4_popgun_pickoff[];
 s16 func_80109108_popgun_pickoff(s32 arg0);
-extern char D_8010CB10_popgun_pickoff[];
+extern const char D_8010CB10_popgun_pickoff[];
 void func_80107B20_popgun_pickoff(omObjData *);
 
 typedef struct PopShot {
@@ -311,8 +311,6 @@ void func_80106068_popgun_pickoff(void) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010C8E0_popgun_pickoff);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010C928_popgun_pickoff);
-
 typedef struct PopPts {
     f32 v[9][2];
 } PopPts;
@@ -320,7 +318,6 @@ typedef struct PopChr {
     u16 v[8];
 } PopChr;
 extern PopPts D_8010C8E0_popgun_pickoff;
-extern PopChr D_8010C928_popgun_pickoff;
 extern s16 D_8010CBD0_popgun_pickoff[];
 extern s16 D_8010CBD8_popgun_pickoff;
 extern s16 D_8010CBDC_popgun_pickoff[];
@@ -337,7 +334,7 @@ void func_8010AF78_popgun_pickoff(s16 id, s32 value);
 
 void func_801060E8_popgun_pickoff(omObjData *obj) {
     PopPts pts = D_8010C8E0_popgun_pickoff;
-    PopChr chr = D_8010C928_popgun_pickoff;
+    PopChr chr = { { 8, 9, 10, 11, 12, 13, 14, 15 } };
     Vec in;
     Vec out;
     HuSprite_Unk84_Unk00_Struct *spr;
@@ -752,7 +749,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010C
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010CAB0_popgun_pickoff);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", D_8010CB10_popgun_pickoff);
+const char D_8010CB10_popgun_pickoff[] = "item_hook";
 
 typedef struct PopColTbl {
     s16 v[8][3];

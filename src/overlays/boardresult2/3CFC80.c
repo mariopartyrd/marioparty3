@@ -453,7 +453,7 @@ void func_801074B4_boardresult2(void) {
     func_80054904_main(D_801099F4_boardresult2->group, 0, D_801097B4_boardresult2 * 44 + 146, 96);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_801098B4_boardresult2);
+BoardResult2Arr4 D_801098B4_boardresult2 __attribute__((section(".rodata"))) = { { 0x130047, 0x130048, 0x130049, 0x13004A } };
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_801098C4_boardresult2);
 
@@ -462,8 +462,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_801098DC_board
 INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_801098FC_boardresult2);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_8010991C_boardresult2);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_8010992C_boardresult2);
 
 #include "game/board.h"
 
@@ -481,7 +479,12 @@ extern BoardResult2Arr6 D_801098C4_boardresult2;
 extern BoardResult2Arr8 D_801098DC_boardresult2;
 extern BoardResult2Arr8 D_801098FC_boardresult2;
 extern BoardResult2Arr4 D_8010991C_boardresult2;
-extern BoardResult2Arr13 D_8010992C_boardresult2;
+const BoardResult2Arr13 D_8010992C_boardresult2 = {
+    {
+        0x13004D, 0x13004E, 0x13004F, 0x130050, 0x130051, 0x130052, 0x130053, 0x130054, 0x130055,
+        0x130056, 0x130057, 0x130058, 0x130059,
+    },
+};
 extern UnkMBGuideData *D_801099C8_boardresult2;
 extern BoardResultSprites *D_801099CC_boardresult2;
 extern BoardResultSprites *D_801099D0_boardresult2;
@@ -707,7 +710,7 @@ void func_8010879C_boardresult2(void) {
 typedef struct BoardResult2MsgTbl {
     s32 v[13];
 } BoardResult2MsgTbl;
-extern BoardResult2MsgTbl D_8010996C_boardresult2;
+extern const BoardResult2MsgTbl D_8010996C_boardresult2;
 
 void func_80108958_boardresult2(void) {
     BoardResult2MsgTbl msg;
@@ -994,4 +997,4 @@ void func_8010976C_boardresult2(void) {
 void func_8010979C_boardresult2(void) {
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult2/3CFC80", D_8010996C_boardresult2);
+const BoardResult2MsgTbl D_8010996C_boardresult2 = { { 6400, 6401, 6402, 6403, 6404, 6405, 6406, 6407, 6408, 6409, 6410, 6411, 6412 } };

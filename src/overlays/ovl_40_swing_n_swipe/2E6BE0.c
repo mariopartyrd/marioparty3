@@ -829,21 +829,31 @@ void func_80107F00_swing_n_swipe(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", D_8010BF9C_swing_n_swipe);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", D_8010BFD8_swing_n_swipe);
-
 typedef struct SnsVec5 {
     Vec v[5];
 } SnsVec5;
-extern SnsVec5 D_8010BF9C_swing_n_swipe;
-extern SnsVec5 D_8010BFD8_swing_n_swipe;
 extern s16 D_8010BDC8_swing_n_swipe[];
 extern s16 D_8010BDD4_swing_n_swipe[];
 
 void func_80108158_swing_n_swipe(void) {
-    SnsVec5 start = D_8010BF9C_swing_n_swipe;
-    SnsVec5 end = D_8010BFD8_swing_n_swipe;
+    SnsVec5 start = {
+        {
+            { -575.0f, 0.0f, 600.0f },
+            { -625.0f, 0.0f, 800.0f },
+            { -675.0f, 0.0f, 1000.0f },
+            { 625.0f, 0.0f, 800.0f },
+            { 675.0f, 0.0f, 1000.0f },
+        },
+    };
+    SnsVec5 end = {
+        {
+            { 0.0f, 0.0f, -250.0f },
+            { -190.0f, 0.0f, -50.0f },
+            { -370.0f, 0.0f, 200.0f },
+            { 190.0f, 0.0f, -50.0f },
+            { 370.0f, 0.0f, 200.0f },
+        },
+    };
     f32 x;
     f32 z;
     s16 i;
@@ -1160,7 +1170,7 @@ void func_801092B4_swing_n_swipe(void) {
     }
 }
 
-extern SnsVec5 D_8010C034_swing_n_swipe;
+extern const SnsVec5 D_8010C034_swing_n_swipe;
 extern s16 D_8010BE34_swing_n_swipe[];
 extern s16 D_8010BE40_swing_n_swipe[];
 extern s16 D_8010BE4C_swing_n_swipe[];
@@ -1361,7 +1371,15 @@ void func_8010A994_swing_n_swipe(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", D_8010C034_swing_n_swipe);
+const SnsVec5 D_8010C034_swing_n_swipe = {
+    {
+        { -370.0f, 0.0f, 325.0f },
+        { -190.0f, 0.0f, 100.0f },
+        { 0.0f, 0.0f, -150.0f },
+        { 190.0f, 0.0f, 100.0f },
+        { 370.0f, 0.0f, 325.0f },
+    },
+};
 
 extern s16 D_8010BEE8_swing_n_swipe;
 extern s16 D_8010BEEA_swing_n_swipe;

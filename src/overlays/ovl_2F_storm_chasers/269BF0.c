@@ -215,7 +215,7 @@ typedef struct StormLink28 {
     omObjData *obj;
 } StormLink28;
 void func_801066F4_storm_chasers(omObjData *);
-extern char D_8010CC30_storm_chasers[];
+extern const char D_8010CC30_storm_chasers[];
 void func_8001EF6C_main(s16, s16, char *);
 void func_8001EED8_main(s16, s16, s32);
 extern f32 D_8010C8E0_storm_chasers[][5];
@@ -1453,7 +1453,7 @@ void func_8010AE4C_storm_chasers(omObjData *obj) {
     data->unk3C = 0;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", D_8010CC30_storm_chasers);
+const char D_8010CC30_storm_chasers[] = "item_hook";
 
 void func_8010AF20_storm_chasers(omObjData *obj) {
     StormChasersSlot58 *slot = &D_8010CD80_storm_chasers[obj->work[0]];
@@ -2134,4 +2134,4 @@ void func_8010C780_storm_chasers(void) {
     func_800E5EA0_minigame(D_8010C8B0_storm_chasers);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", D_8010CC8C_storm_chasers);
+const s16 D_8010CC8C_storm_chasers[] = { -32160, -32159, -32158, 0, 0, 0, 0, 0, 0, 0 };

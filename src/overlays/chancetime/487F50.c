@@ -378,7 +378,7 @@ void func_8010C994_chancetime(Gfx **gfxPtr, s32 arg1, s32 arg2) {
 }
 
 void func_8003302C_main(s32, u8);
-extern s8 D_8010FC98_chancetime[][13];
+extern const s8 D_8010FC98_chancetime[][13];
 extern s16 D_8010FEB0_chancetime[][3];
 extern s8 D_801100D0_chancetime[];
 extern s8 D_801100DD_chancetime[];
@@ -428,19 +428,23 @@ void func_8010CF78_chancetime(s8 type) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FC98_chancetime);
+const s8 D_8010FC98_chancetime[][13] = {
+    { 4, 2, 8, 3, 7, 4, 8, 2, 3, 0, 3, 5, 8 },
+    { 0, 3, 6, 1, 8, 7, 2, 8, 4, 5, 0, 7, 2 },
+    { 1, 7, 5, 4, 7, 1, 0, 6, 2, 0, 7, 8, 6 },
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FCC0_chancetime);
+const char D_8010FCC0_chancetime[] = "pie_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FCC8_chancetime);
+const char D_8010FCC8_chancetime[] = "rui_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FCD0_chancetime);
+const char D_8010FCD0_chancetime[] = "mar_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FCD8_chancetime);
+const char D_8010FCD8_chancetime[] = "coin_x20_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FCE8_chancetime);
+const char D_8010FCE8_chancetime[] = "coin_x30_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FCF8_chancetime);
+const char D_8010FCF8_chancetime[] = "coin_all_DEF";
 
 const ChanceReelSpeed D_8010FD08_chancetime[3] = { { 10.0f, 10.0f }, { 20.0f, 20.0f }, { 40.0f, 40.0f } };
 
@@ -1133,7 +1137,7 @@ typedef struct ChanceTimeTrade {
     /* 0x02 */ s16 stars;
 } ChanceTimeTrade;
 
-extern ChanceTimeTrade D_8010FE3C_chancetime[];
+extern const ChanceTimeTrade D_8010FE3C_chancetime[];
 void func_8010F984_chancetime(omObjData *obj) {
     s32 players[4];
     s32 i;
@@ -1174,7 +1178,7 @@ void func_8010F984_chancetime(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FD20_chancetime);
+const u32 D_8010FD20_chancetime[] = { 125, 71, 198, 71, 161, 141 };
 
 const Vec D_8010FD38_chancetime[3] = {
     { -111.0f, 486.0f, -541.0f },
@@ -1184,16 +1188,36 @@ const Vec D_8010FD38_chancetime[3] = {
 
 const s32 D_8010FD5C_chancetime[3] = { 0x1B01, 0x1B02, 0x1B03 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FD68_chancetime);
+const ChancePrize D_8010FD68_chancetime[] = {
+    { 1000, 0 },
+    { 30, 0 },
+    { 20, 0 },
+    { 10, 0 },
+    { 1, 0 },
+    { 0, 1000 },
+    { 0, 3 },
+    { 0, 2 },
+    { 0, 1 },
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FD8C_chancetime);
+const s32 D_8010FD8C_chancetime[] = { 6924, 6918, 6918, 6918, 6916, 6926, 6921, 6921, 6921 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FDB0_chancetime);
+const s32 D_8010FDB0_chancetime[] = { 0, 6919, 6919, 6919, 0, 0, 6922, 6922, 6922 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FDD4_chancetime);
+const s32 D_8010FDD4_chancetime[] = { 6925, 6920, 6920, 6920, 6917, 6927, 6923, 6923, 6923 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FDF8_chancetime);
+const s32 D_8010FDF8_chancetime[] = { 0, 6938, 6937, 6936, 0, 0, 6941, 6940, 6939 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FE1C_chancetime);
+const s32 D_8010FE1C_chancetime[] = { 6928, 6929, 6930, 6931, 6932, 6933, 6934, 6935 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/chancetime/487F50", D_8010FE3C_chancetime);
+const ChanceTimeTrade D_8010FE3C_chancetime[] = {
+    { 1000, 0 },
+    { 30, 0 },
+    { 20, 0 },
+    { 10, 0 },
+    { 1, 0 },
+    { 0, 1000 },
+    { 0, 3 },
+    { 0, 2 },
+    { 0, 1 },
+};

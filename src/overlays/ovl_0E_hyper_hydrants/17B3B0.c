@@ -1237,7 +1237,7 @@ typedef struct HhTankWork {
     /* 0x14 */ s32 unk14;
     /* 0x18 */ char unk18[8];
 } HhTankWork;
-extern char D_8010BEF0_hyper_hydrants[];
+extern const char D_8010BEF0_hyper_hydrants[];
 extern s32 D_8010BF48_hyper_hydrants;
 extern u8 D_8010BF4B_hyper_hydrants;
 extern s32 D_8010BFA0_hyper_hydrants;
@@ -1293,7 +1293,7 @@ void func_80108F34_hyper_hydrants(omObjData *obj) {
     D_8010BF48_hyper_hydrants++;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0E_hyper_hydrants/17B3B0", D_8010BEF0_hyper_hydrants);
+const char D_8010BEF0_hyper_hydrants[] = "c201n_00_DEF";
 
 void func_80109484_hyper_hydrants(omObjData *obj);
 

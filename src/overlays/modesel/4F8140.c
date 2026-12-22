@@ -819,7 +819,7 @@ void func_80107CB0_modesel(void) {
     D_80110BDC_modesel = omAddPrcObj(func_80107CEC_modesel, 0x5000, 0x2000, 0);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/modesel/4F8140", D_8010F454_modesel);
+const u8 D_8010F454_modesel[] = { 0, 0, 0, 0 };
 
 s16 func_800E905C_minigame(s16);
 void func_800E989C_minigame(void);
@@ -853,7 +853,7 @@ void func_80109154_modesel(void);
 Process *func_8010899C_modesel(void);
 void func_80106910_modesel(s32);
 extern u16 D_8010F296_modesel;
-extern u8 D_8010F454_modesel[];
+extern const u8 D_8010F454_modesel[];
 extern omObjData *D_80110BD0_modesel;
 extern s32 D_80110BD8_modesel;
 extern s16 D_80110BDA_modesel;

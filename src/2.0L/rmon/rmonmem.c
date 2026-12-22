@@ -232,9 +232,9 @@ int __rmonGetExeName(KKHdrEN_ *req) {
     return 0;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/2.0L/rmon/rmonmem", D_800A8900_main);
+const char D_800A8900_main[] = { 105, 109, 101, 109, 0, 0, 0, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/2.0L/rmon/rmonmem", D_800A8908_main);
+const char D_800A8908_main[] = { 114, 109, 111, 110, 0, 0, 0, 0 };
 
 typedef struct {
     s32 length;

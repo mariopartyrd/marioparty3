@@ -470,8 +470,8 @@ void func_801060F8_mstory4(s32 arg0) {
     omAddPrcObj(func_80106134_mstory4, 0x1000, 0x800, 0);
 }
 
-extern s32 D_80111C34_mstory4[];
-extern s16 D_80111C50_mstory4[][2];
+extern const s32 D_80111C34_mstory4[];
+extern const s16 D_80111C50_mstory4[][2];
 extern s16 D_80112130_mstory4[];
 extern s16 D_80112140_mstory4[][8];
 extern s16 D_801121B0_mstory4;
@@ -875,6 +875,15 @@ typedef struct PathInfo {
     PathSeg *segs;
 } PathInfo;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C34_mstory4);
+const s32 D_80111C34_mstory4[] = { 0x1D000B, 0x1D000C, 0x1D000D, 0x1D000E, 0x1D000F, 0x1D0010, 0x1D0011 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory4/4C2BD0", D_80111C50_mstory4);
+const s16 D_80111C50_mstory4[][2] = {
+    { 57, 20 },
+    { 129, 36 },
+    { 200, 22 },
+    { 215, 91 },
+    { 150, 124 },
+    { 81, 105 },
+    { 12, 122 },
+    { 0, 0 },
+};

@@ -982,9 +982,9 @@ void func_8011239C_option(void) {
     func_80111AF4_option();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/53DCA0", D_80114674_option);
+const Vec D_80114674_option = { 0.0f, 271.19f, 841.11f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/53DCA0", D_80114680_option);
+const Vec D_80114680_option = { 0.0f, 228.72f, -550.0f };
 
 void func_80105DA0_option(s16, f32);
 void func_80105F08_option(f32);
@@ -1337,10 +1337,10 @@ void func_80113490_option(s32 arg0) {
     func_80111DAC_option(arg0);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/53DCA0", D_801146BC_option);
+const Vec D_801146BC_option = { 0.0f, 264.9f, 364.27f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/53DCA0", D_801146C8_option);
+const Vec D_801146C8_option = { 0.0f, 184.59999f, 61.300003f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/53DCA0", D_801146D4_option);
+const Vec D_801146D4_option = { 0.0f, 225.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/option/53DCA0", D_801146E0_option);
+const Vec D_801146E0_option = { 0.0f, 225.0f, -220.0f };

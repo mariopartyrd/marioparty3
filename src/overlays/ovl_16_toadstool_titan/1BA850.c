@@ -21,7 +21,7 @@ extern f32 D_800EB764_minigame;
 extern f32 D_800EB768_minigame;
 extern f32 D_800EB76C_minigame;
 extern u8 D_800EBEB0_minigame[];
-extern s16 D_8010EE80_toadstool_titan[];
+extern const s16 D_8010EE80_toadstool_titan[];
 extern u8 D_8010F591_toadstool_titan[];
 extern D_80111B50_vine_with_me_Struct D_8010F590_toadstool_titan;
 extern omObjData *D_8010F5D0_toadstool_titan[];
@@ -181,9 +181,11 @@ void func_80105E50_toadstool_titan(omObjData *obj) {
     obj->func = (void (*)(omObjData *))func_801060AC_toadstool_titan;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EE80_toadstool_titan);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EECC_toadstool_titan);
+const s16 D_8010EE80_toadstool_titan[] = {
+    -32160, -32159, -32158, -32157, -32156, -32155, -32154, -32153, -32152, -32151, -32150, -32149,
+    -32148, -32147, -32146, -32145, -32144, -32143, -32142, -32141, -32140, -32139, -32138, -32137,
+    -32136, -32135, -32177, -32176, -32175, -32174, -32173, -32172, -32171, -32170, -32169, -32168, 0, 0,
+};
 
 /* TitanPlayerEntry is defined above func_80105E50_toadstool_titan */
 
@@ -211,7 +213,7 @@ extern s16 D_8010F5B2_toadstool_titan;
 typedef struct TitanChrTbl {
     s32 v[8];
 } TitanChrTbl;
-extern TitanChrTbl D_8010EECC_toadstool_titan;
+const TitanChrTbl D_8010EECC_toadstool_titan = { { 0, 1, 2, 3, 4, 5, 6, 7 } };
 extern s16 D_800D037E_main;
 void func_80106984_toadstool_titan(void);
 void func_80045ED0_main(s32);
@@ -532,8 +534,6 @@ void func_80106C98_toadstool_titan(omObjData *obj) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EF80_toadstool_titan);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010EF88_toadstool_titan);
-
 typedef struct TitanPlWork {
     /* 0x00 */ char unk00[0x38];
     /* 0x38 */ f32 unk38;
@@ -570,7 +570,6 @@ extern f32 D_8010EDE0_toadstool_titan;
 extern u16 D_8010EDE4_toadstool_titan;
 extern s16 D_8010EDE8_toadstool_titan[];
 extern const TitanBytes8 D_8010EF80_toadstool_titan;
-extern const TitanBytes8 D_8010EF88_toadstool_titan;
 extern f32 D_8010F3D0_toadstool_titan[];
 extern f32 D_8010F408_toadstool_titan[];
 extern f32 D_8010F440_toadstool_titan[];
@@ -1111,7 +1110,7 @@ void func_80107360_toadstool_titan(omObjData *obj) {
             break;
         case 6:
             if (D_8010F61C_toadstool_titan < 24) {
-                TitanBytes8 tbl2 = D_8010EF88_toadstool_titan;
+                TitanBytes8 tbl2 = { { 0, 1, 0, 1, 0, 1, 0, 1 } };
 
                 kc = tbl2.v[D_8010F61C_toadstool_titan & 7];
                 kc = (D_8010F61C_toadstool_titan < 6) ? kc * 0.5 + 1.5 : 1.5 - kc * 0.5;
@@ -1498,8 +1497,8 @@ typedef struct TitanSetupWork {
     /* 0x59 */ s8 player;
 } TitanSetupWork;
 
-extern TitanChrTbl D_8010F218_toadstool_titan;
-extern TitanMotTbl D_8010F238_toadstool_titan;
+extern const TitanChrTbl D_8010F218_toadstool_titan;
+extern const TitanMotTbl D_8010F238_toadstool_titan;
 void func_800E18D8_minigame(void);
 void func_800E5978_minigame(omObjData *, s32, s32, s32, s32);
 void func_80033910_main(void *);
@@ -1582,11 +1581,9 @@ void func_8010BC48_toadstool_titan(omObjData *obj) {
     obj->func = func_8010BD2C_toadstool_titan;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010F218_toadstool_titan);
+const TitanChrTbl D_8010F218_toadstool_titan = { { 2, 3, 7, 4, 5, 6, 8, 9 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010F238_toadstool_titan);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_16_toadstool_titan/1BA850", D_8010F278_toadstool_titan);
+const TitanMotTbl D_8010F238_toadstool_titan = { { { 164, 164, 164, 164, 164, 164, 164, 27 }, { 165, 165, 165, 165, 165, 165, 165, 28 } } };
 
 typedef struct TitanCtlWork {
     /* 0x00 */ char unk00[0x38];
@@ -1612,7 +1609,32 @@ typedef struct TitanAiTbl {
     s16 v[22][4];
 } TitanAiTbl;
 
-extern TitanAiTbl D_8010F278_toadstool_titan;
+const TitanAiTbl D_8010F278_toadstool_titan = {
+    {
+        { 0, 0, 0, 0 },
+        { 300, 300, 200, 150 },
+        { 11, 9, 6, 3 },
+        { 6, 6, 6, 6 },
+        { 11, 9, 5, 2 },
+        { 4, 4, 3, 1 },
+        { -30, -40, -40, -200 },
+        { 15, 20, 20, 100 },
+        { 45, 35, 25, 25 },
+        { 1, 1, 1, 15 },
+        { 36, 46, 56, 66 },
+        { 1, 1, 1, 1 },
+        { 20, 20, 15, 15 },
+        { 35, 25, 12, 8 },
+        { 0, 0, 6, 6 },
+        { 1, 8, 4, 5 },
+        { 0, 24, 16, 32 },
+        { 1, 8, 24, 1 },
+        { 14, 9, 6, 0 },
+        { 6, 8, 5, 7 },
+        { 0, 0, 0, 0 },
+        { 1, 1, 1, 1 },
+    },
+};
 extern u8 D_8010EE3C_toadstool_titan;
 extern u8 D_8010EE40_toadstool_titan[];
 extern s16 D_8010EE44_toadstool_titan[];

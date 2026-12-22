@@ -1924,4 +1924,4 @@ void func_8010AE04_coconut_conk(void) {
     func_800E5EA0_minigame(D_8010AFF0_coconut_conk);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", D_8010B1B8_coconut_conk);
+const s16 D_8010B1B8_coconut_conk[] = { -32160, -32159, -32158, 0 };

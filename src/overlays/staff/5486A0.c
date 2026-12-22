@@ -1549,18 +1549,18 @@ void func_8010FB88_staff(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/5486A0", D_80111430_staff);
+const char D_80111430_staff[] = "c301l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/5486A0", D_8011143C_staff);
+const char D_8011143C_staff[] = "c300l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/5486A0", D_80111448_staff);
+const char D_80111448_staff[] = "c005l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/5486A0", D_80111454_staff);
+const char D_80111454_staff[] = "c004l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/5486A0", D_80111460_staff);
+const char D_80111460_staff[] = "c003l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/5486A0", D_8011146C_staff);
+const char D_8011146C_staff[] = "c002l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/5486A0", D_80111478_staff);
+const char D_80111478_staff[] = "c001l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/5486A0", D_80111484_staff);
+const char D_80111484_staff[] = "c000l_0_DEF";

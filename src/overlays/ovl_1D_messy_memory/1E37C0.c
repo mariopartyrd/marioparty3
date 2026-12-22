@@ -9,7 +9,7 @@ void func_80110D50_messy_memory(void);
 extern s16 D_800EBE28_minigame;
 extern s16 D_800EC1B8_minigame;
 extern s16 D_800EC280_minigame;
-extern s16 D_801115F4_messy_memory;
+extern const s16 D_801115F4_messy_memory[];
 
 void func_8010FA38_messy_memory(omObjData *obj);
 
@@ -318,21 +318,21 @@ void func_801061AC_messy_memory(void) {
     D_80111A9C_messy_memory = obj;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_801113F0_messy_memory);
+const u32 D_801113F0_messy_memory[] = { 0x82638260, 0x82688272, 0x82780000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_801113FC_messy_memory);
+const u32 D_801113FC_messy_memory[] = { 0x82768260, 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_8011140C_messy_memory);
+const u32 D_8011140C_messy_memory[] = { 0x8263826E, 0x826D826A, 0x82648278, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_8011141C_messy_memory);
+const u32 D_8011141C_messy_memory[] = { 0x82768260, 0x82718268, 0x826E0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_80111428_messy_memory);
+const u32 D_80111428_messy_memory[] = { 0x8278826E, 0x82728267, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_80111434_messy_memory);
+const u32 D_80111434_messy_memory[] = { 0x826F8264, 0x82608262, 0x82670000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_80111440_messy_memory);
+const u32 D_80111440_messy_memory[] = { 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_8011144C_messy_memory);
+const u32 D_8011144C_messy_memory[] = { 0x826C8260, 0x82718268, 0x826E0000 };
 
 void func_8010622C_messy_memory(omObjData *obj) {
     MessyMemoryObjSlot *slot;
@@ -3102,11 +3102,11 @@ void func_80110EC4_messy_memory(void) {
     D_800EC1B8_minigame = 0;
     D_800EC280_minigame = 0;
     D_800EBE28_minigame = 0;
-    func_80045010_main(&D_801115F4_messy_memory, 0);
-    func_80045010_main(&D_801115F4_messy_memory, 1);
+    func_80045010_main(D_801115F4_messy_memory, 0);
+    func_80045010_main(D_801115F4_messy_memory, 1);
     omAddObj(1000, 0, 0, -1, func_801109BC_messy_memory);
     omAddObj(1000, 0, 0, -1, func_8010FD98_messy_memory);
     func_80105A3C_messy_memory();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_801115F4_messy_memory);
+const s16 D_801115F4_messy_memory[] = { -32160, -32159, -32158, 0, 0, 0 };

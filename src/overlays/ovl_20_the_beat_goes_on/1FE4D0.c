@@ -905,7 +905,7 @@ typedef struct BeatPosTbl {
 } BeatPosTbl;
 extern s32 D_800A178C_main[][6];
 extern u8 D_8010C284_the_beat_goes_on[][4];
-extern BeatPosTbl D_8010C3B8_the_beat_goes_on;
+extern const BeatPosTbl D_8010C3B8_the_beat_goes_on;
 extern s8 D_8010C311_the_beat_goes_on;
 extern s8 D_8010C46A_the_beat_goes_on;
 extern s16 D_8010C46C_the_beat_goes_on;
@@ -975,7 +975,14 @@ void func_80108324_the_beat_goes_on(omObjData *obj) {
     D_8010C311_the_beat_goes_on++;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_20_the_beat_goes_on/1FE4D0", D_8010C3B8_the_beat_goes_on);
+const BeatPosTbl D_8010C3B8_the_beat_goes_on = {
+    {
+        { 0.0f, -90.0f, 600.0f },
+        { 600.0f, -90.0f, 0.0f },
+        { 0.0f, -90.0f, -600.0f },
+        { -600.0f, -90.0f, 0.0f },
+    },
+};
 
 typedef struct BeatGoesOnObjData {
     /* 0x000 */ char unk000[0x57];

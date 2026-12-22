@@ -120,7 +120,7 @@ extern s16 D_80109DFC_dizzy_dinghies;
 extern s16 D_80109DFE_dizzy_dinghies;
 extern s16 D_80109E00_dizzy_dinghies;
 extern char *D_80109DCC_dizzy_dinghies[];
-extern u8 D_80109F50_dizzy_dinghies[];
+extern const u8 D_80109F50_dizzy_dinghies[];
 extern s32 D_800A178C_main[][6];
 void func_80017358_main(s16, char *, s16, char *);
 void func_800E12EC_minigame(omObjData *, f32);
@@ -894,7 +894,7 @@ extern f32 D_801097AC_dizzy_dinghies;
 extern f32 D_80109774_dizzy_dinghies;
 extern f32 D_801097E4_dizzy_dinghies;
 extern s16 D_801097EA_dizzy_dinghies;
-extern u8 D_80109F50_dizzy_dinghies[];
+extern const u8 D_80109F50_dizzy_dinghies[];
 extern s32 D_8010A118_dizzy_dinghies;
 extern u16 D_8010A11A_dizzy_dinghies;
 extern s32 D_8010A11C_dizzy_dinghies;
@@ -1276,14 +1276,14 @@ void func_801095D4_dizzy_dinghies(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", D_80109EF0_dizzy_dinghies);
+const char D_80109EF0_dizzy_dinghies[] = "c005_000-bmerge1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", D_80109F04_dizzy_dinghies);
+const char D_80109F04_dizzy_dinghies[] = "Luigi1-atama_1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", D_80109F14_dizzy_dinghies);
+const char D_80109F14_dizzy_dinghies[] = "c003_000-head_1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", D_80109F24_dizzy_dinghies);
+const char D_80109F24_dizzy_dinghies[] = "C002_000b-bmerge10_1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", D_80109F3C_dizzy_dinghies);
+const char D_80109F3C_dizzy_dinghies[] = "c001_000-atama_2";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_46_dizzy_dinghies/316DF0", D_80109F50_dizzy_dinghies);
+const u8 D_80109F50_dizzy_dinghies[] = "atama_2";

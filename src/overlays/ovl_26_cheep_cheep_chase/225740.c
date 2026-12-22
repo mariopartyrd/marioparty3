@@ -229,8 +229,6 @@ void func_8010B148_cheep_cheep_chase(CheepChaseWork40 *);
 void func_8010B33C_cheep_cheep_chase(CheepChaseWork40 *);
 void func_8010C440_cheep_cheep_chase(CheepChaseWork40 *);
 
-extern CheepSpeedTbl D_8010E1B8_cheep_cheep_chase;
-
 void func_8010B648_cheep_cheep_chase(CheepChaseWork40 *);
 
 extern s32 D_8010E028_cheep_cheep_chase[];
@@ -242,7 +240,7 @@ void func_8010ACD8_cheep_cheep_chase(s32 arg0);
 
 void func_8010ACD8_cheep_cheep_chase(s32 arg0);
 
-extern CheepSpeedTbl D_8010E258_cheep_cheep_chase;
+extern const CheepSpeedTbl D_8010E258_cheep_cheep_chase;
 
 extern s16 D_8010E048_cheep_cheep_chase;
 void func_8010D85C_cheep_cheep_chase(s8 index);
@@ -433,11 +431,11 @@ void func_80106388_cheep_cheep_chase(omObjData *obj) {
     obj->func = func_80106484_cheep_cheep_chase;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E050_cheep_cheep_chase);
+const s16 D_8010E050_cheep_cheep_chase[] = { -32142, -32141, -32160, -32143, -32141, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E05C_cheep_cheep_chase);
+const s16 D_8010E05C_cheep_cheep_chase[] = { -32155, -32152, -32147, -32152, -32142, -32153, 0, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E06C_cheep_cheep_chase);
+const s16 D_8010E06C_cheep_cheep_chase[] = { -32157, -32143, -32160, -32138, 0, 0 };
 
 void func_80106484_cheep_cheep_chase(omObjData *obj) {
     HmfModel *model;
@@ -570,7 +568,7 @@ void func_80106AA0_cheep_cheep_chase(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E0C0_cheep_cheep_chase);
+const CheepSpeedTbl D_8010E0C0_cheep_cheep_chase = { { -0.2f, 0.1f, 0.0f, 0.0f, 0.0f, 0.1f, 0.0f, 0.0f } };
 
 typedef struct CheepSetupData {
     /* 0x00 */ char unk00[0x57];
@@ -578,7 +576,7 @@ typedef struct CheepSetupData {
 } CheepSetupData;
 s16 func_8010D6F4_cheep_cheep_chase(s8 index, s8 bucket, s16 model, s8 unk01, s32 unk04, void (*func)(CheepChaseWork40 *), u8 keep, u8 call);
 extern s32 D_800A178C_main[][6];
-extern CheepSpeedTbl D_8010E0C0_cheep_cheep_chase;
+extern const CheepSpeedTbl D_8010E0C0_cheep_cheep_chase;
 void func_8010B52C_cheep_cheep_chase(CheepChaseWork40 *work);
 void func_8010BB9C_cheep_cheep_chase(CheepChaseWork40 *);
 void func_8010732C_cheep_cheep_chase(omObjData *obj);
@@ -1263,11 +1261,9 @@ void func_801094C0_cheep_cheep_chase(omObjData *obj, s16 base) {
     D_8010E360_cheep_cheep_chase->unk1C++;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E1B8_cheep_cheep_chase);
-
 void func_80109750_cheep_cheep_chase(CheepChaseWork40 *work) {
     omObjData *obj = D_800EC598_minigame[work->timer];
-    CheepSpeedTbl tbl = D_8010E1B8_cheep_cheep_chase;
+    CheepSpeedTbl tbl = { { 65.0f, 58.0f, 45.0f, 60.0f, 84.0f, 102.0f, 44.0f, 45.0f } };
     f32 dx;
     f32 dz;
     f32 speed;
@@ -1835,7 +1831,7 @@ void func_8010B63C_cheep_cheep_chase(UnkCheepCheepChase *arg0, s16 arg1, u8 arg2
     arg0->unk_12 = arg1;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E258_cheep_cheep_chase);
+const CheepSpeedTbl D_8010E258_cheep_cheep_chase = { { 0.3f, 0.2f, 0.2f, 0.2f, 0.2f, 0.0f, 0.2f, 0.2f } };
 
 void func_8010B648_cheep_cheep_chase(CheepChaseWork40 *work) {
     omObjData *obj = D_800EC598_minigame[work->timer];
@@ -2329,7 +2325,7 @@ void func_8010D198_cheep_cheep_chase(CheepChaseWork40 *work) {
 typedef struct CheepSizes8 {
     s8 v[8];
 } CheepSizes8;
-extern CheepSizes8 D_8010E350_cheep_cheep_chase;
+extern const CheepSizes8 D_8010E350_cheep_cheep_chase;
 void func_8010D62C_cheep_cheep_chase(CheepChaseList *group, s16 maxFuncs);
 
 void func_8010D560_cheep_cheep_chase(void) {
@@ -2605,4 +2601,5 @@ f32 func_8010DFC0_cheep_cheep_chase(f32 t, f32 p0, f32 p1, f32 p2) {
     return ret;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E350_cheep_cheep_chase);
+const CheepSizes8 D_8010E350_cheep_cheep_chase = { { 4, 5, 4, 6, 12, 12, 12, 12 } };
+const CheepSizes8 D_8010E358_cheep_cheep_chase = { { 0, 0, 0, 0, 0, 0, 0, 0 } };

@@ -394,24 +394,32 @@ void func_80105E94_parasol_plummet(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", D_8010A908_parasol_plummet);
+const ParasolIntTbl8 D_8010A908_parasol_plummet __attribute__((section(".rodata"))) = { { 162, 162, 162, 162, 162, 162, 162, 3 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", D_8010A928_parasol_plummet);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", D_8010A948_parasol_plummet);
+const ParasolIntTbl8 D_8010A928_parasol_plummet = { { 161, 161, 161, 161, 161, 161, 161, 1 } };
 
 typedef struct ParasolAnimTbl {
     s32 v[8][7];
 } ParasolAnimTbl;
 
 extern const ParasolIntTbl8 D_8010A908_parasol_plummet;
-extern const ParasolAnimTbl D_8010A948_parasol_plummet;
 void func_80106418_parasol_plummet(omObjData *);
 
 void func_80105EC0_parasol_plummet(s32 player) {
     ParasolIntTbl8 unused = D_8010A908_parasol_plummet;
     ParasolIntTbl8 files = D_8010A928_parasol_plummet;
-    ParasolAnimTbl anims = D_8010A948_parasol_plummet;
+    ParasolAnimTbl anims = {
+        {
+            { 0, 68, 69, 4, 70, 47, 54 },
+            { 0, 68, 69, 4, 70, 47, 54 },
+            { 0, 68, 69, 4, 70, 47, 54 },
+            { 0, 68, 69, 4, 70, 47, 54 },
+            { 0, 68, 69, 4, 70, 47, 54 },
+            { 0, 68, 69, 4, 70, 47, 54 },
+            { 0, 68, 69, 4, 70, 47, 54 },
+            { 0, 68, 69, 4, 70, 47, 54 },
+        },
+    };
     omObjData *obj;
     ParasolPush5C *work;
     s32 dir;

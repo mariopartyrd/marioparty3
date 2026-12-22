@@ -4,17 +4,17 @@ u8 func_80017AD8_main(s32);
 void func_8010F41C_mstory5();
 extern Vec D_801147F0_mstory5;
 extern Vec D_80114C90_mstory5;
-extern Vec D_80114F78_mstory5;
-extern Vec D_80114F84_mstory5;
-extern Vec D_80114F90_mstory5;
-extern Vec D_80114F9C_mstory5;
-extern Vec D_80114FC0_mstory5;
-extern Vec D_80114FD8_mstory5;
-extern Vec D_80114FE4_mstory5;
-extern Vec D_80114FF0_mstory5;
-extern Vec D_80115014_mstory5;
-extern Vec D_80115020_mstory5;
-extern Vec D_8011502C_mstory5;
+extern const Vec D_80114F78_mstory5;
+extern const Vec D_80114F84_mstory5;
+extern const Vec D_80114F90_mstory5;
+extern const Vec D_80114F9C_mstory5;
+extern const Vec D_80114FC0_mstory5;
+extern const Vec D_80114FD8_mstory5;
+extern const Vec D_80114FE4_mstory5;
+extern const Vec D_80114FF0_mstory5;
+extern const Vec D_80115014_mstory5;
+extern const Vec D_80115020_mstory5;
+extern const Vec D_8011502C_mstory5;
 void func_80112514_mstory5(void);
 void func_80113138_mstory5(omObjData *obj);
 void func_80113618_mstory5(omObjData *obj);
@@ -105,12 +105,12 @@ extern Vec D_80114C44_mstory5;
 extern void (*D_8011529C_mstory5)(void);
 extern Vec D_80114C84_mstory5;
 extern void (*D_8011529C_mstory5)(void);
-extern Vec D_80114EB8_mstory5;
+extern const Vec D_80114EB8_mstory5;
 extern void (*D_801153A4_mstory5)(void);
 void func_80110200_mstory5(void);
-extern Vec D_80114EC4_mstory5;
+extern const Vec D_80114EC4_mstory5;
 extern void (*D_801153A4_mstory5)(void);
-extern Vec D_80115134_mstory5;
+extern const Vec D_80115134_mstory5;
 extern void (*D_80115434_mstory5)(void);
 extern void (*D_8011520C_mstory5)();
 s32 func_801072A0_mstory5(s16 model);
@@ -625,13 +625,13 @@ void func_80110200_mstory5(void) {
 }
 
 extern MStory5Cast D_801153A0_mstory5[];
-extern s32 D_80114D80_mstory5[];
-extern s32 D_80114DA0_mstory5[];
-extern s32 D_80114DC0_mstory5[];
-extern s32 D_80114DE0_mstory5[];
+extern const s32 D_80114D80_mstory5[];
+extern const s32 D_80114DA0_mstory5[];
+extern const s32 D_80114DC0_mstory5[];
+extern const s32 D_80114DE0_mstory5[];
 extern s16 D_801154DC_mstory5[4];
 extern Vec D_80115478_mstory5;
-extern Vec D_80114D20_mstory5;
+extern const Vec D_80114D20_mstory5;
 void func_80110618_mstory5(void);
 void func_80110208_mstory5(void) {
     omObjData *obj;
@@ -690,29 +690,29 @@ void func_80110208_mstory5(void) {
 void func_80110618_mstory5(void) {
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114D20_mstory5);
+const Vec D_80114D20_mstory5 = { -120.0f, 0.0f, 480.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114D2C_mstory5);
+const Vec D_80114D2C_mstory5 = { 38.0f, 100.0f, 214.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114D38_mstory5);
+const Vec D_80114D38_mstory5 = { 150.0f, 0.0f, 384.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114D44_mstory5);
+const Vec D_80114D44_mstory5 = { 800.0f, 0.0f, 380.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114D50_mstory5);
+const Vec D_80114D50_mstory5 = { -700.0f, 0.0f, 300.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114D5C_mstory5);
+const Vec D_80114D5C_mstory5 = { -800.0f, 0.0f, 500.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114D68_mstory5);
+const Vec D_80114D68_mstory5 = { 0.0f, 200.0f, 150.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114D74_mstory5);
+const Vec D_80114D74_mstory5 = { 0.0f, 200.0f, 100.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114D80_mstory5);
+const s32 D_80114D80_mstory5[] = { 0x1D003E, 0x1D0048, 0x1D0052, 0x1D005B, 0x1D0065, 0x1D006E, 0x1D003E, 0x1D003E };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114DA0_mstory5);
+const s32 D_80114DA0_mstory5[] = { 0x1D0040, 0x1D004B, 0x1D0054, 0x1D005D, 0x1D0067, 0x1D0070, 0x1D0040, 0x1D0040 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114DC0_mstory5);
+const s32 D_80114DC0_mstory5[] = { 0x1D0041, 0x1D004C, 0x1D0055, 0x1D005E, 0x1D0068, 0x1D0071, 0x1D0041, 0x1D0041 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114DE0_mstory5);
+const s32 D_80114DE0_mstory5[] = { 0x1D0043, 0x1D004E, 0x1D0057, 0x1D0060, 0x1D006A, 0x1D0073, 0x1D0043, 0x1D0043 };
 
 
 void func_80106B48_mstory5(omObjData *arg0, Vec *arg1, s32 arg2);
@@ -923,9 +923,9 @@ void func_801114B4_mstory5(omObjData *arg0) {
     D_801153A4_mstory5 = func_80110200_mstory5;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114EB8_mstory5);
+const Vec D_80114EB8_mstory5 = { 0.0f, 150.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114EC4_mstory5);
+const Vec D_80114EC4_mstory5 = { 0.0f, 162.4f, 0.0f };
 
 extern struct {
     omObjData *obj;
@@ -934,7 +934,7 @@ extern struct {
     s32 unkC;
 } D_801153B8_mstory5;
 extern Vec D_80115484_mstory5;
-extern Vec D_80114D2C_mstory5;
+extern const Vec D_80114D2C_mstory5;
 extern s32 D_801154E4_mstory5[3];
 extern s16 D_801154E6_mstory5;
 void func_80111818_mstory5(void);
@@ -987,18 +987,18 @@ void func_801114E8_mstory5(void) {
 void func_80111818_mstory5(void) {
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114EDC_mstory5);
+const Vec D_80114EDC_mstory5 = { -5.0f, 300.0f, 0.0f };
 
-extern Vec D_80114EDC_mstory5;
-extern Vec D_80114EF4_mstory5;
-extern Vec D_80114F0C_mstory5;
-extern Vec D_80114F18_mstory5;
-extern Vec D_80114F24_mstory5;
-extern Vec D_80114F30_mstory5;
-extern Vec D_80114F3C_mstory5;
-extern Vec D_80114F48_mstory5;
-extern Vec D_80114F60_mstory5;
-extern Vec D_80114F6C_mstory5;
+extern const Vec D_80114EDC_mstory5;
+extern const Vec D_80114EF4_mstory5;
+extern const Vec D_80114F0C_mstory5;
+extern const Vec D_80114F18_mstory5;
+extern const Vec D_80114F24_mstory5;
+extern const Vec D_80114F30_mstory5;
+extern const Vec D_80114F3C_mstory5;
+extern const Vec D_80114F48_mstory5;
+extern const Vec D_80114F60_mstory5;
+extern const Vec D_80114F6C_mstory5;
 extern s16 D_801154EA_mstory5;
 void func_80113CF8_mstory5();
 void func_80114018_mstory5();
@@ -1089,7 +1089,7 @@ extern struct {
     s32 unkC;
 } D_801153D0_mstory5;
 extern Vec D_80115490_mstory5;
-extern Vec D_80114D38_mstory5;
+extern const Vec D_80114D38_mstory5;
 void func_80111FE0_mstory5();
 void func_80111FE8_mstory5();
 
@@ -1134,31 +1134,34 @@ void func_80111DB8_mstory5(void) {
 void func_80111FE0_mstory5(void) {
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114EF4_mstory5);
+const Vec D_80114EF4_mstory5 = { 20.0f, 320.0f, 0.0f };
+const Vec D_80114F00_mstory5 = { 0.0f, 450.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F0C_mstory5);
+const Vec D_80114F0C_mstory5 = { 0.0f, 225.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F18_mstory5);
+const Vec D_80114F18_mstory5 = { 0.0f, 134.2f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F24_mstory5);
+const Vec D_80114F24_mstory5 = { 0.0f, 320.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F30_mstory5);
+const Vec D_80114F30_mstory5 = { -30.0f, 260.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F3C_mstory5);
+const Vec D_80114F3C_mstory5 = { 238.0f, 100.0f, 214.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F48_mstory5);
+const Vec D_80114F48_mstory5 = { 88.0f, 100.0f, 360.0f };
+const Vec D_80114F54_mstory5 = { 0.0f, 0.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F60_mstory5);
+const Vec D_80114F60_mstory5 = { 30.0f, -20.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F6C_mstory5);
+const Vec D_80114F6C_mstory5 = { 0.0f, 0.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F78_mstory5);
+const Vec D_80114F78_mstory5 = { 388.0f, 100.0f, 214.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F84_mstory5);
+const Vec D_80114F84_mstory5 = { 818.0f, 100.0f, 214.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F90_mstory5);
+const Vec D_80114F90_mstory5 = { -12.0f, 100.0f, 214.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114F9C_mstory5);
+const Vec D_80114F9C_mstory5 = { 0.0f, 90.0f, 0.0f };
+const Vec D_80114FA8_mstory5 = { 0.0f, 270.0f, 0.0f };
 
 const Vec D_80114FB4_mstory5 = { 200.0f, 0.0f, 1200.0f };
 extern void (*D_801153D4_mstory5)(void);
@@ -1307,7 +1310,7 @@ void func_80112514_mstory5(void) {
     D_80114820_mstory5++;
 }
 
-extern Vec D_80114D44_mstory5;
+extern const Vec D_80114D44_mstory5;
 extern Vec D_8011549C_mstory5;
 void func_80112994_mstory5(void);
 
@@ -1426,7 +1429,7 @@ extern struct {
     s32 unkC;
 } D_80115400_mstory5;
 extern Vec D_801154A8_mstory5;
-extern Vec D_80114D50_mstory5;
+extern const Vec D_80114D50_mstory5;
 void func_80113130_mstory5();
 
 void func_80112F38_mstory5(void) {
@@ -1465,10 +1468,10 @@ void func_80112F38_mstory5(void) {
 void func_80113130_mstory5(void) {
 }
 
-extern Vec D_80115038_mstory5;
-extern Vec D_80115050_mstory5;
-extern Vec D_80115068_mstory5;
-extern Vec D_80115074_mstory5;
+extern const Vec D_80115038_mstory5;
+extern const Vec D_80115050_mstory5;
+extern const Vec D_80115068_mstory5;
+extern const Vec D_80115074_mstory5;
 
 void func_80113138_mstory5(omObjData *obj) {
     s16 model = obj->model[1];
@@ -1521,7 +1524,7 @@ extern struct {
     s32 unk14;
 } D_80115418_mstory5;
 extern Vec D_801154B4_mstory5;
-extern Vec D_80114D5C_mstory5;
+extern const Vec D_80114D5C_mstory5;
 void func_8011396C_mstory5();
 
 void func_80113470_mstory5(void) {
@@ -1555,10 +1558,10 @@ void func_80113470_mstory5(void) {
     }
 }
 
-extern Vec D_80115080_mstory5;
-extern Vec D_80115098_mstory5;
-extern Vec D_801150B0_mstory5;
-extern Vec D_801150BC_mstory5;
+extern const Vec D_80115080_mstory5;
+extern const Vec D_80115098_mstory5;
+extern const Vec D_801150B0_mstory5;
+extern const Vec D_801150BC_mstory5;
 
 void func_80113618_mstory5(omObjData *obj) {
     omObjData *other = D_801153A0_mstory5[4].obj;
@@ -1607,7 +1610,7 @@ void func_8011396C_mstory5(void) {
 }
 
 extern Vec D_801154C0_mstory5;
-extern Vec D_80114D68_mstory5;
+extern const Vec D_80114D68_mstory5;
 void func_80113B64_mstory5();
 
 void func_80113974_mstory5(void) {
@@ -1646,42 +1649,49 @@ void func_80113974_mstory5(void) {
 void func_80113B64_mstory5(void) {
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114FC0_mstory5);
+const Vec D_80114FC0_mstory5 = { 350.0f, 0.0f, 380.0f };
+const Vec D_80114FCC_mstory5 = { 1350.0f, 0.0f, 380.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114FD8_mstory5);
+const Vec D_80114FD8_mstory5 = { 350.0f, 0.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114FE4_mstory5);
+const Vec D_80114FE4_mstory5 = { 150.0f, 0.0f, 400.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80114FF0_mstory5);
+const Vec D_80114FF0_mstory5 = { 0.0f, 0.0f, 0.0f };
+const Vec D_80114FFC_mstory5 = { 0.0f, 90.0f, 0.0f };
+const Vec D_80115008_mstory5 = { 0.0f, -90.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80115014_mstory5);
+const Vec D_80115014_mstory5 = { 0.0f, -26.565f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80115020_mstory5);
+const Vec D_80115020_mstory5 = { 0.0f, 20.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_8011502C_mstory5);
+const Vec D_8011502C_mstory5 = { 68.0f, 100.0f, 214.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80115038_mstory5);
+const Vec D_80115038_mstory5 = { -280.0f, 0.0f, 300.0f };
+const Vec D_80115044_mstory5 = { 820.0f, 0.0f, 300.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80115050_mstory5);
+const Vec D_80115050_mstory5 = { -180.0f, 0.0f, 300.0f };
+const Vec D_8011505C_mstory5 = { 0.0f, 0.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80115068_mstory5);
+const Vec D_80115068_mstory5 = { 0.0f, 90.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80115074_mstory5);
+const Vec D_80115074_mstory5 = { 0.0f, 135.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80115080_mstory5);
+const Vec D_80115080_mstory5 = { -300.0f, 0.0f, 500.0f };
+const Vec D_8011508C_mstory5 = { 800.0f, 0.0f, 500.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80115098_mstory5);
+const Vec D_80115098_mstory5 = { -200.0f, 0.0f, 500.0f };
+const Vec D_801150A4_mstory5 = { 0.0f, 0.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_801150B0_mstory5);
+const Vec D_801150B0_mstory5 = { 0.0f, 90.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_801150BC_mstory5);
+const Vec D_801150BC_mstory5 = { 0.0f, 125.0f, 0.0f };
 
-extern Vec D_801150E0_mstory5;
-extern Vec D_801150EC_mstory5;
-extern Vec D_801150F8_mstory5;
-extern Vec D_80115110_mstory5;
-extern Vec D_8011511C_mstory5;
-extern Vec D_80115128_mstory5;
+extern const Vec D_801150E0_mstory5;
+extern const Vec D_801150EC_mstory5;
+extern const Vec D_801150F8_mstory5;
+extern const Vec D_80115110_mstory5;
+extern const Vec D_8011511C_mstory5;
+extern const Vec D_80115128_mstory5;
 extern s32 D_801153F0_mstory5;
 void func_80113B6C_mstory5(omObjData *obj) {
     static const Vec D_801150C8_mstory5 = { 250.0f, 0.0f, 150.0f };
@@ -1745,8 +1755,8 @@ extern struct {
     s32 unkC;
 } D_80115448_mstory5;
 extern Vec D_801154CC_mstory5;
-extern Vec D_80114D74_mstory5;
-extern s32 D_8011514C_mstory5;
+extern const Vec D_80114D74_mstory5;
+extern const s32 D_8011514C_mstory5[];
 void func_80114010_mstory5();
 
 void func_80113E58_mstory5(void) {
@@ -1757,7 +1767,7 @@ void func_80113E58_mstory5(void) {
     D_80115448_mstory5.obj = obj;
     D_80115448_mstory5.unk8 = 0;
     D_80115448_mstory5.unkC = 0;
-    obj->model[1] = func_8000B108_main(D_8011514C_mstory5, 0x20299);
+    obj->model[1] = func_8000B108_main(D_8011514C_mstory5[0], 0x20299);
     func_8001C814_main(obj->model[1], 2, 2);
     func_8001C258_main(obj->model[1], 4, 4);
     obj->trans.x = 0.0f;
@@ -1865,21 +1875,23 @@ void func_80114334_mstory5(omObjData *arg0, omObjData *arg1) {
     Hu3DModelRotSet(models[0], rot.x, rot.y, rot.z);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_801150E0_mstory5);
+const Vec D_801150E0_mstory5 = { -150.0f, 0.0f, 150.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_801150EC_mstory5);
+const Vec D_801150EC_mstory5 = { 50.0f, 0.0f, 350.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_801150F8_mstory5);
+const Vec D_801150F8_mstory5 = { 0.0f, 90.0f, 0.0f };
+const Vec D_80115104_mstory5 = { 0.0f, -90.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80115110_mstory5);
+const Vec D_80115110_mstory5 = { 0.0f, 0.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_8011511C_mstory5);
+const Vec D_8011511C_mstory5 = { 0.0f, 0.0f, -20.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80115128_mstory5);
+const Vec D_80115128_mstory5 = { 0.0f, 135.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_80115134_mstory5);
+const Vec D_80115134_mstory5 = { 0.0f, 10.0f, 0.0f };
+const u32 D_80115140_mstory5[] = { 0x1d0003, 0x1d0004, 0x1d0005 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory5/4D8E80", D_8011514C_mstory5);
+const s32 D_8011514C_mstory5[] = { 0x1D0006, 0x1D0007, 0x1D0008, 0x1D0009, 0 };
 
 void func_8011447C_mstory5(s32 idx, s32 se) {
     if (D_801153A0_mstory5[idx].unk0C == 0) {

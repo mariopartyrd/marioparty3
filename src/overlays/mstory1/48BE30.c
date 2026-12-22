@@ -262,8 +262,8 @@ void func_80105FB8_mstory1(s32 arg0) {
 
 void func_80105EC0_mstory1(void);
 void func_80105EF4_mstory1(void);
-extern s32 D_80114C6C_mstory1[];
-extern s16 D_80114C88_mstory1[][2];
+extern const s32 D_80114C6C_mstory1[];
+extern const s16 D_80114C88_mstory1[][2];
 extern s16 D_801158C0_mstory1[];
 extern s16 D_801158D0_mstory1[];
 extern s16 D_801158E0_mstory1;
@@ -657,6 +657,17 @@ typedef struct PathInfo {
     PathSeg *segs;
 } PathInfo;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48BE30", D_80114C6C_mstory1);
+const s32 D_80114C6C_mstory1[] = { 0x1D000B, 0x1D000C, 0x1D000D, 0x1D000E, 0x1D000F, 0x1D0010, 0x1D0011 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory1/48BE30", D_80114C88_mstory1);
+const s16 D_80114C88_mstory1[][2] = {
+    { 57, 20 },
+    { 129, 36 },
+    { 200, 22 },
+    { 215, 91 },
+    { 150, 124 },
+    { 81, 105 },
+    { 12, 122 },
+    { 0, 0 },
+    { 0, 0 },
+    { 0, 0 },
+};

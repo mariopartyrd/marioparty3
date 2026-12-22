@@ -58,7 +58,7 @@ extern InstPageInfo *D_8010DCD0_inst;
 extern InstPageInfo D_800A6D40_main[];
 extern u16 D_8010DCC0_inst[2];
 extern u16 D_8010DCC4_inst[3];
-extern s32 D_8010DAF8_inst[];
+extern const s32 D_8010DAF8_inst[];
 extern u16 D_800CC698_main;
 extern s32 D_8010DCCC_inst;
 extern s8 D_8010D411_inst;
@@ -202,17 +202,17 @@ void func_8010BE78_inst(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DAF8_inst);
+const s32 D_8010DAF8_inst[] = { 95, 105, 115 };
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB04_inst);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB10_inst);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB1C_inst);
+s16 D_8010DB1C_inst[] __attribute__((section(".rodata"))) = { 14596, 14597, 14598, 0 };
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB24_inst);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E4B50", D_8010DB30_inst);
+const s16 D_8010DB30_inst[] = { 14353, 14354, 14355, 0 };
 
 void func_8010CBB8_inst(u8 arg0);
 void func_8010D1D4_inst(void);
@@ -348,7 +348,7 @@ extern s16 D_8010DB16_inst[];
 extern s16 D_8010DB1C_inst[];
 extern s16 D_8010DB24_inst[];
 extern s16 D_8010DB2A_inst[];
-extern s16 D_8010DB30_inst[];
+extern const s16 D_8010DB30_inst[];
 
 void func_8010C5C4_inst(void) {
     s32 mes;

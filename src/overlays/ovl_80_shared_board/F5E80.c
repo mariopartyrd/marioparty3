@@ -920,21 +920,21 @@ void MBItemDescExec(s32 arg0) {
     HuPrcChildWait();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F5E80", D_80102188_shared_board);
+const u32 D_80102188_shared_board[] = { 0x82638260, 0x82688272, 0x82780000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F5E80", D_80102194_shared_board);
+const u32 D_80102194_shared_board[] = { 0x82768260, 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F5E80", D_801021A4_shared_board);
+const u32 D_801021A4_shared_board[] = { 0x8263826A, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F5E80", D_801021AC_shared_board);
+const u32 D_801021AC_shared_board[] = { 0x82768260, 0x82718268, 0x826E0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F5E80", D_801021B8_shared_board);
+const u32 D_801021B8_shared_board[] = { 0x8278826E, 0x82728267, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F5E80", D_801021C4_shared_board);
+const u32 D_801021C4_shared_board[] = { 0x826F8264, 0x82608262, 0x82670000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F5E80", D_801021D0_shared_board);
+const u32 D_801021D0_shared_board[] = { 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F5E80", D_801021DC_shared_board);
+const u32 D_801021DC_shared_board[] = { 0x826C8260, 0x82718268, 0x826E0000 };
 
 void MBItemKSuitWalkExec(void) {
     s8 sp20[4];

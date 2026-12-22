@@ -75,7 +75,7 @@ void func_8010A5F0_hand_line_sinker(void);
 void func_8010B5B0_hand_line_sinker(void);
 extern s16 D_800EB930_minigame;
 extern s32 D_8010BF00_hand_line_sinker;
-extern s16 D_8010BFB0_hand_line_sinker[];
+extern const s16 D_8010BFB0_hand_line_sinker[];
 extern u16 D_8010C0EA_hand_line_sinker;
 extern s16 D_8010C12C_hand_line_sinker;
 
@@ -170,7 +170,7 @@ void func_80105CF0_hand_line_sinker(omObjData *obj) {
     obj->func = func_80105D28_hand_line_sinker;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", D_8010BFB0_hand_line_sinker);
+const s16 D_8010BFB0_hand_line_sinker[] = { -32160, -32159, -32158, 0 };
 
 typedef struct HlsRodWork {
     /* 0x00 */ char unk00[0x1C];
@@ -280,9 +280,9 @@ void func_801060D0_hand_line_sinker(omObjData *obj) {
     func_80106100_hand_line_sinker(obj, 3);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", D_8010BFF0_hand_line_sinker);
+const char D_8010BFF0_hand_line_sinker[] = "c000_049_long-Lure-Line";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", D_8010C008_hand_line_sinker);
+const char D_8010C008_hand_line_sinker[] = "Lure-Line_2";
 
 typedef struct HlsData {
     /* 0x00 */ s8 player;

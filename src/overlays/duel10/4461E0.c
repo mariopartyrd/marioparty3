@@ -20,8 +20,8 @@ typedef struct DuelSfx12 {
     s32 s[12];
 } DuelSfx12;
 extern DuelSprPos3 D_80114BF0_duel10;
-extern DuelFile6 D_80114BFC_duel10;
-extern DuelSfx12 D_80114C14_duel10;
+extern const DuelFile6 D_80114BFC_duel10;
+extern const DuelSfx12 D_80114C14_duel10;
 extern s32 D_80114A84_duel10;
 extern s32 D_80114A8C_duel10;
 void func_800E0310_name_81(u8 *, s32);
@@ -38,7 +38,7 @@ extern s16 D_80114A72_duel10[];
 extern s16 D_80114A76_duel10[];
 extern s32 D_80114A84_duel10;
 extern Object *D_80114A88_duel10;
-extern DuelVecTbl4 D_80114C44_duel10;
+extern const DuelVecTbl4 D_80114C44_duel10;
 void func_800EB140_name_81(s32, s32);
 void func_800EB7BC_name_81(Vec *);
 Object *func_800F8050_name_81(s32);
@@ -97,7 +97,7 @@ void func_80109470_duel10(s32, s32, Object *, Object *, s32, s32);
 void func_800FAB68_name_81(Object *, s32, s32, s32, s32);
 void func_800FAC1C_name_81(s32 *);
 
-extern char D_80114AC0_duel10[];
+extern const char D_80114AC0_duel10[];
 extern s32 D_80105718_name_81;
 extern s32 D_8010571C_name_81;
 void func_800D974C_name_81(void *);
@@ -216,7 +216,7 @@ typedef struct BellMotion {
 void func_8002FD8C_main(s16, s32, char *, s32, s32);
 BellMotion *func_8001D33C_main(s16, char *);
 extern Object *D_80114CD4_duel10;
-extern char D_80114BBC_duel10[];
+extern const char D_80114BBC_duel10[];
 
 typedef void (*PartnerFunc)(s16, s32, Object *, Object *, s32, s32);
 void func_800FAC94_name_81(PartnerFunc *, PartnerFunc *);
@@ -1040,7 +1040,7 @@ void func_801071F4_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     func_800FADB4_name_81();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114AC0_duel10);
+const char D_80114AC0_duel10[] = "obj1";
 
 void func_800F0378_name_81(Object *, char *, s16);
 void func_80107A24_duel10(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 arg4, s32 arg5) {
@@ -3451,7 +3451,7 @@ void func_8010F474_duel10(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114BBC_duel10);
+const char D_80114BBC_duel10[] = "bell";
 
 void func_8010F620_duel10(void) {
     s32 i;
@@ -4627,10 +4627,10 @@ typedef struct Duel10Vec3 {
     Vec v[3];
 } Duel10Vec3;
 
-extern Duel10Vec3 D_80114C80_duel10;
+extern const Duel10Vec3 D_80114C80_duel10;
 extern s16 D_8010555C_name_81;
-extern DuelPadMasks D_80114C74_duel10;
-extern DuelComKeys D_80114C78_duel10;
+extern const DuelPadMasks D_80114C74_duel10;
+extern const DuelComKeys D_80114C78_duel10;
 void func_800EB1D8_name_81(s32, s32);
 void func_800EB278_name_81(void);
 void func_800EB29C_name_81(void);
@@ -4785,7 +4785,7 @@ void func_801136B4_duel10(s32 arg0, s32 arg1) {
     func_800F5E2C_name_81(arg0);
 }
 
-extern Duel10Vec3 D_80114C80_duel10;
+extern const Duel10Vec3 D_80114C80_duel10;
 void func_800ECF1C_name_81(s32, Vec *, Vec *);
 
 void func_801136F0_duel10(s32 player, s32 side) {
@@ -5086,18 +5086,17 @@ s32 func_80114940_duel10(void) {
     return -1;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114BF0_duel10);
+DuelSprPos3 D_80114BF0_duel10 __attribute__((section(".rodata"))) = { { { 160, -80 }, { 160, -160 }, { 160, -80 } } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114BFC_duel10);
+const DuelFile6 D_80114BFC_duel10 = { { 0x13011C, 0x13011F, 0x13011E, 0x13011D, 0x130120, 0x13011E } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114C14_duel10);
+const DuelSfx12 D_80114C14_duel10 = { { 602, 603, 664, 598, 599, 605, 675, 676, 674, 487, 677, 672 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114C44_duel10);
+const DuelVecTbl4 D_80114C44_duel10 = { { { 4.0f, 4.0f, -4.0f }, { -4.0f, -2.0f, -4.0f }, { 4.0f, 0.0f, 4.0f }, { -4.0f, 2.0f, 4.0f } } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114C74_duel10);
+const DuelPadMasks D_80114C74_duel10 = { { 1, 2, 4, 8 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114C78_duel10);
+const DuelComKeys D_80114C78_duel10 = { { 0, 0, 0, 0 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114C80_duel10);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel10/4461E0", D_80114CA0_duel10);
+const Duel10Vec3 D_80114C80_duel10 = { { { 0.0f, 0.5f, 0.0f }, { -0.5f, 0.5f, 0.0f }, { 0.5f, 0.5f, 0.0f } } };
+const u32 D_80114CA4_duel10[] = { 0, 0, 0 };

@@ -273,7 +273,7 @@ void func_8010F2B8_snowball_summit(void);
 extern s16 D_800EBE28_minigame;
 extern s16 D_800EC1B8_minigame;
 extern s16 D_800EC280_minigame;
-extern s16 D_8010F870_snowball_summit;
+extern const s16 D_8010F870_snowball_summit[];
 
 typedef struct SsSlot1CView {
     s32 unk0;
@@ -2957,10 +2957,10 @@ void func_8010F42C_snowball_summit(void) {
     D_800EC1B8_minigame = 0;
     D_800EC280_minigame = 0;
     D_800EBE28_minigame = 0;
-    func_80045010_main(&D_8010F870_snowball_summit, 0);
-    func_80045010_main(&D_8010F870_snowball_summit, 1);
+    func_80045010_main(D_8010F870_snowball_summit, 0);
+    func_80045010_main(D_8010F870_snowball_summit, 1);
     omAddObj(1000, 0, 0, -1, func_8010F234_snowball_summit);
     omAddObj(1000, 0, 0, -1, func_8010CA18_snowball_summit);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", D_8010F870_snowball_summit);
+const s16 D_8010F870_snowball_summit[] = { -32160, -32159, -32158, 0, 0, 0, 0, 0 };

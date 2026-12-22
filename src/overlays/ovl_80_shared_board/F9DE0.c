@@ -26,15 +26,15 @@ const char D_80102220_shared_board[] = " 2 VS 2 GAME";
 const char D_80102230_shared_board[] = " 1 VS 3 GAME";
 const char D_80102240_shared_board[] = "4=PLAYER GAME";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F9DE0", D_80102250_shared_board);
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F9DE0", D_8010225C_shared_board);
+const u32 D_80102250_shared_board[] = { 258, 0x03030303, 0x03040000 };
+const u32 D_8010225C_shared_board[] = { 0x00EE00EF, 0x00F000F1, 0x00F200F3, 0x00F400F5 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F9DE0", D_8010226C_shared_board);
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F9DE0", D_80102280_shared_board);
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F9DE0", D_80102290_shared_board);
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F9DE0", D_801022A0_shared_board);
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F9DE0", D_801022B8_shared_board);
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_80_shared_board/F9DE0", D_801022CC_shared_board);
+const char D_8010226C_shared_board[] = "c005_000-bmerge1";
+const char D_80102280_shared_board[] = "Luigi1-atama_1";
+const char D_80102290_shared_board[] = "c003_000-head_1";
+const char D_801022A0_shared_board[] = "C002_000b-bmerge10_1";
+const char D_801022B8_shared_board[] = "c001_000-atama_2";
+const char D_801022CC_shared_board[] = "atama_2";
 
 // char const D_8010226C_shared_board[] = "c005_000-bmerge1";
 // char const D_80102280_shared_board[] = "Luigi1-atama_1";

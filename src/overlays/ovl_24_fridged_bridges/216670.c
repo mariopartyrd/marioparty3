@@ -122,7 +122,7 @@ typedef struct FbNode {
     Vec scale;
 } FbNode;
 FbNode *func_8001D33C_main(s16, char *);
-extern char D_8010D2D8_fridged_bridges[];
+extern const char D_8010D2D8_fridged_bridges[];
 
 typedef struct FbScroll {
     f32 u;
@@ -389,13 +389,13 @@ void func_80105F34_fridged_bridges(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010D268_fridged_bridges);
+const char D_8010D268_fridged_bridges[] = "m236_004b-cube51";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010D27C_fridged_bridges);
+const char D_8010D27C_fridged_bridges[] = "m236_004b-cube42";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010D290_fridged_bridges);
+const char D_8010D290_fridged_bridges[] = "m236_004b-cube52";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010D2A4_fridged_bridges);
+const char D_8010D2A4_fridged_bridges[] = "m236_004b-cube50";
 
 void func_801061C4_fridged_bridges(omObjData *obj) {
     s32 i;
@@ -851,7 +851,7 @@ void func_80107870_fridged_bridges(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", D_8010D2D8_fridged_bridges);
+const char D_8010D2D8_fridged_bridges[] = "item_hook";
 
 void func_801079CC_fridged_bridges(omObjData *obj, s8 *stickX, s8 *stickY) {
     FridgedPlayerData *data;

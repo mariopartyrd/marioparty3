@@ -236,7 +236,7 @@ extern s16 D_8010C222_game_guys_magic_boxes;
 extern s16 D_8010C224_game_guys_magic_boxes;
 extern char *D_8010C228_game_guys_magic_boxes[];
 extern u8 D_8010C752_game_guys_magic_boxes;
-extern char D_8010C574_game_guys_magic_boxes[];
+extern const char D_8010C574_game_guys_magic_boxes[];
 extern char D_8010C630_game_guys_magic_boxes[];
 
 void func_801059A0_game_guys_magic_boxes(void) {
@@ -1178,23 +1178,23 @@ void func_80108AF8_game_guys_magic_boxes(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", D_8010C514_game_guys_magic_boxes);
+const u32 D_8010C514_game_guys_magic_boxes[] = { 0x82638260, 0x82688272, 0x82780000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", D_8010C520_game_guys_magic_boxes);
+const u32 D_8010C520_game_guys_magic_boxes[] = { 0x82768260, 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", D_8010C530_game_guys_magic_boxes);
+const u32 D_8010C530_game_guys_magic_boxes[] = { 0x8263826A, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", D_8010C538_game_guys_magic_boxes);
+const u32 D_8010C538_game_guys_magic_boxes[] = { 0x82768260, 0x82718268, 0x826E0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", D_8010C544_game_guys_magic_boxes);
+const u32 D_8010C544_game_guys_magic_boxes[] = { 0x8278826E, 0x82728267, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", D_8010C550_game_guys_magic_boxes);
+const u32 D_8010C550_game_guys_magic_boxes[] = { 0x826F8264, 0x82608262, 0x82670000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", D_8010C55C_game_guys_magic_boxes);
+const u32 D_8010C55C_game_guys_magic_boxes[] = { 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", D_8010C568_game_guys_magic_boxes);
+const u32 D_8010C568_game_guys_magic_boxes[] = { 0x826C8260, 0x82718268, 0x826E0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", D_8010C574_game_guys_magic_boxes);
+const char D_8010C574_game_guys_magic_boxes[] = { 37, 115, 129, 64, 130, 107, 130, 110, 130, 114, 130, 115, 129, 73, 0, 0, 0, 0, 0, 0 };
 
 void func_80108C04_game_guys_magic_boxes(void) {
     if (D_8010C222_game_guys_magic_boxes == -1) {

@@ -392,21 +392,21 @@ f32 func_8010611C_crazy_cogs(f32 angle) {
     return angle;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", D_8010B8F0_crazy_cogs);
+const char D_8010B8F0_crazy_cogs[] = { 142, 149, 142, 212, 9, 0, 0, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", D_8010B8F8_crazy_cogs);
+const char D_8010B8F8_crazy_cogs[] = { 131, 88, 131, 67, 131, 98, 131, 96, 9, 0, 0, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", D_8010B904_crazy_cogs);
+const char D_8010B904_crazy_cogs[] = { 145, 171, 137, 185, 9, 0, 0, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", D_8010B90C_crazy_cogs);
+const char D_8010B90C_crazy_cogs[] = { 131, 76, 131, 137, 129, 91, 151, 142, 137, 186, 9, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", D_8010B918_crazy_cogs);
+const char D_8010B918_crazy_cogs[] = { 148, 154, 148, 173, 9, 0, 0, 0 };
 
-extern char D_8010B8F0_crazy_cogs[];
-extern char D_8010B8F8_crazy_cogs[];
-extern char D_8010B904_crazy_cogs[];
-extern char D_8010B90C_crazy_cogs[];
-extern char D_8010B918_crazy_cogs[];
+extern const char D_8010B8F0_crazy_cogs[];
+extern const char D_8010B8F8_crazy_cogs[];
+extern const char D_8010B904_crazy_cogs[];
+extern const char D_8010B90C_crazy_cogs[];
+extern const char D_8010B918_crazy_cogs[];
 
 void func_801061CC_crazy_cogs(s16 ch, s16 type) {
     switch (type) {
@@ -2144,4 +2144,4 @@ void func_8010B6E0_crazy_cogs(void) {
     func_800E5EA0_minigame((D_80111B50_vine_with_me_Struct *)D_8010B830_crazy_cogs);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", D_8010B97C_crazy_cogs);
+const s16 D_8010B97C_crazy_cogs[] = { -32160, -32159, -32158, 0, 0, 0, 0, 0, 0, 0 };

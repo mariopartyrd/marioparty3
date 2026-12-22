@@ -2392,4 +2392,4 @@ void func_8010CB78_spotlight_swim(void) {
     func_80105A3C_spotlight_swim();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", D_8010D2E0_spotlight_swim);
+const s16 D_8010D2E0_spotlight_swim[] = { -32160, -32159, -32158, 0, 0, 0, 0, 0 };

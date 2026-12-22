@@ -2358,4 +2358,4 @@ void func_8010D268_river_raiders(void) {
     func_80105A3C_river_raiders();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", D_8010D9BC_river_raiders);
+const s16 D_8010D9BC_river_raiders[] = { -32160, -32159, -32158, 0, 0, 0, 0, 0, 0, 0 };

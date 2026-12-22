@@ -400,7 +400,7 @@ void func_80108C60_mgresultboard(omObjData *obj) {
 void func_8010913C_mgresultboard(void) {
 }
 
-extern u16 D_8010AD58_mgresultboard[][5];
+extern const u16 D_8010AD58_mgresultboard[][5];
 
 void func_80109144_mgresultboard(void) {
     s8 i;
@@ -648,4 +648,4 @@ void func_80109F30_mgresultboard(s16 model, s16 index, s16 motion) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultboard/4E9120", D_8010AD58_mgresultboard);
+const u16 D_8010AD58_mgresultboard[][5] = { { 0, 1, 8, 9, 10 }, { 2, 3, 11, 12, 13 }, { 4, 5, 14, 15, 16 }, { 6, 7, 17, 18, 19 } };

@@ -48,7 +48,7 @@ extern s32 D_8010D520_inst;
 void func_80108870_inst(omObjData *);
 extern void (*D_8010DDE4_inst)(omObjData *);
 
-extern s32 D_8010D658_inst[];
+extern const s32 D_8010D658_inst[];
 void func_8000BC48_main(u16, u16);
 
 extern s32 D_8010D530_inst;
@@ -377,7 +377,7 @@ void func_801063F4_inst(void) {
     func_8005F524_main();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D658_inst);
+const s32 D_8010D658_inst[] = { 0x170000, 0x170001, 0x170002, 0x170003, 0x170004, 0x170005, 0x170005, 0x170006, 0x140067, 0 };
 
 extern u32 D_8010D4AC_inst;
 
@@ -431,10 +431,10 @@ void func_80106850_inst(Vec *arg0, Vec *arg1) {
 extern s8 D_8010D40C_inst[];
 extern u8 D_8010D4B0_inst[];
 extern u8 D_8010D4B8_inst[];
-extern u8 D_8010D6B0_inst[][5];
-extern s8 D_8010D6D8_inst[][3];
-extern u8 D_8010D6E4_inst[][5];
-extern s8 D_8010D70C_inst[][3];
+extern const u8 D_8010D6B0_inst[][5];
+extern const s8 D_8010D6D8_inst[][3];
+extern const u8 D_8010D6E4_inst[][5];
+extern const s8 D_8010D70C_inst[][3];
 extern s8 D_8010D718_inst[];
 extern s8 D_8010D71D_inst[];
 extern s8 D_8010D724_inst[];
@@ -545,17 +545,35 @@ void func_80106898_inst(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D6B0_inst);
+const u8 D_8010D6B0_inst[][5] = {
+    { 40, 40, 30, 20, 20 },
+    { 20, 20, 10, 10, 10 },
+    { 10, 10, 10, 5, 5 },
+    { 10, 10, 12, 15, 5 },
+    { 2, 2, 5, 10, 10 },
+    { 10, 10, 20, 20, 20 },
+    { 3, 5, 10, 10, 10 },
+    { 5, 3, 3, 10, 20 },
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D6D8_inst);
+const s8 D_8010D6D8_inst[][3] = { { 0, 1, 2 }, { 0, 0, 3 }, { 0, 0, 4 }, { 0, 0, 4 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D6E4_inst);
+const u8 D_8010D6E4_inst[][5] = {
+    { 30, 30, 30, 20, 20 },
+    { 20, 20, 10, 10, 10 },
+    { 10, 10, 15, 10, 15 },
+    { 10, 10, 5, 15, 15 },
+    { 10, 10, 10, 5, 5 },
+    { 7, 10, 15, 20, 20 },
+    { 5, 5, 12, 10, 5 },
+    { 8, 5, 3, 10, 20 },
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D70C_inst);
+const s8 D_8010D70C_inst[][3] = { { 0, 1, 2 }, { 0, 0, 3 }, { 0, 0, 4 }, { 0, 0, 4 } };
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D718_inst);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4DEB60", D_8010D724_inst);
+s8 D_8010D724_inst[] __attribute__((section(".rodata"))) = { 10, 1, 6, 5, 8, 3, 4, 2, 0, 0, 0, 0 };
 
 void func_80106EB4_inst(void) {
     s32 i;

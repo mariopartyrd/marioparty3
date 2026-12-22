@@ -58,7 +58,7 @@ void func_8010BB70_game_guys_magic_boxes(void);
 typedef struct GameGuysSpeeds {
     /* 0x00 */ s16 v[3][2];
 } GameGuysSpeeds;
-extern GameGuysSpeeds D_8010C5C0_game_guys_magic_boxes;
+extern const GameGuysSpeeds D_8010C5C0_game_guys_magic_boxes;
 extern s16 D_8010CA6E_game_guys_magic_boxes;
 void func_8010BA0C_game_guys_magic_boxes(void);
 void func_8010A8C0_game_guys_magic_boxes(s16 arg0, s16 arg1) {
@@ -439,10 +439,10 @@ void func_8010BF94_game_guys_magic_boxes(s16 x0, s16 y0, s16 x1, s16 y1) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", D_8010C5A0_game_guys_magic_boxes);
+const u32 D_8010C5A0_game_guys_magic_boxes[] = { 0x00020004, 0x00080000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", D_8010C5A8_game_guys_magic_boxes);
+const u32 D_8010C5A8_game_guys_magic_boxes[] = { 0, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", D_8010C5B0_game_guys_magic_boxes);
+const u32 D_8010C5B0_game_guys_magic_boxes[] = { 0x00010002, 0x00040008, 0, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/30DC30", D_8010C5C0_game_guys_magic_boxes);
+const GameGuysSpeeds D_8010C5C0_game_guys_magic_boxes = { { { 10, 7 }, { 10, 8 }, { 10, 10 } } };

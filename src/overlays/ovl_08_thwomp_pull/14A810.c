@@ -87,9 +87,9 @@ typedef struct {
 typedef struct {
     s32 v[8];
 } ThwompS8;
-extern ThwompF4 D_8010F008_thwomp_pull;
-extern ThwompF4 D_8010F018_thwomp_pull;
-extern ThwompS8 D_8010F028_thwomp_pull;
+extern const ThwompF4 D_8010F008_thwomp_pull;
+extern const ThwompF4 D_8010F018_thwomp_pull;
+extern const ThwompS8 D_8010F028_thwomp_pull;
 
 void func_80017320_main(s32);
 extern s16 D_800EB934_minigame;
@@ -134,7 +134,7 @@ typedef struct ThwompPullUnk98 {
 typedef struct ThwompFileList {
     /* 0x00 */ s32 file[10];
 } ThwompFileList;
-extern ThwompFileList D_8010F080_thwomp_pull;
+extern const ThwompFileList D_8010F080_thwomp_pull;
 extern s16 D_8010F550_thwomp_pull[];
 extern s16 D_8010F590_thwomp_pull[];
 void func_80106E78_thwomp_pull(void);
@@ -145,7 +145,7 @@ void func_8010974C_thwomp_pull(omObjData *);
 void func_80109780_thwomp_pull(omObjData *);
 extern omObjData *D_8010F52C_thwomp_pull;
 extern omObjData *D_8010F568_thwomp_pull[2];
-extern s16 D_8010EFD0_thwomp_pull[];
+extern const s16 D_8010EFD0_thwomp_pull[];
 extern D_80111B50_vine_with_me_Struct D_8010ED60_thwomp_pull;
 void func_8001F38C_main(s32, s32, s32);
 
@@ -251,13 +251,17 @@ void func_80105D3C_thwomp_pull(omObjData *obj) {
     obj->func = (void (*)(omObjData *))func_80105F14_thwomp_pull;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010EFD0_thwomp_pull);
+const s16 D_8010EFD0_thwomp_pull[] = {
+    -32160, -32159, -32158, -32157, -32156, -32155, -32154, -32153, -32152, -32151, -32150, -32149,
+    -32148, -32147, -32146, -32145, -32144, -32143, -32142, -32141, -32140, -32139, -32138, -32137,
+    -32136, -32135, 0, 0,
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F008_thwomp_pull);
+const ThwompF4 D_8010F008_thwomp_pull = { { -23.0f, -98.0f, -86.0f, -98.0f } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F018_thwomp_pull);
+const ThwompF4 D_8010F018_thwomp_pull = { { -46.0f, -3.0f, -35.0f, -3.0f } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F028_thwomp_pull);
+const ThwompS8 D_8010F028_thwomp_pull = { { 0, 1, 2, 3, 4, 5, 6, 7 } };
 
 void func_80105F14_thwomp_pull(void) {
     s32 k;
@@ -491,7 +495,12 @@ void func_80106D5C_thwomp_pull(omObjData *obj) {
     obj->func = func_80106E78_thwomp_pull;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", D_8010F080_thwomp_pull);
+const ThwompFileList D_8010F080_thwomp_pull = {
+    {
+        0x29001F, 0x290020, 0x210008, 0x210009, 0x21000A, 0x21000B, 0x21000C, 0x21000D, 0x21000E,
+        0x21000F,
+    },
+};
 
 void func_80106E78_thwomp_pull(void) {
     s16 x0[2];

@@ -410,7 +410,7 @@ void func_801065DC_treadmill_grill(omObjData *obj) {
 
 extern s32 D_8010AF80_treadmill_grill;
 extern s16 D_8010B310_treadmill_grill[];
-extern char D_8010B288_treadmill_grill[];
+extern const char D_8010B288_treadmill_grill[];
 void func_8002FD8C_main(s16, s32, char *, s32, s32);
 void func_800E1304_minigame(omObjData *, f32);
 void func_800E131C_minigame(omObjData *, f32);
@@ -613,7 +613,7 @@ void func_80107238_treadmill_grill(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", D_8010B288_treadmill_grill);
+const char D_8010B288_treadmill_grill[] = "c201_000-eyes";
 
 extern f32 D_800EB744_minigame;
 extern f32 D_800EB748_minigame;

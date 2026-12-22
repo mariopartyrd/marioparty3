@@ -58,7 +58,7 @@ void func_80109FD0_game_guys_roulette(void);
 typedef struct GameGuysSpeeds {
     /* 0x00 */ s16 v[3][2];
 } GameGuysSpeeds;
-extern GameGuysSpeeds D_8010A800_game_guys_roulette;
+extern const GameGuysSpeeds D_8010A800_game_guys_roulette;
 extern s16 D_8010ABAE_game_guys_roulette;
 void func_80109E6C_game_guys_roulette(void);
 void func_80108D20_game_guys_roulette(s16 arg0, s16 arg1) {
@@ -439,4 +439,4 @@ void func_8010A3F4_game_guys_roulette(s16 x0, s16 y0, s16 x1, s16 y1) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FF5F0", D_8010A800_game_guys_roulette);
+const GameGuysSpeeds D_8010A800_game_guys_roulette = { { { 10, 7 }, { 10, 8 }, { 10, 10 } } };

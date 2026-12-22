@@ -110,7 +110,7 @@ extern s32 D_8011A098_msetup[];
 extern f32 D_8011A0A8_msetup[];
 extern f32 D_8011A0B8_msetup[];
 extern s32 D_80119B34_msetup[];
-extern char D_8011A6D8_msetup[];
+extern const char D_8011A6D8_msetup[];
 s16 func_8010D4DC_msetup(MsCurPos *pos, u8 *buf, s32 a2, s16 a3, s16 pad, s16 btn);
 s32 func_8010D684_msetup(s16 pad, s16 *prev);
 typedef struct MsetupSlideWork {
@@ -1328,51 +1328,51 @@ s16 func_80111650_msetup(UnkStarLift *arg0) {
     return 0;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A6D8_msetup);
+const char D_8011A6D8_msetup[] = "03tex_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A6E4_msetup);
+const char D_8011A6E4_msetup[] = "waruigi_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A6F0_msetup);
+const char D_8011A6F0_msetup[] = "donkey_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A6FC_msetup);
+const char D_8011A6FC_msetup[] = "wario_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A708_msetup);
+const char D_8011A708_msetup[] = "yoshi_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A714_msetup);
+const char D_8011A714_msetup[] = "daisy_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A720_msetup);
+const char D_8011A720_msetup[] = "peach_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A72C_msetup);
+const char D_8011A72C_msetup[] = "ruigi_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A738_msetup);
+const char D_8011A738_msetup[] = "mario_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A744_msetup);
+const char D_8011A744_msetup[] = "waluigi";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A74C_msetup);
+const char D_8011A74C_msetup[] = "donkey";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A754_msetup);
+const char D_8011A754_msetup[] = "wario";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A75C_msetup);
+const char D_8011A75C_msetup[] = "yoshi";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A764_msetup);
+const char D_8011A764_msetup[] = "daisy";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A76C_msetup);
+const char D_8011A76C_msetup[] = "peach";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A774_msetup);
+const char D_8011A774_msetup[] = "luigi";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A77C_msetup);
+const char D_8011A77C_msetup[] = "mario";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A784_msetup);
+const char D_8011A784_msetup[] = "kobetu";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A78C_msetup);
+const char D_8011A78C_msetup[] = "zenin";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A794_msetup);
+const char D_8011A794_msetup[] = "s_tuyoi";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A79C_msetup);
+const char D_8011A79C_msetup[] = "tuyoi";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A7A4_msetup);
+const char D_8011A7A4_msetup[] = "futuu";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A7AC_msetup);
+const char D_8011A7AC_msetup[] = "yowai";
 
 typedef struct MsetupHelpLocal {
     /* 0x00 */ s16 files[6];
@@ -1835,7 +1835,7 @@ s16 func_801132C4_msetup(s32 work) {
 
 u16 HmfAnimRead(void *, s32, char *);
 void func_80032FC0_main(s16, s32, s32);
-extern char D_8011A6D8_msetup[];
+extern const char D_8011A6D8_msetup[];
 
 s16 func_801138F8_msetup(s32 work, s32 file, s32 *msgs, s32 sel) {
     Array2D sp20;
@@ -2249,7 +2249,7 @@ s32 func_801145D0_msetup(UnkStarLift *arg0) {
     return 0;
 }
 
-extern char D_8011A6D8_msetup[];
+extern const char D_8011A6D8_msetup[];
 void func_80032FC0_main(s16, s32, s32);
 u16 HmfAnimRead(void *, s32, char *);
 
@@ -2416,11 +2416,11 @@ s16 func_801150A0_msetup(s16 pad) {
     return dir;
 }
 
-extern char D_8011A7D8_msetup[];
-extern char D_8011A7E0_msetup[];
-extern char D_8011A7E8_msetup[];
-extern char D_8011A7F0_msetup[];
-extern char D_8011A7F8_msetup[];
+extern const char D_8011A7D8_msetup[];
+extern const char D_8011A7E0_msetup[];
+extern const char D_8011A7E8_msetup[];
+extern const char D_8011A7F0_msetup[];
+extern const char D_8011A7F8_msetup[];
 extern f32 D_8011A908_msetup;
 extern f32 D_80119F4C_msetup[];
 extern s32 D_80119F3C_msetup[];
@@ -2614,9 +2614,9 @@ s16 func_801157B8_msetup(s16 mdl, s16 anim, s16 *buf, s16 sel, MsetupRing *ring,
     return sel;
 }
 
-extern char D_8011A7D8_msetup[];
-extern char D_8011A7F8_msetup[];
-extern char D_8011A800_msetup[];
+extern const char D_8011A7D8_msetup[];
+extern const char D_8011A7F8_msetup[];
+extern const char D_8011A800_msetup[];
 extern f32 D_8011A908_msetup;
 extern f32 D_80119F60_msetup[];
 extern s32 D_80119F8C_msetup[];
@@ -2718,17 +2718,17 @@ void func_80115E78_msetup(s16 index, f32 x, f32 y, f32 z) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A7D8_msetup);
+const char D_8011A7D8_msetup[] = "20turn";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A7E0_msetup);
+const char D_8011A7E0_msetup[] = "35turn";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A7E8_msetup);
+const char D_8011A7E8_msetup[] = "50turn";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A7F0_msetup);
+const char D_8011A7F0_msetup[] = "q_turn";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A7F8_msetup);
+const char D_8011A7F8_msetup[] = "hari";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/msetup/50B740", D_8011A800_msetup);
+const char D_8011A800_msetup[] = "mugen";
 
 typedef struct MsetupBoardPick {
     /* 0x00 */ u8 board;
@@ -2739,11 +2739,11 @@ typedef struct MsetupBoardPick {
 extern MsetupBoardPick D_8011AA42_msetup;
 extern u8 D_80119F6D_msetup[][2];
 extern s16 D_80119F78_msetup[];
-extern char D_8011A7E0_msetup[];
-extern char D_8011A7E8_msetup[];
-extern char D_8011A7F0_msetup[];
-extern char D_8011A7F8_msetup[];
-extern char D_8011A800_msetup[];
+extern const char D_8011A7E0_msetup[];
+extern const char D_8011A7E8_msetup[];
+extern const char D_8011A7F0_msetup[];
+extern const char D_8011A7F8_msetup[];
+extern const char D_8011A800_msetup[];
 extern f32 D_8011A908_msetup;
 s16 func_801152C4_msetup(s16, s16, f32 (*)[4], s16 *, s32);
 s16 func_801157B8_msetup(s16, s16, s16 *, s16, MsetupRing *, omObjData *);
@@ -2949,7 +2949,7 @@ s16 func_80115EE0_msetup(s32 work) {
 extern f32 D_8011A0B8_msetup[];
 extern s32 D_80119FD4_msetup[];
 extern s32 D_80119FDC_msetup[];
-extern char D_8011A6D8_msetup[];
+extern const char D_8011A6D8_msetup[];
 extern MsetupRingGoal D_80119F94_msetup;
 extern MsetupRingGoal D_80119FB4_msetup;
 void func_800332D4_main(s16, f32);

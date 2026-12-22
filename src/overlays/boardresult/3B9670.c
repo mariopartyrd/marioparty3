@@ -17,9 +17,9 @@ typedef struct BoardResultMot {
     /* 0x04 */ char unk04[0xC];
 } BoardResultMot;
 extern BoardResultF8 D_8010E9B0_boardresult;
-extern BoardResultS8 D_8010EA90_boardresult;
-extern BoardResultS8 D_8010EAB0_boardresult;
-extern BoardResultS3 D_8010EADC_boardresult;
+extern const BoardResultS8 D_8010EA90_boardresult;
+extern const BoardResultS8 D_8010EAB0_boardresult;
+extern const BoardResultS3 D_8010EADC_boardresult;
 extern GW_PLAYER *D_8010EB38_boardresult[4];
 extern Object *D_8010EB48_boardresult[6];
 extern Object *D_8010EB60_boardresult[4];
@@ -1093,9 +1093,9 @@ void func_801094A8_boardresult(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult/3B9670", D_8010EA90_boardresult);
+const BoardResultS8 D_8010EA90_boardresult = { { 0x200A4, 0x300A4, 0x700A4, 0x400A4, 0x500A4, 0x600A4, 0x800A4, 0x9001B } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult/3B9670", D_8010EAB0_boardresult);
+const BoardResultS8 D_8010EAB0_boardresult = { { 0x200AB, 0x300AB, 0x700AB, 0x400AB, 0x500AB, 0x600AB, 0x800AB, 0x90027 } };
 
 void func_80109754_boardresult(void) {
     s32 score[4];
@@ -1687,4 +1687,5 @@ void func_8010BD04_boardresult(void) {
     MBDBackClose();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/boardresult/3B9670", D_8010EADC_boardresult);
+const BoardResultS3 D_8010EADC_boardresult = { { 5139, 5140, 5141 } };
+const u32 D_8010EAE8_boardresult[] = { 0, 0 };

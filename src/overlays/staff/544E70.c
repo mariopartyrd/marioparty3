@@ -1582,34 +1582,34 @@ void func_8010BA30_staff(s16 type, s16 index, s32 id, s16 x, s16 y) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_8011133C_staff);
+const char D_8011133C_staff[] = "c204n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_80111348_staff);
+const char D_80111348_staff[] = "c180n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_80111354_staff);
+const char D_80111354_staff[] = "c165n_4_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_80111360_staff);
+const char D_80111360_staff[] = "c160n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_8011136C_staff);
+const char D_8011136C_staff[] = "c164m_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_80111378_staff);
+const char D_80111378_staff[] = "c103m_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_80111384_staff);
+const char D_80111384_staff[] = "c162n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_80111390_staff);
+const char D_80111390_staff[] = "c161n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_8011139C_staff);
+const char D_8011139C_staff[] = "c300l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_801113A8_staff);
+const char D_801113A8_staff[] = "c301l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_801113B4_staff);
+const char D_801113B4_staff[] = "c005l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_801113C0_staff);
+const char D_801113C0_staff[] = "c004l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_801113CC_staff);
+const char D_801113CC_staff[] = "c003l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_801113D8_staff);
+const char D_801113D8_staff[] = "c002l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_801113E4_staff);
+const char D_801113E4_staff[] = "c001l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/staff/544E70", D_801113F0_staff);
+const char D_801113F0_staff[] = "c000l_0_DEF";

@@ -325,4 +325,4 @@ void func_8010630C_mgresultdealer(s16 model) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultdealer/4EC1B0", D_801099A8_mgresultdealer);
+const u32 D_801099A8_mgresultdealer[] = { 54, 55, 58, 55, 54, 55, 54, 55 };

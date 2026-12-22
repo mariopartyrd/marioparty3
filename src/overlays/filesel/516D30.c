@@ -232,8 +232,8 @@ typedef struct FileselColorPair {
 } FileselColorPair;
 extern FileselColorPair D_801129A4_filesel[];
 
-extern u8 D_80112A68_filesel[];
-extern char D_80112A64_filesel[];
+extern const u8 D_80112A68_filesel[];
+extern const char D_80112A64_filesel[];
 extern s16 D_80114188_filesel;
 extern s8 D_800D09A9_main;
 extern u8 D_800CE20A_main;
@@ -1107,9 +1107,9 @@ void func_80108440_filesel(void) {
     func_80105EC0_filesel(3);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112A64_filesel);
+const char D_80112A64_filesel[] = { 0, 0, 0, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112A68_filesel);
+const u8 D_80112A68_filesel[] = { 2, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0 };
 
 void func_80109B2C_filesel(void);
 u32 func_80109570_filesel(s32);
@@ -1789,9 +1789,9 @@ s32 func_801099A8_filesel(s32 cur, s32 f0, s32 f1, s32 f2) {
 }
 
 void func_80050DDC_main(s16, s16);
-extern char D_80112AE0_filesel[];
-extern char D_80112AE4_filesel[];
-extern char D_80112AE8_filesel[];
+extern const char D_80112AE0_filesel[];
+extern const char D_80112AE4_filesel[];
+extern const char D_80112AE8_filesel[];
 
 void func_80109B2C_filesel(void) {
     f32 srcPos[3];
@@ -1921,16 +1921,16 @@ void func_80109B2C_filesel(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112AE0_filesel);
+const char D_80112AE0_filesel[] = "1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112AE4_filesel);
+const char D_80112AE4_filesel[] = "2";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112AE8_filesel);
+const char D_80112AE8_filesel[] = "3";
 
-extern char D_80112AE0_filesel[];
-extern char D_80112AE4_filesel[];
-extern char D_80112AE8_filesel[];
-extern char D_80112AF0_filesel[];
+extern const char D_80112AE0_filesel[];
+extern const char D_80112AE4_filesel[];
+extern const char D_80112AE8_filesel[];
+extern const char D_80112AF0_filesel[];
 extern s16 D_80114188_filesel;
 void func_8010A7D8_filesel(s16);
 
@@ -2159,7 +2159,7 @@ void func_8010A978_filesel(s32 index) {
     func_80105FBC_filesel(0x13, index * 10 + 0x68, 0x3D);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112AF0_filesel);
+const char D_80112AF0_filesel[] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 
 extern s32 D_801127BC_filesel[][2];
 
@@ -2544,87 +2544,87 @@ void func_8010B80C_filesel(s32 sel) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B18_filesel);
+const u32 D_80112B18_filesel[] = { 0x82C18140, 0x817C8140, 0x81400000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B24_filesel);
+const u32 D_80112B24_filesel[] = { 0x82E18140, 0x82E38140, 0x82E50000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B30_filesel);
+const u32 D_80112B30_filesel[] = { 0x829F82A1, 0x82A382A5, 0x82A70000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B3C_filesel);
+const u32 D_80112B3C_filesel[] = { 0x82CF82D2, 0x82D582D8, 0x82DB0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B48_filesel);
+const u32 D_80112B48_filesel[] = { 0x82CE82D1, 0x82D482D7, 0x82DA0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B54_filesel);
+const u32 D_80112B54_filesel[] = { 0x82BE82C0, 0x82C382C5, 0x82C70000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B60_filesel);
+const u32 D_80112B60_filesel[] = { 0x82B482B6, 0x82B882BA, 0x82BC0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B6C_filesel);
+const u32 D_80112B6C_filesel[] = { 0x82AA82AC, 0x82AE82B0, 0x82B20000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B78_filesel);
+const u32 D_80112B78_filesel[] = { 0x82ED8140, 0x82F08140, 0x82F10000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B84_filesel);
+const u32 D_80112B84_filesel[] = { 0x82E782E8, 0x82E982EA, 0x82EB0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B90_filesel);
+const u32 D_80112B90_filesel[] = { 0x82E28140, 0x82E48140, 0x82E60000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112B9C_filesel);
+const u32 D_80112B9C_filesel[] = { 0x82DC82DD, 0x82DE82DF, 0x82E00000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112BA8_filesel);
+const u32 D_80112BA8_filesel[] = { 0x82CD82D0, 0x82D382D6, 0x82D90000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112BB4_filesel);
+const u32 D_80112BB4_filesel[] = { 0x82C882C9, 0x82CA82CB, 0x82CC0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112BC0_filesel);
+const u32 D_80112BC0_filesel[] = { 0x82BD82BF, 0x82C282C4, 0x82C60000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112BCC_filesel);
+const u32 D_80112BCC_filesel[] = { 0x82B382B5, 0x82B782B9, 0x82BB0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112BD8_filesel);
+const u32 D_80112BD8_filesel[] = { 0x82A982AB, 0x82AD82AF, 0x82B10000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112BE4_filesel);
+const u32 D_80112BE4_filesel[] = { 0x82A082A2, 0x82A482A6, 0x82A80000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112BF0_filesel);
+const u32 D_80112BF0_filesel[] = { 0x83628140, 0x817C8140, 0x81400000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112BFC_filesel);
+const u32 D_80112BFC_filesel[] = { 0x83838140, 0x83858140, 0x83870000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C08_filesel);
+const u32 D_80112C08_filesel[] = { 0x83408342, 0x83448346, 0x83480000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C14_filesel);
+const u32 D_80112C14_filesel[] = { 0x83708373, 0x83768379, 0x837C0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C20_filesel);
+const u32 D_80112C20_filesel[] = { 0x836F8372, 0x83758378, 0x837B0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C2C_filesel);
+const u32 D_80112C2C_filesel[] = { 0x835F8361, 0x83648366, 0x83680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C38_filesel);
+const u32 D_80112C38_filesel[] = { 0x83558357, 0x8359835B, 0x835D0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C44_filesel);
+const u32 D_80112C44_filesel[] = { 0x834B834D, 0x834F8351, 0x83530000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C50_filesel);
+const u32 D_80112C50_filesel[] = { 0x838F8140, 0x83928140, 0x83930000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C5C_filesel);
+const u32 D_80112C5C_filesel[] = { 0x8389838A, 0x838B838C, 0x838D0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C68_filesel);
+const u32 D_80112C68_filesel[] = { 0x83848140, 0x83868140, 0x83880000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C74_filesel);
+const u32 D_80112C74_filesel[] = { 0x837D837E, 0x83808381, 0x83820000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C80_filesel);
+const u32 D_80112C80_filesel[] = { 0x836E8371, 0x83748377, 0x837A0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C8C_filesel);
+const u32 D_80112C8C_filesel[] = { 0x8369836A, 0x836B836C, 0x836D0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112C98_filesel);
+const u32 D_80112C98_filesel[] = { 0x835E8360, 0x83638365, 0x83670000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112CA4_filesel);
+const u32 D_80112CA4_filesel[] = { 0x83548356, 0x8358835A, 0x835C0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112CB0_filesel);
+const u32 D_80112CB0_filesel[] = { 0x834A834C, 0x834E8350, 0x83520000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112CBC_filesel);
+const u32 D_80112CBC_filesel[] = { 0x83418343, 0x83458347, 0x83490000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112CC8_filesel);
+const u32 D_80112CC8_filesel[] = { 0x82508251, 0x82528253, 0x82548255, 0x82568257, 0x8258824F, 0x8144817C, 0x81400000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112CE4_filesel);
+const u32 D_80112CE4_filesel[] = { 0x828E828F, 0x82908291, 0x82928293, 0x82948295, 0x82968297, 0x82988299, 0x829A0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112D00_filesel);
+const u32 D_80112D00_filesel[] = { 0x82818282, 0x82838284, 0x82858286, 0x82878288, 0x8289828A, 0x828B828C, 0x828D0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112D1C_filesel);
+const u32 D_80112D1C_filesel[] = { 0x826D826E, 0x826F8270, 0x82718272, 0x82738274, 0x82758276, 0x82778278, 0x82790000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112D38_filesel);
+const u32 D_80112D38_filesel[] = { 0x82608261, 0x82628263, 0x82648265, 0x82668267, 0x82688269, 0x826A826B, 0x826C0000, 0 };
 
 extern s32 D_80114470_filesel;
 void func_8010B6F4_filesel(s32);
@@ -3251,8 +3251,8 @@ typedef struct FileSelPts {
     f32 x1;
     f32 y1;
 } FileSelPts;
-extern FileSelPts D_80112DF8_filesel;
-extern char D_80112A64_filesel[];
+extern const FileSelPts D_80112DF8_filesel;
+extern const char D_80112A64_filesel[];
 
 s32 func_8010CCA8_filesel(s32 file) {
     FileSelPts pts;
@@ -3366,7 +3366,7 @@ s32 func_8010CCA8_filesel(s32 file) {
 typedef struct FileselBytes6 {
     u8 v[6];
 } FileselBytes6;
-extern FileselBytes6 D_80112E08_filesel;
+extern const FileselBytes6 D_80112E08_filesel;
 void func_801126C0_filesel(s32, u8 *, u8 *);
 
 void func_8010D13C_filesel(s32 arg0) {
@@ -3997,9 +3997,9 @@ void func_8010F65C_filesel(void) {
     func_80105EC0_filesel(0xC);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112DF8_filesel);
+const FileSelPts D_80112DF8_filesel = { 80.0f, 48.0f, 240.0f, 48.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/filesel/516D30", D_80112E08_filesel);
+const FileselBytes6 D_80112E08_filesel = { { 0, 1, 2, 3, 4, 5 } };
 
 void func_8010F678_filesel(s32 kind) {
     s32 file;

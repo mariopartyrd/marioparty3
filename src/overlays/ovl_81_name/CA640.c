@@ -13,7 +13,6 @@ typedef struct SomeStruct2 {
     u16 unk_00[8];
 } SomeStruct2;
 
-extern SomeStruct2 D_80102484_name_81;
 void func_800E2AD0_name_81(omObjData *);
 
 extern u8 D_80102CB8_name_81;
@@ -63,7 +62,6 @@ extern s16 D_80100FD4_name_81[];
 typedef struct Name81Table {
     /* 0x00 */ u8 values[10];
 } Name81Table;
-extern Name81Table D_80102478_name_81;
 extern omObjData *D_80102CB4_name_81;
 extern s16 D_80102CBA_name_81[2];
 extern s16 D_80102CBE_name_81[2];
@@ -83,15 +81,11 @@ f32 MBDCameraZoomGet(void);
 void func_800EB708_name_81(Vec *, Vec *, Vec *);
 f32 func_800D76D0_name_81(Vec *);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102450_name_81);
+const u32 D_80102450_name_81[] = { 0x03253264, 0x08000000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102458_name_81);
+const char D_80102458_name_81[] = "  HAPPENING!  ";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102468_name_81);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102478_name_81);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/CA640", D_80102484_name_81);
+const char D_80102468_name_81[] = "  1 VS 1 GAME ";
 
 void func_800E2870_name_81(void) {
     D_80102CA4_name_81 = -1;
@@ -277,7 +271,7 @@ void func_800E2F94_name_81(omObjData *obj) {
 }
 
 void func_800E31A0_name_81(void) {
-    Name81Table table = D_80102478_name_81;
+    Name81Table table = { { 0, 0, 1, 2, 3, 3, 3, 3, 3, 4 } };
     omObjData *obj;
     void *file;
 
@@ -319,7 +313,7 @@ void func_800E31A0_name_81(void) {
 void func_800E3400_name_81(s32 arg0) {
     omObjData *temp_v0_2;
     void *temp_v0;
-    SomeStruct2 sp18 = D_80102484_name_81;
+    SomeStruct2 sp18 = { { 238, 239, 240, 241, 242, 243, 244, 245 } };
 
     D_80102CA8_name_81 = HuSprGrpCreate(1U, 0);
     temp_v0 = DataRead(sp18.unk_00[GwPlayer[arg0].chr] | 0x130000);

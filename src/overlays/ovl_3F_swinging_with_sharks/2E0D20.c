@@ -20,9 +20,9 @@ typedef struct SharksMotion {
 SharksMotion *func_8001D33C_main(s16, char *);
 void func_80108F20_swinging_with_sharks(s16, Vec *, f32 (*)[4]);
 extern s16 D_8010B8E4_swinging_with_sharks[];
-extern char D_8010B7C8_swinging_with_sharks[];
+extern const char D_8010B7C8_swinging_with_sharks[];
 
-extern char D_8010B7C0_swinging_with_sharks[];
+extern const char D_8010B7C0_swinging_with_sharks[];
 
 extern u8 D_8010ACE1_swinging_with_sharks;
 extern u16 D_800D530C_main;
@@ -96,7 +96,7 @@ void func_8010A41C_swinging_with_sharks(void);
 void func_8010AA68_swinging_with_sharks(void);
 extern s32 D_8010ACEC_swinging_with_sharks[];
 extern u16 D_8010B418_swinging_with_sharks[];
-extern char D_8010B770_swinging_with_sharks[];
+extern const char D_8010B770_swinging_with_sharks[];
 extern s16 D_8010B8E6_swinging_with_sharks[];
 extern s16 D_8010B91E_swinging_with_sharks;
 extern Vec D_8010B9B8_swinging_with_sharks;
@@ -262,7 +262,10 @@ void func_801059A0_swinging_with_sharks(void) {
     WipeCreateIn(0xFF, 16);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B770_swinging_with_sharks);
+const char D_8010B770_swinging_with_sharks[] = {
+    130, 114, 130, 115, 130, 96, 130, 113, 130, 115, 130, 101, 130, 104, 130, 109, 130, 104, 130, 114,
+    130, 103, 0, 0,
+};
 
 extern s16 D_8010B9E6_swinging_with_sharks;
 extern s16 D_8010BAE0_swinging_with_sharks;
@@ -559,7 +562,7 @@ void func_801071A8_swinging_with_sharks(omObjData *obj) {
     }
 }
 
-extern char D_8010B7C8_swinging_with_sharks[];
+extern const char D_8010B7C8_swinging_with_sharks[];
 extern f32 D_8010B860_swinging_with_sharks[4][4];
 extern f32 D_8010B8A0_swinging_with_sharks[4][4];
 void func_8002367C_main(f32 (*dst)[4], f32 (*src)[4]);
@@ -632,9 +635,9 @@ void func_801076DC_swinging_with_sharks(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B7C0_swinging_with_sharks);
+const char D_8010B7C0_swinging_with_sharks[] = "rope";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", D_8010B7C8_swinging_with_sharks);
+const char D_8010B7C8_swinging_with_sharks[] = "step";
 
 void func_801077C4_swinging_with_sharks(void) {
     s16 i;

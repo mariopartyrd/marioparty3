@@ -141,7 +141,7 @@ extern s16 D_8010CB76_game_guys_sweet_surprise;
 extern s16 D_8010CB78_game_guys_sweet_surprise;
 extern s16 D_8010CB7A_game_guys_sweet_surprise;
 extern char *D_8010CB7C_game_guys_sweet_surprise[];
-extern char D_8010CCF0_game_guys_sweet_surprise[];
+extern const char D_8010CCF0_game_guys_sweet_surprise[];
 extern char D_8010CE50_game_guys_sweet_surprise[];
 extern u16 D_8010CF5C_game_guys_sweet_surprise;
 
@@ -159,7 +159,7 @@ typedef struct SweetMotions4 {
 } SweetMotions4;
 extern const SweetMotions4 D_8010CDF8_game_guys_sweet_surprise;
 extern const SweetMotions4 D_8010CE14_game_guys_sweet_surprise;
-extern char D_8010CE08_game_guys_sweet_surprise[];
+extern const char D_8010CE08_game_guys_sweet_surprise[];
 
 extern s16 D_8010CC08_game_guys_sweet_surprise;
 extern s16 D_8010CC0A_game_guys_sweet_surprise;
@@ -349,23 +349,23 @@ void func_80105F24_game_guys_sweet_surprise(void) {
     D_8010D000_game_guys_sweet_surprise = counts.v[sel];
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CC90_game_guys_sweet_surprise);
+const u32 D_8010CC90_game_guys_sweet_surprise[] = { 0x82638260, 0x82688272, 0x82780000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CC9C_game_guys_sweet_surprise);
+const u32 D_8010CC9C_game_guys_sweet_surprise[] = { 0x82768260, 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CCAC_game_guys_sweet_surprise);
+const u32 D_8010CCAC_game_guys_sweet_surprise[] = { 0x8263826A, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CCB4_game_guys_sweet_surprise);
+const u32 D_8010CCB4_game_guys_sweet_surprise[] = { 0x82768260, 0x82718268, 0x826E0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CCC0_game_guys_sweet_surprise);
+const u32 D_8010CCC0_game_guys_sweet_surprise[] = { 0x8278826E, 0x82728267, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CCCC_game_guys_sweet_surprise);
+const u32 D_8010CCCC_game_guys_sweet_surprise[] = { 0x826F8264, 0x82608262, 0x82670000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CCD8_game_guys_sweet_surprise);
+const u32 D_8010CCD8_game_guys_sweet_surprise[] = { 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CCE4_game_guys_sweet_surprise);
+const u32 D_8010CCE4_game_guys_sweet_surprise[] = { 0x826C8260, 0x82718268, 0x826E0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CCF0_game_guys_sweet_surprise);
+const char D_8010CCF0_game_guys_sweet_surprise[] = { 37, 115, 129, 64, 130, 107, 130, 110, 130, 114, 130, 115, 129, 73, 0, 0 };
 
 void func_8010612C_game_guys_sweet_surprise(omObjData *obj) {
     switch (D_8010CB76_game_guys_sweet_surprise) {
@@ -1823,12 +1823,14 @@ Vec2f func_8010B1F4_game_guys_sweet_surprise(f32 x, f32 y, f32 z) {
     return screen;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CDF8_game_guys_sweet_surprise);
+const SweetMotions4 D_8010CDF8_game_guys_sweet_surprise = { { 0xA00DA, 0xA00DE, 0xA00E1, 0xA00E2 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CE08_game_guys_sweet_surprise);
+const char D_8010CE08_game_guys_sweet_surprise[] = "c165n_4_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CE14_game_guys_sweet_surprise);
+const SweetMotions4 D_8010CE14_game_guys_sweet_surprise = { { 0xA00D9, 9, 0xA00E4, 0 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CE24_game_guys_sweet_surprise);
+const SweetS16x4 D_8010CE24_game_guys_sweet_surprise = { { 0, 0, 0, 0 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CE2C_game_guys_sweet_surprise);
+const SweetS16x4 D_8010CE2C_game_guys_sweet_surprise = { { 1, 2, 4, 8 } };
+const SweetS16x4 D_8010CE34_game_guys_sweet_surprise = { { 0, 0, 0, 0 } };
+const u32 D_8010CE3C_game_guys_sweet_surprise[] = { 0 };

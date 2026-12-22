@@ -645,9 +645,9 @@ void func_80105D18_stardust_battle(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_80114100_stardust_battle);
+const s16 D_80114100_stardust_battle[] = { -32142, -32141, -32160, -32143, -32141, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_8011410C_stardust_battle);
+const s16 D_8011410C_stardust_battle[] = { -32155, -32152, -32147, -32152, -32142, -32153, 0, 0, 0, 0 };
 
 void func_80105DA0_stardust_battle(omObjData *obj) {
     StardustShipWork *ship = D_80114B1C_stardust_battle;
@@ -4220,15 +4220,12 @@ void func_801107E4_stardust_battle(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", D_801146FC_stardust_battle);
-
 typedef struct LogJamCamTest {
     /* 0x00 */ Vec pos;
     /* 0x0C */ Vec rot;
     /* 0x18 */ f32 zoom;
     /* 0x1C */ char unk1C[8];
 } LogJamCamTest;
-extern LogJamCamTest D_801146FC_stardust_battle;
 extern s32 D_80113F08_stardust_battle;
 extern s32 D_80113F0C_stardust_battle;
 extern s32 D_80113F10_stardust_battle;
@@ -4236,7 +4233,7 @@ extern s32 fontcolor;
 void func_801117E4_stardust_battle(f32, f32, f32, f32, f32, f32, f32, s32);
 
 void func_80110914_stardust_battle(void) {
-    LogJamCamTest cam = D_801146FC_stardust_battle;
+    LogJamCamTest cam = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 0.0f, { 0, 0, 0, 0, 0, 0, 0, 0 } };
     f32 speed = 1.0f;
 
     switch (D_80113F08_stardust_battle) {

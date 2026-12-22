@@ -14,9 +14,9 @@ extern DuelResultF8 D_8010D720_duelresult;
 typedef struct DuelResultS8 {
     s32 v[8];
 } DuelResultS8;
-extern DuelResultS8 D_8010D7F0_duelresult;
-extern DuelResultS8 D_8010D810_duelresult;
-extern DuelResultS8 D_8010D83C_duelresult;
+extern const DuelResultS8 D_8010D7F0_duelresult;
+extern const DuelResultS8 D_8010D810_duelresult;
+extern const DuelResultS8 D_8010D83C_duelresult;
 extern GW_PLAYER *D_8010D8A8_duelresult[2];
 extern Object *D_8010D8B0_duelresult[6];
 extern Object *D_8010D8C8_duelresult[2];
@@ -785,9 +785,9 @@ void func_801082C0_duelresult(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult/4554C0", D_8010D7F0_duelresult);
+const DuelResultS8 D_8010D7F0_duelresult = { { 0x200A4, 0x300A4, 0x700A4, 0x400A4, 0x500A4, 0x600A4, 0x800A4, 0x9001B } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult/4554C0", D_8010D810_duelresult);
+const DuelResultS8 D_8010D810_duelresult = { { 0x200AB, 0x300AB, 0x700AB, 0x400AB, 0x500AB, 0x600AB, 0x800AB, 0x90027 } };
 
 void func_8010856C_duelresult(void) {
     s32 score[4];
@@ -1376,4 +1376,4 @@ void func_8010ABB0_duelresult() {
     MBDBackClose();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult/4554C0", D_8010D83C_duelresult);
+const DuelResultS8 D_8010D83C_duelresult = { { 37, 12, 9, 10, 38, 11, 44, 36 } };

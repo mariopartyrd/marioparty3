@@ -798,26 +798,6 @@ void func_80106F1C_vine_with_me(omObjData *arg0) {
     D_80115548_vine_with_me[1] -= (D_80115548_vine_with_me[1] > 0);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_80111FA0_vine_with_me);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_80111FB0_vine_with_me);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_80111FC0_vine_with_me);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_80111FD0_vine_with_me);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_80111FE0_vine_with_me);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_80111FF0_vine_with_me);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_80112000_vine_with_me);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_80112010_vine_with_me);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_80112030_vine_with_me);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_31_vine_with_me/276470", D_80112040_vine_with_me);
-
 // https://decomp.me/scratch/mEGSE
 typedef struct {
     s32 v[4];
@@ -828,16 +808,6 @@ typedef struct {
 typedef struct {
     f32 v[2][4];
 } VwTblOff;
-extern VwTblI D_80111FA0_vine_with_me;
-extern VwTblI D_80111FB0_vine_with_me;
-extern VwTblI D_80111FC0_vine_with_me;
-extern VwTblI D_80111FD0_vine_with_me;
-extern VwTblI D_80111FE0_vine_with_me;
-extern VwTblI D_80111FF0_vine_with_me;
-extern VwTblI D_80112000_vine_with_me;
-extern VwTblOff D_80112010_vine_with_me;
-extern VwTblF D_80112030_vine_with_me;
-extern VwTblI D_80112040_vine_with_me;
 void *memset(void *, int, unsigned int);
 
 #define VW_X(e) ((s32)((e) * D_80115604_vine_with_me + D_80115608_vine_with_me))
@@ -845,17 +815,17 @@ void *memset(void *, int, unsigned int);
 #define VW_SC ((s32)(D_80115558_vine_with_me * 1024.0f))
 
 void func_801087BC_vine_with_me(void) {
-    VwTblI w = D_80111FA0_vine_with_me;
-    VwTblI lim = D_80111FB0_vine_with_me;
-    VwTblI step = D_80111FC0_vine_with_me;
-    VwTblI col = D_80111FD0_vine_with_me;
-    VwTblI yofs = D_80111FE0_vine_with_me;
-    VwTblI h = D_80111FF0_vine_with_me;
-    VwTblI rows = D_80112000_vine_with_me;
+    VwTblI w = { { 150, 150, 150, 80 } };
+    VwTblI lim = { { 100, 100, 119, 119 } };
+    VwTblI step = { { 150, 150, 150, 144 } };
+    VwTblI col = { { 0, 0, 1, 2 } };
+    VwTblI yofs = { { 19, 19, 0, 0 } };
+    VwTblI h = { { 12, 12, 12, 15 } };
+    VwTblI rows = { { 9, 9, 10, 8 } };
     s32 flags[2] = { 0 };
-    VwTblOff off = D_80112010_vine_with_me;
-    VwTblF scl = D_80112030_vine_with_me;
-    VwTblI spr = D_80112040_vine_with_me;
+    VwTblOff off = { { { 0.0f, 0.0f, 0.0f, 12.0f }, { 0.0f, 0.0f, 0.0f, 12.0f } } };
+    VwTblF scl = { { 0.05f, 0.05f, 0.1f, 0.16f } };
+    VwTblI spr = { { 2, 4, 1, 0 } };
     HuSprite *sp;
     s16 *ps;
     HuSprite_Unk84_Unk00_Struct *img;

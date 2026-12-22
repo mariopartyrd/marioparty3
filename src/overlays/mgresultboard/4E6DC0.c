@@ -34,7 +34,7 @@ void func_80107234_mgresultboard(void);
 void func_800E6630_shared_board(u32);
 void MBBackCreate(s32, s32);
 void func_80107024_mgresultboard(void);
-extern s32 D_8010AD0C_mgresultboard[];
+extern const s32 D_8010AD0C_mgresultboard[];
 void MBBackClose(void);
 void MBBackKill(void);
 s32 func_80106A80_mgresultboard(s8);
@@ -589,7 +589,7 @@ void func_80107188_mgresultboard(void) {
     func_8000BBD4_main(InitEspriteSlot(func_8000B838_main(0x180009), 0, 0), 0xA0, 0x20);
 }
 
-extern u8 D_8010AD24_mgresultboard[];
+extern const u8 D_8010AD24_mgresultboard[];
 
 void func_80107234_mgresultboard(void) {
     s32 rank[4];
@@ -757,8 +757,8 @@ void func_80107A58_mgresultboard(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultboard/4E6DC0", D_8010AD0C_mgresultboard);
+const s32 D_8010AD0C_mgresultboard[] = { 4, 7, 10, 13, 16, 19 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultboard/4E6DC0", D_8010AD24_mgresultboard);
+const u8 D_8010AD24_mgresultboard[] = { 1, 0, 0, 2 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultboard/4E6DC0", D_8010AD28_mgresultboard);
+const u32 D_8010AD28_mgresultboard[] = { 0x00010203, 0x04050607, 0x08090A0B, 0x0C0D0E0F, 0x10111213, 0x14151617 };

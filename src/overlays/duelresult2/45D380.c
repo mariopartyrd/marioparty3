@@ -35,7 +35,6 @@ void func_80032FC0_main(s16, s32, s32);
 
 #include "game/board.h"
 
-
 typedef struct BoardResultSprites {
     /* 0x00 */ char unk00[0xA];
     /* 0x0A */ s16 group;
@@ -283,7 +282,6 @@ void func_801068BC_duelresult2(void) {
         HuSprAttrSet(D_80108C30_duelresult2->group, 0, 0x8000);
     }
 }
-
 
 void func_80106974_duelresult2(void) {
     s32 i;
@@ -556,12 +554,6 @@ void func_80106F7C_duelresult2(void) {
     func_80054904_main(D_80108DE4_duelresult2->group, 0, D_80108C38_duelresult2 * 44 + 146, 100);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult2/45D380", D_80108D08_duelresult2);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult2/45D380", D_80108D28_duelresult2);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult2/45D380", D_80108D48_duelresult2);
-
 typedef struct DuelResult2Arr8 {
     s32 v[8];
 } DuelResult2Arr8;
@@ -571,9 +563,6 @@ typedef struct DuelResult2Arr11 {
 typedef struct DuelResult2Ani {
     s16 v[7];
 } DuelResult2Ani;
-extern DuelResult2Arr8 D_80108D08_duelresult2;
-extern DuelResult2Arr8 D_80108D28_duelresult2;
-extern DuelResult2Arr11 D_80108D48_duelresult2;
 extern UnkMBGuideData *D_80108DC0_duelresult2;
 extern BoardResultSprites *D_80108DC4_duelresult2;
 extern BoardResultSprites *D_80108DC8_duelresult2;
@@ -586,10 +575,15 @@ void func_800E4EAC_name_81(UnkMBGuideData *, s16, s16);
 
 void func_80107454_duelresult2(void) {
     s32 names[2] = { 0x13004A, 0x130047 };
-    DuelResult2Arr8 chars = D_80108D08_duelresult2;
-    DuelResult2Arr8 chars2 = D_80108D28_duelresult2;
+    DuelResult2Arr8 chars = { { 0x210008, 0x210009, 0x21000A, 0x21000B, 0x21000C, 0x21000D, 0x21000E, 0x21000F } };
+    DuelResult2Arr8 chars2 = { { 0x1301D5, 0x1301D6, 0x1301D7, 0x1301D8, 0x1301D9, 0x1301DA, 0x1301DB, 0x1301DC } };
     s32 lengths[2] = { 0x130072, 0x130074 };
-    DuelResult2Arr11 nums = D_80108D48_duelresult2;
+    DuelResult2Arr11 nums = {
+        {
+            0x13005A, 0x13004E, 0x13004F, 0x130050, 0x13005B, 0x13005C, 0x13005D, 0x13005E, 0x13005F,
+            0x130060, 0x130061,
+        },
+    };
     void *data;
     s32 i;
 
@@ -796,7 +790,7 @@ void func_80108240_duelresult2(void) {
 typedef struct DuelResult2MsgTbl {
     s32 v[10];
 } DuelResult2MsgTbl;
-extern DuelResult2MsgTbl D_80108D80_duelresult2;
+extern const DuelResult2MsgTbl D_80108D80_duelresult2;
 void func_801083FC_duelresult2(void) {
     DuelResult2MsgTbl msg;
 
@@ -1001,4 +995,5 @@ void func_80108BF8_duelresult2(void) {
 void func_80108C28_duelresult2(void) {
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duelresult2/45D380", D_80108D80_duelresult2);
+const DuelResult2MsgTbl D_80108D80_duelresult2 = { { 10240, 10241, 10242, 10243, 10244, 10245, 10246, 10247, 10248, 10249 } };
+const u32 D_80108DA8_duelresult2[] = { 0, 0 };

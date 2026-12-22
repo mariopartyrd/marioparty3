@@ -273,17 +273,17 @@ void func_80105B64_bobbing_bow_loons(void) {
     Hu3DModelScaleSet(obj->model[2], 1.0f, 2.0f, 1.0f);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801097D0_bobbing_bow_loons);
+const char D_801097D0_bobbing_bow_loons[] = "c005_000-bmerge6";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801097E4_bobbing_bow_loons);
+const char D_801097E4_bobbing_bow_loons[] = "Luigi1-migi-te1_1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_801097F8_bobbing_bow_loons);
+const char D_801097F8_bobbing_bow_loons[] = "c003_000-bmerge1_8";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_8010980C_bobbing_bow_loons);
+const char D_8010980C_bobbing_bow_loons[] = "C002_000b-bmerge16";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109820_bobbing_bow_loons);
+const char D_80109820_bobbing_bow_loons[] = "c001_000-migi-te2_3";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3D_bobbing_bow_loons/2D8370", D_80109834_bobbing_bow_loons);
+const char D_80109834_bobbing_bow_loons[] = "migi-te3_2_1";
 
 s16 func_80017AD8_main(s32);
 void func_80106260_bobbing_bow_loons(omObjData *);

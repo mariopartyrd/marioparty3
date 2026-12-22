@@ -416,21 +416,21 @@ void func_801066C4_curtain_call(omObjData *obj, u8 anim) {
     D_8010CE78_curtain_call[idx] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010CE90_curtain_call[idx][anim], 0, D_8010B120_curtain_call[chr]);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B32C_curtain_call);
+const char D_8010B32C_curtain_call[] = "c301l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B338_curtain_call);
+const char D_8010B338_curtain_call[] = "c300l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B344_curtain_call);
+const char D_8010B344_curtain_call[] = "c005l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B350_curtain_call);
+const char D_8010B350_curtain_call[] = "c004l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B35C_curtain_call);
+const char D_8010B35C_curtain_call[] = "c003l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B368_curtain_call);
+const char D_8010B368_curtain_call[] = "c002l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B374_curtain_call);
+const char D_8010B374_curtain_call[] = "c001l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B380_curtain_call);
+const char D_8010B380_curtain_call[] = "c000l_0_DEF";
 
 s8 func_801067A8_curtain_call(omObjData *obj, s8 mode) {
     CurtainSlot84 *slot = &D_8010B534_curtain_call[obj->work[0]];
@@ -1961,4 +1961,4 @@ void func_8010AF78_curtain_call(void) {
     func_80105A3C_curtain_call();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_22_curtain_call/20BFA0", D_8010B4A0_curtain_call);
+const s16 D_8010B4A0_curtain_call[] = { -32160, -32159, -32158, 0, 0, 0, 0, 0 };

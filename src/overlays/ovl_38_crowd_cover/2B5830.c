@@ -264,12 +264,6 @@ void func_801060C4_crowd_cover(void) {
     D_8010CFD8_crowd_cover = 0;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CAF0_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CAF8_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CB00_crowd_cover);
-
 typedef struct CrowdSpr3 {
     u16 v[3];
 } CrowdSpr3;
@@ -283,9 +277,6 @@ typedef struct CrowdPt {
     s16 y;
 } CrowdPt;
 
-extern CrowdSpr3 D_8010CAF0_crowd_cover;
-extern CrowdSpr3 D_8010CAF8_crowd_cover;
-extern CrowdSprTbl D_8010CB00_crowd_cover;
 extern CrowdPt D_8010C6C4_crowd_cover[];
 extern s16 D_8010CF88_crowd_cover[];
 extern s16 D_8010CFA8_crowd_cover[];
@@ -295,9 +286,9 @@ s16 func_801091FC_crowd_cover(s32);
 s16 func_80109244_crowd_cover(s16, s16);
 
 void func_80106144_crowd_cover(omObjData *obj) {
-    CrowdSpr3 file = D_8010CAF0_crowd_cover;
-    CrowdSpr3 file2 = D_8010CAF8_crowd_cover;
-    CrowdSprTbl tbl = D_8010CB00_crowd_cover;
+    CrowdSpr3 file = { { 4, 5, 6 } };
+    CrowdSpr3 file2 = { { 7, 8, 9 } };
+    CrowdSprTbl tbl = { { { 0, 1, 2 }, { 0, 2, 1 }, { 1, 0, 2 }, { 1, 2, 0 }, { 2, 1, 0 }, { 2, 0, 1 } } };
     s32 pad[8];
     s32 i;
     s16 k;
@@ -332,8 +323,6 @@ void func_80106144_crowd_cover(omObjData *obj) {
     HuSprAttrSet(D_8010CFA8_crowd_cover[5], 0, 0x940C);
     obj->func = func_80106580_crowd_cover;
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CB48_crowd_cover);
 
 typedef struct CrowdSetupEnt {
     /* 0x00 */ f32 x;
@@ -374,7 +363,6 @@ typedef struct CrowdSnd3 {
 
 #define CROWD_ENT(n) (((CrowdSetupWork *)D_800EC598_minigame[n]->data)->unk158)
 
-extern CrowdSnd3 D_8010CB48_crowd_cover;
 extern s16 D_8010CF80_crowd_cover;
 extern s16 D_8010CF82_crowd_cover;
 extern s32 D_8010C6D0_crowd_cover;
@@ -386,7 +374,7 @@ extern s8 HmfPauseF;
 void func_8010C61C_crowd_cover(void);
 
 void func_80106580_crowd_cover(omObjData *obj) {
-    CrowdSnd3 snd = D_8010CB48_crowd_cover;
+    CrowdSnd3 snd = { { 1208, 1209, 1210 } };
 
     if (HmfPauseF != 0) {
         HuSprAttrSet(D_8010CFA8_crowd_cover[1], 0, 0x8000);
@@ -548,7 +536,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CB78
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CBD8_crowd_cover);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CBE0_crowd_cover);
+const char D_8010CBE0_crowd_cover[] = "item_hook";
 
 typedef struct CrowdIdx8 {
     u8 v[8];
@@ -569,7 +557,7 @@ extern f32 D_8010C704_crowd_cover[];
 extern CrowdIdx8 D_8010CB70_crowd_cover;
 extern CrowdMot3 D_8010CB78_crowd_cover;
 extern CrowdMdl3 D_8010CBD8_crowd_cover;
-extern char D_8010CBE0_crowd_cover[];
+extern const char D_8010CBE0_crowd_cover[];
 void func_80107298_crowd_cover(omObjData *obj, u32 dataNum, u32 dataNum2, u16 player, u16 attr);
 void func_80107554_crowd_cover(omObjData *);
 void func_8001EF6C_main(s16, s16, char *);
@@ -743,17 +731,11 @@ void func_80107298_crowd_cover(omObjData *obj, u32 dataNum, u32 dataNum2, u16 pl
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CBF8_crowd_cover);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CC00_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CC08_crowd_cover);
-
 typedef struct CrowdS16x4 {
     s16 v[4];
 } CrowdS16x4;
 
 extern CrowdS16x4 D_8010CBF8_crowd_cover;
-extern CrowdS16x4 D_8010CC00_crowd_cover;
-extern CrowdSnd3 D_8010CC08_crowd_cover;
 u16 func_80107C5C_crowd_cover(omObjData *);
 void func_801090CC_crowd_cover(s16 model, char *name, s16 part, Vec *out);
 void func_80045F1C_main(s32, s32, s32);
@@ -766,8 +748,8 @@ void func_800E5690_minigame(omObjData *, s32);
 void func_80107554_crowd_cover(omObjData *obj) {
     CrowdIdx8 idx = D_8010CB70_crowd_cover;
     CrowdS16x4 wait = D_8010CBF8_crowd_cover;
-    CrowdS16x4 unused = D_8010CC00_crowd_cover;
-    CrowdSnd3 ans = D_8010CC08_crowd_cover;
+    CrowdS16x4 unused = { { 180, 150, 90, 60 } };
+    CrowdSnd3 ans = { { -32768, 16384, 8192 } };
     s32 pad[3];
     Vec pos;
     CrowdCoverInitWork *work;
@@ -925,10 +907,6 @@ void func_80107E0C_crowd_cover(void) {
     omAddObj(3, 11, 50, -1, func_80107E40_crowd_cover);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CC84_crowd_cover);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CDEC_crowd_cover);
-
 typedef struct CrowdPos30 {
     Vec v[30];
 } CrowdPos30;
@@ -937,8 +915,6 @@ typedef struct CrowdFile3 {
     u16 v[3];
 } CrowdFile3;
 
-extern CrowdPos30 D_8010CC84_crowd_cover;
-extern CrowdFile3 D_8010CDEC_crowd_cover;
 extern s16 D_8010D864_crowd_cover;
 void func_80108238_crowd_cover(omObjData *);
 s16 func_801091FC_crowd_cover(s32);
@@ -946,9 +922,42 @@ s16 func_8010A12C_crowd_cover(s16 index, s32 flags);
 void func_8010ADBC_crowd_cover(s16 id, f32 x, f32 y, f32 z);
 
 void func_80107E40_crowd_cover(omObjData *obj) {
-    CrowdPos30 pos = D_8010CC84_crowd_cover;
+    CrowdPos30 pos = {
+        {
+            { 180.0f, 0.0f, -80.0f },
+            { 170.0f, 0.0f, -160.0f },
+            { 160.0f, 0.0f, -280.0f },
+            { 136.0f, 0.0f, -140.0f },
+            { 120.0f, 0.0f, -110.0f },
+            { 120.0f, 0.0f, -180.0f },
+            { 100.0f, 0.0f, -300.0f },
+            { 90.0f, 0.0f, -210.0f },
+            { 80.0f, 0.0f, -80.0f },
+            { 80.0f, 0.0f, -260.0f },
+            { 80.0f, 0.0f, -320.0f },
+            { 50.0f, 0.0f, -240.0f },
+            { 40.0f, 0.0f, -80.0f },
+            { 10.0f, 0.0f, -320.0f },
+            { 0.0f, 0.0f, -120.0f },
+            { 0.0f, 0.0f, -260.0f },
+            { -10.0f, 0.0f, -200.0f },
+            { -40.0f, 0.0f, -320.0f },
+            { -50.0f, 0.0f, -80.0f },
+            { -86.0f, 0.0f, -140.0f },
+            { -90.0f, 0.0f, -64.0f },
+            { -80.0f, 0.0f, -220.0f },
+            { -100.0f, 0.0f, -170.0f },
+            { -120.0f, 0.0f, -360.0f },
+            { -130.0f, 0.0f, -180.0f },
+            { -136.0f, 0.0f, -240.0f },
+            { -124.0f, 0.0f, -290.0f },
+            { -140.0f, 0.0f, -240.0f },
+            { -160.0f, 0.0f, -140.0f },
+            { -190.0f, 0.0f, -100.0f },
+        },
+    };
     s16 order[30];
-    CrowdFile3 file = D_8010CDEC_crowd_cover;
+    CrowdFile3 file = { { 1, 2, 3 } };
     CrowdCoverEntity *e;
     s32 i;
     s16 j;

@@ -5,7 +5,7 @@ void func_8010BEBC_merry_go_chomp(void);
 extern s16 D_800EBE28_minigame;
 extern s16 D_800EC1B8_minigame;
 extern s16 D_800EC280_minigame;
-extern s16 D_8010C400_merry_go_chomp;
+extern const s16 D_8010C400_merry_go_chomp[];
 
 void func_80106054_merry_go_chomp(Gfx **, s32, s32);
 void func_8010637C_merry_go_chomp(void);
@@ -2151,11 +2151,11 @@ void func_8010C030_merry_go_chomp(void) {
     D_800EC1B8_minigame = 0;
     D_800EC280_minigame = 0;
     D_800EBE28_minigame = 0;
-    func_80045010_main(&D_8010C400_merry_go_chomp, 0);
-    func_80045010_main(&D_8010C400_merry_go_chomp, 1);
+    func_80045010_main(D_8010C400_merry_go_chomp, 0);
+    func_80045010_main(D_8010C400_merry_go_chomp, 1);
     omAddObj(0x5DC, 0, 0, -1, func_8010BDE8_merry_go_chomp);
     omAddObj(0x5DC, 0, 0, -1, func_8010BBD8_merry_go_chomp);
     func_80105A74_merry_go_chomp();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", D_8010C400_merry_go_chomp);
+const s16 D_8010C400_merry_go_chomp[] = { -32160, -32159, -32158, 0, 0, 0, 0, 0 };

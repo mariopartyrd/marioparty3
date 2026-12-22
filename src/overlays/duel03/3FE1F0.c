@@ -128,7 +128,7 @@ typedef struct BellMotion {
 void func_8002FD8C_main(s16, s32, char *, s32, s32);
 BellMotion *func_8001D33C_main(s16, char *);
 extern Object *D_801180E0_duel03;
-extern char D_80117BD8_duel03[];
+extern const char D_80117BD8_duel03[];
 
 typedef void (*PartnerFunc)(s16, s32, Object *, Object *, s32, s32);
 void func_800FAC94_name_81(PartnerFunc *, PartnerFunc *);
@@ -196,8 +196,8 @@ typedef struct DuelSfx12 {
     s32 s[12];
 } DuelSfx12;
 extern DuelSprPos3 D_80117C30_duel03;
-extern DuelFile6 D_80117C3C_duel03;
-extern DuelSfx12 D_80117C54_duel03;
+extern const DuelFile6 D_80117C3C_duel03;
+extern const DuelSfx12 D_80117C54_duel03;
 extern s32 D_801175AC_duel03;
 extern s32 D_801175B4_duel03;
 void func_800E0310_name_81(u8 *, s32);
@@ -214,7 +214,7 @@ extern s16 D_8011759A_duel03[];
 extern s16 D_8011759E_duel03[];
 extern s32 D_801175AC_duel03;
 extern Object *D_801175B0_duel03;
-extern DuelVecTbl4 D_80117C84_duel03;
+extern const DuelVecTbl4 D_80117C84_duel03;
 void func_800EB140_name_81(s32, s32);
 void func_800EB7BC_name_81(Vec *);
 Process *func_800EBC60_name_81(Vec *, Vec *, Vec *, s32);
@@ -274,7 +274,7 @@ void func_80109408_duel03(s32, s32, Object *, Object *, s32, s32);
 void func_800FAB68_name_81(Object *, s32, s32, s32, s32);
 void func_800FAC1C_name_81(s32 *);
 
-extern char D_80117B20_duel03[];
+extern const char D_80117B20_duel03[];
 extern s32 D_80105718_name_81;
 extern s32 D_8010571C_name_81;
 void func_800D974C_name_81(void *);
@@ -307,13 +307,13 @@ typedef struct DuelSelH {
 typedef struct DuelVec3 {
     Vec v[3];
 } DuelVec3;
-extern DuelSelB D_80117CB4_duel03;
-extern DuelSelH D_80117CB8_duel03;
-extern DuelVec3 D_80117CC0_duel03;
-extern char D_80117CE4_duel03[];
-extern char D_80117DCC_duel03[];
-extern char D_80117EB4_duel03[];
-extern char D_80117F9C_duel03[];
+extern const DuelSelB D_80117CB4_duel03;
+extern const DuelSelH D_80117CB8_duel03;
+extern const DuelVec3 D_80117CC0_duel03;
+extern const char D_80117CE4_duel03[];
+extern const char D_80117DCC_duel03[];
+extern const char D_80117EB4_duel03[];
+extern const char D_80117F9C_duel03[];
 s32 func_800EED50_name_81(void);
 Process *MBDCameraZoomMotStart(f32);
 Process *func_800DCE40_name_81(s32, Vec *, Vec *, f32);
@@ -391,7 +391,7 @@ extern u8 D_80117914_duel03[];
 typedef struct Duel03Tbl4 {
     s32 v[4];
 } Duel03Tbl4;
-extern Duel03Tbl4 D_80117BF0_duel03;
+extern const Duel03Tbl4 D_80117BF0_duel03;
 extern s16 D_80117470_duel03[];
 
 typedef struct DuelCameraPoints {
@@ -1067,7 +1067,7 @@ void func_8010718C_duel03(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 ar
     func_800FADB4_name_81();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117B20_duel03);
+const char D_80117B20_duel03[] = "obj1";
 
 void func_800F0378_name_81(Object *, char *, s16);
 void func_801079BC_duel03(s32 arg0, s32 arg1, Object *arg2, Object *arg3, s32 arg4, s32 arg5) {
@@ -2954,7 +2954,7 @@ void func_8010E00C_duel03(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117BD8_duel03);
+const char D_80117BD8_duel03[] = "bell";
 
 void func_8010E1B8_duel03(void) {
     s32 i;
@@ -3121,7 +3121,7 @@ s32 func_8010EA74_duel03(void) {
     return (5 - GwPlayer[GwSystem.current_player_index].star) * 10;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117BF0_duel03);
+const Duel03Tbl4 D_80117BF0_duel03 = { { 64, 65, 66, 67 } };
 
 s16 func_8010EAAC_duel03(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);
@@ -3731,29 +3731,75 @@ void func_80110A0C_duel03(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117C30_duel03);
+DuelSprPos3 D_80117C30_duel03 __attribute__((section(".rodata"))) = { { { 160, -80 }, { 160, -160 }, { 160, -80 } } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117C3C_duel03);
+const DuelFile6 D_80117C3C_duel03 = { { 0x13011C, 0x13011F, 0x13011E, 0x13011D, 0x130120, 0x13011E } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117C54_duel03);
+const DuelSfx12 D_80117C54_duel03 = { { 602, 603, 664, 598, 599, 605, 675, 676, 674, 487, 677, 672 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117C84_duel03);
+const DuelVecTbl4 D_80117C84_duel03 = { { { 4.0f, 4.0f, -4.0f }, { -4.0f, -2.0f, -4.0f }, { 4.0f, 0.0f, 4.0f }, { -4.0f, 2.0f, 4.0f } } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117CB4_duel03);
+const DuelSelB D_80117CB4_duel03 = { { 1, 2, 4, 8 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117CB8_duel03);
+const DuelSelH D_80117CB8_duel03 = { { 0, 0, 0, 0 } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117CC0_duel03);
+const DuelVec3 D_80117CC0_duel03 = { { { 0.0f, 0.5f, 0.0f }, { -0.5f, 0.5f, 0.0f }, { 0.5f, 0.5f, 0.0f } } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117CE0_duel03);
+const char D_80117CE4_duel03[] = {
+    130, 200, 130, 201, 130, 240, 130, 194, 130, 175, 130, 220, 130, 183, 130, 169, 129, 72, 130, 80, 130,
+    111, 130, 220, 130, 166, 141, 115, 129, 64, 129, 131, 131, 109, 131, 82, 131, 109, 131, 82, 129, 132,
+    129, 64, 129, 64, 129, 131, 131, 78, 131, 138, 131, 122, 129, 74, 129, 91, 129, 132, 141, 115, 129,
+    64, 129, 131, 131, 76, 131, 109, 131, 113, 131, 73, 129, 132, 129, 64, 129, 64, 129, 131, 131, 122,
+    129, 74, 131, 128, 130, 214, 130, 162, 129, 132, 141, 115, 129, 64, 129, 131, 131, 101, 131, 140, 131,
+    84, 129, 64, 129, 132, 129, 64, 129, 64, 129, 131, 131, 110, 129, 74, 131, 98, 131, 94, 131, 147, 129,
+    132, 141, 115, 129, 64, 129, 131, 131, 128, 129, 91, 131, 96, 131, 135, 129, 132, 129, 64, 129, 64,
+    129, 131, 131, 116, 131, 137, 131, 143, 129, 91, 129, 132, 141, 115, 129, 64, 129, 131, 131, 143, 131,
+    147, 131, 143, 131, 147, 129, 132, 129, 64, 129, 64, 129, 131, 131, 103, 129, 74, 131, 98, 131, 88,
+    131, 147, 129, 132, 141, 115, 129, 64, 129, 131, 131, 88, 131, 109, 129, 91, 131, 125, 129, 132, 129,
+    64, 129, 64, 129, 131, 131, 126, 131, 106, 131, 78, 131, 110, 129, 132, 141, 115, 0, 0, 0, 0,
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117CE4_duel03);
+const char D_80117DCC_duel03[] = {
+    130, 200, 130, 201, 130, 240, 130, 194, 130, 175, 130, 220, 130, 183, 130, 169, 129, 72, 130, 80, 130,
+    111, 130, 164, 130, 181, 130, 235, 141, 115, 129, 64, 129, 131, 131, 109, 131, 82, 131, 109, 131, 82,
+    129, 132, 129, 64, 129, 64, 129, 131, 131, 78, 131, 138, 131, 122, 129, 74, 129, 91, 129, 132, 141,
+    115, 129, 64, 129, 131, 131, 76, 131, 109, 131, 113, 131, 73, 129, 132, 129, 64, 129, 64, 129, 131,
+    131, 122, 129, 74, 131, 128, 130, 214, 130, 162, 129, 132, 141, 115, 129, 64, 129, 131, 131, 101, 131,
+    140, 131, 84, 129, 64, 129, 132, 129, 64, 129, 64, 129, 131, 131, 110, 129, 74, 131, 98, 131, 94, 131,
+    147, 129, 132, 141, 115, 129, 64, 129, 131, 131, 128, 129, 91, 131, 96, 131, 135, 129, 132, 129, 64,
+    129, 64, 129, 131, 131, 116, 131, 137, 131, 143, 129, 91, 129, 132, 141, 115, 129, 64, 129, 131, 131,
+    143, 131, 147, 131, 143, 131, 147, 129, 132, 129, 64, 129, 64, 129, 131, 131, 103, 129, 74, 131, 98,
+    131, 88, 131, 147, 129, 132, 141, 115, 129, 64, 129, 131, 131, 88, 131, 109, 129, 91, 131, 125, 129,
+    132, 129, 64, 129, 64, 129, 131, 131, 126, 131, 106, 131, 78, 131, 110, 129, 132, 141, 115, 0, 0,
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117DCC_duel03);
+const char D_80117EB4_duel03[] = {
+    130, 200, 130, 201, 130, 240, 130, 194, 130, 175, 130, 220, 130, 183, 130, 169, 129, 72, 130, 81, 130,
+    111, 130, 220, 130, 166, 141, 115, 129, 64, 129, 131, 131, 109, 131, 82, 131, 109, 131, 82, 129, 132,
+    129, 64, 129, 64, 129, 131, 131, 78, 131, 138, 131, 122, 129, 74, 129, 91, 129, 132, 141, 115, 129,
+    64, 129, 131, 131, 76, 131, 109, 131, 113, 131, 73, 129, 132, 129, 64, 129, 64, 129, 131, 131, 122,
+    129, 74, 131, 128, 130, 214, 130, 162, 129, 132, 141, 115, 129, 64, 129, 131, 131, 101, 131, 140, 131,
+    84, 129, 64, 129, 132, 129, 64, 129, 64, 129, 131, 131, 110, 129, 74, 131, 98, 131, 94, 131, 147, 129,
+    132, 141, 115, 129, 64, 129, 131, 131, 128, 129, 91, 131, 96, 131, 135, 129, 132, 129, 64, 129, 64,
+    129, 131, 131, 116, 131, 137, 131, 143, 129, 91, 129, 132, 141, 115, 129, 64, 129, 131, 131, 143, 131,
+    147, 131, 143, 131, 147, 129, 132, 129, 64, 129, 64, 129, 131, 131, 103, 129, 74, 131, 98, 131, 88,
+    131, 147, 129, 132, 141, 115, 129, 64, 129, 131, 131, 88, 131, 109, 129, 91, 131, 125, 129, 132, 129,
+    64, 129, 64, 129, 131, 131, 126, 131, 106, 131, 78, 131, 110, 129, 132, 141, 115, 0, 0, 0, 0,
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117EB4_duel03);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/duel03/3FE1F0", D_80117F9C_duel03);
+const char D_80117F9C_duel03[] = {
+    130, 200, 130, 201, 130, 240, 130, 194, 130, 175, 130, 220, 130, 183, 130, 169, 129, 72, 130, 81, 130,
+    111, 130, 164, 130, 181, 130, 235, 141, 115, 129, 64, 129, 131, 131, 109, 131, 82, 131, 109, 131, 82,
+    129, 132, 129, 64, 129, 64, 129, 131, 131, 78, 131, 138, 131, 122, 129, 74, 129, 91, 129, 132, 141,
+    115, 129, 64, 129, 131, 131, 76, 131, 109, 131, 113, 131, 73, 129, 132, 129, 64, 129, 64, 129, 131,
+    131, 122, 129, 74, 131, 128, 130, 214, 130, 162, 129, 132, 141, 115, 129, 64, 129, 131, 131, 101, 131,
+    140, 131, 84, 129, 64, 129, 132, 129, 64, 129, 64, 129, 131, 131, 110, 129, 74, 131, 98, 131, 94, 131,
+    147, 129, 132, 141, 115, 129, 64, 129, 131, 131, 128, 129, 91, 131, 96, 131, 135, 129, 132, 129, 64,
+    129, 64, 129, 131, 131, 116, 131, 137, 131, 143, 129, 91, 129, 132, 141, 115, 129, 64, 129, 131, 131,
+    143, 131, 147, 131, 143, 131, 147, 129, 132, 129, 64, 129, 64, 129, 131, 131, 103, 129, 74, 131, 98,
+    131, 88, 131, 147, 129, 132, 141, 115, 129, 64, 129, 131, 131, 88, 131, 109, 129, 91, 131, 125, 129,
+    132, 129, 64, 129, 64, 129, 131, 131, 126, 131, 106, 131, 78, 131, 110, 129, 132, 141, 115, 0, 0,
+};
 
 #define DUEL03_SELECT(win, msg, out, last)                                                       \
     win = func_80061188_main(-1, 0x50, 0x50, 0xA0, 0x69, 0);                                     \

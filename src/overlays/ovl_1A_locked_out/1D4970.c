@@ -59,7 +59,7 @@ typedef struct LockedOutTbl {
     u8 v[8];
 } LockedOutTbl;
 
-extern LockedOutTbl D_8010A298_locked_out;
+extern const LockedOutTbl D_8010A298_locked_out;
 extern u8 D_8010A180_locked_out;
 extern Vec D_8010A1C4_locked_out[];
 extern omObjData *D_8010A60C_locked_out[];
@@ -551,9 +551,7 @@ void func_8010713C_locked_out(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", D_8010A298_locked_out);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", D_8010A2A0_locked_out);
+const LockedOutTbl D_8010A298_locked_out = { { 0, 1, 2, 3, 4, 5, 6, 7 } };
 
 typedef struct LockedSetupMot {
     s32 v[3][8];
@@ -596,13 +594,18 @@ extern s32 D_800A178C_main[][6];
 extern u8 D_8010A179_locked_out[];
 extern Vec D_8010A184_locked_out[];
 extern f32 D_8010A1B4_locked_out[];
-extern LockedSetupMot D_8010A2A0_locked_out;
 void func_80107ABC_locked_out(omObjData *obj);
 void func_800E149C_minigame(omObjData *, s32, s32);
 
 void func_801071D8_locked_out(omObjData *obj) {
     LockedOutTbl idx = D_8010A298_locked_out;
-    LockedSetupMot mot = D_8010A2A0_locked_out;
+    LockedSetupMot mot = {
+        {
+            { 165, 165, 165, 165, 165, 165, 165, 28 },
+            { 166, 166, 166, 166, 166, 166, 166, 29 },
+            { 164, 164, 164, 164, 164, 164, 164, 27 },
+        },
+    };
     LockedSetupWork *data;
     LockedSetupEnt *e;
     u8 player;
@@ -1248,7 +1251,7 @@ typedef struct LockedOutDoorWork {
     /* 0x08 */ char pad8[0xC];
     /* 0x14 */ s32 unk14;
 } LockedOutDoorWork;
-extern LockedOutPos9 D_8010A468_locked_out;
+extern const LockedOutPos9 D_8010A468_locked_out;
 void func_80109444_locked_out(omObjData *);
 s16 func_8000B0D4_main(s32, s32);
 
@@ -1274,7 +1277,19 @@ void func_80109264_locked_out(omObjData *obj) {
     D_8010A678_locked_out++;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1A_locked_out/1D4970", D_8010A468_locked_out);
+const LockedOutPos9 D_8010A468_locked_out = {
+    {
+        { 50.0f, 50.0f, 60.0f },
+        { -50.0f, 50.0f, -60.0f },
+        { 150.0f, 50.0f, -60.0f },
+        { -150.0f, 50.0f, 60.0f },
+        { 250.0f, 50.0f, 60.0f },
+        { -250.0f, 50.0f, -60.0f },
+        { 350.0f, 50.0f, -60.0f },
+        { -350.0f, 50.0f, 60.0f },
+        { 450.0f, 50.0f, 60.0f },
+    },
+};
 
 typedef struct LockedOutBallWork {
     /* 0x00 */ u8 state;

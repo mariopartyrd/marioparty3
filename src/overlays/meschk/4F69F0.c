@@ -258,204 +258,204 @@ void func_801063BC_meschk(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_801069E0_meschk);
+const u32 D_801069E0_meschk[] = { 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_801069E4_meschk);
+const char D_801069E4_meschk[] = "yakusyoku";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_801069F0_meschk);
+const char D_801069F0_meschk[] = "wakarukana";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_801069FC_meschk);
+const char D_801069FC_meschk[] = "teresa";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A04_meschk);
+const char D_80106A04_meschk[] = "storymode";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A10_meschk);
+const char D_80106A10_meschk[] = "story_record";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A20_meschk);
+const char D_80106A20_meschk[] = "starlevel";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A2C_meschk);
+const char D_80106A2C_meschk[] = "stariti";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A34_meschk);
+const char D_80106A34_meschk[] = "soundbox";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A40_meschk);
+const char D_80106A40_meschk[] = "select";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A48_meschk);
+const char D_80106A48_meschk[] = "Sdemo_L";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A50_meschk);
+const char D_80106A50_meschk[] = "Sdemo";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A58_meschk);
+const char D_80106A58_meschk[] = "save";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A60_meschk);
+const char D_80106A60_meschk[] = "Room_gamble";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A6C_meschk);
+const char D_80106A6C_meschk[] = "Room_freeplay";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A7C_meschk);
+const char D_80106A7C_meschk[] = "Room_battle";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A88_meschk);
+const char D_80106A88_meschk[] = "quizparty_c";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106A94_meschk);
+const char D_80106A94_meschk[] = "quizparty_b";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106AA0_meschk);
+const char D_80106AA0_meschk[] = "quizparty_a";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106AAC_meschk);
+const char D_80106AAC_meschk[] = "playername";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106AB8_meschk);
+const char D_80106AB8_meschk[] = "pause";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106AC0_meschk);
+const char D_80106AC0_meschk[] = "party_record";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106AD0_meschk);
+const char D_80106AD0_meschk[] = "otachara";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106ADC_meschk);
+const char D_80106ADC_meschk[] = "option";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106AE4_meschk);
+const char D_80106AE4_meschk[] = "OPdemo";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106AEC_meschk);
+const char D_80106AEC_meschk[] = "narebox";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106AF4_meschk);
+const char D_80106AF4_meschk[] = "name";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106AFC_meschk);
+const char D_80106AFC_meschk[] = "Mstar";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B04_meschk);
+const char D_80106B04_meschk[] = "minigame_title";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B14_meschk);
+const char D_80106B14_meschk[] = "minigame_settei";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B24_meschk);
+const char D_80106B24_meschk[] = "minigame_record";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B34_meschk);
+const char D_80106B34_meschk[] = "minigame_book";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B44_meschk);
+const char D_80106B44_meschk[] = "M_S_starlift";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B54_meschk);
+const char D_80106B54_meschk[] = "M_P_starlift";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B64_meschk);
+const char D_80106B64_meschk[] = "last5";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B6C_meschk);
+const char D_80106B6C_meschk[] = "koopamasu";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B78_meschk);
+const char D_80106B78_meschk[] = "keyman";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B80_meschk);
+const char D_80106B80_meschk[] = "kettou";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B88_meschk);
+const char D_80106B88_meschk[] = "kakusiblock";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106B94_meschk);
+const char D_80106B94_meschk[] = "itemsetumei";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106BA0_meschk);
+const char D_80106BA0_meschk[] = "itemminikoopa";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106BB0_meschk);
+const char D_80106BB0_meschk[] = "itemmasu";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106BBC_meschk);
+const char D_80106BBC_meschk[] = "itemkinopio";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106BC8_meschk);
+const char D_80106BC8_meschk[] = "item";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106BD0_meschk);
+const char D_80106BD0_meschk[] = "inst_practice";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106BE0_meschk);
+const char D_80106BE0_meschk[] = "inst_omake";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106BEC_meschk);
+const char D_80106BEC_meschk[] = "inst_item";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106BF8_meschk);
+const char D_80106BF8_meschk[] = "inst_duel";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C04_meschk);
+const char D_80106C04_meschk[] = "inst_battle";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C10_meschk);
+const char D_80106C10_meschk[] = "inst_4player";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C20_meschk);
+const char D_80106C20_meschk[] = "inst_2vs2";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C2C_meschk);
+const char D_80106C2C_meschk[] = "inst_1vs3";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C38_meschk);
+const char D_80106C38_meschk[] = "hiroba";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C40_meschk);
+const char D_80106C40_meschk[] = "help";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C48_meschk);
+const char D_80106C48_meschk[] = "gamblemasu";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C54_meschk);
+const char D_80106C54_meschk[] = "gamble4";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C5C_meschk);
+const char D_80106C5C_meschk[] = "gamble3";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C64_meschk);
+const char D_80106C64_meschk[] = "gamble2";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C6C_meschk);
+const char D_80106C6C_meschk[] = "gamble1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C74_meschk);
+const char D_80106C74_meschk[] = "fileselect";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C80_meschk);
+const char D_80106C80_meschk[] = "Dhelp";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C88_meschk);
+const char D_80106C88_meschk[] = "D_syousai";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C94_meschk);
+const char D_80106C94_meschk[] = "D_start";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106C9C_meschk);
+const char D_80106C9C_meschk[] = "D_S_starlift";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106CAC_meschk);
+const char D_80106CAC_meschk[] = "D_Rule";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106CB4_meschk);
+const char D_80106CB4_meschk[] = "D_R_starlift";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106CC4_meschk);
+const char D_80106CC4_meschk[] = "D_P_starlift";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106CD4_meschk);
+const char D_80106CD4_meschk[] = "D_map6";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106CDC_meschk);
+const char D_80106CDC_meschk[] = "D_map5";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106CE4_meschk);
+const char D_80106CE4_meschk[] = "D_map1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106CEC_meschk);
+const char D_80106CEC_meschk[] = "D_kekka";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106CF4_meschk);
+const char D_80106CF4_meschk[] = "D_event";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106CFC_meschk);
+const char D_80106CFC_meschk[] = "D_battle";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D08_meschk);
+const char D_80106D08_meschk[] = "charname";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D14_meschk);
+const char D_80106D14_meschk[] = "chancetime";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D20_meschk);
+const char D_80106D20_meschk[] = "battlemasu";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D2C_meschk);
+const char D_80106D2C_meschk[] = "bankmasu";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D38_meschk);
+const char D_80106D38_meschk[] = "B6_hasi";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D40_meschk);
+const char D_80106D40_meschk[] = "B6_guruguru";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D4C_meschk);
+const char D_80106D4C_meschk[] = "B6_bomb";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D54_meschk);
+const char D_80106D54_meschk[] = "B6_ana";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D5C_meschk);
+const char D_80106D5C_meschk[] = "B5_torokko";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D68_meschk);
+const char D_80106D68_meschk[] = "B5_battan";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D74_meschk);
+const char D_80106D74_meschk[] = "B4_tyorobu";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D80_meschk);
+const char D_80106D80_meschk[] = "B4_mori";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D88_meschk);
+const char D_80106D88_meschk[] = "B4_kinokio";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D94_meschk);
+const char D_80106D94_meschk[] = "B3_star";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106D9C_meschk);
+const char D_80106D9C_meschk[] = "B3_saboten";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106DA8_meschk);
+const char D_80106DA8_meschk[] = "B2_submarine";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106DB8_meschk);
+const char D_80106DB8_meschk[] = "B2_ika";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106DC0_meschk);
+const char D_80106DC0_meschk[] = "B2_ankou";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106DCC_meschk);
+const char D_80106DCC_meschk[] = "B1_turuturu";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106DD8_meschk);
+const char D_80106DD8_meschk[] = "B1_lake";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106DE0_meschk);
+const char D_80106DE0_meschk[] = "B_syousai";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106DEC_meschk);
+const char D_80106DEC_meschk[] = "B_start";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106DF4_meschk);
+const char D_80106DF4_meschk[] = "B_S_starlift";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106E04_meschk);
+const char D_80106E04_meschk[] = "B_Rule";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106E0C_meschk);
+const char D_80106E0C_meschk[] = "B_R_starlift";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106E1C_meschk);
+const char D_80106E1C_meschk[] = "B_P_starlift";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106E2C_meschk);
+const char D_80106E2C_meschk[] = "B_kekka";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/meschk/4F69F0", D_80106E34_meschk);
+const char D_80106E34_meschk[] = "B1_snowman";

@@ -939,7 +939,7 @@ void func_80106C64_w02(void) {
     MBHelpWinKill(D_8011EC2C_w02);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EA70_w02);
+const u8 D_8011EA70_w02[] = { 1, 2, 4, 8 };
 
 s32 func_80106CC4_w02(u8 *arg0) {
     s32 var_s2 = 0;
@@ -3837,9 +3837,20 @@ void func_8010ED4C_w02(omObjData *arg0) {
     func_8001F9E4_main(model->omObj1->model[0], (u8)data->unk0C);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EA80_w02);
+const VecTbl8 D_8011EA80_w02 = {
+    {
+        { 1.0f, 1.0f, 1.0f },
+        { 1.0f, 2.0f, 1.0f },
+        { 0.0f, 2.0f, 1.0f },
+        { -1.0f, 1.0f, 1.0f },
+        { -1.0f, -1.0f, 1.0f },
+        { 0.0f, -1.0f, 1.0f },
+        { -1.0f, 2.0f, 1.0f },
+        { 1.0f, -1.0f, 1.0f },
+    },
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EAE0_w02);
+const f64 D_8011EAE0_w02 = 0.3;
 
 void func_8010EE64_w02(void) {
     Vec pos;

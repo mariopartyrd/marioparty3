@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern Vec D_8011C60C_mstory2;
+extern const Vec D_8011C60C_mstory2;
 extern Vec D_8011CA50_mstory2;
 extern s16 D_8011CA74_mstory2[];
 void func_8011AB7C_mstory2(void);
@@ -182,9 +182,10 @@ void func_8011B080_mstory2(void) {
     D_8011C920_mstory2[14].func = func_8011AB7C_mstory2;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4B0E80", D_8011C60C_mstory2);
+const Vec D_8011C60C_mstory2 = { 138.0f, 100.0f, 514.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mstory2/4B0E80", D_8011C618_mstory2);
+const Vec D_8011C618_mstory2 = { 0.0f, 225.0f, 400.0f };
+const Vec D_8011C624_mstory2 = { 0.0f, 0.0f, 0.0f };
 
 const char D_8011C630_mstory2[] = "c204n_0_DEF";
 
@@ -252,7 +253,7 @@ void func_8011B464_mstory2(omObjData *obj) {
     }
 }
 
-extern Vec D_8011C618_mstory2;
+extern const Vec D_8011C618_mstory2;
 extern Vec D_8011CA5C_mstory2;
 extern s16 D_8011CA4C_mstory2;
 void func_8011B818_mstory2(void);

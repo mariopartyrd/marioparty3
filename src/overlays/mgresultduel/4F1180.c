@@ -570,7 +570,7 @@ void func_80108318_mgresultduel(void) {
     D_80109320_mgresultduel = func_80107AF4_mgresultduel;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F1180", D_80108EC0_mgresultduel);
+const char D_80108EC0_mgresultduel[] = "bell";
 
 extern UnkOmData D_80109324_mgresultduel;
 extern s32 D_80109300_mgresultduel[3];
@@ -633,9 +633,9 @@ void func_801084B0_mgresultduel(void) {
 void func_80108818_mgresultduel(void) {
 }
 
-extern f32 D_80108ED4_mgresultduel[5][3];
-extern f32 D_80108F10_mgresultduel[];
-extern f32 D_80108F18_mgresultduel[];
+extern const f32 D_80108ED4_mgresultduel[5][3];
+extern const f32 D_80108F10_mgresultduel[];
+extern const f32 D_80108F18_mgresultduel[];
 extern s16 D_80109306_mgresultduel;
 f32 func_80018ACC_main(f32 *, f32 *, f32);
 void func_8010654C_mgresultduel(void);
@@ -753,8 +753,14 @@ void func_80108E2C_mgresultduel(omObjData *obj) {
     D_80109328_mgresultduel = func_80108818_mgresultduel;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F1180", D_80108ED4_mgresultduel);
+const f32 D_80108ED4_mgresultduel[5][3] = {
+    { 1000.0f, 2000.0f, 1500.0f },
+    { 600.0f, 600.0f, 1800.0f },
+    { 300.0f, 50.0f, 2000.0f },
+    { 0.0f, 300.0f, 2300.0f },
+    { 0.0f, 800.0f, 2400.0f },
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F1180", D_80108F10_mgresultduel);
+const f32 D_80108F10_mgresultduel[] = { 0.0f, 5.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultduel/4F1180", D_80108F18_mgresultduel);
+const f32 D_80108F18_mgresultduel[] = { 15.0f, 40.0f, 80.0f, 0.0f, 0.0f, 0.0f };

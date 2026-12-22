@@ -534,11 +534,10 @@ void func_80106190_log_jam(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E1F0_log_jam);
-
+const Vec D_8010E1F0_log_jam = { 0.7f, 0.7f, 0.7f };
 
 extern Vec D_8010DF30_log_jam[];
-extern Vec D_8010E1F0_log_jam;
+extern const Vec D_8010E1F0_log_jam;
 u8 func_800E6E8C_minigame(void);
 extern LogJamColor D_8010DF4C_log_jam;
 void func_80107080_log_jam(omObjData *, LogJamPlayerWork *);
@@ -606,7 +605,7 @@ void func_801065E8_log_jam(omObjData *obj) {
     work->frame++;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E218_log_jam);
+const char D_8010E218_log_jam[] = "item_hook";
 
 typedef struct LogJamPlayerSetup {
     /* 0x00 */ s16 unk00;
@@ -646,7 +645,7 @@ typedef struct LogJamMgObjData {
 extern s32 D_800A178C_main[][6];
 extern s32 D_8010DFD4_log_jam[];
 extern s32 D_8010DFF4_log_jam[];
-extern char D_8010E218_log_jam[];
+extern const char D_8010E218_log_jam[];
 void func_800E1BA8_minigame(omObjData *, u32, s32, u16, s32, s32);
 void func_800E5A00_minigame(omObjData *, u16, s32, s32, u16);
 void func_8001EF6C_main(s16, s16, char *);
@@ -1494,7 +1493,6 @@ void func_80108E54_log_jam(omObjData *obj) {
     }
 }
 
-
 s16 func_80109044_log_jam(s16 row, s16 col) {
     LogJamEntry78 *entry;
     s32 i;
@@ -1592,8 +1590,8 @@ void func_8010925C_log_jam(s16 index) {
 }
 
 extern LogJamColor D_8010DF48_log_jam;
-extern Vec D_8010E2C0_log_jam;
-extern Vec D_8010E2CC_log_jam;
+extern const Vec D_8010E2C0_log_jam;
+extern const Vec D_8010E2CC_log_jam;
 void func_801094E4_log_jam(LogJamEntry78 *entry);
 
 void func_80109350_log_jam(s16 index) {
@@ -1638,9 +1636,9 @@ void func_80109350_log_jam(s16 index) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E2C0_log_jam);
+const Vec D_8010E2C0_log_jam = { 0.0f, 0.0f, 0.0f };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E2CC_log_jam);
+const Vec D_8010E2CC_log_jam = { 0.5f, 0.5f, 0.5f };
 
 void func_801094E4_log_jam(LogJamEntry78 *entry) {
     Vec pos = D_8010E2C0_log_jam;
@@ -2245,8 +2243,6 @@ void func_8010B04C_log_jam(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_13_log_jam/1A3D80", D_8010E370_log_jam);
-
 typedef struct LogJamCamTest {
     /* 0x00 */ Vec pos;
     /* 0x0C */ Vec rot;
@@ -2254,7 +2250,6 @@ typedef struct LogJamCamTest {
     /* 0x1C */ char unk1C[8];
 } LogJamCamTest;
 
-extern LogJamCamTest D_8010E370_log_jam;
 extern s32 D_8010E094_log_jam;
 extern s32 D_8010E098_log_jam;
 extern s32 D_8010E09C_log_jam;
@@ -2263,7 +2258,7 @@ extern s32 fontcolor;
 void func_8010BE94_log_jam(f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 zoom, s32 time);
 
 void func_8010B17C_log_jam(void) {
-    LogJamCamTest cam = D_8010E370_log_jam;
+    LogJamCamTest cam = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 0.0f, { 0, 0, 0, 0, 0, 0, 0, 0 } };
     f32 speed = 1.0f;
 
     switch (D_8010E094_log_jam) {
@@ -2470,7 +2465,6 @@ void func_8010BCA8_log_jam(s32 index) {
     D_8010E5E8_log_jam[index].zoom = CZoom;
     D_8010E5E8_log_jam[index].unk1C = D_8010E5E8_log_jam[index].unk20 = 0.0f;
 }
-
 
 void func_8010BE94_log_jam(f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 zoom, s32 time) {
     if (time > 0) {

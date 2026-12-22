@@ -1246,7 +1246,7 @@ typedef struct {
     /* 0x00 */ f32 v[8];
 } UnkHmfJitterTbl;
 
-extern UnkHmfJitterTbl D_800A6C04_main;
+extern const UnkHmfJitterTbl D_800A6C04_main;
 
 void func_8001DACC_main(HmfData *hmf, f32 arg1, f32 arg2, s32 arg3, u16 arg4) {
     UnkHmfJitterTbl tbl = D_800A6C04_main;
@@ -1857,4 +1857,4 @@ void func_8001FDE8_main(s16 arg0) {
     HmfModelData[arg0].unk02 = 0xFF;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/hmfman", D_800A6C04_main);
+const UnkHmfJitterTbl D_800A6C04_main = { { 0.0f, -0.1f, 0.5f, 0.8f, -0.2f, 0.1f, 0.3f, -0.3f } };

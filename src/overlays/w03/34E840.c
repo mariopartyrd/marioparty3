@@ -1557,7 +1557,7 @@ s32 func_80108918_w03(s16 *list) {
     return found;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w03/34E840", D_8011E910_w03);
+const u8 D_8011E910_w03[] = { 1, 2, 4, 8, 0, 0, 0, 0 };
 
 extern s16 D_8011C368_w03[];
 extern s16 D_8011C378_w03[];
@@ -4370,9 +4370,20 @@ void func_8011077C_w03(s32 arg0, s32 arg1, s32 duration, f32 *target, s32 mode) 
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w03/34E840", D_8011E998_w03);
+const VecTbl8 D_8011E998_w03 = {
+    {
+        { 1.0f, 1.0f, 1.0f },
+        { 1.0f, 2.0f, 1.0f },
+        { 0.0f, 2.0f, 1.0f },
+        { -1.0f, 1.0f, 1.0f },
+        { -1.0f, -1.0f, 1.0f },
+        { 0.0f, -1.0f, 1.0f },
+        { -1.0f, 2.0f, 1.0f },
+        { 1.0f, -1.0f, 1.0f },
+    },
+};
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w03/34E840", D_8011E9F8_w03);
+const f64 D_8011E9F8_w03 = 0.3;
 
 void func_80110A14_w03(void) {
     GW_PLAYER *player;

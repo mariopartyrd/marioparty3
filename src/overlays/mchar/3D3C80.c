@@ -63,325 +63,325 @@ void func_80105B38_mchar(omObjData *obj) {
     obj->func = func_80105C4C_mchar;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107160_mchar);
+const char D_80107160_mchar[] = "C000_100";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010716C_mchar);
+const char D_8010716C_mchar[] = "C000_524";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107178_mchar);
+const char D_80107178_mchar[] = "C000_523";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107184_mchar);
+const char D_80107184_mchar[] = "C000_522";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107190_mchar);
+const char D_80107190_mchar[] = "C000_521";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010719C_mchar);
+const char D_8010719C_mchar[] = "C000_520";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801071A8_mchar);
+const char D_801071A8_mchar[] = "C000_519";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801071B4_mchar);
+const char D_801071B4_mchar[] = "C000_518";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801071C0_mchar);
+const char D_801071C0_mchar[] = "C000_517";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801071CC_mchar);
+const char D_801071CC_mchar[] = "C000_516";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801071D8_mchar);
+const char D_801071D8_mchar[] = "C000_515";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801071E4_mchar);
+const char D_801071E4_mchar[] = "C000_514";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801071F0_mchar);
+const char D_801071F0_mchar[] = "C000_513";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801071FC_mchar);
+const char D_801071FC_mchar[] = "C000_512";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107208_mchar);
+const char D_80107208_mchar[] = "C000_511";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107214_mchar);
+const char D_80107214_mchar[] = "C000_510";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107220_mchar);
+const char D_80107220_mchar[] = "C000_509";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010722C_mchar);
+const char D_8010722C_mchar[] = "C000_508";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107238_mchar);
+const char D_80107238_mchar[] = "C000_507";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107244_mchar);
+const char D_80107244_mchar[] = "C000_506";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107250_mchar);
+const char D_80107250_mchar[] = "C000_505";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010725C_mchar);
+const char D_8010725C_mchar[] = "C000_504";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107268_mchar);
+const char D_80107268_mchar[] = "C000_502";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107274_mchar);
+const char D_80107274_mchar[] = "C000_501";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107280_mchar);
+const char D_80107280_mchar[] = "C000_500";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010728C_mchar);
+const char D_8010728C_mchar[] = "C000_499";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107298_mchar);
+const char D_80107298_mchar[] = "C000_498";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801072A4_mchar);
+const char D_801072A4_mchar[] = "C000_497";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801072B0_mchar);
+const char D_801072B0_mchar[] = "C000_496";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801072BC_mchar);
+const char D_801072BC_mchar[] = "C000_495";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801072C8_mchar);
+const char D_801072C8_mchar[] = "C000_494";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801072D4_mchar);
+const char D_801072D4_mchar[] = "C000_493";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801072E0_mchar);
+const char D_801072E0_mchar[] = "C000_492";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801072EC_mchar);
+const char D_801072EC_mchar[] = "C000_491";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801072F8_mchar);
+const char D_801072F8_mchar[] = "C000_490";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107304_mchar);
+const char D_80107304_mchar[] = "C000_489";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107310_mchar);
+const char D_80107310_mchar[] = "C000_488";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010731C_mchar);
+const char D_8010731C_mchar[] = "C000_487";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107328_mchar);
+const char D_80107328_mchar[] = "C000_486";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107334_mchar);
+const char D_80107334_mchar[] = "C000_485";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107340_mchar);
+const char D_80107340_mchar[] = "C000_484";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010734C_mchar);
+const char D_8010734C_mchar[] = "C000_483";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107358_mchar);
+const char D_80107358_mchar[] = "C000_482";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107364_mchar);
+const char D_80107364_mchar[] = "C000_481";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107370_mchar);
+const char D_80107370_mchar[] = "C000_480";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010737C_mchar);
+const char D_8010737C_mchar[] = "C000_479";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107388_mchar);
+const char D_80107388_mchar[] = "C000_478";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107394_mchar);
+const char D_80107394_mchar[] = "C000_477";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801073A0_mchar);
+const char D_801073A0_mchar[] = "C000_476";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801073AC_mchar);
+const char D_801073AC_mchar[] = "C000_474";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801073B8_mchar);
+const char D_801073B8_mchar[] = "C000_473";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801073C4_mchar);
+const char D_801073C4_mchar[] = "C000_472";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801073D0_mchar);
+const char D_801073D0_mchar[] = "C000_471";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801073DC_mchar);
+const char D_801073DC_mchar[] = "C000_470";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801073E8_mchar);
+const char D_801073E8_mchar[] = "C000_469";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801073F4_mchar);
+const char D_801073F4_mchar[] = "C000_468";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107400_mchar);
+const char D_80107400_mchar[] = "C000_467";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010740C_mchar);
+const char D_8010740C_mchar[] = "C000_466";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107418_mchar);
+const char D_80107418_mchar[] = "C000_465";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107424_mchar);
+const char D_80107424_mchar[] = "C000_464";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107430_mchar);
+const char D_80107430_mchar[] = "C000_463";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010743C_mchar);
+const char D_8010743C_mchar[] = "C000_462";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107448_mchar);
+const char D_80107448_mchar[] = "C000_461";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107454_mchar);
+const char D_80107454_mchar[] = "C000_460";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107460_mchar);
+const char D_80107460_mchar[] = "C000_459";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010746C_mchar);
+const char D_8010746C_mchar[] = "C000_458";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107478_mchar);
+const char D_80107478_mchar[] = "C000_456";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107484_mchar);
+const char D_80107484_mchar[] = "C000_455";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107490_mchar);
+const char D_80107490_mchar[] = "C000_453";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010749C_mchar);
+const char D_8010749C_mchar[] = "C000_451";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801074A8_mchar);
+const char D_801074A8_mchar[] = "C000_450";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801074B4_mchar);
+const char D_801074B4_mchar[] = "C000_449";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801074C0_mchar);
+const char D_801074C0_mchar[] = "C000_448";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801074CC_mchar);
+const char D_801074CC_mchar[] = "C000_447";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801074D8_mchar);
+const char D_801074D8_mchar[] = "C000_446";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801074E4_mchar);
+const char D_801074E4_mchar[] = "C000_445";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801074F0_mchar);
+const char D_801074F0_mchar[] = "C000_442";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801074FC_mchar);
+const char D_801074FC_mchar[] = "C000_441";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107508_mchar);
+const char D_80107508_mchar[] = "C000_440";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107514_mchar);
+const char D_80107514_mchar[] = "C000_439";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107520_mchar);
+const char D_80107520_mchar[] = "C000_438";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010752C_mchar);
+const char D_8010752C_mchar[] = "C000_437";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107538_mchar);
+const char D_80107538_mchar[] = "C000_432";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107544_mchar);
+const char D_80107544_mchar[] = "C000_431";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107550_mchar);
+const char D_80107550_mchar[] = "C000_430";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010755C_mchar);
+const char D_8010755C_mchar[] = "C000_429";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107568_mchar);
+const char D_80107568_mchar[] = "C000_428";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107574_mchar);
+const char D_80107574_mchar[] = "C000_427";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107580_mchar);
+const char D_80107580_mchar[] = "C000_426";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010758C_mchar);
+const char D_8010758C_mchar[] = "C000_424";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107598_mchar);
+const char D_80107598_mchar[] = "C000_423";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801075A4_mchar);
+const char D_801075A4_mchar[] = "C000_422";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801075B0_mchar);
+const char D_801075B0_mchar[] = "C000_421";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801075BC_mchar);
+const char D_801075BC_mchar[] = "C000_420";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801075C8_mchar);
+const char D_801075C8_mchar[] = "C000_419";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801075D4_mchar);
+const char D_801075D4_mchar[] = "C000_418";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801075E0_mchar);
+const char D_801075E0_mchar[] = "C000_417";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801075EC_mchar);
+const char D_801075EC_mchar[] = "C000_416";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801075F8_mchar);
+const char D_801075F8_mchar[] = "C000_415";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107604_mchar);
+const char D_80107604_mchar[] = "C000_414";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107610_mchar);
+const char D_80107610_mchar[] = "C000_413";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010761C_mchar);
+const char D_8010761C_mchar[] = "C000_411";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107628_mchar);
+const char D_80107628_mchar[] = "C000_410";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107634_mchar);
+const char D_80107634_mchar[] = "C000_409";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107640_mchar);
+const char D_80107640_mchar[] = "C000_408";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010764C_mchar);
+const char D_8010764C_mchar[] = "C000_407";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107658_mchar);
+const char D_80107658_mchar[] = "C000_406";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107664_mchar);
+const char D_80107664_mchar[] = "C000_405";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107670_mchar);
+const char D_80107670_mchar[] = "C000_404";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010767C_mchar);
+const char D_8010767C_mchar[] = "C000_403";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107688_mchar);
+const char D_80107688_mchar[] = "C000_402";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107694_mchar);
+const char D_80107694_mchar[] = "C000_401";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801076A0_mchar);
+const char D_801076A0_mchar[] = "C000_400";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801076AC_mchar);
+const char D_801076AC_mchar[] = "C000_323";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801076B8_mchar);
+const char D_801076B8_mchar[] = "C000_322";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801076C4_mchar);
+const char D_801076C4_mchar[] = "C000_308";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801076D0_mchar);
+const char D_801076D0_mchar[] = "C000_288";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801076DC_mchar);
+const char D_801076DC_mchar[] = "C000_277";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801076E8_mchar);
+const char D_801076E8_mchar[] = "C000_243";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801076F4_mchar);
+const char D_801076F4_mchar[] = "C000_228";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107700_mchar);
+const char D_80107700_mchar[] = "C000_227";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010770C_mchar);
+const char D_8010770C_mchar[] = "C000_178";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107718_mchar);
+const char D_80107718_mchar[] = "C000_172";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107724_mchar);
+const char D_80107724_mchar[] = "C000_123";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107730_mchar);
+const char D_80107730_mchar[] = "C000_122";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010773C_mchar);
+const char D_8010773C_mchar[] = "C000_121";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107748_mchar);
+const char D_80107748_mchar[] = "C000_118";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107754_mchar);
+const char D_80107754_mchar[] = "C000_117";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107760_mchar);
+const char D_80107760_mchar[] = "C000_116";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010776C_mchar);
+const char D_8010776C_mchar[] = "C000_115";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107778_mchar);
+const char D_80107778_mchar[] = "C000_114";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107784_mchar);
+const char D_80107784_mchar[] = "C000_113";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107790_mchar);
+const char D_80107790_mchar[] = "C000_101";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010779C_mchar);
+const char D_8010779C_mchar[] = "C000_078";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801077A8_mchar);
+const char D_801077A8_mchar[] = "C000_072";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801077B4_mchar);
+const char D_801077B4_mchar[] = "C000_068";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801077C0_mchar);
+const char D_801077C0_mchar[] = "C000_050";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801077CC_mchar);
+const char D_801077CC_mchar[] = "C000_049";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801077D8_mchar);
+const char D_801077D8_mchar[] = "C000_048";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801077E4_mchar);
+const char D_801077E4_mchar[] = "C000_047";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801077F0_mchar);
+const char D_801077F0_mchar[] = "C000_039";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801077FC_mchar);
+const char D_801077FC_mchar[] = "C000_036";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107808_mchar);
+const char D_80107808_mchar[] = "C000_030";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107814_mchar);
+const char D_80107814_mchar[] = "C000_029";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107820_mchar);
+const char D_80107820_mchar[] = "C000_028";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010782C_mchar);
+const char D_8010782C_mchar[] = "C000_024";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107838_mchar);
+const char D_80107838_mchar[] = "C000_023";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107844_mchar);
+const char D_80107844_mchar[] = "C000_022";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107850_mchar);
+const char D_80107850_mchar[] = "C000_020";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010785C_mchar);
+const char D_8010785C_mchar[] = "C000_013";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107868_mchar);
+const char D_80107868_mchar[] = "C000_012";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107874_mchar);
+const char D_80107874_mchar[] = "C000_011";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107880_mchar);
+const char D_80107880_mchar[] = "C000_010";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_8010788C_mchar);
+const char D_8010788C_mchar[] = "C000_009";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_80107898_mchar);
+const char D_80107898_mchar[] = "C000_006";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801078A4_mchar);
+const char D_801078A4_mchar[] = "C000_005";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801078B0_mchar);
+const char D_801078B0_mchar[] = "C000_004";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801078BC_mchar);
+const char D_801078BC_mchar[] = "C000_003";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801078C8_mchar);
+const char D_801078C8_mchar[] = "C000_001";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar/3D3C80", D_801078D4_mchar);
+const char D_801078D4_mchar[] = "C000_000";
 
 extern u8 D_80106E82_mchar;
 extern s16 D_80106E84_mchar[];

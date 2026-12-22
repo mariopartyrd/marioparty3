@@ -527,9 +527,9 @@ extern UnkGMesFx D_800B1BC0_main[];
 extern u16 D_800D1100_main;
 extern u8 D_800D6A58_main;
 
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A7450_main);
+const char D_800A7450_main[] = "START";
 
-extern char D_800A7450_main[];
+extern const char D_800A7450_main[];
 void func_800452BC_main(s32 arg0);
 
 s32 func_80037574_main(GAMEMES *gMes, Gfx **arg1) {
@@ -764,7 +764,7 @@ s32 func_80037C44_main(GAMEMES *gMes, Gfx **arg1) {
     return ret;
 }
 
-extern char D_800A7450_main[];
+extern const char D_800A7450_main[];
 void func_800452BC_main(s32 arg0);
 
 s32 func_80038208_main(GAMEMES *gMes) {
@@ -2799,31 +2799,29 @@ void func_8003DCA4_main(GAMEMES *gMes, s32 dataNum) {
     func_800554C4_main(group, 1, 0);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A76F8_main);
+const char D_800A76F8_main[] = "  ALL\t";
 
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A7700_main);
+const char D_800A7700_main[] = " DAISY ";
 
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A7708_main);
+const char D_800A7708_main[] = " WALUIGI ";
 
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A7714_main);
+const char D_800A7714_main[] = "\t DK\t  ";
 
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A771C_main);
+const char D_800A771C_main[] = " WARIO ";
 
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A7724_main);
+const char D_800A7724_main[] = " YOSHI ";
 
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A772C_main);
+const char D_800A772C_main[] = " PEACH ";
 
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A7734_main);
+const char D_800A7734_main[] = " LUIGI ";
 
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A773C_main);
-
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A7744_main);
+const char D_800A773C_main[] = " MARIO ";
 
 extern char *D_800A1410_main[];
 typedef struct {
     char str[6];
 } GMesStr6;
-extern GMesStr6 D_800A7744_main;
+const GMesStr6 D_800A7744_main = { { 87, 79, 78, 196, 32, 0 } };
 
 s32 func_8003DE60_main(GAMEMES *gMes, Gfx **arg1) {
     GMesStr6 buf = D_800A7744_main;
@@ -4109,9 +4107,9 @@ s32 func_80042AC8_main(GAMEMES *gMes, Gfx **arg1) {
     return ret;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/gamemes", D_800A78C8_main);
+const char D_800A78C8_main[] = "GOT";
 
-extern char D_800A78C8_main[];
+extern const char D_800A78C8_main[];
 
 s32 func_800440D4_main(GAMEMES *gMes, Gfx **arg1) {
     s32 i;
@@ -4225,7 +4223,7 @@ s32 func_800440D4_main(GAMEMES *gMes, Gfx **arg1) {
     return ret;
 }
 
-extern char D_800A78C8_main[];
+extern const char D_800A78C8_main[];
 
 s32 func_800448C0_main(GAMEMES *gMes, Gfx **arg1) {
     s32 i;

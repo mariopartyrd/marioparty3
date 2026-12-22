@@ -342,18 +342,18 @@ typedef struct MpiqSetupData {
 } MpiqSetupData;
 extern s32 D_800A178C_main[][6];
 extern f32 D_8010C6A8_mpiq[];
-extern MpiqMotTbl D_8010C718_mpiq;
-extern MpiqMotTbl D_8010C738_mpiq;
-extern MpiqMotTbl D_8010C758_mpiq;
-extern MpiqMotTbl D_8010C778_mpiq;
-extern MpiqMotTbl D_8010C798_mpiq;
-extern MpiqMotTbl D_8010C7B8_mpiq;
-extern MpiqMotTbl D_8010C7D8_mpiq;
-extern MpiqMotTbl D_8010C7F8_mpiq;
-extern MpiqMotTbl D_8010C818_mpiq;
-extern MpiqMotTbl D_8010C838_mpiq;
-extern MpiqMotTbl D_8010C858_mpiq;
-extern MpiqMotTbl D_8010C878_mpiq;
+const MpiqMotTbl D_8010C718_mpiq = { { 155, 155, 155, 155, 155, 155, 155, 155 } };
+const MpiqMotTbl D_8010C738_mpiq = { { 43, 43, 43, 43, 43, 43, 43, 43 } };
+const MpiqMotTbl D_8010C758_mpiq = { { 31, 31, 31, 31, 31, 31, 31, 31 } };
+const MpiqMotTbl D_8010C778_mpiq = { { 55, 55, 55, 55, 55, 55, 55, 55 } };
+const MpiqMotTbl D_8010C798_mpiq = { { 47, 47, 47, 47, 47, 47, 47, 47 } };
+const MpiqMotTbl D_8010C7B8_mpiq = { { 44, 44, 44, 44, 44, 44, 44, 44 } };
+const MpiqMotTbl D_8010C7D8_mpiq = { { 45, 45, 45, 45, 45, 45, 45, 45 } };
+const MpiqMotTbl D_8010C7F8_mpiq = { { 46, 46, 46, 46, 46, 46, 46, 46 } };
+const MpiqMotTbl D_8010C818_mpiq = { { 51, 51, 51, 51, 51, 51, 51, 51 } };
+const MpiqMotTbl D_8010C838_mpiq = { { 58, 58, 58, 58, 58, 58, 58, 58 } };
+const MpiqMotTbl D_8010C858_mpiq = { { 21, 21, 21, 21, 21, 21, 21, 21 } };
+extern const MpiqMotTbl D_8010C878_mpiq;
 extern s32 D_8010C9C8_mpiq[];
 void func_8010651C_mpiq(omObjData *);
 s16 func_80106658_mpiq(void);
@@ -457,29 +457,7 @@ s16 func_80106658_mpiq(void) {
     return D_8010C9C2_mpiq;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C718_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C738_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C758_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C778_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C798_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C7B8_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C7D8_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C7F8_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C818_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C838_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C858_mpiq);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C878_mpiq);
+const MpiqMotTbl D_8010C878_mpiq = { { 35, 35, 35, 35, 35, 35, 35, 35 } };
 
 extern s16 D_8010CA38_mpiq[];
 extern s16 D_8010CA4C_mpiq;
@@ -1168,11 +1146,11 @@ void func_80108A3C_mpiq(f32 zoom, f32 rotX, f32 rotY, f32 rotZ, f32 x, f32 y, f3
     Hu3DCamSetPerspective((s16)D_8010C9B4_mpiq, 30.0f, 80.0f, 8000.0f);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C8A8_mpiq);
+const MpiqHeights D_8010C8A8_mpiq __attribute__((section(".rodata"))) = { { 47.0f, 94.0f, 141.0f } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C8B4_mpiq);
+const MpiqBounceTable D_8010C8B4_mpiq __attribute__((section(".rodata"))) = { { 0.0f, 10.0f, 25.0f, 40.0f, 52.0f, 50.0f, 50.0f, 48.0f, 38.0f, 29.0f, 25.0f, 160.0f } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C8E4_mpiq);
+const MpiqHeightTable D_8010C8E4_mpiq = { { 100.0f, 110.0f, 100.0f, 110.0f, 100.0f, 120.0f, 110.0f, 100.0f } };
 
 void func_80108B74_mpiq(void) {
     s32 files[3] = { 3, 4, 5 };
@@ -2031,7 +2009,7 @@ extern s16 D_8010CA38_mpiq[];
 extern u16 D_8010C9DC_mpiq[];
 extern s16 D_800EB934_minigame;
 void func_80106664_mpiq(s32);
-extern char D_8010C964_mpiq[];
+extern const char D_8010C964_mpiq[];
 extern s16 D_8010CAFC_mpiq;
 s16 func_8010BB74_mpiq(void);
 s16 func_8010BD1C_mpiq(void);
@@ -2302,7 +2280,7 @@ s16 func_8010BB74_mpiq(void) {
     return win;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C964_mpiq);
+const char D_8010C964_mpiq[] = "%d";
 
 s16 func_8010BD1C_mpiq(void) {
     s16 size[4];

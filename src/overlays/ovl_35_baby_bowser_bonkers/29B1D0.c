@@ -212,9 +212,9 @@ void func_80105BB0_baby_bowser_bonkers(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", D_8010B950_baby_bowser_bonkers);
+const s16 D_8010B950_baby_bowser_bonkers[] = { -32142, -32141, -32160, -32143, -32141, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", D_8010B95C_baby_bowser_bonkers);
+const s16 D_8010B95C_baby_bowser_bonkers[] = { -32155, -32152, -32147, -32152, -32142, -32153, 0, 0, 0, 0 };
 
 typedef struct BonkersPlayer50 {
     /* 0x00 */ s16 index;

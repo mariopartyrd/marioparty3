@@ -851,23 +851,23 @@ void func_80108414_game_guys_roulette(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A770_game_guys_roulette);
+const u32 D_8010A770_game_guys_roulette[] = { 0x82638260, 0x82688272, 0x82780000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A77C_game_guys_roulette);
+const u32 D_8010A77C_game_guys_roulette[] = { 0x82768260, 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A78C_game_guys_roulette);
+const u32 D_8010A78C_game_guys_roulette[] = { 0x8263826A, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A794_game_guys_roulette);
+const u32 D_8010A794_game_guys_roulette[] = { 0x82768260, 0x82718268, 0x826E0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A7A0_game_guys_roulette);
+const u32 D_8010A7A0_game_guys_roulette[] = { 0x8278826E, 0x82728267, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A7AC_game_guys_roulette);
+const u32 D_8010A7AC_game_guys_roulette[] = { 0x826F8264, 0x82608262, 0x82670000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A7B8_game_guys_roulette);
+const u32 D_8010A7B8_game_guys_roulette[] = { 0x826B8274, 0x82688266, 0x82680000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A7C4_game_guys_roulette);
+const u32 D_8010A7C4_game_guys_roulette[] = { 0x826C8260, 0x82718268, 0x826E0000 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", D_8010A7D0_game_guys_roulette);
+const char D_8010A7D0_game_guys_roulette[] = { 37, 115, 129, 64, 130, 107, 130, 110, 130, 114, 130, 115, 129, 73, 0, 0 };
 
 typedef struct RouletteResultState {
     u16 timer;
@@ -876,7 +876,7 @@ typedef struct RouletteResultState {
 } RouletteResultState;
 extern s16 D_8010A67C_game_guys_roulette;
 extern char D_8010A810_game_guys_roulette[];
-extern char D_8010A7D0_game_guys_roulette[];
+extern const char D_8010A7D0_game_guys_roulette[];
 extern char *D_8010A680_game_guys_roulette[];
 void func_800370D0_main(s16, s32);
 

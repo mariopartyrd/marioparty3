@@ -3898,4 +3898,4 @@ void func_80110D28_pump_pump_away(void) {
     func_80105C54_pump_pump_away();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", D_801116D8_pump_pump_away);
+const s16 D_801116D8_pump_pump_away[] = { -32160, -32159, -32158, 0 };

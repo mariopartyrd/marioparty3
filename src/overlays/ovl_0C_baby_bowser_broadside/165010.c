@@ -115,9 +115,9 @@ typedef struct BroadsideExitWork {
 
 void func_8010A158_baby_bowser_broadside();
 
-extern s16 D_8010FEC0_baby_bowser_broadside[];
-extern s16 D_8010FECC_baby_bowser_broadside[];
-extern s16 D_8010FEDC_baby_bowser_broadside[];
+extern const s16 D_8010FEC0_baby_bowser_broadside[];
+extern const s16 D_8010FECC_baby_bowser_broadside[];
+extern const s16 D_8010FEDC_baby_bowser_broadside[];
 extern s16 D_800EC1B8_minigame;
 extern s16 D_800EC280_minigame;
 extern s16 D_800EBE28_minigame;
@@ -270,11 +270,11 @@ void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", D_8010FEC0_baby_bowser_broadside);
+const s16 D_8010FEC0_baby_bowser_broadside[] = { -32142, -32141, -32160, -32143, -32141, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", D_8010FECC_baby_bowser_broadside);
+const s16 D_8010FECC_baby_bowser_broadside[] = { -32155, -32152, -32147, -32152, -32142, -32153, 0, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", D_8010FEDC_baby_bowser_broadside);
+const s16 D_8010FEDC_baby_bowser_broadside[] = { -32157, -32143, -32160, -32138, 0, 0 };
 
 void func_801059BC_baby_bowser_broadside(void) {
     u8 camIndex;

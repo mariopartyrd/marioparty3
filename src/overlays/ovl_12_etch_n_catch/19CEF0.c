@@ -376,10 +376,10 @@ extern EtchCursorSlot D_800EB784_minigame[];
 extern s8 D_8010C6D9_etch_n_catch;
 extern s8 D_8010C6DA_etch_n_catch;
 extern s8 D_8010C6DB_etch_n_catch;
-extern EtchStartTbl D_8010C740_etch_n_catch;
-extern EtchStartTbl D_8010C758_etch_n_catch;
-extern EtchStartTbl D_8010C770_etch_n_catch;
-extern EtchStartTbl D_8010C788_etch_n_catch;
+extern const EtchStartTbl D_8010C740_etch_n_catch;
+extern const EtchStartTbl D_8010C758_etch_n_catch;
+extern const EtchStartTbl D_8010C770_etch_n_catch;
+extern const EtchStartTbl D_8010C788_etch_n_catch;
 extern u8 D_8010C830_etch_n_catch;
 extern s16 D_80111390_etch_n_catch[][3];
 void func_80106A64_etch_n_catch(omObjData *obj);
@@ -1303,13 +1303,13 @@ void func_8010914C_etch_n_catch(s16 x, s16 y, u8 val) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C740_etch_n_catch);
+const EtchStartTbl D_8010C740_etch_n_catch = { { { -350.0f, 1000.0f, -200.0f }, { -150.0f, 1000.0f, 250.0f } } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C758_etch_n_catch);
+const EtchStartTbl D_8010C758_etch_n_catch = { { { -150.0f, 1000.0f, 250.0f }, { -350.0f, 1000.0f, -200.0f } } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C770_etch_n_catch);
+const EtchStartTbl D_8010C770_etch_n_catch = { { { 150.0f, 1000.0f, -200.0f }, { 350.0f, 1000.0f, 250.0f } } };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C788_etch_n_catch);
+const EtchStartTbl D_8010C788_etch_n_catch = { { { 350.0f, 1000.0f, 250.0f }, { 150.0f, 1000.0f, -200.0f } } };
 
 void func_80109370_etch_n_catch(struct EtchNode *node, u8 color) {
     u8 *near[8];

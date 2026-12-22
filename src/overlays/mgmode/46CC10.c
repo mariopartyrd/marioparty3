@@ -18,7 +18,7 @@ s32 func_80116794_mgmode(MgTeamSpr *);
 void func_8010A62C_mgmode(s16, s16);
 void func_8010A824_mgmode(s32, s16);
 
-extern u8 D_8011A46C_mgmode[];
+extern const u8 D_8011A46C_mgmode[];
 extern char D_8011A708_mgmode[];
 extern u8 D_8011A808_mgmode[];
 extern s16 D_8011B8B4_mgmode;
@@ -47,7 +47,7 @@ extern s16 D_8011B94E_mgmode;
 extern s16 D_8011B8C6_mgmode;
 extern u8 D_80118EB0_mgmode;
 
-extern char D_8011A430_mgmode[];
+extern const char D_8011A430_mgmode[];
 u16 GWMgRecordGet(s16);
 void func_8000BE5C_main(u16, f32, f32);
 
@@ -204,11 +204,11 @@ void func_801059A0_mgmode(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A400_mgmode);
+const u8 D_8011A400_mgmode[] = "00";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A404_mgmode);
+const u8 D_8011A404_mgmode[] = "door_b";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A40C_mgmode);
+const u8 D_8011A40C_mgmode[] = "door_g";
 
 typedef struct MgModeHmfPart {
     /* 0x00 */ char unk00[0x24];
@@ -219,9 +219,9 @@ typedef struct MgModeHmfPart {
 extern u8 D_80118EB8_mgmode[];
 extern void *D_8011B954_mgmode;
 extern u8 D_801195E0_mgmode[];
-extern u8 D_8011A400_mgmode[];
-extern u8 D_8011A404_mgmode[];
-extern u8 D_8011A40C_mgmode[];
+extern const u8 D_8011A400_mgmode[];
+extern const u8 D_8011A404_mgmode[];
+extern const u8 D_8011A40C_mgmode[];
 extern u8 D_8011A848_mgmode[];
 extern u8 D_8011A888_mgmode[];
 extern u8 D_80119158_mgmode[];
@@ -648,23 +648,23 @@ void func_80107610_mgmode(void) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A430_mgmode);
+const char D_8011A430_mgmode[] = "%d";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A434_mgmode);
+const char D_8011A434_mgmode[] = "book_7";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A43C_mgmode);
+const char D_8011A43C_mgmode[] = "book_6";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A444_mgmode);
+const char D_8011A444_mgmode[] = "book_5";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A44C_mgmode);
+const char D_8011A44C_mgmode[] = "book_4";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A454_mgmode);
+const char D_8011A454_mgmode[] = "book_3";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A45C_mgmode);
+const char D_8011A45C_mgmode[] = "book_2";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A464_mgmode);
+const char D_8011A464_mgmode[] = "book_1";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgmode/46CC10", D_8011A46C_mgmode);
+const u8 D_8011A46C_mgmode[] = "moniter_R";
 
 extern u8 D_800D1FF0_main;
 extern s32 D_801191E4_mgmode[];

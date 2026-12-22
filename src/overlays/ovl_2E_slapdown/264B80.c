@@ -96,7 +96,7 @@ void func_8010820C_slapdown(omObjData *);
 extern void *D_8010AA58_slapdown[5];
 extern s16 D_8010AA12_slapdown;
 
-extern char D_8010A984_slapdown[];
+extern const char D_8010A984_slapdown[];
 
 extern s16 D_8010AAF0_slapdown;
 extern u16 D_8010AAF2_slapdown;
@@ -918,7 +918,7 @@ void func_801080D0_slapdown(void) {
     func_80033354_main(D_8010AA52_slapdown);
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", D_8010A984_slapdown);
+const char D_8010A984_slapdown[] = "s246_01_DEF";
 
 typedef struct SlapdownJudge {
     /* 0x00 */ s16 unk00;
@@ -1771,4 +1771,4 @@ void func_8010A550_slapdown(void) {
     func_80105A74_slapdown();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2E_slapdown/264B80", D_8010AA08_slapdown);
+const s16 D_8010AA08_slapdown[] = { -32160, -32159, -32158, 0 };

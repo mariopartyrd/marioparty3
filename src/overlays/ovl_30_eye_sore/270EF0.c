@@ -127,7 +127,7 @@ void func_8010A984_eye_sore(void);
 extern s16 D_800EBE28_minigame;
 extern s16 D_800EC1B8_minigame;
 extern s16 D_800EC280_minigame;
-extern s16 D_8010AF0C_eye_sore;
+extern const s16 D_8010AF0C_eye_sore[];
 
 typedef struct MotionCtl {
     omObjData *obj;
@@ -439,21 +439,21 @@ void func_80106328_eye_sore(omObjData *obj, s8 type) {
     obj->work[2] = (obj->work[2] + 1) % 11;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010ADC8_eye_sore);
+const char D_8010ADC8_eye_sore[] = "c301l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010ADD4_eye_sore);
+const char D_8010ADD4_eye_sore[] = "c300l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010ADE0_eye_sore);
+const char D_8010ADE0_eye_sore[] = "c005l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010ADEC_eye_sore);
+const char D_8010ADEC_eye_sore[] = "c004l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010ADF8_eye_sore);
+const char D_8010ADF8_eye_sore[] = "c003l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010AE04_eye_sore);
+const char D_8010AE04_eye_sore[] = "c002l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010AE10_eye_sore);
+const char D_8010AE10_eye_sore[] = "c001l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010AE1C_eye_sore);
+const char D_8010AE1C_eye_sore[] = "c000l_0_DEF";
 
 void func_801063E8_eye_sore(omObjData *obj, s8 motion) {
     u32 index = obj->work[0];
@@ -1830,11 +1830,11 @@ void func_8010AAF8_eye_sore(void) {
     D_800EC1B8_minigame = 0;
     D_800EC280_minigame = 0;
     D_800EBE28_minigame = 0;
-    func_80045010_main(&D_8010AF0C_eye_sore, 0);
-    func_80045010_main(&D_8010AF0C_eye_sore, 1);
+    func_80045010_main(D_8010AF0C_eye_sore, 0);
+    func_80045010_main(D_8010AF0C_eye_sore, 1);
     omAddObj(1000, 0, 0, -1, func_8010A8EC_eye_sore);
     omAddObj(1000, 0, 0, -1, func_8010A62C_eye_sore);
     func_80105A74_eye_sore();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", D_8010AF0C_eye_sore);
+const s16 D_8010AF0C_eye_sore[] = { -32160, -32159, -32158, 0, 0, 0, 0, 0, 0, 0 };

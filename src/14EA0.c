@@ -1178,50 +1178,50 @@ s32 func_80018F18_main(f32 (*src)[4], f32 (*dst)[4]) {
     return 1;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6A98_main);
+const char D_800A6A98_main[] = "c161n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6AA4_main);
+const char D_800A6AA4_main[] = "c301l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6AB0_main);
+const char D_800A6AB0_main[] = "c300l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6ABC_main);
+const char D_800A6ABC_main[] = "c005l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6AC8_main);
+const char D_800A6AC8_main[] = "c004l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6AD4_main);
+const char D_800A6AD4_main[] = "c003l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6AE0_main);
+const char D_800A6AE0_main[] = "c002l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6AEC_main);
+const char D_800A6AEC_main[] = "c001l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6AF8_main);
+const char D_800A6AF8_main[] = "c000l_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B04_main);
+const char D_800A6B04_main[] = "c204n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B10_main);
+const char D_800A6B10_main[] = "c166n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B1C_main);
+const char D_800A6B1C_main[] = "c164m_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B28_main);
+const char D_800A6B28_main[] = "c162n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B34_main);
+const char D_800A6B34_main[] = "c161s_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B40_main);
+const char D_800A6B40_main[] = "c160n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B4C_main);
+const char D_800A6B4C_main[] = "c103m_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B58_main);
+const char D_800A6B58_main[] = "c301n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B64_main);
+const char D_800A6B64_main[] = "c300n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B70_main);
+const char D_800A6B70_main[] = "c005n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B7C_main);
+const char D_800A6B7C_main[] = "c004n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B88_main);
+const char D_800A6B88_main[] = "c003n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6B94_main);
+const char D_800A6B94_main[] = "c002n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6BA0_main);
+const char D_800A6BA0_main[] = "c001n_0_DEF";
 
-INCLUDE_RODATA("asm/nonmatchings/14EA0", D_800A6BAC_main);
+const char D_800A6BAC_main[] = "c000n_0_DEF";

@@ -18,7 +18,7 @@ void func_80108E1C_awful_tower(omObjData *);
 extern omObjData *D_800EBE70_minigame[];
 extern u8 D_800EBEB0_minigame[];
 extern D_80111B50_vine_with_me_Struct D_8010CB70_awful_tower;
-extern s16 D_8010CCE0_awful_tower[];
+extern const s16 D_8010CCE0_awful_tower[];
 extern s16 D_8010D2CC_awful_tower[];
 extern omObjData *D_8010D344_awful_tower;
 extern omObjData *D_8010D360_awful_tower[4][3];
@@ -238,13 +238,15 @@ void func_80106028_awful_tower(omObjData *obj) {
     obj->func = (void (*)(omObjData *))func_801061FC_awful_tower;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CCE0_awful_tower);
+const s16 D_8010CCE0_awful_tower[] = {
+    -32160, -32159, -32158, -32157, -32156, -32155, -32154, -32153, -32152, -32151, -32150, -32149,
+    -32148, -32147, -32146, -32145, -32144, -32143, -32142, -32141, -32140, -32139, -32138, -32137,
+    -32136, -32135, -32177, -32176, -32175, -32174, -32173, -32172, -32171, -32170, -32169, -32168, 0, 0,
+};
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CD2C_awful_tower);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CD34_awful_tower);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_25_awful_tower/21E010", D_8010CD54_awful_tower);
 
 /* AwtEntry is defined above func_80106028_awful_tower */
 
@@ -275,7 +277,7 @@ typedef struct AwtMot {
 
 extern AwtTblA D_8010CD2C_awful_tower;
 extern AwtTblB D_8010CD34_awful_tower;
-extern AwtTblC D_8010CD54_awful_tower;
+AwtTblC D_8010CD54_awful_tower __attribute__((section(".rodata"))) = { { { 164, 164, 164, 164, 164, 164, 164, 27 }, { 165, 165, 165, 165, 165, 165, 165, 28 } } };
 extern AwtHud D_8010CB76_awful_tower;
 extern s16 D_8010CB92_awful_tower;
 extern AwtMot D_8010D3EC_awful_tower;

@@ -58,7 +58,7 @@ void func_8010CAE0_game_guys_lucky_7(void);
 typedef struct GameGuysLucky7Speeds {
     /* 0x00 */ s16 v[3][2];
 } GameGuysLucky7Speeds;
-extern GameGuysLucky7Speeds D_8010D5C0_game_guys_lucky_7;
+extern const GameGuysLucky7Speeds D_8010D5C0_game_guys_lucky_7;
 extern s16 D_8010D85E_game_guys_lucky_7;
 void func_8010C97C_game_guys_lucky_7(void);
 void func_8010B830_game_guys_lucky_7(s16 arg0, s16 arg1) {
@@ -439,4 +439,4 @@ void func_8010CF04_game_guys_lucky_7(s16 x0, s16 y0, s16 x1, s16 y1) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/306F70", D_8010D5C0_game_guys_lucky_7);
+const GameGuysLucky7Speeds D_8010D5C0_game_guys_lucky_7 = { { { 10, 7 }, { 10, 8 }, { 10, 10 } } };

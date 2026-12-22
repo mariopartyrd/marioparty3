@@ -296,8 +296,8 @@ void func_80105C24_rockin_raceway(omObjData *obj);
 extern s16 D_800EC280_minigame;
 extern s16 D_800EC1B8_minigame;
 extern omObjData *D_80111AC4_rockin_raceway;
-extern s16 D_80111740_rockin_raceway[];
-extern s16 D_8011174C_rockin_raceway[];
+extern const s16 D_80111740_rockin_raceway[];
+extern const s16 D_8011174C_rockin_raceway[];
 
 typedef struct RockinPickup {
     /* 0x00 */ u16 active;
@@ -460,9 +460,9 @@ void func_80105C24_rockin_raceway(omObjData *obj) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", D_80111740_rockin_raceway);
+const s16 D_80111740_rockin_raceway[] = { -32142, -32141, -32160, -32143, -32141, 0 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", D_8011174C_rockin_raceway);
+const s16 D_8011174C_rockin_raceway[] = { -32155, -32152, -32147, -32152, -32142, -32153, 0, 0, 0, 0 };
 
 typedef struct RacewayCamParam {
     /* 0x00 */ f32 unk00;

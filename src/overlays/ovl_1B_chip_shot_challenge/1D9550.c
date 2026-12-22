@@ -144,7 +144,6 @@ void func_80109EF0_chip_shot_challenge(omObjData *, f32, f32, f32, f32, Vec *);
 typedef struct ChipShotFileTable {
     s32 file[4];
 } ChipShotFileTable;
-extern const ChipShotFileTable D_8010A9D8_chip_shot_challenge;
 s16 HmfAnimRead(HmfData *, s32, char *);
 void func_80013390_main(s16, s32, s32, void (*)(s16));
 void func_801073D4_chip_shot_challenge(s16);
@@ -584,10 +583,8 @@ void func_80106B84_chip_shot_challenge(omObjData *obj) {
     func_80107048_chip_shot_challenge();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", D_8010A9D8_chip_shot_challenge);
-
 void func_80107048_chip_shot_challenge(void) {
-    ChipShotFileTable files = D_8010A9D8_chip_shot_challenge;
+    ChipShotFileTable files = { { 0xB002B, 0xB002C, 0xB002D, 0xB002E } };
     s16 i;
     s16 model;
 
@@ -1409,7 +1406,7 @@ f32 func_80109DE0_chip_shot_challenge(omObjData *obj, Vec4f *pos) {
     return height;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", D_8010AA2C_chip_shot_challenge);
+const Vec D_8010AA2C_chip_shot_challenge = { 0.0f, 1.0f, 0.0f };
 
 void func_80109EF0_chip_shot_challenge(omObjData *obj, f32 x, f32 y, f32 z, f32 groundY, Vec *arg5) {
     ChipShotBallWork *work = obj->data;

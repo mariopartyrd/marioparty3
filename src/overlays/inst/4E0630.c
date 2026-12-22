@@ -94,7 +94,7 @@ typedef struct InstSceneFiles {
 extern s32 D_8010D4A4_inst;
 extern InstNameList *D_8010D4C0_inst[][2];
 extern InstSceneFiles D_8010D90C_inst[];
-extern s32 D_8010D954_inst[];
+extern const s32 D_8010D954_inst[];
 u16 func_8000B0D4_main(s32, s32);
 InstScaleNode *func_8001D33C_main(s16, char *);
 void func_80107938_inst(omObjData *);
@@ -220,7 +220,13 @@ void func_80107BE4_inst(void) {
     D_8010DDDC_inst = (void *)func_80107BF8_inst;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D770_inst);
+extern const char D_8010D79C_inst[];
+extern const char D_8010D794_inst[];
+extern const char D_8010D78C_inst[];
+extern const char D_8010D784_inst[];
+u32 D_8010D770_inst[] __attribute__((section(".rodata"))) = {
+    0x00040000, (u32)D_8010D79C_inst, (u32)D_8010D794_inst, (u32)D_8010D78C_inst, (u32)D_8010D784_inst,
+};
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D784_inst);
 
@@ -310,15 +316,15 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D90C_inst);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D910_inst);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D954_inst);
+const s32 D_8010D954_inst[] = { 0x170020, 0x170021, 0x170022, 0x170023, 0x170024, 0x170025, 0x170025, 0x170027, 0x170026 };
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D978_inst);
+const char D_8010D978_inst[] = "gamen";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/inst/4E0630", D_8010D980_inst);
+const char D_8010D980_inst[] = "frame";
 
 InstScaleNode *func_8001D33C_main(s16, char *);
-extern char D_8010D978_inst[];
-extern char D_8010D980_inst[];
+extern const char D_8010D978_inst[];
+extern const char D_8010D980_inst[];
 
 void func_80107BF8_inst(omObjData *obj) {
     InstScaleNode *nodes[2];

@@ -19,7 +19,7 @@ void func_80105E64_mgresultbattle(omObjData *);
 void func_80105F50_mgresultbattle(void);
 
 extern u8 D_80108F8C_mgresultbattle[4];
-extern s32 D_80108908_mgresultbattle[];
+extern const s32 D_80108908_mgresultbattle[];
 void func_80107610_mgresultbattle(void);
 extern void (*D_80108F94_mgresultbattle)(void);
 void func_801082C0_mgresultbattle(void);
@@ -217,8 +217,8 @@ void func_80105F78_mgresultbattle(Gfx **dl, s32 arg1, s32 arg2) {
 }
 
 extern u16 D_800CC698_main;
-extern f32 D_80108920_mgresultbattle[][4];
-extern s8 D_801089A0_mgresultbattle[];
+extern const f32 D_80108920_mgresultbattle[][4];
+extern const s8 D_801089A0_mgresultbattle[];
 extern s32 D_80108F70_mgresultbattle;
 
 void func_801060A4_mgresultbattle(void) {
@@ -457,9 +457,18 @@ void func_801069FC_mgresultbattle(omObjData *obj) {
     D_80108F54_mgresultbattle = func_80106910_mgresultbattle;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108908_mgresultbattle);
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_80108920_mgresultbattle);
-INCLUDE_RODATA("asm/nonmatchings/overlays/mgresultbattle/4F3780", D_801089A0_mgresultbattle);
+const s32 D_80108908_mgresultbattle[] = { 4, 7, 10, 13, 16, 19 };
+const f32 D_80108920_mgresultbattle[][4] = {
+    { 0.7f, 0.3f, 0.0f, 0.0f },
+    { 0.5f, 0.0f, 0.0f, 0.0f },
+    { 0.5f, 0.0f, 0.0f, 0.0f },
+    { 3.0f, 0.0f, 0.0f, 0.0f },
+    { 0.6f, 0.2f, 0.0f, 0.0f },
+    { 0.7f, 0.1f, 0.0f, 0.0f },
+    { 0.7f, 0.3f, 0.0f, 0.0f },
+    { 0.25f, 0.0f, 0.0f, 0.0f },
+};
+const s8 D_801089A0_mgresultbattle[] = { 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 67, -106, 0, 0, 0, 0, 0, 0 };
 
 // "item_hook" is used by 4F4980.c, but its bytes sit in this file's rodata.
 const char D_801089B4_mgresultbattle[] = "item_hook";

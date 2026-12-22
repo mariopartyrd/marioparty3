@@ -19,7 +19,7 @@ void func_8010AEAC_ridiculous_relay(omObjData *);
 void func_8010AED8_ridiculous_relay(omObjData *);
 extern omObjData *D_801119BC_ridiculous_relay;
 extern omObjData *D_80111A20_ridiculous_relay[4];
-extern s16 D_80110E60_ridiculous_relay[];
+extern const s16 D_80110E60_ridiculous_relay[];
 extern D_80111B50_vine_with_me_Struct D_80110CB0_ridiculous_relay;
 
 void func_801059A0_ridiculous_relay(void) {
@@ -148,7 +148,11 @@ void func_80105D40_ridiculous_relay(omObjData *obj) {
     obj->func = (void (*)(omObjData *))func_80105F48_ridiculous_relay;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_07_ridiculous_relay/13E9C0", D_80110E60_ridiculous_relay);
+const s16 D_80110E60_ridiculous_relay[] = {
+    -32160, -32159, -32158, -32157, -32156, -32155, -32154, -32153, -32152, -32151, -32150, -32149,
+    -32148, -32147, -32146, -32145, -32144, -32143, -32142, -32141, -32140, -32139, -32138, -32137,
+    -32136, -32135, 0, 0,
+};
 
 /* RelayTeamEntry is defined above func_80105D40_ridiculous_relay */
 

@@ -78,17 +78,17 @@ void func_80105B7C_mchar2(omObjData *obj) {
     obj->func = func_80105C90_mchar2;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar2/3D5C30", D_80106E10_mchar2);
+const char D_80106E10_mchar2[] = "C000_407";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar2/3D5C30", D_80106E1C_mchar2);
+const char D_80106E1C_mchar2[] = "C000_400";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar2/3D5C30", D_80106E28_mchar2);
+const char D_80106E28_mchar2[] = "C000_004";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar2/3D5C30", D_80106E34_mchar2);
+const char D_80106E34_mchar2[] = "C000_003";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar2/3D5C30", D_80106E40_mchar2);
+const char D_80106E40_mchar2[] = "C000_001";
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/mchar2/3D5C30", D_80106E4C_mchar2);
+const char D_80106E4C_mchar2[] = "C000_000";
 
 extern u8 D_80106DB2_mchar2;
 extern s16 D_80106DB4_mchar2[];
