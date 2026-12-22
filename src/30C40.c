@@ -252,7 +252,217 @@ void func_80030414_main(UnkStruct_80031324 *hmf, s16 id, f32 frame) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/30C40", func_800308C0_main);
+// Key frame deltas are packed as nibbles, bytes or shorts; nib is set while stream is halfway through a byte.
+#define READ_DELTA4(val)               \
+    if (!nib) {                        \
+        val = *stream >> 4;            \
+    } else {                           \
+        val = (s16)(*stream & 0xF);    \
+        stream++;                      \
+    }
+
+#define READ_DELTA8(val)                                         \
+    if (!nib) {                                                  \
+        val = *stream;                                           \
+        stream++;                                                \
+    } else {                                                     \
+        val = (u8)((*stream & 0xF) << 4) | (stream[1] >> 4);     \
+        stream++;                                                \
+    }
+
+#define READ_DELTA16(val)                                                     \
+    if (!nib) {                                                               \
+        val = *stream << 8;                                                   \
+        stream++;                                                             \
+    } else {                                                                  \
+        val = (s16)(*stream & 0xF);                                           \
+        val <<= 4;                                                            \
+        high = (stream[1] >> 4) | val;                                        \
+        val = high << 8;                                                      \
+        stream++;                                                             \
+    }                                                                         \
+    delta = (s16)val;                                                         \
+    if (!nib) {                                                               \
+        val = delta | *stream;                                                \
+    } else {                                                                  \
+        val = delta | ((u8)((*stream & 0xF) << 4) | (stream[1] >> 4));        \
+    }                                                                         \
+    stream++;
+
+#define ADD_POS4(n)                 \
+    READ_DELTA4(val);               \
+    nib ^= 1;                       \
+    delta = val;                    \
+    if (val & 8) {                  \
+        delta = val | ~0xF;         \
+    }                               \
+    pos[n] += (f32)(s16)delta;
+
+#define ADD_POS8(n)                 \
+    READ_DELTA8(val);               \
+    delta = val;                    \
+    if (val & 0x80) {               \
+        delta = val | ~0xFF;        \
+    }                               \
+    pos[n] += (f32)(s16)delta;
+
+#define ADD_POS16(n)                \
+    READ_DELTA16(val);              \
+    pos[n] += (f32)(s16)val;
+
+#define ADD_COL4(n)                     \
+    READ_DELTA4(val);                   \
+    oldCol = (s8)col[n];                \
+    nib ^= 1;                           \
+    if (val & 8) {                      \
+        colDelta = (s16)val | 0xFFF0;   \
+        col[n] = oldCol + colDelta;     \
+    } else {                            \
+        colDelta = (s16)val;            \
+        col[n] = oldCol + colDelta;     \
+    }
+
+#define ADD_COL8(n)                 \
+    READ_DELTA8(val);               \
+    col[n] = val + col[n];
+
+void func_800308C0_main(UnkStruct_800D59F8 *entry, UnkStruct_80031324 *hmf, UnkStruct_80030208_Unk58 *work, s16 frame) {
+    u8 *p;
+    u8 *stream;
+    u8 *idx;
+    s16 num;
+    s16 i;
+    u16 count;
+    s16 *src;
+    u8 *csrc;
+    Vtx_t *vtx;
+    u16 code;
+    u16 vi;
+    u16 k;
+    u8 b;
+    u8 bit;
+    u8 nib;
+    s16 *pos;
+    u8 *col;
+    s32 posCur;
+    s32 posOfs;
+    s32 colCur;
+    s32 colIdx;
+    s32 colOfs;
+    s32 val;
+    s32 delta;
+    s32 high;
+    s32 oldCol;
+    s32 colDelta;
+
+    p = &entry->unk08[frame * 4];
+    num = (p[0] << 8) + p[1];
+    stream = entry->unk08 + (entry->unk0E + 1) * 4;
+    for (p = entry->unk08, i = 0; i < frame; i++, p += 4) {
+        stream += ((p[0] << 8) + p[1]) * 2 + (p[2] << 8) + p[3];
+    }
+    idx = stream;
+    stream += num * 2;
+    (&work->unk02)[(work->unk06 + 1) & 1] = frame;
+    count = work->count;
+    if (frame == 0) {
+        src = (&work->pos)[work->unk06];
+        csrc = (&work->color)[work->unk06];
+        vtx = hmf->vtx;
+        for (i = 0; i < (s16)count; i++) {
+            src[0] = vtx->ob[0];
+            src[1] = vtx->ob[1];
+            src[2] = vtx->ob[2];
+            csrc[0] = vtx->cn[0];
+            csrc[1] = vtx->cn[1];
+            csrc[2] = vtx->cn[2];
+            vtx++;
+            src += 3;
+            csrc += 3;
+        }
+    }
+    src = (&work->pos)[work->unk06];
+    pos = (&work->pos)[(work->unk06 + 1) & 1];
+    csrc = (&work->color)[work->unk06];
+    col = (&work->color)[(work->unk06 + 1) & 1];
+    for (i = 0; i < (s16)count; i++) {
+        pos[0] = src[0];
+        pos[1] = src[1];
+        pos[2] = src[2];
+        col[0] = csrc[0];
+        col[1] = csrc[1];
+        col[2] = csrc[2];
+        src += 3;
+        csrc += 3;
+        pos += 3;
+        col += 3;
+    }
+    for (i = 0; i < ((s16)count + 7) / 8; i++) {
+        work->flags[i] = 0;
+    }
+    nib = 0;
+    for (i = 0; i < num; i++, idx += 2) {
+        code = (idx[0] << 8) + idx[1];
+        k = code & 0xFFF;
+        vi = hmf->vtxIdx[k];
+        bit = 1 << (vi & 7);
+        b = vi >> 3;
+        if (work->flags[b] & bit) {
+            if ((code & 0xC000) == 0xC000) {
+            } else if ((code & 0xC000) == 0x8000) {
+                stream++;
+                stream += (nib != 0);
+                nib ^= 1;
+            } else if ((code & 0xC000) == 0x4000) {
+                stream += 3;
+            } else {
+                stream += 6;
+            }
+            if ((code & 0x3000) == 0x2000) {
+            } else if ((code & 0x3000) == 0x1000) {
+                stream++;
+                stream += (nib != 0);
+                nib ^= 1;
+            } else {
+                stream += 3;
+            }
+            continue;
+        }
+        work->flags[b] = bit | work->flags[b];
+        posCur = work->unk06;
+        posOfs = hmf->vtxIdx[k] * 6;
+        pos = (s16 *)((u8 *)(&work->pos)[(posCur + 1) & 1] + posOfs);
+        if ((code & 0xC000) == 0xC000) {
+        } else if ((code & 0xC000) == 0x8000) {
+            ADD_POS4(0);
+            ADD_POS4(1);
+            ADD_POS4(2);
+        } else if ((code & 0xC000) == 0x4000) {
+            ADD_POS8(0);
+            ADD_POS8(1);
+            ADD_POS8(2);
+        } else {
+            ADD_POS16(0);
+            ADD_POS16(1);
+            ADD_POS16(2);
+        }
+        colCur = work->unk06;
+        colIdx = hmf->vtxIdx[k];
+        colOfs = colIdx * 3;
+        col = (&work->color)[(colCur + 1) & 1] + colOfs;
+        if ((code & 0x3000) == 0x2000) {
+        } else if ((code & 0x3000) == 0x1000) {
+            ADD_COL4(0);
+            ADD_COL4(1);
+            ADD_COL4(2);
+        } else {
+            ADD_COL8(0);
+            ADD_COL8(1);
+            ADD_COL8(2);
+        }
+    }
+    work->unk06 = (work->unk06 + 1) & 1;
+}
 
 extern u8 D_800D2008_main;
 
