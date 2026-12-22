@@ -73,7 +73,8 @@ typedef struct RockinRacewaySprites {
     /* 0x04 */ s16 unk04;
     /* 0x06 */ s16 unk06;
     /* 0x08 */ s16 unk08;
-    /* 0x0A */ char unk0A[6];
+    /* 0x0A */ s16 unk0A;
+    /* 0x0C */ char unk0C[4];
     /* 0x10 */ s16 unk10;
 } RockinRacewaySprites;
 extern RockinRacewaySprites *D_80111B68_rockin_raceway;
@@ -433,9 +434,16 @@ typedef struct RacewayPlayer {
     /* 0x06 */ s16 unk06;
     /* 0x08 */ char unk08[2];
     /* 0x0A */ u16 unk0A;
-    /* 0x0C */ char unk0C[2];
+    /* 0x0C */ u16 pad;
     /* 0x0E */ u16 unk0E;
-    /* 0x10 */ char unk10[0x38];
+    /* 0x10 */ char unk10[0xC];
+    /* 0x1C */ u16 rate;
+    /* 0x1E */ u16 button;
+    /* 0x20 */ char unk20[8];
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ char unk2C[0xC];
+    /* 0x38 */ f32 speed;
+    /* 0x3C */ char unk3C[0xC];
     /* 0x48 */ f32 unk48;
 } RacewayPlayer;
 typedef struct RacewayMesWin {
@@ -920,7 +928,26 @@ void func_8010769C_rockin_raceway(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80107958_rockin_raceway);
+extern f32 D_801112E0_rockin_raceway[];
+
+void func_80107958_rockin_raceway(RacewayPlayer *player) {
+    if (D_800D5558_main[player->pad] & player->button) {
+        player->speed += D_801112E0_rockin_raceway[player->rate] * 0.1f;
+        if (player->speed >= 1.0f) {
+            player->speed = 1.0f;
+        }
+        if (D_800D5558_main[player->pad] == 0x8000) {
+            player->button = 0x6000;
+        } else {
+            player->button = 0x8000;
+        }
+        player->unk28 -= 0.05f;
+        if (player->unk28 < 0.0f) {
+            player->unk28 = 0.0f;
+        }
+    }
+}
+
 
 void func_80107A38_rockin_raceway(RrRacer70 *racer) {
     if (racer->unk28 <= 0.0f && D_80111AD8_rockin_raceway == 2) {
@@ -1330,7 +1357,36 @@ void func_80109044_rockin_raceway(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_80109134_rockin_raceway);
+void func_80109134_rockin_raceway(void) {
+    omObjData *obj = D_80111B4C_rockin_raceway;
+    RrSave30 *save = D_80111B50_rockin_raceway;
+    HmfModel *model;
+    s16 id;
+    s32 i;
+
+    if (D_80111B54_rockin_raceway != 0) {
+        for (i = 1; i < 13; i++, save++) {
+            id = obj->model[i];
+            if (id != -1) {
+                model = &HmfModelData[id];
+                model->unk18 = save->attr;
+                model->unk40 = save->unk4;
+                model->unk44 = save->unk8;
+                model->pos.x = save->pos.x;
+                model->pos.y = save->pos.y;
+                model->pos.z = save->pos.z;
+                model->rot.x = save->rot.x;
+                model->rot.y = save->rot.y;
+                model->rot.z = save->rot.z;
+                model->scale.x = save->scale.x;
+                model->scale.y = save->scale.y;
+                model->scale.z = save->scale.z;
+            }
+        }
+        D_80111B54_rockin_raceway = 0;
+    }
+}
+
 
 void func_80109208_rockin_raceway(void) {
     HuSprite_Unk84_Struct *spr;
@@ -1665,7 +1721,21 @@ s32 func_8010A4C0_rockin_raceway(s32 arg0) {
     return temp_s1 & 0xFFFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010A504_rockin_raceway);
+void func_8010A504_rockin_raceway(void) {
+    s32 group;
+
+    D_80111B68_rockin_raceway->unk02 = func_8010A4C0_rockin_raceway(0x4D000F);
+    D_80111B68_rockin_raceway->unk0A = func_8010A4C0_rockin_raceway(0x4D0012);
+    D_80111B68_rockin_raceway->unk10 = func_8010A4C0_rockin_raceway(0x4D0013);
+    group = HuSprGrpCreate(1, 0);
+    D_80111B74_rockin_raceway = group;
+    func_80054904_main(group, 0, 160, 60);
+    func_80055024_main(group, 0, D_80111B68_rockin_raceway->unk0A, 0);
+    func_800550F4_main(group, 0, 0);
+    func_80054FF8_main(group, 0, 0);
+    HuSprAttrSet(group, 0, 0x9000);
+}
+
 
 typedef struct RockinRacewayGaugePos {
     /* 0x00 */ s16 x;
