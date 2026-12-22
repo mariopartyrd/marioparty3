@@ -480,7 +480,61 @@ void func_801072FC_river_raiders(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80107B14_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108188_river_raiders);
+extern s32 D_800A178C_main[][6];
+extern s32 D_8010D3D0_river_raiders[];
+extern s16 D_8010DED4_river_raiders;
+extern s16 D_8010DED6_river_raiders;
+void func_8000BC48_main(u16, u16);
+void func_8000BE5C_main(u16, f32, f32);
+void func_80107B14_river_raiders(omObjData *);
+
+void func_80108188_river_raiders(omObjData *obj) {
+    s8 chr = GwPlayer[obj->work[0]].chr;
+
+    obj->model[5] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][1], 0x6A9);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0x27));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 0x28));
+    func_8001C5B4_main(obj->model[5], obj->motion[0]);
+    func_8001C6A8_main(obj->model[5], 0.0f);
+    func_8001C814_main(obj->model[5], 2, 2);
+    func_8001C448_main(obj->model[5]);
+    func_8001C514_main(obj->model[5]);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = -100.0f;
+    Hu3DModelPosSet(obj->model[5], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->rot.x = 0.0f;
+    obj->rot.y = 180.0f;
+    obj->rot.z = 0.0f;
+    Hu3DModelRotSet(obj->model[5], obj->rot.x, obj->rot.y, obj->rot.z);
+    obj->model[1] = func_8000B108_main(0x2A0008, 0x4B9);
+    func_8000B460_main(obj, 2, 0x2A0009);
+    func_8000B460_main(obj, 3, 0x2A000A);
+    func_8001C5B4_main(obj->model[1], obj->motion[2]);
+    func_8001C6A8_main(obj->model[1], 0.0f);
+    func_8001C814_main(obj->model[1], 2, 2);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y - 32.5f, obj->trans.z + 20.0f);
+    Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
+    obj->model[2] = func_8000B108_main(0x2A0010, 0x4A9);
+    func_8001C814_main(obj->model[2], 2, 2);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y - 32.5f, obj->trans.z + 50.0f);
+    obj->model[3] = func_8000B108_main(0x2A0011, 0x4A9);
+    func_8001C814_main(obj->model[3], 2, 2);
+    Hu3DModelPosSet(obj->model[3], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->model[4] = func_8000B0A0_main(0, 0x4A9);
+    Hu3DModelPosSet(obj->model[4], obj->trans.x, 0.0f, obj->trans.z + 20.0f);
+    Hu3DModelScaleSet(obj->model[4], 2.0f, 2.0f, 2.0f);
+    func_8001C2FC_main(obj->model[4], 0x80000000, 0);
+    func_8001C448_main(obj->model[4]);
+    func_8001C514_main(obj->model[4]);
+    D_8010DED4_river_raiders = func_8000B838_main(D_8010D3D0_river_raiders[chr]);
+    D_8010DED6_river_raiders = InitEspriteSlot(D_8010DED4_river_raiders, 0, 0);
+    func_8000BC48_main(D_8010DED6_river_raiders, 0x1000);
+    func_8000BBD4_main(D_8010DED6_river_raiders, 30, 210);
+    func_8000BE5C_main(D_8010DED6_river_raiders, 1.0f, 1.0f);
+    D_80110DE4_river_raiders = -300;
+    obj->func = func_80107B14_river_raiders;
+}
 
 void func_80108574_river_raiders(void) {
     omObjData *obj;
@@ -510,6 +564,31 @@ void func_80108574_river_raiders(void) {
     }
 }
 
+typedef struct RRBoat {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ s16 unkC;
+    /* 0x0E */ char pad0E[2];
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ char pad14[2];
+    /* 0x16 */ s16 unk16;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ char pad20[0x20];
+    /* 0x40 */ s16 unk40;
+    /* 0x42 */ s16 unk42;
+    /* 0x44 */ char pad44[0x40];
+} RRBoat; /* size 0x84 */
+typedef struct RRBoatData {
+    /* 0x000 */ RRBoat a[4];
+    /* 0x210 */ RRBoat b[30];
+} RRBoatData;
+extern RRBoatData D_8010DD08_river_raiders;
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108678_river_raiders);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108ACC_river_raiders);
@@ -519,25 +598,6 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80108F
 void func_801093F0_river_raiders(s32 arg0) {
     func_80108F40_river_raiders(arg0);
 }
-
-typedef struct RRBoat {
-    /* 0x00 */ omObjData *obj;
-    /* 0x04 */ s16 unk4;
-    /* 0x06 */ s16 unk6;
-    /* 0x08 */ s16 unk8;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-    /* 0x0E */ char pad0E[8];
-    /* 0x16 */ s16 unk16;
-    /* 0x18 */ char pad18[4];
-    /* 0x1C */ f32 unk1C;
-    /* 0x20 */ char pad20[0x64];
-} RRBoat; /* size 0x84 */
-typedef struct RRBoatData {
-    /* 0x000 */ RRBoat a[4];
-    /* 0x210 */ RRBoat b[30];
-} RRBoatData;
-extern RRBoatData D_8010DD08_river_raiders;
 
 void func_8010940C_river_raiders(omObjData *obj) {
     RRBoat *boat = &D_8010DD08_river_raiders.a[obj->work[1]];
@@ -742,7 +802,78 @@ void func_80109C08_river_raiders(omObjData *obj) {
     Hu3DModelRotSet(obj->model[3], obj->rot.x, obj->rot.y, obj->rot.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010A6A8_river_raiders);
+extern f32 D_8010D870_river_raiders[][2];
+
+void func_8010A6A8_river_raiders(omObjData *obj) {
+    RRBoat *boat = &D_8010DD08_river_raiders.a[obj->work[1]];
+    s8 chr = GwPlayer[obj->work[0]].chr;
+    u8 pos;
+
+    obj->model[0] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][1], 0x6A9);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0x4F));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 0x50));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x51));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0x52));
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C6A8_main(obj->model[0], 0.0f);
+    func_8001C814_main(obj->model[0], 2, 2);
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    pos = rand8() % 3;
+    while (TRUE) {
+        if (pos != (u8)D_80110DBA_river_raiders[0] && pos != (u8)D_80110DBA_river_raiders[1]) {
+            obj->work[2] = pos;
+            D_80110DBA_river_raiders[(u8)D_80110D91_river_raiders] = pos;
+            D_80110D91_river_raiders++;
+            switch (obj->work[2]) {
+                case 0:
+                    obj->trans.x = -300.0f;
+                    break;
+                case 1:
+                    obj->trans.x = 0.0f;
+                    break;
+                case 2:
+                    obj->trans.x = 300.0f;
+                    break;
+            }
+            break;
+        }
+        pos = (pos + 1) % 3;
+    }
+    obj->trans.y = 0.0f;
+    obj->trans.z = 600.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->rot.x = 0.0f;
+    obj->rot.y = 180.0f;
+    obj->rot.z = 0.0f;
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    obj->model[1] = func_8000B108_main(0x2A000B, 0x4B9);
+    func_8000B460_main(obj, 4, 0x2A000C);
+    func_8000B460_main(obj, 5, 0x2A000D);
+    func_8000B460_main(obj, 6, 0x2A000E);
+    func_8000B460_main(obj, 7, 0x2A000F);
+    func_8001C5B4_main(obj->model[1], obj->motion[4]);
+    func_8001C6A8_main(obj->model[1], 0.0f);
+    func_8001C814_main(obj->model[1], 2, 2);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, obj->rot.z);
+    obj->model[2] = func_8000B108_main(0x2A0011, 0x4A9);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[2], 0.5f, 1.0f, 0.5f);
+    func_8001C814_main(obj->model[2], 2, 2);
+    obj->model[3] = func_8000B0A0_main(0, 0x4A9);
+    Hu3DModelPosSet(obj->model[3], obj->trans.x, 0.0f, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[3], 1.0f, 1.0f, 1.0f);
+    func_8001C2FC_main(obj->model[3], 0x80000000, 0);
+    func_8001C448_main(obj->model[3]);
+    func_8001C514_main(obj->model[3]);
+    boat->unk40 = func_8000B838_main(D_8010D3D0_river_raiders[chr]);
+    boat->unk42 = InitEspriteSlot(boat->unk40, 0, 0);
+    func_8000BC48_main(boat->unk42, 0x1000);
+    func_8000BBD4_main(boat->unk42, D_8010D870_river_raiders[obj->work[2]][0], D_8010D870_river_raiders[obj->work[2]][1]);
+    func_8000BE5C_main(boat->unk42, 1.0f, 1.0f);
+    obj->func = func_80109C08_river_raiders;
+}
 
 void func_8010A6A8_river_raiders(omObjData *);
 
@@ -1081,7 +1212,73 @@ void func_8010ACD8_river_raiders(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010BE88_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010C494_river_raiders);
+typedef struct RRModelInfo {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ char unk04[0x20];
+} RRModelInfo; // sizeof 0x24
+extern RRModelInfo *D_800CBB60_main;
+u16 SprModelRead(s32, s32, s32);
+void func_800332D4_main(s16, f32);
+void func_8010BE88_river_raiders(omObjData *);
+
+void func_8010C494_river_raiders(omObjData *obj) {
+    RRBoat *rock = &D_8010DD08_river_raiders.b[obj->work[0]];
+    u16 ofs = rand8() * 5;
+    u16 spr;
+
+    switch (obj->work[1]) {
+        case 0:
+            spr = SprModelRead(0x210026, 0x289, 8);
+            obj->model[0] = D_800CBB60_main[spr].model;
+            func_8001C2FC_main(obj->model[0], 0x70000000, 0x70000000);
+            func_800332D4_main(D_800CBB60_main[spr].unk02, 10.0f);
+            if ((obj->work[0] & 1) == 0) {
+                obj->trans.x = -(ofs / 2) + 120.0f;
+            } else {
+                obj->trans.x = (ofs / 2) - 120.0f;
+            }
+            obj->trans.y = 20.0f;
+            obj->trans.z = -1200.0f;
+            Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+            obj->scale.x = obj->scale.y = obj->scale.z = 2.0f;
+            Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+            break;
+        case 1:
+            obj->model[0] = func_8000B108_main(0x2A0005, 0x299);
+            if ((obj->work[0] & 1) == D_80110D82_river_raiders) {
+                obj->trans.x = -(ofs / 2) + 120.0f;
+            } else {
+                obj->trans.x = (ofs / 2) - 120.0f;
+            }
+            obj->trans.y = -30.0f;
+            obj->trans.z = -1400.0f;
+            Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+            obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+            Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+            break;
+        case 2:
+            obj->model[0] = func_8000B108_main(0x2A0006, 0x2A9);
+            func_8000B460_main(obj, 0, 0x2A0007);
+            func_8001C5B4_main(obj->model[0], obj->motion[0]);
+            func_8001C814_main(obj->model[0], 2, 1);
+            rock->unk10 = 255;
+            if ((obj->work[0] & 1) == 0) {
+                obj->trans.x = -(ofs / 2) + 220.0f;
+            } else {
+                obj->trans.x = (ofs / 2) - 220.0f;
+            }
+            obj->trans.y = 0.0f;
+            obj->trans.z = -1600.0f;
+            Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+            obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+            Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+            D_80110DB6_river_raiders = D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02;
+            break;
+    }
+    func_8001C258_main(obj->model[0], 4, 4);
+    obj->func = func_8010BE88_river_raiders;
+}
 
 void func_8010C494_river_raiders(omObjData *);
 
@@ -1142,7 +1339,118 @@ void func_8010CA84_river_raiders(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010CADC_river_raiders);
+void func_80108ACC_river_raiders(void);
+void func_8004AEF0_main(s16, s16);
+void func_8003F578_main(s16);
+void func_8003F5C0_main(void);
+
+void func_8010CADC_river_raiders(omObjData *obj) {
+    RRBoat *boat[3];
+    omObjData *boatObj[3];
+    RRBoat *slot = (RRBoat *)&D_8010DE94_river_raiders;
+    omObjData *self = slot->obj;
+    s16 i;
+
+    for (i = 0; i < 3; i++) {
+        boat[i] = &D_8010DD08_river_raiders.a[i];
+        boatObj[i] = boat[i]->obj;
+    }
+    if (D_80110D90_river_raiders == 10) {
+        if (D_80110DB8_river_raiders != -1) {
+            func_8004AEF0_main(D_80110DB8_river_raiders, 30);
+            D_80110DB8_river_raiders = -1;
+        }
+    } else if (D_80110DB8_river_raiders == -1) {
+        D_80110DB8_river_raiders = HuAudFXPlay(0x342);
+    }
+    switch (D_80110D90_river_raiders) {
+        case 0:
+            func_80105B7C_river_raiders(1);
+            D_80110DE2_river_raiders = 0;
+            break;
+        case 1:
+            if (D_80110DE2_river_raiders == 0) {
+                GMesCreate(4);
+                D_80110DE2_river_raiders++;
+            } else if (D_80110DE2_river_raiders > 32) {
+                HuAudSeqPlay(0x2E);
+            } else {
+                D_80110DE2_river_raiders++;
+            }
+            if (GMesStatGet() == 0) {
+                func_80105B7C_river_raiders(2);
+                GMesCreate(0x1A, 30, 160, 28);
+                D_80110DE2_river_raiders = 901;
+            }
+            break;
+        case 2:
+            if (D_80110DE2_river_raiders > 0) {
+                D_80110DE2_river_raiders--;
+                func_8003F578_main((D_80110DE2_river_raiders + 29) / 30);
+            } else {
+                func_8003F5C0_main();
+                func_80105B7C_river_raiders(3);
+                GMesCreate(0xF);
+                HuAudSeqFadeOut(120);
+            }
+            func_80108ACC_river_raiders();
+            break;
+        case 3:
+            if ((u8)D_8010D9E6_river_raiders == 3 && GMesStatGet() == 0) {
+                func_80105B7C_river_raiders(4);
+                D_80110DE2_river_raiders = -15;
+            }
+            break;
+        case 4:
+            if (D_80110DE2_river_raiders >= 0) {
+                if ((u8)D_8010D9E6_river_raiders == 4) {
+                    func_80105B7C_river_raiders(5);
+                    GwPlayer[self->work[0]].gameCoin = D_80110D84_river_raiders;
+                    for (i = 0; i < 3; i++) {
+                        GwPlayer[boatObj[i]->work[0]].gameCoin = D_80110DBD_river_raiders;
+                    }
+                    if (D_80110D84_river_raiders + D_80110DBD_river_raiders == 0) {
+                        D_80110DE2_river_raiders = 144;
+                    } else if (D_80110D84_river_raiders == 0 || D_80110DBD_river_raiders == 0) {
+                        D_80110DE2_river_raiders = 98;
+                    } else {
+                        D_80110DE2_river_raiders = 125;
+                    }
+                }
+            } else {
+                D_80110DE2_river_raiders++;
+            }
+            break;
+        case 5:
+            if (D_80110D84_river_raiders + D_80110DBD_river_raiders == 0) {
+                if (D_80110DE2_river_raiders == 144) {
+                    HuAudSeqPlay(0x6C);
+                }
+            } else if (D_80110D84_river_raiders == 0 || D_80110DBD_river_raiders == 0) {
+                if (D_80110DE2_river_raiders == 98) {
+                    HuAudSeqPlay(0x65);
+                }
+            } else {
+                if (D_80110DE2_river_raiders == 125) {
+                    HuAudSeqPlay(0x66);
+                }
+            }
+            if (D_80110DE2_river_raiders > 0) {
+                D_80110DE2_river_raiders--;
+            } else {
+                func_80105B7C_river_raiders(10);
+                D_80110DE2_river_raiders = 0;
+            }
+            break;
+        case 10:
+            if (D_80110DE2_river_raiders == 0) {
+                WipeCreateOut(0, 20);
+                obj->func = func_8010CA4C_river_raiders;
+                D_80110DE2_river_raiders++;
+            }
+            break;
+    }
+}
 
 void func_8010CF00_river_raiders(omObjData *obj) {
     u8 i;
