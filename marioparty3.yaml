@@ -591,6 +591,7 @@ segments:
     vram: 0x800D6B70
     dir: overlays/ovl_81_name
     name: name_81
+    subalign: null # C1D60, C5770 and D6B00 .rodata are 16-aligned, the rest 8 or 4
     exclusive_ram_id: board_code
     bss_size: 0x2D60
     subsegments:
@@ -612,6 +613,8 @@ segments:
       - [0xD28F0, c]
       - [0xD3450, c]
       - [0xD5B20, c]
+      - [0xD6B00, c]
+      - [0xD8250, c]
       - [0xDBE50, c]
       - [0xDC0D0, c]
       - [0xDC4E0, c]
@@ -631,6 +634,8 @@ segments:
       - [0xEA130, .rodata, C5770]
       - [0xEA220, .rodata, CA640]
       - [0xEA330, .rodata, D5B20]
+      - [0xEA350, .rodata, D6B00]
+      - [0xEA370, .rodata, D8250]
       - [0xEA488, .rodata, DC4E0]
       - [0xEA4F8, .rodata, DFD60]
       - [0xEA5C8, .rodata, E3CD0]
