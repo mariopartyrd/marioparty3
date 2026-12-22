@@ -1121,7 +1121,20 @@ s16 func_8010DC88_baby_bowser_broadside(s16 parent, u32 flags) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010DDDC_baby_bowser_broadside);
+void func_8010DDDC_baby_bowser_broadside(s16 id, Vec *points, f32 speed) {
+    BroadsideMover *movers;
+    BroadsideMover *mover;
+
+    if (id < 12) {
+        movers = D_80110020_baby_bowser_broadside;
+        mover = (BroadsideMover *)(id * sizeof(BroadsideMover) + (u32)movers);
+        if (mover->active) {
+            memcpy(mover->points, points, mover->count * sizeof(Vec));
+            mover->speed = speed;
+            func_8010F3C4_baby_bowser_broadside(mover->points, &mover->plane);
+        }
+    }
+}
 
 void func_8010DE70_baby_bowser_broadside(void) {
     BroadsideMover *mover = D_80110020_baby_bowser_broadside;

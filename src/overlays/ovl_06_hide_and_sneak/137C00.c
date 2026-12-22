@@ -2465,7 +2465,71 @@ void func_8010BCE8_hide_and_sneak(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010BD40_hide_and_sneak);
+void func_8010BD40_hide_and_sneak(omObjData *obj) {
+    s32 no;
+
+    switch (D_8010E180_hide_and_sneak) {
+        case 0:
+            GMesCreate(4);
+            D_8010E180_hide_and_sneak = 1;
+            D_8010E172_hide_and_sneak = 0;
+            HuAudFXPlay(0x327);
+            break;
+        case 1:
+            if (GMesStatGet() == 0) {
+                D_8010E180_hide_and_sneak = 2;
+                D_8010C780_hide_and_sneak = 0;
+            }
+            if (++D_8010E172_hide_and_sneak == 0x40) {
+                HuAudSeqPlay(0x31);
+            }
+            break;
+        case 2:
+            func_8010B600_hide_and_sneak();
+            if (D_8010C780_hide_and_sneak == 7) {
+                if (D_8010E1B2_hide_and_sneak == 0) {
+                    GMesCreate(0xF);
+                    HuAudSeqFadeOut(120);
+                }
+                D_8010E180_hide_and_sneak = 3;
+            }
+            break;
+        case 3:
+            if (GMesStatGet() == 0) {
+                D_8010E180_hide_and_sneak = 4;
+                D_8010E17A_hide_and_sneak = 0;
+            }
+            break;
+        case 4:
+            if (++D_8010E17A_hide_and_sneak >= 16) {
+                D_8010E180_hide_and_sneak = 5;
+            }
+            break;
+        case 5:
+            if (D_8010E1AD_hide_and_sneak == 3) {
+                GMesCreate(0x16, (s8)D_8010E186_hide_and_sneak);
+                no = D_8010E1A8_hide_and_sneak;
+                GwPlayer[no].bonusCoin = 10;
+                HuAudSeqPlay(0x65);
+            } else {
+                GMesCreate(0x22, D_8010E1AE_hide_and_sneak[0], D_8010E1AE_hide_and_sneak[1], D_8010E1AE_hide_and_sneak[2]);
+                no = D_8010E17D_hide_and_sneak[0];
+                GwPlayer[no].bonusCoin = 10;
+                GwPlayer[D_8010E17D_hide_and_sneak[1]].bonusCoin = 10;
+                GwPlayer[D_8010E17D_hide_and_sneak[2]].bonusCoin = 10;
+                HuAudSeqPlay(0x66);
+            }
+            D_8010E17A_hide_and_sneak = 15;
+            D_8010E180_hide_and_sneak = 6;
+            break;
+        case 6:
+            if (GMesStatGet() == 0 && --D_8010E17A_hide_and_sneak <= 0) {
+                WipeCreateOut(0, 20);
+                obj->func = func_8010BCB0_hide_and_sneak;
+            }
+            break;
+    }
+}
 
 void func_8010BFE8_hide_and_sneak(omObjData *obj) {
     D_8010E180_hide_and_sneak = 0;

@@ -2841,7 +2841,44 @@ s32 func_8010F43C_puddle_paddle(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010F44C_puddle_paddle);
+typedef struct PuddleTriPlane {
+    /* 0x00 */ Vec normal;
+    /* 0x0C */ f32 dist;
+    /* 0x10 */ s8 axis;
+} PuddleTriPlane;
+
+typedef struct PuddleCollider {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ s8 active;
+    /* 0x05 */ char unk05[0x5B];
+    /* 0x60 */ Vec points[4];
+    /* 0x90 */ Vec pos;
+    /* 0x9C */ char unk9C[0x24];
+    /* 0xC0 */ s16 count;
+    /* 0xC2 */ char unkC2[2];
+    /* 0xC4 */ f32 height;
+    /* 0xC8 */ PuddleTriPlane plane;
+    /* 0xDC */ f32 radius;
+    /* 0xE0 */ char unkE0[4];
+} PuddleCollider; // sizeof 0xE4
+
+extern PuddleCollider *D_80111670_puddle_paddle;
+void func_80110888_puddle_paddle(Vec *tri, PuddleTriPlane *plane);
+
+void func_8010F44C_puddle_paddle(s16 id, Vec *points, f32 height) {
+    PuddleCollider *cols;
+    PuddleCollider *col;
+
+    if (id < 0) {
+        cols = D_80111670_puddle_paddle;
+        col = (PuddleCollider *)(id * sizeof(PuddleCollider) + (u32)cols);
+        if (col->active) {
+            memcpy(col->points, points, col->count * sizeof(Vec));
+            col->height = height;
+            func_80110888_puddle_paddle(col->points, &col->plane);
+        }
+    }
+}
 
 void func_8010F4DC_puddle_paddle(void) {
     s32 sp0[8];
@@ -2858,17 +2895,6 @@ void func_8010F4E8_puddle_paddle(PuddleTrail *trail, s32 length, f32 arg2, s16 a
         trail->unk28 = arg3;
     }
 }
-
-typedef struct PuddleCollider {
-    /* 0x00 */ s32 flags;
-    /* 0x04 */ char unk04[0x8C];
-    /* 0x90 */ Vec pos;
-    /* 0x9C */ char unk9C[0x28];
-    /* 0xC4 */ f32 height;
-    /* 0xC8 */ char unkC8[0x14];
-    /* 0xDC */ f32 radius;
-    /* 0xE0 */ char unkE0[4];
-} PuddleCollider; // sizeof 0xE4
 
 typedef struct PuddleMover {
     /* 0x00 */ u32 flags;
@@ -2888,7 +2914,6 @@ typedef struct PuddleMover {
 struct PuddlePlane;
 struct PuddlePoly;
 
-extern PuddleCollider *D_80111670_puddle_paddle;
 s16 func_8010F80C_puddle_paddle(PuddleCollider *col, PuddleMover *m);
 s16 func_8010F9FC_puddle_paddle(PuddleCollider *col, PuddleMover *m);
 s16 func_8010FBD4_puddle_paddle(struct PuddlePlane *plane, PuddleMover *m);
@@ -3349,12 +3374,6 @@ void func_80110714_puddle_paddle(s32 arg0) {
     obj->rot.y = model->rot.y;
     obj->rot.z = model->rot.z;
 }
-
-typedef struct PuddleTriPlane {
-    /* 0x00 */ Vec normal;
-    /* 0x0C */ f32 dist;
-    /* 0x10 */ s8 axis;
-} PuddleTriPlane;
 
 void func_80110888_puddle_paddle(Vec *tri, PuddleTriPlane *plane) {
     f32 n[3];

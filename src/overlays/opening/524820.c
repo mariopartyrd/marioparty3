@@ -1226,6 +1226,8 @@ void opDemoEvent(void) {
         if (isDemo != 0) {
             HuAudFXPlay(0x287);
         }
+        /* A statement expression, because the original frees the stack space of ang after this
+         * loop (later locals reuse it). A plain block keeps the space and changes the frame. */
         ({
             Vec ang[4];
             f32 s;
@@ -3083,7 +3085,44 @@ f32 func_801111AC_opening(f32 current, f32 target, f32 step) {
     return current + step;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/opening/524820", func_8011124C_opening);
+f32 func_8011124C_opening(f32 fromX, f32 fromZ, f32 toX, f32 toZ, f32 rate) {
+    f32 from;
+    f32 to;
+    f32 angle;
+
+    from = func_80111164_opening(0.0f, 0.0f, fromX, fromZ);
+    if (from < 0.0f) {
+        from += 360.0f;
+    }
+    to = func_80111164_opening(0.0f, 0.0f, toX, toZ);
+    if (to < 0.0f) {
+        to += 360.0f;
+    }
+    if (((to - from < 0.0f) ? -(to - from) : (to - from)) < 5.0f) {
+        return to;
+    }
+
+    if (-fromZ * toX + fromX * toZ > 0.0f) {
+        f32 end = (to - from < 0.0f) ? to : to - 360.0f;
+
+        angle = (end - from) * rate + from;
+        if (angle < 0.0f) {
+            angle += 360.0f;
+        }
+    } else {
+        f32 end = (to - from > 0.0f) ? to : to + 360.0f;
+
+        angle = (end - from) * rate + from;
+        if (angle > 360.0f) {
+            angle -= 360.0f;
+        }
+        // to is not used after this, but gcc needs the check to pick the right float registers
+        if (to > 360.0f) {
+            to -= 360.0f;
+        }
+    }
+    return angle;
+}
 
 f32 func_80111490_opening(f32 current, f32 x, f32 z, f32 rate) {
     f32 diff = func_80111164_opening(0.0f, 0.0f, x, z);
