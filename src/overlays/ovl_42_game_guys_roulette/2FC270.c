@@ -426,7 +426,6 @@ extern omObjData *D_8010A920_game_guys_roulette;
 extern f32 D_8010AAE4_game_guys_roulette;
 extern f32 D_8010AAE8_game_guys_roulette;
 extern f32 D_8010AB20_game_guys_roulette[6];
-extern u8 D_8010AB51_game_guys_roulette;
 extern u8 D_8010AB58_game_guys_roulette;
 
 void func_80107B20_game_guys_roulette(void) {

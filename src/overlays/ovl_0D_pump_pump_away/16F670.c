@@ -2865,9 +2865,6 @@ void func_8010FF28_pump_pump_away(omObjData *obj) {
     }
 }
 
-void func_8010FE6C_pump_pump_away(omObjData *obj);
-void func_8010FF28_pump_pump_away(omObjData *obj);
-
 void func_8010FF70_pump_pump_away(omObjData *obj) {
     PumpPumpAwaySlot34 *first = &D_80111978_pump_pump_away[0];
     PumpPumpAwaySlot34 *second = &D_80111978_pump_pump_away[1];
