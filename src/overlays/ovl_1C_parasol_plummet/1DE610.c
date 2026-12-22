@@ -1155,9 +1155,65 @@ void func_801089E0_parasol_plummet(omObjData *obj) {
     obj->func = func_80108C1C_parasol_plummet;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80108C1C_parasol_plummet);
+void func_80108C1C_parasol_plummet(omObjData *obj) {
+    ParasolBgSprites *bg = obj->data;
+    s32 i;
+    s32 x;
+    s32 y;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80108DD0_parasol_plummet);
+    for (i = 0; i < 6; i++) {
+        x = bg->x[i];
+        y = bg->y[i];
+        func_8000BBD4_main(bg->sprite[i], x, y);
+        bg->y[i] += D_8010AC70_parasol_plummet;
+        if (D_8010AC70_parasol_plummet < 0.0f && bg->y[i] <= -120.0f) {
+            if (i % 3 == 0) {
+                func_8000BB94_main(bg->sprite[i]);
+            }
+            bg->y[i] += 480.0f;
+        }
+        if (D_8010AC70_parasol_plummet > 0.0f && bg->y[i] >= 360.0f) {
+            bg->y[i] -= 480.0f;
+        }
+    }
+    if (((ParasolCameraData *)D_8010ABCC_parasol_plummet->data)->pos.z >= 0.0f) {
+        func_8000BC48_main(bg->sprite[3], 0x4000);
+    }
+}
+
+void func_80108DD0_parasol_plummet(void) {
+    s32 i;
+
+    D_8010AC70_parasol_plummet = 0.0f;
+    HuPrcSleep(30);
+    D_8010AC70_parasol_plummet = -4.0f;
+    HuPrcSleep(30);
+    D_8010AC70_parasol_plummet = 0.0f;
+    HuPrcSleep(30);
+    for (i = 0; i < 10; i++) {
+        D_8010AC70_parasol_plummet = i * -8.0f / 10.0f;
+        HuPrcVSleep();
+    }
+    while (D_8010AC66_parasol_plummet != 3) {
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 31; i++) {
+        D_8010AC70_parasol_plummet = (30.0f - i) * -8.0f / 30.0f;
+        HuPrcVSleep();
+    }
+    HuPrcSleep(15);
+    D_8010AC70_parasol_plummet = -4.0f;
+    HuPrcSleep(50);
+    D_8010AC70_parasol_plummet = 0.0f;
+    HuPrcSleep(30);
+    for (i = 0; i < 11; i++) {
+        D_8010AC70_parasol_plummet = i * 8.0f / 10.0f;
+        HuPrcVSleep();
+    }
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80108F6C_parasol_plummet(void) {
     s32 i;
