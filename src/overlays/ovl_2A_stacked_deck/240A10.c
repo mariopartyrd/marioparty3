@@ -2511,7 +2511,48 @@ void func_8010DBF4_stacked_deck(void) {
     omAddObj(580, 1, 0, -1, func_8010DAE4_stacked_deck)->work[0] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010DC2C_stacked_deck);
+typedef struct StackedDeckAnim {
+    /* 0x00 */ char unk00[6];
+    /* 0x06 */ s16 count;
+} StackedDeckAnim;
+extern StackedDeckAnim D_80110288_stacked_deck;
+
+void func_8010DC2C_stacked_deck(omObjData *obj) {
+    StackedDeckAnim *anim = &D_80110288_stacked_deck;
+    omObjData *target;
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        target = (&D_8010F838_stacked_deck[i])->obj;
+        if (target->work[1] == 0) {
+            break;
+        }
+    }
+    switch (D_80111120_stacked_deck) {
+        case 0:
+            break;
+        case 1:
+            obj->trans.x = target->trans.x;
+            obj->trans.y = 60.0f;
+            obj->trans.z = target->trans.z + 60.0f;
+            Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+            D_80111120_stacked_deck = 2;
+            if (!(GwPlayer[target->work[0]].stat & 1)) {
+                omVibrate(target->work[0], 20, 0, 20);
+            }
+            break;
+        case 2:
+            if (anim->count < 5) {
+                func_8001C258_main(obj->model[0], 4, 0);
+                anim->count++;
+            } else {
+                D_80111120_stacked_deck = 0;
+                anim->count = 0;
+                func_8001C258_main(obj->model[0], 4, 4);
+            }
+            break;
+    }
+}
 
 extern s16 D_8011028C_stacked_deck;
 void func_8010DC2C_stacked_deck(omObjData *);

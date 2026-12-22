@@ -224,9 +224,10 @@ void func_80105CE0_puddle_paddle(void) {
 }
 
 typedef struct PuddleTeam64 {
-    /* 0x00 */ char unk00[0x18];
+    /* 0x00 */ Vec vel;
+    /* 0x0C */ Vec drag;
     /* 0x18 */ f32 angle;
-    /* 0x1C */ char unk1C[4];
+    /* 0x1C */ f32 speed;
     /* 0x20 */ s8 count;
     /* 0x21 */ char unk21;
     /* 0x22 */ s16 player[2];
@@ -234,7 +235,12 @@ typedef struct PuddleTeam64 {
     /* 0x28 */ s16 onesSprite;
     /* 0x2A */ s16 score;
     /* 0x2C */ s16 leader;
-    /* 0x2E */ char unk2E[0x36];
+    /* 0x2E */ char unk2E[0x22];
+    /* 0x50 */ f32 baseX;
+    /* 0x54 */ f32 baseZ;
+    /* 0x58 */ char unk58[8];
+    /* 0x60 */ s16 timer;
+    /* 0x62 */ s16 timerMax;
 } PuddleTeam64; // sizeof 0x64
 
 typedef struct PuddlePlayer5C {
@@ -247,7 +253,7 @@ typedef struct PuddlePlayer5C {
     /* 0x11 */ s8 timer;
     /* 0x12 */ char unk12[0x36];
     /* 0x48 */ f32 unk48;
-    /* 0x4C */ char unk4C[4];
+    /* 0x4C */ f32 power;
     /* 0x50 */ s16 team;
     /* 0x52 */ s16 unk52;
     /* 0x54 */ s16 unk54;
@@ -626,9 +632,9 @@ void func_801073AC_puddle_paddle(omObjData *obj) {
 
 void *func_8010B8B4_puddle_paddle(omObjData *obj, s8 id, s16 arg2, s16 arg3);
 s16 func_8010BA04_puddle_paddle(s8 id, s32 arg1, s32 arg2, s32 arg3, s8 arg4);
-void func_8010A398_puddle_paddle(void);
+void func_8010A398_puddle_paddle();
 void func_80109BD4_puddle_paddle(void);
-void func_8010ABCC_puddle_paddle(void);
+void func_8010ABCC_puddle_paddle();
 void func_8010A224_puddle_paddle(void);
 void func_80107588_puddle_paddle(omObjData *obj);
 
@@ -1351,7 +1357,88 @@ void func_80109814_puddle_paddle(UnkPuddlePaddle *arg0, s16 arg1) {
     arg0->unk_0E = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010981C_puddle_paddle);
+typedef struct PuddleTeamCtrl {
+    /* 0x00 */ char unk00[5];
+    /* 0x05 */ s8 index;
+    /* 0x06 */ char unk06[0x36];
+    /* 0x3C */ PuddleTeam64 *team;
+} PuddleTeamCtrl;
+
+void func_8010981C_puddle_paddle(PuddleObjModelRef *ref, PuddleTeamCtrl *ctrl) {
+    PuddleTeam64 *team = ctrl->team;
+    PuddleSlot34 *slot = D_80111658_puddle_paddle->unk38;
+    PuddlePlayer5C *leader = &((PuddlePlayer5C *)D_80111654_puddle_paddle)[team->leader];
+    HmfModel *model[2];
+    Vec pos;
+    Vec otherPos;
+    Vec diff;
+    s16 nearest[2];
+    s16 i;
+    f32 best;
+    f32 angle;
+    leader->flags &= ~6;
+    if (leader->flags & 0x10) {
+        return;
+    }
+    if (!(D_80111658_puddle_paddle->state & 2)) {
+        return;
+    }
+    model[0] = &HmfModelData[ref->model[ctrl->index]];
+    pos.x = model[0]->pos.x;
+    pos.y = model[0]->pos.y;
+    pos.z = model[0]->pos.z;
+    best = 9999.0f;
+    nearest[0] = -1;
+    for (i = 0; i < 16; i++, slot++) {
+        if ((slot->active == 3) && (slot->type != 2)) {
+            model[1] = &HmfModelData[slot->model];
+            otherPos.x = model[1]->pos.x;
+            otherPos.y = model[1]->pos.y;
+            otherPos.z = model[1]->pos.z;
+            diff.x = otherPos.x - pos.x;
+            diff.y = otherPos.y - pos.y;
+            diff.z = otherPos.z - pos.z;
+            angle = (diff.x * diff.x) + (diff.z * diff.z);
+            if (angle != 0.0f) {
+                angle = HuSqrtf(angle);
+            } else {
+                angle = 0.0f;
+            }
+            if (angle < best) {
+                best = angle;
+                nearest[0] = i;
+            }
+        }
+    }
+
+    if (nearest[0] == (-1)) {
+        return;
+    }
+    model[1] = &HmfModelData[((PuddleSlot34 *)D_80111658_puddle_paddle->unk38)[nearest[0]].model];
+    otherPos.x = model[1]->pos.x;
+    otherPos.y = model[1]->pos.y;
+    otherPos.z = model[1]->pos.z;
+    diff.x = otherPos.x - pos.x;
+    diff.z = otherPos.z - pos.z;
+    angle = atan2df(-diff.z, diff.x) + 90.0f;
+    if (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    if (angle > 360.0f) {
+        angle -= 360.0f;
+    }
+    diff.x = model[0]->rot.y;
+    diff.y = angle;
+    func_80110BBC_puddle_paddle(&diff.x, &diff.y);
+    if (((diff.x - diff.y) > 0.0f) ? ((diff.x - diff.y) < 6.0f) : ((-(diff.x - diff.y)) < 6.0f)) {
+        return;
+    }
+    if ((diff.x - diff.y) > 0.0f) {
+        leader->flags |= 2;
+    } else if ((diff.x - diff.y) < 0.0f) {
+        leader->flags |= 4;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_80109BD4_puddle_paddle);
 
@@ -1387,9 +1474,249 @@ void func_8010A224_puddle_paddle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010A398_puddle_paddle);
+typedef struct PuddleBobWork {
+    /* 0x00 */ char unk00[0x1C];
+    /* 0x1C */ s16 timer;
+} PuddleBobWork;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_11_puddle_paddle/191240", func_8010ABCC_puddle_paddle);
+void func_8010A398_puddle_paddle(PuddleObjModelRef *ref, PuddleBobWork *work) {
+    PuddleTeam64 *team = D_80111650_puddle_paddle;
+    PuddlePlayer5C *pl;
+    HmfModel *boat;
+    f32 dx;
+    f32 dz;
+    f32 bob;
+    f32 shake;
+    s16 t;
+    s16 k;
+    for (t = 0; t < 2; t++, team++) {
+        boat = &HmfModelData[ref->model[t]];
+        team->speed = 0.0f;
+        for (k = 0; k < 2; k++) {
+            pl = &((PuddlePlayer5C *)D_80111654_puddle_paddle)[team->player[k]];
+            if ((GwPlayer[team->player[k]].stat & 1) && (team->player[k] != team->leader)) {
+                if (((((rand8() << 8) | rand8()) % (pl->unk52 + 1)) == 0) && (GwPlayer[team->leader].stat & 1)) {
+                    team->timer = 0;
+                    team->timerMax = (((rand8() << 8) | rand8()) % (pl->unk54 - 4)) + 5;
+                }
+                pl->flags &= ~6;
+                if ((++team->timer) > team->timerMax) {
+                    team->timer = team->timerMax;
+                    if (((PuddlePlayer5C *)D_80111654_puddle_paddle)[team->leader].flags & 4) {
+                        pl->flags |= 4;
+                    }
+                    if (((PuddlePlayer5C *)D_80111654_puddle_paddle)[team->leader].flags & 2) {
+                        pl->flags |= 2;
+                    }
+                } else {
+                    if (((PuddlePlayer5C *)D_80111654_puddle_paddle)[team->leader].flags & 4) {
+                        pl->flags |= 2;
+                    }
+                    if (((PuddlePlayer5C *)D_80111654_puddle_paddle)[team->leader].flags & 2) {
+                        pl->flags |= 4;
+                    }
+                }
+            }
+            if (pl->flags & 2) {
+                team->angle -= 2.0f;
+            } else if (pl->flags & 4) {
+                team->angle += 2.0f;
+            }
+            if (!(pl->power < 0.1f)) {
+                team->speed += pl->power;
+            }
+        }
+
+        if (team->angle < 0.0f) {
+            team->angle += 360.0f;
+        }
+        if (team->angle >= 360.0f) {
+            team->angle -= 360.0f;
+        }
+        boat->rot.y = team->angle;
+        dx = team->drag.x;
+        if (((team->vel.x > 0.0f) ? team->vel.x : -team->vel.x) > team->drag.x) {
+            team->vel.x = (team->vel.x > 0.0f) ? team->vel.x - dx : dx + team->vel.x;
+        } else {
+            team->vel.x = 0.0f;
+        }
+        dz = team->drag.z;
+        if (((team->vel.z > 0.0f) ? team->vel.z : -team->vel.z) > team->drag.z) {
+            dz = team->drag.z;
+            team->vel.z = (team->vel.z > 0.0f) ? team->vel.z - dz : dz + team->vel.z;
+        } else {
+            team->vel.z = 0.0f;
+        }
+        bob = work->timer / 120.0f;
+        if (bob > 1.0f) {
+            bob = 1.0f;
+        }
+        if ((++work->timer) > 120) {
+            work->timer = 0;
+        }
+        if (pl->flags & 0x10) {
+            shake = (((rand8() << 8) | rand8()) % 7 - 3) * 0.2f;
+            dx = shake * 100.0f * 0.2f;
+            shake = (((rand8() << 8) | rand8()) % 7 - 3) * 0.2f;
+            dz = shake * 100.0f * 0.2f;
+            boat->pos.x = dx + team->baseX;
+            boat->pos.z = dz + team->baseZ;
+        } else {
+            dx = (((sindf(team->angle) * 20.0f) * 5.0f) * team->speed) * 0.08f;
+            dz = (((cosdf(team->angle) * 20.0f) * 5.0f) * team->speed) * 0.08f;
+            boat->pos.x = dx + boat->pos.x;
+            boat->pos.z = dz + boat->pos.z;
+        }
+        boat->pos.y = (((sindf(bob * 180.0f) * 20.0f) * 5.0f) * 0.1f) + 170.0f;
+        if ((dx != 0.0f) & (dz != 0.0f)) {
+            team->vel.x += dx * 0.005f;
+            team->vel.z += dz * 0.005f;
+            team->drag.x = dx * 0.001f;
+            team->drag.z = dz * 0.001f;
+        }
+    }
+}
+
+s16 func_8000D550_main(s16, f32, f32, f32);
+void func_8010ABCC_puddle_paddle(PuddleObjModelRef *ref) {
+    HmfModel *boats[3];
+    Vec a;
+    Vec b;
+    Vec d;
+    f32 range;
+    PuddleSlot34 *slot;
+    PuddleTeam64 *team;
+    f32 len;
+    f32 dist;
+    s16 i;
+    s16 j;
+    s16 k;
+    s16 id;
+    boats[0] = &HmfModelData[ref->model[0]];
+    boats[1] = &HmfModelData[ref->model[1]];
+    if (((PuddleTeam64 *)D_80111650_puddle_paddle)[0].speed > ((PuddleTeam64 *)D_80111650_puddle_paddle)[1].speed) {
+        a.x = boats[1]->pos.x;
+        b.x = boats[0]->pos.x;
+        a.z = boats[1]->pos.z;
+        b.z = boats[0]->pos.z;
+    } else {
+        a.x = boats[0]->pos.x;
+        b.x = boats[1]->pos.x;
+        a.z = boats[0]->pos.z;
+        b.z = boats[1]->pos.z;
+    }
+    d.x = b.x - a.x;
+    d.z = b.z - a.z;
+    dist = HuSqrtf((d.x * d.x) + (d.z * d.z));
+    if (dist <= 300.0f) {
+        d.x = (d.x / dist) * 300.0f;
+        a.x = b.x - d.x;
+        d.z = (d.z / dist) * 300.0f;
+        a.z = b.z - d.z;
+    }
+    if (((PuddleTeam64 *)D_80111650_puddle_paddle)[0].speed > ((PuddleTeam64 *)D_80111650_puddle_paddle)[1].speed) {
+        boats[1]->pos.x = a.x;
+        boats[0]->pos.x = b.x;
+        boats[1]->pos.z = a.z;
+        boats[0]->pos.z = b.z;
+    } else {
+        boats[0]->pos.x = a.x;
+        boats[1]->pos.x = b.x;
+        boats[0]->pos.z = a.z;
+        boats[1]->pos.z = b.z;
+    }
+    for (i = 0; i < 2; i++) {
+        d.x = boats[i]->pos.x;
+        d.z = boats[i]->pos.z;
+        range = 700.0f;
+        len = 400.0f;
+        dist = HuSqrtf((d.x * d.x) + (d.z * d.z));
+        if (dist >= range) {
+            d.x = (d.x / dist) * range;
+            d.z = (d.z / dist) * range;
+        } else if (dist < len) {
+            d.x = len * (d.x / dist);
+            d.z = len * (d.z / dist);
+        }
+        boats[i]->pos.x = d.x;
+        boats[i]->pos.z = d.z;
+    }
+
+    for (i = 0; i < 2; i++) {
+        a.x = boats[i]->pos.x;
+        a.y = boats[i]->pos.y + 50.0f;
+        a.z = boats[i]->pos.z;
+        range = 120.00001f;
+        slot = D_80111658_puddle_paddle->unk38;
+        for (k = 0; k < 16; k++, slot++) {
+            if (slot->active == 0) {
+                continue;
+            }
+            if ((slot->active == 4) && (HmfModelData[slot->model].pos.y < 100.0f)) {
+                continue;
+            }
+            boats[2] = &HmfModelData[slot->model];
+            b.x = boats[2]->pos.x;
+            b.y = boats[2]->pos.y;
+            b.z = boats[2]->pos.z;
+            d.x = b.x - a.x;
+            d.y = b.y - a.y;
+            d.z = b.z - a.z;
+            if (slot->active < 3) {
+                if (slot->unk20 < ((d.y > 0.0f) ? (d.y) : (-d.y))) {
+                    continue;
+                }
+            }
+            len = (d.x * d.x) + (d.z * d.z);
+            dist = (len == 0.0f) ? (0.0f) : (HuSqrtf(len));
+            if (!(dist < (range + slot->unk20))) {
+                continue;
+            }
+            slot->active = 0;
+            func_8001C258_main(slot->model, 4, 4);
+            switch (slot->type) {
+                case 0:
+                    Hu3DModelScaleSet(func_8000D550_main(D_80111658_puddle_paddle->unk3C, b.x, b.y, b.z), 2.0f, 2.0f, 2.0f);
+                    ((PuddleTeam64 *)D_80111650_puddle_paddle)[i].score++;
+                    GwPlayer[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[0]].gameCoin += 1;
+                    GwPlayer[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[1]].gameCoin += 1;
+                    ((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[0]].active++;
+                    ((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[1]].active++;
+                    HuAudFXPlay(9);
+                    break;
+
+                case 1:
+                    Hu3DModelScaleSet(func_8000D550_main(D_80111658_puddle_paddle->unk3C, b.x, b.y, b.z), 2.0f, 2.0f, 2.0f);
+                    ((PuddleTeam64 *)D_80111650_puddle_paddle)[i].score += 5;
+                    GwPlayer[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[0]].gameCoin += 5;
+                    GwPlayer[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[1]].gameCoin += 5;
+                    ((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[0]].active += 5;
+                    ((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[1]].active += 5;
+                    HuAudFXPlay(0x15);
+                    break;
+
+                case 2:
+                    if (((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[0]].flags & 0x10) {
+                        break;
+                    }
+                    for (j = 0; j < 2; j++) {
+                        omVibrate(((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j], 20, 0, 20);
+                        ((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j]].flags |= 0x10;
+                        func_80109804_puddle_paddle((UnkPuddlePaddle *)(&((PuddlePlayer5C *)D_80111654_puddle_paddle)[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j]]), 0x29, 1);
+                        func_8004AC5C_main(GwPlayer[((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j]].chr + 0x95, ((PuddleTeam64 *)D_80111650_puddle_paddle)[i].player[j]);
+                        ((PuddleTeam64 *)D_80111650_puddle_paddle)[i].baseX = boats[i]->pos.x;
+                        ((PuddleTeam64 *)D_80111650_puddle_paddle)[i].baseZ = boats[i]->pos.z;
+                    }
+
+                    id = func_8010C42C_puddle_paddle(1);
+                    if (id != (-1)) {
+                        func_8010C4D0_puddle_paddle(id, boats[i]->pos.x, boats[i]->pos.y + 20.0f, boats[i]->pos.z, 0.0f, 0.0f, 0.0f, 1.2f, 0.0f);
+                    }
+                    break;
+            }
+        }
+    }
+}
 
 void func_801091F8_puddle_paddle();
 void func_8010981C_puddle_paddle();

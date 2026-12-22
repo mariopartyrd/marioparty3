@@ -28,7 +28,77 @@ extern void *D_80109B54_mgenter;
 extern s16 D_80109B44_mgenter;
 extern D_800CD1DC_main_Struct *D_800CD1DC_main;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgenter/46BB50", func_80108A60_mgenter);
+extern f32 D_80109AB0_mgenter;
+extern f32 D_80109B64_mgenter;
+extern f32 D_80109B78_mgenter;
+
+void func_80108A60_mgenter(void) {
+    f32 rx;
+    f32 ry;
+    f32 spd;
+    f32 len;
+    f32 s;
+
+    if (D_800D5558_main[1] & 0x10) {
+        osSyncPrintf("\t{\n\t{%4.1f,%4.1f,%4.1f},\n", CRot.x, CRot.y, CRot.z);
+        osSyncPrintf("\t{%4.1f,%4.1f,%4.1f},\n", Center.x, Center.y, Center.z);
+        osSyncPrintf("\t%4.1f,%4.1f\n\t},\n", CZoom, D_80109AB0_mgenter);
+    }
+    if (D_800CDA7C_main[1] & 8) {
+        CZoom = (D_800CDA7C_main[1] & 0x2000) ? CZoom + 30.0f : CZoom + 10.0f;
+    }
+    if ((D_800CDA7C_main[1] & 4) && CZoom - 10.0f != 0.0f) {
+        CZoom = (D_800CDA7C_main[1] & 0x2000) ? CZoom - 30.0f : CZoom - 10.0f;
+    }
+    if (D_800CDA7C_main[1] & 2) {
+        D_80109AB0_mgenter += 1.0f;
+    }
+    if (D_800CDA7C_main[1] & 1) {
+        D_80109AB0_mgenter -= 1.0f;
+    }
+    Hu3DCamSetPerspective(0, D_80109AB0_mgenter, D_80109B64_mgenter, D_80109B78_mgenter);
+    rx = CRot.x;
+    ry = CRot.y;
+    spd = (D_800CDA7C_main[1] & 0x2000) ? 5.0f : 2.0f;
+    ry += (-D_800CBB6E_main[1] / 30) * spd;
+    if (ry >= 360.0f) {
+        ry -= 360.0f;
+    } else if (ry < 0.0f) {
+        ry += 360.0f;
+    }
+    CRot.y = ry;
+    rx += (s8)(D_800D20A1_main[1] / 30) * spd;
+    if (rx >= 360.0f) {
+        rx -= 360.0f;
+    } else if (rx < 0.0f) {
+        rx += 360.0f;
+    }
+    CRot.x = rx;
+    spd = (D_800CDA7C_main[1] & 0x2000) ? 10.0f : 2.0f;
+    if (D_800CDA7C_main[1] & 0x800) {
+        Center.x += sindf(ry) * sindf(rx) * -spd;
+        Center.y += cosdf(rx) * -spd;
+        Center.z += cosdf(ry) * sindf(rx) * -spd;
+    } else if (D_800CDA7C_main[1] & 0x400) {
+        Center.x += sindf(ry) * sindf(rx) * spd;
+        Center.y += cosdf(rx) * spd;
+        Center.z += cosdf(ry) * sindf(rx) * spd;
+    } else if (D_800CDA7C_main[1] & 0x200) {
+        rx = gCameraList->pos.z - Center.z;
+        s = -(gCameraList->pos.x - Center.x);
+        len = 1.0f / HuSqrtf(rx * rx + s * s);
+        Center.x += rx * len * spd;
+        Center.y += 0.0f;
+        Center.z += s * len * spd;
+    } else if (D_800CDA7C_main[1] & 0x100) {
+        rx = -(gCameraList->pos.z - Center.z);
+        s = gCameraList->pos.x - Center.x;
+        len = 1.0f / HuSqrtf(rx * rx + s * s);
+        Center.x += rx * len * spd;
+        Center.y += 0.0f;
+        Center.z += s * len * spd;
+    }
+}
 
 extern s8 D_80109AB4_mgenter;
 extern Vec D_80109B88_mgenter;

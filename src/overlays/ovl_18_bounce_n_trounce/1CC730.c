@@ -1341,7 +1341,7 @@ void func_80109018_bounce_n_trounce(omObjData *obj, s8 *stickX, s8 *stickY, u16 
     }
 }
 
-void func_80109804_bounce_n_trounce(omObjData *, s32);
+s32 func_80109804_bounce_n_trounce(omObjData *, s32);
 
 void func_80109478_bounce_n_trounce(omObjData *obj) {
     omObjData *targets[4];
@@ -1409,7 +1409,60 @@ void func_80109478_bounce_n_trounce(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80109804_bounce_n_trounce);
+s16 func_8010AB1C_bounce_n_trounce(f32 x, f32 z);
+
+s32 func_80109804_bounce_n_trounce(omObjData *obj, s32 nextAction) {
+    BntAiWork *work = obj->data;
+    s16 cell = func_8010AB1C_bounce_n_trounce(obj->trans.x, obj->trans.z);
+    s16 target = func_8010AB1C_bounce_n_trounce(work->target->trans.x, work->target->trans.z);
+    s16 mid;
+
+    if (abs(cell - target) == 1 || abs(cell - target) == 3) {
+        return 0;
+    }
+    if (cell == 0 || cell == 2 || cell == 6 || cell == 8) {
+        if (abs(cell - target) != 2 && abs(cell - target) != 6) {
+            return 0;
+        }
+        if (cell - target == -2) {
+            mid = cell + 1;
+            if (((BounceTrounceWork48 *)D_8010AED8_bounce_n_trounce[mid]->data)->state != 1) {
+                work->action = 5;
+                work->nextAction = nextAction;
+                work->destX = D_8010ABEC_bounce_n_trounce[mid].x;
+                work->destY = D_8010ABF0_bounce_n_trounce[mid].x;
+                work->destZ = D_8010ABF4_bounce_n_trounce[mid].x;
+            }
+        } else if (cell - target == -6) {
+            mid = cell + 3;
+            if (((BounceTrounceWork48 *)D_8010AED8_bounce_n_trounce[mid]->data)->state != 1) {
+                work->action = 5;
+                work->nextAction = nextAction;
+                work->destX = D_8010ABEC_bounce_n_trounce[mid].x;
+                work->destY = D_8010ABF0_bounce_n_trounce[mid].x;
+                work->destZ = D_8010ABF4_bounce_n_trounce[mid].x;
+            }
+        } else if (cell - target == 2) {
+            mid = cell - 1;
+            if (((BounceTrounceWork48 *)D_8010AED8_bounce_n_trounce[mid]->data)->state != 1) {
+                work->action = 5;
+                work->nextAction = nextAction;
+                work->destX = D_8010ABEC_bounce_n_trounce[mid].x;
+                work->destY = D_8010ABF0_bounce_n_trounce[mid].x;
+                work->destZ = D_8010ABF4_bounce_n_trounce[mid].x;
+            }
+        } else if (cell - target == 6) {
+            mid = cell - 3;
+            if (((BounceTrounceWork48 *)D_8010AED8_bounce_n_trounce[mid]->data)->state != 1) {
+                work->action = 5;
+                work->nextAction = nextAction;
+                work->destX = D_8010ABEC_bounce_n_trounce[mid].x;
+                work->destY = D_8010ABF0_bounce_n_trounce[mid].x;
+                work->destZ = D_8010ABF4_bounce_n_trounce[mid].x;
+            }
+        }
+    }
+}
 
 s16 func_80109A00_bounce_n_trounce(omObjData *obj) {
     f32 dist[9]; /* unused, but the original stack frame has room for it */
