@@ -136,7 +136,73 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_8
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105F70_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80106428_game_guys_roulette);
+typedef struct RouletteFiles6 {
+    s32 v[6];
+} RouletteFiles6;
+typedef struct RouletteFiles8 {
+    s32 v[8];
+} RouletteFiles8;
+extern RouletteFiles6 D_8010A6C0_game_guys_roulette;
+extern RouletteFiles8 D_8010A6D8_game_guys_roulette;
+extern RouletteParams D_8010A930_game_guys_roulette;
+extern RouletteParams D_8010A950_game_guys_roulette;
+extern RouletteParams D_8010A970_game_guys_roulette;
+extern RouletteParams D_8010A990_game_guys_roulette;
+extern RouletteParams D_8010A9B0_game_guys_roulette[6];
+extern RouletteParams D_8010AA70_game_guys_roulette;
+extern RouletteParams D_8010AA90_game_guys_roulette;
+extern RouletteParams D_8010AAB0_game_guys_roulette;
+extern s16 D_8010AAD0_game_guys_roulette[3];
+void func_80108A14_game_guys_roulette(u8 *, s32, u16);
+void func_80108A6C_game_guys_roulette(RouletteParams *, s32, s32, s32, s32, s32, f32, f32);
+void func_80108A9C_game_guys_roulette(RouletteParams *, s32);
+void func_801085A4_game_guys_roulette(omObjData *);
+
+void func_80106428_game_guys_roulette(omObjData *obj) {
+    RouletteFiles6 files = D_8010A6C0_game_guys_roulette;
+    u8 chr = GwPlayer[D_8010AAD6_game_guys_roulette.player].chr;
+    RouletteFiles8 chrFiles = D_8010A6D8_game_guys_roulette;
+    s16 anim;
+    u8 i;
+
+    func_80108A14_game_guys_roulette((u8 *)&D_8010A930_game_guys_roulette, 0x630000, 0x4008);
+    func_80108A6C_game_guys_roulette(&D_8010A930_game_guys_roulette, 1000, 0, 0, 0x140, 0xF0, 1.0f, 1.0f);
+    func_80108A9C_game_guys_roulette(&D_8010A930_game_guys_roulette, 1);
+    func_80108A14_game_guys_roulette((u8 *)&D_8010A950_game_guys_roulette, 0x630001, 0x4008);
+    func_80108A6C_game_guys_roulette(&D_8010A950_game_guys_roulette, 900, 0, 0, 0x140, 0x80, 1.0f, 1.0f);
+    func_80108A9C_game_guys_roulette(&D_8010A950_game_guys_roulette, 0);
+    func_80108A14_game_guys_roulette((u8 *)&D_8010A970_game_guys_roulette, 0x630002, 0x4008);
+    func_80108A6C_game_guys_roulette(&D_8010A970_game_guys_roulette, 900, 0, 0, 0x140, 0x80, 1.0f, 1.0f);
+    func_80108A9C_game_guys_roulette(&D_8010A970_game_guys_roulette, 0);
+    func_80108A14_game_guys_roulette((u8 *)&D_8010A990_game_guys_roulette, 0x630003, 8);
+    func_80108A6C_game_guys_roulette(&D_8010A990_game_guys_roulette, 800, 0xF2, 0x10, 0x36, 0x90, 1.0f, 1.0f);
+    func_80108A9C_game_guys_roulette(&D_8010A990_game_guys_roulette, 1);
+    for (i = 0; i < 6; i++) {
+        func_80108A14_game_guys_roulette((u8 *)&D_8010A9B0_game_guys_roulette[i], files.v[i] | 0x630000, 8);
+        func_80108A6C_game_guys_roulette(&D_8010A9B0_game_guys_roulette[i], 700, 0xF6, i * 22 + 22, 0x16, 0x16, 1.0f, 1.0f);
+        func_80108A9C_game_guys_roulette(&D_8010A9B0_game_guys_roulette[i], 0);
+    }
+    func_80108A14_game_guys_roulette((u8 *)&D_8010AA70_game_guys_roulette, chrFiles.v[chr] | 0x210000, 8);
+    func_80108A6C_game_guys_roulette(&D_8010AA70_game_guys_roulette, 600, 0xCE, 1, 0x2E, 0x2E, 1.0f, 1.0f);
+    func_80108A9C_game_guys_roulette(&D_8010AA70_game_guys_roulette, 0);
+    func_80108A14_game_guys_roulette((u8 *)&D_8010AA90_game_guys_roulette, 0x21001A, 8);
+    func_80108A6C_game_guys_roulette(&D_8010AA90_game_guys_roulette, 500, 0x18, 0x10, 0xC, 0xC, 1.0f, 1.0f);
+    func_80108A9C_game_guys_roulette(&D_8010AA90_game_guys_roulette, 1);
+    func_80108A14_game_guys_roulette((u8 *)&D_8010AAB0_game_guys_roulette, 0x21001B, 8);
+    func_80108A6C_game_guys_roulette(&D_8010AAB0_game_guys_roulette, 500, 0x24, 0x10, 0xC, 0xC, 1.0f, 1.0f);
+    func_80108A9C_game_guys_roulette(&D_8010AAB0_game_guys_roulette, 1);
+    anim = func_8000B838_main(0x31);
+    D_8010AAD0_game_guys_roulette[0] = InitEspriteSlot(anim, 0, 1);
+    func_8000BBD4_main(D_8010AAD0_game_guys_roulette[0], 0x36, 0x16);
+    func_8000BCC8_main(D_8010AAD0_game_guys_roulette[0], 500);
+    D_8010AAD0_game_guys_roulette[1] = InitEspriteSlot(anim, 0, 1);
+    func_8000BBD4_main(D_8010AAD0_game_guys_roulette[1], 0x42, 0x16);
+    func_8000BCC8_main(D_8010AAD0_game_guys_roulette[1], 500);
+    D_8010AAD0_game_guys_roulette[2] = InitEspriteSlot(anim, 0, 1);
+    func_8000BBD4_main(D_8010AAD0_game_guys_roulette[2], 0x4E, 0x16);
+    func_8000BCC8_main(D_8010AAD0_game_guys_roulette[2], 500);
+    obj->func = func_801085A4_game_guys_roulette;
+}
 
 void func_801068E8_game_guys_roulette(omObjData *arg0) {
     *arg0->model = func_8000B108_main(0xA0063, 0x2B9);

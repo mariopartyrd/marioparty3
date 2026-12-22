@@ -590,7 +590,70 @@ void func_80107188_mgresultboard(void) {
     func_8000BBD4_main(InitEspriteSlot(func_8000B838_main(0x180009), 0, 0), 0xA0, 0x20);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultboard/4E6DC0", func_80107234_mgresultboard);
+extern u8 D_8010AD24_mgresultboard[];
+
+void func_80107234_mgresultboard(void) {
+    s32 rank[4];
+    s32 score[2];
+    PlayerResult temp;
+    s32 i;
+    s32 j;
+    s32 n;
+    s32 place;
+    s32 count;
+
+    for (i = 0; i < 4; i++) {
+        D_8010B048_mgresultboard[i].idx = i;
+        D_8010B048_mgresultboard[i].unk_01 = 0;
+        D_8010B048_mgresultboard[i].unk_03 = 0;
+        D_8010B048_mgresultboard[i].unk_02 = GwPlayer[i].chr;
+        D_8010B048_mgresultboard[i].score = GwPlayer[i].star;
+        D_8010B048_mgresultboard[i].coin = GwPlayer[i].coin;
+        D_8010B048_mgresultboard[i].gameCoin = GwPlayer[i].gameCoin;
+        D_8010B048_mgresultboard[i].gameCoin += GwPlayer[i].bonusCoin;
+        D_8010B048_mgresultboard[i].bonusCoin = GwPlayer[i].bonusCoin;
+    }
+    for (i = 0; i < 3; i++) {
+        for (j = i + 1; j < 4; j++) {
+            score[0] = D_8010B048_mgresultboard[i].score * 1000 + D_8010B048_mgresultboard[i].coin;
+            score[1] = D_8010B048_mgresultboard[j].score * 1000 + D_8010B048_mgresultboard[j].coin;
+            if (score[0] < score[1]) {
+                temp = D_8010B048_mgresultboard[i];
+                D_8010B048_mgresultboard[i] = D_8010B048_mgresultboard[j];
+                D_8010B048_mgresultboard[j] = temp;
+            } else if (score[0] == score[1] && D_8010B048_mgresultboard[i].idx > D_8010B048_mgresultboard[j].idx) {
+                temp = D_8010B048_mgresultboard[i];
+                D_8010B048_mgresultboard[i] = D_8010B048_mgresultboard[j];
+                D_8010B048_mgresultboard[j] = temp;
+            }
+        }
+    }
+    n = 0;
+    D_8010B048_mgresultboard[0].unk_01 = 0;
+    D_8010B048_mgresultboard[0].unk_03 = D_8010AD24_mgresultboard[0];
+    for (i = 1; i < 4; i++) {
+        score[0] = D_8010B048_mgresultboard[i - 1].score * 1000 + D_8010B048_mgresultboard[i - 1].coin;
+        score[1] = D_8010B048_mgresultboard[i].score * 1000 + D_8010B048_mgresultboard[i].coin;
+        n += score[0] != score[1];
+        D_8010B048_mgresultboard[i].unk_01 = n;
+    }
+    place = 0;
+    count = 0;
+    for (j = 0; j < 4; j++) {
+        for (i = 0; i < 4; i++) {
+            if (j == D_8010B048_mgresultboard[i].unk_01) {
+                count++;
+                rank[i] = place;
+            }
+        }
+        place += count;
+        count = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        D_8010B048_mgresultboard[i].unk_01 = rank[i];
+        D_8010B048_mgresultboard[i].unk_03 = D_8010AD24_mgresultboard[rank[i]];
+    }
+}
 
 extern s32 D_8010AFA8_mgresultboard;
 extern omObjData *D_8010AFA0_mgresultboard;

@@ -2838,7 +2838,56 @@ void func_8010DD5C_duel10(Duel10SprWork *work) {
     HuMemMemoryFreePerm(work);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010DDA4_duel10);
+s16 func_8010DDA4_duel10(s32 player) {
+    DuelItemWindow *back;
+    DuelItemWindow *frame;
+    void *data;
+    s16 size[2];
+    s16 win;
+    s16 choice;
+
+    func_8004A9DC_main(0x60);
+    back = func_800F4528_name_81(1, 0);
+    data = DataRead(0x13025D);
+    back->sprites[0] = func_80055810_main(data);
+    func_80055024_main(back->group, 0, back->sprites[0], 0);
+    HuSprPriSet(back->group, 0, 9);
+    HuSprAttrSet(back->group, 0, 0x1000);
+    func_80054904_main(back->group, 0, 0xA0, 0x78);
+    HuSprScaleSet(back->group, 0, 40.0f, 30.0f);
+    func_80055484_main(back->group, 0, 0, 0, 0, 0xC0);
+    DataClose(data);
+    frame = func_800F4528_name_81(1, 0);
+    data = DataRead(0x130009);
+    frame->sprites[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(frame->group, 0, frame->sprites[0], 0);
+    HuSprPriSet(frame->group, 0, 8);
+    HuSprAttrSet(frame->group, 0, 0x1000);
+    func_80054904_main(frame->group, 0, 0xA0, 0x78);
+    func_80055420_main(frame->group, 0, 0x89, 0xCA, 0xB2);
+    func_80060394_main(1, size, 0x253A);
+    win = func_8005A968_main(0xA0 - size[0] / 2, 0x78 - size[1] / 2, size[0], size[1], 0, 2);
+    func_8005BE30_main(win, 5);
+    func_8005BEE0_main(win, 0);
+    func_80060144_main(win);
+    func_8005C060_main(win, 7, 0, 0, 0xE0);
+    func_8005C060_main(win, 0, 0x89, 0xCA, 0xB2);
+    func_8005C060_main(win, 4, 0, 0x80, 0);
+    func_8005FBF8_main(win, 0x89, 0xCA, 0xB2);
+    func_8005B43C_main(win, 0x253A, -1, -1);
+    func_8005BDFC_main(win, 0);
+    while (func_8005E0C0_main(win) != 0) {
+        HuPrcVSleep();
+    }
+    func_8005FE54_main(win, 1 << player);
+    choice = func_8005E1D8_main(win, 0, 0);
+    func_8005F364_main(win);
+    func_8004A9DC_main(0x7F);
+    func_800F4584_name_81(back);
+    func_800F4584_name_81(frame);
+    return choice == 1;
+}
 
 extern u8 D_800CC0BA_main;
 extern u8 D_801149D3_duel10;

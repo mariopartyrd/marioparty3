@@ -154,7 +154,47 @@ void func_80105E1C_all_fired_up(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80105F5C_all_fired_up);
+extern Vec D_80109B58_all_fired_up[21];
+
+void func_80105F5C_all_fired_up(void) {
+    s32 i;
+
+    for (i = 0; i < 15; i++) {
+        D_80109B58_all_fired_up[i].y = (u8)(rand8() % 200) * 3 + 1200.0f;
+    }
+    D_80109B58_all_fired_up[0].x = D_80109B58_all_fired_up[0].z = 0.0f;
+    D_80109B58_all_fired_up[1].x = sindf(0.0f) * 80.0f;
+    D_80109B58_all_fired_up[1].z = cosdf(0.0f) * 80.0f;
+    D_80109B58_all_fired_up[2].x = sindf(60.0f) * 80.0f;
+    D_80109B58_all_fired_up[2].z = cosdf(60.0f) * 80.0f;
+    D_80109B58_all_fired_up[3].x = sindf(120.0f) * 80.0f;
+    D_80109B58_all_fired_up[3].z = cosdf(120.0f) * 80.0f;
+    D_80109B58_all_fired_up[4].x = sindf(180.0f) * 80.0f;
+    D_80109B58_all_fired_up[4].z = cosdf(180.0f) * 80.0f;
+    D_80109B58_all_fired_up[5].x = sindf(240.0f) * 80.0f;
+    D_80109B58_all_fired_up[5].z = cosdf(240.0f) * 80.0f;
+    D_80109B58_all_fired_up[6].x = sindf(300.0f) * 80.0f;
+    D_80109B58_all_fired_up[6].z = cosdf(300.0f) * 80.0f;
+    D_80109B58_all_fired_up[7].x = sindf(0.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[7].z = cosdf(0.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[8].x = sindf(45.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[8].z = cosdf(45.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[9].x = sindf(90.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[9].z = cosdf(90.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[10].x = sindf(135.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[10].z = cosdf(135.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[11].x = sindf(180.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[11].z = cosdf(180.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[12].x = sindf(225.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[12].z = cosdf(225.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[13].x = sindf(270.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[13].z = cosdf(270.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[14].x = sindf(315.0f) * 80.0f * 2.0f;
+    D_80109B58_all_fired_up[14].z = cosdf(315.0f) * 80.0f * 2.0f;
+    for (i = 15; i < 21; i++) {
+        D_80109B58_all_fired_up[i].x = D_80109B58_all_fired_up[i].y = D_80109B58_all_fired_up[i].z = 0.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106348_all_fired_up);
 
