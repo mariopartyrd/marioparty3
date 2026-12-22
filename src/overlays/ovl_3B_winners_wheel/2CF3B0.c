@@ -164,6 +164,8 @@ typedef struct WwPlayerWork {
     /* 0x10 */ Vec pos;
 } WwPlayerWork;
 
+void func_80107F4C_winners_wheel(omObjData *);
+
 void func_801059A0_winners_wheel(void) {
     omInitObjMan(30, 10);
     Hu3DAnimInit(16);
@@ -619,7 +621,40 @@ void func_80107CB4_winners_wheel(void) {
     func_8001C624_main(D_8010A4B8_winners_wheel[1]->model[0], HmfModelData[D_8010A4B8_winners_wheel[1]->motion[3]].unk02, 0, 10, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80107D50_winners_wheel);
+void func_80107D50_winners_wheel(void) {
+    omObjData *obj;
+    WinnersWheelSpinWork *work;
+    f32 x;
+    f32 y;
+    s32 attr;
+    s32 i;
+
+    obj = omAddObj(0xFF, 18, 0, -1, func_80107F4C_winners_wheel);
+    work = obj->data = HuMemAllocTag(sizeof(WinnersWheelSpinWork), 0x7918);
+    D_8010A4C0_winners_wheel = obj;
+    attr = 0x6BD;
+    work->speed = 0.0f;
+    work->flags = 0x20;
+    work->laps = 0;
+    work->result = 0;
+    for (i = 0; i < 18; i++) {
+        work->rotY[i] = i * 20.0f;
+        work->unk4C[i] = work->rotY[i];
+        if (i == 0) {
+            obj->model[0] = func_8000B108_main(0x5C0005, attr);
+            x = sindf(work->rotY[0]) * -10.5f;
+            y = cosdf(work->rotY[0]) * -10.5f;
+            omSetTra(obj, x, y, 0.0f);
+            omSetRot(obj, 0.0f, 0.0f, -work->rotY[0]);
+        } else {
+            obj->model[i] = Hu3DModelLink(obj->model[0]);
+            x = sindf(work->rotY[i]) * -10.5f;
+            y = cosdf(work->rotY[i]) * -10.5f;
+            Hu3DModelPosSet(obj->model[i], x, y, 0.0f);
+            Hu3DModelRotSet(obj->model[i], 0.0f, 0.0f, -work->rotY[i]);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80107F4C_winners_wheel);
 
