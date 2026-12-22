@@ -695,7 +695,98 @@ void func_80106E78_thwomp_pull(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_80107FF4_thwomp_pull);
+typedef struct ThwompSprSlot {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[0x1E];
+} ThwompSprSlot; // sizeof 0x24
+extern ThwompSprSlot *D_800CD1DC_main;
+extern Gfx D_8010ED90_thwomp_pull[];
+extern Gfx *gMainGfxPos;
+
+typedef struct ThwompWipeView {
+    /* 0x00 */ s32 left[2];
+    /* 0x08 */ s32 right[2];
+    /* 0x10 */ f32 scaleX[2];
+    /* 0x18 */ f32 posX[2];
+    /* 0x20 */ f32 scaleY[2];
+    /* 0x28 */ f32 posY[2];
+    /* 0x30 */ s32 dsdx[2];
+    /* 0x38 */ s32 dtdy[2];
+} ThwompWipeView;
+
+void func_80107FF4_thwomp_pull(s16 *x0, s16 *y0, s16 *x1, s16 *y1) {
+    ThwompWipeView view;
+    HuSprite *spr;
+    HuSprite_Unk84_Unk00_Struct *tex;
+    s32 row;
+    s32 col;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        view.scaleX[i] = (x1[i] - x0[i]) / 160.0;
+        view.posX[i] = x0[i];
+        view.dsdx[i] = 1.0 / view.scaleX[i] * 1024.0;
+        view.scaleY[i] = (y1[i] - y0[i]) / 240.0;
+        view.posY[i] = y0[i];
+        view.dtdy[i] = 1.0 / view.scaleY[i] * 1024.0;
+        view.left[i] = i != 0 ? 180 : 0;
+        view.right[i] = i != 0 ? 320 : 140;
+    }
+    if (D_8010F588_thwomp_pull > 0.0f && D_8010F566_thwomp_pull < 2) {
+        f32 rate = D_8010F588_thwomp_pull;
+        f32 inv = 1.0f - rate;
+
+        i = D_8010F566_thwomp_pull;
+        view.left[i] = view.left[i] * inv + rate * 0.0f;
+        view.right[i] = view.right[i] * inv + rate * 320.0f;
+        if (i == 0) {
+            view.left[1] = view.left[1] * inv + rate * 318.0f;
+            view.right[1] = view.right[1] * inv + rate * 320.0f;
+        } else {
+            view.left[0] = view.left[0] * inv + rate * 0.0f;
+            view.right[0] = view.right[0] * inv + rate * 2.0f;
+        }
+    }
+    gSPDisplayList(gMainGfxPos++, D_8010ED90_thwomp_pull);
+    gDPSetTextureLUT(gMainGfxPos++, G_TT_RGBA16);
+    spr = HuSprGet(D_800CD1DC_main[D_8010F590_thwomp_pull[0]].unk04, 0);
+    tex = &spr->unk_84->unk00[spr->unk_90];
+    gDPLoadTLUT_pal256(gMainGfxPos++, spr->unk_84->unk0C);
+    for (row = 0; row < 3; row++) {
+        f32 top = row * 40;
+        f32 bottom = top + 40.0f + (row == 2 ? -0.75 : 1.0);
+
+        for (col = 0; col < 4; col++) {
+            f32 left = col * 40;
+            f32 right = left + 40.0f + (col < 3 ? 1.0f : 0.0f);
+
+            gDPLoadTextureTile(gMainGfxPos++, tex->unk00, G_IM_FMT_CI, G_IM_SIZ_8b, 160, 0, (s32)left, (s32)top, (s32)right, (s32)bottom, 0, 0, 0, 0, 0, 0, 0);
+            for (i = 0; i < 2; i++) {
+                s32 xl;
+                s32 yl;
+                s32 xh;
+                s32 yh;
+
+                if (D_8010F588_thwomp_pull == 1.0f && i != D_8010F566_thwomp_pull) {
+                    continue;
+                }
+                xl = (left * view.scaleX[i] + view.posX[i]) * 4.0f;
+                yl = ((top - 1.0f) * view.scaleY[i] + view.posY[i]) * 4.0f;
+                xh = (right * view.scaleX[i] + view.posX[i]) * 4.0f;
+                yh = ((bottom - 1.0f) * view.scaleY[i] + view.posY[i]) * 4.0f;
+                if (xl > 1280 || yl > 960) {
+                    continue;
+                }
+                if (xh < 0 || yh < 0) {
+                    continue;
+                }
+                gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, view.left[i], 0, view.right[i], 240);
+                gSPScisTextureRectangle(gMainGfxPos++, xl, yl, xh, yh, 0, left * 32.0f, top * 32.0f, view.dsdx[i], view.dtdy[i]);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_08_thwomp_pull/14A810", func_801089B4_thwomp_pull);
 

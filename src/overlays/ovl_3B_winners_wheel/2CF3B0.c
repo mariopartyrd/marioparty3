@@ -159,7 +159,9 @@ typedef struct WwGuardWork {
 } WwGuardWork;
 
 typedef struct WwPlayerWork {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ s32 unk04;
+    /* 0x08 */ s32 unk08;
     /* 0x0C */ f32 scale;
     /* 0x10 */ Vec pos;
 } WwPlayerWork;
@@ -497,7 +499,65 @@ void func_80106750_winners_wheel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_8010677C_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80106910_winners_wheel);
+extern s16 D_8010A4AC_winners_wheel[];
+void func_80106D2C_winners_wheel(omObjData *);
+s16 func_80017AD8_main(s32);
+
+void func_80106910_winners_wheel(void) {
+    s32 unused[8] = { 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 0xA2, 3 };
+    s32 modelFile[8] = { 0xA0, 0xA0, 0xA0, 0xA0, 0xA0, 0xA0, 0xA0, 0 };
+    s32 motionFile[8][4] = {
+        { 0, 0x8C, 0x2F, 0x36 },
+        { 0, 0x8C, 0x2F, 0x36 },
+        { 0, 0x8C, 0x2F, 0x36 },
+        { 0, 0x8C, 0x2F, 0x36 },
+        { 0, 0x8C, 0x2F, 0x36 },
+        { 0, 0x8C, 0x2F, 0x36 },
+        { 0, 0x8C, 0x2F, 0x36 },
+        { 0, 0x8C, 0x2F, 0x36 },
+    };
+    s32 faceFile0[8] = { 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0xA4, 0x1B };
+    s32 faceFile2[8] = { 0xA6, 0xA6, 0xA6, 0xA6, 0xA6, 0xA6, 0xA6, 0x1D };
+    s32 faceFile1[8] = { 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0xA5, 0x1C };
+    omObjData *obj;
+    WwPlayerWork *work;
+    s32 dir;
+    s16 chr;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            D_8010A48C_winners_wheel = i;
+            break;
+        }
+    }
+    obj = omAddObj(80, 5, 10, -1, func_80106D2C_winners_wheel);
+    obj->data = HuMemAllocTag(sizeof(WwPlayerWork), 0x7918);
+    D_8010A4B4_winners_wheel = obj;
+    work = obj->data;
+    work->unk04 = 0;
+    work->flags = 0;
+    work->unk08 = 0;
+    work->scale = 0.93f;
+    chr = GwPlayer[D_8010A48C_winners_wheel].chr;
+    dir = D_8010A28C_winners_wheel[chr] << 16;
+    obj->model[0] = func_8000B108_main(dir | modelFile[chr], 0x6C9);
+    work->pos.x = -170.0f;
+    work->pos.y = -125.0f;
+    work->pos.z = 230.0f;
+    omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
+    omSetRot(obj, 0.0f, 0.0f, 0.0f);
+    omSetSca(obj, 1.0f, 1.0f, 1.0f);
+    for (i = 0; i < 4; i++) {
+        func_8000B460_main(obj, i, func_80017BB8_main(chr, motionFile[chr][i]));
+    }
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C814_main(obj->model[0], 2, 2);
+    D_8010A4AC_winners_wheel[0] = func_80017790_main(obj->model[0], 1, D_8010A2AE_winners_wheel[chr * 2], dir | faceFile0[chr]);
+    D_8010A4AC_winners_wheel[1] = func_80017AD8_main(dir | faceFile1[chr]);
+    D_8010A4AC_winners_wheel[2] = func_80017AD8_main(dir | faceFile2[chr]);
+    func_8001C514_main(obj->model[0]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80106D2C_winners_wheel);
 
@@ -823,7 +883,70 @@ void func_801089C8_winners_wheel(void) {
     omAddPrcObj(func_801089F4_winners_wheel, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801089F4_winners_wheel);
+void func_801089F4_winners_wheel(void) {
+    WinnersWheelSpinWork *work = D_8010A4C0_winners_wheel->data;
+    f32 x;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 18; i++) {
+        if (i == 0) {
+            x = sindf(work->rotY[0]);
+            omSetTra(D_8010A4C0_winners_wheel, x, cosdf(work->rotY[0]), 0.0f);
+        } else {
+            x = sindf(work->rotY[i]);
+            Hu3DModelPosSet(D_8010A4C0_winners_wheel->model[i], x, cosdf(work->rotY[i]), 0.0f);
+        }
+    }
+    while (TRUE) {
+        func_8001C258_main(D_8010A4C0_winners_wheel->model[0], 4, 0);
+        func_8001C258_main(D_8010A4C0_winners_wheel->model[1], 4, 0);
+        func_8001C258_main(D_8010A4C0_winners_wheel->model[2], 4, 0);
+        func_8001C258_main(D_8010A4C0_winners_wheel->model[3], 4, 0);
+        func_8001C258_main(D_8010A4C0_winners_wheel->model[4], 4, 0);
+        func_8001C258_main(D_8010A4C0_winners_wheel->model[5], 4, 0);
+        func_8001C258_main(D_8010A4C0_winners_wheel->model[6], 4, 0);
+        func_8001C258_main(D_8010A4C0_winners_wheel->model[7], 4, 0);
+        for (i = 0; i < 36; i++) {
+            work->rotY[0] = i * 20.0f;
+            work->rotY[1] = 340.0f - i * 20.0f;
+            work->rotY[2] = i * 20.0f + 180.0f;
+            work->rotY[3] = 160.0f - i * 20.0f;
+            work->rotY[4] = i * 20.0f + 100.0f;
+            work->rotY[5] = 80.0f - i * 20.0f;
+            work->rotY[6] = i * 20.0f + 280.0f;
+            work->rotY[7] = 260.0f - i * 20.0f;
+            x = sindf(work->rotY[0]);
+            omSetTra(D_8010A4C0_winners_wheel, x, cosdf(work->rotY[0]), -1.0f);
+            for (j = 1; j < 8; j++) {
+                x = sindf(work->rotY[j]);
+                Hu3DModelPosSet(D_8010A4C0_winners_wheel->model[j], x, cosdf(work->rotY[j]), -1.0f);
+            }
+            HuPrcSleep(1);
+        }
+        for (i = 0; i < 18; i++) {
+            work->rotY[i] = i * 20.0f;
+            if (i == 0) {
+                x = sindf(work->rotY[0]);
+                omSetTra(D_8010A4C0_winners_wheel, x, cosdf(work->rotY[0]), 0.0f);
+            } else {
+                x = sindf(work->rotY[i]);
+                Hu3DModelPosSet(D_8010A4C0_winners_wheel->model[i], x, cosdf(work->rotY[i]), 0.0f);
+            }
+            func_8001C258_main(D_8010A4C0_winners_wheel->model[i], 4, 0);
+        }
+        for (j = 0; j < 8; j++) {
+            for (i = 0; i < 18; i++) {
+                func_8001C258_main(D_8010A4C0_winners_wheel->model[i], 4, 0);
+            }
+            HuPrcSleep(1);
+            for (i = 0; i < 18; i++) {
+                func_8001C258_main(D_8010A4C0_winners_wheel->model[i], 4, 4);
+            }
+            HuPrcSleep(1);
+        }
+    }
+}
 
 void func_80108E80_winners_wheel(void) {
     omObjData *obj = D_8010A4C0_winners_wheel;
@@ -986,18 +1109,6 @@ void func_801095E4_winners_wheel(omObjData *obj) {
         }
     }
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A2E8_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A308_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A328_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A3A8_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A3C8_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A3E8_winners_wheel);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A408_winners_wheel);
 
