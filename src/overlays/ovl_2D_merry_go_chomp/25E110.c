@@ -127,7 +127,9 @@ typedef struct MerryGoChompPathPoint {
     /* 0x00 */ f32 x;
     /* 0x04 */ f32 z;
     /* 0x08 */ f32 rotY;
-    /* 0x0C */ char unk0C[0x18];
+    /* 0x0C */ char unk0C[0x14];
+    /* 0x20 */ s8 zone;
+    /* 0x21 */ char unk21[3];
 } MerryGoChompPathPoint; // sizeof 0x24
 extern MerryGoChompPathPoint D_8010C420_merry_go_chomp[];
 
@@ -385,7 +387,7 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106
 
 typedef struct MerryGoChompEntry84 {
     /* 0x00 */ omObjData *obj;
-    /* 0x04 */ char unk04[2];
+    /* 0x04 */ s16 unk4;
     /* 0x06 */ s16 unk6;
     /* 0x08 */ char unk08[2];
     /* 0x0A */ s16 unkA;
@@ -634,7 +636,72 @@ void func_80107818_merry_go_chomp(omObjData *obj, f32 *x, f32 *z, f32 s) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80107980_merry_go_chomp);
+s8 func_80107980_merry_go_chomp(void) {
+    MerryGoChompPathPoint *point;
+    MerryGoChompEntry84 *entry;
+    omObjData *obj;
+    f32 angle;
+    s8 i;
+    s8 zone;
+    s8 result = -1;
+
+    for (i = 0; i < 4; i++) {
+        entry = &D_8010C794_merry_go_chomp[i];
+        obj = entry->obj;
+        if (entry->unk4 != 0) {
+            continue;
+        }
+        point = &D_8010C420_merry_go_chomp[i];
+        zone = -1;
+        angle = func_801059BC_merry_go_chomp(atan2df(obj->trans.x, obj->trans.z), 0.0f);
+        switch (D_8010C4CE_merry_go_chomp) {
+            case 0:
+                if ((angle >= 306.0f) | (angle < 18.0f)) {
+                    zone = 0;
+                }
+                if ((angle >= 18.0f) & (angle < 90.0f)) {
+                    zone = 1;
+                }
+                if ((angle >= 90.0f) & (angle < 162.0f)) {
+                    zone = 2;
+                }
+                if ((angle >= 162.0f) & (angle < 234.0f)) {
+                    zone = 3;
+                }
+                if ((angle >= 234.0f) & (angle < 306.0f)) {
+                    result = i;
+                }
+                break;
+            case 1:
+                if ((angle >= 315.0f) | (angle < 45.0f)) {
+                    zone = 0;
+                }
+                if ((angle >= 45.0f) & (angle < 135.0f)) {
+                    zone = 1;
+                }
+                if ((angle >= 135.0f) & (angle < 225.0f)) {
+                    zone = 2;
+                }
+                if ((angle >= 225.0f) & (angle < 315.0f)) {
+                    result = i;
+                }
+                break;
+            case 2:
+                if ((angle >= 330.0f) | (angle < 90.0f)) {
+                    zone = 0;
+                }
+                if ((angle >= 90.0f) & (angle < 210.0f)) {
+                    zone = 1;
+                }
+                if ((angle >= 210.0f) & (angle < 330.0f)) {
+                    result = i;
+                }
+                break;
+        }
+        point->zone = zone;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80107E34_merry_go_chomp);
 

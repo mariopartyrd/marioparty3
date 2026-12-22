@@ -1286,7 +1286,56 @@ void func_80109C10_mgmode(s16 mode, s16 slot) {
                     z + D_8011AA80_mgmode[mode][slot].z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/46CC10", func_80109DBC_mgmode);
+extern s16 D_8011B8C4_mgmode;
+
+void func_80109DBC_mgmode(s16 mode, s16 slot) {
+    s16 model;
+    s16 i;
+    f32 x;
+    f32 z;
+    f32 len;
+    f32 rot;
+    f32 px;
+    f32 py;
+    f32 pz;
+    f32 endX;
+    f32 endY;
+    f32 endZ;
+    f32 t;
+
+    if (mode == 6 && slot == 0) {
+        model = D_8011B8C4_mgmode;
+    } else {
+        model = D_8011B8B6_mgmode[mode];
+    }
+    Hu3DModelRotSet(model, 15.0f, CRot.y, 0.0f);
+    x = sindf(CRot.y) * cosdf(CRot.x);
+    z = cosdf(CRot.y) * cosdf(CRot.x);
+    len = HuSqrtf(x * x + z * z);
+    x = x / len * 20.0f;
+    z = z / len * 20.0f;
+    rot = 15.0f;
+    px = x + D_8011AA80_mgmode[mode][slot].x;
+    py = D_8011AA80_mgmode[mode][slot].y - 3.0f;
+    pz = z + D_8011AA80_mgmode[mode][slot].z;
+    endX = Center.x + sindf(CRot.y) * cosdf(CRot.x) * CZoom;
+    endX -= 50.0f;
+    endY = Center.y + -sindf(CRot.x) * CZoom;
+    endZ = Center.z + cosdf(CRot.y) * cosdf(CRot.x) * CZoom;
+    for (i = 0; i < 30; i++) {
+        HuPrcVSleep();
+        if (i == 20) {
+            WipeCreateOut(11, 10);
+        }
+        t = i / 30.0f * 0.5f;
+        Hu3DModelPosSet(model, px + (endX - px) * t, py + (endY - py) * t, pz + (endZ - pz) * t);
+        Hu3DModelRotSet(model, rot, CRot.y - i * 3, 0.0f);
+        rot -= 3.0f;
+        if (rot < 0.0f) {
+            rot = 0.0f;
+        }
+    }
+}
 
 s16 func_8010A148_mgmode(s16 arg0) {
     s8 *list;

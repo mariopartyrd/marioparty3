@@ -902,7 +902,7 @@ void func_80109584_tidal_toss(omObjData *obj, f32 x, f32 y, f32 z) {
 
 void func_800E19FC_minigame(TidalTossPlayerWork *, s32);
 void func_800E5798_minigame(omObjData *, s32);
-void func_8010A490_tidal_toss(omObjData *, f32);
+u16 func_8010A490_tidal_toss(omObjData *, f32);
 s32 fmod();
 f32 func_8010A850_tidal_toss(Vec *a, Vec *b);
 f32 func_8010A8A4_tidal_toss(f32 x, f32 z);
@@ -1188,7 +1188,68 @@ u16 func_8010A11C_tidal_toss(omObjData *obj) {
     return btn;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0A_tidal_toss/15C310", func_8010A490_tidal_toss);
+u16 func_8010A490_tidal_toss(omObjData *obj, f32 dist) {
+    func_800E1BA8_minigame_ObjData *data;
+    TidalTossAi *ai;
+    TidalTossWave *wave;
+    s32 input;
+    s32 i;
+    u16 btn;
+    s16 pad;
+    f64 diff;
+
+    func_8010A7E4_tidal_toss(obj, &data, &ai);
+    pad = (s8)(u8)data->unk57;
+    input = func_800E4A90_minigame(obj);
+    for (wave = D_8010AF48_tidal_toss, i = 0; i < 8; i++, wave++) {
+        if (wave->type == 0) {
+            continue;
+        }
+        diff = wave->timer - dist;
+        if (!(fabsf(wave->timer - dist) <= (f32)(wave->unk8 + (7.25 - (f32)wave->type + (f32)ai->level * 0.25) * 20.0))) {
+            continue;
+        }
+        if (!(diff <= 0.0)) {
+            continue;
+        }
+        if ((s32)((f32)(s32)func_8010A7F8_tidal_toss() * (1.0 / 65536.0) * 100.0) >= ai->level * 10 + 45) {
+            continue;
+        }
+        D_800D5558_main[pad] |= 0x8000;
+        switch (ai->level) {
+            case 0:
+            case 1:
+                ai->state = 10;
+                break;
+            case 2:
+                if (wave->type != 1) {
+                    ai->state = 10;
+                } else {
+                    ai->state = 0;
+                }
+                break;
+            case 3:
+                if (wave->type == 3) {
+                    ai->state = 10;
+                } else {
+                    ai->state = 0;
+                }
+                break;
+        }
+        break;
+    }
+    if (ai->state != 0) {
+        ai->state--;
+        D_800CDA7C_main[pad] |= 0x8000;
+    }
+    if (dist > 240.0 && !(input & 0x20)) {
+        s32 unused[2];
+
+        D_800CBB6E_main[pad] = (ai->level * 4.0 + 53.0) * -obj->trans.x / dist;
+        D_800D20A1_main[pad] = (ai->level * 4.0 + 53.0) * obj->trans.z / dist;
+    }
+    return btn;
+}
 
 void func_8010A7E4_tidal_toss(omObjData *arg0, func_800E1BA8_minigame_ObjData **arg1, TidalTossAi **arg2) {
     func_800E1BA8_minigame_ObjData *temp_data = arg0->data;

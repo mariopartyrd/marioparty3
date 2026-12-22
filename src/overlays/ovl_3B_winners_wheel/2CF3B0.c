@@ -245,7 +245,103 @@ void func_80105FB0_winners_wheel(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105FE4_winners_wheel);
+void func_8004AD70_main(void);
+u16 func_800E6E9C_minigame(void);
+u8 func_800E6F40_minigame(omObjData *);
+void func_80106EB0_winners_wheel(s16);
+void func_8010701C_winners_wheel(void);
+void func_80109388_winners_wheel(void);
+void func_8010985C_winners_wheel(void);
+extern s8 D_8010A266_winners_wheel;
+extern s32 D_8010A468_winners_wheel[];
+extern s32 D_8010A490_winners_wheel;
+
+void func_80105FE4_winners_wheel(omObjData *obj) {
+    if (D_800D530C_main != 0) {
+        func_8004AD70_main();
+        HuAudSeqFadeOut(30);
+        WipeCreateOut(0, 20);
+    }
+    switch (func_800E6F40_minigame(obj)) {
+        case 0:
+            if (func_800E6E9C_minigame() == 15) {
+                func_8010842C_winners_wheel();
+            }
+            break;
+        case 2:
+            if (func_800E6E9C_minigame() == 0) {
+                omAddPrcObj(func_80109388_winners_wheel, 80, 0, 0);
+                D_8010A464_winners_wheel = 1;
+            }
+            if (D_8010A464_winners_wheel == 1) {
+                if (!(GwPlayer[D_8010A48C_winners_wheel].stat & 1)) {
+                    if (D_800D5558_main[GwPlayer[D_8010A48C_winners_wheel].pad] == 0x8000) {
+                        func_80106EB0_winners_wheel(1);
+                        D_8010A464_winners_wheel = 3;
+                    }
+                } else if (--D_8010A490_winners_wheel == 0) {
+                    func_80106EB0_winners_wheel(1);
+                    D_8010A464_winners_wheel = 3;
+                }
+            }
+            if (D_8010A464_winners_wheel == 2) {
+                func_80106EB0_winners_wheel(2);
+                D_8010A464_winners_wheel = 0;
+            }
+            break;
+        case 3:
+            if (func_800E6E9C_minigame() == 1) {
+                func_80109050_winners_wheel();
+                func_801077F4_winners_wheel();
+                if (D_8010A468_winners_wheel[D_8010A480_winners_wheel] != 17) {
+                    func_8010985C_winners_wheel();
+                }
+            }
+            if (D_8010A464_winners_wheel == 4) {
+                func_80106750_winners_wheel();
+                if (D_8010A468_winners_wheel[D_8010A480_winners_wheel] == 17) {
+                    func_80109F80_winners_wheel();
+                } else {
+                    func_80109BF0_winners_wheel();
+                    func_80109BAC_winners_wheel();
+                }
+                D_8010A464_winners_wheel = 0;
+            }
+            if (D_8010A464_winners_wheel == 5) {
+                if (D_8010A468_winners_wheel[D_8010A480_winners_wheel] != 17) {
+                    func_801089C8_winners_wheel();
+                }
+                D_8010A464_winners_wheel = 0;
+            }
+            if (D_8010A468_winners_wheel[D_8010A480_winners_wheel] != 17) {
+                D_8010A266_winners_wheel = 5;
+            } else {
+                D_8010A266_winners_wheel = 7;
+            }
+            break;
+        case 4:
+            if (func_800E6E9C_minigame() == 1) {
+                if (D_8010A468_winners_wheel[D_8010A480_winners_wheel] != 17) {
+                    func_80106F54_winners_wheel();
+                    func_80107BE0_winners_wheel();
+                } else {
+                    func_8010701C_winners_wheel();
+                    func_80107CB4_winners_wheel();
+                    HuAudFXPlay(0x4CF);
+                }
+            }
+            break;
+        case 5:
+            if (D_8010A468_winners_wheel[D_8010A480_winners_wheel] != 17) {
+                GwPlayer[D_8010A48C_winners_wheel].bonusCoin = D_8010A468_winners_wheel[D_8010A480_winners_wheel];
+            } else {
+                GwPlayer[D_8010A48C_winners_wheel].bonusCoin = -1;
+            }
+            WipeCreateOut(0, 20);
+            obj->func = func_80105FB0_winners_wheel;
+            break;
+    }
+}
 
 void func_801063B0_winners_wheel(void) {
     omObjData *obj;

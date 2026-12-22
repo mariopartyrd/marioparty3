@@ -340,7 +340,126 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80106960_f
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", D_8010EC28_fowl_play);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80106BD0_fowl_play);
+void func_800E6F0C_minigame(s16);
+void func_8010DC24_fowl_play();
+void func_8010E704_fowl_play(void);
+extern s32 D_8010E7A4_fowl_play;
+extern s32 D_8010E7AC_fowl_play;
+extern s16 D_8010E7B2_fowl_play;
+extern s16 D_8010F200_fowl_play;
+extern s16 D_8010F202_fowl_play;
+extern s16 D_8010F240_fowl_play[];
+
+extern Vec D_800D6AE4_main[];
+
+typedef struct FowlResultWork {
+    /* 0x00 */ char unk00[0x22];
+    /* 0x22 */ u8 unk22;
+    /* 0x23 */ char unk23;
+    /* 0x24 */ u8 unk24;
+} FowlResultWork;
+
+void func_80106BD0_fowl_play(void) {
+    HuSprite *spr;
+    f32 x;
+    s32 i;
+
+    switch (D_8010F29C_fowl_play) {
+        case 0:
+            func_8001C8A8_main(func_8001AC8C_main(0xC0, func_8010DC24_fowl_play, 2), 3);
+            GMesCreate(6);
+            D_8010F200_fowl_play = HuAudFXPlay(0x4BF);
+            D_8010F29E_fowl_play = 1800;
+            D_8010F29C_fowl_play++;
+            /* fallthrough */
+        case 1:
+            if (WipeStatGet() == 0 && ++D_8010E7B2_fowl_play == 1) {
+                HuAudSeqPlay(0x36);
+            }
+            if (GMesStatGet() == 0) {
+                func_800E6F0C_minigame(2);
+                D_8010F29C_fowl_play++;
+                GMesCreate(0x1A, (D_8010F29E_fowl_play + 29) / 30, 160, 32);
+                HuAudFXPlay(0xE);
+            }
+            break;
+        case 2:
+            for (i = 0; i < 2; i++) {
+                if (((FowlResultWork *)((func_800E1BA8_minigame_ObjData *)D_800EC598_minigame[i]->data)->unk158)->unk24 != 0) {
+                    D_8010E7AC_fowl_play = i;
+                    D_8010F29C_fowl_play = 3;
+                }
+            }
+            D_8010F29E_fowl_play--;
+            func_8003F578_main((D_8010F29E_fowl_play + 29) / 30);
+            if (D_8010F29E_fowl_play == 0) {
+                D_8010F29C_fowl_play = 3;
+            }
+            break;
+        case 3:
+            func_8003F5C0_main();
+            GMesCreate(0x11);
+            HuAudSeqFadeOut(120);
+            D_8010F29C_fowl_play = 6;
+            D_8010E7A4_fowl_play = 15;
+            D_8010F202_fowl_play = 15;
+            break;
+        case 6:
+            if (--D_8010F202_fowl_play == 0) {
+                func_8004AEF0_main(D_8010F200_fowl_play, 15);
+            }
+            if (GMesStatGet() == 0 && --D_8010E7A4_fowl_play == 0) {
+                for (i = 0; i < 2; i++) {
+                    if (((FowlResultWork *)((func_800E1BA8_minigame_ObjData *)D_800EC598_minigame[i]->data)->unk158)->unk24 != 0) {
+                        D_8010E7AC_fowl_play = i;
+                    }
+                }
+                if (D_8010E7AC_fowl_play != -1) {
+                    GMesCreate(0x16, ((FowlResultWork *)((func_800E1BA8_minigame_ObjData *)D_800EC598_minigame[D_8010E7AC_fowl_play]->data)->unk158)->unk22);
+                    HuAudSeqPlay(0x67);
+                } else {
+                    GMesCreate(0x20);
+                    HuAudSeqPlay(0x6C);
+                }
+                D_8010E7A4_fowl_play = 15;
+                D_8010F29C_fowl_play++;
+                func_800E6F0C_minigame(4);
+            }
+            break;
+        case 7:
+            if (GMesStatGet() == 0 && --D_8010E7A4_fowl_play == 0) {
+                D_8010F29C_fowl_play++;
+            }
+            break;
+        case 8:
+            if (D_8010E7A4_fowl_play != 0) {
+                if (--D_8010E7A4_fowl_play == 0) {
+                    D_8010F29C_fowl_play++;
+                }
+            } else {
+                func_800E6F0C_minigame(5);
+                D_8010E7A4_fowl_play = 16;
+                WipeCreateOut(0, D_8010E7A4_fowl_play);
+                HuAudSeqFadeOut(D_8010E7A4_fowl_play);
+                func_8004AB0C_main(D_8010E7A4_fowl_play);
+            }
+            break;
+        case 9:
+            func_8010E704_fowl_play();
+            func_8004A950_main();
+            omOvlReturnEx(1);
+            break;
+    }
+    for (i = 0; i < 2; i++) {
+        spr = HuSprGet(D_8010F240_fowl_play[0], i);
+        x = D_800D6AE4_main[i].x * 256.0 / 360.0 - 256.0 + i * 160;
+        func_80054904_main(D_8010F240_fowl_play[0], i, x, 0);
+        spr->unk_48 = x;
+    }
+    if (D_800D530C_main == 1 && WipeStatGet() == 0) {
+        D_8010F29C_fowl_play = 8;
+    }
+}
 
 typedef struct FowlPlaySegment {
     /* 0x00 */ Vec start;
