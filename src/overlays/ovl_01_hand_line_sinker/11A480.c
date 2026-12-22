@@ -82,6 +82,16 @@ extern s16 D_8010C12C_hand_line_sinker;
 void func_801081D0_hand_line_sinker(omObjData *);
 void func_8010A6D0_hand_line_sinker(omObjData *, u16, Vec *, Vec *);
 
+extern s32 D_800A178C_main[][6];
+extern HandLineCamPose D_8010BF44_hand_line_sinker;
+extern f32 D_8010C0E4_hand_line_sinker;
+
+omObjData *func_80107A3C_hand_line_sinker(void);
+
+void func_80108880_hand_line_sinker(omObjData *, s8 *, s8 *, u16 *);
+void func_8010B1E4_hand_line_sinker(omObjData *);
+s16 func_8004ACE0_main(s16, s16);
+
 void func_801059A0_hand_line_sinker(void) {
     omObjData *objs[4];
     void *data;
@@ -258,6 +268,32 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", D_801
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", D_8010C008_hand_line_sinker);
 
+typedef struct HlsData {
+    /* 0x00 */ s8 player;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ f32 speed;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ u16 unkC;
+    /* 0x0E */ char unk0E[2];
+    /* 0x10 */ u16 unk10;
+    /* 0x12 */ u16 unk12;
+    /* 0x14 */ omObjData *line;
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ u16 unk2C;
+    /* 0x2E */ u16 cpuState;
+    /* 0x30 */ f32 cpuAngle;
+    /* 0x34 */ f32 cpuPrevAngle;
+    /* 0x38 */ u16 cpuTimer;
+    /* 0x3A */ u16 cpuButton;
+    /* 0x3C */ u16 unk3C;
+    /* 0x40 */ omObjData *unk40;
+    /* 0x44 */ f32 unk44;
+} HlsData; // size 0x48
+
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80106100_hand_line_sinker);
 
 typedef struct HlsLineData {
@@ -271,15 +307,16 @@ typedef struct HlsLineData {
     /* 0x024 */ s16 unk24;
     /* 0x026 */ char unk26[2];
     /* 0x028 */ s32 unk28;
-    /* 0x02C */ s16 unk2C;
+    /* 0x02C */ u16 unk2C;
     /* 0x02E */ char unk2E[2];
     /* 0x030 */ Vec points[32];
     /* 0x1B0 */ f32 unk1B0;
     /* 0x1B4 */ f32 unk1B4;
     /* 0x1B8 */ s32 unk1B8;
     /* 0x1BC */ f32 unk1BC;
-    /* 0x1C0 */ s16 unk1C0;
-    /* 0x1C2 */ char unk1C2[6];
+    /* 0x1C0 */ u16 unk1C0;
+    /* 0x1C2 */ char unk1C2[2];
+    /* 0x1C4 */ f32 unk1C4;
     /* 0x1C8 */ s16 unk1C8;
     /* 0x1CA */ s16 unk1CA;
     /* 0x1CC */ s16 unk1CC;
@@ -287,28 +324,6 @@ typedef struct HlsLineData {
     /* 0x1D0 */ u16 unk1D0;
     /* 0x1D2 */ char unk1D2[2];
 } HlsLineData; // size 0x1D4
-
-typedef struct HlsData {
-    /* 0x00 */ s8 player;
-    /* 0x01 */ char unk01[3];
-    /* 0x04 */ f32 speed;
-    /* 0x08 */ f32 unk8;
-    /* 0x0C */ u16 unkC;
-    /* 0x0E */ char unk0E[6];
-    /* 0x14 */ omObjData *line;
-    /* 0x18 */ char unk18[4];
-    /* 0x1C */ s32 unk1C;
-    /* 0x20 */ char unk20[8];
-    /* 0x28 */ f32 unk28;
-    /* 0x2C */ u16 unk2C;
-    /* 0x2E */ u16 cpuState;
-    /* 0x30 */ f32 cpuAngle;
-    /* 0x34 */ f32 cpuPrevAngle;
-    /* 0x38 */ u16 cpuTimer;
-    /* 0x3A */ u16 cpuButton;
-    /* 0x3C */ char unk3C[4];
-    /* 0x40 */ s32 unk40;
-} HlsData;
 
 void func_80107420_hand_line_sinker(omObjData *, s8 *, s8 *, u16 *);
 void func_80107B24_hand_line_sinker(omObjData *);
@@ -492,7 +507,7 @@ void func_8010689C_hand_line_sinker(omObjData *obj) {
                     func_8001C5B4_main(obj->model[0], obj->motion[8]);
                     func_8001C814_main(obj->model[0], 3, 3);
                     func_8001C258_main(obj->model[3], 0x4000, 0x4000);
-                    data->unk40 = 0;
+                    data->unk40 = NULL;
                 }
                 omDelObj(data->line);
                 data->line = NULL;
@@ -530,13 +545,102 @@ void func_8010689C_hand_line_sinker(omObjData *obj) {
                 func_8001C258_main(obj->model[2], 4, 4);
                 func_8001C5B4_main(obj->model[0], obj->motion[8]);
                 func_8001C814_main(obj->model[0], 3, 3);
-                data->unk40 = 0;
+                data->unk40 = NULL;
             }
             break;
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80107420_hand_line_sinker);
+void func_80107420_hand_line_sinker(omObjData *obj, s8 *stickX, s8 *stickY, u16 *button) {
+    HlsData *data;
+    omObjData *target;
+    f32 offset;
+    f32 angle;
+    f32 dist;
+    f32 x;
+    f32 y;
+    u16 delay;
+
+    *stickY = 0;
+    *stickX = 0;
+    *button = 0;
+    data = obj->data;
+    offset = 0.0f;
+    switch (GwPlayer[data->player].cpu_difficulty) {
+        case 0:
+            if ((u8)(rand8() % 10) < 8) {
+                offset = (u8)(rand8() % 31) - 15;
+            }
+            delay = (u8)(rand8() % 45) + 20;
+            break;
+        case 1:
+            if ((u8)(rand8() % 10) < 5) {
+                offset = (u8)(rand8() % 21) - 10;
+            }
+            delay = (u8)(rand8() % 30) + 15;
+            break;
+        case 2:
+            if ((u8)(rand8() % 10) < 3) {
+                offset = (u8)(rand8() % 11) - 5;
+            }
+            delay = (u8)(rand8() % 15) + 10;
+            break;
+        case 3:
+            if ((u8)(rand8() % 10) == 0) {
+                offset = (u8)(rand8() % 11) - 5;
+            }
+            delay = (u8)(rand8() % 10) + 10;
+            break;
+    }
+    switch (obj->work[0]) {
+        case 0:
+            target = data->unk40;
+            if (target != NULL) {
+                angle = atan2df(target->trans.x - obj->trans.x, target->trans.z - obj->trans.z) + data->unk44;
+                dist = HuSqrtf((target->trans.x - obj->trans.x) * (target->trans.x - obj->trans.x) + (target->trans.z - obj->trans.z) * (target->trans.z - obj->trans.z)) / 15.0f;
+                x = -sindf(angle) * dist;
+                y = cosdf(angle) * dist;
+                *stickX = x;
+                *stickY = y;
+                data->unk3C = delay;
+            } else {
+                data->unk40 = func_80107A3C_hand_line_sinker();
+                data->unk44 = offset;
+            }
+            break;
+        case 1:
+            target = data->unk40;
+            if (target == NULL) {
+                data->unk40 = func_80107A3C_hand_line_sinker();
+                data->unk44 = offset;
+            } else {
+                angle = atan2df(target->trans.x - obj->trans.x, target->trans.z - obj->trans.z) + data->unk44;
+                dist = HuSqrtf((target->trans.x - obj->trans.x) * (target->trans.x - obj->trans.x) + (target->trans.z - obj->trans.z) * (target->trans.z - obj->trans.z)) / 15.0f;
+                x = -sindf(angle) * dist;
+                y = cosdf(angle) * dist;
+                if (--data->unk3C == 0) {
+                    *button |= 0x8000;
+                } else {
+                    *stickX = x;
+                    *stickY = y;
+                }
+            }
+            break;
+        case 3:
+            target = data->unk40;
+            angle = atan2df(target->trans.x - obj->trans.x, target->trans.z - obj->trans.z);
+            dist = HuSqrtf((target->trans.x - obj->trans.x) * (target->trans.x - obj->trans.x) + (target->trans.z - obj->trans.z) * (target->trans.z - obj->trans.z)) / 15.0f;
+            x = -sindf(angle) * dist;
+            y = cosdf(angle) * dist;
+            *stickX = x;
+            *stickY = y;
+            break;
+        case 2:
+        case 4:
+        case 5:
+            break;
+    }
+}
 
 omObjData *func_80107A3C_hand_line_sinker(void) {
     omObjData *list[3];
@@ -587,7 +691,145 @@ omObjData *func_801080F0_hand_line_sinker(omObjData *obj) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801081D0_hand_line_sinker);
+void func_801081D0_hand_line_sinker(omObjData *obj) {
+    Vec pos;
+    Vec rot;
+    s8 sx;
+    s8 sy;
+    u16 btn;
+    HlsData *data = obj->data;
+    HlsLineData *lineData;
+    omObjData *line;
+    u16 pad = GwPlayer[data->player].pad;
+    u32 flags;
+    f32 angle;
+    f32 diff;
+
+    if (GwPlayer[data->player].stat & 1) {
+        func_80108880_hand_line_sinker(obj, &sx, &sy, &btn);
+    } else {
+        sx = D_800CBB6E_main[pad];
+        sy = D_800D20A1_main[pad];
+        btn = D_800D5558_main[pad];
+    }
+    if ((func_800E6E8C_minigame() & 0xFF) != 2) {
+        sy = 0;
+        sx = 0;
+        btn = 0;
+    }
+    flags = obj->unk10;
+    if (flags & 1) {
+        obj->unk10 = flags & ~1;
+        obj->work[0] = 3;
+        data->cpuTimer = 0;
+        data->cpuButton = 0;
+        func_8001C5B4_main(obj->model[0], obj->motion[1]);
+        func_8001C814_main(obj->model[0], 2, 2);
+    }
+    switch (obj->work[0]) {
+        case 0:
+            if ((sx != 0) | (sy != 0)) {
+                angle = atan2df(sx, -sy);
+                if (angle < 0.0f) {
+                    angle += 360.0f;
+                }
+                if (obj->rot.y != angle) {
+                    diff = angle - obj->rot.y;
+                    if (diff < 0.0f) {
+                        diff += 360.0f;
+                    }
+                    if (diff < 180.0f) {
+                        if (diff > 4.0f) {
+                            obj->rot.y += 4.0f;
+                        } else {
+                            obj->rot.y += diff;
+                        }
+                    } else {
+                        if (360.0f - diff > 4.0f) {
+                            obj->rot.y -= 4.0f;
+                        } else {
+                            obj->rot.y -= 360.0f - diff;
+                        }
+                    }
+                    if (obj->rot.y < 0.0f) {
+                        obj->rot.y += 360.0f;
+                    }
+                    if (obj->rot.y >= 360.0f) {
+                        obj->rot.y -= 360.0f;
+                    }
+                }
+            }
+            func_8010B1E4_hand_line_sinker(obj);
+            if (btn & 0x8000) {
+                obj->work[0] = 1;
+                data->speed = 20.0f;
+                angle = obj->rot.y + 180.0f;
+                pos.x = sindf(angle) * 80.0f;
+                pos.y = 0.0f;
+                pos.z = cosdf(angle) * 80.0f;
+                rot.x = rot.z = 0.0f;
+                rot.y = obj->rot.y + 180.0f;
+                func_8010A6D0_hand_line_sinker(obj, 1, &pos, &rot);
+                func_8004ACE0_main(0x306, data->player);
+            }
+            data->unk12 = 1000;
+            break;
+        case 1:
+            func_8010B1E4_hand_line_sinker(obj);
+            data->speed *= 0.85f;
+            if (data->speed < 2.0f) {
+                obj->work[0] = 0;
+                data->speed = 0.0f;
+            }
+            break;
+        case 2:
+            break;
+        case 3:
+            if (flags & 2) {
+                obj->unk10 &= ~2;
+                obj->work[0] = 4;
+                D_8010C10C_hand_line_sinker++;
+                data->unk20 = atan2df(obj->trans.x - D_8010C0FC_hand_line_sinker->trans.x, obj->trans.z - D_8010C0FC_hand_line_sinker->trans.z) + 180.0f;
+                data->unk24 = 50.0f;
+                HuAudFXPlay(GwPlayer[data->player].chr + 0x287);
+                omVibrate(data->player, 10, 0, 10);
+            } else {
+                line = ((HlsData *)D_8010C0FC_hand_line_sinker->data)->line;
+                lineData = line->data;
+                if (lineData != NULL) {
+                    if (btn & 0x8000) {
+                        if (data->unk12 < 2) {
+                            lineData->unk1BC = 0.5f;
+                        } else if (data->unk12 < 3) {
+                            lineData->unk1BC = 0.3f;
+                        } else if (data->unk12 < 4) {
+                            lineData->unk1BC = 0.1f;
+                        }
+                        data->unk12 = 0;
+                    } else {
+                        data->unk12++;
+                    }
+                }
+                if (line != NULL) {
+                    if (lineData->unk1D0 == 0) {
+                        omSetTra(obj, sindf(line->rot.y) * 40.0f + line->trans.x, line->trans.y - 60.0f, cosdf(line->rot.y) * 40.0f + line->trans.z);
+                    } else {
+                        omSetTra(obj, sindf(line->rot.y) * 40.0f + line->trans.x, line->trans.y - 100.0f, cosdf(line->rot.y) * 40.0f + line->trans.z);
+                    }
+                }
+            }
+            break;
+        case 4:
+            obj->trans.x += sindf(data->unk20) * 35.0f;
+            obj->trans.z += cosdf(data->unk20) * 35.0f;
+            obj->trans.y += data->unk24;
+            data->unk24 -= 5.0f;
+            if (data->unk24 < -600.0f) {
+                obj->work[0] = 2;
+            }
+            break;
+    }
+}
 
 void func_80108880_hand_line_sinker(omObjData *obj, s8 *stickX, s8 *stickY, u16 *button) {
     HlsData *data;
@@ -871,7 +1113,85 @@ void func_801093A4_hand_line_sinker(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80109584_hand_line_sinker);
+void func_80109584_hand_line_sinker(omObjData *obj) {
+    HlsData *data;
+    Vec pos;
+    s16 effect;
+    s32 i;
+
+    switch (obj->work[1]) {
+        case 0:
+            if (D_8010C0FC_hand_line_sinker->work[0] == 0) {
+                obj->work[1] = 1;
+            }
+            break;
+        case 1:
+            func_8001C258_main(D_8010C0FC_hand_line_sinker->model[1], 0x4000, 0);
+            func_8001C258_main(D_8010C0FC_hand_line_sinker->model[3], 0x4000, 0);
+            func_8001C258_main(D_8010C0FC_hand_line_sinker->model[2], 0x4000, 0);
+            func_8001C258_main(D_8010C0FC_hand_line_sinker->model[1], 4, 4);
+            func_8001C258_main(D_8010C0FC_hand_line_sinker->model[3], 4, 4);
+            for (i = 0; i < 6; i++) {
+                pos.y = 240.0f - i * 17.0f;
+                pos.x = sindf(D_8010C0FC_hand_line_sinker->rot.y - 6.0f + (u8)(rand8() % 13) - 6.0f) * (140.0f - i * 17.0f) + D_8010C0FC_hand_line_sinker->trans.x;
+                pos.z = cosdf(D_8010C0FC_hand_line_sinker->rot.y - 6.0f + (u8)(rand8() % 13) - 6.0f) * (140.0f - i * 17.0f) + D_8010C0FC_hand_line_sinker->trans.z;
+                effect = func_8000CED8_main(0x85, 0x2A9);
+                func_8000CFA4_main(effect, pos.x, pos.y, pos.z);
+                func_8000CFD8_main(effect, 0x10);
+            }
+            obj->work[1] = 2;
+            func_8001C624_main(D_8010C0FC_hand_line_sinker->model[0], HmfModelData[D_8010C0FC_hand_line_sinker->motion[10]].unk02, 0, 6, 2);
+            break;
+        case 2:
+            D_8010C0E4_hand_line_sinker = -D_8010C0FC_hand_line_sinker->rot.y;
+            if (D_8010C0E4_hand_line_sinker < 0.0f) {
+                D_8010C0E4_hand_line_sinker += 360.0f;
+            }
+            if (D_8010C0E4_hand_line_sinker < 180.0f) {
+                if (D_8010C0E4_hand_line_sinker > 5.0f) {
+                    D_8010C0FC_hand_line_sinker->rot.y += 5.0f;
+                } else {
+                    D_8010C0FC_hand_line_sinker->rot.y += D_8010C0E4_hand_line_sinker;
+                }
+            } else {
+                if (360.0f - D_8010C0E4_hand_line_sinker > 5.0f) {
+                    D_8010C0FC_hand_line_sinker->rot.y -= 5.0f;
+                } else {
+                    D_8010C0FC_hand_line_sinker->rot.y -= 360.0f - D_8010C0E4_hand_line_sinker;
+                }
+            }
+            if (D_8010C0FC_hand_line_sinker->rot.y >= 360.0f) {
+                D_8010C0FC_hand_line_sinker->rot.y -= 360.0f;
+            }
+            if (D_8010C0FC_hand_line_sinker->rot.y < 0.0f) {
+                D_8010C0FC_hand_line_sinker->rot.y += 360.0f;
+            }
+            if (fabs(D_8010C0FC_hand_line_sinker->rot.y) < 0.0001f) {
+                D_8010C0FC_hand_line_sinker->rot.y = 0.0f;
+                func_8001C624_main(D_8010C0FC_hand_line_sinker->model[0], HmfModelData[D_8010C0FC_hand_line_sinker->motion[11]].unk02, 0, 6, 2);
+                obj->work[1] = 3;
+            }
+            break;
+        case 3:
+            func_8010B5EC_hand_line_sinker(&D_8010BF28_hand_line_sinker, &D_8010BF44_hand_line_sinker, 16);
+            D_8010C190_hand_line_sinker->work[1] = 1;
+            D_8010C190_hand_line_sinker->work[2] = 0;
+            obj->work[1] = 4;
+            break;
+        case 4:
+            if (D_8010C190_hand_line_sinker->work[0] == 0) {
+                data = D_8010C0FC_hand_line_sinker->data;
+                func_80017954_main(D_8010C0FC_hand_line_sinker->model[0], 2, GwPlayer[data->player].chr, D_8010C0FC_hand_line_sinker->model[5]);
+                func_8001C624_main(D_8010C0FC_hand_line_sinker->model[0], HmfModelData[D_8010C0FC_hand_line_sinker->motion[12]].unk02, 0, 8, 0);
+                func_80045ED0_main(D_800A178C_main[GwPlayer[data->player].chr][0] | 0x2F);
+                omDelObj(D_8010C190_hand_line_sinker);
+                D_8010BF18_hand_line_sinker[0] = data->player;
+                obj->work[0] = 1;
+                GwPlayer[data->player].bonusCoin = 10;
+            }
+            break;
+    }
+}
 
 void func_80109B9C_hand_line_sinker(omObjData *obj) {
     Vec pos;
