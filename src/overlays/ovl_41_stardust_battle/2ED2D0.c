@@ -645,7 +645,123 @@ void func_80106C30_stardust_battle(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106D0C_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106EB0_stardust_battle);
+extern s32 D_800A178C_main[][6];
+extern s32 D_800A1790_main[][6];
+extern s32 D_800A1794_main[][6];
+extern s32 D_80113DFC_stardust_battle[];
+extern s32 D_80113E1C_stardust_battle[];
+void func_800E149C_minigame(omObjData *, s32, s32);
+void func_800E5978_minigame(omObjData *, s32, s32, s32, s32);
+void func_801073F4_stardust_battle(omObjData *);
+s16 func_80107E84_stardust_battle(s16 mode);
+
+typedef struct StardustPlayerWork {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ s16 unk04;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ s16 unk08;
+    /* 0x0A */ s16 frame;
+    /* 0x0C */ s16 moving;
+    /* 0x0E */ s16 moveTime;
+    /* 0x10 */ s16 unk10;
+    /* 0x12 */ s16 unk12;
+    /* 0x14 */ s16 unk14;
+    /* 0x16 */ char unk16[2];
+    /* 0x18 */ s32 winMotion;
+    /* 0x1C */ s32 loseMotion;
+    /* 0x20 */ s16 player;
+    /* 0x22 */ s16 pad;
+    /* 0x24 */ s16 chr;
+    /* 0x26 */ s16 isCom;
+    /* 0x28 */ s16 difficulty;
+    /* 0x2A */ char unk2A[0x3C];
+    /* 0x66 */ s16 unk66;
+    /* 0x68 */ s16 unk68;
+    /* 0x6A */ s16 unk6A;
+} StardustPlayerWork;
+
+typedef struct StardustCharaWork {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ u16 flags;
+    /* 0x52 */ char unk52[0x9A];
+    /* 0xEC */ s32 unkEC;
+} StardustCharaWork;
+
+void func_80106EB0_stardust_battle(omObjData *obj) {
+    StardustPlayerWork *work;
+    StardustCharaWork *chara;
+    s32 player;
+    s16 chr;
+    s32 body;
+    s32 mid;
+    s32 pick;
+    s32 high;
+    s32 pad[2];
+
+    work = (StardustPlayerWork *)func_80111FEC_stardust_battle(obj);
+    player = work->player;
+    chr = GwPlayer[player].chr;
+    work->chr = chr;
+    work->pad = GwPlayer[player].pad;
+    work->isCom = GwPlayer[player].stat & 1;
+    work->difficulty = GwPlayer[player].cpu_difficulty;
+    body = D_800A178C_main[chr][0];
+    mid = D_800A1790_main[chr][0];
+    high = D_800A1794_main[chr][0];
+    func_800E1BA8_minigame(obj, body, mid, (u16)player, 0x699, 0x1699);
+    chara = obj->data;
+    chara->flags &= ~1;
+    chara->unkEC = 0;
+    obj->model[3] = func_8000B108_main(3, 0x1E8D);
+    obj->model[4] = func_8000B108_main(4, 0x1E8D);
+    obj->model[10] = -1;
+    obj->model[9] = func_8000B108_main(body | high, 0x6BD);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5A00_minigame(obj, 0x11, func_80017BB8_main(chr, 0xE), 1, 0xF);
+    func_800E5A00_minigame(obj, 0x12, func_80017BB8_main(chr, 0xF), 2, 0);
+    func_800E5A00_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0);
+    func_800E5A00_minigame(obj, 0x14, func_80017BB8_main(chr, 0x1D), 0, 0);
+    func_800E5A00_minigame(obj, 4, func_80017BB8_main(chr, 0x1E), 1, 0);
+    func_800E5A00_minigame(obj, 0x20, func_80017BB8_main(chr, 0x22), 0, 0);
+    func_800E5A00_minigame(obj, 9, func_80017BB8_main(chr, 7), 1, 0x27);
+    func_800E5978_minigame(obj, 0x21, func_80017BB8_main(chr, 0x23), 2, 0);
+    func_800E5A00_minigame(obj, 0x22, func_80017BB8_main(chr, 0x24), 2, 0);
+    if (chr != 5) {
+        func_800E5A00_minigame(obj, 5, func_80017BB8_main(chr, 0x8E), 0, 0);
+        func_800E5A00_minigame(obj, 0x26, func_80017BB8_main(chr, 0x12), 0, 0);
+        func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(chr, 0x1C), 0, 0);
+    } else {
+        func_800E5A00_minigame(obj, 5, 0xA015C, 0, 0);
+        func_800E5A00_minigame(obj, 0x26, 0xA015B, 0, 0);
+        func_800E5A00_minigame(obj, 0x27, 0xA015A, 0, 0);
+    }
+    func_800E5A00_minigame(obj, 0x28, func_80017BB8_main(chr, 0x6C), 0, 0);
+    func_800E5A00_minigame(obj, 0x29, func_80017BB8_main(chr, 0x9B), 0, 0);
+    pick = rand8() & 1;
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, D_80113E1C_stardust_battle[pick]), 1, 0x78);
+    work->winMotion = D_80113DFC_stardust_battle[chr] | D_80113E1C_stardust_battle[pick];
+    func_800E5A00_minigame(obj, 0xE, func_80017BB8_main(chr, 0x39), 1, 0x3C);
+    work->loseMotion = D_80113DFC_stardust_battle[chr] | 0x39;
+    func_800E5690_minigame(obj, 0);
+    func_800E149C_minigame(obj, 0, 2);
+    work->moving = 0;
+    work->moveTime = 0;
+    work->unk04 = -1;
+    work->frame = 0;
+    work->unk08 = 0;
+    work->unk66 = -1;
+    work->unk68 = 0;
+    work->unk6A = 0;
+    work->unk10 = -1;
+    work->unk12 = 0;
+    work->unk14 = 0;
+    func_80107E84_stardust_battle(1);
+    obj->func = func_801073F4_stardust_battle;
+    omSetStatBit(obj, 0xA0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801073F4_stardust_battle);
 

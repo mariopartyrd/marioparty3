@@ -498,8 +498,10 @@ typedef struct BoulderMotionSlot {
 } BoulderMotionSlot; // sizeof 0xC
 
 typedef struct BoulderPusherWork {
-    /* 0x00 */ char unk00[0x50];
-    /* 0x50 */ s16 unk50;
+    /* 0x00 */ char unk00[0x3C];
+    /* 0x3C */ f32 angle;
+    /* 0x40 */ char unk40[0x10];
+    /* 0x50 */ u16 unk50;
     /* 0x52 */ char unk52[5];
     /* 0x57 */ s8 pad;
     /* 0x58 */ char unk58;
@@ -564,15 +566,101 @@ void func_80107C08_boulder_ball(omObjData *obj) {
     Hu3DModelPosSet(obj->model[5], obj->trans.x, obj->trans.y, obj->trans.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80108000_boulder_ball);
-
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", D_80109818_boulder_ball);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", D_80109828_boulder_ball);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", D_80109838_boulder_ball);
+typedef struct BoulderRollWork {
+    /* 0x00 */ char unk00[0xBE];
+    /* 0xBE */ u16 unkBE;
+} BoulderRollWork;
+extern s32 D_801097C8_boulder_ball;
+extern s32 D_8010988C_boulder_ball;
+extern s32 D_80109890_boulder_ball;
+extern s32 D_80109894_boulder_ball;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", D_80109848_boulder_ball);
+void func_80108000_boulder_ball(omObjData *obj) {
+    BoulderPusherWork *work = obj->data;
+    f32 steer[4] = { 0.8f, 0.85f, 0.9f, 1.0f };
+    f32 height[4] = { 100.0f, 75.0f, 50.0f, 0.0f };
+    omObjData *ball;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 angle;
+    s32 nearest;
+    s32 level;
+    s32 i;
+
+    if (work->unk50 == 1) {
+        nearest = -1;
+        level = GwPlayer[work->player].cpu_difficulty;
+        D_80109894_boulder_ball = 0;
+        D_8010988C_boulder_ball = 0;
+        D_80109890_boulder_ball = 0;
+        x = z = 0.0f;
+        y = -10.0f;
+        for (i = 0; i < (u16)D_800EC280_minigame; i++) {
+            ball = D_800EC598_minigame[i];
+            if (((BoulderRollWork *)ball->data)->unkBE == 0 && ball->trans.y > y) {
+                x = ball->trans.x;
+                y = ball->trans.y;
+                z = ball->trans.z;
+                nearest = i;
+            }
+        }
+        if (D_801097C8_boulder_ball == 5) {
+            if (y < height[level] + 300.0f) {
+                if (rand8() > 128) {
+                    D_801097C8_boulder_ball = 3;
+                } else {
+                    D_801097C8_boulder_ball = 4;
+                }
+            } else {
+                D_801097C8_boulder_ball = nearest;
+            }
+        }
+        switch (D_801097C8_boulder_ball) {
+            case 0:
+            case 1:
+            case 2:
+                angle = atan2df(x, z - obj->trans.z);
+                if (angle > 0.0f) {
+                    D_80109894_boulder_ball = steer[level] * 60.0f;
+                    if (work->angle > 30.0f) {
+                        D_80109890_boulder_ball |= 0x8000;
+                    }
+                    if (work->angle > angle) {
+                        D_80109890_boulder_ball |= 0x8000;
+                    }
+                } else {
+                    D_80109894_boulder_ball = steer[level] * -60.0f;
+                    if (work->angle < -30.0f) {
+                        D_80109890_boulder_ball |= 0x8000;
+                    }
+                    if (work->angle < angle) {
+                        D_80109890_boulder_ball |= 0x8000;
+                    }
+                }
+                break;
+            case 3:
+                D_80109894_boulder_ball = steer[level] * 60.0f;
+                if (work->angle > steer[level] * 55.0f) {
+                    D_80109890_boulder_ball |= 0x8000;
+                }
+                break;
+            case 4:
+                D_80109894_boulder_ball = steer[level] * -60.0f;
+                if (work->angle < steer[level] * -55.0f) {
+                    D_80109890_boulder_ball |= 0x8000;
+                }
+                break;
+        }
+        if (D_80109890_boulder_ball != 0) {
+            D_801097C8_boulder_ball = 5;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_801083D8_boulder_ball);
 
