@@ -329,7 +329,46 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_8011144
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", D_8011144C_messy_memory);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_8010622C_messy_memory);
+void func_8010622C_messy_memory(omObjData *obj) {
+    MessyMemoryObjSlot *slot;
+    f32 scale;
+
+    switch (D_80115D8C_messy_memory) {
+        case 4:
+            if (obj->work[0] == 0) {
+                func_8000BC88_main(D_80111910_messy_memory[0].unk42, 0x4000);
+            }
+            break;
+        case 5:
+            if (obj->work[0] == 0) {
+                slot = &D_80111910_messy_memory[0];
+                if (slot->unk04 == 0) {
+                    HuAudFXPlay(0x3F1);
+                    slot->unk04 = 1;
+                }
+                slot->unk5C = slot->unk60 = D_8011165C_messy_memory;
+                func_8000BE5C_main(slot->unk42, slot->unk5C, slot->unk60);
+                if (slot->unk5C <= 0.01 || slot->unk60 <= 0.01) {
+                    D_80115D9A_messy_memory = 5;
+                    func_8000BB94_main(slot->unk42);
+                }
+            }
+            break;
+        case 12:
+            if (obj->work[0] == 0) {
+                scale = D_8011165C_messy_memory;
+                D_80111910_messy_memory->unk60 = scale;
+                D_80111910_messy_memory->unk5C = scale;
+                func_8000BE5C_main(D_80111910_messy_memory->unk42, D_80111910_messy_memory->unk5C, D_80111910_messy_memory->unk60);
+                func_8000BB54_main(D_80111910_messy_memory->unk42);
+                func_8000BC48_main(D_80111910_messy_memory->unk42, 0x4000);
+                if (D_80111910_messy_memory->unk5C >= 0.23f || D_80111910_messy_memory->unk60 >= 0.23f) {
+                    D_80115D9A_messy_memory = 12;
+                }
+            }
+            break;
+    }
+}
 
 void func_8000BC48_main(u16, s32);
 void func_8010622C_messy_memory(omObjData *);

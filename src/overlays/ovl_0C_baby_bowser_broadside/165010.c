@@ -958,7 +958,16 @@ void func_80109BD8_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTur
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80109D2C_baby_bowser_broadside);
+void func_80109D2C_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTurnCtx *ctx) {
+    unk_80109EBC *anim = ctx->anim;
+    omObjData *obj = group->object;
+
+    if (D_8010FD60_baby_bowser_broadside != 0) {
+        func_80109EB0_baby_bowser_broadside(anim, 14, 1);
+        anim->unk_0C = -1;
+        func_8010A158_baby_bowser_broadside((s8)obj->work[1], ctx);
+    }
+}
 
 void func_80109D94_baby_bowser_broadside(BroadsideFuncGroup *groupCtx, BroadsideFuncCtx *ctx) {
     BroadsideAnimData *data = ctx->data;

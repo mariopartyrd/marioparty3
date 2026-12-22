@@ -862,7 +862,25 @@ u16 func_801076D4_parasol_plummet(omObjData *obj) {
     return btn;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801079D8_parasol_plummet);
+extern u8 D_8010ABB8_parasol_plummet[18];
+
+f32 func_801079D8_parasol_plummet(omObjData *obj, s32 index) {
+    f32 dist = -1.0f;
+    ParasolPush5C *work = obj->data;
+    f32 x = work->pos.x;
+    f32 y = work->pos.y;
+    ParasolItem28 *item;
+    f32 dx;
+    f32 dy;
+
+    if (D_8010ABB8_parasol_plummet[index] != 0) {
+        item = D_8010AB70_parasol_plummet[index]->data;
+        dx = item->x;
+        dy = item->y;
+        dist = HuSqrtf((dx - x) * (dx - x) + (dy - y) * (dy - y));
+    }
+    return dist;
+}
 
 void func_80107A44_parasol_plummet(omObjData *obj) {
     ParasolPush5C *work = obj->data;

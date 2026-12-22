@@ -2112,7 +2112,20 @@ void func_8010ABC8_hide_and_sneak(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010AC78_hide_and_sneak);
+typedef struct HideSneakFade {
+    /* 0x00 */ omObjData *obj;
+    /* 0x04 */ s16 alpha;
+} HideSneakFade; // sizeof 0x08
+
+void func_8010AC78_hide_and_sneak(void) {
+    HideSneakFade *fade = (HideSneakFade *)&D_8010CE54_hide_and_sneak;
+
+    if (fade->alpha < 255) {
+        fade->alpha += 26;
+    } else {
+        fade->alpha = 255;
+    }
+}
 
 void func_8010ACB8_hide_and_sneak(void) {
     D_8010CE58_hide_and_sneak = 0;

@@ -425,7 +425,16 @@ void func_800E1840_minigame(void) {
     D_800EBE24_minigame = D_800EB730_minigame;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1854_minigame);
+s32 func_800E1854_minigame(s32 arg0) {
+    s32 i;
+
+    for (i = 0; i < (u16)D_800EBE28_minigame; i++) {
+        if ((u8)(u32)D_800EC1C0_minigame[i]->data == arg0) {
+            return i;
+        }
+    }
+    return D_800EB734_minigame;
+}
 
 void func_800E18B4_minigame(void) {
     u8 sp10;

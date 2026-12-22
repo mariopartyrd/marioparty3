@@ -423,7 +423,71 @@ void func_80106268_bounce_n_trounce(omObjData *obj) {
     D_8010AED8_bounce_n_trounce[cell]->func = func_80106764_bounce_n_trounce;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_18_bounce_n_trounce/1CC730", func_80106434_bounce_n_trounce);
+f32 func_80106434_bounce_n_trounce(omObjData *obj) {
+    BounceWork *work;
+    omObjData *block;
+    f32 best = -100000.0f;
+    f32 radius;
+    f32 minX;
+    f32 maxX;
+    f32 minZ;
+    f32 maxZ;
+    f32 dist;
+    s32 i;
+    s32 j;
+
+    work = obj->data;
+    radius = work->unk70;
+    work->unk1C = NULL;
+    for (i = 0; i < 9; i++) {
+        block = D_8010AED8_bounce_n_trounce[i];
+        if (((BounceStateData *)block->data)->unk02 == 3) {
+            continue;
+        }
+        minX = block->trans.x - 150.0f;
+        minZ = block->trans.z - 150.0f;
+        maxX = block->trans.x + 150.0f;
+        maxZ = block->trans.z + 150.0f;
+        if (minX <= obj->trans.x && minZ <= obj->trans.z && obj->trans.x <= maxX && obj->trans.z <= maxZ && best < block->trans.y) {
+            best = block->trans.y;
+            work->unk1C = block;
+            continue;
+        }
+        for (j = 0; j < 2; j++) {
+            minX = block->trans.x - 150.0f;
+            minZ = block->trans.z - 150.0f + 2.0f * (j * 150.0f);
+            maxX = block->trans.x + 150.0f;
+            if (minX <= obj->trans.x && obj->trans.x <= maxX) {
+                dist = HuSqrtf((obj->trans.z - minZ) * (obj->trans.z - minZ));
+            } else if (obj->trans.x < minX) {
+                dist = func_8010AAE0_bounce_n_trounce(obj->trans.x, obj->trans.z, minX, minZ);
+            } else if (maxX < obj->trans.x) {
+                dist = func_8010AAE0_bounce_n_trounce(obj->trans.x, obj->trans.z, maxX, minZ);
+            }
+            if (dist <= radius && best < block->trans.y) {
+                best = block->trans.y;
+                work->unk1C = block;
+            }
+        }
+        for (j = 0; j < 2; j++) {
+            minX = block->trans.x - 150.0f + 2.0f * (j * 150.0f);
+            minZ = block->trans.z - 150.0f;
+            maxZ = block->trans.z + 150.0f;
+            if (minZ <= obj->trans.z && obj->trans.z <= maxZ) {
+                dist = HuSqrtf((obj->trans.x - minX) * (obj->trans.x - minX));
+            } else if (obj->trans.z < minZ) {
+                dist = func_8010AAE0_bounce_n_trounce(obj->trans.x, obj->trans.z, minX, minZ);
+            } else if (maxZ < obj->trans.z) {
+                dist = func_8010AAE0_bounce_n_trounce(obj->trans.x, obj->trans.z, maxX, minZ);
+            }
+            if (dist <= radius && best < block->trans.y) {
+                best = block->trans.y;
+                work->unk1C = block;
+            }
+        }
+    }
+    return best;
+}
 
 void func_8010675C_bounce_n_trounce(void) {
 }

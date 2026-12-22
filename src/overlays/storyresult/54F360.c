@@ -690,7 +690,70 @@ Process *func_8010832C_storyresult(s16 *handle, s16 id) {
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/storyresult/54F360", func_801083A4_storyresult);
+void func_801083A4_storyresult(void) {
+    s16 status;
+    u16 spr;
+    s32 i;
+    s32 j;
+    s16 v;
+    D_800CD280_main = 0;
+    func_801060D0_storyresult(D_8010AB9C_storyresult);
+    spr = InitEspriteSlot(func_8000B838_main(0x140067), 0, 0);
+    func_8000BC48_main(spr, 0x4000);
+    func_8000BBD4_main(spr, 160, 120);
+    WipeCreateIn(D_8010AC2A_storyresult, 16);
+    while (WipeStatGet() != 0) {
+        HuPrcVSleep();
+    }
+    for (i = 0, v = 4; i < 12; i++) {
+        GwStory.unk3[i] = 4;
+        v++;
+        if (v >= 5) {
+            v = 1;
+        }
+    }
+    GwStory.unkF = 4;
+    GwStory.unk2 = 3;
+    GwStory.unk_64[2] = 1;
+    GwStory.unk_64[15] = 0;
+    GwStory.unk_64[1] = 4;
+    GwStory.unk_64[0] = 4;
+    for (i = 0, v = 4; i < 12; i++) {
+        if (i >= (u8)GwStory.unk_64[0]) {
+            v = 0;
+        }
+        GwStory.unk_64[i + 3] = v;
+        v++;
+        if (v >= 5) {
+            v = 1;
+        }
+    }
+    for (j = 0; j < 6; j++) {
+        GwStory.unk5E[j] = j & 3;
+        GwStory.unk58[j] = 4;
+        for (i = 0; i < 12; i++) {
+            GwStory.unk10[j][i] = 4;
+        }
+    }
+    i = 0;
+    if (D_800CDA7C_main[0] & 4) {
+        i |= 1;
+    }
+    if (D_800CDA7C_main[0] & 1) {
+        i |= 2;
+    }
+    if (D_800CDA7C_main[0] & 8) {
+        i |= 4;
+    }
+    func_8010832C_storyresult(&status, i);
+    while (status >= 0) {
+        HuPrcVSleep();
+    }
+    D_8010A910_storyresult = 1;
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 void func_801085E8_storyresult(s16 group, s16 index, s16 spr, s16 prio, s16 x, s16 y) {
     func_80055458_main(group, index, 0x100);

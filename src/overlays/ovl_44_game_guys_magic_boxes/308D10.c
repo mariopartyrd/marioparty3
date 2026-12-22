@@ -567,7 +567,7 @@ void func_80107834_game_guys_magic_boxes(void) {
             func_8001C6A8_main(D_8010C760_game_guys_magic_boxes->model[0], 90.0f);
             func_8001C92C_main(D_8010C760_game_guys_magic_boxes->model[0], -1.0f);
             break;
-        case 100:
+        case 100: // a 13th case must exist for gcc to build the jump table; the value is a guess
             break;
         case 122:
             HuAudFXPlay(0x533);
