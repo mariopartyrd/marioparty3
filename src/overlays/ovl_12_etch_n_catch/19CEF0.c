@@ -191,7 +191,132 @@ void func_80105D5C_etch_n_catch(void) {
     camera->up.z = -0.8660254f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_80105ED4_etch_n_catch);
+extern u8 D_800D6A90_main;
+extern u16 D_800A1906_main;
+extern s16 D_800EB930_minigame;
+extern s16 D_800EB934_minigame;
+extern s8 D_8010C6AC_etch_n_catch;
+extern u8 D_8010C6AD_etch_n_catch;
+extern s32 D_8010C6D4_etch_n_catch;
+extern s8 D_8010C6D8_etch_n_catch;
+void func_8004AD70_main(void);
+void func_800E1840_minigame(void);
+u16 func_800E6E9C_minigame(void);
+void func_800E6F0C_minigame(s32);
+void func_8010C2F4_etch_n_catch(void);
+
+void func_80105ED4_etch_n_catch(omObjData *obj) {
+    s8 i;
+    s32 voice;
+
+    if (func_80049F98_main() + D_800D6A90_main != 0) {
+        return;
+    }
+    if (D_8010C6D8_etch_n_catch == 0 && D_800D530C_main == 1) {
+        func_8004AD70_main();
+        if (!(D_800A1906_main & 4)) {
+            HuAudSeqFadeOut(30);
+        } else {
+            func_8004A950_main();
+        }
+        func_800E6F0C_minigame(5);
+        D_8010C6D8_etch_n_catch = 1;
+    }
+    func_800E1840_minigame();
+    switch (func_800E6F40_minigame()) {
+        case 0:
+            D_800EB930_minigame = 0x38;
+            break;
+        case 1:
+            break;
+        case 2:
+            if (D_8010C6AC_etch_n_catch >= 5 || (s8)D_8010C6AD_etch_n_catch >= 5) {
+                func_800E6F0C_minigame(3);
+            }
+            break;
+        case 3:
+            if (func_800E6E9C_minigame() == 74.0) {
+                if (D_8010C6AC_etch_n_catch == (s8)D_8010C6AD_etch_n_catch) {
+                    D_801113B0_etch_n_catch.unk_06 = 4;
+                } else {
+                    D_801113B0_etch_n_catch.unk_06 = 1;
+                    for (i = 0; i < 4; i++) {
+                        if (D_8010C6AC_etch_n_catch > (s8)D_8010C6AD_etch_n_catch && GwPlayer[i].group == 0) {
+                            if (D_801113B0_etch_n_catch.unk_18[0] == 0xFF) {
+                                D_801113B0_etch_n_catch.unk_18[0] = i;
+                            } else {
+                                D_801113B0_etch_n_catch.unk_18[1] = i;
+                            }
+                            GwPlayer[i].gameCoin += 10;
+                        } else if (D_8010C6AC_etch_n_catch < (s8)D_8010C6AD_etch_n_catch && GwPlayer[i].group == 1) {
+                            if (D_801113B0_etch_n_catch.unk_18[0] == 0xFF) {
+                                D_801113B0_etch_n_catch.unk_18[0] = i;
+                            } else {
+                                D_801113B0_etch_n_catch.unk_18[1] = i;
+                            }
+                            GwPlayer[i].gameCoin += 10;
+                        }
+                    }
+                }
+            }
+            break;
+        case 4:
+            if (D_800EB934_minigame != 0) {
+                for (i = 0; i < 4; i++) {
+                    if (D_801113B0_etch_n_catch.unk_06 == 1) {
+                        if (i == D_801113B0_etch_n_catch.unk_18[0] || i == D_801113B0_etch_n_catch.unk_18[1]) {
+                            func_800E5690_minigame(D_800EC598_minigame[i], 13);
+                            switch (GwPlayer[i].chr) {
+                                case 0:
+                                default:
+                                    voice = 2;
+                                    break;
+                                case 1:
+                                    voice = 3;
+                                    break;
+                                case 2:
+                                    voice = 7;
+                                    break;
+                                case 3:
+                                    voice = 4;
+                                    break;
+                                case 4:
+                                    voice = 5;
+                                    break;
+                                case 5:
+                                    voice = 6;
+                                    break;
+                                case 6:
+                                    voice = 8;
+                                    break;
+                                case 7:
+                                    voice = 9;
+                                    break;
+                            }
+                            func_8004AD70_main();
+                            func_80045ED0_main((voice << 16) | 0x2F);
+                        } else {
+                            func_800E5690_minigame(D_800EC598_minigame[i], 14);
+                        }
+                    } else {
+                        func_800E5690_minigame(D_800EC598_minigame[i], 14);
+                    }
+                }
+            }
+            break;
+        case 5:
+            if (D_8010C6D4_etch_n_catch == 0) {
+                WipeCreateOut(0, 20);
+                func_8010C2F4_etch_n_catch();
+            } else if (WipeStatGet() == 0 && !(D_800A1906_main & 4)) {
+                omOvlReturnEx(1);
+            }
+            D_8010C6D4_etch_n_catch++;
+            break;
+    }
+    Hu3DCamSetPositionOrientation(0, &gCameraList->pos, &gCameraList->at, &gCameraList->up);
+    Hu3DCamUpdateMtx(0);
+}
 
 typedef struct EtchPad {
     /* 0x00 */ u8 mask;
