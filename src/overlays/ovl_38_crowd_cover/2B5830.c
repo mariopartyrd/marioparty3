@@ -883,7 +883,18 @@ void func_80107554_crowd_cover(omObjData *obj) {
     func_800E4E30_minigame(obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", func_80107C5C_crowd_cover);
+u16 func_80107C5C_crowd_cover(omObjData *obj) {
+    CrowdSetupEnt *e;
+    s16 unused[9] = { -1, -1, -1, -1, -1, -1, -1, -1, -1 };
+    u16 ret = 0;
+
+    e = ((CrowdSetupWork *)obj->data)->unk158;
+    if (--e->unk34 == 0) {
+        ret = e->unk36;
+    }
+    return ret;
+}
+
 
 extern s16 D_8010CFB8_crowd_cover[16];
 
@@ -914,8 +925,6 @@ s16 func_80107CE0_crowd_cover(s16 id, s16 x, s16 y, f32 scale) {
 void func_80107E0C_crowd_cover(void) {
     omAddObj(3, 11, 50, -1, func_80107E40_crowd_cover);
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CC70_crowd_cover);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_38_crowd_cover/2B5830", D_8010CC84_crowd_cover);
 
