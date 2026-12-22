@@ -949,16 +949,14 @@ void func_80107CA8_crazy_cogs(f32 *x, f32 *z, f32 delta) {
     *z = dist * cosdf(angle);
 }
 
-extern CrazyCogsObjSlot84 D_8010C6D4_crazy_cogs[];
-
 void func_80107D58_crazy_cogs(omObjData *obj) {
-    CrazyCogsObjSlot84 *slot = &D_8010C6D4_crazy_cogs[obj->work[1]];
+    CogsSlotFull84 *slot = &D_8010C6D4_crazy_cogs[obj->work[1]];
 
     if (obj->work[2] == 0) {
-        if (slot->sfx != 0) {
-            HuAudFXStop(slot->sfx);
+        if (slot->unk4[9] != 0) {
+            HuAudFXStop(slot->unk4[9]);
         }
-        slot->sfx = func_8004ACE0_main(0x28, (s16)obj->work[0]);
+        slot->unk4[9] = func_8004ACE0_main(0x28, (s16)obj->work[0]);
     }
     obj->work[2] = (obj->work[2] + 1) % 11;
 }
