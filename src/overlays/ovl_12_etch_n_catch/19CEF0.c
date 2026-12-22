@@ -100,6 +100,9 @@ void func_80106334_etch_n_catch(omObjData *obj);
 void func_80109A54_etch_n_catch(omObjData *);
 void func_8010B24C_etch_n_catch(omObjData *obj);
 void func_8010BBE4_etch_n_catch(omObjData *);
+void func_8010BD98_etch_n_catch(void);
+extern s16 D_8010C6A4_etch_n_catch[2][2];
+extern u16 D_801113A8_etch_n_catch[2];
 void func_8010BE84_etch_n_catch(omObjData *);
 void func_8010C390_etch_n_catch(omObjData *obj);
 void func_8010C444_etch_n_catch(omObjData *obj);
@@ -1948,17 +1951,35 @@ void func_8010B3B4_etch_n_catch(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010BBE4_etch_n_catch);
+void func_8010BBE4_etch_n_catch(omObjData *obj) {
+    s16 pos[2][2] = { { 0x23, 0x26 }, { 0xFC, 0x26 } };
+    s16 file;
+    s16 i;
+
+    file = func_8000B838_main(0x21002A);
+    for (i = 0; i < 2; i++) {
+        func_8000BBD4_main(InitEspriteSlot(file, 0, 1), pos[i][0], pos[i][1]);
+    }
+    file = func_8000B838_main(0x21001B);
+    for (i = 0; i < 2; i++) {
+        func_8000BBD4_main(InitEspriteSlot(file, 0, 1), pos[i][0] + 16, pos[i][1]);
+    }
+    file = func_8000B838_main(0x31);
+    for (i = 0; i < 2; i++) {
+        D_801113A8_etch_n_catch[i] = InitEspriteSlot(file, 0, 1);
+        func_8000BBD4_main(D_801113A8_etch_n_catch[i], D_8010C6A4_etch_n_catch[i][0], D_8010C6A4_etch_n_catch[i][1]);
+    }
+    obj->func = (void *)func_8010BD98_etch_n_catch;
+}
 
 extern u16 D_801113A8_etch_n_catch[2];
-extern s16 D_8010C6A4_etch_n_catch[4];
 void func_8000BD50_main(u16, s8);
 
 void func_8010BD98_etch_n_catch(void) {
     func_8000BD50_main(D_801113A8_etch_n_catch[0], (s8)D_8010C6AC_etch_n_catch % 10);
-    func_8000BBD4_main(D_801113A8_etch_n_catch[0], D_8010C6A4_etch_n_catch[0], D_8010C6A4_etch_n_catch[1]);
+    func_8000BBD4_main(D_801113A8_etch_n_catch[0], D_8010C6A4_etch_n_catch[0][0], D_8010C6A4_etch_n_catch[0][1]);
     func_8000BD50_main(D_801113A8_etch_n_catch[1], (s8)D_8010C6AD_etch_n_catch % 10);
-    func_8000BBD4_main(D_801113A8_etch_n_catch[1], D_8010C6A4_etch_n_catch[2], D_8010C6A4_etch_n_catch[3]);
+    func_8000BBD4_main(D_801113A8_etch_n_catch[1], D_8010C6A4_etch_n_catch[1][0], D_8010C6A4_etch_n_catch[1][1]);
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", func_8010BE84_etch_n_catch);
@@ -2038,5 +2059,3 @@ void func_8010C628_etch_n_catch(omObjData *obj, f32 scale) {
     Hu3DModelScaleSet(obj->model[1], obj->scale.x, obj->scale.y, obj->scale.z);
     Hu3DModelScaleSet(obj->model[2], obj->scale.x, obj->scale.y, obj->scale.z);
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_12_etch_n_catch/19CEF0", D_8010C820_etch_n_catch);

@@ -24,13 +24,16 @@ extern f32 D_8010AFAC_treadmill_grill;
 extern Vec D_8010B378_treadmill_grill[];
 
 typedef struct TreadmillVert {
-    /* 0x00 */ char unk00[8];
+    /* 0x00 */ s16 x;
+    /* 0x02 */ char unk02[6];
     /* 0x08 */ s16 y;
     /* 0x0A */ char unk0A[6];
 } TreadmillVert; // sizeof 0x10
 typedef struct TreadmillVertGroup {
     /* 0x00 */ u8 count;
-    /* 0x01 */ char unk01[3];
+    /* 0x01 */ char unk01;
+    /* 0x02 */ s8 kind;
+    /* 0x03 */ char unk03;
     /* 0x04 */ s16 vert[10];
 } TreadmillVertGroup; // sizeof 0x18
 typedef struct TreadmillHmfView {
@@ -38,7 +41,8 @@ typedef struct TreadmillHmfView {
     /* 0x1A */ s16 groupCount;
     /* 0x1C */ char unk1C[0x24];
     /* 0x40 */ TreadmillVert *verts;
-    /* 0x44 */ char unk44[0x6C];
+    /* 0x44 */ TreadmillVert *drawVerts[3];
+    /* 0x50 */ char unk50[0x60];
     /* 0xB0 */ TreadmillVertGroup *groups;
 } TreadmillHmfView;
 extern f32 D_8010AF8C_treadmill_grill[];
@@ -54,6 +58,10 @@ extern s16 D_800EB930_minigame;
 extern s16 D_800EB932_minigame;
 extern s16 D_800EBE28_minigame;
 extern omObjData *D_800EBE70_minigame[];
+extern u8 D_800D2008_main;
+extern f32 D_8010B064_treadmill_grill[];
+extern s32 D_8010B098_treadmill_grill[];
+void func_80109108_treadmill_grill(omObjData *obj);
 extern u8 D_800EBEB0_minigame[];
 extern s16 D_800EC1B8_minigame;
 extern omObjData *D_800EC598_minigame[];
@@ -231,7 +239,34 @@ void func_80106008_treadmill_grill(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80106034_treadmill_grill);
+void func_80106034_treadmill_grill(omObjData *obj) {
+    omObjData *part;
+    f32 scale;
+    s32 i;
+
+    if (WipeStatGet() == 0) {
+        func_80109108_treadmill_grill(obj);
+        for (i = 0; i < (u16)D_800EC1B8_minigame; i++) {
+            part = D_800EBE70_minigame[i];
+            part->trans.x = D_8010B378_treadmill_grill[i].x;
+            part->trans.y = D_8010B378_treadmill_grill[i].y;
+            part->trans.z = D_8010B378_treadmill_grill[i].z;
+            part->rot.y = atan2df(-part->trans.x, -part->trans.z);
+            scale = D_8010B064_treadmill_grill[i] += 0.125f;
+            if (scale > 2.3f) {
+                scale = 2.3f;
+            }
+            if (scale < 0.0f) {
+                scale = 0.0f;
+            }
+            part->scale.x = part->scale.y = part->scale.z = scale;
+            if (scale > 1.0f && D_8010B098_treadmill_grill[i] == 0) {
+                HuAudFXPlay(0x39F);
+                D_8010B098_treadmill_grill[i]++;
+            }
+        }
+    }
+}
 
 void func_801061E8_treadmill_grill(omObjData *obj) {
     s32 i;
@@ -1263,7 +1298,41 @@ s32 func_8010AB9C_treadmill_grill(f32 z) {
     return 3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010ACBC_treadmill_grill);
+void func_8010ACBC_treadmill_grill(omObjData *obj) {
+    TreadmillHmfView *hmf;
+    TreadmillVertGroup *group;
+    TreadmillVert *dst;
+    TreadmillVert *src;
+    f32 scale;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    for (i = 0; i < 4; i++) {
+        hmf = (TreadmillHmfView *)HmfModelData[obj->model[i]].hmf;
+        scale = D_8010AF8C_treadmill_grill[i] / 1000.0f;
+        for (j = 0; j < hmf->groupCount; j++) {
+            group = &hmf->groups[j];
+            if (group->kind == 0x7F) {
+                for (k = 0; k < group->count; k++) {
+                    dst = &hmf->drawVerts[D_800D2008_main][group->vert[k]];
+                    src = &hmf->verts[group->vert[k]];
+                    if (src->x > 0) {
+                        dst->x = D_8010AF8C_treadmill_grill[i] * 0.5f;
+                    } else {
+                        dst->x = -D_8010AF8C_treadmill_grill[i] * 0.5f;
+                    }
+                }
+            } else {
+                for (k = 0; k < group->count; k++) {
+                    dst = &hmf->drawVerts[D_800D2008_main][group->vert[k]];
+                    src = &hmf->verts[group->vert[k]];
+                    dst->x = src->x * scale;
+                }
+            }
+        }
+    }
+}
 
 void func_8010AE6C_treadmill_grill(omObjData *obj) {
     TreadmillHmfView *hmf;

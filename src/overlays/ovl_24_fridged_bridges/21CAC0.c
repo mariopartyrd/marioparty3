@@ -1,6 +1,10 @@
 #include "common.h"
 
-extern s16 D_8010DA48_fridged_bridges[];
+extern u16 D_8010DA30_fridged_bridges[][12];
+extern u16 D_8010DA48_fridged_bridges[][12];
+extern s16 D_8010CF48_fridged_bridges[];
+extern void (*D_8010D244_fridged_bridges[])(omObjData *);
+extern s32 D_8010D248_fridged_bridges[];
 
 typedef struct FridgedCamState {
     /* 0x00 */ f32 rotY;
@@ -56,12 +60,37 @@ void func_8010BE88_fridged_bridges(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010BEE8_fridged_bridges);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010BFD0_fridged_bridges);
+omObjData *func_8010BFD0_fridged_bridges(u16 kind, u16 fog, f32 x, f32 y, f32 z) {
+    omObjData *obj;
+    u16 model;
+    s32 i;
+
+    for (i = 0; i < 12; i++) {
+        if (D_8010DA48_fridged_bridges[kind][i] == 0) {
+            break;
+        }
+    }
+    if (i == 12) {
+        return NULL;
+    }
+    model = D_8010DA30_fridged_bridges[kind][i];
+    D_8010DA48_fridged_bridges[kind][i] = 1;
+    obj = omAddObj(60, 1, 0, -1, D_8010D244_fridged_bridges[kind]);
+    obj->model[0] = model;
+    func_8001C258_main(obj->model[0], 4, 0);
+    func_8001C8A8_main(obj->model[0], D_8010CF48_fridged_bridges[fog]);
+    func_8001C6A8_main(obj->model[0], 0.0f);
+    omSetTra(obj, x, y, z);
+    omSetSca(obj, 2.0f, 1.0f, 2.0f);
+    obj->work[0] = D_8010D248_fridged_bridges[kind];
+    obj->work[1] = i;
+    return obj;
+}
 
 void func_8010C178_fridged_bridges(omObjData *obj) {
     if (--obj->work[0] == 0) {
         func_8001C258_main(obj->model[0], 4, 4);
-        D_8010DA48_fridged_bridges[obj->work[1]] = 0;
+        D_8010DA48_fridged_bridges[0][obj->work[1]] = 0;
         omDelObj(obj);
     }
 }

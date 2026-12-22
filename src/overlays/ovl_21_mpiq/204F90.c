@@ -1807,7 +1807,35 @@ void func_8010BA64_mpiq(omObjData *obj) {
     omDelObj(obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010BB74_mpiq);
+s16 func_8010BB74_mpiq(void) {
+    s16 size[4];
+    char text[0x100];
+    s32 mesg = D_8010CA50_mpiq[D_8010CA4C_mpiq];
+    s16 win;
+    char *str = text;
+    s32 no = D_8010C9FC_mpiq + 1;
+
+    sprintf(str, D_8010C964_mpiq, D_8010CA4C_mpiq + no);
+    func_8006022C_main((u32)str, 1);
+    if (D_8010CBA0_mpiq[D_8010CA4C_mpiq] & 2) {
+        func_8006022C_main(D_8010CBB8_mpiq[D_8010CA4C_mpiq], 0);
+    }
+    func_80060394_main(1, size, mesg);
+    win = func_8005A968_main(79, 45, 165, 80, 0, 0);
+    D_8010CAFC_mpiq = win;
+    func_8005B63C_main(win, 0x40, 0x40);
+    func_8005BDFC_main(win, 5);
+    func_80060144_main(win);
+    func_8005BEE0_main(win, 0);
+    func_8005FE54_main(win, 0x10000 << GwPlayer[0].pad >> 0x10);
+    func_8005B6BC_main(win, (u32)text, 1);
+    if (D_8010CBA0_mpiq[D_8010CA4C_mpiq] & 2) {
+        func_8005B6BC_main(win, D_8010CBB8_mpiq[D_8010CA4C_mpiq], 0);
+    }
+    func_8005D294_main(win);
+    func_8005B43C_main(win, mesg, -1, -1);
+    return win;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C964_mpiq);
 
