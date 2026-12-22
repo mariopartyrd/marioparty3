@@ -620,7 +620,30 @@ omObjData *func_800D9384_name_81(Object *arg0, Vec *arg1, s32 arg2) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D94C4_name_81);
+void func_800D94C4_name_81(void) {
+    NameMovePrcData *data = HuPrcCurrentGet()->user_data;
+    Object *obj = data->obj;
+    f32 angle = data->unk_04;
+    f32 step = data->unk_08;
+    s32 time = data->unk_0C;
+
+    while (time != 0) {
+        sincosdf(angle, &HmfModelData[obj->omObj1->model[0]].mtx[8], &HmfModelData[obj->omObj1->model[0]].mtx[10]);
+        HmfModelData[obj->omObj1->model[0]].mtx[2] = -HmfModelData[obj->omObj1->model[0]].mtx[8];
+        HmfModelData[obj->omObj1->model[0]].mtx[0] = HmfModelData[obj->omObj1->model[0]].mtx[10];
+        HmfModelData[obj->omObj1->model[0]].mtx[1] = HmfModelData[obj->omObj1->model[0]].mtx[3] = HmfModelData[obj->omObj1->model[0]].mtx[4] = HmfModelData[obj->omObj1->model[0]].mtx[6] = HmfModelData[obj->omObj1->model[0]].mtx[7] = HmfModelData[obj->omObj1->model[0]].mtx[9] = HmfModelData[obj->omObj1->model[0]].mtx[11] = HmfModelData[obj->omObj1->model[0]].mtx[12] = HmfModelData[obj->omObj1->model[0]].mtx[13] = HmfModelData[obj->omObj1->model[0]].mtx[14] = 0.0f;
+        HmfModelData[obj->omObj1->model[0]].mtx[5] = HmfModelData[obj->omObj1->model[0]].mtx[15] = 1.0f;
+        angle += step;
+        if (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+        if (time > 0) {
+            time--;
+        }
+        HuPrcVSleep();
+    }
+    omDelPrcObj(0);
+}
 
 Process *func_800D9668_name_81(Object *obj, f32 arg1, f32 arg2, s32 arg3) {
     Process *process = omAddPrcObj(func_800D94C4_name_81, 0, 0, 0x40);

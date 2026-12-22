@@ -419,7 +419,6 @@ void func_800EC298_name_81(void) {
     omDelPrcObj(NULL);
 }
 
-
 Process *func_800EC36C_name_81(Vec *arg0, Vec *arg1, Vec *out, f32 speed) {
     Process *temp_v0;
     SnowmanMoveWork *temp_v0_2;
@@ -453,7 +452,28 @@ void func_800EC420_name_81(s16 arg0, f32 arg1) {
     HuPrcChildWait();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D3450", func_800EC548_name_81);
+void func_800EC548_name_81(s16 playerNo, Vec *cur, Vec *next, Vec *after, Vec *dir) {
+    GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
+    s16 id;
+
+    func_800EB680_name_81(playerNo, MBDMasuLinkMasuIdGet(player->clink, player->cidx), cur);
+    func_800EB680_name_81(playerNo, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), next);
+    if (player->nnlink >= 0 && player->nnidx >= 0) {
+        func_800EB680_name_81(playerNo, MBDMasuLinkMasuIdGet(player->nnlink, player->nnidx), after);
+    } else {
+        if (!(player->rev & 1)) {
+            id = MBDMasuLinkMasuIdGet(player->nlink, player->nidx + 1);
+        } else {
+            id = MBDMasuLinkMasuIdGet(player->nlink, player->nidx - 1);
+        }
+        func_800EB680_name_81(playerNo, id, after);
+    }
+    if (!(player->rev & 4)) {
+        func_800EB708_name_81(cur, next, dir);
+    } else {
+        func_800EB708_name_81(next, cur, dir);
+    }
+}
 
 void func_800EC6F4_name_81(void) {
     Vec start;
@@ -583,7 +603,6 @@ void func_800ECC34_name_81(s16 playerNo, f32 speed) {
     player->nnlink = -1;
     player->nnidx = -1;
 }
-
 
 void func_800ECD0C_name_81(s16 playerNo, s16 link, s16 idx) {
     GW_PLAYER *player;

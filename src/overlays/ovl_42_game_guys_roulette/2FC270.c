@@ -227,6 +227,7 @@ typedef struct RouletteFiles8 {
     s32 v[8];
 } RouletteFiles8;
 extern RouletteFiles6 D_8010A6C0_game_guys_roulette;
+extern RouletteFiles6 D_8010A6F8_game_guys_roulette;
 extern RouletteFiles8 D_8010A6D8_game_guys_roulette;
 extern RouletteParams D_8010A930_game_guys_roulette;
 extern RouletteParams D_8010A950_game_guys_roulette;
@@ -300,7 +301,22 @@ void func_801068E8_game_guys_roulette(omObjData *arg0) {
     arg0->func = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801069DC_game_guys_roulette);
+void func_801069DC_game_guys_roulette(omObjData *obj) {
+    RouletteFiles6 files = D_8010A6F8_game_guys_roulette;
+    u8 i;
+
+    obj->model[0] = func_8000B108_main(0x63000D, 0x2B9);
+    omSetTra(obj, 0.0f, 100.0f, 0.0f);
+    omSetRot(obj, 15.0f, 0.0f, 0.0f);
+    omSetSca(obj, 1.0f, 1.0f, 1.0f);
+    for (i = 1; i < 7; i++) {
+        obj->model[i] = func_8000B108_main(files.v[i - 1] | 0x630000, 0x2B9);
+        Hu3DModelPosSet(obj->model[i], 0.0f, 100.0f, 0.0f);
+        Hu3DModelRotSet(obj->model[i], 15.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->model[i], 1.0f, 1.0f, 1.0f);
+    }
+    obj->func = NULL;
+}
 
 typedef struct RouletteModelTable {
     /* 0x00 */ s32 file[8];

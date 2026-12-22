@@ -171,6 +171,41 @@ void func_80108B34_stardust_battle(void);
 void func_8010F5E0_stardust_battle(void);
 void func_8010FA60_stardust_battle(void);
 void func_80106D0C_stardust_battle(void);
+void func_80106EB0_stardust_battle(omObjData *);
+void func_8001ED54_main(s16);
+void func_80017CD0_main(f32 *, f32, f32, f32);
+extern s32 D_800A178C_main[][6];
+extern Vec D_80113CB0_stardust_battle[];
+extern s32 D_80113DEC_stardust_battle[];
+
+typedef struct StardustBodyWork {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[0x1E];
+    /* 0x20 */ s16 player;
+    /* 0x22 */ char unk22[0xA];
+    /* 0x2C */ Vec pos;
+    /* 0x38 */ char unk38[2];
+    /* 0x3A */ s16 unk3A[0x10];
+    /* 0x5A */ char unk5A[0x12];
+    /* 0x6C */ void (*func[4])(omObjData *);
+} StardustBodyWork; // sizeof 0x7C
+
+typedef struct StardustWave {
+    /* 0x00 */ u8 active;
+    /* 0x01 */ u8 id;
+    /* 0x04 */ Vec pos;
+    /* 0x10 */ f32 radius;
+    /* 0x14 */ f32 height;
+    /* 0x18 */ f32 speed;
+    /* 0x1C */ f32 width;
+    /* 0x20 */ f32 scale;
+    /* 0x24 */ f32 curHeight;
+    /* 0x28 */ f32 outerSq;
+    /* 0x2C */ f32 innerSq;
+    /* 0x30 */ f32 dist;
+    /* 0x34 */ f32 curWidth;
+    /* 0x38 */ f32 invWidth;
+} StardustWave; // sizeof 0x3C
 void func_8010A74C_stardust_battle(void);
 void func_8010CB34_stardust_battle(void);
 void func_801107E4_stardust_battle(void);
@@ -197,6 +232,8 @@ typedef struct StardustWorkF {
     /* 0x28 */ f32 unk_28;
     /* 0x2C */ f32 unk_2C;
     /* 0x30 */ f32 unk_30;
+    /* 0x34 */ char unk_34[4];
+    /* 0x38 */ s16 unk_38;
 } StardustWorkF;
 
 typedef struct StardustWorkG {
@@ -347,7 +384,7 @@ typedef struct StardustStickWork {
 extern s8 D_800CBB6E_main[];
 extern s8 D_800D20A1_main[];
 extern s16 D_80114B14_stardust_battle;
-s32 func_8010A04C_stardust_battle(f32 x, f32 z, f32 radius, f32 height, f32 arg4, f32 arg5);
+s32 func_8010A04C_stardust_battle(f32 x, f32 z, f32 height, f32 speed, f32 scale, f32 radius);
 
 extern omObjData *D_80114B50_stardust_battle;
 extern s32 D_80113EF0_stardust_battle[];
@@ -733,7 +770,37 @@ void func_80106C30_stardust_battle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80106D0C_stardust_battle);
+void func_80106D0C_stardust_battle(void) {
+    StardustBodyWork *work;
+    omObjData *obj;
+    s16 i;
+
+    work = (StardustBodyWork *)(D_80114AC8_stardust_battle = HuMemAllocTag(sizeof(StardustBodyWork), 0x7918));
+    func_800E19F0_minigame(0);
+    func_800E18D8_minigame();
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[D_80113DEC_stardust_battle[i]].group == 0) {
+            break;
+        }
+    }
+    i = i < 4 ? i : 0;
+    work->unk00 = i;
+    work->player = D_80113DEC_stardust_battle[i];
+    obj = omAddObj(16, 11, 60, -1, func_80106EB0_stardust_battle);
+    D_800EC598_minigame[D_800EC280_minigame] = obj;
+    D_800EC280_minigame++;
+    obj->trans.x = D_80113CB0_stardust_battle[work->unk00].x;
+    obj->trans.z = D_80113CB0_stardust_battle[work->unk00].z;
+    work->pos.x = obj->trans.x;
+    work->pos.y = obj->trans.y;
+    work->pos.z = obj->trans.z;
+    work->func[0] = NULL;
+    work->func[1] = NULL;
+    work->func[2] = NULL;
+    work->func[3] = NULL;
+    memset(work->unk3A, 0, sizeof(work->unk3A));
+    func_80111FC0_stardust_battle(obj, (u32)work);
+}
 
 extern s32 D_800A178C_main[][6];
 extern s32 D_800A1790_main[][6];
@@ -1114,7 +1181,34 @@ void func_801086E8_stardust_battle(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010882C_stardust_battle);
+void func_8010882C_stardust_battle(omObjData *obj) {
+    StardustWorkF *work = (StardustWorkF *)func_80111FEC_stardust_battle(obj);
+    HmfModel *src = &HmfModelData[obj->model[0]];
+    HmfModel *dst;
+
+    D_800EB744_minigame = 1.47f;
+    D_800EB748_minigame = 0.15f;
+    D_800EB774_minigame = 1.7f;
+    obj->model[10] = func_8000B108_main(D_800A178C_main[work->unk_24][0] | D_800A178C_main[work->unk_24][1], 0x689);
+    func_8001ED54_main(obj->model[10]);
+    func_8001C448_main(obj->model[10]);
+    func_8001C514_main(obj->model[10]);
+    dst = &HmfModelData[obj->model[10]];
+    work->unk_38 = dst->unk02;
+    dst->unk02 = src->unk02;
+    dst->unk40 = src->unk40;
+    dst->unk44 = 0.0f;
+    dst->unk04 = src->unk04;
+    dst->unk4C = src->unk4C;
+    dst->unk50 = 0.0f;
+    dst->unk06 = src->unk06;
+    dst->unk58 = src->unk58;
+    dst->unk5C = 0.0f;
+    dst->unk0C = src->unk0C;
+    dst->unk0E = src->unk0E;
+    guMtxIdentF((void *)dst->mtx);
+    func_80017CD0_main(dst->mtx, 1.0f, -1.0f, 1.0f);
+}
 
 void func_801089B4_stardust_battle(void) {
 }
@@ -1320,7 +1414,41 @@ void func_80109FE4_stardust_battle(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010A04C_stardust_battle);
+s32 func_8010A04C_stardust_battle(f32 x, f32 z, f32 height, f32 speed, f32 scale, f32 radius) {
+    StardustUnk *work = func_80111FEC_stardust_battle(D_800EC1C0_minigame[0]);
+    StardustWave *wave;
+    s32 i;
+
+    if (work->unk_28 == NULL) {
+        return -1;
+    }
+    wave = work->unk_28;
+    for (i = 0; i < 64; i++, wave++) {
+        if (wave->active == 0) {
+            wave->active = 1;
+            wave->pos.x = x;
+            wave->pos.y = 0.0f;
+            wave->pos.z = z;
+            wave->height = height;
+            wave->speed = speed;
+            wave->width = 150.0f;
+            wave->radius = radius;
+            wave->scale = scale;
+            wave->curHeight = wave->height * wave->scale;
+            wave->curWidth = wave->width * wave->scale;
+            if (wave->curWidth != 0.0f) {
+                wave->invWidth = 1.0f / wave->curWidth;
+            } else {
+                wave->invWidth = 1.0f;
+            }
+            wave->outerSq = (fabs(wave->radius) + wave->width * wave->scale) * (fabs(wave->radius) + wave->width * wave->scale);
+            wave->innerSq = (fabs(wave->radius) - wave->width * wave->scale) * (fabs(wave->radius) - wave->width * wave->scale);
+            wave->dist = sqrtf(x * x + z * z);
+            return wave->id;
+        }
+    }
+    return -1;
+}
 
 s16 func_8010A204_stardust_battle(f32 x, f32 z, f32 radius, f32 height, f32 arg4, f32 arg5) {
     StardustUnk *work = func_80111FEC_stardust_battle(D_800EC1C0_minigame[0]);
@@ -1367,7 +1495,42 @@ s16 func_8010A204_stardust_battle(f32 x, f32 z, f32 radius, f32 height, f32 arg4
     return func_8010A04C_stardust_battle(x, z, radius, height, arg4, arg5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010A418_stardust_battle);
+void func_8010A418_stardust_battle(omObjData *obj) {
+    StardustUnk *work = func_80111FEC_stardust_battle(obj);
+    StardustWave *wave;
+    s32 i;
+
+    if (work->unk_28 != NULL) {
+        wave = work->unk_28;
+        for (i = 0; i < 64; i++, wave++) {
+            if (wave->active != 0) {
+                if (wave->scale >= 0.5f) {
+                    wave->radius += wave->speed;
+                }
+                wave->outerSq = (fabs(wave->radius) + wave->width * wave->scale) * (fabs(wave->radius) + wave->width * wave->scale);
+                wave->innerSq = (fabs(wave->radius) - wave->width * wave->scale) * (fabs(wave->radius) - wave->width * wave->scale);
+                if (wave->scale < 1.0f) {
+                    wave->scale += 0.0625f;
+                    if (wave->scale >= 1.0f) {
+                        wave->scale = 1.0f;
+                    }
+                }
+                wave->curHeight = wave->height * wave->scale;
+                wave->curWidth = wave->width;
+                if (wave->curWidth != 0.0f) {
+                    wave->invWidth = 1.0f / wave->curWidth;
+                } else {
+                    wave->invWidth = 1.0f;
+                }
+                if (wave->radius - wave->width * wave->scale - wave->dist >= 600.0) {
+                    wave->scale = 0.0f;
+                    wave->height = 0.0f;
+                    wave->active = 0;
+                }
+            }
+        }
+    }
+}
 
 void func_8010A5A4_stardust_battle(void *arg0) {
     StardustUnk *work = func_80111FEC_stardust_battle(arg0);
@@ -2065,7 +2228,7 @@ void func_8001CAA4_main(s16, s16, f32);
 void func_8008A070_main(f32 *);
 void func_80017D24_main(f32 *, f32, f32, f32);
 s32 func_8010F890_stardust_battle(Vec *pos, Vec *vel, Vec *scale, f32 speed, RGBA *color);
-void func_8010FCBC_stardust_battle(Vec *, s32, f32, s32);
+s32 func_8010FCBC_stardust_battle(Vec *, Vec *, f32, s16);
 
 void func_8010CE5C_stardust_battle(omObjData *obj) {
     Vec pos;
@@ -2201,8 +2364,8 @@ void func_8010CE5C_stardust_battle(omObjData *obj) {
                     pos.x = p->pos.x;
                     pos.z = p->pos.z;
                     pos.y = 30.000002f;
-                    func_8010FCBC_stardust_battle(&pos, 0, 1.0f, 1);
-                    func_8010FCBC_stardust_battle(&pos, 0, 1.0f, 2);
+                    func_8010FCBC_stardust_battle(&pos, NULL, 1.0f, 1);
+                    func_8010FCBC_stardust_battle(&pos, NULL, 1.0f, 2);
                     func_8010DF70_stardust_battle(i);
                     done = 1;
                 }
@@ -2772,7 +2935,48 @@ void func_8010FA60_stardust_battle(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010FBCC_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8010FCBC_stardust_battle);
+s32 func_8010FCBC_stardust_battle(Vec *pos, Vec *rot, f32 scale, s16 index) {
+    omObjData *obj = D_80114B50_stardust_battle;
+    HmfModel *model;
+    s32 max = 8;
+    s32 i;
+
+    for (i = obj->work[index]; i < max && i < obj->work[index + 1]; i++) {
+        model = &HmfModelData[obj->model[i]];
+        if (model->unk18 & 4) {
+            func_8001C258_main(obj->model[i], 4, 0);
+            if (pos != NULL) {
+                model->pos.x = pos->x;
+                model->pos.y = pos->y;
+                model->pos.z = pos->z;
+            } else {
+                model->pos.x = model->pos.y = model->pos.z = 0.0f;
+            }
+            if (rot != NULL) {
+                model->rot.x = rot->x;
+                model->rot.y = rot->y;
+                model->rot.z = rot->z;
+            } else {
+                model->rot.x = model->rot.y = model->rot.z = 0.0f;
+            }
+            model->scale.x = model->scale.y = model->scale.z = scale;
+            if (i == 0) {
+                obj->trans.x = model->pos.x;
+                obj->trans.y = model->pos.y;
+                obj->trans.z = model->pos.z;
+                obj->rot.x = model->rot.x;
+                obj->rot.y = model->rot.y;
+                obj->rot.z = model->rot.z;
+                obj->scale.x = model->scale.x;
+                obj->scale.y = model->scale.y;
+                obj->scale.z = model->scale.z;
+            }
+            model->unk44 = 1.0f;
+            return i;
+        }
+    }
+    return -1;
+}
 
 typedef struct StardustRay {
     /* 0x00 */ s16 unk00;
