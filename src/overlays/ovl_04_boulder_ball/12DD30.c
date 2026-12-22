@@ -100,7 +100,7 @@ void func_80108A08_boulder_ball(omObjData *);
 typedef struct BoulderPoseWork {
     /* 0x00 */ char pad00[0x34];
     /* 0x34 */ f32 unk34;
-    /* 0x38 */ char pad38[4];
+    /* 0x38 */ f32 unk38;
     /* 0x3C */ f32 unk3C;
     /* 0x40 */ s32 unk40;
     /* 0x44 */ f32 unk44;
@@ -806,7 +806,34 @@ void func_801093B8_boulder_ball(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80109410_boulder_ball);
+s32 func_80109410_boulder_ball(omObjData *obj) {
+    BoulderPoseWork *work = obj->data;
+    s32 best = work->index;
+    f32 max;
+    f32 time;
+    s32 i;
+
+    if (D_80109700_boulder_ball[best] == 3 && work->unk38 > 0.4f) {
+        best = 0;
+        max = 0.0f;
+        for (i = 0; i < 4; i++) {
+            time = HmfModelData[obj->model[i + 2]].unk40;
+            if (time == 0.0f) {
+                best = i;
+                break;
+            }
+            if (max < time) {
+                max = time;
+                best = i;
+            }
+        }
+        Hu3DModelPosSet(obj->model[best + 2], obj->trans.x, obj->trans.y + 10.0f, obj->trans.z);
+        func_8001C6A8_main(obj->model[best + 2], 0.0f);
+        func_8001C258_main(obj->model[best + 2], 4, 0);
+    }
+    work->unk38 = (u8)rand8() / 500.0f + 0.0f;
+    return 1;
+}
 
 extern Vec D_800EC298_minigame[];
 f32 HuVecDot3F(Vec *, Vec *);

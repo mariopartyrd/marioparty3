@@ -3044,7 +3044,6 @@ void func_8010EAD0_duel06(void) {
     }
 }
 
-
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010EBAC_duel06);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010ED04_duel06);
@@ -4457,6 +4456,11 @@ s32 func_80114034_duel06(void) {
     return -1;
 }
 
+extern s16 D_801144F0_duel06[];
+extern s16 D_8011471C_duel06[];
+s16 func_800EA6A4_name_81(void);
+void func_8010EBAC_duel06(void);
+
 void func_801140A0_duel06(s32 player) {
     GW_PLAYER *p = MBDGetPlayerStruct(player);
     u8 link;
@@ -4487,7 +4491,46 @@ void func_801140A0_duel06(s32 player) {
     p->nnidx = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_80114174_duel06);
+void func_80114174_duel06(void) {
+    Vec pos;
+    Vec angle;
+    GW_PLAYER *player;
+    SpaceData *space;
+    Vec *rot;
+    s16 kind;
+    s32 i;
+
+    kind = func_800EA6A4_name_81();
+    player = MBDGetPlayerStruct(-1);
+    func_800F3880_name_81(-1, -1, 2);
+    func_800EB7BC_name_81(&angle);
+    rot = &player->player_obj->rot;
+    func_800EBC60_name_81(rot, &angle, rot, 8);
+    HuPrcSleep(8);
+    func_800F74E4_name_81(-1);
+    for (i = 0; i < 5; i++) {
+        if (D_8011471C_duel06[i] == kind) {
+            break;
+        }
+    }
+    space = MBDMasuGet(D_801144F0_duel06[i]);
+    HuVecCopy3F(&pos, &player->player_obj->coords);
+    func_800FC888_name_81(4);
+    func_800FC8C4_name_81(&pos);
+    HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&pos, &space->coords, &pos, 4.0f));
+    HuPrcChildWait();
+    func_8010EBAC_duel06();
+    GwSystem.boardData.halfWordBytes[0] ^= 1;
+    func_801140A0_duel06(0);
+    func_801140A0_duel06(1);
+    Duel_SwapPartnerPositions(0);
+    Duel_SwapPartnerPositions(1);
+    HuPrcChildLink(HuPrcCurrentGet(), func_800EC1E4_name_81(&pos, &player->player_obj->coords, &pos, 4.0f));
+    HuPrcChildWait();
+    func_800FC888_name_81(1);
+    func_800F75EC_name_81(-1);
+    func_800EAFC4_name_81(0x2300);
+}
 
 void func_80114324_duel06(void) {
     s8 link[2];

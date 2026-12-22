@@ -2399,7 +2399,37 @@ void func_8010D458_pump_pump_away(void) {
     omAddObj(765, 1, 0, -1, func_8010D1B8_pump_pump_away);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010D48C_pump_pump_away);
+void func_8010D48C_pump_pump_away(omObjData *obj) {
+    PumpCloud *cloud = (PumpCloud *)&D_801135D8_pump_pump_away;
+    PumpPumpAwaySlot34 *first = &D_80111978_pump_pump_away[0];
+    PumpPumpAwaySlot34 *second = first + 1;
+    f32 height;
+    f64 offset;
+
+    if (cloud->state == -1) {
+        return;
+    }
+    if (D_801135E0_pump_pump_away == 0) {
+        if (D_80111990_pump_pump_away > second->unk_18) {
+            height = D_80111990_pump_pump_away;
+        } else {
+            height = second->unk_18;
+        }
+        offset = height;
+        if (cloud->height * 10 - offset * 0.1 + 400.0 < 2000.0) {
+            func_8001C258_main(obj->model[0], 4, 0);
+            obj->trans.y = cloud->height * 10 - offset * 0.1 + 350.0;
+            if (obj->trans.y < -1000.0f) {
+                func_8001C258_main(obj->model[0], 4, 4);
+                cloud->hidden = 1;
+            }
+        }
+    }
+    if (D_80113530_pump_pump_away >= 2 && cloud->state < 10) {
+        func_8001C258_main(obj->model[0], 4, 4);
+        cloud->state = 10;
+    }
+}
 
 extern s16 D_801135CC_pump_pump_away;
 void func_8010D48C_pump_pump_away(omObjData *obj);

@@ -727,7 +727,48 @@ u16 func_801070E8_eatsa_pizza(omObjData *obj) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_801078C4_eatsa_pizza);
+void func_801078C4_eatsa_pizza(omObjData *obj) {
+    PizzaSetupWork *data;
+    PizzaSetupCursor *cur;
+    PizzaSetupWork *otherData;
+    PizzaSetupCursor *other;
+    f32 dx;
+    f32 dy;
+    f32 dist;
+    f32 size;
+    f32 otherSize;
+    s32 hits;
+    s32 i;
+    s32 j;
+
+    hits = 0;
+    func_801083A8_eatsa_pizza(obj, (func_800E1BA8_minigame_ObjData **)&data, (s32 *)&cur);
+    size = cur->unk1C;
+    for (i = 0, j = 0; i < 4; i++, j++) {
+        if (data->player != j) {
+            func_801083A8_eatsa_pizza(D_800EC598_minigame[i], (func_800E1BA8_minigame_ObjData **)&otherData, (s32 *)&other);
+            dx = other->x - cur->x;
+            dy = other->y - cur->y;
+            otherSize = other->unk1C;
+            dist = sqrtf(dx * dx + dy * dy);
+            if (dist < size + otherSize) {
+                if (dist != 0.0) {
+                    dx /= dist;
+                    dy /= dist;
+                }
+                dist = size + otherSize - dist;
+                cur->x -= dx * dist;
+                cur->y -= dy * dist;
+                hits++;
+            }
+        }
+    }
+    if (hits != 0) {
+        cur->unk2A++;
+    } else {
+        cur->unk2A = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0B_eatsa_pizza/161750", func_80107A64_eatsa_pizza);
 
