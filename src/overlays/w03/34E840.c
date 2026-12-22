@@ -1915,7 +1915,14 @@ void func_80109AD8_w03(void) {
 void func_80109E90_w03(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_80109E98_w03);
+void func_80109E98_w03(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+
+    if (MBMasuLinkMasuIdGet(player->clink, player->cidx) == 2 && MBMasuLinkMasuIdGet(player->blink, player->bidx) == 99) {
+        MBMoveNextMasuSet(-1, 9, 6);
+    }
+}
+
 
 void func_80109F3C_w03(void) {
 }

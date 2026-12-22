@@ -130,7 +130,22 @@ void func_801062E8_baby_bowser_bonkers(void) {
     omOvlReturnEx(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010630C_baby_bowser_bonkers);
+extern s32 D_8010B890_baby_bowser_bonkers;
+
+void func_8010630C_baby_bowser_bonkers(omObjData *obj) {
+    if (D_8010B890_baby_bowser_bonkers != 0) {
+        if (D_8010B890_baby_bowser_bonkers == 1) {
+            obj->func = func_801062E8_baby_bowser_bonkers;
+        }
+        D_8010B890_baby_bowser_bonkers--;
+    } else if (D_800D530C_main == 1 && WipeStatGet() == 0) {
+        D_8010B890_baby_bowser_bonkers = 16;
+        WipeCreateOut(0, D_8010B890_baby_bowser_bonkers);
+        HuAudSeqFadeOut(D_8010B890_baby_bowser_bonkers);
+        func_8004AB0C_main(D_8010B890_baby_bowser_bonkers);
+    }
+}
+
 
 typedef struct BonkersPlayer50 {
     /* 0x00 */ s16 index;

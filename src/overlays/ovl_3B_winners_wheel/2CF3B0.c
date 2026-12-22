@@ -24,6 +24,8 @@ void func_80109FAC_winners_wheel(void);
 
 typedef struct WinnersWheelWork {
     /* 0x00 */ u32 flags;
+    /* 0x04 */ char unk04[4];
+    /* 0x08 */ s32 unk08;
 } WinnersWheelWork;
 
 extern s16 D_8010A488_winners_wheel;
@@ -392,7 +394,17 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801069
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80106D2C_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80106EB0_winners_wheel);
+void func_80106EB0_winners_wheel(s32 arg0) {
+    WinnersWheelWork *work = D_8010A4B4_winners_wheel->data;
+
+    work->flags |= 1;
+    work->unk08 = arg0;
+    func_8001C624_main(D_8010A4B4_winners_wheel->model[0], HmfModelData[D_8010A4B4_winners_wheel->motion[1]].unk02, 0, 10, 0);
+    func_8001C814_main(D_8010A4B4_winners_wheel->model[0], 4, 0);
+    HuAudFXPlay(0x4C9);
+    func_80105E78_winners_wheel(arg0);
+}
+
 
 void func_80106F54_winners_wheel(void) {
     u8 chr = GwPlayer[D_8010A48C_winners_wheel].chr;

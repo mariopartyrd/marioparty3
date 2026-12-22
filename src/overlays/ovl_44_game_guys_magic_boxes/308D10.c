@@ -275,7 +275,28 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80107834_game_guys_magic_boxes);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80107A3C_game_guys_magic_boxes);
+s16 func_8010A4EC_game_guys_magic_boxes(s16 arg0, s16 arg1, s16 arg2);
+void func_8010A560_game_guys_magic_boxes(s16 win, s16 pad, s16 mode);
+void func_8010A878_game_guys_magic_boxes(s16 arg0);
+extern s16 D_8010CA0E_game_guys_magic_boxes;
+extern u8 D_8010C751_game_guys_magic_boxes[];
+
+void func_80107A3C_game_guys_magic_boxes(void) {
+    s16 win;
+
+    D_8010CA0E_game_guys_magic_boxes = 0;
+    win = func_8010A4EC_game_guys_magic_boxes(130, 160, 12);
+    HuAudFXPlay(0x11D);
+    func_80060C14_main(win, 1);
+    func_8005B43C_main(win, 0x2C04, -1, -1);
+    func_8010A560_game_guys_magic_boxes(win, D_8010C751_game_guys_magic_boxes[0], D_8010C751_game_guys_magic_boxes[2]);
+    func_8010A878_game_guys_magic_boxes(win);
+    D_8010CA0E_game_guys_magic_boxes = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
+
 
 void func_80107AE0_game_guys_magic_boxes(void) {
     if (D_8010C1FA_game_guys_magic_boxes == 0) {
