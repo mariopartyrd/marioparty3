@@ -41,7 +41,7 @@ typedef struct CoconutConkWork {
     /* 0x12 */ s16 unk_12;
     /* 0x14 */ s16 unk_14;
     /* 0x16 */ s16 unk_16;
-    /* 0x18 */ s32 unk_18;
+    /* 0x18 */ f32 unk_18;
     /* 0x1C */ s32 unk_1C;
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ s32 unk_24;
@@ -87,7 +87,10 @@ extern s16 D_8010B1DC_coconut_conk;
 void func_800335BC_main(void *, void *);
 extern s32 D_8010B0E4_coconut_conk[];
 extern s16 D_8010B1E2_coconut_conk[];
-extern s32 D_8010B418_coconut_conk;
+extern f32 D_8010B418_coconut_conk;
+extern u8 D_800D6A90_main;
+extern char D_8010B0D0_coconut_conk[];
+void func_8001E888_main(s16, s32, f32, u16, u16, char *, s32);
 void func_801062D4_coconut_conk(omObjData *);
 
 typedef struct CoconutConkObjSlot {
@@ -369,7 +372,16 @@ void func_80106294_coconut_conk(void) {
     D_8010B1F0_coconut_conk[3].obj = obj;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801062D4_coconut_conk);
+void func_801062D4_coconut_conk(omObjData *obj) {
+    CoconutConkWork *work = &D_8010B1F0_coconut_conk[4];
+
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        D_8010B418_coconut_conk += 0.2f;
+    }
+    func_8001E888_main(obj->model[0], 0, work->unk_18, D_8010B1E2_coconut_conk[0], D_8010B1E2_coconut_conk[1], D_8010B0D0_coconut_conk, 0);
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+}
+
 
 void func_80106394_coconut_conk(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x230004, 0x289);

@@ -686,6 +686,9 @@ void func_80107A48_pipe_cleaners(void) {
     }
 }
 
+void func_80107C08_pipe_cleaners(omObjData *obj);
+void func_80107E3C_pipe_cleaners(omObjData *obj);
+
 void func_80107B28_pipe_cleaners(omObjData *obj) {
     s32 index = obj->work[0];
     PipeCleanersPipePos *pos = &D_80109F80_pipe_cleaners[index & 3];
@@ -781,7 +784,28 @@ void func_8010801C_pipe_cleaners(omObjData *obj) {
     slot->unk14++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801080F4_pipe_cleaners);
+void func_801080F4_pipe_cleaners(omObjData *obj) {
+    PipeCleanersSlot1C *slot = &D_8010A968_pipe_cleaners[obj->work[0]];
+
+    switch (slot->unk00 = slot->unk04) {
+        case 0:
+            func_80107B28_pipe_cleaners(obj);
+            break;
+        case 1:
+            func_80107C08_pipe_cleaners(obj);
+            break;
+        case 2:
+            func_80107D84_pipe_cleaners(obj);
+            break;
+        case 3:
+            func_80107E3C_pipe_cleaners(obj);
+            break;
+        case 4:
+            func_8010801C_pipe_cleaners(obj);
+            break;
+    }
+}
+
 
 void func_80108194_pipe_cleaners(omObjData *obj) {
     PipeCleanersSlot1C *slot = &D_8010A968_pipe_cleaners[obj->work[0]];

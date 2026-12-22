@@ -1498,12 +1498,42 @@ void func_8010C29C_storm_chasers(omObjData *obj) {
     }
 }
 
+extern s16 D_8010CAB4_storm_chasers;
+
 void func_8010C2F4_storm_chasers(void) {
     D_8010CCA0_storm_chasers += D_8010CCA4_storm_chasers;
     D_8010CCA4_storm_chasers = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_8010C31C_storm_chasers);
+void func_8010C31C_storm_chasers(omObjData *obj) {
+    func_8010C2F4_storm_chasers();
+    switch (D_8010CCA0_storm_chasers) {
+        case 0:
+            break;
+        case 1:
+            if (D_8010CAB4_storm_chasers == -1) {
+                D_8010CAB4_storm_chasers = HuAudFXPlay(0x486);
+            }
+            break;
+        case 2:
+            break;
+        case 3:
+            break;
+        case 4:
+            break;
+        case 5:
+            break;
+        case 6:
+            break;
+        case 7:
+            break;
+        case 8:
+            WipeCreateOut(0, 20);
+            obj->func = func_8010C264_storm_chasers;
+            break;
+    }
+}
+
 
 void func_8010C3A8_storm_chasers(void) {
     StormChasersSlot58 *slot;
