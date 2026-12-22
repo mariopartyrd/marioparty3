@@ -304,6 +304,33 @@ void func_8010E348_duel01(void);
 void func_8010EA74_duel01(void);
 void func_8010D95C_duel01(void);
 
+typedef struct DuelSpaces {
+    /* 0x00 */ u8 idx[6];
+} DuelSpaces;
+extern const DuelSpaces D_801193E8_duel01;
+extern const DuelSpaces D_80119410_duel01;
+
+static inline s32 CpuTakesChance(void) {
+    s32 ret;
+
+    switch (GwPlayer[MBDGetCurrentPlayerIndex()].chr) {
+        case 4:
+        case 5:
+        case 6:
+            ret = func_800EFE20_name_81(100.0f) < 80;
+            break;
+        case 0:
+        case 3:
+        case 7:
+            ret = func_800EFE20_name_81(100.0f) < 50;
+            break;
+        default:
+            ret = func_800EFE20_name_81(100.0f) < 20;
+            break;
+    }
+    return ret;
+}
+
 void func_801059D0_duel01(void) {
     mbCameraBtnF = 1;
     mbItemBtnF = 0;
@@ -4437,7 +4464,32 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_801147FC_duel01);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_801193E8_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80115850_duel01);
+s32 func_80115850_duel01(void) {
+    s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    GW_PLAYER *opponent = MBDGetPlayerStruct(other);
+    s32 walk = mbWalkNum;
+    DuelSpaces spaces = D_801193E8_duel01;
+    if ((opponent->rev & 1) || opponent->nlink == 0) {
+        if (opponent->cidx == spaces.idx[walk]) {
+            return 1;
+        }
+        return opponent->cidx <= spaces.idx[walk];
+    }
+    if (opponent->cidx >= spaces.idx[walk]) {
+        return 1;
+    }
+    if (opponent->stats.prize.itemPrize >= player->star + player->stats.prize.eventPrize) {
+        return 0;
+    }
+    if (opponent->stats.prize.itemPrize < player->stats.prize.itemPrize) {
+        return 1;
+    }
+    if (player->stats.prize.itemPrize != 0 && CpuTakesChance()) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_801159F8_duel01);
 
@@ -4445,7 +4497,33 @@ INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80116484_duel01);
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/duel01/3D8AC0", D_80119410_duel01);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel01/3D8AC0", func_80117480_duel01);
+s32 func_80117480_duel01(void) {
+    s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    GW_PLAYER *opponent = MBDGetPlayerStruct(other);
+    s32 walk = mbWalkNum;
+    DuelSpaces spaces = D_80119410_duel01;
+
+    if (!(opponent->rev & 1) && opponent->nlink != 0) {
+        if (opponent->cidx == spaces.idx[walk]) {
+            return 1;
+        }
+        return opponent->cidx >= spaces.idx[walk];
+    }
+    if (opponent->cidx <= spaces.idx[walk]) {
+        return 1;
+    }
+    if (opponent->stats.prize.itemPrize >= player->star + player->stats.prize.eventPrize) {
+        return 0;
+    }
+    if (opponent->stats.prize.itemPrize < player->stats.prize.itemPrize) {
+        return 1;
+    }
+    if (player->stats.prize.itemPrize != 0 && CpuTakesChance()) {
+        return 1;
+    }
+    return 0;
+}
 
 extern s32 D_80118AEC_duel01[];
 s16 func_800D97B0_name_81(void *);

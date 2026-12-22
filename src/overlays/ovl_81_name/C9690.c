@@ -17,6 +17,8 @@ extern Vec D_80102C0C_name_81;
 extern Vec D_80102C18_name_81;
 void func_800E2550_name_81(void);
 
+void func_800EB7BC_name_81(Vec *);
+
 void func_800E18C0_name_81(void) {
     D_80102BF0_name_81 = -1;
     D_80102BF2_name_81 = -1;
@@ -57,7 +59,6 @@ s32 func_800E1960_name_81(void) {
     func_800E18E8_name_81(player->turn, other);
     return 1;
 }
-
 
 void func_800F3B94_name_81(s16, Vec *);
 void func_800E890C_name_81(Vec *, s32);
@@ -232,8 +233,75 @@ void func_800E24AC_name_81(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     HuPrcChildWait();
 }
 
+void func_800E2550_name_81(void) {
+    GW_PLAYER *player = MBDGetPlayerStruct(D_80102BF0_name_81);
+    Object *playerObj;
+    Object *model;
+    Object *partner;
+    f32 t;
+    f32 width;
+    f32 height;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C9690", func_800E2550_name_81);
+    player->stat |= 4;
+    playerObj = player->player_obj;
+    HuAudFXPlay(0x1F7);
+    model = func_800D8010_name_81(0x1F, NULL);
+    func_800D90D0_name_81(model, -1, 0);
+    playerObj->flags &= ~2;
+    HuVecCopy3F(&model->coords, &playerObj->coords);
+    for (i = 0; i < 15; i++) {
+        t = i / 15.0f;
+        width = 1.0f - t;
+        height = t + 1.0f;
+        playerObj->scale.x = width;
+        playerObj->scale.y = height;
+        playerObj->scale.z = width;
+        func_800F3B94_name_81(D_80102BF0_name_81, &playerObj->scale);
+        HuPrcVSleep();
+    }
+    playerObj->scale.x = 0.0f;
+    playerObj->scale.y = 0.0f;
+    playerObj->scale.z = 0.0f;
+    func_800F3B94_name_81(D_80102BF0_name_81, &playerObj->scale);
+    HuPrcVSleep();
+    func_800D8F0C_name_81(playerObj);
+    func_800D8F3C_name_81(model);
+    HuVecCopy3F(&playerObj->coords, &D_80102C00_name_81);
+    func_800EB7BC_name_81(&playerObj->rot);
+    partner = MBDGetPlayerPartnerRef(D_80102BF0_name_81, 0);
+    if (partner != NULL) {
+        HuVecCopy3F(&partner->coords, &D_80102C0C_name_81);
+        func_800EB7BC_name_81(&partner->rot);
+    }
+    partner = MBDGetPlayerPartnerRef(D_80102BF0_name_81, 1);
+    if (partner != NULL) {
+        HuVecCopy3F(&partner->coords, &D_80102C18_name_81);
+        func_800EB7BC_name_81(&partner->rot);
+    }
+    HuPrcVSleep();
+    HuAudFXPlay(0x1F8);
+    playerObj->flags |= 2;
+    func_800D8E88_name_81(playerObj);
+    model = func_800D8010_name_81(0x1F, NULL);
+    func_800D90D0_name_81(model, -1, 0);
+    HuVecCopy3F(&model->coords, &playerObj->coords);
+    for (i = 14; i >= 0; i--) {
+        t = i / 15.0f;
+        width = 1.0f - t;
+        height = t + 1.0f;
+        playerObj->scale.x = width;
+        playerObj->scale.y = height;
+        playerObj->scale.z = width;
+        func_800F3B94_name_81(D_80102BF0_name_81, &playerObj->scale);
+        HuPrcVSleep();
+    }
+    func_800D8F3C_name_81(model);
+    player->stat &= ~4;
+    HuPrcSleep(15);
+    func_800E18C0_name_81();
+    omDelPrcObj(NULL);
+}
 
 void func_800E27D4_name_81(s16 mode, Vec *pos, Vec *target, Vec *up) {
     Process *current;

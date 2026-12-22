@@ -34,6 +34,10 @@ extern s32 D_80105498_name_81;
 extern s16 D_8010549C_name_81;
 extern u8 D_80101AF4_name_81[];
 
+s16 MBDMasuLinkMasuIdGet(u16, u16);
+void func_800EB680_name_81(s16, s16, Vec *);
+void func_800EB708_name_81(Vec *, Vec *, Vec *);
+
 void func_800FBF00_name_81(s32 id, s16 event, u16 stat) {
     omOvlHisData *overlay = &mbovlhis[mbovlhisidx++];
 
@@ -559,12 +563,41 @@ void func_800FCCCC_name_81(s16 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/E3CD0", func_800FCD44_name_81);
+void func_800FCD44_name_81(s32 playerNo, Vec *out) {
+    Vec cur;
+    Vec next;
+    Vec prev;
+    Vec dir;
+    Vec back;
+    GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
+    f32 length;
+
+    func_800EB680_name_81(playerNo, MBDMasuLinkMasuIdGet(player->clink, player->cidx), &cur);
+    func_800EB680_name_81(playerNo, MBDMasuLinkMasuIdGet(player->nlink, player->nidx), &next);
+    func_800EB680_name_81(playerNo, MBDMasuLinkMasuIdGet(player->blink, player->bidx), &prev);
+    func_800EB708_name_81(&cur, &next, &dir);
+    length = HuVecGetLength3F(&dir);
+    func_800EB708_name_81(&cur, &prev, &back);
+    HuVecAdd(&dir, &dir, &back);
+    if (HuVecGetLength3F(&dir) <= length) {
+        func_800EB708_name_81(&cur, &next, &dir);
+        func_800D7934_name_81(&dir, 90.0f);
+        func_800D7828_name_81(&dir);
+        if (GwSystem.current_board_index == 4 && player->clink == 6 && player->cidx == 0) {
+            HuVecMulScalar(&dir, 24.0f, &dir);
+        } else {
+            HuVecMulScalar(&dir, 16.968f, &dir);
+        }
+    } else {
+        func_800D7828_name_81(&dir);
+        HuVecMulScalar(&dir, 24.0f, &dir);
+    }
+    HuVecCopy3F(out, &dir);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/E3CD0", func_800FCF50_name_81);
 
 SpaceData *MBDMasuGet(s16 spaceIdx);
-s16 MBDMasuLinkMasuIdGet(u16, u16);
 f32 func_800D76D0_name_81(Vec *arg0);
 extern f32 D_80101AA4_name_81[][2];
 extern f32 D_80101ACC_name_81[][2];
