@@ -35,10 +35,13 @@ extern omObjData *D_800EBE70_minigame[];
 extern s32 D_80108634_ice_rink_risk;
 
 typedef struct IceRinkBounceWork {
-    /* 0x00 */ char unk00[0x3C];
+    /* 0x00 */ char unk00[0x38];
+    /* 0x38 */ f32 speed;
     /* 0x3C */ f32 angle;
     /* 0x40 */ f32 bounces;
-    /* 0x44 */ char unk44[0x12];
+    /* 0x44 */ char unk44[4];
+    /* 0x48 */ f32 size;
+    /* 0x4C */ char unk4C[0xA];
     /* 0x56 */ u16 slot;
 } IceRinkBounceWork;
 extern s16 D_800EB736_minigame;
@@ -73,6 +76,11 @@ extern omObjData *D_800EC598_minigame[];
 extern u8 D_8010860C_ice_rink_risk[];
 extern Vec D_801086D0_ice_rink_risk;
 extern Vec D_801086DC_ice_rink_risk;
+
+extern f32 D_800EBE2C_minigame;
+extern f32 D_800EC5D8_minigame;
+void func_800DFCDC_minigame(f32, f32, f32);
+void func_80108384_ice_rink_risk(omObjData *, f32, f32);
 
 void func_801059A0_ice_rink_risk(void) {
     u8 cam;
@@ -824,7 +832,39 @@ f32 func_80107F24_ice_rink_risk(omObjData *obj, s32 unused, Vec *dir) {
     return value;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_19_ice_rink_risk/1D1C40", func_80107F58_ice_rink_risk);
+void func_80107F58_ice_rink_risk(omObjData *obj, f32 x, f32 y, f32 z) {
+    IceRinkBounceWork *work = obj->data;
+    IceRinkBounceWork *other;
+    omObjData *target;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 dist;
+    s32 i;
+    s32 still;
+
+    for (i = 0; i < D_801085F8_ice_rink_risk; i++) {
+        if (i != work->slot) {
+            target = D_800EBE70_minigame[i];
+            other = target->data;
+            dx = target->trans.x - (x + D_800EBE2C_minigame);
+            dy = target->trans.y - y;
+            dz = target->trans.z - (z + D_800EC5D8_minigame);
+            dist = HuSqrtf(dx * dx + dy * dy + dz * dz) - 2.0f * work->size;
+            if (dist < 0.0f) {
+                still = work->speed == 0.0f; // unused, but gcc only hoists the 0.0f above out of the loop with it
+                if (work->speed == 1000.0f) {
+                    func_800DFCDC_minigame(dx, dz, dist);
+                }
+                func_80108384_ice_rink_risk(obj, dx, dz);
+                if (D_801085B0_ice_rink_risk[work->slot].timer >= 16) {
+                    D_801085B0_ice_rink_risk[work->slot].hitBy = other->slot;
+                    D_801085B0_ice_rink_risk[work->slot].timer = 0;
+                }
+            }
+        }
+    }
+}
 
 extern f32 D_800EBE2C_minigame;
 extern f32 D_800EC5D8_minigame;
@@ -861,7 +901,6 @@ void func_80108134_ice_rink_risk(omObjData *obj, f32 *pos) {
     }
     func_8010826C_ice_rink_risk(obj);
 }
-
 
 void func_8010826C_ice_rink_risk(omObjData *obj) {
     IceRinkBounceWork *work;
