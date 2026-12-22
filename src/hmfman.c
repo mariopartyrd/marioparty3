@@ -75,7 +75,7 @@ extern s32 D_800D1F70_main;
 extern s32 D_800D1FE8_main;
 extern u8 D_800D2008_main;
 extern s8 HmfPauseF;
-extern s16 D_800D20EE_main;
+extern u16 D_800D20EE_main;
 extern u16 D_800D5204_main;
 extern HmfData D_800CB8C0_main;
 extern s16 D_800D6B64_main;
@@ -461,7 +461,287 @@ void func_8001AFE4_main(void) {
     func_8000D3AC_main();
 }
 
-INCLUDE_ASM("asm/nonmatchings/hmfman", func_8001B0B4_main);
+typedef struct {
+    /* 0x00 */ s16 next;
+    /* 0x02 */ s16 idx;
+    /* 0x04 */ f32 dist;
+} HmfSortNode;
+
+typedef struct {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ char unk02[0x42];
+    /* 0x44 */ Mtx *unk44;
+    /* 0x48 */ HmfData *unk48;
+    /* 0x4C */ s32 unk4C;
+    /* 0x50 */ s32 unk50;
+    /* 0x54 */ s32 unk54;
+} HmfSortEntry;
+
+extern HmfSortNode *D_800D2070_main[];
+extern HmfSortEntry *D_800CC0BC_main;
+extern s32 D_800A08B0_main;
+extern Gfx D_800A09C8_main[];
+extern s32 D_800D1FF8_main;
+extern s16 D_800D418E_main;
+extern u8 D_800CD6A6_main;
+Gfx *func_8001BD24_main(Gfx *arg0, s16 arg1, u16 arg2);
+void func_80012E54_main(s16);
+void func_800225D4_main(void);
+void func_8001F4BC_main(s16);
+void func_800139AC_main(s16, s16);
+void func_80017CD0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
+void func_80018044_main(f32 *, f32 mf[4][4], Mtx *);
+void func_8002367C_main(Mtx *, f32 *);
+void func_80019668_main(HmfModel *);
+void func_80089980_main(Mtx *, Mtx *);
+void func_80023404_main(HmfData *, Mtx *, f32 mf[4][4]);
+void func_800303C8_main(HmfModel *, f32);
+void func_8002F60C_main(HmfData *);
+void func_8001F154_main(HmfModel *);
+void func_8001F038_main(HmfModel *, u16);
+void func_80033128_main(u16);
+void WipeExecAlways(Gfx **);
+Gfx *pfDrawFonts(Gfx *);
+Gfx *func_800250D4_main(s16 camera, Gfx *setup, Gfx *init);
+
+void func_8001B0B4_main(void **arg0, u16 arg1) {
+    Mtx mtx;
+    f32 scaleMtx[4][4];
+    f32 mf[4][4];
+    HmfModel *model;
+    HmfData *hmf;
+    HmfModelData_UnkBC_Struct *bc;
+    Gfx *gfx;
+    Gfx *gfx2;
+    s32 dl;
+    s32 count;
+    s32 i;
+    s32 mask;
+    s32 sample;
+    s32 type;
+    s16 linkIdx;
+    s16 objIdx;
+
+    mask = 1;
+    gfx = NULL;
+    if (D_800D20EE_main != 0) {
+        gSPEndDisplayList(gMainGfxPos++);
+        D_800CBB72_main[0] = D_800CBB72_main[1] = D_800CBB72_main[2] = D_800CBB72_main[3] = 0;
+        for (i = 0; i < 128; i++) {
+            model = &HmfModelData[i];
+            if (model->hmf != NULL && !(model->unk18 & 4) && (u8)model->unk00 != 0) {
+                type = ((u8)model->unk00 & 6) >> 1;
+                D_800D05A0_main[type][D_800CBB72_main[type]] = i;
+                D_800CBB72_main[type]++;
+            }
+        }
+        dl = D_800D1FF8_main;
+        D_800CD6A6_main = D_800CE19A_main = 0;
+        for (; D_800CD6A6_main < D_800C9932_main; D_800CD6A6_main++) {
+            if (dl == 0) {
+                gfx = func_8001BD24_main(gfx, 1, mask);
+                gDPFullSync(gMainGfxPos++);
+                gSPEndDisplayList(gMainGfxPos++);
+                func_8000EF64_main(gfx, D_800CE19A_main, 0, NULL, 0);
+            }
+            func_800225D4_main();
+            D_800D10F4_main = &gCameraList[D_800CD6A6_main];
+            D_800D0444_main = (s32)&D_800D10F4_main->mtxs[D_800D418E_main];
+            gfx = gMainGfxPos;
+            if (D_800D10F4_main->unk4 != -1) {
+                func_80012E54_main(D_800CD6A6_main);
+            }
+            func_80012640_main(D_800CD6A6_main, &gMainGfxPos);
+            func_800127C4_main(D_800CD6A6_main, &gMainGfxPos);
+            mask = 1 << D_800CD6A6_main;
+            gSPDisplayList(gMainGfxPos++, D_800A09C8_main);
+            gSPEndDisplayList(gMainGfxPos++);
+            gfx2 = gMainGfxPos;
+            if (dl != 0) {
+                gSPDisplayList(gMainGfxPos++, dl);
+            }
+            func_800127C4_main(D_800CD6A6_main, &gMainGfxPos);
+            if (D_800D10F4_main->unkA8 != NULL) {
+                D_800D10F4_main->unkA8(D_800CD6A6_main);
+            }
+            if (D_800CC3D8_main[0] != 0) {
+                ((void (*)(Gfx **, s32, s16))D_800CC3D8_main[0])(&gMainGfxPos, D_800D0444_main, D_800CD6A6_main);
+            }
+            if (D_800CC3D8_main[1] != 0) {
+                ((void (*)(Gfx **, s32, s16))D_800CC3D8_main[1])(&gMainGfxPos, D_800D0444_main, D_800CD6A6_main);
+            }
+            gfx2 = func_8001BD24_main(gfx2, 0, mask);
+            gSPEndDisplayList(gMainGfxPos++);
+            sample = func_8004D6AC_main(200, 255, 0);
+            count = D_800D1FE8_main;
+            for (i = 0; count != 0; i++) {
+                model = &HmfModelData[i];
+                if (model->hmf == NULL) {
+                    continue;
+                }
+                count--;
+                if (model->unk18 & 0x800000) {
+                    func_8001C448_main(i);
+                }
+                hmf = model->hmf;
+                if (D_800CD6A6_main == 0) {
+                    hmf->unk0C = 0;
+                }
+                if ((model->unk18 & 4) || !(model->unk01 & mask)) {
+                    continue;
+                }
+                if ((u8)model->unk00 != 0 && ((u8)model->unk00 & 6) != 4) {
+                    continue;
+                }
+                if (hmf->unk38 != 0 && D_800D10F4_main->unkA0 != NULL) {
+                    D_800D10F4_main->unkA0(D_800D10F4_main->unkA4, model);
+                    continue;
+                }
+                if (model->unk09 != 0xFF) {
+                    func_8001F4BC_main(i);
+                }
+                if (model->unk18 & 0x1000000) {
+                    bc = model->unkBC;
+                    if ((HmfPauseF == 0 || (model->unk18 & 0x8000)) && !(bc->unk04 & 2)) {
+                        bc->unk18(i);
+                    }
+                    func_800139AC_main(i, bc->unk00);
+                }
+                hmf->unk0A = 1;
+                hmf->unk01 = model->unk00;
+                D_800C9940_main = model->unk18;
+                if (!(model->unk18 & 0x40000)) {
+                    guMtxL2F(mf, &((HuCamMtxs *)D_800D0444_main)->lookAtMtx);
+                    if (model->pos.x != 0.0f || model->pos.y != 0.0f || model->pos.z != 0.0f) {
+                        func_80017C10_main((Mtx *)mf, model->pos.x, model->pos.y, model->pos.z);
+                    }
+                    if (model->rot.x != 0.0f || model->rot.y != 0.0f || model->rot.z != 0.0f) {
+                        func_80017D24_main(mf, model->rot.x, model->rot.y, model->rot.z);
+                    }
+                    if (model->scale.x != 1.0f || model->scale.y != 1.0f || model->scale.z != 1.0f) {
+                        func_80017CD0_main(mf, model->scale.x, model->scale.y, model->scale.z);
+                        scaleMtx[0][0] = model->scale.x;
+                        scaleMtx[1][1] = model->scale.y;
+                        scaleMtx[2][2] = model->scale.z;
+                        scaleMtx[3][3] = 1.0f;
+                        scaleMtx[0][1] = scaleMtx[0][2] = scaleMtx[0][3] = scaleMtx[1][0] = scaleMtx[1][2] = scaleMtx[1][3] =
+                            scaleMtx[2][0] = scaleMtx[2][1] = scaleMtx[2][3] = scaleMtx[3][0] = scaleMtx[3][1] = scaleMtx[3][2] = 0.0f;
+                    } else {
+                        func_8008A070_main(scaleMtx);
+                    }
+                    func_80018044_main(model->mtx, mf, &mtx);
+                } else {
+                    func_8002367C_main(&mtx, model->mtx);
+                    if (model->pos.x != 0.0f || model->pos.y != 0.0f || model->pos.z != 0.0f) {
+                        func_80017C10_main(&mtx, model->pos.x, model->pos.y, model->pos.z);
+                    }
+                    if (model->rot.x != 0.0f || model->rot.y != 0.0f || model->rot.z != 0.0f) {
+                        func_80017D24_main((f32 (*)[4])&mtx, model->rot.x, model->rot.y, model->rot.z);
+                    }
+                    if (model->scale.x != 1.0f || model->scale.y != 1.0f || model->scale.z != 1.0f) {
+                        func_80017CD0_main((f32 (*)[4])&mtx, model->scale.x, model->scale.y, model->scale.z);
+                        scaleMtx[0][0] = model->scale.x;
+                        scaleMtx[1][1] = model->scale.y;
+                        scaleMtx[2][2] = model->scale.z;
+                        scaleMtx[3][3] = 1.0f;
+                        scaleMtx[0][1] = scaleMtx[0][2] = scaleMtx[0][3] = scaleMtx[1][0] = scaleMtx[1][2] = scaleMtx[1][3] =
+                            scaleMtx[2][0] = scaleMtx[2][1] = scaleMtx[2][3] = scaleMtx[3][0] = scaleMtx[3][1] = scaleMtx[3][2] = 0.0f;
+                    } else {
+                        func_8008A070_main(scaleMtx);
+                    }
+                }
+                hmf->unkD0 = (s32)model->unkB4;
+                if (model->unkB4 != NULL) {
+                    func_80019668_main(model->unkB4);
+                }
+                if (model->unk02 != 0xFF) {
+                    hmf->unk8C = (HmfModelData_Unk64_Unk8C_Struct *)&D_800CCF58_main[model->unk02];
+                    hmf->unkA0 = model->unk40;
+                    if (model->unk06 != 0xFF) {
+                        hmf->unk94 = (HmfModelData_Unk64_Unk8C_Struct *)&D_800CCF58_main[model->unk06];
+                        hmf->unkAC = model->unk58;
+                    } else {
+                        hmf->unk94 = NULL;
+                    }
+                    if (model->unk04 != 0xFF) {
+                        if (model->unk0C != 0) {
+                            hmf->unk90 = (HmfModelData_Unk64_Unk8C_Struct *)&D_800CCF58_main[model->unk04];
+                            hmf->unkA4 = model->unk4C;
+                            hmf->unkA8 = (f32)model->unk0E / (f32)model->unk0C;
+                            if (HmfPauseF == 0) {
+                                model->unk0E += arg1;
+                            }
+                            if (model->unk0E >= model->unk0C) {
+                                model->unk02 = model->unk04;
+                                model->unk40 = model->unk4C;
+                                model->unk03 = model->unk05;
+                                model->unk48 = model->unk54;
+                                model->unk04 = 0xFF;
+                            }
+                        } else {
+                            hmf->unk90 = NULL;
+                        }
+                    } else {
+                        hmf->unk90 = NULL;
+                    }
+                } else {
+                    hmf->unk8C = hmf->unk90 = hmf->unk94 = NULL;
+                }
+                if (D_800C9940_main & 0x4000) {
+                    linkIdx = model->unk68->unk00;
+                    objIdx = model->unk0A;
+                    func_80089980_main(&mtx, D_800CC0BC_main[D_800D2070_main[linkIdx][model->unk68->unk60[objIdx].unk1D].idx].unk44);
+                }
+                func_80023404_main(hmf, &mtx, scaleMtx);
+                hmf->unk0C++;
+                if (model->unk08 != 0xFF || hmf->unkB4 != 0) {
+                    func_800303C8_main(model, model->unk40);
+                }
+                if (hmf->unk98 != NULL) {
+                    func_8002F60C_main(hmf);
+                }
+                if (hmf->unkC8 != NULL) {
+                    func_8001F154_main(model);
+                }
+            }
+            dl = 0;
+            func_8004D6E8_main(sample);
+            gfx = func_800250D4_main(D_800CD6A6_main, gfx, gfx2);
+            if (D_800D10F4_main->unkAC != NULL) {
+                D_800D10F4_main->unkAC(D_800CD6A6_main);
+            }
+        }
+        for (i = 0; i < 128; i++) {
+            model = &HmfModelData[i];
+            if (model->hmf == NULL || (model->unk18 & 4)) {
+                continue;
+            }
+            if (HmfPauseF != 0 && !(model->unk18 & 0x8000)) {
+                continue;
+            }
+            if (model->unk02 == 0xFF) {
+                continue;
+            }
+            func_8001F038_main(model, arg1);
+            if (model->hmf->unk98 != NULL && (u8)model->unk00 == 0) {
+                model->hmf->unk98->unk08 = model->unk40;
+            }
+        }
+        if (HmfPauseF == 0) {
+            func_80033128_main(arg1);
+        }
+        gfx = func_8001BD24_main(gfx, 1, mask);
+        gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
+        gfx = func_8001BD24_main(gfx, 3, 0);
+        gDPSetScissor(gMainGfxPos++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
+        WipeExecAlways(&gMainGfxPos);
+        gMainGfxPos = pfDrawFonts(gMainGfxPos);
+        gDPFullSync(gMainGfxPos++);
+        gSPEndDisplayList(gMainGfxPos++);
+        func_8000EF64_main(gfx, D_800CE19A_main, 1, arg0, 0x309);
+        D_800A08B0_main++;
+    }
+}
 
 Gfx *func_8001BD24_main(Gfx *arg0, s16 arg1, u16 arg2) {
     s16 i;

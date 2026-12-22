@@ -272,7 +272,7 @@ s32 Hu3DModelLink(s16 linkMdlId);
 s32 func_8001A894_main(s32, void*, s32); // unsure about second arg. Gfx*?
 s16 func_8001AC8C_main(s32 arg0, void (*arg1)(Gfx**, s32, s32), u8 arg2);
 void func_8001ACDC_main(s16);
-void func_8001B0B4_main(void** arg0, u32 arg1);
+void func_8001B0B4_main(void** arg0, u16 arg1);
 void func_8001BF90_main(u32 arg0, u32 arg1);
 void Hu3DModelPosSet(s16 arg0, f32 x, f32 y, f32 z);
 void Hu3DModelRotSet(s16 arg0, f32 x, f32 y, f32 z);
