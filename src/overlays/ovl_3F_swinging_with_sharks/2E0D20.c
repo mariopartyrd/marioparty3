@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s16 D_8010B8E0_swinging_with_sharks;
+extern s16 D_8010B8E0_swinging_with_sharks[];
 extern f32 D_8010BAE8_swinging_with_sharks;
 extern s16 D_8010B938_swinging_with_sharks;
 extern s16 D_8010BB48_swinging_with_sharks;
@@ -102,6 +102,10 @@ extern s16 D_8010B9EA_swinging_with_sharks;
 extern s16 D_8010B9EC_swinging_with_sharks;
 extern s16 D_8010B9EE_swinging_with_sharks;
 extern f32 D_8010BBB4_swinging_with_sharks;
+
+extern s16 D_8010B42A_swinging_with_sharks;
+extern s16 D_8010B42C_swinging_with_sharks;
+void func_80107628_swinging_with_sharks(omObjData *);
 
 void func_801059A0_swinging_with_sharks(void) {
     s32 i;
@@ -222,7 +226,40 @@ void func_80107384_swinging_with_sharks(void) {
     D_8010ACE8_swinging_with_sharks = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3F_swinging_with_sharks/2E0D20", func_801073F0_swinging_with_sharks);
+void func_801073F0_swinging_with_sharks(omObjData *obj) {
+    switch (D_8010B42A_swinging_with_sharks) {
+        case 0:
+            if (D_8010ACE8_swinging_with_sharks == 0.0f) {
+                D_8010B42C_swinging_with_sharks = HuAudFXPlay(0x4EA);
+            }
+            D_8010ACE4_swinging_with_sharks = sindf(D_8010ACE8_swinging_with_sharks) * D_8010B9D0_swinging_with_sharks;
+            D_8010ACE8_swinging_with_sharks += 5.0f;
+            if (D_8010ACE8_swinging_with_sharks > 360.0f) {
+                D_8010ACE8_swinging_with_sharks -= 360.0f;
+                D_8010B42A_swinging_with_sharks++;
+            }
+            break;
+        case 1:
+            D_8010ACE4_swinging_with_sharks = sindf(D_8010ACE8_swinging_with_sharks) * 180.0f;
+            D_8010ACE8_swinging_with_sharks += 5.0f;
+            if (D_8010ACE8_swinging_with_sharks > 90.0f) {
+                D_8010B42A_swinging_with_sharks++;
+                D_8010B9D0_swinging_with_sharks = 180.0f;
+            }
+            break;
+        case 2:
+            D_8010ACE4_swinging_with_sharks = -sindf(D_8010ACE8_swinging_with_sharks) * D_8010B9D0_swinging_with_sharks;
+            D_8010ACE8_swinging_with_sharks += 5.0f;
+            D_8010B9D0_swinging_with_sharks -= 6.0f;
+            if (D_8010ACE8_swinging_with_sharks > 180.0f) {
+                D_8010B9D0_swinging_with_sharks = 80.0f;
+                D_8010ACE8_swinging_with_sharks += 180.0f;
+                obj->func = func_80107628_swinging_with_sharks;
+            }
+            break;
+    }
+    func_80108C08_swinging_with_sharks(D_8010ACE4_swinging_with_sharks);
+}
 
 void func_80107628_swinging_with_sharks(omObjData *obj) {
     D_8010ACE4_swinging_with_sharks = sindf(D_8010ACE8_swinging_with_sharks) * D_8010B9D0_swinging_with_sharks;
@@ -282,12 +319,12 @@ void func_801089A4_swinging_with_sharks(void) {
 }
 
 void func_80108B24_swinging_with_sharks(void) {
-    func_8001C954_main(D_8010B8E0_swinging_with_sharks);
+    func_8001C954_main(D_8010B8E0_swinging_with_sharks[0]);
     D_8010BAE8_swinging_with_sharks = 0;
 }
 
 void func_80108B4C_swinging_with_sharks(void) {
-    func_8001E888_main(D_8010B8E0_swinging_with_sharks, 0, -D_8010BAE8_swinging_with_sharks, 0x20, 0x20, "sea", 0);
+    func_8001E888_main(D_8010B8E0_swinging_with_sharks[0], 0, -D_8010BAE8_swinging_with_sharks, 0x20, 0x20, "sea", 0);
     if ((u16)func_80049F98_main() + D_800D6A90_main == 0) {
         D_8010BAE8_swinging_with_sharks += 0.3f;
         if (D_8010BAE8_swinging_with_sharks > 32.0f) {
@@ -433,7 +470,7 @@ void func_8010979C_swinging_with_sharks(SharksModelPose *poses) {
             pose->file = func_80017BB8_main(D_8010B9DC_swinging_with_sharks, (s16)pose->file);
         }
         model = func_8000B108_main(pose->file, pose->attr | 0x288);
-        (&D_8010B8E0_swinging_with_sharks)[i] = model;
+        D_8010B8E0_swinging_with_sharks[i] = model;
         func_80109730_swinging_with_sharks(poses, i, model);
         D_8010B948_swinging_with_sharks[i] = HmfModelData[model].unk02;
         if (D_8010B948_swinging_with_sharks[i] != -1) {
