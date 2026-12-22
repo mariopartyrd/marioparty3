@@ -79,6 +79,9 @@ extern s32 D_80101620_name_81[];
 extern Vec2f D_80105438_name_81;
 void func_800F4710_name_81(s32 playerNo);
 
+extern Name81Point *D_80101650_name_81[];
+extern u8 D_801015C4_name_81[];
+
 void func_800F4710_name_81(s32 playerNo) {
     GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
     Name81Panel *panel = &D_80105630_name_81[playerNo];
@@ -619,7 +622,126 @@ void func_800F6688_name_81(s32 arg0, s32 index) {
     func_800F6550_name_81(arg0, D_801014E8_name_81[index].x, D_801014E8_name_81[index].y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/DC4E0", func_800F66BC_name_81);
+s32 func_800F66BC_name_81(s32 type) {
+    u8 order[4];
+    u8 teamA[4];
+    u8 teamB[4];
+    Name81Panel *panel;
+    u8 numA = 0;
+    u8 numB = 0;
+    u8 rank;
+    s32 i;
+
+    if (type == 2) {
+        for (i = 0; i < 3; i++) {
+            teamA[i] = i;
+        }
+        numA = 3;
+        numB = 0;
+        rank = 0;
+        for (i = 0; i < numA; i++) {
+            order[teamA[i]] = rank++;
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        panel = &D_80105630_name_81[i];
+        if (type >= 8 && type < 10 && i != type - 8) {
+            continue;
+        }
+        if (type >= 10 && type < 12 && i != type - 10) {
+            continue;
+        }
+        if (type >= 12 && type < 14 && i != type - 12) {
+            continue;
+        }
+        switch (type) {
+            case 0:
+            case 8:
+            case 9:
+                func_800F6550_name_81(i, D_801014E8_name_81[i + 2].x, D_801014E8_name_81[i + 2].y);
+                break;
+        }
+        panel->state = 19;
+        switch (type) {
+            case 14:
+            case 15:
+                panel->state = 5;
+                goto setTarget;
+            case 6:
+            case 7:
+                panel->state = 15;
+            case 0:
+            case 1:
+            case 3:
+            case 4:
+            case 8:
+            case 9:
+            setTarget:
+                panel->unk14 = D_801014E8_name_81[D_801015C4_name_81[type] + i].x;
+                panel->unk18 = D_801014E8_name_81[D_801015C4_name_81[type] + i].y;
+                break;
+            case 2:
+                panel->unk14 = D_80101650_name_81[numA][order[i]].x;
+                panel->unk18 = D_80101650_name_81[numA][order[i]].y;
+                panel->state = 9;
+                break;
+            case 5:
+                if (panel->x >= 160.0f) {
+                    panel->unk14 = panel->x + 1920.0f;
+                } else {
+                    panel->unk14 = panel->x - 1920.0f;
+                }
+                panel->unk18 = panel->y;
+                panel->state = 19;
+                break;
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+                panel->unk14 = D_801014E8_name_81[D_801015C4_name_81[type] + i].x;
+                panel->unk18 = panel->y;
+                break;
+        }
+        panel->unk1C = panel->unk24 = (panel->unk14 - panel->x) * 2.0f / ((panel->state + 1) * (panel->state + 1));
+        panel->unk20 = panel->unk28 = (panel->unk18 - panel->y) * 2.0f / ((panel->state + 1) * (panel->state + 1));
+        if (type == 5) {
+            D_80105430_name_81.x = D_80105438_name_81.x = 0.0f;
+            D_80105430_name_81.y = D_80105438_name_81.y = 2.0f;
+            D_80105440_name_81 = panel->state;
+        }
+    }
+    if (type == 2 && numA != 5) {
+        if (numA == 4 || numA == 0) {
+            for (i = 0; i < 2; i++) {
+                GwPlayer[i].group = i;
+            }
+        } else if (numA == 3) {
+            for (i = 0; i < numA; i++) {
+                GwPlayer[teamA[i]].group = 1;
+            }
+            for (i = 0; i < numB; i++) {
+                GwPlayer[teamB[i]].group = 0;
+            }
+        } else {
+            for (i = 0; i < numA; i++) {
+                GwPlayer[teamA[i]].group = 0;
+            }
+            for (i = 0; i < numB; i++) {
+                GwPlayer[teamB[i]].group = 1;
+            }
+        }
+    }
+    if (type >= 6 && type < 8) {
+        for (i = 0; i < 2; i++) {
+            if (i == type - 6) {
+                GwPlayer[i].group = 0;
+            } else {
+                GwPlayer[i].group = 1;
+            }
+        }
+    }
+    return 0;
+}
 
 s32 func_800F6CA0_name_81(void) {
     s32 result = 0;
