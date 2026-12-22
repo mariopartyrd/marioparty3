@@ -2312,7 +2312,39 @@ void func_8010BF14_pump_pump_away(omObjData *obj) {
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010C060_pump_pump_away);
+extern Vec D_80110E70_pump_pump_away[];
+
+void func_8010C060_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot38 *player = &D_80113438_pump_pump_away[obj->work[0]];
+    s16 snd;
+
+    switch (player->unk_08) {
+        case 0:
+            obj->trans.y = D_80110E70_pump_pump_away[0].y;
+            if (D_80111978_pump_pump_away[obj->work[1]].unk_24 == 2) {
+                func_8001C5B4_main(obj->model[0], obj->motion[6]);
+                func_8001C6A8_main(obj->model[0], 0.0f);
+                func_8001C814_main(obj->model[0], 2, 0);
+                func_8001C814_main(obj->model[0], 1, 0);
+                player->unk_08 = 6;
+                snd = func_8004ACE0_main(0x286, obj->work[0]);
+                if (obj->work[1] != 0) {
+                    func_8004AE00_main(snd, 0x60);
+                } else {
+                    func_8004AE00_main(snd, 0x20);
+                }
+            }
+            break;
+        case 4:
+            if (obj->work[1] == 0) {
+                obj->trans.y = D_80110E70_pump_pump_away[0].y;
+            } else {
+                obj->trans.y = D_80110E70_pump_pump_away[obj->work[1]].y;
+            }
+            break;
+    }
+}
+
 
 void func_8010C1C8_pump_pump_away(omObjData *obj) {
     PumpPumpAwaySlot38 *player = &D_80113438_pump_pump_away[obj->work[0]];

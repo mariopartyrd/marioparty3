@@ -3070,7 +3070,23 @@ void func_8010EAD0_duel06(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010EBAC_duel06);
+
+void func_8010EBAC_duel06(void) {
+    HuAudFXPlay(0x1ED);
+    if (GwSystem.boardData.halfWordBytes[0] != 0) {
+        func_8001C814_main(D_80114D68_duel06[0], 5, 0);
+        while (HmfModelData[D_80114D68_duel06[0]].unk40 != D_800CCF58_main[HmfModelData[D_80114D68_duel06[0]].unk02].unk02) {
+            HuPrcVSleep();
+        }
+    } else {
+        func_8001C814_main(D_80114D68_duel06[0], 1, 4);
+        while (HmfModelData[D_80114D68_duel06[0]].unk40 != 0.0f) {
+            HuPrcVSleep();
+        }
+    }
+    HuPrcSleep(5);
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010ED04_duel06);
 
