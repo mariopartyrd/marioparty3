@@ -1081,7 +1081,76 @@ void func_80109108_treadmill_grill(omObjData *obj) {
 void func_801093E0_treadmill_grill(omObjData *obj, s32 lane) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801093E8_treadmill_grill);
+typedef struct TreadmillPos {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 z;
+} TreadmillPos; // sizeof 8
+extern TreadmillPos D_8010AFE0_treadmill_grill[];
+extern f32 D_8010B1E0_treadmill_grill[];
+extern f32 D_8010B1F0_treadmill_grill[];
+extern f32 D_8010B200_treadmill_grill[];
+extern s32 D_8010B210_treadmill_grill[];
+f32 func_800202A8_main(f32);
+
+f32 func_801093E8_treadmill_grill(s32 i) {
+    f32 angle;
+    f32 speed;
+
+    if (D_8010AFE0_treadmill_grill[i].z < 0.0f && D_8010AFE0_treadmill_grill[i].z > -900.0f) {
+        if (D_8010B210_treadmill_grill[i] == 0) {
+            D_8010B1F0_treadmill_grill[i] = rand8() / 100.0f;
+            D_8010B200_treadmill_grill[i] = rand8() / 100.0f + 1.0f;
+            D_8010B210_treadmill_grill[i] = (rand8() >> 3) + 90;
+        }
+        if (D_8010B1F0_treadmill_grill[i] > 0.0f) {
+            D_8010B1F0_treadmill_grill[i] -= 0.05f;
+        }
+        D_8010B210_treadmill_grill[i]--;
+    } else {
+        if (D_8010AFE0_treadmill_grill[i].z >= 0.0f) {
+            if (D_8010B1E0_treadmill_grill[i] > 210.0f) {
+                D_8010B1F0_treadmill_grill[i] = -2.0f;
+                D_8010B200_treadmill_grill[i] -= 0.2f;
+                if (D_8010B200_treadmill_grill[i] < 0.0f) {
+                    D_8010B200_treadmill_grill[i] = 0.0f;
+                }
+            } else if (D_8010B1E0_treadmill_grill[i] < 150.0f) {
+                D_8010B1F0_treadmill_grill[i] = 2.0f;
+                D_8010B200_treadmill_grill[i] -= 0.2f;
+                if (D_8010B200_treadmill_grill[i] < 0.0f) {
+                    D_8010B200_treadmill_grill[i] = 0.0f;
+                }
+            } else {
+                D_8010B1F0_treadmill_grill[i] = 0.0f;
+                D_8010B200_treadmill_grill[i] = 2.0f;
+            }
+        } else if (D_8010AFE0_treadmill_grill[i].z <= -900.0f) {
+            if (D_8010B1E0_treadmill_grill[i] < 330.0f && D_8010B1E0_treadmill_grill[i] > 180.0f) {
+                D_8010B1F0_treadmill_grill[i] = 2.0f;
+                D_8010B200_treadmill_grill[i] -= 0.2f;
+                if (D_8010B200_treadmill_grill[i] < 0.0f) {
+                    D_8010B200_treadmill_grill[i] = 0.0f;
+                }
+            } else if (D_8010B1E0_treadmill_grill[i] > 30.0f && D_8010B1E0_treadmill_grill[i] < 180.0f) {
+                D_8010B1F0_treadmill_grill[i] = -2.0f;
+                D_8010B200_treadmill_grill[i] -= 0.2f;
+                if (D_8010B200_treadmill_grill[i] < 0.0f) {
+                    D_8010B200_treadmill_grill[i] = 0.0f;
+                }
+            } else {
+                D_8010B1F0_treadmill_grill[i] = 0.0f;
+                D_8010B200_treadmill_grill[i] = 2.0f;
+            }
+        }
+    }
+    D_8010B1E0_treadmill_grill[i] += D_8010B1F0_treadmill_grill[i];
+    D_8010B1E0_treadmill_grill[i] = func_800202A8_main(D_8010B1E0_treadmill_grill[i]);
+    angle = D_8010B1E0_treadmill_grill[i];
+    speed = D_8010B200_treadmill_grill[i];
+    D_8010AFE0_treadmill_grill[i].x += sindf(angle) * speed;
+    D_8010AFE0_treadmill_grill[i].z += cosdf(angle) * speed;
+    return angle;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010980C_treadmill_grill);
 
