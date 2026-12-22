@@ -1732,7 +1732,29 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_80
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", D_8010D5A0_game_guys_lucky_7);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_43_game_guys_lucky_7/3010E0", func_8010B334_game_guys_lucky_7);
+void func_8010B498_game_guys_lucky_7(void);
+void func_8010B6E0_game_guys_lucky_7(s16 model);
+extern s32 D_8010D2F0_game_guys_lucky_7[];
+s16 HmfAnimRead(HmfData *, s32, char *);
+void func_80013390_main(s16, s32, s32, void (*)(s16));
+
+void func_8010B334_game_guys_lucky_7(void) {
+    s16 i;
+    s16 model;
+
+    for (i = 0; i < 4; i++) {
+        model = func_8000B108_main(D_8010D2F0_game_guys_lucky_7[i], 0x2A9);
+        D_8010D798_game_guys_lucky_7[i] = model;
+        func_8003302C_main(HmfAnimRead(HmfModelData[model].hmf, 0xB0048, "e268p01_I8"), i * 2);
+        Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+        func_8001C2FC_main(model, 0x20000, 0x20000);
+        func_8001C448_main(model);
+        func_8001C954_main(model);
+        func_8001C514_main(model);
+        func_80013390_main(model, -1, 0, func_8010B6E0_game_guys_lucky_7);
+    }
+    omAddObj(10, 10, 10, -1, (void (*)(omObjData *))func_8010B498_game_guys_lucky_7);
+}
 
 void func_8010B498_game_guys_lucky_7(void) {
     s16 i;
