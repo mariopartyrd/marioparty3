@@ -655,4 +655,49 @@ void func_80106EB4_inst(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/inst/4DEB60", func_80107308_inst);
+typedef struct InstMinigameInfo {
+    /* 0x00 */ u8 type;
+    /* 0x01 */ char unk01;
+    /* 0x02 */ u16 flags;
+    /* 0x04 */ char unk04[0x10];
+} InstMinigameInfo; // sizeof 0x14, view of MinigameTable
+
+extern u8 D_800CE20A_main;
+extern s32 D_8010D4A4_inst;
+
+void func_80107308_inst(void) {
+    s32 mess = 0;
+    s32 normal = TRUE;
+    u32 flags;
+    s32 extra;
+
+    if (D_8010D407_inst == 1) {
+        if (D_8010D40B_inst == 0x1D || D_8010D40B_inst == 0x37) {
+            mess = ((InstMinigameInfo *)D_800A6D44_main)[D_8010D40B_inst].flags & 0x7FF;
+            mess += D_800CE20A_main * 2;
+            normal = FALSE;
+        }
+    }
+    if (normal == TRUE) {
+        flags = ((InstMinigameInfo *)D_800A6D44_main)[D_8010D40B_inst].flags;
+        mess = flags & 0x7FF;
+        if (flags & 0x4000) {
+            if (D_8010D40B_inst != 0x46) {
+                flags = (flags & 0x3800) >> 11;
+                extra = rand8();
+                D_800CE20A_main = extra % flags;
+                extra = extra % flags;
+            } else {
+                extra = D_800CE20A_main;
+            }
+            mess += extra * 2;
+        } else if (D_8010D40B_inst == 0x47) {
+            D_800CE20A_main = 2;
+        } else if (D_8010D40B_inst == 0x1E && _CheckFlag(0x1C)) {
+            D_800CE20A_main = 1;
+        } else {
+            D_800CE20A_main = 0;
+        }
+    }
+    D_8010D4A4_inst = mess;
+}
