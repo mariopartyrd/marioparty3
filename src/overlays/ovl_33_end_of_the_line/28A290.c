@@ -597,7 +597,19 @@ void func_80107F0C_end_of_the_line(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80107FF0_end_of_the_line);
+void func_801080C8_end_of_the_line(omObjData *obj);
+
+void func_80107FF0_end_of_the_line(u16 idx) {
+    EolCart3C *work = D_8010C744_end_of_the_line[idx]->data;
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        func_8001C8A8_main(D_8010C744_end_of_the_line[idx]->model[i], D_8010C5C8_end_of_the_line[idx]);
+    }
+    work->unk38 = D_8010C73C_end_of_the_line[idx];
+    D_8010C744_end_of_the_line[idx]->func = func_801080C8_end_of_the_line;
+}
+
 
 void func_801080C8_end_of_the_line(omObjData *obj) {
     EolCart3C *work = obj->data;

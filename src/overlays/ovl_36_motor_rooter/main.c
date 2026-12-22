@@ -1599,7 +1599,28 @@ void func_8010D1A8_motor_rooter(s16 x, s32 lane) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010D2E4_motor_rooter);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010DC3C_motor_rooter);
+extern s16 D_801137D0_motor_rooter;
+
+void func_8010DC3C_motor_rooter(s16 x, s16 lane) {
+    if (x >= D_801137CC_motor_rooter) {
+        return;
+    }
+    if (D_801137D0_motor_rooter >= 100) {
+        return;
+    }
+    if (D_801137D0_motor_rooter >= 16 && x - m254_minigame->unk14[D_801137D0_motor_rooter - 15] < m254_minigame->unk0E) {
+        return;
+    }
+    while (lane < 0) {
+        lane += 8;
+    }
+    while (lane >= 8) {
+        lane -= 8;
+    }
+    m254_minigame->unk14[D_801137D0_motor_rooter] = x;
+    m254_minigame->unkDC[D_801137D0_motor_rooter++] = lane;
+}
+
 
 extern char D_800D5218_main[];
 

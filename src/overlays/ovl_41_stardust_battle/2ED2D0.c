@@ -686,7 +686,7 @@ typedef struct StardustRushWork {
     /* 0x3A */ s16 count;
     /* 0x3C */ s16 timer;
     /* 0x3E */ char unk3E[0x2E];
-    /* 0x6C */ void (*func)(void);
+    /* 0x6C */ void (*func)(omObjData *);
 } StardustRushWork;
 
 s32 func_80107FE8_stardust_battle(void) {
@@ -720,7 +720,32 @@ void func_801080EC_stardust_battle(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80108120_stardust_battle);
+void func_80108120_stardust_battle(omObjData *obj) {
+    StardustRushWork *work = (StardustRushWork *)func_80111FEC_stardust_battle(obj);
+
+    switch (work->count) {
+        case 0:
+            func_800E5690_minigame(obj, 40);
+            work->count++;
+            break;
+        case 1:
+            if (func_800E4A90_minigame(obj) == 1) {
+                func_800E5690_minigame(obj, 41);
+                work->count++;
+                work->timer = 0;
+            }
+            break;
+        case 2:
+            work->timer++;
+            if (func_800E4A90_minigame(obj) == 1) {
+                work->func = NULL;
+                work->timer = 0;
+                work->count = 0;
+            }
+            break;
+    }
+}
+
 
 void func_801117E4_stardust_battle(f32, f32, f32, f32, f32, f32, f32, s32);
 
@@ -1008,7 +1033,25 @@ s16 func_8010929C_stardust_battle(void) {
     return func_80111FEC_stardust_battle(D_800EC1C0_minigame[D_800EBE28_minigame - 1])->unk_00;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801092F0_stardust_battle);
+void func_801092F0_stardust_battle(omObjData *obj) {
+    StardustUnk *work = obj->data;
+    f32 dist = obj->trans.x * obj->trans.x + obj->trans.z * obj->trans.z;
+    f32 max = fabs(525.0 - work->unk_48);
+
+    if (max * max < dist) {
+        dist = sqrtf(dist);
+        if (dist != 0.0f) {
+            dist = max / dist;
+        } else {
+            obj->trans.x = 0.0f;
+            obj->trans.z = max;
+            dist = 1.0f;
+        }
+        obj->trans.x *= dist;
+        obj->trans.z *= dist;
+    }
+}
+
 
 void func_801093CC_stardust_battle(omObjData *obj) {
     StardustUnk *work = func_80111FEC_stardust_battle(obj);
