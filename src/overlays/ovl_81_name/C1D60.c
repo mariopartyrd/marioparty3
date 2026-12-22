@@ -38,6 +38,9 @@ typedef struct UnkSharedBoard {
 } UnkSharedBoard; // sizeof 0x10
 static void func_800DC0EC_name_81(void);
 
+extern s32 D_80100E24_name_81[];
+extern s32 D_80100E30_name_81[];
+
 void func_800D9F90_name_81(s32 player) {
     UnkDiceRelated *dice = &D_800CDBD0_main[player];
 
@@ -503,7 +506,90 @@ void func_800DB624_name_81(s32 arg0, s8 arg1) {
     D_800CDBD0_main[arg0].unk_09 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C1D60", func_800DB648_name_81);
+s16 func_800DB648_name_81(s32 player) {
+    UnkDiceRelated *dice = &D_800CDBD0_main[player];
+    omObjData *obj;
+    u8 color;
+    s32 face;
+    s16 sound;
+    s32 i;
+
+    if (dice->unk_16 != -1) {
+        return -1;
+    }
+    if (dice->rollValueIdx == 0) {
+        func_800DB3E0_name_81(player);
+    }
+    if (dice->unk_09 != -1) {
+        dice->unk_0A = dice->unk_09;
+        dice->unk_09 = -1;
+    } else {
+        dice->unk_0A = 0;
+    }
+    dice->unk_16 = Hu3DModelCreate(DataRead(D_80100E24_name_81[dice->unk_0A]), 0x6A9);
+    func_8001C8A8_main(dice->unk_16, 1);
+    Hu3DModelScaleSet(dice->unk_16, 0.0f, 0.0f, 0.0f);
+    func_8001C2FC_main(dice->unk_16, 0x20000, 0x20000);
+    dice->unk_2C = DataRead(D_80100E30_name_81[dice->unk_0A]);
+    dice->unk_1A[0] = HmfAnimCreate(HmfModelData[dice->unk_16].hmf, dice->unk_2C, 0, "tile01_DEF");
+    dice->unk_1A[1] = func_80032694_main(HmfModelData[dice->unk_16].hmf, dice->unk_1A[0], 0, "tile02_DEF");
+    dice->unk_1A[2] = func_80032694_main(HmfModelData[dice->unk_16].hmf, dice->unk_1A[0], 0, "tile03_DEF");
+    dice->unk_1A[3] = func_80032694_main(HmfModelData[dice->unk_16].hmf, dice->unk_1A[0], 0, "tile04_DEF");
+    dice->unk_1A[4] = func_80032694_main(HmfModelData[dice->unk_16].hmf, dice->unk_1A[0], 0, "tile06_DEF");
+    dice->unk_1A[5] = func_80032694_main(HmfModelData[dice->unk_16].hmf, dice->unk_1A[0], 0, "tile10_DEF");
+    face = (u8)(rand8() % 10);
+    color = rand8() & 3;
+    for (i = 0; i < 6; i++) {
+        switch (dice->unk_0A) {
+            case 0:
+            case 1:
+                func_80032FF8_main(dice->unk_1A[i], color);
+                break;
+        }
+        func_8003302C_main(dice->unk_1A[i], face);
+    }
+    func_8001C448_main(dice->unk_16);
+    func_8001C954_main(dice->unk_16);
+    dice->dice = obj = omAddObj(-0x8000, 1, 1, -1, func_800DA00C_name_81);
+    obj->model[0] = dice->unk_16;
+    omSetStatBit(obj, 0xA0);
+    obj->trans.x = GwPlayer[player].player_obj->coords.x;
+    obj->trans.y = GwPlayer[player].player_obj->coords.y + D_80105708_name_81;
+    obj->trans.z = GwPlayer[player].player_obj->coords.z;
+    obj->rot.y = -90.0f;
+    obj->rot.x = obj->rot.z = 0.0f;
+    obj->scale.x = 0.0f;
+    obj->scale.y = 0.0f;
+    obj->scale.z = 0.0f;
+    obj->work[0] = 0;
+    obj->work[1] = 0x87;
+    obj->work[2] = 0;
+    obj->work[3] = player;
+    dice->unk48 = 1.0f;
+    dice->unk40 = 0.0f;
+    dice->unk44 = 1.0f;
+    D_80105554_name_81 = 0;
+    sound = -1;
+    switch (dice->unk_0A) {
+        case 0:
+            if (D_80105554_name_81 != 2) {
+                sound = HuAudFXPlay(0x102);
+            } else {
+                HuAudFXPlay(0x10E);
+            }
+            break;
+        case 1:
+            HuAudFXPlay(0x102);
+            break;
+        case 2:
+            HuAudFXPlay(0x111);
+            break;
+        default:
+            HuAudFXPlay(0x10E);
+            break;
+    }
+    return sound;
+}
 
 void func_800DBAB0_name_81(s32 arg0, s32 arg1, s32 arg2, char *arg3[]) {
     UnkDiceRelated *entry = &D_800CDBD0_main[arg0];
