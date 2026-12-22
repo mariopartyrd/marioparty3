@@ -959,7 +959,27 @@ void func_80107A18_snowball_summit(omObjData *obj, SnowballTurn turn, f32 step) 
     slot->unk18 = obj->rot.y;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_28_snowball_summit/232A10", func_80107B58_snowball_summit);
+void func_80107B58_snowball_summit(omObjData *obj, SnowballTurn turn) {
+    SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];
+    f32 speed;
+
+    if (turn.unk00 > 70.0f) {
+        speed = 7.0f;
+    } else {
+        speed = turn.unk00 * 0.1;
+    }
+    slot->unk10 = speed;
+    if (slot->ball != -1) {
+        SnowballSummitSlot40 *ball = &D_8010FC30_snowball_summit[slot->ball];
+        f32 part = speed * 0.6;
+
+        slot->unk10 = speed * 0.4 + part * (1.0f / ball->size);
+    }
+    slot->unk20 = sindf(obj->rot.y) * slot->unk10;
+    slot->unk28 = cosdf(obj->rot.y) * slot->unk10;
+    slot->pos.x = obj->trans.x + slot->unk20;
+    slot->pos.z = obj->trans.z + slot->unk28;
+}
 
 void func_80107CA4_snowball_summit(omObjData *obj, s32 motion) {
     SnowballSummitSlot9C *slot = &D_8010F9B8_snowball_summit[obj->work[0]];
