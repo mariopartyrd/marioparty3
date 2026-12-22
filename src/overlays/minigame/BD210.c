@@ -17,9 +17,12 @@ typedef struct MgObjCallbacks {
 } MgObjCallbacks;
 
 typedef struct MgModelObjPart {
-    /* 0x00 */ char unk00[0x18];
+    /* 0x00 */ Vec pos;
+    /* 0x0C */ f32 ofsY;
+    /* 0x10 */ f32 angle;
+    /* 0x14 */ f32 unk14;
     /* 0x18 */ s16 unk18;
-    /* 0x1A */ char unk1A[2];
+    /* 0x1A */ s16 unk1A;
 } MgModelObjPart; /* size 0x1C */
 
 typedef struct MgModelObjWork {

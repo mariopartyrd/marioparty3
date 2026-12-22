@@ -64,6 +64,11 @@ s16 func_80109B24_hey_batter_batter(s32 file);
 extern s16 D_80109EE6_hey_batter_batter[2];
 extern s16 D_80109EEA_hey_batter_batter[2];
 
+extern s32 D_800A178C_main[][6];
+extern s16 D_80109EF8_hey_batter_batter[4];
+s16 func_80017AD8_main(s32);
+void func_80107464_hey_batter_batter(omObjData *);
+
 void func_801059A0_hey_batter_batter(void) {
     func_801059BC_hey_batter_batter();
 }
@@ -114,7 +119,6 @@ void func_80105AB8_hey_batter_batter(void) {
     Center.z = -200.0f;
     D_80109EB4_hey_batter_batter.center = Center;
 }
-
 
 void func_80105C44_hey_batter_batter(void) {
     s16 i = 0;
@@ -534,7 +538,37 @@ void func_801070D8_hey_batter_batter(omObjData *obj) {
     obj->func = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3C_hey_batter_batter/2D3E70", func_80107144_hey_batter_batter);
+void func_80107144_hey_batter_batter(omObjData *obj) {
+    s32 chr = GwPlayer[(s16)D_80109ED0_hey_batter_batter].chr;
+
+    obj->model[0] = func_8000B108_main(D_800A178C_main[chr][0] | D_800A178C_main[chr][2], 0x6A8);
+    obj->model[1] = func_8000B108_main(0x5D0005, 0x6A9);
+    obj->model[2] = func_8000B108_main(9, 0x2A9);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 0x82));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x35));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0x38));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x83));
+    func_8000B460_main(obj, 5, func_80017BB8_main(chr, 1));
+    if (chr == 5) {
+        func_8000B460_main(obj, 6, 0x5D000A);
+    }
+    func_8001C258_main(obj->model[1], 0x4000, 0x4000);
+    func_8001EF6C_main(obj->model[1], obj->model[0], "item_hook");
+    omSetTra(obj, -150.0f, 15.0f, 0.0f);
+    omSetRot(obj, 0.0f, 180.0f, 0.0f);
+    Hu3DModelPosSet(obj->model[2], -150.0f, 15.0f, 0.0f);
+    GwPlayer[(s16)D_80109ED0_hey_batter_batter].bonusCoin = -1;
+    func_8001C624_main(obj->model[0], HmfModelData[obj->motion[1]].unk02, 0, 2, 2);
+    D_80109ED2_hey_batter_batter = 1;
+    D_80109EF8_hey_batter_batter[0] = func_80017790_main(obj->model[0], 1, chr, func_80017BB8_main(chr, 0xAA));
+    D_80109EF8_hey_batter_batter[1] = func_80017AD8_main(func_80017BB8_main(chr, 0xA4));
+    D_80109EF8_hey_batter_batter[2] = func_80017AD8_main(func_80017BB8_main(chr, 0xA5));
+    D_80109EF8_hey_batter_batter[3] = func_80017AD8_main(func_80017BB8_main(chr, 0xA6));
+    func_8001C514_main(obj->model[0]);
+    func_80017954_main(obj->model[0], 1, GwPlayer[(s16)D_80109ED0_hey_batter_batter].chr, D_80109EF8_hey_batter_batter[0]);
+    obj->func = func_80107464_hey_batter_batter;
+}
 
 extern s32 D_800A178C_main[][6];
 extern s16 D_80109C88_hey_batter_batter;

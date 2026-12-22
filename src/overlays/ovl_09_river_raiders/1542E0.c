@@ -78,6 +78,35 @@ typedef struct MgCamDef {
 } MgCamDef; // sizeof 0x2C
 extern MgCamDef D_8010D8C8_river_raiders[];
 
+s16 func_8000D658_main(s32, s32);
+void func_8010CADC_river_raiders(omObjData *);
+void func_8010C980_river_raiders(void);
+void func_801061A0_river_raiders(void);
+void func_801063FC_river_raiders(void);
+void func_80108574_river_raiders(void);
+void func_8010ABA0_river_raiders(void);
+void func_8010C890_river_raiders(void);
+void func_80106A54_river_raiders(void);
+void func_80105EAC_river_raiders(void);
+extern s16 D_80110DE2_river_raiders;
+extern u8 D_80110D84_river_raiders;
+extern u8 D_80110DBD_river_raiders;
+extern f32 D_80110DC8_river_raiders[3][2];
+extern f32 D_8010D9D0_river_raiders[];
+extern s16 D_80110DBE_river_raiders;
+extern s16 D_8010D9E4_river_raiders;
+extern s16 D_80110DE0_river_raiders;
+extern s16 D_80110D86_river_raiders;
+extern s8 D_8010D9E6_river_raiders;
+extern s8 D_80110D80_river_raiders;
+extern s8 D_80110D81_river_raiders;
+extern s16 D_80110D82_river_raiders;
+extern s8 D_80110D91_river_raiders;
+extern s16 D_80110DB6_river_raiders;
+extern s16 D_80110DB8_river_raiders;
+extern s8 D_80110DBA_river_raiders[];
+extern s8 D_80110DC0_river_raiders;
+
 void func_801059A0_river_raiders(void) {
     func_8010D268_river_raiders();
 }
@@ -329,7 +358,7 @@ extern s16 D_8010DE98_river_raiders;
 extern f32 D_8010D9E0_river_raiders[];
 extern s16 D_80110DE0_river_raiders;
 extern s16 D_80110DE4_river_raiders;
-extern f32 D_80110DC8_river_raiders[6];
+extern f32 D_80110DC8_river_raiders[3][2];
 
 void func_801072FC_river_raiders(omObjData *obj) {
     RRState *st = (RRState *)&D_8010DE94_river_raiders;
@@ -441,12 +470,12 @@ void func_801072FC_river_raiders(omObjData *obj) {
     if (D_80110DE0_river_raiders != -1) {
         HuAudFXPitchSet(D_80110DE0_river_raiders, D_80110DE4_river_raiders);
     }
-    D_80110DC8_river_raiders[0] = obj->trans.x - 450.0f;
-    D_80110DC8_river_raiders[1] = obj->trans.x + 150.0f;
-    D_80110DC8_river_raiders[2] = obj->trans.x - 300.0f;
-    D_80110DC8_river_raiders[3] = obj->trans.x + 300.0f;
-    D_80110DC8_river_raiders[4] = obj->trans.x - 150.0f;
-    D_80110DC8_river_raiders[5] = obj->trans.x + 450.0f;
+    D_80110DC8_river_raiders[0][0] = obj->trans.x - 450.0f;
+    D_80110DC8_river_raiders[0][1] = obj->trans.x + 150.0f;
+    D_80110DC8_river_raiders[1][0] = obj->trans.x - 300.0f;
+    D_80110DC8_river_raiders[1][1] = obj->trans.x + 300.0f;
+    D_80110DC8_river_raiders[2][0] = obj->trans.x - 150.0f;
+    D_80110DC8_river_raiders[2][1] = obj->trans.x + 450.0f;
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_80107B14_river_raiders);
@@ -1092,7 +1121,6 @@ void func_8010C980_river_raiders(void) {
     }
 }
 
-
 void func_8010CA20_river_raiders(void) {
     osViBlack(0U);
     HuAudFXStop(-1);
@@ -1116,7 +1144,56 @@ void func_8010CA84_river_raiders(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010CADC_river_raiders);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010CF00_river_raiders);
+void func_8010CF00_river_raiders(omObjData *obj) {
+    u8 i;
+    u8 j;
+
+    D_80110DE2_river_raiders = 0;
+    D_80110D90_river_raiders = 0;
+    D_8010D9E6_river_raiders = 50;
+    D_80110D84_river_raiders = 0;
+    D_80110DBD_river_raiders = 0;
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 2; j++) {
+            D_80110DC8_river_raiders[i][j] = 0.0f;
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        D_80110DBA_river_raiders[i] = 5;
+    }
+    D_80110D91_river_raiders = 0;
+    D_80110D81_river_raiders = 0;
+    D_80110DC0_river_raiders = 0;
+    D_80110D80_river_raiders = 0;
+    D_80110DB6_river_raiders = 0;
+    for (i = 0; i < 5; i++) {
+        D_8010D9D0_river_raiders[i] = 0.0f;
+    }
+    if (rand8() & 1) {
+        D_80110DBE_river_raiders = 1;
+    } else {
+        D_80110DBE_river_raiders = -1;
+    }
+    D_8010D9E4_river_raiders = 0;
+    if (!(rand8() & 1)) {
+        D_80110D82_river_raiders = 0;
+    } else {
+        D_80110D82_river_raiders = 1;
+    }
+    D_80110DB8_river_raiders = -1;
+    D_80110DE0_river_raiders = -1;
+    func_8010C980_river_raiders();
+    func_801061A0_river_raiders();
+    func_801063FC_river_raiders();
+    func_80108574_river_raiders();
+    func_8010ABA0_river_raiders();
+    func_8010C890_river_raiders();
+    func_80106A54_river_raiders();
+    func_80105EAC_river_raiders();
+    D_80110D86_river_raiders = func_8000D658_main(0x2A9, 10);
+    WipeCreateIn(0xFF, 16);
+    obj->func = func_8010CADC_river_raiders;
+}
 
 void func_8010D0F0_river_raiders(void) {
 }

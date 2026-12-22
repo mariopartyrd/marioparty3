@@ -185,6 +185,12 @@ typedef struct MgCamDef {
 } MgCamDef; // sizeof 0x2C
 extern MgCamDef D_8010B018_coconut_conk[];
 
+extern s16 D_8010BCC8_coconut_conk;
+f32 func_801059BC_coconut_conk(f32, f32);
+
+extern s16 D_8010BCC8_coconut_conk;
+f32 func_801059BC_coconut_conk(f32, f32);
+
 void func_801059A0_coconut_conk(void) {
     func_8010AE04_coconut_conk();
 }
@@ -646,9 +652,91 @@ void func_80107674_coconut_conk(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80107690_coconut_conk);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801076EC_coconut_conk);
+void func_801076EC_coconut_conk(omObjData *obj) {
+    CoconutConkState *st = (CoconutConkState *)&D_8010BCC4_coconut_conk;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_801078BC_coconut_conk);
+    switch (D_8010BCC8_coconut_conk) {
+        case 0:
+            if (st->unk18 < 0.0f) {
+                st->unk18 += 0.05;
+            }
+            if (st->unk18 > 0.0f) {
+                st->unk18 -= 0.05;
+            }
+            if ((s16)st->unk18 == 0) {
+                st->unk18 = 0.0f;
+                obj->trans.x = (s16)obj->trans.x;
+            }
+            break;
+        case 1:
+            if (st->unk18 > -10.0f) {
+                st->unk18 -= 0.5f;
+                if (st->unk18 < -10.0f) {
+                    st->unk18 = -10.0f;
+                }
+            }
+            break;
+        case 2:
+            if (st->unk18 < 10.0f) {
+                st->unk18 += 0.5f;
+                if (st->unk18 > 10.0f) {
+                    st->unk18 = 10.0f;
+                }
+            }
+            break;
+    }
+    obj->rot.z = func_801059BC_coconut_conk(obj->rot.z, -st->unk18);
+    obj->trans.x += st->unk18;
+}
+
+void func_801078BC_coconut_conk(omObjData *obj) {
+    CoconutConkState *st = (CoconutConkState *)&D_8010BCC4_coconut_conk;
+    f32 x;
+
+    switch (D_8010BCC8_coconut_conk) {
+        case 0:
+            if (st->unk18 < 0.0f) {
+                st->unk18 += 0.05;
+            }
+            if (st->unk18 > 0.0f) {
+                st->unk18 -= 0.05;
+            }
+            if ((s16)st->unk18 == 0) {
+                st->unk18 = 0.0f;
+                obj->trans.x = (s16)obj->trans.x;
+            }
+            break;
+        case 1:
+            if (st->unk18 > -7.0f) {
+                st->unk18 -= 0.45f;
+                if (st->unk18 < -7.0f) {
+                    st->unk18 = -7.0f;
+                }
+            }
+            break;
+        case 2:
+            if (st->unk18 < 7.0f) {
+                st->unk18 += 0.45f;
+                if (st->unk18 > 7.0f) {
+                    st->unk18 = 7.0f;
+                }
+            }
+            break;
+    }
+    if (st->unk18 >= -3.0f && st->unk18 <= 3.0f) {
+        if (++D_8010B1C0_coconut_conk > 500) {
+            D_8010B1C0_coconut_conk = 500;
+        }
+    } else {
+        D_8010B1C0_coconut_conk = 0;
+    }
+    x = obj->trans.x + st->unk18;
+    if (x >= 450.0f || x <= -450.0f) {
+        st->unk18 = -(st->unk18 * 0.5f);
+    }
+    obj->rot.z = func_801059BC_coconut_conk(obj->rot.z, -st->unk18);
+    obj->trans.x += st->unk18;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_02_coconut_conk/120BC0", func_80107B8C_coconut_conk);
 
