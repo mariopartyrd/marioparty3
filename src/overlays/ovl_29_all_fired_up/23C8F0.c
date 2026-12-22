@@ -62,7 +62,102 @@ typedef struct AllFiredUpPlayerView {
 } AllFiredUpPlayerView;
 extern s8 D_80109C59_all_fired_up;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801059A0_all_fired_up);
+typedef struct AllFiredUpFlame {
+    /* 0x00 */ s8 count;
+    /* 0x04 */ f32 speed;
+    /* 0x08 */ f32 scale;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ s16 unk1C;
+    /* 0x1E */ char unk1E[0x1A];
+    /* 0x38 */ u8 landed;
+} AllFiredUpFlame; // sizeof 0x3C
+
+void func_801067CC_all_fired_up(omObjData *);
+void func_801068F8_all_fired_up(void);
+void func_80106CDC_all_fired_up(omObjData *);
+void func_80106F04_all_fired_up(omObjData *);
+void func_80107440_all_fired_up(omObjData *);
+void func_80107578_all_fired_up(omObjData *);
+void func_80107BD4_all_fired_up(omObjData *);
+u8 func_800E6E8C_minigame(void);
+
+void func_80106584_all_fired_up(omObjData *);
+extern s32 D_80109AC0_all_fired_up;
+
+void func_80106B7C_all_fired_up(void);
+void func_80106C68_all_fired_up(void);
+void func_80106FAC_all_fired_up(void);
+extern s8 D_801099D0_all_fired_up;
+extern s8 D_801099D4_all_fired_up[][6];
+extern s8 D_80109AC4_all_fired_up;
+extern s8 D_80109C58_all_fired_up;
+
+void func_80021BE0_main(void *, s32);
+void func_800E1490_minigame(u16);
+void func_800E1804_minigame(void);
+void func_800E5EA0_minigame(void *);
+void func_80105C54_all_fired_up(MinigameSetupInfo *);
+void func_80105CE8_all_fired_up(void);
+void func_80105E1C_all_fired_up(void);
+void func_80105F5C_all_fired_up(void);
+void func_80106348_all_fired_up(omObjData *);
+void func_80107DA4_all_fired_up(omObjData *);
+void func_801097B0_all_fired_up(omObjData *);
+extern u16 D_800EBE28_minigame;
+extern u8 D_800EBEB0_minigame[];
+extern s16 D_800EC1B8_minigame;
+extern omObjData *D_800EC1C0_minigame[];
+extern u16 D_800EC280_minigame;
+extern MinigameSetupInfo D_80109AC8_all_fired_up;
+extern s16 D_80109AF2_all_fired_up[];
+extern u8 D_80109AF0_all_fired_up;
+extern s8 D_80109C58_all_fired_up;
+
+#define AFU_ABS(x) ((0.0f < (x)) ? (x) : 0.0f - (x))
+
+void func_801059A0_all_fired_up(void) {
+    omObjData *obj;
+    s32 i;
+
+    Hu3DAnimInit(32);
+    func_80021BE0_main(D_800EBEB0_minigame, 0x40);
+    func_800142A0_main(0x40);
+    omInitObjMan(32, 0);
+    i = 0;
+    func_8004A208_main();
+    D_800EC1B8_minigame = 0;
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    func_800E1804_minigame();
+    func_80105CE8_all_fired_up();
+    func_80105C54_all_fired_up(&D_80109AC8_all_fired_up);
+    func_800E5EA0_minigame(&D_80109AC8_all_fired_up);
+    HmfLightColorSet(1, 0x40, 0x40, 0x40);
+    HmfLightDirSet(1, 0.0f, 0.0f, 100.0f);
+    omSetStatBit(omAddObj(0, 0, 0, -1, (void (*)(omObjData *))func_80105E1C_all_fired_up), 0xA0);
+    func_800E1490_minigame(D_800EBE28_minigame);
+    omSetStatBit(D_800EC1C0_minigame[D_800EBE28_minigame++] = omAddObj(0, 1, 0, -1, func_801097B0_all_fired_up), 0xA0);
+    D_80109AF0_all_fired_up = ((u8)rand8() * 24) >> 8;
+    for (; i < 4; i++) {
+        obj = omAddObj(1, 2, 60, -1, func_80107DA4_all_fired_up);
+        D_800EC598_minigame[D_800EC280_minigame++] = obj;
+    }
+    for (i = 0; i < 4; i++) {
+        D_80109AF2_all_fired_up[i] = func_8000B108_main(0x4A0003, 0x819);
+        func_8001C258_main(D_80109AF2_all_fired_up[i], 4, 4);
+    }
+    i = 0;
+    func_80105F5C_all_fired_up();
+    D_80109C58_all_fired_up = ((u8)rand8() * 6) >> 8;
+    for (; i < 21; i++) {
+        D_80109B00_all_fired_up[i] = omAddObj(1, 2, 0, -1, func_80106348_all_fired_up);
+    }
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    WipeCreateIn(0xFF, 16);
+}
 
 void func_80105C54_all_fired_up(MinigameSetupInfo *info) {
     s32 i;
@@ -196,20 +291,96 @@ void func_80105F5C_all_fired_up(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106348_all_fired_up);
+void func_80106348_all_fired_up(omObjData *obj) {
+    AllFiredUpFlame *work;
+    s16 model;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80106584_all_fired_up);
+    obj->func = func_80106584_all_fired_up;
+    work = obj->data = HuMemAllocTag(sizeof(AllFiredUpFlame), 0x7918);
+    memset(work, 0, sizeof(AllFiredUpFlame));
+    work->count = D_80109AC0_all_fired_up;
+    work->speed = 0.0f;
+    work->scale = 0.0f;
+    work->unk1C = 0;
+    work->unk0C = 0.0f;
+    work->unk14 = 0.0f;
+    work->unk10 = 0.0f;
+    work->unk18 = 1.0f;
+    work->landed = 0;
+    obj->trans.x = D_80109B58_all_fired_up[work->count].x;
+    obj->trans.y = D_80109B58_all_fired_up[work->count].y;
+    obj->trans.z = D_80109B58_all_fired_up[work->count].z;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.2f;
+    model = obj->model[0] = func_8000B108_main(0xA008A, 0xAA9);
+    if (work->count == 0) {
+        HmfAnimRead(HmfModelData[model].hmf, 0xA008C, "c201n_00_DEF");
+    } else {
+        func_80032694_main(HmfModelData[model].hmf, 0, 0, "c201n_00_DEF");
+    }
+    func_8001C448_main(model);
+    func_8001C514_main(model);
+    obj->model[1] = func_8000B108_main(0x4A0004, 0x2D9);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+    if (work->count >= 15) {
+        func_8001C258_main(obj->model[0], 4, 4);
+        func_8001C258_main(obj->model[1], 4, 4);
+    }
+    D_80109AC0_all_fired_up++;
+}
 
-typedef struct AllFiredUpFlame {
-    /* 0x00 */ s8 count;
-    /* 0x04 */ f32 speed;
-    /* 0x08 */ f32 scale;
-    /* 0x0C */ f32 unk0C;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ char unk18[0x20];
-    /* 0x38 */ u8 landed;
-} AllFiredUpFlame;
+void func_80106584_all_fired_up(omObjData *obj) {
+    AllFiredUpFlame *work;
+
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        work = obj->data;
+        switch (func_800E6E8C_minigame()) {
+            case 0:
+                func_801067CC_all_fired_up(obj);
+                break;
+            case 2:
+                if (D_801099C9_all_fired_up - 1 >= work->count) {
+                    func_80107BD4_all_fired_up(obj);
+                }
+                if (work->count == 0) {
+                    func_801068F8_all_fired_up();
+                }
+                switch (D_801099C8_all_fired_up) {
+                    case 0:
+                        func_80106CDC_all_fired_up(obj);
+                        break;
+                    case 1:
+                        func_80106F04_all_fired_up(obj);
+                        break;
+                    case 2:
+                        func_80107440_all_fired_up(obj);
+                        break;
+                    case 3:
+                        func_80107578_all_fired_up(obj);
+                        break;
+                }
+                break;
+            case 3:
+                obj->scale.x -= 0.05f;
+                if (obj->scale.x < 0.0f) {
+                    obj->scale.x = 0.0f;
+                }
+                obj->scale.y -= 0.05f;
+                if (obj->scale.y < 0.0f) {
+                    obj->scale.y = 0.0f;
+                }
+                obj->scale.z -= 0.05f;
+                if (obj->scale.z < 0.0f) {
+                    obj->scale.z = 0.0f;
+                }
+                work->scale -= 0.05f;
+                if (work->scale < 0.0f) {
+                    work->scale = 0.0f;
+                }
+                Hu3DModelScaleSet(obj->model[1], work->scale, work->scale, work->scale);
+                break;
+        }
+    }
+}
 
 void func_801067CC_all_fired_up(omObjData *obj) {
     AllFiredUpFlame *work = obj->data;
@@ -236,7 +407,73 @@ void func_801067CC_all_fired_up(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_801068F8_all_fired_up);
+void func_801068F8_all_fired_up(void) {
+    s32 i;
+
+    switch (D_801099C8_all_fired_up) {
+        case 0:
+            if (D_80109C56_all_fired_up == 0) {
+                if (D_80109AC4_all_fired_up > 0 && D_801099C9_all_fired_up < 21) {
+                    func_80106B7C_all_fired_up();
+                    for (i = 0; i < 21; i++) {
+                        ((AllFiredUpFlame *)D_80109B00_all_fired_up[i]->data)->unk18 += 0.1f;
+                    }
+                }
+                if (D_80109C56_all_fired_up == 0) {
+                    HuAudFXPlay(0x444);
+                }
+            }
+            if (D_80109C56_all_fired_up != 90) {
+                D_80109C56_all_fired_up++;
+            } else {
+                D_801099C8_all_fired_up = 1;
+                D_80109C56_all_fired_up = 0;
+                func_80106C68_all_fired_up();
+            }
+            break;
+        case 1:
+            if (D_80109C56_all_fired_up == 0) {
+                HuAudFXPlay(0x443);
+            }
+            if (D_80109C56_all_fired_up != 30) {
+                D_80109C56_all_fired_up++;
+            } else {
+                D_801099C8_all_fired_up = 2;
+                D_80109C56_all_fired_up = 0;
+                func_80106C68_all_fired_up();
+            }
+            break;
+        case 2:
+            if (D_80109C56_all_fired_up == 0) {
+                D_80109C54_all_fired_up = D_801099D4_all_fired_up[D_80109C58_all_fired_up][D_80109AC4_all_fired_up++];
+                if (D_80109AC4_all_fired_up >= 7) {
+                    D_80109AC4_all_fired_up = 0;
+                }
+                func_80106FAC_all_fired_up();
+                HuAudFXPlay(0x442);
+            }
+            if (D_80109C56_all_fired_up != 30) {
+                D_80109C56_all_fired_up++;
+            } else {
+                D_801099C8_all_fired_up = 3;
+                D_80109C56_all_fired_up = 0;
+                D_801099CC_all_fired_up = 400.0f;
+                D_801099D0_all_fired_up = 0;
+            }
+            break;
+        case 3:
+            if (D_80109C56_all_fired_up == 0) {
+                HuAudFXPlay(0x442);
+                D_80109C56_all_fired_up++;
+            } else if (D_80109C56_all_fired_up != 150) {
+                D_80109C56_all_fired_up++;
+            } else {
+                D_801099C8_all_fired_up = 0;
+                D_80109C56_all_fired_up = 0;
+            }
+            break;
+    }
+}
 
 void func_80106B7C_all_fired_up(void) {
     omObjData *first;
@@ -386,7 +623,7 @@ void func_80107BD4_all_fired_up(omObjData *obj) {
 
 typedef struct AfuSetupWork {
     /* 0x00 */ f32 unk00;
-    /* 0x04 */ s32 unk04;
+    /* 0x04 */ f32 unk04;
     /* 0x08 */ s16 unk08;
     /* 0x0C */ f32 unk0C;
 } AfuSetupWork;
@@ -423,7 +660,7 @@ void func_80107DA4_all_fired_up(omObjData *obj) {
     data->work = HuMemAllocTag(0x10, 0x7918);
     memset(data->work, 0, 0x10);
     w = data->work;
-    w->unk04 = 0;
+    w->unk04 = 0.0f;
     w->unk00 = 1.0f;
     w->unk08 = 0;
     w->unk0C = 0.0f;
@@ -624,7 +861,38 @@ void func_801085A4_all_fired_up(omObjData *obj) {
     Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_29_all_fired_up/23C8F0", func_80108710_all_fired_up);
+void func_80108710_all_fired_up(omObjData *obj) {
+    AfuSetupWork *work;
+
+    func_80108958_all_fired_up(obj);
+    if (obj->trans.x > 0.0f) {
+        obj->trans.x += 28.0f;
+    } else {
+        obj->trans.x -= 28.0f;
+    }
+    if (obj->trans.z > 0.0f) {
+        obj->trans.z -= 28.0f;
+    } else {
+        obj->trans.z += 28.0f;
+    }
+    if (AFU_ABS(obj->trans.x) > 700.0f) {
+        func_800E149C_minigame(obj, 0, 1);
+        func_8001C258_main(obj->model[1], 4, 4);
+        if (obj->trans.y < -2000.0f) {
+            obj->work[0] = 3;
+        }
+    }
+    work = ((AfuSetupData *)obj->data)->work;
+    if (work->unk04 < 270.0f) {
+        obj->trans.y = sindf(work->unk04) * 400.0f;
+        work->unk04 += 6.0f;
+    } else {
+        obj->trans.y -= 50.0f;
+    }
+    work->unk00 = 1.0f - sindf(work->unk04) * 0.8f;
+    Hu3DModelScaleSet(obj->model[1], work->unk00, work->unk00, work->unk00);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, 0.0f, obj->trans.z);
+}
 
 typedef struct AfuObjData59 {
     /* 0x00 */ char unk00[0x59];
