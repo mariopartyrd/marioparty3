@@ -287,7 +287,8 @@ typedef struct HlsLineData {
 
 typedef struct HlsData {
     /* 0x00 */ s8 player;
-    /* 0x01 */ char unk01[7];
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ f32 speed;
     /* 0x08 */ f32 unk8;
     /* 0x0C */ u16 unkC;
     /* 0x0E */ char unk0E[6];
@@ -1231,4 +1232,49 @@ void func_8010B0FC_hand_line_sinker(omObjData *obj, f32 base) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010B1E4_hand_line_sinker);
+void func_8010B1E4_hand_line_sinker(omObjData *obj) {
+    HlsData *data = obj->data;
+    f32 x;
+    f32 z;
+    f32 endX;
+    f32 endZ;
+    f32 otherX;
+    f32 otherZ;
+    f32 dist;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    x = obj->trans.x + sindf(obj->rot.y) * data->speed;
+    z = obj->trans.z + cosdf(obj->rot.y) * data->speed;
+    for (i = 0; i < 2; i++) {
+        endX = x + sindf(i * 180.0f + obj->rot.y) * 67.5f;
+        endZ = z + cosdf(i * 180.0f + obj->rot.y) * 67.5f;
+        for (j = 0; j < 3; j++) {
+            if (obj != D_8010C100_hand_line_sinker[j] && D_8010C100_hand_line_sinker[j]->work[0] != 2 &&
+                D_8010C100_hand_line_sinker[j]->work[0] != 3 && D_8010C100_hand_line_sinker[j]->work[0] != 4) {
+                for (k = 0; k < 2; k++) {
+                    otherX = D_8010C100_hand_line_sinker[j]->trans.x + sindf(D_8010C100_hand_line_sinker[j]->rot.y + k * 180.0f) * 67.5f;
+                    otherZ = D_8010C100_hand_line_sinker[j]->trans.z + cosdf(D_8010C100_hand_line_sinker[j]->rot.y + k * 180.0f) * 67.5f;
+                    dist = HuSqrtf((otherX - endX) * (otherX - endX) + (otherZ - endZ) * (otherZ - endZ));
+                    if (dist < 135.0f) {
+                        x -= sindf(i * 180.0f + obj->rot.y) * (135.0f - dist);
+                        z -= cosdf(i * 180.0f + obj->rot.y) * (135.0f - dist);
+                        endX = x + sindf(i * 180.0f + obj->rot.y) * 67.5f;
+                        endZ = z + cosdf(i * 180.0f + obj->rot.y) * 67.5f;
+                        data->speed = 0.0f;
+                        break;
+                    }
+                }
+            }
+        }
+        dist = HuSqrtf(endX * endX + endZ * endZ);
+        if (dist > 662.5f) {
+            x -= sindf(i * 180.0f + obj->rot.y) * (dist - 662.5f);
+            z -= cosdf(i * 180.0f + obj->rot.y) * (dist - 662.5f);
+            data->speed = 0.0f;
+            break;
+        }
+    }
+    omSetTra(obj, x, obj->trans.y, z);
+}
