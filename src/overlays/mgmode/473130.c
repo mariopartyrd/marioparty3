@@ -1510,7 +1510,118 @@ const f64 D_8011A608_mgmode = 192.0;
 const f64 D_8011A610_mgmode = 5.0;
 const f64 D_8011A618_mgmode = 255.0;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgmode/473130", func_80111380_mgmode);
+extern u8 D_80119430_mgmode[];
+
+s32 func_80111380_mgmode(void) {
+    s16 sprites[4];
+    s16 i;
+    s16 j;
+    s16 count;
+    s16 done;
+    s16 y;
+    s16 player;
+    f32 alpha;
+    f32 scale;
+
+    count = 0;
+    if (D_8011B434_mgmode == 0) {
+        return 0;
+    }
+    switch (D_800D4190_main.event) {
+        case 0:
+        case 3:
+            for (i = 0; i < D_8011B434_mgmode; i++) {
+                player = D_8011B430_mgmode[i];
+                sprites[i] = D_8011B488_mgmode[D_8011B4C0_mgmode];
+                count++;
+                func_8000BB54_main(sprites[i]);
+                func_8000BBD4_main(sprites[i],
+                                   D_80119490_mgmode[MGMODE_MODE * 7 + D_800D03FC[player + 1]] + 0xB4,
+                                   player * 24 + 0x50);
+                D_8011B4C0_mgmode += 1;
+            }
+            break;
+        case 1:
+            done = 0;
+            for (i = 0; i < D_8011B434_mgmode; i++) {
+                player = D_8011B430_mgmode[i];
+                if (!((done >> D_800D1720_main[0x800 + player]) & 1)) {
+                    done |= 1 << D_800D1720_main[0x800 + player];
+                    sprites[count] = D_8011B488_mgmode[D_8011B4C0_mgmode];
+                    func_8000BB54_main(sprites[count]);
+                    func_8000BBD4_main(sprites[count],
+                                       D_80119490_mgmode[MGMODE_MODE * 7 + D_800D03FC[player + 1]] + 0xB4,
+                                       D_800D1720_main[0x800 + player] * 48 + 0x5D);
+                    count++;
+                    D_8011B4C0_mgmode++;
+                }
+            }
+            break;
+        case 2:
+            done = 0;
+            for (i = 0; i < D_8011B434_mgmode; i++) {
+                player = D_8011B430_mgmode[i];
+                if (!((done >> D_800D1720_main[0x800 + player]) & 1)) {
+                    done |= 1 << D_800D1720_main[0x800 + player];
+                    sprites[count] = D_8011B488_mgmode[D_8011B4C0_mgmode];
+                    y = 0x80;
+                    if (D_800D1720_main[0x800 + player] == 0) {
+                        y = 0x50;
+                    }
+                    func_8000BB54_main(sprites[count]);
+                    func_8000BBD4_main(sprites[count],
+                                       D_80119490_mgmode[MGMODE_MODE * 7 + D_800D03FC[player + 1]] + 0xB4, y);
+                    count++;
+                    D_8011B4C0_mgmode++;
+                }
+            }
+            break;
+        case 4:
+            for (i = 0; i < D_8011B434_mgmode; i++) {
+                player = D_8011B430_mgmode[i];
+                sprites[count] = D_8011B488_mgmode[D_8011B4C0_mgmode];
+                /* No effect, but needed to match: y is not used in this case. */
+                y = 0x80;
+                if (i == 0) {
+                    y = 0x50;
+                }
+                func_8000BB54_main(sprites[count]);
+                func_8000BBD4_main(sprites[count],
+                                   D_80119490_mgmode[MGMODE_MODE * 7 + D_800D03FC[player + 1]] + 0xB4,
+                                   player * 24 + 0x68);
+                count++;
+                D_8011B4C0_mgmode++;
+            }
+            break;
+    }
+    for (i = 0; i < D_8011B434_mgmode; i++) {
+        D_800D03FC[D_8011B430_mgmode[i] + 1]++;
+    }
+    for (i = 0, D_8011B434_mgmode = 0; i < 4; i++) {
+        if (D_800D03FC[i + 1] >= D_80119430_mgmode[MGMODE_MODE]) {
+            D_8011B430_mgmode[D_8011B434_mgmode] = i;
+            D_8011B434_mgmode++;
+            if (!(GwPlayer[i].stat & 1)) {
+                RepeatVibrator(GwPlayer[i].pad, 10, 0, 10);
+            }
+        }
+    }
+    if (D_8011B434_mgmode != 0) {
+        HuAudFXPlay(0x24B);
+    } else {
+        HuAudFXPlay(0x24A);
+    }
+    for (i = 0; i < 31; i++) {
+        alpha = sindf(i * 3.0f) * 255.0f;
+        scale = sindf(i * 5.0f) * 2.0f;
+        for (j = 0; j < count; j++) {
+            func_8000BBFC_main(sprites[j], alpha);
+            func_8000BE5C_main(sprites[j], scale, scale);
+        }
+        HuPrcVSleep();
+    }
+    return D_8011B434_mgmode != 0;
+}
 
 extern u8 D_80119430_mgmode[];
 
