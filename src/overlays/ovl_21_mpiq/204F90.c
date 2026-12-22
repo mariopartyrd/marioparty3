@@ -15,7 +15,8 @@ typedef struct MpiqPanelWork {
     /* 0x10 */ s32 flags;
     /* 0x14 */ s32 timer;
     /* 0x18 */ s32 player;
-    /* 0x1C */ char unk1C[8];
+    /* 0x1C */ f32 scale;
+    /* 0x20 */ s32 alpha;
     /* 0x24 */ s16 unk24;
 } MpiqPanelWork; // sizeof 0x28
 
@@ -29,6 +30,8 @@ extern s32 D_8010CAA0_mpiq[];
 void func_800557A0_main(void);
 
 extern omObjData *D_800EC598_minigame[];
+void func_800E5798_minigame(omObjData *, s32);
+void func_800E58F8_minigame(omObjData *, s32, s32);
 extern omObjData *D_8010CA80_mpiq[];
 
 void func_8010C558_mpiq(omObjData *);
@@ -89,7 +92,7 @@ void func_80105D60_mpiq(void);
 extern u8 D_8010C686_mpiq[];
 
 extern s32 D_8010C9BC_mpiq;
-extern u16 D_8010C9C0_mpiq;
+extern s16 D_8010C9C0_mpiq;
 
 extern s32 D_8010C9E8_mpiq[];
 void func_800DDD94_minigame(omObjData *);
@@ -176,6 +179,35 @@ extern s32 D_8010C6B8_mpiq;
 extern s32 D_8010CAF8_mpiq;
 void func_80037114_main(s16, f32, f32);
 void func_800E12EC_minigame(omObjData *, f32);
+
+s32 func_8010C4C0_mpiq(s32 index);
+void func_800E5798_minigame(omObjData *, s32);
+void func_800E58F8_minigame(omObjData *, s32, s32);
+
+#define MPIQ_ANSWER(btn, answer, mark)                                                                         \
+    if ((pad & 0xE000) == (btn)) {                                                                             \
+        D_8010C6B8_mpiq = (answer);                                                                            \
+        func_800E58F8_minigame(obj, 0x26, 0);                                                                  \
+        func_800E5798_minigame(obj, 0x27);                                                                     \
+        while (HmfModelData[obj->model[0]].unk40 < D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02) { \
+            HuPrcVSleep();                                                                                     \
+        }                                                                                                      \
+        func_800E5798_minigame(obj, 0x28);                                                                     \
+        HuPrcSleep(2);                                                                                         \
+        work->flags |= (mark) | 1;                                                                             \
+        HuPrcSleep(30);                                                                                        \
+        work->flags |= 2;                                                                                      \
+        D_8010C9C0_mpiq &= ~0x20;                                                                              \
+    }
+
+typedef struct MpiqBounceTable {
+    /* 0x00 */ f32 y[12];
+} MpiqBounceTable;
+extern const MpiqBounceTable D_8010C8B4_mpiq;
+extern s16 D_8010C9BE_mpiq;
+s16 func_801089D0_mpiq(omObjData *, omObjData *);
+void func_80107E90_mpiq(f32, f32, f32);
+void func_800E561C_minigame(omObjData *, s32);
 
 void func_801059A0_mpiq(void) {
     omObjData *obj;
@@ -757,7 +789,80 @@ void func_80107584_mpiq(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107774_mpiq);
+void func_80107774_mpiq(omObjData *obj) {
+    MpiqBounceTable bounce = D_8010C8B4_mpiq;
+    MpiqPanelWork *work = obj->data;
+    s32 i;
+
+    obj->trans.y = work->y;
+    if (work->flags & 1) {
+        work->y -= work->speed;
+        work->speed += 8.0f;
+        if (work->y <= D_8010CA80_mpiq[work->player]->trans.y + 30.0f) {
+            work->y = D_8010CA80_mpiq[work->player]->trans.y + 30.0f;
+            work->flags &= ~1;
+            work->flags |= 2;
+            func_80107E90_mpiq(obj->trans.x, obj->trans.y - 50.0f, obj->trans.z);
+        }
+    }
+    if (work->flags & 2) {
+        work->y += 16.0f;
+        if (work->y >= work->baseY) {
+            work->y = work->baseY;
+            work->flags &= ~2;
+        }
+    }
+    if (work->flags & 8) {
+        func_8001C814_main(obj->model[0], 4, 4);
+        work->flags &= ~8;
+    }
+    if (work->flags & 0x10) {
+        if (--work->timer == 12) {
+            func_8001C258_main(obj->model[0], 4, 4);
+        }
+        if (HmfModelData[obj->model[2]].unk40 >= D_800CCF58_main[HmfModelData[obj->model[2]].unk02].unk02) {
+            func_8001C258_main(obj->model[2], 4, 4);
+            work->flags &= ~0x10;
+        }
+    }
+    if (work->flags & 0x20) {
+        work->timer--;
+        Hu3DModelScaleSet(obj->model[1], work->scale, work->scale, work->scale);
+        Hu3DModelPosSet(obj->model[1], work->x, work->y + bounce.y[7 - work->timer], 0.0f);
+        func_8001F9E4_main(obj->model[1], work->alpha);
+        work->scale += 0.2f;
+        work->alpha -= 35;
+        if (work->timer == 0) {
+            func_8001C258_main(obj->model[1], 4, 4);
+            work->flags &= ~0x20;
+        }
+    }
+    if (func_801089D0_mpiq(obj, D_800EC598_minigame[D_8010C9BC_mpiq]) != 0) {
+        if (work->flags & 3) {
+            if (work->unk24 == 0) {
+                func_8004AC5C_main(0x411, D_8010C9BE_mpiq);
+                work->unk24 = 1;
+            }
+            func_800E561C_minigame(D_800EC598_minigame[D_8010C9BC_mpiq], 1);
+            omVibrate(D_8010C9BE_mpiq, 20, 0, 20);
+        } else if (D_8010C9C2_mpiq == 0) {
+            func_8001C814_main(obj->model[0], 4, 0);
+            func_8001C814_main(obj->model[0], 1, 0);
+            func_800E58F8_minigame(D_800EC598_minigame[D_8010C9BC_mpiq], 0x26, 0);
+            D_8010C9C2_mpiq = 1;
+            for (i = 0; i < 4; i++) {
+                func_800E12EC_minigame(D_800EC598_minigame[i], 1000.0f);
+            }
+            work->flags |= 0x20;
+            work->timer = 7;
+            func_8001C258_main(obj->model[1], 4, 0);
+            work->scale = 1.0f;
+            work->alpha = 0xFF;
+        }
+    } else {
+        work->unk24 = 0;
+    }
+}
 
 void func_80107C18_mpiq(s32 index) {
     MpiqPanelWork *data = D_8010CAC0_mpiq[index]->data;
@@ -1017,7 +1122,7 @@ void func_801089A4_mpiq(s32 arg0) {
     work->flags = arg0 | flags;
 }
 
-s32 func_801089D0_mpiq(omObjData *a, omObjData *b) {
+s16 func_801089D0_mpiq(omObjData *a, omObjData *b) {
     s32 close = 0;
     f32 ax = a->trans.x;
     f32 ay = a->trans.y;
@@ -1134,7 +1239,32 @@ void func_80108E20_mpiq(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80109018_mpiq);
+void func_80109018_mpiq(void) {
+    Vec2f screen;
+    Vec pos;
+    omObjData *obj;
+    MpiqMarkWork *work;
+    u16 pad;
+
+    while (TRUE) {
+        obj = D_800EC598_minigame[D_8010C9BC_mpiq];
+        if (D_8010C9C2_mpiq == 1 && D_8010C6B8_mpiq == -1 && (D_8010C9C0_mpiq & 4) && func_8010C4C0_mpiq(D_8010C9BC_mpiq) != 0) {
+            pad = D_800D5558_main[GwPlayer[D_8010C9BC_mpiq].pad];
+            work = D_8010CAE8_mpiq->data;
+            pos.x = obj->trans.x;
+            pos.y = obj->trans.y;
+            pos.z = obj->trans.z;
+            Hu3DCam3DToScreen(0, &pos, &screen);
+            work->x = screen.x + 28.0f;
+            work->y = screen.y - 46.0f;
+            work->scale = 0.0f;
+            MPIQ_ANSWER(0x8000, 0, 4)
+            MPIQ_ANSWER(0x4000, 1, 8)
+            MPIQ_ANSWER(0x2000, 2, 0x10)
+        }
+        HuPrcVSleep();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80109414_mpiq);
 
@@ -1604,8 +1734,6 @@ s16 func_8010BB74_mpiq(void);
 s16 func_8010BD1C_mpiq(void);
 void func_8010C2F0_mpiq(void);
 void func_8010BA64_mpiq(omObjData *);
-void func_800E5798_minigame(omObjData *, s32);
-void func_800E58F8_minigame(omObjData *, s32, s32);
 void func_800E6F0C_minigame(s32);
 
 void func_8010B0CC_mpiq(void) {
@@ -1879,8 +2007,7 @@ void func_8010C2F0_mpiq(void) {
     s32 frames;
     s32 state;
     s32 i;
-    s32 set;
-    s32 flags;
+    s16 flags;
 
     D_8010CAF8_mpiq = 5;
     frames = 30;
@@ -1912,8 +2039,8 @@ void func_8010C2F0_mpiq(void) {
         }
         HuPrcVSleep();
     }
-    set = D_8010C9C0_mpiq | 2;
-    flags = set & ~0x14;
+    flags = D_8010C9C0_mpiq | 2;
+    flags &= ~0x14;
     D_8010C9C0_mpiq = flags;
     D_8010C9C2_mpiq = 1;
     if (D_8010CAF8_mpiq == 0) {
