@@ -4,7 +4,8 @@
 typedef struct FowlPlayerWork {
     /* 0x00 */ char pad00[0x23];
     /* 0x23 */ u8 unk23;
-    /* 0x24 */ char pad24[8];
+    /* 0x24 */ u8 unk24;
+    /* 0x25 */ char pad25[7];
     /* 0x2C */ s16 unk2C;
     /* 0x2E */ s16 unk2E;
     /* 0x30 */ s16 unk30;
@@ -215,10 +216,10 @@ typedef struct FowlCamWork {
     /* 0x00 */ u8 index;
     /* 0x01 */ u8 unk01;
     /* 0x04 */ f32 zoom;
-    /* 0x08 */ s32 unk08;
+    /* 0x08 */ f32 speed;
     /* 0x0C */ Vec center;
     /* 0x18 */ Vec rot;
-    /* 0x24 */ char unk24[4];
+    /* 0x24 */ omObjData *obj;
 } FowlCamWork; // sizeof 0x28
 extern f32 D_8010F328_fowl_play;
 extern f32 D_8010F2A8_fowl_play[4][4];
@@ -252,7 +253,7 @@ void func_80105BEC_fowl_play(omObjData *obj) {
         camObj->data = work;
         memset(work, 0, sizeof(FowlCamWork));
         work->index = i;
-        work->unk08 = 0;
+        work->speed = 0.0f;
         work->unk01 = 2;
         work->center.x = CenterM[i].x = Center.x;
         work->center.y = CenterM[i].y = Center.y;
@@ -264,7 +265,90 @@ void func_80105BEC_fowl_play(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_80105E4C_fowl_play);
+void func_80105E4C_fowl_play(omObjData *obj) {
+    s32 unused[20];
+    func_800E1BA8_minigame_ObjData *data;
+    s32 player;
+    FowlCamWork *work;
+    HuCamera *camera;
+    f32 angle;
+    f32 diff;
+    u8 no;
+
+    if (D_8010F29C_fowl_play >= 8) {
+        if (obj->data != NULL) {
+            HuMemFree(obj->data);
+            obj->data = NULL;
+        }
+        return;
+    }
+    work = obj->data;
+    if (work->obj == NULL) {
+        return;
+    }
+    func_80109410_fowl_play(work->obj, &data, &player);
+    angle = data->unk3C;
+    no = work->index;
+    camera = &gCameraList[no];
+    if (((FowlPlayerWork *)player)->unk24 != 0) {
+        work->speed = 0.25f;
+        work->rot.y = angle;
+    } else if (*(f32 *)&data->unk40 >= 0.1) {
+        if (work->speed < 20.0) {
+            work->speed += 0.25;
+        }
+        work->rot.y = func_8010A9EC_fowl_play(camera->pos.x - work->obj->trans.x, camera->pos.z - work->obj->trans.z);
+        work->unk01 = 5;
+    } else if (--work->unk01 == 0) {
+        work->speed = 0.25f;
+        work->rot.y = angle + 180.0;
+    }
+    while (work->rot.y < 0.0) {
+        work->rot.y += 360.0;
+    }
+    while (work->rot.y > 360.0) {
+        work->rot.y -= 360.0;
+    }
+    CZoomM[no] = work->zoom;
+    CRotM[no].x = work->rot.x;
+    diff = CRotM[no].y - work->rot.y;
+    while (diff < -180.0) {
+        diff += 360.0;
+    }
+    while (diff > 180.0) {
+        diff -= 360.0;
+    }
+    if (((FowlPlayerWork *)player)->unk24 != 0) {
+        if (fabs(diff) < 5.0) {
+            work->speed = 0.5f;
+        } else {
+            work->speed = fabs(diff) * 0.1;
+        }
+    } else if (*(f32 *)&data->unk40 <= 0.1) {
+        if (fabs(diff) < 5.0) {
+            work->speed = 0.25f;
+        } else {
+            work->speed = fabs(diff) * 0.05;
+        }
+    }
+    if (diff > work->speed) {
+        CRotM[no].y -= work->speed;
+    } else if (diff < -work->speed) {
+        CRotM[no].y += work->speed;
+    } else {
+        CRotM[no].y = work->rot.y;
+    }
+    while (CRotM[no].y < 0.0) {
+        CRotM[no].y += 360.0;
+    }
+    while (CRotM[no].y > 360.0) {
+        CRotM[no].y -= 360.0;
+    }
+    work->center.x = work->obj->trans.x - sindf(CRotM[no].y) * 200.0;
+    work->center.z = work->obj->trans.z - cosdf(CRotM[no].y) * 200.0;
+    CenterM[no].x = work->center.x;
+    CenterM[no].z = work->center.z;
+}
 
 void func_801064A8_fowl_play(HuMtx4F mtx, f32 x, f32 y, f32 z, Vec *out) {
     out->x = x * mtx[0][0] + y * mtx[1][0] + z * mtx[2][0];
@@ -1704,7 +1788,6 @@ f32 func_8010AB40_fowl_play(Vec *v) {
     return len;
 }
 
-
 f32 func_8010AC04_fowl_play(Vec *a, Vec *b, Vec *dir) {
     f32 len;
     f32 t;
@@ -2426,7 +2509,6 @@ s32 func_8010D208_fowl_play(s16 id, s16 w, s16 h) {
     vtx[4].v.tc[1] = h * 64;
     return 1;
 }
-
 
 void func_8010D2A4_fowl_play(s16 id, s32 r, s32 g, s32 b, u16 a) {
     MgEntityWork *work;
