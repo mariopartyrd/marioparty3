@@ -212,6 +212,19 @@ extern s16 D_8010C202_game_guys_magic_boxes; // CPU wait
 extern f32 D_8010C204_game_guys_magic_boxes;
 extern u16 D_8010C208_game_guys_magic_boxes;
 
+typedef struct MbFaces {
+    s32 v[8];
+} MbFaces;
+extern MbFaces D_8010C270_game_guys_magic_boxes;
+extern MagicSpr D_8010C780_game_guys_magic_boxes;
+extern MagicSpr D_8010C7A0_game_guys_magic_boxes;
+extern MagicSpr D_8010C838_game_guys_magic_boxes;
+extern MagicSpr D_8010C900_game_guys_magic_boxes;
+extern MagicSpr D_8010C91C_game_guys_magic_boxes;
+void func_80108D88_game_guys_magic_boxes(omObjData *);
+void func_80109C98_game_guys_magic_boxes(u16 *, s32, u16, u16);
+void func_80109CFC_game_guys_magic_boxes(MagicBoxesShape *, s16, s16, s16, u16, u16, u16, f32, f32, f32);
+
 void func_801059A0_game_guys_magic_boxes(void) {
     func_80105A28_game_guys_magic_boxes();
 }
@@ -350,7 +363,35 @@ void func_80105CCC_game_guys_magic_boxes(void) {
     D_8010C9E8_game_guys_magic_boxes = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_44_game_guys_magic_boxes/308D10", func_80105FB4_game_guys_magic_boxes);
+void func_80105FB4_game_guys_magic_boxes(omObjData *obj) {
+    u8 chr = GwPlayer[D_8010C750_game_guys_magic_boxes[0]].chr;
+    MbFaces faces = D_8010C270_game_guys_magic_boxes;
+    u8 i;
+
+#define SPR_INIT(spr, file, prio, attr, a, x, y, w, h, show)                                               \
+    func_80109C98_game_guys_magic_boxes(&(spr)->id, file, prio, attr);                                     \
+    func_80109CFC_game_guys_magic_boxes((MagicBoxesShape *)(spr), a, 0x100, x, y, w, h, 0.0f, 1.0f, 1.0f); \
+    func_80109D3C_game_guys_magic_boxes(spr, show)
+
+    SPR_INIT(&D_8010C780_game_guys_magic_boxes, 0x650000, 0, 0x4000, 1000, 0, 0, 320, 240, 1);
+    SPR_INIT(&D_8010C7A0_game_guys_magic_boxes, 0x650001, 0, 0, 800, 0, 0, 320, 186, 1);
+    SPR_INIT(&D_8010C7BC_game_guys_magic_boxes, 0x650002, 0, 0, 800, 0, 0, 320, 186, 0);
+    SPR_INIT(&D_8010C7D8_game_guys_magic_boxes, 0x650003, 0, 0, 800, 0, 0, 320, 186, 0);
+    SPR_INIT(&D_8010C838_game_guys_magic_boxes, 0x650004, 0, 0, 800, 242, 16, 54, 54, 1);
+    for (i = 0; i < 3; i++) {
+        SPR_INIT(&D_8010C858_game_guys_magic_boxes[i][0], 0x21002A, 0, 0, 99, i * 16 + 24, 32, 16, 16, 0);
+        SPR_INIT(&D_8010C858_game_guys_magic_boxes[i][1], 0x21002B, 0, 0, 100, i * 16 + 24, 32, 16, 16, 1);
+    }
+    func_80109D3C_game_guys_magic_boxes(D_8010C858_game_guys_magic_boxes[0], 1);
+    SPR_INIT(&D_8010C900_game_guys_magic_boxes, 0x21001A, 0, 0, 100, 24, 16, 12, 12, 1);
+    SPR_INIT(&D_8010C91C_game_guys_magic_boxes, 0x21001B, 0, 0, 100, 36, 16, 12, 12, 1);
+    for (i = 0; i < 3; i++) {
+        SPR_INIT(&D_8010C938_game_guys_magic_boxes[i], 0x31, 1, 0, 100, i * 12 + 48, 16, 12, 12, 1);
+    }
+    SPR_INIT(&D_8010C990_game_guys_magic_boxes, faces.v[chr] | 0x210000, 0, 0, 100, 55, 70, 46, 46, 0);
+    obj->func = func_80108D88_game_guys_magic_boxes;
+}
+#undef SPR_INIT
 
 void func_80106558_game_guys_magic_boxes(omObjData *obj) {
     obj->model[0] = func_8000B108_main(0x650006, 0x2B9);
