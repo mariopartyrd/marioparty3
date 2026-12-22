@@ -133,6 +133,11 @@ extern char D_8010CCF0_game_guys_sweet_surprise[];
 extern char D_8010CE50_game_guys_sweet_surprise[];
 extern u16 D_8010CF5C_game_guys_sweet_surprise;
 
+extern s16 D_8010CBE8_game_guys_sweet_surprise;
+extern f32 D_8010CBEC_game_guys_sweet_surprise;
+extern Vec D_8010CBF0_game_guys_sweet_surprise[];
+extern s16 D_8010CFEC_game_guys_sweet_surprise;
+
 void func_801059A0_game_guys_sweet_surprise(void) {
     func_80105A28_game_guys_sweet_surprise();
 }
@@ -741,7 +746,47 @@ void func_80108538_game_guys_sweet_surprise(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_8010878C_game_guys_sweet_surprise);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_80108878_game_guys_sweet_surprise);
+void func_80108878_game_guys_sweet_surprise(omObjData *obj) {
+    s32 state;
+
+    if (D_8010CFEC_game_guys_sweet_surprise == 1) {
+        state = D_8010CBE8_game_guys_sweet_surprise;
+        if (state == 0) {
+            func_8001C8A8_main(obj->model[0], 1);
+            obj->trans.x = D_8010CBF0_game_guys_sweet_surprise[D_8010CF68_game_guys_sweet_surprise].x;
+            obj->trans.y = 600.0f;
+            obj->trans.z = D_8010CBF0_game_guys_sweet_surprise[D_8010CF68_game_guys_sweet_surprise].z;
+            obj->rot.y = 0.0f;
+            D_8010CBEC_game_guys_sweet_surprise = 0.0f;
+            D_8010CBE8_game_guys_sweet_surprise++;
+        } else {
+            if (state >= 0) {
+                if (state < 4) {
+                    if (D_8010CBE8_game_guys_sweet_surprise == 1 || D_8010CBE8_game_guys_sweet_surprise == 2) {
+                        obj->trans.y += D_8010CBEC_game_guys_sweet_surprise * D_8010CBEC_game_guys_sweet_surprise * (D_8010CBEC_game_guys_sweet_surprise >= 0.0f ? -17.5f : 17.5f);
+                    } else {
+                        obj->trans.y += D_8010CBEC_game_guys_sweet_surprise * D_8010CBEC_game_guys_sweet_surprise * (D_8010CBEC_game_guys_sweet_surprise >= 0.0f ? -8.75f : 8.75f);
+                    }
+                    if (D_8010CBEC_game_guys_sweet_surprise < 1.7f) {
+                        D_8010CBEC_game_guys_sweet_surprise += 0.11f;
+                    } else {
+                        D_8010CBEC_game_guys_sweet_surprise = 1.7f;
+                    }
+                    if (obj->trans.y < D_8010CBF0_game_guys_sweet_surprise[D_8010CF68_game_guys_sweet_surprise].y && D_8010CBEC_game_guys_sweet_surprise >= 0.0f) {
+                        obj->trans.y = D_8010CBF0_game_guys_sweet_surprise[D_8010CF68_game_guys_sweet_surprise].y;
+                        if (D_8010CBE8_game_guys_sweet_surprise != 3) {
+                            D_8010CBEC_game_guys_sweet_surprise = -1.47f;
+                        } else {
+                            D_8010CBEC_game_guys_sweet_surprise = 0.0f;
+                        }
+                        D_8010CBE8_game_guys_sweet_surprise++;
+                    }
+                }
+            }
+        }
+        obj->rot.y += 10.0f;
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", D_8010CD50_game_guys_sweet_surprise);
 
