@@ -75,9 +75,12 @@ typedef struct SpotlightSwimObjSlot84 {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 index;
     /* 0x06 */ s16 unk06;
-    /* 0x08 */ char unk08[0xE];
+    /* 0x08 */ char unk08[0xC];
+    /* 0x14 */ s16 unk14;
     /* 0x16 */ s16 isCom;
-    /* 0x18 */ char unk18[0x6C];
+    /* 0x18 */ char unk18[0x2C];
+    /* 0x44 */ Vec unk44;
+    /* 0x50 */ char unk50[0x34];
 } SpotlightSwimObjSlot84; // sizeof 0x84
 extern SpotlightSwimObjSlot84 D_8010D924_spotlight_swim[];
 
@@ -96,8 +99,8 @@ extern u8 D_8010D3CD_spotlight_swim;
 extern u8 D_8010D44C_spotlight_swim;
 extern SpotlightSwimObjSlot84 D_8010D588_spotlight_swim;
 
-extern f32 D_8010D380_spotlight_swim[];
-extern f32 D_8010D38C_spotlight_swim[];
+extern f32 D_8010D380_spotlight_swim[2][3];
+
 extern s8 D_8010D39B_spotlight_swim[];
 
 void func_8010A328_spotlight_swim(omObjData *);
@@ -222,6 +225,18 @@ void func_80106808_spotlight_swim(omObjData *);
 void func_80106BC8_spotlight_swim(omObjData *);
 void func_801072C4_spotlight_swim(omObjData *);
 void func_801079FC_spotlight_swim(omObjData *);
+
+void func_80109690_spotlight_swim(omObjData *);
+void func_801098A8_spotlight_swim(omObjData *);
+
+extern s8 D_8010D398_spotlight_swim[];
+
+void func_80106420_spotlight_swim(omObjData *);
+extern s8 D_8010D398_spotlight_swim[];
+
+extern s8 D_8010D32C_spotlight_swim;
+extern f32 D_8010D5CC_spotlight_swim;
+extern f32 D_8010D5D4_spotlight_swim;
 
 void func_801059A0_spotlight_swim(void) {
     func_8010CB78_spotlight_swim();
@@ -420,9 +435,50 @@ void func_801063E4_spotlight_swim(void) {
     D_8010D504_spotlight_swim = omAddObj(600, 1, 0, -1, func_80106350_spotlight_swim);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106420_spotlight_swim);
+void func_80106420_spotlight_swim(omObjData *obj) {
+    s8 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_801065C4_spotlight_swim);
+    for (i = 0; i < 3; i++) {
+        switch (D_8010D39B_spotlight_swim[i]) {
+            case 0:
+                break;
+            case 1:
+                if (++D_8010D398_spotlight_swim[i] >= i * 7) {
+                    D_8010D39B_spotlight_swim[i] = 2;
+                    D_8010D398_spotlight_swim[i] = 0;
+                }
+                break;
+            case 2:
+                if (++D_8010D398_spotlight_swim[i] >= 10) {
+                    D_8010D398_spotlight_swim[i] = 0;
+                    D_8010D39B_spotlight_swim[i] = 0;
+                    D_8010D380_spotlight_swim[0][i] = 1000.0f;
+                }
+                Hu3DModelPosSet(obj->model[i + 1], D_8010D380_spotlight_swim[0][i], -200.0f, D_8010D380_spotlight_swim[1][i]);
+                break;
+        }
+    }
+}
+
+void func_801065C4_spotlight_swim(omObjData *obj) {
+    void *anim = DataRead(0x24000F);
+    s8 i;
+
+    for (i = 0; i < 3; i++) {
+        obj->model[i + 1] = func_8000B108_main(0x24000E, 0x289);
+        HmfAnimCreate(HmfModelData[obj->model[i + 1]].hmf, anim, 0, "s203_004_DEF");
+        func_8001C448_main(obj->model[i + 1]);
+        func_8001C514_main(obj->model[i + 1]);
+        func_8001C8A8_main(obj->model[i + 1], 1);
+        D_8010D380_spotlight_swim[0][i] = 1000.0f;
+        D_8010D380_spotlight_swim[1][i] = 0.0f;
+        Hu3DModelPosSet(obj->model[i + 1], D_8010D380_spotlight_swim[0][i], -200.0f, D_8010D380_spotlight_swim[1][i]);
+        D_8010D398_spotlight_swim[i] = 0;
+        D_8010D39B_spotlight_swim[i] = 0;
+    }
+    DataClose(anim);
+    obj->func = func_80106420_spotlight_swim;
+}
 
 void func_80106754_spotlight_swim(void) {
     D_8010DCC0_spotlight_swim = omAddObj(1200, 5, 3, -1, func_801065C4_spotlight_swim);
@@ -435,7 +491,27 @@ void func_80106790_spotlight_swim(omObjData *obj) {
     obj->work[2] = (obj->work[2] + 1) % 10;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80106808_spotlight_swim);
+void func_80106808_spotlight_swim(omObjData *obj) {
+    SpotlightSwimObjSlot84 *slot = &D_8010D588_spotlight_swim;
+    f32 angle;
+
+    func_8001C6A8_main(obj->model[5], 0.0f);
+    if (obj->work[1] != 5) {
+        D_8010D5CC_spotlight_swim = obj->trans.x;
+        D_8010D5D4_spotlight_swim = obj->trans.z + 35.0f;
+    } else {
+        angle = func_801059BC_spotlight_swim(obj->rot.y, -90.0f);
+        slot->unk44.x = obj->trans.x - cosdf(angle) * 50.0f;
+        slot->unk44.z = sindf(angle) * 50.0f + obj->trans.z + 60.0f;
+    }
+    slot->unk44.y = obj->trans.y - D_8010CD50_spotlight_swim[obj->work[1]][D_8010D343_spotlight_swim] - 25.0f;
+    if (D_8010D32C_spotlight_swim == 2 || D_8010EE48_spotlight_swim == 5) {
+        Hu3DModelScaleSet(obj->model[5], 0.6f, 0.5f, 1.0f);
+    } else {
+        Hu3DModelScaleSet(obj->model[5], 0.8f, 0.6f, 1.0f);
+    }
+    Hu3DModelPosSet(obj->model[5], slot->unk44.x, -200.0f, slot->unk44.z);
+}
 
 void func_801069BC_spotlight_swim(omObjData *obj) {
     if (D_8010D328_spotlight_swim.unk4 == 2) {
@@ -655,8 +731,8 @@ void func_8010755C_spotlight_swim(omObjData *obj) {
         if (func_80105C8C_spotlight_swim(2) != 0) {
             dz = 0.0f - dz;
         }
-        D_8010D380_spotlight_swim[i] = dx + obj->trans.x;
-        D_8010D38C_spotlight_swim[i] = dz + obj->trans.z;
+        D_8010D380_spotlight_swim[0][i] = dx + obj->trans.x;
+        D_8010D380_spotlight_swim[1][i] = dz + obj->trans.z;
         D_8010D39B_spotlight_swim[i] = 1;
     }
 }
@@ -1161,7 +1237,31 @@ void func_80109088_spotlight_swim(void) {
     D_8010D44C_spotlight_swim = GwPlayer[obj->work[0]].chr;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109194_spotlight_swim);
+u8 func_80109194_spotlight_swim(omObjData *obj) {
+    s32 dir = 0;
+
+    if (D_800CBB6E_main[obj->work[3]] < -5 && obj->trans.x < 65.0f) {
+        D_800CBB6E_main[obj->work[3]] = 0;
+    } else if (D_800CBB6E_main[obj->work[3]] < -4) {
+        dir |= 4;
+    }
+    if (D_800CBB6E_main[obj->work[3]] > 5 && obj->trans.x > 255.0f) {
+        D_800CBB6E_main[obj->work[3]] = 0;
+    } else if (D_800CBB6E_main[obj->work[3]] > 4) {
+        dir |= 8;
+    }
+    if (D_800D20A1_main[obj->work[3]] > 5 && obj->trans.y < 60.0f) {
+        D_800D20A1_main[obj->work[3]] = 0;
+    } else if (D_800D20A1_main[obj->work[3]] > 4) {
+        dir |= 1;
+    }
+    if (D_800D20A1_main[obj->work[3]] < -5 && obj->trans.y > 140.0f) {
+        D_800D20A1_main[obj->work[3]] = 0;
+    } else if (D_800D20A1_main[obj->work[3]] < -4) {
+        dir |= 2;
+    }
+    return dir;
+}
 
 void func_8010932C_spotlight_swim(omObjData *obj) {
     SpotlightWander *w = &D_8010D308_spotlight_swim[obj->work[1]];
@@ -1298,7 +1398,46 @@ void func_801098A8_spotlight_swim(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_80109A94_spotlight_swim);
+void func_80109A94_spotlight_swim(omObjData *obj) {
+    SpotlightSwimObjSlot84 *slot = &D_8010D60C_spotlight_swim[obj->work[1]];
+
+    if (D_8010EE48_spotlight_swim != 2) {
+        return;
+    }
+    func_80109690_spotlight_swim(obj);
+    slot->unk14 = func_80109194_spotlight_swim(obj);
+    switch (slot->unk14) {
+        case 1:
+            obj->trans.y -= 1.0f;
+            break;
+        case 2:
+            obj->trans.y += 1.0f;
+            break;
+        case 4:
+            obj->trans.x -= 1.5f;
+            break;
+        case 8:
+            obj->trans.x += 1.5f;
+            break;
+        case 5:
+            obj->trans.x -= 1.0f;
+            obj->trans.y -= 1.0f;
+            break;
+        case 9:
+            obj->trans.x += 1.0f;
+            obj->trans.y -= 1.0f;
+            break;
+        case 6:
+            obj->trans.x -= 1.0f;
+            obj->trans.y += 1.0f;
+            break;
+        case 10:
+            obj->trans.x += 1.0f;
+            obj->trans.y += 1.0f;
+            break;
+    }
+    func_801098A8_spotlight_swim(obj);
+}
 
 void func_80109C1C_spotlight_swim(omObjData *obj) {
     SpotlightSwimObjSlot84 *slot = &D_8010D60C_spotlight_swim[obj->work[1]];
