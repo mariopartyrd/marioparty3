@@ -174,6 +174,7 @@ extern s16 D_8010CB9E_game_guys_sweet_surprise;
 extern s16 D_8010CBA0_game_guys_sweet_surprise;
 extern s16 D_8010CBA2_game_guys_sweet_surprise;
 extern s16 D_8010CBA4_game_guys_sweet_surprise;
+extern s16 D_8010CBA6_game_guys_sweet_surprise;
 
 extern s16 D_8010CBDC_game_guys_sweet_surprise;
 extern f32 D_8010CBE0_game_guys_sweet_surprise;
@@ -639,9 +640,39 @@ void func_80106918_game_guys_sweet_surprise(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_80106C0C_game_guys_sweet_surprise);
+void func_80106C0C_game_guys_sweet_surprise(void) {
+    s16 window;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_80106CB4_game_guys_sweet_surprise);
+    window = func_8010AE44_game_guys_sweet_surprise(130, 150, 12);
+    func_80060C14_main(window, 1);
+    func_8005B43C_main(window, 0x2E04, -1, -1);
+    func_8005B6BC_main(window, D_8010CF68_game_guys_sweet_surprise + 0x2E05, 0);
+    func_8010AEB8_game_guys_sweet_surprise(window, D_8010CF58_game_guys_sweet_surprise.pad, D_8010CF58_game_guys_sweet_surprise.com);
+    func_8010B1B4_game_guys_sweet_surprise(window);
+    D_8010CFDC_game_guys_sweet_surprise = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
+
+void func_80106CB4_game_guys_sweet_surprise(omObjData *obj) {
+    switch (D_8010CBA6_game_guys_sweet_surprise) {
+        case 0:
+            D_8010CFF0_game_guys_sweet_surprise = 1;
+            D_8010CFFC_game_guys_sweet_surprise = 1;
+            D_8010CBA6_game_guys_sweet_surprise++;
+            break;
+        case 1:
+            if (D_8010CFF0_game_guys_sweet_surprise == 0) {
+                D_8010CFE2_game_guys_sweet_surprise = 1;
+                D_8010CBA6_game_guys_sweet_surprise++;
+            }
+            break;
+        case 2:
+            obj->func = func_801063F0_game_guys_sweet_surprise;
+            break;
+    }
+}
 
 void func_80106D48_game_guys_sweet_surprise(omObjData *obj) {
     switch (D_8010CBA8_game_guys_sweet_surprise) {
@@ -751,7 +782,23 @@ void func_801071F8_game_guys_sweet_surprise(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_45_game_guys_sweet_surprise/30F940", func_801072B4_game_guys_sweet_surprise);
+void func_80107398_game_guys_sweet_surprise(void);
+
+void func_801072B4_game_guys_sweet_surprise(omObjData *obj) {
+    GwPlayer[D_8010CF58_game_guys_sweet_surprise.player].gameCoin = D_8010CF58_game_guys_sweet_surprise.coins;
+    switch (D_8010CF66_game_guys_sweet_surprise) {
+        case 1:
+            GwPlayer[D_8010CF58_game_guys_sweet_surprise.player].bonusCoin = D_8010CF6E_game_guys_sweet_surprise[D_8010CF68_game_guys_sweet_surprise];
+            break;
+        case 0:
+            GwPlayer[D_8010CF58_game_guys_sweet_surprise.player].bonusCoin = 0;
+            break;
+    }
+    WipeCreateOut(0, 20);
+    HuAudSeqFadeOut(30);
+    func_8004AB0C_main(30);
+    obj->func = func_80107398_game_guys_sweet_surprise;
+}
 
 void func_80107398_game_guys_sweet_surprise(void) {
     if (WipeStatGet() != 1) {
@@ -918,7 +965,6 @@ void func_80107B8C_game_guys_sweet_surprise(void) {
         }
     }
 }
-
 
 void func_80107CAC_game_guys_sweet_surprise(void) {
     s32 spr = 15;
