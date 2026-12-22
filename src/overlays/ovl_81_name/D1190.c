@@ -1,13 +1,21 @@
 #include "common.h"
 #include "ovl_81.h"
 
-extern s32 D_801050B0_name_81[];
+SpaceData *MBDMasuGet(s16 spaceIdx);
+
+typedef struct MasuImage {
+    /* 0x00 */ char unk00[4];
+    /* 0x04 */ u32 numColors;
+    /* 0x08 */ char unk08[8];
+    /* 0x10 */ u8 data[1];
+} MasuImage;
+extern MasuImage *D_801050B0_name_81[];
 
 extern u8 D_80105100_name_81[];
 
 void func_800ECD0C_name_81(s16 playerNo, s16 link, s16 idx);
 
-void func_800E95C4_name_81(Gfx **arg0, Mtx *arg1, s32 arg2);
+void func_800E95C4_name_81(Gfx **gfx, Mtx *mtx, u8 arg2);
 u16 *func_800E9B00_name_81(u16 *base, s32 offset);
 extern void *D_80105114_name_81;
 extern void *D_80105118_name_81;
@@ -52,6 +60,13 @@ extern u16 D_801050A0_name_81;
 extern s16 D_801050FC_name_81;
 extern s32 D_80101068_name_81[];
 extern s32 D_801010B4_name_81[];
+
+extern Mtx *MTXBuf;
+extern u16 MTXBufNum;
+extern Gfx D_80101140_name_81[];
+extern Vtx D_80101100_name_81[];
+void func_80089980_main(Mtx *, Mtx *);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
 
 void func_800E93C0_name_81(s32 arg0) {
     s32 *files;
@@ -120,12 +135,60 @@ void func_800E95B0_name_81(s32 arg0, s16 arg1) {
     D_801053C8_name_81[arg0] = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D1190", func_800E95C4_name_81);
+void func_800E95C4_name_81(Gfx **gfx, Mtx *mtx, u8 arg2) {
+    f32 mf[4][4];
+    Vec2f camPos;
+    Vtx *vtx = (Vtx *)OS_K0_TO_PHYSICAL(D_80101100_name_81);
+    s16 light;
+    SpaceData *space;
+    Mtx *buf;
+    s32 id;
+    s32 i;
+    s32 j;
+
+    if (arg2 != 0 || D_801050FE_name_81 == 0 || D_80101064_name_81 == NULL) {
+        return;
+    }
+    light = func_8004D6AC_main(200, 200, 200);
+    gSPDisplayList((*gfx)++, D_80101140_name_81);
+    func_80012640_main(0, gfx);
+    func_800127C4_main(0, gfx);
+    MBDCameraPos3DGet(&camPos);
+    for (i = 0; i < 19; i++) {
+        if (D_801050B0_name_81[i] == NULL) {
+            continue;
+        }
+        if (D_801050B0_name_81[i]->numColors <= 16) {
+            gDPLoadTLUT_pal16((*gfx)++, 0, D_801050B0_name_81[i]->data);
+            gDPLoadTextureBlock_4b((*gfx)++, (D_801050B0_name_81[i]->numColors + 3) / 4 * 8 + (u32)D_801050B0_name_81[i]->data, G_IM_FMT_CI, 32, 32, 0,
+                                   G_TX_WRAP, G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        } else {
+            gDPLoadTLUT_pal256((*gfx)++, D_801050B0_name_81[i]->data);
+            gDPLoadTextureBlock((*gfx)++, (D_801050B0_name_81[i]->numColors + 3) / 4 * 8 + (u32)D_801050B0_name_81[i]->data, G_IM_FMT_CI, G_IM_SIZ_8b, 32,
+                                32, 0, G_TX_WRAP, G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        }
+        for (j = 0; j < D_801050A0_name_81; j++) {
+            id = D_80101064_name_81[i][j];
+            if (id == 0xFF) {
+                break;
+            }
+            space = MBDMasuGet(id);
+            func_80089980_main((Mtx *)mf, &mtx[1]);
+            func_80017C10_main((Mtx *)mf, space->coords.x, space->coords.y, space->coords.z);
+            func_80017CD0_main(mf, space->rot.x * 0.8f, 1.0f, space->rot.z * 0.8f);
+            buf = &MTXBuf[(s16)MTXBufNum++];
+            func_800898F0_main((Mtx *)mf, buf);
+            gSPMatrix((*gfx)++, OS_K0_TO_PHYSICAL(buf), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+            gSPVertex((*gfx)++, vtx, 4, 0);
+            gSP1Quadrangle((*gfx)++, 0, 1, 2, 3, 0);
+        }
+    }
+    func_8004D6E8_main(light);
+}
 
 u16 *func_800E9B00_name_81(u16 *base, s32 offset) {
     return (u16 *)((u8 *)base + *(u16 *)((u8 *)base + offset));
 }
-
 
 s32 func_800E9B10_name_81(s32 arg0, s32 arg1) {
     f32 sp10[3];
@@ -491,7 +554,6 @@ void func_800EA7D4_name_81(void) {
         }
     }
 }
-
 
 s32 func_800EA848_name_81(s16 id) {
     s32 i;

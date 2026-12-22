@@ -69,6 +69,12 @@ void func_8000BC48_main(u16, s32);
 void func_8000BCC8_main(u16, s32);
 void func_8000BE5C_main(u16, f32, f32);
 
+extern char D_80109FEC_selmenu[];
+extern char D_80109FF8_selmenu[];
+extern char *D_801097F4_selmenu[];
+extern u8 D_80109800_selmenu;
+extern u8 D_800A175E_main;
+
 void func_801059A0_selmenu(void) {
     omObjData *obj;
     s32 i;
@@ -396,7 +402,76 @@ void func_80106770_selmenu(omObjData *obj) {
     obj->func = func_80106A10_selmenu;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/selmenu/552F50", func_80106A10_selmenu);
+void func_80107924_selmenu(void);
+void func_801087C8_selmenu(u16 index);
+void func_80107DEC_selmenu(omObjData *obj);
+void func_80106DEC_selmenu(omObjData *obj);
+void func_80108814_selmenu(s32 dir);
+
+void func_80106A10_selmenu(omObjData *obj) {
+    SelmenuGame *game;
+    u16 *pal;
+    s32 i;
+    s32 x;
+
+    rand8();
+    game = &D_80108C90_selmenu[D_8010A070_selmenu * 10];
+    for (i = 0; i < 10; i++, game++) {
+        sprintf(D_800D5218_main, game->name);
+        x = strlen(D_800D5218_main);
+        x = 0x40;
+        pal = (D_80108C90_selmenu[D_8010A070_selmenu * 10 + i].unk00 == 0) ? D_80109754_selmenu[0] : D_80109754_selmenu[1];
+        if (D_8010A072_selmenu == i) {
+            func_801089C0_selmenu(x, (i + 10) * 9, D_800D5218_main, pal[1], pal[0]);
+        } else {
+            func_801089C0_selmenu(x, (i + 10) * 9, D_800D5218_main, pal[0], 0);
+        }
+    }
+    sprintf(D_800D5218_main, D_80109FEC_selmenu, D_8010A070_selmenu + 1, 10);
+    func_801089C0_selmenu(0x80, 0x40, D_800D5218_main, 0xF, 7);
+    sprintf(D_800D5218_main, D_80109FF8_selmenu, D_801097F4_selmenu[D_800A175E_main]);
+    func_801089C0_selmenu(0x80, 0x48, D_800D5218_main, 0xE, 6);
+    func_8000BBD4_main(D_8010A206_selmenu, 0x3C, (D_8010A072_selmenu + 11) * 9 - 1);
+    for (i = 0; i < 4; i++) {
+        if (CheckControllerRead(i) == 0) {
+            continue;
+        }
+        if ((D_8010A270_selmenu[i] & 0x90) && D_80108C90_selmenu[D_8010A070_selmenu * 10 + D_8010A072_selmenu].unk00 == 0) {
+            if (D_80109800_selmenu == 0) {
+                omAddObj(2, 0, 0, -1, func_80107DEC_selmenu);
+                D_80109800_selmenu = 1;
+                func_8000BB94_main(D_8010A206_selmenu);
+                obj->func = (void (*)(omObjData *))func_80107924_selmenu;
+                func_801087C8_selmenu(1);
+            }
+        } else if (D_8010A270_selmenu[i] & 1) {
+            func_80108814_selmenu(-1);
+            func_80108A40_selmenu();
+            func_801087C8_selmenu(0);
+        } else if (D_8010A270_selmenu[i] & 2) {
+            func_80108814_selmenu(1);
+            func_80108A40_selmenu();
+            func_801087C8_selmenu(0);
+        } else if (D_8010A270_selmenu[i] & 4) {
+            func_80108890_selmenu(-1);
+            func_80108A40_selmenu();
+            func_801087C8_selmenu(4);
+        } else if (D_8010A270_selmenu[i] & 8) {
+            func_80108890_selmenu(1);
+            func_80108A40_selmenu();
+            func_801087C8_selmenu(4);
+        } else if (D_8010A270_selmenu[i] & 0x40) {
+            D_8010A08C_selmenu = 0;
+            D_8010A08E_selmenu = 0;
+            D_8010A090_selmenu = 0;
+            obj->func = func_80106DEC_selmenu;
+        } else if (D_800D5558_main[i] & 0x10) {
+            if (++D_800A175E_main >= 3) {
+                D_800A175E_main = 0;
+            }
+        }
+    }
+}
 
 void func_80106DEC_selmenu(omObjData *obj) {
     SelmenuItem *item;
