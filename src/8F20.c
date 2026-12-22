@@ -57,7 +57,8 @@ typedef struct MP3DmaHeads08320 {
 extern OSIoMesg D_800ABAA0_main[];
 
 extern MP3DmaNode *D_800ABA70_main;
-extern MP3DmaHeads08320 MP3_dmaHeads08320 __asm__("D_800ABA70_main");
+/* the active/free list heads viewed as one struct; defined at the address of D_800ABA70_main in undefined_syms.txt */
+extern MP3DmaHeads08320 MP3_dmaHeads08320;
 extern MP3DmaNode *D_800ABA74_main;
 extern u32 D_800ABA78_main;
 extern u32 D_800ABA7C_main;
@@ -294,105 +295,66 @@ s32 func_8000889C_main(MP3AudioCommandEntry *entry, MP3AudioCommandEntry *prev) 
 void func_800089D8_main(MP3AudioCommandEntry *frame) {
 }
 
-u32 func_800089E0_main(u32 inputRomAddress, u32 requestSize) {
-    register MP3DmaNode *node __asm__("$17");
-    register u32 romAddress __asm__("$18") = inputRomAddress;
-    MP3DmaNode *previous = NULL;
-    MP3DmaNode *active;
-    MP3DmaNode **activeHead;
-    MP3DmaNode **freeHead;
-    OSIoMesg *message;
+s32 func_800089E0_main(s32 addr, s32 len, void *state) {
+    void *foundBuffer;
+    s32 delta, addrEnd, buffEnd;
+    MP3DmaNode *dmaPtr, *lastDmaPtr;
+    OSIoMesg *mesg;
 
-    u32 requestEnd = romAddress + requestSize;
-    register u32 ramAddress __asm__("$19");
-    u32 alignment;
-    s32 messageIndex;
+    lastDmaPtr = NULL;
+    dmaPtr = MP3_dmaHeads08320.active;
+    addrEnd = addr + len;
 
-    node = D_800ABA70_main;
-
-    if (node != NULL) {
-        u32 dmaSize = D_800ABA80_main;
-
-        while (node != NULL) {
-
-            u32 cachedStart = node->romAddress;
-            s32 segmentEnd = (s32)(cachedStart + dmaSize);
-
-            if (romAddress < cachedStart) {
-                break;
-            }
-
-            if (segmentEnd < (s32)requestEnd) {
-                previous = node;
-                node = (MP3DmaNode *)node->link.next;
-                continue;
-            }
-
-            node->lastUsedFrame = D_800ABA78_main;
-
-            {
-                register u32 address __asm__("$4") =
-                    romAddress + node->ramAddress;
-                return osVirtualToPhysical(
-                    (void *)(address - node->romAddress));
-            }
+    while (dmaPtr != NULL) {
+        buffEnd = dmaPtr->romAddress + D_800ABA80_main;
+        if (dmaPtr->romAddress > addr) {
+            break;
+        } else if (addrEnd <= buffEnd) {
+            dmaPtr->lastUsedFrame = D_800ABA78_main;
+            foundBuffer = (u8 *)dmaPtr->ramAddress + addr - dmaPtr->romAddress;
+            return osVirtualToPhysical(foundBuffer);
         }
-    }
-    freeHead = &D_800ABA74_main;
-    __asm__ volatile("" : "=r"(freeHead) : "0"(freeHead));
-    node = *freeHead;
-
-    if (node == NULL) {
-        return osVirtualToPhysical(freeHead[-1]);
+        lastDmaPtr = dmaPtr;
+        dmaPtr = (MP3DmaNode *)dmaPtr->link.next;
     }
 
-    D_800ABA74_main = (MP3DmaNode *)node->link.next;
+    dmaPtr = MP3_dmaHeads08320.free;
+    if (dmaPtr == NULL) {
+        return osVirtualToPhysical(MP3_dmaHeads08320.active);
+    }
 
-    alUnlink(&node->link);
+    MP3_dmaHeads08320.free = (MP3DmaNode *)dmaPtr->link.next;
+    alUnlink(&dmaPtr->link);
 
-    if (previous != NULL) {
-        alLink(&node->link, &previous->link);
+    if (lastDmaPtr != NULL) {
+        alLink(&dmaPtr->link, &lastDmaPtr->link);
+    } else if (MP3_dmaHeads08320.active != NULL) {
+        lastDmaPtr = MP3_dmaHeads08320.active;
+        MP3_dmaHeads08320.active = dmaPtr;
+        dmaPtr->link.next = &lastDmaPtr->link;
+        dmaPtr->link.prev = NULL;
+        lastDmaPtr->link.prev = &dmaPtr->link;
     } else {
-        activeHead = &D_800ABA70_main;
-        __asm__ volatile("" : "=r"(activeHead) : "0"(activeHead));
-        active = *activeHead;
-
-        if (active != NULL) {
-            previous = active;
-            *activeHead = node;
-            node->link.next = &previous->link;
-            node->link.prev = NULL;
-            previous->link.prev = &node->link;
-        } else {
-            D_800ABA70_main = node;
-            node->link.next = NULL;
-            node->link.prev = NULL;
-        }
+        MP3_dmaHeads08320.active = dmaPtr;
+        dmaPtr->link.next = NULL;
+        dmaPtr->link.prev = NULL;
     }
 
-    ramAddress = node->ramAddress;
+    foundBuffer = (void *)dmaPtr->ramAddress;
+    delta = addr & 1;
+    addr -= delta;
+    dmaPtr->romAddress = addr;
+    dmaPtr->lastUsedFrame = D_800ABA78_main;
 
-    alignment = romAddress & 1;
-    romAddress -= alignment;
+    mesg = &D_800ABAA0_main[D_800ABA7C_main++];
+    mesg->hdr.pri = OS_MESG_PRI_NORMAL;
+    mesg->hdr.retQueue = &D_800ABDA0_main;
+    mesg->dramAddr = foundBuffer;
+    mesg->devAddr = addr;
+    mesg->size = D_800ABA80_main;
+    osEPiStartDma((OSPiHandle *)D_800ABE38_main, mesg, OS_READ);
 
-    node->romAddress = romAddress;
-    node->lastUsedFrame = D_800ABA78_main;
-
-    messageIndex = D_800ABA7C_main++;
-    message = &D_800ABAA0_main[messageIndex];
-
-    message->hdr.pri = OS_MESG_PRI_NORMAL;
-    message->hdr.retQueue = &D_800ABDA0_main;
-    message->dramAddr = (void *)ramAddress;
-    message->devAddr = romAddress;
-    message->size = D_800ABA80_main;
-
-    osEPiStartDma(
-        (OSPiHandle *)D_800ABE38_main,
-        message,
-        OS_READ);
-
-    return osVirtualToPhysical((void *)ramAddress) + alignment;
+    return osVirtualToPhysical(foundBuffer) + delta;
 }
 
 /* MP3_8B94_TARGET_TEST: candidate based on six original MIPS instructions */

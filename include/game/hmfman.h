@@ -220,9 +220,10 @@ typedef struct {
     /* 0x04 */ u16 unk04;
     /* 0x08 */ f32 unk08;
     /* 0x0C */ f32 unk0C;
-    /* 0x10 */ char unk10[8];
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
     /* 0x18 */ void (*unk18)(s16);
-    /* 0x1C */ char unk1C[0xC];
+    /* 0x1C */ Vec unk1C;
     /* 0x28 */ Vec unk28[4];
     /* 0x58 */ HmfModelData_UnkBC_Unk58_Struct *unk58;
 } HmfModelData_UnkBC_Struct; // size: 0x5C

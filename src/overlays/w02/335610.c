@@ -7396,9 +7396,9 @@ void func_80119680_w02(s16 modelId) {
                 particle->unk0C += particle->unk18;
                 particle->unk10 += particle->unk1C;
                 particle->unk14 += particle->unk20;
-                dx = ((Vec *)effect->unk1C)->x - particle->unk0C;
-                dy = ((Vec *)effect->unk1C)->y - particle->unk10;
-                dz = ((Vec *)effect->unk1C)->z - particle->unk14;
+                dx = effect->unk1C.x - particle->unk0C;
+                dy = effect->unk1C.y - particle->unk10;
+                dz = effect->unk1C.z - particle->unk14;
                 speed = HuSqrtf(dx * dx + dy * dy + dz * dz);
                 dist = speed;
                 size = speed / 1000.0f * 3.0f;
