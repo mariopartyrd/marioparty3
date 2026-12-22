@@ -1509,7 +1509,97 @@ s32 func_8010951C_aces_high(omObjData *obj, Vec *target, f32 yawLimit, f32 pitch
     return buttons;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80109928_aces_high);
+void func_80109928_aces_high(omObjData *obj) {
+    u16 choices[4][8] = {
+        { 4, 1, 4, 1, 1, 4, 1, 1 },
+        { 4, 1, 1, 1, 1, 4, 1, 1 },
+        { 4, 1, 1, 1, 1, 1, 1, 1 },
+        { 4, 1, 1, 1, 1, 1, 1, 1 }
+    };
+    AcesHighAIWork *work = obj->data;
+    AcesHighAIWork *otherWork;
+    omObjData *other;
+    f32 angle;
+    f32 dist;
+    s16 chance;
+    u16 choice;
+    u16 done;
+    s32 i;
+
+    switch (GwPlayer[work->player].cpu_difficulty) {
+        case 0:
+            chance = 2;
+            break;
+        case 1:
+            chance = 3;
+            break;
+        case 2:
+            chance = 4;
+            break;
+        case 3:
+            chance = 4;
+            break;
+    }
+    if (D_8010DE8C_aces_high == 2) {
+        chance *= 2;
+    }
+    done = 0;
+    choice = choices[GwPlayer[work->player].cpu_difficulty][rand8() & 7];
+    while (done == 0) {
+        switch (choice) {
+            case 1:
+                for (i = 0; i < 4; i++) {
+                    if (i != work->player) {
+                        other = D_8010DE68_aces_high[i];
+                        otherWork = other->data;
+                        if ((otherWork->unk00 == 6) | (otherWork->unk00 == 4)) {
+                            continue;
+                        }
+                        if ((otherWork->unk00 == 5) | (otherWork->unk00 == 1)) {
+                            continue;
+                        }
+                        break;
+                    }
+                }
+                if (i == 4) {
+                    choice = 4;
+                } else {
+                    work->target = other;
+                    if (work->unk54 == 1 && (u8)(rand8() % 10) < chance) {
+                        work->unkAC = (u8)(rand8() & 0xF) + 30;
+                        work->unkAE = 1;
+                        work->state = 3;
+                        done = 1;
+                    } else {
+                        work->unkB0 = (u8)(rand8() % 181) + 60;
+                        work->state = 1;
+                        done = 1;
+                    }
+                }
+                break;
+            case 4:
+                if (D_8010DE8C_aces_high == 2 && (u8)(rand8() % 10) < 2) {
+                    choice = 1;
+                } else {
+                    angle = atan2df(obj->trans.x, obj->trans.z) - 180.0f;
+                    if (angle < 0.0f) {
+                        angle += 360.0f;
+                    }
+                    angle *= 10.0f;
+                    angle += rand8() * rand8() % 900 - 450.0f;
+                    angle /= 10.0f;
+                    dist = rand8() * rand8() % 2750 + 200.0f;
+                    work->unk9C.x = sindf(angle) * dist;
+                    work->unk9C.z = cosdf(angle) * dist;
+                    work->unk9C.y = rand8() * rand8() % 1000 + -500.0f;
+                    work->state = 4;
+                    work->unkB0 = (u8)(rand8() % 121) + 60;
+                    done = 1;
+                }
+                break;
+        }
+    }
+}
 
 s16 func_80109EEC_aces_high(omObjData *obj, f32 fov, omObjData **list, omObjData **nearest, f32 *nearestDist) {
     s16 count = 0;
@@ -1677,8 +1767,6 @@ void func_8010A9D4_aces_high(omObjData *obj) {
     CenterM[work->cam].z = plane->trans.z;
     CZoomM[work->cam] = 650.0f;
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", D_8010DDA8_aces_high);
 
 void func_8010AADC_aces_high(omObjData *obj) {
     omObjData *plane = (omObjData *)obj->work[1];
