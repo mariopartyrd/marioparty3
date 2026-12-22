@@ -907,7 +907,62 @@ void func_80109604_merry_go_chomp(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80109670_merry_go_chomp);
+typedef struct MerryGoChompPos {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 z;
+} MerryGoChompPos;
+extern MerryGoChompPos D_8010C214_merry_go_chomp;
+extern MerryGoChompPos D_8010C4D0_merry_go_chomp[];
+
+void func_80109670_merry_go_chomp(omObjData *obj) {
+    MerryGoChompWork *work = (MerryGoChompWork *)&D_8010C500_merry_go_chomp[10];
+    MerryGoChompPos *pos;
+    f32 angle;
+    f32 speed;
+    f32 dx;
+    f32 dz = 0.0f;
+    f32 dist;
+    s8 i;
+
+    if (work->unk18 != dz || work->unk1C != dz || work->unk30 != obj->rot.y) {
+        obj->trans.x += work->unk18;
+        obj->trans.z += work->unk1C;
+        angle = func_801059BC_merry_go_chomp(obj->rot.y, 180.0f);
+        D_8010C4D0_merry_go_chomp->x = sindf(angle) * 70.0f + obj->trans.x;
+        D_8010C4D0_merry_go_chomp->z = cosdf(angle) * 70.0f + obj->trans.z;
+        speed = work->unk2C > 15.0f ? 2.0f : 5.0f;
+        for (i = 1; i < 6; i++) {
+            pos = &D_8010C4D0_merry_go_chomp[i];
+            dx = D_8010C4D0_merry_go_chomp[i - 1].x - pos->x;
+            dz = D_8010C4D0_merry_go_chomp[i - 1].z - pos->z;
+            dist = dx * dx + dz * dz;
+            if (dist > 5625.0f) {
+                pos->x = dx / speed + pos->x;
+                pos->z = dz / speed + pos->z;
+            }
+            Hu3DModelPosSet(obj->model[i], pos->x, 30.0f, pos->z);
+            Hu3DModelPosSet(obj->model[i + 6], pos->x, 5.0f, pos->z);
+        }
+        pos = &D_8010C4D0_merry_go_chomp[5];
+        if (pos->x != D_8010C214_merry_go_chomp.x || pos->z != D_8010C214_merry_go_chomp.z) {
+            pos->x = D_8010C214_merry_go_chomp.x;
+            pos->z = D_8010C214_merry_go_chomp.z;
+            for (i = 4; i >= 0; i--) {
+                pos = &D_8010C4D0_merry_go_chomp[i];
+                dx = D_8010C4D0_merry_go_chomp[i + 1].x - pos->x;
+                dz = D_8010C4D0_merry_go_chomp[i + 1].z - pos->z;
+                dist = dx * dx + dz * dz;
+                if (dist > 5625.0f) {
+                    pos->x = dx / speed + pos->x;
+                    pos->z = dz / speed + pos->z;
+                }
+                Hu3DModelPosSet(obj->model[i], pos->x, 30.0f, pos->z);
+                Hu3DModelPosSet(obj->model[i + 6], pos->x, 5.0f, pos->z);
+            }
+        }
+    }
+    work->unk30 = obj->rot.y;
+}
 
 void func_80109A04_merry_go_chomp(omObjData *obj) {
     f32 dummy = 0.0f;
@@ -1244,10 +1299,6 @@ void func_80109A04_merry_go_chomp(omObjData *obj) {
     }
 }
 
-typedef struct MerryGoChompPos {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 z;
-} MerryGoChompPos;
 void func_80088800_main(f32 (*)[4], f32, f32, f32);
 extern MerryGoChompPos D_8010C214_merry_go_chomp;
 extern MerryGoChompPos D_8010C4D0_merry_go_chomp[];
