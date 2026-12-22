@@ -324,9 +324,12 @@ void func_801086EC_mstory4(void);
 void func_80108288_mstory4(void);
 void func_801086EC_mstory4(void);
 typedef struct MStory4Motion {
-    /* 0x00 */ char unk00[0x1C];
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ f32 ofs;
+    /* 0x18 */ char unk18[4];
     /* 0x1C */ Vec scale;
-    /* 0x28 */ char unk28[0x18];
+    /* 0x28 */ char unk28[0x14];
+    /* 0x3C */ f32 ofs2;
     /* 0x40 */ Vec scale2;
 } MStory4Motion;
 MStory4Motion *func_8001D33C_main(s16, char *);
@@ -1485,7 +1488,7 @@ void func_8010E7C0_mstory4(void *arg0, f32 x, f32 y, f32 z, s32 frames, s32 turn
     HuPrcVSleep();
 }
 
-extern s32 D_80111B90_mstory4;
+extern f32 D_80111B90_mstory4;
 
 f32 func_8010EA34_mstory4(void *arg0, f32 x, f32 y, f32 z, s32 frames, s32 turn) {
     Vec start;
@@ -1509,7 +1512,7 @@ f32 func_8010EA34_mstory4(void *arg0, f32 x, f32 y, f32 z, s32 frames, s32 turn)
     step.x = diff.x / t;
     step.y = diff.y / t;
     step.z = diff.z / t;
-    D_80111B90_mstory4 = 0;
+    D_80111B90_mstory4 = 0.0f;
     for (t = 0.0f; t < frames; t += 1.0f) {
         cur.x = t * step.x + start.x;
         cur.y = t * step.y + start.y;
