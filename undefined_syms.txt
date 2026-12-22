@@ -73,3 +73,6 @@ D_8010D1D2_game_guys_lucky_7 = 0x8010D1D2;
 D_8010D1C6_game_guys_lucky_7 = 0x8010D1C6;
 D_8010B42A_swinging_with_sharks = 0x8010B42A;
 D_8010D1CE_game_guys_lucky_7 = 0x8010D1CE;
+D_8010CB9E_game_guys_sweet_surprise = 0x8010CB9E;
+D_8010CBA2_game_guys_sweet_surprise = 0x8010CBA2;
+D_8010CBAE_game_guys_sweet_surprise = 0x8010CBAE;
