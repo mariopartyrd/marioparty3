@@ -41,7 +41,18 @@ void func_800146DC_main(s16, s32, s32);
 typedef struct PipeCleanersActor {
     /* 0x00 */ s32 state;
     /* 0x04 */ omObjData *obj;
-} PipeCleanersActor;
+    /* 0x08 */ s32 score;
+    /* 0x0C */ s32 rank;
+    /* 0x10 */ s32 bucketState;
+    /* 0x14 */ f32 bucketRot;
+    /* 0x18 */ s32 unk18;
+    /* 0x1C */ Vec bucketPos;
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ s32 unk30;
+    /* 0x34 */ s32 unk34;
+} PipeCleanersActor; // sizeof 0x38
+extern PipeCleanersActor D_8010AB30_pipe_cleaners[];
 void func_80106A70_pipe_cleaners(omObjData *, s32);
 void func_8010698C_pipe_cleaners(omObjData *, s32);
 
@@ -50,12 +61,6 @@ void func_80107A48_pipe_cleaners(void);
 void func_80108484_pipe_cleaners(void);
 void func_801098DC_pipe_cleaners(omObjData *);
 
-typedef struct PipeCleanersActor14 {
-    /* 0x00 */ s32 state;
-    /* 0x04 */ omObjData *obj;
-    /* 0x08 */ char unk08[8];
-    /* 0x10 */ s32 unk10;
-} PipeCleanersActor14;
 void func_8001C258_main(s16, s32, s32);
 
 typedef struct MgPoolWork {
@@ -108,22 +113,20 @@ typedef struct PipeCleanersSlot1C {
 extern PipeCleanersSlot1C D_8010A968_pipe_cleaners[];
 
 typedef struct PipeCleanersFade {
-    s16 unk0;
-    s16 unk2;
-    s32 unk4;
-    f32 unk8;
-} PipeCleanersFade;
+    /* 0x00 */ union {
+        s32 word;
+        struct {
+            s16 pad;
+            u16 id;
+        } half;
+    } sprite;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ char unk0C[8];
+} PipeCleanersFade; // sizeof 0x14
+extern PipeCleanersFade D_8010AC18_pipe_cleaners[][4];
+extern s32 D_8010A010_pipe_cleaners[][2];
 void func_8000BE5C_main(u16, f32, f32);
-
-typedef struct PipeCleanersPipe {
-    char pad[0x10];
-    s32 state;
-    f32 rot;
-    char pad18[4];
-    f32 x;
-    f32 y;
-    f32 z;
-} PipeCleanersPipe;
 
 extern s32 D_8010A034_pipe_cleaners;
 
@@ -136,17 +139,14 @@ extern s16 D_800EC280_minigame;
 extern s16 D_800EBE28_minigame;
 extern const s16 D_8010A2A8_pipe_cleaners[];
 
-typedef struct PipeSlot1C {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-} PipeSlot1C;
-
-extern f32 D_80109F80_pipe_cleaners[][5];
+typedef struct PipeCleanersPipePos {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ f32 rot;
+    /* 0x10 */ s32 dir;
+} PipeCleanersPipePos; // sizeof 0x14
+extern PipeCleanersPipePos D_80109F80_pipe_cleaners[];
 
 void func_80107598_pipe_cleaners(omObjData *);
 
@@ -159,6 +159,25 @@ typedef struct MgCamDef {
     /* 0x28 */ f32 fov;
 } MgCamDef; // sizeof 0x2C
 extern MgCamDef D_8010A040_pipe_cleaners[];
+
+extern s32 D_8010A038_pipe_cleaners;
+extern s32 D_8010A03C_pipe_cleaners;
+extern s32 D_8010AC10_pipe_cleaners;
+void func_80108708_pipe_cleaners(void);
+void func_80109218_pipe_cleaners(void);
+void func_801093A4_pipe_cleaners(void);
+void func_801096C0_pipe_cleaners(void);
+
+extern f32 D_80109FD0_pipe_cleaners[];
+
+extern s8 D_8010A838_pipe_cleaners[][60];
+
+extern s32 D_8010A828_pipe_cleaners;
+void func_801080F4_pipe_cleaners(omObjData *obj);
+
+s32 func_80106540_pipe_cleaners(omObjData *obj, u32 mode);
+
+void func_80108A4C_pipe_cleaners(omObjData *obj);
 
 void func_801059A0_pipe_cleaners(void) {
     func_80109D70_pipe_cleaners();
@@ -323,9 +342,107 @@ void func_801063E8_pipe_cleaners(omObjData *obj, s32 dir) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106540_pipe_cleaners);
+s32 func_80106540_pipe_cleaners(omObjData *obj, u32 mode) {
+    s32 times[4];
+    PipeCleanersSlot1C *slot;
+    s32 index;
+    u32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801066E4_pipe_cleaners);
+    for (i = 0; i < 4; i++) {
+        times[i] = -2;
+    }
+    for (i = 0; i < 4; i++) {
+        index = obj->work[0] * 4 + i;
+        slot = &D_8010A968_pipe_cleaners[index];
+        switch (mode) {
+            case 0:
+                switch (slot->unk00) {
+                    case 2:
+                        return index;
+                    case 0:
+                    case 1:
+                    case 3:
+                    case 4:
+                        break;
+                }
+                break;
+            case 1:
+                switch (slot->unk00) {
+                    case 1:
+                    case 2:
+                        return index;
+                    case 0:
+                    case 3:
+                    case 4:
+                        break;
+                }
+                break;
+            case 2:
+                switch (slot->unk00) {
+                    case 1:
+                        times[i] = -1;
+                        break;
+                    case 2:
+                        times[i] = -1;
+                        break;
+                    case 3:
+                        times[i] = slot->unk14;
+                        break;
+                    case 0:
+                    case 4:
+                        break;
+                }
+                break;
+        }
+    }
+    if (mode == 2) {
+        for (i = 0; i < 4; i++) {
+            if ((u32)times[i] < 4) {
+                return obj->work[0] * 4 + i;
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            if (times[i] == -1) {
+                return obj->work[0] * 4 + i;
+            }
+        }
+    }
+    return -1;
+}
+
+void func_801066E4_pipe_cleaners(omObjData *obj) {
+    PipeCleanersActor *actor;
+    s32 pipe;
+
+    func_80105B3C_pipe_cleaners(obj->work[0]);
+    actor = &D_8010AB30_pipe_cleaners[obj->work[0]];
+    if (actor->state == 0) {
+        if (actor->unk34 == 0) {
+            if ((rand8() & 0xFF) % actor->unk28 == 0) {
+                pipe = func_80106540_pipe_cleaners(obj, (u8)((rand8() & 0xFF) % 3));
+                if (pipe != -1) {
+                    if ((rand8() & 0xFF) % actor->unk2C == 0) {
+                        func_801063E8_pipe_cleaners(obj, pipe);
+                    } else {
+                        pipe = (rand8() & 3) + obj->work[0] * 4;
+                        if ((rand8() & 0xFF) % actor->unk2C != 0) {
+                            func_801063E8_pipe_cleaners(obj, pipe);
+                        }
+                    }
+                    actor->unk34 = (rand8() & 0xFF) % actor->unk30 * 5;
+                }
+            } else {
+                pipe = (rand8() & 3) + obj->work[0] * 4;
+                if ((rand8() & 0xFF) % actor->unk2C != 0) {
+                    func_801063E8_pipe_cleaners(obj, pipe);
+                }
+                actor->unk34 = (rand8() & 0xFF) % actor->unk30 * 5;
+            }
+        } else {
+            actor->unk34--;
+        }
+    }
+}
 
 extern s32 D_80109F60_pipe_cleaners[];
 
@@ -338,19 +455,19 @@ void func_8010698C_pipe_cleaners(omObjData *obj, s32 anim) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106A70_pipe_cleaners);
 
-void func_80106B18_pipe_cleaners(omObjData *obj, PipeCleanersPipe *p) {
-    p->x = -60.0f;
-    p->y = 150.0f;
-    p->z = 0.0f;
-    p->rot = 0.0f;
-    func_8001C258_main(((PipeCleanersActor *)p)->obj->model[2], 0x4000, 0);
-    Hu3DModelPosSet(obj->model[2], p->x, p->y, p->z);
-    Hu3DModelRotSet(obj->model[2], p->rot, 0.0f, 0.0f);
-    func_80106A70_pipe_cleaners(((PipeCleanersActor *)p)->obj, 7);
-    func_8001C814_main(((PipeCleanersActor *)p)->obj->model[0], 2, 2);
+void func_80106B18_pipe_cleaners(omObjData *obj, PipeCleanersActor *p) {
+    p->bucketPos.x = -60.0f;
+    p->bucketPos.y = 150.0f;
+    p->bucketPos.z = 0.0f;
+    p->bucketRot = 0.0f;
+    func_8001C258_main(p->obj->model[2], 0x4000, 0);
+    Hu3DModelPosSet(obj->model[2], p->bucketPos.x, p->bucketPos.y, p->bucketPos.z);
+    Hu3DModelRotSet(obj->model[2], p->bucketRot, 0.0f, 0.0f);
+    func_80106A70_pipe_cleaners(p->obj, 7);
+    func_8001C814_main(p->obj->model[0], 2, 2);
     func_8001C6A8_main(obj->model[0], 0.0f);
-    ((PipeCleanersActor *)p)->state = 7;
-    p->state = 1;
+    p->state = 7;
+    p->bucketState = 1;
 }
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", D_8010A134_pipe_cleaners);
@@ -369,19 +486,19 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", D_8010A1
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", D_8010A188_pipe_cleaners);
 
-void func_80106BF8_pipe_cleaners(omObjData *obj, PipeCleanersPipe *p) {
-    p->y += 10.0;
-    p->rot += 46.0;
-    Hu3DModelPosSet(obj->model[2], p->x, p->y, p->z);
-    Hu3DModelRotSet(obj->model[2], p->rot, 0.0f, 0.0f);
-    if (p->y >= 240.0) {
-        p->state = 2;
+void func_80106BF8_pipe_cleaners(omObjData *obj, PipeCleanersActor *p) {
+    p->bucketPos.y += 10.0;
+    p->bucketRot += 46.0;
+    Hu3DModelPosSet(obj->model[2], p->bucketPos.x, p->bucketPos.y, p->bucketPos.z);
+    Hu3DModelRotSet(obj->model[2], p->bucketRot, 0.0f, 0.0f);
+    if (p->bucketPos.y >= 240.0) {
+        p->bucketState = 2;
     }
 }
 
-void func_80106CB4_pipe_cleaners(s32 arg0, PipeCleanersActor14 *actor) {
+void func_80106CB4_pipe_cleaners(s32 arg0, PipeCleanersActor *actor) {
     func_8001C258_main(actor->obj->model[2], 4, 4);
-    actor->unk10 = 3;
+    actor->bucketState = 3;
 }
 
 void func_80106CF4_pipe_cleaners(PipeCleanersActor *actor) {
@@ -403,7 +520,25 @@ void func_80106DA4_pipe_cleaners(PipeCleanersActor *actor) {
     func_8010698C_pipe_cleaners(actor->obj, 2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106E10_pipe_cleaners);
+void func_80106E10_pipe_cleaners(omObjData *obj) {
+    PipeCleanersActor *actor = &D_8010AB30_pipe_cleaners[obj->work[0]];
+
+    if (D_800D20A1_main[GwPlayer[obj->work[0]].pad] > 50 && (D_800D5558_main[GwPlayer[obj->work[0]].pad] & 0x8000)) {
+        func_80106A70_pipe_cleaners(obj, 1);
+        actor->state = 2;
+    } else if (D_800D20A1_main[GwPlayer[obj->work[0]].pad] < -50 && (D_800D5558_main[GwPlayer[obj->work[0]].pad] & 0x8000)) {
+        func_80106A70_pipe_cleaners(obj, 3);
+        actor->state = 4;
+    } else if (D_800D20A1_main[GwPlayer[obj->work[0]].pad] > 50 && (D_800D5558_main[GwPlayer[obj->work[0]].pad] & 0x4000)) {
+        func_80106A70_pipe_cleaners(obj, 2);
+        actor->state = 1;
+    } else if (D_800D20A1_main[GwPlayer[obj->work[0]].pad] < -50 && (D_800D5558_main[GwPlayer[obj->work[0]].pad] & 0x4000)) {
+        func_80106A70_pipe_cleaners(obj, 4);
+        actor->state = 3;
+    }
+    func_8001C814_main(obj->model[0], 2, 2);
+    func_8001C6A8_main(obj->model[0], 0.0f);
+}
 
 void func_80106FD8_pipe_cleaners(omObjData *obj, u16 kind, f32 dist, s32 level) {
     f32 base = 1.0f;
@@ -491,14 +626,14 @@ void func_80107A48_pipe_cleaners(void) {
 
 void func_80107B28_pipe_cleaners(omObjData *obj) {
     s32 index = obj->work[0];
-    f32 *pos = D_80109F80_pipe_cleaners[index & 3];
-    PipeSlot1C *slot = &D_8010A968_pipe_cleaners[index];
+    PipeCleanersPipePos *pos = &D_80109F80_pipe_cleaners[index & 3];
+    PipeCleanersSlot1C *slot = &D_8010A968_pipe_cleaners[index];
 
     if (slot->unk10 == 0) {
         slot->unk10 = 1;
-        obj->trans.x = pos[0];
-        obj->trans.y = pos[1];
-        obj->trans.z = pos[2];
+        obj->trans.x = pos->x;
+        obj->trans.y = pos->y;
+        obj->trans.z = pos->z;
         func_8001C5B4_main(obj->model[0], obj->motion[0]);
         func_8001C6A8_main(obj->model[0], 0.0f);
         func_8001C814_main(obj->model[0], 1, 1);
@@ -530,10 +665,44 @@ void func_80107D84_pipe_cleaners(omObjData *obj) {
     slot->unk14++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80107E3C_pipe_cleaners);
+void func_80107E3C_pipe_cleaners(omObjData *obj) {
+    PipeCleanersSlot1C *slot = &D_8010A968_pipe_cleaners[obj->work[0]];
+    s32 done;
+
+    if (slot->unk10 == 0) {
+        slot->unk10 = 1;
+        slot->unk14 = 0;
+        if (slot->unk18 == 0) {
+            func_8001C5B4_main(obj->model[0], obj->motion[0]);
+            func_8001C814_main(obj->model[0], 4, 4);
+            func_8001C6A8_main(obj->model[0], 30.0f);
+            Hu3DModelScaleSet(obj->model[0], 1.0f, 1.0f, 1.0f);
+            func_80032FF8_main(((s16 *)obj->work)[3], 1);
+        }
+    }
+    obj->trans.y -= D_80109FD0_pipe_cleaners[slot->unk14] * D_80109F80_pipe_cleaners[obj->work[0] & 3].dir;
+    done = 0;
+    if (D_80109F80_pipe_cleaners[obj->work[0] & 3].dir == -1) {
+        if (obj->trans.y >= D_80109F80_pipe_cleaners[obj->work[0] & 3].y) {
+            done = 1;
+        }
+    } else {
+        if (obj->trans.y <= D_80109F80_pipe_cleaners[obj->work[0] & 3].y) {
+            done = 1;
+        }
+    }
+    if (slot->unk14 >= 14 || done) {
+        func_8001C814_main(obj->model[0], 1, 1);
+        Hu3DModelScaleSet(obj->model[0], 0.1f, 0.1f, 0.1f);
+        slot->unk04 = 0;
+        slot->unk10 = 0;
+        slot->unk18 = 0;
+    }
+    slot->unk14++;
+}
 
 void func_8010801C_pipe_cleaners(omObjData *obj) {
-    PipeSlot1C *slot = &D_8010A968_pipe_cleaners[obj->work[0]];
+    PipeCleanersSlot1C *slot = &D_8010A968_pipe_cleaners[obj->work[0]];
 
     if (slot->unk10 == 0) {
         slot->unk10 = 1;
@@ -543,7 +712,7 @@ void func_8010801C_pipe_cleaners(omObjData *obj) {
         func_8001C6A8_main(obj->model[0], 0.0f);
         Hu3DModelScaleSet(obj->model[0], 1.0f, 1.0f, 1.0f);
         func_80032FF8_main(((s16 *)obj->work)[3], 2);
-        slot->unk4 = 3;
+        slot->unk04 = 3;
         slot->unk10 = 0;
         slot->unk18 = 1;
     }
@@ -552,7 +721,44 @@ void func_8010801C_pipe_cleaners(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801080F4_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108194_pipe_cleaners);
+void func_80108194_pipe_cleaners(omObjData *obj) {
+    PipeCleanersSlot1C *slot = &D_8010A968_pipe_cleaners[obj->work[0]];
+    void *data;
+    s16 anim;
+
+    obj->model[0] = func_8000B108_main(0x480006, 0x289);
+    func_8000B460_main(obj, 0, 0x480007);
+    func_8000B460_main(obj, 1, 0x480008);
+    if (obj->work[0] == 0) {
+        data = DataRead(0x480009);
+        anim = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, data, 0, "s239_001_DEF");
+        D_8010A828_pipe_cleaners = anim;
+        obj->work[1] = anim;
+        HuMemMemoryFreePerm(data);
+    } else {
+        obj->work[1] = func_80032694_main(HmfModelData[obj->model[0]].hmf, D_8010A828_pipe_cleaners, 0, "s239_001_DEF");
+    }
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    func_80034048_main(((s16 *)obj->work)[3], 0);
+    func_80032FC0_main(((s16 *)obj->work)[3], 1, 1);
+    func_8001C5B4_main(obj->model[0], obj->motion[0]);
+    func_8001C814_main(obj->model[0], 1, 1);
+    slot->unk08 = (s32)obj;
+    slot->unk00 = 0;
+    slot->unk04 = 0;
+    slot->unk14 = 0;
+    slot->unk10 = 0;
+    slot->unk0C = 0;
+    slot->unk18 = 0;
+    obj->trans.x = D_80109F80_pipe_cleaners[obj->work[0] & 3].x;
+    obj->trans.y = D_80109F80_pipe_cleaners[obj->work[0] & 3].y;
+    obj->trans.z = D_80109F80_pipe_cleaners[obj->work[0] & 3].z;
+    obj->rot.z = D_80109F80_pipe_cleaners[obj->work[0] & 3].rot;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C8A8_main(obj->model[0], 1 << (obj->work[0] >> 2));
+    obj->func = func_801080F4_pipe_cleaners;
+}
 
 void func_80108428_pipe_cleaners(void) {
     s32 i;
@@ -562,7 +768,55 @@ void func_80108428_pipe_cleaners(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108484_pipe_cleaners);
+void func_80108484_pipe_cleaners(void) {
+    s32 pattern[26];
+    s32 last;
+    s32 bonus;
+    s32 pos;
+    s32 dir;
+    s32 step;
+    u32 i;
+    u32 j;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 60; j++) {
+            D_8010A838_pipe_cleaners[i][j] = -1;
+        }
+    }
+    bonus = 0;
+    for (j = 0; j < 26; j++) {
+        pattern[j] = -1;
+    }
+    for (i = 0; i < 4; i++) {
+        last = (u8)((rand8() & 0xFF) % 22) + 3;
+        for (j = 0; j < 25; j++) {
+            pattern[j] = rand8() & 3;
+            if ((j & 1) && pattern[j] == pattern[j - 1]) {
+                j--;
+            } else {
+                if ((j & 3) == 0) {
+                    step = (u8)((rand8() & 0xFF) % 3) + 1;
+                    bonus = j + step;
+                }
+                if (j == bonus) {
+                    pattern[j] += 4;
+                }
+                pos = j * 2 + (rand8() & 1);
+                D_8010A838_pipe_cleaners[i][pos] = pattern[j];
+                if (j == last) {
+                    do {
+                        dir = rand8() & 3;
+                    } while (dir == D_8010A838_pipe_cleaners[i][pos - 1] || dir == D_8010A838_pipe_cleaners[i][pos - 2] || dir == D_8010A838_pipe_cleaners[i][pos - 3]);
+                    if (pos & 1) {
+                        D_8010A838_pipe_cleaners[i][pos - 1] = dir;
+                    } else {
+                        D_8010A838_pipe_cleaners[i][pos + 1] = dir;
+                    }
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108708_pipe_cleaners);
 
@@ -584,14 +838,51 @@ void func_801088AC_pipe_cleaners(PipeCleanersFade *p, s32 grow) {
     } else {
         p->unk8 = 1.0f;
     }
-    func_8000BE5C_main(p->unk2, p->unk8, p->unk8);
+    func_8000BE5C_main(p->sprite.half.id, p->unk8, p->unk8);
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108964_pipe_cleaners);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108A4C_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80108F18_pipe_cleaners);
+void func_80108F18_pipe_cleaners(omObjData *obj) {
+    PipeCleanersFade *fade;
+    s32 icon;
+    s32 cross;
+    s32 digit;
+    s32 i;
+
+    icon = func_8000B838_main(0x48000B);
+    cross = func_8000B838_main(0x21001B);
+    digit = func_8000B838_main(0x2E);
+    for (i = 0; i < 4; i++) {
+        fade = &D_8010AC18_pipe_cleaners[i][0];
+        fade->sprite.word = InitEspriteSlot(icon, 0, 0);
+        func_8000BC48_main(fade->sprite.half.id, 0x1000);
+        func_8000BE5C_main(fade->sprite.half.id, 1.0f, 1.0f);
+        func_8000BBD4_main(fade->sprite.half.id, D_8010A010_pipe_cleaners[i][0] - 30, D_8010A010_pipe_cleaners[i][1]);
+        func_8000BB94_main(fade->sprite.half.id);
+        fade = &D_8010AC18_pipe_cleaners[i][1];
+        fade->sprite.word = InitEspriteSlot(cross, 0, 0);
+        func_8000BC48_main(fade->sprite.half.id, 0x1000);
+        func_8000BE5C_main(fade->sprite.half.id, 2.0f, 2.0f);
+        func_8000BBD4_main(fade->sprite.half.id, D_8010A010_pipe_cleaners[i][0], D_8010A010_pipe_cleaners[i][1]);
+        func_8000BB94_main(fade->sprite.half.id);
+        fade = &D_8010AC18_pipe_cleaners[i][2];
+        fade->sprite.word = InitEspriteSlot(digit, 0, 0);
+        func_8000BC48_main(fade->sprite.half.id, 0x1000);
+        func_8000BE5C_main(fade->sprite.half.id, 1.0f, 1.0f);
+        func_8000BBD4_main(fade->sprite.half.id, D_8010A010_pipe_cleaners[i][0] + 20, D_8010A010_pipe_cleaners[i][1]);
+        func_8000BB94_main(fade->sprite.half.id);
+        fade = &D_8010AC18_pipe_cleaners[i][3];
+        fade->sprite.word = InitEspriteSlot(digit, 0, 0);
+        func_8000BC48_main(fade->sprite.half.id, 0x1000);
+        func_8000BE5C_main(fade->sprite.half.id, 1.0f, 1.0f);
+        func_8000BBD4_main(fade->sprite.half.id, D_8010A010_pipe_cleaners[i][0] + 40, D_8010A010_pipe_cleaners[i][1]);
+        func_8000BB94_main(fade->sprite.half.id);
+    }
+    obj->func = func_80108A4C_pipe_cleaners;
+}
 
 void func_801091E4_pipe_cleaners(void) {
     omAddObj(600, 1, 0, -1, func_80108F18_pipe_cleaners);
@@ -599,7 +890,74 @@ void func_801091E4_pipe_cleaners(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80109218_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801093A4_pipe_cleaners);
+void func_801093A4_pipe_cleaners(void) {
+    s32 winners[4];
+    PipeCleanersActor *actor;
+    s32 i;
+    u32 count;
+
+    for (i = 0; i < 4; i++) {
+        winners[i] = 0;
+    }
+    for (i = 1; i < 4; i++) {
+        if (D_8010AB30_pipe_cleaners[i].score != D_8010AB30_pipe_cleaners[0].score) {
+            break;
+        }
+    }
+    count = 0;
+    if (i == 4) {
+        count = 4;
+        if (D_8010AB30_pipe_cleaners[0].score == 0) {
+            count = 0;
+            for (i = 0; i < 4; i++) {
+                actor = &D_8010AB30_pipe_cleaners[i];
+                func_80106DA4_pipe_cleaners(actor);
+                GwPlayer[actor->obj->work[0]].bonusCoin = 0;
+            }
+        } else {
+            for (i = 0; i < 4; i++) {
+                actor = &D_8010AB30_pipe_cleaners[i];
+                winners[i] = GwPlayer[actor->obj->work[0]].chr;
+                func_80106CF4_pipe_cleaners(actor);
+                GwPlayer[actor->obj->work[0]].bonusCoin = 10;
+            }
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            actor = &D_8010AB30_pipe_cleaners[i];
+            if (D_8010AB30_pipe_cleaners[i].rank == 0) {
+                winners[count++] = GwPlayer[actor->obj->work[0]].chr;
+                func_80106CF4_pipe_cleaners(actor);
+                GwPlayer[actor->obj->work[0]].bonusCoin = 10;
+            } else {
+                func_80106DA4_pipe_cleaners(actor);
+                GwPlayer[actor->obj->work[0]].bonusCoin = 0;
+            }
+        }
+    }
+    switch (count) {
+        case 0:
+            GMesCreate(0x20);
+            HuAudSeqPlay(0x6C);
+            break;
+        case 1:
+            GMesCreate(0x16, winners[0]);
+            HuAudSeqPlay(0x65);
+            break;
+        case 2:
+            GMesCreate(0x1E, winners[0], winners[1]);
+            HuAudSeqPlay(0x66);
+            break;
+        case 3:
+            GMesCreate(0x22, winners[0], winners[1], winners[2]);
+            HuAudSeqPlay(0x66);
+            break;
+        case 4:
+            GMesCreate(0x23, winners[0], winners[1], winners[2], winners[3]);
+            HuAudSeqPlay(0x66);
+            break;
+    }
+}
 
 void func_801096C0_pipe_cleaners(void) {
     u32 i;
@@ -647,7 +1005,73 @@ void func_80109884_pipe_cleaners(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_801098DC_pipe_cleaners);
+void func_801098DC_pipe_cleaners(omObjData *obj) {
+    switch (D_8010A2F0_pipe_cleaners) {
+        case 0:
+            GMesCreate(3);
+            D_8010A2F0_pipe_cleaners = 1;
+            break;
+        case 1:
+            if (++D_8010A038_pipe_cleaners == 13) {
+                HuAudSeqPlay(0x36);
+            }
+            if (GMesStatGet() == 0 || (GMesStatGet() & 2)) {
+                D_8010A2F0_pipe_cleaners = 2;
+                GMesCreate(0x1A, 30, 160, 28);
+                D_8010AC10_pipe_cleaners = 901;
+            }
+            break;
+        case 2:
+            func_80108708_pipe_cleaners();
+            if (D_8010AC10_pipe_cleaners > 0) {
+                D_8010AC10_pipe_cleaners--;
+                func_8003F578_main((D_8010AC10_pipe_cleaners + 29) / 30);
+            } else {
+                func_8003F5C0_main();
+                D_8010AC10_pipe_cleaners = 15;
+                D_8010A2F0_pipe_cleaners = 3;
+            }
+            break;
+        case 3:
+            if (--D_8010AC10_pipe_cleaners == 0) {
+                GMesCreate(0xE);
+                HuAudSeqFadeOut(120);
+                D_8010A2F0_pipe_cleaners = 4;
+            }
+            break;
+        case 4:
+            if (GMesStatGet() == 0) {
+                func_80109218_pipe_cleaners();
+                D_8010AC10_pipe_cleaners = 135;
+                D_8010A2F0_pipe_cleaners = 5;
+            }
+            break;
+        case 5:
+            if (--D_8010AC10_pipe_cleaners == 0) {
+                D_8010AC10_pipe_cleaners = 1;
+                D_8010A2F0_pipe_cleaners = 6;
+            }
+            break;
+        case 6:
+            if (--D_8010AC10_pipe_cleaners == 0) {
+                func_801093A4_pipe_cleaners();
+                D_8010A2F0_pipe_cleaners = 7;
+            }
+            break;
+        case 7:
+            if (D_8010A03C_pipe_cleaners == 0) {
+                if (GMesStatGet() & 2) {
+                    D_8010A03C_pipe_cleaners = 1;
+                    D_8010AC10_pipe_cleaners = 20;
+                }
+            } else if (--D_8010AC10_pipe_cleaners <= 0) {
+                WipeCreateOut(0, 20);
+                obj->func = func_8010984C_pipe_cleaners;
+            }
+            break;
+    }
+    func_801096C0_pipe_cleaners();
+}
 
 void func_80109B74_pipe_cleaners(omObjData *obj) {
     WipeCreateIn(0xFF, 16);

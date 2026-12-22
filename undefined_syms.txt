@@ -81,3 +81,4 @@ D_8010D1CE_game_guys_lucky_7 = 0x8010D1CE;
 D_8010CB9E_game_guys_sweet_surprise = 0x8010CB9E;
 D_8010CBA2_game_guys_sweet_surprise = 0x8010CBA2;
 D_8010CBAE_game_guys_sweet_surprise = 0x8010CBAE;
+D_8010A010_pipe_cleaners = 0x8010A010;
