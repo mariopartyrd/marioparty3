@@ -663,7 +663,6 @@ void func_8010ADB8_game_guys_lucky_7(s16);
 void func_8010ADF8_game_guys_lucky_7(s16, s16, s16);
 s16 func_8010AF44_game_guys_lucky_7(s16, s16, s16, s16);
 s16 func_8010B13C_game_guys_lucky_7(s16, s16, s16, s16);
-extern s16 D_8010D150_game_guys_lucky_7[][3];
 extern u16 D_8010D77C_game_guys_lucky_7;
 
 void func_80107270_game_guys_lucky_7(void) {
@@ -711,7 +710,7 @@ void func_80107270_game_guys_lucky_7(void) {
             }
         }
     }
-    win = func_8010AD44_game_guys_lucky_7(D_8010D150_game_guys_lucky_7[D_8010D774_game_guys_lucky_7][0], D_8010D150_game_guys_lucky_7[D_8010D774_game_guys_lucky_7][1], D_8010D150_game_guys_lucky_7[D_8010D774_game_guys_lucky_7][2]);
+    win = func_8010AD44_game_guys_lucky_7(D_8010D150_game_guys_lucky_7[D_8010D774_game_guys_lucky_7].x, D_8010D150_game_guys_lucky_7[D_8010D774_game_guys_lucky_7].y, D_8010D150_game_guys_lucky_7[D_8010D774_game_guys_lucky_7].w);
     HuAudFXPlay(0x11D);
     func_80060C14_main(win, 1);
     if (D_8010D774_game_guys_lucky_7 <= D_8010D776_game_guys_lucky_7 || D_8010D774_game_guys_lucky_7 >= 8) {

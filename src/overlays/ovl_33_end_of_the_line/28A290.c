@@ -69,11 +69,12 @@ typedef struct EotlPlayerWork {
 
 extern u16 D_8010C758_end_of_the_line;
 extern u16 D_8010C75A_end_of_the_line;
-extern s16 D_8010C75C_end_of_the_line;
+extern u16 D_8010C75C_end_of_the_line;
 extern s16 D_8010C75E_end_of_the_line[2];
 extern s16 D_8010C762_end_of_the_line;
 extern s16 D_8010C764_end_of_the_line;
-extern s16 D_8010C766_end_of_the_line;
+extern u16 D_8010C766_end_of_the_line;
+extern u16 D_8010C768_end_of_the_line[];
 extern s16 D_8010C782_end_of_the_line[2];
 extern s16 D_8010C7D0_end_of_the_line;
 void func_80105E88_end_of_the_line(omObjData *);
@@ -87,10 +88,11 @@ extern u8 D_8010C5B8_end_of_the_line;
 extern s32 D_800A178C_main[][6];
 
 typedef struct EolCart3C {
-    char pad0[0x30];
-    s16 unk30[3];
-    s16 unk36;
-    char pad38[4];
+    /* 0x00 */ Vec unk00[3];
+    /* 0x24 */ f32 unk24[3];
+    /* 0x30 */ s16 unk30[3];
+    /* 0x36 */ s16 unk36;
+    /* 0x38 */ omObjData *unk38;
 } EolCart3C;
 extern omObjData *D_8010C744_end_of_the_line[];
 
@@ -170,6 +172,24 @@ void func_80107F0C_end_of_the_line(void);
 void func_801082D8_end_of_the_line(omObjData *);
 void func_8010C060_end_of_the_line(omObjData *);
 void func_8010C3F4_end_of_the_line(void);
+
+void func_80106CDC_end_of_the_line(omObjData *, omObjData *, s16);
+
+void func_8010C110_end_of_the_line(u16, omObjData *, f32, f32, f32);
+void func_8010B588_end_of_the_line(omObjData *);
+void func_8010AAC8_end_of_the_line(omObjData *, s32);
+
+void func_8010A708_end_of_the_line(omObjData *);
+void func_8010C47C_end_of_the_line(omObjData *);
+
+void func_8010A17C_end_of_the_line(omObjData *);
+void func_8010B588_end_of_the_line(omObjData *);
+void func_8004AE00_main(s16, s8);
+void func_8010AAC8_end_of_the_line(omObjData *, s32);
+
+extern f32 D_8010C670_end_of_the_line[][5];
+extern f32 D_8010C698_end_of_the_line[][5];
+extern Vec D_8010C6C0_end_of_the_line[];
 
 void func_801059A0_end_of_the_line(void) {
     omObjData *obj;
@@ -260,7 +280,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80106444_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801069D8_end_of_the_line);
+void func_801069D8_end_of_the_line(omObjData *obj) {
+    EotlMainWork *main = obj->data;
+    EotlPlayerWork *work;
+    omObjData *cart;
+    s32 i;
+    s32 j;
+    s32 far;
+    f32 z;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            main->z[i][j] += 37.037037f;
+            Hu3DModelPosSet(obj->model[i * 2 + j], 0.0f, 0.0f, main->z[i][j]);
+            if (main->z[i][j] >= 3300.0f) {
+                main->z[i][j] -= 6600.0f;
+            }
+        }
+        if (obj->work[0] == 1) {
+            far = 0;
+            if (main->z[0][0] > main->z[0][1]) {
+                far = 1;
+            }
+            func_80106CDC_end_of_the_line(obj, D_8010C73C_end_of_the_line[0], 1);
+            func_80106CDC_end_of_the_line(obj, D_8010C73C_end_of_the_line[1], 1);
+            z = main->z[0][far];
+            for (j = 0; j < 2; j++) {
+                cart = D_8010C73C_end_of_the_line[j];
+                work = cart->data;
+                cart->trans.z -= z;
+                work->pos.z -= z;
+                Hu3DModelPosSet(cart->model[1], work->pos.x, work->pos.y, work->pos.z);
+                Hu3DModelRotSet(cart->model[1], work->rot.x, work->rot.y, work->rot.z);
+                Hu3DModelPosSet(cart->model[2], work->pos.x - sindf(work->rot.y) * 20.0f, work->pos.y + 100.0f, work->pos.z - cosdf(work->rot.y) * 20.0f);
+                Hu3DModelRotSet(cart->model[2], 0.0f, work->rot.y, 0.0f);
+                Hu3DModelScaleSet(cart->model[4], 1.0f, 1.0f, 1.0f);
+                Hu3DModelPosSet(cart->model[4], work->pos.x - sindf(work->rot.y) * 20.0f, work->pos.y + 100.0f, work->pos.z - cosdf(work->rot.y) * 20.0f);
+            }
+            obj->func = NULL;
+            return;
+        }
+    }
+}
 
 void func_801069D8_end_of_the_line(omObjData *);
 
@@ -538,7 +599,42 @@ void func_80107F0C_end_of_the_line(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80107FF0_end_of_the_line);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801080C8_end_of_the_line);
+void func_801080C8_end_of_the_line(omObjData *obj) {
+    EolCart3C *work = obj->data;
+    s32 i;
+
+    if (work->unk36 == 0) {
+        for (i = 0; i < 3; i++) {
+            if (work->unk30[i] == 0) {
+                break;
+            }
+        }
+        if (i != 3) {
+            func_8001C258_main(obj->model[i], 4, 0);
+            func_8001C6A8_main(obj->model[i], 0.0f);
+            Hu3DModelScaleSet(obj->model[i], 2.0f, 2.0f, 2.0f);
+            work->unk00[i].x = work->unk38->trans.x;
+            work->unk00[i].y = work->unk38->trans.y + 340.0f;
+            work->unk00[i].z = work->unk38->trans.z - 70.0f;
+            work->unk30[i] = 15;
+            work->unk36 = 8;
+            work->unk24[i] = 13.0f;
+        }
+    } else {
+        work->unk36--;
+    }
+    for (i = 0; i < 3; i++) {
+        if (work->unk30[i] != 0) {
+            Hu3DModelPosSet(obj->model[i], work->unk00[i].x, work->unk00[i].y, work->unk00[i].z);
+            work->unk00[i].y += work->unk24[i];
+            work->unk24[i] *= 0.97f;
+            work->unk30[i]--;
+            if (work->unk30[i] == 0) {
+                func_8001C258_main(obj->model[i], 4, 4);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_801082D8_end_of_the_line);
 
@@ -557,7 +653,8 @@ typedef struct EotlCartWork {
     /* 0x10 */ u16 dir;
     /* 0x12 */ u16 unk12;
     /* 0x14 */ u16 prevDir;
-    /* 0x16 */ char unk16[4];
+    /* 0x16 */ u16 lap;
+    /* 0x18 */ char unk18[2];
     /* 0x1A */ u16 state;
     /* 0x1C */ u16 timer;
     /* 0x1E */ char unk1E[2];
@@ -567,20 +664,27 @@ typedef struct EotlCartWork {
     /* 0x3C */ f32 unk3C;
     /* 0x40 */ f32 unk40;
     /* 0x44 */ f32 unk44;
-    /* 0x48 */ char unk48[0x16];
+    /* 0x48 */ char unk48[0xC];
+    /* 0x54 */ f32 unk54;
+    /* 0x58 */ f32 unk58;
+    /* 0x5C */ s16 unk5C;
     /* 0x5E */ u16 spr[2];
     /* 0x62 */ u16 spr2[2];
     /* 0x66 */ char unk66[2];
     /* 0x68 */ f32 angle;
     /* 0x6C */ char unk6C[8];
     /* 0x74 */ f32 unk74;
-    /* 0x78 */ char unk78[8];
-    /* 0x80 */ s16 unk80;
-    /* 0x82 */ s16 unk82;
-    /* 0x84 */ char unk84[2];
+    /* 0x78 */ char unk78[2];
+    /* 0x7A */ s16 unk7A[3];
+    /* 0x80 */ u16 unk80;
+    /* 0x82 */ u16 unk82;
+    /* 0x84 */ u16 unk84;
     /* 0x86 */ s16 se;
+    /* 0x88 */ char unk88[8];
+    /* 0x90 */ s16 unk90;
+    /* 0x92 */ s16 unk92;
 } EotlCartWork;
-u8 func_8010AC80_end_of_the_line(omObjData *);
+s16 func_8010AC80_end_of_the_line(omObjData *);
 void func_8010A91C_end_of_the_line(omObjData *, s32);
 void func_80109E70_end_of_the_line(omObjData *);
 void func_8010B4EC_end_of_the_line(omObjData *);
@@ -766,11 +870,156 @@ void func_8010937C_end_of_the_line(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_80109E70_end_of_the_line);
+void func_80109E70_end_of_the_line(omObjData *obj) {
+    EotlCartWork *work = obj->data;
+    f32 dz;
+    f32 dx;
+    s16 se;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010A17C_end_of_the_line);
+    dz = cosdf(obj->rot.y) * (work->speed / 1.08f);
+    dx = sindf(obj->rot.y) * (work->speed / 1.08f);
+    obj->trans.x += dx;
+    obj->trans.z = dz + obj->trans.z;
+    if (obj->trans.z < -650.0f) {
+        func_8010AAC8_end_of_the_line(obj, 6);
+        if (D_8010C766_end_of_the_line == 0 && work->unk92 == 0) {
+            if (work->unk90 == 0) {
+                HuAudFXPlay(D_8010C626_end_of_the_line[work->index][8]);
+                work->unk92 = 1;
+            } else {
+                work->unk90--;
+            }
+        }
+    }
+    if (work->unk20 != NULL && work->unk20->work[1] == 0) {
+        work->dir = 0;
+        work->prevDir = 0;
+        if (work->unk12 == D_8010C768_end_of_the_line[work->lap] || D_8010C75A_end_of_the_line == 1) {
+            if (D_8010C75A_end_of_the_line == 1) {
+                work->lap = 0;
+            } else {
+                work->lap++;
+            }
+            if (work->lap < 3) {
+                D_8010C782_end_of_the_line[work->index] = 33;
+                func_8001C5B4_main(obj->model[2], obj->motion[9]);
+                func_8001C814_main(obj->model[2], 2, 2);
+                work->state = 0;
+                obj->func = func_8010937C_end_of_the_line;
+                work->partner->func = func_8010B420_end_of_the_line;
+            } else {
+                D_8010C758_end_of_the_line = 1;
+                D_8010C75E_end_of_the_line[work->index] = 1;
+                D_8010C782_end_of_the_line[work->index] = 36;
+                func_8001C5B4_main(obj->model[2], obj->motion[0]);
+                work->state = 4;
+                obj->func = NULL;
+            }
+        } else {
+            D_8010C782_end_of_the_line[work->index] = 35;
+            obj->func = func_8010A17C_end_of_the_line;
+            work->partner->func = func_8010B588_end_of_the_line;
+            func_8001C5B4_main(obj->model[2], obj->motion[8]);
+            work->state = 3;
+            if (D_8010C766_end_of_the_line == 0) {
+                se = func_8004ACE0_main(0x286, work->player);
+                func_8004AAD0_main(se, 92);
+                if (work->index == 0) {
+                    func_8004AE00_main(se, 32);
+                } else {
+                    func_8004AE00_main(se, 96);
+                }
+            }
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010A434_end_of_the_line);
+void func_8010A17C_end_of_the_line(omObjData *obj) {
+    EotlCartWork *work = obj->data;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 dist;
+
+    func_8010C110_end_of_the_line(1, obj, 1000.0f, 2500.0f, 900.0f);
+    dy = fabsf(sindf(work->unk54));
+    dist = (1.0f - dy) * work->speed;
+    dy *= work->speed;
+    dz = cosdf(obj->rot.y) * (dist / 1.08f);
+    dx = sindf(obj->rot.y) * (dist / 1.08f);
+    obj->trans.x += dx;
+    obj->trans.z += dz;
+    obj->trans.y += dy;
+    dz = cosdf(work->rot.y) * (dist / 1.08f);
+    dx = sindf(work->rot.y) * (dist / 1.08f);
+    work->pos.x = dx + work->pos.x;
+    work->pos.z = dz + work->pos.z;
+    work->pos.y = dy + work->pos.y;
+    Hu3DModelPosSet(obj->model[1], work->pos.x, work->pos.y, work->pos.z);
+    Hu3DModelRotSet(obj->model[1], work->rot.x, work->rot.y, work->rot.z);
+    Hu3DModelPosSet(obj->model[2], work->pos.x - sindf(work->rot.y) * 20.0f, work->pos.y + 100.0f, work->pos.z - cosdf(work->rot.y) * 20.0f);
+    Hu3DModelRotSet(obj->model[2], work->unk54, work->rot.y, 0.0f);
+    work->speed *= 0.99f;
+    if (obj->trans.z > 200.0f) {
+        func_8010AAC8_end_of_the_line(obj, 8);
+    }
+    if (work->unk20 != NULL && work->unk20->work[1] == 0) {
+        work->lap = 0;
+        work->dir = 0;
+        D_8010C782_end_of_the_line[work->index] = 97;
+        work->unk74 = -16.0f;
+        work->partner->work[1] = 1;
+        func_8001C5B4_main(obj->model[2], obj->motion[11]);
+        func_8001C814_main(obj->model[2], 1, 1);
+        work->state = 2;
+        obj->func = func_8010937C_end_of_the_line;
+        work->partner->func = func_8010B420_end_of_the_line;
+    }
+}
+
+void func_8010A434_end_of_the_line(omObjData *obj) {
+    EotlCartWork *work = obj->data;
+    f32 vol;
+    f32 pitch;
+
+    if (work->partner->work[2] == 1) {
+        obj->trans.z -= work->speed;
+        work->pos.z -= work->speed;
+        Hu3DModelPosSet(obj->model[1], work->pos.x, work->pos.y, work->pos.z);
+        Hu3DModelRotSet(obj->model[1], work->rot.x, work->rot.y, work->rot.z);
+        Hu3DModelPosSet(obj->model[2], work->pos.x, work->pos.y + 100.0f, work->pos.z);
+        Hu3DModelRotSet(obj->model[2], 0.0f, work->rot.y, 0.0f);
+        Hu3DModelPosSet(obj->model[4], work->pos.x, work->pos.y + 100.0f, work->pos.z);
+        work->speed *= 0.968f;
+        if (work->se != -1 && work->speed < 8.0f) {
+            vol = (work->speed - 1.0f) * 5.142857f + 36.0f;
+            pitch = (work->speed - 1.0f) * 171.42857f + -600.0f;
+            func_8004AAD0_main(work->se, vol);
+            HuAudFXPitchSet(work->se, (s16)pitch);
+        }
+        if (work->speed < 1.0f) {
+            work->speed = 0.0f;
+            work->unk58 = 180.0f;
+            if (D_8010C75C_end_of_the_line == 0) {
+                HuAudFXPlay(D_8010C626_end_of_the_line[0][2]);
+            } else if (work->index == 0) {
+                HuAudFXPlay(D_8010C626_end_of_the_line[1][2]);
+            }
+            if (work->se != -1) {
+                HuAudFXStop(work->se);
+                work->se = -1;
+            }
+            func_8010C47C_end_of_the_line(obj);
+            if (D_8010C75C_end_of_the_line == 0) {
+                func_8001C624_main(obj->model[2], HmfModelData[obj->motion[1]].unk02, 0, 6, 2);
+                work->unk5C = 8;
+                obj->func = func_8010A708_end_of_the_line;
+            } else {
+                work->unk5C = 9;
+            }
+        }
+    }
+}
 
 void func_8010A708_end_of_the_line(omObjData *obj) {
     EotlWork5C *work = obj->data;
@@ -875,7 +1124,83 @@ void func_8010AC34_end_of_the_line(EndOfTheLineSeArgs *args) {
     args->obj = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010AC80_end_of_the_line);
+s16 func_8010AC80_end_of_the_line(omObjData *obj) {
+    s16 stick[2];
+    EotlCartWork *work;
+    u16 dir;
+    s32 level;
+
+    stick[0] = 50;
+    stick[1] = -50;
+    work = obj->data;
+    if (work->lap == 3) {
+        return 50;
+    }
+    level = GwPlayer[work->player].cpu_difficulty;
+    if (obj->trans.z < -3200.0f) {
+        if (work->unk82 == 0) {
+            work->unk82 = 1;
+            switch (level) {
+                case 0:
+                    if (rand8() < 190) {
+                        dir = D_8010C768_end_of_the_line[work->lap] ^ 1;
+                    } else {
+                        dir = D_8010C768_end_of_the_line[work->lap];
+                    }
+                    break;
+                case 1:
+                    if (rand8() < 128) {
+                        dir = (rand8() & 0x80) >> 7;
+                    } else {
+                        dir = D_8010C768_end_of_the_line[work->lap];
+                    }
+                    break;
+                case 2:
+                    if (work->unk7A[work->lap] != -1) {
+                        if (rand8() < 220) {
+                            dir = D_8010C768_end_of_the_line[work->lap];
+                        } else {
+                            dir = D_8010C768_end_of_the_line[work->lap] ^ 1;
+                        }
+                    } else {
+                        dir = (rand8() & 0x80) >> 7;
+                    }
+                    break;
+                case 3:
+                    if (work->unk7A[work->lap] != -1) {
+                        if (rand8() < 220) {
+                            dir = D_8010C768_end_of_the_line[work->lap];
+                        } else {
+                            dir = D_8010C768_end_of_the_line[work->lap] ^ 1;
+                        }
+                    } else {
+                        dir = (rand8() & 0x80) >> 7;
+                    }
+                    break;
+            }
+            if (D_8010C762_end_of_the_line != 0) {
+                if (D_8010C764_end_of_the_line == work->index) {
+                    dir = D_8010C768_end_of_the_line[work->lap];
+                } else if (work->lap == 2) {
+                    dir = D_8010C768_end_of_the_line[2] ^ 1;
+                }
+            }
+            work->unk84 = dir;
+            work->unk7A[work->lap] = dir;
+        } else {
+            return stick[work->unk84];
+        }
+    }
+    if (work->unk82 == 0) {
+        if (work->unk80 != 0) {
+            work->unk80--;
+        } else {
+            work->unk84 = (rand8() & 0x80) >> 7;
+            work->unk80 = rand8() % 30 + 10;
+        }
+    }
+    return stick[work->unk84];
+}
 
 void func_8010AF28_end_of_the_line(omObjData *obj) {
     EotlCartSe *cart;
@@ -929,7 +1254,7 @@ void func_8010B064_end_of_the_line(void) {
             break;
         case 1:
             if (work->state == 9) {
-                if (*(u16 *)&D_8010C75C_end_of_the_line == 0) {
+                if (D_8010C75C_end_of_the_line == 0) {
                     func_8010A7D0_end_of_the_line();
                 } else {
                     func_8010A8B4_end_of_the_line(D_8010C73C_end_of_the_line[0]);
@@ -1125,7 +1450,39 @@ void func_8010C060_end_of_the_line(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_33_end_of_the_line/28A290", func_8010C110_end_of_the_line);
+void func_8010C110_end_of_the_line(u16 type, omObjData *obj, f32 x, f32 y, f32 z) {
+    Vec at;
+    Vec eye;
+    Vec pos;
+    f32 len;
+    s32 index = *(u16 *)obj->data;
+    s32 i;
+
+    eye.x = D_8010C788_end_of_the_line[index].x - x;
+    eye.y = D_8010C788_end_of_the_line[index].y - y;
+    eye.z = D_8010C788_end_of_the_line[index].z - z;
+    len = HuSqrtf(eye.x * eye.x + eye.y * eye.y + eye.z * eye.z);
+    eye.x /= len;
+    eye.y /= len;
+    eye.z /= len;
+    at.x = D_8010C7A0_end_of_the_line[index].x - x;
+    at.y = D_8010C7A0_end_of_the_line[index].y - y;
+    at.z = D_8010C7A0_end_of_the_line[index].z - z;
+    len = HuSqrtf(at.x * at.x + at.y * at.y + at.z * at.z);
+    at.x /= len;
+    at.y /= len;
+    at.z /= len;
+    at.x = eye.x * D_8010C6C0_end_of_the_line[type].x + (1.0f - D_8010C6C0_end_of_the_line[type].x) * at.x;
+    at.y = eye.y * D_8010C6C0_end_of_the_line[type].y + (1.0f - D_8010C6C0_end_of_the_line[type].y) * at.y;
+    at.z = eye.z * D_8010C6C0_end_of_the_line[type].z + (1.0f - D_8010C6C0_end_of_the_line[type].z) * at.z;
+    for (i = 0; i < 5; i++) {
+        pos.x = x + at.x * D_8010C670_end_of_the_line[type][i];
+        pos.y = y + at.y * D_8010C670_end_of_the_line[type][i];
+        pos.z = z + at.z * D_8010C670_end_of_the_line[type][i];
+        Hu3DModelPosSet(D_8010C738_end_of_the_line->model[i * 2 + 20 + index], pos.x, pos.y, pos.z);
+        Hu3DModelScaleSet(D_8010C738_end_of_the_line->model[i * 2 + 20 + index], D_8010C698_end_of_the_line[type][i], D_8010C698_end_of_the_line[type][i], D_8010C698_end_of_the_line[type][i]);
+    }
+}
 
 void func_8010C3F4_end_of_the_line(void) {
     omObjData *obj;
