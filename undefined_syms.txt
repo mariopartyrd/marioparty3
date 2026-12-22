@@ -98,3 +98,6 @@ D_8010C404_hide_and_sneak = 0x8010C404;
 D_80101100_name_81 = 0x80101100;
 D_8010BEEA_swing_n_swipe = 0x8010BEEA;
 D_8010CF82_crowd_cover = 0x8010CF82;
+D_8010C1EF_game_guys_magic_boxes = 0x8010C1EF;
+D_8010C1FE_game_guys_magic_boxes = 0x8010C1FE;
+D_8010C202_game_guys_magic_boxes = 0x8010C202;
