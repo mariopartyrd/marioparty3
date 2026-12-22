@@ -2556,7 +2556,59 @@ void func_8010CE5C_aces_high(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CFF8_aces_high);
+void func_8010CFF8_aces_high(void) {
+    u16 alive[4];
+    s32 i;
+    s32 total = 0;
+    u16 count = 0;
+    s16 best = 0;
+    AcesHighAIWork *work;
+    omObjData *plane;
+    s16 score;
+
+    if (D_8010DE90_aces_high != 1) {
+        D_8010DE90_aces_high = 0;
+        for (i = 0; i < 4; i++) {
+            plane = D_8010DE68_aces_high[i];
+            work = plane->data;
+            total++;
+            if (work->unk00 != 4 && work->unk00 != 5 && work->unk00 != 6) {
+                alive[count++] = i;
+            }
+        }
+        if (total == 4) {
+            D_8010DE90_aces_high = 1;
+            D_8010DE8E_aces_high = -1;
+            for (i = 0; i < count; i++) {
+                plane = D_8010DE68_aces_high[alive[i]];
+                work = plane->data;
+                score = work->unk26;
+                if (score > best) {
+                    best = score;
+                }
+            }
+            for (i = 0; i < count; i++) {
+                plane = D_8010DE68_aces_high[alive[i]];
+                work = plane->data;
+                if (work->unk26 == best) {
+                    if (D_8010DE8E_aces_high != -1) {
+                        D_8010DE8E_aces_high = -1;
+                        return;
+                    }
+                    D_8010DE8E_aces_high = alive[i];
+                }
+            }
+            if (count != 0 && D_8010DE8E_aces_high != -1) {
+                plane = D_8010DE68_aces_high[D_8010DE8E_aces_high];
+                work = plane->data;
+                work->state = 5;
+                work->unk9C.x = 0.0f;
+                work->unk9C.y = 0.0f;
+                work->unk9C.z = 0.0f;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010D1D8_aces_high);
 
