@@ -1469,7 +1469,90 @@ s16 func_8003A37C_main(GAMEMES *gMes, const char *arg1, u8 arg2, s16 arg3, s16 a
     return func_8003A3C4_main(gMes, arg1, arg2, arg3, arg4, 1.0f, 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/gamemes", func_8003A3C4_main);
+u32 func_8003A81C_main(u8 *, u8);
+s16 func_8005B5EC_main(u8 *str);
+
+s16 func_8003A3C4_main(GAMEMES *gMes, const char *str, u8 flags, s16 x, s16 y, f32 sx, f32 sy) {
+    s16 group;
+    s16 i;
+    s16 code;
+    s16 w;
+    s16 width;
+    s16 j;
+    u8 *p;
+    u32 ret;
+    s16 n;
+    s16 yofs;
+
+    code = -1;
+    n = func_8005B5EC_main((u8 *)str);
+    for (i = 0; i < 16; i++) {
+        if (gMes->strSprId[i] == -1 && gMes->strGId[i] == -1) {
+            break;
+        }
+    }
+    group = gMes->strGId[i] = HuSprGrpCreate(n + 1, 5);
+    if (flags & 1) {
+        w = 22;
+    } else {
+        w = 15;
+    }
+    p = (u8 *)str;
+    width = 0;
+    for (; *p != 0; p++) {
+        if ((*p >= 'a' && *p <= 'z') || (*p >= 0xD0 && *p <= 0xEF)) {
+            width += 10;
+        } else if (*p == '\\') {
+            width += (w == 15) ? 4 : 8;
+        } else if (*p == 0x10 || *p == 0x20) {
+            width += (w == 15) ? 8 : 11;
+        } else {
+            width += w;
+        }
+    }
+    if (x == -1) {
+        x = -(width / 2) + w * sx / 2.0f;
+    } else {
+        x = -x * sx;
+    }
+    if (y == -1) {
+        y = 0;
+    } else {
+        y = -y * sy;
+    }
+    for (j = 1; *(u8 *)str != 0; j++) {
+        ret = func_8003A81C_main((u8 *)str, flags);
+        code = ret >> 16;
+        func_80055024_main(group, j, code, ret & 0xFF);
+        yofs = 0;
+        if (*(u8 *)str >= 0xD0) {
+            yofs = (*p < 0xF0) ? -2 : 0;
+        }
+        func_80054904_main(group, j, x, yofs);
+        func_80055458_main(group, j, 0xFF);
+        HuSprPriSet(group, j, 5);
+        HuSprAttrReset(group, j, 0xFFFF);
+        HuSprAttrSet(group, j, 0x1008);
+        if ((*(u8 *)str >= 'a' && *(u8 *)str <= 'z') || (*(u8 *)str >= 0xD0 && *(u8 *)str <= 0xEF)) {
+            x += 10;
+        } else if (*(u8 *)str == '\\') {
+            x += (w == 15) ? 8 : 12;
+        } else if (*(u8 *)str == 0x10 || *(u8 *)str == 0x20) {
+            x += (w == 15) ? 8 : 11;
+        } else {
+            x = x + w * sx;
+        }
+        func_800554C4_main(group, j, 0);
+        if ((u8)str[1] >= 0x80 && (u8)str[1] <= 0x81) {
+            str++;
+        }
+        str++;
+    }
+    func_80055024_main(group, 0, code, 0);
+    HuSprAttrSet(group, 0, 0x8000);
+    func_800554C4_main(group, 0, -1);
+    return i;
+}
 
 s32 func_8003A9C8_main(u8 *str, s32 flag, s32 *out);
 s16 func_8003AE44_main(s16 arg0);
