@@ -1564,7 +1564,6 @@ extern u16 D_8010C9DC_mpiq[];
 extern s16 D_800EB934_minigame;
 void func_80106664_mpiq(s32);
 extern char D_8010C964_mpiq[];
-extern u32 D_8010CA50_mpiq[];
 extern s16 D_8010CAFC_mpiq;
 extern u16 D_8010CBA0_mpiq[];
 s16 func_8010BB74_mpiq(void);
