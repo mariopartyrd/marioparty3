@@ -61,7 +61,9 @@ typedef struct UnkFileSelect3 {
     /* 0x08 */ s32 y;
     /* 0x0C */ f32 scaleX;
     /* 0x10 */ f32 scaleY;
-    /* 0x14 */ char unk_14[8];
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ u8 unk_18;
+    /* 0x19 */ char unk_19[3];
 } UnkFileSelect3; // sizeof 0x1C
 
 typedef struct UnkFileSelect4 {
@@ -89,7 +91,11 @@ s32 func_80112494_filesel(s32, u8 *);
 extern u16 D_800D1244_main;
 extern UnkFileSelect D_801142DC_filesel[3];
 extern UnkFileSelect2 D_80114158_filesel[];
-extern s16 D_801135D0_filesel[];
+typedef struct FileselSprite {
+    /* 0x00 */ s16 id;
+} FileselSprite; // sizeof 0x02
+
+extern FileselSprite D_801135D0_filesel[];
 extern s32 D_801129A0_filesel;
 extern s32 D_801146D4_filesel;
 extern Process *D_80114504_filesel;
@@ -268,10 +274,21 @@ void func_80105BF0_filesel(void) {
     func_8010744C_filesel();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80105C1C_filesel);
+void func_80105C1C_filesel(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        D_801135D0_filesel[i].id = -1;
+        D_80112ED0_filesel[i].unk_00 = -1;
+        D_80112ED0_filesel[i].x = D_80112ED0_filesel[i].y = 0;
+        D_80112ED0_filesel[i].scaleX = D_80112ED0_filesel[i].scaleY = 0.0f;
+        D_80112ED0_filesel[i].unk_14 = 0.0f;
+        D_80112ED0_filesel[i].unk_18 = 0xFF;
+    }
+}
 
 s16 func_80105CB0_filesel(s32 arg0) {
-    return D_801135D0_filesel[arg0];
+    return D_801135D0_filesel[arg0].id;
 }
 
 s16 func_80105CC4_filesel(s32 arg0) {
@@ -279,18 +296,18 @@ s16 func_80105CC4_filesel(s32 arg0) {
 }
 
 void func_80105CE0_filesel(s32 arg0, s32 arg1) {
-    D_801135D0_filesel[arg0] = func_8000B838_main(arg1);
+    D_801135D0_filesel[arg0].id = func_8000B838_main(arg1);
 }
 
 void func_80105D18_filesel(s32 index) {
-    if (D_801135D0_filesel[index] != -1) {
-        HuSprKill(D_801135D0_filesel[index]);
+    if (D_801135D0_filesel[index].id != -1) {
+        HuSprKill(D_801135D0_filesel[index].id);
     }
-    D_801135D0_filesel[index] = -1;
+    D_801135D0_filesel[index].id = -1;
 }
 
 void func_80105D70_filesel(s32 index, s32 sprite) {
-    D_80112ED0_filesel[index].unk_00 = InitEspriteSlot(D_801135D0_filesel[(s16)sprite], 0, 0);
+    D_80112ED0_filesel[index].unk_00 = InitEspriteSlot(D_801135D0_filesel[(s16)sprite].id, 0, 0);
     func_80105FBC_filesel(index, 160, 120);
 }
 

@@ -48,7 +48,11 @@ typedef struct OptionObjCtl {
     /* 0x04 */ s32 arg;
 } OptionObjCtl;
 extern OptionObjCtl D_801147E0_option;
-extern s16 D_80114EF0_option[];
+typedef struct OptionSprite {
+    /* 0x00 */ s16 id;
+} OptionSprite; // sizeof 0x02
+
+extern OptionSprite D_80114EF0_option[];
 extern s16 D_80115A70_option;
 extern u16 D_80115A72_option;
 typedef struct OptionCamMove {
@@ -74,7 +78,9 @@ typedef struct UnkOption1C {
     /* 0x08 */ s32 y;
     /* 0x0C */ f32 scaleX;
     /* 0x10 */ f32 scaleY;
-    /* 0x14 */ char unk_14[8];
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ u8 unk_18;
+    /* 0x19 */ char unk_19[3];
 } UnkOption1C; // sizeof 0x1C
 extern UnkOption0C D_80115A78_option[];
 extern UnkOption1C D_801147F0_option[];
@@ -327,10 +333,21 @@ void func_80110170_option(void) {
     func_801119CC_option();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/53DCA0", func_8011019C_option);
+void func_8011019C_option(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        D_80114EF0_option[i].id = -1;
+        D_801147F0_option[i].unk_00 = -1;
+        D_801147F0_option[i].x = D_801147F0_option[i].y = 0;
+        D_801147F0_option[i].scaleX = D_801147F0_option[i].scaleY = 0.0f;
+        D_801147F0_option[i].unk_14 = 0.0f;
+        D_801147F0_option[i].unk_18 = 0xFF;
+    }
+}
 
 s16 func_80110230_option(s32 arg0) {
-    return D_80114EF0_option[arg0];
+    return D_80114EF0_option[arg0].id;
 }
 
 s16 func_80110244_option(s32 arg0) {
@@ -338,18 +355,18 @@ s16 func_80110244_option(s32 arg0) {
 }
 
 void func_80110260_option(s32 arg0, s32 arg1) {
-    D_80114EF0_option[arg0] = func_8000B838_main(arg1);
+    D_80114EF0_option[arg0].id = func_8000B838_main(arg1);
 }
 
 void func_80110298_option(s32 index) {
-    if (D_80114EF0_option[index] != -1) {
-        HuSprKill(D_80114EF0_option[index]);
+    if (D_80114EF0_option[index].id != -1) {
+        HuSprKill(D_80114EF0_option[index].id);
     }
-    D_80114EF0_option[index] = -1;
+    D_80114EF0_option[index].id = -1;
 }
 
 void func_801102F0_option(s32 index, s32 sprite) {
-    D_801147F0_option[index].unk_00 = InitEspriteSlot(D_80114EF0_option[(s16)sprite], 0, 0);
+    D_801147F0_option[index].unk_00 = InitEspriteSlot(D_80114EF0_option[(s16)sprite].id, 0, 0);
     func_8011053C_option(index, 160, 120);
 }
 

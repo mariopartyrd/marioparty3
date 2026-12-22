@@ -48,7 +48,11 @@ typedef struct ModeselCamMove {
     /* 0x10 */ Vec from;
 } ModeselCamMove; // sizeof 0x1C
 extern ModeselCamMove D_80110C10_modesel;
-extern s16 D_8010FE10_modesel[];
+typedef struct ModeselSprite {
+    /* 0x00 */ s16 id;
+} ModeselSprite; // sizeof 0x02
+
+extern ModeselSprite D_8010FE10_modesel[];
 extern u8 D_8010F2A0_modesel[];
 extern u8 D_8010F2B0_modesel[];
 extern s16 D_80110990_modesel;
@@ -203,10 +207,21 @@ void func_80105C50_modesel(void) {
     func_801074AC_modesel();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/modesel/4F8140", func_80105C7C_modesel);
+void func_80105C7C_modesel(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        D_8010FE10_modesel[i].id = -1;
+        D_8010F710_modesel[i].unk_00 = -1;
+        D_8010F710_modesel[i].x = D_8010F710_modesel[i].y = 0;
+        D_8010F710_modesel[i].scaleX = D_8010F710_modesel[i].scaleY = 0.0f;
+        D_8010F710_modesel[i].unk_14 = 0.0f;
+        D_8010F710_modesel[i].unk_18 = 0xFF;
+    }
+}
 
 s16 func_80105D10_modesel(s32 arg0) {
-    return D_8010FE10_modesel[arg0];
+    return D_8010FE10_modesel[arg0].id;
 }
 
 s16 func_80105D24_modesel(s32 arg0) {
@@ -214,18 +229,18 @@ s16 func_80105D24_modesel(s32 arg0) {
 }
 
 void func_80105D40_modesel(s32 arg0, s32 arg1) {
-    D_8010FE10_modesel[arg0] = func_8000B838_main(arg1);
+    D_8010FE10_modesel[arg0].id = func_8000B838_main(arg1);
 }
 
 void func_80105D78_modesel(s32 index) {
-    if (D_8010FE10_modesel[index] != -1) {
-        HuSprKill(D_8010FE10_modesel[index]);
+    if (D_8010FE10_modesel[index].id != -1) {
+        HuSprKill(D_8010FE10_modesel[index].id);
     }
-    D_8010FE10_modesel[index] = -1;
+    D_8010FE10_modesel[index].id = -1;
 }
 
 void func_80105DD0_modesel(s32 index, s32 sprite) {
-    D_8010F710_modesel[index].unk_00 = InitEspriteSlot(D_8010FE10_modesel[(s16)sprite], 0, 0);
+    D_8010F710_modesel[index].unk_00 = InitEspriteSlot(D_8010FE10_modesel[(s16)sprite].id, 0, 0);
     func_8010601C_modesel(index, 160, 120);
 }
 
