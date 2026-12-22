@@ -19,7 +19,7 @@ typedef struct NameModelWork {
     /* 0x0C */ s32 unk0C;
 } NameModelWork;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DC800_name_81);
+extern Vec D_80102B58_name_81;
 
 typedef struct NameEffectArgs {
     /* 0x00 */ s32 unk00;
@@ -30,6 +30,51 @@ typedef struct NameEffectArgs {
     /* 0x14 */ s32 unk14;
     /* 0x18 */ char unk18[8];
 } NameEffectArgs; // sizeof 0x20
+
+extern Object *D_80102AD0_name_81[];
+
+void func_800DC800_name_81(void) {
+    NameEffectArgs *work = HuPrcCurrentGet()->user_data;
+    s32 modelNo = work->unk00;
+    s32 count = work->unk04;
+    Vec *src = work->pos;
+    f32 scale = work->scale;
+    s32 delay = work->unk10;
+    s32 mode = work->unk14;
+    Vec pos;
+    Vec ofs[6] = {
+        { 0.0f, 2.0f, 0.0f },
+        { 8.0f, 4.0f, 8.0f },
+        { -8.0f, -2.0f, -8.0f },
+        { 8.0f, 6.0f, -8.0f },
+        { -8.0f, 0.0f, 8.0f },
+        { 0.0f, 10.0f, 0.0f },
+    };
+    s32 i;
+
+    HuVecCopy3F(&pos, src);
+    for (i = 0; i < count; i++) {
+        D_80102AD0_name_81[i] = func_800D8010_name_81(modelNo, NULL);
+        if (mode == 0) {
+            func_8001C8E4_main(D_80102AD0_name_81[i]->omObj1->model[0], 0x800);
+            func_8001C258_main(D_80102AD0_name_81[i]->omObj1->model[0], 0x180, 0);
+            func_8001C448_main(D_80102AD0_name_81[i]->omObj1->model[0]);
+        }
+        func_800D8944_name_81(D_80102AD0_name_81[i]);
+        func_8001C814_main(D_80102AD0_name_81[i]->omObj1->model[0], 2, 0);
+        HuVecCopy3F(&D_80102AD0_name_81[i]->coords, &pos);
+        D_80102AD0_name_81[i]->coords.x += scale * ofs[i % 6].x;
+        D_80102AD0_name_81[i]->coords.y += scale * ofs[i % 6].y;
+        D_80102AD0_name_81[i]->coords.z += scale * ofs[i % 6].z;
+        HuPrcSleep(delay);
+    }
+    func_800EFABC_name_81(D_80102AD0_name_81[i - 1]);
+    for (i = 0; i < count; i++) {
+        func_800D8F3C_name_81(D_80102AD0_name_81[i]);
+    }
+    omDelPrcObj(NULL);
+}
+
 void func_800DC800_name_81(void);
 
 Process *func_800DCA64_name_81(s32 arg0, s32 arg1, Vec *pos, f32 scale, s32 arg4) {
@@ -92,7 +137,6 @@ void func_800DD30C_name_81(s32 mdl) {
     }
 }
 
-
 s32 func_800DD3B4_name_81(s32 model) {
     if (D_800CCF58_main[HmfModelData[model].unk02].unk02 <= HmfModelData[model].unk40) {
         return 1;
@@ -131,8 +175,40 @@ void func_800DD59C_name_81(s16 model, s32 a, s32 b) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD5CC_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD75C_name_81);
+void func_800DD75C_name_81(s16 modelId) {
+    HmfModelData_UnkBC_Struct *st;
+    u16 n;
+    HmfData *hmf;
+    HmfModelData_UnkBC_Unk58_Struct *p;
+    s16 i;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/C45D0", D_80102300_name_81);
+    hmf = HmfModelData[modelId].hmf;
+    st = HmfModelData[modelId].unkBC;
+    n = hmf->unk1A;
+    if (st->unk02 == 0) {
+        st->unk04 &= ~4;
+        p = st->unk58;
+        for (i = 0; i < (s16)n; i++, p++) {
+            p->unk08 = p->unk24 = p->unk28 = p->unk2C = p->unk0C = p->unk10 = p->unk14 = 0.0f;
+            p->unk04 = 1.0f;
+        }
+        st->unk02++;
+    }
+    p = st->unk58;
+    for (i = 0; i < (s16)n; i++, p++) {
+        if (p->unk08 > 0.0f) {
+            p->unk0C = sindf(p->unk20) * p->unk18 / 20.0f + D_80102B58_name_81.x + 142.0f;
+            p->unk10 += p->unk1C;
+            p->unk14 = cosdf(p->unk20) * p->unk18 / 20.0f + D_80102B58_name_81.z;
+            p->unk20 = (400.0f - p->unk18) / 20.0f * st->unk0C + p->unk20;
+            if (p->unk20 > 360.0f) {
+                p->unk20 -= 360.0f;
+            }
+            p->unk08 -= 0.015f;
+        } else {
+            p->unk08 = 0.0f;
+        }
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/C45D0", D_80102348_name_81);
