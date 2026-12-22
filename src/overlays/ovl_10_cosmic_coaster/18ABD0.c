@@ -7,7 +7,9 @@ extern s16 D_8010C3BC_cosmic_coaster;
 void func_80105DAC_cosmic_coaster(omObjData *obj);
 
 typedef struct CosmicCoasterSlots {
-    /* 0x00 */ char unk00[0x1C];
+    /* 0x00 */ u16 spr[6];
+    /* 0x0C */ u16 shadow[6];
+    /* 0x18 */ u16 timer[2];
     /* 0x1C */ u16 used[6];
 } CosmicCoasterSlots;
 
@@ -1119,8 +1121,6 @@ s16 func_8010923C_cosmic_coaster(CosmicCoasterSlots *slots) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_10_cosmic_coaster/18ABD0", func_80109290_cosmic_coaster);
-
 typedef struct CcFlyWork {
     /* 0x00 */ u16 type;
     /* 0x02 */ char unk02[2];
@@ -1132,6 +1132,76 @@ typedef struct CcFlyWork {
     /* 0x14 */ f32 vx;
     /* 0x18 */ f32 vy;
 } CcFlyWork;
+
+void func_801096A8_cosmic_coaster(omObjData *);
+
+void func_80109290_cosmic_coaster(omObjData *obj) {
+    CosmicCoasterSlots *slots = obj->data;
+    CcFlyWork *work;
+    omObjData *fly;
+    f32 angle;
+    f32 x;
+    f32 y;
+    s32 i;
+    s16 slot;
+    u8 r;
+
+    for (i = 0; i < 2; i++) {
+        if (--slots->timer[i] == 0) {
+            slots->timer[i] = rand8() % 121 + 120;
+            slot = func_8010923C_cosmic_coaster(slots);
+            if (slot != -1) {
+                fly = omAddObj(0x28, 0, 0, -1, func_801096A8_cosmic_coaster);
+                work = fly->data = HuMemAllocTag(sizeof(CcFlyWork), 0x7918);
+                work->type = i;
+                r = rand8();
+                angle = r * rand8() % 1801;
+                angle /= 10.0f;
+                if (angle >= 60.0f && angle <= 120.0f) {
+                    if (angle > 90.0f) {
+                        angle = 120.0f;
+                    } else {
+                        angle = 60.0f;
+                    }
+                }
+                x = cosdf(angle) * 160.0f;
+                y = -(sindf(angle) * 160.0f + 80.0f);
+                if (i == 0) {
+                    if (x < -20.0f) {
+                        x = -20.0f;
+                    }
+                    if (x > 164.0f)
+                        x = 164.0f;
+                } else {
+                    x += 160.0f;
+                    if (x < 156.0f)
+                        x = 156.0f;
+                    if (x > 340.0f) {
+                        x = 180.0f;
+                    }
+                }
+                if (y < -20.0f) {
+                    y = -20.0f;
+                }
+                if (y > 80.0f) {
+                    y = 80.0f;
+                }
+                work->x = x;
+                work->y = y;
+                work->vx = cosdf(angle - 180.0f) * 4.5f;
+                work->vy = -sindf(angle - 180.0f) * 4.5f;
+                work->active = (s16 *)&slots->used[slot];
+                work->spr = slots->spr[slot];
+                work->shadow = slots->shadow[slot];
+                func_8000BBD4_main(work->spr, work->x, work->y);
+                func_8000BB54_main(work->spr);
+                func_8000BBD4_main(work->shadow, work->x, work->y);
+                func_8000BB54_main(work->shadow);
+            }
+        }
+    }
+}
+
 void func_8000BF00_main(u16, f32);
 
 void func_801096A8_cosmic_coaster(omObjData *obj) {
