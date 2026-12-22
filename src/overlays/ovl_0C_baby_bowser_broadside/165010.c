@@ -1,12 +1,28 @@
 #include "common.h"
 
 typedef struct unk_80109EBC {
-    /* 0x00 */ char unk_00[8];
+    /* 0x00 */ s16 pad;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s32 unk_04;
     /* 0x08 */ u8 unk_08;
     /* 0x09 */ char unk_09[1];
     /* 0x0A */ s16 unk_0A;
     /* 0x0C */ s16 unk_0C;
-} unk_80109EBC;
+    /* 0x0E */ char unk_0E[2];
+    /* 0x10 */ s8 unk_10;
+    /* 0x11 */ char unk_11[0xF];
+    /* 0x20 */ s16 sfxOn;
+    /* 0x22 */ s16 sfx;
+    /* 0x24 */ char unk_24[0x24];
+    /* 0x48 */ s16 model;
+    /* 0x4A */ char unk_4A[2];
+    /* 0x4C */ f32 aimRot;
+    /* 0x50 */ f32 orbitRot;
+    /* 0x54 */ struct BroadsideSlot30 *slots;
+    /* 0x58 */ s16 cooldown;
+    /* 0x5A */ s16 team;
+    /* 0x5C */ char unk_5C[4];
+} unk_80109EBC; // sizeof 0x60
 
 void func_801059BC_baby_bowser_broadside(void);
 
@@ -28,8 +44,18 @@ void func_8010A81C_baby_bowser_broadside(void);
 void func_8010ACF8_baby_bowser_broadside(void);
 void func_8010B3B4_baby_bowser_broadside(void);
 
+typedef struct BroadsideTeam {
+    /* 0x00 */ s8 count;
+    /* 0x02 */ s16 members[3];
+    /* 0x08 */ f32 rot[2];
+    /* 0x10 */ s16 hits;
+    /* 0x12 */ char unk12[6];
+} BroadsideTeam; // sizeof 0x18
+extern BroadsideTeam *D_80110000_baby_bowser_broadside;
+extern unk_80109EBC *D_80110004_baby_bowser_broadside;
+
 typedef struct BroadsideCannon {
-    /* 0x00 */ char unk00[4];
+    /* 0x00 */ s32 flags;
     /* 0x04 */ f32 unk04;
     /* 0x08 */ char unk08[0x10];
     /* 0x18 */ s16 unk18;
@@ -37,23 +63,38 @@ typedef struct BroadsideCannon {
     /* 0x28 */ s32 unk28;
     /* 0x2C */ char unk2C[0xC];
     /* 0x38 */ f32 unk38;
-    /* 0x3C */ char unk3C[0x16];
+    /* 0x3C */ char unk3C[0x14];
+    /* 0x50 */ s16 model;
     /* 0x52 */ u8 unk52;
     /* 0x53 */ char unk53[5];
     /* 0x58 */ f32 dirX;
     /* 0x5C */ f32 dirZ;
-} BroadsideCannon;
+    /* 0x60 */ s8 unk60;
+    /* 0x61 */ s8 unk61;
+} BroadsideCannon; // sizeof 0x64
 extern BroadsideCannon *D_80110008_baby_bowser_broadside;
 
 typedef struct BroadsideShot {
-    /* 0x00 */ char unk00[0xC];
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ char unk04[8];
     /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec nextPos;
+    /* 0x24 */ char unk24[6];
+    /* 0x2A */ s16 unk2A;
+    /* 0x2C */ char unk2C[4];
+    /* 0x30 */ s16 unk30;
 } BroadsideShot;
 
 typedef struct BroadsideSlot30 {
     /* 0x00 */ s16 used;
     /* 0x02 */ s16 model;
-    /* 0x04 */ char unk04[0x24];
+    /* 0x04 */ f32 velX;
+    /* 0x08 */ f32 velY;
+    /* 0x0C */ f32 velZ;
+    /* 0x10 */ Vec pos;
+    /* 0x1C */ f32 startY;
+    /* 0x20 */ f32 time;
+    /* 0x24 */ f32 angle;
     /* 0x28 */ s16 unk28;
     /* 0x2A */ char unk2A[2];
     /* 0x2C */ BroadsideShot *shot;
@@ -107,7 +148,9 @@ typedef struct BroadsideModelGroup {
 typedef struct BroadsideTurnCtx {
     /* 0x00 */ char unk00[4];
     /* 0x04 */ s8 started;
-    /* 0x05 */ char unk05[0x17];
+    /* 0x05 */ char unk05[7];
+    /* 0x0C */ s8 unk0C;
+    /* 0x0D */ char unk0D[0xF];
     /* 0x1C */ s16 timer;
     /* 0x1E */ s16 unk1E;
     /* 0x20 */ char unk20[0xC];
@@ -118,6 +161,50 @@ typedef struct BroadsideTurnCtx {
 } BroadsideTurnCtx;
 void func_8010F6F8_baby_bowser_broadside(f32 *, f32 *);
 extern s16 D_8010FD60_baby_bowser_broadside;
+extern u8 D_800CB8B1_main[];
+extern u8 D_800D6A90_main;
+extern s16 D_800CDA7C_main[];
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+extern omObjData *D_800EC1C0_minigame[];
+extern omObjData *D_800EC598_minigame[];
+extern f32 D_8010FD64_baby_bowser_broadside;
+extern f32 D_8010FD68_baby_bowser_broadside;
+extern f32 D_8010FD6C_baby_bowser_broadside;
+extern s16 D_8010FD70_baby_bowser_broadside;
+extern s16 D_8010FD72_baby_bowser_broadside;
+extern s16 D_8010FD76_baby_bowser_broadside;
+extern s16 D_8010FD78_baby_bowser_broadside[];
+extern s16 D_8010FD84_baby_bowser_broadside[];
+extern s16 D_8011000C_baby_bowser_broadside;
+void func_8001E65C_main(s16, f32, f32, s32, s32);
+void func_8001F6BC_main(s16, u8, u8, u8, u8);
+void func_8001F6F8_main(s16, u8, u8, u8, u8);
+void func_800E18D8_minigame(void);
+void func_800E19F0_minigame(s8);
+void func_801062C4_baby_bowser_broadside(omObjData *);
+void func_80106288_baby_bowser_broadside(omObjData *);
+void func_80106E70_baby_bowser_broadside(omObjData *);
+void func_80107140_baby_bowser_broadside(omObjData *);
+void func_80107630_baby_bowser_broadside(void);
+void func_801076AC_baby_bowser_broadside(BroadsideFuncGroup *, BroadsideTurnCtx *);
+void func_80107854_baby_bowser_broadside(BroadsideFuncGroup *, BroadsideTurnCtx *);
+void func_80107A80_baby_bowser_broadside(BroadsideFuncGroup *, BroadsideTurnCtx *);
+void func_801081A4_baby_bowser_broadside(omObjData *, BroadsideExitWork *);
+void func_801087CC_baby_bowser_broadside(s16);
+void func_80108804_baby_bowser_broadside(f32);
+void func_80108860_baby_bowser_broadside(BroadsideFuncGroup *, BroadsideTurnCtx *);
+void func_801098F8_baby_bowser_broadside(BroadsideSlot30 *);
+s16 func_80109970_baby_bowser_broadside(unk_80109EBC *);
+void func_801099D4_baby_bowser_broadside(omObjData *, BroadsideSlot30 *, f32, s16);
+void func_80109D2C_baby_bowser_broadside(BroadsideFuncGroup *, BroadsideTurnCtx *);
+void func_80109EB0_baby_bowser_broadside(unk_80109EBC *, s16, u8);
+void func_80109EBC_baby_bowser_broadside(unk_80109EBC *, s16);
+void func_80109F64_baby_bowser_broadside(omObjData *, s8, s32, s32);
+void func_8010A0B4_baby_bowser_broadside(s8, s32, void *, void *, s32);
+s16 func_8010AFF4_baby_bowser_broadside(s32);
+void func_8010B098_baby_bowser_broadside(s16, f32, f32, f32, u8 *);
+void func_8010E0B0_baby_bowser_broadside(BroadsideShot *);
 
 void func_801059A0_baby_bowser_broadside(void) {
     func_801059BC_baby_bowser_broadside();
@@ -157,7 +244,34 @@ void func_801059BC_baby_bowser_broadside(void) {
     func_80045010_main(D_8010FEDC_baby_bowser_broadside, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80105B94_baby_bowser_broadside);
+void func_80105B94_baby_bowser_broadside(void) {
+    s8 i;
+    s8 j;
+    f32 base;
+
+    D_80110008_baby_bowser_broadside = HuMemAllocTag(sizeof(BroadsideCannon), 0x7918);
+    memset(D_80110008_baby_bowser_broadside, 0, sizeof(BroadsideCannon));
+    D_80110004_baby_bowser_broadside = HuMemAllocTag(4 * sizeof(unk_80109EBC), 0x7918);
+    memset(D_80110004_baby_bowser_broadside, 0, 4 * sizeof(unk_80109EBC));
+    for (i = 0; i < 4; i++) {
+        D_80110004_baby_bowser_broadside[i].slots = HuMemAllocTag(3 * sizeof(BroadsideSlot30), 0x7918);
+        memset(D_80110004_baby_bowser_broadside[i].slots, 0, 3 * sizeof(BroadsideSlot30));
+    }
+    D_80110000_baby_bowser_broadside = HuMemAllocTag(2 * sizeof(BroadsideTeam), 0x7918);
+    memset(D_80110000_baby_bowser_broadside, 0, 2 * sizeof(BroadsideTeam));
+    i = rand16() % 4;
+    D_80110000_baby_bowser_broadside[0].rot[0] = base = i * 90.0f;
+    D_80110000_baby_bowser_broadside[0].rot[1] = base + 180.0f;
+    D_80110000_baby_bowser_broadside[1].rot[0] = base + 90.0f;
+    D_80110000_baby_bowser_broadside[1].rot[1] = base + 270.0f;
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            while (D_80110000_baby_bowser_broadside[i].rot[j] >= 360.0f) {
+                D_80110000_baby_bowser_broadside[i].rot[j] -= 360.0f;
+            }
+        }
+    }
+}
 
 void func_80105DE4_baby_bowser_broadside(omObjData *obj) {
     if (D_800D530C_main == 1) {
@@ -191,7 +305,48 @@ void func_80105E88_baby_bowser_broadside(void) {
     func_8010A2C4_baby_bowser_broadside(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80105F64_baby_bowser_broadside);
+void func_80105F64_baby_bowser_broadside(omObjData *obj) {
+    s16 count[2];
+    s16 i;
+    s16 j;
+
+    func_800E18D8_minigame();
+    func_800E19F0_minigame(1);
+    func_80109F64_baby_bowser_broadside(NULL, 0, 0, 4);
+    func_8010A0B4_baby_bowser_broadside(0, 0, NULL, func_80107630_baby_bowser_broadside, 0);
+    obj->work[1] = 1;
+    func_80109F64_baby_bowser_broadside(obj, obj->work[1], 0, 6);
+    D_800EC1C0_minigame[0] = omAddObj(10, 1, 0, -1, func_801062C4_baby_bowser_broadside);
+    D_800EC1C0_minigame[1] = omAddObj(10, 1, 0, -1, func_80106E70_baby_bowser_broadside);
+    omSetStatBit(D_800EC1C0_minigame[1], 0xA0);
+    count[0] = count[1] = 0;
+    for (i = 0; i < 4; i++) {
+        if (D_800CB8B1_main[i] >= 2 || count[0] >= 3 || count[1] >= 3) {
+            for (j = 0; j < 4; j++) {
+                D_800CB8B1_main[j] = GwPlayer[j].group;
+            }
+            break;
+        }
+        count[D_800CB8B1_main[i]]++;
+    }
+    for (i = 0; i < 4; i++) {
+        BroadsideTeam *team;
+
+        D_80110004_baby_bowser_broadside[i].team = D_800CB8B1_main[i];
+        team = &D_80110000_baby_bowser_broadside[D_80110004_baby_bowser_broadside[i].team];
+        D_80110004_baby_bowser_broadside[i].unk_10 = team->count;
+        team->members[team->count++] = i;
+    }
+    for (i = 0; i < 4; i++) {
+        D_800EC598_minigame[i] = omAddObj(300, 9, 41, -1, func_80107140_baby_bowser_broadside);
+    }
+    D_80110008_baby_bowser_broadside->flags = 1;
+    D_80110008_baby_bowser_broadside->unk04 = 900.0f;
+    func_8010A0B4_baby_bowser_broadside(obj->work[1], 0xFFFF, NULL, func_801076AC_baby_bowser_broadside, 0);
+    func_8010A0B4_baby_bowser_broadside(obj->work[1], 15, NULL, func_80107A80_baby_bowser_broadside, 0);
+    WipeCreateIn(0xFF, 16);
+    obj->func = func_80106288_baby_bowser_broadside;
+}
 
 void func_80106288_baby_bowser_broadside(omObjData *obj) {
     func_8010A2C4_baby_bowser_broadside((s8)obj->work[1]);
@@ -220,7 +375,25 @@ void func_80106E70_baby_bowser_broadside(omObjData *obj) {
     obj->func = func_80106EC4_baby_bowser_broadside;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80106EC4_baby_bowser_broadside);
+void func_80106EC4_baby_bowser_broadside(omObjData *obj) {
+    func_8001E65C_main(obj->model[0], sindf(D_8010FD64_baby_bowser_broadside) * 15.0f, -D_8010FD68_baby_bowser_broadside, 64, 64);
+    func_8001F6BC_main(obj->model[0], cosdf(D_8010FD6C_baby_bowser_broadside) * 32.0f + 32.0f, 0, 0, cosdf(D_8010FD6C_baby_bowser_broadside) * 32.0f + 32.0f);
+    func_8001F6F8_main(obj->model[0], 64, 32, 32, 0);
+    if (func_80049F98_main() + D_800D6A90_main == 0) {
+        D_8010FD64_baby_bowser_broadside += 0.5f;
+        if (D_8010FD64_baby_bowser_broadside >= 360.0f) {
+            D_8010FD64_baby_bowser_broadside -= 360.0f;
+        }
+        D_8010FD68_baby_bowser_broadside += 0.2f;
+        if (D_8010FD68_baby_bowser_broadside >= 64.0f) {
+            D_8010FD68_baby_bowser_broadside -= 64.0f;
+        }
+        D_8010FD6C_baby_bowser_broadside += 2.4f;
+        if (D_8010FD6C_baby_bowser_broadside >= 360.0f) {
+            D_8010FD6C_baby_bowser_broadside -= 360.0f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80107140_baby_bowser_broadside);
 
@@ -257,12 +430,80 @@ void func_80107A00_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTur
     }
 }
 
+void func_80107A80_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTurnCtx *ctx) {
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80107A80_baby_bowser_broadside);
+    if (ctx->started == 0) {
+        D_8011000C_baby_bowser_broadside = HuAudFXPlay(0x35C);
+        func_8004AAD0_main(D_8011000C_baby_bowser_broadside, 0x40);
+        ctx->timer = 0;
+        ctx->started = 1;
+    }
+    switch (++ctx->timer) {
+        case 20:
+            GMesCreate(5);
+            HuAudFXPlay(0xE);
+            break;
+        case 40:
+            D_8010FD70_baby_bowser_broadside = 1;
+            break;
+        default:
+            if (D_8010FD70_baby_bowser_broadside == 1 && GMesStatGet() == 2) {
+                for (i = 0; i < 4; i++) {
+                    if (GwPlayer[i].stat & 1) {
+                        func_8010A0B4_baby_bowser_broadside(i + 3, 0, &D_80110004_baby_bowser_broadside[i], func_80108860_baby_bowser_broadside, 0);
+                    }
+                }
+                func_8010A0B4_baby_bowser_broadside(group->object->work[1], 15, NULL, func_80107854_baby_bowser_broadside, 0);
+                D_80110008_baby_bowser_broadside->unk38 = 0.5f;
+                D_80110008_baby_bowser_broadside->flags = 2;
+                func_8010A158_baby_bowser_broadside((s8)group->object->work[1], ctx);
+            }
+            break;
+    }
+    if (D_8010FD72_baby_bowser_broadside == 0 && GMesStatGet() != 0) {
+        HuAudSeqPlay(0x30);
+        D_8010FD72_baby_bowser_broadside = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80107C64_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80107FE0_baby_bowser_broadside);
+void func_80107FE0_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTurnCtx *ctx) {
+    s16 i;
+
+    if (ctx->started == 0) {
+        if (++ctx->timer >= 41) {
+            ctx->timer = 0;
+            for (i = 0; i < 4; i++) {
+                func_8010A0B4_baby_bowser_broadside(i + 3, 0xDFFF, &D_80110004_baby_bowser_broadside[i], func_80109D2C_baby_bowser_broadside, 0);
+            }
+            ctx->started = 1;
+        }
+    } else if (D_8010FD76_baby_bowser_broadside == 0) {
+        if (GMesStatGet() == 0) {
+            D_8010FD76_baby_bowser_broadside = 1;
+        }
+    } else if (D_8010FD76_baby_bowser_broadside >= 2) {
+        if (GMesStatGet() == 0) {
+            D_8010FD76_baby_bowser_broadside = 3;
+        }
+        if (D_8010FD76_baby_bowser_broadside == 3 && ++ctx->timer >= 15) {
+            func_8010A0B4_baby_bowser_broadside(group->object->work[1], 0, NULL, func_801081A4_baby_bowser_broadside, 0);
+            func_8010A158_baby_bowser_broadside((s8)group->object->work[1], ctx);
+        }
+    } else {
+        if (++ctx->timer == 15) {
+            GMesCreate(0x20);
+            HuAudSeqPlay(0x6C);
+            D_8010FD60_baby_bowser_broadside = 1;
+        }
+        if (GMesStatGet() != 0) {
+            ctx->timer = 0;
+            D_8010FD76_baby_bowser_broadside = 2;
+        }
+    }
+}
 
 void func_801081A4_baby_bowser_broadside(omObjData *obj, BroadsideExitWork *work) {
     switch (work->state) {
@@ -298,7 +539,53 @@ void func_80108210_baby_bowser_broadside(BroadsideModelGroup *group) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108350_baby_bowser_broadside);
+void func_80108350_baby_bowser_broadside(BroadsideModelGroup *group, BroadsideTurnCtx *ctx) {
+    HmfModel *model = &HmfModelData[D_80110008_baby_bowser_broadside->model];
+    f32 fromX;
+    f32 fromZ;
+    f32 toX;
+    f32 toZ;
+    f32 t;
+
+    if (D_80110008_baby_bowser_broadside->flags & 2) {
+        fromX = D_8010FD78_baby_bowser_broadside[D_80110008_baby_bowser_broadside->unk60];
+        fromZ = D_8010FD84_baby_bowser_broadside[D_80110008_baby_bowser_broadside->unk60];
+        toX = D_8010FD78_baby_bowser_broadside[D_80110008_baby_bowser_broadside->unk61];
+        toZ = D_8010FD84_baby_bowser_broadside[D_80110008_baby_bowser_broadside->unk61];
+        t = ctx->timer / 50.0f;
+        t = sindf(t * 90.0f);
+        if (t > 1.0f) {
+            t = 1.0f;
+        }
+        model->pos.x = fromX + (toX - fromX) * t;
+        model->pos.z = fromZ + (toZ - fromZ) * t;
+        if (++ctx->timer >= 51) {
+            model->pos.x = toX;
+            model->pos.z = toZ;
+            D_80110008_baby_bowser_broadside->unk60 = D_80110008_baby_bowser_broadside->unk61;
+            ctx->timer = 0;
+            while (TRUE) {
+                D_80110008_baby_bowser_broadside->unk61 = rand16() % 5;
+                if (D_80110008_baby_bowser_broadside->unk60 == D_80110008_baby_bowser_broadside->unk61) {
+                    continue;
+                }
+                if (D_80110008_baby_bowser_broadside->unk60 == 0) {
+                    break;
+                }
+                if (D_80110008_baby_bowser_broadside->unk60 - D_80110008_baby_bowser_broadside->unk61 > 0) {
+                    if (D_80110008_baby_bowser_broadside->unk60 - D_80110008_baby_bowser_broadside->unk61 != 2) {
+                        break;
+                    }
+                } else if (D_80110008_baby_bowser_broadside->unk61 - D_80110008_baby_bowser_broadside->unk60 != 2) {
+                    break;
+                }
+            }
+        }
+        HmfModelData[group->modelIds[4]].pos.x = model->pos.x;
+        HmfModelData[group->modelIds[4]].pos.z = model->pos.z;
+        Hu3DModelPosSet(group->modelIds[5], model->pos.x, 450.0f, model->pos.z);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108614_baby_bowser_broadside);
 
@@ -319,11 +606,162 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", fun
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80109058_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_8010913C_baby_bowser_broadside);
+void func_8010913C_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTurnCtx *ctx) {
+    unk_80109EBC *player = ctx->anim;
+    f32 from;
+    f32 to;
+    f32 stickX;
+    f32 stickY;
+    f32 angle;
+    s16 shot;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80109434_baby_bowser_broadside);
+    if (D_80110008_baby_bowser_broadside->flags & 2) {
+        if (--player->cooldown < 0) {
+            player->cooldown = 0;
+        }
+        if ((u16)D_800CDA7C_main[player->pad] & 0x8000) {
+            if (player->cooldown == 0 && player->unk_10 == 0) {
+                player->unk_10 = 1;
+                shot = func_80109970_baby_bowser_broadside(player);
+                if (shot != -1) {
+                    if (ctx->unk0C != 0) {
+                        ctx->unk0C = 0;
+                        func_80109EB0_baby_bowser_broadside(player, 40, 1);
+                    } else {
+                        ctx->unk0C = 1;
+                        func_80109EB0_baby_bowser_broadside(player, 39, 1);
+                    }
+                    func_801087CC_baby_bowser_broadside(player->model);
+                    func_80109EBC_baby_bowser_broadside(player, 38);
+                    player->cooldown = 10;
+                    player->unk_04 |= shot + 1;
+                }
+            }
+        } else {
+            player->unk_10 = 0;
+        }
+        stickX = D_800CBB6E_main[player->pad];
+        stickY = D_800D20A1_main[player->pad];
+        if ((stickX == 0.0f) & (stickY == 0.0f)) {
+            if (player->sfxOn != 0) {
+                player->sfxOn = 0;
+                HuAudFXStop(player->sfx);
+            }
+        } else {
+            angle = atan2df(stickY, stickX) + 90.0f;
+            if (angle >= 360.0f) {
+                angle -= 360.0f;
+            }
+            from = player->aimRot;
+            to = angle;
+            func_8010F6F8_baby_bowser_broadside(&from, &to);
+            if (!((from - to > 0.0f ? from - to : -(from - to)) < 5.0f)) {
+                if (from - to > 0.0f) {
+                    player->aimRot -= 2.0f;
+                } else if (from - to < 0.0f) {
+                    player->aimRot += 2.0f;
+                }
+            }
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801096E8_baby_bowser_broadside);
+void func_80109434_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTurnCtx *ctx) {
+    unk_80109EBC *player = ctx->anim;
+    omObjData *obj = group->object;
+    f32 from;
+    f32 to;
+    f32 x;
+    f32 z;
+
+    if (!(D_80110008_baby_bowser_broadside->flags & 4)) {
+        if (D_80110008_baby_bowser_broadside->unk04 < 600.0f) {
+            player->orbitRot -= D_80110008_baby_bowser_broadside->unk38;
+        }
+        if (player->orbitRot >= 360.0f) {
+            player->orbitRot -= 360.0f;
+        } else if (player->orbitRot < 0.0f) {
+            player->orbitRot += 360.0f;
+        }
+        x = sindf(player->orbitRot);
+        z = cosdf(player->orbitRot);
+        x *= 550.0f;
+        z *= 550.0f;
+        Hu3DModelPosSet(player->model, x, 400.0f, z);
+        obj->trans.x = x;
+        obj->trans.y = 455.0f;
+        obj->trans.z = z;
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y - 2.5f, obj->trans.z);
+        from = player->orbitRot + 180.0f;
+        if (from > 360.0f) {
+            from -= 360.0f;
+        }
+        if (player->aimRot >= 360.0f) {
+            player->aimRot -= 360.0f;
+        } else if (player->aimRot < 0.0f) {
+            player->aimRot += 360.0f;
+        }
+        to = player->aimRot;
+        func_8010F6F8_baby_bowser_broadside(&from, &to);
+        if (from - to > 30.0f) {
+            player->aimRot = from - 30.0f;
+            if (player->sfxOn != 0) {
+                player->sfxOn = 0;
+                HuAudFXStop(player->sfx);
+            }
+        } else if (from - to < -30.0f) {
+            player->aimRot = from + 30.0f;
+            if (player->sfxOn != 0) {
+                player->sfxOn = 0;
+                HuAudFXStop(player->sfx);
+            }
+        }
+        Hu3DModelRotSet(player->model, 0.0f, player->aimRot, 0.0f);
+        obj->rot.y = player->aimRot;
+    }
+}
+
+void func_801096E8_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTurnCtx *ctx) {
+    unk_80109EBC *player = ctx->anim;
+    omObjData *obj = group->object;
+    BroadsideSlot30 *slot = player->slots;
+    s16 i;
+    s16 id;
+
+    if (player->unk_04 & 0xFFFF) {
+        i = player->unk_04 & 0xFFFF;
+        func_801099D4_baby_bowser_broadside(obj, &player->slots[(s16)(i - 1)], player->aimRot, player->team);
+        player->unk_04 &= 0xFFFF0000;
+        HuAudFXPlay(0x35A);
+    }
+    for (i = 0; i < 3; i++, slot++) {
+        if (slot->used != 0) {
+            slot->shot->nextPos.x = slot->pos.x;
+            slot->shot->nextPos.y = slot->pos.y;
+            slot->shot->nextPos.z = slot->pos.z;
+            func_8010E0B0_baby_bowser_broadside(slot->shot);
+            slot->time += 1.0f;
+            slot->pos.y = slot->startY - slot->time * 2.45f;
+            if (slot->shot->unk2A != 0) {
+                func_801098F8_baby_bowser_broadside(slot);
+            } else if (slot->shot->unk30 != 0) {
+                HuAudFXPlay(0x35B);
+                func_801098F8_baby_bowser_broadside(slot);
+                id = func_8010AADC_baby_bowser_broadside(slot->unk28 + 2);
+                if (id != -1) {
+                    func_8010AB80_baby_bowser_broadside(id, slot->shot->pos.x, slot->shot->pos.y, slot->shot->pos.z, 0, 0, 0, 1.0f, 0.0f);
+                }
+                if (D_80110008_baby_bowser_broadside->flags & 2) {
+                    D_80110000_baby_bowser_broadside[player->team].hits++;
+                }
+                func_80108804_baby_bowser_broadside(slot->angle);
+            }
+            if (!(slot->shot->flags & 1)) {
+                func_801098F8_baby_bowser_broadside(slot);
+            }
+        }
+    }
+}
 
 void func_801098F8_baby_bowser_broadside(BroadsideSlot30 *slot) {
     func_8010AB80_baby_bowser_broadside(func_8010AADC_baby_bowser_broadside(slot->unk28), slot->shot->pos.x,
@@ -332,12 +770,11 @@ void func_801098F8_baby_bowser_broadside(BroadsideSlot30 *slot) {
     slot->used = 0;
 }
 
-
-s32 func_80109970_baby_bowser_broadside(omObjData *obj) {
+s16 func_80109970_baby_bowser_broadside(unk_80109EBC *player) {
     s16 i;
     BroadsideSlot30 *slots;
 
-    for (i = 0, slots = (BroadsideSlot30 *)obj->work[2]; i < 3; i++) {
+    for (i = 0, slots = player->slots; i < 3; i++) {
         if (slots[i].used == 0) {
             break;
         }
@@ -348,7 +785,47 @@ s32 func_80109970_baby_bowser_broadside(omObjData *obj) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_801099D4_baby_bowser_broadside);
+void func_801099D4_baby_bowser_broadside(omObjData *obj, BroadsideSlot30 *slot, f32 angle, s16 team) {
+    u8 color[4];
+    f32 sinA;
+    f32 cosA;
+    f32 x;
+    f32 z;
+    s16 id;
+
+    sinA = sindf(angle);
+    cosA = cosdf(angle);
+    x = sinA * 100.0f;
+    z = cosA * 100.0f;
+    Hu3DModelPosSet(slot->model, x + obj->trans.x, 500.0f, z + obj->trans.z);
+    slot->pos.x = slot->velX = sinA * 50.0f;
+    slot->pos.y = sindf(22.5f) * 30.000002f;
+    slot->pos.z = slot->velZ = cosA * 50.0f;
+    slot->startY = slot->pos.y;
+    slot->time = 0.0f;
+    slot->angle = angle;
+    slot->used = 1;
+    func_8001C258_main(slot->model, 4, 0);
+    x = sinA * 180.0f;
+    z = cosA * 180.0f;
+    slot->unk28 = team;
+    id = func_8010AFF4_baby_bowser_broadside(0);
+    if (id != -1) {
+        if (team == 0) {
+            color[0] = 255;
+            color[1] = 191;
+            color[2] = 191;
+            color[3] = 255;
+        } else {
+            color[0] = 165;
+            color[1] = 204;
+            color[2] = 229;
+            color[3] = 255;
+        }
+        func_8010B098_baby_bowser_broadside(id, x + obj->trans.x, 469.99997f, z + obj->trans.z, color);
+    }
+    omVibrate(obj->work[0], 10, 0, 10);
+}
 
 void func_80109BD8_baby_bowser_broadside(BroadsideFuncGroup *group, BroadsideTurnCtx *ctx) {
     unk_80109EBC *anim = ctx->anim;
