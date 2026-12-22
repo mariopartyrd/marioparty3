@@ -432,7 +432,83 @@ void func_80106538_dorrie_dip(void) {
     omSetRot(obj, 0.0f, 270.0f, 0.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3E_dorrie_dip/2DC4D0", func_80106668_dorrie_dip);
+extern s16 D_8010A1FE_dorrie_dip;
+void func_8001EF6C_main(s16, s16, char *);
+void func_80108A74_dorrie_dip(s16, char *, s16, Vec *);
+void func_8010971C_dorrie_dip(void);
+void func_80109E1C_dorrie_dip(s32);
+
+void func_80106668_dorrie_dip(omObjData *obj) {
+    Vec pos;
+    DorrieDipWork *work = obj->data;
+    DorrieDipAngleData *angles = D_8010A230_dorrie_dip->data;
+    DorrieDipFishWork *fish = D_8010A23C_dorrie_dip->data;
+    func_80108128_dorrie_dip_ObjData *other = D_8010A234_dorrie_dip->data;
+    s32 i;
+    s32 slot;
+    f32 time;
+
+    if (work->unk00 & 2) {
+        if (HmfModelData[obj->model[0]].unk40 == 50.0f && work->pos.y < 20.0f && D_8010A220_dorrie_dip == -1 && work->unk10 < 15) {
+            if (work->unk10 == 0) {
+                func_8001C814_main(obj->model[0], 8, 8);
+            }
+            for (i = 0; i < 6; i++) {
+                if (angles->angle[i] >= 265.0f && angles->angle[i] < 275.0f) {
+                    D_8010A220_dorrie_dip = i;
+                    omVibrate(D_8010A1FE_dorrie_dip, 10, 0, 10);
+                    break;
+                }
+            }
+            if (D_8010A220_dorrie_dip != -1) {
+                func_8001EF6C_main(D_8010A230_dorrie_dip->model[D_8010A220_dorrie_dip], obj->model[0], "item_hook");
+                func_8001C258_main(D_8010A230_dorrie_dip->model[D_8010A220_dorrie_dip], 0x4000, 0x4000);
+                func_8001C258_main(D_8010A230_dorrie_dip->model[D_8010A220_dorrie_dip + 6], 4, 4);
+                angles->flags[D_8010A220_dorrie_dip] &= ~1;
+                func_8001C814_main(obj->model[0], 8, 0);
+                if (D_8010A220_dorrie_dip == D_8010A200_dorrie_dip) {
+                    other->unk14 |= 4;
+                } else {
+                    slot = -1;
+                    for (i = 0; i < 5; i++) {
+                        if (fish->slot[i] == D_8010A220_dorrie_dip) {
+                            slot = i;
+                        }
+                    }
+                    fish->flags[slot] |= 4;
+                    HuAudFXPlay(0x4E6);
+                }
+            }
+            if (++work->unk10 == 15) {
+                func_8001C814_main(obj->model[0], 8, 0);
+            }
+        }
+    }
+    if (work->unk00 & 4) {
+        time = HmfModelData[obj->model[0]].unk40;
+        if ((time >= 28.0f) & (time < 30.0f)) {
+            HuAudFXPlay(0x4E3);
+        }
+        if (time >= D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02) {
+            work->unk00 &= ~4;
+            func_8001C624_main(obj->model[0], HmfModelData[D_8010A238_dorrie_dip->motion[0]].unk02, 0, 10, 0);
+            func_8001C814_main(obj->model[0], 2, 2);
+        }
+        if (HmfModelData[obj->model[0]].unk40 == 50.0f) {
+            func_8001C814_main(D_8010A224_dorrie_dip->model[1], 8, 0);
+            func_8001C814_main(D_8010A224_dorrie_dip->model[1], 2, 2);
+            func_8010971C_dorrie_dip();
+            func_801064FC_dorrie_dip();
+            for (i = 0; i < 6; i++) {
+                func_80109E1C_dorrie_dip(i);
+            }
+        }
+    }
+    func_80108A74_dorrie_dip(obj->model[0], "item_hook", (s32)HmfModelData[obj->model[0]].unk40, &pos);
+    work->pos.x = pos.x;
+    work->pos.y = pos.y;
+    work->pos.z = pos.z;
+}
 
 void func_80106BC0_dorrie_dip(void) {
     omAddPrcObj(func_80106BEC_dorrie_dip, 80, 0, 0);
@@ -1352,7 +1428,6 @@ void func_80109E1C_dorrie_dip(s32 index) {
     func_8001C814_main(D_8010A260_dorrie_dip->model[index], 2, 2);
 }
 
-
 void func_80109F00_dorrie_dip(void) {
     DorriePlayerWork *work = D_800EC598_minigame[0]->data;
     DorrieDipAngleData *angles = D_8010A230_dorrie_dip->data;
@@ -1371,4 +1446,3 @@ void func_80109F00_dorrie_dip(void) {
         }
     }
 }
-
