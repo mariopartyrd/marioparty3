@@ -1703,7 +1703,35 @@ f32 func_8010AC04_fowl_play(Vec *a, Vec *b, Vec *dir) {
     return t;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AC88_fowl_play);
+f32 func_8010AC88_fowl_play(Vec *point, Vec *start, Vec *end, Vec *out) {
+    Vec dir;
+    f32 t;
+
+    if (func_8010AA64_fowl_play(start, end) == 0.0f) {
+        out->x = start->x;
+        out->y = start->y;
+        out->z = start->z;
+        return func_8010AA64_fowl_play(point, start);
+    }
+    dir.x = end->x - start->x;
+    dir.y = end->y - start->y;
+    dir.z = end->z - start->z;
+    t = func_8010AC04_fowl_play(point, start, &dir);
+    if (t <= 0.0) {
+        out->x = start->x;
+        out->y = start->y;
+        out->z = start->z;
+    } else if (t >= 1.0) {
+        out->x = end->x;
+        out->y = end->y;
+        out->z = end->z;
+    } else {
+        out->x = t * dir.x + start->x;
+        out->y = t * dir.y + start->y;
+        out->z = t * dir.z + start->z;
+    }
+    return func_8010AA64_fowl_play(point, out);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AE10_fowl_play);
 

@@ -611,7 +611,6 @@ void func_80108F9C_baby_bowser_bonkers(BonkersBlock *block) {
     }
 }
 
-
 typedef struct BonkersStart {
     /* 0x00 */ char pad0[2];
     /* 0x02 */ s16 model;
@@ -670,7 +669,36 @@ BonkersEntry *func_8010919C_baby_bowser_bonkers(s32 index) {
     return &D_8010BC60_baby_bowser_bonkers[index];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_801091D4_baby_bowser_bonkers);
+void func_801091D4_baby_bowser_bonkers(f32 x, f32 z, BonkersEntry **list) {
+    s32 i;
+    s32 j;
+    HmfModel *a;
+    HmfModel *b;
+    BonkersEntry *tmp;
+    f32 dist;
+    f32 dx;
+    f32 dz;
+
+    for (i = 0; i < 14; i++) {
+        list[i] = &D_8010BC60_baby_bowser_bonkers[i];
+    }
+    for (i = 0; i < 13; i++) {
+        for (j = i + 1; j < 14; j++) {
+            a = &HmfModelData[list[i]->model];
+            b = &HmfModelData[list[j]->model];
+            dx = a->pos.x - x;
+            dz = a->pos.z - z;
+            dist = sqrtf(dx * dx + dz * dz);
+            dx = b->pos.x - x;
+            dz = b->pos.z - z;
+            if (sqrtf(dx * dx + dz * dz) < dist) {
+                tmp = list[i];
+                list[i] = list[j];
+                list[j] = tmp;
+            }
+        }
+    }
+}
 
 s32 func_80109388_baby_bowser_bonkers(BonkersEntry *entry, s32 time) {
     if (entry->unk08 != 0) {

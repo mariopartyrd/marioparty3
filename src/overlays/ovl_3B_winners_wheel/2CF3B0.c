@@ -325,6 +325,12 @@ void func_80109388_winners_wheel(void);
 void func_8010985C_winners_wheel(void);
 extern s8 D_8010A266_winners_wheel;
 extern s32 D_8010A468_winners_wheel[];
+typedef struct WheelSpr24 {
+    /* 0x00 */ s16 model;
+    /* 0x02 */ char unk02[0x22];
+} WheelSpr24; // sizeof 0x24
+extern WheelSpr24 *D_800CBB60_main;
+void func_80109A18_winners_wheel(omObjData *);
 extern s32 D_8010A490_winners_wheel;
 
 void func_80105FE4_winners_wheel(omObjData *obj) {
@@ -981,7 +987,49 @@ void func_801095E4_winners_wheel(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_8010985C_winners_wheel);
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A2E8_winners_wheel);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A308_winners_wheel);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A328_winners_wheel);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A3A8_winners_wheel);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A3C8_winners_wheel);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A3E8_winners_wheel);
+
+INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A408_winners_wheel);
+
+void func_8010985C_winners_wheel(void) {
+    s32 files[16] = { 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60 };
+    omObjData *obj;
+    WwSeatWork *work;
+    void *data;
+    s16 spr;
+
+    obj = omAddObj(254, 1, 0, -1, func_80109A18_winners_wheel);
+    obj->data = HuMemAllocTag(sizeof(WwSeatWork), 0x7918);
+    D_8010A4A8_winners_wheel = obj;
+    work = obj->data;
+    if (D_8010A480_winners_wheel == 17) {
+        data = DataRead(0x5C0007);
+    } else {
+        data = DataRead(files[D_8010A468_winners_wheel[D_8010A480_winners_wheel]] | 0x210000);
+    }
+    spr = HmfSprModelCreate(data, 0x69D, 8);
+    DataClose(data);
+    obj->model[0] = D_800CBB60_main[spr].model;
+    work->pos.x = 0.0f;
+    work->pos.y = 0.0f;
+    work->pos.z = 2.0f;
+    work->angle = 0.0f;
+    work->rotX = 180.0f;
+    work->flags = 0;
+    omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
+    omSetSca(obj, 2.2f, 2.2f, 1.0f);
+    func_8001C258_main(obj->model[0], 4, 4);
+}
 
 void func_80109A18_winners_wheel(omObjData *obj) {
     WwSeatWork *work = obj->data;
@@ -1126,19 +1174,3 @@ void func_8010A190_winners_wheel(void) {
     Center.y = -21.9f;
     Center.z = -253.6f;
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A2E8_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A308_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A328_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A3A8_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A3C8_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A3E8_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A408_winners_wheel);
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", D_8010A420_winners_wheel);

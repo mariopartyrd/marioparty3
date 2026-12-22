@@ -12,7 +12,16 @@ typedef struct StormChasersCCC0 {
     /* 0x1E */ s16 unk1E;
 } StormChasersCCC0; // sizeof 0x20
 extern StormChasersCCC0 D_8010CCC0_storm_chasers;
+typedef struct StormGhost {
+    /* 0x00 */ s32 state;
+    /* 0x04 */ f32 scroll;
+    /* 0x08 */ f32 alpha;
+} StormGhost;
 extern s32 D_8010CF20_storm_chasers;
+extern f32 D_8010CF24_storm_chasers;
+extern f32 D_8010CF28_storm_chasers;
+extern u8 D_800D6A90_main;
+void func_8001E888_main(s16, f32, f32, s32, s32, char *, s32);
 extern s32 D_8010CCA0_storm_chasers;
 extern s32 D_8010CCA4_storm_chasers;
 extern s32 fontcolor;
@@ -213,9 +222,7 @@ extern f32 D_8010C8E0_storm_chasers[][5];
 void func_800335BC_main(char *, void *);
 void func_801075F8_storm_chasers(omObjData *);
 extern omObjData *D_8010CCD8_storm_chasers;
-extern u8 D_8010CF1C_storm_chasers[];
-extern s32 D_8010CF24_storm_chasers;
-extern f32 D_8010CF28_storm_chasers;
+extern u16 D_8010CF1C_storm_chasers[];
 extern omObjData *D_8010CF2C_storm_chasers;
 
 void func_8010B1B0_storm_chasers(omObjData *obj);
@@ -720,7 +727,29 @@ void func_801075C4_storm_chasers(void) {
     omAddObj(170, 2, 1, -1, func_8010746C_storm_chasers);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_801075F8_storm_chasers);
+void func_801075F8_storm_chasers(omObjData *obj) {
+    StormGhost *ghost = (StormGhost *)&D_8010CF20_storm_chasers;
+    StormChasersCCC0 *storm;
+
+    if (ghost->state != -1 && (storm = &D_8010CCC0_storm_chasers)->unk00 != -1) {
+        if (func_80049F98_main() + D_800D6A90_main == 0) {
+            D_8010CF24_storm_chasers -= 4.0f;
+        }
+        func_8001E888_main(obj->model[0], 0.0f, ghost->scroll, D_8010CF1C_storm_chasers[0], D_8010CF1C_storm_chasers[1], "247_1-ame", 0);
+        obj->trans.x = storm->unk18->trans.x;
+        obj->trans.y = 0.0f;
+        obj->trans.z = storm->unk18->trans.z;
+        if (D_8010CCA0_storm_chasers >= 3) {
+            ghost->alpha -= 20.0f;
+            if (ghost->alpha < 0.0f) {
+                ghost->alpha = 0.0f;
+                func_8001C258_main(obj->model[0], 4, 4);
+            } else {
+                func_8001F9E4_main(obj->model[0], ghost->alpha);
+            }
+        }
+    }
+}
 
 void func_801077A0_storm_chasers(omObjData *obj) {
     s32 none;
@@ -740,7 +769,7 @@ void func_801077A0_storm_chasers(omObjData *obj) {
         func_8001C8A8_main(obj->model[0], 1);
         obj->func = func_801075F8_storm_chasers;
         D_8010CF20_storm_chasers = 0;
-        D_8010CF24_storm_chasers = 0;
+        D_8010CF24_storm_chasers = 0.0f;
         D_8010CF28_storm_chasers = 255.0f;
         D_8010CF2C_storm_chasers = obj;
     }

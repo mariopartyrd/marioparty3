@@ -97,9 +97,10 @@ typedef struct RockinRacewaySprites {
     /* 0x06 */ s16 unk06;
     /* 0x08 */ s16 unk08;
     /* 0x0A */ s16 unk0A;
-    /* 0x0C */ char unk0C[4];
+    /* 0x0C */ s16 unk0C[2];
     /* 0x10 */ s16 unk10;
 } RockinRacewaySprites;
+extern s16 D_80111B7A_rockin_raceway;
 extern RockinRacewaySprites *D_80111B68_rockin_raceway;
 void func_80110C38_rockin_raceway(s16 *, void *, s32);
 
@@ -361,7 +362,12 @@ s32 func_8010A48C_rockin_raceway(u16 track, u16 index);
 
 extern s16 D_80111340_rockin_raceway[];
 extern s32 D_801115D8_rockin_raceway[];
-extern s32 D_80111B00_rockin_raceway[];
+typedef struct RacewayTime {
+    /* 0x00 */ s32 min[2];
+    /* 0x08 */ s32 sec[2];
+    /* 0x10 */ s32 frac[2];
+} RacewayTime; // sizeof 0x18
+extern RacewayTime D_80111B00_rockin_raceway[];
 extern s16 D_80111B76_rockin_raceway[];
 
 f32 func_8010E7E0_rockin_raceway(f32 a, f32 b, f32 c);
@@ -2187,7 +2193,27 @@ void func_8010A990_rockin_raceway(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010AAAC_rockin_raceway);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B124_rockin_raceway);
+void func_8010B124_rockin_raceway(void) {
+    s32 group;
+    s32 i;
+    s32 j;
+
+    D_80111B68_rockin_raceway->unk0C[0] = func_8010A4C0_rockin_raceway(0x31);
+    D_80111B68_rockin_raceway->unk0C[1] = func_8010A4C0_rockin_raceway(0x32);
+    D_80111B7A_rockin_raceway = 0;
+    for (i = 0; i < 2; i++) {
+        D_80111B76_rockin_raceway[i] = group = HuSprGrpCreate(8, 0);
+        for (j = 0; j < 8; j++) {
+            func_80054904_main(group, j, D_80111340_rockin_raceway[j], i * 12 + 28);
+            func_80055024_main(group, j, D_80111B68_rockin_raceway->unk0C[i], 0);
+            func_80054FF8_main(group, j, 0);
+            HuSprAttrSet(group, j, 0x1000);
+            func_800550F4_main(group, j, 0);
+        }
+        func_80054FF8_main(group, 2, 10);
+        func_80054FF8_main(group, 5, 11);
+    }
+}
 
 void func_8010B2B8_rockin_raceway(void) {
     f32 scale = 1.0f;
@@ -2205,7 +2231,7 @@ void func_8010B2B8_rockin_raceway(void) {
         }
         return;
     }
-    digits = D_80111B00_rockin_raceway;
+    digits = D_80111B00_rockin_raceway[0].min;
     for (i = 0; i < 2; i++) {
         group = D_80111B76_rockin_raceway[i];
         for (j = 0; j < 8; j++) {
@@ -2237,7 +2263,25 @@ void func_8010B2B8_rockin_raceway(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010B5DC_rockin_raceway);
+void func_8010B5DC_rockin_raceway(s32 *times) {
+    s32 part[3];
+    RacewayTime *time = D_80111B00_rockin_raceway;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        part[0] = times[i] / 1800;
+        times[i] -= part[0] * 1800;
+        part[1] = times[i] / 30;
+        times[i] -= part[1] * 30;
+        part[2] = times[i] / 30.0f * 99.0f;
+        time[i].min[0] = part[0] / 10;
+        time[i].min[1] = part[0] - time[i].min[0] * 10;
+        time[i].sec[0] = part[1] / 10;
+        time[i].sec[1] = part[1] - time[i].sec[0] * 10;
+        time[i].frac[0] = part[2] / 10;
+        time[i].frac[1] = part[2] - time[i].frac[0] * 10;
+    }
+}
 
 void func_8010B774_rockin_raceway(void) {
     HuCamera *cam;

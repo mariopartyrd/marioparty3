@@ -57,6 +57,10 @@ extern s16 D_8010C234_merry_go_chomp[];
 extern s16 D_8010C244_merry_go_chomp[];
 extern s8 D_8010C4B0_merry_go_chomp;
 extern s16 D_8010C4B2_merry_go_chomp;
+extern s8 D_8010C4BC_merry_go_chomp;
+extern omObjData *D_8010C4C8_merry_go_chomp;
+extern s16 D_8010DECA_merry_go_chomp;
+void func_801084C8_merry_go_chomp(void);
 extern s8 D_8010C4CE_merry_go_chomp;
 extern s8 D_8010DEC8_merry_go_chomp;
 void func_80105E0C_merry_go_chomp(f32, f32, f32, f32, f32 *, f32 *, f32 *, f32);
@@ -1636,9 +1640,50 @@ void func_8010BBD8_merry_go_chomp(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_8010BC30_merry_go_chomp);
+void func_8010BC30_merry_go_chomp(omObjData *obj) {
+    switch (D_8010C4BC_merry_go_chomp) {
+        case 0:
+            GMesCreate(7);
+            D_8010C4BC_merry_go_chomp = 1;
+            D_8010DECA_merry_go_chomp = 0;
+            break;
+        case 1:
+            if (GMesStatGet() == 0) {
+                D_8010C4BC_merry_go_chomp = 2;
+                D_8010C4B0_merry_go_chomp = 0;
+            }
+            if (++D_8010DECA_merry_go_chomp == 4) {
+                HuAudSeqPlay(0x34);
+            }
+            break;
+        case 2:
+            if (D_8010C4B0_merry_go_chomp == 9) {
+                func_801084C8_merry_go_chomp();
+            }
+            func_8010AF08_merry_go_chomp();
+            if (D_8010C4B0_merry_go_chomp == 10) {
+                GMesCreate(0x12);
+                func_80109604_merry_go_chomp();
+                HuAudSeqFadeOut(120);
+                D_8010C4B2_merry_go_chomp = 0;
+                D_8010C4BC_merry_go_chomp = 3;
+            }
+            break;
+        case 3:
+            if (GMesStatGet() == 0) {
+                if (++D_8010C4B2_merry_go_chomp == 15) {
+                    HuAudSeqPlay(0x65);
+                    func_80106B9C_merry_go_chomp(D_8010C4C8_merry_go_chomp, 9);
+                }
+                if (D_8010C4B2_merry_go_chomp == 113) {
+                    WipeCreateOut(0, 20);
+                    obj->func = func_8010BBA0_merry_go_chomp;
+                }
+            }
+            break;
+    }
+}
 
-extern s8 D_8010C4BC_merry_go_chomp;
 void func_80109420_merry_go_chomp(void);
 void func_8010BC30_merry_go_chomp(omObjData *);
 
