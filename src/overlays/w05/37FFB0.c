@@ -7558,7 +7558,7 @@ void func_8011ABEC_w05(s16 *spaces, s32 kind, s32 mode, s32 arg) {
 }
 
 extern Vec2f D_8011EF38_w05[];
-void func_800ED5E0_shared_board(Vec *, Vec *, Vec *, f32);
+Process *func_800ED5E0_shared_board(Vec *, Vec *, Vec *, f32);
 
 s32 func_8011AD34_w05(s32 which) {
     Vec pos[4];
@@ -7599,7 +7599,314 @@ s32 func_8011AD34_w05(s32 which) {
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w05/37FFB0", func_8011AEA4_w05);
+extern s32 D_801207C0_w05;
+extern Process *D_801207D0_w05;
+extern s32 D_8011E0D0_w05[];
+extern s32 D_8011E124_w05[];
+extern s32 D_8011E1C0_w05[];
+extern s32 D_8011E274_w05[];
+extern s16 *D_8011EF10_w05[];
+void func_80119F7C_w05(void);
+
+void func_8011AEA4_w05(void) {
+    GW_SYSTEM *sys = &GwSystem;
+    Vec pos;
+    GW_PLAYER *player;
+    Object *gate;
+    Object *cart;
+    SpaceData *space;
+    SpaceData *target;
+    s32 *tree;
+    s32 choice;
+    s32 type;
+    s32 i;
+
+    player = MBPlayerGet(-1);
+    D_801207C0_w05 = 0;
+    func_800DBEC0_shared_board(sys->current_player_index);
+    MBPlayerMotionSet(-1, -1, 2);
+    switch (MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+        case 0x96:
+            func_800ED20C_shared_board(-1, 8, 0x97);
+            space = MBMasuGet(0x6E);
+            target = MBMasuGet(0x97);
+            gate = D_801207C4_w05;
+            type = 0;
+            break;
+        case 0x7E:
+            func_800ED20C_shared_board(-1, 8, 0x7F);
+            space = MBMasuGet(0x80);
+            target = MBMasuGet(0x7F);
+            gate = D_801207C4_w05;
+            type = 1;
+            break;
+        case 0x70:
+            func_800ED20C_shared_board(-1, 8, 0x71);
+            space = MBMasuGet(0x72);
+            target = MBMasuGet(0x71);
+            gate = D_801207C8_w05;
+            type = 2;
+            break;
+        default:
+            func_800ED20C_shared_board(-1, 8, 0x85);
+            space = MBMasuGet(0x86);
+            target = MBMasuGet(0x85);
+            gate = D_801207C8_w05;
+            type = 3;
+            break;
+    }
+    HuPrcSleep(8);
+    if (GwPlayer[sys->current_player_index].coin < 5) {
+        MBDlgWinExec(8, 0xD01);
+        func_800DB884_shared_board(sys->current_player_index);
+        goto end;
+    }
+    HuAudFXPlay(0x1AE);
+retry:
+    MBDlgWinInsertCreate(8, 0xD00, 0, 0, 0, 0, 0);
+    switch (type) {
+        case 0:
+            tree = D_8011E0D0_w05;
+            break;
+        case 1:
+            tree = D_8011E124_w05;
+            break;
+        case 2:
+            tree = D_8011E1C0_w05;
+            break;
+        default:
+            tree = D_8011E274_w05;
+            break;
+    }
+    choice = func_801096DC_w05((s32)tree, 0);
+    MBDlgWinClose();
+    MBDlgWinKill();
+    switch (choice) {
+        case 0:
+            MBCoinChangeCreate(sys->current_player_index, -5);
+            MBCoinTakeCreate(sys->current_player_index, -5);
+            HuPrcSleep(30);
+            MBDlgWinExec(8, 0xD03);
+            break;
+        case 1:
+            MBDlgWinExec(8, 0xD02);
+            func_800DB884_shared_board(sys->current_player_index);
+            goto end;
+        default:
+            func_80106AB0_w05();
+            goto retry;
+    }
+    mbItemBtnF = 0;
+    D_800A12D8_main = 1;
+    MBStatusHideAll();
+    func_800E6FCC_shared_board();
+    HuVecCopy3F(&pos, &player->player_obj->coords);
+    MBCameraFocusModeSet(4);
+    MBCameraFocusVecSet(&pos);
+    HuPrcChildLink(HuPrcCurrentGet(), MBCameraZoomMotStart(1.2f));
+    HuPrcChildWait();
+    func_800EE688_shared_board(gate, 10.0f, -1.0f);
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&gate->coords, &space->coords, &gate->coords, 20));
+    MBPlayerMotionSet(-1, 0, 2);
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&player->player_obj->coords, &target->coords, &player->player_obj->coords, 20));
+    HuPrcChildWait();
+    func_800EE6C0_shared_board(gate);
+    HuAudFXPlay(0x1AE);
+    HuAudFXPlay(0x1AF);
+    MBPlayerMotionSet(-1, -1, 2);
+    func_800ED20C_shared_board(-1, 8, MBMasuLinkMasuIdGet(player->clink, player->cidx));
+    HuPrcSleep(8);
+    for (i = 0; i < 4; i++) {
+        D_801207B0_w05[i] = 0;
+    }
+    D_801207D0_w05 = omAddPrcObj(func_80117908_w05, 0x4800, 0, 0);
+    while (D_801207D0_w05->user_data == NULL) {
+        HuPrcVSleep();
+    }
+    D_801207B0_w05[sys->current_player_index] = 1;
+    switch (type) {
+        case 0:
+            space = MBMasuGet(0x92);
+            target = MBMasuGet(0x91);
+            break;
+        case 1:
+            space = MBMasuGet(0x91);
+            target = MBMasuGet(0x92);
+            break;
+        case 2:
+            space = MBMasuGet(0x90);
+            target = MBMasuGet(0x8F);
+            break;
+        default:
+            space = MBMasuGet(0x8F);
+            target = MBMasuGet(0x90);
+            break;
+    }
+    func_8011ABEC_w05(D_8011EF10_w05[type], type, 0, func_8011AD34_w05(type));
+    cart = MBModelCreate(0x4C, NULL);
+    D_801207CC_w05 = cart;
+    MBModelTempAllocFree(cart);
+    HuVecCopy3F(&cart->coords, &space->coords);
+    switch (type) {
+        case 0:
+            cart->coords.x += 0.8f;
+            HuVecCopyXYZ(&cart->rot, -1.0f, 0.0f, 0.0f);
+            break;
+        case 1:
+            HuVecCopyXYZ(&cart->rot, 1.0f, 0.0f, 0.0f);
+            break;
+        case 2:
+            cart->coords.x += 1.5f;
+            HuVecCopyXYZ(&cart->rot, -1.0f, 0.0f, 0.0f);
+            break;
+        default:
+            cart->coords.x -= 1.5f;
+            HuVecCopyXYZ(&cart->rot, 1.0f, 0.0f, 0.0f);
+            break;
+    }
+    HuPrcChildLink(HuPrcCurrentGet(), func_800ED5E0_shared_board(&cart->coords, &target->coords, &cart->coords, 2.0f));
+    omAddPrcObj(func_8011A6E8_w05, 0x4800, 0, 0)->user_data = (void *)type;
+    omAddPrcObj(func_80119BC4_w05, 0x4800, 0, 0)->user_data = (void *)type;
+    omAddPrcObj(func_80119F7C_w05, 0x4800, 0, 0)->user_data = (void *)type;
+    space = MBMasuGet(MBMasuLinkMasuIdGet(player->clink, player->cidx));
+    switch (type) {
+        case 0:
+            while (cart->coords.x - space->coords.x > -10.0f) {
+                HuPrcVSleep();
+            }
+            space = MBMasuGet(0x7E);
+            target = MBMasuGet(0x7F);
+            break;
+        case 1:
+            while (space->coords.x - cart->coords.x > -10.0f) {
+                HuPrcVSleep();
+            }
+            space = MBMasuGet(0x96);
+            target = MBMasuGet(0x97);
+            break;
+        case 2:
+            while (cart->coords.x - space->coords.x > -10.0f) {
+                HuPrcVSleep();
+            }
+            space = MBMasuGet(0x84);
+            target = MBMasuGet(0x85);
+            break;
+        default:
+            while (space->coords.x - cart->coords.x > -10.0f) {
+                HuPrcVSleep();
+            }
+            space = MBMasuGet(0x70);
+            target = MBMasuGet(0x71);
+            break;
+    }
+    HuPrcChildLink(HuPrcCurrentGet(), func_800ED5E0_shared_board(&pos, &space->coords, &pos, 2.0f));
+    HuPrcChildWait();
+    MBModelKill(cart);
+    D_801207B0_w05[0] = -1;
+    if (D_801207C0_w05 != 0) {
+        MBPlayerMotionSet(-1, 0, 2);
+        func_800EE688_shared_board(gate, 10.0f, -1.0f);
+        HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&gate->coords, &target->coords, &gate->coords, 20));
+        func_800DB884_shared_board(sys->current_player_index);
+        HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&player->player_obj->coords, &space->coords, &player->player_obj->coords, 20));
+        HuPrcChildWait();
+        func_800DB884_shared_board(sys->current_player_index);
+        HuAudFXPlay(0x1AE);
+        HuAudFXPlay(0x1AF);
+        MBPlayerMotionSet(-1, -1, 2);
+        MBCameraFocusModeSet(1);
+        func_800EE6C0_shared_board(gate);
+        func_800E6FBC_shared_board();
+        MBStatusShowAll();
+        D_800A12D8_main = 0;
+        mbItemBtnF = 1;
+        switch (type) {
+            case 0:
+                player->clink = 8;
+                player->cidx = 0;
+                player->nlink = 8;
+                player->nidx = 1;
+                player->blink = 0x10;
+                player->bidx = 0x11;
+                break;
+            case 1:
+                player->clink = 2;
+                player->cidx = 1;
+                player->nlink = 2;
+                player->nidx = 2;
+                player->blink = 2;
+                player->bidx = 0;
+                break;
+            case 2:
+                player->clink = 0xA;
+                player->cidx = 0;
+                player->nlink = 0xA;
+                player->nidx = 1;
+                player->blink = 9;
+                player->bidx = 0xC;
+                break;
+            default:
+                player->clink = 5;
+                player->cidx = 1;
+                player->nlink = 5;
+                player->nidx = 2;
+                player->blink = 5;
+                player->bidx = 0;
+                break;
+        }
+        if (player->rev & 0x80) {
+            HuPrcChildLink(HuPrcCurrentGet(), omAddPrcObj(func_8011A8D8_w05, 0x4800, 0, 0));
+            HuPrcChildWait();
+        }
+    } else {
+        WipeCreateOut(0xB, 0x10);
+        while (WipeStatGet() != 0) {
+            HuPrcVSleep();
+        }
+        func_800E6FBC_shared_board();
+        HuVecCopy3F(&gate->coords, &target->coords);
+        HuVecCopy3F(&pos, &player->player_obj->coords);
+        MBCameraFocusVecSet(&pos);
+        HuPrcSleep(5);
+        MBCameraFocusModeSet(1);
+        WipeCreateIn(0xB, 0x10);
+        while (WipeStatGet() != 0) {
+            HuPrcVSleep();
+        }
+        MBPlayerMotionSet(-1, 0, 2);
+        func_800DB884_shared_board(sys->current_player_index);
+        switch (type) {
+            case 0:
+                space = MBMasuGet(0x96);
+                break;
+            case 1:
+                space = MBMasuGet(0x7E);
+                break;
+            case 2:
+                space = MBMasuGet(0x70);
+                break;
+            default:
+                space = MBMasuGet(0x84);
+                break;
+        }
+        HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&player->player_obj->coords, &space->coords, &player->player_obj->coords, 20));
+        HuPrcChildWait();
+        MBStatusShowAll();
+        D_800A12D8_main = 0;
+        mbItemBtnF = 1;
+    }
+    switch (type) {
+        case 0:
+        case 1:
+            GwSystem.boardData.halfWordBytes[3] ^= 1;
+            break;
+        default:
+            GwSystem.boardData.halfWordBytes[4] ^= 1;
+            break;
+    }
+end:
+    HuPrcSleep(10);
+}
 
 void func_8011AEA4_w05(void);
 

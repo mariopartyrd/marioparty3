@@ -31,6 +31,8 @@ typedef struct StackedDeckPlayerData {
     /* 0x40 */ s32 unk40;
     /* 0x44 */ char unk44[0xC];
     /* 0x50 */ u16 unk50;
+    /* 0x52 */ char unk52[0x9A];
+    /* 0xEC */ s32 unkEC;
 } StackedDeckPlayerData;
 
 extern f32 D_800EB744_minigame;
@@ -64,6 +66,8 @@ extern s16 D_8011114C_stacked_deck;
 extern s16 D_8011114E_stacked_deck;
 extern u8 D_80111169_stacked_deck;
 extern s16 D_8011116A_stacked_deck;
+void func_8003F578_main(s16);
+void func_8003F5C0_main(void);
 extern s16 D_8011116C_stacked_deck;
 
 void func_80106354_stacked_deck(omObjData *obj, u8 anim);
@@ -159,11 +163,11 @@ extern f32 D_8010F7F8_stacked_deck;
 extern f32 D_8010F7FC_stacked_deck;
 void func_8000BC48_main(u16, s32);
 
-extern s8 D_80111168_stacked_deck;
-extern u8 D_8010F6F5_stacked_deck[4];
+extern u8 D_80111168_stacked_deck;
+extern s8 D_8010F6F5_stacked_deck[4];
 extern s16 D_8010F6FA_stacked_deck[4];
 extern s16 D_80111102_stacked_deck[4];
-extern u8 D_80111110_stacked_deck[4][4];
+extern s8 D_80111110_stacked_deck[4][4];
 void func_800E6F0C_minigame(s32);
 void func_8010E78C_stacked_deck(omObjData *);
 
@@ -433,7 +437,7 @@ typedef struct StackedDeckPadWork {
     /* 0x52 */ char unk52[0xA];
     /* 0x5C */ u32 btn;
 } StackedDeckPadWork;
-extern s8 D_80111168_stacked_deck;
+extern u8 D_80111168_stacked_deck;
 
 void func_801069A0_stacked_deck(omObjData *obj) {
     StackedDeckSlot *cpu = &D_8010F838_stacked_deck[obj->work[0]];
@@ -1180,7 +1184,123 @@ void func_80106BC8_stacked_deck(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_80108E48_stacked_deck);
+extern s32 D_800A178C_main[][6];
+extern s32 D_800EBE24_minigame;
+void func_800E18D8_minigame(void);
+void func_800E1BA8_minigame(omObjData *, s32, s32, u16, s32, s32);
+void func_800E5978_minigame(omObjData *, s32, s32, s32, s32);
+void func_800E5A00_minigame(omObjData *, s32, s32, s32, s32);
+void func_800E149C_minigame(omObjData *, s32, s32);
+
+void func_80108E48_stacked_deck(omObjData *obj) {
+    s32 values[4];
+    StackedDeckSlot *slot = &D_8010F838_stacked_deck[obj->work[0]];
+    u16 chr = GwPlayer[obj->work[0]].chr;
+    s32 model = D_800A178C_main[chr][0];
+    s32 motion = D_800A178C_main[chr][1];
+    StackedDeckPlayerData *data;
+    omObjData *player;
+    StackedDeckSlot *other;
+    s16 pick;
+    s16 rank;
+    s16 i;
+    s16 j;
+
+    func_800E18D8_minigame();
+    func_800E1BA8_minigame(obj, model, motion, obj->work[0], 0x2B9, 0x2A9);
+    data = obj->data;
+    data->unkEC = 0;
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C258_main(obj->model[1], 0x60, 0x20);
+    func_8001C258_main(obj->model[1], 0x180, 0x80);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    obj->model[7] = func_8000B108_main(8, 0x2BD);
+    func_800E5A00_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5A00_minigame(obj, 1, func_80017BB8_main(chr, 1), 1, 0);
+    func_800E5A00_minigame(obj, 2, func_80017BB8_main(chr, 2), 1, 0);
+    func_800E5A00_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5A00_minigame(obj, 8, func_80017BB8_main(chr, 6), 1, 0x1B);
+    func_800E5A00_minigame(obj, 0x12, func_80017BB8_main(chr, 0xF), 2, 0);
+    func_800E5978_minigame(obj, 0x15, func_80017BB8_main(chr, 0x1F), 0, 0);
+    func_800E5A00_minigame(obj, 0xD, func_80017BB8_main(chr, 0x30), 1, 0x78);
+    func_800E5A00_minigame(obj, 0x27, func_80017BB8_main(chr, 0x33), 2, 0);
+    func_800E5A00_minigame(obj, 0x28, func_80017BB8_main(chr, 0x7A), 2, 0);
+    func_800E5A00_minigame(obj, 0x29, func_80017BB8_main(chr, 0x37), 1, 0x78);
+    func_800E5A00_minigame(obj, 0x2A, func_80017BB8_main(chr, 0x70), 1, 0);
+    slot->unk06 = 0;
+    func_800E5690_minigame(obj, 0);
+    D_800EBE24_minigame = 1;
+    if (obj->work[0] == 3) {
+        for (i = 0; i < 4; i++) {
+            other = &D_8010F838_stacked_deck[i];
+            player = other->obj;
+            for (j = 0; j < 4; j++) {
+                values[j] = GwPlayer[j].coin;
+            }
+            for (j = 0, rank = 0; j < 4; j++) {
+                if (j != player->work[0] && values[player->work[0]] < values[j]) {
+                    rank++;
+                }
+            }
+            D_8010F6FA_stacked_deck[i] = rank;
+        }
+        for (i = 0; i < 4; i++) {
+            other = &D_8010F838_stacked_deck[i];
+            player = other->obj;
+            for (j = 0; j < 4; j++) {
+                values[j] = GwPlayer[j].star;
+            }
+            for (j = 0, rank = 0; j < 4; j++) {
+                if (j != player->work[0]) {
+                    if (values[player->work[0]] < values[j]) {
+                        rank++;
+                    } else if (values[player->work[0]] == values[j] && D_8010F6FA_stacked_deck[i] > D_8010F6FA_stacked_deck[j]) {
+                        rank++;
+                    }
+                }
+            }
+            D_80111102_stacked_deck[i] = rank;
+        }
+        for (i = 0; i < 4; i++) {
+            other = &D_8010F838_stacked_deck[i];
+            player = other->obj;
+            rank = D_80111102_stacked_deck[i];
+            player->work[1] = rank;
+            D_80111110_stacked_deck[rank][D_8010F6F5_stacked_deck[rank]] = player->work[0];
+            D_8010F6F5_stacked_deck[rank]++;
+        }
+        for (i = 0; i < 4;) {
+            if (D_8010F6F5_stacked_deck[i] >= 2) {
+                pick = (u8)func_80105A3C_stacked_deck(D_8010F6F5_stacked_deck[i]);
+                player = D_8010F838_stacked_deck[D_80111110_stacked_deck[i][pick]].obj;
+                player->work[1] += D_8010F6F5_stacked_deck[i] - 1;
+                D_8010F6F5_stacked_deck[i]--;
+                for (j = pick; j < 3; j++) {
+                    D_80111110_stacked_deck[i][j] = D_80111110_stacked_deck[i][j + 1];
+                }
+                if (D_8010F6F5_stacked_deck[i] == 1) {
+                    i++;
+                }
+            } else {
+                i++;
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            other = &D_8010F838_stacked_deck[i];
+            player = other->obj;
+            player->trans.x = player->work[1] * 140.0f;
+            player->trans.y = 0.0f;
+            player->trans.z = 1100.0f;
+            Hu3DModelPosSet(player->model[0], player->trans.x, player->trans.y, player->trans.z);
+            Hu3DModelPosSet(player->model[1], player->trans.x, player->trans.y, player->trans.z);
+        }
+    }
+    func_800E149C_minigame(obj, 0, 2);
+    func_80105B3C_stacked_deck(obj->work[0]);
+    data->unk3C = obj->rot.y = 180.0f;
+    obj->func = func_80106BC8_stacked_deck;
+}
 
 void func_8010969C_stacked_deck(void) {
     u16 type;
@@ -2686,7 +2806,181 @@ void func_8010E734_stacked_deck(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2A_stacked_deck/240A10", func_8010E78C_stacked_deck);
+void func_8010E78C_stacked_deck(omObjData *obj) {
+    StackedDeckSlot *slots[4];
+    omObjData *players[4];
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        slots[i] = &D_8010F838_stacked_deck[i];
+        players[i] = slots[i]->obj;
+    }
+    switch (D_8010F6F4_stacked_deck) {
+        case 0:
+            func_80106290_stacked_deck(1);
+            D_8010F720_stacked_deck = 0;
+            break;
+        case 1:
+            if (D_80111169_stacked_deck == 1) {
+                if (!(rand8() & 1)) {
+                    func_80106290_stacked_deck(2);
+                } else {
+                    func_80106290_stacked_deck(3);
+                }
+            }
+            break;
+        case 2:
+            if (D_80111169_stacked_deck == 2) {
+                if (D_8011116C_stacked_deck == 0) {
+                    func_80106290_stacked_deck(4);
+                } else {
+                    func_80106290_stacked_deck(0xD);
+                }
+                if (++D_8011116C_stacked_deck > 4) {
+                    D_8011116C_stacked_deck = 4;
+                }
+            }
+            break;
+        case 3:
+            if (D_80111169_stacked_deck == 3) {
+                if (D_8011116C_stacked_deck == 0) {
+                    func_80106290_stacked_deck(4);
+                } else {
+                    func_80106290_stacked_deck(0xD);
+                }
+                if (++D_8011116C_stacked_deck > 4) {
+                    D_8011116C_stacked_deck = 4;
+                }
+            }
+            break;
+        case 4:
+            if (D_80111169_stacked_deck == 4) {
+                func_80106290_stacked_deck(5);
+                D_8010F720_stacked_deck = 0;
+            }
+            break;
+        case 5:
+            if (D_8010F720_stacked_deck == 0) {
+                GMesCreate(7);
+                D_8010F720_stacked_deck++;
+            } else if (D_8010F720_stacked_deck > 42) {
+                HuAudSeqPlay(0x35);
+            } else {
+                D_8010F720_stacked_deck++;
+            }
+            if (GMesStatGet() == 0) {
+                func_80106290_stacked_deck(6);
+                GMesCreate(0x1A, 0xA, 0xA0, 0x1C);
+                D_8010F720_stacked_deck = 301;
+            }
+            break;
+        case 13:
+            if (D_80111169_stacked_deck == 0xD) {
+                func_80106290_stacked_deck(6);
+                GMesCreate(0x1A, 0xA, 0xA0, 0x1C);
+                D_8010F720_stacked_deck = 301;
+            }
+            break;
+        case 6:
+            if (D_8010F720_stacked_deck > 0) {
+                D_8010F720_stacked_deck--;
+                func_8003F578_main((D_8010F720_stacked_deck + 29) / 30);
+            } else if (D_80111169_stacked_deck != 6 && D_80111168_stacked_deck == 0) {
+                D_8010F6F0_stacked_deck = 4;
+                func_8003F5C0_main();
+                D_8010F720_stacked_deck = 0;
+                func_80106290_stacked_deck(7);
+            }
+            if (D_80111169_stacked_deck == 6) {
+                func_8003F5C0_main();
+                D_8010F720_stacked_deck = 0;
+                func_80106290_stacked_deck(7);
+            }
+            break;
+        case 7:
+            if (D_80111169_stacked_deck == 7) {
+                D_8010F720_stacked_deck = 0;
+                switch (D_8010F6F0_stacked_deck) {
+                    case 1:
+                        func_80106290_stacked_deck(8);
+                        break;
+                    case 2:
+                        func_80106290_stacked_deck(9);
+                        break;
+                    case 3:
+                        if (D_8011116E_stacked_deck == 1) {
+                            func_80106290_stacked_deck(0xE);
+                        } else {
+                            func_80106290_stacked_deck(0xB);
+                        }
+                        break;
+                }
+            }
+            break;
+        case 8:
+            if (D_80111169_stacked_deck == 8) {
+                D_8011116A_stacked_deck--;
+                func_80106290_stacked_deck(0xD);
+            }
+            break;
+        case 9:
+            if (D_80111169_stacked_deck == 9) {
+                D_80111100_stacked_deck--;
+                func_80106290_stacked_deck(0xA);
+            }
+            break;
+        case 10:
+            if (D_80111169_stacked_deck == 0xA) {
+                func_80106290_stacked_deck(0xD);
+            }
+            break;
+        case 11:
+            if (D_80111169_stacked_deck == 0xB) {
+                D_801110FA_stacked_deck--;
+                func_80106290_stacked_deck(0xD);
+            }
+            break;
+        case 14:
+            if (D_8011110A_stacked_deck == 1) {
+                GMesCreate(0x12);
+                HuAudSeqFadeOut(0x78);
+                func_80106290_stacked_deck(0xF);
+                D_8010F720_stacked_deck = -15;
+            }
+            break;
+        case 15:
+            if (GMesStatGet() == 0) {
+                if (D_8010F720_stacked_deck >= 0) {
+                    func_80106290_stacked_deck(0x10);
+                    D_8010F720_stacked_deck = 98;
+                } else {
+                    D_8010F720_stacked_deck++;
+                }
+            }
+            break;
+        case 16:
+            if (D_8010F720_stacked_deck == 98) {
+                HuAudSeqPlay(0x65);
+            }
+            if (D_8010F720_stacked_deck > 0) {
+                D_8010F720_stacked_deck--;
+            } else {
+                func_80106290_stacked_deck(0x11);
+                D_8010F720_stacked_deck = 0;
+                for (i = 0; i < 4; i++) {
+                    GwPlayer[players[i]->work[0]].bonusCoin = slots[i]->unk12;
+                }
+            }
+            break;
+        case 17:
+            if (D_8010F720_stacked_deck == 0) {
+                WipeCreateOut(0, 0x14);
+                obj->func = func_8010E6FC_stacked_deck;
+                D_8010F720_stacked_deck++;
+            }
+            break;
+    }
+}
 
 void func_8010ED44_stacked_deck(omObjData *obj) {
     s16 i;
