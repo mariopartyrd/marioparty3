@@ -604,30 +604,21 @@ void func_80108804_baby_bowser_broadside(f32 angle) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/165010", func_80108860_baby_bowser_broadside);
 
-typedef struct BroadsideBall {
-    /* 0x00 */ char unk00[0xC];
-    /* 0x0C */ Vec pos;
-    /* 0x18 */ Vec vel;
-    /* 0x24 */ char unk24[6];
-    /* 0x2A */ s16 unk2A;
-} BroadsideBall;
 
 typedef struct BroadsideAim {
     /* 0x00 */ char unk00[0x4C];
     /* 0x4C */ f32 angle;
     /* 0x50 */ char unk50[0xC];
-    /* 0x5C */ BroadsideBall *ball;
+    /* 0x5C */ BroadsideShot *ball;
 } BroadsideAim;
-
-void func_8010E0B0_baby_bowser_broadside(BroadsideBall *ball);
 
 s16 func_80109058_baby_bowser_broadside(omObjData *obj, BroadsideAim *aim) {
     aim->ball->pos.x = obj->trans.x;
     aim->ball->pos.y = 500.0f;
     aim->ball->pos.z = obj->trans.z;
-    aim->ball->vel.x = sindf(aim->angle) * 20.0f * 5.0f * 8.0f;
-    aim->ball->vel.y = 0.0f;
-    aim->ball->vel.z = cosdf(aim->angle) * 20.0f * 5.0f * 8.0f;
+    aim->ball->nextPos.x = sindf(aim->angle) * 20.0f * 5.0f * 8.0f;
+    aim->ball->nextPos.y = 0.0f;
+    aim->ball->nextPos.z = cosdf(aim->angle) * 20.0f * 5.0f * 8.0f;
     func_8010E0B0_baby_bowser_broadside(aim->ball);
     return aim->ball->unk2A != 0;
 }
