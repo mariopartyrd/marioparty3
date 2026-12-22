@@ -376,7 +376,9 @@ typedef struct PumpPumpAwayTimer {
     /* 0x08 */ s16 group;
     /* 0x0A */ s16 icon;
     /* 0x0C */ s32 digit[3];
-    /* 0x18 */ char unk18[0x8];
+    /* 0x18 */ char unk18[4];
+    /* 0x1C */ u16 unk1C;
+    /* 0x1E */ char unk1E[2];
     /* 0x20 */ s32 size;
     /* 0x24 */ s32 shrink;
 } PumpPumpAwayTimer; // sizeof 0x28
@@ -2745,16 +2747,10 @@ void func_8010FA64_pump_pump_away(omObjData *obj) {
     }
 }
 
-typedef struct PumpTimer {
-    /* 0x00 */ char unk00[0x1C];
-    /* 0x1C */ u16 unk1C;
-} PumpTimer;
-extern PumpTimer D_801135B0_pump_pump_away;
-
 s32 func_8010FAA8_pump_pump_away(void) {
     PumpPumpAwaySlot34 *first = &D_80111978_pump_pump_away[0];
     PumpPumpAwaySlot34 *second = &D_80111978_pump_pump_away[1];
-    PumpTimer *timer = &D_801135B0_pump_pump_away;
+    PumpPumpAwayTimer *timer = &D_801135B0_pump_pump_away;
     u32 v;
 
     if (first->unk_18 > second->unk_18) {
