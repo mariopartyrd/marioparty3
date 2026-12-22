@@ -4778,7 +4778,29 @@ s32 func_80114724_duel04(void) {
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel04/410910", func_80114884_duel04);
+s32 func_80114884_duel04(void) {
+    s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    GW_PLAYER *rival = MBDGetPlayerStruct(other);
+    s32 walk = mbWalkNum;
+
+    switch (rival->clink) {
+        case 1:
+            if (walk >= 6 || rival->cidx == D_80119EDC_duel04[walk]) {
+                return player->stats.partners.frontPower != 0;
+            }
+            if (walk >= 6 || D_80119EDC_duel04[walk] < rival->cidx) {
+                return player->stats.partners.frontPower != 0;
+            }
+            return FALSE;
+        case 2:
+            return FALSE;
+        case 3:
+            return FALSE;
+    }
+    return FALSE;
+}
+
 
 s32 func_80114950_duel04(void) {
     s32 other = (s16)(MBDGetCurrentPlayerIndex() ^ 1);
