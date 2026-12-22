@@ -12,12 +12,13 @@ extern u16 D_800D530C_main;
 void func_801088B0_game_guys_roulette(omObjData *);
 
 typedef struct RouletteParams {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ u8 sprite;
+    /* 0x01 */ char unk_01[3];
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
     /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
+    /* 0x10 */ u32 unk_10;
+    /* 0x14 */ u32 unk_14;
     /* 0x18 */ f32 unk_18;
     /* 0x1C */ f32 unk_1C;
 } RouletteParams;
@@ -374,7 +375,23 @@ void func_8010726C_game_guys_roulette(s16 win) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801073AC_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80107A00_game_guys_roulette);
+extern u8 D_8010AB51_game_guys_roulette;
+extern s16 D_8010AAE2_game_guys_roulette;
+
+void func_80107A00_game_guys_roulette(void) {
+    func_8005D294_main(D_8010AADE_game_guys_roulette);
+    func_80060C14_main(D_8010AADE_game_guys_roulette, 1);
+    func_8005B43C_main(D_8010AADE_game_guys_roulette, 0x2D04, -1, -1);
+    func_8005B6BC_main(D_8010AADE_game_guys_roulette, D_8010AB51_game_guys_roulette + 0x2D05, 0);
+    func_8010726C_game_guys_roulette(D_8010AADE_game_guys_roulette);
+    func_8005D294_main(D_8010AADE_game_guys_roulette);
+    func_80060EA8_main(D_8010AADE_game_guys_roulette, 1);
+    D_8010AAE2_game_guys_roulette = 1;
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
+
 
 void func_80107AA8_game_guys_roulette(void) {
     u16 temp_v0;
@@ -636,7 +653,19 @@ void func_80108A6C_game_guys_roulette(RouletteParams *params, s32 arg1, s32 arg2
     params->unk_1C = arg7;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108A9C_game_guys_roulette);
+void func_8000BE5C_main(u16, f32, f32);
+
+void func_80108A9C_game_guys_roulette(RouletteParams *params, u8 show) {
+    func_8000BBD4_main(params->sprite, params->unk_08 + params->unk_10 / 2, params->unk_0C + params->unk_14 / 2);
+    func_8000BE5C_main(params->sprite, params->unk_18, params->unk_1C);
+    func_8000BCC8_main(params->sprite, (u16)params->unk_04);
+    if (show == 1) {
+        func_8000BB54_main(params->sprite);
+    } else {
+        func_8000BB94_main(params->sprite);
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80108B44_game_guys_roulette);
 
