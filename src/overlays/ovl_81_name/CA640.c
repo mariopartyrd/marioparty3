@@ -265,7 +265,29 @@ void func_800E2F84_name_81(void) {
     D_80102CB8_name_81 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/CA640", func_800E2F94_name_81);
+void func_800E2F94_name_81(omObjData *obj) {
+    s32 i;
+
+    if (obj->work[2] != 0) {
+        obj->work[2]--;
+        return;
+    }
+
+    obj->scale.x += 0.05f;
+    if (obj->scale.x >= 1.0f) {
+        obj->scale.x = 1.0f;
+        obj->rot.z += 20.0f;
+        if (obj->rot.z >= 360.0f) {
+            obj->rot.z -= 360.0f;
+        }
+    }
+
+    func_80054904_main(D_80102C50_name_81[D_80102CA4_name_81], 0, (obj->rot.x + 80.0f), (D_80102CC8_name_81 + 2.0f * sindf(obj->rot.z)));
+
+    for (i = 1; D_80100FC8_name_81[obj->work[0]] >= i; i++) {
+        func_80055458_main(D_80102C50_name_81[D_80102CA4_name_81], i, (obj->scale.x * 256.0f));
+    }
+}
 
 void func_800E31A0_name_81(void) {
     Name81Table table = D_80102478_name_81;

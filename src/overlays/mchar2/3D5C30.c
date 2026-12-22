@@ -209,7 +209,66 @@ void func_80106630_mchar2(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mchar2/3D5C30", func_801067C4_mchar2);
+void func_801067C4_mchar2(omObjData *obj) {
+    f32 rx;
+    f32 ry;
+    f32 spd;
+    f32 len;
+    f32 s;
+
+    if (D_800CDA7C_main[0] & 0x1000) {
+        func_80106CA8_mchar2();
+    }
+    if (D_800CDA7C_main[0] & 0x20) {
+        CZoom = (D_800CDA7C_main[0] & 0x2000) ? CZoom + 30.0f : CZoom + 10.0f;
+    }
+    if ((D_800CDA7C_main[0] & 0x10) && CZoom - 10.0f != 0.0f) {
+        CZoom = (D_800CDA7C_main[0] & 0x2000) ? CZoom - 30.0f : CZoom - 10.0f;
+    }
+    rx = D_80107048_mchar2.x;
+    ry = D_80107048_mchar2.y;
+    spd = (D_800CDA7C_main[0] & 0x2000) ? 5.0f : 2.0f;
+    ry += (-D_800CBB6E_main[0] / 30) * spd;
+    if (ry >= 360.0f) {
+        ry -= 360.0f;
+    } else if (ry < 0.0f) {
+        ry += 360.0f;
+    }
+    D_80107048_mchar2.y = ry;
+    rx += (s8)(D_800D20A1_main[0] / 30) * spd;
+    if (rx >= 360.0f) {
+        rx -= 360.0f;
+    } else if (rx < 0.0f) {
+        rx += 360.0f;
+    }
+    D_80107048_mchar2.x = rx;
+    CRot.x = (s16)rx;
+    CRot.y = (s16)D_80107048_mchar2.y;
+    spd = (D_800CDA7C_main[0] & 0x2000) ? 10.0f : 2.0f;
+    if (D_800CDA7C_main[0] & 0x800) {
+        Center.x += sindf(ry) * sindf(rx) * -spd;
+        Center.y += cosdf(rx) * -spd;
+        Center.z += cosdf(ry) * sindf(rx) * -spd;
+    } else if (D_800CDA7C_main[0] & 0x400) {
+        Center.x += sindf(ry) * sindf(rx) * spd;
+        Center.y += cosdf(rx) * spd;
+        Center.z += cosdf(ry) * sindf(rx) * spd;
+    } else if (D_800CDA7C_main[0] & 0x200) {
+        rx = gCameraList->pos.z - Center.z;
+        s = -(gCameraList->pos.x - Center.x);
+        len = 1.0f / HuSqrtf(rx * rx + s * s);
+        Center.x += rx * len * spd;
+        Center.y += 0.0f;
+        Center.z += s * len * spd;
+    } else if (D_800CDA7C_main[0] & 0x100) {
+        rx = -(gCameraList->pos.z - Center.z);
+        s = gCameraList->pos.x - Center.x;
+        len = 1.0f / HuSqrtf(rx * rx + s * s);
+        Center.x += rx * len * spd;
+        Center.y += 0.0f;
+        Center.z += s * len * spd;
+    }
+}
 
 void func_80106CA8_mchar2(void) {
     D_80107048_mchar2.x = D_80107048_mchar2.y = D_80107048_mchar2.z = 0.0f;

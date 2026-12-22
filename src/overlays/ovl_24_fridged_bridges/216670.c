@@ -2,7 +2,13 @@
 
 void func_8010648C_fridged_bridges(s32, s32);
 
-void func_80109D6C_fridged_bridges(s32, s32, s32);
+typedef struct MinigameVtx16 {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ s16 z;
+} MinigameVtx16; // sizeof 0x6
+
+s32 func_80109D6C_fridged_bridges(Vec *pos, s16 *indices, MinigameVtx16 *verts);
 
 extern s32 D_8010D360_fridged_bridges;
 extern s32 D_8010D35C_fridged_bridges;
@@ -975,7 +981,40 @@ void func_80109D4C_fridged_bridges(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_80109D6C_fridged_bridges(arg3, arg1 - 2, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/216670", func_80109D6C_fridged_bridges);
+f32 func_8002048C_main(f32, f32, MinigameVtx16 *, MinigameVtx16 *);
+
+s32 func_80109D6C_fridged_bridges(Vec *pos, s16 *indices, MinigameVtx16 *verts) {
+    f32 x = pos->x;
+    f32 z = pos->z;
+    s32 count = ((u16)*indices >> 14) + 2;
+    MinigameVtx16 *a;
+    MinigameVtx16 *b;
+    s32 next;
+    s32 i;
+
+    indices++;
+
+    if (func_8002048C_main(x, z, &verts[indices[0]], &verts[indices[1]]) > 0.0f) {
+        for (i = 1; i < count; i++) {
+            next = (i + 1) % count;
+            a = &verts[indices[i]];
+            b = &verts[indices[next]];
+            if (func_8002048C_main(x, z, a, b) < 0.0f) {
+                return 0;
+            }
+        }
+    } else {
+        for (i = 1; i < count; i++) {
+            next = (i + 1) % count;
+            a = &verts[indices[i]];
+            b = &verts[indices[next]];
+            if (func_8002048C_main(x, z, a, b) > 0.0f) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 void func_80109F84_fridged_bridges(omObjData *obj) {
     FridgedHit hit;

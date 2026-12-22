@@ -15,8 +15,8 @@ void func_80013954_main(s16, s32);
 
 typedef struct NameModelWork {
     /* 0x00 */ char unk00[8];
-    /* 0x08 */ s32 unk08;
-    /* 0x0C */ s32 unk0C;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
 } NameModelWork;
 
 extern Vec D_80102B58_name_81;
@@ -144,7 +144,28 @@ s32 func_800DD3B4_name_81(s32 model) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD41C_name_81);
+void func_80013390_main(s16, s32, s32, void *);
+void func_800DD518_name_81(void);
+void func_800DD59C_name_81(s16 model, f32 a, f32 b);
+void func_800DD75C_name_81(s16 modelId);
+
+void func_800DD41C_name_81(Vec *pos) {
+    s16 model;
+
+    model = func_8000B108_main(0xB0032, 0xAA9);
+    D_80102B50_name_81 = model;
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    func_8001C8A8_main(model, 1);
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_80013390_main(model, -1, 0, func_800DD75C_name_81);
+    func_800DD59C_name_81(model, 5.0f, 1.0f);
+    D_80100E40_name_81 = 0;
+    D_80102B54_name_81 = omAddObj(2000, 10, 10, -1, (omObjFunc)func_800DD518_name_81);
+    HuVecCopy3F(&D_80102B58_name_81, pos);
+}
 
 void func_800DD518_name_81(void) {
     if (D_80100E40_name_81 != 0) {
@@ -166,7 +187,7 @@ void func_800DD570_name_81(void) {
     omDelObj(D_80102B54_name_81);
 }
 
-void func_800DD59C_name_81(s16 model, s32 a, s32 b) {
+void func_800DD59C_name_81(s16 model, f32 a, f32 b) {
     NameModelWork *work = (NameModelWork *)HmfModelData[model].unkBC;
 
     work->unk08 = a;

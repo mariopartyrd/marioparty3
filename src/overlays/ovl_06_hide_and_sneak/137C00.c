@@ -1049,7 +1049,49 @@ s32 func_80108130_hide_and_sneak(omObjData *obj) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80108278_hide_and_sneak);
+s32 func_80108278_hide_and_sneak(omObjData *obj) {
+    HideSneakPlayerState *state = &D_8010C788_hide_and_sneak[obj->work[1]];
+
+    switch ((s8)state->unk1) {
+        case 0:
+            if (obj->trans.z > -1100.0f) {
+                obj->trans.z -= 24.0f;
+                obj->rot.y = 180.0f;
+            } else {
+                obj->trans.z = -1100.0f;
+                state->unk1++;
+            }
+            break;
+        case 1:
+            if (obj->trans.x < 60.0f) {
+                obj->trans.x += 24.0f;
+                obj->rot.y = 90.0f;
+            } else {
+                obj->trans.x = 60.0f;
+                state->unk1++;
+            }
+            break;
+        case 2:
+            if (obj->trans.z > -1350.0f) {
+                obj->trans.z -= 24.0f;
+                obj->rot.y = 180.0f;
+            } else {
+                obj->trans.z = -1350.0f;
+                state->unk1++;
+            }
+            break;
+        case 3:
+            if (obj->trans.x < 475.0f) {
+                obj->trans.x += 24.0f;
+                obj->rot.y = 90.0f;
+            } else {
+                obj->trans.x = 475.0f;
+                return 1;
+            }
+            break;
+    }
+    return 0;
+}
 
 s32 func_8010841C_hide_and_sneak(omObjData *obj) {
     HideSneakPlayerState *state = &D_8010C788_hide_and_sneak[obj->work[1]];
