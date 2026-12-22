@@ -499,6 +499,10 @@ extern W02MasuEntry D_8011D960_w02[];
 extern W02MasuEntry D_8011D96C_w02[2][3];
 extern Vec2f D_8011D984_w02[];
 
+UnkBoard8 *func_800F2C48_shared_board(s16, s16);
+void func_800F2CA4_shared_board(UnkBoard8 *);
+s16 MBPlayerTurnGet(void);
+
 s16 func_801059D0_w02(void) {
     return D_8011C6A0_w02[GwSystem.star_spawn_indices[GwSystem.current_star_spawn]];
 }
@@ -6856,11 +6860,117 @@ void func_801177C8_w02(void) {
     func_8010FB8C_w02();
 }
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EB20_w02);
+s32 func_80117E70_w02(void) {
+    s32 playerNo = (s16)MBPlayerTurnGet();
+    s32 files[5] = { 0x1301E1, 0x1301E2, 0x1301E3, 0x1301E4, 0x1301E5 };
+    Vec2f pos[5] = {
+        { 160.0f, 120.0f },
+        { -68.0f, -8.0f },
+        { -23.0f, -8.0f },
+        { 23.0f, -8.0f },
+        { 68.0f, -8.0f },
+    };
+    UnkBoard8 *window;
+    UnkBoard8 *cursor;
+    Unk3 *helpA;
+    Unk3 *helpB;
+    void *data;
+    s32 timer;
+    s32 sel;
+    s32 old;
+    s32 i;
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/w02/335610", D_8011EB34_w02);
-
-INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80117E70_w02);
+    window = func_800F2C48_shared_board(5, 2);
+    for (i = 0; i < 5; i++) {
+        data = DataRead(files[i]);
+        window->model[i] = func_80055810_main(data);
+        DataClose(data);
+        func_80055024_main(window->spriteGroup, i, window->model[i], 0);
+        HuSprAttrReset(window->spriteGroup, i, 0xFFFF);
+        HuSprAttrSet(window->spriteGroup, i, 0);
+        HuSprPriSet(window->spriteGroup, i, 0x1000);
+        func_80054904_main(window->spriteGroup, i, pos[i].x, pos[i].y);
+    }
+    for (i = 1; i < 5; i++) {
+        if ((GwSystem.boardData.halfWordBytes[0] >> (i - 1)) & 1) {
+            HuSprAttrSet(window->spriteGroup, i, 0x8000);
+        }
+    }
+    cursor = func_800F2C48_shared_board(1, 2);
+    data = DataRead(0x1301E6);
+    cursor->model[0] = func_80055810_main(data);
+    DataClose(data);
+    func_80055024_main(cursor->spriteGroup, 0, cursor->model[0], 0);
+    HuSprAttrReset(cursor->spriteGroup, 0, 0xFFFF);
+    HuSprAttrSet(cursor->spriteGroup, 0, 0);
+    HuSprPriSet(cursor->spriteGroup, 0, 0xFFF);
+    for (i = 0; i < 4; i++) {
+        if (!((GwSystem.boardData.halfWordBytes[0] >> i) & 1)) {
+            break;
+        }
+    }
+    sel = i;
+    func_80054904_main(cursor->spriteGroup, 0, pos[0].x + pos[sel + 1].x, pos[0].y + pos[sel + 1].y - 36.0f);
+    helpA = func_800E210C_shared_board(0, 0xB4, 1);
+    helpB = func_800E210C_shared_board(1, 0xC2, 1);
+    timer = 10;
+    while (1) {
+        old = sel;
+        HuPrcVSleep();
+        if (MBPlayerComCheck(-1) != 0) {
+            timer--;
+            if (timer == 0) {
+                HuAudFXPlay(0x18E);
+                break;
+            }
+            if (timer % 3 != 0) {
+                continue;
+            }
+            if (MBRand(5.0f) == 0) {
+                goto left;
+            }
+            if (MBRand(5.0f) == 0) {
+                goto right;
+            }
+            continue;
+        }
+        if (D_800C9520_main[GwPlayer[playerNo].pad] & 0x8000) {
+            HuAudFXPlay(0x18E);
+            break;
+        }
+        if (D_800C9520_main[GwPlayer[playerNo].pad] & 0x200) {
+        left:
+            do {
+                sel--;
+                if (sel < 0) {
+                    sel = 3;
+                }
+            } while ((GwSystem.boardData.halfWordBytes[0] >> sel) & 1);
+        }
+        if (D_800C9520_main[GwPlayer[playerNo].pad] & 0x100) {
+        right:
+            do {
+                sel++;
+                if (sel >= 4) {
+                    sel = 0;
+                }
+            } while ((GwSystem.boardData.halfWordBytes[0] >> sel) & 1);
+        }
+        if (old != sel) {
+            func_80054904_main(cursor->spriteGroup, 0, pos[0].x + pos[sel + 1].x, pos[0].y + pos[sel + 1].y - 36.0f);
+        }
+    }
+    GwSystem.boardData.halfWordBytes[0] |= 1 << sel;
+    func_80108870_w02();
+    func_80054904_main(cursor->spriteGroup, 0, pos[0].x + pos[sel + 1].x, pos[0].y + pos[sel + 1].y - 16.0f);
+    HuSprAttrSet(window->spriteGroup, sel + 1, 0x8000);
+    HuPrcSleep(20);
+    MBHelpWinKill(helpA);
+    MBHelpWinKill(helpB);
+    func_800F2CA4_shared_board(window);
+    func_800F2CA4_shared_board(cursor);
+    return sel;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/w02/335610", func_80118480_w02);
 
