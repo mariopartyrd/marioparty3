@@ -32,17 +32,19 @@ extern s16 D_8010A488_winners_wheel;
 
 typedef struct WinnersWheelSpinWork {
     /* 0x00 */ s32 flags;
-    /* 0x04 */ f32 rotY;
-    /* 0x08 */ char unk08[0x44];
-    /* 0x4C */ f32 unk4C;
-} WinnersWheelSpinWork;
+    /* 0x04 */ f32 rotY[18];
+    /* 0x4C */ f32 unk4C[18];
+    /* 0x94 */ f32 speed;
+    /* 0x98 */ f32 target;
+    /* 0x9C */ s32 laps;
+    /* 0xA0 */ s32 result;
+} WinnersWheelSpinWork; // sizeof 0xA4
 extern omObjData *D_8010A4C0_winners_wheel;
 extern s16 D_8010A48A_winners_wheel;
 
 extern u8 D_8010A464_winners_wheel;
 
-extern omObjData *D_8010A4B8_winners_wheel;
-extern omObjData *D_8010A4BC_winners_wheel;
+extern omObjData *D_8010A4B8_winners_wheel[2];
 
 void func_80106718_winners_wheel(void);
 void func_80106734_winners_wheel(void);
@@ -103,15 +105,6 @@ typedef struct WwHostWork {
 extern omObjData *D_8010A4C4_winners_wheel;
 void func_80109E90_winners_wheel(omObjData *);
 
-typedef struct WwSpinStop {
-    /* 0x00 */ s32 flags;
-    /* 0x04 */ f32 rotY;
-    /* 0x08 */ char unk08[0x8C];
-    /* 0x94 */ f32 speed;
-    /* 0x98 */ f32 target;
-    /* 0x9C */ s32 laps;
-    /* 0xA0 */ s32 result;
-} WwSpinStop;
 extern s16 D_8010A494_winners_wheel;
 
 typedef struct WwSeatWork {
@@ -124,12 +117,52 @@ extern s16 D_8010A48E_winners_wheel;
 
 typedef struct WwWheelWork {
     /* 0x00 */ s32 flags;
-    /* 0x04 */ s32 unk04;
+    /* 0x04 */ f32 speed;
     /* 0x08 */ f32 scale;
-    /* 0x0C */ s32 unk0C;
-    /* 0x10 */ s32 unk10;
+    /* 0x0C */ f32 rotX;
+    /* 0x10 */ f32 angle;
 } WwWheelWork; // sizeof 0x14
 void func_80106514_winners_wheel(omObjData *);
+
+void func_80088910_main(f32 *, f32, f32, f32);
+
+extern D_800CCF58_main_Struct *D_800CCF58_main;
+typedef struct WwDoorWork {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ s32 result;
+} WwDoorWork;
+void func_80105F18_winners_wheel(void);
+void func_80105F60_winners_wheel(void);
+
+typedef struct WwItemWork {
+    /* 0x00 */ f32 x[6];
+    /* 0x18 */ f32 y[6];
+    /* 0x30 */ f32 z[6];
+    /* 0x48 */ f32 rotX[6];
+    /* 0x60 */ f32 angle[6];
+    /* 0x78 */ f32 scale[6];
+    /* 0x90 */ f32 unk90;
+    /* 0x94 */ f32 unk94;
+} WwItemWork;
+
+extern s32 D_8010A484_winners_wheel;
+typedef struct WwPlateWork {
+    /* 0x00 */ char unk00[0x34];
+    /* 0x34 */ f32 rotX[6];
+    /* 0x4C */ f32 angle[6];
+} WwPlateWork;
+
+void func_80107B04_winners_wheel(void);
+typedef struct WwGuardWork {
+    /* 0x00 */ s32 unk00;
+    /* 0x04 */ s32 index;
+} WwGuardWork;
+
+typedef struct WwPlayerWork {
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ f32 scale;
+    /* 0x10 */ Vec pos;
+} WwPlayerWork;
 
 void func_801059A0_winners_wheel(void) {
     omInitObjMan(30, 10);
@@ -202,7 +235,41 @@ void func_80105BA8_winners_wheel(void) {
     work[1] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80105C5C_winners_wheel);
+void func_80105C5C_winners_wheel(omObjData *obj) {
+    WwDoorWork *work = obj->data;
+
+    if (work->flags & 1) {
+        if (D_800CCF58_main[HmfModelData[obj->model[0]].unk02].unk02 <= HmfModelData[obj->model[0]].unk40) {
+            work->flags &= ~1;
+            func_80105F18_winners_wheel();
+        }
+    }
+    if (work->flags & 2) {
+        if (HmfModelData[obj->model[0]].unk40 <= 0.0f) {
+            work->flags &= ~2;
+            if (work->result != 0) {
+                func_80105F60_winners_wheel();
+            }
+        }
+    }
+    if (work->flags & 4) {
+        obj->trans.y -= 2.0f;
+        if (obj->trans.y <= -400.0f) {
+            work->flags &= ~4;
+            func_8001C258_main(obj->model[0], 4, 4);
+        }
+    }
+    if (work->flags & 8) {
+        obj->trans.y += 4.0f;
+        if (obj->trans.y >= -350.0f && obj->trans.y < -346.0f) {
+            HuAudFXPlay(0x4CA);
+        }
+        if (obj->trans.y >= -200.0f) {
+            obj->trans.y = -200.0f;
+            work->flags &= ~8;
+        }
+    }
+}
 
 void func_80105E78_winners_wheel(s32 arg0) {
     s32 *work = D_8010A498_winners_wheel->data;
@@ -358,9 +425,9 @@ void func_801063B0_winners_wheel(void) {
     obj->model[2] = func_8000B108_main(0x5C0004, 0xA99);
     obj->func = func_80106514_winners_wheel;
     work->flags = 0;
-    work->unk04 = 0;
-    work->unk0C = 0;
-    work->unk10 = 0;
+    work->speed = 0.0f;
+    work->rotX = 0.0f;
+    work->angle = 0.0f;
     work->scale = 0.93f;
     omSetTra(obj, 0.0f, 0.0f, 0.0f);
     omSetSca(obj, work->scale, work->scale, 1.0f);
@@ -370,7 +437,39 @@ void func_801063B0_winners_wheel(void) {
     Hu3DModelRotSet(obj->model[2], 0.0f, 0.0f, 0.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80106514_winners_wheel);
+void func_80106514_winners_wheel(omObjData *obj) {
+    WwWheelWork *work = obj->data;
+
+    func_80088910_main(HmfModelData[obj->model[0]].mtx, 0.0f, 0.0f, -work->angle);
+    omSetRot(obj, work->rotX, 0.0f, 0.0f);
+    Hu3DModelRotSet(obj->model[1], work->rotX, 180.0f, 180.0f);
+    Hu3DModelRotSet(obj->model[2], work->rotX, 0.0f, 0.0f);
+    omSetSca(obj, work->scale, work->scale, 1.0f);
+    if (work->flags & 1) {
+        work->angle += work->speed;
+        if (work->angle >= 360.0f) {
+            work->angle -= 360.0f;
+        }
+    }
+    if (work->flags & 2) {
+        work->speed += 0.2f;
+        if (work->speed >= 2.4f) {
+            work->speed = 2.4f;
+            work->flags &= ~2;
+        }
+    }
+    if (work->flags & 4) {
+        work->speed -= 0.2f;
+        if (work->speed <= 0.0f) {
+            work->speed = 0.2f;
+        }
+        if ((s32)work->angle % 20 == 0) {
+            work->speed = 0.0f;
+            work->flags &= ~4;
+            work->flags &= ~1;
+        }
+    }
+}
 
 void func_80106718_winners_wheel(void) {
     s32 *flags = D_8010A49C_winners_wheel->data;
@@ -426,7 +525,30 @@ void func_8010701C_winners_wheel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801070CC_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801075D4_winners_wheel);
+void func_801075D4_winners_wheel(omObjData *obj) {
+    WwItemWork *work = obj->data;
+    WwWheelWork *wheel = D_8010A49C_winners_wheel->data;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        work->x[i] = sindf(work->angle[i] + wheel->angle) * 70.0f * wheel->scale;
+        work->y[i] = cosdf(work->angle[i] + wheel->angle) * 70.0f * wheel->scale * work->unk90;
+        work->z[i] = work->unk94 * 5.0f;
+        func_80088910_main(HmfModelData[obj->model[i]].mtx, 0.0f, 0.0f, -work->angle[i] - wheel->angle);
+        if (i == 0) {
+            omSetTra(obj, work->x[0], work->y[0], work->z[0]);
+            omSetRot(obj, work->rotX[0], 0.0f, 0.0f);
+            omSetSca(obj, work->scale[0], work->scale[0], work->scale[0]);
+        } else {
+            Hu3DModelPosSet(obj->model[i], work->x[i], work->y[i], work->z[i]);
+            Hu3DModelScaleSet(obj->model[i], work->scale[i], work->scale[i], work->scale[i]);
+            Hu3DModelRotSet(obj->model[i], work->rotX[i], 0.0f, 0.0f);
+        }
+        if (work->z[i] <= 0.0f) {
+            func_8001C258_main(obj->model[i], 4, 4);
+        }
+    }
+}
 
 void func_801077F4_winners_wheel(void) {
     omAddPrcObj(func_80107820_winners_wheel, 80, 0, 0);
@@ -443,28 +565,58 @@ void func_80107820_winners_wheel(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801078D8_winners_wheel);
+void func_801078D8_winners_wheel(void) {
+    f32 x[2] = { -300.0f, 300.0f };
+    f32 y[2] = { -62.5f, -12.5f };
+    f32 z[2] = { -275.0f, -275.0f };
+    f32 rotY[2] = { 30.0f, -30.0f };
+    s32 attr = 0x699;
+    omObjData *obj;
+    WwGuardWork *work;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        obj = omAddObj(0xFF, 1, 5, -1, (void (*)(omObjData *))func_80107B04_winners_wheel);
+        D_8010A4B8_winners_wheel[i] = obj;
+        work = obj->data = HuMemAllocTag(sizeof(WwGuardWork), 0x7918);
+        if (i == 0) {
+            obj->model[0] = func_8000B108_main(0xA0147, attr);
+        } else {
+            obj->model[0] = Hu3DModelLink(D_8010A4B8_winners_wheel[0]->model[0]);
+        }
+        work->unk00 = 0;
+        work->index = i;
+        omSetTra(obj, x[i], y[i], z[i]);
+        omSetRot(obj, 0.0f, rotY[i], 0.0f);
+        omSetSca(obj, 0.7f, 0.7f, 0.7f);
+        func_8000B460_main(obj, 0, 0xA0148);
+        func_8000B460_main(obj, 1, 0xA0149);
+        func_8000B460_main(obj, 2, 0xA014A);
+        func_8000B460_main(obj, 3, 0xA014B);
+        func_8000B460_main(obj, 4, 0xA014C);
+    }
+}
 
 void func_80107B04_winners_wheel(void) {
 }
 
 void func_80107B0C_winners_wheel(void) {
-    func_8001C624_main(D_8010A4B8_winners_wheel->model[0], HmfModelData[D_8010A4B8_winners_wheel->motion[0]].unk02, 0, 10, 0);
-    func_8001C624_main(D_8010A4BC_winners_wheel->model[0], HmfModelData[D_8010A4BC_winners_wheel->motion[0]].unk02, 0, 10, 0);
-    func_8001C814_main(D_8010A4B8_winners_wheel->model[0], 2, 2);
-    func_8001C814_main(D_8010A4BC_winners_wheel->model[0], 2, 2);
+    func_8001C624_main(D_8010A4B8_winners_wheel[0]->model[0], HmfModelData[D_8010A4B8_winners_wheel[0]->motion[0]].unk02, 0, 10, 0);
+    func_8001C624_main(D_8010A4B8_winners_wheel[1]->model[0], HmfModelData[D_8010A4B8_winners_wheel[1]->motion[0]].unk02, 0, 10, 0);
+    func_8001C814_main(D_8010A4B8_winners_wheel[0]->model[0], 2, 2);
+    func_8001C814_main(D_8010A4B8_winners_wheel[1]->model[0], 2, 2);
 }
 
 void func_80107BE0_winners_wheel(void) {
-    func_8001C624_main(D_8010A4B8_winners_wheel->model[0], HmfModelData[D_8010A4B8_winners_wheel->motion[2]].unk02, 0, 10, 0);
-    func_8001C624_main(D_8010A4BC_winners_wheel->model[0], HmfModelData[D_8010A4BC_winners_wheel->motion[2]].unk02, 0, 10, 0);
-    func_8001C814_main(D_8010A4B8_winners_wheel->model[0], 2, 2);
-    func_8001C814_main(D_8010A4BC_winners_wheel->model[0], 2, 2);
+    func_8001C624_main(D_8010A4B8_winners_wheel[0]->model[0], HmfModelData[D_8010A4B8_winners_wheel[0]->motion[2]].unk02, 0, 10, 0);
+    func_8001C624_main(D_8010A4B8_winners_wheel[1]->model[0], HmfModelData[D_8010A4B8_winners_wheel[1]->motion[2]].unk02, 0, 10, 0);
+    func_8001C814_main(D_8010A4B8_winners_wheel[0]->model[0], 2, 2);
+    func_8001C814_main(D_8010A4B8_winners_wheel[1]->model[0], 2, 2);
 }
 
 void func_80107CB4_winners_wheel(void) {
-    func_8001C624_main(D_8010A4B8_winners_wheel->model[0], HmfModelData[D_8010A4B8_winners_wheel->motion[3]].unk02, 0, 10, 0);
-    func_8001C624_main(D_8010A4BC_winners_wheel->model[0], HmfModelData[D_8010A4BC_winners_wheel->motion[3]].unk02, 0, 10, 0);
+    func_8001C624_main(D_8010A4B8_winners_wheel[0]->model[0], HmfModelData[D_8010A4B8_winners_wheel[0]->motion[3]].unk02, 0, 10, 0);
+    func_8001C624_main(D_8010A4B8_winners_wheel[1]->model[0], HmfModelData[D_8010A4B8_winners_wheel[1]->motion[3]].unk02, 0, 10, 0);
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80107D50_winners_wheel);
@@ -488,14 +640,14 @@ void func_80108E80_winners_wheel(void) {
     WinnersWheelSpinWork *work = obj->data;
 
     work->flags |= 3;
-    work->unk4C = work->rotY = 340.0f;
+    work->unk4C[0] = work->rotY[0] = 340.0f;
     func_8001C258_main(obj->model[0], 4, 0);
-    omSetRot(D_8010A4C0_winners_wheel, 0.0f, 0.0f, work->rotY);
+    omSetRot(D_8010A4C0_winners_wheel, 0.0f, 0.0f, work->rotY[0]);
     D_8010A48A_winners_wheel = HuAudFXPlay(0x4C7);
 }
 
 void func_80108F04_winners_wheel(s32 result) {
-    WwSpinStop *work = D_8010A4C0_winners_wheel->data;
+    WinnersWheelSpinWork *work = D_8010A4C0_winners_wheel->data;
     s32 r;
     f32 extra;
 
@@ -510,7 +662,7 @@ void func_80108F04_winners_wheel(s32 result) {
         extra = 6.0f;
     }
     extra -= 4.0f;
-    work->target = work->rotY - extra * 20.0f;
+    work->target = work->rotY[0] - extra * 20.0f;
     work->laps = 2;
     if (extra == 0.0f) {
         work->laps = 1;
@@ -544,13 +696,80 @@ void func_80109104_winners_wheel(void) {
     omAddPrcObj(func_80109130_winners_wheel, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109130_winners_wheel);
+void func_80109130_winners_wheel(void) {
+    WwWheelWork *wheel = D_8010A49C_winners_wheel->data;
+    WwItemWork *items = D_8010A4A0_winners_wheel->data;
+    WwPlayerWork *player = D_8010A4B4_winners_wheel->data;
+    f32 step = 0.002333333f;
+    f32 t;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 30; i++) {
+        CZoom += 36.2f;
+        for (j = 0; j < 4; j++) {
+            CZoomM[j] = CZoom;
+        }
+        wheel->scale += step;
+        player->scale += step;
+        t = 30 - i;
+        player->pos.x = t * 5.0f / 30.0f + -175.0f;
+        player->pos.y = t * 0.0f / 30.0f + -125.0f;
+        player->pos.z = t * -95.0f / 30.0f + 325.0f;
+        for (j = 0; j < 6; j++) {
+            items->scale[j] = wheel->scale * 1.5f;
+        }
+        HuPrcVSleep();
+    }
+    wheel->scale = 1.0f;
+    player->scale = 1.0f;
+    for (j = 0; j < 6; j++) {
+        items->scale[j] = 1.5f;
+    }
+    CZoom = 2887.1f;
+    player->pos.x = -175.0f;
+    player->pos.y = -125.0f;
+    player->pos.z = 325.0f;
+    omDelPrcObj(NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109388_winners_wheel);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109454_winners_wheel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_801095E4_winners_wheel);
+void func_801095E4_winners_wheel(omObjData *obj) {
+    WwPlateWork *work = obj->data;
+    WwWheelWork *wheel = D_8010A49C_winners_wheel->data;
+    WinnersWheelSpinWork *spin = D_8010A4C0_winners_wheel->data;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        func_80088910_main(HmfModelData[obj->model[i]].mtx, 0.0f, 0.0f, -work->angle[i]);
+        if (i == 0) {
+            omSetRot(obj, work->rotX[0], 0.0f, 0.0f);
+            omSetSca(obj, wheel->scale, wheel->scale, 1.0f);
+        } else {
+            Hu3DModelRotSet(obj->model[i], work->rotX[i], 0.0f, 0.0f);
+            Hu3DModelScaleSet(obj->model[i], wheel->scale, wheel->scale, 1.0f);
+        }
+        if (work->rotX[i] >= 90.0f) {
+            func_8001C258_main(obj->model[i], 4, 4);
+        }
+    }
+    for (i = 0; i < 6; i++) {
+        func_8001C258_main(obj->model[i], 4, 0);
+    }
+    if (spin->flags & 0x20) {
+        D_8010A484_winners_wheel = -1;
+        D_8010A480_winners_wheel = -1;
+    }
+    for (i = 0; i < 6; i++) {
+        work->angle[i] = i * 60.0f + wheel->angle;
+        if (i == D_8010A480_winners_wheel || i == D_8010A484_winners_wheel || (spin->flags & 0x10)) {
+            func_8001C258_main(obj->model[i], 4, 4);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_8010985C_winners_wheel);
 
@@ -660,7 +879,30 @@ void func_80109F80_winners_wheel(void) {
     omAddPrcObj(func_80109FAC_winners_wheel, 80, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3B_winners_wheel/2CF3B0", func_80109FAC_winners_wheel);
+void func_80109FAC_winners_wheel(void) {
+    WwSeatWork *work = D_8010A4C4_winners_wheel->data;
+    s32 i;
+
+    func_8001C5B4_main(D_8010A4C4_winners_wheel->model[0], D_8010A4C4_winners_wheel->motion[1]);
+    work->rotX = 50.0f;
+    for (i = 0; i < 31; i++) {
+        if (i == 5) {
+            func_8001C258_main(D_8010A4C4_winners_wheel->model[0], 4, 0);
+            func_8001C258_main(D_8010A4C4_winners_wheel->model[1], 4, 0);
+            HuAudFXPlay(0x4CC);
+            omVibrate(D_8010A48E_winners_wheel, 20, 0, 20);
+        }
+        work->pos.x = 0.0f;
+        work->pos.y = sindf(i * 6.0f) * 282.0f + -182.0f;
+        work->pos.z = i * 380.0f / 30.0f - 190.0f;
+        HuPrcVSleep();
+    }
+    HuAudFXPlay(0x4CF);
+    func_800E6F1C_minigame();
+    func_8001C624_main(D_8010A4C4_winners_wheel->model[0], HmfModelData[D_8010A4C4_winners_wheel->motion[2]].unk02, 0, 10, 0);
+    func_8001C814_main(D_8010A4C4_winners_wheel->model[0], 2, 2);
+    omDelPrcObj(NULL);
+}
 
 void func_8010A190_winners_wheel(void) {
     func_8000B5F0_main(1U);
