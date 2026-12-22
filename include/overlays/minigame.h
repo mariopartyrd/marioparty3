@@ -28,7 +28,9 @@ typedef struct {
     /* 0x04C */ f32 unk4C;
     /* 0x050 */ u16 unk50;
     /* 0x052 */ s8 unk52;
-    /* 0x053 */ char unk53[4];
+    /* 0x053 */ char unk53[2];
+    /* 0x055 */ u8 unk55;
+    /* 0x056 */ char unk56[1];
     /* 0x057 */ s8 unk57;
     /* 0x058 */ char unk58[1];
     /* 0x059 */ s8 unk59;
@@ -60,7 +62,8 @@ typedef struct {
     /* 0x0DA */ u16 unkDA;
     /* 0x0DC */ char unkDC[0xC];
     /* 0x0E8 */ func_800E1BA8_minigame_UnkE8_ObjData *unkE8;
-    /* 0x0EC */ char unkEC[0x18];
+    /* 0x0EC */ char unkEC[6];
+    /* 0x0F2 */ u8 unkF2[0x12];
     /* 0x104 */ s32 unk104[21];
     /* 0x158 */ s32 unk158;
 } func_800E1BA8_minigame_ObjData; // Size 0x15C

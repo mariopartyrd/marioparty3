@@ -288,7 +288,21 @@ void func_800E14B0_minigame(omObjData *obj, u8 index, u8 loop) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1510_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1594_minigame);
+typedef struct MinigameSprModel {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ u8 pad[0x22];
+} MinigameSprModel;
+extern MinigameSprModel *D_800CBB60_main;
+s16 SprModelRead(s32, s32, s32);
+
+void func_800E1594_minigame(omObjData *obj, s32 dataNum, s32 arg2, s32 arg3) {
+    func_800E1BA8_minigame_ObjData *work = obj->data;
+
+    work->unk55 = SprModelRead(dataNum, arg2, arg3);
+    obj->model[0] = D_800CBB60_main[work->unk55].model;
+    func_8001C2FC_main(obj->model[0], 0x70000000, 0x70000000);
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E1610_minigame);
 
@@ -492,7 +506,16 @@ void func_800E1BA8_minigame(omObjData *arg0, u32 arg1, s32 arg2, u16 arg3, s32 a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E210C_minigame);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E21B8_minigame);
+extern s32 D_800EB820_minigame[][7];
+extern s32 D_800A178C_main[][6];
+u8 func_80017AD8_main(s32);
+
+void func_800E21B8_minigame(omObjData *obj, s32 player, s32 index) {
+    func_800E1BA8_minigame_ObjData *work = obj->data;
+
+    work->unkF2[index] = func_80017AD8_main(D_800EB820_minigame[GwPlayer[player].chr][index] | D_800A178C_main[GwPlayer[0].chr][0]);
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2250_minigame);
 
@@ -662,6 +685,16 @@ void func_800E3568_minigame(func_800E1BA8_minigame_ObjData *arg0, s32 arg1, s32 
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E3584_minigame);
+void func_800E3584_minigame(s16 model) {
+    HmfData *hmf;
+    s16 i;
+
+    func_8001C954_main(model);
+    hmf = HmfModelData[model].hmf;
+    for (i = 0; i < D_800D1FF0_main; i++) {
+        bcopy(hmf->unk40, hmf->unk44[i], hmf->unk18 * sizeof(Vtx));
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E3628_minigame);
