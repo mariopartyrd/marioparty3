@@ -64,7 +64,8 @@ typedef struct HideSneakEntry84 {
     /* 0x04 */ s16 unk04;
     /* 0x06 */ s16 motion;
     /* 0x08 */ s16 unk08;
-    /* 0x0A */ char unk0A[0xC];
+    /* 0x0A */ char unk0A[0xA];
+    /* 0x14 */ s16 sfx;
     /* 0x16 */ s16 unk16;
     /* 0x18 */ char unk18[0x6C];
 } HideSneakEntry84; // sizeof 0x84
@@ -860,7 +861,18 @@ void func_801079E8_hide_and_sneak(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_80107B30_hide_and_sneak);
+void func_80107B30_hide_and_sneak(omObjData *obj) {
+    HideSneakEntry84 *entry = &D_8010C8A8_hide_and_sneak[obj->work[1]];
+
+    if (obj->work[2] == 0) {
+        if (entry->sfx != 0) {
+            HuAudFXStop(entry->sfx);
+        }
+        entry->sfx = func_8004ACE0_main(0x28, (s16)obj->work[0]);
+    }
+    obj->work[2] = (obj->work[2] + 1) % 11;
+}
+
 
 void func_80107BD8_hide_and_sneak(omObjData *obj, s8 motion) {
     HideSneakEntry84 *entry = &D_8010C8A8_hide_and_sneak[obj->work[0]];
@@ -1536,7 +1548,23 @@ void func_80109578_hide_and_sneak(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_801095DC_hide_and_sneak);
+void func_801095DC_hide_and_sneak(void) {
+    HideSneakEntry84 *entry;
+    s8 *members;
+    s8 slot;
+    s8 i;
+
+    for (i = 0; i < 3; i++) {
+        entry = &D_8010C8A8_hide_and_sneak[i];
+        if (entry->unk04 == 0 && entry->unk08 != -1) {
+            slot = entry->unk08;
+            members = &D_8010E188_hide_and_sneak[slot].unk01;
+            members[i] = D_8010E188_hide_and_sneak[slot].active;
+            D_8010E188_hide_and_sneak[slot].active++;
+        }
+    }
+}
+
 
 void func_80109688_hide_and_sneak(omObjData *obj) {
     s8 list[4];

@@ -45,7 +45,9 @@ void func_801064AC_crazy_cogs(omObjData *);
 typedef struct CrazyCogsObjSlot84 {
     /* 0x00 */ omObjData *obj;
     /* 0x04 */ s16 unk04;
-    /* 0x06 */ char unk06[0x7E];
+    /* 0x06 */ char unk06[0x10];
+    /* 0x16 */ s16 sfx;
+    /* 0x18 */ char unk18[0x6C];
 } CrazyCogsObjSlot84; // sizeof 0x84
 extern CrazyCogsObjSlot84 D_8010C8E4_crazy_cogs[];
 
@@ -947,7 +949,20 @@ void func_80107CA8_crazy_cogs(f32 *x, f32 *z, f32 delta) {
     *z = dist * cosdf(angle);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80107D58_crazy_cogs);
+extern CrazyCogsObjSlot84 D_8010C6D4_crazy_cogs[];
+
+void func_80107D58_crazy_cogs(omObjData *obj) {
+    CrazyCogsObjSlot84 *slot = &D_8010C6D4_crazy_cogs[obj->work[1]];
+
+    if (obj->work[2] == 0) {
+        if (slot->sfx != 0) {
+            HuAudFXStop(slot->sfx);
+        }
+        slot->sfx = func_8004ACE0_main(0x28, (s16)obj->work[0]);
+    }
+    obj->work[2] = (obj->work[2] + 1) % 11;
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80107E00_crazy_cogs);
 
