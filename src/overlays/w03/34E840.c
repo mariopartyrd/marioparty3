@@ -1559,7 +1559,49 @@ s32 func_80108918_w03(s16 *list) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/w03/34E840", D_8011E910_w03);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_801089AC_w03);
+extern s16 D_8011C368_w03[];
+extern s16 D_8011C378_w03[];
+extern s16 D_8011C388_w03[];
+extern s16 D_8011C398_w03[];
+extern s16 D_8011C3A8_w03[];
+extern s16 D_8011C3B8_w03[];
+extern s16 D_8011C3C8_w03[];
+
+s32 func_801089AC_w03(void) {
+    GW_PLAYER *player = MBPlayerGet(-1);
+    s16 *list;
+
+    switch (MBMasuLinkMasuIdGet(player->clink, player->cidx)) {
+        case 0x79:
+            list = D_8011C368_w03;
+            break;
+        case 0x84:
+            list = D_8011C378_w03;
+            break;
+        case 0x89:
+            list = D_8011C388_w03;
+            break;
+        case 0x8A:
+            list = D_8011C398_w03;
+            break;
+        case 0x8B:
+            list = D_8011C3A8_w03;
+            break;
+        case 0x6F:
+            list = D_8011C3B8_w03;
+            break;
+        default:
+            list = D_8011C3C8_w03;
+            break;
+    }
+    if (func_80108918_w03(list)) {
+        GwSystem.boardData.halfWordBytes[2] |= 1 << GwSystem.current_player_index;
+    } else {
+        GwSystem.boardData.halfWordBytes[2] &= ~(1 << GwSystem.current_player_index);
+    }
+    return 0;
+}
+
 
 void func_80108AB8_w03(void) {
     MBMoveNextMasuSet(-1, 1, 7);

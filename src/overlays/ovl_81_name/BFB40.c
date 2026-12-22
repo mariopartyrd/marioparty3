@@ -354,7 +354,37 @@ void func_800D8944_name_81(Object *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D898C_name_81);
+void func_800D898C_name_81(Object *object, u8 type) {
+    NameModelWork *work;
+    s16 mdlIdx;
+
+    object->unk8 = type;
+    func_8001F304_main(object->omObj1->model[0], -1);
+    func_8001ACDC_main(object->omObj1->model[0]);
+    if (object->unk46 != -1) {
+        func_800D7E14_name_81(object->unk46);
+    }
+    mdlIdx = func_8000B108_main(D_80101C48_name_81[object->unk8][0], 0x6A9);
+    object->omObj1->model[0] = mdlIdx;
+    func_8001C814_main(mdlIdx, 2, 2);
+    func_8001C8A8_main(mdlIdx, 1);
+    work = object->omObj1->data;
+    work->unk_04 = D_80101C50_name_81[object->unk8][0];
+    if (HmfModelData[mdlIdx].unk02 != 0xFF) {
+        object->unk46 = func_800D7DA0_name_81(HmfModelData[mdlIdx].unk02);
+    } else {
+        object->unk46 = -1;
+    }
+    if (object->omObj2 != NULL) {
+        func_8001ACDC_main(object->omObj2->model[0]);
+        mdlIdx = func_8000B108_main(D_80101C4C_name_81[object->unk8][0], 0x229);
+        object->omObj2->model[0] = mdlIdx;
+        func_8001C8A8_main(mdlIdx, 1);
+        work = object->omObj2->data;
+        work->unk_04 = D_80101C54_name_81[object->unk8][0];
+    }
+}
+
 
 extern f32 D_80101C50_name_81[][4];
 extern f32 D_80101C54_name_81[][4];

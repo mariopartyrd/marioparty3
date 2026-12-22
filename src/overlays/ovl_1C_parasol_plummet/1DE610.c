@@ -1269,7 +1269,31 @@ void func_8010856C_parasol_plummet(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801086F0_parasol_plummet);
+
+void func_80108878_parasol_plummet(omObjData *obj);
+
+void func_801086F0_parasol_plummet(s32 slot) {
+    omObjData *obj = omAddObj(10, 0, 0, -1, func_80108878_parasol_plummet);
+    ParasolCloudWork *work = HuMemAllocTag(sizeof(ParasolCloudWork), 31000);
+    s16 x;
+    s16 y;
+
+    obj->data = work;
+    /* random range of width 1: the RNG call stays but the value is constant */
+    work->vy = -(rand8() % 1 + 6);
+    work->x = rand8() * 2 % 240 + 40;
+    work->y = 280.0f;
+    work->slot = slot;
+    work->angle = 0.0f;
+    work->baseScale = rand8() % 1 + 1;
+    work->scaleAmp = ((rand8() & 1) + 1) / 10.0f;
+    x = work->x;
+    y = work->y;
+    func_8000BBD4_main(D_8010ACF0_parasol_plummet[work->slot], x, y);
+    func_8000BB54_main(D_8010ACF0_parasol_plummet[slot]);
+    D_8010ACFC_parasol_plummet[slot] = 1;
+}
+
 
 void func_8000BBD4_main(u16, s16, s16);
 
