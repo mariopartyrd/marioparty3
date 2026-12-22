@@ -1087,7 +1087,177 @@ void func_8010A174_motor_rooter(FuncContext *ctx) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010A440_motor_rooter);
+extern s8 D_800CBB6E_main[];
+extern s8 D_800D20A1_main[];
+extern u16 D_800CDA7C_main[];
+extern s16 D_80113458_motor_rooter;
+
+void func_8010A440_motor_rooter(FuncContext *ctx) {
+    D_801137C8_motor_rooter_Struct *car = ctx->data;
+    omObjData *obj = car->unk00;
+    PlayerView *view = &m254_minigame->views[obj->work[0]];
+    s32 player = obj->work[0];
+    s16 best = 0;
+    s32 value;
+    s32 value2;
+    s32 unused[28];
+    s16 nearest;
+    s16 dist;
+    s16 index;
+    s16 diff;
+    s16 i;
+
+    if (ctx->state == 0) {
+        switch (GwPlayer[m254_playerId[player]].cpu_difficulty) {
+            case 0:
+                ctx->work.s8[2] = 8;
+                ctx->work.s8[3] = 7;
+                ctx->work.s8[4] = 5;
+                ctx->work.s8[5] = 3;
+                ctx->work.s8[6] = 1;
+                ctx->work.s8[7] = 1;
+                break;
+            case 1:
+                ctx->work.s8[2] = 6;
+                ctx->work.s8[3] = 5;
+                ctx->work.s8[4] = 4;
+                ctx->work.s8[5] = 4;
+                ctx->work.s8[6] = 3;
+                ctx->work.s8[7] = 3;
+                break;
+            case 2:
+                ctx->work.s8[2] = 4;
+                ctx->work.s8[3] = 3;
+                ctx->work.s8[4] = 3;
+                ctx->work.s8[5] = 5;
+                ctx->work.s8[6] = 6;
+                ctx->work.s8[7] = 6;
+                break;
+            case 3:
+                ctx->work.s8[2] = 2;
+                ctx->work.s8[3] = 1;
+                ctx->work.s8[4] = 2;
+                ctx->work.s8[5] = 6;
+                ctx->work.s8[6] = 8;
+                ctx->work.s8[7] = 10;
+                break;
+        }
+        ctx->work.s16[1] = 8;
+        ctx->state = 1;
+    }
+
+    D_800CBB6E_main[car->unk04] = 0;
+    D_800D20A1_main[car->unk04] = 0;
+    D_800CDA7C_main[car->unk04] = 0;
+
+    nearest = 999;
+    for (i = 0; i < 3; i++) {
+        if (view->unk2E[i] != -1) {
+            if (car->unk1C <= (index = view->unk4C[view->unk2E[i]])) {
+                if (index < nearest) {
+                    nearest = index;
+                    best = i;
+                }
+            }
+        }
+    }
+
+    if (nearest != 999 && car->unk1C + ctx->work.s16[1] > view->unk4C[view->unk2E[best]]) {
+        if (car->unk16 != view->unk34[best][0]) {
+            diff = view->unk34[best][0] - car->unk16;
+            if (diff < 0) {
+                diff += 7;
+            }
+            if (ctx->work.s8[0] > ctx->work.s8[2]) {
+                ctx->work.s8[0] = 0;
+                switch (D_80113458_motor_rooter) {
+                    case 0:
+                    case 1:
+                        if (diff < 3) {
+                            D_800CBB6E_main[car->unk04] = 50;
+                        } else {
+                            if (diff < 4) {
+                                rand16();
+                            }
+                            D_800CBB6E_main[car->unk04] = -50;
+                        }
+                        break;
+                    case 2:
+                        if (diff < 3) {
+                            D_800CDA7C_main[car->unk04] = 0x8000;
+                        } else {
+                            if (diff < 4) {
+                                rand16();
+                            }
+                            D_800CDA7C_main[car->unk04] = 0x4000;
+                        }
+                        break;
+                }
+            } else {
+                ctx->work.s8[0]++;
+            }
+        } else {
+            ctx->work.s16[1] = 8 - rand16() % (ctx->work.s8[3] + 1);
+        }
+    } else {
+        ctx->work.s8[0] = 0;
+        if (rand16() % (ctx->work.s8[7] + 1) != 0) {
+            nearest = 999;
+            for (i = 0; i < 15; i++) {
+                index = value2 = view->unk90[i];
+                if (car->unk1C < (dist = value = m254_minigame->unk14[value2])) {
+                    if (value < nearest) {
+                        nearest = dist;
+                        best = index;
+                    }
+                }
+            }
+            if (nearest != 999 && car->unk1C + ctx->work.s8[5] > m254_minigame->unk14[best]) {
+                if (car->unk16 != m254_minigame->unkDC[best]) {
+                    diff = m254_minigame->unkDC[best] - car->unk16;
+                    if (diff < 0) {
+                        diff += 7;
+                    }
+                    if (ctx->work.s8[1] > ctx->work.s8[4]) {
+                        ctx->work.s8[1] = 0;
+                        switch (D_80113458_motor_rooter) {
+                            case 0:
+                            case 1:
+                                if (diff < 3) {
+                                    D_800CBB6E_main[car->unk04] = 50;
+                                } else {
+                                    if (diff < 4) {
+                                        rand16();
+                                    }
+                                    D_800CBB6E_main[car->unk04] = -50;
+                                }
+                                if (rand16() % (ctx->work.s8[6] + 1) == 0) {
+                                    D_800CBB6E_main[car->unk04] *= -1;
+                                }
+                                break;
+                            case 2:
+                                if (diff < 3) {
+                                    D_800CDA7C_main[car->unk04] = 0x8000;
+                                } else {
+                                    if (diff < 4) {
+                                        rand16();
+                                    }
+                                    D_800CDA7C_main[car->unk04] = 0x4000;
+                                }
+                                if (rand16() % (ctx->work.s8[6] + 1) == 0) {
+                                    D_800CDA7C_main[car->unk04] = ~D_800CDA7C_main[car->unk04];
+                                    D_800CDA7C_main[car->unk04] &= 0xC000;
+                                }
+                                break;
+                        }
+                    } else {
+                        ctx->work.s8[1]++;
+                    }
+                }
+            }
+        }
+    }
+}
 
 extern s8 D_800CBB6E_main[];
 extern u16 D_800CDA7C_main[];
@@ -1624,7 +1794,160 @@ void func_8010D1A8_motor_rooter(s16 x, s32 lane) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_36_motor_rooter/main", func_8010D2E4_motor_rooter);
+void func_8010DC3C_motor_rooter(s16 x, s16 lane);
+
+void func_8010D2E4_motor_rooter(s32 arg0) {
+    s16 perm[8];
+    s16 used[10];
+    s16 step;
+    s16 x;
+    s16 lane;
+    s16 next;
+    s16 pick;
+    s16 count;
+    s16 i;
+    s16 j;
+    s16 k;
+    s16 idx;
+    s32 chance;
+
+    for (k = 0; k < 10; k++) {
+        used[k] = 0;
+    }
+    step = (D_801137CC_motor_rooter - 10) / 10;
+    lane = 0;
+    x = 5;
+
+    while (TRUE) {
+        if (x >= D_801137CC_motor_rooter || D_801137D0_motor_rooter >= 100) {
+            return;
+        }
+        next = -1;
+        pick = rand16() % 14;
+        switch (pick) {
+            case 0:
+            case 1:
+                lane = rand16() % 8;
+                count = rand16() % 2 + 2;
+                for (i = 0; i < count; i++) {
+                    func_8010DC3C_motor_rooter(x, lane);
+                    x += 2;
+                }
+                next = lane + 4;
+                chance = 70;
+                break;
+            case 2:
+            case 3:
+            case 4:
+                lane = rand16() % 8;
+                count = rand16() % 2 + 3;
+                for (i = 0; i < count; i++) {
+                    func_8010DC3C_motor_rooter(x, lane);
+                    lane += (rand16() % 2) ? -1 : 1;
+                    x += 6;
+                }
+                chance = 25;
+                break;
+            case 5:
+                count = rand16() % 2 + 2;
+                for (i = 0; i < count; i++) {
+                    lane = rand16() % 8;
+                    for (j = 0; j < 2; j++) {
+                        func_8010DC3C_motor_rooter(x, lane + j * 4);
+                    }
+                    x += 8;
+                }
+                next = lane;
+                chance = 25;
+                break;
+            case 6:
+            case 7:
+                lane = rand16() % 8;
+                k = (rand16() % 2) ? -1 : 1;
+                count = rand16() % 2 + 2;
+                for (i = 0; i < count; i++) {
+                    for (j = 0; j < 2; j++) {
+                        func_8010DC3C_motor_rooter(x, lane + j * 4);
+                    }
+                    lane += k;
+                    x += 7;
+                }
+                next = lane;
+                chance = 25;
+                break;
+            case 8:
+                count = rand16() % 2 + 1;
+                for (i = 0; i < count; i++) {
+                    m254_MakeRandPermutation(perm, 8);
+                    for (j = 0; j < 3; j++) {
+                        func_8010DC3C_motor_rooter(x, perm[j]);
+                    }
+                    x += 9;
+                }
+                chance = 50;
+                break;
+            case 9:
+                count = rand16() % 2 + 2;
+                for (i = 0; i < count; i++) {
+                    lane = rand16() % 8;
+                    for (j = 0; j < 3; j++) {
+                        func_8010DC3C_motor_rooter(x, lane);
+                        lane += 3;
+                    }
+                    x += 7;
+                }
+                chance = 50;
+                break;
+            case 10:
+                lane = rand16() % 8;
+                count = rand16() % 2 + 1;
+                func_8010DC3C_motor_rooter(x, lane);
+                x += 2;
+                for (i = 0; i < count; i++) {
+                    for (j = 0; j < 2; j++) {
+                        func_8010DC3C_motor_rooter(x, lane + j * 4);
+                    }
+                    x += 2;
+                }
+                next = lane + 4;
+                chance = 100;
+                break;
+            default:
+                count = rand16() % 2 + 2;
+                for (i = 0; i < count; i++) {
+                    lane = rand16() % 8;
+                    func_8010DC3C_motor_rooter(x, lane);
+                    x += 9;
+                }
+                chance = 50;
+                break;
+        }
+
+        used[0] = 1;
+        idx = (x - 10) / step;
+        if (rand16() % 101 < chance && used[idx] == 0) {
+            if (next == -1) {
+                lane = rand16() % 8;
+            } else {
+                lane = next;
+            }
+            used[idx]++;
+            k = 0;
+            if ((s16)D_801137D2_motor_rooter > 0 && x - m254_minigame->views[0].unk4C[(s16)D_801137D2_motor_rooter - 1] < 5) {
+                func_8010D1A8_motor_rooter(x, (s16)(m254_minigame->views[0].unk60[(s16)D_801137D2_motor_rooter - 1] + 2));
+            } else {
+                func_8010D1A8_motor_rooter(x - k, lane);
+            }
+            for (i = 0; i < idx; i++) {
+                if (used[i] == 0) {
+                    used[idx] = 0;
+                    used[i]++;
+                }
+            }
+            x += rand16() % 5 + 4;
+        }
+    }
+}
 
 extern s16 D_801137D0_motor_rooter;
 
