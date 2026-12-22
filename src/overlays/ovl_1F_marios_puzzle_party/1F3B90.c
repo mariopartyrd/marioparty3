@@ -820,7 +820,160 @@ void func_80107BB0_marios_puzzle_party(s32 player) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_80107CBC_marios_puzzle_party);
+typedef struct PuzzleChainColor {
+    /* 0x00 */ s32 red;
+    /* 0x04 */ s32 green;
+    /* 0x08 */ s32 blue;
+    /* 0x0C */ f32 scale;
+} PuzzleChainColor; // sizeof 0x10
+extern PuzzleChainColor D_801100B0_marios_puzzle_party[];
+extern s32 D_80116128_marios_puzzle_party[];
+
+void func_80107CBC_marios_puzzle_party(void) {
+    s32 board;
+    s32 chain = -1;
+    s32 group;
+    s32 red = 0;
+    s32 green = 0;
+    s32 blue = 0;
+    f32 scale = 0.0f;
+    PuzzleChainColor *color = NULL;
+    s32 blink;
+    s32 level;
+    s32 digits;
+    s32 digit;
+    s32 started;
+    s32 alpha;
+    s32 x;
+    s32 i;
+
+    board = (s32)HuPrcCurrentGet()->user_data;
+    group = HuSprGrpCreate(6, 5);
+    func_80055024_main(group, 1, D_801160DC_marios_puzzle_party, 0);
+    func_800550F4_main(group, 1, 0);
+    func_80054904_main(group, 1, 0, 0);
+    HuSprAttrReset(group, 1, 0xFFFF);
+    HuSprAttrSet(group, 1, 0x1008);
+    HuSprPriSet(group, 1, 0x100);
+    func_80055420_main(group, 1, 255, 255, 255);
+    func_80055458_main(group, 1, 255);
+    func_800554C4_main(group, 1, 0);
+    for (i = 2; i < 5; i++) {
+        func_80055024_main(group, i, D_801160D8_marios_puzzle_party, 0);
+        func_800550F4_main(group, i, 0);
+        func_80054904_main(group, i, 0, 0);
+        HuSprAttrReset(group, i, 0xFFFF);
+        HuSprAttrSet(group, i, 0x1008);
+        HuSprPriSet(group, i, 0x100);
+        func_80055420_main(group, i, 255, 255, 255);
+        func_80055458_main(group, i, 255);
+        func_800554C4_main(group, i, 0);
+    }
+    func_80055024_main(group, 5, D_801160E0_marios_puzzle_party, 0);
+    func_800550F4_main(group, 5, 0);
+    func_80054904_main(group, 5, 0, 0);
+    HuSprAttrReset(group, 5, 0xFFFF);
+    HuSprAttrSet(group, 5, 0x1008);
+    HuSprPriSet(group, 5, 0x100);
+    func_80055420_main(group, 5, 255, 255, 255);
+    func_80055458_main(group, 5, 255);
+    func_800554C4_main(group, 5, 0);
+    func_80055024_main(group, 0, D_801160DC_marios_puzzle_party, 0);
+    HuSprAttrSet(group, 0, 0x8000);
+    func_800554C4_main(group, 0, -1);
+    func_80054904_main(group, 0, D_80110080_marios_puzzle_party[board][0] + 42, D_80110080_marios_puzzle_party[board][1] - 70);
+    HuSprScaleSet(group, 0, scale, scale);
+    blink = 1;
+    while (TRUE) {
+        if (D_80116138_marios_puzzle_party[board] == 0 || D_80116178_marios_puzzle_party[board] == 1) {
+            break;
+        }
+        level = D_80116108_marios_puzzle_party[board];
+        if (level > 8) {
+            level = 8;
+        }
+        color = &D_801100B0_marios_puzzle_party[level];
+        red = color->red;
+        green = color->green;
+        blue = color->blue;
+        scale = color->scale;
+        if (level == 1 && GwPlayer[0].coin == 11) {
+            red = GwPlayer[1].coin;
+            green = GwPlayer[2].coin;
+            blue = GwPlayer[3].coin;
+        }
+        for (i = 10, digits = 1; i <= 1000; i *= 10) {
+            digits += i < D_80116148_marios_puzzle_party[board];
+        }
+        x = -(digits * 18 + 54) / 2 + 9;
+        func_80054904_main(group, 1, x, 0);
+        HuSprScaleSet(group, 1, scale, scale);
+        if (blink) {
+            func_80055458_main(group, 1, 255);
+            func_80055420_main(group, 1, red, green, blue);
+        } else {
+            func_80055458_main(group, 1, 128);
+        }
+        for (i = 2; i < 5; i++) {
+            HuSprAttrSet(group, i, 0x8000);
+        }
+        for (i = 4, alpha = 100, started = FALSE; i >= 2; i--, alpha /= 10) {
+            digit = D_80116148_marios_puzzle_party[board] / alpha % 10;
+            if (digit > 0 || alpha == 1 || started) {
+                started = TRUE;
+                HuSprAttrReset(group, i, 0x8000);
+                func_80055024_main(group, i, D_801160D8_marios_puzzle_party, digit);
+                x += 18;
+                func_80054904_main(group, i, x, 0);
+                HuSprScaleSet(group, i, scale, scale);
+                if (blink) {
+                    func_80055458_main(group, i, 255);
+                    func_80055420_main(group, i, red, green, blue);
+                } else {
+                    func_80055458_main(group, i, 128);
+                }
+            }
+        }
+        x += 27;
+        func_80054904_main(group, 5, x, 0);
+        HuSprScaleSet(group, 5, scale, scale);
+        if (blink) {
+            func_80055458_main(group, 5, 255);
+            func_80055420_main(group, 5, red, green, blue);
+        } else {
+            func_80055458_main(group, 5, 128);
+        }
+        blink++;
+        blink &= 1;
+        if (chain != D_80116108_marios_puzzle_party[board]) {
+            chain = D_80116108_marios_puzzle_party[board];
+            D_80116128_marios_puzzle_party[board] += D_80116148_marios_puzzle_party[board];
+        }
+        HuPrcVSleep();
+    }
+    alpha = 255;
+    do {
+        scale += 0.15f;
+        func_80055458_main(group, 1, alpha);
+        HuSprScaleSet(group, 1, color->scale, scale);
+        func_80055420_main(group, 1, red, green, blue);
+        for (i = 2; i < 5; i++) {
+            func_80055458_main(group, i, alpha);
+            HuSprScaleSet(group, i, color->scale, scale);
+            func_80055420_main(group, i, red, green, blue);
+        }
+        func_80055458_main(group, 5, alpha);
+        HuSprScaleSet(group, 5, color->scale, scale);
+        func_80055420_main(group, 5, red, green, blue);
+        alpha -= 10;
+        HuPrcVSleep();
+    } while (alpha > 0);
+    HuSprGrpKill(group);
+    omDelPrcObj(NULL);
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
 
 void func_80107400_marios_puzzle_party(s32, s32, s32, s32, s32);
 void func_80107CBC_marios_puzzle_party();
@@ -2308,7 +2461,78 @@ void func_8010D9AC_marios_puzzle_party(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1F_marios_puzzle_party/1F3B90", func_8010DB98_marios_puzzle_party);
+typedef struct PuzzleSwayWork {
+    /* 0x00 */ s32 done[4];
+    /* 0x10 */ f32 angle[4];
+    /* 0x20 */ f32 ofs[4];
+} PuzzleSwayWork; // sizeof 0x30
+extern s32 D_801161D8_marios_puzzle_party[];
+extern s32 D_801161E8_marios_puzzle_party[];
+extern s32 D_801161F8_marios_puzzle_party[];
+extern s32 D_80116208_marios_puzzle_party[];
+extern s32 D_80116218_marios_puzzle_party[];
+void func_8011006C_marios_puzzle_party(s32, s32);
+
+void func_8010DB98_marios_puzzle_party(void) {
+    PuzzleSwayWork work;
+    MpNextPiece *next;
+    MpNextPiece *held;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        work.ofs[i] = 0.0f;
+        work.angle[i] = 0.0f;
+        work.done[i] = 0;
+    }
+    while (TRUE) {
+        for (i = 0; i < 4; i++) {
+            if (work.done[i] == 0 && func_800E6E8C_minigame() != 0) {
+                work.angle[i] += 8.0f;
+                work.ofs[i] = sindf(i * 45.0f + work.angle[i]) * 3.0f;
+                if (work.angle[i] > 360.0f) {
+                    work.angle[i] -= 360.0f;
+                }
+                if ((work.angle[i] > 360.0f || work.angle[i] > 180.0f) && D_80116168_marios_puzzle_party[i] != 0) {
+                    work.done[i] = 1;
+                    work.ofs[i] = 0.0f;
+                }
+            }
+            D_801161A8_marios_puzzle_party[i] = (s32)work.ofs[i] + D_801161B8_marios_puzzle_party[i] + D_801161C8_marios_puzzle_party[i];
+            func_8011006C_marios_puzzle_party(i, D_801161A8_marios_puzzle_party[i]);
+            if (work.done[i] == 0) {
+                func_80054904_main(D_801161D8_marios_puzzle_party[i], 0, D_80110080_marios_puzzle_party[i][0] + 42, D_801161A8_marios_puzzle_party[i] + D_80110080_marios_puzzle_party[i][1] - 181);
+            }
+            func_80054904_main(D_801161E8_marios_puzzle_party[i], 0, D_80110080_marios_puzzle_party[i][0] + 42, D_801161A8_marios_puzzle_party[i] + D_80110080_marios_puzzle_party[i][1] - 160);
+            func_80054904_main(D_801161F8_marios_puzzle_party[i], 0, D_80110080_marios_puzzle_party[i][0] + 42, D_801161A8_marios_puzzle_party[i] + D_80110080_marios_puzzle_party[i][1] - 76);
+            func_80054904_main(D_80116208_marios_puzzle_party[i], 0, D_80110080_marios_puzzle_party[i][0] + 42, D_801161A8_marios_puzzle_party[i] + D_80110080_marios_puzzle_party[i][1] - 76);
+            func_80054904_main(D_80116218_marios_puzzle_party[i], 0, D_80110080_marios_puzzle_party[i][0] + 42, D_801161A8_marios_puzzle_party[i] + D_80110080_marios_puzzle_party[i][1] - 104);
+            next = &D_80116238_marios_puzzle_party[i];
+            if (next->state != 7) {
+                func_8000BBD4_main(next->sprite, next->x + 7.0f, D_801161A8_marios_puzzle_party[i] + next->y);
+            } else {
+                if (D_80116228_marios_puzzle_party[i] != -1) {
+                    func_80054904_main(next->unk08, 0, next->x, D_801161A8_marios_puzzle_party[i] + next->y);
+                    if (func_80049F98_main() + D_800D6A90_main != 0) {
+                        HuSprAttrSet(next->unk08, 0, 0x8000);
+                    } else {
+                        HuSprAttrReset(next->unk08, 0, 0x8000);
+                    }
+                }
+                func_8000BBD4_main(next->sprite, next->x + 7.0f, next->y + 7.0f + D_801161A8_marios_puzzle_party[i]);
+            }
+            held = &D_80116308_marios_puzzle_party[i];
+            if (held->state == 7) {
+                func_80054904_main(held->unk08, 0, held->x, D_801161A8_marios_puzzle_party[i] + held->y);
+                if (func_80049F98_main() + D_800D6A90_main != 0) {
+                    HuSprAttrSet(held->unk08, 0, 0x8000);
+                } else {
+                    HuSprAttrReset(held->unk08, 0, 0x8000);
+                }
+            }
+        }
+        HuPrcVSleep();
+    }
+}
 
 u16 GWMgRecordGet(s16);
 
