@@ -521,7 +521,17 @@ void func_8010698C_pipe_cleaners(omObjData *obj, s32 anim) {
     D_8010A2E0_pipe_cleaners[obj->work[0]] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010A2B0_pipe_cleaners[obj->work[0]][(u8)anim], 0, D_80109F60_pipe_cleaners[chr]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80106A70_pipe_cleaners);
+void func_80106A70_pipe_cleaners(omObjData *obj, s32 mot) {
+    u8 attr;
+
+    if (mot == 0) {
+        attr = HmfModelData[obj->motion[0] & 0x3FFF].unk02;
+        func_8001EED8_main(obj->model[0], attr, 2);
+    } else {
+        func_8001C5B4_main(obj->model[0], obj->motion[mot]);
+        HmfModelData[obj->model[0]].unk06 = 0xFF;
+    }
+}
 
 void func_80106B18_pipe_cleaners(omObjData *obj, PipeCleanersActor *p) {
     p->bucketPos.x = -60.0f;
