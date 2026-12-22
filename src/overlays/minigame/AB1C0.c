@@ -90,12 +90,14 @@ typedef struct MinigamePushWork {
     /* 0x50 */ u16 flags;
     /* 0x52 */ u8 unk52;
     /* 0x53 */ s8 target;
-    /* 0x54 */ s8 unk54;
+    /* 0x54 */ u8 unk54;
     /* 0x55 */ char unk55;
     /* 0x56 */ u8 unk56;
     /* 0x57 */ char unk57[2];
     /* 0x59 */ s8 player;
-    /* 0x5A */ char unk5A[0x32];
+    /* 0x5A */ char unk5A[2];
+    /* 0x5C */ s32 unk5C;
+    /* 0x60 */ char unk60[0x2C];
     /* 0x8C */ f32 floorY;
     /* 0x90 */ Vec push;
     /* 0x9C */ f32 unk9C;
@@ -103,6 +105,11 @@ typedef struct MinigamePushWork {
     /* 0xA4 */ f32 unkA4;
     /* 0xA8 */ char unkA8[0xC];
     /* 0xB4 */ f32 unkB4;
+    /* 0xB8 */ char unkB8[6];
+    /* 0xBE */ u16 unkBE;
+    /* 0xC0 */ char unkC0[0x2C];
+    /* 0xEC */ s32 (*hitFunc)(omObjData *, omObjData *);
+    /* 0xF0 */ u16 unkF0;
 } MinigamePushWork;
 
 typedef struct MinigameFloorWork {
@@ -265,7 +272,265 @@ s32 func_800DA540_minigame(Vec *pos, s16 *indices, MinigameVtx16 *verts) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DA768_minigame);
+void func_800E19FC_minigame(MinigamePushWork *, s32);
+f32 func_800E2ED4_minigame(f32, f32, f32, f32);
+s32 func_800E5690_minigame(omObjData *, u16);
+extern f32 D_800EB770_minigame;
+extern u8 D_800EB735_minigame;
+extern u16 D_800EC1B8_minigame;
+extern u16 D_800EC288_minigame;
+extern omObjData *D_800EBE70_minigame[];
+void func_800D81C8_minigame(omObjData *, omObjData *);
+void func_800DFCDC_minigame(f32 x, f32 z, f32 speed);
+void func_800E1A9C_minigame(MinigamePushWork *, s32);
+void func_800E2CA4_minigame(omObjData *, f32);
+void func_800E317C_minigame(omObjData *, f32, f32);
+void func_800E34D8_minigame(omObjData *, omObjData *);
+void func_800E4C88_minigame(omObjData *, u8, f32, f32, f32, f32, f32);
+void func_800E561C_minigame(omObjData *, u8);
+
+s32 func_800DA768_minigame(omObjData *obj, f32 x, f32 y, f32 z) {
+    MinigamePushWork *work = obj->data;
+    f32 radius = work->radius;
+    f32 power = work->speed;
+    omObjData *other;
+    MinigamePushWork *w;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 dist;
+    f32 flat;
+    u16 i;
+
+    if (work->flags & 6) {
+        power *= 0.6f;
+    }
+    if (work->unk38 != 1000.0f) {
+        power *= work->unk4C * work->unkB4;
+    } else {
+        power *= work->unkB4;
+    }
+    x += sindf(work->angle) * power;
+    z += cosdf(work->angle) * power;
+    work->unkF0 = 0;
+    for (i = 0; i < D_800EC1B8_minigame; i++) {
+        other = D_800EBE70_minigame[i];
+        w = other->data;
+        if (w->unk54 == 0) {
+            continue;
+        }
+        dx = other->trans.x - (x + D_800EBE2C_minigame);
+        dy = other->trans.y - y;
+        dz = other->trans.z - (z + D_800EC5D8_minigame);
+        flat = 100.0f;
+        if (w->height != 0.0f && other->trans.y <= y && y <= other->trans.y + w->height) {
+            flat = HuSqrtf(dx * dx + dz * dz) - (radius + w->radius);
+        }
+        dist = HuSqrtf(dx * dx + dy * dy + dz * dz) - (radius + w->radius);
+        if ((dist < 0.0f) | (flat < 0.0f)) {
+            if (work->hitFunc != NULL && work->hitFunc(obj, other) == 1) {
+                continue;
+            }
+            if (w->unk52 == 7) {
+                if (work->unkBE == 0) {
+                    if (!(work->flags & 0x200)) {
+                        flat = func_800E2ED4_minigame(sindf(work->angle), cosdf(work->angle), dx, dz);
+                        if (work->flags & 0x10) {
+                            func_800E2CA4_minigame(obj, D_800EB768_minigame);
+                        }
+                        if (flat > 0.0f) {
+                            func_800E5690_minigame(obj, 9);
+                            work->speed = -D_800EB760_minigame;
+                        } else {
+                            func_800E5690_minigame(obj, 0xA);
+                            work->speed = D_800EB760_minigame;
+                        }
+                        work->unk38 = -D_800EB744_minigame * 0.7f;
+                        work->unkBE = 0x69;
+                        func_800E4C88_minigame(obj, 5, other->trans.x, y, other->trans.z, 0.0f, atan2df(dx, dz) + 180.0f);
+                        func_800E19FC_minigame(work, 8);
+                        omVibrate(work->player, 0x14, 0, 0x14);
+                    }
+                } else {
+                    D_800EC288_minigame++;
+                }
+            } else if (w->flags & 0x20) {
+                if (!(w->flags & 0x10)) {
+                    dist = HuSqrtf(dx * dx + dy * dy + dz * dz) - (w->radius + work->radius);
+                    if (dist < 0.0f) {
+                        if (w->unk38 < 1000.0f) {
+                            w->unk38 = -D_800EB744_minigame * 0.6f;
+                            if (func_800E2ED4_minigame(sindf(w->angle), cosdf(w->angle), dx, dz) < 0.0f) {
+                                w->speed = -D_800EB76C_minigame;
+                            } else {
+                                w->speed = D_800EB76C_minigame;
+                            }
+                        } else if (w->speed == D_800EB770_minigame) {
+                            if (work->unk38 != 1000.0f) {
+                                func_800E317C_minigame(obj, dx, dz);
+                                func_800E1A9C_minigame(work, 9);
+                            } else {
+                                if ((dx == 0.0f) & (dz == 0.0f)) {
+                                    dx = sindf(work->angle);
+                                    dz = cosdf(work->angle);
+                                }
+                                func_800DFCDC_minigame(dx, dz, dist);
+                            }
+                        } else {
+                            w->speed = -w->speed;
+                        }
+                    }
+                }
+            } else if (work->unkBE != 0) {
+                D_800EC288_minigame++;
+            } else {
+                func_800D81C8_minigame(obj, other);
+            }
+        }
+    }
+    y += work->radius;
+    if (work->flags & 0x400) {
+        return 0;
+    }
+    for (i = 0; i < D_800EC280_minigame; i++) {
+        other = D_800EC598_minigame[i];
+        w = other->data;
+        if (work == w) {
+            continue;
+        }
+        dx = other->trans.x - (x + D_800EBE2C_minigame);
+        dy = other->trans.y + w->radius - y;
+        dz = other->trans.z - (z + D_800EC5D8_minigame);
+        if (w->flags & 0x400) {
+            continue;
+        }
+        dist = HuSqrtf(dx * dx + dz * dz) - (work->radius + w->radius) * 0.6f;
+        flat = HuSqrtf(dx * dx + dy * dy + dz * dz) - (w->radius + work->radius);
+        if (((dist < 0.0f) | (flat < 0.0f)) && work->unk38 != 1000.0f && !(work->flags & 0x8000)) {
+            if (y - (w->height + w->radius) <= other->trans.y && other->trans.y <= y - work->radius + work->height) {
+                if (!(w->flags & 7) && work->unkBE == 0 && w->unkBE == 0) {
+                    if (w->unk38 != 1000.0f) {
+                        if (work->unk5C & 0x200) {
+                            if (dist < 0.0f && dy < -work->height * 0.5f) {
+                                func_800E4C88_minigame(obj, 7, x, y, z, 0.0f, 0.0f);
+                                if (!(w->flags & 0x200)) {
+                                    func_800E561C_minigame(other, 1);
+                                    func_800E5690_minigame(other, 0x1E);
+                                    if (w->flags & 0x10) {
+                                        func_800E2CA4_minigame(other, D_800EB76C_minigame);
+                                    }
+                                }
+                                w->unk38 = work->unk38;
+                                w->speed = D_800EB770_minigame;
+                                func_800E317C_minigame(obj, dx, dz);
+                                func_800E1A9C_minigame(work, 9);
+                            } else {
+                                if (D_800EB735_minigame == 1) {
+                                    func_800E34D8_minigame(obj, other);
+                                } else {
+                                    func_800DFCDC_minigame(dx, dz, HuSqrtf(dx * dx + dz * dz) - (w->radius + work->radius));
+                                }
+                                return 0;
+                            }
+                        } else {
+                            if (dist < 0.0f && dy < -work->height * 0.2) {
+                                if (!(w->flags & 0x200)) {
+                                    func_800E4C88_minigame(obj, 6, x, y, z, -90.0f, 0.0f);
+                                    if (w->flags & 0x10) {
+                                        func_800E2CA4_minigame(other, D_800EB76C_minigame);
+                                    }
+                                }
+                                if (w->unk38 < 0.0f) {
+                                    w->unk38 = 0.0f;
+                                }
+                                w->speed = D_800EB770_minigame;
+                                func_800E317C_minigame(obj, dx, dz);
+                                func_800E1A9C_minigame(work, 9);
+                            } else {
+                                if (D_800EB735_minigame == 1) {
+                                    func_800E34D8_minigame(obj, other);
+                                } else {
+                                    func_800DFCDC_minigame(dx, dz, HuSqrtf(dx * dx + dz * dz) - (w->radius + work->radius));
+                                }
+                                return 0;
+                            }
+                        }
+                        omVibrate(work->player, 2, 3, 10);
+                        omVibrate(w->player, 2, 3, 10);
+                        return 2;
+                    } else {
+                        if ((dist < 0.0f) & (dy < 0.0f)) {
+                            if (!(w->flags & 0x200)) {
+                                if (work->unk5C & 0x200) {
+                                    func_800E561C_minigame(other, 1);
+                                    func_800E5690_minigame(other, 0);
+                                    func_800E4C88_minigame(obj, 7, x, y, z, 0.0f, 0.0f);
+                                } else {
+                                    func_800E4C88_minigame(obj, 6, x, y, z, -90.0f, 0.0f);
+                                    func_800E561C_minigame(other, 2);
+                                }
+                                if (w->flags & 0x10) {
+                                    func_800E2CA4_minigame(other, D_800EB76C_minigame);
+                                }
+                            }
+                            func_800E317C_minigame(obj, dx, dz);
+                            func_800E1A9C_minigame(work, 9);
+                            omVibrate(work->player, 2, 3, 10);
+                            omVibrate(w->player, 0x14, 0, 0x14);
+                            return 2;
+                        }
+                        func_800E317C_minigame(obj, dx, dz);
+                        work->unk38 = -D_800EB744_minigame * 0.6f;
+                        work->speed = work->speed * 0.5;
+                        func_800E1A9C_minigame(work, 9);
+                        omVibrate(work->player, 2, 3, 10);
+                        omVibrate(w->player, 0x14, 0, 0x14);
+                    }
+                } else if (work->unk38 != 1000.0f && w->unk38 != 1000.0f) {
+                    if (work->unkBE != 0 || w->unkBE != 0) {
+                        if (D_800EB735_minigame == 1) {
+                            func_800E34D8_minigame(obj, other);
+                            omVibrate(work->player, 2, 3, 10);
+                            return 0;
+                        }
+                        func_800DFCDC_minigame(dx, dz, flat);
+                        return 0;
+                    }
+                } else {
+                    if (work->unk5C & 0x200) {
+                        func_800E4C88_minigame(obj, 7, x, y, z, 0.0f, 0.0f);
+                    } else {
+                        func_800E4C88_minigame(obj, 6, x, y, z, -90.0f, 0.0f);
+                    }
+                    omVibrate(work->player, 2, 3, 10);
+                    func_800E317C_minigame(obj, dx, dz);
+                    func_800E1A9C_minigame(work, 9);
+                }
+            } else if (flat < 0.0f) {
+                if (D_800EB735_minigame == 1) {
+                    func_800E34D8_minigame(obj, other);
+                } else {
+                    func_800DFCDC_minigame(dx, dz, flat);
+                }
+            }
+        } else {
+            dist = HuSqrtf(dx * dx + dy * dy + dz * dz) - (w->radius + work->radius);
+            if (dist < 0.0f) {
+                if (w->unk38 != 1000.0f) {
+                    if (work->unk38 == 1000.0f) {
+                        continue;
+                    }
+                    func_800DFCDC_minigame(dx, dz, dist);
+                    work->unk54 = i;
+                } else {
+                    func_800DFCDC_minigame(dx, dz, dist);
+                    work->unk54 = i;
+                }
+            }
+        }
+    }
+    return 0;
+}
 
 double fabs(double);
 
@@ -501,10 +766,6 @@ void func_800DCCB0_minigame(omObjData *obj, f32 *pos, f32 *world, f32 height) {
         }
     }
 }
-
-void func_800E19FC_minigame(MinigamePushWork *, s32);
-f32 func_800E2ED4_minigame(f32, f32, f32, f32);
-s32 func_800E5690_minigame(omObjData *, u16);
 
 void func_800DD1F4_minigame(omObjData *obj, Vec *pos, f32 speed) {
     MinigamePushWork *work;
