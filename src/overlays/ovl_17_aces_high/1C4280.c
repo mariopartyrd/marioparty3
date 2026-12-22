@@ -37,8 +37,8 @@ typedef struct AcesHighWork74 {
     char pad[0x74];
     AcesHigh74 *unk74;
 } AcesHighWork74;
-extern s32 *D_8010DE70_aces_high[];
-void func_80047E90_main(s32, s32);
+extern omObjData **D_8010DE70_aces_high[];
+void func_80047E90_main(omObjData *, s32);
 
 typedef struct AhCamWork {
     char pad0[2];
@@ -53,11 +53,11 @@ typedef struct AhPlaneState {
 } AhPlaneState;
 
 void func_80047C0C_main(u16, s32);
-s32 *func_80047DBC_main(s16);
+omObjData **func_80047DBC_main(s16);
 void func_8010B760_aces_high(omObjData *obj);
 extern omObjData *D_8010DE6C_aces_high;
 extern s32 D_8010DC90_aces_high[];
-extern s16 D_8010DED0_aces_high[];
+extern u16 D_8010DED0_aces_high[];
 extern s16 D_8010DEF8_aces_high[];
 
 typedef struct AhCamFollow {
@@ -91,6 +91,120 @@ void func_80105FC8_aces_high(omObjData *);
 void func_801062DC_aces_high(omObjData *);
 void func_8010B618_aces_high(void);
 void func_8010C9DC_aces_high(void);
+
+typedef struct AcesHighAIWork {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 player;
+    /* 0x04 */ omObjData *unk04;
+    /* 0x08 */ f32 speed;
+    /* 0x0C */ s16 unk0C;
+    /* 0x0E */ char unk0E[2];
+    /* 0x10 */ Vec dir;
+    /* 0x1C */ u16 unk1C;
+    /* 0x1E */ u16 unk1E;
+    /* 0x20 */ s16 unk20;
+    /* 0x22 */ char unk22[2];
+    /* 0x24 */ u16 unk24;
+    /* 0x26 */ s16 unk26;
+    /* 0x28 */ u16 sprites[2];
+    /* 0x2C */ s16 unk2C;
+    /* 0x2E */ u16 unk2E;
+    /* 0x30 */ u16 unk30;
+    /* 0x32 */ char unk32[2];
+    /* 0x34 */ s16 unk34;
+    /* 0x36 */ s16 unk36;
+    /* 0x38 */ f32 pitch;
+    /* 0x3C */ f32 roll;
+    /* 0x40 */ char unk40[4];
+    /* 0x44 */ f32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char unk4C[2];
+    /* 0x4E */ u16 unk4E;
+    /* 0x50 */ char unk50[2];
+    /* 0x52 */ u16 unk52;
+    /* 0x54 */ char unk54[2];
+    /* 0x56 */ u16 unk56;
+    /* 0x58 */ u16 unk58;
+    /* 0x5A */ char unk5A[2];
+    /* 0x5C */ f32 unk5C;
+    /* 0x60 */ f32 unk60;
+    /* 0x64 */ f32 unk64;
+    /* 0x68 */ f32 unk68;
+    /* 0x6C */ omObjData *unk6C;
+    /* 0x70 */ s16 unk70;
+    /* 0x72 */ char unk72[2];
+    /* 0x74 */ omObjData *unk74;
+    /* 0x78 */ omObjData *unk78;
+    /* 0x7C */ char unk7C[4];
+    /* 0x80 */ f32 unk80;
+    /* 0x84 */ char unk84[4];
+    /* 0x88 */ u16 unk88;
+    /* 0x8A */ char unk8A[6];
+    /* 0x90 */ u16 unk90;
+    /* 0x92 */ u16 state;
+    /* 0x94 */ u16 prevState;
+    /* 0x96 */ char unk96[2];
+    /* 0x98 */ omObjData *target;
+    /* 0x9C */ Vec unk9C;
+    /* 0xA8 */ f32 unkA8;
+    /* 0xAC */ u16 unkAC;
+    /* 0xAE */ u16 unkAE;
+    /* 0xB0 */ u16 unkB0;
+} AcesHighAIWork;
+
+s32 func_8010951C_aces_high(omObjData *, Vec *, f32, f32, s8 *, s8 *);
+void func_80109928_aces_high(omObjData *);
+s16 func_80109EEC_aces_high(omObjData *, f32, omObjData **, omObjData **, f32 *);
+f32 func_8010A0F0_aces_high(omObjData *);
+void func_8010A214_aces_high(omObjData *);
+void func_8010B26C_aces_high(omObjData *);
+void func_801071D4_aces_high(omObjData *);
+void func_8010B4BC_aces_high(omObjData *);
+void func_801061E0_aces_high(omObjData *);
+void func_801068F4_aces_high(omObjData *);
+void func_80106B70_aces_high(omObjData *);
+void func_8010843C_aces_high(omObjData *);
+void func_80107654_aces_high(omObjData *);
+void func_8010ACE0_aces_high(omObjData *);
+void func_8010B0E8_aces_high(omObjData *);
+void func_80088910_main(f32 *, f32, f32, f32);
+
+extern u16 D_8010DB68_aces_high[];
+
+void func_800335BC_main(char *, u16 *);
+extern u16 D_8010DE50_aces_high;
+extern f32 D_8010DE54_aces_high[2];
+extern s16 D_8010DE92_aces_high;
+extern s16 D_8010DE94_aces_high;
+
+typedef struct AcesHighShot {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ u16 unk02;
+    /* 0x04 */ f32 speed;
+    /* 0x08 */ f32 range;
+    /* 0x0C */ f32 radius;
+    /* 0x10 */ Vec dir;
+    /* 0x1C */ omObjData *owner;
+    /* 0x20 */ s16 slot;
+    /* 0x22 */ u16 model;
+    /* 0x24 */ char unk24[2];
+    /* 0x26 */ s16 unk26;
+    /* 0x28 */ char unk28[0x10];
+} AcesHighShot;
+
+void func_80012B14_main(s16, Vec *, f32 *);
+void func_8000BE5C_main(u16, f32, f32);
+void func_8000BB54_main(u16);
+s16 func_8004AC98_main(s16, s16);
+
+void func_800E6F0C_minigame(s32);
+void func_8010A51C_aces_high(omObjData *);
+void func_8010AADC_aces_high(omObjData *);
+
+void func_8010BD84_aces_high(omObjData *);
+
+void func_8000BF00_main(u16, f32);
+void func_8000BBFC_main(u16, s16);
 
 void func_801059A0_aces_high(void) {
     omObjData *obj;
@@ -204,19 +318,134 @@ void func_80105E84_aces_high(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80105FC8_aces_high);
+void func_80105FC8_aces_high(omObjData *obj) {
+    u16 sprite;
+
+    obj->model[0] = func_8000B108_main(0x38000A, 0x6D9);
+    Hu3DModelPosSet(obj->model[0], 0.0f, -1000.0f, 0.0f);
+    obj->model[1] = func_8000B108_main(0x380025, 0x699);
+    Hu3DModelPosSet(obj->model[1], 0.0f, 900.0f, -8000.0f);
+    obj->model[2] = func_8000B108_main(0x380026, 0x699);
+    Hu3DModelPosSet(obj->model[2], 0.0f, 0.0f, 8000.0f);
+    Hu3DModelRotSet(obj->model[2], 0.0f, 180.0f, 0.0f);
+    obj->model[3] = func_8000B108_main(0x38000B, 0x6C9);
+    Hu3DModelPosSet(obj->model[3], 0.0f, -1000.0f, 0.0f);
+    HmfModelData[obj->model[3]].hmf->unk84->unk0[2] = 0;
+    func_8001C448_main(obj->model[3]);
+    func_8001C514_main(obj->model[3]);
+    D_8010DE92_aces_high = sprite = InitEspriteSlot(func_8000B838_main(0x38001E), 0, 0);
+    func_8000BBD4_main(sprite, 160, 120);
+    func_8000BCC8_main(sprite, 0x8096);
+    D_8010DE94_aces_high = sprite = InitEspriteSlot(func_8000B838_main(0x38001F), 0, 0);
+    func_8000BBD4_main(sprite, 160, 120);
+    func_8000BCC8_main(sprite, 0x8096);
+    D_8010DE54_aces_high[0] = D_8010DE54_aces_high[1] = 0.0f;
+    func_800335BC_main("m223_03kaze_IA88", &D_8010DE50_aces_high);
+    func_8001C954_main(obj->model[3]);
+    obj->func = func_801061E0_aces_high;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801061E0_aces_high);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801062DC_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801068F4_aces_high);
+void func_801068F4_aces_high(omObjData *obj) {
+    AcesHighAIWork *work = obj->data;
+
+    func_80088910_main(HmfModelData[obj->model[0]].mtx, work->pitch, 0.0f, work->roll + work->unk44);
+    omSetRot(obj, 0.0f, obj->rot.y, 0.0f);
+    if (work->unk90 == 0) {
+        func_8001C258_main(obj->model[0], 4, 4);
+    } else {
+        func_8001C258_main(obj->model[0], 4, 0);
+    }
+    if (work->unk56 == 1) {
+        Hu3DModelPosSet(obj->model[1], obj->trans.x + work->unk60, obj->trans.y + work->unk68, obj->trans.z + work->unk64);
+        func_80088910_main(HmfModelData[obj->model[1]].mtx, work->pitch, 0.0f, work->roll + work->unk44);
+        Hu3DModelRotSet(obj->model[1], 0.0f, obj->rot.y, 0.0f);
+        Hu3DModelPosSet(obj->model[2], obj->trans.x + work->unk60, obj->trans.y + work->unk68, obj->trans.z + work->unk64);
+        func_80088910_main(HmfModelData[obj->model[2]].mtx, work->pitch, 0.0f, work->roll + work->unk44);
+        Hu3DModelRotSet(obj->model[2], 0.0f, obj->rot.y, 0.0f);
+        if (work->unk58 == 0) {
+            func_8001C258_main(obj->model[2], 4, 4);
+            func_8001C258_main(obj->model[1], 4, 0);
+        } else {
+            func_8001C258_main(obj->model[1], 4, 4);
+            func_8001C258_main(obj->model[2], 4, 0);
+        }
+        if (work->unk90 == 0) {
+            func_8001C258_main(obj->model[1], 4, 4);
+            func_8001C258_main(obj->model[2], 4, 4);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80106B70_aces_high);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80106D2C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80106EC0_aces_high);
+void func_80106EC0_aces_high(omObjData *obj) {
+    AcesHighAIWork *work = obj->data;
+
+    if (obj->work[0] != 0) {
+        obj->work[0]--;
+    } else {
+        switch (work->unk88) {
+            case 0:
+                work->pitch -= 4.0f;
+                if (work->pitch <= -90.0f) {
+                    work->pitch += 180.0f;
+                    work->roll += 180.0f;
+                    obj->rot.y += 180.0f;
+                    work->unk88 = 1;
+                }
+                break;
+            case 1:
+                work->pitch -= 4.0f;
+                if (work->pitch <= 0.0f) {
+                    work->unk88 = 2;
+                }
+                break;
+            case 2:
+                work->pitch += 4.0f;
+                work->roll -= 8.0f;
+                if (work->pitch >= 90.0f) {
+                    work->pitch = 90.0f;
+                    work->roll = 0.0f;
+                    work->unk88 = 3;
+                }
+                break;
+            case 3:
+                work->pitch -= 4.0f;
+                if (work->pitch <= 0.0f) {
+                    work->pitch = 0.0f;
+                    obj->work[1] = 30;
+                    work->unk04->func = func_8010AADC_aces_high;
+                    work->unk04->work[2] = 0;
+                    work->unk04->scale.x = CRotM[work->player].x;
+                    work->unk88 = 4;
+                    if (work->player == 3) {
+                        func_800E6F0C_minigame(1);
+                    }
+                }
+                break;
+            case 4:
+                if (--obj->work[1] == 0) {
+                    work->unk04->func = func_8010A51C_aces_high;
+                    obj->func = func_80107654_aces_high;
+                }
+                break;
+        }
+    }
+    work->dir.y = -sindf(work->pitch) * cosdf(work->roll);
+    work->dir.x = sindf(obj->rot.y) * (1.0 - fabs(work->dir.y));
+    work->dir.z = cosdf(obj->rot.y) * (1.0 - fabs(work->dir.y));
+    obj->trans.x += work->dir.x * work->speed;
+    obj->trans.y += work->dir.y * work->speed;
+    obj->trans.z += work->dir.z * work->speed;
+    func_801068F4_aces_high(obj);
+    func_80106B70_aces_high(obj);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801071D4_aces_high);
 
@@ -224,9 +453,109 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", D_8010DD48_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80107654_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80107F98_aces_high);
+void func_80107F98_aces_high(omObjData *obj) {
+    s32 flags = obj->unk10;
+    AcesHighAIWork *work;
+    f32 angle;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_801081A8_aces_high);
+    obj->unk10 = 0;
+    work = obj->data;
+    if (flags & 2) {
+        work->unk56 = 1;
+        work->unk5C = 50.0f;
+        func_8001C258_main(obj->model[1], 4, 0);
+    }
+    if (flags & 4) {
+        work->unk74->work[0] = 45;
+        work->unk74->work[1] = 6;
+        work->unk74->work[2] = 1;
+    }
+    angle = atan2df(-obj->trans.x, -obj->trans.z);
+    work->unk58 = 0;
+    switch (work->unk00) {
+        case 1:
+            work->pitch -= 15.0f;
+            if (work->pitch < -90.0f) {
+                work->pitch = -90.0f;
+            }
+            obj->rot.y += 20.0f;
+            if (obj->rot.y >= 360.0f) {
+                obj->rot.y -= 360.0f;
+            }
+            obj->trans.y += work->unk48;
+            if (--work->unk4E == 0) {
+                obj->trans.y = 500.0f;
+                obj->rot.y = angle;
+                work->roll = 0.0f;
+                work->unk00 = 2;
+                work->unk90 = 1;
+            } else if (work->unk4E & 1) {
+                work->unk90 = 0;
+            } else {
+                work->unk90 = 1;
+            }
+            break;
+        case 2:
+            work->pitch += 15.0f;
+            if (work->pitch >= 0.0f) {
+                work->pitch = 0.0f;
+                work->unk00 = 0;
+                obj->func = func_80107654_aces_high;
+            }
+            work->unk90 = 1;
+            break;
+    }
+    func_8010843C_aces_high(obj);
+    func_801068F4_aces_high(obj);
+    func_80106B70_aces_high(obj);
+}
+
+void func_801081A8_aces_high(omObjData *obj) {
+    AcesHighAIWork *work = obj->data;
+    s16 model;
+
+    switch (work->unk00) {
+        case 4:
+            work->pitch += 10.0f;
+            if (work->pitch >= 90.0f) {
+                work->pitch = 90.0f;
+                work->unk00 = 5;
+            }
+            break;
+        case 5:
+            if (work->unk36 == 0 && obj->trans.y < -1000.0f) {
+                work->unk36 = 1;
+            }
+            if (obj->trans.y < -3000.0f) {
+                work->unk00 = 6;
+                obj->func = NULL;
+                work->unk90 = 0;
+                func_8001C258_main(obj->model[3], 4, 4);
+                work->unk04->func = func_8010ACE0_aces_high;
+                model = D_8010DE64_aces_high->model[3];
+                func_8001C8A8_main(model, HmfModelData[model].unk01 & ~D_8010DB68_aces_high[work->player]);
+            }
+            break;
+    }
+    work->dir.y = -sindf(work->pitch);
+    work->dir.x = sindf(obj->rot.y) * (1.0 - fabs(work->dir.y));
+    work->dir.z = cosdf(obj->rot.y) * (1.0 - fabs(work->dir.y));
+    obj->trans.x += work->dir.x * work->speed;
+    obj->trans.y += work->dir.y * work->speed;
+    obj->trans.z += work->dir.z * work->speed;
+    func_8010843C_aces_high(obj);
+    func_801068F4_aces_high(obj);
+    func_80106B70_aces_high(obj);
+    Hu3DModelPosSet(obj->model[3], obj->trans.x, obj->trans.y, obj->trans.z);
+    work->unk74->work[2] = 0;
+    work->unk78->work[1] = 0;
+    func_8000BB94_main(work->unk2E);
+    func_8000BB94_main(work->unk30);
+    if (work->unk2C != -1) {
+        HuAudFXStop(work->unk2C);
+        work->unk2C = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010843C_aces_high);
 
@@ -243,42 +572,70 @@ void func_801085B0_aces_high(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010862C_aces_high);
+void func_8010862C_aces_high(omObjData *obj) {
+    AcesHighAIWork *work = obj->data;
+    AcesHighAIWork *otherWork;
+    omObjData *other;
+    u16 step = 0;
+    s32 i;
+    f32 y;
+    f32 dist;
+    f32 push;
 
-typedef struct AcesHighAIWork {
-    /* 0x00 */ u16 unk00;
-    /* 0x02 */ u16 player;
-    /* 0x04 */ omObjData *unk04;
-    /* 0x08 */ char unk08[4];
-    /* 0x0C */ s16 unk0C;
-    /* 0x0E */ char unk0E[0x26];
-    /* 0x34 */ s16 unk34;
-    /* 0x36 */ char unk36[0x18];
-    /* 0x4E */ u16 unk4E;
-    /* 0x50 */ char unk50[2];
-    /* 0x52 */ u16 unk52;
-    /* 0x54 */ char unk54[0x1C];
-    /* 0x70 */ s16 unk70;
-    /* 0x72 */ char unk72[0x20];
-    /* 0x92 */ u16 state;
-    /* 0x94 */ u16 prevState;
-    /* 0x96 */ char unk96[2];
-    /* 0x98 */ omObjData *target;
-    /* 0x9C */ Vec unk9C;
-    /* 0xA8 */ f32 unkA8;
-    /* 0xAC */ u16 unkAC;
-    /* 0xAE */ u16 unkAE;
-    /* 0xB0 */ u16 unkB0;
-} AcesHighAIWork;
-
-s32 func_8010951C_aces_high(omObjData *, Vec *, f32, f32, s8 *, s8 *);
-void func_80109928_aces_high(omObjData *);
-s16 func_80109EEC_aces_high(omObjData *, f32, Vec *, omObjData **, f32 *);
-f32 func_8010A0F0_aces_high(omObjData *);
-void func_8010A214_aces_high(omObjData *);
-void func_8010B26C_aces_high(omObjData *);
-void func_801071D4_aces_high(omObjData *);
-void func_8010B4BC_aces_high(omObjData *);
+    do {
+        for (i = 0; i < 4; i++) {
+            if (i == work->player) {
+                continue;
+            }
+            other = D_8010DE68_aces_high[i];
+            otherWork = other->data;
+            if ((otherWork->unk00 == 6) | (otherWork->unk00 == 1)) {
+                continue;
+            }
+            if (otherWork->unk00 == 3) {
+                continue;
+            }
+            dist = HuSqrtf((obj->trans.x - other->trans.x) * (obj->trans.x - other->trans.x) +
+                           (obj->trans.y - other->trans.y) * (obj->trans.y - other->trans.y) +
+                           (obj->trans.z - other->trans.z) * (obj->trans.z - other->trans.z));
+            if (dist <= HuSqrtf(32400.0f)) {
+                break;
+            }
+        }
+        if (i == 4) {
+            break;
+        }
+        omVibrate(work->player, 2, 3, 10);
+        omVibrate(otherWork->player, 2, 3, 10);
+        switch (step) {
+            case 0:
+                push = -90.0f;
+                y = obj->trans.y + push;
+                if (y >= -500.0f) {
+                    obj->trans.y = y;
+                }
+                break;
+            case 1:
+                push = 90.0f;
+                y = obj->trans.y + push;
+                if (y <= 500.0f) {
+                    obj->trans.y = y;
+                }
+                break;
+            case 2:
+                push = 90.0f;
+                obj->trans.x += sindf(obj->rot.y + 90.0f) * push;
+                obj->trans.z += cosdf(obj->rot.y + 90.0f) * push;
+                break;
+            case 3:
+                push = 90.0f;
+                obj->trans.x += sindf(obj->rot.y - 90.0f) * push;
+                obj->trans.z += cosdf(obj->rot.y - 90.0f) * push;
+                break;
+        }
+        step++;
+    } while (step < 4);
+}
 
 void func_801088A4_aces_high(omObjData *arg0, s8 *arg1, s8 *arg2, u16 *arg3, u16 *arg4) {
     AcesHighAIWork *work;
@@ -299,7 +656,7 @@ void func_801088A4_aces_high(omObjData *arg0, s8 *arg1, s8 *arg2, u16 *arg3, u16
     f32 turn;
     s32 flags;
     s32 outside;
-    Vec sp18;
+    omObjData *targets[3];
     Vec pos;
     omObjData *found;
     f32 foundDist;
@@ -501,7 +858,7 @@ void func_801088A4_aces_high(omObjData *arg0, s8 *arg1, s8 *arg2, u16 *arg3, u16
             break;
     }
     if (state != 5 && state != 6) {
-        if (func_80109EEC_aces_high(arg0, lookDist, &sp18, &found, &foundDist) != 0) {
+        if (func_80109EEC_aces_high(arg0, lookDist, targets, &found, &foundDist) != 0) {
             if (foundDist <= 2750.0f) {
                 *arg3 |= 0x2000;
             }
@@ -529,7 +886,48 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010951C_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80109928_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80109EEC_aces_high);
+s16 func_80109EEC_aces_high(omObjData *obj, f32 fov, omObjData **list, omObjData **nearest, f32 *nearestDist) {
+    s16 count = 0;
+    AcesHighAIWork *work = obj->data;
+    omObjData *other;
+    u16 state;
+    f32 angle;
+    f32 rot;
+    f32 dist;
+    s32 i;
+
+    list[0] = NULL;
+    *nearestDist = 1000000.0f;
+    *nearest = NULL;
+    for (i = 0; i < 4; i++) {
+        if (work->player != i) {
+            other = D_8010DE68_aces_high[i];
+            state = ((AcesHighAIWork *)other->data)->unk00;
+            if ((state == 6) | (state == 4)) {
+                continue;
+            }
+            if ((state == 5) | (state == 1)) {
+                continue;
+            }
+            angle = atan2df(other->trans.x - obj->trans.x, other->trans.z - obj->trans.z);
+            rot = obj->rot.y;
+            if (rot > 180.0f) {
+                rot -= 360.0f;
+            }
+            if (fabs(rot - angle) <= fov / 2.0f) {
+                list[count++] = other;
+                dist = HuSqrtf((obj->trans.x - other->trans.x) * (obj->trans.x - other->trans.x) +
+                               (obj->trans.y - other->trans.y) * (obj->trans.y - other->trans.y) +
+                               (obj->trans.z - other->trans.z) * (obj->trans.z - other->trans.z));
+                if (dist < *nearestDist) {
+                    *nearestDist = dist;
+                    *nearest = other;
+                }
+            }
+        }
+    }
+    return count;
+}
 
 f32 func_8010A0F0_aces_high(omObjData *obj) {
     AhPlaneState *plane = obj->data;
@@ -542,7 +940,7 @@ f32 func_8010A0F0_aces_high(omObjData *obj) {
 
     for (i = 0; i < 4; i++) {
         if (i != plane->camera) {
-            list = (omObjData **)D_8010DE70_aces_high[i];
+            list = D_8010DE70_aces_high[i];
             for (j = 0; j < 5; j++) {
                 other = list[j];
                 if (other != NULL && ((AhPlaneState *)other->data)->state == 1) {
@@ -559,7 +957,31 @@ f32 func_8010A0F0_aces_high(omObjData *obj) {
     return best;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A214_aces_high);
+void func_8010A214_aces_high(omObjData *obj) {
+    AcesHighAIWork *work = obj->data;
+    s32 i;
+    f32 angle;
+    f32 dist;
+
+    for (i = 0; i < 4; i++) {
+        if (((AcesHighAIWork *)D_8010DE68_aces_high[i]->data)->target == obj && work->state != 4 && (u8)(rand8() % 10) < 5) {
+            work->target = NULL;
+            angle = atan2df(obj->trans.x, obj->trans.z) - 180.0f;
+            if (angle < 0.0f) {
+                angle += 360.0f;
+            }
+            angle *= 10.0f;
+            angle += rand8() * rand8() % 900 - 450.0f;
+            angle /= 10.0f;
+            dist = rand8() * rand8() % 2750 + 200.0f;
+            work->unk9C.x = sindf(angle) * dist;
+            work->unk9C.z = cosdf(angle) * dist;
+            work->unk9C.y = rand8() * rand8() % 1000 + -500.0f;
+            work->state = 4;
+            work->unkB0 = (u8)(rand8() % 121) + 60;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010A51C_aces_high);
 
@@ -590,7 +1012,17 @@ void func_8010A9D4_aces_high(omObjData *obj) {
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", D_8010DDA8_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010AADC_aces_high);
+void func_8010AADC_aces_high(omObjData *obj) {
+    omObjData *plane = (omObjData *)obj->work[1];
+    AcesHighAIWork *work = plane->data;
+
+    obj->work[2]++;
+    CRotM[work->player].x += (plane->trans.y * 0.06f - obj->scale.x) / 30.0f;
+    CenterM[work->player].x = sindf(plane->rot.y) * 300.0f / 30.0f * obj->work[2] + plane->trans.x;
+    CenterM[work->player].z = cosdf(plane->rot.y) * 300.0f / 30.0f * obj->work[2] + plane->trans.z;
+    CenterM[work->player].y += (plane->trans.y + 100.0f) / 30.0f;
+    CZoomM[work->player] += 11.666667f;
+}
 
 void func_8010ACE0_aces_high(omObjData *obj) {
     omObjData *plane = (omObjData *)obj->work[1];
@@ -603,7 +1035,40 @@ void func_8010ACE0_aces_high(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010AD4C_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010AE30_aces_high);
+void func_8010AE30_aces_high(omObjData *obj) {
+    omObjData *plane = (omObjData *)obj->work[1];
+    AcesHighAIWork *work = plane->data;
+    f32 rotX;
+    f32 rotY;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 zoom;
+
+    rotY = plane->rot.y + obj->scale.x;
+    obj->scale.x += 3.0f;
+    rotX = obj->trans.y + obj->work[2] * obj->trans.x;
+    x = plane->trans.x + sindf(plane->rot.y) * (300.0f + obj->work[2] * obj->scale.y);
+    z = plane->trans.z + cosdf(plane->rot.y) * (300.0f + obj->work[2] * obj->scale.y);
+    y = plane->trans.y + 100.0f;
+    zoom = obj->trans.z + obj->work[2] * obj->scale.z;
+    if (obj->work[2]++ >= 60) {
+        rotY = plane->rot.y;
+        rotX = -10.0f;
+        x = plane->trans.x + sindf(rotY) * 30.0f;
+        z = plane->trans.z + cosdf(plane->rot.y) * 30.0f;
+        y = plane->trans.y + 100.0f;
+        zoom = 750.0f;
+        obj->func = func_8010B0E8_aces_high;
+    }
+
+    CRotM[work->player].y = rotY;
+    CRotM[work->player].x = rotX;
+    CenterM[work->player].x = x;
+    CenterM[work->player].y = y;
+    CenterM[work->player].z = z;
+    CZoomM[work->player] = zoom;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B0E8_aces_high);
 
@@ -668,19 +1133,136 @@ void func_8010B618_aces_high(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B760_aces_high);
+void func_8010B760_aces_high(omObjData *obj) {
+    omObjData **shots;
+    omObjData **others;
+    omObjData *shot;
+    omObjData *other;
+    AcesHighShot *work;
+    AcesHighShot *otherWork;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 l;
+    f32 dist;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010B9F4_aces_high);
+    if ((func_800E6E8C_minigame() & 0xFF) == 2) {
+        for (i = 0; i < 4; i++) {
+            shots = D_8010DE70_aces_high[i];
+            for (j = 0; j < 5; j++) {
+                if (shots[j] == NULL) {
+                    continue;
+                }
+                shot = shots[j];
+                work = shot->data;
+                if (work->unk02 == 1) {
+                    continue;
+                }
+                for (k = 0; k < 4; k++) {
+                    if (k != i) {
+                        other = D_8010DE68_aces_high[k];
+                        if (((AcesHighAIWork *)other->data)->unk00 == 0) {
+                            dist = HuSqrtf((other->trans.x - shot->trans.x) * (other->trans.x - shot->trans.x) +
+                                           (other->trans.y - shot->trans.y) * (other->trans.y - shot->trans.y) +
+                                           (other->trans.z - shot->trans.z) * (other->trans.z - shot->trans.z));
+                            if (!(HuSqrtf((work->radius + 90.0f) * (work->radius + 90.0f)) < dist)) {
+                                func_80047E90_main(other, 1);
+                                func_80047E90_main(shot, 1);
+                            }
+                        }
+                    }
+                }
+                for (k = 0; k < 4; k++) {
+                    if (k != i) {
+                        others = D_8010DE70_aces_high[k];
+                        for (l = 0; l < 5; l++) {
+                            other = others[l];
+                            if (other == NULL) {
+                                continue;
+                            }
+                            if (other != shot) {
+                                otherWork = other->data;
+                                if (otherWork->unk02 != 1) {
+                                    dist = HuSqrtf((shot->trans.x - other->trans.x) * (shot->trans.x - other->trans.x) +
+                                                   (shot->trans.y - other->trans.y) * (shot->trans.y - other->trans.y) +
+                                                   (shot->trans.z - other->trans.z) * (shot->trans.z - other->trans.z));
+                                    if (!(HuSqrtf((work->radius + otherWork->radius) * (work->radius + otherWork->radius)) < dist)) {
+                                        func_80047E90_main(shot, 1);
+                                        func_80047E90_main(other, 1);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+void func_8010B9F4_aces_high(omObjData *obj) {
+    AcesHighAIWork *work;
+    AcesHighShot *shot;
+    omObjData *shotObj;
+    Vec dir;
+    f32 rot;
+    f32 len;
+    u16 player;
+    s32 i;
+
+    if ((func_800E6E8C_minigame() & 0xFF) == 2) {
+        work = obj->data;
+        work->unk20 = 10;
+        work->unk24--;
+        player = work->player;
+        shotObj = omAddObj(28, 1, 0, player + 1, func_8010BD84_aces_high);
+        shot = shotObj->data = HuMemAllocTag(sizeof(AcesHighShot), 0x7918);
+        shotObj->model[0] = Hu3DModelLink(D_8010DE6C_aces_high->model[player]);
+        func_8001C258_main(shotObj->model[0], 4, 0);
+        shot->unk00 = 0;
+        shot->speed = work->speed + 27.777777f;
+        dir = work->dir;
+        rot = obj->rot.y - work->unk80;
+        shot->dir.y = -sindf(work->pitch) * 0.5f;
+        shot->dir.x = sindf(rot) * (1.0 - fabs(shot->dir.y));
+        shot->dir.z = cosdf(rot) * (1.0 - fabs(shot->dir.y));
+        shot->dir.x += dir.x;
+        shot->dir.y += dir.y;
+        shot->dir.z += dir.z;
+        len = HuSqrtf(shot->dir.x * shot->dir.x + shot->dir.y * shot->dir.y + shot->dir.z * shot->dir.z);
+        shot->dir.x /= len;
+        shot->dir.y /= len;
+        shot->dir.z /= len;
+        shot->owner = obj;
+        shot->unk02 = 0;
+        shot->range = 2400.0f;
+        shot->radius = 30.0f;
+        shot->unk26 = 0;
+        for (i = 0; i < 20; i++) {
+            if (D_8010DED0_aces_high[i] == 0) {
+                break;
+            }
+        }
+        if (i == 20) {
+            shot->slot = -1;
+        } else {
+            shot->slot = i;
+            shot->model = D_8010DEF8_aces_high[i];
+            D_8010DED0_aces_high[i] = 1;
+        }
+        omSetTra(shotObj, obj->trans.x, obj->trans.y, obj->trans.z);
+    }
+}
 
 void func_8010BCC4_aces_high(void) {
-    s32 *list;
+    omObjData **list;
     AcesHighWork74 *new_var;
     s32 i;
     s32 j;
     for (i = 0; i < 4; i++) {
         list = D_8010DE70_aces_high[i];
         for (j = 0; j < 5; j++) {
-            if (list[j] != 0) {
+            if (list[j] != NULL) {
                 func_80047E90_main(list[j], 1);
             }
         }
@@ -708,7 +1290,61 @@ void func_8010C9DC_aces_high(void) {
     func_8000BCC8_main(D_8010DF20_aces_high, 0x8064);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CA6C_aces_high);
+void func_8010CA6C_aces_high(omObjData *obj) {
+    u16 order[4] = { 0, 1, 2, 3 };
+    omObjData *plane;
+    AcesHighAIWork *work;
+    f32 scale;
+    s32 i;
+    s32 j;
+    s32 x;
+    s32 y;
+    u16 temp;
+
+    if (obj->work[0] == 0) {
+        for (i = 0; i < 4; i++) {
+            work = D_8010DE68_aces_high[i]->data;
+            func_8000BB94_main(work->unk1C);
+            func_8000BB94_main(work->unk1E);
+        }
+        func_8000BB94_main(D_8010DF20_aces_high);
+        obj->func = NULL;
+        return;
+    }
+    for (i = 0; i < 3; i++) {
+        for (j = i + 1; j < 4; j++) {
+            if (D_8010DE68_aces_high[order[i]]->trans.y < D_8010DE68_aces_high[order[j]]->trans.y) {
+                temp = order[i];
+                order[i] = order[j];
+                order[j] = temp;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        plane = D_8010DE68_aces_high[order[i]];
+        work = plane->data;
+        x = plane->trans.x * 0.005063291f + 160.0f;
+        y = plane->trans.z * 0.005063291f + 120.0f;
+        func_8000BBD4_main(work->unk1C, x, y);
+        scale = 1.0f + plane->trans.y / 500.0f * 0.25f;
+        func_8000BE5C_main(work->unk1C, scale, scale);
+        func_8000BCC8_main(work->unk1C, (u16)(i + 0x8005));
+        func_8000BF00_main(work->unk1C, plane->rot.y);
+        func_8000BBFC_main(work->unk1C, 0xC0);
+        if (work->unk6C != NULL) {
+            x = work->unk6C->trans.x * 0.005063291f + 160.0f;
+            y = work->unk6C->trans.z * 0.005063291f + 120.0f;
+            func_8000BBD4_main(work->unk1E, x, y);
+            scale = 1.0f + work->unk6C->trans.y / 500.0f * 0.25f;
+            scale *= 0.5f;
+            func_8000BE5C_main(work->unk1E, scale, scale);
+            func_8000BF00_main(work->unk1E, work->unk6C->rot.y);
+            func_8000BB54_main(work->unk1E);
+        } else {
+            func_8000BB94_main(work->unk1E);
+        }
+    }
+}
 
 void func_8010CD88_aces_high(omObjData *arg0) {
     switch (D_8010DE88_aces_high) { /* irregular */
@@ -737,10 +1373,77 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CE5C_a
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010CFF8_aces_high);
 
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", D_8010DE28_aces_high);
-
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010D1D8_aces_high);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010D6D4_aces_high);
+void func_8010D6D4_aces_high(omObjData *obj) {
+    omObjData *plane = (omObjData *)obj->work[3];
+    AcesHighAIWork *work = plane->data;
+    Vec pos;
+    f32 screen[2];
+    f32 scale;
+    f32 minX;
+    f32 minY;
+    f32 maxX;
+    f32 maxY;
+
+    if (obj->work[2] == 0) {
+        func_8000BB94_main(work->unk2E);
+        if (work->unk2C != -1) {
+            HuAudFXStop(work->unk2C);
+            work->unk2C = -1;
+        }
+        return;
+    }
+    if (obj->work[0] != 0 && work->unk70 != 0) {
+        obj->work[0]--;
+        if (obj->work[1] != 0) {
+            scale = 1.2f;
+            obj->scale.y = 0.0f;
+            obj->work[1]--;
+        } else {
+            scale = 1.0f - sindf(obj->scale.y) * 0.25f;
+            obj->scale.y += 30.0f;
+            if (obj->scale.y >= 360.0f) {
+                obj->scale.y -= 360.0f;
+            }
+        }
+        pos.x = plane->trans.x;
+        pos.y = plane->trans.y + 160.0f + plane->trans.y / 25.0f;
+        pos.z = plane->trans.z;
+        func_80012B14_main(work->player, &pos, screen);
+        minY = 15.400001f;
+        maxX = 144.6f;
+        maxY = 104.6f;
+        minX = 15.400001f;
+        if (work->player & 1) {
+            minX = 175.4f;
+            maxX = 304.6f;
+        }
+        if (work->player >= 2) {
+            minY += 120.0f;
+            maxY += 120.0f;
+        }
+        if (screen[0] < minX) {
+            screen[0] = minX;
+        }
+        if (screen[0] > maxX) {
+            screen[0] = maxX;
+        }
+        if (screen[1] < minY) {
+            screen[1] = minY;
+        }
+        if (screen[1] > maxY) {
+            screen[1] = maxY;
+        }
+        func_8000BBD4_main(work->unk2E, screen[0], screen[1]);
+        func_8000BE5C_main(work->unk2E, scale, scale);
+        func_8000BB54_main(work->unk2E);
+        if (work->unk2C == -1) {
+            work->unk2C = func_8004AC98_main(0x3B1, work->player);
+        }
+    } else {
+        obj->work[2] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010D994_aces_high);
