@@ -888,7 +888,49 @@ f32 func_80107B38_option(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     return -(atan2df(arg3 - arg1, arg2 - arg0) - 90.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80107B80_option);
+void func_80107B80_option(Vec *from, Vec *to, f32 t, Vec *out) {
+    f32 a0;
+    f32 a1;
+    f32 b;
+    f32 a;
+
+    a0 = func_80107B38_option(0.0f, 0.0f, from->x, from->z);
+    if (a0 < 0.0f) {
+        a0 += 360.0f;
+    }
+    a1 = func_80107B38_option(0.0f, 0.0f, to->x, to->z);
+    if (a1 < 0.0f) {
+        a1 += 360.0f;
+    }
+    if (-from->z * to->x + from->x * to->z > 0.0f) {
+        if (a1 - a0 < 0.0f) {
+            b = a1;
+        } else {
+            b = a1 - 360.0f;
+        }
+        a = (b - a0) * t + a0;
+        if (a < 0.0f) {
+            a += 360.0f;
+        }
+    } else {
+        if (a1 - a0 > 0.0f) {
+            b = a1;
+        } else {
+            b = a1 + 360.0f;
+        }
+        a = (b - a0) * t + a0;
+        if (a > 360.0f) {
+            a -= 360.0f;
+        }
+        // a1 is not used after this, but gcc needs the check to pick the right float registers
+        if (a1 > 360.0f) {
+            a1 -= 360.0f;
+        }
+    }
+    out->x = sindf(a);
+    out->y = 0.0f;
+    out->z = cosdf(a);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/option/533500", func_80107D64_option);
 
@@ -2076,95 +2118,93 @@ s32 func_8010AF54_option(s32 arg0, s32 arg1) {
     u8 *flag;
 
     switch ((u32)arg0) {
-        case 0:
-            {
-                Vec cam[2] = { { 0.0f, 264.899994f, 164.269989f }, { 0.0f, 184.599991f, -138.699997f } };
-                func_80113258_option(6);
-                func_80113258_option(7);
-                func_801133A0_option(0);
-                func_80113440_option(0);
-                func_80106F88_option(&cam[0], &cam[1], 8);
-                HuPrcSleep(8);
-                func_801133EC_option(0);
-                do {
-                    flag = &D_800D09A8_main;
-                    if (!(*flag & 1)) {
-                        func_801133BC_option(0, 0x4E07);
-                        func_80113408_option(0, 0x4E07);
-                        sel = func_8011345C_option(0);
-                        if (sel == 0) {
-                            func_801133A0_option(0);
-                            HuPrcVSleep();
-                            *flag |= 1;
-                            func_80000F30_main(1);
-                            RepeatVibrator(0, 5, 0, 5);
-                            func_80050CFC_main();
-                            func_80113440_option(0);
-                            func_801133EC_option(0);
-                            func_80113338_option(8, 0xB, 0, 8, 0);
-                            func_801132C8_option(0x15, 1);
-                            func_801132E4_option(0x15, 0);
-                            func_80113300_option(8);
-                            func_80113338_option(8, 0xA, 0, 8, 2);
-                            func_801132C8_option(4, 7);
-                            func_80113300_option(4);
-                            func_8011331C_option(4, 0x11, 0);
-                            func_801132E4_option(4, 0x28);
-                            func_801132AC_option(4, 4);
-                            HuAudFXPlay(0x2F5);
-                            func_8011331C_option(5, 0x13, 0);
-                            func_801132C8_option(5, 7);
-                            func_801132E4_option(5, 0);
-                            func_80113300_option(5);
-                            func_8011331C_option(5, 0x14, 2);
-                            func_801132AC_option(5, 2);
-                        }
-                    } else {
-                        func_801133BC_option(0, 0x4E08);
-                        func_80113408_option(0, 0x4E08);
-                        sel = func_8011345C_option(0);
-                        if (sel == 0) {
-                            func_801133A0_option(0);
-                            HuPrcVSleep();
-                            *flag &= 0xFE;
-                            func_80000F30_main(0);
-                            RepeatVibrator(0, 5, 0, 5);
-                            func_80050CFC_main();
-                            func_801133EC_option(0);
-                            func_80113338_option(8, 0xB, 0, 2, 0);
-                            func_801132C8_option(0x15, 1);
-                            func_801132E4_option(0x15, 0);
-                            func_80113300_option(8);
-                            func_80113338_option(8, 0xA, 0, 8, 2);
-                            func_801132C8_option(5, 7);
-                            func_80113300_option(5);
-                            func_8011331C_option(5, 0x13, 0);
-                            func_801132E4_option(5, 0x28);
-                            func_801132AC_option(5, 4);
-                            HuAudFXPlay(0x2F5);
-                            func_8011331C_option(4, 0x11, 0);
-                            func_801132C8_option(4, 7);
-                            func_801132E4_option(4, 0);
-                            func_80113300_option(4);
-                            func_8011331C_option(4, 0x12, 2);
-                            func_801132AC_option(4, 2);
-                        }
+        case 0: {
+            Vec cam[2] = { { 0.0f, 264.899994f, 164.269989f }, { 0.0f, 184.599991f, -138.699997f } };
+            func_80113258_option(6);
+            func_80113258_option(7);
+            func_801133A0_option(0);
+            func_80113440_option(0);
+            func_80106F88_option(&cam[0], &cam[1], 8);
+            HuPrcSleep(8);
+            func_801133EC_option(0);
+            do {
+                flag = &D_800D09A8_main;
+                if (!(*flag & 1)) {
+                    func_801133BC_option(0, 0x4E07);
+                    func_80113408_option(0, 0x4E07);
+                    sel = func_8011345C_option(0);
+                    if (sel == 0) {
+                        func_801133A0_option(0);
+                        HuPrcVSleep();
+                        *flag |= 1;
+                        func_80000F30_main(1);
+                        RepeatVibrator(0, 5, 0, 5);
+                        func_80050CFC_main();
+                        func_80113440_option(0);
+                        func_801133EC_option(0);
+                        func_80113338_option(8, 0xB, 0, 8, 0);
+                        func_801132C8_option(0x15, 1);
+                        func_801132E4_option(0x15, 0);
+                        func_80113300_option(8);
+                        func_80113338_option(8, 0xA, 0, 8, 2);
+                        func_801132C8_option(4, 7);
+                        func_80113300_option(4);
+                        func_8011331C_option(4, 0x11, 0);
+                        func_801132E4_option(4, 0x28);
+                        func_801132AC_option(4, 4);
+                        HuAudFXPlay(0x2F5);
+                        func_8011331C_option(5, 0x13, 0);
+                        func_801132C8_option(5, 7);
+                        func_801132E4_option(5, 0);
+                        func_80113300_option(5);
+                        func_8011331C_option(5, 0x14, 2);
+                        func_801132AC_option(5, 2);
                     }
-                    func_8010B654_option(arg0, 0);
-                } while (sel == 0);
-                func_80113408_option(0, 0x4E06);
-                {
-                    Vec cam2[2] = { { 0.0f, 264.899994f, 364.269989f }, { 0.0f, 184.599991f, 61.3000031f } };
-                    func_80113440_option(0);
-                    func_80106F88_option(&cam2[0], &cam2[1], 8);
+                } else {
+                    func_801133BC_option(0, 0x4E08);
+                    func_80113408_option(0, 0x4E08);
+                    sel = func_8011345C_option(0);
+                    if (sel == 0) {
+                        func_801133A0_option(0);
+                        HuPrcVSleep();
+                        *flag &= 0xFE;
+                        func_80000F30_main(0);
+                        RepeatVibrator(0, 5, 0, 5);
+                        func_80050CFC_main();
+                        func_801133EC_option(0);
+                        func_80113338_option(8, 0xB, 0, 2, 0);
+                        func_801132C8_option(0x15, 1);
+                        func_801132E4_option(0x15, 0);
+                        func_80113300_option(8);
+                        func_80113338_option(8, 0xA, 0, 8, 2);
+                        func_801132C8_option(5, 7);
+                        func_80113300_option(5);
+                        func_8011331C_option(5, 0x13, 0);
+                        func_801132E4_option(5, 0x28);
+                        func_801132AC_option(5, 4);
+                        HuAudFXPlay(0x2F5);
+                        func_8011331C_option(4, 0x11, 0);
+                        func_801132C8_option(4, 7);
+                        func_801132E4_option(4, 0);
+                        func_80113300_option(4);
+                        func_8011331C_option(4, 0x12, 2);
+                        func_801132AC_option(4, 2);
+                    }
                 }
-                HuPrcSleep(8);
-                func_80113384_option(0);
-                func_80113424_option(0);
-                func_8011323C_option(6);
-                func_8011323C_option(7);
+                func_8010B654_option(arg0, 0);
+            } while (sel == 0);
+            func_80113408_option(0, 0x4E06);
+            {
+                Vec cam2[2] = { { 0.0f, 264.899994f, 364.269989f }, { 0.0f, 184.599991f, 61.3000031f } };
+                func_80113440_option(0);
+                func_80106F88_option(&cam2[0], &cam2[1], 8);
             }
-            break;
+            HuPrcSleep(8);
+            func_80113384_option(0);
+            func_80113424_option(0);
+            func_8011323C_option(6);
+            func_8011323C_option(7);
+        } break;
         case 2:
             func_801133A0_option(0);
             func_80106F88_option(&D_8011382C_option[0], &D_8011382C_option[1], 8);
