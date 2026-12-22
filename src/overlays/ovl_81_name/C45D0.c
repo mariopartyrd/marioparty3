@@ -7,7 +7,7 @@ extern omObjData *D_80102B54_name_81;
 
 void func_800DD5CC_name_81(s32);
 
-void func_800DCC8C_name_81(s32, s32, s32, s32, s32, f32);
+Process *func_800DCC8C_name_81(s32, Vec *, Vec *, f32, s32, f32);
 
 extern D_800CCF58_main_Struct *D_800CCF58_main;
 void func_800138EC_main(s16, s32, s32);
@@ -107,13 +107,54 @@ Process *func_800DCB04_name_81(s32 arg0, s32 arg1, Vec *pos, f32 scale, s32 arg4
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCBA8_name_81);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCC8C_name_81);
+typedef struct NameMoveArgs {
+    /* 0x00 */ s32 type;
+    /* 0x04 */ Vec *start;
+    /* 0x08 */ Vec *end;
+    /* 0x0C */ f32 scale;
+    /* 0x10 */ Object *object;
+    /* 0x14 */ s32 flag;
+    /* 0x18 */ char unk18[8];
+} NameMoveArgs; // sizeof 0x20
 
-void func_800DCE10_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_800DCBA8_name_81(void);
+
+Process *func_800DCC8C_name_81(s32 type, Vec *start, Vec *end, f32 scale, s32 flag, f32 speed) {
+    Object *object = func_800D8010_name_81(type, NULL);
+    Process *process;
+    NameMoveArgs *work;
+
+    func_8001C8E4_main(object->omObj1->model[0], 0x800);
+    func_8001C258_main(object->omObj1->model[0], 0x180, 0);
+    func_8001C448_main(object->omObj1->model[0]);
+    func_8001C92C_main(object->omObj1->model[0], speed);
+    func_800D8944_name_81(object);
+    if (flag) {
+        func_8001C814_main(object->omObj1->model[0], 2, 1);
+        func_800D8F0C_name_81(object);
+    } else {
+        func_8001C814_main(object->omObj1->model[0], 2, 0);
+    }
+    HuVecCopy3F(&object->coords, start);
+    HuVecCopyXYZ(&object->scale, scale, scale, scale);
+    process = omAddPrcObj(func_800DCBA8_name_81, 0, 0, 0x40);
+    work = HuMemMemoryAlloc(process->heap, sizeof(NameMoveArgs));
+    process->user_data = work;
+    work->type = type;
+    work->start = start;
+    work->end = end;
+    work->scale = scale;
+    work->object = object;
+    work->flag = flag;
+    return process;
+}
+
+
+void func_800DCE10_name_81(s32 arg0, Vec *arg1, Vec *arg2, f32 arg3, s32 arg4) {
     func_800DCC8C_name_81(arg0, arg1, arg2, arg3, arg4, 1.0f);
 }
 
-void func_800DCE40_name_81(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_800DCE40_name_81(s32 arg0, Vec *arg1, Vec *arg2, f32 arg3) {
     func_800DCC8C_name_81(arg0, arg1, arg2, arg3, 0, 1.0f);
 }
 
