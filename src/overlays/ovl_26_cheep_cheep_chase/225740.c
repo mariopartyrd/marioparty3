@@ -361,7 +361,26 @@ void func_8010636C_cheep_cheep_chase(void) {
     func_8010D8FC_cheep_cheep_chase(2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", func_80106388_cheep_cheep_chase);
+void func_80106484_cheep_cheep_chase(omObjData *obj);
+
+void func_80106388_cheep_cheep_chase(omObjData *obj) {
+    u16 i;
+
+    obj->model[0] = func_8000B108_main(0x470003, 0x2009D);
+    for (i = 1; i < 4; i++) {
+        obj->model[i] = Hu3DModelLink(obj->model[0]);
+    }
+    func_8001C954_main(obj->model[0]);
+    obj->trans.x = 0.0f;
+    obj->trans.z = -250.0f;
+    obj->trans.y = 110.0f;
+    D_8010E360_cheep_cheep_chase->unk14++;
+    for (i = 1; i < 4; i++) {
+        func_801093CC_cheep_cheep_chase(obj->model[i]);
+    }
+    obj->func = func_80106484_cheep_cheep_chase;
+}
+
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_26_cheep_cheep_chase/225740", D_8010E050_cheep_cheep_chase);
 

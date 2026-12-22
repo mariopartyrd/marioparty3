@@ -14,6 +14,8 @@ typedef struct MinigameE04C8Work {
     /* 0x9C */ f32 tiltX;
     /* 0xA0 */ char padA0[4];
     /* 0xA4 */ f32 tiltZ;
+    /* 0xA8 */ char padA8[0x24];
+    /* 0xCC */ f32 unkCC;
 } MinigameE04C8Work;
 
 extern u8 D_800EB73B_minigame;
@@ -2353,7 +2355,20 @@ void func_800DFD9C_minigame(omObjData *obj, f32 x, f32 y, f32 z) {
     func_800E1810_minigame();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFE44_minigame);
+void func_800E2CA4_minigame(omObjData *, f32);
+
+void func_800DFE44_minigame(omObjData *obj) {
+    MinigameE04C8Work *work = obj->data;
+    f32 frame = func_8001C7D0_main(obj->model[0]);
+
+    if (frame == -1.0f) {
+        frame = HmfModelData[obj->model[0]].unk40;
+    }
+    if ((frame >= 28.0f) & (frame <= 29.0f)) {
+        func_800E2CA4_minigame(obj, (work->unk40 + D_800EB768_minigame) * work->unkCC);
+    }
+}
+
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DFF3C_minigame);
 

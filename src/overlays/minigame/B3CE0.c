@@ -66,8 +66,18 @@ typedef struct MinigameE13CCWork {
 } MinigameE13CCWork;
 
 typedef struct MinigameE2E98Work {
-    /* 0x00 */ char unk00[0x50];
-    /* 0x50 */ u16 flags;
+    /* 0x000 */ char unk00[0x50];
+    /* 0x050 */ u16 flags;
+    /* 0x052 */ char unk52[0x22];
+    /* 0x074 */ f32 unk74;
+    /* 0x078 */ char unk78[8];
+    /* 0x080 */ omObjData *holder;
+    /* 0x084 */ char unk84[0x30];
+    /* 0x0B4 */ f32 unkB4;
+    /* 0x0B8 */ char unkB8[0x10];
+    /* 0x0C8 */ omObjData *held;
+    /* 0x0CC */ char unkCC[0x84];
+    /* 0x150 */ s32 (*releaseFunc)(omObjData *, omObjData *);
 } MinigameE2E98Work;
 
 typedef struct MinigameE1B3CWork {
@@ -737,9 +747,61 @@ void func_800E2C68_minigame(f32 mtx[4][4], Vec *vec) {
     vec->y = x * mtx[0][1] + y * mtx[1][1] + z * mtx[2][1] + mtx[3][1];
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2CA4_minigame);
+void func_800E2CA4_minigame(omObjData *obj, f32 arg1) {
+    MinigameE2E98Work *work = obj->data;
+    omObjData *held;
+    MinigameE2E98Work *heldWork;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2DA4_minigame);
+    if (work->flags & 0x10) {
+        held = work->held;
+        heldWork = held->data;
+        if (work->releaseFunc == NULL || work->releaseFunc(obj, held) != 1) {
+            work->flags &= ~0x150;
+            heldWork->flags &= ~0x10;
+            func_8001C258_main(held->model[0], 0x4000, 0);
+            HmfModelData[obj->model[0]].unk06 = 0xFF;
+            if (held->model[1] != 0) {
+                func_8001C258_main(held->model[1], 4, 0);
+            }
+            func_800D853C_minigame(obj, held);
+            work->held = NULL;
+            work->unkB4 = 1.0f;
+        }
+    }
+}
+
+
+void func_8001EF6C_main(s16, s16, char *);
+
+s32 func_800E2DA4_minigame(omObjData *obj, omObjData *other) {
+    MinigameE2E98Work *work = obj->data;
+    MinigameE2E98Work *otherWork = other->data;
+
+    if (!(otherWork->flags & 0x20)) {
+        return FALSE;
+    }
+    if (otherWork->flags & 0x10) {
+        return FALSE;
+    }
+    if (work->flags & 0x10) {
+        return FALSE;
+    }
+    work->flags |= 0x110;
+    otherWork->flags |= 0x10;
+    if (otherWork->flags & 0x40) {
+        work->flags |= 0x40;
+    }
+    work->held = other;
+    otherWork->holder = obj;
+    func_8001EF6C_main(other->model[0], obj->model[0], "item_hook");
+    func_8001C258_main(other->model[0], 0x4000, 0x4000);
+    work->unkB4 = otherWork->unk74;
+    if (other->model[1] != 0) {
+        func_8001C258_main(other->model[1], 4, 4);
+    }
+    return TRUE;
+}
+
 
 void func_800E2E98_minigame(omObjData *obj) {
     MinigameE2E98Work *work = obj->data;

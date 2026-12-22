@@ -38,7 +38,7 @@ typedef struct MinigameCbPairWork {
     /* 0x052 */ char unk052[2];
     /* 0x054 */ s8 unk54;
     /* 0x055 */ char unk055[4];
-    /* 0x059 */ s8 unk59;
+    /* 0x059 */ s8 player;
     /* 0x05A */ char unk05A[0x12];
     /* 0x06C */ f32 reach;
     /* 0x070 */ f32 hitRadius;
@@ -55,7 +55,8 @@ typedef struct MinigameCbPairWork {
     /* 0x110 */ s32 (*callback110)(omObjData *, s32);
     /* 0x114 */ s32 (*callback114)(omObjData *, f32 *);
     /* 0x118 */ s32 (*callback118)(omObjData *);
-    /* 0x11C */ char unk11C[8];
+    /* 0x11C */ s32 (*callback11C)(omObjData *, s32);
+    /* 0x120 */ char unk120[4];
     /* 0x124 */ s32 (*callback124)(void);
     /* 0x128 */ char unk128[4];
     /* 0x12C */ s32 (*callbackA)(omObjData *);
@@ -150,7 +151,18 @@ void func_800E3AB8_minigame(omObjData *obj, MinigameCbPairWork *work) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3B98_minigame);
+
+void func_800E3B98_minigame(omObjData *obj, MinigameCbPairWork *work, s32 arg2, f32 x, f32 y, f32 z) {
+    if (work->callback11C == NULL || work->callback11C(obj, arg2) != 1) {
+        work->unk38 = -D_800EB744_minigame * 0.6f;
+        func_800E4C88_minigame(obj, 7, x, y, z, 0, 0);
+        func_800E4C88_minigame(obj, 8, x, y, z, 0, 0);
+        work->flags |= 0x80;
+        func_800E19FC_minigame(work, 11);
+        omVibrate(work->player, 10, 0, 10);
+    }
+}
+
 
 void func_800E3CA0_minigame(omObjData *obj, MinigameActorWork *work, s32 arg2, f32 x, f32 y, f32 z) {
     if (work->callback == NULL || work->callback(obj, arg2) != 1) {
@@ -314,11 +326,11 @@ void func_800E454C_minigame(omObjData *obj, omObjData *other, f32 dx, f32 dz, u1
             }
             func_800E4C88_minigame(obj, 6, other->trans.x, other->trans.y, other->trans.z, 0.0f, atan2df(dx, dz) + 180.0f);
             func_800E19FC_minigame(work, 8);
-            omVibrate(work->unk59, 2, 3, 10);
-            omVibrate(otherWork->unk59, 20, 0, 20);
+            omVibrate(work->player, 2, 3, 10);
+            omVibrate(otherWork->player, 20, 0, 20);
         }
         work->unk54 = arg4;
-        otherWork->unkC3 = work->unk59;
+        otherWork->unkC3 = work->player;
     }
 }
 

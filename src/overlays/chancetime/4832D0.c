@@ -864,7 +864,27 @@ void func_8010A5D8_chancetime(omObjData *obj) {
     D_801100AC_chancetime = func_80107A80_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010A99C_chancetime);
+extern Vec D_8010FB48_chancetime;
+void func_8010AA90_chancetime(omObjData *obj);
+
+void func_8010A99C_chancetime(void) {
+    omObjData *cast = D_801100D4_chancetime.obj;
+    omObjData *obj;
+
+    obj = omAddObj(0x14, 4, 0, -1, NULL);
+    D_80110088_chancetime[5].obj = obj;
+    obj->model[1] = cast->model[1];
+    obj->model[2] = cast->model[2];
+    Hu3DModelPosSet(obj->model[1], D_8010FB48_chancetime.x, D_8010FB48_chancetime.y, D_8010FB48_chancetime.z);
+    Hu3DModelPosSet(obj->model[2], D_8010FB48_chancetime.x, D_8010FB48_chancetime.y, D_8010FB48_chancetime.z);
+    func_8001C258_main(obj->model[2], 4, 4);
+    D_80110088_chancetime[5].func = (void (*)(void))func_8010AA90_chancetime;
+    while (TRUE) {
+        ((void (*)(omObjData *))D_80110088_chancetime[5].func)(obj);
+        HuPrcVSleep();
+    }
+}
+
 
 extern void (*D_801100B4_chancetime)(void);
 void func_8010AA90_chancetime(omObjData *obj) {
@@ -936,7 +956,27 @@ void func_8010AA90_chancetime(omObjData *obj) {
     D_801100B4_chancetime = func_80107A80_chancetime;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/chancetime/4832D0", func_8010B030_chancetime);
+extern Vec D_8010FB54_chancetime;
+void func_8010B124_chancetime(omObjData *obj);
+
+void func_8010B030_chancetime(void) {
+    omObjData *cast = D_801100D4_chancetime.obj;
+    omObjData *obj;
+
+    obj = omAddObj(0x14, 4, 0, -1, NULL);
+    D_80110088_chancetime[6].obj = obj;
+    obj->model[1] = cast->model[3];
+    obj->model[2] = cast->model[4];
+    Hu3DModelPosSet(obj->model[1], D_8010FB54_chancetime.x, D_8010FB54_chancetime.y, D_8010FB54_chancetime.z);
+    Hu3DModelPosSet(obj->model[2], D_8010FB54_chancetime.x, D_8010FB54_chancetime.y, D_8010FB54_chancetime.z);
+    func_8001C258_main(obj->model[2], 4, 4);
+    D_80110088_chancetime[6].func = (void (*)(void))func_8010B124_chancetime;
+    while (TRUE) {
+        ((void (*)(omObjData *))D_80110088_chancetime[6].func)(obj);
+        HuPrcVSleep();
+    }
+}
+
 
 extern void (*D_801100BC_chancetime)(void);
 void func_8010B124_chancetime(omObjData *obj) {
