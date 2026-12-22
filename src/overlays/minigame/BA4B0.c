@@ -844,4 +844,81 @@ void func_800E9170_minigame(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E989C_minigame);
+void func_800E989C_minigame(void) {
+    s32 overlay;
+    s16 event;
+    s32 stat;
+    s16 count;
+    s32 group;
+    s16 first;
+    s32 i;
+    GW_PLAYER *a;
+    GW_PLAYER *b;
+    GW_PLAYER *tmp;
+
+    switch (D_800EBAF4_minigame[GwStory.unk0]) {
+        case 0:
+            _ClearFlag(0x28);
+            _ClearFlag(0);
+            _SetFlag(0x1B);
+            stat = 0x92;
+            overlay = 0x47;
+            event = 0;
+            count = 4;
+            group = 0;
+            break;
+        case 1:
+            _ClearFlag(0x28);
+            _ClearFlag(0);
+            stat = 0x4090;
+            overlay = 0x5A;
+            event = 0;
+            count = 2;
+            group = 5;
+            break;
+        case 2:
+        default:
+            stat = 0x92;
+            overlay = 0x70;
+            event = 0;
+            omOvlHisChg(-1, 0x70, 0, 0x92);
+            GwSystem.minigame_index = 0x42;
+            GwSystem.show_minigame_explanations = 0;
+            GwPlayer[0].group = 0;
+            GwPlayer[0].chr = GwStory.unk1;
+            GwPlayer[0].cpu_difficulty = GwStory.unk2;
+            for (i = 1; i < 4; i++) {
+                GwPlayer[i].group = 1;
+                GwPlayer[i].cpu_difficulty = GwStory.unk2;
+                GwPlayer[i].chr = 6;
+            }
+            count = 2;
+            group = 0;
+            break;
+    }
+    first = 1;
+    for (i = 0; i < count; i++) {
+        GwPlayer[i].star = group;
+        GwPlayer[i].coin = 0;
+        if (GwPlayer[i].chr == GwStory.unk1) {
+            GwPlayer[i].stat = 0;
+            if (first) {
+                first = 0;
+                if (i != 0) {
+                    b = &GwPlayer[i];
+                    a = &GwPlayer[0];
+                    tmp = HuMemAllocTag(sizeof(GW_PLAYER), 0x7918);
+                    *tmp = *a;
+                    *a = *b;
+                    *b = *tmp;
+                    HuMemFree(tmp);
+                }
+            }
+        } else {
+            GwPlayer[i].stat = 1;
+        }
+    }
+    omOvlHisChg(0, 0x7D, 0, 0x4090);
+    omovlhisidx++;
+    omOvlGotoEx(overlay, event, stat);
+}

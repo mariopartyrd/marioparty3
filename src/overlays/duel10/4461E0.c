@@ -3019,7 +3019,137 @@ void func_8010E494_duel10(void) {
     HuPrcChildWait();
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel10/4461E0", func_8010E4B4_duel10);
+typedef struct DuelBoardObj {
+    /* 0x00 */ Object obj;
+    /* 0x48 */ s16 unk48;
+} DuelBoardObj;
+s16 MBDMasuLinkMasuIdGet(u16, u16);
+void func_800DB4DC_name_81(s32);
+s16 func_800DC0B4_name_81(s32);
+void func_800EA388_name_81(s16);
+void func_800EA698_name_81(s16);
+void func_800ECC34_name_81(s16, f32);
+void func_800ECE38_name_81(s32);
+void func_800F3A04_name_81(s32, s32, s32, s32, s32);
+void func_800F3AF4_name_81(s32, f32);
+void func_800F924C_name_81(s32);
+void func_800FCC84_name_81(s16);
+void func_800FCCCC_name_81(s16);
+s32 func_80114940_duel10(void);
+
+void func_8010E4B4_duel10(s32 count, s32 fixedSteps) {
+    Vec rot;
+    GW_SYSTEM *system = &GwSystem;
+    GW_PLAYER *player = MBDGetPlayerStruct(-1);
+    s32 speed = 1;
+    Process *self = HuPrcCurrentGet();
+    SpaceData *space;
+    s16 steps;
+    s16 id;
+
+    if (fixedSteps != 0) {
+        steps = fixedSteps;
+    } else {
+        steps = func_800DC0B4_name_81(system->current_player_index);
+    }
+    func_800ECE38_name_81(system->current_player_index);
+    func_800F3A04_name_81(-1, 0, 0, 5, (player->rev & 2) ? 6 : 2);
+    while (steps != 0 && count != 0) {
+        s32 item;
+        s16 link;
+        s16 idx;
+
+        if (func_80114940_duel10() != 0) {
+            item = func_80114940_duel10();
+            if (item != -1) {
+                func_800F38DC_name_81(-1, -1, 2);
+                func_800DB3E0_name_81(player->turn);
+                func_800F924C_name_81(item);
+                func_800DADA0_name_81(player->turn);
+                HuPrcChildLink(self, MBDCameraZoomMotStart(1.7f));
+                HuPrcChildWait();
+                if (!(player->rev & 2)) {
+                    func_800F3A04_name_81(-1, 0, 0, 5, 2);
+                } else {
+                    func_800F3A04_name_81(-1, 0, 0, 5, 6);
+                }
+            }
+        }
+        link = player->clink;
+        idx = player->cidx;
+        player->clink = player->nlink;
+        player->cidx = player->nidx;
+        func_800FCF50_name_81((s8)(system->current_player_index ^ 1), (s16)(speed * 7 + 8));
+        player->clink = link;
+        player->cidx = idx;
+        MBDMasuGet(MBDMasuLinkMasuIdGet(player->nlink, player->nidx));
+        if (((DuelBoardObj *)player->player_obj)->unk48 != 0) {
+            if (!(player->rev & 2)) {
+                func_800F3A04_name_81(-1, 0, 0, 5, 2);
+            } else {
+                func_800F3A04_name_81(-1, 0, 0, 5, 6);
+            }
+        }
+        switch (speed) {
+            case 0:
+                func_800F3AF4_name_81(-1, 1.5f);
+                func_800ECC34_name_81(system->current_player_index, 5.0f);
+                break;
+            case 1:
+                func_800F3AF4_name_81(-1, 1.0f);
+                func_800ECC34_name_81(system->current_player_index, 4.0f);
+                break;
+            case 2:
+                func_800F3AF4_name_81(-1, 0.75f);
+                func_800ECC34_name_81(system->current_player_index, 3.0f);
+                break;
+        }
+        func_800F3AF4_name_81(-1, 1.0f);
+        player->blink = player->clink;
+        player->bidx = player->cidx;
+        player->clink = player->nlink;
+        player->cidx = player->nidx;
+        if (!(player->rev & 1)) {
+            player->nidx++;
+        } else {
+            player->nidx--;
+        }
+        id = MBDMasuLinkMasuIdGet(player->clink, player->cidx);
+        space = MBDMasuGet(id);
+        func_800EA698_name_81(id);
+        switch (space->space_type) {
+            case 2:
+            case 3:
+            case 5:
+            case 6:
+            case 8:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+                steps--;
+                func_800DB4DC_name_81(system->current_player_index);
+                count--;
+                func_800EA388_name_81(id);
+                break;
+        }
+        if (fixedSteps == 0) {
+            if (steps != 0) {
+                func_800FCC84_name_81(space->space_type);
+            } else {
+                func_800FCCCC_name_81(space->space_type);
+            }
+        }
+    }
+    func_800F38DC_name_81(-1, -1, 2);
+    func_800EB7BC_name_81(&rot);
+    func_800EBC60_name_81(&player->player_obj->rot, &rot, &player->player_obj->rot, 8);
+}
 
 void func_8010E8D4_duel10(void) {
     func_8010E4B4_duel10(-1, 0);
