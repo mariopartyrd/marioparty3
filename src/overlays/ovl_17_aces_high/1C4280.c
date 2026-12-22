@@ -964,7 +964,29 @@ void func_801081A8_aces_high(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010843C_aces_high);
+void func_8010843C_aces_high(omObjData *obj) {
+    AcesHighAIWork *work = obj->data;
+    f32 side;
+    f32 up;
+
+    if (work->unk5C > 0.0f) {
+        work->unk5C -= 10.0f;
+        side = -sindf(work->roll);
+        up = sindf(work->pitch);
+        work->unk60 = side * cosdf(-obj->rot.y) - up * sindf(-obj->rot.y);
+        work->unk64 = side * sindf(-obj->rot.y) + up * cosdf(-obj->rot.y);
+        work->unk68 = 1.0f - HuSqrtf(work->unk60 * work->unk60 + work->unk64 * work->unk64);
+        work->unk60 *= work->unk5C;
+        work->unk68 *= work->unk5C;
+        work->unk64 *= work->unk5C;
+        if (work->unk5C <= 0.0f) {
+            work->unk5C = 0.0f;
+            work->unk54 = 1;
+            work->unk52 = 0;
+        }
+    }
+}
+
 
 void func_801085B0_aces_high(void) {
     AcesHighSprWork *work;
