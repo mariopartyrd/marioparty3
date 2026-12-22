@@ -40,7 +40,7 @@ typedef struct MgModelObjWork {
     /* 0x284 */ u16 unk284;
     /* 0x286 */ u16 unk286;
     /* 0x288 */ u16 unk288;
-    /* 0x28A */ s16 unk28A;
+    /* 0x28A */ u16 unk28A;
     /* 0x28C */ u16 unk28C;
     /* 0x28E */ u16 unk28E;
 } MgModelObjWork; /* size 0x290 */
@@ -263,7 +263,129 @@ void func_800EAE14_minigame(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BD210", func_800EAE7C_minigame);
+void func_80014714_main(s16, u16);
+
+s32 func_800EAE7C_minigame(omObjData *obj) {
+    MgModelObjWork *work = obj->data;
+    s32 count = 0;
+    f32 grow = 4.0f / work->unk28A;
+    f32 shrink = -1.6f / work->unk28A;
+    f32 max = work->unk28E * 2.0f;
+    MgModelObjPart *part;
+    f32 angle;
+    f32 sn;
+    f32 cs;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 t;
+    f32 scale;
+    f32 rate;
+    f32 dx;
+    f32 dz;
+    s16 model;
+    s32 i;
+
+    angle = CRot.y + 90.0f;
+    part = work->partsA;
+    if (angle > 360.0f) {
+        angle -= 360.0f;
+    }
+    sn = sindf(angle);
+    cs = cosdf(angle);
+    for (i = 3; i < 23; part++, i++) {
+        if (i == 13) {
+            part = work->partsB;
+        }
+        if (part->unk18 == 0) {
+            continue;
+        }
+        model = obj->model[i];
+        count++;
+        switch (part->unk18) {
+            case 1:
+                if (part->unk1A != 0) {
+                    part->unk1A = part->unk1A - 1;
+                    continue;
+                }
+                part->unk18 = 2;
+                part->unk1A = work->unk28A;
+                Hu3DModelScaleSet(model, part->unk14, part->unk14, part->unk14);
+                y = sindf(part->angle) * part->ofsY;
+                x = y * sn;
+                z = y * cs;
+                y = cosdf(part->angle) * part->ofsY;
+                x += part->pos.x;
+                y += part->pos.y;
+                z += part->pos.z;
+                Hu3DModelPosSet(model, x, y, z);
+                func_8001C258_main(model, 4, 0);
+                if (i == 3) {
+                    func_8001C258_main(obj->model[2], 4, 0);
+                    dx = sn * 10.0f;
+                    dz = cs * 10.0f;
+                    Hu3DModelPosSet(obj->model[2], x + dx, y - 10.0f, z + dz);
+                    func_800146DC_main(work->unk254[2], 4, 4);
+                }
+                continue;
+            case 2:
+                if (part->unk1A != 0 && part->unk14 < max) {
+                    rate = grow;
+                    goto update;
+                }
+                part->unk18 = 3;
+                break;
+            case 3:
+                if (part->unk1A != 0) {
+                    rate = shrink;
+                update:
+                    scale = rate + part->unk14;
+                    part->unk14 = scale;
+                    Hu3DModelScaleSet(model, scale, scale, scale);
+                    x = work->unk10.x - part->pos.x;
+                    y = work->unk10.y - part->pos.y;
+                    z = work->unk10.z - part->pos.z;
+                    t = part->unk1A;
+                    x /= t;
+                    y /= t;
+                    z /= t;
+                    part->pos.x = x + part->pos.x;
+                    part->pos.y = y + part->pos.y;
+                    part->pos.z = z + part->pos.z;
+                    y = sindf(part->angle) * part->ofsY;
+                    x = y * sn;
+                    z = y * cs;
+                    y = cosdf(part->angle) * part->ofsY;
+                    x += part->pos.x;
+                    y += part->pos.y;
+                    z += part->pos.z;
+                    Hu3DModelPosSet(model, x, y, z);
+                    if (i == 3) {
+                        dx = sn * 10.0f;
+                        dz = cs * 10.0f;
+                        Hu3DModelPosSet(obj->model[2], x + dx, y - 10.0f, z + dz);
+                        func_80014714_main(work->unk254[2], part->unk1A % 8);
+                    }
+                    part->ofsY -= part->ofsY / part->unk1A;
+                    part->angle = 450.0f / work->unk28A + part->angle;
+                    if (part->angle > 360.0f) {
+                        part->angle -= 360.0f;
+                    } else if (part->angle < 0.0f) {
+                        part->angle += 360.0f;
+                    }
+                    part->unk1A--;
+                } else {
+                    part->unk18 = 0;
+                    func_8001C258_main(model, 4, 4);
+                    if (i < 13) {
+                        HuAudFXPlay(0);
+                    }
+                }
+                break;
+        }
+    }
+    return count;
+}
 
 void func_800EB3CC_minigame(omObjData *obj) {
     MgModelObjWork *work = obj->data;
