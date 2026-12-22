@@ -7813,7 +7813,235 @@ void func_8011A550_w03(void) {
     omDelPrcObj(NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/w03/34E840", func_8011A704_w03);
+void func_80118E3C_w03(omObjData *obj);
+void func_80118F64_w03(omObjData *obj);
+extern s16 D_8011D3F8_w03[];
+extern s16 D_8011D404_w03[];
+extern s16 D_8011D41C_w03[];
+
+void func_8011A704_w03(void) {
+    Vec focus;
+    void *vib[4];
+    s32 anim;
+    s16 *event;
+    s16 *list;
+    GW_PLAYER *player;
+    SpaceData *space;
+    SpaceData *dest;
+    Object *effect;
+    omObjData *scroll;
+    Process *process;
+    W03WarpWork *work;
+    void *data;
+    s32 masu;
+    s32 slot;
+    s32 i;
+    f32 scale;
+
+    mbItemBtnF = 0;
+    D_800A12D8_main = 1;
+    MBStatusHideAll();
+    event = D_8011D3F8_w03;
+    player = MBPlayerGet(-1);
+    while (*event != -1) {
+        for (; *event != -1; event++) {
+            if (MBMasuLinkMasuIdGet(player->clink, player->cidx) == *event) {
+                break;
+            }
+        }
+        if (*event != -1) {
+            break;
+        }
+    }
+    if (*event != -1) {
+        D_8011EB30_w03 = MBModelCreate(0x47, NULL);
+        space = MBMasuGet(0x80);
+        list = D_8011D404_w03;
+    } else {
+        D_8011EB30_w03 = MBModelCreate(0x48, NULL);
+        space = MBMasuGet(0x7F);
+        list = D_8011D41C_w03;
+    }
+    func_8001C954_main(D_8011EB30_w03->omObj1->model[0]);
+    HuVecCopy3F(&D_8011EB30_w03->coords, &space->coords);
+    HuVecCopyXYZ(&D_8011EB30_w03->scale, 0.0f, 0.0f, 0.0f);
+    HuVecCopy3F(&focus, &player->player_obj->coords);
+    MBCameraFocusModeSet(4);
+    MBCameraFocusVecSet(&focus);
+    HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&focus, &space->coords, &focus, 10));
+    HuPrcChildWait();
+    MBCameraFocusModeSet(2);
+    MBCameraFocusStaticPosSet(&focus);
+    HuPrcSleep(10);
+    for (; *list != -1; list++) {
+        for (i = 0; i < 4; i++) {
+            player = MBPlayerGet(i);
+            if (MBMasuLinkMasuIdGet(player->clink, player->cidx) == *list) {
+                vib[i] = MBPlayerVibrateObjCreate(i, 1, 5);
+            }
+        }
+    }
+    HuAudFXPlay(0x198);
+    if (*event != -1) {
+        scroll = omAddObj(0x1000, 0, 0, -1, func_80118E3C_w03);
+    } else {
+        scroll = omAddObj(0x1000, 0, 0, -1, func_80118F64_w03);
+    }
+    scroll->trans.x = 0.0f;
+    for (scale = scroll->trans.x; scale < 1.0f; scale += 0.1f) {
+        HuVecCopyXYZ(&D_8011EB30_w03->scale, scale, scale, scale);
+        HuPrcVSleep();
+    }
+    for (; *list != -1; list++) {
+        for (i = 0; i < 4; i++) {
+            player = MBPlayerGet(i);
+            if (MBMasuLinkMasuIdGet(player->clink, player->cidx) == *list) {
+                if (*event != -1) {
+                    func_800ED20C_shared_board(i, 10, 0x80);
+                } else {
+                    func_800ED20C_shared_board(i, 10, 0x7F);
+                }
+            }
+        }
+    }
+    if (*event != -1) {
+        list = D_8011D404_w03;
+    } else {
+        list = D_8011D41C_w03;
+    }
+    HuPrcSleep(10);
+    effect = MBModelCreate(0x49, NULL);
+    HuVecCopy3F(&effect->coords, &space->coords);
+    data = DataRead(0x130205);
+    anim = (s16)HmfAnimCreate(HmfModelData[effect->omObj1->model[0]].hmf, data, 0, "f_heleye_I8");
+    func_80032FC0_main(anim, 0, 0);
+    DataClose(data);
+    func_8001C258_main(effect->omObj1->model[0], 0x180, 0);
+    func_8001C8E4_main(effect->omObj1->model[0], 0x1800);
+    func_8001C448_main(effect->omObj1->model[0]);
+    HuPrcSleep(12);
+    for (; *list != -1; list++) {
+        for (i = 0; i < 4; i++) {
+            player = MBPlayerGet(i);
+            if (MBMasuLinkMasuIdGet(player->clink, player->cidx) == *list) {
+                process = omAddPrcObj(func_8011A550_w03, 0x4800, 0, 0);
+                if (*event != -1) {
+                    process->user_data = (void *)i;
+                } else {
+                    process->user_data = (void *)(i + 4);
+                }
+                HuPrcChildLink(HuPrcCurrentGet(), process);
+            }
+        }
+    }
+    HuPrcChildWait();
+    if (*event != -1) {
+        list = D_8011D404_w03;
+    } else {
+        list = D_8011D41C_w03;
+    }
+    for (; *list != -1; list++) {
+        for (i = 0; i < 4; i++) {
+            player = MBPlayerGet(i);
+            if (MBMasuLinkMasuIdGet(player->clink, player->cidx) == *list) {
+                HuPrcChildLink(HuPrcCurrentGet(), MBPlayerPosMoveCreate(&player->player_obj->coords, &space->coords, &player->player_obj->coords, 60));
+                omAddPrcObj(func_8011A2BC_w03, 0x4800, 0, 0)->user_data = (void *)i;
+            }
+        }
+    }
+    HuPrcChildWait();
+    if (*event != -1) {
+        list = D_8011D404_w03;
+    } else {
+        list = D_8011D41C_w03;
+    }
+    for (; *list != -1; list++) {
+        for (i = 0; i < 4; i++) {
+            player = MBPlayerGet(i);
+            if (MBMasuLinkMasuIdGet(player->clink, player->cidx) == *list) {
+                MBPlayerVibrateObjKill(vib[i]);
+            }
+        }
+    }
+    WipeCreateOut(11, 16);
+    while (WipeStatGet() != 0) {
+        HuPrcVSleep();
+    }
+    if (*event != -1) {
+        D_8011EB3C_w03 = space = MBMasuGet(0x7F);
+        list = D_8011D404_w03;
+    } else {
+        D_8011EB3C_w03 = space = MBMasuGet(0x80);
+        list = D_8011D41C_w03;
+    }
+    HuVecCopy3F(&focus, &space->coords);
+    MBCameraFocusModeSet(2);
+    MBCameraFocusStaticPosSet(&focus);
+    omDelObj(scroll);
+    func_80033354_main(anim);
+    MBModelKill(effect);
+    MBModelKill(D_8011EB30_w03);
+    if (*event != -1) {
+        masu = 0x24;
+        dest = MBMasuGet(0x24);
+    } else {
+        masu = 0x4E;
+        dest = MBMasuGet(0x4E);
+    }
+    D_8011EB50_w03 = 0;
+    for (i = 0; i < 4; i++) {
+        player = MBPlayerGet(i);
+        if (MBMasuLinkMasuIdGet(player->clink, player->cidx) == masu) {
+            HuVecCopy3F(&player->player_obj->coords, &dest->coords);
+            player->player_obj->coords.x += D_8011D438_w03[D_8011EB50_w03].x;
+            player->player_obj->coords.z += D_8011D438_w03[D_8011EB50_w03].y;
+            D_8011EB50_w03++;
+        }
+    }
+    MBCameraZoomSet(1.1f);
+    HuPrcSleep(5);
+    WipeCreateIn(4, 16);
+    while (WipeStatGet() != 0) {
+        HuPrcVSleep();
+    }
+    slot = 0;
+    for (; *list != -1; list++) {
+        for (i = 0; i < 4; i++) {
+            player = MBPlayerGet(i);
+            if (MBMasuLinkMasuIdGet(player->clink, player->cidx) == *list) {
+                HuVecCopyXYZ(&player->player_obj->rot, 0.0f, 0.0f, 1.0f);
+                if (i == GwSystem.current_player_index) {
+                    MBPlayerMotionSet(-1, -1, 2);
+                } else {
+                    MBMotionSet(player->player_obj, -1, 2);
+                }
+                process = omAddPrcObj(func_8011A338_w03, 0x4800, 0, 0x40);
+                process->user_data = work = HuMemMemoryAlloc(process->heap, 0x20);
+                work->playerNo = i;
+                work->slot = slot;
+                HuPrcChildLink(HuPrcCurrentGet(), process);
+                slot++;
+                HuPrcSleep(10);
+            }
+        }
+    }
+    HuPrcChildWait();
+    MBStatusShowAll();
+    if (MBKettouPlayerBitGet(0) != 0) {
+        func_800E6FCC_shared_board();
+        player = MBPlayerGet(-1);
+        MBCameraFocusModeSet(4);
+        MBCameraFocusVecSet(&focus);
+        HuPrcChildLink(HuPrcCurrentGet(), func_800ED5E0_shared_board(&focus, &player->player_obj->coords, &focus, 2.0f));
+        HuPrcChildWait();
+        func_800E6FBC_shared_board();
+        MBCameraFocusModeSet(2);
+        MBCameraFocusStaticPosSet(&focus);
+    }
+    D_800A12D8_main = 0;
+    mbItemBtnF = 1;
+    omDelPrcObj(NULL);
+}
 
 void func_8011B1FC_w03(void) {
     GW_SYSTEM *system = &GwSystem;
