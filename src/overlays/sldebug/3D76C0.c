@@ -228,7 +228,82 @@ s32 func_8010612C_sldebug(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/sldebug/3D76C0", func_80106254_sldebug);
+extern s16 D_8010698C_sldebug;
+
+void func_80106254_sldebug(omObjData *obj) {
+    char buf[0x100];
+    f32 spd;
+    f32 rx;
+    f32 ry;
+    f32 dx;
+    f32 dz;
+    f32 len;
+    f32 s;
+
+    if (D_800D5558_main[0] & 0x10) {
+        D_8010698C_sldebug ^= 1;
+    }
+    if (D_800CDA7C_main[0] & 0x1000) {
+        func_80106850_sldebug();
+    }
+    if (D_800CDA7C_main[0] & 8) {
+        CZoom = (D_800CDA7C_main[0] & 0x2000) ? CZoom + 30.0f : CZoom + 10.0f;
+    }
+    if ((D_800CDA7C_main[0] & 4) && CZoom - 10.0f != 0.0f) {
+        CZoom = (D_800CDA7C_main[0] & 0x2000) ? CZoom - 30.0f : CZoom - 10.0f;
+    }
+    rx = D_80106C20_sldebug.x;
+    ry = D_80106C20_sldebug.y;
+    spd = (D_800CDA7C_main[0] & 0x2000) ? 5.0f : 2.0f;
+    ry += (-D_800CBB6E_main[0] / 30) * spd;
+    if (ry >= 360.0f) {
+        ry -= 360.0f;
+    } else if (ry < 0.0f) {
+        ry += 360.0f;
+    }
+    D_80106C20_sldebug.y = ry;
+    rx += (s8)(D_800D20A1_main[0] / 30) * spd;
+    if (rx >= 360.0f) {
+        rx -= 360.0f;
+    } else if (rx < 0.0f) {
+        rx += 360.0f;
+    }
+    D_80106C20_sldebug.x = rx;
+    CRot.x = (s16)D_80106C20_sldebug.x;
+    CRot.y = (s16)D_80106C20_sldebug.y;
+    spd = (D_800CDA7C_main[0] & 0x2000) ? 10.0f : 2.0f;
+    if (D_800CDA7C_main[0] & 0x800) {
+        Center.x += sindf(ry) * sindf(rx) * -spd;
+        Center.y += cosdf(rx) * -spd;
+        Center.z += cosdf(ry) * sindf(rx) * -spd;
+    } else if (D_800CDA7C_main[0] & 0x400) {
+        Center.x += sindf(ry) * sindf(rx) * spd;
+        Center.y += cosdf(rx) * spd;
+        Center.z += cosdf(ry) * sindf(rx) * spd;
+    } else if (D_800CDA7C_main[0] & 0x200) {
+        rx = gCameraList->pos.z - Center.z;
+        s = -(gCameraList->pos.x - Center.x);
+        len = 1.0f / HuSqrtf(rx * rx + s * s);
+        Center.x += rx * len * spd;
+        Center.y += 0.0f;
+        Center.z += s * len * spd;
+    } else if (D_800CDA7C_main[0] & 0x100) {
+        rx = -(gCameraList->pos.z - Center.z);
+        s = gCameraList->pos.x - Center.x;
+        len = 1.0f / HuSqrtf(rx * rx + s * s);
+        Center.x += rx * len * spd;
+        Center.y += 0.0f;
+        Center.z += s * len * spd;
+    }
+    if (D_8010698C_sldebug != 0) {
+        sprintf(buf, "CROT %4.1f,%4.1f,%4.1f", CRot.x, CRot.y, CRot.z);
+        print8(0x20, 0xB4, buf);
+        sprintf(buf, "INT %4.1f,%4.1f,%4.1f", Center.x, Center.y, Center.z);
+        print8(0x20, 0xBE, buf);
+        sprintf(buf, "CZOOM %4.1f", CZoom);
+        print8(0x20, 0xC8, buf);
+    }
+}
 
 void func_80106850_sldebug(void) {
     CRot = D_80106C10_sldebug;

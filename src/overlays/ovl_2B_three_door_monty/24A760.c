@@ -339,9 +339,74 @@ void func_801067E0_three_door_monty(omObjData *obj, u8 index) {
     D_8010EC3E_three_door_monty = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010D238_three_door_monty[index], 0, D_8010CEFC_three_door_monty);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80106868_three_door_monty);
+extern HuSprite_Unk84_Struct *D_8010D24C_three_door_monty;
+extern HuSprite_Unk84_Struct *D_8010EC34_three_door_monty;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80106B98_three_door_monty);
+void func_80106868_three_door_monty(Gfx **gfxp, s32 arg1, s32 arg2) {
+    Gfx *gfx;
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 row;
+
+    gfx = *gfxp;
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    gDPLoadTLUT_pal256(gfx++, D_8010D24C_three_door_monty->unk0C);
+    i = 0;
+    y = 49;
+    row = 0;
+    x = 0;
+    for (; i < 0xBF; i += 4) {
+        i -= row >= 12;
+        gDPLoadTextureTile(gfx++, D_8010D24C_three_door_monty->unk08, G_IM_FMT_CI, G_IM_SIZ_8b, 320, 0, 0, i, 320, i + 4, 0,
+                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 320 << 2, 4 << 2);
+        gSPTextureRectangle(gfx++, x << 2, (y + i) << 2, (x + 320) << 2, (y + i + 4) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+    }
+    *gfxp = gfx;
+}
+
+extern HuSprite_Unk84_Struct *D_8010EC34_three_door_monty;
+
+void func_80106B98_three_door_monty(Gfx **gfxp, s32 arg1, s32 arg2) {
+    Gfx *gfx;
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 row;
+
+    gfx = *gfxp;
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gSPClearGeometryMode(gfx++, 0x3F0604);
+    gSPSetGeometryMode(gfx++, 0x200404);
+    gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, 255);
+    gDPSetRenderMode(gfx++, 0x553048, 0);
+    gDPSetTextureLUT(gfx++, G_TT_RGBA16);
+    gDPLoadTLUT_pal256(gfx++, D_8010EC34_three_door_monty->unk0C);
+    i = 0;
+    y = 0;
+    row = 0;
+    x = 0;
+    for (; i < 0x33; i += 4, row++) {
+        i -= row >= 12;
+        gDPLoadTextureTile(gfx++, D_8010EC34_three_door_monty->unk08, G_IM_FMT_CI, G_IM_SIZ_8b, 320, 0, 0, i, 320, i + 4, 0,
+                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetTileSize(gfx++, G_TX_RENDERTILE, 0, 0, 320 << 2, 4 << 2);
+        gSPTextureRectangle(gfx++, x << 2, (y + i) << 2, (x + 320) << 2, (y + i + 4) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+    }
+    *gfxp = gfx;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2B_three_door_monty/24A760", func_80106EDC_three_door_monty);
 
@@ -351,8 +416,6 @@ void func_801071F4_three_door_monty(void) {
 void func_80106868_three_door_monty(Gfx **, s32, s32);
 void func_80106B98_three_door_monty(Gfx **, s32, s32);
 void func_80106EDC_three_door_monty(Gfx **, s32, s32);
-extern HuSprite_Unk84_Struct *D_8010D24C_three_door_monty;
-extern HuSprite_Unk84_Struct *D_8010EC34_three_door_monty;
 extern HuSprite_Unk84_Struct *D_8010EC28_three_door_monty[2];
 
 void func_801071FC_three_door_monty(omObjData *obj) {

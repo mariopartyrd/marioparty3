@@ -292,7 +292,6 @@ void func_80106528_fowl_play(HuMtx4F src, HuMtx4F dst) {
 
 void func_8007DFE0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
 
-
 void func_80106718_fowl_play(Vec *pos, Vec *out) {
     f32 mf[4][4];
     f32 z;
@@ -1330,7 +1329,13 @@ f32 func_8010AA64_fowl_play(Vec *a, Vec *b) {
     return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AAB8_fowl_play);
+void func_8010AAB8_fowl_play(Vec *dir, f32 *out) {
+    f32 xz = sqrtf(dir->x * dir->x + dir->z * dir->z);
+
+    *out++ = func_8010A9EC_fowl_play(xz, -dir->y);
+    *out++ = func_8010A9EC_fowl_play(dir->x, dir->z);
+    *out = 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_3A_fowl_play/2C5B50", func_8010AB40_fowl_play);
 
@@ -2243,7 +2248,7 @@ typedef struct FowlPlayDrawNode {
 extern FowlPlayDrawNode *D_8010F370_fowl_play;
 extern FowlPlayDrawNode *D_8010F3D8_fowl_play;
 void func_80079480_main(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-void func_8010AAB8_fowl_play(Vec *, f32 *);
+void func_8010AAB8_fowl_play(Vec *dir, f32 *out);
 void func_8010D81C_fowl_play(void);
 void func_8010D970_fowl_play(FowlPlayDrawCam *, void *);
 Gfx *func_8010DE4C_fowl_play(Gfx *, FowlPlayDrawNode *, void *, f32 *);
