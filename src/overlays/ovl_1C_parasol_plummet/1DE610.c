@@ -100,7 +100,7 @@ typedef struct ParasolInput5C {
     s32 player;
 } ParasolInput5C;
 void func_80106788_parasol_plummet(omObjData *);
-s32 func_801076D4_parasol_plummet();
+u16 func_801076D4_parasol_plummet(omObjData *);
 
 typedef struct ParasolChute28 {
     char pad0[0x10];
@@ -114,11 +114,13 @@ s32 func_800E6E8C_minigame();
 
 void *HuMemAllocTag(s32 size, s16 tag);
 typedef struct PpWork24 {
-    char pad0[0x18];
-    s32 index;
-    char pad1C[4];
-    s16 unk20;
-    char pad22[2];
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ char pad08[0x10];
+    /* 0x18 */ s32 index;
+    /* 0x1C */ f32 rotY;
+    /* 0x20 */ u16 flags;
+    /* 0x22 */ s16 timer;
 } PpWork24;
 void func_801093D4_parasol_plummet(omObjData *);
 extern omObjData *D_8010AC80_parasol_plummet[];
@@ -143,8 +145,13 @@ typedef struct ParasolPush5C {
     /* 0x0C */ char pad0C[8];
     /* 0x14 */ s32 flags;
     /* 0x18 */ s32 timer;
-    /* 0x1C */ char pad1C[0x18];
+    /* 0x1C */ char pad1C[8];
+    /* 0x24 */ s32 player;
+    /* 0x28 */ char pad28[0xC];
     /* 0x34 */ f32 push;
+    /* 0x38 */ s32 cpuWait;
+    /* 0x3C */ char pad3C[0xC];
+    /* 0x48 */ f32 tilt;
 } ParasolPush5C;
 
 typedef struct ParasolCloudWork {
@@ -163,7 +170,7 @@ void func_8000BB94_main(u16);
 extern u8 D_800EBEB0_minigame[];
 extern u8 D_8010A8A0_parasol_plummet[];
 extern s8 D_8010AB54_parasol_plummet;
-extern s32 D_8010AB60_parasol_plummet[4];
+extern omObjData *D_8010AB60_parasol_plummet[4];
 extern s16 D_8010ABD0_parasol_plummet;
 extern s32 D_8010AC50_parasol_plummet[4];
 extern s16 D_8010AC64_parasol_plummet;
@@ -180,6 +187,67 @@ void func_801089E0_parasol_plummet(omObjData *);
 void func_80108F6C_parasol_plummet(void);
 void func_80109604_parasol_plummet(void);
 void func_8010A160_parasol_plummet(void);
+
+typedef struct ParasolItem28 {
+    /* 0x00 */ f32 spin;
+    /* 0x04 */ s32 slot;
+    /* 0x08 */ f32 x;
+    /* 0x0C */ f32 y;
+    /* 0x10 */ f32 vx;
+    /* 0x14 */ f32 vy;
+    /* 0x18 */ f32 rot;
+    /* 0x1C */ u16 flags;
+    /* 0x20 */ f32 scale;
+    /* 0x24 */ u8 kind;
+} ParasolItem28;
+
+typedef struct ParasolBgSprites {
+    /* 0x00 */ f32 x[6];
+    /* 0x18 */ f32 y[6];
+    /* 0x30 */ s16 unk30;
+    /* 0x32 */ s16 sprite[6];
+} ParasolBgSprites; // size 0x40
+
+typedef struct ParasolIntTbl3 {
+    s32 v[3];
+} ParasolIntTbl3;
+
+typedef struct ParasolFloatTbl3 {
+    f32 v[3];
+} ParasolFloatTbl3;
+
+typedef struct ParasolByteTbl3 {
+    u8 v[3];
+} ParasolByteTbl3;
+
+typedef struct SprModelEntry {
+    /* 0x00 */ u16 unk00;
+    /* 0x02 */ char unk02[0x22];
+} SprModelEntry; // sizeof 0x24
+extern SprModelEntry *D_800CBB60_main;
+
+extern const f64 D_8010AAA0_parasol_plummet;
+extern const f64 D_8010AAA8_parasol_plummet;
+extern const ParasolIntTbl3 D_8010AAE0_parasol_plummet;
+extern const ParasolIntTbl3 D_8010AAEC_parasol_plummet;
+extern const ParasolFloatTbl3 D_8010AAF8_parasol_plummet;
+extern const ParasolByteTbl3 D_8010AB04_parasol_plummet;
+extern const ParasolIntTbl3 D_8010AB08_parasol_plummet;
+extern f32 D_8010AB58_parasol_plummet;
+extern omObjData *D_8010AB70_parasol_plummet[18];
+extern s32 D_8010AC60_parasol_plummet;
+extern f32 D_8010AC70_parasol_plummet;
+extern u8 D_8010AC74_parasol_plummet;
+extern s16 D_8010ACA0_parasol_plummet[];
+s16 func_80014618_main(s16, s32);
+void func_80012D0C_main(s16, f32, Vec2f *, Vec2f *);
+void func_8000BC88_main(u16, u16);
+s32 func_801074CC_parasol_plummet(omObjData *);
+f32 func_801079D8_parasol_plummet(omObjData *, s32);
+void func_80108C1C_parasol_plummet(omObjData *);
+void func_80108DD0_parasol_plummet(void);
+void func_8010995C_parasol_plummet(s32);
+void func_80109D74_parasol_plummet(omObjData *);
 
 void func_801059A0_parasol_plummet(void) {
     omObjData *obj;
@@ -201,7 +269,7 @@ void func_801059A0_parasol_plummet(void) {
         D_8010AC50_parasol_plummet[i] = 0;
     }
     for (i = 0; i < 4; i++) {
-        D_8010AB60_parasol_plummet[i] = 0;
+        D_8010AB60_parasol_plummet[i] = NULL;
         func_80105EC0_parasol_plummet(i);
     }
     func_80107D30_parasol_plummet();
@@ -282,7 +350,56 @@ void func_801069E4_parasol_plummet(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80106AB4_parasol_plummet);
+void func_80106AB4_parasol_plummet(omObjData *obj) {
+    ParasolPush5C *work = obj->data;
+    Vec2f screen;
+    Vec pos;
+    s16 stick;
+    f32 speed;
+    s32 x;
+
+    work->tilt = 0.0f;
+    if (!(work->flags & 1)) {
+        return;
+    }
+    if (!(work->flags & 4)) {
+        if (GwPlayer[work->player].stat & 1) {
+            stick = func_801074CC_parasol_plummet(obj);
+        } else {
+            stick = D_800CBB6E_main[GwPlayer[work->player].pad];
+        }
+        speed = (fabs((f32)stick) - D_8010AAA0_parasol_plummet) / D_8010AAA8_parasol_plummet;
+        if (stick >= 30) {
+            work->pos.x += speed;
+            work->tilt = -30.0f;
+            pos.x = work->pos.x;
+            pos.y = work->pos.y;
+            pos.z = work->pos.z;
+            Hu3DCam3DToScreen(0, &pos, &screen);
+            x = screen.x;
+            if (x >= 256) {
+                work->pos.x -= speed;
+            }
+            work->flags &= ~8;
+        }
+        if (stick <= -30) {
+            work->pos.x -= speed;
+            work->tilt = 30.0f;
+            pos.x = work->pos.x;
+            pos.y = work->pos.y;
+            pos.z = work->pos.z;
+            Hu3DCam3DToScreen(0, &pos, &screen);
+            x = screen.x;
+            if (x <= 64) {
+                work->pos.x += speed;
+            }
+            work->flags &= ~8;
+        }
+        if (abs(stick) < 30 && !(work->flags & 2)) {
+            work->tilt = 0.0f;
+        }
+    }
+}
 
 void func_80106CDC_parasol_plummet(omObjData *obj) {
     ParasolInput5C *work = obj->data;
@@ -292,7 +409,7 @@ void func_80106CDC_parasol_plummet(omObjData *obj) {
     if (work->flags & 1) {
         player = work->player;
         if (GwPlayer[player].stat & 1) {
-            pressed = func_801076D4_parasol_plummet() & 0x8000;
+            pressed = func_801076D4_parasol_plummet(obj) & 0x8000;
         } else {
             pressed = D_800D5558_main[GwPlayer[work->player].pad];
             pressed = pressed & 0x8000;
@@ -324,7 +441,82 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801074CC_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801076D4_parasol_plummet);
+u16 func_801076D4_parasol_plummet(omObjData *obj) {
+    ParasolPush5C *work = obj->data;
+    u16 btn = 0;
+    s32 count;
+    f32 dist[18];
+    s32 index[18];
+    ParasolItem28 *item;
+    f32 d;
+    s32 tmp;
+    s32 i;
+    s32 j;
+
+    if (work->cpuWait > 0) {
+        work->cpuWait--;
+    }
+    if (work->cpuWait != 0) {
+        return 0;
+    }
+    count = 0;
+    for (i = 0; i < 18; i++) {
+        d = func_801079D8_parasol_plummet(obj, i);
+        if (d != -1.0f) {
+            dist[count] = d;
+            index[count] = i;
+            count++;
+        }
+    }
+    for (i = 0; i < count - 1; i++) {
+        for (j = 0; j < count; j++) {
+            if (dist[i] < dist[j]) {
+                d = dist[i];
+                dist[i] = dist[j];
+                dist[j] = d;
+                tmp = index[i];
+                index[i] = index[j];
+                index[j] = tmp;
+            }
+        }
+    }
+    work = obj->data;
+    switch (GwPlayer[work->player].cpu_difficulty) {
+        case 0:
+            break;
+        case 1:
+            item = D_8010AB70_parasol_plummet[index[0]]->data;
+            if (work->pos.y > item->y && !(work->flags & 4)) {
+                btn = 0x8000;
+            }
+            if (work->pos.y < item->y && (work->flags & 4)) {
+                btn = 0x8000;
+            }
+            work->cpuWait = (rand8() & 0x1F) + 0x20;
+            break;
+        case 2:
+            item = D_8010AB70_parasol_plummet[index[0]]->data;
+            if (work->pos.y > item->y && !(work->flags & 4)) {
+                btn = 0x8000;
+            }
+            if (work->pos.y < item->y && (work->flags & 4)) {
+                btn = 0x8000;
+            }
+            work->cpuWait = (rand8() & 0xF) + 0x10;
+            break;
+        case 3:
+            item = D_8010AB70_parasol_plummet[index[0]]->data;
+            if (work->pos.y > item->y && !(work->flags & 4)) {
+                btn = 0x8000;
+            }
+            if (work->pos.y < item->y && (work->flags & 4)) {
+                btn = 0x8000;
+            }
+            work->cpuWait = (rand8() & 7) + 8;
+            break;
+    }
+    return btn;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801079D8_parasol_plummet);
 
@@ -584,7 +776,40 @@ void func_80108878_parasol_plummet(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801089E0_parasol_plummet);
+void func_801089E0_parasol_plummet(omObjData *obj) {
+    ParasolIntTbl3 kinds = D_8010AAE0_parasol_plummet;
+    s32 xs[2] = { 24, 296 };
+    ParasolIntTbl3 ys = D_8010AAEC_parasol_plummet;
+    s32 files[2];
+    ParasolBgSprites *work;
+    s32 i;
+    s16 x;
+    s16 y;
+
+    work = obj->data = HuMemAllocTag(sizeof(ParasolBgSprites), 0x7918);
+    files[0] = func_8000B838_main(0x3D0005);
+    files[1] = func_8000B838_main(0x3D0003);
+    for (i = 0; i < 6; i++) {
+        work->sprite[i] = InitEspriteSlot(files[kinds.v[i % 3]], 0, 1);
+        work->x[i] = xs[i / 3];
+        work->y[i] = ys.v[i % 3];
+        x = work->x[i];
+        y = work->y[i];
+        func_8000BC48_main(work->sprite[i], 0x4008);
+        if (i >= 3) {
+            func_8000BC48_main(work->sprite[i], 1);
+        }
+        func_8000BBD4_main(work->sprite[i], x, y);
+        func_8000BB54_main(work->sprite[i]);
+        func_8000BE5C_main(work->sprite[i], 1.0f, 1.0f);
+        func_8000BCC8_main(work->sprite[i], 30);
+    }
+    func_8000BC88_main(work->sprite[3], 0x4000);
+    D_8010AC74_parasol_plummet = 0;
+    D_8010AC70_parasol_plummet = 0.0f;
+    omAddPrcObj(func_80108DD0_parasol_plummet, 0x50, 0x2000, 0);
+    obj->func = func_80108C1C_parasol_plummet;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80108C1C_parasol_plummet);
 
@@ -605,7 +830,45 @@ void func_80108F6C_parasol_plummet(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80108FFC_parasol_plummet);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801090A8_parasol_plummet);
+void func_801090A8_parasol_plummet(s32 index) {
+    omObjData *obj = D_8010AC80_parasol_plummet[index];
+    PpWork24 *work = obj->data;
+    Vec2f pos;
+    Vec2f out;
+    Vec2f unused;
+    f32 x;
+    f32 y;
+
+    if (D_8010AC9C_parasol_plummet != 0) {
+        work->rotY = 90.0f;
+        work->x = 30.0f;
+    } else {
+        work->rotY = 270.0f;
+        work->x = 290.0f;
+    }
+    D_8010AC9C_parasol_plummet = (D_8010AC9C_parasol_plummet + 1) & 1;
+    work->y = D_8010AC94_parasol_plummet;
+    D_8010AC94_parasol_plummet -= 43.2f;
+    if (D_8010AC94_parasol_plummet <= 281.0f) {
+        D_8010AC94_parasol_plummet += 60.0f;
+    }
+    pos.x = work->x;
+    pos.y = work->y;
+    func_80012D0C_main(0, CZoom, &pos, &out);
+    x = out.x;
+    y = out.y;
+    work->flags |= 1;
+    func_8001C258_main(obj->model[0], 4, 0);
+    D_8010AC75_parasol_plummet[index] = 1;
+    work->index = index;
+    work->timer = D_8010AC98_parasol_plummet;
+    D_8010AC98_parasol_plummet -= 1.0f;
+    if (D_8010AC98_parasol_plummet <= 0.0f) {
+        D_8010AC98_parasol_plummet = 5.0f;
+    }
+    omSetTra(obj, x, y, 0.0f);
+    omSetRot(obj, 0.0f, work->rotY, 0.0f);
+}
 
 void func_801092B0_parasol_plummet(s32 index) {
     omObjData *obj;
@@ -622,11 +885,55 @@ void func_801092B0_parasol_plummet(s32 index) {
     omSetRot(obj, 0.0f, 0.0f, 0.0f);
     omSetSca(obj, 1.0f, 1.0f, 1.0f);
     D_8010AC80_parasol_plummet[index] = obj;
-    work->unk20 = 0;
+    work->flags = 0;
     work->index = index;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801093D4_parasol_plummet);
+void func_801093D4_parasol_plummet(omObjData *obj) {
+    PpWork24 *work;
+    Vec2f pos;
+    Vec2f out;
+    Vec2f unused;
+    f32 x;
+    f32 y;
+    f32 time;
+
+    if (D_8010AC66_parasol_plummet == 4) {
+        omDelObj(obj);
+        return;
+    }
+    work = obj->data;
+    if (work->flags != 0) {
+        pos.x = work->x;
+        pos.y = work->y;
+        func_80012D0C_main(0, CZoom, &pos, &out);
+        x = out.x;
+        y = out.y;
+        if (work->flags & 2) {
+            D_8010AB58_parasol_plummet = y + 70.0f;
+        }
+        omSetTra(obj, x, y, 0.0f);
+        work->y += D_8010AC70_parasol_plummet;
+        work->timer--;
+        if (work->y <= 250.0f && !(work->flags & 2)) {
+            func_8001C5B4_main(obj->model[0], obj->motion[1]);
+            func_8001C6A8_main(obj->model[0], 30.0f);
+            work->flags |= 2;
+        }
+        if (work->flags & 2) {
+            time = HmfModelData[obj->model[0]].unk40;
+            if (time >= 37.0f && time < 39.0f) {
+                D_8010AB54_parasol_plummet |= 1;
+                D_8010AC60_parasol_plummet = work->index;
+            }
+        }
+        if (work->y <= 20.0f) {
+            func_8001C258_main(obj->model[0], 4, 4);
+            D_8010AC75_parasol_plummet[work->index] = 0;
+            work->flags = 0;
+        }
+    }
+}
 
 extern u8 D_8010ABB8_parasol_plummet[18];
 extern s16 D_8010ABD8_parasol_plummet[58];
@@ -652,15 +959,247 @@ void func_80109604_parasol_plummet(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_801096BC_parasol_plummet);
+void func_801096BC_parasol_plummet(void) {
+    s32 used[4];
+    s32 i;
+    s32 j;
+    s32 done;
+    s32 tries;
+    s32 pick;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010995C_parasol_plummet);
+    while (D_8010AC66_parasol_plummet != 4) {
+        if (D_8010AB54_parasol_plummet & 1) {
+            for (i = 0; i < 2; i++) {
+                done = 0;
+                tries = 0;
+                do {
+                    pick = rand8() % 58;
+                    switch (D_8010ABD8_parasol_plummet[pick]) {
+                        case 1:
+                            for (j = 0; j < 6; j++) {
+                                if (D_8010ABB8_parasol_plummet[j] == 0) {
+                                    done++;
+                                    func_8010995C_parasol_plummet(j);
+                                    used[i] = D_8010ABD8_parasol_plummet[pick];
+                                    D_8010ABD8_parasol_plummet[pick] = -1;
+                                    break;
+                                }
+                            }
+                            break;
+                        case 2:
+                            for (j = 0; j < i; j++) {
+                                if (used[j] == 2) {
+                                    break;
+                                }
+                            }
+                            if (j == i) {
+                                for (j = 6; j < 12; j++) {
+                                    if (D_8010ABB8_parasol_plummet[j] == 0) {
+                                        done++;
+                                        func_8010995C_parasol_plummet(j);
+                                        used[i] = D_8010ABD8_parasol_plummet[pick];
+                                        D_8010ABD8_parasol_plummet[pick] = -1;
+                                        break;
+                                    }
+                                }
+                            }
+                            break;
+                        case 3:
+                            for (j = 0; j < i; j++) {
+                                if (used[j] == 3) {
+                                    break;
+                                }
+                            }
+                            if (j == i) {
+                                for (j = 12; j < 18; j++) {
+                                    if (D_8010ABB8_parasol_plummet[j] == 0) {
+                                        done++;
+                                        func_8010995C_parasol_plummet(j);
+                                        used[i] = D_8010ABD8_parasol_plummet[pick];
+                                        D_8010ABD8_parasol_plummet[pick] = -1;
+                                        break;
+                                    }
+                                }
+                            }
+                            break;
+                    }
+                    tries++;
+                    if (tries == 1000) {
+                        done++;
+                    }
+                } while (done == 0);
+                HuPrcSleep(3);
+            }
+            D_8010AB54_parasol_plummet &= ~1;
+        }
+        HuPrcVSleep();
+    }
+    omDelPrcObj(NULL);
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80109B38_parasol_plummet);
+void func_8010995C_parasol_plummet(s32 slot) {
+    omObjData *obj = D_8010AB70_parasol_plummet[slot];
+    ParasolItem28 *item = obj->data;
+    PpWork24 *crab;
+    Vec2f pos;
+    Vec2f out;
+    Vec2f unused;
+    f32 x;
+    f32 y;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80109D74_parasol_plummet);
+    item->flags |= 1;
+    func_8001C258_main(obj->model[0], 4, 0);
+    D_8010ABB8_parasol_plummet[slot] = 1;
+    item->slot = slot;
+    crab = D_8010AC80_parasol_plummet[D_8010AC60_parasol_plummet]->data;
+    pos.x = crab->x;
+    pos.y = crab->y;
+    func_80012D0C_main(0, CZoom, &pos, &out);
+    x = out.x;
+    y = out.y;
+    if (x >= 0.0f) {
+        item->x = x - 100.0f;
+    } else {
+        item->x = x + 100.0f;
+    }
+    item->y = y + 70.0f;
+    item->rot = 0.0f;
+    item->vx = rand8() % 5 + 5;
+    item->spin = -20.0f;
+    if (item->x > 0.0f) {
+        item->vx = -item->vx;
+        item->spin = -item->spin;
+    }
+    item->vy = rand8() % 3 + 45;
+}
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_80109F7C_parasol_plummet);
+void func_80109B38_parasol_plummet(s32 slot) {
+    ParasolFloatTbl3 scales = D_8010AAF8_parasol_plummet;
+    ParasolByteTbl3 kinds = D_8010AB04_parasol_plummet;
+    ParasolIntTbl3 files = D_8010AB08_parasol_plummet;
+    omObjData *obj;
+    ParasolItem28 *item;
+    void *data;
+    s16 id;
+
+    obj = omAddObj(11, 1, 0, -1, func_80109D74_parasol_plummet);
+    item = obj->data = HuMemAllocTag(0x28, 0x7918);
+    item->kind = kinds.v[slot / 6];
+    if (slot % 6 == 0) {
+        data = DataRead(files.v[slot / 6]);
+        id = HmfSprModelCreate(data, 0x6DD, 8);
+        DataClose(data);
+        D_8010ACA0_parasol_plummet[slot / 6] = id;
+    } else {
+        id = func_80014618_main(D_8010ACA0_parasol_plummet[slot / 6], 8);
+    }
+    obj->model[0] = D_800CBB60_main[id].unk00;
+    omSetTra(obj, 0.0f, 0.0f, 0.0f);
+    omSetRot(obj, 0.0f, 0.0f, 0.0f);
+    item->scale = scales.v[slot / 6];
+    omSetSca(obj, item->scale, item->scale, item->scale);
+    D_8010AB70_parasol_plummet[slot] = obj;
+    item->flags = 0;
+}
+
+void func_80109D74_parasol_plummet(omObjData *obj) {
+    ParasolItem28 *item = obj->data;
+    Vec2f screen;
+    Vec pos;
+    s32 y;
+
+    if (item->flags & 1) {
+        if (D_8010AC66_parasol_plummet == 4) {
+            omDelObj(obj);
+            return;
+        }
+        omSetTra(obj, item->x, item->y, 0.0f);
+        omSetRot(obj, 0.0f, 0.0f, item->rot);
+        item->x += item->vx;
+        item->y += item->vy;
+        item->vy -= 1.0f;
+        if (item->vy < -20.0f) {
+            item->vy = -20.0f;
+        }
+        if (item->kind == 3) {
+            item->rot += item->spin;
+            if (item->rot >= 360.0f) {
+                item->rot -= 360.0f;
+            }
+            if (item->rot < 0.0f) {
+                item->rot += 360.0f;
+            }
+        }
+        pos.x = item->x;
+        pos.y = item->y;
+        pos.z = 0.0f;
+        Hu3DCam3DToScreen(0, &pos, &screen);
+        y = screen.y;
+        if (y >= 240) {
+            func_8001C258_main(obj->model[0], 4, 4);
+            D_8010ABB8_parasol_plummet[item->slot] = 0;
+            item->flags &= ~1;
+        }
+        if (D_8010AC66_parasol_plummet != 1 && D_8010AC66_parasol_plummet != 2) {
+            func_8001C258_main(obj->model[0], 4, 4);
+            D_8010ABB8_parasol_plummet[item->slot] = 0;
+            item->x = -10000.0f;
+            item->y = -10000.0f;
+        }
+    }
+}
+
+s16 func_80109F7C_parasol_plummet(omObjData *obj, s32 mode) {
+    f32 best = 100.0f;
+    s32 found = -1;
+    f32 x;
+    f32 y;
+    f32 dx;
+    f32 dy;
+    f32 dist;
+    f32 ofs;
+    s32 i;
+
+    if (mode == 0) {
+        ParasolPush5C *work = obj->data;
+        ofs = 0.0f;
+        x = work->pos.x - ofs;
+        y = work->pos.y - ofs;
+        y += ofs;
+    } else {
+        ParasolItem28 *item = obj->data;
+        x = item->x;
+        y = item->y;
+    }
+    for (i = 0; i < 4; i++) {
+        if (D_8010AB60_parasol_plummet[i] != obj) {
+            ParasolPush5C *work = D_8010AB60_parasol_plummet[i]->data;
+            ofs = 0.0f;
+            dx = work->pos.x - ofs;
+            dy = work->pos.y - ofs;
+            dist = HuSqrtf((dx - x) * (dx - x) + (dy - y) * (dy - y));
+            if (dist < best) {
+                found = i | 0x10;
+                best = dist;
+            }
+        }
+    }
+    if (mode == 0) {
+        for (i = 0; i < 18; i++) {
+            if (D_8010ABB8_parasol_plummet[i] == 1 && D_8010AB70_parasol_plummet[i] != obj) {
+                ParasolItem28 *item = D_8010AB70_parasol_plummet[i]->data;
+                dx = item->x;
+                dy = item->y;
+                dist = HuSqrtf((dx - x) * (dx - x) + (dy - y) * (dy - y));
+                if (dist < best && dist < 80.0f) {
+                    found = i;
+                    best = dist;
+                }
+            }
+        }
+    }
+    return found;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1C_parasol_plummet/1DE610", func_8010A160_parasol_plummet);
 
