@@ -511,6 +511,7 @@ void func_80106AF8_river_raiders(s32 arg0) {
     if (self->unk6 < 31) {
         dir = rand8();
         if (((GwPlayer[player].cpu_difficulty == 0) & (dir < 30)) || ((GwPlayer[player].cpu_difficulty == 1) & (dir < 150)) || ((GwPlayer[player].cpu_difficulty == 2) & (dir < 200)) || ((GwPlayer[player].cpu_difficulty == 3) & (dir < 255))) {
+            // does nothing, but the empty switch is needed to match
             switch (GwPlayer[player].cpu_difficulty) {
                 case 0:
                     break;
