@@ -355,7 +355,6 @@ void func_800E1594_minigame(omObjData *obj, s32 dataNum, s32 arg2, s32 arg3) {
     func_8001C2FC_main(obj->model[0], 0x70000000, 0x70000000);
 }
 
-
 s16 HmfAnimRead(HmfData *, s32, char *);
 void func_80032FC0_main(s16, s32, s32);
 
@@ -373,7 +372,6 @@ void func_800E1610_minigame(omObjData *obj, u8 index, s32 dataNum, s32 animFile,
     func_80032FC0_main(anim, 2, 2);
     Hu3DModelScaleSet(obj->model[index], 2.0f, 2.0f, 2.0f);
 }
-
 
 void func_800146DC_main(s16, s32, s32);
 
@@ -709,7 +707,23 @@ s16 func_800E240C_minigame(s16 index, s16 limit, s8 x, s8 y) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2780_minigame);
+void func_800E2780_minigame(omObjData *obj) {
+    s32 model = obj->model[0];
+    MinigameMtxWork *data = obj->data;
+
+    if (obj->trans.x != 0.0f || obj->trans.y != 0.0f || obj->trans.z != 0.0f) {
+        func_80088800_main(data->rotMtx, obj->trans.x, obj->trans.y, obj->trans.z);
+    } else {
+        func_8008A070_main(data->rotMtx);
+    }
+    if (obj->rot.x != 0.0f || obj->rot.y != 0.0f || obj->rot.z != 0.0f) {
+        func_80017D24_main(data->rotMtx, obj->rot.x, obj->rot.y, obj->rot.z);
+    }
+    if (data->flags & 0x100) {
+        func_8007DE20_main(HmfModelData[model].mtx, data->rotMtx, data->rotMtx);
+    }
+    func_80018F18_main(data->rotMtx, data->worldMtx);
+}
 
 void func_800E28BC_minigame(f32 (*work)[4], f32 (*mtx)[4], Vec *pos, omObjData *obj) {
     MinigameMtxWork *data = obj->data;
@@ -797,7 +811,6 @@ void func_800E2CA4_minigame(omObjData *obj, f32 arg1) {
     }
 }
 
-
 void func_8001EF6C_main(s16, s16, char *);
 
 s32 func_800E2DA4_minigame(omObjData *obj, omObjData *other) {
@@ -828,7 +841,6 @@ s32 func_800E2DA4_minigame(omObjData *obj, omObjData *other) {
     }
     return TRUE;
 }
-
 
 void func_800E2E98_minigame(omObjData *obj) {
     MinigameE2E98Work *work = obj->data;

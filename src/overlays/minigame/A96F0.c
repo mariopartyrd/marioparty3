@@ -179,7 +179,45 @@ void func_800D6E74_minigame(omObjData *obj, Vec *vel) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D6F20_minigame);
+typedef struct MinigameTiltWork {
+    /* 0x00 */ char unk00[0x68];
+    /* 0x68 */ Vec tilt;
+} MinigameTiltWork;
+extern f32 D_800EB728_minigame;
+f32 atan2df(f32, f32);
+
+void func_800D6F20_minigame(omObjData *obj, Vec *vel) {
+    MinigameTiltWork *work = obj->data;
+    f32 rotX = -(atan2df(vel->y, vel->z) - 90.0f);
+    f32 rotZ = atan2df(vel->y, vel->x) - 90.0f;
+    f32 curX = work->tilt.x;
+    f32 curZ = work->tilt.z;
+
+    if (curX < rotX) {
+        work->tilt.x += D_800EB728_minigame;
+        if (work->tilt.x > rotX) {
+            work->tilt.x = rotX;
+        }
+    } else if (curX > rotX) {
+        work->tilt.x -= D_800EB728_minigame;
+        if (work->tilt.x < rotX) {
+            work->tilt.x = rotX;
+        }
+    }
+    if (curZ < rotZ) {
+        work->tilt.z += D_800EB728_minigame;
+        if (work->tilt.z > rotZ) {
+            work->tilt.z = rotZ;
+        }
+    } else if (curZ > rotZ) {
+        work->tilt.z -= D_800EB728_minigame;
+        if (work->tilt.z < rotZ) {
+            work->tilt.z = rotZ;
+        }
+    }
+    obj->rot.x = work->tilt.x;
+    obj->rot.z = work->tilt.z;
+}
 
 void func_800D7084_minigame(MinigameScrollWork *work) {
     if (fabs(work->unk5C) > 1.0) {
@@ -538,12 +576,12 @@ void func_800D80DC_minigame(omObjData *obj) {
         left = work->limit - work->timer;
         if (left < 45) {
             switch (left & 2) {
-            case 0:
-                func_8001C258_main(obj->model[0], 4, 4);
-                break;
-            case 2:
-                func_8001C258_main(obj->model[0], 4, 0);
-                break;
+                case 0:
+                    func_8001C258_main(obj->model[0], 4, 4);
+                    break;
+                case 2:
+                    func_8001C258_main(obj->model[0], 4, 0);
+                    break;
             }
             if (work->limit <= work->timer) {
                 work->unk54 = 0;
@@ -553,7 +591,6 @@ void func_800D80DC_minigame(omObjData *obj) {
         }
     }
 }
-
 
 void func_800D81C8_minigame(omObjData *playerObj, omObjData *obj) {
     MinigameItemWork *work = obj->data;
