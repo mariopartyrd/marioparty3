@@ -180,6 +180,9 @@ extern s16 D_8010CA58_eye_sore;
 extern u16 D_8010CBB8_eye_sore;
 void func_801098F8_eye_sore(omObjData *);
 
+void func_801063E8_eye_sore(omObjData *, s8);
+void func_80106328_eye_sore(omObjData *, s8);
+
 void func_801059A0_eye_sore(void) {
     func_8010AAF8_eye_sore();
 }
@@ -421,7 +424,32 @@ void func_801063E8_eye_sore(omObjData *obj, s8 motion) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_30_eye_sore/270EF0", func_80106510_eye_sore);
+void func_80106510_eye_sore(omObjData *obj) {
+    u8 pad = obj->work[3];
+    s16 x = D_800CBB6E_main[pad];
+    s8 stickY = D_800D20A1_main[pad];
+    s16 y = -stickY;
+    f32 dist;
+    f32 speed;
+
+    if ((x != 0) | (y != 0)) {
+        dist = sqrtf(x * x + y * y);
+        speed = dist >= 70.0f ? 25.0f : dist * 0.357;
+        obj->rot.y = func_801059BC_eye_sore(atan2df(x, y), 0.0f);
+        obj->trans.x += sindf(obj->rot.y) * speed;
+        obj->trans.z += cosdf(obj->rot.y) * speed;
+        if (dist > 40.0f) {
+            func_801063E8_eye_sore(obj, 2);
+            func_80106328_eye_sore(obj, 2);
+        } else {
+            func_801063E8_eye_sore(obj, 1);
+            func_80106328_eye_sore(obj, 1);
+        }
+        Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    } else {
+        func_801063E8_eye_sore(obj, 0);
+    }
+}
 
 void func_80106718_eye_sore(EyeSoreBlinkOwner *owner) {
     EyeSoreBlink54 *blink = &D_8010CA60_eye_sore[owner->player];
