@@ -572,7 +572,37 @@ void func_80106B70_aces_high(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80106D2C_aces_high);
+void func_80106D2C_aces_high(omObjData *obj) {
+    AcesHighAIWork *work = obj->data;
+
+    if (D_800CDA7C_main[0] & 0x200) {
+        obj->rot.y -= 2.0f;
+    }
+    if (D_800CDA7C_main[0] & 0x100) {
+        obj->rot.y += 2.0f;
+    }
+    if (obj->rot.y < 0.0f) {
+        obj->rot.y += 360.0f;
+    }
+    if (obj->rot.y >= 360.0f) {
+        obj->rot.y -= 360.0f;
+    }
+    if (D_800CDA7C_main[0] & 0x800) {
+        work->pitch += 2.0f;
+    }
+    if (D_800CDA7C_main[0] & 0x400) {
+        work->pitch -= 2.0f;
+    }
+    if (D_800CDA7C_main[0] & 2) {
+        work->roll -= 2.0f;
+    }
+    if (D_800CDA7C_main[0] & 1) {
+        work->roll += 2.0f;
+    }
+    func_801068F4_aces_high(obj);
+    func_80106B70_aces_high(obj);
+}
+
 
 void func_80106EC0_aces_high(omObjData *obj) {
     AcesHighAIWork *work = obj->data;

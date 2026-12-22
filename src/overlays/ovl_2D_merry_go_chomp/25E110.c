@@ -20,7 +20,7 @@ extern s8 D_8010DECC_merry_go_chomp[];
 extern s16 D_8010C410_merry_go_chomp;
 extern s8 D_8010C418_merry_go_chomp;
 extern f32 D_8010C4B4_merry_go_chomp[2];
-extern s8 D_8010C4BE_merry_go_chomp[4];
+extern s8 D_8010C4BE_merry_go_chomp[5];
 extern s16 D_8010C4C4_merry_go_chomp;
 extern s16 D_8010C4CC_merry_go_chomp;
 extern f32 D_8010DED4_merry_go_chomp;
@@ -465,7 +465,36 @@ void func_80106668_merry_go_chomp(omObjData *obj) {
     Hu3DModelRotSet(obj->model[work->unk_04], obj->rot.x, obj->rot.y, obj->rot.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2D_merry_go_chomp/25E110", func_80106920_merry_go_chomp);
+extern s16 D_8010D1E8_merry_go_chomp;
+void func_80106668_merry_go_chomp(omObjData *obj);
+
+void func_80106920_merry_go_chomp(omObjData *obj) {
+    obj->model[0] = func_8000B108_main(0x4E0006, 0x2B9);
+    obj->model[1] = func_8000B108_main(0x4E0007, 0x2B9);
+    obj->model[2] = func_8000B108_main(0x4E0008, 0x2B9);
+    func_8001C258_main(obj->model[2], 4, 4);
+    obj->model[3] = func_8000B108_main(0x4E0009, 0x2B9);
+    func_8001C258_main(obj->model[3], 4, 4);
+    D_8010D1E8_merry_go_chomp = 1;
+    obj->trans.x = 0.0f;
+    obj->trans.y = 500.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[2], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelPosSet(obj->model[3], obj->trans.x, obj->trans.y, obj->trans.z);
+    D_8010C4BE_merry_go_chomp[0] = 1;
+    D_8010C4BE_merry_go_chomp[1] = 1;
+    D_8010C4BE_merry_go_chomp[2] = 1;
+    D_8010C4BE_merry_go_chomp[3] = 1;
+    D_8010C4BE_merry_go_chomp[4] = 1;
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    func_8001C8A8_main(obj->model[2], 1);
+    func_8001C8A8_main(obj->model[3], 1);
+    obj->func = func_80106668_merry_go_chomp;
+}
+
 
 void func_80106AB8_merry_go_chomp(void) {
     D_8010D1E4_merry_go_chomp = omAddObj(600, 5, 1, -1, func_80106920_merry_go_chomp);
