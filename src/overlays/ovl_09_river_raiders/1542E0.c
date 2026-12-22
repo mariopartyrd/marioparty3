@@ -1078,7 +1078,20 @@ void func_8010C890_river_raiders(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_09_river_raiders/1542E0", func_8010C980_river_raiders);
+void func_8010C980_river_raiders(void) {
+    u32 i;
+
+    for (i = 0; i < 1; i++) {
+        CZoomM[i] = 2275.0f;
+        CRotM[i].x = 319.3f;
+        CRotM[i].y = 0.0f;
+        CRotM[i].z = 0.0f;
+        CenterM[i].x = 0.0f;
+        CenterM[i].y = -195.0f;
+        CenterM[i].z = 0.0f;
+    }
+}
+
 
 void func_8010CA20_river_raiders(void) {
     osViBlack(0U);
