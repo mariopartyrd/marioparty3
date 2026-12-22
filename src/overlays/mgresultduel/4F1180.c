@@ -54,7 +54,7 @@ void func_80033970_main(HmfData *);
 extern MotionLinkWork *D_800D1714_main;
 extern u8 D_801092F8_mgresultduel;
 void func_80107B04_mgresultduel(s32);
-void func_80107CA4_mgresultduel(void);
+void func_80107CA4_mgresultduel(omObjData *);
 void func_80106CA0_mgresultduel();
 void func_80107244_mgresultduel();
 void func_80106B70_mgresultduel();
@@ -66,6 +66,25 @@ extern s8 D_80109310_mgresultduel[];
 extern UnkOmData D_80109340_mgresultduel;
 void func_80106D04_mgresultduel(void);
 void func_80106B68_mgresultduel(void);
+
+typedef struct MrdAnimEntry {
+    /* 0x00 */ s16 count;
+    /* 0x02 */ char unk02[6];
+} MrdAnimEntry; // sizeof 0x8
+
+typedef struct MrdAnimBank {
+    /* 0x00 */ char unk00[0x10];
+    /* 0x10 */ MrdAnimEntry *anims;
+    /* 0x14 */ char unk14[4];
+} MrdAnimBank; // sizeof 0x18
+
+extern MrdAnimBank *D_800D408C_main;
+extern s32 D_80108E98_mgresultduel;
+extern s8 D_80108E9C_mgresultduel;
+void func_80014714_main(s16, s32);
+void func_80106560_mgresultduel(void);
+void func_80107AF4_mgresultduel(void);
+void func_8010751C_mgresultduel(s8);
 
 void func_80106930_mgresultduel(void) {
     omObjData *obj;
@@ -306,7 +325,11 @@ typedef struct MrdCoin {
 
 typedef struct MrdSprModelEntry {
     /* 0x00 */ u16 model;
-    /* 0x02 */ u8 pad[0x22];
+    /* 0x02 */ u16 unk2;
+    /* 0x04 */ s16 unk4;
+    /* 0x06 */ s16 unk6;
+    /* 0x08 */ s16 unk8;
+    /* 0x0A */ u8 pad[0x1A];
 } MrdSprModelEntry;
 
 extern MrdSprModelEntry *D_800CBB60_main;
@@ -414,10 +437,94 @@ void func_80107B04_mgresultduel(s32 n) {
 void func_80107C74_mgresultduel(s32 arg0, u8 arg1) {
     D_801092F8_mgresultduel = arg1;
     func_80107B04_mgresultduel(arg0);
-    D_80109320_mgresultduel = func_80107CA4_mgresultduel;
+    D_80109320_mgresultduel = (void (*)(void))func_80107CA4_mgresultduel;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/mgresultduel/4F1180", func_80107CA4_mgresultduel);
+void func_80107CA4_mgresultduel(omObjData *obj) {
+    MrdSprModelEntry *spr;
+    MrdAnimBank *bank;
+    MrdAnimEntry *anim;
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 max;
+    s32 mdl;
+    s8 made;
+    s32 who;
+    s8 i;
+
+    if (D_80108E88_mgresultduel < D_80108E90_mgresultduel) {
+        made = 0;
+        for (i = 0; i < 20; i++) {
+            if (D_80108F38_mgresultduel[i].active != 1 && D_80108E80_mgresultduel % D_80108E94_mgresultduel == 0) {
+                spr = &D_800CBB60_main[D_80108F38_mgresultduel[i].spr];
+                bank = &D_800D408C_main[spr->unk2];
+                anim = &bank->anims[spr->unk6];
+                func_8001C258_main(obj->model[i + 1], 4, 0);
+                if (D_80108E84_mgresultduel >= 20) {
+                    max = (rand8() & 1) + 1;
+                } else {
+                    max = 1;
+                }
+                Hu3DModelPosSet(obj->model[i + 1], 0.0f, 400.0f, 0.0f);
+                D_80108F38_mgresultduel[i].unk8 = rand8() % 40 - 20;
+                D_80108F38_mgresultduel[i].unkC = rand8() % 40 - 20;
+                D_80108F38_mgresultduel[i].unk10 = rand8() % 40 - 20;
+                D_80108F38_mgresultduel[i].active = 1;
+                D_80108F38_mgresultduel[i].timer = 0;
+                spr->unk4 = rand8() % anim->count;
+                spr->unk8 = 0;
+                if (++D_80108E88_mgresultduel >= D_80108E90_mgresultduel || ++made >= max) {
+                    break;
+                }
+            }
+        }
+    } else if (D_80108E9C_mgresultduel == 0) {
+        func_80106560_mgresultduel();
+        D_80108E9C_mgresultduel = 1;
+    }
+    for (i = 0; i < 20; i++) {
+        if (D_80108F38_mgresultduel[i].active != 0) {
+            x = D_80108F38_mgresultduel[i].timer * 8.8f + D_80108F38_mgresultduel[i].unk8;
+            y = sindf(D_80108F38_mgresultduel[i].timer * 7.2f) * 170.0f + D_80108F38_mgresultduel[i].unkC;
+            z = D_80108F38_mgresultduel[i].unk10;
+            mdl = obj->model[i + 1];
+            Hu3DModelPosSet(mdl, x * (s8)D_801092F8_mgresultduel, y + 170.0f, z + 2300.0f);
+            D_80108F38_mgresultduel[i].timer++;
+            if (D_80108F38_mgresultduel[i].timer >= 25) {
+                D_80108E8C_mgresultduel++;
+                D_80108F38_mgresultduel[i].active = 0;
+                mdl = obj->model[i + 1];
+                func_8001C258_main(mdl, 4, 4);
+                mdl = obj->model[i + 21];
+                func_8001C258_main(mdl, 4, 0);
+                mdl = obj->model[i + 21];
+                Hu3DModelPosSet(mdl, x * (s8)D_801092F8_mgresultduel, y + 170.0f, z + 2300.0f);
+                mdl = obj->model[i + 21];
+                func_8001C6A8_main(mdl, 0.0f);
+                func_80014714_main(D_80109118_mgresultduel[i].spr, 0);
+                HuAudFXPlay(9);
+                if (D_80108E98_mgresultduel == 0) {
+                    if (D_80109318_mgresultduel == -1) {
+                        who = D_80109310_mgresultduel[0];
+                    } else {
+                        who = D_80109311_mgresultduel;
+                    }
+                    if (!(GwPlayer[who].stat & 1)) {
+                        omVibrate(who, 5, 0, 5);
+                    }
+                    D_80108E98_mgresultduel = 1;
+                }
+            }
+        }
+    }
+    D_80108E80_mgresultduel++;
+    if (D_80108E84_mgresultduel <= D_80108E8C_mgresultduel) {
+        D_80108E9C_mgresultduel = 0;
+        func_8010751C_mgresultduel(D_80109318_mgresultduel);
+        D_80109320_mgresultduel = func_80107AF4_mgresultduel;
+    }
+}
 
 void func_80108304_mgresultduel(void) {
     D_80109320_mgresultduel = func_80108318_mgresultduel;
