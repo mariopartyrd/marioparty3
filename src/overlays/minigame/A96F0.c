@@ -634,7 +634,71 @@ void func_800D81C8_minigame(omObjData *playerObj, omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/A96F0", func_800D83D8_minigame);
+typedef struct MinigameItemInitWork {
+    /* 0x00 */ char unk00[0x24];
+    /* 0x24 */ u8 unk24;
+    /* 0x25 */ char unk25[0xF];
+    /* 0x34 */ f32 unk34;
+    /* 0x38 */ char unk38[4];
+    /* 0x3C */ s32 unk3C;
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ s32 unk44;
+    /* 0x48 */ f32 unk48;
+    /* 0x4C */ char unk4C[4];
+    /* 0x50 */ s16 unk50;
+    /* 0x52 */ s8 kind;
+    /* 0x53 */ char unk53[0x25];
+    /* 0x78 */ s32 unk78;
+    /* 0x7C */ s32 unk7C;
+    /* 0x80 */ char unk80[4];
+    /* 0x84 */ s32 unk84[9];
+    /* 0xA8 */ void *unkA8;
+} MinigameItemInitWork; // sizeof 0xAC
+extern u8 D_800EB739_minigame;
+s16 func_8000B0D4_main(s32, s32);
+
+void func_800E1594_minigame(omObjData *, s32, s32, s32);
+void func_800E1718_minigame(omObjData *, s32, s32, s32, s32);
+void func_800E17F4_minigame(omObjData *, f32, f32, f32);
+#define ALLOC_WORK(dst, size)             \
+    do {                                  \
+        dst = HuMemAllocTag(size, 31000); \
+        memset(dst, 0, size);             \
+    } while (0)
+
+void func_800D83D8_minigame(omObjData *obj, s32 kind) {
+    MinigameItemInitWork *work;
+    s32 i;
+    s32 anim = 0x299;
+
+    ALLOC_WORK(obj->data, sizeof(MinigameItemInitWork));
+    work = obj->data;
+    work->unkA8 = HuMemAllocTag(4, 31000);
+    if (kind == 3) {
+        func_800E1594_minigame(obj, 10, 0x689, 8);
+        func_800E1718_minigame(obj, 3, 12, anim | 0x400, 8);
+        func_80014794_main(work->unk24, 240);
+        func_800147FC_main(work->unk24, 255, 255, 134);
+    }
+    if (D_800EB739_minigame == 0) {
+        obj->model[1] = func_8000B0D4_main(0, anim);
+    } else {
+        obj->model[1] = func_8000B0D4_main(9, anim);
+    }
+    work->unk44 = 0;
+    work->unk48 = 20.0f;
+    work->unk34 = 50.0f;
+    work->unk3C = 0;
+    work->unk78 = 0;
+    work->kind = kind;
+    work->unk7C = 300;
+    work->unk50 = 0;
+    work->unk40 = 0;
+    func_800E17F4_minigame(obj, 2.0f, 2.0f, 2.0f);
+    for (i = 0; i < 9; i++) {
+        work->unk84[i] = 0;
+    }
+}
 
 void func_800D853C_minigame(omObjData *src, omObjData *dst) {
     MinigameScrollWork *dstWork = dst->data;

@@ -35,16 +35,17 @@ void func_80105CD0_game_guys_roulette(omObjData *);
 void func_801089EC_game_guys_roulette(omObjData *);
 
 void func_80108D20_game_guys_roulette(s32, s32);
-void func_80105E10_game_guys_roulette(u8 *);
 void func_80105F70_game_guys_roulette(void);
 typedef struct RouletteResult {
     /* 0x00 */ u8 player;
     /* 0x01 */ u8 pad;
     /* 0x02 */ u8 unk02;
     /* 0x03 */ u8 mode;
-    /* 0x04 */ char unk04[2];
+    /* 0x04 */ u8 unk04;
+    /* 0x05 */ char unk05;
     /* 0x06 */ u16 coins;
 } RouletteResult;
+void func_80105E10_game_guys_roulette(RouletteResult *);
 extern RouletteResult D_8010AAD6_game_guys_roulette;
 void func_80106428_game_guys_roulette(omObjData *);
 void func_801068E8_game_guys_roulette(omObjData *);
@@ -152,7 +153,51 @@ void func_80105CD0_game_guys_roulette(omObjData *obj) {
     obj->func = func_80106EA4_game_guys_roulette;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80105E10_game_guys_roulette);
+extern s16 D_8010AB5A_game_guys_roulette;
+
+void func_80105E10_game_guys_roulette(RouletteResult *result) {
+    u8 i;
+
+    for (i = 0; i < 4; i++) {
+        if (GwPlayer[i].group == 0) {
+            break;
+        }
+    }
+    switch (i) {
+        case 0:
+            i = 0;
+            break;
+        case 1:
+            i = 1;
+            break;
+        case 2:
+            i = 2;
+            break;
+        case 3:
+            i = 3;
+            break;
+        default:
+            i = 0;
+            break;
+    }
+    result->player = i;
+    result->pad = GwPlayer[i].pad;
+    result->unk02 = GwPlayer[i].chr;
+    if (GwPlayer[i].stat & 1) {
+        result->mode = 1;
+        result->unk04 = GwPlayer[i].cpu_difficulty;
+        D_8010AB5A_game_guys_roulette = GwCommon.unkA0;
+        if (D_8010AB5A_game_guys_roulette <= 0) {
+            D_8010AB5A_game_guys_roulette = 0;
+        } else if (D_8010AB5A_game_guys_roulette >= 2) {
+            D_8010AB5A_game_guys_roulette = 2;
+        }
+    } else {
+        result->mode = 0;
+        result->unk04 = 0;
+    }
+    result->coins = GwPlayer[i].gameCoin;
+}
 
 typedef struct RouletteOdds {
     /* 0x00 */ u8 mode;
@@ -452,7 +497,38 @@ void func_801070C4_game_guys_roulette(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_80107104_game_guys_roulette);
+s16 func_80108B44_game_guys_roulette(s16, s16, s16, s16);
+
+void func_80107104_game_guys_roulette(void) {
+    s16 done = 0;
+    s16 result;
+
+    func_8005D294_main(D_8010AADE_game_guys_roulette);
+    HuAudFXPlay(0x11D);
+    func_80060C14_main(D_8010AADE_game_guys_roulette, 1);
+    func_8005B43C_main(D_8010AADE_game_guys_roulette, 0x2D00, -1, -1);
+    func_8010726C_game_guys_roulette((s16)D_8010AADE_game_guys_roulette);
+    func_8005B43C_main(D_8010AADE_game_guys_roulette, 0x2D01, -1, -1);
+    do {
+        result = func_80108B44_game_guys_roulette(D_8010AADE_game_guys_roulette, D_8010AAD6_game_guys_roulette.pad, D_8010AAD6_game_guys_roulette.mode, 1);
+        if (result == 0) {
+            func_8005B43C_main(D_8010AADE_game_guys_roulette, 0x2D02, -1, -1);
+            func_8010726C_game_guys_roulette((s16)D_8010AADE_game_guys_roulette);
+            done = 1;
+        } else if (result == 1) {
+            done = 1;
+        }
+        HuPrcVSleep();
+    } while (done == 0);
+    func_8005B43C_main(D_8010AADE_game_guys_roulette, 0x2D03, -1, -1);
+    func_8010726C_game_guys_roulette((s16)D_8010AADE_game_guys_roulette);
+    func_8005D294_main(D_8010AADE_game_guys_roulette);
+    func_80060EA8_main(D_8010AADE_game_guys_roulette, 1);
+    D_8010AAE0_game_guys_roulette = 1;
+    while (1) {
+        HuPrcVSleep();
+    }
+}
 
 extern u8 D_8010AAD7_game_guys_roulette;
 extern RouletteOdds D_8010AAD9_game_guys_roulette;

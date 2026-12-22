@@ -86,7 +86,27 @@ void func_800EDF78_name_81(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/D5B20", func_800EDFAC_name_81);
+void func_800EDFAC_name_81(s32 arg0) {
+    if (D_801011FC_name_81 != 0) {
+        HuAudFXPlay(0x1EA);
+    }
+    switch (arg0) {
+        case 0:
+            D_801011F0_name_81->velocity.x = 70.0f;
+            do {
+                D_801011F0_name_81->velocity.x -= 2.0f;
+                HuPrcVSleep();
+            } while (D_801011F0_name_81->velocity.x >= 30.0f);
+            break;
+        case 1:
+            D_801011F0_name_81->velocity.x = 120.0f;
+            do {
+                D_801011F0_name_81->velocity.x -= 2.5f;
+                HuPrcVSleep();
+            } while (D_801011F0_name_81->velocity.x >= 30.0f);
+            break;
+    }
+}
 
 void func_800EE0D0_name_81(s32 arg0) {
     D_801011FC_name_81 = 1;

@@ -2264,7 +2264,26 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", D_8010C6EC_hide_and_sneak);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_06_hide_and_sneak/137C00", func_8010B410_hide_and_sneak);
+extern s16 D_8010C4B4_hide_and_sneak[];
+
+void func_8010B410_hide_and_sneak(omObjData *obj) {
+    s32 index = (s8)obj->work[0];
+    void *data;
+
+    obj->model[0] = func_8000B108_main(0x27000D, 0x2A9);
+    data = DataRead(D_8010C4B4_hide_and_sneak[index] | 0x270000);
+    HmfAnimCreate(HmfModelData[obj->model[0]].hmf, data, 0, "s206_004_DEF");
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    DataClose(data);
+    obj->trans.x = index * 130 - 195;
+    obj->trans.y = -160.0f;
+    obj->trans.z = 100.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C92C_main(obj->model[0], 0.0f);
+    func_8001C8A8_main(obj->model[0], 2);
+    obj->func = func_8010B33C_hide_and_sneak;
+}
 
 void func_8010B55C_hide_and_sneak(void) {
     s8 i;
