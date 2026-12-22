@@ -234,7 +234,7 @@ extern RouletteParams D_8010AAB0_game_guys_roulette;
 extern s16 D_8010AAD0_game_guys_roulette[3];
 void func_80108A14_game_guys_roulette(u8 *, s32, u16);
 void func_80108A6C_game_guys_roulette(RouletteParams *, s32, s32, s32, s32, s32, f32, f32);
-void func_80108A9C_game_guys_roulette(RouletteParams *, s32);
+void func_80108A9C_game_guys_roulette(RouletteParams *, u8);
 void func_801085A4_game_guys_roulette(omObjData *);
 
 void func_80106428_game_guys_roulette(omObjData *obj) {

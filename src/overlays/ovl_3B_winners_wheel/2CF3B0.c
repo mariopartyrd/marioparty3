@@ -250,7 +250,7 @@ void func_80105FB0_winners_wheel(void) {
 void func_8004AD70_main(void);
 u16 func_800E6E9C_minigame(void);
 u8 func_800E6F40_minigame(omObjData *);
-void func_80106EB0_winners_wheel(s16);
+void func_80106EB0_winners_wheel(s32);
 void func_8010701C_winners_wheel(void);
 void func_80109388_winners_wheel(void);
 void func_8010985C_winners_wheel(void);
