@@ -540,4 +540,181 @@ void func_8010D9D0_boardresult(void) {
     work->unk_20 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/boardresult/3BFA00", func_8010DA30_boardresult);
+typedef struct StaffResultWork {
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ Vec unk_0C;
+    /* 0x18 */ Vec unk_18;
+    /* 0x24 */ Vec unk_24;
+    /* 0x30 */ Vec unk_30;
+    /* 0x3C */ f32 unk_3C;
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
+} StaffResultWork; // sizeof 0x4C
+typedef struct StaffResultParticle {
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ u8 a;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+} StaffResultParticle; // sizeof 0x30
+typedef struct StaffResultBC {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ char unk0C[0xC];
+    /* 0x18 */ void (*unk18)(s16);
+    /* 0x1C */ char unk1C[0x3C];
+    /* 0x58 */ StaffResultParticle *unk58;
+} StaffResultBC;
+typedef struct Particle30 {
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ char unk03[5];
+    /* 0x08 */ f32 life;
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ char unk18[0xC];
+    /* 0x24 */ Vec vel;
+} Particle30; // sizeof 0x30
+typedef struct StaffColor {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} StaffColor;
+extern StaffColor D_8010E950_boardresult[];
+
+void func_8010DA30_boardresult(void) {
+    s16 rot[2];
+    Vec pos[2];
+    Vec prev[2];
+    f32 angle[2];
+    f32 tilt[2];
+    StaffResultWork *work;
+    StaffResultBC *bc;
+    HmfData *hmf;
+    HmfModelData_Unk64_Unk60_Unk54_Struct *p;
+    Particle30 *part;
+    s16 model;
+    s16 i;
+    s16 j;
+    s16 n;
+    s16 c;
+    f32 s;
+    f32 t;
+    f32 a;
+    f32 tc;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+    f32 ox;
+    f32 oy;
+    f32 oz;
+
+    work = HuPrcCurrentGet()->user_data;
+    model = func_8000B108_main(0xB0034, 0x6A8);
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    hmf = HmfModelData[model].hmf;
+    for (i = 0; i < hmf->unk10; i++) {
+        n = hmf->unk60[i].unk22;
+        p = hmf->unk60[i].unk54;
+        for (j = 0; j < n; j++, p++) {
+            p->unk00 |= 0x80;
+        }
+    }
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_80013390_main(model, -1, 0, func_8010D36C_boardresult);
+    func_800138EC_main(model, 8, 8);
+    bc = (StaffResultBC *)HmfModelData[model].unkBC;
+    func_8001C258_main(model, 4, 4);
+    func_8001C258_main(model, 4, 0);
+    func_80013954_main(model, 0);
+    bc->unk18 = func_8010D87C_boardresult;
+    func_800138EC_main(model, 2, 0);
+    work->unk_30 = work->unk_18;
+    pos[0].x = sindf(0.0f) * 150.0f + work->unk_30.x;
+    pos[0].y = work->unk_30.y;
+    pos[0].z = cosdf(0.0f) * 150.0f + work->unk_30.z;
+    prev[0] = pos[0];
+    tilt[0] = angle[0] = 0.0f;
+    rot[0] = 0;
+    pos[1].x = sindf(180.0f) * 150.0f + work->unk_30.x;
+    pos[1].y = work->unk_30.y;
+    pos[1].z = cosdf(180.0f) * 150.0f + work->unk_30.z;
+    prev[1] = pos[1];
+    tilt[1] = angle[1] = 180.0f;
+    rot[1] = 180;
+    while (TRUE) {
+        HuPrcVSleep();
+        for (j = 0; j < 2; j++) {
+            prev[j] = pos[j];
+            dx = sindf(rot[j]) * 150.0f;
+            dz = cosdf(rot[j]) * 150.0f;
+            t = sindf(tilt[j]) * 10.0f;
+            pos[j].x = dx * cosdf(t) + work->unk_30.x;
+            pos[j].y = dx * -sindf(t) + work->unk_30.y;
+            pos[j].z = dz + work->unk_30.z;
+            rot[j] += 5;
+            if (rot[j] > 360) {
+                rot[j] -= 360;
+            }
+            angle[j] += 20.0f;
+            if (angle[j] > 360.0f) {
+                angle[j] -= 360.0f;
+            }
+            tilt[j] += 1.0f;
+            if (tilt[j] > 360.0f) {
+                tilt[j] -= 360.0f;
+            }
+            dx = prev[j].x - pos[j].x;
+            dy = prev[j].y - pos[j].y;
+            dz = prev[j].z - pos[j].z;
+            len = HuSqrtf(dx * dx + dy * dy + dz * dz);
+            if (len == 0.0f) {
+                continue;
+            }
+            dx /= len;
+            dy /= len;
+            dz /= len;
+            t = angle[j];
+            ox = dx * dy * (1.0f - cosdf(t)) - dz * sindf(t);
+            oy = dy * dy + (1.0f - dy * dy) * cosdf(t);
+            oz = dy * dz * (1.0f - cosdf(t)) + dx * sindf(t);
+            ox = (dx * 0.7f + ox * 0.3f) * len * 0.7f;
+            oy = (dy * 0.7f + oy * 0.3f) * len * 0.7f;
+            oz = (dz * 0.7f + oz * 0.3f) * len * 0.7f;
+            c = rand8() & 3;
+            part = func_8010D28C_boardresult(model, pos[j].x, pos[j].y, pos[j].z, ox, oy, oz, D_8010E950_boardresult[c].r, D_8010E950_boardresult[c].g, D_8010E950_boardresult[c].b);
+            part->life = 1.0f;
+            ox = -(dx * dy * (1.0f - cosdf(t)) - dz * sindf(t));
+            oy = -(dy * dy + (1.0f - dy * dy) * cosdf(t));
+            oz = -(dy * dz * (1.0f - cosdf(t)) + dx * sindf(t));
+            ox = (dx * 0.7f + ox * 0.3f) * len * 0.7f;
+            oy = (dy * 0.7f + oy * 0.3f) * len * 0.7f;
+            oz = (dz * 0.7f + oz * 0.3f) * len * 0.7f;
+            c = rand8() & 3;
+            part = func_8010D28C_boardresult(model, pos[j].x, pos[j].y, pos[j].z, ox, oy, oz, D_8010E950_boardresult[c].r, D_8010E950_boardresult[c].g, D_8010E950_boardresult[c].b);
+            part->life = 1.0f;
+        }
+    }
+}

@@ -1251,19 +1251,19 @@ void func_8010B514_staff(s16 type, s16 count) {
     s32 j;
 
     switch (type) {
-    case 0:
-    default:
-        sprites = D_80111490_staff;
-        members = 24;
-        files = D_80110AA0_staff;
-        num = 27;
-        break;
-    case 1:
-        sprites = D_801114D0_staff;
-        members = 28;
-        files = D_80110B0C_staff;
-        num = 28;
-        break;
+        case 0:
+        default:
+            sprites = D_80111490_staff;
+            members = 24;
+            files = D_80110AA0_staff;
+            num = 27;
+            break;
+        case 1:
+            sprites = D_801114D0_staff;
+            members = 28;
+            files = D_80110B0C_staff;
+            num = 28;
+            break;
     }
     p = sprites;
     for (i = 0; i < num; i++) {
@@ -1291,15 +1291,15 @@ void func_8010B514_staff(s16 type, s16 count) {
         }
     }
     switch (type) {
-    case 0:
-    default:
-        D_801114C8_staff = slots;
-        D_8011150C_staff = count;
-        break;
-    case 1:
-        D_80111508_staff = slots;
-        D_8011150E_staff = count;
-        break;
+        case 0:
+        default:
+            D_801114C8_staff = slots;
+            D_8011150C_staff = count;
+            break;
+        case 1:
+            D_80111508_staff = slots;
+            D_8011150E_staff = count;
+            break;
     }
 }
 
@@ -2456,7 +2456,95 @@ void func_8010DF34_staff(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/staff/543FC0", func_8010F04C_staff);
+typedef struct BoardResultParticle {
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ u8 a;
+    /* 0x04 */ f32 unk04;
+    /* 0x08 */ f32 unk08;
+    /* 0x0C */ f32 unk0C;
+    /* 0x10 */ f32 unk10;
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ f32 unk18;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+} BoardResultParticle; // sizeof 0x30
+typedef struct BoardResultBC {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ u16 unk04;
+    /* 0x06 */ char unk06[2];
+    /* 0x08 */ f32 unk8;
+    /* 0x0C */ char unk0C[0xC];
+    /* 0x18 */ void (*unk18)(s16);
+    /* 0x1C */ char unk1C[0x3C];
+    /* 0x58 */ BoardResultParticle *unk58;
+} BoardResultBC;
+typedef struct BoardResultTex {
+    /* 0x00 */ u16 *data;
+    /* 0x04 */ s16 w;
+    /* 0x06 */ s16 h;
+} BoardResultTex;
+
+void func_8010F04C_staff(s16 model, u32 file) {
+    HuSprite *sp;
+    u16 *pix;
+    BoardResultParticle *p;
+    s16 spr;
+    s16 grp;
+    s16 w;
+    s16 h;
+    s16 i;
+    s16 x;
+    s16 y;
+    s16 n;
+    s16 cnt;
+    f32 spd;
+    BoardResultBC *bc;
+
+    spr = func_8000B838_main(file);
+    grp = HuSprGrpCreate(1, 0);
+    func_80055024_main(grp, 0, spr, 0);
+    sp = HuSprGet(grp, 0);
+    pix = ((BoardResultTex *)sp->unk_84->unk00)->data;
+    w = ((BoardResultTex *)sp->unk_84->unk00)->w;
+    h = ((BoardResultTex *)sp->unk_84->unk00)->h;
+    for (i = 0, n = 0; i < w * h; i++) {
+        if (*pix++ == 0xFFFF) {
+            n++;
+        }
+    }
+    pix = ((BoardResultTex *)sp->unk_84->unk00)->data;
+    bc = (BoardResultBC *)HmfModelData[model].unkBC;
+    cnt = HmfModelData[model].hmf->unk1A;
+    p = bc->unk58;
+    for (y = 0, n = 0; y < h; y++) {
+        for (x = 0; x < w; x++) {
+            if (*pix++ == 0xFFFF && n < cnt) {
+                p = &bc->unk58[n];
+                p->unk18 = rand8() & 0xF;
+                p->unk24 = (x - w / 2) * 12;
+                p->unk28 = (h / 2 - y) * 12;
+                spd = 3.0f;
+                p->unk2C = 1.0f;
+                p->unk08 = spd;
+                p->unk04 = (s32)((u32)(rand8() * 5) >> 7) * 0.1f + spd;
+                n++;
+                p++;
+            }
+        }
+    }
+    for (i = 0; i < cnt - n; i++) {
+        p->unk08 = p->unk2C = p->unk0C = p->unk10 = p->unk14 = 0.0f;
+        p++;
+    }
+    HuSprGrpKill(grp);
+    HuSprKill(spr);
+}
 
 typedef struct ParticleOwner {
     /* 0x00 */ char unk00[0x58];

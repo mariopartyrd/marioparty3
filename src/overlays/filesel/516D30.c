@@ -4302,7 +4302,30 @@ void func_801119F4_filesel(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111A08_filesel);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/filesel/516D30", func_80111B14_filesel);
+s32 func_80111B14_filesel(s32 pad) {
+    int sx = D_800CBB6E_main[pad];
+    int sy = D_800D20A1_main[pad];
+    s32 ax;
+    s32 ay;
+    s32 dir;
+
+    if (D_801129A0_filesel != 0) {
+        if ((sx == 0) & (sy == 0)) {
+            D_801129A0_filesel = 0;
+        }
+        return 0;
+    }
+    if ((sx != 0) | (sy != 0)) {
+        ax = (sx < 0) ? -sx : sx;
+        ay = (sy < 0) ? -sy : sy;
+        D_801129A0_filesel = (ay < ax)
+                                 ? ((ay * 2 < ax) ? ((sx < 0) ? 0x200 : 0x100)
+                                                  : ((sy > 0) ? ((sx < 0) ? 0xA00 : 0x900) : ((sx < 0) ? 0x600 : 0x500)))
+                                 : ((ax * 2 < ay) ? ((sy < 0) ? 0x400 : 0x800)
+                                                  : ((sy > 0) ? ((sx < 0) ? 0xA00 : 0x900) : ((sx < 0) ? 0x600 : 0x500)));
+    }
+    return D_801129A0_filesel;
+}
 
 void func_801122B0_filesel(s32);
 extern s8 D_800D09A9_main;

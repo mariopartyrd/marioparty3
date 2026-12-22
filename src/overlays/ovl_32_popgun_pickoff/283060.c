@@ -229,7 +229,6 @@ void func_80105C78_popgun_pickoff(HuMtx4F src, HuMtx4F dst) {
 
 void func_8007DFE0_main(f32 mf[4][4], f32 x, f32 y, f32 z);
 
-
 void func_80105E68_popgun_pickoff(Vec *pos, Vec *out) {
     f32 mf[4][4];
     f32 z;
@@ -905,7 +904,13 @@ f32 func_80108EF4_popgun_pickoff(Vec *a, Vec *b) {
     return sqrtf((a->x - b->x) * (a->x - b->x) + (a->y - b->y) * (a->y - b->y) + (a->z - b->z) * (a->z - b->z));
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_32_popgun_pickoff/283060", func_80108F5C_popgun_pickoff);
+void func_80108F5C_popgun_pickoff(Vec *dir, f32 *out) {
+    f32 xz = sqrtf(dir->x * dir->x + dir->z * dir->z);
+
+    *out++ = func_80108E74_popgun_pickoff(xz, -dir->y);
+    *out++ = func_80108E74_popgun_pickoff(dir->z, dir->x);
+    *out = 0.0f;
+}
 
 void func_80016B00_main(s16, s16, char *, f32 (*)[4]);
 void func_80088800_main(f32 (*)[4], f32, f32, f32);

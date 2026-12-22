@@ -1001,7 +1001,48 @@ void func_8010BB90_slot_synch(s32 i) {
     D_8010DFA0_slot_synch[i].unk1C = D_8010DFA0_slot_synch[i].unk20 = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_14_slot_synch/1AC970", func_8010BD7C_slot_synch);
+void func_8010BD7C_slot_synch(f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 zoom, s32 time) {
+    if (time > 0) {
+        D_8010DFE8_slot_synch = time - 1;
+        D_8010DFEC_slot_synch = time;
+        if (x != 65535.0f) {
+            D_8010DFA0_slot_synch[0].center.x = x;
+        } else {
+            D_8010DFA0_slot_synch[0].center.x = Center.x;
+        }
+        if (y != 65535.0f) {
+            D_8010DFA0_slot_synch[0].center.y = y;
+        } else {
+            D_8010DFA0_slot_synch[0].center.y = Center.y;
+        }
+        if (z != 65535.0f) {
+            D_8010DFA0_slot_synch[0].center.z = z;
+        } else {
+            D_8010DFA0_slot_synch[0].center.z = Center.z;
+        }
+        if (rx != 65535.0f) {
+            D_8010DFA0_slot_synch[0].rot.x = rx;
+        } else {
+            D_8010DFA0_slot_synch[0].rot.x = CRot.x;
+        }
+        if (ry != 65535.0f) {
+            D_8010DFA0_slot_synch[0].rot.y = ry;
+        } else {
+            D_8010DFA0_slot_synch[0].rot.y = CRot.y;
+        }
+        if (rz != 65535.0f) {
+            D_8010DFA0_slot_synch[0].rot.z = rz;
+        } else {
+            D_8010DFA0_slot_synch[0].rot.z = CRot.z;
+        }
+        if (zoom != 65535.0f) {
+            D_8010DFA0_slot_synch[0].zoom = zoom;
+        } else {
+            D_8010DFA0_slot_synch[0].zoom = CZoom;
+        }
+        func_8010BB90_slot_synch(1);
+    }
+}
 
 void func_8010BF6C_slot_synch(s32 camIndex) {
     HuCamera *camera = &gCameraList[camIndex];

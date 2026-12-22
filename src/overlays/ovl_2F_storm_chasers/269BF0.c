@@ -281,7 +281,13 @@ Gfx **func_80105AA0_storm_chasers(Gfx **gfxp) {
     return gfxp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2F_storm_chasers/269BF0", func_80105B6C_storm_chasers);
+Gfx **func_80105B6C_storm_chasers(Gfx **gfx, u8 alpha) {
+    Gfx *g = *gfx;
+
+    gDPSetPrimColor(g++, 0, 0, 255, 255, 255, alpha);
+    *gfx = g;
+    return gfx;
+}
 
 void func_80105B9C_storm_chasers(s32 arg0) {
     D_800CDA7C_main[GwPlayer[arg0].pad] = 0;

@@ -992,13 +992,202 @@ void func_8010E018_baby_bowser_broadside(BroadsideTrail *trail, s32 length, f32 
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010E0B0_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010E348_baby_bowser_broadside);
+typedef struct PuddleCollider {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ char unk04[0x8C];
+    /* 0x90 */ Vec pos;
+    /* 0x9C */ char unk9C[0x28];
+    /* 0xC4 */ f32 height;
+    /* 0xC8 */ char unkC8[0x14];
+    /* 0xDC */ f32 radius;
+    /* 0xE0 */ char unkE0[4];
+} PuddleCollider; // sizeof 0xE4
+typedef struct PuddleMover {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ s16 *list;
+    /* 0x08 */ s16 count;
+    /* 0x0A */ char unk0A[2];
+    /* 0x0C */ Vec pos;
+    /* 0x18 */ Vec vel;
+    /* 0x24 */ f32 radius;
+    /* 0x28 */ s16 model;
+    /* 0x2A */ s16 hitPlane;
+    /* 0x2C */ s16 hitPoly;
+    /* 0x2E */ s16 hitBox;
+    /* 0x30 */ s16 hitCylinder;
+} PuddleMover;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010E538_baby_bowser_broadside);
+s16 func_8010E348_baby_bowser_broadside(PuddleCollider *col, PuddleMover *m) {
+    f32 range[2];
+    Vec pos;
+    Vec vel;
+    Vec next;
+    Vec diff;
+    f32 half;
+    f32 dist;
+
+    pos.x = m->pos.x;
+    pos.y = m->pos.y;
+    pos.z = m->pos.z;
+    vel.x = m->vel.x;
+    vel.y = m->vel.y;
+    vel.z = m->vel.z;
+    next.x = pos.x + vel.x;
+    next.y = pos.y + vel.y;
+    next.z = pos.z + vel.z;
+    half = m->radius * 0.5f;
+    range[0] = col->pos.y - half;
+    range[1] = col->pos.y + col->height + half;
+    if (!(next.y < range[0])) {
+        if (range[1] < next.y) {
+            return 0;
+        }
+        diff.x = col->pos.x - next.x;
+        diff.z = col->pos.z - next.z;
+        dist = HuSqrtf(diff.x * diff.x + diff.z * diff.z);
+        if (!(dist <= m->radius + col->radius)) {
+            return 0;
+        }
+        if (col->flags & 0x10) {
+            return 1;
+        }
+        if (dist != 0.0f) {
+            diff.x /= dist;
+            diff.x = (m->radius + col->radius) * diff.x;
+            diff.z /= dist;
+            diff.z = (m->radius + col->radius) * diff.z;
+        }
+        next.x = col->pos.x - diff.x;
+        next.z = col->pos.z - diff.z;
+    } else {
+        return 0;
+    }
+    vel.x = next.x - pos.x;
+    vel.z = next.z - pos.z;
+    m->vel.x = vel.x;
+    m->vel.y = vel.y;
+    m->vel.z = vel.z;
+    return 1;
+}
+
+s16 func_8010E538_baby_bowser_broadside(PuddleCollider *col, PuddleMover *m) {
+    Vec pos;
+    Vec vel;
+    Vec next;
+    Vec diff;
+    f32 dist;
+
+    pos.x = m->pos.x;
+    pos.y = m->pos.y;
+    pos.z = m->pos.z;
+    vel.x = m->vel.x;
+    vel.y = m->vel.y;
+    vel.z = m->vel.z;
+    next.x = pos.x + vel.x;
+    next.y = pos.y + vel.y;
+    next.z = pos.z + vel.z;
+    diff.x = col->pos.x - next.x;
+    diff.y = col->pos.y - next.y;
+    diff.z = col->pos.z - next.z;
+    dist = HuSqrtf(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+    if (dist <= m->radius + col->radius) {
+        if (col->flags & 0x10) {
+            return 1;
+        }
+        if (dist != 0.0f) {
+            diff.x /= dist;
+            diff.x = (m->radius + col->radius) * diff.x;
+            diff.y /= dist;
+            diff.y = (m->radius + col->radius) * diff.y;
+            diff.z /= dist;
+            diff.z = (m->radius + col->radius) * diff.z;
+        }
+        next.x = col->pos.x - diff.x;
+        next.y = col->pos.y - diff.y;
+        next.z = col->pos.z - diff.z;
+    } else {
+        return 0;
+    }
+    vel.x = next.x - pos.x;
+    vel.y = next.y - pos.y;
+    vel.z = next.z - pos.z;
+    m->vel.x = vel.x;
+    m->vel.y = vel.y;
+    m->vel.z = vel.z;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010E710_baby_bowser_broadside);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010E9FC_baby_bowser_broadside);
+typedef struct PuddlePlane {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ char unk04[0x8C];
+    /* 0x90 */ Vec pts[4];
+    /* 0xC0 */ s16 count;
+    /* 0xC2 */ char unkC2[6];
+    /* 0xC8 */ Vec normal;
+    /* 0xD4 */ f32 dist;
+    /* 0xD8 */ s8 axis;
+} PuddlePlane;
+
+s16 func_8010E9FC_baby_bowser_broadside(PuddlePlane *p, Vec *pos) {
+    Vec e;
+    Vec d;
+    s16 i;
+    s16 next;
+    f32 cross;
+
+    switch (p->axis) {
+        case 0:
+            for (i = 0; i < p->count; i++) {
+                next = i + 1;
+                if (next == p->count) {
+                    next = 0;
+                }
+                e.y = p->pts[next].y - p->pts[i].y;
+                e.z = p->pts[next].z - p->pts[i].z;
+                d.y = pos->y - p->pts[i].y;
+                d.z = pos->z - p->pts[i].z;
+                cross = (e.y * d.z - e.z * d.y);
+                if (cross * p->normal.x < 0.0f) {
+                    return 0;
+                }
+            }
+            return 1;
+        case 1:
+            for (i = 0; i < p->count; i++) {
+                next = i + 1;
+                if (next == p->count) {
+                    next = 0;
+                }
+                e.x = p->pts[next].x - p->pts[i].x;
+                e.z = p->pts[next].z - p->pts[i].z;
+                d.x = pos->x - p->pts[i].x;
+                d.z = pos->z - p->pts[i].z;
+                cross = (e.z * d.x - e.x * d.z);
+                if (cross * p->normal.y < 0.0f) {
+                    return 0;
+                }
+            }
+        case 2:
+            for (i = 0; i < p->count; i++) {
+                next = i + 1;
+                if (next == p->count) {
+                    next = 0;
+                }
+                e.x = p->pts[next].x - p->pts[i].x;
+                e.y = p->pts[next].y - p->pts[i].y;
+                d.x = pos->x - p->pts[i].x;
+                d.y = pos->y - p->pts[i].y;
+                cross = (e.x * d.y - e.y * d.x);
+                if (cross * p->normal.z < 0.0f) {
+                    return 0;
+                }
+            }
+            break;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010ED1C_baby_bowser_broadside);
 
@@ -1112,7 +1301,32 @@ void func_8010F5C8_baby_bowser_broadside(Vec from, Vec to, f32 *out) {
     *(out++) = yaw;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010F6F8_baby_bowser_broadside);
+#define ABS(x) ((x) > 0 ? (x) : -(x))
+
+void func_8010F6F8_baby_bowser_broadside(f32 *a, f32 *b) {
+    f32 diff;
+
+    while (*b < 0.0f) {
+        *b += 360.0f;
+    }
+    while (*b >= 360.0f) {
+        *b -= 360.0f;
+    }
+    while (*a < 0.0f) {
+        *a += 360.0f;
+    }
+    while (*a >= 360.0f) {
+        *a -= 360.0f;
+    }
+    diff = ABS(*b - *a);
+    if (diff > 180.0f) {
+        if (*a < *b) {
+            *b -= 360.0f;
+        } else {
+            *a -= 360.0f;
+        }
+    }
+}
 
 void func_8010F878_baby_bowser_broadside(HuMtx4F mtx) {
     f32 *elems = (f32 *)mtx;

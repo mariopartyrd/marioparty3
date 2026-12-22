@@ -97,7 +97,52 @@ void func_8010C1D8_fridged_bridges(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010C46C_fridged_bridges);
+typedef struct UnkHmfXform20A20 {
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ Vec pos;
+    /* 0x14 */ Vec rot;
+    /* 0x20 */ Vec scale;
+} UnkHmfXform20A20;
+extern s32 D_800C9940_main;
+extern HuCamera *D_800D10F4_main;
+extern s16 D_800D418E_main;
+extern Mtx *MTXBuf;
+extern s16 MTXBufNum;
+void func_80017D24_main(f32 (*)[4], f32, f32, f32);
+void func_80017CD0_main(f32 (*)[4], f32, f32, f32);
+void func_80018044_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+void func_8007DE20_main(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
+
+void func_8010C46C_fridged_bridges(HmfModel *model, f32 (*mf)[4]) {
+    f32 tmp[4][4];
+    UnkHmfXform20A20 *xf;
+
+    D_800C9940_main = model->unk18;
+    guMtxL2F(mf, &D_800D10F4_main->mtxs[D_800D418E_main].lookAtMtx);
+    if (model->pos.x != 0.0f || model->pos.y != 0.0f || model->pos.z != 0.0f) {
+        func_80017C10_main((Mtx *)mf, model->pos.x, model->pos.y, model->pos.z);
+    }
+    if (model->rot.x != 0.0f || model->rot.y != 0.0f || model->rot.z != 0.0f) {
+        func_80017D24_main(mf, model->rot.x, model->rot.y, model->rot.z);
+    }
+    if (model->scale.x != 1.0f || model->scale.y != 1.0f || model->scale.z != 1.0f) {
+        func_80017CD0_main(mf, model->scale.x, model->scale.y, model->scale.z);
+    }
+    func_80018044_main((f32(*)[4])model->mtx, mf, mf);
+    xf = (UnkHmfXform20A20 *)model->hmf->unk68;
+    guMtxIdentF(tmp);
+    if (xf->pos.x == 0.0f || xf->pos.y == 0.0f || xf->pos.z == 0.0f) {
+        func_80017C10_main((Mtx *)tmp, xf->pos.x, xf->pos.y, xf->pos.z);
+    }
+    if (xf->rot.x == 0.0f || xf->rot.y == 0.0f || xf->rot.z == 0.0f) {
+        func_80017D24_main(tmp, xf->rot.x, xf->rot.y, xf->rot.z);
+    }
+    if (xf->scale.x != 1.0f || xf->scale.y != 1.0f || xf->scale.z != 1.0f) {
+        func_80017CD0_main(tmp, xf->scale.x, xf->scale.y, xf->scale.z);
+    }
+    func_8007DE20_main(tmp, mf, mf);
+    guMtxF2L(mf, &MTXBuf[MTXBufNum]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010C738_fridged_bridges);
 

@@ -1584,7 +1584,13 @@ f32 func_8010EB04_rockin_raceway(f32 x, f32 y) {
     return angle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010EB84_rockin_raceway);
+void func_8010EB84_rockin_raceway(Vec *dir, f32 *out) {
+    f32 xz = sqrtf(dir->x * dir->x + dir->z * dir->z);
+
+    *out++ = func_8010EB04_rockin_raceway(xz, -dir->y);
+    *out++ = func_8010EB04_rockin_raceway(dir->z, dir->x);
+    *out = 0.0f;
+}
 
 void func_8010EC0C_rockin_raceway(omObjData *arg0, u32 color) {
     arg0->work[0] = color >> 24;

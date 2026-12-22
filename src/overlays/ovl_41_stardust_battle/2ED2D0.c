@@ -1455,7 +1455,57 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_8011
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801115F8_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801117E4_stardust_battle);
+typedef struct LogJamCamSave {
+    /* 0x00 */ Vec center;
+    /* 0x0C */ Vec rot;
+    /* 0x18 */ f32 zoom;
+    /* 0x1C */ f32 unk1C;
+    /* 0x20 */ f32 unk20;
+} LogJamCamSave; // sizeof 0x24
+extern LogJamCamSave D_80114B60_stardust_battle[];
+
+void func_801117E4_stardust_battle(f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 zoom, s32 time) {
+    if (time > 0) {
+        D_80114BA8_stardust_battle = time - 1;
+        D_80114BAC_stardust_battle = time;
+        if (x != 65535.0f) {
+            D_80114B60_stardust_battle[0].center.x = x;
+        } else {
+            D_80114B60_stardust_battle[0].center.x = Center.x;
+        }
+        if (y != 65535.0f) {
+            D_80114B60_stardust_battle[0].center.y = y;
+        } else {
+            D_80114B60_stardust_battle[0].center.y = Center.y;
+        }
+        if (z != 65535.0f) {
+            D_80114B60_stardust_battle[0].center.z = z;
+        } else {
+            D_80114B60_stardust_battle[0].center.z = Center.z;
+        }
+        if (rx != 65535.0f) {
+            D_80114B60_stardust_battle[0].rot.x = rx;
+        } else {
+            D_80114B60_stardust_battle[0].rot.x = CRot.x;
+        }
+        if (ry != 65535.0f) {
+            D_80114B60_stardust_battle[0].rot.y = ry;
+        } else {
+            D_80114B60_stardust_battle[0].rot.y = CRot.y;
+        }
+        if (rz != 65535.0f) {
+            D_80114B60_stardust_battle[0].rot.z = rz;
+        } else {
+            D_80114B60_stardust_battle[0].rot.z = CRot.z;
+        }
+        if (zoom != 65535.0f) {
+            D_80114B60_stardust_battle[0].zoom = zoom;
+        } else {
+            D_80114B60_stardust_battle[0].zoom = CZoom;
+        }
+        func_801115F8_stardust_battle(1);
+    }
+}
 
 void func_801119D4_stardust_battle(s32 camIndex) {
     HuCamera *camera = &gCameraList[camIndex];

@@ -350,7 +350,13 @@ Gfx **func_80105AA0_pump_pump_away(Gfx **gfxp) {
     return gfxp;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80105B6C_pump_pump_away);
+Gfx **func_80105B6C_pump_pump_away(Gfx **gfx, u8 alpha) {
+    Gfx *g = *gfx;
+
+    gDPSetPrimColor(g++, 0, 0, 255, 255, 255, alpha);
+    *gfx = g;
+    return gfx;
+}
 
 f32 func_80105B9C_pump_pump_away(f32 angle, f32 delta) {
     angle += delta;

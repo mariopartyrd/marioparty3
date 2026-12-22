@@ -868,7 +868,48 @@ void func_8010AB14_baby_bowser_bonkers(s32 i) {
     D_8010BCB0_baby_bowser_bonkers[i].unk1C = D_8010BCB0_baby_bowser_bonkers[i].unk20 = 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010AD00_baby_bowser_bonkers);
+void func_8010AD00_baby_bowser_bonkers(f32 x, f32 y, f32 z, f32 rx, f32 ry, f32 rz, f32 zoom, s32 time) {
+    if (time > 0) {
+        D_8010BCF8_baby_bowser_bonkers = time - 1;
+        D_8010BCFC_baby_bowser_bonkers = time;
+        if (x != 65535.0f) {
+            D_8010BCB0_baby_bowser_bonkers[0].center.x = x;
+        } else {
+            D_8010BCB0_baby_bowser_bonkers[0].center.x = Center.x;
+        }
+        if (y != 65535.0f) {
+            D_8010BCB0_baby_bowser_bonkers[0].center.y = y;
+        } else {
+            D_8010BCB0_baby_bowser_bonkers[0].center.y = Center.y;
+        }
+        if (z != 65535.0f) {
+            D_8010BCB0_baby_bowser_bonkers[0].center.z = z;
+        } else {
+            D_8010BCB0_baby_bowser_bonkers[0].center.z = Center.z;
+        }
+        if (rx != 65535.0f) {
+            D_8010BCB0_baby_bowser_bonkers[0].rot.x = rx;
+        } else {
+            D_8010BCB0_baby_bowser_bonkers[0].rot.x = CRot.x;
+        }
+        if (ry != 65535.0f) {
+            D_8010BCB0_baby_bowser_bonkers[0].rot.y = ry;
+        } else {
+            D_8010BCB0_baby_bowser_bonkers[0].rot.y = CRot.y;
+        }
+        if (rz != 65535.0f) {
+            D_8010BCB0_baby_bowser_bonkers[0].rot.z = rz;
+        } else {
+            D_8010BCB0_baby_bowser_bonkers[0].rot.z = CRot.z;
+        }
+        if (zoom != 65535.0f) {
+            D_8010BCB0_baby_bowser_bonkers[0].zoom = zoom;
+        } else {
+            D_8010BCB0_baby_bowser_bonkers[0].zoom = CZoom;
+        }
+        func_8010AB14_baby_bowser_bonkers(1);
+    }
+}
 
 void func_8010AEF0_baby_bowser_bonkers(s32 camIndex) {
     HuCamera *camera = &gCameraList[camIndex];
@@ -908,7 +949,46 @@ f32 func_8010B044_baby_bowser_bonkers(f32 a, f32 b) {
     return diff;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_35_baby_bowser_bonkers/29B1D0", func_8010B148_baby_bowser_bonkers);
+f64 fmod(f64, f64);
+
+f32 func_8010B148_baby_bowser_bonkers(f32 a, f32 b, f32 step) {
+    f32 d;
+    f32 r;
+    f64 t;
+
+    if (a >= 360.0) {
+        a -= 360.0;
+    } else if (a < 0.0) {
+        a += 360.0;
+    }
+    if (b >= 360.0) {
+        b -= 360.0;
+    } else if (b < 0.0) {
+        b += 360.0;
+    }
+    d = fmod(a - b + 360.0, 360.0);
+    if (d < 180.0) {
+        if (d <= step) {
+            r = d;
+        } else {
+            r = step;
+        }
+    } else {
+        t = 360.0 - d;
+        if (t <= step) {
+            r = -t;
+        } else {
+            r = -step;
+        }
+    }
+    r += b;
+    if (r >= 360.0) {
+        r -= 360.0;
+    } else if (r < 0.0) {
+        r += 360.0;
+    }
+    return r;
+}
 
 f32 func_8010B308_baby_bowser_bonkers(f32 arg0, f32 arg1, f32 arg2) {
     return arg1 + (arg0 * (arg2 - arg1));
