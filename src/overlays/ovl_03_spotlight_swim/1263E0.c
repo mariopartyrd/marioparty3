@@ -1381,7 +1381,64 @@ void func_8010A7AC_spotlight_swim(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_03_spotlight_swim/1263E0", func_8010AAB8_spotlight_swim);
+extern s16 D_8010CDB8_spotlight_swim[];
+extern s16 D_8010CDC0_spotlight_swim[];
+void func_8010A7AC_spotlight_swim(omObjData *);
+
+void func_8010AAB8_spotlight_swim(omObjData *obj) {
+    CoconutConkWork *work;
+    void *data;
+    void *data2;
+    s32 slot;
+    s8 index;
+    s32 pad[2];
+
+    slot = (s8)obj->work[0];
+    work = (CoconutConkWork *)&D_8010D924_spotlight_swim[slot];
+    index = slot;
+    switch (D_8010CCC0_spotlight_swim[D_8010D3AC_spotlight_swim][slot]) {
+        case 0:
+            obj->trans.x = -360.0f;
+            work->unk_44.x = 80.0f;
+            break;
+        case 1:
+            obj->trans.x = 0.0f;
+            work->unk_44.x = 160.0f;
+            break;
+        case 2:
+            obj->trans.x = 360.0f;
+            work->unk_44.x = 240.0f;
+            break;
+    }
+    obj->trans.y = 0.0f;
+    work->unk_44.y = 87.5f;
+    obj->trans.z = 580.0f;
+    work->unk_50.x = 35.0f;
+    obj->rot.x = obj->rot.z = 0.0f;
+    obj->rot.y = 180.0f;
+    work->unk_50.y = 180.0f;
+    obj->model[0] = func_8000B108_main(0x240002, 0xA9);
+    data = DataRead(D_8010CDB8_spotlight_swim[index] | 0x240000);
+    HmfAnimCreate(HmfModelData[obj->model[0]].hmf, data, 0, "m203_001_DEF");
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    DataClose(data);
+    obj->model[1] = func_8000B108_main(0x240003, 0x89);
+    data2 = DataRead(D_8010CDC0_spotlight_swim[index] | 0x240000);
+    HmfAnimCreate(HmfModelData[obj->model[1]].hmf, data2, 0, "light_boddy_DEF");
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    DataClose(data2);
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, work->unk_44.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[1], obj->rot.x, obj->rot.y, work->unk_50.z);
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    D_8010EE50_spotlight_swim[index].rot = 0.0f;
+    D_8010EE50_spotlight_swim[index].motion = 0;
+    obj->func = func_8010A7AC_spotlight_swim;
+}
 
 void func_8010ADF8_spotlight_swim(void) {
     s16 i;

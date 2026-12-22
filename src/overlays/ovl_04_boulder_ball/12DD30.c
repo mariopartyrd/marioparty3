@@ -485,7 +485,84 @@ void func_80107B0C_boulder_ball(omObjData *obj) {
     D_801097C4_boulder_ball++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80107C08_boulder_ball);
+extern s32 D_800A1794_main[][6];
+s16 func_8000B0D4_main(s32, s32);
+void func_800E5978_minigame(omObjData *, s32, s32, s32, s32);
+void func_801083D8_boulder_ball(omObjData *);
+
+typedef struct BoulderMotionSlot {
+    /* 0x00 */ s16 unk00;
+    /* 0x02 */ s16 unk02;
+    /* 0x04 */ s16 unk04;
+    /* 0x08 */ s32 unk08;
+} BoulderMotionSlot; // sizeof 0xC
+
+typedef struct BoulderPusherWork {
+    /* 0x00 */ char unk00[0x50];
+    /* 0x50 */ s16 unk50;
+    /* 0x52 */ char unk52[5];
+    /* 0x57 */ s8 pad;
+    /* 0x58 */ char unk58;
+    /* 0x59 */ s8 player;
+    /* 0x5A */ char unk5A[0x8E];
+    /* 0xE8 */ BoulderMotionSlot *motions;
+    /* 0xEC */ char unkEC[0x70];
+} BoulderPusherWork; // sizeof 0x15C
+
+void func_80107C08_boulder_ball(omObjData *obj) {
+    BoulderPusherWork *work;
+    s32 shadowAttr = 0x89D;
+    s32 high;
+    s32 body;
+    s32 chr;
+    s32 attr;
+    s32 i;
+
+    high = D_800A1794_main[GwPlayer[D_8010989C_boulder_ball].chr][0];
+    body = D_800A178C_main[GwPlayer[D_8010989C_boulder_ball].chr][0];
+    attr = 0xAD9;
+    for (i = 0; i < obj->mdlcnt; i++) {
+        obj->model[i] = 0;
+    }
+    obj->data = HuMemAllocTag(sizeof(BoulderPusherWork), 0x7918);
+    memset(obj->data, 0, sizeof(BoulderPusherWork));
+    work = obj->data;
+    work->motions = HuMemAllocTag(obj->mtncnt * sizeof(BoulderMotionSlot), 0x7918);
+    for (i = 0; i < obj->mtncnt; i++) {
+        obj->motion[i] = -1;
+    }
+    for (i = 0; i < obj->mtncnt; i++) {
+        work->motions[i].unk00 = 0;
+        work->motions[i].unk02 = 0;
+        work->motions[i].unk04 = -1;
+        work->motions[i].unk08 = -1;
+    }
+    chr = GwPlayer[D_8010989C_boulder_ball].chr;
+    obj->model[0] = func_8000B108_main(body | high, attr | 4);
+    obj->model[1] = func_8000B108_main((GwPlayer[D_8010989C_boulder_ball].chr + 4) | 0x250000, attr);
+    obj->model[5] = func_8000B0D4_main(9, attr);
+    obj->model[2] = func_8000B108_main(4, shadowAttr);
+    obj->model[3] = func_8000B108_main(4, shadowAttr);
+    obj->model[4] = func_8000B108_main(4, shadowAttr);
+    Hu3DModelScaleSet(obj->model[2], 2.1f, 2.1f, 2.1f);
+    Hu3DModelScaleSet(obj->model[3], 2.0f, 2.0f, 2.0f);
+    Hu3DModelScaleSet(obj->model[4], 2.2f, 2.2f, 2.2f);
+    func_800E5978_minigame(obj, 6, func_80017BB8_main(chr, 4), 1, 0x13);
+    func_800E5978_minigame(obj, 0, func_80017BB8_main(chr, 0), 1, 0);
+    func_800E5978_minigame(obj, 0xD, func_80017BB8_main(chr, 0x2F), 1, 0x78);
+    work->pad = GwPlayer[D_8010989C_boulder_ball].pad;
+    work->player = D_8010989C_boulder_ball;
+    work->unk50 = 0;
+    obj->func = func_801083D8_boulder_ball;
+    obj->trans.x = 0.0f;
+    obj->trans.y = 700.0f;
+    obj->trans.z = -900.0f;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelScaleSet(obj->model[1], 1.5f, 1.5f, 1.5f);
+    func_8001C92C_main(obj->model[1], 1.5f);
+    Hu3DModelPosSet(obj->model[5], obj->trans.x, obj->trans.y, obj->trans.z);
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_04_boulder_ball/12DD30", func_80108000_boulder_ball);
 
