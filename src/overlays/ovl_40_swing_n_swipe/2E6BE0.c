@@ -49,7 +49,23 @@ typedef struct SwingPost {
     /* 0x02 */ s16 unk02;
 } SwingPost;
 extern SwingPost D_8010C170_swing_n_swipe[];
+extern SwingBallSlot D_8010C190_swing_n_swipe[];
 s32 func_800E5690_minigame(omObjData *, u16);
+
+typedef struct SwingSpr24 {
+    /* 0x00 */ u16 model;
+    /* 0x02 */ char unk02[0x22];
+} SwingSpr24; // sizeof 0x24
+extern SwingSpr24 *D_800CBB60_main;
+extern u16 D_800A11D0_main[];
+extern Vec D_8010BE58_swing_n_swipe[];
+extern s32 D_8010BE94_swing_n_swipe[];
+extern SwingPost D_8010C1B8_swing_n_swipe;
+s16 SprModelRead(s32 arg0, s32 arg1, s32 arg2);
+void func_800138EC_main(s16, s32, s32);
+void func_8010B01C_swing_n_swipe(omObjData *obj);
+
+extern s16 D_8010BDBC_swing_n_swipe[];
 
 void func_801059A0_swing_n_swipe(void) {
     func_801059BC_swing_n_swipe();
@@ -709,7 +725,34 @@ void func_80107CEC_swing_n_swipe(omObjData *obj) {
     obj->func = func_80107F00_swing_n_swipe;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_80107F00_swing_n_swipe);
+void func_80107F00_swing_n_swipe(omObjData *obj) {
+    s16 i;
+    f32 scale;
+
+    for (i = 0; i < 5; i++) {
+        if (D_8010BDBC_swing_n_swipe[i] != D_8010C14A_swing_n_swipe[i]) {
+            switch (D_8010BDBC_swing_n_swipe[i] = D_8010C14A_swing_n_swipe[i]) {
+                case 0:
+                case 1:
+                case 3:
+                case 4:
+                    func_8001C624_main(D_8010C170_swing_n_swipe[i].model, HmfModelData[D_8010C184_swing_n_swipe[D_8010BDBC_swing_n_swipe[i]]].unk02, 0, 30, 2);
+                    break;
+                case 2:
+                    func_8001C5B4_main(D_8010C170_swing_n_swipe[i].model, D_8010C184_swing_n_swipe[D_8010BDBC_swing_n_swipe[i]]);
+                    break;
+            }
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        scale = 1.5f - HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.y * 0.00375f;
+        if (scale <= 0.0f) {
+            scale = 0.0f;
+        }
+        Hu3DModelPosSet(D_8010C170_swing_n_swipe[i].unk02, HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.x, 0.0f, HmfModelData[D_8010C170_swing_n_swipe[i].model].pos.z);
+        Hu3DModelScaleSet(D_8010C170_swing_n_swipe[i].unk02, scale, 1.0f, scale);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", D_8010BF9C_swing_n_swipe);
 
@@ -718,7 +761,6 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", D_8010BF
 typedef struct SnsVec5 {
     Vec v[5];
 } SnsVec5;
-extern SwingBallSlot D_8010C190_swing_n_swipe[];
 extern SnsVec5 D_8010BF9C_swing_n_swipe;
 extern SnsVec5 D_8010BFD8_swing_n_swipe;
 extern s16 D_8010BDC8_swing_n_swipe[];
@@ -949,10 +991,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801092
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_801099E8_swing_n_swipe);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A0E4_swing_n_swipe);
+void func_8010A0E4_swing_n_swipe(omObjData *obj) {
+    s16 i;
+
+    D_8010C190_swing_n_swipe[0].model = func_8000B108_main(0x610001, 0x2B9);
+    D_8010C190_swing_n_swipe[0].shadow = func_8000B108_main(9, 0x2B9);
+    for (i = 1; i < 5; i++) {
+        D_8010C190_swing_n_swipe[i].model = Hu3DModelLink(D_8010C190_swing_n_swipe[0].model);
+        D_8010C190_swing_n_swipe[i].shadow = Hu3DModelLink(D_8010C190_swing_n_swipe[0].shadow);
+    }
+    for (i = 0; i < 5; i++) {
+        Hu3DModelPosSet(D_8010C190_swing_n_swipe[i].model, D_8010BE58_swing_n_swipe[i].x, D_8010BE58_swing_n_swipe[i].y, D_8010BE58_swing_n_swipe[i].z);
+        Hu3DModelScaleSet(D_8010C190_swing_n_swipe[i].model, 1.5f, 1.5f, 1.5f);
+        func_8001C92C_main(D_8010C190_swing_n_swipe[i].model, 0.0f);
+        D_8010C190_swing_n_swipe[i].unk02 = D_800CBB60_main[SprModelRead(D_8010BE94_swing_n_swipe[D_800A11D0_main[i]], 0xA0, 0x10)].model;
+        Hu3DModelPosSet(D_8010C190_swing_n_swipe[i].unk02, HmfModelData[D_8010C190_swing_n_swipe[i].model].pos.x, 1000.0f, HmfModelData[D_8010C190_swing_n_swipe[i].model].pos.z);
+        Hu3DModelScaleSet(D_8010C190_swing_n_swipe[i].unk02, 3.0f, 3.0f, 3.0f);
+        func_8001C8A8_main(D_8010C190_swing_n_swipe[i].unk02, 0);
+        Hu3DModelPosSet(D_8010C190_swing_n_swipe[i].shadow, HmfModelData[D_8010C190_swing_n_swipe[i].model].pos.x, 0.0f, HmfModelData[D_8010C190_swing_n_swipe[i].model].pos.z);
+        Hu3DModelScaleSet(D_8010C190_swing_n_swipe[i].shadow, 1.5f, 1.0f, 1.5f);
+    }
+    D_8010C1B8_swing_n_swipe.model = func_8000CED8_main(0xB0004, 0x2A9);
+    func_800138EC_main(D_8010C1B8_swing_n_swipe.model, 1, 0);
+    D_8010C1B8_swing_n_swipe.unk02 = func_8000B108_main(9, 0x2B9);
+    Hu3DModelScaleSet(D_8010C1B8_swing_n_swipe.unk02, 1.0f, 1.0f, 1.0f);
+    func_8001C8A8_main(D_8010C1B8_swing_n_swipe.unk02, 0);
+    D_8010C154_swing_n_swipe = 0;
+    obj->func = func_8010B01C_swing_n_swipe;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010A3FC_swing_n_swipe);
-
 
 void func_8010A780_swing_n_swipe(void) {
     s16 i;
@@ -983,7 +1051,7 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", D_8010C0
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_40_swing_n_swipe/2E6BE0", func_8010AA3C_swing_n_swipe);
 
-void func_8010B01C_swing_n_swipe(void) {
+void func_8010B01C_swing_n_swipe(omObjData *obj) {
     HmfModel *model;
     f32 scale;
     f32 x;
