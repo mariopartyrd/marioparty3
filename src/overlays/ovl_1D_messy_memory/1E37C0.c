@@ -453,41 +453,7 @@ Gfx **func_801067D0_messy_memory(Gfx **gfx, u8 alpha) {
     return gfx;
 }
 
-void func_80106800_messy_memory(Gfx **gfxp, s32 arg1, s32 arg2) {
-    Gfx *gfx;
-    MessyMemoryObjSlot *slot;
-    omObjData *obj;
-    HuSprite_Unk84_Unk00_Struct *frame;
-    s32 cut;
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        slot = &D_80111700_messy_memory[i];
-        obj = slot->obj;
-        if (obj->work[0] < 2) {
-            cut = slot->y - 98.0f > 0.0f ? slot->y - 98.0f : 0;
-        } else {
-            cut = 0;
-        }
-        cut *= slot->unk18;
-        if (D_80111658_messy_memory[obj->work[0]] != 0) {
-            if (D_80115D72_messy_memory[obj->work[0]] < 0xFF) {
-                gfxp = func_80106704_messy_memory(gfxp);
-                gfxp = func_801067D0_messy_memory(gfxp, D_80115D72_messy_memory[obj->work[0]]);
-            } else {
-                gfxp = func_80106620_messy_memory(gfxp);
-            }
-            gfx = *gfxp;
-            gDPSetTextureLUT(gfx++, G_TT_RGBA16);
-            gDPLoadTLUT_pal16(gfx++, 0, D_80111660_messy_memory[obj->work[0]]->unk0C);
-            frame = &D_80111660_messy_memory[obj->work[0]]->unk00[D_80111640_messy_memory[obj->work[0]]];
-            gDPLoadTextureTile_4b(gfx++, frame->unk00, G_IM_FMT_CI, 32, 32, 0, 0, 32, 32 - cut, 0, 0, 0, 0, 0, 0, 0);
-            gDPSetTileSize(gfx++, 0, 0, 0, 32 << 2, (32 - cut) << 2);
-            gSPTextureRectangle(gfx++, (s32)(slot->x - 8.0f + 16.0f - slot->unk18 * 16.0f) << 2, (s32)(slot->y - 8.0f + 16.0f - slot->unk18 * 16.0f) << 2, (s32)(slot->x - 8.0f + 16.0f + slot->unk18 * 16.0f) << 2, (s32)(slot->y - 8.0f + 16.0f + slot->unk18 * 16.0f - cut) << 2, 0, 0, 0, (s32)(1024.0f / slot->unk18), (s32)(1024.0f / slot->unk18));
-            *gfxp = gfx;
-        }
-    }
-}
+INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1D_messy_memory/1E37C0", func_80106800_messy_memory);
 
 extern s16 D_80111338_messy_memory;
 extern s16 D_8011133A_messy_memory;
