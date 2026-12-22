@@ -565,7 +565,23 @@ found:
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0C_baby_bowser_broadside/169540", func_8010B098_baby_bowser_broadside);
+void func_8010B098_baby_bowser_broadside(s16 id, f32 x, f32 y, f32 z, u8 *color) {
+    HmfModel *model;
+
+    if (id < 8) {
+        model = &HmfModelData[D_80110010_baby_bowser_broadside[id].model];
+        model->pos.x = x;
+        model->pos.y = y;
+        model->pos.z = z;
+        func_8001C258_main(D_80110010_baby_bowser_broadside[id].model, 4, 0);
+        D_80110010_baby_bowser_broadside[id].unk20.r = color[0];
+        D_80110010_baby_bowser_broadside[id].unk20.g = color[1];
+        D_80110010_baby_bowser_broadside[id].unk20.b = color[2];
+        D_80110010_baby_bowser_broadside[id].unk20.a = color[3];
+        D_80110010_baby_bowser_broadside[id].attr &= ~0x18;
+    }
+}
+
 
 void func_8010B198_baby_bowser_broadside(s16 billId, f32 *posX, f32 *posY, f32 *posZ) {
     if (billId < 8) {

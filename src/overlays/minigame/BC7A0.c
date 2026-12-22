@@ -48,7 +48,26 @@ void func_800E9C20_minigame(s16 count, u16 size) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BC7A0", func_800E9E28_minigame);
+extern s16 D_800EBDF0_minigame;
+extern s16 D_800EBDF8_minigame;
+extern s16 D_800EBDFA_minigame;
+
+void func_800E9E28_minigame(void) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < D_800EBDF0_minigame; i++) {
+        for (j = 0; j < D_800EBDFC_minigame; j++) {
+            func_8000C184_main(D_800EBDF4_minigame[i].sprA[j]);
+            func_8000C184_main(D_800EBDF4_minigame[i].sprB[j]);
+        }
+        HuMemFree(D_800EBDF4_minigame[i].sprA);
+        HuMemFree(D_800EBDF4_minigame[i].sprB);
+    }
+    HuSprKill(D_800EBDF8_minigame);
+    HuSprKill(D_800EBDFA_minigame);
+}
+
 
 void func_800E9F40_minigame(s16 index, s16 x, s16 y, s16 reverse) {
     MinigameEntry18 *entry = &D_800EBDF4_minigame[index];
