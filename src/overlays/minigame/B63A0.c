@@ -117,7 +117,6 @@ void func_800E3928_minigame(omObjData *obj, MinigameCbPairWork *work) {
     }
 }
 
-
 extern f32 D_800EB764_minigame;
 void func_800E23E0_minigame(omObjData *obj);
 
@@ -137,7 +136,6 @@ void func_800E39CC_minigame(omObjData *obj, MinigameCbPairWork *work, s32 arg2, 
     }
 }
 
-
 void func_800E3AB8_minigame(omObjData *obj, MinigameCbPairWork *work) {
     s32 r = func_800E5690_minigame(obj, 8);
 
@@ -151,7 +149,6 @@ void func_800E3AB8_minigame(omObjData *obj, MinigameCbPairWork *work) {
     }
 }
 
-
 void func_800E3B98_minigame(omObjData *obj, MinigameCbPairWork *work, s32 arg2, f32 x, f32 y, f32 z) {
     if (work->callback11C == NULL || work->callback11C(obj, arg2) != 1) {
         work->unk38 = -D_800EB744_minigame * 0.6f;
@@ -163,7 +160,6 @@ void func_800E3B98_minigame(omObjData *obj, MinigameCbPairWork *work, s32 arg2, 
     }
 }
 
-
 void func_800E3CA0_minigame(omObjData *obj, MinigameActorWork *work, s32 arg2, f32 x, f32 y, f32 z) {
     if (work->callback == NULL || work->callback(obj, arg2) != 1) {
         func_800E5690_minigame(obj, 0x12);
@@ -172,7 +168,20 @@ void func_800E3CA0_minigame(omObjData *obj, MinigameActorWork *work, s32 arg2, f
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B63A0", func_800E3D3C_minigame);
+void func_800E3D3C_minigame(omObjData *obj, MinigameCbPairWork *work) {
+    if (work->callback13C == NULL || ((s32(*)(omObjData *))work->callback13C)(obj) != 1) {
+        if (work->flags & 0x10) {
+            if (func_800E5690_minigame(obj, 20) == 1) {
+                work->unk38 = -D_800EB744_minigame * 0.4f;
+                func_800E2E98_minigame(obj);
+                func_800E19FC_minigame(work, 12);
+            }
+        } else if (func_800E5690_minigame(obj, 7) == 1) {
+            work->unk38 = -D_800EB744_minigame * 0.4f;
+            func_800E19FC_minigame(work, 6);
+        }
+    }
+}
 
 void func_800E3E24_minigame(omObjData *obj, f32 x, f32 y, f32 z) {
     MinigameCbWork *work = obj->data;

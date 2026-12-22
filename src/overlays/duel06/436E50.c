@@ -3070,7 +3070,6 @@ void func_8010EAD0_duel06(void) {
     }
 }
 
-
 void func_8010EBAC_duel06(void) {
     HuAudFXPlay(0x1ED);
     if (GwSystem.boardData.halfWordBytes[0] != 0) {
@@ -3087,8 +3086,53 @@ void func_8010EBAC_duel06(void) {
     HuPrcSleep(5);
 }
 
+s32 func_8010ED04_duel06(void) {
+    GW_SYSTEM *system = &GwSystem;
+    GW_PLAYER *rival = MBDGetPlayerStruct((s8)(system->current_player_index ^ 1));
+    s32 cur = system->current_player_index;
+    s32 value = (5 - GwPlayer[cur].star) * 10;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel06/436E50", func_8010ED04_duel06);
+    if (mbWalkNum < 6) {
+        if (cur == 0) {
+            if (GwSystem.boardData.halfWordBytes[0] == 0) {
+                s32 dist = rival->cidx - 18;
+                if (dist == mbWalkNum) {
+                    value = 0;
+                }
+                if (dist < mbWalkNum) {
+                    value += 20;
+                }
+            } else {
+                s32 dist = 18 - rival->cidx;
+                if (dist == mbWalkNum) {
+                    value = 0;
+                }
+                if (dist < mbWalkNum) {
+                    value += 20;
+                }
+            }
+        } else {
+            if (GwSystem.boardData.halfWordBytes[0] == 0) {
+                s32 dist = rival->cidx - 6;
+                if (dist == mbWalkNum) {
+                    value = 0;
+                }
+                if (dist < mbWalkNum) {
+                    value += 20;
+                }
+            } else {
+                s32 dist = 6 - rival->cidx;
+                if (dist == mbWalkNum) {
+                    value = 0;
+                }
+                if (dist < mbWalkNum) {
+                    value += 20;
+                }
+            }
+        }
+    }
+    return value;
+}
 
 s16 func_8010EE40_duel06(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);

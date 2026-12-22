@@ -124,7 +124,21 @@ void func_8010BE88_fridged_bridges(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_24_fridged_bridges/21CAC0", func_8010BEE8_fridged_bridges);
+extern omObjData *D_8010DA88_fridged_bridges;
+extern s32 D_8010D240_fridged_bridges[];
+
+void func_8010BEE8_fridged_bridges(void) {
+    s32 i;
+    s32 j;
+
+    D_8010DA88_fridged_bridges = omAddObj(0x3C, 0, 0, -1, NULL);
+    for (i = 0; i < 1; i++) {
+        for (j = 0; j < 12; j++) {
+            D_8010DA30_fridged_bridges[i][j] = func_8000B108_main(D_8010D240_fridged_bridges[i], 0x68D);
+            D_8010DA48_fridged_bridges[i][j] = 0;
+        }
+    }
+}
 
 omObjData *func_8010BFD0_fridged_bridges(u16 kind, u16 fog, f32 x, f32 y, f32 z) {
     omObjData *obj;
