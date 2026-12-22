@@ -38,6 +38,11 @@ s16 MBDMasuLinkMasuIdGet(u16, u16);
 void func_800EB680_name_81(s16, s16, Vec *);
 void func_800EB708_name_81(Vec *, Vec *, Vec *);
 
+SpaceData *MBDMasuGet(s16 spaceIdx);
+Process *func_800EBF2C_name_81(Vec *, Vec *, Vec *, s32);
+extern Vec D_801054B8_name_81[2];
+extern Vec D_801054D0_name_81[2][2];
+
 void func_800FBF00_name_81(s32 id, s16 event, u16 stat) {
     omOvlHisData *overlay = &mbovlhis[mbovlhisidx++];
 
@@ -595,7 +600,60 @@ void func_800FCD44_name_81(s32 playerNo, Vec *out) {
     HuVecCopy3F(out, &dir);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/E3CD0", func_800FCF50_name_81);
+void func_800FCF50_name_81(s32 playerNo, s32 time) {
+    Vec offset;
+    Vec front;
+    Vec back;
+    GW_SYSTEM *system = &GwSystem;
+    GW_PLAYER *player = MBDGetPlayerStruct(playerNo);
+    SpaceData *space = MBDMasuGet(MBDMasuLinkMasuIdGet(player->clink, player->cidx));
+    GW_PLAYER *current;
+    Object *partner;
+    s32 shared;
+
+    if (system->current_player_index == playerNo) {
+        HuVecCopy3F(&player->player_obj->coords, &space->coords);
+        func_800ED214_name_81(playerNo);
+        return;
+    }
+    current = MBDGetPlayerStruct(system->current_player_index);
+    if (player->clink == current->clink && player->cidx == current->cidx) {
+        shared = 1;
+    } else {
+        shared = 0;
+    }
+    HuVecCopy3F(&D_801054B8_name_81[playerNo], &space->coords);
+    if (shared == 1) {
+        func_800FCD44_name_81(playerNo, &offset);
+        HuVecAdd(&D_801054B8_name_81[playerNo], &D_801054B8_name_81[playerNo], &offset);
+    }
+    if (time < 2) {
+        HuVecCopy3F(&player->player_obj->coords, &D_801054B8_name_81[playerNo]);
+    } else {
+        func_800EBF2C_name_81(&player->player_obj->coords, &D_801054B8_name_81[playerNo], &player->player_obj->coords, time);
+    }
+    func_800ECF1C_name_81(playerNo, &front, &back);
+    if (player->stats.partners.frontID != -1) {
+        partner = MBDGetPlayerPartnerRef(playerNo, 0);
+        HuVecCopyXYZ(&D_801054D0_name_81[playerNo][0], D_801054B8_name_81[playerNo].x + front.x,
+                     D_801054B8_name_81[playerNo].y + front.y, D_801054B8_name_81[playerNo].z + front.z);
+        if (time < 2) {
+            HuVecCopy3F(&partner->coords, &D_801054D0_name_81[playerNo][0]);
+        } else {
+            func_800EBF2C_name_81(&partner->coords, &D_801054D0_name_81[playerNo][0], &partner->coords, time);
+        }
+    }
+    if (player->stats.partners.backID != -1) {
+        partner = MBDGetPlayerPartnerRef(playerNo, 1);
+        HuVecCopyXYZ(&D_801054D0_name_81[playerNo][1], D_801054B8_name_81[playerNo].x + back.x,
+                     D_801054B8_name_81[playerNo].y + back.y, D_801054B8_name_81[playerNo].z + back.z);
+        if (time < 2) {
+            HuVecCopy3F(&partner->coords, &D_801054D0_name_81[playerNo][1]);
+        } else {
+            func_800EBF2C_name_81(&partner->coords, &D_801054D0_name_81[playerNo][1], &partner->coords, time);
+        }
+    }
+}
 
 SpaceData *MBDMasuGet(s16 spaceIdx);
 f32 func_800D76D0_name_81(Vec *arg0);
