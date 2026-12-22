@@ -7,14 +7,17 @@ extern u8 D_800D6A90_main;
 extern s16 D_8010CA00_mpiq;
 extern omObjData *D_8010CAC0_mpiq[];
 
-typedef struct {
-    /* 0x00 */ char unk00[8];
-    /* 0x08 */ f32 unk08;
-    /* 0x0C */ char unk0C[4];
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ char unk14[4];
-    /* 0x18 */ s32 unk18;
-} func_80107C50_mpiq_ObjData;
+typedef struct MpiqPanelWork {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 speed;
+    /* 0x0C */ f32 baseY;
+    /* 0x10 */ s32 flags;
+    /* 0x14 */ s32 timer;
+    /* 0x18 */ s32 player;
+    /* 0x1C */ char unk1C[8];
+    /* 0x24 */ s16 unk24;
+} MpiqPanelWork; // sizeof 0x28
 
 void func_80105E14_mpiq(s32, s32);
 
@@ -40,7 +43,10 @@ void func_8001C258_main(s16, s32, s32);
 s32 print8(u16 x, u16 y, char *src);
 
 typedef struct MpiqPlayerWork {
-    /* 0x00 */ char unk00[0x28];
+    /* 0x00 */ char unk00[8];
+    /* 0x08 */ f32 x;
+    /* 0x0C */ char unk0C[0xC];
+    /* 0x18 */ f32 y[4];
     /* 0x28 */ f32 scale[4];
     /* 0x38 */ s32 unk38;
     /* 0x3C */ u32 flags;
@@ -75,12 +81,6 @@ extern u16 D_8010C9E0_mpiq;
 s32 func_8000B638_main(void);
 extern s32 D_8010C9B4_mpiq;
 
-typedef struct MpiqData10 {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-} MpiqData10;
 extern f32 D_8010CAAC_mpiq[];
 
 void func_8004AD70_main(void);
@@ -145,6 +145,32 @@ void func_80108688_mpiq(void);
 void func_80108B74_mpiq(void);
 void func_80109414_mpiq(void);
 void func_8010B0CC_mpiq(void);
+
+typedef struct MpiqMarkWork {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ s32 flags;
+    /* 0x0C */ f32 scale;
+} MpiqMarkWork;
+extern u16 D_8010CAEC_mpiq[3];
+
+typedef struct MpiqHeights {
+    f32 y[3];
+} MpiqHeights;
+extern const MpiqHeights D_8010C8A8_mpiq;
+extern f32 D_8010CAB0_mpiq[];
+void func_800E13CC_minigame(omObjData *, f32, f32, f32, f32, f32, f32);
+void func_8010747C_mpiq(omObjData *obj);
+
+void func_8001FA68_main(s16);
+void func_80107774_mpiq(omObjData *obj);
+
+void func_80108494_mpiq(omObjData *obj);
+
+extern s32 D_8010C6B8_mpiq;
+extern s32 D_8010CAF8_mpiq;
+void func_80037114_main(s16, f32, f32);
+void func_800E12EC_minigame(omObjData *, f32);
 
 void func_801059A0_mpiq(void) {
     omObjData *obj;
@@ -405,7 +431,8 @@ typedef struct MpiqPadWork {
     /* 0x04 */ s8 unk04;
     /* 0x05 */ char unk05[3];
     /* 0x08 */ f32 unk08;
-    /* 0x0C */ char unk0C[0xA8];
+    /* 0x0C */ char unk0C[0xA4];
+    /* 0xB0 */ void *unkB0;
 } MpiqPadWork; // sizeof 0xB4
 extern omObjData *D_800EC1C0_minigame[];
 extern f32 D_8010C9B0_mpiq;
@@ -468,7 +495,46 @@ void func_80106B5C_mpiq(void) {
     obj->func = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80106E98_mpiq);
+void func_80106E98_mpiq(void) {
+    f32 in[2];
+    f32 out[3];
+    s32 i;
+    s32 ofs;
+
+    HuPrcSleep(15);
+    HuAudFXPlay(0x413);
+    for (i = 0; i < 30; i++) {
+        in[0] = 260.0f;
+        in[1] = (i - 30.0f) * 4.0f;
+        func_80012D0C_main(0, CZoom, in, out);
+        D_8010CA78_mpiq->trans.y = out[1];
+        ofs = (30 - i) * 6;
+        func_8000BBD4_main(D_8010C9E0_mpiq, 160, 90 - ofs);
+        func_8000BBD4_main(D_8010C9E2_mpiq, 158, 82 - ofs);
+        HuPrcVSleep();
+    }
+    func_8000BBD4_main(D_8010C9E0_mpiq, 160, 84);
+    func_8000BBD4_main(D_8010C9E2_mpiq, 158, 78);
+    HuPrcVSleep();
+    func_8000BBD4_main(D_8010C9E0_mpiq, 160, 94);
+    func_8000BBD4_main(D_8010C9E2_mpiq, 158, 88);
+    HuPrcVSleep();
+    func_8000BBD4_main(D_8010C9E0_mpiq, 160, 88);
+    func_8000BBD4_main(D_8010C9E2_mpiq, 158, 82);
+    HuPrcVSleep();
+    func_8000BBD4_main(D_8010C9E0_mpiq, 160, 92);
+    func_8000BBD4_main(D_8010C9E2_mpiq, 158, 86);
+    HuPrcVSleep();
+    func_8000BBD4_main(D_8010C9E0_mpiq, 160, 89);
+    func_8000BBD4_main(D_8010C9E2_mpiq, 158, 83);
+    HuPrcVSleep();
+    func_8000BBD4_main(D_8010C9E0_mpiq, 160, 91);
+    func_8000BBD4_main(D_8010C9E2_mpiq, 158, 85);
+    HuPrcVSleep();
+    func_8000BBD4_main(D_8010C9E0_mpiq, 160, 90);
+    func_8000BBD4_main(D_8010C9E2_mpiq, 158, 84);
+    omDelPrcObj(NULL);
+}
 
 void func_80107114_mpiq(void) {
     omObjData *obj;
@@ -517,12 +583,50 @@ void func_80107168_mpiq(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010720C_mpiq);
+void func_8010720C_mpiq(void) {
+    f32 in[2];
+    f32 out[3];
+    MpiqHeights heights = D_8010C8A8_mpiq;
+    omObjData *obj;
+    MpiqPadWork *work;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        obj = omAddObj(2, 2, 0, -1, func_8010747C_mpiq);
+        obj->data = HuMemAllocTag(sizeof(MpiqPadWork), 31000);
+        D_8010CA80_mpiq[i] = obj;
+        work = obj->data;
+        work->unkB0 = HuMemAllocTag(0x14, 31000);
+        if (i == 0) {
+            obj->model[0] = func_8000B0A0_main(0x42000E, 0x29D);
+        } else {
+            obj->model[0] = Hu3DModelLink(D_8010CA80_mpiq[0]->model[0]);
+        }
+        D_8010C9B0_mpiq = 1.0f;
+        in[0] = D_8010C6A8_mpiq[i];
+        in[1] = 180.0f;
+        func_80012D0C_main(0, CZoom, in, out);
+        omSetTra(obj, out[0], 0.0f, 0.0f);
+        D_800EC1C0_minigame[(u16)D_800EBE28_minigame++] = obj;
+        memset(obj->data, 0, sizeof(MpiqPadWork));
+        work->unk03 = 1;
+        work->unk08 = 0.5f;
+        work->unk04 = i + 1;
+        func_800E13CC_minigame(obj, 0.0f, 100.0f, -100.0f, -100.0f, 100.0f, 100.0f);
+        D_8010CA90_mpiq[i] = 0;
+        D_8010CAA0_mpiq[i] = 0;
+    }
+    for (j = 0; j < 3; j++) {
+        D_8010CAB0_mpiq[j] = heights.y[j];
+    }
+    obj->func = func_8010747C_mpiq;
+}
 
 void func_8010747C_mpiq(omObjData *obj) {
     s32 i;
     s32 *flags;
-    MpiqData10 *data;
+    MpiqPanelWork *data;
     for (i = 0; i < 4; i++) {
         if (obj == D_8010CA80_mpiq[i]) {
             break;
@@ -533,10 +637,10 @@ void func_8010747C_mpiq(omObjData *obj) {
     if ((*(&D_8010CA90_mpiq[i])) & 1) {
         obj->trans.y += 4.7f;
         data = D_8010CAC0_mpiq[i]->data;
-        data->unk4 += 4.7f;
+        data->y += 4.7f;
         if (obj->trans.y >= D_8010CAAC_mpiq[D_8010CAA0_mpiq[i]]) {
             obj->trans.y = D_8010CAAC_mpiq[D_8010CAA0_mpiq[i]];
-            data->unkC = data->unk4;
+            data->baseY = data->y;
             *(&D_8010CA90_mpiq[i]) &= ~1;
         }
     }
@@ -547,32 +651,64 @@ void func_80107558_mpiq(s32 index, s32 value) {
     D_8010CA90_mpiq[index] |= 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107584_mpiq);
+void func_80107584_mpiq(void) {
+    f32 in[2];
+    f32 out[3];
+    omObjData *obj;
+    MpiqPanelWork *work;
+    s32 attr = 0x699;
+    s32 attr2 = 0xA89;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        obj = omAddObj(10, 3, 0, -1, func_80107774_mpiq);
+        D_8010CAC0_mpiq[i] = obj;
+        obj->data = HuMemAllocTag(sizeof(MpiqPanelWork), 31000);
+        work = obj->data;
+        if (i == 0) {
+            obj->model[0] = func_8000B0A0_main(0x42000B, attr);
+            obj->model[1] = func_8000B0A0_main(0x42000F, attr2 | 4);
+            func_8001FA68_main(obj->model[1]);
+            obj->model[2] = func_8000B108_main(0x5D0008, attr | 4);
+        } else {
+            obj->model[0] = Hu3DModelLink(D_8010CAC0_mpiq[0]->model[0]);
+            obj->model[1] = Hu3DModelLink(D_8010CAC0_mpiq[0]->model[1]);
+            obj->model[2] = Hu3DModelLink(D_8010CAC0_mpiq[0]->model[2]);
+        }
+        func_8001C814_main(obj->model[0], 1, 1);
+        in[0] = D_8010C6A8_mpiq[i];
+        in[1] = 52.0f;
+        func_80012D0C_main(0, CZoom, in, out);
+        omSetTra(obj, out[0], out[1], 0.0f);
+        work->x = out[0];
+        work->y = out[1];
+        work->baseY = out[1];
+        work->flags = 0;
+        work->speed = 0.0f;
+        work->player = i;
+        work->unk24 = 0;
+        Hu3DModelPosSet(obj->model[1], work->x, work->y, 0.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80107774_mpiq);
 
 void func_80107C18_mpiq(s32 index) {
-    func_80107C50_mpiq_ObjData *data = D_8010CAC0_mpiq[index]->data;
+    MpiqPanelWork *data = D_8010CAC0_mpiq[index]->data;
 
-    data->unk10 |= 1;
-    data->unk08 = 4.0f;
-    data->unk18 = index;
+    data->flags |= 1;
+    data->speed = 4.0f;
+    data->player = index;
 }
 
 void func_80107C50_mpiq(s32 arg0) {
-    func_80107C50_mpiq_ObjData *temp_data = D_8010CAC0_mpiq[arg0]->data;
+    MpiqPanelWork *temp_data = D_8010CAC0_mpiq[arg0]->data;
 
-    temp_data->unk10 |= 8;
+    temp_data->flags |= 8;
 }
 
-typedef struct MpiqFlags {
-    /* 0x00 */ char unk00[0x10];
-    /* 0x10 */ s32 flags;
-    /* 0x14 */ s32 unk14;
-} MpiqFlags;
-
 void func_80107C74_mpiq(void) {
-    MpiqFlags *work;
+    MpiqPanelWork *work;
     f32 x;
     f32 y;
     f32 z;
@@ -584,7 +720,7 @@ void func_80107C74_mpiq(void) {
         z = D_8010CAC0_mpiq[i]->trans.z + 200.0f;
         work = D_8010CAC0_mpiq[i]->data;
         work->flags |= 0x10;
-        work->unk14 = 15;
+        work->timer = 15;
         Hu3DModelPosSet(D_8010CAC0_mpiq[i]->model[2], x, y, z);
         Hu3DModelScaleSet(D_8010CAC0_mpiq[i]->model[2], 1.0f, 1.0f, 1.0f);
         func_8001C258_main(D_8010CAC0_mpiq[i]->model[2], 4, 0);
@@ -667,7 +803,52 @@ void func_8010811C_mpiq(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108178_mpiq);
+void func_80108178_mpiq(void) {
+    f32 in[2];
+    f32 out[3];
+    omObjData *obj;
+    MpiqPlayerWork *work;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        obj = omAddObj(2, 5, 0, -1, func_80108494_mpiq);
+        D_8010CAD8_mpiq[i] = obj;
+        obj->data = HuMemAllocTag(sizeof(MpiqPlayerWork), 31000);
+        work = obj->data;
+        omSetSca(obj, 2.0f, 3.0f, 2.0f);
+        if (i == 0) {
+            obj->model[0] = func_8000B108_main(0x42000A, 0x6B9);
+            obj->model[1] = func_8000B108_main(0x420007, 0x6BD);
+            obj->model[2] = func_8000B108_main(0x420008, 0x6BD);
+            obj->model[3] = func_8000B108_main(0x420009, 0x6BD);
+            obj->model[4] = func_8000B108_main(0x420006, 0x6B9);
+        } else {
+            obj->model[0] = Hu3DModelLink(D_8010CAD8_mpiq[0]->model[0]);
+            obj->model[1] = Hu3DModelLink(D_8010CAD8_mpiq[0]->model[1]);
+            obj->model[2] = Hu3DModelLink(D_8010CAD8_mpiq[0]->model[2]);
+            obj->model[3] = Hu3DModelLink(D_8010CAD8_mpiq[0]->model[3]);
+            obj->model[4] = Hu3DModelLink(D_8010CAD8_mpiq[0]->model[4]);
+        }
+        work->unk38 = 0;
+        work->flags = 0;
+        in[0] = D_8010C6A8_mpiq[i];
+        in[1] = 180.0f;
+        func_80012D0C_main(0, CZoom, in, out);
+        omSetTra(obj, out[0], -144.0f, 0.0f);
+        omSetSca(obj, 2.0f, 4.0f, 2.0f);
+        work->x = out[0];
+        work->y[0] = 0.0f;
+        Hu3DModelPosSet(obj->model[4], out[0], work->y[0], 0.0f);
+        Hu3DModelScaleSet(obj->model[4], 2.0f, 1.0f, 2.0f);
+        for (j = 0; j < 3; j++) {
+            Hu3DModelScaleSet(obj->model[j + 1], 2.0f, 2.0f, 2.0f);
+            work->y[j + 1] = j * 50.0f - 44.0f;
+            Hu3DModelPosSet(obj->model[j + 1], out[0], work->y[j + 1], 0.0f);
+            work->scale[j] = 0.0f;
+        }
+    }
+}
 
 void func_80108494_mpiq(omObjData *obj) {
     MpiqPlayerWork *work;
@@ -792,7 +973,45 @@ void func_80108D10_mpiq(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80108E20_mpiq);
+void func_80108E20_mpiq(omObjData *obj) {
+    MpiqMarkWork *work = obj->data;
+    s32 i;
+
+    if (work->flags & 4) {
+        func_8000BB54_main(D_8010CAEC_mpiq[0]);
+    } else {
+        func_8000BB94_main(D_8010CAEC_mpiq[0]);
+    }
+    if (work->flags & 8) {
+        func_8000BB54_main(D_8010CAEC_mpiq[1]);
+    } else {
+        func_8000BB94_main(D_8010CAEC_mpiq[1]);
+    }
+    if (work->flags & 0x10) {
+        func_8000BB54_main(D_8010CAEC_mpiq[2]);
+    } else {
+        func_8000BB94_main(D_8010CAEC_mpiq[2]);
+    }
+    for (i = 0; i < 3; i++) {
+        func_8000BBD4_main(D_8010CAEC_mpiq[i], work->x, work->y);
+        func_8000BE5C_main(D_8010CAEC_mpiq[i], work->scale, work->scale);
+    }
+    if (work->flags & 1) {
+        work->scale += 0.2f;
+        if (work->scale >= 1.0f) {
+            work->scale = 1.0f;
+            work->flags &= ~1;
+        }
+    }
+    if (work->flags & 2) {
+        work->scale -= 0.2f;
+        if (work->scale <= 0.2f) {
+            work->scale = 0.2f;
+            work->flags &= ~0x1E;
+            D_8010C9C0_mpiq &= ~0x20;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_80109018_mpiq);
 
@@ -1387,7 +1606,56 @@ INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", D_8010C964_mpiq);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010BD1C_mpiq);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_21_mpiq/204F90", func_8010C2F0_mpiq);
+void func_8010C2F0_mpiq(void) {
+    s32 frames;
+    s32 state;
+    s32 i;
+    s32 set;
+    s32 flags;
+
+    D_8010CAF8_mpiq = 5;
+    frames = 30;
+    while (TRUE) {
+        if (D_8010C9C0_mpiq & 0x10) {
+            state = 1;
+            break;
+        }
+        if (D_8010C9C0_mpiq & 4) {
+            state = 2;
+            break;
+        }
+        HuPrcVSleep();
+    }
+    func_80037114_main(GMesCreate(0x1A, D_8010CAF8_mpiq, 160, 28), 154.0f, 28.0f);
+    while (D_8010CAF8_mpiq > 0) {
+        if (--frames == 0) {
+            frames = 30;
+            D_8010CAF8_mpiq--;
+        }
+        func_8003F578_main(D_8010CAF8_mpiq);
+        if (state == 1 && (D_8010C9C0_mpiq & 4)) {
+            D_8010CAF8_mpiq = 5;
+            frames = 30;
+            state = 3;
+        }
+        if (D_8010C6B8_mpiq != -1 || D_8010CAF8_mpiq == 0) {
+            break;
+        }
+        HuPrcVSleep();
+    }
+    set = D_8010C9C0_mpiq | 2;
+    flags = set & ~0x14;
+    D_8010C9C0_mpiq = flags;
+    D_8010C9C2_mpiq = 1;
+    if (D_8010CAF8_mpiq == 0) {
+        D_8010C9C0_mpiq = flags & ~0x34;
+        for (i = 0; i < 4; i++) {
+            func_800E12EC_minigame(D_800EC598_minigame[i], 1000.0f);
+        }
+    }
+    func_8003F5C0_main();
+    omDelPrcObj(NULL);
+}
 
 s32 func_8010C4C0_mpiq(s32 index) {
     s32 result = 0;
