@@ -1,7 +1,7 @@
 #include "common.h"
 double fabs(double);
 
-extern s32 D_8010DE5C_aces_high;
+extern omObjData *D_8010DE5C_aces_high;
 extern u16 D_8010DE88_aces_high;
 extern s16 D_8010DE96_aces_high;
 
@@ -13,7 +13,7 @@ extern Vec D_8010DEA8_aces_high;
 extern Vec D_8010DEB4_aces_high;
 extern Vec D_8010DEC0_aces_high;
 
-extern s32 D_8010DE60_aces_high;
+extern omObjData *D_8010DE60_aces_high;
 extern s16 D_8010DE8C_aces_high;
 extern s16 D_8010DE8E_aces_high;
 extern s16 D_8010DE90_aces_high;
@@ -157,7 +157,52 @@ void func_80105E44_aces_high(omObjData *obj) {
     obj->func = func_80105E84_aces_high;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80105E84_aces_high);
+extern u16 D_8010DC08_aces_high;
+extern s16 D_8010DE8A_aces_high;
+extern s16 D_8010DE8C_aces_high;
+extern s16 D_8010DE96_aces_high;
+u8 func_800E6F40_minigame(void);
+void func_800E6F0C_minigame(s32);
+void func_8010CD88_aces_high(omObjData *);
+void func_8010CE5C_aces_high(omObjData *);
+void func_8010DB20_aces_high(void);
+
+void func_80105E84_aces_high(omObjData *obj) {
+    if (D_8010DC08_aces_high == 0) {
+        switch (func_800E6F40_minigame()) {
+            case 0:
+                if (D_8010DE5C_aces_high == NULL) {
+                    D_8010DE88_aces_high = 0;
+                    D_8010DE5C_aces_high = omAddObj(4, 0, 0, -1, func_8010CD88_aces_high);
+                }
+                break;
+            case 1:
+                break;
+            case 2:
+                if (D_8010DE8C_aces_high < 2) {
+                    func_800E6F0C_minigame(3);
+                }
+                break;
+            case 3:
+                if (D_8010DE60_aces_high == NULL) {
+                    D_8010DE8A_aces_high = 0;
+                    D_8010DE60_aces_high = omAddObj(4, 0, 0, -1, func_8010CE5C_aces_high);
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                WipeCreateOut(0, 20);
+                HuAudFXStop(D_8010DE96_aces_high);
+                HuAudSeqFadeOut(30);
+                func_8004AB0C_main(30);
+                D_8010DC08_aces_high = 1;
+                break;
+        }
+    } else if (WipeStatGet() == 0) {
+        func_8010DB20_aces_high();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_80105FC8_aces_high);
 
@@ -555,7 +600,6 @@ void func_8010ACE0_aces_high(omObjData *obj) {
     CZoomM[work->cam] = 2700.0f;
     CRotM[work->cam].x = 90.0f;
 }
-
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_17_aces_high/1C4280", func_8010AD4C_aces_high);
 

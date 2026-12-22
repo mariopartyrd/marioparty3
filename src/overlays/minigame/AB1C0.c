@@ -28,8 +28,6 @@ extern s16 D_800CDA7C_main[];
 extern u16 D_800D5558_main[];
 extern s32 fontcolor;
 
-void func_800DA540_minigame(s32, s32, s32);
-
 extern Vec D_800EBDD0_minigame;
 
 extern s16 D_800EB736_minigame;
@@ -124,14 +122,53 @@ s32 func_800DA2E0_minigame(Vec *pos, s16 *indices, MinigameVtx16 *verts, Vec *no
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DA540_minigame);
+f32 func_8002048C_main(f32, f32, MinigameVtx16 *, MinigameVtx16 *);
+
+s32 func_800DA540_minigame(Vec *pos, s16 *indices, MinigameVtx16 *verts) {
+    f32 x;
+    f32 z;
+    s32 count;
+    MinigameVtx16 *a;
+    MinigameVtx16 *b;
+    s32 next;
+    s32 i;
+
+    if (((u16)*indices & 0x3F00) > 0x200) {
+        return 0;
+    }
+    x = pos->x;
+    z = pos->z;
+    count = ((u16)*indices >> 14) + 2;
+    indices++;
+
+    if (func_8002048C_main(x, z, &verts[indices[0]], &verts[indices[1]]) > 0.0f) {
+        for (i = 1; i < count; i++) {
+            next = (i + 1) % count;
+            a = &verts[indices[i]];
+            b = &verts[indices[next]];
+            if (func_8002048C_main(x, z, a, b) < 0.0f) {
+                return 0;
+            }
+        }
+    } else {
+        for (i = 1; i < count; i++) {
+            next = (i + 1) % count;
+            a = &verts[indices[i]];
+            b = &verts[indices[next]];
+            if (func_8002048C_main(x, z, a, b) > 0.0f) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DA768_minigame);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DB628_minigame);
 
 void func_800DB704_minigame(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_800DA540_minigame(arg3, arg1 - 2, arg2);
+    func_800DA540_minigame((Vec *)arg3, (s16 *)(arg1 - 2), (MinigameVtx16 *)arg2);
 }
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/AB1C0", func_800DB724_minigame);

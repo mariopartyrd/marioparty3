@@ -35,7 +35,12 @@ void func_801089EC_game_guys_roulette(omObjData *);
 void func_80108D20_game_guys_roulette(s32, s32);
 void func_80105E10_game_guys_roulette(u8 *);
 void func_80105F70_game_guys_roulette(void);
-extern u8 D_8010AAD6_game_guys_roulette[];
+typedef struct RouletteResult {
+    /* 0x00 */ u8 player;
+    /* 0x01 */ char unk01[5];
+    /* 0x06 */ u16 coins;
+} RouletteResult;
+extern RouletteResult D_8010AAD6_game_guys_roulette;
 void func_80106428_game_guys_roulette(omObjData *);
 void func_801068E8_game_guys_roulette(omObjData *);
 void func_801069DC_game_guys_roulette(omObjData *);
@@ -101,7 +106,6 @@ void func_80105BD8_game_guys_roulette(void) {
     func_80060EA8_main(D_8010AADE_game_guys_roulette, 1);
 }
 
-
 void func_80105C40_game_guys_roulette(void) {
     Hu3DAnimInit(32);
     func_800142A0_main(32);
@@ -116,7 +120,7 @@ void func_80105C40_game_guys_roulette(void) {
 
 void func_80105CD0_game_guys_roulette(omObjData *obj) {
     func_80108D20_game_guys_roulette(160, 86);
-    func_80105E10_game_guys_roulette(D_8010AAD6_game_guys_roulette);
+    func_80105E10_game_guys_roulette(&D_8010AAD6_game_guys_roulette);
     func_80105F70_game_guys_roulette();
     D_8010A910_game_guys_roulette = omAddObj(0, 10, 10, -1, func_80106428_game_guys_roulette);
     D_8010A918_game_guys_roulette = omAddObj(1, 10, 10, -1, func_801068E8_game_guys_roulette);
@@ -313,9 +317,9 @@ void func_80107B20_game_guys_roulette(void) {
             if (D_8010AB58_game_guys_roulette == 1) {
                 HuAudFXPlay(0x514);
                 if (D_8010AB51_game_guys_roulette == 5) {
-                    omVibrate(D_8010AAD6_game_guys_roulette[0], 30, 0, 30);
+                    omVibrate(D_8010AAD6_game_guys_roulette.player, 30, 0, 30);
                 } else {
-                    omVibrate(D_8010AAD6_game_guys_roulette[0], 2, 2, 20);
+                    omVibrate(D_8010AAD6_game_guys_roulette.player, 2, 2, 20);
                 }
             } else {
                 HuAudFXPlay(0x518);
@@ -440,7 +444,21 @@ void func_80108480_game_guys_roulette(void) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801085A4_game_guys_roulette);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_42_game_guys_roulette/2FC270", func_801088B0_game_guys_roulette);
+extern u8 D_8010A6A4_game_guys_roulette[];
+void func_80108998_game_guys_roulette(void);
+
+void func_801088B0_game_guys_roulette(omObjData *obj) {
+    GwPlayer[D_8010AAD6_game_guys_roulette.player].gameCoin = D_8010AAD6_game_guys_roulette.coins;
+    if (D_8010AB58_game_guys_roulette == 1) {
+        GwPlayer[D_8010AAD6_game_guys_roulette.player].bonusCoin = D_8010A6A4_game_guys_roulette[D_8010AB51_game_guys_roulette];
+    } else if (D_8010AB58_game_guys_roulette == 0) {
+        GwPlayer[D_8010AAD6_game_guys_roulette.player].bonusCoin = 0;
+    }
+    WipeCreateOut(0, 20);
+    HuAudSeqFadeOut(30);
+    func_8004AB0C_main(30);
+    obj->func = (void (*)(omObjData *))func_80108998_game_guys_roulette;
+}
 
 void func_80108998_game_guys_roulette(void) {
     if (WipeStatGet() == 0) {

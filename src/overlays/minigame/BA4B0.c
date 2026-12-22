@@ -62,7 +62,7 @@ extern s16 D_800D6B62_main;
 
 void func_800E7930_minigame(s16, s16, s16, s16, s16, s16);
 void func_800E7E08_minigame(s16, MgBoardWork *);
-s16 func_800E905C_minigame(s16);
+s16 func_800E905C_minigame(s16 player);
 void func_8005BF70_main(s16, s16);
 
 typedef struct {
@@ -91,9 +91,100 @@ void func_800E7930_minigame(s16 group, s16 index, s16 spr, s16 prio, s16 x, s16 
     func_80054904_main(group, index, x, y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7A2C_minigame);
+extern u8 D_800EBAD4_minigame[];
+extern u8 D_800EBACC_minigame[];
+extern MgBoardPos D_800EBAA0_minigame[];
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7BCC_minigame);
+s16 func_800E7A2C_minigame(u8 *marks, s16 second, s16 start, s16 end, MgBoardSpr *a, MgBoardSpr *b, MgBoardWork *w) {
+    u8 *order;
+    u16 grp;
+    u16 *spr;
+    u16 s;
+    s16 x;
+    s16 y;
+    u16 x0;
+    u16 y0;
+    s32 i;
+    s16 ret;
+    s16 m;
+
+    order = (second) ? D_800EBAD4_minigame : D_800EBACC_minigame;
+    grp = w->grp;
+    spr = (u16 *)w->spr2;
+    x0 = w->param->x;
+    y0 = w->param->y;
+    ret = -1;
+    for (i = start; i < end; i++, order++, b++, a++) {
+        m = marks[*order] - 1;
+        if (m < 0) {
+            ret = i;
+            break;
+        }
+        a->fade = 1;
+        a->unk0A = 1;
+        s = spr[(s16)m];
+        b->pos = D_800EBAA0_minigame[i];
+        x = x0 + b->pos.x;
+        y = y0 + b->pos.y;
+        func_800E7930_minigame(grp, i + 0x10, s, 0x4B0, x, y);
+        b->fade = 1;
+        b->unk0A = 1;
+    }
+    return ret;
+}
+
+s16 func_800E7BCC_minigame(MgBoardWork *w) {
+    u8 cnt[4];
+    u8 *marks;
+    u8 rank;
+    s32 i;
+    s16 k;
+    s16 n;
+    s16 y;
+    s16 grp;
+    u16 x;
+    u16 x0;
+    s16 c;
+
+    for (i = 0; i < 4; i++) {
+        cnt[i] = 0;
+    }
+    if (w->unk118 < 0) {
+        rank = GwStory.unkF;
+        marks = GwStory.unk3;
+    } else {
+        rank = GwStory.unk58[w->unk118];
+        marks = GwStory.unk10[w->unk118];
+    }
+    if (rank != 0) {
+        cnt[rank - 1]++;
+    }
+    for (i = 0; i < 12; i++, marks++) {
+        if (*marks != 0) {
+            cnt[*marks - 1]++;
+        }
+    }
+    y = w->param->y - 8;
+    x0 = w->param->x - 54;
+    n = 0;
+    grp = w->grp2;
+    for (k = 3; k >= 0; k--, y += 14) {
+        x = x0;
+        c = cnt[k];
+        for (i = 0; i < c; i++, x += 12) {
+            func_80054904_main(grp, n, x, y);
+            func_80055458_main(grp, n, 0);
+            HuSprAttrReset(grp, n, 0x8000);
+            n++;
+        }
+    }
+    for (k = n; k < 13; k++) {
+        HuSprAttrSet(grp, k, 0x8000);
+    }
+    w->winFade[5] = 1;
+    w->grp2Fade = 1;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E7E08_minigame);
 
@@ -530,7 +621,50 @@ void func_800E9004_minigame(Process *process, s16 state) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E905C_minigame);
+extern u8 D_800EBAE4_minigame[];
+extern u8 D_800EBADC_minigame[];
+extern u8 D_800EBAEC_minigame[];
+
+s16 func_800E905C_minigame(s16 player) {
+    u8 *rank;
+    u8 *marks;
+    s16 sum;
+    s32 i;
+    s16 j;
+
+    if (player >= 6) {
+        return -1;
+    }
+    if (player < 0) {
+        rank = &GwStory.unkF;
+        marks = GwStory.unk3;
+    } else {
+        rank = &GwStory.unk58[player];
+        marks = GwStory.unk10[player];
+    }
+    if (*rank == 0) {
+        return -1;
+    }
+    if (*rank > 4) {
+        *rank = 4;
+    }
+    sum = D_800EBAE4_minigame[*rank];
+    for (i = 0; i < 12; i++, marks++) {
+        if (*marks == 0) {
+            return -1;
+        }
+        if (*marks > 4) {
+            *marks = 4;
+        }
+        sum += D_800EBADC_minigame[*marks];
+    }
+    for (j = 0; j < 4; j++) {
+        if (sum < D_800EBAEC_minigame[j]) {
+            break;
+        }
+    }
+    return j;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/BA4B0", func_800E9170_minigame);
 

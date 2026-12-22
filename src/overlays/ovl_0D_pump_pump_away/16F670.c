@@ -90,7 +90,7 @@ void func_8010FD94_pump_pump_away(omObjData *obj);
 typedef struct PumpPumpAwaySlot {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
+    /* 0x08 */ f32 unk_08;
     /* 0x0C */ omObjData *unk_0C;
 } PumpPumpAwaySlot; // sizeof 0x10
 
@@ -974,7 +974,37 @@ void func_80109B80_pump_pump_away(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_80109C30_pump_pump_away);
+void func_80109C30_pump_pump_away(omObjData *obj) {
+    PumpPumpAwaySlot *slot = &D_801117E0_pump_pump_away[obj->work[0]];
+
+    if (slot->unk_00 == -1) {
+        return;
+    }
+    switch (slot->unk_00) {
+        case 0:
+            break;
+        case 1:
+            func_8001C258_main(obj->model[0], 4, 0);
+            slot->unk_00 = 2;
+            break;
+        case 2:
+            slot->unk_04 -= 25;
+            if (slot->unk_04 > 0) {
+                func_8001F9E4_main(obj->model[0], slot->unk_04);
+                obj->trans.y -= slot->unk_08 * slot->unk_08;
+                obj->scale.x += 0.1;
+                obj->scale.y += 0.1;
+                obj->scale.z += 0.1;
+            } else {
+                func_8001C258_main(obj->model[0], 4, 4);
+                slot->unk_04 = 0xFF;
+                slot->unk_08 = 0.0f;
+                slot->unk_00 = 0;
+                obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+            }
+            break;
+    }
+}
 
 void func_80109D74_pump_pump_away(omObjData *obj) {
     PumpPumpAwaySlot *slot;
@@ -989,7 +1019,7 @@ void func_80109D74_pump_pump_away(omObjData *obj) {
     slot = &D_801117E0_pump_pump_away[obj->work[0]];
     slot->unk_00 = 0;
     slot->unk_04 = 0xFF;
-    *(f32 *)&slot->unk_08 = 0.0f;
+    slot->unk_08 = 0.0f;
     slot->unk_0C = obj;
 }
 
@@ -1300,7 +1330,36 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010C
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010C6E4_pump_pump_away);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010CBF0_pump_pump_away);
+void func_8010C6E4_pump_pump_away(omObjData *);
+
+void func_8010CBF0_pump_pump_away(void) {
+    omObjData *obj;
+    s32 i;
+    u32 v;
+
+    for (i = 0; i < 4; i++) {
+        obj = omAddObj(0x12C, 9, 0x3C, -1, func_8010C6E4_pump_pump_away);
+        switch (i) {
+            case 0:
+                v = 0;
+                break;
+            case 1:
+                v = 1;
+                break;
+            case 2:
+                v = 2;
+                break;
+            case 3:
+                v = 3;
+                break;
+            default:
+                v = 0;
+                break;
+        }
+        obj->work[0] = v;
+        obj->work[1] = GwPlayer[v].group;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_0D_pump_pump_away/16F670", func_8010CCBC_pump_pump_away);
 

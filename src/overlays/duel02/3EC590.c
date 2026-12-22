@@ -3073,7 +3073,36 @@ void func_8010EB98_duel02(s32 index) {
     func_800D90D0_name_81(D_80117638_duel02[index], 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/duel02/3EC590", func_8010EBC8_duel02);
+static inline GW_PLAYER *GetOpponent(void) {
+    return MBDGetPlayerStruct(GwSystem.current_player_index ^ 1);
+}
+
+s32 func_8010EBC8_duel02(void) {
+    GW_PLAYER *opponent = GetOpponent();
+    s8 cur = GwSystem.current_player_index;
+    s32 score = (5 - GwPlayer[cur].star) * 10;
+
+    if (mbWalkNum < 5) {
+        if (cur == 0) {
+            if (opponent->clink == 0) {
+                if (opponent->cidx - 6 == mbWalkNum) {
+                    score = 0;
+                }
+                if (opponent->cidx - 6 < mbWalkNum) {
+                    score += 20;
+                }
+            }
+        } else if (opponent->clink == 1) {
+            if (opponent->cidx - 6 == mbWalkNum) {
+                score = 0;
+            }
+            if (opponent->cidx - 6 < mbWalkNum) {
+                score += 20;
+            }
+        }
+    }
+    return score;
+}
 
 s16 func_8010ECB8_duel02(void) {
     GW_PLAYER *player = MBDGetPlayerStruct(-1);
