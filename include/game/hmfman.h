@@ -221,9 +221,10 @@ typedef struct {
     /* 0x0C */ f32 unk0C;
     /* 0x10 */ char unk10[8];
     /* 0x18 */ void (*unk18)(s16);
-    /* 0x1C */ char unk1C[0x3C];
+    /* 0x1C */ char unk1C[0xC];
+    /* 0x28 */ Vec unk28[4];
     /* 0x58 */ HmfModelData_UnkBC_Unk58_Struct *unk58;
-} HmfModelData_UnkBC_Struct; // Size unknown
+} HmfModelData_UnkBC_Struct; // size: 0x5C
 
 typedef struct HmfModel {
     /* 0x00 */ s8 unk00;

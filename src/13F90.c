@@ -1,6 +1,119 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/13F90", func_80013390_main);
+typedef struct UnkEnvGroup {
+    /* 0x00 */ u8 count;
+    /* 0x01 */ char unk01[3];
+    /* 0x04 */ s16 idx[4];
+    /* 0x0C */ Vec center;
+} UnkEnvGroup; // size: 0x18
+
+s16 func_8002C834_main(HmfData *, const char *);
+void func_80013D44_main(s16 arg0);
+void func_80013D4C_main(s16 arg0);
+void func_80013FB4_main(s16 arg0);
+
+// Set up a particle effect on a model's quads (or only on those of the named object). mode picks the
+// built-in update function, or -1 to use the caller's own.
+void func_80013390_main(s16 model, s16 mode, const char *name, void (*func)(s16)) {
+    HmfData *hmf;
+    HmfModel *m;
+    HmfModelData_UnkBC_Struct *fx;
+    HmfModelData_UnkBC_Unk58_Struct *e;
+    UnkEnvGroup *grp;
+    Vtx *vtx;
+    s16 *order;
+    s32 start;
+    s32 count;
+    s16 temp; // swap temporary, vertex index, then shuffled particle number
+    s16 i;
+    s16 a;
+    s16 b;
+    s16 side;
+    f32 yaw;
+    f32 pitch;
+    f32 s;
+    f32 c;
+
+    m = &HmfModelData[model];
+    hmf = m->hmf;
+    func_8001C258_main(model, 0x1000000, 0x1000000);
+    fx = HuMemAllocTag(sizeof(HmfModelData_UnkBC_Struct), (s16)(hmf->unk0E + 1));
+    m->unkBC = fx;
+    e = HuMemAllocTag(hmf->unk1A * sizeof(HmfModelData_UnkBC_Unk58_Struct), (s16)(hmf->unk0E + 1));
+    fx->unk58 = e;
+    if (mode == -1) {
+        fx->unk18 = func;
+    }
+    fx->unk02 = 0;
+    fx->unk04 = 0;
+    fx->unk08 = fx->unk0C = 0.0f;
+    if (name != NULL) {
+        fx->unk00 = func_8002C834_main(HmfModelData[model].hmf, name);
+        start = (s16)hmf->unk60[fx->unk00].unk2C;
+        count = (s16)hmf->unk60[fx->unk00].unk2E;
+    } else {
+        fx->unk00 = -1;
+        start = 0;
+        count = hmf->unk1A;
+    }
+
+    order = HuMemAlloc(hmf->unk1A * sizeof(s16));
+    for (i = 0; i < count; i++) {
+        order[i] = i;
+    }
+    for (i = 0; i < 200; i++) {
+        // rand8 returns an int here: the target does not mask the result to 8 bits
+        a = (((s32 (*)(void))rand8)() * hmf->unk1A) >> 8;
+        b = (((s32 (*)(void))rand8)() * hmf->unk1A) >> 8;
+        temp = order[a];
+        order[a] = order[b];
+        order[b] = temp;
+    }
+
+    grp = &((UnkEnvGroup *)hmf->unkB0)[start];
+    for (temp = 0; temp < grp->count; temp++) {
+        vtx = &((Vtx *)hmf->unk40)[grp->idx[temp]];
+        fx->unk28[temp].x = vtx->v.ob[0] - grp->center.x;
+        fx->unk28[temp].y = vtx->v.ob[1] - grp->center.y;
+        fx->unk28[temp].z = vtx->v.ob[2] - grp->center.z;
+    }
+
+    if (mode != -1) {
+        switch (mode) {
+            case 0:
+                fx->unk18 = func_80013D44_main;
+                break;
+            case 1:
+                fx->unk18 = func_80013D4C_main;
+                break;
+            case 2:
+                fx->unk18 = func_80013FB4_main;
+                break;
+        }
+        side = HuSqrtf(count);
+        for (i = 0; i < count; i++) {
+            e->unk04 = 1.0f;
+            e->unk0C = e->unk10 = e->unk14 = 0.0f;
+            temp = order[i];
+            yaw = 360.0f / side * (temp % side);
+            s = sindf(yaw);
+            pitch = 180.0f / side * (temp / side);
+            e->unk18 = e->unk24 = s * sindf(pitch);
+            e->unk1C = e->unk28 = cosdf(pitch);
+            c = cosdf(yaw);
+            e->unk20 = e->unk2C = c * sindf(pitch);
+            e->unk08 = 1.0f;
+            e++;
+        }
+    } else {
+        for (i = 0; i < count; i++) {
+            e->unk0C = e->unk10 = e->unk14 = e->unk08 = e->unk18 = e->unk1C = e->unk20 = 0.0f;
+            e++;
+        }
+    }
+    HuMemFree(hmf->unk40);
+    HuMemFree(order);
+}
 
 void func_800138EC_main(s16 arg0, s32 arg1, s32 arg2) {
     HmfModelData[arg0].unkBC->unk04 = arg2 | (HmfModelData[arg0].unkBC->unk04 & ~arg1);
@@ -25,12 +138,6 @@ typedef struct UnkEnvBC {
     /* 0x28 */ Vec dirs[4];
     /* 0x58 */ HmfModelData_UnkBC_Unk58_Struct *lights;
 } UnkEnvBC;
-
-typedef struct UnkEnvGroup {
-    /* 0x00 */ u8 count;
-    /* 0x01 */ char unk01[3];
-    /* 0x04 */ s16 idx[10];
-} UnkEnvGroup; // size: 0x18
 
 extern u8 D_800CD6A6_main;
 extern u8 D_800D2008_main;
@@ -126,7 +233,7 @@ void func_800139AC_main(s16 model, s16 obj) {
     }
 }
 
-void func_80013D44_main(void) {
+void func_80013D44_main(s16 arg0) {
 }
 
 void func_80013D4C_main(s16 arg0) {
