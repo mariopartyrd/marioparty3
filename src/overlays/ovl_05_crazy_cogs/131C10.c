@@ -199,6 +199,25 @@ typedef struct CogsWobble {
 } CogsWobble;
 extern CogsWobble D_8010DE28_crazy_cogs[][2];
 s8 func_80109A44_crazy_cogs(omObjData *);
+extern s8 D_8010DE70_crazy_cogs[][6];
+
+extern s8 D_8010B9A0_crazy_cogs;
+void func_80107E00_crazy_cogs(omObjData *);
+void func_80108464_crazy_cogs(omObjData *);
+#define COGS_IABS(x) ((x) < 0 ? -(x) : (x))
+
+extern s16 D_8010DE66_crazy_cogs;
+extern s16 D_8010DE62_crazy_cogs;
+extern s16 D_8010DE20_crazy_cogs;
+extern u8 D_8010B991_crazy_cogs[];
+extern u8 D_8010DE10_crazy_cogs[];
+
+extern s16 D_8010DE62_crazy_cogs;
+extern f32 D_8010B88C_crazy_cogs[];
+
+extern s8 D_8010DE6A_crazy_cogs[];
+
+extern s32 D_8010DE18_crazy_cogs[2];
 
 void func_801059A0_crazy_cogs(void) {
     func_8010B6E0_crazy_cogs();
@@ -969,7 +988,89 @@ void func_80107D58_crazy_cogs(omObjData *obj) {
     obj->work[2] = (obj->work[2] + 1) % 11;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80107E00_crazy_cogs);
+void func_80107E00_crazy_cogs(omObjData *obj) {
+    CogsSlotFull84 *slot = &D_8010B9F0_crazy_cogs[obj->work[1] + 5];
+    CogsSlotFull84 *rider = &D_8010B9F0_crazy_cogs[obj->work[1] + 25];
+
+    switch (slot->unk4[7]) {
+        case 0:
+            if (++slot->unk4[9] == 20) {
+                slot->unk4[7] = 1;
+                slot->unk4[9] = 0;
+                D_8010DE60_crazy_cogs = 1;
+                func_80106034_crazy_cogs(rider->obj, 2, 2);
+            }
+            break;
+        case 1:
+            rider->obj->rot.y = D_8010B88C_crazy_cogs[rider->unk4[0]];
+            func_80107D58_crazy_cogs(obj);
+            if (++slot->unk4[9] == 40) {
+                slot->unk4[7] = 4;
+                slot->unk4[9] = 0;
+                D_8010DE60_crazy_cogs = 2;
+            }
+            break;
+        case 2:
+            rider->obj->rot.y = func_801059BC_crazy_cogs(D_8010B88C_crazy_cogs[rider->unk4[0]], -180.0f);
+            func_80107D58_crazy_cogs(obj);
+            if (++slot->unk4[9] == 40) {
+                slot->unk4[7]++;
+                slot->unk4[9] = 0;
+                D_8010DE60_crazy_cogs = 1;
+            }
+            break;
+        case 3:
+            rider->obj->rot.y = D_8010B88C_crazy_cogs[rider->unk4[0]];
+            func_80107D58_crazy_cogs(obj);
+            if (++slot->unk4[9] == 30) {
+                slot->unk4[7]++;
+                slot->unk4[9] = 0;
+                D_8010DE60_crazy_cogs = 2;
+            }
+            break;
+        case 4:
+            rider->obj->rot.y = func_801059BC_crazy_cogs(D_8010B88C_crazy_cogs[rider->unk4[0]], -180.0f);
+            func_80107D58_crazy_cogs(obj);
+            if (++slot->unk4[9] == 30) {
+                slot->unk4[7]++;
+                slot->unk4[9] = 0;
+                D_8010DE60_crazy_cogs = 0;
+                obj->trans.x = rider->obj->trans.x;
+                obj->trans.y = rider->obj->trans.y;
+                obj->trans.z = rider->obj->trans.z;
+                func_8001C258_main(obj->model[0], 4, 0);
+                func_8001C258_main(obj->model[1], 4, 0);
+                func_8001C258_main(rider->obj->model[0], 4, 4);
+                func_8001C258_main(rider->obj->model[1], 4, 4);
+            }
+            break;
+        case 5:
+            switch (rider->unk4[0]) {
+                case 0:
+                    D_800D20A1_main[obj->work[3]] = -67;
+                    break;
+                case 1:
+                    D_800CBB6E_main[obj->work[3]] = 60;
+                    D_800D20A1_main[obj->work[3]] = 30;
+                    break;
+                case 2:
+                    D_800CBB6E_main[obj->work[3]] = -60;
+                    D_800D20A1_main[obj->work[3]] = 30;
+                    break;
+            }
+            if (++slot->unk4[9] == 18) {
+                slot->unk4[7] = 0;
+                D_8010DE62_crazy_cogs = 1;
+            }
+            break;
+        case 6:
+            if (++slot->unk4[9] == 30) {
+                slot->unk4[7] = 0;
+                D_8010DE62_crazy_cogs = 1;
+            }
+            break;
+    }
+}
 
 void func_80108190_crazy_cogs(omObjData *obj) {
     CogsSlotFull84 *slot = &D_8010BC84_crazy_cogs[obj->work[1]];
@@ -1015,9 +1116,116 @@ void func_80108190_crazy_cogs(omObjData *obj) {
     Hu3DModelPosSet(obj->model[1], obj->trans.x, func_80105BD0_crazy_cogs(obj), obj->trans.z);
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80108464_crazy_cogs);
+void func_80108464_crazy_cogs(omObjData *obj) {
+    s8 *stick = D_8010DE70_crazy_cogs[obj->work[1]];
+    CogsSlotFull84 *slot = &D_8010BC84_crazy_cogs[obj->work[1]];
+    CrazyCogsObjSlot84 *cog;
+    omObjData *other;
+    s16 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_801087B8_crazy_cogs);
+    if (++stick[0] >= stick[1]) {
+        stick[0] = 0;
+        stick[1] = func_80105B7C_crazy_cogs(30) + 10;
+        stick[2] = func_80105B7C_crazy_cogs(20) + 30;
+        if (func_80105B7C_crazy_cogs(2) == 1) {
+            stick[2] *= 1;
+        } else {
+            stick[2] = -stick[2];
+        }
+        slot->unk4[4] = 0;
+    }
+    if (++stick[3] >= stick[4]) {
+        stick[3] = 0;
+        stick[4] = func_80105B7C_crazy_cogs(30) + 10;
+        stick[5] = func_80105B7C_crazy_cogs(20) + 30;
+        if (func_80105B7C_crazy_cogs(2) == 1) {
+            stick[5] *= 1;
+        } else {
+            stick[5] = -stick[5];
+        }
+        slot->unk4[4] = 0;
+    }
+    if (slot->unk4[4] == 0 && slot->unk4[8] != 0) {
+        for (i = 0; i < 7; i++) {
+            cog = &D_8010BE10_crazy_cogs[i];
+            if (cog->unk04 != 0) {
+                other = cog->obj;
+                if (slot->unk4[8] + other->trans.x > obj->trans.x && other->trans.x - slot->unk4[8] < obj->trans.x && slot->unk4[8] + other->trans.z > obj->trans.z && other->trans.z - slot->unk4[8] < obj->trans.z) {
+                    if (obj->trans.x >= 0.0f && obj->trans.z < 0.0f) {
+                        stick[2] = -40;
+                        stick[5] = -40;
+                    } else if (obj->trans.x >= 0.0f && obj->trans.z >= 0.0f) {
+                        stick[2] = -40;
+                        stick[5] = 40;
+                    } else if (obj->trans.x < 0.0f && obj->trans.z >= 0.0f) {
+                        stick[2] = 40;
+                        stick[5] = 40;
+                    } else if (obj->trans.x < 0.0f && obj->trans.z < 0.0f) {
+                        stick[2] = 40;
+                        stick[5] = -40;
+                    }
+                    stick[0] = stick[3] = 0;
+                    stick[1] = stick[4] = 17;
+                    slot->unk4[4] = 1;
+                }
+            }
+        }
+    }
+    D_800CBB6E_main[obj->work[3]] = stick[2];
+    D_800D20A1_main[obj->work[3]] = stick[5];
+}
+
+void func_801087B8_crazy_cogs(omObjData *obj) {
+    CogsSlotFull84 *slot = &D_8010BC84_crazy_cogs[obj->work[1]];
+    func_800E1BA8_minigame_ObjData *data = obj->data;
+
+    if (slot->unk4[5] != 0) {
+        func_80108190_crazy_cogs(obj);
+        return;
+    }
+    if (((s8 *)D_8010B9E3_crazy_cogs)[obj->work[0]] != 0) {
+        if (!(GwPlayer[obj->work[0]].stat & 1)) {
+            omVibrate((s16)obj->work[0], 10, 0, 10);
+        }
+        D_8010B9E3_crazy_cogs[obj->work[0]] = 0;
+    }
+    if (D_8010B99C_crazy_cogs != 2) {
+        func_80105B04_crazy_cogs(obj->work[0]);
+        if (D_8010B99C_crazy_cogs == 0) {
+            func_80107E00_crazy_cogs(obj);
+        }
+        if (D_8010B99C_crazy_cogs == 3) {
+            data->unk3C = 0;
+            data->unk40 = 0;
+        }
+        if (D_8010B9A0_crazy_cogs > 0) {
+            func_800E5690_minigame(obj, 0xD);
+            func_80045ED0_main((D_8010B810_crazy_cogs[GwPlayer[obj->work[0]].chr] << 0x10) | 0x30);
+        }
+    } else {
+        if (GwPlayer[obj->work[0]].stat & 1) {
+            func_80108464_crazy_cogs(obj);
+        }
+        switch (D_8010DE60_crazy_cogs) {
+            case 0:
+                break;
+            case 1:
+                func_80107CA8_crazy_cogs(&obj->trans.x, &obj->trans.z, -3.3f);
+                if (COGS_IABS(D_800CBB6E_main[obj->work[3]]) < 20 && COGS_IABS(D_800D20A1_main[obj->work[3]]) < 20) {
+                    data->unk3C = func_801059BC_crazy_cogs(data->unk3C, -3.3f);
+                }
+                break;
+            case 2:
+                func_80107CA8_crazy_cogs(&obj->trans.x, &obj->trans.z, 3.3f);
+                if (COGS_IABS(D_800CBB6E_main[obj->work[3]]) < 20 && COGS_IABS(D_800D20A1_main[obj->work[3]]) < 20) {
+                    data->unk3C = func_801059BC_crazy_cogs(data->unk3C, 3.3f);
+                }
+                break;
+        }
+    }
+    func_800DDD94_minigame(obj);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+}
 
 typedef struct CogsObjData {
     /* 0x00 */ char unk00[0xEC];
@@ -1025,11 +1233,11 @@ typedef struct CogsObjData {
 } CogsObjData;
 extern s32 D_800A178C_main[][6];
 extern s32 D_800EBE24_minigame;
-extern u8 D_8010DE70_crazy_cogs[][6];
+extern s8 D_8010DE70_crazy_cogs[][6];
 void func_801087B8_crazy_cogs(omObjData *);
 
 void func_80108B0C_crazy_cogs(omObjData *obj) {
-    u8 *flags;
+    s8 *flags;
     CogsSlotFull84 *slot;
     s32 m0;
     s32 m1;
@@ -1179,7 +1387,93 @@ void func_80109298_crazy_cogs(omObjData *src) {
     D_8010B996_crazy_cogs = (D_8010B996_crazy_cogs + 1) % 5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80109388_crazy_cogs);
+void func_80109388_crazy_cogs(omObjData *obj) {
+    CogsSlotFull84 *slot = &D_8010B9F0_crazy_cogs[obj->work[0] + 8];
+    s32 ofs;
+
+    if (obj->work[0] < 7) {
+        if (obj->trans.x > 0.0f) {
+            if (obj->trans.z > -50.0f) {
+                D_8010DE6A_crazy_cogs[3] = 1;
+            } else {
+                D_8010DE6A_crazy_cogs[1] = 1;
+            }
+        } else {
+            if (obj->trans.z > -50.0f) {
+                D_8010DE6A_crazy_cogs[2] = 1;
+            } else {
+                D_8010DE6A_crazy_cogs[0] = 1;
+            }
+        }
+    }
+    obj->trans.x = slot->unk44.x;
+    obj->trans.y = slot->unk44.y;
+    if (obj->work[0] == 9) {
+        slot->unk18[0] = func_80105B7C_crazy_cogs(5);
+        if (func_80105B7C_crazy_cogs(2)) {
+            slot->unk18[0] = 0.0f - slot->unk18[0];
+        }
+        obj->trans.z = -1300.0f;
+    } else {
+        obj->trans.x = slot->unk44.x;
+        obj->trans.z = 0.0f;
+    }
+    D_8010DE88_crazy_cogs[obj->work[0]] = 0.1f;
+    slot->unk4[0] = 0;
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C258_main(obj->model[1], 4, 4);
+    if (obj->work[0] < 4) {
+        ofs = func_80105B7C_crazy_cogs(54);
+        ofs = ofs * 10 + func_80105B7C_crazy_cogs(100);
+        if (func_80105B7C_crazy_cogs(2)) {
+            obj->trans.x += ofs;
+        } else {
+            obj->trans.x -= ofs;
+        }
+    } else if ((obj->work[0] < 3) & (obj->work[0] < 7)) {
+        ofs = func_80105B7C_crazy_cogs(20);
+        ofs = ofs * 10 + func_80105B7C_crazy_cogs(100);
+        if (func_80105B7C_crazy_cogs(2)) {
+            obj->trans.x += ofs;
+        } else {
+            obj->trans.x -= ofs;
+        }
+        ofs = func_80105B7C_crazy_cogs(20);
+        ofs = ofs * 10 + func_80105B7C_crazy_cogs(100);
+        if (func_80105B7C_crazy_cogs(2)) {
+            obj->trans.z += ofs;
+        } else {
+            obj->trans.z -= ofs;
+        }
+    } else if ((obj->work[0] == 7) & (obj->work[0] == 8)) {
+        ofs = func_80105B7C_crazy_cogs(20);
+        ofs = ofs * 10 + func_80105B7C_crazy_cogs(100);
+        if (obj->work[0] == 7) {
+            obj->trans.x -= ofs;
+        } else {
+            obj->trans.x += ofs;
+        }
+        ofs = func_80105B7C_crazy_cogs(30) * 10;
+        if (func_80105B7C_crazy_cogs(3)) {
+            obj->trans.z += (f32)ofs + (f32)func_80105B7C_crazy_cogs(200);
+        } else {
+            obj->trans.z -= ofs;
+        }
+    } else if (obj->work[0] == 9) {
+        ofs = func_80105B7C_crazy_cogs(150);
+        if (func_80105B7C_crazy_cogs(2)) {
+            obj->trans.x -= ofs;
+        } else {
+            obj->trans.x += ofs;
+        }
+        ofs = func_80105B7C_crazy_cogs(150);
+        if (func_80105B7C_crazy_cogs(2)) {
+            obj->trans.z += ofs;
+        } else {
+            obj->trans.z -= ofs;
+        }
+    }
+}
 
 void func_801097EC_crazy_cogs(omObjData *obj) {
     s16 hits[4];
@@ -1329,7 +1623,101 @@ void func_80109D44_crazy_cogs(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_80109F64_crazy_cogs);
+void func_80109F64_crazy_cogs(omObjData *obj) {
+    CogsSlotFull84 *slot = &D_8010B9F0_crazy_cogs[obj->work[0] + 8];
+    f32 speed;
+    f32 angle;
+
+    if (obj->work[0] == 0) {
+        obj->model[0] = func_8000B0A0_main(0xA0062, 0x89);
+        func_8001C448_main(obj->model[0]);
+        func_8001C514_main(obj->model[0]);
+        obj->model[1] = func_8000B0A0_main(0, 0x14C9);
+        func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+        func_8001C448_main(obj->model[1]);
+        func_8001C514_main(obj->model[1]);
+        func_80088800_main(HmfModelData[obj->model[1]].mtx, 0.0f, 0.0f, 0.0f);
+        D_8010DE18_crazy_cogs[0] = obj->model[0];
+        D_8010DE18_crazy_cogs[1] = obj->model[1];
+    } else {
+        obj->model[0] = Hu3DModelLink(D_8010DE18_crazy_cogs[0]);
+        obj->model[1] = Hu3DModelLink(D_8010DE18_crazy_cogs[1]);
+    }
+    if (obj->work[0] < 4) {
+        angle = 60.0f;
+        speed = cosdf(0.0f) * cosdf(angle) * 36.0f;
+        slot->unk18[1] = sindf(angle) * 36.0f;
+        switch (obj->work[0]) {
+            case 0:
+            case 1:
+                slot->unk18[0] = 0.0f - speed;
+                slot->unk44.x = 0.0f - cosdf(0.0f) * cosdf(angle) * 2900.0f;
+                slot->unk50.y = 90.0f;
+                slot->unk50.z = 300.0f;
+                break;
+            case 2:
+            case 3:
+                slot->unk18[0] = speed;
+                slot->unk44.x = cosdf(0.0f) * cosdf(angle) * 2900.0f;
+                slot->unk50.y = 270.0f;
+                slot->unk50.z = angle;
+                break;
+        }
+        slot->unk44.y = sindf(angle) * 2900.0f;
+    } else if (obj->work[0] < 7) {
+        slot->unk18[0] = 0.0f;
+        slot->unk18[1] = 36.0f;
+        slot->unk44.x = 0.0f;
+        slot->unk44.y = 2900.0f;
+        slot->unk50.x = 90.0f;
+    }
+    if (obj->work[0] == 7) {
+        slot->unk18[0] = 45.0f;
+        slot->unk18[1] = 45.0f;
+        slot->unk44.x = 1400.0f;
+        slot->unk44.y = 2000.0f;
+        slot->unk44.z = 0.0f;
+        slot->unk50.y = 270.0f;
+        slot->unk50.z = 45.0f;
+    }
+    if (obj->work[0] == 8) {
+        slot->unk18[0] = -45.0f;
+        slot->unk18[1] = 45.0f;
+        slot->unk44.x = -1400.0f;
+        slot->unk44.y = 2000.0f;
+        slot->unk44.z = 0.0f;
+        slot->unk50.y = 90.0f;
+        slot->unk50.z = 315.0f;
+    }
+    if (obj->work[0] == 9) {
+        slot->unk18[0] = 5.0f;
+        slot->unk18[1] = 30.0f;
+        slot->unk44.x = 0.0f;
+        slot->unk44.y = 1800.0f;
+        slot->unk44.z = 0.0f;
+        slot->unk50.y = 0.0f;
+        slot->unk50.x = 30.0f;
+    }
+    obj->trans.x = slot->unk44.x;
+    obj->trans.y = slot->unk44.y;
+    obj->trans.z = slot->unk44.z;
+    obj->rot.x = slot->unk50.x;
+    obj->rot.y = slot->unk50.y;
+    obj->rot.z = slot->unk50.z;
+    obj->scale.x = obj->scale.y = obj->scale.z = 1.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    Hu3DModelRotSet(obj->model[0], obj->rot.x, obj->rot.y, obj->rot.z);
+    Hu3DModelScaleSet(obj->model[0], obj->scale.x, obj->scale.y, obj->scale.z);
+    slot->unk18[2] = 0.0112499995f;
+    Hu3DModelScaleSet(obj->model[1], 0.1f, 1.0f, 0.1f);
+    Hu3DModelPosSet(obj->model[1], obj->trans.x, obj->trans.y, obj->trans.z);
+    func_8001C258_main(obj->model[0], 4, 4);
+    func_8001C258_main(obj->model[1], 4, 4);
+    func_8001C8A8_main(obj->model[0], 1);
+    func_8001C8A8_main(obj->model[1], 1);
+    func_80109388_crazy_cogs(obj);
+    obj->func = func_80109D44_crazy_cogs;
+}
 
 void func_8010A4A4_crazy_cogs(void) {
     s16 i;
@@ -1366,7 +1754,73 @@ void func_8010A548_crazy_cogs(CogsSlotFull84 *slot) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010A67C_crazy_cogs);
+void func_8010A67C_crazy_cogs(omObjData *obj) {
+    CrazyCogsObjSlot84 *slot;
+    s16 phase;
+    s16 idx;
+    s16 i;
+
+    if (D_8010B99C_crazy_cogs != 2) {
+        return;
+    }
+    if (D_8010B99E_crazy_cogs >= D_8010B994_crazy_cogs) {
+        D_8010B99E_crazy_cogs = 0;
+        D_8010B994_crazy_cogs = func_80105B7C_crazy_cogs(2) == 0 ? 30 : func_80105B7C_crazy_cogs(10) + 30;
+        idx = func_80105B7C_crazy_cogs(7);
+        slot = &D_8010BE10_crazy_cogs[idx];
+        if (slot->unk04 == 0) {
+            slot->unk04 = 1;
+            func_8010A548_crazy_cogs(slot);
+            func_8001C258_main(slot->obj->model[0], 4, 0);
+            func_8001C258_main(slot->obj->model[1], 4, 0);
+        } else {
+            idx++;
+            for (i = 0; i < 6; i++) {
+                if (idx != 7) {
+                    slot = &D_8010BE10_crazy_cogs[idx];
+                    if (slot->unk04 == 0) {
+                        slot->unk04 = 1;
+                        func_8010A548_crazy_cogs(slot);
+                        func_8001C258_main(slot->obj->model[0], 4, 0);
+                        func_8001C258_main(slot->obj->model[1], 4, 0);
+                        break;
+                    }
+                } else {
+                    idx--;
+                    i--;
+                }
+                idx = (idx + 1) % 7;
+            }
+        }
+    }
+    phase = D_8010B99E_crazy_cogs % 27;
+    if (phase == 0 && func_80105B7C_crazy_cogs(5) == 0) {
+        slot = &D_8010BE10_crazy_cogs[7];
+        if (slot->unk04 == 0) {
+            slot->unk04 = 1;
+            func_8001C258_main(slot->obj->model[0], 4, 0);
+            func_8001C258_main(slot->obj->model[1], 4, 0);
+        }
+    }
+    if ((D_8010B99E_crazy_cogs + 15) % 27 == 0 && func_80105B7C_crazy_cogs(5) == 0) {
+        slot = &D_8010BE10_crazy_cogs[8];
+        if (slot->unk04 == 0) {
+            slot->unk04 = 1;
+            func_8001C258_main(slot->obj->model[0], 4, 0);
+            func_8001C258_main(slot->obj->model[1], 4, 0);
+        }
+    }
+    phase = D_8010B99E_crazy_cogs % 15;
+    if (phase == 0 && func_80105B7C_crazy_cogs(5) == 0) {
+        slot = &D_8010BE10_crazy_cogs[9];
+        if (slot->unk04 == 0) {
+            slot->unk04 = 1;
+            func_8001C258_main(slot->obj->model[0], 4, 0);
+            func_8001C258_main(slot->obj->model[1], 4, 0);
+        }
+    }
+    D_8010B99E_crazy_cogs++;
+}
 
 void func_8010AA10_crazy_cogs(omObjData *obj) {
     s16 i;
@@ -1409,7 +1863,6 @@ void func_8010AAF0_crazy_cogs(omObjData *obj) {
         D_8010DEB0_crazy_cogs->obj->trans.z += 14.0f;
     }
 }
-
 
 void func_8010ABE0_crazy_cogs(omObjData *obj) {
     omObjData *cog = D_8010DEB0_crazy_cogs->obj;
@@ -1508,7 +1961,89 @@ void func_8010B09C_crazy_cogs(omObjData *obj) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_05_crazy_cogs/131C10", func_8010B0F4_crazy_cogs);
+void func_8010B0F4_crazy_cogs(omObjData *obj) {
+    switch (D_8010B99C_crazy_cogs) {
+        case 0:
+            if (D_8010DE62_crazy_cogs == 1) {
+                GMesCreate(4);
+                D_8010B99C_crazy_cogs = 1;
+                D_8010DE20_crazy_cogs = 0;
+            }
+            break;
+        case 1:
+            if (GMesStatGet() == 0) {
+                D_8010B99C_crazy_cogs = 2;
+                GMesCreate(0x1A, 30, 160, 28);
+                D_8010DE66_crazy_cogs = 901;
+            }
+            if (++D_8010DE20_crazy_cogs == 57) {
+                HuAudSeqPlay(0x2F);
+            }
+            break;
+        case 2:
+            if (D_8010DE66_crazy_cogs <= 0) {
+                D_8010B99C_crazy_cogs = 3;
+                func_8003F5C0_main();
+                D_8010DE66_crazy_cogs = 0;
+                D_8010DE60_crazy_cogs = 0;
+                GMesCreate(0xF);
+                HuAudSeqFadeOut(120);
+            } else {
+                D_8010DE66_crazy_cogs--;
+                func_8003F578_main((D_8010DE66_crazy_cogs + 29) / 30);
+                if (D_8010B997_crazy_cogs == 3) {
+                    func_8003F5C0_main();
+                    D_8010B99C_crazy_cogs = 3;
+                    D_8010DE60_crazy_cogs = 0;
+                    GMesCreate(0xF);
+                    HuAudSeqFadeOut(120);
+                }
+            }
+            break;
+        case 3:
+            if (GMesStatGet() == 0) {
+                D_8010DE66_crazy_cogs = 0;
+                if (D_8010B997_crazy_cogs == 3) {
+                    D_8010B99C_crazy_cogs = 4;
+                } else {
+                    D_8010B99C_crazy_cogs = 5;
+                }
+            }
+            break;
+        case 4:
+            if (++D_8010DE66_crazy_cogs >= 15) {
+                D_8010B9A0_crazy_cogs = -1;
+                HuAudSeqPlay(0x65);
+                GMesCreate(0x16, (s8)D_8010DE69_crazy_cogs);
+                GwPlayer[(s8)D_8010DE64_crazy_cogs].bonusCoin = 10;
+                D_8010DE66_crazy_cogs = 15;
+                D_8010B99C_crazy_cogs = 6;
+            }
+            break;
+        case 5:
+            if (++D_8010DE66_crazy_cogs >= 15) {
+                D_8010B9A0_crazy_cogs = 1;
+                HuAudSeqPlay(0x66);
+                GMesCreate(0x22, ((s8 *)D_8010B991_crazy_cogs)[0], ((s8 *)D_8010B991_crazy_cogs)[1], ((s8 *)D_8010B991_crazy_cogs)[2]);
+                GwPlayer[((s8 *)D_8010DE10_crazy_cogs)[0]].bonusCoin = 10;
+                GwPlayer[((s8 *)D_8010DE10_crazy_cogs)[1]].bonusCoin = 10;
+                GwPlayer[((s8 *)D_8010DE10_crazy_cogs)[2]].bonusCoin = 10;
+                D_8010DE66_crazy_cogs = 15;
+                D_8010B99C_crazy_cogs = 6;
+            }
+            break;
+        case 6:
+            D_8010B9A0_crazy_cogs = 0;
+            if (GMesStatGet() == 0) {
+                D_8010DE66_crazy_cogs--;
+                if (D_8010DE66_crazy_cogs <= 0) {
+                    WipeCreateOut(0, 20);
+                    obj->func = func_8010B064_crazy_cogs;
+                }
+            }
+            break;
+    }
+}
 
 extern s8 D_8010B99C_crazy_cogs;
 extern s8 D_8010B997_crazy_cogs;
