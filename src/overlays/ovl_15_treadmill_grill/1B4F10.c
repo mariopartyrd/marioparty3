@@ -183,6 +183,27 @@ void func_8010AE6C_treadmill_grill(omObjData *);
 
 void *HuMemAllocTag(s32 size, s16 tag);
 
+extern f32 D_8010AF88_treadmill_grill;
+extern f32 D_8010B1A4_treadmill_grill[];
+void func_8001E65C_main(s16, f32, f32, s32, s32);
+void func_8010A548_treadmill_grill(void);
+void func_8010A6A4_treadmill_grill(void);
+void func_8010A754_treadmill_grill(omObjData *);
+void func_8010A9AC_treadmill_grill(omObjData *);
+void func_8010ACBC_treadmill_grill(omObjData *);
+void func_8010980C_treadmill_grill(omObjData *);
+
+s32 func_8010AB9C_treadmill_grill(f32);
+typedef struct TreadmillMotion {
+    /* 0x00 */ char unk00[0x14];
+    /* 0x14 */ f32 unk14;
+    /* 0x18 */ char unk18[0x20];
+    /* 0x38 */ f32 unk38;
+} TreadmillMotion;
+extern f32 D_8010B220_treadmill_grill;
+TreadmillMotion *func_8001D33C_main(s16, char *);
+void func_80088910_main(f32 *, f32, f32, f32);
+
 void func_801059A0_treadmill_grill(void) {
     u8 cam;
 
@@ -1127,7 +1148,7 @@ extern f32 D_8010B200_treadmill_grill[];
 extern s32 D_8010B210_treadmill_grill[];
 f32 func_800202A8_main(f32);
 
-f32 func_801093E8_treadmill_grill(s32 i) {
+f32 func_801093E8_treadmill_grill(s32 i, omObjData *obj) {
     f32 angle;
     f32 speed;
 
@@ -1187,9 +1208,204 @@ f32 func_801093E8_treadmill_grill(s32 i) {
     return angle;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_8010980C_treadmill_grill);
+void func_8010980C_treadmill_grill(omObjData *obj) {
+    TreadmillMotion *motion;
+    f32 angle;
+    f32 length;
+    f32 x;
+    f32 y;
+    f32 rot;
+    f32 scale;
+    s32 model;
+    s32 i;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_80109FA8_treadmill_grill);
+    if (func_800E6E8C_minigame() == 2 && func_800E6E9C_minigame() < 150) {
+        return;
+    }
+    for (i = 0; i < 3; i++) {
+        angle = func_801093E8_treadmill_grill(i, obj);
+        length = D_8010AF8C_treadmill_grill[i] + 100.0f + 200.0f + 200.0f;
+        D_8010AFE0_treadmill_grill[i].x -=
+            D_8010B1B4_treadmill_grill[func_8010AB9C_treadmill_grill(D_8010AFE0_treadmill_grill[i].z)] * 3.125f;
+        if (D_8010AFE0_treadmill_grill[i].x > length) {
+            D_8010AFE0_treadmill_grill[i].x -= length;
+        }
+        if (D_8010AFE0_treadmill_grill[i].x < 0.0f) {
+            D_8010AFE0_treadmill_grill[i].x = length + D_8010AFE0_treadmill_grill[i].x;
+        }
+        if (D_8010AFE0_treadmill_grill[i].x < 100.0f) {
+            y = 0.0f;
+            x = 0.0f;
+            rot = 0.0f;
+            scale = 1.0f;
+            D_8010B030_treadmill_grill[i] = 1;
+        } else if (D_8010AFE0_treadmill_grill[i].x <= 200.0f) {
+            y = D_8010AFE0_treadmill_grill[i].x;
+            x = -(D_8010AF8C_treadmill_grill[i] + 100.0f) / 2.0f;
+            rot = 90.0f;
+            scale = (y - 100.0f) / 100.0f;
+            D_8010B030_treadmill_grill[i] = 1;
+        } else if (D_8010AFE0_treadmill_grill[i].x <= 250.0f) {
+            rot = 90.0f - (D_8010AFE0_treadmill_grill[i].x - 200.0f) / 50.0f * 90.0f;
+            y = 250.0f - sindf(rot) * 50.0f;
+            x = -(D_8010AF8C_treadmill_grill[i] / 2.0f) + sindf(-rot) * 50.0f;
+            scale = (D_8010AFE0_treadmill_grill[i].x - 200.0f) / 100.0f + 1.0f;
+            D_8010B030_treadmill_grill[i] = 0;
+        } else if (D_8010AFE0_treadmill_grill[i].x < D_8010AF8C_treadmill_grill[i] + 250.0f) {
+            x = -(D_8010AF8C_treadmill_grill[i] + 100.0f) / 2.0f + D_8010AFE0_treadmill_grill[i].x - 250.0f;
+            y = 250.0f;
+            rot = 0.0f;
+            scale = 1.5f;
+            D_8010B030_treadmill_grill[i] = 0;
+        } else if (D_8010AFE0_treadmill_grill[i].x < D_8010AF8C_treadmill_grill[i] + 250.0f + 50.0f) {
+            rot = -((D_8010AFE0_treadmill_grill[i].x - (D_8010AF8C_treadmill_grill[i] + 250.0f)) / 50.0f) * 90.0f;
+            y = sindf(rot) * 50.0f + 250.0f;
+            x = D_8010AF8C_treadmill_grill[i] / 2.0f + sindf(-rot) * 50.0f;
+            scale = (D_8010AF8C_treadmill_grill[i] + 250.0f + 50.0f - D_8010AFE0_treadmill_grill[i].x) / 100.0f + 1.0f;
+            D_8010B030_treadmill_grill[i] = 0;
+        } else if (D_8010AFE0_treadmill_grill[i].x < D_8010AF8C_treadmill_grill[i] + 250.0f + 50.0f + 100.0f) {
+            y = D_8010AF8C_treadmill_grill[i] + 250.0f + 50.0f + 100.0f - D_8010AFE0_treadmill_grill[i].x + 100.0f;
+            x = (D_8010AF8C_treadmill_grill[i] + 100.0f) / 2.0f;
+            rot = -90.0f;
+            scale = (D_8010AF8C_treadmill_grill[i] + 250.0f + 50.0f + 100.0f - D_8010AFE0_treadmill_grill[i].x) / 100.0f;
+            D_8010B030_treadmill_grill[i] = 1;
+        } else {
+            y = 0.0f;
+            x = 0.0f;
+            rot = 0.0f;
+            scale = 1.0f;
+            D_8010B030_treadmill_grill[i] = 1;
+        }
+        if (y != 0.0f) {
+            model = obj->model[i + 10];
+            func_8001C258_main(model, 4, 0);
+            Hu3DModelPosSet(model, x + obj->trans.x, y, D_8010AFE0_treadmill_grill[i].z);
+            Hu3DModelRotSet(model, CRot.x, 0.0f, 0.0f);
+            Hu3DModelScaleSet(model, scale, scale, scale);
+            func_80088910_main(HmfModelData[model].mtx, 0.0f, 0.0f, rot);
+            motion = func_8001D33C_main(model, D_8010B288_treadmill_grill);
+            motion->unk14 = motion->unk38 = angle;
+            D_8010B220_treadmill_grill += 5.0f;
+            D_8010B220_treadmill_grill = func_800202A8_main(D_8010B220_treadmill_grill);
+            scale = scale * 0.5f + sindf(D_8010B220_treadmill_grill) * 0.3f;
+            model = obj->model[i + 13];
+            func_8001C258_main(model, 4, 0);
+            Hu3DModelPosSet(model, x + obj->trans.x, y - 3.0f, D_8010AFE0_treadmill_grill[i].z);
+            Hu3DModelScaleSet(model, scale, scale, scale);
+            func_80088910_main(HmfModelData[model].mtx, 0.0f, 0.0f, rot);
+        } else {
+            func_8001C258_main(obj->model[i + 10], 4, 4);
+            func_8001C258_main(obj->model[i + 13], 4, 4);
+        }
+        D_8010B000_treadmill_grill[i].x = x + obj->trans.x;
+        D_8010B000_treadmill_grill[i].y = y;
+        D_8010B000_treadmill_grill[i].z = D_8010AFE0_treadmill_grill[i].z;
+    }
+}
+
+void func_80109FA8_treadmill_grill(omObjData *obj) {
+    omObjData *player;
+    TGPlayerWork *work;
+    s32 lane;
+    s32 i;
+
+    func_8001E65C_main(obj->model[0], D_8010B1A4_treadmill_grill[0], 0.0f, 0x20, 0x40);
+    func_8001E65C_main(obj->model[1], D_8010B1A4_treadmill_grill[1], 0.0f, 0x20, 0x40);
+    func_8001E65C_main(obj->model[2], D_8010B1A4_treadmill_grill[2], 0.0f, 0x20, 0x40);
+    func_8001E65C_main(obj->model[3], D_8010B1A4_treadmill_grill[3], 0.0f, 0x20, 0x40);
+    func_8010ACBC_treadmill_grill(obj);
+    if (func_80049F98_main() + D_800D6A90_main != 0) {
+        return;
+    }
+    if (func_800E6E8C_minigame() == 0) {
+        func_80106034_treadmill_grill(obj);
+    } else if (func_800E6E8C_minigame() == 2) {
+        Hu3DModelRotSet(obj->model[5], 0.0f, 0.0f, D_8010B1A4_treadmill_grill[0] * 1.2f);
+        Hu3DModelRotSet(obj->model[6], 0.0f, 0.0f, D_8010B1A4_treadmill_grill[0] * 1.2f);
+        D_8010B1A4_treadmill_grill[0] += D_8010B1B4_treadmill_grill[0];
+        D_8010B1A4_treadmill_grill[1] += D_8010B1B4_treadmill_grill[1];
+        D_8010B1A4_treadmill_grill[2] += D_8010B1B4_treadmill_grill[2];
+        D_8010B1A4_treadmill_grill[3] += D_8010B1B4_treadmill_grill[3];
+        func_8010980C_treadmill_grill(obj);
+        if (D_8010B19C_treadmill_grill == -1) {
+            func_8010A548_treadmill_grill();
+            D_8010B19C_treadmill_grill = 0;
+            D_8010B224_treadmill_grill[0] = HuAudFXPlay(0x397);
+            D_8010B224_treadmill_grill[1] = HuAudFXPlay(0x398);
+            D_8010B224_treadmill_grill[2] = HuAudFXPlay(0x399);
+            D_8010B224_treadmill_grill[3] = HuAudFXPlay(0x39A);
+        }
+        if (D_8010B19C_treadmill_grill == 0) {
+            if (D_8010B1D8_treadmill_grill != 0) {
+                func_8010A9AC_treadmill_grill(obj);
+                D_8010B1D8_treadmill_grill--;
+            }
+        } else {
+            D_8010B19C_treadmill_grill--;
+            if (D_8010B1D8_treadmill_grill != 0) {
+                func_8010A9AC_treadmill_grill(obj);
+                D_8010B1D8_treadmill_grill--;
+            } else {
+                func_8010A754_treadmill_grill(obj);
+            }
+        }
+        if (D_8010B19C_treadmill_grill == 0) {
+            if (++D_8010B1D4_treadmill_grill == 90) {
+                func_8010A548_treadmill_grill();
+            }
+            if (++D_8010B1DC_treadmill_grill == 300) {
+                func_8010A6A4_treadmill_grill();
+                for (i = 0; i < 4; i++) {
+                    work = D_800EC598_minigame[i]->data;
+                    if (D_8010AF84_treadmill_grill[i] == 0) {
+                        omVibrate(work->unk59, 20, 0, 20);
+                    }
+                }
+            }
+        }
+        for (i = 0; i < D_800EC280_minigame; i++) {
+            player = D_800EC598_minigame[i];
+            work = player->data;
+            if (D_8010AF84_treadmill_grill[i] == 0 && work->unk53 == 1) {
+                lane = func_8010AA2C_treadmill_grill(player->trans.x, player->trans.z);
+                switch (lane) {
+                    case -1:
+                        break;
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                        player->trans.x -= D_8010B1B4_treadmill_grill[lane] * 3.125f;
+                        break;
+                }
+            }
+        }
+        D_8010AFAC_treadmill_grill = func_800202A8_main(D_8010AFAC_treadmill_grill + 3.0f);
+        func_80109108_treadmill_grill(obj);
+    } else if (func_800E6E8C_minigame() == 3) {
+        if (D_8010B224_treadmill_grill[0] != -1) {
+            HuAudFXStop((s16)D_8010B224_treadmill_grill[0]);
+            D_8010B224_treadmill_grill[0] = -1;
+        }
+        if (D_8010B224_treadmill_grill[1] != -1) {
+            HuAudFXStop((s16)D_8010B224_treadmill_grill[1]);
+            D_8010B224_treadmill_grill[1] = -1;
+        }
+        if (D_8010B224_treadmill_grill[2] != -1) {
+            HuAudFXStop((s16)D_8010B224_treadmill_grill[2]);
+            D_8010B224_treadmill_grill[2] = -1;
+        }
+        if (D_8010B224_treadmill_grill[3] != -1) {
+            HuAudFXStop((s16)D_8010B224_treadmill_grill[3]);
+            D_8010B224_treadmill_grill[3] = -1;
+        }
+        func_801061E8_treadmill_grill(obj);
+    }
+    D_8010AF88_treadmill_grill = D_8010AF8C_treadmill_grill[0] / 1100.0f;
+    Hu3DModelScaleSet(obj->model[4], D_8010AF88_treadmill_grill, 1.0f, 1.0f);
+    Hu3DModelPosSet(obj->model[9], 0.0f, 0.0f, -450.0f);
+    Hu3DModelScaleSet(obj->model[9], D_8010AF88_treadmill_grill + 0.1f, 1.0f, 0.8f);
+}
 
 void func_8010A548_treadmill_grill(void) {
     s32 i;
