@@ -105,8 +105,6 @@ Process *func_800DCB04_name_81(s32 arg0, s32 arg1, Vec *pos, f32 scale, s32 arg4
     return process;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DCBA8_name_81);
-
 typedef struct NameMoveArgs {
     /* 0x00 */ s32 type;
     /* 0x04 */ Vec *start;
@@ -117,7 +115,28 @@ typedef struct NameMoveArgs {
     /* 0x18 */ char unk18[8];
 } NameMoveArgs; // sizeof 0x20
 
-void func_800DCBA8_name_81(void);
+void func_800DCBA8_name_81(void) {
+    NameMoveArgs *args = HuPrcCurrentGet()->user_data;
+    Vec *src = args->end;
+    Vec vel = { 0.0f, 0.0f, 0.0f };
+    Object *obj = args->object;
+    s32 delay = args->flag;
+
+    if (src != NULL) {
+        HuVecCopy3F(&vel, src);
+    }
+    if (delay != 0) {
+        HuPrcSleep(delay - 1);
+        func_8001C814_main(obj->omObj1->model[0], 1, 0);
+        func_800D8E88_name_81(obj);
+    }
+    while (!(func_800D9234_name_81(obj) & 1)) {
+        HuPrcVSleep();
+        HuVecAdd(&obj->coords, &obj->coords, &vel);
+    }
+    func_800D8F3C_name_81(obj);
+    omDelPrcObj(NULL);
+}
 
 Process *func_800DCC8C_name_81(s32 type, Vec *start, Vec *end, f32 scale, s32 flag, f32 speed) {
     Object *object = func_800D8010_name_81(type, NULL);
@@ -200,7 +219,21 @@ void func_800DCE6C_name_81(s16 modelId) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/C45D0", func_800DD1E0_name_81);
+s32 func_800DD1E0_name_81(s32 file, s32 arg1) {
+    s32 model = (u16)(s16)func_8000B108_main(file, 0xAA9);
+
+    Hu3DModelPosSet(model, 0.0f, 0.0f, 0.0f);
+    func_8001C2FC_main(model, 0x20000, 0x20000);
+    func_8001C258_main(model, 0x180, 0);
+    func_8001C448_main(model);
+    func_8001C954_main(model);
+    func_8001C514_main(model);
+    func_8001C8A8_main(model, 1);
+    func_8001C92C_main(model, 0.5f);
+    Hu3DModelScaleSet(model, 0.1f, 0.1f, 0.1f);
+    func_80013390_main((s16)model, -1, arg1, func_800DCE6C_name_81);
+    return model;
+}
 
 void func_800DD2BC_name_81(s16 arg0) {
     func_8001ACDC_main(arg0);
@@ -300,7 +333,6 @@ void func_800DD5CC_name_81(s16 modelId) {
     }
 }
 
-
 void func_800DD75C_name_81(s16 modelId) {
     HmfModelData_UnkBC_Struct *st;
     u16 n;
@@ -336,5 +368,3 @@ void func_800DD75C_name_81(s16 modelId) {
         }
     }
 }
-
-INCLUDE_RODATA("asm/nonmatchings/overlays/ovl_81_name/C45D0", D_80102348_name_81);
