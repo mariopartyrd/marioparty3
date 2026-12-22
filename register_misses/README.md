@@ -17,7 +17,6 @@ The permuter directories on the build PC (`~/perm*`) hold the full `base.c` with
 |---|---|---|---|---|
 | func_8010A184_mpiq | perm/func_8010A184_mpiq | 3 words (real file) | `0x533B - func_800E905C_minigame(...)`: the target keeps the constant in a1, ours in v0 | temp, negate, `-=`, inlined argument, `sum` reuse |
 | func_801157B8_msetup | perm/func_801157B8_msetup | 1 word (real file) | `andi v0,v1,0x4000`: the target reads the v1 copy of `btn`, ours v0 | `btn` as u16/s32/u32, assign-in-if, u16 cast. Making func_8010D684 return s16 fixes it but breaks other callers |
-| func_8002DA98_main | perm-a/func_8002DA98_main_cl | 1 instruction | target copies a0 to v1 before the 0x4E compare; we get `andi 0xff`. queue.md batch 6 has two alternative forms (4 lines, t0 vs a0) | about 30 forms |
 | func_80108318_mgresultduel | perm/func_80108318_mgresultduel | 2 words (real file, "p = (s8)t" form) | target sign-extends `p` from s0 at the call | several clean forms; some change neighbouring functions 80106D0C / 8010751C |
 | func_801094F0_modesel | perm/func_801094F0_modesel | 12 lines | angle blend: one float temp in $f12 instead of $f0 | about 75 forms across the three |
 | func_80107B80_option | perm/func_80107B80_option | about 12 lines | same angle-blend code as modesel 801094F0 | (shared with modesel) |
