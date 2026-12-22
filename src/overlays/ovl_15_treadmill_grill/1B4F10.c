@@ -1009,7 +1009,47 @@ void func_80108888_treadmill_grill(omObjData *obj) {
     ext->rotY = i * 90.0f + 135.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_15_treadmill_grill/1B4F10", func_801089E0_treadmill_grill);
+void func_801089E0_treadmill_grill(void) {
+    u8 *data;
+    u16 anim;
+    s32 i;
+    s16 model;
+
+    D_800D51FC_main = 1.0f;
+    D_800D5410_main = 1.0f;
+    data = DataRead(0xA008A);
+    D_8010B310_treadmill_grill[0] = Hu3DModelCreate(data, 0xAC1);
+    anim = HmfAnimRead(HmfModelData[D_8010B310_treadmill_grill[0]].hmf, 0xA008C, "c201n_00_DEF");
+    func_8001C448_main(D_8010B310_treadmill_grill[0]);
+    func_8001C514_main(D_8010B310_treadmill_grill[0]);
+    for (i = 1; i < 3; i++) {
+        s32 id = ((s32(*)(void *, u32))Hu3DModelCreate)(data, 0xAC1);
+
+        model = id;
+        func_80032694_main(HmfModelData[(s16)id].hmf, anim, 0, "c201n_00_DEF");
+        func_8001C448_main(id);
+        func_8001C514_main(id);
+        D_8010B310_treadmill_grill[i] = model;
+    }
+    HuMemMemoryFreePerm(data);
+    data = DataRead(0xA008A);
+    D_8010B310_treadmill_grill[i] = Hu3DModelCreate(data, 0xAC1);
+    anim = HmfAnimRead(HmfModelData[D_8010B310_treadmill_grill[i]].hmf, 0xA008D, "c201n_00_DEF");
+    func_8001C448_main(D_8010B310_treadmill_grill[i]);
+    func_8001C514_main(D_8010B310_treadmill_grill[i]);
+    for (i++; i < 16; i++) {
+        s32 id = ((s32(*)(void *, u32))Hu3DModelCreate)(data, 0xAC1);
+
+        model = id;
+        func_80032694_main(HmfModelData[(s16)id].hmf, anim, 0, "c201n_00_DEF");
+        func_8001C448_main(id);
+        func_8001C514_main(id);
+        D_8010B310_treadmill_grill[i] = model;
+    }
+    HuMemMemoryFreePerm(data);
+    D_800D51FC_main = 1.0f;
+    D_800D5410_main = 1.0f;
+}
 
 extern s32 D_8010B128_treadmill_grill[][4];
 extern f32 D_8010B168_treadmill_grill[];
