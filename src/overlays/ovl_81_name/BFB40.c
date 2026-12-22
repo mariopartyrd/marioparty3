@@ -49,6 +49,11 @@ typedef struct NameMovePrcData {
 } NameMovePrcData;
 void func_800D94C4_name_81(void);
 
+extern u8 D_800D6A90_main;
+f32 MBDBackMdlScaleGet(void);
+void func_800D8E34_name_81(Object *);
+void func_800D8EB8_name_81(Object *);
+
 void func_800D7D70_name_81(void) {
     s32 i;
 
@@ -264,7 +269,44 @@ void func_800D85A8_name_81(f32 arg0) {
     D_80100E10_name_81 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_81_name/BFB40", func_800D85B4_name_81);
+void func_800D85B4_name_81(omObjData *omObj) {
+    NameModelWork *work = omObj->data;
+    Object *obj = work->unk_00;
+    Vec2f pos;
+
+    if (D_800D6A90_main == 0 || (obj->flags & 0x10)) {
+        if (obj->velocity.z != 0.0f) {
+            obj->velocity.y += obj->velocity.z;
+            obj->velocity.x += obj->velocity.y;
+            if (obj->velocity.x < 0.0f) {
+                obj->velocity.x = 0.0f;
+                obj->velocity.y = 0.0f;
+                obj->velocity.z = 0.0f;
+            }
+        }
+    }
+    if (!(D_80105624_name_81 & 1) || !(obj->flags & 8)) {
+        func_800D8EB8_name_81(obj);
+        return;
+    }
+    if (obj->flags & 2) {
+        MBDCamera3Dto2D(&obj->coords, &pos);
+        if (pos.x > 370.0f || pos.x < -50.0f || pos.y > 290.0f || pos.y < -20.0f) {
+            func_800D8EB8_name_81(obj);
+            return;
+        }
+    }
+    func_800D8E34_name_81(obj);
+    if (!(obj->flags & 4)) {
+        omObj->rot.y = func_800D76D0_name_81(&obj->rot);
+    }
+    omObj->trans.x = obj->coords.x;
+    omObj->trans.y = obj->coords.y + obj->velocity.x;
+    omObj->trans.z = obj->coords.z;
+    omObj->scale.x = obj->scale.x * work->unk_04 * MBDBackMdlScaleGet() * D_80100E10_name_81;
+    omObj->scale.y = obj->scale.y * work->unk_04 * MBDBackMdlScaleGet() * D_80100E10_name_81;
+    omObj->scale.z = obj->scale.z * work->unk_04 * MBDBackMdlScaleGet() * D_80100E10_name_81;
+}
 
 void func_800D87DC_name_81(f32 arg0) {
     D_80100E14_name_81 = arg0;
