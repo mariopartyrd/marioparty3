@@ -269,7 +269,8 @@ typedef struct HlsLineData {
     /* 0x026 */ char unk26[2];
     /* 0x028 */ s32 unk28;
     /* 0x02C */ s16 unk2C;
-    /* 0x02E */ char unk2E[0x182];
+    /* 0x02E */ char unk2E[2];
+    /* 0x030 */ Vec points[32];
     /* 0x1B0 */ f32 unk1B0;
     /* 0x1B4 */ f32 unk1B4;
     /* 0x1B8 */ s32 unk1B8;
@@ -296,7 +297,12 @@ typedef struct HlsData {
     /* 0x20 */ char unk20[8];
     /* 0x28 */ f32 unk28;
     /* 0x2C */ s16 unk2C;
-    /* 0x2E */ char unk2E[0x12];
+    /* 0x2E */ u16 cpuState;
+    /* 0x30 */ f32 cpuAngle;
+    /* 0x34 */ f32 cpuPrevAngle;
+    /* 0x38 */ u16 cpuTimer;
+    /* 0x3A */ u16 cpuButton;
+    /* 0x3C */ char unk3C[4];
     /* 0x40 */ s32 unk40;
 } HlsData;
 
@@ -579,7 +585,79 @@ omObjData *func_801080F0_hand_line_sinker(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_801081D0_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80108880_hand_line_sinker);
+void func_80108880_hand_line_sinker(omObjData *obj, s8 *stickX, s8 *stickY, u16 *button) {
+    HlsData *data;
+    u8 level;
+
+    *stickX = 0;
+    *stickY = 0;
+    *button = 0;
+    if (obj->work[0] != 1) {
+        data = obj->data;
+        if (obj->work[0] != 3) {
+            switch (data->cpuState) {
+                case 0:
+                    if (rand8() < 4) {
+                        data->cpuState = 1;
+                        data->unkC = (u8)(rand8() % 25) + 5;
+                    } else {
+                        data->cpuState = 2;
+                        if ((u8)(rand8() % 10) < 7) {
+                            data->cpuPrevAngle = data->cpuAngle = (rand8() * rand8()) % 360;
+                        }
+                    }
+                    break;
+                case 1:
+                    if (data->unkC == 0) {
+                        data->cpuState = 0;
+                    } else {
+                        data->unkC--;
+                    }
+                    break;
+                case 2:
+                    if (obj->rot.y == data->cpuAngle || obj->rot.y == data->cpuPrevAngle) {
+                        *button |= 0x8000;
+                        data->cpuState = 0;
+                    } else {
+                        *stickX = sindf(data->cpuAngle) * 60.0f;
+                        *stickY = -cosdf(data->cpuAngle) * 60.0f;
+                        data->cpuPrevAngle = obj->rot.y;
+                    }
+                    break;
+            }
+        } else if (data->cpuTimer == 0) {
+            *button |= data->cpuButton;
+            level = GwPlayer[data->player].cpu_difficulty;
+            data->cpuButton = 0;
+            switch (level) {
+                case 0:
+                    data->cpuTimer = 3;
+                    if ((u8)(rand8() % 10) < 4) {
+                        data->cpuButton = 0x8000;
+                    }
+                    break;
+                case 1:
+                    data->cpuTimer = rand8() % 2 + 2;
+                    if ((u8)(rand8() % 10) < 8) {
+                        data->cpuButton = 0x8000;
+                    }
+                    break;
+                case 2:
+                    data->cpuTimer = (u8)(rand8() % 4);
+                    if ((u8)(rand8() % 10) < 5) {
+                        data->cpuButton = 0x8000;
+                    }
+                    break;
+                case 3:
+                    data->cpuTimer = rand8() % 2;
+                    if ((u8)(rand8() % 10) < 8) {
+                        data->cpuButton = 0x8000;
+                    }
+                    break;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_80108C5C_hand_line_sinker);
 
@@ -1057,7 +1135,80 @@ f32 func_8010AAEC_hand_line_sinker(f32 x) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010ABD4_hand_line_sinker);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_01_hand_line_sinker/11A480", func_8010AD7C_hand_line_sinker);
+extern f32 D_8010C130_hand_line_sinker;
+extern f32 D_8010C134_hand_line_sinker;
+extern f32 D_8010C138_hand_line_sinker;
+extern f32 D_8010C13C_hand_line_sinker;
+extern f32 D_8010C140_hand_line_sinker;
+
+void func_8010AD7C_hand_line_sinker(omObjData *obj, f32 length, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) {
+    HlsLineData *work = obj->data;
+    f32 dx;
+    f32 dz;
+    f32 tmp;
+    f32 angle;
+    f32 s;
+    f32 c;
+    f32 end;
+    f32 slope;
+    f32 base;
+    f32 curve;
+    f32 pos;
+    s32 i;
+
+    if (length < HuSqrtf((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0) + (z1 - z0) * (z1 - z0)) * 1.0001f) {
+        work->points[0].x = x0;
+        work->points[0].y = y0;
+        work->points[0].z = z0;
+        work->points[1].x = x1;
+        work->points[1].y = y1;
+        work->points[1].z = z1;
+        work->unk2C = 2;
+    } else {
+        if (z1 < z0) {
+            tmp = x0;
+            x0 = x1;
+            x1 = tmp;
+            tmp = y0;
+            y0 = y1;
+            y1 = tmp;
+            tmp = z0;
+            z0 = z1;
+            z1 = tmp;
+        }
+        dx = x1 - x0;
+        dz = z1 - z0;
+        angle = atan2df(dx, dz);
+        s = sindf(angle);
+        c = cosdf(angle);
+        end = dx * s + dz * c + z0;
+        slope = (y0 - y1) / (z0 - end);
+        base = (z0 * y1 - end * y0) / (z0 - end);
+        D_8010C130_hand_line_sinker = length * 0.00041666668f;
+        D_8010C138_hand_line_sinker = y0 * 0.00041666668f;
+        D_8010C140_hand_line_sinker = y1 * 0.00041666668f;
+        D_8010C134_hand_line_sinker = z0 * 0.00041666668f;
+        D_8010C13C_hand_line_sinker = end * 0.00041666668f;
+        curve = func_8010AAEC_hand_line_sinker(20000.0f);
+        if (curve < 0.0f) {
+            curve = -curve;
+        }
+        curve *= 0.00041666668f;
+        work->points[0].x = x0;
+        work->points[0].y = y0;
+        work->points[0].z = z0;
+        for (i = 1; i < 23; i++) {
+            work->points[i].x = (x1 - x0) / 24.0f + work->points[i - 1].x;
+            work->points[i].z = (z1 - z0) / 24.0f + work->points[i - 1].z;
+            pos = (work->points[i].x - x0) * s + (work->points[i].z - z0) * c + z0;
+            work->points[i].y = curve * (pos - z0) * (pos - end) + slope * pos + base;
+        }
+        work->points[i].x = x1;
+        work->points[i].y = y1;
+        work->points[i].z = z1;
+        work->unk2C = 24;
+    }
+}
 
 void func_8010B0FC_hand_line_sinker(omObjData *obj, f32 base) {
     HlsSound *work = obj->data;

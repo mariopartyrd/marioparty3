@@ -875,7 +875,90 @@ void func_80109EF0_chip_shot_challenge(omObjData *obj, f32 x, f32 y, f32 z, f32 
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_8010A04C_chip_shot_challenge);
+extern s32 D_8010AAA0_chip_shot_challenge;
+extern f32 D_800EBE30_minigame[4][4];
+extern f32 D_800EC240_minigame[4][4];
+void func_800202FC_main(Vec *);
+void func_8002038C_main(s16 *a, s16 *b, s16 *c, Vec *out);
+f32 func_800204F4_main(f32 x, f32 y, f32 z, s16 verts[][3], s16 *face);
+void func_80021C14_main(s16 model, u8 *list, void *func, Vec *pos);
+s16 *func_80022198_main(u8 *list);
+void func_800D8818_minigame(f32 x, f32 y, f32 z, s16 verts[][3], s16 *face, Vec *dir, Vec *out);
+void func_800DB704_minigame(void);
+void func_800E28BC_minigame(f32 mtx[4][4], f32 inv[4][4], Vec *pos, omObjData *obj);
+void func_800E2B58_minigame(f32 mtx[4][4], Vec *vec);
+void func_800E2BD4_minigame(f32 mtx[4][4], Vec *vec);
+void func_800E2C68_minigame(f32 mtx[4][4], Vec *vec);
+
+f32 func_8010A04C_chip_shot_challenge(Vec4f *pos, Vec *normal) {
+    Vec local;
+    Vec v;
+    Vec dir;
+    omObjData *obj;
+    s16(*verts)[3];
+    s16 *face;
+    s16 model;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 top;
+    f32 height;
+    u8 rotated;
+
+    D_8010AAA0_chip_shot_challenge = 0;
+    obj = D_800EC1C0_minigame[0];
+    x = pos->x;
+    y = pos->y;
+    z = pos->z;
+    local.x = x;
+    local.y = y;
+    local.z = z;
+    func_800E28BC_minigame(D_800EC240_minigame, D_800EBE30_minigame, &local, obj);
+    top = -65536.0f;
+    model = obj->model[0];
+    verts = (s16(*)[3])HmfModelData[model].hmf->unk50;
+    func_80021C14_main(model, D_800EBEB0_minigame, func_800DB704_minigame, &local);
+    face = func_80022198_main(D_800EBEB0_minigame);
+    while (face != NULL) {
+        rotated = 0;
+        if (HmfModelData[model].pos.x != 0.0f || HmfModelData[model].pos.y != 0.0f || HmfModelData[model].pos.z != 0.0f ||
+            HmfModelData[model].rot.x != 0.0f || HmfModelData[model].rot.y != 0.0f || HmfModelData[model].rot.z != 0.0f) {
+            v.x = x;
+            v.y = y + 10.0f;
+            v.z = z;
+            func_800E2BD4_minigame(D_800EBE30_minigame, &v);
+            dir.x = v.x - local.x;
+            dir.y = v.y - local.y;
+            dir.z = v.z - local.z;
+            func_800202FC_main(&dir);
+            func_800D8818_minigame(local.x, local.y, local.z, verts, face, &dir, &local);
+            func_800E2C68_minigame(D_800EC240_minigame, &local);
+            height = local.y;
+            rotated = 1;
+        } else {
+            height = func_800204F4_main(local.x, local.y, local.z, verts, face);
+        }
+        if (height >= top && height < y + 150.0f) {
+            D_8010AAA0_chip_shot_challenge = 1;
+            top = height;
+            if (normal != NULL) {
+                func_8002038C_main(verts[face[1]], verts[face[2]], verts[face[3]], normal);
+                if (rotated == 1) {
+                    v.x = normal->x;
+                    v.y = normal->y;
+                    v.z = normal->z;
+                    func_800E2B58_minigame(D_800EC240_minigame, &v);
+                    normal->x = v.x;
+                    normal->y = v.y;
+                    normal->z = v.z;
+                    func_800202FC_main(normal);
+                }
+            }
+        }
+        face = func_80022198_main(D_800EBEB0_minigame);
+    }
+    return top;
+}
 
 extern f32 D_8010A834_chip_shot_challenge;
 extern s32 D_8010AAA0_chip_shot_challenge;
@@ -894,4 +977,67 @@ void func_8010A3DC_chip_shot_challenge(omObjData *obj, Vec *up) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_1B_chip_shot_challenge/1D9550", func_8010A454_chip_shot_challenge);
+extern f32 D_8010A984_chip_shot_challenge[];
+extern f32 D_8010A994_chip_shot_challenge[];
+extern f32 D_8010A9A4_chip_shot_challenge[];
+extern Vec D_8010AAA4_chip_shot_challenge;
+
+void func_8010A454_chip_shot_challenge(omObjData *obj, s32 *stickX, s32 *stickY, s32 *button) {
+    ChipShotPlayerWork *work = obj->data;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 power;
+    f32 angle;
+    s32 player;
+    u8 level;
+
+    if (GwPlayer[work->unk59].stat & 1) {
+        *stickX = *stickY = *button = 0;
+        x = D_8010AAA4_chip_shot_challenge.x;
+        y = D_8010AAA4_chip_shot_challenge.y;
+        z = D_8010AAA4_chip_shot_challenge.z;
+        player = work->unk59;
+        level = GwPlayer[player].cpu_difficulty;
+        if (D_8010A984_chip_shot_challenge[player] == 1000.0f) {
+            angle = (rand8() - 127.0f) / 128.0f * 5.0f * D_8010A9A4_chip_shot_challenge[level];
+            D_8010A984_chip_shot_challenge[player] = angle;
+        }
+        if (D_8010A994_chip_shot_challenge[player] == 1000.0f) {
+            power = (rand8() - 127.0f) / 128.0f * 10.0f * D_8010A9A4_chip_shot_challenge[level];
+            D_8010A994_chip_shot_challenge[player] = power;
+        }
+        power = HuSqrtf(x * x + y * y + z * z);
+        angle = atan2df(x, z) + D_8010A984_chip_shot_challenge[player];
+        if (angle < 0.0f) {
+            angle += 180.0f;
+        } else {
+            angle -= 180.0f;
+        }
+        if (fabs(angle - work->unk3C) > 1.0) {
+            if (work->unk3C < angle) {
+                *stickX = -30;
+            }
+            if (work->unk3C > angle) {
+                *stickX = 30;
+            }
+        }
+        power = ((power - 150.0f) / 10.0f + D_8010A994_chip_shot_challenge[player]) * 1.1f;
+        if (power < 65.0f) {
+            power = 65.0f;
+        }
+        if (power > 100.0f) {
+            power = 100.0f;
+        }
+        if (fabs(power - work->unk40) > 10.0) {
+            if (work->unk40 < power) {
+                *stickY = -30;
+            } else {
+                *stickY = 30;
+            }
+        }
+        if (*stickX == 0 && *stickY == 0) {
+            *button |= 0x8000;
+        }
+    }
+}
