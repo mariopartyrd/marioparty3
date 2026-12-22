@@ -385,6 +385,8 @@ extern s16 D_800D418E_main;
 void func_80088850_main(Mtx *m, f32 x, f32 y, f32 z);
 void func_8007E040_main(Mtx *m, Mtx *n, Mtx *res);
 
+f32 func_8010E840_rockin_raceway(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
+
 void func_801059A0_rockin_raceway(void) {
     u8 cam;
 
@@ -2191,7 +2193,88 @@ void func_8010A990_rockin_raceway(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_2C_rockin_raceway/251FF0", func_8010AAAC_rockin_raceway);
+void func_8010AAAC_rockin_raceway(s16 index, s16 gauge, u16 state) {
+    s16 group = D_80111B6C_rockin_raceway[index];
+    f32 scale;
+    s32 i;
+    s16 rest;
+
+    if (state == 2) {
+        if (D_80111B80_rockin_raceway[index].unk02++ > 30.0f) {
+            D_80111B80_rockin_raceway[index].unk02 = 30;
+        }
+        scale = D_80111B80_rockin_raceway[index].unk02 / 30.0f;
+        scale = func_8010E840_rockin_raceway(scale, 0.0f, 1.0f, 0.4f) + 1.0;
+    } else {
+        if (D_80111B80_rockin_raceway[index].unk02-- < 0) {
+            D_80111B80_rockin_raceway[index].unk02 = 0;
+        }
+        scale = D_80111B80_rockin_raceway[index].unk02 / 30.0f;
+        scale = scale * 0.4f + 1.0;
+    }
+    if (D_80111B80_rockin_raceway[index].unk02 != D_80111B80_rockin_raceway[index].unk04) {
+        for (i = 0; i < 5; i++) {
+            f32 x = D_80111B80_rockin_raceway[index].x + D_80111B80_rockin_raceway[index].offset[i] * scale;
+
+            HuSprScaleSet(group, i + 1, scale, scale);
+            func_80054904_main(group, i + 1, x, D_80111B80_rockin_raceway[index].y);
+            if (state == 2) {
+                HuSprAttrSet(group, i + 1, 0x838);
+            } else {
+                HuSprAttrReset(group, i + 1, 0x838);
+            }
+        }
+        D_80111B80_rockin_raceway[index].unk04 = D_80111B80_rockin_raceway[index].unk02;
+    }
+    switch (state) {
+        case 1:
+            if ((D_80111AD0_rockin_raceway & 1) && func_80049F98_main() + D_800D6A90_main == 0) {
+                HuSprAttrSet(group, 0, 0x8000);
+            } else {
+                HuSprAttrReset(group, 0, 0x8000);
+            }
+            break;
+        case 2:
+            HuSprAttrReset(group, 0, 0x8000);
+            if (!(D_80111AD0_rockin_raceway & 3)) {
+                for (i = 0; i < 5; i++) {
+                    HuSprAttrReset(group, i + 1, 0x8000);
+                    func_80054FF8_main(group, i + 1, 1);
+                    func_80055458_main(group, i + 1, 0x100);
+                }
+            } else {
+                for (i = 0; i < 5; i++) {
+                    HuSprAttrReset(group, i + 1, 0x8000);
+                    func_80054FF8_main(group, i + 1, 0);
+                    func_80055458_main(group, i + 1, 0x100);
+                }
+            }
+            return;
+        case 0xFFFF:
+            for (i = 0; i < 7; i++) {
+                HuSprAttrSet(group, i, 0x8000);
+            }
+            return;
+        default:
+            HuSprAttrReset(group, 0, 0x8000);
+            break;
+    }
+    for (i = 0; i < 5; i++) {
+        if (i * 20 < gauge) {
+            HuSprAttrReset(group, i + 1, 0x8000);
+            if (gauge >= (i + 1) * 20) {
+                func_80055458_main(group, i + 1, 0x100);
+                func_80054FF8_main(group, i + 1, 0);
+            } else {
+                rest = gauge % 20;
+                func_80055458_main(group, i + 1, rest * 0.05f * 256.0f);
+                func_80054FF8_main(group, i + 1, 0);
+            }
+        } else {
+            HuSprAttrSet(group, i + 1, 0x8000);
+        }
+    }
+}
 
 void func_8010B124_rockin_raceway(void) {
     s32 group;
