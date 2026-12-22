@@ -375,7 +375,107 @@ typedef struct StardustHit {
 extern StardustHit D_80114A40_stardust_battle[10];
 extern StardustHit D_80114A90_stardust_battle;
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801059A0_stardust_battle);
+typedef struct StardustResult {
+    /* 0x00 */ s8 unk00;
+    /* 0x01 */ s8 unk01;
+    /* 0x02 */ char unk02[0x26];
+} StardustResult; // sizeof 0x28
+extern s16 D_800EC1B8_minigame;
+u16 GWMgRecordGet(s16);
+void func_800E5EA0_minigame(void *);
+extern s16 D_80113DBC_stardust_battle[];
+extern s16 D_80113DC4_stardust_battle[];
+extern s16 D_80113DCC_stardust_battle[];
+extern const s16 D_80114100_stardust_battle[];
+extern const s16 D_8011410C_stardust_battle[];
+extern omObjData *D_80114A98_stardust_battle;
+extern s32 D_80114AA0_stardust_battle;
+extern s32 D_80114AA8_stardust_battle;
+extern s32 D_80114AB0_stardust_battle;
+extern s32 D_80114AB4_stardust_battle;
+extern s32 D_80114AC0_stardust_battle;
+extern s32 D_80114AC4_stardust_battle;
+extern s16 D_80114ACC_stardust_battle;
+extern s16 D_80114ACE_stardust_battle;
+extern f32 D_80114AD0_stardust_battle[4][4];
+extern s32 D_80114B1C_stardust_battle;
+extern s32 D_80114B24_stardust_battle;
+extern s16 *D_80114B28_stardust_battle;
+extern StardustResult D_80114BB8_stardust_battle;
+s32 func_8000B638_main(void);
+void func_80105D18_stardust_battle(omObjData *);
+
+void func_801059A0_stardust_battle(void) {
+    u8 cam;
+
+    Hu3DAnimInit(50);
+    omInitObjMan(50, 10);
+    func_8004A208_main();
+    func_800142A0_main(0x40);
+    omSetStatBit(omAddObj(0x7FDA, 0, 0, -1, omOutView), 0xA0);
+    HmfLightColorSet(0, 0xFF, 0xFF, 0xFF);
+    HmfLightColorSet(1, 0xFF, 0xFF, 0xFF);
+    HmfLightDirSet(1, -56.0f, 50.0f, 56.0f);
+    func_8000B5F0_main(1);
+    cam = func_8000B638_main();
+    ScissorSet(cam, 0.0f, 0.0f, 320.0f, 240.0f);
+    ViewportSet(cam, 640.0f, 480.0f, 511.0f, 640.0f, 480.0f, 511.0f);
+    Hu3DCamSetPerspective(0, 30.0f, 80.0f, 4000.0f);
+    D_800EC280_minigame = 0;
+    D_800EBE28_minigame = 0;
+    D_800EC1B8_minigame = 0;
+    D_80114AB0_stardust_battle = 0;
+    D_80114AA4_stardust_battle = 0;
+    D_80114AA0_stardust_battle = 0;
+    D_80114AA8_stardust_battle = 0;
+    D_80114AAC_stardust_battle = 0;
+    D_80114AB8_stardust_battle = -1;
+    D_80114ABC_stardust_battle = 0;
+    D_80114AC0_stardust_battle = 0;
+    D_80114B14_stardust_battle = 1;
+    D_80114B24_stardust_battle = 9;
+    D_80114B28_stardust_battle = D_80113DBC_stardust_battle;
+    D_80114AC4_stardust_battle = 1;
+    D_80114AC0_stardust_battle = _CheckFlag(0x1C);
+    if (D_80114AC0_stardust_battle != 0) {
+        D_80114AC0_stardust_battle = 1;
+        D_80114AB4_stardust_battle = GWMgRecordGet(9);
+        if (D_80114AB4_stardust_battle == 0) {
+            D_80114AB4_stardust_battle = 4500;
+        }
+    }
+    switch ((GwSystem.playMode & 4) && _CheckFlag(0x1C) == 0 ? GwStory.unk2 : 2) {
+        case 0:
+            D_80114B24_stardust_battle = 3;
+            D_80114B28_stardust_battle = D_80113DCC_stardust_battle;
+            break;
+        case 1:
+            D_80114B24_stardust_battle = 6;
+            D_80114B28_stardust_battle = D_80113DC4_stardust_battle;
+            break;
+        default:
+            D_80114B24_stardust_battle = 9;
+            D_80114B28_stardust_battle = D_80113DBC_stardust_battle;
+            break;
+    }
+    D_80114ACC_stardust_battle = -1;
+    D_80114ACE_stardust_battle = 0;
+    D_80114B30_stardust_battle = HuMemAllocTag(0x40, 0x7918);
+    D_80114AC8_stardust_battle = NULL;
+    D_80114B10_stardust_battle = NULL;
+    D_80114B18_stardust_battle = NULL;
+    D_80114B1C_stardust_battle = 0;
+    D_80114B2C_stardust_battle = NULL;
+    D_80114B58_stardust_battle = NULL;
+    D_80114B5C_stardust_battle = NULL;
+    guMtxIdentF(D_80114AD0_stardust_battle);
+    D_80114A98_stardust_battle = omAddObj(0x20, 0, 0, -1, func_80105D18_stardust_battle);
+    memset(&D_80114BB8_stardust_battle, 0, sizeof(StardustResult));
+    D_80114BB8_stardust_battle.unk01 = 4;
+    func_800E5EA0_minigame(&D_80114BB8_stardust_battle);
+    func_80045010_main(D_80114100_stardust_battle, 1);
+    func_80045010_main(D_8011410C_stardust_battle, 1);
+}
 
 void func_80105D18_stardust_battle(omObjData *obj) {
     obj->func = func_80105DA0_stardust_battle;
@@ -559,7 +659,6 @@ s32 func_80107FE8_stardust_battle(void) {
     }
     return 1;
 }
-
 
 void func_80108074_stardust_battle(void) {
     if (D_800EC280_minigame != 0) {
@@ -990,7 +1089,6 @@ void func_8010BFE4_stardust_battle(f32 y, s16 frames) {
         }
     }
 }
-
 
 void func_8010C06C_stardust_battle(void) {
     StardustWorkF *work;
@@ -2287,7 +2385,90 @@ void func_80112040_stardust_battle(s16 index, char *name, Mtx *mtx) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_80112220_stardust_battle);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_41_stardust_battle/2ED2D0", func_801122D0_stardust_battle);
+extern Vtx_t D_80114060_stardust_battle[];
+void func_801127B8_stardust_battle(s16, s16, s16);
+
+typedef struct StardustDisplayLists {
+    /* 0x00 */ Gfx *unk00[4];
+    /* 0x10 */ void *setup;
+    /* 0x14 */ void *draw;
+    /* 0x18 */ void *restore;
+} StardustDisplayLists; // sizeof 0x1C
+
+s32 func_801122D0_stardust_battle(void) {
+    HmfData *hmf;
+    Gfx *top;
+    Gfx *gfx;
+    Vtx_t *vtx;
+    Vtx_t *src;
+    s32 size;
+    s32 model;
+    s32 i;
+    s32 j;
+
+    top = gfx = HuMemAlloc(0x10000);
+    model = func_8001A894_main(0x1CC1, top, 4);
+    hmf = HmfModelData[model].hmf;
+    hmf->unk60->unk50 |= 0x01010000;
+    HuMemFree(hmf->unk3C);
+    hmf->unk3C = HuMemAllocTag(sizeof(StardustDisplayLists), D_800CDD6A_main);
+    hmf->unk18 = 10;
+    vtx = hmf->unk40 = HuMemAllocTag(10 * sizeof(Vtx_t), hmf->unk0E);
+    for (j = 0, src = D_80114060_stardust_battle; j < 10; j++, vtx++, src++) {
+        *vtx = *src;
+    }
+    gSPDisplayList(gfx++, osVirtualToPhysical(D_80114020_stardust_battle));
+    gDPPipeSync(gfx++);
+    gDPSetCycleType(gfx++, G_CYC_1CYCLE);
+    gDPPipeSync(gfx++);
+    gSPClearGeometryMode(gfx++, G_CULL_BOTH | G_LIGHTING);
+    gSPSetGeometryMode(gfx++, G_ZBUFFER | G_SHADE | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH);
+    gDPSetColorDither(gfx++, G_CD_NOISE);
+    gDPSetTexturePersp(gfx++, G_TP_NONE);
+    gDPSetTextureFilter(gfx++, G_TF_BILERP);
+    gDPSetTextureConvert(gfx++, G_TC_FILT);
+    gDPSetAlphaDither(gfx++, G_AD_PATTERN);
+    gDPSetAlphaCompare(gfx++, G_AC_NONE);
+    gDPSetBlendColor(gfx++, 0x01, 0x01, 0x01, 0x01);
+    gDPPipeSync(gfx++);
+    gDPSetRenderMode(gfx++, G_RM_AA_ZB_XLU_SURF, G_RM_NOOP2);
+    gDPSetCombineLERP(gfx++, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, SHADE, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, SHADE, 0);
+    gDPSetPrimColor(gfx++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+    gDPSetTextureLUT(gfx++, G_TT_NONE);
+    gDPPipeSync(gfx++);
+    gSPEndDisplayList(gfx++);
+    size = (u32)gfx - (u32)top;
+    hmf->unk3C->unk10 = HuMemAllocTag(size, hmf->unk0E);
+    bcopy(top, hmf->unk3C->unk10, size);
+    HuMemFree(top);
+    top = gfx = HuMemAlloc(0x10000);
+    gSPVertex(gfx++, 0x01000000, 10, 0);
+    gSP1Triangle(gfx++, 0, 1, 2, 0);
+    gSP1Triangle(gfx++, 1, 3, 4, 0);
+    gSP1Triangle(gfx++, 2, 1, 4, 0);
+    gSP1Triangle(gfx++, 2, 4, 5, 0);
+    gDPPipeSync(gfx++);
+    gSPEndDisplayList(gfx++);
+    size = (u32)gfx - (u32)top;
+    hmf->unk3C->unk14 = HuMemAllocTag(size, hmf->unk0E);
+    bcopy(top, hmf->unk3C->unk14, size);
+    HuMemFree(top);
+    top = gfx = HuMemAlloc(0x10000);
+    gSPClearGeometryMode(gfx++, 0xFFFFFFFF);
+    gSPSetGeometryMode(gfx++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_TEXTURE_GEN_LINEAR);
+    gDPPipeSync(gfx++);
+    gSPEndDisplayList(gfx++);
+    size = (u32)gfx - (u32)top;
+    ((StardustDisplayLists *)hmf->unk3C)->restore = HuMemAllocTag(size, hmf->unk0E);
+    bcopy(top, ((StardustDisplayLists *)hmf->unk3C)->restore, size);
+    HuMemFree(top);
+    for (i = 0; i < D_800D1FF0_main; i++) {
+        hmf->unk3C->unk00[i + 1] = HuMemAllocTag(0x100, hmf->unk0E);
+        func_801127B8_stardust_battle(model, 1, i);
+    }
+    hmf->unk3C->unk00[0] = hmf->unk3C->unk00[D_800D2008_main + 1];
+    return model;
+}
 
 void func_801127B8_stardust_battle(s16 modelId, s16 count, s16 bufNo) {
     HmfData *hmf;

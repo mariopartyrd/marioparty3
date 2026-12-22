@@ -599,7 +599,69 @@ void func_801073A4_pipe_cleaners(omObjData *obj) {
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_8010742C_pipe_cleaners);
 
-INCLUDE_ASM("asm/nonmatchings/overlays/ovl_27_pipe_cleaners/22E100", func_80107598_pipe_cleaners);
+extern s32 D_800A1794_main[][6];
+extern s32 D_80109EC0_pipe_cleaners[][3];
+extern u16 D_80109F30_pipe_cleaners[][3];
+void func_8001EF6C_main(s16, s16, char *);
+void func_80088800_main(f32 *, f32, f32, f32);
+void func_8010742C_pipe_cleaners(omObjData *);
+
+void func_80107598_pipe_cleaners(omObjData *obj) {
+    PipeCleanersActor *player;
+    s32 chr;
+    s32 body;
+    s32 difficulty;
+    s32 i;
+
+    player = &D_8010AB30_pipe_cleaners[obj->work[0]];
+    player->state = 0;
+    player->obj = obj;
+    player->score = 0;
+    player->rank = 0;
+    player->bucketState = 0;
+    player->bucketRot = 0.0f;
+    player->unk18 = 0;
+    player->bucketPos.x = player->bucketPos.y = player->bucketPos.z = 0.0f;
+    chr = GwPlayer[obj->work[0]].chr;
+    body = D_800A178C_main[(u16)chr][0];
+    obj->model[0] = func_8000B108_main(body | D_800A1794_main[(u16)chr][0], 0x2A9);
+    for (i = 0; i < 3; i++) {
+        D_8010A2B0_pipe_cleaners[obj->work[0]][i] = DataRead(body | D_80109F30_pipe_cleaners[(u16)chr][i]);
+    }
+    D_8010A2E0_pipe_cleaners[obj->work[0]] = HmfAnimCreate(HmfModelData[obj->model[0]].hmf, D_8010A2B0_pipe_cleaners[obj->work[0]][0], 0, D_80109F60_pipe_cleaners[chr]);
+    func_8001C448_main(obj->model[0]);
+    func_8001C514_main(obj->model[0]);
+    func_8000B460_main(obj, 0, func_80017BB8_main(chr, 0x18));
+    func_8000B460_main(obj, 1, func_80017BB8_main(chr, 0x68));
+    func_8000B460_main(obj, 2, func_80017BB8_main(chr, 0x69));
+    func_8000B460_main(obj, 3, func_80017BB8_main(chr, 0x6A));
+    func_8000B460_main(obj, 4, func_80017BB8_main(chr, 0x6B));
+    func_8000B460_main(obj, 5, func_80017BB8_main(chr, 0x2F));
+    func_8000B460_main(obj, 6, func_80017BB8_main(chr, 0x36));
+    func_8000B460_main(obj, 7, func_80017BB8_main(chr, 0));
+    func_80106A70_pipe_cleaners(obj, 0);
+    obj->model[1] = func_8000B0A0_main(0, 0xC9);
+    func_8001C2FC_main(obj->model[1], 0x80000000, 0);
+    func_8001C448_main(obj->model[1]);
+    func_8001C514_main(obj->model[1]);
+    func_80088800_main(HmfModelData[obj->model[1]].mtx, 0.0f, 10.0f, 50.0f);
+    obj->trans.x = 0.0f;
+    obj->trans.y = 0.0f;
+    obj->trans.z = 0.0f;
+    Hu3DModelPosSet(obj->model[0], obj->trans.x, obj->trans.y, obj->trans.z);
+    obj->model[2] = func_8000B108_main(0x480003, 0x299);
+    func_8001C258_main(obj->model[2], 0x4000, 0x4000);
+    func_8001EF6C_main(obj->model[2], obj->model[0], "item_hook");
+    func_8001C8A8_main(obj->model[0], 1 << obj->work[0]);
+    func_8001C8A8_main(obj->model[1], 1 << obj->work[0]);
+    func_8001C8A8_main(obj->model[2], 1 << obj->work[0]);
+    difficulty = GwPlayer[obj->work[0]].cpu_difficulty;
+    player->unk28 = D_80109EC0_pipe_cleaners[difficulty][0];
+    player->unk2C = D_80109EC0_pipe_cleaners[difficulty][1];
+    player->unk30 = D_80109EC0_pipe_cleaners[difficulty][2];
+    player->unk34 = rand8() % player->unk30 * 5;
+    obj->func = func_8010742C_pipe_cleaners;
+}
 
 void func_80107A48_pipe_cleaners(void) {
     s32 type = 0;
