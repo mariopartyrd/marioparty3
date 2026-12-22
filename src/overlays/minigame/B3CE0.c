@@ -864,7 +864,24 @@ s32 func_800E2F40_minigame(MinigameArea *area, Vec *pos) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E2FD8_minigame);
+s32 func_800E2FD8_minigame(MinigameArea *area, Vec *pos, f32 margin) {
+    f32 maxX, minX;
+    f32 maxZ, minZ;
+    f32 x = pos->x;
+    f32 z = pos->z;
+
+    minX = area->minX - margin;
+    minZ = area->minZ - margin;
+    maxX = area->maxX + margin;
+    maxZ = area->maxZ + margin;
+
+    if ((minX <= x) & (minZ <= z)) {
+        if ((x <= maxX) & (z <= maxZ)) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/overlays/minigame/B3CE0", func_800E30B8_minigame);
 
